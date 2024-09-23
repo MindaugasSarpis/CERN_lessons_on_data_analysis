@@ -56,7 +56,7 @@ paginate: true
 
 ---
 
-# Biomedicine and Genomics
+# Bio medicine and Genomics
 
  - ## Genome Sequencing
  - ## Clinical Trials
@@ -183,7 +183,7 @@ paginate: true
 
 ---
 
-# Data **Higiene**
+# Data **Hygiene**
 
 ---
 
@@ -262,7 +262,7 @@ Tools](./resources/lecture_2/image_slides_lecture_2/Slide1.png)
 - ## Open Source
 - ## Free
 - ## Powerful 
-- ## Steep leraning curve (CLI)
+- ## Steep learning curve (CLI)
 
 ---
 
