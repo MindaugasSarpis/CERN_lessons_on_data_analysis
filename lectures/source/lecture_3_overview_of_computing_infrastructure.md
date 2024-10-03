@@ -10,7 +10,7 @@ paginate: true
 
 ## Lecture 3
 
-### Overview of Computing Principles
+### Overview of **Computing Infrastructure**
 
 ---
 
@@ -46,7 +46,7 @@ paginate: true
 
   - ## Clock Speed
   - ## Number of Cores
-  - ## Cache Size˚
+  - ## Cache Size
   - ## Power Efficiency
     
 ---
