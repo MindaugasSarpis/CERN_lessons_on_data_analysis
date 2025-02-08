@@ -10,7 +10,7 @@ drawings:
 
 transition: fade
 
-title: "Lecture 4: Crash Course on Computing Science"
+title: "Lecture 5: Crash Course on Computer Science"
 layout: cover
 ---
 
@@ -18,15 +18,11 @@ layout: cover
 
 # Lessons on **Data Analysis** from **CERN**
 
-## Lecture 4:
+## Lecture 5:
 
-## Crash Course on Computing Science
+## Crash Course on Computer Science
 
 ---
 layout: section
 hideInToc: true
 ---
-
-# ***Interactive Exercise***
-
-#### Analysis on the Fly
