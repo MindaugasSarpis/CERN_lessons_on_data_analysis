@@ -23,10 +23,8 @@ layout: cover
 ## Crash Course on Python Programming
 
 ---
-layout: section
+layout: quote
 hideInToc: true
 ---
 
-# ***Interactive Exercise***
-
-#### Analysis on the Fly
+# The main goals 
