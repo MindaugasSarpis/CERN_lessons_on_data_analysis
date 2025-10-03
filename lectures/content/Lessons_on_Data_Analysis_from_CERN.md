@@ -40,7 +40,11 @@ src: slides/L2_Introduction_to_CERN.md
 ---
 
 ---
-src: slides/L3_1_Crash_Course_on_Computer_Science.md
+src: slides/L3_1_1_Crash_Course_on_Computer_Science.md
+---
+
+---
+src: slides/L3_1_2_File_Handling_and_Directory_Structure.md
 ---
 
 ---
