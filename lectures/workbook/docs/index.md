@@ -6,7 +6,7 @@ in every session from the second on. The lectures
 are delivered as Slidev decks; this workbook holds teaching notes and the
 hands-on **seminar** briefs.
 
-## This week: 17 November
+## This week: 1 December
 
 | | Page |
 |--|--|
