@@ -262,7 +262,8 @@ threshold only absorbs a stray pixel.
 
 `pnpm week <N> [--dry-run] [--verify]` (`scripts/week.mjs`). Week N is
 Lecture N, on the Tuesdays of 2026: 8 Sep, 29 Sep, 6 Oct, 13 Oct, 20 Oct,
-27 Oct, 10 Nov, 17 Nov, 1 Dec, 8 Dec, 15 Dec, 22 Dec (weeks 1–12). It
+27 Oct, 10 Nov, 1 Dec, 8 Dec, 15 Dec, 22 Dec (weeks 1–11; no session on
+17 Nov, so Lecture 12 has no Tuesday left and `pnpm release 12` releases it). It
 
 - runs `node scripts/release.mjs <N>` (lectures 01–N live, the rest draft);
 - rewrites the section `## This week: <date>` of

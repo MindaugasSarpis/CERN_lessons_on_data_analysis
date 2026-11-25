@@ -27,10 +27,12 @@ const CONTENT = join(ROOT, 'lectures', 'content');
 const DOCS = join(ROOT, 'lectures', 'workbook', 'docs');
 const INDEX = join(DOCS, 'index.md');
 
-// The twelve Tuesdays of 2026, weeks 1–12
+// The Tuesdays of 2026, weeks 1–11
 // (docs/superpowers/specs/2026-11-09-weeks-8-12-ideas-and-tools-design.md, section 4).
+// No session on 17 November: week 8 is 1 December and the weeks after it follow in order,
+// so Lecture 12 has no Tuesday left (lecturer, 25 Nov 2026: "it's ok if we leave a few decks untouched").
 const TUESDAYS = ['8 September', '29 September', '6 October', '13 October', '20 October', '27 October',
-  '10 November', '17 November', '1 December', '8 December', '15 December', '22 December'];
+  '10 November', '1 December', '8 December', '15 December', '22 December'];
 
 const argv = process.argv.slice(2);
 const DRY = argv.includes('--dry-run');
