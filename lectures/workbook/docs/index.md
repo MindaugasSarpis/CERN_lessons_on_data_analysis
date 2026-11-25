@@ -6,12 +6,12 @@ in every session from the second on. The lectures
 are delivered as Slidev decks; this workbook holds teaching notes and the
 hands-on **seminar** briefs.
 
-## This week: 10 November
+## This week: 17 November
 
 | | Page |
 |--|--|
-| Lecture | [07 Data Visualisation](lectures/lecture_7.md): ten years of hourly temperatures drawn with Matplotlib from lists, a histogram whose bin width decides what it shows, which chart for which question, axes, colour and a title that states the finding |
-| Seminar | [Seminar 7 · Visualisation](seminars/seminar_07.md): four Matplotlib scripts on open data run by the lecturer (two panels on one time axis, error bars, a cut window of CO₂ beside the whole record, a log axis), then a problem in pairs: has Vilnius got warmer since 1881, and by how much? |
+| Lecture | [08 Data Quality and Uncertainty](lectures/lecture_8.md): how sure is the mean of 7.16 °C: the 120 missing hours and five checks of the file, mean, standard deviation and percentiles of 87 552 hours, probability by counting, the Gaussian, correlation, and the standard error, which for hours that are not independent gives 7.16 ± 0.22 °C |
+| Seminar | [Seminar 8 · pandas](seminars/seminar_08.md): Was July 2025 in Vilnius warmer than usual, and how sure can we be? |
 
 ## Setup
 
