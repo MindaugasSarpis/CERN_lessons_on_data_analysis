@@ -1525,3 +1525,33 @@ plan `docs/superpowers/plans/2026-12-01-week-9-hardware-fitting-reproducibility.
   titled "Hardware, Fitting, Reproducibility" (still a draft, no seminar
   link until the Snakemake page exists). `pnpm week 10` and `pnpm week 11`
   write "Project presentations" as "This week" and release nothing.
+- Lecture 9 reworked (Tasks 2–5 of the plan): the weather log introduced on
+  slide 3; hardware, slides 5–13 (a laptop CPU and a graphics card, the
+  CPU-against-GPU video, a sum shared out in pairs, the FPGA, one
+  collision's way to the disk at ATLAS, CMS and LHCb, which chip for which
+  work; sources in `docs/research/2026-12-week9-hardware-facts.md`);
+  fitting cut to its main path, slides 14–53 (gradient descent, the yearly
+  cycle and the derivations to For the Curious); reproducibility, slides
+  54–62 (the chain of files, `rebuild.sh` with its real output, delete and
+  rebuild, Git, the README, out of date, the environment, rules). Every
+  main-path slide holds at most 25 words of prose
+  (`scripts/slide-words.mjs`); the lecture page has a "Lecture notes"
+  section. The deck is timed by its notes (`"timing": "notes"`): 114 min.
+- Seminar 9 is Snakemake (the NumPy page parked): a workflow built rule by
+  rule on the Vilnius station's daily file from NOAA (+0.55 ± 0.11 °C per
+  decade, 1991–2024; +0.39 ± 0.06 from 1961), then Warsaw against Vilnius
+  with a wildcard (+0.81 ± 0.12; the difference 0.26 ± 0.16).
+
+**Tested:** the seminar page from its own code blocks, in a new empty
+folder and a new environment made with Part 1's lines, on Linux (WSL2):
+every printed number as on the page; with the data file already present and
+the results deleted, only the yearly means, the fit and the figure run. The
+install (`snakemake-minimal` 9.27.2 from bioconda, Python 3.14.10, pandas
+3.1.2, Matplotlib 3.11.2) resolves to the same versions for Windows
+(`win-64`, 248 MB) and macOS (`osx-arm64`, 105 MB) in a dry run; neither
+was run on a real Windows or Mac.
+
+**Open:** try Part 1 and section 2 of Seminar 9 on a Windows laptop in Git
+Bash before 8 December (Snakemake has long called Windows not fully
+supported; the rules use only `script:`, no shell commands). If it fails
+there, the fallback is the same page in WSL2, the lecturer's call.

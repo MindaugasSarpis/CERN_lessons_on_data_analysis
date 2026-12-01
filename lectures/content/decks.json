@@ -19,6 +19,6 @@
     {"slug": "06-version-control", "title": "Version Control with Git", "block": "A", "srcs": ["06_Version_Control.md"], "optional": false, "draft": false},
     {"slug": "07-data-visualisation", "title": "Data Visualisation", "block": "B", "srcs": ["07_Data_Visualisation.md"], "optional": false, "draft": false},
     {"slug": "08-data-quality-and-uncertainty", "title": "Data Quality and Uncertainty", "block": "B", "srcs": ["08_Data_Quality_and_Uncertainty.md"], "optional": false, "draft": false},
-    {"slug": "09-parameter-estimation-and-fitting", "title": "Hardware, Fitting, Reproducibility", "block": "C", "srcs": ["09_Parameter_Estimation_and_Fitting.md"], "optional": false, "draft": true, "seminar": null, "timing": "notes"}
+    {"slug": "09-parameter-estimation-and-fitting", "title": "Hardware, Fitting, Reproducibility", "block": "C", "srcs": ["09_Parameter_Estimation_and_Fitting.md"], "optional": false, "draft": true, "timing": "notes"}
   ]
 }
