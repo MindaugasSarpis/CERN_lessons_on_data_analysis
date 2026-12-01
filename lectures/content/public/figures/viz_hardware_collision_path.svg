@@ -1,0 +1,2932 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="460.8pt" viewBox="0 0 1152 460.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 460.8 
+L 1152 460.8 
+L 1152 0 
+L 0 0 
+L 0 460.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 36 50.4 
+L 187.2 50.4 
+Q 194.4 50.4 194.4 57.6 
+L 194.4 136.8 
+Q 194.4 144 187.2 144 
+L 36 144 
+Q 28.8 144 28.8 136.8 
+L 28.8 57.6 
+Q 28.8 50.4 36 50.4 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #ffffff; fill-opacity: 0.02; stroke: #8b97a6; stroke-opacity: 0.26; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 278.4 50.4 
+L 638.4 50.4 
+Q 645.6 50.4 645.6 57.6 
+L 645.6 136.8 
+Q 645.6 144 638.4 144 
+L 278.4 144 
+Q 271.2 144 271.2 136.8 
+L 271.2 57.6 
+Q 271.2 50.4 278.4 50.4 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #fbbf24; fill-opacity: 0.1; stroke: #fbbf24; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 729.6 50.4 
+L 931.2 50.4 
+Q 938.4 50.4 938.4 57.6 
+L 938.4 136.8 
+Q 938.4 144 931.2 144 
+L 729.6 144 
+Q 722.4 144 722.4 136.8 
+L 722.4 57.6 
+Q 722.4 50.4 729.6 50.4 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #7dd3fc; fill-opacity: 0.1; stroke: #7dd3fc; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 1022.4 50.4 
+L 1116 50.4 
+Q 1123.2 50.4 1123.2 57.6 
+L 1123.2 136.8 
+Q 1123.2 144 1116 144 
+L 1022.4 144 
+Q 1015.2 144 1015.2 136.8 
+L 1015.2 57.6 
+Q 1015.2 50.4 1022.4 50.4 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #ffffff; fill-opacity: 0.02; stroke: #8b97a6; stroke-opacity: 0.26; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 200.16 97.2 
+Q 232.8 97.2 262.498391 97.2 
+" clip-path="url(#pfb5ab07b04)" style="fill: none; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 253.098391 93 
+L 262.498391 97.2 
+L 253.098391 101.4 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #8b97a6; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 651.36 97.2 
+Q 684 97.2 713.698391 97.2 
+" clip-path="url(#pfb5ab07b04)" style="fill: none; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 704.298391 93 
+L 713.698391 97.2 
+L 704.298391 101.4 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #8b97a6; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 944.16 97.2 
+Q 976.8 97.2 1006.498391 97.2 
+" clip-path="url(#pfb5ab07b04)" style="fill: none; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 997.098391 93 
+L 1006.498391 97.2 
+L 997.098391 101.4 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #8b97a6; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 36 280.8 
+L 187.2 280.8 
+Q 194.4 280.8 194.4 288 
+L 194.4 367.2 
+Q 194.4 374.4 187.2 374.4 
+L 36 374.4 
+Q 28.8 374.4 28.8 367.2 
+L 28.8 288 
+Q 28.8 280.8 36 280.8 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #ffffff; fill-opacity: 0.02; stroke: #8b97a6; stroke-opacity: 0.26; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 278.4 280.8 
+L 638.4 280.8 
+Q 645.6 280.8 645.6 288 
+L 645.6 367.2 
+Q 645.6 374.4 638.4 374.4 
+L 278.4 374.4 
+Q 271.2 374.4 271.2 367.2 
+L 271.2 288 
+Q 271.2 280.8 278.4 280.8 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #7dd3fc; fill-opacity: 0.1; stroke: #7dd3fc; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 729.6 280.8 
+L 931.2 280.8 
+Q 938.4 280.8 938.4 288 
+L 938.4 367.2 
+Q 938.4 374.4 931.2 374.4 
+L 729.6 374.4 
+Q 722.4 374.4 722.4 367.2 
+L 722.4 288 
+Q 722.4 280.8 729.6 280.8 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #7dd3fc; fill-opacity: 0.1; stroke: #7dd3fc; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 1022.4 280.8 
+L 1116 280.8 
+Q 1123.2 280.8 1123.2 288 
+L 1123.2 367.2 
+Q 1123.2 374.4 1116 374.4 
+L 1022.4 374.4 
+Q 1015.2 374.4 1015.2 367.2 
+L 1015.2 288 
+Q 1015.2 280.8 1022.4 280.8 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #ffffff; fill-opacity: 0.02; stroke: #8b97a6; stroke-opacity: 0.26; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 200.16 327.6 
+Q 232.8 327.6 262.498391 327.6 
+" clip-path="url(#pfb5ab07b04)" style="fill: none; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 253.098391 323.4 
+L 262.498391 327.6 
+L 253.098391 331.8 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #8b97a6; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 651.36 327.6 
+Q 684 327.6 713.698391 327.6 
+" clip-path="url(#pfb5ab07b04)" style="fill: none; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 704.298391 323.4 
+L 713.698391 327.6 
+L 704.298391 331.8 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #8b97a6; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 944.16 327.6 
+Q 976.8 327.6 1006.498391 327.6 
+" clip-path="url(#pfb5ab07b04)" style="fill: none; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+    <path d="M 997.098391 323.4 
+L 1006.498391 327.6 
+L 997.098391 331.8 
+z
+" clip-path="url(#pfb5ab07b04)" style="fill: #8b97a6; stroke: #8b97a6; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- A T L A S   A N D   C M S -->
+    <g style="fill: #8b97a6" transform="translate(28.8 31.68) scale(0.1656 -0.1656)">
+     <defs>
+      <path id="STIXGeneral-Bold-24" d="M 4410 0 
+L 2349 0 
+L 2349 160 
+L 2554 179 
+Q 2714 192 2781 240 
+Q 2848 288 2848 390 
+Q 2848 576 2554 1261 
+L 1114 1261 
+L 1030 1043 
+Q 832 531 832 422 
+Q 832 301 950 240 
+Q 1069 179 1350 160 
+L 1350 0 
+L 58 0 
+L 58 160 
+Q 282 198 397 339 
+Q 512 480 691 928 
+L 2106 4416 
+L 2285 4416 
+L 3706 1075 
+Q 3949 499 4080 329 
+Q 4211 160 4410 160 
+L 4410 0 
+z
+M 2458 1510 
+L 1811 3066 
+L 1210 1510 
+L 2458 1510 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-6b1" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-37" d="M 4070 3040 
+L 3885 3040 
+Q 3802 3610 3523 3856 
+Q 3245 4102 2656 4122 
+L 2656 749 
+Q 2656 384 2761 288 
+Q 2867 192 3283 160 
+L 3283 0 
+L 998 0 
+L 998 160 
+Q 1408 192 1513 291 
+Q 1619 390 1619 749 
+L 1619 4122 
+Q 1024 4102 745 3856 
+Q 467 3610 384 3040 
+L 198 3040 
+L 218 4326 
+L 4058 4326 
+L 4070 3040 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-2f" d="M 4083 1453 
+L 3814 0 
+L 122 0 
+L 122 160 
+Q 474 205 573 288 
+Q 672 371 672 627 
+L 672 3686 
+Q 672 3955 560 4051 
+Q 448 4147 122 4166 
+L 122 4326 
+L 2349 4333 
+L 2349 4173 
+Q 1933 4154 1821 4045 
+Q 1709 3936 1709 3539 
+L 1709 570 
+Q 1709 358 1827 278 
+Q 1946 198 2253 198 
+Q 2950 198 3341 550 
+Q 3610 800 3898 1453 
+L 4083 1453 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-36" d="M 3098 3034 
+L 2918 3034 
+Q 2752 3578 2470 3866 
+Q 2125 4224 1683 4224 
+Q 1357 4224 1168 4048 
+Q 979 3872 979 3590 
+Q 979 3360 1113 3213 
+Q 1248 3066 1638 2861 
+Q 1754 2797 2077 2633 
+Q 2400 2470 2586 2368 
+Q 2899 2195 3091 1897 
+Q 3283 1600 3283 1242 
+Q 3283 634 2844 256 
+Q 2406 -122 1696 -122 
+Q 1306 -122 864 32 
+Q 666 96 602 96 
+Q 525 96 480 48 
+Q 435 0 410 -122 
+L 224 -122 
+L 224 1466 
+L 410 1466 
+Q 557 851 794 550 
+Q 1158 90 1715 90 
+Q 2086 90 2304 285 
+Q 2522 480 2522 813 
+Q 2522 1120 2157 1376 
+Q 1997 1491 1376 1792 
+Q 806 2067 544 2368 
+Q 282 2669 282 3136 
+Q 282 3744 656 4083 
+Q 1030 4422 1683 4422 
+Q 2035 4422 2432 4275 
+Q 2624 4211 2701 4211 
+Q 2790 4211 2832 4256 
+Q 2874 4301 2906 4429 
+L 3098 4429 
+L 3098 3034 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-3" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-31" d="M 4486 4326 
+L 4486 4166 
+Q 4166 4115 4076 4022 
+Q 3987 3930 3987 3635 
+L 3987 -115 
+L 3808 -115 
+L 947 3373 
+L 947 838 
+Q 947 467 1062 336 
+Q 1178 205 1549 160 
+L 1549 0 
+L 102 0 
+L 102 160 
+Q 454 205 560 304 
+Q 666 403 666 698 
+L 666 3706 
+Q 333 4166 122 4166 
+L 122 4326 
+L 1472 4326 
+L 3706 1574 
+L 3706 3488 
+Q 3706 3872 3590 4003 
+Q 3475 4134 3117 4166 
+L 3117 4326 
+L 4486 4326 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-27" d="M 90 4326 
+L 2086 4326 
+Q 3181 4326 3798 3763 
+Q 4416 3200 4416 2208 
+Q 4416 1715 4221 1267 
+Q 4026 819 3680 518 
+Q 3085 0 2067 0 
+L 90 0 
+L 90 160 
+Q 365 166 493 281 
+Q 621 397 621 627 
+L 621 3738 
+Q 621 3955 509 4044 
+Q 397 4134 90 4166 
+L 90 4326 
+z
+M 1658 3827 
+L 1658 640 
+Q 1658 416 1738 320 
+Q 1818 224 2029 224 
+Q 2656 224 2982 685 
+Q 3130 896 3216 1289 
+Q 3302 1683 3302 2112 
+Q 3302 3002 3040 3462 
+Q 2669 4109 1997 4109 
+Q 1658 4109 1658 3827 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-26" d="M 4205 973 
+L 4397 813 
+Q 3968 282 3549 80 
+Q 3130 -122 2554 -122 
+Q 1536 -122 925 496 
+Q 314 1114 314 2067 
+Q 314 3091 938 3756 
+Q 1562 4422 2534 4422 
+Q 2989 4422 3533 4198 
+Q 3738 4109 3827 4109 
+Q 3917 4109 3977 4169 
+Q 4038 4230 4109 4403 
+L 4282 4403 
+L 4282 2899 
+L 4122 2899 
+Q 3981 3296 3693 3635 
+Q 3213 4211 2624 4211 
+Q 2106 4211 1776 3676 
+Q 1446 3142 1446 2208 
+Q 1446 1216 1792 672 
+Q 1933 454 2192 320 
+Q 2451 186 2733 186 
+Q 3142 186 3539 403 
+Q 3802 550 4205 973 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-30" d="M 5894 0 
+L 3770 0 
+L 3770 160 
+Q 4122 192 4230 301 
+Q 4339 410 4339 698 
+L 4339 3872 
+L 2726 0 
+L 2554 0 
+L 941 3802 
+L 941 826 
+Q 941 454 1069 320 
+Q 1197 186 1587 160 
+L 1587 0 
+L 90 0 
+L 90 160 
+Q 467 198 569 291 
+Q 672 384 672 691 
+L 672 3693 
+Q 672 3955 563 4048 
+Q 454 4141 102 4166 
+L 102 4326 
+L 1722 4326 
+L 2995 1306 
+L 4282 4326 
+L 5894 4326 
+L 5894 4166 
+Q 5542 4141 5436 4022 
+Q 5331 3904 5331 3546 
+L 5331 806 
+Q 5331 442 5427 317 
+Q 5523 192 5894 160 
+L 5894 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Bold-24"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(72.203125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-37" transform="translate(88.90625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(155.609375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-2f" transform="translate(172.3125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(239.015625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-24" transform="translate(255.71875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(327.921875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-36" transform="translate(344.625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(400.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(425.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(450.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-24" transform="translate(475.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(547.421875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-31" transform="translate(564.125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(636.328125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-27" transform="translate(653.03125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(725.234375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(750.234375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(775.234375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-26" transform="translate(800.234375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(872.4375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-30" transform="translate(889.140625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(983.546875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-36" transform="translate(1000.25 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- collisions -->
+    <g style="fill: #f2f5f9" transform="translate(68.1876 90.72) scale(0.2232 -0.2232)">
+     <defs>
+      <path id="STIXGeneral-Bold-46" d="M 2637 698 
+L 2752 582 
+Q 2490 224 2202 67 
+Q 1914 -90 1530 -90 
+Q 922 -90 541 326 
+Q 160 742 160 1421 
+Q 160 2125 595 2576 
+Q 1030 3027 1677 3027 
+Q 2099 3027 2380 2828 
+Q 2662 2630 2662 2323 
+Q 2662 2138 2544 2026 
+Q 2426 1914 2227 1914 
+Q 2061 1914 1965 2035 
+Q 1869 2157 1869 2381 
+Q 1869 2496 1865 2547 
+Q 1862 2598 1849 2665 
+Q 1837 2733 1811 2761 
+Q 1786 2790 1731 2809 
+Q 1677 2829 1600 2829 
+Q 1357 2829 1209 2544 
+Q 1062 2259 1062 1747 
+Q 1062 1094 1299 716 
+Q 1536 339 1952 339 
+Q 2323 339 2637 698 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-52" d="M 3046 1466 
+Q 3046 794 2633 352 
+Q 2221 -90 1600 -90 
+Q 992 -90 576 348 
+Q 160 787 160 1459 
+Q 160 2157 573 2592 
+Q 986 3027 1626 3027 
+Q 2234 3027 2640 2585 
+Q 3046 2144 3046 1466 
+z
+M 2106 1395 
+Q 2106 2214 1997 2521 
+Q 1888 2829 1606 2829 
+Q 1312 2829 1206 2525 
+Q 1101 2221 1101 1395 
+Q 1101 698 1216 403 
+Q 1331 109 1606 109 
+Q 1882 109 1994 393 
+Q 2106 678 2106 1395 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-4f" d="M 1638 0 
+L 102 0 
+L 102 154 
+Q 429 179 429 557 
+L 429 3757 
+Q 429 4147 96 4173 
+L 96 4326 
+L 1318 4326 
+L 1318 557 
+Q 1318 346 1395 253 
+Q 1472 160 1638 154 
+L 1638 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-4c" d="M 1376 3923 
+Q 1376 3712 1232 3571 
+Q 1088 3430 877 3430 
+Q 666 3430 525 3571 
+Q 384 3712 384 3923 
+Q 384 4134 528 4278 
+Q 672 4422 890 4422 
+Q 1088 4422 1232 4275 
+Q 1376 4128 1376 3923 
+z
+M 1638 0 
+L 102 0 
+L 102 154 
+Q 326 205 384 275 
+Q 442 346 442 563 
+L 442 2387 
+Q 442 2598 374 2675 
+Q 307 2752 96 2797 
+L 96 2950 
+L 1331 2950 
+L 1331 544 
+Q 1331 339 1398 259 
+Q 1466 179 1638 154 
+L 1638 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-56" d="M 2176 2086 
+L 2016 2086 
+Q 1894 2445 1715 2611 
+Q 1498 2816 1235 2816 
+Q 1056 2816 934 2710 
+Q 813 2605 813 2445 
+Q 813 2278 957 2147 
+Q 1101 2016 1427 1882 
+Q 1907 1683 2108 1452 
+Q 2310 1222 2310 883 
+Q 2310 454 2035 182 
+Q 1760 -90 1325 -90 
+Q 992 -90 634 58 
+Q 538 96 486 96 
+Q 416 96 320 -83 
+L 160 -83 
+L 160 973 
+L 339 973 
+Q 544 128 1216 128 
+Q 1434 128 1565 243 
+Q 1696 358 1696 544 
+Q 1696 698 1555 829 
+Q 1414 960 1082 1101 
+Q 602 1306 387 1539 
+Q 173 1773 173 2093 
+Q 173 2496 457 2761 
+Q 742 3027 1178 3027 
+Q 1395 3027 1677 2931 
+Q 1818 2886 1875 2886 
+Q 1984 2886 2035 3014 
+L 2176 3014 
+L 2176 2086 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-51" d="M 3450 0 
+L 1952 0 
+L 1952 154 
+Q 2112 173 2179 259 
+Q 2246 346 2246 538 
+L 2246 2054 
+Q 2246 2598 1920 2598 
+Q 1690 2598 1472 2381 
+Q 1363 2272 1363 2227 
+L 1363 538 
+Q 1363 352 1430 265 
+Q 1498 179 1670 154 
+L 1670 0 
+L 134 0 
+L 134 154 
+Q 346 198 410 275 
+Q 474 352 474 557 
+L 474 2406 
+Q 474 2611 410 2688 
+Q 346 2765 134 2797 
+L 134 2950 
+L 1357 2950 
+L 1357 2470 
+L 1363 2470 
+Q 1677 3027 2272 3027 
+Q 2669 3027 2902 2780 
+Q 3136 2534 3136 2118 
+L 3136 538 
+Q 3136 320 3200 243 
+Q 3264 166 3450 154 
+L 3450 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Bold-46"/>
+     <use xlink:href="#STIXGeneral-Bold-52" transform="translate(44.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4f" transform="translate(94.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4f" transform="translate(122.203125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4c" transform="translate(150 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-56" transform="translate(177.796875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4c" transform="translate(216.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-52" transform="translate(244.5 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-51" transform="translate(294.5 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-56" transform="translate(350.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- every 25 ns -->
+    <g style="fill: #c3ccd8" transform="translate(70.308281 123.84) scale(0.18 -0.18)">
+     <defs>
+      <path id="STIXGeneral-Regular-48" d="M 2611 1050 
+L 2714 1005 
+Q 2330 -64 1376 -64 
+Q 813 -64 486 329 
+Q 160 723 160 1389 
+Q 160 2074 525 2509 
+Q 890 2944 1485 2944 
+Q 2061 2944 2374 2502 
+Q 2560 2246 2592 1773 
+L 621 1773 
+Q 646 1370 700 1158 
+Q 755 947 915 730 
+Q 1184 378 1626 378 
+Q 1939 378 2153 531 
+Q 2368 685 2611 1050 
+z
+M 634 1978 
+L 1939 1978 
+Q 1882 2381 1750 2547 
+Q 1619 2714 1312 2714 
+Q 1043 2714 864 2525 
+Q 685 2336 634 1978 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-59" d="M 3053 2880 
+L 3053 2784 
+Q 2906 2771 2835 2688 
+Q 2765 2605 2637 2285 
+L 1818 230 
+Q 1690 -90 1638 -90 
+Q 1587 -90 1523 77 
+Q 1510 96 1497 141 
+Q 1485 186 1472 211 
+L 704 2048 
+Q 499 2534 403 2652 
+Q 307 2771 122 2784 
+L 122 2880 
+L 1376 2880 
+L 1376 2784 
+Q 1210 2771 1146 2732 
+Q 1082 2694 1082 2611 
+Q 1082 2509 1139 2368 
+L 1792 730 
+L 2426 2387 
+Q 2464 2483 2464 2579 
+Q 2464 2758 2163 2784 
+L 2163 2880 
+L 3053 2880 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-55" d="M 1024 2931 
+L 1024 2342 
+Q 1267 2688 1430 2816 
+Q 1594 2944 1792 2944 
+Q 1958 2944 2051 2854 
+Q 2144 2765 2144 2605 
+Q 2144 2470 2077 2393 
+Q 2010 2317 1894 2317 
+Q 1773 2317 1638 2445 
+Q 1536 2541 1472 2541 
+Q 1338 2541 1181 2355 
+Q 1024 2170 1024 2016 
+L 1024 576 
+Q 1024 301 1133 205 
+Q 1242 109 1568 96 
+L 1568 0 
+L 32 0 
+L 32 96 
+Q 339 154 412 224 
+Q 486 294 486 538 
+L 486 2138 
+Q 486 2349 438 2435 
+Q 390 2522 269 2522 
+Q 166 2522 45 2496 
+L 45 2598 
+Q 448 2726 992 2944 
+L 1024 2931 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-5c" d="M 3040 2880 
+L 3040 2784 
+Q 2925 2771 2854 2700 
+Q 2784 2630 2720 2458 
+L 1760 -160 
+Q 1510 -838 1257 -1116 
+Q 1005 -1395 640 -1395 
+Q 435 -1395 313 -1289 
+Q 192 -1184 192 -1024 
+Q 192 -902 272 -816 
+Q 352 -730 467 -730 
+Q 653 -730 800 -813 
+Q 883 -858 966 -858 
+Q 1101 -858 1286 -576 
+Q 1376 -448 1459 -211 
+Q 1542 26 1542 115 
+Q 1542 198 1274 762 
+L 429 2566 
+Q 346 2752 90 2790 
+L 90 2880 
+L 1402 2880 
+L 1402 2784 
+Q 1197 2778 1117 2739 
+Q 1037 2701 1037 2611 
+Q 1037 2541 1120 2349 
+L 1837 749 
+L 2458 2515 
+Q 2483 2573 2483 2630 
+Q 2483 2784 2189 2784 
+L 2189 2880 
+L 3040 2880 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-3" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-15" d="M 3034 877 
+L 2688 0 
+L 186 0 
+L 186 77 
+L 1325 1286 
+Q 1773 1754 1965 2144 
+Q 2157 2534 2157 2950 
+Q 2157 3379 1920 3616 
+Q 1683 3853 1267 3853 
+Q 922 3853 720 3673 
+Q 518 3494 326 3021 
+L 192 3053 
+Q 301 3648 630 3987 
+Q 960 4326 1523 4326 
+Q 2054 4326 2380 4006 
+Q 2707 3686 2707 3200 
+Q 2707 2477 1888 1613 
+L 832 486 
+L 2330 486 
+Q 2541 486 2665 569 
+Q 2790 653 2944 915 
+L 3034 877 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-18" d="M 2803 4358 
+L 2573 3814 
+Q 2534 3731 2400 3731 
+L 1158 3731 
+L 902 3187 
+Q 1606 3053 1920 2896 
+Q 2234 2739 2502 2368 
+Q 2726 2061 2726 1555 
+Q 2726 1094 2576 780 
+Q 2426 467 2099 224 
+Q 1664 -90 1011 -90 
+Q 646 -90 422 19 
+Q 198 128 198 307 
+Q 198 550 486 550 
+Q 717 550 960 352 
+Q 1210 147 1414 147 
+Q 1747 147 2012 480 
+Q 2278 813 2278 1229 
+Q 2278 1843 1850 2189 
+Q 1293 2637 486 2637 
+Q 410 2637 410 2688 
+L 416 2720 
+L 1114 4237 
+L 2438 4237 
+Q 2547 4237 2608 4269 
+Q 2669 4301 2746 4403 
+L 2803 4358 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-51" d="M 3104 0 
+L 1773 0 
+L 1779 96 
+Q 2016 115 2096 233 
+Q 2176 352 2176 672 
+L 2176 1946 
+Q 2176 2592 1709 2592 
+Q 1549 2592 1408 2515 
+Q 1267 2438 1050 2227 
+L 1050 461 
+Q 1050 269 1136 192 
+Q 1222 115 1466 96 
+L 1466 0 
+L 115 0 
+L 115 96 
+Q 358 115 435 214 
+Q 512 314 512 602 
+L 512 2157 
+Q 512 2394 467 2483 
+Q 422 2573 288 2573 
+Q 160 2573 102 2547 
+L 102 2656 
+Q 550 2784 979 2944 
+L 1030 2925 
+L 1030 2426 
+L 1037 2426 
+Q 1491 2944 1958 2944 
+Q 2323 2944 2518 2688 
+Q 2714 2432 2714 1958 
+L 2714 544 
+Q 2714 288 2790 205 
+Q 2867 122 3104 96 
+L 3104 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-56" d="M 998 1926 
+L 1664 1523 
+Q 1984 1331 2105 1164 
+Q 2227 998 2227 736 
+Q 2227 416 1961 176 
+Q 1696 -64 1331 -64 
+Q 1030 -64 864 -6 
+Q 691 51 570 51 
+Q 461 51 416 -26 
+L 333 -26 
+L 333 979 
+L 435 979 
+Q 538 512 730 294 
+Q 922 77 1248 77 
+Q 1485 77 1632 211 
+Q 1779 346 1779 550 
+Q 1779 845 1440 1030 
+L 1094 1222 
+Q 326 1651 326 2150 
+Q 326 2522 566 2730 
+Q 806 2938 1210 2938 
+Q 1491 2938 1638 2867 
+Q 1754 2816 1818 2816 
+Q 1862 2816 1920 2880 
+L 1990 2880 
+L 2022 2010 
+L 1926 2010 
+Q 1818 2445 1654 2621 
+Q 1491 2797 1203 2797 
+Q 986 2797 854 2688 
+Q 723 2579 723 2362 
+Q 723 2253 796 2128 
+Q 870 2003 998 1926 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Regular-48"/>
+     <use xlink:href="#STIXGeneral-Regular-59" transform="translate(42.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-48" transform="translate(90.09375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-55" transform="translate(134.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-5c" transform="translate(169.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(219.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-15" transform="translate(244.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-18" transform="translate(294.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(344.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-51" transform="translate(369.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-56" transform="translate(419.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- Level-1: FPGAs -->
+    <g style="fill: #fbbf24" transform="translate(382.580006 90.72) scale(0.2232 -0.2232)">
+     <defs>
+      <path id="STIXGeneral-Bold-48" d="M 2579 806 
+L 2733 717 
+Q 2451 269 2166 89 
+Q 1882 -90 1466 -90 
+Q 890 -90 525 342 
+Q 160 774 160 1434 
+Q 160 2150 528 2588 
+Q 896 3027 1498 3027 
+Q 2029 3027 2317 2707 
+Q 2656 2336 2694 1568 
+L 1082 1568 
+Q 1101 1299 1133 1116 
+Q 1165 934 1241 748 
+Q 1318 563 1468 467 
+Q 1619 371 1843 371 
+Q 2048 371 2214 470 
+Q 2381 570 2579 806 
+z
+M 1907 1805 
+L 1907 1939 
+Q 1907 2406 1850 2528 
+Q 1773 2688 1699 2758 
+Q 1626 2829 1498 2829 
+Q 1267 2829 1158 2595 
+Q 1050 2362 1050 1805 
+L 1907 1805 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-59" d="M 3104 2950 
+L 3104 2797 
+Q 2950 2784 2886 2723 
+Q 2822 2662 2733 2445 
+L 1709 -90 
+L 1542 -90 
+L 774 1805 
+Q 474 2547 352 2707 
+Q 301 2771 134 2797 
+L 134 2950 
+L 1734 2950 
+L 1734 2797 
+L 1619 2784 
+Q 1395 2758 1395 2630 
+Q 1395 2573 1453 2432 
+L 1958 1133 
+L 2419 2298 
+Q 2490 2464 2490 2586 
+Q 2490 2701 2416 2742 
+Q 2342 2784 2138 2797 
+L 2138 2950 
+L 3104 2950 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-10" d="M 1837 1094 
+L 282 1094 
+L 282 1837 
+L 1837 1837 
+L 1837 1094 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-14" d="M 2822 0 
+L 435 0 
+L 435 154 
+Q 909 160 1049 285 
+Q 1190 410 1190 826 
+L 1190 3245 
+Q 1190 3693 960 3693 
+Q 806 3693 544 3590 
+L 416 3539 
+L 416 3706 
+L 2022 4403 
+L 2138 4403 
+L 2138 755 
+Q 2138 390 2262 275 
+Q 2387 160 2822 154 
+L 2822 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-1d" d="M 1449 2861 
+Q 1606 2701 1606 2477 
+Q 1606 2253 1446 2096 
+Q 1286 1939 1062 1939 
+Q 838 1939 681 2096 
+Q 525 2253 525 2483 
+Q 525 2707 681 2864 
+Q 838 3021 1069 3021 
+Q 1293 3021 1449 2861 
+z
+M 1446 838 
+Q 1606 678 1606 454 
+Q 1606 230 1446 73 
+Q 1286 -83 1062 -83 
+Q 832 -83 678 70 
+Q 525 224 525 454 
+Q 525 678 685 838 
+Q 845 998 1069 998 
+Q 1286 998 1446 838 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-29" d="M 3731 3034 
+L 3578 3034 
+Q 3514 3398 3437 3555 
+Q 3360 3712 3194 3859 
+Q 2906 4109 2150 4109 
+Q 1907 4109 1804 4035 
+Q 1702 3962 1702 3782 
+L 1702 2323 
+Q 2182 2323 2400 2531 
+Q 2618 2739 2682 3277 
+L 2842 3277 
+L 2842 1114 
+L 2682 1114 
+Q 2637 1670 2419 1881 
+Q 2202 2093 1702 2106 
+L 1702 646 
+Q 1702 371 1836 275 
+Q 1971 179 2406 160 
+L 2406 0 
+L 102 0 
+L 102 160 
+Q 454 198 560 294 
+Q 666 390 666 659 
+L 666 3680 
+Q 666 3955 550 4051 
+Q 435 4147 102 4166 
+L 102 4326 
+L 3731 4326 
+L 3731 3034 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-33" d="M 102 4326 
+L 2118 4326 
+Q 2938 4326 3389 4035 
+Q 3840 3744 3840 3168 
+Q 3840 2784 3625 2499 
+Q 3411 2214 3014 2067 
+Q 2810 1990 2563 1968 
+Q 2317 1946 1677 1939 
+L 1677 710 
+Q 1677 384 1766 294 
+Q 1856 205 2234 160 
+L 2234 0 
+L 102 0 
+L 102 160 
+Q 314 179 390 218 
+Q 538 275 589 409 
+Q 640 544 640 806 
+L 640 3539 
+Q 640 3910 541 4022 
+Q 442 4134 102 4166 
+L 102 4326 
+z
+M 1677 3878 
+L 1677 2163 
+Q 2278 2170 2508 2368 
+Q 2739 2566 2739 3098 
+Q 2739 3635 2566 3868 
+Q 2394 4102 1997 4102 
+Q 1677 4102 1677 3878 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-2a" d="M 4832 1837 
+L 4832 1677 
+Q 4493 1638 4387 1500 
+Q 4282 1363 4282 1037 
+L 4282 282 
+Q 3968 96 3488 -13 
+Q 3008 -122 2509 -122 
+Q 1523 -122 880 492 
+Q 237 1107 237 2118 
+Q 237 3085 873 3753 
+Q 1510 4422 2464 4422 
+Q 2912 4422 3456 4198 
+Q 3661 4109 3750 4109 
+Q 3840 4109 3901 4169 
+Q 3962 4230 4032 4403 
+L 4205 4403 
+L 4205 2899 
+L 4045 2899 
+Q 3859 3302 3740 3491 
+Q 3622 3680 3430 3853 
+Q 3027 4211 2547 4211 
+Q 1984 4211 1677 3680 
+Q 1370 3149 1370 2163 
+Q 1370 1158 1677 646 
+Q 1850 358 2080 224 
+Q 2310 90 2669 90 
+Q 3283 90 3283 634 
+L 3283 1203 
+Q 3283 1459 3158 1555 
+Q 3034 1651 2630 1677 
+L 2630 1837 
+L 4832 1837 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Bold-2f"/>
+     <use xlink:href="#STIXGeneral-Bold-48" transform="translate(66.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-59" transform="translate(109.203125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-48" transform="translate(156.90625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4f" transform="translate(201.3125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-10" transform="translate(229.109375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-14" transform="translate(262.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-1d" transform="translate(312.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(345.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-29" transform="translate(370.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-33" transform="translate(431.796875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-2a" transform="translate(492.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-24" transform="translate(568.28125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-56" transform="translate(640.484375 0)"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- decides in &lt; 2.5 µs (ATLAS), ~4 µs (CMS) -->
+    <g style="fill: #c3ccd8" transform="translate(301.871719 123.84) scale(0.18 -0.18)">
+     <defs>
+      <path id="STIXGeneral-Regular-47" d="M 3142 269 
+L 2202 -64 
+L 2176 -45 
+L 2176 365 
+Q 1869 -64 1357 -64 
+Q 826 -64 499 317 
+Q 173 698 173 1312 
+Q 173 1990 563 2467 
+Q 954 2944 1504 2944 
+Q 1850 2944 2176 2669 
+L 2176 3667 
+Q 2176 3866 2118 3930 
+Q 2061 3994 1882 3994 
+Q 1792 3994 1741 3987 
+L 1741 4090 
+Q 2323 4243 2682 4371 
+L 2714 4358 
+L 2714 730 
+Q 2714 506 2768 435 
+Q 2822 365 2995 365 
+Q 3034 365 3142 371 
+L 3142 269 
+z
+M 2176 653 
+L 2176 2125 
+Q 2176 2381 1981 2573 
+Q 1786 2765 1523 2765 
+Q 1158 2765 940 2438 
+Q 723 2112 723 1568 
+Q 723 979 963 624 
+Q 1203 269 1606 269 
+Q 1907 269 2080 474 
+Q 2176 582 2176 653 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-46" d="M 2547 998 
+L 2637 941 
+Q 2362 403 2112 205 
+Q 1786 -64 1376 -64 
+Q 845 -64 502 336 
+Q 160 736 160 1357 
+Q 160 2170 698 2618 
+Q 1094 2944 1562 2944 
+Q 1965 2944 2256 2749 
+Q 2547 2554 2547 2285 
+Q 2547 2176 2457 2096 
+Q 2368 2016 2246 2016 
+Q 2022 2016 1939 2310 
+L 1901 2451 
+Q 1850 2630 1773 2694 
+Q 1696 2758 1523 2758 
+Q 1133 2758 893 2451 
+Q 653 2144 653 1645 
+Q 653 1094 928 745 
+Q 1203 397 1645 397 
+Q 1920 397 2118 528 
+Q 2317 659 2547 998 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-4c" d="M 1152 4045 
+Q 1152 3904 1056 3811 
+Q 960 3718 819 3718 
+Q 685 3718 592 3811 
+Q 499 3904 499 4045 
+Q 499 4179 595 4275 
+Q 691 4371 826 4371 
+Q 966 4371 1059 4275 
+Q 1152 4179 1152 4045 
+z
+M 1619 0 
+L 102 0 
+L 102 96 
+Q 435 115 521 211 
+Q 608 307 608 666 
+L 608 2118 
+Q 608 2342 563 2432 
+Q 518 2522 397 2522 
+Q 243 2522 128 2490 
+L 128 2592 
+L 1120 2944 
+L 1146 2918 
+L 1146 672 
+Q 1146 314 1226 218 
+Q 1306 122 1619 96 
+L 1619 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-1f" d="M 3974 -154 
+L 358 1594 
+L 358 1658 
+L 3974 3418 
+L 3974 3002 
+L 1210 1626 
+L 3974 250 
+L 3974 -154 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-11" d="M 1158 275 
+Q 1158 134 1052 32 
+Q 947 -70 800 -70 
+Q 653 -70 550 32 
+Q 448 134 448 281 
+Q 448 429 553 534 
+Q 659 640 806 640 
+Q 947 640 1052 531 
+Q 1158 422 1158 275 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-77" d="M 2752 2880 
+L 2752 614 
+Q 2752 173 2950 173 
+Q 3072 173 3277 358 
+L 3277 301 
+Q 3110 90 2998 13 
+Q 2886 -64 2707 -64 
+Q 2515 -64 2371 89 
+Q 2227 243 2221 512 
+L 2208 512 
+Q 1894 -64 1370 -64 
+Q 1094 -64 915 48 
+Q 736 160 582 410 
+Q 589 256 704 -233 
+Q 819 -723 819 -902 
+Q 819 -1395 512 -1395 
+Q 378 -1395 304 -1257 
+Q 230 -1120 230 -902 
+Q 230 -717 307 -217 
+Q 384 282 384 346 
+L 384 2880 
+L 947 2880 
+L 947 992 
+Q 947 666 1088 499 
+Q 1229 333 1485 333 
+Q 1990 333 2189 736 
+L 2189 2880 
+L 2752 2880 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-b" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-24" d="M 4525 0 
+L 2893 0 
+L 2893 122 
+Q 3149 122 3245 179 
+Q 3334 224 3334 333 
+Q 3334 499 3213 781 
+L 2950 1382 
+L 1274 1382 
+L 979 653 
+Q 922 506 922 384 
+Q 922 237 1027 179 
+Q 1133 122 1370 122 
+L 1370 0 
+L 96 0 
+L 96 122 
+Q 365 147 486 316 
+Q 608 486 902 1190 
+L 2221 4314 
+L 2349 4314 
+L 3923 710 
+Q 4064 378 4176 262 
+Q 4288 147 4525 122 
+L 4525 0 
+z
+M 2861 1645 
+L 2118 3405 
+L 1382 1645 
+L 2861 1645 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-37" d="M 3795 3149 
+L 3642 3149 
+Q 3539 3674 3353 3821 
+Q 3168 3968 2656 3968 
+L 2278 3968 
+L 2278 710 
+Q 2278 346 2387 243 
+Q 2496 141 2893 122 
+L 2893 0 
+L 1024 0 
+L 1024 122 
+Q 1427 147 1526 256 
+Q 1626 365 1626 787 
+L 1626 3968 
+L 1242 3968 
+Q 723 3968 540 3817 
+Q 358 3667 262 3149 
+L 109 3149 
+L 154 4237 
+L 3750 4237 
+L 3795 3149 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-2f" d="M 3827 1114 
+L 3520 0 
+L 77 0 
+L 77 122 
+Q 429 141 531 256 
+Q 634 371 634 736 
+L 634 3494 
+Q 634 3872 541 3981 
+Q 448 4090 77 4115 
+L 77 4237 
+L 1888 4237 
+L 1888 4115 
+Q 1498 4090 1392 3984 
+Q 1286 3878 1286 3507 
+L 1286 538 
+Q 1286 358 1398 304 
+Q 1510 250 1862 250 
+L 2310 250 
+Q 3085 250 3392 640 
+Q 3520 813 3661 1114 
+L 3827 1114 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-36" d="M 3002 2963 
+L 2842 2963 
+Q 2733 3360 2579 3565 
+Q 2189 4064 1651 4064 
+Q 1357 4064 1181 3894 
+Q 1005 3725 1005 3456 
+Q 1005 3328 1069 3206 
+Q 1133 3085 1206 2998 
+Q 1280 2912 1465 2784 
+Q 1651 2656 1766 2589 
+Q 1882 2522 2150 2362 
+Q 2669 2061 2905 1763 
+Q 3142 1466 3142 1107 
+Q 3142 576 2771 243 
+Q 2400 -90 1837 -90 
+Q 1421 -90 1082 58 
+Q 915 128 781 128 
+Q 704 128 653 70 
+Q 602 13 602 -83 
+L 461 -83 
+L 275 1274 
+L 416 1274 
+Q 845 141 1734 141 
+Q 2074 141 2285 342 
+Q 2496 544 2496 858 
+Q 2496 1158 2310 1363 
+Q 2003 1696 1235 2106 
+Q 454 2522 454 3206 
+Q 454 3718 768 4022 
+Q 1082 4326 1568 4326 
+Q 1907 4326 2240 4186 
+Q 2413 4109 2522 4109 
+Q 2688 4109 2726 4326 
+L 2861 4326 
+L 3002 2963 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-c" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-f" d="M 531 -902 
+L 467 -781 
+Q 998 -422 998 -96 
+Q 998 -13 909 -13 
+Q 883 -13 822 -25 
+Q 762 -38 723 -38 
+Q 352 -38 352 288 
+Q 352 454 457 553 
+Q 563 653 736 653 
+Q 954 653 1101 496 
+Q 1248 339 1248 96 
+Q 1248 -198 1053 -473 
+Q 858 -749 531 -902 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-61" d="M 2982 2080 
+L 3213 1754 
+Q 3008 1453 2822 1328 
+Q 2637 1203 2413 1203 
+Q 2349 1203 2301 1206 
+Q 2253 1210 2195 1226 
+Q 2138 1242 2106 1251 
+Q 2074 1261 2006 1293 
+Q 1939 1325 1910 1337 
+Q 1882 1350 1786 1404 
+Q 1690 1459 1645 1478 
+Q 1325 1638 1024 1638 
+Q 858 1638 714 1513 
+Q 570 1389 486 1171 
+L 256 1491 
+Q 538 2048 1056 2048 
+Q 1216 2048 1350 2009 
+Q 1485 1971 1805 1830 
+Q 1818 1824 1917 1776 
+Q 2016 1728 2083 1699 
+Q 2150 1670 2249 1641 
+Q 2349 1613 2419 1613 
+Q 2618 1613 2736 1728 
+Q 2854 1843 2982 2080 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-17" d="M 3027 1069 
+L 2368 1069 
+L 2368 0 
+L 1869 0 
+L 1869 1069 
+L 77 1069 
+L 77 1478 
+L 2086 4326 
+L 2368 4326 
+L 2368 1478 
+L 3027 1478 
+L 3027 1069 
+z
+M 1869 1478 
+L 1869 3674 
+L 333 1478 
+L 1869 1478 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-26" d="M 3930 838 
+L 4051 723 
+Q 3482 -90 2304 -90 
+Q 1376 -90 794 480 
+Q 179 1082 179 2080 
+Q 179 3014 755 3661 
+Q 1357 4326 2310 4326 
+Q 2720 4326 3072 4230 
+Q 3475 4115 3514 4115 
+Q 3725 4115 3782 4326 
+L 3910 4326 
+L 3968 2874 
+L 3821 2874 
+Q 3718 3334 3488 3584 
+Q 3034 4070 2458 4070 
+Q 1747 4070 1334 3548 
+Q 922 3027 922 2182 
+Q 922 1152 1382 653 
+Q 1811 192 2522 192 
+Q 2944 192 3251 339 
+Q 3558 486 3930 838 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-30" d="M 5530 0 
+L 3738 0 
+L 3738 122 
+Q 4115 147 4214 265 
+Q 4314 384 4314 787 
+L 4314 3661 
+L 2682 0 
+L 2592 0 
+L 979 3514 
+L 979 966 
+Q 979 448 1088 294 
+Q 1197 141 1574 122 
+L 1574 0 
+L 77 0 
+L 77 122 
+Q 358 141 480 205 
+Q 602 269 650 432 
+Q 698 595 698 966 
+L 698 3514 
+Q 698 3878 589 3984 
+Q 480 4090 90 4115 
+L 90 4237 
+L 1357 4237 
+L 2835 1024 
+L 4250 4237 
+L 5523 4237 
+L 5523 4115 
+Q 5178 4109 5072 3993 
+Q 4966 3878 4966 3520 
+L 4966 717 
+Q 4966 378 5072 262 
+Q 5178 147 5530 122 
+L 5530 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Regular-47"/>
+     <use xlink:href="#STIXGeneral-Regular-48" transform="translate(50 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-46" transform="translate(94.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(138.8125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-47" transform="translate(166.609375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-48" transform="translate(216.609375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-56" transform="translate(261.015625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(299.921875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(324.921875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-51" transform="translate(352.71875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(402.71875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-1f" transform="translate(427.71875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(496.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-15" transform="translate(521.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-11" transform="translate(571.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-18" transform="translate(596.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(646.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-77" transform="translate(671.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-56" transform="translate(721.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(760.125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-b" transform="translate(785.125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-24" transform="translate(818.421875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-37" transform="translate(885.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-2f" transform="translate(946.3125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-24" transform="translate(1007.3125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-36" transform="translate(1079.515625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-c" transform="translate(1135.109375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-f" transform="translate(1168.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(1193.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-61" transform="translate(1218.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-17" transform="translate(1272.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(1322.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-77" transform="translate(1347.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-56" transform="translate(1397.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(1436.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-b" transform="translate(1461.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-26" transform="translate(1494.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-30" transform="translate(1561.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-36" transform="translate(1650.3125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-c" transform="translate(1705.90625 0)"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- software trigger -->
+    <g style="fill: #7dd3fc" transform="translate(754.351575 90.72) scale(0.2232 -0.2232)">
+     <defs>
+      <path id="STIXGeneral-Bold-49" d="M 90 2950 
+L 454 2950 
+Q 454 3789 710 4096 
+Q 979 4422 1574 4422 
+Q 1984 4422 2237 4243 
+Q 2490 4064 2490 3782 
+Q 2490 3603 2381 3488 
+Q 2272 3373 2093 3373 
+Q 1933 3373 1821 3481 
+Q 1709 3590 1709 3738 
+Q 1709 3866 1779 3971 
+Q 1850 4077 1850 4102 
+Q 1850 4224 1664 4224 
+Q 1491 4224 1417 4112 
+Q 1344 4000 1344 3718 
+L 1344 2950 
+L 1894 2950 
+L 1894 2669 
+L 1344 2669 
+L 1344 685 
+Q 1344 365 1440 262 
+Q 1536 160 1869 154 
+L 1869 0 
+L 90 0 
+L 90 154 
+Q 307 179 380 259 
+Q 454 339 454 557 
+L 454 2669 
+L 90 2669 
+L 90 2950 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-57" d="M 1965 717 
+L 2125 646 
+Q 1926 250 1712 86 
+Q 1498 -77 1178 -77 
+Q 845 -77 653 105 
+Q 461 288 461 608 
+L 461 2669 
+L 122 2669 
+L 122 2842 
+Q 435 3053 646 3299 
+Q 858 3546 1190 4032 
+L 1350 4032 
+L 1350 2950 
+L 1958 2950 
+L 1958 2669 
+L 1350 2669 
+L 1350 762 
+Q 1350 378 1600 378 
+Q 1786 378 1965 717 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-5a" d="M 4525 2950 
+L 4525 2797 
+Q 4403 2771 4336 2707 
+Q 4269 2643 4205 2477 
+L 3213 -90 
+L 3066 -90 
+L 2413 1894 
+L 1613 -90 
+L 1459 -90 
+L 512 2304 
+Q 390 2605 329 2688 
+Q 269 2771 147 2797 
+L 147 2950 
+L 1568 2950 
+L 1568 2797 
+Q 1325 2765 1325 2618 
+Q 1325 2541 1574 1882 
+L 1862 1126 
+L 2298 2221 
+Q 2272 2298 2259 2342 
+Q 2170 2656 2118 2717 
+Q 2067 2778 1882 2797 
+L 1882 2950 
+L 3379 2950 
+L 3379 2797 
+Q 3200 2784 3136 2752 
+Q 3072 2720 3072 2643 
+Q 3072 2554 3245 1965 
+Q 3392 1459 3462 1152 
+L 3686 1754 
+Q 3968 2509 3968 2573 
+Q 3968 2682 3904 2730 
+Q 3840 2778 3661 2797 
+L 3661 2950 
+L 4525 2950 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-44" d="M 3027 410 
+L 3123 275 
+Q 2784 -90 2406 -90 
+Q 2170 -90 2051 9 
+Q 1933 109 1882 352 
+Q 1395 -90 864 -90 
+Q 544 -90 352 80 
+Q 160 250 160 589 
+Q 160 1018 589 1306 
+Q 909 1517 1875 1792 
+L 1875 2227 
+Q 1875 2541 1756 2681 
+Q 1638 2822 1357 2822 
+Q 1178 2822 1059 2758 
+Q 941 2694 941 2586 
+Q 941 2515 1011 2438 
+Q 1133 2291 1133 2170 
+Q 1133 2003 1011 1894 
+Q 890 1786 698 1786 
+Q 499 1786 390 1901 
+Q 282 2016 282 2221 
+Q 282 2598 618 2812 
+Q 954 3027 1504 3027 
+Q 2093 3027 2425 2803 
+Q 2758 2579 2758 2170 
+L 2758 499 
+Q 2758 320 2893 320 
+Q 2938 320 2963 346 
+L 3027 410 
+z
+M 1875 621 
+L 1875 1568 
+Q 1094 1350 1094 794 
+Q 1094 589 1187 477 
+Q 1280 365 1427 365 
+Q 1696 365 1875 621 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-55" d="M 1395 2950 
+L 1395 2426 
+Q 1619 2752 1817 2889 
+Q 2016 3027 2259 3027 
+Q 2483 3027 2630 2883 
+Q 2778 2739 2778 2522 
+Q 2778 2330 2666 2208 
+Q 2554 2086 2374 2086 
+Q 2138 2086 1990 2330 
+Q 1901 2477 1811 2477 
+Q 1645 2477 1533 2285 
+Q 1421 2093 1421 1811 
+L 1421 678 
+Q 1421 371 1507 272 
+Q 1594 173 1882 154 
+L 1882 0 
+L 186 0 
+L 186 154 
+Q 397 192 464 265 
+Q 531 339 531 538 
+L 531 2387 
+Q 531 2611 460 2688 
+Q 390 2765 179 2797 
+L 179 2950 
+L 1395 2950 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-4a" d="M 1626 435 
+L 1958 435 
+Q 2477 435 2784 227 
+Q 3091 19 3091 -333 
+Q 3091 -787 2652 -1052 
+Q 2214 -1318 1421 -1318 
+Q 179 -1318 179 -730 
+Q 179 -339 794 -250 
+Q 493 -141 381 -25 
+Q 269 90 269 275 
+Q 269 557 454 733 
+Q 640 909 1030 1024 
+Q 678 1120 457 1382 
+Q 237 1645 237 1997 
+Q 237 2464 598 2745 
+Q 960 3027 1536 3027 
+Q 1869 3027 2253 2886 
+L 3078 2886 
+L 3078 2547 
+L 2566 2547 
+Q 2822 2317 2822 1920 
+Q 2822 1318 2234 1075 
+Q 2080 1011 1971 998 
+Q 1862 986 1421 986 
+Q 1229 986 1104 899 
+Q 979 813 979 672 
+Q 979 538 1113 486 
+Q 1248 435 1626 435 
+z
+M 1958 1997 
+Q 1958 2445 1859 2637 
+Q 1760 2829 1529 2829 
+Q 1299 2829 1206 2643 
+Q 1114 2458 1114 1990 
+Q 1114 1542 1210 1353 
+Q 1306 1165 1536 1165 
+Q 1766 1165 1862 1353 
+Q 1958 1542 1958 1997 
+z
+M 2016 -333 
+L 966 -333 
+Q 832 -442 787 -512 
+Q 742 -582 742 -685 
+Q 742 -1114 1600 -1114 
+Q 2061 -1114 2323 -995 
+Q 2586 -877 2586 -691 
+Q 2586 -333 2016 -333 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Bold-56"/>
+     <use xlink:href="#STIXGeneral-Bold-52" transform="translate(38.90625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-49" transform="translate(88.90625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-57" transform="translate(121.90625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-5a" transform="translate(155.203125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-44" transform="translate(225.3125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-55" transform="translate(275.3125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-48" transform="translate(318.71875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(363.125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-57" transform="translate(388.125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-55" transform="translate(421.421875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4c" transform="translate(466.53125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4a" transform="translate(494.328125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4a" transform="translate(544.328125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-48" transform="translate(592.625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-55" transform="translate(637.03125 0)"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- a farm of CPUs -->
+    <g style="fill: #c3ccd8" transform="translate(774.202031 123.84) scale(0.18 -0.18)">
+     <defs>
+      <path id="STIXGeneral-Regular-44" d="M 2829 422 
+L 2829 243 
+Q 2586 -64 2253 -64 
+Q 1888 -64 1843 403 
+L 1837 403 
+Q 1427 -64 909 -64 
+Q 608 -64 422 112 
+Q 237 288 237 602 
+Q 237 1050 685 1350 
+Q 992 1555 1837 1869 
+L 1837 2214 
+Q 1837 2502 1699 2646 
+Q 1562 2790 1338 2790 
+Q 1146 2790 1018 2697 
+Q 890 2605 890 2477 
+Q 890 2419 909 2348 
+Q 928 2278 928 2208 
+Q 928 2112 841 2029 
+Q 755 1946 634 1946 
+Q 525 1946 441 2029 
+Q 358 2112 358 2240 
+Q 358 2547 685 2752 
+Q 986 2944 1421 2944 
+Q 1939 2944 2176 2656 
+Q 2291 2522 2323 2384 
+Q 2355 2246 2355 1946 
+L 2355 723 
+Q 2355 301 2554 301 
+Q 2682 301 2829 422 
+z
+M 1837 813 
+L 1837 1715 
+Q 1248 1510 1018 1293 
+Q 800 1094 800 800 
+Q 800 557 921 432 
+Q 1043 307 1242 307 
+Q 1453 307 1613 410 
+Q 1747 506 1792 589 
+Q 1837 672 1837 813 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-49" d="M 134 2880 
+L 659 2880 
+Q 666 3264 710 3478 
+Q 755 3693 883 3910 
+Q 1152 4371 1786 4371 
+Q 2074 4371 2262 4259 
+Q 2451 4147 2451 3974 
+Q 2451 3866 2374 3789 
+Q 2298 3712 2182 3712 
+Q 2029 3712 1894 3942 
+Q 1741 4192 1555 4192 
+Q 1197 4192 1197 3622 
+L 1197 2880 
+L 1978 2880 
+L 1978 2675 
+L 1197 2675 
+L 1197 666 
+Q 1197 307 1299 208 
+Q 1402 109 1792 96 
+L 1792 0 
+L 128 0 
+L 128 96 
+Q 474 115 566 214 
+Q 659 314 659 666 
+L 659 2675 
+L 134 2675 
+L 134 2880 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-50" d="M 4960 0 
+L 3565 0 
+L 3565 96 
+Q 3834 122 3907 208 
+Q 3981 294 3981 576 
+L 3981 1894 
+Q 3981 2278 3869 2444 
+Q 3757 2611 3488 2611 
+Q 3264 2611 3107 2521 
+Q 2950 2432 2803 2221 
+L 2803 608 
+Q 2803 301 2896 201 
+Q 2989 102 3264 96 
+L 3264 0 
+L 1830 0 
+L 1830 96 
+Q 2112 115 2189 188 
+Q 2266 262 2266 550 
+L 2266 1901 
+Q 2266 2611 1850 2611 
+Q 1670 2611 1468 2531 
+Q 1267 2451 1171 2336 
+Q 1088 2240 1088 2227 
+L 1088 448 
+Q 1088 243 1177 176 
+Q 1267 109 1523 96 
+L 1523 0 
+L 102 0 
+L 102 96 
+Q 371 102 460 195 
+Q 550 288 550 563 
+L 550 2150 
+Q 550 2387 499 2480 
+Q 448 2573 326 2573 
+Q 230 2573 122 2547 
+L 122 2656 
+Q 557 2778 1011 2944 
+L 1062 2925 
+L 1062 2451 
+L 1075 2451 
+Q 1363 2752 1584 2848 
+Q 1805 2944 2054 2944 
+Q 2560 2944 2733 2406 
+Q 3232 2944 3776 2944 
+Q 4518 2944 4518 1792 
+L 4518 493 
+Q 4518 282 4582 202 
+Q 4646 122 4794 109 
+L 4960 96 
+L 4960 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-52" d="M 3008 1478 
+Q 3008 806 2608 371 
+Q 2208 -64 1568 -64 
+Q 979 -64 582 368 
+Q 186 800 186 1459 
+Q 186 2125 582 2534 
+Q 979 2944 1626 2944 
+Q 2221 2944 2614 2537 
+Q 3008 2131 3008 1478 
+z
+M 2432 1306 
+Q 2432 2035 2112 2445 
+Q 1856 2765 1504 2765 
+Q 1171 2765 966 2493 
+Q 762 2221 762 1747 
+Q 762 928 1101 435 
+Q 1318 115 1677 115 
+Q 2029 115 2230 432 
+Q 2432 749 2432 1306 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-33" d="M 102 4237 
+L 1760 4237 
+Q 2669 4237 3149 3834 
+Q 3469 3565 3469 3072 
+Q 3469 2560 3104 2234 
+Q 2835 1990 2553 1916 
+Q 2272 1843 1734 1843 
+Q 1549 1843 1293 1862 
+L 1293 717 
+Q 1293 352 1398 246 
+Q 1504 141 1894 122 
+L 1894 0 
+L 102 0 
+L 102 122 
+Q 474 147 557 256 
+Q 640 365 640 781 
+L 640 3526 
+Q 640 3885 547 3987 
+Q 454 4090 102 4115 
+L 102 4237 
+z
+M 1293 3770 
+L 1293 2118 
+Q 1510 2099 1683 2099 
+Q 2202 2099 2486 2352 
+Q 2771 2605 2771 3040 
+Q 2771 3558 2476 3779 
+Q 2182 4000 1517 4000 
+Q 1382 4000 1337 3952 
+Q 1293 3904 1293 3770 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-38" d="M 4512 4237 
+L 4512 4115 
+Q 4122 4077 4016 3926 
+Q 3910 3776 3910 3302 
+L 3910 1670 
+Q 3910 1178 3840 896 
+Q 3770 614 3565 378 
+Q 3155 -90 2272 -90 
+Q 1574 -90 1184 205 
+Q 666 589 666 1594 
+L 666 3578 
+Q 666 3898 566 3994 
+Q 467 4090 90 4115 
+L 90 4237 
+L 1901 4237 
+L 1901 4115 
+Q 1517 4083 1417 3977 
+Q 1318 3872 1318 3514 
+L 1318 1517 
+Q 1318 1101 1369 877 
+Q 1421 653 1600 480 
+Q 1901 192 2419 192 
+Q 3066 192 3392 570 
+Q 3539 749 3584 963 
+Q 3629 1178 3629 1600 
+L 3629 3283 
+Q 3629 3782 3520 3936 
+Q 3411 4090 3027 4115 
+L 3027 4237 
+L 4512 4237 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Regular-44"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(44.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-49" transform="translate(69.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-44" transform="translate(100.109375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-55" transform="translate(144.515625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-50" transform="translate(179.8125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(257.609375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-52" transform="translate(282.609375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-49" transform="translate(332.609375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(365.90625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-26" transform="translate(390.90625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-33" transform="translate(457.609375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-38" transform="translate(513.3125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-56" transform="translate(585.515625 0)"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- disk -->
+    <g style="fill: #f2f5f9" transform="translate(1049.347406 90.72) scale(0.2232 -0.2232)">
+     <defs>
+      <path id="STIXGeneral-Bold-47" d="M 3418 128 
+L 3021 77 
+Q 2496 6 2170 -83 
+L 2170 333 
+Q 1946 96 1760 3 
+Q 1574 -90 1318 -90 
+Q 813 -90 486 332 
+Q 160 755 160 1414 
+Q 160 2112 509 2569 
+Q 858 3027 1389 3027 
+Q 1606 3027 1776 2940 
+Q 1946 2854 2150 2630 
+L 2150 3802 
+Q 2150 4026 2067 4086 
+Q 1984 4147 1664 4173 
+L 1664 4326 
+L 3040 4326 
+L 3040 646 
+Q 3040 442 3120 365 
+Q 3200 288 3418 275 
+L 3418 128 
+z
+M 2150 717 
+L 2150 2272 
+Q 2080 2458 1945 2563 
+Q 1811 2669 1651 2669 
+Q 1107 2669 1107 1466 
+Q 1107 269 1606 269 
+Q 1837 269 2029 506 
+Q 2150 666 2150 717 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-4e" d="M 3475 0 
+L 1978 0 
+L 1978 154 
+Q 2246 166 2246 275 
+Q 2246 352 2093 563 
+L 1485 1421 
+L 1338 1267 
+L 1338 538 
+Q 1338 314 1392 250 
+Q 1446 186 1670 154 
+L 1670 0 
+L 141 0 
+L 141 154 
+Q 448 179 448 538 
+L 448 3802 
+Q 448 4147 141 4173 
+L 141 4326 
+L 1338 4326 
+L 1338 1568 
+L 2157 2387 
+Q 2291 2522 2291 2630 
+Q 2291 2746 2067 2778 
+L 1914 2803 
+L 1914 2950 
+L 3283 2950 
+L 3283 2803 
+Q 2982 2765 2768 2617 
+Q 2554 2470 2074 1965 
+L 3315 250 
+Q 3386 154 3475 154 
+L 3475 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Bold-47"/>
+     <use xlink:href="#STIXGeneral-Bold-4c" transform="translate(55.59375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-56" transform="translate(83.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4e" transform="translate(122.296875 0)"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- 40 MHz -->
+    <g style="fill: #f2f5f9" transform="translate(201.0723 84.96) scale(0.1728 -0.1728)">
+     <defs>
+      <path id="SpaceMono-Bold-208" d="M 2240 0 
+L 2240 845 
+L 243 845 
+L 243 2010 
+L 1485 4480 
+L 3085 4480 
+L 3085 1651 
+L 3738 1651 
+L 3738 845 
+L 3085 845 
+L 3085 0 
+L 2240 0 
+z
+M 973 1651 
+L 2240 1651 
+L 2240 4058 
+L 2125 4058 
+L 973 1766 
+L 973 1651 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceMono-Bold-204" d="M 1958 -90 
+Q 1190 -90 748 380 
+Q 307 851 307 1741 
+L 307 2739 
+Q 307 3603 748 4086 
+Q 1190 4570 1958 4570 
+Q 2726 4570 3168 4086 
+Q 3610 3603 3610 2739 
+L 3610 1741 
+Q 3610 851 3168 380 
+Q 2726 -90 1958 -90 
+z
+M 1958 678 
+Q 2419 678 2592 960 
+Q 2765 1242 2765 1690 
+L 2765 2790 
+Q 2765 3072 2681 3302 
+Q 2598 3533 2422 3667 
+Q 2246 3802 1958 3802 
+Q 1670 3802 1491 3667 
+Q 1312 3533 1232 3302 
+Q 1152 3072 1152 2790 
+L 1152 1690 
+Q 1152 1242 1325 960 
+Q 1498 678 1958 678 
+z
+M 1958 1702 
+Q 1741 1702 1581 1862 
+Q 1421 2022 1421 2240 
+Q 1421 2458 1581 2618 
+Q 1741 2778 1958 2778 
+Q 2176 2778 2336 2618 
+Q 2496 2458 2496 2240 
+Q 2496 2022 2336 1862 
+Q 2176 1702 1958 1702 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceMono-Bold-24a" transform="scale(0.015625)"/>
+      <path id="SpaceMono-Bold-61" d="M 141 0 
+L 141 4480 
+L 1626 4480 
+L 1882 1114 
+L 1882 461 
+L 2035 461 
+L 2035 1114 
+L 2291 4480 
+L 3776 4480 
+L 3776 0 
+L 3008 0 
+L 3008 2995 
+L 3085 4019 
+L 2931 4019 
+L 2598 0 
+L 1331 0 
+L 986 4019 
+L 832 4019 
+L 909 2995 
+L 909 0 
+L 141 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceMono-Bold-42" d="M 390 0 
+L 390 4480 
+L 1235 4480 
+L 1235 2650 
+L 2682 2650 
+L 2682 4480 
+L 3526 4480 
+L 3526 0 
+L 2682 0 
+L 2682 1843 
+L 1235 1843 
+L 1235 0 
+L 390 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceMono-Bold-1b2" d="M 582 0 
+L 582 1344 
+L 2579 2317 
+L 2579 2432 
+L 621 2432 
+L 621 3174 
+L 3270 3174 
+L 3270 1869 
+L 1274 883 
+L 1274 768 
+L 3347 768 
+L 3347 0 
+L 582 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceMono-Bold-208"/>
+     <use xlink:href="#SpaceMono-Bold-204" transform="translate(61.203125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-24a" transform="translate(122.40625 0)"/>
+     <use xlink:href="#SpaceMono-Bold-61" transform="translate(183.609375 0)"/>
+     <use xlink:href="#SpaceMono-Bold-42" transform="translate(244.8125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-1b2" transform="translate(306.015625 0)"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <!-- 100 kHz -->
+    <g style="fill: #f2f5f9" transform="translate(646.98435 84.96) scale(0.1728 -0.1728)">
+     <defs>
+      <path id="SpaceMono-Bold-205" d="M 422 0 
+L 422 806 
+L 1690 806 
+L 1690 4058 
+L 1574 4058 
+L 1152 2522 
+L 346 2522 
+L 346 2598 
+L 883 4480 
+L 2534 4480 
+L 2534 806 
+L 3648 806 
+L 3648 0 
+L 422 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceMono-Bold-135" d="M 755 0 
+L 755 4480 
+L 1562 4480 
+L 1562 2010 
+L 1715 2010 
+L 2560 3174 
+L 3443 3174 
+L 3443 3136 
+L 2419 1683 
+L 2419 1568 
+L 3546 38 
+L 3546 0 
+L 2624 0 
+L 1715 1242 
+L 1562 1242 
+L 1562 0 
+L 755 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceMono-Bold-205"/>
+     <use xlink:href="#SpaceMono-Bold-204" transform="translate(61.203125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-204" transform="translate(122.40625 0)"/>
+     <use xlink:href="#SpaceMono-Bold-24a" transform="translate(183.609375 0)"/>
+     <use xlink:href="#SpaceMono-Bold-135" transform="translate(244.8125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-42" transform="translate(306.015625 0)"/>
+     <use xlink:href="#SpaceMono-Bold-1b2" transform="translate(367.21875 0)"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- ~3 kHz -->
+    <g style="fill: #f2f5f9" transform="translate(945.0723 84.96) scale(0.1728 -0.1728)">
+     <defs>
+      <path id="SpaceMono-Bold-2bb" d="M 698 1261 
+L 250 1856 
+L 1024 2445 
+Q 1133 2534 1277 2601 
+Q 1421 2669 1594 2669 
+Q 1818 2669 1949 2592 
+Q 2080 2515 2144 2406 
+Q 2221 2285 2272 2233 
+Q 2323 2182 2413 2182 
+Q 2477 2182 2537 2220 
+Q 2598 2259 2662 2304 
+L 3213 2707 
+L 3661 2112 
+L 2886 1523 
+Q 2778 1440 2634 1369 
+Q 2490 1299 2317 1299 
+Q 2099 1299 1968 1379 
+Q 1837 1459 1766 1562 
+Q 1690 1690 1638 1738 
+Q 1587 1786 1498 1786 
+Q 1434 1786 1373 1750 
+Q 1312 1715 1248 1664 
+L 698 1261 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceMono-Bold-207" d="M 2022 -90 
+Q 1517 -90 1145 121 
+Q 774 333 572 678 
+Q 371 1024 371 1434 
+L 371 1702 
+L 1216 1702 
+L 1216 1472 
+Q 1216 1165 1417 941 
+Q 1619 717 2010 717 
+Q 2349 717 2531 893 
+Q 2714 1069 2714 1344 
+Q 2714 1645 2518 1782 
+Q 2323 1920 2022 1920 
+L 1523 1920 
+L 1523 3251 
+L 2637 3558 
+L 2637 3674 
+L 410 3674 
+L 410 4480 
+L 3328 4480 
+L 3328 3072 
+L 2138 2726 
+L 2138 2611 
+L 2291 2611 
+Q 2611 2611 2902 2476 
+Q 3194 2342 3376 2073 
+Q 3558 1805 3558 1395 
+L 3558 1318 
+Q 3558 922 3382 602 
+Q 3206 282 2864 96 
+Q 2522 -90 2022 -90 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceMono-Bold-2bb"/>
+     <use xlink:href="#SpaceMono-Bold-207" transform="translate(61.203125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-24a" transform="translate(122.40625 0)"/>
+     <use xlink:href="#SpaceMono-Bold-135" transform="translate(183.609375 0)"/>
+     <use xlink:href="#SpaceMono-Bold-42" transform="translate(244.8125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-1b2" transform="translate(306.015625 0)"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- L H C B ,   S I N C E   2 0 2 2 -->
+    <g style="fill: #8b97a6" transform="translate(28.8 262.08) scale(0.1656 -0.1656)">
+     <defs>
+      <path id="STIXGeneral-Bold-2b" d="M 4858 0 
+L 2688 0 
+L 2688 160 
+Q 3034 198 3146 291 
+Q 3258 384 3258 627 
+L 3258 2086 
+L 1715 2086 
+L 1715 627 
+Q 1715 371 1824 284 
+Q 1933 198 2285 160 
+L 2285 0 
+L 134 0 
+L 134 160 
+Q 474 205 576 291 
+Q 678 378 678 627 
+L 678 3693 
+Q 678 3955 569 4044 
+Q 461 4134 134 4166 
+L 134 4326 
+L 2285 4326 
+L 2285 4166 
+Q 1946 4141 1830 4048 
+Q 1715 3955 1715 3693 
+L 1715 2387 
+L 3258 2387 
+L 3258 3693 
+Q 3258 3955 3142 4048 
+Q 3027 4141 2688 4166 
+L 2688 4326 
+L 4858 4326 
+L 4858 4166 
+Q 4531 4141 4412 4045 
+Q 4294 3949 4294 3693 
+L 4294 627 
+Q 4294 378 4400 291 
+Q 4506 205 4858 160 
+L 4858 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-25" d="M 2726 2336 
+L 2726 2330 
+Q 3270 2259 3616 1955 
+Q 3962 1651 3962 1203 
+Q 3962 672 3501 336 
+Q 3040 0 2208 0 
+L 102 0 
+L 102 160 
+Q 454 198 560 294 
+Q 666 390 666 659 
+L 666 3648 
+Q 666 3930 547 4035 
+Q 429 4141 102 4166 
+L 102 4326 
+L 2131 4326 
+Q 2906 4326 3325 4060 
+Q 3744 3795 3744 3302 
+Q 3744 2925 3507 2685 
+Q 3270 2445 2726 2336 
+z
+M 1690 3789 
+L 1690 2387 
+Q 2272 2387 2480 2579 
+Q 2688 2771 2688 3258 
+Q 2688 4134 2054 4134 
+Q 1862 4134 1776 4054 
+Q 1690 3974 1690 3789 
+z
+M 1690 2195 
+L 1690 627 
+Q 1690 397 1786 301 
+Q 1882 205 2093 205 
+Q 2464 205 2662 461 
+Q 2861 717 2861 1203 
+Q 2861 2195 1856 2195 
+L 1690 2195 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-f" d="M 365 -1152 
+L 294 -1011 
+Q 992 -525 992 -160 
+Q 992 -26 870 -26 
+Q 851 -26 800 -32 
+Q 749 -38 717 -38 
+Q 512 -38 381 96 
+Q 250 230 250 448 
+Q 250 698 397 845 
+Q 544 992 787 992 
+Q 1088 992 1257 793 
+Q 1427 595 1427 250 
+Q 1427 -595 365 -1152 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-2c" d="M 2368 0 
+L 128 0 
+L 128 160 
+Q 493 192 608 288 
+Q 723 384 723 678 
+L 723 3686 
+Q 723 3949 601 4045 
+Q 480 4141 128 4166 
+L 128 4326 
+L 2368 4326 
+L 2368 4166 
+Q 2010 4154 1885 4054 
+Q 1760 3955 1760 3686 
+L 1760 678 
+Q 1760 371 1878 278 
+Q 1997 186 2368 160 
+L 2368 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-28" d="M 4102 1331 
+L 3846 0 
+L 102 0 
+L 102 160 
+Q 448 198 557 294 
+Q 666 390 666 646 
+L 666 3712 
+Q 666 3955 550 4051 
+Q 435 4147 102 4166 
+L 102 4326 
+L 3795 4326 
+L 3795 3040 
+L 3635 3040 
+Q 3526 3680 3216 3894 
+Q 2906 4109 2118 4109 
+Q 1875 4109 1788 4032 
+Q 1702 3955 1702 3763 
+L 1702 2323 
+Q 2221 2330 2451 2531 
+Q 2682 2733 2739 3277 
+L 2906 3277 
+L 2906 1114 
+L 2739 1114 
+Q 2694 1677 2464 1891 
+Q 2234 2106 1702 2106 
+L 1702 557 
+Q 1702 352 1814 275 
+Q 1926 198 2234 198 
+Q 2982 198 3398 544 
+Q 3558 672 3667 838 
+Q 3776 1005 3923 1331 
+L 4102 1331 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-15" d="M 3059 1350 
+L 2765 0 
+L 109 0 
+L 109 147 
+Q 806 890 1078 1213 
+Q 1350 1536 1594 1914 
+Q 1920 2413 1920 2861 
+Q 1920 3206 1721 3440 
+Q 1523 3674 1158 3674 
+Q 666 3674 378 3098 
+L 198 3098 
+Q 634 4403 1626 4403 
+Q 2150 4403 2470 4086 
+Q 2790 3770 2790 3232 
+Q 2790 2528 2061 1837 
+L 1024 851 
+L 1920 851 
+Q 2438 851 2608 934 
+Q 2778 1018 2899 1350 
+L 3059 1350 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-13" d="M 3046 2157 
+Q 3046 1152 2643 534 
+Q 2240 -83 1606 -83 
+Q 973 -83 563 531 
+Q 154 1146 154 2138 
+Q 154 2464 198 2774 
+Q 243 3085 355 3385 
+Q 467 3686 630 3907 
+Q 794 4128 1050 4265 
+Q 1306 4403 1619 4403 
+Q 2099 4403 2435 4054 
+Q 2771 3706 2908 3216 
+Q 3046 2726 3046 2157 
+z
+M 2035 1434 
+L 2035 2874 
+Q 2035 3584 1932 3904 
+Q 1830 4224 1593 4224 
+Q 1357 4224 1261 3913 
+Q 1165 3603 1165 2874 
+L 1165 1434 
+Q 1165 717 1267 406 
+Q 1370 96 1606 96 
+Q 1843 96 1939 403 
+Q 2035 710 2035 1434 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Bold-2f"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(66.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-2b" transform="translate(83.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(161.203125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-26" transform="translate(177.90625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(250.109375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-25" transform="translate(266.8125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(333.515625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-f" transform="translate(350.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(375.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(400.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(425.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-36" transform="translate(450.21875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(505.8125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-2c" transform="translate(522.515625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(561.421875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-31" transform="translate(578.125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(650.328125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-26" transform="translate(667.03125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(739.234375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-28" transform="translate(755.9375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(822.640625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(847.640625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(872.640625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-15" transform="translate(897.640625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(947.640625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-13" transform="translate(964.34375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(1014.34375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-15" transform="translate(1031.046875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-6b1" transform="translate(1081.046875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-15" transform="translate(1097.75 0)"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <!-- collisions -->
+    <g style="fill: #f2f5f9" transform="translate(68.1876 321.12) scale(0.2232 -0.2232)">
+     <use xlink:href="#STIXGeneral-Bold-46"/>
+     <use xlink:href="#STIXGeneral-Bold-52" transform="translate(44.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4f" transform="translate(94.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4f" transform="translate(122.203125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4c" transform="translate(150 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-56" transform="translate(177.796875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4c" transform="translate(216.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-52" transform="translate(244.5 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-51" transform="translate(294.5 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-56" transform="translate(350.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- every 25 ns -->
+    <g style="fill: #c3ccd8" transform="translate(70.308281 354.24) scale(0.18 -0.18)">
+     <use xlink:href="#STIXGeneral-Regular-48"/>
+     <use xlink:href="#STIXGeneral-Regular-59" transform="translate(42.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-48" transform="translate(90.09375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-55" transform="translate(134.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-5c" transform="translate(169.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(219.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-15" transform="translate(244.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-18" transform="translate(294.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(344.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-51" transform="translate(369.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-56" transform="translate(419.890625 0)"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- HLT1: ~500 GPUs -->
+    <g style="fill: #7dd3fc" transform="translate(370.236 321.12) scale(0.2232 -0.2232)">
+     <defs>
+      <path id="STIXGeneral-Bold-61" d="M 2912 2131 
+L 3142 1683 
+Q 2925 1382 2745 1257 
+Q 2566 1133 2342 1133 
+Q 2080 1133 1683 1344 
+Q 1280 1568 960 1568 
+Q 627 1568 416 1107 
+L 186 1555 
+Q 352 1843 534 1974 
+Q 717 2106 973 2106 
+Q 1235 2106 1830 1837 
+Q 2214 1670 2349 1670 
+Q 2637 1670 2912 2131 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-18" d="M 3008 4326 
+L 2720 3514 
+L 954 3514 
+L 813 2995 
+Q 1478 2957 1779 2867 
+Q 2304 2720 2595 2358 
+Q 2886 1997 2886 1498 
+Q 2886 800 2384 374 
+Q 1882 -51 1082 -51 
+Q 666 -51 403 115 
+Q 141 282 141 512 
+Q 141 678 253 790 
+Q 365 902 531 902 
+Q 826 902 1171 608 
+Q 1485 339 1747 339 
+Q 2016 339 2201 528 
+Q 2387 717 2387 1005 
+Q 2387 1331 2153 1584 
+Q 1920 1837 1478 1978 
+Q 1165 2074 326 2118 
+L 947 4326 
+L 3008 4326 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Bold-38" d="M 4486 4326 
+L 4486 4166 
+Q 4179 4122 4083 4013 
+Q 3987 3904 3987 3622 
+L 3987 1613 
+Q 3987 614 3501 230 
+Q 3066 -122 2323 -122 
+Q 1581 -122 1139 224 
+Q 864 442 745 730 
+Q 627 1018 627 1478 
+L 627 3552 
+Q 627 3930 537 4032 
+Q 448 4134 102 4166 
+L 102 4326 
+L 2253 4326 
+L 2253 4166 
+Q 1869 4134 1757 4019 
+Q 1645 3904 1645 3520 
+L 1645 1485 
+Q 1645 192 2579 192 
+Q 3706 192 3706 1613 
+L 3706 3533 
+Q 3706 3878 3574 4006 
+Q 3443 4134 3085 4166 
+L 3085 4326 
+L 4486 4326 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Bold-2b"/>
+     <use xlink:href="#STIXGeneral-Bold-2f" transform="translate(77.796875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-37" transform="translate(138 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-14" transform="translate(204.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-1d" transform="translate(254.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(288 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-61" transform="translate(313 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-18" transform="translate(365 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-13" transform="translate(415 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-13" transform="translate(465 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(515 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-2a" transform="translate(540 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-33" transform="translate(617.796875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-38" transform="translate(678.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-56" transform="translate(751.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- every event, about 5 TB/s -->
+    <g style="fill: #c3ccd8" transform="translate(366.249844 354.24) scale(0.18 -0.18)">
+     <defs>
+      <path id="STIXGeneral-Regular-57" d="M 1702 493 
+L 1786 422 
+Q 1478 -64 1011 -64 
+Q 448 -64 448 749 
+L 448 2675 
+L 109 2675 
+Q 83 2694 83 2720 
+Q 83 2771 192 2842 
+Q 435 2982 813 3526 
+Q 826 3546 874 3606 
+Q 922 3667 941 3706 
+Q 986 3706 986 3622 
+L 986 2880 
+L 1632 2880 
+L 1632 2675 
+L 986 2675 
+L 986 845 
+Q 986 538 1062 403 
+Q 1139 269 1318 269 
+Q 1510 269 1702 493 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-45" d="M 979 4358 
+L 979 2406 
+Q 1082 2650 1315 2797 
+Q 1549 2944 1843 2944 
+Q 2349 2944 2672 2541 
+Q 2995 2138 2995 1536 
+Q 2995 832 2566 384 
+Q 2138 -64 1498 -64 
+Q 1107 -64 774 67 
+Q 442 198 442 358 
+L 442 3622 
+Q 442 3859 384 3926 
+Q 326 3994 128 3994 
+Q 83 3994 19 3981 
+L 19 4090 
+L 211 4147 
+Q 864 4346 947 4371 
+L 979 4358 
+z
+M 979 2035 
+L 979 474 
+Q 979 326 1161 233 
+Q 1344 141 1600 141 
+Q 1978 141 2195 416 
+Q 2432 710 2432 1261 
+Q 2432 1888 2182 2240 
+Q 1971 2541 1613 2541 
+Q 1357 2541 1168 2390 
+Q 979 2240 979 2035 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-58" d="M 3072 320 
+L 3072 230 
+Q 2573 96 2195 -58 
+L 2163 -38 
+L 2163 486 
+L 2150 486 
+Q 1747 -64 1235 -64 
+Q 870 -64 662 160 
+Q 454 384 454 755 
+L 454 2362 
+Q 454 2598 371 2688 
+Q 288 2778 58 2790 
+L 58 2880 
+L 992 2880 
+L 992 813 
+Q 992 595 1123 451 
+Q 1254 307 1446 307 
+Q 1760 307 1984 506 
+Q 2067 582 2099 649 
+Q 2131 717 2131 877 
+L 2131 2355 
+Q 2131 2605 2041 2678 
+Q 1952 2752 1658 2771 
+L 1658 2880 
+L 2669 2880 
+L 2669 685 
+Q 2669 461 2742 390 
+Q 2816 320 3034 320 
+L 3072 320 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-25" d="M 2701 2234 
+L 2701 2227 
+Q 3181 2150 3482 1875 
+Q 3795 1594 3795 1139 
+Q 3795 608 3379 304 
+Q 2963 0 2266 0 
+L 109 0 
+L 109 122 
+Q 486 134 604 246 
+Q 723 358 723 723 
+L 723 3520 
+Q 723 3891 614 3990 
+Q 506 4090 109 4115 
+L 109 4237 
+L 1901 4237 
+Q 2726 4237 3152 3958 
+Q 3578 3680 3578 3168 
+Q 3578 2733 3315 2502 
+Q 3130 2342 2701 2234 
+z
+M 1376 2342 
+L 1965 2342 
+Q 2925 2342 2925 3136 
+Q 2925 3546 2640 3773 
+Q 2355 4000 1792 4000 
+L 1530 4000 
+Q 1376 4000 1376 3795 
+L 1376 2342 
+z
+M 1376 2086 
+L 1376 525 
+Q 1376 365 1462 301 
+Q 1549 237 1773 237 
+Q 2208 237 2413 285 
+Q 2618 333 2816 512 
+Q 3059 723 3059 1146 
+Q 3059 1632 2758 1830 
+Q 2688 1882 2617 1917 
+Q 2547 1952 2492 1974 
+Q 2438 1997 2348 2016 
+Q 2259 2035 2211 2044 
+Q 2163 2054 2041 2060 
+Q 1920 2067 1862 2070 
+Q 1805 2074 1635 2080 
+Q 1466 2086 1376 2086 
+z
+" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Regular-12" d="M 1837 4326 
+L 378 -90 
+L -58 -90 
+L 1408 4326 
+L 1837 4326 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Regular-48"/>
+     <use xlink:href="#STIXGeneral-Regular-59" transform="translate(42.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-48" transform="translate(90.09375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-55" transform="translate(134.5 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-5c" transform="translate(169.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(219.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-48" transform="translate(244.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-59" transform="translate(287.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-48" transform="translate(334.984375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-51" transform="translate(379.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-57" transform="translate(429.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-f" transform="translate(457.1875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(482.1875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-44" transform="translate(507.1875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-45" transform="translate(551.59375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-52" transform="translate(601.59375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-58" transform="translate(651.59375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-57" transform="translate(701.59375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(729.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-18" transform="translate(754.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(804.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-37" transform="translate(829.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-25" transform="translate(890.484375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-12" transform="translate(957.1875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-56" transform="translate(984.984375 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- HLT2: CPUs -->
+    <g style="fill: #7dd3fc" transform="translate(768.193463 321.12) scale(0.2232 -0.2232)">
+     <use xlink:href="#STIXGeneral-Bold-2b"/>
+     <use xlink:href="#STIXGeneral-Bold-2f" transform="translate(77.796875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-37" transform="translate(138 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-15" transform="translate(204.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-1d" transform="translate(254.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-3" transform="translate(288 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-26" transform="translate(313 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-33" transform="translate(385.203125 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-38" transform="translate(446.296875 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-56" transform="translate(518.5 0)"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- full reconstruction -->
+    <g style="fill: #c3ccd8" transform="translate(764.033438 354.24) scale(0.18 -0.18)">
+     <defs>
+      <path id="STIXGeneral-Regular-4f" d="M 1645 0 
+L 134 0 
+L 134 96 
+Q 435 122 531 221 
+Q 627 320 627 589 
+L 627 3590 
+Q 627 3821 569 3910 
+Q 512 4000 358 4000 
+Q 224 4000 122 3987 
+L 122 4090 
+Q 730 4237 1133 4371 
+L 1165 4346 
+L 1165 557 
+Q 1165 288 1254 201 
+Q 1344 115 1645 96 
+L 1645 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#STIXGeneral-Regular-49"/>
+     <use xlink:href="#STIXGeneral-Regular-58" transform="translate(33.296875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(83.296875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-4f" transform="translate(111.09375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-3" transform="translate(138.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-55" transform="translate(163.890625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-48" transform="translate(196.984375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-46" transform="translate(241.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-52" transform="translate(285.796875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-51" transform="translate(335.796875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-56" transform="translate(385.796875 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-57" transform="translate(423.90625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-55" transform="translate(451.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-58" transform="translate(487.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-46" transform="translate(537.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-57" transform="translate(581.8125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(609.609375 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-52" transform="translate(637.40625 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-51" transform="translate(687.40625 0)"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- disk -->
+    <g style="fill: #f2f5f9" transform="translate(1049.347406 321.12) scale(0.2232 -0.2232)">
+     <use xlink:href="#STIXGeneral-Bold-47"/>
+     <use xlink:href="#STIXGeneral-Bold-4c" transform="translate(55.59375 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-56" transform="translate(83.390625 0)"/>
+     <use xlink:href="#STIXGeneral-Bold-4e" transform="translate(122.296875 0)"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- 30 MHz -->
+    <g style="fill: #f2f5f9" transform="translate(201.0723 315.36) scale(0.1728 -0.1728)">
+     <use xlink:href="#SpaceMono-Bold-207"/>
+     <use xlink:href="#SpaceMono-Bold-204" transform="translate(61.203125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-24a" transform="translate(122.40625 0)"/>
+     <use xlink:href="#SpaceMono-Bold-61" transform="translate(183.609375 0)"/>
+     <use xlink:href="#SpaceMono-Bold-42" transform="translate(244.8125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-1b2" transform="translate(306.015625 0)"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- ~1 MHz -->
+    <g style="fill: #f2f5f9" transform="translate(652.2723 315.36) scale(0.1728 -0.1728)">
+     <use xlink:href="#SpaceMono-Bold-2bb"/>
+     <use xlink:href="#SpaceMono-Bold-205" transform="translate(61.203125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-24a" transform="translate(122.40625 0)"/>
+     <use xlink:href="#SpaceMono-Bold-61" transform="translate(183.609375 0)"/>
+     <use xlink:href="#SpaceMono-Bold-42" transform="translate(244.8125 0)"/>
+     <use xlink:href="#SpaceMono-Bold-1b2" transform="translate(306.015625 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfb5ab07b04">
+   <rect x="0" y="0" width="1152" height="460.8"/>
+  </clipPath>
+ </defs>
+</svg>

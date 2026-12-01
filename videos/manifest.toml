@@ -253,7 +253,7 @@ notes   = "Google Earth pull-back from the Physics Faculty (Saulėtekis) to the 
 [[videos]]
 name    = "CPU_vs_GPU_Demo.mp4"
 profile = "remux"
-used_in = ["L15"]
+used_in = ["L09", "L15"]
 notes   = "fetched from https://www.youtube.com/watch?v=1vXFxEzozcE"
 
 [[videos]]
