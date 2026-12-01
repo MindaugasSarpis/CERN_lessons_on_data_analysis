@@ -582,7 +582,7 @@ Every **Tuesday**, **15:00–19:00**: **2 h lecture** + **2 h seminar**, **8 Sep
 
 </div>
 
-<div class="note-text mt-sm">Blocks: <strong>A</strong> Foundations & Tooling · <strong>B</strong> Data & Uncertainty · <strong>C</strong> Models & Learning. Extra material, not in the sessions: Lectures 10–12 (classification, neural networks and language models, code that lasts).</div>
+<div class="note-text mt-sm">Blocks: <strong>A</strong> Foundations & Tooling · <strong>B</strong> Data & Uncertainty · <strong>C</strong> Models & Learning.</div>
 
 <style scoped>
 table {
