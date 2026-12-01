@@ -124,8 +124,171 @@ hideInToc: true
 What a CPU, a GPU and an FPGA are each built for.
 
 <!--
-**Say:** the machines that do the sums of a fit, before the fit itself.
+**Say:** you asked about graphics cards and FPGAs: the machines that do the sums of a fit, before the fit itself.
 (~0.5 min)
+-->
+---
+hideInToc: true
+---
+
+# The Laptop's CPU and a Graphics **Card**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact table-compact">
+
+| | Laptop CPU | Graphics card |
+| --- | --- | --- |
+| Model | Apple M2 Pro | Nvidia RTX 4090 |
+| Cores | 12 | 16&nbsp;384 |
+| A core | fast, any program | simple |
+| Good at | different steps | one step, many numbers |
+| Memory | shared, 16 GB | own, 24 GB |
+
+</div>
+
+<img src="/figures/gpu1.webp" class="rounded" style="display:block;margin:0 auto;max-height:260px;">
+
+</div>
+
+<div class="note-text mt-md">GPU: graphics processing unit. The chips marked VRAM are its memory.</div>
+
+<!--
+**Say:** the GPU was built for pictures: millions of pixels, each computed the same way at once. A GPU core does not run Python; a program hands the card an array and one operation, and the card applies it to every element. The data is copied to the card first.
+**Ask:** which of the two would you give a sum over 87 552 hours?
+**If asked:** the numbers are the makers' specifications; CUDA cores are Nvidia's name for its small cores.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="CPU_vs_GPU_Demo.mp4" autoplay />
+
+<!--
+**Say:** a CPU paints a picture one dot after another; a GPU fires all the dots at once. The same picture, the work split differently.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Independent Terms, Dependent **Steps**
+
+```py {monaco-run} {autorun:false}
+y = [7.6045, 6.5078, 7.9745, 7.2697, 6.8314, 7.2478, 6.5997, 8.3102, 7.2729, 5.9821]
+terms = [((v - 7.16) / 0.70) ** 2 for v in y]   # each term needs only its own year
+print(round(sum(terms), 2))                       # 9.08
+```
+
+```py {monaco-run} {autorun:false}
+day = [-2.3, -2.1, -2.4, -2.8, -2.8, -2.2, -1.5, -1.3, -0.6, 0.4, 1.2, 1.9]   # 10 March 2025
+streak, longest = 0, 0
+for t in day:
+    streak = streak + 1 if t < 0 else 0         # each step needs the step before
+    longest = max(longest, streak)
+print(longest)                                    # 9
+```
+
+<!--
+**Do:** press both ▶.
+**Say:** the first block squares how far each yearly mean lies from 7.16, in units of 0.70 °C, and adds them up: ten terms, each from its own year, so ten cores could compute them at once. The second counts the longest run of frost hours on one day: each hour needs the count of the hour before, so it runs one step after another however many cores there are.
+**Ask:** which of the two would a GPU speed up?
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# When a GPU Pays **Off**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-success card-glass pad-compact">
+
+## ✅ **It pays**
+
+- one step on millions of independent numbers
+- images, simulated events, networks
+
+</div>
+
+<div class="card card-warning card-glass pad-compact">
+
+## ❌ **It does not**
+
+- small data: the copy costs more
+- each step needing the last
+- a Python loop
+
+</div>
+
+</div>
+
+<!--
+**Say:** the card has to get the data first and send the result back. For ten yearly means that copy takes longer than the sum itself. A Python loop runs on the CPU whatever card is in the machine.
+**If asked:** libraries such as CuPy and PyTorch hand arrays to the card; this course does not need them.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The **FPGA**: Logic Wired for One Computation
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_hardware_fpga.svg">
+
+<div class="note-text mt-sm">FPGA: field-programmable gate array. The same delay every time; a new file rewires it. An ASIC is wired once, for good.</div>
+
+<!--
+**Say:** an FPGA has no program that runs step by step. Loading a file connects its logic blocks into one circuit: here four energies added and the sum compared with a threshold. All blocks work at every tick of its clock, so the answer comes after the same few steps, every time.
+**Ask:** what would you want from a chip that has to decide about 40 million collisions a second?
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# One Collision's Way to the **Disk**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_hardware_collision_path.svg">
+
+<div class="note-text mt-sm">ATLAS, CMS: FPGAs keep 1 crossing in 400. LHCb, since 2022: about 500 GPUs see every one.</div>
+
+<!--
+**Say:** the bunches of the LHC cross every 25 ns, 40 million times a second. ATLAS and CMS decide in FPGAs within 2.5 to 4 µs, keep 100 000 a second, and a farm of CPUs keeps about 3000. LHCb dropped its hardware trigger in 2022: about 500 graphics cards reconstruct every collision, 5 TB a second, and keep about one in 30 to 60.
+**If asked:** sources in the lecture notes: the ATLAS Run 3 papers, CMS trigger talks, LHCb's Allen paper (2020).
+(~4 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Which Chip for Which **Work**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| Chip | Built for | Example |
+| --- | --- | --- |
+| **CPU** | a few long chains of different steps | reading `weather.csv` line by line; a software trigger |
+| **GPU** | one step on millions of numbers | χ² over every hour; LHCb's first trigger |
+| **FPGA** | one fixed computation, rewirable, a fixed delay | the Level-1 trigger of ATLAS and CMS |
+| **ASIC** | one computation, for good | a detector's readout chips |
+
+</div>
+
+<!--
+**Say:** the question is never which chip is fastest, but which one suits the work: how many numbers, how independent, and how soon the answer is due.
+**Ask:** a fit to ten yearly means: which chip? The laptop's CPU, in microseconds.
+(~2 min)
 -->
 ---
 layout: section
