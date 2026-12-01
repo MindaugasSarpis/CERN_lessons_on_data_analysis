@@ -1472,3 +1472,23 @@ at their new numbers (20, 23, 33, 40, 50, 62), the clicks of slides 34 to
 the four tables, and the review's figures read again on its Cochrane page
 (53.0 % over 103 evaluations, 99.6 %, a positive result true 40 % of the
 time at 0.5 % infected; brands 36.3 % to 78.8 %).
+
+## 2026-12-01 · Lecture 8 delivered: the lecturer's notes
+
+**What happened:** "this example with weather.csv worked fine today, but we
+want every example dataset to be self contained and be introduced in each
+lecture separately (just in case someone didn't attend a lecture) also, I
+lost track at the end with variances / covariances and so on".
+
+**Changed in response:**
+
+- CLAUDE.md: every deck introduces its example data set itself, before its
+  first number.
+- Week 9 design (`docs/superpowers/specs/2026-12-01-week-9-hardware-fitting-reproducibility-design.md`):
+  Lecture 9 opens with the weather log introduced on its own slides, and
+  keeps variance and covariance algebra off its main path.
+
+**Open:** the end of Lecture 8 (the variance of a sum and of a mean,
+covariance and r, the standard error for hours that are not independent)
+lost the lecturer; not reworked, since the lecture is delivered and Lecture
+8 is not taught again this semester.
