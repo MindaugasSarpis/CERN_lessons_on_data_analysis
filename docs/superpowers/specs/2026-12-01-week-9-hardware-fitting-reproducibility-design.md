@@ -8,7 +8,10 @@ design for the lecturer's approval.
 Week 9 (Tuesday 8 December 2026, 15:00–19:00) is the last lecture and
 seminar of the course. The two Tuesdays after it (15 and 22 December) are
 for the students' project presentations (lecturer, 1 Dec 2026). Lectures 10,
-11 and 12 are no longer taught: they become extra material, like block E.
+11 and 12 are no longer taught.
+
+Lectures 10–12 and block E (14–16) are parked, unpublished, for later use
+(another course, or next year).
 
 What the lecturer wants in that one session, in this order:
 
@@ -31,12 +34,12 @@ Everything fits into 15:00–19:00: a 2 h lecture and a 2 h seminar.
   as a Snakemake workflow.
 - Seminar 9 is a Snakemake seminar in the course's seminar form (showcase,
   then a problem; nothing handed out; open data at its public address).
-- The rest of the site says what the course now is: Lectures 10–12 are
-  extra material, the last two Tuesdays are presentations.
+- The rest of the site says what the course now is: nine lectures, then
+  two Tuesdays of presentations; the untaught decks are kept, unpublished.
 
 ## Non-goals
 
-- No rework of Lectures 10, 11, 12 or block E beyond their labels.
+- No rework of Lectures 10–12 or block E: they are parked as they are.
 - No change to Lectures 1–8, except the Lecture 1 schedule slide, which is
   already done (1 Dec 2026).
 - No GPU or FPGA code: no CUDA, no CuPy, no hardware description language,
@@ -250,17 +253,31 @@ seminar with the students on WSL2.
   Reproducibility" (as on the Lecture 1 schedule; the slug may stay
   `09-parameter-estimation-and-fitting` to avoid broken references, the
   builder's call).
-- **Lectures 10, 11, 12 go live as extra material, decks only** (lecturer,
-  1 Dec 2026): `optional: true`, `draft: false`, `seminar: null` (their
-  seminar pages still start from handed-out zips, which the house rules
-  forbid, so the ☰ menu links none). The landing page shows them as extra
-  reading, not as "coming soon". `scripts/release.mjs` and `pnpm week`
-  must no longer turn them back into drafts. They stay gated in CI as
-  every live deck is. Block E (14–16) stays draft; the Lecture 1 schedule
-  note names only Lectures 10–12 as extra material.
-- `scripts/week.mjs`: weeks 10 and 11 (15 and 22 December) are project
-  presentations: the script must not release Lectures 10 or 11 for them;
-  "This week" names the presentations instead.
+- **Everything not taught this semester goes to an unpublished space**
+  (lecturer, 1 Dec 2026: "have the rest of the material in some
+  'unpublished' space, we might use it for Business school or smth. Or next
+  year"; this replaces the answer of the same afternoon that put Lectures
+  10–12 live): Lectures 10, 11, 12, 14, 15 and 16 move whole to
+  `lectures/content/parked/decks/` (where the NumPy, pandas and
+  reproducible-workflows decks already are), their `decks.json` entries
+  are removed (kept, with their `seminar`/`split` fields, in a short
+  `parked/decks/README.md` so a deck can come back by pasting its entry),
+  and their seminar pages (10, 11, 12, 14, 15, 16), lecture pages and
+  glossary files move to `lectures/workbook/parked/` (outside `docs/`, so
+  MkDocs neither builds nor links them), with their `mkdocs.yml` nav lines
+  removed. Not built, gated, deployed or listed anywhere on the site; the
+  landing page and ☰ menu list Lectures 1–9 only. Figures and videos they
+  use stay where they are (shared). The pieces Lecture 9 reuses from
+  Lectures 12 and 15 are copied, not moved. Block E disappears from the
+  landing page with its decks.
+- The Lecture 1 schedule note names no extra material (done 1 Dec 2026).
+- `scripts/week.mjs` and `scripts/release.mjs`: weeks 10 and 11 (15 and 22
+  December) are project presentations: with Lectures 10–16 parked there is
+  nothing to release; "This week" names the presentations. Both scripts
+  must cope with a manifest that ends at Lecture 9.
+- Any page that lists the lectures or seminars (workbook home, overview,
+  setup, the landing's block list, README.md, CLAUDE.md, `docs/authoring.md`)
+  stops naming the parked ones.
 - Workbook: `lectures/lecture_9.md` rewritten (plan by slide numbers,
   check-yourself answers), `seminars/seminar_09.md` replaced,
   `seminars/overview.md` and any page that lists the weeks updated,
@@ -268,8 +285,9 @@ seminar with the students on WSL2.
   GPU, FPGA, trigger, latency, rule, workflow, dependency graph; 8–25 rows).
 - The weeks 8–12 spec (`2026-11-09-…`) gets a line pointing to this one for
   week 9; `docs/authoring.md` and CLAUDE.md's lecture list say Lectures
-  10–12 are extra material since 1 December 2026.
-- The NumPy seminar page is parked, not deleted.
+  10–16 are parked since 1 December 2026.
+- The NumPy seminar page (today's `seminar_09.md`) moves to
+  `lectures/workbook/parked/` too, not deleted.
 - Delivery log: an entry for this rework.
 
 ## Gates
