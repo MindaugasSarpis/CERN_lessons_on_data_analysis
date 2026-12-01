@@ -559,7 +559,7 @@ hideInToc: true
 
 # **Schedule**
 
-Every **Tuesday**: **2 h lecture** + **2 h seminar**, **8 Sep to 22 Dec 2026**. Week 1 is lecture only; seminars start with the second session. No session on 15 Sep, 22 Sep, 3 Nov and 24 Nov.
+Every **Tuesday**, **15:00–19:00**: **2 h lecture** + **2 h seminar**, **8 Sep to 22 Dec 2026**. Week 1 is lecture only. No session on 15 Sep, 22 Sep, 3 Nov, 17 Nov and 24 Nov.
 
 <div class="grid-2 gap-sm mt-sm">
 
@@ -575,15 +575,14 @@ Every **Tuesday**: **2 h lecture** + **2 h seminar**, **8 Sep to 22 Dec 2026**. 
 | | **Tue** | **Lecture** |
 | --- | --- | --- |
 | 7 | 10 Nov | **B** · Data Visualisation |
-| 8 | 17 Nov | **B** · Data Quality and Uncertainty |
-| 9 | 1 Dec | **C** · Parameter Estimation and Fitting |
-| 10 | 8 Dec | **C** · Classification and the Perceptron |
-| 11 | 15 Dec | **C** · From Neurons to Language Models |
-| 12 | 22 Dec | **D** · Code That Lasts |
+| 8 | 1 Dec | **B** · Data Quality and Uncertainty |
+| 9 | 8 Dec | **C** · Hardware, Fitting, Reproducibility |
+| 10 | 15 Dec | **Project presentations** |
+| 11 | 22 Dec | **Project presentations** |
 
 </div>
 
-<div class="note-text mt-sm">Blocks: <strong>A</strong> Foundations & Tooling · <strong>B</strong> Data & Uncertainty · <strong>C</strong> Models & Learning · <strong>D</strong> Reproducible Work. Block <strong>E</strong>, Further Topics (concepts of data analysis, computing infrastructure, machine learning), is extra material. <strong>Final project presentations</strong> are in the exam session.</div>
+<div class="note-text mt-sm">Blocks: <strong>A</strong> Foundations & Tooling · <strong>B</strong> Data & Uncertainty · <strong>C</strong> Models & Learning. Extra material, not in the sessions: Lectures 10–12 (classification, neural networks and language models, code that lasts).</div>
 
 <style scoped>
 table {
@@ -607,7 +606,7 @@ table th:nth-child(3) {
 </style>
 
 <!--
-**Say:** point at the gaps: no session on 15 and 22 September or 24 November.
+**Say:** point at the gaps: no session on 15 and 22 September, 3, 17 and 24 November. The last two Tuesdays are for the project presentations.
 (~1 min)
 -->
 
