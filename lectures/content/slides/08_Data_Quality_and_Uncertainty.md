@@ -988,6 +988,202 @@ print(both, before, round(both / before, 3))   # 8 9 0.889
 -->
 
 ---
+hideInToc: true
+---
+
+# A Rapid COVID Test on 100 000 **People**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
+
+| 100 000 people, 0.5 % infected | test positive | test negative | together |
+|--|--|--|--|
+| **infected** | 265 | 235 | 500 |
+| **not infected** | 398 | 99 102 | 99 500 |
+| **together** | 663 | 99 337 | 100 000 |
+
+</div>
+
+<div class="grid-2 mt-md gap-md">
+
+<div v-click class="card card-success card-glass pad-compact">
+
+## 🧪 **Sensitivity**
+
+$$
+P(\text{positive} \mid \text{infected}) = \frac{265}{500} = 0.53
+$$
+
+</div>
+
+<div v-click class="card card-info card-glass pad-compact">
+
+## 🧪 **Specificity**
+
+$$
+P(\text{negative} \mid \text{not infected}) = \frac{99\,102}{99\,500} = 0.996
+$$
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Rapid antigen tests on people without symptoms: 53.0 % and 99.6 %, 0.5 % infected (Cochrane review CD013705, 2025).</div>
+
+<!--
+**Say:** the review's own example: testing open to anyone, 1 person in 200 infected. Each row is one condition: the 500 infected, then the 99 500 not infected.
+**Ask:** before the clicks: of the 500 infected, how many does the test find?
+**If asked:** 53.0 % is the average over 103 evaluations; brands range from 36 % to 79 %. With symptoms the tests find more.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# How Likely Is Infection After a Positive **Test**?
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-warning card-glass pad-compact">
+
+## ➕ **The 663 who test positive**
+
+$$
+P(\text{infected} \mid \text{positive}) = \frac{265}{265 + 398} = 0.40
+$$
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+## ➖ **The 99 337 who test negative**
+
+$$
+P(\text{not infected} \mid \text{negative}) = \frac{99\,102}{99\,102 + 235} = 0.998
+$$
+
+</div>
+
+</div>
+
+<div v-click class="card card-info card-glass pad-compact mt-md">
+
+$$
+P(\text{positive} \mid \text{infected}) = 0.53 \qquad P(\text{infected} \mid \text{positive}) = 0.40
+$$
+
+Swapping A and B changes what is counted: the 500 infected, or the 663 positives.
+
+</div>
+
+<!--
+**Say:** 398 false positives outnumber 265 true ones: 0.4 % of 99 500 healthy people is more than 53 % of 500 infected. 3 positives in 5 are false.
+**Ask:** before the slide: a person tests positive. How likely are they infected?
+**If asked:** with 5 % infected, the same test gives 2650 true and 380 false positives: 2650 / 3030 = 0.87. The share infected decides.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Severe COVID in Israel by **Vaccination**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
+
+| Israel, 15 August 2021, ages 12 and over | people | severe cases |
+|--|--|--|
+| **fully vaccinated** (two doses) | 5 634 634 | 301 |
+| **not vaccinated** | 1 302 912 | 214 |
+| **together** | 6 937 546 | 515 |
+
+</div>
+
+<div class="grid-2 mt-md gap-md">
+
+<div v-click class="card card-warning card-glass pad-compact">
+
+## 🏥 **Of the 515 severe cases**
+
+$$
+P(\text{vaccinated} \mid \text{severe}) = \frac{301}{515} = 0.58
+$$
+
+</div>
+
+<div v-click class="card card-success card-glass pad-compact">
+
+## 💉 **Of the people in each group**
+
+$$
+P(\text{severe} \mid \text{vaccinated}) = \frac{301}{5\,634\,634} = 5.3 \text{ in } 100\,000
+$$
+
+$$
+P(\text{severe} \mid \text{not vaccinated}) = \frac{214}{1\,302\,912} = 16.4 \text{ in } 100\,000
+$$
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Severe COVID patients in hospital, Israeli Ministry of Health; table by J. Morris, 17 August 2021.</div>
+
+<!--
+**Say:** "58 % of severe cases are vaccinated" was in the news that August. It is true, and it is the wrong conditional: the vaccinated are 81 % of the people in the table. Counted per person, the not vaccinated were 3.1 times as likely to be severe.
+**Ask:** before the clicks: 58 % of the severe cases are vaccinated. Does the vaccine work?
+**If asked:** the 3.5 % with one dose are left out of both rows.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Same Severe Cases Split by **Age**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
+
+| Israel, 15 August 2021 | people | severe cases | severe in 100 000 |
+|--|--|--|--|
+| **under 50, vaccinated** | 3 501 118 | 11 | 0.31 |
+| **under 50, not vaccinated** | 1 116 834 | 43 | 3.85 |
+| **50 and over, vaccinated** | 2 133 516 | 290 | 13.59 |
+| **50 and over, not vaccinated** | 186 078 | 171 | 91.90 |
+
+</div>
+
+<div class="grid-2 mt-md gap-md">
+
+<div v-click class="card card-success card-glass pad-compact">
+
+## 💉 **At the same age**
+
+- not vaccinated, under 50: 3.85 / 0.31 = 12 times as often severe
+- not vaccinated, 50 and over: 91.90 / 13.59 = 6.8 times
+
+</div>
+
+<div v-click class="card card-warning card-glass pad-compact">
+
+## 👵 **Why most severe cases are vaccinated**
+
+- 50 and over: 92 % vaccinated
+- not vaccinated, 50 and over against under 50: 91.90 / 3.85 = 24 times
+- 290 of the 301 vaccinated severe cases are 50 and over
+
+</div>
+
+</div>
+
+<!--
+**Say:** age decides both: who is vaccinated and who becomes severe. Split by age, the vaccinated are less often severe in each group.
+**Ask:** before the clicks: within one age group, who is more often severe?
+**If asked:** 92 % = 2 133 516 / (2 133 516 + 186 078). The vaccine removed 1 − 0.31 / 3.85 = 92 % of severe cases under 50 and 1 − 13.59 / 91.90 = 85 % over 50.
+(~2 min)
+-->
+
+---
 layout: section
 hideInToc: true
 ---

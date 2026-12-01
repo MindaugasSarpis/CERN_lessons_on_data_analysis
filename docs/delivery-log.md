@@ -1437,3 +1437,38 @@ page.
   says "142 years" where 143 have rows (142 have a `TAVG`); `analysis` is
   for weeks 8 to 12 on the page and 8 to 16 in the overview; Hint 1 of the
   problem starts from a table read with `parse_dates`.
+
+**Added on the day, at the lecturer's request** ("on conditional probability
+you can give example of covid positive test and vaccines … very thorough
+and clear"): four slides after the frost of one day (now slides 34–37,
+about 10 min; the deck estimates 127 min):
+
+- A rapid COVID test on 100 000 people without symptoms, 0.5 % infected,
+  sensitivity 53.0 % and specificity 99.6 %: the Cochrane review of rapid
+  antigen tests (CD013705, 2025 update, its own example for testing open
+  to anyone). The table, then P(positive | infected) = 265 / 500 = 0.53
+  and P(negative | not infected) = 0.996.
+- How likely infection is after a positive test: 265 / 663 = 0.40, against
+  0.53 the other way round; after a negative, 0.998.
+- Severe COVID in Israel on 15 August 2021 (Israeli Ministry of Health
+  dashboard, table by J. Morris, covid-datascience.com, 17 August 2021,
+  read from the post's own table image): P(vaccinated | severe) =
+  301 / 515 = 0.58, P(severe | vaccinated) = 5.3 and P(severe | not
+  vaccinated) = 16.4 in 100 000.
+- The same cases split by age: in each group the not vaccinated are more
+  often severe (12 and 6.8 times); 92 % of the over-50s are vaccinated
+  and their risk is 24 times that of the under-50s.
+
+Not done: the glossary already has 25 rows (its upper limit), so
+sensitivity and specificity are not in it; no quiz on the new slides.
+Morris's post notes two copy typos in his table ("the 91.9 was 90.9 and
+2,133,516 was 2,170,563") and says the rates are right; the slides use the
+table as printed, whose counts add up to its totals.
+
+Deployed the same evening, after the lecture: the gates on the deck with
+the four slides (97 slides, no overflow, 127 min), the six runner blocks
+at their new numbers (20, 23, 33, 40, 50, 62), the clicks of slides 34 to
+37 (2, 1, 2, 2; the lecture page lists slide 35 too), the arithmetic of
+the four tables, and the review's figures read again on its Cochrane page
+(53.0 % over 103 evaluations, 99.6 %, a positive result true 40 % of the
+time at 0.5 % infected; brands 36.3 % to 78.8 %).
