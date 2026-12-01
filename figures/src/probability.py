@@ -371,10 +371,11 @@ def _intervals():
         colour = style.ACCENT if hit else style.BAD
         ax.plot([x - se, x + se], [i, i], color=colour, linewidth=2.2, solid_capstyle="butt")
         ax.plot([x], [i], "o", color=colour, markersize=3.5)
-    ax.text(m + 0.08, len(means) + 0.6, f"the mean of all hours, {m:.2f} °C", color=style.FG,
-            fontsize=11)
+    # the label and the lowest bar stand clear of the frame's ticks
+    ax.text(m + 0.08, len(means) + 1.2, f"the mean of all hours, {m:.2f} °C", color=style.FG,
+            fontsize=11, va="bottom")
     ax.set(xlabel="mean of 100 hours ± s/10 (°C)", xlim=(4.0, 10.3),
-           ylim=(-1, len(means) + 2.4))
+           ylim=(-2.6, len(means) + 6.8))
     ax.set_yticks([])
     ax.grid(False)
     ax.spines["left"].set_visible(False)

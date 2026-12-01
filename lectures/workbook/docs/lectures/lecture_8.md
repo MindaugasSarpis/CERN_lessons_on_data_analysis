@@ -139,7 +139,7 @@ number and press Enter.
   not enough to show 68 %.
 - **New notions get a line where they first appear**: what a histogram's
   bar counts (14), a percentile read off the sorted hours (24), a
-  logarithmic axis (27 and 61), a density (35), an area as a share of the
+  logarithmic axis (27 and 62), a density (35), an area as a share of the
   values (37), z (39), the colour scale of tens (42).
 - **Slides 72–80** (For the Curious) are for time left at the end or for
   students afterwards.
