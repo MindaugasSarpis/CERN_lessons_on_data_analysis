@@ -25,7 +25,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | backpropagation | The error at the output, passed back link by link by the chain rule. | [Lecture 11, slide 15](lectures/lecture_11.md) |
 | baseline | A rule that ignores the inputs, "never frost"; its 66.3 % is the number to beat. | [Lecture 10, slide 8](lectures/lecture_10.md) |
-| Bayes' rule | Turns a conditional probability around: $P(B \mid A) = P(A \mid B)\,P(B)/P(A)$. | [Lecture 8, slide 76](lectures/lecture_8.md) |
+| Bayes' rule | Turns a conditional probability around: $P(B \mid A) = P(A \mid B)\,P(B)/P(A)$. | [Lecture 8, slide 80](lectures/lecture_8.md) |
 | bias | The number $b$ added to $w_1 x_1 + w_2 x_2$; it shifts the line $z = 0$. | [Lecture 10, slide 12](lectures/lecture_10.md) |
 | bin width | The width of each bin: too wide hides the shape, too narrow shows the rounding. | [Lecture 7, slide 34](lectures/lecture_7.md) |
 | binary format | Numbers of fixed size, readable only by a program told their types and order. | [Lecture 2, slide 27](lectures/lecture_2.md) |
@@ -44,7 +44,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | CC BY-SA | A share-alike licence: credit the source; anything made from the data stays equally open. | [Lecture 2, slide 34](lectures/lecture_2.md) |
 | CC0 | A licence with no conditions: the data may be reused, changed and republished. | [Lecture 2, slide 34](lectures/lecture_2.md) |
 | `cd` | Changes the working directory: `cd data` goes into `data`, `cd ..` one folder up. | [Lecture 3, slide 76](lectures/lecture_3.md) |
-| central limit theorem | Means of many independent values come out Gaussian, whatever the values look like. | [Lecture 8, slide 40](lectures/lecture_8.md) |
+| central limit theorem | Means of many independent values come out Gaussian, whatever the values look like. | [Lecture 8, slide 44](lectures/lecture_8.md) |
 | CERN | The European Organization for Nuclear Research, near Geneva; it studies what matter is made of. | [Lecture 1, slide 56](lectures/lecture_1.md) |
 | chain rule | For a function of a function, multiply the slopes of the links: $df/dt = df/da \cdot da/dt$. | [Lecture 11, slide 14](lectures/lecture_11.md) |
 | chat | One text, continued token by token: the provider's instructions, the questions, the replies. | [Lecture 11, slide 55](lectures/lecture_11.md) |
@@ -63,9 +63,9 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | context | The earlier words a model sees when it predicts the next one. | [Lecture 11, slide 31](lectures/lecture_11.md) |
 | continuous | Measured quantities that can take any value in a range: −4.4 °C, 2.5 m/s. | [Lecture 2, slide 22](lectures/lecture_2.md) |
 | continuous integration | A server that rebuilds after every push, in a fresh clone and environment. | [Lecture 12, slide 74](lectures/lecture_12.md) |
-| correlation coefficient $r$ | How closely two columns follow a straight line, from −1 to +1: $r = s_{xy}/(s_x\, s_y)$. | [Lecture 8, slide 45](lectures/lecture_8.md) |
+| correlation coefficient $r$ | How closely two columns follow a straight line, from −1 to +1: $r = s_{xy}/(s_x\, s_y)$. | [Lecture 8, slide 49](lectures/lecture_8.md) |
 | cosine | The dot product ÷ the lengths: 1 for the same direction, 0 for nothing in common. | [Lecture 11, slide 34](lectures/lecture_11.md) |
-| covariance | How two columns move together: $s_{xy} = \frac{1}{N-1} \sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y})$. | [Lecture 8, slide 44](lectures/lecture_8.md) |
+| covariance | How two columns move together: $s_{xy} = \frac{1}{N-1} \sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y})$. | [Lecture 8, slide 48](lectures/lecture_8.md) |
 | `cp` | Copies a file into a folder, replacing one of the same name without asking. | [Lecture 3, slide 77](lectures/lecture_3.md) |
 | cross-entropy | The loss $-\frac{1}{N} \ln L$, the mean of $-\ln P(y_i)$; smallest where $L$ is largest. | [Lecture 10, slide 36](lectures/lecture_10.md) |
 | CSV | A plain-text table: one line per row, the values separated by commas. | [Lecture 1, slide 9](lectures/lecture_1.md); also [Lecture 2, slide 27](lectures/lecture_2.md) |
@@ -84,7 +84,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | decision boundary | The straight line $z = 0$ in the plane of $x_1$ and $x_2$, where $\hat{y}$ changes. | [Lecture 10, slide 15](lectures/lecture_10.md) |
 | degrees of freedom | The points minus the fitted parameters, ndf = N − k: a right model's expected χ². | [Lecture 9, slide 66](lectures/lecture_9.md) |
 | delete and rebuild | The reproducibility test: delete `data/processed/` and `results/`, rebuild both with one command. | [Lecture 1, slide 28](lectures/lecture_1.md) |
-| density | A smoothed histogram: a small bump for each value, the bumps added up. | [Lecture 7, slide 35](lectures/lecture_7.md); also [Lecture 8, slide 35](lectures/lecture_8.md) |
+| density | A smoothed histogram: a small bump for each value, the bumps added up. | [Lecture 7, slide 35](lectures/lecture_7.md); also [Lecture 8, slide 39](lectures/lecture_8.md) |
 | dependency | A package that another package needs, within a range of versions: pandas needs NumPy. | [Lecture 12, slide 36](lectures/lecture_12.md) |
 | derivative | The slope of a curve at one point: $(S(\mu + h) - S(\mu))/h$ for a very small h. | [Lecture 9, slide 12](lectures/lecture_9.md) |
 | derived value | A value computed from others, such as a daily mean from 24 hourly values. | [Lecture 2, slide 26](lectures/lecture_2.md) |
@@ -107,8 +107,8 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | environment | A folder with one Python and its packages; one per project. | [Lecture 4, slide 48](lectures/lecture_4.md); also [Lecture 5, slide 55](lectures/lecture_5.md) |
 | `environment.yml` | The file that lists the packages and the versions the code ran on. | [Lecture 1, slide 27](lectures/lecture_1.md); also [Lecture 4, slide 51](lectures/lecture_4.md), [Lecture 5, slide 56](lectures/lecture_5.md) |
 | epoch | One pass of the learning rule over all the evenings. | [Lecture 10, slide 21](lectures/lecture_10.md) |
-| error bar | ± one standard deviation around a value: √n for a count; about 2 repeats in 3 land inside. | [Lecture 7, slide 11](lectures/lecture_7.md); also [Lecture 8, slide 56](lectures/lecture_8.md), [Lecture 9, slide 6](lectures/lecture_9.md), [Lecture 10, slide 50](lectures/lecture_10.md) |
-| error propagation | A ± carried through a calculation: a factor scales it; for a difference, $\sigma_{x - y} = \sqrt{\sigma_x^2 + \sigma_y^2}$. | [Lecture 8, slide 79](lectures/lecture_8.md) |
+| error bar | ± one standard deviation around a value: √n for a count; about 2 repeats in 3 land inside. | [Lecture 7, slide 11](lectures/lecture_7.md); also [Lecture 8, slide 60](lectures/lecture_8.md), [Lecture 9, slide 6](lectures/lecture_9.md), [Lecture 10, slide 50](lectures/lecture_10.md) |
+| error propagation | A ± carried through a calculation: a factor scales it; for a difference, $\sigma_{x - y} = \sqrt{\sigma_x^2 + \sigma_y^2}$. | [Lecture 8, slide 83](lectures/lecture_8.md) |
 | exit status | The number a program ends with, 0 for success; `$?` holds the last one. | [Lecture 4, slide 63](lectures/lecture_4.md); also [Lecture 12, slide 32](lectures/lecture_12.md) |
 
 ## F
@@ -134,7 +134,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| Gaussian | A curve highest at its centre $\mu$, falling off symmetrically; $\sigma$ is its width. | [Lecture 8, slide 35](lectures/lecture_8.md); also [Lecture 9, slide 18](lectures/lecture_9.md) |
+| Gaussian | A curve highest at its centre $\mu$, falling off symmetrically; $\sigma$ is its width. | [Lecture 8, slide 39](lectures/lecture_8.md); also [Lecture 9, slide 18](lectures/lecture_9.md) |
 | `git add` | Copies a file, as it is saved now, into the staging area. | [Lecture 6, slide 12](lectures/lecture_6.md) |
 | `git clone` | Copies a remote to the laptop: every commit and every committed file. | [Lecture 6, slide 43](lectures/lecture_6.md) |
 | `git commit` | Keeps everything staged as one version, a commit; `-m` gives its message. | [Lecture 6, slide 12](lectures/lecture_6.md) |
@@ -315,14 +315,14 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | shell | The program in the terminal that runs each typed line: zsh or Git Bash. | [Lecture 3, slide 73](lectures/lecture_3.md); also [Lecture 4, slide 6](lectures/lecture_4.md) |
 | shell variable | A name the shell keeps a value under: `name=value` sets it, `$name` reads it. | [Lecture 4, slide 14](lectures/lecture_4.md) |
 | sigmoid | A smooth step, $\text{sigmoid}(z) = 1/(1 + e^{-z})$: between 0 and 1, 0.5 at $z = 0$. | [Lecture 10, slide 32](lectures/lecture_10.md) |
-| significant digits | The digits from the first non-zero one; a ± keeps two: 0.0299096 → 0.030. | [Lecture 8, slide 66](lectures/lecture_8.md) |
+| significant digits | The digits from the first non-zero one; a ± keeps two: 0.0299096 → 0.030. | [Lecture 8, slide 70](lectures/lecture_8.md) |
 | single quotes | Every sign between them reaches the program unchanged: the shell replaces nothing. | [Lecture 4, slide 37](lectures/lecture_4.md) |
 | small multiples | One panel per group, every panel with the same axes. | [Lecture 7, slide 62](lectures/lecture_7.md) |
 | softmax | Turns scores into probabilities that add up to 1: each $e^{s_k}$ divided by their sum. | [Lecture 11, slide 38](lectures/lecture_11.md) |
 | solving the environment | Finding one version of each package inside all its ranges, and taking the newest. | [Lecture 12, slide 38](lectures/lecture_12.md) |
 | staging area | The list of what the next commit will hold, also called the index. | [Lecture 6, slide 12](lectures/lecture_6.md) |
 | standard deviation | How far a single value typically lies from the mean: $s = \sqrt{s^2}$. | [Lecture 8, slide 19](lectures/lecture_8.md) |
-| standard error | The standard deviation (typical distance from the mean) ÷ √N, for a mean of N values. | [Lecture 7, slide 48](lectures/lecture_7.md); also [Lecture 8, slide 53](lectures/lecture_8.md) |
+| standard error | The standard deviation (typical distance from the mean) ÷ √N, for a mean of N values. | [Lecture 7, slide 48](lectures/lecture_7.md); also [Lecture 8, slide 57](lectures/lecture_8.md) |
 | standard error (stream) | Errors, on their own stream: to the screen, or into a file with `2>`. | [Lecture 4, slide 23](lectures/lecture_4.md) |
 | standard input | What a program reads: the keyboard, a file given with `<`, or a pipe. | [Lecture 4, slide 24](lectures/lecture_4.md) |
 | standard library | Modules that come with every Python, such as `math`, `json` and `csv`. | [Lecture 5, slide 49](lectures/lecture_5.md) |
@@ -390,7 +390,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| $z$ | The distance of a value from the mean in units of $s$: $z = (x - \bar{x})/s$. | [Lecture 8, slide 39](lectures/lecture_8.md) |
+| $z$ | The distance of a value from the mean in units of $s$: $z = (x - \bar{x})/s$. | [Lecture 8, slide 43](lectures/lecture_8.md) |
 
 ## Δ
 
