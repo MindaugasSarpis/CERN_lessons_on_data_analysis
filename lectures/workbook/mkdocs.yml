@@ -74,3 +74,4 @@ nav:
       - S6 Git: seminars/seminar_06.md
       - S7 Visualisation: seminars/seminar_07.md
       - S8 pandas: seminars/seminar_08.md
+      - S9 Snakemake: seminars/seminar_09.md

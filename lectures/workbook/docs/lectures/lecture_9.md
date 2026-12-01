@@ -305,8 +305,14 @@ questions, with their answers:
 
 ## Paired seminar
 
-Seminar 9 writes the chain of the lecture with Snakemake, on the open daily
-record of the Vilnius weather station.
+[Seminar 9 · Snakemake](../seminars/seminar_09.md) writes the chain of the
+lecture as rules: a workflow that downloads the daily record of the Vilnius
+station from NOAA, makes the yearly means, fits a line (+0.55 ± 0.11 °C per
+decade, 1991–2024) and draws it, and reruns only the fit and the figure when
+the years change (1961–2024: +0.39 ± 0.06). In pairs, LLMs allowed, the room
+extends it to a second station with a wildcard and asks whether Warsaw warms
+faster than Vilnius: +0.81 ± 0.12 against +0.55 ± 0.11, a difference of
+0.26 ± 0.16 that 34 years cannot settle.
 
 ## Slides that left the deck
 
