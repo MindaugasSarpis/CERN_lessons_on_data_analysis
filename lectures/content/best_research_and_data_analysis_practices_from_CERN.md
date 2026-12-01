@@ -6,7 +6,7 @@ hideInToc: true
 addons:
   - slidev-addon-python-runner
 
-# Combined "everything" deck: imports all 16 lectures for authoring/preview and
+# Combined "everything" deck: imports the nine lectures (01–09) for authoring/preview and
 # PDF export. NOT the deployed artifact — GitHub Pages ships one deck per lecture
 # (see decks.json + scripts/build-all.mjs). Lazy-mount imported slides so the
 # initial load and navigation stay fast despite the size.
@@ -61,29 +61,4 @@ src: slides/08_Data_Quality_and_Uncertainty.md
 
 ---
 src: slides/09_Parameter_Estimation_and_Fitting.md
----
-
----
-src: slides/10_Classification_and_the_Perceptron.md
----
-
----
-src: slides/11_From_Neurons_to_Language_Models.md
----
-
----
-src: slides/12_Code_That_Lasts.md
----
-
-
----
-src: slides/14_Concepts_of_Data_Analysis.md
----
-
----
-src: slides/15_Computing_Infrastructure.md
----
-
----
-src: slides/16_Machine_Learning_and_AI.md
 ---

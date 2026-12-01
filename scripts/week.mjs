@@ -31,6 +31,7 @@ const INDEX = join(DOCS, 'index.md');
 // (docs/superpowers/specs/2026-11-09-weeks-8-12-ideas-and-tools-design.md, section 4).
 // No session on 17 November: week 8 is 1 December and the weeks after it follow in order,
 // so Lecture 12 has no Tuesday left (lecturer, 25 Nov 2026: "it's ok if we leave a few decks untouched").
+// Since 1 Dec 2026 week 9 is the last lecture; weeks 10 and 11 are the project presentations.
 const TUESDAYS = ['8 September', '29 September', '6 October', '13 October', '20 October', '27 October',
   '10 November', '1 December', '8 December', '15 December', '22 December'];
 
@@ -44,6 +45,11 @@ if (!Number.isInteger(N) || N < 1 || N > TUESDAYS.length) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const say = (s = '') => console.log(s);
+
+// Weeks 10 and 11 (15 and 22 December) are the project presentations: no lecture to release
+// (lecturer, 1 Dec 2026; Lectures 10–16 are parked in lectures/content/parked/decks/).
+const PRESENTATIONS = new Set([10, 11]);
+if (PRESENTATIONS.has(N)) process.exit(await presentationsWeek());
 
 const manifest = JSON.parse(await readFile(join(CONTENT, 'decks.json'), 'utf8'));
 const NN = String(N).padStart(2, '0');
@@ -121,6 +127,31 @@ Next:
   ${`pnpm week ${N} --verify`.padEnd(24)}# waits for that run, then expects 200 from the pages
 A draft mid-rework on main that fails a gate stops every deploy: then ship from a
 worktree of origin/main (CLAUDE.md, Deployment).`);
+
+/** A presentations week: "This week" names the presentations; nothing is released. */
+async function presentationsWeek() {
+  say(`Week ${N}, ${TUESDAYS[N - 1]}: project presentations (no lecture to release)`);
+  const home = `${JSON.parse(await readFile(join(CONTENT, 'decks.json'), 'utf8')).site.url.replace(/\/$/, '')}/workbook/`;
+  if (VERIFY) {
+    if (DRY) { say(`--verify, dry run: would expect HTTP 200 from ${home}`); return 0; }
+    const r = spawnSync('curl', ['-sS', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '30', home], { encoding: 'utf8' });
+    const code = Number(r.stdout.trim()) || 0;
+    say(`  ${code === 200 ? '✓' : '✗'} ${code} ${home}`);
+    return code === 200 ? 0 : 1;
+  }
+  const text = await readFile(INDEX, 'utf8');
+  const { start, end } = locate(text);
+  const section = [`## This week: ${TUESDAYS[N - 1]}`, '', '| | Page |', '|--|--|',
+    '| Presentations | Project presentations, in the order agreed in class |', '', ''].join('\n');
+  if (section === text.slice(start, end)) say('index.md: "This week" unchanged');
+  else {
+    say(`\nindex.md, "This week":\n${section.trimEnd().split('\n').map((l) => `  + ${l}`).join('\n')}`);
+    if (!DRY) await writeFile(INDEX, text.slice(0, start) + section + text.slice(end), 'utf8');
+  }
+  if (DRY) say('\n(dry run: nothing is written)');
+  else say(`\nNext: git add lectures/workbook/docs/index.md, commit, git push origin main, then pnpm week ${N} --verify`);
+  return 0;
+}
 
 /** Start and end of the "## This week:" section (up to the next "## "), or where it goes. */
 function locate(t) {
