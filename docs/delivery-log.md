@@ -1492,3 +1492,19 @@ lost track at the end with variances / covariances and so on".
 covariance and r, the standard error for hours that are not independent)
 lost the lecturer; not reworked, since the lecture is delivered and Lecture
 8 is not taught again this semester.
+
+## 2026-12-01 · The lecturer's overall feedback on the semester's slides
+
+**What happened:** "So overall feedback, sometimes it was quite difficult
+to present (especially towards the end of each lecture, quite a lot of
+words on each slide, difficult to follow line). Slides could be a bit more
+schematic, and there could be lecture notes with more words... maybe that
+would clear a few things up" and "On a few occasions I ended up skipping
+slides because they are quite wordy and I don't want to read slide live.."
+
+**Changed in response:** CLAUDE.md rule 17 extended (schematic slides,
+prose ≤ about 25 words, the explanation in a "Lecture notes" section of the
+workbook's lecture page); the week 9 design and plan apply it to Lecture 9
+and add a word check, `scripts/slide-words.mjs`.
+
+**Open:** Lectures 1–8 are not thinned; they are delivered.
