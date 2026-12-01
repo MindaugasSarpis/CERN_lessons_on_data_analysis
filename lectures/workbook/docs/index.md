@@ -1,8 +1,8 @@
 # Teachers Workbook
 
 Companion notes for **Best Research and Data Analysis Practices from CERN** — a
-course of 12 scheduled lectures and 3 further topics, with a hands-on seminar
-in every session from the second on. The lectures
+course of nine lectures and two sessions of project presentations, with a
+hands-on seminar in every lecture session from the second on. The lectures
 are delivered as Slidev decks; this workbook holds teaching notes and the
 hands-on **seminar** briefs.
 

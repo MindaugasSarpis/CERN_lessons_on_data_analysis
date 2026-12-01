@@ -107,7 +107,7 @@ export async function genLanding(manifest, outDir, prefix = '') {
       <h1 class="title">
         ${titleHtml}
       </h1>
-      <p class="sub">16 lectures in five blocks.</p>
+      <p class="sub">${manifest.decks.length} lectures in ${[...byBlock.values()].filter((d) => d.length).length} blocks.</p>
       <div class="scroll-hint" aria-hidden="true"><span class="shline"></span><span class="shlabel">Scroll</span></div>
     </header>
     ${blockSections}
