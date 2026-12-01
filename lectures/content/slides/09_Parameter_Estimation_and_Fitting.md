@@ -1,13 +1,13 @@
 ---
 layout: cover
-title: "Parameter Estimation and Fitting"
+title: "Hardware, Fitting, Reproducibility"
 ---
 
 # Dr. Mindaugas Šarpis
 
 # Best Research and Data Analysis Practices from CERN
 
-## Parameter Estimation and Fitting
+## Hardware, Fitting, Reproducibility
 
 ##### <span class="aims-badge">🔧 tool-agnostic · ♻️ reproducibility</span>
 
@@ -25,6 +25,47 @@ layout: quote
 # All models are wrong but some are **useful**.
 George E. P. Box, *Robustness in the Strategy of Scientific Model Building* (1979)
 
+---
+hideInToc: true
+---
+
+# The Weather Log: One Station, Hour by **Hour**
+
+<div class="grid-2 gap-md mt-sm">
+
+<div class="card card-primary card-glass pad-compact">
+
+## 📄 **The first rows of `weather.csv`**
+
+```text
+time,temp_c,humidity_pct,wind_ms
+2016-01-01T00:00,-4.4,93,2.5
+2016-01-01T01:00,-4.8,95,2.6
+...
+```
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact table-compact">
+
+## 🔢 **In numbers**
+
+| What | Count |
+|--|--|
+| hours, 2016 to 2025 | 87 672 |
+| `temp_c` = −999 | 120 (22–26 July 2019) |
+| measured hours | 87 552 |
+| their mean | 7.16 °C |
+
+</div>
+
+</div>
+
+<!--
+**Say:** one weather station, one row per hour for ten years: the time, the temperature in °C, the relative humidity in %, the wind in m/s. −999 is the station's mark for "no reading": the sensor was down for five days in July 2019. Every number today comes from the 87 552 measured hours.
+**If asked:** 87 672 = 3653 days × 24; the ten years hold three leap days.
+(~2 min)
+-->
 ---
 hideInToc: true
 class: fill
@@ -78,6 +119,19 @@ layout: section
 hideInToc: true
 ---
 
+# The **Hardware**
+
+What a CPU, a GPU and an FPGA are each built for.
+
+<!--
+**Say:** the machines that do the sums of a fit, before the fit itself.
+(~0.5 min)
+-->
+---
+layout: section
+hideInToc: true
+---
+
 # A Model Has **Parameters**
 
 A formula with numbers left open. The data set them.
@@ -96,7 +150,7 @@ class: fill
 
 <div class="card card-info card-glass pad-compact mt-sm">
 
-🧩 Parameters: one, μ; two, a and b; three, c, A and d₀: a level, a size, the coldest day. **Fitting** finds the values that match the data best.
+🧩 One, two, three open numbers: μ; a and b; c, A and d₀. **Fitting** finds their best values.
 
 </div>
 
@@ -121,9 +175,9 @@ class: fill
 
 ## 📏 **A bar: the point ± σ**
 
-- σ = 0.70 °C: how far one yearly mean typically lies from the long-run value
-- 2016: 7.60 ± 0.70, a bar from 6.90 to 8.30 °C
-- 7 of the 10 bars reach 7.16, the mean of all ten
+- σ = 0.70 °C: the typical miss of one yearly mean
+- 2016: 7.60 ± 0.70, from 6.90 to 8.30 °C
+- 7 of 10 bars reach 7.16
 
 </div>
 
@@ -154,7 +208,7 @@ class: fill
 
 <!--
 **Say:** every fit in physics, finance or machine learning has these three parts. Today: which measure of the miss, why, how to find its lowest point, and how sure that point is.
-**If asked:** σ = 0.70 °C is how much the ten yearly means scatter around their mean (Lecture 8).
+**If asked:** σ = 0.70 °C is how much the ten yearly means scatter around their mean.
 (~1.5 min)
 -->
 
@@ -265,58 +319,6 @@ The lowest point: 101.1 / 4 = **25.275**, the mean.
 **Say:** S is a parabola in μ, with one lowest point. It lies at 25.275, the mean of the four hours.
 **If asked:** S(μ) = 7.4675 + 4 (μ − 25.275)²: four hours, so the parabola rises four times as fast as one square.
 (~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# Why the **Squares**
-
-<div class="grid-3 mt-md gap-md">
-
-<div class="card card-warning card-glass pad-compact">
-
-## ➕ **Plain misses**
-
-$\sum (y_i - \mu)$
-
-μ = 100 gives −298.9: no lowest point.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 📏 **Sizes of misses**
-
-$\sum |y_i - \mu|$
-
-4.7 for every μ from 24.6 to 25.6: no single answer.
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-## ◻️ **Squares**
-
-$\sum (y_i - \mu)^2$
-
-One lowest point. A large miss counts more: 2.3² = 5.29, 0.6² = 0.36.
-
-</div>
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-Gaussian scatter, too, leads to the squares.
-
-</div>
-
-<!--
-**Say:** the plain sum can be pushed as low as we like, so it ranks nothing. The sum of sizes is flat between the two middle values: any μ from 24.6 to 25.6 ties, the median's range. The squares give one answer.
-**If asked:** the sum of sizes is the right measure for scatter with long tails; it is minimised by the median.
-(~2 min)
 -->
 
 ---
@@ -438,12 +440,12 @@ $\hat\mu$ = 71.60 / 10 = **7.16 °C**
 
 <div class="card card-info card-glass pad-compact mt-md">
 
-$\hat\mu$, "mu hat": the value the data choose. The mean is the number with the smallest sum of squared misses.
+$\hat\mu$, "mu hat": the value the data choose.
 
 </div>
 
 <!--
-**Say:** setting the derivative to zero turns "find the lowest point" into an equation. Its solution is the mean, for any data. The yearly means give 7.16, the mean of the log.
+**Say:** setting the derivative to zero turns "find the lowest point" into an equation. Its solution is the mean, for any data: the mean is the number with the smallest sum of squared misses. The yearly means give 7.16, the mean of the log.
 (~2 min)
 -->
 
@@ -493,23 +495,11 @@ hideInToc: true
 
 # Where σ = 0.70 °C Comes **From**
 
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-success card-glass pad-compact">
+<div class="card card-success card-glass pad-compact mt-md">
 
 ## 📅 **The scatter of the ten yearly means**
 
 $$s = \sqrt{\frac{\sum_i (y_i - \bar y)^2}{N - 1}} = \sqrt{\frac{4.451}{9}} = 0.70\ \text{°C}$$
-
-</div>
-
-<div class="card card-warning card-glass pad-compact">
-
-## ⏱️ **Not from the hours**
-
-8.85 / √8760 = 0.09 °C: too small, since neighbouring hours are alike.
-
-</div>
 
 </div>
 
@@ -520,7 +510,8 @@ $$s = \sqrt{\frac{\sum_i (y_i - \bar y)^2}{N - 1}} = \sqrt{\frac{4.451}{9}} = 0.
 </div>
 
 <!--
-**Say:** Lecture 8 found both numbers: the hours scatter by 8.85 °C, but a year of hours is not 8760 independent values, and the yearly means themselves scatter by 0.70 °C. That is the σ of each point of today's fit.
+**Say:** σ is how far one yearly mean typically lies from the long-run value: the scatter of the ten means themselves, 0.70 °C. It is the error bar of every point of today's fit.
+**If asked:** why not from the hours? They scatter by 8.85 °C, but neighbouring hours are alike, so 8.85 / √8760 = 0.09 °C would be far too small.
 **If asked:** the 120 missing hours of July 2019 lower its mean by about 0.14 °C: filled with the 17.46 °C of 22–26 July in the other years, 2019 would be 7.41 instead of 7.27; well inside 0.70.
 (~2 min)
 -->
@@ -538,9 +529,9 @@ class: fill
 
 ## 🔔 **μ = 7.16 °C, σ = 0.70 °C**
 
-- μ ± σ, 6.46 to 7.86: 68 % of the area; 7 of the 10 years
+- μ ± σ, 6.46 to 7.86: 68 %; 7 of 10 years
 - μ ± 2σ, 5.76 to 8.56: 95 %; all 10
-- the height: a density, a chance per °C; 0.57 at the top
+- top: 0.57 per °C, a density
 
 </div>
 
@@ -572,33 +563,6 @@ class: fill
 <!--
 **Say:** each orange bell is the probability density of a yearly mean if the model is right. The dotted line from each point to its bell is that density: high near the line, low for 2023 and 2025.
 (~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# How Probable Is **2016**?
-
-<div class="card card-primary card-glass pad-compact mt-sm">
-
-## 🔔 **The Gaussian with the model's value as its centre: y = 7.605 (2016), μ = 7.16, σ = 0.70**
-
-</div>
-
-<FormulaSteps class="mt-md" steps="
-  p(y | \mu) = \frac{1}{\sigma \sqrt{2\pi}} \exp(-\frac{(y - \mu)^2}{2 \sigma^2})
-  = \frac{1}{0.70 \sqrt{2\pi}} \exp(-\frac{(7.605 - 7.16)^2}{2 \times 0.70^2})
-  = \frac{0.82}{1.75}
-  = 0.47 \; \text{per} °C
-" />
-
-<div class="note-text mt-md">A density: a window 0.1 °C wide at 7.6 holds a chance of about 0.47 × 0.1 = 0.047.</div>
-
-<!--
-**Do:** three clicks: the numbers of 2016 in place of the symbols; the two factors, e to the −0.20 = 0.82 and 0.70 √(2π) = 1.75; the density.
-**Say:** 2016 lies (7.605 − 7.16) / 0.70 = 0.64 σ from the line, close, so its density is high.
-(~2 min)
 -->
 
 ---
@@ -684,7 +648,7 @@ $\ln(ab) = \ln a + \ln b$ and $\ln e^u = u$, so
 
 $$-2\ln L = \sum_{i} \frac{\big(y_i - f(x_i)\big)^2}{\sigma^2} + \text{const} = \chi^2 + \text{const}$$
 
-χ², “chi-squared”: the squared misses, each in units of σ, added up.
+χ²: the squared misses in units of σ, added up.
 
 </div>
 
@@ -828,40 +792,6 @@ Two parameters, two derivatives, both set to zero.
 <!--
 **Say:** the derivative of the first section, now for two parameters at once. The answer is a formula: five sums of the data, pushed through by hand.
 (~0.5 min)
--->
-
----
-hideInToc: true
----
-
-# The Derivatives of χ² for a **Line**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## 📐 **χ² of a line**
-
-$$\chi^2(a, b) = \frac{1}{\sigma^2}\sum_{i=1}^{N} (y_i - a\,x_i - b)^2$$
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact mt-md">
-
-## 🧭 **Partial derivatives: one parameter moves, the other stays**
-
-$$\frac{\partial\chi^2}{\partial a} = -\frac{2}{\sigma^2}\sum_i x_i\,(y_i - a\,x_i - b), \qquad \frac{\partial\chi^2}{\partial b} = -\frac{2}{\sigma^2}\sum_i (y_i - a\,x_i - b)$$
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-Raising a by h moves the miss of point i by $x_i h$: hence the extra $x_i$. At the lowest point both are **zero**.
-
-</div>
-
-<!--
-**Say:** the rule of the square again: −2 times the miss, times how fast the miss changes with the parameter: x_i for a, 1 for b.
-**If asked:** for line A (a = 0, b = 7.16), ∂χ²/∂a = 18.69; a nudge of 0.0001 gives 18.75. Positive: a smaller slope lowers χ².
-(~2.5 min)
 -->
 
 ---
@@ -1090,6 +1020,807 @@ print(round(a, 3), round(b, 2))                         # -0.056 7.41
 -->
 
 ---
+layout: section
+hideInToc: true
+---
+
+# How Sure Is the **Slope**?
+
+Another ten years would give another slope. How far could it lie?
+
+<!--
+**Say:** the uncertainty of a fitted parameter, from the shape of χ² around its lowest point.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# χ² Around Its **Minimum**
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-primary card-glass pad-compact">
+
+📈 χ² for each slope.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+A parabola: **8.56** at −0.56, **9.56** at −0.56 ± 0.77 °C per decade.
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+The rule: **one σ raises χ² by 1**.
+
+</div>
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_chi2_slope.svg">
+
+</div>
+
+<!--
+**Say:** move the slope away from its best value, let the intercept follow, and χ² climbs. Where it has risen by 1 lies one standard deviation of the slope. A narrow parabola means a well-known slope.
+**Ask:** where does the parabola cross the dashed line of no trend? At 9.08, the flat line: less than 1 above the minimum.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Ten Years Cannot Show This **Trend**
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-success card-glass pad-compact">
+
+**−0.56 ± 0.77 °C per decade**
+
+</div>
+
+<div class="card card-info card-glass pad-compact">
+
+Zero lies 0.7 σ away.
+
+</div>
+
+<div class="card card-warning card-glass pad-compact">
+
+Within one σ, −1.3 to +0.2: falling and rising lines.
+
+</div>
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_band.svg">
+
+</div>
+
+<!--
+**Say:** the answer to the opening question, for this station: ten years do not say. Every line in the fan fits within one σ, and they all pass near the mean point.
+**Ask:** is it then not getting warmer? Not shown either way: "cannot tell" is a result.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# What **± 0.77** Means
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-primary card-glass pad-compact">
+
+🔔 The slope: a Gaussian, σ = 0.77 °C per decade.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+**68 %**: −1.3 to +0.2
+
+</div>
+
+<div class="card card-accent card-glass pad-compact">
+
+**95 %**: −0.56 ± 1.54, −2.1 to +1.0
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+Zero lies inside both.
+
+</div>
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_slope_gauss.svg">
+
+</div>
+
+<!--
+**Say:** the 68/95 rule of the Gaussian, now for a fitted slope. Repeating the ten years many times, about two in three slopes would fall within one σ of the true one.
+**If asked:** with only 8 degrees of freedom and σ taken from the data, the ranges are a little wider still (Student's t); the conclusion stays.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The ± with More **Years**
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-primary card-glass pad-compact">
+
+σₐ falls as $N^{-3/2} = 1 / (N\sqrt{N})$: twice the years, 2.8 times smaller.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact table-compact">
+
+| Years | σₐ (°C per decade) |
+| --- | --- |
+| 10 | 0.77 |
+| 20 | 0.27 |
+| 40 | 0.10 |
+
+</div>
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_years_needed.svg">
+
+</div>
+
+<!--
+**Say:** with the same σ = 0.70 a year, 20 years would put a slope of 0.56 per decade two σ from zero; 40 years would measure 0.2 per decade.
+**If asked:** for N years one apart, Σ(x_i − x̄)² = N(N² − 1)/12.
+(~1.5 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# **Residuals**: What the Model Leaves
+
+A good model leaves only scatter.
+
+<!--
+**Say:** a fit always returns numbers. Whether to believe them is read from what is left over: the residuals, and χ².
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Residuals of the **Line**
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-primary card-glass pad-compact">
+
+$r_i = y_i - \hat y_i$: what the line leaves.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+They add up to **0**. The largest, 2023: +1.29 °C, 1.8 σ.
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+No pattern: up and down, no run.
+
+</div>
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_line_resid.svg">
+
+</div>
+
+<!--
+**Say:** the residuals sum to zero because of the second normal equation. Seven of ten lie within ±σ, as a Gaussian would have it.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The **Pulls** of the Line
+
+<div class="card card-primary card-glass pad-compact mt-md table-compact">
+
+| 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.28 | −1.21 | 0.97 | 0.04 | −0.51 | 0.17 | −0.68 | 1.84 | 0.44 | −1.33 |
+
+pull = residual / σ, σ = 0.70 °C
+
+</div>
+
+<div class="grid-3 mt-md gap-md">
+
+<div class="card card-success card-glass pad-compact">
+
+## 🎯 **Around 0**
+
+They add up to 0.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 📏 **Two in three within ±1**
+
+Here 7 of 10.
+
+</div>
+
+<div class="card card-accent card-glass pad-compact">
+
+## ⚠️ **One in 20 beyond ±2**
+
+Here none.
+
+</div>
+
+</div>
+
+<!--
+**Say:** pulls have no unit, so points with different σ can be compared on one scale. These three checks describe a Gaussian of width 1: what a right model with the right σ leaves.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Too Many **Parameters**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact table-compact">
+
+## 📈 **Polynomials through the ten years**
+
+| Degree | k | χ² | 2026 (°C) |
+| --- | --- | --- | --- |
+| 0 | 1 | 9.08 | 7.16 |
+| 1 | 2 | 8.56 | 6.85 |
+| 3 | 4 | 6.83 | 5.18 |
+| 5 | 6 | 4.03 | −1.42 |
+| 8 | 9 | 0.53 | 93.25 |
+| 9 | 10 | 0.00 | 306.66 |
+
+</div>
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-warning card-glass pad-compact">
+
+## 🎢 **Every term lowers χ²**
+
+and the forecast for 2026 goes wild.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 🧵 **Degree 9**
+
+Ten parameters, ten points: χ² = 0, nothing left to test.
+
+</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** a polynomial of degree 9 has ten free numbers and passes through every point. It follows the weather of each year, not the climate, and its next value is nonsense.
+**Ask:** which model would you use for 2026? The constant or the line: their forecasts, 7.16 and 6.85, differ by less than one year's scatter.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# A Curve Through Every **Point**
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-warning card-glass pad-compact">
+
+🎢 Degree 9 hits all ten years and says **307 °C** for 2026.
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+The line says 6.85 °C.
+
+</div>
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_too_many.svg">
+
+</div>
+
+<!--
+**Say:** between the points the curve swings wildly, and beyond the last one it shoots off. Fitting the noise is called overfitting.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# How Many **Parameters**?
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## ⚖️ **A parameter earns its place**
+
+when it lowers χ² by clearly more than 1.
+
+</div>
+
+<div class="card card-warning card-glass pad-compact mt-md">
+
+## 📉 **The slope of ten years**
+
+χ² 9.08 → 8.56: **−0.52**. Not needed yet.
+
+</div>
+
+<!--
+**Say:** the slope lowered χ² by less than 1: the data do not ask for it. The same answer as −0.56 ± 0.77: a trend cannot be told from zero.
+**If asked:** a parameter that the data do not need lowers χ² by about 1 on average, from the scatter alone.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Reading the **Residuals**
+
+<div class="grid-3 mt-md gap-md">
+
+<div class="card card-warning card-glass pad-compact">
+
+## 🌊 **A pattern**
+
+A term is missing.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 🔗 **Runs**
+
+Neighbours alike: the ± is too small.
+
+</div>
+
+<div class="card card-accent card-glass pad-compact">
+
+## 📍 **One point far off**
+
+2019 typed as 2.27: pull −6.2, slope +0.35.
+
+</div>
+
+</div>
+
+<!--
+**Say:** three things a residual plot shows that the fitted numbers hide. A pattern names the missing term; a run of points on one side means neighbours are alike and the ± is too small; one point far off is checked at its source. One mistyped value, 2.27 for 7.27, flips the slope to +0.35 per decade, and only its pull of −6 gives it away.
+**If asked:** a point is corrected or removed only with a reason found in its source, never because it fits badly.
+(~2 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# The **Answer**
+
+A number, its ±, and the model behind it.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Reporting a **Fit**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
+
+| What a reader needs | The trend of the weather log |
+| --- | --- |
+| the model | a straight line, $T = a\,x + b$ |
+| the data | the ten yearly means, 2016–2025 |
+| σ, and where it comes from | 0.70 °C, the scatter of the ten means |
+| the method | least squares |
+| each parameter ± uncertainty, unit | a = −0.56 ± 0.77 °C per decade |
+| χ² | 8.56, ten points, two parameters |
+| a figure | the points, the line, the residuals |
+| what the ± leaves out | a shift of the sensor |
+
+</div>
+
+<!--
+**Say:** the left column is the checklist for any fit; the right one is today's. Written as one sentence: "a least-squares line through the ten yearly means, 2016–2025, σ = 0.70 °C each from their scatter: −0.56 ± 0.77 °C per decade, χ² = 8.56 for 8." Everything another person needs to check the number or redo it.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A **Checklist** for a Fit
+
+<div class="stack-tight mt-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+✅ **Model** chosen from a plot, with the fewest parameters
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+✅ **σ** stated, with its source
+
+</div>
+
+<div class="card card-accent card-glass pad-compact">
+
+✅ **Residuals**: no pattern, no runs
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+✅ **±** honest: independent points, systematic errors named
+
+</div>
+
+</div>
+
+<!--
+**Say:** each line is a slide of today: the three models, σ = 0.70 from the scatter of the yearly means, the residuals and pulls of the line, and the ± of the slope with what it leaves out.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Is It Getting Warmer: the **Answer**
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-warning card-glass pad-compact">
+
+Two picked years: +1.80 or −2.33 °C.
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+All ten: **−0.56 ± 0.77 °C per decade**.
+
+</div>
+
+<div class="card card-info card-glass pad-compact">
+
+20 years would measure ± 0.27; 40 years ± 0.10.
+
+</div>
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_band.svg">
+
+</div>
+
+<!--
+**Say:** back to the opening slide. Every year counts once, the scatter sets the ±, and the honest answer for this station is "not yet measurable".
+**Ask:** what would you need to answer it? More years, from the same station and the same sensor.
+(~1.5 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# Reproducible **Analysis**
+
+The fit as a chain of steps that rebuilds itself.
+
+<!--
+**Say:** the answer is a number; now the steps that made it, written down so that one command makes it again.
+(~0.5 min)
+-->
+---
+hideInToc: true
+---
+
+# **Recap**: You Can Now…
+
+<div class="grid-2 gap-md mt-sm">
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Name a model's **parameters**, and find the mean as the **least-squares** value
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Take a **derivative**, and check it with a small nudge
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Derive **χ²** from the Gaussian likelihood, and compute it point by point
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Fit a **straight line** from five sums, with its **uncertainty** from Δχ² = 1
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Walk downhill by **gradient descent**, and choose a step size that works
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Read **residuals** and χ², and spot too few or too many **parameters**
+
+</div>
+
+</div>
+
+<!--
+**Say:** one line per section, each with a number from today: 25.275, −2.2, 9.08, −0.56 ± 0.77, η < 0.25, 307 °C.
+(~1 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# For the **Curious**
+
+Derivations, matrices, faster minimisers, and two fits from physics.
+
+<!--
+**Say:** optional: for the time left, or to read after the lecture.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Why **Δχ² = 1**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 🔔 **Near the minimum χ² is a parabola, so L is a Gaussian in a**
+
+$$\chi^2(a) = \chi^2_{\min} + \frac{(a - \hat a)^2}{\sigma_a^2} \quad\Longrightarrow\quad L \propto e^{-\chi^2/2} \propto e^{-(a - \hat a)^2 / 2\sigma_a^2}$$
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact mt-md">
+
+## 🔢 **At â ± σₐ**
+
+$\left(\sigma_a / \sigma_a\right)^2 = 1$: χ² = 8.56 + 1 = **9.56**
+
+</div>
+
+<div class="card card-info card-glass pad-compact mt-md">
+
+∝: proportional to. The width of that Gaussian is the uncertainty of the slope, σₐ.
+
+</div>
+
+<!--
+**Say:** the likelihood of the slope is a Gaussian bell; its σ is read off where χ² has risen by 1. Two σ raise χ² by 4.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Too Few **Parameters**
+
+<div class="card card-warning card-glass pad-compact mt-sm">
+
+⚠️ A constant leaves the whole cycle in its residuals. A second cosine (k = 5) gains nothing: 2.94 °C again.
+
+</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_too_few.svg">
+
+<!--
+**Say:** a pattern left in the residuals names the missing term: here a wave of one year. Once the residuals look like scatter, a further term gains almost nothing: 2.942 to 2.936 °C.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Why the **Squares**
+
+<div class="grid-3 mt-md gap-md">
+
+<div class="card card-warning card-glass pad-compact">
+
+## ➕ **Plain misses**
+
+$\sum (y_i - \mu)$
+
+μ = 100 gives −298.9: no lowest point.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 📏 **Sizes of misses**
+
+$\sum |y_i - \mu|$
+
+4.7 for every μ from 24.6 to 25.6: no single answer.
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+## ◻️ **Squares**
+
+$\sum (y_i - \mu)^2$
+
+One lowest point. A large miss counts more: 2.3² = 5.29, 0.6² = 0.36.
+
+</div>
+
+</div>
+
+<div class="card card-info card-glass pad-compact mt-md">
+
+Gaussian scatter, too, leads to the squares.
+
+</div>
+
+<!--
+**Say:** the plain sum can be pushed as low as we like, so it ranks nothing. The sum of sizes is flat between the two middle values: any μ from 24.6 to 25.6 ties, the median's range. The squares give one answer.
+**If asked:** the sum of sizes is the right measure for scatter with long tails; it is minimised by the median.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# How Probable Is **2016**?
+
+<div class="card card-primary card-glass pad-compact mt-sm">
+
+## 🔔 **The Gaussian with the model's value as its centre: y = 7.605 (2016), μ = 7.16, σ = 0.70**
+
+</div>
+
+<FormulaSteps class="mt-md" steps="
+  p(y | \mu) = \frac{1}{\sigma \sqrt{2\pi}} \exp(-\frac{(y - \mu)^2}{2 \sigma^2})
+  = \frac{1}{0.70 \sqrt{2\pi}} \exp(-\frac{(7.605 - 7.16)^2}{2 \times 0.70^2})
+  = \frac{0.82}{1.75}
+  = 0.47 \; \text{per} °C
+" />
+
+<div class="note-text mt-md">A density: a window 0.1 °C wide at 7.6 holds a chance of about 0.47 × 0.1 = 0.047.</div>
+
+<!--
+**Do:** three clicks: the numbers of 2016 in place of the symbols; the two factors, e to the −0.20 = 0.82 and 0.70 √(2π) = 1.75; the density.
+**Say:** 2016 lies (7.605 − 7.16) / 0.70 = 0.64 σ from the line, close, so its density is high.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Derivatives of χ² for a **Line**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 📐 **χ² of a line**
+
+$$\chi^2(a, b) = \frac{1}{\sigma^2}\sum_{i=1}^{N} (y_i - a\,x_i - b)^2$$
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact mt-md">
+
+## 🧭 **Partial derivatives: one parameter moves, the other stays**
+
+$$\frac{\partial\chi^2}{\partial a} = -\frac{2}{\sigma^2}\sum_i x_i\,(y_i - a\,x_i - b), \qquad \frac{\partial\chi^2}{\partial b} = -\frac{2}{\sigma^2}\sum_i (y_i - a\,x_i - b)$$
+
+</div>
+
+<div class="card card-info card-glass pad-compact mt-md">
+
+Raising a by h moves the miss of point i by $x_i h$: hence the extra $x_i$. At the lowest point both are **zero**.
+
+</div>
+
+<!--
+**Say:** the rule of the square again: −2 times the miss, times how fast the miss changes with the parameter: x_i for a, 1 for b.
+**If asked:** for line A (a = 0, b = 7.16), ∂χ²/∂a = 18.69; a nudge of 0.0001 gives 18.75. Positive: a smaller slope lowers χ².
+(~2.5 min)
+-->
+
+---
 hideInToc: true
 ---
 
@@ -1175,94 +1906,6 @@ r, the correlation of x and y: from −1, points on a falling straight line, to 
 <!--
 **Say:** the same slope, a third way: the correlation of Lecture 8, scaled from standard deviations of x to standard deviations of y. A weak correlation, −0.24, and a slope to match.
 **If asked:** the five-sum formula is this one multiplied out.
-(~2 min)
--->
-
----
-layout: section
-hideInToc: true
----
-
-# How Sure Is the **Slope**?
-
-Another ten years would give another slope. How far could it lie?
-
-<!--
-**Say:** the uncertainty of a fitted parameter, from the shape of χ² around its lowest point.
-(~0.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# χ² Around Its **Minimum**
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-primary card-glass pad-compact">
-
-📈 For each slope, the best intercept; then χ².
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-A parabola: **8.56** at −0.56, **9.56** at −0.56 ± 0.77 °C per decade.
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-The rule: **one σ raises χ² by 1**.
-
-</div>
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_chi2_slope.svg">
-
-</div>
-
-<!--
-**Say:** move the slope away from its best value, let the intercept follow, and χ² climbs. Where it has risen by 1 lies one standard deviation of the slope. A narrow parabola means a well-known slope.
-**Ask:** where does the parabola cross the dashed line of no trend? At 9.08, the flat line: less than 1 above the minimum.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Why **Δχ² = 1**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## 🔔 **Near the minimum χ² is a parabola, so L is a Gaussian in a**
-
-$$\chi^2(a) = \chi^2_{\min} + \frac{(a - \hat a)^2}{\sigma_a^2} \quad\Longrightarrow\quad L \propto e^{-\chi^2/2} \propto e^{-(a - \hat a)^2 / 2\sigma_a^2}$$
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact mt-md">
-
-## 🔢 **At â ± σₐ**
-
-$\left(\sigma_a / \sigma_a\right)^2 = 1$: χ² = 8.56 + 1 = **9.56**
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-∝: proportional to. The width of that Gaussian is the uncertainty of the slope, σₐ.
-
-</div>
-
-<!--
-**Say:** the likelihood of the slope is a Gaussian, the bell of Lecture 8; its σ is read off where χ² has risen by 1. Two σ raise χ² by 4.
 (~2 min)
 -->
 
@@ -1383,133 +2026,6 @@ One year scatters by 0.70 around the line: √(0.23 + 0.49) = 0.85. **2026: 6.0 
 **Do:** three clicks on the middle line: the numbers, the two terms, σ_f.
 **Say:** the farther from the middle of the data, the more the uncertain slope matters: the band around a fitted line widens at both ends. A single year adds its own scatter on top.
 (~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# Ten Years Cannot Show This **Trend**
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-success card-glass pad-compact">
-
-**−0.56 ± 0.77 °C per decade**, σ = 0.70 °C from the scatter of the yearly means
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-Zero lies 0.7 σ away.
-
-</div>
-
-<div class="card card-warning card-glass pad-compact">
-
-Within one σ: from −1.3 to +0.2: falling and rising lines alike.
-
-</div>
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_band.svg">
-
-</div>
-
-<!--
-**Say:** the answer to the opening question, for this station: ten years do not say. Every line in the fan fits within one σ, and they all pass near the mean point.
-**Ask:** is it then not getting warmer? Not shown either way: "cannot tell" is a result.
-(~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# What **± 0.77** Means
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-primary card-glass pad-compact">
-
-🔔 The slope's likelihood: a Gaussian of σₐ = 0.77 °C per decade.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-**68 %**: −0.56 ± 0.77, from −1.3 to +0.2
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-**95 %**: −0.56 ± 1.54, from −2.1 to +1.0
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-Zero, no trend, lies inside both.
-
-</div>
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_slope_gauss.svg">
-
-</div>
-
-<!--
-**Say:** the 68/95 rule of Lecture 8, now for a fitted slope. Repeating the ten years many times, about two in three slopes would fall within one σ of the true one.
-**If asked:** with only 8 degrees of freedom and σ taken from the data, the ranges are a little wider still (Student's t); the conclusion stays.
-(~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The ± with More **Years**
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-primary card-glass pad-compact">
-
-σₐ falls as $N^{-3/2} = 1 / (N\sqrt{N})$: twice the years, 2.8 times smaller.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact table-compact">
-
-| Years | σₐ (°C per decade) |
-| --- | --- |
-| 10 | 0.77 |
-| 20 | 0.27 |
-| 40 | 0.10 |
-
-</div>
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_years_needed.svg">
-
-</div>
-
-<!--
-**Say:** with the same σ = 0.70 a year, 20 years would put a slope of 0.56 per decade two σ from zero; 40 years would measure 0.2 per decade.
-**If asked:** for N years one apart, Σ(x_i − x̄)² = N(N² − 1)/12.
-(~1.5 min)
 -->
 
 ---
@@ -2040,109 +2556,6 @@ class: fill
 -->
 
 ---
-layout: section
-hideInToc: true
----
-
-# **Residuals**: What the Model Leaves
-
-A good model leaves only scatter.
-
-<!--
-**Say:** a fit always returns numbers. Whether to believe them is read from what is left over: the residuals, and χ².
-(~0.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Residuals of the **Line**
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-primary card-glass pad-compact">
-
-$r_i = y_i - \hat y_i$: what the line leaves.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-They add up to **0**. The largest, 2023: +1.29 °C, 1.8 σ.
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-No pattern: up and down, no run.
-
-</div>
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_line_resid.svg">
-
-</div>
-
-<!--
-**Say:** the residuals sum to zero because of the second normal equation. Seven of ten lie within ±σ, as a Gaussian would have it.
-(~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# The **Pulls** of the Line
-
-<div class="card card-primary card-glass pad-compact mt-md table-compact">
-
-| 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.28 | −1.21 | 0.97 | 0.04 | −0.51 | 0.17 | −0.68 | 1.84 | 0.44 | −1.33 |
-
-pull = residual / σ, σ = 0.70 °C
-
-</div>
-
-<div class="grid-3 mt-md gap-md">
-
-<div class="card card-success card-glass pad-compact">
-
-## 🎯 **Around 0**
-
-They add up to 0.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 📏 **Two in three within ±1**
-
-Here 7 of 10.
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-## ⚠️ **One in 20 beyond ±2**
-
-Here none.
-
-</div>
-
-</div>
-
-<!--
-**Say:** pulls have no unit, so points with different σ can be compared on one scale. These three checks describe a Gaussian of width 1: what a right model with the right σ leaves.
-(~1.5 min)
--->
-
----
 hideInToc: true
 ---
 
@@ -2332,199 +2745,6 @@ Many alike points give a small ± that is wrong: a common false discovery.
 
 ---
 hideInToc: true
-class: fill
----
-
-# Too Few **Parameters**
-
-<div class="card card-warning card-glass pad-compact mt-sm">
-
-⚠️ A constant leaves the whole cycle in its residuals. A second cosine (k = 5) gains nothing: 2.94 °C again.
-
-</div>
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_too_few.svg">
-
-<!--
-**Say:** a pattern left in the residuals names the missing term: here a wave of one year. Once the residuals look like scatter, a further term gains almost nothing: 2.942 to 2.936 °C.
-(~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# Too Many **Parameters**
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-primary card-glass pad-compact table-compact">
-
-## 📈 **Polynomials through the ten years**
-
-| Degree | k | χ² | ndf | 2026 (°C) |
-| --- | --- | --- | --- | --- |
-| 0 | 1 | 9.08 | 9 | 7.16 |
-| 1 | 2 | 8.56 | 8 | 6.85 |
-| 3 | 4 | 6.83 | 6 | 5.18 |
-| 5 | 6 | 4.03 | 4 | −1.42 |
-| 8 | 9 | 0.53 | 1 | 93.25 |
-| 9 | 10 | 0.00 | 0 | 306.66 |
-
-</div>
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-warning card-glass pad-compact">
-
-## 🎢 **Every term lowers χ²**
-
-and the forecast for 2026 goes wild.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 🧵 **Degree 9**
-
-Ten parameters, ten points: χ² = 0, nothing left to test.
-
-</div>
-
-</div>
-
-</div>
-
-<!--
-**Say:** a polynomial of degree 9 has ten free numbers and passes through every point. It follows the weather of each year, not the climate, and its next value is nonsense.
-**Ask:** which model would you use for 2026? The constant or the line: their forecasts, 7.16 and 6.85, differ by less than one year's scatter.
-(~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# A Curve Through Every **Point**
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-warning card-glass pad-compact">
-
-🎢 Degree 9 hits all ten years and says **307 °C** for 2026.
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-The line says 6.85 °C.
-
-</div>
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_too_many.svg">
-
-</div>
-
-<!--
-**Say:** between the points the curve swings wildly, and beyond the last one it shoots off. Fitting the noise is called overfitting.
-(~1 min)
--->
-
----
-hideInToc: true
----
-
-# How Many **Parameters**?
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## ⚖️ **χ² near ndf, with the fewest parameters**
-
-A parameter earns its place by lowering χ² by clearly more than 1.
-
-</div>
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-success card-glass pad-compact">
-
-## 🌊 **The cycle**
-
-A constant to a cosine: sd 8.43 → 2.94 °C. Needed.
-
-</div>
-
-<div class="card card-warning card-glass pad-compact">
-
-## 📉 **The slope of ten years**
-
-χ² 9.08 → 8.56: **−0.52**. Not needed yet.
-
-</div>
-
-</div>
-
-<!--
-**Say:** the slope lowered χ² by less than 1: the data do not ask for it. The same answer as −0.56 ± 0.77: a trend cannot be told from zero.
-**If asked:** a parameter that the data do not need lowers χ² by about 1 on average, from the scatter alone.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Reading the **Residuals**
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-warning card-glass pad-compact">
-
-## 🌊 **A pattern**
-
-A term is missing. A constant through the daily means leaves the whole cycle: sd 8.43 °C.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 🔗 **Runs**
-
-The points are not independent: next-day r = 0.875. The ± is too small.
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-## 📍 **One point far off**
-
-Check its source. 2019 typed as 2.27: pull −6.2, χ² = 52.5 for 8, slope +0.35.
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-## ⚖️ **χ² far from ndf**
-
-A wrong model, or a wrong σ.
-
-</div>
-
-</div>
-
-<!--
-**Say:** four things a residual plot shows that the fitted numbers hide. One mistyped value, 2.27 for 7.27, flips the slope to +0.35 per decade, and only its pull of −6 gives it away.
-**If asked:** a point is corrected or removed only with a reason found in its source, never because it fits badly.
-(~2 min)
--->
-
----
-hideInToc: true
 ---
 
 # A Shift the Fit Cannot **See**
@@ -2570,19 +2790,6 @@ The ± is **statistical**: the scatter of the points. An error shared by many po
 -->
 
 ---
-layout: section
-hideInToc: true
----
-
-# **Wrap-up**
-
-A fit is a number, its ±, its χ², and the model behind it.
-
-<!--
-(~0.5 min)
--->
-
----
 hideInToc: true
 ---
 
@@ -2608,206 +2815,6 @@ hideInToc: true
 **Say:** the method is a tool and can be swapped; the model, the data and σ decide the result. That is what tool-agnostic means for a fit.
 **If asked:** a spreadsheet's SLOPE and INTERCEPT use the formula of the five sums.
 (~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# Reporting a **Fit**
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 📝 **What a reader needs**
-
-1. The model, as a formula
-2. The data, and where σ comes from
-3. The method
-4. Each parameter: value ± uncertainty, unit
-5. χ² and ndf
-6. A figure: data, model, residuals
-7. What the ± leaves out
-
-</div>
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-success card-glass pad-compact">
-
-## 📉 **The trend**
-
-"A least-squares line through the ten yearly means, 2016–2025, σ = 0.70 °C each from their scatter: −0.56 ± 0.77 °C per decade, χ² = 8.56 for 8."
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-## 🌊 **The cycle**
-
-"A cosine fitted to 3648 daily means: A = 11.18 ± 0.25 °C (scatter of one-year fits), coldest on 16 January."
-
-</div>
-
-</div>
-
-</div>
-
-<!--
-**Say:** two sentences hold everything another person needs to check the number or redo it. The ± of the cycle is the one from ten separate years; the fit's own ± 0.07 leaves out that neighbouring days are alike.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# A **Checklist** for a Fit
-
-<div class="stack-tight mt-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-✅ Is the **model** chosen from a plot of the data, with the fewest parameters?
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-✅ Is **σ** stated, with where it comes from?
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-✅ Do the **residuals** look like scatter: no pattern, no runs?
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-✅ Is **χ²** near ndf, and is σ from outside the fitted points?
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Is the **±** honest: independent points, systematic errors named?
-
-</div>
-
-</div>
-
-<!--
-**Say:** each line is a slide of today: the yearly cycle chosen from the waves, σ = 0.70 from the scatter, the runs in the residuals of the cycle, χ² against ndf, the ± 0.07 that should be ± 0.25, and the sensor shift.
-(~1.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# Is It Getting Warmer: the **Answer**
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-warning card-glass pad-compact">
-
-Two picked years: +1.80 or −2.33 °C.
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-All ten, fitted: **−0.56 ± 0.77 °C per decade**. Ten years cannot tell.
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-20 years would measure ± 0.27; 40 years ± 0.10.
-
-</div>
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_band.svg">
-
-</div>
-
-<!--
-**Say:** back to the opening slide. Every year counts once, the scatter sets the ±, and the honest answer for this station is "not yet measurable".
-**Ask:** what would you need to answer it? More years, from the same station and the same sensor.
-(~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# **Recap**: You Can Now…
-
-<div class="grid-2 gap-md mt-sm">
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Name a model's **parameters**, and find the mean as the **least-squares** value
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Take a **derivative**, and check it with a small nudge
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Derive **χ²** from the Gaussian likelihood, and compute it point by point
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Fit a **straight line** from five sums, with its **uncertainty** from Δχ² = 1
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Walk downhill by **gradient descent**, and choose a step size that works
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Read **residuals** and χ², and spot too few or too many **parameters**
-
-</div>
-
-</div>
-
-<!--
-**Say:** one line per section, each with a number from today: 25.275, −2.2, 9.08, −0.56 ± 0.77, η < 0.25, 307 °C.
-(~1 min)
--->
-
----
-layout: section
-hideInToc: true
----
-
-# For the **Curious**
-
-Derivations, matrices, faster minimisers, and two fits from physics.
-
-<!--
-**Say:** optional: for the time left, or to read after the lecture.
-(~0.5 min)
 -->
 
 ---

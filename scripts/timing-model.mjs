@@ -14,7 +14,7 @@ const STRUCTURAL_LAYOUTS = new Set([
 ]);
 
 /** Split a Slidev markdown file into slides ({ frontmatter, content }). */
-function splitSlides(src) {
+export function splitSlides(src) {
   const lines = src.split('\n');
   // Segment the file at `---` lines that sit outside fenced code blocks.
   const segments = [];
