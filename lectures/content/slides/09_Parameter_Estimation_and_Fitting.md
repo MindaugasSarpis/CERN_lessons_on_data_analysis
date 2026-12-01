@@ -175,7 +175,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Independent Terms, Dependent **Steps**
+# Which Sum Can Many Cores **Share**?
 
 ```py {monaco-run} {autorun:false}
 y = [7.6045, 6.5078, 7.9745, 7.2697, 6.8314, 7.2478, 6.5997, 8.3102, 7.2729, 5.9821]
@@ -1605,15 +1605,15 @@ hideInToc: true
 
 # The Fit as a Chain of **Files**
 
-```mermaid {scale: 0.9}
+```mermaid {scale: 1.5}
 graph LR
-    A[data/raw/weather.csv] -->|check_hours.py| B[results/hours_checked.csv]
-    B -->|yearly_means.py| C[results/yearly_means.csv]
-    C -->|fit_line.py| D[results/fit.txt]
-    C -->|plot_fit.py| E[results/fit.svg]
+    A[weather.csv] -->|check_hours| B[hours_checked.csv]
+    B -->|yearly_means| C[yearly_means.csv]
+    C -->|fit_line| D[fit.txt]
+    C -->|plot_fit| E[fit.svg]
 ```
 
-<div class="note-text mt-md">Each step: its input files, one script, one output file. The raw file is never edited.</div>
+<div class="note-text mt-md">Each arrow: one script in <code>scripts/</code>. weather.csv sits in <code>data/raw/</code>, never edited; the rest in <code>results/</code>.</div>
 
 <!--
 **Say:** today's answer, −0.56 ± 0.77, came out of four steps. Each reads files and writes one; nothing is typed by hand in between. Written down like this, the chain is the record of how the number was made.
@@ -3556,8 +3556,8 @@ hideInToc: true
 <MCQ
   question="Which of these belongs in Git?"
   :options="[
-    '`environment.yml`',
-    '`results/fit.svg`',
+    'environment.yml',
+    'results/fit.svg',
     'the conda environment folder',
     'all three'
   ]"
