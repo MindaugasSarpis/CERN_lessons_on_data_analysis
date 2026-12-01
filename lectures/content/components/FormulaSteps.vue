@@ -380,6 +380,9 @@ function beforeLeave(el) {
   border-top: 0.055em solid currentColor;
 }
 .fs :deep(.fs-bar-lo)::before { top: 0.3em; }
+/* in a subscript the line has no height (line-height: 0 above), so the bar's box gets its own: σ with x̄ below */
+.fs :deep(sub .fs-bar),
+.fs :deep(sup .fs-bar) { line-height: 1.3; }
 /* a unit is text, set like the slides' captions: 0.030 °C */
 .fs :deep(.fs-unit) { margin-left: 0.2em; font-family: var(--font-sans); font-size: 0.82em; }
 .fs :deep(.fs-hat) { position: relative; display: inline-block; }

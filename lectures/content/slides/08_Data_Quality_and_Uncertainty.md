@@ -1171,7 +1171,8 @@ class: fill
 
 - one peak, at 7.14 °C
 - the means scatter by 0.89 °C
-- 67 % of them within ± 0.885 °C, which is s/√100
+- s/√100 = 0.885 °C
+- 67 % lie within ± 0.885 °C
 
 Means of many independent values come out Gaussian, whatever the values look like: the central limit theorem.
 
@@ -1683,7 +1684,7 @@ hideInToc: true
 # The Standard Error of **7.16**
 
 <FormulaSteps steps="
-  \sigma_{x̄} \approx \frac{s}{\sqrt{N}}
+  \sigma_{\bar{x}} \approx \frac{s}{\sqrt{N}}
   = \frac{8.85}{\sqrt{87\,552}}
   = \frac{8.85}{295.9}
   = 0.030 °C
@@ -1792,7 +1793,7 @@ hideInToc: true
 # The Standard Error from the Ten **Years**
 
 <FormulaSteps steps="
-  \sigma_{x̄} \approx \frac{s_{\text{years}}}{\sqrt{N}}
+  \sigma_{\bar{x}} \approx \frac{s_{\text{years}}}{\sqrt{N}}
   = \frac{0.70}{\sqrt{10}}
   = \frac{0.70}{3.16}
   = 0.22 °C
@@ -1812,7 +1813,7 @@ One warm year says little about the next: s/√N holds for the ten yearly means.
 
 ## ⚖️ **How many independent hours**
 
-The 87 552 hours tell as much about the mean as about (8.85 / 0.22)² ≈ 1600 independent hours would.
+The 87 552 hours tell as much about the mean as (8.85 / 0.22)² ≈ 1600 independent hours.
 
 </div>
 

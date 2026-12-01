@@ -1397,3 +1397,43 @@ not just plain programming but more focus on ideas, intuition."
 - The planned improvements: card text 16 px, code 14 px, a 0.25 s fade,
   the interactive figures in the figures' typeface, figure URLs with a
   content hash.
+
+## 2026-12-01 · Lecture 8 checked on the day, before delivery
+
+**What happened:** three hours before the session the lecturer asked for
+the deck to be looked at, improved where needed and run to the end. Checked:
+the build and the overflow gate (93 slides, 119 min); every number on the
+slides recomputed from `weather.csv` by a script of its own, and the drawn
+numbers against `python figures/src/probability.py` (all agree); the six
+runner blocks pressed in order; every click of the stepped slides against
+the notes' click counts; slide 55 at N = 1, 4, 16, 100 and 1000 (8.86,
+4.32, 2.25, 0.883, 0.279, as its note says) and the three views of
+slide 43; the lecture page's slide numbers. Seminar 8's six scripts were
+run as written against NOAA's files of the day: every output as on the
+page.
+
+**Changed in response:**
+
+- Slide 57: the label "the mean of all hours" stood on the ticks of the
+  frame and the lowest interval on the axis; both are clear of it
+  (`_intervals`).
+- Slide 40: the third line broke as "s/" and "√100"; it is two lines now,
+  s/√100 = 0.885 °C and 67 % within it.
+- Slides 59 and 64: the subscript of σ was an upright x̄ in the text face;
+  it is set as on slide 53. `FormulaSteps` drew a bar inside a subscript
+  under its letter (a line of no height); fixed for subscripts and
+  superscripts.
+- Slide 64: the right card no longer ends on the single word "would".
+- The lecture page named slide 61 for the second logarithmic axis; it is
+  slide 62.
+
+**Decided by the builder, for the lecturer to check:**
+
+- No slide was added, cut or moved on the day of delivery.
+- Seminar 8 was not changed. Seen in the run: conda-forge now gives pandas
+  3.1.2 where the page prints 3.1.1 (the page's Check allows a later last
+  digit); in a terminal narrower than 76 columns `print(df.describe())`
+  hides `TMAX` and `TMIN`, which section 3 asks the room to read; the page
+  says "142 years" where 143 have rows (142 have a `TAVG`); `analysis` is
+  for weeks 8 to 12 on the page and 8 to 16 in the overview; Hint 1 of the
+  problem starts from a table read with `parse_dates`.
