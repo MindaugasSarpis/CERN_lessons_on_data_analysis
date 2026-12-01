@@ -223,6 +223,8 @@ on a messy export), `seminar_08.md` (masks, the environment step).
 
 ### Week 9 · 1 Dec · Parameter Estimation and Fitting
 
+> **Superseded on 1 December 2026** by `2026-12-01-week-9-hardware-fitting-reproducibility-design.md`: week 9 (8 Dec) is the last lecture, hardware, fitting and reproducibility, with Seminar 9 on Snakemake; weeks 10–12 are not taught (15 and 22 Dec are project presentations) and their decks are parked.
+
 **Question:** is it getting warmer?
 
 Lecture, main path:
