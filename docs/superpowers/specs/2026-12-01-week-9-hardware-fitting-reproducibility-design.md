@@ -59,6 +59,17 @@ Everything fits into 15:00–19:00: a 2 h lecture and a 2 h seminar.
 
 ## Constraints (house rules that bind this design)
 
+- **Schematic slides, words in the lecture notes** (lecturer, 1 Dec 2026,
+  overall feedback on the semester: "sometimes it was quite difficult to present (especially towards the end of each lecture, quite a lot of words on each slide, difficult to follow line). Slides could be a bit more schematic, and there could be lecture notes with more words" and "On a few occasions I ended up skipping slides because they are quite wordy and I don't want to read slide live"): each slide is a diagram, a
+  figure, a table, a formula with its numbers, or a code block with its
+  output; prose on a slide is at most two short lines (about 25 words,
+  formulas, tables, code and figure labels not counted); no bullet lists of
+  sentences. What the lecturer would otherwise read off the slide goes into
+  the **lecture notes**: the workbook's `lecture_9.md` gains, after its
+  plan, a section "Lecture notes" in full prose, part by part, that students
+  can read and the lecturer can prepare from. This holds most of all for
+  the end of the lecture (reproducibility), where the room was most lost.
+
 - CLAUDE.md and `docs/authoring.md` hold: laconic slides, the type scale,
   zero overflow, vector figures, runner blocks for Python, notes in the
   `**Say:**`/`**Ask:**` form with `(~N min)`, a deck that is
@@ -155,6 +166,8 @@ timing model gives 124 min for the deck).
 - **Move to For the Curious:** Walking Downhill (gradient descent, its 3D
   valley explainer included), the yearly cycle, the normal equations in
   full, what χ² should be / when χ² is not a test, the 3648-day trend.
+- **Fitting slides made schematic too**: the kept slides are thinned to the
+  word limit above; their explanations move into the lecture notes.
 - **No variance or covariance algebra on the main path** (lecturer, after
   Lecture 8 on 1 Dec 2026: "I lost track at the end with variances /
   covariances and so on"): the ± of the slope comes from the χ² valley and

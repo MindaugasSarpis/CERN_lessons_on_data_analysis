@@ -103,7 +103,7 @@ Dates, quotes and which decks are done: `docs/authoring.md#slide-authoring-conve
 14. **Python snippets are runner blocks** ```` ```py {monaco-run} {autorun:false} ````: results `print`ed, value in a comment; lines fit the editor (~44 chars in a `grid-2` card, ~100 full); ≲10 lines; never restyled. Static fences for terminal sessions and code a browser cannot run. Recipe `docs/python-runner-recipe.md`; check `pnpm qa:runners`.
 15. **Every line carries information**: a title says what the slide does or answers; no slogans, number play, repeated card headings or narration; section slides stay, as pauses. Use the skill `writing-lecture-slides`.
 16. **No walls of code or output**: over ~5 lines, cut to what matters (`...`) or build it up with magic-move, one command per click.
-17. **Laconic slides** (9 Nov 2026): no paragraphs; a caption is one or two short lines, or two or three fragments with their numbers; reasons go into the note; every important number stays on the slide.
+17. **Laconic slides** (9 Nov 2026): no paragraphs; a caption is one or two short lines, or two or three fragments with their numbers; reasons go into the note; every important number stays on the slide. **Schematic, with the words in lecture notes** (1 Dec 2026, after the semester: wordy slides, the end of each lecture hardest, slides skipped rather than read out): a slide is a diagram, figure, table, formula with numbers or code with output, prose ≤ ~25 words; the explanation goes into a "Lecture notes" section of the workbook's lecture page; `node scripts/slide-words.mjs <slug> --max 25` checks it (from week 9).
 
 ## Slidev Gotchas
 
