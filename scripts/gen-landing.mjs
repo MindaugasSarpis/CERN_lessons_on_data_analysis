@@ -72,7 +72,7 @@ export async function genLanding(manifest, outDir, prefix = '') {
 
 
   // Social/SEO metadata — emitted only when the canonical site URL is known.
-  const descr = 'Lecture slides — 16 lectures in five blocks.';
+  const descr = 'Lecture slides: nine lectures in three blocks.';
   const siteUrl = manifest.site && manifest.site.url ? manifest.site.url.replace(/\/$/, '') : '';
   const metaTags = siteUrl ? `
 <meta name="description" content="${esc(descr)}">

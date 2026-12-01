@@ -40,10 +40,6 @@ The seminar pages are in the **Seminars** section of the navigation.
 6. [Version Control with Git](lectures/lecture_6.md)
 7. [Data Visualisation](lectures/lecture_7.md)
 8. [Data Quality and Uncertainty](lectures/lecture_8.md)
-9. [Parameter Estimation and Fitting](lectures/lecture_9.md)
-10. [Classification and the Perceptron](lectures/lecture_10.md)
-11. [From Neurons to Language Models](lectures/lecture_11.md)
-12. [Code That Lasts](lectures/lecture_12.md)
-14. [Concepts of Data Analysis](lectures/lecture_14.md) *(further topic)*
-15. [Computing Infrastructure & HPC](lectures/lecture_15.md) *(further topic)*
-16. [Machine Learning & AI](lectures/lecture_16.md) *(further topic)*
+9. [Hardware, Fitting, Reproducibility](lectures/lecture_9.md)
+
+The last two sessions, 15 and 22 December, are the project presentations.

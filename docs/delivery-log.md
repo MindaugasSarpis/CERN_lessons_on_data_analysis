@@ -1508,3 +1508,20 @@ workbook's lecture page); the week 9 design and plan apply it to Lecture 9
 and add a word check, `scripts/slide-words.mjs`.
 
 **Open:** Lectures 1–8 are not thinned; they are delivered.
+
+## 2026-12-01 · Week 9 rework: hardware, fitting, reproducibility; the untaught decks parked
+
+**Planned:** spec `docs/superpowers/specs/2026-12-01-week-9-hardware-fitting-reproducibility-design.md`,
+plan `docs/superpowers/plans/2026-12-01-week-9-hardware-fitting-reproducibility.md`.
+
+**Changed:**
+
+- Lectures 10, 11, 12, 14, 15 and 16 parked, unpublished, in
+  `lectures/content/parked/decks/` (their `decks.json` entries in its
+  README), with their glossary files; their lecture pages, Seminars 10–16
+  and the NumPy Seminar 9 page in `lectures/workbook/parked/`. The landing
+  page lists Lectures 1–9 in blocks A–C; the workbook nav, home page,
+  overview and glossary no longer name the parked ones. Lecture 9 is
+  titled "Hardware, Fitting, Reproducibility" (still a draft, no seminar
+  link until the Snakemake page exists). `pnpm week 10` and `pnpm week 11`
+  write "Project presentations" as "This week" and release nothing.

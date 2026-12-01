@@ -1,6 +1,6 @@
 # Best Research and Data Analysis Practices from CERN
 
-A 16-lecture + 16-seminar university course delivered as interactive [Slidev](https://sli.dev) decks with a companion [MkDocs](https://www.mkdocs.org) student workbook. The published site is a landing page plus **one independently built deck per lecture**, so students (especially on mobile) download only the lecture they open.
+A university course (autumn 2026: nine lectures and eight seminars; more decks parked in `lectures/content/parked/decks/`) delivered as interactive [Slidev](https://sli.dev) decks with a companion [MkDocs](https://www.mkdocs.org) student workbook. The published site is a landing page plus **one independently built deck per lecture**, so students (especially on mobile) download only the lecture they open.
 
 - **Live site**: https://mindaugassarpis.github.io/CERN_lessons_on_data_analysis
 - **Deck manifest**: `lectures/content/decks.json` — the single source of truth for which lectures exist, their order, blocks A–E, which are optional, and which are still `draft` (listed but not yet deployed).
@@ -54,7 +54,7 @@ Scripted figure outputs are committed; decks never run Python at build time.
 ```bash
 pnpm build              # all decks + landing page → dist/
 pnpm build:landing      # just the landing page (WebGL + static fallback)
-pnpm dev:combined       # optional single all-16 authoring deck (not deployed); pnpm export → PDF
+pnpm dev:combined       # optional single all-lectures authoring deck (not deployed); pnpm export → PDF
 ```
 
 ## Adding or removing a lecture
@@ -76,7 +76,7 @@ Everything is driven by `lectures/content/decks.json`, so the checklist is short
 
 ```
 lectures/content/decks.json      # THE manifest: decks, order, blocks, optional + draft flags
-lectures/content/slides/         # one markdown file per lecture (01–16)
+lectures/content/slides/         # one markdown file per lecture (01–09); parked decks in parked/decks/
 lectures/content/theme/          # custom Slidev theme (cards, layouts, type scale)
 lectures/content/public/figures/ # committed figure assets (viz_*.svg are scripted)
 figures/src/                     # matplotlib pipeline behind `pnpm figures`

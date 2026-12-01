@@ -118,7 +118,7 @@ number and press Enter.
   −0.56 ± 0.77 °C per decade, with the same fan of lines.
 - **Do not cut** slides 12–14, the derivative: the only place the course
   teaches it, and the base of every later slope, χ² minimum and descent
-  step. Lecture 10 uses the same update rule for the perceptron.
+  step.
 - **Do not cut** slides 79–80, reporting a fit and the checklist: the two
   slides a student needs for the project.
 - **Slides 9, 13, 53 and 60** push numbers through one click at a time:
