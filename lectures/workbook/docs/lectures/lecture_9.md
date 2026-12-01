@@ -83,7 +83,7 @@ If time runs short, leave out slide 33 (the line moved by hand) and slide
 - **Slide 7** is the video of a CPU and a GPU painting the same picture
   (it plays from the course's video release).
 - **Every number on a hardware slide** has its source in
-  `docs/research/2026-12-week9-hardware-facts.md` of the course repository;
+  [the facts file of the course repository](https://github.com/mindaugassarpis/CERN_lessons_on_data_analysis/blob/main/docs/research/2026-12-week9-hardware-facts.md);
   every number of the fitting part is printed by
   `python figures/src/fitting.py`.
 
@@ -155,11 +155,11 @@ every 25 ns, 40 million times a second, far more than any disk can take.
 ATLAS and CMS decide first in FPGA-based hardware, the Level-1 trigger:
 within 2.5 µs at ATLAS and about 4 µs at CMS, while the detector holds the
 data in its buffers, they keep about 100 000 crossings a second, one in 400.
-A farm of CPUs, the software trigger, then keeps about 3000 a second for
-the disk. LHCb took another way in 2022: it has no hardware trigger, and
-about 500 graphics cards reconstruct every crossing, 30 million a second or
-about 5 TB of data a second, keeping one in 30 to 60 for a second software
-stage on CPUs.
+A farm of CPUs, the software trigger, then keeps a few thousand a second for
+the disk (ATLAS: about 3000). LHCb took another way in 2022: it has no
+hardware trigger, and about 500 graphics cards reconstruct all crossings
+with colliding bunches, 30 million a second or about 5 TB of data a second,
+keeping one in 30 to 60 for a second software stage on CPUs.
 
 The part ends with a table (slide 13): a CPU for a few long chains of
 different steps (reading `weather.csv` line by line, a software trigger), a
@@ -345,6 +345,10 @@ The deck of 10 November can be read with
 - **ATLAS Collaboration**, *The ATLAS trigger system for LHC Run 3*,
   [arXiv:2401.06630](https://arxiv.org/abs/2401.06630): the Level-1 trigger
   and the software trigger.
+- **CMS Level-1 trigger**, talks at CHEP 2024
+  ([indico.cern.ch/event/1338689](https://indico.cern.ch/event/1338689/contributions/6076477/))
+  and IEEE 2020 ([indico.global/event/6798](https://indico.global/event/6798/contributions/57473/)):
+  FPGAs, a fixed latency of about 4 µs, 100 to 110 kHz.
 - **Snakemake** documentation, [snakemake.readthedocs.io](https://snakemake.readthedocs.io):
   the tool of the seminar.
 

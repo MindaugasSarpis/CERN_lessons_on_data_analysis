@@ -13,7 +13,7 @@ without the `$`; every other line is what comes back; `...` stands for lines
 left out. Snakemake prints a header (date, platform, folders) before its
 work; the blocks leave it out.
 
-**If time runs short:** leave out section 6 (changing the years); Part 3
+**If time runs short:** leave out section 5 (changing the years); Part 3
 keeps its 50 minutes.
 
 ??? info "Before the session"
@@ -25,8 +25,9 @@ keeps its 50 minutes.
       Nothing else from earlier seminars is needed.
     - **Snakemake comes from bioconda**, a conda channel for science tools
       built on conda-forge: the one package of the course not on
-      conda-forge itself. The install line names both channels,
-      conda-forge first.
+      conda-forge itself. Part 1 adds the channel to the environment
+      (`conda config --env --append channels bioconda`), so that
+      `environment.yml` names it and rebuilds the environment elsewhere.
     - **No file is handed out.** The workflow downloads the daily records
       of two stations from NOAA when it runs: Vilnius, `LH000026730.csv`
       (6.1 MB), and in Part 3 Warsaw-Okęcie, `PLM00012375.csv`.
@@ -41,10 +42,14 @@ keeps its 50 minutes.
       2024, so they print the same on the day. If NOAA's address does not
       answer, show the outputs on this page; a student who has the file from
       a neighbour copies it into `data/raw/`, and Snakemake skips the
-      download.
-    - **Tested:** the whole page on Linux; the install resolves the same
-      versions for Windows and macOS. Try Part 1 once on a Windows laptop
-      before the session.
+      download. Part 3 has a question for that case that needs only the
+      Vilnius file. A download gives up after 60 s.
+    - **Tested:** the whole page on Linux, and Part 1's environment with
+      conda; the install resolves the same versions for Windows and macOS.
+      Try sections 1 to 5 on a Windows laptop in Git Bash before the
+      session. If a rule fails on a student's Windows laptop, they pair
+      with a neighbour on macOS or Linux; the same page in WSL2 is the
+      fallback for the next session.
     - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
       `conda` (Miniforge): [Setup, steps 2–4](../setup.md#shell).
 
@@ -71,8 +76,8 @@ lives in the conda environment of the analysis.
 2. **File** > **Open Folder...** > `weather-s09` (in your home folder) >
    **Open**, then **View** > **Terminal**. The Explorer shows `scripts`.
 
-3. **With the `analysis` of Seminar 8:** switch it on and skip to step 5.
-   **Without it:** make it. At `Proceed ([y]/n)?` press `Enter`.
+3. **With the `analysis` of Seminar 8:** go on to step 4. **Without it:**
+   make it. At `Proceed ([y]/n)?` press `Enter`.
 
     ```text
     $ conda create -n analysis python=3.14
@@ -86,11 +91,13 @@ lives in the conda environment of the analysis.
     $ conda activate analysis
     ```
 
-5. Install Snakemake, with pandas and Matplotlib for the scripts (already
+5. Add the channel bioconda to this environment, after conda-forge, then
+   install Snakemake with pandas and Matplotlib for the scripts (already
    there with Seminar 8's environment). At `Proceed ([y]/n)?` press `Enter`.
 
     ```text
-    $ conda install -c conda-forge -c bioconda pandas=3.1 matplotlib-base=3.11 snakemake-minimal=9
+    $ conda config --env --append channels bioconda
+    $ conda install pandas=3.1 matplotlib-base=3.11 snakemake-minimal=9
     ...
       added / updated specs:
         - matplotlib-base=3.11
@@ -100,6 +107,9 @@ lives in the conda environment of the analysis.
     Proceed ([y]/n)?
     ```
 
+    `--env`: the channel is written into this environment only;
+    `--append`: after conda-forge, which keeps the first say.
+
 6. Ask which Snakemake answers, and write the environment into a file.
 
     ```text
@@ -108,9 +118,27 @@ lives in the conda environment of the analysis.
     $ conda env export --from-history -f environment.yml
     ```
 
+7. Click `environment.yml` in the Explorer, delete its last line,
+   `prefix: ...` (a folder on this laptop), and save. The packages may
+   stand in another order; with the environment of Seminar 8 its lines are
+   there too.
+
+    ```text
+    name: analysis
+    channels:
+      - conda-forge
+      - bioconda
+      - nodefaults
+    dependencies:
+      - python=3.14
+      - pandas=3.1
+      - matplotlib-base=3.11
+      - snakemake-minimal=9
+    ```
+
 **Check:** `(analysis)` at the start of the prompt, `9.27.2` from
-`snakemake --version` (the last numbers may be higher), and
-`- snakemake-minimal=9` in `environment.yml`.
+`snakemake --version` (the last numbers may be higher), and `- bioconda`
+and `- snakemake-minimal=9` in `environment.yml`.
 
 ---
 
@@ -125,7 +153,9 @@ type along. Each step adds a rule to the file `Snakefile` (no extension) in
 <!-- 0:12 · 8 min -->
 
 A rule says which file it makes and how. Snakemake runs a rule only when
-its output is missing or out of date.
+its output is missing or out of date. `LH000026730` is the code of the
+Vilnius station in NOAA's GHCN-Daily, the daily records of weather
+stations worldwide; its file holds every day since 1881.
 
 `Snakefile`:
 
@@ -142,7 +172,8 @@ import urllib.request
 
 url = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily"
        "/access/LH000026730.csv")
-urllib.request.urlretrieve(url, snakemake.output[0])
+with urllib.request.urlopen(url, timeout=60) as answer:       # give up after 60 s
+    open(snakemake.output[0], "wb").write(answer.read())
 ```
 
 `snakemake.output[0]` is the output the rule names: the script does not
@@ -302,7 +333,7 @@ s = np.sqrt(np.sum((y - (a * x + b)) ** 2) / (len(x) - 2))   # scatter around th
 sa = s / np.sqrt(np.sum((x - x.mean()) ** 2))      # the slope's ±
 line = (f"{snakemake.params.first}-{snakemake.params.last}, {len(x)} years: "
         f"{10 * a:+.2f} ± {10 * sa:.2f} °C per decade (scatter {s:.2f} °C)")
-open(snakemake.output[0], "w").write(line + "\n")
+open(snakemake.output[0], "w", encoding="utf-8").write(line + "\n")
 print(line)
 ```
 
@@ -520,12 +551,15 @@ prediction, the checks and the answer in your own words.
 
     url = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily"
            f"/access/{snakemake.wildcards.station}.csv")
-    urllib.request.urlretrieve(url, snakemake.output[0])
+    with urllib.request.urlopen(url, timeout=60) as answer:   # give up after 60 s
+        open(snakemake.output[0], "wb").write(answer.read())
     ```
 
     `yearly.py` and `fit.py` stay as they are. In the folder of Part 2 the
     Vilnius file is already there, yet Snakemake downloads it again:
     `download.py` has changed ("Code has changed since last execution").
+    Without a network, `snakemake -c 1 --rerun-triggers mtime` judges by
+    the files' times only and keeps it.
 
     ```text
     $ snakemake -c 1
@@ -543,6 +577,13 @@ prediction, the checks and the answer in your own words.
     Vilnius by 0.55 ± 0.11; the difference, 0.26 ± 0.16 °C per decade, is
     1.6 times its ±. Both are clearly warming; whether Warsaw warms faster
     cannot be told from 34 years.*
+
+**If NOAA does not answer in Part 3:** ask the same of one station and
+two periods, which needs only the Vilnius file: did Vilnius warm faster
+in 1991–2024 than in 1961–1990? Run the fit once with `FIRST, LAST =
+1961, 1990` and once with `1991, 2024`, keeping each `results/fit.txt`
+under another name. One solution: +0.14 ± 0.21 °C per decade against
++0.55 ± 0.11, a difference of 0.41 ± 0.24, 1.7 times its ±.
 
 **With your own project data:** write the steps of your own analysis as
 rules: the raw file, one script per step, one output per script, and a

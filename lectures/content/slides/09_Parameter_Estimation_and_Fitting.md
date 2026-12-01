@@ -13,7 +13,7 @@ title: "Hardware, Fitting, Reproducibility"
 
 <!--
 **Ask:** who has drawn a trend line in a spreadsheet? Where did its two numbers come from?
-**Say:** today a fit is worked out by hand: what a model is, which numbers fit best, how sure they are, how a computer walks to them, and how to tell a good fit from a bad one. Everything on the weather log.
+**Say:** three parts, all on the weather log: how a computer does the sums, on a CPU, a GPU or an FPGA; how a fit answers the question, with how sure it is; and how to make the answer rebuildable with one command.
 (~1 min)
 -->
 
@@ -60,6 +60,8 @@ time,temp_c,humidity_pct,wind_ms
 </div>
 
 </div>
+
+<div class="note-text mt-md">From the station's operator, as received; never edited.</div>
 
 <!--
 **Say:** one weather station, one row per hour for ten years: the time, the temperature in °C, the relative humidity in %, the wind in m/s. −999 is the station's mark for "no reading": the sensor was down for five days in July 2019. Every number today comes from the 87 552 measured hours.
@@ -283,10 +285,10 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_hardware_collision_path.svg">
 
-<div class="note-text mt-sm">ATLAS, CMS: FPGAs keep 1 crossing in 400. LHCb, since 2022: about 500 GPUs see every one.</div>
+<div class="note-text mt-sm">ATLAS, CMS: FPGAs keep 1 crossing in 400. LHCb, since 2022: about 500 GPUs see all crossings with colliding bunches.</div>
 
 <!--
-**Say:** the bunches of the LHC cross every 25 ns, 40 million times a second. ATLAS and CMS decide in FPGAs within 2.5 to 4 µs, keep 100 000 a second, and a farm of CPUs keeps about 3000. LHCb dropped its hardware trigger in 2022: about 500 graphics cards reconstruct every collision, 5 TB a second, and keep about one in 30 to 60.
+**Say:** the bunches of the LHC cross every 25 ns, 40 million times a second. ATLAS and CMS decide in FPGAs within 2.5 to 4 µs and keep 100 000 a second; a farm of CPUs then keeps a few thousand (ATLAS: about 3000). LHCb dropped its hardware trigger in 2022: about 500 graphics cards reconstruct all crossings with colliding bunches, 30 million a second, 5 TB a second, and keep about one in 30 to 60.
 **If asked:** sources in the lecture notes: the ATLAS Run 3 papers, CMS trigger talks, LHCb's Allen paper (2020).
 (~4 min)
 -->
@@ -302,7 +304,7 @@ hideInToc: true
 | Chip | Built for | Example |
 | --- | --- | --- |
 | **CPU** | a few long chains of different steps | reading `weather.csv` line by line; a software trigger |
-| **GPU** | one step on millions of numbers | χ² over every hour; LHCb's first trigger |
+| **GPU** | one step on millions of numbers | a sum over every hour; LHCb's first trigger |
 | **FPGA** | one fixed computation, rewirable, a fixed delay | the Level-1 trigger of ATLAS and CMS |
 | **ASIC** | one computation, for good | a detector's readout chips |
 

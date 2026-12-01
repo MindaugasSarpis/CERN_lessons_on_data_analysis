@@ -73,16 +73,19 @@ def collision_path():
             a = xs[k] + widths[k]
             b = xs[k + 1]
             g.arrow(ax, (a + 8, y + 65), (b - 8, y + 65), color=DIM, lw=2.4, head=13)
-            g.text(ax, (a + b) / 2, y + 48, rate, size=24, font=g.MONOB, color=FG, ha="center")
+            top, _, under = rate.partition(" (")
+            g.text(ax, (a + b) / 2, y + 48, top, size=24, font=g.MONOB, color=FG, ha="center")
+            if under:
+                g.text(ax, (a + b) / 2, y + 98, under.rstrip(")"), size=20, color=DIM, ha="center")
 
     lane(70, "ATLAS and CMS", [
         ("collisions", "every 25 ns", 230, g.HAIR),
         ("Level-1: FPGAs", "decides in < 2.5 µs (ATLAS), ~4 µs (CMS)", 520, WARN),
         ("software trigger", "a farm of CPUs", 300, g.ACC),
         ("disk", "", 150, g.HAIR)],
-        ["40 MHz", "100 kHz", "~3 kHz"])
+        ["40 MHz", "100 kHz", "~3 kHz (ATLAS)"])
     lane(390, "LHCb, since 2022", [
-        ("collisions", "every 25 ns", 230, g.HAIR),
+        ("collisions", "colliding bunches", 230, g.HAIR),
         ("HLT1: ~500 GPUs", "every event, about 5 TB/s", 520, g.ACC),
         ("HLT2: CPUs", "full reconstruction", 300, g.ACC),
         ("disk", "", 150, g.HAIR)],
