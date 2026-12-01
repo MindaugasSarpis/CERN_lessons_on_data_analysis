@@ -1,74 +1,44 @@
-# 9: Parameter Estimation and Fitting
+# 9: Hardware, Fitting, Reproducibility
 
-Lecture 8 asked how sure the mean of the weather log is, 7.16 ± 0.22 °C,
-and found that the ten yearly means scatter by 0.70 °C. Lecture 9 asks
-whether it is getting warmer. Two years picked from ten give any answer
-(+1.80 °C from 2017 to 2023, −2.33 °C from 2023 to 2025), so the lecture
-builds the tool that uses all ten: a model with parameters, fitted by least
-squares. It starts with the smallest fit there is, one number for four hours
-of 21 July 2019, and teaches the derivative there, checked with a small
-nudge. From the Gaussian of Lecture 8 it derives χ², works out the straight
-line in closed form from five sums of the ten yearly means, and reads the
-slope's uncertainty off χ²: −0.56 ± 0.77 °C per decade, so ten years cannot
-tell. Then it walks downhill by gradient descent, first by hand and then for
-the line, fits the yearly cycle of the 3648 daily means (an amplitude of
-11.18 °C, coldest on 16 January), and reads the residuals: what they show,
-when χ² is a test, and what too few or too many parameters do. No library is
-used on a slide; the seminar does the same with NumPy.
+The last lecture of the course, on 8 December 2026, asks one question of the
+weather log: is it getting warmer? It answers it in three parts. First the
+machines that do the sums: what a CPU, a GPU and an FPGA are each built
+for, and how the LHC experiments use all three to choose, 40 million times a
+second, which collisions to keep. Then the fit: a model with parameters,
+least squares, χ² and the straight line through the ten yearly means, with
+its uncertainty: −0.56 ± 0.77 °C per decade, so ten years cannot tell. Last,
+the fit as a chain of steps written down, so that one command makes the
+answer again from the raw file. The seminar of the same afternoon writes
+that chain with Snakemake.
+
+The slides are schematic: diagrams, tables, formulas with their numbers,
+code with its output. The section **Lecture notes** below says in full
+sentences what the slides leave to the spoken word.
 
 ## What the lecture covers
 
-1. **A model has parameters**: three models of the weather log with one,
-   two and three parameters; the ten yearly means with error bars of
-   ± 0.70 °C (7 of the 10 bars reach 7.16); the three parts of a fit (a model, data with
-   their scatter, a measure of the miss); the symbols of the lecture; the sum
-   of squared misses S(μ) of the four hours, smallest at their mean, 25.275;
-   why squares and not the plain or the absolute misses; the derivative as
-   the slope of S, by a nudge (−2.196) and by the rule for a square (−2.2);
-   the mean as the least-squares value.
-2. **From likelihood to χ²**: where σ = 0.70 °C comes from (the scatter of
-   the ten yearly means, not the hours); the Gaussian as a bell of width σ
-   (68 % within ± σ, 7 of the 10 years; a density, 0.57 per °C at the top);
-   the density of one yearly mean (2016: 0.47 per °C); the likelihood of ten
-   independent years; the logarithm (ln 0.47 = −0.755, a product becomes a
-   sum), which turns maximum likelihood into minimum χ²; χ² of a flat
-   line year by year (9.08) and of a rising one (12.64); a line from the
-   room, live.
-3. **The best line in closed form**: the derivatives of χ² for a line, the
-   normal equations and their five sums, slope and intercept, the ten years
-   in a table and the sums pushed through: −0.056 °C a year and 7.41 °C,
-   χ² = 8.56; the same in plain Python; why x counts from 2016; the slope as
-   the correlation r times the spreads.
-4. **How sure is the slope**: χ² against the slope, a parabola; the rule
-   Δχ² = 1 and why; σ_a in closed form, 0.077 °C a year; the intercept's ±;
-   the line's value for 2026 with its ±; −0.56 ± 0.77 °C per decade, so ten
-   years cannot show a trend; what ± 0.77 means as 68 % and 95 %; the ± for
-   20 and 40 years.
-5. **Walking downhill**: why the cycle has no closed form; the update rule
-   θ ← θ − η dS/dθ; three steps by hand on the four hours; a step that is too
-   large; why each step multiplies the gap by 1 − 8η; the step size live; the
-   rule for the line, the miss times the input; gradient descent on the ten
-   years, live; its path down a narrow valley.
-6. **A curve, the yearly cycle**: the daily means; a cosine with a level, an
-   amplitude and a coldest day; two days pushed through with starting values
-   read off the plot; the descent from them; the fitted cycle, 7.18 °C,
-   11.18 °C, 16 January.
-7. **Residuals**: the residuals and the pulls of the line; what χ² should
-   be, and why it is not a test when σ comes from the same points; the
-   residuals of the cycle in runs (next-day r = 0.875); the honest ± of the
-   amplitude from ten one-year fits (0.25 against 0.07); the same trend from
-   3648 days with a ± that is too small; too few parameters (a constant
-   through the cycle); too many (a polynomial of degree 9, 307 °C for 2026);
-   how many parameters; reading residuals; a sensor shift that χ² cannot see.
-8. **Wrap-up**: the same line by every method; reporting a fit, with the
-   trend and the cycle as two sentences; a checklist for a fit; the opening
-   question answered; the recap.
-9. **For the curious**, after the recap and outside the lecture time: σ_a
-   derived; the correlation of slope and intercept, and x centred, which
-   gives 7.16 ± 0.22; the normal equations as matrices; the cycle as a
-   linear model; Newton's step and Levenberg–Marquardt; the χ² distribution
-   and the p-value; the pendulum's g; the D⁰ mass peak of LHCb, fitted, and
-   with too few terms.
+1. **The weather log and the question** (slides 3–4): one station, an hour
+   per row from 2016 to 2025, 87 672 hours of which 120 are marked `-999`;
+   the 87 552 measured hours average 7.16 °C; two years picked from ten give
+   +1.80 or −2.33 °C.
+2. **Hardware** (slides 5–13): a laptop CPU against a graphics card; the
+   CPU-against-GPU video; terms that need only their own value against steps
+   that need the step before; a sum on many cores added in pairs; when a GPU
+   pays off; the FPGA as logic wired for one computation; one collision's way
+   to the disk at ATLAS, CMS and LHCb; which chip for which work.
+3. **Fitting** (slides 14–53): three models with one, two and three
+   parameters; error bars; the sum of squared misses of four hours, the
+   derivative and its nudge check, the mean as the least-squares value;
+   where σ = 0.70 °C comes from, the Gaussian, the likelihood and χ²; two
+   guessed lines and a line moved by hand; the best line from five sums; the
+   uncertainty of the slope from Δχ² = 1; residuals and pulls; too many
+   parameters; reporting a fit; the answer.
+4. **Reproducible analysis** (slides 54–62): the fit as a chain of files;
+   `rebuild.sh`; delete the results, rebuild, compare; what goes into Git;
+   the README; when a step is out of date; the environment written down; the
+   same steps as rules.
+5. **Recap** (slide 63), **For the Curious** (slides 64–112, outside the
+   lecture time) and **Check Yourself** (slides 113–121).
 
 ## Mathematics used for the first time
 
@@ -76,163 +46,284 @@ The lecture teaches each tool once, where it is first needed, with numbers.
 
 | Tool | Slide | As taught there |
 |--|--|--|
-| An error bar | 6 | ± σ on each yearly mean: 2016, 7.60 ± 0.70, a bar from 6.90 to 8.30 °C; 7 of 10 bars reach 7.16 |
-| Σ, ∏, a hat | 8 | Read aloud, with the four hours as the example |
-| The derivative | 12–13 | The slope of S for a small nudge h; the rule d(y − μ)²/dμ = −2(y − μ) from (d − h)² − d² = −2dh + h² |
-| Setting a derivative to zero | 14 | The lowest point of S, where the slope is zero: the mean |
-| The Gaussian bell, a density | 18 | μ = 7.16, σ = 0.70 °C: 68 % of the area within ± σ, 95 % within ± 2σ; the height a chance per °C, 0.57 at the top |
-| The logarithm | 22 | ln x, the power of e that gives x: ln 0.47 = −0.755; ln(0.47 × 0.37) = ln 0.47 + ln 0.37 = −1.749, so a product becomes a sum |
-| Partial derivatives | 28 | One parameter moves, the other stays; the extra x_i for the slope |
-| The second derivative | 50–51 | How fast the slope changes, 2N = 8 for the four hours: the limit of the step size |
+| An error bar | 16 | ± σ on each yearly mean: 2016, 7.60 ± 0.70, a bar from 6.90 to 8.30 °C; 7 of 10 bars reach 7.16 |
+| Σ, ∏, a hat | 18 | Read aloud, with the four hours as the example |
+| The derivative | 21–22 | The slope of S for a small nudge h; the rule d(y − μ)²/dμ = −2(y − μ) |
+| Setting a derivative to zero | 23 | The lowest point of S, where the slope is zero: the mean |
+| The Gaussian bell, a density | 27 | μ = 7.16, σ = 0.70 °C: 68 % of the area within ± σ, 95 % within ± 2σ; 0.57 per °C at the top |
+| The logarithm | 30 | ln(ab) = ln a + ln b: the product of the likelihood becomes the sum χ² |
 
 ## The lecture, part by part
 
-The lecture is slides 1–82 and estimates about 124 min, so in the two-hour
-slot **plan to skip the slides of the second table** (about 10 min).
-Slides 83–93 are the optional section For the Curious, and slides 94–102 the
+The lecture is slides 1–63 and its notes add up to about 114 min, inside
+the two-hour slot. Slides 64–112 are the optional section For the Curious
+(the gradient descent with its 3D valley, the yearly cycle, the derivations
+moved off the main path, the CERN examples) and slides 113–121 the
 self-check quizzes; neither takes lecture time. To jump, type the slide
 number and press Enter.
 
-| Slides | Part |
-|--|--|
-| 1–3 | The question: is it getting warmer? Two picked pairs of years, +1.80 and −2.33 °C |
-| 4–15 | A model has parameters; the yearly means with error bars; S(μ) of four hours; why squares; the derivative and its nudge; the mean as the least-squares value; the slope checked live |
-| 16–26 | σ = 0.70 °C; the Gaussian bell; the Gaussian of one year; the likelihood of ten; the logarithm; minimum χ²; χ² of a flat line year by year; two guessed lines; a line from the room, dragged live |
-| 27–34 | The derivatives for a line; the normal equations; the formulas; the table of ten years; the sums pushed through; the best line; the same in Python, live |
-| 37–40, 42–44 | χ² around its minimum; Δχ² = 1; σ_a; the value for 2026; −0.56 ± 0.77 °C per decade; what the ± means |
-| 46–50, 52–56 | No closed form for the cycle; the update rule; three steps by hand; a step too large; the step size, live; the rule for a line; descent on ten years, live; its path; S(a, b) as a valley, turned by hand |
-| 57–62 | The daily means; the cosine and its three parameters; two days pushed through; the descent from the starting values; the fitted cycle |
-| 63–64, 66–69, 71–76 | Residuals of the line; what χ² should be; when it is not a test; residuals of the cycle; neighbouring days alike; too few and too many parameters; how many; reading residuals; a sensor shift |
-| 77–82 | The same line by every method; reporting a fit; a checklist; the answer; the recap |
+| Slides | Part | About |
+|--|--|--|
+| 1–4 | Opening: the weather log and the question | 5 min |
+| 5–13 | Hardware | 22 min |
+| 14–53 | Fitting | 68 min |
+| 54–62 | Reproducible analysis | 18 min |
+| 63 | Recap | 1 min |
 
-| Skip | Slides |
-|--|--|
-| Why x counts from 2016; the slope as r times the spreads | 35–36 |
-| The intercept and its ± | 41 |
-| The ± with more years | 45 |
-| Each step multiplies the gap by 1 − 8η | 51 |
-| The pulls of the line | 65 |
-| The same trend from 3648 days | 70 |
+If time runs short, leave out slide 33 (the line moved by hand) and slide
+47 (a curve through every point): about 4 min.
 
-- **Do not cut** slides 3 and 81: the opening question and its answer,
-  −0.56 ± 0.77 °C per decade, with the same fan of lines.
-- **Do not cut** slides 12–14, the derivative: the only place the course
-  teaches it, and the base of every later slope, χ² minimum and descent
-  step.
-- **Do not cut** slides 79–80, reporting a fit and the checklist: the two
-  slides a student needs for the project.
-- **Slides 9, 13, 53 and 60** push numbers through one click at a time:
-  the misses, their squares and S; the nudge and the rule; one descent step
-  for the line; the summer day of the cycle. **Slides 20, 22, 32, 40 and
-  42** step a formula one click at a time, the symbols first, then the
-  numbers in their place (in the accent colour), then the result: the
-  Gaussian of 2016; the logarithm of a product; Δ, the slope and the
-  intercept (three clicks each); σ_a; the ± of the line for 2026. Slide 52
-  shows two runs on its click.
-- **New notions get an explainer where they first appear**: error bars
-  (slide 6, before the three parts of a fit), the Gaussian bell and a
-  density (18), the logarithm (22); one line on the slide for χ² read
-  aloud (23), r (36), ∝ (39), N^−3/2 (45), contour lines and a logarithmic
-  axis (55), the root mean square (59), ⟨χ²⟩ (65), sd (67), √n for a count
-  (90).
-- **Slide 56 is a figure in three dimensions** that works offline: S(a, b)
-  as a valley with the path of the 500 steps. It turns by itself; drag to
-  turn and tilt it; the buttons at its left glide to three views (along the
-  valley, across it, from above); a double-click goes back to the opening
-  view. The audience window follows the presenter's.
-- **Slide 26 is an interactive figure** that works offline: drag the line or
-  its ends and χ² follows, term by term; tap a year to push its numbers
-  through; take a line from the room to beat the flat line's 9.08, then press
-  "best fit" (least squares 8.56; the rounded line itself reads 8.57). Use it
-  on the projected window, not in the presenter view.
-- **Slides 15, 34, 52 and 54** run plain Python in the browser: the slope of
-  S by formula and by nudge; the five sums; the step size; gradient descent
-  on ten years. The first run downloads the Python runtime, so run one before
-  the lecture. On slide 52 the room chooses the step sizes 0.3, 0.25 and
-  0.01.
-- **Every number** on the slides is printed by
-  `python figures/src/fitting.py` from `weather.csv`; the ten yearly means
-  are shown with three decimals so that the sums and the slope come out the
-  same by hand.
-- **Slides 83–93** (For the Curious) are for time left at the end or for
-  students afterwards; the pendulum and the LHCb file appear only there.
+- **Do not cut** slide 4 (the question), slides 39–42 (the slope and its ±)
+  and slide 53 (the answer).
+- **Slides 19 and 22** step one click at a time; **slide 33** is a line the
+  room moves by hand (the FitLine figure, offline).
+- **Slides 8, 9, 24, 38 and 60** run plain Python in the browser. The first
+  run downloads the Python runtime and needs internet in the room, so press
+  one ▶ before the lecture.
+- **Slide 7** is the video of a CPU and a GPU painting the same picture
+  (it plays from the course's video release).
+- **Every number on a hardware slide** has its source in
+  `docs/research/2026-12-week9-hardware-facts.md` of the course repository;
+  every number of the fitting part is printed by
+  `python figures/src/fitting.py`.
 
-Before the session, start the local copy of the slides: `node
-scripts/serve-local.mjs 8123`, then open
-`http://localhost:8123/09-parameter-estimation-and-fitting/`.
+## Lecture notes
+
+### The weather log and the question (slides 3–4)
+
+The data of the whole lecture is one file, `weather.csv`: one weather
+station, one row per hour, from 1 January 2016 00:00 to 31 December 2025
+23:00. Each row holds the time, the air temperature in °C (`temp_c`), the
+relative humidity in % and the wind speed in m/s. That is 87 672 hours,
+3653 days of 24 hours. For five days, 22 to 26 July 2019, the temperature
+sensor was down, and the station wrote `-999` in 120 rows: a mark for "no
+reading", not a temperature. Without them, 87 552 measured hours remain,
+and their mean is 7.16 °C.
+
+The question is whether it is getting warmer. The mean of each year makes
+ten points. Picking two of them gives any answer one likes: from the cold
+2017 to the warm 2023 the yearly mean rose by 1.80 °C, from 2023 to 2025 it
+fell by 2.33 °C. A fit uses all ten points at once and says how sure its
+answer is. The lecture first looks at the machines that do such sums, then
+builds the fit, then writes it down so that it can be made again.
+
+### Hardware (slides 5–13)
+
+A laptop's CPU (central processing unit) has a few cores, twelve in an
+Apple M2 Pro; each is fast and can run any program, a long chain of
+different steps. A graphics card's GPU (graphics processing unit) has
+thousands of small cores, 16 384 in an Nvidia RTX 4090. They were built for
+pictures, where millions of pixels are computed the same way at the same
+time. A GPU core does not run Python: a program copies an array to the
+card's own memory, 24 GB on that card, names one operation, and the card
+applies it to every element at once.
+
+Whether that helps depends on the work. The χ² of the ten yearly means
+against a flat line at 7.16 °C is a sum of ten terms, each the squared
+distance of one year from 7.16 in units of 0.70 °C; it comes to 9.08 (slide
+8). Each term needs only its own year, so ten cores could compute the ten
+terms at once. The longest run of frost hours on 10 March 2025 is 9 hours,
+from midnight to 08:00. To count it, each hour needs the count of the hour
+before: the steps depend on each other and run one after another, however
+many cores there are.
+
+Even a sum can be shared out (slide 9). Eight numbers added one after
+another take seven additions in a row. Added in pairs, four cores each add
+one pair, then two cores add the four results in pairs, then one core adds
+the last two: three rounds. The 87 552 hours of the log take 17 rounds,
+since 2¹⁷ = 131 072 is the first power of two above 87 552, against 87 551
+additions in a row. Between two rounds every core waits for the others.
+
+A GPU pays when there is one step to do on millions of independent numbers:
+images, simulated collisions, the training of a neural network. It does not
+pay for small data, since copying the numbers to the card and back takes
+longer than the sum; for steps that each need the last; or for a Python
+loop, which runs on the CPU whatever card is in the machine.
+
+An FPGA (field-programmable gate array) works differently again. It has no
+program that runs step by step. It is a grid of logic blocks, and loading a
+file connects some of them into one circuit: in the figure of slide 11,
+four energies are added in pairs, the sum is compared with a threshold, and
+the answer is keep or drop. All blocks work at every tick of the chip's
+clock, so the answer comes after the same few steps every time. Loading
+another file wires the same chip for another computation. An ASIC
+(application-specific integrated circuit) is wired once, when it is made,
+and can never change.
+
+The LHC experiments use all three (slide 12). The bunches of protons cross
+every 25 ns, 40 million times a second, far more than any disk can take.
+ATLAS and CMS decide first in FPGA-based hardware, the Level-1 trigger:
+within 2.5 µs at ATLAS and about 4 µs at CMS, while the detector holds the
+data in its buffers, they keep about 100 000 crossings a second, one in 400.
+A farm of CPUs, the software trigger, then keeps about 3000 a second for
+the disk. LHCb took another way in 2022: it has no hardware trigger, and
+about 500 graphics cards reconstruct every crossing, 30 million a second or
+about 5 TB of data a second, keeping one in 30 to 60 for a second software
+stage on CPUs.
+
+The part ends with a table (slide 13): a CPU for a few long chains of
+different steps (reading `weather.csv` line by line, a software trigger), a
+GPU for one step on millions of numbers (a χ² over every hour, LHCb's first
+trigger), an FPGA for one fixed computation with a fixed delay (the Level-1
+trigger of ATLAS and CMS), an ASIC for one computation for good (the
+readout chips of a detector). The fit of this lecture, ten numbers, runs on
+the laptop's CPU in microseconds.
+
+### Fitting (slides 14–53)
+
+A model is a formula with numbers left open, its parameters; fitting sets
+them from the data. Slide 15 shows three models of the log: one number μ
+for every year; a straight line T = a·x + b with a slope and an intercept;
+and a yearly wave with a level, a size and the coldest day (that one is
+fitted in For the Curious). Each yearly mean gets an error bar of
+± 0.70 °C, how far one yearly mean typically lies from the long-run value;
+seven of the ten bars reach 7.16 °C, about two in three as such a bar
+should. Every fit has three parts: the model, the data with their scatter,
+and a measure of the miss; the fit is the set of parameter values with the
+smallest miss.
+
+The smallest fit is one number for four values, the four measured hours of
+the evening of 21 July 2019. The measure of the miss is S(μ), the sum of the
+squared distances of the four temperatures from μ. Plotted against μ it is
+a parabola, lowest at 25.275 °C, the mean of the four. The derivative is
+the slope of S at one point: how much S changes for a small step h of μ,
+divided by h. A nudge of h = 0.001 at μ = 25 gives −2.196; the rule for the
+derivative of a square, d(y − μ)²/dμ = −2(y − μ), summed over the four
+hours, gives −2.2 exactly. Where S is lowest its slope is zero, and setting
+the derivative to zero gives μ = (sum of the values) / (number of values):
+the mean. The mean is the least-squares value of any data; for the ten
+yearly means it is 7.16 °C.
+
+Why squares? σ = 0.70 °C is the scatter of the ten yearly means
+themselves, s = √(4.451 / 9). With Gaussian scatter, the chance of each
+measured year given a model is read off a bell of width σ around the
+model's value; the likelihood is the product of the ten chances. The
+logarithm turns that product into a sum, and −2 ln L is, up to a constant,
+χ² = Σ (y − model)² / σ²: the squared misses in units of σ, added up. The
+most probable parameters are those with the smallest χ². For the flat line
+at 7.16, χ² = 9.08. Two guessed lines give larger values, and on slide 33
+the room moves a line by hand to find a smaller one.
+
+The best line comes from setting both derivatives of χ² to zero: two
+equations, the normal equations, which need five sums of the data, the
+number of points N and the sums of x, y, x² and x·y, with x the year
+counted from 2016. For the ten years, Σx = 45, Σy = 71.60, Σx² = 285,
+Σxy = 317.62; the slope comes out −0.056 °C per year, −0.56 per decade, and
+the line starts at 7.41 °C in 2016. The runner of slide 38 computes the
+same in ten lines of Python.
+
+How sure is the slope? Moving the slope away from its best value and
+letting the intercept follow, χ² rises as a parabola from its minimum of
+8.56. Where it has risen by 1 lies one standard deviation of the slope:
+−0.56 ± 0.77 °C per decade. Zero, no trend, lies 0.7 σ away; within one σ
+the slope can be anything from −1.3 to +0.2, falling and rising lines alike.
+Ten years of one station cannot show this trend; "cannot tell" is a result.
+
+What the line leaves, the residuals, sums to zero; the largest, 2023, is
+1.29 °C above the line. Divided by σ they are the pulls: about two in three
+should lie within ± 1, here seven of ten, and none beyond ± 2. More
+parameters always lower χ²: a polynomial of degree 9 has ten parameters,
+passes through all ten points with χ² = 0, and forecasts 307 °C for 2026.
+A parameter earns its place when it lowers χ² by clearly more than 1; the
+slope of the ten years lowers it by 0.52, so the data do not yet ask for
+it. Residuals show what χ² hides: a pattern means a missing term, a run of
+points on one side means neighbouring points are alike and the ± is too
+small, and one point far off is checked at its source (2019 typed as 2.27
+instead of 7.27 has a pull of −6.2 and turns the slope to +0.35).
+
+A fit is reported with its model, its data and where σ comes from, the
+method, each parameter with its ± and unit, χ², a figure with the
+residuals, and what the ± leaves out, such as a shift of the sensor. In one
+sentence: a least-squares line through the ten yearly means, 2016–2025,
+σ = 0.70 °C each from their scatter, gives −0.56 ± 0.77 °C per decade,
+χ² = 8.56 for 8 degrees of freedom. Twenty years would measure the slope to
+± 0.27, forty to ± 0.10.
+
+### Reproducible analysis (slides 54–62)
+
+The answer, −0.56 ± 0.77, came out of four steps, each reading files and
+writing one: `check_hours.py` drops the 120 marked hours and writes
+`results/hours_checked.csv`; `yearly_means.py` writes the ten means;
+`fit_line.py` writes the slope and its ± to `results/fit.txt`;
+`plot_fit.py` draws `results/fit.svg`. The raw file is never edited.
+`rebuild.sh` runs the four in order; with `set -e` the first failing step
+stops the rest instead of letting the next one read an old or missing file.
+Deleting `results/` and running `bash rebuild.sh` again gives the same
+line, `slope -0.56 ± 0.77 °C per decade`: whatever the scripts write can be
+deleted, since it can be made again.
+
+Git keeps what cannot be made: the raw file, the scripts, `rebuild.sh`,
+`environment.yml` and the README. It leaves out `results/` and the conda
+environment itself, which `rebuild.sh` and `conda env create -f
+environment.yml` make. The README says where the data came from, the three
+commands that rebuild everything, and the result they give.
+
+A step is out of date when one of its inputs was saved after its output.
+The runner of slide 60 gives every file a save time and finds the steps to
+run: after an edit of `fit.py`, only the fit; after an edit of the first
+script, all three, since each rerun output is newer than the next step's.
+`environment.yml`, written by `conda env export --from-history`, names the
+packages as they were asked for (Python and Matplotlib), so another laptop
+makes the same environment. Written as rules, each step says what it
+reads, what it writes and which script makes it; a tool such as Snakemake
+reads the rules, draws the chain itself and runs only what is out of date.
 
 ## Check yourself
 
 No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 94–102: eight quiz slides for students to try afterwards. The same
+slides 113–121: eight quiz slides for students to try afterwards. The same
 questions, with their answers:
 
 1. Which value of μ makes the sum of squared misses Σ(y − μ)² smallest for
    the three values 2, 4 and 9?
-   *5, the mean: the derivative −2Σ(y − μ) is zero where Σy = 3μ. The middle
-   value, 4, makes the sum of the sizes |y − μ| smallest instead.*
+   *5, the mean: the derivative −2Σ(y − μ) is zero where Σy = 3μ.*
 2. Three points have residuals 0.2, −0.3 and 0.1 from a model, each with
    σ = 0.1. What is χ²?
    *14: the pulls are 2, −3 and 1, their squares 4, 9 and 1.*
-3. Three points: x = 0, 1, 2 and y = 1, 3, 4. What is the slope of the
-   least-squares line?
-   *1.5: N = 3, Σx = 3, Σy = 8, Σx² = 5, Σxy = 11, Δ = 6, and the slope
-   (3 × 11 − 3 × 8) / 6 = 1.5; the intercept is 7 / 6 = 1.17.*
-4. A fit with one parameter has χ² = 12.0 at its minimum, θ = 5.00. At
+3. A fit with one parameter has χ² = 12.0 at its minimum, θ = 5.00. At
    θ = 5.20 the χ² is 13.0. What is the uncertainty of θ?
    *0.20: one σ raises χ² by 1.*
-5. Gradient descent on S(θ) = (θ − 3)² starts at θ = 0 with the step size
-   η = 0.25. Where is θ after one step?
-   *1.5: the derivative at 0 is −6, and 0 − 0.25 × (−6) = 1.5.*
-6. A cosine with three parameters is fitted to 365 daily means. How many
-   degrees of freedom does the fit have?
-   *362 = 365 − 3.*
-7. A polynomial with ten parameters is fitted to ten yearly means. What
+4. A polynomial with ten parameters is fitted to ten yearly means. What
    happens?
    *It passes through every point: χ² = 0, nothing is left to test, and its
    forecast is unreliable; for the weather log it says 307 °C for 2026.*
-8. A fit takes 3648 days as independent and gives A = 11.18 ± 0.07 °C,
-   but neighbouring days correlate, r = 0.875. The honest ± is…
-   *Larger: ten one-year fits scatter by 0.79 °C, which gives ± 0.25 °C,
-   3.6 times the ± of the fit.*
+5. Which of the two can many GPU cores share out: the χ² of 87 552 hours,
+   or the longest run of frost hours?
+   *The χ²: each term needs only its own hour. Each step of the run length
+   needs the count of the hour before.*
+6. Why do ATLAS and CMS make their first trigger decision in FPGAs?
+   *The decision is due within microseconds, 40 million times a second,
+   with the same delay every time.*
+7. `fit_line.py` was edited after `results/fit.txt` was written; nothing
+   else changed. Which steps must run again?
+   *Only the fit; the figure reads `yearly_means.csv`, which has not
+   changed.*
+8. Which of these belongs in Git: `environment.yml`, `results/fit.svg`, the
+   conda environment folder?
+   *`environment.yml`: the results are made by `rebuild.sh`, the environment
+   by conda from `environment.yml`.*
 
 ## Paired seminar
 
-[Seminar 9 · NumPy](../seminars/seminar_09.md) asks how fast Vilnius is getting warmer, at the real station. The lecturer runs four NumPy scripts on open data: the squared misses of the 365 days of 2023 for 1600 guesses, smallest at the mean; a line through 67 yearly means of CO₂ at Mauna Loa by the five sums and by `np.polyfit` (1.6720 ± 0.0008 ppm a year with NOAA's σ = 0.12 ppm); its residuals, a U with χ²/ndf = 1484, against a parabola's 40; polynomials of degree 0 to 9 through ten years of Vilnius, degree 9 saying 44.7 °C for 2023. In pairs, LLMs allowed, the room fits the yearly means of NOAA's GHCN-Daily station file, 1881–2024: one line since 1881 gives 0.05 ± 0.02 °C per decade, a model its residuals reject (χ² = 187 for 132, σ = 0.82 °C from neighbouring years); since 1981, 0.48 ± 0.09 (χ² = 36 for 42). NumPy is already in `analysis`, a dependency of pandas and Matplotlib. Optional: SciPy's `curve_fit` for the yearly cycle (A = 11.03 ± 0.09 °C from all days, ± 0.35 from ten separate years).
+Seminar 9 writes the chain of the lecture with Snakemake, on the open daily
+record of the Vilnius weather station.
 
 ## Slides that left the deck
 
-On 9 November 2026 the deck was rebuilt for week 9 on the weather log
-(design: `docs/superpowers/specs/2026-11-09-weeks-8-12-ideas-and-tools-design.md`).
-The Data Fitting lecture before it, built on the pendulum table and the LHCb
-file, can be read with
-`git show 328aba2:lectures/content/slides/10_Data_Fitting.md`; six of its
-slides are parked in `lectures/content/parked/09_Parameter_Estimation_and_Fitting.md`.
+On 1 December 2026 the deck became the last lecture of the semester and
+took in hardware and reproducibility (design:
+`docs/superpowers/specs/2026-12-01-week-9-hardware-fitting-reproducibility-design.md`).
+The deck of 10 November can be read with
+`git show 4c9fbb8:lectures/content/slides/09_Parameter_Estimation_and_Fitting.md`.
 
-| Earlier slide | What happened | Reason |
+| Earlier slides | What happened | Reason |
 |--|--|--|
-| Which Number Would You Report? (the four window means of the D⁰ mass) | Replaced by slide 3, Is It Getting Warmer? | The opening asks about the room's own data; Lecture 8 no longer computes the window means |
-| The goal quote; Learning Objectives; What Lecture 09 Established | Removed | Preambles; the deck opens on its question |
-| The Pendulum Table; From a Curve to a Straight Line; The Uncertainties We Assume | Replaced by slides 5–6 and 16 | The models of the weather log; σ = 0.70 °C from the scatter of the yearly means |
-| The Three Parts of a Fit | Kept, slide 6 | On the yearly means |
-| The Gaussian Scatter of One Point; The Likelihood of All Points; Maximum Likelihood Is Minimum χ²; χ² of Lines A, B and C | Rebuilt as slides 17–22 | On the ten yearly means, each value pushed through |
-| Two Derivatives Set to Zero; The Normal Equations; Slope and Intercept in Closed Form; The Pendulum: Five Sums; Slope and Intercept | Rebuilt as slides 25–29 | Equal σ, so five plain sums; the ten years in a table |
-| The Fitted Line; The Same in NumPy | Slides 30–31 | The best line of the ten years; plain Python in place of NumPy |
-| The Rule Δχ² = 1; χ² Around Its Minimum | Slides 35–36 | The slope of the ten years |
-| The Slope Is a Sum over the Data; Two Uncertainties and a Covariance; The Covariance Matrix; Why Slope and Intercept Are Correlated | Moved to For the Curious, slides 81–83 | Derivations and the covariance leave the main path |
-| The Uncertainty of g; the pendulum's fit | For the Curious, slide 87 | The pendulum appears only there |
-| The Same in Matrix Form; `np.linalg.lstsq` and `np.polyfit` | Slide 83; the calls moved to Seminar 9 | No library on a lecture slide |
-| No Closed Form; The Gradient; The Update Rule; Gradient Descent by Hand; A Learning Rate That Is Too Large; Descent Paths | Rebuilt as slides 44–52 | The four hours by hand, then the line of the ten years |
-| Gradient Descent in NumPy | Slide 51, plain Python | No library on a lecture slide |
-| Why the Descent Is Slow, and the Remedy | For the Curious, slide 85 | Newton and Levenberg–Marquardt |
-| `curve_fit`: the Call; `absolute_sigma`; Closed Formulas, `polyfit` and `curve_fit` Agree | Removed; `curve_fit` is in Seminar 9's optional part | Library calls belong to the seminar |
-| The D⁰ Peak (data, counts, model, the fit in code, the fit and its pulls, what the result says) | For the Curious, slides 88–90; the starting values parked | The CERN example is kept for the curious |
-| The Fit in Code; The Fit and Its Pulls; What the Result Says | Redone on the yearly cycle, slides 54–59 | The design's curve: a cosine with three parameters |
-| What χ² Should Be; The χ² Distribution and the p-value; Reading χ²/ndf; Residuals and Pulls | Slides 61–64; the distribution in For the Curious, slide 86 | On the line of the ten years |
-| A Model with Too Few Terms; Too Few Terms: the Pulls | Slide 68 on the cycle; the D⁰ version in For the Curious, slide 90 | The weather log first |
-| A Model with Too Many Terms; Three Pendulum Models and Their Pulls | Slides 69–70 | Polynomials through the ten yearly means |
-| Starting Values; Errors That Are Not Gaussian (small counts, an outlier); What χ² Cannot See; The Number to Report | Parked | The outlier and the systematic shift are on slides 72–73 with weather numbers |
-| Reporting a Fit | Kept, slide 76 | With two sentences on the weather log |
+| Walking Downhill: the update rule, three steps by hand, a step too large, the step size live, descent for a line, the path and the 3D valley | For the Curious, slides 79–89 | The lecture keeps the closed form; the descent is not needed for the answer |
+| A Curve: the yearly cycle, its descent and its residuals; neighbouring days; the trend from 3648 days; too few parameters | For the Curious, slides 66 and 90–100 | The main path fits the line only |
+| Why the Squares; How Probable Is 2016?; the logarithm; the derivatives of χ² for a line; why x counts from 2016; the slope as r times the spreads; σₐ in closed form; the intercept and its ±; the line's value for 2026; why Δχ² = 1; the ten years in a table and the sums pushed through; the ± with more years | For the Curious, slides 65–78 | Derivations and variance algebra leave the main path (lecturer, 1 Dec 2026: "I lost track at the end with variances / covariances") |
+| What χ² Should Be; When χ² Is Not a Test; A Shift the Fit Cannot See; The Same Line by Every Method | For the Curious, slides 96–102 | Degrees of freedom are not on the main path any more |
+| Reporting a Fit as a list and two sentences | A table, slide 51 | Schematic slides |
+| The two quizzes on gradient descent and degrees of freedom, the slope of three points and the honest ± of 3648 days | Replaced by quizzes on hardware and reproducibility | Their topics left the main path |
 
 ## Further reading
 
@@ -241,32 +332,31 @@ slides are parked in `lectures/content/parked/09_Parameter_Estimation_and_Fittin
   intercept.
 - **R. J. Barlow**, *Statistics: A Guide to the Use of Statistical Methods
   in the Physical Sciences*: likelihood, χ² and fitting.
-- **G. Cowan**, *Statistical Data Analysis*: the method of least squares and
-  the χ² distribution, for physicists.
+- **R. Aaij et al.**, *Allen: A high level trigger on GPUs for LHCb*,
+  Computing and Software for Big Science 4, 7 (2020),
+  [arXiv:1912.09161](https://arxiv.org/abs/1912.09161): the GPU trigger of
+  slide 12.
+- **ATLAS Collaboration**, *The ATLAS trigger system for LHC Run 3*,
+  [arXiv:2401.06630](https://arxiv.org/abs/2401.06630): the Level-1 trigger
+  and the software trigger.
+- **Snakemake** documentation, [snakemake.readthedocs.io](https://snakemake.readthedocs.io):
+  the tool of the seminar.
 
 ## Take-aways
 
-- A model is a formula with parameters; fitting sets them from the data by
-  making one measure of the miss as small as it can be.
-- The mean is the value with the smallest sum of squared misses.
-- A derivative is the slope of a curve for a small nudge; at the lowest
-  point it is zero. Check a derivative worked out on paper with a nudge.
+- A CPU runs a few long chains of different steps; a GPU runs one step on
+  millions of independent numbers; an FPGA is wired for one computation and
+  answers after a fixed delay. The work decides which one pays.
+- A model is a formula with parameters; fitting sets them by making one
+  measure of the miss as small as it can be. The mean is the value with the
+  smallest sum of squared misses.
 - With Gaussian scatter, the most probable parameters have the smallest
   χ² = Σ(y − model)² / σ²: maximum likelihood is least squares.
-- A straight line needs five sums of the data: N, Σx, Σy, Σx², Σxy.
 - One σ of a parameter raises χ² by 1. For the ten yearly means the slope
   is −0.56 ± 0.77 °C per decade: ten years cannot tell a trend from zero.
-- Gradient descent repeats θ ← θ − η dS/dθ; a step size above 2 divided by
-  the curvature flies off.
-- Residuals show what χ² hides: a pattern means a missing term, runs mean
-  points that are not independent and a ± that is too small, one far point
-  means a value to check at its source.
-- χ² near the degrees of freedom tests a model only if σ comes from outside
-  the fitted points.
-- More parameters always lower χ²; a parameter earns its place by lowering it
-  clearly more than 1. A curve through every point forecasts nonsense.
-- The ± of a fit is statistical; an error shared by many points is
-  systematic and is found in the records, not in χ².
-- A fit is reported with its model, its data and σ, each parameter with its
-  ± and unit, χ² and the degrees of freedom, a figure with the residuals,
-  and what the ± leaves out.
+- Residuals show what χ² hides; more parameters always lower χ², and a
+  curve through every point forecasts nonsense.
+- An analysis written as a chain of files, with one command that rebuilds
+  it from the raw file, can be checked: delete the results, rebuild,
+  compare. Git keeps what cannot be made, and a rule says what each step
+  reads and writes.
