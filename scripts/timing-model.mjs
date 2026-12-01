@@ -68,7 +68,11 @@ function countWords(text) {
   return cleaned.split(/\s+/).filter((w) => /\w/.test(w)).length;
 }
 
-export function estimateDeck(src) {
+// byNotes (a deck's `"timing": "notes"` in decks.json, since 1 Dec 2026): a slide
+// whose speaker note ends in "(~N min)" costs those N minutes; a slide without
+// one is estimated from its words as below. For schematic decks (CLAUDE.md rule
+// 17), whose words are in the notes and the lecture notes, not on the slides.
+export function estimateDeck(src, { byNotes = false } = {}) {
   const slides = splitSlides(src);
   let minutes = 0;
   const counts = { slides: slides.length, structural: 0, content: 0, words: 0, mcq: 0, monaco: 0, video: 0, mermaid: 0, selfCheck: 0 };
@@ -86,6 +90,12 @@ export function estimateDeck(src) {
     }
     const words = countWords(s.content);
     counts.words += words;
+    const noted = byNotes ? [...s.content.matchAll(/\(~(\d+(?:\.\d+)?)\s*min\)/g)] : [];
+    if (noted.length) {
+      minutes += noted.reduce((a, m) => a + Number(m[1]), 0);
+      counts.content += 1;
+      continue;
+    }
     const structural = STRUCTURAL_LAYOUTS.has(layout) || words < 8;
     if (structural) {
       counts.structural += 1;

@@ -34,7 +34,7 @@ pnpm dev:combined | build:combined | export   # the combined all-16 authoring de
 cd lectures/workbook && mkdocs serve          # the workbook (mkdocs-material, e.g. the conda env of env.yaml)
 ```
 
-No unit tests or linting: **`pnpm qa` (zero overflow) is the test**, **`pnpm timing:check`** the second gate: a deck estimates 105–145 min, a seminar page declares `<!-- ~120 min -->` under its header; slightly over beats under. A hands-on week moves time to its seminar with `"split": {"lecture": 105, "seminar": 135}` on its deck (the band scales, 92–127 for 105; the seminar declares at least its minutes). Model: `docs/superpowers/specs/2026-07-06-course-timing-rebalance-design.md`. Full comments: `docs/authoring.md#commands`.
+No unit tests or linting: **`pnpm qa` (zero overflow) is the test**, **`pnpm timing:check`** the second gate: a deck estimates 105–145 min, a seminar page declares `<!-- ~120 min -->` under its header; slightly over beats under. A hands-on week moves time to its seminar with `"split": {"lecture": 105, "seminar": 135}` on its deck (the band scales, 92–127 for 105; the seminar declares at least its minutes). Model: `docs/superpowers/specs/2026-07-06-course-timing-rebalance-design.md`. A schematic deck (rule 17) is timed by its notes: `"timing": "notes"` on its `decks.json` entry makes each slide cost its note's `(~N min)` (since 1 Dec 2026, Lecture 9; the word count misses talk the slides no longer carry). Full comments: `docs/authoring.md#commands`.
 
 ### Build pipeline
 

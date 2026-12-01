@@ -87,7 +87,7 @@ async function reportLectures() {
     if (d.split) seminarMinutes.set(d.seminar ?? Number(d.slug.slice(0, 2)), d.split.seminar);
     for (const f of d.srcs) {
       const src = await readFile(join(SLIDES_DIR, f), 'utf8');
-      const est = estimateDeck(src);
+      const est = estimateDeck(src, { byNotes: d.timing === 'notes' });
       rows.push({ file: f, ...est, band, flag: bandFlag(est.minutes, band) });
     }
   }

@@ -88,7 +88,7 @@ async function plannedMinutes(deck) {
   if (deck.split) return deck.split.lecture;
   let minutes = 0;
   for (const src of deck.srcs)
-    minutes += estimateDeck(await readFile(join(CONTENT, 'slides', src), 'utf8')).minutes;
+    minutes += estimateDeck(await readFile(join(CONTENT, 'slides', src), 'utf8'), { byNotes: deck.timing === 'notes' }).minutes;
   return minutes;
 }
 
