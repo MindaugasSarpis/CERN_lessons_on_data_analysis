@@ -203,6 +203,29 @@ print(longest)                                    # 9
 hideInToc: true
 ---
 
+# A Sum on Many Cores: Add in **Pairs**
+
+```py {monaco-run} {autorun:false}
+v = [7.6, 6.5, 8.0, 7.3, 6.8, 7.2, 6.6, 8.3]   # yearly means 2016-2023
+rounds = 0
+while len(v) > 1:
+    v = [round(v[i] + v[i + 1], 1) for i in range(0, len(v), 2)]   # every pair at once
+    rounds += 1
+    print(rounds, v)                              # 3 [58.3]
+```
+
+<div class="note-text mt-md">87 552 hours: 17 rounds of pairs instead of 87 551 additions in a row.</div>
+
+<!--
+**Do:** press ▶: four sums of pairs, then two, then one.
+**Say:** one core adds the eight numbers one after another, seven additions in a row. Many cores each add one pair at the same time; the pairs' sums are added in pairs again. For the hours of the log that is 17 rounds, since 2 to the 17th is the first power of two above 87 552.
+**Ask:** what has to happen between two rounds? Every core waits for the others: the rounds themselves run one after another.
+(~3 min)
+-->
+---
+hideInToc: true
+---
+
 # When a GPU Pays **Off**
 
 <div class="grid-2 mt-md gap-md">
@@ -768,39 +791,6 @@ L(7.16) = 0.47 × 0.37 × … × 0.14 ≈ **4 × 10⁻⁵**
 hideInToc: true
 ---
 
-# The Logarithm Turns a Product into a **Sum**
-
-<div class="card card-primary card-glass pad-compact mt-sm">
-
-## 🪵 **ln x: the power of e = 2.718 that gives x**
-
-$e^{-0.755} = 0.47$, so $\ln 0.47 = -0.755$; $\ln 0.37 = -0.994$; $\ln 1 = 0$, and below 1 ln is negative.
-
-</div>
-
-<FormulaSteps class="mt-md" steps="
-  \ln(a b) = \ln \, a + \ln \, b
-  \ln(0.47 \times 0.37) = \ln \, 0.1739 = -1.749
-  \ln \, 0.47 + \ln \, 0.37 = -0.755 - 0.994 = -1.749
-" />
-
-<div class="card card-success card-glass pad-compact mt-md">
-
-Ten years: L ≈ 3.9 × 10⁻⁵ and ln L = −10.16, the sum of the ten logarithms.
-
-</div>
-
-<!--
-**Say:** a logarithm answers "e to what power?". Multiplying two numbers adds their logarithms, so the product of ten densities, a tiny number, becomes a sum of ten moderate ones.
-**Do:** two clicks: the densities of 2016 and 2017 on the left, then on the right; both give −1.749.
-**If asked:** ln is `math.log` in Python: math.log(0.47) = −0.755.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
 # Maximum Likelihood Is Minimum **χ²**
 
 <div class="card card-primary card-glass pad-compact mt-md">
@@ -953,7 +943,7 @@ hideInToc: true
 Two parameters, two derivatives, both set to zero.
 
 <!--
-**Say:** the derivative of the first section, now for two parameters at once. The answer is a formula: five sums of the data, pushed through by hand.
+**Say:** the derivative of the first section, now for two parameters at once. The answer is a formula of five sums of the data, pushed through in Python two slides on.
 (~0.5 min)
 -->
 
@@ -1017,110 +1007,6 @@ $$\hat a = \frac{N\sum x_i y_i - \sum x_i \sum y_i}{\Delta} \qquad\qquad \hat b 
 **Say:** multiply the second equation by Σx_i, the first by N, subtract: b drops out and â is left. The same for b̂.
 **If asked:** Δ is zero only when all x_i are equal: then no line is defined.
 (~2 min)
--->
-
----
-hideInToc: true
----
-
-# The Ten Years in a **Table**
-
-<div class="grid-2 mt-sm gap-md">
-
-<div class="card card-primary card-glass pad-compact table-compact">
-
-| Year | x | y (°C) | x² | x·y |
-| --- | --- | --- | --- | --- |
-| 2016 | 0 | 7.605 | 0 | 0 |
-| 2017 | 1 | 6.508 | 1 | 6.508 |
-| 2018 | 2 | 7.975 | 4 | 15.950 |
-| 2019 | 3 | 7.270 | 9 | 21.810 |
-| 2020 | 4 | 6.831 | 16 | 27.324 |
-| 2021 | 5 | 7.248 | 25 | 36.240 |
-| 2022 | 6 | 6.600 | 36 | 39.600 |
-| 2023 | 7 | 8.310 | 49 | 58.170 |
-| 2024 | 8 | 7.273 | 64 | 58.184 |
-| 2025 | 9 | 5.982 | 81 | 53.838 |
-
-</div>
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-success card-glass pad-compact">
-
-## ➕ **The five sums**
-
-N = 10
-
-Σx = 45
-
-Σy = 71.60
-
-Σx² = 285
-
-Σxy = 317.62
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-x = years since 2016. y: three decimals.
-
-</div>
-
-</div>
-
-</div>
-
-<!--
-**Say:** x counts the years from 2016, so the numbers stay small: Σx = 0 + 1 + … + 9 = 45, Σx² = 285.
-**Do:** let the room check one row: 2018, x = 2: x² = 4, x·y = 15.950.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# The Sums Pushed **Through**
-
-<div class="card card-primary card-glass pad-compact mt-sm">
-
-➕ N = 10, Σx = 45, Σy = 71.60, Σx² = 285, Σxy = 317.62
-
-</div>
-
-<FormulaSteps mode="morph" class="mt-md" steps="
-  \Delta = N \sum x_i^2 - (\sum x_i)^2
-  \Delta = 10 \times 285 - 45^2
-  \Delta = 2850 - 2025
-  \Delta = 825
-" />
-
-<FormulaSteps mode="morph" class="mt-md" steps="
-  â = \frac{N \sum x_i y_i - \sum x_i \sum y_i}{\Delta}
-  â = \frac{10 \times 317.62 - 45 \times 71.60}{825}
-  â = \frac{3176.2 - 3222.0}{825}
-  â = -0.056 °C \; \text{a year}
-" />
-
-<FormulaSteps mode="morph" class="mt-md" steps="
-  b̂ = \frac{\sum x_i^2 \sum y_i - \sum x_i \sum x_i y_i}{\Delta}
-  b̂ = \frac{285 \times 71.60 - 45 \times 317.62}{825}
-  b̂ = \frac{20\,406.0 - 14\,292.9}{825}
-  b̂ = 7.41 °C
-" />
-
-<div class="card card-success card-glass pad-compact mt-md" v-click>
-
-**−0.56 °C per decade**, starting from 7.41 °C in 2016.
-
-</div>
-
-<!--
-**Do:** three clicks per formula, the sums in place of the symbols, the products, the result; the room can follow on a calculator.
-**Say:** the slope is a small difference of two large numbers, 3176.2 and 3222.0: keep every digit of the sums until the end.
-(~2.5 min)
 -->
 
 ---
@@ -1323,45 +1209,6 @@ Zero lies inside both.
 **Say:** the 68/95 rule of the Gaussian, now for a fitted slope. Repeating the ten years many times, about two in three slopes would fall within one σ of the true one.
 **If asked:** with only 8 degrees of freedom and σ taken from the data, the ranges are a little wider still (Student's t); the conclusion stays.
 (~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The ± with More **Years**
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-primary card-glass pad-compact">
-
-σₐ falls as $N^{-3/2} = 1 / (N\sqrt{N})$: twice the years, 2.8 times smaller.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact table-compact">
-
-| Years | σₐ (°C per decade) |
-| --- | --- |
-| 10 | 0.77 |
-| 20 | 0.27 |
-| 40 | 0.10 |
-
-</div>
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_years_needed.svg">
-
-</div>
-
-<!--
-**Say:** with the same σ = 0.70 a year, 20 years would put a slope of 0.56 per decade two σ from zero; 40 years would measure 0.2 per decade.
-**If asked:** for N years one apart, Σ(x_i − x̄)² = N(N² − 1)/12.
-(~1.5 min)
 -->
 
 ---
@@ -1756,53 +1603,265 @@ The fit as a chain of steps that rebuilds itself.
 hideInToc: true
 ---
 
-# **Recap**: You Can Now…
+# The Fit as a Chain of **Files**
 
-<div class="grid-2 gap-md mt-sm">
+```mermaid {scale: 0.9}
+graph LR
+    A[data/raw/weather.csv] -->|check_hours.py| B[results/hours_checked.csv]
+    B -->|yearly_means.py| C[results/yearly_means.csv]
+    C -->|fit_line.py| D[results/fit.txt]
+    C -->|plot_fit.py| E[results/fit.svg]
+```
 
-<div class="card card-success card-glass pad-compact">
+<div class="note-text mt-md">Each step: its input files, one script, one output file. The raw file is never edited.</div>
 
-✅ Name a model's **parameters**, and find the mean as the **least-squares** value
+<!--
+**Say:** today's answer, −0.56 ± 0.77, came out of four steps. Each reads files and writes one; nothing is typed by hand in between. Written down like this, the chain is the record of how the number was made.
+**Ask:** if someone sends you only "−0.56 ± 0.77", what would you need to check it?
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# One Command Rebuilds It: **rebuild.sh**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## 📄 **rebuild.sh**
+
+```bash
+set -e
+mkdir -p results
+python scripts/check_hours.py
+python scripts/yearly_means.py
+python scripts/fit_line.py
+python scripts/plot_fit.py
+```
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-secondary card-glass pad-compact">
 
-✅ Take a **derivative**, and check it with a small nudge
+## 💻 **zsh · Git Bash**
 
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Derive **χ²** from the Gaussian likelihood, and compute it point by point
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Fit a **straight line** from five sums, with its **uncertainty** from Δχ² = 1
+```text
+$ bash rebuild.sh
+check_hours: 87552 hours kept, 120 dropped
+yearly_means: 10 years
+fit_line: slope -0.56 ± 0.77 °C per decade
+plot_fit: results/fit.svg
+```
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+</div>
 
-✅ Walk downhill by **gradient descent**, and choose a step size that works
+<div class="note-text mt-md">set -e: the first failing step stops the rest.</div>
+
+<!--
+**Say:** the four steps in their order, in one file. Anyone with the folder types one line and gets the same results. set -e makes a failed step stop the script instead of letting the next step read an old or missing file.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Delete the Results, Rebuild, **Compare**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ cat results/fit.txt
+slope -0.56 ± 0.77 °C per decade
+$ rm -r results
+$ bash rebuild.sh
+...
+$ cat results/fit.txt
+slope -0.56 ± 0.77 °C per decade
+```
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="note-text mt-md">Results are made, not kept: whatever the scripts write can be deleted.</div>
 
-✅ Read **residuals** and χ², and spot too few or too many **parameters**
+<!--
+**Say:** the test of a reproducible result: delete it, rebuild it, get the same line. If a number survives only in a file nobody can remake, it cannot be checked.
+**Ask:** which folder must never be deleted? data/raw: the only thing the scripts cannot make.
+(~2 min)
+-->
 
-</div>
+---
+hideInToc: true
+---
+
+# What Goes into **Git**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| File or folder | Committed? | Why |
+| --- | --- | --- |
+| `data/raw/weather.csv` | yes | the only input; never edited |
+| `scripts/*.py`, `rebuild.sh` | yes | they make every result |
+| `environment.yml`, `README.md` | yes | what to install, how to run |
+| `results/` | no | made by `rebuild.sh` |
+| the conda environment itself | no | made from `environment.yml` |
 
 </div>
 
 <!--
-**Say:** one line per section, each with a number from today: 25.275, −2.2, 9.08, −0.56 ± 0.77, η < 0.25, 307 °C.
-(~1 min)
+**Say:** commit what cannot be made, leave out what can. A fresh clone plus two commands, conda env create and bash rebuild.sh, gives back every result.
+**If asked:** a raw file too large for Git is kept where it was published, and the README gives its address and checksum.
+(~2 min)
+-->
+---
+hideInToc: true
+---
+
+# The README Says How to **Rebuild**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 📄 **README.md**
+
+```markdown
+# Weather station: is it getting warmer?
+
+Data: data/raw/weather.csv, hourly, 2016-2025, from the station's operator.
+
+    conda env create -f environment.yml
+    conda activate weather
+    bash rebuild.sh
+
+Result: results/fit.txt, slope -0.56 ± 0.77 °C per decade.
+```
+
+</div>
+
+<!--
+**Say:** four things: where the data came from, the commands that rebuild everything, and the result they give, so a reader can check they got the same.
+(~2 min)
+-->
+---
+hideInToc: true
+---
+
+# When Is a Step Out of **Date**?
+
+```py {monaco-run} {autorun:false}
+time = {"weather.csv": 5, "check.py": 1, "hours.csv": 6,
+        "yearly.py": 1, "yearly.csv": 7, "fit.py": 9, "fit.txt": 8}
+steps = [("hours.csv", ["weather.csv", "check.py"]),
+         ("yearly.csv", ["hours.csv", "yearly.py"]),
+         ("fit.txt", ["yearly.csv", "fit.py"])]
+now = 10
+for out, ins in steps:
+    if any(time[i] > time[out] for i in ins):   # an input newer than the output
+        time[out] = now; now += 1
+        print("run", out)                         # run fit.txt
+```
+
+<!--
+**Do:** press ▶: only the fit runs, since fit.py (time 9) was edited after fit.txt (time 8). Then set "check.py" to 9 and run again: all three steps run, each new output making the next one out of date.
+**Say:** the times stand for when each file was last saved. A step is out of date when one of its inputs is newer than its output; rerunning it makes its output newer still, so the steps after it follow.
+(~3 min)
 -->
 
+---
+hideInToc: true
+---
+
+# The Environment, Written **Down**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ conda create -n weather -c conda-forge python matplotlib
+$ conda env export --from-history > environment.yml
+```
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 📄 **environment.yml**
+
+```yaml
+name: weather
+channels:
+  - conda-forge
+dependencies:
+  - matplotlib
+  - python
+```
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">The folder, rebuild.sh and environment.yml: everything another person needs.</div>
+
+<!--
+**Say:** the scripts need Python and Matplotlib. The file names the packages as they were asked for; conda env create -f environment.yml makes the same environment on another laptop.
+**If asked:** the export also writes a prefix: line, the folder on this laptop; it is not needed elsewhere.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Same Steps as **Rules**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 📄 **One step, written as a rule**
+
+```python
+rule fit:
+    input:  "results/yearly_means.csv"
+    output: "results/fit.txt"
+    script: "scripts/fit_line.py"
+```
+
+</div>
+
+<div class="note-text mt-md">A tool reads such rules, draws the chain itself and runs only the out-of-date steps.</div>
+
+<!--
+**Say:** the same information as the chain on the screen a few slides back, one step at a time: what it reads, what it writes, which script. Snakemake is such a tool; it came out of bioinformatics and is used in physics too.
+(~2 min)
+-->
+---
+hideInToc: true
+---
+
+# **Recap**: You Can Now…
+
+<div class="card card-success card-glass pad-compact table-compact mt-md">
+
+| Part | You can now |
+| --- | --- |
+| 🖥️ **Hardware** | match the work to a CPU, a GPU or an FPGA |
+| 📈 **Fitting** | fit a line by least squares, read its ± from Δχ² = 1 and its residuals |
+| ♻️ **Reproducibility** | write an analysis as a chain of files that one command rebuilds |
+
+</div>
+
+<!--
+**Say:** one line per part, each with a number from today: 87 552 hours in 17 rounds of pairs; −0.56 ± 0.77 °C per decade; bash rebuild.sh gives the same line after the results are deleted.
+(~1 min)
+-->
 ---
 layout: section
 hideInToc: true
@@ -1867,6 +1926,182 @@ class: fill
 
 <!--
 **Say:** a pattern left in the residuals names the missing term: here a wave of one year. Once the residuals look like scatter, a further term gains almost nothing: 2.942 to 2.936 °C.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Logarithm Turns a Product into a **Sum**
+
+<div class="card card-primary card-glass pad-compact mt-sm">
+
+## 🪵 **ln x: the power of e = 2.718 that gives x**
+
+$e^{-0.755} = 0.47$, so $\ln 0.47 = -0.755$; $\ln 0.37 = -0.994$; $\ln 1 = 0$, and below 1 ln is negative.
+
+</div>
+
+<FormulaSteps class="mt-md" steps="
+  \ln(a b) = \ln \, a + \ln \, b
+  \ln(0.47 \times 0.37) = \ln \, 0.1739 = -1.749
+  \ln \, 0.47 + \ln \, 0.37 = -0.755 - 0.994 = -1.749
+" />
+
+<div class="card card-success card-glass pad-compact mt-md">
+
+Ten years: L ≈ 3.9 × 10⁻⁵ and ln L = −10.16, the sum of the ten logarithms.
+
+</div>
+
+<!--
+**Say:** a logarithm answers "e to what power?". Multiplying two numbers adds their logarithms, so the product of ten densities, a tiny number, becomes a sum of ten moderate ones.
+**Do:** two clicks: the densities of 2016 and 2017 on the left, then on the right; both give −1.749.
+**If asked:** ln is `math.log` in Python: math.log(0.47) = −0.755.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Ten Years in a **Table**
+
+<div class="grid-2 mt-sm gap-md">
+
+<div class="card card-primary card-glass pad-compact table-compact">
+
+| Year | x | y (°C) | x² | x·y |
+| --- | --- | --- | --- | --- |
+| 2016 | 0 | 7.605 | 0 | 0 |
+| 2017 | 1 | 6.508 | 1 | 6.508 |
+| 2018 | 2 | 7.975 | 4 | 15.950 |
+| 2019 | 3 | 7.270 | 9 | 21.810 |
+| 2020 | 4 | 6.831 | 16 | 27.324 |
+| 2021 | 5 | 7.248 | 25 | 36.240 |
+| 2022 | 6 | 6.600 | 36 | 39.600 |
+| 2023 | 7 | 8.310 | 49 | 58.170 |
+| 2024 | 8 | 7.273 | 64 | 58.184 |
+| 2025 | 9 | 5.982 | 81 | 53.838 |
+
+</div>
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-success card-glass pad-compact">
+
+## ➕ **The five sums**
+
+N = 10
+
+Σx = 45
+
+Σy = 71.60
+
+Σx² = 285
+
+Σxy = 317.62
+
+</div>
+
+<div class="card card-info card-glass pad-compact">
+
+x = years since 2016. y: three decimals.
+
+</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** x counts the years from 2016, so the numbers stay small: Σx = 0 + 1 + … + 9 = 45, Σx² = 285.
+**Do:** let the room check one row: 2018, x = 2: x² = 4, x·y = 15.950.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Sums Pushed **Through**
+
+<div class="card card-primary card-glass pad-compact mt-sm">
+
+➕ N = 10, Σx = 45, Σy = 71.60, Σx² = 285, Σxy = 317.62
+
+</div>
+
+<FormulaSteps mode="morph" class="mt-md" steps="
+  \Delta = N \sum x_i^2 - (\sum x_i)^2
+  \Delta = 10 \times 285 - 45^2
+  \Delta = 2850 - 2025
+  \Delta = 825
+" />
+
+<FormulaSteps mode="morph" class="mt-md" steps="
+  â = \frac{N \sum x_i y_i - \sum x_i \sum y_i}{\Delta}
+  â = \frac{10 \times 317.62 - 45 \times 71.60}{825}
+  â = \frac{3176.2 - 3222.0}{825}
+  â = -0.056 °C \; \text{a year}
+" />
+
+<FormulaSteps mode="morph" class="mt-md" steps="
+  b̂ = \frac{\sum x_i^2 \sum y_i - \sum x_i \sum x_i y_i}{\Delta}
+  b̂ = \frac{285 \times 71.60 - 45 \times 317.62}{825}
+  b̂ = \frac{20\,406.0 - 14\,292.9}{825}
+  b̂ = 7.41 °C
+" />
+
+<div class="card card-success card-glass pad-compact mt-md" v-click>
+
+**−0.56 °C per decade**, starting from 7.41 °C in 2016.
+
+</div>
+
+<!--
+**Do:** three clicks per formula, the sums in place of the symbols, the products, the result; the room can follow on a calculator.
+**Say:** the slope is a small difference of two large numbers, 3176.2 and 3222.0: keep every digit of the sums until the end.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The ± with More **Years**
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-primary card-glass pad-compact">
+
+σₐ falls as $N^{-3/2} = 1 / (N\sqrt{N})$: twice the years, 2.8 times smaller.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact table-compact">
+
+| Years | σₐ (°C per decade) |
+| --- | --- |
+| 10 | 0.77 |
+| 20 | 0.27 |
+| 40 | 0.10 |
+
+</div>
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_years_needed.svg">
+
+</div>
+
+<!--
+**Say:** with the same σ = 0.70 a year, 20 years would put a slope of 0.56 per decade two σ from zero; 40 years would measure 0.2 per decade.
+**If asked:** for N years one apart, Σ(x_i − x̄)² = N(N² − 1)/12.
 (~1.5 min)
 -->
 
@@ -3242,22 +3477,6 @@ hideInToc: true
 ---
 
 <MCQ
-  question="Three points: x = 0, 1, 2 and y = 1, 3, 4. What is the slope of the least-squares line?"
-  :options="[
-    '1.5',
-    '2',
-    '1.17',
-    '3'
-  ]"
-  :correct="0"
-  explanation="N = 3, Σx = 3, Σy = 8, Σx² = 5, Σxy = 11. Δ = 3 × 5 − 3² = 6. The slope is (3 × 11 − 3 × 8) / 6 = 9 / 6 = 1.5, and the intercept (5 × 8 − 3 × 11) / 6 = 7 / 6 = 1.17."
-/>
-
----
-hideInToc: true
----
-
-<MCQ
   question="A fit with one parameter has χ² = 12.0 at its minimum, θ = 5.00. At θ = 5.20 the χ² is 13.0. What is the uncertainty of θ?"
   :options="[
     '1.0',
@@ -3267,38 +3486,6 @@ hideInToc: true
   ]"
   :correct="2"
   explanation="One σ raises χ² by 1: σ = 5.20 − 5.00 = 0.20. At θ = 5.40, two σ away, χ² would be 12 + 4 = 16."
-/>
-
----
-hideInToc: true
----
-
-<MCQ
-  question="Gradient descent on S(θ) = (θ − 3)² starts at θ = 0 with the step size η = 0.25. Where is θ after one step?"
-  :options="[
-    '1.5',
-    '3',
-    '−1.5',
-    '0.75'
-  ]"
-  :correct="0"
-  explanation="The derivative at θ = 0 is −2 × (3 − 0) = −6. The step: θ = 0 − 0.25 × (−6) = 1.5. With η = 0.5 one step lands on 3; with η = 1 it lands on 6, as far away as the start."
-/>
-
----
-hideInToc: true
----
-
-<MCQ
-  question="A cosine with three parameters is fitted to 365 daily means. How many degrees of freedom does the fit have?"
-  :options="[
-    '365',
-    '368',
-    '362',
-    '3'
-  ]"
-  :correct="2"
-  explanation="ndf = N − k = 365 − 3 = 362. If the model and the σ are right, χ² is expected near 362."
 />
 
 ---
@@ -3322,13 +3509,58 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A fit takes 3648 days as independent and gives A = 11.18 ± 0.07 °C, but neighbouring days correlate, r = 0.875. The honest ± is…"
+  question="Which of the two can many GPU cores share out: the χ² of 87 552 hours, or the longest run of frost hours?"
   :options="[
-    'smaller than 0.07, since there are many days',
-    'exactly 0.07',
-    'larger than 0.07: alike neighbours carry less information than independent days',
-    'zero, since the cycle repeats every year'
+    'The χ²: each term needs only its own hour',
+    'The longest run: it is shorter',
+    'Both alike',
+    'Neither: a GPU cannot add'
   ]"
-  :correct="2"
-  explanation="A warm week counts seven times. Ten separate one-year fits scatter by 0.79 °C, which gives ± 0.25 °C for their mean: 3.6 times the ± of the fit."
+  :correct="0"
+  explanation="Each term of χ² uses one hour, so the terms can be computed at once and added in pairs. The run length of each hour needs the count of the hour before, so it runs one step after another."
+/>
+---
+hideInToc: true
+---
+
+<MCQ
+  question="Why do ATLAS and CMS make their first trigger decision in FPGAs?"
+  :options="[
+    'The decision is due within microseconds, with the same delay every time',
+    'FPGAs run Python faster',
+    'FPGAs store the collisions',
+    'FPGAs are the cheapest computers'
+  ]"
+  :correct="0"
+  explanation="Each crossing must be kept or dropped within 2.5 to 4 µs, 40 million times a second. Wired logic gives the answer after the same few steps every time."
+/>
+---
+hideInToc: true
+---
+
+<MCQ
+  question="`fit_line.py` was edited after `results/fit.txt` was written; nothing else changed. Which steps must run again?"
+  :options="[
+    'Only the fit',
+    'All four steps',
+    'The fit and the figure',
+    'None'
+  ]"
+  :correct="0"
+  explanation="Only the fit has an input newer than its output. The figure reads yearly_means.csv, which has not changed."
+/>
+---
+hideInToc: true
+---
+
+<MCQ
+  question="Which of these belongs in Git?"
+  :options="[
+    '`environment.yml`',
+    '`results/fit.svg`',
+    'the conda environment folder',
+    'all three'
+  ]"
+  :correct="0"
+  explanation="Commit what cannot be made: environment.yml says what to install. The results are made by rebuild.sh, the environment by conda from environment.yml."
 />
