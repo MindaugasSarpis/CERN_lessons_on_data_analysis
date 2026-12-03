@@ -404,6 +404,98 @@ class: fill
 hideInToc: true
 ---
 
+# One Number for Four **Hours**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+## 🌡️ **21 July 2019, 20:00 to 23:00**
+
+| 20:00 | 21:00 | 22:00 | 23:00 |
+| --- | --- | --- | --- |
+| 27.3 °C | 25.6 °C | 24.6 °C | 23.6 °C |
+
+</div>
+
+<div class="card card-warning card-glass pad-compact mt-md">
+
+❓ One number for all four hours: 25 °C or 26 °C?
+
+</div>
+
+<!--
+**Say:** the smallest fit there is: a model with one number, μ, for four values. Before any formula, a guess by eye.
+**Ask:** hands up for 25, hands up for 26. Why?
+(~1.5 min)
+-->
+---
+hideInToc: true
+---
+
+# The Miss of Each **Hour**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| Hour | Value (°C) | Guess (°C) | Miss = value − guess |
+| --- | --- | --- | --- |
+| 20:00 | 27.3 | 25 | +2.3 |
+| 21:00 | 25.6 | 25 | +0.6 |
+| 22:00 | 24.6 | 25 | −0.4 |
+| 23:00 | 23.6 | 25 | −1.4 |
+
+</div>
+
+<div class="note-text mt-md">Above the guess: a plus; below: a minus.</div>
+
+<!--
+**Say:** for each hour, how far the guess of 25 °C is off. Two hours lie above it, two below.
+**Ask:** which hour does 25 °C miss most?
+(~1.5 min)
+-->
+---
+hideInToc: true
+---
+
+# Adding Up the Misses: Why **Squares**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-warning card-glass pad-compact">
+
+## ➕ **The misses as they are**
+
+2.3 + 0.6 − 0.4 − 1.4 = **+1.1**
+
+Above and below cancel.
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+## ✖️ **The misses squared**
+
+5.29 + 0.36 + 0.16 + 1.96 = **7.77**
+
+All positive; a large miss counts most.
+
+</div>
+
+</div>
+
+<div class="card card-info card-glass pad-compact mt-md">
+
+$$S(\mu) = \sum_{i=1}^{4} (y_i - \mu)^2, \qquad S(25) = 7.77$$
+
+</div>
+
+<!--
+**Say:** a plain sum lets a miss above cancel a miss below: two hours 10 °C off on either side would add up to 0. Squares are never negative, and 2.3 squared counts more than four times 0.6 squared. S is the measure of the miss: the best guess makes it smallest.
+**Ask:** is S(26) larger or smaller than 7.77? Larger: 9.57.
+(~2 min)
+-->
+---
+hideInToc: true
+---
+
 # Reading the **Formulas**
 
 <div class="card card-primary card-glass pad-compact table-compact mt-md">
@@ -412,7 +504,6 @@ hideInToc: true
 | --- | --- | --- |
 | $y_i$ | value number i | $y_1$ = 27.3, $y_4$ = 23.6 |
 | $\sum_{i=1}^{N} y_i$ | add the values, i from 1 to N | 27.3 + 25.6 + 24.6 + 23.6 = 101.1 |
-| $\prod_{i=1}^{N} p_i$ | multiply them | the likelihood L of ten years |
 | $\hat\mu$ | the value the data choose, "mu hat" | 25.275 |
 | $\hat y_i$ | the model's value for point i | 7.41 for 2016, on the best line |
 | $\sigma$ | the scatter of one value | 0.70 °C for a yearly mean |
@@ -422,59 +513,6 @@ hideInToc: true
 <!--
 **Say:** the symbols of the lecture, each once, with the four hours where a number fits.
 (~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# Which μ Fits Four **Hours**?
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 🌡️ **21 July 2019, 20:00 to 23:00**
-
-27.3, 25.6, 24.6, 23.6 °C
-
-Model: every hour is μ. A miss: $y_i - \mu$.
-
-$$S(\mu) = \sum_{i=1}^{4} (y_i - \mu)^2$$
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 🧮 **μ = 25**
-
-<div v-click>
-
-misses: 2.3, 0.6, −0.4, −1.4
-
-</div>
-
-<div v-click>
-
-squares: 5.29, 0.36, 0.16, 1.96
-
-</div>
-
-<div v-click>
-
-$S(25) = 7.77$
-
-</div>
-
-</div>
-
-</div>
-
-<!--
-**Say:** the evening of 21 July 2019, the four hours before the sensor failed. One number for all four: which one?
-**Do:** three clicks: the misses, their squares, the sum.
-**Ask:** which μ would give a smaller S?
-(~2 min)
 -->
 
 ---
@@ -668,12 +706,12 @@ layout: section
 hideInToc: true
 ---
 
-# From Likelihood to **χ²**
+# Ten Years Against a **Model**
 
-Where the squares come from: the Gaussian, the bell curve of a scatter σ.
+Each yearly mean with its error bar of 0.70 °C, and χ².
 
 <!--
-**Say:** the ten yearly means now. Each scatters around the model; the Gaussian says how probable each value is, and the most probable model has the smallest sum of squares.
+**Say:** the ten yearly means now, each with an error bar of 0.70 °C. A miss is counted in error bars, then squared and added: χ².
 (~0.5 min)
 -->
 
@@ -735,104 +773,28 @@ class: fill
 
 ---
 hideInToc: true
-class: fill
 ---
 
-# Ten Years Around a Flat **Line**
+# A Miss Counted in Error **Bars**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-📊 Model: 7.16 °C every year. Each yearly mean scatters around it as a Gaussian of σ = 0.70 °C, the scatter of the ten.
+## 📅 **2016 against the flat line at 7.16 °C, σ = 0.70 °C**
+
+| Step | Number |
+| --- | --- |
+| the miss | 7.605 − 7.16 = 0.445 °C |
+| in error bars, the **pull** | 0.445 / 0.70 = 0.636 |
+| squared | 0.636² = 0.40 |
 
 </div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_gauss.svg">
+<div class="note-text mt-md">χ², "chi-squared": these squares added over all points.</div>
 
 <!--
-**Say:** each orange bell is the probability density of a yearly mean if the model is right. The dotted line from each point to its bell is that density: high near the line, low for 2023 and 2025.
+**Say:** the same squared miss as for the four hours, with one change: each miss is first divided by the point's error bar. A miss of one error bar adds 1, a miss of two adds 4, whatever the unit.
 (~1.5 min)
 -->
-
----
-hideInToc: true
----
-
-# The Likelihood of Ten **Years**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## ✖️ **Independent years: the densities multiply**
-
-$$L(\mu) = \prod_{i=1}^{10} p(y_i \mid \mu)$$
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact mt-md table-compact">
-
-| 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.47 | 0.37 | 0.29 | 0.56 | 0.51 | 0.57 | 0.41 | 0.15 | 0.56 | 0.14 |
-
-L(7.16) = 0.47 × 0.37 × … × 0.14 ≈ **4 × 10⁻⁵**
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-**Maximum likelihood**: the parameters that make L largest.
-
-</div>
-
-<!--
-**Say:** L is the probability density of all ten values at once, read as a function of the model's parameters. A tiny number, and that is normal: ten densities below 1 multiplied.
-**Ask:** which two years pull L down most? 2023 and 2025, the farthest from the line.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Maximum Likelihood Is Minimum **χ²**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## 🪵 **The logarithm: a product becomes a sum**
-
-$\ln(ab) = \ln a + \ln b$ and $\ln e^u = u$, so
-
-$$-2\ln L = \sum_{i} \frac{\big(y_i - f(x_i)\big)^2}{\sigma^2} + \text{const} = \chi^2 + \text{const}$$
-
-χ²: the squared misses in units of σ, added up.
-
-</div>
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 🔢 **Line at 7.16**
-
-−2 ln L = 20.33 = **9.08** + 11.25
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-## 🎯 **Least squares**
-
-Largest L, smallest χ²: the same parameters.
-
-</div>
-
-</div>
-
-<!--
-**Say:** f(x_i) is what the model says for point i: here 7.16 every year, or a line. The constant is 20 ln(0.70 √2π) = 11.25, the same for every model, so it never moves the minimum. With Gaussian scatter, the most probable model is the one with the smallest χ², "chi-squared".
-**If asked:** with a different σ_i for each point, each term keeps its own σ_i²: a precise point counts more.
-(~3 min)
--->
-
 ---
 hideInToc: true
 ---
@@ -935,6 +897,30 @@ class: fill
 (~3 min)
 -->
 
+---
+hideInToc: true
+---
+
+# At the Best Line, Every Nudge Raises **χ²**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| Line | a (°C per year) | b (°C, in 2016) | χ² |
+| --- | --- | --- | --- |
+| the best line | −0.056 | 7.41 | **8.56** |
+| a + 0.02 | −0.036 | 7.41 | 8.80 |
+| a − 0.02 | −0.076 | 7.41 | 8.80 |
+| b + 0.2 | −0.056 | 7.61 | 9.38 |
+| b − 0.2 | −0.056 | 7.21 | 9.38 |
+
+</div>
+
+<div class="note-text mt-md">At the lowest point the slope of χ² is zero in a and in b.</div>
+
+<!--
+**Say:** as for the four hours, where S was flat at its lowest point, now with two numbers: moving a or b either way raises χ². So at the best line both slopes of χ² are zero, and that gives two equations.
+(~1.5 min)
+-->
 ---
 layout: section
 hideInToc: true
@@ -1876,6 +1862,106 @@ Derivations, matrices, faster minimisers, and two fits from physics.
 <!--
 **Say:** optional: for the time left, or to read after the lecture.
 (~0.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Ten Years Around a Flat **Line**
+
+<div class="card card-info card-glass pad-compact mt-sm">
+
+📊 Model: 7.16 °C every year. Each yearly mean scatters around it as a Gaussian of σ = 0.70 °C, the scatter of the ten.
+
+</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_gauss.svg">
+
+<!--
+**Say:** each orange bell is the probability density of a yearly mean if the model is right. The dotted line from each point to its bell is that density: high near the line, low for 2023 and 2025.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Likelihood of Ten **Years**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## ✖️ **Independent years: the densities multiply**
+
+$$L(\mu) = \prod_{i=1}^{10} p(y_i \mid \mu)$$
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact mt-md table-compact">
+
+| 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.47 | 0.37 | 0.29 | 0.56 | 0.51 | 0.57 | 0.41 | 0.15 | 0.56 | 0.14 |
+
+L(7.16) = 0.47 × 0.37 × … × 0.14 ≈ **4 × 10⁻⁵**
+
+</div>
+
+<div class="card card-info card-glass pad-compact mt-md">
+
+**Maximum likelihood**: the parameters that make L largest.
+
+</div>
+
+<!--
+**Say:** L is the probability density of all ten values at once, read as a function of the model's parameters. A tiny number, and that is normal: ten densities below 1 multiplied.
+**Ask:** which two years pull L down most? 2023 and 2025, the farthest from the line.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Maximum Likelihood Is Minimum **χ²**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 🪵 **The logarithm: a product becomes a sum**
+
+$\ln(ab) = \ln a + \ln b$ and $\ln e^u = u$, so
+
+$$-2\ln L = \sum_{i} \frac{\big(y_i - f(x_i)\big)^2}{\sigma^2} + \text{const} = \chi^2 + \text{const}$$
+
+χ²: the squared misses in units of σ, added up.
+
+</div>
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 🔢 **Line at 7.16**
+
+−2 ln L = 20.33 = **9.08** + 11.25
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+## 🎯 **Least squares**
+
+Largest L, smallest χ²: the same parameters.
+
+</div>
+
+</div>
+
+<!--
+**Say:** f(x_i) is what the model says for point i: here 7.16 every year, or a line. The constant is 20 ln(0.70 √2π) = 11.25, the same for every model, so it never moves the minimum. With Gaussian scatter, the most probable model is the one with the smallest χ², "chi-squared".
+**If asked:** with a different σ_i for each point, each term keeps its own σ_i²: a precise point counts more.
+(~3 min)
 -->
 
 ---
