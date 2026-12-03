@@ -6,12 +6,12 @@ hands-on seminar in every lecture session from the second on. The lectures
 are delivered as Slidev decks; this workbook holds teaching notes and the
 hands-on **seminar** briefs.
 
-## This week: 1 December
+## This week: 8 December
 
 | | Page |
 |--|--|
-| Lecture | [08 Data Quality and Uncertainty](lectures/lecture_8.md): how sure is the mean of 7.16 °C: the 120 missing hours and five checks of the file, mean, standard deviation and percentiles of 87 552 hours, probability by counting, the Gaussian, correlation, and the standard error, which for hours that are not independent gives 7.16 ± 0.22 °C |
-| Seminar | [Seminar 8 · pandas](seminars/seminar_08.md): Was July 2025 in Vilnius warmer than usual, and how sure can we be? |
+| Lecture | [09 Hardware, Fitting, Reproducibility](lectures/lecture_9.md): what a CPU, a GPU and an FPGA are each built for, and how the LHC experiments use them; a straight line through the ten yearly means of the weather log by least squares, −0.56 ± 0.77 °C per decade; the fit as a chain of files that one command rebuilds |
+| Seminar | [Seminar 9 · Snakemake](seminars/seminar_09.md): Is Warsaw getting warmer faster than Vilnius, and can one command rebuild the answer from the stations' files? |
 
 ## Setup
 
