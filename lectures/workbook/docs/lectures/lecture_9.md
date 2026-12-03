@@ -26,19 +26,21 @@ sentences what the slides leave to the spoken word.
    that need the step before; a sum on many cores added in pairs; when a GPU
    pays off; the FPGA as logic wired for one computation; one collision's way
    to the disk at ATLAS, CMS and LHCb; which chip for which work.
-3. **Fitting** (slides 14–53): three models with one, two and three
-   parameters; error bars; the sum of squared misses of four hours, the
+3. **Fitting** (slides 14–54): three models with one, two and three
+   parameters; error bars; one number for four hours, step by step (a guess,
+   the miss of each hour, why the misses are squared, the sum S), the
    derivative and its nudge check, the mean as the least-squares value;
-   where σ = 0.70 °C comes from, the Gaussian, the likelihood and χ²; two
-   guessed lines and a line moved by hand; the best line from five sums; the
-   uncertainty of the slope from Δχ² = 1; residuals and pulls; too many
-   parameters; reporting a fit; the answer.
-4. **Reproducible analysis** (slides 54–62): the fit as a chain of files;
+   where σ = 0.70 °C comes from, the Gaussian, a miss counted in error bars
+   and χ²; two guessed lines, a line moved by hand, and the best line, where
+   every nudge raises χ²; the best line from five sums; the uncertainty of
+   the slope from Δχ² = 1; residuals and pulls; too many parameters;
+   writing up a fit; the answer.
+4. **Reproducible analysis** (slides 55–63): the fit as a chain of files;
    `rebuild.sh`; delete the results, rebuild, compare; what goes into Git;
    the README; when a step is out of date; the environment written down; the
    same steps as rules.
-5. **Recap** (slide 63), **For the Curious** (slides 64–112, outside the
-   lecture time) and **Check Yourself** (slides 113–121).
+5. **Recap** (slide 64), **For the Curious** (slides 65–116, outside the
+   lecture time) and **Check Yourself** (slides 117–125).
 
 ## Mathematics used for the first time
 
@@ -47,18 +49,19 @@ The lecture teaches each tool once, where it is first needed, with numbers.
 | Tool | Slide | As taught there |
 |--|--|--|
 | An error bar | 16 | ± σ on each yearly mean: 2016, 7.60 ± 0.70, a bar from 6.90 to 8.30 °C; 7 of 10 bars reach 7.16 |
-| Σ, ∏, a hat | 18 | Read aloud, with the four hours as the example |
-| The derivative | 21–22 | The slope of S for a small nudge h; the rule d(y − μ)²/dμ = −2(y − μ) |
-| Setting a derivative to zero | 23 | The lowest point of S, where the slope is zero: the mean |
-| The Gaussian bell, a density | 27 | μ = 7.16, σ = 0.70 °C: 68 % of the area within ± σ, 95 % within ± 2σ; 0.57 per °C at the top |
-| The logarithm | 30 | ln(ab) = ln a + ln b: the product of the likelihood becomes the sum χ² |
+| Σ, a hat | 21 | Read aloud, with the four hours as the example |
+| The derivative | 23–24 | The slope of S for a small nudge h; the rule d(y − μ)²/dμ = −2(y − μ) |
+| Setting a derivative to zero | 25 | The lowest point of S, where the slope is zero: the mean |
+| The Gaussian bell, a density | 29 | μ = 7.16, σ = 0.70 °C: 68 % of the area within ± σ, 95 % within ± 2σ; 0.57 per °C at the top |
+| A pull, χ² | 30–31 | 2016: (7.605 − 7.16) / 0.70 = 0.636 error bars, squared 0.40; the ten squares add up to 9.08 |
 
 ## The lecture, part by part
 
-The lecture is slides 1–63 and its notes add up to about 114 min, inside
-the two-hour slot. Slides 64–112 are the optional section For the Curious
-(the gradient descent with its 3D valley, the yearly cycle, the derivations
-moved off the main path, the CERN examples) and slides 113–121 the
+The lecture is slides 1–64 and its notes add up to about 114 min, inside
+the two-hour slot. Slides 65–116 are the optional section For the Curious
+(the likelihood, the gradient descent with its 3D valley, the yearly cycle,
+the derivations moved off the main path, the CERN examples) and slides
+117–125 the
 self-check quizzes; neither takes lecture time. To jump, type the slide
 number and press Enter.
 
@@ -66,18 +69,18 @@ number and press Enter.
 |--|--|--|
 | 1–4 | Opening: the weather log and the question | 5 min |
 | 5–13 | Hardware | 22 min |
-| 14–53 | Fitting | 68 min |
-| 54–62 | Reproducible analysis | 18 min |
-| 63 | Recap | 1 min |
+| 14–54 | Fitting | 68 min |
+| 55–63 | Reproducible analysis | 18 min |
+| 64 | Recap | 1 min |
 
 If time runs short, leave out slide 33 (the line moved by hand) and slide
-47 (a curve through every point): about 4 min.
+48 (a curve through every point): about 4 min.
 
-- **Do not cut** slide 4 (the question), slides 39–42 (the slope and its ±)
-  and slide 53 (the answer).
-- **Slides 19 and 22** step one click at a time; **slide 33** is a line the
+- **Do not cut** slide 4 (the question), slides 18–22 (the misses, step by
+  step), slides 40–43 (the slope and its ±) and slide 54 (the answer).
+- **Slide 24** steps one click at a time; **slide 33** is a line the
   room moves by hand (the FitLine figure, offline).
-- **Slides 8, 9, 24, 38 and 60** run plain Python in the browser. The first
+- **Slides 8, 9, 26, 39 and 61** run plain Python in the browser. The first
   run downloads the Python runtime and needs internet in the room, so press
   one ▶ before the lecture.
 - **Slide 7** is the video of a CPU and a GPU painting the same picture
@@ -169,7 +172,7 @@ trigger of ATLAS and CMS), an ASIC for one computation for good (the
 readout chips of a detector). The fit of this lecture, ten numbers, runs on
 the laptop's CPU in microseconds.
 
-### Fitting (slides 14–53)
+### Fitting (slides 14–54)
 
 A model is a formula with numbers left open, its parameters; fitting sets
 them from the data. Slide 15 shows three models of the log: one number μ
@@ -183,9 +186,14 @@ and a measure of the miss; the fit is the set of parameter values with the
 smallest miss.
 
 The smallest fit is one number for four values, the four measured hours of
-the evening of 21 July 2019. The measure of the miss is S(μ), the sum of the
-squared distances of the four temperatures from μ. Plotted against μ it is
-a parabola, lowest at 25.275 °C, the mean of the four. The derivative is
+the evening of 21 July 2019: 27.3, 25.6, 24.6 and 23.6 °C. It starts with a
+guess by eye, 25 or 26 °C (slide 18). The miss of each hour is its value
+minus the guess: with 25, +2.3, +0.6, −0.4 and −1.4 (slide 19). Added as they
+are, misses above and below cancel (+1.1), so a guess far off on both sides
+could still add up to zero; squared, they are all positive and a large miss
+counts most: 5.29 + 0.36 + 0.16 + 1.96 = 7.77 (slide 20). That sum of
+squared misses, S(μ), is the measure of the miss. Plotted against μ it is a
+parabola, lowest at 25.275 °C, the mean of the four. The derivative is
 the slope of S at one point: how much S changes for a small step h of μ,
 divided by h. A nudge of h = 0.001 at μ = 25 gives −2.196; the rule for the
 derivative of a square, d(y − μ)²/dμ = −2(y − μ), summed over the four
@@ -194,22 +202,26 @@ the derivative to zero gives μ = (sum of the values) / (number of values):
 the mean. The mean is the least-squares value of any data; for the ten
 yearly means it is 7.16 °C.
 
-Why squares? σ = 0.70 °C is the scatter of the ten yearly means
-themselves, s = √(4.451 / 9). With Gaussian scatter, the chance of each
-measured year given a model is read off a bell of width σ around the
-model's value; the likelihood is the product of the ten chances. The
-logarithm turns that product into a sum, and −2 ln L is, up to a constant,
-χ² = Σ (y − model)² / σ²: the squared misses in units of σ, added up. The
-most probable parameters are those with the smallest χ². For the flat line
-at 7.16, χ² = 9.08. Two guessed lines give larger values, and on slide 33
-the room moves a line by hand to find a smaller one.
+For the ten yearly means, each point has an error bar: σ = 0.70 °C, the
+scatter of the ten means themselves, s = √(4.451 / 9). A miss is then
+counted in error bars before it is squared (slide 30): 2016 lies
+7.605 − 7.16 = 0.445 °C above the flat line at 7.16, which is 0.636 error
+bars, its pull; squared, 0.40. χ², "chi-squared", adds these squares over
+all points: for the flat line, 9.08 (slide 31). A point one error bar away
+adds 1, two error bars away 4. (Why exactly squares: with Gaussian scatter
+the most probable model is the one with the smallest χ²; the derivation,
+through the likelihood, is in For the Curious.) Two guessed lines give
+larger values, and on slide 33 the room moves a line by hand to find a
+smaller one. At the best line, every nudge raises χ²: a slope 0.02 °C per
+year higher or lower gives 8.80 instead of 8.56, an intercept 0.2 °C
+higher or lower 9.38 (slide 34).
 
 The best line comes from setting both derivatives of χ² to zero: two
 equations, the normal equations, which need five sums of the data, the
 number of points N and the sums of x, y, x² and x·y, with x the year
 counted from 2016. For the ten years, Σx = 45, Σy = 71.60, Σx² = 285,
 Σxy = 317.62; the slope comes out −0.056 °C per year, −0.56 per decade, and
-the line starts at 7.41 °C in 2016. The runner of slide 38 computes the
+the line starts at 7.41 °C in 2016. The runner of slide 39 computes the
 same in ten lines of Python.
 
 How sure is the slope? Moving the slope away from its best value and
@@ -239,7 +251,7 @@ sentence: a least-squares line through the ten yearly means, 2016–2025,
 χ² = 8.56 for 8 degrees of freedom. Twenty years would measure the slope to
 ± 0.27, forty to ± 0.10.
 
-### Reproducible analysis (slides 54–62)
+### Reproducible analysis (slides 55–63)
 
 The answer, −0.56 ± 0.77, came out of four steps, each reading files and
 writing one: `check_hours.py` drops the 120 marked hours and writes
@@ -259,7 +271,7 @@ environment.yml` make. The README says where the data came from, the three
 commands that rebuild everything, and the result they give.
 
 A step is out of date when one of its inputs was saved after its output.
-The runner of slide 60 gives every file a save time and finds the steps to
+The runner of slide 61 gives every file a save time and finds the steps to
 run: after an edit of `fit.py`, only the fit; after an edit of the first
 script, all three, since each rerun output is newer than the next step's.
 `environment.yml`, written by `conda env export --from-history`, names the
@@ -271,7 +283,7 @@ reads the rules, draws the chain itself and runs only what is out of date.
 ## Check yourself
 
 No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 113–121: eight quiz slides for students to try afterwards. The same
+slides 117–125: eight quiz slides for students to try afterwards. The same
 questions, with their answers:
 
 1. Which value of μ makes the sum of squared misses Σ(y − μ)² smallest for
@@ -324,11 +336,13 @@ The deck of 10 November can be read with
 
 | Earlier slides | What happened | Reason |
 |--|--|--|
-| Walking Downhill: the update rule, three steps by hand, a step too large, the step size live, descent for a line, the path and the 3D valley | For the Curious, slides 79–89 | The lecture keeps the closed form; the descent is not needed for the answer |
-| A Curve: the yearly cycle, its descent and its residuals; neighbouring days; the trend from 3648 days; too few parameters | For the Curious, slides 66 and 90–100 | The main path fits the line only |
-| Why the Squares; How Probable Is 2016?; the logarithm; the derivatives of χ² for a line; why x counts from 2016; the slope as r times the spreads; σₐ in closed form; the intercept and its ±; the line's value for 2026; why Δχ² = 1; the ten years in a table and the sums pushed through; the ± with more years | For the Curious, slides 65–78 | Derivations and variance algebra leave the main path (lecturer, 1 Dec 2026: "I lost track at the end with variances / covariances") |
-| What χ² Should Be; When χ² Is Not a Test; A Shift the Fit Cannot See; The Same Line by Every Method | For the Curious, slides 96–102 | Degrees of freedom are not on the main path any more |
-| Reporting a Fit as a list and two sentences | A table, slide 51 | Schematic slides |
+| Walking Downhill: the update rule, three steps by hand, a step too large, the step size live, descent for a line, the path and the 3D valley | For the Curious, slides 83–93 | The lecture keeps the closed form; the descent is not needed for the answer |
+| A Curve: the yearly cycle, its descent and its residuals; neighbouring days; the trend from 3648 days; too few parameters | For the Curious, slides 70 and 94–104 | The main path fits the line only |
+| Why the Squares; How Probable Is 2016?; the logarithm; the derivatives of χ² for a line; why x counts from 2016; the slope as r times the spreads; σₐ in closed form; the intercept and its ±; the line's value for 2026; why Δχ² = 1; the ten years in a table and the sums pushed through; the ± with more years | For the Curious, slides 69–82 | Derivations and variance algebra leave the main path (lecturer, 1 Dec 2026: "I lost track at the end with variances / covariances") |
+| What χ² Should Be; When χ² Is Not a Test; A Shift the Fit Cannot See; The Same Line by Every Method | For the Curious, slides 100–106 | Degrees of freedom are not on the main path any more |
+| Reporting a Fit as a list and two sentences | A table, slide 52 | Schematic slides |
+| Which μ Fits Four Hours? (misses, squares and S in three clicks) | Replaced on 3 December by slides 18–20, one step each | Lecturer, 3 Dec 2026: "a more gradual introduction, it gets very complicated very fast" |
+| Ten Years Around a Flat Line; The Likelihood of Ten Years; Maximum Likelihood Is Minimum χ² | For the Curious, slides 66–68, on 3 December; χ² is introduced in words on slide 30 | The same |
 | The two quizzes on gradient descent and degrees of freedom, the slope of three points and the honest ± of 3648 days | Replaced by quizzes on hardware and reproducibility | Their topics left the main path |
 
 ## Further reading

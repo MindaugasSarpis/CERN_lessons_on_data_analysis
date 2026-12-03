@@ -1555,3 +1555,31 @@ was run on a real Windows or Mac.
 Bash before 8 December (Snakemake has long called Windows not fully
 supported; the rules use only `script:`, no shell commands). If it fails
 there, the fallback is the same page in WSL2, the lecturer's call.
+
+## 2026-12-03 · Lecture 9 before delivery: no taglines, a more gradual start of the fit
+
+**What happened:** the lecturer, looking at the released deck: "this looks
+very marketing like... I don't like this at all" (the section slide "The
+Answer · A number, its ±, and the model behind it."), and "Also will need a
+more gradual introduction, it gets very complicated very fast", marking the
+derivative and least squares, the likelihood and χ², and the best line with
+its ±. A switch from the weather log to Hubble's 1929 galaxies was
+considered and dropped by the lecturer ("let's just keep the weather
+then").
+
+**Changed in response:**
+
+- The section slides say what each section holds; four lines of the deck
+  and the seminar page that read as taglines are plain statements.
+- Least squares in four steps: one number for four hours guessed by eye
+  (slide 18), the miss of each hour (19), why the misses are squared, with
+  S(25) = 7.77 (20), then the symbols (21). "Which μ Fits Four Hours?" left
+  the deck (its three clicks are slides 19–20).
+- χ² in words before its table: a miss counted in error bars, 2016's pull
+  0.636 and its square 0.40 (slide 30). The likelihood slides (a flat line
+  with its Gaussians, the likelihood of ten years, maximum likelihood is
+  minimum χ²) moved to For the Curious.
+- Before the normal equations: at the best line every nudge raises χ²
+  (slide 34: 8.56, 8.80 for a ± 0.02, 9.38 for b ± 0.2).
+- The lecture is slides 1–64, about 114 min by its notes; the lecture page
+  is renumbered.
