@@ -624,8 +624,8 @@ What do you need to check their numbers?
     `snakemake -c 1` downloads the data and makes every result again. The
     results themselves can always be made again.
 
-An analysis written as rules is its own record: each file says where it
-came from, and one command makes all of them again.
+With the steps written as rules, the `Snakefile` lists where each file
+comes from, and `snakemake -c 1` makes all of them again.
 
 ---
 
@@ -663,6 +663,6 @@ run `snakemake -c 1`: four slopes from one command.
   what is missing or out of date: after a change of the years, two rules of
   five.
 - 📁 **Files:** raw data in `data/raw/`, never edited; one script per step;
-  every result in `results/`, made, not kept.
+  every result in `results/`, written by a script and deleted at will.
 - 🔧 **Tool-agnostic:** the steps are plain Python scripts that also run
   without Snakemake; the rules only say what each reads and writes.

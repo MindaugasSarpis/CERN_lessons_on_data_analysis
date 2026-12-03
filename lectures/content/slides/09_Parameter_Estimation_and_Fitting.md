@@ -322,7 +322,7 @@ hideInToc: true
 
 # A Model Has **Parameters**
 
-A formula with numbers left open. The data set them.
+Three models of the weather log, and the mean as the best single number.
 
 <!--
 **Say:** first the simplest model, one number for a handful of values, and the tool that finds the best number: the derivative.
@@ -1162,7 +1162,7 @@ Within one σ, −1.3 to +0.2: falling and rising lines.
 
 <!--
 **Say:** the answer to the opening question, for this station: ten years do not say. Every line in the fan fits within one σ, and they all pass near the mean point.
-**Ask:** is it then not getting warmer? Not shown either way: "cannot tell" is a result.
+**Ask:** is it then not getting warmer? Not shown either way: ten years are too few to measure a trend of this size.
 (~2 min)
 -->
 
@@ -1218,9 +1218,9 @@ layout: section
 hideInToc: true
 ---
 
-# **Residuals**: What the Model Leaves
+# The **Residuals**
 
-A good model leaves only scatter.
+What the line misses in each year, and what too many parameters do.
 
 <!--
 **Say:** a fit always returns numbers. Whether to believe them is read from what is left over: the residuals, and χ².
@@ -1474,9 +1474,9 @@ layout: section
 hideInToc: true
 ---
 
-# The **Answer**
+# Writing Up the **Fit**
 
-A number, its ±, and the model behind it.
+What a reader needs, a checklist, and the slope of the ten years.
 
 <!--
 (~0.5 min)
@@ -1595,7 +1595,7 @@ hideInToc: true
 
 # Reproducible **Analysis**
 
-The fit as a chain of steps that rebuilds itself.
+The four scripts behind the slope, and one command that runs them again.
 
 <!--
 **Say:** the answer is a number; now the steps that made it, written down so that one command makes it again.
@@ -1691,7 +1691,7 @@ slope -0.56 ± 0.77 °C per decade
 
 </div>
 
-<div class="note-text mt-md">Results are made, not kept: whatever the scripts write can be deleted.</div>
+<div class="note-text mt-md">Everything in <code>results/</code> is written by the scripts, so it can be deleted and written again.</div>
 
 <!--
 **Say:** the test of a reproducible result: delete it, rebuild it, get the same line. If a number survives only in a file nobody can remake, it cannot be checked.
