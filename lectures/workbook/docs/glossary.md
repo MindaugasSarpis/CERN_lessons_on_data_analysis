@@ -247,7 +247,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | remote | The same repository on another computer, such as GitHub; usually named `origin`. | [Lecture 6, slide 36](lectures/lecture_6.md) |
 | repository | The project folder together with its `.git` folder, which holds all the commits. | [Lecture 6, slide 14](lectures/lecture_6.md) |
 | reproducibility | Anyone can rebuild the result from the file as received, the code and the versions. | [Lecture 1, slide 8](lectures/lecture_1.md) |
-| residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; a good model leaves only scatter. | [Lecture 9, slide 43](lectures/lecture_9.md) |
+| residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | [Lecture 9, slide 43](lectures/lecture_9.md) |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | [Lecture 1, slide 27](lectures/lecture_1.md) |
 | `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | [Lecture 3, slide 77](lectures/lecture_3.md) |
 | rule | One step written down: its input files, its output file and the script that makes it. | [Lecture 9, slide 62](lectures/lecture_9.md) |

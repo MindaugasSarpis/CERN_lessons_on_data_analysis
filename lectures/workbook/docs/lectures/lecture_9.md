@@ -217,7 +217,7 @@ letting the intercept follow, χ² rises as a parabola from its minimum of
 8.56. Where it has risen by 1 lies one standard deviation of the slope:
 −0.56 ± 0.77 °C per decade. Zero, no trend, lies 0.7 σ away; within one σ
 the slope can be anything from −1.3 to +0.2, falling and rising lines alike.
-Ten years of one station cannot show this trend; "cannot tell" is a result.
+Ten years of one station are too few to measure a trend of this size.
 
 What the line leaves, the residuals, sums to zero; the largest, 2023, is
 1.29 °C above the line. Divided by σ they are the pulls: about two in three
