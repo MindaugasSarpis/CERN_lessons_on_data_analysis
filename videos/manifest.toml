@@ -311,7 +311,7 @@ notes   = "How one transistor switches, 2:18, narrated. Excerpt of Branch Educat
 [[videos]]
 name    = "Inside_a_CPU_Zoom.mp4"
 profile = "web-h264"
-used_in = ["L09"]
+used_in = []  # cut on 7 Dec 2026: repeats another clip, or not shown in Lecture 9
 notes   = "Zoom from a desktop CPU die to its transistors, 2:22, narrated. Excerpt of Branch Education, 'How are Microchips Made? CPU Manufacturing Process Steps' (2024-05-17, 27:48), https://www.youtube.com/watch?v=dX9CGRZwD-w, cut 2:30.70-4:52.40 (from 'Let's start by opening up this desktop computer' to 'a human hair for size comparisons'). Shows a 24-core die (cores, memory controller, graphics), a 32-bit multiply block of 44 000 transistors (0.00017 % of 26 billion), 17 metal layers of wires, FinFETs with channels 36 x 6 x 52 nm and a 57 nm transistor pitch, next to a mitochondrion, a dust particle and a hair."
 
 [[videos]]
@@ -323,7 +323,7 @@ notes   = "How EUV lithography prints a chip, 1:37, narrated, whole video (no cu
 [[videos]]
 name    = "GPU_Inside_GA102.mp4"
 profile = "web-h264"
-used_in = ["L09"]
+used_in = []  # cut on 7 Dec 2026: repeats another clip, or not shown in Lecture 9
 notes   = "Inside a graphics card's GPU chip, 1:57, narrated. Excerpt of How_Computer_Memory_Works.mp4, which is in fact Branch Education, 'How do Graphics Cards Work? Exploring GPU Architecture' (2024-10-19, 28:30), https://www.youtube.com/watch?v=h9Z4oGN89MU; cut 4:56.90-6:53.45 (from 'let's now dive into this graphics card' to 'used to execute ray tracing algorithms'). Shows the board, then the GA102 die (28.3 billion transistors): 7 GPCs, 12 SMs each, 4 warps of 32 CUDA cores + 1 tensor core, 10 752 CUDA, 336 tensor and 84 ray-tracing cores, and what each kind computes. The same video's 2:16-4:50 compares a GPU (cargo ship, 10 000+ cores) with a CPU (jumbo jet, 24 cores), if wanted."
 
 [[videos]]
@@ -331,3 +331,72 @@ name    = "Willow_Quantum_Chip.mp4"
 profile = "web-h264"
 used_in = ["L09"]
 notes   = "Google's Willow quantum chip, 2:24, narrated by Julian Kelly (Director of Hardware). Two pieces of Google Quantum AI, 'Meet Willow, our state-of-the-art quantum chip' (2024-12-09, 6:39), https://www.youtube.com/watch?v=W7ppd_RY-UE, joined with a hard cut: 0:40.6-1:03.1 (introduction: Willow, Google's superconducting chip) + 1:56.6-3:57.9 (coherence 20 us on Sycamore to 100 us on Willow; own fab in Santa Barbara; logical qubits below the error-correction threshold, distance 3-5-7 surface codes; random circuit sampling in under 5 minutes vs 10^25 years). 0.3 s audio fade at the join."
+
+# ---------------------------------------------------------------------------
+# L09 — more clips (added 2026-12-07, evening): Branch Education excerpts for
+# the hardware part (raws cut from the YouTube 1080p H.264 downloads, x264
+# CRF 16 + AAC 192k, 0.12 s fade in / 0.25 s fade out), CERN clips for the
+# trigger, data centre and grid (CERN Terms of Use for Audiovisual Media:
+# free for educational and informational use, CERN credited, CERN keeps the
+# copyright; not CC BY), and a 3Blue1Brown excerpt for gradient descent.
+# ---------------------------------------------------------------------------
+
+[[videos]]
+name    = "Laptop_CPU_Teardown.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "Inside a laptop down to the CPU die, 2:16, narrated. Excerpt of Branch Education, 'The Engineering that Runs the Digital World: How do CPUs Work?' (2025-11-15, 36:23), https://www.youtube.com/watch?v=16zrEPOsIcI, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), cut 3:27.15-5:42.90 (from 'Let's begin with a quick 3D animated teardown of this Macbook Pro' to '16 billion that make up the overall chip'). Shows the touchpad, battery, fan, SSD chips, DRAM and CPU on the board; the CPU package (cover, interposer, die); on the die 4 performance and 4 efficiency cores, graphics cores, cache; one core as an architecture diagram; 6 transistors wired into an AND gate, 650 of 16 billion."
+
+[[videos]]
+name    = "Memory_Hierarchy_Library.mp4"
+profile = "web-h264"
+used_in = []  # cut on 7 Dec 2026: repeats another clip, or not shown in Lecture 9
+notes   = "The memory hierarchy as a library, 3:08, narrated. Two pieces of Branch Education, 'How does Computer Cache, Memory, and Storage Work?' (2026-05-28, 27:27), https://www.youtube.com/watch?v=TfhL5kBiQVI, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), joined with a hard cut: 3:06.45-5:38.65 (1 MB = a 400-page book, 1 ns = 20 cm; the CPU as a table: 8+16 cores, registers a third of a ns from the ALU, 68 MB of cache, L3 at 7.5 ns; DRAM carts: 32 GB, 470 x the cache, 45 ns = 9 m) + 7:17.10-7:53.10 (NVMe and SATA SSDs at 80 and 120 us = 16 and 24 km, the hard drive at 10 ms = 2000 km). The GPU/VRAM part between them (5:38-6:46) is left out. 0.3 s audio fade at the join."
+
+[[videos]]
+name    = "DRAM_Cell_1T1C.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "How DRAM holds a bit, 1:51, narrated. Excerpt of Branch Education, 'How does Computer Cache, Memory, and Storage Work?' (2026-05-28, 27:27), https://www.youtube.com/watch?v=TfhL5kBiQVI, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), cut 13:29.05-15:19.70 (from 'With storage covered, let's discuss main memory and these sticks of DRAM' to 'DRAM would lose all its data in a tenth of a second'). Shows a DRAM stick's 8 chips wired to the CPU's memory controller, a chip's 32 banks of 65 000 x 8 000 cells, the 1T1C cell (one transistor, one capacitor: 1 bit as charge), a row read through sense amplifiers in about 45 ns, 48 GB/s, refresh because the capacitors leak."
+
+[[videos]]
+name    = "GPU_vs_CPU_Ship_Jet.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "A GPU against a CPU: a cargo ship and a jumbo jet, 2:27, narrated. Excerpt of How_Computer_Memory_Works.mp4, which is Branch Education, 'How do Graphics Cards Work? Exploring GPU Architecture' (2024-10-19, 28:30), https://www.youtube.com/watch?v=h9Z4oGN89MU, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), cut 2:22.70-4:49.95 (from 'Inside this graphics card, the GPU has over 10,000 cores' to 'then you'll want a CPU'). Shows 10 000+ GPU cores against 24 CPU cores; capacity against speed; the CPU flexible (any program, an operating system, networks), the GPU only simple arithmetic on mountains of data."
+
+[[videos]]
+name    = "Fetch_Decode_Execute.mp4"
+profile = "web-h264"
+used_in = []  # cut on 7 Dec 2026: repeats another clip, or not shown in Lecture 9
+notes   = "The fetch-decode-execute cycle and the clock, 2:28, narrated. Excerpt of Branch Education, 'The Engineering that Runs the Digital World: How do CPUs Work?' (2025-11-15, 36:23), https://www.youtube.com/watch?v=16zrEPOsIcI, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), cut 19:57.10-22:25.30 (from 'These three steps, Fetch, Decode, and Execute' to 'each step takes a third of a nanosecond'). Shows the cycle run through once more on the video's library analogy (program counter, current instruction register, instruction decoder, ALU, accumulator), then the clock: the 6502 at 1 MHz (a microsecond a step, 8 bits) against the M1 at 3.2 GHz (a third of a ns, 64 bits). Uses the terms of the video's earlier part (the robot controller, the book of instructions): say them first."
+
+[[videos]]
+name    = "HBM_Stack_Interposer.mp4"
+profile = "web-h264"
+used_in = []  # cut on 7 Dec 2026: repeats another clip, or not shown in Lecture 9
+notes   = "Memory stacked beside an AI chip, 0:49, narrated. Excerpt of Branch Education, 'How does Computer Cache, Memory, and Storage Work?' (2026-05-28, 27:27), https://www.youtube.com/watch?v=TfhL5kBiQVI, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), cut 23:22.70-24:11.57 (from 'Closest to each AI processor is the HBM3E' to 'with very low latency'). Shows a 12-high stack of DRAM dies joined by through-silicon vias, six stacks and the AI processor on one silicon interposer, 141 GB at 1.2 TB/s. This part of the video is sponsored by Micron: '- Sponsored Content -' at the top right and the Micron logo on the HBM stacks throughout."
+
+[[videos]]
+name    = "ATLAS_HLT_Farm_Move.mp4"
+profile = "web-h264"
+used_in = []  # cut on 7 Dec 2026: repeats another clip, or not shown in Lecture 9
+notes   = "The ATLAS High-Level Trigger farm moved to LHC Point 8, 2:13, music and captions, no narration, whole video (no cut). ATLAS-VIDEO-2026-002-001 (2026-11), https://cds.cern.ch/record/3027833 (videos.cern.ch/record/3027833), (c) CERN 2026, licence 'CERN' = CERN Terms of Use for Audiovisual Media (https://copyright.web.cern.ch: free for educational and informational use, credit CERN). Shows the rows of trigger servers, lifting them out over the ATLAS shaft, the 4 km drive to LHCb's Point 8, installing and recabling (416 chassis, 1664 servers); captions: space freed for the High-Luminosity LHC, the servers now also simulate collisions. Raw = the CDS master ATLAS-VIDEO-2026-002-001.mp4 (HEVC 1080p30, 130 MB), streams copied."
+
+[[videos]]
+name    = "CERN_Data_Centre_Drone.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "A racing drone flies through the CERN Data Centre, 2:09, music, no narration. CERN-VIDEO-2017-014-001, 'On board a racing drone for a tour of the CERN Data Centre' (2017-05-05, 2:26), https://cds.cern.ch/record/2262336, (c) CERN 2017 (CERN Video Productions; director Mike Struik, camera Chad Nowak, edit Christoph M. Madsen), licence 'CERN' = CERN Terms of Use for Audiovisual Media (https://copyright.web.cern.ch: free for educational and informational use, credit CERN). Cut 0:00-2:09.0 (the closing credits removed; 1.5 s audio fade out). Shows the building, the store room, the rows of server racks and tape area, the cooling on the roof. Raw from the CDS 1080p.mp4 (H.264 1080p25)."
+
+[[videos]]
+name    = "WLCG_Grid_Live.mp4"
+profile = "web-h264-silent"
+used_in = ["L09"]
+notes   = "The Worldwide LHC Computing Grid at work, 1:05, silent, whole video (no cut). OPEN-VIDEO-2018-041-001, 'The Worldwide LHC Computing Grid activity captured live by the EGL application in August 2017', https://cds.cern.ch/record/2640380, (c) CERN 2018, licence 'CERN' = CERN Terms of Use for Audiovisual Media (https://copyright.web.cern.ch: free for educational and informational use, credit CERN). A globe and a world map with data transfers between grid sites (Monte Carlo production, Tier-0 export) for ATLAS, CMS, LHCb, ALICE; counters at the lower left: about 365 000 running jobs, 800 000 CPU cores, 18-22 GiB/s. The audio track is digital silence. Raw = the CDS 1080p.mp4 (H.264 1080p25), streams copied."
+
+[[videos]]
+name    = "Gradient_Descent_3B1B.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "Gradient descent in one variable, 0:56, narrated by Grant Sanderson. Excerpt of 3Blue1Brown, 'Gradient descent, how neural networks learn | Deep Learning Chapter 2' (2017-10-16, 20:33), https://www.youtube.com/watch?v=IHZwWFHWa-w, cut 5:59.6-6:55.4 (from 'Specifically, if you can figure out the slope of the function where you are' to 'that kind of helps you from overshooting'). Shows C(w) with several valleys: step left where the slope is positive, right where it is negative; the ball rolling downhill; different starts end in different local minima; steps proportional to the slope shrink near the bottom. Used under the 3Blue1Brown FAQ (https://www.3blue1brown.com/faq): clips under 60 seconds, added to in context, with clear on-screen credit and a link; so the excerpt stays under 60 s and carries a burned-in credit line at the lower right (Excerpt: 3Blue1Brown, \"Gradient descent, how neural networks learn\" (2017), youtube.com/watch?v=IHZwWFHWa-w; Noto Sans 26 px, grey). Do not lengthen it."

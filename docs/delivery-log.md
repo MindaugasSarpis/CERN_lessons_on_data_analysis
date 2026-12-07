@@ -1724,3 +1724,37 @@ the misses drawn as squares, the polynomial degree, the chain with
 click-to-edit); those slides keep a figure or a table. Seminar 9 is not
 tried on Windows. `~/.local/bin/yt-dlp` (2026.07) gets HTTP 403 from
 YouTube; a newer one worked from `/tmp`.
+
+## 2026-12-07 (late) · Lecture 9: demos, textbook wording, no For the Curious
+
+**What happened:** the lecturer: "the style to be less cartoonish, more and
+various examples of gradient descent (and other demos)"; "More interactive
+examples"; "More videos"; "Let's go with branch education then"; "The
+wording still a bit sloppy / marketing like, I like laconic / textbook like
+lectures. Review and make sure everything is coherent. No need for 'for the
+curious' just make sure everything flows nicely".
+
+**Changed in response:**
+
+- No emoji and one card style on the main path (the cover's aims badge
+  stays as on every deck).
+- Titles name what the slide shows ("Parallel and Sequential Work", "The
+  Trigger Chains of ATLAS, CMS and LHCb", "Gradient Descent", "The
+  Least-Squares Line", "Overfitting", …); captions without questions.
+- Demos (all SVG, presenter ↔ audience sync): MemoryScale, MissSquares (three
+  stages over slides 29–31), SecantTangent, LineDescent (with one year per
+  step: stochastic gradient descent), PeakValley (gradient descent on the
+  LHCb D⁰ peak over μ and σ, where far starts stall), SlopeChi2, PolyDegree,
+  MoreYears, StaleChain; with PairSum, DescentSteps and DescentValley before.
+- Videos added: a laptop opened (Branch Education), one bit of RAM (Branch
+  Education), a GPU against a CPU (Branch Education), the CERN Data Centre
+  and the WLCG (CERN, © CERN, educational use with credit), gradient descent
+  (3Blue1Brown, 56 s with his credit, as his FAQ allows); two clips cut as
+  repeats. Branch Education clips are re-hosted with the lecturer's
+  agreement.
+- For the Curious is parked in `lectures/content/parked/09_for_the_curious.md`;
+  the D⁰ peak is now a second example on the main path; "Notation", "Three
+  Steps, by Hand", "The Slope Within One σ" and the static map of S(a, b)
+  left the deck (the demos show their numbers).
+- The lecture is slides 1–80, about 148 min (HEAVY, above 145): the lecture
+  page lists the videos and demos to leave out for two hours.
