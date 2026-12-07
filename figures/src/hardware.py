@@ -93,7 +93,43 @@ def collision_path():
     style.save(fig, "viz_hardware_collision_path", tight=False)
 
 
-FIGURES = {"viz_hardware_fpga": fpga, "viz_hardware_collision_path": collision_path}
+# Transistors on one chip, by the year it came out (sources: the facts file, section
+# "Transistor counts"). The line: a doubling every two years from the 4004.
+CHIPS = [
+    ("Intel 4004", 1971, 2.3e3),
+    ("Intel 8086", 1978, 2.9e4),
+    ("Intel 386", 1985, 2.75e5),
+    ("Pentium", 1993, 3.1e6),
+    ("Pentium 4", 2000, 4.2e7),
+    ("Core 2 Duo", 2006, 2.91e8),
+    ("Nvidia H100", 2022, 8.0e10),
+    ("Apple M2 Pro", 2023, 4.0e10),
+    ("Nvidia B200", 2024, 2.08e11),
+]
+
+
+def transistors():
+    """Fifty years of transistor counts on a logarithmic axis, and a doubling every two years."""
+    import matplotlib.pyplot as plt
+    import numpy as np
+    fig, ax = plt.subplots(figsize=(7.4, 4.3))
+    years = np.array([c[1] for c in CHIPS]); n = np.array([c[2] for c in CHIPS])
+    yy = np.linspace(1970, 2025, 50)
+    ax.plot(yy, 2.3e3 * 2 ** ((yy - 1971) / 2), color=style.DIM, lw=1.2, ls="--")
+    ax.text(1990, 2.3e3 * 2 ** ((1990 - 1971) / 2) / 40, "×2 every 2 years", color=style.DIM, fontsize=12, rotation=30)
+    ax.plot(years, n, "o", color=style.CYCLE[0], ms=7, zorder=5)
+    for name, y, v in CHIPS:
+        dx, ha = (-0.9, "right") if name == "Nvidia B200" else (0.9, "left")
+        dy = 0.35 if name == "Apple M2 Pro" else 1.0
+        ax.text(y + dx, v * dy, name, fontsize=11.5, color=style.FG, ha=ha, va="center")
+    ax.set_yscale("log")
+    ax.set(xlabel="year", ylabel="transistors on one chip", xlim=(1968, 2028), ylim=(1e3, 1e12))
+    ax.xaxis.grid(False)
+    style.save(fig, "viz_hardware_transistors")
+
+
+FIGURES = {"viz_hardware_fpga": fpga, "viz_hardware_collision_path": collision_path,
+           "viz_hardware_transistors": transistors}
 
 if __name__ == "__main__":
     style.use()

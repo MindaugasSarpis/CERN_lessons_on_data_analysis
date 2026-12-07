@@ -10,8 +10,8 @@ hands-on **seminar** briefs.
 
 | | Page |
 |--|--|
-| Lecture | [09 Hardware, Fitting, Reproducibility](lectures/lecture_9.md): what a CPU, a GPU and an FPGA are each built for, and how the LHC experiments use them; a straight line through the ten yearly means of the weather log by least squares, −0.56 ± 0.77 °C per decade; the fit as a chain of files that one command rebuilds |
-| Seminar | [Seminar 9 · Snakemake](seminars/seminar_09.md): Is Warsaw getting warmer faster than Vilnius, and can one command rebuild the answer from the stations' files? |
+| Lecture | [09 Hardware, Fitting, Reproducibility](lectures/lecture_9.md): what a CPU, a GPU and an FPGA are each built for, and how the LHC experiments use them; the parts of a computer, from the transistor to the chips that choose LHC collisions; a straight line through the ten yearly means of the weather log, found by walking downhill, −0.56 ± 0.77 °C per decade; the fit as a chain of files that one command rebuilds |
+| Seminar | [Seminar 9 · Snakemake](seminars/seminar_09.md): Has the warming around the Baltic Sea sped up since 1990, and can one command rebuild the answer for every station? |
 
 ## Setup
 
