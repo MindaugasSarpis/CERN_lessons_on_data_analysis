@@ -1642,3 +1642,31 @@ found and fixed.
 - Decision taken without asking: slides 2–4 are moved, not deleted. The
   weather log has to be introduced before the fit's first number, and the
   question is answered on slide 51.
+
+## 2026-12-07 (evening) · Lecture 9 without Python on the main path, with quick checks
+
+**What happened:** the lecturer: "I usually don't have time to go through
+python snippets, let's focus on interactive demos with sliders, 3d
+rotations. Also some 'quick check' questions during the lecture to
+reiterate and then the answer shows on click (not multiple choice)", then
+"deploy" before all demos were built.
+
+**Changed in response (this deploy):**
+
+- No Python runner on the main path: the squares and the coin tosses
+  (slide 5), the rounds of pairs (6), the five sums with â and b̂ pushed
+  through (41, now before "The Best Line") and the save times of the chain
+  (65) are tables.
+- Slide 37: χ² over slope and intercept as a 3D surface that turns, with
+  views along the valley, across it and from above, the best line (8.56)
+  and two nudges (8.80, 9.38): `components/Chi2Valley.vue`, a deck scene
+  for the explain3d addon, computed from the ten yearly means.
+- Six "Quick Check" slides (11, 27, 33, 47, 53, 66): one question, the
+  answer on a click.
+- The main path is slides 1–68, about 117 min; the lecture page is
+  renumbered.
+
+**Open:** four slider demos are being built and are not on the slides yet:
+the pairs as a tree (slide 6), μ with the misses drawn as squares and S
+with its tangent (23), the polynomial degree 0–9 (51), the chain with
+click-to-edit (65).
