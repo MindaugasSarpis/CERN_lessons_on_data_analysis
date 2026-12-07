@@ -1670,3 +1670,57 @@ reiterate and then the answer shows on click (not multiple choice)", then
 the pairs as a tree (slide 6), μ with the misses drawn as squares and S
 with its tangent (23), the polynomial degree 0–9 (51), the chain with
 click-to-edit (65).
+
+## 2026-12-07 (night) · Lecture 9 in two parts, walking downhill at the centre; Seminar 9 with six stations
+
+**What happened:** the lecturer, looking at the deployed deck: "I didn't
+understand the first 15 slides at all"; "'A model has parameters' is not a
+statement for a lecture"; "no question first, I don't like that style";
+"There is too little about hardware, I want to introduce a bit the main
+components, show something about GPU, show something about future hardware,
+some videos on transistors or smth... then very gradual introduction to
+fitting"; "These surfaces with a path downhill are very good, I want them as
+the main star of the fitting lecture but with self contained introduction
+to the maths behind it"; "Carefully review and rework this lecture. Can even
+split hardware and fitting / automation into two parts"; "Now there flow is
+broken, some slides are mathematical, heavy on numbers some are figurative
+again. I want a smooth introduction so I can present live"; "then prepare a
+very nice illustrative example for the seminar (using snakemake)"; "Make
+sure I can already present the lecture tomorrow, push to completion".
+Design: `docs/superpowers/specs/2026-12-07-lecture-9-two-parts-descent-design.md`.
+
+**Changed in response:**
+
+- One deck in two parts (two decks next year: a 40-minute deck would fail
+  the timing gate, and `pnpm week`, the glossary and the lecture page assume
+  one deck per week).
+- Part 1 · Hardware, slides 2–20: the main parts of a computer, the memory
+  hierarchy, transistors (videos: a FinFET switching, a zoom into a CPU),
+  fifty years of transistor counts (`viz_hardware_transistors.svg`, a
+  logarithmic axis), EUV lithography (IBM video), the CPU and the GPU
+  (videos: CPU vs GPU, inside a GPU chip), work that splits, sums in pairs
+  (demo `PairSum`), the FPGA, the LHC triggers, which chip for which work,
+  what comes next (Google Willow video), a quick check. Sources in
+  `docs/research/2026-12-week9-hardware-facts.md`; videos in
+  `videos/manifest.toml`.
+- Part 2 · Fitting: four hours, misses, squares, S, the derivative; walking
+  downhill (the update rule, three steps by hand, demo `DescentSteps` for
+  the step size, where the steps stop: the mean); a line (two guessed lines
+  with S, the update rule for a line, the map, demo `DescentValley`: the
+  path down the turning valley with η live); then σ, χ², Δχ² = 1, the
+  residuals, the write-up. The closed form and the number-heavy tables are
+  in For the Curious. Section titles name what the part shows.
+- Automation unchanged in content; the quick checks stay (eight on the
+  main path).
+- The main path is slides 1–77, about 139 min, 14 of them six videos that
+  can be skipped (the lecture page lists them).
+- Seminar 9: six Baltic stations through one set of rules with a wildcard,
+  `-c 4` running stations in parallel, `--dag` drawn with Graphviz, warming
+  stripes beside the slopes; Part 3 asks whether the warming sped up after
+  1990. Tested on Linux with Snakemake 9.27.2; not yet on Windows.
+
+**Open:** three demos stopped by an interruption were not rebuilt (μ with
+the misses drawn as squares, the polynomial degree, the chain with
+click-to-edit); those slides keep a figure or a table. Seminar 9 is not
+tried on Windows. `~/.local/bin/yt-dlp` (2026.07) gets HTTP 403 from
+YouTube; a newer one worked from `/tmp`.

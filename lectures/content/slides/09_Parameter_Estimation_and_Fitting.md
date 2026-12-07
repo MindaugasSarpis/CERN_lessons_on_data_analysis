@@ -22,14 +22,148 @@ layout: section
 hideInToc: true
 ---
 
-# The **Hardware**
+# Part 1 · **Hardware**
 
-What a CPU, a GPU and an FPGA are each built for.
+From the transistor to the chips that choose LHC collisions.
 
 <!--
-**Say:** you asked about graphics cards and FPGAs: the machines that do the sums of a fit, before the fit itself.
+**Say:** you asked about graphics cards and FPGAs. First the job the LHC gives them, then the chips.
 (~0.5 min)
 -->
+---
+hideInToc: true
+---
+# The Main Parts of a **Computer**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| Part | What it does | In this laptop, an Apple M2 Pro |
+| --- | --- | --- |
+| 🧠 CPU | runs a program, one step after another | 12 cores |
+| 🎨 GPU | one step on many numbers at once | 19 cores |
+| ⚡ memory (RAM) | holds what is being worked on | 16 GB |
+| 💽 storage (SSD) | keeps files when the power is off | 1 TB |
+| 🌐 network | reaches other computers | Wi-Fi, Ethernet |
+
+</div>
+
+<!--
+**Say:** every computer, from a phone to a CERN server, has these parts. The CPU does the work step by step; memory holds the numbers it works on, and loses them at power-off; storage keeps the files. The GPU, first built for pictures, does one step on many numbers at once.
+**Ask:** how much memory has your laptop? Write the smallest and the largest in the room on the board.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+# The Memory **Hierarchy**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
+
+| Level | Where | Holds | One access |
+| --- | --- | --- | --- |
+| 🏎️ Registers | inside the CPU | a few hundred bytes | under 1 ns |
+| ⚡ Cache | on the CPU chip | megabytes | a few ns |
+| 🧠 RAM | next to the CPU | gigabytes | about 100 ns |
+| 💽 SSD | a drive | terabytes | about 0.1 ms |
+
+</div>
+
+<div class="note-text mt-md">Each level away from the CPU: larger and slower. An SSD read takes about a million register reads.</div>
+
+<!--
+**Say:** the CPU waits for numbers more often than it computes. Close to it, a little fast memory; far from it, a lot of slow memory. 0.1 ms is 100 000 ns.
+**If asked:** a hard disk with a spinning plate takes about 10 ms per access, a hundred times an SSD.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+# Built from **Transistors**
+
+<div class="grid-3 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## 🔌 **A switch**
+
+Gate on: current flows, **1**. Off: **0**.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 🔗 **Gates**
+
+Two in a row: AND. Side by side: OR.
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+## 🔢 **Count**
+
+M2 Pro: **40 billion**. Intel 4004 (1971): **2 300**.
+
+</div>
+
+</div>
+
+<!--
+**Say:** a transistor is a switch with no moving parts: a small voltage on its gate opens or closes a channel in silicon. Two switches in a row pass current only when both are on: that is AND. Logic gates, then adders, then a whole CPU, all from switches. Fifty years took the count from a few thousand to tens of billions on one chip.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+<VideoPlayer src="Transistor_FinFET_Switch.mp4" autoplay />
+
+<!--
+**Say:** one transistor of today, a FinFET: the gate wraps a thin fin of silicon. 1 V on the gate opens the channel, 0 V closes it.
+**If asked:** Branch Education, "How do Transistors Build into a CPU?" (2025), an excerpt.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+<VideoPlayer src="Inside_a_CPU_Zoom.mp4" autoplay />
+
+<!--
+**Say:** from a whole processor down to its transistors: cores, wires in 17 layers, and fins a few tens of nanometres wide, next to a hair.
+**If asked:** Branch Education, "How are Microchips Made?" (2024), an excerpt.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+# Fifty Years of **Transistors**
+
+<div class="note-text">Each mark on the axis is ten times the one below: 2 300 in 1971, 208 billion in 2024.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_hardware_transistors.svg">
+
+<!--
+**Say:** the number of transistors on one chip has doubled about every two years since 1971: Moore's law. On an axis where each step is ten times the one before, steady doubling is a straight line.
+**Ask:** how many doublings from 2 300 to 208 billion? About 26: 2 to the 26th is 67 million, and 2 300 × 67 million is about 150 billion.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+<VideoPlayer src="EUV_Lithography_IBM.mp4" autoplay />
+
+<!--
+**Say:** how such a pattern is printed: light of 13.5 nm, made from tin droplets hit by a laser, through a mask and mirrors onto the wafer, layer after layer.
+**If asked:** IBM Research, "How EUV lithography works" (2023), CC BY.
+(~2 min)
+-->
+
 ---
 hideInToc: true
 ---
@@ -77,95 +211,49 @@ hideInToc: true
 ---
 hideInToc: true
 ---
-# Which Sum Can Many Cores **Share**?
-
-<div class="card card-primary card-glass pad-compact table-compact mt-md">
-
-## 🔢 **Eight squares: each needs only its own number**
-
-| x | 3 | 1 | 4 | 1 | 5 | 9 | 2 | 6 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| x² | 9 | 1 | 16 | 1 | 25 | 81 | 4 | 36 |
-
-Sum: **173**. Eight cores, one step.
-
-</div>
-
-<div class="card card-warning card-glass pad-compact table-compact mt-md">
-
-## 🪙 **The longest run of heads: each toss needs the toss before**
-
-| toss | H | H | T | H | H | H | H | T | T | H |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| run | 1 | 2 | 0 | 1 | 2 | 3 | 4 | 0 | 0 | 1 |
-
-Longest: **4**. Ten steps in a row, however many cores.
-
-</div>
+<VideoPlayer src="GPU_Inside_GA102.mp4" autoplay />
 
 <!--
-**Say:** the first row squares eight numbers and adds the squares: each square needs only its own number, so eight cores could compute them at once. The second counts the run of heads toss by toss: each count needs the count of the toss before, so it runs one step after another however many cores there are.
-**Ask:** which of the two would a GPU speed up?
+**Say:** inside a graphics card's chip: 28 billion transistors, grouped into 84 blocks with 128 small cores each, 10 752 in all. Each block runs one instruction on many numbers.
+**If asked:** Branch Education, "How do Graphics Cards Work?" (2024), an excerpt.
 (~2.5 min)
 -->
 
 ---
 hideInToc: true
 ---
-# A Sum on Many Cores: Add in **Pairs**
+# Work That Splits, Work That Does **Not**
 
 <div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-| Round | Sums, every pair at once |
-| --- | --- |
-| start | 3 · 1 · 4 · 1 · 5 · 9 · 2 · 6 |
-| 1 | 4 · 5 · 14 · 8 |
-| 2 | 9 · 22 |
-| 3 | **31** |
+| Work | Each step needs | On many cores |
+| --- | --- | --- |
+| 🖼️ brighten 12 million pixels | only its own pixel | **all at once** |
+| 🏦 1 % interest for 12 months | last month's balance | **one after another** |
 
 </div>
 
-<div class="note-text mt-md">Eight numbers: 3 rounds instead of 7 additions in a row. A million: 20 rounds instead of 999 999.</div>
+<div class="note-text mt-md">100 € → 101.00 → 102.01 → 103.03 → … → 112.68 € after 12 months.</div>
 
 <!--
-**Say:** one core adds the eight numbers one after another, seven additions in a row. Many cores each add one pair at the same time; the pairs' sums are added in pairs again. For a million numbers that is 20 rounds, since 2 to the 20th, 1 048 576, is the first power of two above a million.
-**Ask:** what has to happen between two rounds? Every core waits for the others: the rounds themselves run one after another.
-(~3 min)
+**Say:** brightening a photo multiplies every pixel by the same number; no pixel needs another, so a GPU gives each its own core. A savings account grows by 1 % a month: each month starts from last month's balance, so the months run one after another however many cores there are.
+**Ask:** which kind of work is a sum of a million numbers? It looks like the account, one addition after another; the next slide splits it.
+(~2.5 min)
 -->
 
 ---
 hideInToc: true
+class: fill
 ---
+# A Sum on Many Cores: Add in **Pairs**
 
-# When a GPU Pays **Off**
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-success card-glass pad-compact">
-
-## ✅ **It pays**
-
-- one step on millions of independent numbers
-- images, simulated events, networks
-
-</div>
-
-<div class="card card-warning card-glass pad-compact">
-
-## ❌ **It does not**
-
-- small data: the copy costs more
-- each step needing the last
-- a Python loop
-
-</div>
-
-</div>
+<PairSum class="fig-fill mt-sm" />
 
 <!--
-**Say:** the card has to get the data first and send the result back. For eight numbers that copy takes longer than the sum itself. A Python loop runs on the CPU whatever card is in the machine.
-**If asked:** libraries such as CuPy and PyTorch hand arrays to the card; this course does not need them.
-(~2 min)
+**Do:** press "next round" three times: 4 5 14 8, then 9 22, then 31. Then move the slider to 32 numbers and press "all rounds": 5 rounds.
+**Say:** a sum looks like the savings account, but it splits: one core adds the eight numbers one after another, seven additions in a row. Many cores each add one pair at the same time; the pairs' sums are added in pairs again. For a million numbers that is 20 rounds, since 2 to the 20th, 1 048 576, is the first power of two above a million.
+**Ask:** what has to happen between two rounds? Every core waits for the others: the rounds themselves run one after another.
+(~3 min)
 -->
 
 ---
@@ -198,6 +286,7 @@ class: fill
 
 <!--
 **Say:** the bunches of the LHC cross every 25 ns, 40 million times a second. ATLAS and CMS decide in FPGAs within 2.5 to 4 µs and keep 100 000 a second; a farm of CPUs then keeps a few thousand (ATLAS: about 3000). LHCb dropped its hardware trigger in 2022: about 500 graphics cards reconstruct all crossings with colliding bunches, 30 million a second, 5 TB a second, and keep about one in 30 to 60.
+**Ask:** a decision every 25 ns, the same delay every time: which kind of chip could do it? Keep the answer for the end of the part.
 **If asked:** sources in the lecture notes: the ATLAS Run 3 papers, CMS trigger talks, LHCb's Allen paper (2020).
 (~4 min)
 -->
@@ -213,7 +302,7 @@ hideInToc: true
 | Chip | Built for | Example |
 | --- | --- | --- |
 | **CPU** | a few long chains of different steps | reading a file line by line; a software trigger |
-| **GPU** | one step on millions of numbers | a sum of a million squares; LHCb's first trigger |
+| **GPU** | one step on millions of numbers | brightening a photo; LHCb's first trigger |
 | **FPGA** | one fixed computation, rewirable, a fixed delay | the Level-1 trigger of ATLAS and CMS |
 | **ASIC** | one computation, for good | a detector's readout chips |
 
@@ -221,9 +310,43 @@ hideInToc: true
 
 <!--
 **Say:** the question is never which chip is fastest, but which one suits the work: how many numbers, how independent, and how soon the answer is due.
+**Say:** back to the collisions: the FPGAs decide first, with a fixed delay; LHCb's GPUs reconstruct every crossing; a farm of CPUs keeps the last few thousand a second. A GPU pays for one step on millions of independent numbers, not for small data, where copying to the card costs more than the sum, nor for steps that need the last, nor for a Python loop.
 **Ask:** a straight line through ten points: which chip? The laptop's CPU, in microseconds.
 (~2 min)
 -->
+---
+hideInToc: true
+---
+# What Comes **Next**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| What | Example |
+| --- | --- |
+| 🔬 the gate all around the channel | TSMC's "2 nm" chips, 2025 |
+| 🧩 several chips in one package | Nvidia B200: two dies, 208 billion transistors |
+| ⚛️ quantum chips | Google Willow: 105 qubits, 2024 |
+| 💥 more collisions at CERN | High-Luminosity LHC from about 2030 |
+
+</div>
+
+<!--
+**Say:** transistors stop shrinking as fast, so chips grow sideways and upwards: several dies in one package, layers stacked. Quantum chips solve a few kinds of problems far faster, not everything. At CERN the High-Luminosity LHC brings up to 200 collisions per crossing: the triggers of ATLAS and CMS get new FPGAs and a later decision, and LHCb keeps its GPUs.
+**If asked:** "2 nm" is a name, not a size: the smallest repeating distances on such a chip are tens of nanometres.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+<VideoPlayer src="Willow_Quantum_Chip.mp4" autoplay />
+
+<!--
+**Say:** a quantum chip computes with qubits, cooled close to absolute zero. Willow (Google, December 2024) has 105; its errors fall as more qubits are joined into one logical qubit.
+**If asked:** Google Quantum AI, "Meet Willow" (2024), two excerpts.
+(~2.5 min)
+-->
+
 ---
 hideInToc: true
 ---
@@ -249,15 +372,15 @@ hideInToc: true
 -->
 
 ---
+layout: section
 hideInToc: true
-layout: quote
 ---
+# Part 2 · **Fitting**
 
-# All models are wrong but some are **useful**.
-George E. P. Box, *Robustness in the Strategy of Scientific Model Building* (1979)
+Ten years of one weather station, a line through them, and how sure it is.
 
 <!--
-**Say:** the second part: a model fitted to the log of one weather station, and how sure the answer is.
+**Say:** the second part: one weather station's log, and a fit that says whether it got warmer, and how sure that is. The fit is found by walking downhill; the maths for it comes first, on four numbers.
 (~0.5 min)
 -->
 
@@ -309,7 +432,7 @@ hideInToc: true
 class: fill
 ---
 
-# Is It Getting **Warmer**?
+# Two Years Picked from **Ten**
 
 <div class="fig-fill grid-side mt-sm">
 
@@ -333,11 +456,6 @@ class: fill
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
-
-❓ Which number answers the question?
-
-</div>
 
 </div>
 
@@ -353,88 +471,16 @@ class: fill
 -->
 
 ---
-layout: section
 hideInToc: true
+layout: quote
 ---
 
-# A Model Has **Parameters**
-
-Three models of the weather log, and the mean as the best single number.
+# All models are wrong but some are **useful**.
+George E. P. Box, *Robustness in the Strategy of Scientific Model Building* (1979)
 
 <!--
-**Say:** first the simplest model, one number for a handful of values, and the tool that finds the best number: the derivative.
+**Say:** a model is a formula with numbers left open; the data choose them. No model is the truth, but a good one says whether it got warmer.
 (~0.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# Three Models of the Weather **Log**
-
-<div class="card card-info card-glass pad-compact mt-sm">
-
-🧩 One, two, three open numbers: μ; a and b; c, A and d₀. **Fitting** finds their best values.
-
-</div>
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_three_models.svg">
-
-<!--
-**Say:** a parameter is a number the formula leaves open. x is the year counted from 2016, d the day counted from 1 January 2016.
-**Ask:** in the middle panel, what do a and b mean? a: °C per year; b: the value of the line in 2016.
-(~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Ten Yearly Means with Error **Bars**
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 📏 **A bar: the point ± σ**
-
-- σ = 0.70 °C: the typical miss of one yearly mean
-- 2016: 7.60 ± 0.70, from 6.90 to 8.30 °C
-- 7 of 10 bars reach 7.16
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_error_bars.svg">
-
-</div>
-
-<!--
-**Say:** the dot is the measured value; the bar runs one σ below it and one σ above. A bar of ± σ reaches the right value about two times in three: here 7 of 10, and 2018, 2023 and 2025 miss. A figure with error bars says which ± it draws.
-**If asked:** 0.70 is the standard deviation of the ten yearly means themselves: their squared deviations from 7.16 add up to 4.451, and √(4.451 / 9) = 0.70.
-(~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Three Parts of a **Fit**
-
-<div class="card card-info card-glass pad-compact mt-sm">
-
-🧩 A model with open parameters, data with their scatter, a measure of the miss. The fit: the parameter values with the **smallest miss**.
-
-</div>
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_parts.svg">
-
-<!--
-**Say:** every fit in physics, finance or machine learning has these three parts. Today: which measure of the miss, why, how to find its lowest point, and how sure that point is.
-**If asked:** σ = 0.70 °C is how much the ten yearly means scatter around their mean.
-(~1.5 min)
 -->
 
 ---
@@ -669,8 +715,152 @@ $$\frac{dS}{d\mu} = -2\sum_i (y_i - \mu) = -2 \times 1.1 = -2.2$$
 ---
 hideInToc: true
 ---
+# Quick **Check**
 
-# The Mean Is the **Least-Squares** Value
+<div class="card card-warning card-glass pad-compact mt-md">
+
+❓ Values 1, 2 and 6: which μ makes S smallest, and what is S there?
+
+</div>
+
+<div v-click class="card card-success card-glass pad-compact mt-md">
+
+**3**, the mean: 4 + 1 + 9 = **14**.
+
+</div>
+
+<!--
+**Ask:** the question; wait for two or three answers from the room.
+**Do:** click for the answer.
+**If asked:** (1 − 3)² + (2 − 3)² + (6 − 3)² = 4 + 1 + 9. The middle value, 2, gives 1 + 0 + 16 = 17.
+(~1 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# Walking **Downhill**
+
+Step against the slope of S until it is flat.
+
+<!--
+**Say:** the derivative says which way S falls. Step that way, a little, and repeat. A computer finds the best fit of almost any model this way; the same idea trains every neural network.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Update **Rule**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 👣 **Gradient descent**
+
+$$\theta \;\leftarrow\; \theta - \eta\,\frac{dS}{d\theta}$$
+
+</div>
+
+<div class="grid-3 mt-md gap-md">
+
+<div class="card card-secondary card-glass pad-compact">
+
+## θ
+
+the number being fitted: μ now, a and b later
+
+</div>
+
+<div class="card card-accent card-glass pad-compact">
+
+## η
+
+the **step size** (learning rate), chosen by hand
+
+</div>
+
+<div class="card card-info card-glass pad-compact">
+
+## −dS/dθ
+
+downhill; it shrinks near the bottom
+
+</div>
+
+</div>
+
+<!--
+**Say:** where the slope is negative, θ grows; where positive, θ shrinks: always downhill. The steps shorten on their own, because the slope goes to zero at the bottom.
+**If asked:** "gradient" is the list of all partial derivatives; for one parameter it is the derivative.
+**If asked:** machine learning calls the number it minimises the loss; here it is S.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Three Steps by **Hand**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## 🌡️ **The four hours**
+
+$\dfrac{dS}{d\mu} = -2\,(101.1 - 4\mu)$
+
+Start μ = 20, η = 0.1.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact table-compact">
+
+| Step | μ | dS/dμ | μ − 0.1 × dS/dμ |
+| --- | --- | --- | --- |
+| 1 | 20 | −42.2 | **24.22** |
+| 2 | 24.22 | −8.44 | **25.064** |
+| 3 | 25.064 | −1.688 | **25.233** |
+
+</div>
+
+</div>
+
+<div class="card card-success card-glass pad-compact mt-md">
+
+The gap to 25.275 shrinks fivefold each step: 5.275, 1.055, 0.211, 0.042.
+
+</div>
+
+<!--
+**Do:** the first row on the board: −2 × (101.1 − 80) = −42.2; 20 + 0.1 × 42.2 = 24.22.
+**Say:** each step closes four fifths of the gap, without knowing where the bottom is.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+# Choose the Step Size, **Live**
+
+<DescentSteps class="fig-fill mt-sm" />
+
+<!--
+**Do:** η = 0.1: press "step" five times: 24.22, 25.064, 25.233, 25.267, 25.273. Then 0.2 (zigzags, settles), 0.25 (swings for ever between 20 and 30.55), 0.3 (flies off), 0.01 (creeps).
+**Say:** each step multiplies the gap to the mean by the same factor, 1 − 8η: between 0 and 1 it settles, between −1 and 0 it zigzags and settles, below −1 it flies off. 8 is how fast the slope of S changes, twice the four hours.
+**Ask:** before each run: will it settle, swing or fly off?
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Where the Steps Stop: the **Mean**
 
 <div class="card card-primary card-glass pad-compact mt-md">
 
@@ -718,20 +908,207 @@ hideInToc: true
 
 <div class="card card-warning card-glass pad-compact mt-md">
 
-❓ Values 1, 2 and 6: which μ makes S smallest, and what is S there?
+❓ Start at μ = 20 with η = 0.2: does it settle?
 
 </div>
 
 <div v-click class="card card-success card-glass pad-compact mt-md">
 
-**3**, the mean: 4 + 1 + 9 = **14**.
+**Yes, zigzagging**: each step multiplies the gap by 1 − 8 × 0.2 = −0.6.
 
 </div>
 
 <!--
 **Ask:** the question; wait for two or three answers from the room.
 **Do:** click for the answer.
-**If asked:** (1 − 3)² + (2 − 3)² + (6 − 3)² = 4 + 1 + 9. The middle value, 2, gives 1 + 0 + 16 = 17.
+**If asked:** η = 0.25 swings forever (−1); η = 0.3 flies off (−1.4).
+(~1 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+# A Line Through Ten **Years**
+
+Two numbers to fit, and S over them as a surface.
+
+<!--
+**Say:** the same walk downhill, now for a line: a slope and an intercept, so S is a surface, not a curve.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# A Flat Line and a Sloped **Line**
+
+<div class="card card-info card-glass pad-compact mt-sm">
+
+🧩 Open numbers: μ for the flat line; a and b for the sloped one. **Fitting** finds their best values.
+
+</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_two_models.svg">
+
+<!--
+**Say:** a parameter is a number the formula leaves open. x is the year counted from 2016.
+**Ask:** in the right panel, what do a and b mean? a: °C per year; b: the value of the line in 2016.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Two Guessed **Lines**
+
+<div class="card card-info card-glass pad-compact mt-sm">
+
+📐 $f(x) = a\,x + b$, x = years since 2016. The sticks are the misses. Which line is best of all?
+
+</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_guesses.svg">
+
+<!--
+**Say:** the grey sticks are the misses; S adds up their squares, as for the four hours: A 4.45, B 6.19. B misses 2025 by 1.62 °C: 2.62 of its 6.19.
+**Ask:** where would you move line B to lower its χ²?
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Update Rule for a **Line**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 👣 **One step for each, with** $\hat y_i = a\,x_i + b$ **and** $S = \sum (\hat y_i - y_i)^2$
+
+$$a \leftarrow a - \eta \sum_i 2\,(\hat y_i - y_i)\,x_i \qquad\qquad b \leftarrow b - \eta \sum_i 2\,(\hat y_i - y_i)$$
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact mt-md">
+
+## 🔢 **From a = 0, b = 7, η = 0.003**
+
+<div v-click>
+
+slopes: ∂S/∂a = −5.24, ∂S/∂b = −3.20
+
+</div>
+
+<div v-click>
+
+a = 0 + 0.003 × 5.24 = **0.0157**, b = 7 + 0.003 × 3.20 = **7.0096**
+
+</div>
+
+</div>
+
+<!--
+**Say:** the same rule, once for each number. ŷ is what the model predicts, y the data; their difference times x_i drives the slope, the difference alone drives the intercept. ∂S/∂a, "partial", is the slope of S when only a moves and b stays.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Path **Downhill**
+
+<div class="card card-info card-glass pad-compact mt-sm">
+
+🗺️ Lines of equal S, like heights on a map: 500 steps from (0, 7) to (−0.56 per decade, 7.41). Right: S above its lowest value.
+
+</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_descent_line.svg">
+
+<!--
+**Say:** the slope now in °C per decade, ten times the number per year: −0.056 a year is −0.56 a decade. Across the valley S is steep, along it nearly flat: the steepness differs 103 times, and one η has to suit both. Right: how far S still is above its lowest value, on an axis where each mark is ten times smaller than the one above; it falls tenfold every 60 steps or so.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+# The Path Down the Valley of **S(a, b)**
+
+<div class="note-text">S as the height over the map: 4.71 at (0, 7), 4.20 at the bottom.</div>
+
+<DescentValley class="fig-fill mt-sm" />
+
+<!--
+**Do:** press 0, then 1, 2, 3: the first steps jump across the steep valley (0.157, 0.020, 0.104 per decade). Press play: the zigzag, then the long creep along the floor to (−0.56, 7.41). Press "along the valley" and set η = 0.0034: the path swings from wall to wall; 0.004 and "from above": it flies off at step 6. Drag to turn.
+**Say:** each step goes against the slope of S in both directions at once. Across the valley S is 103 times steeper than along it, so one η has to suit both: the steep side sets how large η may be, the flat side how many steps it takes.
+**If asked:** the steps diverge for η above 0.0034, two divided by the steepness across the valley.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Best **Line**
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-success card-glass pad-compact">
+
+📉 **S = 4.20**, below A (4.45) and B (6.19): where the path ends.
+
+</div>
+
+<div class="card card-info card-glass pad-compact">
+
+Through (4.5, 7.16): the middle year and the mean. 7.41 − 0.056 × 4.5 = 7.16.
+
+</div>
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_best_line.svg">
+
+</div>
+
+<!--
+**Say:** the end of the path of the slide before: no other line has a smaller S. The dashed lines are the two guesses. The best line passes through the mean point: the middle year and the mean of the ten.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+# Quick **Check**
+
+<div class="card card-warning card-glass pad-compact mt-md">
+
+❓ The ten years with η = 0.006 instead of 0.003?
+
+</div>
+
+<div v-click class="card card-success card-glass pad-compact mt-md">
+
+**Flies off**: above η ≈ 0.0034 each step overshoots across the steep valley.
+
+</div>
+
+<!--
+**Ask:** the question; wait for two or three answers from the room.
+**Do:** click for the answer.
+**Say:** the steep direction sets the largest step; the flat one sets how many steps it takes.
 (~1 min)
 -->
 
@@ -740,13 +1117,42 @@ layout: section
 hideInToc: true
 ---
 
-# Ten Years Against a **Model**
+# The Uncertainty of the **Slope**
 
-Each yearly mean with its error bar of 0.70 °C, and χ².
+From how fast χ² rises around its lowest point.
 
 <!--
-**Say:** the ten yearly means now, each with an error bar of 0.70 °C. A miss is counted in error bars, then squared and added: χ².
+**Say:** the uncertainty of a fitted parameter, from the shape of χ² around its lowest point.
 (~0.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Ten Yearly Means with Error **Bars**
+
+<div class="fig-fill grid-side mt-sm">
+
+<div class="card card-primary card-glass pad-compact">
+
+## 📏 **A bar: the point ± σ**
+
+- σ = 0.70 °C: the typical miss of one yearly mean
+- 2016: 7.60 ± 0.70, from 6.90 to 8.30 °C
+- 7 of 10 bars reach 7.16
+
+</div>
+
+<img class="fig" src="/figures/viz_fitting_error_bars.svg">
+
+</div>
+
+<!--
+**Say:** the dot is the measured value; the bar runs one σ below it and one σ above. A bar of ± σ reaches the right value about two times in three: here 7 of 10, and 2018, 2023 and 2025 miss. A figure with error bars says which ± it draws.
+**If asked:** 0.70 is the standard deviation of the ten yearly means themselves: their squared deviations from 7.16 add up to 4.451, and √(4.451 / 9) = 0.70.
+(~2 min)
 -->
 
 ---
@@ -832,65 +1238,6 @@ hideInToc: true
 ---
 hideInToc: true
 ---
-
-# χ² of the Flat Line, Year by **Year**
-
-<div class="grid-2 mt-sm gap-md">
-
-<div class="card card-primary card-glass pad-compact table-compact">
-
-| Year | y (°C) | y − 7.16 | pull | pull² |
-| --- | --- | --- | --- | --- |
-| 2016 | 7.605 | 0.445 | 0.64 | 0.40 |
-| 2017 | 6.508 | −0.652 | −0.93 | 0.87 |
-| 2018 | 7.975 | 0.815 | 1.16 | 1.35 |
-| 2019 | 7.270 | 0.110 | 0.16 | 0.02 |
-| 2020 | 6.831 | −0.329 | −0.47 | 0.22 |
-| 2021 | 7.248 | 0.088 | 0.13 | 0.02 |
-| 2022 | 6.600 | −0.560 | −0.80 | 0.64 |
-| 2023 | 8.310 | 1.150 | 1.64 | 2.70 |
-| 2024 | 7.273 | 0.113 | 0.16 | 0.03 |
-| 2025 | 5.982 | −1.178 | −1.68 | 2.83 |
-
-</div>
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 📏 **The pull**
-
-$\dfrac{y_i - 7.16}{\sigma}$: the miss in units of σ = 0.70.
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-## ➕ **The sum**
-
-χ² = 0.40 + 0.87 + … + 2.83 = **9.08**
-
-</div>
-
-<div class="card card-warning card-glass pad-compact">
-
-2023 and 2025 give 5.53 of the 9.08.
-
-</div>
-
-</div>
-
-</div>
-
-<!--
-**Say:** a point one σ away adds 1, two σ away adds 4. The squares make the far points count most.
-**Do:** first row on the board: 7.605 − 7.16 = 0.445; / 0.70 = 0.64; squared, 0.40.
-(~2 min)
--->
-
----
-hideInToc: true
----
 # Quick **Check**
 
 <div class="card card-warning card-glass pad-compact mt-md">
@@ -917,27 +1264,6 @@ hideInToc: true
 class: fill
 ---
 
-# Two Guessed **Lines**
-
-<div class="card card-info card-glass pad-compact mt-sm">
-
-📐 $f(x) = a\,x + b$, x = years since 2016. The sticks are the misses. Which line is best of all?
-
-</div>
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_guesses.svg">
-
-<!--
-**Say:** the grey sticks are the misses; χ² adds up their squares in units of σ. B misses 2025 by 1.62 °C, 2.3 σ: 5.34 of its 12.64.
-**Ask:** where would you move line B to lower its χ²?
-(~1.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
 # Your Line, **Live**
 
 <div class="card card-warning card-glass pad-compact mt-sm">
@@ -950,197 +1276,9 @@ class: fill
 
 <!--
 **Do:** drag the line up and down, then one end, while the room watches χ² and the bar of ten terms; tap 2023 and 2025, the largest terms. Take two lines from the room. Last, press "best fit": a = −0.056, b = 7.41, least squares 8.56.
-**Say:** no line beats 8.56; it is the lowest point of χ², and it can be found without guessing.
+**Say:** no line beats 8.56: the bottom of the valley of the walk downhill, now counted in error bars, 4.20 / 0.70² = 8.56.
 **If asked:** "best fit" rounds the line to −0.056 and 7.41, so that line's own χ² reads 8.57; the exact minimum is the "least squares" mark, 8.56.
 (~3 min)
--->
-
----
-hideInToc: true
----
-
-# At the Best Line, Every Nudge Raises **χ²**
-
-<div class="card card-primary card-glass pad-compact table-compact mt-md">
-
-| Line | a (°C per year) | b (°C, in 2016) | χ² |
-| --- | --- | --- | --- |
-| the best line | −0.056 | 7.41 | **8.56** |
-| a + 0.02 | −0.036 | 7.41 | 8.80 |
-| a − 0.02 | −0.076 | 7.41 | 8.80 |
-| b + 0.2 | −0.056 | 7.61 | 9.38 |
-| b − 0.2 | −0.056 | 7.21 | 9.38 |
-
-</div>
-
-<div class="note-text mt-md">At the lowest point the slope of χ² is zero in a and in b.</div>
-
-<!--
-**Say:** as for the four hours, where S was flat at its lowest point, now with two numbers: moving a or b either way raises χ². So at the best line both slopes of χ² are zero, and that gives two equations.
-**If asked:** the table nudges the exact minimum, a = −0.0555, b = 7.4099. From the rounded −0.056 and 7.41, χ² reads 8.79 and 8.81, 9.37 and 9.40.
-(~1.5 min)
--->
----
-hideInToc: true
-class: fill
----
-# χ² over Slope and Intercept: One Lowest **Point**
-
-<Chi2Valley class="fig-fill mt-sm" />
-
-<!--
-**Do:** let it turn once. Press "across it": a U, the best line at the bottom, 8.56. Press "along the valley": the floor falls gently to the same point. Drag to turn it by hand.
-**Say:** every line is one point of the floor: its slope and its intercept. The height is its χ². The nudges of the table are the two orange points, both higher. At the lowest point the surface is flat in both directions.
-**If asked:** the valley is narrow and slanted because slope and intercept trade off: a steeper line through the mean point needs a higher start in 2016.
-(~2 min)
--->
-
----
-layout: section
-hideInToc: true
----
-
-# The Best Line in **Closed Form**
-
-Two parameters, two derivatives, both set to zero.
-
-<!--
-**Say:** the derivative of the first section, now for two parameters at once. The answer is a formula of five sums of the data.
-(~0.5 min)
--->
-
----
-hideInToc: true
----
-
-# The Normal **Equations**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## 🟰 **Both derivatives zero, multiplied out (σ cancels)**
-
-$$a\sum x_i^2 + b\sum x_i = \sum x_i y_i \qquad\qquad a\sum x_i + b\,N = \sum y_i$$
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact mt-md">
-
-## ➕ **The data enter through five numbers**
-
-$$N, \qquad \sum x_i, \qquad \sum y_i, \qquad \sum x_i^2, \qquad \sum x_i y_i$$
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-Two equations, two unknowns: the **normal equations**. Ten points or a million, still five sums.
-
-</div>
-
-<!--
-**Do:** on the board, the second one: Σ(y_i − a x_i − b) = 0 splits into Σy_i − aΣx_i − N b = 0.
-**Say:** σ is the same for every year, so it divides out: the best line does not depend on σ. Its uncertainty will.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Slope and Intercept from the **Sums**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## ✂️ **Solve the two equations**
-
-$$\Delta = N\sum x_i^2 - \Big(\sum x_i\Big)^2$$
-
-$$\hat a = \frac{N\sum x_i y_i - \sum x_i \sum y_i}{\Delta} \qquad\qquad \hat b = \frac{\sum x_i^2 \sum y_i - \sum x_i \sum x_i y_i}{\Delta}$$
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-📋 The formula behind a spreadsheet's trend line.
-
-</div>
-
-<!--
-**Say:** multiply the second equation by Σx_i, the first by N, subtract: b drops out and â is left. The same for b̂.
-**If asked:** Δ is zero only when all x_i are equal: then no line is defined.
-(~2 min)
--->
-
----
-hideInToc: true
----
-# The Five Sums for the Ten **Years**
-
-<div class="card card-primary card-glass pad-compact table-compact mt-md">
-
-| N | Σx | Σy | Σx² | Σxy | Δ |
-| --- | --- | --- | --- | --- | --- |
-| 10 | 45 | 71.60 | 285 | 317.62 | 10 × 285 − 45² = 825 |
-
-</div>
-
-<div class="card card-success card-glass pad-compact mt-md">
-
-$$\hat a = \frac{10 \times 317.62 - 45 \times 71.60}{825} = -0.056\,{}^{\circ}\mathrm{C}\text{ a year} \qquad \hat b = \frac{285 \times 71.60 - 45 \times 317.62}{825} = 7.41\,{}^{\circ}\mathrm{C}$$
-
-</div>
-
-<!--
-**Say:** x is the year counted from 2016, 0 to 9; y the yearly mean. Five sums of the data, then the two formulas: the slope and the intercept of the line. Nothing in them knows about weather: any two columns of numbers go through the same steps.
-(~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Best **Line**
-
-<div class="fig-fill grid-side mt-sm">
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-success card-glass pad-compact">
-
-📉 **χ² = 8.56**, below A (9.08) and B (12.64).
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-Through (4.5, 7.16): the middle year and the mean. 7.41 − 0.056 × 4.5 = 7.16.
-
-</div>
-
-</div>
-
-<img class="fig" src="/figures/viz_fitting_best_line.svg">
-
-</div>
-
-<!--
-**Say:** no other line has a smaller χ². The dashed lines are the two guesses. The second normal equation, divided by N, says the line passes through the mean point.
-(~1.5 min)
--->
-
----
-layout: section
-hideInToc: true
----
-
-# How Sure Is the **Slope**?
-
-Another ten years would give another slope. How far could it lie?
-
-<!--
-**Say:** the uncertainty of a fitted parameter, from the shape of χ² around its lowest point.
-(~0.5 min)
 -->
 
 ---
@@ -1214,7 +1352,7 @@ Zero lies 0.7 σ away.
 </div>
 
 <!--
-**Say:** the answer to the opening question, for this station: ten years do not say. Every line in the fan fits within one σ, and they all pass near the mean point.
+**Say:** for this station, ten years do not say whether it got warmer. Every line in the fan fits within one σ, and they all pass near the mean point.
 **Ask:** is it then not getting warmer? Not shown either way: ten years are too few to measure a trend of this size.
 (~2 min)
 -->
@@ -1295,9 +1433,9 @@ layout: section
 hideInToc: true
 ---
 
-# The **Residuals**
+# What the Line **Misses**
 
-What the line misses in each year, and what too many parameters do.
+Year by year, and with too many parameters.
 
 <!--
 **Say:** a fit always returns numbers. Whether to believe them is read from what is left over: the residuals, and χ².
@@ -1346,55 +1484,6 @@ No pattern: up and down, no run.
 
 ---
 hideInToc: true
----
-
-# The **Pulls** of the Line
-
-<div class="card card-primary card-glass pad-compact mt-md table-compact">
-
-| 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.28 | −1.21 | 0.97 | 0.04 | −0.51 | 0.17 | −0.68 | 1.84 | 0.44 | −1.33 |
-
-pull = residual / σ, σ = 0.70 °C
-
-</div>
-
-<div class="grid-3 mt-md gap-md">
-
-<div class="card card-success card-glass pad-compact">
-
-## 🎯 **Around 0**
-
-They add up to 0.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 📏 **Two in three within ±1**
-
-Here 7 of 10.
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-## ⚠️ **One in 20 beyond ±2**
-
-Here none.
-
-</div>
-
-</div>
-
-<!--
-**Say:** pulls have no unit, so points with different σ can be compared on one scale. They add up to zero because of the second normal equation: the line passes through the mean point. These three checks describe a Gaussian of width 1: what a right model with the right σ leaves.
-(~1.5 min)
--->
-
----
-hideInToc: true
 class: fill
 ---
 # A Curve Through Every **Point**
@@ -1431,7 +1520,7 @@ The line, two parameters: χ² = 8.56, and 6.85 °C.
 hideInToc: true
 ---
 
-# How Many **Parameters**?
+# When a Parameter Earns Its **Place**
 
 <div class="card card-primary card-glass pad-compact mt-md">
 
@@ -1526,7 +1615,7 @@ hideInToc: true
 
 # Writing Up the **Fit**
 
-What a reader needs, a checklist, and the slope of the ten years.
+What a reader needs, and the answer for the ten years.
 
 <!--
 (~0.5 min)
@@ -1564,7 +1653,7 @@ hideInToc: true
 class: fill
 ---
 
-# Is It Getting Warmer: the **Answer**
+# The Trend of the Ten **Years**
 
 <div class="fig-fill grid-side mt-sm">
 
@@ -1595,7 +1684,7 @@ All ten: **−0.56 ± 0.77 °C per decade**.
 </div>
 
 <!--
-**Say:** back to the opening slide. Every year counts once, the scatter sets the ±, and the honest answer for this station is "not yet measurable".
+**Say:** back to the two picked years of the start of the part. Every year counts once, the scatter sets the ±, and the honest answer for this station is "not yet measurable".
 **Ask:** what would you need to answer it? More years, from the same station and the same sensor.
 **If asked:** with the same σ, the ± of a slope falls as N to the power 1.5: twice the years, 2.8 times smaller, 0.77 / 2.84 = 0.27; four times, 8 times smaller, 0.10.
 (~1.5 min)
@@ -1606,9 +1695,9 @@ layout: section
 hideInToc: true
 ---
 
-# Reproducible **Analysis**
+# Rebuilding the Result with One **Command**
 
-The four scripts behind the slope, and one command that runs them again.
+The four scripts behind the slope.
 
 <!--
 **Say:** the answer is a number; now the steps that made it, written down so that one command makes it again.
@@ -1810,7 +1899,7 @@ Result: results/fit.txt, slope -0.56 ± 0.77 °C per decade.
 ---
 hideInToc: true
 ---
-# When Is a Step Out of **Date**?
+# A Step Out of **Date**
 
 <div class="card card-primary card-glass pad-compact table-compact mt-md">
 
@@ -1890,7 +1979,7 @@ hideInToc: true
 | Part | You can now |
 | --- | --- |
 | 🖥️ **Hardware** | match the work to a CPU, a GPU or an FPGA |
-| 📈 **Fitting** | fit a line by least squares, read its ± from Δχ² = 1 and its residuals |
+| 📈 **Fitting** | find a line by walking downhill on S, read its ± from Δχ² = 1 and its residuals |
 | ♻️ **Reproducibility** | write an analysis as a chain of files that one command rebuilds |
 
 </div>
@@ -1934,7 +2023,7 @@ for mu in [24, 25, 26]:
 
 <!--
 **Do:** press ▶. Each row: μ, the slope by the formula, the slope by the nudge.
-**Say:** the two columns agree to the third decimal; the rest is the h² of "The Derivative of a Square" (slide 24). A derivative worked out on paper is checked this way before a program uses it.
+**Say:** the two columns agree to the third decimal; the rest is the h² of "The Derivative of a Square". A derivative worked out on paper is checked this way before a program uses it.
 **Ask:** where does the sign change? Between 25 and 26: at 25.275.
 (~2 min)
 -->
@@ -1988,6 +2077,408 @@ Ten parameters, ten points: χ² = 0, nothing left to test.
 **Say:** a polynomial of degree 9 has ten free numbers and passes through every point. It follows the weather of each year, not the climate, and its next value is nonsense.
 **Ask:** which model would you use for 2026? The constant or the line: their forecasts, 7.16 and 6.85, differ by less than one year's scatter.
 (~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Three Parts of a **Fit**
+
+<div class="card card-info card-glass pad-compact mt-sm">
+
+🧩 A model with open parameters, data with their scatter, a measure of the miss. The fit: the parameter values with the **smallest miss**.
+
+</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_parts.svg">
+
+<!--
+**Say:** every fit in physics, finance or machine learning has these three parts. Today: which measure of the miss, why, how to find its lowest point, and how sure that point is.
+**If asked:** σ = 0.70 °C is how much the ten yearly means scatter around their mean.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# χ² of the Flat Line, Year by **Year**
+
+<div class="grid-2 mt-sm gap-md">
+
+<div class="card card-primary card-glass pad-compact table-compact">
+
+| Year | y (°C) | y − 7.16 | pull | pull² |
+| --- | --- | --- | --- | --- |
+| 2016 | 7.605 | 0.445 | 0.64 | 0.40 |
+| 2017 | 6.508 | −0.652 | −0.93 | 0.87 |
+| 2018 | 7.975 | 0.815 | 1.16 | 1.35 |
+| 2019 | 7.270 | 0.110 | 0.16 | 0.02 |
+| 2020 | 6.831 | −0.329 | −0.47 | 0.22 |
+| 2021 | 7.248 | 0.088 | 0.13 | 0.02 |
+| 2022 | 6.600 | −0.560 | −0.80 | 0.64 |
+| 2023 | 8.310 | 1.150 | 1.64 | 2.70 |
+| 2024 | 7.273 | 0.113 | 0.16 | 0.03 |
+| 2025 | 5.982 | −1.178 | −1.68 | 2.83 |
+
+</div>
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 📏 **The pull**
+
+$\dfrac{y_i - 7.16}{\sigma}$: the miss in units of σ = 0.70.
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+## ➕ **The sum**
+
+χ² = 0.40 + 0.87 + … + 2.83 = **9.08**
+
+</div>
+
+<div class="card card-warning card-glass pad-compact">
+
+2023 and 2025 give 5.53 of the 9.08.
+
+</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** a point one σ away adds 1, two σ away adds 4. The squares make the far points count most.
+**Do:** first row on the board: 7.605 − 7.16 = 0.445; / 0.70 = 0.64; squared, 0.40.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# At the Best Line, Every Nudge Raises **χ²**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| Line | a (°C per year) | b (°C, in 2016) | χ² |
+| --- | --- | --- | --- |
+| the best line | −0.056 | 7.41 | **8.56** |
+| a + 0.02 | −0.036 | 7.41 | 8.80 |
+| a − 0.02 | −0.076 | 7.41 | 8.80 |
+| b + 0.2 | −0.056 | 7.61 | 9.38 |
+| b − 0.2 | −0.056 | 7.21 | 9.38 |
+
+</div>
+
+<div class="note-text mt-md">At the lowest point the slope of χ² is zero in a and in b.</div>
+
+<!--
+**Say:** as for the four hours, where S was flat at its lowest point, now with two numbers: moving a or b either way raises χ². So at the best line both slopes of χ² are zero, and that gives two equations.
+**If asked:** the table nudges the exact minimum, a = −0.0555, b = 7.4099. From the rounded −0.056 and 7.41, χ² reads 8.79 and 8.81, 9.37 and 9.40.
+(~1.5 min)
+-->
+---
+hideInToc: true
+class: fill
+---
+# χ² over Slope and Intercept: One Lowest **Point**
+
+<Chi2Valley class="fig-fill mt-sm" />
+
+<!--
+**Do:** let it turn once. Press "across it": a U, the best line at the bottom, 8.56. Press "along the valley": the floor falls gently to the same point. Drag to turn it by hand.
+**Say:** every line is one point of the floor: its slope and its intercept. The height is its χ². The nudges of the table are the two orange points, both higher. At the lowest point the surface is flat in both directions.
+**If asked:** the valley is narrow and slanted because slope and intercept trade off: a steeper line through the mean point needs a higher start in 2016.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The **Pulls** of the Line
+
+<div class="card card-primary card-glass pad-compact mt-md table-compact">
+
+| 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.28 | −1.21 | 0.97 | 0.04 | −0.51 | 0.17 | −0.68 | 1.84 | 0.44 | −1.33 |
+
+pull = residual / σ, σ = 0.70 °C
+
+</div>
+
+<div class="grid-3 mt-md gap-md">
+
+<div class="card card-success card-glass pad-compact">
+
+## 🎯 **Around 0**
+
+They add up to 0.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 📏 **Two in three within ±1**
+
+Here 7 of 10.
+
+</div>
+
+<div class="card card-accent card-glass pad-compact">
+
+## ⚠️ **One in 20 beyond ±2**
+
+Here none.
+
+</div>
+
+</div>
+
+<!--
+**Say:** pulls have no unit, so points with different σ can be compared on one scale. They add up to zero because of the second normal equation: the line passes through the mean point. These three checks describe a Gaussian of width 1: what a right model with the right σ leaves.
+(~1.5 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# The Best Line from Five **Sums**
+
+Both slopes of χ² set to zero, and solved.
+
+<!--
+**Say:** the derivative of the first section, now for two parameters at once. The answer is a formula of five sums of the data.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Normal **Equations**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 🟰 **Both derivatives zero, multiplied out (σ cancels)**
+
+$$a\sum x_i^2 + b\sum x_i = \sum x_i y_i \qquad\qquad a\sum x_i + b\,N = \sum y_i$$
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact mt-md">
+
+## ➕ **The data enter through five numbers**
+
+$$N, \qquad \sum x_i, \qquad \sum y_i, \qquad \sum x_i^2, \qquad \sum x_i y_i$$
+
+</div>
+
+<div class="card card-info card-glass pad-compact mt-md">
+
+Two equations, two unknowns: the **normal equations**. Ten points or a million, still five sums.
+
+</div>
+
+<!--
+**Do:** on the board, the second one: Σ(y_i − a x_i − b) = 0 splits into Σy_i − aΣx_i − N b = 0.
+**Say:** σ is the same for every year, so it divides out: the best line does not depend on σ. Its uncertainty will.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Slope and Intercept from the **Sums**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## ✂️ **Solve the two equations**
+
+$$\Delta = N\sum x_i^2 - \Big(\sum x_i\Big)^2$$
+
+$$\hat a = \frac{N\sum x_i y_i - \sum x_i \sum y_i}{\Delta} \qquad\qquad \hat b = \frac{\sum x_i^2 \sum y_i - \sum x_i \sum x_i y_i}{\Delta}$$
+
+</div>
+
+<div class="card card-info card-glass pad-compact mt-md">
+
+📋 The formula behind a spreadsheet's trend line.
+
+</div>
+
+<!--
+**Say:** multiply the second equation by Σx_i, the first by N, subtract: b drops out and â is left. The same for b̂.
+**If asked:** Δ is zero only when all x_i are equal: then no line is defined.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+# The Five Sums for the Ten **Years**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| N | Σx | Σy | Σx² | Σxy | Δ |
+| --- | --- | --- | --- | --- | --- |
+| 10 | 45 | 71.60 | 285 | 317.62 | 10 × 285 − 45² = 825 |
+
+</div>
+
+<div class="card card-success card-glass pad-compact mt-md">
+
+$$\hat a = \frac{10 \times 317.62 - 45 \times 71.60}{825} = -0.056\,{}^{\circ}\mathrm{C}\text{ a year} \qquad \hat b = \frac{285 \times 71.60 - 45 \times 317.62}{825} = 7.41\,{}^{\circ}\mathrm{C}$$
+
+</div>
+
+<!--
+**Say:** x is the year counted from 2016, 0 to 9; y the yearly mean. Five sums of the data, then the two formulas: the slope and the intercept of the line. Nothing in them knows about weather: any two columns of numbers go through the same steps.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Each Step Multiplies the Gap by **1 − 8η**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## ✏️ **One step, the gap to the mean**
+
+$\dfrac{dS}{d\mu} = -2N\,(\hat\mu - \mu)$, so
+
+$$\mu_{\text{new}} - \hat\mu = (1 - 2N\eta)\,(\mu - \hat\mu) = (1 - 8\eta)\,(\mu - \hat\mu)$$
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact mt-md table-compact">
+
+| η | 0.01 | 0.1 | 0.25 | 0.3 |
+| --- | --- | --- | --- | --- |
+| 1 − 8η | 0.92 | 0.2 | −1 | −1.4 |
+| each step | creeps | settles | swings forever | flies off |
+
+</div>
+
+<!--
+**Say:** the whole behaviour in one factor. Between 0 and 1: steady approach. Between −1 and 0: overshoot that still settles. −1: a swing that never ends. Beyond: each step lands farther away.
+**Do:** check η = 0.1 against the table of three steps: the gap 5.275, then 1.055, 0.211.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Step Size in **Python**
+
+```py {monaco-run} {autorun:false}
+y = [27.3, 25.6, 24.6, 23.6]            # 21 July 2019, 20:00 to 23:00
+mu, eta = 20.0, 0.1                     # <-- try eta = 0.25, 0.3, 0.01
+for step in range(1, 6):
+    slope = -2 * (sum(y) - 4 * mu)      # dS/dmu
+    mu = mu - eta * slope
+    print(step, round(mu, 3))           # 1 24.22 2 25.064 3 25.233 4 25.267 5 25.273
+```
+
+<div class="grid-2 mt-md gap-md" v-click>
+
+<div class="card card-warning card-glass pad-compact">
+
+η = 0.3: 32.66, 14.936, 39.75, 5.011, 53.645
+
+</div>
+
+<div class="card card-info card-glass pad-compact">
+
+η = 0.01: 20.422, 20.81, 21.167, 21.496, 21.798
+
+</div>
+
+</div>
+
+<!--
+**Do:** press ▶ with 0.1, then change eta to 0.3, 0.25 and 0.01, pressing ▶ each time; the click shows two of the runs, for a room without the network.
+**Ask:** before each run: will it settle, swing or fly off?
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Gradient Descent on Ten **Years**
+
+```py {monaco-run} {autorun:false}
+y = [7.6045, 6.5078, 7.9745, 7.2697, 6.8314, 7.2478, 6.5997, 8.3102, 7.2729, 5.9821]
+a, b, eta = 0.0, 7.0, 0.003             # the start and the step size
+for step in range(1, 501):
+    ga, gb = 0, 0
+    for x in range(10):                 # x = years since 2016
+        r = a * x + b - y[x]            # the model minus the data
+        ga, gb = ga + 2 * r * x, gb + 2 * r
+    a, b = a - eta * ga, b - eta * gb
+    if step in (1, 2, 3, 100, 500):
+        print(step, round(a, 4), round(b, 3))   # ... 500 -0.0555 7.41
+```
+
+<!--
+**Do:** press ▶: steps 1, 2, 3, 100, 500. Then set eta = 0.004 and run again.
+**Say:** after 500 steps the closed form: −0.0555 and 7.41. With 0.004 the steps grow instead.
+**If asked:** the first steps swing the slope up and down: 0.0157, 0.0020, 0.0105.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# No Closed Form for the **Cycle**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 🌊 **The yearly cycle, three parameters**
+
+$$T(d) = c - A\cos\frac{2\pi\,(d - d_0)}{365.25}$$
+
+</div>
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-warning card-glass pad-compact">
+
+## 🚫 **d₀ inside the cosine**
+
+$\partial\chi^2 / \partial d_0 = 0$ cannot be solved for d₀.
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+## 👣 **What is left**
+
+χ² and its slope at any point. Step downhill, repeat.
+
+</div>
+
+</div>
+
+<!--
+**Say:** d is the day, counted from 1 January 2016; c is the level, A the amplitude, d₀ the coldest day. The derivative with respect to d₀ has d₀ inside a cosine, and no rearranging gets it out.
+(~1.5 min)
 -->
 
 ---
@@ -2638,350 +3129,6 @@ One year scatters by 0.70 around the line: √(0.23 + 0.49) = 0.85. **2026: 6.0 
 **Do:** three clicks on the middle line: the numbers, the two terms, σ_f.
 **Say:** the farther from the middle of the data, the more the uncertain slope matters: the band around a fitted line widens at both ends. A single year adds its own scatter on top.
 (~2 min)
--->
-
----
-layout: section
-hideInToc: true
----
-
-# Walking **Downhill**
-
-When the derivatives cannot be solved, follow them a step at a time.
-
-<!--
-**Say:** the closed form needed a model whose derivatives can be solved by hand. Most cannot. A computer then walks downhill: the same idea that trains every neural network.
-(~0.5 min)
--->
-
----
-hideInToc: true
----
-
-# No Closed Form for the **Cycle**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## 🌊 **The yearly cycle, three parameters**
-
-$$T(d) = c - A\cos\frac{2\pi\,(d - d_0)}{365.25}$$
-
-</div>
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-warning card-glass pad-compact">
-
-## 🚫 **d₀ inside the cosine**
-
-$\partial\chi^2 / \partial d_0 = 0$ cannot be solved for d₀.
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-## 👣 **What is left**
-
-χ² and its slope at any point. Step downhill, repeat.
-
-</div>
-
-</div>
-
-<!--
-**Say:** d is the day, counted from 1 January 2016; c is the level, A the amplitude, d₀ the coldest day. The derivative with respect to d₀ has d₀ inside a cosine, and no rearranging gets it out.
-(~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# The Update **Rule**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## 👣 **Gradient descent**
-
-$$\theta \;\leftarrow\; \theta - \eta\,\frac{dS}{d\theta}$$
-
-</div>
-
-<div class="grid-3 mt-md gap-md">
-
-<div class="card card-secondary card-glass pad-compact">
-
-## θ
-
-the parameter: μ, a, b, d₀
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-## η
-
-the **step size** (learning rate), chosen by hand
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-## −dS/dθ
-
-downhill; it shrinks near the bottom
-
-</div>
-
-</div>
-
-<!--
-**Say:** where the slope is negative, θ grows; where positive, θ shrinks: always downhill. The steps shorten on their own, because the slope goes to zero at the bottom.
-**If asked:** "gradient" is the list of all partial derivatives; for one parameter it is the derivative.
-**If asked:** machine learning calls the number it minimises the loss; here it is S.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Three Steps by **Hand**
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 🌡️ **The four hours**
-
-$\dfrac{dS}{d\mu} = -2\,(101.1 - 4\mu)$
-
-Start μ = 20, η = 0.1.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact table-compact">
-
-| Step | μ | dS/dμ | μ − 0.1 × dS/dμ |
-| --- | --- | --- | --- |
-| 1 | 20 | −42.2 | **24.22** |
-| 2 | 24.22 | −8.44 | **25.064** |
-| 3 | 25.064 | −1.688 | **25.233** |
-
-</div>
-
-</div>
-
-<div class="card card-success card-glass pad-compact mt-md">
-
-The gap to 25.275 shrinks fivefold each step: 5.275, 1.055, 0.211, 0.042.
-
-</div>
-
-<!--
-**Do:** the first row on the board: −2 × (101.1 − 80) = −42.2; 20 + 0.1 × 42.2 = 24.22.
-**Say:** each step closes four fifths of the gap, without knowing where the bottom is.
-(~2.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# A Step That Is Too **Large**
-
-<div class="card card-warning card-glass pad-compact mt-sm">
-
-⚠️ η = 0.3: each step overshoots, and the gap grows 1.4 times. η = 0.25: 20 → 30.55 → 20 … forever. A step works only for η < 2 / 8 = 0.25.
-
-</div>
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_descent_hours.svg">
-
-<!--
-**Say:** 8 is how fast the slope changes, the second derivative of S: twice the four hours. A step longer than twice the distance to the bottom lands higher on the other side.
-**Ask:** a step that is too small: safe, but how slow? η = 0.01 closes only 8 % of the gap per step.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Each Step Multiplies the Gap by **1 − 8η**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## ✏️ **One step, the gap to the mean**
-
-$\dfrac{dS}{d\mu} = -2N\,(\hat\mu - \mu)$, so
-
-$$\mu_{\text{new}} - \hat\mu = (1 - 2N\eta)\,(\mu - \hat\mu) = (1 - 8\eta)\,(\mu - \hat\mu)$$
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact mt-md table-compact">
-
-| η | 0.01 | 0.1 | 0.25 | 0.3 |
-| --- | --- | --- | --- | --- |
-| 1 − 8η | 0.92 | 0.2 | −1 | −1.4 |
-| each step | creeps | settles | swings forever | flies off |
-
-</div>
-
-<!--
-**Say:** the whole behaviour in one factor. Between 0 and 1: steady approach. Between −1 and 0: overshoot that still settles. −1: a swing that never ends. Beyond: each step lands farther away.
-**Do:** check η = 0.1 against the table of three steps: the gap 5.275, then 1.055, 0.211.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Choose the Step Size, **Live**
-
-```py {monaco-run} {autorun:false}
-y = [27.3, 25.6, 24.6, 23.6]            # 21 July 2019, 20:00 to 23:00
-mu, eta = 20.0, 0.1                     # <-- try eta = 0.25, 0.3, 0.01
-for step in range(1, 6):
-    slope = -2 * (sum(y) - 4 * mu)      # dS/dmu
-    mu = mu - eta * slope
-    print(step, round(mu, 3))           # 1 24.22 2 25.064 3 25.233 4 25.267 5 25.273
-```
-
-<div class="grid-2 mt-md gap-md" v-click>
-
-<div class="card card-warning card-glass pad-compact">
-
-η = 0.3: 32.66, 14.936, 39.75, 5.011, 53.645
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-η = 0.01: 20.422, 20.81, 21.167, 21.496, 21.798
-
-</div>
-
-</div>
-
-<!--
-**Do:** press ▶ with 0.1, then change eta to 0.3, 0.25 and 0.01, pressing ▶ each time; the click shows two of the runs, for a room without the network.
-**Ask:** before each run: will it settle, swing or fly off?
-(~2.5 min)
--->
-
----
-hideInToc: true
----
-
-# The Update Rule for a **Line**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## 👣 **One step for each, with** $\hat y_i = a\,x_i + b$ **and** $S = \sum (\hat y_i - y_i)^2$
-
-$$a \leftarrow a - \eta \sum_i 2\,(\hat y_i - y_i)\,x_i \qquad\qquad b \leftarrow b - \eta \sum_i 2\,(\hat y_i - y_i)$$
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact mt-md">
-
-## 🔢 **From a = 0, b = 7, η = 0.003**
-
-<div v-click>
-
-slopes: ∂S/∂a = −5.24, ∂S/∂b = −3.20
-
-</div>
-
-<div v-click>
-
-a = 0 + 0.003 × 5.24 = **0.0157**, b = 7 + 0.003 × 3.20 = **7.0096**
-
-</div>
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-The miss of the model, times the input: one term per point.
-
-</div>
-
-<!--
-**Say:** S is χ² without the σ, which does not move the minimum. ŷ is what the model predicts, y the data; their difference times x_i drives the slope, the difference alone drives the intercept.
-(~2.5 min)
--->
-
----
-hideInToc: true
----
-
-# Gradient Descent on Ten **Years**
-
-```py {monaco-run} {autorun:false}
-y = [7.6045, 6.5078, 7.9745, 7.2697, 6.8314, 7.2478, 6.5997, 8.3102, 7.2729, 5.9821]
-a, b, eta = 0.0, 7.0, 0.003             # the start and the step size
-for step in range(1, 501):
-    ga, gb = 0, 0
-    for x in range(10):                 # x = years since 2016
-        r = a * x + b - y[x]            # the model minus the data
-        ga, gb = ga + 2 * r * x, gb + 2 * r
-    a, b = a - eta * ga, b - eta * gb
-    if step in (1, 2, 3, 100, 500):
-        print(step, round(a, 4), round(b, 3))   # ... 500 -0.0555 7.41
-```
-
-<!--
-**Do:** press ▶: steps 1, 2, 3, 100, 500. Then set eta = 0.004 and run again.
-**Say:** after 500 steps the closed form: −0.0555 and 7.41. With 0.004 the steps grow instead.
-**If asked:** the first steps swing the slope up and down: 0.0157, 0.0020, 0.0105.
-(~3 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Path **Downhill**
-
-<div class="card card-info card-glass pad-compact mt-sm">
-
-🗺️ Left: lines of equal S(a, b), like heights on a map, and the path from (0, 7): across a narrow valley, then along it, 500 steps to (−0.56 per decade, 7.41). Right: a logarithmic axis, each step ten times smaller.
-
-</div>
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_fitting_descent_line.svg">
-
-<!--
-**Say:** across the valley S is steep, along it nearly flat: the steepness differs 103 times, and one η has to suit both. Right: how far S still is from its minimum, falling tenfold every 60 steps or so.
-(~1.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Valley of S(a, b), **Turning**
-
-<div class="card card-info card-glass pad-compact mt-sm">
-
-🏔️ The same map with S as the height · start (0, 7): S = 4.71 · lowest point (−0.56, 7.41): S = 4.20 · across the valley 103 times steeper than along it
-
-</div>
-
-<Explain3D name="line-fit-valley" class="fig-fill mt-sm" />
-
-<!--
-**Do:** let it turn once. Press *across it*: a steep U. Press *along the valley*: the floor falls gently towards the lowest point. Press *from above*: the map of the slide before. Double-click resets the view.
-**Say:** the first steps zigzag between the steep walls; the rest creep along the floor. The surface is cut off at S = 5.4, so its rim is one of the contours.
-**Ask:** with a larger η, in which direction do the steps grow first? Across the valley: the steep direction sets the largest η.
-(~1.5 min)
 -->
 
 ---

@@ -592,40 +592,26 @@ def _year_means_fig():
     style.save(fig, "viz_fitting_year_means")
 
 
-def _three_models():
-    """A model with 1, 2 and 3 parameters."""
+def _two_models():
+    """A model with one and with two parameters: a flat line and a sloped line."""
     x, y, _ = yearly_means()
     f = line_fit(x, y)
-    d, T = daily_means()
-    cf = cycle_fit(d, T)
-    fig, axes = plt.subplots(1, 3, figsize=(9.4, 3.1),
-                             gridspec_kw={"width_ratios": [1, 1, 1.25]})
+    fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.5), sharey=True)
     ax = axes[0]
-    ax.plot(x, y, "o", color=style.FG, ms=5, zorder=5)
+    ax.plot(x, y, "o", color=style.FG, ms=5.5, zorder=5)
     ax.axhline(y.mean(), color=C0, lw=2.2)
-    ax.set_title(r"$T = \mu$: one parameter", fontsize=12.5, fontweight="normal")
+    ax.set_title(r"a flat line, $T = \mu$: one number", fontsize=12.5, fontweight="normal")
     ax.set(ylabel=YEAR_MEAN, ylim=(5.5, 8.8))
     _year_axis(ax)
     ax = axes[1]
-    ax.plot(x, y, "o", color=style.FG, ms=5, zorder=5)
+    ax.plot(x, y, "o", color=style.FG, ms=5.5, zorder=5)
     ax.plot([-0.5, 9.5], [f["b"] - 0.5 * f["a"], f["b"] + 9.5 * f["a"]], color=C1, lw=2.2)
-    ax.set_title(r"$T = a\,x + b$: two", fontsize=12.5, fontweight="normal")
+    ax.set_title(r"a sloped line, $T = a\,x + b$: two numbers", fontsize=12.5, fontweight="normal")
     ax.set(ylim=(5.5, 8.8))
     _year_axis(ax)
-    ax = axes[2]
-    sel = d < 3 * 365.25
-    dates = [day_of(v) for v in d[sel]]
-    ax.plot(dates, T[sel], ".", color=style.FG, ms=2.2, alpha=0.8)
-    dd = np.linspace(0, 3 * 365.25, 600)
-    ax.plot([day_of(v) for v in dd], cycle(dd, cf["c"], cf["amp"], cf["d0"]), color=C2, lw=2.2)
-    ax.set_title(r"$T = c - A\cos\frac{2\pi(d - d_0)}{365.25}$: three", fontsize=12.5,
-                 fontweight="normal")
-    ax.set(ylabel="daily mean (°C)", xlabel="day, 2016 to 2018")
-    ax.set_xticks([date(2016, 1, 1), date(2017, 1, 1), date(2018, 1, 1), date(2019, 1, 1)])
-    ax.set_xticklabels(["2016", "2017", "2018", "2019"])
     for a in axes:
         a.xaxis.grid(False)
-    style.save(fig, "viz_fitting_three_models")
+    style.save(fig, "viz_fitting_two_models")
 
 
 def _parts_fig():
@@ -772,8 +758,9 @@ def _guesses_fig():
         for k in range(10):
             ax.plot([x[k], x[k]], [y[k], a * x[k] + b], color=style.DIM, lw=1.2)
         ax.plot(x, y, "o", color=style.FG, ms=6, zorder=5)
-        title = (f"A: flat at 7.16,  $\\chi^2$ = {chi2_line(a, b, x, y):.2f}" if name == "A" else
-                 f"B: +0.1 °C a year from 6.7,  $\\chi^2$ = {chi2_line(a, b, x, y):.2f}")
+        S = chi2_line(a, b, x, y) * SIGMA ** 2      # the sum of squared misses, before χ² brings in σ
+        title = (f"A: flat at 7.16,  S = {S:.2f}" if name == "A" else
+                 f"B: +0.1 °C a year from 6.7,  S = {S:.2f}")
         ax.set_title(title, fontsize=12.5, fontweight="normal", color=col, loc="left")
         ax.set(ylim=(5.5, 8.8))
         _year_axis(ax)
@@ -796,7 +783,7 @@ def _best_line_fig():
     ax.plot(x, y, "o", color=style.FG, ms=7, zorder=5)
     ax.plot(4.5, y.mean(), "+", color=C2, ms=14, mew=2, zorder=6)
     ax.text(4.65, y.mean() - 0.42, "(4.5, 7.16)", color=C2, fontsize=11)
-    ax.text(0.03, 0.95, _minus("slope -0.056 °C a year") + f"\n$\\chi^2$ = {f['chi2']:.2f}",
+    ax.text(0.03, 0.95, _minus("slope -0.056 °C a year") + f"\nS = {f['chi2'] * SIGMA ** 2:.2f}",
             transform=ax.transAxes, va="top", color=C2, fontsize=12.5, linespacing=1.5)
     ax.set(ylabel=YEAR_MEAN, ylim=(5.5, 8.8), xlim=(-0.5, 9.5))
     _year_axis(ax)
@@ -1378,7 +1365,7 @@ FIGURES = {
     "viz_fitting_year_means": _year_means_fig,
     "viz_fitting_error_bars": _error_bars_fig,
     "viz_fitting_bell": _bell_fig,
-    "viz_fitting_three_models": _three_models,
+    "viz_fitting_two_models": _two_models,
     "viz_fitting_parts": _parts_fig,
     "viz_fitting_slope_gauss": _slope_gauss_fig,
     "viz_fitting_amplitudes": _amplitudes_fig,

@@ -295,3 +295,39 @@ name    = "cern_video_2015_024_001.mp4"
 profile = "web-h264"
 used_in = ["L02"]
 notes   = "L02, Data at the LHC (added 2026-09-29): CERN-VIDEO-2015-024-001, the whole data flow in one clip — accelerator chain, the four detectors, trigger levels, data centre, WLCG tiers — 2:51, music, labels in English and French. Raw = Drive master videos/cern/cern_video_2015_024_001_1080p.mp4 (H.264 1080p25 6.2 Mbps + AAC stereo, 133 MB; the CDS 1080p export, not the 3.5 GB .mov); videos/raw/ is a symlink to it."
+
+# ---------------------------------------------------------------------------
+# L09 — the hardware part: transistor, inside a CPU, lithography, GPU, quantum
+# (added 2026-12-07; raws cut from the YouTube 1080p H.264 downloads with
+# ffmpeg, re-encoded x264 CRF 16 + AAC 192k, then web-h264 for the web copy)
+# ---------------------------------------------------------------------------
+
+[[videos]]
+name    = "Transistor_FinFET_Switch.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "How one transistor switches, 2:18, narrated. Excerpt of Branch Education, 'How do Transistors Build into a CPU? How do Transistors Work?' (2025-06-21, 26:45), https://www.youtube.com/watch?v=_Pqfjer8-O4, cut 2:45.35-5:03.10 (from 'So, let's see how it works' to 'the circle on the gate indicates the inverted functionality'). Shows the gate, channel and dielectric of a FinFET; 1 V on the gate lets current through the N-type channel, 0 V stops it (water-tap analogy); the P-type does the opposite; the circuit symbols."
+
+[[videos]]
+name    = "Inside_a_CPU_Zoom.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "Zoom from a desktop CPU die to its transistors, 2:22, narrated. Excerpt of Branch Education, 'How are Microchips Made? CPU Manufacturing Process Steps' (2024-05-17, 27:48), https://www.youtube.com/watch?v=dX9CGRZwD-w, cut 2:30.70-4:52.40 (from 'Let's start by opening up this desktop computer' to 'a human hair for size comparisons'). Shows a 24-core die (cores, memory controller, graphics), a 32-bit multiply block of 44 000 transistors (0.00017 % of 26 billion), 17 metal layers of wires, FinFETs with channels 36 x 6 x 52 nm and a 57 nm transistor pitch, next to a mitochondrion, a dust particle and a hair."
+
+[[videos]]
+name    = "EUV_Lithography_IBM.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "How EUV lithography prints a chip, 1:37, narrated, whole video (no cut). IBM Research, 'How EUV lithography works' (2023-07-12), https://www.youtube.com/watch?v=RI3lCUEzSvE, YouTube licence CC BY. Shows wafers sawn from a silicon ingot, a laser turning tin droplets into plasma that emits EUV light, the mask, the mirrors that shrink the pattern onto the wafer, the photoresist and etch, repeated up to a hundred layers. The source has black bars top and bottom (content 1920x960): cropped to 1700x956 at (110,62) and scaled to 1920x1080 so it fills the frame."
+
+[[videos]]
+name    = "GPU_Inside_GA102.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "Inside a graphics card's GPU chip, 1:57, narrated. Excerpt of How_Computer_Memory_Works.mp4, which is in fact Branch Education, 'How do Graphics Cards Work? Exploring GPU Architecture' (2024-10-19, 28:30), https://www.youtube.com/watch?v=h9Z4oGN89MU; cut 4:56.90-6:53.45 (from 'let's now dive into this graphics card' to 'used to execute ray tracing algorithms'). Shows the board, then the GA102 die (28.3 billion transistors): 7 GPCs, 12 SMs each, 4 warps of 32 CUDA cores + 1 tensor core, 10 752 CUDA, 336 tensor and 84 ray-tracing cores, and what each kind computes. The same video's 2:16-4:50 compares a GPU (cargo ship, 10 000+ cores) with a CPU (jumbo jet, 24 cores), if wanted."
+
+[[videos]]
+name    = "Willow_Quantum_Chip.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "Google's Willow quantum chip, 2:24, narrated by Julian Kelly (Director of Hardware). Two pieces of Google Quantum AI, 'Meet Willow, our state-of-the-art quantum chip' (2024-12-09, 6:39), https://www.youtube.com/watch?v=W7ppd_RY-UE, joined with a hard cut: 0:40.6-1:03.1 (introduction: Willow, Google's superconducting chip) + 1:56.6-3:57.9 (coherence 20 us on Sycamore to 100 us on Willow; own fab in Santa Barbara; logical qubits below the error-correction threshold, distance 3-5-7 surface codes; random circuit sampling in under 5 minutes vs 10^25 years). 0.3 s audio fade at the join."

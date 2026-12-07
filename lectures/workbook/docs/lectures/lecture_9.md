@@ -1,50 +1,59 @@
 # 9: Hardware, Fitting, Reproducibility
 
-The last lecture of the course, on 8 December 2026, has three parts. First
-the machines that do the sums: what a CPU, a GPU and an FPGA are each built
-for, and how the LHC experiments use all three to choose, 40 million times a
-second, which collisions to keep. Then one question of a weather station's
-log, is it getting warmer, answered by a fit: a model with parameters,
-least squares, χ² and the straight line through the ten yearly means, with
-its uncertainty: −0.56 ± 0.77 °C per decade, so ten years cannot tell. Last,
-the fit as a chain of steps written down, so that one command makes the
-answer again from the raw file. The seminar of the same afternoon writes
-that chain with Snakemake.
+The last lecture of the course, on 8 December 2026, has two parts. **Part 1,
+hardware**: the parts of a computer, the transistor they are all built from
+and fifty years of its shrinking, the CPU and the GPU, work that splits
+across many cores and work that does not, the FPGA, how the LHC experiments
+use all three to choose, 40 million times a second, which collisions to
+keep, and what comes next. **Part 2, fitting and automation**: ten years of
+one weather station and whether it got warmer, answered by a straight line
+found by walking downhill on the sum of squared misses, with its
+uncertainty: −0.56 ± 0.77 °C per decade, so ten years cannot tell; then the
+fit as a chain of steps written down, so that one command makes the answer
+again from the raw file. The seminar of the same afternoon writes such a
+chain with Snakemake.
 
-The slides are schematic: diagrams, tables, formulas with their numbers,
-code with its output. The section **Lecture notes** below says in full
-sentences what the slides leave to the spoken word.
+The slides are schematic: diagrams, figures, live demos, a formula with its
+numbers. The section **Lecture notes** below says in full sentences what
+the slides leave to the spoken word.
 
 ## What the lecture covers
 
-1. **Hardware** (slides 2–11): a laptop CPU against a graphics card; the
-   CPU-against-GPU video; terms that need only their own value against steps
-   that need the step before; a sum on many cores added in pairs; when a GPU
-   pays off; the FPGA as logic wired for one computation; one collision's way
-   to the disk at ATLAS, CMS and LHCb; which chip for which work; a quick
-   check.
-2. **The weather log and the question** (slides 12–14): one station, an hour
-   per row from 2016 to 2025, 87 672 hours of which 120 are marked `-999`;
-   the 87 552 measured hours average 7.16 °C; two years picked from ten give
-   +1.80 or −2.33 °C.
-3. **Fitting** (slides 15–57): three models with one, two and three
-   parameters; error bars; one number for four hours, step by step (a guess,
-   the miss of each hour, why the misses are squared, the sum S), the
-   derivative, the mean as the least-squares value; where σ = 0.70 °C comes
-   from, the Gaussian, a miss counted in error bars and χ²; two guessed
-   lines, a line moved by hand, and the best line, where every nudge raises
-   χ², with χ² over slope and intercept as a surface that turns in 3D; the best line from five sums; the uncertainty of the slope from
-   Δχ² = 1; residuals and pulls; too many parameters; writing up a fit; the
-   answer.
-4. **Reproducible analysis** (slides 58–67): the fit as a chain of files;
+1. **Part 1 · Hardware** (slides 2–20): the main parts of a computer; the
+   memory hierarchy; transistors, with two videos (how one switches, a zoom
+   from a CPU down to its transistors) and fifty years of transistor counts;
+   how chips are printed (a video on EUV lithography); a laptop CPU against
+   a graphics card, with two videos (a CPU and a GPU painting a picture,
+   inside a GPU chip); work that splits and work that does not; a sum on
+   many cores in pairs (a demo); the FPGA; one collision's way to the disk at
+   ATLAS, CMS and LHCb; which chip for which work; what comes next, with a
+   video of a quantum chip; a quick check.
+2. **Part 2 · Fitting** (slides 21–66):
+   - the weather log and two years picked from ten (slides 22–24);
+   - one number for four hours: the misses, why they are squared, the sum
+     S, S against μ, the derivative and the derivative of a square
+     (slides 25–32);
+   - walking downhill: the update rule, three steps by hand, the step size
+     live (a demo), where the steps stop: the mean (slides 33–38);
+   - a line through ten years: two guessed lines, the update rule for a
+     line, the path on the map of S(a, b) and **the path down the turning
+     valley of S(a, b), with the step size live** (a demo), the best line
+     (slides 39–46);
+   - the uncertainty of the slope: error bars, σ, the Gaussian, a miss in
+     error bars, χ² with a line moved by hand (a demo), Δχ² = 1, ten years
+     cannot show the trend (slides 47–57);
+   - what the line misses: residuals, a curve through every point,
+     when a parameter earns its place, reading residuals (slides 58–63);
+   - writing up the fit and the trend of the ten years (slides 64–66).
+3. **Automation** (slides 67–76): the fit as a chain of files;
    `rebuild.sh`; delete the results, rebuild, compare; the environment
-   written down; what goes into Git; the README; when a step is out of date;
-   the same steps as rules.
-5. **Recap** (slide 68), **For the Curious** (slides 69–122, outside the
-   lecture time) and **Check Yourself** (slides 123–131).
+   written down; what goes into Git; the README; a step out of date; the
+   same steps as rules.
+4. **Recap** (slide 77), **For the Curious** (slides 78–133, outside the
+   lecture time) and **Check Yourself** (slides 134–142).
 
-Six **Quick Check** slides (11, 27, 33, 47, 53 and 66) ask the room one
-question each; the answer appears on a click.
+Eight **Quick Check** slides (20, 32, 38, 46, 52, 57, 62 and 75) ask the room
+one question each; the answer appears on a click.
 
 ## Mathematics used for the first time
 
@@ -52,44 +61,53 @@ The lecture teaches each tool once, where it is first needed, with numbers.
 
 | Tool | Slide | As taught there |
 |--|--|--|
-| An error bar | 17 | ± σ on each yearly mean: 2016, 7.60 ± 0.70, a bar from 6.90 to 8.30 °C; 7 of 10 bars reach 7.16 |
-| Σ, a hat | 22 | Read aloud, with the four hours as the example |
-| The derivative | 24–25 | The slope of S for a small nudge h; the rule d(y − μ)²/dμ = −2(y − μ) |
-| Setting a derivative to zero | 26 | The lowest point of S, where the slope is zero: the mean |
-| The Gaussian bell, a density | 30 | μ = 7.16, σ = 0.70 °C: 68 % of the area within ± σ, 95 % within ± 2σ; 0.57 per °C at the top |
-| A pull, χ² | 31–32 | 2016: (7.605 − 7.16) / 0.70 = 0.636 error bars, squared 0.40; the ten squares add up to 9.08 |
+| A logarithmic axis | 8 | Each mark ten times the one below: transistor counts from 2 300 to 208 billion fall on a straight line |
+| Σ, a hat | 28 | Read aloud, with the four hours as the example |
+| The derivative | 30–31 | The slope of S for a small nudge h; the rule d(y − μ)²/dμ = −2(y − μ) |
+| Gradient descent, the step size η | 34–36 | μ ← μ − η · dS/dμ; from 20 with η = 0.1: 24.22, 25.064, 25.233; η = 0.3 flies off |
+| Setting a derivative to zero | 37 | Where the steps stop, the slope is zero: the mean |
+| A partial derivative | 42 | ∂S/∂a: the slope of S when only a moves; from (0, 7): −5.24 and −3.20 |
+| An error bar | 48 | ± σ on each yearly mean: 2016, 7.60 ± 0.70, a bar from 6.90 to 8.30 °C; 7 of 10 bars reach 7.16 |
+| The Gaussian bell, a density | 50 | μ = 7.16, σ = 0.70 °C: 68 % of the area within ± σ, 95 % within ± 2σ; 0.57 per °C at the top |
+| A pull, χ² | 51, 53 | 2016: (7.605 − 7.16) / 0.70 = 0.636 error bars, squared 0.40; the flat line's χ² is 9.08 |
 
 ## The lecture, part by part
 
-The lecture is slides 1–68 and its notes add up to about 117 min, inside
-the two-hour slot. Slides 69–122 are the optional section For the Curious
-(the likelihood, the gradient descent with its 3D valley, the yearly cycle,
-the derivations moved off the main path, the CERN examples) and slides
-123–131 the
-self-check quizzes; neither takes lecture time. To jump, type the slide
-number and press Enter.
+The lecture is slides 1–77 and its notes add up to about 139 min, of which
+14 min are six videos. Slides 78–133 are the optional section For the
+Curious (the closed form with its five sums, the likelihood, the tables of
+χ² and pulls, the yearly cycle, the derivations moved off the main path,
+the CERN examples) and slides 134–142 the self-check quizzes; neither takes
+lecture time. To jump, type the slide number and press Enter.
 
 | Slides | Part | About |
 |--|--|--|
-| 1–11 | Opening and hardware | 23 min |
-| 12–14 | The weather log and the question | 4.5 min |
-| 15–57 | Fitting | 69.5 min |
-| 58–67 | Reproducible analysis | 18.5 min |
-| 68 | Recap | 1 min |
+| 1–20 | Opening and Part 1 · Hardware | 43 min, 14 of them videos |
+| 21–38 | Part 2: the weather log, four hours, walking downhill | 30.5 min |
+| 39–66 | Part 2: the line, its uncertainty, what it misses, the write-up | 45.5 min |
+| 67–76 | Automation | 18.5 min |
+| 77 | Recap | 1 min |
 
-If time runs short, leave out slide 35 (the line moved by hand), slide 37
-(the 3D surface) and slide 51 (a curve through every point): about 7 min.
+If time runs short:
 
-- **Do not cut** slide 14 (the question), slides 19–23 (the misses, step by
-  step), slides 43–46 (the slope and its ±) and slide 57 (the answer).
-- **Slide 25** steps one click at a time; **slide 35** is a line the
-  room moves by hand (the FitLine figure, offline); **slide 37** turns in
-  3D by itself, a drag turns it, and its buttons show it along the valley,
-  across it and from above.
+- leave out videos: slide 7 (inside a CPU), slide 9 (EUV lithography),
+  slide 12 (inside a GPU) and slide 19 (the quantum chip), about 9 min;
+- leave out slide 53 (the line moved by hand) and slide 60 (a curve
+  through every point), about 5 min.
+
+- **Do not cut** slides 25–31 (the four hours, step by step), slides 34–37
+  (walking downhill), slide 44 (the path down the valley, the main demo),
+  slides 54–56 (the slope and its ±) and slide 66 (the trend of the ten
+  years).
+- **Live demos**: slide 14 (sums in pairs: "next round"), slide 36 (the
+  step size on the four hours), slide 44 (the path down the valley of
+  S(a, b): η, play, the views, drag to turn), slide 53 (a line the room
+  moves by hand). Each follows the presenter's window in the audience
+  window; slide 31 steps one click at a time.
 - No slide of the main path runs Python; the runners left are in For the
   Curious.
-- **Slide 4** is the video of a CPU and a GPU painting the same picture
-  (it plays from the course's video release).
+- **Videos** (slides 6, 7, 9, 11, 12, 19) play from the course's video
+  release and have sound: check the room's speakers.
 - **Every number on a hardware slide** has its source in
   [the facts file of the course repository](https://github.com/mindaugassarpis/CERN_lessons_on_data_analysis/blob/main/docs/research/2026-12-week9-hardware-facts.md);
   every number of the fitting part is printed by
@@ -97,69 +115,89 @@ If time runs short, leave out slide 35 (the line moved by hand), slide 37
 
 ## Lecture notes
 
-### Hardware (slides 2–11)
+### Part 1 · Hardware (slides 2–20)
 
-A laptop's CPU (central processing unit) has a few cores, twelve in an
-Apple M2 Pro; each is fast and can run any program, a long chain of
-different steps. A graphics card's GPU (graphics processing unit) has
-thousands of small cores, 16 384 in an Nvidia RTX 4090. They were built for
-pictures, where millions of pixels are computed the same way at the same
-time. A GPU core does not run Python: a program copies an array to the
-card's own memory, 24 GB on that card, names one operation, and the card
-applies it to every element at once.
+Every computer, from a phone to a CERN server, has the same main parts
+(slide 3). The CPU (central processing unit) runs a program, one step after
+another; the GPU (graphics processing unit), first built for pictures, does
+one step on many numbers at once; memory (RAM) holds what is being worked
+on and loses it when the power goes off; storage, an SSD, keeps the files;
+the network reaches other computers. The laptop of the slides, an Apple M2
+Pro, has 12 CPU cores, 19 GPU cores, 16 GB of memory and a 1 TB SSD.
 
-Whether that helps depends on the work (slide 5). The squares of eight
-numbers, 3, 1, 4, 1, 5, 9, 2 and 6, add up to 173: each square needs only
-its own number, so eight cores could compute the eight squares at once. The
-longest run of heads in ten coin tosses, HHTHHHHTTH, is 4. To count it,
-each toss needs the count of the toss before: the steps depend on each
-other and run one after another, however many cores there are.
+The CPU waits for numbers more often than it computes (slide 4). Close to
+it sits a little fast memory, farther away a lot of slow memory: a register
+answers in under 1 ns, the cache in a few ns, RAM in about 100 ns, an SSD in
+about 0.1 ms. Each level away from the CPU is larger and slower; an SSD read
+takes as long as about a million register reads.
 
-Even a sum can be shared out (slide 6). Eight numbers added one after
+All of it is built from transistors (slide 5). A transistor is a switch
+with no moving parts: a voltage on its gate opens a channel in the silicon,
+and current flows (1), or it does not (0). Two switches in a row pass
+current only when both are on: an AND gate; two side by side: an OR gate.
+Gates make adders, adders make a CPU. The first video (slide 6) shows one
+transistor of today, a FinFET, switching; the second (slide 7) zooms from a
+desktop processor down through its 17 layers of wires to transistors a few
+tens of nanometres wide, next to a hair. The Intel 4004 of 1971 had 2 300
+transistors; Apple's M2 Pro has 40 billion, Nvidia's B200 208 billion
+(slide 8). On an axis where each mark is ten times the one below, fifty
+years of doubling about every two years is a straight line: about 26
+doublings from 2 300 to 208 billion. Chips are printed with light of
+13.5 nm, made by a laser hitting droplets of tin, through a mask and a set
+of mirrors, layer after layer (slide 9, a video of IBM Research).
+
+A graphics card's GPU has thousands of small cores, 16 384 in an Nvidia
+RTX 4090, against the laptop CPU's twelve (slide 10). A GPU core does not
+run Python: a program copies an array to the card's own memory, 24 GB on
+that card, names one operation, and the card applies it to every element at
+once. The video of slide 11 paints one picture both ways; the one of slide
+12 opens a GPU chip: 28 billion transistors in 84 blocks of 128 cores each.
+
+Whether many cores help depends on the work (slide 13). Brightening a photo
+multiplies each of its 12 million pixels by the same number: no pixel needs
+another, so every pixel can have its own core, all at once. A savings
+account at 1 % a month grows from 100 € to 101.00, 102.01, 103.03 and, after
+12 months, 112.68 €: each month starts from the balance of the month
+before, so the months run one after another, however many cores there are.
+Even a sum can be shared out (slide 14). Eight numbers added one after
 another take seven additions in a row. Added in pairs, four cores each add
-one pair, then two cores add the four results in pairs, then one core adds
-the last two: three rounds, 4 5 14 8, then 9 22, then 31. A million numbers
-take 20 rounds, since 2²⁰ = 1 048 576 is the first power of two above a
-million, against 999 999 additions in a row. Between two rounds every core waits for the others.
+one pair, then two cores add the four results, then one core the last two:
+three rounds, 4 5 14 8, then 9 22, then 31. A million numbers take 20
+rounds, since 2²⁰ = 1 048 576 is the first power of two above a million,
+against 999 999 additions in a row.
 
-A GPU pays when there is one step to do on millions of independent numbers:
-images, simulated collisions, the training of a neural network. It does not
-pay for small data, since copying the numbers to the card and back takes
-longer than the sum; for steps that each need the last; or for a Python
-loop, which runs on the CPU whatever card is in the machine.
+An FPGA (field-programmable gate array) has no program that runs step by
+step (slide 15). It is a grid of logic blocks, and loading a file connects
+some of them into one circuit: in the figure, four energies are added in
+pairs, the sum is compared with a threshold, and the answer is keep or
+drop. All blocks work at every tick of the chip's clock, so the answer
+comes after the same few steps every time. An ASIC is wired once, when it
+is made.
 
-An FPGA (field-programmable gate array) works differently again. It has no
-program that runs step by step. It is a grid of logic blocks, and loading a
-file connects some of them into one circuit: in the figure of slide 8,
-four energies are added in pairs, the sum is compared with a threshold, and
-the answer is keep or drop. All blocks work at every tick of the chip's
-clock, so the answer comes after the same few steps every time. Loading
-another file wires the same chip for another computation. An ASIC
-(application-specific integrated circuit) is wired once, when it is made,
-and can never change.
-
-The LHC experiments use all three (slide 9). The bunches of protons cross
+The LHC experiments use all three (slide 16). The bunches of protons cross
 every 25 ns, 40 million times a second, far more than any disk can take.
 ATLAS and CMS decide first in FPGA-based hardware, the Level-1 trigger:
-within 2.5 µs at ATLAS and about 4 µs at CMS, while the detector holds the
-data in its buffers, they keep about 100 000 crossings a second, one in 400.
-A farm of CPUs, the software trigger, then keeps a few thousand a second for
-the disk (ATLAS: about 3000). LHCb took another way in 2022: it has no
-hardware trigger, and about 500 graphics cards reconstruct all crossings
-with colliding bunches, 30 million a second or about 5 TB of data a second,
-keeping one in 30 to 60 for a second software stage on CPUs.
+within 2.5 µs at ATLAS and about 4 µs at CMS they keep about 100 000
+crossings a second, one in 400. A farm of CPUs, the software trigger, then
+keeps a few thousand a second for the disk (ATLAS: about 3000). LHCb has no
+hardware trigger since 2022: about 500 graphics cards reconstruct all
+crossings with colliding bunches, 30 million a second or about 5 TB of data
+a second. The table of slide 17 sums it up: a CPU for a few long chains of
+different steps, a GPU for one step on millions of numbers, an FPGA for one
+fixed computation with a fixed delay, an ASIC for one computation for good.
 
-The part ends with a table (slide 10): a CPU for a few long chains of
-different steps (reading a file line by line, a software trigger), a GPU
-for one step on millions of numbers (a sum of a million squares, LHCb's
-first trigger), an FPGA for one fixed computation with a fixed delay (the Level-1
-trigger of ATLAS and CMS), an ASIC for one computation for good (the
-readout chips of a detector). A straight line through ten points runs on
-the laptop's CPU in microseconds.
+What comes next (slide 18): transistors with the gate all around the
+channel (TSMC's "2 nm" chips, in production since late 2025; "2 nm" is a
+name, the smallest repeating distances are tens of nanometres); several
+chips in one package (Nvidia's B200: two dies, 208 billion transistors);
+quantum chips (Google's Willow, December 2024, 105 qubits, slide 19); and at
+CERN the High-Luminosity LHC from about 2030, with up to 200 collisions per
+crossing, new FPGA triggers that decide within 10 to 12.5 µs, and GPUs in
+the software triggers.
 
-### The weather log and the question (slides 12–14)
+### Part 2 · Fitting: the weather log (slides 21–24)
 
-The data of the whole lecture is one file, `weather.csv`: one weather
+The data of the fitting part is one file, `weather.csv`: one weather
 station, one row per hour, from 1 January 2016 00:00 to 31 December 2025
 23:00. Each row holds the time, the air temperature in °C (`temp_c`), the
 relative humidity in % and the wind speed in m/s. That is 87 672 hours,
@@ -168,96 +206,107 @@ sensor was down, and the station wrote `-999` in 120 rows: a mark for "no
 reading", not a temperature. Without them, 87 552 measured hours remain,
 and their mean is 7.16 °C.
 
-The question is whether it is getting warmer. The mean of each year makes
-ten points. Picking two of them gives any answer one likes: from the cold
-2017 to the warm 2023 the yearly mean rose by 1.80 °C, from 2023 to 2025 it
-fell by 2.33 °C. A fit uses all ten points at once and says how sure its
-answer is. The lecture builds the fit, then writes it down so that it can
-be made again.
+Did it get warmer? The mean of each year makes ten points (slide 23).
+Picking two of them gives any answer one likes: from the cold 2017 to the
+warm 2023 the yearly mean rose by 1.80 °C, from 2023 to 2025 it fell by
+2.33 °C. A fit uses all ten points at once and says how sure its answer is.
 
-### Fitting (slides 15–57)
+### One number for four hours (slides 25–32)
 
-A model is a formula with numbers left open, its parameters; fitting sets
-them from the data. Slide 15 shows three models of the log: one number μ
-for every year; a straight line T = a·x + b with a slope and an intercept;
-and a yearly wave with a level, a size and the coldest day (that one is
-fitted in For the Curious). Each yearly mean gets an error bar of
-± 0.70 °C, how far one yearly mean typically lies from the long-run value;
-seven of the ten bars reach 7.16 °C, about two in three as such a bar
-should. Every fit has three parts: the model, the data with their scatter,
-and a measure of the miss; the fit is the set of parameter values with the
-smallest miss.
-
-The smallest fit is one number for four values, the four measured hours of
-the evening of 21 July 2019: 27.3, 25.6, 24.6 and 23.6 °C. It starts with a
-guess by eye, 25 or 26 °C (slide 19). The miss of each hour is its value
-minus the guess: with 25, +2.3, +0.6, −0.4 and −1.4 (slide 20). Added as they
-are, misses above and below cancel (+1.1), so a guess far off on both sides
-could still add up to zero; squared, they are all positive and a large miss
-counts most: 5.29 + 0.36 + 0.16 + 1.96 = 7.77 (slide 21). That sum of
-squared misses, S(μ), is the measure of the miss. Plotted against μ it is a
-parabola, lowest at 25.275 °C, the mean of the four. The derivative is
-the slope of S at one point: how much S changes for a small step h of μ,
-divided by h. A nudge of h = 0.001 at μ = 25 gives −2.196; the rule for the
+The maths of the fit is built on the smallest fit there is: one number for
+four values, the four measured hours of the evening of 21 July 2019: 27.3,
+25.6, 24.6 and 23.6 °C. It starts with a guess by eye, 25 or 26 °C (slide
+25). The miss of each hour is its value minus the guess: with 25, +2.3,
++0.6, −0.4 and −1.4 (slide 26). Added as they are, misses above and below
+cancel (+1.1), so a guess far off on both sides could still add up to zero;
+squared, they are all positive and a large miss counts most: 5.29 + 0.36 +
+0.16 + 1.96 = 7.77 (slide 27). That sum of squared misses, S(μ), is the
+measure of the miss. Plotted against μ it is a parabola, lowest at
+25.275 °C, the mean of the four (slide 29). The derivative is the slope of
+S at one point: how much S changes for a small step h of μ, divided by h. A
+nudge of h = 0.001 at μ = 25 gives −2.196 (slide 30); the rule for the
 derivative of a square, d(y − μ)²/dμ = −2(y − μ), summed over the four
-hours, gives −2.2 exactly (slide 25). Where S is lowest its slope is zero, and setting
-the derivative to zero gives μ = (sum of the values) / (number of values):
-the mean. The mean is the least-squares value of any data; for the ten
-yearly means it is 7.16 °C.
+hours, gives −2.2 exactly (slide 31).
 
-For the ten yearly means, each point has an error bar: σ = 0.70 °C, the
-scatter of the ten means themselves, s = √(4.451 / 9). A miss is then
-counted in error bars before it is squared (slide 31): 2016 lies
-7.605 − 7.16 = 0.445 °C above the flat line at 7.16, which is 0.636 error
-bars, its pull; squared, 0.40. χ², "chi-squared", adds these squares over
-all points: for the flat line, 9.08 (slide 32). A point one error bar away
-adds 1, two error bars away 4. (Why exactly squares: with Gaussian scatter
-the most probable model is the one with the smallest χ²; the derivation,
-through the likelihood, is in For the Curious.) Two guessed lines give
-larger values, and on slide 35 the room moves a line by hand to find a
-smaller one. At the best line, every nudge raises χ²: a slope 0.02 °C per
-year higher or lower gives 8.80 instead of 8.56, an intercept 0.2 °C
-higher or lower 9.38 (slide 36). Slide 37 shows χ² over every slope and
-intercept as a surface that turns: a narrow valley with one lowest point.
+### Walking downhill (slides 33–38)
 
-The best line comes from setting both derivatives of χ² to zero: two
-equations, the normal equations, which need five sums of the data, the
-number of points N and the sums of x, y, x² and x·y, with x the year
-counted from 2016. For the ten years, Σx = 45, Σy = 71.60, Σx² = 285,
-Σxy = 317.62; the slope comes out −0.056 °C per year, −0.56 per decade, and
-the line starts at 7.41 °C in 2016. Slide 41 pushes the ten years
-through the formulas.
+The derivative says which way S falls. Gradient descent steps that way, a
+little, and repeats: μ ← μ − η · dS/dμ, with η, the step size, chosen by
+hand (slide 34). Where the slope is negative μ grows, where it is positive μ
+shrinks; the steps shorten by themselves, because the slope goes to zero
+at the bottom. From μ = 20 with η = 0.1 (slide 35): the slope is
+−2 × (101.1 − 80) = −42.2, so μ becomes 20 + 0.1 × 42.2 = 24.22; then
+25.064, 25.233: the gap to 25.275 shrinks fivefold each step. On slide 36
+the step size is chosen live: each step multiplies the gap by 1 − 8η, so
+η = 0.1 settles, 0.2 zigzags and settles, 0.25 swings for ever between 20
+and 30.55, 0.3 flies off, and 0.01 creeps. Where the steps stop, the slope
+is zero (slide 37): −2 Σ(yᵢ − μ) = 0 gives μ = (sum of the values) / (number
+of values), the mean: 25.275 °C for the four hours, 7.16 °C for the ten
+yearly means. A computer finds the best fit of almost any model this way;
+the same idea trains every neural network.
 
-How sure is the slope? Moving the slope away from its best value and
-letting the intercept follow, χ² rises as a parabola from its minimum of
-8.56. Where it has risen by 1 lies one standard deviation of the slope:
+### A line through ten years (slides 39–46)
+
+A flat line has one open number, μ; a sloped line T = a·x + b two, the
+slope a and the intercept b, with x the year counted from 2016 (slide 40).
+For each line, S adds up the squared misses of the ten yearly means: a flat
+line at 7.16 gives 4.45, a line rising 0.1 °C a year from 6.7 gives 6.19
+(slide 41). The update rule now moves both numbers at once, each against
+its own slope of S, its partial derivative (slide 42): from a = 0, b = 7 and
+η = 0.003, ∂S/∂a = −5.24 and ∂S/∂b = −3.20, so the first step goes to
+a = 0.0157, b = 7.0096. On a map of S(a, b) with lines of equal S, like
+heights on a map (slide 43), the 500 steps cross a narrow valley, then
+creep along it to a = −0.056 °C a year (−0.56 per decade, the unit used from
+here on) and b = 7.41 °C. Slide 44 shows the same valley as a surface that
+turns, with the path on it, and the step size live: across the valley S is
+103 times steeper than along it, so one η has to suit both; above
+η = 0.0034 the steps overshoot across the steep valley and fly off. The end
+of the path is the best line (slide 45): S = 4.20, below both guesses,
+through the middle year and the mean, (4.5, 7.16).
+
+### The uncertainty of the slope (slides 47–57)
+
+Each yearly mean gets an error bar of ± 0.70 °C (slide 48): σ, the scatter
+of the ten means themselves, s = √(4.451 / 9) (slide 49); seven of the ten
+bars reach 7.16 °C, about two in three as the Gaussian bell of slide 50
+says. A miss is then counted in error bars before it is squared (slide
+51): 2016 lies 7.605 − 7.16 = 0.445 °C above the flat line at 7.16, which is
+0.636 error bars, its pull; squared, 0.40. χ², "chi-squared", adds these
+squares over all points: 9.08 for the flat line; on slide 53 the room moves
+a line by hand to find a smaller one, and the best line gives 8.56, which
+is S = 4.20 divided by 0.70². Moving the slope away from its best value
+and letting the intercept follow, χ² rises as a parabola from 8.56 (slide
+54). Where it has risen by 1 lies one standard deviation of the slope:
 −0.56 ± 0.77 °C per decade. Zero, no trend, lies 0.7 σ away; within one σ
-the slope can be anything from −1.3 to +0.2, falling and rising lines alike.
-Ten years of one station are too few to measure a trend of this size.
+the slope can be anything from −1.3 to +0.2, falling and rising lines alike
+(slides 55–56). Ten years of one station are too few to measure a trend of
+this size.
+
+### What the line misses, and the write-up (slides 58–66)
 
 What the line leaves, the residuals, sums to zero; the largest, 2023, is
-1.29 °C above the line. Divided by σ they are the pulls: about two in three
-should lie within ± 1, here seven of ten, and none beyond ± 2. More
-parameters always lower χ²: a polynomial of degree 9 has ten parameters,
-passes through all ten points with χ² = 0, and forecasts 307 °C for 2026.
-A parameter earns its place when it lowers χ² by clearly more than 1; the
-slope of the ten years lowers it by 0.52, so the data do not yet ask for
-it. Residuals show what χ² hides: a pattern means a missing term, a run of
-points on one side means neighbouring points are alike and the ± is too
-small, and one point far off is checked at its source (2019 typed as 2.27
-instead of 7.27 has a pull of −6.2 and turns the slope to +0.35 °C per decade).
+1.29 °C above the line (slide 59). More parameters always lower χ²: a
+polynomial of degree 9 has ten parameters, passes through all ten points
+with χ² = 0, and forecasts 307 °C for 2026 (slide 60). A parameter earns
+its place when it lowers χ² by clearly more than 1; the slope of the ten
+years lowers it by 0.52, so the data do not yet ask for it (slide 61).
+Residuals show what χ² hides (slide 63): a pattern means a missing term, a
+run of points on one side means neighbouring points are alike and the ± is
+too small, and one point far off is checked at its source (2019 typed as
+2.27 instead of 7.27 has a pull of −6.2 and turns the slope to +0.35 °C per
+decade).
 
 A fit is reported with its model, its data and where σ comes from, the
 method, each parameter with its ± and unit, χ², a figure with the
 residuals, and what the ± leaves out, such as a new sensor or a moved
-station, which moves every later year together. In one
+station, which moves every later year together (slide 65). In one
 sentence: a least-squares line through the ten yearly means, 2016–2025,
 σ = 0.70 °C each from their scatter, gives −0.56 ± 0.77 °C per decade,
 χ² = 8.56 for ten points and two parameters. With the same σ, the ± of a
 slope falls as N to the power 1.5: twenty years would measure the slope to
-± 0.27, forty to ± 0.10.
+± 0.27, forty to ± 0.10 (slide 66).
 
-### Reproducible analysis (slides 58–67)
+### Automation (slides 67–76)
 
 The answer, −0.56 ± 0.77, came out of four steps, each reading files and
 writing one: `check_hours.py` drops the 120 marked hours and writes
@@ -280,17 +329,17 @@ came from, the three commands that rebuild everything, and the result they
 give.
 
 A step is out of date when one of its inputs was saved after its output.
-The table of slide 65 gives every file a save time and finds the steps to
-run: after an edit of `fit_line.py`, only the fit; after an edit of the
-first script, all three, since each rerun output is newer than the next
-step's. Written as rules, each step says what it
-reads, what it writes and which script makes it; a tool such as Snakemake
-reads the rules, draws the chain itself and runs only what is out of date.
+The table of slide 74 gives every file a save time: after an edit of
+`fit_line.py`, only the fit runs; after an edit of the first script, all
+four, since each rerun output is newer than the next step's input. Written
+as rules, each step says what it reads, what it writes and which script
+makes it; a tool such as Snakemake reads the rules, draws the chain itself
+and runs only what is out of date.
 
 ## Check yourself
 
 No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 123–131: eight quiz slides for students to try afterwards. The same
+slides 134–142: eight quiz slides for students to try afterwards. The same
 questions, with their answers:
 
 1. Which value of μ makes the sum of squared misses Σ(y − μ)² smallest for
@@ -324,49 +373,51 @@ questions, with their answers:
 
 ## Paired seminar
 
-[Seminar 9 · Snakemake](../seminars/seminar_09.md) writes the chain of the
-lecture as rules: a workflow that downloads the daily record of the Vilnius
-station from NOAA, makes the yearly means, fits a line (+0.55 ± 0.11 °C per
-decade, 1991–2024) and draws it, and reruns only the fit and the figure when
-the years change (1961–2024: +0.39 ± 0.06). In pairs, LLMs allowed, the room
-extends it to a second station with a wildcard and asks whether Warsaw warms
-faster than Vilnius: +0.81 ± 0.12 against +0.55 ± 0.11, a difference of
-0.26 ± 0.16 that 34 years cannot settle.
+[Seminar 9 · Snakemake](../seminars/seminar_09.md) writes such a chain as
+rules, for six weather stations around the Baltic Sea at once: one rule with
+a wildcard downloads each station's daily record from NOAA, the next ones
+make the yearly means and fit a line per station, and a summary draws the
+warming stripes of every station beside its slope. `snakemake -c 4` runs the
+independent jobs of different stations at the same time, the work that
+splits of Part 1, and `snakemake --dag` draws the chain as a picture. In
+pairs, LLMs allowed, the room asks whether the warming sped up after 1990:
+every station is faster, but none by enough to be sure (Vilnius:
+0.41 ± 0.24 °C per decade faster).
 
 ## Slides that left the deck
 
 On 1 December 2026 the deck became the last lecture of the semester and
 took in hardware and reproducibility (design:
 `docs/superpowers/specs/2026-12-01-week-9-hardware-fitting-reproducibility-design.md`).
-The deck of 10 November can be read with
-`git show 4c9fbb8:lectures/content/slides/09_Parameter_Estimation_and_Fitting.md`.
+On 7 December it was reworked into two parts, Part 1 · Hardware and Part 2 ·
+Fitting and automation, with gradient descent at the centre of the fit
+(design: `docs/superpowers/specs/2026-12-07-lecture-9-two-parts-descent-design.md`).
 
 | Earlier slides | What happened | Reason |
 |--|--|--|
-| Walking Downhill: the update rule, three steps by hand, a step too large, the step size live, descent for a line, the path and the 3D valley | For the Curious, slides 89–99 | The lecture keeps the closed form; the descent is not needed for the answer |
-| A Curve: the yearly cycle, its descent and its residuals; neighbouring days; the trend from 3648 days; too few parameters | For the Curious, slides 76 and 100–110 | The main path fits the line only |
-| Why the Squares; How Probable Is 2016?; the logarithm; the derivatives of χ² for a line; why x counts from 2016; the slope as r times the spreads; σₐ in closed form; the intercept and its ±; the line's value for 2026; why Δχ² = 1; the ten years in a table and the sums pushed through; the ± with more years | For the Curious, slides 75–88 | Derivations and variance algebra leave the main path (lecturer, 1 Dec 2026: "I lost track at the end with variances / covariances") |
-| What χ² Should Be; When χ² Is Not a Test; A Shift the Fit Cannot See; The Same Line by Every Method | For the Curious, slides 106–112 | Degrees of freedom are not on the main path any more |
-| Reporting a Fit as a list and two sentences | A table, slide 56 | Schematic slides |
-| Which μ Fits Four Hours? (misses, squares and S in three clicks) | Replaced on 3 December by slides 19–21, one step each | Lecturer, 3 Dec 2026: "a more gradual introduction, it gets very complicated very fast" |
-| Ten Years Around a Flat Line; The Likelihood of Ten Years; Maximum Likelihood Is Minimum χ² | For the Curious, slides 72–74, on 3 December; χ² is introduced in words on slide 31 | The same |
-| The Slope of S by Formula and by Nudge; Too Many Parameters (the table of six polynomials) | For the Curious, slides 70–71, on 7 December | Lecturer, 7 Dec 2026: "Review and simplify"; slide 25 already checks the derivative, slide 51 carries the numbers of the table |
-| A Checklist for a Fit | Removed on 7 December | It repeated the table of slide 56 |
-| The Python runners of the main path (squares and coin tosses, pairs, the five sums, the save times) | Tables, on 7 December evening; demos with sliders follow | Lecturer, 7 Dec 2026: "I usually don't have time to go through python snippets, let's focus on interactive demos with sliders, 3d rotations" |
-| The weather log and the question before the hardware (slides 2–4) | Slides 12–14, on 7 December, after the hardware, which no longer uses the log | Lecturer, 7 Dec 2026: "first hardware, no need for slides 2-4" |
-| The two quizzes on gradient descent and degrees of freedom, the slope of three points and the honest ± of 3648 days | Replaced by quizzes on hardware and reproducibility | Their topics left the main path |
+| Walking Downhill: the update rule, three steps by hand, the step size, descent for a line, the path and the 3D valley | Back on the main path, slides 33–45, with two demos for the step size | Lecturer, 7 Dec 2026: "These surfaces with a path downhill are very good, I want them as the main star of the fitting lecture but with self contained introduction to the maths behind it" |
+| The best line in closed form: the normal equations, slope and intercept from the sums, the five sums of the ten years | For the Curious | The walk downhill reaches the same line |
+| χ² of the flat line year by year, the pulls of the line, the nudges of the best line, χ² over slope and intercept, the three parts of a fit, 1 − 8η, reading the formulas as a table | For the Curious | Lecturer, 7 Dec 2026: "some slides are mathematical, heavy on numbers some are figurative again. I want a smooth introduction so I can present live" |
+| Python runners of the main path | Demos (sums in pairs, the step size, the valley) or tables | Lecturer, 7 Dec 2026: "I usually don't have time to go through python snippets, let's focus on interactive demos with sliders, 3d rotations" |
+| A short hardware part on CPUs, GPUs and FPGAs | Part 1, slides 2–20: the parts of a computer, transistors and their history, how chips are made, the GPU, what comes next, six videos | Lecturer, 7 Dec 2026: "There is too little about hardware, I want to introduce a bit the main components, show something about GPU, show something about future hardware, some videos on transistors" |
+| Section titles stated as principles ("A Model Has Parameters") or questions ("Is It Getting Warmer?") | Titles that name what the part shows | Lecturer, 7 Dec 2026: "'A model has parameters' is not a statement for a lecture"; "no question first, I don't like that style" |
+| A Checklist for a Fit | Removed | It repeated the table "Reporting a Fit" |
+| A Curve: the yearly cycle and its descent; the likelihood; the derivatives and the variance algebra; degrees of freedom | For the Curious, since 1 and 3 December | Lecturer, 1 Dec 2026: "I lost track at the end with variances / covariances"; 3 Dec 2026: "it gets very complicated very fast" |
 
 ## Further reading
 
 - **J. R. Taylor**, *An Introduction to Error Analysis*: chapter 8, the
   straight line by least squares, with the uncertainties of slope and
   intercept.
-- **R. J. Barlow**, *Statistics: A Guide to the Use of Statistical Methods
-  in the Physical Sciences*: likelihood, χ² and fitting.
+- **Branch Education**, *How do Transistors Build into a CPU?* (2025), *How
+  are Microchips Made?* (2024) and *How do Graphics Cards Work?* (2024), on
+  YouTube: the long versions of the videos of slides 6, 7 and 12.
+- **IBM Research**, *How EUV lithography works* (2023), and **Google Quantum
+  AI**, *Meet Willow* (2024): the videos of slides 9 and 19.
 - **R. Aaij et al.**, *Allen: A high level trigger on GPUs for LHCb*,
   Computing and Software for Big Science 4, 7 (2020),
   [arXiv:1912.09161](https://arxiv.org/abs/1912.09161): the GPU trigger of
-  slide 9.
+  slide 16.
 - **ATLAS Collaboration**, *The ATLAS trigger system for LHC Run 3*,
   [arXiv:2401.06630](https://arxiv.org/abs/2401.06630): the Level-1 trigger
   and the software trigger.
@@ -379,14 +430,15 @@ The deck of 10 November can be read with
 
 ## Take-aways
 
+- A computer is a CPU, a GPU, memory, storage and a network, all built from
+  transistors: 2 300 on one chip in 1971, 208 billion in 2024.
 - A CPU runs a few long chains of different steps; a GPU runs one step on
   millions of independent numbers; an FPGA is wired for one computation and
   answers after a fixed delay. The work decides which one pays.
-- A model is a formula with parameters; fitting sets them by making one
-  measure of the miss as small as it can be. The mean is the value with the
-  smallest sum of squared misses.
-- With Gaussian scatter, the most probable parameters have the smallest
-  χ² = Σ(y − model)² / σ²: maximum likelihood is least squares.
+- A fit makes one measure of the miss, the sum of squared misses S, as small
+  as it can be. Gradient descent finds that lowest point by stepping against
+  the slope of S, again and again; the step size decides whether it creeps,
+  settles or flies off. For one number the answer is the mean.
 - One σ of a parameter raises χ² by 1. For the ten yearly means the slope
   is −0.56 ± 0.77 °C per decade: ten years cannot tell a trend from zero.
 - Residuals show what χ² hides; more parameters always lower χ², and a
