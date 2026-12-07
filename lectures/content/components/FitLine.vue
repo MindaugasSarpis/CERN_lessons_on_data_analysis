@@ -217,7 +217,7 @@ const lineEnds = computed(() => ({
   x1: sx(xd.value[0] + 0.25), y1: sy(lineAt(xd.value[0] + 0.25)),
   x2: sx(xd.value[1] - 0.25), y2: sy(lineAt(xd.value[1] - 0.25)),
 }))
-const perDecade = computed(() => `${b.value > 0 ? '+' : ''}${fmt(b.value * 10, 2)} °C per decade`)
+const trendLabel = computed(() => `${b.value > 0 ? '+' : ''}${fmt(b.value, 3)} °C a year`)   // the unit of the slider
 
 // ---- pointer: drag the line or a handle, tap a point ------------------------------
 const cursor = ref('default')
@@ -539,7 +539,7 @@ onBeforeUnmount(() => {
               >{{ yr }}</text>
             </template>
           </g>
-          <text class="ifl-trend ixf-text" :x="W - M.r" :y="M.t - 12" text-anchor="end" dy="0.33em">{{ perDecade }}</text>
+          <text class="ifl-trend ixf-text" :x="W - M.r" :y="M.t - 12" text-anchor="end" dy="0.33em">{{ trendLabel }}</text>
         </template>
         <text v-else-if="loadError" class="ifl-msg ixf-text" :x="W / 2" :y="H / 2" text-anchor="middle">{{ loadError }}</text>
       </svg>

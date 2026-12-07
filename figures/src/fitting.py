@@ -675,7 +675,7 @@ def _slope_gauss_fig():
     ax.axvline(0, color=style.FG, lw=1.2, ls="--")
     ax.text(0.06, pdf.max() * 1.02, "no trend", color=style.FG, fontsize=11.5)
     ax.text(a, pdf.max() * 0.45, _minus("-0.56"), color=style.FG, fontsize=13, ha="center")
-    ax.set(xlabel="slope (°C per decade)", ylabel="likelihood of the slope (per °C/decade)",
+    ax.set(xlabel="slope (°C per decade)", ylabel="density (per °C/decade)",
            ylim=(0, pdf.max() * 1.15), xlim=(t[0], t[-1]))
     ax.legend(loc="upper left", fontsize=10.5)
     ax.xaxis.grid(False)

@@ -181,8 +181,8 @@ hideInToc: true
 
 ```py {monaco-run} {autorun:false}
 y = [7.6045, 6.5078, 7.9745, 7.2697, 6.8314, 7.2478, 6.5997, 8.3102, 7.2729, 5.9821]
-terms = [((v - 7.16) / 0.70) ** 2 for v in y]   # each term needs only its own year
-print(round(sum(terms), 2))                       # 9.08
+terms = [(v - 7.16) ** 2 for v in y]   # each term needs only its own year
+print(round(sum(terms), 2))             # 4.45
 ```
 
 ```py {monaco-run} {autorun:false}
@@ -196,7 +196,7 @@ print(longest)                                    # 9
 
 <!--
 **Do:** press both ▶.
-**Say:** the first block squares how far each yearly mean lies from 7.16, in units of 0.70 °C, and adds them up: ten terms, each from its own year, so ten cores could compute them at once. The second counts the longest run of frost hours on one day: each hour needs the count of the hour before, so it runs one step after another however many cores there are.
+**Say:** the first block takes the ten yearly means of the opening plot, squares how far each lies from 7.16, the mean of the log, and adds them up: ten terms, each from its own year, so ten cores could compute them at once. The second counts the longest run of frost hours on one day: each hour needs the count of the hour before, so it runs one step after another however many cores there are.
 **Ask:** which of the two would a GPU speed up?
 (~3 min)
 -->
@@ -500,18 +500,18 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-| Symbol | Read | The four hours of 21 July 2019 |
+| Symbol | Read | Example |
 | --- | --- | --- |
 | $y_i$ | value number i | $y_1$ = 27.3, $y_4$ = 23.6 |
 | $\sum_{i=1}^{N} y_i$ | add the values, i from 1 to N | 27.3 + 25.6 + 24.6 + 23.6 = 101.1 |
 | $\hat\mu$ | the value the data choose, "mu hat" | 25.275 |
-| $\hat y_i$ | the model's value for point i | 7.41 for 2016, on the best line |
+| $\hat y_i$ | the model's value for point i | 25 for every hour, with the guess μ = 25 |
 | $\sigma$ | the scatter of one value | 0.70 °C for a yearly mean |
 
 </div>
 
 <!--
-**Say:** the symbols of the lecture, each once, with the four hours where a number fits.
+**Say:** the symbols of the lecture, each once, with a number: the four hours, and σ of the ten yearly means.
 (~1.5 min)
 -->
 
@@ -725,7 +725,7 @@ hideInToc: true
 
 ## 📅 **The scatter of the ten yearly means**
 
-$$s = \sqrt{\frac{\sum_i (y_i - \bar y)^2}{N - 1}} = \sqrt{\frac{4.451}{9}} = 0.70\ \text{°C}$$
+$$s = \sqrt{\frac{\sum_i (y_i - \bar y)^2}{N - 1}} = \sqrt{\frac{4.451}{9}} = 0.70\,{}^{\circ}\mathrm{C}$$
 
 </div>
 
@@ -826,7 +826,7 @@ hideInToc: true
 
 ## 📏 **The pull**
 
-$\dfrac{y_i - f(x_i)}{\sigma}$: the miss in units of σ = 0.70.
+$\dfrac{y_i - 7.16}{\sigma}$: the miss in units of σ = 0.70.
 
 </div>
 
@@ -919,6 +919,7 @@ hideInToc: true
 
 <!--
 **Say:** as for the four hours, where S was flat at its lowest point, now with two numbers: moving a or b either way raises χ². So at the best line both slopes of χ² are zero, and that gives two equations.
+**If asked:** the table nudges the exact minimum, a = −0.0555, b = 7.4099. From the rounded −0.056 and 7.41, χ² reads 8.79 and 8.81, 9.37 and 9.40.
 (~1.5 min)
 -->
 ---
@@ -931,7 +932,7 @@ hideInToc: true
 Two parameters, two derivatives, both set to zero.
 
 <!--
-**Say:** the derivative of the first section, now for two parameters at once. The answer is a formula of five sums of the data, pushed through in Python two slides on.
+**Say:** the derivative of the first section, now for two parameters at once. The answer is a formula of five sums of the data.
 (~0.5 min)
 -->
 
@@ -1083,19 +1084,19 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact">
 
-📈 χ² for each slope.
+📈 −0.056 °C a year = **−0.56 °C per decade**.
 
 </div>
 
 <div class="card card-secondary card-glass pad-compact">
 
-A parabola: **8.56** at −0.56, **9.56** at −0.56 ± 0.77 °C per decade.
+χ² is a parabola: **8.56** at −0.56, **9.56** at −0.56 ± 0.77.
 
 </div>
 
 <div class="card card-success card-glass pad-compact">
 
-The rule: **one σ raises χ² by 1**.
+**One σ raises χ² by 1.**
 
 </div>
 
@@ -1106,7 +1107,7 @@ The rule: **one σ raises χ² by 1**.
 </div>
 
 <!--
-**Say:** move the slope away from its best value, let the intercept follow, and χ² climbs. Where it has risen by 1 lies one standard deviation of the slope. A narrow parabola means a well-known slope.
+**Say:** from here the slope is given per decade, ten times the number per year: −0.56 reads more easily than −0.056. Move the slope away from its best value, let the intercept follow, and χ² climbs. Where it has risen by 1 lies one standard deviation of the slope. A narrow parabola means a well-known slope.
 **Ask:** where does the parabola cross the dashed line of no trend? At 9.08, the flat line: less than 1 above the minimum.
 (~2 min)
 -->
@@ -1232,7 +1233,7 @@ $r_i = y_i - \hat y_i$: what the line leaves.
 
 <div class="card card-secondary card-glass pad-compact">
 
-They add up to **0**. The largest, 2023: +1.29 °C, 1.8 σ.
+The largest, 2023: +1.29 °C.
 
 </div>
 
@@ -1249,7 +1250,7 @@ No pattern: up and down, no run.
 </div>
 
 <!--
-**Say:** the residuals sum to zero because of the second normal equation. Seven of ten lie within ±σ, as a Gaussian would have it.
+**Say:** the grey band is ± σ. 2023 lies furthest out: 1.29 °C above the line.
 (~1.5 min)
 -->
 
@@ -1298,7 +1299,7 @@ Here none.
 </div>
 
 <!--
-**Say:** pulls have no unit, so points with different σ can be compared on one scale. These three checks describe a Gaussian of width 1: what a right model with the right σ leaves.
+**Say:** pulls have no unit, so points with different σ can be compared on one scale. They add up to zero because of the second normal equation: the line passes through the mean point. These three checks describe a Gaussian of width 1: what a right model with the right σ leaves.
 (~1.5 min)
 -->
 
@@ -1314,7 +1315,7 @@ hideInToc: true
 
 ## 📈 **Polynomials through the ten years**
 
-| Degree | k | χ² | 2026 (°C) |
+| Degree | Parameters | χ² | 2026 (°C) |
 | --- | --- | --- | --- |
 | 0 | 1 | 9.08 | 7.16 |
 | 1 | 2 | 8.56 | 6.85 |
@@ -1443,7 +1444,7 @@ Neighbours alike: the ± is too small.
 
 ## 📍 **One point far off**
 
-2019 typed as 2.27: pull −6.2, slope +0.35.
+2019 typed as 2.27: pull −6.2, slope +0.35 °C per decade.
 
 </div>
 
@@ -1485,12 +1486,13 @@ hideInToc: true
 | each parameter ± uncertainty, unit | a = −0.56 ± 0.77 °C per decade |
 | χ² | 8.56, ten points, two parameters |
 | a figure | the points, the line, the residuals |
-| what the ± leaves out | a shift of the sensor |
+| what the ± leaves out | a new sensor or a moved station: a step in every later year |
 
 </div>
 
 <!--
-**Say:** the left column is the checklist for any fit; the right one is today's. Written as one sentence: "a least-squares line through the ten yearly means, 2016–2025, σ = 0.70 °C each from their scatter: −0.56 ± 0.77 °C per decade, χ² = 8.56 for 8." Everything another person needs to check the number or redo it.
+**Say:** the left column is the checklist for any fit; the right one is today's. Written as one sentence: "a least-squares line through the ten yearly means, 2016–2025, σ = 0.70 °C each from their scatter: −0.56 ± 0.77 °C per decade, χ² = 8.56 for ten points and two parameters." Everything another person needs to check the number or redo it.
+**If asked:** a new sensor from 2021 reading 0.5 °C high would turn −0.56 into +0.20 ± 0.77 per decade, with χ² = 9.50, still a good fit: the ± from the scatter cannot see it (For the Curious, "A Shift the Fit Cannot See").
 (~2 min)
 -->
 
@@ -1522,7 +1524,7 @@ hideInToc: true
 
 <div class="card card-success card-glass pad-compact">
 
-✅ **±** honest: independent points, systematic errors named
+✅ **±** honest: independent points, sensor changes named
 
 </div>
 
@@ -1571,6 +1573,7 @@ All ten: **−0.56 ± 0.77 °C per decade**.
 <!--
 **Say:** back to the opening slide. Every year counts once, the scatter sets the ±, and the honest answer for this station is "not yet measurable".
 **Ask:** what would you need to answer it? More years, from the same station and the same sensor.
+**If asked:** with the same σ, the ± of a slope falls as N to the power 1.5: twice the years, 2.8 times smaller, 0.77 / 2.84 = 0.27; four times, 8 times smaller, 0.10.
 (~1.5 min)
 -->
 
@@ -1733,7 +1736,7 @@ Result: results/fit.txt, slope -0.56 ± 0.77 °C per decade.
 </div>
 
 <!--
-**Say:** four things: where the data came from, the commands that rebuild everything, and the result they give, so a reader can check they got the same.
+**Say:** three things: where the data came from, the commands that rebuild everything, and the result they give, so a reader can check they got the same.
 (~2 min)
 -->
 ---
@@ -1743,11 +1746,11 @@ hideInToc: true
 # When Is a Step Out of **Date**?
 
 ```py {monaco-run} {autorun:false}
-time = {"weather.csv": 5, "check.py": 1, "hours.csv": 6,
-        "yearly.py": 1, "yearly.csv": 7, "fit.py": 9, "fit.txt": 8}
-steps = [("hours.csv", ["weather.csv", "check.py"]),
-         ("yearly.csv", ["hours.csv", "yearly.py"]),
-         ("fit.txt", ["yearly.csv", "fit.py"])]
+time = {"weather.csv": 5, "check_hours.py": 1, "hours_checked.csv": 6, "yearly_means.py": 1,
+        "yearly_means.csv": 7, "fit_line.py": 9, "fit.txt": 8}
+steps = [("hours_checked.csv", ["weather.csv", "check_hours.py"]),
+         ("yearly_means.csv", ["hours_checked.csv", "yearly_means.py"]),
+         ("fit.txt", ["yearly_means.csv", "fit_line.py"])]
 now = 10
 for out, ins in steps:
     if any(time[i] > time[out] for i in ins):   # an input newer than the output
@@ -1756,7 +1759,7 @@ for out, ins in steps:
 ```
 
 <!--
-**Do:** press ▶: only the fit runs, since fit.py (time 9) was edited after fit.txt (time 8). Then set "check.py" to 9 and run again: all three steps run, each new output making the next one out of date.
+**Do:** press ▶: only the fit runs, since fit_line.py (time 9) was edited after fit.txt (time 8). Then set "check_hours.py" to 9 and run again: all three steps run, each new output making the next one out of date.
 **Say:** the times stand for when each file was last saved. A step is out of date when one of its inputs is newer than its output; rerunning it makes its output newer still, so the steps after it follow.
 (~3 min)
 -->
@@ -2446,7 +2449,7 @@ hideInToc: true
 
 ## 📏 **The same way, for b**
 
-$$\sigma_b = \sigma\sqrt{\frac{\sum x_i^2}{\Delta}} = 0.70 \times \sqrt{\frac{285}{825}} = 0.70 \times 0.588 = 0.41\ \text{°C}$$
+$$\sigma_b = \sigma\sqrt{\frac{\sum x_i^2}{\Delta}} = 0.70 \times \sqrt{\frac{285}{825}} = 0.70 \times 0.588 = 0.41\,{}^{\circ}\mathrm{C}$$
 
 </div>
 

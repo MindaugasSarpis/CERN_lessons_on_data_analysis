@@ -121,10 +121,9 @@ time. A GPU core does not run Python: a program copies an array to the
 card's own memory, 24 GB on that card, names one operation, and the card
 applies it to every element at once.
 
-Whether that helps depends on the work. The χ² of the ten yearly means
-against a flat line at 7.16 °C is a sum of ten terms, each the squared
-distance of one year from 7.16 in units of 0.70 °C; it comes to 9.08 (slide
-8). Each term needs only its own year, so ten cores could compute the ten
+Whether that helps depends on the work. The squared distances of the ten
+yearly means from 7.16 °C, the mean of the log, add up to 4.45 (slide 8): a
+sum of ten terms. Each term needs only its own year, so ten cores could compute the ten
 terms at once. The longest run of frost hours on 10 March 2025 is 9 hours,
 from midnight to 08:00. To count it, each hour needs the count of the hour
 before: the steps depend on each other and run one after another, however
@@ -241,14 +240,16 @@ slope of the ten years lowers it by 0.52, so the data do not yet ask for
 it. Residuals show what χ² hides: a pattern means a missing term, a run of
 points on one side means neighbouring points are alike and the ± is too
 small, and one point far off is checked at its source (2019 typed as 2.27
-instead of 7.27 has a pull of −6.2 and turns the slope to +0.35).
+instead of 7.27 has a pull of −6.2 and turns the slope to +0.35 °C per decade).
 
 A fit is reported with its model, its data and where σ comes from, the
 method, each parameter with its ± and unit, χ², a figure with the
-residuals, and what the ± leaves out, such as a shift of the sensor. In one
+residuals, and what the ± leaves out, such as a new sensor or a moved
+station, which moves every later year together. In one
 sentence: a least-squares line through the ten yearly means, 2016–2025,
 σ = 0.70 °C each from their scatter, gives −0.56 ± 0.77 °C per decade,
-χ² = 8.56 for 8 degrees of freedom. Twenty years would measure the slope to
+χ² = 8.56 for ten points and two parameters. With the same σ, the ± of a
+slope falls as N to the power 1.5: twenty years would measure the slope to
 ± 0.27, forty to ± 0.10.
 
 ### Reproducible analysis (slides 55–63)
