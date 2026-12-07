@@ -1583,3 +1583,35 @@ then").
   (slide 34: 8.56, 8.80 for a ± 0.02, 9.38 for b ± 0.2).
 - The lecture is slides 1–64, about 114 min by its notes; the lecture page
   is renumbered.
+
+## 2026-12-07 · Lecture 9, a review the day before
+
+**What happened:** the lecturer asked for another review before reading the
+deck slide by slide, then: "Go ahead and fix everything". Every number of the
+main path was recomputed from `weather.csv` (all matched); 15 points were
+found and fixed.
+
+**Changed in response:**
+
+- One unit per stretch: the slope is °C a year up to the closed form (the
+  live line's corner label now says °C a year, like its slider); slide 41
+  says −0.056 °C a year = −0.56 °C per decade before the deck switches.
+- Slide 8 adds plain squared distances from 7.16 (4.45) instead of χ²,
+  which the hardware part comes before.
+- Slide 43's axis says density, not likelihood (the likelihood slides are in
+  For the Curious); `viz_fitting_slope_gauss.svg` regenerated.
+- Nothing on the main path leans on For the Curious: what the ± leaves out
+  is "a new sensor or a moved station: a step in every later year"; the
+  checklist says "sensor changes named", not "systematic errors"; the note
+  says "ten points and two parameters", not "for 8".
+- Slide 61 uses the script and file names of slides 56–63.
+- Slide 21's example column fits every row (ŷ: 25 for every hour, with the
+  guess μ = 25); slide 31's pull reads (y − 7.16) / σ, as f comes on slide 32.
+- Slides 45 and 46 no longer repeat each other: the sum of zero and the
+  seven of ten are on the pulls slide only. They stay two slides, so the
+  lecture page keeps its numbers.
+- Smaller: "Parameters" for k (slide 47), the unit of +0.35 (slide 50), the
+  N^1.5 behind ± 0.27 and ± 0.10 (slide 54's note), the rounded nudges of
+  slide 34 (note), no forward reference in slide 35's note, "three things"
+  (slide 60's note), °C in KaTeX (slides 28, 81).
+- The lecture page follows (slide 8's sum, the sensor, N^1.5).
