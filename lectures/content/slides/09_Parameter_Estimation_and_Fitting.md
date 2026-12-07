@@ -77,54 +77,62 @@ hideInToc: true
 ---
 hideInToc: true
 ---
-
 # Which Sum Can Many Cores **Share**?
 
-```py {monaco-run} {autorun:false}
-x = [3, 1, 4, 1, 5, 9, 2, 6]
-squares = [v * v for v in x]          # each square needs only its own number
-print(sum(squares))                   # 173
-```
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-```py {monaco-run} {autorun:false}
-tosses = "HHTHHHHTTH"                 # ten coin tosses
-run, longest = 0, 0
-for t in tosses:
-    run = run + 1 if t == "H" else 0  # each step needs the step before
-    longest = max(longest, run)
-print(longest)                        # 4
-```
+## 🔢 **Eight squares: each needs only its own number**
+
+| x | 3 | 1 | 4 | 1 | 5 | 9 | 2 | 6 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| x² | 9 | 1 | 16 | 1 | 25 | 81 | 4 | 36 |
+
+Sum: **173**. Eight cores, one step.
+
+</div>
+
+<div class="card card-warning card-glass pad-compact table-compact mt-md">
+
+## 🪙 **The longest run of heads: each toss needs the toss before**
+
+| toss | H | H | T | H | H | H | H | T | T | H |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| run | 1 | 2 | 0 | 1 | 2 | 3 | 4 | 0 | 0 | 1 |
+
+Longest: **4**. Ten steps in a row, however many cores.
+
+</div>
 
 <!--
-**Do:** press both ▶.
-**Say:** the first block squares eight numbers and adds the squares: each square needs only its own number, so eight cores could compute them at once. The second finds the longest run of heads in ten tosses: each toss needs the count of the toss before, so it runs one step after another however many cores there are.
+**Say:** the first row squares eight numbers and adds the squares: each square needs only its own number, so eight cores could compute them at once. The second counts the run of heads toss by toss: each count needs the count of the toss before, so it runs one step after another however many cores there are.
 **Ask:** which of the two would a GPU speed up?
-(~3 min)
+(~2.5 min)
 -->
 
 ---
 hideInToc: true
 ---
-
 # A Sum on Many Cores: Add in **Pairs**
 
-```py {monaco-run} {autorun:false}
-v = [3, 1, 4, 1, 5, 9, 2, 6]
-rounds = 0
-while len(v) > 1:
-    v = [v[i] + v[i + 1] for i in range(0, len(v), 2)]   # every pair at once
-    rounds += 1
-    print(rounds, v)                                    # 3 [31]
-```
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-<div class="note-text mt-md">A million numbers: 20 rounds of pairs instead of 999 999 additions in a row.</div>
+| Round | Sums, every pair at once |
+| --- | --- |
+| start | 3 · 1 · 4 · 1 · 5 · 9 · 2 · 6 |
+| 1 | 4 · 5 · 14 · 8 |
+| 2 | 9 · 22 |
+| 3 | **31** |
+
+</div>
+
+<div class="note-text mt-md">Eight numbers: 3 rounds instead of 7 additions in a row. A million: 20 rounds instead of 999 999.</div>
 
 <!--
-**Do:** press ▶: four sums of pairs, then two, then one.
 **Say:** one core adds the eight numbers one after another, seven additions in a row. Many cores each add one pair at the same time; the pairs' sums are added in pairs again. For a million numbers that is 20 rounds, since 2 to the 20th, 1 048 576, is the first power of two above a million.
 **Ask:** what has to happen between two rounds? Every core waits for the others: the rounds themselves run one after another.
 (~3 min)
 -->
+
 ---
 hideInToc: true
 ---
@@ -216,6 +224,30 @@ hideInToc: true
 **Ask:** a straight line through ten points: which chip? The laptop's CPU, in microseconds.
 (~2 min)
 -->
+---
+hideInToc: true
+---
+# Quick **Check**
+
+<div class="card card-warning card-glass pad-compact mt-md">
+
+❓ A billion numbers added in pairs: how many rounds?
+
+</div>
+
+<div v-click class="card card-success card-glass pad-compact mt-md">
+
+**30**: 2³⁰ = 1 073 741 824, the first power of two above a billion.
+
+</div>
+
+<!--
+**Ask:** the question; wait for two or three answers from the room.
+**Do:** click for the answer.
+**Say:** each round halves the count: 10 rounds to a thousand, 20 to a million, 30 to a billion.
+(~1 min)
+-->
+
 ---
 hideInToc: true
 layout: quote
@@ -524,7 +556,6 @@ hideInToc: true
 hideInToc: true
 class: fill
 ---
-
 # S Is Smallest at the **Mean**
 
 <div class="fig-fill grid-side mt-sm">
@@ -678,6 +709,30 @@ $\hat\mu$, "mu hat": the value the data choose.
 <!--
 **Say:** setting the derivative to zero turns "find the lowest point" into an equation. Its solution is the mean, for any data: the mean is the number with the smallest sum of squared misses. The yearly means give 7.16, the mean of the log.
 (~2 min)
+-->
+
+---
+hideInToc: true
+---
+# Quick **Check**
+
+<div class="card card-warning card-glass pad-compact mt-md">
+
+❓ Values 1, 2 and 6: which μ makes S smallest, and what is S there?
+
+</div>
+
+<div v-click class="card card-success card-glass pad-compact mt-md">
+
+**3**, the mean: 4 + 1 + 9 = **14**.
+
+</div>
+
+<!--
+**Ask:** the question; wait for two or three answers from the room.
+**Do:** click for the answer.
+**If asked:** (1 − 3)² + (2 − 3)² + (6 − 3)² = 4 + 1 + 9. The middle value, 2, gives 1 + 0 + 16 = 17.
+(~1 min)
 -->
 
 ---
@@ -835,6 +890,30 @@ $\dfrac{y_i - 7.16}{\sigma}$: the miss in units of σ = 0.70.
 
 ---
 hideInToc: true
+---
+# Quick **Check**
+
+<div class="card card-warning card-glass pad-compact mt-md">
+
+❓ A point 1.40 °C above the line, σ = 0.70 °C: what does it add to χ²?
+
+</div>
+
+<div v-click class="card card-success card-glass pad-compact mt-md">
+
+Pull 1.40 / 0.70 = **2**; it adds **4**.
+
+</div>
+
+<!--
+**Ask:** the question; wait for two or three answers from the room.
+**Do:** click for the answer.
+**Say:** one error bar away adds 1, two add 4, three add 9.
+(~1 min)
+-->
+
+---
+hideInToc: true
 class: fill
 ---
 
@@ -901,6 +980,21 @@ hideInToc: true
 **If asked:** the table nudges the exact minimum, a = −0.0555, b = 7.4099. From the rounded −0.056 and 7.41, χ² reads 8.79 and 8.81, 9.37 and 9.40.
 (~1.5 min)
 -->
+---
+hideInToc: true
+class: fill
+---
+# χ² over Slope and Intercept: One Lowest **Point**
+
+<Chi2Valley class="fig-fill mt-sm" />
+
+<!--
+**Do:** let it turn once. Press "across it": a U, the best line at the bottom, 8.56. Press "along the valley": the floor falls gently to the same point. Drag to turn it by hand.
+**Say:** every line is one point of the floor: its slope and its intercept. The height is its χ². The nudges of the table are the two orange points, both higher. At the lowest point the surface is flat in both directions.
+**If asked:** the valley is narrow and slanted because slope and intercept trade off: a steeper line through the mean point needs a higher start in 2016.
+(~2 min)
+-->
+
 ---
 layout: section
 hideInToc: true
@@ -979,6 +1073,30 @@ $$\hat a = \frac{N\sum x_i y_i - \sum x_i \sum y_i}{\Delta} \qquad\qquad \hat b 
 
 ---
 hideInToc: true
+---
+# The Five Sums for the Ten **Years**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| N | Σx | Σy | Σx² | Σxy | Δ |
+| --- | --- | --- | --- | --- | --- |
+| 10 | 45 | 71.60 | 285 | 317.62 | 10 × 285 − 45² = 825 |
+
+</div>
+
+<div class="card card-success card-glass pad-compact mt-md">
+
+$$\hat a = \frac{10 \times 317.62 - 45 \times 71.60}{825} = -0.056\,{}^{\circ}\mathrm{C}\text{ a year} \qquad \hat b = \frac{285 \times 71.60 - 45 \times 317.62}{825} = 7.41\,{}^{\circ}\mathrm{C}$$
+
+</div>
+
+<!--
+**Say:** x is the year counted from 2016, 0 to 9; y the yearly mean. Five sums of the data, then the two formulas: the slope and the intercept of the line. Nothing in them knows about weather: any two columns of numbers go through the same steps.
+(~2 min)
+-->
+
+---
+hideInToc: true
 class: fill
 ---
 
@@ -1009,31 +1127,6 @@ Through (4.5, 7.16): the middle year and the mean. 7.41 − 0.056 × 4.5 = 7.16.
 <!--
 **Say:** no other line has a smaller χ². The dashed lines are the two guesses. The second normal equation, divided by N, says the line passes through the mean point.
 (~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# The Five Sums in **Python**
-
-```py {monaco-run} {autorun:false}
-y = [7.6045, 6.5078, 7.9745, 7.2697, 6.8314, 7.2478, 6.5997, 8.3102, 7.2729, 5.9821]
-n, sx, sy, sxx, sxy = 10, 0, 0, 0, 0
-for x in range(10):                     # x = years since 2016
-    sx, sy = sx + x, sy + y[x]
-    sxx, sxy = sxx + x * x, sxy + x * y[x]
-d = n * sxx - sx ** 2
-a = (n * sxy - sx * sy) / d
-b = (sxx * sy - sx * sxy) / d
-print(round(sx), round(sy, 2), sxx, round(sxy, 2), d)   # 45 71.6 285 317.62 825
-print(round(a, 3), round(b, 2))                         # -0.056 7.41
-```
-
-<!--
-**Do:** press ▶: the five sums, Δ, then the slope and the intercept of the previous slides.
-**Say:** a loop, five running totals, two formulas. Nothing in it knows about weather: any two columns of numbers go through the same lines.
-(~2 min)
 -->
 
 ---
@@ -1174,6 +1267,30 @@ Zero lies inside both.
 -->
 
 ---
+hideInToc: true
+---
+# Quick **Check**
+
+<div class="card card-warning card-glass pad-compact mt-md">
+
+❓ Lowest χ² = 20.0. What χ² marks one σ? Two σ?
+
+</div>
+
+<div v-click class="card card-success card-glass pad-compact mt-md">
+
+One σ: **21.0**. Two σ: 20.0 + 2² = **24.0**.
+
+</div>
+
+<!--
+**Ask:** the question; wait for two or three answers from the room.
+**Do:** click for the answer.
+**Say:** the rule of slide "χ² Around Its Minimum": one σ raises χ² by 1, two σ by 4.
+(~1 min)
+-->
+
+---
 layout: section
 hideInToc: true
 ---
@@ -1280,7 +1397,6 @@ Here none.
 hideInToc: true
 class: fill
 ---
-
 # A Curve Through Every **Point**
 
 <div class="fig-fill grid-side mt-sm">
@@ -1337,6 +1453,30 @@ when it lowers χ² by clearly more than 1.
 **Say:** the slope lowered χ² by less than 1: the data do not ask for it. The same answer as −0.56 ± 0.77: a trend cannot be told from zero.
 **If asked:** a parameter that the data do not need lowers χ² by about 1 on average, from the scatter alone.
 (~2 min)
+-->
+
+---
+hideInToc: true
+---
+# Quick **Check**
+
+<div class="card card-warning card-glass pad-compact mt-md">
+
+❓ A new parameter lowers χ² from 20.0 to 12.0. Keep it?
+
+</div>
+
+<div v-click class="card card-success card-glass pad-compact mt-md">
+
+**Yes**: by 8, clearly more than 1. The ten years' slope: only 0.52.
+
+</div>
+
+<!--
+**Ask:** the question; wait for two or three answers from the room.
+**Do:** click for the answer.
+
+(~1 min)
 -->
 
 ---
@@ -1670,26 +1810,48 @@ Result: results/fit.txt, slope -0.56 ± 0.77 °C per decade.
 ---
 hideInToc: true
 ---
-
 # When Is a Step Out of **Date**?
 
-```py {monaco-run} {autorun:false}
-time = {"weather.csv": 5, "check_hours.py": 1, "hours_checked.csv": 6, "yearly_means.py": 1,
-        "yearly_means.csv": 7, "fit_line.py": 9, "fit.txt": 8}
-steps = [("hours_checked.csv", ["weather.csv", "check_hours.py"]),
-         ("yearly_means.csv", ["hours_checked.csv", "yearly_means.py"]),
-         ("fit.txt", ["yearly_means.csv", "fit_line.py"])]
-now = 10
-for out, ins in steps:
-    if any(time[i] > time[out] for i in ins):   # an input newer than the output
-        time[out] = now; now += 1
-        print("run", out)                         # run fit.txt
-```
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| Step | Reads, saved at | Writes, saved at | Out of date? |
+| --- | --- | --- | --- |
+| check_hours.py (1) | weather.csv 5 | hours_checked.csv 6 | no |
+| yearly_means.py (1) | hours_checked.csv 6 | yearly_means.csv 7 | no |
+| fit_line.py (**9**) | yearly_means.csv 7 | fit.txt 8 | **yes**: the script is newer |
+| plot_fit.py (1) | yearly_means.csv 7 | fit.svg 8 | no |
+
+</div>
+
+<div class="note-text mt-md">Out of date: an input, data or script, saved after the output.</div>
 
 <!--
-**Do:** press ▶: only the fit runs, since fit_line.py (time 9) was edited after fit.txt (time 8). Then set "check_hours.py" to 9 and run again: all three steps run, each new output making the next one out of date.
-**Say:** the times stand for when each file was last saved. A step is out of date when one of its inputs is newer than its output; rerunning it makes its output newer still, so the steps after it follow.
+**Say:** the numbers are the times each file was last saved. fit_line.py was edited at 9, after fit.txt was written at 8: only the fit runs again. Rerunning a step makes its output newer, so the steps after it follow: an edit of check_hours.py would rerun all four.
 (~3 min)
+-->
+
+---
+hideInToc: true
+---
+# Quick **Check**
+
+<div class="card card-warning card-glass pad-compact mt-md">
+
+❓ You recolour the line in plot_fit.py. Which steps rerun?
+
+</div>
+
+<div v-click class="card card-success card-glass pad-compact mt-md">
+
+Only **plot_fit.py**: every other output is still newer than its inputs.
+
+</div>
+
+<!--
+**Ask:** the question; wait for two or three answers from the room.
+**Do:** click for the answer.
+
+(~1 min)
 -->
 
 ---
