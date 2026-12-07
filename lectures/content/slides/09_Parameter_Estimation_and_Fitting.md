@@ -13,10 +13,209 @@ title: "Hardware, Fitting, Reproducibility"
 
 <!--
 **Ask:** who has drawn a trend line in a spreadsheet? Where did its two numbers come from?
-**Say:** three parts, all on the weather log: how a computer does the sums, on a CPU, a GPU or an FPGA; how a fit answers the question, with how sure it is; and how to make the answer rebuildable with one command.
+**Say:** three parts: how a computer does the sums, on a CPU, a GPU or an FPGA; then, on a weather station's log, how a fit answers a question, with how sure it is; and how to make the answer rebuildable with one command.
 (~1 min)
 -->
 
+---
+layout: section
+hideInToc: true
+---
+
+# The **Hardware**
+
+What a CPU, a GPU and an FPGA are each built for.
+
+<!--
+**Say:** you asked about graphics cards and FPGAs: the machines that do the sums of a fit, before the fit itself.
+(~0.5 min)
+-->
+---
+hideInToc: true
+---
+
+# The Laptop's CPU and a Graphics **Card**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact table-compact">
+
+| | Laptop CPU | Graphics card |
+| --- | --- | --- |
+| Model | Apple M2 Pro | Nvidia RTX 4090 |
+| Cores | 12 | 16&nbsp;384 |
+| A core | fast, any program | simple |
+| Good at | different steps | one step, many numbers |
+| Memory | shared, 16 GB | own, 24 GB |
+
+</div>
+
+<img src="/figures/gpu1.webp" class="rounded" style="display:block;margin:0 auto;max-height:260px;">
+
+</div>
+
+<div class="note-text mt-md">GPU: graphics processing unit. The chips marked VRAM are its memory.</div>
+
+<!--
+**Say:** the GPU was built for pictures: millions of pixels, each computed the same way at once. A GPU core does not run Python; a program hands the card an array and one operation, and the card applies it to every element. The data is copied to the card first.
+**Ask:** which of the two would you give a sum over a million numbers?
+**If asked:** the numbers are the makers' specifications; CUDA cores are Nvidia's name for its small cores.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="CPU_vs_GPU_Demo.mp4" autoplay />
+
+<!--
+**Say:** a CPU paints a picture one dot after another; a GPU fires all the dots at once. The same picture, the work split differently.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Which Sum Can Many Cores **Share**?
+
+```py {monaco-run} {autorun:false}
+x = [3, 1, 4, 1, 5, 9, 2, 6]
+squares = [v * v for v in x]          # each square needs only its own number
+print(sum(squares))                   # 173
+```
+
+```py {monaco-run} {autorun:false}
+tosses = "HHTHHHHTTH"                 # ten coin tosses
+run, longest = 0, 0
+for t in tosses:
+    run = run + 1 if t == "H" else 0  # each step needs the step before
+    longest = max(longest, run)
+print(longest)                        # 4
+```
+
+<!--
+**Do:** press both ▶.
+**Say:** the first block squares eight numbers and adds the squares: each square needs only its own number, so eight cores could compute them at once. The second finds the longest run of heads in ten tosses: each toss needs the count of the toss before, so it runs one step after another however many cores there are.
+**Ask:** which of the two would a GPU speed up?
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Sum on Many Cores: Add in **Pairs**
+
+```py {monaco-run} {autorun:false}
+v = [3, 1, 4, 1, 5, 9, 2, 6]
+rounds = 0
+while len(v) > 1:
+    v = [v[i] + v[i + 1] for i in range(0, len(v), 2)]   # every pair at once
+    rounds += 1
+    print(rounds, v)                                    # 3 [31]
+```
+
+<div class="note-text mt-md">A million numbers: 20 rounds of pairs instead of 999 999 additions in a row.</div>
+
+<!--
+**Do:** press ▶: four sums of pairs, then two, then one.
+**Say:** one core adds the eight numbers one after another, seven additions in a row. Many cores each add one pair at the same time; the pairs' sums are added in pairs again. For a million numbers that is 20 rounds, since 2 to the 20th, 1 048 576, is the first power of two above a million.
+**Ask:** what has to happen between two rounds? Every core waits for the others: the rounds themselves run one after another.
+(~3 min)
+-->
+---
+hideInToc: true
+---
+
+# When a GPU Pays **Off**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-success card-glass pad-compact">
+
+## ✅ **It pays**
+
+- one step on millions of independent numbers
+- images, simulated events, networks
+
+</div>
+
+<div class="card card-warning card-glass pad-compact">
+
+## ❌ **It does not**
+
+- small data: the copy costs more
+- each step needing the last
+- a Python loop
+
+</div>
+
+</div>
+
+<!--
+**Say:** the card has to get the data first and send the result back. For eight numbers that copy takes longer than the sum itself. A Python loop runs on the CPU whatever card is in the machine.
+**If asked:** libraries such as CuPy and PyTorch hand arrays to the card; this course does not need them.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The **FPGA**: Logic Wired for One Computation
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_hardware_fpga.svg">
+
+<div class="note-text mt-sm">FPGA: field-programmable gate array. The same delay every time; a new file rewires it. An ASIC is wired once, for good.</div>
+
+<!--
+**Say:** an FPGA has no program that runs step by step. Loading a file connects its logic blocks into one circuit: here four energies added and the sum compared with a threshold. All blocks work at every tick of its clock, so the answer comes after the same few steps, every time.
+**Ask:** what would you want from a chip that has to decide about 40 million collisions a second?
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# One Collision's Way to the **Disk**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_hardware_collision_path.svg">
+
+<div class="note-text mt-sm">ATLAS, CMS: FPGAs keep 1 crossing in 400. LHCb, since 2022: about 500 GPUs see all crossings with colliding bunches.</div>
+
+<!--
+**Say:** the bunches of the LHC cross every 25 ns, 40 million times a second. ATLAS and CMS decide in FPGAs within 2.5 to 4 µs and keep 100 000 a second; a farm of CPUs then keeps a few thousand (ATLAS: about 3000). LHCb dropped its hardware trigger in 2022: about 500 graphics cards reconstruct all crossings with colliding bunches, 30 million a second, 5 TB a second, and keep about one in 30 to 60.
+**If asked:** sources in the lecture notes: the ATLAS Run 3 papers, CMS trigger talks, LHCb's Allen paper (2020).
+(~4 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Which Chip for Which **Work**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| Chip | Built for | Example |
+| --- | --- | --- |
+| **CPU** | a few long chains of different steps | reading a file line by line; a software trigger |
+| **GPU** | one step on millions of numbers | a sum of a million squares; LHCb's first trigger |
+| **FPGA** | one fixed computation, rewirable, a fixed delay | the Level-1 trigger of ATLAS and CMS |
+| **ASIC** | one computation, for good | a detector's readout chips |
+
+</div>
+
+<!--
+**Say:** the question is never which chip is fastest, but which one suits the work: how many numbers, how independent, and how soon the answer is due.
+**Ask:** a straight line through ten points: which chip? The laptop's CPU, in microseconds.
+(~2 min)
+-->
 ---
 hideInToc: true
 layout: quote
@@ -24,6 +223,11 @@ layout: quote
 
 # All models are wrong but some are **useful**.
 George E. P. Box, *Robustness in the Strategy of Scientific Model Building* (1979)
+
+<!--
+**Say:** the second part: a model fitted to the log of one weather station, and how sure the answer is.
+(~0.5 min)
+-->
 
 ---
 hideInToc: true
@@ -64,7 +268,7 @@ time,temp_c,humidity_pct,wind_ms
 <div class="note-text mt-md">From the station's operator, as received; never edited.</div>
 
 <!--
-**Say:** one weather station, one row per hour for ten years: the time, the temperature in °C, the relative humidity in %, the wind in m/s. −999 is the station's mark for "no reading": the sensor was down for five days in July 2019. Every number today comes from the 87 552 measured hours.
+**Say:** one weather station, one row per hour for ten years: the time, the temperature in °C, the relative humidity in %, the wind in m/s. −999 is the station's mark for "no reading": the sensor was down for five days in July 2019. Every number of the fit comes from the 87 552 measured hours.
 **If asked:** 87 672 = 3653 days × 24; the ten years hold three leap days.
 (~2 min)
 -->
@@ -116,205 +320,6 @@ class: fill
 (~2 min)
 -->
 
----
-layout: section
-hideInToc: true
----
-
-# The **Hardware**
-
-What a CPU, a GPU and an FPGA are each built for.
-
-<!--
-**Say:** you asked about graphics cards and FPGAs: the machines that do the sums of a fit, before the fit itself.
-(~0.5 min)
--->
----
-hideInToc: true
----
-
-# The Laptop's CPU and a Graphics **Card**
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-primary card-glass pad-compact table-compact">
-
-| | Laptop CPU | Graphics card |
-| --- | --- | --- |
-| Model | Apple M2 Pro | Nvidia RTX 4090 |
-| Cores | 12 | 16&nbsp;384 |
-| A core | fast, any program | simple |
-| Good at | different steps | one step, many numbers |
-| Memory | shared, 16 GB | own, 24 GB |
-
-</div>
-
-<img src="/figures/gpu1.webp" class="rounded" style="display:block;margin:0 auto;max-height:260px;">
-
-</div>
-
-<div class="note-text mt-md">GPU: graphics processing unit. The chips marked VRAM are its memory.</div>
-
-<!--
-**Say:** the GPU was built for pictures: millions of pixels, each computed the same way at once. A GPU core does not run Python; a program hands the card an array and one operation, and the card applies it to every element. The data is copied to the card first.
-**Ask:** which of the two would you give a sum over 87 552 hours?
-**If asked:** the numbers are the makers' specifications; CUDA cores are Nvidia's name for its small cores.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-<VideoPlayer src="CPU_vs_GPU_Demo.mp4" autoplay />
-
-<!--
-**Say:** a CPU paints a picture one dot after another; a GPU fires all the dots at once. The same picture, the work split differently.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Which Sum Can Many Cores **Share**?
-
-```py {monaco-run} {autorun:false}
-y = [7.6045, 6.5078, 7.9745, 7.2697, 6.8314, 7.2478, 6.5997, 8.3102, 7.2729, 5.9821]
-terms = [(v - 7.16) ** 2 for v in y]   # each term needs only its own year
-print(round(sum(terms), 2))             # 4.45
-```
-
-```py {monaco-run} {autorun:false}
-day = [-2.3, -2.1, -2.4, -2.8, -2.8, -2.2, -1.5, -1.3, -0.6, 0.4, 1.2, 1.9]   # 10 March 2025
-streak, longest = 0, 0
-for t in day:
-    streak = streak + 1 if t < 0 else 0         # each step needs the step before
-    longest = max(longest, streak)
-print(longest)                                    # 9
-```
-
-<!--
-**Do:** press both ▶.
-**Say:** the first block takes the ten yearly means of the opening plot, squares how far each lies from 7.16, the mean of the log, and adds them up: ten terms, each from its own year, so ten cores could compute them at once. The second counts the longest run of frost hours on one day: each hour needs the count of the hour before, so it runs one step after another however many cores there are.
-**Ask:** which of the two would a GPU speed up?
-(~3 min)
--->
-
----
-hideInToc: true
----
-
-# A Sum on Many Cores: Add in **Pairs**
-
-```py {monaco-run} {autorun:false}
-v = [7.6, 6.5, 8.0, 7.3, 6.8, 7.2, 6.6, 8.3]   # yearly means 2016-2023
-rounds = 0
-while len(v) > 1:
-    v = [round(v[i] + v[i + 1], 1) for i in range(0, len(v), 2)]   # every pair at once
-    rounds += 1
-    print(rounds, v)                              # 3 [58.3]
-```
-
-<div class="note-text mt-md">87 552 hours: 17 rounds of pairs instead of 87 551 additions in a row.</div>
-
-<!--
-**Do:** press ▶: four sums of pairs, then two, then one.
-**Say:** one core adds the eight numbers one after another, seven additions in a row. Many cores each add one pair at the same time; the pairs' sums are added in pairs again. For the hours of the log that is 17 rounds, since 2 to the 17th is the first power of two above 87 552.
-**Ask:** what has to happen between two rounds? Every core waits for the others: the rounds themselves run one after another.
-(~3 min)
--->
----
-hideInToc: true
----
-
-# When a GPU Pays **Off**
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-success card-glass pad-compact">
-
-## ✅ **It pays**
-
-- one step on millions of independent numbers
-- images, simulated events, networks
-
-</div>
-
-<div class="card card-warning card-glass pad-compact">
-
-## ❌ **It does not**
-
-- small data: the copy costs more
-- each step needing the last
-- a Python loop
-
-</div>
-
-</div>
-
-<!--
-**Say:** the card has to get the data first and send the result back. For ten yearly means that copy takes longer than the sum itself. A Python loop runs on the CPU whatever card is in the machine.
-**If asked:** libraries such as CuPy and PyTorch hand arrays to the card; this course does not need them.
-(~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The **FPGA**: Logic Wired for One Computation
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_hardware_fpga.svg">
-
-<div class="note-text mt-sm">FPGA: field-programmable gate array. The same delay every time; a new file rewires it. An ASIC is wired once, for good.</div>
-
-<!--
-**Say:** an FPGA has no program that runs step by step. Loading a file connects its logic blocks into one circuit: here four energies added and the sum compared with a threshold. All blocks work at every tick of its clock, so the answer comes after the same few steps, every time.
-**Ask:** what would you want from a chip that has to decide about 40 million collisions a second?
-(~3 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# One Collision's Way to the **Disk**
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_hardware_collision_path.svg">
-
-<div class="note-text mt-sm">ATLAS, CMS: FPGAs keep 1 crossing in 400. LHCb, since 2022: about 500 GPUs see all crossings with colliding bunches.</div>
-
-<!--
-**Say:** the bunches of the LHC cross every 25 ns, 40 million times a second. ATLAS and CMS decide in FPGAs within 2.5 to 4 µs and keep 100 000 a second; a farm of CPUs then keeps a few thousand (ATLAS: about 3000). LHCb dropped its hardware trigger in 2022: about 500 graphics cards reconstruct all crossings with colliding bunches, 30 million a second, 5 TB a second, and keep about one in 30 to 60.
-**If asked:** sources in the lecture notes: the ATLAS Run 3 papers, CMS trigger talks, LHCb's Allen paper (2020).
-(~4 min)
--->
-
----
-hideInToc: true
----
-
-# Which Chip for Which **Work**
-
-<div class="card card-primary card-glass pad-compact table-compact mt-md">
-
-| Chip | Built for | Example |
-| --- | --- | --- |
-| **CPU** | a few long chains of different steps | reading `weather.csv` line by line; a software trigger |
-| **GPU** | one step on millions of numbers | a sum over every hour; LHCb's first trigger |
-| **FPGA** | one fixed computation, rewirable, a fixed delay | the Level-1 trigger of ATLAS and CMS |
-| **ASIC** | one computation, for good | a detector's readout chips |
-
-</div>
-
-<!--
-**Say:** the question is never which chip is fastest, but which one suits the work: how many numbers, how independent, and how soon the answer is due.
-**Ask:** a fit to ten yearly means: which chip? The laptop's CPU, in microseconds.
-(~2 min)
--->
 ---
 layout: section
 hideInToc: true
@@ -672,32 +677,6 @@ $\hat\mu$, "mu hat": the value the data choose.
 
 <!--
 **Say:** setting the derivative to zero turns "find the lowest point" into an equation. Its solution is the mean, for any data: the mean is the number with the smallest sum of squared misses. The yearly means give 7.16, the mean of the log.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# The Slope of S by Formula and by **Nudge**
-
-```py {monaco-run} {autorun:false}
-y = [27.3, 25.6, 24.6, 23.6]            # 21 July 2019, 20:00 to 23:00
-def S(mu):                              # the sum of squared deviations
-    total = 0
-    for v in y:
-        total = total + (v - mu) ** 2
-    return total
-h = 0.001                               # a small nudge
-for mu in [24, 25, 26]:
-    slope = -2 * (sum(y) - 4 * mu)      # the formula
-    print(mu, round(slope, 3), round((S(mu + h) - S(mu)) / h, 3))   # 25 -2.2 -2.196
-```
-
-<!--
-**Do:** press ▶. Each row: μ, the slope by the formula, the slope by the nudge.
-**Say:** the two columns agree to the third decimal; the rest is the h² of the previous slide. A derivative worked out on paper is checked this way before a program uses it.
-**Ask:** where does the sign change? Between 25 and 26: at 25.275.
 (~2 min)
 -->
 
@@ -1135,12 +1114,6 @@ Zero lies 0.7 σ away.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
-
-Within one σ, −1.3 to +0.2: falling and rising lines.
-
-</div>
-
 </div>
 
 <img class="fig" src="/figures/viz_fitting_band.svg">
@@ -1305,57 +1278,6 @@ Here none.
 
 ---
 hideInToc: true
----
-
-# Too Many **Parameters**
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-primary card-glass pad-compact table-compact">
-
-## 📈 **Polynomials through the ten years**
-
-| Degree | Parameters | χ² | 2026 (°C) |
-| --- | --- | --- | --- |
-| 0 | 1 | 9.08 | 7.16 |
-| 1 | 2 | 8.56 | 6.85 |
-| 3 | 4 | 6.83 | 5.18 |
-| 5 | 6 | 4.03 | −1.42 |
-| 8 | 9 | 0.53 | 93.25 |
-| 9 | 10 | 0.00 | 306.66 |
-
-</div>
-
-<div class="stack-tight" style="margin-top:0;">
-
-<div class="card card-warning card-glass pad-compact">
-
-## 🎢 **Every term lowers χ²**
-
-and the forecast for 2026 goes wild.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 🧵 **Degree 9**
-
-Ten parameters, ten points: χ² = 0, nothing left to test.
-
-</div>
-
-</div>
-
-</div>
-
-<!--
-**Say:** a polynomial of degree 9 has ten free numbers and passes through every point. It follows the weather of each year, not the climate, and its next value is nonsense.
-**Ask:** which model would you use for 2026? The constant or the line: their forecasts, 7.16 and 6.85, differ by less than one year's scatter.
-(~2 min)
--->
-
----
-hideInToc: true
 class: fill
 ---
 
@@ -1367,13 +1289,13 @@ class: fill
 
 <div class="card card-warning card-glass pad-compact">
 
-🎢 Degree 9 hits all ten years and says **307 °C** for 2026.
+🎢 Degree 9, ten parameters: through all ten years, χ² = 0, and **307 °C** for 2026.
 
 </div>
 
 <div class="card card-success card-glass pad-compact">
 
-The line says 6.85 °C.
+The line, two parameters: χ² = 8.56, and 6.85 °C.
 
 </div>
 
@@ -1384,8 +1306,9 @@ The line says 6.85 °C.
 </div>
 
 <!--
-**Say:** between the points the curve swings wildly, and beyond the last one it shoots off. Fitting the noise is called overfitting.
-(~1 min)
+**Say:** each added parameter lowers χ², down to 0 with ten parameters for ten points: then nothing is left to test. Between the points the curve swings wildly, and beyond the last one it shoots off. Fitting the noise is called overfitting.
+**Ask:** which model would you use for 2026? The constant or the line: their forecasts, 7.16 and 6.85, differ by less than one year's scatter.
+(~2 min)
 -->
 
 ---
@@ -1494,45 +1417,6 @@ hideInToc: true
 **Say:** the left column is the checklist for any fit; the right one is today's. Written as one sentence: "a least-squares line through the ten yearly means, 2016–2025, σ = 0.70 °C each from their scatter: −0.56 ± 0.77 °C per decade, χ² = 8.56 for ten points and two parameters." Everything another person needs to check the number or redo it.
 **If asked:** a new sensor from 2021 reading 0.5 °C high would turn −0.56 into +0.20 ± 0.77 per decade, with χ² = 9.50, still a good fit: the ± from the scatter cannot see it (For the Curious, "A Shift the Fit Cannot See").
 (~2 min)
--->
-
----
-hideInToc: true
----
-
-# A **Checklist** for a Fit
-
-<div class="stack-tight mt-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-✅ **Model** chosen from a plot, with the fewest parameters
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-✅ **σ** stated, with its source
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-✅ **Residuals**: no pattern, no runs
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ **±** honest: independent points, sensor changes named
-
-</div>
-
-</div>
-
-<!--
-**Say:** each line is a slide of today: the three models, σ = 0.70 from the scatter of the yearly means, the residuals and pulls of the line, and the ± of the slope with what it leaves out.
-(~1.5 min)
 -->
 
 ---
@@ -1692,6 +1576,50 @@ slope -0.56 ± 0.77 °C per decade
 hideInToc: true
 ---
 
+# The Environment, Written **Down**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ conda create -n weather -c conda-forge python matplotlib
+$ conda env export --from-history > environment.yml
+```
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 📄 **environment.yml**
+
+```yaml
+name: weather
+channels:
+  - conda-forge
+dependencies:
+  - matplotlib
+  - python
+```
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">The folder, rebuild.sh and environment.yml: everything another person needs.</div>
+
+<!--
+**Say:** the scripts need Python and Matplotlib. The file names the packages as they were asked for; conda env create -f environment.yml makes the same environment on another laptop.
+**If asked:** the export also writes a prefix: line, the folder on this laptop; it is not needed elsewhere.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
 # What Goes into **Git**
 
 <div class="card card-primary card-glass pad-compact table-compact mt-md">
@@ -1768,50 +1696,6 @@ for out, ins in steps:
 hideInToc: true
 ---
 
-# The Environment, Written **Down**
-
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 💻 **zsh · Git Bash**
-
-```text
-$ conda create -n weather -c conda-forge python matplotlib
-$ conda env export --from-history > environment.yml
-```
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 📄 **environment.yml**
-
-```yaml
-name: weather
-channels:
-  - conda-forge
-dependencies:
-  - matplotlib
-  - python
-```
-
-</div>
-
-</div>
-
-<div class="note-text mt-md">The folder, rebuild.sh and environment.yml: everything another person needs.</div>
-
-<!--
-**Say:** the scripts need Python and Matplotlib. The file names the packages as they were asked for; conda env create -f environment.yml makes the same environment on another laptop.
-**If asked:** the export also writes a prefix: line, the folder on this laptop; it is not needed elsewhere.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
 # The Same Steps as **Rules**
 
 <div class="card card-primary card-glass pad-compact mt-md">
@@ -1850,7 +1734,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** one line per part, each with a number from today: 87 552 hours in 17 rounds of pairs; −0.56 ± 0.77 °C per decade; bash rebuild.sh gives the same line after the results are deleted.
+**Say:** one line per part, each with a number from today: a million numbers in 20 rounds of pairs; −0.56 ± 0.77 °C per decade; bash rebuild.sh gives the same line after the results are deleted.
 (~1 min)
 -->
 ---
@@ -1865,6 +1749,83 @@ Derivations, matrices, faster minimisers, and two fits from physics.
 <!--
 **Say:** optional: for the time left, or to read after the lecture.
 (~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Slope of S by Formula and by **Nudge**
+
+```py {monaco-run} {autorun:false}
+y = [27.3, 25.6, 24.6, 23.6]            # 21 July 2019, 20:00 to 23:00
+def S(mu):                              # the sum of squared deviations
+    total = 0
+    for v in y:
+        total = total + (v - mu) ** 2
+    return total
+h = 0.001                               # a small nudge
+for mu in [24, 25, 26]:
+    slope = -2 * (sum(y) - 4 * mu)      # the formula
+    print(mu, round(slope, 3), round((S(mu + h) - S(mu)) / h, 3))   # 25 -2.2 -2.196
+```
+
+<!--
+**Do:** press ▶. Each row: μ, the slope by the formula, the slope by the nudge.
+**Say:** the two columns agree to the third decimal; the rest is the h² of "The Derivative of a Square" (slide 24). A derivative worked out on paper is checked this way before a program uses it.
+**Ask:** where does the sign change? Between 25 and 26: at 25.275.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Too Many **Parameters**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact table-compact">
+
+## 📈 **Polynomials through the ten years**
+
+| Degree | Parameters | χ² | 2026 (°C) |
+| --- | --- | --- | --- |
+| 0 | 1 | 9.08 | 7.16 |
+| 1 | 2 | 8.56 | 6.85 |
+| 3 | 4 | 6.83 | 5.18 |
+| 5 | 6 | 4.03 | −1.42 |
+| 8 | 9 | 0.53 | 93.25 |
+| 9 | 10 | 0.00 | 306.66 |
+
+</div>
+
+<div class="stack-tight" style="margin-top:0;">
+
+<div class="card card-warning card-glass pad-compact">
+
+## 🎢 **Every term lowers χ²**
+
+and the forecast for 2026 goes wild.
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 🧵 **Degree 9**
+
+Ten parameters, ten points: χ² = 0, nothing left to test.
+
+</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** a polynomial of degree 9 has ten free numbers and passes through every point. It follows the weather of each year, not the climate, and its next value is nonsense.
+**Ask:** which model would you use for 2026? The constant or the line: their forecasts, 7.16 and 6.85, differ by less than one year's scatter.
+(~2 min)
 -->
 
 ---
@@ -3600,15 +3561,15 @@ hideInToc: true
 ---
 
 <MCQ
-  question="Which of the two can many GPU cores share out: the χ² of 87 552 hours, or the longest run of frost hours?"
+  question="Which of the two can many GPU cores share out: the sum of a million squares, or the longest run of heads in a million coin tosses?"
   :options="[
-    'The χ²: each term needs only its own hour',
+    'The sum of squares: each square needs only its own number',
     'The longest run: it is shorter',
     'Both alike',
     'Neither: a GPU cannot add'
   ]"
   :correct="0"
-  explanation="Each term of χ² uses one hour, so the terms can be computed at once and added in pairs. The run length of each hour needs the count of the hour before, so it runs one step after another."
+  explanation="Each square uses one number, so the squares can be computed at once and added in pairs. The run length at each toss needs the count of the toss before, so it runs one step after another."
 />
 ---
 hideInToc: true

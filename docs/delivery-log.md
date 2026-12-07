@@ -1615,3 +1615,30 @@ found and fixed.
   slide 34 (note), no forward reference in slide 35's note, "three things"
   (slide 60's note), °C in KaTeX (slides 28, 81).
 - The lecture page follows (slide 8's sum, the sensor, N^1.5).
+
+## 2026-12-07 · Lecture 9, hardware first and simpler
+
+**What happened:** the lecturer: "Review and simplify, first hardware, no
+'need for slides 2-4', then fitting then reproducibility".
+
+**Changed in response:**
+
+- The hardware part is slides 2–10, straight after the cover, and uses no
+  number from the weather log: eight numbers squared and added (173), the
+  longest run of heads in ten tosses (4), the eight numbers added in pairs
+  (31; a million numbers take 20 rounds). The quote, the weather log and the
+  question are slides 11–13, before the fitting part; the quote has a note.
+  The quiz on GPUs asks about a million squares and a million tosses.
+- Fitting, simpler: "The Slope of S by Formula and by Nudge" and the table
+  "Too Many Parameters" move to the start of For the Curious (slide 24
+  checks the derivative already; slide 46 now carries χ² = 0 and 8.56 and the
+  forecasts); "A Checklist for a Fit" is removed (it repeated slide 50);
+  slide 41 no longer repeats the one-σ range of slide 42.
+- Reproducibility: the environment comes before Git and the README, which
+  both name `environment.yml`.
+- The lecture is slides 1–61, about 109 min; For the Curious 62–115, the
+  quizzes 116–124. The lecture page is reordered and renumbered, its
+  hardware notes follow the new examples.
+- Decision taken without asking: slides 2–4 are moved, not deleted. The
+  weather log has to be introduced before the fit's first number, and the
+  question is answered on slide 51.
