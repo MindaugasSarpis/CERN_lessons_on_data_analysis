@@ -40,7 +40,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | central limit theorem | Means of many independent values come out Gaussian, whatever the values look like. | [Lecture 8, slide 44](lectures/lecture_8.md) |
 | CERN | The European Organization for Nuclear Research, near Geneva; it studies what matter is made of. | [Lecture 1, slide 56](lectures/lecture_1.md) |
 | checksum | A short number computed from every byte: the same bytes give the same digits. | [Lecture 4, slide 55](lectures/lecture_4.md) |
-| closed form | A formula for the best parameters, from the derivatives set to zero and solved. | [Lecture 9, slide 35](lectures/lecture_9.md) |
+| closed form | A formula for the best parameters, from the derivatives set to zero and solved. | [Lecture 9, slide 34](lectures/lecture_9.md) |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | [Lecture 7, slide 54](lectures/lecture_7.md) |
 | commit | A recorded version: every staged file, the commit before it, who, when and why. | [Lecture 6, slide 12](lectures/lecture_6.md) |
 | `conda` | A package manager and an environment manager: installs into one environment at a time. | [Lecture 4, slide 48](lectures/lecture_4.md) |
@@ -51,7 +51,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | correlation coefficient $r$ | How closely two columns follow a straight line, from −1 to +1: $r = s_{xy}/(s_x\, s_y)$. | [Lecture 8, slide 49](lectures/lecture_8.md) |
 | covariance | How two columns move together: $s_{xy} = \frac{1}{N-1} \sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y})$. | [Lecture 8, slide 48](lectures/lecture_8.md) |
 | `cp` | Copies a file into a folder, replacing one of the same name without asking. | [Lecture 3, slide 77](lectures/lecture_3.md) |
-| CPU | The processor that runs programs: a few fast cores, each running its own chain of different steps. | [Lecture 9, slide 6](lectures/lecture_9.md) |
+| CPU | The processor that runs programs: a few fast cores, each running its own chain of different steps. | [Lecture 9, slide 3](lectures/lecture_9.md) |
 | CSV | A plain-text table: one line per row, the values separated by commas. | [Lecture 1, slide 9](lectures/lecture_1.md); also [Lecture 2, slide 27](lectures/lecture_2.md) |
 
 ## D
@@ -101,14 +101,14 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | float32 | A float in 32 bits: 1 sign, 8 exponent, 23 mantissa; about 7 digits. | [Lecture 3, slide 50](lectures/lecture_3.md) |
 | `for` | Runs the block below it once for each item: `for t in temps:`. | [Lecture 5, slide 27](lectures/lecture_5.md) |
 | fork | Your own copy of someone else's repository on GitHub; you may push to it. | [Lecture 6, slide 52](lectures/lecture_6.md) |
-| FPGA | Field-programmable gate array: logic blocks wired by a loaded file into one computation, with the same delay every time. | [Lecture 9, slide 11](lectures/lecture_9.md) |
+| FPGA | Field-programmable gate array: logic blocks wired by a loaded file into one computation, with the same delay every time. | [Lecture 9, slide 8](lectures/lecture_9.md) |
 | function | A step written once with `def`, called by its name; `return` hands the result back. | [Lecture 5, slide 38](lectures/lecture_5.md) |
 
 ## G
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| Gaussian | A curve highest at its centre $\mu$, falling off symmetrically; $\sigma$ is its width. | [Lecture 8, slide 39](lectures/lecture_8.md); also [Lecture 9, slide 29](lectures/lecture_9.md) |
+| Gaussian | A curve highest at its centre $\mu$, falling off symmetrically; $\sigma$ is its width. | [Lecture 8, slide 39](lectures/lecture_8.md); also [Lecture 9, slide 28](lectures/lecture_9.md) |
 | `git add` | Copies a file, as it is saved now, into the staging area. | [Lecture 6, slide 12](lectures/lecture_6.md) |
 | `git clone` | Copies a remote to the laptop: every commit and every committed file. | [Lecture 6, slide 43](lectures/lecture_6.md) |
 | `git commit` | Keeps everything staged as one version, a commit; `-m` gives its message. | [Lecture 6, slide 12](lectures/lecture_6.md) |
@@ -121,7 +121,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | `git revert` | Adds a commit with the reverse change of another; safe for pushed commits. | [Lecture 6, slide 33](lectures/lecture_6.md) |
 | `git status` | Says which files are untracked (no version yet), changed or staged; changes nothing. | [Lecture 6, slide 15](lectures/lecture_6.md) |
 | `.gitignore` | A committed file of patterns, one per line, naming the files Git leaves out. | [Lecture 6, slide 22](lectures/lecture_6.md) |
-| GPU | Graphics processing unit: thousands of simple cores doing one step on many numbers at once; the numbers are copied to it first. | [Lecture 9, slide 6](lectures/lecture_9.md) |
+| GPU | Graphics processing unit: thousands of simple cores doing one step on many numbers at once; the numbers are copied to it first. | [Lecture 9, slide 3](lectures/lecture_9.md) |
 | `grep` | Keeps the lines that contain a text; `-c` counts them, `-v` keeps the others. | [Lecture 4, slide 29](lectures/lecture_4.md) |
 
 ## H
@@ -142,7 +142,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | `import` | Finds a module, runs it once and gives it a name. | [Lecture 5, slide 45](lectures/lecture_5.md) |
 | independent | When $B$ says nothing about $A$: $P(A \mid B) = P(A)$, so $P(A \text{ and } B) = P(A)\,P(B)$. | [Lecture 8, slide 32](lectures/lecture_8.md) |
 | information | What the symbols say once their kind, source, row and unit are known. | [Lecture 2, slide 7](lectures/lecture_2.md) |
-| intercept | The value of the line at x = 0: b̂ = 7.41 °C, the line in 2016. | [Lecture 9, slide 37](lectures/lecture_9.md) |
+| intercept | The value of the line at x = 0: b̂ = 7.41 °C, the line in 2016. | [Lecture 9, slide 36](lectures/lecture_9.md) |
 | interpreter | The program `python`, which carries out the lines one by one from the top. | [Lecture 5, slide 6](lectures/lecture_5.md) |
 
 ## J
@@ -166,7 +166,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | LHC | The Large Hadron Collider: CERN's 27 km ring, 100 m underground, where protons collide. | [Lecture 1, slide 57](lectures/lecture_1.md) |
 | library | Modules someone else wrote and tested, such as `statistics` and `math`, used with `import`. | [Lecture 5, slide 47](lectures/lecture_5.md) |
 | lie factor | The effect a figure shows ÷ the effect in its data (Tufte); honest between 0.95 and 1.05. | [Lecture 7, slide 26](lectures/lecture_7.md) |
-| likelihood | The densities of the values multiplied, as a function of the parameters: $L(\mu) = \prod_i p(y_i \mid \mu)$; maximum likelihood chooses the values that make L largest. | [Lecture 9, slide 67](lectures/lecture_9.md) |
+| likelihood | The densities of the values multiplied, as a function of the parameters: $L(\mu) = \prod_i p(y_i \mid \mu)$; maximum likelihood chooses the values that make L largest. | [Lecture 9, slide 66](lectures/lecture_9.md) |
 | `list` | Values in order, in square brackets; each has a position, counted from 0. | [Lecture 5, slide 13](lectures/lecture_5.md) |
 | logarithmic axis | An axis on which equal steps multiply the value: 1, 10, 100, 1000. | [Lecture 8, slide 27](lectures/lecture_8.md) |
 | logarithmic scale | An axis with 1, 10, 100, 1000 equally far apart; it has no zero. | [Lecture 7, slide 60](lectures/lecture_7.md) |
@@ -197,7 +197,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Term | Meaning | First on |
 | --- | --- | --- |
 | nominal | Categories with no order, such as cities or postcodes: counted, not averaged. | [Lecture 2, slide 22](lectures/lecture_2.md) |
-| normal equations | Both derivatives of χ² set to zero: two equations for a and b. | [Lecture 9, slide 36](lectures/lecture_9.md) |
+| normal equations | Both derivatives of χ² set to zero: two equations for a and b. | [Lecture 9, slide 35](lectures/lecture_9.md) |
 
 ## O
 
@@ -207,8 +207,8 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | open data | Data published so that anyone can check and reuse it, as CERN does. | [Lecture 1, slide 26](lectures/lecture_1.md) |
 | option | A dash and a letter that tell the program how to work: `-n 2`. | [Lecture 4, slide 13](lectures/lecture_4.md) |
 | ordinal | Categories with an order, such as grades from low to high: ranked, not averaged. | [Lecture 2, slide 22](lectures/lecture_2.md); also [Lecture 7, slide 27](lectures/lecture_7.md) |
-| out of date | A step whose output is older than one of its inputs: it must run again. | [Lecture 9, slide 61](lectures/lecture_9.md) |
-| overfitting | Fitting the noise: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 48](lectures/lecture_9.md) |
+| out of date | A step whose output is older than one of its inputs: it must run again. | [Lecture 9, slide 59](lectures/lecture_9.md) |
+| overfitting | Fitting the noise: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 46](lectures/lecture_9.md) |
 | overflow | A result too large for a fixed-width integer: it wraps around, with no error. | [Lecture 3, slide 48](lectures/lecture_3.md) |
 
 ## P
@@ -224,10 +224,10 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | pipe | In `A | B`, the standard output of `A` becomes the standard input of `B`. | [Lecture 4, slide 24](lectures/lecture_4.md) |
 | plain text | A file readable by eye that opens in any editor and any language. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | probability | The share of cases in which an event $A$ happened: $P(A) = n(A)/N$. | [Lecture 8, slide 26](lectures/lecture_8.md) |
-| probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | [Lecture 9, slide 29](lectures/lecture_9.md) |
+| probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | [Lecture 9, slide 28](lectures/lecture_9.md) |
 | proportional ink | A shaded area grows in proportion to its value: a circle's area, not its radius. | [Lecture 7, slide 72](lectures/lecture_7.md) |
 | provenance | Where data came from: source, licence, date, files, and what was done to it. | [Lecture 2, slide 35](lectures/lecture_2.md) |
-| pull | (count − fit) ÷ error bar; with a good fit about 2 in 3 lie within ±1. | [Lecture 7, slide 13](lectures/lecture_7.md); also [Lecture 9, slide 30](lectures/lecture_9.md) |
+| pull | (count − fit) ÷ error bar; with a good fit about 2 in 3 lie within ±1. | [Lecture 7, slide 13](lectures/lecture_7.md); also [Lecture 9, slide 29](lectures/lecture_9.md) |
 | pull request | A request for the owner to take a branch in, reviewed on GitHub. | [Lecture 6, slide 55](lectures/lecture_6.md) |
 
 ## Q
@@ -247,10 +247,10 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | remote | The same repository on another computer, such as GitHub; usually named `origin`. | [Lecture 6, slide 36](lectures/lecture_6.md) |
 | repository | The project folder together with its `.git` folder, which holds all the commits. | [Lecture 6, slide 14](lectures/lecture_6.md) |
 | reproducibility | Anyone can rebuild the result from the file as received, the code and the versions. | [Lecture 1, slide 8](lectures/lecture_1.md) |
-| residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | [Lecture 9, slide 44](lectures/lecture_9.md) |
+| residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | [Lecture 9, slide 43](lectures/lecture_9.md) |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | [Lecture 1, slide 27](lectures/lecture_1.md) |
 | `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | [Lecture 3, slide 77](lectures/lecture_3.md) |
-| rule | One step written down: its input files, its output file and the script that makes it. | [Lecture 9, slide 63](lectures/lecture_9.md) |
+| rule | One step written down: its input files, its output file and the script that makes it. | [Lecture 9, slide 60](lectures/lecture_9.md) |
 
 ## S
 
@@ -275,7 +275,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | standard output | What a program prints; `>` writes it into a file, emptying the file first. | [Lecture 4, slide 23](lectures/lecture_4.md) |
 | `str` | Text in quotes: a row of characters with positions counted from 0. | [Lecture 5, slide 9](lectures/lecture_5.md) |
 | sum sign Σ | Adds the term after it, once for each $i$: $\sum_{i=1}^{N} x_i = x_1 + x_2 + \dots + x_N$. | [Lecture 8, slide 16](lectures/lecture_8.md) |
-| systematic error | An error shared by many points, such as a sensor shift; χ² cannot see it. The statistical uncertainty is the ± from the scatter of the points, the one a fit gives. | [Lecture 9, slide 52](lectures/lecture_9.md) |
+| systematic error | An error shared by many points, such as a sensor shift; χ² cannot see it. The statistical uncertainty is the ± from the scatter of the points, the one a fit gives. | [Lecture 9, slide 50](lectures/lecture_9.md) |
 
 ## T
 
@@ -285,7 +285,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | text editor | A program that shows a file's characters and writes them back, nothing added. | [Lecture 2, slide 42](lectures/lecture_2.md) |
 | tidy table | One observation per row, one variable per column and one value per cell. | [Lecture 2, slide 23](lectures/lecture_2.md) |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | [Lecture 1, slide 8](lectures/lecture_1.md) |
-| trigger | Electronics and a computer farm that choose which LHC collisions are kept. | [Lecture 2, slide 11](lectures/lecture_2.md); also [Lecture 9, slide 12](lectures/lecture_9.md) |
+| trigger | Electronics and a computer farm that choose which LHC collisions are kept. | [Lecture 2, slide 11](lectures/lecture_2.md); also [Lecture 9, slide 9](lectures/lecture_9.md) |
 | two's complement | Negative numbers counted back from zero: in 4 bits, `1111` is −1. | [Lecture 3, slide 47](lectures/lecture_3.md) |
 | type | What a value is, `int`, `float`, `str` or `bool`; it decides what can be done. | [Lecture 5, slide 9](lectures/lecture_5.md) |
 
@@ -329,13 +329,13 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| Δχ² = 1 | Moving a fitted parameter by one σ raises χ² by 1 above its minimum. | [Lecture 9, slide 41](lectures/lecture_9.md) |
+| Δχ² = 1 | Moving a fitted parameter by one σ raises χ² by 1 above its minimum. | [Lecture 9, slide 40](lectures/lecture_9.md) |
 
 ## Χ
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| χ² | The sum of each point's distance to a curve, in error bars, squared; a fit makes it smallest. | [Lecture 7, slide 12](lectures/lecture_7.md); also [Lecture 9, slide 30](lectures/lecture_9.md) |
+| χ² | The sum of each point's distance to a curve, in error bars, squared; a fit makes it smallest. | [Lecture 7, slide 12](lectures/lecture_7.md); also [Lecture 9, slide 29](lectures/lecture_9.md) |
 
 ## 0–9 and symbols
 
