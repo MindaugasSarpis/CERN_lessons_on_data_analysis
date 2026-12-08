@@ -317,7 +317,7 @@ notes   = "Zoom from a desktop CPU die to its transistors, 2:22, narrated. Excer
 [[videos]]
 name    = "EUV_Lithography_IBM.mp4"
 profile = "web-h264"
-used_in = ["L09"]
+used_in = []  # replaced on slide 8 of Lecture 9 by EUV_Machine_3D.mp4 on 8 Dec 2026 (lecturer: "a better video showing in 3D the EUV machine")
 notes   = "How EUV lithography prints a chip, 1:37, narrated, whole video (no cut). IBM Research, 'How EUV lithography works' (2023-07-12), https://www.youtube.com/watch?v=RI3lCUEzSvE, YouTube licence CC BY. Shows wafers sawn from a silicon ingot, a laser turning tin droplets into plasma that emits EUV light, the mask, the mirrors that shrink the pattern onto the wafer, the photoresist and etch, repeated up to a hundred layers. The source has black bars top and bottom (content 1920x960): cropped to 1700x956 at (110,62) and scaled to 1920x1080 so it fills the frame."
 
 [[videos]]
@@ -400,3 +400,9 @@ name    = "Gradient_Descent_3B1B.mp4"
 profile = "web-h264"
 used_in = ["L09"]
 notes   = "Gradient descent in one variable, 0:56, narrated by Grant Sanderson. Excerpt of 3Blue1Brown, 'Gradient descent, how neural networks learn | Deep Learning Chapter 2' (2017-10-16, 20:33), https://www.youtube.com/watch?v=IHZwWFHWa-w, cut 5:59.6-6:55.4 (from 'Specifically, if you can figure out the slope of the function where you are' to 'that kind of helps you from overshooting'). Shows C(w) with several valleys: step left where the slope is positive, right where it is negative; the ball rolling downhill; different starts end in different local minima; steps proportional to the slope shrink near the bottom. Used under the 3Blue1Brown FAQ (https://www.3blue1brown.com/faq): clips under 60 seconds, added to in context, with clear on-screen credit and a link; so the excerpt stays under 60 s and carries a burned-in credit line at the lower right (Excerpt: 3Blue1Brown, \"Gradient descent, how neural networks learn\" (2017), youtube.com/watch?v=IHZwWFHWa-w; Noto Sans 26 px, grey). Do not lengthen it."
+
+[[videos]]
+name    = "EUV_Machine_3D.mp4"
+profile = "web-h264"
+used_in = ["L09"]
+notes   = "ASML's EUV lithography machine in 3D, 2:03, narrated. Excerpt of Branch Education, 'The $200M Machine that Prints Microchips: The EUV Photolithography System' (2025-08-30, 38:31; made with input from ASML, which sponsors a separate segment at 22:30-22:58, not in the excerpt), https://www.youtube.com/watch?v=B2482h_TNwg, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), cut 1:05.30-3:08.20 (from 'These are photolithography tools and they're the key to manufacturing microchips' to 'across the entire area of a 300 mm wafer'). Shows the machine from outside, then opened: a fab of lithography tools, the tools as nanoscale photocopiers of chip layers, the EUV system cut open, the photomask loaded, a 300 mm wafer placed on its carrier, EUV light carried by a chain of mirrors from the mask down to the wafer, the wafer stage stepping the design across the wafer at real-time speed (about 18 s for 100 copies). The tin-droplet light source is not in this part; the same video's 15:32-18:29 shows it (laser amplifiers, the tin droplets, the plasma, the collector mirror, the illuminator). Raw cut from the YouTube 1080p H.264 download (x264 CRF 16 + AAC 192k, 0.12 s fade in / 0.25 s fade out). Replaces EUV_Lithography_IBM.mp4 on slide 8 (lecturer, 8 Dec 2026: 'would like a better video showing in 3D the EUV machine')."

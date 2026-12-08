@@ -130,9 +130,10 @@ today, a FinFET, switching. The Intel 4004 of 1971 had 2 300 transistors;
 Apple's M2 Pro has 40 billion, Nvidia's B200 208 billion (slide 7). On an
 axis where each mark is ten times the one below, fifty years of doubling
 about every two years is a straight line: about 26 doublings. Chips are
-printed with light of 13.5 nm, made by a laser hitting droplets of tin,
-through a mask and a set of mirrors, layer after layer (slide 8, a video of
-IBM Research).
+printed with light of 13.5 nm, in machines made by one company, ASML: the
+video of slide 8 opens one, with the photomask, the mirrors that carry the
+light to the wafer, and the stage that steps one design about 100 times
+across a 300 mm wafer in 18 seconds.
 
 The CPU waits for numbers more often than it computes (slide 9). Close to
 it sits a little fast memory, farther away a lot of slow memory: a register
@@ -407,8 +408,9 @@ centre of the fit (design:
   does Computer Memory Work?* (2024) and *How do Graphics Cards Work?*
   (2024), on YouTube: the long versions of the videos of slides 4, 6, 10
   and 14.
-- **IBM Research**, *How EUV lithography works* (2023); **CERN**, the
-  Worldwide LHC Computing Grid (CERN Document Server);
+- **Branch Education**, *The EUV Photolithography System* (2025), made with
+  input from ASML; **CERN**, the Worldwide LHC Computing Grid (CERN
+  Document Server);
   **Google Quantum AI**, *Meet Willow* (2024); **3Blue1Brown**, *Gradient
   descent, how neural networks learn*: the videos of slides 8, 18, 21
   and 36.

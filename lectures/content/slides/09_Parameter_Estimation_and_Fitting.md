@@ -132,12 +132,12 @@ class: fill
 ---
 hideInToc: true
 ---
-<VideoPlayer src="EUV_Lithography_IBM.mp4" autoplay />
+<VideoPlayer src="EUV_Machine_3D.mp4" autoplay />
 
 <!--
-**Say:** how such a pattern is printed: light of 13.5 nm, made from tin droplets hit by a laser, through a mask and mirrors onto the wafer, layer after layer.
-**If asked:** IBM Research, "How EUV lithography works" (2023), CC BY.
-(~2 min)
+**Say:** ASML's EUV machine, opened: the photomask goes in, a 300 mm wafer goes onto its stage, mirrors carry the 13.5 nm light from the mask to the wafer, and the stage steps one design about 100 times across the wafer in 18 seconds.
+**If asked:** Branch Education, "The EUV Photolithography System" (2025), made with input from ASML, an excerpt; the tin-droplet light source is in another part of the same video.
+(~2.5 min)
 -->
 
 ---
