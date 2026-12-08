@@ -15,6 +15,9 @@
  *                     (default '' → '/<slug>/'; Pages uses '/<repo>')
  *     --only a,b      build only these slugs (landing still lists all)
  *     --include-drafts also build decks marked `draft: true` in decks.json
+ *     --all <dir>     also the page <out>/<dir>/ that links every deck, drafts
+ *                     built again into <out>/<dir>/<slug>/ (gen-landing.mjs, opts.all);
+ *                     the deploy build passes `--all all`
  *     --review        also build the draft decks into <out>/ataskaita/<slug>/ and
  *                     write the unlisted page <out>/ataskaita/index.html
  *                     (scripts/gen-review.mjs: the material for the report on
@@ -29,6 +32,7 @@ import { spawnSync } from 'node:child_process';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildLanding } from './build-landing.mjs';
+import { genLanding } from './gen-landing.mjs';
 import { genReview, REVIEW_DIR } from './gen-review.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +49,7 @@ const INCLUDE_DRAFTS = argv.includes('--include-drafts');
 // which is what the headless overflow checker needs. No landing page in this mode.
 const FLAT = argv.includes('--flat-base');
 const REVIEW = argv.includes('--review') && !FLAT;
+const ALL = FLAT ? '' : opt('--all', '');
 
 const manifest = JSON.parse(await readFile(join(CONTENT, 'decks.json'), 'utf8'));
 
@@ -65,6 +70,8 @@ if (!FLAT) await buildLanding(OUT, PREFIX);
 const buildDrafts = FLAT || INCLUDE_DRAFTS;
 const targets = manifest.decks.filter((d) => ONLY ? ONLY.has(d.slug) : (buildDrafts || !d.draft));
 // --review: the drafts again, under ataskaita/, for the unlisted report page
+// --all: the drafts again, under <dir>/, for the all-decks page
+const allTargets = ALL ? manifest.decks.filter((d) => d.draft && (!ONLY || ONLY.has(d.slug))) : [];
 const reviewTargets = REVIEW ? manifest.decks.filter((d) => d.draft && (!ONLY || ONLY.has(d.slug))) : [];
 const skipped = ONLY ? [] : manifest.decks.filter((d) => d.draft && !buildDrafts);
 if (skipped.length) console.log(`— skipping ${skipped.length} draft deck(s) (not deployed): ${skipped.map((d) => d.slug).join(', ')}`);
@@ -72,6 +79,7 @@ let failed = 0;
 const jobs = [
   ...targets.map((deck) => ({ deck, base: FLAT ? '/' : `${PREFIX}/${deck.slug}/`, outDir: join(OUT, deck.slug), review: false })),
   ...reviewTargets.map((deck) => ({ deck, base: `${PREFIX}/${REVIEW_DIR}/${deck.slug}/`, outDir: join(OUT, REVIEW_DIR, deck.slug), review: true })),
+  ...allTargets.map((deck) => ({ deck, base: `${PREFIX}/${ALL}/${deck.slug}/`, outDir: join(OUT, ALL, deck.slug), review: false })),
 ];
 for (const { deck, base, outDir, review } of jobs) {
   process.stdout.write(`\n▶ building ${deck.slug} (base ${base}) …\n`);
@@ -112,6 +120,11 @@ if (!FLAT) {
     else console.log('— workbook skipped (mkdocs failed — needs mkdocs-material; set $MKDOCS to a suitable mkdocs, or ignore locally)');
   }
   else console.log(`✓ workbook → ${join(OUT, 'workbook')}`);
+}
+
+if (ALL) {
+  await genLanding(manifest, OUT, PREFIX, { all: ALL });
+  console.log(`✓ ${ALL}/index.html (every deck; ${allTargets.length} draft deck(s) under ${ALL}/)`);
 }
 
 if (REVIEW) {
