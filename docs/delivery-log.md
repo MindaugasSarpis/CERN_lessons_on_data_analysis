@@ -1758,3 +1758,28 @@ curious' just make sure everything flows nicely".
   left the deck (the demos show their numbers).
 - The lecture is slides 1–80, about 148 min (HEAVY, above 145): the lecture
   page lists the videos and demos to leave out for two hours.
+
+## 2026-12-08 (night) · Lecture 9: three more demos, a 3D EUV video
+
+**What happened:** the lecturer: "Don't need slide 18" (the CERN Data Centre
+video); "Slide 8 EUV would like a better video showing in 3D the EUV
+machine"; of the proposed examples, "4 5 6 but make them self contained and
+understandable even without me have some slides leading up to it if needed",
+"then deploy".
+
+**Changed in response:**
+
+- Slide 8: ASML's EUV machine in 3D, a 2:03 excerpt of Branch Education's
+  "The EUV Photolithography System" (made with input from ASML); the tin
+  source is in another chapter (15:32–18:29) if wanted.
+- Amdahl's law: a slide with the formula worked on p = 95 % (7.74 on 12
+  cores, 19.98 on 16 384, at most 20), then `AmdahlLaw.vue`.
+- A trigger cut on LHCb data: a slide introducing the file (91 583 K⁻π⁺
+  candidates, mass and pT, CERN Open Data record 401), then
+  `TriggerCut.vue` (data `public/data/l09_d0_trigger.json` from
+  `figures/src/interactive_l09_trigger_data.py`): at pT > 6000 MeV/c, 4 % kept,
+  S/B 0.78 → 4.95, 89 % of the D⁰ lost.
+- Leaving one year out (`LeaveOneOut.vue`): without 2025 the slope is
+  +0.22 ± 0.90 per decade.
+- Each demo carries one line of instruction on screen. The lecture is slides
+  1–84, about 158 min (HEAVY); the lecture page lists what to leave out.
