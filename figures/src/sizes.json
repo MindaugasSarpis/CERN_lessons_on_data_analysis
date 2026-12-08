@@ -212,5 +212,7 @@
  "viz_trends_lincoln_temps_raw_smooth": [9.41, 3.56],
  "viz_uncertainty_ci_band": [5.07, 3.57],
  "viz_uncertainty_error_bars": [6.16, 4.26],
- "viz_uncertainty_hop_demo": [5.07, 3.57]
+ "viz_uncertainty_hop_demo": [5.07, 3.57],
+ "viz_workflows_pendulum_plot": [5.07, 4.48],
+ "viz_workflows_pendulum_plot_decimal_comma": [5.07, 4.48]
 }

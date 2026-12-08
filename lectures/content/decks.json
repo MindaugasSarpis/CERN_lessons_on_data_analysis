@@ -23,6 +23,7 @@
     {"slug": "10-classification-and-the-perceptron", "title": "Classification and the Perceptron", "block": "C", "srcs": ["10_Classification_and_the_Perceptron.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null},
     {"slug": "11-neurons-to-language-models", "title": "From Neurons to Language Models", "block": "C", "srcs": ["11_From_Neurons_to_Language_Models.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null},
     {"slug": "12-code-that-lasts", "title": "Code That Lasts", "block": "D", "srcs": ["12_Code_That_Lasts.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null},
+    {"slug": "13-reproducible-workflows", "title": "Reproducible Workflows & Automation", "block": "D", "srcs": ["13_Reproducible_Workflows.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null},
     {"slug": "14-concepts-of-data-analysis", "title": "Concepts of Data Analysis", "block": "E", "srcs": ["14_Concepts_of_Data_Analysis.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null},
     {"slug": "15-computing-infrastructure", "title": "Computing Infrastructure & HPC", "block": "E", "srcs": ["15_Computing_Infrastructure.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null},
     {"slug": "16-machine-learning", "title": "Machine Learning & AI", "block": "E", "srcs": ["16_Machine_Learning_and_AI.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null}
