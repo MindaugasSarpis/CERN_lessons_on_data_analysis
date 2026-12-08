@@ -386,7 +386,7 @@ notes   = "The ATLAS High-Level Trigger farm moved to LHC Point 8, 2:13, music a
 [[videos]]
 name    = "CERN_Data_Centre_Drone.mp4"
 profile = "web-h264"
-used_in = ["L09"]
+used_in = []  # cut from Lecture 9 on 8 Dec 2026 (lecturer: "Don't need slide 18")
 notes   = "A racing drone flies through the CERN Data Centre, 2:09, music, no narration. CERN-VIDEO-2017-014-001, 'On board a racing drone for a tour of the CERN Data Centre' (2017-05-05, 2:26), https://cds.cern.ch/record/2262336, (c) CERN 2017 (CERN Video Productions; director Mike Struik, camera Chad Nowak, edit Christoph M. Madsen), licence 'CERN' = CERN Terms of Use for Audiovisual Media (https://copyright.web.cern.ch: free for educational and informational use, credit CERN). Cut 0:00-2:09.0 (the closing credits removed; 1.5 s audio fade out). Shows the building, the store room, the rows of server racks and tape area, the cooling on the roof. Raw from the CDS 1080p.mp4 (H.264 1080p25)."
 
 [[videos]]
