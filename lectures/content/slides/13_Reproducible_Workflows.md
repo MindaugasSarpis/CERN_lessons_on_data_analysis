@@ -428,7 +428,7 @@ hideInToc: true
 
 <div class="card card-warning card-glass pad-compact mt-sm">
 
-## 📄 **`scripts/clean.py` of Lecture 12**
+## 📄 **`scripts/clean.py`, the file names in the code**
 
 ```python
 """Clean the pendulum table: data/raw -> data/processed."""
@@ -451,7 +451,7 @@ print(f"{len(df)} rows written to {OUT}")
 
 ## 🔁 **A second file arrives**
 
-Lecture 12 cleaned `pendulum_run2.csv` by editing `RAW` and `OUT`; the first file needs them edited back. Git records each edit as a change of the code, although the method did not change. File names are not part of the method: they are **arguments**, as for `clean_pendulum.py` of Lecture 4.
+`pendulum_run2.csv` means editing `RAW` and `OUT`, and Git records a change of the code though the method is the same. File names are **arguments**.
 
 </div>
 
@@ -526,7 +526,7 @@ hideInToc: true
 
 # **argparse**: Arguments with Names
 
-<div class="grid-2 mt-sm gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-sm gap-md" style="grid-template-columns: auto minmax(0, 1fr);">
 
 <div class="card card-primary card-glass pad-compact">
 
@@ -551,10 +551,9 @@ def main():
 
 ## 🔍 **Line by line**
 
-- `ArgumentParser` describes the command
-- `add_argument("raw")`: the first word after the script name
-- `parse_args()` reads `sys.argv` and returns `args.raw` and `args.out`
-- The cleaning itself is the function `clean()`
+- `ArgumentParser`: describes the command
+- `add_argument`: a word after the script name
+- `parse_args()`: reads `sys.argv`
 
 </div>
 
@@ -569,11 +568,12 @@ data/processed/pendulum.csv: 9 rows
 
 </div>
 
-<div class="note-text mt-sm"><code>float_format</code> keeps <code>17.90</code>, <code>lineterminator</code> sets LF everywhere: 97 bytes, SHA-256 <code>be05af03…</code>, as in the README of Lecture 4.</div>
-
 <!--
 Speaker: the two file names of the old script are now args.raw and args.out.
-Nothing else changed. Run the command, then run it with another output name.
+Nothing else changed; the cleaning itself is the function clean().
+float_format keeps 17.90, lineterminator sets LF everywhere: 97 bytes,
+SHA-256 be05af03..., on every system. add_argument("raw") names the first
+word after the script name; parse_args() returns args.raw and args.out. Run the command, then run it with another output name.
 Check the checksum live (zsh: shasum -a 256; PowerShell: Get-FileHash): the
 same be05af03 in both shells. (~3 min)
 -->
@@ -597,9 +597,7 @@ Clean the raw pendulum file: write a plain CSV table.
 positional arguments:
   raw         file as received
   out         cleaned CSV file to write
-
-options:
-  -h, --help  show this help message and exit
+...
 ```
 
 </div>
@@ -684,9 +682,7 @@ hideInToc: true
 ```python
 """Clean the raw pendulum file: write a plain CSV table."""
 import argparse
-
 import pandas as pd
-
 
 def clean(path):
     """Return the measurements in the raw file as a table."""
@@ -700,26 +696,24 @@ def clean(path):
 
 <div class="card card-secondary card-glass pad-compact">
 
-## 🧹 **The hand edits, as four lines**
+## 🧹 **The four hand edits**
 
-- `sep=";"` and `decimal=","`: the two replacements
-- `notna()`: the line with the mean goes
-- Two columns kept: `nr` goes
-- `astype`: the word `mean` made pandas read `length_cm` as text
-
-</div>
+- `sep`, `decimal`: the two replacements
+- `notna()`: drops the mean line
+- two columns: `nr` goes
+- `astype`: `length_cm` was text
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
-
-The function takes a path and returns a table. It does not print and it does not write a file. `main()` does those. A function that only computes can be called from anywhere: from `main()`, from the Python prompt, from a test.
-
 </div>
+
+<div class="note-text mt-sm"><code>clean()</code> takes a path, returns a table: no print, no file written. <code>main()</code> does those.</div>
 
 <!--
 Speaker: the four edits shown live in Lecture 2 with Find and Replace are now
-four lines that can be run again on the next file. Show raw.dtypes live: nr is
+four lines that can be run again on the next file. A function that only
+computes can be called from anywhere: from main(), from the Python prompt,
+from a test. The word mean made pandas read length_cm as text. Show raw.dtypes live: nr is
 float64, length_cm is text, t10_s is float64. (~3 min)
 -->
 
@@ -809,7 +803,6 @@ Help on function g_from_slope in module scripts.fit:
 
 g_from_slope(slope)
     Return g in m/s^2 from the slope of T^2 against L in s^2/m.
-
 >>> g_from_slope(4.0)
 9.869604401089358
 ```
@@ -820,18 +813,20 @@ g_from_slope(slope)
 
 ## ✍️ **One sentence**
 
-- The first statement of a function or a file, in triple quotes
-- It says what is returned, from what, in which units
-- The docstring of the file is the text of `--help`: `description=__doc__`
+- First statement, in triple quotes
+- What is returned, from what, in which units
+- The file's: the `--help` text
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">T = 2π√(L/g) gives T² = (4π²/g)·L. The slope of T² against L is 4π²/g, so g = 4π²/slope. A slope of 4 s²/m gives g = π² = 9.8696 m/s².</div>
+<div class="note-text mt-sm">T = 2π√(L/g) gives T² = (4π²/g)·L, so g = 4π²/slope; 4 s²/m gives g = π² = 9.8696 m/s².</div>
 
 <!--
-Speaker: the units are the part that is forgotten. Is the length in cm or in m?
+Speaker: a docstring is the first statement of a function or a file. The
+docstring of the file becomes the text of --help via description=__doc__.
+The units are the part that is forgotten. Is the length in cm or in m?
 The docstring says s^2/m, so metres. A wrong unit here is a factor of 100 in
 g. (~2 min)
 -->
@@ -1062,7 +1057,7 @@ hideInToc: true
 
 # Results as **Data**
 
-<div class="grid-2 mt-sm gap-md" style="grid-template-columns: 2fr 3fr;">
+<div class="grid-2 mt-sm gap-md" style="grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);">
 
 <div class="card card-primary card-glass pad-compact">
 
@@ -1077,11 +1072,21 @@ hideInToc: true
 }
 ```
 
-The fit writes its numbers into a file. Whoever needs them reads the file.
+</div>
+
+<div class="card card-info card-glass pad-compact">
+
+## 📄 **`scripts/report.py` reads it**
+
+```python
+g = f"{fit['g']:.2f} ± {fit['g_error']:.2f} m/s²"
+```
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+</div>
+
+<div class="card card-secondary card-glass pad-compact mt-sm">
 
 ## 👤 **For people: the end of `results/report.md`**
 
@@ -1096,25 +1101,11 @@ A straight-line fit of T² against L gives g = 9.84 ± 0.06 m/s².
 
 </div>
 
-</div>
-
-<div class="card card-info card-glass pad-compact mt-sm">
-
-## 📄 **`scripts/report.py` writes the table and the sentence**
-
-```python
-    g = f"{fit['g']:.2f} ± {fit['g_error']:.2f} m/s²"
-```
-
-```python
-    for row in table.itertuples():
-        lines.append(f"| {row.length_cm} | {row.t10_s:.2f} |")
-```
-
-</div>
-
 <!--
-Speaker: open results/report.md with the preview. It is the report.md of
+Speaker: the fit writes its numbers into a file; whoever needs them reads the
+file. report.py also writes the table, one line per row with
+lines.append(f"| {row.length_cm} | {row.t10_s:.2f} |"). Open results/report.md
+with the preview. It is the report.md of
 the project folder, now with its table and its last sentence written by a
 script. Nobody typed 9.84. (~2 min)
 -->
@@ -1260,7 +1251,7 @@ hideInToc: true
 
 <div class="card card-info card-glass pad-compact mt-sm">
 
-A **virtual environment** is a folder with its own `python` and its own packages. What is installed while it is active goes into that folder and nowhere else. Each project gets its own, named `.venv`, inside the project folder.
+A **virtual environment** is a folder, `.venv` in the project, with its own `python` and packages. What is installed while it is active goes there only.
 
 </div>
 
@@ -1287,7 +1278,7 @@ A **virtual environment** is a folder with its own `python` and its own packages
 …\analysis-project\.venv\Scripts\python.exe
 ```
 
-In both shells the prompt starts with `(.venv)`, and `python` is the one in the folder.
+The prompt starts with `(.venv)`.
 
 </div>
 
@@ -1295,7 +1286,7 @@ In both shells the prompt starts with `(.venv)`, and `python` is the one in the 
 
 ## 🖥️ **In VS Code**
 
-**Python: Select Interpreter** in the Command Palette, then the entry with `.venv`. New terminals then activate it as a rule. If the prompt does not show `(.venv)`, activate by hand. From here on the command is `python` on every system.
+**Python: Select Interpreter** in the Command Palette, then the entry with `.venv`. New terminals activate it.
 
 </div>
 
@@ -1303,7 +1294,9 @@ In both shells the prompt starts with `(.venv)`, and `python` is the one in the 
 
 <!--
 Speaker: venv comes with Python, nothing is installed for it. Create and
-activate live. which (zsh) and Get-Command (PowerShell) print where a program
+activate live. Each project gets its own .venv. If a VS Code terminal does not
+show (.venv), activate by hand; from here on the command is python on every
+system. which (zsh) and Get-Command (PowerShell) print where a program
 is found. If PowerShell answers that running scripts is disabled, the laptop
 has a stricter policy than the PowerShell 7 default:
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned, once. (~3 min)
@@ -1328,7 +1321,6 @@ Traceback (most recent call last):
     import pandas as pd
 ModuleNotFoundError: No module named 'pandas'
 pip install pandas matplotlib scipy pytest
-…
 Successfully installed contourpy-1.4.0 cycler-0.12.1 … scipy-1.18.1 six-1.17.0
 ```
 
@@ -1340,7 +1332,7 @@ Successfully installed contourpy-1.4.0 cycler-0.12.1 … scipy-1.18.1 six-1.17.0
 
 ## 🧪 **What the error shows**
 
-The same commands in both shells, with `(.venv)` in the prompt. The script never said that it needs pandas. On the old laptop pandas was there, so nobody noticed. The empty environment is the other laptop, tried out on this one.
+The script never said that it needs pandas. The empty environment is the other laptop, tried on this one.
 
 </div>
 
@@ -1348,14 +1340,16 @@ The same commands in both shells, with `(.venv)` in the prompt. The script never
 
 ## 🔢 **The packages pip adds**
 
-Each package names the packages it needs, and pip fetches those as well: NumPy for pandas, Pillow for Matplotlib. `pytest` is for the tests.
+pip also fetches what each one needs: NumPy for pandas, Pillow for Matplotlib.
 
 </div>
 
 </div>
 
 <!--
-Speaker: the traceback is the same one a colleague would send by e-mail. Here
+Speaker: the same commands in both shells, with (.venv) in the prompt. On the
+old laptop pandas was there, so nobody noticed. pytest is for the tests.
+The traceback is the same one a colleague would send by e-mail. Here
 it appears before the folder is sent. The line of pip install is shortened: it
 lists all 17 packages. (~2 min)
 -->
@@ -1375,17 +1369,12 @@ hideInToc: true
 ```text
 contourpy==1.4.0
 cycler==0.12.1
-fonttools==4.66.1
-iniconfig==2.3.0
-kiwisolver==1.5.1
+...
 matplotlib==3.11.2
 numpy==2.5.3
 packaging==26.3
 pandas==3.0.6
-pillow==12.3.0
-pluggy==1.6.0
-Pygments==2.21.0
-pyparsing==3.3.3
+...
 pytest==9.1.1
 python-dateutil==2.9.0.post0
 scipy==1.18.1
@@ -1398,9 +1387,8 @@ six==1.17.0
 
 ## 📌 **Pinned versions**
 
-- `pip freeze` prints every installed package with `==` and its exact version
-- `>` writes that list into a file
-- The versions are those of the day of the installation
+- `pip freeze`: every installed package, `==` its exact version
+- `>` writes the list into a file
 
 ## 🔁 **On another laptop**
 
@@ -1408,7 +1396,7 @@ six==1.17.0
 pip install -r requirements.txt
 ```
 
-In a new, active environment this installs the same 17 versions. It took 12 s here.
+In a new environment: the same 17 versions, in 12 s.
 
 ## 📁 **In Git, and not in Git**
 
@@ -1420,7 +1408,8 @@ In a new, active environment this installs the same 17 versions. It took 12 s he
 
 <!--
 Speaker: the file is the environment written as text. The folder .venv can be
-deleted at any time. Open requirements.txt in the editor: 17 lines. (~3 min)
+deleted at any time. Open requirements.txt in the editor: 17 lines; the
+versions are those of the day of the installation. (~3 min)
 -->
 
 ---
@@ -1620,7 +1609,7 @@ python scripts/plot.py data/processed/pendulum.csv results/pendulum_plot.png
 results/pendulum_plot.png: 9 points
 python scripts/fit.py data/processed/pendulum.csv config.json results/fit.json
 results/fit.json: g = 9.84 +- 0.06 m/s^2
-python scripts/report.py data/processed/pendulum.csv results/fit.json results/pendulum_plot.png results/report.md
+python scripts/report.py … results/fit.json results/pendulum_plot.png results/report.md
 results/report.md: 19 lines
 ```
 
@@ -1752,13 +1741,11 @@ hideInToc: true
 import os
 import subprocess
 import sys
-
 RAW = "data/raw/pendulum.csv"
 TABLE = "data/processed/pendulum.csv"
 PLOT = "results/pendulum_plot.png"
 FIT = "results/fit.json"
 REPORT = "results/report.md"
-
 # One line per stage: the script, what it reads, what it writes.
 STAGES = [
     ("scripts/clean.py", [RAW], TABLE),
@@ -1770,10 +1757,12 @@ STAGES = [
 
 </div>
 
-<div class="note-text mt-sm">The list is the diagram once more: four stages, each with its arrows in and its arrow out. Every stage script takes its inputs first and its output last, so one line of the table is enough to build its command.</div>
+<div class="note-text mt-sm">Each stage script takes its inputs first, its output last: one line builds its command.</div>
 
 <!--
 Speaker: this file sits at the top of the project folder, next to the README.
+The list is the diagram once more: four stages, each with its arrows in and
+its arrow out.
 Compare the four lines with the four commands two slides back: the same words,
 in a table. (~2 min)
 -->
@@ -1861,9 +1850,9 @@ for script, inputs, output in STAGES:
 ## 🔍 **The new pieces**
 
 - `[script] + inputs`: the script is a source too
-- `os.makedirs` creates `results/` if it is missing
-- `sys.executable` is the Python that runs this file: the one of the active environment
-- `subprocess.run` starts a command, given as a list of words, and waits for it
+- `os.makedirs`: creates `results/`
+- `sys.executable`: the active Python
+- `subprocess.run`: runs a command, waits
 
 </div>
 
@@ -1871,9 +1860,7 @@ for script, inputs, output in STAGES:
 
 ## 🚦 **The exit code decides**
 
-`done.returncode` is the exit code of the stage. If it is not 0, the loop stops: a stage that failed must not be followed by stages that read its output.
-
-`flush=True` prints the line at once, so the lines appear in the order of the stages.
+`done.returncode` is the exit code of the stage. If it is not 0, the loop stops: no later stage reads the output of a failed one.
 
 </div>
 
@@ -1881,8 +1868,9 @@ for script, inputs, output in STAGES:
 
 <!--
 Speaker: the command list is exactly sys.argv of the stage. For the fit it is
-python, scripts/fit.py, the table, config.json, fit.json. The whole file has 40
-lines. (~3 min)
+python, scripts/fit.py, the table, config.json, fit.json. flush=True prints
+the line at once, so the lines appear in the order of the stages. The whole
+file has 40 lines. (~3 min)
 -->
 
 ---
@@ -1965,7 +1953,7 @@ hideInToc: true
 
 # The Proof: Delete and **Rebuild**
 
-<div class="grid-2 mt-sm gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-sm gap-md" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);">
 
 <div class="card card-primary card-glass pad-compact">
 
@@ -1973,7 +1961,7 @@ hideInToc: true
 
 ```text
 % rm -r data/processed results
-PS> Remove-Item -Recurse data/processed, results
+PS> rm -r data/processed, results
 python run_all.py
 data/processed/pendulum.csv: 9 rows
 results/pendulum_plot.png: 9 points
@@ -1990,9 +1978,9 @@ nothing to commit, working tree clean
 
 ## 🔍 **What Git has just checked**
 
-- The three results were committed before
-- After the rebuild Git finds no difference: every file has the same bytes as before
-- The picture too, because the versions are pinned
+- The results were committed before
+- After the rebuild: the same bytes
+- The picture too: versions pinned
 
 ## 🔢 **The same check by checksum**
 
@@ -2002,7 +1990,7 @@ PS> (Get-FileHash results/report.md).Hash
 1bf0d728…fb3f
 ```
 
-The same digits before and after, in both shells; PowerShell writes them in upper case.
+Equal before and after, in both shells.
 
 </div>
 
@@ -2010,7 +1998,7 @@ The same digits before and after, in both shells; PowerShell writes them in uppe
 
 <div class="card card-info card-glass pad-compact mt-sm">
 
-✅ The answer to the paper at the start: one line, the same in both shells, `python run_all.py`. Anything in `data/processed` and `results` can be deleted; nothing in `data/raw`, `scripts` or `config.json` can.
+✅ The answer to the paper at the start: `python run_all.py`. `data/processed` and `results` can be deleted; `data/raw`, `scripts` and `config.json` cannot.
 
 </div>
 
@@ -2018,7 +2006,9 @@ The same digits before and after, in both shells; PowerShell writes them in uppe
 Speaker: this is the acceptance test of the whole lecture. Do it live, in the
 shell of your laptop, and set it beside the lists on the board. Lines after
 the delete are the same in both shells; git status --short between the delete
-and the rebuild lists the three results as D, deleted. (~3 min)
+and the rebuild lists the three results as D, deleted. In PowerShell rm is
+Remove-Item and -r is -Recurse. PowerShell writes the
+checksum in upper case. (~3 min)
 -->
 
 ---
@@ -2027,23 +2017,25 @@ hideInToc: true
 
 # **Make**: the Rule in a Makefile
 
-<div class="grid-2 mt-sm gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-sm gap-md" style="grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);">
 
 <div class="card card-primary card-glass pad-compact">
 
 ## 📄 **`Makefile`**
 
 ```makefile
+RAW    = data/raw/pendulum.csv
 TABLE  = data/processed/pendulum.csv
 PLOT   = results/pendulum_plot.png
 FIT    = results/fit.json
 REPORT = results/report.md
 
 $(REPORT): $(TABLE) $(FIT) $(PLOT) scripts/report.py
-	python scripts/report.py $(TABLE) $(FIT) $(PLOT) $(REPORT)
+	python scripts/report.py $(TABLE) $(FIT) \
+	    $(PLOT) $(REPORT)
 
-$(TABLE): data/raw/pendulum.csv scripts/clean.py
-	python scripts/clean.py data/raw/pendulum.csv $(TABLE)
+$(TABLE): $(RAW) scripts/clean.py
+	python scripts/clean.py $(RAW) $(TABLE)
 
 $(PLOT): $(TABLE) scripts/plot.py
 	python scripts/plot.py $(TABLE) $(PLOT)
@@ -2059,9 +2051,8 @@ $(FIT): $(TABLE) config.json scripts/fit.py
 ## 🔍 **One rule per file**
 
 - Before the colon: the file to make
-- After it: the files it is made from
+- After it: its sources
 - Below, after a **Tab**: the command
-- `make` builds the first rule and whatever it needs, by the rule of the file times
 
 ```text
 % touch scripts/plot.py
@@ -2070,16 +2061,17 @@ python scripts/plot.py …
 python scripts/report.py …
 ```
 
-On macOS, in zsh. `make -n` prints the commands without running them.
+`make -n` prints the commands, runs nothing. Spaces in place of the Tab: `*** missing separator.  Stop.`
 
 </div>
 
 </div>
-
-<div class="note-text mt-sm">Make was written at Bell Labs in 1976 to rebuild programs from their source files. A file with data is rebuilt by the same rule. Spaces in place of the Tab give <code>*** missing separator.  Stop.</code></div>
 
 <!--
-Speaker: the Makefile and run_all.py say the same thing. Run on the same
+Speaker: make builds the first rule and whatever it needs, by the rule of the
+file times. Make was written at Bell Labs in 1976 to rebuild programs from
+their source files; a file with data is rebuilt by the same rule. The
+make -n run is on macOS, in zsh. The Makefile and run_all.py say the same thing. Run on the same
 project, make produced the same four files with the same checksums. touch sets
 the time of a file to now without changing it. (~3 min)
 -->
@@ -2139,17 +2131,18 @@ says nothing about whether the result is right. (~1 min)
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # A Wrong Result That Ran **Without an Error**
 
-<div class="grid-2 mt-sm gap-md">
+<div class="fig-fill grid-2 mt-sm gap-md">
 
 <div class="card card-success card-glass pad-compact">
 
 ## ✅ **`clean.py` as it is**
 
-<img src="/figures/workflows_pendulum_plot.png" alt="Time of 10 swings against length: nine points on a curve that flattens" style="max-height: 11.5rem; margin: 0 auto; display: block; border-radius: 4px;">
+<img class="fig" src="/figures/viz_workflows_pendulum_plot.svg" alt="Time of 10 swings against length: nine points on a curve that flattens">
 
 </div>
 
@@ -2157,27 +2150,7 @@ hideInToc: true
 
 ## ❌ **`decimal=","` left out**
 
-<img src="/figures/workflows_pendulum_plot_decimal_comma.png" alt="The same plot with the times read as text: nine points on a straight line" style="max-height: 11.5rem; margin: 0 auto; display: block; border-radius: 4px;">
-
-</div>
-
-</div>
-
-<div class="grid-2 mt-sm gap-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 🔍 **What happened**
-
-Without `decimal=","` pandas reads `9,02` as text. `clean.py` ends with exit code 0 and writes `20,"9,02"`. `plot.py` ends with exit code 0 too: Matplotlib places texts at equal steps, in the order they come.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 💥 **Where it is noticed**
-
-Two stages later, in `fit.py`: `TypeError: unsupported operand type(s) for /: 'str' and 'int'`. The message names neither the comma nor `clean.py`. With a plot as the last stage, nothing would have been noticed.
+<img class="fig" src="/figures/viz_workflows_pendulum_plot_decimal_comma.svg" alt="The same plot with the times read as text: nine points on a straight line">
 
 </div>
 
@@ -2186,7 +2159,41 @@ Two stages later, in `fit.py`: `TypeError: unsupported operand type(s) for /: 's
 <!--
 Speaker: let the room look at the right-hand picture first and ask what is
 wrong. The points lie on a straight line, and T grows as the square root of L.
-The labels of the y axis give it away: 9,02 and 11,05 are texts. (~3 min)
+The labels of the y axis give it away: 9,02 and 11,05 are texts. (~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Times Read as **Text**
+
+<div class="grid-2 mt-sm gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## 🔍 **What happened**
+
+- pandas reads `9,02` as text
+- `clean.py`: exit code 0, writes `20,"9,02"`
+- `plot.py`: exit code 0; Matplotlib places texts at equal steps, in the order they come
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 💥 **Where it is noticed**
+
+- Two stages later, in `fit.py`: `TypeError: unsupported operand type(s) for /: 'str' and 'int'`
+- The message names neither the comma nor `clean.py`
+
+</div>
+
+</div>
+
+<!--
+Speaker: every stage ended with exit code 0, so run_all.py went on. With a
+plot as the last stage, nothing would have been noticed. (~1 min)
 -->
 
 ---
@@ -2308,9 +2315,7 @@ python -m pytest
 platform darwin -- Python 3.13.9, pytest-9.1.1, pluggy-1.6.0
 rootdir: …/analysis-project
 collected 3 items
-
 tests/test_clean.py ...                                                  [100%]
-
 ============================== 3 passed in 0.21s ===============================
 ```
 
@@ -2322,10 +2327,10 @@ tests/test_clean.py ...                                                  [100%]
 
 ## 🔍 **What pytest does**
 
-- It looks through the project for files named `test_*.py`
-- It runs every function named `test_*`
-- One dot per test that passed
-- It ends with exit code 0 if all passed, and 1 if a test failed
+- Finds the files `test_*.py`
+- Runs every function `test_*`
+- One dot per test passed
+- Exit code 0 if all passed, 1 if not
 
 </div>
 
@@ -2333,14 +2338,14 @@ tests/test_clean.py ...                                                  [100%]
 
 ## ⌨️ **`python -m pytest`, from the project folder**
 
-`pytest` was installed with pip into the environment. `python -m pytest` runs it with the project folder on the search path of `import`, so `from scripts.clean import …` is found. The bare command `pytest` ends here with `No module named 'scripts'`.
+The project folder is on the search path of `import`, so `from scripts.clean import …` is found. The bare `pytest`: `No module named 'scripts'`.
 
 </div>
 
 </div>
 
 <!--
-Speaker: run it. Three dots, 0.21 seconds. From now on this is typed after
+Speaker: pytest was installed with pip into the environment. Run it. Three dots, 0.21 seconds. From now on this is typed after
 every change of clean.py. VS Code shows the same tests under the flask icon of
 the Activity Bar. (~2 min)
 -->
@@ -2411,49 +2416,42 @@ hideInToc: true
 
 # Floats in a **Test**
 
-<div class="grid-2 mt-md gap-md">
-
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-warning card-glass pad-compact mt-sm">
 
 ## ❌ **Compared with `==`**
 
 ```python
-    period = table["t10_s"].iloc[0] / 10
-    assert period == 0.902
+period = table["t10_s"].iloc[0] / 10
+assert period == 0.902
 ```
 
 ```text
 E   assert np.float64(0.9019999999999999) == 0.902
 ```
 
-9.02 has no exact float, and neither has 0.902. The division gives the float next to the one that `0.902` is stored as.
+Neither 9.02 nor 0.902 has an exact float: the division lands on the neighbour of `0.902`.
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-success card-glass pad-compact mt-sm">
 
 ## ✅ **Compared with a tolerance**
 
 ```python
-    period = table["t10_s"].iloc[0] / 10
-    assert period == pytest.approx(0.902)
+assert period == pytest.approx(0.902)
 ```
 
-`pytest.approx(0.902)` stands for 0.902 ± 9.0 × 10⁻⁷: one part in a million. The test passes. The file needs `import pytest` at its top.
+`pytest.approx(0.902)`: 0.902 ± 9.0 × 10⁻⁷, one part in a million. The test passes.
 
 </div>
 
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-A number that was **computed** is compared with a tolerance. The 9.02 of the first test was only read from the file: for all nine times of the table the float that was read equals the float that is typed, and `==` holds. A wider tolerance is written as `pytest.approx(9.81, abs=0.06)`.
-
-</div>
+<div class="note-text mt-sm">A <strong>computed</strong> number is compared with a tolerance; a wider one: <code>pytest.approx(9.81, abs=0.06)</code>.</div>
 
 <!--
-Speaker: this is 0.1 + 0.2 from the lecture on how computers work, met in the
-room's own data. The first period of the table is the example. (~2 min)
+Speaker: this is 0.1 + 0.2 again, met in the room's own data. The file needs
+import pytest at its top. The 9.02 of the first test was only read from the
+file: for all nine times of the table the float that was read equals the
+float that is typed, and == holds. The first period of the table is the example. (~2 min)
 -->
 
 ---
@@ -2462,7 +2460,7 @@ hideInToc: true
 
 # A Test with a **Known Answer**
 
-<div class="grid-2 mt-sm gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-sm gap-md" style="grid-template-columns: auto minmax(0, 1fr);">
 
 <div class="card card-primary card-glass pad-compact">
 
@@ -2470,21 +2468,13 @@ hideInToc: true
 
 ```python
 import math
-
 import numpy as np
 import pytest
-
 from scripts.fit import fit_g, g_from_slope
-
-
-def test_g_from_slope():
-    # T^2 = (4 pi^2 / g) L: the slope 4 s^2/m belongs to g = pi^2
-    assert g_from_slope(4.0) == pytest.approx(math.pi**2)
-
-
+...
 def test_fit_recovers_known_g():
-    length = np.array([0.2, 0.4, 0.6, 0.8, 1.0])     # m
-    period = 2 * math.pi * np.sqrt(length / 9.81)     # s, no noise
+    length = np.array([0.2, 0.4, 0.6, 0.8, 1.0])   # m
+    period = 2 * math.pi * np.sqrt(length / 9.81)  # s, no noise
     g, g_error = fit_g(length, period)
     assert g == pytest.approx(9.81)
 ```
@@ -2495,13 +2485,12 @@ def test_fit_recovers_known_g():
 
 ## 🎯 **Data made from the answer**
 
-- The second test builds five periods from the formula, with g = 9.81 put in
-- The fit must give 9.81 back
-- It gives 9.809999983527122, and `approx` accepts it
+- Five periods from the formula, with g = 9.81 put in
+- The fit gives 9.809999983527122; `approx` accepts it
 
-## 🔍 **What this shows**
+## 🔍 **Not tested here**
 
-`fit_g` returns the g that was put into the data. A mistake in that function would show here. The division by 100 and by the number of swings is in `main()`, which this test does not call.
+The division by 100 and by the number of swings, in `main()`
 
 </div>
 
@@ -2510,7 +2499,10 @@ def test_fit_recovers_known_g():
 <div class="note-text mt-sm">Both files together: <code>5 passed in 0.49s</code>.</div>
 
 <!--
-Speaker: this is how fits are checked in particle physics as well: simulated
+Speaker: the ... hides the first test of the file, test_g_from_slope: the
+slope 4 s^2/m belongs to g = pi^2. fit_g returns the g that was put into the
+data; a mistake in that function would show here. This is how fits are
+checked in particle physics as well: simulated
 events with a known mass go through the same code as the data, and the code
 must return that mass. (~3 min)
 -->
@@ -2628,7 +2620,7 @@ hideInToc: true
 
 # What Goes into **Git**
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-md gap-md" style="grid-template-columns: 2fr 1fr;">
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
@@ -2637,9 +2629,9 @@ hideInToc: true
 | Files | In Git | Reason |
 | --- | --- | --- |
 | `scripts/`, `tests/`, `run_all.py`, `config.json` | yes | written by hand |
-| `requirements.txt`, `README.md`, `.vscode/extensions.json` | yes | by hand, or by `pip freeze` |
-| `data/raw/pendulum.csv` | yes | 130 bytes, and ours to share |
-| `results/` | yes, when small | `git status` checks a rebuild |
+| `requirements.txt`, `README.md`, `.vscode/extensions.json` | yes | by hand or `pip freeze` |
+| `data/raw/pendulum.csv` | yes | 130 bytes, ours to share |
+| `results/` | if small | `git status` checks a rebuild |
 | `data/processed/` | no | rebuilt by one command |
 | `.venv/`, `__pycache__/`, `.pytest_cache/` | no | 300 MB, tied to one folder |
 
@@ -2656,9 +2648,7 @@ __pycache__/
 data/processed/
 ```
 
-One pattern per line. Git does not list these files as untracked and does not add them.
-
-A raw file that is large, or not yours to pass on, stays out as well. The README then says where to fetch it and gives its checksum.
+One pattern per line: Git neither lists nor adds these files.
 
 </div>
 
@@ -2667,7 +2657,9 @@ A raw file that is large, or not yours to pass on, stays out as well. The README
 <!--
 Speaker: the rule is short: what a person wrote goes in, what a command can
 make again stays out. The small results are the exception, kept as the record
-to compare a rebuild with. (~2 min)
+to compare a rebuild with. A raw file that is large, or not yours to pass on,
+stays out as well; the README then says where to fetch it and gives its
+checksum. (~2 min)
 -->
 
 ---
@@ -2676,7 +2668,7 @@ hideInToc: true
 
 # The README's **How to Rebuild**, for the Pipeline
 
-<div class="grid-2 mt-sm gap-md" style="grid-template-columns: 2fr 3fr;">
+<div class="grid-2 mt-sm gap-md" style="grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);">
 
 <div class="card card-secondary card-glass pad-compact">
 
@@ -2685,7 +2677,7 @@ hideInToc: true
 ```md
 1. The cleaned pendulum table,
    97 bytes, SHA-256 `be05af03…`:
-   `python scripts/clean_pendulum.py …`
+   `python scripts/clean_pendulum.py`
 2. `D0_valid.csv`: one line
    per shell
 ```
@@ -2701,7 +2693,8 @@ Right for one script. Four stages would need four lines in the right order, and 
 ```md
 ## How to rebuild
 
-Needs Python 3.13. Once, in the project folder:
+Needs Python 3.13.
+Once, in the project folder:
 
 - zsh: `python3 -m venv .venv`, then
   `source .venv/bin/activate`
@@ -2709,8 +2702,8 @@ Needs Python 3.13. Once, in the project folder:
   `.venv\Scripts\Activate.ps1`
 - Both: `pip install -r requirements.txt`
 
-Every time: `python run_all.py`. The cleaned
-table: 97 bytes, SHA-256 `be05af03…`.
+Every time: `python run_all.py`.
+Table: 97 bytes, SHA-256 `be05af03…`.
 ```
 
 </div>
@@ -2719,7 +2712,7 @@ table: 97 bytes, SHA-256 `be05af03…`.
 
 <div class="card card-info card-glass pad-compact mt-sm">
 
-🧪 The test of Lecture 4, run again: a fresh copy, the lines of one shell and nothing else. `5 passed`, four stages, and `report.md` with the checksum `1bf0d728…` in zsh and in PowerShell. The section passes when someone else follows it on another laptop without asking a question.
+🧪 Tested on a fresh copy, with the lines of one shell only: `5 passed`, four stages, `report.md` with the checksum `1bf0d728…` in zsh and in PowerShell.
 
 </div>
 
@@ -2727,7 +2720,8 @@ table: 97 bytes, SHA-256 `be05af03…`.
 Speaker: the section of Lecture 4 named one script and its checksum. The
 pipeline replaces its first line; the D0 line stays below it. On a fresh copy
 the first run of the tests took 5 s, the next 0.5 s. A fresh git clone, built
-this way, ends with git status clean. (~2 min)
+this way, ends with git status clean. The section passes when someone else
+follows it on another laptop without asking a question. (~2 min)
 -->
 
 ---
@@ -2765,12 +2759,8 @@ jobs:
 ## 🤖 **A server follows the README**
 
 - After every `git push`, GitHub starts a fresh Linux machine
-- It takes a copy of the project, installs Python 3.13, and runs the two lines of How to rebuild that both shells share
-- If a command ends with an exit code other than 0, the commit is marked with a red cross
-
-## 🎯 **What it is for**
-
-The fresh-copy test of How to rebuild, done by a machine after every push, without anyone remembering to do it.
+- It copies the project, installs Python 3.13, runs the two lines of How to rebuild
+- An exit code other than 0: a red cross on the commit
 
 </div>
 
@@ -2779,8 +2769,9 @@ The fresh-copy test of How to rebuild, done by a machine after every push, witho
 <div class="note-text mt-sm">This is <strong>GitHub Actions</strong>. It needs the project on GitHub. GitLab has the same service with a file named <code>.gitlab-ci.yml</code>.</div>
 
 <!--
-Speaker: the name says it: every change is integrated and checked at once, not
-at the end. The file is YAML, a format like JSON with indentation in place of
+Speaker: the fresh-copy test of How to rebuild, done by a machine after every
+push, without anyone remembering to do it. The name says it: every change is
+integrated and checked at once, not at the end. The file is YAML, a format like JSON with indentation in place of
 braces. (~2 min)
 -->
 
@@ -2804,7 +2795,7 @@ RUN pip install -r requirements.txt
 CMD ["python", "run_all.py"]
 ```
 
-A **container image** is a file with a small Linux system, Python, the packages and the project in it. `docker build` makes it from these five lines, and `docker run` starts it on any computer that has Docker.
+A **container image**: a small Linux system with Python, the packages and the project. `docker build` makes it, `docker run` starts it wherever Docker is.
 
 </div>
 
@@ -2818,21 +2809,18 @@ A **container image** is a file with a small Linux system, Python, the packages 
 
 ## ⚖️ **What it costs**
 
-Docker has to be installed first. An image holds a whole system: the packages of this project alone are 300 MB. For four Python scripts, `requirements.txt` is enough.
+Docker must be installed; the image holds a whole system: 300 MB for this project's packages alone.
 
 </div>
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
-
-The layers so far: the code in Git, the packages in `requirements.txt`, Python itself in the README or in `environment.yml`. A container fixes the layer below them, the operating system.
-
-</div>
+<div class="note-text mt-md">Code in Git, packages in <code>requirements.txt</code>, Python in the README: a container fixes the layer below, the operating system.</div>
 
 <!--
 Speaker: named so that the word is known when it comes up. Nobody needs it for
-a project of four scripts. This Dockerfile is shown as an example and was not
+a project of four scripts: for four Python scripts, requirements.txt is
+enough. This Dockerfile is shown as an example and was not
 built for the slides. (~2 min)
 -->
 

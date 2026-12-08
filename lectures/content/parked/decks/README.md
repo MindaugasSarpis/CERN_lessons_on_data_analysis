@@ -10,19 +10,20 @@ into `decks.json` at its place, move its workbook pages back from
 `pnpm qa --only <slug>` and `pnpm timing:check`.
 
 Earlier parked decks (before 1 December 2026): `08_Python_for_Data_and_NumPy.md`,
-`09_Probability_and_Statistics.md`, `12_Pandas_and_Data_Cleaning.md`,
-`13_Reproducible_Workflows.md` (no entries kept).
+`09_Probability_and_Statistics.md`, `12_Pandas_and_Data_Cleaning.md`
+(no entries kept). `13_Reproducible_Workflows.md` is back in `slides/` (below).
 
 ## Back on 8 December 2026, on the all-decks page only
 
-Lectures 10, 11, 12, 14, 15 and 16 are in `decks.json` again
+Lectures 10, 11, 12, 13, 14, 15 and 16 are in `decks.json` again
 with `"draft": true, "allOnly": true, "seminar": null`, their files back in
 `lectures/content/slides/`: built under `<site>/all/<slug>/` and listed on the
 page `<site>/all/` only, not on the course page, the ☰ menu or the workbook
 (lecturer, 8 Dec 2026: "Want a separate url (page) with all of the slides
 released"; "I mean all 16 weeks"). Their glossaries and workbook pages stay
-parked. 13, Reproducible Workflows, follows once its seven overflowing slides
-and two bitmap plots are fixed. The sections below are the entries as they were on 1 December.
+parked. 13, Reproducible Workflows, came back the same day, once its
+overflowing slides were cut and its two bitmap plots redrawn as SVG
+(`figures/src/workflows.py`). The sections below are the entries as they were on 1 December.
 
 ## Parked on 1 December 2026
 
