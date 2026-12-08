@@ -297,17 +297,6 @@ class: fill
 ---
 hideInToc: true
 ---
-<VideoPlayer src="CERN_Data_Centre_Drone.mp4" autoplay />
-
-<!--
-**Say:** where the kept collisions go: the CERN Data Centre, rows of servers and disks, cooled from the roof.
-**If asked:** CERN, CERN-VIDEO-2017-014-001, © CERN.
-(~2.5 min)
--->
-
----
-hideInToc: true
----
 <VideoPlayer src="WLCG_Grid_Live.mp4" autoplay />
 
 <!--

@@ -18,41 +18,40 @@ leave to the spoken word.
 
 ## What the lecture covers
 
-1. **Part 1 · Hardware** (slides 2–23): the main parts of a computer and a
+1. **Part 1 · Hardware** (slides 2–22): the main parts of a computer and a
    laptop opened down to its processor (video); transistors and logic gates,
    one transistor switching (video), transistors per chip 1971–2024, how
    chips are printed (video); the memory hierarchy (demo) and one bit of RAM
    (video); a laptop CPU and a graphics card, a CPU and a GPU painting a
    picture (video); parallel and sequential work, a GPU against a CPU
    (video), a sum in parallel (demo); the FPGA; the trigger chains of ATLAS,
-   CMS and LHCb, the CERN Data Centre and the grid (videos); four kinds of
-   chips; current directions in hardware, a quantum chip (video); a quick
+   CMS and LHCb, the grid (video); four kinds of chips; current directions in hardware, a quantum chip (video); a quick
    check.
-2. **Part 2 · Fitting** (slides 24–69):
-   - the data: an hourly weather log and its yearly means (slides 25–27);
+2. **Part 2 · Fitting** (slides 23–68):
+   - the data: an hourly weather log and its yearly means (slides 24–26);
    - one parameter, four values: the misses, the sum of squared misses, S
      against μ (demo), the derivative (demo) and the derivative of a square
-     (slides 28–34);
+     (slides 27–33);
    - gradient descent: the update rule, a short video, the step size (demo),
-     the minimum of S is the mean (slides 35–40);
+     the minimum of S is the mean (slides 34–39);
    - fitting a line: two models, two trial lines, gradient descent for two
      parameters, the descent path on the surface of S(a, b) (the main demo),
-     the same descent on the data, the least-squares line (slides 41–48);
+     the same descent on the data, the least-squares line (slides 40–47);
    - a second example: the D⁰ meson at LHCb and gradient descent on its peak
-     (demo), where the starting values decide (slides 49–50);
+     (demo), where the starting values decide (slides 48–49);
    - the uncertainty of the slope: error bars, σ, the Gaussian, the pull and
      χ², χ² of a trial line (demo), χ² around its minimum (demo), intervals
-     of the slope (slides 51–60);
+     of the slope (slides 50–59);
    - residuals: the residuals of the line, overfitting (demo), when to add a
-     parameter, what residuals show (slides 61–66);
+     parameter, what residuals show (slides 60–65);
    - the result: reporting a fit, the trend of the ten years and how many
-     years it needs (demo) (slides 67–69).
-3. **Automation** (slides 70–79): the analysis as a chain of files;
+     years it needs (demo) (slides 66–68).
+3. **Automation** (slides 69–78): the analysis as a chain of files;
    `rebuild.sh`; rebuild and compare; the environment file; what goes into
    Git; the README; out-of-date steps (demo); the chain as rules.
-4. **Recap** (slide 80) and **Check Yourself** (slides 81–89).
+4. **Recap** (slide 79) and **Check Yourself** (slides 80–88).
 
-Eight **Quick Check** slides (23, 34, 40, 48, 56, 60, 65 and 78) ask the
+Eight **Quick Check** slides (22, 33, 39, 47, 55, 59, 64 and 77) ask the
 room one question each; the answer appears on a click.
 
 ## Mathematics used for the first time
@@ -62,47 +61,47 @@ The lecture teaches each tool once, where it is first needed, with numbers.
 | Tool | Slide | As taught there |
 |--|--|--|
 | A logarithmic axis | 7, 9 | Each mark ten times the one below: transistor counts from 2 300 to 208 billion; access times from 0.3 ns to 0.1 ms |
-| Σ, the sum of squared misses S | 30 | S(25) = 5.29 + 0.36 + 0.16 + 1.96 = 7.77 |
-| The derivative | 32–33 | The secant's slope (S(μ + h) − S(μ)) / h becomes the tangent's as h shrinks: 1.8, −1.8, −2.16, −2.196 → −2.2; d(y − μ)²/dμ = −2(y − μ) |
-| Gradient descent, the step size η | 36–38 | μ ← μ − η · dS/dμ; from 20 with η = 0.1: 24.22, 25.064, 25.233; η = 0.3 flies off |
-| Setting a derivative to zero | 39 | Where the steps stop, the slope is zero: the mean |
-| A partial derivative | 44 | ∂S/∂a: the slope of S when only a moves; from (0, 7): −5.24 and −3.20 |
-| An error bar, σ | 52–53 | ± σ on each yearly mean, σ = 0.70 °C from the scatter of the ten |
-| The Gaussian, a density | 54 | μ = 7.16, σ = 0.70 °C: 68 % within ± σ, 95 % within ± 2σ |
-| A pull, χ² | 55, 57 | 2016: (7.605 − 7.16) / 0.70 = 0.636 error bars, squared 0.40; the flat line's χ² is 9.08 |
-| Δχ² = 1 | 58 | One σ of the slope raises χ² from 8.56 to 9.56 |
+| Σ, the sum of squared misses S | 29 | S(25) = 5.29 + 0.36 + 0.16 + 1.96 = 7.77 |
+| The derivative | 31–32 | The secant's slope (S(μ + h) − S(μ)) / h becomes the tangent's as h shrinks: 1.8, −1.8, −2.16, −2.196 → −2.2; d(y − μ)²/dμ = −2(y − μ) |
+| Gradient descent, the step size η | 35–37 | μ ← μ − η · dS/dμ; from 20 with η = 0.1: 24.22, 25.064, 25.233; η = 0.3 flies off |
+| Setting a derivative to zero | 38 | Where the steps stop, the slope is zero: the mean |
+| A partial derivative | 43 | ∂S/∂a: the slope of S when only a moves; from (0, 7): −5.24 and −3.20 |
+| An error bar, σ | 51–52 | ± σ on each yearly mean, σ = 0.70 °C from the scatter of the ten |
+| The Gaussian, a density | 53 | μ = 7.16, σ = 0.70 °C: 68 % within ± σ, 95 % within ± 2σ |
+| A pull, χ² | 54, 56 | 2016: (7.605 − 7.16) / 0.70 = 0.636 error bars, squared 0.40; the flat line's χ² is 9.08 |
+| Δχ² = 1 | 57 | One σ of the slope raises χ² from 8.56 to 9.56 |
 
 ## The lecture, part by part
 
-The lecture is slides 1–80 and its notes add up to about 148 min, of which
-21 min are ten videos: more than the two-hour slot, so leave some out (the
-list below). Slides 81–89 are the self-check quizzes, outside lecture time.
+The lecture is slides 1–79 and its notes add up to about 146 min, of which
+18.5 min are nine videos: more than the two-hour slot, so leave some out (the
+list below). Slides 80–88 are the self-check quizzes, outside lecture time.
 To jump, type the slide number and press Enter.
 
 | Slides | Part | About |
 |--|--|--|
-| 1–23 | Opening and Part 1 · Hardware | 49.5 min, 20 of them videos |
-| 24–50 | Part 2: the data, one parameter, gradient descent, a line, the D⁰ peak | 47 min |
-| 51–69 | Part 2: the uncertainty, residuals, the result | 32 min |
-| 70–79 | Automation | 18.5 min |
-| 80 | Recap | 1 min |
+| 1–22 | Opening and Part 1 · Hardware | 47 min, 17.5 of them videos |
+| 23–49 | Part 2: the data, one parameter, gradient descent, a line, the D⁰ peak | 47 min |
+| 50–68 | Part 2: the uncertainty, residuals, the result | 32 min |
+| 69–78 | Automation | 18.5 min |
+| 79 | Recap | 1 min |
 
 To fit two hours, leave out some of:
 
 - videos: slide 4 (a laptop opened), slide 8 (EUV lithography), slide 10
-  (one bit of RAM), slide 14 (a GPU against a CPU), slides 18–19 (the data
-  centre and the grid), slide 22 (the quantum chip): about 15 min;
-- slide 57 (a line moved by hand) and slide 63 (overfitting), about 5.5 min.
+  (one bit of RAM), slide 14 (a GPU against a CPU), slide 18 (the grid), slide 21
+  (the quantum chip): about 12.5 min;
+- slide 56 (a line moved by hand) and slide 62 (overfitting), about 5.5 min.
 
-- **Do not cut** slides 28–33 (one parameter, step by step), slides 36–39
-  (gradient descent), slide 45 (the descent on the surface of S(a, b), the
-  main demo), slide 58 (χ² around its minimum) and slide 69 (the trend of
+- **Do not cut** slides 27–32 (one parameter, step by step), slides 35–38
+  (gradient descent), slide 44 (the descent on the surface of S(a, b), the
+  main demo), slide 57 (χ² around its minimum) and slide 68 (the trend of
   the ten years).
-- **Live demos**: slides 9, 15, 29–31, 32, 38, 45, 46, 50, 57, 58, 63, 69 and
-  77. Each follows the presenter's window in the audience window; its moves
+- **Live demos**: slides 9, 15, 28–30, 31, 37, 44, 45, 49, 56, 57, 62, 68 and
+  76. Each follows the presenter's window in the audience window; its moves
   are in the speaker note.
 - No slide runs Python.
-- **Videos** (slides 4, 6, 8, 10, 12, 14, 18, 19, 22, 37) play from the
+- **Videos** (slides 4, 6, 8, 10, 12, 14, 18, 21, 36) play from the
   course's video release and have sound: check the room's speakers.
 - **Every number on a hardware slide** has its source in
   [the facts file of the course repository](https://github.com/mindaugassarpis/CERN_lessons_on_data_analysis/blob/main/docs/research/2026-12-week9-hardware-facts.md);
@@ -111,7 +110,7 @@ To fit two hours, leave out some of:
 
 ## Lecture notes
 
-### Part 1 · Hardware (slides 2–23)
+### Part 1 · Hardware (slides 2–22)
 
 Every computer, from a phone to a CERN server, has the same main parts
 (slide 3). The CPU (central processing unit) runs a program, one step after
@@ -170,22 +169,22 @@ FPGA-based hardware, the Level-1 trigger: within 2.5 µs at ATLAS and about
 of CPUs, the software trigger, then keeps a few thousand a second (ATLAS:
 about 3000). LHCb has no hardware trigger since 2022: about 500 graphics
 cards reconstruct all crossings with colliding bunches, 30 million a second
-or about 5 TB a second. What is kept goes to the CERN Data Centre (slide 18)
-and from there to the Worldwide LHC Computing Grid, about 365 000 jobs at
-once on 800 000 cores (slide 19). The table of slide 20 sums up the four
+or about 5 TB a second. What is kept goes to the CERN Data Centre and from
+there to the Worldwide LHC Computing Grid, about 365 000 jobs at once on
+800 000 cores (slide 18). The table of slide 19 sums up the four
 kinds of chips: a CPU for a few long chains of different steps, a GPU for
 one step on millions of numbers, an FPGA for one fixed computation with a
 fixed delay, an ASIC for one computation for good.
 
-Current directions (slide 21): transistors with the gate all around the
+Current directions (slide 20): transistors with the gate all around the
 channel (TSMC's "2 nm" chips, in production since late 2025; "2 nm" is a
 name, the smallest repeating distances are tens of nanometres); several
 chips in one package (Nvidia's B200: two dies, 208 billion transistors);
-quantum chips (Google's Willow, December 2024, 105 qubits, slide 22); and at
+quantum chips (Google's Willow, December 2024, 105 qubits, slide 21); and at
 CERN the High-Luminosity LHC from about 2030, with up to 200 collisions per
 crossing and new FPGA triggers that decide within 10 to 12.5 µs.
 
-### Part 2 · Fitting: the data (slides 24–27)
+### Part 2 · Fitting: the data (slides 23–26)
 
 The data of the fitting part is one file, `weather.csv`: one weather
 station, one row per hour, from 1 January 2016 00:00 to 31 December 2025
@@ -199,60 +198,60 @@ and their mean is 7.16 °C. The mean of each year makes ten points (slide
 rose by 1.80 °C, from 2023 to 2025 it fell by 2.33 °C. A fit uses all ten
 points at once and says how sure its answer is.
 
-### One parameter, four values (slides 28–34)
+### One parameter, four values (slides 27–33)
 
 The maths of the fit is built on the smallest fit there is: one number μ for
 four values, the four measured hours of the evening of 21 July 2019: 27.3,
 25.6, 24.6 and 23.6 °C. A guess by eye, 25 °C, misses each hour by its value
-minus the guess: +2.3, +0.6, −0.4 and −1.4 (slide 29). Added as they are,
+minus the guess: +2.3, +0.6, −0.4 and −1.4 (slide 28). Added as they are,
 the misses cancel (+1.1); squared, they are all positive and a large miss
-counts most: S(25) = 5.29 + 0.36 + 0.16 + 1.96 = 7.77 (slide 30). That sum of
+counts most: S(25) = 5.29 + 0.36 + 0.16 + 1.96 = 7.77 (slide 29). That sum of
 squared misses, S(μ), is the measure of the miss. Against μ it is a
-parabola, lowest at 25.275 °C, the mean of the four (slide 31). The
-derivative is the slope of S at one point (slide 32): the slope of the
+parabola, lowest at 25.275 °C, the mean of the four (slide 30). The
+derivative is the slope of S at one point (slide 31): the slope of the
 secant through μ and μ + h, (S(μ + h) − S(μ)) / h, becomes the slope of the
 tangent as h shrinks; at μ = 25: 1.8 for h = 1, −1.8, −2.16, −2.196 for
 h = 0.1, 0.01, 0.001, and −2.2 in the limit. The rule for the derivative of
 a square, d(y − μ)²/dμ = −2(y − μ), summed over the four hours, gives −2.2
-exactly (slide 33).
+exactly (slide 32).
 
-### Gradient descent (slides 35–40)
+### Gradient descent (slides 34–39)
 
 The derivative says which way S falls. Gradient descent steps that way, a
 little, and repeats: μ ← μ − η · dS/dμ, with η, the step size, chosen by hand
-(slide 36). Where the slope is negative μ grows, where it is positive μ
+(slide 35). Where the slope is negative μ grows, where it is positive μ
 shrinks; the steps shorten by themselves, because the slope goes to zero at
 the bottom. From μ = 20 with η = 0.1 the slope is −2 × (101.1 − 80) = −42.2,
 so μ becomes 20 + 0.1 × 42.2 = 24.22; then 25.064, 25.233: the gap to 25.275
-shrinks fivefold each step (slide 38). Each step multiplies the gap by
+shrinks fivefold each step (slide 37). Each step multiplies the gap by
 1 − 8η: η = 0.1 settles, 0.2 zigzags and settles, 0.25 swings for ever
 between 20 and 30.55, 0.3 flies off, and 0.01 creeps. Where the steps stop,
-the slope is zero (slide 39): −2 Σ(yᵢ − μ) = 0 gives μ = (sum of the values)
+the slope is zero (slide 38): −2 Σ(yᵢ − μ) = 0 gives μ = (sum of the values)
 / (number of values), the mean: 25.275 °C for the four hours, 7.16 °C for
 the ten yearly means. A computer finds the best fit of almost any model this
 way; the same idea trains neural networks.
 
-### Fitting a line (slides 41–50)
+### Fitting a line (slides 40–49)
 
 A constant has one parameter, μ; a line T = a·x + b two, the slope a and the
-intercept b, with x the year counted from 2016 (slide 42). For each line, S
+intercept b, with x the year counted from 2016 (slide 41). For each line, S
 adds up the squared misses of the ten yearly means: a flat line at 7.16
-gives 4.45, a line rising 0.1 °C a year from 6.7 gives 6.19 (slide 43). The
+gives 4.45, a line rising 0.1 °C a year from 6.7 gives 6.19 (slide 42). The
 update rule moves both parameters at once, each against its own slope of S,
-its partial derivative (slide 44): from a = 0, b = 7 and η = 0.003,
+its partial derivative (slide 43): from a = 0, b = 7 and η = 0.003,
 ∂S/∂a = −5.24 and ∂S/∂b = −3.20, so the first step goes to a = 0.0157,
 b = 7.0096. Over the slope and the intercept S is a surface, a narrow valley
-(slide 45): the path crosses it, then creeps along its floor to
+(slide 44): the path crosses it, then creeps along its floor to
 a = −0.056 °C a year (−0.56 per decade, the unit used from here on) and
 b = 7.41 °C. Across the valley S is 103 times steeper than along it, so one
 η has to suit both; above η = 0.0034 the steps overshoot across the valley
-and fly off. On the data (slide 46) the same walk is a line that swings, then
+and fly off. On the data (slide 45) the same walk is a line that swings, then
 settles; with one year per step instead of all ten, stochastic gradient
 descent, the way neural networks are trained, the line ends near the best
 line but keeps swinging. The end of the path is the least-squares line
-(slide 47): S = 4.20, through the middle year and the mean, (4.5, 7.16).
+(slide 46): S = 4.20, through the middle year and the mean, (4.5, 7.16).
 
-The same method fits a physics measurement (slides 49–50). LHCb recorded
+The same method fits a physics measurement (slides 48–49). LHCb recorded
 91 583 pairs of a kaon and a pion and computed the mass of each pair (the
 LHCb masterclass file of the CERN Open Data Portal, record 401). Where the
 pair came from a D⁰ meson, the mass sits near 1865 MeV/c²: a peak on the flat
@@ -264,32 +263,32 @@ held at their best values, finds μ = 1864.47 MeV/c² and σ = 7.65 MeV/c², χ�
 flat plain where the slope says nothing: the walk misses the peak. The
 starting values decide.
 
-### The uncertainty of the slope (slides 51–60)
+### The uncertainty of the slope (slides 50–59)
 
-Each yearly mean gets an error bar of ± 0.70 °C (slide 52): σ, the scatter
-of the ten means themselves, s = √(4.451 / 9) (slide 53); seven of the ten
-bars reach 7.16 °C, about two in three, as the Gaussian of slide 54 says. A
-miss is then counted in error bars before it is squared (slide 55): 2016
+Each yearly mean gets an error bar of ± 0.70 °C (slide 51): σ, the scatter
+of the ten means themselves, s = √(4.451 / 9) (slide 52); seven of the ten
+bars reach 7.16 °C, about two in three, as the Gaussian of slide 53 says. A
+miss is then counted in error bars before it is squared (slide 54): 2016
 lies 7.605 − 7.16 = 0.445 °C above the flat line at 7.16, which is 0.636
 error bars, its pull; squared, 0.40. χ², "chi-squared", adds these squares
 over all points: 9.08 for the flat line, 8.56 for the least-squares line
-(slide 57), which is S = 4.20 divided by 0.70². Moving the slope away from
+(slide 56), which is S = 4.20 divided by 0.70². Moving the slope away from
 its best value and letting the intercept follow, χ² rises as a parabola from
-8.56 (slide 58). Where it has risen by 1 lies one standard deviation of the
+8.56 (slide 57). Where it has risen by 1 lies one standard deviation of the
 slope: −0.56 ± 0.77 °C per decade. Zero, no trend, lies 0.72 σ away; the
 68 % interval runs from −1.3 to +0.2, the 95 % interval from −2.1 to +1.0
-(slide 59). Ten years of one station are too few to measure a trend of this
+(slide 58). Ten years of one station are too few to measure a trend of this
 size.
 
-### Residuals and the result (slides 61–69)
+### Residuals and the result (slides 60–68)
 
 What the line leaves, the residuals, sums to zero; the largest, 2023, is
-1.29 °C above the line (slide 62). More parameters always lower χ²: a
+1.29 °C above the line (slide 61). More parameters always lower χ²: a
 polynomial of degree 9 has ten parameters, passes through all ten points
-with χ² = 0, and forecasts 307 °C for 2026 (slide 63). A parameter is worth
+with χ² = 0, and forecasts 307 °C for 2026 (slide 62). A parameter is worth
 adding when it lowers χ² by clearly more than 1; the slope of the ten years
-lowers it by 0.52, so the data do not yet ask for it (slide 64). Residuals
-show what χ² hides (slide 66): a pattern means a missing term, a run of
+lowers it by 0.52, so the data do not yet ask for it (slide 63). Residuals
+show what χ² hides (slide 65): a pattern means a missing term, a run of
 points on one side means neighbouring points are alike and the ± is too
 small, and one point far off is checked at its source (2019 typed as 2.27
 instead of 7.27 has a pull of −6.2 and turns the slope to +0.35 °C per
@@ -298,14 +297,14 @@ decade).
 A fit is reported with its model, its data and where σ comes from, the
 method, each parameter with its ± and unit, χ², a figure with the
 residuals, and what the ± leaves out, such as a new sensor or a moved
-station, which moves every later year together (slide 68). In one sentence:
+station, which moves every later year together (slide 67). In one sentence:
 a least-squares line through the ten yearly means, 2016–2025, σ = 0.70 °C
 each from their scatter, gives −0.56 ± 0.77 °C per decade, χ² = 8.56 for ten
 points and two parameters. With the same σ, the ± of a slope falls as N to
-the power 1.5 (slide 69): twenty years would measure it to ± 0.27, forty to
+the power 1.5 (slide 68): twenty years would measure it to ± 0.27, forty to
 ± 0.10.
 
-### Automation (slides 70–79)
+### Automation (slides 69–78)
 
 The answer, −0.56 ± 0.77, came out of four steps, each reading files and
 writing one: `check_hours.py` drops the 120 marked hours and writes
@@ -328,7 +327,7 @@ came from, the three commands that rebuild everything, and the result they
 give.
 
 A step is out of date when one of its inputs, data or script, was saved
-after its output (slide 77): after an edit of `fit_line.py` only the fit
+after its output (slide 76): after an edit of `fit_line.py` only the fit
 runs; after an edit of the first script, all four, since each rerun output
 is newer than the next step's input. Written as rules, each step says what
 it reads, what it writes and which script makes it; a tool such as Snakemake
@@ -337,7 +336,7 @@ reads the rules, draws the chain itself and runs only what is out of date.
 ## Check yourself
 
 No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 81–89: eight quiz slides for students to try afterwards. The same
+slides 80–88: eight quiz slides for students to try afterwards. The same
 questions, with their answers:
 
 1. Which value of μ makes the sum of squared misses Σ(y − μ)² smallest for
@@ -408,11 +407,11 @@ centre of the fit (design:
   does Computer Memory Work?* (2024) and *How do Graphics Cards Work?*
   (2024), on YouTube: the long versions of the videos of slides 4, 6, 10
   and 14.
-- **IBM Research**, *How EUV lithography works* (2023); **CERN**, the Data
-  Centre and the Worldwide LHC Computing Grid (CERN Document Server);
+- **IBM Research**, *How EUV lithography works* (2023); **CERN**, the
+  Worldwide LHC Computing Grid (CERN Document Server);
   **Google Quantum AI**, *Meet Willow* (2024); **3Blue1Brown**, *Gradient
-  descent, how neural networks learn*: the videos of slides 8, 18, 19, 22
-  and 37.
+  descent, how neural networks learn*: the videos of slides 8, 18, 21
+  and 36.
 - **R. Aaij et al.**, *Allen: A high level trigger on GPUs for LHCb*,
   Computing and Software for Big Science 4, 7 (2020),
   [arXiv:1912.09161](https://arxiv.org/abs/1912.09161): the GPU trigger of
