@@ -9,6 +9,13 @@
  * render in place as a greyed, unlinked "coming soon" row (staged release
  * during the semester: flip the flag on delivery day and redeploy).
  *
+ * `opts.all` (build-all.mjs --all <dir>): the same page with every deck
+ * linked, drafts included: a released deck links to its course address
+ * `<prefix>/<slug>/`, a draft to its copy `<prefix>/<dir>/<slug>/`; written to
+ * <out>/<dir>/index.html with the landing assets of <out>/assets (no 404.html).
+ * Lecturer, 8 Dec 2026: "Want a separate url (page) with all of the slides
+ * released. This should always be updated in sync with the live course one."
+ *
  * Exported as genLanding() for build-landing.mjs; also runnable standalone
  * (assumes ./assets/* already exist next to the output):
  *   node scripts/gen-landing.mjs [--out dist] [--base <prefix>]
@@ -19,8 +26,11 @@ import { fileURLToPath } from 'node:url';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export async function genLanding(manifest, outDir, prefix = '') {
+export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
   const base = prefix.replace(/\/$/, '');
+  const all = opts.all || '';          // '' = the course page; else the folder of the all-decks page
+  const href = (d) => (all && d.draft ? `${base}/${all}/${d.slug}/` : `${base}/${d.slug}/`);
+  const assets = all ? '../assets' : './assets';
   const byBlock = new Map(Object.keys(manifest.blocks).map((k) => [k, []]));
   for (const d of manifest.decks) (byBlock.get(d.block) || byBlock.set(d.block, []).get(d.block)).push(d);
 
@@ -38,7 +48,7 @@ export async function genLanding(manifest, outDir, prefix = '') {
     `<span class="line-wrap"><span class="line" style="--i:${i}">${esc(l)}</span></span>`).join('\n        ');
 
   let rowIdx = 0;
-  const row = (d) => d.draft ? `
+  const row = (d) => d.draft && !all ? `
           <li class="reveal" style="--i:${rowIdx++ % 8}">
             <span class="row soon" data-slug="${esc(d.slug)}">
               <span class="num">${esc(d.slug.split('-')[0])}</span>
@@ -47,7 +57,7 @@ export async function genLanding(manifest, outDir, prefix = '') {
             </span>
           </li>` : `
           <li class="reveal" style="--i:${rowIdx++ % 8}">
-            <a class="row" href="${base}/${d.slug}/">
+            <a class="row" href="${href(d)}">
               <span class="num">${esc(d.slug.split('-')[0])}</span>
               <span class="rt">${esc(d.title)}</span>
               <span class="arrow" aria-hidden="true">&#8594;</span>
@@ -95,13 +105,13 @@ export async function genLanding(manifest, outDir, prefix = '') {
   html { background: #050507; color: #f2f5f9; }
   body { margin: 0; font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 </style>
-<link rel="stylesheet" href="./assets/landing.css">
+<link rel="stylesheet" href="${assets}/landing.css">${all ? '\n<meta name="robots" content="noindex">' : ''}
 </head><body>
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <main class="wrap">
     <header class="hero">
-      <div class="corner corner-tr" aria-hidden="true">Autumn 2026</div>
+      <div class="corner corner-tr" aria-hidden="true">${all ? 'All lectures' : 'Autumn 2026'}</div>
       <div class="corner corner-br" aria-hidden="true">${manifest.decks.length} lectures</div>
       <p class="kicker">${esc(manifest.presenter)}</p>
       <h1 class="title">
@@ -115,13 +125,14 @@ export async function genLanding(manifest, outDir, prefix = '') {
       <p>Lecture notes are in the <a href="${base}/workbook/">workbook &#8594;</a>.</p>
     </footer>
   </main>
-  <script type="module" src="./assets/landing.js"></script>
+  <script type="module" src="${assets}/landing.js"></script>
 </body></html>`;
 
-  await mkdir(outDir, { recursive: true });
-  await writeFile(join(outDir, 'index.html'), html, 'utf8');
-  await writeFile(join(outDir, '404.html'), gen404(manifest, base), 'utf8');
-  return join(outDir, 'index.html');
+  const dir = all ? join(outDir, all) : outDir;
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, 'index.html'), html, 'utf8');
+  if (!all) await writeFile(join(outDir, '404.html'), gen404(manifest, base), 'utf8');
+  return join(dir, 'index.html');
 }
 
 // Root-level 404.html — the only 404 page GitHub Pages honors (per-deck copies
