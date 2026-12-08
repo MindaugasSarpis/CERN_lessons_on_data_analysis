@@ -152,7 +152,8 @@ const lectureIndex = manifest.decks.map((d, i) => ({
   optional: !!d.optional,
   draft: !!d.draft,
   seminar: seminarOf(d, i + 1),
-}));
+  allOnly: !!d.allOnly,
+})).filter((d) => !d.allOnly).map(({ allOnly, ...d }) => d);  // the ☰ menu lists the course's decks only
 await writeFile(
   join(CONTENT, 'public', 'lectures.json'),
   JSON.stringify({ blocks: manifest.blocks, decks: lectureIndex }),
