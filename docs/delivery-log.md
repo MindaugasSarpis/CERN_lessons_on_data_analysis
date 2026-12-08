@@ -1783,3 +1783,15 @@ understandable even without me have some slides leading up to it if needed",
   +0.22 ± 0.90 per decade.
 - Each demo carries one line of instruction on screen. The lecture is slides
   1–84, about 158 min (HEAVY); the lecture page lists what to leave out.
+
+## 2026-12-08 · Lecture 9 delivered, Seminar 9 not held: the lecturer's notes
+
+**What happened:** "Didn't do seminar, liked the lecture, but normally it
+would be 3 different ones". Lecture 9 (hardware, fitting, reproducibility;
+slides 1–84, about 158 min) was given; Seminar 9 (six Baltic stations,
+Snakemake) was not run, so its page is still untested in a room and on
+Windows or macOS.
+
+**Changed in response:** nothing yet. For a future run of the course:
+Lecture 9 is material for three lectures (hardware; fitting; reproducibility),
+each with its own seminar.
