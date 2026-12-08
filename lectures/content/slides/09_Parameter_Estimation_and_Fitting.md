@@ -261,6 +261,47 @@ class: fill
 
 ---
 hideInToc: true
+---
+# Amdahl's **Law**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+A fraction p of the work runs in parallel on N cores, the rest, 1 − p, one step after another:
+
+$$S(N) = \frac{1}{(1 - p) + p / N}, \qquad S(\infty) = \frac{1}{1 - p}$$
+
+</div>
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| p | 12 cores | 16 384 cores | any number |
+| --- | --- | --- | --- |
+| 95 % | 7.74 | 19.98 | at most 20 |
+
+</div>
+
+<!--
+**Say:** S is the speed-up: the time on one core divided by the time on N cores. The parallel part shrinks to p/N, the sequential part stays 1 − p. With 95 % parallel, 12 cores give 7.74 times, 16 384 cores 19.98 times, and no number of cores more than 20: the 5 % that cannot be split sets the limit.
+**If asked:** Gene Amdahl, 1967.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+# Speed-Up Against the Number of **Cores**
+
+<AmdahlLaw class="fig-fill mt-sm" />
+
+<!--
+**Do:** start at p = 95 %, N = 12: 7.74. Press 16 384: 19.98, almost the ceiling of 20: 1365 times the cores for 2.6 times the speed-up. Press 99 %: the ceiling rises to 100, and 16 384 cores give 99.4. Press 50 %: at most 2 on any machine.
+**Say:** both axes are logarithmic: each mark is ten times the one before. The dotted line is everything in parallel, S = N; every real program bends away from it towards its ceiling, set by the part that cannot be split.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
 class: fill
 ---
 
@@ -292,6 +333,44 @@ class: fill
 **Ask:** a decision every 25 ns, the same delay every time: which kind of chip could do it? Keep the answer for the end of the part.
 **If asked:** sources in the lecture notes: the ATLAS Run 3 papers, CMS trigger talks, LHCb's Allen paper (2020).
 (~4 min)
+-->
+
+---
+hideInToc: true
+---
+# The Data: K⁻π⁺ Pairs from **LHCb**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| What | Value |
+| --- | --- |
+| candidates | 91 583 kaon–pion pairs |
+| mass M | of the pair, MeV/c²; a peak at the D⁰ mass, 1865 |
+| transverse momentum pT | across the beam, MeV/c |
+| source | CERN Open Data Portal, LHCb masterclass, record 401 |
+
+</div>
+
+<div class="note-text mt-md">A trigger keeps a candidate only if it passes a cut, decided in microseconds.</div>
+
+<!--
+**Say:** a real LHCb file. Each row is a pair of a kaon and a pion found together; the mass of the pair is computed from their momenta. Pairs from a D⁰ meson give a mass near 1865 MeV/c²; random pairs give any mass. pT is the momentum across the beam: particles from heavy decays tend to carry more of it.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+# A Trigger Cut on **pT**
+
+<TriggerCut class="fig-fill mt-sm" />
+
+<!--
+**Do:** start at "none": the peak on a broad layer of random pairs, S/B = 0.78, all 91 583 kept. Press 3000, 4000, 6000: half the candidates go at 3000, 4 % are left at 6000, and S/B rises to 4.95. Point at "11.2 % of the D⁰", then drag on to 10 000: S/B falls back to 3.13, and only 271 D⁰ are left.
+**Say:** D⁰ decays carry more momentum across the beam than random pairs: 4165 against 3232 MeV/c on average. A cut on pT lowers the rate a disk must take and makes the peak stand out, but it also throws signal away: a trigger trades rate and purity against what is lost.
+**If asked:** the file itself was already selected: almost nothing lies below 2500 MeV/c, so cuts up to there change nothing. B is a straight line through the side bands; S is what the window holds above it.
+(~3 min)
 -->
 
 ---
@@ -1267,6 +1346,22 @@ Zero lies inside both.
 **Say:** the 68/95 rule of the Gaussian, now for a fitted slope. Repeating the ten years many times, about two in three slopes would fall within one σ of the true one.
 **If asked:** with only 8 degrees of freedom and σ taken from the data, the ranges are a little wider still (Student's t); the conclusion stays.
 (~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+# Leaving One Year **Out**
+
+<div class="note-text">The same fit to nine years: how much does one year move the slope?</div>
+
+<LeaveOneOut class="fig-fill mt-sm" />
+
+<!--
+**Do:** press "without 2025": the line tips upward, +0.22 ± 0.90 per decade; one cold year moves the slope by a full σ. Press "without 2023": −1.03 ± 0.81. Click 2025 as well: both out, −0.43 ± 0.99. Then "all ten".
+**Say:** every point of the right plot is the slope of the other nine years. They scatter by about one σ, as the ± of 0.77 says, and every interval contains zero. The end years move the slope most: they have the longest lever arm.
+(~2.5 min)
 -->
 
 ---
