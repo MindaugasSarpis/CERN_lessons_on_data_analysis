@@ -38,7 +38,10 @@ async function checkRows(page) {
   for (const d of manifest.decks) {
     const href = `${PREFIX}/${d.slug}/`;
     const links = await page.locator(`a.row[href="${href}"]`).count();
-    if (d.draft) {
+    if (d.allOnly) {
+      // listed on the all-decks page <out>/all/ only (decks.json allOnly), never on the course page
+      ok(links === 0 && await page.locator(`[data-slug="${d.slug}"]`).count() === 0, `allOnly ${d.slug} not on the course page`);
+    } else if (d.draft) {
       ok(links === 0, `draft ${d.slug} not linked`);
       ok(await page.locator(`.row.soon[data-slug="${d.slug}"]`).count() === 1, `draft ${d.slug} listed as coming soon`);
     } else {

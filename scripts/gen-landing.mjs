@@ -15,6 +15,8 @@
  * <out>/<dir>/index.html with the landing assets of <out>/assets (no 404.html).
  * Lecturer, 8 Dec 2026: "Want a separate url (page) with all of the slides
  * released. This should always be updated in sync with the live course one."
+ * "I mean all 16 weeks": decks marked `allOnly: true` in decks.json (the
+ * lectures not taught in 2026) are listed here and left off the course page.
  *
  * Exported as genLanding() for build-landing.mjs; also runnable standalone
  * (assumes ./assets/* already exist next to the output):
@@ -31,6 +33,8 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
   const all = opts.all || '';          // '' = the course page; else the folder of the all-decks page
   const href = (d) => (all && d.draft ? `${base}/${all}/${d.slug}/` : `${base}/${d.slug}/`);
   const assets = all ? '../assets' : './assets';
+  // `allOnly` decks (decks.json) appear on the all-decks page only, never on the course page
+  manifest = { ...manifest, decks: all ? manifest.decks : manifest.decks.filter((d) => !d.allOnly) };
   const byBlock = new Map(Object.keys(manifest.blocks).map((k) => [k, []]));
   for (const d of manifest.decks) (byBlock.get(d.block) || byBlock.set(d.block, []).get(d.block)).push(d);
 
