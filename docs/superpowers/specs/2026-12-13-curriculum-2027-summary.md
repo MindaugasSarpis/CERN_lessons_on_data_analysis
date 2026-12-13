@@ -1,118 +1,112 @@
 # Curriculum 2027: summary for the owner
 
-13 December 2026. A proposal: nothing is built before you choose the order.
-Full plan: `docs/superpowers/specs/2026-12-13-curriculum-2027-design.md`
-(branch `plan/curriculum-2027`).
+13 December 2026, second version (after your notes of the same evening). A
+proposal: nothing is built before you choose. Full plan:
+`docs/superpowers/specs/2026-12-13-curriculum-2027-design.md`, branch
+`plan/curriculum-2027`.
 
-## The idea
+## Your decisions of 13 Dec, now in the plan
 
-One pool of 32 topic units, two tracks drawn from it. Six lectures are
-shared by both tracks (two of them with a short skip list for the Business
-School). The Business School gets four lectures of its own, built from
-existing slides.
+- The topic pool holds more than you can deliver: 30 core units, 10
+  hardware units, 48 extended units. You adapt the Business School track.
+- 100 % project. The questions after each talk and the `AI_USE.md` log are
+  read as part of it; nothing else is graded.
+- A real data set of its own in every lecture, introduced there. The
+  generated `weather.csv` leaves the lectures: its provenance cannot be
+  taught honestly.
+- Hardware thoroughly, in two weeks, with a CERN link for every week.
 
-## 2026 in one paragraph
+## Physics Faculty, 16 weeks (\* = shared with the Business School)
 
-Nine teaching days out of fourteen Tuesdays (no sessions on 15 and 22 Sep or
-3, 17 and 24 Nov). What worked: Lecture 7 (your favourite), Lecture 3,
-Lecture 9's demos ("the main star"), quick checks on a click, real cases
-(COVID test, spreadsheet errors), the showcase-then-problem seminar. What
-did not: too much per week (126–158 min decks), tool lectures given from
-slides (L4, L5), steep steps (classes, Git internals, covariances, χ² too
-fast), wordy slide endings, Lecture 9 holding three lectures, and no
-reproducibility seminar held.
-
-## Physics Faculty, 16 weeks
-
-| Wk | Lecture | Seminar: what the student leaves with |
+| Wk | Lecture | Data set |
 |--|--|--|
-| 1 | A Result and How It Is Checked **(shared)** | project folder, README with question and data, `AI_USE.md` |
-| 2 | Data, Files and Bytes (L2 + L3 merged) **(shared, skip list)** | data file with checksum, encoding, provenance note |
-| 3 | The Command Line | rows counted and filtered, `rebuild.sh` |
-| 4 | Python and Environments | conda environment, script and module, `environment.yml` |
-| 5 | Git and GitHub, Alone and Together | project on GitHub; fork, pull request, review in pairs |
-| 6 | Data Visualisation **(shared)** | the project's first figures (Matplotlib) |
-| 7 | Describing Data and Probability **(shared)** | data checks and summary table (pandas) |
-| 8 | Uncertainty of a Measurement | main numbers with uncertainties (NumPy simulation) |
-| 9 | Fitting by Gradient Descent **(shared, skip list)** | a fit with parameter uncertainties (SciPy) |
-| 10 | A Signal on a Background: significance, blinding (new, `D0_KPi.csv`) | D⁰ yield and mass from a blinded procedure (iminuit) |
-| 11 | Reproducible Workflows and Tests | project rebuilt by one command (Snakemake), one test |
-| 12 | Hardware and Parallel Computing | run time measured, one step vectorised |
-| 13 | Machine Learning: from a Threshold to a Network | classifier with baseline and confusion matrix (scikit-learn) |
-| 14 | Language Models, and How a Collaboration Checks an Analysis **(shared)** | critique of a planted-error analysis; referee report on a classmate's repository (clone, run, review) |
-| 15–16 | Project presentations with oral defence | |
+| 1 | A Result, Its Data and How It Is Checked\* | Vilnius station, GHCN-Daily |
+| 2 | How a Computer Works: bytes, transistor, CPU, memory and storage, operating system\* | Lithuanian statistics export; a ROOT file |
+| 3 | The Command Line | NASA web server log, 1995 |
+| 4 | Python and Environments | Mauna Loa CO₂ |
+| 5 | Git and GitHub, alone and together | a real repository's history |
+| 6 | Data Visualisation\* | OWID, US Census, Vilnius |
+| 7 | Describing Data and Probability\* | Palmer penguins |
+| 8 | Uncertainty: Poisson, s/√N, propagation, systematics | Rutherford and Geiger's counts; Vilnius days |
+| 9 | Fitting by Gradient Descent\* | Vilnius yearly means (+0.55 ± 0.11 °C per decade) |
+| 10 | A Signal on a Background, and How a Collaboration Checks It | LHCb D⁰, record 401 |
+| 11 | Reproducible Workflows and Tests (Snakemake) | six Baltic stations |
+| 12 | From a Laptop to the Grid: networks, GPU/FPGA/ASIC, triggers, Amdahl, WLCG, quantum | D⁰ trigger cut; NYC taxi trips |
+| 13 | Classification | ATLAS Higgs challenge, record 328 |
+| 14 | From a Neuron to a Language Model\* | a public-domain text; NOAA quality flags |
+| 15–16 | Project presentations with questions | |
 
-Lecture 9 becomes weeks 9, 11 and 12. Reproducibility comes before hardware
-so projects rebuild four weeks before the presentations.
+## Business School, 10 weeks (a draft for you to adapt)
 
-## Business School, 10 weeks
-
-Assumed audience: no programming, will read, commission and judge analyses
-and make simple ones with an LLM. Tools: an LLM, a spreadsheet, Python in a
-browser notebook (JupyterLite, no install). No terminal, conda or Git.
-
-| Wk | Lecture |
-|--|--|
-| 1 | A Result and How It Is Checked (shared with P1) |
-| 2 | Data, Files and Provenance (shared with P2, without bytes) |
-| 3 | Spreadsheets, Scripts and Reading Code (B only) |
-| 4 | Data Visualisation (shared with P6) |
-| 5 | Describing Data and Probability (shared with P7) |
-| 6 | Uncertainty and Comparisons: margin of error, A/B tests, Simpson, cause (B only) |
-| 7 | Trends and Forecasts (shared with P9, without χ² details) |
-| 8 | Classification and Decisions: the cost of each error (B only) |
-| 9 | Language Models, and How a Collaboration Checks an Analysis (shared with P14) |
-| 10 | Reporting, Reproducibility and Personal Data (B only) |
-| exam | Presentations with oral defence |
+1 A Result, Its Data and How It Is Checked (shared) · 2 Spreadsheets,
+Scripts and Reading Code · 3 How a Computer Works, lighter, plus data
+centres and cost (shared; or swap for SQL and dashboards) · 4 Data
+Visualisation (shared) · 5 Describing Data and Probability (shared) ·
+6 Uncertainty and Comparisons (A/B tests, Simpson, Berkeley 1973) · 7 Trends,
+Forecasts and Several Predictors (shared) · 8 Classification and Decisions
+(credit default) · 9 From a Neuron to a Language Model, and How an Analysis
+Is Checked (shared) · 10 Reporting, Reproducibility and Personal Data.
+Tools: an LLM, a spreadsheet, Python in a browser notebook (no install).
 
 ## LLMs everywhere
 
-Not one extra lecture. Three things run through the course:
+- **Every lecture: a recorded machine check** on its own file: the
+  machine's number beside the number derived by hand, and the check that
+  tells them apart. Examples: a file in tenths of a degree (21.5 or 215); the
+  two penguins without measurements dropped without a word; s/√N over days
+  that are not independent; a D⁰ fit with no background; a classifier that
+  uses record 328's `Weight` column. Prompts are run and dated when each deck
+  is built. The failures listed are expectations, not transcripts.
+- **Every seminar: the same prompt live**, first as a student writes it,
+  then as a specification. Prompting is taught as writing a specification.
+- **Checks named in every hand-in**; three seminars with planted-error
+  analyses (the hand-added errors labelled); in week 14 an LLM measured like
+  an instrument (efficiency, fake rate, the spread over five runs).
+- **CERN's way of checking a result** is the model: analysis note, review,
+  blinding, cross-checks, closure tests. One practice is named each week,
+  and week 10 puts them together.
+- **Policy**: use LLMs; log per result in `AI_USE.md`; answer for every line
+  in the questions after the talk; the script is the method, not the chat;
+  no personal data, keys or passwords pasted or committed.
 
-1. **A machine check in every lecture** (about 10 min): a real prompt on the
-   week's file, typed live, checked against what the lecture just derived
-   by hand. Examples: the mean of `weather.csv` (5.78 or 7.16, depending on
-   the `-999` rows); ± 0.03 °C from 87 552 hours treated as independent,
-   against ± 0.22 from ten yearly means; a frost classifier at about 98 %
-   that uses the 06:00 temperature, the label's own hour; a D⁰ fit with no
-   background. Each prompt is run and recorded when its deck is built; the
-   plan lists failures to expect, not transcripts.
-2. **Seminars**: the Predict, Solve, Check, Hand in steps stay; each hand-in
-   names its checks; three seminars hand out an LLM-written analysis with
-   planted errors; "Your project" closes every seminar.
-3. **CERN practice as the model**: analysis note, internal review,
-   blinding, cross-checks, closure tests, independent analyses (OPERA, the
-   750 GeV excess). Each week names one; week 14 puts them together.
+## Consistency and flow check (section 13)
 
-More important now: stating the question, knowing the data, predicting
-before running, reading code and diffs, uncertainty, deciding checks in
-advance, reproducibility. Less: remembering library calls, syntax drills,
-shell customisation, binary arithmetic. The command line and Git stay:
-coding agents work in a terminal and a repository.
+- Too heavy in the first draft, rebalanced: weeks 10, 13 and 14.
+  Still to watch: weeks 1, 2, 5 and 12.
+- The threads now run across the weeks: each file's missing-value mark,
+  hardware (2 → 3 → 12), the environment (one `analysis` from week 4), the
+  maths (one explainer where each notion first appears) and CERN practice.
+- Fixed against your earlier words: no live typing in the lecture (it goes
+  to the seminar); no LLM code walls on slides; no question-first slides;
+  seminars self-contained, the project step optional; prompting is a goal.
+- Facts corrected: OPERA (not LHC; going public before the cross-checks),
+  the pandas 3 warning, the PDG edition.
+- Existing decks: 568 main-path slides over 25 words, only Lecture 9 meets
+  the rule; L10–16 lean on other lectures and on old data. Every 2027 deck
+  is a rebuild.
 
-**Policy**: use LLMs; log each use in `AI_USE.md`; you answer for every line
-in the oral defence; the method is the script, not the chat; never paste
-personal data; free tools are enough.
+## What to add (section 14, top items)
 
-## Assessment (proposed)
-
-Physics: project 50 %, presentation and oral defence 30 %, week-14 review
-work 20 %. Business School: memo 50 %, critique 20 %, presentation and oral
-defence 30 %. The draft description says 100 % project.
+Propagation of uncertainty, Poisson √n, the hardware units, an LLM measured
+like an instrument, missing-data bias and calibration are already in.
+Offered: orders of magnitude as a habit in every check; coding agents as a
+lecturer's demo; systematic uncertainties on the D⁰ yield; autocorrelation;
+Monte Carlo and toys; how LLMs fail (including an instruction hidden in a
+data file); timestamps and time zones; joining tables; the D⁰ lifetime by
+likelihood; continuous integration; reading a paper critically.
 
 ## Questions for you
 
 1. Does the "Shared" description (weeks 6–14 by another lecturer) still
    apply in 2027?
 2. Business School: weeks, hours a week, level, language, laptops?
-3. May the assessment change from 100 % project?
-4. Merge Lectures 2 and 3 to make room for the significance and blinding
-   week, or keep them apart?
-5. LLM policy: allowed everywhere, or no LLM for the critique?
-6. Business School tools: JupyterLite, Colab, or Miniforge? GitHub or not?
-7. Planted-error answers: the workbook is public; fold, print, or publish
+3. Orientation and data in one week, so hardware gets two: agreed?
+4. The data sets: any in or out? Should the generated weather log stay
+   anywhere?
+5. LLMs allowed everywhere, or no LLM for the critique?
+6. Business School tools: browser notebook, Colab or Miniforge? GitHub?
+   Hardware or SQL in week 3?
+7. Planted-error answers on a public workbook: fold, print, or publish
    after the session?
-8. Keep listing Lectures 10–16 on the all-decks page until 2027 replaces
-   them?
-9. Business School on the same site (`/bs/`) or another URL?
-10. Hardware: a full Physics week, or the first to fold if Tuesdays are lost?
+8. Keep L10–16 on the all-decks page until 2027 replaces them?
+9. Business School on the same site (`/bs/`) or another address?
