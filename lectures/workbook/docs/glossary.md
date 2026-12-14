@@ -11,7 +11,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | algorithm | A finite list of exact instructions that turns an input into an output. | [Lecture 3, slide 6](lectures/lecture_3.md) |
 | Anscombe's quartet | Four tables with the same means and line, told apart only by a plot. | [Lecture 7, slide 6](lectures/lecture_7.md) |
 | argument | What the program works on, such as a path; it comes after the options. | [Lecture 4, slide 13](lectures/lecture_4.md) |
-| ASCII | American Standard Code for Information Interchange: the 7-bit table of 128 characters. | [Lecture 3, slide 56](lectures/lecture_3.md) |
+| ASCII | American Standard Code for Information Interchange: the 7-bit table of 128 characters. | [Lecture 3, slide 37](lectures/lecture_3.md) |
 | automation | Every step written as a program, not done by hand, so it repeats exactly. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | `awk` | Runs a small program on every line; prints the lines where a condition is true. | [Lecture 4, slide 28](lectures/lecture_4.md) |
 | Axes | One plot on a Figure, with two axes; calls on `ax` draw into it. | [Lecture 7, slide 82](lectures/lecture_7.md) |
@@ -23,11 +23,11 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Bayes' rule | Turns a conditional probability around: $P(B \mid A) = P(A \mid B)\,P(B)/P(A)$. | [Lecture 8, slide 80](lectures/lecture_8.md) |
 | bin width | The width of each bin: too wide hides the shape, too narrow shows the rounding. | [Lecture 7, slide 34](lectures/lecture_7.md) |
 | binary format | Numbers of fixed size, readable only by a program told their types and order. | [Lecture 2, slide 27](lectures/lecture_2.md) |
-| bit | A binary digit, 0 or 1, held by one switch, off or on. | [Lecture 3, slide 17](lectures/lecture_3.md) |
+| bit | A binary digit, 0 or 1, held by one switch, off or on. | [Lecture 3, slide 12](lectures/lecture_3.md) |
 | block | The lines below a line ending in `:`, indented by 4 spaces. | [Lecture 5, slide 27](lectures/lecture_5.md) |
 | boxplot | A box around the middle half of the values, split at the median. | [Lecture 7, slide 36](lectures/lecture_7.md) |
 | branch | A separate line of commits with a name, such as `main`. | [Lecture 6, slide 17](lectures/lecture_6.md) |
-| byte | Eight bits: 2⁸ = 256 possible values, written as two hex digits. | [Lecture 3, slide 31](lectures/lecture_3.md) |
+| byte | Eight bits: 2⁸ = 256 possible values, written as two hex digits. | [Lecture 3, slide 16](lectures/lecture_3.md) |
 
 ## C
 
@@ -36,9 +36,9 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | CC BY | A licence for any use, as long as the source is credited. | [Lecture 2, slide 34](lectures/lecture_2.md) |
 | CC BY-SA | A share-alike licence: credit the source; anything made from the data stays equally open. | [Lecture 2, slide 34](lectures/lecture_2.md) |
 | CC0 | A licence with no conditions: the data may be reused, changed and republished. | [Lecture 2, slide 34](lectures/lecture_2.md) |
-| `cd` | Changes the working directory: `cd data` goes into `data`, `cd ..` one folder up. | [Lecture 3, slide 76](lectures/lecture_3.md) |
+| `cd` | Changes the working directory: `cd data` goes into `data`, `cd ..` one folder up. | [Lecture 3, slide 54](lectures/lecture_3.md) |
 | central limit theorem | Means of many independent values come out Gaussian, whatever the values look like. | [Lecture 8, slide 44](lectures/lecture_8.md) |
-| CERN | The European Organization for Nuclear Research, near Geneva; it studies what matter is made of. | [Lecture 1, slide 56](lectures/lecture_1.md) |
+| CERN | The European Organization for Nuclear Research, near Geneva; it studies what matter is made of. | [Lecture 1, slide 55](lectures/lecture_1.md) |
 | checksum | A short number computed from every byte: the same bytes give the same digits. | [Lecture 4, slide 55](lectures/lecture_4.md) |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | [Lecture 7, slide 54](lectures/lecture_7.md) |
 | commit | A recorded version: every staged file, the commit before it, who, when and why. | [Lecture 6, slide 12](lectures/lecture_6.md) |
@@ -49,7 +49,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | continuous | Measured quantities that can take any value in a range: −4.4 °C, 2.5 m/s. | [Lecture 2, slide 22](lectures/lecture_2.md) |
 | correlation coefficient $r$ | How closely two columns follow a straight line, from −1 to +1: $r = s_{xy}/(s_x\, s_y)$. | [Lecture 8, slide 49](lectures/lecture_8.md) |
 | covariance | How two columns move together: $s_{xy} = \frac{1}{N-1} \sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y})$. | [Lecture 8, slide 48](lectures/lecture_8.md) |
-| `cp` | Copies a file into a folder, replacing one of the same name without asking. | [Lecture 3, slide 77](lectures/lecture_3.md) |
+| `cp` | Copies a file into a folder, replacing one of the same name without asking. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | CPU | The processor that runs programs: a few fast cores, each running its own chain of different steps. | [Lecture 9, slide 11](lectures/lecture_9.md) |
 | CSV | A plain-text table: one line per row, the values separated by commas. | [Lecture 1, slide 9](lectures/lecture_1.md); also [Lecture 2, slide 27](lectures/lecture_2.md) |
 
@@ -68,7 +68,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | density | A smoothed histogram: a small bump for each value, the bumps added up. | [Lecture 7, slide 35](lectures/lecture_7.md); also [Lecture 8, slide 39](lectures/lecture_8.md) |
 | derivative | The slope of a curve at one point: $(S(\mu + h) - S(\mu))/h$ for a very small h. | [Lecture 9, slide 35](lectures/lecture_9.md) |
 | derived value | A value computed from others, such as a daily mean from 24 hourly values. | [Lecture 2, slide 26](lectures/lecture_2.md) |
-| detector | Layers around the collision point, each measuring a different property of the particles. | [Lecture 1, slide 59](lectures/lecture_1.md) |
+| detector | Layers around the collision point, each measuring a different property of the particles. | [Lecture 1, slide 58](lectures/lecture_1.md) |
 | deviation | A value minus the mean, $x_i - \bar{x}$; those above the mean cancel those below. | [Lecture 8, slide 18](lectures/lecture_8.md) |
 | `dict` | A dictionary: pairs `key: value` in curly brackets; a value is found by its key. | [Lecture 5, slide 18](lectures/lecture_5.md) |
 | diff | What a change adds and removes, line by line; `git diff` prints it before `git add`. | [Lecture 6, slide 25](lectures/lecture_6.md) |
@@ -81,7 +81,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Term | Meaning | First on |
 | --- | --- | --- |
 | efficient work with data & files | Knowing which file is which: the one as received, never edited, apart from cleaned copies. | [Lecture 1, slide 8](lectures/lecture_1.md) |
-| encoding | The table from characters to bytes; UTF-8 is the usual one. | [Lecture 3, slide 55](lectures/lecture_3.md) |
+| encoding | The table from characters to bytes; UTF-8 is the usual one. | [Lecture 3, slide 36](lectures/lecture_3.md) |
 | environment | A folder with one Python and its packages; one per project. | [Lecture 4, slide 48](lectures/lecture_4.md); also [Lecture 5, slide 55](lectures/lecture_5.md) |
 | `environment.yml` | The file that lists the packages and the versions the code ran on. | [Lecture 1, slide 27](lectures/lecture_1.md); also [Lecture 4, slide 51](lectures/lecture_4.md), [Lecture 5, slide 56](lectures/lecture_5.md) |
 | error bar | ± one standard deviation around a value: √n for a count; about 2 repeats in 3 land inside. | [Lecture 7, slide 11](lectures/lecture_7.md); also [Lecture 8, slide 60](lectures/lecture_8.md), [Lecture 9, slide 55](lectures/lecture_9.md) |
@@ -95,9 +95,9 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Figure | The whole picture in Matplotlib; `fig, ax = plt.subplots()` makes it and one Axes. | [Lecture 7, slide 82](lectures/lecture_7.md) |
 | filter | A program that reads its input and passes on part of it. | [Lecture 4, slide 25](lectures/lecture_4.md) |
 | fitting | Finding the parameter values with the smallest miss between the model and the data. | [Lecture 9, slide 45](lectures/lecture_9.md) |
-| float | Scientific notation in base 2, in a fixed number of bits; some decimals are rounded. | [Lecture 3, slide 49](lectures/lecture_3.md); also [Lecture 5, slide 9](lectures/lecture_5.md) |
+| float | Scientific notation in base 2, in a fixed number of bits; some decimals are rounded. | [Lecture 3, slide 30](lectures/lecture_3.md); also [Lecture 5, slide 9](lectures/lecture_5.md) |
 | `float()` | Makes a number from a text; stops with `ValueError` if the text is not one. | [Lecture 5, slide 15](lectures/lecture_5.md) |
-| float32 | A float in 32 bits: 1 sign, 8 exponent, 23 mantissa; about 7 digits. | [Lecture 3, slide 50](lectures/lecture_3.md) |
+| float32 | A float in 32 bits: 1 sign, 8 exponent, 23 mantissa; about 7 digits. | [Lecture 3, slide 31](lectures/lecture_3.md) |
 | `for` | Runs the block below it once for each item: `for t in temps:`. | [Lecture 5, slide 27](lectures/lecture_5.md) |
 | fork | Your own copy of someone else's repository on GitHub; you may push to it. | [Lecture 6, slide 52](lectures/lecture_6.md) |
 | FPGA | Field-programmable gate array: logic blocks wired by a loaded file into one computation, with the same delay every time. | [Lecture 9, slide 18](lectures/lecture_9.md) |
@@ -128,9 +128,8 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| hash | A checksum that misses no change, such as SHA-256: 64 hex digits. | [Lecture 3, slide 83](lectures/lecture_3.md) |
 | heatmap | Two positions and a colour: a grid of cells, each coloured by its value. | [Lecture 7, slide 90](lectures/lecture_7.md) |
-| hexadecimal | Base 16, digits 0 to 9 and A to F, four bits per digit. | [Lecture 3, slide 36](lectures/lecture_3.md) |
+| hexadecimal | Base 16, digits 0 to 9 and A to F, four bits per digit. | [Lecture 3, slide 18](lectures/lecture_3.md) |
 | histogram | Values counted in bins of equal width, one bar per bin; drawn by `ax.hist`. | [Lecture 7, slide 84](lectures/lecture_7.md); also [Lecture 8, slide 14](lectures/lecture_8.md) |
 
 ## I
@@ -162,34 +161,34 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Term | Meaning | First on |
 | --- | --- | --- |
 | least squares | Choosing the values with the smallest sum of squared misses; for a constant, the mean. | [Lecture 9, slide 42](lectures/lecture_9.md) |
-| LF, CRLF | Line breaks: `0A` (LF) on macOS and Linux, `0D 0A` (CRLF) on Windows. | [Lecture 3, slide 62](lectures/lecture_3.md) |
-| LHC | The Large Hadron Collider: CERN's 27 km ring, 100 m underground, where protons collide. | [Lecture 1, slide 57](lectures/lecture_1.md) |
+| LF, CRLF | Line breaks: `0A` (LF) on macOS and Linux, `0D 0A` (CRLF) on Windows. | [Lecture 3, slide 42](lectures/lecture_3.md) |
+| LHC | The Large Hadron Collider: CERN's 27 km ring, 100 m underground, where protons collide. | [Lecture 1, slide 56](lectures/lecture_1.md) |
 | library | Modules someone else wrote and tested, such as `statistics` and `math`, used with `import`. | [Lecture 5, slide 47](lectures/lecture_5.md) |
 | lie factor | The effect a figure shows ÷ the effect in its data (Tufte); honest between 0.95 and 1.05. | [Lecture 7, slide 26](lectures/lecture_7.md) |
 | `list` | Values in order, in square brackets; each has a position, counted from 0. | [Lecture 5, slide 13](lectures/lecture_5.md) |
 | logarithmic axis | An axis on which equal steps multiply the value: 1, 10, 100, 1000. | [Lecture 8, slide 27](lectures/lecture_8.md) |
 | logarithmic scale | An axis with 1, 10, 100, 1000 equally far apart; it has no zero. | [Lecture 7, slide 60](lectures/lecture_7.md) |
 | long-run mean | What very many years of the same climate would average to. | [Lecture 8, slide 3](lectures/lecture_8.md) |
-| `ls` | Lists what is in the working directory, or in a named folder: `ls backup`. | [Lecture 3, slide 76](lectures/lecture_3.md) |
+| `ls` | Lists what is in the working directory, or in a named folder: `ls backup`. | [Lecture 3, slide 54](lectures/lecture_3.md) |
 
 ## M
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| magic number | The first bytes of a file, saying what it is: `%PDF` for a PDF. | [Lecture 3, slide 67](lectures/lecture_3.md) |
+| magic number | The first bytes of a file, saying what it is: `%PDF` for a PDF. | [Lecture 3, slide 47](lectures/lecture_3.md) |
 | mark | A value the logger writes where there was no reading: −999 in `temp_c`. | [Lecture 4, slide 27](lectures/lecture_4.md) |
-| Markdown | Plain text with a few signs for structure: `#` for headings, `-` for lists. | [Lecture 2, slide 47](lectures/lecture_2.md) |
+| Markdown | Plain text with a few signs for structure: `#` for headings, `-` for lists. | [Lecture 2, slide 48](lectures/lecture_2.md) |
 | mean | The sum of the values divided by their count: $\bar{x} = \frac{1}{N} \sum_{i=1}^{N} x_i$. | [Lecture 8, slide 17](lectures/lecture_8.md) |
 | median | The middle value: half of the values lie below it, half above. | [Lecture 7, slide 36](lectures/lecture_7.md); also [Lecture 8, slide 22](lectures/lecture_8.md) |
 | merge | Joining two versions from one start; changes to different lines are joined without help. | [Lecture 6, slide 6](lectures/lecture_6.md) |
 | method | A function of an object's type, written after a dot: `line.split(",")`. | [Lecture 5, slide 16](lectures/lecture_5.md) |
 | middle of each day | The value halfway between a day's lowest and highest reading: a common daily mean. | [Lecture 1, slide 6](lectures/lecture_1.md) |
 | missing value | A cell with no value, marked by `-999`, `9999`, `NA` or left empty. | [Lecture 2, slide 17](lectures/lecture_2.md) |
-| `mkdir` | Makes a folder; prints nothing when it works. | [Lecture 3, slide 77](lectures/lecture_3.md) |
+| `mkdir` | Makes a folder; prints nothing when it works. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | model | A formula with numbers left open, its parameters; the data set them. | [Lecture 9, slide 45](lectures/lecture_9.md) |
 | module | A `.py` file of functions that scripts import, such as `weather.py`. | [Lecture 5, slide 43](lectures/lecture_5.md) |
-| mojibake | Garbled text: the right bytes read by the wrong table, `ą` shown as `Ä…`. | [Lecture 3, slide 61](lectures/lecture_3.md) |
-| `mv` | Moves a file; a new name in the same folder renames it. | [Lecture 3, slide 77](lectures/lecture_3.md) |
+| mojibake | Garbled text: the right bytes read by the wrong table, `ą` shown as `Ä…`. | [Lecture 3, slide 41](lectures/lecture_3.md) |
+| `mv` | Moves a file; a new name in the same folder renames it. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 
 ## N
 
@@ -207,7 +206,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | ordinal | Categories with an order, such as grades from low to high: ranked, not averaged. | [Lecture 2, slide 22](lectures/lecture_2.md); also [Lecture 7, slide 27](lectures/lecture_7.md) |
 | out of date | A step whose output is older than one of its inputs: it must run again. | [Lecture 9, slide 81](lectures/lecture_9.md) |
 | overfitting | Fitting the noise: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 67](lectures/lecture_9.md) |
-| overflow | A result too large for a fixed-width integer: it wraps around, with no error. | [Lecture 3, slide 48](lectures/lecture_3.md) |
+| overflow | A result too large for a fixed-width integer: it wraps around, with no error. | [Lecture 3, slide 29](lectures/lecture_3.md) |
 
 ## P
 
@@ -248,7 +247,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | reproducibility | Anyone can rebuild the result from the file as received, the code and the versions. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | [Lecture 9, slide 66](lectures/lecture_9.md) |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | [Lecture 1, slide 27](lectures/lecture_1.md) |
-| `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | [Lecture 3, slide 77](lectures/lecture_3.md) |
+| `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | rule | One step written down: its input files, its output file and the script that makes it. | [Lecture 9, slide 83](lectures/lecture_9.md) |
 
 ## S
@@ -260,7 +259,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | separator | The character between the values of a row, such as `,` or `;`. | [Lecture 1, slide 12](lectures/lecture_1.md) |
 | sequential palette | Colours ordered by lightness, for values from low to high, such as `viridis`. | [Lecture 7, slide 56](lectures/lecture_7.md) |
 | `set -e` | As line 2 of a script, stops it at the first line that fails. | [Lecture 4, slide 63](lectures/lecture_4.md) |
-| shell | The program in the terminal that runs each typed line: zsh or Git Bash. | [Lecture 3, slide 73](lectures/lecture_3.md); also [Lecture 4, slide 6](lectures/lecture_4.md) |
+| shell | The program in the terminal that runs each typed line: zsh or Git Bash. | [Lecture 3, slide 52](lectures/lecture_3.md); also [Lecture 4, slide 6](lectures/lecture_4.md) |
 | shell variable | A name the shell keeps a value under: `name=value` sets it, `$name` reads it. | [Lecture 4, slide 14](lectures/lecture_4.md) |
 | significant digits | The digits from the first non-zero one; a ± keeps two: 0.0299096 → 0.030. | [Lecture 8, slide 70](lectures/lecture_8.md) |
 | single quotes | Every sign between them reaches the program unchanged: the shell replaces nothing. | [Lecture 4, slide 37](lectures/lecture_4.md) |
@@ -281,20 +280,20 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| terminal | The window that shows text and passes what is typed to the shell. | [Lecture 3, slide 73](lectures/lecture_3.md) |
-| text editor | A program that shows a file's characters and writes them back, nothing added. | [Lecture 2, slide 42](lectures/lecture_2.md) |
+| terminal | The window that shows text and passes what is typed to the shell. | [Lecture 3, slide 52](lectures/lecture_3.md) |
+| text editor | A program that shows a file's characters and writes them back, nothing added. | [Lecture 2, slide 43](lectures/lecture_2.md) |
 | tidy table | One observation per row, one variable per column and one value per cell. | [Lecture 2, slide 23](lectures/lecture_2.md) |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | trigger | Electronics and a computer farm that choose which LHC collisions are kept. | [Lecture 2, slide 11](lectures/lecture_2.md); also [Lecture 9, slide 19](lectures/lecture_9.md) |
-| two's complement | Negative numbers counted back from zero: in 4 bits, `1111` is −1. | [Lecture 3, slide 47](lectures/lecture_3.md) |
+| two's complement | Negative numbers counted back from zero: in 4 bits, `1111` is −1. | [Lecture 3, slide 28](lectures/lecture_3.md) |
 | type | What a value is, `int`, `float`, `str` or `bool`; it decides what can be done. | [Lecture 5, slide 9](lectures/lecture_5.md) |
 
 ## U
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| Unicode | The table that gives every character of every script a number: its code point. | [Lecture 3, slide 58](lectures/lecture_3.md) |
-| UTF-8 | An encoding: each code point in 1 to 4 bytes, ASCII text unchanged. | [Lecture 3, slide 58](lectures/lecture_3.md) |
+| Unicode | The table that gives every character of every script a number: its code point. | [Lecture 3, slide 38](lectures/lecture_3.md) |
+| UTF-8 | An encoding: each code point in 1 to 4 bytes, ASCII text unchanged. | [Lecture 3, slide 38](lectures/lecture_3.md) |
 
 ## V
 
@@ -310,7 +309,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| working directory | The folder the shell is in; `pwd` prints it, and relative paths start there. | [Lecture 3, slide 75](lectures/lecture_3.md) |
+| working directory | The folder the shell is in; `pwd` prints it, and relative paths start there. | [Lecture 3, slide 54](lectures/lecture_3.md) |
 | working folder | The project's files as you edit and save them. | [Lecture 6, slide 12](lectures/lecture_6.md) |
 
 ## X

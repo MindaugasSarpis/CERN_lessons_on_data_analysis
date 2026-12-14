@@ -7,13 +7,14 @@ Ben takes the middle of each day and averages the days: 7.11 °C. Neither made
 a mistake. The question of the lecture is: *I send you only 7.16. How do you
 check it?* The answers the room gives sort into four piles, and the four piles
 are the four aims of the course. The lecture answers the question again at the
-end, then runs the film reel from the cosmos down to the LHCb detector.
+end, runs the film reel from the cosmos down to the LHC, shows four slides on
+CERN, sums up in a Recap and closes on the LHCb detector.
 
 ## What the lecture covers
 
 1. **Introductions**: a Google Earth pull-back from the Physics Faculty to the
-   cosmos as the cold open, then a show of hands: your field, your operating
-   system, whether you have written code before.
+   cosmos as the cold open, then a show of hands: your field, your laptop's
+   operating system, whether you have written code before.
 2. **The question**: the weather log as it arrived; two honest answers from
    the same file, 7.16 °C and 7.11 °C; and seven numbers from seven choices
    about it, from 7.03 to 7.29 when one year is left out, and 5.78 or 79.10
@@ -28,27 +29,29 @@ end, then runs the film reel from the cosmos down to the LHCb detector.
 4. **How this course works**: the lecture and the seminar of each Tuesday, the
    schedule, the path of the course (VS Code and Markdown, files, the command
    line in zsh on macOS and Git Bash on Windows, with package managers and
-   conda environments, Python, Git, then data analysis), the learning
-   outcomes, what "done" means each week, habits that work.
+   conda environments, Python, Git, figures, data quality and uncertainty,
+   then hardware, fitting and reproducibility; two Tuesdays of project
+   presentations close the semester), the learning outcomes, the test of each
+   week's work (saved, runs again, explainable), habits, and what to do with
+   an error message.
 5. **Seminars & your project**: the grade is one project of your own, graded
    on the four aims; what you hand in; open data and practice files; the
    finished project tree; delete `data/processed/` and `results/` and rebuild
    them with one command.
-6. **How do you check 7.16?**: why CERN needs the same skills; Mariner 4's first picture
+6. **Checking 7.16**: where CERN uses the skills of the course; Mariner 4's first picture
    of Mars, coloured by hand from 40 000 printed numbers and a key; and
    *What a Result Needs*, one line per aim, which answers the opening
    question.
-7. **The reel**: from the cosmos to the quantum and into CERN, ending on the
-   LHCb fly-through. Four slides on CERN (the organisation, the LHC, the
-   accelerator chain, how a detector sees a collision) follow the closing
-   film as extra material and are not delivered.
+7. **The reel**: from the cosmos to the quantum and into CERN.
+8. **CERN and the LHC**: four slides on the organisation, the LHC, the
+   accelerator chain and the layers of a detector.
+9. **Recap**: one line per part, then the LHCb fly-through as the closing
+   film, while the room packs up.
 
 ## The lecture, part by part
 
-The lecture is slides 1–54; slides 55–59 (extra material after the closing
-film) are not delivered. When time is short, skip the slides of the second
-table. Slides 60–65 are the self-check quizzes and take no lecture time. To
-jump, type the slide number and press Enter.
+The lecture is slides 1–60. Slides 61–66 are the self-check quizzes and take
+no lecture time.
 
 | Slides | Part |
 |--|--|
@@ -57,38 +60,47 @@ jump, type the slide number and press Enter.
 | 8–14 | The four aims as the answer; one before and after pair per aim |
 | 15–22 | How this course works |
 | 23–28 | Seminars and your project, the project tree, delete and rebuild |
-| 29–33 | How do you check 7.16? Why CERN, Mariner 4, **What a Result Needs**, what to bring |
-| 34–54 | The reel, ending on the LHCb fly-through |
+| 29–33 | Checking 7.16: where CERN uses the skills, Mariner 4, **What a Result Needs**, what to bring |
+| 34–53 | The reel, from the cosmos to the LHC |
+| 54–58 | CERN and the LHC: the organisation, the LHC, the accelerator chain, the layers of a detector |
+| 59–60 | Recap; the closing film, the LHCb fly-through |
 
-| Skip | Slides |
-|--|--|
-| The Aims Reinforce Each Other | 14 |
-| Learning Outcomes | 19 |
-| Habits for This Course, What to Expect | 21–22 |
-| Open Data | 26 |
-| Why You Need These Skills | 30 |
-
-- **The notes are short on purpose.** Each slide's speaker note says what to
-  **Do**, **Say** or **Ask**, and what to answer **If asked**, with the
-  minutes it takes.
-- **The hook is answered twice**: first at slide 8 (the four aims, about
-  0:19), and in full at slide 32, *What a Result Needs* (about 0:53).
-- **Do not cut** slides 5–8 (the question and the four aims) or slide 32
-  (*What a Result Needs*, which answers it). If time runs short, cut from the
-  skip list, never the closing slide.
-- **Slide 6** (The Mean Temperature, Computed Two Ways): give the room two or three minutes
-  and write their answers on the board; slide 8 sorts them into the four aims.
-- **Slide 12** (The Same Edits in the Wrong Order): ask which replacement
-  comes first before showing the two columns.
 - All numbers on slides 5–13 and 32 were computed from
   [`weather.csv`](../data/weather.csv) and
   [`weather_daily_export.csv`](../data/weather_daily_export.csv). The
   `.xlsx` size was measured by writing the log with Python's `openpyxl` 3.1.5.
 
+??? info "For the lecturer"
+
+    When time is short, skip the slides of this table. To jump, type the
+    slide number and press Enter.
+
+    | Skip | Slides |
+    |--|--|
+    | What Each Aim Makes Possible | 14 |
+    | Learning Outcomes | 19 |
+    | Habits for This Course; commands, error messages and help | 21–22 |
+    | Open Data | 26 |
+    | Where CERN Uses the Skills of This Course | 30 |
+    | CERN and the LHC | 54–58 |
+
+    - **The notes are short on purpose.** Each slide's speaker note says what to
+      **Do**, **Say** or **Ask**, and what to answer **If asked**, with the
+      minutes it takes.
+    - **The hook is answered twice**: first at slide 8 (the four aims, about
+      0:19), and in full at slide 32, *What a Result Needs* (about 0:53).
+    - **Do not cut** slides 5–8 (the question and the four aims) or slide 32
+      (*What a Result Needs*, which answers it). If time runs short, cut from the
+      skip list, never the closing slide.
+    - **Slide 6** (The Mean Temperature, Computed Two Ways): give the room two or three minutes
+      and write their answers on the board; slide 8 sorts them into the four aims.
+    - **Slide 12** (The Same Edits in the Wrong Order): ask which replacement
+      comes first before showing the two columns.
+
 ## Check yourself
 
 No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 60–65: five quiz slides for students to try afterwards. The same
+slides 61–66: five quiz slides for students to try afterwards. The same
 questions, with their answers:
 
 1. From the same file of hourly readings, Smiltė reports a mean of 7.16 °C and
@@ -97,7 +109,7 @@ questions, with their answers:
    screenshot shows the number, not the choices behind it.*
 2. You catch yourself repeating the same manual steps on your data every week.
    Writing a script to do it instead chiefly serves which of the four aims?
-   *⚙️ Automation: do it once by hand, twice by script. It helps
+   *Automation: do it once by hand, twice by script. It helps
    reproducibility too, but the direct target is automation.*
 3. A colleague sends you a PDF of the final plot. What is the minimum you
    would need for the result to count as reproducible?

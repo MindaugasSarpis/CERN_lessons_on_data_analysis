@@ -33,10 +33,17 @@ hideInToc: true
 
 ---
 hideInToc: true
-layout: fact
 ---
 
-# Who am I talking to?
+# A Show of **Hands**
+
+<div class="card card-primary card-glass pad-tight mt-md">
+
+- Your field
+- Your laptop: Windows, macOS or Linux
+- Code written before: yes or no
+
+</div>
 
 <!--
 **Ask:** three shows of hands: your field; Windows, macOS or Linux; who has written code before.
@@ -66,7 +73,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 📄 **The file, as it arrived**
+## **The file, as it arrived**
 
 ```text
 time,temp_c,humidity_pct,wind_ms
@@ -80,9 +87,9 @@ time,temp_c,humidity_pct,wind_ms
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🌡️ **What it holds**
+## **What it holds**
 
 - One row per hour, 2016 to 2025: **87 672 rows**
 - Temperature in °C, humidity in %, wind in m/s
@@ -92,9 +99,9 @@ time,temp_c,humidity_pct,wind_ms
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md" style="text-align: center;">
+<div class="card card-primary card-glass pad-compact mt-md" style="text-align: center;">
 
-❓ From these 87 672 rows: **what was the mean temperature?**
+From these 87 672 rows: **what was the mean temperature?**
 
 </div>
 
@@ -115,7 +122,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 🧮 **Smiltė: the average of every hour**
+## **Smiltė: the average of every hour**
 
 She leaves out the 120 hours marked −999 and averages the other 87 552 readings.
 
@@ -123,9 +130,9 @@ Smiltė reports **7.16 °C**.
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 📅 **Ben: the middle of each day**
+## **Ben: the middle of each day**
 
 For each day he takes the value halfway between the lowest and the highest reading. Then he averages the 3 648 days.
 
@@ -135,7 +142,7 @@ Ben reports **7.11 °C**.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 Same file, no mistake by either. **I send you only 7.16. How do you check it?**
 
@@ -172,9 +179,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🔍 **Choices and slips**
+## **Choices and slips**
 
 Each line is one honest-looking choice about the same file.
 
@@ -194,7 +201,7 @@ The last two lines are slips and easy to spot. Any of the first five could be th
 hideInToc: true
 ---
 
-# The Four <span class="gradient-text">Aims</span>
+# The Four **Aims**
 
 <div class="note-text mt-sm">Every answer to “how do you check 7.16?” lands in one of four piles. Each pile is one aim of this course, and your project is graded on them.</div>
 
@@ -202,31 +209,31 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight reveal-scale">
 
-## 🔧 **Tool agnosticism**
+## **Tool agnosticism**
 
 A file anyone can open: plain text, read by any editor and any language, not only by the program I happen to own.
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight reveal-scale">
+<div class="card card-primary card-glass pad-tight reveal-scale">
 
-## ♻️ **Reproducibility**
+## **Reproducibility**
 
 The file exactly as received, the code that gave 7.16 and the versions it ran on. With those you get 7.16 too.
 
 </div>
 
-<div class="card card-accent card-glass pad-tight reveal-scale">
+<div class="card card-primary card-glass pad-tight reveal-scale">
 
-## ⚙️ **Automation**
+## **Automation**
 
 Every step written as a program, not done by hand: which rows were left out, how the mean was taken. A program repeats them exactly.
 
 </div>
 
-<div class="card card-success card-glass pad-tight reveal-scale">
+<div class="card card-primary card-glass pad-tight reveal-scale">
 
-## 📁 **Efficient work with data & files**
+## **Efficient work with data & files**
 
 Knowing which file is which: the one as received, never edited, kept apart from the cleaned copy that a program wrote.
 
@@ -236,7 +243,7 @@ Knowing which file is which: the one as received, never edited, kept apart from 
 
 <!--
 **Do:** point from each pile on the board to its card.
-**Say:** the 🔧 ♻️ ⚙️ 📁 icons mark the aims in every lecture.
+**Say:** the icons 🔧 ♻️ ⚙️ 📁 on the cover of each lecture mark the aims it serves.
 (~2 min)
 -->
 
@@ -244,13 +251,13 @@ Knowing which file is which: the one as received, never edited, kept apart from 
 hideInToc: true
 ---
 
-# 🔧 Before and After: **Tool Agnosticism**
+# Before and After: **Tool Agnosticism**
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ❌ **weather.xlsx**
+## **Before: weather.xlsx**
 
 - The same 87 672 rows saved as a spreadsheet: **1 922 248 bytes**
 - An `.xlsx` is a zip archive, here of 9 files. A text editor shows `PK` and then noise
@@ -258,9 +265,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ✅ **weather.csv**
+## **After: weather.csv**
 
 - Plain text: **2 515 215 bytes**, one line per hour
 - Opens in Notepad, TextEdit, VS Code, a spreadsheet, Python or R
@@ -281,13 +288,13 @@ hideInToc: true
 hideInToc: true
 ---
 
-# ♻️ Before and After: **Reproducibility**
+# Before and After: **Reproducibility**
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ❌ **A screenshot of 7.16**
+## **Before: a screenshot of 7.16**
 
 - The same file gave seven different means
 - The screenshot cannot say which choice it shows
@@ -296,9 +303,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ✅ **The folder that made it**
+## **After: the folder that made it**
 
 - The file as received, the code, the versions it ran on
 - Run it, on any laptop: 7.16 again
@@ -309,10 +316,8 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">If someone else, or future you, cannot rebuild your result, it is not yet a result.</div>
-
 <!--
-**Say:** Ben's method is one setting in the folder; switching it shows exactly where 7.16 and 7.11 part.
+**Say:** Ben's method is one setting in the folder; switching it shows exactly where 7.16 and 7.11 part. Someone else, or you in six months, rebuilds 7.16 from the folder alone.
 (~2 min)
 -->
 
@@ -320,15 +325,15 @@ hideInToc: true
 hideInToc: true
 ---
 
-# ⚙️ Before and After: **Automation**
+# Before and After: **Automation**
 
 <div class="note-text mt-sm">The station also sends a spreadsheet export: nine daily means, as a spreadsheet with European settings writes them.</div>
 
 <div class="grid-2 mt-sm gap-md">
 
-<div class="card card-warning card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ❌ **Four edits by hand**
+## **Before: four edits by hand**
 
 ```text
 nr;date;temp_c
@@ -343,9 +348,9 @@ Delete the mean line, replace **9** commas by points and **20** semicolons by co
 
 </div>
 
-<div class="card card-success card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ✅ **One script**
+## **After: one script**
 
 - The four edits written down once, in the right order
 - Run on the next export: done
@@ -370,9 +375,9 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-success card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ✅ **Decimal commas first**
+## **Right order: decimal commas first**
 
 Replace `,` by `.`, then `;` by `,`:
 
@@ -387,9 +392,9 @@ Every decimal comma is a point before the semicolons become commas.
 
 </div>
 
-<div class="card card-warning card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ❌ **Semicolons first**
+## **Wrong order: semicolons first**
 
 Replace `;` by `,`, then `,` by `.`:
 
@@ -417,13 +422,13 @@ After the first step, separators and decimal signs are the same character.
 hideInToc: true
 ---
 
-# 📁 Before and After: **Data & Files**
+# Before and After: **Data & Files**
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ❌ **The Desktop**
+## **Before: the Desktop**
 
 - `daily.csv`, `daily(1).csv`, `daily_final_v2.csv`
 - Which still has the mean line? Which has the commas? Only opening each one tells
@@ -431,9 +436,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ✅ **Two folders**
+## **After: two folders**
 
 - `data/raw/daily_export.csv`: **180 bytes**, as received, never edited
 - `data/processed/daily.csv`: **148 bytes**, written by the script
@@ -454,29 +459,29 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Aims **Reinforce** Each Other
+# What Each Aim Makes **Possible**
 
 ```mermaid {scale: 0.8}
 graph LR
-    A[⚙️ Automation] --> R[♻️ Reproducibility]
-    F[📁 Data & files] --> R
-    T[🔧 Tool agnosticism] --> F
-    R --> S[🏆 Trustworthy results]
+    A[Automation] --> R[Reproducibility]
+    F[Data & files] --> R
+    T[Tool agnosticism] --> F
+    R --> S[A result others can check]
 ```
 
 <div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔗 **On the weather log**
+## **On the weather log**
 
-The script (⚙️) lets anyone rebuild 7.16 (♻️). Two folders (📁) keep the script simple: it reads `data/raw`, writes `data/processed`. Plain CSV (🔧) keeps every step readable anywhere.
+The script (automation) lets anyone rebuild 7.16 (reproducibility). Two folders (data & files) keep the script simple: it reads `data/raw`, writes `data/processed`. Plain CSV (tool agnosticism) keeps every step readable anywhere.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧭 **A rule for choosing**
+## **A rule for choosing**
 
 Of two ways to do the same thing, take the one that serves more of the four aims. Most practical choices in this course are made that way.
 
@@ -508,7 +513,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 📖 **The lecture, 2 h**
+## **The lecture, 2 h**
 
 - Why a practice matters and how to think about it, on worked examples, some of them from CERN
 - Questions, votes, short reflections
@@ -516,9 +521,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🔬 **The seminar, 2 h, same day**
+## **The seminar, 2 h, same day**
 
 - You do it yourself, in your own project folder
 - You type, break things and fix them; the instructor circulates
@@ -528,19 +533,19 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-tight mt-md">
+<div class="card card-primary card-glass pad-tight mt-md">
 
 <div class="stat-grid">
   <div class="stat">
-    <span class="stat-num gradient-text">52</span><span class="stat-unit">h</span>
+    <span class="stat-num">52</span><span class="stat-unit">h</span>
     <div class="stat-label">Contact hours</div>
   </div>
   <div class="stat">
-    <span class="stat-num gradient-text energy">88</span><span class="stat-unit">h</span>
+    <span class="stat-num">88</span><span class="stat-unit">h</span>
     <div class="stat-label">Self study</div>
   </div>
   <div class="stat">
-    <span class="stat-num gradient-text">1</span>
+    <span class="stat-num">1</span>
     <div class="stat-label">Semester project</div>
   </div>
 </div>
@@ -616,25 +621,24 @@ hideInToc: true
 
 # The Path of the **Course**
 
-<div class="card card-primary card-glass pad-tight table-compact mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
-| **Lectures** | **What you learn** | **What your folder gains** |
-| --- | --- | --- |
-| 02 | The editor VS Code, the project folder, Markdown | A README |
-| 03 | What a file is: bytes and text; first commands in a terminal | Files measured, byte by byte |
-| 04 | zsh and Git Bash, package managers, conda environments, checksums | Files made by typed lines, an `environment.yml` |
-| 05 | Python | Scripts of your own |
-| 06 | Git | A history of every change |
-| 07–08 | Figures; data quality and uncertainty | Figures, and numbers with their ± |
-| 09–11 | Fitting, classification, networks, language models | Models understood from the inside |
-| 12 | Modules, objects, tests, one command for all | Results that rebuild |
+| **Lecture** | **What your folder gains** |
+| --- | --- |
+| 02 Introduction to Data: VS Code, the project folder, Markdown | A README |
+| 03 How Computers Work: bytes and text, first commands | Files measured, byte by byte |
+| 04 Command Line & File Handling: zsh, Git Bash, conda, checksums | An `environment.yml` |
+| 05 Python Foundations | Scripts of your own |
+| 06 Version Control with Git | A history of every change |
+| 07 Data Visualisation | Figures |
+| 08 Data Quality and Uncertainty | Numbers with their ± |
+| 09 Hardware, Fitting, Reproducibility | Results that rebuild with one command |
+| 15 and 22 Dec: project presentations | Your project, presented |
 
 </div>
 
-<div class="note-text mt-md">Each step uses the one before. Markdown is written in the editor, the terminal opens in the same folder, Git keeps the text files, Python runs from the terminal.</div>
-
 <!--
-**Say:** VS Code, Markdown, files, the command line, Python, Git: in that order, each one needs the one before. Your project repeats each step on data of your own.
+**Say:** VS Code, Markdown, files, the command line, Python, Git: in that order, each one needs the one before. Markdown is written in the editor, the terminal opens in the same folder, Git keeps the text files, Python runs from the terminal. Your project repeats each step on data of your own.
 (~2 min)
 -->
 
@@ -648,7 +652,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 🧠 **Know**
+## **Know**
 
 - The main concepts of **computing**
 - The **mathematics and statistics** of data analysis
@@ -657,14 +661,14 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🛠️ **Be able to**
+## **Be able to**
 
 - Build a simple **data analysis workflow** on the fly
 - Work **independent of platform and tool**
 - Avoid **common pitfalls** in working with computers
-- **Adapt** to new tools and technologies quicker
+- **Learn** new tools and technologies
 
 </div>
 
@@ -679,29 +683,29 @@ hideInToc: true
 hideInToc: true
 ---
 
-# What **“Done”** Looks Like Each Week
+# The Test of Each Week's **Work**
 
 <div class="grid-3 gap-md mt-md">
 
 <div class="card card-primary card-glass pad-tight">
 
-## 📦 **Saved**
+## **Saved**
 
 The new work is in your project folder, not in a stray file on the desktop.
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🔁 **Runs again**
+## **Runs again**
 
 You can run it again in a fresh terminal and get the same result.
 
 </div>
 
-<div class="card card-accent card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 📝 **Explainable**
+## **Explainable**
 
 You can say, in one sentence, what it does and why.
 
@@ -722,24 +726,24 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-success card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🌱 **Do this**
+## **Do**
 
-- **Come to the seminar**: the doing is where it sticks
-- **Type it yourself**, even when copy and paste would be faster
-- Keep one project and grow it; do not restart every week
-- Ask early: a five-minute question saves a lost evening
+- **Come to the seminars**: the exercises are done there
+- **Type the commands yourself** rather than paste them
+- Keep one project all semester and add to it each week
+- Ask when a step fails
 
 </div>
 
-<div class="card card-warning card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🚧 **Avoid this**
+## **Avoid**
 
-- Catching up on every lecture the night before the presentation
-- Collecting tools you never use on your data
-- Hiding a broken step instead of asking about it
+- Catching up on all lectures just before the presentation
+- Installing tools you do not use on your data
+- Leaving a broken step unreported
 - Taking “it ran once” for “it is reproducible”
 
 </div>
@@ -747,7 +751,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** the course teaches practices that work in any language; the programming goes only as deep as they need.
+**Say:** the course teaches practices that work in any language; the programming goes only as deep as they need. A five-minute question in class saves an evening at home.
 **If asked:** already code well? The challenge moves from syntax to doing it reproducibly.
 (~2 min)
 -->
@@ -756,29 +760,27 @@ hideInToc: true
 hideInToc: true
 ---
 
-# What to **Expect**
-
 <div class="grid-3 gap-md mt-md">
 
 <div class="card card-primary card-glass pad-tight">
 
-## ⌨️ **You will type a lot**
+## **Commands**
 
-Commands feel slow at first. Two weeks in, they are faster than clicking.
-
-</div>
-
-<div class="card card-info card-glass pad-tight">
-
-## 💥 **You will break things**
-
-Errors are the normal state of programming. Read them: they usually name the fix.
+The course works in a terminal: commands are typed, not clicked.
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🙋 **Stuck for 15 minutes? Ask**
+## **Error messages**
+
+An error message names the line that failed and, usually, the cause.
+
+</div>
+
+<div class="card card-primary card-glass pad-tight">
+
+## **Stuck for 15 minutes: ask**
 
 The instructor, your neighbour, a search engine, the documentation, and AI assistants, as long as you understand what they hand you.
 
@@ -804,11 +806,11 @@ Your project: the steps of the seminars, on a question and data of your own, gra
 hideInToc: true
 ---
 
-<div class="card card-success card-glass pad-tight glow">
+<div class="card card-primary card-glass pad-tight">
 
-## 🎯 **The grade: one course-long project, 100%**
+## **The grade: one course-long project, 100%**
 
-The whole grade is a project you carry through the course. It is graded relative to where you start: beginners and experienced coders are both welcome.
+The whole grade is a project you carry through the course. It is graded relative to where you start, for beginners and experienced programmers alike.
 
 </div>
 
@@ -816,20 +818,20 @@ The whole grade is a project you carry through the course. It is graded relative
 
 <div class="card card-primary card-glass pad-tight reveal-left">
 
-## 🧭 **Any field, any form**
+## **Topic, data and form**
 
 Topic, data and form are your call: a data analysis, an app or dashboard, or a piece that explains a method, from physics, biology, economics or a hobby. It includes real **data analysis or automation**, built with Python.
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight reveal-left">
+<div class="card card-primary card-glass pad-tight reveal-left">
 
-## ✅ **Graded on the four aims**
+## **Graded on the four aims**
 
-- 🔧 **Tool-agnostic**, reasoned choices
-- ♻️ **Reproducible**: someone else can rebuild your results
-- ⚙️ **Automated** where it counts
-- 📁 **Well-organised** data and files, clearly documented
+- **Tool-agnostic**, reasoned choices
+- **Reproducible**: someone else can rebuild your results
+- **Automated** where it counts
+- **Well-organised** data and files, clearly documented
 
 </div>
 
@@ -850,7 +852,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 📋 **Requirements**
+## **Requirements**
 
 - A well-developed project
 - Can be functional: an app, a dashboard, a website
@@ -859,9 +861,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 📦 **Deliverables**
+## **Deliverables**
 
 - The code in the course repository (details in eMokymai)
 - A **one-page report**, added to the repository
@@ -887,15 +889,15 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 🌍 **Open by principle**
+## **Open data portals**
 
 CERN publishes its data so that anyone can check the science. Portals such as CERN Open Data, Eurostat and data.europa.eu hold data on physics, health, prices and weather: a source for your project.
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🧪 **Practice files with real faults**
+## **Practice files with real faults**
 
 Lectures and seminars use small files with the faults real files have: a mean line, decimal commas, a mark for a missing value.
 
@@ -918,7 +920,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 📦 **What you hand in**
+## **What you hand in**
 
 One versioned repository. The report, video and presentation all describe this one thing.
 
@@ -926,7 +928,7 @@ A finished analysis has this shape, whatever its data.
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
 ```text
 analysis-project/
@@ -957,9 +959,9 @@ hideInToc: true
 
 # Delete and **Rebuild**
 
-<div class="card card-success card-glass pad-tight mt-md glow">
+<div class="card card-primary card-glass pad-tight mt-md">
 
-## 🏆 **Delete `data/processed/` and `results/`, then rebuild both with one command.**
+## **Delete `data/processed/` and `results/`, then rebuild both with one command.**
 
 If that works for your project, it is reproducible.
 
@@ -967,9 +969,9 @@ If that works for your project, it is reproducible.
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🗑️ **Safe to delete**
+## **Safe to delete**
 
 `data/processed/` and `results/`: the cleaned tables, the plot, `fit.json`, the report. Outputs of the scripts, never edited by hand.
 
@@ -977,7 +979,7 @@ If that works for your project, it is reproducible.
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔒 **The recipe: keep it**
+## **Kept: the recipe**
 
 `data/raw/` (it cannot be made again), `scripts/` with `rebuild.sh`, `tests/`, `config.json`, `environment.yml` and `README.md`.
 
@@ -997,12 +999,12 @@ layout: section
 hideInToc: true
 ---
 
-# How Do You **Check 7.16**?
+# Checking **7.16**
 
 Smiltė's mean temperature of ten years, sent as one number.
 
 <!--
-**Ask:** the question of the opening slides, again: what would you need from Smiltė to check 7.16? Collect two or three answers; "What a Result Needs" lists them.
+**Ask:** the question of the opening slides, again: what would you need from Smiltė to check 7.16? Collect two or three answers.
 (~1 min)
 -->
 
@@ -1010,7 +1012,7 @@ Smiltė's mean temperature of ten years, sent as one number.
 hideInToc: true
 ---
 
-# Why <span class="gradient-text">You</span> Need These Skills
+# Where CERN Uses the Skills of This **Course**
 
 <div class="card card-primary card-glass pad-tight table-compact mt-sm">
 
@@ -1018,14 +1020,14 @@ hideInToc: true
 | --- | --- | --- |
 | Petabytes of detector output | Files, formats, folders | 02–04 |
 | Thousands of scientists share one codebase | Version control | 06 |
-| Electronic signals become physics | Python and data analysis | 05–12 |
+| Electronic signals become physics | Python and data analysis | 05, 07–09 |
 | A bump in the data: a discovery or noise? | Statistics and fitting | 08–09 |
-| Collisions sorted into signal and background | Classification, neural networks | 10–11 |
+| A trigger keeps one collision in thousands | Hardware: CPU, GPU, FPGA | 09 |
 
 </div>
 
 <!--
-**Say:** CERN turns raw collisions into discoveries with the toolkit this course builds, one row of the table per block of the course.
+**Say:** one row per problem CERN has, the skill that solves it and the lectures that teach it.
 (~2 min)
 -->
 
@@ -1039,7 +1041,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 📡 **What arrived**
+## **What arrived**
 
 Mariner 4 flew past Mars on 14–15 July 1965 and took 21 pictures, and part of a 22nd. Each picture came back to Earth as numbers: 200 × 200 = **40 000** brightness values, one per point.
 
@@ -1047,9 +1049,9 @@ The computer that turned the numbers into a picture was still at work.
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🖍️ **What the engineers did**
+## **What the engineers did**
 
 At JPL, Richard Grumm's team printed the numbers on paper strips, stapled the strips side by side on a wall, and coloured every number with pastels from an art shop, by a key that matched each number to a shade.
 
@@ -1059,7 +1061,7 @@ The first picture of Mars from a spacecraft was coloured by hand.
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 Numbers plus a written rule give a picture. Anyone with the 40 000 numbers and the key gets the same picture, by hand or by computer. 87 672 rows plus a written method give 7.16 in the same way.
 
@@ -1081,16 +1083,14 @@ hideInToc: true
 
 | | **I send you** | **You do** |
 | --- | --- | --- |
-| 🔧 | Plain text throughout: CSV, Python, a README | Read every step without my programs |
-| ♻️ | The script, and `environment.yml`: the versions it ran on | Run it on your laptop: 7.16 |
-| ⚙️ | Every step as code: the 120 marked hours left out, the mean taken | See exactly what was done to which rows |
-| 📁 | `data/raw/weather.csv`, 2 515 215 bytes, as received | Check it is the file I started from |
+| Tool agnosticism | Plain text throughout: CSV, Python, a README | Read every step without my programs |
+| Reproducibility | The script, and `environment.yml`: the versions it ran on | Run it on your laptop: 7.16 |
+| Automation | Every step as code: the 120 marked hours left out, the mean taken | See exactly what was done to which rows |
+| Data & files | `data/raw/weather.csv`, 2 515 215 bytes, as received | Check it is the file I started from |
 
-<div class="card card-success card-glass pad-tight mt-md">
+<div class="card card-primary card-glass pad-tight mt-md">
 
-## ✅ **7.16, checked**
-
-With these four, 7.16 is a result: you get it again, and you can see why Ben got 7.11, the middle of each day instead of every hour. Without them, it is a number in an e-mail.
+With these four you get 7.16 again, and you see why Ben got 7.11: the middle of each day instead of every hour.
 
 </div>
 
@@ -1109,7 +1109,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 💻 **Bring a laptop**
+## **Bring a laptop**
 
 - Windows, macOS or Linux, charged, with its charger
 - You must be able to install programs on it. On a university or work laptop, check that now
@@ -1117,9 +1117,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🗂️ **Your own data, in class**
+## **Your own data, in class**
 
 - In the seminars you write about your project as you go
 - One sentence on the data you would like to look at is enough: weather, sport, prices, health, astronomy, your lab
@@ -1129,9 +1129,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-## 🔬 **The first seminar starts from zero**
+## **The first seminar starts from zero**
 
 It installs the editor, makes a project folder and writes a first Markdown file together, step by step. No programming experience is assumed.
 
@@ -1147,9 +1147,7 @@ layout: section
 hideInToc: true
 ---
 
-# Why We Need **CERN**
-
-## and what we can learn from it
+# Instruments, from a Camera to a **Detector**
 
 Mariner 4 sent numbers, and a key turned them into a picture. Every instrument in these films, camera, rover, telescope and detector, writes numbers too.
 
@@ -1365,41 +1363,30 @@ hideInToc: true
 -->
 
 ---
-hideInToc: true
----
-
-<VideoPlayer src="lhcb_thanks.mp4" />
-
-<!-- Release asset lhcb_thanks.mp4 (H.264 web-h264 encode of the maintainer's Drive master, plays on every browser). -->
-
-<!--
-**Do:** let it run while the room packs up: the LHCb detector from the inside, layer by layer, ending on "Thanks for Your Attention" (2:28).
--->
-
----
 layout: section
 hideInToc: true
 ---
 
-# Extra Material: What Is **CERN**?
+# CERN and the **LHC**
 
 <img src="/figures/logo_CERN_white.svg" alt="CERN" class="mx-auto mt-8 h-48" />
 
 <!--
-**Do:** not shown in the lecture, which ends on the LHCb film. The four slides are for reading afterwards: CERN, the LHC, the accelerator chain, a detector.
+**Say:** four slides after the films: the organisation, the LHC, the accelerator chain, a detector.
+(~0.5 min)
 -->
 
 ---
 hideInToc: true
 ---
 
-# CERN at a Glance
+# **CERN**
 
 <div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-tight">
 
-## 🏛️ **The Organisation**
+## **The organisation**
 
 - **European Organization for Nuclear Research**
 - Founded in **1954** by 12 European states
@@ -1408,9 +1395,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🎯 **The Mission**
+## **The mission**
 
 - Study what **matter** is made of
 - Build and run **particle accelerators**
@@ -1421,13 +1408,17 @@ hideInToc: true
 
 </div>
 
-<div class="card card-accent card-glass pad-tight mt-md">
+<div class="card card-primary card-glass pad-tight mt-md">
 
-## 🌍 **By the Numbers**
+## **In numbers**
 
-🔬 The **largest** particle physics laboratory in the world · 👥 **17 000** scientists from more than **110** nations · 🧪 the **Large Hadron Collider**
+The **largest** particle physics laboratory in the world · **17 000** scientists from more than **110** nations · the **Large Hadron Collider**
 
 </div>
+
+<!--
+(~2 min)
+-->
 
 ---
 hideInToc: true
@@ -1435,9 +1426,9 @@ hideInToc: true
 
 # The Large Hadron Collider (LHC)
 
-<div class="card card-info card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ⚙️ **The Machine**
+## **The machine**
 
 - A **27 km** circumference ring situated **100 m** underground
 - Accelerates protons to **99.99999905 %** of the speed of light
@@ -1450,7 +1441,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔭 **Main Experiments**
+## **The main experiments**
 
 - **ATLAS**: general-purpose detector
 - **CMS**: general-purpose detector
@@ -1459,9 +1450,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🏆 **Key Achievement**
+## **The Higgs boson, 2012**
 
 Discovery of the **Higgs boson** in **2012**, which confirmed the mechanism that gives particles their mass
 
@@ -1473,15 +1464,19 @@ Nobel Prize in Physics 2013
 
 </div>
 
+<!--
+(~2 min)
+-->
+
 ---
 hideInToc: true
 ---
 
-# The Accelerator <span class="gradient-text">Chain</span>
+# The Accelerator **Chain**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🔗 Protons from a hydrogen bottle pass through a **chain** of accelerators. Each hands faster particles to the next, and the LHC is the last.
+Protons from a hydrogen bottle pass through a **chain** of accelerators. Each hands faster particles to the next, and the LHC is the last.
 
 </div>
 
@@ -1493,19 +1488,19 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact reveal-left">
+<div class="card card-primary card-glass pad-compact reveal-left">
 
 **2. PS Booster, then Proton Synchrotron**, the first rings: **2 GeV, then 26 GeV**
 
 </div>
 
-<div class="card card-accent card-glass pad-compact reveal-left">
+<div class="card card-primary card-glass pad-compact reveal-left">
 
 **3. Super Proton Synchrotron (SPS)**, a 7 km ring: **450 GeV**
 
 </div>
 
-<div class="card card-success card-glass pad-compact reveal-left">
+<div class="card card-primary card-glass pad-compact reveal-left">
 
 **4. LHC**, a 27 km ring: **6.8 TeV per beam** *(Run 3)*. Then the beams are made to cross inside the detectors
 
@@ -1513,16 +1508,19 @@ hideInToc: true
 
 </div>
 
+<!--
+(~1 min)
+-->
 
 ---
 hideInToc: true
 ---
 
-# How a Detector <span class="gradient-text">Sees</span> a Collision
+# The Layers of a **Detector**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧅 Detectors like ATLAS are built as **layers of an onion** around the collision point; each layer measures a different property of the particles flying out.
+Detectors like ATLAS are built as **layers of an onion** around the collision point; each layer measures a different property of the particles flying out.
 
 </div>
 
@@ -1530,31 +1528,31 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact reveal-scale">
 
-## 🌀 **Tracker** *(innermost)*
+## **Tracker** *(innermost)*
 
 Charged particles bend in a magnetic field; the curvature of each track gives its **momentum**
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact reveal-scale">
+<div class="card card-primary card-glass pad-compact reveal-scale">
 
-## ⚡ **EM Calorimeter**
+## **EM calorimeter**
 
 Stops **electrons and photons**, measuring the **energy** they deposit
 
 </div>
 
-<div class="card card-accent card-glass pad-compact reveal-scale">
+<div class="card card-primary card-glass pad-compact reveal-scale">
 
-## 🔨 **Hadronic Calorimeter**
+## **Hadronic calorimeter**
 
 Stops **hadrons**, particles made of quarks (protons, neutrons, pions), again measuring **energy**
 
 </div>
 
-<div class="card card-success card-glass pad-compact reveal-scale">
+<div class="card card-primary card-glass pad-compact reveal-scale">
 
-## 🧲 **Muon System** *(outermost)*
+## **Muon system** *(outermost)*
 
 **Muons** punch through everything else; dedicated outer chambers catch them
 
@@ -1562,11 +1560,51 @@ Stops **hadrons**, particles made of quarks (protons, neutrons, pions), again me
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md reveal-up">
+<div class="card card-primary card-glass pad-compact mt-md reveal-up">
 
-💾 One collision → **millions of electronic signals** across these layers. Software reassembles them into particles: those are the "detector readings" every analysis starts from.
+One collision → **millions of electronic signals** across these layers. Software reassembles them into particles: those are the "detector readings" every analysis starts from.
 
 </div>
+
+<!--
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# **Recap**: You Can Now…
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| Part | You can now |
+| --- | --- |
+| **The weather log** | say why one file gives 7.16, 7.11 or 5.78 °C: each number is a choice or a slip |
+| **The four aims** | name them, with a before and after each: CSV, the folder, the script, `data/raw` |
+| **The course** | find your Tuesday: nine lectures, each with a seminar, then the project presentations |
+| **The project** | delete `data/processed/` and `results/` and rebuild both with one command |
+| **A result** | list what a result needs: the raw file, every step as code, the versions, plain text |
+| **CERN** | follow a proton through the accelerator chain and its collision through the detector layers |
+
+</div>
+
+<!--
+**Say:** one line per part, each with a number from today: 7.16 and 7.11 from one file; 180 and 148 bytes; 9 lectures and 2 Tuesdays of presentations; 87 672 rows.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="lhcb_thanks.mp4" />
+
+<!-- Release asset lhcb_thanks.mp4 (H.264 web-h264 encode of the maintainer's Drive master, plays on every browser). -->
+
+<!--
+**Do:** let it run while the room packs up: the LHCb detector from the inside, layer by layer, ending on "Thanks for Your Attention" (2:28).
+-->
 
 ---
 layout: section
@@ -1600,13 +1638,13 @@ hideInToc: true
 <MCQ
   question="You catch yourself repeating the same manual steps on your data every week. Writing a script to do it instead chiefly serves which of the four aims?"
   :options="[
-    '🔧 Tool agnosticism',
-    '♻️ Reproducibility',
-    '⚙️ Automation',
-    '📁 Efficient work with data & files'
+    'Tool agnosticism',
+    'Reproducibility',
+    'Automation',
+    'Efficient work with data & files'
   ]"
   :correct="2"
-  explanation="Do it once by hand, twice by script: letting the machine repeat the boring parts is what ⚙️ automation means. It often helps ♻️ reproducibility too, but the direct target here is automation."
+  explanation="Do it once by hand, twice by script: letting the machine repeat the boring parts is what automation means. It often helps reproducibility too, but the direct target here is automation."
 />
 
 ---
@@ -1622,7 +1660,7 @@ hideInToc: true
     'Their written assurance that it ran fine on their own laptop'
   ]"
   :correct="1"
-  explanation="♻️ Reproducibility means someone else can rebuild the result. That takes the inputs (data), the exact steps (code), and the context they ran in (environment and versions, written down in an environment.yml). A sharper picture or a promise changes nothing."
+  explanation="Reproducibility means someone else can rebuild the result. That takes the inputs (data), the exact steps (code), and the context they ran in (environment and versions, written down in an environment.yml). A sharper picture or a promise changes nothing."
 />
 
 ---
