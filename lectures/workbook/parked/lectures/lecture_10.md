@@ -192,7 +192,7 @@ questions, with their answers:
 On 9 November 2026 the lecture moved from week 11 to week 10 and was
 rebuilt on the weather log. Until then it was *The Perceptron*, on 200
 points generated around (0, 0) and (2, 2), trained in NumPy. Parked slides
-are in `lectures/content/parked/10_Classification_and_the_Perceptron.md`;
+are in `lectures/content/parked/10_cut_slides.md`;
 the deck before the rebuild can be read with
 `git show 328aba2:lectures/content/slides/11_The_Perceptron.md`.
 
