@@ -256,7 +256,7 @@ the debugger, the complete `mean_temp.py` with `MISSING` and f-strings,
 `int` without a fixed width, Unicode text, f-strings and column widths,
 calling functions and `math.isclose`, the mean of each year with two
 dictionaries (2023 the warmest, 8.31 °C), and the eight-step table. The
-slides are in `lectures/content/parked/05_Python_Foundations.md`, each with
+slides are in `lectures/content/parked/05_cut_slides.md`, each with
 a note saying where it stood. On 19 October 2026 the lecturer asked to
 "gradually show functionality of python, then show why we should have
 functions / classes, and only then show how import works and what are

@@ -210,7 +210,7 @@ as CSV and as float32. The commands of slides 54–55 are typed again in Seminar
 
 On 13 October 2026, after the note that the binary and hex computations at
 the end were skipped through, six slides left the numbers part for
-`lectures/content/parked/03_How_Computers_Work.md`: 0x2A in Decimal, From
+`lectures/content/parked/03_cut_slides.md`: 0x2A in Decimal, From
 Decimal to Binary and Hex, Bitwise Operations, Worked Example: 5.75 as
 float32, Why 0.1 Is Not Exact and The Float Stored for 0.1. Their place is
 taken by the first five bytes of `weather.csv` in hex, an hour count added in

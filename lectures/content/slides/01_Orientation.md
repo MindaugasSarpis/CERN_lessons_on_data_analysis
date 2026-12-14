@@ -587,7 +587,7 @@ Every **Tuesday**, **15:00–19:00**: **2 h lecture** + **2 h seminar**, **8 Sep
 
 </div>
 
-<div class="note-text mt-sm">Blocks: <strong>A</strong> Foundations & Tooling · <strong>B</strong> Data & Uncertainty · <strong>C</strong> Models & Learning.</div>
+<div class="note-text mt-sm">Blocks: <strong>A</strong> Foundations & Tooling · <strong>B</strong> Data & Uncertainty · <strong>C</strong> Fitting & Models.</div>
 
 <style scoped>
 table {

@@ -312,7 +312,7 @@ each student's GitHub account.
 ## Slides that left the deck
 
 On 13 October 2026 the deck was cut to one line and moved to the weather
-project. These slides are in `lectures/content/parked/06_Version_Control.md`:
+project. These slides are in `lectures/content/parked/06_cut_slides.md`:
 the README that says how to fetch a file kept out of the repository,
 `git stash`, line endings and a clone on Windows with `core.autocrlf true`
 (now one slide, `.gitattributes`), SSH, and the section *Working with

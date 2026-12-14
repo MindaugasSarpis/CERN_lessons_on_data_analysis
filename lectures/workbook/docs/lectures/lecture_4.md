@@ -293,7 +293,7 @@ script as a record. Later the same day the regular-expression
 section was made easier to follow: the forms of the lines (`sed`) and the
 full-row pattern were parked, and the section ends on a short pattern for
 the temperature. The removed slides are in
-`lectures/content/parked/04_Command_Line_and_Files.md`, each with a note
+`lectures/content/parked/04_cut_slides.md`, each with a note
 saying where it stood.
 
 Later on 13 October the deck was made to read as a lecture: outputs behind

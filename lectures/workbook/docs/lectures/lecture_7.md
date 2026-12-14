@@ -317,7 +317,7 @@ through NumPy were rebuilt on the weather project, with plain lists; the
 code moved after the design sections, the figures were drawn to fill their
 slides, and a section *Beyond Two Axes* came in. Earlier, five slides were
 removed and three replaced. Parked slides are in
-`lectures/content/parked/07_Data_Visualisation.md`, the sources slide among
+`lectures/content/parked/07_cut_slides.md`, the sources slide among
 them (its list is under *Further reading* below). The deck before the move
 can be read with
 `git show 16d92e9:lectures/content/slides/08_Data_Visualisation.md`.

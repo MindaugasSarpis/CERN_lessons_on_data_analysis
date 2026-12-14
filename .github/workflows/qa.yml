@@ -125,7 +125,7 @@ jobs:
       - name: Build all decks + landing page + workbook
         env:
           NODE_OPTIONS: --max-old-space-size=4096
-        # --review: the unlisted page ataskaita/ with every deck, drafts included
+        # --review: the unlisted page ataskaita/ listing every deck (drafts link to their all/ copies)
         # --all all: the page all/ linking every deck, drafts built again under all/ (in sync with the course page)
         run: node scripts/build-all.mjs --out dist --base "/${{ github.event.repository.name }}" --review --all all
 

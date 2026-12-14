@@ -198,7 +198,7 @@ done in class.
 ## Slides that left the deck
 
 Slides that left the deck are kept in
-`lectures/content/parked/02_Introduction_to_Data.md`. On 13 October 2026,
+`lectures/content/parked/02_cut_slides.md`. On 13 October 2026,
 when the look at the file moved to the first third of the deck and the CERN
 examples were tied to the same five questions, four text-card slides left
 it: Learning Objectives, Read a Row Aloud (slide 7 reads the same row),

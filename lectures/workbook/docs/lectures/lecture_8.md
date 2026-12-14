@@ -200,14 +200,14 @@ questions, with their answers:
 
 ## Paired seminar
 
-[Seminar 8 · pandas](../seminars/seminar_08.md) asks a question of the same kind with pandas, on real open data. The room makes the conda environment `analysis` (weeks 8–12) with pandas and Matplotlib. The lecturer runs four scripts: the daily record of the Vilnius weather station since 1881 (GHCN-Daily, NOAA NCEI), read from its address, with temperatures in tenths of °C, empty fields and a flagged 198 °C; NOAA's Mauna Loa CO₂ table, whose mark `-1` read as a number moves a mean from 25.5 to 19.1; a histogram of the days of 1991–2020 with the mean ± s; the ± of their mean from the days (0.09) and from the thirty years (0.14). Then pairs, with any tools and an LLM, answer whether July 2025 in Vilnius was warmer than the Julys of 1991–2020, and how sure that is (+0.47 ± 0.31 °C).
+[Seminar 8 · pandas](../seminars/seminar_08.md) asks a question of the same kind with pandas, on real open data. The room makes the conda environment `analysis` (weeks 8 and 9) with pandas and Matplotlib. The lecturer runs four scripts: the daily record of the Vilnius weather station since 1881 (GHCN-Daily, NOAA NCEI), read from its address, with temperatures in tenths of °C, empty fields and a flagged 198 °C; NOAA's Mauna Loa CO₂ table, whose mark `-1` read as a number moves a mean from 25.5 to 19.1; a histogram of the days of 1991–2020 with the mean ± s; the ± of their mean from the days (0.09) and from the thirty years (0.14). Then pairs, with any tools and an LLM, answer whether July 2025 in Vilnius was warmer than the Julys of 1991–2020, and how sure that is (+0.47 ± 0.31 °C).
 
 ## Slides that left the deck
 
 On 14 December 2026 the answer in five steps, the answer in the README and
 the checklist for a mean left the deck, since the answer slide and the Recap
 say the same; they are kept in
-`lectures/content/parked/08_Data_Quality_and_Uncertainty.md`. The decks
+`lectures/content/parked/08_cut_slides.md`. The decks
 this lecture replaced on 9 November 2026 are described in
 `docs/delivery-log.md`.
 
