@@ -37,7 +37,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **`weather.csv`: one row per hour**
+## **`weather.csv`: one row per hour**
 
 ```text
 time,temp_c,humidity_pct,wind_ms
@@ -51,9 +51,9 @@ time,temp_c,humidity_pct,wind_ms
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🐍 **The mean of the measured hours**
+## **The mean of the measured hours**
 
 ```python
 lines = open("data/raw/weather.csv").read().splitlines()
@@ -73,9 +73,9 @@ print(len(temps), sum(temps) / len(temps))
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-❓ Which whole degree (−1 to 0 °C, 0 to 1 °C, …) holds the most hours? 7 to 8 °C, where the mean lies?
+Which whole degree (−1 to 0 °C, 0 to 1 °C, …) holds the most hours? 7 to 8 °C, where the mean lies?
 
 </div>
 
@@ -95,7 +95,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-📈 87 552 hours, each at its time · coldest −16.3 °C, 7 January 2025 · warmest 32.4 °C, 18 June 2018
+87 552 hours, each at its time · coldest −16.3 °C, 7 January 2025 · warmest 32.4 °C, 18 June 2018
 
 </div>
 
@@ -114,9 +114,9 @@ class: fill
 
 # The Same Hours Counted in Bins of 1 **°C**
 
-<div class="card card-success card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📊 A bar per degree, as tall as its hours: a cold peak, a warm peak, and the mean in the dip
+A bar per degree, as tall as its hours: a cold peak, a warm peak, and the mean in the dip
 
 </div>
 
@@ -135,9 +135,9 @@ class: fill
 
 # Anscombe's **Quartet**
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-⚠️ Four tables of 11 points, the same in all four: mean of x 9.0 · mean of y 7.5 · line y = 3.00 + 0.50x
+Four tables of 11 points, the same in all four: mean of x 9.0 · mean of y 7.5 · line y = 3.00 + 0.50x
 
 </div>
 
@@ -178,9 +178,9 @@ class: fill
 
 # The Visual **Channels**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🎨 Each variable takes one channel. Ten-year plot: time → position on x, temperature → position on y
+Each variable takes one channel. Ten-year plot: time → position on x, temperature → position on y
 
 </div>
 
@@ -198,9 +198,9 @@ hideInToc: true
 
 # The Ranking of **Visual Channels**
 
-<div class="card card-info card-glass pad-tight mt-sm">
+<div class="card card-primary card-glass pad-tight mt-sm">
 
-## 👁️ **Read most exactly first** (Cleveland and McGill, 1984)
+## **Read most exactly first** (Cleveland and McGill, 1984)
 
 | | Channel | Used in |
 | --- | --- | --- |
@@ -257,9 +257,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📏 **Top bin: 95 pairs, √95&nbsp;=&nbsp;9.7**
+## **Top bin: 95 pairs, √95&nbsp;=&nbsp;9.7**
 
 - The bar: 85.3 to 104.7 pairs
 - The file in 61 blocks of 1500 rows: 70 to 117
@@ -285,9 +285,9 @@ class: fill
 
 # The Fitted Curve: the Smallest **χ²**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📐 χ² = Σ ((count − curve) ÷ bar)² · top bin: (13.6 ÷ 9.75)² = 1.9 · 30 bins: 24.3, the smallest for this shape
+χ² = Σ ((count − curve) ÷ bar)² · top bin: (13.6 ÷ 9.75)² = 1.9 · 30 bins: 24.3, the smallest for this shape
 
 </div>
 
@@ -307,9 +307,9 @@ class: fill
 
 # A Pull: (Count − Fit) ÷ Error **Bar**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📏 Top bin: (95 − 81.4) ÷ 9.75 = +1.39 · 21 of 30 within ±1, all within ±2 · χ²/ndf = 24.3 ÷ (30 bins − 5 fitted) = 0.97
+Top bin: (95 − 81.4) ÷ 9.75 = +1.39 · 21 of 30 within ±1, all within ±2 · χ²/ndf = 24.3 ÷ (30 bins − 5 fitted) = 0.97
 
 </div>
 
@@ -327,9 +327,9 @@ hideInToc: true
 
 # The **Legend**
 
-<div class="card card-info card-glass pad-tight mt-sm">
+<div class="card card-primary card-glass pad-tight mt-sm">
 
-## 🏷️ **Which colour, shape or size stands for what**
+## **Which colour, shape or size stands for what**
 
 | | |
 | --- | --- |
@@ -353,27 +353,27 @@ class: fill
 
 # A Legend Without **Samples**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📈 The economic growth of China and India, 2010 to 2014.
+The economic growth of China and India, 2010 to 2014.
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_legend_samples_bad.svg">
 
-🚫 **Names without samples**: which line, what unit?
+**Fault: names without samples.** Which line, what unit?
 
 </div>
 
-<div v-click class="card card-success card-glass pad-compact text-center">
+<div v-click class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_legend_samples_good.svg">
 
-✅ **A name at each line**, the unit on the axis
+**Repair: a name at each line**, the unit on the axis
 
 </div>
 
@@ -392,9 +392,9 @@ class: fill
 
 # Axis Labels with **Units**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🏷️ The same curve: axes called `x` and `val`, then named with quantity and unit, `temperature (°C)`
+The same curve: axes called `x` and `val`, then named with quantity and unit, `temperature (°C)`
 
 </div>
 
@@ -415,19 +415,19 @@ class: fill
 
 <div class="fig-fill grid-2 mt-sm gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_small_axis_labels_aus_athletes_too_small.svg">
 
-🚫 **Sized for a printed page**: unreadable from 5 m
+**Fault: sized for a printed page**, unreadable from 5&nbsp;m
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_small_axis_labels_aus_athletes_balanced.svg">
 
-✅ **Sized for the room**: in proportion to the plot
+**Repair: sized for the room**, in proportion to the plot
 
 </div>
 
@@ -446,9 +446,9 @@ class: fill
 
 # The **Coordinate System**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧭 Data that repeat (hours, days, bearings) on a circle: 360° meets 0°, three maxima 120° apart
+Data that repeat (hours, days, bearings) on a circle: 360° meets 0°, three maxima 120° apart
 
 </div>
 
@@ -466,9 +466,9 @@ class: fill
 
 # The **Aspect Ratio**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📐 One series of 365 days, three shapes: tall makes slopes steep, wide makes them flat; best near 45°
+One series of 365 days, three shapes: tall makes slopes steep, wide makes them flat; best near 45°
 
 </div>
 
@@ -503,9 +503,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **Rotated titles**
+## **Fault: rotated titles**
 
 - Five films, opening-weekend gross
 - Titles too long for narrow bars
@@ -529,9 +529,9 @@ class: fill
 
 # Long Labels Level Under **Wider Bars**
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📏 A chart as wide as the slide: each title level, on two lines. More films, and the room runs out again
+A chart as wide as the slide: each title level, on two lines. More films, and the room runs out again
 
 </div>
 
@@ -551,9 +551,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🎬 **One row per film**
+## **One row per film**
 
 - Any title level, on one line
 - One film more adds a row, not width
@@ -579,9 +579,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div v-click class="card card-warning card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## ⚠️ **The axis starts at 48**
+## **Misleading: the axis starts at 48**
 
 - Pass rates: 58.2 % down to 49.1 %
 - Bars 10.2 and 1.1 long: 9 times
@@ -607,9 +607,9 @@ class: fill
 
 # The Same Bars **from Zero**
 
-<div class="card card-success card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-✅ Drag where the axis starts: the bars' ratio moves, the values' stays 1.19
+**Honest from zero.** Drag where the axis starts: the bars' ratio moves, the values' stays 1.19
 
 </div>
 
@@ -628,9 +628,9 @@ hideInToc: true
 
 # Tufte's **Lie Factor**
 
-<div class="card card-info card-glass pad-tight mt-sm table-compact">
+<div class="card card-primary card-glass pad-tight mt-sm table-compact">
 
-## 📐 **The effect shown ÷ the effect in the data** (Tufte, 1983)
+## **The effect shown ÷ the effect in the data** (Tufte, 1983)
 
 An effect: (second − first) ÷ first, here from School E to School A
 
@@ -658,27 +658,27 @@ class: fill
 
 # Median Income by **Age Group**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-👥 Median household income by age, USA 2016, in thousand dollars. Age groups have an order of their own
+Median household income by age, USA 2016, in thousand dollars. Age groups have an order of their own
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_amounts_income_by_value_bad.svg">
 
-🚫 **Sorted by income**: the ages jump back and forth
+**Fault: sorted by income**, the ages jump back and forth
 
 </div>
 
-<div v-click class="card card-success card-glass pad-compact text-center">
+<div v-click class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_amounts_income_by_age_good.svg">
 
-✅ **In the order of age**: up to 45–54, then down
+**Repair: in the order of age**, up to 45–54, then down
 
 </div>
 
@@ -700,9 +700,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📊 **Students per year, by programme**
+## **Students per year, by programme**
 
 - A bar is a total, a segment a part
 - Totals, bottom segments: one baseline, read by position
@@ -728,9 +728,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **Perspective**
+## **Misleading: perspective**
 
 - Sales: 61, 57, 63, 59, 60 thousand
 - Bars at the back look smaller
@@ -756,9 +756,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **Flat bars, values written**
+## **Honest: flat bars, values written**
 
 - One colour, no depth
 - Read directly: 6 thousand apart at most
@@ -783,11 +783,11 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **26 countries, about 2019**
+## **Fault: alphabetical order**
 
-- The order says nothing about the values
+- 26 countries, about 2019: the order says nothing about the values
 - Highest, lowest, groups: searched for
 
 </div>
@@ -810,9 +810,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **Long bars, small differences**
+## **Fault: long bars, small differences**
 
 - Every value 60 to 84 years
 - The differences: the last 24 of 86 years
@@ -837,9 +837,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🎯 **Position, not length** (Cleveland)
+## **Repair: position, not length** (Cleveland)
 
 - No zero needed: the values fill the axis
 - 13 countries at 81–84 years, 4 at 60–66
@@ -864,9 +864,9 @@ class: fill
 
 # Bin Widths of 0.5, 5 and 20 **Years**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📏 Titanic ages in bins of 0.5, 5 and 20 years: whole years leave every other narrow bin near empty
+Titanic ages in bins of 0.5, 5 and 20 years: whole years leave every other narrow bin near empty
 
 </div>
 
@@ -887,9 +887,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📈 **Ages of 714 Titanic passengers**
+## **Ages of 714 Titanic passengers**
 
 - Each age a small bump, the bumps added up
 - The bump width is chosen, like a bin width
@@ -919,31 +919,31 @@ class: fill
 
 <img class="fig" src="/figures/viz_distributions_ii_weather_boxplot.svg">
 
-📦 **Boxplot**: all hours, one block
+**Boxplot**: all hours, one block
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_distributions_ii_weather_violin.svg">
 
-🎻 **Violin**: a mirrored density
+**Violin**: a mirrored density
 
 </div>
 
-<div class="card card-accent card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_distributions_ii_weather_strip.svg">
 
-〰️ **Strip**: the hours as points
+**Strip**: the hours as points
 
 </div>
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📐 Box: the middle half · line: the **median** · whiskers: 1.5 box lengths · dots: beyond them
+Box: the middle half · line: the **median** · whiskers: 1.5 box lengths · dots: beyond them
 
 </div>
 
@@ -961,27 +961,27 @@ class: fill
 
 # Overlaid Densities: Lines or **Fill**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🎨 Petal length of three iris species
+Petal length of three iris species
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_avoid_line_drawings_iris_densities_lines.svg">
 
-🚫 **Lines and a legend**: followed one by one
+**Fault: lines and a legend**, followed one by one
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_avoid_line_drawings_iris_densities_filled.svg">
 
-✅ **Fill and names**: each species an area
+**Repair: fill and names**, each species an area
 
 </div>
 
@@ -999,35 +999,35 @@ class: fill
 
 # Visualising **Proportions**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧩 The shares of six tools in a survey of 240 people, three ways
+The shares of six tools in a survey of 240 people, three ways
 
 </div>
 
 <div class="fig-fill grid-3 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_proportions_pie_bad.svg">
 
-🥧 **Pie**: by angle
+**Pie**: by angle
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_proportions_proportions_stacked_bar.svg">
 
-📚 **Stacked bar**: by length
+**Stacked bar**: by length
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_proportions_proportions_side_by_side_bars.svg">
 
-📊 **Bars**: by position
+**Bars**: by position
 
 </div>
 
@@ -1045,27 +1045,27 @@ class: fill
 
 # When a **Pie Chart** Works
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🥧 One whole, few parts, one share: the Bundestag of 1976, SPD and FDP 253 of 496 seats, 51 %
+One whole, few parts, one share: the Bundestag of 1976, SPD and FDP 253 of 496 seats, 51 %
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_proportions_marketshare_pies_bad.svg">
 
-🚫 **Three pies**: a share is hard to follow
+**Fault: three pies**, a share hard to follow
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_proportions_bundestag_pie_good.svg">
 
-✅ **One pie**: just over half the circle
+**Works: one pie**, just over half the circle
 
 </div>
 
@@ -1085,9 +1085,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔵 **The scatter plot**
+## **The scatter plot**
 
 - A point per penguin: bill length, bill depth
 - Look for a trend, its spread, groups, lone points
@@ -1113,9 +1113,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🫧 **Body mass as the marker's area**
+## **Body mass as the marker's area**
 
 - A third number on the same scatter
 - Area reads less exactly than position: size for what matters least
@@ -1143,9 +1143,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔲 **Every pair of columns**
+## **Every pair of columns**
 
 - Three penguin measurements
 - A scatter plot for each pair
@@ -1171,9 +1171,9 @@ class: fill
 
 # When **Points Overlap**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🫧 3000 people, two answers from 0 to 10: plain points · shifted at random and transparent · counted per cell
+3000 people, two answers from 0 to 10: plain points · shifted at random and transparent · counted per cell
 
 </div>
 
@@ -1192,27 +1192,27 @@ class: fill
 
 # Many Points: **Hexagonal Bins**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🫘 20 000 flights: arrival delay against departure delay
+20 000 flights: arrival delay against departure delay
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_overlapping_points_nycflights_points.svg">
 
-🚫 **Points**: the centre is one solid area
+**Fault: points**, the centre one solid area
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_overlapping_points_nycflights_hex_bins.svg">
 
-✅ **Hexagonal bins**: colour = flights per cell, 1, 10, 100
+**Repair: hexagonal bins**, colour = flights per cell, 1, 10, 100
 
 </div>
 
@@ -1230,9 +1230,9 @@ class: fill
 
 # Visualising **Trends**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📉 The daily means of 2024–2025 and their running mean: drag the window from 1 to 61 days
+The daily means of 2024–2025 and their running mean: drag the window from 1 to 61 days
 
 </div>
 
@@ -1254,9 +1254,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📈 **Two dates, a line per country**
+## **Two dates, a line per country**
 
 - CO₂ per person, 2000 and 2020, in tonnes
 - The slope is the change
@@ -1282,27 +1282,27 @@ class: fill
 
 # A Line Through Missing **Data**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🕳️ 19–29 July 2019, hour by hour. 22–26 July: 120 hours of −999
+19–29 July 2019, hour by hour. 22–26 July: 120 hours of −999
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_goodbad_gap_bad.svg">
 
-🚫 **Joined**: five days near 22 °C, invented
+**Misleading: joined**, five days near 22 °C, invented
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_goodbad_gap_good.svg">
 
-✅ **A gap**: the missing hours stay missing
+**Honest: a gap**, the missing hours stay missing
 
 </div>
 
@@ -1323,9 +1323,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📏 **Standard error = standard deviation ÷ √*N***
+## **Standard error = standard deviation ÷ √*N***
 
 - Standard deviation: the typical distance of a value from the mean
 - 9 values, standard deviation 0.3&nbsp;°C: 0.3 / √9 = 0.1&nbsp;°C
@@ -1348,29 +1348,29 @@ hideInToc: true
 class: fill
 ---
 
-# A Band or Many **Lines**
+# How Far a Fitted Line Could **Move**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-〰️ One straight line through 60 points, and how far it could move
+One straight line through 60 points, and how far it could move
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_uncertainty_ci_band.svg">
 
-🎗️ **A band**: where the line could lie
+**A band**: where the line could lie
 
 </div>
 
-<div class="card card-accent card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_uncertainty_hop_demo.svg">
 
-🎰 **Many lines**: they fan out where least certain
+**Many lines**: they fan out where least certain
 
 </div>
 
@@ -1388,22 +1388,22 @@ hideInToc: true
 
 # Which **Chart** for Which Question
 
-<div class="card card-info card-glass pad-tight mt-sm">
+<div class="card card-primary card-glass pad-tight mt-sm">
 
 | What is compared | Chart |
 | --- | --- |
-| 📊 **Amounts** across categories | bar chart, dot plot |
-| 📦 The **distribution** of one variable | histogram, density, boxplot |
-| 🧩 **Parts** of a whole | separate bars, a stacked bar |
-| 🔵 Two variables, their **association** | scatter plot |
-| 📈 A **change** over time | line plot |
-| 🌡️ A **value on a grid** of two variables | heatmap |
+| **Amounts** across categories | bar chart, dot plot |
+| The **distribution** of one variable | histogram, density, boxplot |
+| **Parts** of a whole | separate bars, a stacked bar |
+| Two variables, their **association** | scatter plot |
+| A **change** over time | line plot |
+| A **value on a grid** of two variables | heatmap |
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🥧 **A pie** is read by angle, rank 4 of 5: only for one whole with few parts, as the Bundestag
+**A pie** is read by angle, rank 4 of 5: only for one whole with few parts, as the Bundestag
 
 </div>
 
@@ -1432,13 +1432,13 @@ hideInToc: true
 
 # The **Data-Ink** Ratio
 
-<div class="card card-info card-glass pad-tight mt-sm">
+<div class="card card-primary card-glass pad-tight mt-sm">
 
-## 📐 **“Above all else show the data”** (Edward Tufte, 1983)
+## **“Above all else show the data”** (Edward Tufte, 1983)
 
 **Data-ink ratio** = the ink that shows data ÷ all the ink of the figure
 
-| 🚫 Ink without data | ✅ What stays |
+| Ink without data | What stays |
 | --- | --- |
 | 3D effects and shadows | the data |
 | background fills and gradients | axes with a label and a unit |
@@ -1460,9 +1460,9 @@ class: fill
 
 # The Same Scatter with **Less Ink**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-✂️ The same 90 points. Right: no box, inner ticks, background or dense grid; every point and value kept
+The same 90 points. Right: no box, inner ticks, background or dense grid; every point and value kept
 
 </div>
 
@@ -1479,16 +1479,16 @@ hideInToc: true
 
 # **Colour-Vision** Deficiency
 
-<div class="card card-info card-glass pad-tight mt-sm">
+<div class="card card-primary card-glass pad-tight mt-sm">
 
-## 🎨 **About 8 % of men and 0.5 % of women: red and green hard to tell apart**
+## **About 8 % of men and 0.5 % of women: red and green hard to tell apart**
 
 | | |
 | --- | --- |
-| ✅ **Use** | `viridis`, `cividis` for ordered values; Okabe–Ito for categories |
-| 🚫 **Avoid** | red against green as the **only** difference |
-| 🔲 **Add** | a second channel: marker shape, line type, a label |
-| 🧪 **Check** | a simulator such as Color Oracle, or print in grey |
+| **Use** | `viridis`, `cividis` for ordered values; Okabe–Ito for categories |
+| **Avoid** | red against green as the **only** difference |
+| **Add** | a second channel: marker shape, line type, a label |
+| **Check** | a simulator such as Color Oracle, or print in grey |
 
 </div>
 
@@ -1504,9 +1504,9 @@ class: fill
 
 # Red and Green, **Simulated**
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-👓 Two groups in red and green, then as seen with deuteranopia, the most common deficiency: one colour
+Two groups in red and green, then as seen with deuteranopia, the most common deficiency: one colour
 
 </div>
 
@@ -1528,7 +1528,7 @@ class: fill
 
 <div>
 
-🎨 **Qualitative**: categories without an order
+**Qualitative**: categories without an order
 
 </div>
 
@@ -1536,7 +1536,7 @@ class: fill
 
 <div>
 
-📈 **Sequential**: from low to high
+**Sequential**: from low to high
 
 </div>
 
@@ -1544,7 +1544,7 @@ class: fill
 
 <div>
 
-⚖️ **Diverging**: below and above a midpoint
+**Diverging**: below and above a midpoint
 
 </div>
 
@@ -1564,9 +1564,9 @@ class: fill
 
 # Rainbow and **Viridis**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🌈 One grid in four palettes: the ten-year mean of every hour of every day; tap a cell to read it
+One grid in four palettes: the ten-year mean of every hour of every day; tap a cell to read it
 
 </div>
 
@@ -1587,9 +1587,9 @@ class: fill
 
 # Colour to **Highlight**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🔦 Population growth of US states, 2010–2020: the three fastest in colour, the rest grey to compare
+Population growth of US states, 2010–2020: the three fastest in colour, the rest grey to compare
 
 </div>
 
@@ -1606,29 +1606,29 @@ hideInToc: true
 class: fill
 ---
 
-# Ten Lines or One in **Colour**
+# The Daily Means per Year, 2025 in **Colour**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🍝 The daily means, one line per year, 2016–2025
+The daily means, one line per year, 2016–2025
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_goodbad_spaghetti_bad.svg">
 
-🚫 **Ten colours, a legend**: no year to follow
+**Fault: ten colours, a legend**, no year to follow
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_goodbad_highlight_good.svg">
 
-✅ **Nine in grey, 2025 in colour**: read against the rest
+**Repair: nine in grey, 2025 in colour**, read against the rest
 
 </div>
 
@@ -1647,9 +1647,9 @@ class: fill
 
 # The **Logarithmic** Scale
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📐 Citations: 5, 60, 540, 4900, 46 000. Linear: three in the lowest 2 %. Log: each step × 10
+Citations: 5, 60, 540, 4900, 46 000. Linear: three in the lowest 2 %. Log: each step × 10
 
 </div>
 
@@ -1666,7 +1666,7 @@ hideInToc: true
 class: runner-side
 ---
 
-# Linear or Logarithmic, **Live**
+# A Growth of 20 % a Day on a **Log Axis**
 
 ```py {monaco-run} {autorun:false}
 import matplotlib.pyplot as plt
@@ -1699,9 +1699,9 @@ class: fill
 
 # Small **Multiples**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧩 Six regions, a panel each, the same axes: one curve in colour, the other five grey
+Six regions, a panel each, the same axes: one curve in colour, the other five grey
 
 </div>
 
@@ -1719,27 +1719,27 @@ class: fill
 
 # Small Multiples: a **Shared Axis**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🚢 Titanic survivors by class and sex: nearly all women of first class, about half of third
+Titanic survivors by class and sex: nearly all women of first class, about half of third
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_balance_data_context_titanic_survival_bad.svg">
 
-🚫 **An axis per panel**: three panels alike
+**Misleading: an axis per panel**, three panels alike
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_balance_data_context_titanic_survival_good.svg">
 
-✅ **One axis, 0 to 1**: third class differs
+**Honest: one axis, 0 to 1**, third class differs
 
 </div>
 
@@ -1757,27 +1757,27 @@ class: fill
 
 # Two Y-Axes or Two **Panels**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📊 The monthly means of temperature and humidity
+The monthly means of temperature and humidity
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_goodbad_two_axes_bad.svg">
 
-🚫 **Two y-axes**: crossings set by hand
+**Misleading: two y-axes**, crossings set by hand
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_goodbad_two_axes_good.svg">
 
-✅ **Two panels, one x-axis**: each on its own scale
+**Honest: two panels**, each on its own scale
 
 </div>
 
@@ -1810,27 +1810,27 @@ class: fill
 
 # Title as the **Finding**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-✍️ *Sales 2019–2025* describes the figure; *Sales doubled after 2022* states what it shows
+*Sales 2019–2025* describes the figure; *Sales doubled after 2022* states what it shows
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_telling_a_story_story_titles_captions.svg">
 
-📖 **Title, subtitle, caption**
+**Title, subtitle, caption**
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_telling_a_story_title_as_finding.svg">
 
-✅ **A description and a finding** over the same plot
+**Repair: a description, then a finding**
 
 </div>
 
@@ -1851,19 +1851,19 @@ class: fill
 
 <div class="fig-fill grid-2 mt-sm gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_redundant_coding_tech_stocks_bad_legend.svg">
 
-🚫 **A legend at the side**: four trips there and back
+**Fault: a legend at the side**, four trips there and back
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_redundant_coding_tech_stocks_good_no_legend.svg">
 
-✅ **A name at the end of each line**: no legend
+**Repair: a name at the end of each line**, no legend
 
 </div>
 
@@ -1881,9 +1881,9 @@ class: fill
 
 # **Annotations**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🎯 Active users over ten weeks, plain, then with an arrow at the week a feature was released
+Active users over ten weeks, plain, then with an arrow at the week a feature was released
 
 </div>
 
@@ -1901,27 +1901,27 @@ class: fill
 
 # A **Reference** Line
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧬 Gene activity in a mutant against the normal type: most genes unchanged, on y&nbsp;=&nbsp;x
+Gene activity in a mutant against the normal type: most genes unchanged, on y&nbsp;=&nbsp;x
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_balance_data_context_gene_expression_bad.svg">
 
-🚫 **No reference**: where is “unchanged”?
+**Fault: no reference.** Where is “unchanged”?
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_balance_data_context_gene_expression_good.svg">
 
-✅ **The line y = x**: the genes off it changed
+**Repair: the line y = x**, the genes off it changed
 
 </div>
 
@@ -1939,27 +1939,27 @@ class: fill
 
 # A Window Chosen for Its **Story**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-✂️ The yearly means: the cold 2017 to the warm 2023, axis cut close, +1.8 °C; all ten years, no trend
+The yearly means: the cold 2017 to the warm 2023, axis cut close, +1.8 °C; all ten years, no trend
 
 </div>
 
 <div class="fig-fill grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_goodbad_window_bad.svg">
 
-🚫 **Ends picked, axis cut**: a chosen trend
+**Misleading: ends picked, axis cut**, a chosen trend
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_goodbad_window_good.svg">
 
-✅ **All the years, a reference line**
+**Honest: all the years, a reference line**
 
 </div>
 
@@ -1994,9 +1994,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🖋️ **The principle of proportional ink**
+## **The principle of proportional ink**
 
 - Shaded area ∝ value
 - Bar from zero: length ∝ value
@@ -2024,9 +2024,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **Radius ∝ frost hours**
+## **Misleading: radius ∝ frost hours**
 
 - 2023: 1845 h, 2025: 2677 h
 - Hours × 1.45, areas × 2.11
@@ -2053,9 +2053,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **Bars from zero: length ∝ hours**
+## **Honest: bars from zero, length ∝ hours**
 
 - 2025's bar 1.45 times 2023's, as the hours
 - Lie factor 1.0
@@ -2081,9 +2081,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## ⚠️ **87 552 hours in four bands**
+## **Misleading: 87 552 hours in four bands**
 
 | | hours | ink |
 | --- | --- | --- |
@@ -2114,9 +2114,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **In the order of temperature, from zero**
+## **Honest: in the order of temperature, from zero**
 
 - Each share a length: lie factor 1.0
 - 0 to 10 °C the largest, 35.0 %
@@ -2141,9 +2141,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **Hours of 20 °C or more, added up since 2016**
+## **Misleading: hours of 20 °C or more, added up since 2016**
 
 - 2023 → 2024: 1072 → 695, −35.2&nbsp;%
 - Total: 5969 → 6664, +11.6&nbsp;%
@@ -2171,9 +2171,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **Each year's own count, from zero**
+## **Honest: each year's own count, from zero**
 
 - 2023: 1072, the most
 - 2024: 695, the fall the total hid
@@ -2199,9 +2199,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **CO₂ every 10 years, then every 5**
+## **Misleading: CO₂ every 10 years, then every 5**
 
 - 1990 → 2000: +15.3 ppm, 1.53 a year
 - 2000 → 2005: +10.3 ppm, 2.05 a year
@@ -2229,9 +2229,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **The year as a number**
+## **Honest: the year as a number**
 
 - A step as wide as its years
 - 1960 → 2000: 1.3 ppm a year
@@ -2273,7 +2273,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🧩 **Four steps to a figure**
+## **Four steps to a figure**
 
 - `import matplotlib.pyplot as plt`
 - `fig, ax = plt.subplots()`: a **Figure**, the whole picture, and one **Axes**, a plot with two axes
@@ -2290,9 +2290,9 @@ class: fill
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-📦 A conda-forge package: `conda install matplotlib-base=3.11`
+A conda-forge package: `conda install matplotlib-base=3.11`
 
 </div>
 
@@ -2328,7 +2328,7 @@ ax.plot(values)
 fig.savefig("results/every_hour.png")
 ```
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 - `values`: 87 552 temperatures; the 120 hours of −999 are left out
 - One list: drawn against its positions 0, 1, 2, …
@@ -2337,11 +2337,11 @@ fig.savefig("results/every_hour.png")
 
 </div>
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_handson_hours_default.svg">
 
-⚠️ **The output.** x counts list positions, not time; no axis says what it shows
+**The output, unfinished.** x counts list positions, not time; no axis says what it shows
 
 </div>
 
@@ -2372,7 +2372,7 @@ ax.hist(values)
 fig.savefig("results/temp_hist.png")
 ```
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 10 equal bins from the smallest value to the largest, one bar per bin. The counts, which `ax.hist` returns:
 
@@ -2385,11 +2385,11 @@ fig.savefig("results/temp_hist.png")
 
 </div>
 
-<div class="card card-warning card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_handson_temp_default.svg">
 
-⚠️ **The output.** −16.3 to 32.4 °C in 10 bins of 4.87 °C; the fullest, −1.69 to 3.18 °C, 17 255 hours
+**The output, unfinished.** −16.3 to 32.4 °C in 10 bins of 4.87 °C; the fullest, −1.69 to 3.18 °C, 17 255 hours
 
 </div>
 
@@ -2413,13 +2413,13 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact">
 
-📏 **Range: −17 to 33 °C.** Every hour, −16.3 to 32.4; edges on whole degrees
+**Range: −17 to 33 °C.** Every hour, −16.3 to 32.4; edges on whole degrees
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-📐 **Bin width.** Wider than the station's tenths, narrow enough for the shape
+**Bin width.** Wider than the station's tenths, narrow enough for the shape
 
 </div>
 
@@ -2427,9 +2427,9 @@ class: fill
 
 <img v-click class="fig fig-fill mt-sm" src="/figures/viz_handson_temp_binwidths.svg">
 
-<div v-click class="card card-success card-glass pad-compact mt-sm">
+<div v-click class="card card-primary card-glass pad-compact mt-sm">
 
-✅ **1 °C per bin.** 10 °C: one hump · 1 °C: two peaks · 0.05 °C: 20 of 41 bins empty, every other one
+**1 °C per bin.** 10 °C: one hump · 1 °C: two peaks · 0.05 °C: 20 of 41 bins empty, every other one
 
 </div>
 
@@ -2445,11 +2445,11 @@ hideInToc: true
 class: fill
 ---
 
-# Choose the Bin Width, **Live**
+# Drag the Bin Width from 10 °C to **0.05 °C**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📊 Every hour from 2016 to 2025: drag the bin width from 10 °C down to 0.05 °C
+Every hour from 2016 to 2025: drag the bin width from 10 °C down to 0.05 °C
 
 </div>
 
@@ -2481,7 +2481,7 @@ ax.set_ylabel("hours per 1 °C")
 fig.savefig("results/temp_hist.png", dpi=150)
 ```
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 - 50 bins, −17 to 33 °C: (33 − (−17)) / 50 = 1 °C each
 - The y-label states the bin width
@@ -2490,11 +2490,11 @@ fig.savefig("results/temp_hist.png", dpi=150)
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_handson_temp_hist.svg">
 
-✅ **The output.** Peaks of 3848 and 3032 hours; 2706 at 7 to 8&nbsp;°C, the mean's degree
+**The output.** Peaks of 3848 and 3032 hours; 2706 at 7 to 8&nbsp;°C, the mean's degree
 
 </div>
 
@@ -2515,15 +2515,15 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 🧩 **Vector**: `.svg`, `.pdf`
+## **Vector**: `.svg`, `.pdf`
 
 Shapes: sharp at any size. Papers, posters, slides.
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🖼️ **Raster**: `.png`
+## **Raster**: `.png`
 
 Pixels: inches × `dpi`. 6.4 × 4.8 in at `dpi=150`: 960 × 720. Web pages.
 
@@ -2531,9 +2531,9 @@ Pixels: inches × `dpi`. 6.4 × 4.8 in at `dpi=150`: 960 × 720. Web pages.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-## 🔁 **Save SVG and PNG**
+## **Save SVG and PNG**
 
 ```python
 fig.savefig("results/temp_hist.svg", bbox_inches="tight")
@@ -2542,9 +2542,9 @@ fig.savefig("results/temp_hist.png", dpi=150, bbox_inches="tight")
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-💡 `bbox_inches="tight"` cuts the empty margin. Commit the script with its figures.
+`bbox_inches="tight"` cuts the empty margin. Commit the script with its figures.
 
 </div>
 
@@ -2576,7 +2576,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-🌡️ The ten-year mean of each hour of each day: July afternoons 25.3 °C, January nights −7.9 °C
+The ten-year mean of each hour of each day: July afternoons 25.3 °C, January nights −7.9 °C
 
 </div>
 
@@ -2596,9 +2596,9 @@ class: fill
 
 # The Same Grid as a **Surface**
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-⛰️ The same 8784 means as a landscape: the shape at once, but no value can be read off, and the far side is hidden
+The same 8784 means as a landscape: the shape at once, but no value can be read off, and the far side is hidden
 
 </div>
 
@@ -2619,7 +2619,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-🗺️ Lines of equal humidity, as on a map: 70 % on summer afternoons, over 90 % on January nights
+Lines of equal humidity, as on a map: 70 % on summer afternoons, over 90 % on January nights
 
 </div>
 
@@ -2639,9 +2639,9 @@ class: fill
 
 # Year, Day, Hour and Temperature in **3D**
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧱 All 87 552 hours, a plane per year: each hides the one below, and the 120 missing hours of July 2019 cannot be found
+All 87 552 hours, a plane per year: each hides the one below, and the 120 missing hours of July 2019 cannot be found
 
 </div>
 
@@ -2661,9 +2661,9 @@ class: fill
 
 # The Same Hours as Ten **Panels**
 
-<div class="card card-success card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧩 A panel per year: nothing hidden, one colour scale. 2019's dark line: 22–26 July, not measured
+A panel per year: nothing hidden, one colour scale. 2019's dark line: 22–26 July, not measured
 
 </div>
 
@@ -2683,9 +2683,9 @@ class: fill
 
 # Temperature, Humidity, Wind and **Month**
 
-<div class="card card-accent card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧭 3648 days, the month as colour. Days below 0 °C: 86.5 %, 4.0 m/s; above 20 °C: 67.6 %, 2.8 m/s
+3648 days, the month as colour. Days below 0 °C: 86.5 %, 4.0 m/s; above 20 °C: 67.6 %, 2.8 m/s
 
 </div>
 
@@ -2703,13 +2703,13 @@ hideInToc: true
 class: fill
 ---
 
-# The Four-Variable Scatter, **Turning**
+# Turn the Four-Variable **Scatter**
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🌀 **The same days: drag to turn**
+## **Depth from motion**
 
 - Still, the depth is guessed
 - Turning, the points in front and behind move apart
@@ -2734,9 +2734,9 @@ class: fill
 
 # Five Variables of Each Day: **Parallel Coordinates**
 
-<div class="card card-accent card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🪢 3648 days, a line each across four axes. Level lines: warm days swing more. Crossing: warm days are dry
+3648 days, a line each across four axes. Level lines: warm days swing more. Crossing: warm days are dry
 
 </div>
 
@@ -2756,9 +2756,9 @@ class: fill
 
 # Time as One More Variable: an **Animation**
 
-<div class="card card-success card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🎞️ Each month over the year's outline ÷ 12: −3.9 °C in January, 18.5 °C in July. Twelve bumps, two peaks
+Each month over the year's outline ÷ 12: −3.9 °C in January, 18.5 °C in July. Twelve bumps, two peaks
 
 </div>
 
@@ -2791,9 +2791,9 @@ class: fill
 
 # Deaths by Cause, 1854–56: **Nightingale's Roses**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🌹 A wedge per month, area = deaths: 17 982, of them 14 476 (80.5 %) from preventable disease
+A wedge per month, area = deaths: 17 982, of them 14 476 (80.5 %) from preventable disease
 
 </div>
 
@@ -2812,9 +2812,9 @@ class: fill
 
 # Napoleon's Army in Russia, 1812: **Minard's Map**
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🗺️ Band width = soldiers: 422 000 at Kaunas, 100 000 at Moscow, 10 000 back · coldest −37.5 °C
+Band width = soldiers: 422 000 at Kaunas, 100 000 at Moscow, 10 000 back · coldest −37.5 °C
 
 </div>
 
@@ -2833,9 +2833,9 @@ class: fill
 
 # Five Variables of 142 Countries: a **Bubble Chart**
 
-<div class="card card-accent card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🫧 x: GDP per person (log scale) · y: life expectancy · area: population · colour: continent · motion: the year
+x: GDP per person (log scale) · y: life expectancy · area: population · colour: continent · motion: the year
 
 </div>
 
@@ -2855,9 +2855,9 @@ class: fill
 
 # Maunga Whau as a Surface and as a **Contour Map**
 
-<div class="card card-success card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-⛰️ 87 × 61 heights on a 10 m grid, 94 to 195 m · the same colour for a height in both views
+87 × 61 heights on a 10 m grid, 94 to 195 m · the same colour for a height in both views
 
 </div>
 
@@ -2879,7 +2879,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-🧭 LHC: 42 × the PS, 170 × the Booster, so to scale they are dots; a schematic keeps the order
+LHC: 42 × the PS, 170 × the Booster, so to scale they are dots; a schematic keeps the order
 
 </div>
 
@@ -2888,44 +2888,6 @@ class: fill
 <!--
 **Say:** the same five machines twice. To scale, the PS, the Booster and Linac4 sit on the Meyrin site as one dot beside ATLAS. As a schematic, distances and shapes are dropped and the connections kept: Linac4, Booster, PS, SPS, then into the LHC beside ALICE and LHCb, where the two beams enter. Harry Beck's London Underground map of 1933 did the same for a city.
 **If asked:** circumferences: LHC 26 659 m (home.cern, the LHC page); SPS 6.9 km, 11 × the PS (R. Steerenberg, "CERN's accelerator complex", CERN lecture, 27 Feb 2023; home.cern: "nearly 7 kilometres"); PS 628 m (home.cern, the PS page); Booster 157 m, four stacked rings, each a quarter of the PS (CERN's PS Booster operations page; Steerenberg 2023); Linac4 86 m long (home.cern, the Linac4 page). Places: the experiments from their published coordinates, the SPS and the Meyrin site estimated, to a few hundred metres.
-(~1 min)
--->
-
----
-layout: section
-hideInToc: true
----
-
-# **Wrap-up**
-
-A figure is finished when every choice in it has a number behind it.
-
-<!--
-(~0.5 min)
--->
-
----
-hideInToc: true
----
-
-# A **Checklist** for a Figure
-
-<div class="card card-info card-glass pad-tight mt-sm">
-
-## 🧪 **Before a figure goes into a report: a “no” means not finished**
-
-| | |
-| --- | --- |
-| **Chart** | Does it fit what is compared? |
-| **Axes** | A label and a unit on each; the scale stated: zero, logarithmic, bin width? |
-| **Palette** | Does it fit the variable? Can it be read without colour? |
-| **Title** | Does it state the finding? |
-| **Script** | Kept with the figure, and does it make it again from the data? |
-
-</div>
-
-<!--
-**Ask:** take the ten-year plot of the start through the five questions.
 (~1 min)
 -->
 
@@ -2939,7 +2901,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📈 **Ten years, hour by hour**
+## **Ten years, hour by hour**
 
 <img class="fig mt-sm" src="/figures/viz_handson_hours_view.svg">
 
@@ -2949,9 +2911,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📊 **The hours as a histogram**
+## **The hours as a histogram**
 
 <img class="fig mt-sm" src="/figures/viz_handson_temp_view.svg">
 
@@ -2963,9 +2925,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ The default, 10 bins of 4.87 °C, hid the dip. Every choice comes from a number, kept in the script.
+Most hours: −1 to 0 °C, 3848; the mean's degree, 7 to 8 °C, 2706. The default, 10 bins of 4.87 °C, hid the dip.
 
 </div>
 
@@ -2981,60 +2943,22 @@ hideInToc: true
 
 # **Recap**: You Can Now…
 
-<div class="grid-2 gap-md mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-<div class="card card-success card-glass pad-compact">
-
-✅ Draw lists with **Matplotlib**: `subplots`, `plot`, `hist`, labels with units, `savefig`
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Choose a histogram's **range and bin width**, and state the bin width on the axis
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Choose the **chart** for what is compared, also for more than two variables
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Put the main variable on **position**; keep the **ink in proportion**: a lie factor near 1
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Read an **error bar** (√n of a count), a fit's **χ²** and its **pulls**
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Spot a **misleading** figure: radius for area, perspective, a running total, years as names
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Remove **ink** that shows no data; choose a **palette** that fits the variable
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ State the **finding** in the title; keep the **script** with the figure
-
-</div>
+| Part | You can now |
+| --- | --- |
+| **Mechanics** | put the main variable on position; read an error bar √n, a fit's χ² and its pulls |
+| **Chart families** | choose the chart for what is compared; start bars at zero |
+| **Design** | remove ink that shows no data; choose a palette that fits the variable |
+| **The finding** | state it in the title; label the lines directly |
+| **Misleading figures** | spot radius for area, perspective, a running total, years as names: a lie factor far from 1 |
+| **Code** | draw lists with `subplots`, `plot`, `hist`, labels with units, `savefig`; choose a range and a bin width |
+| **Beyond two axes** | add a variable as colour, depth, panels or time |
 
 </div>
 
 <!--
-**Say:** one line per card, with the ten-year line and the histogram as the two examples for each.
+**Say:** one line per part, each with a number from today: √95 = 9.7; a lie factor of 44.6 from 48, 1.0 from zero; two peaks at 1 °C bins, one hump at 10 °C.
 (~1 min)
 -->
 
@@ -3061,9 +2985,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📈 **The fraction of values ≤ *x***
+## **The fraction of values ≤ *x***
 
 - One step up per passenger
 - No bin width to choose
@@ -3085,9 +3009,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔥 **Seven columns of a table of cars**
+## **Seven columns of a table of cars**
 
 - *r*: how near two columns lie to a straight line
 - +1 rising, −1 falling, 0 no trend
@@ -3106,9 +3030,9 @@ class: fill
 
 # The **Square-Root** Scale
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-√ A count *N* scatters by about √*N*: 48 ± 7, 3 ± 1.7. A square-root axis draws the bars alike and keeps zero
+A count *N* scatters by about √*N*: 48 ± 7, 3 ± 1.7. A square-root axis draws the bars alike and keeps zero
 
 </div>
 
@@ -3127,9 +3051,9 @@ class: fill
 
 # A 2D Histogram with Its **Projections**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-⚛️ 90 753 K⁻π⁺ pairs: mass across, momentum up, count as colour. The D⁰: the band at 1865 MeV/c²
+90 753 K⁻π⁺ pairs: mass across, momentum up, count as colour. The D⁰: the band at 1865 MeV/c²
 
 </div>
 
@@ -3151,9 +3075,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚛️ **`M`, `PT`, `TAU`, `IPCHI2` of 91 534 candidates**
+## **`M`, `PT`, `TAU`, `IPCHI2` of 91 534 candidates**
 
 - Each pair a 2D histogram
 - Each column alone on the diagonal
@@ -3221,9 +3145,9 @@ for line in text.splitlines()[1:]:
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🕐 **A time as an object**
+## **A time as an object**
 
 ```text
 >>> from datetime import datetime
@@ -3264,7 +3188,7 @@ ax.set_ylabel("temperature (°C)")
 fig.savefig("results/every_hour.png", dpi=150)
 ```
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 - With two lists, `ax.plot(x, y)` puts each value at its own time
 - `linewidth=0.2` draws a hairline: 87 552 values on one axis
@@ -3275,11 +3199,11 @@ fig.savefig("results/every_hour.png", dpi=150)
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_handson_hours_dates.svg">
 
-✅ **The output.** Years on x, read from the `datetime` objects, and a unit on y. Winters reach −16.3 °C, summers 32.4 °C.
+**The output.** Years on x, read from the `datetime` objects, and a unit on y. Winters reach −16.3 °C, summers 32.4 °C.
 
 </div>
 
@@ -3328,9 +3252,9 @@ print(sum(temps) / len(temps))  # 5.982077625570776
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 🔑 **Keys of `2016-01-01T00:00`**
+## **Keys of `2016-01-01T00:00`**
 
 | `start, stop` | key | groups |
 | --- | --- | --- |
@@ -3385,11 +3309,11 @@ fig.savefig("results/frost_hours.svg")
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_handson_frost_bars.svg">
 
-✅ **The output.** One colour, bars from zero, a grid on y only, no box. From 1845 hours in 2023 to 2677 in 2025.
+**The output.** One colour, bars from zero, a grid on y only, no box. From 1845 hours in 2023 to 2677 in 2025.
 
 </div>
 
@@ -3432,11 +3356,11 @@ fig.savefig("results/year_means.png", dpi=150)
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_handson_year_means.svg">
 
-✅ **The output.** Ten points around the line: 2023 the warmest, 8.31 °C, 2025 the coldest, 5.98 °C.
+**The output.** Ten points around the line: 2023 the warmest, 8.31 °C, 2025 the coldest, 5.98 °C.
 
 </div>
 
@@ -3482,11 +3406,11 @@ fig.savefig("results/month_means.png", dpi=150)
 
 </div>
 
-<div class="card card-success card-glass pad-compact text-center">
+<div class="card card-primary card-glass pad-compact text-center">
 
 <img class="fig" src="/figures/viz_handson_month_annotated.svg">
 
-✅ **The output.** An annotation, axes with units, a title that states the finding: 18.53 − (−3.87) ≈ 22.4 °C.
+**The output.** An annotation, axes with units, a title that states the finding: 18.53 − (−3.87) ≈ 22.4 °C.
 
 </div>
 
@@ -3504,9 +3428,9 @@ hideInToc: true
 
 # One **Style** for All Figures
 
-<div class="card card-info card-glass pad-tight mt-sm">
+<div class="card card-primary card-glass pad-tight mt-sm">
 
-## 🎨 **`rcParams`: the defaults of Matplotlib**
+## **`rcParams`: the defaults of Matplotlib**
 
 Colours, fonts and line widths that would be repeated in every script are set once. `plt.rcParams.update({...})` at the top of a script changes the defaults for every figure made after it.
 
@@ -3539,7 +3463,7 @@ hideInToc: true
 class: runner-side
 ---
 
-# The Bin Width in **Python**, Live
+# Bin Widths of Cold and Warm Values in **Python**
 
 ```py {monaco-run} {autorun:false}
 import random, matplotlib.pyplot as plt

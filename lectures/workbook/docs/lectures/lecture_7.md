@@ -93,13 +93,14 @@ for after the lecture.
    tapped live (income, life expectancy, population, continent, the year);
    Maunga Whau as a surface turned by hand and as a contour map; CERN's
    accelerators to scale and as a schematic, a topological map.
-10. **Wrap-up** (105–108): a checklist for a figure; every choice in the two
-   figures, with both figures on the slide; the recap.
-11. **For the curious** (109–114), after the recap and outside the lecture
+10. **The answer and the recap** (105–106): every choice in the two
+   figures, with both figures on the slide and the counts that answer the
+   opening question; the recap, one line per part.
+11. **For the curious** (107–112), after the recap and outside the lecture
    time: the empirical CDF, the correlation heatmap, the square-root scale,
    and two figures of the LHCb file: a 2D histogram with its projections
    and a corner plot.
-12. **In Matplotlib** (115–123), for after the lecture: the code of the
+12. **In Matplotlib** (113–121), for after the lecture: the code of the
     weather-log figures, call by call, each reading `weather.csv` itself:
     the time of each hour with `datetime` and every hour at its time; the
     temperatures of each year with a function `group`; the hours below
@@ -125,14 +126,11 @@ the speaker notes and in the section for the curious.
 
 ## The lecture, part by part
 
-The lecture is slides 1–108 and estimates about 129 min (the speaker notes
-plan about 140 min), more than the teaching time of the two-hour slot: plan
-on **skipping the slides of the second table** (about 9 min) and more of
-the gallery if the room runs late. Slides 109–114 are the optional section For
-the Curious, slides 115–123 the section In Matplotlib, the code of the
-figures for after the lecture, and slides 124–139 the self-check quizzes,
-followed by the glossary; none of them takes lecture time. To jump, type
-the slide number and press Enter.
+The lecture is slides 1–106 and estimates about 128 min. Slides 107–112 are
+the optional section For the Curious, slides 113–121 the section In
+Matplotlib, the code of the figures for after the lecture, and slides
+122–137 the self-check quizzes, followed by the glossary; none of them takes
+lecture time. To jump, type the slide number and press Enter.
 
 | Slides | Part |
 |--|--|
@@ -141,91 +139,99 @@ the slide number and press Enter.
 | 20–33 | Amounts: long labels under vertical, wider and horizontal bars, bars from zero, Tufte's lie factor, ordered categories, stacked and 3D bars, the dot plot from alphabetical order to sorted dots |
 | 34–37 | Distributions: bin widths of ages, density, the hours as a boxplot, a violin and a strip, lines or fill |
 | 38–44 | Proportions and associations: pie, stacked bar and separate bars, when a pie works; the scatter plot, the bubble chart, the pair plot, overlapping points, hexagonal bins |
-| 45–50 | Trends and uncertainty: the data and the trend, the slopegraph, a line through missing data, error bars and the standard error, a band or many lines; which chart for which question |
-| 51–64 | Design: ink, colour-vision deficiency, palettes, colour to highlight, ten lines or one in colour, the logarithmic scale (live on slide 61), small multiples, a shared axis, two y-axes or two panels |
+| 45–50 | Trends and uncertainty: the data and the trend, the slopegraph, a line through missing data, error bars and the standard error, how far a fitted line could move (a band, many lines); which chart for which question |
+| 51–64 | Design: ink, colour-vision deficiency, palettes, colour to highlight, the daily means per year with 2025 in colour, the logarithmic scale (live on slide 61), small multiples, a shared axis, two y-axes or two panels |
 | 65–70 | The finding: title, direct labels, annotation, reference line, a window chosen for its story |
 | 71–80 | Misleading figures: proportional ink; circles sized by radius and bars; a pie in perspective and bars; a running total and each year's count; years as equal steps and on a time axis |
 | 81–88 | A first plot, in code: Figure and Axes, every hour, the histogram, its range and bin width, the bin width live, saving |
 | 89–98 | Beyond two axes: heatmap, surface, contour lines, ten years in 3D and as ten panels, four variables in a 3D scatter, still and turning, parallel coordinates, the animation of the months |
 | 99–104 | Classics and maps: Nightingale's roses, Minard's map, the bubble chart (live), Maunga Whau as a surface and a contour map (live), CERN's accelerators to scale and as a schematic |
-| 105–108 | Checklist, every choice in the two figures, recap |
+| 105–106 | Every choice in the two figures (the answer), recap |
 
-| Skip | Slides |
-|--|--|
-| Label size, coordinate system, aspect ratio | 17–19 |
-| The pair plot | 42 |
-| Many points: hexagonal bins | 44 |
-| A pie in perspective and its bars; years as equal steps and on a time axis | 75–76, 79–80 |
+??? info "For the lecturer"
 
-- **Do not cut** slides 3–5 (the question and the two figures that answer
-  it) or slides 82–87, which draw the opening figures in code. The seminar
-  uses the same calls, `subplots`, `plot` and `savefig`, on open data.
-- **Do not cut** slide 107 (Every Choice in the Two Figures), the closing
-  slide: both figures, with the choice behind each part of them.
-- **Do not cut** slides 11–13 (the error bar, χ² and the pulls: some of
-  the room meet them for the first time on slide 10), 24–26 (bars from zero
-  and the lie factor), 36 (the boxplot and the median) or 48 (error bars
-  and the standard error): Lecture 8 returns to the histogram, the spread
-  of the values and the standard error, Lecture 9 to the fit, χ² and the
-  pulls.
-- **Every figure fills the slide**: a single plot beside its caption, a
-  figure of several panels under it. A caption is one line or a few short
-  fragments; the explanations, the code of the advanced figures and the
-  extra numbers are in the speaker notes (`Say:`, `If asked:`). Slides
-  83–87 show each script with the figure it makes; nothing is opened beside
-  the deck. Slide 85 is the reasoning between the default histogram and
-  the chosen one.
-- **Slides 47, 59, 64 and 70** are pairs drawn from the weather log, the
-  mistake on the left, the repair on the right; most pairs of the gallery
-  work the same way. **Slides 73–80** are four pairs on two slides each,
-  the misleading figure first, the honest one of the same data next, each
-  with its lie factor. **Slides 93 and 94** are a pair too: the ten years
-  stacked in 3D hide the gap of July 2019, the ten flat panels show it.
-- **Slides 15, 24 and 27** show the mistake first and the repair or the
-  explanation on the next click, and slide 6 the numbers first and the four
-  plots on the click: ask the room before clicking. Slide 85 shows the three
-  bin widths on the first click and the conclusion on the second. Ask the
-  question of slide 3 for a show of hands; slide 5 answers it, the counts
-  written on the figure.
-- **Slide 10** (The Parts of a Figure) builds a figure of the D⁰ mass peak (the
-  first 1500 rows of the LHCb file `D0_KPi.csv`, counted in bins of 3 MeV/c²)
-  up in six clicks: the points, their error bars √n, the fitted Gaussian on a
-  straight line with its two components and its result, the known D⁰ mass with
-  annotation, legend and title, the pulls in the lower panel (its frame is
-  there from the first click), and the names of its nineteen parts. The slide
-  has no heading: the figure covers the whole screen, and the deck's two
-  buttons lie over its top right corner, which the figure leaves free.
-  Slides 11–13 take its numbers one part at a time: the bar of the top bin,
-  95 ± 9.7, against the same count in the other 60 blocks of 1500 rows of
-  the file; the 30 distances that χ² adds up, for the fit (24.3) and for the
-  same curve moved by 5 MeV/c² (56.0); the pulls of the fit against those
-  of the straight line alone.
-- **Slides 25, 45, 57, 86, 96, 98, 102 and 103 are interactive figures**
-  that work offline: drag where the bar axis starts (25), the smoothing
-  window (45), switch the palette of the day-and-hour grid (57), drag the
-  bin width from 10 °C to 0.05 °C and press "0 to 2 °C" (86), drag the
-  four-variable scatter to turn it (96; it turns slowly by itself until the
-  first drag, a double-click brings back the start), step through the
-  months or pause on one (98), let the bubble chart play and drag its year
-  (102), turn Maunga Whau and press MAP (103). Use them on the projected
-  window, not in the presenter view.
-- **Slide 61** runs Python in the browser, the figure beside the code. The
-  first run downloads the Python runtime, so run it once before the lecture.
-- **Slides 83, 84 and 87** highlight the code in steps.
-- **Slides 109–114** (For the Curious) are for time left at the end or for
-  students afterwards. **Slides 115–123** (In Matplotlib) are the code of the
-  weather-log figures, for after the lecture: slides 116 and 118 go from the
-  loop to its result in one click, the others highlight their code in
-  steps; slide 123 runs the bin width live.
+    The speaker notes plan about 140 min, more than the teaching time of the
+    two-hour slot: plan on **skipping the slides of this table** (about
+    9 min) and more of the gallery if the room runs late.
 
-Before the session, start the local copy of the slides: `node
-scripts/serve-local.mjs 8123`, then open
-`http://localhost:8123/07-data-visualisation/`.
+    | Skip | Slides |
+    |--|--|
+    | Label size, coordinate system, aspect ratio | 17–19 |
+    | The pair plot | 42 |
+    | Many points: hexagonal bins | 44 |
+    | A pie in perspective and its bars; years as equal steps and on a time axis | 75–76, 79–80 |
+
+    - **Do not cut** slides 3–5 (the question and the two figures that answer
+      it) or slides 82–87, which draw the opening figures in code. The seminar
+      uses the same calls, `subplots`, `plot` and `savefig`, on open data.
+    - **Do not cut** slide 105 (Every Choice in the Two Figures), the closing
+      slide: both figures, with the choice behind each part of them, and the
+      counts that answer the opening question.
+    - **Do not cut** slides 11–13 (the error bar, χ² and the pulls: some of
+      the room meet them for the first time on slide 10), 24–26 (bars from zero
+      and the lie factor), 36 (the boxplot and the median) or 48 (error bars
+      and the standard error): Lecture 8 returns to the histogram, the spread
+      of the values and the standard error, Lecture 9 to the fit, χ² and the
+      pulls.
+    - **Every figure fills the slide**: a single plot beside its caption, a
+      figure of several panels under it. A caption is one line or a few short
+      fragments; the explanations, the code of the advanced figures and the
+      extra numbers are in the speaker notes (`Say:`, `If asked:`). Slides
+      83–87 show each script with the figure it makes; nothing is opened beside
+      the deck. Slide 85 is the reasoning between the default histogram and
+      the chosen one.
+    - **Slides 47, 59, 64 and 70** are pairs drawn from the weather log, the
+      mistake on the left, the repair on the right; most pairs of the gallery
+      work the same way. Each caption names its side in words: *Fault* and
+      *Repair*, or *Misleading* and *Honest* where a figure distorts its
+      numbers. **Slides 73–80** are four pairs on two slides each, the
+      misleading figure first, the honest one of the same data next, each
+      with its lie factor. **Slides 93 and 94** are a pair too: the ten years
+      stacked in 3D hide the gap of July 2019, the ten flat panels show it.
+    - **Slides 15, 24 and 27** show the mistake first and the repair or the
+      explanation on the next click, and slide 6 the numbers first and the four
+      plots on the click: ask the room before clicking. Slide 85 shows the three
+      bin widths on the first click and the conclusion on the second. Ask the
+      question of slide 3 for a show of hands; slide 5 answers it, the counts
+      written on the figure.
+    - **Slide 10** (The Parts of a Figure) builds a figure of the D⁰ mass peak (the
+      first 1500 rows of the LHCb file `D0_KPi.csv`, counted in bins of 3 MeV/c²)
+      up in six clicks: the points, their error bars √n, the fitted Gaussian on a
+      straight line with its two components and its result, the known D⁰ mass with
+      annotation, legend and title, the pulls in the lower panel (its frame is
+      there from the first click), and the names of its nineteen parts. The slide
+      has no heading: the figure covers the whole screen, and the deck's two
+      buttons lie over its top right corner, which the figure leaves free.
+      Slides 11–13 take its numbers one part at a time: the bar of the top bin,
+      95 ± 9.7, against the same count in the other 60 blocks of 1500 rows of
+      the file; the 30 distances that χ² adds up, for the fit (24.3) and for the
+      same curve moved by 5 MeV/c² (56.0); the pulls of the fit against those
+      of the straight line alone.
+    - **Slides 25, 45, 57, 86, 96, 98, 102 and 103 are interactive figures**
+      that work offline: drag where the bar axis starts (25), the smoothing
+      window (45), switch the palette of the day-and-hour grid (57), drag the
+      bin width from 10 °C to 0.05 °C and press "0 to 2 °C" (86), drag the
+      four-variable scatter to turn it (96; it turns slowly by itself until the
+      first drag, a double-click brings back the start), step through the
+      months or pause on one (98), let the bubble chart play and drag its year
+      (102), turn Maunga Whau and press MAP (103). Use them on the projected
+      window, not in the presenter view.
+    - **Slide 61** runs Python in the browser, the figure beside the code. The
+      first run downloads the Python runtime, so run it once before the lecture.
+    - **Slides 83, 84 and 87** highlight the code in steps.
+    - **Slides 107–112** (For the Curious) are for time left at the end or for
+      students afterwards. **Slides 113–121** (In Matplotlib) are the code of the
+      weather-log figures, for after the lecture: slides 114 and 116 go from the
+      loop to its result in one click, the others highlight their code in
+      steps; slide 121 runs the bin width live.
+    - Before the session, start the local copy of the slides: `node
+      scripts/serve-local.mjs 8123`, then open
+      `http://localhost:8123/07-data-visualisation/`.
 
 ## Check yourself
 
 No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 125–139: fifteen quiz slides for students to try afterwards. The same
+slides 123–137: fifteen quiz slides for students to try afterwards. The same
 questions, with their answers:
 
 1. Four tables give the same mean of x, the same mean of y, the same closest
@@ -320,17 +326,17 @@ can be read with
 |--|--|--|
 | The Pendulum Plot and the Mass Counts | Replaced by slide 3, The Mean Temperature of Ten Years | The opening is a question about the room's own number; slide 5 answers it |
 | Learning Objectives; What a Figure Is For | Parked (5 Nov 2026) | Preambles without data (lecturer: "Some preambles?"); the deck opens on its question, as Lectures 4 to 6 do |
-| Plot the Pendulum Table; Add Points, Labels and Units | Replaced by slide 83, and slides 116–117 of In Matplotlib | Every hour of the weather log, then at its time with `datetime`, with labels and units |
+| Plot the Pendulum Table; Add Points, Labels and Units | Replaced by slide 83, and slides 114–115 of In Matplotlib | Every hour of the weather log, then at its time with `datetime`, with labels and units |
 | A Histogram Counts Values in Bins; The Range and the Bin Width; The Mass Column as a Histogram | Rebuilt on the temperatures, slides 84, 85 and 87 | The bin widths are 10, 1 and 0.05 °C; the last one shows the rounding of the station |
-| A Peak on a Flat Background, Live | Replaced by slide 86, Choose the Bin Width, Live | It used NumPy; `random.gauss` draws cold and warm hours in tenths, and the figure is drawn beside the code |
-| A Minimal Bar Chart | Replaced by slide 119 | The hours below 0 °C per year: a count, with a true zero |
-| Points and a Formula Curve | Replaced by slide 120 | The yearly means against the mean of all hours: two layers and a legend |
-| Counts with Error Bars | Replaced by slide 121 | The monthly means with an annotation and a title that states the finding |
+| A Peak on a Flat Background, Live | Replaced by slide 86, Drag the Bin Width from 10 °C to 0.05 °C | It used NumPy; `random.gauss` draws cold and warm hours in tenths, and the figure is drawn beside the code |
+| A Minimal Bar Chart | Replaced by slide 117 | The hours below 0 °C per year: a count, with a true zero |
+| Points and a Formula Curve | Replaced by slide 118 | The yearly means against the mean of all hours: two layers and a legend |
+| Counts with Error Bars | Replaced by slide 119 | The monthly means with an annotation and a title that states the finding |
 | Legends for Colour, Size and Shape; The Treemap; Trend and Seasonal Cycle | Parked (5 Nov 2026) | On the skip list already; out to keep the deck in its time band after *Beyond Two Axes* came in |
 | The Ridgeline Plot; Temperatures as a Heatmap | Parked (7 Nov 2026) | Synthetic examples that a figure of the weather log now covers (the month histograms, the heatmap of day and hour); four good-and-bad pairs came in |
 | The Dot Plot (five films) | Parked (8 Nov 2026) | Replaced by the life expectancy of 26 countries in three steps, alphabetical, sorted bars, sorted dots (slides 31–33): the lecturer asked for the busier dot plot that went from bad to good |
 | Bin widths of ages, the empirical CDF, bubble chart, overlapping points, hexagonal bins, correlation heatmap, pair plot, slopegraph, square-root scale, a reference line (genes); the surface, the 3D scatter and the LHCb 2D histogram | Moved to For the Curious (9 Nov 2026) | Students found the lecture too complicated: new datasets, statistics (*r*, √*N*) and particle physics left the main path, which then estimated 131 min |
-| The code of the hands-on figures: `weather.hours`, `weather.group`, the frost bars, the yearly and the monthly means, one style for all figures | Moved to In Matplotlib, slides 115–123 (9 Nov 2026, evening; since 10 Nov each reads `weather.csv` itself, without `weather.py`) | The lecture teaches the idea, the seminar the tool; the code stays as a reference for after the lecture |
+| The code of the hands-on figures: `weather.hours`, `weather.group`, the frost bars, the yearly and the monthly means, one style for all figures | Moved to In Matplotlib, slides 113–121 (9 Nov 2026, evening; since 10 Nov each reads `weather.csv` itself, without `weather.py`) | The lecture teaches the idea, the seminar the tool; the code stays as a reference for after the lecture |
 | Visualising Uncertainty | Split into slides 48 (error bars, the standard error computed) and 49 (a band or many lines) (9 Nov 2026, night) | One idea per slide |
 | Bin widths of ages, bubble chart, pair plot, overlapping points, hexagonal bins, slopegraph, a reference line; the surface, the 3D scatter, the scatter turning; Linear or Logarithmic, Live | Back on the main path, slides 34, 41–44, 46, 69, 91, 95, 96 and 61 (9 Nov 2026, night) | The lecturer asked for laconic slides, one line or a few fragments each; these figures, with no new statistics, keep the lecture at its two hours. For the Curious keeps the statistics and the LHCb file |
 | Roadmap for this Lecture | Removed | It repeated the learning objectives |
@@ -339,9 +345,10 @@ can be read with
 | The Seminar Dataset | Removed | The histogram of `weather.csv` is made on slides 84–87 |
 | Practice Exercise | Removed | The room builds a figure step by step in the seminar |
 | The Mental Model | Replaced by slide 82, in the code section | Matplotlib is introduced before it is used |
-| Scatter with a Fit | Replaced, now by slide 120 | The room has no fitting yet |
+| Scatter with a Fit | Replaced, now by slide 118 | The room has no fitting yet |
 | Histogram + Density Overlay | Replaced, now by slide 87 | It used SciPy |
-| Further Reading | Parked; the list is below | Slide 107 answers the opening slide in its place |
+| Further Reading | Parked; the list is below | Slide 105 answers the opening slide in its place |
+| Wrap-up; A Checklist for a Figure | Parked (14 Dec 2026) | One ending: the answer, slide 105, then the Recap as a table, one line per part (course review of 14 Dec 2026); the checklist's questions are in the Recap |
 
 ## Further reading
 

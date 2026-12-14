@@ -252,3 +252,42 @@ class: fill
 
 </div>
 <!-- Parked 2026-11-08 from Lecture 07, section Chart Families, after 'The Same Bars in Two Dimensions': replaced by the life expectancy of 26 countries in three steps, alphabetical, sorted bars, sorted dots (lecturer: "dot plot was much more busy and had a few variants going from bad to good") -->
+
+---
+layout: section
+hideInToc: true
+---
+
+# **Wrap-up**
+
+A figure is finished when every choice in it has a number behind it.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A **Checklist** for a Figure
+
+<div class="card card-primary card-glass pad-tight mt-sm">
+
+## **Before a figure goes into a report: a “no” means not finished**
+
+| | |
+| --- | --- |
+| **Chart** | Does it fit what is compared? |
+| **Axes** | A label and a unit on each; the scale stated: zero, logarithmic, bin width? |
+| **Palette** | Does it fit the variable? Can it be read without colour? |
+| **Title** | Does it state the finding? |
+| **Script** | Kept with the figure, and does it make it again from the data? |
+
+</div>
+
+<!--
+**Ask:** take the ten-year plot of the start through the five questions.
+(~1 min)
+-->
+<!-- Parked 2026-12-14 from Lecture 07, the end of the main path, before 'Every Choice in the Two Figures': one ending, one answer slide and the Recap (course review of 14 Dec 2026, items 9-10); the checklist's five questions are covered by the Recap table -->
