@@ -10,6 +10,10 @@ __pycache__/
 # Directories
 .snakemake
 dist/
+# Moodle banners and animated GIF/WebP renders (scripts/render-banner.mjs,
+# render-gif.mjs, make-gif.py write wherever --out says); out of the tree since
+# 14 Dec 2026, history keeps the last set
+landing/banner/
 lectures/content/public/videos/
 lectures/content/public/videos-hq/
 videos/raw/
