@@ -32,7 +32,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 📄 **`weather.csv`, the first four lines**
+## **`weather.csv`, the first four lines**
 
 ```text
 time,temp_c,humidity_pct,wind_ms
@@ -45,17 +45,17 @@ time,temp_c,humidity_pct,wind_ms
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **What the file shows**
+## **What the file shows**
 
 A header with four names. Then lines of four values, with commas between them.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ❓ **What it does not say**
+## **What it does not say**
 
 Where it came from, what one line is, the units, and what is missing.
 
@@ -111,9 +111,9 @@ The file brought the symbols. The rule for reading them back did not come with i
 hideInToc: true
 ---
 
-# What **Is** Data?
+# The Definition of **Data**
 
-<div class="card card-info card-glass pad-tight mt-sm">
+<div class="card card-primary card-glass pad-tight mt-sm">
 
 **Data** is a *reinterpretable representation of information in a formalized manner suitable for communication, interpretation, or processing.*
 
@@ -125,23 +125,23 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔣 **Representation**
+## **Representation**
 
 Symbols that stand for something. `-4.4` is not a temperature. It may stand for one.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📐 **Formalized**
+## **Formalized**
 
 Written by a fixed rule: which symbols, in which order, in which unit.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔁 **Reinterpretable**
+## **Reinterpretable**
 
 Someone else, or a program, gets the information back. Without the rule, nobody can.
 
@@ -163,9 +163,9 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔣 **The symbols**
+## **The symbols**
 
 ```text
 2016-01-01T00:00,-4.4,93,2.5
@@ -175,9 +175,9 @@ Data, as it arrived.
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📖 **With the rule**
+## **With the rule**
 
 At midnight on 1 January 2016, one weather station measured −4.4 °C, 93 % humidity and a wind of 2.5 m/s.
 
@@ -185,9 +185,9 @@ At midnight on 1 January 2016, one weather station measured −4.4 °C, 93 % hum
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧭 **A number is data only together with the rule that lets someone else read it back.**
+**A number is data only together with the rule that lets someone else read it back.**
 
 </div>
 
@@ -200,7 +200,7 @@ At midnight on 1 January 2016, one weather station measured −4.4 °C, 93 % hum
 hideInToc: true
 ---
 
-# Data Has a **Lifecycle**
+# The Research Data **Lifecycle**
 
 <div class="grid-2 mt-sm gap-md">
 
@@ -214,13 +214,13 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔁 **Six stages**
+## **Six stages**
 
-📥 Collect, 💾 Store, 🧹 Clean, 📊 Analyse, ✅ Decide, 🌐 Share and archive
+Collect, Store, Clean, Analyse, Decide, Share and archive
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 `weather.csv` stands after the second stage: stored, not yet cleaned. Its rule should have been written at the first two stages.
 
@@ -261,15 +261,15 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🌡️ **The station**
+## **The station**
 
 Its sensors read many times an hour. It writes **one line per hour**: the time and the hour's values.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧮 **How many lines**
+## **How many lines**
 
 24 a day. 365 × 24 = **8 760** a year, and **8 784** in a leap year.
 
@@ -277,9 +277,9 @@ Its sensors read many times an hour. It writes **one line per hour**: the time a
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✂️ The readings inside each hour are not in the file. Someone decided that one hour is one row, and that decision is part of the file's rule.
+The readings inside each hour are not in the file. Someone decided that one hour is one row, and that decision is part of the file's rule.
 
 </div>
 
@@ -296,7 +296,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
-| | 🌡️ **Weather station** | 💥 **A detector of the LHC** |
+| | **Weather station** | **A detector of the LHC** |
 | --- | --- | --- |
 | What happens | Sensors read many times an hour | **40 million** bunch crossings a second, dozens of collisions in each |
 | What is kept | One line per hour | A few **thousand** collisions a second, chosen in microseconds by the **trigger** |
@@ -343,13 +343,13 @@ How many rows, in which units, and where the gaps are: the file itself shows it.
 hideInToc: true
 ---
 
-# How Many **Rows**?
+# Count the Rows: in the Editor and by **Arithmetic**
 
 <div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## ⬇️ **In a text editor**
+## **In a text editor**
 
 `Ctrl+End` (macOS `Cmd+↓`) jumps to line **87 674**, and it is empty: the file ends with a line end.
 
@@ -357,9 +357,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧮 **By arithmetic**
+## **By arithmetic**
 
 2016 to 2025 is 10 years, 3 of them leap years:
 
@@ -384,11 +384,11 @@ hideInToc: true
 hideInToc: true
 ---
 
-# A Line in the **Middle**
+# Go to Line **5000**
 
 <div class="card card-primary card-glass pad-compact mt-md">
 
-## 🎯 **Go to line 5000: `Ctrl+G`**
+## **`Ctrl+G`, then 5000**
 
 ```text
 2016-07-27T06:00,18.2,71,1.1
@@ -396,9 +396,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧮 Line 5000 is row 4 999: **4 998 hours** after the first one. 4 998 = 208 × 24 + 6: day 208 after 1 January, at 06:00. In the leap year 2016 that is **27 July**.
+Line 5000 is row 4 999: **4 998 hours** after the first one. 4 998 = 208 × 24 + 6: day 208 after 1 January, at 06:00. In the leap year 2016 that is **27 July**.
 
 </div>
 
@@ -412,29 +412,29 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Units by **Reasoning**
+# The Unit of Each Column, from Its **Values**
 
 <div class="grid-3 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🌡️ **`temp_c`**
+## **`temp_c`**
 
 From −16.3 to 32.4, median 6.7. In kelvin the median would be near 280. So **°C**, as `_c` says.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 💧 **`humidity_pct`**
+## **`humidity_pct`**
 
 From 34 to 100, never above. **Percent**, as `_pct` says.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🌬️ **`wind_ms`**
+## **`wind_ms`**
 
 `ms` reads as milliseconds or as metres per second. Median 3.5, at most 12.0: a breeze, a strong wind. So **m/s**.
 
@@ -456,17 +456,17 @@ hideInToc: true
 
 # How Missing Values Are **Marked**
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-## 🔎 **`Ctrl+F` (macOS `Cmd+F`), then `-999`**
+## **`Ctrl+F` (macOS `Cmd+F`), then `-999`**
 
 **120 matches**, all in `temp_c`, from `2019-07-22T00:00` to `2019-07-26T23:00`: 5 days × 24 hours = 120.
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ −999 °C is below absolute zero, −273.15 °C. It is not a temperature. It is a **mark** for "no value": the sensor was down for five days.
+−999 °C is below absolute zero, −273.15 °C. It is not a temperature. It is a **mark** for "no value": the sensor was down for five days.
 
 </div>
 
@@ -481,21 +481,21 @@ hideInToc: true
 hideInToc: true
 ---
 
-# What a Mark Does to a **Mean**
+# The Mean With and Without the **−999 Rows**
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **Without the 120 marks**
+## **Without the 120 marks**
 
 Mean temperature over ten years: **7.16 °C**
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **With them, as numbers**
+## **With the 120 marks, read as numbers**
 
 Mean temperature over ten years: **5.78 °C**
 
@@ -503,9 +503,9 @@ Mean temperature over ten years: **5.78 °C**
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧮 120 × (−999) = −119 880 added to the sum. Spread over 87 672 rows: −119 880 / 87 672 = **−1.37 °C**. Five lost days move a ten-year mean by more than a degree.
+120 × (−999) = −119 880 added to the sum. Spread over 87 672 rows: −119 880 / 87 672 = **−1.37 °C**. Five lost days move a ten-year mean by more than a degree.
 
 </div>
 
@@ -523,7 +523,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 📄 **Simulated ATLAS collisions, CERN Open Data record 328: 4 of 35 columns**
+## **Simulated ATLAS collisions, CERN Open Data record 328: 4 of 35 columns**
 
 ```text
 EventId,DER_mass_MMC,DER_deltaeta_jet_jet,PRI_jet_num
@@ -536,17 +536,17 @@ EventId,DER_mass_MMC,DER_deltaeta_jet_jet,PRI_jet_num
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔢 **Counted**
+## **Counted**
 
 `DER_deltaeta_jet_jet` is the separation between the two jets of a collision. 327&nbsp;371 rows with no jet and 252&nbsp;882 with one: **580&nbsp;253** of 818&nbsp;238 hold −999.0.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📖 **What the mark means here**
+## **What the mark means here**
 
 A value that cannot exist for that row: one jet has no second one. The record's description says when each column is undefined.
 
@@ -578,7 +578,7 @@ The first part of the rule: what kind of thing each column holds, and what may b
 hideInToc: true
 ---
 
-# Everything as **Numbers**
+# Things Written as **Numbers**
 
 <div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
@@ -610,20 +610,20 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## 📋 **Four kinds**
+## **Four kinds**
 
 | Kind | For example | Mean? |
 | --- | --- | --- |
-| 📏 Continuous | −4.4 °C, 2.5 m/s | yes |
-| 🧮 Discrete | visitors, goals | yes |
-| 🏷️ Nominal | city, station name | no: counted |
-| 📶 Ordinal | grades, low to high | no: ranked |
+| Continuous | −4.4 °C, 2.5 m/s | yes |
+| Discrete | visitors, goals | yes |
+| Nominal | city, station name | no: counted |
+| Ordinal | grades, low to high | no: ranked |
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 🌡️ **The columns of `weather.csv`**
+## **The columns of `weather.csv`**
 
 | Column | Range | Kind |
 | --- | --- | --- |
@@ -648,13 +648,13 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Anatomy of a **Table**
+# Rows, Columns and Cells of a **Table**
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📥 **`daily_export.csv`**
+## **`daily_export.csv`**
 
 ```text
 nr;date;temp_c
@@ -676,23 +676,23 @@ nr;date;temp_c
 
 <div class="card card-primary card-glass pad-compact">
 
-## ➡️ **A row**
+## **A row**
 
 One observation: one day.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⬇️ **A column**
+## **A column**
 
 One variable, of one kind, in one unit. `_c` in the name is the unit.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔲 **A cell**
+## **A cell**
 
 One value. `6,3` is written with a decimal comma.
 
@@ -715,29 +715,29 @@ One value. `6,3` is written with a decimal comma.
 hideInToc: true
 ---
 
-# Which Columns Can Be **Averaged**?
+# The Mean of Each Column of the **Export**
 
 <div class="grid-3 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🏷️ **`nr`**
+## **`nr`**
 
 1 + 2 + … + 9 = 45, and 45 / 9 = **5.0**. A label for the row: its mean says nothing.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📅 **`date`**
+## **`date`**
 
 The days are in order, and the middle one is 2025-10-05. A label for the day, not a measurement.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🌡️ **`temp_c`**
+## **`temp_c`**
 
 6.3 + 5.0 + … + 9.8 = 71.7, and 71.7 / 9 = **7.967**. The file's last line says `7,97`.
 
@@ -755,11 +755,11 @@ The days are in order, and the middle one is 2025-10-05. A label for the day, no
 hideInToc: true
 ---
 
-# The Mean Line, **Left In**
+# The Mean With the Mean Line Left **In**
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-## 😮 **Ten values instead of nine**
+## **Ten values instead of nine**
 
 ```text
 (71.7 + 7.97) / 10 = 79.67 / 10 = 7.967
@@ -769,9 +769,9 @@ The same mean. A value equal to the mean does not move the mean.
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ The mean cannot show that the line is there. The count can: **10 rows for 9 days**. One row is one observation, and a mean is not one.
+The mean cannot show that the line is there. The count can: **10 rows for 9 days**. One row is one observation, and a mean is not one.
 
 </div>
 
@@ -784,11 +784,11 @@ The same mean. A value equal to the mean does not move the mean.
 hideInToc: true
 ---
 
-# Measured or **Derived**?
+# Measured, Derived and Bookkeeping **Columns**
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 📏 **Measured: `temp_c` of `weather.csv`, 1 October 2025, 00:00 to 23:00**
+## **Measured: `temp_c` of `weather.csv`, 1 October 2025, 00:00 to 23:00**
 
 ```text
  3.9  3.9  2.7  2.8  3.1  3.5  3.8  4.8  5.9  6.9  7.5  8.2
@@ -799,17 +799,17 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧮 **Derived: the export's `6,3`**
+## **Derived: the export's `6,3`**
 
 The 24 values sum to 151.1, and 151.1 / 24 = 6.30: the line `1;2025-10-01;6,3`.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🗂️ **Bookkeeping**
+## **Bookkeeping**
 
 `time`, `date`, `nr`: which hour, which day, which row.
 
@@ -833,11 +833,11 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
-| | **Format** | **`weather.csv`, 87 672 rows** | **Read by** |
-| --- | --- | --- | --- |
-| 📄 | CSV: plain text, one line per row | 2 515 215 bytes | any program, and a person |
-| 📗 | Spreadsheet, `.xlsx`: a zip of XML files | 1 922 248 bytes | a program that knows the format |
-| 📦 | Binary: four 4-byte numbers per row | 87 672 × 16 = 1 402 752 bytes | a program told the types and their order |
+| **Format** | **`weather.csv`, 87 672 rows** | **Read by** |
+| --- | --- | --- |
+| CSV: plain text, one line per row | 2 515 215 bytes | any program, and a person |
+| Spreadsheet, `.xlsx`: a zip of XML files | 1 922 248 bytes | a program that knows the format |
+| Binary: four 4-byte numbers per row | 87 672 × 16 = 1 402 752 bytes | a program told the types and their order |
 
 </div>
 
@@ -853,13 +853,13 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Decimal Comma or **Point**?
+# Decimal Point and Decimal **Comma**
 
 <div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🇬🇧 **Point**
+## **Decimal point, as in English**
 
 ```text
 2025-10-01,6.3
@@ -869,9 +869,9 @@ The comma separates the values.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🇱🇹 **Comma**
+## **Decimal comma, as in Lithuanian**
 
 ```text
 2025-10-01;6,3
@@ -883,9 +883,9 @@ The comma is the decimal sign, so `;` separates the values.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ A CSV file does not say which one it uses. A spreadsheet decides from the computer's regional settings, so one file opens differently on two computers.
+A CSV file does not say which one it uses. A spreadsheet decides from the computer's regional settings, so one file opens differently on two computers.
 
 </div>
 
@@ -899,7 +899,7 @@ The comma is the decimal sign, so `;` separates the values.
 hideInToc: true
 ---
 
-# Opened in a **Spreadsheet**
+# `weather.csv` Opened in a **Spreadsheet**
 
 <div class="note-text mt-sm"><code>weather.csv</code>, with <code>,</code> between the values and <code>.</code> as the decimal sign, opened on three computers:</div>
 
@@ -913,9 +913,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ The file is the same on every laptop. The spreadsheet shows an **interpretation** of it, and saving writes that interpretation back. A file in `data/raw` is never saved from a spreadsheet.
+The file is the same on every laptop. The spreadsheet shows an **interpretation** of it, and saving writes that interpretation back. A file in `data/raw` is never saved from a spreadsheet.
 
 </div>
 
@@ -934,15 +934,15 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **As text**
+## **As text**
 
 `2016-01-01T00:00,-4.4,93,2.5` is 28 characters and a line end: **29 bytes**. The file: **2 515 215 bytes**, 28.7 per row.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📦 **As binary numbers**
+## **As binary numbers**
 
 Four numbers of 4 bytes each: **16 bytes** per row. 87 672 × 16 = **1 402 752 bytes**.
 
@@ -950,9 +950,9 @@ Four numbers of 4 bytes each: **16 bytes** per row. 87 672 × 16 = **1 402 752 b
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-📏 The text copy is 2 515 215 / 1 402 752 = **1.8×** larger. Neither copy says what the numbers mean: that rule is written somewhere else.
+The text copy is 2 515 215 / 1 402 752 = **1.8×** larger. Neither copy says what the numbers mean: that rule is written somewhere else.
 
 </div>
 
@@ -986,16 +986,16 @@ hideInToc: true
 
 | **Portal** | **Holds** | **For example** |
 | --- | --- | --- |
-| 🌍 Copernicus Climate Data Store | weather and climate | ERA5: hourly temperature on a grid, from 1940 |
-| 📊 Eurostat, data.gov.lt | statistics of the EU and of Lithuania | prices, population, transport |
-| ⚛️ CERN Open Data | particle physics | record 328: 818 238 simulated ATLAS collisions |
-| 📚 Zenodo | any field | the data of a paper, with a DOI |
+| Copernicus Climate Data Store | weather and climate | ERA5: hourly temperature on a grid, from 1940 |
+| Eurostat, data.gov.lt | statistics of the EU and of Lithuania | prices, population, transport |
+| CERN Open Data | particle physics | record 328: 818 238 simulated ATLAS collisions |
+| Zenodo | any field | the data of a paper, with a DOI |
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🔗 A portal is a **catalogue**. Each dataset on it is a **record** with a stable address. Cite the record, not the file you happened to download.
+A portal is a **catalogue**. Each dataset on it is a **record** with a stable address. Cite the record, not the file you happened to download.
 
 </div>
 
@@ -1008,11 +1008,11 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Anatomy of a **Record**
+# The Parts of a Data **Record**
 
 <div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
-| **A record carries** | ⚛️ **CERN Open Data, record 328** | 🌡️ **`weather.csv`** |
+| **A record carries** | **CERN Open Data, record 328** | **`weather.csv`** |
 | --- | --- | --- |
 | Title | ATLAS Higgs Boson Machine Learning Challenge 2014 | none |
 | Identifier | DOI `10.7483/OPENDATA.ATLAS.ZBP2.M5T8` | none: an e-mail |
@@ -1038,9 +1038,9 @@ hideInToc: true
 
 <div class="grid-3 mt-md gap-md">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🆓 **CC0**
+## **CC0**
 
 No conditions. Reuse, change, republish.
 
@@ -1048,15 +1048,15 @@ No conditions. Reuse, change, republish.
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🏷️ **CC BY**
+## **CC BY**
 
 Anything, as long as the source is **credited**.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔁 **CC BY-SA, ODbL**
+## **CC BY-SA, ODbL**
 
 Share-alike: what is made from it stays **equally open**. OpenStreetMap is an example.
 
@@ -1064,9 +1064,9 @@ Share-alike: what is made from it stays **equally open**. OpenStreetMap is an ex
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ Some portals allow a download and forbid putting the file online again. Check the licence before sharing data or a table made from it.
+Some portals allow a download and forbid putting the file online again. Check the licence before sharing data or a table made from it.
 
 </div>
 
@@ -1079,13 +1079,13 @@ Share-alike: what is made from it stays **equally open**. OpenStreetMap is an ex
 hideInToc: true
 ---
 
-# Provenance, **Written Down**
+# The Provenance Note of **`weather.csv`**
 
 <div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📝 **The minimal note**
+## **The minimal note**
 
 - Source: portal and record, or who sent it
 - **Licence**
@@ -1095,9 +1095,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📄 **For `weather.csv`**
+## **For `weather.csv`**
 
 ```text
 Source:   e-mail from the station's
@@ -1129,7 +1129,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🧭 **Six steps**
+## **Six steps**
 
 1. **Find** the record
 2. **Read** it: DOI, licence, description
@@ -1140,9 +1140,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📁 **One folder per project**
+## **One folder per project**
 
 ```text
 weather-project/
@@ -1171,7 +1171,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm table-compact">
 
-| | **Question** | 🌡️ **`weather.csv`** | ⚛️ **ATLAS file, record 328** |
+| | **Question** | **`weather.csv`** | **ATLAS file, record 328** |
 | --- | --- | --- | --- |
 | 1 | Kind of each column | A time, three continuous columns | Masses, momenta, angles; a count of jets; a label `s` or `b` |
 | 2 | Where it came from | The station's operator, by e-mail; CC0 | CERN Open Data, with a DOI; CC0 |
@@ -1196,7 +1196,7 @@ hideInToc: true
 
 <div class="table-compact">
 
-| | 📋 **Survey** | 🖼️ **Image collection** | 🛒 **Online shop orders** |
+| | **Survey** | **Image collection** | **Online shop orders** |
 | --- | --- | --- | --- |
 | **Kind** | Ordinal, 1 to 5 | Pixels 0 to 255; a label | Counts, prices, a category |
 | **Source** | Your questionnaire | An image archive | The shop's export |
@@ -1206,9 +1206,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-accent card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-## 🤔 **Your turn**, 5 min
+## **Exercise, 5 min**
 
 Pick a dataset from your own field and answer the five questions with a neighbour, on paper.
 
@@ -1220,11 +1220,48 @@ Pick a dataset from your own field and answer the five questions with a neighbou
 -->
 
 ---
+hideInToc: true
+---
+
+# The File, **Annotated**
+
+<div class="card card-primary card-glass pad-compact mt-sm">
+
+```text
+time,temp_c,humidity_pct,wind_ms     ← names; units only as hints
+2016-01-01T00:00,-4.4,93,2.5         ← one hour at one station
+2016-01-01T01:00,-4.8,95,2.6         ← 87 670 more rows like these
+2019-07-22T00:00,-999,…              ← a mark: 120 hours with no value
+```
+
+</div>
+
+<div class="card card-primary card-glass pad-compact mt-md table-compact">
+
+| **Column** | `time` | `temp_c` | `humidity_pct` | `wind_ms` |
+| --- | --- | --- | --- | --- |
+| **Unit** | ISO 8601, hourly | °C | % | m/s |
+| **Seen in the file** | 87 672 hours, none missing | `-999` = no value | 34 to 100 | median 3.5 |
+
+</div>
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+**A number is data only together with the rule that lets someone else read it back.** Before computing on a file, write its rule into the README.
+
+</div>
+
+<!--
+**Do:** read row 1 aloud once more, now with its units. Do not cut this slide: it closes the questions of slide 4.
+(~2 min)
+-->
+
+---
 layout: section
 hideInToc: true
 ---
 
-# The **Editor**
+# Writing the **README**
 
 The five answers are not in the file, so they are written next to it, in a README. Both are plain text, and one editor opens both.
 
@@ -1243,7 +1280,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📁 **One project, one folder**
+## **One project, one folder**
 
 - Everything for one piece of work in one folder
 - The same subfolders every time: `data/raw`, `data/processed`, `scripts`, `results`
@@ -1251,9 +1288,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔒 **The rule for `data/raw`**
+## **The rule for `data/raw`**
 
 A file in `data/raw` is never edited. Changes are made on a copy in `data/processed`.
 
@@ -1301,7 +1338,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🧰 **What it is**
+## **What it is**
 
 - A text editor: it shows the characters of a file and writes them back, nothing added
 - Free, from `code.visualstudio.com`
@@ -1309,9 +1346,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📂 **Open a folder**
+## **Open a folder**
 
 - **File**, **Open Folder…**, then the project folder
 - **Do you trust the authors?** Yes, once
@@ -1332,7 +1369,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Window: **Five Regions**
+# The Five Regions of the **Window**
 
 <div class="grid-2 mt-sm gap-md">
 
@@ -1352,7 +1389,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
 | | Region | Holds |
 | --- | --- | --- |
@@ -1379,9 +1416,9 @@ hideInToc: true
 
 <div class="grid-3 mt-md gap-md">
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔍 **Command Palette**
+## **Command Palette**
 
 `Ctrl+Shift+P`<br>(macOS `Cmd+Shift+P`)
 
@@ -1389,9 +1426,9 @@ Finds every command by part of its name.
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ↔️ **Side Bar**
+## **Side Bar**
 
 `Ctrl+B`<br>(macOS `Cmd+B`)
 
@@ -1399,9 +1436,9 @@ Hides it and brings it back.
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔎 **Zoom**
+## **Zoom**
 
 `Ctrl+=` and `Ctrl+-`<br>(macOS `Cmd`)
 
@@ -1411,7 +1448,7 @@ Sets the size for the projector.
 
 </div>
 
-<div class="note-text mt-md">The Command Palette is the one key worth remembering: every other command can be found through it.</div>
+<div class="note-text mt-md">Every command of VS Code can be found through the Command Palette.</div>
 
 <!--
 **Say:** on macOS `Cmd` stands where Windows and Linux have `Ctrl`.
@@ -1428,7 +1465,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🗂️ **Make and name**
+## **Make and name**
 
 - Mouse over the Side Bar: **New File** and **New Folder** appear
 - A new item lands **inside the selected folder**
@@ -1437,9 +1474,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📥 **Bring a file in**
+## **Bring a file in**
 
 - Drag it from **Downloads** onto a folder: it is copied there
 - Right-click, **Reveal in File Explorer** (macOS **Reveal in Finder**) shows it in the file manager
@@ -1457,21 +1494,21 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Is the File **Saved**?
+# Saving a File: the Dot and Auto **Save**
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚪ **A dot on the tab**
+## **A dot on the tab**
 
 The file on disk still holds the old text. `Ctrl+S` (macOS `Cmd+S`) writes the new one.
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 💾 **Auto Save**
+## **Auto Save**
 
 **File**, **Auto Save**: every change is written at once.
 
@@ -1503,13 +1540,13 @@ The README is written in Markdown: plain text with a few signs for structure.
 hideInToc: true
 ---
 
-# Source and **Preview**
+# Markdown Source and Its **Preview**
 
 <div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## ✍️ **You type**, in `README.md`
+## **You type**, in `README.md`
 
 ```md
 # Weather Station
@@ -1522,9 +1559,9 @@ Hourly log of one station, **2016 to 2025**.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 👁️ **The preview shows**
+## **The preview shows**
 
 <div class="rendered-md">
 <p class="rendered-title">Weather Station</p>
@@ -1556,7 +1593,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## ✏️ **Source**
+## **Source**
 
 ```md
 # Title of the page
@@ -1568,9 +1605,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 👁️ **Preview**
+## **Preview**
 
 <div class="rendered-md">
 <p class="rendered-title">Title of the page</p>
@@ -1599,7 +1636,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## ✏️ **Source**
+## **Source**
 
 ```md
 A single line break
@@ -1616,9 +1653,9 @@ An empty line starts a paragraph.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 👁️ **Preview**
+## **Preview**
 
 <div class="rendered-md">
 <p>A single line break does not show.</p>
@@ -1655,7 +1692,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## ✏️ **Source**
+## **Source**
 
 ```md
 [Copernicus](https://climate.copernicus.eu)
@@ -1665,9 +1702,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 👁️ **Preview**
+## **Preview**
 
 <div class="rendered-md">
 <p><a href="https://climate.copernicus.eu">Copernicus</a></p>
@@ -1689,13 +1726,13 @@ hideInToc: true
 hideInToc: true
 ---
 
-# **Tables**
+# Markdown **Tables**
 
 <div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## ✏️ **Source**
+## **Source**
 
 ```md
 | date | temp_c |
@@ -1707,9 +1744,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 👁️ **Preview**
+## **Preview**
 
 <div class="rendered-md">
 <table>
@@ -1780,9 +1817,9 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📥 **As received**
+## **As received**
 
 ```text
 nr;date;temp_c
@@ -1795,9 +1832,9 @@ nr;date;temp_c
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🎯 **As needed**
+## **As needed**
 
 ```text
 date,temp_c
@@ -1838,9 +1875,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✂️ **Fix 1**
+## **Fix 1**
 
 Cursor in the line `;mean;7,97`, then `Ctrl+Shift+K`. Nothing has to be selected first.
 
@@ -1865,7 +1902,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔎 **The tool**
+## **The tool**
 
 - `Ctrl+H` (macOS `Cmd+Option+F`)
 - The counter shows the matches: read it first
@@ -1873,9 +1910,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔁 **Fixes 2 and 3, in this order**
+## **Fixes 2 and 3, in this order**
 
 ```text
 Find   Replace   Matches
@@ -1887,9 +1924,9 @@ Find   Replace   Matches
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ In the other order, `1;2025-10-01;6,3` becomes `1,2025-10-01,6,3`, and the decimal comma can no longer be told from the others.
+In the other order, `1;2025-10-01;6,3` becomes `1,2025-10-01,6,3`, and the decimal comma can no longer be told from the others.
 
 </div>
 
@@ -1917,9 +1954,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⌨️ **Type once**
+## **Three lines, typed once**
 
 ```text
 Alytus      →   - Alytus
@@ -1944,13 +1981,13 @@ Three cursors, `Home`, then `-` and a space.
 hideInToc: true
 ---
 
-# Lines of Different **Length**
+# Cursors on Lines of Different **Length**
 
 <div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🧭 **Fix 4: the column `nr`**
+## **Fix 4: the column `nr`**
 
 1. `Ctrl+A`, then `Shift+Alt+I`
 2. `Home`: all cursors to the line start
@@ -1960,9 +1997,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📄 **Before and after**
+## **Before and after**
 
 ```text
 nr,date,temp_c
@@ -2003,9 +2040,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✏️ **Rename a column**
+## **Rename a column**
 
 ```md
 | date | temp_c |
@@ -2036,7 +2073,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 1️⃣ **The commas**
+## **1. The commas**
 
 Select one comma, `Ctrl+Shift+L`, type ` | `.
 
@@ -2047,9 +2084,9 @@ date | temp_c
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 2️⃣ **The line ends**
+## **2. The line ends**
 
 `Ctrl+A`, `Shift+Alt+I`, type ` |`. `Home`, type `| `.
 
@@ -2060,9 +2097,9 @@ date | temp_c
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 3️⃣ **The header**
+## **3. The header**
 
 `Ctrl+Enter` in line 1, then type `|--|--|`.
 
@@ -2092,7 +2129,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📝 **In `README.md`**
+## **In `README.md`**
 
 ```md
 - **Cleaned copy:**
@@ -2103,9 +2140,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📏 **180 bytes became 148**
+## **180 bytes became 148**
 
 - `;mean;7,97` and its line end: **11**
 - `nr;` and `1;` to `9;`: 3 + 9 × 2 = **21**
@@ -2134,7 +2171,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔍 **`Ctrl+Shift+P`, then part of the name**
+## **`Ctrl+Shift+P`, then part of the name**
 
 - **Sort Lines Ascending**
 - **Transform to Uppercase**
@@ -2143,9 +2180,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **Sorting sorts text**
+## **Warning: lines are sorted as text**
 
 ```text
 10.4
@@ -2170,13 +2207,13 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Keys on **One Page**
+# The Editing Keys on Windows and **macOS**
 
 <div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## ↕️ **Lines and cursors**
+## **Lines and cursors**
 
 | | Windows | macOS |
 | --- | --- | --- |
@@ -2188,9 +2225,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 🔎 **Find and select**
+## **Find and select**
 
 | | Windows | macOS |
 | --- | --- | --- |
@@ -2215,78 +2252,25 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The File, **Annotated**
+# **Recap**: You Can Now…
 
-<div class="card card-primary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-```text
-time,temp_c,humidity_pct,wind_ms     ← names; units only as hints
-2016-01-01T00:00,-4.4,93,2.5         ← one hour at one station
-2016-01-01T01:00,-4.8,95,2.6         ← 87 670 more rows like these
-2019-07-22T00:00,-999,…              ← a mark: 120 hours with no value
-```
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact mt-md table-compact">
-
-| **Column** | `time` | `temp_c` | `humidity_pct` | `wind_ms` |
-| --- | --- | --- | --- | --- |
-| **Unit** | ISO 8601, hourly | °C | % | m/s |
-| **Seen in the file** | 87 672 hours, none missing | `-999` = no value | 34 to 100 | median 3.5 |
-
-</div>
-
-<div class="card card-success card-glass pad-compact mt-md">
-
-🧭 **A number is data only together with the rule that lets someone else read it back.** Before computing on a file, write its rule into the README.
+| Part | You can now |
+| --- | --- |
+| **Data and information** | tell the symbols from the rule: `-4.4` became information when its kind, source, row and unit were found |
+| **How one row was made** | say what a row is: one hour at a station, one kept collision at CERN |
+| **Reading the file** | find units and missing marks from the numbers when the file is silent |
+| **Kinds of data** | check a table for one observation per row and one variable per column: a mean line breaks the first rule, and only the count shows it |
+| **Where the file came from** | write down its provenance: source, licence, date, files |
+| **The editor and Markdown** | keep the rule and every edit in a README written in Markdown, and make one edit on many lines at once: 180 bytes became 148 |
 
 </div>
 
 <!--
-**Do:** read row 1 aloud once more, now with its units. Do not cut this slide: it closes the questions of slide 4.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# **Recap**
-
-<div class="stack-tight mt-sm">
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Data is symbols plus a rule. `-4.4` became information when its kind, source, row and unit were found
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ A table: one row per observation, one variable per column. A mean line breaks the first rule, and only the count shows it
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Provenance: source, licence, date, files. A row is a decision: one hour at a station, one kept collision at CERN
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Units and missing marks come from the numbers when the file is silent. The README holds them, with every edit made to the data
-
-</div>
-
-</div>
-
-<!--
-**Say:** one line for each part of the rule.
+**Say:** one line per part, each with a number from today: 87 672 rows; 120 marks that move the mean from 7.16 to 5.78 °C; record 328 with its DOI; the export repaired from 180 to 148 bytes.
 (~1 min)
 -->
-
 ---
 layout: section
 hideInToc: true
@@ -2309,7 +2293,7 @@ hideInToc: true
     'A binary format, because plain text cannot hold data'
   ]"
   :correct="1"
-  explanation="Data is a representation by a fixed rule that someone else can read back. The symbols arrived; the rule did not. -4.4 says nothing until its column, unit and source are known."
+  explanation="Data is a representation by a fixed rule that someone else can read back. The symbols arrived; the rule did not. −4.4 says nothing until its column, unit and source are known."
 />
 
 ---

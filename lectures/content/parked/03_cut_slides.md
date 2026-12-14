@@ -592,3 +592,350 @@ $ xxd data/processed/daily.csv
 **Say:** a line of `xxd` holds 16 bytes; 148 bytes take 9 full lines and 4 bytes.
 (~2 min)
 -->
+
+
+<!-- Parked 2026-12-14 from Lecture 03 after the course review of 14 Dec 2026 (one ending at the 148-byte answer, no repeats of Lecture 04): Bit Depth of an Image: fantasy game art, off the topic of the lecture, its licence unclear (course review of 14 Dec 2026). -->
+
+---
+hideInToc: true
+---
+
+# Bit Depth of an **Image**
+
+<div class="note-text mt-sm">The same picture with fewer bits per pixel: fewer colours, and fewer bytes before compression.</div>
+
+<div class="grid grid-cols-5 gap-4 mt-md">
+  <figure>
+    <img src="/figures/elf_24bit.jpg" class="rounded shadow-md h-48 object-contain" />
+    <figcaption class="text-center mt-2">24 bit</figcaption>
+  </figure>
+  <figure>
+    <img src="/figures/elf_4bit.png" class="rounded shadow-md h-48 object-contain" />
+    <figcaption class="text-center mt-2">4 bit</figcaption>
+  </figure>
+  <figure>
+    <img src="/figures/elf_3bit.png" class="rounded shadow-md h-48 object-contain" />
+    <figcaption class="text-center mt-2">3 bit</figcaption>
+  </figure>
+  <figure>
+    <img src="/figures/elf_2bit.png" class="rounded shadow-md h-48 object-contain" />
+    <figcaption class="text-center mt-2">2 bit</figcaption>
+  </figure>
+  <figure>
+    <img src="/figures/elf_1bit.png" class="rounded shadow-md h-48 object-contain" />
+    <figcaption class="text-center mt-2">1 bit</figcaption>
+  </figure>
+</div>
+
+<!--
+**Ask:** how many colours has a 4-bit picture? 2 to the power 4 = 16. A 1-bit picture has 2.
+(~1 min)
+-->
+
+
+<!-- Parked 2026-12-14 from Lecture 03 after the course review of 14 Dec 2026 (one ending at the 148-byte answer, no repeats of Lecture 04): Read the Prompt: Lecture 04 has the same slide (Read the Prompt). -->
+
+---
+hideInToc: true
+---
+
+# Read the **Prompt**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
+
+| Shell | The prompt, as it first appears |
+| --- | --- |
+| zsh, macOS | `smilte@MacBook-Air weather-project %` |
+| Git Bash, Windows | `smilte@laptop MINGW64 ~/Documents/weather-project`, then `$` on the next line |
+
+</div>
+
+<div class="grid-3 mt-md gap-md">
+
+<div class="card card-secondary card-glass pad-compact">
+
+## 👤 **Who**
+
+`smilte@MacBook-Air`: the user and the computer
+
+</div>
+
+<div class="card card-accent card-glass pad-compact">
+
+## 📂 **Where**
+
+The folder the shell is in, the **working directory**. `~` is the home folder
+
+</div>
+
+<div class="card card-info card-glass pad-compact">
+
+## ⏳ **Waiting**
+
+`%` or `$`: the shell waits for a line
+
+</div>
+
+</div>
+
+<!--
+**Ask:** read the two prompts aloud, part by part: who, where, waiting.
+**Say:** a command starts from the working directory. On the slides the prompt is shortened to `$`.
+**If asked:** MINGW64 names the Unix layer that Git Bash runs on.
+(~2 min)
+-->
+
+
+<!-- Parked 2026-12-14 from Lecture 03 after the course review of 14 Dec 2026 (one ending at the 148-byte answer, no repeats of Lecture 04): The Size of a File (wc -c) and The Bytes of a File (xxd): Lecture 04 measures and reads files with wc -c and xxd (Read and Count, One Line, Byte by Byte). -->
+
+---
+hideInToc: true
+---
+
+# The Size of a **File**
+
+<div class="note-text"><code>daily_crlf.csv</code> is a copy of <code>daily.csv</code>, saved with <code>CRLF</code> from the Status Bar of VS Code.</div>
+
+<div class="card card-primary card-glass pad-compact mt-sm">
+
+## 💻 **zsh · Git Bash**
+
+````md magic-move
+```text
+$ wc -c data/processed/daily.csv
+```
+```text
+$ wc -c data/processed/daily.csv
+     148 data/processed/daily.csv
+```
+```text
+$ wc -c data/processed/daily.csv
+     148 data/processed/daily.csv
+$ wc -c data/processed/daily_crlf.csv
+```
+```text
+$ wc -c data/processed/daily.csv
+     148 data/processed/daily.csv
+$ wc -c data/processed/daily_crlf.csv
+     158 data/processed/daily_crlf.csv
+```
+````
+
+</div>
+
+<div v-click class="card card-info card-glass pad-compact mt-md">
+
+`wc -c` counts bytes. 158 − 148 = 10: one `0d` more on each of the ten lines. Git Bash prints the same numbers without the spaces in front.
+
+</div>
+
+<!--
+**Ask:** before each output: how many bytes? The first is the 148 of the opening slide. For the CRLF copy, the room adds one byte per line: 158.
+**Say:** the size is exact to the byte, unlike KB in a file manager.
+**If asked:** the copy is `cp data/processed/daily.csv data/processed/daily_crlf.csv`, then `LF` to `CRLF` in the Status Bar of the copy, and save.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Bytes of a **File**
+
+<div class="card card-primary card-glass pad-compact mt-sm">
+
+## 💻 **zsh · Git Bash**, the first two and the last line
+
+````md magic-move
+```text
+$ xxd data/processed/daily.csv
+```
+```text {*|2|3|4}
+$ xxd data/processed/daily.csv
+00000000: 6461 7465 2c74 656d 705f 630a 3230 3235  date,temp_c.2025
+00000010: 2d31 302d 3031 2c36 2e33 0a32 3032 352d  -10-01,6.3.2025-
+00000090: 392e 380a                                9.8.
+```
+````
+
+</div>
+
+<div v-click class="note-text mt-sm">The last line starts at offset 0x90 = 9 × 16 = 144 and holds 4 bytes: 148 in all.</div>
+
+<!--
+**Ask:** before the output: what is the first byte of the file? `d`, 0x64. After it, each highlighted line in turn: where is the first line end, `0a`? Which bytes are the decimal point?
+**Say:** a line of `xxd` holds 16 bytes; 148 bytes take 9 full lines and 4 bytes.
+(~3 min)
+-->
+
+
+<!-- Parked 2026-12-14 from Lecture 03 after the course review of 14 Dec 2026 (one ending at the 148-byte answer, no repeats of Lecture 04): SHA-256, a Hash: Lecture 04 computes and checks SHA-256 checksums (Checksums & Backups). -->
+
+---
+hideInToc: true
+---
+
+# SHA-256, a **Hash**
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## 🍎 **macOS · zsh**
+
+```text
+$ shasum -a 256 data/processed/daily.csv
+33fe5e77…f705483d  data/processed/daily.csv
+$ shasum -a 256 data/processed/daily_crlf.csv
+b68430c5…721a899e  data/processed/daily_crlf.csv
+```
+
+</div>
+
+<div class="note-text mt-sm">Windows · Git Bash: <code>sha256sum</code> in place of <code>shasum -a 256</code>, the same two hashes.</div>
+
+<div class="card card-info card-glass pad-compact mt-md">
+
+64 hex digits, 256 bits, computed from every byte. The same bytes give the same hash on every computer. Ten more bytes, the `0d`s, give a hash that differs in every digit.
+
+</div>
+
+<!--
+**Say:** the slide shortens the 64 digits to the first and last eight. The two programs compute the same SHA-256.
+**Ask:** two people each have a `daily.csv`. How do they know it is the same 148 bytes? Compare the hashes, the first and the last eight digits at least.
+(~2 min)
+-->
+
+
+<!-- Parked 2026-12-14 from Lecture 03 after the course review of 14 Dec 2026 (one ending at the 148-byte answer, no repeats of Lecture 04): Key Takeaways and the old Recap: merged into one Recap table in the form of Lecture 9. -->
+
+---
+hideInToc: true
+---
+
+# Key **Takeaways**
+
+<div class="stack-tight mt-sm">
+
+<div class="card card-primary card-glass pad-compact">
+
+💡 **Bits**: everything in a computer is 0 and 1. Eight bits are a byte, two hex digits
+
+</div>
+
+<div class="card card-secondary card-glass pad-compact">
+
+🔢 **Numbers**: integers of fixed width wrap around, floats are rounded
+
+</div>
+
+<div class="card card-accent card-glass pad-compact">
+
+🔤 **Text**: an encoding is the table from characters to bytes; UTF-8 is the usual one
+
+</div>
+
+<div class="card card-info card-glass pad-compact">
+
+📁 **Files**: a named sequence of bytes. The size is exact, the first bytes say what it is
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+⌨️ **Terminal**: `pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`, the size and the bytes of a file
+
+</div>
+
+<div class="card card-warning card-glass pad-compact">
+
+🧾 **Integrity**: a hash shows whether a single byte changed
+
+</div>
+
+</div>
+
+<!--
+**Say:** before an algorithm runs on a file, it is worth knowing what the file is made of.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# **Recap**: You Can Now…
+
+<div class="grid-2 gap-md mt-sm">
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Read a number in **binary** and the bytes of a file in **hex**
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Spot **overflow** and **rounding** in integers and floats
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Explain how text becomes **bytes**, and why letters turn into `Ä…`
+
+</div>
+
+<div class="card card-success card-glass pad-compact">
+
+✅ Move through folders and copy, rename and delete files from the **terminal**
+
+</div>
+
+</div>
+
+<div class="card card-accent card-glass pad-compact mt-md">
+
+## 🔬 **The 148 bytes of `daily.csv`**
+
+91 digits, 18 hyphens, 10 commas, 9 points, 10 letters and `_`, and 10 line breaks `0a`. Size, encoding, line ending and hash of a data file are checked before a number in it is trusted.
+
+</div>
+
+<!--
+**Say:** back to the opening: ten short lines, 148 bytes, every one of them named. The ten that nobody sees are the line breaks.
+(~1 min)
+-->
+
+
+<!-- Parked 2026-12-14 from Lecture 03 after the course review of 14 Dec 2026 (one ending at the 148-byte answer, no repeats of Lecture 04): Two self-check quizzes on the parked SHA-256 and wc -c slides. -->
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="The published SHA-256 of data.csv differs in every digit from the SHA-256 of your copy. What can you conclude?"
+  :options="[
+    'The files are almost identical: only a few bytes differ',
+    'Your copy differs from the published file somewhere: one changed bit is enough',
+    'The hash tool is broken: a small change should change only a few digits',
+    'Nothing: SHA-256 gives a different result every time it runs'
+  ]"
+  :correct="1"
+  explanation="Any change, however small, changes the whole hash. So the hash says that something differs, never how much. The same bytes always give the same 64 hex digits, on every computer."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="The working directory is `~/Documents/weather-project/data`. Which line prints the size of `daily.csv` in `data/processed`?"
+  :options="[
+    'wc -c processed/daily.csv',
+    'wc -c data/processed/daily.csv',
+    'wc -c ../daily.csv',
+    'wc -c ~/daily.csv'
+  ]"
+  :correct="0"
+  explanation="The working directory is data, so a relative path starts there: processed/daily.csv. The second line would look for data/data/processed/daily.csv."
+/>
