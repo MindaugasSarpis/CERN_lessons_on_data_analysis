@@ -17,6 +17,8 @@
  * released. This should always be updated in sync with the live course one."
  * "I mean all 16 weeks": decks marked `allOnly: true` in decks.json (the
  * lectures not taught in 2026) are listed here and left off the course page.
+ * There every draft carries the tag "draft, not taught", and the tab title
+ * starts "All lectures · ".
  *
  * Exported as genLanding() for build-landing.mjs; also runnable standalone
  * (assumes ./assets/* already exist next to the output):
@@ -25,6 +27,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { REVIEW_DIR } from './gen-review.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -33,6 +36,7 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
   const all = opts.all || '';          // '' = the course page; else the folder of the all-decks page
   const href = (d) => (all && d.draft ? `${base}/${all}/${d.slug}/` : `${base}/${d.slug}/`);
   const assets = all ? '../assets' : './assets';
+  const fullManifest = manifest;
   // `allOnly` decks (decks.json) appear on the all-decks page only, never on the course page
   manifest = { ...manifest, decks: all ? manifest.decks : manifest.decks.filter((d) => !d.allOnly) };
   const byBlock = new Map(Object.keys(manifest.blocks).map((k) => [k, []]));
@@ -63,7 +67,8 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
           <li class="reveal" style="--i:${rowIdx++ % 8}">
             <a class="row" href="${href(d)}">
               <span class="num">${esc(d.slug.split('-')[0])}</span>
-              <span class="rt">${esc(d.title)}</span>
+              <span class="rt">${esc(d.title)}</span>${all && d.draft ? `
+              <span class="tag">draft, not taught</span>` : ''}
               <span class="arrow" aria-hidden="true">&#8594;</span>
             </a>
           </li>`;
@@ -101,7 +106,7 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(manifest.course)}</title>${metaTags}
+<title>${all ? 'All lectures · ' : ''}${esc(manifest.course)}</title>${metaTags}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%237dd3fc'/%3E%3C/svg%3E">
 <style>
   /* Critical: correct first paint before landing.css arrives. */
@@ -135,17 +140,59 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
   const dir = all ? join(outDir, all) : outDir;
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, 'index.html'), html, 'utf8');
-  if (!all) await writeFile(join(outDir, '404.html'), gen404(manifest, base), 'utf8');
+  if (!all) await writeFile(join(outDir, '404.html'), gen404(fullManifest, base, opts.allDir || 'all'), 'utf8');
   return join(dir, 'index.html');
 }
+
+// Old deck addresses (every slug decks.json has carried, from its git
+// history and the parked decks' README) → the deck that holds that content
+// now. `true` keeps the slide number: the same deck under a new name. A
+// parked deck goes to the closest current deck. Root-level addresses of
+// `allOnly` decks (`/<slug>/`) are added below and go to `all/<slug>/`.
+const REDIRECTS = {
+  '02-cern': ['01-orientation'],
+  '03-command-line-and-files': ['04-command-line-and-files'],
+  '04-how-computers-work': ['03-how-computers-work'],
+  '05-markdown-and-vscode': ['02-intro-to-data'],
+  '05-version-control': ['06-version-control'],
+  '06-python-foundations': ['05-python-foundations'],
+  '07-python': ['05-python-foundations'],
+  '07-python-foundations': ['05-python-foundations'],
+  '07-python-for-data-and-numpy': ['05-python-foundations'],
+  '08-python-for-data': ['05-python-foundations'],
+  '08-python-for-data-and-numpy': ['05-python-foundations'],
+  '08-data-visualisation': ['07-data-visualisation'],
+  '09-data-visualisation': ['07-data-visualisation'],
+  '10-data-visualisation': ['07-data-visualisation'],
+  '09-probability-and-statistics': ['08-data-quality-and-uncertainty'],
+  '10-probability-and-statistics': ['08-data-quality-and-uncertainty'],
+  '11-probability-and-statistics': ['08-data-quality-and-uncertainty'],
+  '12-pandas-and-data-cleaning': ['08-data-quality-and-uncertainty'],
+  '13-numpy-and-pandas': ['08-data-quality-and-uncertainty'],
+  '09-parameter-estimation-and-fitting': ['09-hardware-fitting-reproducibility', true],
+  '10-data-fitting': ['09-hardware-fitting-reproducibility'],
+  '12-data-fitting': ['09-hardware-fitting-reproducibility'],
+  '11-the-perceptron': ['10-classification-and-the-perceptron'],
+  '08-concepts-of-data-analysis': ['14-concepts-of-data-analysis'],
+  '09-concepts-of-data-analysis': ['14-concepts-of-data-analysis'],
+  '14-reproducible-workflows': ['13-reproducible-workflows'],
+};
 
 // Root-level 404.html — the only 404 page GitHub Pages honors (per-deck copies
 // in subdirectories are ignored). Decks use hash routing, but links shared
 // before the switch look like `<base>/<slug>/5`; rewrite those to
-// `<base>/<slug>/#/5` so they keep working. Anything else (including a not-
-// yet-released draft deck) gets a link home.
-function gen404(manifest, base) {
+// `<base>/<slug>/#/5` so they keep working. Old slugs and root-level allOnly
+// slugs are sent on (REDIRECTS). Anything else (including a not-yet-released
+// draft deck) gets a link home.
+function gen404(manifest, base, allDir) {
   const slugs = manifest.decks.filter((d) => !d.draft).map((d) => d.slug);
+  const where = new Map(manifest.decks.map((d) => [d.slug, d.allOnly ? `${allDir}/${d.slug}` : d.draft ? null : d.slug]));
+  const map = {};
+  for (const [from, [to, keep]] of Object.entries(REDIRECTS)) {
+    if (!where.has(to)) throw new Error(`gen-landing: redirect ${from} → ${to}, but ${to} is not in decks.json`);
+    if (where.get(to)) map[from] = [where.get(to), !!keep];
+  }
+  for (const d of manifest.decks) if (d.allOnly) map[d.slug] = [`${allDir}/${d.slug}`, true];
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -155,12 +202,19 @@ function gen404(manifest, base) {
 (function () {
   var base = ${JSON.stringify(base)};
   var slugs = ${JSON.stringify(slugs)};
+  var map = ${JSON.stringify(map)};
   var path = location.pathname;
   if (base && path.indexOf(base) === 0) path = path.slice(base.length);
   var m = path.match(/^\\/([^/]+)\\/?(.*)$/);
+  // the report page once kept its own copies of the drafts: ataskaita/<slug>/
+  if (m && m[1] === ${JSON.stringify(REVIEW_DIR)} && m[2]) m = ('/' + m[2]).match(/^\\/([^/]+)\\/?(.*)$/);
   if (m && slugs.indexOf(m[1]) !== -1) {
     var rest = m[2] ? '#/' + m[2] : '';
     location.replace(base + '/' + m[1] + '/' + location.search + rest);
+  } else if (m && map.hasOwnProperty(m[1])) {
+    var to = map[m[1]];
+    var keep = to[1] ? (m[2] ? '#/' + m[2].replace(/\\/$/, '') : location.hash) : '';
+    location.replace(base + '/' + to[0] + '/' + location.search + keep);
   }
 })();
 </script>

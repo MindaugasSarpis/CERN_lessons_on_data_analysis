@@ -8,10 +8,14 @@
  * literature. Nothing links to it from the landing page or the workbook, and
  * it carries `noindex`, so students keep the weekly release.
  *
- * Draft decks are built by build-all.mjs (--review) into <out>/ataskaita/<slug>/;
- * released decks link to their normal <prefix>/<slug>/. The PDFs are assets of
- * the GitHub release REVIEW_TAG (made once, by hand, from `slidev export` and
- * the workbook printed to PDF).
+ * Released decks link to their normal <prefix>/<slug>/; draft decks to their
+ * copy on the all-decks page <prefix>/<all>/<slug>/ when build-all.mjs builds
+ * it (--all), else to a copy build-all.mjs (--review) makes in
+ * <out>/ataskaita/<slug>/. The PDFs are assets of the GitHub release
+ * REVIEW_TAG (made once, by hand, from `slidev export` and the workbook printed
+ * to PDF), named by the slugs of 30 October 2026: PDF_OF maps a deck to the
+ * asset of the same lecture, and OLD_PDFS lists the assets of lectures parked
+ * since, so that every link names an asset that exists.
  *
  * Exported as genReview(); runnable standalone:
  *   node scripts/gen-review.mjs [--out dist] [--base <prefix>]
@@ -36,16 +40,40 @@ const PLANNED = {
   '05-python-foundations': 'Greitasis Python programavimo kursas; analizės moduliarizavimas',
   '06-version-control': 'Versijų kontrolė',
   '07-data-visualisation': 'Pagrindinės duomenų analizės mokslo idėjos',
-  '08-python-for-data-and-numpy': 'Greitasis Python programavimo kursas',
-  '09-probability-and-statistics': 'Pagrindinės duomenų analizės mokslo idėjos',
-  '10-data-fitting': 'Pagrindinės duomenų analizės mokslo idėjos',
-  '11-the-perceptron': 'papildoma tema',
-  '12-pandas-and-data-cleaning': 'papildoma tema',
+  '08-data-quality-and-uncertainty': 'Pagrindinės duomenų analizės mokslo idėjos',
+  '09-hardware-fitting-reproducibility': 'Pagrindinės duomenų analizės mokslo idėjos',
+  '10-classification-and-the-perceptron': 'papildoma tema',
+  '11-neurons-to-language-models': 'papildoma tema',
+  '12-code-that-lasts': 'analizės moduliarizavimas',
   '13-reproducible-workflows': 'Duomenų analizės srautai – automatizavimas; analizės moduliarizavimas',
   '14-concepts-of-data-analysis': 'Pagrindinės duomenų analizės mokslo idėjos',
   '15-computing-infrastructure': 'Supažindinimas su įprasta ir CERN kompiuterių infrastruktūra',
   '16-machine-learning': 'papildoma tema',
 };
+
+// Deck → its PDF of 30 October 2026 in the release, where the lecture existed
+// then (under its slug of that day). Decks missing here had no PDF then.
+const PDF_OF = {
+  '01-orientation': '01-orientation',
+  '02-intro-to-data': '02-intro-to-data',
+  '03-how-computers-work': '03-how-computers-work',
+  '04-command-line-and-files': '04-command-line-and-files',
+  '05-python-foundations': '05-python-foundations',
+  '06-version-control': '06-version-control',
+  '07-data-visualisation': '08-data-visualisation',
+  '08-data-quality-and-uncertainty': '09-probability-and-statistics',
+  '09-hardware-fitting-reproducibility': '10-data-fitting',
+  '10-classification-and-the-perceptron': '11-the-perceptron',
+  '13-reproducible-workflows': '13-reproducible-workflows',
+  '14-concepts-of-data-analysis': '14-concepts-of-data-analysis',
+  '15-computing-infrastructure': '15-computing-infrastructure',
+  '16-machine-learning': '16-machine-learning',
+};
+// The PDFs of 30 October 2026 of lectures parked since, with their titles then.
+const OLD_PDFS = [
+  ['07-python-for-data-and-numpy', 'Python for Data & NumPy'],
+  ['12-pandas-and-data-cleaning', 'Pandas & Data Cleaning'],
+];
 
 const LITERATURE = [
   ['Kursai, kuriais remtasi', [
@@ -89,17 +117,26 @@ const LITERATURE = [
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const a = (href, text) => `<a href="${esc(href)}">${text}</a>`;
 
-export async function genReview(manifest, outDir, prefix = '') {
+export async function genReview(manifest, outDir, prefix = '', opts = {}) {
   const base = prefix.replace(/\/$/, '');
+  const all = opts.all || '';          // the folder of the all-decks page, when it is built
+  const draftHref = (d) => (all ? `${base}/${all}/${d.slug}/` : `${base}/${REVIEW_DIR}/${d.slug}/`);
   const rows = manifest.decks.map((d, i) => {
     const n = String(i + 1).padStart(2, '0');
-    const html = d.draft ? `${base}/${REVIEW_DIR}/${d.slug}/` : `${base}/${d.slug}/`;
-    const status = d.draft ? 'rengiama, skelbiama pagal tvarkaraštį' : 'paskelbta studentams';
+    const html = d.draft ? draftHref(d) : `${base}/${d.slug}/`;
+    const status = d.allOnly ? '2026 m. nedėstyta' : d.draft ? 'rengiama, skelbiama pagal tvarkaraštį' : 'paskelbta studentams';
+    const pdf = PDF_OF[d.slug] ? a(`${PDF}/${PDF_OF[d.slug]}.pdf`, 'PDF') : '<span class="dim">–</span>';
     return `<tr><td class="num">${n}</td><td>${a(html, esc(d.title))}${d.optional ? ' <span class="dim">(papildoma)</span>' : ''}</td>`
-      + `<td>${a(`${PDF}/${d.slug}.pdf`, 'PDF')}</td><td class="dim">${esc(PLANNED[d.slug] || '')}</td><td class="dim">${status}</td></tr>`;
+      + `<td>${pdf}</td><td class="dim">${esc(PLANNED[d.slug] || '')}</td><td class="dim">${status}</td></tr>`;
   }).join('\n');
-  const lecturePages = manifest.decks.map((d, i) =>
-    a(`${base}/workbook/lectures/lecture_${i + 1}/`, String(i + 1))).join(' · ');
+  const oldPdfs = OLD_PDFS.map(([slug, title]) => a(`${PDF}/${slug}.pdf`, `${esc(title)} (PDF)`)).join(', ');
+  // workbook pages exist for the decks taught (not allOnly); the others link their slides
+  const taught = manifest.decks.filter((d) => !d.allOnly);
+  const notTaught = manifest.decks.filter((d) => d.allOnly);
+  const lecturePages = taught.map((d, i) =>
+    a(`${base}/workbook/lectures/lecture_${i + 1}/`, String(i + 1))).join(' · ')
+    + (notTaught.length ? `; paskaitų ${taught.length + 1}–${manifest.decks.length} (2026 m. nedėstytų) konspekto puslapių nėra, jų skaidrės: `
+      + notTaught.map((d) => a(draftHref(d), d.slug.split('-')[0])).join(' · ') : '');
   const lit = LITERATURE.map(([h, items]) => `<h3>${h}</h3><ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>`).join('\n');
 
   const html = `<!doctype html>
@@ -150,9 +187,10 @@ footer { margin-top: 56px; color: var(--dim); font-size: 13px; border-top: 1px s
 <tr><th>Nr.</th><th>Paskaita</th><th>PDF</th><th>Paraiškos tema</th><th>Būsena</th></tr>
 ${rows}
 </table></div>
+<p class="dim">PDF stulpelyje – tos pačios paskaitos 2026-10-30 versija (tada ji galėjo turėti kitą numerį); brūkšnys – tos paskaitos tada dar nebuvo. 2026-10-30 kopijoje yra ir dvi vėliau iš kurso išimtos paskaitos: ${oldPdfs}.</p>
 
 <h2><span class="n">2</span>Interaktyvus konspektas (MkDocs)</h2>
-<p>Pratybų sąsiuvinis: 16 paskaitų puslapių (planas pagal skaidrių numerius, ką praleisti, savikontrolės klausimai su atsakymais, pagrindinės mintys) ir 15 seminarų po 2 val. trumpais žingsniais, kiekvienoje dalyje – užduotis su paslėptu atsakymu. Mygtukas „▶ Steps“ seminaro puslapyje rodo po vieną žingsnį per visą ekraną.</p>
+<p>Pratybų sąsiuvinis: 9 paskaitų puslapiai (planas pagal skaidrių numerius, ką praleisti, savikontrolės klausimai su atsakymais, pagrindinės mintys) ir 8 seminarai po 2 val. trumpais žingsniais, kiekvienoje dalyje – užduotis su paslėptu atsakymu. Mygtukas „▶ Steps“ seminaro puslapyje rodo po vieną žingsnį per visą ekraną.</p>
 <div class="panel"><ul class="files">
 <li>${a(`${base}/workbook/`, 'Pratybų sąsiuvinis (HTML)')}</li>
 <li>${a(`${PDF}/pratybu-sasiuvinis.pdf`, 'Pratybų sąsiuvinis (PDF)')} <span class="dim">– visi puslapiai, atsakymai atskleisti</span></li>

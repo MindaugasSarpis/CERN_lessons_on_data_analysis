@@ -18,10 +18,11 @@
  *     --all <dir>     also the page <out>/<dir>/ that links every deck, drafts
  *                     built again into <out>/<dir>/<slug>/ (gen-landing.mjs, opts.all);
  *                     the deploy build passes `--all all`
- *     --review        also build the draft decks into <out>/ataskaita/<slug>/ and
- *                     write the unlisted page <out>/ataskaita/index.html
+ *     --review        also write the unlisted page <out>/ataskaita/index.html
  *                     (scripts/gen-review.mjs: the material for the report on
- *                     the educational initiative; nothing links to it)
+ *                     the educational initiative; nothing links to it); its
+ *                     drafts link to their copies under <out>/<dir>/ with --all,
+ *                     else they are built again into <out>/ataskaita/<slug>/
  *   Decks marked `draft: true` are skipped by default (not deployed, not linked;
  *   the landing lists them greyed as "coming soon"). `--flat-base` (QA) always
  *   builds them so parked lectures keep passing the overflow gate.
@@ -69,10 +70,10 @@ if (!FLAT) await buildLanding(OUT, PREFIX);
 // built when named explicitly via --only (explicit intent wins).
 const buildDrafts = FLAT || INCLUDE_DRAFTS;
 const targets = manifest.decks.filter((d) => ONLY ? ONLY.has(d.slug) : (buildDrafts || !d.draft));
-// --review: the drafts again, under ataskaita/, for the unlisted report page
+// --review without --all: the drafts again, under ataskaita/, for the unlisted report page
 // --all: the drafts again, under <dir>/, for the all-decks page
 const allTargets = ALL ? manifest.decks.filter((d) => d.draft && (!ONLY || ONLY.has(d.slug))) : [];
-const reviewTargets = REVIEW ? manifest.decks.filter((d) => d.draft && (!ONLY || ONLY.has(d.slug))) : [];
+const reviewTargets = REVIEW && !ALL ? manifest.decks.filter((d) => d.draft && (!ONLY || ONLY.has(d.slug))) : [];
 const skipped = ONLY ? [] : manifest.decks.filter((d) => d.draft && !buildDrafts);
 if (skipped.length) console.log(`— skipping ${skipped.length} draft deck(s) (not deployed): ${skipped.map((d) => d.slug).join(', ')}`);
 let failed = 0;
@@ -128,8 +129,8 @@ if (ALL) {
 }
 
 if (REVIEW) {
-  await genReview(manifest, OUT, PREFIX);
-  console.log(`✓ ${REVIEW_DIR}/index.html (${reviewTargets.length} draft deck(s) under ${REVIEW_DIR}/)`);
+  await genReview(manifest, OUT, PREFIX, { all: ALL });
+  console.log(`✓ ${REVIEW_DIR}/index.html (${ALL ? `drafts linked under ${ALL}/` : `${reviewTargets.length} draft deck(s) under ${REVIEW_DIR}/`})`);
 }
 
 if (!FLAT) console.log(`\nLanding page → ${join(OUT, 'index.html')}`);
