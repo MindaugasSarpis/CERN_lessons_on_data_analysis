@@ -1795,3 +1795,60 @@ Windows or macOS.
 **Changed in response:** nothing yet. For a future run of the course:
 Lecture 9 is material for three lectures (hardware; fitting; reproducibility),
 each with its own seminar.
+
+## 2026-12-14 · The review of 13–14 December applied: one card style, endings, the site and the repository
+
+Not a session: a tidy-up asked for by the lecturer after a read-only review
+(`docs/superpowers/specs/2026-12-14-course-review-style-flow-urls.md`, on the
+branch `plan/curriculum-2027`): "See if the style is uniform, if story
+telling can be improved, if the flow is good and if the slides are not
+sloppy. If both the repo and the urls where the lectures and seminars are
+are tidy and clear", then "Yes and not only the quick wins, ataskaita can be
+fixed".
+
+**Changed**
+
+- Lectures 1–8: one card style (`card-primary`), no emoji in card headings
+  or titles (the `zsh · Git Bash` and 🍎/🪟 labels of rule 12 stay), meaning
+  that colour or emoji carried now in words ("Misleading:", "Honest:",
+  "Before:", "After:"), every Recap one table in Lecture 9's form, titles
+  that failed the skill's test rewritten (question-first, slogans, ", Live").
+- Lecture 1: no `gradient-text`; plain statements instead of coaching lines;
+  the course map lists the nine lectures given and the presentations; a
+  Recap; the CERN slides a section before it.
+- Lecture 2: the editor and Markdown part is a section of the main path and
+  a row of the Recap. Lecture 3: its 28 big-type slides are 8 slides in the
+  standard layout; the bit-depth slide, the file-size, `xxd` and SHA-256
+  slides and the old Key Takeaways parked (106 min). Lecture 5: section lines
+  as statements, the figure, JSON and web-service slides after functions.
+  Lecture 6: the answer before the fork and pull request, now a section of
+  its own. Lecture 7: one answer slide and the Recap (Wrap-up and Checklist
+  parked). Lecture 8: the variance algebra in For the Curious, one answer
+  slide (116 min).
+- Lecture pages 1–8 renumbered; the lecturer's run notes in folded
+  "For the lecturer" blocks; history sections named "Slides that left the
+  deck".
+- Workbook: titled "Workbook"; "This week" the presentations of 15 and 22
+  December; the scratch page out of the nav (`docs/lecturer-misc.md`); the
+  nav names each seminar's lecture; overview, Seminars 1, 8 and 9 corrected
+  (S1 Part 3 asks for the total; S9's showcase shows each Snakefile change,
+  the full files folded); one "Library card" and one "Tool-agnosticism".
+- Site: Lecture 9's address is `09-hardware-fitting-reproducibility`; every
+  old slug redirects (404 page); allOnly decks at the root redirect to
+  `all/`; `all/` tags drafts "draft, not taught" and has its own tab title;
+  `ataskaita/` links only release assets and pages that exist; block C is
+  "Fitting & Models".
+- Repository: 41 unused data files to `lectures/workbook/parked/data/`;
+  `landing/banner/` (162 MB) and `misc/python/cwilke/` (42 MB) removed;
+  parked slide files named `NN_cut_slides.md`; an index of the specs and
+  plans; the README brought up to date.
+
+**Gates:** all 16 decks and the landing pass `pnpm qa` (zero overflow,
+fidelity), `pnpm timing:check` passes, `mkdocs build --strict` passes, the
+runner blocks of Lectures 3, 5 and 8 run.
+
+**Open:** about 25 stale remote branches and PRs #4 and #8 (the lecturer's
+call); the October seminar zips on the weather-project Releases page; slides
+over 25 words (Lectures 1–8 keep most of theirs: the 2027 rebuild); L07's
+in-plot titles and framed legend wait for a figure pass; Lecture 3 keeps
+four terminal slides to stay above 105 min.
