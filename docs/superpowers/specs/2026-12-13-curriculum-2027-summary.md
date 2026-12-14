@@ -30,14 +30,14 @@ guide: `docs/style-guide.md`; branch `plan/curriculum-2027`.
 | 2 | Inside a Computer: transistor, CPU, memory and storage, operating system | a ROOT file against its CSV; your laptop's own processes |
 | 3 | The Command Line | NASA web server log, 1995 |
 | 4 | Python and Environments | Mauna Loa CO₂ |
-| 5 | Git and GitHub, alone and together, with keys and secrets | a real repository's history |
-| 6 | **Algorithms and Data Structures** (new): searching, sorting, cost of steps, lists and dicts | Vilnius record: 51 041 rows, 16 halving steps |
+| 5 | Git and GitHub, alone and together, with keys and secrets | ROOT's Git history (CERN's analysis framework) |
+| 6 | **Algorithms and Data Structures** (new): searching, sorting, cost of steps, lists and dicts | GHCN's 133 041 weather stations: 18 halving steps |
 | 7 | Data Visualisation | OWID, US Census, Vilnius |
-| 8 | Describing Data and Probability | Palmer penguins |
-| 9 | Uncertainty: Poisson, s/√N, propagation, systematics | Rutherford and Geiger's counts; Vilnius days |
-| 10 | Fitting by Gradient Descent | Vilnius yearly means (+0.55 ± 0.11 °C per decade) |
+| 8 | Describing Data and Probability, Simpson's paradox | Palmer penguins; Berkeley admissions 1973 (44.5 % of men, 30.4 % of women) |
+| 9 | Uncertainty: Poisson, s/√N, propagation, systematics | Rutherford and Geiger's counts; Michelson's speed of light (7.6 standard errors from c) |
+| 10 | Fitting by Gradient Descent | Vilnius yearly means; the planets and 6 477 exoplanets (Kepler's third law) |
 | 11 | A Signal on a Background, and How a Collaboration Checks It | LHCb D⁰, record 401 |
-| 12 | Reproducible Workflows and Tests (Snakemake) | six Baltic stations |
+| 12 | Reproducible Workflows and Tests (Snakemake) | GISTEMP against HadCRUT5: two independent analyses |
 | 13 | From a Laptop to the Grid: networks, GPU/FPGA/ASIC, triggers, Amdahl, WLCG, quantum | D⁰ trigger cut; NYC taxi trips |
 | 14 | Machine Learning, from a Threshold to a Language Model (one lecture, as in CS50) | ATLAS Higgs challenge, record 328; a public-domain text |
 | 15–16 | Project presentations with questions | |
@@ -121,14 +121,6 @@ likelihood; continuous integration; reading a paper critically.
 
 ## Questions for you
 
-1. Does the "Shared" description (weeks 6–14 by another lecturer) still
-   apply in 2027?
-2. (Answered: one course; the Business School teaches it in blocks.)
-3. (Answered: orientation, data and bytes in week 1.)
-4. The data sets: any in or out? Should the generated weather log stay
-   anywhere?
-5. (Answered: 100 % project, so LLMs are allowed in the critique too.)
-6. (Answered: the same tools for everyone.)
-7. (Answered: the answers folded on the page, as other solutions are.)
-8. (Answered: the all-decks page lists every lecture alike.)
-9. (Answered: one site, every lecture live.)
+All answered on 14 December. The "Shared" description still applies and you
+teach your part from the same lectures; more data sets are in (above).
+Nothing is built until you say so.
