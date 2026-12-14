@@ -28,12 +28,9 @@ back, and `...` stands for lines left out.
       station since 1881, one line per day and quantity, from NOAA NCEI's
       GHCN-Daily (`by_station/LH000026730.csv.gz`). Its columns are named in
       NCEI's [readme](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme-by_station.txt).
-    - **Terms:** GHCN-Daily, NOAA NCEI, "for free and unrestricted use in
-      research, education, and other non-commercial activities" (WMO
-      Resolution 40); cite Menne et al. 2012, *Global Historical Climatology
-      Network - Daily (GHCN-Daily)*, Version 3.35, NOAA NCDC,
-      [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ), accessed
-      10 November 2026.
+    - **Terms:** GHCN-Daily, NOAA NCEI, free for research and education
+      (WMO Resolution 40); cite Menne et al. 2012, [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ),
+      accessed 10 November 2026.
     - **The numbers** come from runs on 10 November 2026. NCEI updates the
       file daily; the station's last day so far is 24 August 2025. If NCEI
       adds days, what is counted over the whole file changes (sections 4, 5
@@ -522,7 +519,7 @@ A script holds every line from the address to the result; two runs that give the
 
 ---
 
-### 8. Library card: the commands of this page { #card }
+### 8. Library card { #card }
 
 <!-- 0:59 · 2 min -->
 
@@ -746,6 +743,6 @@ with a mean below 0 °C in 1961–1990 and in 1991–2020.
 - ♻️ **Reproducibility:** a second run gives the same checksum; every
   number on this page comes from a typed line that anyone can run again on
   the public file.
-- 🔧 **Tool-agnostic:** the same lines in zsh and Git Bash; programs
+- 🔧 **Tool-agnosticism:** the same lines in zsh and Git Bash; programs
   installed by a package manager; a file of 185 061 lines read without
   opening it.

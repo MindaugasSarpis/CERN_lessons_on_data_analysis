@@ -4,7 +4,7 @@
 
 <!-- ~120 min: the length pnpm timing:check reads -->
 
-**Today's question:** How many days are missing from the daily record of the Vilnius weather station, 1881 to 2025, and in which years?
+**Today's question:** How many days are missing from the daily record of the Vilnius weather station, 1881 to 2025, and where does one gap lie?
 
 Part 1 is the room's first VS Code and Markdown, one small step at a time;
 the lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
@@ -27,7 +27,7 @@ blocks stands the text to type, or what appears on the screen.
           free to use, credit asked (39 kB);
         - the daily record of the Vilnius station since 1881: NOAA National
           Centers for Environmental Information (NCEI), GHCN-Daily, free to
-          use, citation asked (6.1 MB).
+          use; cite Menne et al. (2012), doi:10.7289/V5D21VHZ (6.1 MB).
     - **The numbers** on this page come from runs on 10 November 2026. The
       CO₂ file gains a month every month; GHCN-Daily is processed again
       every day, so a count or a flag in it can change.
@@ -514,7 +514,7 @@ A spreadsheet set to a Lithuanian or German region writes `6,3` for 6.3 and `;` 
 
 ---
 
-### 11. Key card { #card }
+### 11. Library card { #card }
 
 <!-- 1:04 · 1 min -->
 
@@ -545,13 +545,10 @@ The keys of this page.
 
 The weather station of Vilnius (station `LH000026730` of GHCN-Daily,
 54.63° N 25.10° E, 156 m) has a daily record from 1 January 1881 to
-24 August 2025: one row per day, 6.1 MB. It comes from NOAA's National
-Centers for Environmental Information (NCEI), free to use; the
-[readme](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt) asks
-for the citation Menne et al. (2012), *Global Historical Climatology
-Network – Daily (GHCN-Daily), Version 3*, doi:10.7289/V5D21VHZ, with the
-date of access, and its section III gives the meaning of every column and
-flag. Save [the station's file](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv)
+24 August 2025: one row per day, 6.1 MB, from NOAA NCEI (citation under
+"Before the session", with the date of access). Section III of the
+[readme](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt) gives
+the meaning of every column and flag. Save [the station's file](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv)
 into `data/raw` under its own name, `LH000026730.csv`.
 
 Work in pairs, with any tools, an LLM too: the work is the reasoning and the checks.
@@ -559,14 +556,17 @@ Work in pairs, with any tools, an LLM too: the work is the reasoning and the che
 1. **Predict**, before opening the file. How many rows should 1 January
    1881 to 24 August 2025 give, about how many days are missing, and in
    which years? One reason.
-2. **Solve.** The number of days with no row, and the years they fall in;
-   the unit of `TMAX`; how a value that is missing inside a row is
-   written.
+2. **Solve.** The number of days with no row in total; one gap, shown by
+   two neighbouring rows, with the number of days it leaves out; the unit
+   of `TMAX`; how a value that is missing inside a row is written. If time
+   is left: the years the missing days fall in.
 3. **Check the machine's work.**
     - Count the days from 1 January 1881 to 24 August 2025 by hand: the
       whole years with their leap days, then the days of 2025.
     - Read the number of rows off VS Code: `Ctrl+End`, the Status Bar,
       minus the header and the empty last line.
+    - Count the days of your gap by hand from the dates of the two rows
+      either side of it.
     - Read five rows of one July day with the unit you found; then find
       the largest `TMAX` and decide whether it can be true.
     - Set the answer against your prediction; where they differ, say which
@@ -579,8 +579,10 @@ Work in pairs, with any tools, an LLM too: the work is the reasoning and the che
 ??? tip "Hint 1: rows and lines"
     `Ctrl+End` puts the cursor on the empty line after the last line end.
     Line 1 is the header. The Find box counts the rows of one year: type
-    `"1916-` with the quote mark, so that only the date column matches.
-    Its counter stops at 19 999, so count year by year.
+    `"1916-` with the quote mark, so that only the date column matches. No
+    result means the year has no row; `"1915-` then `Shift+Enter` jumps to
+    the last row of 1915, and the line under it is the next day the file
+    has. The counter stops at 19 999, so count year by year.
 
 ??? tip "Hint 2: the calendar"
     A year divisible by 4 is a leap year, except 1900 (divisible by 100 but
@@ -611,7 +613,20 @@ Work in pairs, with any tools, an LLM too: the work is the reasoning and the che
     52 831 − 51 041 = 1 790 days without a row (3.4 %)
     ```
 
-    The years, each counted with Find (`"1915-` gives `1 of 212`):
+    The longest gap shows on two neighbouring lines (`Ctrl+G`, `12191`):
+    31 July 1915 is followed by 1 January 1918.
+
+    ```text
+    "LH000026730","1915-07-31","54.6331","25.1","156.0","VILNIUS, LH","    7",",,r",,,"  204",",,E","   95",",,E","  159",",,r"
+    "LH000026730","1918-01-01","54.6331","25.1","156.0","VILNIUS, LH","    9",",,r",,,"  -45",",,r","  -68",",,r","  -49",",,r"
+    ```
+
+    By hand: August to December 1915, 31 + 30 + 31 + 30 + 31 = 153 days,
+    then 366 days of 1916 and 365 of 1917: **884 days** with no row, about half
+    of the 1 790.
+
+    If time was left, the years, each counted with Find (`"1915-` gives
+    `1 of 212`):
 
     | Year | Rows | Days | Missing |
     |--|--|--|--|
@@ -627,14 +642,6 @@ Work in pairs, with any tools, an LLM too: the work is the reasoning and the che
     | 1944 | 152 | 366 | 214 |
     | 2021 | 362 | 365 | 3 |
     | 2024 | 355 | 366 | 11 |
-
-    The longest gap shows on two neighbouring lines (`Ctrl+G`, `12191`):
-    31 July 1915 is followed by 1 January 1918.
-
-    ```text
-    "LH000026730","1915-07-31","54.6331","25.1","156.0","VILNIUS, LH","    7",",,r",,,"  204",",,E","   95",",,E","  159",",,r"
-    "LH000026730","1918-01-01","54.6331","25.1","156.0","VILNIUS, LH","    9",",,r",,,"  -45",",,r","  -68",",,r","  -49",",,r"
-    ```
 
     The unit: `TMAX`, `TMIN` and `TAVG` are in tenths of °C (`"  204"` is
     20.4 °C on 31 July 1915, `"  -68"` is −6.8 °C on 1 January 1918), `PRCP`

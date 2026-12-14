@@ -7,10 +7,9 @@ hours of `-999` turn 7.16 into 5.78), then describes the hours by a few
 numbers, counts probabilities in them, sets them against the Gaussian, and
 measures how two columns move together. Each idea comes as an expression with
 the numbers of the log pushed through it, often the four measured hours of
-the evening of 21 July 2019. It ends on the one derivation of the lecture,
-the standard error s/√N: 0.030 °C if the hours were independent, and, since
-an hour nearly repeats the hour before, 0.22 °C from the ten yearly means.
-The answer is written as the README writes it: 7.16 ± 0.22 °C.
+the evening of 21 July 2019. It ends on the standard error s/√N: 0.030 °C
+if the hours were independent, and, since an hour nearly repeats the hour
+before, 0.22 °C from the ten yearly means. The answer: 7.16 ± 0.22 °C.
 
 ## What the lecture covers
 
@@ -52,10 +51,9 @@ The answer is written as the README writes it: 7.16 ± 0.22 °C.
    pairs of columns (−0.70 for temperature and humidity, 0.996 for an hour
    and the next); random pairs against neighbouring hours; r measures only a
    straight line (day of the year, r = 0.21).
-7. **The standard error**: the variance of a sum, checked with two random
-   hours (12.52 °C) and two neighbouring hours (17.68 °C); a factor comes out
-   squared; the variance of a mean, σ²/N, derived; s/√N checked on random
-   hours, and live for N = 1 to 1000; an error bar, one mean of 100 random
+7. **The standard error**: s/√N for independent values, checked on random
+   hours (0.885 against 0.890 °C for means of 100), and live for N = 1 to
+   1000; an error bar, one mean of 100 random
    hours, 6.94 °C, drawn ± one standard error (0.885), ± two and ± s; what ±
    one standard error means, as 50 intervals; how it shrinks with N, live; the standard error of 7.16 if the
    hours were independent, 0.030 °C.
@@ -63,96 +61,107 @@ The answer is written as the README writes it: 7.16 ± 0.22 °C.
    and in a row (7.75 °C); r against the time between two hours; the ten
    yearly means, s = 0.70 °C, and their standard error, 0.22 °C; one year's
    own ± (0.10) against the scatter of the years (0.70); writing a result
-   with its ±; which ± belongs to 7.16.
-9. **Wrap-up**: the answer in five steps, the answer in the README, a
-   checklist for a mean, the recap.
+   with its ±; the ± that belongs to 7.16, which answers the opening
+   question.
+9. **Recap**: one line per part.
 10. **For the curious**, after the recap and outside the lecture time: six
     tenths of the variance of the hours is the seasons; why the variance
     divides by N − 1; the three axioms of probability; Bayes' rule
     (P(January | frost) = 0.2835); the binomial (frost hours among ten, at
-    random and in a row); the Poisson (hours of 30 °C or more); error
-    propagation for factors and differences; the ± from means of blocks, an
+    random and in a row); the Poisson (hours of 30 °C or more); the
+    variance of a sum, checked with two random hours (12.52 °C) and two
+    neighbouring hours (17.68 °C), of aX + b, and of a mean, σ²/N, derived;
+    error propagation for factors and differences; the ± from means of blocks, an
     hour to a year.
 
 ## The lecture, part by part
 
-The lecture is slides 1–75 and estimates about 127 min, so in the two-hour
-slot **plan to skip the slides of the second table** (about 12 min).
-Slides 76–84 are the optional section For the Curious and slides 85–93 the
-self-check quizzes; neither takes lecture time. To jump, type the slide
-number and press Enter.
+The lecture is slides 1–69 and estimates about 116 min. Slides 70–81 are
+the optional section For the Curious and slides 82–90 the self-check
+quizzes; neither takes lecture time.
 
 | Slides | Part |
 |--|--|
 | 1–3 | The question: how far can 7.16 °C be from the station's long-run mean? A show of hands for 0.03, 0.2, 1 or 9 °C |
-| 4–7, 9, 11 | Is every hour valid: the six hours, the whole log with and without the marks, the marks in a figure, four ways to treat 120 missing hours, five checks with counts |
-| 13–22, 24 | Describing a distribution: the histogram and its bins, the two halves of the year, Σ, the mean, the deviations, variance and standard deviation, the four hours in Python, s of the log, the median, percentiles |
-| 25–29, 31–37 | Probability by counting: P(frost), the share settling, frost in each month, conditional probability, frost given the hour before, independence, one day live; a rapid COVID test on 100 000 people (P(positive \| infected) = 0.53, P(infected \| positive) = 0.40); severe COVID in Israel on 15 August 2021, by vaccination (P(vaccinated \| severe) = 0.58) and by age |
-| 38–39, 41–44 | The Gaussian: the curve, its areas, the hours against it, the check in numbers, means of random hours |
+| 4–12 | Is every hour valid: the six hours, the whole log with and without the marks, the marks in a figure, how files mark a missing value, four ways to treat 120 missing hours, a published mean changed by left-out rows, five checks with counts, the unit of `temp_c` |
+| 13–24 | Describing a distribution: the histogram and its bins, the two halves of the year, Σ, the mean, the deviations, variance and standard deviation, the four hours in Python, s of the log, the median and in Python, percentiles |
+| 25–37 | Probability by counting: P(frost), the share settling, frost in each month, conditional probability, frost at 03:00 and 14:00 in March, frost given the hour before, independence, one day live; a rapid COVID test on 100 000 people (P(positive \| infected) = 0.53, P(infected \| positive) = 0.40); severe COVID in Israel on 15 August 2021, by vaccination (P(vaccinated \| severe) = 0.58) and by age |
+| 38–44 | The Gaussian: the curve, in Python, its areas, the hours against it, the check in numbers, means of random hours |
 | 45–53 | Correlation: the scatter of temperature and humidity, the same hours as columns (turned by hand), covariance, r, r live, pairs of columns, random and neighbouring pairs, r and a curve |
-| 54–63 | The standard error: the variance of a sum, a factor squared, the variance of a mean, the check, the mean of N random hours live, an error bar, what ± means, how it shrinks with N, 0.030 |
-| 64–69, 71 | Not independent: hours in a row, r against the time between hours, the ten yearly means, 0.22, one year's own ±, which ± belongs to 7.16 |
-| 72–75 | The answer in five steps, the README, a checklist, the recap |
+| 54–60 | The standard error: s/√N checked on random hours, the mean of N random hours live, an error bar, what ± means, how it shrinks with N, 0.030 |
+| 61–68 | Not independent: hours in a row, r against the time between hours, the ten yearly means, 0.22, one year's own ±, writing a result with its ±, the ± that belongs to 7.16 |
+| 69 | The recap |
 
-| Skip | Slides |
-|--|--|
-| How files mark a missing value | 8 |
-| A published mean changed by left-out rows | 10 |
-| The unit of `temp_c`, checked with numbers | 12 |
-| The median in Python | 23 |
-| Frost at 03:00 and at 14:00 in March | 30 |
-| The Gaussian in Python | 40 |
-| Writing a result with its ± | 70 |
-
-- **Do not cut** slide 3 (the question, with the counts of the show of
-  hands on the board) or slide 71, which answers it with the four numbers
-  of the opening.
-- **Do not cut** slides 55–63 and 65–68: the one derivation of the lecture,
-  s/√N, and the reason it fails for the hours. The seminar computes the
-  same 0.030 and 0.22 with pandas.
-- **Slides 5, 6, 10, 15, 31, 32, 34, 35, 36, 37, 43 and 71** show the question or the
-  numbers first and the result on a click; ask the room before clicking.
-  **Slides 17, 19, 48, 49, 63 and 68** step a formula one click at a time:
-  the symbols first, then the numbers of the log in their place (in the
-  accent colour), then the result: the mean and the standard deviation of
-  the four hours, their covariance and r, the standard error of 7.16 (s and
-  N, √87 552 = 295.9, 0.030, then the condition) and of the ten years.
-  **Slide 57** builds the variance of a mean in three clicks, one line of
-  the derivation each.
+- **Slides 5, 6, 10, 15, 31, 32, 34, 35, 36, 37, 43 and 68** show the
+  question or the numbers first and the result on a click. **Slides 17,
+  19, 48, 49, 60 and 65** step a formula one click at a time: the symbols
+  first, then the numbers of the log in their place (in the accent
+  colour), then the result: the mean and the standard deviation of the
+  four hours, their covariance and r, the standard error of 7.16 (s and N,
+  √87 552 = 295.9, 0.030, then the condition) and of the ten years.
+  **Slide 79** (For the Curious) builds the variance of a mean in three
+  clicks, one line of the derivation each.
 - **Slide 47 is a figure in three dimensions** that works offline: the
   hours as columns over temperature and humidity. It turns by itself; drag
   to turn and tilt it; the buttons at its left glide to three views (along
   the humidity, along the temperature, from above); a double-click goes back
-  to the opening view. The audience window follows the presenter's.
-- **Slide 59 is an interactive figure** that works offline: pick N = 1, 4,
+  to the opening view.
+- **Slide 56 is an interactive figure** that works offline: pick N = 1, 4,
   16, 100 or 1000 hours per mean and read the spread of the 1000 means
-  beside s/√N; at 100 and 1000 press "zoom in". Use it on the projected
-  window, not in the presenter view.
-- **Slides 20, 23, 33, 40, 50 and 62** run plain Python in the browser,
+  beside s/√N; at 100 and 1000 press "zoom in".
+- **Slides 20, 23, 33, 40, 50 and 59** run plain Python in the browser,
   each pushing a list of the log through the slide's expression. The first
-  run downloads the Python runtime and needs internet in the room, so press
-  one ▶ before the lecture. The notes of each say what to change and run
-  again.
+  run downloads the Python runtime and needs the internet. The notes of
+  each say what to change and run again.
 - **Every figure fills its slide** and is drawn from `weather.csv` by
   `figures/src/probability.py`, which also prints every number the slides
   state: `python figures/src/probability.py`.
-- **Slide 60** explains an error bar for a room that sees one for the first
+- **Slide 57** explains an error bar for a room that sees one for the first
   time: one mean of 100 random hours, 6.94 °C, with three bars, ± one
   standard error (6.06 to 7.83), ± two and ± s, and says that a figure has
-  to name its ±. **Slide 61** shows 50 intervals of ± one standard error;
+  to name its ±. **Slide 58** shows 50 intervals of ± one standard error;
   28 of them hold the mean, against 67 % of 2000. The note says why 50 is
   not enough to show 68 %.
 - **New notions get a line where they first appear**: what a histogram's
   bar counts (14), a percentile read off the sorted hours (24), a
-  logarithmic axis (27 and 66), a density (39), an area as a share of the
+  logarithmic axis (27 and 63), a density (39), an area as a share of the
   values (41), z (43), the colour scale of tens (46).
-- **Slides 76–84** (For the Curious) are for time left at the end or for
+- **Slides 70–81** (For the Curious) are for time left at the end or for
   students afterwards.
+
+??? info "For the lecturer"
+
+    When time is short, skip the slides of this table (about 12 min); For
+    the Curious and the quizzes take no lecture time. To jump, type the
+    slide number and press Enter.
+
+    | Skip | Slides |
+    |--|--|
+    | How files mark a missing value | 8 |
+    | A published mean changed by left-out rows | 10 |
+    | The unit of `temp_c`, checked with numbers | 12 |
+    | The median in Python | 23 |
+    | Frost at 03:00 and at 14:00 in March | 30 |
+    | The Gaussian in Python | 40 |
+    | Writing a result with its ± | 67 |
+
+    - **Do not cut** slide 3 (the question, with the counts of the show of
+      hands on the board) or slide 68, which answers it with the four
+      numbers of the opening.
+    - **Do not cut** slides 54–60 and 62–65: the standard error s/√N, and
+      the reason it fails for the hours. The seminar computes the same
+      0.030 and 0.22 with pandas.
+    - On the slides that bring a result on a click, ask the room before
+      clicking.
+    - Press one ▶ before the lecture, so that the Python runtime has
+      loaded.
+    - Use slides 47 and 56 on the projected window, not in the presenter
+      view; the audience window follows the presenter's.
 
 ## Check yourself
 
 No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 85–93: eight quiz slides for students to try afterwards. The same
+slides 82–90: eight quiz slides for students to try afterwards. The same
 questions, with their answers:
 
 1. A file holds four temperatures, 10.0, 12.0, −999 and 14.0 °C, where
@@ -191,18 +200,16 @@ questions, with their answers:
 
 ## Paired seminar
 
-[Seminar 8 · pandas](../seminars/seminar_08.md) asks a question of the same kind with pandas, on real open data. The room makes the conda environment `analysis` (weeks 8–12) with pandas and Matplotlib. The lecturer runs four scripts: the daily record of the Vilnius weather station since 1881 (GHCN-Daily, NOAA NCEI), read from its address, with temperatures in tenths of °C, empty fields and a flagged 198 °C; NOAA's Mauna Loa CO₂ table, whose mark `-1` read as a number moves a mean from 25.5 to 19.1; a histogram of the days of 1991–2020 with the mean ± s; the ± of their mean from the days (0.09) and from the thirty years (0.14). Then pairs, with any tools and an LLM, answer whether July 2025 in Vilnius was warmer than the Julys of 1991–2020, and how sure that is (+0.47 ± 0.31 °C).
+[Seminar 8 · pandas](../seminars/seminar_08.md) asks a question of the same kind with pandas, on real open data. The room makes the conda environment `analysis` (weeks 8 and 9) with pandas and Matplotlib. The lecturer runs four scripts: the daily record of the Vilnius weather station since 1881 (GHCN-Daily, NOAA NCEI), read from its address, with temperatures in tenths of °C, empty fields and a flagged 198 °C; NOAA's Mauna Loa CO₂ table, whose mark `-1` read as a number moves a mean from 25.5 to 19.1; a histogram of the days of 1991–2020 with the mean ± s; the ± of their mean from the days (0.09) and from the thirty years (0.14). Then pairs, with any tools and an LLM, answer whether July 2025 in Vilnius was warmer than the Julys of 1991–2020, and how sure that is (+0.47 ± 0.31 °C).
 
-## Before Lecture 8
+## Slides that left the deck
 
-Until 9 November 2026 week 8 was *Python for Data & NumPy* and week 9
-*Probability & Statistics*, built on the pendulum table and the LHCb file
-`D0_KPi.csv`. Both moved: NumPy and pandas are now taught in the seminars,
-and this lecture was rebuilt on the weather log from the statistics deck.
-It keeps that deck's derivation of the standard error and its Gaussian; the
-dice, the binomial and Poisson derivations, the likelihood, error
-propagation and the LHCb and pendulum examples stay in the parked deck,
-`lectures/content/parked/decks/09_Probability_and_Statistics.md`.
+On 14 December 2026 the answer in five steps, the answer in the README and
+the checklist for a mean left the deck, since the answer slide and the Recap
+say the same; they are kept in
+`lectures/content/parked/08_cut_slides.md`. The decks
+this lecture replaced on 9 November 2026 are described in
+`docs/delivery-log.md`.
 
 ## Further reading
 

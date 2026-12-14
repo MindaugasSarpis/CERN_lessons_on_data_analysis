@@ -182,7 +182,7 @@ ideas. The old deck worked on the pendulum table with venv, pip,
 uses conda, Git Bash and the `scripts/rebuild.sh` of Lecture 4 (decided on 9
 November: no `run_all.py`). The old deck is parked whole in
 `lectures/content/parked/decks/13_Reproducible_Workflows.md`; slides parked
-from it earlier are in `lectures/content/parked/13_Reproducible_Workflows.md`.
+from it earlier are in `lectures/content/parked/13_cut_slides.md`.
 
 | Earlier slides | What happened | Reason |
 |--|--|--|

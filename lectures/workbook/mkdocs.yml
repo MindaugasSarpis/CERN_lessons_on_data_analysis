@@ -63,15 +63,14 @@ nav:
       - 07 Data Visualisation: lectures/lecture_7.md
       - 08 Data Quality and Uncertainty: lectures/lecture_8.md
       - 09 Hardware, Fitting, Reproducibility: lectures/lecture_9.md
-      - Miscellaneous: lectures/misc.md
   - Seminars:
       - Overview: seminars/overview.md
-      - S1 Data: seminars/seminar_01.md
-      - S3 Computers: seminars/seminar_03.md
-      - S4 Command Line: seminars/seminar_04.md
-      - S4 · Install Python and Git: seminars/install_python_git.md
-      - S5 Python: seminars/seminar_05.md
-      - S6 Git: seminars/seminar_06.md
-      - S7 Visualisation: seminars/seminar_07.md
-      - S8 pandas: seminars/seminar_08.md
-      - S9 Snakemake: seminars/seminar_09.md
+      - 02 · Data (Seminar 1): seminars/seminar_01.md
+      - 03 · Computers (Seminar 3): seminars/seminar_03.md
+      - 04 · Command Line (Seminar 4): seminars/seminar_04.md
+      - 04 · Install Python and Git (reference for Seminar 4): seminars/install_python_git.md
+      - 05 · Python (Seminar 5): seminars/seminar_05.md
+      - 06 · Git (Seminar 6): seminars/seminar_06.md
+      - 07 · Visualisation (Seminar 7): seminars/seminar_07.md
+      - 08 · pandas (Seminar 8): seminars/seminar_08.md
+      - 09 · Snakemake (Seminar 9): seminars/seminar_09.md

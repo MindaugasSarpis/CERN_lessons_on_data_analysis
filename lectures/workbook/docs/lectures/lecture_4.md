@@ -45,7 +45,7 @@ run of near-identical slides.
    `>`, `>>` and `2>`; standard input, `<` and the pipe; line 5000 worked
    out by hand (27 July 2016, 06:00) and checked with `head | tail`; sorting
    as text (the lowest humidity "is" 100 %) and with `sort -n` (34 %); the
-   coldest hour built filter by filter (`cut`, `tail -n +2`, `sort -n`,
+   lowest temperatures built filter by filter (`cut`, `tail -n +2`, `sort -n`,
    `sort -t, -k2,2n`): −999 °C; `awk` finds the same 120 rows by physics,
    below −273.15 °C; `grep -c` and `grep -n` find them by text, lines 31 154
    to 31 273; rows per year, days with 24 rows, no hour twice.
@@ -84,10 +84,7 @@ run of near-identical slides.
    which stops the script at the first failing line; a second run gives the
    same checksum; the eight steps, answered.
 
-## Showing the slides offline
-
-`node scripts/serve-local.mjs 8123`, then open
-`http://localhost:8123/04-command-line-and-files/`.
+## The project folder
 
 Slide 3 links the project folder as
 [`weather_project.zip`](../data/weather_project.zip) (565 KB): both data
@@ -96,8 +93,7 @@ it.
 
 ## The lecture, part by part
 
-The lecture is slides 1–66; when time is short, skip the slides of the
-second table. Slide 67 opens the self-check section, and slides 68–79 are
+The lecture is slides 1–66. Slide 67 opens the self-check section, and slides 68–79 are
 its twelve quizzes: they take no lecture time. To jump, type the slide
 number and press Enter. Many slides take several clicks: the output, or the
 next step of a growing command, comes on the click.
@@ -107,36 +103,43 @@ next step of a growing command, comes on the click.
 | 1–4 | The number to check, and the eight steps |
 | 5–17 | Step 1: the shell, zsh and Git Bash, the installs, the columns |
 | 18–21 | Step 2: 87 673 lines, predicted, then counted (live) |
-| 22–30 | Step 3: streams, line 5000 (live), the coldest hour (live), 120 rows |
+| 22–30 | Step 3: streams, line 5000 (live), the lowest temperatures (live), 120 rows |
 | 31–38 | Step 4: a regular expression, one sign at a time |
 | 39–42 | Step 5: 7.16 against 5.78 |
 | 43–53 | Step 6: programs, packages, a conda environment, the second program |
 | 54–59 | Step 7: checksums and backups |
 | 60–66 | Step 8: the README, `rebuild.sh` (live), `set -e`, 7.16 checked |
 
-Each one deepens a step; none is needed by a later slide.
+??? info "For the lecturer"
 
-| Skip if time is short | Slides |
-|--|--|
-| Read the Prompt; Commands for Files and Folders; Read an Error Message | 10, 11, 16 |
-| One Line, Byte by Byte; Standard Input | 20, 24 |
-| The Lowest Humidity; Keep Rows by a Condition; Every Year, Every Day, Every Hour | 26, 28, 30 |
-| A Point Fits Any Character | 34 |
-| What One Mark Does to a Mean | 42 |
-| Activation Changes PATH; The Second Script | 50, 53 |
-| Check Against the Source; Backups: the 3-2-1 Rule | 56, 59 |
+    Showing the slides offline: `node scripts/serve-local.mjs 8123`, then
+    open `http://localhost:8123/04-command-line-and-files/`.
 
-- **Never skip** slide 4 (the eight steps), 7 (what the shell does), 15
-  (`Tab`, live), 21 (the count, live), 25 (line 5000, live), 27 (the
-  coldest hour, live), 29 (the 120 rows), 36 (below freezing, one sign at a
-  time), 38 (every other row a measurement), 41 (the two means), 47 (a
-  package manager), 49 and 51 (an environment and `environment.yml`), 55
-  and 58 (checksums), 62 (the script, live), 63 (`set -e`) and 65 (the
-  eight steps answered).
+    When time is short, skip the slides of this table. Each one deepens a
+    step; none is needed by a later slide.
+
+    | Skip if time is short | Slides |
+    |--|--|
+    | Read the Prompt; Commands for Files and Folders; Read an Error Message | 10, 11, 16 |
+    | Line 2, Byte by Byte; Standard Input | 20, 24 |
+    | The Lowest Humidity; Keep Rows by a Condition; Count the Rows per Year and per Day | 26, 28, 30 |
+    | A Point Fits Any Character | 34 |
+    | What One Mark Does to a Mean | 42 |
+    | Activation Changes PATH; The Second Script | 50, 53 |
+    | Check Against the Source; Backups: the 3-2-1 Rule | 56, 59 |
+
+    Never skip slide 4 (the eight steps), 7 (what the shell does), 15
+    (`Tab`, live), 21 (the count, live), 25 (line 5000, live), 27 (the
+    lowest values of `temp_c`, live), 29 (the 120 rows), 36 (below
+    freezing, one sign at a time), 38 (the rows that fit the pattern), 41
+    (the two means), 47 (a package manager), 49 and 51 (an environment and
+    `environment.yml`), 55 and 58 (checksums), 62 (the script, live), 63
+    (`set -e`) and 65 (the eight steps answered).
+
 - **Predict first.** On a slide with a click, ask the note's **Ask** before
   clicking: the room says what the line will print, then sees it.
 - **Each section slide names its step**, and each section ends on a card
-  with a ✅ and the step's answer. Point back to slide 4 there.
+  that starts with the step's number and its answer. Point back to slide 4 there.
 - **Installing is not done here.** Slides 8 and 9 show the install lines
   for both systems; the room installs in Seminar 4.
 - **Two columns only where the systems differ.** A card headed
@@ -271,7 +274,7 @@ then, about 124 to 126 in 1991–2020, not the 93.5 that counting lines
 gives, because since 2010 the file has the lowest temperature for one day
 in three.
 
-## What left the deck
+## Slides that left the deck
 
 On 13 October 2026, after the lecture was given, the deck was rebuilt
 around one question, "is 7.16 right?", in eight steps. The course's shells
@@ -290,7 +293,7 @@ script as a record. Later the same day the regular-expression
 section was made easier to follow: the forms of the lines (`sed`) and the
 full-row pattern were parked, and the section ends on a short pattern for
 the temperature. The removed slides are in
-`lectures/content/parked/04_Command_Line_and_Files.md`, each with a note
+`lectures/content/parked/04_cut_slides.md`, each with a note
 saying where it stood.
 
 Later on 13 October the deck was made to read as a lecture: outputs behind

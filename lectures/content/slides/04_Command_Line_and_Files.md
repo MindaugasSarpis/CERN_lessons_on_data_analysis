@@ -38,7 +38,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📁 **weather-project**
+## **weather-project**
 
 ```text
 weather-project/
@@ -56,9 +56,9 @@ The whole folder: <a href="../workbook/data/weather_project.zip" download>weathe
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✉️ **Smiltė's e-mail**
+## **Smiltė's e-mail**
 
 The mean air temperature at the station, 2016 to 2025: **7.16 °C**.
 
@@ -123,23 +123,23 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🖥️ **Terminal**
+## **Terminal**
 
 The window. It passes what is typed to the shell and shows what comes back.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🐚 **Shell**
+## **Shell**
 
 A program that reads a typed line, runs what the line names, and waits for the next line: zsh, bash.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚙️ **Program**
+## **Program**
 
 A file the computer can run: `head`, `grep`, `python`, `git`. The shell itself is one.
 
@@ -147,7 +147,7 @@ A file the computer can run: `head`, `grep`, `python`, `git`. The shell itself i
 
 </div>
 
-<div class="card card-info card-glass pad-compact table-compact mt-md">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
 | | Comes with the system | This course |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ $ head -n 2 data/raw/weather.csv
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact mt-md">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
 | | The shell | On this line |
 | --- | --- | --- |
@@ -232,7 +232,7 @@ hideInToc: true
 
 # Windows: Git Bash with **winget**
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 ## 🪟 **In Windows PowerShell: Start, `PowerShell`**
 
@@ -246,9 +246,9 @@ PS C:\Users\smilte> winget install --id CondaForge.Miniforge3 -e
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🖥️ Then in VS Code: `Ctrl+Shift+P`, **Terminal: Select Default Profile**, **Git Bash**. In the new Git Bash terminal: `conda init bash`, and open a new terminal.
+Then in VS Code: `Ctrl+Shift+P`, **Terminal: Select Default Profile**, **Git Bash**. In the new Git Bash terminal: `conda init bash`, and open a new terminal.
 
 </div>
 
@@ -277,7 +277,7 @@ User and computer, the folder, `%`.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 ## 🪟 **Windows · Git Bash**
 
@@ -403,25 +403,25 @@ time,temp_c,humidity_pct,wind_ms
 
 <div class="grid-3 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚙️ **Program**
+## **Program**
 
 The first word: `head`.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🎚️ **Option**
+## **Option**
 
 How to work, a dash and a letter, often with a value: `-n 2`.
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📄 **Argument**
+## **Argument**
 
 What to work on: the path.
 
@@ -466,7 +466,7 @@ data/raw/daily_export.csv data/raw/weather.csv
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 A **variable** is a name the shell keeps a value under: `name=value`, no spaces around `=`; `$name` reads it. Before the program starts, the shell replaces `$name`, `~` and `*`.
 
@@ -489,7 +489,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## ⌨️ **Type a start, press `Tab`**
+## **Type a start, press `Tab`**
 
 ```text
 head -n 2 da          Tab →  head -n 2 data/
@@ -499,9 +499,9 @@ head -n 2 data/raw/w  Tab →  …/raw/weather.csv
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **No typing mistakes**
+## **What `Tab` checks**
 
 A name that `Tab` completed exists. If `Tab` adds nothing, no name fits: the line is wrong before it runs.
 
@@ -509,7 +509,7 @@ A name that `Tab` completed exists. If `Tab` adds nothing, no name fits: the lin
 
 </div>
 
-<div class="card card-info card-glass pad-compact table-compact mt-md">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
 | `↑` `↓` | `Ctrl+R` | `Ctrl+C` | `Ctrl+A`, `Ctrl+E` | `clear` |
 | --- | --- | --- | --- | --- |
@@ -550,7 +550,7 @@ directory
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ## 🪟 **Windows · Git Bash**
 
@@ -596,9 +596,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ Step 1: four columns, separated by commas, named on line 1. The temperature is column 2, `temp_c`.
+Step 1: four columns, separated by commas, named on line 1. The temperature is column 2, `temp_c`.
 
 </div>
 
@@ -659,7 +659,7 @@ $ tail -n 2 data/raw/weather.csv
 hideInToc: true
 ---
 
-# One Line, Byte by **Byte**
+# Line 2, Byte by **Byte**
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
@@ -680,9 +680,9 @@ $ sed -n 2p data/raw/weather.csv | xxd
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧮 16 + 13 = 29 bytes: 28 characters, each one byte in ASCII, and `0a`, the line break LF. `,` is `2c`, `-` is `2d`, `.` is `2e`. `wc -l` counts the `0a` bytes; `wc -c` counts all bytes.
+16 + 13 = 29 bytes: 28 characters, each one byte in ASCII, and `0a`, the line break LF. `,` is `2c`, `-` is `2d`, `.` is `2e`. `wc -l` counts the `0a` bytes; `wc -c` counts all bytes.
 
 </div>
 
@@ -697,11 +697,11 @@ $ sed -n 2p data/raw/weather.csv | xxd
 hideInToc: true
 ---
 
-# How Many Lines? Predict, Then **Count**
+# Count the Lines and Bytes: `wc`
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧮 2016, 2020 and 2024 are leap years: 7 × 365 + 3 × 366 = 3653 days, and 3653 × 24 = 87 672 hours. With the header: **87 673 lines**.
+2016, 2020 and 2024 are leap years: 7 × 365 + 3 × 366 = 3653 days, and 3653 × 24 = 87 672 hours. With the header: **87 673 lines**.
 
 </div>
 
@@ -722,9 +722,9 @@ $ wc -c data/raw/weather.csv
 
 </v-click>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ Step 2: 87 673 lines, every hour of ten years. 2 515 215 bytes: a line such as `2016-01-01T00:00,-4.4,93,2.5` is 28 characters and its LF, 29 bytes; 28.7 on average.
+Step 2: 87 673 lines, every hour of ten years. 2 515 215 bytes: a line such as `2016-01-01T00:00,-4.4,93,2.5` is 28 characters and its LF, 29 bytes; 28.7 on average.
 
 </div>
 
@@ -774,17 +774,17 @@ $ wc -c results/none.txt
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📤 **Standard output**
+## **Standard output**
 
 What a program prints. `>` writes it into a file, and first **empties** that file. `>>` adds at the end.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **Standard error**
+## **Standard error**
 
 Errors go on their own stream and still reach the screen. `2>` writes them into a file.
 
@@ -831,9 +831,9 @@ $ cat data/raw/weather.csv | wc -l
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-📥 Every program has three streams: **standard input**, standard output, standard error. Given a file name, `wc` opens the file and prints its name. With `<`, the shell opens the file and hands it to `wc` as standard input; with `|`, another program's output is its input. Then `wc` never learns a name.
+Every program has three streams: **standard input**, standard output, standard error. Given a file name, `wc` opens the file and prints its name. With `<`, the shell opens the file and hands it to `wc` as standard input; with `|`, another program's output is its input. Then `wc` never learns a name.
 
 </div>
 
@@ -848,13 +848,13 @@ $ cat data/raw/weather.csv | wc -l
 hideInToc: true
 ---
 
-# Which Hour Is on Line **5000**?
+# The Hour on Line 5000: `head | tail`
 
 <div class="grid-2 mt-sm gap-md">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-🧮 Line 2 is 2016-01-01 00:00, so line 5000 is 4998 hours later: 4998 = 208 × 24 + 6.
+Line 2 is 2016-01-01 00:00, so line 5000 is 4998 hours later: 4998 = 208 × 24 + 6.
 
 January to June 2016: 31 + 29 + 31 + 30 + 31 + 30 = 182 days. 208 − 182 = 26 days after 1 July: **27 July, 06:00**.
 
@@ -884,17 +884,17 @@ $ head -n 5000 data/raw/weather.csv | tail -n 1
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔗 **`A | B`**
+## **`A | B`**
 
 The standard output of `A` becomes the standard input of `B`. No file stands between them.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧩 **A filter**
+## **A filter**
 
 A program that reads its input and passes on part of it: 5000 lines in, 1 out.
 
@@ -913,7 +913,7 @@ A program that reads its input and passes on part of it: 5000 lines in, 1 out.
 hideInToc: true
 ---
 
-# The Lowest Humidity: Text or **Numbers**
+# The Lowest Humidity: `sort` and `sort -n`
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
@@ -942,9 +942,9 @@ $ tail -n +2 data/raw/weather.csv | cut -d, -f3 | sort -n | head -n 1
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ `sort` compares text character by character, and `1` comes before `3`. `sort -n` compares numbers. `tail -n +2` leaves out the header; `cut -d, -f3` keeps field 3, humidity.
+`sort` compares text character by character, and `1` comes before `3`. `sort -n` compares numbers. `tail -n +2` leaves out the header; `cut -d, -f3` keeps field 3, humidity.
 
 </div>
 
@@ -959,7 +959,7 @@ $ tail -n +2 data/raw/weather.csv | cut -d, -f3 | sort -n | head -n 1
 hideInToc: true
 ---
 
-# The Coldest Hour, Filter by **Filter**
+# The Lowest Values of `temp_c`, One Filter at a Time
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
@@ -994,9 +994,9 @@ $ sort -t, -k2,2n data/raw/weather.csv | head -n 3
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-❓ The coldest hours of ten years: −999 °C, at midnight in July. Nothing is that cold: −273.15 °C is the lowest temperature there is. −999 is a mark the logger wrote for "no value".
+The lowest values of ten years: −999 °C, at midnight in July. Nothing is that cold: −273.15 °C is the lowest temperature there is. −999 is a mark the logger wrote for "no value".
 
 </div>
 
@@ -1027,7 +1027,7 @@ $ awk -F, 'NR > 1 && ($2 < -50 || $2 > 50)' data/raw/weather.csv | wc -l
 
 </div>
 
-<div class="card card-info card-glass pad-compact table-compact mt-md">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
 | `-F,` | `$2` | `NR` | `<` `>` `==` | `&&` | `\|\|` |
 | --- | --- | --- | --- | --- | --- |
@@ -1064,9 +1064,9 @@ $ grep -n ',-999,' data/raw/weather.csv | tail -n 1
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧮 Lines 31 154 to 31 273: 31 273 − 31 154 + 1 = 120 lines, 22 to 26 July 2019, five days of 24 hours. One block, no gap.
+Lines 31 154 to 31 273: 31 273 − 31 154 + 1 = 120 lines, 22 to 26 July 2019, five days of 24 hours. One block, no gap.
 
 </div>
 
@@ -1080,7 +1080,7 @@ $ grep -n ',-999,' data/raw/weather.csv | tail -n 1
 hideInToc: true
 ---
 
-# Every Year, Every Day, Every **Hour**
+# Count the Rows per Year and per Day: `uniq`
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
@@ -1113,9 +1113,9 @@ $ cut -d, -f1 data/raw/weather.csv | sort | uniq -d | wc -l
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ Step 3: 8760 rows a year, 8784 in a leap year; 3653 days, none with more or fewer than 24 rows; no hour twice. The only rows that are not measurements are the 120 of −999, 22 to 26 July 2019.
+Step 3: 8760 rows a year, 8784 in a leap year; 3653 days, none with more or fewer than 24 rows; no hour twice. The only rows that are not measurements are the 120 of −999, 22 to 26 July 2019.
 
 </div>
 
@@ -1156,9 +1156,9 @@ $ grep -c ',-' data/raw/weather.csv
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ `,-` is also in the 120 rows of `,-999,`. A fixed text cannot say "a minus, then a number with a decimal". A **regular expression** can.
+`,-` is also in the 120 rows of `,-999,`. A fixed text cannot say "a minus, then a number with a decimal". A **regular expression** can.
 
 </div>
 
@@ -1214,9 +1214,9 @@ $ grep -c '7\.16' data/raw/weather.csv
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧮 `7.16` fits `7T16` (days 7, 17, 27 at 16:00: 360 lines) and `7-16` (every hour of 16 July: 240 lines).
+`7.16` fits `7T16` (days 7, 17, 27 at 16:00: 360 lines) and `7-16` (every hour of 16 July: 240 lines).
 
 </div>
 
@@ -1279,7 +1279,7 @@ $ grep -cE ',-[0-9]+\.[0-9],' data/raw/weather.csv
 
 <v-click>
 
-<div class="card card-secondary card-glass pad-compact table-compact mt-md">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
 | Pattern | Fits | Lines |
 | --- | --- | --- |
@@ -1305,7 +1305,7 @@ hideInToc: true
 
 # Put a Pattern in **Single Quotes**
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 ## 🍎 **macOS · zsh**, without quotes
 
@@ -1316,9 +1316,9 @@ zsh: no matches found: ,-[0-9]+.[0-9],
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ The shell reads `[ ]`, `*`, `?` and `\` itself before `grep` starts. In `'single quotes'` every sign reaches `grep` unchanged.
+The shell reads `[ ]`, `*`, `?` and `\` itself before `grep` starts. In `'single quotes'` every sign reaches `grep` unchanged.
 
 </div>
 
@@ -1332,7 +1332,7 @@ zsh: no matches found: ,-[0-9]+.[0-9],
 hideInToc: true
 ---
 
-# Is Every Other Row a **Measurement**?
+# Rows That Fit the Pattern, and Rows That Do **Not**
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
@@ -1357,9 +1357,9 @@ $ grep -vnE ',-?[0-9]+\.[0-9],' data/raw/weather.csv | head -n 3
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ Step 4: a temperature with one decimal, below zero or not, is in 87 552 rows. The other 121 are the header and the 120 rows of −999. −999 is the only mark.
+Step 4: a temperature with one decimal, below zero or not, is in 87 552 rows. The other 121 are the header and the 120 rows of −999. −999 is the only mark.
 
 </div>
 
@@ -1403,9 +1403,9 @@ $ grep -c ',-999,' data/processed/weather_valid.csv
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ 87 673 − 120 = 87 553 lines, the header and 87 552 hours, and no −999 left. `data/raw` stays as it arrived: delete the new file, run the line again, and it is back.
+87 673 − 120 = 87 553 lines, the header and 87 552 hours, and no −999 left. `data/raw` stays as it arrived: delete the new file, run the line again, and it is back.
 
 </div>
 
@@ -1445,9 +1445,9 @@ $ awk -F, 'NR > 1 { s += $2; n++ } END { print n, s / n }' data/processed/weathe
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧮 The 87 552 measured hours sum to 626 869.3 °C: 626 869.3 / 87 552 = **7.16**. The marks add 120 × (−999) = −119 880, and the count grows by 120: (626 869.3 − 119 880) / 87 672 = **5.78**.
+The 87 552 measured hours sum to 626 869.3 °C: 626 869.3 / 87 552 = **7.16**. The marks add 120 × (−999) = −119 880, and the count grows by 120: (626 869.3 − 119 880) / 87 672 = **5.78**.
 
 </div>
 
@@ -1463,9 +1463,9 @@ hideInToc: true
 
 # What One Mark Does to a **Mean**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧮 n values with mean m, and k marks of value M added. The new mean:
+n values with mean m, and k marks of value M added. The new mean:
 
 (n·m + k·M) / (n + k) = m + k·(M − m) / (n + k)
 
@@ -1497,7 +1497,7 @@ hideInToc: true
 
 # Programs and **Packages**
 
-Step 6: a second program for the same mean. It needs Python, and Python comes in a package.
+Step 6: a second program for the same mean, in Python, which comes in a package.
 
 <!--
 **Say:** two Python programs came with the folder. A second program that agrees is a check of the first; to run it, the laptop needs Python.
@@ -1523,7 +1523,7 @@ python is /opt/homebrew/Caskroom/miniforge/base/bin/python
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 ## 🪟 **Windows · Git Bash**
 
@@ -1536,9 +1536,9 @@ python is /c/Users/smilte/miniforge3/python
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📦 `head` came with the system, or with Git Bash. `git` and `python` are in folders their installers made. Without Miniforge installed: `python: not found`.
+`head` came with the system, or with Git Bash. `git` and `python` are in folders their installers made. Without Miniforge installed: `python: not found`.
 
 </div>
 
@@ -1570,7 +1570,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ## 🪟 **Windows · Git Bash**
 
@@ -1589,17 +1589,17 @@ $ echo $PATH | tr ':' '\n'
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ➡️ **Searched top to bottom**
+## **Searched top to bottom**
 
 `PATH` holds a list of folders, separated by `:`. The shell takes the first folder with a program of the typed name: of two Pythons, the first runs.
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📦 **What an install changes**
+## **What an install changes**
 
 The program lands in a folder, and the folder goes on `PATH`. A terminal reads `PATH` when it opens: a new install needs a new terminal.
 
@@ -1636,7 +1636,7 @@ The following NEW packages will be INSTALLED:
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact mt-md">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
 | A package holds | For numpy |
 | --- | --- |
@@ -1657,7 +1657,7 @@ The following NEW packages will be INSTALLED:
 hideInToc: true
 ---
 
-# A Package **Manager**
+# A Package Manager: `brew` and `winget`
 
 <div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
@@ -1672,9 +1672,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-📜 A package manager looks the name up in its repository, fetches the package and its dependencies, and puts the program where the shell finds it. The line can go into a README: on the next laptop it installs the same program.
+A package manager looks the name up in its repository, fetches the package and its dependencies, and puts the program where the shell finds it. The line can go into a README: on the next laptop it installs the same program.
 
 </div>
 
@@ -1706,17 +1706,17 @@ channels:
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📦 **A package manager**
+## **A package manager**
 
 Installs from a **channel**, conda's word for a repository: here conda-forge. A package can be Python itself, a Python library, or a C library that one needs.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧪 **An environment manager**
+## **An environment manager**
 
 An **environment** is a folder with one Python and its packages. The installer made the first one, `base`: the prompt names it.
 
@@ -1734,11 +1734,11 @@ An **environment** is a folder with one Python and its packages. The installer m
 hideInToc: true
 ---
 
-# One Environment per **Project**
+# An Environment for One Project: `conda create`
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-💥 A script written for numpy 1.26, run where numpy 2.5 is installed:
+A script written for numpy 1.26, run where numpy 2.5 is installed:
 
 ```text
 $ python -c "import numpy as np; print(np.float_)"
@@ -1833,17 +1833,17 @@ prefix: /opt/homebrew/Caskroom/miniforge/base/envs/weather
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 💻 **On another laptop**
+## **On another laptop**
 
 Delete the line `prefix:`, which names this laptop. `conda env create -f environment.yml` makes `weather` there.
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧭 **Why `--from-history`**
+## **Why `--from-history`**
 
 It keeps what was asked for, which works on every system. The full export pins each package to a build of one system.
 
@@ -1879,7 +1879,7 @@ mean    7.15997
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact mt-md">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
 | File | `awk` | `column_stats.py` |
 | --- | --- | --- |
@@ -1905,7 +1905,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📥 **`data/raw/daily_export.csv`**
+## **`data/raw/daily_export.csv`**
 
 ```text
 nr;date;temp_c
@@ -1920,9 +1920,9 @@ nr;date;temp_c
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚙️ **Cleaned by one line**
+## **Cleaned by one line**
 
 ```text
 $ python scripts/clean_export.py \
@@ -1976,7 +1976,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 ## 🪟 **Windows · Git Bash**
 
@@ -1989,17 +1989,17 @@ $ sha256sum data/raw/weather.csv
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔠 **64 hex digits**
+## **64 hex digits**
 
 The 256 bits of SHA-256, computed from all 2 515 215 bytes. The same bytes give the same digits on every computer.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧬 **One byte changed**
+## **One byte changed**
 
 Another 64 digits, all of them, for `6.3` against `6.4` in one row.
 
@@ -2034,17 +2034,17 @@ data/raw/weather.csv: OK
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **It tells**
+## **What it tells**
 
 The same digits: the same bytes, every one of 2 515 215. Other digits: at least one byte differs.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ❓ **It does not tell**
+## **What it does not tell**
 
 Which byte, or which copy is right. That takes the checksum from the source: from Smiltė, written down when the file arrived.
 
@@ -2111,15 +2111,15 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧮 `grep` copies each line's bytes, LF included. Python's `print` ends a line as the system does: LF on macOS, CRLF on Windows, one byte `0d` more on each of the 6 lines: 113 + 6 = 119. `clean_export.py` states LF, so it writes the same bytes on both.
+`grep` copies each line's bytes, LF included. Python's `print` ends a line as the system does: LF on macOS, CRLF on Windows, one byte `0d` more on each of the 6 lines: 113 + 6 = 119. `clean_export.py` states LF, so it writes the same bytes on both.
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ Step 7: the raw files are named by checksum. A result is named by what it says: `mean    7.15997`.
+Step 7: the raw files are named by checksum. A result is named by what it says: `mean    7.15997`.
 
 </div>
 
@@ -2138,23 +2138,23 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 3️⃣ **Three copies**
+## **3 copies**
 
 The working copy and two more.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 2️⃣ **Two kinds of storage**
+## **2 kinds of storage**
 
 The laptop's disk, and an external drive or a server.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 1️⃣ **One elsewhere**
+## **1 copy elsewhere**
 
 University storage, a cloud service, a drive at home.
 
@@ -2162,9 +2162,9 @@ University storage, a cloud service, a drive at home.
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧮 Suppose one copy is lost within a year with probability 1 in 20. Two independent copies are both lost with (1/20)² = 1 in 400, three with (1/20)³ = 1 in 8000. Copies on one disk or in one bag are not independent: that is what the 2 and the 1 are for.
+Suppose one copy is lost within a year with probability 1 in 20. Two independent copies are both lost with (1/20)² = 1 in 400, three with (1/20)³ = 1 in 8000. Copies on one disk or in one bag are not independent: that is what the 2 and the 1 are for.
 
 </div>
 
@@ -2198,7 +2198,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## ✏️ **In `README.md`**
+## **In `README.md`**
 
 ```md
 Missing value: `temp_c` is `-999` in 120 rows, 2019-07-22 to 07-26.
@@ -2232,7 +2232,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 📜 **`scripts/rebuild.sh`**
+## **`scripts/rebuild.sh`**
 
 ````md magic-move
 ```bash
@@ -2260,7 +2260,7 @@ python scripts/column_stats.py data/processed/weather_valid.csv temp_c > results
 
 <v-click>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 ```text
 $ chmod +x scripts/rebuild.sh
@@ -2320,9 +2320,9 @@ $ echo $?
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🔢 A program ends by handing the shell a number, its **exit status**: 0 for success, anything else for "no" or a failure; `$?` holds the last one. Without `set -e` a script runs every line and reports the status of its last line. `set -e` as line 2 stops it at the first line that fails.
+A program ends by handing the shell a number, its **exit status**: 0 for success, anything else for "no" or a failure; `$?` holds the last one. Without `set -e` a script runs every line and reports the status of its last line. `set -e` as line 2 stops it at the first line that fails.
 
 </div>
 
@@ -2367,7 +2367,7 @@ hideInToc: true
 
 # The Eight Steps, **Answered**
 
-<div class="card card-success card-glass pad-compact table-compact mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
 | Step | Question about 7.16 | Answer |
 | --- | --- | --- |
@@ -2393,43 +2393,16 @@ hideInToc: true
 
 # **Recap**: You Can Now…
 
-<div class="stack-tight mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-<div class="card card-success card-glass pad-compact">
-
-✅ Name the shell of your laptop, zsh or Git Bash, and say what it does with a line
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Read and count a file, and join programs with the **pipe**, `>` and `2>`
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Build a **regular expression** piece by piece, each piece checked by a count
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Install programs with a **package manager**, and give a project its own **conda environment**
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Name a file by its **SHA-256**, and keep copies by the **3-2-1** rule
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Write the check as a **script** that stops at the first error, and read its **exit status**
-
-</div>
+| Part | You can now |
+| --- | --- |
+| **The shell** | name the shell of your laptop, zsh or Git Bash, and say what it does with a line |
+| **Read, count, pipes** | read and count a file, and join programs with the **pipe**, `>` and `2>` |
+| **Regular expressions** | build a pattern piece by piece, each piece checked by a count |
+| **Packages** | install programs with a **package manager**, and give a project its own **conda environment** |
+| **Checksums, backups** | name a file by its **SHA-256**, and keep copies by the **3-2-1** rule |
+| **A script** | write the check as a script that stops at the first error, and read its **exit status** |
 
 </div>
 
@@ -2547,15 +2520,15 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A column has 1000 rows. In 10 of them the value is the mark -999 for a missing value. The other 990 values have the mean 2.0. What is the mean of all 1000 values?"
+  question="A column has 1000 rows. In 10 of them the value is the mark −999 for a missing value. The other 990 values have the mean 2.0. What is the mean of all 1000 values?"
   :options="[
     '2.0',
     '1.98',
-    '-8.01',
-    '-999'
+    '−8.01',
+    '−999'
   ]"
   :correct="2"
-  explanation="The sum of the 990 real values is 1980. The ten marks add -9990. The mean of all rows is (1980 - 9990) / 1000 = -8.01. One row in a hundred gives the mean the wrong sign. The marked rows are taken out first."
+  explanation="The sum of the 990 real values is 1980. The ten marks add −9990. The mean of all rows is (1980 − 9990) / 1000 = −8.01. One row in a hundred gives the mean the wrong sign. The marked rows are taken out first."
 />
 
 ---

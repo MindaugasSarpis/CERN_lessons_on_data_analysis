@@ -7,8 +7,9 @@ answers those five questions one section at a time, each on the file itself.
 A CERN file is asked the same questions: what becomes a row at the LHC, how
 the ATLAS file of CERN Open Data record 328 marks a value that cannot exist
 (`-999.0`, as the station does), and what its record says that the station's
-e-mail did not. The lecture ends with the tools for writing the answers down:
-VS Code, a README in Markdown, and edits made on many lines at once.
+e-mail did not. The answers close on the file's first four lines, annotated.
+The last part gives the tools for writing them down: VS Code, a README in
+Markdown, and edits made on many lines at once.
 
 ## What the lecture covers
 
@@ -34,16 +35,17 @@ VS Code, a README in Markdown, and edits made on many lines at once.
 5. **Where the file came from**: portals; the anatomy of a record, CERN Open
    Data record 328 next to `weather.csv`; licences; the provenance note for
    `weather.csv`; from record to project folder; the five questions answered
-   for both files, then asked of other datasets and of the student's own.
-6. **The editor**: the project folder and rules for file names; VS Code, the
+   for both files, then asked of other datasets and of the student's own;
+   the four lines of `weather.csv`, annotated.
+6. **Writing the README**: the project folder and rules for file names; VS Code, the
    five regions of its window, first keys, files in the Side Bar, saving.
 7. **Markdown**: source and preview, headings, lists, links and images,
    tables, usual mistakes.
 8. **Editing many lines**: the daily export repaired in the editor with
    whole-line keys, Find and Replace, a cursor on every line and selected
    matches; turned into a Markdown table; the four edits written into the
-   README and checked by size; text commands and the key sheet. The lecture
-   closes on the four lines of `weather.csv`, annotated.
+   README and checked by size; text commands and the key sheet. The Recap
+   gives one line per part.
 
 ## The definition of data
 
@@ -58,7 +60,7 @@ temperature, they may stand for one. **Formalized**: the symbols follow a
 fixed rule. **Reinterpretable**: someone else, or a program, can get the
 information back. The lecture's thesis is one sentence, on slide 7: *a number
 is data only together with the rule that lets someone else read it back.*
-Each section adds one part of the rule for `weather.csv`, and slide 65 shows
+Each section adds one part of the rule for `weather.csv`, and slide 39 shows
 them all on the file's first four lines.
 
 ## The numbers on the slides
@@ -98,47 +100,51 @@ The weather numbers were computed on the files in `lectures/workbook/docs/data/`
 
 ## The lecture, part by part
 
-The lecture is slides 1–66; when time is short, skip the slides of the
-second table. Slides 67–75 are the self-check quizzes and take no lecture
-time. To jump, type the slide number and press Enter.
+The lecture is slides 1–66. Slides 67–75 are the self-check quizzes and
+take no lecture time. To jump, type the slide number and press Enter.
 
 | Slides | Part |
 |--|--|
 | 1–4 | Four lines of `weather.csv` and the five questions |
-| 6–7 | The definition of data, symbols plus a rule |
+| 5–8 | Data and information: the definition of data, symbols plus a rule, the lifecycle |
 | 9–12 | One line per hour; one row at the LHC; the data-flow clip |
-| 13–14, 16–19 | The rows counted, the units, `-999` and the mean, `-999.0` in a CERN file |
-| 21–26 | Numbers, kinds of variables, the daily export, which columns can be averaged, measured or derived |
-| 28 | The decimal comma |
-| 31, 33, 35–37 | The record next to `weather.csv`, the provenance note, the project folder, the five answers |
-| 39–40, 42–43, 45–46 | The project folder and VS Code |
-| 47–50, 52 | Markdown: the source and its preview |
-| 54–59, 61 | The daily export repaired, then made a Markdown table |
-| 65–66 | The file, annotated; Recap |
+| 13–19 | The rows counted, line 5000, the units, `-999` and the mean, `-999.0` in a CERN file |
+| 20–30 | Numbers, kinds of variables, the daily export, which columns can be averaged, measured or derived, formats, the decimal comma, a spreadsheet, text and binary |
+| 31–39 | Portals, the record next to `weather.csv`, licences, the provenance note, the project folder, the five answers, the file annotated |
+| 40–47 | Writing the README: the project folder and VS Code |
+| 48–54 | Markdown: the source and its preview |
+| 55–65 | The daily export repaired, then made a Markdown table |
+| 66 | Recap |
 
-| Skip | Slides |
-|--|--|
-| The lifecycle | 8 |
-| A line in the middle | 15 |
-| File formats; the spreadsheet; a row as text and as binary | 27, 29–30 |
-| Portals, licences | 32, 34 |
-| The five questions for other datasets | 38 |
-| Rules for file names, first keys | 41, 44 |
-| Links and images, usual mistakes | 51, 53 |
-| Every match of a word, the size check, text commands, the key sheet | 60, 62–64 |
-
-- **Do not cut** slides 3–4 (the questions), 7 (the thesis), 17–19 (`-999`,
-  its effect on the mean, the CERN file), 23–25 (the table and its mean), 37
-  (the answers) and 65 (The File, Annotated): together they carry the story.
 - **The slides carry everything.** Each step in VS Code is shown on its
   slide with its result, so nothing is opened beside the deck. Ask the room
   for each unit before showing its card.
-- **Slides 39–53 are what Part 1 of Seminar 1 practises** by hand; the repair of slides 54–61 is its section 10.
+- **Slides 40–54 are what Part 1 of Seminar 1 practises** by hand; the repair of slides 55–62 is its section 10.
 - **The speaker notes** of every slide have the same short form: **Do**,
   **Say**, **Ask**, **If asked**, and the minutes.
 
-To show the slides offline: `node scripts/serve-local.mjs 8123`, then open
-`http://localhost:8123/02-intro-to-data/`.
+??? info "For the lecturer"
+
+    Showing the slides offline: `node scripts/serve-local.mjs 8123`, then
+    open `http://localhost:8123/02-intro-to-data/`.
+
+    When time is short, skip the slides of this table.
+
+    | Skip if time is short | Slides |
+    |--|--|
+    | The lifecycle | 8 |
+    | A line in the middle | 15 |
+    | File formats; the spreadsheet; a row as text and as binary | 27, 29–30 |
+    | Portals, licences | 32, 34 |
+    | The five questions for other datasets | 38 |
+    | Rules for file names, first keys | 42, 45 |
+    | Links and images, usual mistakes | 52, 54 |
+    | Every match of a word, the size check, text commands, the key sheet | 61, 63–65 |
+
+    Never skip slides 3–4 (the questions), 7 (the thesis), 17–19 (`-999`,
+    its effect on the mean, the CERN file), 23–25 (the table and its mean),
+    37 (the answers) and 39 (The File, Annotated): together they carry the
+    story.
 
 ## Check yourself
 
@@ -181,18 +187,18 @@ questions, with their answers:
 
 [Seminar 1](../seminars/seminar_01.md) is the first session in class and
 starts from zero. Part 1 installs VS Code and writes a README in Markdown,
-step by step (slides 39–53). Part 2 opens three open-data files in the
+step by step (slides 40–54). Part 2 opens three open-data files in the
 editor (a week of Vilnius from a weather model as CSV, a day at the Vilnius
 station as JSON, NOAA's CO₂ at Mauna Loa) and repairs the export of slides
-54–61 with Find and Replace and a cursor on every line. In Part 3 pairs,
+55–62 with Find and Replace and a cursor on every line. In Part 3 pairs,
 LLMs allowed, count the days missing from the daily record of the Vilnius
 station since 1881 and write the file's rule into the README. All of it is
 done in class.
 
-## Parked slides
+## Slides that left the deck
 
 Slides that left the deck are kept in
-`lectures/content/parked/02_Introduction_to_Data.md`. On 13 October 2026,
+`lectures/content/parked/02_cut_slides.md`. On 13 October 2026,
 when the look at the file moved to the first third of the deck and the CERN
 examples were tied to the same five questions, four text-card slides left
 it: Learning Objectives, Read a Row Aloud (slide 7 reads the same row),

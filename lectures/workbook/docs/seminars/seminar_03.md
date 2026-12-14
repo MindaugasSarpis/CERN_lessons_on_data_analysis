@@ -382,7 +382,7 @@ Lossless compression stores a repeat once and points back to it; bytes that are 
 
 ---
 
-### 8. Tool card { #card }
+### 8. Library card { #card }
 
 <!-- 0:59 · 2 min -->
 
@@ -418,8 +418,8 @@ What the examples and Part 3 use, in VS Code and the file manager.
 <!-- 1:01 · 45 min -->
 
 Open-Meteo's historical weather API gives the hourly temperature of
-Vilnius as a CSV file (Open-Meteo, CC BY 4.0, "Weather data by
-Open-Meteo.com"). This address asks for 1 to 14 January 2025:
+Vilnius as a CSV file (terms under "Before the session"). This address
+asks for 1 to 14 January 2025:
 
 ```text
 https://archive-api.open-meteo.com/v1/archive?latitude=54.69&longitude=25.28&start_date=2025-01-01&end_date=2025-01-14&hourly=temperature_2m&format=csv

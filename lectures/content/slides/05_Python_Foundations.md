@@ -24,7 +24,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
-## 📊 **`weather.csv`, opened in a spreadsheet**
+## **`weather.csv`, opened in a spreadsheet**
 
 | | A | B | C | D |
 | --- | --- | --- | --- | --- |
@@ -36,11 +36,11 @@ hideInToc: true
 
 </div>
 
-<div class="grid-2 mt-sm gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-sm gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧮 **Two formulas, in cells F1 and F2**
+## **Two formulas, in cells F1 and F2**
 
 ````md magic-move
 ```text
@@ -82,7 +82,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## 📄 **`weather.csv` saved as `.xls`**
+## **`weather.csv` saved as `.xls`**
 
 | | |
 | --- | --- |
@@ -94,9 +94,9 @@ hideInToc: true
 
 </div>
 
-<div v-click class="card card-warning card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 🦠 **Public Health England, October 2020**
+## **Public Health England, October 2020**
 
 Covid-19 test results were loaded into the old `.xls` format, and the rows past its limit were dropped: **15 841 positive cases** of 25 September to 2 October were left out of the daily figures.
 
@@ -123,7 +123,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🧬 **Gene names typed into Excel**
+## **Gene names typed into Excel**
 
 ```text
 typed    SEPT2    MARCH1
@@ -135,9 +135,9 @@ shown    2-Sep    1-Mar
 
 </div>
 
-<div v-click class="card card-secondary card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 📉 **Reinhart and Rogoff, 2010**
+## **Reinhart and Rogoff, 2010**
 
 - a mean over rows 30 to 44 instead of 30 to 49: Australia, Austria, Belgium, Canada and Denmark left out
 - found by Herndon, Ash and Pollin in 2013
@@ -161,7 +161,7 @@ hideInToc: true
 
 # Values and **Types**
 
-Part 1: what is a value in Python, and what can it do?
+Every value in Python has a type; the type decides what can be done with it.
 
 <!--
 **Say:** the same file in Python: each step a line of text, kept, read and run again.
@@ -174,7 +174,7 @@ hideInToc: true
 
 # A First Line: `print`
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-md gap-md">
 
 <div>
 
@@ -207,9 +207,9 @@ print(7.16 * 9 / 5 + 32)     # 44.888
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📐 **Reading a line**
+## **Reading a line**
 
 - `print(…)` shows the value between the brackets
 - text stands in quotes; numbers do not
@@ -235,7 +235,7 @@ hideInToc: true
 
 # A Name for a Value: `=`
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-md gap-md">
 
 <div>
 
@@ -266,9 +266,9 @@ print(fahrenheit)                 # 44.888
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📐 **`=` in Python**
+## **`=` in Python**
 
 1. work out the right side
 2. put the name on the result
@@ -321,9 +321,9 @@ print(count)   # 3
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📐 **`=` in Python**
+## **`=` with the name on both sides**
 
 1. work out the right side, with the value the name has now
 2. put the name on the result
@@ -350,7 +350,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## 🏷️ **Four basic types**
+## **Four basic types**
 
 | Value | Type | What it is |
 | --- | --- | --- |
@@ -405,7 +405,7 @@ hideInToc: true
 
 # Arithmetic with `int` and `float`
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-md gap-md">
 
 <div>
 
@@ -439,9 +439,9 @@ print(2 ** 10)            # 1024
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## ➗ **Operators**
+## **Operators**
 
 | | |
 | --- | --- |
@@ -496,7 +496,7 @@ hideInToc: true
 
 # Compare: `True` or `False`
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-md gap-md">
 
 <div>
 
@@ -530,9 +530,9 @@ print("-999" == -999)      # False
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## ⚖️ **Comparisons**
+## **Comparisons**
 
 | | |
 | --- | --- |
@@ -559,7 +559,7 @@ hideInToc: true
 
 # A `list`: Values in Order
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-md gap-md">
 
 <div>
 
@@ -593,9 +593,9 @@ print(temps)                 # [-4.4, -4.8, -5.5, -6.0]
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📋 **A list**
+## **A list**
 
 - square brackets, items separated by commas
 - each item has a position, counted from 0: `temps[0]` is the first
@@ -645,9 +645,9 @@ print(line[5:7])        # 01
 ```
 ````
 
-<div class="grid-2 mt-sm gap-md" style="grid-template-columns: 2fr 3fr;">
+<div class="grid-2 mt-sm gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ```text
 char  2 0 1 6 - 0 1 - 0 1
@@ -712,7 +712,7 @@ hideInToc: true
 
 # Objects Have **Methods**
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-md gap-md">
 
 <div>
 
@@ -746,9 +746,9 @@ print((7.16).is_integer())      # False
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 📦 **An object has**
+## **An object has**
 
 - a **type**: `str`
 - a **value**: `"weather"`
@@ -776,7 +776,7 @@ hideInToc: true
 
 # Containers and **Objects**
 
-Part 2: how are values kept by name, and in larger objects?
+Values kept in order or by name, and objects inside objects.
 
 <!--
 (~1 min)
@@ -889,221 +889,13 @@ print(rows[1]["temp_c"])      # -4.8
 -->
 
 ---
-hideInToc: true
----
-
-# A Larger Object: a **Figure**
-
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 3fr 2fr;">
-
-<div>
-
-````md magic-move {lines: true}
-```py
-import matplotlib.pyplot as plt
-```
-```py {2}
-import matplotlib.pyplot as plt
-fig, ax = plt.subplots()
-```
-```py {3}
-import matplotlib.pyplot as plt
-fig, ax = plt.subplots()
-print(type(fig))   # <class 'matplotlib.figure.Figure'>
-```
-```py {4}
-import matplotlib.pyplot as plt
-fig, ax = plt.subplots()
-print(type(fig))   # <class 'matplotlib.figure.Figure'>
-ax.plot([0, 1, 2, 3], [-4.4, -4.8, -5.5, -6.0])
-```
-```py {5}
-import matplotlib.pyplot as plt
-fig, ax = plt.subplots()
-print(type(fig))   # <class 'matplotlib.figure.Figure'>
-ax.plot([0, 1, 2, 3], [-4.4, -4.8, -5.5, -6.0])
-plt.show()
-```
-````
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 🖼️ **Objects inside objects**
-
-```text
-Figure          the image
-└─ Axes         one plot area
-   └─ Line2D    one line of data
-```
-
-`import` (Part 5) brings in a package that is not part of Python (Part 6). `plt.subplots()` hands back two objects, named `fig` and `ax`.
-
-</div>
-
-</div>
-
-<!--
-**Say:** a figure is an object like −4.4, with more inside: axes, lines, labels, each an object with methods such as `ax.plot` and `fig.savefig`.
-**Ask:** step 4: two lists go into `ax.plot`. Which is the hour and which the temperature?
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Draw the Figure
-
-```py {monaco-run} {autorun:false}
-import matplotlib.pyplot as plt
-fig, ax = plt.subplots(figsize=(6, 1.3), layout="constrained")
-print(type(fig))   # <class 'matplotlib.figure.Figure'>
-hours = [0, 1, 2, 3]
-ax.plot(hours, [-4.4, -4.8, -5.5, -6.0])
-ax.set(xlabel="hour", ylabel="temp_c")
-plt.show()
-```
-
-<!--
-**Do:** press ▶; the first run waits a few seconds for matplotlib to load.
-**Ask:** change `figsize=(6, 1.3)` to `(6, 1)` and run again: what changes?
-**If asked:** `len(fig.axes)` is 1 and `len(ax.lines)` is 1: each object keeps a list of the objects inside it.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# An Object from Text: **JSON**
-
-````md magic-move {lines: true}
-```py
-import json
-text = '{"temp_c": 8.7, "unit": "°C"}'
-```
-```py {3}
-import json
-text = '{"temp_c": 8.7, "unit": "°C"}'
-answer = json.loads(text)
-```
-```py {4}
-import json
-text = '{"temp_c": 8.7, "unit": "°C"}'
-answer = json.loads(text)
-print(type(text), type(answer))   # <class 'str'> <class 'dict'>
-```
-```py {5}
-import json
-text = '{"temp_c": 8.7, "unit": "°C"}'
-answer = json.loads(text)
-print(type(text), type(answer))   # <class 'str'> <class 'dict'>
-print(answer["temp_c"])           # 8.7
-```
-````
-
-<div class="note-text mt-md"><strong>JSON</strong> is a way of writing numbers, texts, lists and dictionaries as text, so that programs can send them to each other. <code>json.loads</code> reads that text and builds the Python objects; <code>json</code> comes with every Python.</div>
-
-<!--
-**Ask:** step 3: before and after `json.loads`, what has changed? The same content, first as one text, then as a dictionary.
-**Say:** a weather service on the internet answers in JSON.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# The Answer of a Weather Service: a `dict` of `dict`s
-
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 2fr 3fr;">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 🌐 **api.open-meteo.com, 18 Oct 2026, 10:30**
-
-```text
-{"latitude": 54.68259,
- "longitude": 25.273773,
- ...
- "current": {
-   "time": "2026-10-18T10:30",
-   "temperature_2m": 8.7, ...}}
-```
-
-</div>
-
-<div>
-
-````md magic-move {lines: true}
-```py
-print(type(answer))              # <class 'dict'>
-```
-```py {2}
-print(type(answer))              # <class 'dict'>
-print(type(answer["current"]))   # <class 'dict'>
-```
-```py {3}
-print(type(answer))              # <class 'dict'>
-print(type(answer["current"]))   # <class 'dict'>
-print(answer["current"]["temperature_2m"])  # 8.7
-```
-```py {4}
-print(type(answer))              # <class 'dict'>
-print(type(answer["current"]))   # <class 'dict'>
-print(answer["current"]["temperature_2m"])  # 8.7
-print(answer["latitude"])        # 54.68259
-```
-````
-
-</div>
-
-</div>
-
-<div class="note-text mt-md">The answer of api.open-meteo.com for Vilnius, read with <code>json.loads</code> into <code>answer</code>: a dictionary whose values are dictionaries, read one key at a time. <code>...</code> marks keys left out.</div>
-
-<!--
-**Say:** the temperature in Vilnius right now: square brackets twice, the dictionary inside the dictionary.
-**If asked:** the keys left out are `elevation`, `current_units` (°C, km/h), `generationtime_ms`, `timezone` and a few more; the answer has nine, and `current` also holds `wind_speed_10m`, 10.4.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Ask the Weather Service Now
-
-```py {monaco-run} {autorun:false}
-import json
-from pyodide.http import open_url   # in a browser; urllib on a laptop
-url = ("https://api.open-meteo.com/v1/forecast?latitude=54.69"
-       "&longitude=25.28&current=temperature_2m,wind_speed_10m")
-answer = json.loads(open_url(url).read())
-print(len(answer))                         # 9 keys
-print(answer["current"]["time"])           # 2026-10-18T10:30 when written
-print(answer["current"]["temperature_2m"]) # 8.7 when written
-```
-
-<div class="note-text mt-md">The same three steps as for <code>weather.csv</code>: text arrives, becomes objects, one value is picked out. The block needs the internet; its answer changes every 15 minutes.</div>
-
-<!--
-**Do:** press ▶. Compare the temperature with the window.
-**Say:** the object was built a second ago on a server in another country; to the program it is a dictionary like `row`.
-**If asked:** on a laptop the second line is `from urllib.request import urlopen`, and `urlopen(url).read()` gives the bytes.
-(~2 min)
--->
-
----
 layout: section
 hideInToc: true
 ---
 
 # Combine Objects: `for` and **`if`**
 
-Part 3: how do `for` and `if` turn 87 672 lines into 7.16?
+`for` and `if` turn the 87 672 lines of `weather.csv` into 7.16.
 
 <!--
 **Say:** the values and containers are known; now the two lines that repeat a step and choose between steps.
@@ -1152,9 +944,9 @@ print(total / len(temps))   # -5.175
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📐 **The rules**
+## **The rules of `for`**
 
 - The `for` line ends with `:`
 - The **block** is the lines below it, indented by 4 spaces
@@ -1181,7 +973,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **The loop**
+## **The loop**
 
 ```py
 temps = [-4.4, -4.8, -5.5, -6.0]
@@ -1194,9 +986,9 @@ print(total / len(temps))
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 🔁 **Each turn**
+## **Each turn**
 
 | Turn | `t` | `total` after line 4 |
 | --- | --- | --- |
@@ -1227,7 +1019,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## 📊 **In a sheet: column E, one formula per row**
+## **In a sheet: column E, one formula per row**
 
 | Cell | Formula | Shows |
 | --- | --- | --- |
@@ -1266,7 +1058,7 @@ hideInToc: true
 
 # Choose a Block: `if`, `elif`, `else`
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 3fr 2fr;">
+<div class="grid-2 mt-md gap-md">
 
 <div>
 
@@ -1303,9 +1095,9 @@ else:
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📐 **The rules**
+## **The rules of `if`**
 
 - `==` asks: equal? The answer is a `bool`
 - The conditions are tried from the top; the first `True` one runs its block
@@ -1488,7 +1280,7 @@ print(count, total / count)
 ```
 ````
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 ## 💻 **zsh · Git Bash**
 
@@ -1555,7 +1347,7 @@ print(count, total / count)
 
 <div class="grid-2 mt-sm gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ## 💻 **zsh · Git Bash**
 
@@ -1573,9 +1365,9 @@ $ python scripts/mean_temp.py
 
 </div>
 
-<div v-click class="card card-success card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-✅ Part 3: 7.15996550621346 from 87 552 rows, the 7.16 of `AVERAGEIF`, with every step written down.
+7.15996550621346 from 87 552 rows, the 7.16 of `AVERAGEIF`, with every step written down.
 
 </div>
 
@@ -1595,7 +1387,7 @@ hideInToc: true
 
 # **Functions**
 
-Part 4: how is a step written once and used again?
+A step written once, under a name, and used again.
 
 <!--
 **Say:** the mean works. A project asks more of the same file: the coldest hour, the mean wind, each a new script.
@@ -1642,7 +1434,7 @@ print(coldest_time, coldest)
 
 <div class="grid-2 mt-sm gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ## 💻 **zsh · Git Bash**
 
@@ -1665,7 +1457,7 @@ $ python scripts/coldest_hour.py
 </div>
 
 <!--
-**Do:** first step: `mean_temp.py` of Part 3, the seven lines it shares lit; click: the copy becomes `coldest_hour.py`, its six new lines lit.
+**Do:** first step: `mean_temp.py`, the mean without the −999 rows, the seven lines it shares lit; click: the copy becomes `coldest_hour.py`, its six new lines lit.
 **Ask:** a third script, for the mean wind: how many of its lines would be copied again?
 **Say:** in a sheet the range and `"<>-999"` are typed again into each formula; here seven lines are. Copies drift apart: one gets a fix, the other does not, and both still run.
 (~3 min)
@@ -1758,7 +1550,7 @@ print(len(temps("data/raw/weather.csv")))        # 87552
 ```
 ````
 
-<div class="note-text mt-sm"><code>temps</code> calls <code>read_lines</code> and <code>temp_of</code>: each function does one step and can be checked alone. <code>result</code> exists only while <code>temps</code> runs; outside it the name is unknown.</div>
+<div v-click="2" class="note-text mt-sm"><code>temps</code> calls <code>read_lines</code> and <code>temp_of</code>: each function does one step and can be checked alone. <code>result</code> exists only while <code>temps</code> runs; outside it the name is unknown.</div>
 
 <!--
 **Do:** click through: the lines without the header, one temperature, then the list of all temperatures without −999.
@@ -1789,11 +1581,11 @@ print(mean(temps("data/raw/weather.csv")))     # 7.15996550621345
 ```
 ````
 
-<div class="note-text mt-md">The twelve lines of Part 3 are one line now, read from the inside out: the temperatures of the file, then their mean. <code>sum</code> is built in, like <code>len</code>; <code>mean</code> works for any list of numbers, not only this file.</div>
+<div class="note-text mt-md">The twelve lines of <code>mean_temp.py</code> are one line now, read from the inside out: the temperatures of the file, then their mean. <code>sum</code> is built in, like <code>len</code>; <code>mean</code> works for any list of numbers, not only this file.</div>
 
 <!--
 **Ask:** before the second step: what will `mean(temps(...))` print?
-**Say:** small functions, each one tested on four numbers, then put together. The same mean as the loop of Part 3.
+**Say:** small functions, each one tested on four numbers, then put together. The same mean as the loop of `mean_temp.py`.
 **If asked:** the last digit is 5 here and 6 from the loop: since Python 3.12 `sum` adds floats with a correction for their rounding, and the loop does not.
 (~2 min)
 -->
@@ -1834,9 +1626,9 @@ print(coldest_time, coldest)     # 2025-01-07T05:00 -16.3
 
 <div class="note-text mt-sm"><code>and</code> is <code>True</code> when both sides are: the hour was measured, and it is colder than every hour before it.</div>
 
-<div v-click class="card card-success card-glass pad-compact mt-sm">
+<div v-click class="card card-primary card-glass pad-compact mt-sm">
 
-✅ Part 4: a step is written once as a function, `def`, and called by its name: `read_lines`, `temp_of`, `temps`, `mean`. The coldest hour: 2025-01-07T05:00, −16.3 °C.
+A step is written once as a function, `def`, and called by its name: `read_lines`, `temp_of`, `temps`, `mean`. The coldest hour: 2025-01-07T05:00, −16.3 °C.
 
 </div>
 
@@ -1853,7 +1645,7 @@ hideInToc: true
 
 # Modules and **`import`**
 
-Part 5: how do several scripts share one file of functions?
+One file of functions shared by several scripts, and libraries written by others.
 
 <!--
 **Say:** the functions are still inside one script; the other scripts cannot see them.
@@ -1927,7 +1719,7 @@ def mean(values):
 ````
 
 <!--
-**Say:** a **module** is a `.py` file of definitions. This one asks no question and prints nothing: a name for the mark and the four functions of Part 4. The −999 rule is written once, as `MISSING`; in the sheet it was inside each formula.
+**Say:** a **module** is a `.py` file of definitions. This one asks no question and prints nothing: a name for the mark and the four functions written so far. The −999 rule is written once, as `MISSING`; in the sheet it was inside each formula.
 **Do:** click through: the text at the top says what the file is; `MISSING` gives the mark a name, written in capitals as a constant.
 (~2 min)
 -->
@@ -1961,7 +1753,7 @@ print(len(values), weather.mean(values))
 ```
 ````
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 ## 💻 **zsh · Git Bash**, with `weather.py` and `mean_temp.py` in `scripts/`
 
@@ -1973,7 +1765,7 @@ $ python scripts/mean_temp.py
 </div>
 
 <!--
-**Do:** first step: `mean_temp.py` of Part 3; second step: the same script with the module.
+**Do:** first step: `mean_temp.py` as written with the loop; second step: the same script with the module.
 **Say:** what is left in the script is its own question. How a line is cut and what −999 means is in `weather.py`.
 **If asked:** the script runs from the project folder, so the path starts at `data/`; Python finds `weather.py` because it sits beside the script.
 (~2 min)
@@ -1989,7 +1781,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔎 **Three steps**
+## **Three steps**
 
 1. finds `weather.py`: in the script's folder, then in the standard library, then in the environment's packages
 2. runs it once, top to bottom: each `def` makes a function
@@ -1997,9 +1789,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## ✍️ **Three ways to write it**
+## **Three ways to write it**
 
 | The line | Then |
 | --- | --- |
@@ -2011,7 +1803,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 ## 💻 **zsh · Git Bash**, in a folder without `weather.py`
 
@@ -2034,11 +1826,11 @@ hideInToc: true
 
 # Every Script Imports the Module
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 2fr 3fr;">
+<div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📁 **The project**
+## **The project**
 
 ```text
 weather-project/
@@ -2051,7 +1843,7 @@ weather-project/
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ## 💻 **zsh · Git Bash**, in `weather-project`
 
@@ -2089,9 +1881,9 @@ print(math.sqrt(87672))                            # 296.09457948432623
 print(math.pi)                                     # 3.141592653589793
 ```
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ Part 5: a **module** is a `.py` file of functions; `import` finds it, runs it once and gives it a name. A **library** is modules someone else wrote and tested, imported the same way: `statistics.mean` does what our `mean` does.
+A **module** is a `.py` file of functions; `import` finds it, runs it once and gives it a name. A **library** is modules someone else wrote and tested, imported the same way: `statistics.mean` does what our `mean` does.
 
 </div>
 
@@ -2102,13 +1894,217 @@ print(math.pi)                                     # 3.141592653589793
 -->
 
 ---
+hideInToc: true
+---
+
+# A Larger Object: a **Figure**
+
+````md magic-move {lines: true}
+```py
+import matplotlib.pyplot as plt
+```
+```py {2}
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots()
+```
+```py {3}
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots()
+print(type(fig))   # <class 'matplotlib.figure.Figure'>
+```
+```py {4}
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots()
+print(type(fig))   # <class 'matplotlib.figure.Figure'>
+ax.plot([0, 1, 2, 3], [-4.4, -4.8, -5.5, -6.0])
+```
+```py {5}
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots()
+print(type(fig))   # <class 'matplotlib.figure.Figure'>
+ax.plot([0, 1, 2, 3], [-4.4, -4.8, -5.5, -6.0])
+plt.show()
+```
+````
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## **Objects inside objects**
+
+```text
+Figure          the image
+└─ Axes         one plot area
+   └─ Line2D    one line of data
+```
+
+</div>
+
+<div class="note-text"><code>import</code> brings in <code>matplotlib</code>, a package that does not come with Python. <code>plt.subplots()</code> hands back two objects, named <code>fig</code> and <code>ax</code>.</div>
+
+</div>
+
+<!--
+**Say:** a figure is an object like −4.4, with more inside: axes, lines, labels, each an object with methods such as `ax.plot` and `fig.savefig`.
+**Ask:** step 4: two lists go into `ax.plot`. Which is the hour and which the temperature?
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Draw the Figure
+
+```py {monaco-run} {autorun:false}
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6, 1.3), layout="constrained")
+print(type(fig))   # <class 'matplotlib.figure.Figure'>
+hours = [0, 1, 2, 3]
+ax.plot(hours, [-4.4, -4.8, -5.5, -6.0])
+ax.set(xlabel="hour", ylabel="temp_c")
+plt.show()
+```
+
+<!--
+**Do:** press ▶; the first run waits a few seconds for matplotlib to load.
+**Ask:** change `figsize=(6, 1.3)` to `(6, 1)` and run again: what changes?
+**If asked:** `len(fig.axes)` is 1 and `len(ax.lines)` is 1: each object keeps a list of the objects inside it.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# An Object from Text: **JSON**
+
+````md magic-move {lines: true}
+```py
+import json
+text = '{"temp_c": 8.7, "unit": "°C"}'
+```
+```py {3}
+import json
+text = '{"temp_c": 8.7, "unit": "°C"}'
+answer = json.loads(text)
+```
+```py {4}
+import json
+text = '{"temp_c": 8.7, "unit": "°C"}'
+answer = json.loads(text)
+print(type(text), type(answer))   # <class 'str'> <class 'dict'>
+```
+```py {5}
+import json
+text = '{"temp_c": 8.7, "unit": "°C"}'
+answer = json.loads(text)
+print(type(text), type(answer))   # <class 'str'> <class 'dict'>
+print(answer["temp_c"])           # 8.7
+```
+````
+
+<div class="note-text mt-md"><strong>JSON</strong> is a way of writing numbers, texts, lists and dictionaries as text, so that programs can send them to each other. <code>json.loads</code> reads that text and builds the Python objects; <code>json</code> comes with every Python.</div>
+
+<!--
+**Ask:** step 3: before and after `json.loads`, what has changed? The same content, first as one text, then as a dictionary.
+**Say:** a weather service on the internet answers in JSON.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Answer of a Weather Service: a `dict` of `dict`s
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## **api.open-meteo.com, 18 Oct 2026, 10:30**
+
+```text
+{"latitude": 54.68259,
+ "longitude": 25.273773,
+ ...
+ "current": {
+   "time": "2026-10-18T10:30",
+   "temperature_2m": 8.7, ...}}
+```
+
+</div>
+
+<div class="note-text">The answer of api.open-meteo.com for Vilnius, read with <code>json.loads</code> into <code>answer</code>: a dictionary whose values are dictionaries, read one key at a time. <code>...</code> marks keys left out.</div>
+
+</div>
+
+<div class="mt-md">
+
+````md magic-move {lines: true}
+```py
+print(type(answer))              # <class 'dict'>
+```
+```py {2}
+print(type(answer))              # <class 'dict'>
+print(type(answer["current"]))   # <class 'dict'>
+```
+```py {3}
+print(type(answer))              # <class 'dict'>
+print(type(answer["current"]))   # <class 'dict'>
+print(answer["current"]["temperature_2m"])  # 8.7
+```
+```py {4}
+print(type(answer))              # <class 'dict'>
+print(type(answer["current"]))   # <class 'dict'>
+print(answer["current"]["temperature_2m"])  # 8.7
+print(answer["latitude"])        # 54.68259
+```
+````
+
+</div>
+
+<!--
+**Say:** the temperature in Vilnius right now: square brackets twice, the dictionary inside the dictionary.
+**If asked:** the keys left out are `elevation`, `current_units` (°C, km/h), `generationtime_ms`, `timezone` and a few more; the answer has nine, and `current` also holds `wind_speed_10m`, 10.4.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Ask the Weather Service Now
+
+```py {monaco-run} {autorun:false}
+import json
+from pyodide.http import open_url   # in a browser; urllib on a laptop
+url = ("https://api.open-meteo.com/v1/forecast?latitude=54.69"
+       "&longitude=25.28&current=temperature_2m,wind_speed_10m")
+answer = json.loads(open_url(url).read())
+print(len(answer))                         # 9 keys
+print(answer["current"]["time"])           # 2026-10-18T10:30 when written
+print(answer["current"]["temperature_2m"]) # 8.7 when written
+```
+
+<div class="note-text mt-md">The same three steps as for <code>weather.csv</code>: text arrives, becomes objects, one value is picked out. The block needs the internet; its answer changes every 15 minutes.</div>
+
+<!--
+**Do:** press ▶. Compare the temperature with the window.
+**Say:** the object was built a second ago on a server in another country; to the program it is a dictionary like `row`.
+**If asked:** on a laptop the second line is `from urllib.request import urlopen`, and `urlopen(url).read()` gives the bytes.
+(~2 min)
+-->
+
+---
 layout: section
 hideInToc: true
 ---
 
 # Packages and **Versions**
 
-Part 6: where does the rest of Python come from, and which version arrives?
+The rest of Python comes as packages, each in a version that changes.
 
 <!--
 **Say:** `float` and `dict` are built in, `statistics` came with Python; the `Figure` did not.
@@ -2131,7 +2127,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 ## 💻 **zsh · Git Bash**, in an environment with only Python
 
@@ -2257,7 +2253,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## 🐍 **Python versions**
+## **Python versions**
 
 | Version | Released | Supported until |
 | --- | --- | --- |
@@ -2269,9 +2265,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 📦 **Builds on PyPI, 18 Oct 2026**
+## **Builds on PyPI, 18 Oct 2026**
 
 | Package | For Python |
 | --- | --- |
@@ -2300,7 +2296,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📁 **`miniforge3/envs/weather/`** on macOS
+## **`miniforge3/envs/weather/`** on macOS
 
 ```text
 bin/python                 Python 3.14.8
@@ -2312,9 +2308,9 @@ lib/python3.14/site-packages/
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📁 **`miniforge3/envs/old-thesis/`**
+## **`miniforge3/envs/old-thesis/`**
 
 ```text
 bin/python                 Python 3.11.17
@@ -2341,11 +2337,11 @@ hideInToc: true
 
 # Write the Versions Down: `environment.yml`
 
-<div class="grid-2 mt-md gap-md" style="grid-template-columns: 2fr 3fr;">
+<div class="grid-2 mt-md gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **`environment.yml`**
+## **`environment.yml`**
 
 ```yaml
 name: weather
@@ -2358,7 +2354,7 @@ dependencies:
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ## 💻 **zsh · Git Bash**
 
@@ -2376,9 +2372,9 @@ $ conda env create -f environment.yml
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-✅ Part 6: from the standard library with `import`, from conda-forge or PyPI by a package manager, into one environment per project, with the versions pinned and written down.
+The standard library comes with Python; packages come from conda-forge or PyPI through a package manager, into one environment per project, with the versions pinned and written down.
 
 </div>
 
@@ -2396,7 +2392,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
-| | 📊 Spreadsheet | 🐍 Script |
+| | Spreadsheet | Script |
 | --- | --- | --- |
 | the number | 7.16 in cell F2 | `87552 7.15996550621345`, printed |
 | how it was made | its formula; sorts, deletions, retyped cells not kept | every step, as text: `mean_temp.py`, `weather.py` |
@@ -2420,43 +2416,16 @@ hideInToc: true
 
 # **Recap**: You Can Now…
 
-<div class="stack-tight mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-<div class="card card-success card-glass pad-compact">
-
-✅ Say what a script keeps of a result that a spreadsheet does not: every step, as text that runs again
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Read a line of Python, name the type of a value, `int`, `float`, `bool` or `str`, and turn text into a number with `float()`
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Choose a container, `list`, `tuple`, `dict` or `set`, and read an object inside an object
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Repeat a step with `for`, choose with `if`, leave out rows with `continue`
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Write a step once with `def`, and import it from a module instead of copying it
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Read a version number, and say why each project has its own environment with pinned versions
-
-</div>
+| Part | You can now |
+| --- | --- |
+| **Spreadsheet and script** | say what a script keeps of a result that a spreadsheet does not: every step, as text that runs again |
+| **Values and types** | read a line of Python, name the type of a value, `int`, `float`, `bool` or `str`, and turn text into a number with `float()` |
+| **Containers** | choose a container, `list`, `tuple`, `dict` or `set`, and read an object inside an object |
+| **`for` and `if`** | repeat a step with `for`, choose with `if`, leave out rows with `continue` |
+| **Functions and modules** | write a step once with `def`, and import it from a module instead of copying it |
+| **Packages and versions** | read a version number, and say why each project has its own environment with pinned versions |
 
 </div>
 
@@ -2512,7 +2481,7 @@ print(type(h))                 # <class '__main__.Hour'>
 <div class="note-text mt-sm">A <strong>class</strong> is a new type. <code>Hour(line)</code> makes an object of it and runs <code>__init__</code> once; <code>self</code> is that new object, and <code>self.time</code> keeps a value in it, an <strong>attribute</strong>. <code>str</code>, <code>dict</code> and <code>Figure</code> are classes too.</div>
 
 <!--
-**Ask:** the coldest hour of Part 4 kept its time in a second name, `coldest_time`. A script that needs the time, temperature and wind of every hour: how many names?
+**Ask:** the coldest hour, found with `read_lines` and `temp_of`, kept its time in a second name, `coldest_time`. A script that needs the time, temperature and wind of every hour: how many names?
 **Say:** the values of one hour are kept together in one object, and reached by name after a dot, like `fig.axes`.
 **If asked:** `__main__` is the name of the script that defined the class; from a module it reads `weather.Hour`.
 (~3 min)

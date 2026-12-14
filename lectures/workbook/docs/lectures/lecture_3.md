@@ -3,15 +3,15 @@
 Lecture 3 is what lies underneath a data file. It opens on a table of ten
 short lines that takes 148 bytes on disk, and asks what a byte is and which
 148 these are. On the way it builds up bits, numbers, text and files, and
-the terminal commands that reach a file from a typed line. It closes with
+the terminal commands that look around and change files. It closes with
 every one of the 148 bytes named.
 
 ## What the lecture covers
 
 1. **The box** — a table of 148 bytes; input, algorithm, output; an
    algorithm worked through by hand, one instruction at a time.
-2. **Data representation**: unary, binary and decimal counting; the bit and
-   the byte; *n* bits give 2ⁿ values, and how many bits tell *k* things apart;
+2. **Data representation**: unary, binary and decimal counting as place
+   values; the bit and the byte; *n* bits give 2ⁿ values, and how many bits tell *k* things apart;
    hexadecimal as the short way to write bytes, on the first five bytes of
    `weather.csv` (`74 69 6D 65 2C`, 40 bits as 10 hex digits); where hex
    appears.
@@ -34,78 +34,77 @@ every one of the 148 bytes named.
    Microsoft; the hexdump of the 148-byte table, every byte counted; −16.3
    as text and as a float32.
 7. **Files from the terminal**: terminal and shell, zsh on macOS and Git
-   Bash on Windows; the terminal of VS Code; the prompt; `pwd`, `ls` and
-   `cd` as one sequence that grows click by click; `mkdir`, `cp`, `mv` and
-   `rm` as one sequence on a folder listing; the size of a file (`wc -c`) and
-   its bytes (`xxd`), each predicted before the output appears. Each command
-   is one line, the same in both shells.
+   Bash on Windows; the terminal of VS Code; `pwd`, `ls` and `cd` as one
+   sequence that grows click by click; `mkdir`, `cp`, `mv` and `rm` as one
+   sequence on a folder listing, each output predicted before it appears.
+   Each command is one line, the same in both shells.
 8. **Compression & integrity**: lossless and lossy compression, with the
    gzip size of the station's hourly log; a checksum worked by hand, what it
-   catches and what it misses; SHA-256 with `shasum -a 256` (macOS) and `sha256sum` (Git Bash), for the table
-   with LF and with CRLF.
+   catches and what it misses. SHA-256 checksums are computed and checked in
+   Lecture 4.
 
 ## The lecture, part by part
 
-The lecture is slides 1–85; when time is short, skip the slides of the
-second table. Slides 86–91 are the self-check quizzes and take no lecture
-time. To jump, type the slide number and press Enter.
+The lecture is slides 1–59. Slides 60–63 are the self-check quizzes and
+take no lecture time. To jump, type the slide number and press Enter.
 
 | Slides | Part |
 |--|--|
-| 1–7 | The table of 148 bytes; the box: input, algorithm, output |
-| 9–38 | Bits, binary counting, bytes; hex on the first bytes of `weather.csv` |
-| 40–41, 43 | Adding in binary; how the CPU computes the mean |
-| 45–52 | Integers, two's complement, overflow; floats, −16.3 as a float32, the sum of the nine daily means |
-| 55–59, 61–62 | Text and encodings; `10.4` before `5.0` answered in bytes at 57 |
-| 64, 67, 69–70 | Files and formats; the 148 bytes counted at 69; −16.3 as text and as binary |
-| 72–79 | Files from the terminal |
-| 80, 83, 85 | SHA-256, recap |
+| 1–8 | The table of 148 bytes; the box: input, algorithm, output |
+| 9–20 | Unary, binary and decimal counting, the bit and the byte; hex on the first bytes of `weather.csv` |
+| 21–25 | Adding in binary, logic gates; how the CPU computes the mean; the memory hierarchy |
+| 26–35 | Integers, two's complement, overflow; floats, −16.3 as a float32, the sum of the nine daily means |
+| 36–43 | Text and encodings; `10.4` before `5.0` answered in bytes at 37 |
+| 44–50 | Files and formats; the 148 bytes counted at 49; −16.3 as text and as binary |
+| 51–55 | Files from the terminal: `pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm` |
+| 56–58 | Compression, a checksum by hand |
+| 59 | Recap |
 
-| Skip | Slides |
-|--|--|
-| Data and Code as Files | 8 |
-| Where Hex Appears | 39 |
-| Logical Operations | 42 |
-| The Memory Hierarchy | 44 |
-| The Steps Between Floats, The Type of a Value | 53–54 |
-| Text and Bytes in Python | 60 |
-| What a Spreadsheet Changes, with its live moment | 63 |
-| File Sizes, Byte Order | 65–66 |
-| Install the Hex Editor | 68 |
-| Bit Depth of an Image | 71 |
-| Compression, A Checksum by Hand | 81–82 |
-| Key Takeaways | 84 |
-
-- **Do not cut** slide 3 (the table of 148 bytes) or slide 85 (the Recap,
-  which names all 148). Slide 69 (Reading a Hexdump) is where the count is
-  done; reach it by about minute 65.
-- **Do not cut** slides 72–79, the terminal. Seminar 4 types `pwd`,
-  `mkdir`, `cd`, `ls` and `wc` from them.
-- **Slides 10–34 are fast.** Most are one word or one picture: counting in
-  unary, binary and decimal. Together they take about ten minutes.
-- **Slide 38** (The First Five Bytes of `weather.csv`): hex is the short way
+- **Slide 19** (The First Five Bytes of `weather.csv`): hex is the short way
   to write bytes. One conversion only, `0x2C` = 2 × 16 + 12 = 44.
-- **Slide 51** (−16.3 as a float32): the four bytes `C1 82 66 66` come back
-  on slide 66 (byte order) and slide 70 (stored lowest byte first).
-- **Slide 57** (the ASCII table): sorted as text, `10.4` comes before `5.0`,
+- **Slide 32** (−16.3 as a float32): the four bytes `C1 82 66 66` come back
+  on slide 46 (byte order) and slide 50 (stored lowest byte first).
+- **Slide 37** (the ASCII table): sorted as text, `10.4` comes before `5.0`,
   because `1` is 0x31 and `5` is 0x35.
-- **Predict, then click.** Slides 38, 51, 76–79 grow step by step: a
+- **Predict, then click.** Slides 19, 32, 54 and 55 grow step by step: a
   command or a row of bits first, its output or its next form on the click.
-  Slides 59, 69 and 79 highlight one line per click. The runners of slides
-  51, 52 and 60 print nothing until ▶. Before each click, ask the room for
-  the prediction named under **Ask:** in the note.
+  Slide 39 highlights one line per click. The runners of slides 32, 33 and
+  40 print nothing until ▶. Before each click, ask the room for the
+  prediction named under **Ask:** in the note.
 - **The slides carry everything.** Every command is on its slide with its
   output, so nothing is opened beside the deck.
+
+??? info "For the lecturer"
+
+    When time is short, skip the slides of this table.
+
+    | Skip if time is short | Slides |
+    |--|--|
+    | Data and Code as Files | 8 |
+    | Where Hex Appears | 20 |
+    | Logical Operations | 23 |
+    | The Memory Hierarchy | 25 |
+    | The Steps Between Floats, The Type of a Value | 34–35 |
+    | Text and Bytes in Python | 40 |
+    | What a Spreadsheet Changes, with its live moment | 43 |
+    | File Sizes, Byte Order | 45–46 |
+    | Install the Hex Editor | 48 |
+    | Compression, A Checksum by Hand | 57–58 |
+
+    Never skip slide 3 (the table of 148 bytes) or slide 59 (the Recap,
+    which names all 148). Slide 49 (Reading a Hexdump) is where the count
+    is done; reach it by about minute 65. Slides 10–18 (counting in unary,
+    binary and decimal, the byte, hex) take about ten minutes together.
 
 ## Live in the lecture
 
 Three planned moments, each marked **Live:** in its slide's note. On the
-ASCII slide (57): a character typed by its code, and code 7, BEL, rung
+ASCII slide (37): a character typed by its code, and code 7, BEL, rung
 instead of printed. Try the bell on the laptop of the room first: the
-terminal of VS Code may stay silent. On the Unicode slide (58): a
+terminal of VS Code may stay silent. On the Unicode slide (38): a
 Word document saved on Windows under the name 🗺️ (WORLD MAP, U+1F5FA,
 picked with `Win+.`), and the bytes of that name.
-On *What a Spreadsheet Changes* (63): a two-line CSV opened in Excel, one cell
+On *What a Spreadsheet Changes* (43): a two-line CSV opened in Excel, one cell
 retyped, saved, and compared with the copy kept before.
 
 | | zsh · Git Bash | Output |
@@ -185,7 +184,7 @@ the lecture laptop; that run is the one to show.
 ## Check yourself
 
 No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 86–91: five quiz slides for students to try afterwards. The same
+slides 60–63: three quiz slides for students to try afterwards. The same
 questions, with their answers:
 
 1. A sensor writes each reading as a 16-bit unsigned integer. How many
@@ -197,15 +196,6 @@ questions, with their answers:
 3. What is a file, at the simplest level?
    *A named sequence of bytes kept by the operating system. The ending of the
    name is only a hint at how to read them.*
-4. The published SHA-256 of a file differs from the hash of your copy in every
-   digit. What follows?
-   *Your copy differs somewhere, by at least one bit. The hash says that
-   something changed, never how much.*
-5. The working directory is `~/Documents/weather-project/data`. Which
-   line prints the size of `daily.csv` in `data/processed`?
-   *`wc -c processed/daily.csv`. The working directory is
-   `data`, so the relative path starts there.*
-
 ## Paired seminar
 
 [Seminar 3](../seminars/seminar_03.md) types `daily.csv`, counts its 148
@@ -214,13 +204,13 @@ line in UTF-8 and Windows 1257, Lithuanian letters as JSON escapes in the
 Lithuanian weather service's station list, a PNG's first bytes and its size
 read with the byte order, and a zip of each. In Part 3 pairs predict, then
 measure, how many bytes a year of the hourly temperature of Vilnius takes
-as CSV and as float32. The commands of slides 72–79 are typed in Seminar 4.
+as CSV and as float32. The commands of slides 54–55 are typed again in Seminar 4.
 
-## Parked slides
+## Slides that left the deck
 
 On 13 October 2026, after the note that the binary and hex computations at
 the end were skipped through, six slides left the numbers part for
-`lectures/content/parked/03_How_Computers_Work.md`: 0x2A in Decimal, From
+`lectures/content/parked/03_cut_slides.md`: 0x2A in Decimal, From
 Decimal to Binary and Hex, Bitwise Operations, Worked Example: 5.75 as
 float32, Why 0.1 Is Not Exact and The Float Stored for 0.1. Their place is
 taken by the first five bytes of `weather.csv` in hex, an hour count added in
@@ -228,7 +218,19 @@ binary, −16.3 as a float32 and the sum of the nine daily means. The two
 slides on two's complement of before 13 October are parked there too. The same night the eight one-command slides
 of the terminal section (Where Am I, What Is Here, Change Folder, Make a
 Folder, Copy and Rename, Delete, and the old size and bytes slides) were
-parked; slides 76–79 replace them with sequences that grow click by click.
+parked; sequences that grow click by click replaced them.
+
+On 14 December 2026, after the course review, the deck ends at its answer
+and leaves the commands of Lecture 4 to Lecture 4. Six slides went to the
+same parked file: Bit Depth of an Image (fantasy game art, off the topic,
+its licence unclear), Read the Prompt, The Size of a File (`wc -c`), The
+Bytes of a File (`xxd`) and SHA-256, a Hash, all four shown again in
+Lecture 4, and Key Takeaways, merged into the Recap. Two quizzes on `wc -c`
+and SHA-256 went with them. The 28 big-type slides of counting, the
+byte, hex and ASCII (unary, the bulbs, binary digit, decimal and binary
+place values) became eight slides in the standard layout, with the same content in the
+same order; the binary addition and the logic gates lost their oversized
+type.
 
 ## Take-aways
 
@@ -247,4 +249,5 @@ parked; slides 76–79 replace them with sequences that grow click by click.
 - The terminal reaches files by typed lines: `pwd`, `ls` and `cd` look
   around, `mkdir`, `cp`, `mv` and `rm` change things, and `rm` cannot be
   undone.
-- A hash is a fingerprint of the bytes. Any change gives a different one.
+- A checksum is a short number computed from all the bytes of a file. Adding
+  them up catches one changed byte but misses two swapped ones.

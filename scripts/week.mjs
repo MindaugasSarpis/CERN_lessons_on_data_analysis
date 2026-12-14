@@ -142,7 +142,7 @@ async function presentationsWeek() {
   const text = await readFile(INDEX, 'utf8');
   const { start, end } = locate(text);
   const section = [`## This week: ${TUESDAYS[N - 1]}`, '', '| | Page |', '|--|--|',
-    '| Presentations | Project presentations, in the order agreed in class |', '', ''].join('\n');
+    `| Presentations | Project presentations on ${[...PRESENTATIONS].map((w) => TUESDAYS[w - 1]).join(' and ')} 2026, in the order agreed in class |`, '', ''].join('\n');
   if (section === text.slice(start, end)) say('index.md: "This week" unchanged');
   else {
     say(`\nindex.md, "This week":\n${section.trimEnd().split('\n').map((l) => `  + ${l}`).join('\n')}`);

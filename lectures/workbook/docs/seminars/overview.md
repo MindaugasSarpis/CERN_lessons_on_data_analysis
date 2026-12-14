@@ -7,14 +7,19 @@ two hours (Seminar 5, the first Python, runs longer), all of it in class: there 
 work done at home. The seminars practise the course's four aims:
 🔧 tool-agnostic, ♻️ reproducible, ⚙️ automated, 📁 well-organised data & files.
 
-## One theme, one question per week
+**Which seminar goes with which lecture:** Lecture 02 → Seminar 1,
+03 → 3, 04 → 4 (and the install page), 05 → 5, 06 → 6, 07 → 7, 08 → 8,
+09 → 9.
 
-The lectures follow one project, a weather station with ten years of
-hourly readings in `data/raw/weather.csv`. The seminars ask one question
-per week about real weather and climate data that anyone can fetch: the
-daily record of the Vilnius station since 1881, the weather of Vilnius
-from a weather model, CO₂ at Mauna Loa, the temperature of the Earth.
-Each question is answered by the end of the session.
+## One thread, one question per week
+
+The seminars ask one question per week about real weather and climate data
+that anyone can fetch: the daily record of the Vilnius station since 1881
+(NOAA's GHCN-Daily), the weather of Vilnius from a weather model, CO₂ at
+Mauna Loa, the temperature of the Earth. Each question is answered by the
+end of the session. Week by week they add one tool: the editor and a
+README (1), the bytes of a file (3), the shell (4), Python (5), Git (6),
+plots (7), pandas (8), Snakemake (9).
 
 - **Every seminar stands on its own.** It starts in a new, empty folder
   and hands out no file: the data is typed from the page or fetched by the
@@ -61,30 +66,31 @@ folded under it. In **Show and discuss** two or three pairs show their
 answer. The **▶ Steps** button (bottom right) shows the page one step at a
 time.
 
-## The project folder
+## The folder of a seminar
+
+Each seminar makes a new folder in the home folder, `weather-s01` to
+`weather-s09` (Seminar 6 clones its repositories into `s06`). Seminar 9
+ends with this layout:
 
 ```text
-weather-sNN/
-|- README.md            # what this is, where the data came from, how to rebuild
-|- environment.yml      # the conda environment (Seminar 5 on)
+weather-s09/
+|- Snakefile            # the rules: what each step reads and writes
+|- environment.yml      # the conda environment `analysis`
 |- data/
-|  |- raw/              # files exactly as received, never edited
-|  |- processed/        # made from data/raw by commands and scripts
-|- scripts/             # one script per step
-|  |- rebuild.sh        # one command rebuilds everything
-|- results/             # numbers and figures the scripts produce
+|  |- raw/              # the station files as downloaded, never edited
+|- scripts/             # one Python script per step
+|- results/             # yearly means, fits and the figure, made by the rules
+|- dag.svg              # the workflow as a picture
 ```
 
+Deleting `results/` and running `snakemake -c 4` makes every result again.
 The same layout is a sound default for your own project.
-
-**The golden rule:** you could delete `data/processed/` and `results/` and
-rebuild both with one command.
 
 ## Seminars and your project
 
 | | **The seminars** | **Your project** |
 |--|--|--|
-| What | One hands-on session per week on the weather project | One project of your own, developed across the semester |
+| What | One hands-on session per week on open weather and climate data | One project of your own, developed across the semester |
 | Topic | Set by the page | **Entirely your choice**: field, data, and form (analysis, app, dashboard, educational piece) |
 | Continuity | Each seminar starts from an empty folder; its data is typed or fetched from a public address | Grows all term; the seminar skills are meant to be carried into it |
 | Assessed | No | Yes: repository, one-page report, short video, final presentation (see Lecture 1) |

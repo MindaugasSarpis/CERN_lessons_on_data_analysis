@@ -388,7 +388,7 @@ NASA's rows, 116 of them yearly means, and added no month.
 
 ---
 
-### 8. Library card: the Git commands of this page { #card }
+### 8. Library card { #card }
 
 <!-- 0:52 · 3 min -->
 

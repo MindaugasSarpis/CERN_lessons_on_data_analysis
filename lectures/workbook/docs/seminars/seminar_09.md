@@ -38,12 +38,9 @@ keeps its 50 minutes.
       Reykjavík `IC000004030`. They are the stations of the region whose
       daily mean temperature (`TAVG`) has every year from 1991 to 2024;
       Riga's stops in 2004, Stockholm's and Oslo's start in 1996.
-    - **Terms:** GHCN-Daily, NOAA NCEI, "for free and unrestricted use in
-      research, education, and other non-commercial activities" (WMO
-      Resolution 40); cite Menne et al. 2012, *Global Historical
-      Climatology Network - Daily (GHCN-Daily)*, Version 3.35, NOAA NCDC,
-      [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ), accessed
-      7 December 2026.
+    - **Terms:** GHCN-Daily, NOAA NCEI, free for research and education
+      (WMO Resolution 40); cite Menne et al. 2012, [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ),
+      accessed 7 December 2026.
     - **The numbers:** every output on this page was printed on 7 December
       2026 with Snakemake 9.27.2, Python 3.14.10, pandas 3.1.2,
       Matplotlib 3.11.2 and Graphviz 14.1.2; the fits use complete years
@@ -191,19 +188,21 @@ rule download:
 `params: code=...` looks up the station's code for the script. The
 city names are written without ā and ę: they become file names.
 
-`scripts/download.py`:
+The script `scripts/download.py` fetches the station's file from NOAA and
+writes it to `snakemake.output[0]`, the file the rule makes: the script does
+not repeat its name.
 
-```python
-import urllib.request
+??? note "`scripts/download.py`"
+    ```python
+    import urllib.request
 
-url = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily"
-       f"/access/{snakemake.params.code}.csv")
-with urllib.request.urlopen(url, timeout=60) as answer:       # give up after 60 s
-    open(snakemake.output[0], "wb").write(answer.read())
-```
+    url = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily"
+           f"/access/{snakemake.params.code}.csv")
+    with urllib.request.urlopen(url, timeout=60) as answer:       # give up after 60 s
+        open(snakemake.output[0], "wb").write(answer.read())
+    ```
 
-`snakemake.output[0]` is the file the rule makes: the script does not
-repeat its name. Ask for Vilnius's file, then ask again.
+Ask for Vilnius's file, then ask again.
 
 ```text
 $ snakemake -c 1 data/raw/Vilnius.csv
@@ -259,21 +258,14 @@ A rule's input is another rule's output: that is how Snakemake knows the
 order. A rule `all` at the top, with only an `input:`, asks for the final
 files; `expand` writes one name per station.
 
-`Snakefile`, the whole file now:
+In `Snakefile`, under `STATIONS`, the years of the fits; above
+`rule download`, `rule all`; below it, two new rules:
 
 ```python
-STATIONS = {"Helsinki": "FIE00142080", "Tallinn": "EN000026038",
-            "Liepaja": "LG000026406", "Kaunas": "LH000026629",
-            "Vilnius": "LH000026730", "Warsaw": "PLM00012375"}
 FIRST, LAST = 1991, 2024                          # the years of the fits
 
 rule all:
     input: expand("results/{station}_fit.csv", station=STATIONS)
-
-rule download:
-    output: "data/raw/{station}.csv"
-    params: code=lambda wildcards: STATIONS[wildcards.station]
-    script: "scripts/download.py"
 
 rule yearly:
     input: "data/raw/{station}.csv"
@@ -287,38 +279,66 @@ rule fit:
     script: "scripts/fit.py"
 ```
 
-`scripts/yearly.py`, the mean of each year with at least 350 measured days:
+??? note "`Snakefile`, the whole file now"
+    ```python
+    STATIONS = {"Helsinki": "FIE00142080", "Tallinn": "EN000026038",
+                "Liepaja": "LG000026406", "Kaunas": "LH000026629",
+                "Vilnius": "LH000026730", "Warsaw": "PLM00012375"}
+    FIRST, LAST = 1991, 2024                          # the years of the fits
 
-```python
-import pandas as pd
+    rule all:
+        input: expand("results/{station}_fit.csv", station=STATIONS)
 
-df = pd.read_csv(snakemake.input[0], usecols=["DATE", "TAVG"], parse_dates=["DATE"])
-df["temp"] = df["TAVG"] / 10                       # the file stores tenths of °C
-by_year = df.groupby(df["DATE"].dt.year)["temp"]
-table = pd.DataFrame({"mean": by_year.mean(), "days": by_year.count()})
-table = table[table["days"] >= 350]                # years with at least 350 measured days
-table.round(3).to_csv(snakemake.output[0], index_label="year")
-```
+    rule download:
+        output: "data/raw/{station}.csv"
+        params: code=lambda wildcards: STATIONS[wildcards.station]
+        script: "scripts/download.py"
 
-`scripts/fit.py`, a straight line by least squares with its ± from the
-scatter of the years around it, per decade:
+    rule yearly:
+        input: "data/raw/{station}.csv"
+        output: "results/{station}_yearly.csv"
+        script: "scripts/yearly.py"
 
-```python
-import numpy as np
-import pandas as pd
+    rule fit:
+        input: "results/{station}_yearly.csv"
+        output: "results/{station}_fit.csv"
+        params: first=FIRST, last=LAST
+        script: "scripts/fit.py"
+    ```
 
-first, last = snakemake.params.first, snakemake.params.last
-station = snakemake.wildcards.station
-t = pd.read_csv(snakemake.input[0], index_col="year").loc[first:last]
-x, y = t.index.to_numpy() - first, t["mean"].to_numpy()
-a, b = np.polyfit(x, y, 1)                         # slope per year, intercept
-s = np.sqrt(np.sum((y - (a * x + b)) ** 2) / (len(x) - 2))   # scatter around the line
-sa = s / np.sqrt(np.sum((x - x.mean()) ** 2))      # the slope's ±
-fit = pd.DataFrame({"station": [station], "years": [len(x)],
-                    "slope": [10 * a], "error": [10 * sa]})   # °C per decade
-fit.round(2).to_csv(snakemake.output[0], index=False)
-print(f"{station}: {10 * a:+.2f} ± {10 * sa:.2f} °C per decade, {len(x)} years")
-```
+`scripts/yearly.py` makes the mean of each year with at least 350
+measured days; `scripts/fit.py` a straight line by least squares with its ±
+from the scatter of the years around it, per decade.
+
+??? note "`scripts/yearly.py`"
+    ```python
+    import pandas as pd
+
+    df = pd.read_csv(snakemake.input[0], usecols=["DATE", "TAVG"], parse_dates=["DATE"])
+    df["temp"] = df["TAVG"] / 10                       # the file stores tenths of °C
+    by_year = df.groupby(df["DATE"].dt.year)["temp"]
+    table = pd.DataFrame({"mean": by_year.mean(), "days": by_year.count()})
+    table = table[table["days"] >= 350]                # years with at least 350 measured days
+    table.round(3).to_csv(snakemake.output[0], index_label="year")
+    ```
+
+??? note "`scripts/fit.py`"
+    ```python
+    import numpy as np
+    import pandas as pd
+
+    first, last = snakemake.params.first, snakemake.params.last
+    station = snakemake.wildcards.station
+    t = pd.read_csv(snakemake.input[0], index_col="year").loc[first:last]
+    x, y = t.index.to_numpy() - first, t["mean"].to_numpy()
+    a, b = np.polyfit(x, y, 1)                         # slope per year, intercept
+    s = np.sqrt(np.sum((y - (a * x + b)) ** 2) / (len(x) - 2))   # scatter around the line
+    sa = s / np.sqrt(np.sum((x - x.mean()) ** 2))      # the slope's ±
+    fit = pd.DataFrame({"station": [station], "years": [len(x)],
+                        "slope": [10 * a], "error": [10 * sa]})   # °C per decade
+    fit.round(2).to_csv(snakemake.output[0], index=False)
+    print(f"{station}: {10 * a:+.2f} ± {10 * sa:.2f} °C per decade, {len(x)} years")
+    ```
 
 Run it on four cores:
 
@@ -393,9 +413,9 @@ run.
 ??? note "Answer"
     About 11 s on the laptop of this page, against 4 s with `-c 4`. The
     six stations share nothing until the end, so their jobs split across
-    the cores, like the pixels of a photo in the lecture; the downloads
-    mostly wait for the network, and four waits overlap. The order of the
-    jobs differs from run to run; the results do not.
+    the cores; the downloads mostly wait for the network, and four waits
+    overlap. The order of the jobs differs from run to run; the results
+    do not.
 
 ---
 
@@ -427,34 +447,36 @@ rule summary:
     script: "scripts/summary.py"
 ```
 
-`scripts/summary.py`:
+`scripts/summary.py` draws the stripes of every station on the left and
+the slopes with their ± on the right, into `results/summary.svg`.
 
-```python
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
+??? note "`scripts/summary.py`"
+    ```python
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import pandas as pd
 
-first, last = snakemake.params.first, snakemake.params.last
-fits = pd.concat(pd.read_csv(f) for f in snakemake.input.fits)
-fig, (left, right) = plt.subplots(1, 2, sharey=True, figsize=(9, 3.5),
-                                  width_ratios=[3, 1], layout="constrained")
-edges = np.arange(first, last + 2) - 0.5           # one stripe per year
-for row, f in enumerate(snakemake.input.yearly):
-    t = pd.read_csv(f, index_col="year")["mean"].reindex(range(first, last + 1))
-    stripes = left.pcolormesh(edges, [row - 0.4, row + 0.4], [t - t.mean()],
-                              cmap="RdBu_r", vmin=-2, vmax=2)
-bar = fig.colorbar(stripes, ax=left, location="left", label="°C from the station's mean")
-bar.solids.set(rasterized=False, edgecolor="face")  # a vector colour bar, no seams
-left.set_yticks(range(len(fits)), fits["station"])
-left.invert_yaxis()
-left.set_xlabel("year")
-right.errorbar(fits["slope"], range(len(fits)), xerr=fits["error"], fmt="o", capsize=3)
-right.axvline(0, color="grey", linewidth=0.8)      # zero: no warming
-right.set_xlabel("°C per decade")
-fig.savefig(snakemake.output[0])
-```
+    first, last = snakemake.params.first, snakemake.params.last
+    fits = pd.concat(pd.read_csv(f) for f in snakemake.input.fits)
+    fig, (left, right) = plt.subplots(1, 2, sharey=True, figsize=(9, 3.5),
+                                      width_ratios=[3, 1], layout="constrained")
+    edges = np.arange(first, last + 2) - 0.5           # one stripe per year
+    for row, f in enumerate(snakemake.input.yearly):
+        t = pd.read_csv(f, index_col="year")["mean"].reindex(range(first, last + 1))
+        stripes = left.pcolormesh(edges, [row - 0.4, row + 0.4], [t - t.mean()],
+                                  cmap="RdBu_r", vmin=-2, vmax=2)
+    bar = fig.colorbar(stripes, ax=left, location="left", label="°C from the station's mean")
+    bar.solids.set(rasterized=False, edgecolor="face")  # a vector colour bar, no seams
+    left.set_yticks(range(len(fits)), fits["station"])
+    left.invert_yaxis()
+    left.set_xlabel("year")
+    right.errorbar(fits["slope"], range(len(fits)), xerr=fits["error"], fmt="o", capsize=3)
+    right.axvline(0, color="grey", linewidth=0.8)      # zero: no warming
+    right.set_xlabel("°C per decade")
+    fig.savefig(snakemake.output[0])
+    ```
 
 Before running it, ask Snakemake for the workflow as a picture: `--dag`
 writes the jobs and their arrows in Graphviz's language, and `dot` draws
@@ -895,13 +917,11 @@ every year: the fit says how many years it found.
 
 ## Aims practised
 
-- ♻️ **Reproducibility:** every result is made by a rule from the raw
-  files; deleting `results/` and running `snakemake -c 4` makes the same
-  numbers again.
+- ♻️ **Reproducibility:** raw data in `data/raw/`, never edited; every
+  result in `results/` is made by a rule from the raw files, so deleting
+  `results/` and running `snakemake -c 4` makes the same numbers again.
 - ⚙️ **Automation:** one set of rules runs every station; Snakemake finds
   the order of the steps, runs independent jobs side by side and only what
   is missing or out of date: after adding a station, 5 jobs of 23.
-- 📁 **Files:** raw data in `data/raw/`, never edited; one script per step;
-  every result in `results/`, written by a script and deleted at will.
-- 🔧 **Tool-agnostic:** the steps are plain Python scripts that also run
+- 🔧 **Tool-agnosticism:** the steps are plain Python scripts that also run
   without Snakemake; the rules only say what each reads and writes.

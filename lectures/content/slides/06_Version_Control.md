@@ -31,9 +31,9 @@ hideInToc: true
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-warning card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ⚠️ **What goes wrong**
+## **What goes wrong**
 
 - A file that changes gets copied: `report_final.md`, `report_final_v2.md`, `report_final_v2_corrected.md`
 - No copy says who changed a line, when, or why
@@ -62,7 +62,7 @@ hideInToc: true
 
 # Two Copies of the **Export**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 Smiltė keeps `data/raw/daily_export.csv` of the weather project: the daily mean temperatures of 1 to 9 October 2025. Her colleague Tomas sends his copy back by e-mail. Both files have 180 bytes.
 
@@ -72,7 +72,7 @@ Smiltė keeps `data/raw/daily_export.csv` of the weather project: the daily mean
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **Smiltė's copy, lines 1 to 4**
+## **Smiltė's copy, lines 1 to 4**
 
 ```text
 nr;date;temp_c
@@ -83,9 +83,9 @@ nr;date;temp_c
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📄 **Tomas's copy, lines 1 to 4**
+## **Tomas's copy, lines 1 to 4**
 
 ```text
 nr;date;temp_c
@@ -98,7 +98,7 @@ nr;date;temp_c
 
 </div>
 
-<div class="card card-warning card-glass pad-compact table-compact mt-md">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
 | Question | What the two files say |
 | --- | --- |
@@ -142,15 +142,15 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔀 **Two versions from one start**
+## **Two versions from one start**
 
 <img src="/figures/git_versions.svg" style="max-width:100%;display:block;margin:0 auto;max-height:250px;">
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔗 **A merge joins them**
+## **A merge joins them**
 
 <img src="/figures/git_merge.svg" style="max-width:100%;display:block;margin:0 auto;max-height:250px;">
 
@@ -197,9 +197,9 @@ hideInToc: true
 
 # Where Git Comes **From**
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-## 📅 **BitKeeper, 2002 to 2005**
+## **BitKeeper, 2002 to 2005**
 
 - 2002: the Linux kernel keeps its history in BitKeeper, a proprietary tool, free of charge for the kernel's developers
 - April 2005: the company withdraws the free version
@@ -280,9 +280,9 @@ Your version differs. Git for Windows prints `2.56.0.windows.1`, Apple's Git end
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ➕ **Three more settings**
+## **Three more settings**
 
 ```text
 $ git config --global init.defaultBranch main
@@ -296,9 +296,9 @@ Type them now, once per laptop; none prints anything. They make Git name things 
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ An empty answer means the setting is missing: `git config --global user.name "Your Name"`, and the same for `user.email`. Both are written into every commit.
+An empty answer means the setting is missing: `git config --global user.name "Your Name"`, and the same for `user.email`. Both are written into every commit.
 
 </div>
 
@@ -335,7 +335,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📋 **`git add`**
+## **`git add`**
 
 Copies a file, as it is saved now, into the **staging area**: the list of what the next commit will hold.
 
@@ -343,7 +343,7 @@ Copies a file, as it is saved now, into the **staging area**: the list of what t
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🗄️ **`git commit`**
+## **`git commit`**
 
 Keeps everything staged as one version, a **commit**, in the folder `.git`: the history.
 
@@ -351,7 +351,7 @@ Keeps everything staged as one version, a **commit**, in the folder `.git`: the 
 
 <div class="card card-primary card-glass pad-compact">
 
-## ☁️ **`git push`**
+## **`git push`**
 
 Sends the commits to a copy of the repository on a server, GitHub, where others can fetch them.
 
@@ -375,12 +375,12 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 🧭 **Two ways to the same Git**
+## **Two ways to the same Git**
 
 - The **Source Control** view is the third icon of the Activity Bar: `Ctrl+Shift+G` (macOS `Cmd+Shift+G`)
 - VS Code runs the Git that is installed. Every button of the view runs a Git command
 - The same commands are typed in the terminal: **Terminal** > **New Terminal**
-- Another editor has other buttons. The commands are the same everywhere 🔧
+- Another editor has other buttons. The commands are the same everywhere
 
 </div>
 
@@ -402,15 +402,15 @@ class: live
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🖱️ **In Source Control**
+## **In Source Control**
 
 Select **Initialize Repository**. The view then lists every file of the folder under **Changes**.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⌨️ **Typed**
+## **Typed**
 
 ```text
 $ git init
@@ -425,15 +425,15 @@ $ ls -a
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 A **repository** is the project folder together with its `.git` folder. All commits are in `.git`. It is made once per project.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-⚠️ Deleting `.git` deletes the history and leaves the files. Never make a repository inside another one, and never in the home folder.
+Deleting `.git` deletes the history and leaves the files. Never make a repository inside another one, and never in the home folder.
 
 </div>
 
@@ -455,7 +455,7 @@ hideInToc: true
 
 <div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ## 💻 **zsh · Git Bash**
 
@@ -468,7 +468,7 @@ $ git status --short
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 `U` in the view and `??` in the terminal say the same: the file is **untracked**, Git sees it and has no version of it. The terminal names a folder once; `results` is empty and not listed.
 
@@ -497,9 +497,9 @@ class: live
 
 <div class="grid-2 gap-md mt-sm">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⌨️ **Typed**
+## **Typed**
 
 ```text
 $ git add README.md
@@ -513,7 +513,7 @@ A  README.md
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🖱️ **In Source Control**
+## **In Source Control**
 
 **+** beside `README.md` moves it to **Staged Changes**, and its letter turns to `A`, *added*. The file stays in the folder as it was. `git add` prints nothing.
 
@@ -534,15 +534,15 @@ hideInToc: true
 class: live
 ---
 
-# Keep It in the History: **commit**
+# Store the Staged Files as a Commit: **commit**
 
 <img src="/figures/git_commit.svg" style="max-width:100%;display:block;margin:0.2rem auto 0;max-height:185px;">
 
 <div class="grid-2 gap-md mt-sm" style="grid-template-columns: 3fr 2fr;">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⌨️ **Typed**
+## **Typed**
 
 ```text
 $ git commit -m "Add the README"
@@ -558,7 +558,7 @@ $ git status --short
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔎 **Reading the answer**
+## **Reading the answer**
 
 `main`: the **branch**, the line of commits this one starts (*root-commit*: the first). `c08a1c7`: the first digits of the commit's **id**. The staging area now equals the commit. In the view: message, then **Commit**.
 
@@ -589,7 +589,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 The **id**, `c08a1c73cb29ed8ed399f19e74f14996d05636d4`, is a checksum of all four. The same commit has the same id on every copy of the repository; another file, message or time gives another id.
 
@@ -611,7 +611,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## ✍️ **Rules**
+## **Rules**
 
 - One commit has one purpose. Two changes that do not belong together are two commits
 - The first line has at most about 50 characters
@@ -620,27 +620,27 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🔎 **Examples**
+## **Examples**
 
-❌ `update`
+**Vague:** `update`
 
-❌ `fixed stuff`
+**Vague:** `fixed stuff`
 
-❌ `final version`
+**Vague:** `final version`
 
-✅ `Add the README`
+**Clear:** `Add the README`
 
-✅ `Give the mean temperature in the README`
+**Clear:** `Give the mean temperature in the README`
 
-✅ `Mark the 120 hours of -999 in the README`
-
-</div>
+**Clear:** `Mark the 120 hours of -999 in the README`
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+</div>
+
+<div class="card card-primary card-glass pad-compact mt-md">
 
 The message is read months later, by someone who sees one line per commit and nothing else.
 
@@ -684,7 +684,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 `weather_valid.csv` has 2 511 735 bytes and would fit. It stays out because one line of `rebuild.sh` makes it again. The README promises its 87 553 lines, so a rebuilt copy can be checked.
 
@@ -705,7 +705,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **`.gitignore`, in the project folder**
+## **`.gitignore`, in the project folder**
 
 ```text
 # made by the operating system
@@ -720,7 +720,7 @@ One pattern per line, and `#` starts a comment. `*.tmp` is every file ending in 
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ## 💻 **zsh · Git Bash**
 
@@ -732,7 +732,7 @@ $ git commit -m "Add .gitignore"
 ...
 ```
 
-🖱️ In the view: right-click a file, **Add to .gitignore**.
+In Source Control: right-click a file, **Add to .gitignore**.
 
 </div>
 
@@ -749,7 +749,7 @@ $ git commit -m "Add .gitignore"
 hideInToc: true
 ---
 
-# Commit the **Rest**
+# Commit the Data and the **Scripts**
 
 <div class="grid-2 gap-md mt-sm" style="align-items:start;">
 
@@ -790,7 +790,7 @@ $ git commit -m "Add the data and the scripts"
 
 <img src="/figures/git_commit_rest.svg" style="max-width:100%;display:block;margin:0 auto;max-height:260px;">
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 - `git add .` stages all that is not ignored: the **+** on the **Changes** header
 - `!!` marks the ignored folder
@@ -835,15 +835,15 @@ class: live
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🖱️ **In Source Control**
+## **In Source Control**
 
 Smiltė adds a section **Result** to the README with the mean, 7.16 °C. The file gets the letter `M`. Select it and the **diff view** opens: green lines are new, red lines gone.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 👀 **Read it before every commit**
+## **Read it before every commit**
 
 The diff is what the commit will contain. It also shows an edit that was not meant: a deleted line, a stray character.
 
@@ -862,7 +862,7 @@ The diff is what the commit will contain. It also shows an edit that was not mea
 hideInToc: true
 ---
 
-# The Same Diff, **Typed**
+# The Diff, Typed: **git diff**
 
 <div class="grid-2 gap-md mt-md" style="grid-template-columns: 3fr 2fr;">
 
@@ -884,9 +884,9 @@ $ git diff
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔎 **Reading it**
+## **Reading it**
 
 - `+` a line that came
 - `-` a line that went
@@ -897,7 +897,7 @@ $ git diff
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 Then the cycle closes as for every change: `git add README.md`, `git commit -m "Give the mean temperature in the README"`. The new commit is `15505c4`.
 
@@ -913,7 +913,7 @@ Then the cycle closes as for every change: `git add README.md`, `git commit -m "
 hideInToc: true
 ---
 
-# One Change, Three Steps
+# An Edit, Staged and **Committed**
 
 <div class="card card-primary card-glass pad-compact table-compact mt-md">
 
@@ -927,13 +927,13 @@ hideInToc: true
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 The staging area always holds the next commit. After a commit it equals that commit, until the next `git add`.
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 Every change of the project goes this way: edit, read the diff, add, commit. `git status` says at any moment which step a file is at.
 
@@ -969,7 +969,7 @@ c08a1c7 Add the README
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 - One line per commit, newest first: the id, then the message
 - `(HEAD -> main)` marks the commit the working folder is at, the newest of the branch `main`
@@ -977,7 +977,7 @@ c08a1c7 Add the README
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 - `git log` without `--oneline` adds the author and the date of each commit
 - The **Graph** at the bottom of Source Control lists the same commits
@@ -1027,7 +1027,7 @@ In the view, the bent arrow beside a changed file is **Discard Changes**: the fi
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ## 💻 **zsh · Git Bash**
 
@@ -1060,9 +1060,9 @@ nothing to commit, working tree clean
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ An edit that was never committed and is discarded is gone. Git has no copy of it. Read the diff first.
+An edit that was never committed and is discarded is gone. Git has no copy of it. Read the diff first.
 
 </div>
 
@@ -1117,9 +1117,9 @@ $ git log --oneline -2
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔁 **A new commit replaces the old**
+## **A new commit replaces the old**
 
 `--amend` makes a new commit with the corrected message, `2eab6b2`, and `c2422af` leaves the history.
 
@@ -1129,9 +1129,9 @@ In the view: the arrow on **Commit**, then **Commit (Amend)**.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ Amend only a commit that has not been pushed. A commit that others may already have is corrected by a new commit.
+Amend only a commit that has not been pushed. A commit that others may already have is corrected by a new commit.
 
 </div>
 
@@ -1187,7 +1187,7 @@ $ echo $?
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 `git rm` deletes the file and stages the deletion. The commit looked tidy: `daily.csv` holds the same nine values. Then the rebuild stops with status 1, because the script reads the raw export. Raw files are never deleted.
 
@@ -1239,9 +1239,9 @@ $ ./scripts/rebuild.sh
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-## ↩️ **A commit that does the opposite**
+## **A commit that does the opposite**
 
 `revert` adds a commit with the reverse change. Nothing leaves the history, so it is safe for pushed commits. `--no-edit` keeps the proposed message.
 
@@ -1269,9 +1269,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ Only the first row loses work: an edit that was never committed has no copy in Git. Every other row keeps what was committed.
+Only the first row loses work: an edit that was never committed has no copy in Git. Every other row keeps what was committed.
 
 </div>
 
@@ -1304,15 +1304,15 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🆕 **A new, empty repository on GitHub**
+## **A new, empty repository on GitHub**
 
 <img src="/figures/git_remote_empty.svg" style="max-width:100%;display:block;margin:0 auto;max-height:260px;">
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⬆️ **After the first push**
+## **After the first push**
 
 <img src="/figures/git_remote_pushed.svg" style="max-width:100%;display:block;margin:0 auto;max-height:260px;">
 
@@ -1338,7 +1338,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 🪪 **Create it once**
+## **Create it once**
 
 1. Open `github.com` and select **Sign up**
 2. Enter an e-mail address, a password and a user name
@@ -1347,9 +1347,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## 🤔 **Choose with care**
+## **Choose with care**
 
 - The user name is public and part of every address: `github.com/<user>/<repository>`
 - Use an e-mail address that you keep after your studies
@@ -1375,7 +1375,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🖱️ **In Source Control**
+## **In Source Control**
 
 1. When everything is committed, the button reads **Publish Branch**. Select it
 2. VS Code asks: *The extension 'GitHub' wants to sign in using GitHub.* Select **Allow**, sign in in the browser and return
@@ -1386,7 +1386,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 From now on the button reads **Sync Changes**: it sends your new commits and brings the others' new commits.
 
@@ -1403,9 +1403,9 @@ hideInToc: true
 
 # Publish to GitHub, **Typed**
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-## 🌐 **On `github.com` first**
+## **On `github.com` first**
 
 **New repository**, the name `weather-project`, **Private**, no README, **Create repository**. `remote add` gives the new repository's address the short name `origin`; `push -u` sends `main` the first time. Later a plain `git push` is enough.
 
@@ -1443,9 +1443,9 @@ hideInToc: true
 
 <div class="grid-2 gap-md mt-sm">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⌨️ **A staged edit, then a push**
+## **A staged edit, then a push**
 
 ```text
 $ git status --short
@@ -1460,7 +1460,7 @@ The edit is staged, not committed: `push` sends commits only.
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📦 **What the first push sent**
+## **What the first push sent**
 
 - The 8 commits GitHub lacked, under the same ids
 - The files of those commits, compressed: 554 KiB
@@ -1493,7 +1493,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 Commit whenever one step of work is done, push when you stop for the day: then the history is on two computers.
 
@@ -1528,7 +1528,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🤝 **One shared repository**
+## **One shared repository**
 
 <img src="/figures/git_ways_shared.svg" style="max-width:100%;display:block;margin:0.3rem auto 0;max-height:205px;">
 
@@ -1538,7 +1538,7 @@ Both push to it. For a group that works together every day: a lab, a thesis with
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🍴 **Fork and pull request**
+## **Fork and pull request**
 
 <img src="/figures/git_ways_fork.svg" style="max-width:100%;display:block;margin:0.3rem auto 0;max-height:205px;">
 
@@ -1565,7 +1565,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-tight">
 
-## 🤝 **On `github.com`, in Smiltė's repository**
+## **On `github.com`, in Smiltė's repository**
 
 1. **Settings**, then **Collaborators** in the list on the left
 2. **Add people**, type Tomas's user name, select him
@@ -1573,9 +1573,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ✍️ **What Tomas may do then**
+## **What Tomas may do then**
 
 - See the private repository and clone it
 - Push his commits to it, as Smiltė does
@@ -1585,7 +1585,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 A collaborator writes to the same history. Every commit still carries its author, so the history says which of the two made each change.
 
@@ -1609,7 +1609,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📥 **Tomas clones the project**
+## **Tomas clones the project**
 
 ````md magic-move
 ```text
@@ -1629,7 +1629,7 @@ $ git log --oneline -1
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 The clone has every commit, under the same ids, and every committed file. Tomas commits in it as on any repository, and his pushes reach Smiltė's repository on GitHub.
 
@@ -1651,7 +1651,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 💻 **Tomas changes line 2 of the export to 6,4, commits, pushes**
+## **Tomas changes line 2 of the export to 6,4, commits, pushes**
 
 ```text
 $ git add data/raw/daily_export.csv
@@ -1668,9 +1668,9 @@ $ git push
 
 <div class="grid-2 gap-md mt-sm">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⬇️ **Smiltė pulls**
+## **Smiltė pulls**
 
 ```text
 $ git pull
@@ -1698,7 +1698,7 @@ hideInToc: true
 
 # Both Commit, the Second Push Is **Refused**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 Tomas rewords lines 3 and 4 of the README, commits `7abaa0d` and pushes. Smiltė has not pulled since; she rewrites the same two lines.
 
@@ -1708,7 +1708,7 @@ Tomas rewords lines 3 and 4 of the README, commits `7abaa0d` and pushes. Smiltė
 
 <div class="card card-primary card-glass pad-compact">
 
-## 💻 **Smiltė**
+## **Smiltė**
 
 ```text
 $ git add README.md
@@ -1724,9 +1724,9 @@ error: failed to push some refs to '…'
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔀 **The two histories**
+## **The two histories**
 
 <img src="/figures/git_refused.svg" style="max-width:100%;display:block;margin:0.4rem auto 0;">
 
@@ -1750,7 +1750,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 💻 **Smiltė**
+## **Smiltė**
 
 ```text
 $ git pull --no-edit
@@ -1780,7 +1780,7 @@ hideInToc: true
 
 # A Merge **Conflict**
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 ```text
 $ git status --short
@@ -1789,9 +1789,9 @@ UU README.md
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-## 📄 **`README.md` now**
+## **`README.md` now**
 
 <pre class="slidev-code conflict-block"><code># Weather Station
 
@@ -1826,13 +1826,13 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 **2.** Above the block: **Accept Current Change**, **Accept Incoming Change**, **Accept Both Changes**. Or edit the lines. The markers must go.
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 **3.** **+** stages the file. **Continue** makes the merge commit; its message is already filled in.
 
@@ -1851,9 +1851,9 @@ hideInToc: true
 
 # Resolve, Commit, Push
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-## 📄 **`README.md` after the edit: both versions joined, no marker left**
+## **`README.md` after the edit: both versions joined, no marker left**
 
 ```text
 Ten years of hourly readings from one weather station, 87 672 hours, and
@@ -1880,9 +1880,9 @@ $ git push
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔀 **The history now**
+## **The history now**
 
 <img src="/figures/git_merged.svg" style="max-width:100%;display:block;margin:0.3rem auto 0;max-height:150px;">
 
@@ -1894,271 +1894,6 @@ $ git push
 **Say:** `git add` tells Git the conflict is settled, the commit closes the merge. A merge commit has two commits before it: the two lines that join in the graph. Now the push goes through, and Tomas gets the merge with his next pull.
 **If asked:** the first line of the message is `Merge branch 'main' of https://github.com/smilte-example/weather-project`; below it Git lists the file that had the conflict. `git log --oneline --graph` draws the same history with `*`, `|` and `/`. `git merge --abort` puts everything back as before the pull.
 (~3 min)
--->
-
----
-hideInToc: true
----
-
-# Fork: Your Own Copy on **GitHub**
-
-<div class="card card-info card-glass pad-compact mt-sm">
-
-Smiltė's repository is public since her report came out. Rūta, at another university, has the range of every column and wants it in the README. She may read the repository, not push to it.
-
-</div>
-
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary card-glass pad-tight">
-
-## 🍴 **On `github.com/smilte-example/weather-project`**
-
-1. **Fork**, at the top right of the page
-2. Owner: her own account; the name stays `weather-project`
-3. **Create fork**
-
-</div>
-
-<div class="card card-secondary card-glass pad-tight">
-
-## 📂 **`github.com/ruta-example/weather-project`**
-
-- Every commit of Smiltė's, under the same ids
-- Rūta may push to it, and nobody else has to agree
-- Its page reads *forked from smilte-example/weather-project*
-
-</div>
-
-</div>
-
-<!--
-**Say:** a fork is a clone that GitHub makes, on GitHub, under Rūta's name. Smiltė's repository does not change and is not asked.
-**If asked:** Settings, then **Change visibility** at the bottom of the General page, makes a private repository public.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Clone the Fork, Make a **Branch**
-
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 💻 **Rūta**
-
-````md magic-move
-```text
-$ git clone https://github.com/ruta-example/weather-project.git
-Cloning into 'weather-project'...
-...
-```
-```text
-$ git clone https://github.com/ruta-example/weather-project.git
-Cloning into 'weather-project'...
-...
-$ cd weather-project
-$ git switch -c ranges
-Switched to a new branch 'ranges'
-```
-````
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 🖱️ **In VS Code**
-
-The branch name at the left of the Status Bar, then **Create new branch...**, `ranges`, Enter.
-
-</div>
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-A **branch** is a separate line of commits. A pull request proposes one branch, so Rūta's commits go to `ranges` and her `main` stays equal to Smiltė's.
-
-</div>
-
-<!--
-**Say:** Rūta clones her fork, not Smiltė's repository: `origin` is then the fork, the one repository she may push to.
-**If asked:** `git branch` lists the branches and marks the one in use with `*`.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Commit on the Branch, Push It to the **Fork**
-
-<div class="card card-primary card-glass pad-compact mt-sm">
-
-## 💻 **Rūta, after adding a column Range to the README's table of columns**
-
-```text
-$ git add README.md
-$ git commit -m "Give the range of each column"
-[ranges 6e10712] Give the range of each column
- 1 file changed, 6 insertions(+), 6 deletions(-)
-$ git push -u origin ranges
-...
-remote: Create a pull request for 'ranges' on GitHub by visiting:
-remote:      https://github.com/ruta-example/weather-project/pull/new/ranges
-...
- * [new branch]      ranges -> ranges
-branch 'ranges' set up to track 'origin/ranges'.
-```
-
-</div>
-
-<div class="note-text mt-sm">Here <code>origin</code> is Rūta's fork, the one repository she may push to. <code>-u origin ranges</code> sends the new branch there. Lines that begin with <code>remote:</code> are written by GitHub.</div>
-
-<!--
-**Say:** nothing has reached Smiltė yet. The commit is in Rūta's fork, on the branch `ranges`.
-**If asked:** the ranges, -16.3 to 32.4 °C, 34 to 100 % and 0.0 to 12.0 m/s, are the minimum and maximum of the valid rows.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Open a Pull **Request**
-
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary card-glass pad-tight">
-
-## 🌐 **On `github.com`, as Rūta**
-
-1. The yellow banner *ranges had recent pushes*: **Compare & pull request**
-2. Check the line: `smilte-example/weather-project`, `main` ← `ruta-example/weather-project`, `ranges`
-3. Title: the commit message. Below it: what changed and why
-4. **Create pull request**
-
-</div>
-
-<div class="card card-secondary card-glass pad-tight">
-
-## 📨 **What Smiltė receives**
-
-- Pull request **#1** in her repository: merge `ranges` of the fork into `main`
-- Its tabs: **Conversation**, **Commits**, **Checks**, **Files changed** (the diff)
-- A commit Rūta pushes to `ranges` later joins the request
-
-</div>
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-A **pull request** asks the owner to take a branch in. Nobody types `git pull` for it: discussion, review and the merge happen on its page on GitHub.
-
-</div>
-
-<!--
-**Say:** the arrow `←` reads "into ← from": into Smiltė's `main`, from Rūta's `ranges`.
-**If asked:** GitHub also offers **Allow edits from maintainers** (on a fork with workflows: *Allow edits and access to secrets by maintainers*): Smiltė may then push small fixes to Rūta's branch herself.
-(~3 min)
--->
-
----
-hideInToc: true
----
-
-# Review and Merge the Pull **Request**
-
-<div class="card card-primary card-glass pad-compact mt-sm">
-
-## 🔎 **On `github.com`, as Smiltė**
-
-**Pull requests**, then **#1**. **Files changed** shows the diff: a comment on a line, or **Review changes**, **Approve**, **Submit review**. At the bottom of **Conversation**: **Merge pull request**, then **Confirm merge**.
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact mt-md">
-
-## 💻 **Then on Smiltė's laptop**
-
-```text
-$ git pull
-...
-Fast-forward
- README.md | 12 ++++++------
-...
-```
-
-<img src="/figures/git_pr_merged.svg" style="max-width:100%;display:block;margin:0.6rem auto 0;max-height:120px;">
-
-</div>
-
-<!--
-**Say:** GitHub made the merge commit `2c8f8b0`, with Smiltė as author; `6e10712` keeps Rūta as its author. Smiltė's `git pull` only moves `main` forward: a fast-forward.
-**If asked:** Rūta updates her fork with **Sync fork**, then **Update branch** on its page, and on her laptop `git switch main`, then `git pull`. Smiltė may also refuse: **Close pull request**, with a comment that says why.
-(~3 min)
--->
-
----
-hideInToc: true
----
-
-# A Shared Repository or a **Fork**
-
-<div class="card card-primary card-glass pad-compact table-compact mt-md">
-
-| | Shared repository | Fork and pull request |
-| --- | --- | --- |
-| Who pushes to Smiltė's repository | Smiltė and every collaborator she invited | Smiltė and her collaborators. Rūta pushes to her fork |
-| How a change arrives | `git push` | A pull request, merged by someone who may push |
-| Read by someone else before `main` changes | Only if the group agrees on it | Always: the request waits |
-| For | A lab, a thesis, a course team | Anyone else: open source, another group |
-
-</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-Inside a shared repository the same review works: push a branch, open a pull request from it into `main`. Many groups never push to `main` directly.
-
-</div>
-
-<!--
-**Ask:** you find a wrong unit in the README of a package you use. Which way? A fork and a pull request: you cannot push there.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Every Step, in Source Control and **Typed**
-
-<div class="card card-primary card-glass pad-compact table-compact mt-sm">
-
-| Step | In Source Control | Typed |
-| --- | --- | --- |
-| Create the repository | **Initialize Repository** | `git init` |
-| See what changed | The **Changes** list. Select a file for its diff | `git status`, `git diff` |
-| Stage, unstage | **+**, **−** | `git add <file>`, `git restore --staged <file>` |
-| Commit | Message, then **Commit** | `git commit -m "…"` |
-| Discard an edit | **Discard Changes** | `git restore <file>` |
-| Read the history | **Graph** | `git log --oneline` |
-| Take back a commit | No button: typed | `git revert <id>` |
-| Send and fetch | **Sync Changes** | `git push`, `git pull` |
-| New branch | Branch name in the Status Bar | `git switch -c <name>` |
-| Propose a change | On `github.com`: **Fork**, **Compare & pull request** | `git push -u origin <branch>`, then on `github.com` |
-
-</div>
-
-<div class="note-text mt-sm">A working day: pull, edit, read the diff, stage, commit with a message that says why, push.</div>
-
-<!--
-**Say:** the left column is what the room clicks, the right what it types; both run the same Git.
-(~2 min)
 -->
 
 ---
@@ -2208,17 +1943,17 @@ f2546ed (Tomas 2026-10-20 11:30:00 +0300 2) 1;2025-10-01;6,4
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📜 **`git log -- data/raw`**
+## **`git log -- data/raw`**
 
 Only the commits that changed something in `data/raw`. A folder of files that are never edited should have one: the commit that added them. Here it has four.
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔎 **`git blame -L 2,2`**
+## **`git blame -L 2,2`**
 
 For each line, the commit that last changed it, with its author and time. Line 2 of the export, `6,4`, comes from `f2546ed`, by Tomas, at 11:30.
 
@@ -2282,9 +2017,9 @@ Date:   Tue Oct 20 11:30:00 2026 +0300
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 🧾 **The questions of the start**
+## **The questions of the start**
 
 | Question | Answer |
 | --- | --- |
@@ -2304,61 +2039,306 @@ Date:   Tue Oct 20 11:30:00 2026 +0300
 -->
 
 ---
+layout: section
+hideInToc: true
+---
+
+# Fork and Pull **Request**
+
+A change proposed to a repository one may read but not push to.
+
+<!--
+**Say:** Rūta, at another university, may read Smiltė's public repository but not push to it.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Fork: Your Own Copy on **GitHub**
+
+<div class="card card-primary card-glass pad-compact mt-sm">
+
+Smiltė's repository is public since her report came out. Rūta, at another university, has the range of every column and wants it in the README. She may read the repository, not push to it.
+
+</div>
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary card-glass pad-tight">
+
+## **On `github.com/smilte-example/weather-project`**
+
+1. **Fork**, at the top right of the page
+2. Owner: her own account; the name stays `weather-project`
+3. **Create fork**
+
+</div>
+
+<div class="card card-primary card-glass pad-tight">
+
+## **`github.com/ruta-example/weather-project`**
+
+- Every commit of Smiltė's, under the same ids
+- Rūta may push to it, and nobody else has to agree
+- Its page reads *forked from smilte-example/weather-project*
+
+</div>
+
+</div>
+
+<!--
+**Say:** a fork is a clone that GitHub makes, on GitHub, under Rūta's name. Smiltė's repository does not change and is not asked.
+**If asked:** Settings, then **Change visibility** at the bottom of the General page, makes a private repository public.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Clone the Fork, Make a **Branch**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## **Rūta**
+
+````md magic-move
+```text
+$ git clone https://github.com/ruta-example/weather-project.git
+Cloning into 'weather-project'...
+...
+```
+```text
+$ git clone https://github.com/ruta-example/weather-project.git
+Cloning into 'weather-project'...
+...
+$ cd weather-project
+$ git switch -c ranges
+Switched to a new branch 'ranges'
+```
+````
+
+</div>
+
+<div class="card card-primary card-glass pad-compact">
+
+## **In VS Code**
+
+The branch name at the left of the Status Bar, then **Create new branch...**, `ranges`, Enter.
+
+</div>
+
+</div>
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+A **branch** is a separate line of commits. A pull request proposes one branch, so Rūta's commits go to `ranges` and her `main` stays equal to Smiltė's.
+
+</div>
+
+<!--
+**Say:** Rūta clones her fork, not Smiltė's repository: `origin` is then the fork, the one repository she may push to.
+**If asked:** `git branch` lists the branches and marks the one in use with `*`.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Commit on the Branch, Push It to the **Fork**
+
+<div class="card card-primary card-glass pad-compact mt-sm">
+
+## **Rūta, after adding a column Range to the README's table of columns**
+
+```text
+$ git add README.md
+$ git commit -m "Give the range of each column"
+[ranges 6e10712] Give the range of each column
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+$ git push -u origin ranges
+...
+remote: Create a pull request for 'ranges' on GitHub by visiting:
+remote:      https://github.com/ruta-example/weather-project/pull/new/ranges
+...
+ * [new branch]      ranges -> ranges
+branch 'ranges' set up to track 'origin/ranges'.
+```
+
+</div>
+
+<div class="note-text mt-sm">Here <code>origin</code> is Rūta's fork, the one repository she may push to. <code>-u origin ranges</code> sends the new branch there. Lines that begin with <code>remote:</code> are written by GitHub.</div>
+
+<!--
+**Say:** nothing has reached Smiltė yet. The commit is in Rūta's fork, on the branch `ranges`.
+**If asked:** the ranges, -16.3 to 32.4 °C, 34 to 100 % and 0.0 to 12.0 m/s, are the minimum and maximum of the valid rows.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Open a Pull **Request**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary card-glass pad-tight">
+
+## **On `github.com`, as Rūta**
+
+1. The yellow banner *ranges had recent pushes*: **Compare & pull request**
+2. Check the line: `smilte-example/weather-project`, `main` ← `ruta-example/weather-project`, `ranges`
+3. Title: the commit message. Below it: what changed and why
+4. **Create pull request**
+
+</div>
+
+<div class="card card-primary card-glass pad-tight">
+
+## **What Smiltė receives**
+
+- Pull request **#1** in her repository: merge `ranges` of the fork into `main`
+- Its tabs: **Conversation**, **Commits**, **Checks**, **Files changed** (the diff)
+- A commit Rūta pushes to `ranges` later joins the request
+
+</div>
+
+</div>
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+A **pull request** asks the owner to take a branch in. Nobody types `git pull` for it: discussion, review and the merge happen on its page on GitHub.
+
+</div>
+
+<!--
+**Say:** the arrow `←` reads "into ← from": into Smiltė's `main`, from Rūta's `ranges`.
+**If asked:** GitHub also offers **Allow edits from maintainers** (on a fork with workflows: *Allow edits and access to secrets by maintainers*): Smiltė may then push small fixes to Rūta's branch herself.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Review and Merge the Pull **Request**
+
+<div class="card card-primary card-glass pad-compact mt-sm">
+
+## **On `github.com`, as Smiltė**
+
+**Pull requests**, then **#1**. **Files changed** shows the diff: a comment on a line, or **Review changes**, **Approve**, **Submit review**. At the bottom of **Conversation**: **Merge pull request**, then **Confirm merge**.
+
+</div>
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+## **Then on Smiltė's laptop**
+
+```text
+$ git pull
+...
+Fast-forward
+ README.md | 12 ++++++------
+...
+```
+
+<img src="/figures/git_pr_merged.svg" style="max-width:100%;display:block;margin:0.6rem auto 0;max-height:120px;">
+
+</div>
+
+<!--
+**Say:** GitHub made the merge commit `2c8f8b0`, with Smiltė as author; `6e10712` keeps Rūta as its author. Smiltė's `git pull` only moves `main` forward: a fast-forward.
+**If asked:** Rūta updates her fork with **Sync fork**, then **Update branch** on its page, and on her laptop `git switch main`, then `git pull`. Smiltė may also refuse: **Close pull request**, with a comment that says why.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Shared Repository or a **Fork**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
+
+| | Shared repository | Fork and pull request |
+| --- | --- | --- |
+| Who pushes to Smiltė's repository | Smiltė and every collaborator she invited | Smiltė and her collaborators. Rūta pushes to her fork |
+| How a change arrives | `git push` | A pull request, merged by someone who may push |
+| Read by someone else before `main` changes | Only if the group agrees on it | Always: the request waits |
+| For | A lab, a thesis, a course team | Anyone else: open source, another group |
+
+</div>
+
+<div class="card card-primary card-glass pad-compact mt-md">
+
+Inside a shared repository the same review works: push a branch, open a pull request from it into `main`. Many groups never push to `main` directly.
+
+</div>
+
+<!--
+**Ask:** you find a wrong unit in the README of a package you use. Which way? A fork and a pull request: you cannot push there.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Every Step, in Source Control and **Typed**
+
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
+
+| Step | In Source Control | Typed |
+| --- | --- | --- |
+| Create the repository | **Initialize Repository** | `git init` |
+| See what changed | The **Changes** list. Select a file for its diff | `git status`, `git diff` |
+| Stage, unstage | **+**, **−** | `git add <file>`, `git restore --staged <file>` |
+| Commit | Message, then **Commit** | `git commit -m "…"` |
+| Discard an edit | **Discard Changes** | `git restore <file>` |
+| Read the history | **Graph** | `git log --oneline` |
+| Take back a commit | No button: typed | `git revert <id>` |
+| Send and fetch | **Sync Changes** | `git push`, `git pull` |
+| New branch | Branch name in the Status Bar | `git switch -c <name>` |
+| Propose a change | On `github.com`: **Fork**, **Compare & pull request** | `git push -u origin <branch>`, then on `github.com` |
+
+</div>
+
+<div class="note-text mt-sm">A working day: pull, edit, read the diff, stage, commit with a message that says why, push.</div>
+
+<!--
+**Say:** the left column is what the room clicks, the right what it types; both run the same Git.
+(~2 min)
+-->
+
+---
 hideInToc: true
 ---
 
 # **Recap**: You Can Now…
 
-<div class="grid-2 gap-md mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-<div class="card card-success card-glass pad-compact">
-
-✅ Say what a history keeps that copies do not: who, when and **why**
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Say where `git add`, `git commit` and `git push` put a change, and who sees it then
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Keep made files out with `.gitignore`
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Read a **diff** and the history, and undo an edit or a commit
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Share one repository: clone, pull, push, and resolve a **conflict**
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Propose a change to someone else's project: a **fork** and a **pull request**
-
-</div>
-
-</div>
-
-<div class="card card-accent card-glass pad-tight mt-md">
-
-## 🔬 **A result and its commit**
-
-A number that leaves the project carries the id of the commit that made it. With the id, the files behind the result come back exactly.
+| Part | You can now |
+| --- | --- |
+| **Copies and history** | say what a history keeps that copies do not: who, when and **why** |
+| **Tracking changes** | say where `git add`, `git commit` and `git push` put a change, and who sees it then |
+| **What goes in** | keep made files out with `.gitignore` |
+| **History and undoing** | read a **diff** and the history, and undo an edit or a commit |
+| **Working together** | share one repository: clone, pull, push, and resolve a **conflict** |
+| **A result and its commit** | find who changed a line, when and why: `git log`, `git blame`, `git show` |
+| **Fork and pull request** | propose a change to someone else's project |
 
 </div>
 
 <!--
-**Do:** go through the six cards; let the room nod or object.
+**Say:** one line per part. A number that leaves the project carries the id of the commit that made it; with the id, the files behind the result come back exactly.
 (~1 min)
 -->
 
@@ -2386,7 +2366,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📁 **One version of the project**
+## **One version of the project**
 
 - The bytes of every file
 - The path of every file, such as `data/raw/weather.csv`
@@ -2395,9 +2375,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🗂️ **The obvious way: copy the folder**
+## **The obvious way: copy the folder**
 
 ```text
 weather-project_2026-10-13/
@@ -2411,7 +2391,7 @@ The folder holds 5.03 MB, nearly all of it the four data files. Fifteen copies t
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 Git keeps the same four things and stores each content once. The tool is a checksum: a short number computed from all the bytes of a content.
 
@@ -2447,9 +2427,9 @@ ef0493b275aa2080237f676d2ef6559246f56636
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📏 **What the number is**
+## **What the number is**
 
 - 40 hex digits are 160 bits. The hash is **SHA-1**, an older relative of SHA-256, which has 64 digits
 - One changed letter changes the whole number
@@ -2457,9 +2437,9 @@ ef0493b275aa2080237f676d2ef6559246f56636
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔀 **The same word, another ending**
+## **The same word, another ending**
 
 `printf` writes `hello` with `\r\n`, the line ending of Windows programs: `ef0493b2…`. The word is the same, so the bytes that reached Git must differ.
 
@@ -2493,17 +2473,17 @@ b  l  o  b     7     h  e  l  l  o  CR LF
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧾 **A header, then the bytes**
+## **A header, then the bytes**
 
 The header is the word `blob`, a space, the number of bytes as decimal text, and one zero byte. A **blob** is Git's word for the content of a file. The id is the SHA-1 of the header and the content together.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ↩️ **Where the 7 comes from**
+## **Where the 7 comes from**
 
 `echo` ends the text with `0a`: 6 bytes. `printf` was told to write `0d 0a`, the ending a Windows program such as Notepad writes: 7 bytes. Other bytes, so another id.
 
@@ -2540,17 +2520,17 @@ $ shasum -a 256 data/raw/weather.csv
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 💻 **Bytes as they are**
+## **Bytes as they are**
 
 Git hashes `blob 2515215`, a zero byte, then the 2 515 215 bytes of the file. A file is read as it is, so nothing is added. A copy under another name has the same id: name and date are not hashed.
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🗜️ **Stored once, compressed**
+## **Stored once, compressed**
 
 `git add` keeps the blob in `.git/objects/f8/`, in a file named by the other 38 digits. That file has 722 938 bytes: Git compresses with DEFLATE, the method of zip.
 
@@ -2571,9 +2551,9 @@ hideInToc: true
 
 # A Folder Is a **List**
 
-<div class="card card-secondary card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-## 📋 **The SHA-256 checksums of `data/raw`**
+## **The SHA-256 checksums of `data/raw`**
 
 ```text
 $ shasum -a 256 data/raw/*
@@ -2585,7 +2565,7 @@ $ shasum -a 256 data/raw/*
 
 <div class="card card-primary card-glass pad-compact mt-md">
 
-## 🌳 **The list Git keeps for `data/raw`**
+## **The list Git keeps for `data/raw`**
 
 ```text
 $ git cat-file -p ee85972a
@@ -2595,7 +2575,7 @@ $ git cat-file -p ee85972a
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 Git's list of a folder is a **tree**: one line per file, a mode, the kind, the blob id and the name. `100644 blob` is an ordinary file. The tree is itself content, so it has an id of its own: `ee85972a…`.
 
@@ -2630,17 +2610,17 @@ $ git cat-file -p d87619c9
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📂 **A subfolder is a tree**
+## **A subfolder is a tree**
 
 A line `040000 tree` names the list of a subfolder. The top list names `data`, and `data` names `raw`, the list of the slide before.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔗 **One id for the whole project**
+## **One id for the whole project**
 
 Change one byte of `weather.csv`: its blob id changes, so the list of `raw` changes, then `data`, then the top list. `b9c01664` fixes every byte and every name.
 
@@ -2675,7 +2655,7 @@ Add the data and the scripts
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 - `tree`: the snapshot, as the id of the top list
 - `parent`: the commit that came before
@@ -2683,7 +2663,7 @@ Add the data and the scripts
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 The last line is the message: why. A commit is these 233 bytes of text. It holds no file and no difference between files. It points to a complete snapshot.
 
@@ -2700,7 +2680,7 @@ The last line is the message: why. A commit is these 233 bytes of text. It holds
 hideInToc: true
 ---
 
-# One Commit, Drawn
+# The Objects of One **Commit**
 
 <div class="mt-sm" style="display: flex; justify-content: center;">
 
@@ -2737,17 +2717,17 @@ The recipe of the blob, with `commit 233` and a zero byte as the header.
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔒 **What the id fixes**
+## **What the id fixes**
 
 The hashed text holds the id of the tree and the id of the parent. So one commit id fixes every file of this version and every version before it.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📌 **Consequences**
+## **Consequences**
 
 - An old version cannot be changed unnoticed: every later id would change
 - A corrected message gives another id: `--amend` makes a new commit
@@ -2783,7 +2763,7 @@ Every commit names its parent. The first has none, a merge has two. The arrows p
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 Each commit has its own tree, a complete snapshot. Snapshots share every blob that did not change: `README.md` is blob `5b35420e…` in all four.
 
@@ -2806,7 +2786,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🏷️ **A file of 41 bytes**
+## **A file of 41 bytes**
 
 ```text
 $ cat .git/HEAD
@@ -2819,9 +2799,9 @@ a9f65a6cc855739979919aae1a861f1a0bc8d58e
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ➡️ **A commit moves the name**
+## **A commit moves the name**
 
 ```text
 $ git add README.md
@@ -2896,9 +2876,9 @@ processed  raw
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ♻️ **The ignored folder comes back**
+## **The ignored folder comes back**
 
 `data/processed` is not in the clone: Git stores files, not folders, and this folder was ignored. Line 3 of `rebuild.sh`, `mkdir -p data/processed`, makes the folder; the next two lines fill it.
 
@@ -2930,17 +2910,17 @@ $ shasum -a 256 data/processed/daily.csv
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ❌ **Not the promised file**
+## **Not the promised file**
 
 The README promises `daily.csv` with SHA-256 `33fe5e77…f705483d`. With `6,4` the rebuild gives `58709abc…fb40d36b`: the cleaned copy of the export with `6,4`.
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📁 **Where the paper log belongs**
+## **Where the paper log belongs**
 
 `data/raw` holds the files as they arrived. A value from another source goes into the README, as a note with its source, and the raw file stays as it came.
 
@@ -2957,7 +2937,7 @@ The README promises `daily.csv` with SHA-256 `33fe5e77…f705483d`. With `6,4` t
 hideInToc: true
 ---
 
-# Take It Back and **Check**
+# Revert Tomas's Edit, Check the **Checksum**
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
@@ -2994,9 +2974,9 @@ $ git push
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-♻️ Tomas's commit stays in the history, with its reason, and so does the revert. The rebuilt file has the checksum of the README again.
+Tomas's commit stays in the history, with its reason, and so does the revert. The rebuilt file has the checksum of the README again.
 
 </div>
 
@@ -3040,17 +3020,17 @@ $ git push origin v1.0
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🏷️ **A name that does not move**
+## **A name that does not move**
 
 A branch name moves with every commit. The tag `v1.0` stays on `4119ca1`. `-a` stores who set it, when, and a message. A tag is pushed by its name.
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ♻️ **Which files made this number?**
+## **Which files made this number?**
 
 Tag the commit behind every result that leaves the project: a mean in an e-mail, a figure in a thesis. `git switch --detach v1.0` brings those files back (`git status` then says `HEAD detached at v1.0`), `git switch main` returns.
 
@@ -3093,9 +3073,9 @@ hideInToc: true
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-success card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ✅ **`weather.csv`, 2 515 215 bytes**
+## **Fits in a repository: `weather.csv`, 2 515 215 bytes**
 
 - Git keeps each content once, compressed: 722 938 bytes
 - By the end of this lecture: 15 commits, and `.git` takes 0.77 MB. The data file never changed, so it was kept once
@@ -3104,9 +3084,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-warning card-glass pad-tight">
+<div class="card card-primary card-glass pad-tight">
 
-## ❌ **One file of 3 GB**
+## **Too large for a repository: one file of 3 GB**
 
 - GitHub refuses a file above 100 MB and warns above 50 MB
 - A changed line gives a second version of the whole file
@@ -3117,7 +3097,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 A file that stays out is still on the disk. Git is told to ignore it, and the README says where it comes from or which script makes it.
 
@@ -3137,7 +3117,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 📄 **`.gitattributes`**
+## **`.gitattributes`**
 
 ```text
 # Check out every file with the bytes it was committed with:
@@ -3154,7 +3134,7 @@ $ git commit -m "Keep the committed bytes of every file on checkout"
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 ## 🪟 **Without it, on Windows**
 
@@ -3190,13 +3170,13 @@ hideInToc: true
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 Two columns before the name: the left one is the staging area, the right one the working folder. `M` on the left is staged, `M` on the right is not.
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 A file with no letter is as in the last commit. The Status Bar shows `main*` with changes, `main+` with staged ones, `main!` during a conflict.
 
@@ -3217,7 +3197,7 @@ hideInToc: true
 
 <div class="grid-2 gap-md mt-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ```text
 fatal: not a git repository (or any of
@@ -3228,7 +3208,7 @@ The terminal is not in the project folder. `pwd` says where it is, and `cd` goes
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ```text
  ! [rejected]  main -> main (fetch first)
@@ -3239,7 +3219,7 @@ The remote has a commit that this laptop lacks. Fetch and merge it with <code st
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 ```text
 Your branch and 'origin/main' have
@@ -3251,7 +3231,7 @@ commits each, respectively.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 A screen full of `~` signs: Git opened the editor Vim for a message. Type `:q!` and press Enter. After `git commit` that stops the commit: commit again with `-m`. After `git merge` or `git pull` it keeps the proposed message.
 

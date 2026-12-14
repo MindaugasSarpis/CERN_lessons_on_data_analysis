@@ -33,7 +33,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **`daily.csv` in VS Code**
+## **`daily.csv` in VS Code**
 
 ```text
 date,temp_c
@@ -50,15 +50,15 @@ date,temp_c
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📏 **In the file manager**
+## **In the file manager**
 
 **148 bytes.**
 
 Ten lines: a header, and the daily mean temperature of nine days at a weather station.
 
-❓ What is a byte, and which 148 bytes are these?
+What is a byte, and which 148 bytes are these?
 
 </div>
 
@@ -77,43 +77,14 @@ hideInToc: true
 
 # Learning **Objectives**
 
-<div class="stack-tight mt-sm">
+<div class="card card-primary card-glass pad-tight mt-sm">
 
-<div class="card card-primary card-glass pad-compact">
-
-🧠 Follow an **algorithm** one instruction at a time, the way a processor does
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-🔢 Read a number in **binary** and a byte in **hexadecimal**
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-📐 Predict **overflow** and **rounding** in integers and floats
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-🔤 Explain how text becomes bytes through **ASCII** and **UTF-8**
-
-</div>
-
-<div class="card card-warning card-glass pad-compact">
-
-📁 Read a file as **bytes**: its size, encoding, line endings and format
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-⌨️ Move through folders and measure a file from the **terminal**
-
-</div>
+- Follow an **algorithm** one instruction at a time, the way a processor does
+- Read a number in **binary** and a byte in **hexadecimal**
+- Predict **overflow** and **rounding** in integers and floats
+- Explain how text becomes bytes through **ASCII** and **UTF-8**
+- Read a file as **bytes**: its size, encoding, line endings and format
+- Move through folders and change files from the **terminal**
 
 </div>
 
@@ -123,17 +94,17 @@ hideInToc: true
 -->
 
 ---
-layout: center
 hideInToc: true
 ---
 
-```mermaid {scale: 1.8}
+# From Input to **Output**
+
+```mermaid {scale: 1.2}
 graph LR
     A[input] --> B["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>&nbsp;"] --> C[output]
 
-    classDef invisible fill:none,stroke:none,font-size:24px;
-    classDef transparentBox fill:none,stroke:white,stroke-width:3px,font-size:24px;
-    classDef textStyle font-size:24px;
+    classDef invisible fill:none,stroke:none;
+    classDef transparentBox fill:none,stroke:white,stroke-width:3px;
 
     class A invisible;
     class B transparentBox;
@@ -148,14 +119,13 @@ graph LR
 (~1 min)
 -->
 
-
 ---
 hideInToc: true
 ---
 
-# What Is an **Algorithm**?
+# What an **Algorithm** Is
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 An **algorithm** is a finite list of exact instructions that turns an input into an output.
 
@@ -165,7 +135,7 @@ An **algorithm** is a finite list of exact instructions that turns an input into
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🍳 **Cooking pasta**
+## **Cooking pasta**
 
 1. Boil water, add the pasta, wait 10 min
 2. Drain, serve
@@ -174,9 +144,9 @@ An **algorithm** is a finite list of exact instructions that turns an input into
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📖 **A word in a dictionary**
+## **A word in a dictionary**
 
 1. Open the book in the middle
 2. Is the word before or after this page?
@@ -200,9 +170,9 @@ hideInToc: true
 
 # The Largest Number, Step by **Step**
 
-<div class="card card-success card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-## 🧮 **The largest number in `[7, 2, 9, 4]`**
+## **The largest number in `[7, 2, 9, 4]`**
 
 1. Set `max` to the first number
 2. Look at the next number
@@ -212,7 +182,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 Step 3 is a comparison and step 4 a jump back. A processor knows little more than these two, done billions of times a second.
 
@@ -230,13 +200,13 @@ hideInToc: true
 
 # Data and Code as **Files**
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🧭 If data and instructions are both bytes in files, an analysis becomes **raw file, box, result**. The box can then be run again by a program instead of by hand.
+If data and instructions are both bytes in files, an analysis becomes **raw file, box, result**. The box can then be run again by a program instead of by hand.
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 - The data need not be looked at row by row
 - The steps need not be clicked again
@@ -259,113 +229,70 @@ hideInToc: true
 What a computer stores, from one switch, the bit, up to the byte and the hex digits that name it.
 
 <!--
-**Do:** keep a brisk pace: most slides of this section are one word or one picture.
+**Do:** keep a brisk pace: unary, binary, decimal and the byte take about ten minutes together.
 (~1 min)
 -->
 
 ---
-layout: fact
 hideInToc: true
 ---
 
-# Unary
+# Unary: **Base 1**
 
-## <v-click> **Base-1** </v-click>
+## <span v-click="1">|</span>&emsp;<span v-click="2">|</span>&emsp;<span v-click="3">|</span>&emsp;<span v-click="4">|</span>&emsp;<span v-click="5">|</span>
+
+<div class="note-text mt-md">One mark per unit: the oldest way to count, and the simplest.</div>
+
+<!--
+**Say:** one mark per unit: five is five marks, and 87 672 would be 87 672 marks.
+(~1 min)
+-->
 
 ---
-layout: center
 hideInToc: true
-class: text-center
 ---
 
-<div style="font-size: 5rem; letter-spacing: 0.15em;">
-  <span v-click="1">|</span>
-  <span v-click="2">|</span>
-  <span v-click="3">|</span>
-  <span v-click="4">|</span>
-  <span v-click="5">|</span>
+# Binary: **Base 2**
+
+<div class="grid-2 mt-md gap-md">
+
+<div class="card card-primary card-glass pad-tight text-center">
+
+## **0**, off
+
+<img src="/figures/light_bulb_off.png" class="w-auto h-56 mx-auto">
+
 </div>
 
-<div class="note-text mt-md">
+<div class="card card-primary card-glass pad-tight text-center">
 
-One mark per unit: the oldest way to count, and the simplest.
+## **1**, on
+
+<img src="/figures/light_bulb_on.png" class="w-auto h-56 mx-auto">
 
 </div>
 
----
-layout: fact
-hideInToc: true
----
-
-# Binary
-
-## <v-click> **Base-2** </v-click>
-
----
-layout: center
-hideInToc: true
-class: text-center
----
-
-# **0**
-
-<img src="/figures/light_bulb_off.png" class="w-auto h-65 mx-auto">
-
-<style>
-h1 {
-  font-size: 6rem;
-}
-</style>
-
-
----
-layout: center
-hideInToc: true
-class: text-center
----
-
-# **1**
-
-<img src="/figures/light_bulb_on.png" class="w-auto h-65 mx-auto">
-
-<style>
-h1 {
-  font-size: 6rem;
-}
-</style>
-
----
-layout: fact
-hideInToc: true
----
-
-# Binary Digit
-
----
-layout: fact
-hideInToc: true
----
-
-# Bi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t
-
----
-layout: fact
-hideInToc: true
----
-
-# Bit
-
----
-hideInToc: true
-layout: center
-class: text-center
----
-
-<img src="/figures/first_transistor.jpg" class="w-124 mx-auto">
-
-<div class="note-text mt-sm">
-The first transistor, Bell Labs, 1947: the physical switch behind every bit
 </div>
+
+<!--
+**Say:** a switch has two states, off and on, written 0 and 1.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Bit: **Bi**nary Digi**t**
+
+<img src="/figures/first_transistor.jpg" class="h-72 mx-auto mt-md">
+
+<div class="note-text mt-sm text-center">The first transistor, Bell Labs, 1947: the physical switch behind every bit</div>
+
+<!--
+**Say:** bit is short for binary digit: one switch, 0 or 1, the smallest piece of data.
+(~1 min)
+-->
 
 ---
 hideInToc: true
@@ -375,320 +302,78 @@ hideInToc: true
 
 ---
 hideInToc: true
-layout: fact
 ---
 
-# Decimal
+# Decimal: **Base 10**
 
-## <v-click> **Base-10** </v-click>
+<div class="card card-primary card-glass pad-tight table-compact mt-md">
 
----
-layout: center
-hideInToc: true
-class: text-center
----
+## **Place values 100, 10, 1**
 
-<div class="powers">
-<v-click at="3">
-    <span>100</span> &nbsp;&nbsp;&nbsp;
-</v-click>
-<v-click at="2">
-    <span>10</span> &nbsp;&nbsp;&nbsp;
-</v-click>
-<v-click at="1">
-    <span>1</span>
-    </v-click>
+| Number | 100 | 10 | 1 | Value |
+| --- | --- | --- | --- | --- |
+| `000` | 0 | 0 | 0 | 100 × 0 + 10 × 0 + 1 × 0 = 0 |
+| `004` | 0 | 0 | 4 | 100 × 0 + 10 × 0 + 1 × 4 = 4 |
+| `074` | 0 | 7 | 4 | 100 × 0 + 10 × 7 + 1 × 4 = 74 |
+| `974` | 9 | 7 | 4 | 100 × 9 + 10 × 7 + 1 × 4 = 974 |
+
 </div>
 
-<div class="number"> 000</div>
-
-<div class="expansion">
-
-<v-click at="4">
-    100 × 0 &nbsp; + &nbsp; 10 × 0 &nbsp; + &nbsp; 1 × 0
-</v-click>
-</div>
-
-<style>
-    .powers {
-        font-size: 50px;
-    }
-    .number {
-        font-size: 200px;
-    }
-    .expansion {
-        font-size: 50px;
-    }
-</style>
+<!--
+**Say:** each place is worth ten times the place to its right: ones, tens, hundreds. A number is the sum of each digit times its place value.
+**Ask:** what is 974 as such a sum? 100 × 9 + 10 × 7 + 1 × 4.
+(~2 min)
+-->
 
 ---
-layout: center
-hideInToc: true
-class: text-center
----
-
-<div class="powers">
-    <span>100</span> &nbsp;&nbsp;&nbsp;
-    <span>10</span> &nbsp;&nbsp;&nbsp;
-    <span>1</span>
-</div>
-
-<div class="number"> 004 </div>
-
-<div class="expansion">
-    100 × 0 &nbsp; + &nbsp; 10 × 0 &nbsp; + &nbsp; 1 × 4
-</div>
-
-<style>
-    .powers {
-        font-size: 50px;
-    }
-    .number {
-        font-size: 200px;
-    }
-    .expansion {
-        font-size: 50px;
-    }
-</style>
-
----
-layout: center
-hideInToc: true
-class: text-center
----
-
-<div class="powers">
-    <span>100</span> &nbsp;&nbsp;&nbsp;
-    <span>10</span> &nbsp;&nbsp;&nbsp;
-    <span>1</span>
-</div>
-
-<div class="number"> 074 </div>
-
-<div class="expansion">
-    100 × 0 &nbsp; + &nbsp; 10 × 7 &nbsp; + &nbsp; 1 × 4
-</div>
-
-<style>
-    .powers {
-        font-size: 50px;
-    }
-    .number {
-        font-size: 200px;
-    }
-    .expansion {
-        font-size: 50px;
-    }
-</style>
-
----
-layout: center
-hideInToc: true
-class: text-center
----
-
-<div class="powers">
-    <span>100</span> &nbsp;&nbsp;&nbsp;
-    <span>10</span> &nbsp;&nbsp;&nbsp;
-    <span>1</span>
-</div>
-
-<div class="number"> 974 </div>
-
-<div class="expansion">
-    100 × 9 &nbsp; + &nbsp; 10 × 7 &nbsp; + &nbsp; 1 × 4
-</div>
-
-<style>
-    .powers {
-        font-size: 50px;
-    }
-    .number {
-        font-size: 200px;
-    }
-    .expansion {
-        font-size: 50px;
-    }
-</style>
-
----
-layout: center
-hideInToc: true
-class: text-center
----
-
-<div class="powers">
-    <span>2<sup>2</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>1</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>0</sup></span>
-</div>
-
-<div class="number"> 000</div>
-
-<div class="expansion">
-    4 × 0 &nbsp; + &nbsp; 2 × 0 &nbsp; + &nbsp; 1 × 0 = 0
-</div>
-
-<style>
-    .powers {
-        font-size: 50px;
-    }
-    .number {
-        font-size: 200px;
-    }
-    .expansion {
-        font-size: 50px;
-    }
-</style>
-
----
-layout: center
-hideInToc: true
-class: text-center
----
-
-<div class="powers">
-    <span>2<sup>2</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>1</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>0</sup></span>
-</div>
-<div class="number"> 001</div>
-<div class="expansion">
-    4 × 0 &nbsp; + &nbsp; 2 × 0 &nbsp; + &nbsp; 1 × 1 = 1
-</div>
-
-<style>
-    .powers {
-        font-size: 50px;
-    }
-    .number {
-        font-size: 200px;
-    }
-    .expansion {
-        font-size: 50px;
-    }
-</style>
-
----
-layout: center
-hideInToc: true
-class: text-center
----
-
-<div class="powers">
-    <span>2<sup>2</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>1</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>0</sup></span>
-</div>
-<div class="number"> 010</div>
-<div class="expansion">
-    4 × 0 &nbsp; + &nbsp; 2 × 1 &nbsp; + &nbsp; 1 × 0 = 2
-</div>
-
-<style>
-    .powers {
-        font-size: 50px;
-    }
-    .number {
-        font-size: 200px;
-    }
-    .expansion {
-        font-size: 50px;
-    }
-</style>
-
----
-layout: center
-hideInToc: true
-class: text-center
----
-
-<div class="powers">
-    <span>2<sup>2</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>1</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>0</sup></span>
-</div>
-<div class="number"> 011</div>
-<div class="expansion">
-    4 × 0 &nbsp; + &nbsp; 2 × 1 &nbsp; + &nbsp; 1 × 1 = 3
-</div>
-
-<style>
-    .powers {
-        font-size: 50px;
-    }
-    .number {
-        font-size: 200px;
-    }
-    .expansion {
-        font-size: 50px;
-    }
-</style>
-
----
-layout: center
-hideInToc: true
-class: text-center
----
-
-<div class="powers">
-    <span>2<sup>2</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>1</sup></span> &nbsp;&nbsp;&nbsp;
-    <span>2<sup>0</sup></span>
-</div>
-<div class="number"> 100</div>
-<div class="expansion">
-    4 × 1 &nbsp; + &nbsp; 2 × 0 &nbsp; + &nbsp; 1 × 0 = 4
-</div>
-
-<style>
-    .powers {
-        font-size: 50px;
-    }
-    .number {
-        font-size: 200px;
-    }
-    .expansion {
-        font-size: 50px;
-    }
-</style>
-
----
-layout: fact
 hideInToc: true
 ---
 
-# Byte
+# Counting from 0 to 4 in **Binary**
+
+<div class="card card-primary card-glass pad-tight table-compact mt-md">
+
+## **Place values 2² = 4, 2¹ = 2, 2⁰ = 1**
+
+| Number | 4 | 2 | 1 | Value |
+| --- | --- | --- | --- | --- |
+| `000` | 0 | 0 | 0 | 4 × 0 + 2 × 0 + 1 × 0 = 0 |
+| `001` | 0 | 0 | 1 | 4 × 0 + 2 × 0 + 1 × 1 = 1 |
+| `010` | 0 | 1 | 0 | 4 × 0 + 2 × 1 + 1 × 0 = 2 |
+| `011` | 0 | 1 | 1 | 4 × 0 + 2 × 1 + 1 × 1 = 3 |
+| `100` | 1 | 0 | 0 | 4 × 1 + 2 × 0 + 1 × 0 = 4 |
+
+</div>
+
+<!--
+**Say:** the same rule in base 2: each place is worth twice the place to its right, 1, 2, 4.
+**Ask:** what comes after `011`? `100`, which is 4: the carry runs through two places.
+(~2 min)
+-->
 
 ---
-layout: fact
 hideInToc: true
 ---
 
-# Byte = 8 bits
+# Byte = 8 **Bits**
 
----
-layout: fact
-hideInToc: true
----
+<div class="card card-primary card-glass pad-tight mt-md">
 
-# 00000000
+## **Three of the 2⁸ = 256 values**
 
----
-layout: fact
-hideInToc: true
----
+```text
+00000000  =   0
+11111111  = 255
+10011001  = 153   128 + 16 + 8 + 1
+```
 
-# 11111111
+</div>
 
----
-layout: fact
-hideInToc: true
----
-
-# 10011001
-
-## <span>2<sup>8</sup></span> = 256 possible values
+<!--
+**Say:** eight bits are a byte, the unit in which files are measured: the 148 bytes of `daily.csv` are 1184 bits. 2 multiplied by itself eight times is 256.
+**Ask:** what is `10011001`? Add the place values of its ones: 128 + 16 + 8 + 1 = 153.
+(~2 min)
+-->
 
 ---
 hideInToc: true
@@ -700,7 +385,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## 🔢 **Each bit doubles the count**
+## **Each bit doubles the count**
 
 | Bits | Values | Enough for |
 | --- | --- | --- |
@@ -713,9 +398,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ↩️ **The other way round**
+## **Bits needed for *k* things**
 
 To tell *k* things apart, *n* bits are needed with 2ⁿ ≥ *k*.
 
@@ -735,18 +420,11 @@ To tell *k* things apart, *n* bits are needed with 2ⁿ ≥ *k*.
 
 ---
 hideInToc: true
-layout: fact
 ---
 
-# Hexadecimal
+# Hexadecimal: **Base 16**
 
-## <v-click> **Base-16** </v-click>
-
----
-layout: full
-hideInToc: true
-class: text-size-5.5
----
+<div class="card card-primary card-glass pad-tight table-compact mt-sm">
 
 | **Decimal** | **Binary** | **Hex** | **Decimal** | **Binary** | **Hex** |
 |-------------|------------|---------|-------------|------------|---------|
@@ -759,15 +437,13 @@ class: text-size-5.5
 | 6           | 0110       | 6       | 14          | 1110       | E       |
 | 7           | 0111       | 7       | 15          | 1111       | F       |
 
-<style>
-table {
-  font-size: 0.9em;
-}
-td, th {
-  padding-top: 0.3em;
-  padding-bottom: 0.3em;
-}
-</style>
+</div>
+
+<!--
+**Say:** sixteen digits, 0 to 9 and A to F. One hex digit is exactly four bits, so a byte is always two hex digits.
+**Ask:** what is `1100` in hex? C, which is 12.
+(~2 min)
+-->
 
 ---
 hideInToc: true
@@ -777,7 +453,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 💾 **As bits and as hex**
+## **As bits and as hex**
 
 ````md magic-move
 ```text
@@ -793,17 +469,17 @@ hex       7    4      6    9      6    D      6    5      2    C
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✂️ **Four bits, one hex digit**
+## **Four bits, one hex digit**
 
 Each group of four bits is one row of the table: `0010` is 2, `1100` is C. A byte is always two hex digits.
 
 </div>
 
-<div v-click class="card card-accent card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 🧮 **The last byte in decimal**
+## **The last byte in decimal**
 
 `0x2C` = 2 × 16 + 12 = **44**
 
@@ -830,25 +506,25 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-🔢 **Bytes of a file**: `74 69 6D 65 2C`, the first five of `weather.csv`
+**Bytes of a file**: `74 69 6D 65 2C`, the first five of `weather.csv`
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-🎨 **Colours**: `#FF5733` is red `FF`, green `57`, blue `33`
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-🔑 **Checksums**: a SHA-256 hash is 32 bytes, 64 hex digits
+**Colours**: `#FF5733` is red `FF`, green `57`, blue `33`
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-💾 **Memory addresses**: `0x7FFE5A3C`
+**Checksums**: a SHA-256 hash is 32 bytes, 64 hex digits
+
+</div>
+
+<div class="card card-primary card-glass pad-compact">
+
+**Memory addresses**: `0x7FFE5A3C`
 
 </div>
 
@@ -873,10 +549,12 @@ Numbers are bits, so arithmetic and logic are operations on 0 and 1. A processor
 -->
 
 ---
-layout: center
 hideInToc: true
-class: text-size-8
 ---
+
+# Binary Addition: **7 + 1**
+
+<div class="card card-primary card-glass pad-tight mt-md">
 
 $$
 \begin{array}{rcccc l}
@@ -888,7 +566,9 @@ $$
 \end{array}
 $$
 
-<div class="note-text mt-md text-center">
+</div>
+
+<div class="note-text mt-md">
 
 An hour count steps from 7 to 8. The only rule: <strong>1 + 1 = 10</strong>, write 0 and carry 1. The carry runs through three columns, as 999&nbsp;+&nbsp;1 does in decimal.
 
@@ -901,56 +581,48 @@ An hour count steps from 7 to 8. The only rule: <strong>1 + 1 = 10</strong>, wri
 -->
 
 ---
-layout: center
 hideInToc: true
-class: text-center
 ---
 
-# Logical Operations
+# Logical Operations: **AND**, **OR**, **NOT**
 
-<div class="grid grid-cols-3 gap-8 text-3xl">
+<div class="grid-3 mt-md gap-md">
 
-<div>
-<h3>AND (&)</h3>
-<table class="mx-auto">
-<thead>
-<tr><th>A</th><th>B</th><th>A&B</th></tr>
-</thead>
-<tbody>
-<tr><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>0</td><td>1</td><td>0</td></tr>
-<tr><td>1</td><td>0</td><td>0</td></tr>
-<tr><td>1</td><td>1</td><td>1</td></tr>
-</tbody>
-</table>
+<div class="card card-primary card-glass pad-tight table-compact">
+
+## **AND (&)**
+
+| A | B | A&B |
+| --- | --- | --- |
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
 </div>
 
-<div>
-<h3>OR (|)</h3>
-<table class="mx-auto">
-<thead>
-<tr><th>A</th><th>B</th><th>A|B</th></tr>
-</thead>
-<tbody>
-<tr><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>0</td><td>1</td><td>1</td></tr>
-<tr><td>1</td><td>0</td><td>1</td></tr>
-<tr><td>1</td><td>1</td><td>1</td></tr>
-</tbody>
-</table>
+<div class="card card-primary card-glass pad-tight table-compact">
+
+## **OR (\|)**
+
+| A | B | A\|B |
+| --- | --- | --- |
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 1 |
+
 </div>
 
-<div>
-<h3>NOT (~)</h3>
-<table class="mx-auto">
-<thead>
-<tr><th>A</th><th>~A</th></tr>
-</thead>
-<tbody>
-<tr><td>0</td><td>1</td></tr>
-<tr><td>1</td><td>0</td></tr>
-</tbody>
-</table>
+<div class="card card-primary card-glass pad-tight table-compact">
+
+## **NOT (~)**
+
+| A | ~A |
+| --- | --- |
+| 0 | 1 |
+| 1 | 0 |
+
 </div>
 
 </div>
@@ -971,25 +643,25 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-📥 **Fetch**: read the next instruction, itself a binary number, from memory
+**Fetch**: read the next instruction, itself a binary number, from memory
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-🔎 **Decode**: work out what it says: add, compare, jump
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-⚡ **Execute**: run it through circuits built from logic gates
+**Decode**: work out what it says: add, compare, jump
 
 </div>
 
+<div class="card card-primary card-glass pad-compact">
+
+**Execute**: run it through circuits built from logic gates
+
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+</div>
+
+<div class="card card-primary card-glass pad-compact mt-md">
 
 The mean of `temp_c` is a loop of such instructions: load a value, compare it with −999, add it and count it, jump back. 87 672 times, then one division: **7.16**.
 
@@ -1011,14 +683,14 @@ hideInToc: true
 
 | Level | Where | Holds | One access |
 | --- | --- | --- | --- |
-| 🏎️ Registers | inside the CPU | a few hundred bytes | under 1 ns |
-| ⚡ Cache | on the CPU chip | megabytes | a few ns |
-| 🧠 RAM | main memory, lost at power-off | gigabytes | about 100 ns |
-| 💽 Disk, SSD or HDD | a drive | terabytes | 0.1 to 10 ms |
+| Registers | inside the CPU | a few hundred bytes | under 1 ns |
+| Cache | on the CPU chip | megabytes | a few ns |
+| RAM | main memory, lost at power-off | gigabytes | about 100 ns |
+| Disk, SSD or HDD | a drive | terabytes | 0.1 to 10 ms |
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 Each level away from the CPU is larger and slower. A read from disk takes about a million times as long as one from a register.
 
@@ -1052,7 +724,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## 📏 **Common widths**
+## **Common widths**
 
 | Bits | Unsigned range |
 | --- | --- |
@@ -1065,9 +737,9 @@ Unix time counts seconds since 1970. Stored as a signed 32-bit integer, it runs 
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🚗 **Like an odometer**
+## **An odometer of five digits**
 
 ```text
   99 999 km
@@ -1101,7 +773,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🚗 **The odometer, backwards**
+## **The odometer, backwards**
 
 One step back from `000` shows `999`. Agree that `999` means −1, `998` means −2, and so on. Then addition still works:
 
@@ -1116,9 +788,9 @@ The extra digit falls off the dial.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 🔢 **The same in 4 bits**
+## **The same in 4 bits**
 
 | Pattern | Value |
 | --- | --- |
@@ -1152,9 +824,9 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 💥 **Past the positive half**
+## **Past the positive half**
 
 ```py {monaco-run} {autorun:false}
 import numpy as np
@@ -1168,7 +840,7 @@ print(a + 1)  # [-128]: wraps, no warning
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🏷️ **The type says what the bits mean**
+## **The type says what the bits mean**
 
 ```text
 11111111  as unsigned 8-bit:  255
@@ -1193,7 +865,7 @@ hideInToc: true
 
 # Floating Point: Scientific **Notation**
 
-<div class="text-center text-4xl my-6">
+<div class="text-center my-6">
 
 $N = s \times m \times 10^{e} \qquad\qquad -16.3 = {-1.63} \times 10^{1}$
 
@@ -1201,7 +873,7 @@ $N = s \times m \times 10^{e} \qquad\qquad -16.3 = {-1.63} \times 10^{1}$
 
 <div class="grid-3 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 **s**, the sign: **−1**
 
@@ -1213,7 +885,7 @@ $N = s \times m \times 10^{e} \qquad\qquad -16.3 = {-1.63} \times 10^{1}$
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 **e**, the exponent: **1**
 
@@ -1221,7 +893,7 @@ $N = s \times m \times 10^{e} \qquad\qquad -16.3 = {-1.63} \times 10^{1}$
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 A **float** is this idea in base 2, in a fixed number of bits. The mantissa has a fixed number of digits, so some decimals are rounded.
 
@@ -1238,7 +910,7 @@ hideInToc: true
 
 # float32: **Sign, Exponent, Mantissa**
 
-<div class="text-center text-3xl my-4">
+<div class="text-center my-4">
 
 $(-1)^{s} \times 1.m \times 2^{e - b}$
 
@@ -1254,7 +926,7 @@ $(-1)^{s} \times 1.m \times 2^{e - b}$
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 **e**, exponent · **8 bits**
 
@@ -1262,7 +934,7 @@ stored as e + b, with the bias **b = 127**
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 **m**, mantissa · **23 bits**
 
@@ -1272,9 +944,9 @@ the digits after the point of **1.m**; the leading 1 is not stored
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🧩 1 + 8 + 23 = 32 bits, about **7 significant digits**. **float64**, the default of Python, has 1 + 11 + 52 bits, about **15 to 16 digits**.
+1 + 8 + 23 = 32 bits, about **7 significant digits**. **float64**, the default of Python, has 1 + 11 + 52 bits, about **15 to 16 digits**.
 
 </div>
 
@@ -1365,7 +1037,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## 📏 **float32: 24 binary digits**
+## **float32: 24 binary digits**
 
 | Near | Step to the next float |
 | --- | --- |
@@ -1375,9 +1047,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🎯 **What it means for data**
+## **What it means for data**
 
 - `9.4`, a daily mean of `daily.csv`, is stored as 9.3999996185302734375, the nearest float32
 - Digits after the seventh come from the rounding, not from the thermometer
@@ -1387,9 +1059,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ The relative step is constant, about 1 part in 10⁷ for float32. The absolute step grows with the number. Many small numbers added to one large number are lost.
+The relative step is constant, about 1 part in 10⁷ for float32. The absolute step grows with the number. Many small numbers added to one large number are lost.
 
 </div>
 
@@ -1409,25 +1081,25 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-🔢 **Integer**, `int`: `87672`, the rows of `weather.csv`. Fixed width in arrays and files
+**Integer**, `int`: `87672`, the rows of `weather.csv`. Fixed width in arrays and files
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-📐 **Float**, `float`: `-16.3`, `7.16`. Rounded to a fixed number of digits
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-🔤 **String**, `str`: `"2016-01-01T00:00"`, `"Užupis"`. Characters, stored by an encoding
+**Float**, `float`: `-16.3`, `7.16`. Rounded to a fixed number of digits
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-✅ **Boolean**, `bool`: `True` or `False`. One yes-or-no answer: is this value −999?
+**String**, `str`: `"2016-01-01T00:00"`, `"Užupis"`. Characters, stored by an encoding
+
+</div>
+
+<div class="card card-primary card-glass pad-compact">
+
+**Boolean**, `bool`: `True` or `False`. One yes-or-no answer: is this value −999?
 
 </div>
 
@@ -1455,20 +1127,15 @@ Text needs two tables: one from characters to numbers, and one from numbers to b
 -->
 
 ---
-layout: fact
 hideInToc: true
+class: live
 ---
 
-# ASCII
+# The **ASCII** Table
 
-## American Standard Code for Information Interchange
+<div class="note-text">American Standard Code for Information Interchange: 7 bits, codes 0 to 127. Excerpt: the first 8 rows of each block.</div>
 
-### 7-bit
-
----
-hideInToc: true
-class: text-size-5
----
+<div class="table-compact mt-sm">
 
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 |---------|----------|---------|----------|---------|----------|---------|----------|---------|----------|---------|----------|---------|----------|---------|----------|
@@ -1481,7 +1148,7 @@ class: text-size-5
 |   6     | **ACK**  |   22    | **SYN**  |   38    | **&**    |   54    | **6**    |   70    | **F**    |   86    | **V**    |  102    | **f**    |  118    | **v**    |
 |   7     | **BEL**  |   23    | **ETB**  |   39    | **'**    |   55    | **7**    |   71    | **G**    |   87    | **W**    |  103    | **g**    |  119    | **w**    |
 
-*(excerpt: the first 8 rows of each block)*
+</div>
 
 <style>
 td:nth-child(odd) {
@@ -1489,9 +1156,9 @@ td:nth-child(odd) {
 }
 </style>
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🔢 Sorted as text, `10.4` comes before `5.0`. The first bytes decide: `1` is 49 = 0x31, `5` is 53 = 0x35, and 0x31 < 0x35.
+Sorted as text, `10.4` comes before `5.0`. The first bytes decide: `1` is 49 = 0x31, `5` is 53 = 0x35, and 0x31 < 0x35.
 
 </div>
 
@@ -1505,6 +1172,7 @@ td:nth-child(odd) {
 
 ---
 hideInToc: true
+class: live
 ---
 
 # Unicode and **UTF-8**
@@ -1513,7 +1181,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🌐 **Unicode**
+## **Unicode**
 
 A number, the **code point**, for every character of every script:
 
@@ -1524,9 +1192,9 @@ A number, the **code point**, for every character of every script:
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📦 **UTF-8**
+## **UTF-8**
 
 Stores a code point in 1 to 4 bytes. The 128 ASCII characters keep their single byte, so an ASCII file is already UTF-8.
 
@@ -1556,7 +1224,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact table-compact">
 
-## 📦 **The four patterns**
+## **The four patterns**
 
 | Up to | Bit pattern |
 | --- | --- |
@@ -1567,9 +1235,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✍️ **`ą` by hand**
+## **`ą` by hand**
 
 ```text {1|2|3|4|5}
 ą = U+0105 = 1 0000 0101    two bytes
@@ -1624,7 +1292,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔍 **How it happens**
+## **How it happens**
 
 `ą` in UTF-8 is two bytes: `C4 85`.
 
@@ -1632,9 +1300,9 @@ Read by a one-byte table such as Windows-1252, `C4` is `Ä` and `85` is `…`. S
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📄 **In a real file**
+## **In a real file**
 
 `Žagarė` shows as `Å½agarÄ—`.
 
@@ -1644,9 +1312,9 @@ Read by a one-byte table such as Windows-1252, `C4` is `Ä` and `85` is `…`. S
 
 </div>
 
-<div class="card card-success card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-💡 The bytes are fine, so nothing is retyped. The file is read again with the right table: **Reopen with Encoding** in VS Code.
+The bytes are fine, so nothing is retyped. The file is read again with the right table: **Reopen with Encoding** in VS Code.
 
 </div>
 
@@ -1665,7 +1333,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔤 **`UTF-8` in the Status Bar**
+## **`UTF-8` in the Status Bar**
 
 - The table VS Code used to read the file
 - **Reopen with Encoding** reads the same bytes by another table
@@ -1673,9 +1341,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ↵ **`LF` or `CRLF`**
+## **`LF` or `CRLF`**
 
 - A line break is a byte too: `0A`, called LF, on macOS and Linux
 - Windows writes two: `0D 0A`, called CRLF
@@ -1695,15 +1363,16 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: live
 ---
 
 # What a Spreadsheet **Changes**
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧨 **Open and save a CSV**
+## **Open and save a CSV**
 
 - Text re-encoded in the laptop's own table, not UTF-8
 - Names turned into **dates**: the gene `SEPT2` becomes `2-Sep`
@@ -1711,9 +1380,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🫥 **The BOM**
+## **The BOM**
 
 Some programs put three bytes, `EF BB BF`, before the first character of a UTF-8 file: the **byte-order mark**.
 
@@ -1759,7 +1428,7 @@ hideInToc: true
 
 # File **Sizes**
 
-<div class="card card-info card-glass pad-compact table-compact mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
 | Unit | Size | For example |
 | --- | --- | --- |
@@ -1771,9 +1440,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-⚠️ Two conventions: **kB, MB, GB** in powers of 1000, and **KiB, MiB, GiB** in powers of 1024. A 1 TB drive holds 10¹² bytes = 931 GiB, which Windows shows as "931 GB".
+Two conventions: **kB, MB, GB** in powers of 1000, and **KiB, MiB, GiB** in powers of 1024. A 1 TB drive holds 10¹² bytes = 931 GiB, which Windows shows as "931 GB".
 
 </div>
 
@@ -1788,7 +1457,7 @@ hideInToc: true
 
 # Byte **Order**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 The float32 −16.3 is four bytes, `C1 82 66 66`. A file can store them with either end first.
 
@@ -1798,7 +1467,7 @@ The float32 −16.3 is four bytes, `C1 82 66 66`. A file can store them with eit
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📦 **Big-endian**
+## **Big-endian**
 
 The most significant byte first:
 
@@ -1808,9 +1477,9 @@ Used by network protocols.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📦 **Little-endian**
+## **Little-endian**
 
 The least significant byte first:
 
@@ -1836,7 +1505,7 @@ hideInToc: true
 
 # The First Bytes of a **File**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 The ending of a file name is a hint for people. The first bytes, the **magic number**, say what the file is.
 
@@ -1868,7 +1537,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🧩 **An extension**
+## **An extension**
 
 - A program added to VS Code from its catalogue, the **Marketplace**
 - Extensions view: `Ctrl+Shift+X` (macOS `Cmd+Shift+X`)
@@ -1876,9 +1545,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔬 **Hex Editor, by Microsoft**
+## **Hex Editor, by Microsoft**
 
 - Search `hex editor`, take the one by **Microsoft**, **Install**
 - Right-click a file, **Open With…**, **Hex Editor**
@@ -1911,9 +1580,9 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 👀 **How to read it**
+## **How to read it**
 
 - Left: the **offset**, the number of the first byte, in hex
 - Middle: 16 bytes, two hex digits each, in groups of two bytes
@@ -1921,9 +1590,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-success card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 🧮 **All 148 bytes**
+## **All 148 bytes**
 
 | Bytes | Count |
 | --- | --- |
@@ -1952,7 +1621,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **−16.3 as text**
+## **−16.3 as text**
 
 ```text
 -16.3
@@ -1963,12 +1632,12 @@ Five characters, five bytes. Any program and any person can read them.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📦 **−16.3 as a float32**
+## **−16.3 as a float32**
 
 ```text
--16.3
+−16.3
 66 66 82 C1
 ```
 
@@ -1978,7 +1647,7 @@ Always four bytes. They mean nothing until the reader knows the type, the byte o
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
 A row of the station's hourly log, `2016-01-01T00:00,-4.4,93,2.5`, is 29 bytes as text. As binary it is 16: a 4-byte hour count and three float32. For 87 672 rows: 2.5 MB against 1.4 MB.
 
@@ -1991,49 +1660,13 @@ A row of the station's hourly log, `2016-01-01T00:00,-4.4,93,2.5`, is 29 bytes a
 -->
 
 ---
-hideInToc: true
----
-
-# Bit Depth of an **Image**
-
-<div class="note-text mt-sm">The same picture with fewer bits per pixel: fewer colours, and fewer bytes before compression.</div>
-
-<div class="grid grid-cols-5 gap-4 mt-md">
-  <figure>
-    <img src="/figures/elf_24bit.jpg" class="rounded shadow-md h-48 object-contain" />
-    <figcaption class="text-center mt-2">24 bit</figcaption>
-  </figure>
-  <figure>
-    <img src="/figures/elf_4bit.png" class="rounded shadow-md h-48 object-contain" />
-    <figcaption class="text-center mt-2">4 bit</figcaption>
-  </figure>
-  <figure>
-    <img src="/figures/elf_3bit.png" class="rounded shadow-md h-48 object-contain" />
-    <figcaption class="text-center mt-2">3 bit</figcaption>
-  </figure>
-  <figure>
-    <img src="/figures/elf_2bit.png" class="rounded shadow-md h-48 object-contain" />
-    <figcaption class="text-center mt-2">2 bit</figcaption>
-  </figure>
-  <figure>
-    <img src="/figures/elf_1bit.png" class="rounded shadow-md h-48 object-contain" />
-    <figcaption class="text-center mt-2">1 bit</figcaption>
-  </figure>
-</div>
-
-<!--
-**Ask:** how many colours has a 4-bit picture? 2 to the power 4 = 16. A 1-bit picture has 2.
-(~1 min)
--->
-
----
 layout: section
 hideInToc: true
 ---
 
 # Files from the **Terminal**
 
-Where am I, what is here, how many bytes has a file: each answered by a typed line.
+Where am I, what is here, and how to make, copy, move and delete files: each answered by a typed line.
 
 <!--
 **Say:** zsh on a Mac and Git Bash on Windows take the same lines. Where they differ, the slide shows both.
@@ -2048,15 +1681,15 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🖥️ **Terminal**
+## **Terminal**
 
 The window. It shows text and passes on what is typed. VS Code has one in its Panel.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🐚 **Shell**
+## **Shell**
 
 The program in the window. It reads a typed line, runs it, prints the answer, and waits for the next line.
 
@@ -2064,7 +1697,7 @@ The program in the window. It reads a typed line, runs it, prints the answer, an
 
 </div>
 
-<div class="card card-info card-glass pad-compact table-compact mt-md">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
 | System | Shell | Comes with | The prompt ends in |
 | --- | --- | --- | --- |
@@ -2089,7 +1722,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 🧭 **In VS Code**
+## **In VS Code**
 
 1. **File**, **Open Folder…**, the folder `weather-project`
 2. **Terminal**, **New Terminal**
@@ -2101,56 +1734,6 @@ hideInToc: true
 
 <!--
 **If asked:** if a Windows Panel names `powershell`, pick **Git Bash** from the arrow beside +. **Terminal: Select Default Profile** in the Command Palette makes it the default.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Read the **Prompt**
-
-<div class="card card-primary card-glass pad-compact table-compact mt-sm">
-
-| Shell | The prompt, as it first appears |
-| --- | --- |
-| zsh, macOS | `smilte@MacBook-Air weather-project %` |
-| Git Bash, Windows | `smilte@laptop MINGW64 ~/Documents/weather-project`, then `$` on the next line |
-
-</div>
-
-<div class="grid-3 mt-md gap-md">
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 👤 **Who**
-
-`smilte@MacBook-Air`: the user and the computer
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-## 📂 **Where**
-
-The folder the shell is in, the **working directory**. `~` is the home folder
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-## ⏳ **Waiting**
-
-`%` or `$`: the shell waits for a line
-
-</div>
-
-</div>
-
-<!--
-**Ask:** read the two prompts aloud, part by part: who, where, waiting.
-**Say:** a command starts from the working directory. On the slides the prompt is shortened to `$`.
-**If asked:** MINGW64 names the Unix layer that Git Bash runs on.
 (~2 min)
 -->
 
@@ -2241,7 +1824,7 @@ $ pwd
 
 </div>
 
-<div class="card card-info card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
 | Command | Does |
 | --- | --- |
@@ -2313,7 +1896,7 @@ README.md  data  results  scripts
 
 </div>
 
-<div class="card card-info card-glass pad-compact table-compact mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
 | Command | Does |
 | --- | --- |
@@ -2329,86 +1912,6 @@ README.md  data  results  scripts
 **Say:** `cp` replaces a file of the same name without asking, and `rm` has no undo. Before `rm`, check with `pwd` and `ls` where you are. `-r` is an option: "the folder and all inside it".
 **If asked:** a name with a space is two words for the shell: `my backup` makes two folders. `mkdir -p data/raw` makes both levels at once.
 (~5 min)
--->
-
----
-hideInToc: true
----
-
-# The Size of a **File**
-
-<div class="note-text"><code>daily_crlf.csv</code> is a copy of <code>daily.csv</code>, saved with <code>CRLF</code> from the Status Bar of VS Code.</div>
-
-<div class="card card-primary card-glass pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**
-
-````md magic-move
-```text
-$ wc -c data/processed/daily.csv
-```
-```text
-$ wc -c data/processed/daily.csv
-     148 data/processed/daily.csv
-```
-```text
-$ wc -c data/processed/daily.csv
-     148 data/processed/daily.csv
-$ wc -c data/processed/daily_crlf.csv
-```
-```text
-$ wc -c data/processed/daily.csv
-     148 data/processed/daily.csv
-$ wc -c data/processed/daily_crlf.csv
-     158 data/processed/daily_crlf.csv
-```
-````
-
-</div>
-
-<div v-click class="card card-info card-glass pad-compact mt-md">
-
-`wc -c` counts bytes. 158 − 148 = 10: one `0d` more on each of the ten lines. Git Bash prints the same numbers without the spaces in front.
-
-</div>
-
-<!--
-**Ask:** before each output: how many bytes? The first is the 148 of the opening slide. For the CRLF copy, the room adds one byte per line: 158.
-**Say:** the size is exact to the byte, unlike KB in a file manager.
-**If asked:** the copy is `cp data/processed/daily.csv data/processed/daily_crlf.csv`, then `LF` to `CRLF` in the Status Bar of the copy, and save.
-(~3 min)
--->
-
----
-hideInToc: true
----
-
-# The Bytes of a **File**
-
-<div class="card card-primary card-glass pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**, the first two and the last line
-
-````md magic-move
-```text
-$ xxd data/processed/daily.csv
-```
-```text {*|2|3|4}
-$ xxd data/processed/daily.csv
-00000000: 6461 7465 2c74 656d 705f 630a 3230 3235  date,temp_c.2025
-00000010: 2d31 302d 3031 2c36 2e33 0a32 3032 352d  -10-01,6.3.2025-
-00000090: 392e 380a                                9.8.
-```
-````
-
-</div>
-
-<div v-click class="note-text mt-sm">The last line starts at offset 0x90 = 9 × 16 = 144 and holds 4 bytes: 148 in all.</div>
-
-<!--
-**Ask:** before the output: what is the first byte of the file? `d`, 0x64. After it, each highlighted line in turn: where is the first line end, `0a`? Which bytes are the decimal point?
-**Say:** a line of `xxd` holds 16 bytes; 148 bytes take 9 full lines and 4 bytes.
-(~3 min)
 -->
 
 ---
@@ -2428,13 +1931,13 @@ A file can be stored in fewer bytes without losing one, and a short number compu
 hideInToc: true
 ---
 
-# **Compression**
+# Lossless and Lossy **Compression**
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔒 **Lossless**
+## **Lossless**
 
 Removes repeats and gives back **every byte**: ZIP, gzip, PNG.
 
@@ -2442,9 +1945,9 @@ Removes repeats and gives back **every byte**: ZIP, gzip, PNG.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📉 **Lossy**
+## **Lossy**
 
 Drops detail the eye or ear misses: JPEG, MP3. Fine for photos, never for data.
 
@@ -2452,9 +1955,9 @@ Drops detail the eye or ear misses: JPEG, MP3. Fine for photos, never for data.
 
 </div>
 
-<div class="card card-info card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-🗜️ The station's hourly log, `weather.csv`: 2 515 215 bytes. With gzip: 553 660 bytes, 22 %. Unpacked again, it is the same 2 515 215 bytes.
+The station's hourly log, `weather.csv`: 2 515 215 bytes. With gzip: 553 660 bytes, 22 %. Unpacked again, it is the same 2 515 215 bytes.
 
 </div>
 
@@ -2473,7 +1976,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## ➕ **Add up the bytes**
+## **Add up the bytes**
 
 ```text
 a    b    c
@@ -2485,9 +1988,9 @@ The sender stores 38 next to the file. The receiver adds the bytes again and com
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🔍 **What it catches**
+## **What it catches**
 
 - `abd` gives 39: one changed byte is caught
 - `acb` gives 38: two swapped bytes are not
@@ -2509,130 +2012,25 @@ The sender stores 38 next to the file. The receiver adds the bytes again and com
 hideInToc: true
 ---
 
-# SHA-256, a **Hash**
-
-<div class="card card-primary card-glass pad-compact mt-md">
-
-## 🍎 **macOS · zsh**
-
-```text
-$ shasum -a 256 data/processed/daily.csv
-33fe5e77…f705483d  data/processed/daily.csv
-$ shasum -a 256 data/processed/daily_crlf.csv
-b68430c5…721a899e  data/processed/daily_crlf.csv
-```
-
-</div>
-
-<div class="note-text mt-sm">Windows · Git Bash: <code>sha256sum</code> in place of <code>shasum -a 256</code>, the same two hashes.</div>
-
-<div class="card card-info card-glass pad-compact mt-md">
-
-64 hex digits, 256 bits, computed from every byte. The same bytes give the same hash on every computer. Ten more bytes, the `0d`s, give a hash that differs in every digit.
-
-</div>
-
-<!--
-**Say:** the slide shortens the 64 digits to the first and last eight. The two programs compute the same SHA-256.
-**Ask:** two people each have a `daily.csv`. How do they know it is the same 148 bytes? Compare the hashes, the first and the last eight digits at least.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Key **Takeaways**
-
-<div class="stack-tight mt-sm">
-
-<div class="card card-primary card-glass pad-compact">
-
-💡 **Bits**: everything in a computer is 0 and 1. Eight bits are a byte, two hex digits
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-🔢 **Numbers**: integers of fixed width wrap around, floats are rounded
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-🔤 **Text**: an encoding is the table from characters to bytes; UTF-8 is the usual one
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-📁 **Files**: a named sequence of bytes. The size is exact, the first bytes say what it is
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-⌨️ **Terminal**: `pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`, the size and the bytes of a file
-
-</div>
-
-<div class="card card-warning card-glass pad-compact">
-
-🧾 **Integrity**: a hash shows whether a single byte changed
-
-</div>
-
-</div>
-
-<!--
-**Say:** before an algorithm runs on a file, it is worth knowing what the file is made of.
-(~1 min)
--->
-
----
-hideInToc: true
----
-
 # **Recap**: You Can Now…
 
-<div class="grid-2 gap-md mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-<div class="card card-success card-glass pad-compact">
-
-✅ Read a number in **binary** and the bytes of a file in **hex**
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Spot **overflow** and **rounding** in integers and floats
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Explain how text becomes **bytes**, and why letters turn into `Ä…`
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Move through folders and copy, rename and delete files from the **terminal**
-
-</div>
-
-</div>
-
-<div class="card card-accent card-glass pad-compact mt-md">
-
-## 🔬 **The 148 bytes of `daily.csv`**
-
-91 digits, 18 hyphens, 10 commas, 9 points, 10 letters and `_`, and 10 line breaks `0a`. Size, encoding, line ending and hash of a data file are checked before a number in it is trusted.
+| Part | You can now |
+| --- | --- |
+| **Algorithms** | follow a list of exact steps, as a processor does: fetch, decode, execute |
+| **Bits and bytes** | read a number in binary and a byte as two hex digits |
+| **Numbers** | spot overflow in fixed-width integers and rounding in floats |
+| **Text** | turn text into bytes with UTF-8, and tell why `ą` shows as `Ä…` |
+| **Files** | name the 148 bytes of `daily.csv`: 91 digits, 18 hyphens, 10 commas, 9 points, 10 letters and `_`, 10 line breaks `0a` |
+| **Terminal** | look around with `pwd`, `ls`, `cd`, and change files with `mkdir`, `cp`, `mv`, `rm` |
+| **Compression** | tell lossless from lossy, and why data is stored lossless |
+| **Integrity** | add up the bytes to a checksum, and tell which changes it misses |
 
 </div>
 
 <!--
-**Say:** back to the opening: ten short lines, 148 bytes, every one of them named. The ten that nobody sees are the line breaks.
+**Say:** back to the opening: ten short lines, 148 bytes, every one of them named. The ten that nobody sees are the line breaks. Before a number in a data file is trusted, its size, encoding and line ending are checked.
 (~1 min)
 -->
 
@@ -2691,36 +2089,4 @@ hideInToc: true
   ]"
   :correct="1"
   explanation="Text, pictures and programs are all named sequences of bytes. The ending of the name is only a hint at how to read them; the first bytes say what the file is."
-/>
-
----
-hideInToc: true
----
-
-<MCQ
-  question="The published SHA-256 of data.csv differs in every digit from the SHA-256 of your copy. What can you conclude?"
-  :options="[
-    'The files are almost identical: only a few bytes differ',
-    'Your copy differs from the published file somewhere: one changed bit is enough',
-    'The hash tool is broken: a small change should change only a few digits',
-    'Nothing: SHA-256 gives a different result every time it runs'
-  ]"
-  :correct="1"
-  explanation="Any change, however small, changes the whole hash. So the hash says that something differs, never how much. The same bytes always give the same 64 hex digits, on every computer."
-/>
-
----
-hideInToc: true
----
-
-<MCQ
-  question="The working directory is `~/Documents/weather-project/data`. Which line prints the size of `daily.csv` in `data/processed`?"
-  :options="[
-    'wc -c processed/daily.csv',
-    'wc -c data/processed/daily.csv',
-    'wc -c ../daily.csv',
-    'wc -c ~/daily.csv'
-  ]"
-  :correct="0"
-  explanation="The working directory is data, so a relative path starts there: processed/daily.csv. The second line would look for data/data/processed/daily.csv."
 />
