@@ -940,6 +940,10 @@ By the owner, 14 Dec 2026 ("Yes, all good", on the order and the style):
     School track, decks or tools; the Business School teaches the same
     lectures in blocks; no gradual release, no drafts, the course page and
     the all-decks page one page (section 4.2).
+4e. **100 % project, again** (the owner, 14 Dec: "It's going to be 100%
+    project again"): nothing else is graded, so LLMs are allowed in the
+    critique too, and the planted-error answers are folded on the public
+    page like every other solution.
 4c. **The all-decks page lists every lecture alike** (no "draft, not
     taught" tag; deployed 6e0e495).
 
@@ -982,14 +986,10 @@ decisions 5–12 above. No lecture work starts before that.
 4. **The data sets of 4.0**: any you want in or out (for example Hubble's
    1929 galaxies for fitting, which you set aside on 3 Dec, or the NASA log
    for the shell)? Should the generated weather log stay anywhere?
-5. **LLM policy**: allowed and expected everywhere, logged per result in
-   `AI_USE.md`, explained in the questions after the talk; or some work
-   (the critique) without LLMs?
+5. **LLM policy**: answered 14 Dec (decision 4e): allowed and expected everywhere, the critique included.
 6. **Business School tools**: answered 14 Dec (decision 4d): the same tools
    for everyone.
-7. **Planted-error pages**: the workbook is public. Hide the answers in a
-   folded block (students can open it), print the planted analysis, or keep
-   the critique page unpublished until the session?
+7. **Planted-error pages**: answered 14 Dec (decision 4e): the answers folded on the page, as the other solutions are.
 8. **Lectures 10–16 on the all-decks page**: answered 14 Dec (decision 4c).
 9. **One site or two**: answered 14 Dec (decision 4d): one site, every
    lecture live.

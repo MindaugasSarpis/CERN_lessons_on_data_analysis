@@ -127,9 +127,8 @@ likelihood; continuous integration; reading a paper critically.
 3. (Answered: orientation, data and bytes in week 1.)
 4. The data sets: any in or out? Should the generated weather log stay
    anywhere?
-5. LLMs allowed everywhere, or no LLM for the critique?
+5. (Answered: 100 % project, so LLMs are allowed in the critique too.)
 6. (Answered: the same tools for everyone.)
-7. Planted-error answers on a public workbook: fold, print, or publish
-   after the session?
+7. (Answered: the answers folded on the page, as other solutions are.)
 8. (Answered: the all-decks page lists every lecture alike.)
 9. (Answered: one site, every lecture live.)
