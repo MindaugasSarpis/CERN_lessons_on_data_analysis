@@ -935,25 +935,14 @@ decisions 5–12 above. No lecture work starts before that.
    on the same site (`<site>/bs/`), or another URL from the same
    repository?
 
-### Open since the tidy-up of 14 December (deployed as 469ab6a)
+### Answered on 14 December (evening)
 
-The owner said "Go ahead and finish" (relayed by Home, 14 Dec 2026). Each of
-these deletes or rewrites something, so each waits for his explicit answer;
-nothing was done:
-
-10. **The student grade CSVs in git history** (`misc/exams/2026.csv`,
-    `2025_grades_q1/q2.csv`; gone from HEAD): rewrite the history, or leave
-    it?
-11. **About 25 stale remote branches** (thirteen `worktree-*`, `wip/*`,
-    `landing-*`, `l01-*`, `unslop/*`, `Development`, `ff2025`, …; `ff2026` and
-    `bs2026` are frozen and stay) and **open PRs #4 and #8**: delete and
-    close, or keep?
-12. **The October seminar zips** on the weather-project Releases page
-    (`weather-s01.zip` … `weather-s16.zip` and four more, linked from
-    nowhere): mark as an archive, delete, or keep?
-13. Left for the 2027 rebuild, not questions: slides over 25 words in
-    Lectures 1–8; L07's in-plot titles and framed legend (a figure pass);
-    the four terminal slides Lecture 3 keeps to stay above 105 min.
+Questions on the grade files, the stale branches and PRs, and the October
+zips: the owner answered "Yes, yes, delete"; done (delivery log, 14 Dec
+evening). One step is left for him: asking GitHub Support to purge the old
+commits it still serves by id and through pull-request refs. Left for the
+2027 rebuild: slides over 25 words in Lectures 1–8; L07's in-plot titles
+and framed legend; the four terminal slides Lecture 3 keeps.
 
 No lecture building starts until questions 1–9 above are answered.
 
