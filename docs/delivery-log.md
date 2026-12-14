@@ -1852,3 +1852,27 @@ call); the October seminar zips on the weather-project Releases page; slides
 over 25 words (Lectures 1–8 keep most of theirs: the 2027 rebuild); L07's
 in-plot titles and framed legend wait for a figure pass; Lecture 3 keeps
 four terminal slides to stay above 105 min.
+
+## 2026-12-14 (evening) · Grade files purged from history, stale branches and the October zips deleted
+
+The lecturer, to the three questions left open above: "Yes, yes, delete".
+
+- **History rewritten** with `git filter-repo --sensitive-data-removal`:
+  `misc/exams/2026.csv`, `misc/exams/2025_grades_q1.csv` and
+  `misc/exams/2025_grades_q2.csv` (names, e-mails and grades) are gone from
+  every commit of `main`, `ff2026`, `bs2026`, `plan/curriculum-2027` and the
+  tags `ataskaita-2026-10-30` and `videos`, which were force-pushed; no other
+  file in the history held student e-mails. The content of `main` is
+  unchanged (same tree). Every commit id from April 2026 on is new: old
+  clones must be deleted and cloned again.
+- **GitHub still serves the old commits** by their ids and through the refs
+  of the eight pull requests until GitHub Support purges them; that request
+  is the repository owner's to make, with the list of first changed commits
+  (kept with the local backup).
+- **25 stale branches deleted** on GitHub; PRs #4 and #8 closed. Kept:
+  `main`, `ff2026`, `bs2026`, `plan/curriculum-2027`.
+- **The release `seminar-files` of `weather-project` deleted** with its tag
+  (the October zips, `weather.csv`, `coldest_hour.py`; nothing linked them).
+- A local backup of every ref before the change (a git bundle), the commit
+  map, the old branch tips and the release's files are kept outside the
+  repository on the lecturer's machine; they still hold the grade files.
