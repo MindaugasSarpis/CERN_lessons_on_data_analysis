@@ -15,6 +15,13 @@ Git gains keys and secrets, and one style guide (`docs/style-guide.md`)
 holds the language, structure and visuals of every deck (section 4.5).
 Week numbers P6–P14 below are version 3's.
 
+**Version 4, 14 December 2026** (the owner: "Let's not discriminate business
+school and physics faculty (it's open course anyway). So just need a slide
+deck where everything is live. For business school we teach in blocks so
+there is no gradual release of the course"): **one course** for every
+faculty, the Business School teaching the same lectures in blocks; **every
+lecture live from the start**, no gradual release (section 4.2).
+
 1. **One pool larger than both tracks** (the owner, 13 Dec: "captures even
    more than I can deliver"): 30 core units, 10 hardware units and 48
    extended units (section 3). Two tracks are drawn from it. Physics
@@ -36,9 +43,9 @@ Week numbers P6–P14 below are version 3's.
    P6: algorithms and data structures. Another new week, P11:
    a signal on a background, significance, blinding and how a collaboration
    checks a result, on `D0_KPi.csv`.
-5. **Six lectures are shared** by both tracks (P1, P2, P7, P8, P10, P14);
-   three with a skip list for the Business School. Four lectures are its
-   own.
+5. **One course for every faculty** (version 4): the Business School
+   teaches the same lectures in blocks; every lecture is live from the
+   start (4.2).
 6. **LLMs run through every week**, not one extra lecture: a recorded
    machine check on each lecture's own file (the machine's number beside
    the one derived by hand, and the check that tells them apart); the same
@@ -375,12 +382,11 @@ unless a source is named; those marked *to compute* are not yet worked out.
 In all: 30 core units (A1–A3, T, S, M, R, C), 10 hardware units (H1–H10)
 and 48 extended units (X1–X48).
 
-## 4. The two tracks
+## 4. The course
 
-Legend in the run sheets: **shared** = one deck serves both tracks;
-**shared, skip list** = one deck, the Business School skips a marked part;
-**P only**, **B only**. The seminar artefact is what a student has at the
-end of the session, in their own project folder or repository.
+One course for every faculty (4.2). The run sheet (4.1) is the order of a
+16-week semester; a block of the Business School takes the same lectures.
+The seminar artefact is what a student has at the end of the session.
 
 ### 4.0 Data sets: one real file per lecture, introduced in that lecture
 
@@ -437,24 +443,24 @@ GHCN-Daily), and as one data set among several.
 
 ### 4.1 Physics Faculty, 16 weeks
 
-| Week | Title | Content | On the slides: demo, and the week's machine check (recorded) | Seminar artefact (self-contained; + the same step on the student's project, optional) | Units | Share |
-|--|--|--|--|--|--|--|
-| P1 | Information and Data | what a computer keeps: bits, integers, floats (0.1), text (ASCII, UTF-8, Lithuanian letters), a CSV line as bytes, the idea of a checksum; then the Vilnius station record introduced; two people, two answers from one file (tenths of a degree, flagged values); variables, units, missing marks, provenance, licences, a one-page data plan, personal data; the four aims; ATLAS and CMS, two independent experiments; what an LLM is in three slides; a prompt as a specification; the course's LLM policy (CS50's Week 0 role: the course in one conceptual lecture, no code) | students as light bulbs for bits; the July 2025 mean daily maximum of Vilnius as two LLM tools gave it, beside the value worked out on the slide (*to compute*) | VS Code, a project folder, a README in Markdown; an open data file opened in VS Code and its Hex Editor (encoding, line ends, size, missing marks) and described in the README; the seminar's LLM asked for one number live and checked; *project:* the question, the data source, `AI_USE.md` | A1, A2, A3, T1, C2 | shared, skip list (bit-level detail) |
-| P2 | Inside a Computer | a ROOT file introduced against its CSV; the transistor, gates and an adder; the CPU (instructions, clock, cores); memory and storage from registers to tape (the CERN Tape Archive); the operating system (processes, files); orders of magnitude (rows × bytes per row against a file's size) | Branch Education clips (a laptop opened, one bit of RAM); `MemoryScale`; an LLM's estimate of the memory a list of 51 041 temperatures takes, against `sys.getsizeof` (about 32 bytes each in a Python list, 8 in an array; *verify*) | a laptop's own process list and memory read in Activity Monitor or Task Manager; a file's size predicted from its rows, then measured; *project:* the data file's format, encoding and size | H1, H2, H3, H4 | shared, skip list (B3) |
-| P3 | The Command Line | a web server's log introduced; the shell as a program that starts other programs (processes, files, the operating system of P2); paths, pipes, `grep`/`sort`/`wc`/`awk`, a script, exit status, checksums | an LLM's one-liner for the busiest hour of the log, against the count by `cut \| sort \| uniq -c` (time-zone offset, malformed lines) | Git Bash or zsh; a typed file counted, filtered and checksummed; `rebuild.sh`; *project:* the same on the student's file | T2 | P only |
-| P4 | Python and Environments | Mauna Loa CO₂ introduced; why a script and not a spreadsheet; values, loops, functions, modules; reading a traceback; conda and `environment.yml` | an LLM's script for the yearly CO₂ rise: an import the environment lacks (the traceback), and the `#` lines or `-9.99` marks it reads as data | Miniforge, the `analysis` environment (used to P14), a script and a module, `environment.yml` (split 105/135) | T3, T4, T7 | P only |
-| P5 | Git and GitHub, Alone and Together | add, commit, push; history; revert; a shared repository; fork and pull request; review; an agent's edit read as a diff; keys and passwords: SSH keys for GitHub, two-factor sign-in, secrets kept out of a repository (CS50's cybersecurity, in brief) | the diff of an agent asked to "clean the data and update the README": it changed `data/raw` (a lecturer's demo: agents mostly need paid plans) | a repository published; in pairs, a fork, a pull request and a review on a practice repository made in class | T5, T6, X8 (demo) | P only |
-| P6 | Algorithms and Data Structures | the Vilnius record introduced; searching by scanning and by halving (16 steps for 51 041 rows, CS50's phone book on a real record); sorting, and why a median needs it; cost as a count of steps (n, n log n, n²), measured; lists against dicts (a hash table); an array in memory (from P2) | volunteers sorted by height, then searched by halves; a sort and a search drawn step by step (a new demo); an LLM's script that tests membership in a list inside a loop, timed against a set | searches and sorts on the Vilnius record timed with the standard library (`bisect`, `time`); a dict index by date; *project:* the slowest step of the analysis found and its cost named | T9 | P only (B3 may take its first half) |
-| P7 | Data Visualisation | the parts of a figure, bins, channels, chart choice, misleading figures, error bars explained | an LLM's default histogram (one hump) beside bins of 1 °C (two peaks); an LLM's bar chart with its axis cut | figures of an open data set (Matplotlib showcase, then the problem) | S1 | shared |
-| P8 | Describing Data and Probability | the Palmer penguins introduced; checks, missing values (why they are missing; dropped against filled: on the 2026 weather log 7.160 °C against 7.174 °C), mean, median, spread, percentiles; conditional probability, base rates; twenty looks (1 − 0.95²⁰ = 0.64) | an LLM's mean bill length: the 2 penguins without measurements skipped without a word; the count, 342 of 344 | checks and a summary table of an open data set (pandas) | S2, S3, S8 | shared |
-| P9 | Uncertainty of a Measurement | Rutherford and Geiger's counts and the Vilnius days introduced; counts and the Poisson √n, the Gaussian, s/√N, independence, propagating an uncertainty through a formula, statistical and systematic, simulation as a repeated measurement, comparing two numbers | an LLM's mean July maximum with s/√N over the days, beside the spread of the yearly July means (*to compute*; on the 2026 weather log: ± 0.03 against ± 0.22) | an uncertainty checked by simulation and by propagation (NumPy) | S4, X10 (part), X12 (idea) | P only (B6 takes its first half) |
-| P10 | Fitting by Gradient Descent | the Vilnius yearly means introduced; least squares, gradient descent, χ², Δχ² = 1, residuals, overfitting, leave one out | `DescentValley`, `LineDescent`, `LeaveOneOut`; an LLM's "is Vilnius getting warmer?" beside the slope with its ± and its start year: +0.55 ± 0.11 °C per decade from 1991, +0.39 ± 0.06 from 1961 | a fit with parameter uncertainties and residuals on open data (SciPy) | S6 | shared, skip list (χ² details) |
-| P11 | A Signal on a Background, and How a Collaboration Checks It | `D0_KPi.csv` introduced (record 401); the D⁰ peak in 91 583 candidates; a binned χ² fit of signal plus background; yield, significance, σ; resolution and calibration (the peak's width and position); blinding; the review chain, cross-checks, closure tests, independent analyses; the 750 GeV excess; OPERA (not LHC: going public before the cross-checks) | `PeakValley`; an LLM's Gaussian-only fit beside signal plus background, compared by the pulls and with the PDG mass | the D⁰ yield and mass from a procedure fixed on the sidebands first (SciPy; iminuit optional); *project:* the selection and checks written in the README before the result is looked at | S7, C1 | P only (B9 takes the review half) |
-| P12 | Reproducible Workflows and Tests | the chain of files, one command, delete and rebuild, Snakemake, tests with known answers, pinned environments, FAIR | an LLM's "make it reproducible" output (absolute paths, unpinned installs) run on a fresh clone | a Snakemake workflow on open data (Seminar 9 of 2026) rebuilt from nothing, one test, a pinned `environment.yml` | R1, R2 | P only |
-| P13 | From a Laptop to the Grid | networks and the web (born at CERN, 1989); GPU, FPGA, ASIC; the LHC triggers (40 MHz of bunch crossings to what is kept), efficiency of a selection; parallel computing and Amdahl's law; batch systems, the CERN Data Centre, the WLCG and its tiers; software at CERN scale (CVMFS, ROOT, Geant4, open hardware); future hardware (quantum) | `PairSum`, `AmdahlLaw`, `TriggerCut`; the CERN Data Centre and WLCG clips; an LLM's four processes for a cheap sum, timed: slower | a run time measured; one step vectorised, one split over processes, both timed; a CSV against a Parquet read; *project:* the analysis's run time | H5, H6, H7, H8, H9, H10, X15 (idea) | P only |
-| P14 | Machine Learning: from a Threshold to a Language Model | ATLAS record 328 and a public-domain text introduced; baseline, threshold, perceptron, confusion matrix, leakage; a hidden layer trained by gradient descent; next-word counts, softmax with a temperature, attention, pretraining, tuning; what an LLM is not; how to check one (one lecture, as CS50 covers AI in one) | `PerceptronPlayground`, `SoftmaxTemperature`; an LLM's signal-or-background classifier that uses the `Weight` column (near 100 %, *verify*); one prompt, five runs, five answers | a classifier with a baseline and a confusion matrix (scikit-learn); an LLM measured like an instrument (X25); *optional:* a classmate's repository cloned, its one command run, a referee issue | M1, M2 (idea), M3, M4, C2, C3, X25 | shared, skip list (training): B8 takes the first half, B9 the second |
-| P15 | Project presentations | talk and questions | – | presentation | C3 | – |
-| P16 | Project presentations | talk and questions | – | presentation | C3 | – |
+| Week | Title | Content | On the slides: demo, and the week's machine check (recorded) | Seminar artefact (self-contained; + the same step on the student's project, optional) | Units |
+|--|--|--|--|--|--|
+| P1 | Information and Data | what a computer keeps: bits, integers, floats (0.1), text (ASCII, UTF-8, Lithuanian letters), a CSV line as bytes, the idea of a checksum; then the Vilnius station record introduced; two people, two answers from one file (tenths of a degree, flagged values); variables, units, missing marks, provenance, licences, a one-page data plan, personal data; the four aims; ATLAS and CMS, two independent experiments; what an LLM is in three slides; a prompt as a specification; the course's LLM policy (CS50's Week 0 role: the course in one conceptual lecture, no code) | students as light bulbs for bits; the July 2025 mean daily maximum of Vilnius as two LLM tools gave it, beside the value worked out on the slide (*to compute*) | VS Code, a project folder, a README in Markdown; an open data file opened in VS Code and its Hex Editor (encoding, line ends, size, missing marks) and described in the README; the seminar's LLM asked for one number live and checked; *project:* the question, the data source, `AI_USE.md` | A1, A2, A3, T1, C2 |
+| P2 | Inside a Computer | a ROOT file introduced against its CSV; the transistor, gates and an adder; the CPU (instructions, clock, cores); memory and storage from registers to tape (the CERN Tape Archive); the operating system (processes, files); orders of magnitude (rows × bytes per row against a file's size) | Branch Education clips (a laptop opened, one bit of RAM); `MemoryScale`; an LLM's estimate of the memory a list of 51 041 temperatures takes, against `sys.getsizeof` (about 32 bytes each in a Python list, 8 in an array; *verify*) | a laptop's own process list and memory read in Activity Monitor or Task Manager; a file's size predicted from its rows, then measured; *project:* the data file's format, encoding and size | H1, H2, H3, H4 |
+| P3 | The Command Line | a web server's log introduced; the shell as a program that starts other programs (processes, files, the operating system of P2); paths, pipes, `grep`/`sort`/`wc`/`awk`, a script, exit status, checksums | an LLM's one-liner for the busiest hour of the log, against the count by `cut \| sort \| uniq -c` (time-zone offset, malformed lines) | Git Bash or zsh; a typed file counted, filtered and checksummed; `rebuild.sh`; *project:* the same on the student's file | T2 |
+| P4 | Python and Environments | Mauna Loa CO₂ introduced; why a script and not a spreadsheet; values, loops, functions, modules; reading a traceback; conda and `environment.yml` | an LLM's script for the yearly CO₂ rise: an import the environment lacks (the traceback), and the `#` lines or `-9.99` marks it reads as data | Miniforge, the `analysis` environment (used to P14), a script and a module, `environment.yml` (split 105/135) | T3, T4, T7 |
+| P5 | Git and GitHub, Alone and Together | add, commit, push; history; revert; a shared repository; fork and pull request; review; an agent's edit read as a diff; keys and passwords: SSH keys for GitHub, two-factor sign-in, secrets kept out of a repository (CS50's cybersecurity, in brief) | the diff of an agent asked to "clean the data and update the README": it changed `data/raw` (a lecturer's demo: agents mostly need paid plans) | a repository published; in pairs, a fork, a pull request and a review on a practice repository made in class | T5, T6, X8 (demo) |
+| P6 | Algorithms and Data Structures | the Vilnius record introduced; searching by scanning and by halving (16 steps for 51 041 rows, CS50's phone book on a real record); sorting, and why a median needs it; cost as a count of steps (n, n log n, n²), measured; lists against dicts (a hash table); an array in memory (from P2) | volunteers sorted by height, then searched by halves; a sort and a search drawn step by step (a new demo); an LLM's script that tests membership in a list inside a loop, timed against a set | searches and sorts on the Vilnius record timed with the standard library (`bisect`, `time`); a dict index by date; *project:* the slowest step of the analysis found and its cost named | T9 |
+| P7 | Data Visualisation | the parts of a figure, bins, channels, chart choice, misleading figures, error bars explained | an LLM's default histogram (one hump) beside bins of 1 °C (two peaks); an LLM's bar chart with its axis cut | figures of an open data set (Matplotlib showcase, then the problem) | S1 |
+| P8 | Describing Data and Probability | the Palmer penguins introduced; checks, missing values (why they are missing; dropped against filled: on the 2026 weather log 7.160 °C against 7.174 °C), mean, median, spread, percentiles; conditional probability, base rates; Simpson's paradox and when "cause" is allowed (the severe COVID table by age); twenty looks (1 − 0.95²⁰ = 0.64) | an LLM's mean bill length: the 2 penguins without measurements skipped without a word; the count, 342 of 344 | checks and a summary table of an open data set (pandas) | S2, S3, S8 |
+| P9 | Uncertainty of a Measurement | Rutherford and Geiger's counts and the Vilnius days introduced; counts and the Poisson √n, the Gaussian, s/√N, independence, propagating an uncertainty through a formula, statistical and systematic, simulation as a repeated measurement, comparing two numbers | an LLM's mean July maximum with s/√N over the days, beside the spread of the yearly July means (*to compute*; on the 2026 weather log: ± 0.03 against ± 0.22) | an uncertainty checked by simulation and by propagation (NumPy) | S4, X10 (part), X12 (idea) |
+| P10 | Fitting by Gradient Descent | the Vilnius yearly means introduced; least squares, gradient descent, χ², Δχ² = 1, residuals, overfitting, leave one out | `DescentValley`, `LineDescent`, `LeaveOneOut`; an LLM's "is Vilnius getting warmer?" beside the slope with its ± and its start year: +0.55 ± 0.11 °C per decade from 1991, +0.39 ± 0.06 from 1961 | a fit with parameter uncertainties and residuals on open data (SciPy) | S6 |
+| P11 | A Signal on a Background, and How a Collaboration Checks It | `D0_KPi.csv` introduced (record 401); the D⁰ peak in 91 583 candidates; a binned χ² fit of signal plus background; yield, significance, σ; resolution and calibration (the peak's width and position); blinding; the review chain, cross-checks, closure tests, independent analyses; the 750 GeV excess; OPERA (not LHC: going public before the cross-checks) | `PeakValley`; an LLM's Gaussian-only fit beside signal plus background, compared by the pulls and with the PDG mass | the D⁰ yield and mass from a procedure fixed on the sidebands first (SciPy; iminuit optional); *project:* the selection and checks written in the README before the result is looked at | S7, C1 |
+| P12 | Reproducible Workflows and Tests | the chain of files, one command, delete and rebuild, Snakemake, tests with known answers, pinned environments, FAIR | an LLM's "make it reproducible" output (absolute paths, unpinned installs) run on a fresh clone | a Snakemake workflow on open data (Seminar 9 of 2026) rebuilt from nothing, one test, a pinned `environment.yml` | R1, R2 |
+| P13 | From a Laptop to the Grid | networks and the web (born at CERN, 1989); GPU, FPGA, ASIC; the LHC triggers (40 MHz of bunch crossings to what is kept), efficiency of a selection; parallel computing and Amdahl's law; batch systems, the CERN Data Centre, the WLCG and its tiers; software at CERN scale (CVMFS, ROOT, Geant4, open hardware); future hardware (quantum) | `PairSum`, `AmdahlLaw`, `TriggerCut`; the CERN Data Centre and WLCG clips; an LLM's four processes for a cheap sum, timed: slower | a run time measured; one step vectorised, one split over processes, both timed; a CSV against a Parquet read; *project:* the analysis's run time | H5, H6, H7, H8, H9, H10, X15 (idea) |
+| P14 | Machine Learning: from a Threshold to a Language Model | ATLAS record 328 and a public-domain text introduced; baseline, threshold, perceptron, confusion matrix, leakage; a hidden layer trained by gradient descent; next-word counts, softmax with a temperature, attention, pretraining, tuning; what an LLM is not; how to check one (one lecture, as CS50 covers AI in one) | `PerceptronPlayground`, `SoftmaxTemperature`; an LLM's signal-or-background classifier that uses the `Weight` column (near 100 %, *verify*); one prompt, five runs, five answers | a classifier with a baseline and a confusion matrix (scikit-learn); an LLM measured like an instrument (X25); *optional:* a classmate's repository cloned, its one command run, a referee issue | M1, M2 (idea), M3, M4, C2, C3, X25 |
+| P15 | Project presentations | talk and questions | – | presentation | C3 |
+| P16 | Project presentations | talk and questions | – | presentation | C3 |
 
 Why this order:
 
@@ -496,61 +502,41 @@ Why this order:
   P11 (section 13.1). Lectures 12, 13 and 15 feed P12 and P13. The NumPy and Pandas decks stay
   parked: the seminars bring the libraries.
 
-### 4.2 Business School, 10 weeks (a draft for the owner to adapt)
+### 4.2 One course for every faculty, every lecture live
 
-The owner will set the level himself (13 Dec: "I will then adapt to level
-of business school"). The run sheet below is a starting point; any week
-can be swapped for an extended unit marked B in section 3, part X.
+The owner, 14 Dec 2026: "Let's not discriminate business school and
+physics faculty (it's open course anyway). So just need a slide deck where
+everything is live. For business school we teach in blocks so there is no
+gradual release of the course."
 
-**Who they are (assumed; section 12, Q2):** bachelor or master students of
-business or management, no programming, school mathematics, some spreadsheet
-use. After the course they will read analyses, commission them, decide on
-them, and make simple ones themselves, mostly with an LLM writing the code.
+- **One course, one set of decks and seminar pages** for everyone. The
+  Business School takes the same lectures, taught in blocks; which lectures
+  a block uses is the lecturer's choice for that block, not a separate
+  track. The separate Business School run sheet of versions 1–3 (commit
+  4183467) is withdrawn.
+- **Every lecture live from the start.** No gradual release: no `draft`
+  decks, no "coming soon" rows, no "This week" on the workbook home (a list
+  of all lectures instead). The course page and the all-decks page become
+  one page. Until the 2027 site exists, …/all/ is that page: all 16
+  lectures, linked alike (deployed 6e0e495).
+- **What the Business School-only lectures carried moves into the one
+  course**, so nothing is lost:
 
-**What they need, in that light:** to read a data file and its provenance;
-to know why a spreadsheet result cannot be rebuilt and a script can; to read
-code an LLM wrote well enough to trace one value through it; honest figures;
-base rates and conditional probability; a number with its margin of error;
-comparisons and when "cause" is allowed; a trend and its forecast with
-uncertainty; classification as a decision with costs; what an LLM does and
-how it fails; how an analysis is checked; how to write and present a result
-whose claims match its numbers; personal data. They need less: the shell,
-Git commands, environments, hardware, neural-network training.
+| Version 3 Business School lecture | Now in |
+|--|--|
+| B2 Spreadsheets, Scripts and Reading Code | P4 (it opens on a spreadsheet against a script; reading an LLM's code value by value) |
+| B3 Computers, the Internet and the Cloud | P2, P13 |
+| B6 Uncertainty and Comparisons (A/B tests, Simpson's paradox, when "cause" is allowed) | P8 (Simpson's paradox and cause, with the severe COVID table L08 used in 2026), P9 (a difference of two means with its ±) |
+| B7 Several predictors | P10, For the Curious (X36) |
+| B8 Classification and Decisions (the cost of each error) | P14 (the threshold as a choice of costs) |
+| B10 Reporting, Reproducibility and Personal Data | P1 (personal data, a data plan), P12, P14 and the presentations (a report's claims against its numbers) |
 
-**Their tools:** an LLM on a free account, a spreadsheet, and Python in a
-notebook that runs in the browser (JupyterLite on the course's own Pages
-site: no install, no account, nothing leaves the laptop). No terminal, no
-conda, no Git commands; the notebook runs top to bottom from the raw data,
-and GitHub is used through its web page if at all (section 12, Q6).
+- **Same tools for everyone**: Miniforge and conda-forge as in 2026;
+  JupyterLite (T8) stays in the pool as an option, not a separate path.
 
-| Week | Title | Content | On the slides (machine check recorded) | Seminar artefact (self-contained; + project, optional) | Units | Share |
-|--|--|--|--|--|--|--|
-| B1 | A Result, Its Data and How It Is Checked | as P1 | as P1 | a notebook in the browser; a README in Markdown describing an open data file; the LLM asked live and checked; *project:* question, data source, a one-page data plan, `AI_USE.md` | A1, A2, T1, T8, C2, R3 | shared (P1) |
-| B2 | Spreadsheets, Scripts and Reading Code | `AVERAGE` against `AVERAGEIF` over a column with a missing mark; the 65 536 rows, PHE 2020, `SEPT2`, Reinhart–Rogoff; what a script is; tracing an LLM's code value by value; a notebook against a script | an LLM's script for the export's mean, six rows traced through it by hand | a traced, commented notebook that rebuilds one number from a raw file | T7, T3 (reading) | B only |
-| B3 | Computers, the Internet and the Cloud | P2 without the bit-level detail, and the first half of P6 (searching and sorting, cost of steps): bytes and file formats, the CPU, memory and storage, the operating system; then networks, data centres and the cloud, and what computing costs (from P13) | as P2 | files opened in a hex view in the browser; a laptop's process list and memory | A3, H1, H3, H4, H5, H8 (light) | shared, skip list (P2) + B part |
-| B4 | Data Visualisation | as P7 | as P7 | two honest figures of open data, and one misleading version beside one | S1 | shared (P7) |
-| B5 | Describing Data and Probability | as P8 | as P8, plus the rapid test as an LLM solved it as a word problem | a summary table and one conditional probability | S2, S3, S8 | shared (P8) |
-| B6 | Uncertainty and Comparisons | s/√N and the margin of error; a difference of two means; an A/B test and its sample size; Simpson's paradox; when "cause" is allowed | an LLM's "did the campaign work?" on two groups of unequal size, beside the difference with its ± | a comparison of two groups with its uncertainty and one sentence on cause | S4 (light), S5, X18 | B only (from P9, L14) |
-| B7 | Trends, Forecasts and Several Predictors | P10 without the χ² details; then a regression with several predictors and how to read a coefficient | as P10; an LLM's coefficient read as a cause | a trend with its uncertainty, one point left out; one coefficient with and without a second predictor | S6, X36 | shared, skip list (P10) + B part |
-| B8 | Classification and Decisions | baseline, threshold, confusion matrix, the cost of each error, ROC, leakage; the perceptron in one slide | the leaked frost classifier of P14 | a threshold chosen by the cost of its errors | M1, M3, X34 | B only (from P14) |
-| B9 | From a Neuron to a Language Model, and How an Analysis Is Checked | P14 without the training part, plus the review half of P11 | as P14 | an LLM measured like an instrument; the critique of an analysis with planted errors | M4, C1, C2, X25 | shared, skip list (P14) |
-| B10 | Reporting, Reproducibility and Personal Data | a report's claims against its numbers; a notebook that runs top to bottom; FAIR; personal data and GDPR; answering a review | the same notebook run in a fresh browser tab; a report reviewed with the L14 checklist | a short report on open data reviewed by a neighbour in class; *project:* the memo drafted | R3, C3, X29 | B only |
-| exam | Presentations | talk and questions | – | – | C3 | – |
-
-**Shared lectures: six** (P1 = B1, P2 = B3, P7 = B4, P8 = B5, P10 = B7,
-P14 = B9). B3, B7 and B9 skip a marked part of their physics deck, as
-Lecture 9 was built in two parts in 2026; B3 adds networks, data centres
-and cost, B7 several predictors, B9 the review half of P11. **Business
-School only: four** (B2, B6, B8, B10), each assembled from existing slides
-(Lecture 5's opening, Lecture 8, Lecture 14, Lecture 16). If the owner
-prefers databases to hardware for this audience, B3 can be swapped for X2
-and X33 (SQL and dashboards). The seminars of the shared weeks differ: the
-same examples and problem, in a browser notebook instead of a conda
-environment.
-
-If the Business School has 10 teaching weeks and the presentations must
-fall inside them, B10 merges into B9's seminar and the presentations take
-week 10.
+References to B-weeks elsewhere in this plan (the pool's "Tracks" and
+"Swap into" columns, 5.2, 13.3) are from version 3 and point to the same
+material, now in the one course.
 
 ### 4.3 If Tuesdays are lost again
 
@@ -566,8 +552,7 @@ week 10.
 
 P2 and P13 are the last of the content weeks to fold (the owner wants
 hardware treated thoroughly); P12 does not fold (the project's one command
-depends on it), nor P14 (it closes the LLM thread). The Business School
-folds B6 into B5, then B10 into B9.
+depends on it), nor P14 (it closes the LLM thread). 
 
 ### 4.4 A CERN link for every week
 
@@ -867,7 +852,7 @@ ask.
 
 ## 7. What changes against 2026
 
-| 2026 | 2027 Physics | 2027 Business School | Change |
+| 2026 | 2027 | Business School of version 3 (withdrawn, 4.2) | Change |
 |--|--|--|--|
 | L01 Orientation (no seminar) | P1, with a seminar | B1 | merged with the data part of L02; what an LLM is, the policy, a machine check added |
 | L02 Introduction to Data + S1 | P1 | B1 | its data part in P1; the editing drill shrinks to the seminar |
@@ -888,8 +873,7 @@ ask.
 | the generated weather log in every lecture | a real data set per lecture (4.0) | the same | the owner, 13 Dec |
 | assessment 100 % project | 100 % project | 100 % project | kept (owner, 13 Dec); the questions after the talk and `AI_USE.md` read as part of it |
 
-Decks to build or rework for 2027: 14 Physics decks (six of them shared)
-and 4 Business School decks: 18 in all, each on its own real data set and
+Decks to build or rework for 2027: 14, one course for every faculty, each on its own real data set and
 to the rule-17 standard of Lecture 9 and to `docs/style-guide.md`.
 
 ## 8. Building order (for the later session)
@@ -900,15 +884,16 @@ to the rule-17 standard of Lecture 9 and to `docs/style-guide.md`.
    notes in the repository.
 3. The policy text, the `AI_USE.md` template and the seminar recipe
    changes (5.3), since every week uses them.
-4. The shared decks first (P1, P2, P7, P8, P10, P14), then the rest in
-   teaching order; each machine check run and recorded when its deck is
-   built, its prompt also run live in the seminar.
+4. The decks in teaching order, P1 first; each machine check run and
+   recorded when its deck is built, its prompt also run live in the
+   seminar.
 5. CLAUDE.md updated for 2027: one real data set per lecture (instead of
    "one project, the weather station"), 100 % project, the machine-check
-   slide form, the JupyterLite exception if agreed.
-6. JupyterLite on the course site for the Business School seminars, tested
-   on the open data hosts the pages use (fetching from a browser needs the
-   host to allow it).
+   slide form, every lecture live (no drafts, no weekly release), the
+   style guide and its check (4.5).
+6. The release machinery simplified: the course page lists every deck; the
+   all-decks page and `pnpm release`/`pnpm week` retired or kept only for
+   the 2026 archive; the workbook home lists every lecture.
 7. The 2D interactive engine of the presentation_tools plan (8 Dec) before
    new demos are written, if the owner schedules it.
 
@@ -933,8 +918,8 @@ to the rule-17 standard of Lecture 9 and to `docs/style-guide.md`.
 
 By the owner, 13 Dec 2026:
 
-1. **One pool larger than both tracks**; the Business School track is a
-   draft he adapts.
+1. **One pool larger than the course delivers** (the Business School track
+   of versions 1–3 is withdrawn by 4d).
 2. **100 % project.**
 3. **A data set of its own in every lecture**, introduced there, not only
    the weather station.
@@ -951,6 +936,10 @@ By the owner, 14 Dec 2026 ("Yes, all good", on the order and the style):
     visuals and language centralized in `docs/style-guide.md`, with
     `scripts/check-style.mjs` in `pnpm qa` holding every 2027 deck to it
     (section 4.5).
+4d. **One course, every lecture live** (version 4): no separate Business
+    School track, decks or tools; the Business School teaches the same
+    lectures in blocks; no gradual release, no drafts, the course page and
+    the all-decks page one page (section 4.2).
 4c. **The all-decks page lists every lecture alike** (no "draft, not
     taught" tag; deployed 6e0e495).
 
@@ -971,9 +960,8 @@ By this plan, for the owner to confirm:
    the failures listed here are expectations only.
 10. **The generated `weather.csv` leaves the lectures**; the real Vilnius
     record replaces it where weather is the example.
-11. **Business School seminars in a browser notebook (JupyterLite)**, no
-    installs, Python at reading level: an exception to "Miniforge,
-    conda-forge only".
+11. *(Withdrawn by 4d: the same tools for everyone; JupyterLite stays in the
+    pool as an option.)*
 12. **One line of an LLM's code may stand on a slide** as the thing being
     checked; everything else of the machine check goes into the lecture
     notes.
@@ -988,9 +976,8 @@ decisions 5–12 above. No lecture work starts before that.
 1. **The "Shared" description**: the untracked draft has a course in two
    parts, weeks 1–5 yours and 6–14 by another lecturer. Does it still
    apply in 2027, and to which faculty?
-2. **Business School**: how many weeks (10 teaching, or 9 plus
-   presentations), how many contact hours a week, bachelor or master, which
-   programme, English or Lithuanian, and whether students bring laptops.
+2. **Business School**: answered 14 Dec (decision 4d): the same course,
+   taught in blocks; which lectures a block takes is the lecturer's choice.
 3. **Orientation and data in one week**: answered 14 Dec (decision 4a).
 4. **The data sets of 4.0**: any you want in or out (for example Hubble's
    1929 galaxies for fitting, which you set aside on 3 Dec, or the NASA log
@@ -998,16 +985,14 @@ decisions 5–12 above. No lecture work starts before that.
 5. **LLM policy**: allowed and expected everywhere, logged per result in
    `AI_USE.md`, explained in the questions after the talk; or some work
    (the critique) without LLMs?
-6. **Business School tools**: JupyterLite in the browser, Google Colab, or
-   the same Miniforge installs as Physics? GitHub through its web page, or
-   not at all? Hardware (B3) or databases and dashboards (X2, X33)?
+6. **Business School tools**: answered 14 Dec (decision 4d): the same tools
+   for everyone.
 7. **Planted-error pages**: the workbook is public. Hide the answers in a
    folded block (students can open it), print the planted analysis, or keep
    the critique page unpublished until the session?
 8. **Lectures 10–16 on the all-decks page**: answered 14 Dec (decision 4c).
-9. **One site or two**: the Business School course as a second landing page
-   on the same site (`<site>/bs/`), or another URL from the same
-   repository?
+9. **One site or two**: answered 14 Dec (decision 4d): one site, every
+   lecture live.
 
 ### Answered on 14 December (evening)
 
@@ -1066,7 +1051,7 @@ list.
 | Maths | P8 Σ with numbers; P9 √n, the Gaussian, propagation; P10 the derivative as a nudge (`SecantTangent`); P11 the logarithm (p-values and σ); P14 a weighted sum; P14 the chain rule as nudges | 2026's "mathematical cliff" (9 Nov) | one explainer slide where each notion first appears (rule of 10 Nov) |
 | Openings | – | the rule of 6 Oct ("open on what the week before delivered") contradicts the rule of 1 Dec (self-contained decks) | follow 1 Dec |
 
-### 13.3 Business School against its prerequisites
+### 13.3 Business School against its prerequisites (version 3, superseded by 4.2)
 
 - B2 (reading code) before B4: B4's seminar draws with code an LLM writes.
 - B3 (How a Computer Works) is shared with P2 at a lighter level and adds

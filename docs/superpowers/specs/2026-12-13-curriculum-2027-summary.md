@@ -1,14 +1,18 @@
 # Curriculum 2027: summary for the owner
 
-14 December 2026, third version (the order and the style, after your notes
-on CS50). A proposal: nothing is built before you say so. Full plan:
+14 December 2026, fourth version (one course for every faculty, every
+lecture live; the order and the style after your notes on CS50). A proposal: nothing is built before you say so. Full plan:
 `docs/superpowers/specs/2026-12-13-curriculum-2027-design.md`; the style
 guide: `docs/style-guide.md`; branch `plan/curriculum-2027`.
 
 ## Your decisions, now in the plan
 
-- The topic pool holds more than you can deliver: 30 core units, 10
-  hardware units, 48 extended units. You adapt the Business School track.
+- The topic pool holds more than the course delivers: 30 core units, 10
+  hardware units, 48 extended units.
+- (14 Dec) **One course for every faculty, every lecture live** from the
+  start: the Business School teaches the same lectures in blocks; no
+  separate track, decks or tools; no gradual release. Until the 2027 site
+  exists, …/all/ is that version (all 16 lectures, linked alike).
 - 100 % project. The questions after each talk and the `AI_USE.md` log are
   read as part of it; nothing else is graded.
 - A real data set of its own in every lecture, introduced there. The
@@ -18,24 +22,24 @@ guide: `docs/style-guide.md`; branch `plan/curriculum-2027`.
   machinery; style, visuals and language in one place and even across all
   decks.
 
-## Physics Faculty, 16 weeks (\* = shared with the Business School)
+## The course, 16 weeks (the same lectures for every faculty)
 
 | Wk | Lecture | Data set |
 |--|--|--|
-| 1 | Information and Data: bits, numbers and text as bytes, a real file, its provenance, what a result needs\* | Vilnius station, GHCN-Daily; a Lithuanian statistics export |
-| 2 | Inside a Computer: transistor, CPU, memory and storage, operating system\* | a ROOT file against its CSV; your laptop's own processes |
+| 1 | Information and Data: bits, numbers and text as bytes, a real file, its provenance, what a result needs | Vilnius station, GHCN-Daily; a Lithuanian statistics export |
+| 2 | Inside a Computer: transistor, CPU, memory and storage, operating system | a ROOT file against its CSV; your laptop's own processes |
 | 3 | The Command Line | NASA web server log, 1995 |
 | 4 | Python and Environments | Mauna Loa CO₂ |
 | 5 | Git and GitHub, alone and together, with keys and secrets | a real repository's history |
 | 6 | **Algorithms and Data Structures** (new): searching, sorting, cost of steps, lists and dicts | Vilnius record: 51 041 rows, 16 halving steps |
-| 7 | Data Visualisation\* | OWID, US Census, Vilnius |
-| 8 | Describing Data and Probability\* | Palmer penguins |
+| 7 | Data Visualisation | OWID, US Census, Vilnius |
+| 8 | Describing Data and Probability | Palmer penguins |
 | 9 | Uncertainty: Poisson, s/√N, propagation, systematics | Rutherford and Geiger's counts; Vilnius days |
-| 10 | Fitting by Gradient Descent\* | Vilnius yearly means (+0.55 ± 0.11 °C per decade) |
+| 10 | Fitting by Gradient Descent | Vilnius yearly means (+0.55 ± 0.11 °C per decade) |
 | 11 | A Signal on a Background, and How a Collaboration Checks It | LHCb D⁰, record 401 |
 | 12 | Reproducible Workflows and Tests (Snakemake) | six Baltic stations |
 | 13 | From a Laptop to the Grid: networks, GPU/FPGA/ASIC, triggers, Amdahl, WLCG, quantum | D⁰ trigger cut; NYC taxi trips |
-| 14 | Machine Learning, from a Threshold to a Language Model\* (one lecture, as in CS50) | ATLAS Higgs challenge, record 328; a public-domain text |
+| 14 | Machine Learning, from a Threshold to a Language Model (one lecture, as in CS50) | ATLAS Higgs challenge, record 328; a public-domain text |
 | 15–16 | Project presentations with questions | |
 
 ## One style for every deck
@@ -57,18 +61,15 @@ guide: `docs/style-guide.md`; branch `plan/curriculum-2027`.
   fails a 2027 deck that breaks the guide and only warns on the 2026 ones,
   so the live site keeps deploying.
 
-## Business School, 10 weeks (a draft for you to adapt)
+## Business School
 
-1 Information and Data (shared) · 2 Spreadsheets, Scripts and Reading
-Code · 3 Computers, the Internet and the Cloud (shared with week 2, lighter,
-with searching and sorting from week 6; or swap for SQL and dashboards) ·
-4 Data Visualisation (shared) · 5 Describing Data and Probability (shared) ·
-6 Uncertainty and Comparisons (A/B tests, Simpson, Berkeley 1973) · 7 Trends,
-Forecasts and Several Predictors (shared) · 8 Classification and Decisions
-(the first half of week 14) · 9 From a Neuron to a Language Model, and How an
-Analysis Is Checked (the second half of week 14 and the review half of week
-11) · 10 Reporting, Reproducibility and Personal Data.
-Tools: an LLM, a spreadsheet, Python in a browser notebook (no install).
+The same lectures, taught in blocks; you choose which ones a block takes.
+What the separate Business School lectures of the earlier versions carried
+is now inside the one course: spreadsheets against scripts and reading an
+LLM's code (week 4), Simpson's paradox and when "cause" is allowed (week 8),
+a difference of two means (week 9), several predictors (week 10, for the
+curious), the cost of each error (week 14), personal data and reporting
+(weeks 1, 12, 14).
 
 ## LLMs everywhere
 
@@ -122,14 +123,13 @@ likelihood; continuous integration; reading a paper critically.
 
 1. Does the "Shared" description (weeks 6–14 by another lecturer) still
    apply in 2027?
-2. Business School: weeks, hours a week, level, language, laptops?
+2. (Answered: one course; the Business School teaches it in blocks.)
 3. (Answered: orientation, data and bytes in week 1.)
 4. The data sets: any in or out? Should the generated weather log stay
    anywhere?
 5. LLMs allowed everywhere, or no LLM for the critique?
-6. Business School tools: browser notebook, Colab or Miniforge? GitHub?
-   Hardware or SQL in week 3?
+6. (Answered: the same tools for everyone.)
 7. Planted-error answers on a public workbook: fold, print, or publish
    after the session?
 8. (Answered: the all-decks page lists every lecture alike.)
-9. Business School on the same site (`/bs/`) or another address?
+9. (Answered: one site, every lecture live.)
