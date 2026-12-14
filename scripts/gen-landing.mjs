@@ -17,8 +17,8 @@
  * released. This should always be updated in sync with the live course one."
  * "I mean all 16 weeks": decks marked `allOnly: true` in decks.json (the
  * lectures not taught in 2026) are listed here and left off the course page.
- * There every draft carries the tag "draft, not taught", and the tab title
- * starts "All lectures · ".
+ * Every deck there is listed alike, with no draft tag (lecturer, 14 Dec 2026:
+ * all lectures available), and the tab title starts "All lectures · ".
  *
  * Exported as genLanding() for build-landing.mjs; also runnable standalone
  * (assumes ./assets/* already exist next to the output):
@@ -67,8 +67,7 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
           <li class="reveal" style="--i:${rowIdx++ % 8}">
             <a class="row" href="${href(d)}">
               <span class="num">${esc(d.slug.split('-')[0])}</span>
-              <span class="rt">${esc(d.title)}</span>${all && d.draft ? `
-              <span class="tag">draft, not taught</span>` : ''}
+              <span class="rt">${esc(d.title)}</span>
               <span class="arrow" aria-hidden="true">&#8594;</span>
             </a>
           </li>`;
