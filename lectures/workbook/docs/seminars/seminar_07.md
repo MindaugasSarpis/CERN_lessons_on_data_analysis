@@ -420,7 +420,7 @@ $ python countries.py
 
 ---
 
-### 7. Library card: the calls of this page { #card }
+### 7. Library card { #card }
 
 <!-- 0:51 · 3 min -->
 
@@ -460,7 +460,7 @@ NOAA's GHCN-Daily holds the weather station of Vilnius day by day since
 https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv
 ```
 
-Source: NOAA NCEI, GHCN-Daily version 3.35 (Menne et al. 2012, doi:10.7289/V5D21VHZ, read on 10 November 2026); exchanged under WMO Resolution 40, free for research, education and other non-commercial use.
+Source: NOAA NCEI, GHCN-Daily version 3.35; cite Menne et al. 2012, doi:10.7289/V5D21VHZ, read on 10 November 2026.
 
 Work in pairs, with any tools, an LLM too: the work is the idea and the checks, not the typing.
 

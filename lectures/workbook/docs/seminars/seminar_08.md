@@ -26,14 +26,11 @@ its 50 minutes.
       (6.1 MB, 1881 to 24 August 2025; each run of sections 3, 5 and 6
       downloads it, a pair in Part 3 downloads it once), and NOAA's monthly
       CO₂ at Mauna Loa (39 kB).
-    - **Terms:** the station file is from GHCN-Daily, NOAA NCEI, "for free
-      and unrestricted use in research, education, and other non-commercial
-      activities" (WMO Resolution 40); cite Menne et al. 2012, *Global
-      Historical Climatology Network - Daily (GHCN-Daily)*, Version 3.35,
-      NOAA NCDC, [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ),
-      accessed 10 November 2026. The CO₂ file is
-      [NOAA GML's](https://gml.noaa.gov/ccgg/trends/), free to use with
-      credit to NOAA GML.
+    - **Terms:** the station file: GHCN-Daily, NOAA NCEI, free for research
+      and education (WMO Resolution 40); cite Menne et al. 2012,
+      [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ), accessed 10 November 2026. The CO₂
+      file: [NOAA GML](https://gml.noaa.gov/ccgg/trends/), free to use with
+      credit.
     - **The numbers:** every output on this page was printed on 10 November
       2026 from complete past periods, so the scripts print the same on the
       day. If an address does not answer, show the output on this page.
@@ -56,7 +53,7 @@ its 50 minutes.
 
 <!-- 0:00 · 8 min -->
 
-An environment is a folder with its own Python and its own packages; `analysis` serves weeks 8 to 12, and each week adds its package.
+An environment is a folder with its own Python and its own packages; `analysis` serves weeks 8 and 9, and each week adds its package.
 
 1. In VS Code, **View** > **Terminal**. Make the folder and go into it.
 
@@ -369,10 +366,10 @@ from the years: 7.10 ± 0.14 (s 0.75, n 30)
 **Ask the room:** how many years would halve ± 0.14?
 
 ??? note "Answer"
-    Four times as many, 120: √4 = 2. The file has 142 years, but they do
-    not share one long-run mean: the ten years 2011–2020 averaged 7.68 °C,
-    those of 1991–2000 6.73 °C. More years from a changing climate do not
-    shrink the ± of one mean.
+    Four times as many, 120: √4 = 2. The file has 143 years with rows,
+    142 with a `TAVG`, but they do not share one long-run mean: the ten
+    years 2011–2020 averaged 7.68 °C, those of 1991–2000 6.73 °C. More
+    years from a changing climate do not shrink the ± of one mean.
 
 ---
 
@@ -607,6 +604,6 @@ The same file as section 8, every month at once: how far each month of 2025 lay 
 - 📁 **Files:** the unit (tenths of °C), the marks (`-1`, empty fields) and
   the quality flags are read from the file's documentation and handled in
   the script, never edited out of the data.
-- 🔧 **Tool-agnostic:** an answer is checked by hand on five rows, by its
+- 🔧 **Tool-agnosticism:** an answer is checked by hand on five rows, by its
   unit, by the n of its ±, and against a prediction, whichever tool or LLM
   wrote the code.

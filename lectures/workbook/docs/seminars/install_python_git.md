@@ -236,6 +236,6 @@ In the terminal of VS Code. The lines are the same on both systems.
 
 ## Aims practised
 
-- 🔧 **Tool-agnostic:** the same check lines in zsh and Git Bash on every
+- 🔧 **Tool-agnosticism:** the same check lines in zsh and Git Bash on every
   laptop.
 - ⚙️ **Automation:** programs installed, updated and removed by typed lines.

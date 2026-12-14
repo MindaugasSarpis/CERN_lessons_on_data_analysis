@@ -27,12 +27,8 @@ comes back.
       forecast service (CC BY 4.0, "Weather data by Open-Meteo.com"), and
       read the daily record of the Vilnius station; Part 3 adds the
       Klaipėda station. Both station files are from GHCN-Daily, NOAA NCEI,
-      "for free and unrestricted use in research, education, and other
-      non-commercial activities" (WMO Resolution 40); cite Menne et al.
-      2012, *Global Historical Climatology Network - Daily (GHCN-Daily)*,
-      Version 3.35, NOAA NCDC,
-      [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ), accessed
-      10 November 2026.
+      free for research and education (WMO Resolution 40); cite Menne et
+      al. 2012, [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ), accessed 10 November 2026.
     - **Open-Meteo's free service** allows one internet address 10 000
       calls a day; a room shares one address. The scripts of this page ask
       for at most seven days and make one, one and three calls a run.
@@ -461,7 +457,7 @@ Your numbers differ: they are this week's.
 
 ---
 
-### 8. Library card: the calls of this page { #card }
+### 8. Library card { #card }
 
 <!-- 1:06 · 3 min -->
 
@@ -690,7 +686,7 @@ January closer to Vilnius or to Klaipėda?
 - ♻️ **Reproducibility:** `environment.yml` names the Python; every number
   of the page comes from a script that anyone can run again on the public
   files.
-- 🔧 **Tool-agnostic:** the same Python at the prompt, in a script and in
+- 🔧 **Tool-agnosticism:** the same Python at the prompt, in a script and in
   VS Code, on macOS and Windows; the data are CSV and JSON texts that any
   language reads.
 - ⚙️ **Automation:** a loop does for 51 041 days what was done by hand for
