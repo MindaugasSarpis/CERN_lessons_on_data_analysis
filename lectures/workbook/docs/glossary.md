@@ -20,11 +20,11 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| Bayes' rule | Turns a conditional probability around: $P(B \mid A) = P(A \mid B)\,P(B)/P(A)$. | [Lecture 8, slide 80](lectures/lecture_8.md) |
+| Bayes' rule | Turns a conditional probability around: $P(B \mid A) = P(A \mid B)\,P(B)/P(A)$. | [Lecture 8, slide 74](lectures/lecture_8.md) |
 | bin width | The width of each bin: too wide hides the shape, too narrow shows the rounding. | [Lecture 7, slide 34](lectures/lecture_7.md) |
 | binary format | Numbers of fixed size, readable only by a program told their types and order. | [Lecture 2, slide 27](lectures/lecture_2.md) |
 | bit | A binary digit, 0 or 1, held by one switch, off or on. | [Lecture 3, slide 17](lectures/lecture_3.md) |
-| block | The lines below a line ending in `:`, indented by 4 spaces. | [Lecture 5, slide 27](lectures/lecture_5.md) |
+| block | The lines below a line ending in `:`, indented by 4 spaces. | [Lecture 5, slide 22](lectures/lecture_5.md) |
 | boxplot | A box around the middle half of the values, split at the median. | [Lecture 7, slide 36](lectures/lecture_7.md) |
 | branch | A separate line of commits with a name, such as `main`. | [Lecture 6, slide 17](lectures/lecture_6.md) |
 | byte | Eight bits: 2⁸ = 256 possible values, written as two hex digits. | [Lecture 3, slide 31](lectures/lecture_3.md) |
@@ -84,8 +84,8 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | encoding | The table from characters to bytes; UTF-8 is the usual one. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | environment | A folder with one Python and its packages; one per project. | [Lecture 4, slide 48](lectures/lecture_4.md); also [Lecture 5, slide 55](lectures/lecture_5.md) |
 | `environment.yml` | The file that lists the packages and the versions the code ran on. | [Lecture 1, slide 27](lectures/lecture_1.md); also [Lecture 4, slide 51](lectures/lecture_4.md), [Lecture 5, slide 56](lectures/lecture_5.md) |
-| error bar | ± one standard deviation around a value: √n for a count; about 2 repeats in 3 land inside. | [Lecture 7, slide 11](lectures/lecture_7.md); also [Lecture 8, slide 60](lectures/lecture_8.md), [Lecture 9, slide 55](lectures/lecture_9.md) |
-| error propagation | A ± carried through a calculation: a factor scales it; for a difference, $\sigma_{x - y} = \sqrt{\sigma_x^2 + \sigma_y^2}$. | [Lecture 8, slide 83](lectures/lecture_8.md) |
+| error bar | ± one standard deviation around a value: √n for a count; about 2 repeats in 3 land inside. | [Lecture 7, slide 11](lectures/lecture_7.md); also [Lecture 8, slide 57](lectures/lecture_8.md), [Lecture 9, slide 55](lectures/lecture_9.md) |
+| error propagation | A ± carried through a calculation: a factor scales it; for a difference, $\sigma_{x - y} = \sqrt{\sigma_x^2 + \sigma_y^2}$. | [Lecture 8, slide 80](lectures/lecture_8.md) |
 | exit status | The number a program ends with, 0 for success; `$?` holds the last one. | [Lecture 4, slide 63](lectures/lecture_4.md) |
 
 ## F
@@ -98,10 +98,10 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | float | Scientific notation in base 2, in a fixed number of bits; some decimals are rounded. | [Lecture 3, slide 49](lectures/lecture_3.md); also [Lecture 5, slide 9](lectures/lecture_5.md) |
 | `float()` | Makes a number from a text; stops with `ValueError` if the text is not one. | [Lecture 5, slide 15](lectures/lecture_5.md) |
 | float32 | A float in 32 bits: 1 sign, 8 exponent, 23 mantissa; about 7 digits. | [Lecture 3, slide 50](lectures/lecture_3.md) |
-| `for` | Runs the block below it once for each item: `for t in temps:`. | [Lecture 5, slide 27](lectures/lecture_5.md) |
-| fork | Your own copy of someone else's repository on GitHub; you may push to it. | [Lecture 6, slide 52](lectures/lecture_6.md) |
+| `for` | Runs the block below it once for each item: `for t in temps:`. | [Lecture 5, slide 22](lectures/lecture_5.md) |
+| fork | Your own copy of someone else's repository on GitHub; you may push to it. | [Lecture 6, slide 56](lectures/lecture_6.md) |
 | FPGA | Field-programmable gate array: logic blocks wired by a loaded file into one computation, with the same delay every time. | [Lecture 9, slide 18](lectures/lecture_9.md) |
-| function | A step written once with `def`, called by its name; `return` hands the result back. | [Lecture 5, slide 38](lectures/lecture_5.md) |
+| function | A step written once with `def`, called by its name; `return` hands the result back. | [Lecture 5, slide 33](lectures/lecture_5.md) |
 
 ## G
 
@@ -138,8 +138,8 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Term | Meaning | First on |
 | --- | --- | --- |
 | id | A commit's name: a checksum of all it keeps, the same on every copy. | [Lecture 6, slide 18](lectures/lecture_6.md) |
-| `if` | Chooses a block: conditions are tried from the top; the first `True` one runs. | [Lecture 5, slide 30](lectures/lecture_5.md) |
-| `import` | Finds a module, runs it once and gives it a name. | [Lecture 5, slide 45](lectures/lecture_5.md) |
+| `if` | Chooses a block: conditions are tried from the top; the first `True` one runs. | [Lecture 5, slide 25](lectures/lecture_5.md) |
+| `import` | Finds a module, runs it once and gives it a name. | [Lecture 5, slide 40](lectures/lecture_5.md) |
 | independent | When $B$ says nothing about $A$: $P(A \mid B) = P(A)$, so $P(A \text{ and } B) = P(A)\,P(B)$. | [Lecture 8, slide 32](lectures/lecture_8.md) |
 | information | What the symbols say once their kind, source, row and unit are known. | [Lecture 2, slide 7](lectures/lecture_2.md) |
 | intercept | The value of the line at x = 0: b̂ = 7.41 °C, the line in 2016. | [Lecture 9, slide 45](lectures/lecture_9.md) |
@@ -149,7 +149,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| JSON | A way of writing numbers, texts, lists and dictionaries as text, sent between programs. | [Lecture 5, slide 23](lectures/lecture_5.md) |
+| JSON | A way of writing numbers, texts, lists and dictionaries as text, sent between programs. | [Lecture 5, slide 45](lectures/lecture_5.md) |
 
 ## K
 
@@ -164,7 +164,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | least squares | Choosing the values with the smallest sum of squared misses; for a constant, the mean. | [Lecture 9, slide 42](lectures/lecture_9.md) |
 | LF, CRLF | Line breaks: `0A` (LF) on macOS and Linux, `0D 0A` (CRLF) on Windows. | [Lecture 3, slide 62](lectures/lecture_3.md) |
 | LHC | The Large Hadron Collider: CERN's 27 km ring, 100 m underground, where protons collide. | [Lecture 1, slide 57](lectures/lecture_1.md) |
-| library | Modules someone else wrote and tested, such as `statistics` and `math`, used with `import`. | [Lecture 5, slide 47](lectures/lecture_5.md) |
+| library | Modules someone else wrote and tested, such as `statistics` and `math`, used with `import`. | [Lecture 5, slide 42](lectures/lecture_5.md) |
 | lie factor | The effect a figure shows ÷ the effect in its data (Tufte); honest between 0.95 and 1.05. | [Lecture 7, slide 26](lectures/lecture_7.md) |
 | `list` | Values in order, in square brackets; each has a position, counted from 0. | [Lecture 5, slide 13](lectures/lecture_5.md) |
 | logarithmic axis | An axis on which equal steps multiply the value: 1, 10, 100, 1000. | [Lecture 8, slide 27](lectures/lecture_8.md) |
@@ -187,7 +187,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | missing value | A cell with no value, marked by `-999`, `9999`, `NA` or left empty. | [Lecture 2, slide 17](lectures/lecture_2.md) |
 | `mkdir` | Makes a folder; prints nothing when it works. | [Lecture 3, slide 77](lectures/lecture_3.md) |
 | model | A formula with numbers left open, its parameters; the data set them. | [Lecture 9, slide 45](lectures/lecture_9.md) |
-| module | A `.py` file of functions that scripts import, such as `weather.py`. | [Lecture 5, slide 43](lectures/lecture_5.md) |
+| module | A `.py` file of functions that scripts import, such as `weather.py`. | [Lecture 5, slide 38](lectures/lecture_5.md) |
 | mojibake | Garbled text: the right bytes read by the wrong table, `ą` shown as `Ä…`. | [Lecture 3, slide 61](lectures/lecture_3.md) |
 | `mv` | Moves a file; a new name in the same folder renames it. | [Lecture 3, slide 77](lectures/lecture_3.md) |
 
@@ -215,7 +215,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | package | Files with a name and a version, fetched from a repository such as conda-forge. | [Lecture 4, slide 46](lectures/lecture_4.md); also [Lecture 5, slide 49](lectures/lecture_5.md) |
 | package manager | A program that installs a package and its dependencies by name: `brew`, `winget`, `conda`. | [Lecture 4, slide 47](lectures/lecture_4.md) |
-| parameter | The named input of a function: `line` in `def temp_of(line):`. | [Lecture 5, slide 38](lectures/lecture_5.md); also [Lecture 9, slide 45](lectures/lecture_9.md) |
+| parameter | The named input of a function: `line` in `def temp_of(line):`. | [Lecture 5, slide 33](lectures/lecture_5.md); also [Lecture 9, slide 45](lectures/lecture_9.md) |
 | parametrisation | Describing a thing by a set of numbers: a place by latitude and longitude. | [Lecture 2, slide 21](lectures/lecture_2.md) |
 | partial derivative | The slope of S when only one of its numbers moves: $\partial S/\partial a$ keeps b fixed. | [Lecture 9, slide 47](lectures/lecture_9.md) |
 | `PATH` | The folders the shell searches for a program, in order; the first found runs. | [Lecture 4, slide 45](lectures/lecture_4.md) |
@@ -227,7 +227,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | proportional ink | A shaded area grows in proportion to its value: a circle's area, not its radius. | [Lecture 7, slide 72](lectures/lecture_7.md) |
 | provenance | Where data came from: source, licence, date, files, and what was done to it. | [Lecture 2, slide 35](lectures/lecture_2.md) |
 | pull | (count − fit) ÷ error bar; with a good fit about 2 in 3 lie within ±1. | [Lecture 7, slide 13](lectures/lecture_7.md); also [Lecture 9, slide 58](lectures/lecture_9.md) |
-| pull request | A request for the owner to take a branch in, reviewed on GitHub. | [Lecture 6, slide 55](lectures/lecture_6.md) |
+| pull request | A request for the owner to take a branch in, reviewed on GitHub. | [Lecture 6, slide 59](lectures/lecture_6.md) |
 
 ## Q
 
@@ -262,12 +262,12 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | `set -e` | As line 2 of a script, stops it at the first line that fails. | [Lecture 4, slide 63](lectures/lecture_4.md) |
 | shell | The program in the terminal that runs each typed line: zsh or Git Bash. | [Lecture 3, slide 73](lectures/lecture_3.md); also [Lecture 4, slide 6](lectures/lecture_4.md) |
 | shell variable | A name the shell keeps a value under: `name=value` sets it, `$name` reads it. | [Lecture 4, slide 14](lectures/lecture_4.md) |
-| significant digits | The digits from the first non-zero one; a ± keeps two: 0.0299096 → 0.030. | [Lecture 8, slide 70](lectures/lecture_8.md) |
+| significant digits | The digits from the first non-zero one; a ± keeps two: 0.0299096 → 0.030. | [Lecture 8, slide 67](lectures/lecture_8.md) |
 | single quotes | Every sign between them reaches the program unchanged: the shell replaces nothing. | [Lecture 4, slide 37](lectures/lecture_4.md) |
 | small multiples | One panel per group, every panel with the same axes. | [Lecture 7, slide 62](lectures/lecture_7.md) |
 | staging area | The list of what the next commit will hold, also called the index. | [Lecture 6, slide 12](lectures/lecture_6.md) |
 | standard deviation | How far a single value typically lies from the mean: $s = \sqrt{s^2}$. | [Lecture 8, slide 19](lectures/lecture_8.md) |
-| standard error | The standard deviation (typical distance from the mean) ÷ √N, for a mean of N values. | [Lecture 7, slide 48](lectures/lecture_7.md); also [Lecture 8, slide 57](lectures/lecture_8.md) |
+| standard error | The standard deviation (typical distance from the mean) ÷ √N, for a mean of N values. | [Lecture 7, slide 48](lectures/lecture_7.md); also [Lecture 8, slide 55](lectures/lecture_8.md) |
 | standard error (stream) | Errors, on their own stream: to the screen, or into a file with `2>`. | [Lecture 4, slide 23](lectures/lecture_4.md) |
 | standard input | What a program reads: the keyboard, a file given with `<`, or a pipe. | [Lecture 4, slide 24](lectures/lecture_4.md) |
 | standard library | Modules that come with every Python, such as `math`, `json` and `csv`. | [Lecture 5, slide 49](lectures/lecture_5.md) |

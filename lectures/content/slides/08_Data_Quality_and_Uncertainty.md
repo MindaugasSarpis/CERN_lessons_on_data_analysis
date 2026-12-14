@@ -34,7 +34,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **`weather.csv`, 2016 to 2025**
+## **`weather.csv`, 2016 to 2025**
 
 - 87 672 hours, one row each
 - 120 of them hold −999: the sensor was down
@@ -42,9 +42,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact table-compact">
+<div class="card card-primary card-glass pad-compact table-compact">
 
-## 📅 **The mean of each year (°C)**
+## **The mean of each year (°C)**
 
 | 2016 | 2017 | 2018 | 2019 | 2020 |
 |--|--|--|--|--|
@@ -56,9 +56,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-warning card-glass pad-compact mt-md">
+<div class="card card-primary card-glass pad-compact mt-md">
 
-❓ 7.16 °C comes from ten years. How far from the station's long-run mean can it be: about 0.03, 0.2, 1 or 9 °C?
+7.16 °C comes from ten years. How far from the station's long-run mean can it be: about 0.03, 0.2, 1 or 9 °C?
 
 </div>
 
@@ -92,7 +92,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **Six lines of `weather.csv`**
+## **Six lines of `weather.csv`**
 
 ```text
 time,temp_c,humidity_pct,wind_ms
@@ -106,9 +106,9 @@ time,temp_c,humidity_pct,wind_ms
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧮 **Their mean**
+## **Their mean**
 
 With the marks:
 
@@ -146,7 +146,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-## 🧮 **The 87 552 measured hours add up to 626 869.3 °C**
+## **The 87 552 measured hours add up to 626 869.3 °C**
 
 $$
 \text{mean} = \frac{626\,869.3}{87\,552} = 7.16\ ^\circ\mathrm{C}
@@ -154,9 +154,9 @@ $$
 
 </div>
 
-<div v-click class="card card-warning card-glass pad-compact mt-md">
+<div v-click class="card card-primary card-glass pad-compact mt-md">
 
-## ⚠️ **The 120 marks read as temperatures**
+## **The 120 marks read as temperatures**
 
 $$
 \frac{626\,869.3 + 120 \times (-999)}{87\,672} = \frac{506\,989.3}{87\,672} = 5.78\ ^\circ\mathrm{C}
@@ -179,9 +179,9 @@ class: fill
 
 # The 120 Marks in a **Figure**
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📉 Every row of the file in order, −999 read as a temperature. The axis stretches down to −1000 °C, and ten years of weather shrink to a flat band.
+Every row of the file in order, −999 read as a temperature. The axis stretches down to −1000 °C, and ten years of weather shrink to a flat band.
 
 </div>
 
@@ -252,16 +252,16 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📄 **2010, Reinhart and Rogoff**
+## **2010, Reinhart and Rogoff**
 
 - countries with public debt above 90 % of GDP: growth **−0.1 %** a year on average
 - quoted in debates on budget cuts
 
 </div>
 
-<div v-click class="card card-warning card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 🔍 **2013, a student re-runs their spreadsheet**
+## **2013, a student re-runs their spreadsheet**
 
 - a formula averaged rows 30 to 44 instead of 30 to 49: 5 of 20 countries left out
 - years left out with no written rule
@@ -313,9 +313,9 @@ hideInToc: true
 
 <div class="grid-2 mt-sm gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🌡️ **If the column were in °F**
+## **If the column were in °F**
 
 $$
 C = (F - 32) \times \tfrac{5}{9}
@@ -328,9 +328,9 @@ A summer that never thaws.
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **Read as °C**
+## **Read as °C**
 
 - coldest hour −16.3 °C, 7 January 2025, 05:00
 - warmest hour 32.4 °C, 18 June 2018, 15:00
@@ -370,7 +370,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-📊 A histogram: each bar counts the hours in a bin 1 °C wide. Two peaks: 3848 hours at −1 to 0 °C, 3032 at 11 to 12 °C. The mean, 7.16 °C, lies in the dip: 2706 hours.
+A histogram: each bar counts the hours in a bin 1 °C wide. Two peaks: 3848 hours at −1 to 0 °C, 3032 at 11 to 12 °C. The mean, 7.16 °C, lies in the dip: 2706 hours.
 
 </div>
 
@@ -392,15 +392,15 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## ❄️ **November to March**
+## **November to March**
 
 36 312 hours, mean **−0.96 °C**
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ☀️ **April to October**
+## **April to October**
 
 51 240 hours, mean **12.91 °C**
 
@@ -408,7 +408,7 @@ hideInToc: true
 
 </div>
 
-<div v-click class="card card-info card-glass pad-compact mt-md">
+<div v-click class="card card-primary card-glass pad-compact mt-md">
 
 $$
 \frac{36\,312 \times (-0.96) + 51\,240 \times 12.91}{87\,552} = 7.16\ ^\circ\mathrm{C}
@@ -438,7 +438,7 @@ $$
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔢 **The parts of the expression**
+## **The parts of the expression**
 
 - $i$ counts from 1 to $N$
 - $x_i$ is the $i$-th value
@@ -446,9 +446,9 @@ $$
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧮 **The four measured hours of 21 July**
+## **The four measured hours of 21 July**
 
 $x_1 = 27.3$, $x_2 = 25.6$, $x_3 = 24.6$, $x_4 = 23.6$
 
@@ -482,9 +482,9 @@ hideInToc: true
 
 <div class="stack-tight" style="margin-top:0;">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📄 **The log: 87 552 measured hours**
+## **The log: 87 552 measured hours**
 
 $$
 \bar{x} = \frac{626\,869.3}{87\,552} = 7.16\ ^\circ\mathrm{C}
@@ -492,7 +492,7 @@ $$
 
 </div>
 
-<div class="card card-info card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
 $\bar{x}$, “x bar”: the mean of the values $x$.
 
@@ -595,7 +595,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-📏 $s^2$ = 6 858 427 / 87 551 = 78.34 °C², $s$ = 8.85 °C. The mean ± s, −1.7 to 16.0 °C, holds 62.6 % of the hours.
+$s^2$ = 6 858 427 / 87 551 = 78.34 °C², $s$ = 8.85 °C. The mean ± s, −1.7 to 16.0 °C, holds 62.6 % of the hours.
 
 </div>
 
@@ -667,17 +667,17 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📦 **The middle half**
+## **The middle half**
 
 From −0.2 to 14.2 °C: half of all hours.
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ↔️ **Nine hours in ten**
+## **Nine hours in ten**
 
 From −6.0 to 21.8 °C.
 
@@ -721,7 +721,7 @@ $$
 
 <div class="card card-primary card-glass pad-compact">
 
-## ❄️ **A: the hour is below 0 °C**
+## **A: the hour is below 0 °C**
 
 $$
 P(\text{frost}) = \frac{22\,352}{87\,552} = 0.255
@@ -731,9 +731,9 @@ About one hour in four.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ☀️ **Not A**
+## **Not A**
 
 $$
 P(\text{no frost}) = 1 - 0.255 = 0.745
@@ -761,7 +761,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-🎲 In random order the share settles at 0.255. In time order from 1 January 2016 it stays at 1 for 205 hours, then swings with the seasons. A logarithmic axis: 1, 10, 100, … hours, each step ten times the one before.
+In random order the share settles at 0.255. In time order from 1 January 2016 it stays at 1 for 205 hours, then swings with the seasons. A logarithmic axis: 1, 10, 100, … hours, each step ten times the one before.
 
 </div>
 
@@ -784,7 +784,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact">
 
-## ❄️ **The coldest and the warmest months**
+## **The coldest and the warmest months**
 
 - January 0.85, December 0.73
 - June to August: 0 of 21 960 hours
@@ -816,7 +816,7 @@ $$
 
 <div class="card card-primary card-glass pad-compact">
 
-## ❄️ **B: the hour is in January**
+## **B: the hour is in January**
 
 $$
 P(\text{frost} \mid \text{January}) = \frac{6336}{7440} = 0.852
@@ -824,9 +824,9 @@ $$
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ☀️ **B: the hour is in July**
+## **B: the hour is in July**
 
 $$
 P(\text{frost} \mid \text{July}) = \frac{0}{7320} = 0
@@ -855,7 +855,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🕒 **Two conditions: March and the hour**
+## **Two conditions: March and the hour**
 
 - all of March: 0.37
 - at 03:00: **0.68**
@@ -891,7 +891,7 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div v-click class="card card-warning card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
 $$
 P(\text{frost} \mid \text{frost before}) = \frac{21\,378}{22\,351} = 0.956
@@ -899,7 +899,7 @@ $$
 
 </div>
 
-<div v-click class="card card-success card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
 $$
 P(\text{frost} \mid \text{no frost before}) = \frac{973}{65\,199} = 0.015
@@ -921,7 +921,7 @@ hideInToc: true
 
 # Are Neighbouring Hours **Independent**?
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
 A and B are **independent** when B says nothing about A, P(A | B) = P(A). Then
 
@@ -935,7 +935,7 @@ $$
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🧮 **If neighbouring hours were independent**
+## **If neighbouring hours were independent**
 
 $$
 P(\text{frost twice}) = 0.255 \times 0.255 = 0.065
@@ -943,9 +943,9 @@ $$
 
 </div>
 
-<div v-click class="card card-warning card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 📄 **Counted**
+## **Counted**
 
 $$
 P(\text{frost twice}) = \frac{21\,378}{87\,550} = 0.244
@@ -1005,9 +1005,9 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div v-click class="card card-success card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 🧪 **Sensitivity**
+## **Sensitivity**
 
 $$
 P(\text{positive} \mid \text{infected}) = \frac{265}{500} = 0.53
@@ -1015,9 +1015,9 @@ $$
 
 </div>
 
-<div v-click class="card card-info card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 🧪 **Specificity**
+## **Specificity**
 
 $$
 P(\text{negative} \mid \text{not infected}) = \frac{99\,102}{99\,500} = 0.996
@@ -1044,9 +1044,9 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ➕ **The 663 who test positive**
+## **The 663 who test positive**
 
 $$
 P(\text{infected} \mid \text{positive}) = \frac{265}{265 + 398} = 0.40
@@ -1054,9 +1054,9 @@ $$
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ➖ **The 99 337 who test negative**
+## **The 99 337 who test negative**
 
 $$
 P(\text{not infected} \mid \text{negative}) = \frac{99\,102}{99\,102 + 235} = 0.998
@@ -1066,7 +1066,7 @@ $$
 
 </div>
 
-<div v-click class="card card-info card-glass pad-compact mt-md">
+<div v-click class="card card-primary card-glass pad-compact mt-md">
 
 $$
 P(\text{positive} \mid \text{infected}) = 0.53 \qquad P(\text{infected} \mid \text{positive}) = 0.40
@@ -1101,9 +1101,9 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div v-click class="card card-warning card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 🏥 **Of the 515 severe cases**
+## **Of the 515 severe cases**
 
 $$
 P(\text{vaccinated} \mid \text{severe}) = \frac{301}{515} = 0.58
@@ -1111,9 +1111,9 @@ $$
 
 </div>
 
-<div v-click class="card card-success card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 💉 **Of the people in each group**
+## **Of the people in each group**
 
 $$
 P(\text{severe} \mid \text{vaccinated}) = \frac{301}{5\,634\,634} = 5.3 \text{ in } 100\,000
@@ -1155,18 +1155,18 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div v-click class="card card-success card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 💉 **At the same age**
+## **At the same age**
 
 - not vaccinated, under 50: 3.85 / 0.31 = 12 times as often severe
 - not vaccinated, 50 and over: 91.90 / 13.59 = 6.8 times
 
 </div>
 
-<div v-click class="card card-warning card-glass pad-compact">
+<div v-click class="card card-primary card-glass pad-compact">
 
-## 👵 **Why most severe cases are vaccinated**
+## **Why most severe cases are vaccinated**
 
 - 50 and over: 92 % vaccinated
 - not vaccinated, 50 and over against under 50: 91.90 / 3.85 = 24 times
@@ -1211,7 +1211,7 @@ $$
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔔 **μ and σ**
+## **μ and σ**
 
 - $\mu$: the centre, where the curve peaks
 - $\sigma$: its width
@@ -1220,9 +1220,9 @@ $$
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🧮 **μ = 7.16 °C, σ = 8.85 °C**
+## **μ = 7.16 °C, σ = 8.85 °C**
 
 - at $x = \mu$: $f = \dfrac{1}{8.85 \times 2.507} = 0.0451$ per °C
 - × 87 552 hours: **3946 hours** per bin of 1 °C
@@ -1279,7 +1279,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔔 **The area under the curve**
+## **The area under the curve**
 
 - within μ ± σ: **68.3 %**
 - within μ ± 2σ: **95.4 %**
@@ -1305,9 +1305,9 @@ class: fill
 
 # The Hours Against a **Gaussian**
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📊 A Gaussian with the mean and the s of the hours expects about 3940 hours at 7 to 8 °C; the log has 2706. It expects one peak; the log has two.
+A Gaussian with the mean and the s of the hours expects about 3940 hours at 7 to 8 °C; the log has 2706. It expects one peak; the log has two.
 
 </div>
 
@@ -1335,7 +1335,7 @@ hideInToc: true
 
 </div>
 
-<div v-click class="card card-info card-glass pad-compact mt-md">
+<div v-click class="card card-primary card-glass pad-compact mt-md">
 
 z: the distance from the mean, counted in s.
 
@@ -1361,9 +1361,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🎲 **2000 draws of 100 hours**
+## **2000 draws of 100 hours**
 
 - one peak, at 7.14 °C
 - the means scatter by 0.89 °C
@@ -1409,7 +1409,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact">
 
-## 💧 **87 552 hours**
+## **87 552 hours**
 
 - warm hours are drier
 - the cloud falls from left to right
@@ -1435,7 +1435,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-🏙️ The same 87 552 hours in cells of 2 °C × 5 % · a column's height: the hours of its cell · the tallest: 1691 hours at −2 to 0 °C and 81 to 85 % · the ridge slants from cold and humid to warm and dry
+The same 87 552 hours in cells of 2 °C × 5 % · a column's height: the hours of its cell · the tallest: 1691 hours at −2 to 0 °C and 81 to 85 % · the ridge slants from cold and humid to warm and dry
 
 </div>
 
@@ -1496,16 +1496,16 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🧮 **The four hours**
+## **The four hours**
 
 - covariance $s_{xy}$ = −7.05 °C · %
 - standard deviations $s_x$ = 1.578 °C, $s_y$ = 4.796 %
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📄 **All 87 552 hours**
+## **All 87 552 hours**
 
 - $r$ = −0.70
 - the units cancel: $r$ has none
@@ -1585,7 +1585,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-🔗 4000 pairs each. Two hours drawn at random say nothing about each other: r = 0.02. An hour and the next lie almost on a straight line: r = 0.996.
+4000 pairs each. Two hours drawn at random say nothing about each other: r = 0.02. An hour and the next lie almost on a straight line: r = 0.996.
 
 </div>
 
@@ -1605,9 +1605,9 @@ class: fill
 
 <div class="fig-fill grid-side mt-sm">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚠️ **Day of the year and temperature**
+## **Day of the year and temperature**
 
 - the season sets the temperature: January −3.9 °C, July 18.5 °C
 - yet r = 0.21, over 3648 days
@@ -1632,10 +1632,10 @@ hideInToc: true
 
 # The Standard **Error**
 
-How far from the long-run mean is a mean of N values?
+How far a mean of N values lies from the long-run mean.
 
 <!--
-**Say:** the one derivation of the lecture, from two rules about variances.
+**Say:** one rule for the ± of a mean, checked on the log, then tried on 7.16.
 (~0.5 min)
 -->
 
@@ -1643,152 +1643,28 @@ How far from the long-run mean is a mean of N values?
 hideInToc: true
 ---
 
-# The Variance of a **Sum**
-
-$$
-\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,r\,\sigma_X \sigma_Y
-$$
-
-<div class="grid-2 mt-sm gap-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 🎲 **Two hours drawn at random: r = 0**
-
-$$
-\sqrt{78.34 + 78.34} = 12.52\ ^\circ\mathrm{C}
-$$
-
-100 000 such pairs: 12.50 °C
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## 🔗 **An hour and the next: r = 0.996**
-
-$$
-\sqrt{78.34 + 78.34 + 2 \times 0.996 \times 78.34} = 17.68\ ^\circ\mathrm{C}
-$$
-
-100 000 such pairs: 17.63 °C
-
-</div>
-
-</div>
-
-<div class="note-text mt-sm">X, Y: two hours; Var(X) = σ², 78.34 °C² for one hour. For independent values r = 0: the variances add.</div>
-
-<!--
-**Say:** the spread of the sum of two hours, two ways. Independent hours: the variances add, and the standard deviation grows by √2, not by 2. Neighbouring hours move together, so their sum spreads almost twice as much as one hour, 2 × 8.85 = 17.70.
-(~3 min)
--->
-
----
-hideInToc: true
----
-
-# A Factor Comes Out **Squared**
-
-$$
-\mathrm{Var}(aX + b) = a^2\, \mathrm{Var}(X)
-$$
-
-<div class="grid-2 mt-sm gap-md">
-
-<div class="card card-primary card-glass pad-compact">
-
-## 🌡️ **The hours in °F: F = 1.8 C + 32**
-
-- variance: 1.8² × 78.34 = 253.8 °F²
-- standard deviation: 1.8 × 8.85 = 15.93 °F
-- the + 32 moves every hour alike: no spread
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-## ➗ **a = 1/N**
-
-$$
-\mathrm{Var}\!\left(\frac{X}{N}\right) = \frac{\mathrm{Var}(X)}{N^2}
-$$
-
-Dividing by N divides the variance by N².
-
-</div>
-
-</div>
-
-<!--
-**Say:** a factor scales every deviation, and the variance holds squared deviations, so the factor enters squared.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# The Variance of a **Mean**
-
-<div class="note-text mt-sm">
-
-The mean of N values: $\bar{x} = (x_1 + x_2 + \dots + x_N) / N$
-
-</div>
-
-<div v-click class="card card-secondary card-glass pad-compact mt-sm">
-
-$$
-\mathrm{Var}(\bar{x}) = \frac{1}{N^2}\, \mathrm{Var}(x_1 + x_2 + \dots + x_N) \qquad \text{the factor } \tfrac{1}{N}\text{, squared}
-$$
-
-</div>
-
-<div v-click class="card card-accent card-glass pad-compact mt-sm">
-
-$$
-= \frac{1}{N^2}\,(\sigma^2 + \sigma^2 + \dots + \sigma^2) = \frac{N \sigma^2}{N^2} = \frac{\sigma^2}{N} \qquad \text{independent: the variances add}
-$$
-
-</div>
-
-<div v-click class="card card-success card-glass pad-compact mt-sm">
+# The Standard Error of a **Mean**
 
 $$
 \sigma_{\bar{x}} = \frac{\sigma}{\sqrt{N}} \approx \frac{s}{\sqrt{N}}
 $$
 
-The standard error of the mean: how far a mean of N independent values typically lies from the long-run mean.
-
-</div>
-
-<!--
-**Say:** two rules, two lines. The factor 1/N comes out squared; N independent variances add up to N σ²; what is left is σ²/N.
-**Ask:** how many values halve the standard error? Four times as many: √4 = 2.
-(~3 min)
--->
-
----
-hideInToc: true
----
-
-# s/√N, Checked on Random **Hours**
-
 <div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
-| Hours per mean | s/√N | 2000 means of hours drawn at random scatter by |
+| Hours per mean | s/√N | 2000 means of random hours scatter by |
 |--|--|--|
 | 100 | 8.85 / 10 = 0.885 °C | 0.890 °C |
 | 1000 | 8.85 / 31.6 = 0.280 °C | 0.281 °C |
 
 </div>
 
-<div class="note-text mt-md">Hours drawn at random are independent, and for them the rule holds to within 1 %.</div>
+<div class="note-text mt-md">How far a mean of N independent values typically lies from the long-run mean. Random hours are independent: the rule holds to within 1 %.</div>
 
 <!--
-**Say:** the derivation on paper, the draws from the file: they agree.
-(~1.5 min)
+**Say:** σ is the spread of single values, s its estimate from the data, 8.85 °C for the hours. The rule on paper, the draws from the file: they agree.
+**Ask:** how many values halve the standard error? Four times as many: √4 = 2.
+**If asked:** where the √N comes from: N independent variances add up to N σ², and dividing the sum by N divides the variance by N², which leaves σ²/N. For the Curious derives it in three slides.
+(~2.5 min)
 -->
 
 ---
@@ -1796,11 +1672,11 @@ hideInToc: true
 class: fill
 ---
 
-# The Mean of N Random Hours, **Live**
+# The Spread of 1000 Means, N = 1 to **1000**
 
-<div class="card card-info card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-🎲 Pick how many hours go into each mean: 1000 such means spread by about s/√N
+Pick how many hours go into each mean: 1000 such means spread by about s/√N
 
 </div>
 
@@ -1820,7 +1696,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-📏 A dot at the value, a line from value − ± to value + ±. One mean of 100 random hours, 6.94 °C, with three bars: a figure has to say which ± it draws.
+A dot at the value, a line from value − ± to value + ±. One mean of 100 random hours, 6.94 °C, with three bars: a figure has to say which ± it draws.
 
 </div>
 
@@ -1841,7 +1717,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-🎯 50 means of 100 random hours, each ± s/10 = 0.885 °C: 28 of the intervals hold 7.16, the mean of all hours; the red ones miss it. Of 2000 such intervals, 67 % hold it, and 96 % with ± 2 s/10.
+50 means of 100 random hours, each ± s/10 = 0.885 °C: 28 of the intervals hold 7.16, the mean of all hours; the red ones miss it. Of 2000 such intervals, 67 % hold it, and 96 % with ± 2 s/10.
 
 </div>
 
@@ -1877,7 +1753,7 @@ for n in [100, 400, 1600, 6400, 87552]:
 hideInToc: true
 ---
 
-# The Standard Error of **7.16**
+# The Standard Error of 7.16 from the **Hours**
 
 <FormulaSteps steps="
   \sigma_{\bar{x}} \approx \frac{s}{\sqrt{N}}
@@ -1886,7 +1762,7 @@ hideInToc: true
   = 0.030 °C
 " />
 
-<div v-click class="card card-warning card-glass pad-compact mt-md">
+<div v-click class="card card-primary card-glass pad-compact mt-md">
 
 7.160 ± 0.030 °C, **if the 87 552 hours were independent.**
 
@@ -1920,9 +1796,9 @@ class: fill
 
 # Means of 1000 Hours, Random or in a **Row**
 
-<div class="card card-warning card-glass pad-compact mt-sm">
+<div class="card card-primary card-glass pad-compact mt-sm">
 
-📅 Means of 1000 random hours scatter by 0.28 °C, as s/√1000 says. Means of 1000 hours in a row, six weeks each, scatter by 7.75 °C: six weeks are one season.
+Means of 1000 random hours scatter by 0.28 °C, as s/√1000 says. Means of 1000 hours in a row, six weeks each, scatter by 7.75 °C: six weeks are one season.
 
 </div>
 
@@ -1942,7 +1818,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-🕰️ r of two hours against the time between them: 0.996 an hour apart, 0.78 a month, −0.73 half a year, 0.88 a year. A logarithmic axis: equal steps multiply the time, 1 h × 24 = 1 day.
+r of two hours against the time between them: 0.996 an hour apart, 0.78 a month, −0.73 half a year, 0.88 a year. A logarithmic axis: equal steps multiply the time, 1 h × 24 = 1 day.
 
 </div>
 
@@ -1965,7 +1841,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📅 **One mean per year**
+## **One mean per year**
 
 - deviations from 7.16: +0.44, −0.65, +0.81, +0.11, −0.33, +0.09, −0.56, +1.15, +0.11, −1.18
 - the sum of their squares: 4.451
@@ -1999,15 +1875,15 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📅 **Ten nearly independent values**
+## **Ten nearly independent values**
 
 One warm year says little about the next: s/√N holds for the ten yearly means.
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ⚖️ **How many independent hours**
+## **How many independent hours**
 
 The 87 552 hours tell as much about the mean as (8.85 / 0.22)² ≈ 1600 independent hours.
 
@@ -2026,13 +1902,13 @@ The 87 552 hours tell as much about the mean as (8.85 / 0.22)² ≈ 1600 indepe
 hideInToc: true
 ---
 
-# One Year's Own ± Is Too **Small**
+# The ± of One Year Against the Scatter of the **Years**
 
 <div class="grid-2 mt-sm gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 📅 **2025, from its own 8760 hours**
+## **2025, from its own 8760 hours**
 
 $$
 \frac{s}{\sqrt{N}} = \frac{9.70}{\sqrt{8760}} = 0.10\ ^\circ\mathrm{C}
@@ -2043,9 +1919,9 @@ $$
 
 </div>
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📊 **The ten years themselves**
+## **The ten years themselves**
 
 They scatter by s = 0.70 °C: seven times the ± each year gives itself.
 
@@ -2068,17 +1944,17 @@ hideInToc: true
 
 <div class="grid-2 mt-sm gap-md">
 
-<div class="card card-warning card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🚫 **As the program prints it**
+## **Too many digits: as the program prints it**
 
 7.1599655 ± 0.2223915 °C
 
 </div>
 
-<div class="card card-success card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ✅ **As it is written**
+## **As it is written: the ± to two digits**
 
 7.16 ± 0.22 °C, the standard error of ten yearly means
 
@@ -2090,19 +1966,19 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-📏 The ± to **two significant digits**: 0.2223915 → 0.22; 0.0299096 → 0.030
+The ± to **two significant digits**: 0.2223915 → 0.22; 0.0299096 → 0.030
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-📍 The value to the **same decimal place** as the ±: 7.16 ± 0.22, 7.160 ± 0.030
+The value to the **same decimal place** as the ±: 7.16 ± 0.22, 7.160 ± 0.030
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-📝 The **unit** once, and **how the ±** was found
+The **unit** once, and **how the ±** was found
 
 </div>
 
@@ -2117,7 +1993,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Which ± Belongs to **7.16**?
+# The ± That Belongs to **7.16**
 
 <div class="card card-primary card-glass pad-compact table-compact mt-sm">
 
@@ -2130,15 +2006,15 @@ hideInToc: true
 
 </div>
 
-<div v-click class="card card-success card-glass pad-compact mt-md">
+<div v-click class="card card-primary card-glass pad-compact mt-md">
 
-✅ The opening question: 7.16 °C is typically within 0.2 °C of the station's long-run mean.
+**7.16 ± 0.22 °C**: the mean of ten years lies typically within 0.2 °C of the station's long-run mean.
 
 </div>
 
 <!--
 **Do:** go back to the counts on the board from the opening slide.
-**Say:** all four numbers are right; each answers a different question. Only 0.22 says how well 7.16 is known.
+**Say:** all four numbers are right; each answers a different question. Only 0.22 says how well 7.16 is known. The chain of the lecture: no ± before the rows are valid, no s/√N before independence is checked.
 **If asked:** ± two standard errors, 6.72 to 7.60 °C, would hold the long-run mean in 95 % of repetitions if s were known exactly; with s from only ten years, in about 92 %.
 (~2 min)
 -->
@@ -2147,166 +2023,23 @@ hideInToc: true
 hideInToc: true
 ---
 
-# How Sure Is 7.16? **Answered**
-
-<div class="stack-tight mt-sm">
-
-<div class="card card-primary card-glass pad-compact">
-
-1\. **Valid rows:** 120 hours of −999 left out and counted; read as numbers they give 5.78 instead of 7.16
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-2\. **The hours:** two peaks, s = 8.85 °C, not Gaussian: 62.6 % within ± s
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-3\. **If independent:** s/√N = 8.85 / 295.9 = 0.030 °C
-
-</div>
-
-<div class="card card-warning card-glass pad-compact">
-
-4\. **Not independent:** P(frost | frost the hour before) = 0.956; r of neighbouring hours 0.996
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-5\. **Ten yearly means:** s = 0.70 °C, 0.70 / √10 = 0.22: **7.16 ± 0.22 °C**
-
-</div>
-
-</div>
-
-<!--
-**Say:** the chain of the lecture in five numbers. Each step needs the one before: no ± before the rows are valid, no s/√N before independence is checked.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# The Answer in the **README**
-
-<div class="card card-primary card-glass pad-compact mt-sm">
-
-## 📄 **`README.md`, the section “How sure is the mean”**
-
-```text
-7.16 ± 0.22 °C: the standard error of the ten yearly means, which
-scatter by 0.70 °C. The hours are not independent, so
-8.85 / √87 552 = 0.030 °C is too small. Left out: 120 hours of
--999, 22 to 26 July 2019. `scripts/how_sure.py` computes it.
-```
-
-</div>
-
-<div class="note-text mt-md">The number, its ±, how the ± was found, and what was left out: a reader can check each.</div>
-
-<!--
-**Say:** four lines that answer the question of the lecture for anyone who opens the project.
-(~1 min)
--->
-
----
-hideInToc: true
----
-
-# A **Checklist** for a Mean
-
-<div class="stack-tight mt-sm">
-
-<div class="card card-primary card-glass pad-compact">
-
-✅ Is every **missing mark** declared, counted and left out, with the count in the README?
-
-</div>
-
-<div class="card card-secondary card-glass pad-compact">
-
-✅ Is the **distribution** drawn: one peak or two, long tails or none?
-
-</div>
-
-<div class="card card-accent card-glass pad-compact">
-
-✅ Are the values **independent**, or does each repeat its neighbour?
-
-</div>
-
-<div class="card card-info card-glass pad-compact">
-
-✅ Does the **±** come from independent values: years, not hours?
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Is the result written as **value ± standard error**, with how the ± was found?
-
-</div>
-
-</div>
-
-<!--
-**Say:** five questions for any mean in the project report. A "no" means the number is not finished.
-(~1 min)
--->
-
----
-hideInToc: true
----
-
 # **Recap**: You Can Now…
 
-<div class="grid-2 gap-md mt-sm">
+<div class="card card-primary card-glass pad-compact table-compact mt-md">
 
-<div class="card card-success card-glass pad-compact">
-
-✅ Check a table with **one rule per check**, and write each count down
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Compute a **mean, variance and standard deviation** from their expressions, and a median
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Count a **probability**, a **conditional probability**, and test independence
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Use the **Gaussian** and its 68 / 95 / 99.7 %, and check whether data follow it
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Compute the **correlation r** of two columns, and say what it does not see
-
-</div>
-
-<div class="card card-success card-glass pad-compact">
-
-✅ Derive **s/√N**, and find an honest ± when values are not independent
-
-</div>
+| Part | You can now |
+| --- | --- |
+| **Valid rows** | find, count and leave out missing marks before a mean |
+| **Distribution** | compute a mean, s and a median, and draw the values |
+| **Probability** | count a probability and a conditional one, and test independence |
+| **Gaussian** | use its 68 / 95 / 99.7 % and check whether data follow it |
+| **Correlation** | compute r of two columns and say what it does not see |
+| **Standard error** | find the ± of a mean: s/√N for independent values, from yearly means when hours are not |
 
 </div>
 
 <!--
-**Say:** one card per section, each with its number from the log.
+**Say:** one line per part, each with a number from today: 120 marks turn 7.16 into 5.78; s = 8.85 °C with two peaks; P(frost | frost the hour before) = 0.956; 62.6 % of the hours within ± s, not 68.3; r = 0.996 for neighbouring hours; 0.030 °C if the hours were independent, 7.16 ± 0.22 °C from the ten years.
 (~1 min)
 -->
 
@@ -2317,7 +2050,7 @@ hideInToc: true
 
 # For the **Curious**
 
-More on the spread, on probability and on the ±, each with the same log: for time left at the end, or to read after the lecture.
+Derivations behind the spread, probability and the ±, with the same log.
 
 <!--
 **Say:** optional: each slide extends one of the main ideas with the same log.
@@ -2334,7 +2067,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## ❄️ **Inside each half of the year**
+## **Inside each half of the year**
 
 - November to March: s = 4.378 °C
 - April to October: s = 6.365 °C
@@ -2342,9 +2075,9 @@ hideInToc: true
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ↔️ **Between the two halves**
+## **Between the two halves**
 
 - their means, −0.956 and 12.911 °C, around 7.160
 - 0.4148 × (−0.956 − 7.160)² + 0.5852 × (12.911 − 7.160)² = 46.68 °C²
@@ -2353,7 +2086,7 @@ hideInToc: true
 
 </div>
 
-<div v-click class="card card-success card-glass pad-compact mt-md">
+<div v-click class="card card-primary card-glass pad-compact mt-md">
 
 $$
 31.66 + 46.68 = 78.34\ ^\circ\mathrm{C}^2 = s^2
@@ -2379,7 +2112,7 @@ hideInToc: true
 
 <div class="card card-primary card-glass pad-compact">
 
-## ✍️ **The derivation**
+## **The derivation**
 
 Write $x_i - \mu = (x_i - \bar{x}) + (\bar{x} - \mu)$, square and add; the mixed term is 0, since the deviations from $\bar{x}$ add up to 0:
 
@@ -2391,9 +2124,9 @@ On average: $N\sigma^2 - N \cdot \sigma^2/N = (N - 1)\,\sigma^2$.
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 🎲 **The check: five random hours, 100 000 times**
+## **The check: five random hours, 100 000 times**
 
 - $\sum (x_i - \bar{x})^2 / 5$ averages 62.7 °C²: four fifths of 78.3
 - $\sum (x_i - \bar{x})^2 / 4$ averages 78.4 °C²
@@ -2426,9 +2159,9 @@ hideInToc: true
 
 <div class="grid-2 mt-md gap-md">
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ➖ **Derived: not A**
+## **Derived: not A**
 
 $$
 P(\text{not } A) = 1 - P(A) = 1 - 0.255 = 0.745
@@ -2436,9 +2169,9 @@ $$
 
 </div>
 
-<div class="card card-accent card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ➕ **Derived: A or B, in general**
+## **Derived: A or B, in general**
 
 $P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)$: frost now or the hour before, 0.255 + 0.255 − 0.244 = 0.266; counted, 23 324 / 87 550 = 0.266
 
@@ -2465,7 +2198,7 @@ $$
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🧮 **A: frost, B: January**
+## **A: frost, B: January**
 
 $$
 P(\text{January} \mid \text{frost}) = \frac{0.8516 \times 0.0850}{0.2553} = 0.2835
@@ -2473,9 +2206,9 @@ $$
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## 📄 **Counted**
+## **Counted**
 
 $$
 \frac{6336}{22\,352} = 0.2835
@@ -2502,7 +2235,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact mt-sm">
 
-🎲 $P(k) = \binom{n}{k} p^k (1 - p)^{n-k}$, n = 10 hours, p = 0.255; $\binom{10}{2}$ = 45, the ways to pick 2 of 10: P(2) = 45 × 0.255² × 0.745⁸ = 0.278, P(0) = 0.745¹⁰ = 0.053. Ten random hours follow it; ten in a row do not.
+$P(k) = \binom{n}{k} p^k (1 - p)^{n-k}$, n = 10 hours, p = 0.255; $\binom{10}{2}$ = 45, the ways to pick 2 of 10: P(2) = 45 × 0.255² × 0.745⁸ = 0.278, P(0) = 0.745¹⁰ = 0.053. Ten random hours follow it; ten in a row do not.
 
 </div>
 
@@ -2524,7 +2257,7 @@ class: fill
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🔥 **Hours of 30 °C or more**
+## **Hours of 30 °C or more**
 
 - 86 of 87 552 hours
 - among 1000 random hours: λ = 1000 × 86 / 87 552 = 0.982
@@ -2548,13 +2281,143 @@ class: fill
 hideInToc: true
 ---
 
+# The Variance of a **Sum**
+
+$$
+\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,r\,\sigma_X \sigma_Y
+$$
+
+<div class="grid-2 mt-sm gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## **Two hours drawn at random: r = 0**
+
+$$
+\sqrt{78.34 + 78.34} = 12.52\ ^\circ\mathrm{C}
+$$
+
+100 000 such pairs: 12.50 °C
+
+</div>
+
+<div class="card card-primary card-glass pad-compact">
+
+## **An hour and the next: r = 0.996**
+
+$$
+\sqrt{78.34 + 78.34 + 2 \times 0.996 \times 78.34} = 17.68\ ^\circ\mathrm{C}
+$$
+
+100 000 such pairs: 17.63 °C
+
+</div>
+
+</div>
+
+<div class="note-text mt-sm">X, Y: two hours; Var(X) = σ², 78.34 °C² for one hour. For independent values r = 0: the variances add.</div>
+
+<!--
+**Say:** the spread of the sum of two hours, two ways. Independent hours: the variances add, and the standard deviation grows by √2, not by 2. Neighbouring hours move together, so their sum spreads almost twice as much as one hour, 2 × 8.85 = 17.70.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Variance of **aX + b**
+
+$$
+\mathrm{Var}(aX + b) = a^2\, \mathrm{Var}(X)
+$$
+
+<div class="grid-2 mt-sm gap-md">
+
+<div class="card card-primary card-glass pad-compact">
+
+## **The hours in °F: F = 1.8 C + 32**
+
+- variance: 1.8² × 78.34 = 253.8 °F²
+- standard deviation: 1.8 × 8.85 = 15.93 °F
+- the + 32 moves every hour alike: no spread
+
+</div>
+
+<div class="card card-primary card-glass pad-compact">
+
+## **a = 1/N**
+
+$$
+\mathrm{Var}\!\left(\frac{X}{N}\right) = \frac{\mathrm{Var}(X)}{N^2}
+$$
+
+Dividing by N divides the variance by N².
+
+</div>
+
+</div>
+
+<!--
+**Say:** a factor scales every deviation, and the variance holds squared deviations, so the factor enters squared.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Variance of a **Mean**
+
+<div class="note-text mt-sm">
+
+The mean of N values: $\bar{x} = (x_1 + x_2 + \dots + x_N) / N$
+
+</div>
+
+<div v-click class="card card-primary card-glass pad-compact mt-sm">
+
+$$
+\mathrm{Var}(\bar{x}) = \frac{1}{N^2}\, \mathrm{Var}(x_1 + x_2 + \dots + x_N) \qquad \text{the factor } \tfrac{1}{N}\text{, squared}
+$$
+
+</div>
+
+<div v-click class="card card-primary card-glass pad-compact mt-sm">
+
+$$
+= \frac{1}{N^2}\,(\sigma^2 + \sigma^2 + \dots + \sigma^2) = \frac{N \sigma^2}{N^2} = \frac{\sigma^2}{N} \qquad \text{independent: the variances add}
+$$
+
+</div>
+
+<div v-click class="card card-primary card-glass pad-compact mt-sm">
+
+$$
+\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{N}} \approx \frac{s}{\sqrt{N}}
+$$
+
+The standard error of the mean: how far a mean of N independent values typically lies from the long-run mean.
+
+</div>
+
+<!--
+**Say:** two rules, two lines. The factor 1/N comes out squared; N independent variances add up to N σ²; what is left is σ²/N.
+**Ask:** how many values halve the standard error? Four times as many: √4 = 2.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
 # Error Propagation: Sums and **Factors**
 
 <div class="grid-2 mt-sm gap-md">
 
 <div class="card card-primary card-glass pad-compact">
 
-## 🌡️ **A factor: °C to °F**
+## **A factor: °C to °F**
 
 $$
 \sigma_F = 1.8\, \sigma_C
@@ -2564,9 +2427,9 @@ $$
 
 </div>
 
-<div class="card card-secondary card-glass pad-compact">
+<div class="card card-primary card-glass pad-compact">
 
-## ➖ **A difference: 2023 against 2025**
+## **A difference: 2023 against 2025**
 
 $$
 \sigma_{x - y} = \sqrt{\sigma_x^2 + \sigma_y^2}

@@ -12,10 +12,10 @@ commands everything else rests on: `git add` puts a file into the next
 commit, `git commit` keeps it in the history, `git push` sends the commits
 to GitHub; one picture per command shows where the change is afterwards.
 Each step is shown in the Source Control view of VS Code and typed in zsh
-(macOS) or Git Bash (Windows). Then two ways to work together: Smiltė and
-Tomas share one repository (a refused push, a pull, a conflict), and Rūta,
-from another university, sends a change by a fork and a pull request. It
-closes on the opening question, answered from the history. How Git stores
+(macOS) or Git Bash (Windows). Then Smiltė and Tomas share one repository
+(a refused push, a pull, a conflict), and the history answers the opening
+question. Last, Rūta, from another university, sends a change by a fork
+and a pull request. How Git stores
 all this comes after the recap, in **For the Curious**, and a few more
 commands in **More Commands**, for whoever wants them.
 
@@ -50,16 +50,17 @@ commands in **More Commands**, for whoever wants them.
    Smiltė invites Tomas, Tomas clones, pushes a commit and Smiltė pulls it;
    then both change the same two lines, Smiltė's push is refused, her
    `git pull` stops on a conflict, she resolves it in the editor, commits
-   the merge and pushes. A fork and a pull request: Rūta forks the public
-   repository, clones her fork, commits on a branch `ranges`, pushes it to
-   the fork, opens pull request #1; Smiltė reviews and merges it on GitHub
-   and pulls. The two ways side by side; a table of every step.
+   the merge and pushes.
 9. **A result and its commit**: `git log -- data/raw` and `git blame` find
    Tomas's commit; `git show` answers who, when and why.
-10. **For the curious** (optional, after the recap): a name computed from
+10. **Fork and pull request**: Rūta forks the public repository, clones
+    her fork, commits on a branch `ranges`, pushes it to the fork, opens
+    pull request #1; Smiltė reviews and merges it on GitHub and pulls. The
+    two ways side by side; a table of every step.
+11. **For the curious** (optional, after the recap): a name computed from
     the content, the blob, the tree, the commit as text, history as a
     graph, a branch as a file of 41 bytes.
-11. **More commands** (optional): rebuilding what a clone
+12. **More commands** (optional): rebuilding what a clone
     lacks; the checksum the edit breaks, the revert that restores it and a
     tag `v1.0`; the map of every command; which data files fit, with
     measured sizes; `.gitattributes`; what `git status --short` says in
@@ -67,13 +68,10 @@ commands in **More Commands**, for whoever wants them.
 
 ## The lecture, part by part
 
-The lecture is slides 1–62. The minutes in the notes add up to about 134
-for them, so in the two-hour slot **plan to skip the slides of the second
-table** (about 119 min then). **Slides 63–84, For the Curious and More
-Commands, are optional:** show them only if time is left, or leave them
-for the room to read; the timing counts them as no lecture time. Slides
-85–97 are the self-check quizzes and take no lecture time either. To
-jump, type the slide number and press Enter.
+The lecture is slides 1–63; the minutes in the notes add up to about 135
+for them. **Slides 64–85, For the Curious and More Commands, are
+optional**; the timing counts them as no lecture time. Slides 86–98 are
+the self-check quizzes and take no lecture time either.
 
 | Slides | Part |
 |--|--|
@@ -81,35 +79,43 @@ jump, type the slide number and press Enter.
 | 9–10 | Setting up: version, name, e-mail, three settings |
 | 11–19 | The four places; Source Control; `git init`, `git status`; `git add`; `git commit`; what a commit keeps; the message |
 | 20–23 | Which files go in, `.gitignore`, the rest |
-| 24–28 | The diff, one change in three steps, `log` |
+| 24–28 | The diff, one edit staged and committed, `log` |
 | 29–34 | restore, amend, a commit that breaks the rebuild, revert, which undo for which case |
 | 35–41 | A remote, an account, publish, `git push` and what it sends, where the change is after each step |
 | 42–51 | Two ways to work together; a shared repository: collaborator, clone, pull, a refused push, a conflict resolved |
-| 52–58 | A fork and a pull request; the two ways side by side; every step |
-| 59–62 | Who changed the export, read the commit, the recap |
-| 63–74 | For the Curious (optional) |
-| 75–84 | More Commands (optional) |
+| 52–54 | Who changed the export, read the commit |
+| 55–62 | A fork and a pull request; the two ways side by side; every step |
+| 63 | The recap |
+| 64–75 | For the Curious (optional) |
+| 76–85 | More Commands (optional) |
 
-| Skip | Slides |
-|--|--|
-| Where Git comes from | 8 |
-| Drive, Dropbox and Word against Git: ask the question of its note instead | 7 |
-| Source Control in VS Code: say it while doing slide 14 | 13 |
-| The same diff, typed | 26 |
-| Publish to GitHub, typed: slide 38 publishes from VS Code | 39 |
-| The table of every step: the seminar's library card lists the commands | 58 |
+??? info "For the lecturer"
 
-- **Take your time over slides 12–17 and 40–41.** They are the answer to
-  "what does add, commit, push do": each picture shows the four places
-  and where the change is after one command. Ask the room, after each,
-  where the README is now and who can see it.
-- **Do not cut slides 47–51 or 52–57.** They are the two ways to work
-  together. A refused push and a conflict are what every student meets in
-  the first week of shared work; the fork and pull request is how they
-  propose a change to anybody else's project.
-- **Do not cut slides 60–61.** They answer the question of slide 4 from
-  the history.
-- **Nothing in slides 1–62 needs slides 63–84.**
+    The notes add up to about 135 min for slides 1–63, so in the two-hour
+    slot plan to skip the slides of this table (about 120 min then). For
+    the Curious and More Commands are shown only if time is left. To jump,
+    type the slide number and press Enter.
+
+    | Skip | Slides |
+    |--|--|
+    | Where Git comes from | 8 |
+    | Drive, Dropbox and Word against Git: ask the question of its note instead | 7 |
+    | Source Control in VS Code: say it while doing slide 14 | 13 |
+    | The diff, typed | 26 |
+    | Publish to GitHub, typed: slide 38 publishes from VS Code | 39 |
+    | The table of every step: the seminar's library card lists the commands | 62 |
+
+    - **Take your time over slides 12–17 and 40–41.** They are the answer to
+      "what does add, commit, push do": each picture shows the four places
+      and where the change is after one command. Ask the room, after each,
+      where the README is now and who can see it.
+    - **Do not cut slides 47–51 or 56–61.** They are the two ways to work
+      together. A refused push and a conflict are what every student meets in
+      the first week of shared work; the fork and pull request is how they
+      propose a change to anybody else's project.
+    - **Do not cut slides 53–54.** They answer the question of slide 4 from
+      the history.
+    - **Nothing in slides 1–63 needs slides 64–85.**
 
 ## Live in the lecture
 
@@ -119,41 +125,43 @@ begins with **Live:**. If a line misbehaves, go back to the slide: it has
 the output. The commit ids on the laptop differ from the slides (a commit
 contains its author and its time); the line counts are the same.
 
-**Before the lecture.** Unzip [`weather_project_git.zip`](../data/weather_project_git.zip)
-(1.1 MB) into a new folder: the weather project of the slides before
-`git init`, with `rebuild.sh` and the two files it makes. Open
-`weather-project` in VS Code, open the Source Control view and the
-terminal (zsh on a Mac, Git Bash on Windows) and make the font large.
+??? info "For the lecturer"
 
-| Slide | Min | What to do | What the room sees |
-|--|--|--|--|
-| 10 | 3 | `git --version`, then `git config --global user.name` | The version and the name |
-| 14 | 2 | Source Control: **Initialize Repository**; then `ls -a` | `.git` among the folders; 8 files under **Changes** |
-| 16 | 3 | **+** beside `README.md`; then `git status --short` | `README.md` under **Staged Changes**; `A  README.md` |
-| 17 | 3 | Message "Add the README", **Commit**; then `git status --short` | **Staged Changes** empty; `?? data/`, `?? scripts/` |
-| 25 | 2 | Type the Result section below into `README.md` above `## Licence`, save, select the file in Source Control; then **+** and commit "Give the mean temperature in the README" | The diff view: five green lines |
-| 30 | 2 | Select the section *Columns of `weather.csv`* (11 lines, down to *Missing value*), delete it, save; `git diff --stat`; `git restore README.md` | `11 deletions`, then the section comes back |
+    **Before the lecture.** Unzip [`weather_project_git.zip`](../data/weather_project_git.zip)
+    (1.1 MB) into a new folder: the weather project of the slides before
+    `git init`, with `rebuild.sh` and the two files it makes. Open
+    `weather-project` in VS Code, open the Source Control view and the
+    terminal (zsh on a Mac, Git Bash on Windows) and make the font large.
 
-Slides 22–23 (`.gitignore`, the rest) are shown, not typed: on the laptop
-the other seven files stay under **Changes** until the end, and that is
-fine. For the same reason a `git status` typed at slide 30 lists `data/`
-and `scripts/` as untracked instead of `working tree clean`: leave it to
-the slide. Publishing (slide 38) and the whole of Working Together are
-not live: they need GitHub sign-ins on the projector, and in the case of
-the refused push two laptops.
+    | Slide | Min | What to do | What the room sees |
+    |--|--|--|--|
+    | 10 | 3 | `git --version`, then `git config --global user.name` | The version and the name |
+    | 14 | 2 | Source Control: **Initialize Repository**; then `ls -a` | `.git` among the folders; 8 files under **Changes** |
+    | 16 | 3 | **+** beside `README.md`; then `git status --short` | `README.md` under **Staged Changes**; `A  README.md` |
+    | 17 | 3 | Message "Add the README", **Commit**; then `git status --short` | **Staged Changes** empty; `?? data/`, `?? scripts/` |
+    | 25 | 2 | Type the Result section below into `README.md` above `## Licence`, save, select the file in Source Control; then **+** and commit "Give the mean temperature in the README" | The diff view: five green lines |
+    | 30 | 2 | Select the section *Columns of `weather.csv`* (11 lines, down to *Missing value*), delete it, save; `git diff --stat`; `git restore README.md` | `11 deletions`, then the section comes back |
 
-The Result section of slide 25:
+    Slides 22–23 (`.gitignore`, the rest) are shown, not typed: on the laptop
+    the other seven files stay under **Changes** until the end, and that is
+    fine. For the same reason a `git status` typed at slide 30 lists `data/`
+    and `scripts/` as untracked instead of `working tree clean`: leave it to
+    the slide. Publishing (slide 38) and the whole of Working Together are
+    not live: they need GitHub sign-ins on the projector, and in the case of
+    the refused push two laptops.
 
-```text
-## Result
+    The Result section of slide 25:
 
-- **Mean air temperature, 2016 to 2025:** 7.16 °C
-- **From:** `column_stats.py` on `data/processed/weather_valid.csv`, 87 552 hours
-```
+    ```text
+    ## Result
 
-If For the Curious is shown, its slides 65 and 67 have two more:
-`echo "hello" | git hash-object --stdin` (`ce013625…` on every laptop) and
-`git hash-object data/raw/weather.csv` (`f811f73d…`, on every laptop).
+    - **Mean air temperature, 2016 to 2025:** 7.16 °C
+    - **From:** `column_stats.py` on `data/processed/weather_valid.csv`, 87 552 hours
+    ```
+
+    If For the Curious is shown, its slides 66 and 68 have two more:
+    `echo "hello" | git hash-object --stdin` (`ce013625…` on every laptop) and
+    `git hash-object data/raw/weather.csv` (`f811f73d…`, on every laptop).
 
 ## The outputs on the slides
 
@@ -182,7 +190,7 @@ ranges by a pull request.
   address `ruta-example/weather-project`, and the merge of pull request #1
   is a merge commit by Smiltė with GitHub as its committer and GitHub's
   default message, `Merge pull request #1 from ruta-example/ranges`. The
-  lines `remote: Create a pull request for 'ranges' …` on slide 54 are
+  lines `remote: Create a pull request for 'ranges' …` on slide 58 are
   printed by GitHub, not by a local remote, and were added as GitHub
   prints them.
 - **Blob and tree ids are the same for everyone.** `weather.csv` is
@@ -196,7 +204,7 @@ ranges by a pull request.
 - **macOS outputs.** `shasum -a 256` was run as `sha256sum`, which prints
   the same; `ls` on a Mac lists `README.md` before `data`, as on the
   slide, while Git Bash may sort it after.
-- **The CRLF ids** of `hello` (`ef0493b2…`, slide 65) and `hi` (quiz 6)
+- **The CRLF ids** of `hello` (`ef0493b2…`, slide 66) and `hi` (quiz 6)
   come from the bytes `0d 0a`, as a Windows program writes them; they were
   also measured on Windows with Git for Windows 2.51.
 - **The pictures of VS Code** are from VS Code 1.140 (the web version run
@@ -212,19 +220,19 @@ ranges by a pull request.
   places and add, commit, push (12, 16, 17, 40), commit the rest (23),
   restore (30), the remotes (36, 45), the two ways to work together (43),
   the refused push, the pull, the merge and the pull request (47, 48, 51,
-  56), the objects, the history and a branch of For the Curious (71, 73,
-  74) and the map of every command (80). Until 27 October the deck used
+  60), the objects, the history and a branch of For the Curious (72, 74,
+  75) and the map of every command (81). Until 27 October the deck used
   Software Carpentry's figures (CC BY 4.0) and Mermaid drawings.
 - **A Git that prints 64 digits.** Git 3.0 is announced to make SHA-256 the
   hash of new repositories. If a student's `git hash-object` prints 64 hex
   digits, the header is hashed with SHA-256 in place of SHA-1. In such a
   repository a branch is also no longer a file under `.git/refs/heads`: use
-  `git rev-parse main` for slide 74.
+  `git rev-parse main` for slide 75.
 
 ## Check yourself
 
 No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 86–97: twelve quiz slides for students to try afterwards. Questions
+slides 87–98: twelve quiz slides for students to try afterwards. Questions
 6–8 are on For the Curious, 11 on More Commands. The same questions, with their answers:
 
 1. You edit `README.md`, run `git add README.md`, edit the file again,
@@ -301,7 +309,7 @@ rebuilds and checks 7.16 °C, merges a second fix written by an LLM and
 resolves the conflict, and publishes the repository as a private one on
 each student's GitHub account.
 
-## What left the deck
+## Slides that left the deck
 
 On 13 October 2026 the deck was cut to one line and moved to the weather
 project. These slides are in `lectures/content/parked/06_Version_Control.md`:
