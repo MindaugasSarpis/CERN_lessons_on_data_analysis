@@ -209,7 +209,8 @@ function gen404(manifest, base, allDir) {
   // the report page once kept its own copies of the drafts: ataskaita/<slug>/
   if (m && m[1] === ${JSON.stringify(REVIEW_DIR)} && m[2]) m = ('/' + m[2]).match(/^\\/([^/]+)\\/?(.*)$/);
   if (m && slugs.indexOf(m[1]) !== -1) {
-    var rest = m[2] ? '#/' + m[2] : '';
+    if (!m[2]) return;                 // the deck itself is missing: no loop, show the link home
+    var rest = '#/' + m[2];
     location.replace(base + '/' + m[1] + '/' + location.search + rest);
   } else if (m && map.hasOwnProperty(m[1])) {
     var to = map[m[1]];
