@@ -22,8 +22,10 @@ Rules the build enforces (the owner, 15 Dec 2026):
   - a project's files in lab/ and web/ stay under 20 MB.
 
 Usage:
-  python scripts/build-ff2026.py [--out dist/ff2026] [--base /<repo>] [--no-lab]
-    --no-lab   skip JupyterLite (the pages only; what `pnpm qa` checks)
+  python scripts/build-ff2026.py [--out dist/ff2026] [--base /<repo>] [--no-lab] [--only A,B] [--extra f.yml]
+    --no-lab   skip JupyterLite (the pages only)
+    --only     build only these folders (a quick local build)
+    --extra    a YAML list of project entries replacing or adding to projects.yml's (trying a new entry)
 Needs: pyyaml, pillow; for lab/ also jupyterlite-core, jupyterlite-pyodide-kernel,
 jupyter-server, jupyterlab-widgets (ff2026/build-requirements.txt).
 """
@@ -55,8 +57,9 @@ MODES = {
     "web": ("Web page", "The project is a web page; it is hosted here as committed."),
     "results": ("Results", "Figures and results only."),
     "pr": ("Pull request open", "Not merged yet; nothing from it is published here."),
+    "progress": ("In progress", "The folder on main holds no project yet."),
 }
-ORDER = ["live", "web", "results", "pr"]
+ORDER = ["live", "web", "results", "pr", "progress"]
 
 
 def esc(s) -> str:
@@ -78,6 +81,8 @@ def checkout(repo: str, commit: str) -> Path:
         CACHE.mkdir(exist_ok=True)
         subprocess.run(["git", "clone", "-q", "--filter=blob:none", "--no-checkout",
                         f"https://github.com/{repo}.git", str(dest)], check=True)
+    if git("rev-parse", "HEAD", cwd=dest) == commit and not git("status", "--porcelain", cwd=dest):
+        return dest      # already there (and checked when it was checked out)
     try:
         git("cat-file", "-e", f"{commit}^{{commit}}", cwd=dest)
     except subprocess.CalledProcessError:
@@ -191,8 +196,14 @@ def card(p: dict, cfg: dict, has_img: bool) -> str:
         pr = p["pr"]
         return f"""<a class="card card-primary pad-tight pcard" href="https://github.com/{esc(cfg['repo'])}/pull/{pr}">
   <p class="kicker">{esc(p['name'])}</p>
-  <h3>{esc(p.get('pr_title') or 'Pull request')}</h3>
-  <p class="meta"><span class="badge pr">Pull request #{pr}, open</span></p>
+  <h3>Pull request #{pr}</h3>
+  <p class="meta"><span class="badge pr">Open, not merged</span></p>
+</a>"""
+    if m == "progress":
+        return f"""<a class="card card-primary pad-tight pcard" href="https://github.com/{esc(cfg['repo'])}/tree/{cfg['commit']}/{esc(p['folder'])}">
+  <p class="kicker">{esc(p['name'])}</p>
+  <h3><code>{esc(p['folder'])}/</code></h3>
+  <p class="meta"><span class="badge">In progress</span></p>
 </a>"""
     img = (f'<img src="img/{esc(p["folder"])}.jpg" alt="" loading="lazy" width="{p["_img"][0]}" height="{p["_img"][1]}">'
            if has_img else '<div class="noimg" aria-hidden="true"></div>')
@@ -214,8 +225,9 @@ def index_page(cfg: dict, projects: list[dict], base_url: str) -> str:
         "web": ("Web pages", "Projects whose result is a web page or app, hosted as committed."),
         "results": ("Results", "Projects that cannot run in a browser (each page says why): their figures and results."),
         "pr": ("Pull requests not merged yet", "Listed with a link to the pull request; nothing from them is published here until they are merged."),
+        "progress": ("In progress", "Folders on the main branch with no project in them yet."),
     }
-    n_main = sum(1 for p in projects if mode_of(p) != "pr")
+    n_main = sum(1 for p in projects if mode_of(p) not in ("pr", "progress"))
     sections = []
     for m in ORDER:
         if not by[m]:
@@ -232,7 +244,7 @@ def index_page(cfg: dict, projects: list[dict], base_url: str) -> str:
     return head("Student projects, autumn 2026 · Best Research and Data Analysis Practices from CERN", 0, base_url) + f"""<header class="hero">
   <p class="kicker">Best Research and Data Analysis Practices from CERN · Autumn 2026</p>
   <h1 class="title">Student projects</h1>
-  <p class="sub">{n_main} projects on the repository's main branch, {len(by['pr'])} more in open pull requests.
+  <p class="sub">{n_main} projects on the repository's main branch, {len(by['pr'])} more in open pull requests, {len(by['progress'])} in progress.
   Commit <a href="https://github.com/{esc(cfg['repo'])}/commit/{cfg['commit']}"><code>{cfg['commit'][:7]}</code></a>, {esc(cfg['as_of'])}.</p>
 </header>
 {''.join(sections)}
@@ -353,6 +365,10 @@ def stlite_page(p: dict, src: Path) -> str:
             js_files.append(f"{json.dumps(rel)}: {json.dumps(f.read_text(encoding='utf-8'))}")
         else:
             js_files.append(f"{json.dumps(rel)}: {{url: {json.dumps(rel)}}}")
+    # extra_files: {name: text} written beside the student's files, e.g. a launcher
+    # that runs the student's own importer on committed data before the app
+    for rel, text in w.get("extra_files", {}).items():
+        js_files.append(f"{json.dumps(rel)}: {json.dumps(text)}")
     reqs = json.dumps(w.get("requirements", []))
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -406,8 +422,37 @@ def build_lab(cfg: dict, projects: list[dict], students: Path, out: Path, sizes:
             sys.exit("build-ff2026: jupyter lite build failed")
     for f in lab.rglob("*.map"):
         f.unlink()
+    pyodide_banner(lab)
     for junk in (".jupyterlite.doit.db",):
         (lab / junk).unlink(missing_ok=True)
+
+
+def pyodide_banner(lab: Path) -> None:
+    """The notebooks load Python (Pyodide) from a CDN. If this browser cannot reach
+    it (offline, a blocking filter), say so at the top of the page instead of
+    leaving the kernel spinning."""
+    import re
+    url = None
+    for f in (lab / "extensions" / "@jupyterlite" / "pyodide-kernel-extension").rglob("*.js"):
+        m = re.search(r"https://cdn\.jsdelivr\.net/pyodide/v[0-9.]+/full/", f.read_text(encoding="utf-8", errors="ignore"))
+        if m:
+            url = m.group(0)
+            break
+    if not url:
+        sys.exit("build-ff2026: the Pyodide CDN address was not found in the kernel extension")
+    script = f"""<script>(function () {{
+  var c = new AbortController(); setTimeout(function () {{ c.abort(); }}, 20000);
+  fetch({json.dumps(url + 'pyodide-lock.json')}, {{ method: 'HEAD', cache: 'no-store', signal: c.signal }}).catch(function () {{
+    var d = document.createElement('div'); d.setAttribute('role', 'alert'); d.id = 'ff2026-no-python';
+    d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:100000;padding:12px 18px;background:#fbbf24;color:#050507;font:15px/1.45 system-ui,sans-serif';
+    d.textContent = 'Python could not be loaded. These notebooks run Python (Pyodide) from cdn.jsdelivr.net, which this browser cannot reach now (offline, or blocked by a network or browser filter). The project pages show the figures and results.';
+    document.body.appendChild(d);
+  }});
+}})();</script>"""
+    for page in (lab / "notebooks" / "index.html", lab / "lab" / "index.html", lab / "tree" / "index.html"):
+        if page.exists():
+            t = page.read_text(encoding="utf-8")
+            page.write_text(t.replace("</body>", script + "\n</body>"), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- main
@@ -417,11 +462,19 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "dist" / "ff2026"))
     ap.add_argument("--base", default="")
     ap.add_argument("--no-lab", action="store_true")
+    ap.add_argument("--only", default="", help="folders to build (a quick local build; default all)")
+    ap.add_argument("--extra", default="", help="a YAML list of project entries that replace or add to projects.yml's (local tests)")
     a = ap.parse_args()
     out = Path(a.out).resolve()
     base_url = a.base.rstrip("/")
     cfg = yaml.safe_load((FF / "projects.yml").read_text(encoding="utf-8"))
     projects = cfg["projects"]
+    if a.extra:
+        extra = {e["folder"]: e for e in yaml.safe_load(Path(a.extra).read_text(encoding="utf-8"))}
+        projects = [extra.pop(p["folder"], p) for p in projects] + list(extra.values())
+    if a.only:
+        keep = set(a.only.split(","))
+        projects = [p for p in projects if p["folder"] in keep]
     students = checkout(cfg["repo"], cfg["commit"])
 
     shutil.rmtree(out, ignore_errors=True)
@@ -444,6 +497,10 @@ def main() -> None:
         if m == "pr":
             if not p.get("pr"):
                 sys.exit(f"build-ff2026: {f}: run: pr needs a pr number")
+            continue
+        if m == "progress":
+            if not on_main:
+                sys.exit(f"build-ff2026: {f}: run: progress, but the folder is not on main")
             continue
         if not on_main:
             sys.exit(f"build-ff2026: {f} is not on main at {cfg['commit'][:7]}; mark it `run: pr` with its pull request")

@@ -8,7 +8,9 @@
  *     (lab/ links are checked when lab/ was built);
  *   - a published figure of a project marked `figure: null` in projects.yml.
  * (That only main is published is the build's check: the pinned commit must be on main.)
- * Web projects (web/<Folder>/) are opened too: their page must load.
+ * Web projects (web/<Folder>/) are opened too: their page must load. With lab/ built,
+ * a notebook page opened with the Pyodide CDN blocked must show its "Python could not
+ * be loaded" message.
  *
  *   node scripts/check-ff2026.mjs <built ff2026 dir> [--shots <dir>]
  * Exit 1 on any failure.
@@ -102,6 +104,18 @@ for (const url of webs) {
   for (const e of errs) fail.push(`${url}: script error ${e}`);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, `web-${url.split('/')[3]}.png`) });
   await page.close();
+}
+// lab/: with the Pyodide CDN blocked, a notebook page must say that Python could not be loaded
+if (hasLab) {
+  const nb = (await readdir(join(SITE, 'lab', 'files'))).find((f) => f.endsWith('.ipynb'));
+  const ctx = await browser.newContext();
+  await ctx.route(/cdn\.jsdelivr\.net\/pyodide\//, (r) => r.abort());
+  const page = await ctx.newPage();
+  await page.goto(`${ORIGIN}/ff2026/lab/notebooks/index.html?path=${nb}`);
+  const shown = await page.waitForSelector('#ff2026-no-python', { timeout: 30000 }).then(() => true).catch(() => false);
+  if (!shown) fail.push('lab/: no message when the Pyodide CDN is blocked');
+  if (SHOTS) await page.screenshot({ path: join(SHOTS, 'lab-no-python.png') });
+  await ctx.close();
 }
 await browser.close();
 server.close();

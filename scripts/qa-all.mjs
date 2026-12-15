@@ -14,6 +14,7 @@
  *                         every deck. Zero affected decks still smoke-tests the landing.
  *                         CI passes the last green `main` commit (or the PR base).
  *   --shots               also write .qa-shots/<slug>/slide-NNN.png for review
+ * Always: the student projects page ff2026/ (build-ff2026.py + check-ff2026.mjs).
  */
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -96,6 +97,23 @@ const lc = lb.status === 0
   ? spawnSync('node', [join(ROOT, 'scripts', 'check-landing.mjs'), LAND], { cwd: ROOT, stdio: 'inherit' })
   : lb;
 if (lc.status !== 0) { bad++; summary.push('✗ landing'); } else summary.push('✓ landing');
+
+// 5) Student projects page (scripts/build-ff2026.py → scripts/check-ff2026.mjs):
+//    built with JupyterLite when the Python has it, else the pages only. In CI a
+//    failure fails QA; locally a Python without the build's packages skips it.
+{
+  process.stdout.write('\n▶ ff2026 student projects …\n');
+  const py = process.env.FF2026_PYTHON || 'python3';
+  const hasLite = spawnSync(py, ['-c', 'import jupyterlite_core, yaml, PIL'], { stdio: 'ignore' }).status === 0;
+  const hasBase = hasLite || spawnSync(py, ['-c', 'import yaml, PIL'], { stdio: 'ignore' }).status === 0;
+  if (!hasBase && !process.env.CI) summary.push(`– ff2026 skipped (${py} lacks PyYAML/Pillow; set $FF2026_PYTHON)`);
+  else {
+    const out = join(QA_DIST, 'ff2026');
+    const fb = spawnSync(py, [join(ROOT, 'scripts', 'build-ff2026.py'), '--out', out, ...(hasLite ? [] : ['--no-lab'])], { cwd: ROOT, stdio: 'inherit' });
+    const fc = fb.status === 0 ? spawnSync('node', [join(ROOT, 'scripts', 'check-ff2026.mjs'), out], { cwd: ROOT, stdio: 'inherit' }) : fb;
+    if (fc.status !== 0) { bad++; summary.push('✗ ff2026'); } else summary.push(`✓ ff2026${hasLite ? '' : ' (pages only)'}`);
+  }
+}
 
 console.log(`\n=== QA summary ===\n${summary.join('\n')}`);
 if (bad) { console.error(`\n❌ ${bad} QA target(s) failed.`); process.exit(1); }

@@ -17,6 +17,7 @@
 #                 web      the project is a web page, hosted from web.path (or stlite)
 #                 results  figures and results only; `reason` says why
 #                 pr       not on main: listed with its pull request only
+#                 progress on main, but no project in the folder yet: listed by name
 #   params        (live) what the notebook lets you change
 #   also_web      (any) a web page the project also ships
 #   pr, pr_title  an open pull request (status on `as_of`)
@@ -36,7 +37,7 @@ projects:
     figure: results/figures/crashes_per_hour.png
     run: live
     params: the years analysed
-    load_note: First run downloads about 28 MB per year from data.gouv.fr; three years take a minute or two.
+    load_note: The notebook downloads the data from data.gouv.fr, about 28 MB per year; one year by default.
 
   - folder: Smilte_Tuskenaite
     name: Smiltė Tuskėnaitė
@@ -74,3 +75,22 @@ projects:
     figure: null
     run: web
     web: {path: results, entry: index.html, note: "Wordle Lab is one HTML page the project's scripts generate: the strategies compared, the letter statistics, and a rating of your own opening word."}
+
+  # ---- not on main: an open pull request (name as in the pull request's title or its folder)
+  - {folder: Aidas_Krisciunas, name: Aidas Krisciunas, run: pr, pr: 66, pr_title: "Add Aidas Krisciunas project: hours heterogeneity in the 2018 SES"}
+  - {folder: Ausrine_Zvirblyte, name: Ausrine Zvirblyte, run: pr, pr: 93, pr_title: "final version"}
+  - {folder: Deividas_Norvaisa, name: Deividas Norvaisa, run: pr, pr: 87, pr_title: "Deividas Norvaisa: nusisnekejimo matavimas PMQs 1979-2016"}
+  - {folder: Eimantas_Siaulys, name: Eimantas Siaulys, run: pr, pr: 48, pr_title: "Eimantas_Siaulys: Vilnius commute project (in progress)"}
+  - {folder: Evelina_Koval, name: Evelina Koval, run: pr, pr: 95, pr_title: "Add Evelina Koval – Statistical Analysis of Primate DNA"}
+  - {folder: Gustavas_Mikalauskas, name: Gustavas Mikalauskas, run: pr, pr: 94, pr_title: "Merge to main branch"}
+  - {folder: Gytis_Alcauskas, name: Gytis Alcauskas, run: pr, pr: 90, pr_title: "Final work"}
+  - {folder: Jokubas_Kristapavicius, name: Jokubas Kristapavicius, run: pr, pr: 52, pr_title: "My final version (allegedly)"}
+  - {folder: Jokubas_Zelenkaitis, name: Jokubas Zelenkaitis, run: pr, pr: 83, pr_title: "Project"}
+  - {folder: Karolis_Boguska, name: Karolis Boguska, run: pr, pr: 89, pr_title: "Karolis_Boguska"}
+  - {folder: Meda_Matekonyte, name: Meda Matekonyte, run: pr, pr: 79, pr_title: "FINAL WORK"}
+  - {folder: Sarunas_Navickas, name: Sarunas Navickas, run: pr, pr: 67, pr_title: "Finished (hopefully) project"}
+  - {folder: Vejas_Urbonas, name: Vejas Urbonas, run: pr, pr: 82, pr_title: "Making a pull request for my whole project"}
+
+  # ---- on main, no project yet (name from the folder)
+  - {folder: Adrija_Eismanaviciute, name: Adrija Eismanaviciute, run: progress}
+  - {folder: Laura_Filonenkaite, name: Laura Filonenkaite, run: progress}

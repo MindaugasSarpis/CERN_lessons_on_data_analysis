@@ -23,6 +23,10 @@
  *                     the educational initiative; nothing links to it); its
  *                     drafts link to their copies under <out>/<dir>/ with --all,
  *                     else they are built again into <out>/ataskaita/<slug>/
+ *     --ff2026        also the student projects page <out>/ff2026/ (scripts/build-ff2026.py:
+ *                     the pinned commit of the student repository, JupyterLite under
+ *                     ff2026/lab/); Python from $FF2026_PYTHON (default python3) with
+ *                     ff2026/build-requirements.txt; fatal in CI, a warning elsewhere
  *   Decks marked `draft: true` are skipped by default (not deployed, not linked;
  *   the landing lists them greyed as "coming soon"). `--flat-base` (QA) always
  *   builds them so parked lectures keep passing the overflow gate.
@@ -51,6 +55,7 @@ const INCLUDE_DRAFTS = argv.includes('--include-drafts');
 const FLAT = argv.includes('--flat-base');
 const REVIEW = argv.includes('--review') && !FLAT;
 const ALL = FLAT ? '' : opt('--all', '');
+const FF2026 = argv.includes('--ff2026') && !FLAT;
 
 const manifest = JSON.parse(await readFile(join(CONTENT, 'decks.json'), 'utf8'));
 
@@ -131,6 +136,17 @@ if (ALL) {
 if (REVIEW) {
   await genReview(manifest, OUT, PREFIX, { all: ALL });
   console.log(`✓ ${REVIEW_DIR}/index.html (${ALL ? `drafts linked under ${ALL}/` : `${reviewTargets.length} draft deck(s) under ${REVIEW_DIR}/`})`);
+}
+
+// Student projects (owner, 15 Dec 2026): <out>/ff2026/, from ff2026/projects.yml
+// and the student repository at the commit pinned there.
+if (FF2026) {
+  const py = process.env.FF2026_PYTHON || 'python3';
+  const ff = spawnSync(py, [join(ROOT, 'scripts', 'build-ff2026.py'), '--out', join(OUT, 'ff2026'), '--base', PREFIX], { stdio: 'inherit' });
+  if (ff.status !== 0) {
+    if (process.env.CI) { console.error('✗ ff2026 FAILED'); failed++; }
+    else console.log('— ff2026 skipped (build-ff2026.py failed; set $FF2026_PYTHON to a Python with ff2026/build-requirements.txt)');
+  }
 }
 
 if (!FLAT) console.log(`\nLanding page → ${join(OUT, 'index.html')}`);
