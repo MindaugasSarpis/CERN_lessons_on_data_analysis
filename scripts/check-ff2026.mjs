@@ -12,7 +12,9 @@
  * a notebook page opened with the Pyodide CDN blocked must show its "Python could not
  * be loaded" message.
  *
- *   node scripts/check-ff2026.mjs <built ff2026 dir> [--shots <dir>]
+ *   node scripts/check-ff2026.mjs <built ff2026 dir> [--shots <dir>] [--apps]
+ *     --apps  also wait for each Streamlit (stlite) app to load and fail on its
+ *             exceptions (needs the CDNs and PyPI; a local check, not CI)
  * Exit 1 on any failure.
  */
 import { chromium } from 'playwright-chromium';
@@ -23,6 +25,7 @@ import { join, extname, resolve } from 'node:path';
 
 const argv = process.argv.slice(2);
 const SITE = resolve(argv.find((a) => !a.startsWith('--')) || '.ff2026-dist/ff2026');
+const APPS = argv.includes('--apps');
 const SHOTS = argv.includes('--shots') ? resolve(argv[argv.indexOf('--shots') + 1]) : null;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.ipynb': 'application/json' };
@@ -104,6 +107,18 @@ for (const url of webs) {
   const r = await page.goto(ORIGIN + url, { waitUntil: 'load' }).catch((e) => ({ status: () => String(e) }));
   if (r.status() !== 200) fail.push(`${url}: ${r.status()}`);
   await page.waitForTimeout(1500);
+  // --apps (local, needs the CDNs): a Streamlit app in stlite must finish loading with no exception
+  if (APPS && await page.$('#root')) {
+    const t0 = Date.now();
+    const ok = await page.waitForFunction(() => document.querySelector('[data-testid="stAppViewContainer"], [data-testid="stApp"]')
+      && !document.querySelector('[data-testid="stStatusWidget"], .stSpinner') && document.body.innerText.length > 200, null, { timeout: 180000, polling: 1000 })
+      .then(() => true).catch(() => false);
+    await page.waitForTimeout(3000);
+    const exc = await page.$$eval('[data-testid="stException"]', (els) => els.map((e) => e.innerText.split('\n')[0]));
+    if (!ok) fail.push(`${url}: the Streamlit app did not finish loading in 180 s`);
+    for (const e of exc) fail.push(`${url}: Streamlit exception ${e}`);
+    console.log(`  ${url}: app ${ok ? `ready in ${((Date.now() - t0) / 1000).toFixed(1)} s` : 'not ready'}`);
+  }
   for (const e of errs) fail.push(`${url}: script error ${e}`);
   if (SHOTS) await page.screenshot({ path: join(SHOTS, `web-${url.split('/')[3]}.png`) });
   await page.close();

@@ -542,7 +542,7 @@ def main() -> None:
     if not a.no_lab:
         build_lab(cfg, projects, students, out, sizes)
     total = tree_bytes(out)
-    (out.parent / "ff2026-sizes.json").write_text(json.dumps({"total": total, "projects": sizes}, indent=1))
+    (CACHE / "sizes.json").write_text(json.dumps({"total": total, "projects": sizes}, indent=1))
     print(f"✓ ff2026 → {out}: {len(projects)} projects, {total / 1e6:.1f} MB"
           + ("" if a.no_lab else f" (lab/ {tree_bytes(out / 'lab') / 1e6:.1f} MB)"))
 
