@@ -1,11 +1,11 @@
 # %% [markdown]
 # # Do smaller animals see "faster"?
 #
-# **Smiltė Tuskėnaitė**, semester project, autumn 2026. Code and data: [`Smilte_Tuskenaite/`]({{folder_url}}) at commit `{{commit}}`.
+# **Smilte Tuskenaite**, semester project, autumn 2026. Code and data: [`Smilte_Tuskenaite/`]({{folder_url}}) at commit `{{commit}}`.
 #
 # Data: flicker fusion frequency (CFF) and body mass of 34 vertebrates, from Table 1 of Healy, McNally, Ruxton, Cooper & Jackson (2013), *Animal Behaviour* 86(4), 685–696, with each value's original source in the table.
 #
-# The cells below run Smiltė's own scripts, `scripts/analyse_cff.py` (a straight line of CFF against log₁₀ of body mass, per light level) and `scripts/plot_cff_vs_mass.py`, on her committed table. Change the settings in the next cell, then **Run → Run All Cells**.
+# The cells below run Smilte's own scripts, `scripts/analyse_cff.py` (a straight line of CFF against log₁₀ of body mass, per light level) and `scripts/plot_cff_vs_mass.py`, on her committed table. Change the settings in the next cell, then **Run → Run All Cells**.
 
 # %%
 # Settings

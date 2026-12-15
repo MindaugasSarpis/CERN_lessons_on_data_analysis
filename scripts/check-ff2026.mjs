@@ -63,6 +63,9 @@ for (const [w, h, tag] of [[1280, 900, 'desktop'], [390, 844, 'phone']]) {
     const bad = [];
     page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(ORIGIN)) bad.push(`${r.status()} ${r.url().slice(ORIGIN.length)}`); });
     await page.goto(ORIGIN + url, { waitUntil: 'networkidle' });
+    // lazy images below the fold: load them all, then judge
+    await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager';
+      return i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 10000); }); })));
     const info = await page.evaluate(() => ({
       over: document.documentElement.scrollWidth - window.innerWidth,
       broken: [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')),

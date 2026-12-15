@@ -11,7 +11,8 @@
 #   title, question, result, data: one plain sentence or phrase each
 #   data_licence  the data's licence or terms, as its source states them
 #   tags          up to five
-#   figure        a figure file in the folder at `commit` (null: none published)
+#   figure        a figure file in the folder at `commit` (null: none published);
+#                 <notebook>.ipynb#N = the N-th PNG output (0-based) of a committed notebook
 #   run           live     a notebook (ff2026/notebooks/<folder>.py) runs the student's
 #                          code in the browser (JupyterLite, Pyodide)
 #                 web      the project is a web page, hosted from web.path (or stlite)
@@ -26,6 +27,40 @@ commit: 3f650d3300cd6116ff3fac1e6c5dd51de98f6fb7
 as_of: 15 December 2026
 
 projects:
+
+  - folder: Adomas_Ramanauskas
+    name: Adomas Ramanauskas
+    title: Leader fates in Archigos
+    question: How did the shares of irregular entries into and exits from leadership posts differ across continents and decades of the 20th century?
+    data: Archigos 4.1, a database of political leaders 1875–2015 (Goemans, Gleditsch & Chiozza 2009), from ksgleditsch.com, downloaded 11 November 2026 and committed in the folder
+    data_licence: no licence statement found (the student's README)
+    result: In 1900–1999, 42 ± 3 % of leader terms in Africa began irregularly, 27 ± 2 % in North and in South America and 24 ± 2 % in Asia, against 7.4 ± 0.9 % in Europe and 3 ± 2 % in Oceania; irregular exits range from 51 ± 3 % in Africa to 9 ± 1 % in Europe and 3 ± 2 % in Oceania.
+    tags:
+    - pandas
+    - pre-registration
+    - binomial standard errors
+    - sensitivity analysis
+    figure: null
+    run: live
+    params: whether foreign imposition and foreign removal count as irregular
+
+  - folder: Aiste_Jonaityte
+    name: Aiste Jonaityte
+    title: SEC EDGAR financial data pipeline
+    question: How can the SEC's raw XBRL company filings be turned into one reliable value per company, metric and period?
+    data: SEC EDGAR company facts API, XBRL data of Apple, Microsoft and JPMorgan, downloaded by the pipeline (not committed)
+    data_licence: SEC EDGAR public data; the SEC asks for a contact in the User-Agent and at most 10 requests per second
+    result: For the three companies about 114 000 raw rows became about 55 000 clean rows once duplicate and superseded filings were removed; Apple's revenue forms one 2007–2026 series across three XBRL names, with the revised 2007–2009 values taken from the latest filings.
+    tags:
+    - data pipeline
+    - Pydantic
+    - DuckDB / SQL
+    - httpx
+    - pytest
+    figure: null
+    run: results
+    reason: The pipeline downloads from the SEC EDGAR API, which a web page cannot call (it sends no CORS headers and requires a contact in the User-Agent, which a browser cannot set), and the raw data is not in the repository.
+
   - folder: Algirdas_Karnilavicius
     name: Algirdas Karnilavičius
     title: When are road crashes in France most likely and most deadly?
@@ -33,24 +68,360 @@ projects:
     data: French national road accident database (BAAC), Ministère de l'Intérieur, 2019–2025, downloaded from data.gouv.fr by the project's own script
     data_licence: Licence Ouverte 2.0 (Etalab)
     result: Across 382 721 crashes, the weekday evening peak is at 17:33 ± 18 min, and 12.98 ± 0.16 % of crashes on unlit roads at night are fatal against 4.96 ± 0.04 % in daylight.
-    tags: [pandas, chi-square tests, curve fitting, matplotlib, pytest]
+    tags:
+    - pandas
+    - chi-square tests
+    - curve fitting
+    - matplotlib
+    - pytest
     figure: results/figures/crashes_per_hour.png
     run: live
     params: the years analysed
     load_note: The notebook downloads the data from data.gouv.fr, about 28 MB per year; one year by default.
 
+  - folder: Aneta_Soltanaite
+    name: Aneta Soltanaitė
+    title: Movie Map
+    question: Does a movie map built only from data about the movies themselves put movies that people consider similar close together, and does it lead users into other genres?
+    data: TMDB (The Movie Database) API, every movie with at least 100 votes, downloaded 6 December 2026 (9 997 movies, 9 990 kept); the folder holds the movie ids and 65 test pairs, not the movie data
+    data_licence: TMDB API terms of use (the data may not be republished)
+    result: The map showed the expected similar movie for 33 of 64 test pairs (52 %), against about 0.6 % for 60 random movies; with "doorway" links a map shows 18.9 of 19 genres instead of 3.8, and the mean similarity falls from 0.75 to 0.72.
+    tags:
+    - similarity scoring
+    - Flask web app
+    - TMDB API
+    - Jupyter
+    figure: results/success_rate_by_level.png
+    run: results
+    reason: The movie data comes from the TMDB API with a personal key, and TMDB's terms do not allow republishing it, so neither the map nor the notebook can run here.
+
+  - folder: Denis_Goldobin
+    name: Denis Goldobin
+    title: Desk air monitor (ESP32) and what its data shows
+    question: Can the logs of a home-built CO₂ desk monitor be trusted, how fast does the room's air go stale and recover with airing, and do the device's own features work?
+    data: Own sensor logs from an ESP32-S3 board with an SCD30 (CO₂, temperature, humidity) and a BH1750 (light) sensor, one weekend in November 2026, 7 603 readings and 8 detected airings
+    data_licence: own measurements, committed in the folder (no licence stated)
+    result: With someone in the closed room CO₂ rose by about 130 ppm per hour and was above 1000 ppm 40 % of the weekend; airing replaced the air about 29 times faster than the closed room, halving the extra CO₂ in about 8 min.
+    tags:
+    - ESP32 firmware
+    - sensor logging
+    - exponential fits
+    - pandas
+    - matplotlib
+    figure: results/fig1_weekend.png
+    run: live
+    params: the minutes of each airing used in the fit and the CO₂ drop that counts as an airing
+    lab_skip:
+    - desk_display
+    - bringup
+    - docs
+    - sd_card
+    - desklink
+    - fonts
+    - '*.ico'
+    - '*.ttf'
+    - FLASHING.md
+    - part*.csv
+
+  - folder: Domas_Sakalauskas
+    name: Domas Sakalauskas
+    title: Football Analysis Hub
+    question: How can one football club analyst get reliable season statistics, readable visuals and opposition scouting from the club's tagged match data?
+    data: The club tagging system's match exports (private, not in the repository; one anonymised example match is) and public league pages of lietuvosfutbolas.lt (scraped locally, not in the repository)
+    data_licence: the anonymised example match, committed in the folder (no licence stated)
+    result: A Streamlit dashboard that turns match exports into team and player season statistics and a shot map, and builds opposition scouting tables from one scraper command; the README reports no single headline number.
+    tags:
+    - Streamlit
+    - web scraping
+    - BeautifulSoup
+    - pandas
+    - dashboard
+    figure: images/shot_map.png
+    run: web
+    web:
+      stlite: ff2026_launch.py
+      files:
+      - ui/*.py
+      - ui/visuals/*.py
+      - scripts/game_parser.py
+      - scripts/import_game.py
+      - data/raw/example.json
+      - .streamlit/config.toml
+      requirements:
+      - plotly
+      - jinja2
+      extra_files:
+        ff2026_launch.py: "# Runs Domas's importer on his anonymised example match once, then his dashboard.\nimport runpy, sys\nfrom pathlib import Path\nif not Path(\"data/processed/matches.csv\").exists():\n    sys.argv = [\"import_game.py\", \"data/raw/example.json\", \"--no-prompt\"]\n    try:\n        runpy.run_path(\"scripts/import_game.py\", run_name=\"__main__\")\n    except SystemExit:\n        pass\nif \"ui\" not in sys.path:\n    sys.path.insert(0, \"ui\")\nrunpy.run_path(\"ui/app.py\", run_name=\"__main__\")\n"
+      note: 'The dashboard runs in this browser (stlite) on the anonymised example match in the repository, imported by Domas''s own importer when the page opens. The Opposition page is empty here: its tables come from his scraper, which is not run.'
+
+  - folder: Egle_Indicianskyte
+    name: Eglė Indičianskytė
+    title: Most Challenging Sightseeing Walks in Vilnius
+    question: How physically demanding is a sightseeing walk in Vilnius, and which route between the well-known sights is the hardest?
+    data: Ten walking routes drawn with the student's own Streamlit route tool and exported as GeoJSON, with elevation profiles from the Open-Meteo Elevation API (fallback OpenTopoData SRTM 30 m)
+    data_licence: own routes, committed in the folder (no licence stated)
+    result: Vingis Park Loop ranks hardest (challenge score 68.9, 5.3 km with 96 m of climb), just ahead of Hill to Hill (66.6); the score follows total climb closely (Spearman ρ = 0.98) and distance hardly at all (ρ = 0.14).
+    tags:
+    - GeoJSON
+    - elevation profiles
+    - Spearman correlation
+    - sensitivity analysis
+    - Streamlit
+    figure: results/top_routes.png
+    run: live
+    params: the weight of descent and the routes left out
+
+  - folder: Ervinas_Trusilo
+    name: Ervinas Trusilo
+    title: 'Zero, Protein, Light: do food labels keep their promise?'
+    question: Do "zero", "protein" and "light" products really differ from ordinary products of the same kind, and what do they give up in return?
+    data: Open Food Facts search results for sodas, yogurts, breakfast cereals, cereal bars and protein bars, downloaded 7 December 2026 and committed in the folder
+    data_licence: Open Database License (ODbL 1.0); contents Database Contents License
+    result: The median zero soda has 0 g sugar per 100 ml against 7.9 g for regular sodas and 95 % of zero sodas meet the EU sugar-free limit, against 10 % of "zero" yogurts; protein products have 2–4 times more protein and less sugar, but protein cereals have as many calories as ordinary ones.
+    tags:
+    - Open Food Facts
+    - pandas
+    - bootstrap intervals
+    - Mann-Whitney U test
+    figure: results/fig1_zero_sodas.png
+    run: live
+    params: the rule that reads a "zero" claim from a product name and the sugar-free limit
+    lab_skip:
+    - '*.svg'
+    - processed
+    pr: 81
+    pr_title: 'Ervinas Trusilo: project video and small fixes'
+
+  - folder: Ferdinand_Frey
+    name: Ferdinand Frey
+    title: Same train, different price
+    question: If you buy a ticket for the same European train from different sellers, how much does the price differ, which seller is usually the cheapest, and does that depend on how early you book?
+    data: 42 463 prices from 10 737 searches of 99 routes on 17 booking websites, 13 October – 1 November 2026, collected daily by his Selenium scripts from the sellers' public search pages (2nd class, one adult), with ECB euro reference rates
+    data_licence: CC BY 4.0 (the full dataset on Zenodo, 10.5281/zenodo.23669337)
+    result: Of 6 086 trains offered by at least two websites, 90 % had different prices (median gap €14.00, largest €243); the railway of the start or destination country was the cheapest or tied for 68 % of its prices, the reseller Omio for 5 %.
+    tags:
+    - web scraping
+    - Selenium
+    - price comparison
+    - matplotlib
+    figure: grafiken/gleicher_zug_anderer_preis.png
+    run: live
+    params: the matching tolerance for trains that share a number and the factor from which a price pair is flagged
+    lab_skip:
+    - vergleich.csv
+    - billigste_fahrt.csv
+    pr: 88
+    pr_title: 'Ferdinand_Frey: data up to 6 December 2026, current scrapers, figures updated'
+
+  - folder: Ignas_Derzanauskas
+    name: Ignas Tumas Derzanauskas
+    title: Numerical and Experimental Investigation of Airbus A321 Fuel Efficiency
+    question: At which airspeeds does an Airbus A321 reach maximum endurance (least fuel per hour) and maximum specific air range (least fuel per nautical mile) at 10 000, 20 000 and 30 000 ft?
+    data: His own test flight in the X-Plane 11 simulator (ToLiss A321, 3 h 02 min, 1 023 NM), logged with Volanta; 40 valid readings at 200–330 kt indicated airspeed in 10 kt steps, typed into his notebook
+    data_licence: own measurements; no licence stated
+    result: The least fuel per hour came at 210 kt IAS at all three altitudes and the least fuel per nautical mile at 260–270 kt IAS; the measured optimal true airspeeds were on average within 0.79 % (endurance) and 4.83 % (range) of a parabolic drag-polar model, whose analytical and Brent's-method solutions agree.
+    tags:
+    - flight simulation
+    - NumPy
+    - SciPy
+    - Brent's method
+    - uncertainty propagation
+    figure: Scripts/A321_Analysis.ipynb#11
+    run: live
+    params: the two drag-polar coefficients of his aerodynamic model
+    lab_skip:
+    - '*.xlsx'
+    - Flight_Documentation
+
+  - folder: Jokubas_Jurgaitis
+    name: Jokubas Jurgaitis
+    title: How Reliable Is Vilnius Public Transport?
+    question: How punctual are Vilnius buses and trolleybuses, how often do they bunch together, and where and when do they slow down?
+    data: The live position feed of every Vilnius bus and trolleybus (stops.lt) saved once a minute from 6 to 15 December 2026 by a GitHub Actions workflow, 4 541 136 clean readings of 737 vehicles, with the GTFS timetable; publisher JUDU (SĮ „Susisiekimo paslaugos“), judu.lt
+    data_licence: JUDU's own terms of use (Duomenų naudojimo sąlygos, 2017); publishing and processing allowed with the source named
+    result: Vehicles were on time (1 min early to 3 min late) in 69 % of readings, but on weekdays only 49 % at 08:00 and 41 % at 17:00; 8 % of readings on frequent routes were bunched, and average speed fell from 25.6 km/h at 04:00 to 16.1 km/h at 17:00.
+    tags:
+    - GitHub Actions
+    - GTFS
+    - weighted least squares
+    - Streamlit
+    - Plotly
+    figure: results/figures/on_time_by_hour.png
+    run: web
+    web:
+      stlite: dashboard/app.py
+      files:
+      - dashboard/app.py
+      - scripts/common.py
+      - scripts/clean.py
+      - config.json
+      - results/*.csv
+      - results/*.json
+      requirements:
+      - plotly
+      note: 'His Streamlit dashboard, running in this browser (stlite, Pyodide) on the result tables in his folder: punctuality, bunching, speed and the data''s quality. The first load takes about half a minute. Its tab Live now cannot work here: stops.lt does not let a web page from another site read its feed, so the tab shows an error; his hosted dashboard, vilnius-transport.streamlit.app, has it.'
+
+  - folder: Letizia_Puddu
+    name: Letizia Puddu
+    title: Υ(nS) production in Pb–Pb collisions at √s_NN = 5.36 TeV with LHCb
+    question: How many Υ(1S), Υ(2S) and Υ(3S) candidates are seen in 2025 LHCb Pb–Pb data, and what are the yield ratios of the excited states to Υ(1S)?
+    data: LHCb 2025 Pb–Pb collision data and Υ(1S) simulation (ROOT files, about 597 MB)
+    data_licence: LHCb data, not public
+    result: An invariant-mass fit (a Crystal Ball plus a Gaussian for each peak, an exponential background) gives the three yields and the 2S/1S and 3S/1S ratios; fits with two other signal shapes and a Chebyshev background give their systematic uncertainties, and scans of the muon identification and transverse-momentum cuts chose the selection. Her numbers and figures are not shown here.
+    tags:
+    - ROOT / RooFit
+    - invariant-mass fit
+    - selection scans
+    - systematic uncertainties
+    figure: null
+    run: results
+    reason: The analysis reads LHCb Pb–Pb data and simulation that are not public, so neither the data nor her figures and numbers are published here.
+
+  - folder: Martynas_Aleksiejunas
+    name: Martynas Aleksiejunas
+    title: Laboratory data analyzer
+    question: Can one small web app take a lab spreadsheet through cleaning, unit conversion, plotting and a straight-line fit, the steps of a laboratory report?
+    data: Any .xlsx or .xlsm spreadsheet the user uploads; a sample file, assets/sample_data.xlsx, is in his folder
+    data_licence: no data set; the sample spreadsheet is part of his folder
+    result: A Streamlit app that reads a worksheet, drops empty rows and columns, converts units of eight quantities, draws a scatter or line plot on linear or log axes, and fits a straight line with slope, intercept, their standard errors and R², with the plot downloadable as PNG or PDF.
+    tags:
+    - Streamlit
+    - linear regression
+    - unit conversion
+    - matplotlib
+    figure: assets/example_plot.png
+    run: web
+    web:
+      stlite: app.py
+      files:
+      - app.py
+      - src/*.py
+      - assets/sample_data.xlsx
+      requirements:
+      - matplotlib
+      - openpyxl
+      note: His Streamlit app, running in this browser (stlite, Pyodide); the first load takes about half a minute. To try it, download his sample spreadsheet assets/sample_data.xlsx from his folder, upload it, pick the worksheet Measurements and plot Current (mA) against Voltage (V).
+
+  - folder: Migle_Bondarevaite
+    name: Miglė Bondarevaitė
+    title: Is your zodiac sign really your sign?
+    question: How often does the astrological sign match the constellation the Sun is actually in?
+    data: Sun positions at 12:00 UTC on every day of 2006, calculated with astropy's built-in solar system model and constellation borders (no download)
+    data_licence: no external data; astropy is BSD 3-Clause
+    result: In 2006 the astrological sign matched the Sun's real constellation on 44 of 365 days (12.1 %), mainly because of precession; the Sun spends 44 days in Virgo, 6 in Scorpius and 18 in Ophiuchus, which is not a sign.
+    tags:
+    - astropy
+    - ephemeris
+    - matplotlib
+    figure: results/days_per_sign.png
+    run: live
+    params: the year and the birth moment of the chart
+
+  - folder: Morta_Beniulyte
+    name: Morta Beniulyte
+    title: Analysis of qPCR data
+    question: How much does the expression of 10 genes change in cells treated with nirogacestat compared with control cells?
+    data: Her own qPCR runs (StepOnePlus, SYBR Green), three biological replicates of treated and control cells, 10 genes and the reference gene TBP, committed as four CSV files
+    data_licence: the student's own measurements, committed to the course repository; no licence stated
+    result: Five of the 10 genes pass the replicate checks; TRB3 rises 18-fold (range 14–22), NEDD4 and FM129A about 10-fold, P21 2.1-fold, and HES1 falls to 0.43. The other five are left out (fewer than three biological replicates, or their standard deviation above 0.6).
+    tags:
+    - qPCR
+    - ΔΔCt
+    - fold change
+    - quality checks
+    figure: results/Experiment1_graph.png
+    run: live
+    params: the replicate thresholds (technical and biological standard deviation)
+    load_note: 'First load: Python and matplotlib, about 10–30 s; the analysis itself takes a few seconds.'
+
+  - folder: Oskaras_Rodionov
+    name: Oskaras Rodionov
+    title: 'Job Copilot: what does the Lithuanian job market look like, and can AI make job searching easier?'
+    question: Where are the jobs on cvbankas.lt, what do they pay, and how is pay advertised?
+    data: Public result pages of cvbankas.lt read by his scraper, snapshot of 15 December 2026 (6 195 live ads), occupations assigned by an LLM (DeepSeek); not committed
+    data_licence: public pages of cvbankas.lt, read where robots.txt allows; no data committed
+    result: The median advertised gross salary was 2 250 ± 20 €/month; IT (3 750 €) and management (3 650 €) ads paid about 2.5 times more than retail (1 465 €) and cleaning (1 445 €); 64.8 % of ads were in Vilnius or Kaunas, and 60 % of transport ads quoted net pay against 15 % in IT.
+    tags:
+    - web scraping
+    - Streamlit
+    - LLM classification
+    - bootstrap
+    figure: results/fig3_salary_by_occupation.png
+    run: results
+    reason: The app scrapes cvbankas.lt and calls the paid DeepSeek API with the user's own key, and the ads it analyses are not committed (they change daily and can contain recruiters' contacts).
+
+  - folder: Pauli_Ahmetzeki
+    name: Pauli Ahmetzeki
+    title: Chlamydia notification rates and healthcare expenditure across EU/EEA countries
+    question: Is healthcare expenditure as a percentage of GDP associated with reported chlamydia notification rates across EU/EEA countries?
+    data: Chlamydia notification rates from Table 1 of the ECDC Chlamydia Annual Epidemiological Report for 2024; Eurostat healthcare expenditure (tps00207) and GDP per capita (nama_10_pc); snapshots of 4 December 2026, committed with their checksums
+    data_licence: ECDC and Eurostat allow reuse with the source acknowledged (ECDC intellectual property notices; Eurostat copyright notice)
+    result: In 2023 the association was positive but not statistically significant (Spearman ρ = 0.297, p = 0.168, n = 23 countries, 95 % bootstrap interval −0.203 to 0.661); healthcare spending per inhabitant and GDP per inhabitant correlated strongly with notification rates (ρ = 0.81 for both) and with each other (ρ = 0.988).
+    tags:
+    - Spearman correlation
+    - bootstrap intervals
+    - permutation test
+    - sensitivity analysis
+    - pytest
+    figure: results/figures/06_primary_scatterplot.png
+    run: live
+    params: the year (2023 or 2024) and the countries left out in the sensitivity analysis
+    lab_skip:
+    - DEVELOPMENT_LOG.md
+    - presentation_speaker_notes.md
+
+  - folder: Povilas_Slizius
+    name: Povilas Slizius
+    title: Does my training show up in my body?
+    question: Do hard swim training days, morning practices and illness show up in one swimmer's night-time HRV, heart rate and sleep?
+    data: His own Oura Ring data, 29 November 2025 – 5 December 2026 (372 nights), committed as three reduced tables; his 13 swim meets and his training week
+    data_licence: the student's own data, committed in reduced form to the course repository; no licence stated
+    result: After a training day his HRV was 5.2 ms lower (95 % interval 2.6–7.9 ms) and his lowest night heart rate 2.0 bpm higher than after the Sunday rest day; a 06:00 practice cost 1 h 25 min of sleep the night before; three illnesses showed in skin temperature and heart rate, hardly in HRV.
+    tags:
+    - Oura Ring
+    - block bootstrap
+    - linear model
+    - pandas
+    - matplotlib
+    figure: results/figures/fig03_weekend_slopes.png
+    run: live
+    params: the skin-temperature threshold for illness and the bootstrap unit (weeks or nights)
+
+  - folder: Rusne_Staisiunaite
+    name: Rusne Staisiunaite
+    title: Exploring the Fermi Paradox with Python
+    question: How many known exoplanets pass basic habitability checks, and how far away are they in radio travel time?
+    data: NASA Exoplanet Archive, Planetary Systems table (default_flag = 1, 6 473 planets, 10 columns), retrieved on 22 November 2026 and committed
+    data_licence: NASA Exoplanet Archive data are free to use, with the archive acknowledged
+    result: Of 6 473 planets, 122 are in the habitable zone and 8 (0.12 %) are also rocky and on orbits with eccentricity below 0.2, 7 of them around red dwarfs; for the 4 of the 8 with a distance in the table, the median one-way radio travel time is 440 years.
+    tags:
+    - pandas
+    - NASA Exoplanet Archive
+    - habitable zone
+    - matplotlib
+    figure: results/exoplanet_distribution.png
+    run: live
+    params: the largest distance from Earth
+
   - folder: Smilte_Tuskenaite
-    name: Smiltė Tuskėnaitė
+    name: Smilte Tuskenaite
     title: Do smaller animals see "faster"?
     question: Does flicker fusion frequency change with body mass across 34 vertebrate species, and does light level matter?
     data: Healy, McNally, Ruxton, Cooper & Jackson (2013), Animal Behaviour 86(4), 685–696, Table 1, with each value's original source
     data_licence: numbers transcribed from a published table, each with its source cited
     result: In bright light, CFF falls by 9.31 Hz per tenfold increase in body mass (r = −0.55, 19 species); in low light there is no clear trend (r = +0.07).
-    tags: [linear regression, matplotlib, static website, Pillow]
+    tags:
+    - linear regression
+    - matplotlib
+    - static website
+    - Pillow
     figure: results/cff_vs_mass.png
     run: live
     params: the smallest body mass and the measurement method
-    also_web: {path: site, entry: index.html, label: "Smiltė's website: the species, the fit and a vision slider"}
+    also_web:
+      path: site
+      entry: index.html
+      label: 'Smilte''s website: the species, the fit and a vision slider'
 
   - folder: Tomas_Jakubauskas
     name: Tomas Jakubauskas
@@ -59,7 +430,11 @@ projects:
     data: Crater catalogues on Hugging Face (Robbins Moon and Mars, Herrick Mercury, Dawn Ceres; juliensimon), the Earth impact crater inventory (cjwinchester/earth-impact-data, from the PASSC Earth Impact Database), LPI/USGS Venus craters, NASA meteorite landings
     data_licence: Hugging Face catalogues CC BY 4.0; the others as their sources state
     result: Crater positions are not uniform on any surveyed body (χ² tests, p ≪ 0.001), and fitted power-law slopes change with the minimum diameter cutoff (Moon b = 1.14 at 2 km, 2.48 at 40 km); Earth has only 189 confirmed craters.
-    tags: [Jupyter, Plotly, power-law fits, KS and χ² tests]
+    tags:
+    - Jupyter
+    - Plotly
+    - power-law fits
+    - KS and χ² tests
     figure: results/Crater_frequency_density_for_all_planets.png
     run: live
     params: the body and the crater diameter range
@@ -71,26 +446,34 @@ projects:
     data: Wordle Valid Words dataset on Kaggle by Bill Cruise (10 657 valid guesses, 2 315 possible answers)
     data_licence: CC0 (public domain)
     result: Choosing the guess that minimises the expected number of remaining candidates, starting with OATER, solved all 2 315 answers in 3.52 guesses on average.
-    tags: [simulation, pandas, heuristic search, static web app]
+    tags:
+    - simulation
+    - pandas
+    - heuristic search
+    - static web app
     figure: null
     run: web
-    web: {path: results, entry: index.html, note: "Wordle Lab is one HTML page the project's scripts generate: the strategies compared, the letter statistics, and a rating of your own opening word."}
+    web:
+      path: results
+      entry: index.html
+      note: 'Wordle Lab is one HTML page the project''s scripts generate: the strategies compared, the letter statistics, and a rating of your own opening word.'
 
   # ---- not on main: an open pull request (name as in the pull request's title or its folder)
-  - {folder: Aidas_Krisciunas, name: Aidas Krisciunas, run: pr, pr: 66, pr_title: "Add Aidas Krisciunas project: hours heterogeneity in the 2018 SES"}
-  - {folder: Ausrine_Zvirblyte, name: Ausrine Zvirblyte, run: pr, pr: 93, pr_title: "final version"}
-  - {folder: Deividas_Norvaisa, name: Deividas Norvaisa, run: pr, pr: 87, pr_title: "Deividas Norvaisa: nusisnekejimo matavimas PMQs 1979-2016"}
-  - {folder: Eimantas_Siaulys, name: Eimantas Siaulys, run: pr, pr: 48, pr_title: "Eimantas_Siaulys: Vilnius commute project (in progress)"}
-  - {folder: Evelina_Koval, name: Evelina Koval, run: pr, pr: 95, pr_title: "Add Evelina Koval – Statistical Analysis of Primate DNA"}
-  - {folder: Gustavas_Mikalauskas, name: Gustavas Mikalauskas, run: pr, pr: 94, pr_title: "Merge to main branch"}
-  - {folder: Gytis_Alcauskas, name: Gytis Alcauskas, run: pr, pr: 90, pr_title: "Final work"}
-  - {folder: Jokubas_Kristapavicius, name: Jokubas Kristapavicius, run: pr, pr: 52, pr_title: "My final version (allegedly)"}
-  - {folder: Jokubas_Zelenkaitis, name: Jokubas Zelenkaitis, run: pr, pr: 83, pr_title: "Project"}
-  - {folder: Karolis_Boguska, name: Karolis Boguska, run: pr, pr: 89, pr_title: "Karolis_Boguska"}
-  - {folder: Meda_Matekonyte, name: Meda Matekonyte, run: pr, pr: 79, pr_title: "FINAL WORK"}
-  - {folder: Sarunas_Navickas, name: Sarunas Navickas, run: pr, pr: 67, pr_title: "Finished (hopefully) project"}
-  - {folder: Vejas_Urbonas, name: Vejas Urbonas, run: pr, pr: 82, pr_title: "Making a pull request for my whole project"}
+  - {folder: Aidas_Krisciunas, name: Aidas Krisciunas, run: pr, pr: 66, pr_title: 'Add Aidas Krisciunas project: hours heterogeneity in the 2018 SES'}
+  - {folder: Ausrine_Zvirblyte, name: Ausrine Zvirblyte, run: pr, pr: 93, pr_title: final version}
+  - {folder: Deividas_Norvaisa, name: Deividas Norvaisa, run: pr, pr: 87, pr_title: 'Deividas Norvaisa: nusisnekejimo matavimas PMQs 1979-2016'}
+  - {folder: Eimantas_Siaulys, name: Eimantas Siaulys, run: pr, pr: 48, pr_title: 'Eimantas_Siaulys: Vilnius commute project (in progress)'}
+  - {folder: Evelina_Koval, name: Evelina Koval, run: pr, pr: 95, pr_title: Add Evelina Koval – Statistical Analysis of Primate DNA}
+  - {folder: Gustavas_Mikalauskas, name: Gustavas Mikalauskas, run: pr, pr: 94, pr_title: Merge to main branch}
+  - {folder: Gytis_Alcauskas, name: Gytis Alcauskas, run: pr, pr: 90, pr_title: Final work}
+  - {folder: Jokubas_Kristapavicius, name: Jokubas Kristapavicius, run: pr, pr: 52, pr_title: My final version (allegedly)}
+  - {folder: Jokubas_Zelenkaitis, name: Jokubas Zelenkaitis, run: pr, pr: 83, pr_title: Project}
+  - {folder: Karolis_Boguska, name: Karolis Boguska, run: pr, pr: 89, pr_title: Karolis_Boguska}
+  - {folder: Meda_Matekonyte, name: Meda Matekonyte, run: pr, pr: 79, pr_title: FINAL WORK}
+  - {folder: Sarunas_Navickas, name: Sarunas Navickas, run: pr, pr: 67, pr_title: Finished (hopefully) project}
+  - {folder: Vejas_Urbonas, name: Vejas Urbonas, run: pr, pr: 82, pr_title: Making a pull request for my whole project}
 
   # ---- on main, no project yet (name from the folder)
   - {folder: Adrija_Eismanaviciute, name: Adrija Eismanaviciute, run: progress}
+  - {folder: Laura_Collaku, name: Laura Collaku, run: progress}
   - {folder: Laura_Filonenkaite, name: Laura Filonenkaite, run: progress}

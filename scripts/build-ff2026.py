@@ -60,6 +60,7 @@ MODES = {
     "progress": ("In progress", "The folder on main holds no project yet."),
 }
 ORDER = ["live", "web", "results", "pr", "progress"]
+STLITE = "1.14.0"   # @stlite/browser on jsDelivr (0.86 fails on newer Streamlit calls, e.g. plotly_chart(width=...))
 
 
 def esc(s) -> str:
@@ -123,6 +124,17 @@ def figure(src: Path, out: Path) -> tuple[int, int]:
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, "JPEG", quality=86, optimize=True, progressive=True)
     return im.size
+
+
+def notebook_png(nb: Path, n: int, dst: Path) -> Path:
+    """The n-th PNG output (0-based) of a committed notebook, for a figure the student
+    kept only as a notebook output; written to dst (removed after the JPEG is made)."""
+    import base64
+    pngs = [o["data"]["image/png"] for c in json.loads(nb.read_text(encoding="utf-8"))["cells"]
+            for o in c.get("outputs", []) if "image/png" in o.get("data", {})]
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(base64.b64decode(pngs[n]))
+    return dst
 
 
 def fonts(out: Path) -> str:
@@ -352,7 +364,7 @@ def percent_to_ipynb(text: str, subs: dict) -> str:
 
 
 def stlite_page(p: dict, src: Path) -> str:
-    w = p["web"]
+    w = p.get("web") or p.get("also_web")
     files = {}
     for pat in w["files"]:
         for f in sorted(src.glob(pat)):
@@ -373,10 +385,10 @@ def stlite_page(p: dict, src: Path) -> str:
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(p['title'])} · {esc(p['name'])}</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@{w.get('stlite_version', '0.86.0')}/build/stlite.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@{w.get('stlite_version', STLITE)}/build/stlite.css">
 </head><body><div id="root"></div>
 <script type="module">
-import {{ mount }} from "https://cdn.jsdelivr.net/npm/@stlite/browser@{w.get('stlite_version', '0.86.0')}/build/stlite.js";
+import {{ mount }} from "https://cdn.jsdelivr.net/npm/@stlite/browser@{w.get('stlite_version', STLITE)}/build/stlite.js";
 mount({{ requirements: {reqs}, entrypoint: {json.dumps(entry)}, files: {{ {", ".join(js_files)} }} }}, document.getElementById("root"));
 </script></body></html>
 """
@@ -510,10 +522,13 @@ def main() -> None:
         if m == "results" and not p.get("reason"):
             sys.exit(f"build-ff2026: {f}: results-only needs a `reason`")
         if p.get("figure"):
-            src = students / f / p["figure"]
+            src = students / f / p["figure"].split("#")[0]
+            if src.is_file() and src.suffix == ".ipynb" and "#" in p["figure"]:
+                src = notebook_png(src, int(p["figure"].split("#")[1]), out / "img" / f"{f}.png")
             if not src.is_file():
                 sys.exit(f"build-ff2026: {f}: figure {p['figure']} not in the folder at {cfg['commit'][:7]}")
             p["_img"] = figure(src, out / "img" / f"{f}.jpg")
+            (out / "img" / f"{f}.png").unlink(missing_ok=True)
             sizes[f] = sizes.get(f, 0) + (out / "img" / f"{f}.jpg").stat().st_size
         if m == "web" or p.get("also_web"):
             sizes[f] = sizes.get(f, 0) + build_web(p, students / f, out)
