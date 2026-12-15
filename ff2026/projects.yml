@@ -1,0 +1,76 @@
+# The student projects of autumn 2026, shown at <site>/ff2026/ (scripts/build-ff2026.py).
+#
+# Everything published comes from `repo` at `commit`, which must be on its main:
+# nothing from an unmerged pull request goes on the site. To update: move
+# `commit` (and `as_of`) to a newer commit of main, check the text below
+# against the projects, rebuild, run `node scripts/run-ff2026-notebooks.mjs`.
+#
+# Each project:
+#   folder        the student's folder (Name_Lastname)
+#   name          as the student writes it in their README
+#   title, question, result, data: one plain sentence or phrase each
+#   data_licence  the data's licence or terms, as its source states them
+#   tags          up to five
+#   figure        a figure file in the folder at `commit` (null: none published)
+#   run           live     a notebook (ff2026/notebooks/<folder>.py) runs the student's
+#                          code in the browser (JupyterLite, Pyodide)
+#                 web      the project is a web page, hosted from web.path (or stlite)
+#                 results  figures and results only; `reason` says why
+#                 pr       not on main: listed with its pull request only
+#   params        (live) what the notebook lets you change
+#   also_web      (any) a web page the project also ships
+#   pr, pr_title  an open pull request (status on `as_of`)
+repo: MindaugasSarpis/2026_FF_Student_Projects
+commit: 3f650d3300cd6116ff3fac1e6c5dd51de98f6fb7
+as_of: 15 December 2026
+
+projects:
+  - folder: Algirdas_Karnilavicius
+    name: Algirdas Karnilavičius
+    title: When are road crashes in France most likely and most deadly?
+    question: When do road crashes in France happen, how random is their timing, and under which conditions are they deadlier?
+    data: French national road accident database (BAAC), Ministère de l'Intérieur, 2019–2025, downloaded from data.gouv.fr by the project's own script
+    data_licence: Licence Ouverte 2.0 (Etalab)
+    result: Across 382 721 crashes, the weekday evening peak is at 17:33 ± 18 min, and 12.98 ± 0.16 % of crashes on unlit roads at night are fatal against 4.96 ± 0.04 % in daylight.
+    tags: [pandas, chi-square tests, curve fitting, matplotlib, pytest]
+    figure: results/figures/crashes_per_hour.png
+    run: live
+    params: the years analysed
+    load_note: First run downloads about 28 MB per year from data.gouv.fr; three years take a minute or two.
+
+  - folder: Smilte_Tuskenaite
+    name: Smiltė Tuskėnaitė
+    title: Do smaller animals see "faster"?
+    question: Does flicker fusion frequency change with body mass across 34 vertebrate species, and does light level matter?
+    data: Healy, McNally, Ruxton, Cooper & Jackson (2013), Animal Behaviour 86(4), 685–696, Table 1, with each value's original source
+    data_licence: numbers transcribed from a published table, each with its source cited
+    result: In bright light, CFF falls by 9.31 Hz per tenfold increase in body mass (r = −0.55, 19 species); in low light there is no clear trend (r = +0.07).
+    tags: [linear regression, matplotlib, static website, Pillow]
+    figure: results/cff_vs_mass.png
+    run: live
+    params: the smallest body mass and the measurement method
+    also_web: {path: site, entry: index.html, label: "Smiltė's website: the species, the fit and a vision slider"}
+
+  - folder: Tomas_Jakubauskas
+    name: Tomas Jakubauskas
+    title: Solar System Impact Atlas
+    question: How do survey completeness, surface geology, diameter cutoffs and planetary properties shape the crater patterns and size distributions seen on Mercury, Venus, Earth, the Moon, Mars and Ceres?
+    data: Crater catalogues on Hugging Face (Robbins Moon and Mars, Herrick Mercury, Dawn Ceres; juliensimon), the Earth impact crater inventory (cjwinchester/earth-impact-data, from the PASSC Earth Impact Database), LPI/USGS Venus craters, NASA meteorite landings
+    data_licence: Hugging Face catalogues CC BY 4.0; the others as their sources state
+    result: Crater positions are not uniform on any surveyed body (χ² tests, p ≪ 0.001), and fitted power-law slopes change with the minimum diameter cutoff (Moon b = 1.14 at 2 km, 2.48 at 40 km); Earth has only 189 confirmed craters.
+    tags: [Jupyter, Plotly, power-law fits, KS and χ² tests]
+    figure: results/Crater_frequency_density_for_all_planets.png
+    run: live
+    params: the body and the crater diameter range
+
+  - folder: Tsimafei_Putsiata
+    name: Tsimafei Putsiata
+    title: Wordle Lab
+    question: Which deterministic Wordle guessing strategy and opening word solve the most puzzles in the fewest guesses?
+    data: Wordle Valid Words dataset on Kaggle by Bill Cruise (10 657 valid guesses, 2 315 possible answers)
+    data_licence: CC0 (public domain)
+    result: Choosing the guess that minimises the expected number of remaining candidates, starting with OATER, solved all 2 315 answers in 3.52 guesses on average.
+    tags: [simulation, pandas, heuristic search, static web app]
+    figure: null
+    run: web
+    web: {path: results, entry: index.html, note: "Wordle Lab is one HTML page the project's scripts generate: the strategies compared, the letter statistics, and a rating of your own opening word."}

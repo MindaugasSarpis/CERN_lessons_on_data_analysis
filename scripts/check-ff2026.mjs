@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+/**
+ * check-ff2026.mjs — the QA gate of the student projects pages (<site>/ff2026/,
+ * built by scripts/build-ff2026.py). Opens every page in headless Chromium at
+ * a desktop and a phone width and fails on:
+ *   - a page wider than its viewport (horizontal overflow);
+ *   - an image that does not load, or a link into /ff2026/ that does not resolve
+ *     (lab/ links are checked when lab/ was built);
+ *   - a published figure of a project marked `figure: null` in projects.yml.
+ * (That only main is published is the build's check: the pinned commit must be on main.)
+ * Web projects (web/<Folder>/) are opened too: their page must load.
+ *
+ *   node scripts/check-ff2026.mjs <built ff2026 dir> [--shots <dir>]
+ * Exit 1 on any failure.
+ */
+import { chromium } from 'playwright-chromium';
+import { createServer } from 'node:http';
+import { readFile, stat, readdir, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join, extname, resolve } from 'node:path';
+
+const argv = process.argv.slice(2);
+const SITE = resolve(argv.find((a) => !a.startsWith('--')) || '.ff2026-dist/ff2026');
+const SHOTS = argv.includes('--shots') ? resolve(argv[argv.indexOf('--shots') + 1]) : null;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.ipynb': 'application/json' };
+
+const fail = [];
+const server = createServer(async (req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (!p.startsWith('/ff2026/')) { res.writeHead(404); return res.end(); }
+  let f = join(SITE, p.slice(8));
+  try { if ((await stat(f)).isDirectory()) f = join(f, 'index.html');
+    res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' }); res.end(await readFile(f)); }
+  catch { res.writeHead(404); res.end(); }
+});
+await new Promise((r) => server.listen(0, r));
+const ORIGIN = `http://localhost:${server.address().port}`;
+
+// pages: index + one folder per project + web projects' entries
+const pages = ['/ff2026/'];
+for (const d of await readdir(SITE, { withFileTypes: true })) {
+  if (d.isDirectory() && existsSync(join(SITE, d.name, 'index.html')) && !['lab', 'web', 'img', 'fonts'].includes(d.name)) pages.push(`/ff2026/${d.name}/`);
+}
+const webs = existsSync(join(SITE, 'web')) ? (await readdir(join(SITE, 'web'))).map((w) => `/ff2026/web/${w}/`) : [];
+const hasLab = existsSync(join(SITE, 'lab', 'index.html'));
+
+// projects.yml: figure: null must publish no figure (a line-based read; the build validated the file)
+const yml = await readFile(new URL('../ff2026/projects.yml', import.meta.url), 'utf8');
+let cur = null;
+for (const line of yml.split('\n')) {
+  const m = line.match(/^ {2}- folder: (\S+)/); if (m) cur = m[1];
+  if (cur && /^ {4}figure: null\s*$/.test(line) && existsSync(join(SITE, 'img', `${cur}.jpg`))) fail.push(`${cur}: figure: null, but img/${cur}.jpg is published`);
+}
+
+const browser = await chromium.launch();
+for (const [w, h, tag] of [[1280, 900, 'desktop'], [390, 844, 'phone']]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  for (const url of pages) {
+    const page = await ctx.newPage();
+    const bad = [];
+    page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(ORIGIN)) bad.push(`${r.status()} ${r.url().slice(ORIGIN.length)}`); });
+    await page.goto(ORIGIN + url, { waitUntil: 'networkidle' });
+    const info = await page.evaluate(() => ({
+      over: document.documentElement.scrollWidth - window.innerWidth,
+      broken: [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')),
+      links: [...document.querySelectorAll('a[href]')].map((a) => a.href),
+    }));
+    if (info.over > 1) fail.push(`${url} (${tag}): ${info.over}px wider than the viewport`);
+    for (const b of info.broken) fail.push(`${url} (${tag}): image ${b} does not load`);
+    for (const b of bad) fail.push(`${url} (${tag}): ${b}`);
+    if (tag === 'desktop') {
+      for (const href of info.links) {
+        if (!href.startsWith(`${ORIGIN}/ff2026/`)) continue;
+        const u = new URL(href);
+        let rel = decodeURIComponent(u.pathname.slice(8));
+        if (rel.startsWith('lab/')) {
+          if (!hasLab) continue;
+          const nb = u.searchParams.get('path');
+          if (nb && !existsSync(join(SITE, 'lab', 'files', nb))) fail.push(`${url}: notebook ${nb} not in lab/files`);
+        }
+        const f = join(SITE, rel);
+        if (!existsSync(f) && !existsSync(join(f, 'index.html'))) fail.push(`${url}: link ${u.pathname} does not resolve`);
+      }
+    }
+    if (SHOTS) {
+      await mkdir(SHOTS, { recursive: true });
+      const name = (url.replace(/^\/ff2026\/?/, '').replace(/\/$/, '') || 'index').replace(/\//g, '_');
+      await page.screenshot({ path: join(SHOTS, `${name}-${tag}.png`), fullPage: tag === 'desktop' });
+    }
+    await page.close();
+  }
+  await ctx.close();
+}
+for (const url of webs) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errs = [];
+  page.on('pageerror', (e) => errs.push(String(e).slice(0, 160)));
+  const r = await page.goto(ORIGIN + url, { waitUntil: 'load' }).catch((e) => ({ status: () => String(e) }));
+  if (r.status() !== 200) fail.push(`${url}: ${r.status()}`);
+  await page.waitForTimeout(1500);
+  for (const e of errs) fail.push(`${url}: script error ${e}`);
+  if (SHOTS) await page.screenshot({ path: join(SHOTS, `web-${url.split('/')[3]}.png`) });
+  await page.close();
+}
+await browser.close();
+server.close();
+console.log(`ff2026: ${pages.length} pages × 2 widths, ${webs.length} web projects${hasLab ? ', lab/ links' : ''}`);
+if (fail.length) { console.error(fail.map((f) => `✗ ${f}`).join('\n')); process.exit(1); }
+console.log('✓ ff2026 pages pass');

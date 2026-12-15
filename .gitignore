@@ -73,3 +73,7 @@ landing/dist-assets/
 
 # Grant reports (Edukacinė iniciatyva): personal and financial data, kept out of the public repository
 misc/description/mokslines_iniciatyvos_paraiska/
+
+# FF2026 projects page: the student repository checkout and local builds (scripts/build-ff2026.py)
+.ff2026-cache/
+.ff2026-dist/

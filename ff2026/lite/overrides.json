@@ -1,0 +1,4 @@
+{
+  "@jupyterlab/apputils-extension:themes": { "theme": "JupyterLab Dark" },
+  "@jupyterlab/notebook-extension:tracker": { "codeCellConfig": { "lineNumbers": true } }
+}
