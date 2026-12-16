@@ -71,6 +71,13 @@ if (decks.length) {
   if (fid.status !== 0) { bad++; summary.push('✗ fidelity'); } else summary.push('✓ fidelity');
 }
 
+// 2c) Style gate (scripts/check-style.mjs, docs/style-guide.md): a deck marked
+//     `"style": 2027` in decks.json fails on any finding; the 2026 decks report only.
+if (decks.length) {
+  const st = spawnSync('node', [join(ROOT, 'scripts', 'check-style.mjs'), '--only', decks.map((d) => d.slug).join(','), '--quiet'], { cwd: ROOT, stdio: 'inherit' });
+  if (st.status !== 0) { bad++; summary.push('✗ style'); } else summary.push('✓ style');
+}
+
 // 3) Overview gate (scripts/check-overview.mjs) — once per run, on the first
 //    deck under QA that embeds videos (else the first deck): proves the theme +
 //    VideoPlayer keep Slidev's all-slides overview cheap on phones.

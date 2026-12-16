@@ -94,9 +94,9 @@ A deck is 105–145 min by the timing model; the main path alone fills it.
   `node scripts/slide-words.mjs <slug> --max 25`); the explanation goes into
   the "Lecture notes" section of the workbook's lecture page. Every important
   number stays on the slide.
-- **One card style**: `card-primary` only, with `pad-tight` (default),
-  `pad-compact`, `pad-snug` or `pad-balanced`. No other card colour, no
-  `card-glass` variants on new slides, no `gradient-text`.
+- **One card style**: `card card-primary card-glass` (Lecture 9's panel),
+  with `pad-compact` (Lecture 9's default), `pad-tight`, `pad-snug` or
+  `pad-balanced`. No other card colour, no `gradient-text`.
 - **No emoji** in titles or card headings. Two labels stay, because they
   say which system a command is for (house rule 12): `💻 zsh · Git Bash`,
   `🍎 macOS · zsh`, `🪟 Windows · Git Bash`. Good and bad are said in words
