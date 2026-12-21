@@ -18,7 +18,7 @@ leave to the spoken word.
 and N²), [Describing Data and Probability](lecture_8.md) (the 2 × 2 table
 and the weighted mean), [Uncertainty of a Measurement](lecture_9.md) (the
 ± of a share), [Fitting by Gradient Descent](lecture_10.md) (the valley and
-the step), A Signal on a Background, and How a Collaboration Checks It
+the step), [A Signal on a Background, and How a Collaboration Checks It](lecture_11.md)
 (signal and background), From a Laptop to the Grid (a cut's kept share; a
 graphics card as many small multiply-adds).
 **Used later in:** the presentations (the check log of `AI_USE.md`).

@@ -562,7 +562,7 @@ e = 2.718…, a fixed number, as π = 3.14… is.
 
 <FormulaSteps steps="
   \frac{\text{height}}{\text{top}} = e^{−\frac{z^2}{2}}
-  z = 1 : \; e^{−0.5} = \frac{1}{\sqrt{2.718}} = \frac{1}{1.649} = 0.606
+  z = 1 : \; e^{−0.5} = \frac{1}{\sqrt{2.718}} = \frac{1}{1.6487} = 0.607
   z = 2 : \; e^{−2} = \frac{1}{2.718^2} = \frac{1}{7.39} = 0.135
   z = 3 : \; e^{−4.5} = \frac{1}{e^{4.5}} = \frac{1}{90.0} = 0.011
 " />
@@ -629,7 +629,7 @@ $$
   = \frac{1}{79.0 \times 2.507}
   = 0.005049 \text{ per km/s}
   \times 100 \text{ values} \times 50 \text{ km/s} = 25.2 \text{ per bin}
-  \text{one width out:} \; 25.2 \times 0.606 = 15.3
+  \text{one width out:} \; 25.2 \times 0.607 = 15.3
 " />
 
 </div>

@@ -69,7 +69,7 @@ number from the records pushed through, and a check.
 | a fixed factor; relative uncertainty | 19 | 0.5162 ± 0.0051 per s, 1.0% |
 | propagation by a nudge | 20 | 1.937 ± 0.019 s |
 | z, a distance in widths | 22 | (1070 − 852.4) ÷ 79.0 = +2.75 |
-| e and the Gaussian's heights | 24 | 0.606, 0.135, 0.011 at z = 1, 2, 3 |
+| e and the Gaussian's heights | 24 | 0.607, 0.135, 0.011 at z = 1, 2, 3 |
 | μ, σ; the height of the top | 25, 26 | 25.2 values per bin |
 | the areas 68.3, 95.4, 99.7% | 27, 28 | 67, 97, 100 of the 100 runs |
 | σ₁, σ₂: adding in squares | 31–34 | √(3² + 4²) = 5; √(79.0² + 79.0²) = 111.7 km/s |
@@ -181,7 +181,7 @@ curve bends, and one ± no longer describes the result.
 z counts how many widths a value lies from the centre, with its sign:
 (1070 − 852.4) ÷ 79.0 = +2.75. The histogram of the 100 runs has one peak
 and falls off alike on both sides. The Gaussian's height, as a share of
-its top, is e<sup>−z²/2</sup>: 0.606 at z = 1, 0.135 at 2, 0.011 at 3. e =
+its top, is e<sup>−z²/2</sup>: 0.607 at z = 1, 0.135 at 2, 0.011 at 3. e =
 2.718… is a fixed number, as π is. The factor 1 ÷ (σ √(2π)) in front
 makes the whole area 1; times 100 values and a bin of 50 km/s it gives
 25.2 values in the top bin of the 100 runs (28 in the file). The areas

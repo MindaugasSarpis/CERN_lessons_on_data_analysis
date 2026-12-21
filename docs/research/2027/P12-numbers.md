@@ -293,3 +293,31 @@ Each is in `p12.json` under `published` with its address and the quoted line.
    on 9 Nov 2026; Windows has one more today.
 
 No other number differs after the brief's rounding.
+
+## Runs of 22 December 2026 (deck, lecture page, seminar)
+
+- **The chain** (`figures/data/p12/two-teams/`), Python 3.14.10 and
+  3.14.11, Matplotlib 3.11.2: `trends.txt` sha256 `63f5d02d…`, the seven
+  lines of the brief; `anomalies.csv` `b7835481…` on Python 3.12–3.15 and
+  `ee916cac…` on 3.11.18 (68 of 146 rows differ in the last digit);
+  `trends.txt` the same on all; HadCRUT5's trend 0.20671259371439396 on
+  every version. `***` read as 0.0: `AssertionError: 147`, exit 1.
+- **Machine check, the student's question** (three chats with the files,
+  one without): 1.28 and 1.19 as published in all three; on 1961–1990
+  1.182/1.179, 1.18/1.18 (+0.001), 1.1822/1.1795; "0.00 to 0.03" by period.
+  No file: from memory, 1.28 (1951–1980) and 1.53 (1850–1900), "about
+  0.05–0.06" on 1850–1900, no code. The expected plain subtraction (0.09
+  with no word on baselines) did not happen.
+- **Machine check, the specification:** 0.099667 and 0.007991 subtracted;
+  2024 1.180333 and 1.179458; difference 0.000875; GISTEMP against itself
+  plus 0.10: 0.0.
+- **Seminar 12**, conda 26.11.0 on Linux, Python 3.14.11, NumPy 2.5.5,
+  pandas 3.1.2, Matplotlib 3.11.2, Snakemake 9.27.2, Graphviz 14.1.2:
+  GISTEMP byte-identical to the copy of 17 Dec; HadCRUT5 now 89 710 bytes
+  (to October 2026). Twelve-month means: GISTEMP +0.2020 ± 0.0087 (the
+  lecture's `J-D` column gives +0.2021), HadCRUT5 +0.2067 ± 0.0086;
+  offsets 0.099 and 0.008. Station fits as on the 2026 page (Vilnius
+  1991–2024 0.5484 ± 0.1121). "Make this analysis reproducible" given to
+  a coding agent: `run.sh` ran in `analysis`, not in the environment made
+  from the file; 27 MB of data and results committed; fingerprints of the
+  raw files stop the rebuild when a file grows.

@@ -3379,5 +3379,116 @@
   "agrees": true,
   "source": "https://arxiv.org/abs/1203.3433",
   "quote": "The ICARUS T600 detector has collected 7 beam-associated events ... compatible with the simultaneous arrival of all events with equal speed, the one of light; Phys. Lett. B 713 (2012) 17-22 (Crossref)"
+ },
+ "pub.rk2021": {
+  "value": 0.846,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2103.11769",
+  "quote": "RK (1.1 < q2 < 6.0 GeV2/c4) = 0.846 +0.042 -0.039 (stat) +0.013 -0.012 (syst) ... Combining the uncertainties gives RK = 0.846 +0.044 -0.041; Nature Physics 18 (2022) 277"
+ },
+ "pub.rk2021_err_up": {
+  "value": 0.044,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2103.11769",
+  "quote": "combined uncertainty"
+ },
+ "pub.rk2021_err_down": {
+  "value": 0.041,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2103.11769",
+  "quote": "combined uncertainty"
+ },
+ "pub.rk2021_z": {
+  "value": 3.1,
+  "unit": "standard deviations",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2103.11769",
+  "quote": "consistent with the SM expectation, 1.00 +- 0.01, at the level of 0.10% (3.1 standard deviations)"
+ },
+ "pub.rk_lumi": {
+  "value": 9,
+  "unit": "fb-1",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2103.11769",
+  "quote": "integrated luminosity of 9 fb-1 (2011-2018); the 2022 paper uses the same data sample"
+ },
+ "pub.rk_sm": {
+  "value": 1.0,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2103.11769",
+  "quote": "the SM expectation, 1.00 +- 0.01"
+ },
+ "pub.rk2022": {
+  "value": 0.949,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2212.09153",
+  "quote": "central-q2 RK = 0.949 +0.042 -0.041 (stat) +0.022 -0.022 (syst); combined 0.949 +0.048 -0.047 (Fig. 28); Phys. Rev. D 108 (2023) 032002, with PRL 131 (2023) 051803"
+ },
+ "pub.rk2022_err_up": {
+  "value": 0.048,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2212.09153",
+  "quote": "Fig. 28: RK central-q2 = 0.949 +0.048 -0.047"
+ },
+ "pub.rk2022_err_down": {
+  "value": 0.047,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2212.09153",
+  "quote": "Fig. 28"
+ },
+ "pub.rk2022_shift_pid": {
+  "value": 0.064,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2212.09153",
+  "quote": "The biggest shift (0.064 with respect to Ref. [24]) is found to be due to the more stringent PID criteria applied here, which reduce the contribution from misidentified background processes that had previously not been accounted for appropriately."
+ },
+ "pub.rk2022_shift_fit": {
+  "value": 0.038,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2212.09153",
+  "quote": "the residual misidentified backgrounds are explicitly modeled in the fit, resulting in a further shift (0.038) compared to the previous analysis. These shifts add linearly."
+ },
+ "pub.rk2022_stat_width": {
+  "value": 0.033,
+  "unit": "",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/2212.09153",
+  "quote": "the statistical component of the difference ... a Gaussian distribution of width 0.033"
+ },
+ "pub.opera_final_ns": {
+  "value": 6.5,
+  "unit": "ns",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/1109.4897v4",
+  "quote": "(6.5 +/- 7.4(stat.)(+8.3 -8.0 sys.)) ns, JHEP10(2012)093"
+ },
+ "rk.diff": {
+  "value": 0.103,
+  "unit": "",
+  "how": "2022 minus 2021, same 9 fb-1 of data"
+ },
+ "rk.shifts_sum": {
+  "value": 0.102,
+  "unit": "",
+  "how": "the two systematic shifts, added linearly"
+ },
+ "rk2021.z_from_1": {
+  "value": 3.5,
+  "unit": "",
+  "how": "(1 - 0.846) / 0.044, the upper ±; the paper quotes 3.1 from its likelihood"
+ },
+ "rk2022.z_from_1": {
+  "value": 1.06,
+  "unit": "",
+  "how": "(1 - 0.949) / 0.048"
  }
 }
