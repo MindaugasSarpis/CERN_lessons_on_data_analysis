@@ -1,6 +1,6 @@
 # P4 · Python and Environments: the numbers
 
-Checked 2026-12-17. Written by `figures/src/data2027/p4_04_python_and_environments.py` (run with `~/micromamba/envs/figures/bin/python -I`); the same numbers are in `lectures/content/data2027/p4.json`, the demo table in `lectures/content/data2027/p4_co2.json`. Do not edit by hand: rerun the script.
+Checked 2026-12-21. Written by `figures/src/data2027/p4_04_python_and_environments.py` (run with `~/micromamba/envs/figures/bin/python -I`); the same numbers are in `lectures/content/data2027/p4.json`, the demo table in `lectures/content/data2027/p4_co2.json`. Do not edit by hand: rerun the script.
 
 Status: `computed` = from the cached file or a run of the code in this session's Python; `published` = from the page named, opened today, with the line quoted in the JSON; `UNVERIFIED` = the source did not answer or does not state it (reason in the JSON's `quote`).
 
@@ -8,31 +8,31 @@ Status: `computed` = from the cached file or a run of the code in this session's
 
 | Name | Address | Licence / terms (the source's own words) | Bytes | Rows | SHA-256 |
 |--|--|--|--|--|--|
-| `co2_mm_mlo.csv` | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | File header: "These data are made freely available to the public and the scientific community ... To ensure that GML receives fair credit for their work please include relevant citation text in publications." Citation asked on gml.noaa.gov/ccgg/trends/data.html: "Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/)." | 38821 | 865 lines: 40 `#`, 1 header, 824 months | `163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16` |
+| `co2_mm_mlo.csv` | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | File header: "These data are made freely available to the public and the scientific community ... To ensure that GML receives fair credit for their work please include relevant citation text in publications." Citation asked on gml.noaa.gov/ccgg/trends/data.html: "Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/)." | 38894 | 867 lines: 41 `#`, 1 header, 825 months | `6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6` |
 | `N_12_extent_v4.0.csv` | https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv | NSIDC Sea Ice Index, Version 4 (G02135, DOI 10.7265/a98x-0f50); nsidc.org/data/g02135/versions/4: "As a condition of using these data, you must cite the use of this data set." Citation: Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index. (G02135, Version 4). [Data Set]. Boulder, Colorado USA. National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50. No named licence on the page. | 2352 | 1 header, 48 Decembers | `4bda9d85fd7212bb847dea3a19a5e6a28aa65bb6e38db6a586a88251049ffc94` |
-| `ch4_mm_gl.csv` | https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv | Same NOAA GML header as the CO2 file ("made freely available to the public and the scientific community"; citation asked). | 24069 | 45 `#`, 1 header, 1 blank, 518 months | `99218fb2f7076a93bef01dc7ef3c95aac14d774ca14bbd3b7b1fc5cc07a61dac` |
-| CMS Open Data records 6004, 30522 | https://opendata.cern.ch/api/records/6004 , /30522 | not read: 504 all day | — | — | — |
+| `ch4_mm_gl.csv` | https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv | Same NOAA GML header as the CO2 file ("made freely available to the public and the scientific community"; citation asked). | 24097 | 46 `#`, 1 header, 1 blank, 518 months | `d3c7dd3557720cc08d069b6ee10e223b955a86c741e4cead06bf301d3d775e2c` |
+| CMS Open Data records 6004, 30522 | https://opendata.cern.ch/api/records/6004 , /30522 | CC0-1.0 (each record's `license`) | — | — | — |
 
-Cache: `~/claude_sessions/data-cache/course2027/p4/` (outside the repository).
+Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the repository). The fetch of 17 Dec 2026 (File Creation 19 Nov 2026: 40 `#` lines, 824 months, SHA-256 `163cadae…5549d16`) stays in `p4/`; NOAA's file of 16 Dec 2026 adds November 2026, one `#` line, and revises some monthly means in the second decimal.
 
 ## Every number
 
 | Name | Value | Unit | Status | From | How |
 |--|--|--|--|--|--|
-| `co2.bytes` | 38821 | bytes | computed | `co2_mm_mlo.csv` | size of the cached file |
+| `co2.bytes` | 38894 | bytes | computed | `co2_mm_mlo.csv` | size of the cached file |
 | `co2.crlf` | False | bool | computed | `co2_mm_mlo.csv` | whether the file holds a CR byte (False = LF line ends) |
-| `co2.lines` | 865 | lines | computed | `co2_mm_mlo.csv` | lines of the file |
-| `co2.hash_lines` | 40 | lines | computed | `co2_mm_mlo.csv` | lines starting with # |
-| `co2.hash_lines_contiguous` | True | bool | computed | `co2_mm_mlo.csv` | the # lines are lines 1-40 |
-| `co2.header_line` | 41 | line number | computed | `co2_mm_mlo.csv` | line that starts with 'year' |
+| `co2.lines` | 867 | lines | computed | `co2_mm_mlo.csv` | lines of the file |
+| `co2.hash_lines` | 41 | lines | computed | `co2_mm_mlo.csv` | lines starting with # |
+| `co2.hash_lines_contiguous` | True | bool | computed | `co2_mm_mlo.csv` | the # lines are the first lines of the file |
+| `co2.header_line` | 42 | line number | computed | `co2_mm_mlo.csv` | line that starts with 'year' |
 | `co2.header` | year,month,decimal date,average,deseasonalized,ndays,sdev,unc | text | computed | `co2_mm_mlo.csv` | the header line verbatim |
-| `co2.rows` | 824 | rows | computed | `co2_mm_mlo.csv` | data lines (not # and not the header) |
-| `co2.lines_sum` | 40 + 1 + 824 = 865 | text | computed | `co2_mm_mlo.csv` | # lines + header + rows |
-| `co2.file_creation` | File Creation: Thu Nov 19 14:14:34 2026 | text | computed | `co2_mm_mlo.csv` | the header's creation line |
+| `co2.rows` | 825 | rows | computed | `co2_mm_mlo.csv` | data lines (not # and not the header) |
+| `co2.lines_sum` | 41 + 1 + 825 = 867 | text | computed | `co2_mm_mlo.csv` | # lines + header + rows |
+| `co2.file_creation` | File Creation: Wed Dec 16 14:31:02 2026 | text | computed | `co2_mm_mlo.csv` | the header's creation line |
 | `co2.first_row_verbatim` | 1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99 | text | computed | `co2_mm_mlo.csv` | first data line verbatim |
-| `co2.first_row` | March 1958, 315.71 ppm, line 42 | text | computed | `co2_mm_mlo.csv` | first data row |
-| `co2.last_row` | October 2026, 426.69 ppm | text | computed | `co2_mm_mlo.csv` | last data row |
-| `co2.last_row_sdev` | 0.35 | ppm | computed | `co2_mm_mlo.csv` | sdev of the last row |
+| `co2.first_row` | March 1958, 315.71 ppm, line 43 | text | computed | `co2_mm_mlo.csv` | first data row |
+| `co2.last_row` | November 2026, 429.18 ppm | text | computed | `co2_mm_mlo.csv` | last data row |
+| `co2.last_row_sdev` | 0.55 | ppm | computed | `co2_mm_mlo.csv` | sdev of the last row |
 | `co2.lowest_month` | 312.42 ppm (October 1958) | text | computed | `co2_mm_mlo.csv` | min of average |
 | `co2.highest_month` | 432.34 ppm (May 2026) | text | computed | `co2_mm_mlo.csv` | max of average |
 | `co2.marks.sdev` | 196 | rows | computed | `co2_mm_mlo.csv` | rows with sdev < 0 (all are -9.99) |
@@ -49,20 +49,21 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/` (outside the repository).
 | `co2.marks.sdev_not_ndays` | ["April 1984"] | months | computed | `co2_mm_mlo.csv` | rows with sdev < 0 but ndays not -1 |
 | `co2.marks.sdev_not_unc` | ["December 1975", "April 1984"] | months | computed | `co2_mm_mlo.csv` | rows with sdev < 0 but unc not negative |
 | `co2.sdev_zero_rows` | 0 | rows | computed | `co2_mm_mlo.csv` | rows with sdev exactly 0 (an AVERAGEIF ">0" would drop them, the script keeps them) |
-| `co2.header_lines_32_34` | ["# Missing months have been interpolated, for NOAA data indicated by negative stdev", "# and uncertainty. We have no information for SIO data about Ndays, stdv, unc", "# so that they are also indicated by negative numbers"] | text | computed | `co2_mm_mlo.csv` | lines 32-34 verbatim |
-| `co2.header_maunakea` | ["# NOTE: Due to the eruption of the Mauna Loa Volcano, measurements from Mauna Loa Observatory", "# were suspended as of Nov. 29, 2022 and resumed in July 2023.", "# Observations starting from December 2022 to July 4, 2023 are from a site at the", "# Mauna… | text | computed | `co2_mm_mlo.csv` | lines 36-39 verbatim (the eruption note) |
-| `co2.header_keeling` | ["# Data from March 1958 through April 1974 have been obtained by C. David Keeling", "# of the Scripps Institution of Oceanography (SIO) and were obtained from the", "# Scripps website (scrippsco2.ucsd.edu)."] | text | computed | `co2_mm_mlo.csv` | lines 25-27 verbatim (who made the data before May 1974) |
-| `co2.header_terms` | ["# These data are made freely available to the public and the scientific", "# community in the belief that their wide dissemination will lead to", "# greater understanding and new scientific insights. To ensure that GML", "# receives fair credit for their … | text | computed | `co2_mm_mlo.csv` | lines 4-11 verbatim (USE OF NOAA GML DATA) |
+| `co2.header_mark_rule_lines` | [33, 35] | line numbers | computed | `co2_mm_mlo.csv` | first and last line of the header's rule for the marks |
+| `co2.header_lines_32_34` | ["# Missing months have been interpolated, for NOAA data indicated by negative stdev", "# and uncertainty. We have no information for SIO data about Ndays, stdv, unc", "# so that they are also indicated by negative numbers"] | text | computed | `co2_mm_mlo.csv` | the header's rule for the marks, verbatim |
+| `co2.header_maunakea` | ["# NOTE: Due to the eruption of the Mauna Loa Volcano, measurements from Mauna Loa Observatory", "# were suspended as of Nov. 29, 2022 and resumed in July 2023.", "# Observations starting from December 2022 to July 4, 2023 are from a site at the", "# Mauna… | text | computed | `co2_mm_mlo.csv` | lines 37-40 verbatim (the eruption note) |
+| `co2.header_keeling` | ["# Data from March 1958 through April 1974 have been obtained by C. David Keeling", "# of the Scripps Institution of Oceanography (SIO) and were obtained from the", "# Scripps website (scrippsco2.ucsd.edu)."] | text | computed | `co2_mm_mlo.csv` | lines 26-28 verbatim (who made the data before May 1974) |
+| `co2.header_terms` | ["# These data are made freely available to the public and the scientific", "# community in the belief that their wide dissemination will lead to", "# greater understanding and new scientific insights. To ensure that GML", "# and partner labs (INSTAAR) rece… | text | computed | `co2_mm_mlo.csv` | lines 4-12 verbatim (USE OF NOAA GML DATA) |
 | `co2.maunakea_full_months` | 7 | months | computed | `co2_mm_mlo.csv` | December 2022 to June 2023 (the header: 'Observations starting from December 2022 to July 4, 2023 are from a site at the Maunakea Observatories'); July 2023 is partly Maunakea (1-4 July) |
-| `co2.sheet_sdev_range` | G42:G865 | cells | computed | `co2_mm_mlo.csv` | first and last data line, column G |
+| `co2.sheet_sdev_range` | G43:G867 | cells | computed | `co2_mm_mlo.csv` | first and last data line, column G |
 | `co2.sdev.average_all` | -1.99 | ppm | computed | `co2_mm_mlo.csv` | =AVERAGE over all 824 sdev cells: sum() / 824 |
-| `co2.sdev.sum_all` | -1638.73 | ppm | computed | `co2_mm_mlo.csv` | sum of all sdev cells |
+| `co2.sdev.sum_all` | -1638.2 | ppm | computed | `co2_mm_mlo.csv` | sum of all sdev cells |
 | `co2.sdev.mean_without_marks` | 0.51 | ppm | computed | `co2_mm_mlo.csv` | mean of sdev >= 0 |
-| `co2.sdev.count_without_marks` | 628 | rows | computed | `co2_mm_mlo.csv` | rows with sdev >= 0 |
+| `co2.sdev.count_without_marks` | 629 | rows | computed | `co2_mm_mlo.csv` | rows with sdev >= 0 |
 | `co2.sdev.range_without_marks` | [0.15, 1.31] | ppm | computed | `co2_mm_mlo.csv` | min and max of sdev >= 0 |
-| `co2.line_jan_1974` | 232 | line number | computed | `co2_mm_mlo.csv` | file line of January 1974 |
-| `co2.line_dec_1974` | 243 | line number | computed | `co2_mm_mlo.csv` | file line of December 1974 |
-| `co2.lines_before_jan_1974` | 40 + 1 + 10 + 15 × 12 = 231 | text | computed | `co2_mm_mlo.csv` | # lines + header + 10 months of 1958 + 15 full years 1959-1973 |
+| `co2.line_jan_1974` | 233 | line number | computed | `co2_mm_mlo.csv` | file line of January 1974 |
+| `co2.line_dec_1974` | 244 | line number | computed | `co2_mm_mlo.csv` | file line of December 1974 |
+| `co2.lines_before_jan_1974` | 41 + 1 + 10 + 15 × 12 = 232 | text | computed | `co2_mm_mlo.csv` | # lines + header + 10 months of 1958 + 15 full years 1959-1973 |
 | `co2.lines_before_jan_1974_check` | True | bool | computed | `co2_mm_mlo.csv` | the sum equals the line before January 1974 |
 | `co2.sdev_1974` | [-9.99, -9.99, -9.99, -9.99, 0.31, 0.37, 0.24, 0.31, 0.47, 0.22, 0.43, 0.29] | ppm | computed | `co2_mm_mlo.csv` | the 12 sdev cells of 1974 |
 | `co2.sdev_1974.average` | -3.11 | ppm | computed | `co2_mm_mlo.csv` | AVERAGE of the 12 |
@@ -113,24 +114,24 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/` (outside the repository).
 | `co2.rate_1959_2025_unrounded_inputs` | 1.69 | ppm per year | computed | `co2_mm_mlo.csv` | from the unrounded means |
 | `co2.cycle.1959` | 1959: 318.29 (May) to 313.33 (October), 4.96 ppm | text | computed | `co2_mm_mlo.csv` | highest and lowest month of the year |
 | `co2.cycle.2025` | 2025: 430.51 (May) to 424.37 (September), 6.14 ppm | text | computed | `co2_mm_mlo.csv` | highest and lowest month of the year |
-| `co2.falls.1` | [306, 823] | [months falling, month-to-month steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 1 |
-| `co2.falls.6` | [368, 818] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 6 |
-| `co2.falls.12` | [8, 812] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 12 |
-| `co2.falls.24` | [1, 800] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 24 |
-| `co2.trail12.points` | 813 | points | computed | `co2_mm_mlo.csv` | 12-month trailing means |
+| `co2.falls.1` | [306, 824] | [months falling, month-to-month steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 1 |
+| `co2.falls.6` | [369, 819] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 6 |
+| `co2.falls.12` | [8, 813] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 12 |
+| `co2.falls.24` | [1, 801] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 24 |
+| `co2.trail12.points` | 814 | points | computed | `co2_mm_mlo.csv` | 12-month trailing means |
 | `co2.trail12.first` | 315.37 (to February 1959) | text | computed | `co2_mm_mlo.csv` | first 12-month trailing mean |
-| `co2.trail12.last` | 428.87 (to October 2026) | text | computed | `co2_mm_mlo.csv` | last 12-month trailing mean |
-| `co2.trail12.min_max` | [315.37, 428.87] | ppm | computed | `co2_mm_mlo.csv` | lowest and highest point of the 12-month line |
-| `co2.divmod_12` | [68, 8] | [rows of 12, left over] | computed | `co2_mm_mlo.csv` | 824 // 12, 824 % 12 |
+| `co2.trail12.last` | 429.09 (to November 2026) | text | computed | `co2_mm_mlo.csv` | last 12-month trailing mean |
+| `co2.trail12.min_max` | [315.37, 429.09] | ppm | computed | `co2_mm_mlo.csv` | lowest and highest point of the 12-month line |
+| `co2.divmod_12` | [68, 9] | [rows of 12, left over] | computed | `co2_mm_mlo.csv` | 824 // 12, 824 % 12 |
 | `co2.divmod_check` | True | bool | computed | `co2_mm_mlo.csv` | 68 × 12 + 8 = 824 |
-| `co2.calendar` | 10 + 67 × 12 + 10 = 824 | text | computed | `co2_mm_mlo.csv` | months of 1958, full years, months of 2026 |
+| `co2.calendar` | 10 + 67 × 12 + 11 = 825 | text | computed | `co2_mm_mlo.csv` | months of 1958, full years, months of 2026 |
 | `co2.rise_six_decades` | [8.64, 12.21, 16.37, 15.33, 19.1, 24.01] | ppm | computed | `co2_mm_mlo.csv` | yearly mean y+10 - y for y = 1959, 1969, ..., 2009 |
-| `co2.decade_months` | {"1950s": 22, "1960s": 120, "1970s": 120, "1980s": 120, "1990s": 120, "2000s": 120, "2010s": 120, "2020s": 82} | months | computed | `co2_mm_mlo.csv` | rows per year // 10 * 10 |
-| `co2.decade_months_1950s_2020s` | [22, 82] | months | computed | `co2_mm_mlo.csv` | months in the 1950s and the 2020s |
+| `co2.decade_months` | {"1950s": 22, "1960s": 120, "1970s": 120, "1980s": 120, "1990s": 120, "2000s": 120, "2010s": 120, "2020s": 83} | months | computed | `co2_mm_mlo.csv` | rows per year // 10 * 10 |
+| `co2.decade_months_1950s_2020s` | [22, 83] | months | computed | `co2_mm_mlo.csv` | months in the 1950s and the 2020s |
 | `co2.decade_rise_1950s_1960s` | 4.64 | ppm | computed | `co2_mm_mlo.csv` | mean of the 1960s rows - mean of the 1950s rows |
-| `co2.decade_rise_2010s_2020s` | 21.04 | ppm | computed | `co2_mm_mlo.csv` | mean of the 2020s rows - mean of the 2010s rows |
-| `co2.line_first_last_per_decade` | 16.18 | ppm per decade | computed | `co2_mm_mlo.csv` | (last average - first average) / (last decimal date - first decimal date) × 10 |
-| `co2.line_least_squares_per_decade` | 16.72 | ppm per decade | computed | `co2_mm_mlo.csv` | least-squares slope of average on decimal date, all 824 months, × 10 (one straight line through all months) |
+| `co2.decade_rise_2010s_2020s` | 21.13 | ppm | computed | `co2_mm_mlo.csv` | mean of the 2020s rows - mean of the 2010s rows |
+| `co2.line_first_last_per_decade` | 16.52 | ppm per decade | computed | `co2_mm_mlo.csv` | (last average - first average) / (last decimal date - first decimal date) × 10 |
+| `co2.line_least_squares_per_decade` | 16.73 | ppm per decade | computed | `co2_mm_mlo.csv` | least-squares slope of average on decimal date, all 824 months, × 10 (one straight line through all months) |
 | `co2.bytes_31571` | 33 31 35 2E 37 31 | hex | computed | `co2_mm_mlo.csv` | the six ASCII bytes |
 | `python.version` | 3.14.4 | version | computed | local run | sys.version_info of the canonical figures env |
 | `py.s12` | 116.63 | output | computed | local run | slide 12 run as written |
@@ -158,24 +159,24 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/` (outside the repository).
 | `py.module_not_found_pandas` | ModuleNotFoundError: No module named 'pandas' | error | computed | local run | slide 46 expected case: `import pandas as pd` run with -I -S (no site-packages: an environment without the package) |
 | `py.module_not_found_uproot` | ModuleNotFoundError: No module named 'uproot' | error | computed | local run | slide 46 fallback and quick check 48: `import uproot` with -I -S |
 | `py.uproot_in_figures_env` | not installed | text | computed | local run | whether the canonical figures env has uproot |
-| `run.rise_py` | 824 8.64 26.34 | output | computed | local run | python rise.py in a temp folder with co2.py of brief 2.1 |
-| `run.sdev_mean_py` | 628 0.51 | output | computed | local run | python sdev_mean.py |
-| `run.sdev_mean_no_if` | 824 -1.99 | output | computed | local run | sdev_mean.py with the two lines of the if taken out |
+| `run.rise_py` | 825 8.64 26.34 | output | computed | local run | python rise.py in a temp folder with co2.py of brief 2.1 |
+| `run.sdev_mean_py` | 629 0.51 | output | computed | local run | python sdev_mean.py |
+| `run.sdev_mean_no_if` | 825 -1.99 | output | computed | local run | sdev_mean.py with the two lines of the if taken out |
 | `run.cycle_py` | ["1959 4.96", "2025 6.14"] | output lines | computed | local run | seminar showcase 6, cycle.py (max - min of a year) |
-| `run.count_lines_py` | 865 40 824 | output | computed | local run | seminar showcase 4, three counters |
-| `run.sdev_dictreader` | ["824 -1.99", "628 0.51"] | output lines | computed | local run | seminar showcase 5 with csv.DictReader on the non-# lines, without and with the if |
+| `run.count_lines_py` | 867 41 825 | output | computed | local run | seminar showcase 4, three counters |
+| `run.sdev_dictreader` | ["825 -1.99", "629 0.51"] | output lines | computed | local run | seminar showcase 5 with csv.DictReader on the non-# lines, without and with the if |
 | `run.traceback_case1` | Traceback (most recent call last): ⏎   File "…/rise.py", line 3, in <module> ⏎     rows = co2.read_rows("co2_mm_mlo.csv") ⏎   File "…/co2.py", line 9, in read_rows ⏎     rows.append([int(parts[0]), float(parts[3]), float(parts[6])]) ⏎                  ~~~^^… | text | computed | local run | rise.py with the header test taken out of co2.py (slide 41); folder cut to … |
 | `run.traceback_case1_line` | 9 | line number | computed | local run | line of rows.append in co2.py without the header test |
 | `run.missing_year` | ZeroDivisionError: division by zero | error | computed | local run | co2.yearly_mean(rows, 1950) |
-| `run.s25` | 865 | output | computed | local run | slide 25: lines counted |
+| `run.s25` | 867 | output | computed | local run | slide 25: lines counted |
 | `run.s25_first_line` | # -------------------------------------------------------------------- | output | computed | local run | slide 25: print(line) of the first line (print adds a blank line) |
-| `run.s26_step1` | 825 | output | computed | local run | slide 26 step 1 |
+| `run.s26_step1` | 826 | output | computed | local run | slide 26 step 1 |
 | `run.s26_step2` | ERROR ValueError: invalid literal for int() with base 10: 'year' | output | computed | local run | slide 26 step 2 |
-| `run.s26_step3` | 824 | output | computed | local run | slide 26 step 3 |
-| `run.s28` | 824 [1958, 315.71, -9.99] [2026, 426.69, 0.35] | output | computed | local run | slide 28 |
+| `run.s26_step3` | 825 | output | computed | local run | slide 26 step 3 |
+| `run.s28` | 825 [1958, 315.71, -9.99] [2026, 429.18, 0.55] | output | computed | local run | slide 28 |
 | `run.s33_raw` | ["0.8639166666666653", "2.6336666666666586"] | output lines | computed | local run | slide 33's code line, unrounded, for 1959-1969 and 2015-2025 |
 | `run.pandas_version` | 3.1.1 | version | computed | local run | pandas in the canonical figures env |
-| `run.pandas_read_csv_error` | pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 8, saw 2 | error | computed | local run | pd.read_csv('co2_mm_mlo.csv') without comment='#' (machine check, expected failure 2) |
+| `run.pandas_read_csv_error` | pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 9, saw 2 | error | computed | local run | pd.read_csv('co2_mm_mlo.csv') without comment='#' (machine check, expected failure 2) |
 | `ice.bytes` | 2352 | bytes | computed | `N_12_extent_v4.0.csv` | size of the cached file |
 | `ice.header` | year, mo,source_dataset, region, extent,   area | text | computed | `N_12_extent_v4.0.csv` | header verbatim |
 | `ice.fieldnames_plain` | ["year", " mo", "source_dataset", " region", " extent", "   area"] | text | computed | `N_12_extent_v4.0.csv` | csv.DictReader(f).fieldnames |
@@ -198,8 +199,8 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/` (outside the repository).
 | `ice.years_apart` | 38.0 | years | computed | `N_12_extent_v4.0.csv` | centre of 2016-2025 minus centre of 1978-1987 |
 | `ice.per_decade` | -0.42 | million km² per decade | computed | `N_12_extent_v4.0.csv` | difference / 38 years × 10 |
 | `ice.year_extent` | {"1978": 13.67, "1979": 13.34, "1980": 13.59, "1981": 13.34, "1982": 13.64, "1983": 13.3, "1984": 12.99, "1985": 13.05, "1986": 13.22, "1987": -9999.0, "1988": 13.63, "1989": 13.39, "1990": 13.11, "1991": 12.95, "1992": 13.41, "1993": 13.32, "1994": 13.27, … | million km² | computed | `N_12_extent_v4.0.csv` | December extent by year |
-| `ch4.bytes` | 24069 | bytes | computed | `ch4_mm_gl.csv` | size of the cached file |
-| `ch4.hash_lines` | 45 | lines | computed | `ch4_mm_gl.csv` | lines starting with # |
+| `ch4.bytes` | 24097 | bytes | computed | `ch4_mm_gl.csv` | size of the cached file |
+| `ch4.hash_lines` | 46 | lines | computed | `ch4_mm_gl.csv` | lines starting with # |
 | `ch4.header` | year,month,decimal,average,average_unc,trend,trend_unc | text | computed | `ch4_mm_gl.csv` | header verbatim |
 | `ch4.blank_after_header` | True | bool | computed | `ch4_mm_gl.csv` | the line after the header is empty |
 | `ch4.rows` | 518 | months | computed | `ch4_mm_gl.csv` | data rows |
@@ -229,9 +230,12 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/` (outside the repository).
 | `pub.nsidc_terms` | As a condition of using these data, you must cite the use of this data set. | text | published | https://nsidc.org/data/g02135/versions/4 | NSIDC terms of use for G02135 v4 |
 | `pub.nsidc_version` | Sea Ice Index, Version 4 (G02135), DOI 10.7265/a98x-0f50 | text | published | https://nsidc.org/data/g02135/versions/4 | data set and version |
 | `pub.uproot_pypi` | 5.7.9; BSD-3-Clause; requires Python >=3.10; needs awkward>=2.8.2, cramjam>=2.5.0, fsspec!=2026.2.0, numpy, packaging, xxhash | text | published | https://pypi.org/pypi/uproot/json | PyPI JSON of uproot (not conda-forge) |
-| `pub.uproot_conda_forge` | — | text | UNVERIFIED | https://api.anaconda.org/package/conda-forge/uproot | version and dependencies on conda-forge; `conda install uproot --dry-run` |
-| `cern.record_6004` | — | record fields | UNVERIFIED | https://opendata.cern.ch/api/records/6004 | CMS Open Data record 6004 |
-| `cern.record_30522` | — | record fields | UNVERIFIED | https://opendata.cern.ch/api/records/30522 | CMS Open Data record 30522 |
+| `pub.uproot_conda_forge` | 5.7.9 (noarch); depends on python >=3.10, awkward >=2.4.6, cramjam >=2.5.0, python-xxhash, numpy, fsspec !=2026.2.0, packaging, typing_extensions >=4.1.0 | text | published | https://api.anaconda.org/package/conda-forge/uproot | version and dependencies on conda-forge (api.anaconda.org, latest_version and its file's depends) |
+| `conda.python_only_env` | 23 packages, python 3.14.11 and pip 26.3.1 among them | text | computed | local run | micromamba 2.3.3 create --dry-run -c conda-forge --override-channels python=3.14 (linux-64) |
+| `conda.uproot_adds` | 21 packages, 29.5 MB to download (linux-64): uproot 5.7.9, awkward 2.15.1, awkward-cpp, cramjam, fsspec, numpy 2.5.5, packaging, python-xxhash, xxhash, typing_extensions, importlib-metadata, zipp, lazy-importer, libblas, libcblas, liblapack, libopenblas, li… | text | computed | local run | the same dry run with uproot added, minus the Python-only list; sizes of the added packages summed |
+| `cern.nanoaod_uproot` | uproot named | text | published | https://opendata.cern.ch/docs/cms-getting-started-nanoaod | CMS's getting-started page for NanoAOD names uproot |
+| `cern.record_6004` | {"title": "/DoubleMuParked/Run2012B-22Jan2013-v1/AOD", "doi": "10.7483/OPENDATA.CMS.YLIC.86ZZ", "events": 29308627, "files": 2279, "bytes": 8650555403090, "licence": "CC0-1.0", "release": "CMSSW_5_3_7_patch5", "analysis_release": "CMSSW_5_3_32", "container"… | record fields | published | https://opendata.cern.ch/api/records/6004 | CMS Open Data record 6004 |
+| `cern.record_30522` | {"title": "/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD", "doi": "10.7483/OPENDATA.CMS.ZQS3.LGLP", "events": 45235604, "files": 29, "bytes": 42213844893, "licence": "CC0-1.0", "release": "CMSSW_10_6_26"} | record fields | published | https://opendata.cern.ch/api/records/30522 | CMS Open Data record 30522 |
 
 ## Disagrees with the brief
 
@@ -239,10 +243,48 @@ Each number whose value here differs from the brief's (or that could not be chec
 
 | Name | Here | Brief | Note |
 |--|--|--|--|
-| `co2.line_least_squares_per_decade` | 16.72 | 16.0 | computed |
-| `pub.quote_sicp_year` | — | 1985 | the preface page opened today shows no year; 1985 (first edition) is not confirmed by a page read today. |
-| `cern.record_6004` | — | {"title": "/DoubleMuParked/Run2012B-22Jan2013-v1/AOD", "doi": "10.7483/OPENDATA.CMS.YLIC.86ZZ", "events": 29308627, "files": 2279, "bytes": 8650555403090, "licence": "CC0-1.0", "release": "CMSSW_5_3_7_patch5", "analysis_release": "CMSSW_5_3_32", "container"… | UNVERIFIED: opendata.cern.ch answered 504 all session. |
-| `cern.record_30522` | — | {"title": "/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD", "doi": "10.7483/OPENDATA.CMS.ZQS3.LGLP", "events": 45235604, "files": 29, "bytes": 42213844893, "licence": "CC0-1.0", "release": "CMSSW_10_6_26"} | UNVERIFIED: opendata.cern.ch answered 504 all session. |
+| `co2.bytes` | 38894 | 38821 | computed |
+| `co2.lines` | 867 | 865 | computed |
+| `co2.hash_lines` | 41 | 40 | computed |
+| `co2.header_line` | 42 | 41 | computed |
+| `co2.rows` | 825 | 824 | computed |
+| `co2.lines_sum` | 41 + 1 + 825 = 867 | 40 + 1 + 824 = 865 | computed |
+| `co2.file_creation` | File Creation: Wed Dec 16 14:31:02 2026 | File Creation: Thu Nov 19 14:14:34 2026 | computed |
+| `co2.first_row` | March 1958, 315.71 ppm, line 43 | March 1958, 315.71 ppm, line 42 | computed |
+| `co2.last_row` | November 2026, 429.18 ppm | October 2026, 426.69 ppm | computed |
+| `co2.last_row_sdev` | 0.55 | 0.35 | computed |
+| `co2.header_mark_rule_lines` | [33, 35] | [32, 34] | computed |
+| `co2.sheet_sdev_range` | G43:G867 | G42:G865 | computed |
+| `co2.sdev.sum_all` | -1638.2 | -1638.73 | computed |
+| `co2.sdev.count_without_marks` | 629 | 628 | computed |
+| `co2.line_jan_1974` | 233 | 232 | computed |
+| `co2.line_dec_1974` | 244 | 243 | computed |
+| `co2.lines_before_jan_1974` | 41 + 1 + 10 + 15 × 12 = 232 | 40 + 1 + 10 + 15 × 12 = 231 | computed |
+| `co2.falls.1` | [306, 824] | [306, 823] | computed |
+| `co2.falls.6` | [369, 819] | [368, 818] | computed |
+| `co2.falls.12` | [8, 813] | [8, 812] | computed |
+| `co2.falls.24` | [1, 801] | [1, 800] | computed |
+| `co2.trail12.points` | 814 | 813 | computed |
+| `co2.trail12.last` | 429.09 (to November 2026) | 428.87 (to October 2026) | computed |
+| `co2.trail12.min_max` | [315.37, 429.09] | [315.37, 428.87] | computed |
+| `co2.divmod_12` | [68, 9] | [68, 8] | computed |
+| `co2.calendar` | 10 + 67 × 12 + 11 = 825 | 10 + 67 × 12 + 10 = 824 | computed |
+| `co2.decade_months_1950s_2020s` | [22, 83] | [22, 82] | computed |
+| `co2.decade_rise_2010s_2020s` | 21.13 | 21.04 | computed |
+| `co2.line_first_last_per_decade` | 16.52 | 16.18 | computed |
+| `co2.line_least_squares_per_decade` | 16.73 | 16.0 | computed |
+| `run.rise_py` | 825 8.64 26.34 | 824 8.64 26.34 | computed |
+| `run.sdev_mean_py` | 629 0.51 | 628 0.51 | computed |
+| `run.sdev_mean_no_if` | 825 -1.99 | 824 -1.99 | computed |
+| `run.count_lines_py` | 867 41 825 | 865 40 824 | computed |
+| `run.sdev_dictreader` | ["825 -1.99", "629 0.51"] | ["824 -1.99", "628 0.51"] | a run prints this; the slide's comment must follow the run. |
+| `run.s25` | 867 | 865 | computed |
+| `run.s26_step1` | 826 | 825 | computed |
+| `run.s26_step3` | 825 | 824 | computed |
+| `run.s28` | 825 [1958, 315.71, -9.99] [2026, 429.18, 0.55] | 824 [1958, 315.71, -9.99] [2026, 426.69, 0.35] | computed |
+| `run.pandas_read_csv_error` | pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 9, saw 2 | pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 8, saw 2 | computed |
+| `ch4.hash_lines` | 46 | 45 | computed |
+| `pub.quote_sicp_year` | — | 1985 | the preface page opened today shows no year; Wikipedia (read 21 Dec 2026) says MIT Press published the first edition in 1984; the deck names the book and its first edition's preface, no year. |
 
 ## Notes
 
@@ -251,6 +293,6 @@ Each number whose value here differs from the brief's (or that could not be chec
 - Slide 3 note "since the 2022 eruption seven months come from Maunakea": the header says December 2022 to 4 July 2023, i.e. seven full months (December to June) and four days of July.
 - CH₄ fallback: the header says "A default value (-9.9) indicates the uncertainty has not yet been calculated", while the rows hold `-9.99`; the seminar page should quote the rows, not the header.
 - `sum()` against the loop (slide 22): Python 3.12+ adds floats in `sum` with compensation, so `sum` and the loop can differ in the last digit; both values are recorded.
-- The machine check's straight line: "about 16 ppm per decade (first to last row: 16.18)"; the least-squares line through all 824 months is recorded beside it (`co2.line_least_squares_per_decade`).
+- The machine check's straight line: "about 16 ppm per decade (first to last row: 16.18)"; the least-squares line through all months is recorded beside it (`co2.line_least_squares_per_decade`).
 - Paths: this script and JSON follow the task (`figures/src/data2027/`, `lectures/content/data2027/p4.json`, `p4_co2.json`), not the brief's `figures/src/p04_data.py` → `public/data/p04_co2.json`; the build decides which one the deck reads.
-- uproot on conda-forge (version, dependencies, `conda install uproot --dry-run`) and the contents of a new `python=3.14` environment were not recorded: api.anaconda.org timed out and then answered 503; the PyPI metadata is recorded instead.
+- uproot on conda-forge and the dry runs: read and run on 21 Dec 2026 (api.anaconda.org; micromamba 2.3.3 on linux-64, conda-forge only); the counts differ on macOS and Windows.

@@ -1,7 +1,7 @@
 {
  "_about": {
   "deck": "04-python-and-environments",
-  "checked_on": "2026-12-17",
+  "checked_on": "2026-12-21",
   "script": "figures/src/data2027/p4_04_python_and_environments.py",
   "cache": "~/claude_sessions/data-cache/course2027/p4",
   "python": "3.14.4",
@@ -9,8 +9,8 @@
    "co2_mm_mlo": {
     "address": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
     "file": "co2_mm_mlo.csv",
-    "sha256": "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16",
-    "bytes": 38821,
+    "sha256": "6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6",
+    "bytes": 38894,
     "terms": "File header: \"These data are made freely available to the public and the scientific community ... To ensure that GML receives fair credit for their work please include relevant citation text in publications.\" Citation asked on gml.noaa.gov/ccgg/trends/data.html: \"Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/).\""
    },
    "n_12_extent": {
@@ -23,20 +23,20 @@
    "ch4_mm_gl": {
     "address": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
     "file": "ch4_mm_gl.csv",
-    "sha256": "99218fb2f7076a93bef01dc7ef3c95aac14d774ca14bbd3b7b1fc5cc07a61dac",
-    "bytes": 24069,
+    "sha256": "d3c7dd3557720cc08d069b6ee10e223b955a86c741e4cead06bf301d3d775e2c",
+    "bytes": 24097,
     "terms": "Same NOAA GML header as the CO2 file (\"made freely available to the public and the scientific community\"; citation asked)."
    }
   }
  },
  "co2.bytes": {
-  "value": 38821,
+  "value": 38894,
   "unit": "bytes",
   "how": "size of the cached file",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 38821,
-  "agrees": true
+  "agrees": false
  },
  "co2.crlf": {
   "value": false,
@@ -48,38 +48,38 @@
   "agrees": true
  },
  "co2.lines": {
-  "value": 865,
+  "value": 867,
   "unit": "lines",
   "how": "lines of the file",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 865,
-  "agrees": true
+  "agrees": false
  },
  "co2.hash_lines": {
-  "value": 40,
+  "value": 41,
   "unit": "lines",
   "how": "lines starting with #",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 40,
-  "agrees": true
+  "agrees": false
  },
  "co2.hash_lines_contiguous": {
   "value": true,
   "unit": "bool",
-  "how": "the # lines are lines 1-40",
+  "how": "the # lines are the first lines of the file",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed"
  },
  "co2.header_line": {
-  "value": 41,
+  "value": 42,
   "unit": "line number",
   "how": "line that starts with 'year'",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 41,
-  "agrees": true
+  "agrees": false
  },
  "co2.header": {
   "value": "year,month,decimal date,average,deseasonalized,ndays,sdev,unc",
@@ -91,31 +91,31 @@
   "agrees": true
  },
  "co2.rows": {
-  "value": 824,
+  "value": 825,
   "unit": "rows",
   "how": "data lines (not # and not the header)",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 824,
-  "agrees": true
+  "agrees": false
  },
  "co2.lines_sum": {
-  "value": "40 + 1 + 824 = 865",
+  "value": "41 + 1 + 825 = 867",
   "unit": "text",
   "how": "# lines + header + rows",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": "40 + 1 + 824 = 865",
-  "agrees": true
+  "agrees": false
  },
  "co2.file_creation": {
-  "value": "File Creation: Thu Nov 19 14:14:34 2026",
+  "value": "File Creation: Wed Dec 16 14:31:02 2026",
   "unit": "text",
   "how": "the header's creation line",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": "File Creation: Thu Nov 19 14:14:34 2026",
-  "agrees": true
+  "agrees": false
  },
  "co2.first_row_verbatim": {
   "value": "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99",
@@ -127,31 +127,31 @@
   "agrees": true
  },
  "co2.first_row": {
-  "value": "March 1958, 315.71 ppm, line 42",
+  "value": "March 1958, 315.71 ppm, line 43",
   "unit": "text",
   "how": "first data row",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": "March 1958, 315.71 ppm, line 42",
-  "agrees": true
+  "agrees": false
  },
  "co2.last_row": {
-  "value": "October 2026, 426.69 ppm",
+  "value": "November 2026, 429.18 ppm",
   "unit": "text",
   "how": "last data row",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": "October 2026, 426.69 ppm",
-  "agrees": true
+  "agrees": false
  },
  "co2.last_row_sdev": {
-  "value": 0.35,
+  "value": 0.55,
   "unit": "ppm",
   "how": "sdev of the last row",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 0.35,
-  "agrees": true
+  "agrees": false
  },
  "co2.lowest_month": {
   "value": "312.42 ppm (October 1958)",
@@ -311,6 +311,21 @@
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed"
  },
+ "co2.header_mark_rule_lines": {
+  "value": [
+   33,
+   35
+  ],
+  "unit": "line numbers",
+  "how": "first and last line of the header's rule for the marks",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   32,
+   34
+  ],
+  "agrees": false
+ },
  "co2.header_lines_32_34": {
   "value": [
    "# Missing months have been interpolated, for NOAA data indicated by negative stdev",
@@ -318,7 +333,7 @@
    "# so that they are also indicated by negative numbers"
   ],
   "unit": "text",
-  "how": "lines 32-34 verbatim",
+  "how": "the header's rule for the marks, verbatim",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": [
@@ -336,7 +351,7 @@
    "# Maunakea Observatories, approximately 21 miles north of the Mauna Loa Observatory."
   ],
   "unit": "text",
-  "how": "lines 36-39 verbatim (the eruption note)",
+  "how": "lines 37-40 verbatim (the eruption note)",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed"
  },
@@ -347,7 +362,7 @@
    "# Scripps website (scrippsco2.ucsd.edu)."
   ],
   "unit": "text",
-  "how": "lines 25-27 verbatim (who made the data before May 1974)",
+  "how": "lines 26-28 verbatim (who made the data before May 1974)",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed"
  },
@@ -356,14 +371,15 @@
    "# These data are made freely available to the public and the scientific",
    "# community in the belief that their wide dissemination will lead to",
    "# greater understanding and new scientific insights. To ensure that GML",
-   "# receives fair credit for their work please include relevant citation",
-   "# text in publications. We encourage users to contact the data providers,",
-   "# who can provide detailed information about the measurements and",
-   "# scientific insight.  In cases where the data are central to a",
-   "# publication, coauthorship for data providers may be appropriate."
+   "# and partner labs (INSTAAR) receive fair credit for their work",
+   "# please include relevant citation text in publications. We encourage",
+   "# users to contact the data providers, who can provide detailed",
+   "# information about the measurements and scientific insight.  In cases",
+   "# where the data are central to a publication, coauthorship for data",
+   "# providers may be appropriate."
   ],
   "unit": "text",
-  "how": "lines 4-11 verbatim (USE OF NOAA GML DATA)",
+  "how": "lines 4-12 verbatim (USE OF NOAA GML DATA)",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed"
  },
@@ -377,13 +393,13 @@
   "agrees": true
  },
  "co2.sheet_sdev_range": {
-  "value": "G42:G865",
+  "value": "G43:G867",
   "unit": "cells",
   "how": "first and last data line, column G",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": "G42:G865",
-  "agrees": true
+  "agrees": false
  },
  "co2.sdev.average_all": {
   "value": -1.99,
@@ -395,13 +411,13 @@
   "agrees": true
  },
  "co2.sdev.sum_all": {
-  "value": -1638.73,
+  "value": -1638.2,
   "unit": "ppm",
   "how": "sum of all sdev cells",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": -1638.73,
-  "agrees": true
+  "agrees": false
  },
  "co2.sdev.mean_without_marks": {
   "value": 0.51,
@@ -413,13 +429,13 @@
   "agrees": true
  },
  "co2.sdev.count_without_marks": {
-  "value": 628,
+  "value": 629,
   "unit": "rows",
   "how": "rows with sdev >= 0",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 628,
-  "agrees": true
+  "agrees": false
  },
  "co2.sdev.range_without_marks": {
   "value": [
@@ -437,31 +453,31 @@
   "agrees": true
  },
  "co2.line_jan_1974": {
-  "value": 232,
+  "value": 233,
   "unit": "line number",
   "how": "file line of January 1974",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 232,
-  "agrees": true
+  "agrees": false
  },
  "co2.line_dec_1974": {
-  "value": 243,
+  "value": 244,
   "unit": "line number",
   "how": "file line of December 1974",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 243,
-  "agrees": true
+  "agrees": false
  },
  "co2.lines_before_jan_1974": {
-  "value": "40 + 1 + 10 + 15 × 12 = 231",
+  "value": "41 + 1 + 10 + 15 × 12 = 232",
   "unit": "text",
   "how": "# lines + header + 10 months of 1958 + 15 full years 1959-1973",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": "40 + 1 + 10 + 15 × 12 = 231",
-  "agrees": true
+  "agrees": false
  },
  "co2.lines_before_jan_1974_check": {
   "value": true,
@@ -1092,7 +1108,7 @@
  "co2.falls.1": {
   "value": [
    306,
-   823
+   824
   ],
   "unit": "[months falling, month-to-month steps]",
   "how": "trailing mean, window 1",
@@ -1102,12 +1118,12 @@
    306,
    823
   ],
-  "agrees": true
+  "agrees": false
  },
  "co2.falls.6": {
   "value": [
-   368,
-   818
+   369,
+   819
   ],
   "unit": "[months falling, steps]",
   "how": "trailing mean, window 6",
@@ -1117,12 +1133,12 @@
    368,
    818
   ],
-  "agrees": true
+  "agrees": false
  },
  "co2.falls.12": {
   "value": [
    8,
-   812
+   813
   ],
   "unit": "[months falling, steps]",
   "how": "trailing mean, window 12",
@@ -1132,12 +1148,12 @@
    8,
    812
   ],
-  "agrees": true
+  "agrees": false
  },
  "co2.falls.24": {
   "value": [
    1,
-   800
+   801
   ],
   "unit": "[months falling, steps]",
   "how": "trailing mean, window 24",
@@ -1147,16 +1163,16 @@
    1,
    800
   ],
-  "agrees": true
+  "agrees": false
  },
  "co2.trail12.points": {
-  "value": 813,
+  "value": 814,
   "unit": "points",
   "how": "12-month trailing means",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 813,
-  "agrees": true
+  "agrees": false
  },
  "co2.trail12.first": {
   "value": "315.37 (to February 1959)",
@@ -1168,18 +1184,18 @@
   "agrees": true
  },
  "co2.trail12.last": {
-  "value": "428.87 (to October 2026)",
+  "value": "429.09 (to November 2026)",
   "unit": "text",
   "how": "last 12-month trailing mean",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": "428.87 (to October 2026)",
-  "agrees": true
+  "agrees": false
  },
  "co2.trail12.min_max": {
   "value": [
    315.37,
-   428.87
+   429.09
   ],
   "unit": "ppm",
   "how": "lowest and highest point of the 12-month line",
@@ -1189,12 +1205,12 @@
    315.37,
    428.87
   ],
-  "agrees": true
+  "agrees": false
  },
  "co2.divmod_12": {
   "value": [
    68,
-   8
+   9
   ],
   "unit": "[rows of 12, left over]",
   "how": "824 // 12, 824 % 12",
@@ -1204,7 +1220,7 @@
    68,
    8
   ],
-  "agrees": true
+  "agrees": false
  },
  "co2.divmod_check": {
   "value": true,
@@ -1214,13 +1230,13 @@
   "status": "computed"
  },
  "co2.calendar": {
-  "value": "10 + 67 × 12 + 10 = 824",
+  "value": "10 + 67 × 12 + 11 = 825",
   "unit": "text",
   "how": "months of 1958, full years, months of 2026",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": "10 + 67 × 12 + 10 = 824",
-  "agrees": true
+  "agrees": false
  },
  "co2.rise_six_decades": {
   "value": [
@@ -1254,7 +1270,7 @@
    "1990s": 120,
    "2000s": 120,
    "2010s": 120,
-   "2020s": 82
+   "2020s": 83
   },
   "unit": "months",
   "how": "rows per year // 10 * 10",
@@ -1264,7 +1280,7 @@
  "co2.decade_months_1950s_2020s": {
   "value": [
    22,
-   82
+   83
   ],
   "unit": "months",
   "how": "months in the 1950s and the 2020s",
@@ -1274,7 +1290,7 @@
    22,
    82
   ],
-  "agrees": true
+  "agrees": false
  },
  "co2.decade_rise_1950s_1960s": {
   "value": 4.64,
@@ -1286,25 +1302,25 @@
   "agrees": true
  },
  "co2.decade_rise_2010s_2020s": {
-  "value": 21.04,
+  "value": 21.13,
   "unit": "ppm",
   "how": "mean of the 2020s rows - mean of the 2010s rows",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 21.04,
-  "agrees": true
+  "agrees": false
  },
  "co2.line_first_last_per_decade": {
-  "value": 16.18,
+  "value": 16.52,
   "unit": "ppm per decade",
   "how": "(last average - first average) / (last decimal date - first decimal date) × 10",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 16.18,
-  "agrees": true
+  "agrees": false
  },
  "co2.line_least_squares_per_decade": {
-  "value": 16.72,
+  "value": 16.73,
   "unit": "ppm per decade",
   "how": "least-squares slope of average on decimal date, all 824 months, × 10 (one straight line through all months)",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
@@ -1610,31 +1626,31 @@
   "status": "computed"
  },
  "run.rise_py": {
-  "value": "824 8.64 26.34",
+  "value": "825 8.64 26.34",
   "unit": "output",
   "how": "python rise.py in a temp folder with co2.py of brief 2.1",
   "source": "local run",
   "status": "computed",
   "brief": "824 8.64 26.34",
-  "agrees": true
+  "agrees": false
  },
  "run.sdev_mean_py": {
-  "value": "628 0.51",
+  "value": "629 0.51",
   "unit": "output",
   "how": "python sdev_mean.py",
   "source": "local run",
   "status": "computed",
   "brief": "628 0.51",
-  "agrees": true
+  "agrees": false
  },
  "run.sdev_mean_no_if": {
-  "value": "824 -1.99",
+  "value": "825 -1.99",
   "unit": "output",
   "how": "sdev_mean.py with the two lines of the if taken out",
   "source": "local run",
   "status": "computed",
   "brief": "824 -1.99",
-  "agrees": true
+  "agrees": false
  },
  "run.cycle_py": {
   "value": [
@@ -1652,18 +1668,18 @@
   "agrees": true
  },
  "run.count_lines_py": {
-  "value": "865 40 824",
+  "value": "867 41 825",
   "unit": "output",
   "how": "seminar showcase 4, three counters",
   "source": "local run",
   "status": "computed",
   "brief": "865 40 824",
-  "agrees": true
+  "agrees": false
  },
  "run.sdev_dictreader": {
   "value": [
-   "824 -1.99",
-   "628 0.51"
+   "825 -1.99",
+   "629 0.51"
   ],
   "unit": "output lines",
   "how": "seminar showcase 5 with csv.DictReader on the non-# lines, without and with the if",
@@ -1673,7 +1689,7 @@
    "824 -1.99",
    "628 0.51"
   ],
-  "agrees": true
+  "agrees": false
  },
  "run.traceback_case1": {
   "value": "Traceback (most recent call last):\n  File \"…/rise.py\", line 3, in <module>\n    rows = co2.read_rows(\"co2_mm_mlo.csv\")\n  File \"…/co2.py\", line 9, in read_rows\n    rows.append([int(parts[0]), float(parts[3]), float(parts[6])])\n                 ~~~^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'year'",
@@ -1703,13 +1719,13 @@
   "agrees": true
  },
  "run.s25": {
-  "value": "865",
+  "value": "867",
   "unit": "output",
   "how": "slide 25: lines counted",
   "source": "local run",
   "status": "computed",
   "brief": "865",
-  "agrees": true
+  "agrees": false
  },
  "run.s25_first_line": {
   "value": "# --------------------------------------------------------------------",
@@ -1719,13 +1735,13 @@
   "status": "computed"
  },
  "run.s26_step1": {
-  "value": "825",
+  "value": "826",
   "unit": "output",
   "how": "slide 26 step 1",
   "source": "local run",
   "status": "computed",
   "brief": "825",
-  "agrees": true
+  "agrees": false
  },
  "run.s26_step2": {
   "value": "ERROR ValueError: invalid literal for int() with base 10: 'year'",
@@ -1737,22 +1753,22 @@
   "agrees": true
  },
  "run.s26_step3": {
-  "value": "824",
+  "value": "825",
   "unit": "output",
   "how": "slide 26 step 3",
   "source": "local run",
   "status": "computed",
   "brief": "824",
-  "agrees": true
+  "agrees": false
  },
  "run.s28": {
-  "value": "824 [1958, 315.71, -9.99] [2026, 426.69, 0.35]",
+  "value": "825 [1958, 315.71, -9.99] [2026, 429.18, 0.55]",
   "unit": "output",
   "how": "slide 28",
   "source": "local run",
   "status": "computed",
   "brief": "824 [1958, 315.71, -9.99] [2026, 426.69, 0.35]",
-  "agrees": true
+  "agrees": false
  },
  "run.s33_raw": {
   "value": [
@@ -1774,13 +1790,13 @@
   "agrees": true
  },
  "run.pandas_read_csv_error": {
-  "value": "pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 8, saw 2",
+  "value": "pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 9, saw 2",
   "unit": "error",
   "how": "pd.read_csv('co2_mm_mlo.csv') without comment='#' (machine check, expected failure 2)",
   "source": "local run",
   "status": "computed",
   "brief": "pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 8, saw 2",
-  "agrees": true
+  "agrees": false
  },
  "ice.bytes": {
   "value": 2352,
@@ -2070,20 +2086,20 @@
   "status": "computed"
  },
  "ch4.bytes": {
-  "value": 24069,
+  "value": 24097,
   "unit": "bytes",
   "how": "size of the cached file",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
   "status": "computed"
  },
  "ch4.hash_lines": {
-  "value": 45,
+  "value": 46,
   "unit": "lines",
   "how": "lines starting with #",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
   "status": "computed",
   "brief": 45,
-  "agrees": true
+  "agrees": false
  },
  "ch4.header": {
   "value": "year,month,decimal,average,average_unc,trend,trend_unc",
@@ -2371,20 +2387,52 @@
   "quote": "info.version 5.7.9; info.requires_dist ['awkward>=2.8.2', 'cramjam>=2.5.0', 'fsspec!=2026.2.0', 'numpy', 'packaging', 'xxhash', ...extras]"
  },
  "pub.uproot_conda_forge": {
-  "value": null,
+  "value": "5.7.9 (noarch); depends on python >=3.10, awkward >=2.4.6, cramjam >=2.5.0, python-xxhash, numpy, fsspec !=2026.2.0, packaging, typing_extensions >=4.1.0",
   "unit": "text",
-  "how": "version and dependencies on conda-forge; `conda install uproot --dry-run`",
+  "how": "version and dependencies on conda-forge (api.anaconda.org, latest_version and its file's depends)",
   "source": "https://api.anaconda.org/package/conda-forge/uproot",
-  "status": "UNVERIFIED",
-  "quote": "api.anaconda.org timed out (60 s) and then answered 503 on 17 Dec 2026; the brief marks it 'at build'."
+  "status": "published",
+  "quote": "latest_version 5.7.9; noarch/uproot-5.7.9-pyhc364b38_0.conda depends ['python >=3.10', 'awkward >=2.4.6', 'cramjam >=2.5.0', 'python-xxhash', 'numpy', 'fsspec !=2026.2.0', 'packaging', 'typing_extensions >=4.1.0']"
+ },
+ "conda.python_only_env": {
+  "value": "23 packages, python 3.14.11 and pip 26.3.1 among them",
+  "unit": "text",
+  "how": "micromamba 2.3.3 create --dry-run -c conda-forge --override-channels python=3.14 (linux-64)",
+  "source": "local run",
+  "status": "computed"
+ },
+ "conda.uproot_adds": {
+  "value": "21 packages, 29.5 MB to download (linux-64): uproot 5.7.9, awkward 2.15.1, awkward-cpp, cramjam, fsspec, numpy 2.5.5, packaging, python-xxhash, xxhash, typing_extensions, importlib-metadata, zipp, lazy-importer, libblas, libcblas, liblapack, libopenblas, libgfortran, libgfortran5, libstdcxx, _x86_64-microarch-level",
+  "unit": "text",
+  "how": "the same dry run with uproot added, minus the Python-only list; sizes of the added packages summed",
+  "source": "local run",
+  "status": "computed"
+ },
+ "cern.nanoaod_uproot": {
+  "value": "uproot named",
+  "unit": "text",
+  "how": "CMS's getting-started page for NanoAOD names uproot",
+  "source": "https://opendata.cern.ch/docs/cms-getting-started-nanoaod",
+  "status": "published",
+  "quote": "... interpreting ROOT file formats are found in the Scikit-HEP project (particularly uproot and awkward)."
  },
  "cern.record_6004": {
-  "value": null,
+  "value": {
+   "title": "/DoubleMuParked/Run2012B-22Jan2013-v1/AOD",
+   "doi": "10.7483/OPENDATA.CMS.YLIC.86ZZ",
+   "events": 29308627,
+   "files": 2279,
+   "bytes": 8650555403090,
+   "licence": "CC0-1.0",
+   "release": "CMSSW_5_3_7_patch5",
+   "analysis_release": "CMSSW_5_3_32",
+   "container": "cmssw_5_3_32-slc6_amd64_gcc472"
+  },
   "unit": "record fields",
   "how": "CMS Open Data record 6004",
   "source": "https://opendata.cern.ch/api/records/6004",
-  "status": "UNVERIFIED",
-  "quote": "opendata.cern.ch answered 504 Gateway Time-out to /api/records/6004, /api/records/30522, /record/6004 and / on 17 Dec 2026, eight tries over about ten minutes; not read today. The brief's values are kept as 'brief' only.",
+  "status": "published",
+  "quote": "date_created 2012, published 2017, 8TeV pp; distribution number_events 29308627, number_files 2279, size 8650555403090; license CC0-1.0; methodology 'Step: RECO Release: CMSSW_5_3_7_patch5 Global tag: FT_R_53_V18::All'; system_details release CMSSW_5_3_32, global_tag FT53_V21A_AN6, container_images docker.io/cmsopendata/cmssw_5_3_32-slc6_amd64_gcc472:latest",
   "brief": {
    "title": "/DoubleMuParked/Run2012B-22Jan2013-v1/AOD",
    "doi": "10.7483/OPENDATA.CMS.YLIC.86ZZ",
@@ -2396,15 +2444,23 @@
    "analysis_release": "CMSSW_5_3_32",
    "container": "cmssw_5_3_32-slc6_amd64_gcc472"
   },
-  "agrees": false
+  "agrees": true
  },
  "cern.record_30522": {
-  "value": null,
+  "value": {
+   "title": "/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD",
+   "doi": "10.7483/OPENDATA.CMS.ZQS3.LGLP",
+   "events": 45235604,
+   "files": 29,
+   "bytes": 42213844893,
+   "licence": "CC0-1.0",
+   "release": "CMSSW_10_6_26"
+  },
   "unit": "record fields",
   "how": "CMS Open Data record 30522",
   "source": "https://opendata.cern.ch/api/records/30522",
-  "status": "UNVERIFIED",
-  "quote": "opendata.cern.ch answered 504 Gateway Time-out to /api/records/6004, /api/records/30522, /record/6004 and / on 17 Dec 2026, eight tries over about ten minutes; not read today. The brief's values are kept as 'brief' only.",
+  "status": "published",
+  "quote": "date_created 2016, published 2024, 13TeV pp; number_events 45235604, number_files 29, size 42213844893; license CC0-1.0; methodology 'Step NANO Release: CMSSW_10_6_26 Global tag: 106X_dataRun2_v35'; system_details: 'NANOAOD datasets are in the ROOT tree format and their analysis does not require the use of CMSSW or CMS open data environments. They can be analysed with common ROOT and Python tools.'",
   "brief": {
    "title": "/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD",
    "doi": "10.7483/OPENDATA.CMS.ZQS3.LGLP",
@@ -2414,6 +2470,6 @@
    "licence": "CC0-1.0",
    "release": "CMSSW_10_6_26"
   },
-  "agrees": false
+  "agrees": true
  }
 }

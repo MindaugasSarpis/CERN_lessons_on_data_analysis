@@ -19,6 +19,16 @@
   /* The two colours that carry meaning (card-warning / card-success). */
   --warn: #fbbf24;
   --ok: #2dd4bf;
+  /* Series colours of figures and demos (2027; figures/src/style.py reads
+     them as C1 ... C6). --c1 is --accent; then coral, mint, violet, blue,
+     ochre: apart from each other and from --warn and --ok for protan and
+     deutan readers (figures/src/palette_check.py prints the distances). */
+  --c1: #7dd3fc;
+  --c2: #fb9584;
+  --c3: #8ff2b0;
+  --c4: #8a8cfe;
+  --c5: #62b4e4;
+  --c6: #c79412;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

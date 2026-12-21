@@ -49,8 +49,9 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | column | What one field of every row records, with its name and its unit. | Week 1 (2027), slide 27 |
 | command | A typed line: the program's name, then its options and arguments. | Week 3 (2027), slide 12 |
 | commit | A recorded version: every staged file, the commit before it, who, when and why. | [Lecture 6, slide 12](lectures/lecture_6.md) |
-| `conda` | A package manager and an environment manager: installs into one environment at a time. | [Lecture 4, slide 48](lectures/lecture_4.md) |
+| conda | A package manager that installs packages into one environment at a time. | [Lecture 4, slide 48](lectures/lecture_4.md); also Week 4 (2027), slide 43 |
 | `conda activate` | Puts an environment's folder first on `PATH` and its name in the prompt. | [Lecture 4, slide 49](lectures/lecture_4.md) |
+| condition | A test that is True or False; if runs its block only when it is True. | Week 4 (2027), slide 23 |
 | conditional probability | The share of the cases with $B$ in which $A$ happened: $P(A \mid B) = n(A \text{ and } B)/n(B)$. | [Lecture 8, slide 29](lectures/lecture_8.md) |
 | conflict | Two changes to the same line: Git shows both, and a person decides. | [Lecture 6, slide 6](lectures/lecture_6.md) |
 | continuous | Measured quantities that can take any value in a range: −4.4 °C, 2.5 m/s. | [Lecture 2, slide 22](lectures/lecture_2.md) |
@@ -93,8 +94,8 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | efficient work with data & files | Knowing which file is which: the one as received, never edited, apart from cleaned copies. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | encoding | The table from characters to bytes; UTF-8 is the usual one. | [Lecture 3, slide 36](lectures/lecture_3.md) |
-| environment | A folder with one Python and its packages; one per project. | [Lecture 4, slide 48](lectures/lecture_4.md); also [Lecture 5, slide 55](lectures/lecture_5.md) |
-| `environment.yml` | The file that lists the packages and the versions the code ran on. | [Lecture 1, slide 27](lectures/lecture_1.md); also [Lecture 4, slide 51](lectures/lecture_4.md), [Lecture 5, slide 56](lectures/lecture_5.md) |
+| environment | A folder with one Python and the packages installed for it; one per project. | [Lecture 4, slide 48](lectures/lecture_4.md); also [Lecture 5, slide 55](lectures/lecture_5.md), Week 4 (2027), slide 44 |
+| `environment.yml` | An environment written down: Python and its packages, to make it again on another computer. | [Lecture 1, slide 27](lectures/lecture_1.md); also [Lecture 4, slide 51](lectures/lecture_4.md), [Lecture 5, slide 56](lectures/lecture_5.md), Week 4 (2027), slide 47 |
 | error bar | ± one standard deviation around a value: √n for a count; about 2 repeats in 3 land inside. | [Lecture 7, slide 11](lectures/lecture_7.md); also [Lecture 8, slide 57](lectures/lecture_8.md), [Lecture 9, slide 55](lectures/lecture_9.md) |
 | error propagation | A ± carried through a calculation: a factor scales it; for a difference, $\sigma_{x - y} = \sqrt{\sigma_x^2 + \sigma_y^2}$. | [Lecture 8, slide 80](lectures/lecture_8.md) |
 | exit status | The number a program ends with: 0 for success; $? holds the last one. | [Lecture 4, slide 63](lectures/lecture_4.md); also Week 3 (2027), slide 48 |
@@ -114,7 +115,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | `for` | Runs the block below it once for each item: `for t in temps:`. | [Lecture 5, slide 22](lectures/lecture_5.md) |
 | fork | Your own copy of someone else's repository on GitHub; you may push to it. | [Lecture 6, slide 56](lectures/lecture_6.md) |
 | FPGA | Field-programmable gate array: logic blocks wired by a loaded file into one computation, with the same delay every time. | [Lecture 9, slide 18](lectures/lecture_9.md) |
-| function | A step written once with `def`, called by its name; `return` hands the result back. | [Lecture 5, slide 33](lectures/lecture_5.md) |
+| function | Steps written once with def and called by name; return hands the result back. | [Lecture 5, slide 33](lectures/lecture_5.md); also Week 4 (2027), slide 30 |
 
 ## G
 
@@ -183,12 +184,13 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | library | Modules someone else wrote and tested, such as `statistics` and `math`, used with `import`. | [Lecture 5, slide 42](lectures/lecture_5.md) |
 | licence | What may be done with a file, by whom, on what conditions. | Week 1 (2027), slide 51 |
 | lie factor | The effect a figure shows ÷ the effect in its data (Tufte); honest between 0.95 and 1.05. | [Lecture 7, slide 26](lectures/lecture_7.md) |
-| `list` | Values in order, in square brackets; each has a position, counted from 0. | [Lecture 5, slide 13](lectures/lecture_5.md) |
+| list | Values in order, in square brackets; each has a position, counted from 0. | [Lecture 5, slide 13](lectures/lecture_5.md); also Week 4 (2027), slide 13 |
 | LLM | A large language model: a program that predicts the next piece of text, learned from a very large text. | Week 1 (2027), slide 41 |
 | logarithmic axis | An axis on which each mark is ten times the one below. | [Lecture 8, slide 27](lectures/lecture_8.md); also Week 2 (2027), slide 41 |
 | logarithmic scale | An axis with 1, 10, 100, 1000 equally far apart; it has no zero. | [Lecture 7, slide 60](lectures/lecture_7.md) |
 | logic gate | A few transistors that give one output bit from one or two input bits: AND, OR, NOT, XOR. | Week 2 (2027), slide 12 |
 | long-run mean | What very many years of the same climate would average to. | [Lecture 8, slide 3](lectures/lecture_8.md) |
+| loop | A block run once for each item: for value in values. | Week 4 (2027), slide 18 |
 | `ls` | Lists what is in the working directory, or in a named folder: `ls backup`. | [Lecture 3, slide 54](lectures/lecture_3.md) |
 
 ## M
@@ -204,14 +206,14 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | median | The middle value: half of the values lie below it, half above. | [Lecture 7, slide 36](lectures/lecture_7.md); also [Lecture 8, slide 22](lectures/lecture_8.md) |
 | memory | Numbered cells of bytes the CPU reads and writes while a program runs; emptied when the power goes. | Week 2 (2027), slide 25 |
 | merge | Joining two versions from one start; changes to different lines are joined without help. | [Lecture 6, slide 6](lectures/lecture_6.md) |
-| method | A function of an object's type, written after a dot: `line.split(",")`. | [Lecture 5, slide 16](lectures/lecture_5.md) |
+| method | A function of a value's type, written after a dot: line.split(","). | [Lecture 5, slide 16](lectures/lecture_5.md); also Week 4 (2027), slide 14 |
 | middle of each day | The value halfway between a day's lowest and highest reading: a common daily mean. | [Lecture 1, slide 6](lectures/lecture_1.md) |
 | minimum | The lowest value of S, where its slope is zero. | Week 10 (2027), slide 9 |
 | miss (residual) | Data minus model: dᵢ = yᵢ − f(xᵢ). | Week 10 (2027), slide 8 |
 | missing value | A cell with no value, marked by `-999`, `9999`, `NA` or left empty. | [Lecture 2, slide 17](lectures/lecture_2.md) |
 | `mkdir` | Makes a folder; prints nothing when it works. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | model | A formula with numbers left open: f(x) = a x + b. | [Lecture 9, slide 45](lectures/lecture_9.md); also Week 10 (2027), slide 7 |
-| module | A `.py` file of functions that scripts import, such as `weather.py`. | [Lecture 5, slide 38](lectures/lecture_5.md) |
+| module | A .py file of functions that a script imports. | [Lecture 5, slide 38](lectures/lecture_5.md); also Week 4 (2027), slide 38 |
 | mojibake | Garbled text: the right bytes read by the wrong table, `ą` shown as `Ä…`. | [Lecture 3, slide 41](lectures/lecture_3.md) |
 | `mv` | Moves a file; a new name in the same folder renames it. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 
@@ -219,6 +221,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
+| name | A word that refers to a value: total = 0 puts the name total on 0. | Week 4 (2027), slide 12 |
 | nominal | Categories with no order, such as cities or postcodes: counted, not averaged. | [Lecture 2, slide 22](lectures/lecture_2.md) |
 
 ## O
@@ -239,7 +242,8 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| package | Files with a name and a version, fetched from a repository such as conda-forge. | [Lecture 4, slide 46](lectures/lecture_4.md); also [Lecture 5, slide 49](lectures/lecture_5.md) |
+| package | Modules with a name and a version, installed together by a package manager. | [Lecture 4, slide 46](lectures/lecture_4.md); also [Lecture 5, slide 49](lectures/lecture_5.md), Week 4 (2027), slide 43 |
+| package channel | Where conda fetches packages from: conda-forge. | Week 4 (2027), slide 43 |
 | package manager | A program that installs a package and its dependencies by name: `brew`, `winget`, `conda`. | [Lecture 4, slide 47](lectures/lecture_4.md) |
 | parameter | A number a model leaves open, set by the data: μ, or a and b. | [Lecture 5, slide 33](lectures/lecture_5.md); also [Lecture 9, slide 45](lectures/lecture_9.md), Week 10 (2027), slide 7 |
 | parametrisation | Describing a thing by a set of numbers: a place by latitude and longitude. | [Lecture 2, slide 21](lectures/lecture_2.md) |
@@ -272,6 +276,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
+| rate | A change or a count per unit of time: 2.4 ppm a year, 40 million crossings a second. | Week 4 (2027), slide 32 |
 | `README.md` | The file that says what the project is and how to rebuild it. | [Lecture 1, slide 27](lectures/lecture_1.md); also [Lecture 2, slide 36](lectures/lecture_2.md) |
 | `rebuild.sh` | The script that rebuilds `data/processed/` and `results/` with one command. | [Lecture 1, slide 27](lectures/lecture_1.md) |
 | record | One dataset in a portal's catalogue, with a stable address, licence, files and description. | [Lecture 2, slide 32](lectures/lecture_2.md) |
@@ -286,6 +291,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | [Lecture 1, slide 27](lectures/lecture_1.md) |
 | `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | rule | One step written down: its input files, its output file and the script that makes it. | [Lecture 9, slide 83](lectures/lecture_9.md) |
+| running total | A sum kept up to date: each turn of a loop adds one value to it. | Week 4 (2027), slide 21 |
 
 ## S
 
@@ -330,11 +336,12 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | tidy table | One observation per row, one variable per column and one value per cell. | [Lecture 2, slide 23](lectures/lecture_2.md) |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | Week 10 (2027), slide 36 |
+| traceback | Python's report of an error: the lines it was running, the last one first to read at the bottom. | Week 4 (2027), slide 26 |
 | transistor | A switch with no moving parts, turned on and off by a voltage. | Week 2 (2027), slide 27 |
 | trigger | Electronics and a computer farm that choose which LHC collisions are kept. | [Lecture 2, slide 11](lectures/lecture_2.md); also [Lecture 9, slide 19](lectures/lecture_9.md) |
 | truth table | Every combination of a gate's inputs with its output. | Week 2 (2027), slide 12 |
 | two's complement | Negative numbers counted back from zero: in 4 bits, `1111` is −1. | [Lecture 3, slide 28](lectures/lecture_3.md) |
-| type | What a value is, `int`, `float`, `str` or `bool`; it decides what can be done. | [Lecture 5, slide 9](lectures/lecture_5.md) |
+| type | What a value is, int, float, str or bool; it decides what can be done with it. | [Lecture 5, slide 9](lectures/lecture_5.md); also Week 4 (2027), slide 15 |
 
 ## U
 
@@ -349,6 +356,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
+| value | One piece of data in a program: 315.71, "Vilnius", True. | Week 4 (2027), slide 12 |
 | variable | What one field of every row records, with its name and its unit. | [Lecture 5, slide 7](lectures/lecture_5.md); also Week 1 (2027), slide 39 |
 | variance | The mean squared distance from the mean: $s^2 = \frac{1}{N-1} \sum_{i=1}^{N} (x_i - \bar{x})^2$. | [Lecture 8, slide 19](lectures/lecture_8.md) |
 | vector | A picture stored as shapes (`.svg`, `.pdf`), sharp at any size; a raster (`.png`) stores pixels. | [Lecture 7, slide 88](lectures/lecture_7.md) |

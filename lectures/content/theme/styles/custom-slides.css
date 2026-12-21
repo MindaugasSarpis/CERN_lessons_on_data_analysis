@@ -206,6 +206,11 @@
   height: 100%;
 }
 
+/* 2027 decks put the figure first: then the figure takes the wide column. */
+.grid-side:has(> img.fig:first-child) {
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+}
+
 /* Content Spacing */
 .mt-xs { margin-top: 0.3rem; }
 .mt-sm { margin-top: 0.5rem; }

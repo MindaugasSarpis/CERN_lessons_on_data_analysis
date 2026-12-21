@@ -38,9 +38,42 @@ slide theme, drawn as a physics paper or a good scientific talk draws them:
   cyan is L 0.83 and every slot sits in 0.68-0.90, bright on near-black.
 - save() refuses a bitmap: an imshow, a rasterized artist or a filter embeds
   a PNG in the SVG, which blurs when the slide scales.
+
+The 2027 edition (design 6.5 of 17 Dec 2026). edition(2027) switches the two
+things that differ between the editions' modules, the default colour cycle
+and BAD; build.py calls it for a family pNN and edition(2026) for the others,
+so a 2026 family regenerates byte for byte as before:
+
+- Series colours C1 ... C6 (SERIES), read from the tokens --c1 ... --c6, so a
+  static figure, a demo and a slide name one colour by one token. C1 is the
+  course cyan (--accent); then coral, mint, violet, blue, ochre. The set
+  was chosen with the meaning colours on the same slide in mind: no series
+  colour may read as --warn (amber, a failure) or --ok (teal, a check
+  passed), which the 2026 cycle's orange, yellow, green and pink did.
+  figures/src/palette_check.py prints the distances (OKLab x 100, Machado
+  2009 for protan and deutan, on #050507): every pair of series >= 9.0,
+  every series against --warn >= 11.4, against --ok >= 8.0, against --dim
+  >= 8.1. CYCLE stays the 2026 cycle for the 2026 modules.
+- One colour for a failure, WARN (--warn), in figures, slides and demos
+  alike; OK is --ok. In a 2027 module BAD is WARN. The 47 figures of 2026
+  that mark a mistake with style.BAD keep their red (#f47069) until their
+  family is redrawn for 2027: beside the 2026 cycle's orange and yellow an
+  amber mark would not read.
+- panel_label(ax, text) is the only text above an axes: a short label at
+  the left end of the frame. The slide's title is the figure's title, so
+  save() refuses a suptitle and any axes title not made by panel_label
+  (LookError), as it refuses a bitmap. The 2026 figures that carry a title
+  are listed in legacy_titles.json and pass until they are redrawn; the list
+  only shrinks.
+- One diagram variant for box-and-arrow figures (Git, chains, hardware
+  blocks): diagram() and its helpers dbox, darrow, dtext, dcode, drawn in
+  slide pixels. Its face is the slides' sans, Space Grotesk, with Space
+  Mono for code: a diagram is read as part of the slide's text, a plot as a
+  figure of a paper (STIX).
 """
 import hashlib
 import json
+import math
 import os
 import re
 import tempfile
@@ -55,6 +88,8 @@ import matplotlib.image as mimage
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 from matplotlib.container import BarContainer
+from matplotlib.font_manager import FontProperties
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "lectures" / "content" / "public" / "figures"
@@ -68,6 +103,12 @@ TOKENS_FILE = ROOT / "lectures" / "content" / "theme" / "styles" / "tokens.css"
 # figsize their module gives them.
 SIZES_FILE = Path(__file__).resolve().parent / "sizes.json"
 SIZES = json.loads(SIZES_FILE.read_text()) if SIZES_FILE.exists() else {}
+# The 2026 figures that carry a suptitle or an axes title (recorded on 21 Dec
+# 2026 from every family). save() lets these names through; a name leaves the
+# list when its figure is redrawn without the title, and none is added.
+LEGACY_TITLES_FILE = Path(__file__).resolve().parent / "legacy_titles.json"
+LEGACY_TITLES = (set(json.loads(LEGACY_TITLES_FILE.read_text()))
+                 if LEGACY_TITLES_FILE.exists() else set())
 
 
 def _tokens(path: Path) -> dict:
@@ -90,8 +131,16 @@ FG2 = _T["fg-2"]       # secondary text that must still read on a projector
 DIM = _T["dim"]        # captions, de-emphasised marks
 ACCENT = _T["accent"]  # course cyan, the first series colour
 GRID = _over(_T["hair-strong"], BG)  # hairline grid: the slides' strong hairline
-BAD = "#f47069"        # 'wrong' highlight (What's Wrong panels)
+WARN = _T["warn"]      # a failure, a mistake, a value that is wrong
+OK = _T["ok"]          # a check that passed
+BAD_2026 = "#f47069"   # the 'wrong' highlight of the 2026 figures (What's Wrong panels)
+BAD = BAD_2026         # edition(2027) makes it WARN
+# The 2026 cycle, kept for the 2026 modules (their slides name its hues).
 CYCLE = [ACCENT, "#f8b64f", "#6edb98", "#e88bc0", "#8a9cfc", "#f1e075", "#e67502"]
+# The 2027 series colours, the tokens --c1 ... --c6 (see the docstring).
+C1, C2, C3, C4, C5, C6 = SERIES = [_T[f"c{k}"] for k in range(1, 7)]
+assert C1 == ACCENT, "tokens.css: --c1 is the course cyan, the value of --accent"
+assert len({*SERIES, WARN, OK, DIM, FG}) == 10, "tokens.css: a series colour repeats another"
 
 TICK_PT = 11           # tick labels; save() steps a crowded axis down to TICK_MIN_PT
 TICK_MIN_PT = 10       # the old size: no figure gets smaller ticks than before
@@ -219,7 +268,18 @@ def _register_fonts() -> None:
     _registered = True
 
 
-def use() -> None:
+def edition(year: int) -> None:
+    """What differs between the editions' modules: from 2027 the default
+    cycle is SERIES and BAD is WARN; before, CYCLE and the red of 2026."""
+    global BAD
+    new = year >= 2027
+    BAD = WARN if new else BAD_2026
+    mpl.rcParams["axes.prop_cycle"] = mpl.cycler(color=SERIES if new else CYCLE)
+
+
+def use(year: int = 2026) -> None:
+    """Set the course style; year is the edition of the module that draws
+    (see edition())."""
     _register_fonts()
     maxis.Axis._get_tick_label_size = _density_size
     mpl.rcParams.update({
@@ -271,6 +331,7 @@ def use() -> None:
         "svg.hashsalt": "cern-course",  # deterministic element ids across runs
         "figure.constrained_layout.use": True,
     })
+    edition(year)
 
 
 def new_fig(w: float = 7, h: float = 4.2):
@@ -290,6 +351,29 @@ def thousands(x: float, decimals: int = 0, *, group4: bool = False) -> str:
     return sign + whole + ("." + frac if frac else "")
 
 
+def signed(x: float, decimals: int = 2) -> str:
+    """A number with its sign always written, as a miss or a slope is:
+    signed(1.32) is '+1.32', signed(-0.954) is '−0.95', and a value that
+    rounds to zero is '0.00', without a sign."""
+    s = thousands(x, decimals)
+    return s if s.startswith(MINUS) or float(f"{abs(x):.{decimals}f}") == 0 else "+" + s
+
+
+def pm(value: float, sigma: float, *, sign: bool = False, sig: int = 2) -> str:
+    """A result with its uncertainty, the ± given to sig significant digits
+    (two, by the course's registry) and the value to the same decimal place,
+    a space on each side of ±: pm(0.3934, 0.0571, sign=True) is
+    '+0.393 ± 0.057', pm(8.0326, 0.2381) is '8.03 ± 0.24'."""
+    if not sigma > 0:
+        raise ValueError("pm: the uncertainty must be positive")
+    decimals = sig - 1 - math.floor(math.log10(sigma))
+    if float(f"{sigma:.{max(decimals, 0)}f}") >= 10 ** (sig - decimals):   # 0.0996 -> 0.10
+        decimals -= 1
+    decimals = max(decimals, 0)
+    left = signed(value, decimals) if sign else thousands(value, decimals)
+    return f"{left} ± {thousands(sigma, decimals)}"
+
+
 class ThousandsFormatter(mticker.Formatter):
     """Tick labels written with thousands(); an axis that reaches 10 000
     groups its four-digit ticks too, so one axis has one style.
@@ -303,8 +387,52 @@ class ThousandsFormatter(mticker.Formatter):
         return thousands(x, self.decimals, group4=group4)
 
 
-class FidelityError(RuntimeError):
+class StyleError(RuntimeError):
+    """save() refused a figure and wrote nothing."""
+
+
+class FidelityError(StyleError):
     """A figure would put a bitmap on a slide."""
+
+
+class LookError(StyleError):
+    """A figure carries a title of its own: a suptitle, or an axes title
+    that panel_label did not make."""
+
+
+PANEL_PT = 12.5        # a panel label: the size of an axis label
+
+
+def panel_label(ax, text: str, *, color=None, size: float = PANEL_PT):
+    """The only text above an axes: a short label at the left end of its
+    frame ("A: a = 0, b = 8", "pull"), regular weight, in the text colour or
+    the colour of the series it names. The slide's title is the figure's
+    title, so there is no centred title and no suptitle; save() refuses
+    both. Returns the Text."""
+    label = ax.set_title(text, loc="left", fontsize=size, fontweight="normal",
+                         color=color or FG, pad=6)
+    label._course_panel_label = True
+    return label
+
+
+def _titles(fig) -> list:
+    """The titles in fig that save() refuses: a suptitle, and each axes title
+    (centre, left or right) that panel_label did not make."""
+    found = []
+    sup = getattr(fig, "_suptitle", None)
+    if sup is not None and sup.get_visible() and sup.get_text().strip():
+        found.append(f"a suptitle ({sup.get_text().strip()[:40]!r})")
+    for ax in fig.axes:
+        if not ax.get_visible():
+            continue
+        for where, t in (("centred", ax.title), ("left", getattr(ax, "_left_title", None)),
+                         ("right", getattr(ax, "_right_title", None))):
+            if t is None or not t.get_visible() or not t.get_text().strip():
+                continue
+            if getattr(t, "_course_panel_label", False):
+                continue
+            found.append(f"a {where} axes title ({t.get_text().strip()[:40]!r})")
+    return found
 
 
 def _bitmaps(fig) -> list:
@@ -427,11 +555,22 @@ def save(fig, name: str, *, opaque: bool = False, tight: bool = True) -> None:
     Raises FidelityError, and writes nothing, if the figure holds a bitmap:
     every figure reaches its slide as vector. Draw a grid with pcolormesh,
     hexbin or contourf, drop rasterized=True, and give a colour bar
-    cb.solids.set_rasterized(False) (Matplotlib rasterizes one of 50+ colours)."""
+    cb.solids.set_rasterized(False) (Matplotlib rasterizes one of 50+ colours).
+
+    Raises LookError, and writes nothing, if the figure has a suptitle or an
+    axes title that panel_label() did not make: the slide's title is the
+    figure's title. (The 2026 names of legacy_titles.json pass.)"""
     bitmaps = _bitmaps(fig)
     if bitmaps:
         plt.close(fig)
         raise FidelityError(f"{name}: would embed a bitmap in its SVG: " + "; ".join(bitmaps))
+    titles = _titles(fig) if name not in LEGACY_TITLES else []
+    if titles:
+        plt.close(fig)
+        raise LookError(f"{name}: no title inside a figure (the slide has it); use "
+                        "style.panel_label(ax, text) for a panel's label: " + "; ".join(titles))
+    if getattr(fig, "_course_diagram", False):
+        tight = False      # a diagram keeps the canvas it was laid out on
     OUT.mkdir(parents=True, exist_ok=True)
     if name in SIZES:
         fig.set_size_inches(*SIZES[name])
@@ -460,3 +599,111 @@ def save(fig, name: str, *, opaque: bool = False, tight: bool = True) -> None:
     fig.savefig(OUT / f"{name}.svg", **kw)
     plt.close(fig)
     print(f"  + {name}.svg")
+
+
+# ---- the diagram variant ---------------------------------------------------------
+# Box-and-arrow figures (Git, chains, hardware blocks). One unit is one pixel
+# of the 980 x 551 slide canvas, y downwards, so a size below reads as on the
+# slide: text 16 px is the slide's card text, 14 px its code. Face: the
+# slides' sans, Space Grotesk (regular and bold, cut from the variable font
+# of figures/fonts), and Space Mono for code; both embedded as outlines.
+DIAGRAM_SANS = "Space Grotesk"
+PX = 1 / 90            # one slide pixel in inches
+PX_PT = 72 * PX        # ... and in points: 16 px text is 12.8 pt
+HAIR = _over(_T["hair-strong"], BG)   # the edge of a plain box: the slides' strong hairline
+_diagram_fonts = {}
+
+
+def _grotesk(weight: int) -> Path:
+    """Space Grotesk at one weight, a static cut of the variable font, cached
+    in the temp dir under a PostScript name of its own (two cuts with one
+    name would share their outlines in an SVG)."""
+    src = FONTS / "SpaceGrotesk-Regular.ttf"
+    key = hashlib.sha1(src.read_bytes()).hexdigest()[:10]
+    out = Path(tempfile.gettempdir()) / "cern-course-fonts" / f"SpaceGrotesk-{weight}-{key}-d1.ttf"
+    if out.exists():
+        return out
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+    font = instantiateVariableFont(TTFont(src), {"wght": weight})
+    font["OS/2"].usWeightClass = weight
+    for record in font["name"].names:
+        if record.nameID == 6:
+            record.string = f"SpaceGroteskDiagram-{weight}"
+        elif record.nameID in (1, 4, 16):
+            record.string = f"Space Grotesk Diagram {weight}"
+    return _save_font(font, out)
+
+
+def diagram_font(kind: str = "sans") -> FontProperties:
+    """The faces of a diagram: "sans", "bold" (Space Grotesk 400 and 700),
+    "mono", "monobold" (Space Mono)."""
+    if kind not in _diagram_fonts:
+        path = {"sans": lambda: _grotesk(400), "bold": lambda: _grotesk(700),
+                "mono": lambda: FONTS / "git" / "SpaceMono-Regular.ttf",
+                "monobold": lambda: FONTS / "git" / "SpaceMono-Bold.ttf"}[kind]()
+        _diagram_fonts[kind] = FontProperties(fname=str(path))
+    return _diagram_fonts[kind]
+
+
+def diagram(w: float = 846, h: float = 386):
+    """A canvas of w x h slide pixels for a box-and-arrow figure, no axes,
+    y downwards. 846 x 386 is the box under a slide's title; 554 x 383 the
+    figure column of a grid-side. save() keeps the whole canvas."""
+    fig = plt.figure(figsize=(w * PX, h * PX), layout="none")
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set(xlim=(0, w), ylim=(h, 0))
+    ax.axis("off")
+    fig._course_diagram = True
+    return fig, ax
+
+
+def _tint(color: str, alpha: float) -> str:
+    rgb = (int(color[i:i + 2], 16) for i in (1, 3, 5))
+    return _over("rgba({}, {}, {}, {})".format(*rgb, alpha), BG)
+
+
+def dtext(ax, x, y, s, *, size: float = 16, color=None, kind: str = "sans",
+          ha: str = "left", va: str = "baseline", **kw):
+    """Text of size px (16 = the slide's card text) at (x, y)."""
+    return ax.text(x, y, s, fontsize=size * PX_PT, color=color or FG,
+                   fontproperties=diagram_font(kind), ha=ha, va=va, **kw)
+
+
+def dcode(ax, x, y, s, *, size: float = 14, color=None, bold: bool = False, **kw):
+    """A command, a file name or an id in Space Mono (14 px = the slide's code)."""
+    return dtext(ax, x, y, s, size=size, color=color, kind="monobold" if bold else "mono", **kw)
+
+
+def dbox(ax, x, y, w, h, text: str | None = None, *, tone=None, sub: str | None = None,
+         dashed: bool = False, r: float = 6, size: float = 16, mono: bool = False):
+    """A box with its top-left corner at (x, y). Plain: a hairline edge on the
+    slide's panel. tone (ACCENT for what the step adds or moves, WARN, OK or
+    a series colour): a 1.6 px edge in that colour over a faint tint of it.
+    text is centred, bold; sub goes under it in the secondary text colour.
+    dashed: a place that is still empty."""
+    edge = tone or HAIR
+    ax.add_patch(FancyBboxPatch(
+        (x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
+        fc=_tint(tone, 0.10) if tone else _over("rgba(255, 255, 255, 0.03)", BG),
+        ec=edge, lw=(1.6 if tone else 1.0) * PX_PT, ls=(0, (4, 3)) if dashed else "-"))
+    if text:
+        cy = y + h / 2 - (size * 0.55 if sub else 0)
+        dtext(ax, x + w / 2, cy, text, size=size, kind="monobold" if mono else "bold",
+              ha="center", va="center")
+        if sub:
+            dtext(ax, x + w / 2, cy + size * 1.25, sub, size=size - 2, color=FG2,
+                  ha="center", va="center")
+
+
+def darrow(ax, a, b, *, tone=None, dashed: bool = False, rad: float = 0.0,
+           both: bool = False, lw: float = 1.6, head: float = 9):
+    """An arrow from a to b (slide pixels). Solid in ACCENT for what moves
+    forward; tone=DIM with dashed for looking or undoing; rad bends it."""
+    color = tone or ACCENT
+    arrow = (f"{'<|' if both else ''}-|>,head_length={head * PX_PT:.2f},"
+             f"head_width={head * PX_PT * 0.42:.2f}")
+    ax.add_patch(FancyArrowPatch(
+        a, b, arrowstyle=arrow, color=color, lw=lw * PX_PT, ls=(0, (4, 3)) if dashed else "-",
+        connectionstyle=f"arc3,rad={rad}", shrinkA=0, shrinkB=0, mutation_scale=1,
+        capstyle="round", joinstyle="round"))

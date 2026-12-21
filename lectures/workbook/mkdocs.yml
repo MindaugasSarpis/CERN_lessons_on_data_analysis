@@ -58,7 +58,7 @@ nav:
       - 01 Information and Data: lectures/lecture_1.md
       - 02 Inside a Computer: lectures/lecture_2.md
       - 03 The Command Line: lectures/lecture_3.md
-      - 04 Command Line & File Handling: lectures/lecture_4.md
+      - 04 Python and Environments: lectures/lecture_4.md
       - 05 Python Foundations: lectures/lecture_5.md
       - 06 Version Control with Git: lectures/lecture_6.md
       - 07 Data Visualisation: lectures/lecture_7.md
@@ -70,7 +70,7 @@ nav:
       - 01 · Data (Seminar 1): seminars/seminar_01.md
       - 02 · Inside a Computer (Seminar 2): seminars/seminar_02.md
       - 03 · Command Line (Seminar 3): seminars/seminar_03.md
-      - 04 · Command Line (Seminar 4): seminars/seminar_04.md
+      - 04 · Python (Seminar 4): seminars/seminar_04.md
       - 04 · Install Python and Git (reference for Seminar 4): seminars/install_python_git.md
       - 05 · Python (Seminar 5): seminars/seminar_05.md
       - 06 · Git (Seminar 6): seminars/seminar_06.md
