@@ -206,18 +206,19 @@
    "maker": "C. D. Keeling, Scripps Institution of Oceanography, March 1958 to April 1974; NOAA Global Monitoring Laboratory since May 1974 (the file's header)",
    "address": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
    "licence": "\"made freely available to the public and the scientific community\" (the file's header); NOAA asks for a citation",
-   "size": "865 lines: 40 starting #, 1 header, 824 months (March 1958 to October 2026); 38 821 bytes",
+   "size": "867 lines: 41 starting #, 1 header, 825 months (March 1958 to November 2026); 38 894 bytes",
    "mark": "-1 in ndays (195 rows), -9.99 in sdev (196 rows), -0.99 in unc (194 rows); never in average",
-   "checked": "2026-12-17",
+   "checked": "2026-12-21",
+   "sha256": "6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6",
    "verify": "NOAA's citation text and terms on https://gml.noaa.gov/ccgg/trends/; the file on the build day (rows, last month, the yearly mean of 2025, every number reprinted)",
-   "notes": "Shared with P5's card; P5 takes this licence row (the file header's own words). Maker from the file's header. Address 200 on 17 Dec 2026. Size: LF line ends; one row is added a month. The file says 'File Creation: Thu Nov 19 14:14:34 2026'. Columns: year, month, decimal date, average, deseasonalized, ndays, sdev, unc. The header's rule for the marks, lines 32–34: '# Missing months have been interpolated, for NOAA data indicated by negative stdev' / '# and uncertainty. We have no information for SIO data about Ndays, stdv, unc' / '# so that they are also indicated by negative numbers'. The deck shows the numbers of one fetch and names its date on the data card. Data script figures/src/p04_data.py → public/data/p04_co2.json. P5 1.1 B (lines 133-147): the common rows are written once by the shared datasets brief from P4's entry and read the same in P4 and P5 (P7 For the Curious 6 takes its source line from them too). P5 states them as P4's, computed; no check date given in P5. No entry `co2-2024-table` (line 293)."
+   "notes": "Shared with P5's card; P5 takes this licence row (the file header's own words). Maker from the file's header. Address 200 on 17 and 21 Dec 2026. Size: LF line ends; one row is added a month. Rebuilt for P4 on 21 Dec 2026 from the file that says 'File Creation: Wed Dec 16 14:31:02 2026' (the fetch of 17 Dec had 40 # lines and 824 months; NOAA's December file adds a line to the terms, November 2026, and revises some monthly means in the second decimal; the yearly means of 1959, 1969, 2015 and 2025 are unchanged). Citation asked on gml.noaa.gov/ccgg/trends/data.html: 'Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/).' Columns: year, month, decimal date, average, deseasonalized, ndays, sdev, unc. The header's rule for the marks, lines 33–35 (32–34 in the fetch of 17 Dec): '# Missing months have been interpolated, for NOAA data indicated by negative stdev' / '# and uncertainty. We have no information for SIO data about Ndays, stdv, unc' / '# so that they are also indicated by negative numbers'. The deck shows the numbers of one fetch and names its date on the data card. Data script figures/src/data2027/p4_04_python_and_environments.py → lectures/content/data2027/p4.json and p4_co2.json. P5 1.1 B (lines 133-147): the common rows are written once by the shared datasets brief from P4's entry and read the same in P4 and P5 (P7 For the Curious 6 takes its source line from them too). P5 states them as P4's, computed; no check date given in P5. No entry `co2-2024-table` (line 293)."
   },
   "decks": {
    "p4": {
     "what": "CO₂ in dry air at Mauna Loa Observatory, Hawaii, one value a month, in ppm (molecules of CO₂ per million molecules of air)",
     "columns_used": "year, average, sdev; ndays in quick check 9",
     "row_verbatim": "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99",
-    "notes": "Line 42, March 1958, 315.71 ppm. Slide 3 'The Data: Mauna Loa Monthly CO₂': the five rows and the first row verbatim; numbers 865 lines = 40 + 1 + 824; marks −1, −9.99, −0.99; Do: point at -9.99 in the row. The brief words no row_reading line.",
+    "notes": "Line 43, March 1958, 315.71 ppm. Slide 3 'The Data: Mauna Loa Monthly CO₂': the five rows and the first row verbatim; numbers 867 lines = 41 + 1 + 825; marks −1, −9.99, −0.99; Do: point at -9.99 in the row. The brief words no row_reading line.",
     "row_reading": "March 1958: 315.71 ppm; sdev -9.99, the mark for \"not measured\"",
     "use": "card"
    },
