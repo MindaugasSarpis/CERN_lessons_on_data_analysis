@@ -1,0 +1,858 @@
+#!/usr/bin/env python3
+"""Every number of week P13, "From a Laptop to the Grid"
+(brief docs/superpowers/specs/2027-briefs/P13-13-from-a-laptop-to-the-grid.md).
+
+Run with the canonical environment, from anywhere:
+
+    ~/micromamba/envs/figures/bin/python -I figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py
+    flock /tmp/slidev-stage-shots.lock ~/micromamba/envs/figures/bin/python -I \
+        figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py --measure
+
+A plain run reads every source, checks its SHA-256 and writes the numbers. It
+reads p13_overhead.json (the times) and never writes it. `--measure` times the
+sum of the column PT on this machine (each time the smallest of five runs),
+pings cern.ch, writes p13_overhead.json, then does the plain run. Run it once
+on the lecturer's laptop before the lecture; the committed file holds the
+times of the machine named inside it.
+
+Reads
+  * lectures/workbook/docs/data/D0_KPi.csv: the four filled columns of the LHCb
+    masterclass file of CERN Open Data record 401 (MasterclassData.root),
+    written by lectures/workbook/docs/data/root_to_csv.py. SHA-256 checked.
+  * the cached pages and papers of the sources in SOURCES, under
+    ~/claude_sessions/data-cache/course2027/p13/web/ (fetched on 17 Dec 2026;
+    a PDF is quoted from its text, made with pdftotext; both checksums kept).
+  * the thirteen NYC TLC Parquet files of the seminar (sizes, rows, checksums).
+
+Writes (lectures/content/data2027/)
+  p13.json               name -> {value, unit, how[, brief, agrees, source, quote]}
+  p13_d0_trigger.json    TriggerCut: per cut the rows kept and the rows in the
+                         window and in each sideband; the mass histogram
+  p13_trigger_rates.json RateFunnel: the stages of ATLAS, CMS and LHCb, each
+                         number with its source and quoted line
+  p13_pt.json            the PT histograms of the figures (bins of 250 MeV/c)
+  p13_overhead.json      only with --measure: ProcessOverhead, AmdahlLaw's
+                         "measured", the times of slides 32-35 and 40
+and docs/research/2027/P13-numbers.md (every number, the sources, what
+differs from the brief).
+
+Deterministic apart from --measure: no clock, no randomness, no network
+unless a cache file is missing.
+"""
+import csv
+import hashlib
+import html
+import json
+import math
+import os
+import platform
+import re
+import statistics
+import subprocess
+import sys
+import time
+import urllib.request
+from datetime import date
+from multiprocessing import Pool, get_start_method
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parents[3]
+CSV = REPO / "lectures/workbook/docs/data/D0_KPi.csv"
+OUT = REPO / "lectures/content/data2027"
+DOC = REPO / "docs/research/2027/P13-numbers.md"
+CACHE = Path.home() / "claude_sessions/data-cache/course2027/p13"
+WEB = CACHE / "web"
+UA = "course-data-script/1.0 (python urllib)"
+OPENED = "17 December 2026"
+
+CSV_SHA = "25c3c97299ea844f27308fde20a00ecaa87580868f3c767d7ade5621c1505136"
+CSV_BYTES = 3926142
+
+# P11's window and sidebands (decided in the P13 brief, section 7)
+WINDOW = (1841.0, 1889.0)
+SB_LO = (1816.0, 1836.0)
+SB_HI = (1894.0, 1914.0)
+SCALE = 48 / 40
+MASS_LO, MASS_HI, MASS_BW = 1816.0, 1914.0, 2.0
+
+# key: (address, cached file the quote is read from, its sha256, bytes,
+#       [original file, its sha256] for a PDF read as text)
+SOURCES = {
+    "grid": ("https://home.cern/science/computing/grid/", "grid.html",
+             "1954114a680af091bd0b82a32af00bd3e833899ce72db938ee9d9ec27b58ce7e", 302801, None),
+    "datacentre": ("https://home.cern/science/computing/data-centre/", "dc.html",
+                   "85ca053aea8955c6223b7e9fa7ca34b7fa879fccb256c9e3b4412ad9f13cda32", 304717, None),
+    "tiers": ("https://wlcg-public.web.cern.ch/tiers/", "tiers.html",
+              "1f7bdf7e58b6f9d91a1fd02c171783898472acc4224dc35224450c98884ffc93", 280392, None),
+    "wlcg_public": ("https://wlcg-public.web.cern.ch/", "wlcgpub.html",
+                    "6ee5484e7e8404c148ae6ecb122681d3737fed3990d8cbbe8e7312221ca6afd6", 297945, None),
+    "birth_web": ("https://home.cern/science/computing/the-birth-of-the-web/", "birthweb.html",
+                  "2403c7d3a54de17583b634e212818d4cae4e1183fef56ccc6e5e8cda17ee7605", 301249, None),
+    "short_history": ("https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+                      "sh.html", "8eefeb6a063df54868c0bb3117a64a78dd6247d00a404791a181e9a6facf5490",
+                      315024, None),
+    "vague": ("https://www.w3.org/community/webhistory/2012/10/30/vague-but-exciting/", "w3vague.html",
+              "14a0b24347abb3bc05601d2fbd8faf33e9853767708f8c91f0dfa0f4a76b5994", 40638, None),
+    "atlas_trigger": ("https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 "
+                      "and trigger performance in 2022\", JINST 19 (2024) P06029)", "atlas2401.txt",
+                      "2c1653860b9de3c2fa46d998a2011902cdb4b60b421ebab478fa5d1299e6ed9c", 577226,
+                      ("atlas2401.pdf", "90dde3c300be692d9abde1216845a8fff8029d7e8848abfb6d07bc02a8bc3072")),
+    "cms_run3": ("https://arxiv.org/abs/2309.05466 (CMS, \"Development of the CMS detector for the CERN "
+                 "LHC Run 3\", CERN-EP-2023-136)", "cms2309.txt",
+                 "dc866c07fc4df80b77635104a4698b0ab0adaff66828cbff560c8210fa609e58", 915279,
+                 ("cms2309.pdf", "36ee769f271dab34bfe9cdce1cd35c28bbb20b831b7ab3e41f3fb668acecd308")),
+    "cms_ep": ("https://ep-news.web.cern.ch/cms-trigger-system-run-3/", "cmsep.html",
+               "4b032c475391c1be94796c58376f2c1c2c5e62b45f58fd896d14cf4c83bd5bb6", 306926, None),
+    "allen": ("https://doi.org/10.1007/s41781-020-00039-7 (LHCb, \"Allen: A high level trigger on GPUs "
+              "for LHCb\", Comput. Softw. Big Sci. 4 (2020) 7; arXiv:1912.09161)", "allen.txt",
+              "b8824753aeadff464dd704055df4e983fb68c8c70fe43844522c77f2ebba0a7f", 70429,
+              ("allen.pdf", "f78d11f71e2202a836ff935b8eb98d3c91a27c780d14ee6d3909111f065f5aee")),
+    "lhcb_2025": ("https://arxiv.org/abs/2502.09557 (LHCb, \"An Automated Bandwidth Division for the "
+                  "LHCb Upgrade Trigger\", 2025)", "lhcb2502.txt",
+                  "2ae50df2fc8d87967664439ba527f417b60b4074bf9282868197e646848392e3", 41399,
+                  ("lhcb2502.pdf", "12eaa9fec40c7fd287089d669a2bfdb01b3b1efc134af61f00c996470eff8378")),
+    "lhcb_2011": ("https://arxiv.org/abs/1211.3055 (LHCb, \"The LHCb Trigger and its Performance in "
+                  "2011\", JINST 8 (2013) P04022)", "lhcb1211.txt",
+                  "fe4e2fe1d7f9745c0968820297dedcfb51880d15dfc487d57b2bd5c8a3fd37be", 80045,
+                  ("lhcb1211.pdf", "028e06c6221148fb4e2bf6c609b6e478ff08fd27581429590858a91550f22c70")),
+    "masterclass": ("http://web.archive.org/web/20251213162103/http://opendata.cern.ch/docs/lhcb-masterclass "
+                    "(opendata.cern.ch answered 504 on 17 Dec 2026)", "mc_wb.html",
+                    "ebbb28fd098adc05d8d8f8118b62fe87344d016c5c6e54ea0df4df24e21d469a", 30258, None),
+    "record401": ("http://web.archive.org/web/20260211035729/http://opendata.cern.ch/record/401",
+                  "r401_wb.html", "3d365e01a312cc2f06b930d9469820fb4e7d3f63d26819e56a330ffaf1518ff5",
+                  20102, None),
+    "pos224": ("https://pos.sissa.it/224/228/pdf (B. Couturier for LHCb, \"LHCb in the International "
+               "Particle Physics Masterclasses\", PoS(FFP14)228)", "pos224.txt",
+               "afd44a975548ef2c12036627a0650e0618fea3e24208c525959843b046698442", 16697,
+               ("pos224.pdf", "3150b628b1d29adf9cf358d0abbe9affb230fd0a8ff269367cb4b6c33dde73eb")),
+    "pdg_d0": ("https://pdglive.lbl.gov/DataBlock.action?node=S032M (PDG 2026, D0 mass)", "pdgd0.html",
+               "5312a7bb980015ab0d6b3fcc5fc849a888497f068144205691a18f4d8025722a", 59693, None),
+    "rtx4090": ("https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/", "rtx4090.html",
+                "ac36885a5d403c795ddb74df55ba269773dc11cca4b45180b7bb801787b5af08", 569603, None),
+    "m2pro": ("https://support.apple.com/en-us/111340 (MacBook Pro 14-inch, 2023, technical specifications)",
+              "apple_m2pro14.html",
+              "fa21407f5e8504e496c582766c299ad52df9fe70a0471f067acdcccab9f135b7", 156540, None),
+    "willow": ("https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/",
+               "willow.html", "ade7af8d34569d04394d2fd8a81b3eacd5e0e092d25b9384c3a2bd518e823943",
+               461267, None),
+    "schedule": ("https://home.cern/updated-schedule-cerns-accelerators/", "sched.html",
+                 "d0bed73d6cbbc5745f4bcaafa0ab0d48f4140caea48e5048d36817d5cba7435e", 318024, None),
+    "cms_hllhc": ("https://pos.sissa.it/390/884/pdf (A. Zabi, \"The CMS Trigger system for the HL-LHC\", "
+                  "PoS(ICHEP2020)884)", "pos390.txt",
+                  "7d4f827121cce29b495593b8fdb00c0a4481de96d19162609da2d552db73917e", 22834,
+                  ("pos390.pdf", "8d7e15bc3c82cc6e1f9d83dfe6cc9ab3826b31fd5291080099d0e62d0eba0b1b")),
+    "fibre_index": ("https://www.rp-photonics.com/fibers.html", "rpfibers.html",
+                    "a480baae3463deb88937eff5d135f8191e6496932ff0b4fee53ff71b73bae850", 146380, None),
+    "fibre_wiki": ("https://en.wikipedia.org/wiki/Optical_fiber (wikitext through the API)", "wikifiber.json",
+                   "377cd594c225e745f8d2b7cd3fa601f9197d8dea18af3d0d77b7b19c03cb086d", 104907, None),
+    "codata_c": ("https://physics.nist.gov/cgi-bin/cuu/Value?c", "nistc.html",
+                 "596186765a19203e6f7b6dd019b145dd3b9dd7d5d50c1459473198149d1894ec", 7917, None),
+    "tlc": ("https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page", "tlc.html",
+            "62719d58f66b0bdd0628896550367f9af9e37add75a38aefec1bd4aaf49a0472", 146158, None),
+    "tlc_aws": ("https://registry.opendata.aws/nyc-tlc-trip-records-pds/", "awsreg.html",
+                "7ad5fe372a36fd541cd0e1da1a20934372af69c4a9649d1366947b7ce7c00329", 7985, None),
+}
+
+TAXI = "https://d37ci6vzurychx.cloudfront.net/trip-data"
+TAXI_FILES = {
+    "yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "green_tripdata_2024-01.parquet": "1512a953bed564ac68dcb622827424dfb4f68ad93c2a4572e50ef6ab0b09c1ad",
+    "green_tripdata_2024-02.parquet": "cb7eb405ee7e795c9fd6b8ad1b291f46f4e0a1cd60a57067b0aaca2420e8bc5d",
+    "green_tripdata_2024-03.parquet": "43dedd66dd556acfc38da679a174b6adc32e01dd6dccad14bdfdf1521a14abed",
+    "green_tripdata_2024-04.parquet": "af174977258a02f8f44c37534abc9a8b4eaa5ec6d2f9c2bc49782327628b608c",
+    "green_tripdata_2024-05.parquet": "aa8b1965ed36f0bda1b342930d5e6f5a89f8fe56d0c6c6d77d9c156b408aa0ea",
+    "green_tripdata_2024-06.parquet": "47e7c37dd39069c474364aee3d76c9ddc887a3f714e9bb550b5866fe0b89b9cd",
+    "green_tripdata_2024-07.parquet": "ce0d7591316050bea21da49e383eb733411e98ae17e114afcc7fbe4b36b116f2",
+    "green_tripdata_2024-08.parquet": "733210fb27cbe8cf8b0ad9f5d6fff03dfafcc8ff7c2beb1c1b707825d72f0376",
+    "green_tripdata_2024-09.parquet": "8f6aa8f3e8a2040fc161c7fbcb60e5418238b27e7e95998363572a4c977b69ce",
+    "green_tripdata_2024-10.parquet": "6e737b7c4edac91f865aa210f7110d0118a9992b3a96720936e090277c24edaa",
+    "green_tripdata_2024-11.parquet": "fde255b43d4158124921b7c085d9abf15de5c5a9128c2ce0fb4e2372bc1e0d4a",
+    "green_tripdata_2024-12.parquet": "1d708f58d29b0795a54ca11a36db6df61262986d122985f0fb52a56acc064bac",
+}
+
+NUM = {}
+DATASETS = {}
+
+
+# ---------------------------------------------------------------- helpers
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def fetch(url, dst):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        dst.write_bytes(r.read())
+
+
+def checked(path, sha, what):
+    got = sha256(path)
+    if got != sha:
+        sys.exit(f"{what}: {path} has sha256 {got}, recorded {sha} on {OPENED}. "
+                 "The source changed: look at it, then record the new checksum.")
+    return got
+
+
+def page_text(key):
+    address, name, sha, size, pdf = SOURCES[key]
+    path = WEB / name
+    if not path.exists():
+        sys.exit(f"{key}: {path} is missing; fetch {address} again and record its checksum")
+    checked(path, sha, key)
+    if pdf:
+        checked(WEB / pdf[0], pdf[1], key + " (pdf)")
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    if name.endswith(".html"):
+        raw = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S)
+        raw = html.unescape(re.sub(r"<[^>]+>", " ", raw))
+    return norm(raw)
+
+
+def norm(s):
+    s = s.replace("’", "'").replace("\u00a0", " ").replace("𝜇", "µ").replace("𝑠", "s").replace("μ", "µ")
+    return " ".join(s.split())
+
+
+def add(name, value, unit, how, brief=None, **extra):
+    assert name not in NUM, name
+    if isinstance(value, (np.floating, np.integer)):
+        value = value.item()
+    e = {"value": value, "unit": unit, "how": how}
+    if brief is not None:
+        e["brief"] = brief
+        e["agrees"] = agrees(value, brief)
+    e.update(extra)
+    NUM[name] = e
+    return value
+
+
+def quote(name, key, text, value=None, unit="", how=""):
+    """A published fact: the quoted line must stand on the cached source."""
+    page = page_text(key)
+    if norm(text) not in page:
+        sys.exit(f"{name}: the quoted line is not on {SOURCES[key][0]}:\n{text}")
+    add(name, value if value is not None else text, unit, how or f"quoted from the source, opened {OPENED}",
+        source=SOURCES[key][0], quote=text)
+
+
+def agrees(value, brief):
+    b = str(brief).replace("−", "-").replace(" ", "").replace(" ", "").replace("%", "")
+    try:
+        bv = float(b)
+    except ValueError:
+        return None
+    if not isinstance(value, (int, float)):
+        return None
+    nd = len(b.split(".")[1]) if "." in b else 0
+    return abs(round(float(value), nd) - bv) < 10 ** (-nd) / 2 + 1e-9
+
+
+def r(x, nd):
+    return round(float(x), nd)
+
+
+# ---------------------------------------------------------------- the file
+
+def read_csv():
+    checked(CSV, CSV_SHA, "D0_KPi.csv")
+    DATASETS["D0_KPi.csv"] = {"address": "https://opendata.cern.ch/record/401 (MasterclassData.root; the CSV "
+                                         "is its four filled columns, root_to_csv.py)",
+                              "path": "lectures/workbook/docs/data/D0_KPi.csv", "bytes": CSV.stat().st_size,
+                              "sha256": CSV_SHA}
+    with open(CSV, newline="") as f:
+        rows = list(csv.DictReader(f))
+    m = np.array([float(x["M"]) for x in rows])
+    pt_list = [float(x["PT"]) for x in rows]
+    tau = np.array([float(x["TAU"]) for x in rows])
+    with open(CSV) as f:
+        f.readline()
+        first = f.readline().strip()
+    return m, pt_list, tau, first
+
+
+def inside(m, lo, hi):
+    return (m >= lo) & (m < hi)
+
+
+def counts(m, keep):
+    mm = m[keep]
+    w = int(inside(mm, *WINDOW).sum())
+    lo = int(inside(mm, *SB_LO).sum())
+    hi = int(inside(mm, *SB_HI).sum())
+    nbkg = round((lo + hi) * SCALE)
+    return {"kept": int(keep.sum()), "window": w, "sb_lo": lo, "sb_hi": hi, "sidebands": lo + hi,
+            "n_bkg_exact": (lo + hi) * SCALE, "n_bkg": nbkg, "n_sig": w - nbkg}
+
+
+def lecture(m, pt_list, tau, first):
+    pt = np.array(pt_list)
+    N = len(pt)
+    add("rows", N, "rows", "data rows of D0_KPi.csv", brief="91583")
+    add("csv_bytes", CSV.stat().st_size, "bytes", "size of D0_KPi.csv", brief="3926142")
+    add("csv_mb", r(CSV.stat().st_size / 1e6, 1), "MB", "bytes ÷ 10⁶", brief="3.9")
+    add("row_verbatim", first, "", "the first data row as it stands in the file",
+        brief="1880.649,3000.9534,0.00041271152,1299.1675")
+    add("tau_mark_rows", int((tau == -100.0).sum()), "rows", "rows with TAU = -100.0", brief="49")
+    add("bytes_per_row", r(CSV.stat().st_size / N, 1), "bytes", "file bytes ÷ rows (with the header)")
+    # the column PT
+    add("pt_min", r(pt.min(), 1), "MeV/c", "smallest PT", brief="755.3")
+    add("pt_max", r(pt.max(), 0), "MeV/c", "largest PT", brief="64510")
+    add("pt_mean", r(pt.mean(), 1), "MeV/c", "mean of PT", brief="3448.9")
+    add("pt_median", r(np.median(pt), 1), "MeV/c", "median of PT", brief="3048.9")
+    add("pt_above_12000", int((pt > 12000).sum()), "rows", "PT > 12 000", brief="233")
+    loop = 0.0
+    for v in pt_list:
+        loop += v
+    add("pt_sum_loop", loop, "MeV/c", "the loop of slide 32: total += v, row by row (repr)",
+        brief="315863189.718998", repr=repr(loop))
+    add("pt_sum_fsum", math.fsum(pt_list), "MeV/c", "math.fsum: the exact sum rounded once",
+        repr=repr(math.fsum(pt_list)))
+    parts = [0.0, 0.0, 0.0, 0.0]
+    q = math.ceil(N / 4)
+    for k in range(4):
+        for v in pt_list[k * q:(k + 1) * q]:
+            parts[k] += v
+    four = parts[0] + parts[1] + parts[2] + parts[3]
+    add("pt_sum_four_parts", four, "MeV/c", "four quarters each summed by the loop, then the four added",
+        brief="315863189.719001", repr=repr(four))
+    add("pt_first_row", r(pt[0], 2), "MeV/c", "PT of the first row", brief="3000.95")
+    # parts: the first 10 000 rows and the rest
+    a, b = pt_list[:10000], pt_list[10000:]
+    add("pt_mean_first_10000", r(statistics.fmean(a), 1), "MeV/c", "mean PT of rows 1-10 000", brief="3474.8")
+    add("pt_mean_rest", r(statistics.fmean(b), 1), "MeV/c", "mean PT of the other 81 583 rows", brief="3445.8")
+    add("pt_mean_of_means", r((statistics.fmean(a) + statistics.fmean(b)) / 2, 1), "MeV/c",
+        "the mean of the two means", brief="3460.3")
+    add("pt_sum_first_10000", r(math.fsum(a), 3), "MeV/c", "sum of PT, rows 1-10 000")
+    add("pt_sum_rest", r(math.fsum(b), 3), "MeV/c", "sum of PT, the other 81 583 rows")
+    # low PT (slide 25)
+    add("pt_below_2500", int((pt < 2500).sum()), "rows", "PT < 2500", brief="69")
+    add("pt_2250_2500", int(((pt >= 2250) & (pt < 2500)).sum()), "rows", "2250 <= PT < 2500", brief="68")
+    add("pt_2500_2750", int(((pt >= 2500) & (pt < 2750)).sum()), "rows", "2500 <= PT < 2750", brief="25184")
+
+    # window and sidebands, all candidates
+    in_range = inside(m, MASS_LO, MASS_HI)
+    add("rows_in_mass_range", int(in_range.sum()), "rows", "1816 <= M < 1914", brief="90120")
+    c0 = counts(m, np.ones(N, bool))
+    add("window_seen", c0["window"], "rows", "1841 <= M < 1889", brief="55112")
+    add("sb_lo", c0["sb_lo"], "rows", "1816 <= M < 1836", brief="14496")
+    add("sb_hi", c0["sb_hi"], "rows", "1894 <= M < 1914", brief="13318")
+    add("sidebands", c0["sidebands"], "rows", "both sidebands", brief="27814")
+    add("n_bkg_exact", r(c0["n_bkg_exact"], 1), "rows", "sidebands × 48 ÷ 40", brief="33376.8")
+    add("n_bkg", c0["n_bkg"], "rows", "rounded to whole candidates", brief="33377")
+    add("n_sig", c0["n_sig"], "rows", "seen − N_bkg", brief="21735")
+    add("s_over_b", r(c0["n_sig"] / c0["n_bkg"], 2), "", "N_sig ÷ N_bkg", brief="0.65")
+    add("purity_none", r(100 * c0["n_sig"] / c0["window"], 1), "%", "N_sig ÷ seen", brief="39.4")
+    w = inside(m, *WINDOW)
+    sb = inside(m, *SB_LO) | inside(m, *SB_HI)
+    add("pt_mean_sidebands", r(pt[sb].mean(), 0), "MeV/c", "mean PT in the sidebands", brief="3226")
+    add("pt_mean_window", r(pt[w].mean(), 0), "MeV/c", "mean PT in the window", brief="3593")
+    d0 = (pt[w].sum() - SCALE * pt[sb].sum()) / (w.sum() - SCALE * sb.sum())
+    add("pt_mean_d0", r(d0, 0), "MeV/c", "(sum in window − 1.2 × sum in sidebands) ÷ (count likewise)",
+        brief="4155")
+
+    # the cut table (slide 23, TriggerCut)
+    cuts = {}
+    for cut in range(0, 10001, 250):
+        c = counts(m, pt > cut)
+        c["kept_share"] = c["kept"] / N
+        c["efficiency"] = c["n_sig"] / c0["n_sig"]
+        c["false_alarm"] = c["n_bkg"] / c0["n_bkg"]
+        c["purity"] = c["n_sig"] / c["window"] if c["window"] else None
+        c["s_over_b"] = c["n_sig"] / c["n_bkg"] if c["n_bkg"] else None
+        cuts[cut] = c
+    briefs = {3000: ("48636", "53.1", "31657", "6646", "6223", "15443", "16214", "74.6", "46.3", "51.2", "1.05"),
+              4000: ("16776", "18.3", "12568", "1645", "1540", "3822", "8746", "40.2", "11.5", "69.6", "2.29"),
+              6000: ("3649", "3.98", "2997", "256", "222", "574", "2423", "11.1", "1.72", "80.8", "4.22"),
+              7000: ("2068", "2.26", "1709", "141", "121", "314", "1395", "6.4", "0.94", "81.6", "4.44"),
+              10000: ("506", "0.55", "383", "41", "45", "103", "280", "1.29", "0.31", "73.1", "2.72")}
+    for cut, bb in briefs.items():
+        c = cuts[cut]
+        add(f"cut{cut}_kept", c["kept"], "rows", f"PT > {cut}", brief=bb[0])
+        add(f"cut{cut}_kept_share", 100 * c["kept_share"], "%", "kept ÷ 91 583", brief=bb[1])
+        add(f"cut{cut}_window", c["window"], "rows", "kept, in the window", brief=bb[2])
+        add(f"cut{cut}_sb_lo", c["sb_lo"], "rows", "kept, lower sideband", brief=bb[3])
+        add(f"cut{cut}_sb_hi", c["sb_hi"], "rows", "kept, upper sideband", brief=bb[4])
+        add(f"cut{cut}_n_bkg", c["n_bkg"], "rows", "(sidebands) × 48 ÷ 40, rounded", brief=bb[5])
+        add(f"cut{cut}_n_sig", c["n_sig"], "rows", "window − N_bkg", brief=bb[6])
+        add(f"cut{cut}_efficiency", 100 * c["efficiency"], "%", "N_sig ÷ 21 735", brief=bb[7])
+        add(f"cut{cut}_false_alarm", 100 * c["false_alarm"], "%", "N_bkg ÷ 33 377", brief=bb[8])
+        add(f"cut{cut}_purity", 100 * c["purity"], "%", "N_sig ÷ window", brief=bb[9])
+        add(f"cut{cut}_s_over_b", c["s_over_b"], "", "N_sig ÷ N_bkg", brief=bb[10])
+    for cut, bb in {6500: "4.28", 7250: "4.41", 7500: "4.19", 8000: "4.03"}.items():
+        add(f"cut{cut}_s_over_b", cuts[cut]["s_over_b"], "", "N_sig ÷ N_bkg", brief=bb)
+    best = max((c for c in cuts if cuts[c]["s_over_b"]), key=lambda c: cuts[c]["s_over_b"])
+    add("s_over_b_largest_at", best, "MeV/c", "the cut (steps of 250) with the largest signal to background",
+        brief="7000")
+    c6 = cuts[6000]
+    add("cut6000_sidebands", c6["sidebands"], "rows", "256 + 222", brief="478")
+    add("cut6000_n_bkg_exact", r(c6["n_bkg_exact"], 1), "rows", "478 × 48 ÷ 40", brief="573.6")
+    add("cut6000_d0_removed", c0["n_sig"] - c6["n_sig"], "rows", "21 735 − 2423", brief="19312")
+    add("cut6000_d0_lost", 100 * (c0["n_sig"] - c6["n_sig"]) / c0["n_sig"], "%", "19 312 ÷ 21 735", brief="88.9")
+    add("cut6000_bkg_removed", c0["n_bkg"] - c6["n_bkg"], "rows", "33 377 − 574", brief="32803")
+    add("cut6000_window_removed", c0["window"] - c6["window"], "rows", "55 112 − 2997", brief="52115")
+    add("cut6000_purity_rounded", r(100 * c6["n_sig"] / c6["window"], 0), "%", "2423 ÷ 2997", brief="81")
+    add("cut6000_far_rounded", r(100 * c6["n_bkg"] / c0["n_bkg"], 1), "%", "574 ÷ 33 377", brief="1.7")
+    # the ± of the kept share (slide 22)
+    n6, share = c6["kept"], c6["kept"] / N
+    add("share_6000", r(share, 5), "", "3649 ÷ 91 583", brief="0.03984")
+    add("sqrt_3649", r(math.sqrt(n6), 1), "", "√3649", brief="60.4")
+    add("share_err_small", r(math.sqrt(n6) / N, 5), "", "√3649 ÷ 91 583", brief="0.00066")
+    add("share_err_factor", r(math.sqrt(1 - share), 2), "", "√(1 − share)", brief="0.98")
+    add("share_err_full", r(math.sqrt(n6) / N * math.sqrt(1 - share), 5), "", "√n ÷ N × √(1 − share)",
+        brief="0.00065")
+    add("share_pct", r(100 * share, 3), "%", "kept share", brief="3.984")
+    # the ± of the yield (For the Curious 4)
+    s_seen, s_sb = math.sqrt(c6["window"]), math.sqrt(c6["sidebands"])
+    s_bkg = SCALE * s_sb
+    s_yield = math.hypot(s_seen, s_bkg)
+    add("yield_err_seen", r(s_seen, 1), "rows", "√2997", brief="54.7")
+    add("yield_err_sb", r(s_sb, 1), "rows", "√478", brief="21.9")
+    add("yield_err_bkg", r(s_bkg, 1), "rows", "1.2 × √478", brief="26.2")
+    add("yield_6000_exact", r(c6["window"] - c6["n_bkg_exact"], 1), "rows", "2997 − 573.6")
+    add("yield_err", r(s_yield, 1), "rows", "√(54.7² + 26.2²)", brief="60.7")
+    add("eff_6000_pct_2dp", r(100 * c6["n_sig"] / c0["n_sig"], 2), "%", "2423 ÷ 21 735", brief="11.15")
+    add("eff_6000_err_pct", r(100 * s_yield / c0["n_sig"], 2), "%", "60.7 ÷ 21 735", brief="0.28")
+    # rounds of pairs
+    digits = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3, 2, 3, 8, 4, 6, 2, 6, 4, 3, 3, 8, 3, 2, 7, 9, 5]
+    add("cards_32", digits, "", "the first 32 digits of π, one per card")
+    add("cards_sum_32", sum(digits), "", "sum of the 32 cards", brief="155")
+    add("cards_sum_16", sum(digits[:16]), "", "sum of the first 16 cards", brief="80")
+    for n in (8, 16, 32, N, 10 ** 6, 10 ** 9, 1024):
+        add(f"rounds_{n}", math.ceil(math.log2(n)), "rounds", f"log₂ {n}, rounded up")
+    add("log2_rows", r(math.log2(N), 2), "", "log₂ 91 583", brief="16.48")
+    # chips
+    add("passes_gpu", r(N / 16384, 1), "", "91 583 rows ÷ 16 384 cores", brief="5.6")
+    # Amdahl, the round run
+    for cores, bb in ((12, "7.74"), (100, "16.8"), (16384, "19.98")):
+        add(f"amdahl95_{cores}", 1 / (0.05 + 0.95 / cores), "", f"1 ÷ (0.05 + 0.95 ÷ {cores})", brief=bb)
+        add(f"amdahl95_{cores}_run", 5 + 95 / cores, "s", f"5 + 95 ÷ {cores}")
+    add("amdahl99_12", 1 / (0.01 + 0.99 / 12), "", "f = 0.99, 12 cores", brief="10.81")
+    add("amdahl50_12", 1 / (0.5 + 0.5 / 12), "", "f = 0.5, 12 cores", brief="1.85")
+    add("amdahl50_10", 1 / (0.5 + 0.5 / 10), "", "f = 0.5, 10 cores", brief="1.82")
+    add("amdahl90_12", 1 / (0.1 + 0.9 / 12), "", "f = 0.9, 12 cores", brief="5.71")
+    add("amdahl90_9", 1 / (0.1 + 0.9 / 9), "", "f = 0.9, 9 cores", brief="5")
+    # network
+    add("link_100mbit_MBps", 100 / 8, "MB/s", "100 Mbit/s ÷ 8", brief="12.5")
+    t_file = CSV.stat().st_size / 12.5e6
+    add("file_time_100mbit", r(t_file, 2), "s", "3 926 142 bytes ÷ 12.5 MB/s", brief="0.31")
+    add("tb_time_100mbit_s", 1e12 / 12.5e6, "s", "10¹² ÷ 12.5 × 10⁶", brief="80000")
+    add("tb_time_100mbit_h", r(1e12 / 12.5e6 / 3600, 1), "h", "80 000 s ÷ 3600", brief="22")
+    add("tb_time_1gbit_h", r(1e12 / 125e6 / 3600, 2), "h", "10¹² ÷ 125 MB/s", brief="2.2")
+    add("tb_time_100gbit_s", 1e12 / 12.5e9, "s", "10¹² ÷ 12.5 GB/s", brief="80")
+    add("packets_1500", math.ceil(CSV.stat().st_size / 1500), "packets", "3 926 142 ÷ 1500, rounded up",
+        brief="2618")
+    # Vilnius - CERN, great circle (Vilnius 54.69 N 25.28 E; CERN Meyrin 46.23 N 6.06 E)
+    la1, lo1, la2, lo2 = map(math.radians, (54.69, 25.28, 46.23, 6.06))
+    hav = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    dist = 2 * 6371.0 * math.asin(math.sqrt(hav))
+    add("vilnius_cern_km", r(dist, 0), "km", "great circle, mean Earth radius 6371 km", brief="1645")
+    add("light_glass_kms_index", r(299792.458 / 1.4475, 0), "km/s", "c ÷ 1.4475 (core index, rp-photonics)")
+    add("light_one_way_ms", r(1645 / 200000 * 1000, 2), "ms", "1645 km ÷ 200 000 km/s", brief="8.2")
+    add("light_round_trip_ms", r(2 * 1645 / 200000 * 1000, 2), "ms", "twice", brief="16.5")
+    return cuts, c0
+
+
+def histograms(m, pt_list):
+    pt = np.array(pt_list)
+    edges = np.arange(MASS_LO, MASS_HI + 0.5 * MASS_BW, MASS_BW)
+    h_all, _ = np.histogram(m, edges)
+    h_cut, _ = np.histogram(m[pt > 6000], edges)
+    add("mass_bins", len(edges) - 1, "bins", "bins of 2 MeV/c² from 1816 to 1914", brief="49")
+    pedges = np.arange(0, 65001, 250)
+    hp, _ = np.histogram(pt, pedges)
+    return ({"edges": edges.tolist(), "all": h_all.tolist(), "pt_gt_6000": h_cut.tolist()},
+            {"edges": pedges.tolist(), "counts": hp.tolist()})
+
+
+# ---------------------------------------------------------------- the sources
+
+def sources():
+    quote("grid_cores_storage", "grid",
+          "WLCG combines about 1.4 million computer cores and 1.5 exabytes of storage from over 170 sites "
+          "in 42 countries.")
+    quote("grid_physicists", "grid", "more than 12 000 physicists")
+    quote("grid_tasks", "grid", "It runs over 2 million tasks per day")
+    quote("grid_cern_share", "grid", "CERN provides about 20% of the resources of WLCG.")
+    quote("dc_cores", "datacentre", "The 450 000 processor cores and 10 000 servers run 24/7.")
+    quote("tier0", "tiers", "Tier 0 is responsible for the safe-keeping of the raw data (first copy), first "
+                            "pass reconstruction")
+    quote("tier1", "tiers", "These are fifteen large computer centres", value=15, unit="sites")
+    quote("tier2", "tiers", "There are currently around 170 Tier 2 sites", value=170, unit="sites")
+    quote("web_proposal", "short_history",
+          "Tim Berners-Lee wrote the first proposal for the World Wide Web in March 1989.")
+    quote("web_first_server", "short_history",
+          "By the end of 1990, Tim Berners-Lee had the first Web server and browser up and running at CERN")
+    quote("web_info_cern", "short_history",
+          "info.cern.ch was the address of the world's first website and Web server")
+    quote("web_1991", "short_history", "In 1991, Berners-Lee released his WWW software.")
+    quote("web_restore", "birth_web", "In 2013, CERN launched a project to restore this first ever website")
+    quote("web_public_domain", "birth_web",
+          "On 30 April 1993, CERN put the World Wide Web software in the public domain.")
+    quote("vague", "vague", "like \u201cVague but exciting\u2026\u201d")
+    quote("vague_sendall", "vague", "Anita (who I warmly thank) tells me they're from Mike Sendall, Tim's boss "
+                                    "at the time.")
+    quote("atlas_l1", "atlas_trigger",
+          "accepted at a rate up to the maximum detector read-out rate of 100 kHz (down from the bunch "
+          "crossing rate of about 40 MHz) at a fixed latency (detector read-out time window) below 2.5 µs.")
+    quote("atlas_hlt", "atlas_trigger", "The physics output rate of the HLT during an ATLAS data-taking run is "
+                                        "expected to be 3 kHz on average")
+    quote("cms_l1", "cms_run3", "select events at a rate of up to 110 kHz within a fixed latency of about 4 µs.")
+    quote("cms_hlt", "cms_run3", "During Run 3, the L1 trigger and HLT operate at typical output rates of "
+                                 "110 kHz and 5 kHz, respectively.")
+    quote("cms_ep_l1", "cms_ep", "In Run 3, the L1T outputs events at a peak rate of 100 – 110 kHz")
+    quote("lhcb_readout", "allen", "the full bunch crossing rate of 30 MHz, or a maximum data rate of 40 Tbit/s.")
+    quote("lhcb_gpus_allen", "allen", "500 GPUs are able to consume the")
+    quote("lhcb_hlt1", "lhcb_2025", "reduces the event rate from 30 MHz to approximately 1 MHz")
+    quote("lhcb_gpus", "lhcb_2025", "HLT1 runs on ∼ 500 GPUs")
+    quote("lhcb_storage", "lhcb_2025", "approximately 10 GB/s is written to permanent offline storage.")
+    quote("lhcb_output_4tb", "lhcb_2025", "the total output of the detector is around 4 TB/s.")
+    quote("lhcb_hlt1_tunings", "lhcb_2025", "typically between 0.5 and 1.5 MHz")
+    quote("lhcb2011_l0", "lhcb_2011", "L0 reduces the rate of crossings with at least one inelastic pp "
+                                      "interaction to below 1.1 MHz")
+    quote("lhcb2011_hlt", "lhcb_2011", "The HLT reduces the rate of accepted events to ∼ 3 kHz, and all such "
+                                       "events are written to storage.")
+    quote("lhcb2011_crossings", "lhcb_2011", "the roughly 11 MHz of bunch-bunch crossings that contain at least "
+                                             "one inelastic pp interaction")
+    quote("masterclass_2011", "masterclass", "randomly collected LHC interactions during 2011 data taking")
+    quote("masterclass_loose", "masterclass", "pre-selected using loose criteria")
+    quote("record401_cc0", "record401", "Creative Commons Zero v1.0 Universal")
+    quote("record401_events", "record401", "53948 events. 1 file.")
+    quote("pos224_2012", "pos224", "in the LHCb 2012 data set")
+    quote("pdg_d0_mass", "pdg_d0", "1864.84 \\pm0.04}$ OUR FIT", value=1864.84, unit="MeV/c²")
+    quote("rtx4090_cores", "rtx4090", "NVIDIA CUDA Cores 16384", value=16384, unit="cores")
+    quote("rtx4090_memory", "rtx4090", "Memory Size 24 GB", value=24, unit="GB")
+    quote("m2pro_cores", "m2pro", "12-core CPU with 8 performance cores and 4 efficiency cores", value=12,
+          unit="cores")
+    quote("willow_qubits", "willow", "With 105 qubits", value=105, unit="qubits")
+    quote("hllhc_start", "schedule", "to June 2030")
+    quote("cms_hllhc_rate", "cms_hllhc", "increasing the L1 maximum rate to 750 kHz")
+    quote("cms_hllhc_latency", "cms_hllhc", "The total latency will be increased from 3.8 µs to 12.5 µs")
+    quote("fibre_core_index", "fibre_index", "The core index is ≈ 1.4475", value=1.4475, unit="")
+    quote("fibre_rule_of_thumb", "fibre_wiki", "will travel at around 200,000 kilometers per second",
+          value=200000, unit="km/s")
+    quote("codata_c", "codata_c", "299 792 458 m s -1", value=299792458, unit="m/s")
+    quote("tlc_parquet", "tlc", "the parquet schema")
+    quote("tlc_licence", "tlc_aws", "License http://www1.nyc.gov/home/terms-of-use.page")
+    for key, (address, name, sha, size, pdf) in SOURCES.items():
+        DATASETS[f"web:{key}"] = {"address": address, "cache": f"web/{name}", "bytes": size, "sha256": sha,
+                                  "opened": OPENED, **({"pdf": pdf[0], "pdf_sha256": pdf[1]} if pdf else {})}
+
+
+def taxi():
+    out = {}
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        pq = None
+    for name, sha in TAXI_FILES.items():
+        path = CACHE / name
+        if not path.exists():
+            fetch(f"{TAXI}/{name}", path)
+        checked(path, sha, name)
+        e = {"address": f"{TAXI}/{name}", "bytes": path.stat().st_size, "sha256": sha}
+        if pq:
+            md = pq.ParquetFile(path).metadata
+            e["rows"], e["columns"] = md.num_rows, md.num_columns
+        DATASETS[name] = e
+        out[name] = e
+    y = out["yellow_tripdata_2024-01.parquet"]
+    add("yellow_2024_01_bytes", y["bytes"], "bytes", "file size", brief="49961641")
+    if "rows" in y:
+        add("yellow_2024_01_rows", y["rows"], "rows", "Parquet footer", brief="2964624")
+        add("yellow_2024_01_columns", y["columns"], "columns", "Parquet footer", brief="19")
+    g = out["green_tripdata_2024-01.parquet"]
+    add("green_2024_01_bytes", g["bytes"], "bytes", "file size", brief="1362284")
+    if "rows" in g:
+        add("green_2024_01_rows", g["rows"], "rows", "Parquet footer", brief="56551")
+        add("green_2024_rows", sum(v.get("rows", 0) for k, v in out.items() if k.startswith("green")), "rows",
+            "the twelve green files")
+    add("green_2024_bytes", sum(v["bytes"] for k, v in out.items() if k.startswith("green")), "bytes",
+        "the twelve green files")
+
+
+# ---------------------------------------------------------------- the trigger rates (RateFunnel)
+
+def trigger_rates():
+    def src(name):
+        return {"source": NUM[name]["source"], "quote": NUM[name]["quote"]}
+    return {
+        "bunch_crossings_hz": 40_000_000,
+        "bunch_spacing_ns": 25,
+        "note": "every number with its source and quoted line; LHCb's stored rate in crossings a second is "
+                "not sourced and is null",
+        "experiments": [
+            {"id": "atlas", "name": "ATLAS", "in_hz": 40_000_000, "first_level_hz": 100_000,
+             "first_level_time_us": 2.5, "first_level_time_text": "below 2.5 µs", "stored_hz": 3000,
+             "keep_first": 400, "keep_second": 100_000 / 3000, "keep_all": 40_000_000 / 3000,
+             "sources": [src("atlas_l1"), src("atlas_hlt")]},
+            {"id": "cms", "name": "CMS", "in_hz": 40_000_000, "first_level_hz": 110_000,
+             "first_level_time_us": 4, "first_level_time_text": "about 4 µs", "stored_hz": 5000,
+             "keep_first": 40_000_000 / 110_000, "keep_second": 110_000 / 5000, "keep_all": 40_000_000 / 5000,
+             "sources": [src("cms_l1"), src("cms_hlt")]},
+            {"id": "lhcb", "name": "LHCb", "in_hz": 30_000_000, "first_level_hz": 1_000_000,
+             "first_level_time_us": None, "first_level_time_text": "graphics cards, every crossing",
+             "stored_hz": None, "keep_first": 30, "keep_first_range": [20, 60],
+             "bytes_in_per_s": 5e12, "bytes_in_text": "40 Tbit/s = 5 TB a second",
+             "bytes_stored_per_s": 10e9, "gpus": 500,
+             "sources": [src("lhcb_readout"), src("lhcb_hlt1"), src("lhcb_hlt1_tunings"), src("lhcb_gpus"),
+                         src("lhcb_storage")]},
+        ],
+        "slider_marks": [{"value": 30, "label": "LHCb"}, {"value": 364, "label": "CMS"},
+                         {"value": 400, "label": "ATLAS"}],
+    }
+
+
+def rates_numbers():
+    add("crossing_rate", 1 / 25e-9, "Hz", "1 s ÷ 25 ns", brief="40000000")
+    add("atlas_keep_first", 40e6 / 100e3, "", "40 MHz ÷ 100 kHz", brief="400")
+    add("atlas_keep_second", r(100e3 / 3e3, 1), "", "100 kHz ÷ 3 kHz", brief="33")
+    add("atlas_keep_all", round(40e6 / 3e3), "", "40 MHz ÷ 3 kHz", brief="13333")
+    add("cms_keep_first", r(40e6 / 110e3, 1), "", "40 MHz ÷ 110 kHz", brief="364")
+    add("cms_keep_all", 40e6 / 5e3, "", "40 MHz ÷ 5 kHz")
+    add("atlas_loose_rate", 40e6 / 40, "Hz", "ATLAS at 1 in 40", brief="1000000")
+    add("atlas_loose_next", r(1e6 / 3e3, 0), "", "1 MHz ÷ 3 kHz", brief="330")
+    add("lhcb_bytes_in", 40e12 / 8, "bytes/s", "40 Tbit/s ÷ 8", brief="5e12")
+    add("lhcb_bytes_per_crossing", r(5e12 / 30e6 / 1e3, 0), "kB", "5 TB ÷ 30 million", brief="170")
+    add("lhcb_after_hlt1_gb", r(5e12 / 30 / 1e9, 0), "GB/s", "5 TB ÷ 30", brief="170")
+    add("lhcb_disk_full_s", r(1e12 / (5e12 / 30), 1), "s", "1 TB ÷ 167 GB/s", brief="6")
+    add("lhcb_after_hlt1_60_gb", r(5e12 / 60 / 1e9, 0), "GB/s", "5 TB ÷ 60", brief="83")
+    add("lhcb_disk_full_60_s", r(1e12 / (5e12 / 60), 0), "s", "1 TB ÷ 83 GB/s", brief="12")
+    add("laptop_disk_full_s", r(1e12 / 5e12, 1), "s", "1 TB ÷ 5 TB a second", brief="0.2")
+    add("lhcb_bytes_kept", 5e12 / 10e9, "", "5 TB ÷ 10 GB", brief="500")
+
+
+# ---------------------------------------------------------------- the times (--measure)
+
+def loop_part(args):
+    values, passes = args
+    total = 0.0
+    for _ in range(passes):
+        total = 0.0
+        for v in values:
+            total += v
+    return total
+
+
+def best(fn, k=5):
+    ts = []
+    for _ in range(k):
+        t0 = time.perf_counter()
+        fn()
+        ts.append(time.perf_counter() - t0)
+    return min(ts) * 1000
+
+
+def chunks(values, n):
+    q = math.ceil(len(values) / n)
+    return [values[i * q:(i + 1) * q] for i in range(n)]
+
+
+def measure(pt_list):
+    arr = np.array(pt_list)
+    four = chunks(pt_list, 4)
+    out = {"machine": {"cpu": cpu_name(), "logical_cores": os.cpu_count(), "system": platform_text(),
+                       "python": platform.python_version(), "start_method": get_start_method(),
+                       "numpy": np.__version__, "date": date.today().isoformat(),
+                       "load_average_before": os.getloadavg()[0],
+                       "rule": "each time the smallest of five runs, in ms; run under flock "
+                               "/tmp/slidev-stage-shots.lock"}}
+    out["loop_ms"] = best(lambda: loop_part((pt_list, 1)))
+    out["array_ms"] = best(lambda: arr.sum())
+
+    def started(n, passes):
+        with Pool(n) as p:
+            return sum(p.map(loop_part, [(c, passes) for c in chunks(pt_list, n)]))
+    out["four_started_ms"] = best(lambda: started(4, 1))
+    with Pool(4) as p:
+        p.map(loop_part, [(c, 1) for c in four])
+        out["four_running_ms"] = best(lambda: p.map(loop_part, [(c, 1) for c in four]))
+    out["passes"] = []
+    for passes in (1, 3, 10, 30, 100, 300, 1000):
+        one = best(lambda: loop_part((pt_list, passes)))
+        f4 = best(lambda: started(4, passes))
+        out["passes"].append({"passes": passes, "additions": passes * len(pt_list), "loop_ms": one,
+                              "four_ms": f4, "array_ms": best(lambda: [arr.sum() for _ in range(passes)])})
+        print(f"  {passes:5d} passes: loop {one:9.2f} ms, four processes {f4:9.2f} ms", flush=True)
+    out["two_1000_ms"] = best(lambda: started(2, 1000))
+    out["load_average_after"] = os.getloadavg()[0]
+    try:
+        ping = subprocess.run(["ping", "-c", "4", "cern.ch"], capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.TimeoutExpired) as e:
+        ping = f"ping failed: {e}"
+    out["ping"] = ping.strip().splitlines()
+    write_json(OUT / "p13_overhead.json", out)
+    return out
+
+
+def cpu_name():
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor() or platform.machine()
+
+
+def platform_text():
+    rel = platform.release()
+    return f"{platform.system()} {rel}" + (" (WSL2)" if "microsoft" in rel.lower() else "")
+
+
+def overhead_numbers(ov):
+    if ov is None:
+        add("overhead_missing", True, "", "p13_overhead.json not written yet: run --measure")
+        return
+    m = ov["machine"]
+    add("measured_machine", f"{m['cpu']}, {m['logical_cores']} logical cores, {m['system']}, Python "
+                            f"{m['python']}, start method {m['start_method']}, {m['date']}", "",
+        "p13_overhead.json")
+    add("t_loop_ms", r(ov["loop_ms"], 2), "ms", "the loop, one pass, smallest of five", brief="0.62")
+    add("t_array_ms", r(ov["array_ms"], 4), "ms", "numpy sum, smallest of five", brief="0.014")
+    add("t_four_started_ms", r(ov["four_started_ms"], 1), "ms", "Pool(4) started each time, one pass",
+        brief="16.6")
+    add("t_four_running_ms", r(ov["four_running_ms"], 2), "ms", "Pool(4) already running, one pass", brief="3.2")
+    add("t_loop_per_row_ns", r(ov["loop_ms"] * 1e6 / 91583, 1), "ns", "loop ÷ 91 583")
+    add("ratio_four_over_loop", r(ov["four_started_ms"] / ov["loop_ms"], 0), "", "four started ÷ loop",
+        brief="27")
+    add("ratio_loop_over_array", r(ov["loop_ms"] / ov["array_ms"], 0), "", "loop ÷ array", brief="44")
+    p = {e["passes"]: e for e in ov["passes"]}
+    t1, t4 = p[1000]["loop_ms"], p[1000]["four_ms"]
+    add("t1000_one_ms", r(t1, 0), "ms", "1000 passes, one process", brief="623")
+    add("t1000_four_ms", r(t4, 0), "ms", "1000 passes, four processes", brief="200")
+    # rounded ms first, as the slide shows them, then every step from the rounded numbers
+    a, b = round(t1), round(t4)
+    diff = a - b
+    split = round(diff / 0.75)
+    rest = a - split
+    f = round(split / a, 3)
+    add("amdahl_diff_ms", diff, "ms", "one − four", brief="423")
+    add("amdahl_split_ms", split, "ms", "difference ÷ 0.75", brief="564")
+    add("amdahl_rest_ms", rest, "ms", "one − split", brief="59")
+    add("amdahl_f", f, "", "split ÷ one", brief="0.905")
+    add("amdahl_f_4", 1 / ((1 - f) + f / 4), "", "law on 4 cores", brief="3.1")
+    add("ratio_1000", a / b, "", "one ÷ four, measured", brief="3.1")
+    add("amdahl_f_12", 1 / ((1 - f) + f / 12), "", "law on 12 cores", brief="5.87")
+    add("amdahl_f_ceiling", 1 / (1 - f), "", "1 ÷ (1 − f)", brief="10.5")
+    add("amdahl_pred_two_ms", rest + split / 2, "ms", "rest + split ÷ 2", brief="341")
+    add("t1000_two_ms", r(ov["two_1000_ms"], 0), "ms", "1000 passes, two processes, measured")
+    cross = next((e for e in ov["passes"] if e["four_ms"] < e["loop_ms"]), None)
+    add("four_faster_from_passes", cross["passes"] if cross else None, "passes",
+        "the first measured point where four processes beat the loop")
+    add("four_faster_from_additions", cross["additions"] if cross else None, "additions", "passes × 91 583")
+    pings = [float(x) for x in re.findall(r"time=([\d.]+) ms", "\n".join(ov.get("ping", [])))]
+    if pings:
+        add("ping_cern_ms", r(statistics.fmean(pings), 1), "ms", "mean of four ping times to cern.ch",
+            brief="46")
+        add("ping_over_memory", round(statistics.fmean(pings) * 1e6 / 100), "", "ping ÷ 100 ns")
+        add("one_request_all_rows_s", r(statistics.fmean(pings) / 1000 + 0.31, 2), "s", "ping + 0.31 s")
+        add("one_request_per_row_min", r(91583 * statistics.fmean(pings) / 1000 / 60, 0), "min",
+            "91 583 × ping")
+    add("brief_46ms_per_row_s", round(91583 * 0.046), "s", "91 583 × 46 ms", brief="4213")
+    add("brief_46ms_per_row_min", r(91583 * 0.046 / 60, 0), "min", "4213 s ÷ 60", brief="70")
+
+
+# ---------------------------------------------------------------- output
+
+def write_json(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1, sort_keys=False)
+        f.write("\n")
+
+
+def fmtv(v):
+    if isinstance(v, float):
+        return f"{v:.6g}" if abs(v) < 1e6 else f"{v:.6f}".rstrip("0").rstrip(".")
+    if isinstance(v, list):
+        return "[" + ", ".join(fmtv(x) for x in v[:8]) + (", …]" if len(v) > 8 else "]")
+    return str(v).replace("|", "\\|")
+
+
+def write_doc(ov):
+    lines = ["# P13 · From a Laptop to the Grid: the numbers", "",
+             "Written by `figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py` (do not edit by hand).",
+             "Brief: `docs/superpowers/specs/2027-briefs/P13-13-from-a-laptop-to-the-grid.md`.", "",
+             "```bash",
+             "~/micromamba/envs/figures/bin/python -I figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py",
+             "```", "",
+             "Window and sidebands are P11's (1841–1889; 1816–1836 and 1894–1914 MeV/c²), a candidate in a",
+             "region when lo ≤ M < hi. N_bkg is rounded to whole candidates first; every ratio is computed",
+             "from the rounded counts.", ""]
+    if ov:
+        m = ov["machine"]
+        lines += ["## The machine of the times", "",
+                  f"{m['cpu']}, {m['logical_cores']} logical cores, {m['system']}, Python {m['python']}, "
+                  f"start method `{m['start_method']}`, NumPy {m['numpy']}, measured {m['date']}; load average "
+                  f"{m['load_average_before']:.1f} before and {ov['load_average_after']:.1f} after (other "
+                  "sessions were running). Each time is the smallest of five. These stand in for the "
+                  "lecturer's laptop until `--measure` is run there.", ""]
+    lines += ["## Numbers that differ from the brief", "", "| Name | Brief | Computed | How |", "|--|--|--|--|"]
+    for k, e in NUM.items():
+        if e.get("agrees") is False:
+            lines.append(f"| `{k}` | {e['brief']} | {fmtv(e['value'])} | {e['how']} |")
+    lines += ["", "## Every number", "", "| Name | Value | Unit | How | Brief |", "|--|--|--|--|--|"]
+    for k, e in NUM.items():
+        if "quote" in e:
+            continue
+        lines.append(f"| `{k}` | {fmtv(e['value'])} | {e['unit']} | {e['how']} | {e.get('brief', '')} |")
+    lines += ["", "## Published facts (quoted line on the cached source)", "",
+              "| Name | Quoted | Source |", "|--|--|--|"]
+    for k, e in NUM.items():
+        if "quote" in e:
+            lines.append(f"| `{k}` | \"{e['quote']}\" | {e['source']} |")
+    lines += ["", "## Sources and files", "", "| Key | Address | Bytes | SHA-256 |", "|--|--|--|--|"]
+    for k, e in DATASETS.items():
+        lines.append(f"| {k} | {e['address']} | {e['bytes']} | `{e['sha256']}` |")
+    lines.append("")
+    DOC.parent.mkdir(parents=True, exist_ok=True)
+    DOC.write_text("\n".join(lines), encoding="utf-8")
+
+
+def main():
+    m, pt_list, tau, first = read_csv()
+    if "--measure" in sys.argv:
+        print("measuring (each time the smallest of five) ...", flush=True)
+        measure(pt_list)
+    ov_path = OUT / "p13_overhead.json"
+    ov = json.loads(ov_path.read_text()) if ov_path.exists() else None
+    cuts, c0 = lecture(m, pt_list, tau, first)
+    mass_hist, pt_hist = histograms(m, pt_list)
+    sources()
+    rates_numbers()
+    overhead_numbers(ov)
+    taxi()
+    trigger = {
+        "window": list(WINDOW), "sidebands": [list(SB_LO), list(SB_HI)], "scale": SCALE,
+        "rule": "N_bkg = sidebands × 48 ÷ 40 rounded to whole candidates; every ratio from the rounded counts",
+        "rows": 91583, "n_sig_all": c0["n_sig"], "n_bkg_all": c0["n_bkg"],
+        "cuts": [{"cut": c, **{k: (round(v, 6) if isinstance(v, float) else v) for k, v in cuts[c].items()}}
+                 for c in sorted(cuts)],
+        "mass_hist": mass_hist,
+    }
+    write_json(OUT / "p13_d0_trigger.json", trigger)
+    write_json(OUT / "p13_trigger_rates.json", trigger_rates())
+    write_json(OUT / "p13_pt.json", pt_hist)
+    meta = {"week": "P13 · From a Laptop to the Grid",
+            "script": "figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py", "opened": OPENED}
+    write_json(OUT / "p13.json", {"meta": meta, "datasets": DATASETS, "numbers": NUM})
+    write_doc(ov)
+    bad = [k for k, e in NUM.items() if e.get("agrees") is False]
+    for k in NUM:
+        e = NUM[k]
+        if "quote" not in e and not isinstance(e["value"], list):
+            flag = "  ≠ brief " + str(e["brief"]) if k in bad else ""
+            print(f"{k:32s} {fmtv(e['value']):>24} {e['unit']}{flag}")
+    print(f"{len(NUM)} numbers, {len(bad)} differ from the brief")
+
+
+if __name__ == "__main__":
+    main()
