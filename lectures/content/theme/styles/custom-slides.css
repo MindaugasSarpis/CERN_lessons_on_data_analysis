@@ -206,6 +206,14 @@
   height: 100%;
 }
 
+/* The main content first, its caption or figure beside it in the narrow column. */
+.grid-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: var(--gap-md);
+  align-items: start;
+}
+
 /* 2027 decks put the figure first: then the figure takes the wide column. */
 .grid-side:has(> img.fig:first-child),
 .grid-side:has(> div:first-child > img.fig:first-child) {
