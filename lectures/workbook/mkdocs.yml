@@ -65,6 +65,7 @@ nav:
       - 08 Describing Data and Probability: lectures/lecture_8.md
       - 09 Uncertainty of a Measurement: lectures/lecture_9.md
       - 10 Fitting by Gradient Descent: lectures/lecture_10.md
+      - 11 A Signal on a Background: lectures/lecture_11.md
       - 12 Reproducible Workflows and Tests: lectures/lecture_12.md
   - Seminars:
       - Overview: seminars/overview.md
@@ -79,4 +80,5 @@ nav:
       - 08 · pandas (Seminar 8): seminars/seminar_08.md
       - 09 · NumPy (Seminar 9): seminars/seminar_09.md
       - 10 · SciPy (Seminar 10): seminars/seminar_10.md
+      - 11 · Signal and Background (Seminar 11): seminars/seminar_11.md
       - 12 · Snakemake (Seminar 12): seminars/seminar_12.md
