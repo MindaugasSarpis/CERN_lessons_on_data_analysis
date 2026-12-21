@@ -19,7 +19,7 @@ title: the slide has it. Numbers are written as the slides write them
 (style.signed, style.pm, style.thousands: a true minus, ± with spaces).
 
 Built: error_bar, gaussian_areas, derivative_as_slope, miss_and_pull,
-surface_two_parameters (the five of P10). The others are stubs with their
+surface_two_parameters (the five of P10), log_axis (P2). The others are stubs with their
 signature and what they are to draw; the week named in each builds it.
 """
 import math
@@ -485,15 +485,101 @@ def bin_and_density(values, edges, *, xlabel, unit, highlight=None, size=SIDE):
     raise NotImplementedError("explainers.bin_and_density: built with P7")
 
 
-def log_axis(values, labels=None, *, xlabel, unit="", size=WIDE):
-    """STUB (P2 "Inside a Computer"; recalled in P6, P7, P10, P11): a logarithmic
-    axis. "On a logarithmic axis each mark is ten times the one below."
+def log_axis(values, labels=None, *, label, lin_ticks=None, lin_tick_labels=None,
+             lin_max=None, decades=None, names=None, step=None, size=SIDE):
+    """A logarithmic axis: "each mark is ten times the one below".
 
-    To draw: the same values on two axes one above the other, linear and
-    logarithmic, each value joined to itself by a thin line; on the
-    logarithmic one the major marks are the powers of ten, the minor marks 2
-    to 9, and one tenfold step is marked "× 10"."""
-    raise NotImplementedError("explainers.log_axis: built with P2")
+    The same values on two upright rulers side by side, linear on the left
+    and logarithmic on the right, each value joined to itself by a thin
+    line. On the logarithmic ruler the major marks are the powers of ten,
+    the minor marks 2 to 9 times each, and one tenfold step carries a
+    bracket "× 10". The rulers stand upright because the course's sentence
+    says "the one below", and so that a value keeps the height it has on the
+    deck's linear plot of the same numbers.
+
+    values: positive numbers. labels: {index: text}, the values that are read
+    out, drawn in the accent with their text beside the logarithmic ruler
+    ("2300", "208 billion"). label: the quantity, written up the left side.
+    lin_ticks, lin_tick_labels: the marks of the linear ruler (the deck's
+    linear plot gives them; default: five steps to lin_max); lin_max: its
+    top (default: the largest value). decades = (lo, hi): the powers of ten
+    at the ends of the logarithmic ruler (default: those that hold the
+    values). names: {power: word} written after a power ("million" at 6).
+    step: the power p whose step from 10^p to 10^(p+1) carries the bracket
+    (default: the middle one that no read-out value lies in).
+
+    (The stub had xlabel, unit and size=WIDE for two level axes one above
+    the other; the upright rulers take `label`, and the unit goes into the
+    tick labels the deck passes.)
+    """
+    v = np.asarray(values, float)
+    if not np.all(v > 0):
+        raise ValueError("log_axis: every value must be positive (zero is not on the axis)")
+    labels = dict(labels or {})
+    lin_max = float(lin_max or v.max())
+    lo, hi = decades or (math.floor(math.log10(v.min())), math.ceil(math.log10(v.max())))
+    if lin_ticks is None:
+        lin_ticks = [lin_max * k / 5 for k in range(6)]
+    if lin_tick_labels is None:
+        lin_tick_labels = [style.thousands(t) for t in lin_ticks]
+    if step is None:
+        taken = {math.floor(math.log10(v[k])) for k in labels}
+        free = [p for p in range(lo, hi) if p not in taken]
+        step = min(free or range(lo, hi), key=lambda p: abs(p + 0.5 - (lo + hi) / 2))
+
+    fig, ax = plt.subplots(figsize=size)
+    ax.set(xlim=(0, 1), ylim=(0, 1))
+    ax.axis("off")
+    y0, y1, xl, xr = 0.045, 0.875, 0.30, 0.60
+    major, minor = 0.016, 0.008
+
+    def y_lin(t):
+        return y0 + (y1 - y0) * np.asarray(t, float) / lin_max
+
+    def y_log(t):
+        return y0 + (y1 - y0) * (np.log10(np.asarray(t, float)) - lo) / (hi - lo)
+
+    for x in (xl, xr):
+        ax.plot([x, x], [y0, y1], color=DATA, lw=1.0, solid_capstyle="butt")
+    ax.text(xl, 0.965, "linear", color=DATA, fontsize=12.5, ha="center", va="center")
+    ax.text(xr, 0.965, "logarithmic", color=DATA, fontsize=12.5, ha="center", va="center")
+    ax.text(0.012, (y0 + y1) / 2, label, color=DATA, fontsize=12.5, rotation=90,
+            ha="center", va="center")
+    # the linear ruler: its marks on the left
+    for t, text in zip(lin_ticks, lin_tick_labels):
+        ax.plot([xl - major, xl], [y_lin(t)] * 2, color=DATA, lw=0.8)
+        ax.text(xl - major - 0.012, y_lin(t), text, color=DATA, fontsize=style.TICK_PT,
+                ha="right", va="center")
+    # the logarithmic ruler: powers of ten, and 2 ... 9 times each between them
+    for p in range(lo, hi + 1):
+        ax.plot([xr, xr + major], [y_log(10.0 ** p)] * 2, color=DATA, lw=0.8)
+        ax.text(xr + major + 0.012, y_log(10.0 ** p), f"$10^{{{p}}}$", color=DATA,
+                fontsize=style.TICK_PT, ha="left", va="center")
+        if names and p in names:
+            ax.text(xr + major + 0.235, y_log(10.0 ** p), names[p], color=style.FG2,
+                    fontsize=style.TICK_PT, ha="left", va="center")
+        if p < hi:
+            for m in range(2, 10):
+                ax.plot([xr, xr + minor], [y_log(m * 10.0 ** p)] * 2, color=DATA, lw=0.6)
+    # the read-outs and the bracket stand right of the marks' numbers, the words beyond
+    col = xr + major + 0.09
+    # each value joined to itself
+    for k, t in enumerate(v):
+        on = k in labels
+        ax.plot([xl, xr], [y_lin(t), y_log(t)], color=MODEL if on else REF,
+                lw=1.2 if on else 0.8, zorder=2 if on else 1)
+        for x, y in ((xl, y_lin(t)), (xr, y_log(t))):
+            ax.plot(x, y, "o", ms=6, color=MODEL if on else DATA, zorder=4, clip_on=False)
+        if on:
+            ax.text(col, y_log(t), labels[k], color=MODEL, fontsize=TEXT_PT,
+                    ha="left", va="center")
+    # one tenfold step
+    xb = col + 0.012
+    a, b = y_log(10.0 ** step), y_log(10.0 ** (step + 1))
+    ax.plot([xb - 0.012, xb, xb, xb - 0.012], [a, a, b, b], color=MISS, lw=1.3,
+            solid_joinstyle="miter")
+    ax.text(xb + 0.015, (a + b) / 2, "× 10", color=MISS, fontsize=TEXT_PT, ha="left", va="center")
+    return fig
 
 
 def sigma_sum(terms, *, symbol=r"x_i", total_label=None, unit="", size=WIDE):
