@@ -378,12 +378,11 @@
   "name": "Severe COVID in Israel, 15 August 2021",
   "common": {
    "maker": "Israeli Ministry of Health; table by J. Morris, 17 August 2021",
-   "address": "",
+   "address": "https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated",
    "licence": "",
    "size": "",
    "mark": "",
-   "verify": "the counts against the source named on the 2026 slide; read Morris's post again, decide which numbers the slide shows (two copy typos), and say so in the source line",
-   "notes": "P8 1.1 (line 102) and For the Curious 7 (lines 1359-1371). Source line: \"Severe COVID patients in hospital, 15 August 2021, Israeli Ministry of Health; table by J. Morris, 17 August 2021, counts as printed.\" Morris: \"the 91.9 was 90.9 and 2,133,516 was 2,170,563\". No DataCard."
+   "notes": "P8 1.1 (line 102) and For the Curious 7 (lines 1359-1371). Source line: \"Severe COVID patients in hospital, 15 August 2021, Israeli Ministry of Health; table by J. Morris, 17 August 2021, counts as printed.\" Morris: \"the 91.9 was 90.9 and 2,133,516 was 2,170,563\". No DataCard. Settled at build (21 Dec 2026): the slide shows the counts as printed; they add to the table's totals and give Morris's printed rates (91.9 and 13.6 per 100 000), while his corrected 2 170 563 would give 13.4 and a total of 5 671 681."
   },
   "decks": {
    "p8": {
@@ -399,7 +398,7 @@
    "maker": "Kristen Gorman and the Palmer Station LTER programme (Gorman, Williams and Fraser 2014); packaged by Horst, Hill and Gorman, `palmerpenguins`, 2020",
    "address": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv",
    "licence": "CC0 (the package README, read 17 Dec 2026)",
-   "size": "344 rows, 8 columns; 15 241 bytes",
+   "size": "344 rows, 8 columns; 15 241 bytes",
    "mark": "the text `NA`: 19 cells in 11 rows",
    "checked": "2026-12-17",
    "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
@@ -421,12 +420,11 @@
   "name": "Rapid antigen tests in people without symptoms (Cochrane CD013705)",
   "common": {
    "maker": "Cochrane review CD013705",
-   "address": "",
+   "address": "https://doi.org/10.1002/14651858.CD013705.pub4",
    "licence": "",
    "size": "sensitivity 53.0%, specificity 99.6%, example prevalence 0.5%",
    "mark": "",
-   "verify": "the version (year) and the three percentages again at build",
-   "notes": "P8 1.1 (line 76) and slide 42: source line \"Rapid antigen tests, people without symptoms: Cochrane review CD013705.\" The 2026 delivery log (1 Dec 2026) records the percentages as read on the review's page in its 2025 update. No DataCard."
+   "notes": "P8 1.1 (line 76) and slide 42: source line \"Rapid antigen tests, people without symptoms: Cochrane review CD013705.\" The 2026 delivery log (1 Dec 2026) records the percentages as read on the review's page in its 2025 update. No DataCard. Checked at build: CD013705.pub4, 28 Nov 2025 (PubMed 41312797); 53.0% is the subgroup tested where testing was open to anyone, specificity 99.6%; the review itself gives a PPV of 40% at 0.5% prevalence."
   },
   "decks": {
    "p8": {
@@ -439,15 +437,14 @@
  "ucb-admissions-1973": {
   "name": "UC Berkeley graduate admissions, 1973",
   "common": {
-   "maker": "Bickel, Hammel and O'Connell, Science 187 (1975) 398–404; R's `UCBAdmissions`",
+   "maker": "Bickel, Hammel and O'Connell, Science 187 (1975) 398–404; R's `UCBAdmissions`, via Rdatasets",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv",
-   "licence": "R's `datasets` package; Rdatasets states the licence of each source package",
+   "licence": "no licence stated for the data; Rdatasets README: \"My understanding is that these datasets are free to re-distribute\" (read 17 Dec 2026)",
    "size": "24 rows, 5 columns: `rownames`, `Admit`, `Gender`, `Dept`, `Freq`; 4526 applicants; 590 bytes",
    "mark": "no mark; the departments are letters A to F, and the university's other departments are not in the table",
    "checked": "2026-12-17",
    "sha256": "92ae5a362fd3a09847ee388823286381b847b48fd1c9a1eca387c987a1b5eba3",
-   "verify": "the paper's pages; the licence; the paper's count of departments (not said until checked)",
-   "notes": "P8 1.1 (lines 80-100). Off the main path: For the Curious 4–6 and the swap of 1.4, with its own short card before its first number. Paper title: \"Sex Bias in Graduate Admissions: Data from Berkeley\". `rownames` is the row number added by Rdatasets. Header and row copied byte for byte from the download of 17 Dec (no quotes, LF line ends)."
+   "notes": "P8 1.1 (lines 80-100). Off the main path: For the Curious 4–6 and the swap of 1.4, with its own short card before its first number. Paper title: \"Sex Bias in Graduate Admissions: Data from Berkeley\". `rownames` is the row number added by Rdatasets. Header and row copied byte for byte from the download of 17 Dec (no quotes, LF line ends). Checked at build (21 Dec 2026): Crossref gives pages 398–404 (R's documentation prints 398–403); the paper's whole study is 12 763 applications to 101 departments (8442 men, about 44% admitted; 4321 women, about 35%); R's documentation: \"the six largest departments\"."
   },
   "decks": {
    "p8": {

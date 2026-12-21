@@ -62,7 +62,7 @@ nav:
       - 05 Git and GitHub, Alone and Together: lectures/lecture_5.md
       - 06 Algorithms and Data Structures: lectures/lecture_6.md
       - 07 Data Visualisation: lectures/lecture_7.md
-      - 08 Data Quality and Uncertainty: lectures/lecture_8.md
+      - 08 Describing Data and Probability: lectures/lecture_8.md
       - 09 Hardware, Fitting, Reproducibility: lectures/lecture_9.md
       - 10 Fitting by Gradient Descent: lectures/lecture_10.md
   - Seminars:
