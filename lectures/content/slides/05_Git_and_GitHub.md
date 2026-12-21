@@ -1057,7 +1057,7 @@ hideInToc: true
 
 # Both Commit, the Second Push Is **Refused**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
 <div class="card card-primary pad-compact">
 
@@ -1406,7 +1406,7 @@ hideInToc: true
 
 # Who Changed Line 7 of the Raw **Table**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
 <div class="card card-primary pad-compact">
 
