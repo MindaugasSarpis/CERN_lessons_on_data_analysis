@@ -21,6 +21,15 @@
  * glossary slides, `glossary.<slug>.md` (scripts/gen-glossary.mjs, which also
  * rewrites the workbook's glossary page), imported AFTER all its srcs: the
  * glossary is the very end of the deck.
+ *
+ * A deck of the 2027 edition (`"edition": 2027` in decks.json) also gets
+ * `courseTerm` (the deck's `term`, else the manifest's top-level `term`,
+ * "Autumn 2027") and `courseWeek` (the deck's `week`, else the number of its
+ * slug) in its headmatter, which Slidev passes to `$slidev.configs`: the
+ * cover (theme/layouts/cover.vue) prints them. The names are chosen so that
+ * no slide's own frontmatter uses them (a headmatter key also lands on every
+ * slide of the first src). The cover's `aims:` stay in the cover's own
+ * frontmatter; an aim outside the course's four is a warning.
  */
 import { existsSync } from 'node:fs';
 import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
@@ -42,7 +51,7 @@ const glossaries = await genGlossary(manifest);
 // headmatter block itself, so the lecture's own cover becomes slide 1 —
 // otherwise the headmatter block renders as an empty slide 1 and the cover
 // slips to slide 2.
-function headmatter(title, firstSrc, minutes) {
+function headmatter(title, firstSrc, minutes, extra = []) {
   return [
     '---',
     'theme: ./theme',
@@ -76,6 +85,7 @@ function headmatter(title, firstSrc, minutes) {
     // lands in the frontmatter of every slide of the first lecture, where
     // nothing reads it (Slidev 53; no slide, layout or component uses it).
     `duration: ${minutes}min`,
+    ...extra,
     `src: ./slides/${firstSrc}`,
     '---',
   ].join('\n');
@@ -92,13 +102,23 @@ async function plannedMinutes(deck) {
   return minutes;
 }
 
+// The 2027 cover's term and week (see the header).
+const AIMS = ['tool-agnosticism', 'reproducibility', 'automation', 'data-and-files'];
+function edition2027Config(deck) {
+  if (deck.edition !== 2027) return [];
+  const term = deck.term ?? manifest.term;
+  const week = deck.week ?? Number(deck.slug.slice(0, 2));
+  if (!term) console.warn(`⚠ decks.json: no "term" for the 2027 deck ${deck.slug}`);
+  return [`courseTerm: ${JSON.stringify(term ?? '')}`, `courseWeek: ${week}`];
+}
+
 function entryContent(deck, minutes) {
   const [first, ...rest] = deck.srcs;
   const glossary = glossaries.get(deck.slug);
   const more = [...rest.map((s) => `./slides/${s}`), ...(glossary ? [`./${glossary}`] : [])]
     .map((p) => `\n---\nsrc: ${p}\n---\n`)
     .join('');
-  return `${headmatter(deck.title, first, minutes)}\n${more}`;
+  return `${headmatter(deck.title, first, minutes, edition2027Config(deck))}\n${more}`;
 }
 
 // Clean out stale generated entries (only deck.*.md — never the hand-authored ones).
@@ -116,11 +136,26 @@ async function coverTitle(src) {
   return raw == null ? null : raw.replace(/^(["'])(.*)\1$/, '$2');
 }
 
+// `aims: [a, b]` or a YAML list under `aims:` in the cover's frontmatter.
+async function coverAims(src) {
+  const text = await readFile(join(CONTENT, 'slides', src), 'utf8');
+  const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+  const inline = fm.match(/^aims:[ \t]*\[(.*)\][ \t]*$/m)?.[1];
+  if (inline != null) return inline.split(',').map((a) => a.trim().replace(/^(["'])(.*)\1$/, '$2')).filter(Boolean);
+  const block = fm.match(/^aims:[ \t]*\r?\n((?:[ \t]+-.*\r?\n?)+)/m)?.[1];
+  return block ? block.split(/\r?\n/).map((l) => l.replace(/^\s*-\s*/, '').trim().replace(/^(["'])(.*)\1$/, '$2')).filter(Boolean) : [];
+}
+
 for (const deck of manifest.decks) {
   await writeFile(join(CONTENT, `deck.${deck.slug}.md`), entryContent(deck, await plannedMinutes(deck)), 'utf8');
   const t = await coverTitle(deck.srcs[0]);
   if (t !== deck.title)
     console.warn(`⚠ ${deck.srcs[0]}: cover title ${t === null ? 'missing' : JSON.stringify(t)} ≠ decks.json ${JSON.stringify(deck.title)}`);
+  if (deck.edition === 2027) {
+    const aims = await coverAims(deck.srcs[0]);
+    if (!aims.length) console.warn(`⚠ ${deck.srcs[0]}: the 2027 cover has no aims: [...]`);
+    for (const a of aims) if (!AIMS.includes(a)) console.warn(`⚠ ${deck.srcs[0]}: aim "${a}" is not one of ${AIMS.join(', ')}`);
+  }
 }
 
 // Emit a lightweight lecture index consumed by the in-deck nav overlay

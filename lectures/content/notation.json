@@ -131,7 +131,7 @@
   },
   {
    "id": "x_i",
-   "symbol": "x_i",
+   "symbol": "xᵢ",
    "tex": "x_i",
    "tokens": [
     "x"
@@ -150,7 +150,7 @@
     "\\sum"
    ],
    "read": "sum",
-   "meaning": "add over all rows: add x_i once for each i from 1 to N",
+   "meaning": "add over all rows: add xᵢ once for each i from 1 to N",
    "first": "P4 the loop, P8 the sign",
    "week": 8
   },
@@ -222,7 +222,7 @@
   },
   {
    "id": "n",
-   "symbol": "n, n_i",
+   "symbol": "n, nᵢ",
    "tex": "n,\\ n_i",
    "tokens": [
     "n"
@@ -262,13 +262,13 @@
   },
   {
    "id": "sigma-sub",
-   "symbol": "σ_x̄, σ_i, σ_a, σ₁, σ₂, σ_stat, σ_syst",
+   "symbol": "σ_x̄, σᵢ, σₐ, σ₁, σ₂, σ_stat, σ_syst",
    "tex": "\\sigma_{\\bar{x}},\\ \\sigma_i,\\ \\sigma_1,\\ \\sigma_\\text{stat}",
    "tokens": [
     "\\sigma_"
    ],
    "read": "sigma of …",
-   "meaning": "the uncertainty of that thing: σ_x̄ = s/√N, σ_i, σ_a; σ₁, σ₂ two independent uncertainties; σ_stat, σ_syst",
+   "meaning": "the uncertainty of that thing: σ_x̄ = s/√N, σᵢ, σₐ; σ₁, σ₂ two independent uncertainties; σ_stat, σ_syst",
    "first": "P9, P10",
    "week": 9
   },
@@ -312,7 +312,7 @@
   },
   {
    "id": "z",
-   "symbol": "z, z_i",
+   "symbol": "z, zᵢ",
    "tex": "z,\\ z_i",
    "tokens": [
     "z"
@@ -338,13 +338,13 @@
   },
   {
    "id": "y_i",
-   "symbol": "y_i",
+   "symbol": "yᵢ",
    "tex": "y_i",
    "tokens": [
     "y"
    ],
    "read": "y i",
-   "meaning": "the measured value of the pair (x_i, y_i)",
+   "meaning": "the measured value of the pair (xᵢ, yᵢ)",
    "first": "P8, P10",
    "week": 8,
    "rule": "used from P10 on"
@@ -391,13 +391,13 @@
   },
   {
    "id": "miss",
-   "symbol": "d_i",
-   "tex": "d_i = y_i - f(x_i)",
+   "symbol": "dᵢ",
+   "tex": "d_i",
    "tokens": [
     "d_"
    ],
    "read": "d i",
-   "meaning": "the miss, y_i − f(x_i): data minus model",
+   "meaning": "the miss, yᵢ − f(xᵢ): data minus model",
    "first": "P10",
    "week": 10,
    "rule": "one sign everywhere"
@@ -405,12 +405,12 @@
   {
    "id": "S",
    "symbol": "S",
-   "tex": "S = \\sum d_i^2",
+   "tex": "S",
    "tokens": [
     "S"
    ],
    "read": "S",
-   "meaning": "the sum of the squared misses, Σ d_i²",
+   "meaning": "the sum of the squared misses, Σ dᵢ²",
    "first": "P10",
    "week": 10,
    "rule": "never a speed-up or a signal"
@@ -475,14 +475,14 @@
     "\\chi"
    ],
    "read": "chi squared",
-   "meaning": "the sum of the squared pulls, Σ z_i²",
+   "meaning": "the sum of the squared pulls, Σ zᵢ²",
    "first": "P10 (words only in P7)",
    "week": 10
   },
   {
    "id": "delta",
    "symbol": "Δ",
-   "tex": "\\Delta\\chi^2 = 1",
+   "tex": "\\Delta",
    "tokens": [
     "\\Delta"
    ],
@@ -541,7 +541,7 @@
    "meaning": "two columns of one row; their weights",
    "first": "P14",
    "week": 14,
-   "rule": "one line says x_i was the i-th row in P8; no \"w = (…)\""
+   "rule": "one line says xᵢ was the i-th row in P8; no \"w = (…)\""
   },
   {
    "id": "j",
@@ -604,7 +604,7 @@
   {
    "token": "r_",
    "symbol": "r_i",
-   "why": "r is the correlation coefficient; a miss is d_i"
+   "why": "r is the correlation coefficient; a miss is dᵢ"
   },
   {
    "token": "S(N)",

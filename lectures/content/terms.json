@@ -993,7 +993,7 @@
   },
   {
    "term": "miss",
-   "meaning": "Data minus model: d_i = y_i − f(x_i).",
+   "meaning": "Data minus model: dᵢ = yᵢ − f(xᵢ).",
    "week": 10,
    "other_names": [
     "residual"
@@ -1061,7 +1061,7 @@
   },
   {
    "term": "pull",
-   "meaning": "A miss in units of its uncertainty: (y_i − f(x_i)) ÷ σ_i.",
+   "meaning": "A miss in units of its uncertainty: (yᵢ − f(xᵢ)) ÷ σᵢ.",
    "week": 10
   },
   {
