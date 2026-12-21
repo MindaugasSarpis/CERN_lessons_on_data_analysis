@@ -61,3 +61,11 @@ change. Newest at the bottom.
 - **P10's machine check** (21 Dec 2026): all three runs fitted every year
   from 1881 unasked (+0.054 °C per decade, 134 or 136 years); two printed a
   95% interval (± 0.040) as the ±; one gave the slope per century.
+- **Interactive visuals in every lecture** (owner, 21 Dec 2026: "Introduce
+  relevant interactive visuals with fable at least a few per lecture"):
+  each week gets a pass on the Fable model after its deck is written:
+  build the demos the deck calls, then add interactive visuals where
+  a static figure, table or worked number teaches better when the room can
+  move it (at least three distinct interactive components a lecture). Each
+  pass is planned, criticised, built on the demo kit, rendered and checked
+  by an independent reviewer before it merges.
