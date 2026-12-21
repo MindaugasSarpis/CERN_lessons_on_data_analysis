@@ -10,7 +10,10 @@
  *   - lectures/content/slides/X.md  → every deck listing X in `srcs` (a slide
  *     file no deck lists — the LX template, the combined entry — touches nothing)
  *   - lectures/content/glossary/NN.md → the deck whose slug starts with NN (its
- *     glossary slides, scripts/gen-glossary.mjs)
+ *     glossary slides, scripts/gen-glossary.mjs); glossary/2027/NN.md → the
+ *     2027 deck NN
+ *   - the 2027 registries (lectures/content/datasets.json, notation.json,
+ *     terms.json) → every deck with "edition": 2027
  *   - paths that never reach a rendered deck are ignored: docs/, the workbook,
  *     videos/, misc/, figures/src/ (outputs live in public/figures and DO count),
  *     the non-build scripts (videos.py, timing-report, release, check-runners), editor/agent
@@ -36,6 +39,8 @@ const IGNORE = [
 ];
 const SLIDE = /^lectures\/content\/slides\/([^/]+)$/;
 const GLOSSARY = /^lectures\/content\/glossary\/(\d\d)\.md$/;
+const GLOSSARY_2027 = /^lectures\/content\/glossary\/2027\/(\d\d)\.md$/;
+const REGISTRY_2027 = /^lectures\/content\/(datasets|notation|terms)\.json$/;
 
 /** @returns {{ all: boolean, slugs: string[], reason: string }} */
 export function selectDecks(changed, decks) {
@@ -46,6 +51,15 @@ export function selectDecks(changed, decks) {
     const m = p.match(SLIDE);
     if (m) {
       for (const d of decks) if (d.srcs.includes(m[1])) hit.add(d.slug);
+      continue;
+    }
+    const g27 = p.match(GLOSSARY_2027);
+    if (g27) {
+      for (const d of decks) if (d.edition === 2027 && d.slug.startsWith(`${g27[1]}-`)) hit.add(d.slug);
+      continue;
+    }
+    if (REGISTRY_2027.test(p)) {
+      for (const d of decks) if (d.edition === 2027) hit.add(d.slug);
       continue;
     }
     const g = p.match(GLOSSARY);
