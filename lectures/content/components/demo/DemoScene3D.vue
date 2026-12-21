@@ -1,0 +1,288 @@
+<!--
+  DemoScene3D — a surface that turns in 3D inside a demo, drawn as SVG by the
+  engine of slidev-addon-explain3d (prepareScene, drawFrame, createMotion,
+  createPainter): the same axes, surface and views as the 3D explainers.
+
+    <DemoScene3D ref="scene" v-model:view="state.view" :spec="spec" :data="{ S: heights }"
+                 :overlay="pathSpec" label="what the scene shows" />
+    scene.toView('above')   scene.toggleSpin()   scene.ui  → { spinning, view, canTurn }
+
+  Props: spec (an explain3d scene: axes, view, views, key, layers; a new
+  object rebuilds the scene), data (the arrays its layers name), overlay (a
+  second scene on the same axes, drawn over the first and rebuilt whenever it
+  changes: a path, markers), view (the camera as the engine's snapshot
+  { az, el, spin, view, state }, or null for the opening view; v-model it into
+  a useDemoSync state and the audience's window follows a drag), label.
+
+  A drag turns and tilts it, a double-click or double-tap goes back to the
+  opening view; it turns by itself (the spec's view.turn seconds a turn) only
+  while its slide is shown, and not at all in the overview or the next-slide
+  preview. A window that cannot keep up (frames over 80 ms apart, even with
+  the coarse surface) stops the turning and sends that out as the view, so
+  the presenter's and the audience's windows stop together.
+  Vector only: every surface patch is an SVG path.
+-->
+<script setup>
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { useIsSlideActive, useSlideContext } from '@slidev/client'
+import { prepareScene, drawFrame, createMotion, createPainter } from 'slidev-addon-explain3d'
+import './demo.css'
+
+const props = defineProps({
+  spec: { type: Object, default: null },
+  data: { type: Object, default: () => ({}) },
+  overlay: { type: Object, default: null },
+  view: { type: Object, default: null },
+  label: { type: String, default: '' },
+})
+const emit = defineEmits(['update:view'])
+
+const TICK_LEN = 6.25
+const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+const { $renderContext } = useSlideContext()
+const isActive = useIsSlideActive()
+const live = computed(() => $renderContext?.value === 'slide' || $renderContext?.value === 'presenter')
+const thumb = computed(() => $renderContext?.value === 'overview' || $renderContext?.value === 'previewNext')
+
+const failed = ref('')
+let scene = null
+let baseLayers = []
+let motion = null
+let overlayDirty = true
+const ready = ref(false)
+function build() {
+  if (!props.spec) return
+  try {
+    scene = prepareScene(props.spec, props.data)
+    baseLayers = scene.layers
+    const keep = motion ? motion.snapshot() : props.view
+    motion = createMotion(scene, { reduceMotion })
+    if (keep) motion.apply(keep, performance.now())
+    if (thumb.value) motion.spinning = false
+    overlayDirty = true
+    failed.value = ''
+    ready.value = true
+  } catch (e) {
+    failed.value = String(e?.message || e)
+    console.error(`[DemoScene3D] ${failed.value}`)
+  }
+}
+build()
+
+const plotRef = ref(null)
+const itemsG = ref(null)
+const W = ref(0)
+const H = ref(0)
+const frame = shallowRef(null)
+const tick = ref(0)
+let painter = null
+let raf = 0
+let dragging = null
+let slow = false
+let tooSlow = false
+let lastAt = 0
+let gap = 0
+let gapN = 0
+
+function draw(coarse) {
+  if (!scene || !W.value || !H.value || !itemsG.value || failed.value) return
+  try {
+    if (overlayDirty) {
+      overlayDirty = false
+      scene.layers = props.overlay ? [...baseLayers, ...prepareScene(props.overlay, {}).layers] : baseLayers
+    }
+    painter ||= createPainter(itemsG.value)
+    const f = drawFrame(scene, { azim: motion.azim, elev: motion.elev, state: motion.state }, { width: W.value, height: H.value }, { live: true, coarse: coarse || thumb.value })
+    painter.paint(f.items)
+    frame.value = f
+  } catch (e) {
+    failed.value = String(e?.message || e)
+    console.error(`[DemoScene3D] ${failed.value}`)
+  }
+}
+function loop(now) {
+  raf = 0
+  if (!motion || failed.value) return
+  const shown = isActive.value && live.value && !document.hidden
+  const moving = motion.step(now, shown && !dragging) || !!dragging
+  draw(moving && slow)
+  if (moving) {
+    if (lastAt) {
+      const g = now - lastAt
+      gap = gapN ? 0.8 * gap + 0.2 * g : g
+      gapN++
+      // too slow even with the coarse surface: stop turning, and say so, so that the other window stops too
+      if (gapN > 8 && gap > 34 && !slow) { slow = true; gapN = 0 } else if (gapN > 8 && gap > 80 && slow && !tooSlow && motion.spinning) { tooSlow = true; motion.spinning = false; changed() }
+    }
+    lastAt = now
+    kick()
+  } else {
+    lastAt = 0
+    tick.value++
+  }
+}
+function kick() { if (!raf && typeof requestAnimationFrame !== 'undefined') raf = requestAnimationFrame(loop) }
+watch([ready, W, H], () => nextTick(() => { draw(false); kick() }))
+watch([isActive, live], () => kick())
+watch(() => props.spec, () => { build(); kick() })
+watch(() => props.overlay, () => { overlayDirty = true; kick() }, { flush: 'sync' })
+
+// the camera, shared: what this window did goes out, what another did comes in
+let sent = ''
+// a new "turn" or "reset" measures the frame rate afresh
+function rearm() { tooSlow = false; gapN = 0; lastAt = 0 }
+function changed() {
+  tick.value++
+  kick()
+  if (!motion) return
+  const s = motion.snapshot()
+  sent = JSON.stringify(s)
+  emit('update:view', s)
+}
+watch(() => props.view, (v) => {
+  if (!motion) return
+  if (!v) { if (sent) { sent = ''; rearm(); motion.toView(null, performance.now()); motion.spinning = motion.canTurn && !thumb.value; tick.value++; kick() } return }
+  const json = JSON.stringify(v)
+  if (json === sent) return
+  sent = json
+  if (v.spin && !motion.spinning) rearm()
+  motion.apply(v, performance.now())
+  tick.value++
+  kick()
+}, { deep: true })
+
+let lastTap = { t: 0, x: 0, y: 0 }
+function onDown(e) {
+  if (!ready.value || (e.pointerType === 'mouse' && e.button !== 0)) return
+  e.stopPropagation()
+  e.preventDefault()
+  const now = performance.now()
+  if (now - lastTap.t < 380 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+    lastTap.t = 0
+    motion.toView(null, now)
+    changed()
+    return
+  }
+  lastTap = { t: now, x: e.clientX, y: e.clientY }
+  const r = plotRef.value.getBoundingClientRect()
+  dragging = { id: e.pointerId, x: e.clientX, y: e.clientY, w: r.width, h: r.height, moved: false }
+  e.currentTarget.setPointerCapture?.(e.pointerId)
+}
+function onMove(e) {
+  if (!dragging || e.pointerId !== dragging.id) return
+  const dx = e.clientX - dragging.x
+  const dy = e.clientY - dragging.y
+  if (!dragging.moved && Math.hypot(dx, dy) < 3) return
+  dragging.moved = true
+  dragging.x = e.clientX
+  dragging.y = e.clientY
+  motion.drag(dx / dragging.w, dy / dragging.h)
+  changed()
+}
+function onUp(e) {
+  if (!dragging || e.pointerId !== dragging.id) return
+  dragging = null
+  kick()
+}
+function toView(id) { if (!ready.value) return; motion.toView(id, performance.now()); changed() }
+function toggleSpin() { if (!ready.value) return; rearm(); motion.toggleSpin(); changed() }
+const ui = computed(() => {
+  tick.value // eslint-disable-line no-unused-expressions
+  if (!motion) return { spinning: false, view: null, canTurn: false }
+  return { spinning: motion.spinning, view: motion.view, canTurn: motion.canTurn }
+})
+defineExpose({ toView, toggleSpin, ui })
+
+const gid = `ds3-key-${Math.random().toString(36).slice(2)}`
+const keyTicks = (k) => k.ticks.map((t) => `M${k.x + k.width} ${t.y}h-${TICK_LEN}`).join('')
+let ro = null
+onMounted(() => {
+  ro = new ResizeObserver(([e]) => {
+    W.value = Math.round(e.contentRect.width)
+    H.value = Math.round(e.contentRect.height)
+  })
+  if (plotRef.value) ro.observe(plotRef.value)
+})
+onBeforeUnmount(() => {
+  ro?.disconnect()
+  if (raf) cancelAnimationFrame(raf)
+})
+</script>
+
+<template>
+  <figure ref="plotRef" class="demo-plot demo-plot-plain ds3" :data-state="failed ? 'failed' : ready ? 'live' : 'loading'">
+    <p v-if="failed" class="ds3-msg">{{ failed }}</p>
+    <svg
+      v-show="!failed"
+      class="ds3-svg"
+      :viewBox="`0 0 ${Math.max(W, 1)} ${Math.max(H, 1)}`"
+      :width="Math.max(W, 1)"
+      :height="Math.max(H, 1)"
+      role="img"
+      :aria-label="label"
+      @pointerdown="onDown"
+      @pointermove="onMove"
+      @pointerup="onUp"
+      @pointercancel="onUp"
+    >
+      <defs v-if="frame?.key">
+        <linearGradient :id="gid" x1="0" y1="1" x2="0" y2="0">
+          <stop v-for="s in frame.key.stops" :key="s.off" :offset="s.off" :stop-color="s.col" />
+        </linearGradient>
+      </defs>
+      <g v-if="frame" class="ds3-edges">
+        <line v-for="(e, i) in frame.edges" :key="i" :x1="e.x1" :y1="e.y1" :x2="e.x2" :y2="e.y2" />
+      </g>
+      <g ref="itemsG" class="ds3-items" />
+      <template v-if="frame">
+        <g v-for="ax in frame.axes" :key="'a' + ax.k" class="ds3-axis">
+          <g v-for="t in ax.ticks" :key="t.text">
+            <line :x1="t.x" :y1="t.y" :x2="t.x2" :y2="t.y2" />
+            <text :x="t.lx" :y="t.ly" :text-anchor="ax.anchor" dominant-baseline="central">{{ t.text }}</text>
+          </g>
+          <text class="ds3-name" :x="ax.name.x" :y="ax.name.y" :text-anchor="ax.name.anchor" dominant-baseline="central">{{ ax.name.text }}</text>
+        </g>
+        <text v-for="(l, i) in frame.labels" :key="'l' + i" class="ds3-label" :x="l.x" :y="l.y" :text-anchor="l.anchor" :fill="l.fill" dominant-baseline="central">{{ l.text }}</text>
+        <g v-if="frame.key" class="ds3-key">
+          <text class="ds3-name" :x="frame.key.x + frame.key.width / 2" :y="frame.key.top - 18" text-anchor="middle">{{ frame.key.label }}</text>
+          <rect class="ds3-keybar" :x="frame.key.x" :y="frame.key.top" :width="frame.key.width" :height="frame.key.bottom - frame.key.top" :fill="`url(#${gid})`" />
+          <path class="ds3-keyticks" :d="keyTicks(frame.key)" />
+          <text v-for="t in frame.key.ticks" :key="t.text" :x="frame.key.x + frame.key.width + TICK_LEN" :y="t.y" dominant-baseline="central">{{ t.text }}</text>
+        </g>
+      </template>
+    </svg>
+  </figure>
+</template>
+
+<style scoped>
+.ds3-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--x3d-font, var(--font-figure));
+  font-weight: 400;
+  font-variant-numeric: normal;
+  letter-spacing: 0;
+  text-rendering: geometricPrecision;
+}
+.ds3-svg:active { cursor: grabbing; }
+.ds3-edges line { stroke: var(--hair-strong); stroke-width: 1; }
+.ds3-items { stroke-linecap: round; stroke-linejoin: round; }
+.ds3-axis line, .ds3-keyticks { fill: none; stroke: var(--fg); stroke-width: 1; }
+.ds3-keybar { stroke: var(--fg); stroke-width: 1; }
+.ds3-axis text, .ds3-key text { fill: var(--fg); font-size: var(--x3d-tick-size, var(--fig-tick-label, 13.75px)); }
+.ds3-axis .ds3-name, .ds3-key .ds3-name { font-size: var(--x3d-name-size, var(--fig-axis-label, 15.625px)); }
+.ds3-label {
+  font-size: var(--x3d-tick-size, var(--fig-tick-label, 13.75px));
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ds3-msg { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--warn); font-size: 0.875rem; }
+</style>
