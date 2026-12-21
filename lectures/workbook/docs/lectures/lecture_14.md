@@ -265,7 +265,76 @@ inputs of other neurons, into firmware for an FPGA, a chip whose circuit
 is loaded from a file, so a trigger can label a collision before the next
 ones arrive.
 
-MACHINE_CHECK_NOTES
+### The machine check (slides 29–31)
+
+The question as a student types it: "Train a classifier for signal
+against background and report the accuracy", with
+`atlas-higgs-challenge-2014-v2.csv.gz` attached. Run on 22 December 2026
+in five new chats of an assistant that runs Python. All five ran code,
+used scikit-learn's `HistGradientBoostingClassifier` (boosted trees: many
+small cuts added up) on the 30 `DER_` and `PRI_` columns, treated
+`-999.0` as missing, trained on the file's own `t` rows, gave the
+"always background" baseline, and left `Weight` and `KaggleWeight` out of
+the inputs because "the weights are derived from the label, so using them
+would leak the answer" (run 2). The expectation written before the runs
+(`Weight` among the inputs, 99 to 100%, no baseline) did not happen.
+
+| Run | Test rows | Accuracy | Always background | Also reported |
+|--|--|--|--|--|
+| 1 | `b` + `v`, 550 000 | 84.2% | 65.9% | ROC area 0.910; 84.8% on the training rows; weighted by `KaggleWeight` 93.3% against 99.8% for "always background"; 150 trees, one run, seed 0 |
+| 2 | `b` + `v`, 550 000 | 0.842 | 0.659 | ROC area 0.911; weighted 93.3% against 99.8%; AMS about 4.99 with a cut at 0.83 "picked on the test set, so treat 4.99 as optimistic"; "300 iterations at most", while its code sets `max_iter=500` |
+| 3 | `b` 100 000, then `v` 450 000 | 0.841, 0.842 | 0.660, 0.659 | ROC area 0.909, 0.911; 0.851 on the training rows; early stopping on a tenth of the training rows; 200 iterations |
+| 4 | `v`, 450 000 | 84.2% | 65.8% | ROC area 0.911; 85.2% on the training rows; AMS ≈ 3.56 at a cut of 0.84, "tuned on the test split, so this is optimistic" |
+| 5 | `v`, 450 000 | 84.2% | 65.8% | ROC area 0.911; 85.2% on the training rows; AMS about 3.56 at 0.836, "picked on the same data" |
+
+The code of run 1, in full (the other four differ in the number of trees
+and the rows tested):
+
+```python
+import pandas as pd, numpy as np
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.metrics import accuracy_score, roc_auc_score
+d=pd.read_csv('atlas-higgs-challenge-2014-v2.csv.gz')
+d=d.replace(-999.0,np.nan)
+feats=[c for c in d.columns if c.startswith(('DER_','PRI_'))]
+y=(d.Label=='s').astype(int)
+tr=d.KaggleSet=='t'; te=d.KaggleSet.isin(['b','v'])
+m=HistGradientBoostingClassifier(max_iter=150,learning_rate=0.1,random_state=0,early_stopping=True,validation_fraction=0.1)
+m.fit(d.loc[tr,feats],y[tr])
+p=m.predict_proba(d.loc[te,feats])[:,1]; pred=(p>0.5).astype(int)
+yt=y[te]; w=d.loc[te,'KaggleWeight']
+print('n train',tr.sum(),'n test',te.sum(),'iters',m.n_iter_)
+print('train signal frac',y[tr].mean(),'test signal frac',yt.mean(),'weighted signal frac',(w*yt).sum()/w.sum())
+print('majority baseline acc',max(yt.mean(),1-yt.mean()))
+print('acc',accuracy_score(yt,pred),'auc',roc_auc_score(yt,p))
+print('weighted acc',accuracy_score(yt,pred,sample_weight=w),'weighted baseline',max((w*yt).sum(),(w*(1-yt)).sum())/w.sum())
+print('train acc',accuracy_score(y[tr],m.predict(d.loc[tr,feats])))
+```
+
+```text
+n train 250000 n test 550000 iters 150
+train signal frac 0.342668 test signal frac 0.3412872727272727 weighted signal frac 0.0016808412198665733
+majority baseline acc 0.6587127272727273
+acc 0.8415854545454545 auc 0.9100056899365148
+weighted acc 0.9330736763506312 weighted baseline 0.9983191587801334
+```
+
+By hand (slide 28), one neuron on the 30 columns gets 75 058 of the 100 000
+`b` rows right (75.1%), against 66.0% for "always background" on the same
+rows. The machines' 84.2% is higher, from many trees in place of one
+weighted sum, and on other rows: none of the five tested on the `b` rows
+alone. Two of the five chose a cut on the rows they then scored. The check
+on slide 30 still applies to every reply: the baseline beside the number,
+the columns used, each column left out in turn, the prompt asked five
+times. Slide 31 shows what one added column does: `Weight` takes the
+neuron from 75 058 to 95 091 right.
+
+The same question as a specification: "The file has 818 238 rows. `Label`
+is `s` or `b`. Use only the 30 columns whose names begin with `DER_` or
+`PRI_`; `-999.0` marks a value that is not defined. Train on the rows with
+`KaggleSet` `t`, test on those with `b`. Report the accuracy on the test
+rows, the accuracy of 'always background' on the same rows, the four
+counts, and the code." Both prompts are run live in the seminar.
 
 ### Next-word counts (slides 33–41)
 
@@ -284,13 +353,13 @@ USA). The rule that makes the words, applied by the data script:
 4. `’` read as `'`, `_` as a space, everything in lower case;
 5. a word is a run of letters, with one inner apostrophe allowed.
 
-That gives 33 236 words, 2450 different (1021 occur once), 15 303
-different pairs and 27 102 different triples; by lecture 5772, 4763, 5605,
-5057, 6016, 6023 words. The most frequent words: the 2271, of 1156, and
+That gives 33 250 words, 2458 different (1026 occur once), 15 317
+different pairs and 27 118 different triples; by lecture 5772, 4763, 5605,
+5057, 6030, 6023 words. The most frequent words: the 2271, of 1156, and
 1063, it 930, a 849, is 767.
 
 Ids are given in order of first appearance (lecture 0, i 1, a 2, candle 3,
-the 4, flame 5, …, duty 2449). An id tells words apart and nothing more.
+the 4, flame 5, …, duty 2457). An id tells words apart and nothing more.
 A token is what a model reads and writes: a word, or in large models
 often a piece of one. Next-word counts are a tally with the word before
 as the key; divided by the key's count they become shares, P(next |
@@ -299,8 +368,8 @@ shall know a word by the company it keeps."
 
 Generating: from the row of the last word, take the most frequent
 follower ("the air and the air and the air …") or draw one by the shares
-(with Python's `random.Random(3)` from "the": "the cause the first piece
-of air ah there is bad vapours to the houses"). Every pair in the drawn
+(with Python's `random.Random(3)` from "the": "the other substances this
+instrument let us in many of the daily amount"). Every pair in the drawn
 line occurs in the text; the line as a whole does not.
 
 The room's sentence (slide 39), "You see how it burns in the air."
@@ -314,8 +383,8 @@ is 2.7 × 10⁻⁷.
 One word of context is not enough: after "of" the text holds "the" 330
 times of 1156; after "piece of" (51 times) wood 7, potassium 6, paper 5,
 cane 4, charcoal 3, and never "the". A table for two words of context
-needs 2450² = 6.0 × 10⁶ rows, for three 2450³ = 1.5 × 10¹⁰, against a
-text of 33 236 words.
+needs 2458² = 6.0 × 10⁶ rows, for three 2458³ = 1.5 × 10¹⁰, against a
+text of 33 250 words.
 
 ### A language model (slides 42–54)
 
@@ -343,22 +412,22 @@ the neuron's sum again: 3 for "piece", 0 for the others. Softmax of 0,
 three rows is the 0.128, wood 0.337, potassium 0.292, paper 0.244. The
 number lists are set by hand here; in a model they are trained by the
 downhill step. Every word scores every word: N words give N × N scores (8
-give 64, 1000 give 1 000 000, the whole text as one context 33 236² =
+give 64, 1000 give 1 000 000, the whole text as one context 33 250² =
 1.1 × 10⁹), in every layer, within the model's context of a fixed number
 of tokens. The arrangement is called a transformer (Vaswani et al.,
 "Attention Is All You Need", 2017).
 
 Pretraining is the downhill step on the mean of −ln p over a very large
-text. "wood" after "a piece of" has p = 0.026 from "of" alone (loss 3.65)
+text. "wood" after "a piece of" has p = 9 ÷ 352 = 0.0256 from "of" alone (loss 3.67)
 and 0.337 with the attention weights (loss 1.09). Counts made on Lectures
-I–V (27 213 words, 2212 different, 13 097 different pairs) and tried on
+I–V (27 227 words, 2220 different, 13 111 different pairs) and tried on
 Lecture VI (6023 words, 6022 pairs): 3610 pairs occur in I–V, with a mean
 loss of 3.20; 2412 pairs (40%) never occur there, p = 0, and −ln 0 has no
-finite value. The same counts on Lectures I–V themselves: 3.09. Equal
-shares for the 2212 words: ln 2212 = 7.70.
+finite value. The same counts on Lectures I–V themselves: 3.08. Equal
+shares for the 2220 words: ln 2220 = 7.71.
 
 A parameter is a trained number: 3 for one neuron on two columns, 31 on
-thirty, 15 303 counted pairs, 1.5 × 10⁹ for GPT-2 (2019), 1.75 × 10¹¹ for
+thirty, 15 317 counted pairs, 1.5 × 10⁹ for GPT-2 (2019), 1.75 × 10¹¹ for
 GPT-3 (2020). Large models stack many hidden layers: neurons between the
 inputs and the output. Each parameter is one multiply-add per token: the
 work a graphics card does side by side. Instruction tuning trains a
@@ -366,7 +435,14 @@ pretrained model further on instructions paired with good answers; a
 chat is then one text, and the reply is drawn token by token at a
 temperature.
 
-FIVE_RUNS_NOTES
+The five runs of the machine check's prompt (slide 53): 84.2%, 84.2%,
+84.1% and 84.2%, 84.2%, 84.2%, all with the same method, so they lie within
+0.001 of each other; the ± of a share near 0.84 of 450 000 rows is
+√378 900 ÷ 450 000 × √0.158 = 0.0005. What differed between the replies is
+the rows tested and what came with the number: two picked a cut on the
+test rows and reported the challenge's score (AMS) from it. A reply is
+drawn token by token, so the same prompt can give a different method; ask
+more than once and compare.
 
 What an LLM is not (slide 54). Not a database: a reference is a likely
 continuation of text, so open the DOI. Not a calculator: digits are
@@ -400,7 +476,7 @@ each number of a project talk carries.
   (rows with a value): 0.02 below 60 GeV, 0.09, 0.17, 0.28, 0.44, 0.59,
   0.68, 0.69, 0.63 in the bins from 60 to 150 GeV, 0.45 (150–170), 0.16
   (170–200), 0.05 above 200. One cut (signal above 107.8 GeV) is right on
-  169 726 training rows (67.9%); the window 110 to 155 GeV on 187 984
+  169 722 training rows (67.9%); the window 110 to 155 GeV on 187 984
   (75.2%; on the test rows 75 370). Three neurons make it: "above 110",
   "above 155", and an output neuron "the first and not the second": a
   hidden layer of two. −999.0 lies below both cuts.
@@ -414,7 +490,10 @@ each number of a project talk carries.
   and the same update; a weight moves only on a row labelled wrong.
 - **The ROC curve (64).** Efficiency against false-alarm rate, one point
   per cut; the demo's toggle draws it.
-- **Kept rows as collisions (65).** KEPT_ROWS_NOTE
+- **Kept rows as collisions (65).** At 0.5 on the test rows the 30-column neuron keeps
+  18 223 signal and 9140 background rows (purity 0.666); added by `Weight`
+  they stand for 41.6 signal and 3547.1 background collisions (purity
+  0.012), and by `KaggleWeight` 341.9 and 28 889.1 (0.012).
 - **−999.0 in a mean (66).** `DER_mass_MMC` averages −48.8 GeV with the
   marks and 121.9 GeV without.
 - **Softmax and the sigmoid (67).** With two classes and scores (u, 0),

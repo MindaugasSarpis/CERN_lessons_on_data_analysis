@@ -738,15 +738,16 @@ hideInToc: true
 
 <MachineCheck
   asked="Train a classifier for signal against background and report the accuracy"
-  tool="MC_TOOL"
+  tool="an assistant that runs Python, the file attached; five new chats"
   date="22 December 2026"
-  ran="MC_RAN"
+  ran="yes, in all five"
   hand="75.1% of the test rows (one neuron, 30 columns); always background 66.0%"
-  machine="MC_MACHINE"
+  machine="84.2% of 450 000 or 550 000 test rows (boosted trees, 30 columns, Weight left out as a leak); always background 65.8–65.9%"
 />
 
 <!--
-MC_NOTE
+**Say:** five new chats on 22 December 2026, the file attached. Each ran code: boosted trees (many small cuts added up) on the 30 columns, `Weight` and `KaggleWeight` left out "because they would leak the answer", `-999.0` as missing, the baseline given.
+**Say:** what to check is still there: each chose its own test rows (`b` and `v`, or `v` only), so 84.2% and our 75.1% are not on the same rows; two picked a cut on the test rows and reported a score from it.
 (~3 min)
 -->
 
@@ -774,7 +775,7 @@ class: fill
 <!--
 **Say:** leakage: an input that exists only because the label is known. A recorded collision has no `Weight`. One cut, `Weight` below 0.01, labels all 818 238 rows right: signal is 34.2% of the rows and 0.17% of the collisions they stand for. Nothing lies between 0.0057 and 0.0195.
 **Say:** this is the first logarithmic axis of the deck; its reading is in the caption.
-MC_CHECK_NOTE
+**Say:** all five replies of 22 December 2026 left `Weight` out; the check is what shows whether a reply did. One added column takes the neuron from 75 058 to 95 091 right (next slide).
 (~3 min)
 -->
 
@@ -907,7 +908,7 @@ hideInToc: true
 
 | lecture | i | a | candle | the | flame | … | duty |
 |--|--|--|--|--|--|--|--|
-| 0 | 1 | 2 | 3 | 4 | 5 | … | 2449 |
+| 0 | 1 | 2 | 3 | 4 | 5 | … | 2457 |
 
 </div>
 
@@ -922,7 +923,7 @@ hideInToc: true
 <div class="note-text mt-md">Ids in order of first appearance; 309 − 4 says nothing. Token: a word or a piece of one.</div>
 
 <!--
-**Say:** 2450 different words, so 2450 ids. A model reads ids, not letters.
+**Say:** 2458 different words, so 2458 ids. A model reads ids, not letters.
 (~1 min)
 -->
 
@@ -952,7 +953,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Next-word counts: a tally with the word before as the key. 15 303 different pairs.</div>
+<div class="note-text mt-md">Next-word counts: a tally with the word before as the key. 15 317 different pairs.</div>
 
 <!--
 **Say:** P(acid | carbonic), by counting: count by key, then divide by the key's count.
@@ -972,7 +973,7 @@ class: demo
 <NextWordCounts src="p14_text" class="fig-fill mt-sm" />
 
 <!--
-**Do:** click "the": air 137, candle 115, water 94. Press "generate" on "most frequent": "the air and the air and the air …". Switch to "drawn" (the switch draws the line again from the same word): "the cause the first piece of air ah there is bad vapours to the houses".
+**Do:** click "the": air 137, candle 115, water 94. Press "generate" on "most frequent": "the air and the air and the air …". Switch to "drawn" (the switch draws the line again from the same word): "the other substances this instrument let us in many of the daily amount".
 **Say:** in the drawn line every pair of neighbouring words occurs in the text; the line as a whole is not a sentence of the text.
 **If asked:** "you": see 112, will 94, have 42; "at": the 45, once 18, home 6.
 (~3 min)
@@ -1065,15 +1066,15 @@ hideInToc: true
 
 | Context | Possible | Seen in the text |
 |--|--|--|
-| 1 word | 2450 | 2450 |
-| 2 words | 6.0 × 10⁶ | 15 303 |
-| 3 words | 1.5 × 10¹⁰ | 27 102 |
+| 1 word | 2458 | 2458 |
+| 2 words | 6.0 × 10⁶ | 15 317 |
+| 3 words | 1.5 × 10¹⁰ | 27 118 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">Rows needed for three words of context: 1.5 × 10¹⁰. The text has 33 236 words.</div>
+<div class="note-text mt-md">Rows needed for three words of context: 1.5 × 10¹⁰. The text has 33 250 words.</div>
 
 <!--
 **Say:** with "of" alone the model says "the"; with "piece of" it says "wood". A table of every context cannot be filled; the next part computes the shares from weights instead of looking them up.
@@ -1285,7 +1286,7 @@ class: demo
 
 # The Scores of N Words: N × **N**
 
-<div class="note-text">8 words: 64 scores. 1000 words: 1 000 000. If the whole text were one context: 33 236² = 1.1 × 10⁹.</div>
+<div class="note-text">8 words: 64 scores. 1000 words: 1 000 000. If the whole text were one context: 33 250² = 1.1 × 10⁹.</div>
 
 <AttentionLines src="p14_attention" class="fig-fill mt-sm" />
 
@@ -1311,7 +1312,7 @@ hideInToc: true
 
 | From | p | −ln p |
 |--|--|--|
-| "of" alone | 0.026 | 3.65 |
+| "of" alone | 0.0256 | 3.67 |
 | attention | 0.337 | 1.09 |
 
 </div>
@@ -1324,8 +1325,8 @@ hideInToc: true
 |--|--|
 | 3610 seen in I–V | 3.20 |
 | 2412 never seen | p = 0: none |
-| I–V on themselves | 3.09 |
-| equal shares, 2212 words | 7.70 |
+| I–V on themselves | 3.08 |
+| equal shares, 2220 words | 7.71 |
 
 </div>
 
@@ -1352,7 +1353,7 @@ class: fill
 <div class="note-text mt-sm">Each parameter: one multiply-add per token, side by side on a graphics card.</div>
 
 <!--
-**Say:** 3 for one neuron on two columns, 31 on thirty, 15 303 counted pairs, 1.5 × 10⁹ for GPT-2 (2019), 1.75 × 10¹¹ for GPT-3 (2020). The large models stack many hidden layers. A hidden layer of two neurons on this file is in For the Curious.
+**Say:** 3 for one neuron on two columns, 31 on thirty, 15 317 counted pairs, 1.5 × 10⁹ for GPT-2 (2019), 1.75 × 10¹¹ for GPT-3 (2020). The large models stack many hidden layers. A hidden layer of two neurons on this file is in For the Curious.
 **Say:** each parameter is one multiply-add per token: the work a graphics card does side by side.
 (~1.5 min)
 -->
@@ -1401,22 +1402,28 @@ hideInToc: true
 
 # The Accuracy Reported by Five Runs of the **Prompt**
 
-<div class="card card-primary pad-compact mt-md">
-
-`Train a classifier for signal against background and report the accuracy`
-
-</div>
+```text
+Train a classifier for signal against background and report the accuracy
+```
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-FIVE_RUNS_TABLE
+| Run | Accuracy | Test rows | Always background | Also reported |
+|--|--|--|--|--|
+| 1 | 84.2% | `b` + `v`, 550 000 | 65.9% | ROC area 0.910 |
+| 2 | 84.2% | `b` + `v`, 550 000 | 65.9% | AMS 4.99, cut picked on the test rows |
+| 3 | 84.1%, 84.2% | `b`, then `v` | 66.0%, 65.9% | ROC area 0.909, 0.911 |
+| 4 | 84.2% | `v`, 450 000 | 65.8% | AMS 3.56, cut picked on the test rows |
+| 5 | 84.2% | `v`, 450 000 | 65.8% | AMS 3.56, cut picked on the test rows |
 
 </div>
 
-<div class="note-text mt-md">FIVE_RUNS_CAPTION</div>
+<div class="note-text mt-md">All five: 30 columns, `Weight` left out. ± of a share near 0.84 of 450 000 rows: 0.0005; the five lie within 0.001.</div>
 
 <!--
-FIVE_RUNS_NOTE
+**Say:** the same method five times, so the accuracies agree to 0.001; what changed is the test rows chosen and what else came with the number. A reply is drawn word by word, as on the slide "The Shares at Five Temperatures", so ask more than once.
+**Say:** ± = √n ÷ N × √(1 − share) = √378 900 ÷ 450 000 × √0.158 = 0.0014 × 0.40 = 0.0005.
+**If asked:** AMS is the challenge's own score, a significance from the weighted signal and background kept; a cut chosen on the rows it is scored on gives an optimistic value.
 (~2 min)
 -->
 
@@ -1541,7 +1548,7 @@ class: fill
 
 | Rule on `DER_mass_MMC` | Training rows right |
 |--|--|
-| one cut, above 107.8 GeV | 169 726, 67.9% |
+| one cut, above 107.8 GeV | 169 722, 67.9% |
 | window, 110 to 155 GeV | 187 984, 75.2% |
 
 </div>
@@ -1610,7 +1617,7 @@ hideInToc: true
 | The 30-column neuron at 0.5, test rows | Signal | Background | Purity |
 |--|--|--|--|
 | counted in rows | 18 223 | 9140 | 0.666 |
-| added by `Weight` | KEPT_SIG_W | KEPT_BKG_W | KEPT_PUR_W |
+| added by `Weight` | 41.6 | 3547.1 | 0.012 |
 
 </div>
 

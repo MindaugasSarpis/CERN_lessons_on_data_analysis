@@ -330,7 +330,10 @@ for left_out in cols + ["Weight"]:           # each column left out in turn
 ```
 
 ```text
-LEAK_OUT
+30 columns: 0.8394
+31 columns: 1.0
+one cut on Weight at 0.0126 : 1.0
+without Weight : 0.6597
 ```
 
 `HistGradientBoostingClassifier` adds up many small trees, each one
@@ -339,7 +342,7 @@ neuron. `DecisionTreeClassifier(max_depth=1)` is one cut on one column,
 the best it finds; `tree_.threshold[0]` is where it cuts. The loop prints
 only the left-out columns after which one cut is no longer perfect.
 
-MC_SEMINAR_REFERENCE
+**Notice:** with `Weight` the trees reach 1.0, and one cut on `Weight` alone at 0.0126 does too; without it, 0.8394. When the first prompt was run in five new chats on 22 December 2026, every reply left `Weight` out and said why, gave the baseline, and reported 84.1 to 84.2% on test rows it chose itself (`b` and `v`, or `v` only). Today's replies may differ: the loop above is the check either way.
 
 **Ask the room:** which of the two results do you trust, and what would you check first?
 
@@ -381,14 +384,19 @@ print("  test rows:    ", round(forest.score(test[cols], y_test), 4))
 ```
 
 ```text
-SEEN_OUT
+one deep tree: 27101 leaves
+  training rows: 1.0
+  test rows:     0.7642
+100 trees:
+  training rows: 1.0
+  test rows:     0.8371
 ```
 
 A `DecisionTreeClassifier` without `max_depth` splits until every leaf
 holds rows of one label; `RandomForestClassifier` averages 100 such trees,
 each grown on a resample of the rows. `n_jobs=-1` uses every core.
 
-**Notice:** SEEN_NOTICE
+**Notice:** the deep tree has 27 101 leaves for 250 000 training rows and labels every training row right, and only 0.7642 of the test rows, below the 0.8394 of the boosted trees. 100 such trees averaged: 1.0 and 0.8371. The training rows cannot tell these models apart.
 
 **Ask the room:** a tree with nearly one leaf per few training rows: what has it learned?
 
@@ -427,14 +435,20 @@ print(f"± of one share: {np.sqrt(share * N) / N * np.sqrt(1 - share):.4f}")
 ```
 
 ```text
-SPLITS_OUT
+seed 0: 0.8429 of 163648 test rows
+seed 1: 0.8419 of 163648 test rows
+seed 2: 0.8421 of 163648 test rows
+seed 3: 0.8408 of 163648 test rows
+seed 4: 0.8418 of 163648 test rows
+mean 0.8419, s = 0.0007
+± of one share: 0.0009
 ```
 
 `train_test_split(..., test_size=0.2, random_state=seed)` shuffles the
 rows with the seed and keeps a fifth of them for the test. The ± of a
 share is √n ÷ N × √(1 − share), with n = share × N rows right.
 
-**Notice:** SPLITS_NOTICE
+**Notice:** the five accuracies spread by s = 0.0007, the size of the ± of one share, 0.0009: a new split moves the number by about one ±. They lie above the 0.8394 of section 4 because these trees learned from 654 590 rows, not 250 000, and were tested on other rows.
 
 **Ask the room:** a classmate reports one split one point above yours. Better?
 
