@@ -104,9 +104,7 @@ hideInToc: true
 
 # The Line of `TTimeStamp.h` That **Changed**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-md">
 
 ## Before: 32 bits
 
@@ -116,15 +114,13 @@ Int_t  fSec;      // seconds
 
 </div>
 
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-sm">
 
 ## After: 64 bits
 
 ```text
 Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)
 ```
-
-</div>
 
 </div>
 
