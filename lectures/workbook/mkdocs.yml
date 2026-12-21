@@ -63,6 +63,7 @@ nav:
       - 07 Data Visualisation: lectures/lecture_7.md
       - 08 Data Quality and Uncertainty: lectures/lecture_8.md
       - 09 Hardware, Fitting, Reproducibility: lectures/lecture_9.md
+      - 10 Fitting by Gradient Descent: lectures/lecture_10.md
   - Seminars:
       - Overview: seminars/overview.md
       - 02 · Data (Seminar 1): seminars/seminar_01.md
@@ -74,3 +75,4 @@ nav:
       - 07 · Visualisation (Seminar 7): seminars/seminar_07.md
       - 08 · pandas (Seminar 8): seminars/seminar_08.md
       - 09 · Snakemake (Seminar 9): seminars/seminar_09.md
+      - 10 · SciPy (Seminar 10): seminars/seminar_10.md
