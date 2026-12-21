@@ -73,6 +73,7 @@ so a 2026 family regenerates byte for byte as before:
 """
 import hashlib
 import json
+import math
 import os
 import re
 import tempfile
@@ -348,6 +349,29 @@ def thousands(x: float, decimals: int = 0, *, group4: bool = False) -> str:
         whole = f"{int(whole):,}".replace(",", THIN)
     sign = MINUS if x < 0 and float(s) != 0 else ""
     return sign + whole + ("." + frac if frac else "")
+
+
+def signed(x: float, decimals: int = 2) -> str:
+    """A number with its sign always written, as a miss or a slope is:
+    signed(1.32) is '+1.32', signed(-0.954) is '−0.95', and a value that
+    rounds to zero is '0.00', without a sign."""
+    s = thousands(x, decimals)
+    return s if s.startswith(MINUS) or float(f"{abs(x):.{decimals}f}") == 0 else "+" + s
+
+
+def pm(value: float, sigma: float, *, sign: bool = False, sig: int = 2) -> str:
+    """A result with its uncertainty, the ± given to sig significant digits
+    (two, by the course's registry) and the value to the same decimal place,
+    a space on each side of ±: pm(0.3934, 0.0571, sign=True) is
+    '+0.393 ± 0.057', pm(8.0326, 0.2381) is '8.03 ± 0.24'."""
+    if not sigma > 0:
+        raise ValueError("pm: the uncertainty must be positive")
+    decimals = sig - 1 - math.floor(math.log10(sigma))
+    if float(f"{sigma:.{max(decimals, 0)}f}") >= 10 ** (sig - decimals):   # 0.0996 -> 0.10
+        decimals -= 1
+    decimals = max(decimals, 0)
+    left = signed(value, decimals) if sign else thousands(value, decimals)
+    return f"{left} ± {thousands(sigma, decimals)}"
 
 
 class ThousandsFormatter(mticker.Formatter):
