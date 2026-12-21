@@ -17,7 +17,8 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
-assert len(rows("results/gistemp.csv")) == 146, len(rows("results/gistemp.csv"))
+n_gistemp = len(rows("results/gistemp.csv"))
+assert n_gistemp == 146, n_gistemp
 anomalies = rows("results/anomalies.csv")
 assert len(anomalies) == 146, len(anomalies)
 window = [r for r in anomalies if 1970 <= int(r["year"]) <= 2025]
