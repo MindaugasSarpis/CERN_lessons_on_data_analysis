@@ -64,6 +64,7 @@ FULL_W = 830           # under a title, the whole width
 SIDE_W = 544           # the wide column of a grid-side
 HALF_W = 394           # a column of a grid-2
 CARD_W = 372           # ... inside a card
+REFUSED_W = 350        # the column a grid-2 leaves beside a card of long code lines
 T = 14                 # the smallest type, the slide's code size (11.2 pt)
 
 
@@ -458,21 +459,22 @@ def _refused():
     """GitHub has 983a52e (Tomas, 11:40) on 2bf681e; Smiltė's laptop has
     2e9914a (11:45) on the same 2bf681e: her push is refused."""
     base, his, hers = C_JUNE[0], C_WHERE[0], C_UNIT[0]
-    fig, ax = style.diagram(HALF_W, 264)
-    xb, xn = 150, 268
+    w = REFUSED_W
+    fig, ax = style.diagram(w, 264)
+    xb, xn = 112, 222
     for y, title, cid, tone in ((2, "GitHub", his, REMOTE), (158, "Smiltė's laptop", hers, None)):
-        style.dbox(ax, 1, y, HALF_W - 2, 104, tone=tone)
+        style.dbox(ax, 1, y, w - 2, 104, tone=tone)
         style.dtext(ax, 14, y + 25, title, size=15, kind="bold", color=tone or FG)
-        yn = y + 52
-        _line(ax, [(xb - 70, yn), (xb - 44, yn)], dashed=True)
-        _line(ax, [(xb - 44, yn), (xn, yn)])
+        yn = y + 54
+        _line(ax, [(xb - 64, yn), (xb - 40, yn)], dashed=True)
+        _line(ax, [(xb - 40, yn), (xn, yn)])
         _node(ax, xb, yn, _author(base))
         _node(ax, xn, yn, _author(cid), solid=True)
         style.dcode(ax, xb, yn + 28, base, color=FG2, ha="center")
         style.dcode(ax, xn, yn + 28, cid, color=_author(cid), bold=True, ha="center")
         who, when = WHEN[cid]
-        style.dtext(ax, xn + 18, yn - 14, f"{who}, {when}", size=T, color=FG)
-    style.darrow(ax, (xn, 196), (xn, 112), tone=WARN, dashed=True)
+        style.dtext(ax, xn + 16, yn - 12, f"{who}, {when}", size=T, color=FG)
+    style.darrow(ax, (xn, 198), (xn, 112), tone=WARN, dashed=True)
     _cross(ax, xn, 134)
     style.dcode(ax, xn - 14, 138, "git push", color=WARN, bold=True, ha="right")
     style.dtext(ax, xn + 14, 138, "refused", size=T, color=WARN, kind="bold")
