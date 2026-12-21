@@ -897,7 +897,7 @@ hideInToc: true
   date="21 December 2026"
   ran="yes, in all five"
   hand="13/Jul/1995:09, one hour of one day, as written: 14 926, with grep -c"
-  machine="13 July, 09:00–10:00: 14 926, in all five; each also offered hour 14 of every day: 122 479"
+  machine="13 July, 09:00–10:00: 14 926, in all five; all five named the other reading, four with hour 14 of every day: 122 479"
 />
 
 ```text
@@ -906,7 +906,7 @@ $ awk '{print substr($4,2,14)}' NASA_access_log_Jul95 | sort | uniq -c | sort -r
 ```
 
 <!--
-**Say:** the question as a student types it, with two lines of the log and the packed file, in five new chats. All five ran code and gave the same hour as the hand count; all five also named the other reading, the hour of the day summed over the month. The line shown is one of the five.
+**Say:** the question as a student types it, with two lines of the log and the packed file, in five new chats. All five ran code and gave the same hour as the hand count; all five also named the other reading, the hour of the day summed over the month, and four gave its count. The line shown is one of the five.
 **Ask:** which hour does each number name?
 (~3 min)
 -->
