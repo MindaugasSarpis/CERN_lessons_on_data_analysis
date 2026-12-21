@@ -934,7 +934,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Three Numbers That Check the Machine's **Script**
+# Four Checks of the Machine's **Script**
 
 <MachineCheck part="check" check="Rows read: all? Months in each decade: 120? One year by hand: the same mean?">
 
