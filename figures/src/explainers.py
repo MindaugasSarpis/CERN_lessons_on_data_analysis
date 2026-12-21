@@ -19,11 +19,13 @@ title: the slide has it. Numbers are written as the slides write them
 (style.signed, style.pm, style.thousands: a true minus, ± with spaces).
 
 Built: error_bar, gaussian_areas, derivative_as_slope, miss_and_pull,
-surface_two_parameters (the five of P10), log_axis (P2). The others are stubs with their
+surface_two_parameters (the five of P10), log_axis (P2), bin_and_density,
+box_whiskers with box_numbers (P7). The others are stubs with their
 signature and what they are to draw; the week named in each builds it.
 """
 import math
 
+import matplotlib.patches as mpatches
 import matplotlib.patheffects as patheffects
 import matplotlib.pyplot as plt
 import numpy as np
@@ -474,15 +476,85 @@ def surface_two_parameters(S, alim, blim, levels, *, xlabel, ylabel, start=None,
 
 # ---- stubs: the notions other weeks introduce ------------------------------------------
 
-def bin_and_density(values, edges, *, xlabel, unit, highlight=None, size=SIDE):
-    """STUB (P7 "Data Visualisation"; recalled in P8, P9, P11): a bin and a
-    density.
+def bin_and_density(values, edges, *, xlabel, ylabel, unit="", highlight=None, density_label=None,
+                    decimals=1, drop=None, size=SIDE):
+    """A bin is an interval of values; a histogram's bar is as tall as the
+    number of values in its bin.
 
-    To draw: the values as strokes on the axis, the bins of `edges` over
-    them, the bar of the bin `highlight` with its count written in it; a
-    second scale on the right in counts per unit (count ÷ bin width), so the
-    same bars read as a density whose area is the count."""
-    raise NotImplementedError("explainers.bin_and_density: built with P7")
+    The bins of `edges` (equal widths) stand as columns on the value axis.
+    With few values (drop, by default up to 12) each value is a point on a
+    row above the columns, with its number, and an arrow drops it into its
+    bin, where it adds one block to the bar; the bar carries its count.
+    With many values they are strokes under the axis and the bars are plain.
+    A value on an edge goes to the bin on its right. highlight: the index of
+    the bin whose bar is drawn in the accent. density_label: with it, a
+    second scale on the right, count ÷ bin width ("days per °C"), so the
+    same bars read as a density whose area is the count; without it there is
+    one scale, the count (a deck that has not yet named a density).
+
+    (The stub drew the second scale always; P7 shows this drawing nine
+    slides before it names a density, so the scale is asked for.)
+    """
+    v = np.asarray(values, float)
+    edges = np.asarray(edges, float)
+    width = float(edges[1] - edges[0])
+    if not np.allclose(np.diff(edges), width):
+        raise ValueError("bin_and_density: the bins must have one width")
+    where = np.searchsorted(edges, v, side="right") - 1      # an edge value goes right
+    if where.min() < 0 or where.max() >= len(edges) - 1:
+        raise ValueError("bin_and_density: a value lies outside the bins")
+    counts = np.bincount(where, minlength=len(edges) - 1)
+    drop = len(v) <= 12 if drop is None else drop
+    top = int(counts.max())
+    fig, ax = plt.subplots(figsize=size)
+    inset = 0.035 * width
+    if drop:
+        row = top + 1.15                     # the row of the values, above the tallest bar
+        for e in edges:
+            ax.plot([e, e], [0, row + 0.25], color=REF, lw=0.7, ls=(0, (2, 3)), zorder=1)
+        level = np.zeros(len(counts), int)
+        for x, k in zip(v, where):
+            colour = MODEL if k == highlight else DATA
+            ax.add_patch(plt.Rectangle((edges[k] + inset, level[k] + 0.03), width - 2 * inset, 0.94,
+                                       fc=colour, ec="none", alpha=0.9 if k == highlight else 0.3,
+                                       zorder=2))
+            ax.add_patch(plt.Rectangle((edges[k] + inset, level[k] + 0.03), width - 2 * inset, 0.94,
+                                       fc="none", ec=colour, lw=1.2, zorder=3))
+            level[k] += 1
+            ax.annotate("", xy=(x, level[k] + 0.06), xytext=(x, row - 0.1),
+                        arrowprops=dict(arrowstyle="-|>", color=MISS, lw=1.3, shrinkA=0, shrinkB=0,
+                                        mutation_scale=11), zorder=5)
+            ax.plot(x, row, "o", ms=7, color=DATA, zorder=6)
+            ax.text(x, row + 0.16, f"{style.thousands(x, decimals)} {unit}".rstrip(), color=DATA,
+                    fontsize=TEXT_PT, ha="center", va="bottom")
+        for k, c in enumerate(counts):
+            if c:
+                ax.text(edges[k] + width / 2, c / 2, str(c), fontsize=13, ha="center", va="center",
+                        color=style.BG if k == highlight else DATA, zorder=4)
+        ax.set_ylim(0, row + 0.75)
+        ax.set_yticks(range(top + 1))
+    else:
+        base = [c for c in counts]
+        ax.stairs(base, edges, fill=True, color=DATA, alpha=0.16, lw=0, zorder=2)
+        ax.stairs(base, edges, color=DATA, lw=1.1, zorder=3)
+        if highlight is not None:
+            ax.stairs(counts[highlight:highlight + 1], edges[highlight:highlight + 2], fill=True,
+                      color=MODEL, lw=0, zorder=4)
+            ax.text(edges[highlight] + width / 2, counts[highlight], f" {counts[highlight]}",
+                    color=MODEL, fontsize=TEXT_PT, ha="center", va="bottom")
+        ax.vlines(v, -0.07 * top, -0.015 * top, color=DATA, lw=0.8)
+        ax.axhline(0, color=DATA, lw=0.8)
+        ax.set_ylim(-0.09 * top, 1.15 * top)
+    ax.set(xlabel=xlabel, ylabel=ylabel, xlim=(edges[0], edges[-1]))
+    if len(edges) <= 16:
+        ax.set_xticks(edges, [f"{e:g}".replace("-", style.MINUS) for e in edges])
+    ax.yaxis.set_minor_locator(plt.NullLocator())
+    if density_label:
+        ax.tick_params(axis="y", which="both", right=False)
+        right = ax.secondary_yaxis("right", functions=(lambda c: c / width, lambda d: d * width))
+        right.set_ylabel(density_label)
+        right.minorticks_off()
+    return fig
 
 
 def log_axis(values, labels=None, *, label, lin_ticks=None, lin_tick_labels=None,
@@ -592,14 +664,177 @@ def sigma_sum(terms, *, symbol=r"x_i", total_label=None, unit="", size=WIDE):
     raise NotImplementedError("explainers.sigma_sum: built with P8")
 
 
-def box_whiskers(values, *, xlabel, unit="", whisker=1.5, size=WIDE):
-    """STUB (P7; recalled in P8): what the parts of a box plot are.
+def box_numbers(values, counts=None, whisker=1.5):
+    """The numbers of a box plot by the course's one percentile rule (P6):
+    share x N places along the sorted values; a whole number of places is
+    halfway between that value and the next, otherwise the next value up.
+    values with counts: each distinct value and how often it occurs.
+    Exact (fractions of the decimal text of each value), returned as floats:
+    q1, median, q3, length, limits (q1 - whisker x length, q3 + whisker x
+    length), whiskers (the last values inside the limits), beyond (the
+    values outside, each once per occurrence, nearest the box first)."""
+    from fractions import Fraction
+    counts = [1] * len(values) if counts is None else list(counts)
+    pairs = sorted((Fraction(str(v)), int(c)) for v, c in zip(values, counts) if c)
+    n = sum(c for _, c in pairs)
 
-    To draw: the values as a strip of points and under it their box: the
-    median, the quartiles (the box holds the middle half), the whiskers to
-    the last value within `whisker` box lengths, the values beyond drawn
-    singly; each part named once with its number."""
-    raise NotImplementedError("explainers.box_whiskers: built with P7")
+    def at(place):                      # the value at a place, counted from 1
+        seen = 0
+        for v, c in pairs:
+            seen += c
+            if place <= seen:
+                return v
+        raise IndexError(place)
+
+    def percentile(share):
+        pos = Fraction(share) * n
+        if pos.denominator == 1:
+            return (at(int(pos)) + at(int(pos) + 1)) / 2
+        return at(math.ceil(pos))
+
+    q1, med, q3 = (percentile(Fraction(k, 4)) for k in (1, 2, 3))
+    length = q3 - q1
+    lo, hi = q1 - Fraction(str(whisker)) * length, q3 + Fraction(str(whisker)) * length
+    inside = [v for v, _ in pairs if lo <= v <= hi]
+    below = [float(v) for v, c in reversed(pairs) if v < lo for _ in range(c)]
+    above = [float(v) for v, c in pairs if v > hi for _ in range(c)]
+    return dict(n=n, q1=float(q1), median=float(med), q3=float(q3), length=float(length),
+                limits=(float(lo), float(hi)), whiskers=(float(inside[0]), float(inside[-1])),
+                beyond=below + above)
+
+
+def box_whiskers(values, *, xlabel, unit="", whisker=1.5, size=WIDE, counts=None,
+                 strip_every=None, strip=True, names=True, decimals=1, lim=None, zoom=None,
+                 upright=False, ax=None):
+    """What the parts of a box plot are (P7; recalled in P8).
+
+    The values as a strip of points and, under it, their box: the median as
+    a line, the quartiles as the ends of the box (it holds the middle half),
+    the whiskers to the last value within `whisker` box lengths of the box,
+    the values beyond drawn singly. With `names` each part is named once
+    with its number. The numbers are those of box_numbers (the course's
+    percentile rule); the figure keeps them as fig._course_box.
+
+    counts: how often each of `values` occurs (a long record is passed as its
+    distinct values). strip_every=k: the strip shows every k-th of the sorted
+    values (a record too long to draw point by point) and says so; the
+    values beyond the whiskers are always all drawn. strip=False: the box
+    alone. zoom=(lo, hi): the lower end of the box plot between lo and hi
+    drawn again, enlarged, under the lower whisker: the whisker's last
+    value, the limit and the values beyond it, each with its number (for a
+    record whose values beyond lie too close to the whisker to tell apart).
+    upright=True: the value axis runs upwards (the box beside other upright
+    drawings; no names); ax: draw into this Axes instead of a new figure.
+    lim: the ends of the value axis.
+    """
+    b = box_numbers(values, counts, whisker)
+    counts = [1] * len(values) if counts is None else list(counts)
+    if ax is None:
+        fig, ax = plt.subplots(figsize=size)
+    else:
+        fig = ax.figure
+    fig._course_box = b
+    u = f" {unit}" if unit else ""
+
+    def num(v, d=decimals):
+        return style.thousands(v, d)
+
+    def put(v, c):                      # (value, across) -> the plot's (x, y)
+        return (c, v) if upright else (v, c)
+
+    def line(a, v0, c0, v1, c1, **kw):
+        (xa, ya), (xb, yb) = put(v0, c0), put(v1, c1)
+        a.plot([xa, xb], [ya, yb], **kw)
+
+    c_box, half = (0.555, 0.10) if strip else (0.5, 0.2)
+    c_strip, spread = 0.905, 0.05
+    q1, med, q3 = b["q1"], b["median"], b["q3"]
+    w0, w1 = b["whiskers"]
+    # the box, its median, the whiskers with their caps
+    ax.add_patch(plt.Rectangle(put(q1, c_box - half), *(put(q3 - q1, 2 * half)),
+                               fc=style._tint(MODEL, 0.16), ec=MODEL, lw=1.5, zorder=3))
+    line(ax, med, c_box - half, med, c_box + half, color=MODEL, lw=2.4, zorder=4)
+    for a, e in ((q1, w0), (q3, w1)):
+        line(ax, a, c_box, e, c_box, color=MODEL, lw=1.5, zorder=3)
+        line(ax, e, c_box - half * 0.5, e, c_box + half * 0.5, color=MODEL, lw=1.5, zorder=3)
+    for v in b["beyond"]:
+        ax.plot(*put(v, c_box), "o", ms=5, mfc="none", mec=MODEL, mew=1.2, zorder=4)
+    # the strip: each value a point, spread across by a fixed pattern
+    if strip:
+        allv = np.repeat(np.asarray(values, float), counts)
+        allv.sort()
+        shown = allv[::strip_every] if strip_every else allv
+        across = c_strip + spread * (2 * np.random.default_rng(1).random(len(shown)) - 1)
+        xs, ys = put(shown, across)
+        ax.plot(xs, ys, "o", ms=1.9, color=DATA, alpha=0.6, mew=0, zorder=2)
+        for v in b["beyond"]:
+            ax.plot(*put(v, c_strip), "o", ms=1.9, color=DATA, mew=0, zorder=2)
+    if names and not upright:
+        below, above = c_box - half - 0.03, c_box + half + 0.025
+        ax.text(med, below, f"median {num(med)}{u}", color=MODEL, fontsize=TEXT_PT,
+                ha="center", va="top")
+        ax.text(q1, above, f"quartile {num(q1)}{u} ", color=DATA, fontsize=TEXT_PT,
+                ha="right", va="bottom")
+        ax.text(q3, above, f" quartile {num(q3)}{u}", color=DATA, fontsize=TEXT_PT,
+                ha="left", va="bottom")
+        ax.text((q1 + q3) / 2, above, f"the middle half,\n{num(q3 - q1)}{u} long", color=DATA,
+                fontsize=TEXT_PT, ha="center", va="bottom", linespacing=1.1)
+        ax.text(w1, below, f"whisker to {num(w1)}{u}", color=DATA, fontsize=TEXT_PT,
+                ha="right", va="top")
+        ax.text(w0, above if zoom else below, f"whisker to {num(w0)}{u}", color=DATA,
+                fontsize=TEXT_PT, ha="left", va="bottom" if zoom else "top")
+        if strip:
+            what = (f"every {strip_every}th of the {style.thousands(b['n'])} sorted values"
+                    if strip_every else f"the {style.thousands(b['n'])} values")
+            ax.text(w1, c_strip + spread + 0.02, what, color=REF, fontsize=style.TICK_PT,
+                    ha="right", va="bottom")
+    lo, hi = lim or (min(values) - 0.04 * (max(values) - min(values)),
+                     max(values) + 0.04 * (max(values) - min(values)))
+    if upright:
+        ax.set(ylim=(lo, hi), xlim=(0, 1), ylabel=xlabel)
+        ax.set_xticks([])
+    else:
+        ax.set(xlim=(lo, hi), ylim=(0, 1), xlabel=xlabel)
+        ax.set_yticks([])
+        for side in ("left", "right", "top"):
+            ax.spines[side].set_visible(False)
+    if zoom and not upright:
+        z0, z1 = zoom
+        ins = ax.inset_axes([0.025, 0.115, 0.36, 0.25])
+        ins.set(xlim=(z0, z1), ylim=(0, 1))
+        ins.set_yticks([])
+        ins.tick_params(labelsize=style.TICK_MIN_PT, top=False, which="both")
+        for side in ("left", "right", "top"):
+            ins.spines[side].set_visible(False)
+        y = 0.30
+        ins.plot([w0, z1], [y, y], color=MODEL, lw=1.5)
+        ins.plot([w0, w0], [y - 0.16, y + 0.16], color=MODEL, lw=1.5)
+        limit = b["limits"][0]
+        ins.plot([limit, limit], [0.02, 0.98], color=REF, lw=1.0, ls=(0, (4, 3)))
+        ins.text(limit, 1.0, f"{whisker:g} box lengths below the box: {num(limit, decimals + 1)}{u} ",
+                 color=REF, fontsize=style.TICK_MIN_PT + 0.5, ha="right", va="top")
+        out = sorted(v for v in b["beyond"] if v < limit)
+        for v in out:
+            ins.plot(v, y, "o", ms=5, mfc="none", mec=MODEL, mew=1.2)
+        # values closer than a label's width share one label
+        groups = [[out[0]]] if out else []
+        for v in out[1:]:
+            (groups[-1].append(v) if v - groups[-1][-1] < 0.16 * (z1 - z0) else groups.append([v]))
+        for g in groups:
+            ins.text(g[-1] + 0.01 * (z1 - z0) if len(g) > 1 else g[0], y + 0.2,
+                     ", ".join(num(v) for v in g), color=DATA, fontsize=style.TICK_PT,
+                     ha="right" if len(g) > 1 else "center", va="bottom")
+        ins.text(w0 + 0.012 * (z1 - z0), y + 0.2, num(w0), color=MODEL, fontsize=style.TICK_PT,
+                 ha="left", va="bottom")
+        # where the enlarged part lies on the box plot
+        ax.add_patch(plt.Rectangle((z0, c_box - half * 0.8), z1 - z0, half * 1.6, fc="none", ec=REF,
+                                   lw=0.8, zorder=1))
+        for xz, xa in ((z0, 0.0), (z1, 1.0)):
+            ax.add_artist(mpatches.ConnectionPatch(xyA=(xz, c_box - half * 0.8), coordsA=ax.transData,
+                                                   xyB=(xa, 1.0), coordsB=ins.transAxes, color=REF,
+                                                   lw=0.8))
+        fig._course_box_inset = ins
+    return fig
 
 
 def fit_components_and_tail(edges, counts, components, *, xlabel, unit, tail=None,
