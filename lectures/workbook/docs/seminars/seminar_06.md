@@ -1,778 +1,706 @@
-# Seminar 6 · Git
+# Seminar 6 · Algorithms
 
-**Paired lecture:** 06 Version Control with Git · **Format:** a showcase, then a problem, in class
+**Paired lecture:** 06 Algorithms and Data Structures · **Format:** a showcase, then a problem, in class
 
 <!-- ~120 min: the length pnpm timing:check reads -->
 
-**Today's question:** Who changed the mean?
+**Today's question:** Which two airports of Germany are nearest to each other, and how many distances did it take to find them?
 
 The lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
-Everything is typed in the terminal of VS Code (zsh on macOS, Git Bash on
-Windows; the same lines in both). A line that starts with `$` is typed without
-the `$`; `...` stands for lines left out.
+Everything is typed in VS Code: the scripts in the editor, the commands in
+its terminal (zsh on macOS, Git Bash on Windows; the lines are the same in
+both). A line that starts with `$` is typed without the `$`; every other
+line is what comes back; `...` stands for lines left out.
 
-**If time runs short:** leave out section 6 (the conflict); Hint 3 of Part 3 gives the steps to resolve one.
+**If time runs short:** leave out the second half of section 5 (selection sort timed against `sorted`); its numbers are in the lecture.
 
 ??? info "Before the session"
-    - **Room:** Git and Miniforge on every laptop (installed in Seminar 4;
-      the [Setup](../setup.md) page for a laptop that missed it), internet,
-      and a mailbox each student can open (GitHub sends a code).
-    - **No file is handed out.** Two public repositories are cloned from
-      their addresses:
-        - [datasets/global-temp](https://github.com/datasets/global-temp),
-          the yearly and monthly temperature of the Earth from NASA GISS
-          (GISTEMP v4, public domain) and the Met Office (HadCRUT5, Open
-          Government Licence v3), as a data package of datahub.io (CC BY
-          4.0): 70 commits since 2015, 243 KiB;
-        - [MindaugasSarpis/weather-project](https://github.com/MindaugasSarpis/weather-project),
-          the weather station of the lectures: seven commits by Smiltė and
-          Tomas, data CC0, scripts MIT, 554 KiB.
-    - **The outputs** come from runs on 10 November 2026 with Git 2.56.0.
-      A bot adds a commit to `global-temp` on the first day of every month:
-      a later clone has more commits on top, and `main` stands on a newer
-      one. Sections 6 and 7 name the commits they start from by their ids,
-      so their outputs stay as printed. The ids of both clones are the same
-      on every laptop; commits made today get other ids on every laptop.
-    - **Missing a tool?** Git and Miniforge: [Setup, steps
-      2–4](../setup.md#shell); VS Code: [Setup, step 1](../setup.md#vscode).
-    - **Keys** are written for Windows, macOS in brackets. Paths are shown
-      for a Mac (`/Users/smilte/...`); Git Bash shows `/c/Users/smilte/...`.
-    - **Page:** the **▶ Steps** button (bottom right) shows one step at a
-      time; arrows or swipe to move, `Esc` to close.
+    - **Room:** VS Code and Miniforge on every laptop (the
+      [Setup](../setup.md) page, steps 1–4); internet for conda (Python
+      alone: about 30 MB) and for the two data files. Each pair needs one
+      chat tool for section 7 and Part 3, the one they use.
+    - **No file is handed out.** The data come from two public addresses:
+        - GHCN-Daily's station list, `ghcnd-stations.txt` (11.4 MB),
+          `https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt`:
+          NOAA National Centers for Environmental Information. A US
+          government work: no licence named; not CC0. Cite Menne et al.
+          (2012), doi:10.7289/V5D21VHZ, with the access date; NOAA: "In
+          most cases, electronic downloads of the data are free."
+        - OurAirports' airport list, `airports.csv` (12.8 MB),
+          `https://davidmegginson.github.io/ourairports-data/airports.csv`:
+          OurAirports (ourairports.com/data): "All data is released to the
+          Public Domain, and comes with no guarantee of accuracy or fitness
+          for use."
+    - **The numbers** on this page were printed on 21 December 2026 with
+      Python 3.14 from conda-forge, on the station list of that day
+      (133 041 lines, the same file as on 17 December) and the airport list
+      of that day (86 585 rows; it changes daily). The times were taken on
+      a Linux laptop with other work running: your times differ, the
+      counts do not.
+    - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
+      Miniforge: [Setup, steps 2–4](../setup.md#git-python).
 
 ---
 
 ## Part 1 · Set up { #part-1 }
 
-### 1. Check Git, give it your name { #check }
+### 1. A new folder, the environment `analysis` and its file { #start }
 
-<!-- 0:00 · 8 min -->
+<!-- 0:00 · 10 min -->
 
-Every commit records a name and an e-mail. Set them once per laptop.
+Today's library is Python's standard library (`time`, `bisect`, `statistics`, `collections`): the environment holds Python alone.
 
-1. Open VS Code, then the terminal: **View** > **Terminal**. The prompt
-   ends in `%` on a Mac (zsh) and `$` on Windows (Git Bash).
-
-    ??? warning "Windows: the terminal shows `PS` (PowerShell)"
-        `Ctrl+Shift+P` > **Terminal: Select Default Profile** > **Git Bash**.
-        Close the terminal (bin icon) and open a new one. No **Git Bash** in
-        the list: Git is missing, see step 2.
-
-2. Check Git.
+1. Make the folder and go into it; then **File** > **Open Folder...** >
+   `algorithms` > **Open**, and **View** > **Terminal**.
 
     ```text
-    $ git --version
-    git version 2.56.0
+    $ mkdir ~/algorithms
+    $ cd ~/algorithms
     ```
 
-    Any version from 2.40 on is fine.
-
-    ??? warning "`command not found: git`: install it"
-        === "macOS"
-
-            ```text
-            $ brew install git
-            ```
-
-        === "Windows"
-
-            In the Windows terminal (PowerShell), then restart VS Code and
-            take **Git Bash** as in step 1:
-
-            ```text
-            winget install --id Git.Git -e
-            ```
-
-        Close the terminal and open a new one.
-
-3. Your name as it should appear on every commit, and your e-mail: the one
-   of your GitHub account, or the one you will sign up with in section 2.
+2. Make `analysis` with Python alone, from conda-forge, and switch it on.
+   `--yes` answers conda's questions: an older `analysis` is replaced.
 
     ```text
-    $ git config --global user.name "Your Name"
-    $ git config --global user.email "you@example.org"
+    $ conda create -n analysis -c conda-forge python=3.14 --yes
+    ...
+    $ conda activate analysis
+    $ python --version
+    Python 3.14.11
     ```
 
-4. The three settings of the lecture: the first branch of a new repository
-   is called `main`, `git pull` joins two histories with a merge, and Git
-   leaves line endings as they are. None prints anything.
+3. Write the environment into a file; delete its last line, `prefix: ...`,
+   and save.
 
     ```text
-    $ git config --global init.defaultBranch main
-    $ git config --global pull.rebase false
-    $ git config --global core.autocrlf false
+    $ conda env export --from-history > environment.yml
     ```
 
-5. List what Git now knows. It prints the names in small letters.
-
-    ```text
-    $ git config --global --list
-    user.name=Your Name
-    user.email=you@example.org
-    init.defaultbranch=main
-    pull.rebase=false
-    core.autocrlf=false
+    ```yaml title="environment.yml"
+    name: analysis
+    channels:
+      - conda-forge
+    dependencies:
+      - python=3.14
     ```
 
-**Check:** your own name and e-mail in the list.
+4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
+   and how you checked it, three lines per check: the prediction, the
+   check, its number.
 
----
+### 2. The station list, fetched and read { #stations }
 
-### 2. A GitHub account { #account }
+<!-- 0:10 · 5 min -->
 
-<!-- 0:08 · 4 min -->
+A module that fetches the file once and gives every script the lines and the ids: an id is the first 11 characters of a line.
 
-GitHub keeps a copy of a repository online; Part 3 ends there.
+```python title="stations.py"
+# stations.py: GHCN-Daily's station list, fetched once, read into lines and ids
+import os
+import urllib.request
 
-1. Open [github.com](https://github.com) > **Sign up**: the e-mail of
-   section 1, a password and a username, then the code that GitHub e-mails
-   you. The username is in the address of every repository you make. With
-   an account already: **Sign in**.
+URL = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
+if not os.path.exists("ghcnd-stations.txt"):
+    urllib.request.urlretrieve(URL, "ghcnd-stations.txt")
 
-**Check:** you are signed in on github.com and know your username.
+lines = open("ghcnd-stations.txt").read().splitlines()
+ids = [line[:11] for line in lines]
+```
 
----
+```python title="count.py"
+import stations
 
-### 3. A new folder for today's clones { #start }
+print(len(stations.ids))
+print(stations.lines[41655])
+```
 
-<!-- 0:12 · 3 min -->
+```text
+$ python count.py
+133041
+LH000026730  54.6331   25.1000  156.0    VILNIUS                        GSN     26730
+```
 
-Both repositories of today are cloned into one new folder.
-
-1. Make it and go into it.
-
-    ```text
-    $ mkdir ~/s06
-    $ cd ~/s06
-    $ pwd
-    /Users/smilte/s06
-    ```
-
-2. **File** > **Open Folder...** > `s06` (in your home folder) > **Open**,
-   then **View** > **Terminal**.
-
-**Check:** the Explorer shows the empty folder `s06`, and the terminal is in it.
+**Check:** the number of lines (133 041 on 21 December 2026; the file grows: write down today's), and Vilnius on line 41 656, which Python numbers 41 655.
 
 ---
 
 ## Part 2 · Showcase { #part-2 }
 
-The lecturer clones a real data repository, kept by people and since May 2026
-also by a bot, and asks its history four questions; the room watches or types
-along. Every block is typed as it stands.
+The lecturer runs six examples; the room watches or types along. Each
+script sits beside `stations.py` and starts with `import stations`.
 
-### 4. Clone the global temperature data and read 1998 in four versions { #log }
+### 3. A scan and its time { #scan }
 
-<!-- 0:15 · 11 min -->
+<!-- 0:15 · 8 min -->
 
-A clone brings every version of every file. `git log -- FILE` lists the commits that changed the file: who, when, and their message.
+A loop with a counter and a clock: `time.perf_counter()` read before and after.
 
-```text
-$ cd ~/s06
-$ git clone https://github.com/datasets/global-temp.git
-Cloning into 'global-temp'...
-...
-Receiving objects: 100% (284/284), 242.56 KiB | 3.11 MiB/s, done.
-...
-$ cd global-temp
-$ head -3 data/annual.csv
-Source,Year,Mean
-GCAG,1850,-0.4265
-GCAG,1851,-0.2635
-$ git rev-list --count HEAD
-70
-$ git log --format="%h %ad %an: %s" --date=short -- data/annual.csv
-b90e8a3 2026-11-01 Automated commit: Automated commit
-44571fe 2026-10-01 Automated commit: Automated commit
-...
-701a808 2026-05-14 Ola Rubaj: Fix data freshness: add missing entrypoint, bump HadCRUT5 to 5.1.0.0 (#17)
-f5e1081 2024-10-04 gradedSystem: [update][m] Adding necessary changes to files
-d92a358 2017-01-21 Soren Jones: add latest data
-...
-8aa154f 2015-01-22 Soren Jones: initial commit
-$ git grep "GISTEMP,1998," 8aa154f d92a358 f5e1081 b90e8a3 -- data/annual.csv
-8aa154f:data/annual.csv:GISTEMP,1998,0.61
-d92a358:data/annual.csv:GISTEMP,1998,0.64
-f5e1081:data/annual.csv:GISTEMP,1998,0.605
-b90e8a3:data/annual.csv:GISTEMP,1998,0.6083
+```python title="scan.py"
+import time
+import stations
+
+ids = stations.ids
+wanted = "LH000026730"
+
+start = time.perf_counter()
+steps = 0
+for station in ids:
+    steps = steps + 1
+    if station == wanted:
+        break
+print("loop: ", steps, "steps", round((time.perf_counter() - start) * 1000, 3), "ms")
+
+start = time.perf_counter()
+place = ids.index(wanted)
+print("index:", place + 1, "     ", round((time.perf_counter() - start) * 1000, 3), "ms")
+print("in:   ", wanted in ids, "LH000026731" in ids)
 ```
 
-Your speed differs. `Mean` is in °C above or below the mean of a reference
-period, 1951–1980 for NASA's rows, GISTEMP. `git grep` searches the file as it
-was in each commit named.
+```text
+$ python scan.py
+loop:  41656 steps 2.373 ms
+index: 41656       0.752 ms
+in:    True False
+```
 
-**Notice:** 21 of the 70 commits changed `data/annual.csv`, and in four of them the row of 1998 reads 0.61, 0.64, 0.605 and 0.6083 °C.
+**Notice:** `index` and `in` are the same scan, written shorter, and faster because they run inside Python's compiled code; `in` for an id that is not there reads all 133 041.
 
-**Ask the room:** a report of 2017 gives 1998 as 0.64 °C warmer than 1951–1980; the file says 0.6083 today. Which number is wrong?
+**Ask the room:** which id costs a scan the most?
 
 ??? note "Answer"
-    Neither: each is right for its version of the data. NASA recomputes the
-    whole record every month, with late reports and corrections from the
-    stations, and in June 2019 moved to a larger collection of station data
-    (GHCN version 4). A number in a report needs the id of the data it came
-    from: `git show d92a358:data/annual.csv` gives back the file of January
-    2017, byte for byte.
+    An id that is not in the list: every one of the 133 041 is read. Of
+    the ids that are there, the last, `ZI000067991`.
 
-!!! warning "The terminal shows `:` or `(END)` and takes no commands"
-    Git shows long output one screen at a time. Press `q`.
+### 4. Halving with `bisect`, and the order it trusts { #bisect }
 
----
+<!-- 0:23 · 10 min -->
 
-### 5. Find which commit moved the GCAG numbers, and why { #blame }
+`bisect.bisect_left(lst, x)` halves a sorted list and gives the place where `x` is or would go; it does not check that the list is sorted.
 
-<!-- 0:26 · 9 min -->
+```python title="halving.py"
+import bisect
+import time
+import stations
 
-`git log -S` lists the commits that added or removed a text; `git show` prints what a commit changed; `git blame` names the last commit of a line.
+ids = list(stations.ids)
+print("sorted?", ids == sorted(ids))
 
-```text
-$ git grep "GCAG,1880," d92a358 b90e8a3 -- data/annual.csv
-d92a358:data/annual.csv:GCAG,1880,-0.1148
-b90e8a3:data/annual.csv:GCAG,1880,-0.3032
-$ git log -S "GCAG,1880,-0.1148" --oneline -- data/annual.csv
-f5e1081 [update][m] Adding necessary changes to files
-d92a358 add latest data
-$ git log -S "hadcrut5" --oneline -- scripts/process.py
-17a07be [update/polish][l] Updated scripts / added requirements.txt
-$ git show 17a07be -- scripts/process.py | grep -e "cag/time-series" -e "^+GCAG_URL_annual"
--        self.base_url = 'http://www.ncdc.noaa.gov/cag/time-series/global'
-+GCAG_URL_annual = 'https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.0.2.0/analysis/diagnostics/HadCRUT.5.0.2.0.analysis.summary_series.global.annual.csv'
-$ git blame -L 8,8 scripts/process.py
-701a808 (Ola Rubaj 2026-05-14 16:44:15 +0200 8) GCAG_URL_annual = 'https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.1.0.0/analysis/diagnostics/HadCRUT.5.1.0.0.analysis.summary_series.global.annual.csv'
+breaks = 0
+for place in range(1, len(ids)):
+    if ids[place] < ids[place - 1]:
+        breaks = breaks + 1
+print("places out of order:", breaks)
+
+
+def missed(lst):
+    count = 0
+    for station in stations.ids:
+        place = bisect.bisect_left(lst, station)
+        if place == len(lst) or lst[place] != station:
+            count = count + 1
+    return count
+
+
+print("not found, the file as it comes:", missed(ids))
+ids.sort()
+print("not found, after sorting:", missed(ids))
+
+start = time.perf_counter()
+place = bisect.bisect_left(ids, "LH000026730")
+print(place + 1, ids[place], round((time.perf_counter() - start) * 1e6, 1), "µs")
 ```
 
-GCAG is NOAA's series, *Climate at a Glance*. Its number for 1880 left the file
-in `f5e1081`, which wrote the data again; the reason is in the script, changed
-the same day in `17a07be`: since October 2024 the rows labelled GCAG come from
-the Met Office's HadCRUT5, no longer from NOAA (`ncdc.noaa.gov/cag`). Neither
-message says so.
+```text
+$ python halving.py
+sorted? False
+places out of order: 8
+not found, the file as it comes: 1321
+not found, after sorting: 0
+41656 LH000026730 2.8 µs
+```
 
-**Notice:** NOAA measured from the mean of the 20th century, HadCRUT5 from the mean of 1961–1990, a period 0.12 °C warmer in NOAA's own rows of 2017: the same year now gets a lower number.
+The lecture's loop stops when it reads the wanted id; `bisect_left` always
+halves to the end. On a list that is out of order the two land on
+different ids, so they miss different numbers: 1192 in the lecture, 1321
+here.
 
-**Ask the room:** `git blame` names `701a808` for the line with the Met Office's address, `git log -S` names `17a07be`. Why two commits?
+**Notice:** no error, only wrong answers: 1321 ids that are in the file are reported as not there.
+
+**Ask the room:** how would you have noticed without the second run?
 
 ??? note "Answer"
-    `blame` gives the last commit that changed a line: in May 2026 `701a808`
-    changed this one again, from HadCRUT 5.0.2.0 to 5.1.0.0. `log -S` gives
-    every commit that added or removed the text `hadcrut5`: `17a07be`
-    brought it in. To find when a number first changed, search for the text;
-    to find who wrote a line as it stands, blame it.
+    Only by a check: `ids == sorted(ids)` once, or the same search by a
+    second method (a scan, a set) on a sample. Halving itself cannot tell.
 
----
+### 5. Sorting by a column: the two ends, the median, a percentile { #sort }
 
-### 6. Merge the maintainers' fix of a line you also fixed: a conflict { #conflict }
+<!-- 0:33 · 12 min -->
 
-<!-- 0:35 · 9 min -->
+A list of tuples sorts by the first value, then the second; the elevation is characters 32–37 of a line, the name 42–71.
 
-Git joins two branches by itself where they changed different lines, and stops where both changed the same line.
+```python title="ends.py"
+import statistics
+import stations
 
-In November 2024, at `3cb5a07`, line 90 of `README.md` still sent readers to
-NOAA for the GCAG rows. Fix it on a branch of your own made at that commit, then
-merge `b90e8a3` (`main` on 10 November 2026), in which the maintainers fixed the
-same line in May 2026.
+rows = []
+for line in stations.lines:
+    rows.append((float(line[31:37]), line[41:71].strip(), float(line[12:20]), float(line[21:30])))
+rows.sort()
+print(rows[:3])
 
-```text
-$ git switch -c gcag-link 3cb5a07
-Switched to a new branch 'gcag-link'
-$ sed -n 90,91p README.md
-[gcag]: https://www.ncei.noaa.gov/node/6696
-[hadcrut5]: https://www.metoffice.gov.uk/hadobs/hadcrut5/index.html
+real = [row for row in rows if row[0] != -999.9]
+print("marks:", len(rows) - len(real), "real:", len(real))
+print("lowest: ", real[0])
+print("highest:", real[-1])
+
+values = [row[0] for row in real]
+n = len(values)
+print("median:", (values[n // 2 - 1] + values[n // 2]) / 2, statistics.median(values))
+quarter = n // 4                       # 0.25 × n places: a whole number here
+print("25th percentile:", (values[quarter - 1] + values[quarter]) / 2)
+print("mean without the marks:", round(sum(values) / n, 1))
+everything = [row[0] for row in rows]
+print("mean with the marks:   ", round(sum(everything) / len(everything), 1))
 ```
 
-In VS Code, open `README.md` and give line 90 the address of line 91, so that it
-reads `[gcag]: https://www.metoffice.gov.uk/hadobs/hadcrut5/index.html`. Save.
-
 ```text
-$ git commit -am "Link the GCAG rows to HadCRUT5, their source"
-[gcag-link b09bede] Link the GCAG rows to HadCRUT5, their source
- 1 file changed, 1 insertion(+), 1 deletion(-)
-$ git merge --no-edit b90e8a3
-Auto-merging README.md
-CONFLICT (content): Merge conflict in README.md
-Automatic merge failed; fix conflicts and then commit the result.
-$ git status --short
-A  .gitattributes
-M  .github/workflows/actions.yml
-UU README.md
-A  UPDATE_SCRIPT_MAINTENANCE_REPORT.md
-M  data/annual.csv
-M  data/monthly.csv
-M  datapackage.json
-M  scripts/process.py
+$ python ends.py
+[(-999.9, 'ABBOTSFORD', 49.0167, -122.3333), (-999.9, 'ABBOTSLEA', -31.0667, 150.05), (-999.9, 'ABBOTTS', -26.4, 118.4)]
+marks: 4737 real: 128304
+lowest:  (-350.0, 'GHOR SAFI', 31.033, 35.467)
+highest: (5033.0, 'KAZBEK MOUNTAIN', 42.7, 44.517)
+median: 269.4 269.4
+25th percentile: 106.4
+mean without the marks: 496.2
+mean with the marks:    443.0
 ```
 
-Your ids differ. `README.md` now holds both versions of the line, at line 96:
+The lecture's selection sort, typed, against Python's `sorted` on the same
+elevations:
 
-```text
-<<<<<<< HEAD
-[gcag]: https://www.metoffice.gov.uk/hadobs/hadcrut5/index.html
-=======
-[gcag]: https://www.metoffice.gov.uk/hadobs/hadcrut5/
->>>>>>> b90e8a3
+```python title="sort_time.py"
+import random
+import time
+import stations
+
+elevations = [float(line[31:37]) for line in stations.lines]
+
+
+def selection_sort(values):
+    for start in range(len(values) - 1):
+        smallest = start
+        for later in range(start + 1, len(values)):
+            if values[later] < values[smallest]:
+                smallest = later
+        values[start], values[smallest] = values[smallest], values[start]
+
+
+for n in [1000, 2000, 4000]:
+    sample = random.Random(2027).sample(elevations, n)
+    start = time.perf_counter()
+    selection_sort(list(sample))
+    mine = time.perf_counter() - start
+    start = time.perf_counter()
+    sorted(sample)
+    theirs = time.perf_counter() - start
+    print(n, round(mine, 3), "s  sorted:", round(theirs, 5), "s")
 ```
 
-Over the `<<<<<<<` line VS Code offers **Accept Current Change** (yours),
-**Accept Incoming Change** (`b90e8a3`) and **Accept Both Changes**. Click
-**Accept Incoming Change**, save, then mark the file resolved and commit the
-merge.
-
 ```text
-$ git add README.md
-$ git commit --no-edit
-[gcag-link 86959a8] Merge commit 'b90e8a3' into gcag-link
-$ git show --no-patch HEAD
-commit 86959a80f1fa8be12caf4bc41263a5f5630db576 (HEAD -> gcag-link)
-Merge: b09bede b90e8a3
-Author: Your Name <you@example.org>
-Date:   Tue Nov 10 21:32:00 2026 +0200
-
-    Merge commit 'b90e8a3' into gcag-link
-
-    # Conflicts:
-    #       README.md
+$ python sort_time.py
+1000 0.008 s  sorted: 8e-05 s
+2000 0.034 s  sorted: 0.00019 s
+4000 0.137 s  sorted: 0.00037 s
 ```
 
-**Notice:** the changes of 16 commits in seven files came in by themselves (`A`, `M`); only the line that both sides changed (`UU`) waited for a person. The merge commit has two parents, yours and theirs.
+**Notice:** the mark `-999.9` comes first, 4737 times. The hand-written sort takes about four times as long for twice the values; `sorted` barely moves. The largest value, 5033.0 m at 42.7 N, 44.517 E, is the summit of Mount Kazbek, not a weather station: the station on the mountain stands at about 3650 m.
 
-**Ask the room:** had you typed exactly the maintainers' address, `https://www.metoffice.gov.uk/hadobs/hadcrut5/`, would the merge have stopped?
+**Ask the room:** how long would the hand-written sort take for all 133 041?
 
 ??? note "Answer"
-    No. The same change on both sides is no conflict: Git takes it once.
-    Git stops only where the two sides changed the same lines differently,
-    and it never judges which of them is right: a person does.
+    (133 041 ÷ 4000)² ≈ 1100 times the 4000 values: here about 150 s,
+    two and a half minutes. `sorted` takes about 0.02 s.
 
----
+### 6. A dict keyed by id, and a tally { #dict }
 
-### 7. Undo the November update with revert, then with reset { #revert }
+<!-- 0:45 · 10 min -->
 
-<!-- 0:44 · 8 min -->
+A dict built in one line, `{key: value for ...}`; a tally by hand, then by `collections.Counter`.
 
-`git revert` undoes a commit with a new commit; `git reset --hard` moves the branch back, and the commits after that point leave it. Try both on a branch of your own.
+```python title="tally.py"
+import collections
+import time
+import stations
 
-```text
-$ git switch -c undo b90e8a3
-Switched to a new branch 'undo'
-$ git revert --no-edit b90e8a3
-[undo 2d1567c] Revert "Automated commit"
- Date: Tue Nov 10 21:40:00 2026 +0200
- 2 files changed, 643 insertions(+), 643 deletions(-)
-$ git log --oneline -3
-2d1567c (HEAD -> undo) Revert "Automated commit"
-b90e8a3 (origin/main, origin/HEAD, main) Automated commit
-44571fe Automated commit
-$ grep "GISTEMP,1998," data/annual.csv
-GISTEMP,1998,0.6092
-$ git reset --hard 44571fe
-HEAD is now at 44571fe Automated commit
-$ git log --oneline -3
-44571fe (HEAD -> undo) Automated commit
-c3fd761 Automated commit
-bc6ef15 Automated commit
-$ grep "GISTEMP,1998," data/annual.csv
-GISTEMP,1998,0.6092
+station = {line[:11]: line for line in stations.lines}
+print(station["LH000026730"])
+
+counts = {}
+for line in stations.lines:
+    code = line[:2]
+    if code not in counts:
+        counts[code] = 0
+    counts[code] = counts[code] + 1
+print(len(counts), "codes; LH:", counts["LH"])
+print(sum(1 for count in counts.values() if count == 1), "codes with one station")
+print(collections.Counter(line[:2] for line in stations.lines).most_common(5))
+
+keys = stations.ids[::1331][:100]       # 100 ids, spread over the file
+start = time.perf_counter()
+for repeat in range(1000):
+    for key in keys:
+        station[key]
+print("100 000 dict lookups:", round(time.perf_counter() - start, 4), "s")
+start = time.perf_counter()
+for key in keys:
+    stations.ids.index(key)
+print("100 list lookups:    ", round(time.perf_counter() - start, 4), "s")
 ```
 
-Your id and date of the revert differ. The November update changed 643 values of
-NASA's rows, 116 of them yearly means, and added no month.
+```text
+$ python tally.py
+LH000026730  54.6331   25.1000  156.0    VILNIUS                        GSN     26730
+218 codes; LH: 22
+40 codes with one station
+[('US', 78570), ('AS', 17088), ('CA', 9906), ('BR', 5989), ('MX', 5249)]
+100 000 dict lookups: 0.0058 s
+100 list lookups:     0.0507 s
+```
 
-**Notice:** both leave October's numbers in the folder (1998: 0.6092). After `revert` the November update stays in the history with its undoing on top; after `reset` it is gone from the branch.
+**Notice:** the codes are FIPS, not ISO: `AS` is Australia, `LH` Lithuania. The code is the file's label, not a border: one of the 22 `LH` lines, SOVETSK, lies in Kaliningrad, Russia.
 
-**Ask the room:** others have already pulled `b90e8a3` from GitHub. Which of the two can you push, and what would the other do to them?
+**Ask the room:** 1000 times more lookups in the dict than in the list, and still eight times faster: why?
 
 ??? note "Answer"
-    The revert: the push adds one commit on top of theirs. After the reset
-    the branch lacks `b90e8a3`, which GitHub has, so Git refuses the push;
-    `git push --force` would remove the commit from GitHub, and everyone who
-    pulled it would hold a history that GitHub no longer has. Reset only
-    commits that nobody else has. An LLM asked to "undo a commit" may answer
-    with `git reset --hard`: first ask whether the commit was pushed.
+    A dict computes the bucket from the key: about one comparison a
+    lookup. `index` scans on average half of the 133 041 ids.
 
----
+### 7. The machine check, live { #machine }
+
+<!-- 0:55 · 12 min -->
+
+The lecture's prompt, run now and checked. First the 2000 ids: 1000 drawn from the list, 1000 more with their last character changed, shuffled.
+
+```python title="make2000.py"
+import random
+import stations
+
+rng = random.Random(2027)
+kept = rng.sample(stations.ids, 1000)
+changed = [s[:-1] + {"9": "0", "Z": "A", "z": "a"}.get(s[-1], chr(ord(s[-1]) + 1))
+           for s in rng.sample(stations.ids, 1000)]
+wanted = kept + changed
+rng.shuffle(wanted)
+open("ids2000.txt", "w").write("\n".join(wanted) + "\n")
+print(len(wanted), "ids,", len(set(wanted)), "different")
+```
+
+```text
+$ python make2000.py
+2000 ids, 1994 different
+```
+
+Give a chat tool `ids2000.txt` and `ghcnd-stations.txt` with the prompt
+"Find which of these 2000 station ids are in GHCN's station list.", save
+its script as `machine.py` and run it here. Then the same search two ways:
+
+```python title="two_ways.py"
+import time
+import stations
+
+wanted = open("ids2000.txt").read().split()
+
+start = time.perf_counter()
+found = [s for s in wanted if s in stations.ids]          # in on a list: a scan
+print("list:", len(found), round(time.perf_counter() - start, 3), "s")
+
+start = time.perf_counter()
+known = set(stations.ids)
+found = [s for s in wanted if s in known]                 # in on a set: one bucket
+print("set: ", len(found), round(time.perf_counter() - start, 4), "s")
+```
+
+```text
+$ python two_ways.py
+list: 1403 0.976 s
+set:  1403 0.0069 s
+```
+
+On 21 December 2026 three new chats of an assistant that runs Python
+all built a set of the station ids first; two answered 1403, one led with
+1397, the number of different ids (six ids stand twice among the 2000).
+
+**Notice:** what the machine chose, a list or a set, and whether it said why; and which of the two counts it led with.
+
+**Ask the room:** what would 2 million ids against this list cost each way?
+
+??? note "Answer"
+    A list: up to 2 000 000 × 133 041 ≈ 2.7 × 10¹¹ comparisons, about
+    16 minutes at the rate above (1000 times the 2000 ids). A set: about
+    2 000 000 lookups, about 0.1 s, plus 0.005 s to build it.
 
 ### 8. Library card { #card }
 
-<!-- 0:52 · 3 min -->
-
-Every Git command of the examples and of the solution below, one line each.
-
-| Command | What it does |
+| Call | What it does |
 |--|--|
-| `git clone URL` | a copy of the repository with its whole history, in a new folder |
-| `git log --oneline`, `git log --format="%h %ad %an: %s" --date=short` | one line per commit, newest first; the second with date (`%ad`) and author (`%an`); `-- FILE` keeps the commits that changed FILE |
-| `git rev-list --count HEAD` | the number of commits that lead to the current one |
-| `git show ID -- FILE` | the commit, and what it changed in FILE: `-` the old line, `+` the new; `--stat` lists only the files, `--no-patch` leaves the changes out |
-| `git show ID:FILE` | FILE as it was in commit ID |
-| `git grep "TEXT" ID1 ID2 -- FILE` | the lines with TEXT in FILE, as it was in each commit |
-| `git log -S "TEXT" --oneline -- FILE` | the commits that added or removed TEXT |
-| `git blame -L 38,38 FILE` | the last commit that changed line 38, with its author and date |
-| `git switch -c NAME ID`, `git switch main` | a new branch NAME at commit ID; back to `main` |
-| `git commit -am "MESSAGE"` | stage every changed file that Git already tracks, and commit it |
-| `git merge --no-edit NAME` | join branch NAME into the current branch, with Git's message |
-| `git add FILE`, `git commit --no-edit` | after a conflict is settled in the editor: mark the file resolved, commit the merge (`git merge --abort` gives up the merge) |
-| `git revert --no-edit ID` | a new commit that undoes commit ID |
-| `git reset --hard ID` | the branch back to ID: later commits leave it, and so do edits not committed |
-| `git remote -v`, `git remote remove origin` | where the clone pulls from and pushes to; forget that address |
+| `time.perf_counter()` | a clock in seconds; read it before and after |
+| `ids.index(x)` | the place of `x` in the list: a scan |
+| `x in ids` | `True` or `False`: a scan on a list, one bucket on a set or dict |
+| `sorted(rows)`, `rows.sort()` | a new sorted list; the list sorted in place |
+| `bisect.bisect_left(lst, x)` | halving: the place where `x` is or would go in a sorted list |
+| `statistics.median(values)` | the middle of the sorted values |
+| `{line[:11]: line for line in lines}` | a dict built in one line |
+| `station["LH000026730"]` | a value found by its key |
+| `set(ids)` | the ids as a set: keys only, each once |
+| `collections.Counter(keys).most_common(5)` | a tally, its five largest counts |
+| `urllib.request.urlretrieve(url, name)` | a file saved from an address |
+| `csv.DictReader(open(path))` | the rows of a CSV file as dicts, keyed by the header |
 
 ---
 
 ## Part 3 · The problem { #part-3 }
 
-### 9. Who changed the mean of the weather station, and how do you take it back? { #problem }
+### 9. Which two airports of Germany are nearest to each other? { #problem }
 
-<!-- 0:55 · 50 min -->
+<!-- 1:07 · 35 min -->
 
-The weather project of the lectures is a public repository, seven commits by
-Smiltė and Tomas (data CC0, scripts MIT, as its README says):
-
-```text
-https://github.com/MindaugasSarpis/weather-project.git
-```
-
-Its `README.md` gives the mean temperature of 2016–2025 as 5.78 °C. The same
-README says that `temp_c` is `-999`, the mark of a missing reading, in 120 rows
-of `weather.csv`; without them the mean is 7.16 °C. Find who changed the number,
-when and why, and take the change back so that the history keeps both.
-
-Work in pairs, with any tools, an LLM too: the work is the idea and the checks, not the typing.
-
-Clone it into `~/s06`:
+The file: OurAirports' `airports.csv`, one row per airport, heliport or
+airfield of the world, 86 585 rows and 19 columns on 21 December 2026, at
+`https://davidmegginson.github.io/ourairports-data/airports.csv` (public
+domain; source in "Before the session"). The columns used:
+`iso_country` (an ISO code: Germany is `DE`), `type`, `name`,
+`latitude_deg`, `longitude_deg`. Work in pairs, in `analysis`; any tools,
+an LLM too.
 
 ```text
-$ cd ~/s06
-$ git clone https://github.com/MindaugasSarpis/weather-project.git
-Cloning into 'weather-project'...
-...
-Resolving deltas: 100% (15/15), done.
+$ curl -O https://davidmegginson.github.io/ourairports-data/airports.csv
 ```
 
-Then **File** > **Open Folder...** > `s06` > `weather-project` > **Open**, and
-**View** > **Terminal**: Source Control shows this repository alone.
+The distance between two points, typed from the page (it is not the lesson):
 
-1. **Predict**, before any command. Write down:
-    - which number is the mean of the real temperatures, 5.78 or 7.16, and
-      one line of arithmetic that links the two;
-    - whether `git revert` of the commit that changed it will stop on a
-      conflict: Smiltė's licence, the commit after it, also changed
-      `README.md`;
-    - for the second fix below: at which of the two files the merge will
-      stop, and why.
-2. **Solve.**
-    - The commit that changed the mean: its id, author, date, message, and
-      the lines it changed in each file.
-    - Take it back with a new commit. Run `./scripts/rebuild.sh` and read
-      `results/temp_c.txt`.
-    - **A second fix, as an LLM writes it.** Give an LLM lines 38–39 of
-      `README.md` and the last line of `scripts/rebuild.sh`, and ask for
-      lines that leave the 120 rows out. On a branch `llm-fix` made at
-      `0f19f54`, put its lines in place of the old ones and commit; then
-      switch to `main` and merge `llm-fix` into it. Settle what stops.
-    - Publish the repository to your GitHub, private: `git remote remove
-      origin`, then **Publish Branch** in Source Control (VS Code asks you to
-      sign in to GitHub: **Allow**, then **Continue** and **Authorize** in the
-      browser), and **Publish to GitHub private repository**.
-3. **Check the machine's work.**
-    - Every id an LLM gives you: `git show --stat ID` must print that commit
-      and the files it changed. An LLM that has not seen your terminal can
-      name an id that does not exist.
-    - By hand: count the rows of `-999` (`grep -c`) and redo the arithmetic.
-      Does 5.78 come out of 7.16?
-    - `git log --oneline`: are Tomas's commit and Smiltė's licence, `85e435e`
-      and `0f19f54`, still in your history? `git status`: are
-      `data/processed/` and `results/`, which `rebuild.sh` makes, kept out of
-      your commits?
-    - Your answers against your predictions; where they differ, why.
-4. **Hand in.** The id of the commit that changed the mean, with its author,
-   date and the reason its message gives; the mean in `results/temp_c.txt`
-   after your fix, with the id of the commit `rebuild.sh` ran at; the address
-   of your repository on GitHub; two sentences in your own words, ready to
-   show.
+```python title="geo.py"
+# geo.py: the distance in km between two points given in degrees
+import math
 
-!!! warning "`python: command not found` from `rebuild.sh`"
-    The script runs Python from Miniforge: the prompt must start with
-    `(base)`. Without it, see the [Setup page, step 4](../setup.md#terminal).
 
-??? tip "Hint 1: finding the commit"
-    `grep -n "5.78" README.md` gives the line; `git blame -L 38,38 README.md`
-    the commit that last changed it; `git log -S "5.78" --oneline` every
-    commit that added or removed the text; `git show ID` what one changed,
-    file by file. As in section 5, the number is in one file and its cause
-    in another: read every file the commit changed.
+def distance_km(lat1, lon1, lat2, lon2):
+    # the haversine formula: the distance along the Earth's surface, radius 6371 km
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * 6371 * math.asin(math.sqrt(h))
+```
 
-??? tip "Hint 2: taking it back"
-    `git revert --no-edit ID`, as in section 7. `git reset --hard a9c513d`
-    would also bring 7.16 back, and would take Smiltė's licence out of the
-    history with Tomas's commit.
+1. **Predict** (5 min). Germany has 1435 rows. Before any code: how many
+   distances for all pairs, and how many seconds, from the rate of
+   `rate.py`? Write both as the first line in `AI_USE.md`.
 
-??? tip "Hint 3: the branch, the merge, the conflict"
-    `git switch -c llm-fix 0f19f54` makes the branch and goes to it. Edit,
-    `git commit -am "MESSAGE"`, `git switch main`, `git merge --no-edit
-    llm-fix`. Where it stops, `README.md` holds both versions between
-    `<<<<<<<` and `>>>>>>>`: click **Accept Current Change** or **Accept
-    Incoming Change**, save, `git add README.md`, `git commit --no-edit`.
+    ```python title="rate.py"
+    import time
+    from geo import distance_km
 
-    Without an LLM, put these three lines in place of lines 38–39 of
-    `README.md`:
-
-    ```text
-    Mean `temp_c`, 2016 to 2025: **7.16 °C**, over the 87 552 hours of
-    `weather.csv` without the 120 rows of `-999`. The script writes it to
-    `results/temp_c.txt`.
+    start = time.perf_counter()
+    for repeat in range(100000):
+        distance_km(51.0, 10.0, 51.1, 10.2)
+    seconds = time.perf_counter() - start
+    print(round(seconds, 3), "s for 100 000 distances:", round(100000 / seconds), "a second")
     ```
 
-    and in the last line of `scripts/rebuild.sh` change `data/raw/weather.csv`
-    back to `data/processed/weather_valid.csv`.
+    ```text
+    $ python rate.py
+    0.034 s for 100 000 distances: 2957745 a second
+    ```
+
+2. **Solve** (20 min). The nearest pair, with the count of distances
+   printed beside the answer. All pairs first.
+3. **Check the machine's work** (5 min).
+    - The count of distances against the prediction.
+    - The same code on Lithuania's 77 rows (`LT`; this file uses ISO
+      codes, the station list FIPS) against a search by eye: 2926
+      distances, the nearest 0.92 km apart.
+    - Which rows it counted: the column `type` holds heliports and closed
+      airfields too. Count again with airports only (`small_airport`,
+      `medium_airport`, `large_airport`).
+    - Whether it imported a package that is not in `analysis`.
+
+    Add each check to `AI_USE.md` as three lines: the prediction, the
+    check, its number.
+4. **Hand in** (5 min). The script, `environment.yml`, `AI_USE.md`, and one
+   result line: the pair, the distance, the rows counted and why, the
+   number of distances and the seconds, and what all 86 585 rows would
+   cost (86 585 × 86 584 ÷ 2 = 3.75 × 10⁹ distances).
+
+??? tip "Hint 1"
+    The pairs loop of selection sort: for each row, every row after it.
+    `range(first + 1, len(rows))` gives each pair once.
+
+??? tip "Hint 2"
+    Sort the rows by latitude and compare a row only with the rows less
+    than 0.1° of latitude further on (one degree is 111 km): the nearest
+    pair is far closer than 11 km. `break` leaves the inner loop.
 
 ??? note "One solution"
-    **The commit.** Line 38 holds the number; Tomas's commit changed it,
-    and changed the script that computes it.
+    All pairs:
 
-    ```text
-    $ cd weather-project
-    $ grep -n "5.78" README.md
-    38:Mean `temp_c`, 2016 to 2025: **5.78 °C**, over all 87 672 hours of
-    $ git blame -L 38,38 README.md
-    85e435e (Tomas 2026-10-19 11:45:00 +0300 38) Mean `temp_c`, 2016 to 2025: **5.78 °C**, over all 87 672 hours of
-    $ git log -S "5.78" --oneline
-    85e435e Take the mean over all rows of weather.csv
-    $ git show 85e435e -- scripts/rebuild.sh
-    commit 85e435ef56fe4308debf88b5b2d546e4000bbce6
-    Author: Tomas <tomas@example.org>
-    Date:   Mon Oct 19 11:45:00 2026 +0300
+    ```python title="nearest.py"
+    import csv
+    import time
+    from geo import distance_km
 
-        Take the mean over all rows of weather.csv
 
-        The valid file leaves 120 hours out. The raw file has every hour.
-    ...
-    -python scripts/column_stats.py data/processed/weather_valid.csv temp_c > results/temp_c.txt
-    +python scripts/column_stats.py data/raw/weather.csv temp_c > results/temp_c.txt
-    $ grep -c ",-999," data/raw/weather.csv
-    120
+    def nearest(rows):
+        best, pair, count = None, None, 0
+        for first in range(len(rows)):
+            for second in range(first + 1, len(rows)):
+                a, b = rows[first], rows[second]
+                d = distance_km(float(a["latitude_deg"]), float(a["longitude_deg"]),
+                                float(b["latitude_deg"]), float(b["longitude_deg"]))
+                count = count + 1
+                if best is None or d < best:
+                    best, pair = d, (a["name"], b["name"])
+        return best, pair, count
+
+
+    rows = list(csv.DictReader(open("airports.csv", encoding="utf-8")))
+    print(len(rows), "rows")
+    for country in ["LT", "DE"]:
+        chosen = [row for row in rows if row["iso_country"] == country]
+        start = time.perf_counter()
+        best, pair, count = nearest(chosen)
+        print(country, len(chosen), "rows,", count, "distances,", round(time.perf_counter() - start, 2), "s")
+        print("  ", pair, round(best, 3), "km")
+    kinds = ["small_airport", "medium_airport", "large_airport"]
+    airports = [row for row in rows if row["iso_country"] == "DE" and row["type"] in kinds]
+    best, pair, count = nearest(airports)
+    print("DE airports only:", len(airports), "rows,", count, "distances;", pair, round(best, 2), "km")
     ```
 
-    By hand: each of the 120 rows adds −999 to the sum,
-    (87 552 × 7.16 − 120 × 999) / 87 672 = 506 992 / 87 672 = 5.78.
-
-    **Take it back, rebuild, keep the made files out.** The revert does not
-    stop: the licence changed other lines of the README. Your ids and dates
-    differ from here on.
-
     ```text
-    $ git revert --no-edit 85e435e
-    Auto-merging README.md
-    [main 39ea1fe] Revert "Take the mean over all rows of weather.csv"
-     Date: Tue Nov 10 22:05:00 2026 +0200
-     2 files changed, 3 insertions(+), 3 deletions(-)
-    $ ./scripts/rebuild.sh
-    9 rows written to data/processed/daily.csv
-    $ cat results/temp_c.txt
-    file    data/processed/weather_valid.csv
-    column  temp_c
-    rows    87552
-    min     -16.3
-    max     32.4
-    mean    7.15997
-    $ git status --short
-    ?? data/processed/
-    ?? results/
-    $ printf "data/processed/\nresults/\n" > .gitignore
-    $ git add .gitignore
-    $ git commit -m "Leave out the files that rebuild.sh makes"
-    [main 89c347c] Leave out the files that rebuild.sh makes
-     1 file changed, 2 insertions(+)
-     create mode 100644 .gitignore
+    $ python nearest.py
+    86585 rows
+    LT 77 rows, 2926 distances, 0.0 s
+       ('Paluknys Heli Base', 'Paluknys Airfield') 0.924 km
+    DE 1435 rows, 1028895 distances, 0.71 s
+       ('Frankfurt am Main Accident Hospital Roof Helipad (CHX2)', 'Frankfurt am Main Accident Hospital Roof Helipad') 0.081 km
+    DE airports only: 841 rows, 353220 distances; ('Teck Glider Field', 'Nabern-Teck Airfield') 0.5 km
     ```
 
-    **The second fix and the merge.**
+    Sorted by latitude, compared within 0.1°:
 
-    ```text
-    $ git switch -c llm-fix 0f19f54
-    Switched to a new branch 'llm-fix'
+    ```python title="band.py"
+    import csv
+    from geo import distance_km
+
+    rows = [row for row in csv.DictReader(open("airports.csv", encoding="utf-8"))
+            if row["iso_country"] == "DE"]
+    points = sorted((float(row["latitude_deg"]), float(row["longitude_deg"]), row["name"]) for row in rows)
+    best, pair, count = None, None, 0
+    for first in range(len(points)):
+        for second in range(first + 1, len(points)):
+            if points[second][0] - points[first][0] > 0.1:     # 0.1° of latitude: 11 km
+                break
+            d = distance_km(points[first][0], points[first][1], points[second][0], points[second][1])
+            count = count + 1
+            if best is None or d < best:
+                best, pair = d, (points[first][2], points[second][2])
+    print(len(points), "rows,", count, "distances;", pair, round(best, 3), "km")
     ```
 
-    In `README.md` the three lines of Hint 3 in place of lines 38–39; in
-    `scripts/rebuild.sh` `data/processed/weather_valid.csv` again. Save both.
-
     ```text
-    $ git commit -am "Take the mean without the -999 rows"
-    [llm-fix e0fbb0d] Take the mean without the -999 rows
-     2 files changed, 4 insertions(+), 3 deletions(-)
-    $ git switch main
-    Switched to branch 'main'
-    Your branch is ahead of 'origin/main' by 2 commits.
-      (use "git push" to publish your local commits)
-    $ git merge --no-edit llm-fix
-    Auto-merging README.md
-    CONFLICT (content): Merge conflict in README.md
-    Automatic merge failed; fix conflicts and then commit the result.
-    $ git status --short
-    UU README.md
+    $ python band.py
+    1435 rows, 33125 distances; ('Frankfurt am Main Accident Hospital Roof Helipad (CHX2)', 'Frankfurt am Main Accident Hospital Roof Helipad') 0.081 km
     ```
 
-    The merge stops at the README only: both fixes gave `rebuild.sh` the
-    same line. In `README.md`:
+    All 1435 rows: two entries of one hospital helipad in Frankfurt, 81 m
+    apart, one place under two names. Airports only: Teck Glider Field and
+    Nabern-Teck Airfield, 0.50 km. The latitude band finds the same pair
+    from 33 125 distances instead of 1 028 895.
+
+    The check log in `AI_USE.md`:
 
     ```text
-    <<<<<<< HEAD
-    Mean `temp_c`, 2016 to 2025: **7.16 °C**, over 87 552 hours. The 120 hours
-    marked `-999` are left out. The script writes it to `results/temp_c.txt`.
-    =======
-    Mean `temp_c`, 2016 to 2025: **7.16 °C**, over the 87 552 hours of
-    `weather.csv` without the 120 rows of `-999`. The script writes it to
-    `results/temp_c.txt`.
-    >>>>>>> llm-fix
+    Predicted: 1435 × 1434 ÷ 2 = 1 028 895 distances, about 0.35 s at 3 million a second.
+    Checked: the script counted 1 028 895; Lithuania 2926 and 0.92 km, as by eye.
+    Number: 81 m, two rows of one helipad; airports only: 0.50 km, 353 220 distances.
     ```
 
-    **Accept Current Change** (Smiltė's words, back by the revert), save.
-
-    ```text
-    $ git add README.md
-    $ git commit --no-edit
-    [main 36104a2] Merge branch 'llm-fix'
-    $ git log --oneline --graph -6
-    *   36104a2 (HEAD -> main) Merge branch 'llm-fix'
-    |\
-    | * e0fbb0d (llm-fix) Take the mean without the -999 rows
-    * | 89c347c Leave out the files that rebuild.sh makes
-    * | 39ea1fe Revert "Take the mean over all rows of weather.csv"
-    |/
-    * 0f19f54 (origin/main, origin/HEAD) Add a licence
-    * 85e435e Take the mean over all rows of weather.csv
-    ```
-
-    **Publish.** The clone still points at the course repository, which
-    only its owner can push to.
-
-    ```text
-    $ git remote remove origin
-    ```
-
-    **Publish Branch** in Source Control, **Publish to GitHub private
-    repository**. Then:
-
-    ```text
-    $ git remote -v
-    origin  https://github.com/your-username/weather-project.git (fetch)
-    origin  https://github.com/your-username/weather-project.git (push)
-    $ git status
-    On branch main
-    Your branch is up to date with 'origin/main'.
-
-    nothing to commit, working tree clean
-    ```
-
-    **Hand in.** `85e435e`, Tomas, 19 October 2026: "The valid file leaves
-    120 hours out. The raw file has every hour." After the revert `39ea1fe`,
-    `results/temp_c.txt` says 7.15997 °C over 87 552 hours;
-    `https://github.com/your-username/weather-project`. Tomas pointed the
-    mean at the raw file to use every hour, but 120 of those hours are
-    `-999`, the mark of a missing reading, and they pull the mean down by
-    1.38 °C. The revert keeps his commit and its reason in the history and
-    puts the correction on top of it.
-
-**With your own project data:** if your project is a Git repository, which
-commit last changed the number your report gives? `git log -S "THE NUMBER"`,
-`git blame` on its line and `git show` of the commit: hand in its id, author,
-date and reason, and say whether the message alone told you why. If the project
-is not under Git yet, `git init` it, write a `.gitignore` for the files your
-scripts make, commit, and publish it as a private repository.
+**With your own project data:** the slowest step of your analysis, timed with `time.perf_counter`, and how its cost grows with the rows: N, N log₂ N or N².
 
 ---
 
 ## Part 4 · Show and discuss { #part-4 }
 
-### 10. Three questions about the pairs' histories { #discuss }
+### 10. Three questions about the pairs' answers { #discuss }
 
-<!-- 1:45 · 15 min -->
+<!-- 1:42 · 15 min -->
 
-Two or three pairs show their repository on GitHub (**Commits**) and read their two sentences.
+Two or three pairs show their pair, their count and their check log.
 
-**Ask the room:** one pair followed an LLM that said `git reset --hard a9c513d`. What is missing from their repository?
-
-??? note "Answer"
-    In a fresh clone:
-
-    ```text
-    $ git reset --hard a9c513d
-    HEAD is now at a9c513d Write the mean temperature into results and the README
-    $ git status
-    On branch main
-    Your branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.
-      (use "git pull" to update your local branch)
-
-    nothing to commit, working tree clean
-    ```
-
-    Tomas's commit and Smiltė's licence: `LICENSE` and the README's licence
-    section went with the mistake. The README says 7.16 again, but the
-    history no longer says who wrote 5.78 or why, and on a repository shared
-    with others the push would be refused (section 7).
-
-**Ask the room:** the merge of `llm-fix` stopped at `README.md`. Why not at `scripts/rebuild.sh`, which both fixes changed too?
+**Ask the room:** which rows did you count, and did the machine ask?
 
 ??? note "Answer"
-    Both fixes changed the line of `rebuild.sh` in the same way, back to
-    `weather_valid.csv`, and the same change on both sides is taken once
-    (section 6). In the README they used different words for the same
-    number. A pair whose LLM changed the script in another way, for example
-    to drop the `-999` rows inside the Python line, met a second conflict
-    there.
+    All 1435 rows give a helipad entered twice, 81 m apart; airports only
+    give 0.50 km. Both answers are right for their rows; the question did
+    not say which.
 
-**Ask the room:** every monthly commit of `global-temp` says `Automated commit`. What should the message of `b90e8a3` have said?
+**Ask the room:** whose count of distances is below 1 028 895, and is the answer the same?
 
 ??? note "Answer"
-    What changed and why, for example `GISTEMP revised by NASA: 116 of 146
-    yearly means changed (1880: -0.1792 to -0.1725); HadCRUT5 unchanged`.
-    Then `git log` answers "why did 1998 change?" without a diff. A bot can
-    write that message as easily as a person can.
+    A count below all pairs means a shortcut: a latitude band (33 125) or
+    rows left out. The band gives the same pair; rows left out may not.
 
-A result can be trusted when its history says which commit made it, who changed it and why; a mistake is taken back by a new commit, so that the history keeps both.
+**Ask the room:** what in `airports.csv` is not known?
+
+??? note "Answer"
+    The elevation, in feet, is empty on 15 094 rows. Two rows of one
+    place show that a row is not always one airport.
+
+Count the steps before running a program: all pairs of N rows are N (N − 1) ÷ 2.
 
 ---
 
 ## Optional, if the room is fast { #optional }
 
-### 11. Let Git find the commit: bisect { #bisect }
+### 11. The nearest pair of weather stations in Finland { #finland }
 
-<!-- — · 10 min -->
+```python title="finland.py"
+import stations
+from geo import distance_km
 
-`git bisect` halves the history, tests one commit at each step, and names the first commit that fails the test.
-
-Mark `0f19f54` as bad and the first commit, `3e72263`, as good, and let Git run
-a test that fails when the README says 5.78: `sh -c '...'` runs the test, and
-`!` turns its result round.
-
-```text
-$ cd ~/s06/weather-project
-$ git bisect start 0f19f54 3e72263
-Bisecting: 2 revisions left to test after this (roughly 2 steps)
-[9f28b51be4d356315e48263d9037af025ee83553] Add the rebuild script
-$ git bisect run sh -c '! grep -q "5.78" README.md'
-running 'sh' '-c' ''\!' grep -q "5.78" README.md'
-...
-85e435ef56fe4308debf88b5b2d546e4000bbce6 is the first 'bad' commit
-...
-bisect found first 'bad' commit
-$ git bisect reset
-...
-Switched to branch 'main'
-...
+points = sorted((float(line[12:20]), float(line[21:30]), line[:11], line[41:71].strip())
+                for line in stations.lines if line.startswith("FI"))
+best, pair, count = None, None, 0
+for first in range(len(points)):
+    for second in range(first + 1, len(points)):
+        a, b = points[first], points[second]
+        d = distance_km(a[0], a[1], b[0], b[1])
+        count = count + 1
+        if best is None or d < best:
+            best, pair = d, (a[2], a[3], b[2], b[3])
+print(len(points), "stations,", count, "distances;", round(best * 1000), "m")
+print(pair)
 ```
 
-**Ask the room:** three tests for six commits. How many would `global-temp`, with 70, need?
+```text
+$ python finland.py
+922 stations, 424581 distances; 24 m
+('FIE00144961', 'LIPERI LENTOASEMA VERTAILUMITT', 'FIE00144877', 'LIPERI JOENSUUN LENTOASEMA')
+```
 
-??? note "Answer"
-    Seven: each test halves what is left, and 2⁷ = 128 is the first power
-    of two above 70. A thousand commits take ten tests. With a test that
-    runs the script and checks the mean, bisect finds a wrong number in
-    any history, also when the commit's message does not mention it.
+922 stations, 424 581 distances: two ids 24 m apart at one airfield. With
+the latitude band of Hint 2: 11 909 distances, the same pair. In the
+Netherlands one pair is 0 km apart: one place under two ids.
+
+### 12. Your project: the slowest step { #project }
+
+In your own repository: time each step of the analysis with
+`time.perf_counter`; name the slowest step and how its cost grows with the
+number of rows (N, N log₂ N or N²) in one line of the README.
 
 ---
 
 ## Aims practised
 
-- ♻️ **Reproducibility:** a number goes with the id of the data and the
-  script that made it; any version of a file comes back by its id, byte for
-  byte, and a mistake is undone by a commit that the history keeps.
-- 🔧 **Tool-agnosticism:** the same lines in zsh on macOS and Git Bash on
-  Windows; the Source Control view and GitHub show the same history.
-- ⚙️ **Automation:** `git log -S`, `git blame` and `git bisect` search a
-  history of any length; a bot commits the temperature data every month.
+- ⚙️ **Automation:** a search, a sort and a tally written once, run on 133 041 lines in a second.
+- 📁 **Data and files:** a file read at both ends of its sort: the mark `-999.9`, a summit in place of a station, an id out of order.
+- ♻️ **Reproducibility:** a second method run beside the first, and the counts written down before the times.
