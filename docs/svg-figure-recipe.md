@@ -2,6 +2,38 @@
 
 Reusable template + palette for hand-built SVG figures that match the deck's dark, glass-card aesthetic. Used by `git_staging.svg`, `data_types.svg`. (`git_flow.svg` and the other Lecture 6 diagrams are drawn by `figures/src/git.py` since 27 Oct 2026: a hand-built SVG with live text falls back to a system font inside `<img>`, while the matplotlib pipeline embeds Space Grotesk as outlines.)
 
+## Scripted figures and diagrams (2027 edition)
+
+A new figure is scripted, not hand-built: `figures/src/style.py` is the one
+source of its look, and `figures/src/build.py --only <family>` (canonical
+environment `~/micromamba/envs/figures/bin/python`) writes the SVG.
+
+- **Plots**: a 2027 family `pNN` is the module `figures/src/pNN_figures.py`,
+  makes `viz_pNN_<name>.svg` and reads `lectures/content/data2027/`.
+  Colours: `style.C1` … `style.C6` (the tokens `--c1` … `--c6`), `style.WARN`
+  for a failure, `style.OK` for a check that passed, `style.DIM` for
+  reference lines. No title inside a figure: `style.panel_label(ax, text)`
+  is the only text above an axes, and `style.save()` refuses a suptitle or
+  any other axes title. Numbers as the slides write them: `style.signed`,
+  `style.pm`, `style.thousands`.
+- **One picture per notion**: `figures/src/explainers.py` draws the error
+  bar, the miss and the pull, the derivative as a slope, the map of a
+  surface, the areas of a Gaussian (and names the ones still to build). A
+  deck calls the function with its own numbers; it does not redraw the
+  notion.
+- **Diagrams** (boxes and arrows: Git, chains, hardware blocks):
+  `fig, ax = style.diagram(w, h)` in slide pixels, then `style.dbox`,
+  `style.darrow`, `style.dtext`, `style.dcode`. Face: Space Grotesk, with
+  Space Mono for code; text of 16 px is the slide's card text. Accent for
+  what a step adds or moves, `WARN` for a failure, a dashed box for a place
+  still empty.
+- Sizes: `explainers.SIDE` (6.2 × 4.3 in, a plot beside its caption),
+  `WIDE` (9.4 × 3.5, the full width under a title and a caption), `FULL`
+  (10.9 × 6.1, a slide of its own); `scripts/measure-figures.mjs` then
+  records the exact box in `figures/src/sizes.json`.
+
+The rest of this page is the older recipe for hand-built SVG.
+
 ## Canvas
 
 - `viewBox="0 0 1600 900"` for full-slide diagrams (16:9). Use `1600 x 1100` when you need a taller layout.
