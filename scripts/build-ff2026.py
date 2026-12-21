@@ -403,6 +403,12 @@ def build_web(p: dict, src: Path, out: Path) -> int:
     else:
         shutil.copytree(src / w["path"], dst, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns(*w.get("skip", ["*.mp4", "*.mov", "*.pdf"])))
+        entry = w.get("entry", "index.html")
+        if entry != "index.html" and not (dst / "index.html").exists():
+            # the folder's own address opens the entry page too
+            (dst / "index.html").write_text(
+                f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={esc(entry)}">'
+                f'<link rel="canonical" href="{esc(entry)}"><a href="{esc(entry)}">{esc(entry)}</a>\n', encoding="utf-8")
     return tree_bytes(dst)
 
 

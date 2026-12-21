@@ -36,7 +36,8 @@ const server = createServer(async (req, res) => {
   if (!p.startsWith('/ff2026/')) { res.writeHead(404); return res.end(); }
   let f = join(SITE, p.slice(8));
   try { if ((await stat(f)).isDirectory()) f = join(f, 'index.html');
-    res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' }); res.end(await readFile(f)); }
+    const body = await readFile(f);   // read first: a missing file must give a 404, not a second writeHead
+    res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' }); res.end(body); }
   catch { res.writeHead(404); res.end(); }
 });
 await new Promise((r) => server.listen(0, r));
@@ -111,7 +112,10 @@ for (const url of webs) {
   if (APPS && await page.$('#root')) {
     const t0 = Date.now();
     const ok = await page.waitForFunction(() => document.querySelector('[data-testid="stAppViewContainer"], [data-testid="stApp"]')
-      && !document.querySelector('[data-testid="stStatusWidget"], .stSpinner') && document.body.innerText.length > 200, null, { timeout: 180000, polling: 1000 })
+      && !document.querySelector('[data-testid="stStatusWidget"], .stSpinner')
+      // stlite's loading skeleton gone, Streamlit's menu drawn (a page text-length test failed apps whose
+      // start page is short, e.g. a title and an upload box)
+      && !document.querySelector('[data-testid="stAppSkeleton"]') && document.querySelector('[data-testid="stMainMenu"]'), null, { timeout: 180000, polling: 1000 })
       .then(() => true).catch(() => false);
     await page.waitForTimeout(3000);
     const exc = await page.$$eval('[data-testid="stException"]', (els) => els.map((e) => e.innerText.split('\n')[0]));

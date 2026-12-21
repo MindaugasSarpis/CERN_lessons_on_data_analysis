@@ -16,6 +16,7 @@
 #   run           live     a notebook (ff2026/notebooks/<folder>.py) runs the student's
 #                          code in the browser (JupyterLite, Pyodide)
 #                 web      the project is a web page, hosted from web.path (or stlite)
+#                          web.entry: its page (default index.html; another name gets an index.html that opens it)
 #                 results  figures and results only; `reason` says why
 #                 pr       not on main: listed with its pull request only
 #                 progress on main, but no project in the folder yet: listed by name
@@ -23,8 +24,8 @@
 #   also_web      (any) a web page the project also ships
 #   pr, pr_title  an open pull request (status on `as_of`)
 repo: MindaugasSarpis/2026_FF_Student_Projects
-commit: 3f650d3300cd6116ff3fac1e6c5dd51de98f6fb7
-as_of: 15 December 2026
+commit: 48d22cba11b3a8f244bf8893e04abb76b8f5a608
+as_of: 21 December 2026
 
 projects:
 
@@ -171,6 +172,26 @@ projects:
     run: live
     params: the weight of descent and the routes left out
 
+  - folder: Eimantas_Siaulys
+    name: Eimantas Šiaulys
+    title: To VU Saulėtekis by public transport
+    question: How many minutes does it take by bus and trolleybus to reach the VU Faculty of Physics for a 9:00 lecture, from anywhere in Vilnius and from the VU dormitories, and when must one leave?
+    data: The Vilnius public transport timetable in GTFS format (stops.lt), downloaded 6 December 2026 and committed in the folder with its SHA-256, week of 7–11 December 2026; publisher JUDU (SĮ „Susisiekimo paslaugos“), judu.lt
+    data_licence: JUDU's own terms of use (Duomenų naudojimo sąlygos, 2017); publishing and processing allowed with the source named
+    result: The median stop in the city needs 51 min to reach the faculty by 9:00 and 12 % of stops are within 30 min; from the dormitories one must leave between 08:14 (M. K. Čiurlionio g. 1) and 08:52 (Saulėtekio al. 4), and the 9:00 commute is the same Monday to Friday.
+    tags:
+    - GTFS
+    - Connection Scan Algorithm
+    - pandas
+    - sensitivity analysis
+    - pytest
+    figure: results/figures/fig1_map_travel_time.png
+    run: live
+    params: the lecture start, the walking speed and the minimum time to change vehicles
+    lab_keep:
+    - data/raw/gtfs_vilnius_live.zip
+    load_note: 'First load: Python and its packages, about 10–30 s; the run then takes about half a minute.'
+
   - folder: Ervinas_Trusilo
     name: Ervinas Trusilo
     title: 'Zero, Protein, Light: do food labels keep their promise?'
@@ -260,6 +281,34 @@ projects:
       requirements:
       - plotly
       note: 'His Streamlit dashboard, running in this browser (stlite, Pyodide) on the result tables in his folder: punctuality, bunching, speed and the data''s quality. The first load takes about half a minute. Its tab Live now cannot work here: stops.lt does not let a web page from another site read its feed, so the tab shows an error; his hosted dashboard, vilnius-transport.streamlit.app, has it.'
+
+  - folder: Jokubas_Zelenkaitis
+    name: Jokubas Zelenkaitis
+    title: Can we see a U.S. recession coming?
+    question: What do the latest U.S. releases on growth, jobs, inflation and interest rates, and the published recession-risk models, say about a U.S. recession in the next 12 months?
+    data: Official U.S. releases up to 14 December 2026 (BEA, BLS, U.S. Treasury, Federal Reserve, Census Bureau, the Cleveland and New York Fed models), long-run FRED series and the Statsmodels U.S. macro sample 1959–2009, all committed in the folder with their sources in data/SOURCES.md
+    data_licence: public statistics of U.S. government agencies and the Federal Reserve, downloaded without an API key; FRED's terms of use apply to its downloads
+    result: A recession is not the base case for the next 12 months; the Cleveland Fed model gives 13.2 % and the New York Fed model 15.7 %, with GDP growing 4.3 % (annualised) in 2026 Q3 and unemployment at 4.0 %; a logistic regression on 1959–2009 data reached ROC AUC 0.855 on its held-out period.
+    tags:
+    - FRED
+    - logistic regression
+    - scikit-learn
+    - Streamlit
+    - Plotly
+    figure: results/01_gdp_growth_and_recessions.png
+    run: web
+    web:
+      stlite: app.py
+      files:
+      - app.py
+      - src/dashboard_data.py
+      - data/*
+      - results/*.csv
+      - results/*.json
+      - results/*.md
+      requirements:
+      - plotly
+      note: 'His Streamlit dashboard, running in this browser (stlite, Pyodide) on the data and results committed in his folder: the current indicators, the long-run FRED history, the published recession outlook and his historical model. The first load takes about half a minute. The sidebar button Refresh FRED history works only when the dashboard runs on a computer (his README, How to run); here it shows an error.'
 
   - folder: Letizia_Puddu
     name: Letizia Puddu
@@ -403,6 +452,26 @@ projects:
     run: live
     params: the largest distance from Earth
 
+  - folder: Sarunas_Navickas
+    name: Sarunas Navickas
+    title: Flight delays in Europe, 2016–2026
+    question: How have flight delays in Europe changed since 2016, when and where do they occur most, what causes them, and how does the season affect them?
+    data: EUROCONTROL's Aviation Intelligence Portal (ansperformance.eu/csv), daily airport traffic, arrival and en-route ATFM delays and pre-departure delays 2016–2026, about 300 MB downloaded by his script (not committed); country borders from Natural Earth
+    data_licence: EUROCONTROL's copyright notice (ansperformance.eu/about/disclaimer); copying allowed with EUROCONTROL named as the source, not for commercial use. Natural Earth is in the public domain
+    result: In 2016–2025 France had 1.38 min of en-route ATFM delay per flight against 0.26 in Belgium, and the Netherlands 2.7 min of arrival delay per flight against 0.16 in Sweden; delays peak every summer, and weather and capacity or staffing are the main causes.
+    tags:
+    - pandas
+    - weighted averages
+    - Matplotlib
+    - Plotly
+    - interactive map
+    figure: results/figures/fig3_countries_by_cause_2016-2025.png
+    run: web
+    web:
+      path: results
+      entry: delay_map.html
+      note: 'His interactive map, the HTML page his make_map.py wrote on 18 December 2026: choose an indicator, a period and a season, click a country for its statistics and its airports. The page loads Plotly from cdn.plot.ly.'
+
   - folder: Smilte_Tuskenaite
     name: Smilte Tuskenaite
     title: Do smaller animals see "faster"?
@@ -462,15 +531,12 @@ projects:
   - {folder: Aidas_Krisciunas, name: Aidas Krisciunas, run: pr, pr: 66, pr_title: 'Add Aidas Krisciunas project: hours heterogeneity in the 2018 SES'}
   - {folder: Ausrine_Zvirblyte, name: Ausrine Zvirblyte, run: pr, pr: 93, pr_title: final version}
   - {folder: Deividas_Norvaisa, name: Deividas Norvaisa, run: pr, pr: 87, pr_title: 'Deividas Norvaisa: nusisnekejimo matavimas PMQs 1979-2016'}
-  - {folder: Eimantas_Siaulys, name: Eimantas Siaulys, run: pr, pr: 48, pr_title: 'Eimantas_Siaulys: Vilnius commute project (in progress)'}
   - {folder: Evelina_Koval, name: Evelina Koval, run: pr, pr: 95, pr_title: Add Evelina Koval – Statistical Analysis of Primate DNA}
   - {folder: Gustavas_Mikalauskas, name: Gustavas Mikalauskas, run: pr, pr: 94, pr_title: Merge to main branch}
   - {folder: Gytis_Alcauskas, name: Gytis Alcauskas, run: pr, pr: 90, pr_title: Final work}
   - {folder: Jokubas_Kristapavicius, name: Jokubas Kristapavicius, run: pr, pr: 52, pr_title: My final version (allegedly)}
-  - {folder: Jokubas_Zelenkaitis, name: Jokubas Zelenkaitis, run: pr, pr: 83, pr_title: Project}
   - {folder: Karolis_Boguska, name: Karolis Boguska, run: pr, pr: 89, pr_title: Karolis_Boguska}
   - {folder: Meda_Matekonyte, name: Meda Matekonyte, run: pr, pr: 79, pr_title: FINAL WORK}
-  - {folder: Sarunas_Navickas, name: Sarunas Navickas, run: pr, pr: 67, pr_title: Finished (hopefully) project}
   - {folder: Vejas_Urbonas, name: Vejas Urbonas, run: pr, pr: 82, pr_title: Making a pull request for my whole project}
 
   # ---- on main, no project yet (name from the folder)
