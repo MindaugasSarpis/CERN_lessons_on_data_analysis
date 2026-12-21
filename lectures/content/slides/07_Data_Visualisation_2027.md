@@ -708,7 +708,7 @@ class: fill
 
 # The Visual **Channels**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_aesthetic_mapping_common_aesthetics.svg">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p07_channels.svg">
 
 <div class="note-text mt-sm">The histogram: temperature → position on x, days → the length of a bar.</div>
 
@@ -802,7 +802,7 @@ class: fill
 
 ## Qualitative: names
 
-<img class="fig fig-fill" src="/figures/viz_color_palette_qualitative.svg">
+<img class="fig fig-fill" src="/figures/viz_p07_palette_qualitative.svg">
 
 </div>
 
@@ -810,7 +810,7 @@ class: fill
 
 ## Sequential: low to high
 
-<img class="fig fig-fill" src="/figures/viz_color_palette_sequential.svg">
+<img class="fig fig-fill" src="/figures/viz_p07_palette_sequential.svg">
 
 </div>
 
@@ -818,7 +818,7 @@ class: fill
 
 ## Diverging: below and above a midpoint
 
-<img class="fig fig-fill" src="/figures/viz_color_palette_diverging.svg">
+<img class="fig fig-fill" src="/figures/viz_p07_palette_diverging.svg">
 
 </div>
 
@@ -855,7 +855,7 @@ class: fill
 
 # Red and Green as Seen with **Deuteranopia**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_pitfalls_of_color_use_red_green_cvd_sim.svg">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p07_cvd.svg">
 
 <div class="note-text mt-sm">About 8% of men and 0.4% of women of European descent have a red–green colour-vision deficiency (Birch 2012). Add a shape or a label.</div>
 
@@ -984,9 +984,9 @@ class: fill
 
 <div class="grid-2 gap-md mt-sm">
 
-<img class="fig fig-fill" src="/figures/viz_amounts_income_by_value_bad.svg">
+<img class="fig fig-fill" src="/figures/viz_p07_income_by_value.svg">
 
-<img class="fig fig-fill" src="/figures/viz_amounts_income_by_age_good.svg">
+<img class="fig fig-fill" src="/figures/viz_p07_income_by_age.svg">
 
 </div>
 
@@ -1084,7 +1084,7 @@ clicks: 1
 
 <div class="note-text">Four tables of 11 points: mean of x 9.0, mean of y 7.5, r = 0.82 in all four.</div>
 
-<img v-click class="fig fig-fill mt-sm" src="/figures/viz_distributions_i_anscombes_quartet.svg">
+<img v-click class="fig fig-fill mt-sm" src="/figures/viz_p07_anscombe.svg">
 
 <!--
 **Do:** read the numbers first; then click.
@@ -1491,9 +1491,9 @@ class: fill
 
 <div class="grid-2 gap-md mt-sm">
 
-<img class="fig fig-fill" src="/figures/viz_reading_co2_steps_bad.svg">
+<img class="fig fig-fill" src="/figures/viz_p07_co2_steps.svg">
 
-<img class="fig fig-fill" src="/figures/viz_reading_co2_years.svg">
+<img class="fig fig-fill" src="/figures/viz_p07_co2_years.svg">
 
 </div>
 
@@ -1506,7 +1506,7 @@ class: fill
 
 # Small Multiples with a Shared **Axis**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_multi_panel_small_multiples_gapminder.svg">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p07_small_multiples.svg">
 
 ---
 hideInToc: true
@@ -1526,7 +1526,7 @@ class: fill
 
 # Deaths by Cause, 1854–56: Nightingale's **Roses**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_gallery_nightingale.svg">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p07_nightingale.svg">
 
 ---
 hideInToc: true
@@ -1535,7 +1535,7 @@ class: fill
 
 # Napoleon's Army in Russia, 1812: Minard's **Map**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_gallery_minard.svg">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p07_minard.svg">
 
 ---
 hideInToc: true
