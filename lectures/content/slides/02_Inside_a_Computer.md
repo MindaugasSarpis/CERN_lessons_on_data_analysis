@@ -300,7 +300,7 @@ hideInToc: true
 
 # Exactly One of Two Inputs: **XOR**
 
-<div class="grid-side gap-md mt-md">
+<div class="grid-2 gap-md mt-md">
 
 <div class="card card-primary pad-compact table-compact">
 
@@ -1097,10 +1097,11 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Each pixel has its own circuit that counts and times a particle's hit. medipix.web.cern.ch</div>
+<div class="note-text mt-md">Each pixel has its own circuit that counts and times a particle's hit. Photo: L. Scharenberg et al., arXiv:2412.16950, CC BY 4.0.</div>
 
 <!--
 **Say:** built for particle detectors by the Medipix4 collaboration at CERN; the same family of chips is used for X-ray imaging in medicine.
+**If asked:** the chip's page: medipix.web.cern.ch. The photo shows a Timepix4 on its carrier board.
 (~1.5 min)
 -->
 

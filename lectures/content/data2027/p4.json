@@ -404,7 +404,7 @@
  "co2.sdev.average_all": {
   "value": -1.99,
   "unit": "ppm",
-  "how": "=AVERAGE over all 824 sdev cells: sum() / 824",
+  "how": "=AVERAGE over all 825 sdev cells: sum() / 825",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": -1.99,
@@ -1213,7 +1213,7 @@
    9
   ],
   "unit": "[rows of 12, left over]",
-  "how": "824 // 12, 824 % 12",
+  "how": "825 // 12, 825 % 12",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": [
@@ -1225,7 +1225,7 @@
  "co2.divmod_check": {
   "value": true,
   "unit": "bool",
-  "how": "68 × 12 + 8 = 824",
+  "how": "68 × 12 + 9 = 825",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed"
  },
@@ -1322,7 +1322,7 @@
  "co2.line_least_squares_per_decade": {
   "value": 16.73,
   "unit": "ppm per decade",
-  "how": "least-squares slope of average on decimal date, all 824 months, × 10 (one straight line through all months)",
+  "how": "least-squares slope of average on decimal date, all 825 months, × 10 (one straight line through all months)",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": 16.0,

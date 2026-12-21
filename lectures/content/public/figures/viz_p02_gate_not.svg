@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="184.8pt" height="80pt" viewBox="0 0 184.8 80" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 80 
+L 184.8 80 
+L 184.8 0 
+L 0 0 
+L 0 80 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 30.4 40 
+L 67.2 40 
+" clip-path="url(#pba4dda91d9)" style="fill: none; stroke: #f2f5f9; stroke-width: 1.44; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <!-- A -->
+    <g style="fill: #f2f5f9" transform="translate(15.142 44.4288) scale(0.128 -0.128)">
+     <defs>
+      <path id="SpaceGroteskDiagram-700-4" d="M 115 0 
+L 1293 4480 
+L 2765 4480 
+L 3942 0 
+L 3072 0 
+L 2829 986 
+L 1229 986 
+L 986 0 
+L 115 0 
+z
+M 1427 1766 
+L 2630 1766 
+L 2086 3949 
+L 1971 3949 
+L 1427 1766 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceGroteskDiagram-700-4"/>
+    </g>
+   </g>
+   <g id="line2d_2">
+    <path d="M 124.8 40 
+L 161.6 40 
+" clip-path="url(#pba4dda91d9)" style="fill: none; stroke: #7dd3fc; stroke-width: 1.44; stroke-linecap: round"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 67.2 19.2 
+L 116.8 40 
+L 67.2 60.8 
+z
+" clip-path="url(#pba4dda91d9)" style="fill: #161618; stroke: #f2f5f9; stroke-width: 1.28"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 120.8 36 
+C 121.860812 36 122.878319 36.421465 123.628427 37.171573 
+C 124.378535 37.921681 124.8 38.939188 124.8 40 
+C 124.8 41.060812 124.378535 42.078319 123.628427 42.828427 
+C 122.878319 43.578535 121.860812 44 120.8 44 
+C 119.739188 44 118.721681 43.578535 117.971573 42.828427 
+C 117.221465 42.078319 116.8 41.060812 116.8 40 
+C 116.8 38.939188 117.221465 37.921681 117.971573 37.171573 
+C 118.721681 36.421465 119.739188 36 120.8 36 
+z
+" clip-path="url(#pba4dda91d9)" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_2">
+    <!-- NOT -->
+    <g style="fill: #f2f5f9" transform="translate(74.38275 43.8752) scale(0.112 -0.112)">
+     <defs>
+      <path id="SpaceGroteskDiagram-700-11" d="M 422 0 
+L 422 4480 
+L 2029 4480 
+L 2918 576 
+L 3034 576 
+L 3034 4480 
+L 3866 4480 
+L 3866 0 
+L 2259 0 
+L 1370 3904 
+L 1254 3904 
+L 1254 0 
+L 422 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGroteskDiagram-700-12" d="M 2163 -90 
+Q 1318 -90 819 374 
+Q 320 838 320 1702 
+L 320 2778 
+Q 320 3642 819 4106 
+Q 1318 4570 2163 4570 
+Q 3008 4570 3507 4106 
+Q 4006 3642 4006 2778 
+L 4006 1702 
+Q 4006 838 3507 374 
+Q 3008 -90 2163 -90 
+z
+M 2163 666 
+Q 2637 666 2899 941 
+Q 3162 1216 3162 1677 
+L 3162 2803 
+Q 3162 3264 2899 3539 
+Q 2637 3814 2163 3814 
+Q 1696 3814 1430 3539 
+Q 1165 3264 1165 2803 
+L 1165 1677 
+Q 1165 1216 1430 941 
+Q 1696 666 2163 666 
+z
+" transform="scale(0.015625)"/>
+      <path id="SpaceGroteskDiagram-700-17" d="M 1459 0 
+L 1459 3712 
+L 154 3712 
+L 154 4480 
+L 3610 4480 
+L 3610 3712 
+L 2304 3712 
+L 2304 0 
+L 1459 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceGroteskDiagram-700-11"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-12" transform="translate(67 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-17" transform="translate(131.796875 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pba4dda91d9">
+   <rect x="0" y="0" width="184.8" height="80"/>
+  </clipPath>
+ </defs>
+</svg>
