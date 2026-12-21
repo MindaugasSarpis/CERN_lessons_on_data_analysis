@@ -19,8 +19,9 @@ title: the slide has it. Numbers are written as the slides write them
 (style.signed, style.pm, style.thousands: a true minus, ± with spaces).
 
 Built: error_bar, gaussian_areas, derivative_as_slope, miss_and_pull,
-surface_two_parameters (the five of P10), log_axis (P2). The others are stubs with their
-signature and what they are to draw; the week named in each builds it.
+surface_two_parameters (the five of P10), log_axis (P2), bin_and_density (P7). The others
+are stubs with their signature and what they are to draw; the week named in
+each builds it.
 """
 import math
 
@@ -474,15 +475,85 @@ def surface_two_parameters(S, alim, blim, levels, *, xlabel, ylabel, start=None,
 
 # ---- stubs: the notions other weeks introduce ------------------------------------------
 
-def bin_and_density(values, edges, *, xlabel, unit, highlight=None, size=SIDE):
-    """STUB (P7 "Data Visualisation"; recalled in P8, P9, P11): a bin and a
-    density.
+def bin_and_density(values, edges, *, xlabel, ylabel, unit="", highlight=None, density_label=None,
+                    decimals=1, drop=None, size=SIDE):
+    """A bin is an interval of values; a histogram's bar is as tall as the
+    number of values in its bin.
 
-    To draw: the values as strokes on the axis, the bins of `edges` over
-    them, the bar of the bin `highlight` with its count written in it; a
-    second scale on the right in counts per unit (count ÷ bin width), so the
-    same bars read as a density whose area is the count."""
-    raise NotImplementedError("explainers.bin_and_density: built with P7")
+    The bins of `edges` (equal widths) stand as columns on the value axis.
+    With few values (drop, by default up to 12) each value is a point on a
+    row above the columns, with its number, and an arrow drops it into its
+    bin, where it adds one block to the bar; the bar carries its count.
+    With many values they are strokes under the axis and the bars are plain.
+    A value on an edge goes to the bin on its right. highlight: the index of
+    the bin whose bar is drawn in the accent. density_label: with it, a
+    second scale on the right, count ÷ bin width ("days per °C"), so the
+    same bars read as a density whose area is the count; without it there is
+    one scale, the count (a deck that has not yet named a density).
+
+    (The stub drew the second scale always; P7 shows this drawing nine
+    slides before it names a density, so the scale is asked for.)
+    """
+    v = np.asarray(values, float)
+    edges = np.asarray(edges, float)
+    width = float(edges[1] - edges[0])
+    if not np.allclose(np.diff(edges), width):
+        raise ValueError("bin_and_density: the bins must have one width")
+    where = np.searchsorted(edges, v, side="right") - 1      # an edge value goes right
+    if where.min() < 0 or where.max() >= len(edges) - 1:
+        raise ValueError("bin_and_density: a value lies outside the bins")
+    counts = np.bincount(where, minlength=len(edges) - 1)
+    drop = len(v) <= 12 if drop is None else drop
+    top = int(counts.max())
+    fig, ax = plt.subplots(figsize=size)
+    inset = 0.035 * width
+    if drop:
+        row = top + 1.15                     # the row of the values, above the tallest bar
+        for e in edges:
+            ax.plot([e, e], [0, row + 0.25], color=REF, lw=0.7, ls=(0, (2, 3)), zorder=1)
+        level = np.zeros(len(counts), int)
+        for x, k in zip(v, where):
+            colour = MODEL if k == highlight else DATA
+            ax.add_patch(plt.Rectangle((edges[k] + inset, level[k] + 0.03), width - 2 * inset, 0.94,
+                                       fc=colour, ec="none", alpha=0.9 if k == highlight else 0.3,
+                                       zorder=2))
+            ax.add_patch(plt.Rectangle((edges[k] + inset, level[k] + 0.03), width - 2 * inset, 0.94,
+                                       fc="none", ec=colour, lw=1.2, zorder=3))
+            level[k] += 1
+            ax.annotate("", xy=(x, level[k] + 0.06), xytext=(x, row - 0.1),
+                        arrowprops=dict(arrowstyle="-|>", color=MISS, lw=1.3, shrinkA=0, shrinkB=0,
+                                        mutation_scale=11), zorder=5)
+            ax.plot(x, row, "o", ms=7, color=DATA, zorder=6)
+            ax.text(x, row + 0.16, f"{style.thousands(x, decimals)} {unit}".rstrip(), color=DATA,
+                    fontsize=TEXT_PT, ha="center", va="bottom")
+        for k, c in enumerate(counts):
+            if c:
+                ax.text(edges[k] + width / 2, c / 2, str(c), fontsize=13, ha="center", va="center",
+                        color=style.BG if k == highlight else DATA, zorder=4)
+        ax.set_ylim(0, row + 0.75)
+        ax.set_yticks(range(top + 1))
+    else:
+        base = [c for c in counts]
+        ax.stairs(base, edges, fill=True, color=DATA, alpha=0.16, lw=0, zorder=2)
+        ax.stairs(base, edges, color=DATA, lw=1.1, zorder=3)
+        if highlight is not None:
+            ax.stairs(counts[highlight:highlight + 1], edges[highlight:highlight + 2], fill=True,
+                      color=MODEL, lw=0, zorder=4)
+            ax.text(edges[highlight] + width / 2, counts[highlight], f" {counts[highlight]}",
+                    color=MODEL, fontsize=TEXT_PT, ha="center", va="bottom")
+        ax.vlines(v, -0.07 * top, -0.015 * top, color=DATA, lw=0.8)
+        ax.axhline(0, color=DATA, lw=0.8)
+        ax.set_ylim(-0.09 * top, 1.15 * top)
+    ax.set(xlabel=xlabel, ylabel=ylabel, xlim=(edges[0], edges[-1]))
+    if len(edges) <= 16:
+        ax.set_xticks(edges, [f"{e:g}".replace("-", style.MINUS) for e in edges])
+    ax.yaxis.set_minor_locator(plt.NullLocator())
+    if density_label:
+        ax.tick_params(axis="y", which="both", right=False)
+        right = ax.secondary_yaxis("right", functions=(lambda c: c / width, lambda d: d * width))
+        right.set_ylabel(density_label)
+        right.minorticks_off()
+    return fig
 
 
 def log_axis(values, labels=None, *, label, lin_ticks=None, lin_tick_labels=None,
