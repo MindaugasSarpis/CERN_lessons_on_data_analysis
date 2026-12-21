@@ -36,6 +36,7 @@
     {"slug": "06-algorithms-and-data-structures", "title": "Algorithms and Data Structures", "block": "A", "srcs": ["06_Algorithms_and_Data_Structures.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 6},
     {"slug": "07-data-visualisation-2027", "title": "Data Visualisation", "block": "B", "srcs": ["07_Data_Visualisation_2027.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 7},
     {"slug": "08-describing-data-and-probability", "title": "Describing Data and Probability", "block": "B", "srcs": ["08_Describing_Data_and_Probability.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 8},
+    {"slug": "09-uncertainty-of-a-measurement", "title": "Uncertainty of a Measurement", "block": "B", "srcs": ["09_Uncertainty_of_a_Measurement.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 9},
     {"slug": "10-fitting-by-gradient-descent", "title": "Fitting by Gradient Descent", "block": "C", "srcs": ["10_Fitting_by_Gradient_Descent.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 10}
   ]
 }
