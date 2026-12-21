@@ -1257,7 +1257,7 @@ hideInToc: true
 
 # The Steps to Find **Vilnius**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
 <div class="card card-primary pad-compact table-compact">
 
