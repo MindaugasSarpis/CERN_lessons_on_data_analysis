@@ -320,19 +320,20 @@
   }
  },
  "lhcb-figure-p7": {
-  "name": "One approved LHCb figure (P7's CERN link)",
+  "name": "LHCb: prompt charged-particle production in pp collisions at 13 TeV, one figure (P7's CERN link)",
   "common": {
-   "maker": "LHCb collaboration, the paper it comes from",
-   "address": "",
-   "licence": "",
-   "size": "",
+   "maker": "LHCb collaboration, LHCb-PAPER-2021-010, JHEP 01 (2022) 166, arXiv:2107.10090, doi:10.1007/JHEP01(2022)166",
+   "address": "https://lhcbproject.web.cern.ch/Publications/LHCbProjectPublic/LHCb-PAPER-2021-010.html",
+   "licence": "CC BY 4.0 (the journal article's licence, Crossref record of doi:10.1007/JHEP01(2022)166)",
+   "size": "the figure final_0: final_0.pdf, 26 KiB (vector); hidef_final_0.png 583 KiB",
    "mark": "",
-   "verify": "the licence line",
-   "notes": "P7 gallery, slide 29 (line 201): chosen by the rule of P7 4.2; the paper not yet named. Key proposed; may coincide with a shared LHCb key (e.g. `lhcb-d0-401`) once chosen."
+   "checked": "2026-12-21",
+   "sha256": "2994b7180ad835d135e6dfe00a131b8630f1372b4b1431a8c278d1e8a43918ad",
+   "notes": "Chosen on 21 Dec 2026 by the rule of the P7 brief, 4.2: measured points with error bars, predictions as lines (Pythia 8.3, EPOS-LHC, QGSJetII-04, Sibyll 2.3d, Pythia 8.1 LHCb), a lower panel 'model/data' (a ratio: 1 means agreement), the label 'LHCb pp', no fit. The panel shown: pseudorapidity 2.0-2.5, cross-section against transverse momentum, both axes logarithmic; a light-grey area marks the limit of the acceptance. The brief's candidate, LHCb-PAPER-2013-070 (EPJC 74 (2014) 2888), was checked first: none of its 27 figures has a lower panel. sha256 of final_0.pdf as downloaded on 21 Dec 2026; a copy in the data cache course2027/p7/lhcb/."
   },
   "decks": {
    "p7": {
-    "what": "one approved LHCb figure, chosen by the rule of 4.2 (slide 29)",
+    "what": "Figure final_0 of LHCb-PAPER-2021-010 (slide 31)",
     "use": "source line"
    }
   }
@@ -342,7 +343,7 @@
   "common": {
    "maker": "W. Härdle, *Smoothing Techniques* (1991), R package `datasets`",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv",
-   "licence": "",
+   "licence": "part of R's datasets package (R Core Team, GPL 2 or later); Rdatasets' page gives no separate licence line",
    "size": "272 rows, columns `eruptions` (min) and `waiting` (min)",
    "mark": "",
    "verify": "the licence line to print",
@@ -360,8 +361,8 @@
   "name": "Heights of Maunga Whau (R's volcano)",
   "common": {
    "maker": "R's `volcano`, digitised by Ross Ihaka",
-   "address": "",
-   "licence": "",
+   "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/volcano.csv",
+   "licence": "part of R's datasets package (R Core Team, GPL 2 or later); \"These data should not be regarded as accurate.\" (volcano.Rd)",
    "size": "87 × 61 heights",
    "mark": "",
    "verify": "the licence line",
