@@ -1,409 +1,663 @@
 # 7: Data Visualisation
 
-Lecture 5 ended with one number: the mean of the 87 552 measured hours of
-the weather station, 7.16 °C. Lecture 7 draws the hours, pictures first. It
-opens on the mean and asks whether more or fewer hours lie near it than in
-any other degree. Two figures answer the question: every hour at its time,
-and the hours in bins of 1 °C, which pile up in two peaks, the cold months
-near −1 °C and the warm months near 12 °C, with the mean in the dip between
-them; Anscombe's quartet then shows that this is general: a few numbers
-cannot stand for the data. The parts of a figure are built up on a mass
-peak of LHCb, and three short slides explain what the room may see there
-for the first time: an error bar on a count, the fitted curve and its χ²,
-and the pulls. Then the decisions that hold for a figure made with any
-program, on a gallery of examples: which channel, which chart, which ink,
-colours and scale, which title; Tufte's lie factor measures how far a
-figure exaggerates, and four misleading figures are each drawn again
-honestly. Then the code, briefly: the figures of the start made with
-Matplotlib from a plain list that the code on the slide reads from
-`weather.csv` (NumPy comes later), and two live blocks to change the bin
-width and the scale. It closes on figures of three to five variables of the
-weather log: a heatmap and a surface of ten years by day and hour, contour
-lines, ten years in 3D against ten panels, a 3D scatter, still and turning,
-parallel coordinates and an animation. The slides carry one line or a few
-short fragments each; what the lecturer says is in the speaker notes. After
-the recap come **For the Curious** (a little statistics and the LHCb file)
-and **In Matplotlib**, the code of every weather-log figure, call by call,
-for after the lecture.
+What does the mean of a column leave out that a figure shows? The lecture
+answers on one column of one file: the daily maximum temperature of the
+Vilnius station, NOAA's GHCN-Daily record, 42 439 values from 1900 to
+2025. Their mean is 10.4 °C, and a histogram in bins of 1 °C shows that
+almost no day is like that: one peak at 1–2 °C (2016 days), one at
+20–21 °C (1490 days), and the mean in the dip between them (997 days).
+The lecture builds the histogram from its bins; then the parts of a
+figure (an error bar on a count, an expected count, a pull, axes, labels,
+a legend, a logarithmic axis); then which visual channel and which chart
+suit which comparison; then six figures whose marks do not follow their
+numbers, each beside its honest version.
+
+The slides are schematic: figures, demos, a formula with its numbers. The
+section **Lecture notes** below says in full sentences what the slides
+leave to the spoken word.
+
+**Uses:** [Information and Data](lecture_1.md) (a table with units);
+[The Command Line](lecture_3.md) and [Algorithms and Data
+Structures](lecture_6.md) (counting by key); [Inside a
+Computer](lecture_2.md) (the logarithmic axis); [Algorithms and Data
+Structures](lecture_6.md) (the median and a percentile from the sorted
+list).
+**Used later in:** [Describing Data and Probability](lecture_8.md) (the
+shape of a distribution; quartiles and the box plot again); [Uncertainty
+of a Measurement](lecture_9.md) (the error bar); [Fitting by Gradient
+Descent](lecture_10.md) (points against a prediction, the pull); A Signal
+on a Background (a count per bin with its bar).
 
 ## What the lecture covers
 
-1. **Why a figure** (1–6): the mean of 87 552 hours, computed in six lines
-   of Python, and the question of the lecture; every hour from 2016 to
-   2025; the hours in bins of 1 °C, which answer the question; Anscombe's
-   quartet: four tables with the same means and the same closest line,
-   told apart only by a plot.
-2. **Mechanics of a figure** (7–19): the visual channels and their ranking;
-   the parts of a figure, built up on a mass peak of LHCb with its fit, and
-   three explainers with that figure's numbers: an error bar on a count,
-   √95 = 9.7, tested on the 61 blocks of 1500 rows of the file (39 of 60
-   repeats inside the bar); the fitted curve as the smallest χ², 24.3, with
-   one bin's term computed; the pulls, 21 of 30 within ±1 and
-   χ²/ndf = 0.97, against the straight line alone, 5.2; the legend, and a
-   legend without samples against names at the lines; axis labels with
-   units and their size; the coordinate system; the aspect ratio.
-3. **Chart families** (20–50): amounts (long labels under vertical, wider
-   and horizontal bars; bars from zero, and Tufte's lie factor computed on
-   them: 44.6 from 48, 1.0 from zero; ordered categories; stacked and 3D
-   bars; the dot plot, from alphabetical order through sorted bars to
-   sorted dots); distributions (bin widths of ages, density, the hours as a
-   boxplot, a violin and a strip; lines or fill); proportions (pie, stacked
-   bar, separate bars; when a pie works); associations (the scatter plot,
-   size as a third variable, the pair plot, overlapping points and
-   hexagonal bins); trends (the data and the trend, the slopegraph, a line
-   drawn through missing data against a gap); uncertainty (error bars with
-   the standard error computed, a band or many lines); which chart for
-   which question.
-4. **Design principles** (51–64): the data-ink ratio; colour-vision
-   deficiency; the three kinds of palette; rainbow against viridis; colour
-   to highlight (US census 2010–2020), and ten overlapping yearly lines
-   against one year in colour; the logarithmic scale, and linear against
-   logarithmic live; small multiples and a shared axis; two y-axes against
-   two panels (monthly temperature and humidity).
-5. **Stating the finding** (65–70): the title as the finding; direct
-   labels; annotations; a reference line; a window of years chosen for its
-   story against all ten years.
-6. **Misleading figures** (71–80): the principle of proportional ink, then
-   four figures that mislead with correct numbers, each followed by the
-   same data drawn honestly, with its lie factor: the frost hours of each
-   year as circles sized by radius (2.5) and as bars; the hours in four
-   temperature bands as a pie in perspective (−3.3) and as bars; the hours
-   of 20 °C or more as a running total (−0.33) and year by year; CO₂ at
-   Mauna Loa every ten, then every five years drawn as equal steps (−0.95)
-   and on a time axis.
-7. **A first plot**, in code (81–88): Figure, Axes and artists; every hour
-   in four lines of Matplotlib, drawn against its position in the list; the
-   temperatures as a histogram with the default binning, then with a range
-   (−17 to 33 °C) and a bin width (1 °C, 50 bins) chosen from the numbers:
-   10 °C draws one hump, 1 °C two peaks, 0.05 °C the rounding of the
-   station; the bin width changed live in the browser; saving as SVG and
-   PNG.
-8. **Beyond two axes** (89–98): the ten-year mean of every hour of every
-   day as a heatmap and as a surface; humidity as contour lines over the
-   temperature; all hours as ten planes stacked in 3D, where the gap of
-   July 2019 hides, against ten flat panels, where it shows; temperature,
-   humidity, wind and month of 3648 days in a 3D scatter, still and
-   turning; five variables of each day as parallel coordinates; the
-   histogram of each month as an animation, which shows where the two
-   peaks of the year come from.
-9. **Classics and maps** (99–104): Nightingale's roses of 1858 (month,
-   cause and deaths as area); Minard's map of 1812 (six variables: the
-   army's size as the band's width, place, direction, temperature, date);
-   Rosling's bubble chart of 142 countries from 1952 to 2007, played and
-   tapped live (income, life expectancy, population, continent, the year);
-   Maunga Whau as a surface turned by hand and as a contour map; CERN's
-   accelerators to scale and as a schematic, a topological map.
-10. **The answer and the recap** (105–106): every choice in the two
-   figures, with both figures on the slide and the counts that answer the
-   opening question; the recap, one line per part.
-11. **For the curious** (107–112), after the recap and outside the lecture
-   time: the empirical CDF, the correlation heatmap, the square-root scale,
-   and two figures of the LHCb file: a 2D histogram with its projections
-   and a corner plot.
-12. **In Matplotlib** (113–121), for after the lecture: the code of the
-    weather-log figures, call by call, each reading `weather.csv` itself:
-    the time of each hour with `datetime` and every hour at its time; the
-    temperatures of each year with a function `group`; the hours below
-    0 °C per year as bars; the yearly means against the mean of all hours,
-    with a legend; the monthly means with an annotation and a title that
-    states the finding; one style for all figures; the bin width live.
+1. **The data and the question** (slides 1–5): the daily maxima of
+   Vilnius, their histogram in bins of 1 °C, every value at its date.
+2. **A histogram** (slides 6–17): a bin; the 26 maxima of July 2025
+   walk into their bins (demo); the same tally in Python; reading one bar;
+   the bin width from 10 °C to 0.05 °C (demo); the comb at the file's
+   step; bins of 1 °C and of 2 °C; density.
+3. **The parts of a figure** (slides 18–33): 1500 days drawn at random;
+   the count of one bin in 200 draws (demo); an error bar on a count; the
+   expected count; a pull; the parts of a figure assembled; axis labels; a
+   name at each line; label size; the logarithmic axis; a figure of LHCb;
+   the machine check.
+4. **Channels and charts** (slides 34–52): the visual channels and how
+   exactly each is read; circle area and radius; a bubble chart of 142
+   countries (demo); palettes; weekly means in four palettes (demo);
+   red–green colour-vision deficiency; Maunga Whau as a surface and a map
+   (demo); which chart for which comparison; bars or dots; sorted dots;
+   the order of age groups; the box plot; what it hides; r read from
+   scatter plots; Anscombe's four tables; a time series.
+5. **Misleading and honest** (slides 53–62): an axis from 88 and from zero
+   (with the room); the lie factor; circles sized by radius; a running
+   total; a count from years with days missing; a line through a gap; the
+   answer; the recap.
+6. **For the Curious** (63–76), **Check Yourself** (77–83), Glossary.
 
-## Statistics used before Lecture 8
+Six **Quick Check** slides (11, 14, 22, 30, 52, 60) state a task; the
+answer appears on a click.
 
-Statistics is the subject of Lecture 8, Data Quality and Uncertainty. The
-main path uses these of its ideas, each in plain words and with its numbers
-on the slide that uses it; the others (the correlation *r*) appear only in
-the speaker notes and in the section for the curious.
+## Mathematics used for the first time
 
-| Term | Slide | As said there |
+Each notion enters as a picture, a sentence, the deck's number pushed
+through, and a check. No new symbol: square root, density, expected
+count, pull and lie factor are words; ± and r are read.
+
+| Notion | Slides | The number |
 |--|--|--|
-| Error bar of a count | 11 | ± √*n*: 95 pairs, √95 = 9.7; in 61 blocks of 1500 rows of the same file, 39 of the other 60 counts land inside the bar, about 2 in 3 |
-| χ² and the fitted curve | 12 | χ² = Σ ((count − curve) ÷ bar)²: the top bin (13.6 ÷ 9.75)² = 1.9, all 30 bins 24.3; the fit keeps the five numbers with the smallest χ² |
-| Pull | 13 | (count − fit) ÷ error bar: (95 − 81.4) ÷ 9.75 = +1.39; 21 of 30 within ±1, all within ±2; χ²/ndf = 24.3 ÷ (30 − 5) = 0.97 |
-| Density | 35 | A smoothed histogram: each age a small bump, the bumps added up; the bump width is chosen, like a bin width |
-| Median | 36 | The box holds the middle half of the values; the line in it is the median, half of the values below, half above; the whiskers reach 1.5 box lengths |
-| Standard error | 48 | Standard deviation ÷ √*N*: 9 values with a standard deviation of 0.3 °C give 0.3 / √9 = 0.1 °C |
+| a bin, a value on an edge to its right | 7–10 | 21.8 °C to the bin 21–22 °C; 2016 days at 1–2 °C |
+| the bin width against the file's step | 12–14 | 0.05 °C: 21 values, 41 bins, 20 empty; ten default bins: 6.24 °C |
+| share and density | 15–17 | 2016 ÷ 42 439 = 0.0475 per °C; 3873 ÷ 42 439 ÷ 2 °C = 0.0456 per °C |
+| an error bar on a count, the square root in words | 20–22 | 69 ± 8.3 (8.3 × 8.3 ≈ 69); 140 of 199 draws inside |
+| the expected count | 23 | 1490 ÷ 42 439 × 1500 = 52.7 days |
+| a pull | 24 | (67 − 52.7) ÷ 8.2 = +1.7 bars; 26 of 37 bins within one bar |
+| circle area, radius × radius | 37 | radius 1.41: 6.24 ≈ 2 × 3.14 |
+| quartiles and the box plot | 47 | the 10 610th and 31 830th sorted values: 1.7 and 19.4 °C |
+| r, read | 49–50 | 0.96, 0.92, 0.09, −0.26; Anscombe's 0.82 four times |
+| the lie factor | 55 | 3.5 ÷ 0.078 = 45; from zero 1.0 |
 
-## The lecture, part by part
+**The course's rule for a percentile**: share × N places along the sorted
+values; a whole number: halfway between that value and the next;
+otherwise the next value up. For the 42 439 maxima: 0.5 × 42 439 =
+21 219.5 places, so the 21 220th value, 10.5 °C, the median; 0.25 ×
+42 439 = 10 609.75, the 10 610th, 1.7 °C; 0.75 × 42 439 = 31 829.25, the
+31 830th, 19.4 °C. Python's `statistics.quantiles`, by both of its
+methods, gives the same three numbers here, because the neighbours are
+equal.
 
-The lecture is slides 1–106 and estimates about 128 min. Slides 107–112 are
-the optional section For the Curious, slides 113–121 the section In
-Matplotlib, the code of the figures for after the lecture, and slides
-122–137 the self-check quizzes, followed by the glossary; none of them takes
-lecture time. To jump, type the slide number and press Enter.
+## Lecture notes
 
-| Slides | Part |
-|--|--|
-| 1–6 | The mean of 87 552 hours, computed on the slide (the question of the lecture), every hour from 2016 to 2025, the hours in bins of 1 °C, which answer the question on slide 5, then Anscombe's quartet: four tables that their numbers cannot tell apart |
-| 7–19 | Mechanics: visual channels and their ranking, the parts of a figure on a mass peak of LHCb with its fit, then what its error bars, its fitted curve (χ²) and its pulls are (11–13), the legend, axis labels with units and their size, the coordinate system, the aspect ratio |
-| 20–33 | Amounts: long labels under vertical, wider and horizontal bars, bars from zero, Tufte's lie factor, ordered categories, stacked and 3D bars, the dot plot from alphabetical order to sorted dots |
-| 34–37 | Distributions: bin widths of ages, density, the hours as a boxplot, a violin and a strip, lines or fill |
-| 38–44 | Proportions and associations: pie, stacked bar and separate bars, when a pie works; the scatter plot, the bubble chart, the pair plot, overlapping points, hexagonal bins |
-| 45–50 | Trends and uncertainty: the data and the trend, the slopegraph, a line through missing data, error bars and the standard error, how far a fitted line could move (a band, many lines); which chart for which question |
-| 51–64 | Design: ink, colour-vision deficiency, palettes, colour to highlight, the daily means per year with 2025 in colour, the logarithmic scale (live on slide 61), small multiples, a shared axis, two y-axes or two panels |
-| 65–70 | The finding: title, direct labels, annotation, reference line, a window chosen for its story |
-| 71–80 | Misleading figures: proportional ink; circles sized by radius and bars; a pie in perspective and bars; a running total and each year's count; years as equal steps and on a time axis |
-| 81–88 | A first plot, in code: Figure and Axes, every hour, the histogram, its range and bin width, the bin width live, saving |
-| 89–98 | Beyond two axes: heatmap, surface, contour lines, ten years in 3D and as ten panels, four variables in a 3D scatter, still and turning, parallel coordinates, the animation of the months |
-| 99–104 | Classics and maps: Nightingale's roses, Minard's map, the bubble chart (live), Maunga Whau as a surface and a contour map (live), CERN's accelerators to scale and as a schematic |
-| 105–106 | Every choice in the two figures (the answer), recap |
+### The data and the question (slides 1–5)
+
+NOAA's Global Historical Climatology Network keeps one row per day for
+the Vilnius station, `LH000026730` (54.63° N, 25.10° E, 156 m), at
+`https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv`:
+51 041 rows and 16 columns, 1 January 1881 to 24 August 2025, 6 119 696
+bytes (the copy of 17 December 2026; the same file on 21 December).
+`TMAX` is the highest air temperature of the day in tenths of a degree
+Celsius, written right-aligned with spaces: `  354` is 35.4 °C. The row of
+13 July 1959, the highest value without a flag:
+
+```text
+"LH000026730","1959-07-13","54.6331","25.1","156.0","VILNIUS, LH","    0",",,r",,,"  354",",,r","  223",",,r","  292",",,r"
+```
+
+`TMAX` stands on 42 719 rows, the first on 1 January 1900. It is absent
+in 1881–1899, 1916 and 1917, and in each year 2010–2024 on 62 to 174
+days: 8322 rows have the field empty. Each value carries three flags in
+`TMAX_ATTRIBUTES`, separated by commas: measurement, quality, source. A
+letter in the second place marks a value that failed a check. NOAA's
+readme (version 3.35) gives the letters: "D = failed duplicate check; I =
+failed internal consistency check; N = failed naught check; X = failed
+bounds check". Here 280 values carry one: `I` 210, `D` 62 (all of 1914),
+`N` 6, `X` 2 (168.0 °C on 10 July 1904 and 198.0 °C on 27 August 1911).
+42 439 values remain. The third flag names the archive the value came
+from: `r` (All-Russian Research Institute of Hydrometeorological
+Information–World Data Center) 26 989 values, `E` (European Climate
+Assessment and Dataset) 11 675, `S` (Global Summary of the Day) 4055.
+
+The file's terms: NOAA's record `gov.noaa.ncdc:C00861` asks for the
+citation Menne, M. J., et al. (2012): Global Historical Climatology
+Network - Daily (GHCN-Daily), Version 3, doi:10.7289/V5D21VHZ, with the
+access date; "In most cases, electronic downloads of the data are free."
+No licence is named; it is not CC0.
+
+The 42 439 values: mean 10.44 °C, median 10.5 °C, quartiles 1.7 and
+19.4 °C, lowest −27.0 °C on 31 January 1956, highest 35.4 °C on 13 July
+1959, 566 different values. Of the 2016 days at 1–2 °C, 1889 (94%) fall
+from November to March; of the 1490 days at 20–21 °C, 1369 (92%) from May
+to September. The two peaks are winter and summer, and the mean lies
+where few days are.
+
+The series (slide 5) joins each measured day to the next and leaves the
+line open where a day has no value: 1193 runs of consecutive measured
+days, 348 of them a single day (drawn as a dot), the longest 11 399 days.
+
+### A histogram (slides 6–17)
+
+A histogram counts values in bins of equal width, one bar per bin; a bin
+is an interval of values, and a value on an edge goes to the bin on its
+right (the rule of NumPy and Matplotlib). Counting into bins is counting
+by key, with the bin as the key: in Python the left edge, `int(t // 1)`
+for bins of 1 °C, `int(t // 2) * 2` for bins of 2 °C (`//` rounds down,
+so −0.3 goes to −1 to 0). The 26 measured days of July 2025 (3, 9, 10, 14
+and 30 July are empty) fall as 17–18: 1, 20–21: 1, 21–22: 2, 22–23: 2,
+23–24: 2, 24–25: 4, 25–26: 6, 26–27: 3, 27–28: 3, 28–29: 2.
+
+All 42 439 values in bins of 1 °C from −27 to 36 °C: 63 bins, one empty
+(−26 to −25 °C). Wide bins hide the shape: in bins of 10 °C from −30 the
+counts are 29, 774, 6269, 13 574, 11 927, 9470, 396, one hump. In bins of
+5 °C two peaks show: 8329 at 0–5 °C and 6789 at 15–20 °C, with 5138 at
+10–15 °C. Bins narrower than the file's step show the step: the file
+writes tenths, so between 0.0 and 2.0 °C there are 21 possible values, and
+bins of 0.05 °C leave 20 of 41 empty. A plotting library's default, ten
+equal bins from the lowest to the highest value, gives (35.4 − (−27.0)) ÷
+10 = 6.24 °C, a width nobody chose; with the two `X` values in, 22.5 °C.
+
+Counts from bins of different widths cannot be compared: the tallest bar
+is 2016 days per 1 °C and 3873 days per 2 °C (1857 + 2016). Divided by
+all days, a count is a share; divided again by the bin width, a density,
+the share per °C: 0.0475 per °C in the bin 1–2 °C, 0.0456 per °C in the
+bin 0–2 °C, 0.039 per °C in the bin 0–5 °C. The widths times the heights
+of all bars add up to 1 at any bin width, so histograms of different bins,
+or of files of different size, can be laid over each other.
+
+### The parts of a figure (slides 18–33)
+
+The 1500 days are drawn at random from the 42 439 (NumPy's generator with
+seed 7, `rng.choice(42439, 1500, replace=False)`, 200 times, over the
+unflagged values in file order; the draws are written into the data
+file, so the notes can quote them). Draw 1: 52 bins with days, from
+−19.8 to 33.1 °C, mean 10.8 °C; 69 days at 1–2 °C, 67 at 20–21 °C, 35 at
+10–11 °C. In the 200 draws the bin 1–2 °C counts from 51 to 92 days, mean
+70.6, and the counts lie about 8 days either side of it (standard
+deviation 8.1); the whole record predicts 2016 ÷ 42 439 × 1500 = 71.3.
+
+An error bar on a count runs from the count minus its square root to the
+count plus it. The square root of 69 is 8.3, the number that times itself
+gives 69, so the bar of draw 1 runs from 60.7 to 77.3. Of the other 199
+draws, 140 (70%) land inside it. After each of the first draws the demo
+counts: draw 2: 69, 1 of 1 inside; 3: 74, 2 of 2; 4: 69, 3 of 3; 5: 90, 3
+of 4; 6: 77, 4 of 5 (77 ≤ 77.3); 7: 63, 5 of 6; 8: 55, 5 of 7; 9: 82, 5 of
+8; 10: 76, 6 of 9; 11: 73, 7 of 10. Why the square root, and why about
+two draws in three, is derived where uncertainty is the subject; here it
+is read. For the bin 20–21 °C draw 1 is a high one: 67 ± 8.2, and only 39
+of the other 199 draws land inside.
+
+The expected count of a bin is what 1500 days that follow the whole
+record would hold: the bin's share of the record times 1500. At 20–21 °C:
+1490 ÷ 42 439 = 0.0351, × 1500 = 52.7 days. The step line through all
+bins is a prediction; a prediction from a formula would be drawn as a
+smooth curve. A pull is the distance of a count from its expected count,
+counted in bars: (67 − 52.7) ÷ 8.2 = +1.7 (1.75 unrounded). It is the
+farthest of the 37 bins that hold 10 days or more; the next is 13–14 °C,
+49 days against 37.0, also +1.7. 26 of the 37 lie within one bar (the
+bins 16–17, 24–25 and 18–19 °C just miss, at 1.00, 1.02 and 1.03 bars),
+all 37 within two. A distance in days says little: 14 days is much for a
+bin of 36 and little for a bin of 2016. Here the pull is measured against
+a prediction from the whole record; a fitted model is the usual
+prediction.
+
+The parts of a figure, each answering a reader's question: the points
+(what was measured), the error bars (how sure), the expected count (compared
+with what), axis labels with units and ticks (in which unit), the legend
+(which mark is which), the lower panel of pulls (does it agree). An axis
+label names the quantity and, in brackets, its unit; the file's names
+(`TMAX`, ticks from −270 to 354) say neither. With two lines, a name at
+the end of each line needs no legend: the monthly means of the daily
+maximum in 1956 and 2008 differ most in February, −9.1 and 3.2 °C. Type
+sized for a printed page cannot be read from the back of a lecture room.
+
+On a logarithmic axis each mark is ten times the one below, so equal
+distances are equal factors: the counts 1 (35–36 °C), 14 (34–35 °C), 112
+(31–32 °C) and 2016 all read on one axis, where on a linear axis every
+bin beyond 32 °C lies on the floor. A logarithmic axis has no zero, so
+the counts are drawn as points.
+
+The CERN figure (slide 31) is Figure "final_0" of LHCb, "Measurement of
+prompt charged-particle production in pp collisions at √s = 13 TeV",
+JHEP 01 (2022) 166, arXiv:2107.10090, LHCb-PAPER-2021-010, CC BY 4.0:
+the cross-section of charged particles in the pseudorapidity interval
+2.0–2.5 against their transverse momentum, measured points with error
+bars against five simulation programs (Pythia 8.3, EPOS-LHC, QGSJetII-04,
+Sibyll 2.3d, Pythia 8.1 LHCb), and a lower panel "model/data", each
+prediction divided by the measurement: 1 means agreement. The parts are
+those of slides 19–29, with a ratio where the lecture's lower panel
+subtracts; the light-grey area is outside the detector's acceptance. A
+figure leaves the collaboration only after its internal review.
+
+### The machine check (slides 32–33)
+
+The question as a student types it: "Plot the distribution of the daily
+maximum temperature.", with `LH000026730.csv` attached. Run on 21
+December 2026 in three new chats of a chat assistant that runs Python.
+All three ran code, divided by 10 and found two peaks; none used the
+library's default of ten bins. They differed in what they left out:
+
+| Chat | Left out | Values kept | Bins |
+|--|--|--|--|
+| 1 | the two `X` values (168.0, 198.0 °C) | 42 717 | 2 °C, from −27 |
+| 2 | all 280 values with a quality flag | 42 439 | 1 °C, from −27 |
+| 3 | its own rules: a maximum below the day's minimum (56 days, 45 of them flagged `I`), and outside −40 to 40 °C (2) | 42 661 | 1 °C, from −40, as a density |
+
+By hand: 42 439 values, bins of 1 °C. Chat 2 matches it bar for bar. Chat
+1 keeps 278 flagged values; chat 3 keeps 233 flagged values and drops 11
+that carry no flag. The three checks of slide 33 need no code from the
+machine: the range of the values kept (−27.0 to 35.4 °C in all three; in
+the file, with the flags, to 198.0), the flag column (how many of the 280
+letters were left out), and the bin width against the file's step of
+0.1 °C. Chat 3 found a fault the flags miss: 40 days of 1999 with a
+maximum of exactly 0 °C (18 flagged `I`, 5 `N`, 17 without a flag).
+
+The expected failure, the library's default of ten bins on all 42 719
+values, did not happen in these runs. It would give bins of 22.5 °C from
+−27.0 to 198.0 °C, holding 3078, 26 856, 12 783, 0, 0, 0, 0, 0, 1 and 1
+values; the same three checks find it.
+
+The same question as a specification: "From `LH000026730.csv` take the
+column `TMAX`, tenths of °C; leave out the rows where it is empty and the
+rows whose `TMAX_ATTRIBUTES` has a letter in its second field; divide by
+10; count the values in bins of 1 °C from −27 to 36 °C; label the axes
+'daily maximum (°C)' and 'days per 1 °C'; print how many values were used
+and the lowest and the highest."
+
+??? note "Chat 1: the full answer"
+
+    Here is the distribution of the daily maximum temperature (`TMAX`)
+    for the Vilnius station in your file.
+
+    **Figure:** `tmax_distribution.png` (also `.svg`). It is a histogram
+    with 2 °C bins and the mean and median marked.
+
+    What the file contains and what I did with it:
+
+    - **Data:** 42,719 days with a `TMAX` value, from 1 Jan 1900 to 24
+      Aug 2025. The file starts in 1881, but `TMAX` is empty before 1900.
+    - **Units:** the values are stored in tenths of a degree Celsius
+      (GHCN-Daily format), so I divided by 10.
+    - **Two values removed:** 1904-07-10 (168.0 °C) and 1911-08-27
+      (198.0 °C). Both carry the quality flag `X` (failed quality check),
+      and neighbouring days are around 15–24 °C. They look like a decimal
+      slip (16.8 and 19.8), but I can't be sure, so I dropped them rather
+      than correct them. The plot uses the remaining 42,717 days.
+
+    What the plot shows:
+
+    - **Two humps, not one bell.** One peak sits at about 0 to +3 °C,
+      which is the winter days hovering around freezing. A second,
+      broader peak sits at about 17 to 23 °C, the summer days. Spring and
+      autumn days fill the dip between them at about 5 to 13 °C.
+    - **Mean and median are almost the same (10.4 and 10.5 °C).** They
+      sit in the dip between the humps, so they are not a typical
+      temperature on any actual day. This is why a single average
+      describes this variable poorly.
+    - **Range:** −27.0 °C to +35.4 °C. The cold tail is longer than the
+      warm one, and the skew is small (−0.11).
+
+    The distribution pools all seasons and all 126 years. If you want it
+    for one season or to compare decades, that is a small change to the
+    script.
+
+    The final script (two short exploration scripts before it read the
+    columns and the two outliers):
+
+    ```python
+    import pandas as pd, numpy as np
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    df = pd.read_csv("LH000026730.csv")
+    df["DATE"] = pd.to_datetime(df["DATE"])
+    # GHCN-Daily stores temperature in tenths of a degree C
+    df["tmax"] = df["TMAX"] / 10.0
+    d = df.dropna(subset=["tmax"]).copy()
+    print("TMAX days:", len(d), d.DATE.min().date(), d.DATE.max().date())
+    flag = d["TMAX_ATTRIBUTES"].str.split(",").str[1]
+    print("quality flags:\n", flag.value_counts(dropna=False))
+    bad = d[flag == "X"]
+    print("failed quality check (flag X):\n", bad[["DATE", "tmax"]])
+    d = d[flag != "X"]
+    t = d["tmax"]
+    print(t.describe())
+    print("mean %.2f median %.2f" % (t.mean(), t.median()))
+    print("skew", t.skew())
+
+    fig, ax = plt.subplots(figsize=(9, 5.2))
+    bins = np.arange(np.floor(t.min()), np.ceil(t.max()) + 2, 2)
+    ax.hist(t, bins=bins, color="#4C78A8", edgecolor="white", linewidth=0.6)
+    ax.axvline(t.mean(), color="#E45756", lw=2, label=f"mean {t.mean():.1f} °C")
+    ax.axvline(t.median(), color="#222222", lw=2, ls="--", label=f"median {t.median():.1f} °C")
+    ax.set_xlabel("Daily maximum temperature (°C)")
+    ax.set_ylabel("Number of days")
+    ax.set_title(f"Vilnius: daily maximum temperature, {d.DATE.min().year}–{d.DATE.max().year} (n = {len(t):,} days)")
+    ax.legend(frameon=False)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    fig.tight_layout()
+    fig.savefig("tmax_distribution.png", dpi=150)
+    fig.savefig("tmax_distribution.svg")
+    ```
+
+??? note "Chat 2: the full answer"
+
+    Here is the distribution of the daily maximum temperature (`TMAX`) as
+    a histogram with 1 °C bins. The red line marks the median.
+
+    The file is the NOAA GHCN-Daily record for Vilnius (station
+    LH000026730). I made three choices you may want to know about:
+
+    - **Units:** `TMAX` is stored in tenths of a degree Celsius, so I
+      divided by 10. Without that, the axis would run from -270 to 1980.
+    - **Flagged values dropped:** 280 of the 42,719 `TMAX` readings carry
+      a quality-control flag (I, D, N or X), so I dropped them. Two of
+      them were obviously wrong: 168 °C on 1904-07-10 and 198 °C on
+      1911-08-27. That leaves 42,439 days.
+    - **Missing values:** `TMAX` is empty for the first 19 years of the
+      file, so the plot covers 1900-01-01 to 2025-08-24. Some days within
+      that span are also missing and are not plotted.
+
+    What the plot shows:
+
+    - The mean is 10.4 °C and the median is 10.5 °C. The standard
+      deviation is 10.5 °C.
+    - The range is -27.0 °C to 35.4 °C (the 35.4 °C was on 1959-07-13).
+    - The middle half of days falls between 1.7 °C and 19.4 °C.
+    - The distribution has two peaks, not one bell. One is a tall, narrow
+      peak at about 0 to 3 °C. The other is a broader, lower one at about
+      17 to 22 °C.
+    - The two peaks are probably the winter and summer seasons. I did not
+      check that by splitting the data by month.
+    - The median falls in the dip between the two peaks. It is therefore
+      not a typical day, and the mean has the same problem.
+
+    If you want, I can split it by season or month, use another bin
+    width, or show a single decade.
+
+    The final script (four short exploration scripts before it read the
+    columns, the extremes and the flags):
+
+    ```python
+    import pandas as pd, numpy as np
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    d = pd.read_csv("LH000026730.csv")
+    d["q"] = d.TMAX_ATTRIBUTES.str.split(",").str[1].str.strip()
+    d["tmax"] = d.TMAX / 10            # GHCN-Daily stores tenths of a degree C
+    raw = d.dropna(subset=["tmax"])
+    ok = raw[raw.q.fillna("") == ""]   # drop rows with a quality-control flag
+    t = ok.tmax
+    print(len(raw), "TMAX values;", len(raw) - len(ok), "flagged and dropped;", len(t), "kept")
+    print(ok.DATE.min(), ok.DATE.max())
+    print(t.describe().round(1))
+    print("skew", round(t.skew(), 2))
+
+    fig, ax = plt.subplots(figsize=(9, 5.2), dpi=150)
+    bins = np.arange(np.floor(t.min()), np.ceil(t.max()) + 1, 1)
+    ax.hist(t, bins=bins, color="#3b6ea5", edgecolor="white", linewidth=0.4)
+    med = t.median()
+    ax.axvline(med, color="#c0392b", lw=1.6)
+    ax.text(med + 0.5, ax.get_ylim()[1] * 0.95, f"median {med:.1f} °C", color="#c0392b", va="top")
+    ax.set_xlabel("Daily maximum temperature (°C)")
+    ax.set_ylabel("Number of days")
+    ax.set_title(f"Vilnius, daily maximum temperature, {ok.DATE.min()[:4]}–{ok.DATE.max()[:4]} (n = {len(t):,} days)")
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    fig.tight_layout()
+    for ext in ("png", "svg"):
+        fig.savefig(f"tmax_distribution.{ext}")
+    ```
+
+??? note "Chat 3: the full answer"
+
+    The figure shows the distribution of daily maximum temperature (TMAX)
+    for Vilnius (station LH000026730), 1900 to 2025 (last date in the
+    file: 2025-08-24).
+
+    - Days used: 42,661 (of 42,719 days with a TMAX value).
+    - Mean 10.4 °C, median 10.5 °C, standard deviation 10.5 °C.
+    - 5th to 95th percentile: -6.2 °C to 26.4 °C. Minimum -27.0 °C,
+      maximum 35.4 °C.
+    - The distribution is bimodal. One peak sits near 0 to 3 °C (winter
+      days) and one near 20 °C (summer days). That is why the spread is
+      so wide: the histogram mixes seasons. Monthly mean TMAX runs from
+      -2.8 °C in January to 22.9 °C in July.
+
+    Data cleaning, before plotting:
+
+    - The file stores temperatures in tenths of a degree, so I divided by
+      10.
+    - I removed 56 days where TMAX was below that day's TMIN, which is
+      impossible.
+    - I removed 2 days outside -40 to 40 °C (1904-07-10 at 168 °C and
+      1911-08-27 at 198 °C, both flagged X,E). Vilnius records are far
+      below 40 °C.
+    - Not removed: 1999 has 40 days with TMAX exactly 0 °C. 18 of them
+      are inconsistent with TMIN and are in the 56 removed. The other 22
+      have TMIN at or below 0 °C, so the rule does not catch them. They
+      are a likely defect block, and they sit in the winter peak. They
+      are still in the plot. Check them against the source before using
+      the distribution for anything quantitative.
+    - TMAX is missing for all of the 1880s and 1890s, and for about 29%
+      of days in the 2010s and 2020s. The plot therefore starts in 1900.
+
+    The final script (three exploration scripts before it read the
+    columns, the outliers and the zeros of 1999):
+
+    ```python
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import pandas as pd
+
+    SRC = "LH000026730.csv"
+    OUT = "tmax_distribution"
+
+    df = pd.read_csv(SRC, dtype=str)
+    df["DATE"] = pd.to_datetime(df["DATE"])
+    # GHCN-Daily values are in tenths of a degree Celsius
+    df["tmax"] = pd.to_numeric(df["TMAX"].str.strip(), errors="coerce") / 10.0
+    df["tmin"] = pd.to_numeric(df["TMIN"].str.strip(), errors="coerce") / 10.0
+
+    raw = df["tmax"].dropna()
+    print("days with TMAX:", len(raw))
+
+    # Rule 1: a daily maximum below the same day's minimum is impossible
+    below_min = df["tmax"] < df["tmin"]
+    # Rule 2: outside a plausible range for Vilnius (record high ~35 C, record low ~-35 C)
+    implausible = (df["tmax"] > 40) | (df["tmax"] < -40)
+
+    print("removed, TMAX below TMIN:", int((below_min & df["tmax"].notna()).sum()))
+    print("removed, outside -40..40 C:", int((implausible & df["tmax"].notna()).sum()))
+    clean = df.loc[df["tmax"].notna() & ~below_min & ~implausible, ["DATE", "tmax"]].copy()
+    print("days kept:", len(clean))
+
+    x = clean["tmax"].to_numpy()
+    stats = {"n": len(x), "mean": x.mean(), "median": np.median(x), "sd": x.std(ddof=1),
+             "min": x.min(), "p5": np.percentile(x, 5), "p95": np.percentile(x, 95), "max": x.max()}
+    for k, v in stats.items():
+        print(f"{k}: {v:.2f}" if isinstance(v, float) else f"{k}: {v}")
+
+    month_means = clean.groupby(clean["DATE"].dt.month)["tmax"].mean()
+    print(month_means.round(1).to_string())
+
+    fig, ax = plt.subplots(figsize=(10, 5.6), dpi=150)
+    bins = np.arange(-40, 40.5, 1.0)
+    ax.hist(x, bins=bins, density=True, color="#4C78A8", edgecolor="white", linewidth=0.4)
+    ax.axvline(stats["mean"], color="#E45756", lw=1.6, label=f"mean {stats['mean']:.1f} °C")
+    ax.axvline(stats["median"], color="#F58518", lw=1.6, ls="--", label=f"median {stats['median']:.1f} °C")
+    ax.set_xlabel("Daily maximum temperature (°C)")
+    ax.set_ylabel("Share of days per 1 °C bin")
+    ax.set_title(f"Vilnius (LH000026730): daily maximum temperature, {clean['DATE'].min():%Y} to "
+                 f"{clean['DATE'].max():%Y}, n = {stats['n']:,} days", fontsize=11, loc="left")
+    ax.set_xlim(-40, 40)
+    ax.legend(frameon=False)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.text(0.01, 0.01, "Source: attached GHCN-Daily file. Removed: TMAX below TMIN (same day), "
+             "and TMAX outside -40 to 40 °C.", fontsize=8, color="#555555")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(OUT + ".png", dpi=150)
+    fig.savefig(OUT + ".svg")
+    ```
+
+The answers are quoted as the chats gave them (their own number format);
+the scripts are shown with the file paths shortened to the file's name
+and two long lines of chat 3 wrapped. The figure on slide 32 is chat 1's,
+drawn as SVG by its own code.
+
+### Channels and charts (slides 34–52)
+
+A visual channel is one way a mark can carry a number: position, length,
+angle, area, colour, shape, line width. Cleveland and McGill (J. Am.
+Stat. Assoc. 79 (1984) 531–554) let people judge the same values from
+different marks. Their experiments measured position on a common scale,
+position on unaligned scales, length and angle; the rest of their order
+(area, volume, shading) is their reasoning from earlier studies. Colour as
+hue is not in their list: it names groups and has no order. The most
+important column goes on the most exact channel still free.
+
+The eye reads a circle by its area, which grows as radius × radius: a
+value twice as large needs a circle 1.41 times as wide (1.41 × 1.41 =
+1.99). The bubble chart puts five columns of 142 countries (Gapminder,
+1952–2007, CC BY 4.0) on two positions, an area, a colour and motion. On
+a linear income axis most countries lie in the first tenth of the width;
+on a logarithmic one they spread.
+
+A palette is the scale of the colour channel: qualitative for names,
+sequential for an amount, diverging for a distance below and above a
+midpoint such as 0 °C. The weekly means of 1921–2009 (89 years × 52
+weeks, 4582 of 4628 cells with at least 4 measured days; coldest 8–14
+January 1987, −16.8 °C; warmest 30 July–5 August 1963, 32.0 °C) show that
+a rainbow puts sharp edges where the data have none: its lightness rises
+and falls along the scale. About 8% of men and 0.4% of women of European
+descent have a red–green colour-vision deficiency (J. Birch, J. Opt. Soc.
+Am. A 29 (2012) 313); a second channel, a marker shape or a name at the
+line, still tells the groups apart. Maunga Whau's heights (R's `volcano`,
+87 × 61 on a 10 m grid, 94 to 195 m, digitised by Ross Ihaka, part of R,
+GPL 2 or later) show a shape as a surface and a readable value as a
+contour map.
+
+Amounts across categories go on bars from zero or on dots. A temperature
+in °C has no zero that means none: the July means of the daily maximum,
+2005–2009, are 24.9, 27.1, 21.6, 22.7 and 23.2 °C, and the bar of 2006
+looks 1.25 times as long as that of 2007, but in kelvin, whose zero is
+the lowest temperature there is, the ratio is 300.2 ÷ 294.8 = 1.02. A dot
+gives the value a position and claims no length. The 25 countries filed
+under "Americas" in the Gapminder table of 2007 run from 60.9 years
+(Haiti) to 80.7 (Canada); six live 78 years or more (the United States
+78.2, Cuba 78.3, Chile 78.6, Puerto Rico 78.7, Costa Rica 78.8, Canada
+80.7). Categories with an order of their own keep it: median household
+income in the USA in 2016 by age of the householder (US Census Bureau,
+table H10, as prepared by C. O. Wilke for *Fundamentals of Data
+Visualization*) rises from 42 thousand dollars at 15–24 to 77 at 45–54
+and falls to 31 at 75 and over.
+
+A box plot draws the quartiles as a box, the median as a line, and
+whiskers to the last value within 1.5 box lengths of the box; values
+beyond are dots. For the daily maxima the box runs from 1.7 to 19.4 °C
+(17.7 °C long), the median is 10.5 °C, the limits are 1.7 − 26.55 =
+−24.85 and 19.4 + 26.55 = 45.95 °C, the whiskers end at −24.8 and 35.4 °C,
+and three colder days are dots: −24.9, −25.0 and −27.0 °C. The box runs
+across both peaks and the dip: five numbers cannot say "two peaks". The
+mirrored histogram shows them; with a smoothed outline it is called a
+violin plot.
+
+A scatter plot gives two columns a position each, one dot per row. r, the
+correlation, is +1 on a rising line, −1 on a falling one, near 0 with no
+line: the maximum against the maximum of the day before 0.96 (on the 1500
+drawn days, 1449 with both; on all 41 246 such days also 0.96), against
+the day's minimum 0.92, against the day's precipitation 0.09, and snow
+depth against the maximum in December to February −0.26 (2399 days).
+Anscombe's four tables (F. J. Anscombe, The American Statistician 27
+(1973) 17) have 11 points each, mean of x 9.0, mean of y 7.5 and r = 0.82,
+and look nothing alike: a line with scatter, a curve, a line with one
+point off it, and ten points at one x with one point that makes the
+slope. A time series puts each value at its date and joins neighbours:
+86 years have 360 or more measured days (1918–2009), from 8.0 °C (1980)
+to 12.5 °C (1934), mean 10.3 °C. Whether they rise is a question for a
+fit with an uncertainty, not for the eye.
+
+### Misleading and honest (slides 53–62)
+
+The days of 20 °C or more in 2005–2009 were 96, 97, 96, 90 and 93. On an
+axis from 88 the bars of 2006 and 2008 are 9 and 2 units long, 4.5 times
+apart; the values are 1.08 times apart. Tufte's lie factor is the effect
+shown divided by the effect in the data, each effect a change over its
+starting value: shown (9 − 2) ÷ 2 = 3.5, in the data (97 − 90) ÷ 90 =
+0.078, lie factor 45; from zero, 1.0. Tufte: "Lie Factors greater than
+1.05 or less than .95 indicate substantial distortion" (E. R. Tufte, *The
+Visual Display of Quantitative Information*, 1983, p. 57).
+
+Ice days, days whose maximum stays below 0 °C, in 2003–2009: 58, 56, 65,
+64, 46, 28, 53. Circles with the radius following the days give 2005
+(65) twice the area of 2007 (46), where the count is 1.41 times: lie
+factor 1.0 ÷ 0.41 = 2.4. A running total of the days of 25 °C or more
+(32, 52, 84, 120, 160, 184, 203) never falls, though 2008 had 24 such
+days against 40 in 2007: −40% in the data, +15% in the total, lie factor
+−0.38. Since 2010 the file has an empty `TMAX` on many days, most of them
+in winter (2015: 239 of 365 days measured, 41 of the 90 days of January,
+February and December), so the ice days of incomplete years cannot be
+compared with complete ones: 2003–2025: 58, 56, 65, 64, 46, 28, 53, 44,
+27, 36, 39, 30, 8, 12, 17, 50, 21, 9, 38, 21, 9, 13, 17 (2025 to 24
+August). From 30 August to 4 October 2022 no value was recorded (36
+days); a line joined across the gap shows about 22 °C on 15 September,
+which nobody measured.
+
+The answer (slide 61): the mean, 10.4 °C, leaves out that there are two
+kinds of day, winter near 1–2 °C and summer near 20–21 °C, and few
+between them (997 days at 10–11 °C). The histogram shows it because each
+choice was made on a number: the 42 439 unflagged values of 42 719; bins
+of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
 
 ??? info "For the lecturer"
 
-    The speaker notes plan about 140 min, more than the teaching time of the
-    two-hour slot: plan on **skipping the slides of this table** (about
-    9 min) and more of the gallery if the room runs late.
+    **Slide 54, with the room:** step 1, ask "How many times more warm
+    days had 2006 than 2008? Hands up for about the same, for twice, for
+    four times or more." Count the hands aloud before step 2; ask one
+    person who said "four times" what they looked at; then the numbers
+    (97 and 90); then drag the axis from 88 to 0. `AxisStartBars` with
+    `:values="[96, 97, 96, 90, 93]"`, `:start="88"`, `:stage` bound to the
+    slide's clicks.
 
-    | Skip | Slides |
-    |--|--|
-    | Label size, coordinate system, aspect ratio | 17–19 |
-    | The pair plot | 42 |
-    | Many points: hexagonal bins | 44 |
-    | A pie in perspective and its bars; years as equal steps and on a time axis | 75–76, 79–80 |
+    **Before the lecture:** run the student's prompt on the room's own
+    chat tools and replace the machine row of slide 32 if the answers
+    differ; the three checks of slide 33 stay. Press ▶ once on slide 9 so
+    that the browser's Python is loaded.
 
-    - **Do not cut** slides 3–5 (the question and the two figures that answer
-      it) or slides 82–87, which draw the opening figures in code. The seminar
-      uses the same calls, `subplots`, `plot` and `savefig`, on open data.
-    - **Do not cut** slide 105 (Every Choice in the Two Figures), the closing
-      slide: both figures, with the choice behind each part of them, and the
-      counts that answer the opening question.
-    - **Do not cut** slides 11–13 (the error bar, χ² and the pulls: some of
-      the room meet them for the first time on slide 10), 24–26 (bars from zero
-      and the lie factor), 36 (the boxplot and the median) or 48 (error bars
-      and the standard error): Lecture 8 returns to the histogram, the spread
-      of the values and the standard error, Lecture 9 to the fit, χ² and the
-      pulls.
-    - **Every figure fills the slide**: a single plot beside its caption, a
-      figure of several panels under it. A caption is one line or a few short
-      fragments; the explanations, the code of the advanced figures and the
-      extra numbers are in the speaker notes (`Say:`, `If asked:`). Slides
-      83–87 show each script with the figure it makes; nothing is opened beside
-      the deck. Slide 85 is the reasoning between the default histogram and
-      the chosen one.
-    - **Slides 47, 59, 64 and 70** are pairs drawn from the weather log, the
-      mistake on the left, the repair on the right; most pairs of the gallery
-      work the same way. Each caption names its side in words: *Fault* and
-      *Repair*, or *Misleading* and *Honest* where a figure distorts its
-      numbers. **Slides 73–80** are four pairs on two slides each, the
-      misleading figure first, the honest one of the same data next, each
-      with its lie factor. **Slides 93 and 94** are a pair too: the ten years
-      stacked in 3D hide the gap of July 2019, the ten flat panels show it.
-    - **Slides 15, 24 and 27** show the mistake first and the repair or the
-      explanation on the next click, and slide 6 the numbers first and the four
-      plots on the click: ask the room before clicking. Slide 85 shows the three
-      bin widths on the first click and the conclusion on the second. Ask the
-      question of slide 3 for a show of hands; slide 5 answers it, the counts
-      written on the figure.
-    - **Slide 10** (The Parts of a Figure) builds a figure of the D⁰ mass peak (the
-      first 1500 rows of the LHCb file `D0_KPi.csv`, counted in bins of 3 MeV/c²)
-      up in six clicks: the points, their error bars √n, the fitted Gaussian on a
-      straight line with its two components and its result, the known D⁰ mass with
-      annotation, legend and title, the pulls in the lower panel (its frame is
-      there from the first click), and the names of its nineteen parts. The slide
-      has no heading: the figure covers the whole screen, and the deck's two
-      buttons lie over its top right corner, which the figure leaves free.
-      Slides 11–13 take its numbers one part at a time: the bar of the top bin,
-      95 ± 9.7, against the same count in the other 60 blocks of 1500 rows of
-      the file; the 30 distances that χ² adds up, for the fit (24.3) and for the
-      same curve moved by 5 MeV/c² (56.0); the pulls of the fit against those
-      of the straight line alone.
-    - **Slides 25, 45, 57, 86, 96, 98, 102 and 103 are interactive figures**
-      that work offline: drag where the bar axis starts (25), the smoothing
-      window (45), switch the palette of the day-and-hour grid (57), drag the
-      bin width from 10 °C to 0.05 °C and press "0 to 2 °C" (86), drag the
-      four-variable scatter to turn it (96; it turns slowly by itself until the
-      first drag, a double-click brings back the start), step through the
-      months or pause on one (98), let the bubble chart play and drag its year
-      (102), turn Maunga Whau and press MAP (103). Use them on the projected
-      window, not in the presenter view.
-    - **Slide 61** runs Python in the browser, the figure beside the code. The
-      first run downloads the Python runtime, so run it once before the lecture.
-    - **Slides 83, 84 and 87** highlight the code in steps.
-    - **Slides 107–112** (For the Curious) are for time left at the end or for
-      students afterwards. **Slides 113–121** (In Matplotlib) are the code of the
-      weather-log figures, for after the lecture: slides 114 and 116 go from the
-      loop to its result in one click, the others highlight their code in
-      steps; slide 121 runs the bin width live.
-    - Before the session, start the local copy of the slides: `node
-      scripts/serve-local.mjs 8123`, then open
-      `http://localhost:8123/07-data-visualisation/`.
+    **Skip list, in this order:** slide 42 (Maunga Whau, 3 min), slide 46
+    (income by age, 1.5), slide 28 (label size, 1), slide 59 (the line
+    through the gap, 1.5): 109.5 min without them. Anscombe's tables
+    (slide 50) stay: they are the check of r.
+
+    **A Business School block** can take each part alone; slides 20–24
+    and 31 (the error bar, the expected count, the pull, the LHCb figure)
+    are the physics-specific run and fold together.
+
+    **Figures and demos:** the static figures (`viz_p07_*`) and the
+    components `TallyByKey`, `CountAgain`, `DataCard`, `QuickCheck`,
+    `MachineCheck` and the reworked `BinWidthExplorer`, `BubbleChart`,
+    `PaletteHeatmap`, `AxisStartBars` are drawn on their own branches;
+    until they arrive the deck cannot be rendered.
 
 ## Check yourself
 
-No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 123–137: fifteen quiz slides for students to try afterwards. The same
-questions, with their answers:
-
-1. Four tables give the same mean of x, the same mean of y, the same closest
-   straight line and the same *r*. What comes before any of these numbers is
-   used?
-   *A plot of each table. The same numbers can come from a line with scatter,
-   a curve, a line with one point off it, or a column of points with one far
-   point. This is Anscombe's quartet.*
-2. A bin of a histogram holds 400 counts. If the measurement were repeated
-   many times, where would about two in three of its counts land?
-   *380 to 420: a count of n changes by about √n from one repetition to the
-   next, √400 = 20. About 19 in 20 land inside twice that, 360 to 440.*
-3. A curve with 4 free numbers is fitted to 40 bins and gives χ² = 108. What
-   does χ²/ndf say?
-   *ndf = 40 − 4 = 36 and 108 / 36 = 3: the curve misses the points by more
-   than their error bars (look for a pattern in the pulls), or the bars are
-   too short. With the right curve and bars χ²/ndf is near 1.*
-4. A script calls `ax.hist(v, bins=40, range=(100, 300))`. How wide is one
-   bin?
-   *5 units: the range of 200 units is cut into 40 bins.*
-5. A column holds 20 000 values between 200 and 300, with a peak about 8
-   units wide. Which binning shows the shape of the peak: 5 bins of 20, 50 bins of 2,
-   10 000 bins of 0.01, or 10 bins between 0 and 1000?
-   *50 bins of 2 units. The peak covers 4 bins and a bin holds 400 values on
-   average. Wider bins swallow the peak, and bins of 0.01 hold 2 values each
-   and show chance.*
-6. The mean of ten years of hourly temperatures is 7.16 °C. With 1 °C bins,
-   3848 hours lie at −1 to 0 °C, 2706 at 7 to 8 °C and 3032 at 11 to 12 °C.
-   What does this say about the mean?
-   *The hours form two peaks, near −1 °C from November to March and near
-   12 °C from April to October, and the mean lies between them, in the dip,
-   where fewer hours are. A mean is the
-   balance point of the values, not the most common one.*
-7. A sensor records tenths of a degree. A histogram of its values uses bins
-   0.05 °C wide. What does it show?
-   *About every other bin empty: from 0 to 2 °C the sensor can record 21
-   values, and 40 bins cover that range. The bars show the rounding, not the
-   weather.*
-8. A figure shows the days of the year across, the hours of the day up, and
-   the mean temperature of each cell as a colour. How many variables does it
-   show, and which is read least exactly?
-   *Three: two positions and a colour. The temperature of one cell, because a
-   colour is read less exactly than a position; the pattern across many
-   cells is what the heatmap shows well.*
-9. From the cold 2017 to the warm 2023 the yearly mean rose by 1.8 °C. What
-   should a figure of the station's yearly means show?
-   *All ten years, with the mean of all hours as a reference line. Two years
-   picked for their values make any trend: 2017 to 2023 gives +1.8 °C, 2023
-   to 2025 gives −2.3 °C.*
-10. Two bars show the values 50 and 52, and the value axis starts at 48. How
-   does the second bar look next to the first?
-   *Twice as long: the bars are 2 and 4 units long. The values differ by
-   4 %.*
-11. An infographic draws the values 100 and 200 as two circles whose radius
-   follows the value. What is Tufte's lie factor?
-   *3. The data grow by (200 − 100) / 100 = 1; the radius doubles, so the
-   area grows four times, an effect of 3 in the figure; 3 / 1 = 3. With the
-   area following the value it is 1.*
-12. Measured values run from 10 to 10 000 000 across categories. Which y-axis keeps the small
-   and the large values apart?
-   *A logarithmic axis. Each factor of ten takes the same length. On a linear
-   axis everything below 100 000 lies in the lowest hundredth.*
-13. Nine measurements of a temperature have a standard deviation of 0.3 °C.
-   What is the standard error of their mean?
-   *0.3 °C / √9 = 0.1 °C.*
-14. A map shows how far the temperature of each region lies below or above
-   the long-term mean, from −3 °C to +3 °C. Which palette fits?
-   *A diverging palette: one hue for each sign, and a neutral colour at
-   zero.*
-15. A figure is made with `figsize=(6, 4)` and saved with `dpi=200`. How
-    many pixels does the PNG file have?
-    *1200 × 800: the size in inches times the pixels per inch.*
+1. Four of every five bins empty: the step of the file.
+2. 0.039 per °C: 8329 ÷ 42 439 = 0.196, ÷ 5 °C.
+3. From 210 to 240 days: 15 × 15 = 225.
+4. About 2.2 bars below: (30 − 42) ÷ 5.5 = −2.2.
+5. 20: bars of 4 and 8, shown (8 − 4) ÷ 4 = 1, in the data (84 − 80) ÷
+   80 = 0.05.
+6. Diverging, centred on 0.
 
 ## Paired seminar
 
-[Seminar 7 · Visualisation](../seminars/seminar_07.md) is a showcase, then a problem. The lecturer runs four complete Matplotlib scripts, each fetching open data from its public address: a week of the hourly temperature and humidity of Vilnius in two panels on one time axis; the hours of July 2025 with the spread of the days and the standard error of their mean; CO₂ at Mauna Loa, five months cut from the record beside the whole record; life expectancy against income of 142 countries on a linear and a log axis. A library card lists the calls. Then the room, in pairs and with any tools, an LLM too, answers from the daily record of the Vilnius station since 1881 (NOAA GHCN-Daily) whether Vilnius has got warmer and by how much, and shows its figures.
-
-## Slides that left the deck
-
-On 5 November 2026 the lecture moved before NumPy (it was Lecture 8): the
-slides that drew the pendulum table and the mass column of `D0_KPi.csv`
-through NumPy were rebuilt on the weather project, with plain lists; the
-code moved after the design sections, the figures were drawn to fill their
-slides, and a section *Beyond Two Axes* came in. Earlier, five slides were
-removed and three replaced. Parked slides are in
-`lectures/content/parked/07_cut_slides.md`, the sources slide among
-them (its list is under *Further reading* below). The deck before the move
-can be read with
-`git show 16d92e9:lectures/content/slides/08_Data_Visualisation.md`.
-
-| Earlier slide | What happened | Reason |
-|--|--|--|
-| The Pendulum Plot and the Mass Counts | Replaced by slide 3, The Mean Temperature of Ten Years | The opening is a question about the room's own number; slide 5 answers it |
-| Learning Objectives; What a Figure Is For | Parked (5 Nov 2026) | Preambles without data (lecturer: "Some preambles?"); the deck opens on its question, as Lectures 4 to 6 do |
-| Plot the Pendulum Table; Add Points, Labels and Units | Replaced by slide 83, and slides 114–115 of In Matplotlib | Every hour of the weather log, then at its time with `datetime`, with labels and units |
-| A Histogram Counts Values in Bins; The Range and the Bin Width; The Mass Column as a Histogram | Rebuilt on the temperatures, slides 84, 85 and 87 | The bin widths are 10, 1 and 0.05 °C; the last one shows the rounding of the station |
-| A Peak on a Flat Background, Live | Replaced by slide 86, Drag the Bin Width from 10 °C to 0.05 °C | It used NumPy; `random.gauss` draws cold and warm hours in tenths, and the figure is drawn beside the code |
-| A Minimal Bar Chart | Replaced by slide 117 | The hours below 0 °C per year: a count, with a true zero |
-| Points and a Formula Curve | Replaced by slide 118 | The yearly means against the mean of all hours: two layers and a legend |
-| Counts with Error Bars | Replaced by slide 119 | The monthly means with an annotation and a title that states the finding |
-| Legends for Colour, Size and Shape; The Treemap; Trend and Seasonal Cycle | Parked (5 Nov 2026) | On the skip list already; out to keep the deck in its time band after *Beyond Two Axes* came in |
-| The Ridgeline Plot; Temperatures as a Heatmap | Parked (7 Nov 2026) | Synthetic examples that a figure of the weather log now covers (the month histograms, the heatmap of day and hour); four good-and-bad pairs came in |
-| The Dot Plot (five films) | Parked (8 Nov 2026) | Replaced by the life expectancy of 26 countries in three steps, alphabetical, sorted bars, sorted dots (slides 31–33): the lecturer asked for the busier dot plot that went from bad to good |
-| Bin widths of ages, the empirical CDF, bubble chart, overlapping points, hexagonal bins, correlation heatmap, pair plot, slopegraph, square-root scale, a reference line (genes); the surface, the 3D scatter and the LHCb 2D histogram | Moved to For the Curious (9 Nov 2026) | Students found the lecture too complicated: new datasets, statistics (*r*, √*N*) and particle physics left the main path, which then estimated 131 min |
-| The code of the hands-on figures: `weather.hours`, `weather.group`, the frost bars, the yearly and the monthly means, one style for all figures | Moved to In Matplotlib, slides 113–121 (9 Nov 2026, evening; since 10 Nov each reads `weather.csv` itself, without `weather.py`) | The lecture teaches the idea, the seminar the tool; the code stays as a reference for after the lecture |
-| Visualising Uncertainty | Split into slides 48 (error bars, the standard error computed) and 49 (a band or many lines) (9 Nov 2026, night) | One idea per slide |
-| Bin widths of ages, bubble chart, pair plot, overlapping points, hexagonal bins, slopegraph, a reference line; the surface, the 3D scatter, the scatter turning; Linear or Logarithmic, Live | Back on the main path, slides 34, 41–44, 46, 69, 91, 95, 96 and 61 (9 Nov 2026, night) | The lecturer asked for laconic slides, one line or a few fragments each; these figures, with no new statistics, keep the lecture at its two hours. For the Curious keeps the statistics and the LHCb file |
-| Roadmap for this Lecture | Removed | It repeated the learning objectives |
-| Q–Q Plots | Removed | It needs the Normal distribution and quantiles, not taught before Lecture 8 |
-| Quantile Dot Plot | Removed | It needs probability, which Lecture 8 begins |
-| The Seminar Dataset | Removed | The histogram of `weather.csv` is made on slides 84–87 |
-| Practice Exercise | Removed | The room builds a figure step by step in the seminar |
-| The Mental Model | Replaced by slide 82, in the code section | Matplotlib is introduced before it is used |
-| Scatter with a Fit | Replaced, now by slide 118 | The room has no fitting yet |
-| Histogram + Density Overlay | Replaced, now by slide 87 | It used SciPy |
-| Further Reading | Parked; the list is below | Slide 105 answers the opening slide in its place |
-| Wrap-up; A Checklist for a Figure | Parked (14 Dec 2026) | One ending: the answer, slide 105, then the Recap as a table, one line per part (course review of 14 Dec 2026); the checklist's questions are in the Recap |
-
-## Further reading
-
-- **C. O. Wilke**, *Fundamentals of Data Visualization*, free online at
-  clauswilke.com/dataviz: the source of most figures in this lecture.
-- **W. S. Cleveland**, *The Elements of Graphing Data*: the ranking of visual
-  channels.
-- **A. Cairo**, *The Truthful Art*: charts and maps for a general reader.
-- **E. R. Tufte**, *The Visual Display of Quantitative Information*: the
-  data-ink ratio and the lie factor.
-- **C. T. Bergstrom and J. D. West**, *Calling Bullshit*: the principle of
-  proportional ink, with misleading figures and their repairs.
-- Every Matplotlib call is documented at matplotlib.org, with a gallery of
-  examples and their code.
-
-## Take-aways
-
-- A script makes a figure in four steps: `import matplotlib.pyplot as plt`,
-  `fig, ax = plt.subplots()`, calls on `ax`, `fig.savefig(...)`. Matplotlib
-  draws plain lists; a list of `datetime` objects gives an axis of years.
-- A line between points claims values in between: right for a log measured
-  every hour, wrong for ten separate yearly means, which are points.
-- An axis label names the quantity and gives the unit. The y-label of a
-  histogram states the bin width.
-- The range and the bin width of a histogram are chosen from the numbers:
-  edges on round values, bins narrow enough to show the shape and wider than
-  the steps in which the data are recorded.
-- A mean can describe no single value: the mean of the cold and the warm
-  months lies in the dip between their two peaks.
-- Position on a common scale is read most accurately, then length, then
-  angle and area, then colour.
-- Bars show a value by their length, so their axis starts at zero. Dots show
-  it by position, so their axis need not.
-- The ink of a mark is in proportion to its value: a circle's area, not its
-  radius. Tufte's lie factor, the effect a figure shows divided by the
-  effect in the data, is near 1 for an honest figure; a running total, a
-  pie in perspective or years drawn as equal steps can give a lie factor
-  far from 1, even of the wrong sign.
-- An error bar on a count n is ± √n: about two repeats in three land inside
-  it. A fitted curve is the one with the smallest χ², the squared distances
-  to the points counted in error bars; its pulls lie mostly within ±1, and
-  χ²/ndf near 1 says that the curve and the bars agree.
-- Ink that shows no data is removed: boxes, dense grids, 3D effects.
-- The palette follows the variable: qualitative for categories, sequential
-  for low to high, diverging for both sides of a midpoint. Red against green
-  is not the only difference between two groups.
-- A logarithmic axis for values over several factors of ten, a square-root
-  axis for counts.
-- More than two variables go on colour, a third axis, time or side panels,
-  each read less exactly than a position: a heatmap for values on a grid, a
-  surface or a 3D scatter for a shape, a 2D histogram with its projections
-  for counts.
-- The title states the finding. Labels stand next to the lines they name.
-- Missing data stay missing: a gap, not a line drawn across it. Two
-  quantities in different units go in two panels, not on two y-axes. The
-  window of a series is chosen before the result is seen.
-- The script is kept with the figure, so that the figure can be made again
-  from the data file.
+[Seminar 7 · Visualisation](../seminars/seminar_07.md): Matplotlib on the
+Vilnius file fetched in class: the lecture's prompt run live, then the
+histogram in bins of 1 °C; 1500 days with error bars, the expected count
+and a logarithmic axis; the summer of 2022 with its gaps on two panels;
+142 countries on a linear and a logarithmic axis; then a problem: which
+bin width and which chart tell a visitor how long to wait for the next
+eruption of Old Faithful.

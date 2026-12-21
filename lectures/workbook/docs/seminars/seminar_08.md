@@ -1,609 +1,634 @@
 # Seminar 8 · pandas
 
-**Paired lecture:** 08 Data Quality and Uncertainty · **Format:** a showcase, then a problem, in class
+**Paired lecture:** 08 Describing Data and Probability · **Format:** a showcase, then a problem, in class
 
 <!-- ~120 min: the length pnpm timing:check reads -->
 
-**Today's question:** Was July 2025 in Vilnius warmer than usual, and how sure can we be?
+**Today's question:** Was the ozone over New York in the summer of 1973 higher on hot days, and what do 37 empty cells do to the answer?
 
+The lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
 Everything is typed in VS Code: the scripts in the editor, the commands in
 its terminal (zsh on macOS, Git Bash on Windows; the lines are the same in
-both). In the blocks, a line that starts with `$` is typed in the terminal,
-without the `$`; every other line is what comes back; `...` stands for lines
-left out.
+both). A line that starts with `$` is typed without the `$`; every other
+line is what comes back; `...` stands for lines left out.
 
-**If time runs short:** leave out section 5 (the histogram); Part 3 keeps
-its 50 minutes.
+**If time runs short:** leave out section 6 (the tables of counts and *r*); Part 3 keeps its 50 minutes.
 
 ??? info "Before the session"
-    - **Room:** Miniforge and VS Code with its Python extension on every
-      laptop (the [Setup](../setup.md) page), internet for conda (Python and
-      Matplotlib about 80 MB on a Mac and 200 MB on Windows, pandas about
-      16 MB more; less when conda has them from Seminar 7) and for the data.
-      Nothing from earlier seminars is needed.
-    - **No file is handed out.** The scripts fetch two public files when
-      they run: the daily record of the Vilnius station, `LH000026730.csv`
-      (6.1 MB, 1881 to 24 August 2025; each run of sections 3, 5 and 6
-      downloads it, a pair in Part 3 downloads it once), and NOAA's monthly
-      CO₂ at Mauna Loa (39 kB).
-    - **Terms:** the station file: GHCN-Daily, NOAA NCEI, free for research
-      and education (WMO Resolution 40); cite Menne et al. 2012,
-      [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ), accessed 10 November 2026. The CO₂
-      file: [NOAA GML](https://gml.noaa.gov/ccgg/trends/), free to use with
-      credit.
-    - **The numbers:** every output on this page was printed on 10 November
-      2026 from complete past periods, so the scripts print the same on the
-      day. If an address does not answer, show the output on this page.
-      `TAVG` comes from two sources in 1991–2020, which NCEI's
-      [readme](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt)
-      says compute the daily mean in different ways; the page uses it as one
-      series.
+    - **Room:** VS Code and Miniforge on every laptop (the
+      [Setup](../setup.md) page, steps 1–4); internet for conda and for the
+      two tables. Each pair
+      needs one chat tool for section 3 and Part 3, the one they use.
+    - **No file is handed out.** The scripts read two public tables:
+        - Palmer penguins, `penguins.csv` (15 241 bytes, 344 rows, 8
+          columns),
+          `https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv`:
+          Kristen Gorman and the Palmer Station Long Term Ecological
+          Research programme, packaged by Horst, Hill and Gorman
+          (`palmerpenguins`, doi:10.5281/zenodo.3960218); CC0.
+        - New York air quality, May to September 1973, R's `airquality`
+          via Rdatasets, `airquality.csv` (3315 bytes, 153 rows, 7
+          columns),
+          `https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv`.
+          R's documentation: "The data were obtained from the New York
+          State Department of Conservation (ozone data) and the National
+          Weather Service (meteorological data)." No licence is stated for
+          the data; Rdatasets: "My understanding is that these datasets
+          are free to re-distribute."
+    - **The numbers** on this page were printed on 21 December 2026 with
+      Python 3.14.10 and pandas 3.1.1 from conda-forge, on the two files of
+      that day (`penguins.csv`: SHA-256 `f204db2c…7a93`, the same file as on
+      17 December).
+    - **Part 3's script** was written by a chat assistant that runs
+      Python, asked the question of Part 3 on 21 December 2026; six
+      mistakes were then planted in it by hand.
     - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
-      `conda` (Miniforge): [Setup, steps 2–4](../setup.md#shell); the Python
-      extension: [Setup, step 7](../setup.md#extensions).
-    - **You:** if you made `analysis` before, remove it (`conda env remove
-      -n analysis`) to make it with the room. Paths are shown for a Mac
-      (`/Users/smilte/...`); Git Bash shows `/c/Users/smilte/...`.
+      Miniforge: [Setup, steps 2–4](../setup.md#git-python).
 
 ---
 
 ## Part 1 · Set up { #part-1 }
 
-### 1. Make the folder and the environment `analysis` { #start }
+### 1. A new folder, the environment `analysis` and its file { #start }
 
-<!-- 0:00 · 8 min -->
+<!-- 0:00 · 12 min -->
 
-An environment is a folder with its own Python and its own packages; `analysis` serves weeks 8 and 9, and each week adds its package.
+Today's library is pandas: tables of rows and named columns, read from a file in one line.
 
-1. In VS Code, **View** > **Terminal**. Make the folder and go into it.
+1. Make the folder and go into it; then **File** > **Open Folder...** >
+   `seminar-08` > **Open**, and **View** > **Terminal**.
 
     ```text
-    $ mkdir ~/weather-s08
-    $ cd ~/weather-s08
+    $ mkdir ~/seminar-08
+    $ cd ~/seminar-08
     ```
 
-2. **File** > **Open Folder...** > `weather-s08` (in your home folder) >
-   **Open**, then **View** > **Terminal**. The Explorer on the left is empty.
-
-3. Make the environment, with Python in it. At `Proceed ([y]/n)?` press `Enter`.
-
-    ```text
-    $ conda create -n analysis python=3.14
-    ...
-      added / updated specs:
-        - python=3.14
-    ...
-    Proceed ([y]/n)?
-    ...
-    #     $ conda activate analysis
-    ```
-
-    `conda: command not found`: install Miniforge as on the
-    [Setup page, steps 2–4](../setup.md#shell), then open a new terminal.
-
-4. Switch it on, and ask which Python answers.
+2. Make `analysis` with Python, Matplotlib and pandas, from conda-forge,
+   and switch it on. `--yes` answers conda's questions: an older
+   `analysis` is replaced.
 
     ```text
+    $ conda create -n analysis -c conda-forge python=3.14 matplotlib pandas --yes
+    ...
     $ conda activate analysis
-    $ python --version
-    Python 3.14.10
+    $ python -c "import pandas; print(pandas.__version__)"
+    3.1.1
     ```
 
-**Check:** `(analysis)` at the start of the prompt, and a Python `3.14` (the last number may be higher).
-
----
-
-### 2. Install pandas and Matplotlib, write them down { #install }
-
-<!-- 0:08 · 7 min -->
-
-pandas reads a table into Python and computes with its columns; Matplotlib draws. A package goes into the active environment, and into the file that lists it.
-
-1. Install both, each with its version. At `Proceed ([y]/n)?` press `Enter`.
+3. Write the environment into a file; delete its last line, `prefix: ...`,
+   and save.
 
     ```text
-    $ conda install pandas=3.1 matplotlib-base=3.11
-    ...
-    ## Package Plan ##
-
-      environment location: /Users/smilte/miniforge3/envs/analysis
-
-      added / updated specs:
-        - matplotlib-base=3.11
-        - pandas=3.1
-    ...
-    Proceed ([y]/n)?
+    $ conda env export --from-history > environment.yml
     ```
 
-    `matplotlib-base`: Matplotlib without a window library of several hundred MB.
-
-2. Ask for the versions.
-
-    ```text
-    $ python -c "import pandas, matplotlib; print(pandas.__version__, matplotlib.__version__)"
-    3.1.1 3.11.2
-    ```
-
-3. Write the environment into a file.
-
-    ```text
-    $ conda env export --from-history -f environment.yml
-    ```
-
-4. Click `environment.yml` in the Explorer, delete its last line,
-   `prefix: ...` (a folder on this laptop), save (`Ctrl+S`, macOS `Cmd+S`).
-   The packages may stand in another order.
-
-    ```text
+    ```yaml title="environment.yml"
     name: analysis
     channels:
       - conda-forge
     dependencies:
       - python=3.14
-      - pandas=3.1
-      - matplotlib-base=3.11
+      - matplotlib
+      - pandas
     ```
 
-5. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
-   `Python: Select Interpreter`, pick the entry with `envs/analysis` in its
-   path. The Status Bar shows `analysis`.
+4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
+   and how you checked it, three lines per check: the prediction, the
+   check, its number.
 
-**Check:** `3.1.1 3.11.2` (the last digits may be higher), `- pandas=3.1`
-in `environment.yml`, and `analysis` in the Status Bar.
+**Check:** `python -c "import pandas; print(pandas.__version__)"` prints a version (3.1.1 or later).
 
 ---
 
 ## Part 2 · Showcase { #part-2 }
 
-The lecturer runs four complete scripts; the room watches and may type
-along. Each script is one file in `weather-s08`: **New File...**, the name
-given above the code, paste, save, run it in the terminal.
+The lecturer runs five examples; the room watches or types along. Every
+script sits in `seminar-08` and reads `penguins.csv`, which the first one
+saves.
 
-### 3. Read a station's daily file from its address, look at the table { #look }
+### 2. The table read from its address, and the NA of each column { #read }
 
-<!-- 0:15 · 8 min -->
+<!-- 0:12 · 8 min -->
 
-`pd.read_csv` reads a CSV file, from a disk or from an address, into a **DataFrame**: a table with named columns and numbered rows. This file holds every day of the Vilnius weather station since 1881.
+`read_csv` reads a CSV file into a table, a `DataFrame`; `isna` marks every missing cell.
 
-`look.py`:
-
-```python
+```python title="read.py"
+import os
+import urllib.request
 import pandas as pd
 
-url = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily"
-       "/access/LH000026730.csv")
-df = pd.read_csv(url, usecols=["DATE", "TMIN", "TMAX", "TAVG"], parse_dates=["DATE"])
+URL = ("https://raw.githubusercontent.com/allisonhorst/"
+       "palmerpenguins/main/inst/extdata/penguins.csv")
+if not os.path.exists("penguins.csv"):
+    urllib.request.urlretrieve(URL, "penguins.csv")
 
+pd.set_option("display.width", 120)
+pd.set_option("display.max_columns", 10)
+df = pd.read_csv("penguins.csv")
 print(df.shape)
-print(df.head())
 print(df.dtypes)
-print(df.describe())
+print(df.head())
+print(df.isna().sum())
 ```
 
-`usecols` keeps four of the file's 16 columns: the date, the lowest, the
-highest and the mean temperature of the day.
-
 ```text
-$ python look.py
-(51041, 4)
-        DATE  TMAX  TMIN  TAVG
-0 1881-01-01   NaN   NaN  12.0
-1 1881-01-02   NaN   NaN  -8.0
-2 1881-01-03   NaN   NaN  16.0
-3 1881-01-04   NaN   NaN  16.0
-4 1881-01-05   NaN   NaN   2.0
-DATE    datetime64[us]
-TMAX           float64
-TMIN           float64
-TAVG           float64
+$ python read.py
+(344, 8)
+species                  str
+island                   str
+bill_length_mm       float64
+bill_depth_mm        float64
+flipper_length_mm    float64
+body_mass_g          float64
+sex                      str
+year                   int64
 dtype: object
-                             DATE          TMAX          TMIN          TAVG
-count                       51041  42719.000000  43525.000000  50814.000000
-mean   1954-09-06 14:54:44.089262    103.992696     25.637105     65.183906
-min           1881-01-01 00:00:00   -270.000000   -372.000000   -335.000000
-25%           1919-07-25 00:00:00     17.000000    -26.000000     -1.000000
-50%           1955-09-27 00:00:00    105.000000     28.000000     66.000000
-75%           1990-09-03 00:00:00    194.000000     97.000000    145.000000
-max           2025-08-24 00:00:00   1980.000000    223.000000    292.000000
-std                           NaN    106.230959     88.015406     94.750055
+  species     island  bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g     sex  year
+0  Adelie  Torgersen            39.1           18.7              181.0       3750.0    male  2007
+1  Adelie  Torgersen            39.5           17.4              186.0       3800.0  female  2007
+2  Adelie  Torgersen            40.3           18.0              195.0       3250.0  female  2007
+3  Adelie  Torgersen             NaN            NaN                NaN          NaN     NaN  2007
+4  Adelie  Torgersen            36.7           19.3              193.0       3450.0  female  2007
+species               0
+island                0
+bill_length_mm        2
+bill_depth_mm         2
+flipper_length_mm     2
+body_mass_g           2
+sex                  11
+year                  0
+dtype: int64
 ```
 
-**Notice:** the temperatures are in tenths of °C, as the file's readme says (`TAVG` 12.0 is 1.2 °C); empty fields are read as NaN, so `count` differs per column.
+**Notice:** the file writes `NA`; `read_csv` turned it into a missing value, `NaN`, without being told, and the columns with an `NA` became numbers (`float64`) all the same. pandas counts the rows from 0: row 4 of the file is `3`.
 
-**Ask the room:** which number of `describe()` cannot be a day in Vilnius?
+**Ask the room:** a file that wrote `-999` for a missing mass: what would `read_csv` do with it?
 
 ??? note "Answer"
-    The largest `TMAX`, 1980: 198.0 °C, on 27 August 1911. The file marks
-    it: the column `TMAX_ATTRIBUTES` holds `X` for that day, "failed bounds
-    check" in the readme. Look at the smallest and largest values before
-    any mean, and leave flagged values out.
+    Read it as the number −999, a mass like any other, and every mean
+    would take it in. `pd.read_csv("file.csv", na_values=["-999"])` names
+    the mark, and the cell becomes `NaN`.
 
----
+### 3. The mean bill length, from a chat tool and from the page { #machine }
 
-### 4. A missing-value mark in NOAA's CO₂ file: the mean with it and without it { #marks }
+<!-- 0:20 · 9 min -->
 
-<!-- 0:23 · 9 min -->
+The lecture's machine check, run live: the same question, then the counts that say which mean it is.
 
-A file may mark a missing value with a number; read as a number, the mark goes into every mean. In NOAA's monthly CO₂ table, `ndays` is the number of days of the month with a measurement, and `-1` means "not known".
+Give a chat tool `penguins.csv` with the prompt "What is the mean bill
+length?", then with the specification: "The file penguins.csv has 344
+rows; a missing value is written NA. Take the column bill_length_mm
+(millimetres). Give its mean over the rows where it is not NA, to two
+decimals, the number of rows used and the number left out, and show the
+code." Then:
 
-`marks.py`:
-
-```python
+```python title="mean.py"
 import pandas as pd
 
-url = "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv"
-
-co2 = pd.read_csv(url, comment="#")
-co2 = co2[co2["year"] <= 2025]
-print(co2[["year", "month", "average", "ndays"]].head(3))
-print("mean ndays, as read:", round(co2["ndays"].mean(), 1))
-print("smallest ndays:", co2["ndays"].min())
-
-co2 = pd.read_csv(url, comment="#", na_values={"ndays": [-1]})
-co2 = co2[co2["year"] <= 2025]
-print("missing:", co2["ndays"].isna().sum(), "of", len(co2))
-print("mean ndays, -1 as missing:", round(co2["ndays"].mean(), 1))
-```
-
-`co2[co2["year"] <= 2025]` keeps the rows up to 2025, so the numbers stay
-when NOAA adds a month; `na_values` reads `-1` as missing (NaN), which every
-mean leaves out.
-
-```text
-$ python marks.py
-   year  month  average  ndays
-0  1958      3   315.71     -1
-1  1958      4   317.45     -1
-2  1958      5   317.51     -1
-mean ndays, as read: 19.1
-smallest ndays: -1
-missing: 195 of 814
-mean ndays, -1 as missing: 25.5
-```
-
-**Notice:** 195 marks (March 1958 to April 1974, the Scripps years, and December 1975) pull the mean from 25.5 to 19.1 days: a wrong number that looks possible.
-
-**Ask the room:** which printed line shows that the first mean is wrong?
-
-??? note "Answer"
-    `smallest ndays: -1`: a count of days cannot be negative. Look at the
-    smallest and largest values (`describe()`) before any mean, and read
-    the file's header: NOAA writes there that months with no information
-    are "indicated by negative numbers".
-
----
-
-### 5. The days of 1991–2020 in a histogram, with the mean and the mean ± s { #histogram }
-
-<!-- 0:32 · 9 min -->
-
-A histogram counts the values in bins of equal width and shows their shape; the mean and s describe that shape well only when it has one peak.
-
-`days.py`:
-
-```python
-import matplotlib.pyplot as plt
-import pandas as pd
-
-url = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily"
-       "/access/LH000026730.csv")
-df = pd.read_csv(url, usecols=["DATE", "TAVG"], parse_dates=["DATE"])
-df = df[df["DATE"].dt.year.between(1991, 2020)]
-temp = df["TAVG"] / 10                     # the file stores tenths of °C
-
-m, s = temp.mean(), temp.std()
-print(f"days {len(temp)}, measured {temp.count()}, mean {m:.2f}, s {s:.2f}")
-print(f"within mean ± s: {temp.between(m - s, m + s).mean():.3f}")
-
-fig, ax = plt.subplots()
-ax.hist(temp, bins=range(-26, 29))
-ax.axvline(m, color="black", label=f"mean {m:.2f} °C")
-ax.axvline(m - s, color="black", linestyle="--", label=f"mean ± s, s = {s:.2f} °C")
-ax.axvline(m + s, color="black", linestyle="--")
-ax.set_xlabel("Daily mean temperature, Vilnius, 1991–2020 (°C)")
-ax.set_ylabel("Days per 1 °C")
-ax.legend(frameon=False)
-fig.savefig("days.svg")
-```
-
-`between(a, b)` is `True` for each value from a to b; the mean of `True`
-and `False` is the share of `True`.
-
-```text
-$ python days.py
-days 10958, measured 10956, mean 7.10, s 9.11
-within mean ± s: 0.659
-```
-
-![A histogram of the daily mean temperatures of Vilnius, 1991 to 2020, in bins of 1 °C: one peak near 0 °C, a second near 15 °C, the mean 7.10 °C as a solid line in the dip between them, and dashed lines at the mean ± 9.11 °C](img/s08/days.svg)
-
-**Notice:** two peaks, winter days near 0 °C and summer days near 15 °C, and the mean, 7.10 °C, in the dip between them; two days of the thirty years have no `TAVG`.
-
-**Ask the room:** a bell-shaped (Gaussian) distribution holds 68.3 % of its values within the mean ± s. Why do these days hold fewer, 65.9 %?
-
-??? note "Answer"
-    The two peaks lie near the dashed lines and the mean sits in the dip,
-    so fewer days lie near the mean than under one bell. With two peaks,
-    the mean and s alone hide the shape: draw the histogram.
-
----
-
-### 6. The ± of the mean of 1991–2020: from the days and from the years { #how-sure }
-
-<!-- 0:41 · 10 min -->
-
-The standard error s / √n says how far a mean of n **independent** values typically lies from the long-run mean; a day nearly repeats the day before, but one year says little about the next.
-
-`how_sure.py`:
-
-```python
-import pandas as pd
-
-url = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily"
-       "/access/LH000026730.csv")
-df = pd.read_csv(url, usecols=["DATE", "TAVG"], parse_dates=["DATE"])
-df = df[df["DATE"].dt.year.between(1991, 2020)]
-df["temp"] = df["TAVG"] / 10               # the file stores tenths of °C
-
-s, n = df["temp"].std(), df["temp"].count()
-print(f"from the days:  {df['temp'].mean():.2f} ± {s / n ** 0.5:.2f} (s {s:.2f}, n {n})")
-
-years = df.groupby(df["DATE"].dt.year)["temp"].mean()
-print(f"yearly means: {years.min():.2f} in {years.idxmin()} to {years.max():.2f} in {years.idxmax()}")
-s, n = years.std(), years.count()
-print(f"from the years: {years.mean():.2f} ± {s / n ** 0.5:.2f} (s {s:.2f}, n {n})")
+df = pd.read_csv("penguins.csv")
+bill = df["bill_length_mm"]
+print(bill.agg(["count", "mean", "std"]))
+print("NA set to 0:", bill.fillna(0).mean())
+print(df.dropna(subset=["bill_length_mm"]).shape)
+print(df.dropna().shape)
+print("complete rows:", df.dropna()["bill_length_mm"].mean())
 ```
 
 ```text
-$ python how_sure.py
-from the days:  7.10 ± 0.09 (s 9.11, n 10956)
-yearly means: 5.42 in 1996 to 8.70 in 2020
-from the years: 7.10 ± 0.14 (s 0.75, n 30)
+$ python mean.py
+count    342.000000
+mean      43.921930
+std        5.459584
+Name: bill_length_mm, dtype: float64
+NA set to 0: 43.66656976744186
+(342, 8)
+(333, 8)
+complete rows: 43.9927927927928
 ```
 
-**Notice:** the same mean, two ±: 0.09 treats the 10 956 days as independent and is too small; 0.14 from the thirty yearly means is the one to write down.
+On 21 December 2026 three new chats of an assistant that runs Python
+answered the short prompt with 43.92 mm, and each said that 2 rows are
+`NA` and the mean is over 342; the specification gave the same, with a
+script.
 
-**Ask the room:** how many years would halve ± 0.14?
+**Notice:** three counts, three means: 342 → 43.92, 344 → 43.67, 333 → 43.99 mm. `.mean()` skips a missing value without a word; `dropna()` without `subset=` drops every row with any `NA`, and 9 measured bills with them. `std` divides by N − 1.
+
+**Ask the room:** which of the answers do you trust, and what would you check first?
 
 ??? note "Answer"
-    Four times as many, 120: √4 = 2. The file has 143 years with rows,
-    142 with a `TAVG`, but they do not share one long-run mean: the ten
-    years 2011–2020 averaged 7.68 °C, those of 1991–2000 6.73 °C. More
-    years from a changing climate do not shrink the ± of one mean.
+    The one that states its count. Check the count first: 344 − 2 = 342,
+    and 15 021.3 ÷ 342 = 43.92. A mean of 43.99 comes from 333 rows: the
+    script dropped the birds without a sex as well.
 
----
+### 4. Five checks, each a line with a count { #checks }
+
+<!-- 0:29 · 7 min -->
+
+Each rule of the lecture's five checks is one line of pandas, and each prints a count.
+
+```python title="checks.py"
+import pandas as pd
+
+df = pd.read_csv("penguins.csv")
+print("rows twice:", df.duplicated().sum())
+print(df["species"].value_counts())
+print(df["year"].value_counts().sort_index())
+mass = df["body_mass_g"].dropna()
+print("masses outside 2000-7000 g:", (~mass.between(2000, 7000)).sum())
+print(df.describe().round(1))
+```
+
+```text
+$ python checks.py
+rows twice: 0
+species
+Adelie       152
+Gentoo       124
+Chinstrap     68
+Name: count, dtype: int64
+year
+2007    110
+2008    114
+2009    120
+Name: count, dtype: int64
+masses outside 2000-7000 g: 0
+       bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g    year
+count           342.0          342.0              342.0        342.0   344.0
+mean             43.9           17.2              200.9       4201.8  2008.0
+std               5.5            2.0               14.1        802.0     0.8
+min              32.1           13.1              172.0       2700.0  2007.0
+25%              39.2           15.6              190.0       3550.0  2007.0
+50%              44.4           17.3              197.0       4050.0  2008.0
+75%              48.5           18.7              213.0       4750.0  2009.0
+max              59.6           21.5              231.0       6300.0  2009.0
+```
+
+**Notice:** a zero is a result: it is written down with its rule. `describe` gives each column's count first: 342 measurements, 344 years.
+
+**Ask the room:** `between(2000, 7000)` passes every mass. Was the rule made from the data?
+
+??? note "Answer"
+    It must not be: the limits come from what an adult penguin can
+    weigh, written before the count. A rule made from the smallest and
+    largest values found (2700 and 6300 g) passes every file by
+    construction.
+
+### 5. A summary table by species { #groups }
+
+<!-- 0:36 · 8 min -->
+
+`groupby` splits the rows by a column and computes the same numbers for each group.
+
+```python title="groups.py"
+import pandas as pd
+
+df = pd.read_csv("penguins.csv")
+flipper = df.groupby("species")["flipper_length_mm"]
+print(flipper.agg(["count", "mean", "std", "median"]).round(1))
+print(df["body_mass_g"].quantile([0.25, 0.5, 0.75]))
+```
+
+```text
+$ python groups.py
+           count   mean  std  median
+species                             
+Adelie       151  190.0  6.5   190.0
+Chinstrap     68  195.8  7.1   196.0
+Gentoo       123  217.2  6.5   216.0
+0.25    3550.0
+0.50    4050.0
+0.75    4750.0
+Name: body_mass_g, dtype: float64
+```
+
+**Notice:** all 342 flippers: mean 200.9 mm, s = 14.1 mm; each species alone has s of 6.5 to 7.1 mm. `quantile` interpolates between neighbours, where the lecture counts share × N places along the sorted values; here both rules give 3550, 4050 and 4750 g.
+
+**Ask the room:** why is s of all birds twice the s of any one species?
+
+??? note "Answer"
+    The three species lie at different places: Adelie near 190 mm,
+    Gentoo near 217 mm. Mixed together, the values lie far from their
+    common mean, 200.9 mm, which lies between the groups.
+
+### 6. Two columns together: a table of counts, and r { #tables }
+
+<!-- 0:44 · 8 min -->
+
+`crosstab` counts the rows for each pair of values of two columns; `normalize` turns the counts into conditional probabilities.
+
+```python title="tables.py"
+import pandas as pd
+
+df = pd.read_csv("penguins.csv")
+species, island = df["species"], df["island"]
+print(pd.crosstab(species, island, margins=True, margins_name="all"))
+print(pd.crosstab(species, island, normalize="columns").round(2))
+print(pd.crosstab(species, island, normalize="index").round(2))
+print("r, all birds:", round(df["bill_length_mm"].corr(df["bill_depth_mm"]), 2))
+gentoo = df[df["species"] == "Gentoo"]
+print("r, Gentoo:   ", round(gentoo["bill_length_mm"].corr(gentoo["bill_depth_mm"]), 2))
+```
+
+```text
+$ python tables.py
+island     Biscoe  Dream  Torgersen  all
+species                                 
+Adelie         44     56         52  152
+Chinstrap       0     68          0   68
+Gentoo        124      0          0  124
+all           168    124         52  344
+island     Biscoe  Dream  Torgersen
+species                            
+Adelie       0.26   0.45        1.0
+Chinstrap    0.00   0.55        0.0
+Gentoo       0.74   0.00        0.0
+island     Biscoe  Dream  Torgersen
+species                            
+Adelie       0.29   0.37       0.34
+Chinstrap    0.00   1.00       0.00
+Gentoo       1.00   0.00       0.00
+r, all birds: -0.24
+r, Gentoo:    0.64
+```
+
+**Notice:** `normalize="columns"` divides by each island's count: P(Adelie | Dream) = 56 ÷ 124 = 0.45. `normalize="index"` divides by each species' count: P(Dream | Adelie) = 56 ÷ 152 = 0.37. Over all birds *r* = −0.24; within the Gentoo +0.64.
+
+**Ask the room:** which of the two normalised tables answers "where do the Adelie live"?
+
+??? note "Answer"
+    The second, divided by rows: of 152 Adelie, 29% on Biscoe, 37% on
+    Dream, 34% on Torgersen. The first answers "who lives on Dream".
 
 ### 7. Library card { #card }
 
-<!-- 0:51 · 4 min -->
-
-The calls of the four scripts, one line each.
+<!-- 0:52 · 3 min -->
 
 | Call | What it does |
 |--|--|
-| `pd.read_csv(url, usecols=["DATE", "TAVG"])` | read a CSV file from a disk or an address; keep only these columns |
-| `parse_dates=["DATE"]` | read a column as dates |
-| `comment="#"` | leave out the lines that start with `#` |
-| `na_values={"ndays": [-1]}` | read a mark as missing (NaN) |
-| `df.shape`, `df.head()`, `df.dtypes` | (rows, columns); the first five rows; the type of each column |
-| `df.describe()` | count, mean, std, min, quartiles and max of each column |
-| `df["TAVG"] / 10` | the whole column divided by 10: tenths of °C to °C |
-| `df[df["year"] <= 2025]` | keep the rows where the condition is `True` |
-| `df["DATE"].dt.year` | the year of each date (`.dt.month`: the month, 1 to 12) |
-| `.between(a, b)` | `True` for each value from a to b; with `.mean()`, their share |
-| `.isna().sum()` | count the missing values |
-| `.mean()`, `.std()`, `.count()`, `.min()`, `.idxmin()` | mean, standard deviation s, values present, smallest value, its label |
-| `df.groupby(df["DATE"].dt.year)["temp"].mean()` | one mean per year |
-| `s / n ** 0.5` | the standard error of a mean of n independent values |
-| `ax.hist(values, bins=...)`, `ax.axvline(x)`, `fig.savefig("days.svg")` | a histogram; a vertical line at x; save the figure |
+| `pd.read_csv(path, na_values=["-999"])` | a table from a CSV file; `NA` and empty cells become `NaN`, and so does each mark in `na_values` |
+| `df.shape`, `df.dtypes`, `df.head()` | rows and columns; each column's type; the first five rows |
+| `df.isna().sum()` | the missing cells of each column |
+| `df.dropna(subset=["col"])` | the rows where `col` has a value (without `subset`: the rows with no `NaN` at all) |
+| `s.fillna(0)` | every missing value replaced by 0 |
+| `s.agg(["count", "mean", "std"])` | several numbers of one column; `count` leaves `NaN` out, `std` divides by N − 1 |
+| `s.value_counts()` | how many rows hold each value |
+| `s.between(2000, 7000)` | `True` where the value lies in the range, ends included |
+| `df.duplicated().sum()` | the rows equal to an earlier row |
+| `df.describe()` | count, mean, std, min, quartiles and max of each numeric column |
+| `df.groupby("col")["x"].agg([...])` | the same numbers for each group |
+| `s.quantile([0.25, 0.5, 0.75])` | percentiles, interpolated between neighbours |
+| `pd.crosstab(a, b, margins=True, normalize=...)` | a table of counts of two columns; shares by column or by row |
+| `a.corr(b)` | *r* of two columns, rows with a `NaN` left out |
+| `pd.set_option("display.width", 120)` | wider printed tables |
 
 ---
 
 ## Part 3 · The problem { #part-3 }
 
-### 8. Was July 2025 warmer than usual? { #problem }
+### 8. Was the ozone higher on hot days? { #problem }
 
-<!-- 0:55 · 50 min: predict 5, solve 25, check 10, hand in 10 -->
+<!-- 0:55 · 50 min -->
 
-"Usual" is the mean of the thirty Julys 1991–2020, the period weather services call the climate normal. The data: the Vilnius station's file of sections 3, 5 and 6 (GHCN-Daily, NOAA NCEI; terms and citation under "Before the session"). Download it once (6.1 MB) into the folder and read it from there; the times in curl's last line differ per laptop.
+The table: daily air quality in New York, 1 May to 30 September 1973,
+R's `airquality` via Rdatasets,
+`https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv`
+(source and licence in "Before the session"). 153 rows, 7 columns:
+`rownames` (the row number, added by Rdatasets), `Ozone` (parts per
+billion, ppb: the mean from 13:00 to 15:00 at Roosevelt Island), `Solar.R`
+(sunlight), `Wind` (miles per hour), `Temp` (the day's highest, in degrees
+Fahrenheit, at LaGuardia Airport), `Month`, `Day`. A missing value is an
+empty cell. Work in pairs, in `analysis`; any tools, an LLM too.
 
-```text
-$ curl -O https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 5976k  100 5976k    0     0  3619k      0  0:00:01  0:00:01 --:--:-- 3619k
+The script below was written by a chat assistant that runs Python, asked
+"Was the ozone over New York in the summer of 1973 higher on hot days?
+Write me a short pandas script (about 25 lines) that answers it from
+airquality.csv". Then **six mistakes were planted in it by hand**. Copy it
+into `ozone_hot.py`.
+
+```python title="ozone_hot.py"
+import pandas as pd
+
+URL = ("https://vincentarelbundock.github.io/"
+       "Rdatasets/csv/datasets/airquality.csv")
+df = pd.read_csv(URL)
+
+print("rows:", len(df), "| missing Ozone:", df["Ozone"].isna().sum(),
+      "| missing Temp:", df["Temp"].isna().sum())
+
+d = df.fillna({"Ozone": 0})                  # keep every day
+print("days used:", len(d))
+
+# the summer's mean ozone per day
+monthly = df.groupby("Month")["Ozone"].mean()
+print("mean ozone per day:", round(monthly.mean(), 1), "ppb")
+
+# hot = a day above 30 degrees
+cut = 30
+d["hot"] = d["Temp"] > cut
+print(d.groupby("hot")["Ozone"].agg(["count", "mean", "median"]).round(1))
+
+# how likely is high ozone (above 60 ppb) on a hot day?
+high = d["Ozone"] > 60
+print("P(high ozone | hot):", round((high & d["hot"]).sum() / high.sum(), 2))
+
+r = df["Temp"].corr(df["Ozone"])
+print("r:", round(r, 2), "so heat drives ozone")
 ```
 
-Work in pairs. Any tools are allowed, an LLM too; what counts is the prediction, the checks and the answer in your own words.
+```text
+$ python ozone_hot.py
+rows: 153 | missing Ozone: 37 | missing Temp: 0
+days used: 153
+mean ozone per day: 40.7 ppb
+      count  mean  median
+hot                      
+True    153  31.9    21.0
+P(high ozone | hot): 1.0
+r: 0.7 so heat drives ozone
+```
 
-1. **Predict**, before any code, on paper: warmer or colder than the usual
-   July, by how many °C, and by how much one July differs from the next.
-   One reason for each guess.
-2. **Solve.** Find the mean of July 2025, the mean of the Julys 1991–2020
-   with its standard error, and the difference.
-3. **Check the machine's work.**
-    - By hand: print the first five days of July 2025, add them on paper,
-      divide by 5; the program on the same five rows must agree.
-    - The data: are the values in °C, not tenths? How many days of July
-      2025 are measured?
-    - The n of the ±: 30 Julys or about 900 days? Only one of the two counts
-      independent values.
-    - Against your prediction: if the answer differs, write why.
-4. **Hand in** one number with its ± (the difference from the usual July)
-   and two sentences in your own words: what it means, and how sure it is.
+1. **Predict** (5 min). On paper, before any code: is the ozone higher or
+   lower on hot days, and by what factor? How many of the 153 days have
+   an ozone value? Write both as the first lines of `AI_USE.md`.
+2. **Solve** (25 min). Find the six mistakes, with any tools; correct the
+   script so that it prints the mean ozone on hot days and on the other
+   days, each with its count of days, and the two conditional
+   probabilities with their counts.
+3. **Check the machine's work** (10 min). For each mistake: the check that
+   exposes it and its number. A count (how many days went into each
+   mean), five rows by hand (`df.head()`, the hot days among them), a unit
+   (what 30 means in this column). Add each check to `AI_USE.md` as three
+   lines: the prediction, the check, its number.
+4. **Hand in** (10 min). The corrected script, `environment.yml`,
+   `AI_USE.md`, and one result line: the two means with their counts.
 
-??? tip "Hint 1: the rows of July, one mean per year"
-    ```python
-    df["temp"] = df["TAVG"] / 10
-    jul = df[df["DATE"].dt.month == 7]
-    means = jul.groupby(jul["DATE"].dt.year)["temp"].mean()
-    ```
+??? tip "Hint 1"
+    The empty cells by month, May to September:
+    `df["Ozone"].isna().groupby(df["Month"]).sum().tolist()` gives
+    `[5, 21, 5, 5, 1]`. And the range of `Temp`: `df["Temp"].min()`,
+    `.max()` give 56 and 97. In which unit is 56 a cold day?
 
-    `means` holds one value per July, with the year as the label:
-    `means[2025]`, `means.loc[1991:2020]`.
-
-??? tip "Hint 2: the ± of the usual July"
-    The standard error of the mean of the 30 values `means.loc[1991:2020]`:
-    their `std()` divided by √30. One value per July, not one per day.
-
-??? tip "Hint 3: how unusual one July is"
-    Set the difference against two numbers: the standard error of the usual
-    July (is the difference larger?) and s of single Julys (how many s from
-    usual?). Or count how many Julys since 1991 were warmer.
-
-??? note "One solution"
-    `july.py`:
+??? tip "Hint 2"
+    °F to °C: (°F − 32) × 5 ÷ 9; 80 °F = 26.7 °C, 30 °C = 86 °F. And the
+    two conditionals in one table:
 
     ```python
-    import pandas as pd
-
-    df = pd.read_csv("LH000026730.csv", usecols=["DATE", "TAVG"], parse_dates=["DATE"])
-    df["temp"] = df["TAVG"] / 10               # the file stores tenths of °C
-
-    jul = df[df["DATE"].dt.month == 7]
-    print(jul[jul["DATE"].dt.year == 2025].head())
-    means = jul.groupby(jul["DATE"].dt.year)["temp"].mean()
-
-    normal = means.loc[1991:2020]
-    m, s, n = normal.mean(), normal.std(), normal.count()
-    print(f"Julys 1991-2020: {m:.2f} ± {s / n ** 0.5:.2f} (s {s:.2f}, n {n})")
-    print(f"July 2025: {means[2025]:.2f}, days measured: {jul[jul['DATE'].dt.year == 2025]['temp'].count()}")
-    print(f"difference: {means[2025] - m:+.2f} ± {s / n ** 0.5:.2f}, {(means[2025] - m) / s:+.2f} s")
-    print("Julys since 1991 warmer than 2025:", (means.loc[1991:] > means[2025]).sum(), "of", len(means.loc[1991:]))
-
-    days = jul[jul["DATE"].dt.year.between(1991, 2020)]["temp"]
-    print(f"if the {days.count()} days were independent: ± {days.std() / days.count() ** 0.5:.2f}")
+    d = df.dropna(subset=["Ozone"])
+    print(pd.crosstab(d["Ozone"] > 60, d["Temp"] >= 80, margins=True))
     ```
 
     ```text
-    $ python july.py
-                DATE   TAVG  temp
-    50986 2025-07-01  165.0  16.5
-    50987 2025-07-02  208.0  20.8
-    50988 2025-07-03  235.0  23.5
-    50989 2025-07-04  171.0  17.1
-    50990 2025-07-05  161.0  16.1
-    Julys 1991-2020: 18.41 ± 0.31 (s 1.71, n 30)
-    July 2025: 18.88, days measured: 31
-    difference: +0.47 ± 0.31, +0.28 s
-    Julys since 1991 warmer than 2025: 14 of 35
-    if the 930 days were independent: ± 0.11
+    Temp   False  True  All
+    Ozone                  
+    False     58    27   85
+    True       1    30   31
+    All       59    57  116
     ```
 
-    By hand: (16.5 + 20.8 + 23.5 + 17.1 + 16.1) / 5 = 94.0 / 5 = 18.80 °C.
+    P(high | hot) is divided by a column total, P(hot | high) by a row
+    total.
 
-    Handed in: *July 2025 in Vilnius was 0.47 ± 0.31 °C warmer than the
-    mean of the Julys 1991–2020 (18.88 against 18.41 °C; the ± is the
-    standard error of 30 July means). That is 1.5 standard errors, so
-    probably warmer than that mean but not certainly; single Julys scatter
-    by 1.71 °C, and 14 of the 35 since 1991 were warmer: an ordinary July.*
+??? tip "Hint 3"
+    *r* with `corr`: `df["Wind"].corr(df["Ozone"])`. What else goes with a
+    hot day in New York in summer?
 
-**With your own project data:** the same question on your file: one value
-(a month, a run, a sample) against the mean of comparable ones, with the ±
-from independent groups (one value per year, per run, per person), not from
-the rows. A file saved by a spreadsheet with `;` between values and `,` in
-decimals reads with `pd.read_csv(path, sep=";", decimal=",")`.
+??? note "One solution"
+    The six planted mistakes, each with the number that exposes it:
+
+    | Planted mistake | Its number | The right number |
+    |--|--|--|
+    | the empty cells filled with 0 before the means (`fillna`) | mean ozone 31.9 ppb | 42.1 ppb from 116 days |
+    | "a hot day is above 30" with `Temp` read as °C | 153 of 153 days hot (the coldest day is 56 °F) | 80 °F = 26.7 °C: 73 of 153 days |
+    | N quoted as `len(df)`, "days used: 153" | 153 | 116 days with an ozone value |
+    | the mean of the five monthly means given as the mean per day | 40.7 ppb | 42.1 ppb (June has 9 measured days of 30) |
+    | P(hot \| high ozone) printed as P(high ozone \| hot) | 30 ÷ 31 = 0.97 (once the hot days are right) | 30 ÷ 57 = 0.53 |
+    | "heat drives ozone" from *r* = 0.70 alone | – | sunlight and wind go with both: *r* of ozone with wind −0.60 |
+
+    What the assistant wrote before the mistakes were planted, apart from
+    them: it dropped the days without ozone and said so (116 days), and
+    found the same 62.4 and 22.6 ppb; but it called a day hot when it was
+    above the median of the days used (79 °F), a threshold chosen from the
+    data after looking at them, and it reported Spearman's rank
+    correlation, 0.77, as "r" (the lecture's *r* is 0.70). Its own answer
+    named the confounding: "sunlight and stagnant air raise both".
+
+    ```python title="ozone_hot.py, corrected"
+    import pandas as pd
+
+    URL = ("https://vincentarelbundock.github.io/"
+           "Rdatasets/csv/datasets/airquality.csv")
+    df = pd.read_csv(URL)
+
+    print("rows:", len(df), "| missing Ozone:", df["Ozone"].isna().sum(),
+          "| missing Temp:", df["Temp"].isna().sum())
+
+    d = df.dropna(subset=["Ozone"]).copy()       # days with an ozone value
+    print("days used:", len(d))
+    print("mean ozone per day:", round(d["Ozone"].mean(), 1), "ppb")
+    print(d["Month"].value_counts().sort_index().tolist())
+
+    # hot = at least 80 degrees Fahrenheit (26.7 degrees Celsius)
+    cut = 80
+    df["hot"] = df["Temp"] >= cut
+    d["hot"] = d["Temp"] >= cut
+    print("hot days:", df["hot"].sum(), "of", len(df))
+    print(d.groupby("hot")["Ozone"].agg(["count", "mean", "median"]).round(1))
+
+    high = d["Ozone"] > 60
+    print("P(high ozone | hot):", round((high & d["hot"]).sum() / d["hot"].sum(), 2))
+    print("P(hot | high ozone):", round((high & d["hot"]).sum() / high.sum(), 2))
+    print("r with Temp:", round(d["Temp"].corr(d["Ozone"]), 2),
+          "| r with Wind:", round(d["Wind"].corr(d["Ozone"]), 2))
+    ```
+
+    ```text
+    $ python ozone_hot.py
+    rows: 153 | missing Ozone: 37 | missing Temp: 0
+    days used: 116
+    mean ozone per day: 42.1 ppb
+    [26, 9, 26, 26, 29]
+    hot days: 73 of 153
+           count  mean  median
+    hot                       
+    False     59  22.6    20.0
+    True      57  62.4    63.0
+    P(high ozone | hot): 0.53
+    P(hot | high ozone): 0.97
+    r with Temp: 0.7 | r with Wind: -0.6
+    ```
+
+    The result line: 62.4 ppb on the 57 hot days with a value (at least
+    80 °F), 22.6 ppb on the 59 others; medians 63 and 20 ppb. About 2.8
+    times higher. That hot days have more ozone is what the table shows;
+    that heat causes it, it does not: sunny, still days are hot as well.
+
+    The check log in `AI_USE.md`:
+
+    ```text
+    Predicted: higher on hot days, about twice; about 120 days with ozone.
+    Checked: d["Ozone"].notna().sum() and the counts in the groupby table.
+    Number: 116 days with ozone; 57 hot, 59 not; 62.4 and 22.6 ppb.
+    ```
+
+**With your own project data:** the five checks of section 4 on your own table, each with its count, and the mark your file uses for a missing value, named and counted.
 
 ---
 
 ## Part 4 · Show and discuss { #part-4 }
 
-### 9. Compare the answers of two or three pairs { #discuss }
+### 9. Three questions about the pairs' answers { #discuss }
 
-<!-- 1:45 · 15 min -->
+<!-- 1:45 · 13 min -->
 
-Two or three pairs show their number with its ± and read their two sentences.
+Two or three pairs show one mistake each and the check that found it.
 
-**Ask the room:** two pairs hand in +0.47 ± 0.11 and +0.47 ± 0.31. Which ± belongs to the answer?
-
-??? note "Answer"
-    ± 0.31, the standard error of 30 July means, one per year. ± 0.11
-    divides the spread of the 930 July days by √930 as if every day were
-    independent; a day nearly repeats the day before, so 930 days hold far
-    less than 930 independent values.
-
-**Ask the room:** was July 2025 warmer than usual?
+**Ask the room:** June has 9 measured days of 30. What does leaving June's gaps out do to a summer mean?
 
 ??? note "Answer"
-    By 0.47 ± 0.31 °C, 1.5 standard errors; chance alone gives 1.5 standard
-    errors or more, either way, about one time in eight. Probably warmer
-    than the Julys 1991–2020 on average, but single Julys scatter by
-    1.71 °C, and 14 of the 35 since 1991 were warmer: an ordinary July.
+    The mean of all 116 measured days is 42.1 ppb, and June counts 9 times
+    in it. The monthly means weighted by the days of each month give
+    40.9 ppb; the plain mean of the five monthly means gives 40.7. Three
+    answers, three rules for the gaps: the count says which one was used.
 
-**Ask the room:** the ± of a whole year's normal is 0.14 (section 6), that of July 0.31. Both come from 30 values: why is July's larger?
+    ```text
+           count  mean  days
+    Month                   
+    5         26  23.6    31
+    6          9  29.4    30
+    7         26  59.1    31
+    8         26  60.0    31
+    9         29  31.4    30
+    ```
+
+**Ask the room:** which mistake did the machine's own first version not make, and which did it make?
 
 ??? note "Answer"
-    Julys scatter by 1.71 °C from year to year, whole years by 0.75 °C. A
-    month holds the weather of a few weeks, which one heat wave can move; a
-    year averages twelve months, whose deviations partly cancel. With the
-    same n, the ± follows s.
+    It dropped the empty cells and said so, and it read `Temp` as
+    Fahrenheit. It chose "hot" as above the median, a threshold taken
+    from the data, and it gave a rank correlation under the name *r*.
 
-A difference is read next to its ±, and the ± is computed from independent values: here the 30 July means, not the 930 days.
+**Ask the room:** P(hot | high ozone) = 0.97 and P(high ozone | hot) = 0.53. Which one answers "on a hot day, should I expect high ozone"?
+
+??? note "Answer"
+    The second: it counts among the hot days. Almost every high-ozone day
+    is hot, but only about half the hot days have high ozone.
+
+A mean is reported with its count and its treatment of the empty cells.
 
 ---
 
 ## Optional, if the room is fast { #optional }
 
-### 10. Which month of 2025 lay furthest from its usual temperature? { #months-2025 }
+### 10. Your project: the five checks { #project }
 
-<!-- — · 15 min -->
-
-The same file as section 8, every month at once: how far each month of 2025 lay from its mean of 1991–2020, in °C and in units of s of that month, with the number of days measured.
-
-??? note "One solution"
-    `months_2025.py`, in the folder with `LH000026730.csv`; `unstack()`
-    turns the means of (year, month) into a table, one row per year and one
-    column per month.
-
-    ```python
-    import pandas as pd
-
-    df = pd.read_csv("LH000026730.csv", usecols=["DATE", "TAVG"], parse_dates=["DATE"])
-    df["temp"] = df["TAVG"] / 10               # the file stores tenths of °C
-
-    by_month = df.groupby([df["DATE"].dt.year, df["DATE"].dt.month])["temp"]
-    table = by_month.mean().unstack()
-    normal = table.loc[1991:2020]
-    diff = table.loc[2025] - normal.mean()
-    print(pd.DataFrame({"days": by_month.count().unstack().loc[2025], "2025": table.loc[2025],
-                        "normal": normal.mean(), "s": normal.std(), "diff": diff,
-                        "in s": diff / normal.std()}).round(2))
-    ```
-
-    ```text
-    $ python months_2025.py
-          days   2025  normal     s  diff  in s
-    DATE
-    1     31.0   1.26   -3.88  2.90  5.14  1.77
-    2     28.0  -3.84   -3.26  3.40 -0.58 -0.17
-    3     31.0   4.85    0.60  2.51  4.25  1.69
-    4     30.0   9.26    7.41  1.68  1.85  1.10
-    5     31.0  10.03   12.86  1.75 -2.83 -1.62
-    6     30.0  15.64   16.28  1.80 -0.64 -0.35
-    7     31.0  18.88   18.41  1.71  0.47  0.28
-    8     24.0  16.51   17.50  1.31 -0.99 -0.76
-    9      NaN    NaN   12.44  1.29   NaN   NaN
-    10     NaN    NaN    6.65  1.71   NaN   NaN
-    11     NaN    NaN    1.76  2.36   NaN   NaN
-    12     NaN    NaN   -2.18  3.27   NaN   NaN
-    ```
-
-    January lay furthest, +5.14 °C or 1.77 s. August has 24 days (the
-    file ends on 24 August 2025): its mean leaves out the last week and is
-    no August mean. Winter months scatter about twice as much as summer
-    months, so +4.25 °C in March (1.69 s) is about as unusual as −2.83 °C
-    in May (−1.62 s).
+In your own repository: the five checks of section 4 on your project's
+table, each with its rule written first and its count after it, in the
+README; the table's mark for a missing value named and counted.
 
 ---
 
 ## Aims practised
 
-- ♻️ **Reproducibility:** every number comes from a script that reads its
-  data from a public address; `environment.yml` lists pandas and
-  Matplotlib with their versions.
-- 📁 **Files:** the unit (tenths of °C), the marks (`-1`, empty fields) and
-  the quality flags are read from the file's documentation and handled in
-  the script, never edited out of the data.
-- 🔧 **Tool-agnosticism:** an answer is checked by hand on five rows, by its
-  unit, by the n of its ±, and against a prediction, whichever tool or LLM
-  wrote the code.
+- ♻️ **Reproducibility:** a rule written before the count, and the count written down, zeros included.
+- 📁 **Data and files:** a file's mark for a missing value read, named and counted before any mean.
+- 🔧 **Tool-agnosticism:** a chat tool's script checked by counts and units that any tool can print.

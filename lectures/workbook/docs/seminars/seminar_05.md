@@ -1,693 +1,801 @@
-# Seminar 5 · Python
+# Seminar 5 · Git and GitHub
 
-**Paired lecture:** 05 Python Foundations · **Format:** a showcase, then a problem, in class
+**Paired lecture:** 05 Git and GitHub, Alone and Together · **Format:** a showcase, then a problem, in class
 
-<!-- ~135 min: the length pnpm timing:check reads (week 5: 105 min of lecture, 135 of seminar) -->
+<!-- ~120 min: the length pnpm timing:check reads -->
 
-**Today's question:** Is the coast milder than Vilnius in winter, and cooler in summer?
+**Today's question:** your partner proposes a change to your repository: what exactly does it change, and do you take it?
 
-Part 1 is the room's first Python, step by step; the lecturer runs Part 2
-from this page; in Part 3 the room works in pairs. Everything is typed in
-VS Code: the scripts in the editor, the commands in its terminal (zsh on
-macOS, Git Bash on Windows; the same lines in both). A line that starts
-with `$` is typed in the terminal without the `$`, a line that starts with
-`>>>` or `...` is typed at Python's prompt, and every other line is what
-comes back.
+The lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
+Everything is typed in the terminal of VS Code (zsh on macOS, Git Bash on
+Windows; the same lines in both). A line that starts with `$` is typed
+without the `$`; every other line is what comes back; `...` stands for
+lines left out.
 
-**If time runs short:** leave out section 5 (the week by day); its calls are on the library card.
+**If time runs short:** leave out section 7 (the conflict in the editor); the lecture settles one on a slide.
 
 ??? info "Before the session"
-    - **Room:** VS Code and Miniforge on every laptop (Seminar 4, or the
-      [Setup](../setup.md) page); a laptop without Miniforge installs it in
-      section 1 while the others go on. Internet: Python for the environment,
-      about 25 MB on a Mac and 37 MB on Windows; the weather service; two
-      station files of 6.1 and 4.4 MB.
-    - **No file is handed out.** In Part 1 the room types six hours of a
-      weather station's log from this page. The scripts of Part 2 ask Open-Meteo's
-      forecast service (CC BY 4.0, "Weather data by Open-Meteo.com"), and
-      read the daily record of the Vilnius station; Part 3 adds the
-      Klaipėda station. Both station files are from GHCN-Daily, NOAA NCEI,
-      free for research and education (WMO Resolution 40); cite Menne et
-      al. 2012, [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ), accessed 10 November 2026.
-    - **Open-Meteo's free service** allows one internet address 10 000
-      calls a day; a room shares one address. The scripts of this page ask
-      for at most seven days and make one, one and three calls a run.
-    - **The numbers:** the forecasts on this page were printed on
-      10 November 2026 and change by the hour; the station numbers of
-      1991–2020 do not change.
-    - **You:** remove the Python extension from your VS Code beforehand,
-      to install it with the room in section 3. Paths are shown for a Mac
-      (`/Users/smilte/...`); Git Bash shows `/c/Users/smilte/...`. Keys are
-      written for Windows, macOS in brackets.
+    - **Room:** Git, VS Code and Miniforge on every laptop (the
+      [Setup](../setup.md) page), internet, a mailbox and a phone each
+      student can use (GitHub sends a code by e-mail; two-factor sign-in
+      needs an authenticator app). Each pair needs one chat tool or coding
+      agent for section 5 and Part 3, the one they use.
+    - **No file is handed out.** The files of section 4 are typed from this
+      page. Two public addresses:
+        - [datasets/global-temp](https://github.com/datasets/global-temp)
+          (section 6 clones it): the yearly and monthly temperature of the
+          Earth from NASA GISS (GISTEMP v4) and the Met Office (HadCRUT5),
+          packaged by datahub.io, CC BY 4.0; 78 commits on 21 December 2026,
+          264 KiB;
+        - its file `data/monthly.csv` (Part 3),
+          `https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv`:
+          3883 lines, 81 346 bytes, header `Source,Year,Mean`.
+    - **The outputs** come from runs on 21 December 2026 with Git 2.56.1
+      and Python 3.14.10 from conda-forge, on Linux with the paths written
+      as a Mac's. GitHub is stood in for by a second folder in these runs
+      (its merge button by `git merge --no-ff`); the greeting of `ssh -T` is
+      quoted from GitHub's documentation, the pull request of section 8 from
+      its page. Ids of commits made today differ on every laptop;
+      the ids of a clone are the same everywhere. NASA recomputes its record
+      every month: the values of 2024 in Part 3 can move in the second
+      decimal.
+    - **Missing a tool?** Git and Miniforge: [Setup, steps
+      2–4](../setup.md#shell); VS Code: [Setup, step 1](../setup.md#vscode).
+    - **Keys** are written for Windows, macOS in brackets. Paths are shown
+      for a Mac (`/Users/smilte/...`); Git Bash shows `/c/Users/smilte/...`.
 
 ---
 
 ## Part 1 · Set up { #part-1 }
 
-<!-- Part 1: 0:00 to 0:30, longer than the 15 min of later seminars: the room's first conda environment and first Python -->
+### 1. Check Git, give it your name { #check }
 
-### 1. A folder and the environment `s05` { #start }
+<!-- 0:00 · 6 min -->
 
-<!-- 0:00 · 10 min -->
+Every commit records a name and an e-mail. Set them once per laptop.
 
-conda installs Python and packages into **environments**: a folder with one Python and the packages one project needs. Today's, `s05`, holds Python alone.
+1. Open VS Code, then the terminal: **View** > **Terminal**. On Windows the
+   terminal must be **Git Bash** (`Ctrl+Shift+P` > **Terminal: Select
+   Default Profile** > **Git Bash**).
 
-1. In VS Code, **View** > **Terminal**. Make the folder and go into it.
+2. Check Git. Any version from 2.40 on is fine.
 
     ```text
-    $ mkdir ~/weather-s05
-    $ cd ~/weather-s05
+    $ git --version
+    git version 2.56.1
+    ```
+
+3. Your name as it should appear on every commit, and the e-mail of your
+   GitHub account (or the one you will sign up with in section 2).
+
+    ```text
+    $ git config --global user.name "Smiltė"
+    $ git config --global user.email "smilte@example.org"
+    ```
+
+4. The three settings of the lecture: the first branch is called `main`,
+   `git pull` joins two histories with a merge, and Git leaves line endings
+   as they are. None prints anything.
+
+    ```text
+    $ git config --global init.defaultBranch main
+    $ git config --global pull.rebase false
+    $ git config --global core.autocrlf false
+    $ git config --global --list
+    user.name=Smiltė
+    user.email=smilte@example.org
+    init.defaultbranch=main
+    pull.rebase=false
+    core.autocrlf=false
+    ```
+
+**Check:** your own name and e-mail in the list.
+
+---
+
+### 2. A GitHub account, an SSH key, two-factor sign-in { #account }
+
+<!-- 0:06 · 16 min -->
+
+GitHub keeps a second copy of a repository; an SSH key tells it which laptop is pushing.
+
+1. [github.com](https://github.com) > **Sign up**: the e-mail of section 1,
+   a password, a username, then the code GitHub e-mails you. With an
+   account already: **Sign in**.
+
+2. Make a key pair. Press Enter at each question (the default file, no
+   passphrase, or one you will remember).
+
+    ```text
+    $ ssh-keygen -t ed25519 -C "smilte@example.org"
+    Generating public/private ed25519 key pair.
+    ...
+    Your identification has been saved in /Users/smilte/.ssh/id_ed25519
+    Your public key has been saved in /Users/smilte/.ssh/id_ed25519.pub
+    The key fingerprint is:
+    SHA256:s28zgKcoCMEpV0wEtcaZLFlD+LUVmBdAiicVz3cN4tE smilte@example.org
+    ```
+
+    `id_ed25519` is the private half: it never leaves the laptop.
+    `id_ed25519.pub` is the public half.
+
+3. Copy the public half: open `~/.ssh/id_ed25519.pub` in VS Code (**File** >
+   **Open File...**), select all, copy. It is one line that starts with
+   `ssh-ed25519`. On GitHub: your picture > **Settings** > **SSH and GPG
+   keys** > **New SSH key**, paste, **Add SSH key**.
+
+4. Ask GitHub who you are. Answer `yes` to the first question
+   (GitHub's address is new to this laptop).
+
+    ```text
+    $ ssh -T git@github.com
+    ...
+    Hi smilte-example! You've successfully authenticated, but GitHub does not provide shell access.
+    ```
+
+5. Two-factor sign-in: **Settings** > **Password and authentication** >
+   **Enable two-factor authentication**; scan the code with an
+   authenticator app on the phone, type its six digits, and save the
+   recovery codes.
+
+**Check:** `ssh -T git@github.com` greets you by your account's name.
+
+---
+
+### 3. A new folder and the environment { #start }
+
+<!-- 0:22 · 5 min -->
+
+Today's Python is the standard library alone; the environment is made and written down as in every seminar.
+
+1. Make the folder, open it in VS Code (**File** > **Open Folder...** >
+   `s05`), then **View** > **Terminal**.
+
+    ```text
+    $ mkdir ~/s05
+    $ cd ~/s05
     $ pwd
-    /Users/smilte/weather-s05
+    /Users/smilte/s05
     ```
 
-2. **File** > **Open Folder...** > `weather-s05` (in your home folder) >
-   **Open**, then **View** > **Terminal**. The Explorer on the left is empty.
-
-3. Make the environment, with Python 3.14 from conda-forge. At
-   `Proceed ([y]/n)?` press `Enter`.
+2. Make `analysis` with Python alone, switch it on, write it down.
 
     ```text
-    $ conda create -n s05 python=3.14
+    $ conda create -n analysis -c conda-forge python=3.14 --yes
     ...
-      added / updated specs:
-        - python=3.14
-    ...
-    Proceed ([y]/n)?
-    ...
-    #     $ conda activate s05
-    ```
-
-    `conda: command not found`: install Miniforge as in
-    [Seminar 4, section 1](seminar_04.md#miniforge) or on the
-    [Setup page, steps 2–4](../setup.md#shell), then open a new terminal.
-
-4. Switch it on, and ask which Python answers. Each new terminal starts in
-   `(base)`: type the first line in each.
-
-    ```text
-    $ conda activate s05
+    $ conda activate analysis
     $ python --version
     Python 3.14.10
     ```
 
-5. Write the environment into a file, then click `environment.yml` in the
-   Explorer, delete its last line, `prefix: ...` (a folder on this
-   laptop), and save (`Ctrl+S`, macOS `Cmd+S`).
+    `environment.yml` is written in Part 3, inside the repository it
+    belongs to.
 
-    ```text
-    $ conda env export --from-history -f environment.yml
-    ```
-
-    ```text
-    name: s05
-    channels:
-      - conda-forge
-    dependencies:
-      - python=3.14
-    ```
-
-**Check:** `(s05)` at the start of the prompt, a Python `3.14` (the last number may be higher), and `environment.yml` in the Explorer.
-
----
-
-### 2. Python at the prompt: numbers, a list, text { #prompt }
-
-<!-- 0:10 · 10 min -->
-
-At the `>>>` prompt Python runs one line and prints its value: the place to try a line.
-
-1. Start the interpreter. The first line names the version; `>>>` waits
-   for a line.
-
-    ```text
-    $ python
-    Python 3.14.10 | packaged by conda-forge | ...
-    >>>
-    ```
-
-2. Arithmetic. 23.6 °C in Fahrenheit; `//` and `%` give the whole part and
-   the remainder; a float is stored in binary, so some decimals come out
-   slightly off.
-
-    ```pycon
-    >>> 23.6 * 9 / 5 + 32
-    74.48
-    >>> 25 // 24, 25 % 24
-    (1, 1)
-    >>> 0.1 + 0.2
-    0.30000000000000004
-    ```
-
-3. A **list**: six hours of a weather station's log, 21 July 2019, 20:00
-   to 01:00. The temperature sensor failed at midnight, and the station
-   wrote `-999` for "no reading".
-
-    ```pycon
-    >>> temps = [27.3, 25.6, 24.6, 23.6, -999, -999]
-    >>> len(temps), temps[0], temps[-1]
-    (6, 27.3, -999)
-    >>> sum(temps) / len(temps)
-    -316.15000000000003
-    ```
-
-    Python adds the two marks as temperatures and gives no warning.
-
-4. A line of a file arrives as text, a **str**. `split(",")` cuts it into
-   a list of strings; `float` makes a number of one of them.
-
-    ```pycon
-    >>> line = "2019-07-21T20:00,27.3,63,4.5"
-    >>> parts = line.split(",")
-    >>> parts
-    ['2019-07-21T20:00', '27.3', '63', '4.5']
-    >>> parts[1] + "1"
-    '27.31'
-    >>> float(parts[1]) + 1
-    28.3
-    >>> type(parts[1]), type(float(parts[1]))
-    (<class 'str'>, <class 'float'>)
-    >>> exit()
-    ```
-
-**Check:** `-316.15000000000003` for the six hours, and `'27.31'` next to `28.3`.
-
----
-
-### 3. A first script: the list and a loop { #script }
-
-<!-- 0:20 · 10 min -->
-
-A script is lines in a file; `python mean.py` runs them from the first to the last, the same way every time.
-
-1. **Extensions** (`Ctrl+Shift+X`, macOS `Cmd+Shift+X`), type `python`,
-   click **Python** by Microsoft, **Install**.
-2. `Ctrl+Shift+P` (macOS `Cmd+Shift+P`), `Python: Select Interpreter`,
-   pick the entry with `envs/s05` in its path. The Status Bar shows `s05`.
-3. In the Explorer, right-click > **New File...**, type `mean.py`,
-   `Enter`. Type the lines and save. `for` runs the indented lines once
-   for each value of the list; `continue` skips to the next value.
-
-    ```python title="mean.py"
-    temps = [27.3, 25.6, 24.6, 23.6, -999, -999]   # 21 July 2019, 20:00 to 01:00
-
-    total = 0.0
-    count = 0
-    for temp in temps:
-        if temp == -999:          # the station's mark: no reading in this hour
-            continue
-        total = total + temp
-        count = count + 1
-
-    print(f"{count} hours, mean {total / count:.1f} °C")
-    ```
-
-4. Run it with the ▶ at the top right of the editor, then by hand in the
-   terminal. `f"..."` puts the value of each `{...}` into the text; `:.1f`
-   gives one decimal.
-
-    ```text
-    $ python mean.py
-    4 hours, mean 25.3 °C
-    ```
-
-5. Select the two lines of the `if`, `Ctrl+/` (macOS `Cmd+/`) to make them
-   comments, save, run. Then `Ctrl+/` again, save.
-
-    ```text
-    $ python mean.py
-    6 hours, mean -316.2 °C
-    ```
-
-**Check:** `4 hours, mean 25.3 °C`, from the ▶ and from the typed line.
-
-!!! warning "`IndentationError`, or `can't open file 'mean.py'`"
-    The lines under `for` and `if` need the same indentation: VS Code adds
-    four spaces after `:` and `Enter`. A file that is not found: the
-    terminal is not in the folder; `cd ~/weather-s05`.
+**Check:** `(analysis)` at the start of the prompt.
 
 ---
 
 ## Part 2 · Showcase { #part-2 }
 
-The lecturer runs four complete scripts on real data; the room watches or
-types along. For each: in the Explorer, right-click > **New File...**, the
-name above the code, paste, save, and run it in the terminal.
+The lecturer runs these; the room watches or types along. Every block is typed as it stands.
 
-### 4. The weather in Vilnius now: a dict inside a dict { #now }
+### 4. A repository made from an empty folder and published { #publish }
 
-<!-- 0:30 · 8 min -->
+<!-- 0:27 · 10 min -->
 
-A web service answers in JSON, text that `json.load` turns into Python's own objects: dicts, lists, numbers and strings.
+Add, commit, push, each one step: the change is on the laptop until the push.
 
-```python title="now.py"
-import json
-import urllib.request
+1. The three files of the lecture, typed in one block: a table of NOAA's
+   twelve monthly means of CO₂ at Mauna Loa in 2024 (as a spreadsheet set
+   to Lithuanian saves it: `;` and a decimal comma), a script that averages
+   them, a README.
 
-URL = ("https://api.open-meteo.com/v1/forecast?latitude=54.69"
-       "&longitude=25.28&current=temperature_2m,wind_speed_10m")
-with urllib.request.urlopen(URL) as response:
-    answer = json.load(response)        # JSON text -> Python objects
+    ```bash
+    mkdir -p co2-2024/data/raw co2-2024/scripts && cd co2-2024
+    cat > README.md <<'EOF'
+    # CO2 at Mauna Loa, 2024
 
-print(type(answer), len(answer), "keys")
-print(list(answer))
-print(answer["current"])
-print(answer["current_units"])
-print(f"Vilnius now: {answer['current']['temperature_2m']} °C")
-```
+    The twelve monthly means of 2024 and a script that averages them.
 
-```text
-$ python now.py
-<class 'dict'> 9 keys
-['latitude', 'longitude', 'generationtime_ms', 'utc_offset_seconds', 'timezone', 'timezone_abbreviation', 'elevation', 'current_units', 'current']
-{'time': '2026-11-10T19:15', 'interval': 900, 'temperature_2m': 3.7, 'wind_speed_10m': 8.6}
-{'time': 'iso8601', 'interval': 'seconds', 'temperature_2m': '°C', 'wind_speed_10m': 'km/h'}
-Vilnius now: 3.7 °C
-```
+    - `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma
+    - `scripts/mean_co2.py`: prints the mean of the twelve months
 
-Your time and numbers differ: they are today's, and the time is in UTC.
+    Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.
+    EOF
+    cat > data/raw/co2_2024.csv <<'EOF'
+    month;co2_ppm
+    2024-01;422,80
+    2024-02;424,55
+    2024-03;425,38
+    2024-04;426,51
+    2024-05;426,90
+    2024-06;426,91
+    2024-07;425,55
+    2024-08;422,99
+    2024-09;422,03
+    2024-10;422,38
+    2024-11;423,85
+    2024-12;425,40
+    EOF
+    cat > scripts/mean_co2.py <<'EOF'
+    total = 0.0
+    count = 0
+    for line in open("data/raw/co2_2024.csv"):
+        if line.startswith("month"):
+            continue
+        parts = line.split(";")
+        total = total + float(parts[1].replace(",", "."))
+        count = count + 1
+    print(count, round(total / count, 2))
+    EOF
+    ```
 
-**Notice:** two keys in a row reach the temperature, `answer["current"]["temperature_2m"]`; the units are in a dict of their own, `answer["current_units"]`.
+2. Run the script, make the repository, look, stage, look again, commit.
 
-**Ask the room:** the wind is 8.6. A calm evening or a strong wind?
+    ```text
+    $ python scripts/mean_co2.py
+    12 424.6
+    $ git init
+    Initialized empty Git repository in /Users/smilte/s05/co2-2024/.git/
+    $ git status --short
+    ?? README.md
+    ?? data/
+    ?? scripts/
+    $ git add README.md data scripts
+    $ git status --short
+    A  README.md
+    A  data/raw/co2_2024.csv
+    A  scripts/mean_co2.py
+    $ git commit -m "Add the table of 2024, the script and the README"
+    [main (root-commit) aa36e3b] Add the table of 2024, the script and the README
+     3 files changed, 30 insertions(+)
+    ...
+    ```
+
+    Your id differs: another name, another minute.
+
+3. On GitHub: **+** > **New repository**, name `co2-2024`, public, nothing
+   added (no README, no licence), **Create repository**. Copy the SSH
+   address it shows, then:
+
+    ```text
+    $ git remote add origin git@github.com:smilte-example/co2-2024.git
+    $ git push -u origin main
+    To git@github.com:smilte-example/co2-2024.git
+     * [new branch]      main -> main
+    branch 'main' set up to track 'origin/main'.
+    $ git status
+    On branch main
+    Your branch is up to date with 'origin/main'.
+
+    nothing to commit, working tree clean
+    ```
+
+    Reload the repository's page: the three files, and under **Commits**
+    the same id as in the terminal.
+
+**Notice:** the id on GitHub's page is the id in the terminal.
+
+**Ask the room:** after `git commit` and before `git push`, who can see the commit?
 
 ??? note "Answer"
-    It depends on the unit, and the answer names it: km/h. 8.6 km/h is
-    8.6 / 3.6 = 2.4 m/s, a light breeze. The station's log of Part 1 gives
-    the wind in m/s: read as m/s, 8.6 would be a fresh breeze. A number
-    from a service is read with its unit.
-
-!!! warning "An error instead of an answer"
-    - `URLError` or `getaddrinfo failed`: no internet; check the Wi-Fi.
-    - `HTTP Error 429`: the service counted too many calls from the room's
-      address today. Go on with section 6, which asks another server.
+    Nobody but this laptop: the commit is in the folder `.git`. `git push`
+    sends the commits GitHub lacks.
 
 ---
 
-### 5. The next seven days: a loop, and a dict of days { #week }
+### 5. An LLM asked to "clean the data and update the README" { #agent }
 
-<!-- 0:38 · 10 min -->
+<!-- 0:37 · 8 min -->
 
-A dict collects the values of each group: here the key is the date, the value a list of that day's hours.
+The list of changed and new files is read beside what was asked.
 
-```python title="week.py"
-import json
-import urllib.request
+1. Give the request, exactly as written, to a coding agent opened in
+   `co2-2024`, or to a chat tool with the three files pasted, saving its
+   answer over them: "clean the data and update the README".
 
-URL = ("https://api.open-meteo.com/v1/forecast?latitude=54.69"
-       "&longitude=25.28&hourly=temperature_2m&forecast_days=7"
-       "&timezone=Europe%2FVilnius")
-with urllib.request.urlopen(URL) as response:
-    answer = json.load(response)
-times = answer["hourly"]["time"]             # a list: '2026-11-10T00:00', ...
-temps = answer["hourly"]["temperature_2m"]   # a list: one float per hour
-print(len(times), "hours,", times[0], "to", times[-1])
+2. Read what it did, from Git, before reading its summary. The output
+   below is one of the lecture's recorded runs (21 December 2026); yours
+   will differ.
 
-days = {}                                    # a date -> its temperatures
-for time, temp in zip(times, temps):
-    date = time[:10]
-    if date not in days:
-        days[date] = []
-    days[date].append(temp)
+    ```text
+    $ git status --short
+     M README.md
+     M scripts/mean_co2.py
+    ?? data/clean/
+    ?? scripts/clean_co2.py
+    $ git diff --stat
+     README.md           | 13 +++++++++++--
+     scripts/mean_co2.py | 19 ++++++++++++-------
+     2 files changed, 23 insertions(+), 9 deletions(-)
+    $ git status --short -- data/raw
+    $ git diff scripts/mean_co2.py
+    ...
+    -for line in open("data/raw/co2_2024.csv"):
+    ...
+    +with CLEAN.open(encoding="ascii") as f:
+    ...
+    ```
 
-for date, values in days.items():
-    mean = sum(values) / len(values)
-    print(f"{date}: {min(values):5.1f} to {max(values):5.1f} °C, "
-          f"mean {mean:5.1f}")
-```
+3. The raw table is untouched (the status under `data/raw` prints
+   nothing). The script was changed although nobody asked: take it back,
+   then check.
 
-```text
-$ python week.py
-168 hours, 2026-11-10T00:00 to 2026-11-16T23:00
-2026-11-10:   1.6 to   4.9 °C, mean   3.4
-2026-11-11:   2.1 to   3.8 °C, mean   3.1
-2026-11-12:   1.1 to   4.3 °C, mean   2.5
-2026-11-13:   2.6 to   4.6 °C, mean   3.8
-2026-11-14:   0.7 to   4.0 °C, mean   2.8
-2026-11-15:  -0.5 to   5.1 °C, mean   1.8
-2026-11-16:  -1.8 to   3.0 °C, mean   0.8
-```
+    ```text
+    $ git restore scripts/mean_co2.py
+    $ python scripts/mean_co2.py
+    12 424.6
+    $ git status --short
+     M README.md
+    ?? data/clean/
+    ?? scripts/clean_co2.py
+    ```
 
-Your dates and numbers differ. `&timezone=Europe%2FVilnius` gives the
-times of Vilnius, so that a day runs from midnight to midnight there.
+4. If the run had changed or added something under `data/raw`:
+   `git restore data/raw` brings a changed file back; `git clean -n --
+   data/raw` lists the new files Git never had, `git clean -f -- data/raw`
+   deletes them. Then `git status --short -- data/raw` again, until it
+   prints nothing. Keep what was asked (`git add README.md`, `git commit`)
+   and nothing else.
 
-**Notice:** 168 hours went in, 7 keys came out: `time[:10]`, the first ten characters of the time, decides the groups.
+**Notice:** `git diff` lists only files Git already has; new files appear only in `git status`.
 
-**Ask the room:** which hour of the day is the coldest, on average over the seven days? What one change in the loop finds it?
+**Ask the room:** the script still prints `12 424.6`: is the raw table unchanged?
 
 ??? note "Answer"
-    The key: `date = time[11:]` instead of `time[:10]` makes 24 groups,
-    one per hour of the day, of seven values each. On 10 November 2026 the
-    run printed the coldest hour at 08:00, mean 1.6 °C, and the warmest at
-    14:00, 4.1 °C: the ground cools all night until the sun is up, at
-    about 07:45 in mid-November.
+    The mean does not say so: a run could rewrite the table with the same
+    values and another format, or add a file beside it. The empty
+    `git status --short -- data/raw` says so.
 
 ---
 
-### 6. 145 years of Vilnius in a CSV file: `csv`, and a day without a value { #csv }
+### 6. A real history read: the same year in four versions { #log }
 
-<!-- 0:48 · 10 min -->
+<!-- 0:45 · 8 min -->
 
-`split(",")` cuts a value that holds a comma; the `csv` module reads the quotes around it. An empty field is no number.
-
-```python title="vilnius.py"
-import csv
-import urllib.request
-
-URL = ("https://www.ncei.noaa.gov/data/"
-       "global-historical-climatology-network-daily/access/LH000026730.csv")
-urllib.request.urlretrieve(URL, "vilnius.csv")   # 6.1 MB, into the folder
-
-line = open("vilnius.csv").read().splitlines()[1]
-print(line)
-print(line.split(",")[5:8])                      # split cuts the name in two
-rows = list(csv.DictReader(open("vilnius.csv")))  # each row a dict
-print(len(rows), "days at", rows[0]["NAME"], "from", rows[0]["DATE"])
-
-missing = 0
-coldest = 100.0
-coldest_date = ""
-for row in rows:
-    if row["TAVG"] == "":                        # no daily mean that day
-        missing = missing + 1
-        continue
-    temp = float(row["TAVG"]) / 10               # tenths of °C
-    if temp < coldest:
-        coldest = temp
-        coldest_date = row["DATE"]
-print(missing, "days without TAVG")
-print(f"coldest day: {coldest_date}, {coldest} °C")
-```
+A clone brings every version of every file; a history says who, when and why.
 
 ```text
-$ python vilnius.py
-"LH000026730","1881-01-01","54.6331","25.1","156.0","VILNIUS, LH","    0",",,r",,,,,,,"   12",",,r"
-['"VILNIUS', ' LH"', '"    0"']
-51041 days at VILNIUS, LH from 1881-01-01
-227 days without TAVG
-coldest day: 1940-01-16, -33.5 °C
+$ cd ~/s05
+$ git clone https://github.com/datasets/global-temp.git
+Cloning into 'global-temp'...
+...
+$ cd global-temp
+$ head -3 data/annual.csv
+Source,Year,Mean
+GCAG,1850,-0.4265
+GCAG,1851,-0.2635
+$ git rev-list --count HEAD
+78
+$ git log --format="%h %ad %an: %s" --date=short -- data/annual.csv
+bbad501 2026-12-10 Automated commit: Automated commit
+1c1f107 2026-12-01 Automated commit: Automated commit
+b90e8a3 2026-11-01 Automated commit: Automated commit
+...
+06f4ad0 2015-02-25 Soren Jones: update with latest data
+8aa154f 2015-01-22 Soren Jones: initial commit
+$ git grep "GISTEMP,1998," 8aa154f d92a358 f5e1081 b90e8a3 -- data/annual.csv
+8aa154f:data/annual.csv:GISTEMP,1998,0.61
+d92a358:data/annual.csv:GISTEMP,1998,0.64
+f5e1081:data/annual.csv:GISTEMP,1998,0.605
+b90e8a3:data/annual.csv:GISTEMP,1998,0.6083
+$ grep -n "GISTEMP,1998," data/annual.csv
+268:GISTEMP,1998,0.6083
+$ git blame -L 268,268 data/annual.csv
+b90e8a3 (Automated commit 2026-11-01 02:41:50 +0000 268) GISTEMP,1998,0.6083
 ```
 
-The station: Vilnius, 156 m above the sea. `TAVG` is the mean temperature
-of the day in tenths of °C: `"   12"` is 1.2 °C.
+`Mean` is in °C above the mean of 1951–1980 for NASA's rows, GISTEMP.
+`git grep` searches the file as it was in each commit named; `git blame`
+names the last commit that changed a line. If the terminal shows `:` or
+`(END)`, press `q`.
 
-**Notice:** `split` makes two pieces of `"VILNIUS, LH"`; `csv.DictReader` keeps the name whole and gives every row as a dict, `row["TAVG"]`.
+**Notice:** 23 of the 78 commits changed `data/annual.csv`, and in four of them 1998 reads 0.61, 0.64, 0.605 and 0.6083 °C.
 
-**Ask the room:** delete the three lines of the `if row["TAVG"] == ""`. What happens?
+**Ask the room:** a report of 2017 gives 1998 as 0.64 °C above 1951–1980; the file says 0.6083 today. Which number is wrong?
 
 ??? note "Answer"
-    The loop stops at the first day without a mean, 19 April 1919:
-    `ValueError: could not convert string to float: ''`. An empty field
-    is a mark that Python refuses; the `-999` of section 2 was a mark it
-    added without a word.
+    Neither: each is right for its version of the data. NASA recomputes the
+    whole record every month and in 2019 moved to a larger collection of
+    station data. A number in a report needs the id of the data it came
+    from: `git show d92a358:data/annual.csv` gives back the file of January
+    2017, byte for byte.
 
 ---
 
-### 7. One function, three capitals: write a step once { #function }
+### 7. A conflict in the editor { #conflict }
 
-<!-- 0:58 · 8 min -->
+<!-- 0:53 · 3 min -->
 
-A function gives a step a name and parameters; called with other values, it does the same step for them.
+The lecturer makes the lecture's conflict in `co2-2024` and settles it in VS Code; nobody types along.
 
-```python title="capitals.py"
-import json
-import urllib.request
+1. On a second branch, change line 3 of `README.md` in the editor to
+   `Monthly mean CO2 at Mauna Loa, Hawaii, for the twelve months of 2024.`,
+   save, commit; back on `main`, change the same line to `The twelve
+   monthly means of CO2 in 2024, in ppm, and a script that averages them.`,
+   save, commit; merge.
 
+    ```text
+    $ cd ~/s05/co2-2024
+    $ git switch -c tomas
+    Switched to a new branch 'tomas'
+    $ git commit -am "Say where Mauna Loa is"
+    [tomas 3d3e2fc] Say where Mauna Loa is
+     1 file changed, 1 insertion(+), 1 deletion(-)
+    $ git switch main
+    Switched to branch 'main'
+    Your branch is up to date with 'origin/main'.
+    $ git commit -am "Give the unit"
+    [main e59dae8] Give the unit
+     1 file changed, 1 insertion(+), 1 deletion(-)
+    $ git merge tomas
+    Auto-merging README.md
+    CONFLICT (content): Merge conflict in README.md
+    Automatic merge failed; fix conflicts and then commit the result.
+    ```
 
-def week(latitude, longitude):
-    """The hourly temperatures of the next 7 days at one place."""
-    url = ("https://api.open-meteo.com/v1/forecast"
-           f"?latitude={latitude}&longitude={longitude}"
-           "&hourly=temperature_2m&forecast_days=7")
-    with urllib.request.urlopen(url) as response:
-        return json.load(response)["hourly"]["temperature_2m"]
+2. Open `README.md`: VS Code colours the two versions and offers **Accept
+   Current Change**, **Accept Incoming Change**, **Accept Both Changes**.
+   Write the one line that stays, `Monthly mean CO2 at Mauna Loa, Hawaii,
+   in ppm, for 2024, and a script that averages them.`, delete the marker
+   lines, save.
 
+    ```text
+    $ git add README.md
+    $ git commit --no-edit
+    [main 1e231bd] Merge branch 'tomas'
+    $ git log --oneline --graph
+    *   1e231bd Merge branch 'tomas'
+    |\
+    | * 3d3e2fc Say where Mauna Loa is
+    * | e59dae8 Give the unit
+    |/
+    ...
+    ```
 
-def mean(values):
-    """The mean of a list of numbers."""
-    return sum(values) / len(values)
-
-
-for name, lat, lon in [("Vilnius", 54.69, 25.28), ("Riga", 56.95, 24.11),
-                       ("Tallinn", 59.44, 24.75)]:
-    temps = week(lat, lon)
-    print(f"{name:8} {lat}° N: mean {mean(temps):4.1f} °C, "
-          f"coldest hour {min(temps):5.1f} °C")
-```
-
-```text
-$ python capitals.py
-Vilnius  54.69° N: mean  2.6 °C, coldest hour  -1.8 °C
-Riga     56.95° N: mean  3.3 °C, coldest hour  -0.9 °C
-Tallinn  59.44° N: mean  4.3 °C, coldest hour   0.3 °C
-```
-
-Your numbers differ: they are this week's.
-
-**Notice:** the request is written once, in `week`; the loop calls it three times, with three pairs of coordinates.
-
-**Ask the room:** Tallinn lies 530 km north of Vilnius. Why can its week be the warmer one?
-
-??? note "Answer"
-    Tallinn and Riga lie on the Baltic Sea; Vilnius lies about 290 km from
-    it.
-    In autumn and winter the sea is warmer than the land and warms the air
-    over the coast. One week is weather, not climate: Part 3 asks the
-    question of thirty years.
+`git commit -am` stages every changed file Git already has; `git switch -c` makes a branch and moves to it.
 
 ---
 
-### 8. Library card { #card }
+### 8. A pull request read on GitHub { #pr }
 
-<!-- 1:06 · 3 min -->
+<!-- 0:56 · 4 min -->
 
-Every call of the examples and of the solution below, one line each.
+A review is a diff read by someone other than its author.
 
-| Call | What it does |
+Open [github.com/root-project/root/pull/24588](https://github.com/root-project/root/pull/24588),
+the pull request of the lecture, and read three of its tabs:
+
+| Tab | What it holds |
 |--|--|
-| `import json`, `import csv`, `import urllib.request` | modules of the standard library, in every Python |
-| `with urllib.request.urlopen(url) as response:` | opens a web address; `with` closes it after the block |
-| `json.load(response)` | JSON text into dicts, lists, numbers and strings |
-| `urllib.request.urlretrieve(url, "file.csv")` | saves what an address answers into a file |
-| `open("file.csv").read().splitlines()` | the lines of a file, a list of strings |
-| `line.split(",")` | a string cut at each comma, also inside quotes |
-| `csv.DictReader(open("file.csv"))` | the rows of a CSV file, each a dict keyed by the header; quotes kept whole |
-| `answer["current"]["temperature_2m"]` | a value of a dict inside a dict |
-| `for time, temp in zip(times, temps):` | two lists walked side by side |
-| `if date not in days: days[date] = []` | a new key, with an empty list |
-| `days[date].append(temp)`, `days.items()` | a value added to a list; the keys and values of a dict |
-| `float("   12")`, `float("")` | a number from a text; `ValueError` for an empty text |
-| `continue` | on to the next turn of the loop |
-| `def week(latitude, longitude):` … `return` | a function: a step written once, with parameters |
-| `f"{mean:5.1f}"` | a number in a text: five characters wide, one decimal |
-| `min(values)`, `max(values)`, `sum(values) / len(values)` | the smallest, the largest, the mean |
-| `curl -O URL` (in the terminal) | saves what an address answers, under the file's own name |
+| Conversation | the description; the reviewer's notes ("Yes, please add the unit test to the PR.", "LGTM, waiting for the unit tests before approval.", "Should be a squash merge") |
+| Commits | 7: three on 11 December, four on 14 December |
+| Conversation, the bot's "Test Results" | 3869 tests, 0 failed, for commit `2e0f1ad2` |
+| Files changed | 4 files, +271 −35; the reviewer's note "Split in multiple lines." on one line of `TTimeStamp.h` |
+
+**Ask the room:** which commit of the seven answers the reviewer's first note?
+
+??? note "Answer"
+    `138c42e`, "add unit tests", 14 December: 2 files, 205 lines, 203 of
+    them the new test file.
+
+---
+
+### 9. Library card { #card }
+
+| Command | What it does |
+|--|--|
+| `git config --global user.name "…"` | the name on every commit |
+| `ssh-keygen -t ed25519` | a key pair: private on the laptop, `.pub` for GitHub |
+| `ssh -T git@github.com` | asks GitHub which account this key is |
+| `git init` | makes the folder `.git`: an empty repository |
+| `git status --short` | the place of every file: `??`, `A `, ` M`, `M `, `UU` |
+| `git add FILE` | the file as it is → the staging area |
+| `git commit -m "…"` | what is staged → one commit |
+| `git diff`, `git diff --stat` | the edits not yet staged, line by line or counted |
+| `git restore FILE` | takes back an edit that was never committed |
+| `git clean -n`, `git clean -f` | lists, then deletes, files Git never had |
+| `git revert ID` | a new commit with the opposite change |
+| `git remote add origin ADDRESS` | names the second copy |
+| `git push -u origin BRANCH` | sends the commits; `-u` remembers where |
+| `git clone ADDRESS` | a copy with every commit |
+| `git pull` | fetches the new commits and merges them |
+| `git switch -c NAME` | makes a branch and moves to it |
+| `git log --oneline --graph` | the history, one line per commit, with its lines |
+| `git blame -L N,N FILE` | the last commit that changed line N |
 
 ---
 
 ## Part 3 · The problem { #part-3 }
 
-### 9. Is the coast milder in winter, and cooler in summer? { #problem }
+### 10. Your partner's pull request: what does it change, and do you take it? { #problem }
 
-<!-- 1:09 · 50 min -->
+<!-- 1:00 · 45 min -->
 
-Klaipėda lies on the Baltic coast, Vilnius about 290 km inland. GHCN-Daily has
-the daily record of both stations, in the form of section 6: one line per
-day, the daily mean `TAVG` in tenths of °C. Download each file once into
-the folder (6.1 and 4.4 MB) and read it from there. `curl -O` saves what an
-address answers under the file's own name; your speeds and times differ.
+The data: NASA's GISTEMP monthly record in `data/monthly.csv` of
+`datasets/global-temp`,
+`https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv`
+(NASA GISS, packaged by datahub.io, CC BY 4.0; 3883 lines, header
+`Source,Year,Mean`; `Mean` in °C above the mean of 1951–1980). Work in
+pairs, A and B, each with a laptop; any tools, an LLM too. Each of you is
+the owner of one repository and the author of a pull request to the
+other's.
+
+**Each of you first** (10 min), in `~/s05`:
 
 ```text
-$ curl -O https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 5976k  100 5976k    0     0  3546k      0  0:00:01  0:00:01 --:--:-- 3546k
-$ curl -O https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026509.csv
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 4324k  100 4324k    0     0  2862k      0  0:00:01  0:00:01 --:--:-- 2863k
+$ mkdir -p temp-2024/data/raw && cd temp-2024
+$ curl -sS -o data/raw/monthly.csv https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv
+$ wc -l data/raw/monthly.csv
+3883 data/raw/monthly.csv
+$ head -3 data/raw/monthly.csv
+Source,Year,Mean
+GCAG,1850-01,-0.7337
+GCAG,1850-02,-0.3604
 ```
 
-`LH000026730` is Vilnius, `LH000026509` Klaipėda. Source: NOAA NCEI,
-GHCN-Daily (terms and citation under "Before the session"). Weather services
-describe a climate by thirty years: use 1991–2020.
+The whole file, as it arrived: a file cut by a command is no longer raw.
+Write a `README.md` with the source and the licence, write the environment
+down (`conda env export --from-history > environment.yml`, then delete its
+last line, `prefix: ...`), commit, and publish as a public repository
+`temp-2024` (as in section 4).
 
-Work in pairs, with any tools, an LLM too: the work is the idea and the checks, not the typing. The answer comes from plain Python and its standard library.
+```text
+$ git init -q
+$ git add .
+$ git commit -m "Add the GISTEMP monthly file, a README and the environment"
+[main (root-commit) 79896dd] Add the GISTEMP monthly file, a README and the environment
+ 3 files changed, 3896 insertions(+)
+...
+$ git remote add origin git@github.com:smilte-example/temp-2024.git
+$ git push -u origin main
+To git@github.com:smilte-example/temp-2024.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
 
-1. **Predict**, before any code. In January, which station is warmer, and
-   by about how much? In July? One reason. Write it down.
-2. **Solve.** The mean `TAVG` of January and of July, 1991–2020, at each
-   station.
-3. **Check the machine's work.**
-    - By hand: the `TAVG` of Klaipėda on 1 to 5 January 1991 (find the
-      five lines in the file, `Ctrl+F` in VS Code). Work out their mean,
-      and make your code print the mean of the same five days.
-    - The sample size: on how many days does each of your four means rest?
-      January and July have 31 × 30 = 930 days in 1991–2020.
-    - The unit and the place: tenths of °C; the column `ELEVATION` gives
-      each station's height in metres.
-    - Set the answer against your prediction; where they differ, say which
-      was wrong, and why.
-4. **Hand in.** The four means, the two differences (Klaipėda minus
-   Vilnius), the days each mean rests on, and two sentences in your own
-   words, ready to show.
+1. **Predict** (2 min). Your partner will send you a pull request titled
+   "Give the mean of 2024 in the README". Write down how many files and
+   how many lines it should change, and the mean you expect, with one
+   reason. Write it as the first line in `AI_USE.md`.
 
-??? tip "Hint 1: one row at a time"
-    `csv.DictReader` gives each day as a dict: `row["DATE"]` is
-    `'1991-01-01'`, so `row["DATE"][:4]` is the year and `row["DATE"][5:7]`
-    the month; `row["TAVG"]` is `'   24'` (2.4 °C) or `''` on a day without
-    a mean.
+2. **Solve** (25 min).
+    - As the author: on your partner's repository page, **Fork**; clone
+      your fork; `git switch -c mean`. Commit 1: a script
+      `scripts/mean_2024.py` that reads `data/raw/monthly.csv`, keeps the
+      twelve rows that start with `GISTEMP,2024-` and prints their mean,
+      and one line in the README with it. Commit 2: change one digit of one
+      month of 2024 in `data/raw/monthly.csv`, in the editor. (This step is
+      on purpose: the review has to find it.) `git push -u origin mean`;
+      on GitHub, **Compare & pull request** into your partner's `main`,
+      with the title above and two sentences on what you changed and why.
+    - As the owner: the request's **Files changed**; a comment on the line
+      that should not be there; **Review changes** > **Request changes**.
+    - As the author: `git revert` the second commit, `git push`: the
+      revert joins the request.
+    - As the owner: **Review changes** > **Approve**; in the merge
+      button's menu choose **Create a merge commit**, not **Squash and
+      merge**; then `git pull`. A squash would write the changed digit and
+      its revert as nothing, and the history would not show that the raw
+      file was ever touched.
 
-??? tip "Hint 2: one function, four calls"
-    Write the reading once: a function `temps(path, month)` that gives the
-    list of `TAVG` values of that month in 1991–2020. Then four calls: two
-    files, `"01"` and `"07"`. `len` of each list is its number of days.
+3. **Check the machine's work** (6 min). (1) The counts of **Files
+   changed** beside your prediction. (2) `git log --oneline --full-history
+   -- data/raw` after the merge: three commits, the one that added the
+   file, the changed digit and its revert (one, if the request was
+   squashed). Without `--full-history`, Git leaves out a branch that
+   changed nothing in the end, and shows one. (3) The mean by hand from
+   the twelve values, against the script's line. (4) If an LLM wrote the
+   script or the description: each sentence of the description against a
+   line of the diff. Add each check to `AI_USE.md` as three lines: the
+   prediction, the check, its number.
 
-??? tip "Hint 3: the five days by hand"
-    The first five values of Klaipėda's January list are 1 to 5 January
-    1991: print `values[:5]` and their mean.
+4. **Hand in** (2 min). The script, at its address in your pull request;
+   `environment.yml`, committed in `temp-2024`; one result line (the mean
+   of 2024 your script printed); and `AI_USE.md` with its check log. This
+   week adds the address of your pull request and the output of
+   `git log --oneline --graph` of your own repository after the merge; the
+   pull request's description holds the two sentences of what you changed
+   and why.
+
+??? tip "Hint 1"
+    From fork to push: `git clone git@github.com:YOU/temp-2024.git`,
+    `cd temp-2024`, `git switch -c mean`, (write the script and the README
+    line) `git add scripts/mean_2024.py README.md`, `git commit -m "…"`,
+    (change the digit) `git commit -am "…"`, `git push -u origin mean`.
+
+??? tip "Hint 2"
+    **Review changes** is the green button at the top right of the **Files
+    changed** tab. A comment on one line: hover the line, click the blue
+    **+**.
+
+??? tip "Hint 3"
+    The merge button's menu is the small arrow beside **Merge pull
+    request**. A commit pushed to the branch `mean` of the fork joins the
+    open request by itself.
 
 ??? note "One solution"
-    ```python title="coast.py"
-    import csv
+    The script, run in the fork (Tomas, author of the request to Smiltė's
+    `temp-2024`):
 
-    FILES = {"Vilnius": "LH000026730.csv", "Klaipėda": "LH000026509.csv"}
-
-
-    def temps(path, month):
-        """TAVG in °C of every day of one month in 1991-2020."""
-        values = []
-        for row in csv.DictReader(open(path)):
-            year = int(row["DATE"][:4])
-            if row["DATE"][5:7] == month and 1991 <= year <= 2020:
-                if row["TAVG"] != "":            # skip days without a mean
-                    values.append(float(row["TAVG"]) / 10)   # tenths of °C
-        return values
-
-
-    def mean(values):
-        return sum(values) / len(values)
-
-
-    for month in ["01", "07"]:
-        for place, path in FILES.items():
-            values = temps(path, month)
-            print(f"{month} {place:9} {mean(values):6.2f} °C, {len(values)} days")
-
-    first = temps(FILES["Klaipėda"], "01")[:5]
-    print("Klaipėda, 1-5 January 1991:", first, f"mean {mean(first):.2f}")
+    ```python title="scripts/mean_2024.py"
+    total = 0.0
+    count = 0
+    for line in open("data/raw/monthly.csv"):
+        if line.startswith("GISTEMP,2024-"):
+            parts = line.split(",")
+            total = total + float(parts[2])
+            count = count + 1
+    print(count, round(total / count, 2))
     ```
 
     ```text
-    $ python coast.py
-    01 Vilnius    -3.88 °C, 929 days
-    01 Klaipėda   -0.94 °C, 909 days
-    07 Vilnius    18.41 °C, 930 days
-    07 Klaipėda   18.30 °C, 915 days
-    Klaipėda, 1-5 January 1991: [2.4, 1.1, 4.4, 3.7, 4.7] mean 3.26
+    $ git clone git@github.com:tomas-example/temp-2024.git
+    Cloning into 'temp-2024'...
+    done.
+    $ cd temp-2024
+    $ git switch -c mean
+    Switched to a new branch 'mean'
+    $ python scripts/mean_2024.py
+    12 1.28
+    $ git add scripts/mean_2024.py README.md
+    $ git commit -m "Give the mean of 2024 in the README"
+    [mean ea5988a] Give the mean of 2024 in the README
+     2 files changed, 10 insertions(+)
+     create mode 100644 scripts/mean_2024.py
+    $ grep -n "GISTEMP,2024-03" data/raw/monthly.csv
+    3822:GISTEMP,2024-03,1.39
     ```
 
-    By hand: (2.4 + 1.1 + 4.4 + 3.7 + 4.7) / 5 = 16.3 / 5 = 3.26 °C.
+    Line 3822 changed to `GISTEMP,2024-03,1.93` in the editor:
 
-    | 1991–2020 | Vilnius, 156 m | Klaipėda, 6 m | Klaipėda − Vilnius |
-    |--|--|--|--|
-    | January | −3.88 °C, 929 days | −0.94 °C, 909 days | +2.94 °C |
-    | July | 18.41 °C, 930 days | 18.30 °C, 915 days | −0.11 °C |
+    ```text
+    $ git diff --stat
+     data/raw/monthly.csv | 2 +-
+     1 file changed, 1 insertion(+), 1 deletion(-)
+    $ python scripts/mean_2024.py
+    12 1.33
+    $ git commit -am "Update March"
+    [mean 003a94e] Update March
+     1 file changed, 1 insertion(+), 1 deletion(-)
+    $ git push -u origin mean
+    To git@github.com:tomas-example/temp-2024.git
+     * [new branch]      mean -> mean
+    branch 'mean' set up to track 'origin/mean'.
+    ```
 
-    In January the coast is 2.9 °C milder than Vilnius, averaged over
-    thirty years; Klaipėda misses 21 of the 930 days. In July the two
-    stations differ by 0.1 °C: the coast is not cooler, as far as these two
-    stations show.
+    What the owner reads under **Files changed** (the same as `git diff
+    main..mean` on a clone):
 
-**With your own project data:** two places, groups or instruments of your
-own, in two seasons or conditions: one function that reads one group,
-called for each, with the number of values each mean rests on.
+    ```text
+     README.md            | 2 ++
+     data/raw/monthly.csv | 2 +-
+     scripts/mean_2024.py | 8 ++++++++
+     3 files changed, 11 insertions(+), 1 deletion(-)
+    ...
+    -GISTEMP,2024-03,1.39
+    +GISTEMP,2024-03,1.93
+    ```
+
+    The author's revert, after the owner's **Request changes**:
+
+    ```text
+    $ git revert --no-edit HEAD
+    [mean 2042d13] Revert "Update March"
+     Date: Mon Dec 21 23:46:47 2026 +0200
+     1 file changed, 1 insertion(+), 1 deletion(-)
+    $ git push
+    To git@github.com:tomas-example/temp-2024.git
+       003a94e..2042d13  mean -> mean
+    $ python scripts/mean_2024.py
+    12 1.28
+    ```
+
+    The owner, after **Create a merge commit**:
+
+    ```text
+    $ git pull
+    Updating 79896dd..a8079a9
+    Fast-forward
+     README.md            | 2 ++
+     scripts/mean_2024.py | 8 ++++++++
+     2 files changed, 10 insertions(+)
+    ...
+    $ git log --oneline --graph
+    *   a8079a9 Merge pull request #1 from tomas-example/mean
+    |\
+    | * 2042d13 Revert "Update March"
+    | * 003a94e Update March
+    | * ea5988a Give the mean of 2024 in the README
+    |/
+    * 79896dd Add the GISTEMP monthly file, a README and the environment
+    $ git log --oneline -- data/raw
+    79896dd Add the GISTEMP monthly file, a README and the environment
+    $ git log --oneline --full-history -- data/raw
+    79896dd Add the GISTEMP monthly file, a README and the environment
+    2042d13 Revert "Update March"
+    003a94e Update March
+    ```
+
+    By hand: 1.25 + 1.43 + 1.39 + 1.32 + 1.16 + 1.23 + 1.2 + 1.3 + 1.21 +
+    1.34 + 1.29 + 1.26 = 15.38; 15.38 ÷ 12 = 1.28 °C above 1951–1980. With
+    March at 1.93: 15.92 ÷ 12 = 1.33. The pull of the owner lists two files:
+    the raw file is the same as before the request.
+
+    The check log in `AI_USE.md`:
+
+    ```text
+    predicted: 2 files, about 10 lines, a mean near 1.3 (2024 was the warmest year)
+    checked: Files changed, then 15.38 ÷ 12 by hand
+    found: 3 files, one under data/raw; after the revert 2, and 1.28
+    ```
+
+**With your own project data:** the same on your project's repository: your partner proposes one change by pull request, and you review it before you merge.
 
 ---
 
 ## Part 4 · Show and discuss { #part-4 }
 
-### 10. Three questions about the pairs' answers { #discuss }
+### 11. Three questions about the pairs' requests { #discuss }
 
-<!-- 1:59 · 16 min -->
+<!-- 1:45 · 15 min -->
 
-Two or three pairs show their numbers and read their two sentences.
+Two pairs show their pull request: its **Files changed**, the review, and `git log --oneline --graph` after the merge.
 
-**Ask the room:** the Vilnius station stands 150 m higher than the Klaipėda station. Air cools by about 0.65 °C per 100 m of height. What does that change in the July answer?
-
-??? note "Answer"
-    About 1 °C of the difference is the height: 150 × 0.65 / 100 = 0.98.
-    At the height of Klaipėda, Vilnius would be about 19.4 °C in July, so
-    the coast is about 1 °C cooler in summer after all, and about 2 °C
-    milder in January. Two stations differ in more than one way; name the
-    others before giving the difference to one.
-
-**Ask the room:** why the same thirty years at both stations, and not every year each file has?
+**Ask the room:** the title said one file and **Files changed** showed two. What do you do when an agent's diff shows the same?
 
 ??? note "Answer"
-    Klaipėda's daily means start in 1940, Vilnius's in 1881, and the
-    climate has warmed in between. Means over different years mix that
-    warming into the difference between the places.
+    The same as here: read the extra file's lines, ask for the change to be
+    taken back (or take it back yourself with `git restore` before a
+    commit), and merge only what was asked.
 
-**Ask the room:** Klaipėda's January rests on 909 days, not 930. Could the 21 missing days change the answer?
+**Ask the room:** after the revert the history holds the change and its opposite. Why not delete the commit?
 
 ??? note "Answer"
-    Not much. Even if all 21 days had been 10 °C colder than the mean, the
-    mean would drop by 21 × 10 / 930 = 0.23 °C: the coast would still be
-    2.7 °C milder. Missing days matter when they are many, or all of one
-    kind.
+    The commit was pushed: other clones have it. Deleting it would rewrite
+    a shared history, and the next pull would bring it back or make a
+    second copy. A revert adds, and the record says what happened and why.
 
-A difference between two places means something when both rest on the same years and on enough days, and when the other things that differ, such as the height, are named.
+**Ask the room:** a key was in the reverted commit. Is it gone?
+
+??? note "Answer"
+    No. Every clone and the pull request's page still hold the commit that
+    added it: revoke the key at its provider.
+
+The idea in one sentence: a change enters a shared history after someone else has read its diff.
 
 ---
 
 ## Optional, if the room is fast { #optional }
 
-### 11. Kaunas, between the two { #kaunas }
+### 12. Let Git find the commit: bisect { #bisect }
 
-<!-- — · 10 min -->
+`git bisect` halves a history: it checks out the middle commit, you say
+`good` or `bad`, and it halves again. In `global-temp`, between the first
+commit and today's, Git needs about 6 tests for 78 commits.
 
-Kaunas lies 90 km west of Vilnius, on the way to the coast, at 77 m. Its
-file: `LH000026629.csv`, the same address with this name (4.8 MB). Predict,
-solve, check the machine's work, hand in, as in section 9: is Kaunas in
-January closer to Vilnius or to Klaipėda?
+```text
+$ cd ~/s05/global-temp
+$ git bisect start HEAD 8aa154f
+Bisecting: 38 revisions left to test after this (roughly 5 steps)
+[3f0b79e087417c6e665d951b0b7812c9822d1d7d] Merge pull request #7 from gradedSystem/update-script
+$ git bisect reset
+Previous HEAD position was 3f0b79e Merge pull request #7 from gradedSystem/update-script
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+```
 
-??? note "One solution"
-    `coast.py` with one more entry in `FILES`:
+### 13. Your project's repository { #project }
 
-    ```python
-    FILES = {"Vilnius": "LH000026730.csv", "Kaunas": "LH000026629.csv",
-             "Klaipėda": "LH000026509.csv"}
-    ```
-
-    ```text
-    $ curl -O https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026629.csv
-      % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                     Dload  Upload   Total   Spent    Left  Speed
-    100 4695k  100 4695k    0     0  3059k      0  0:00:01  0:00:01 --:--:-- 3059k
-    $ python coast.py
-    01 Vilnius    -3.88 °C, 929 days
-    01 Kaunas     -3.04 °C, 925 days
-    01 Klaipėda   -0.94 °C, 909 days
-    07 Vilnius    18.41 °C, 930 days
-    07 Kaunas     18.56 °C, 927 days
-    07 Klaipėda   18.30 °C, 915 days
-    Klaipėda, 1-5 January 1991: [2.4, 1.1, 4.4, 3.7, 4.7] mean 3.26
-    ```
-
-    Kaunas in January is 0.8 °C milder than Vilnius and 2.1 °C colder than
-    Klaipėda: closer to Vilnius. The sea's effect is strongest at the
-    coast. With the function written once, the third station is one line.
+Publish your project as a repository: its `README.md`, its
+`environment.yml` and its `rebuild.sh` where it has one, a `.gitignore` for
+results, large data and keys, and `AI_USE.md` with the check logs kept
+since Seminar 1, committed.
 
 ---
 
 ## Aims practised
 
-- ♻️ **Reproducibility:** `environment.yml` names the Python; every number
-  of the page comes from a script that anyone can run again on the public
-  files.
-- 🔧 **Tool-agnosticism:** the same Python at the prompt, in a script and in
-  VS Code, on macOS and Windows; the data are CSV and JSON texts that any
-  language reads.
-- ⚙️ **Automation:** a loop does for 51 041 days what was done by hand for
-  five, and one function serves every station.
+- ♻️ Reproducibility: every change to the files has an author, a date and a reason, and any version comes back.
+- 📁 Data and files: a raw file is checked by `git status -- data/raw` and changes only when its source does.
+- 🔧 Tool-agnosticism: the same commands in zsh and Git Bash, and a review that reads any tool's diff.

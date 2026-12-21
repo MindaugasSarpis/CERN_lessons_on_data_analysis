@@ -25,10 +25,10 @@
   "brief": "docs/superpowers/specs/2027-briefs/P6-06-algorithms-and-data-structures.md",
   "data": {
    "airports": {
-    "bytes": 12785388,
+    "bytes": 12791109,
     "file": "airports.csv",
     "licence": "OurAirports, https://ourairports.com/data/: \"All data is released to the Public Domain, and comes with no guarantee of accuracy or fitness for use.\" (read 17 Dec 2026)",
-    "sha256": "59d6dd5e2caf6c7fe6ef44d7d61b2d8f5d98698cf3f9879437e55631a95b262e",
+    "sha256": "5f4bdad6f2efd9f188621b24601785694409fca297d22d5e0b14cb5a34dbbe2a",
     "url": "https://davidmegginson.github.io/ourairports-data/airports.csv"
    },
    "countries": {
@@ -186,25 +186,25 @@
  "airports_all_pairs": {
   "agrees": true,
   "brief": [
-   3745494525,
+   3748437820,
    "3.75e+09"
   ],
   "how": "86 551 × 86 550 / 2",
   "unit": "distances",
   "value": [
-   3745494525,
+   3748437820,
    "3.75e+09"
   ]
  },
  "airports_elev_empty": {
-  "agrees": true,
+  "agrees": false,
   "brief": 15066,
   "how": "elevation_ft empty",
   "unit": "rows",
-  "value": 15066
+  "value": 15094
  },
  "airports_rows_cols": {
-  "agrees": true,
+  "agrees": false,
   "brief": [
    86551,
    19
@@ -212,7 +212,7 @@
   "how": "csv.DictReader",
   "unit": "[rows, columns]",
   "value": [
-   86551,
+   86585,
    19
   ]
  },

@@ -1,40 +1,40 @@
 {
  "_about": {
   "deck": "05-git-and-github",
-  "checked_on": "2026-12-17",
+  "checked_on": "2026-12-21",
   "script": "figures/src/data2027/p5_05_git_and_github.py",
-  "cache": "~/claude_sessions/data-cache/course2027/p5",
+  "cache": "~/claude_sessions/data-cache/course2027/p5/2026-12-21",
   "git": "2.56.1",
   "python": "3.14.4"
  },
  "root.tip": {
-  "value": "3f091be2807a638b211e9d89a5ba823a3903884e",
+  "value": "eaa32b1fecb69ac0d4168b1790a3ec39ae1c8e3b",
   "unit": "commit id",
-  "how": "the master tip the clone of 17 Dec 2026 holds; every count is at this commit",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "how": "the master tip the clone of 21 Dec 2026 holds; every count is at this commit",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
-  "quote": "3f091be280 2026-12-16T23:02:56+01:00 [RF] Use per-event mistag rates in batched RooBMixDecay"
+  "quote": "eaa32b1fec 2026-12-21T12:59:14+01:00 [ci][wheels] Skip rf621 tutorial, Clad is not enabled in the wheels"
  },
  "root.commits_master": {
-  "value": 99811,
+  "value": 99890,
   "unit": "commits",
   "how": "git rev-list --count <tip>",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": 99811
  },
  "root.tip_committed": {
-  "value": "2026-12-16T23:02:56+01:00",
+  "value": "2026-12-21T12:59:14+01:00",
   "unit": "ISO date",
   "how": "committer date of the tip",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.first_commit.id": {
   "value": "16d6408",
   "unit": "short id",
   "how": "the root commit (no parent) of master",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "16d6408"
  },
@@ -42,7 +42,7 @@
   "value": "2000-05-16T17:00:58Z",
   "unit": "ISO date, UTC",
   "how": "author date of the root commit",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "2000-05-16T17:00:58"
  },
@@ -50,7 +50,7 @@
   "value": "Unknown Author",
   "unit": "",
   "how": "author name of the root commit",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "Unknown Author"
  },
@@ -58,7 +58,7 @@
   "value": "New repository initialized by cvs2svn.",
   "unit": "",
   "how": "subject of the root commit",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "New repository initialized by cvs2svn."
  },
@@ -66,7 +66,7 @@
   "value": "16d6408876 2000-05-16 Unknown Author: New repository initialized by cvs2svn.",
   "unit": "",
   "how": "git log --reverse --format=\"%h %ad %an: %s\" --date=short | head -1 (Git 2.56.1)",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "16d6408 2000-05-16 Unknown Author: New repository initialized by cvs2svn."
  },
@@ -74,13 +74,13 @@
   "value": 2,
   "unit": "commits without a parent",
   "how": "git rev-list --max-parents=0 <tip>",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
- "root.days_first_to_2026-12-16": {
-  "value": 9710,
+ "root.days_first_to_tip": {
+  "value": 9715,
   "unit": "days",
-  "how": "16 Dec 2026 minus 16 May 2000",
+  "how": "2026-12-21 (the tip's commit date) minus 16 May 2000",
   "source": "calendar",
   "status": "computed",
   "brief": 9710
@@ -102,7 +102,7 @@
   "brief": 26
  },
  "root.github_size_kib": {
-  "value": 1603028,
+  "value": 1603993,
   "unit": "KiB (GitHub's `size`)",
   "how": "repos/root-project/root, field size",
   "source": "https://api.github.com/repos/root-project/root",
@@ -117,7 +117,7 @@
   "brief": 1.6
  },
  "root.forks": {
-  "value": 1645,
+  "value": 1653,
   "unit": "forks",
   "how": "repos/root-project/root, forks_count",
   "source": "https://api.github.com/repos/root-project/root",
@@ -135,13 +135,13 @@
   "value": "LGPL-2.1-or-later",
   "unit": "",
   "how": "the file LICENSE at the tip, lines 2 to 4",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "quote": "modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.",
   "brief": "LGPL 2.1 or later"
  },
  "root.contributors_with_anonymous": {
-  "value": 718,
+  "value": 720,
   "unit": "entries",
   "how": "repos/root-project/root/contributors?anon=1, all pages counted",
   "source": "https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N",
@@ -149,14 +149,14 @@
   "brief": 718
  },
  "root.contributors_accounts": {
-  "value": 320,
+  "value": 321,
   "unit": "GitHub accounts",
   "how": "the same list, type User or Bot",
   "source": "https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N",
   "status": "computed"
  },
  "root.contributors_anonymous": {
-  "value": 398,
+  "value": 399,
   "unit": "entries",
   "how": "the same list, type Anonymous (e-mail addresses GitHub links to no account; one person can appear more than once)",
   "source": "https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N",
@@ -166,14 +166,14 @@
   "value": "cc20cb7f84fae10b9cbf67d9c2459b105a0d3270",
   "unit": "commit id",
   "how": "git log -1 --format=%H",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.cc20cb7.parent": {
   "value": "25e9e46",
   "unit": "short id",
   "how": "its one parent",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "25e9e46"
  },
@@ -181,7 +181,7 @@
   "value": 1,
   "unit": "parents",
   "how": "count of %P",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": 1
  },
@@ -189,7 +189,7 @@
   "value": "Robert Hatcher",
   "unit": "",
   "how": "%an",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "Robert Hatcher"
  },
@@ -197,7 +197,7 @@
   "value": "GitHub",
   "unit": "",
   "how": "%cn",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "GitHub"
  },
@@ -205,14 +205,14 @@
   "value": "2026-12-15T04:12:27-06:00",
   "unit": "ISO date with zone",
   "how": "%aI: the zone git show prints",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.cc20cb7.author_date_utc": {
   "value": "2026-12-15 10:12:27",
   "unit": "UTC",
   "how": "%aI converted to UTC",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "2026-12-15 10:12:27"
  },
@@ -220,7 +220,7 @@
   "value": "Date:   Tue Dec 15 04:12:27 2026 -0600",
   "unit": "",
   "how": "git show --stat cc20cb7, Git 2.56.1",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "Date:   Tue Dec 15 10:12:27 2026"
  },
@@ -235,7 +235,7 @@
   ],
   "unit": "lines",
   "how": "%B",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.cc20cb7.stat": {
@@ -248,7 +248,7 @@
   ],
   "unit": "lines",
   "how": "git show --stat cc20cb7",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.cc20cb7.numstat": {
@@ -272,7 +272,7 @@
   },
   "unit": "[insertions, deletions] per file",
   "how": "git show --numstat",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": {
    "core/base/inc/TTimeStamp.h": [
@@ -297,7 +297,7 @@
   "value": 4,
   "unit": "files",
   "how": "numstat rows",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": 4
  },
@@ -305,7 +305,7 @@
   "value": 271,
   "unit": "lines",
   "how": "sum of numstat",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": 271
  },
@@ -313,7 +313,7 @@
   "value": 35,
   "unit": "lines",
   "how": "sum of numstat",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": 35
  },
@@ -325,7 +325,7 @@
   },
   "unit": "",
   "how": "git log --oneline -1 cc20cb7 on the clones (Git picks the width of the short id from the number of objects)",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "cc20cb7 [core] Fix Y2038 overflow in TTimeStamp"
  },
@@ -333,7 +333,7 @@
   "value": "   Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)",
   "unit": "",
   "how": "line 55 at cc20cb7",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "   Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)"
  },
@@ -341,7 +341,7 @@
   "value": "   Int_t  fSec;      // seconds",
   "unit": "",
   "how": "line 55 at 25e9e46",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "   Int_t  fSec;      // seconds"
  },
@@ -349,7 +349,7 @@
   "value": "// Author: R. Hatcher   30/9/2001",
   "unit": "",
   "how": "line 2 at cc20cb7",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "// Author: R. Hatcher   30/9/2001"
  },
@@ -369,7 +369,7 @@
   ],
   "unit": "lines",
   "how": "git diff 25e9e46 cc20cb7 -- TTimeStamp.h, the first block",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.TTimeStamp.first_hunk_removed_added": {
@@ -379,7 +379,7 @@
   ],
   "unit": "[removed, added]",
   "how": "lines of the first block starting - and +",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": [
    2,
@@ -390,7 +390,7 @@
   "value": 14,
   "unit": "commits",
   "how": "git log <tip> -- core/base/inc/TTimeStamp.h",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": 14
  },
@@ -398,7 +398,7 @@
   "value": "2008-04-03",
   "unit": "date",
   "how": "the oldest of them",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "2008-04-03"
  },
@@ -406,14 +406,14 @@
   "value": 38,
   "unit": "commits",
   "how": "git log --follow <tip> -- core/base/inc/TTimeStamp.h",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.blame_line55": {
   "value": "cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)",
   "unit": "",
   "how": "git blame -L 55,55 <tip> -- core/base/inc/TTimeStamp.h (Git 2.56.1, blobless clone)",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "cc20cb7… (Robert Hatcher 2026-12-15 … 55) Long64_t fSec; …"
  },
@@ -421,14 +421,14 @@
   "value": "cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)",
   "unit": "",
   "how": "the same on the full clone",
-  "source": "full bare clone of master, 3f091be280",
+  "source": "full bare clone of master, eaa32b1fec",
   "status": "computed"
  },
  "root.blame_line55_before": {
   "value": "be442dcd8c base/inc/TTimeStamp.h (Rene Brun 2005-06-22 20:18:12 +0000 55)    Int_t  fSec;      // seconds",
   "unit": "",
   "how": "git blame -L 55,55 25e9e46: who last wrote `Int_t  fSec` before cc20cb7",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.pr.branch_commits": {
@@ -514,14 +514,14 @@
   ],
   "unit": "commits",
   "how": "git log --reverse refs/pull/24588/head ^master (times in UTC)",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 plus refs/pull/24588/head",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec plus refs/pull/24588/head",
   "status": "computed"
  },
  "root.pr.branch_count": {
   "value": 7,
   "unit": "commits",
   "how": "rows of the list above",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": 7
  },
@@ -529,7 +529,7 @@
   "value": "2e0f1ad parents f8dd03b 0769ce4",
   "unit": "",
   "how": "the one commit with two parents on the branch",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "2e0f1ad parents f8dd03b 0769ce4"
  },
@@ -540,14 +540,14 @@
   ],
   "unit": "lines",
   "how": "its full message",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.pr.same_tree_0769ce4_f8dd03b_2e0f1ad": {
   "value": true,
   "unit": "",
   "how": "the three commits have the same tree: f8dd03b is 0769ce4 with its message reworded (same author time, later committer time), and the merge 2e0f1ad joins the two and changes no line",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed"
  },
  "root.pr.add_unit_tests": {
@@ -563,7 +563,7 @@
   },
   "unit": "[insertions, deletions]",
   "how": "git show --numstat 138c42e",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": {
    "core/base/test/TTimeStampTests.cxx": [
@@ -580,7 +580,7 @@
   "value": "e9d8214",
   "unit": "short id",
   "how": "git merge-base master refs/pull/24588/head",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "e9d8214"
  },
@@ -588,7 +588,7 @@
   "value": "2026-12-10 19:39",
   "unit": "UTC",
   "how": "its committer date",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": "2026-12-10 19:39"
  },
@@ -596,7 +596,7 @@
   "value": 54,
   "unit": "commits",
   "how": "git rev-list --count e9d8214..25e9e46 (25e9e46 included, e9d8214 not)",
-  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "status": "computed",
   "brief": 54
  },
@@ -810,16 +810,16 @@
  },
  "root.halving_chain": {
   "value": [
-   99811,
-   49906,
-   24953,
-   12477,
-   6239,
-   3120,
-   1560,
-   780,
-   390,
-   195,
+   99890,
+   49945,
+   24973,
+   12487,
+   6244,
+   3122,
+   1561,
+   781,
+   391,
+   196,
    98,
    49,
    25,
@@ -989,7 +989,7 @@
   "brief": 25
  },
  "co2.lines": {
-  "value": 865,
+  "value": 867,
   "unit": "lines",
   "how": "lines of the file",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
@@ -997,7 +997,7 @@
   "brief": 865
  },
  "co2.hash_lines": {
-  "value": 40,
+  "value": 41,
   "unit": "lines",
   "how": "lines starting #",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
@@ -1005,7 +1005,7 @@
   "brief": 40
  },
  "co2.months": {
-  "value": 824,
+  "value": 825,
   "unit": "rows",
   "how": "data rows",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
@@ -1013,7 +1013,7 @@
   "brief": 824
  },
  "co2.bytes": {
-  "value": 38821,
+  "value": 38894,
   "unit": "bytes",
   "how": "file size",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
@@ -1023,7 +1023,7 @@
  "co2.first_last": {
   "value": [
    "1958-03",
-   "2026-10"
+   "2026-11"
   ],
   "unit": "",
   "how": "first and last row",
@@ -1060,7 +1060,7 @@
   "how": "the same paragraph (it names no citation text)",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
-  "quote": "To ensure that GML receives fair credit for their work please include relevant citation text in publications."
+  "quote": "To ensure that GML and partner labs (INSTAAR) receive fair credit for their work please include relevant citation text in publications."
  },
  "co2.maker": {
   "value": "C. David Keeling (SIO), March 1958 to April 1974; NOAA GML after",
@@ -1079,7 +1079,7 @@
   "quote": "Missing months have been interpolated, for NOAA data indicated by negative stdev and uncertainty."
  },
  "co2.file_creation": {
-  "value": "Thu Nov 19 14:14:34 2026",
+  "value": "Wed Dec 16 14:31:02 2026",
   "unit": "",
   "how": "the header",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
@@ -1880,25 +1880,25 @@
   "brief": "2027-10-31"
  },
  "gt.tip": {
-  "value": "299820b 2026-12-12T23:09:08+01:00",
+  "value": "7840729 2026-12-19T00:42:12+01:00",
   "unit": "",
   "how": "the pinned tip",
-  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 7840729",
   "status": "computed"
  },
  "gt.commits": {
-  "value": 76,
+  "value": 78,
   "unit": "commits",
   "how": "git rev-list --count <tip>",
-  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 7840729",
   "status": "computed",
   "brief": 76
  },
  "gt.clone_receiving": {
   "value": "251.97 KiB",
   "unit": "",
-  "how": "the last 'Receiving objects: 100%' line of git clone --progress, 17 Dec 2026",
-  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "how": "the last 'Receiving objects: 100%' line of git clone --progress, 17 Dec 2026 (the clone was made then)",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 7840729",
   "status": "computed",
   "brief": "243 KiB"
  },
@@ -1906,14 +1906,14 @@
   "value": 317,
   "unit": "objects",
   "how": "the same line",
-  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 7840729",
   "status": "computed"
  },
  "gt.annual_commits": {
   "value": 23,
   "unit": "commits",
   "how": "git log <tip> -- data/annual.csv",
-  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 7840729",
   "status": "computed"
  },
  "gt.gistemp_1998_four_versions": {
@@ -1925,7 +1925,7 @@
   ],
   "unit": "°C",
   "how": "git grep \"GISTEMP,1998,\" 8aa154f d92a358 f5e1081 b90e8a3 -- data/annual.csv",
-  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 7840729",
   "status": "computed",
   "brief": [
    "0.61",
@@ -1938,14 +1938,14 @@
   "value": "0.6083",
   "unit": "°C",
   "how": "data/annual.csv at the tip",
-  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 7840729",
   "status": "computed"
  },
  "gt.licence": {
   "value": "CC-BY-4.0",
   "unit": "",
   "how": "datapackage.json, licenses[0]",
-  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 7840729",
   "status": "computed",
   "quote": "Creative Commons Attribution 4.0 International",
   "brief": "CC BY 4.0"
@@ -2031,7 +2031,7 @@
   "brief": "1.28"
  },
  "cern.moore_merged_mrs": {
-  "value": 5725,
+  "value": 5742,
   "unit": "merge requests",
   "how": "X-Total of merge_requests?state=merged&per_page=1",
   "source": "https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1",
@@ -2063,7 +2063,7 @@
   "status": "computed"
  },
  "cern.athena_forks": {
-  "value": 3007,
+  "value": 3009,
   "unit": "forks",
   "how": "forks_count",
   "source": "https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena",
@@ -2087,14 +2087,14 @@
   "status": "computed"
  },
  "cern.athena_newest_merged_iid": {
-  "value": 93329,
+  "value": 93428,
   "unit": "",
   "how": "iid of the newest merged request (a counter of all requests, merged or not)",
   "source": "https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena/merge_requests?state=merged&per_page=1",
   "status": "computed"
  },
  "cern.date_of_counts": {
-  "value": "Thu, 17 Dec 2026 00:20:55 GMT",
+  "value": "Mon, 21 Dec 2026 21:30:42 GMT",
   "unit": "",
   "how": "HTTP Date of the GitLab answer",
   "source": "https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1",
@@ -2187,6 +2187,107 @@
   "status": "computed",
   "quote": "Dropbox Basic, Plus, and Family customers have 30 days. Dropbox Professional, Essentials, Business, and Standard customers have 180 days. Dropbox Business Plus, Advanced, and Enterprise customers have 365 days."
  },
+ "mc.run1.status": {
+  "value": [],
+  "unit": "lines",
+  "how": "git status --short after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run1.summary": {
+  "value": "",
+  "unit": "",
+  "how": "git diff --stat, last line",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run1.raw_lines": {
+  "value": 0,
+  "unit": "lines",
+  "how": "git status --short -- data/raw",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run1.python": {
+  "value": "12 424.6",
+  "unit": "",
+  "how": "python scripts/mean_co2.py after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run2.status": {
+  "value": [
+   " M README.md",
+   "?? data/clean/",
+   "?? scripts/clean_co2.py"
+  ],
+  "unit": "lines",
+  "how": "git status --short after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run2.summary": {
+  "value": "1 file changed, 9 insertions(+), 1 deletion(-)",
+  "unit": "",
+  "how": "git diff --stat, last line",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run2.raw_lines": {
+  "value": 0,
+  "unit": "lines",
+  "how": "git status --short -- data/raw",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run2.python": {
+  "value": "12 424.6",
+  "unit": "",
+  "how": "python scripts/mean_co2.py after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run3.status": {
+  "value": [
+   " M README.md",
+   " M scripts/mean_co2.py",
+   "?? data/clean/",
+   "?? scripts/clean_co2.py"
+  ],
+  "unit": "lines",
+  "how": "git status --short after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run3.summary": {
+  "value": "2 files changed, 23 insertions(+), 9 deletions(-)",
+  "unit": "",
+  "how": "git diff --stat, last line",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run3.raw_lines": {
+  "value": 0,
+  "unit": "lines",
+  "how": "git status --short -- data/raw",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run3.python": {
+  "value": "12 424.60",
+  "unit": "",
+  "how": "python scripts/mean_co2.py after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.runs_touching_raw": {
+  "value": 0,
+  "unit": "runs",
+  "how": "runs with a line under data/raw",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed",
+  "brief": "expected: the raw table rewritten"
+ },
  "check.hash_object_git_equals_python": {
   "value": true,
   "unit": "",
@@ -2228,9 +2329,9 @@
    "name": "A. The history of ROOT (root-history)",
    "address": "https://github.com/root-project/root.git",
    "licence": "LGPL 2.1 or later (file LICENSE)",
-   "size": "104138705 bytes blobless clone of master; 1579007327 bytes full clone; GitHub size 1603028 KiB",
-   "rows": "99811 commits",
-   "sha": "pinned commit 3f091be2807a638b211e9d89a5ba823a3903884e"
+   "size": "104138705 bytes blobless clone of master; 1579007327 bytes full clone; GitHub size 1603993 KiB",
+   "rows": "99890 commits",
+   "sha": "pinned commit eaa32b1fecb69ac0d4168b1790a3ec39ae1c8e3b"
   },
   "unit": "",
   "how": "data set card",
@@ -2242,9 +2343,9 @@
    "name": "B. NOAA GML co2_mm_mlo.csv (co2-mlo)",
    "address": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
    "licence": "made freely available to the public and the scientific community",
-   "size": "38821 bytes",
-   "rows": "824 months, 865 lines",
-   "sha": "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16"
+   "size": "38894 bytes",
+   "rows": "825 months, 867 lines",
+   "sha": "6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6"
   },
   "unit": "",
   "how": "data set card",
@@ -2257,8 +2358,8 @@
    "address": "https://github.com/datasets/global-temp.git",
    "licence": "CC-BY-4.0 (datapackage.json)",
    "size": "251.97 KiB received (317 objects)",
-   "rows": "76 commits",
-   "sha": "pinned commit 299820b3fd75843d0f7e54d3761be9f34b0ee5d6"
+   "rows": "78 commits",
+   "sha": "pinned commit 784072905a12e2185617d6a7dc37038239654a0d"
   },
   "unit": "",
   "how": "data set card",

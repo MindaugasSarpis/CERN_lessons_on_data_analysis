@@ -593,7 +593,7 @@ hideInToc: true
 
 # Output and Errors Are Two **Streams**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
 <div class="card card-primary pad-compact">
 
@@ -727,7 +727,7 @@ hideInToc: true
 
 # The Sum, Kept in One Byte: the **Remainder**
 
-<div class="grid-side gap-md mt-md">
+<div class="grid-2 gap-md mt-md">
 
 <img class="fig" src="/figures/viz_p03_remainder_387.svg">
 
@@ -756,7 +756,7 @@ hideInToc: true
 199.72.81.55 - - [01/Jul/1995:00:00:01 -0400] "GET /history/apollo/ HTTP/1.0" 200 6245↵
 ```
 
-<div class="grid-side gap-md mt-md">
+<div class="grid-2 gap-md mt-md">
 
 <img class="fig" src="/figures/viz_p03_remainder_5330.svg">
 
@@ -1164,7 +1164,7 @@ hideInToc: true
 
 <img class="fig mt-sm" src="/figures/viz_p03_time_ruler_day_hour.svg">
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-main gap-md mt-sm">
 
 <div class="card card-primary pad-compact">
 
@@ -1326,7 +1326,9 @@ hideInToc: true
 
 # The Share of Requests with an Unknown **Size**
 
-<FormulaSteps class="mt-sm" steps="
+<div class="grid-2 gap-md mt-sm">
+
+<FormulaSteps steps="
   \text{share} = \frac{\text{part}}{\text{whole}}
   = \frac{\text{requests with no size}}{\text{requests}}
   \frac{2}{11} = 0.18
@@ -1334,7 +1336,9 @@ hideInToc: true
   = 1.04\%
 " />
 
-<div class="card card-primary pad-compact mt-md">
+<div>
+
+<div class="card card-primary pad-compact">
 
 ## 💻 **zsh · Git Bash**
 
@@ -1349,6 +1353,10 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
   19\,726 + 1\,871\,988
   = 1\,891\,714
 " />
+
+</div>
+
+</div>
 
 <div class="note-text mt-sm">A sum of the sizes counts each <code>-</code> as 0: mean reply 20 456 bytes; over the requests with a size, 20 671.</div>
 

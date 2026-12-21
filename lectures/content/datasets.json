@@ -245,23 +245,23 @@
  "root-history": {
   "name": "The history of ROOT",
   "common": {
-   "maker": "the ROOT team at CERN and its contributors; 718 authors by GitHub's count (anonymous ones included)",
+   "maker": "the ROOT team at CERN and its contributors; 720 authors by GitHub's count (anonymous ones included)",
    "address": "github.com/root-project/root",
    "licence": "LGPL 2.1 or later (file `LICENSE`)",
-   "size": "one commit = id, author, date, message, lines changed; 99 811 commits on `master` on 17 Dec 2026; 1.6 GB on GitHub; 1645 forks",
+   "size": "one commit = id, author, date, message, lines changed; 99 890 commits on `master` on 21 Dec 2026; 1.6 GB on GitHub; 1653 forks",
    "mark": "a change that was never committed is not in it; the oldest commit names its author \"Unknown Author\"",
-   "checked": "2026-12-17",
-   "verify": "the author count (718) and the maker wording; `git rev-list --count master` on a clone (grows by about 10 a day); recount on the build day and print the date of the count",
-   "notes": "P5 1.1 A (lines 45-117). Computed with GitHub's API on 17 Dec 2026. For reading only; nobody in the room clones it. First commit `16d6408`, 16 May 2000, author \"Unknown Author\", \"New repository initialized by cvs2svn.\"; 10.3 commits a day. Key `root-history` named by the brief (line 295)."
+   "checked": "2026-12-21",
+   "verify": "the maker wording; `git rev-list --count master` on a clone (grows by about 10 a day): recount on the build day and print the date of the count",
+   "notes": "P5 1.1 A (lines 45-117). Computed with GitHub's API on 17 Dec 2026 and again on 21 Dec 2026 (figures/src/data2027/p5_05_git_and_github.py, cache p5/2026-12-21): 99 811 → 99 890 commits, 1645 → 1653 forks, 718 → 720 contributor entries (accounts plus anonymous e-mail entries, not people). For reading only; nobody in the room clones it. First commit `16d6408`, 16 May 2000, author \"Unknown Author\", \"New repository initialized by cvs2svn.\"; 10.3 commits a day. Key `root-history` named by the brief (line 295)."
   },
   "decks": {
    "p5": {
     "what": "every change to the source of ROOT, CERN's data-analysis framework, since 16 May 2000",
     "columns_used": "the commit `cc20cb7`: id, author, dates, message, 4 files, +271 −35",
-    "row_verbatim": "cc20cb7 [core] Fix Y2038 overflow in TTimeStamp",
-    "verify": "id length of the `git log --oneline` line on the clone; the zone `git show` prints",
-    "notes": "row_verbatim is as `git log --oneline` prints it on the clone. columns_used and row_reading are not worded as card fields in the brief (proposed here from 1.1 A). The commit: Robert Hatcher, written 11-14 Dec, in `master` 15 Dec 2026 10:12 UTC (squash merge of PR #24588, 7 commits); line 55 of `core/base/inc/TTimeStamp.h`, `Int_t  fSec;` → `Long64_t fSec;`.",
-    "row_reading": "commit cc20cb7: the first 7 of its id's 40 hexadecimal digits, then its message",
+    "row_verbatim": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp",
+    "verify": "the zone `git show` prints is the author's, −0600 (04:12:27 = 10:12:27 UTC)",
+    "notes": "row_verbatim is as `git log --oneline` prints it on a clone of 21 Dec 2026, Git 2.56.1 and 2.47.3: 10 digits (GitHub's pages show 7). columns_used and row_reading are not worded as card fields in the brief (proposed here from 1.1 A). The commit: Robert Hatcher, written 11-14 Dec, in `master` 15 Dec 2026 10:12 UTC (squash merge of PR #24588, 7 commits); line 55 of `core/base/inc/TTimeStamp.h`, `Int_t  fSec;` → `Long64_t fSec;`.",
+    "row_reading": "commit cc20cb7: the first 10 of its id's 40 hexadecimal digits, then its message",
     "use": "card"
    }
   }
@@ -320,19 +320,20 @@
   }
  },
  "lhcb-figure-p7": {
-  "name": "One approved LHCb figure (P7's CERN link)",
+  "name": "LHCb: prompt charged-particle production in pp collisions at 13 TeV, one figure (P7's CERN link)",
   "common": {
-   "maker": "LHCb collaboration, the paper it comes from",
-   "address": "",
-   "licence": "",
-   "size": "",
+   "maker": "LHCb collaboration, LHCb-PAPER-2021-010, JHEP 01 (2022) 166, arXiv:2107.10090, doi:10.1007/JHEP01(2022)166",
+   "address": "https://lhcbproject.web.cern.ch/Publications/LHCbProjectPublic/LHCb-PAPER-2021-010.html",
+   "licence": "CC BY 4.0 (the journal article's licence, Crossref record of doi:10.1007/JHEP01(2022)166)",
+   "size": "the figure final_0: final_0.pdf, 26 KiB (vector); hidef_final_0.png 583 KiB",
    "mark": "",
-   "verify": "the licence line",
-   "notes": "P7 gallery, slide 29 (line 201): chosen by the rule of P7 4.2; the paper not yet named. Key proposed; may coincide with a shared LHCb key (e.g. `lhcb-d0-401`) once chosen."
+   "checked": "2026-12-21",
+   "sha256": "2994b7180ad835d135e6dfe00a131b8630f1372b4b1431a8c278d1e8a43918ad",
+   "notes": "Chosen on 21 Dec 2026 by the rule of the P7 brief, 4.2: measured points with error bars, predictions as lines (Pythia 8.3, EPOS-LHC, QGSJetII-04, Sibyll 2.3d, Pythia 8.1 LHCb), a lower panel 'model/data' (a ratio: 1 means agreement), the label 'LHCb pp', no fit. The panel shown: pseudorapidity 2.0-2.5, cross-section against transverse momentum, both axes logarithmic; a light-grey area marks the limit of the acceptance. The brief's candidate, LHCb-PAPER-2013-070 (EPJC 74 (2014) 2888), was checked first: none of its 27 figures has a lower panel. sha256 of final_0.pdf as downloaded on 21 Dec 2026; a copy in the data cache course2027/p7/lhcb/."
   },
   "decks": {
    "p7": {
-    "what": "one approved LHCb figure, chosen by the rule of 4.2 (slide 29)",
+    "what": "Figure final_0 of LHCb-PAPER-2021-010 (slide 31)",
     "use": "source line"
    }
   }
@@ -342,7 +343,7 @@
   "common": {
    "maker": "W. Härdle, *Smoothing Techniques* (1991), R package `datasets`",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv",
-   "licence": "",
+   "licence": "part of R's datasets package (R Core Team, GPL 2 or later); Rdatasets' page gives no separate licence line",
    "size": "272 rows, columns `eruptions` (min) and `waiting` (min)",
    "mark": "",
    "verify": "the licence line to print",
@@ -360,8 +361,8 @@
   "name": "Heights of Maunga Whau (R's volcano)",
   "common": {
    "maker": "R's `volcano`, digitised by Ross Ihaka",
-   "address": "",
-   "licence": "",
+   "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/volcano.csv",
+   "licence": "part of R's datasets package (R Core Team, GPL 2 or later); \"These data should not be regarded as accurate.\" (volcano.Rd)",
    "size": "87 × 61 heights",
    "mark": "",
    "verify": "the licence line",
@@ -378,12 +379,11 @@
   "name": "Severe COVID in Israel, 15 August 2021",
   "common": {
    "maker": "Israeli Ministry of Health; table by J. Morris, 17 August 2021",
-   "address": "",
+   "address": "https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated",
    "licence": "",
    "size": "",
    "mark": "",
-   "verify": "the counts against the source named on the 2026 slide; read Morris's post again, decide which numbers the slide shows (two copy typos), and say so in the source line",
-   "notes": "P8 1.1 (line 102) and For the Curious 7 (lines 1359-1371). Source line: \"Severe COVID patients in hospital, 15 August 2021, Israeli Ministry of Health; table by J. Morris, 17 August 2021, counts as printed.\" Morris: \"the 91.9 was 90.9 and 2,133,516 was 2,170,563\". No DataCard."
+   "notes": "P8 1.1 (line 102) and For the Curious 7 (lines 1359-1371). Source line: \"Severe COVID patients in hospital, 15 August 2021, Israeli Ministry of Health; table by J. Morris, 17 August 2021, counts as printed.\" Morris: \"the 91.9 was 90.9 and 2,133,516 was 2,170,563\". No DataCard. Settled at build (21 Dec 2026): the slide shows the counts as printed; they add to the table's totals and give Morris's printed rates (91.9 and 13.6 per 100 000), while his corrected 2 170 563 would give 13.4 and a total of 5 671 681."
   },
   "decks": {
    "p8": {
@@ -399,7 +399,7 @@
    "maker": "Kristen Gorman and the Palmer Station LTER programme (Gorman, Williams and Fraser 2014); packaged by Horst, Hill and Gorman, `palmerpenguins`, 2020",
    "address": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv",
    "licence": "CC0 (the package README, read 17 Dec 2026)",
-   "size": "344 rows, 8 columns; 15 241 bytes",
+   "size": "344 rows, 8 columns; 15 241 bytes",
    "mark": "the text `NA`: 19 cells in 11 rows",
    "checked": "2026-12-17",
    "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
@@ -421,12 +421,11 @@
   "name": "Rapid antigen tests in people without symptoms (Cochrane CD013705)",
   "common": {
    "maker": "Cochrane review CD013705",
-   "address": "",
+   "address": "https://doi.org/10.1002/14651858.CD013705.pub4",
    "licence": "",
    "size": "sensitivity 53.0%, specificity 99.6%, example prevalence 0.5%",
    "mark": "",
-   "verify": "the version (year) and the three percentages again at build",
-   "notes": "P8 1.1 (line 76) and slide 42: source line \"Rapid antigen tests, people without symptoms: Cochrane review CD013705.\" The 2026 delivery log (1 Dec 2026) records the percentages as read on the review's page in its 2025 update. No DataCard."
+   "notes": "P8 1.1 (line 76) and slide 42: source line \"Rapid antigen tests, people without symptoms: Cochrane review CD013705.\" The 2026 delivery log (1 Dec 2026) records the percentages as read on the review's page in its 2025 update. No DataCard. Checked at build: CD013705.pub4, 28 Nov 2025 (PubMed 41312797); 53.0% is the subgroup tested where testing was open to anyone, specificity 99.6%; the review itself gives a PPV of 40% at 0.5% prevalence."
   },
   "decks": {
    "p8": {
@@ -439,15 +438,14 @@
  "ucb-admissions-1973": {
   "name": "UC Berkeley graduate admissions, 1973",
   "common": {
-   "maker": "Bickel, Hammel and O'Connell, Science 187 (1975) 398–404; R's `UCBAdmissions`",
+   "maker": "Bickel, Hammel and O'Connell, Science 187 (1975) 398–404; R's `UCBAdmissions`, via Rdatasets",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv",
-   "licence": "R's `datasets` package; Rdatasets states the licence of each source package",
+   "licence": "no licence stated for the data; Rdatasets README: \"My understanding is that these datasets are free to re-distribute\" (read 17 Dec 2026)",
    "size": "24 rows, 5 columns: `rownames`, `Admit`, `Gender`, `Dept`, `Freq`; 4526 applicants; 590 bytes",
    "mark": "no mark; the departments are letters A to F, and the university's other departments are not in the table",
    "checked": "2026-12-17",
    "sha256": "92ae5a362fd3a09847ee388823286381b847b48fd1c9a1eca387c987a1b5eba3",
-   "verify": "the paper's pages; the licence; the paper's count of departments (not said until checked)",
-   "notes": "P8 1.1 (lines 80-100). Off the main path: For the Curious 4–6 and the swap of 1.4, with its own short card before its first number. Paper title: \"Sex Bias in Graduate Admissions: Data from Berkeley\". `rownames` is the row number added by Rdatasets. Header and row copied byte for byte from the download of 17 Dec (no quotes, LF line ends)."
+   "notes": "P8 1.1 (lines 80-100). Off the main path: For the Curious 4–6 and the swap of 1.4, with its own short card before its first number. Paper title: \"Sex Bias in Graduate Admissions: Data from Berkeley\". `rownames` is the row number added by Rdatasets. Header and row copied byte for byte from the download of 17 Dec (no quotes, LF line ends). Checked at build (21 Dec 2026): Crossref gives pages 398–404 (R's documentation prints 398–403); the paper's whole study is 12 763 applications to 101 departments (8442 men, about 44% admitted; 4321 women, about 35%); R's documentation: \"the six largest departments\"."
   },
   "decks": {
    "p8": {

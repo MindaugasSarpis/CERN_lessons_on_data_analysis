@@ -4,595 +4,530 @@
 
 <!-- ~120 min: the length pnpm timing:check reads -->
 
-**Today's question:** Has Vilnius got warmer since 1881, and by how much?
+**Today's question:** Which bin width and which chart tell a visitor how long to wait for the next eruption of Old Faithful?
 
 The lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
-Everything is typed in VS Code: the scripts in the editor, the commands in its
-terminal (zsh on macOS, Git Bash on Windows; the same lines in both). A line
-that starts with `$` is typed without the `$`; `...` stands for lines left out.
+Everything is typed in VS Code: the scripts in the editor, the commands in
+its terminal (zsh on macOS, Git Bash on Windows; the lines are the same in
+both). A line that starts with `$` is typed without the `$`; every other
+line is what comes back; `...` stands for lines left out.
 
-**If time runs short:** leave out section 6 (the log axis); its calls are on the library card.
+**If time runs short:** leave out section 6 (the countries on a log axis); its calls are on the library card.
 
 ??? info "Before the session"
-    - **Room:** Miniforge and VS Code with its Python extension on every
-      laptop (the [Setup](../setup.md) page), internet for conda: Python
-      about 25 MB on a Mac and 37 MB on Windows, Matplotlib with what it
-      needs about 55 MB more on a Mac and 160 MB on Windows.
-    - **No file is handed out.** Each script fetches its data from the
-      public address in its code:
-        - the hourly weather of Vilnius in July 2025: Open-Meteo's
-          historical weather API, CC BY 4.0, "Weather data by Open-Meteo.com";
-        - the monthly CO₂ at Mauna Loa: NOAA Global Monitoring Laboratory,
-          free to use, credit asked;
-        - life expectancy and income of 142 countries in 2007: Gapminder
-          (gapminder.org, CC BY 4.0), the excerpt of the R package
-          gapminder (CC0), as a CSV file of the Rdatasets collection;
-        - the daily mean temperature of Vilnius since 1881 (6.1 MB, about
-          2 s): NOAA NCEI, GHCN-Daily, free for research and education
-          (WMO Resolution 40), citation in section 8;
-        - the yearly temperature of the Earth and of its bands of latitude:
-          NASA GISS, GISTEMP v4, public domain.
-    - **Open-Meteo's free service** allows one internet address 600 calls
-      a minute and 10 000 a day, and counts a request as days ÷ 14 ×
-      variables ÷ 10, at least 1. The two requests on this page count 1
-      each; 86 years of one daily variable count about 224. A room usually
-      shares one address.
-    - **The numbers** on this page come from runs on 10 November 2026. The
-      CO₂ file gains a month every month, so the line that `co2.py` prints
-      changes. The Vilnius file ends on 24 August 2025; days added later
-      change 2025 and may make it a complete year. GISTEMP is recomputed
-      every month, so its last digit can move.
+    - **Room:** VS Code and Miniforge on every laptop (the
+      [Setup](../setup.md) page, steps 1–4); internet for conda (on a Linux
+      laptop on 21 December 2026: Python alone 51 MB, with Matplotlib and
+      what it needs 126 MB) and for the three data files. Each pair needs
+      one chat tool for Part 3, the one they use; the lecturer needs one
+      that runs Python for section 3.
+    - **No file is handed out.** The data come from three public addresses:
+        - the daily weather of Vilnius since 1881, `LH000026730.csv`
+          (6.1 MB),
+          `https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv`:
+          NOAA National Centers for Environmental Information, GHCN-Daily.
+          A US government work: no licence named; not CC0. Cite Menne et
+          al. (2012), doi:10.7289/V5D21VHZ, with the access date; NOAA: "In
+          most cases, electronic downloads of the data are free."
+        - income, life expectancy and population of 142 countries,
+          `https://vincentarelbundock.github.io/Rdatasets/csv/gapminder/gapminder.csv`:
+          Data: Gapminder Foundation, gapminder.org, CC BY 4.0. Excerpt: the
+          R package `gapminder` by Jennifer Bryan (CC0), as a CSV file from
+          Rdatasets.
+        - 272 eruptions of the Old Faithful geyser,
+          `https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv`:
+          W. Härdle, *Smoothing Techniques* (1991), the data set `faithful`
+          of R's package `datasets`, which is part of R (R Core Team, GPL 2
+          or later); Rdatasets' page names no separate licence.
+    - **The numbers** on this page were printed on 21 December 2026 with
+      Python 3.14 and Matplotlib 3.11.2 from conda-forge, on the Vilnius
+      file of that day (6 119 696 bytes, 51 041 rows, the last day
+      24 August 2025). The file grows: a later copy gives larger counts.
     - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
-      `conda` (Miniforge): [Setup, steps 2–4](../setup.md#shell); the Python
-      extension: [Setup, step 7](../setup.md#extensions). A laptop that
-      already has `s07`: `conda env remove -n s07`, and rename an old
-      `weather-s07` folder.
-    - **Keys** are written for Windows, macOS in brackets. Paths are shown
-      for a Mac (`/Users/smilte/...`); Git Bash shows `/c/Users/smilte/...`.
+      Miniforge: [Setup, steps 2–4](../setup.md#git-python).
 
 ---
 
 ## Part 1 · Set up { #part-1 }
 
-### 1. A new folder and an environment { #start }
+### 1. A new folder, the environment `analysis` and its file { #start }
 
-<!-- 0:00 · 7 min -->
+<!-- 0:00 · 8 min -->
 
-An environment is a folder with its own Python and its own packages; today's is named `s07`.
+Today's library is Matplotlib, which draws figures; `analysis` is the course's environment, made anew in each seminar.
 
-1. In VS Code, **View** > **Terminal**. Make the folder and go into it.
+1. Make the folder with two folders in it, `data` for what is fetched and
+   `results` for what the scripts make, and go into it; then **File** >
+   **Open Folder...** > `figures-s07` > **Open**, and **View** >
+   **Terminal**.
 
     ```text
-    $ mkdir ~/weather-s07
-    $ cd ~/weather-s07
-    $ pwd
-    /Users/smilte/weather-s07
+    $ mkdir -p ~/figures-s07/data ~/figures-s07/results
+    $ cd ~/figures-s07
     ```
 
-2. **File** > **Open Folder...** > `weather-s07` (in your home folder) >
-   **Open**, then **View** > **Terminal**. The Explorer on the left is empty.
-
-3. Make the environment, with Python in it. At `Proceed ([y]/n)?` press `Enter`.
-
-    ```text
-    $ conda create -n s07 python=3.14
-    ...
-      added / updated specs:
-        - python=3.14
-    ...
-    Proceed ([y]/n)?
-    ...
-    #     $ conda activate s07
-    ```
-
-    `conda: command not found`: install Miniforge as on the
-    [Setup page, steps 2–4](../setup.md#shell), then open a new terminal.
-
-4. Switch it on, and ask which Python answers.
+2. Make `analysis` with Python and Matplotlib, from conda-forge, and switch
+   it on. `--yes` answers conda's questions: an older `analysis` is
+   replaced. `matplotlib-base` is Matplotlib without a window library: the
+   figures go into files.
 
     ```text
-    $ conda activate s07
+    $ conda create -n analysis -c conda-forge python=3.14 matplotlib-base --yes
+    ...
+    $ conda activate analysis
     $ python --version
-    Python 3.14.10
-    ```
-
-**Check:** `(s07)` at the start of the prompt, and a Python `3.14` (the last number may be higher).
-
----
-
-### 2. Install Matplotlib, write it down { #install }
-
-<!-- 0:07 · 8 min -->
-
-Matplotlib is the Python library that draws figures. A new package goes into the active environment, and into the file that lists it.
-
-1. Install it, with its version. At `Proceed ([y]/n)?` press `Enter`.
-
-    ```text
-    $ conda install matplotlib-base=3.11
-    ...
-    ## Package Plan ##
-
-      environment location: /Users/smilte/miniforge3/envs/s07
-
-      added / updated specs:
-        - matplotlib-base=3.11
-    ...
-    Proceed ([y]/n)?
-    ```
-
-    `matplotlib-base` is Matplotlib without an extra window library of
-    several hundred MB.
-
-2. Ask for the version.
-
-    ```text
+    Python 3.14.11
     $ python -c "import matplotlib; print(matplotlib.__version__)"
     3.11.2
     ```
 
-3. Write the environment into a file.
+3. Write the environment into a file; delete its last line, `prefix: ...`,
+   and save.
 
     ```text
-    $ conda env export --from-history -f environment.yml
+    $ conda env export --from-history > environment.yml
     ```
 
-4. Click `environment.yml` in the Explorer, delete its last line,
-   `prefix: ...` (a folder on this laptop), save (`Ctrl+S`, macOS `Cmd+S`).
-
-    ```text
-    name: s07
+    ```yaml title="environment.yml"
+    name: analysis
     channels:
       - conda-forge
     dependencies:
+      - matplotlib-base
       - python=3.14
-      - matplotlib-base=3.11
     ```
 
-5. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
-   `Python: Select Interpreter`, pick the entry with `envs/s07` in its path.
-   The Status Bar shows `s07`.
+4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
+   and how you checked it, three lines per check: the prediction, the
+   check, its number.
 
-**Check:** `3.11.2` (the last digit may be higher), and `- matplotlib-base=3.11` at the end of
-`environment.yml`.
+**Check:** `(analysis)` at the start of the prompt, and a Matplotlib version printed (`3.11.2` or higher).
+
+### 2. The Vilnius record, fetched once { #fetch }
+
+<!-- 0:08 · 4 min -->
+
+A module that downloads the file into `data/` the first time and gives every script its rows, each a dict keyed by the header.
+
+```python title="fetch.py"
+# fetch.py: the Vilnius record, fetched once into data/, read into rows
+import csv
+import os
+import urllib.request
+
+URL = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network"
+       "-daily/access/LH000026730.csv")
+PATH = "data/LH000026730.csv"
+if not os.path.exists(PATH):
+    urllib.request.urlretrieve(URL, PATH)
+
+rows = list(csv.DictReader(open(PATH)))
+print(len(rows), "rows,", rows[0]["DATE"], "to", rows[-1]["DATE"])
+```
+
+```text
+$ python fetch.py
+51041 rows, 1881-01-01 to 2025-08-24
+```
+
+One row per day. The columns used today: `DATE`; `TMAX`, the day's
+highest temperature in tenths of °C, right-aligned with spaces (`"  354"`
+is 35.4 °C), empty when it was not measured; `TMAX_ATTRIBUTES`, three
+flags separated by commas, where a letter in the second one means the
+value failed a quality check.
+
+**Check:** 51 041 rows or more (the file grows), and `LH000026730.csv` in `data/`.
 
 ---
 
 ## Part 2 · Showcase { #part-2 }
 
-The lecturer runs four complete scripts on real data; the room watches or
-types along. For each: in the Explorer, right-click > **New File...**, the name
-above the code, paste, save, run it in the terminal. A window opens with the
-figure; close it and the prompt comes back. The figure is also saved as an SVG
-file in the folder.
+The lecturer runs four examples; the room watches or types along. Each
+script sits beside `fetch.py` and saves its figure into `results/`;
+`open results/hist.svg` (macOS) or `start results/hist.svg` (Git Bash)
+shows it in the browser.
 
-### 3. A week of temperature and humidity: two panels, one time axis { #two-panels }
+### 3. The machine's histogram, then bins of 1 °C { #hist }
 
-<!-- 0:15 · 9 min -->
+<!-- 0:12 · 10 min -->
 
-Two quantities in different units go into two panels that share the time axis, not onto one panel with two y-axes.
+First the machine: the lecturer attaches `data/LH000026730.csv` to a chat tool that runs Python and types "Plot the distribution of the daily maximum temperature."; its code runs in the chat as it comes. Then three checks on its answer, each one number:
 
-```python title="week.py"
-import urllib.request
+| Check | In the file |
+|--|--|
+| The range: the lowest and the highest value it drew | −27.0 to 198.0 °C on all 42 719 values; −27.0 to 35.4 °C without the flagged ones |
+| The flag column: did it read `TMAX_ATTRIBUTES`? | 280 values carry a letter; two of them `X`, 168.0 and 198.0 °C |
+| The bin width against the file's step, 0.1 °C | ten default bins on all values are 22.5 °C wide: 3078, 26 856, 12 783, 0, 0, 0, 0, 0, 1, 1 days |
+
+On 21 December 2026, in new chats of a chat assistant that runs Python
+with the file attached, every run divided by 10; one dropped only the two
+values flagged `X` and drew bins of 2 °C on 42 717 values; another dropped
+all 280 flagged values and drew bins of 1 °C on 42 439. Then the same by
+hand, every choice in the code:
+
+```python title="hist.py"
 import matplotlib.pyplot as plt
+from fetch import rows
 
-URL = ("https://archive-api.open-meteo.com/v1/archive?latitude=54.69"
-       "&longitude=25.28&start_date=2025-07-01&end_date=2025-07-07"
-       "&hourly=temperature_2m,relative_humidity_2m&format=csv")
-with urllib.request.urlopen(URL) as response:
-    lines = response.read().decode().splitlines()
-print(lines[3], len(lines[4:]), "rows")   # lines 0 to 2 describe the place
-temps = []
-humidity = []
-for line in lines[4:]:
-    parts = line.split(",")
-    temps.append(float(parts[1]))
-    humidity.append(float(parts[2]))
+measured = [row for row in rows if row["TMAX"].strip()]   # empty: not measured
+values = [int(row["TMAX"]) / 10 for row in measured]      # tenths of °C
+print(len(values), "values, from", min(values), "to", max(values), "°C")
 
-fig, (top, bottom) = plt.subplots(2, 1, sharex=True, figsize=(8, 5),
-                                  layout="constrained")
-top.plot(temps)
-top.set_ylabel("Temperature (°C)")
-top.set_title("Vilnius, 1–7 July 2025: the air is driest when it is warmest")
-bottom.plot(humidity, color="C1")
-bottom.set_ylabel("Relative humidity (%)")
-bottom.set_ylim(0, 100)
-bottom.set_xlim(0, 168)
-days = ["1 Jul", "2 Jul", "3 Jul", "4 Jul", "5 Jul", "6 Jul", "7 Jul"]
-bottom.set_xticks(range(0, 168, 24), days)
-bottom.set_xlabel("Day (ticks at midnight UTC)")
-fig.savefig("week.svg")
-plt.show()
+good = [int(row["TMAX"]) / 10 for row in measured
+        if row["TMAX_ATTRIBUTES"].split(",")[1] == ""]    # no quality flag
+print(len(good), "without a flag, from", min(good), "to", max(good), "°C")
+
+fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
+counts, edges, bars = ax.hist(good, bins=range(-27, 37))  # bins of 1 °C
+print("1 to 2 °C:", int(counts[28]), "days; 20 to 21 °C:", int(counts[47]), "days")
+ax.set_xlabel("Daily maximum temperature (°C), bins of 1 °C")
+ax.set_ylabel("Days")
+fig.savefig("results/hist.svg")
+fig.savefig("results/hist.png")
 ```
 
 ```text
-$ python week.py
-time,temperature_2m (°C),relative_humidity_2m (%) 168 rows
+$ python hist.py
+51041 rows, 1881-01-01 to 2025-08-24
+42719 values, from -27.0 to 198.0 °C
+42439 without a flag, from -27.0 to 35.4 °C
+1 to 2 °C: 2016 days; 20 to 21 °C: 1490 days
 ```
 
-![Vilnius, 1 to 7 July 2025, hour by hour: the temperature in the upper panel, from 10 to 32 °C, peaks every afternoon; the relative humidity in the lower panel, on an axis from 0 to 100 %, dips at the same hours; one time axis with a tick at each midnight](img/s07/week.svg)
+![The daily maximum temperature of Vilnius, 42 439 days from 1900 to 2025 without a quality flag, in 63 bins of 1 °C from −27 to 36 °C: two peaks, 2016 days at 1 to 2 °C and 1490 at 20 to 21 °C, a dip of about 1000 days between 6 and 13 °C, a long tail down to −27 °C](img/s07/hist.svg)
 
-**Notice:** with `sharex=True` an hour stands at the same x in both panels: every peak of the temperature stands over a dip of the humidity.
+`bins=range(-27, 37)` gives the edges −27, −26, …, 36: 63 bins of 1 °C,
+ten steps of the file each; a value on an edge counts in the bin on its
+right. `fig.savefig` picks the format from the name: the SVG is drawn in
+lines, the PNG in pixels.
 
-**Ask the room:** draw the humidity on a second y-axis of the upper panel instead (`top.twinx()`). Where would the two curves cross?
+**Notice:** two peaks, 2016 days at 1–2 °C and 1490 at 20–21 °C, with a dip between; the machine's ten default bins hid both.
+
+**Ask the room:** which days fill each peak?
 
 ??? note "Answer"
-    Wherever the two ranges put them: `set_ylim` on either axis moves every
-    crossing. A degree and a percent cannot be compared, so the crossings
-    mean nothing. Two panels on one time axis compare what can be compared:
-    the moments.
+    Of the 2016 days at 1–2 °C, 1889 (94%) are from November to March: a
+    winter day near freezing. Of the 1490 days at 20–21 °C, 1369 (92%) are
+    from May to September. Two kinds of day, and few between them; the mean
+    of all 42 439, 10.4 °C, falls in the dip.
 
-!!! warning "No window, or an error"
-    - `ModuleNotFoundError: No module named 'matplotlib'`: the prompt says
-      `(base)`. Type `conda activate s07`.
-    - `UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be
-      shown`: this Python cannot open a window. The figure is in the file:
-      `open week.svg` (macOS) or `start week.svg` (Git Bash) shows it.
-    - No window and no new prompt: the window is open behind VS Code. Look
-      for a new icon in the Dock (macOS) or on the taskbar (Windows).
-    - `HTTP Error 429`: the service counted too many calls from the room's
-      address today. Wait, or go on with section 5.
-    - `URLError`: no internet, or the server does not answer for a while
-      (NOAA's did not, for a few minutes, on 10 November 2026). Run it again.
+### 4. 1500 days with error bars, against the whole record { #sample }
 
----
+<!-- 0:22 · 10 min -->
 
-### 4. The hours of July: the spread of the days and the error of their mean { #error-bars }
+A count n from a random sample moves from one sample to the next by about √n: the error bar of a count. The expected count of a bin is its share of the whole record × 1500.
 
-<!-- 0:24 · 9 min -->
+```python title="sample.py"
+import math
+import random
+import matplotlib.pyplot as plt
+from fetch import rows
 
-An error bar shows how well a mean is known: the standard deviation of the values divided by √n. It is not the spread of the values.
+good = [int(row["TMAX"]) / 10 for row in rows if row["TMAX"].strip()
+        and row["TMAX_ATTRIBUTES"].split(",")[1] == ""]
+random.seed(7)                            # the same 1500 days on every run
+days = random.sample(good, 1500)
 
-```python title="july.py"
+def tally(values):                        # 63 bins of 1 °C, from −27 to 36 °C
+    counts = [0] * 63
+    for value in values:
+        counts[math.floor(value) + 27] += 1
+    return counts
+
+counts = tally(days)
+expected = [n / len(good) * 1500 for n in tally(good)]
+print("1 to 2 °C:", counts[28], "±", round(math.sqrt(counts[28]), 1), "days, expected", round(expected[28], 1))
+full = [i for i in range(63) if counts[i] > 0]     # bins with days
+fig, axs = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
+for ax in axs:
+    ax.stairs(expected, range(-27, 37), color="0.6", label="all 42 439 days, scaled to 1500")
+    ax.errorbar([i - 26.5 for i in full], [counts[i] for i in full],
+                yerr=[math.sqrt(counts[i]) for i in full], fmt="o", markersize=3, label="1500 days drawn")
+    ax.set_xlabel("Daily maximum temperature (°C)")
+axs[0].set_ylabel("Days per bin of 1 °C")
+axs[0].legend(frameon=False)
+axs[1].set_yscale("log")
+axs[1].set_ylim(0.5, 150)
+fig.savefig("results/sample.svg")
+```
+
+```text
+$ python sample.py
+51041 rows, 1881-01-01 to 2025-08-24
+1 to 2 °C: 64 ± 8.0 days, expected 71.3
+```
+
+![Two panels of the same 1500 days drawn from the 42 439: on the left a linear count axis from 0 to 80, on the right a logarithmic one from 0.5 to 150; each bin of 1 °C with days is a point at its count with an error bar of √n, the grey steps are the whole record scaled to 1500 days; the points scatter around the steps, the log axis shows the tails below −10 °C and above 30 °C, where bins hold 1 to 10 days](img/s07/sample.svg)
+
+**Notice:** the bin 1–2 °C holds 64 ± 8.0 days against 71.3 expected: 7.3 below, inside one bar. The log axis spreads the tails, where a bin holds 1 to 10 days.
+
+**Ask the room:** how many of the points should miss the grey steps by more than one bar?
+
+??? note "Answer"
+    About one in three. Of the 38 bins with 10 days or more, 27 lie within
+    one bar and 36 within two; the two beyond two bars are 11–12 and
+    12–13 °C (24 and 25 days against 34.0 and 35.2). With seeds 0 to 199
+    the bin 1–2 °C holds 51 to 91 days, standard deviation 7.6, near
+    √71.3 = 8.4.
+
+### 5. Two panels on one time axis: the summer of 2022 with its gaps { #gaps }
+
+<!-- 0:32 · 10 min -->
+
+An empty field is kept as `float("nan")`, "not a number": Matplotlib draws no line to or from it, so a gap stays a gap.
+
+```python title="gaps.py"
+import datetime
+import math
+import matplotlib.pyplot as plt
+from fetch import rows
+
+dates, values = [], []
+for row in rows:
+    if "2022-06-01" <= row["DATE"] <= "2022-10-31":
+        dates.append(datetime.date.fromisoformat(row["DATE"]))
+        text = row["TMAX"].strip()
+        values.append(int(text) / 10 if text else float("nan"))   # nan: no line
+months = [6, 7, 8, 9, 10]
+measured = [sum(1 for d, v in zip(dates, values) if d.month == m and not math.isnan(v))
+            for m in months]
+print("days:", len(dates), " measured per month, June to October:", measured)
+
+fig, (top, bottom) = plt.subplots(2, 1, sharex=True, figsize=(8, 5), layout="constrained")
+top.plot(dates, values, "o-", markersize=2)
+top.set_ylabel("Daily maximum (°C)")
+bottom.bar([datetime.date(2022, m, 15) for m in months], measured, width=25)
+bottom.set_ylim(0, 31)
+bottom.set_ylabel("Days measured")
+bottom.set_xlabel("Date, 2022")
+fig.autofmt_xdate()
+fig.savefig("results/gaps.svg")
+```
+
+```text
+$ python gaps.py
+51041 rows, 1881-01-01 to 2025-08-24
+days: 153  measured per month, June to October: [25, 9, 7, 0, 21]
+```
+
+![Vilnius, 1 June to 31 October 2022, two panels on one date axis: above, the daily maximum as dots joined only where neighbouring days were measured, short pieces in June, July and August, one dot alone at 28.1 °C on 29 August, nothing in September, values from 8 to 18 °C in October; below, the days measured per month as bars from zero: 25, 9, 7, 0 and 21](img/s07/gaps.svg)
+
+`sharex=True` gives both panels one date axis; `fig.autofmt_xdate()` tilts the dates so they do not overlap. The bars start at zero (`set_ylim(0, 31)`): a count is read by the length of its bar.
+
+**Notice:** 29 August, 28.1 °C, then nothing until 5 October; a day alone between two gaps shows only as a dot.
+
+**Ask the room:** what would the upper panel show if the empty days were left out instead of kept as `nan`?
+
+??? note "Answer"
+    A straight line from 28.1 °C on 29 August to 14.2 °C on 5 October,
+    across 36 days nobody measured: 15 September would read about 22 °C.
+    The line would be drawn, not measured; the lower panel says how many
+    days stand behind each month.
+
+### 6. Income and life expectancy of 142 countries on a linear and a log axis { #log-axis }
+
+<!-- 0:42 · 9 min -->
+
+On a logarithmic axis every factor of ten takes the same length. `s=` is the area of a point, so the area follows the population.
+
+```python title="countries.py"
+import csv
 import statistics
 import urllib.request
 import matplotlib.pyplot as plt
 
-URL = ("https://archive-api.open-meteo.com/v1/archive?latitude=54.69"
-       "&longitude=25.28&start_date=2025-07-01&end_date=2025-07-31"
-       "&hourly=temperature_2m&format=csv")
+URL = "https://vincentarelbundock.github.io/Rdatasets/csv/gapminder/gapminder.csv"
 with urllib.request.urlopen(URL) as response:
-    lines = response.read().decode().splitlines()
-temps = []
-for line in lines[4:]:
-    temps.append(float(line.split(",")[1]))
+    rows = list(csv.DictReader(response.read().decode().splitlines()))
+rows = [row for row in rows if row["year"] == "2007"]
+income = [float(row["gdpPercap"]) for row in rows]
+life = [float(row["lifeExp"]) for row in rows]
+area = [int(row["pop"]) / 2e6 for row in rows]      # area of a point: the population
+print(len(rows), "countries,", round(min(income)), "to", round(max(income)), "US$")
+print("half of them below", round(statistics.median(income)), "US$")
 
-fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
-for day in range(31):
-    ax.plot(range(24), temps[24 * day:24 * day + 24], color="0.8")
-means = []
-errors = []
-for hour in range(24):
-    values = temps[hour::24]            # this hour on each of the 31 days
-    spread = statistics.stdev(values)   # how far the days lie from their mean
-    means.append(statistics.mean(values))
-    errors.append(spread / len(values) ** 0.5)   # the standard error
-    if hour % 6 == 0:
-        print(f"{hour} h: spread {spread:.1f}, error {errors[-1]:.1f}")
-ax.errorbar(range(24), means, yerr=errors, fmt="o-", color="black", capsize=3)
-ax.set_xticks(range(0, 24, 3))
-ax.set_xlabel("Hour of the day (UTC)")
-ax.set_ylabel("Temperature (°C)")
-ax.set_title("Vilnius, July 2025: 31 days (grey), mean ± standard error")
-fig.savefig("july.svg")
-plt.show()
-```
-
-```text
-$ python july.py
-0 h: spread 1.9, error 0.3
-6 h: spread 2.1, error 0.4
-12 h: spread 3.2, error 0.6
-18 h: spread 2.0, error 0.4
-```
-
-![July 2025 in Vilnius, by hour of the day in UTC: 31 grey lines, one for each day, spread from about 10 to 32 °C; the black points, the mean of each hour, rise from 15 °C at night to 22.6 °C at 12 h, each with a short error bar of 0.3 to 0.6 °C](img/s07/july.svg)
-
-**Notice:** at 12 h the days spread 3.2 °C around their mean (the grey lines), and the mean is known to 0.6 °C (the bar): 3.2 / √31 = 0.57.
-
-**Ask the room:** with ten Julys, 310 days, what happens to the grey lines, and what to the bars?
-
-??? note "Answer"
-    The grey lines spread as widely: a day does not become more
-    predictable. The bars shrink √10 ≈ 3.2 times, to about 0.2 °C at noon.
-    Days of one warm spell are alike, so 31 days count as fewer independent
-    ones, and the true error is somewhat larger than s / √n.
-
----
-
-### 5. CO₂ at Mauna Loa: five months cut from the record, then the whole record { #window }
-
-<!-- 0:33 · 9 min -->
-
-The same data with two pairs of axis limits: a window of five months shows the opposite of the whole record.
-
-```python title="co2.py"
-import urllib.request
-import matplotlib.pyplot as plt
-
-URL = "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv"
-with urllib.request.urlopen(URL) as response:
-    lines = response.read().decode().splitlines()
-dates = []
-ppm = []
-for line in lines:
-    parts = line.split(",")
-    if parts[0].isdigit():  # a year, not a '#' note or the header
-        dates.append(float(parts[2]))   # 2025.375 is May 2025
-        ppm.append(float(parts[3]))
-print(len(dates), "months,", dates[0], "to", dates[-1])
-
-fig, (cut, whole) = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
-for ax in (cut, whole):
-    ax.set_ylabel("CO₂ at Mauna Loa (ppm)")
-cut.plot(dates, ppm, "o-")
-cut.set_xlim(2025.33, 2025.75)
-cut.set_ylim(423, 432)
-cut.set_xticks([2025.375, 2025.458, 2025.542, 2025.625, 2025.708],
-               ["May", "Jun", "Jul", "Aug", "Sep"])
-cut.set_xlabel("Month of 2025")
-cut.set_title("May to September 2025: CO₂ fell by 6 ppm")
-whole.plot(dates, ppm)
-whole.annotate("May to Sep 2025", xy=(2025.5, 428), xytext=(1975, 415),
-               arrowprops={"arrowstyle": "->"})
-whole.set_xlabel("Year")
-whole.set_title("March 1958 to the last month: CO₂ rises every year")
-fig.savefig("co2.svg")
-plt.show()
-```
-
-```text
-$ python co2.py
-823 months, 1958.2027 to 2026.7083
-```
-
-Your first line may differ: the file gains a month every month.
-
-![Two panels of the monthly CO₂ at Mauna Loa in ppm: on the left May to September 2025 only, on an axis from 423 to 432 ppm, falling from 430.5 to 424.4 ppm; on the right the whole record from 1958, rising from about 315 to 432 ppm with a small yearly wave, an arrow marking May to September 2025](img/s07/co2.svg)
-
-**Notice:** both panels draw all the months of the file; only `set_xlim` and `set_ylim` of the left one differ.
-
-**Ask the room:** which window of the same file gives the opposite headline, and how large a rise?
-
-??? note "Answer"
-    September 2025 to May 2026: 424.4 to 432.3 ppm, +8 ppm in eight
-    months. Any window shorter than a year shows the season: the plants of
-    the northern continents take CO₂ up in summer and give it back in
-    winter. Choose the window before looking at the data, in whole years,
-    and show the whole record.
-
----
-
-### 6. Life expectancy and income of 142 countries: a linear and a log axis { #log-axis }
-
-<!-- 0:42 · 9 min -->
-
-On a log axis every factor of ten takes the same length, so incomes from 278 to 49 357 US$ spread out.
-
-```python title="countries.py"
-import csv
-import urllib.request
-import matplotlib.pyplot as plt
-
-URL = ("https://vincentarelbundock.github.io/Rdatasets/csv/gapminder/"
-       "gapminder.csv")
-with urllib.request.urlopen(URL) as response:
-    lines = response.read().decode().splitlines()
-income = []
-life = []
-for row in csv.reader(lines[1:]):       # csv reads "Korea, Rep." as one name
-    if row[3] == "2007":
-        life.append(float(row[4]))
-        income.append(float(row[6]))
-print(f"{len(income)} countries, {min(income):.0f} to {max(income):.0f} US$")
-
-fig, (linear, log) = plt.subplots(1, 2, sharey=True, figsize=(10, 4),
-                                  layout="constrained")
+fig, (linear, log) = plt.subplots(1, 2, sharey=True, figsize=(10, 4), layout="constrained")
 for ax in (linear, log):
-    ax.scatter(income, life, s=12)
+    ax.scatter(income, life, s=area, alpha=0.5)
     ax.set_xlabel("GDP per person (US$, inflation-adjusted)")
 linear.set_ylabel("Life expectancy at birth (years)")
-linear.set_title("Linear axis: most countries crowd at the left")
 log.set_xscale("log")
-log.set_xticks([300, 1000, 3000, 10000, 30000],
-               ["300", "1 000", "3 000", "10 000", "30 000"])
-log.set_title("Log axis: life expectancy rises along one slope")
-fig.savefig("countries.svg")
-plt.show()
+fig.savefig("results/countries.svg")
 ```
 
 ```text
 $ python countries.py
 142 countries, 278 to 49357 US$
+half of them below 6124 US$
 ```
 
-![Life expectancy at birth against GDP per person for 142 countries in 2007, two panels with one y-axis from 40 to 82 years: on the linear x-axis most countries crowd below 10 000 US$ and the cloud bends; on the log x-axis, with ticks at 300, 1 000, 3 000, 10 000 and 30 000, the countries spread out and rise along one slope](img/s07/countries.svg)
+![Life expectancy at birth against GDP per person for 142 countries in 2007, the area of each point following the population, two panels with one y-axis, life expectancy from 39.6 to 82.6 years: on the linear x-axis, 0 to 50 000 US$, half the countries crowd into the leftmost eighth and the cloud bends; on the log x-axis, from 300 to 50 000 US$, the countries spread out and rise along one slope](img/s07/countries.svg)
 
-**Notice:** `sharey=True` gives both panels one y-axis, so only the x-axis differs; on the log axis 300 to 3 000 takes the same length as 3 000 to 30 000.
+The file holds 1704 rows, the columns `country`, `continent`, `year`, `lifeExp`, `pop`, `gdpPercap`; one row per country every five years, 1952–2007.
 
-**Ask the room:** which country gains more years from 1 000 US$ more a person: one at 1 000, or one at 30 000?
+**Notice:** half of the 142 countries lie below 6124 US$, the first eighth of the range of incomes on the linear axis; on the log axis 1000 to 10 000 US$ takes the same length as 10 000 to 100 000.
+
+**Ask the room:** which country gains more years from 1000 US$ more a person: one at 1000 US$, or one at 30 000?
 
 ??? note "Answer"
-    The one at 1 000: for it 1 000 more doubles the income, a long step to
-    the right where the points rise steeply. At 30 000 it is 3 % more, a step
-    too short to see. A log axis shows effects that go with the factor, not
-    with the amount.
-
----
+    The one at 1000: for it 1000 more doubles the income, a long step to
+    the right where the points rise steeply. At 30 000 it is 3% more, a
+    step too short to see. A log axis shows effects that go with the
+    factor, not with the amount.
 
 ### 7. Library card { #card }
 
 <!-- 0:51 · 3 min -->
 
-Every call of the examples and of the solution below, one line each.
+A figure (`fig`) holds one or more panels; each panel is an Axes (`ax`), with its own axes, marks and labels. `plt.subplots(1, 2)` gives the figure and a list of two Axes: `axs[0]` is the left one, `axs[1]` the right.
 
 | Call | What it does |
 |--|--|
-| `fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")` | a figure of 8 × 4.5 inches with one panel, `ax`; the labels kept inside the figure |
-| `plt.subplots(2, 1, sharex=True)` | two panels, one above the other, with one x-axis |
-| `plt.subplots(1, 2, sharey=True)` | two panels side by side, with one y-axis |
-| `ax.plot(x, y, "o-", color="0.8")` | a line through the points, a circle at each; `"0.8"` is a light grey |
-| `ax.scatter(x, y, s=12)` | points only, of size 12 |
-| `ax.errorbar(x, y, yerr=errors, fmt="o-", capsize=3)` | the points with a bar of ± `errors` at each |
-| `ax.set_xlim(a, b)`, `ax.set_ylim(a, b)` | the range of an axis |
-| `ax.set_xticks(positions, labels)` | where the ticks stand, and their text |
-| `ax.set_xscale("log")` | a log axis: each factor of ten the same length |
-| `ax.set_xlabel(...)`, `ax.set_ylabel(...)`, `ax.set_title(...)` | what an axis shows, with its unit; the title states the finding |
-| `ax.annotate(text, xy=(x, y), xytext=(tx, ty), arrowprops={"arrowstyle": "->"})` | a text at (tx, ty) with an arrow to (x, y) |
-| `ax.axhline(y)`, `ax.axvspan(a, b)`, `ax.fill_between([a, b], low, high)` | a line across the panel at y; a band across it from a to b; a band from low to high over a to b |
-| `ax.legend(frameon=False)` | the labels of the lines, without a frame |
-| `ax.twinx()` | a second y-axis on the same panel: two panels instead |
-| `fig.savefig("name.svg")`, `plt.show()` | the figure into a file; then a window |
+| `fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")` | a figure of 8 × 4.5 inches with one Axes; the labels kept inside the figure |
+| `fig, axs = plt.subplots(2, 1, sharex=True)` | two Axes, one above the other, with one x-axis (`sharey=True`: one y-axis) |
+| `counts, edges, bars = ax.hist(values, bins=range(-27, 37))` | a histogram with these edges; it returns the counts and the edges |
+| `ax.stairs(counts, edges)` | counts drawn as steps over given edges |
+| `ax.errorbar(x, y, yerr=bars, fmt="o")` | points with a bar of ± `bars` at each |
+| `ax.plot(x, y, "o-")` | a line through the points, a dot at each; no line to or from a `nan` |
+| `ax.bar(x, heights, width=25)` | bars, from zero |
+| `ax.scatter(x, y, s=area)` | points only, each of area `area` |
+| `ax.set_xlabel(...)`, `ax.set_ylabel(...)` | what an axis shows, with its unit |
+| `ax.set_ylim(0, 31)` | the range of the y axis |
+| `ax.set_xscale("log")`, `ax.set_yscale("log")` | a log axis: each factor of ten the same length |
+| `ax.legend(frameon=False)` | the `label=` of each mark, without a frame |
+| `fig.autofmt_xdate()` | dates on the x axis tilted |
+| `fig.savefig("results/name.svg")` | the figure into a file; the name's ending picks SVG or PNG |
+| `float("nan")`, `math.isnan(v)` | "not a number", for a value nobody measured; the test for it |
 
 ---
 
 ## Part 3 · The problem { #part-3 }
 
-### 8. Has Vilnius got warmer since 1881, and by how much? { #problem }
+### 8. Which bin width and which chart tell a visitor how long to wait? { #problem }
 
-<!-- 0:54 · 51 min -->
+<!-- 0:54 · 50 min: predict 5, solve 25, check 10, hand in 10 -->
 
-NOAA's GHCN-Daily holds the weather station of Vilnius day by day since
-1 January 1881: one line per day, the daily mean temperature in the column
-`TAVG`. The file, 6.1 MB:
+The file: 272 eruptions of the Old Faithful geyser in Yellowstone, two
+columns, `eruptions` (how long the eruption lasted, min) and `waiting`
+(the wait from it to the next eruption, min, in whole minutes), at
+`https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv`
+(W. Härdle, 1991, R's data set `faithful`; source in "Before the
+session"). Work in pairs, in `analysis`; any tools, an LLM too. The hand-in
+is a bin width and a chart, each with its reason.
 
-```text
-https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv
-```
+1. **Predict**, before any code: a sketch of the histogram of the 272
+   waits, and the bin width at which you expect its shape to show. Write
+   both as the first line in `AI_USE.md`.
+2. **Solve.** One script, `faithful.py`, that fetches the file, prints the
+   count, the lowest and highest wait and the file's step, and draws the
+   waits at three widths: the file's step, the library's ten default bins,
+   and one width you choose. It saves the one figure that answers the
+   visitor, with labelled axes, units and the bin width stated: a
+   histogram of `waiting`, or `waiting` against `eruptions`, the length of
+   the eruption before it, whichever you can defend. Then the result
+   line: the width, the chart and the wait it gives.
+3. **Check the machine's work**, each check with its number:
+    - the count, 272, and the bars added up: 272 again;
+    - the range: 43 to 96 min;
+    - the chosen width against the file's step and against the default:
+      what a width below 1 min does to every other bin, how many eruptions
+      a bin of 1 min holds, and where the ten default edges fall.
 
-Source: NOAA NCEI, GHCN-Daily version 3.35; cite Menne et al. 2012, doi:10.7289/V5D21VHZ, read on 10 November 2026.
+    Add each check to `AI_USE.md` as three lines: the prediction, the
+    check, its number.
 
-Work in pairs, with any tools, an LLM too: the work is the idea and the checks, not the typing.
+4. **Hand in.** `faithful.py`, `environment.yml`, `AI_USE.md`, and the one
+   result line. The figure is not handed in: the script makes it again.
 
-1. **Predict**, before any code. Warmer, colder or the same, by about how
-   much, and one reason. Write it down.
-2. **Solve.** One figure that answers the question, and one number with its
-   uncertainty: how much warmer or colder the last ten years were than the
-   first thirty.
-3. **Check the machine's work.**
-    - Work out by hand the mean of the last five days in the file, 20 to 24
-      August 2025, from their `TAVG`; compare it with your code's on the
-      same rows.
-    - Read off your result: the size of the numbers (a yearly mean of
-      Vilnius is a few degrees, not tens), how many days stand behind each
-      yearly mean and how many years behind each period, whether a line in
-      your figure runs across missing years.
-    - Set the answer against your prediction; where they differ, say which
-      was wrong, and why.
-4. **Hand in.** The figure, the number with its error, and two sentences in
-   your own words, ready to show.
+??? tip "Hint 1"
+    Try widths of 20, 10 and 5 min from 40: `bins=range(40, 101, 10)` gives
+    the edges 40, 50, …, 100.
 
-!!! warning "This question needs the NOAA file, not Open-Meteo"
-    86 years of the daily weather of Vilnius from Open-Meteo count as about
-    224 calls. Its free service allows the room's shared address 600 a
-    minute: the third pair that sends the request in the same minute is
-    refused, and so is everyone after it.
-
-??? tip "Hint 1: reading the file"
-    Every field is in quotes, and some hold commas (`"VILNIUS, LH"`, and
-    flags such as `",,r"`): `line.split(",")` cuts a line into 21 pieces
-    where the first line names 16 columns; `csv.reader` gives the 16.
-    `TAVG` is in tenths of a degree (`"  118"` is 11.8 °C), and empty on a
-    day without a mean.
-
-??? tip "Hint 2: from days to years"
-    Count the days of each year before averaging them: 1883 has 59, January
-    and February; 2025 ends on 24 August; 1916, 1917 and 1944 are missing.
-    A year with part of its days is no yearly mean: keep the years with,
-    say, 350 days or more, and say how many years each period keeps.
-
-??? tip "Hint 3: the number and the figure"
-    Choose the periods before you look: the first thirty years, 1881–1910,
-    and the last ten, 2016–2025. For each, the mean of its complete years
-    and its standard error, s / √n; the difference of two means has the
-    error √(e₁² + e₂²). In the figure every complete year as a point, without
-    a line (years are missing), and each period as a band:
-    `ax.fill_between([first, last], mean - error, mean + error)`.
+??? tip "Hint 2"
+    A visitor who has just watched an eruption knows how long it lasted. A
+    second figure: `waiting` against `eruptions`, one point per eruption.
 
 ??? note "One solution"
-    ```python title="vilnius.py"
+    ```python title="faithful.py"
     import csv
     import statistics
     import urllib.request
     import matplotlib.pyplot as plt
 
-    URL = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network"
-           "-daily/access/LH000026730.csv")
+    URL = "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv"
     with urllib.request.urlopen(URL) as response:
-        rows = list(csv.reader(response.read().decode().splitlines()))
-    column = rows[0].index("TAVG")      # the daily mean, in tenths of a degree
-    days = {}                           # year -> the daily means of that year
-    for row in rows[1:]:
-        if row[column]:                 # empty on a day without a mean
-            year = int(row[1][:4])
-            days[year] = days.get(year, []) + [int(row[column]) / 10]
-    means = {}
-    for year in days:
-        if len(days[year]) >= 350:      # fewer days make no yearly mean
-            means[year] = statistics.mean(days[year])
-    print(len(rows) - 1, "days,", len(days), "years,", len(means), "complete")
+        rows = list(csv.DictReader(response.read().decode().splitlines()))
+    waits = [float(row["waiting"]) for row in rows]        # minutes to the next eruption
+    lengths = [float(row["eruptions"]) for row in rows]    # minutes the eruption lasted
+    values = sorted(set(waits))
+    step = min(b - a for a, b in zip(values, values[1:]))
+    print(len(waits), "eruptions; waits from", min(waits), "to", max(waits), "min; step", step, "min")
 
-    fig, ax = plt.subplots(figsize=(9, 4.5), layout="constrained")
-    ax.plot(list(means), list(means.values()), "o", color="0.5", markersize=4,
-            zorder=3)                   # the years and their means, on top
+    fig, axs = plt.subplots(1, 3, sharey=True, figsize=(10, 3.2), layout="constrained")
+    for ax, bins in zip(axs, [range(40, 101), 10, range(40, 101, 5)]):
+        counts, edges, bars = ax.hist(waits, bins=bins)
+        width = round(edges[1] - edges[0], 1)
+        print("width", f"{width:g}", "min:", int(sum(counts)), "in all,", [int(n) for n in counts])
+        ax.set_xlabel(f"Wait (min), bins of {width:g} min")
+    axs[0].set_ylabel("Eruptions")
+    fig.savefig("results/faithful_bins.svg")
 
-
-    def period(first, last, color):
-        """The mean of the complete years first to last, ± its standard error."""
-        values = []
-        for year in range(first, last + 1):
-            if year in means:
-                values.append(means[year])
-        mean = statistics.mean(values)
-        error = statistics.stdev(values) / len(values) ** 0.5
-        label = f"{first}–{last}: {mean:.2f} ± {error:.2f} °C"
-        print(label, f"({len(values)} years)")
-        ax.fill_between([first, last], mean - error, mean + error,
-                        color=color, alpha=0.6, label=label)
-        return mean, error
-
-
-    old, old_error = period(1881, 1910, "C0")
-    normal, normal_error = period(1961, 1990, "C2")
-    new, new_error = period(2016, 2025, "C3")
-    print(f"2016-2025 minus 1881-1910: {new - old:.2f} ± "
-          f"{(new_error ** 2 + old_error ** 2) ** 0.5:.2f} °C")
-    print(f"2016-2025 minus 1961-1990: {new - normal:.2f} ± "
-          f"{(new_error ** 2 + normal_error ** 2) ** 0.5:.2f} °C")
-    ax.set_ylim(4, 10.5)
-    ax.set_xlabel("Year")
-    ax.set_ylabel("Yearly mean temperature (°C)")
-    ax.set_title("Vilnius: 2016–2025 1.5 °C warmer than 1881–1910, "
-                 "2.1 °C warmer than 1961–1990")
-    ax.legend(frameon=False, loc="upper left",
-              title="Grey: one year. Bands: mean ± standard error")
-    fig.savefig("vilnius.svg")
-    plt.show()
+    short = [w for w, e in zip(waits, lengths) if e < 3]
+    long = [w for w, e in zip(waits, lengths) if e >= 3]
+    print("r =", round(statistics.correlation(lengths, waits), 2))
+    print("after < 3 min:", len(short), "waits, mean", round(statistics.mean(short), 1), "min")
+    print("after >= 3 min:", len(long), "waits, mean", round(statistics.mean(long), 1), "min")
+    fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
+    ax.scatter(lengths, waits, s=10)
+    ax.axvline(3, color="0.6", linewidth=1)
+    ax.hlines([statistics.mean(short), statistics.mean(long)], [1.5, 3], [3, 5.2],
+              color="C1", label="mean wait on each side of 3 min")
+    ax.legend(frameon=False, loc="upper left")
+    ax.set_xlabel("Length of an eruption (min)")
+    ax.set_ylabel("Wait until the next eruption (min)")
+    fig.savefig("results/faithful.svg")
     ```
 
     ```text
-    $ python vilnius.py
-    51041 days, 142 years, 134 complete
-    1881–1910: 6.51 ± 0.16 °C (26 years)
-    1961–1990: 5.95 ± 0.18 °C (30 years)
-    2016–2025: 8.01 ± 0.27 °C (9 years)
-    2016-2025 minus 1881-1910: 1.50 ± 0.31 °C
-    2016-2025 minus 1961-1990: 2.07 ± 0.32 °C
+    $ python faithful.py
+    272 eruptions; waits from 43.0 to 96.0 min; step 1.0 min
+    width 1 min: 272 in all, [0, 0, 0, 1, 0, 3, 5, 4, 3, 5, 5, 6, 5, 7, 9, 6, 4, 3, 4, 7, 6, 0, 4, 3, 4, 3, 2, 1, 1, 2, 4, 5, 1, 7, 6, 8, 9, 12, 15, 10, 8, 13, 12, 14, 10, 6, 6, 2, 6, 3, 6, 1, 1, 2, 1, 0, 1, 0, 0, 0]
+    width 5.3 min: 272 in all, [16, 28, 26, 24, 9, 23, 62, 55, 23, 6]
+    width 5 min: 272 in all, [1, 20, 32, 24, 17, 9, 23, 54, 57, 23, 11, 1]
+    r = 0.9
+    after < 3 min: 97 waits, mean 54.5 min
+    after >= 3 min: 175 waits, mean 80.0 min
     ```
 
-    ![The yearly mean temperature of Vilnius, 1881 to 2024, one grey point for each year with 350 days or more, on an axis from 4 to 10.5 °C; three bands mark the mean ± standard error of 1881–1910 (6.51 °C), 1961–1990 (5.95 °C) and 2016–2025 (8.01 °C); the points scatter between 4.4 and 8.2 °C until 1990 and rise to 9.32 °C in 2024](img/s07/vilnius.svg)
+    ![The 272 waits of Old Faithful in three histograms with one count axis: bins of 1 min, ragged, 0 to 15 eruptions each; ten default bins of 5.3 min from 43 to 96 min; bins of 5 min from 40 to 100 min, two groups, one near 50 to 60 min and a taller one near 75 to 85 min](img/s07/faithful_bins.svg)
 
-    By hand, 20 to 24 August 2025: (14.1 + 13.3 + 15.2 + 12.7 + 11.8) / 5
-    = 13.42 °C.
+    ![The wait until the next eruption against the length of the eruption, 272 points in two clouds: eruptions of 1.6 to 2.9 min followed by waits of 43 to 71 min, eruptions of 3.1 to 5.1 min followed by waits of 64 to 96 min; a grey line at 3 min, and the mean wait on each side, 54.5 and 80.0 min, as orange lines](img/s07/faithful.svg)
 
-    In Vilnius the years 2016–2025 (nine of them complete) were 1.50 ± 0.31 °C
-    warmer than 1881–1910 and 2.07 ± 0.32 °C warmer than 1961–1990. The four
-    warmest years of the record are 2024, 2020, 2019 and 2023.
+    Bins of 20 min from 40 give 77, 103, 92: one broad hump. Bins of 10 min
+    give 21, 56, 26, 77, 80, 12: two groups. Bins of 5 min show the two
+    groups with room to see their shape. Bins of 1 min are the file's step:
+    each bin is one whole minute and holds 0 to 15 eruptions, ragged; below
+    1 min every other bin is empty. The ten default bins are 5.3 min wide,
+    a width nobody chose: their edges fall between whole minutes, so a bin
+    holds five or six of the possible values.
 
-**With your own project data:** a quantity of your own project measured over
-time. Count what stands behind each mean (days, samples) and leave out the
-incomplete ones; then the same question: has the last stretch moved away from
-the first by more than the standard error?
+    The histogram says the wait is about 55 or about 80 min; the scatter
+    says which: the length of the eruption just seen predicts the wait
+    (r = 0.90).
+
+    The check log in `AI_USE.md`:
+
+    ```text
+    Predicted: two peaks, near 50 and 80 min, seen at bins of about 5 min.
+    Checked: 272 eruptions, the bars add up to 272 at each width; waits 43 to 96 min, step 1 min.
+    Number: ten default bins are 5.3 min wide; at 1 min each bin holds 0 to 15 eruptions.
+    ```
+
+    The result line: "Bins of 5 min; after an eruption shorter than 3 min
+    wait about 55 min, after a longer one about 80 min (97 and 175
+    eruptions, r = 0.90)."
+
+**With your own project data:** the same question on your file: the step of your main column, three widths, and the one you can defend.
 
 ---
 
@@ -600,130 +535,97 @@ the first by more than the standard error?
 
 ### 9. Three questions about the pairs' figures { #discuss }
 
-<!-- 1:45 · 15 min -->
+<!-- 1:44 · 15 min -->
 
-Two or three pairs show their figure and read their two sentences.
+Three pairs show their figure and read their result line.
 
-**Ask the room:** one pair's figure has 1883 as the coldest year of Vilnius, at −5.6 °C, and 2025 among the warmest. What went wrong?
-
-??? note "Answer"
-    1883 has 59 days in the file, January and February: the mean of two
-    winter months, not of a year. 2025 ends on 24 August, without its
-    autumn and winter. A mean is as complete as the days behind it: count
-    them first.
-
-**Ask the room:** in this file 1881–1910 is 0.56 °C warmer than 1961–1990, while NASA's band of 44° to 64° north (section 10) has 1881–1910 about half a degree colder than 1961–1990. Which do you trust for the early years, and why?
+**Ask the room:** which bin width, and why?
 
 ??? note "Answer"
-    NCEI writes that GHCN-Daily "has not been homogenized to account for
-    artifacts associated with the various eras in reporting practice at any
-    particular station". Over 145 years a station's surroundings,
-    instruments and hours of observation can change; this file's flags also
-    show a change of source, `r` until 1993 and `S` from 1994. NASA averages
-    many stations and adjusts them for such steps. A second, independent
-    data set is the check of a single raw station (section 10).
+    A width between the file's step and the shape: 1 min is the step, and
+    the counts of 0 to 15 per bin are mostly noise; 20 min (77, 103, 92)
+    melts the two groups into one hump. 5 or 10 min shows both groups.
+    Edges on whole minutes give every bin the same number of possible
+    values.
 
-**Ask the room:** one pair compared 2024, 9.32 °C, with 1881, 5.61 °C, and found 3.7 °C. Why are the means of the periods a better answer?
+**Ask the room:** which chart answers a visitor who has just watched an eruption?
 
 ??? note "Answer"
-    The years scatter by about 0.8 °C around their period's mean; two
-    single years picked from them are a window chosen for its story, as in
-    section 5. The mean of a period has a standard error, and the periods
-    were chosen before looking.
+    The wait against the length of the eruption. The histogram offers two
+    answers, about 55 and about 80 min; the length of the eruption just
+    seen picks one: after one shorter than 3 min, 54.5 min on average
+    (97 eruptions), after a longer one 80.0 min (175).
 
-A figure answers a question when what the question compares stands on one axis, over the whole record, against a reference, with its uncertainty.
+**Ask the room:** which of the checks found something in the machine's first answer?
+
+??? note "Answer"
+    Most often the width: a call with no `bins=` draws ten bins of 5.3 min,
+    a number taken from the range (96 − 43) ÷ 10, not from the data's step.
+    A script that imports pandas stops in `analysis` with
+    `ModuleNotFoundError`: the environment holds Matplotlib only.
+
+A bin width is chosen against the data's step and its count, and stated on the axis; the chart follows the question the reader has.
 
 ---
 
 ## Optional, if the room is fast { #optional }
 
-### 10. Has the band of latitudes of Vilnius warmed faster than the Earth? { #band }
+### 10. The days of 20 °C or more, 2005–2009, on an axis from 88 and from 0 { #lie-factor }
 
-<!-- — · 15 min -->
+<!-- — · 10 min -->
 
-NASA's GISTEMP v4 gives the yearly mean temperature of the whole Earth and of
-eight bands of latitude, 1880 to 2025, each as its difference from the mean of
-1951–1980 at the same place, in °C. Vilnius, at 54.7° north, lies in the band
-44° to 64° north, the column `44N-64N` (NASA Goddard Institute for Space
-Studies, public domain, 10 kB):
+A bar is read by its length, so its axis starts at zero. The lie factor measures how far a figure exaggerates: the effect shown ÷ the effect in the data, where an effect is the change ÷ the starting value.
 
-```text
-https://data.giss.nasa.gov/gistemp/tabledata_v4/ZonAnn.Ts+dSST.csv
+```python title="warm.py"
+import matplotlib.pyplot as plt
+from fetch import rows
+
+years = [2005, 2006, 2007, 2008, 2009]
+warm = [0, 0, 0, 0, 0]                    # days of 20 °C or more, per year
+for row in rows:
+    year = int(row["DATE"][:4])
+    if (year in years and row["TMAX"].strip()
+            and row["TMAX_ATTRIBUTES"].split(",")[1] == "" and int(row["TMAX"]) >= 200):
+        warm[years.index(year)] += 1
+print(warm)
+high, low = max(warm), min(warm)
+shown = ((high - 88) - (low - 88)) / (low - 88)   # the change the bars show, axis at 88
+data = (high - low) / low                         # the change in the numbers
+print("shown", round(shown, 2), " data", round(data, 3), " lie factor", round(shown / data, 1))
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
+for ax, bottom in zip(axs, [88, 0]):
+    ax.bar(years, warm)
+    ax.set_ylim(bottom, 100)
+    ax.set_xlabel("Year")
+axs[0].set_ylabel("Days of 20 °C or more")
+fig.savefig("results/warm.svg")
 ```
 
-Predict, solve, check the machine's work, hand in, as in section 8: one figure, and for the band and for the Earth the warming of 2016–2025 against 1951–1980 with its error.
+```text
+$ python warm.py
+51041 rows, 1881-01-01 to 2025-08-24
+[96, 97, 96, 90, 93]
+shown 3.5  data 0.078  lie factor 45.0
+```
 
-??? note "One solution"
-    ```python title="warming.py"
-    import statistics
-    import urllib.request
-    import matplotlib.pyplot as plt
+![The days of 20 °C or more in Vilnius, 2005 to 2009: 96, 97, 96, 90 and 93, as bars twice; on the left the axis runs from 88 to 100 and the bar of 2008 looks a quarter as tall as that of 2006; on the right the axis runs from 0 to 100 and the five bars look nearly equal](img/s07/warm.svg)
 
-    URL = "https://data.giss.nasa.gov/gistemp/tabledata_v4/ZonAnn.Ts+dSST.csv"
-    with urllib.request.urlopen(URL) as response:
-        lines = response.read().decode().splitlines()
-    print(lines[0])
-    names = lines[0].split(",")
-    years = []
-    earth = []
-    band = []
-    for line in lines[1:]:
-        parts = line.split(",")
-        years.append(int(parts[0]))
-        earth.append(float(parts[names.index("Glob")]))
-        band.append(float(parts[names.index("44N-64N")]))
-    print(len(years), "years,", years[0], "to", years[-1])
+From 88 the bars of 2006 and 2008 are 9 and 2 units long: (9 − 2) ÷ 2 =
+3.5. In the numbers, (97 − 90) ÷ 90 = 0.078. The lie factor is 3.5 ÷ 0.078
+= 45; with the axis from 0 it is 1.0. Tufte (1983): below 0.95 or above
+1.05 distorts.
 
+### 11. Your project: one figure of its main column { #project }
 
-    def mean_and_error(values, first, last):
-        """The mean of the years first to last, and its standard error."""
-        chosen = values[years.index(first):years.index(last) + 1]
-        error = statistics.stdev(chosen) / len(chosen) ** 0.5
-        return statistics.mean(chosen), error
-
-
-    for name, values in [("Earth", earth), ("44N-64N", band)]:
-        old, old_error = mean_and_error(values, 1951, 1980)
-        new, new_error = mean_and_error(values, 2016, 2025)
-        error = (old_error ** 2 + new_error ** 2) ** 0.5
-        print(f"{name}: 2016-2025 is {new - old:.2f} ± {error:.2f} °C warmer")
-
-    fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
-    ax.axvspan(1951, 1980, color="0.92")
-    ax.axvspan(2016, 2025, color="0.92")
-    ax.axhline(0, color="grey", linewidth=0.8)
-    ax.plot(years, band, color="C3", label="44°N to 64°N, the band of Vilnius")
-    ax.plot(years, earth, color="black", label="The whole Earth")
-    ax.set_xlabel("Year")
-    ax.set_ylabel("Difference from the 1951–1980 mean (°C)")
-    ax.set_title("The band of Vilnius warmed 1.6 °C, the Earth 1.0 °C")
-    ax.legend(frameon=False)
-    fig.savefig("warming.svg")
-    plt.show()
-    ```
-
-    ```text
-    $ python warming.py
-    Year,Glob,NHem,SHem,24N-90N,24S-24N,90S-24S,64N-90N,44N-64N,24N-44N,EQU-24N,24S-EQU,44S-24S,64S-44S,90S-64S
-    146 years, 1880 to 2025
-    Earth: 2016-2025 is 1.01 ± 0.05 °C warmer
-    44N-64N: 2016-2025 is 1.57 ± 0.11 °C warmer
-    ```
-
-    ![The yearly difference from the 1951–1980 mean, 1880 to 2025: the band 44° to 64° north in red, the whole Earth in black, both on one y-axis with a line at 0; the periods 1951–1980 and 2016–2025 shaded; both curves below 0 before 1920, the red one above the black since 2010 and near 1.9 °C in 2024 and 2025, the black one near 1.2 °C](img/s07/warming.svg)
-
-    In 2016–2025 the band of 44° to 64° north was 1.57 ± 0.11 °C warmer
-    than in 1951–1980, the whole Earth 1.01 ± 0.05 °C: the band warmed about
-    one and a half times as much, a difference far larger than the errors.
+In your own repository: one figure of the project's main column, made by
+one script from the raw file, with units on both axes, the bin width
+stated, and the values left out counted and printed.
 
 ---
 
 ## Aims practised
 
-- ♻️ **Reproducibility:** every figure comes from one script that fetches
-  its data from a public address; `environment.yml` lists the package with
-  its version, and the page names the date of the data.
-- 🔧 **Tool-agnosticism:** the data are plain CSV files read with Python's
-  standard library, and the figures SVG files that any browser opens.
-- ⚙️ **Automation:** run a script again and its figure follows the newest
-  data, with the same axes, labels and title.
+- ♻️ **Reproducibility:** every figure comes from one script that fetches its data from a public address, with a seed for the random sample and the date of the file written down.
+- 📁 **Data and files:** a file read before it is drawn: empty fields kept as gaps, flagged values counted and left out, the bin width set against the file's step.
+- ⚙️ **Automation:** a figure is made again by running its script, not by hand; the machine's code is checked by three numbers.

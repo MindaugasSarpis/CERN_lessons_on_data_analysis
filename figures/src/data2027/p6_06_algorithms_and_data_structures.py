@@ -87,9 +87,11 @@ DATA = {
                "readme.txt",
                "0e4e6f0e6947cf1add884c328a01760f31c56ef5fb86b85ed57dd5dc4c4aeaa6", 29587,
                GHCN_LICENCE),
+    # airports.csv changes daily: the copy of 21 Dec 2026 (86 585 rows; 86 551 on 17 Dec).
+    # Germany's and Lithuania's rows and nearest pairs are the same in both copies.
     "airports": ("https://davidmegginson.github.io/ourairports-data/airports.csv",
                  "airports.csv",
-                 "59d6dd5e2caf6c7fe6ef44d7d61b2d8f5d98698cf3f9879437e55631a95b262e", 12785388,
+                 "5f4bdad6f2efd9f188621b24601785694409fca297d22d5e0b14cb5a34dbbe2a", 12791109,
                  'OurAirports, https://ourairports.com/data/: "All data is released to the Public '
                  'Domain, and comes with no guarantee of accuracy or fitness for use." (read 17 Dec 2026)'),
 }

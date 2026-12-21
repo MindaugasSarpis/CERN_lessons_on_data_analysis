@@ -1,245 +1,619 @@
-# 8: Data Quality and Uncertainty
+# 8: Describing Data and Probability
 
-Lecture 7 drew the hours of the weather station and found the mean of ten
-years, 7.16 °C, in the dip between a cold and a warm peak. Lecture 8 asks how
-sure that number is. It first checks that every hour behind it is valid (120
-hours of `-999` turn 7.16 into 5.78), then describes the hours by a few
-numbers, counts probabilities in them, sets them against the Gaussian, and
-measures how two columns move together. Each idea comes as an expression with
-the numbers of the log pushed through it, often the four measured hours of
-the evening of 21 July 2019. It ends on the standard error s/√N: 0.030 °C
-if the hours were independent, and, since an hour nearly repeats the hour
-before, 0.22 °C from the ten yearly means. The answer: 7.16 ± 0.22 °C.
+Which numbers describe one column of a table, and which rows do they leave
+out? The lecture answers on one file: the Palmer penguins, 344 adult birds
+of three species on three islands of the Palmer Archipelago, Antarctica,
+measured in 2007–2009. Their flipper lengths have two peaks and a mean of
+200.9 mm between them. The lecture first checks the table with five rules,
+each with a count; then builds the mean, the variance and the standard
+deviation by hand on four bill lengths and on all 342; then counts
+probabilities as shares of rows, conditional ones in a smaller table, and
+multiplies them for independent events; and ends by splitting the table
+into groups, where a mean of all birds turns out to be a weighted mean of
+the species.
+
+The slides are schematic: tables, figures, demos, a formula with its
+numbers. The section **Lecture notes** below says in full sentences what
+the slides leave to the spoken word.
+
+**Uses:** [Information and Data](lecture_1.md) (the mark a file writes for
+"unknown"); [Python and Environments](lecture_4.md) (the running total of
+a loop; Python counts from 0); [Algorithms and Data
+Structures](lecture_6.md) (sorting, the median, a percentile); [Data
+Visualisation](lecture_7.md) (a histogram and its bins; quartiles and the
+box plot).
+**Used later in:** [Uncertainty of a Measurement](lecture_9.md) (the
+uncertainty of a mean; the product rule); A Signal on a Background, and
+How a Collaboration Checks It (twenty looks; the product rule); From a
+Laptop to the Grid (signal and background counted in the 2 × 2 table);
+Machine Learning: from a Threshold to a Language Model (the 2 × 2 table; a
+weighted mean).
 
 ## What the lecture covers
 
-1. **The question**: the mean of 87 552 hours, the ten yearly means, and
-   how far 7.16 °C can be from the station's long-run mean: 0.03, 0.2, 1 or
-   9 °C?
-2. **Is every hour valid?** The six hours of 21 July 2019, two of them
-   `-999`: the mean −316.15 °C with the marks, 25.275 °C without; the whole
-   log, 5.78 and 7.16 °C; the marks in a figure; how files mark a missing
-   value; four ways to treat the 120 hours (5.783, 7.150, 7.160, 7.174 °C);
-   a published mean changed by left-out rows (Reinhart and Rogoff,
-   corrected by Herndon, Ash and Pollin); five checks, each with a count;
-   the unit of `temp_c`, checked with numbers.
-3. **Describing a distribution**: the hours in bins of 1 °C, a histogram; the mean of
-   the cold and the warm half of the year; the sum sign Σ; the mean, the
-   deviations, the variance and the standard deviation, each with the four
-   hours pushed through (25.275 °C, s = 1.58 °C) and run in Python; the log,
-   s = 8.85 °C; the median against the mean, and in Python; percentiles, read
-   off the sorted hours (the 21 888th of 87 552 is the 25 % point, −0.2 °C).
-4. **Probability by counting**: P(frost) = 22 352 / 87 552 = 0.255; the
-   share settles as hours are counted at random (on a logarithmic axis);
-   P(frost) in each month and
-   at each hour of a March day; conditional probability; frost given the
-   hour before, 0.956, and given no frost before, 0.015; neighbouring hours
-   are not independent (0.244 counted against 0.065); the same count on one
-   day, live. A condition turned around: a rapid COVID test on 100 000 people
-   without symptoms finds 0.53 of the infected, yet a positive test means
-   infection only 0.40 of the time (Cochrane review, 2025); in Israel on
-   15 August 2021, 58 % of severe COVID cases were vaccinated, while the
-   not vaccinated were 3.1 times as often severe, and split by age the
-   vaccinated were less often severe in each group.
-5. **The Gaussian**: the curve with μ = 7.16 and σ = 8.85 °C pushed through
-   it (a density: 3946 hours per 1 °C at the top), live; the 68 / 95 / 99.7 %
-   areas; the
-   hours against the curve: 62.6 % within ± s, not 68.3 %, and no long
-   tails; means of 100 random hours are Gaussian.
-6. **Correlation**: temperature and humidity of every hour; the covariance
-   and r, pushed through with the four hours (r = −0.93) and live; r of
-   pairs of columns (−0.70 for temperature and humidity, 0.996 for an hour
-   and the next); random pairs against neighbouring hours; r measures only a
-   straight line (day of the year, r = 0.21).
-7. **The standard error**: s/√N for independent values, checked on random
-   hours (0.885 against 0.890 °C for means of 100), and live for N = 1 to
-   1000; an error bar, one mean of 100 random
-   hours, 6.94 °C, drawn ± one standard error (0.885), ± two and ± s; what ±
-   one standard error means, as 50 intervals; how it shrinks with N, live; the standard error of 7.16 if the
-   hours were independent, 0.030 °C.
-8. **When hours are not independent**: means of 1000 hours at random (0.28)
-   and in a row (7.75 °C); r against the time between two hours; the ten
-   yearly means, s = 0.70 °C, and their standard error, 0.22 °C; one year's
-   own ± (0.10) against the scatter of the years (0.70); writing a result
-   with its ±; the ± that belongs to 7.16, which answers the opening
-   question.
-9. **Recap**: one line per part.
-10. **For the curious**, after the recap and outside the lecture time: six
-    tenths of the variance of the hours is the seasons; why the variance
-    divides by N − 1; the three axioms of probability; Bayes' rule
-    (P(January | frost) = 0.2835); the binomial (frost hours among ten, at
-    random and in a row); the Poisson (hours of 30 °C or more); the
-    variance of a sum, checked with two random hours (12.52 °C) and two
-    neighbouring hours (17.68 °C), of aX + b, and of a mean, σ²/N, derived;
-    error propagation for factors and differences; the ± from means of blocks, an
-    hour to a year.
+1. **The data and the question** (slides 1–5): the Palmer penguins; 342 of
+   344 birds measured, three species; what was measured on each bird.
+2. **Checking a Table** (slides 6–12): how files mark a missing value; the
+   NA cells of each column; why 11 rows have an NA; five checks, each with
+   a count; ATLAS data certified for physics (CERN).
+3. **Centre and Spread** (slides 13–33): *i* and *x<sub>i</sub>*; the
+   running total and Σ; the mean; deviations; each deviation as a square
+   (demo); the variance, the root and the standard deviation; the same
+   steps on all 342 bills; the variance of four bills drawn 100 000 times;
+   the bills within one s; the median; the mean and the median when one
+   value is wrong (demo); percentiles, quartiles and the box plot; the
+   machine check.
+4. **Counting a Probability** (slides 34–51): species as shares; P(A); two
+   columns counted together; a condition makes the table smaller (demo);
+   P(A | B); swapping the condition; a rapid test on 100 000 people; the
+   663 who test positive (demo); independent events; probabilities
+   multiply; five coin tosses each (with the room); powers of 31 ÷ 32;
+   twenty looks at noise; at least one false find in *k* looks (demo).
+5. **A Table Split into Groups** (slides 52–60): *r* on two scatter plots;
+   bill depth against bill length by species (Simpson's paradox); the mean
+   of all birds from three species means; mean body mass on three islands,
+   split by species (demo); what allows the word cause; the answer; the
+   recap.
+6. **For the Curious** (61–68), **Check Yourself** (69–75), Glossary and
+   Symbols.
 
-## The lecture, part by part
+Six **Quick Check** slides (11, 24, 31, 41, 51, 56) state a task; the
+answer appears on a click.
 
-The lecture is slides 1–69 and estimates about 116 min. Slides 70–81 are
-the optional section For the Curious and slides 82–90 the self-check
-quizzes; neither takes lecture time.
+## Mathematics used for the first time
 
-| Slides | Part |
-|--|--|
-| 1–3 | The question: how far can 7.16 °C be from the station's long-run mean? A show of hands for 0.03, 0.2, 1 or 9 °C |
-| 4–12 | Is every hour valid: the six hours, the whole log with and without the marks, the marks in a figure, how files mark a missing value, four ways to treat 120 missing hours, a published mean changed by left-out rows, five checks with counts, the unit of `temp_c` |
-| 13–24 | Describing a distribution: the histogram and its bins, the two halves of the year, Σ, the mean, the deviations, variance and standard deviation, the four hours in Python, s of the log, the median and in Python, percentiles |
-| 25–37 | Probability by counting: P(frost), the share settling, frost in each month, conditional probability, frost at 03:00 and 14:00 in March, frost given the hour before, independence, one day live; a rapid COVID test on 100 000 people (P(positive \| infected) = 0.53, P(infected \| positive) = 0.40); severe COVID in Israel on 15 August 2021, by vaccination (P(vaccinated \| severe) = 0.58) and by age |
-| 38–44 | The Gaussian: the curve, in Python, its areas, the hours against it, the check in numbers, means of random hours |
-| 45–53 | Correlation: the scatter of temperature and humidity, the same hours as columns (turned by hand), covariance, r, r live, pairs of columns, random and neighbouring pairs, r and a curve |
-| 54–60 | The standard error: s/√N checked on random hours, the mean of N random hours live, an error bar, what ± means, how it shrinks with N, 0.030 |
-| 61–68 | Not independent: hours in a row, r against the time between hours, the ten yearly means, 0.22, one year's own ±, writing a result with its ±, the ± that belongs to 7.16 |
-| 69 | The recap |
+| Notion | Slides | The number |
+|--|--|--|
+| *i*, which row; *x<sub>i</sub>*, the i-th value | 14–15 | x<sub>4</sub> = 36.7 mm, row 5 of the file |
+| Σ, the sum | 16–17 | 39.1 + 39.5 + 40.3 + 36.7 = 155.6 mm |
+| *x̄*, the mean | 18 | 155.6 ÷ 4 = 38.9 mm; all 342: 15 021.3 ÷ 342 = 43.92 mm |
+| a deviation, *x<sub>i</sub>* − *x̄* | 19 | +0.2, +0.6, +1.4, −2.2 mm; they add to 0 |
+| *s²*, the variance | 20–21 | 7.20 ÷ (4 − 1) = 2.40 mm² (÷ 4: 1.80 mm²) |
+| √, the root | 22 | √2.40 = 1.55, since 1.55² = 2.4025 |
+| *s*, the standard deviation | 23 | 1.55 mm; all 342: 5.46 mm |
+| P(A), a probability | 35–36 | P(Adelie) = 152 ÷ 344 = 0.44 |
+| P(A \| B), a conditional probability | 37–40 | P(Adelie \| Dream) = 56 ÷ 124 = 0.45; P(Dream \| Adelie) = 56 ÷ 152 = 0.37 |
+| the product for independent events | 44–48 | 0.495 × 0.438 = 0.217 against 73 ÷ 333 = 0.219; (31 ÷ 32)³⁰ = 0.39 |
+| *p*, the probability of one look; (1 − *p*)<sup>k</sup> | 49–50 | 1 − 0.95²⁰ = 0.64 |
+| a weighted mean | 55–57 | (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm |
 
-- **Slides 5, 6, 10, 15, 31, 32, 34, 35, 36, 37, 43 and 68** show the
-  question or the numbers first and the result on a click. **Slides 17,
-  19, 48, 49, 60 and 65** step a formula one click at a time: the symbols
-  first, then the numbers of the log in their place (in the accent
-  colour), then the result: the mean and the standard deviation of the
-  four hours, their covariance and r, the standard error of 7.16 (s and N,
-  √87 552 = 295.9, 0.030, then the condition) and of the ten years.
-  **Slide 79** (For the Curious) builds the variance of a mean in three
-  clicks, one line of the derivation each.
-- **Slide 47 is a figure in three dimensions** that works offline: the
-  hours as columns over temperature and humidity. It turns by itself; drag
-  to turn and tilt it; the buttons at its left glide to three views (along
-  the humidity, along the temperature, from above); a double-click goes back
-  to the opening view.
-- **Slide 56 is an interactive figure** that works offline: pick N = 1, 4,
-  16, 100 or 1000 hours per mean and read the spread of the 1000 means
-  beside s/√N; at 100 and 1000 press "zoom in".
-- **Slides 20, 23, 33, 40, 50 and 59** run plain Python in the browser,
-  each pushing a list of the log through the slide's expression. The first
-  run downloads the Python runtime and needs the internet. The notes of
-  each say what to change and run again.
-- **Every figure fills its slide** and is drawn from `weather.csv` by
-  `figures/src/probability.py`, which also prints every number the slides
-  state: `python figures/src/probability.py`.
-- **Slide 57** explains an error bar for a room that sees one for the first
-  time: one mean of 100 random hours, 6.94 °C, with three bars, ± one
-  standard error (6.06 to 7.83), ± two and ± s, and says that a figure has
-  to name its ±. **Slide 58** shows 50 intervals of ± one standard error;
-  28 of them hold the mean, against 67 % of 2000. The note says why 50 is
-  not enough to show 68 %.
-- **New notions get a line where they first appear**: what a histogram's
-  bar counts (14), a percentile read off the sorted hours (24), a
-  logarithmic axis (27 and 63), a density (39), an area as a share of the
-  values (41), z (43), the colour scale of tens (46).
-- **Slides 70–81** (For the Curious) are for time left at the end or for
-  students afterwards.
+## Lecture notes
+
+### The data and the question (slides 1–5)
+
+The quote is from Laplace's *Essai philosophique sur les probabilités*
+(1814), in the English translation by F. W. Truscott and F. L. Emory
+(*A Philosophical Essay on Probabilities*, Wiley, 1902): "the theory of
+probabilities is at bottom only common sense reduced to calculus". A
+variant with "nothing but" circulates; the 1902 translation says "only".
+
+The Palmer penguins were measured by Kristen Gorman and the Palmer
+Station Long Term Ecological Research programme (K. B. Gorman, T. D.
+Williams and W. R. Fraser, "Ecological sexual dimorphism and environmental
+variability within a community of Antarctic penguins (genus
+*Pygoscelis*)", PLoS ONE 9(3): e90081, 2014), and packaged as
+`palmerpenguins` by Allison Horst, Alison Hill and Kristen Gorman (2020,
+doi:10.5281/zenodo.3960218). The file is
+`https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv`:
+15 241 bytes, 344 rows and 8 columns (`species`, `island`,
+`bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, `body_mass_g`,
+`sex`, `year`), SHA-256 `f204db2c…7a93`, the same on 17 and 21 December
+2026. The package's README: "Data are available by CC-0 license". The
+file writes `NA` for a value not known: 19 cells in 11 rows. Row 1 is
+`Adelie,Torgersen,39.1,18.7,181,3750,male,2007`; row 4,
+`Adelie,Torgersen,NA,NA,NA,NA,NA,2007`, is a bird with no measurement.
+
+The 344 birds are a sample: the rows the table holds, of all the birds
+that nest on the three islands. The paper says how they were chosen:
+"When study nests were found at the one-egg stage, both adults were
+captured to obtain blood samples used for molecular sexing and SI
+analyses, and measurements of structural size and body mass." Species:
+Adelie 152, Chinstrap 68, Gentoo 124.
+
+The opening histogram counts the 342 flipper lengths in 13 bins of 5 mm
+from 170 mm: 2, 6, 24, 45, 62, 51, 19, 19, 35, 36, 24, 11, 8. The peaks
+are at 190–195 mm (62 birds: 47 Adelie and 15 Chinstrap) and 215–220 mm
+(36, all Gentoo). The mean, 200.9 mm, lies between them, in a bin of 19;
+the median is 197 mm.
+
+The bill is measured along its upper ridge (the culmen), its depth as its
+height at the base; flipper length in millimetres, body mass in grams.
+
+### Checking a Table (slides 6–12)
+
+A file marks a value it does not know in one of three ways: an empty
+cell, a word (`NA`, `NaN`, `n/a`) or a number (`−999`, `9999`). The first
+two cannot be added; a number can, and enters every mean without a
+warning. The mark is found in the file or in its description, then
+counted.
+
+The `NA` of each column: none in `species`, `island` and `year`; two in
+each of the four measurements, in rows 4 and 272; eleven in `sex`. That
+is 19 cells in 11 rows; 333 rows have no `NA` at all, and 342 birds have
+their four measurements.
+
+The reasons are in the `Comments` column of the package's raw table,
+`…/inst/extdata/penguins_raw.csv` (53 098 bytes, the same 344 birds in
+the same order, 17 columns). Rows 4 and 272: "Adult not sampled." Rows 9,
+10, 11 and 12: "No blood sample obtained." (rows 10 and 11 add "for
+sexing"). Rows 48, 179, 219, 257 and 269: "Sexing primers did not
+amplify." (row 48 adds "Not enough blood for isotopes."). Sex was read
+from DNA in a blood sample. Rows 9–12 are the two adults of the nests N5
+and N6 on Torgersen, both dated 9 November 2007: missing values come in
+clusters. The nine birds without sex but with a mass weigh 4006 g on
+average, against 4202 g for all 342.
+
+A check is a rule with a count. Each rule is written from what a column
+means, before the file is counted, and its count is written down, zeros
+included:
+
+| Check | The rule | Rows that break it |
+|--|--|--|
+| Completeness | a value in every cell | 11 rows (19 cells) |
+| Validity | species and island each one of three names; sex `male` or `female`; year 2007, 2008 or 2009, the study's three seasons | 0, the `NA` aside |
+| Uniqueness | no row twice | 0 |
+| Consistency | a bird has all four measurements or none; its bill is longer than it is deep | 0; 2 birds have none; the smallest length − depth is 13.5 mm |
+| Units | bill length 25–70 mm, bill depth 10–25 mm, flipper 150–250 mm, body mass 2000–7000 g | 0; found 32.1–59.6 mm, 13.1–21.5 mm, 172–231 mm, 2700–6300 g |
+
+The limits of the Units rule are generous bounds around the size of an
+adult penguin of these species, chosen so that a value in the wrong unit
+falls outside: a mass typed in kilograms (3.75) or a flipper in
+centimetres (18.1). The table has no bird id, so Uniqueness here means
+that no two rows are equal in every column; the raw table has an id per
+bird.
+
+The CERN link: ATLAS certifies its data before any analysis uses them.
+Each part of the detector flags each luminosity block, a stretch of
+data-taking of about one minute ("In general one LB corresponds to a time
+period of 60 s"), and the blocks that pass every flag go into the Good
+Runs List, the files every analysis reads. Of the proton–proton data
+recorded at 13 TeV in 2015–2018, 95.6% were certified for physics (ATLAS
+Collaboration, "ATLAS data quality operations and performance for
+2015–2018 data-taking", JINST 15 (2020) P04003,
+[arXiv:1911.04632](https://arxiv.org/abs/1911.04632), abstract, read on
+21 December 2026). CMS publishes its lists of validated runs with its open
+data, for example
+[opendata.cern.ch/record/14211](https://opendata.cern.ch/record/14211).
+
+### Centre and Spread (slides 13–33)
+
+*i* numbers the rows that have a value, from 1 to N: the first five rows
+of `bill_length_mm` are 39.1, 39.5, 40.3, `NA` and 36.7 mm, so row 5 of
+the file is *i* = 4 and N = 4 (342 in the whole column). *i* is a label,
+not a measurement; Python counts from 0. *x<sub>i</sub>* is the value of
+row *i*: x<sub>1</sub> = 39.1 mm, x<sub>4</sub> = 36.7 mm.
+
+The running total of a loop, `total = total + x`, gives 39.1, 78.6, 118.9,
+155.6 mm. Σ, the Greek capital S, read "sum", writes it as one sign:
+Σ x<sub>i</sub> adds x<sub>i</sub> once for each *i* from 1 to N. The mean
+*x̄*, read "x bar", is the sum divided by the count: 155.6 ÷ 4 = 38.9 mm.
+
+A deviation is a value minus the mean: +0.2, +0.6, +1.4 and −2.2 mm. The
+deviations add to 0 for any values, because the mean is what makes them
+balance; so their mean says nothing about the spread. Squared, they
+cannot cancel: 0.04, 0.36, 1.96 and 4.84 mm², 7.20 mm² in all. The bird
+2.2 mm below the mean gives 4.84 of the 7.20, two thirds. Moving the line
+away from the mean makes the sum grow: 7.24 at 39.0 mm, 7.84 at 38.5, 8.64
+at 39.5, 10.44 at 38.0, 12.04 at 40.0; it is smallest at the mean.
+
+The variance *s²* is the squared deviations added and divided by N − 1:
+7.20 ÷ 3 = 2.40 mm². Divided by N it would be 1.80 mm². The four values
+lie closer to their own mean than to the mean of the whole column (the
+sum of squares is smallest at their own mean), so dividing by N gives too
+little on average; N − 1 makes up for it. The root, √, is the side of a
+square with that area: √2.40 = 1.55, since 1.55² = 2.4025. The standard
+deviation *s* is the root of the variance, in the unit of the values:
+1.55 mm. It measures the spread, how far data lie from their mean. In
+centimetres the four bills give 3.89 cm, 0.0240 cm² and 0.155 cm: s
+follows the unit, s² its square.
+
+All 342 bills: Σ x<sub>i</sub> = 15 021.3 mm, *x̄* = 43.92 mm, the sum
+of squared deviations 10 164.2 mm², divided by N 29.72 mm², by N − 1
+29.81 mm², s = 5.46 mm. For four values the divisor changes the first
+digit, for 342 the third. s is larger than for the four because the four
+are Adelie of one island and the 342 are three species.
+
+The check of N − 1 by drawing: four bills drawn at random from the 342,
+with replacement (`random.Random(8)`, four `choice` per draw), the sum of
+their squared deviations from their own mean divided by 4 and by 3,
+100 000 times. The means over the draws: 22.3 mm² and 29.7 mm². Here the
+342 are all there is to draw from, so their own spread is the plain mean
+of their squares, 29.72 mm². Divided by 3 the four-bill variance agrees
+with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it, the
+(N − 1) ÷ N = 3 ÷ 4 of For the Curious.
+
+The meaning of s, counted: 204 of the 342 bills (60%) lie within one s of
+the mean, between 38.46 and 49.38 mm; 336 (98%) within two s. The bills
+in bins of 2 mm from 32 mm: 3, 19, 40, 38, 36, 31, 37, 44, 37, 39, 11, 5,
+0, 2.
+
+The median is the middle of the sorted values: as many below it as
+above. With an even count it is the mean of the two in the middle: for
+the four bills (39.1 + 39.5) ÷ 2 = 39.3 mm; for the 342, the 171st and
+172nd, 44.4 and 44.5 mm, so 44.45 mm (mean 43.92 mm).
+
+The body masses (all multiples of 25 g): N = 342, mean 4202 g, median
+4050 g, s = 802 g. An outlier is a value far from the rest. One added
+value of −999, a mark read as a number, gives 343 values, mean 4187 g,
+median 4050 g, s 849 g. The heaviest bird, 6300 g, typed as 63 000 g
+gives mean 4368 g, median 4050 g, s 3277 g. The median does not move: it
+reads a place in the sorted list. Whether an outlier is a mistake is found
+in the source, not in the plot. The lightest bird typed as 270 g in place
+of 2700 g: mean 4195 g, s 826 g; median and quartiles unchanged.
+
+A percentile is the value a given share of the way along the sorted list;
+the quartiles are the 25th and 75th percentiles. The course's rule:
+count share × N places along the sorted values; a whole number, halfway
+between that value and the next; otherwise the next value up. For the
+342 masses: 5% → 17.1 places, the 18th value, 3150 g; 25% → 85.5, the
+86th, 3550 g; 50% → 171, halfway between the 171st and 172nd, 4050 g;
+75% → 256.5, the 257th, 4750 g; 95% → 324.9, the 325th, 5650 g. Linear
+interpolation, pandas' default, gives the same five values here. The box
+plot draws the quartiles as a box, the median as a line, and whiskers to
+the last values within 1.5 box lengths: the box is 3550–4750 g, 1200 g
+wide, the fences 1750 and 6550 g, the whiskers 2700 and 6300 g; no mass
+lies beyond them.
+
+### The machine check (slides 32–33)
+
+Run on 21 December 2026: a chat assistant that runs Python, with
+`penguins.csv` attached, in three new chats. The question as a student
+types it:
+
+```text
+What is the mean bill length?
+```
+
+The same question as a specification:
+
+```text
+The file penguins.csv has 344 rows; a missing value is written NA. Take
+the column bill_length_mm (millimetres). Give its mean over the rows where
+it is not NA, to two decimals, the number of rows used and the number left
+out, and show the code.
+```
+
+All three chats ran code on the file and answered 43.92 mm, and each said
+that 2 rows are `NA` and that the mean is over the other 342. The
+expectation of the brief (a mean with no count, a mean of the 333
+complete rows, or a number from memory) did not happen. The slide shows
+what did happen; the check still applies, since the count is what tells
+the four means apart:
+
+| The 2 `NA` are | Values in the mean | Mean |
+|--|--|--|
+| left out | 342 | 43.92 mm |
+| set to 0 | 344 | 15 021.3 ÷ 344 = 43.67 mm |
+| left out with every row that has any `NA` | 333 | 43.99 mm |
+| read as −999, had the file used that mark | 344 | 37.86 mm |
+
+Filling the two with their species' means (an Adelie and a Gentoo) gives
+43.92 mm again and makes s smaller (5.454 against 5.460 mm). A script
+that calls `dropna()` on the whole table before taking the mean gets the
+third line without a word.
+
+??? note "Chat 1, as asked: the answer"
+
+    The mean bill length is **43.92 mm**. That is 43.9219 before rounding.
+
+    The file has 344 rows. Two of them have no bill length (they are marked `NA`), so I left them out and averaged the other 342. The script is at mean_bill.py.
+
+??? note "Chat 2, as asked: the answer"
+
+    The mean bill length is **43.92 mm**.
+
+    I took it from the `bill_length_mm` column of `penguins.csv`. The file has 344 rows, and 2 of them have no bill length (they show as `NA`). The mean is over the other 342 penguins: 43.9219 mm before rounding.
+
+??? note "Chat 3, as asked: the answer"
+
+    The mean bill length is 43.92 mm (43.9219 to four decimals).
+
+    I averaged the bill_length_mm column of penguins.csv across 342 penguins. Two rows have NA for bill length and were left out, so the file's 344 data rows give 342 values. No value failed to parse.
+
+    The script is mean_bill.py.
+
+??? note "The specification, in a fourth chat: the answer"
+
+    The mean of bill_length_mm over the rows where it is not NA is **43.92 mm**.
+
+    - Rows in the file: 344
+    - Rows used (value present): 342
+    - Rows left out (NA): 2
+
+    The unrounded mean is 43.9219298245614. I checked that 342 + 2 = 344. I used only the standard library, so there are no pandas or NaN-handling surprises. The script treats the literal `NA` (and an empty cell) as missing.
+
+    ```python
+    import csv, sys
+    path = sys.argv[1]
+    vals, na = [], 0
+    with open(path, newline="") as f:
+        r = csv.DictReader(f)
+        for row in r:
+            v = row["bill_length_mm"].strip()
+            if v == "NA" or v == "":
+                na += 1
+            else:
+                vals.append(float(v))
+    print(len(vals) + na, len(vals), na, f"{sum(vals)/len(vals):.2f}", sum(vals)/len(vals))
+    ```
+
+    It printed `344 342 2 43.92 43.9219298245614`.
+
+    The pandas equivalent is `s = pd.read_csv("penguins.csv", na_values="NA")["bill_length_mm"]`, then `round(s.mean(), 2)`, `s.notna().sum()` and `s.isna().sum()`.
+
+The paths in the answers are shortened to the file names.
+
+### Counting a Probability (slides 34–51)
+
+A probability is the share of the rows where a statement is true:
+P(A) = rows where A is true ÷ N, read "P of A". Species and island are
+never `NA`, so N = 344: P(Adelie) = 152 ÷ 344 = 0.44, P(Chinstrap) = 0.20,
+P(Gentoo) = 0.36. A probability lies between 0 and 1, and A and not A add
+to 1: P(not Adelie) = 192 ÷ 344 = 0.56.
+
+Two columns counted together give a table of counts:
+
+| | Biscoe | Dream | Torgersen | all |
+|--|--|--|--|--|
+| Adelie | 44 | 56 | 52 | 152 |
+| Chinstrap | 0 | 68 | 0 | 68 |
+| Gentoo | 124 | 0 | 0 | 124 |
+| all | 168 | 124 | 52 | 344 |
+
+"And" is one cell: P(Adelie and Dream) = 56 ÷ 344 = 0.16. "Or" is a row
+plus a column with the shared cell counted once: (152 + 124 − 56) ÷ 344 =
+0.64.
+
+A condition makes the table smaller. P(A | B), read "P of A given B",
+counts only the rows where B is true: P(A | B) = rows where A and B are
+true ÷ rows where B is true. On Dream: P(Adelie | Dream) = 56 ÷ 124 =
+0.45, P(Chinstrap | Dream) = 68 ÷ 124 = 0.55, P(Gentoo | Dream) = 0. Among
+the Adelie: on Biscoe 44 ÷ 152 = 0.29, on Dream 56 ÷ 152 = 0.37, on
+Torgersen 52 ÷ 152 = 0.34. Swapping the condition changes the count below
+the line: P(Dream | Adelie) = 0.37, not 0.45. P(Gentoo | Biscoe) = 124 ÷
+168 = 0.74, but P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo of the
+table lives on Biscoe.
+
+The rapid test: the Cochrane review CD013705 of rapid antigen tests
+(Cochrane Database of Systematic Reviews, 28 November 2025,
+doi:10.1002/14651858.CD013705.pub4) gives, for people without symptoms
+tested where testing was open to anyone, a sensitivity of 53.0% and a
+specificity of 99.6%, and works the example of a prevalence of 0.5%. On
+100 000 people: 500 infected, of whom 265 test positive and 235 negative;
+99 500 not infected, of whom 398 test positive and 99 102 negative; 663
+positive in all. The table is a 2 × 2 table: four counts, the truth in
+the rows and the test's decision in the columns, with margins labelled
+"all". Efficiency (also called sensitivity, or recall) is the share of
+true cases kept, read along the infected row: P(positive | infected) =
+265 ÷ 500 = 0.53. The false-alarm rate is the share of non-cases kept,
+read along the other row: P(positive | not infected) = 398 ÷ 99 500 =
+0.004. Purity is the share of kept cases that are true, read down the
+positive column: P(infected | positive) = 265 ÷ 663 = 0.40; the review
+gives the same 40%. The base rate is the share with the condition before
+any test, here 0.5%: 0.4% of 99 500 people is more people than 53% of 500.
+At 5% infected: 2650 true and 380 false positives, purity 0.87; at 0.1%:
+53 and 400, 0.12; at 10%: 5300 and 360, 0.94. Counts are rounded to whole
+people.
+
+Independent events: B says nothing about A, P(A | B) = P(A). Among the
+333 birds with a known sex, 165 are female (0.50): 73 of 146 Adelie
+(0.50), 34 of 68 Chinstrap (0.50), 58 of 119 Gentoo (0.49). Knowing the
+species does not help guess the sex. Counts scatter, so a counted share is
+never exactly equal to another; "close to" is as much as a table can
+show. The equal sexes are how the birds were chosen, both adults of each
+nest, a male and a female (172 nests of two birds in the raw table; in the
+163 nests where both are sexed, one male and one female), not a fact
+about penguins. Island and species are not independent: P(Gentoo) = 0.36,
+P(Gentoo | Biscoe) = 0.74.
+
+For independent events the probabilities multiply. Two coin tosses have
+four outcomes, HH, HT, TH, TT; heads twice is one of four, 1 ÷ 2 × 1 ÷ 2
+= 0.25. On the penguins: P(female and Adelie) = 73 ÷ 333 = 0.219, and
+P(female) × P(Adelie) = 0.495 × 0.438 = 0.217, close. Gentoo and Biscoe:
+124 ÷ 344 = 0.36, not 0.36 × 0.49 = 0.18.
+
+Five tosses give five heads with probability (1 ÷ 2)⁵ = 1 ÷ 32 = 0.031,
+and anything else with 31 ÷ 32 = 0.96875. People toss independently, so
+each further person multiplies the chance that nobody has five heads by
+31 ÷ 32: 0.969, 0.938, 0.909, 0.881, 0.853 for one to five people, 0.728
+for 10, 0.530 for 20, 0.386 for 30. A power counts the factors:
+0.969³⁰ = 0.39, so somebody in a room of 30 has five heads with
+probability 0.61. On average a room of 30 holds 30 ÷ 32 = 0.94 people
+with five heads.
+
+The same steps with a look at noise: *p* is the probability of a false
+find in one look, here 0.05. A look is another column, another group,
+another threshold, another binning. In *k* independent looks, P(no false
+find) = (1 − *p*)<sup>k</sup>: 0.95, 0.9025, 0.857 for one to three
+looks, 0.488 for 14, 0.358 for 20; at least one false find: 0.05, 0.10,
+0.14, 0.51, 0.64. From 14 looks on a false find is more likely than not;
+for 50 looks, 0.92; for 10, 1 − 0.60 = 0.40. The demo's 1000 runs (its
+generator, mulberry32 with seed 8, a fresh generator for each *k*) count
+616 runs with a find at *k* = 20, 487 at *k* = 14 and 49 at *k* = 1:
+0.62, 0.49 and 0.05 against the computed 0.64, 0.51 and 0.05.
+
+### A Table Split into Groups (slides 52–60)
+
+*r* says how closely two columns follow a line: +1 on a rising line, −1
+on a falling one, near 0 with no line. Over the 342 birds, body mass
+against flipper length gives *r* = +0.87; bill depth against bill length
+−0.24. Split by species, bill depth against bill length is positive in
+each: Adelie +0.39 (151 birds), Chinstrap +0.65 (68), Gentoo +0.64 (123).
+Gentoo have long, shallow bills; the three clouds lie side by side and the
+line through all of them tilts down. Simpson's paradox is a relation that
+reverses when the table is split into groups.
+
+A weighted mean counts each group as often as it has rows. The mean bill
+length by species: Adelie 38.79 mm (151 birds), Chinstrap 48.83 mm (68),
+Gentoo 47.50 mm (123). The plain mean of the three is 45.04 mm; weighted
+by the birds, (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm,
+the mean of all 342 bills. The weighted sum is 15 020.2 mm, not 15 021.3,
+because the three means are rounded; both give 43.92. A quick check:
+(100 × 40 + 300 × 48) ÷ 400 = 18 400 ÷ 400 = 46 mm, not 44.
+
+Mean body mass by island: Biscoe 4716 g (167 birds weighed), Dream 3713 g
+(124), Torgersen 3706 g (51). Split by species: the Adelie weigh 3710 g on
+Biscoe (44), 3688 g on Dream (56) and 3706 g on Torgersen (51), within
+22 g; the Chinstrap on Dream 3733 g (68); the Gentoo, all on Biscoe,
+5076 g (123). Biscoe's mean is high because 123 of its 167 birds are
+Gentoo: (44 × 3710 + 123 × 5076) ÷ 167 = 4716 g, and Dream's (56 × 3688 +
+68 × 3733) ÷ 124 = 3713 g. An island's mean is the weighted mean of its
+species.
+
+What allows the word cause, a change in one thing that brings a change in
+another: before "A causes B", rule out chance (twenty looks give a false
+find with probability 0.64), a confounder (a third column that goes with
+both columns compared: species goes with the island and with body mass,
+and with bill length and with bill depth), and selection (which rows are
+in the table: adults at study nests, in the egg stage; 2 of 344 not
+measured). In an experiment the treatment is assigned at random, by
+drawing lots, so no third column goes with it. Nobody assigned a bird to
+an island or a bill to a bird: the table is an observation.
+
+The answer: flipper length 200.9 mm, s = 14.1 mm, from 342 of 344 birds.
+By species: Adelie 190.0 mm (s 6.5 mm, 151 birds), Chinstrap 195.8 mm
+(s 7.1 mm, 68), Gentoo 217.2 mm (s 6.5 mm, 123). The band from mean − s to
+mean + s, 186.9–215.0 mm, holds 215 of the 342 birds, 63%. One number
+leaves out the 2 birds not measured, the spread and the species. The two
+peaks of the opening histogram are two groups of species, and the mean of
+all lies between them because it is their weighted mean.
+
+### For the Curious (slides 61–68)
+
+**Why N − 1.** The mean *x̄* of N values is the number that makes the sum
+of their squared deviations smallest, so squares taken from *x̄* are
+smaller than squares taken from the mean of the whole column. On average
+they are (N − 1) ÷ N of the column's mean square: 3 ÷ 4 for four values,
+which the 100 000 draws show as 22.3 ÷ 29.72 = 0.75. Dividing by N − 1 in
+place of N makes up for it.
+
+**The formula of *r*.** For the first four measured birds: lengths 39.1,
+39.5, 40.3, 36.7 mm, mean 38.9 mm; depths 18.7, 17.4, 18.0, 19.3 mm, mean
+18.35 mm. The products of the deviations: 0.07, −0.57, −0.49, −2.09 mm²,
+sum −3.08 mm². s of the lengths 1.549 mm, of the depths 0.827 mm.
+*r* = −3.08 ÷ (3 × 1.549 × 0.827) = −3.08 ÷ 3.843 = −0.80.
+
+**Bayes' rule.** P(infected | positive) = P(positive | infected) ×
+P(infected) ÷ P(positive) = 0.53 × 0.005 ÷ 0.00663 = 0.40, the same as the
+count 265 ÷ 663.
+
+**Berkeley, 1973.** The table: P. J. Bickel, E. A. Hammel and J. W.
+O'Connell, "Sex Bias in Graduate Admissions: Data from Berkeley", Science
+187 (1975) 398–404 (pages as Crossref gives them; R's documentation
+prints 398–403); R's `UCBAdmissions`, "Aggregate data on applicants to
+graduate school at Berkeley for the six largest departments in 1973
+classified by admission and sex", via Rdatasets,
+`https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv`
+(590 bytes, 24 rows, 5 columns: `rownames`, `Admit`, `Gender`, `Dept`,
+`Freq`; header `rownames,Admit,Gender,Dept,Freq`, row 1
+`1,Admitted,Male,A,512`). No licence is stated for the data; Rdatasets:
+"My understanding is that these datasets are free to re-distribute." The
+counts add to 4526 applicants. The paper's whole study is a different
+table: 12 763 applications to 101 departments, 8442 men (about 44%
+admitted) and 4321 women (about 35%).
+
+In the six departments, men 1198 of 2691 were admitted (44.5%), women 557
+of 1835 (30.4%). By department, A to F:
+
+| Dept. | men: applied | men: admitted | women: applied | women: admitted |
+|--|--|--|--|--|
+| A | 825 | 62.1% | 108 | 82.4% |
+| B | 560 | 63.0% | 25 | 68.0% |
+| C | 325 | 36.9% | 593 | 34.1% |
+| D | 417 | 33.1% | 375 | 34.9% |
+| E | 191 | 27.7% | 393 | 23.9% |
+| F | 373 | 5.9% | 341 | 7.0% |
+| all | 2691 | 44.5% | 1835 | 30.4% |
+
+Women are admitted more often in A, B, D and F. Each overall rate is the
+weighted mean of the six rates, weighted by applications: women (89 + 17
++ 202 + 131 + 94 + 24) ÷ 1835 = 557 ÷ 1835 = 30.4%; men (512 + 353 + 120
++ 138 + 53 + 22) ÷ 2691 = 1198 ÷ 2691 = 44.5%. The confounder is the
+department each applicant chose: 51% of the men and 7% of the women
+applied to A and B, the two departments that admit most. The plain means
+of the six rates are 38.1% (men) and 41.7% (women).
+
+**Severe COVID in Israel, 15 August 2021.** The counts as printed in
+J. Morris's table of 17 August 2021 (Israeli Ministry of Health data;
+[covid-datascience.com](https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated)):
+severe cases 301 of 5 634 634 fully vaccinated (5.3 per 100 000) and 214
+of 1 302 912 not vaccinated (16.4); under 50, 11 of 3 501 118 (0.3) and
+43 of 1 116 834 (3.9); 50 and over, 290 of 2 133 516 (13.6) and 171 of
+186 078 (91.9). Morris later added: "My original table had two typos --
+the 91.9 was 90.9 and 2,133,516 was 2,170,563 … These were powerpoint cut
+and paste typos, and did not affect the %, cases per 100k, or
+effectiveness numbers." The counts as printed add to the table's totals
+(3 501 118 + 2 133 516 = 5 634 634; 11 + 290 = 301) and give the printed
+rates; 2 170 563 would give 13.4 per 100 000 and a total of 5 671 681. The
+slide shows the counts as printed and says so. Age is the confounder: most
+vaccinated people are 50 and over, where severe disease is far more
+common; within each age group the vaccinated rate is the lower one.
 
 ??? info "For the lecturer"
 
-    When time is short, skip the slides of this table (about 12 min); For
-    the Curious and the quizzes take no lecture time. To jump, type the
-    slide number and press Enter.
+    **Props:** a coin for each student (or a coin-toss page on a phone)
+    for slide 46. Expected by room size, someone with five heads: 20
+    people 0.47, 25: 0.55, 30: 0.61, 40: 0.72, 60: 0.85, 100: 0.96; on
+    average 0.94 people with five heads in a room of 30. If nobody
+    stands: (31 ÷ 32)³⁰ = 0.39, said aloud, then built up on slides 47 and
+    48. No purchase is assumed; about 100 dice or a Geiger counter would
+    add nothing this lecture needs.
 
-    | Skip | Slides |
-    |--|--|
-    | How files mark a missing value | 8 |
-    | A published mean changed by left-out rows | 10 |
-    | The unit of `temp_c`, checked with numbers | 12 |
-    | The median in Python | 23 |
-    | Frost at 03:00 and at 14:00 in March | 30 |
-    | The Gaussian in Python | 40 |
-    | Writing a result with its ± | 67 |
+    **The machine check:** run the student's prompt on the room's own chat
+    tools before the lecture, with `penguins.csv` attached, and replace
+    the machine's line of slide 32 if the answer differs (a mean with no
+    count, or 43.99 mm from 333 rows). Slide 33 holds whatever the tools
+    answer.
 
-    - **Do not cut** slide 3 (the question, with the counts of the show of
-      hands on the board) or slide 68, which answers it with the four
-      numbers of the opening.
-    - **Do not cut** slides 54–60 and 62–65: the standard error s/√N, and
-      the reason it fails for the hours. The seminar computes the same
-      0.030 and 0.22 with pandas.
-    - On the slides that bring a result on a click, ask the room before
-      clicking.
-    - Press one ▶ before the lecture, so that the Python runtime has
-      loaded.
-    - Use slides 47 and 56 on the projected window, not in the presenter
-      view; the audience window follows the presenter's.
+    **Skip list, in this order, with the minutes each gives back:** the
+    slider presses of slide 43, keeping its opening state (1); slide 41
+    (1); slide 27 (2); slide 9 (2); slide 50's last two presses, *k* = 14
+    and *k* = 1 (1). Slide 30 is not on the list: slide 31 and the
+    quartile mode of slide 29's demo use its numbers.
+
+    **Swaps:** *the admissions in place of the islands*: after slide 56,
+    in place of slide 57, show slides 65, 66 and 67 (the Berkeley card 2
+    min, the split 3 min, the weighted mean of six rates 2.5 min): 7.5
+    min in place of 3, paid by the first three items of the skip list:
+    116.5 min. *The vaccine table in place of the islands*: in place of
+    slide 57, show slide 68 (3 min, the same as slide 57). On slide 58
+    the confounder then reads the department, or age.
+
+    **A later start:** a session that begins at slide 34 needs slides 3,
+    4 and 8 (the table, the 344 rows, the 2 birds not measured); slides
+    52–60 and the answer also use the mean (slide 18) and s (slide 23).
+    Slide 55 states the mean of all 342 bills with its division, so it
+    does not lean on slide 25.
+
+    **The Units rule (slide 10):** its four limits are generous bounds
+    chosen before the count; no published table of adult sizes was
+    opened for them. Name a field guide's ranges here if the room asks
+    where they come from.
+
+    **Figures and demos:** the static figures (`viz_p08_*`) and the
+    components `MeanMedianDrag`, `CountsTable`, `NaturalFrequencies`,
+    `TwentyLooks`, `SimpsonSplit` and the 2027 `MissSquares` are drawn on
+    their own branches; until they arrive the deck cannot be rendered.
 
 ## Check yourself
 
-No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 82–90: eight quiz slides for students to try afterwards. The same
-questions, with their answers:
-
-1. A file holds four temperatures, 10.0, 12.0, −999 and 14.0 °C, where
-   −999 marks a failed reading. What is the mean temperature?
-   *12.0 °C, the mean of the three readings. Read as a number, the mark
-   gives (10.0 + 12.0 − 999 + 14.0) / 4 = −240.75 °C.*
-2. Three hours measure 2, 4 and 6 °C. What is their standard deviation s,
-   dividing by N − 1?
-   *2 °C: the deviations from the mean 4 are −2, 0 and +2, their squares
-   add up to 8, and 8 / 2 = 4 °C², whose root is 2. Dividing by N = 3 would
-   give 1.63 °C.*
-3. Of 1000 evenings, 400 are clear, and 300 of the clear evenings are
-   followed by frost. What is P(frost | clear evening)?
-   *0.75: only the 400 clear evenings are counted, 300 / 400. 0.30 is
-   P(clear and frost).*
-4. A Gaussian holds 68.3 % of its values within the mean ± s. The hours of
-   the log hold 62.6 %. What does this say?
-   *The hours are not Gaussian: the cold and the warm half of the year form
-   two peaks with a dip at the mean, so fewer hours lie near it.*
-5. 400 independent values have a standard deviation s = 6. What is the
-   standard error of their mean?
-   *6 / √400 = 0.3. Four times as many values would halve it.*
-6. The 87 552 hours give s/√N = 0.030 °C, and the ten yearly means give
-   0.22 °C. Why is 0.030 too small?
-   *The hours are not independent: an hour nearly repeats the hour before
-   (r = 0.996, P(frost | frost the hour before) = 0.956). The yearly means
-   are close to independent.*
-7. The correlation of temperature and humidity over the hours of the log is
-   r = −0.70. Which statement holds?
-   *Warm hours tend to be drier, along a falling line with scatter; r alone
-   does not say why. Both follow the time of day and the season.*
-8. Two independent measurements have standard errors 0.3 and 0.4 °C. What
-   is the standard error of their difference?
-   *√(0.3² + 0.4²) = 0.5 °C: for independent values the variances add, for
-   a difference as for a sum.*
+1. 43.67 mm: 15 021.3 ÷ 344; the zeros add nothing to the sum and two to
+   the count.
+2. 1.63 mm: squared deviations 4, 0, 0, 4; 8 ÷ 3 = 2.67 mm²; √2.67 = 1.63.
+   1.41 divides by 4.
+3. The median: the heaviest bird stays the heaviest. The mean goes from
+   4202 to 4368 g; s and the sum change too.
+4. 0.55: 68 ÷ 124. 0.20 is P(Chinstrap); P(Dream | Chinstrap) = 1.
+5. 0.23: 1 − 0.95⁵ = 1 − 0.77. 0.25 counts the runs with two finds twice.
+6. Most birds on Biscoe are Gentoo: 123 of 167, 5076 g on average; an
+   Adelie weighs the same on both islands.
 
 ## Paired seminar
 
-[Seminar 8 · pandas](../seminars/seminar_08.md) asks a question of the same kind with pandas, on real open data. The room makes the conda environment `analysis` (weeks 8 and 9) with pandas and Matplotlib. The lecturer runs four scripts: the daily record of the Vilnius weather station since 1881 (GHCN-Daily, NOAA NCEI), read from its address, with temperatures in tenths of °C, empty fields and a flagged 198 °C; NOAA's Mauna Loa CO₂ table, whose mark `-1` read as a number moves a mean from 25.5 to 19.1; a histogram of the days of 1991–2020 with the mean ± s; the ± of their mean from the days (0.09) and from the thirty years (0.14). Then pairs, with any tools and an LLM, answer whether July 2025 in Vilnius was warmer than the Julys of 1991–2020, and how sure that is (+0.47 ± 0.31 °C).
-
-## Slides that left the deck
-
-On 14 December 2026 the answer in five steps, the answer in the README and
-the checklist for a mean left the deck, since the answer slide and the Recap
-say the same; they are kept in
-`lectures/content/parked/08_cut_slides.md`. The decks
-this lecture replaced on 9 November 2026 are described in
-`docs/delivery-log.md`.
-
-## Further reading
-
-- **D. Freedman, R. Pisani, R. Purves**, *Statistics*: probability, the
-  normal curve and the standard error in plain words, with worked numbers.
-- **R. J. Barlow**, *Statistics: A Guide to the Use of Statistical Methods
-  in the Physical Sciences*: the same ideas as physicists use them.
-- **JCGM 100:2008**, *Guide to the Expression of Uncertainty in
-  Measurement* (GUM): how a result and its uncertainty are written.
-- **T. Herndon, M. Ash, R. Pollin** (2013), *Does High Public Debt
-  Consistently Stifle Economic Growth? A Critique of Reinhart and Rogoff*.
-
-## Take-aways
-
-- A missing value is declared, counted and left out, and the README says
-  how many and why. A code read as a number moves a mean far: 120 rows
-  of −999 turn 7.16 into 5.78 °C.
-- Every check of a table is a rule written before the count, with its
-  count, zeros included.
-- The mean is the balance point of the values; the standard deviation s is
-  how far a single value typically lies from it; the median is the middle of
-  the sorted values and hardly moves for a few wild ones.
-- A probability counted from data is a share: P(frost) = 0.255. A condition
-  changes it: 0.956 after a frost hour, 0.015 after none.
-- The Gaussian holds 68.3 % within ± σ and 95.4 % within ± 2σ. The hours
-  are not Gaussian; means of many independent values are.
-- r measures how closely two columns follow a straight line, from −1 to +1,
-  and says nothing about why; a curve can have r near 0.
-- For N independent values the standard error of the mean is s/√N; four
-  times the data halve it.
-- Values that repeat their neighbours make s/√N too small. An honest ±
-  comes from values that are close to independent: here the ten yearly
-  means, 7.16 ± 0.22 °C.
+[Seminar 8 · pandas](../seminars/seminar_08.md): the penguin table read
+from its address with pandas, its `NA` counted per column; the lecture's
+machine check run live and the mean for each count; the five checks as
+lines of pandas; a summary table by species; a table of counts and its
+conditional shares, and *r*; then a problem: was the ozone over New York
+in the summer of 1973 higher on hot days, checked against a script an LLM
+wrote and six mistakes planted in it.
