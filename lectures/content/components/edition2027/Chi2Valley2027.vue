@@ -91,8 +91,8 @@ const spec = computed(() => {
     name: 'chi2-valley',
     label: 'chi-square of a straight line through the ten yearly means, as a surface over the slope and the constant term: one lowest point',
     axes: [
-      { label: 'slope a (°C per year)', lo: a[0], hi: a[1], len: 1.7, ticks: ticksOf(a[0], a[1], 0.05), decimals: 2 },
-      { label: 'constant term b (°C)', lo: b[0], hi: b[1], len: 1.25, ticks: ticksOf(b[0], b[1], 0.25), decimals: 2 },
+      { label: 'a (°C per year)', lo: a[0], hi: a[1], len: 1.7, ticks: ticksOf(a[0], a[1], 0.05), decimals: 2 },
+      { label: 'b (°C)', lo: b[0], hi: b[1], len: 1.25, ticks: ticksOf(b[0], b[1], 0.25), decimals: 2 },
       { label: 'χ²', lo: z[0], hi: z[1], len: 0.9, ticks: ticksOf(z[0], z[1], 1), decimals: 0 },
     ],
     view: { azim: 65, elev: 22, dist: 5, turn: 60 },

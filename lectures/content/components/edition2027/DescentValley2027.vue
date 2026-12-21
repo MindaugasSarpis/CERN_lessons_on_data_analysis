@@ -131,8 +131,8 @@ const axes = computed(() => {
   const ticksOf = (lo, hi, step) => { const out = []; for (let i = Math.ceil(lo / step - 1e-9); i * step <= hi + 1e-9; i++) out.push(round(i * step, 6)); return out }
   const aStep = 0.1 * k.value
   return [
-    { label: `slope a (${perWord.value})`, lo: A[0], hi: A[1], len: 1.7, ticks: ticksOf(A[0], A[1], aStep).filter((_, i) => i % 2 === 1), decimals: k.value === 1 ? 1 : 0 },
-    { label: 'constant term b (°C)', lo: B[0], hi: B[1], len: 1.25, ticks: ticksOf(B[0], B[1], 0.5), decimals: 1 },
+    { label: `a (${perWord.value})`, lo: A[0], hi: A[1], len: 1.7, ticks: ticksOf(A[0], A[1], aStep).filter((_, i) => i % 2 === 1), decimals: k.value === 1 ? 1 : 0 },
+    { label: 'b (°C)', lo: B[0], hi: B[1], len: 1.25, ticks: ticksOf(B[0], B[1], 0.5), decimals: 1 },
     { label: 'S (°C²)', lo: Z[0], hi: Z[1], len: 0.9, ticks: ticksOf(Z[0], Z[1], 5), decimals: 0 },
   ]
 })

@@ -138,7 +138,11 @@ function readState({ scope, tol }) {
     on: [...pg.querySelectorAll('.demo-frame .demo-btn.on')].map((b) => b.dataset.demoButton),
     marks,
   });
-  const bare = JSON.stringify({ text: JSON.parse(sig).text, ranges: JSON.parse(sig).ranges });
+  // what "reset" must give back: the readouts and the sliders (not a "turn"/"stop" label, which follows the frame rate)
+  const bare = JSON.stringify({
+    text: frames.map((f) => f.querySelector('.demo-readouts')?.innerText.replace(/\s+/g, ' ').trim() ?? ''),
+    ranges: JSON.parse(sig).ranges,
+  });
   return {
     problems,
     sig,

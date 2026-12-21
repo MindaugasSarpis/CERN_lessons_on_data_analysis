@@ -106,6 +106,8 @@ const bothLog = computed(() => state.xLog && state.yLog)
 // ---- the axes -----------------------------------------------------------------------------------
 const unitOf = (label) => (label.match(/\(([^)]*)\)\s*$/) || [])[1] || ''
 const nameOf = (label) => label.replace(/\s*\([^)]*\)\s*$/, '')
+// a number with its unit; a unit that begins with a power of ten multiplies: 149.598 × 10⁶ km
+const withUnit = (v, unit) => `${fmt(v, { trim: 0, digits: 3 })}${unit ? `${/^10/.test(unit) ? ' ×' : ''} ${unit}` : ''}`
 function linSpec(values, label) {
   const lo = Math.min(...values)
   const hi = Math.max(...values)
@@ -348,7 +350,7 @@ const readout = computed(() => {
     const uy = unitOf(props.yLabel)
     out.push(
       { wide: p.name || 'the point', tone: 'accent' },
-      { wide: `${fmt(p.x, { trim: 0, digits: 3 })}${ux ? ` ${ux}` : ''}; ${fmt(p.y, { trim: 0, digits: 3 })}${uy ? ` ${uy}` : ''}` },
+      { wide: `${withUnit(p.x, ux)}; ${withUnit(p.y, uy)}` },
     )
   }
   else if (!out.length) out.push({ wide: 'click a point: its two numbers', tone: 'dim' })

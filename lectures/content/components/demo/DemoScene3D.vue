@@ -17,7 +17,10 @@
   A drag turns and tilts it, a double-click or double-tap goes back to the
   opening view; it turns by itself (the spec's view.turn seconds a turn) only
   while its slide is shown, and not at all in the overview or the next-slide
-  preview. Vector only: every surface patch is an SVG path.
+  preview. A window that cannot keep up (frames over 80 ms apart, even with
+  the coarse surface) stops the turning and sends that out as the view, so
+  the presenter's and the audience's windows stop together.
+  Vector only: every surface patch is an SVG path.
 -->
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
@@ -108,7 +111,8 @@ function loop(now) {
       const g = now - lastAt
       gap = gapN ? 0.8 * gap + 0.2 * g : g
       gapN++
-      if (gapN > 8 && gap > 34 && !slow) { slow = true; gapN = 0 } else if (gapN > 8 && gap > 80 && slow && !tooSlow) { tooSlow = true; motion.spinning = false; tick.value++ }
+      // too slow even with the coarse surface: stop turning, and say so, so that the other window stops too
+      if (gapN > 8 && gap > 34 && !slow) { slow = true; gapN = 0 } else if (gapN > 8 && gap > 80 && slow && !tooSlow && motion.spinning) { tooSlow = true; motion.spinning = false; changed() }
     }
     lastAt = now
     kick()
@@ -125,6 +129,8 @@ watch(() => props.overlay, () => { overlayDirty = true; kick() }, { flush: 'sync
 
 // the camera, shared: what this window did goes out, what another did comes in
 let sent = ''
+// a new "turn" or "reset" measures the frame rate afresh
+function rearm() { tooSlow = false; gapN = 0; lastAt = 0 }
 function changed() {
   tick.value++
   kick()
@@ -135,10 +141,11 @@ function changed() {
 }
 watch(() => props.view, (v) => {
   if (!motion) return
-  if (!v) { if (sent) { sent = ''; motion.toView(null, performance.now()); motion.spinning = motion.canTurn && !tooSlow && !thumb.value; tick.value++; kick() } return }
+  if (!v) { if (sent) { sent = ''; rearm(); motion.toView(null, performance.now()); motion.spinning = motion.canTurn && !thumb.value; tick.value++; kick() } return }
   const json = JSON.stringify(v)
   if (json === sent) return
   sent = json
+  if (v.spin && !motion.spinning) rearm()
   motion.apply(v, performance.now())
   tick.value++
   kick()
@@ -178,11 +185,11 @@ function onUp(e) {
   kick()
 }
 function toView(id) { if (!ready.value) return; motion.toView(id, performance.now()); changed() }
-function toggleSpin() { if (!ready.value || tooSlow) return; motion.toggleSpin(); changed() }
+function toggleSpin() { if (!ready.value) return; rearm(); motion.toggleSpin(); changed() }
 const ui = computed(() => {
   tick.value // eslint-disable-line no-unused-expressions
   if (!motion) return { spinning: false, view: null, canTurn: false }
-  return { spinning: motion.spinning, view: motion.view, canTurn: motion.canTurn && !tooSlow }
+  return { spinning: motion.spinning, view: motion.view, canTurn: motion.canTurn }
 })
 defineExpose({ toView, toggleSpin, ui })
 

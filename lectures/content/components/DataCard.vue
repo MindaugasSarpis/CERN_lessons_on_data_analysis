@@ -14,6 +14,10 @@
   a code line that scrolls sideways inside its box; its reading follows in
   --dim. Text between backticks prints as code. A missing entry prints its
   name in --warn, so the slide says what to add to the registry.
+
+  The card is made for the full width of a slide. Beside something else, put
+  it first in a `grid-side`: it then takes the wide column, as a figure does,
+  and in a column narrower than 38rem each label stands above its value.
 -->
 <script setup>
 import { computed, h } from 'vue'
@@ -70,7 +74,7 @@ Rich.props = ['text']
 </template>
 
 <style scoped>
-.data-card { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.6rem; min-width: 0; }
+.data-card { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.6rem; min-width: 0; container-type: inline-size; }
 .data-card table { table-layout: fixed; }
 .data-card th {
   width: 10.5rem;
@@ -100,4 +104,17 @@ Rich.props = ['text']
 .data-card-row code { font: inherit; background: none; padding: 0; white-space: pre; }
 .data-card-reading { margin: 0; color: var(--dim); font-size: calc(var(--card-text) * 0.94); line-height: 1.35; }
 .data-card-missing { color: var(--warn); }
+
+/* in a column: the label above its value */
+@container (max-width: 38rem) {
+  .data-card table, .data-card tbody, .data-card tr, .data-card th, .data-card td { display: block; width: auto; }
+  .data-card th { border-bottom: 0; padding-bottom: 0; }
+  .data-card td { padding-top: 0; }
+}
+</style>
+
+<style>
+/* first in a `grid-side`, the card takes the wide column, as a figure does */
+.grid-side:has(> .data-card:first-child) { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
+.grid-side > .data-card { margin-top: 0; }
 </style>
