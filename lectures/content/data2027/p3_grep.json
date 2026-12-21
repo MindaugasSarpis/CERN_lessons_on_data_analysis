@@ -1,0 +1,124 @@
+{
+ "lines": [
+  {
+   "n": 1,
+   "size": "6245",
+   "status": "200",
+   "text": "199.72.81.55 - - [01/Jul/1995:00:00:01 -0400] \"GET /history/apollo/ HTTP/1.0\" 200 6245"
+  },
+  {
+   "n": 4,
+   "size": "0",
+   "status": "304",
+   "text": "burger.letters.com - - [01/Jul/1995:00:00:11 -0400] \"GET /shuttle/countdown/liftoff.html HTTP/1.0\" 304 0"
+  },
+  {
+   "n": 48,
+   "size": "110",
+   "status": "302",
+   "text": "205.189.154.54 - - [01/Jul/1995:00:01:06 -0400] \"GET /cgi-bin/imagemap/countdown?99,176 HTTP/1.0\" 302 110"
+  },
+  {
+   "n": 51,
+   "size": "-",
+   "status": "404",
+   "text": "dd15-062.compuserve.com - - [01/Jul/1995:00:01:12 -0400] \"GET /news/sci.space.shuttle/archive/sci-space-shuttle-22-apr-1995-40.txt HTTP/1.0\" 404 -"
+  },
+  {
+   "n": 281,
+   "size": "4045",
+   "status": "200",
+   "text": "ad03-031.compuserve.com - - [01/Jul/1995:00:04:40 -0400] \"GET /facilities/vab.html HTTP/1.0\" 200 4045"
+  },
+  {
+   "n": 1079,
+   "size": "0",
+   "status": "200",
+   "text": "ppp6.cpbx.net - - [01/Jul/1995:00:19:45 -0400] \"HEAD /software/winvn/winvn.html HTTP/1.0\" 200 0"
+  },
+  {
+   "n": 936332,
+   "size": "3585",
+   "status": "200",
+   "text": "146.213.16.152 - - [13/Jul/1995:09:41:50 -0400] \"GET /htbin/cdt_main.pl HTTP/1.0\" 200 3585"
+  },
+  {
+   "n": 936360,
+   "size": "3938",
+   "status": "200",
+   "text": "131.250.11.100 - - [13/Jul/1995:09:41:55 -0400] \"GET /images/launch-small.gif HTTP/1.0\" 200 3938"
+  },
+  {
+   "n": 939693,
+   "size": "2578",
+   "status": "200",
+   "text": "cliffy.lfwc.lockheed.com - - [13/Jul/1995:09:55:26 -0400] \"GET /shuttle/countdown/liftoff.html HTTP/1.0\" 200 2578"
+  },
+  {
+   "n": 1092621,
+   "size": "8678",
+   "status": "200",
+   "text": "pm1:02.freeway.net - - [14/Jul/1995:19:18:18 -0400] \"GET /shuttle/missions/missions.html HTTP/1.0\" 200 8678"
+  },
+  {
+   "n": 1421675,
+   "size": "-",
+   "status": "400",
+   "text": "firewall.dfw.ibm.com - - [20/Jul/1995:07:34:34 -0400] \"1/history/apollo/images/\" 400 -"
+  },
+  {
+   "n": 1891715,
+   "size": "alyssa.p",
+   "status": "alyssa.p",
+   "text": "alyssa.p"
+  }
+ ],
+ "presets": [
+  {
+   "count_file": 16045,
+   "count_twelve": 2,
+   "invert": false,
+   "label": "404",
+   "lit": [
+    51,
+    281
+   ],
+   "pattern": "404"
+  },
+  {
+   "count_file": 10845,
+   "count_twelve": 1,
+   "invert": false,
+   "label": "\" 404 ",
+   "lit": [
+    51
+   ],
+   "pattern": "\" 404 "
+  },
+  {
+   "count_file": 14926,
+   "count_twelve": 3,
+   "invert": false,
+   "label": "13/Jul/1995:09",
+   "lit": [
+    936332,
+    936360,
+    939693
+   ],
+   "pattern": "13/Jul/1995:09"
+  },
+  {
+   "count_file": 4069,
+   "count_twelve": 3,
+   "invert": true,
+   "label": "-v GET",
+   "lit": [
+    1079,
+    1421675,
+    1891715
+   ],
+   "pattern": "GET"
+  }
+ ],
+ "source": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz"
+}

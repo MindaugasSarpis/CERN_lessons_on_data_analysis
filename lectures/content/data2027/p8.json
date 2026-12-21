@@ -1,0 +1,3386 @@
+{
+ "_about": {
+  "data": {
+   "airquality": {
+    "bytes": 3315,
+    "columns": 7,
+    "file": "airquality.csv",
+    "licence": "As UCBAdmissions: no licence stated for the data (Rdatasets README, read 17 Dec 2026). R documentation, Source: \"The data were obtained from the New York State Department of Conservation (ozone data) and the National Weather Service (meteorological data).\"",
+    "line_ends": "LF",
+    "page": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/airquality.html",
+    "rows": 153,
+    "sha256": "65d2c4afd976c169af9bb0bd97e9e78e1e8a185f1b52e2e3153e30f90c7fb5f8",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv"
+   },
+   "penguins": {
+    "bytes": 15241,
+    "columns": 8,
+    "file": "penguins.csv",
+    "licence": "CC0. README of the palmerpenguins package, section License: \"Data are available by CC-0 license in accordance with the Palmer Station LTER Data Policy and the LTER Data Access Policy for Type I data.\" (https://github.com/allisonhorst/palmerpenguins, README.md and LICENSE.md \"CC0 1.0 Universal\", read 17 Dec 2026)",
+    "line_ends": "LF",
+    "page": "https://allisonhorst.github.io/palmerpenguins/",
+    "rows": 344,
+    "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+    "url": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv"
+   },
+   "penguins_raw": {
+    "bytes": 53098,
+    "columns": 17,
+    "file": "penguins_raw.csv",
+    "licence": "CC0, the same package and licence as penguins.csv",
+    "line_ends": "LF",
+    "page": "https://allisonhorst.github.io/palmerpenguins/",
+    "rows": 344,
+    "sha256": "144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd",
+    "url": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins_raw.csv"
+   },
+   "ucb": {
+    "bytes": 590,
+    "columns": 5,
+    "file": "UCBAdmissions.csv",
+    "licence": "No licence stated for the data. Rdatasets README, section License: \"I made a good faith effort to determine the license under which the actual data (i.e. rows/columns of numbers) were distributed, but I was unable to find a definitive answer. My understanding is that these datasets are free to re-distribute.\"; the code GPL-3, the copied R documentation \"licensed under GPL\" (https://github.com/vincentarelbundock/Rdatasets, README.md, read 17 Dec 2026). The table is R's datasets::UCBAdmissions.",
+    "line_ends": "LF",
+    "page": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/UCBAdmissions.html",
+    "rows": 24,
+    "sha256": "92ae5a362fd3a09847ee388823286381b847b48fd1c9a1eca387c987a1b5eba3",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv"
+   }
+  },
+  "read": "17 Dec 2026",
+  "script": "figures/src/data2027/p8_08_describing_data_and_probability.py",
+  "week": "P8 · Describing Data and Probability"
+ },
+ "adelie_mass_range_islands": {
+  "agrees": true,
+  "brief": [
+   3688,
+   3710,
+   22
+  ],
+  "how": "Adelie mean mass on the three islands, rounded to 1 g: lowest, highest, difference of the rounded means",
+  "shown": [
+   "3688",
+   "3710",
+   "22"
+  ],
+  "unit": "g",
+  "unrounded_difference": 21.266233766233654,
+  "value": [
+   3688.0,
+   3710.0,
+   22.0
+  ]
+ },
+ "aq_80F_in_C": {
+  "agrees": true,
+  "brief": 26.7,
+  "how": "(80 - 32) x 5/9",
+  "shown": "26.7",
+  "unit": "°C",
+  "value": 26.666666666666668
+ },
+ "aq_header": {
+  "agrees": true,
+  "brief": [
+   "rownames",
+   "Ozone",
+   "Solar.R",
+   "Wind",
+   "Temp",
+   "Month",
+   "Day"
+  ],
+  "how": "the header",
+  "unit": "",
+  "value": [
+   "rownames",
+   "Ozone",
+   "Solar.R",
+   "Wind",
+   "Temp",
+   "Month",
+   "Day"
+  ]
+ },
+ "aq_hot_days": {
+  "agrees": true,
+  "brief": 73,
+  "how": "Temp at least 80 °F",
+  "unit": "days",
+  "value": 73
+ },
+ "aq_hot_days_C_misread": {
+  "agrees": true,
+  "brief": 153,
+  "how": "Temp > 30, as if °C",
+  "unit": "days",
+  "value": 153
+ },
+ "aq_hot_vs_rest": {
+  "agrees": true,
+  "brief": [
+   57,
+   62.4,
+   59,
+   22.6
+  ],
+  "how": "mean ozone on hot days with a value, and on the others",
+  "unit": "days, ppb, days, ppb",
+  "value": [
+   57,
+   62.3859649122807,
+   59,
+   22.559322033898304
+  ]
+ },
+ "aq_hot_vs_rest_medians": {
+  "agrees": true,
+  "brief": [
+   63,
+   20
+  ],
+  "how": "medians",
+  "shown": [
+   "63",
+   "20"
+  ],
+  "unit": "ppb",
+  "value": [
+   63.0,
+   20.0
+  ]
+ },
+ "aq_mean_of_monthly_means": {
+  "agrees": true,
+  "brief": 40.7,
+  "how": "plain mean of the five monthly means",
+  "shown": "40.7",
+  "unit": "ppb",
+  "value": 40.71700559976422
+ },
+ "aq_missing_mark": {
+  "agrees": true,
+  "brief": "empty cell",
+  "how": "the text of a missing Ozone cell",
+  "unit": "cells",
+  "value": {
+   "": 37
+  }
+ },
+ "aq_monthly_days_measured": {
+  "agrees": true,
+  "brief": "June has 9 measured days",
+  "how": "days with ozone per month (June: 9)",
+  "unit": "days",
+  "value": [
+   26,
+   9,
+   26,
+   26,
+   29
+  ]
+ },
+ "aq_monthly_means": {
+  "how": "mean ozone per month",
+  "shown": [
+   "23.6",
+   "29.4",
+   "59.1",
+   "60.0",
+   "31.4"
+  ],
+  "unit": "ppb",
+  "value": [
+   23.615384615384617,
+   29.444444444444443,
+   59.11538461538461,
+   59.96153846153846,
+   31.448275862068964
+  ]
+ },
+ "aq_monthly_means_weighted_by_days_in_month": {
+  "agrees": true,
+  "brief": 40.9,
+  "how": "monthly means weighted by the days of each month (31, 30, 31, 31, 30)",
+  "shown": "40.9",
+  "unit": "ppb",
+  "value": 40.85126240298654
+ },
+ "aq_ozone_days": {
+  "agrees": true,
+  "brief": 116,
+  "how": "days with an ozone value",
+  "unit": "days",
+  "value": 116
+ },
+ "aq_ozone_mean": {
+  "agrees": true,
+  "brief": 42.1,
+  "how": "mean over 116 days",
+  "shown": "42.1",
+  "unit": "ppb",
+  "value": 42.12931034482759
+ },
+ "aq_ozone_mean_fill0": {
+  "agrees": true,
+  "brief": 31.9,
+  "how": "empty cells as 0: sum / 153",
+  "shown": "31.9",
+  "unit": "ppb",
+  "value": 31.941176470588236
+ },
+ "aq_ozone_missing": {
+  "agrees": true,
+  "brief": 37,
+  "how": "empty Ozone cells",
+  "unit": "days",
+  "value": 37
+ },
+ "aq_ozone_missing_by_month": {
+  "agrees": true,
+  "brief": [
+   5,
+   21,
+   5,
+   5,
+   1
+  ],
+  "how": "May to September",
+  "unit": "days",
+  "value": [
+   5,
+   21,
+   5,
+   5,
+   1
+  ]
+ },
+ "aq_p_high_given_hot": {
+  "agrees": true,
+  "brief": [
+   30,
+   57,
+   0.53
+  ],
+  "how": "the same, other way",
+  "unit": "days, days, share",
+  "value": [
+   30,
+   57,
+   0.5263157894736842
+  ]
+ },
+ "aq_p_hot_given_high": {
+  "agrees": true,
+  "brief": [
+   30,
+   31,
+   0.97
+  ],
+  "how": "high ozone = above 60 ppb, hot = at least 80 °F; days with ozone",
+  "unit": "days, days, share",
+  "value": [
+   30,
+   31,
+   0.967741935483871
+  ]
+ },
+ "aq_r_ozone_solar": {
+  "days": 111,
+  "how": "r over the 111 days with both",
+  "shown": "0.35",
+  "unit": "",
+  "value": 0.34834169299360274
+ },
+ "aq_r_ozone_temp": {
+  "agrees": true,
+  "brief": 0.7,
+  "how": "r over 116 days",
+  "shown": "0.70",
+  "unit": "",
+  "value": 0.6983603421509319
+ },
+ "aq_r_ozone_wind": {
+  "agrees": true,
+  "brief": -0.6,
+  "how": "r over 116 days",
+  "shown": "-0.60",
+  "unit": "",
+  "value": -0.6015465298889502
+ },
+ "aq_rows_columns": {
+  "agrees": true,
+  "brief": [
+   153,
+   7
+  ],
+  "how": "airquality.csv",
+  "unit": "rows, columns",
+  "value": [
+   153,
+   7
+  ]
+ },
+ "aq_solar_missing": {
+  "agrees": true,
+  "brief": 7,
+  "how": "empty Solar.R cells",
+  "unit": "days",
+  "value": 7
+ },
+ "aq_source_wording": {
+  "agrees": true,
+  "brief": "ozone from the NY State Department of Conservation, weather from the National Weather Service",
+  "how": "published value, not computed",
+  "quote": "\"The data were obtained from the New York State Department of Conservation (ozone data) and the National Weather Service (meteorological data).\" Ozone: \"Mean ozone in parts per billion from 1300 to 1500 hours at Roosevelt Island\"; Temp: \"Maximum daily temperature in degrees Fahrenheit at LaGuardia Airport.\"",
+  "read": "17 Dec 2026",
+  "source": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/airquality.html",
+  "unit": "",
+  "value": "New York State Department of Conservation (ozone); National Weather Service (weather)"
+ },
+ "aq_temp_min": {
+  "agrees": true,
+  "brief": 56,
+  "how": "coldest day",
+  "shown": "56",
+  "unit": "°F",
+  "value": 56.0
+ },
+ "atlas_dq_certified": {
+  "agrees": true,
+  "brief": 95.6,
+  "how": "published value, not computed",
+  "quote": "\"ATLAS achieved a high data quality efficiency, with 95.6% of the recorded proton-proton collision data collected at sqrt(s)=13 TeV certified for physics analysis.\" (abstract, v2 of 3 Apr 2020; JINST 15 (2020) P04003, doi:10.1088/1748-0221/15/04/P04003)",
+  "read": "17 Dec 2026",
+  "source": "https://arxiv.org/abs/1911.04632",
+  "unit": "%",
+  "value": 95.6
+ },
+ "atlas_grl": {
+  "agrees": true,
+  "brief": "the list of good runs",
+  "how": "published value, not computed",
+  "quote": "\"... Good Runs List (GRL), a set of XML files that contain the list of LBs that are certified for use in physics ...\"",
+  "read": "17 Dec 2026",
+  "source": "https://arxiv.org/pdf/1911.04632v2",
+  "unit": "",
+  "value": "Good Runs List"
+ },
+ "atlas_lumiblock_length": {
+  "agrees": true,
+  "brief": "about one minute",
+  "how": "published value, not computed",
+  "quote": "\"An LB is a period of time during which instantaneous luminosity, detector and trigger configuration and data quality conditions are considered constant. In general one LB corresponds to a time period of 60 s, although LB duration is flexible ...\" (section 2)",
+  "read": "17 Dec 2026",
+  "source": "https://arxiv.org/pdf/1911.04632v2",
+  "unit": "s",
+  "value": 60
+ },
+ "bayes_purity": {
+  "agrees": true,
+  "brief": 0.4,
+  "how": "0.53 x 0.005 / 0.00663",
+  "shown": "0.40",
+  "unit": "",
+  "value": 0.3996983408748115
+ },
+ "bickel_campus_admitted_pct": {
+  "agrees": true,
+  "brief": [
+   44,
+   35
+  ],
+  "how": "published value, not computed",
+  "quote": "\"Table 1 gives the data for all 12,763 applications to the 101 graduate departments and interdepartmental graduate majors to which application was made for fall 1973 (we shall refer to them all as departments). There were 8442 male applicants and 4321 female applicants. About 44 percent of the males and about 35 percent of the females were admitted.\" and \"Among the 101 departments we find 16 that either had no women applicants or denied admission to no applicants of either sex. Our computations ... will be based on the remaining 85.\" (Bickel, Hammel, O'Connell 1975, p. 398, read in the copy http://web.archive.org/web/20260216033142/https://homepage.stat.uiowa.edu/~mbognar/1030/Bickel-Berkeley.pdf)",
+  "read": "17 Dec 2026",
+  "source": "https://doi.org/10.1126/science.187.4175.398",
+  "unit": "% (\"about\")",
+  "value": [
+   44,
+   35
+  ]
+ },
+ "bickel_campus_applicants": {
+  "agrees": true,
+  "brief": [
+   8442,
+   4321
+  ],
+  "how": "published value, not computed",
+  "quote": "\"Table 1 gives the data for all 12,763 applications to the 101 graduate departments and interdepartmental graduate majors to which application was made for fall 1973 (we shall refer to them all as departments). There were 8442 male applicants and 4321 female applicants. About 44 percent of the males and about 35 percent of the females were admitted.\" and \"Among the 101 departments we find 16 that either had no women applicants or denied admission to no applicants of either sex. Our computations ... will be based on the remaining 85.\" (Bickel, Hammel, O'Connell 1975, p. 398, read in the copy http://web.archive.org/web/20260216033142/https://homepage.stat.uiowa.edu/~mbognar/1030/Bickel-Berkeley.pdf)",
+  "read": "17 Dec 2026",
+  "source": "https://doi.org/10.1126/science.187.4175.398",
+  "unit": "applicants",
+  "value": [
+   8442,
+   4321
+  ]
+ },
+ "bickel_departments": {
+  "agrees": null,
+  "brief": "not said unless checked",
+  "how": "published value, not computed",
+  "quote": "\"Table 1 gives the data for all 12,763 applications to the 101 graduate departments and interdepartmental graduate majors to which application was made for fall 1973 (we shall refer to them all as departments). There were 8442 male applicants and 4321 female applicants. About 44 percent of the males and about 35 percent of the females were admitted.\" and \"Among the 101 departments we find 16 that either had no women applicants or denied admission to no applicants of either sex. Our computations ... will be based on the remaining 85.\" (Bickel, Hammel, O'Connell 1975, p. 398, read in the copy http://web.archive.org/web/20260216033142/https://homepage.stat.uiowa.edu/~mbognar/1030/Bickel-Berkeley.pdf)",
+  "read": "17 Dec 2026",
+  "source": "https://doi.org/10.1126/science.187.4175.398",
+  "unit": "departments",
+  "value": [
+   101,
+   85
+  ]
+ },
+ "bickel_pages": {
+  "agrees": true,
+  "brief": "Science 187 (1975) 398-404",
+  "how": "published value, not computed",
+  "quote": "Crossref: volume 187, issue 4175, page \"398-404\", published-print 1975-02-07 (R's documentation of UCBAdmissions prints 398-403)",
+  "read": "17 Dec 2026",
+  "source": "https://api.crossref.org/works/10.1126/science.187.4175.398",
+  "unit": "",
+  "value": "Science 187 (4175), 398-404, 7 Feb 1975"
+ },
+ "bill_band_one_s": {
+  "agrees": true,
+  "brief": [
+   38.46,
+   49.38
+  ],
+  "how": "mean - s to mean + s",
+  "shown": [
+   "38.46",
+   "49.38"
+  ],
+  "unit": "mm",
+  "value": [
+   38.46234611063487,
+   49.38151353848794
+  ]
+ },
+ "bill_bins_counts": {
+  "agrees": true,
+  "brief": [
+   3,
+   19,
+   40,
+   38,
+   36,
+   31,
+   37,
+   44,
+   37,
+   39,
+   11,
+   5,
+   0,
+   2
+  ],
+  "how": "342 bill lengths in 14 bins of 2 mm from 32 mm",
+  "unit": "bills",
+  "value": [
+   3,
+   19,
+   40,
+   38,
+   36,
+   31,
+   37,
+   44,
+   37,
+   39,
+   11,
+   5,
+   0,
+   2
+  ]
+ },
+ "bill_mean_by_species": {
+  "agrees": true,
+  "brief": [
+   38.79,
+   48.83,
+   47.5
+  ],
+  "how": "mean bill length per species",
+  "shown": [
+   "38.79",
+   "48.83",
+   "47.50"
+  ],
+  "unit": "mm",
+  "value": [
+   38.79139072847682,
+   48.83382352941176,
+   47.50487804878049
+  ]
+ },
+ "bill_plain_mean_of_three": {
+  "agrees": true,
+  "brief": 45.04,
+  "how": "(38.79 + 48.83 + 47.50) / 3 with the rounded means",
+  "shown": "45.04",
+  "unit": "mm",
+  "value": 45.04
+ },
+ "bill_weighted_mean": {
+  "agrees": true,
+  "brief": 43.92,
+  "how": "that sum / 342",
+  "shown": "43.92",
+  "unit": "mm",
+  "value": 43.918801169590644
+ },
+ "bill_weighted_sum_rounded": {
+  "agrees": true,
+  "brief": 15020.2,
+  "how": "151 x 38.79 + 68 x 48.83 + 123 x 47.50",
+  "shown": "15020.2",
+  "unit": "mm",
+  "value": 15020.23
+ },
+ "bills_N": {
+  "agrees": true,
+  "brief": 342,
+  "how": "non-NA bill lengths",
+  "unit": "bills",
+  "value": 342
+ },
+ "bills_mean": {
+  "agrees": true,
+  "brief": 43.92,
+  "how": "15 021.3 / 342",
+  "shown": "43.92",
+  "unit": "mm",
+  "value": 43.9219298245614
+ },
+ "bills_median": {
+  "agrees": true,
+  "brief": 44.45,
+  "how": "their mean",
+  "shown": "44.45",
+  "unit": "mm",
+  "value": 44.45
+ },
+ "bills_sd": {
+  "agrees": true,
+  "brief": 5.46,
+  "how": "s",
+  "shown": "5.46",
+  "unit": "mm",
+  "value": 5.4595837139265315
+ },
+ "bills_sorted_171_172": {
+  "agrees": true,
+  "brief": [
+   44.4,
+   44.5
+  ],
+  "how": "sorted values 171 and 172",
+  "unit": "mm",
+  "value": [
+   44.4,
+   44.5
+  ]
+ },
+ "bills_ss": {
+  "agrees": true,
+  "brief": 10164.2,
+  "how": "sum of squared deviations",
+  "shown": "10164.2",
+  "unit": "mm²",
+  "value": 10164.205526315789
+ },
+ "bills_ss_over_N": {
+  "agrees": true,
+  "brief": 29.72,
+  "how": "divided by N = 342",
+  "shown": "29.72",
+  "unit": "mm²",
+  "value": 29.71989919975377
+ },
+ "bills_sum": {
+  "agrees": true,
+  "brief": 15021.3,
+  "how": "sum of the 342",
+  "shown": "15021.3",
+  "unit": "mm",
+  "value": 15021.3
+ },
+ "bills_var": {
+  "agrees": true,
+  "brief": 29.81,
+  "how": "divided by N - 1",
+  "shown": "29.81",
+  "unit": "mm²",
+  "value": 29.807054329371816
+ },
+ "bills_within_one_s": {
+  "agrees": true,
+  "brief": [
+   204,
+   0.6
+  ],
+  "how": "count within one s; / 342",
+  "unit": "bills, share",
+  "value": [
+   204,
+   0.5964912280701754
+  ]
+ },
+ "bills_within_two_s": {
+  "agrees": true,
+  "brief": [
+   336,
+   0.98
+  ],
+  "how": "count within two s; / 342",
+  "unit": "bills, share",
+  "value": [
+   336,
+   0.9824561403508771
+  ]
+ },
+ "biscoe_gentoo_share": {
+  "agrees": true,
+  "brief": [
+   123,
+   167
+  ],
+  "how": "Gentoo among Biscoe's weighed birds",
+  "unit": "birds",
+  "value": [
+   123,
+   167
+  ]
+ },
+ "biscoe_minus_dream": {
+  "how": "Biscoe's mean - Dream's (the 'about 1000 g' of the Ask)",
+  "shown": "1003",
+  "unit": "g",
+  "value": 1003.1147382654044
+ },
+ "check_bill_longer_than_deep_breaks": {
+  "agrees": true,
+  "brief": 0,
+  "how": "rows with length <= depth",
+  "unit": "rows",
+  "value": 0
+ },
+ "check_bill_minus_depth_min": {
+  "agrees": true,
+  "brief": 13.5,
+  "how": "smallest bill length - bill depth",
+  "shown": "13.5",
+  "unit": "mm",
+  "value": 13.5
+ },
+ "check_duplicate_rows": {
+  "agrees": true,
+  "brief": 0,
+  "how": "rows equal to an earlier row (= pandas duplicated().sum())",
+  "unit": "rows",
+  "value": 0
+ },
+ "check_four_or_none": {
+  "agrees": true,
+  "brief": true,
+  "how": "every row has all four measurements or none",
+  "unit": "",
+  "value": true
+ },
+ "check_units_breaks": {
+  "agrees": true,
+  "brief": 0,
+  "how": "values outside 25-70 mm, 10-25 mm, 150-250 mm, 2000-7000 g",
+  "unit": "values",
+  "value": 0
+ },
+ "check_units_found_ranges": {
+  "agrees": true,
+  "brief": [
+   [
+    32.1,
+    59.6
+   ],
+   [
+    13.1,
+    21.5
+   ],
+   [
+    172,
+    231
+   ],
+   [
+    2700,
+    6300
+   ]
+  ],
+  "how": "min and max of bill length, bill depth, flipper, mass",
+  "unit": "mm, mm, mm, g",
+  "value": [
+   [
+    32.1,
+    59.6
+   ],
+   [
+    13.1,
+    21.5
+   ],
+   [
+    172.0,
+    231.0
+   ],
+   [
+    2700.0,
+    6300.0
+   ]
+  ]
+ },
+ "check_validity_breaks": {
+  "agrees": true,
+  "brief": 0,
+  "how": "species and island one of three names, sex male/female (NA aside), year 2007-2009",
+  "unit": "rows",
+  "value": 0
+ },
+ "cms_validated_runs_record": {
+  "agrees": null,
+  "brief": "a record number, verify at build",
+  "how": "opendata.cern.ch API search for CMS validated runs: HTTP 502, 504, 504, 504 on four tries, 17 Dec 2026 00:13-00:15 UTC (and 504 on the brief's own try)",
+  "unit": "",
+  "value": "UNVERIFIED"
+ },
+ "coin_two_heads": {
+  "agrees": true,
+  "brief": 0.25,
+  "how": "1/2 x 1/2",
+  "shown": "0.25",
+  "unit": "",
+  "value": 0.25
+ },
+ "cond_given_adelie": {
+  "agrees": true,
+  "brief": [
+   0.29,
+   0.37,
+   0.34
+  ],
+  "how": "P(island | Adelie) = count / 152",
+  "shown": [
+   "0.29",
+   "0.37",
+   "0.34"
+  ],
+  "unit": "",
+  "value": [
+   0.2894736842105263,
+   0.3684210526315789,
+   0.34210526315789475
+  ]
+ },
+ "cond_given_biscoe": {
+  "agrees": true,
+  "brief": [
+   0.26,
+   0,
+   0.74
+  ],
+  "how": "P(species | Biscoe) = count / 168",
+  "shown": [
+   "0.26",
+   "0.00",
+   "0.74"
+  ],
+  "unit": "",
+  "value": [
+   0.2619047619047619,
+   0.0,
+   0.7380952380952381
+  ]
+ },
+ "cond_given_dream": {
+  "agrees": true,
+  "brief": [
+   0.45,
+   0.55,
+   0
+  ],
+  "how": "P(species | Dream) = count / 124",
+  "shown": [
+   "0.45",
+   "0.55",
+   "0.00"
+  ],
+  "unit": "",
+  "value": [
+   0.45161290322580644,
+   0.5483870967741935,
+   0.0
+  ]
+ },
+ "draws_mean_ss_over_3": {
+  "agrees": true,
+  "brief": 29.7,
+  "how": "random.Random(8); 100 000 times: four rng.choice(bills) (with replacement); mean of SS/4 and of SS/3 over the draws",
+  "shown": "29.7",
+  "unit": "mm²",
+  "value": 29.728055158333095
+ },
+ "draws_mean_ss_over_4": {
+  "agrees": true,
+  "brief": 22.3,
+  "how": "random.Random(8); 100 000 times: four rng.choice(bills) (with replacement); mean of SS/4 and of SS/3 over the draws",
+  "shown": "22.3",
+  "unit": "mm²",
+  "value": 22.296041368750227
+ },
+ "draws_ratio_over4_to_pop": {
+  "agrees": true,
+  "brief": 0.75,
+  "how": "mean SS/4 over the draws / 29.72",
+  "shown": "0.75",
+  "unit": "",
+  "value": 0.7502058206487777
+ },
+ "draws_theory_ss_over_4": {
+  "how": "(N-1)/N = 3/4 of 29.72, what the draws approach",
+  "shown": "22.29",
+  "unit": "mm²",
+  "value": 22.289924399815327
+ },
+ "fc2_four_depths": {
+  "agrees": true,
+  "brief": [
+   18.7,
+   17.4,
+   18.0,
+   19.3
+  ],
+  "how": "bill depth of the first four measured birds",
+  "unit": "mm",
+  "value": [
+   18.7,
+   17.4,
+   18.0,
+   19.3
+  ]
+ },
+ "fc2_means": {
+  "agrees": true,
+  "brief": [
+   38.9,
+   18.35
+  ],
+  "how": "mean length, mean depth",
+  "shown": [
+   "38.90",
+   "18.35"
+  ],
+  "unit": "mm",
+  "value": [
+   38.9,
+   18.35
+  ]
+ },
+ "fc2_products": {
+  "agrees": true,
+  "brief": [
+   0.07,
+   -0.57,
+   -0.49,
+   -2.09
+  ],
+  "how": "(x_i - mean x)(y_i - mean y)",
+  "shown": [
+   "0.07",
+   "-0.57",
+   "-0.49",
+   "-2.09"
+  ],
+  "unit": "mm²",
+  "value": [
+   0.07000000000000056,
+   -0.5700000000000031,
+   -0.4900000000000015,
+   -2.0899999999999945
+  ]
+ },
+ "fc2_r": {
+  "agrees": true,
+  "brief": -0.8,
+  "how": "-3.08 / (3 x 1.549 x 0.827)",
+  "shown": "-0.80",
+  "unit": "",
+  "value": -0.8016919776948446
+ },
+ "fc2_sds": {
+  "agrees": true,
+  "brief": [
+   1.549,
+   0.827
+  ],
+  "how": "s of lengths and of depths",
+  "shown": [
+   "1.549",
+   "0.827"
+  ],
+  "unit": "mm",
+  "value": [
+   1.5491933384829646,
+   0.8266397845091503
+  ]
+ },
+ "fc2_sum_products": {
+  "agrees": true,
+  "brief": -3.08,
+  "how": "their sum",
+  "shown": "-3.08",
+  "unit": "mm²",
+  "value": -3.0799999999999983
+ },
+ "female_all": {
+  "agrees": true,
+  "brief": [
+   165,
+   0.5
+  ],
+  "how": "165 of 333",
+  "unit": "birds, share",
+  "value": [
+   165,
+   0.4954954954954955
+  ]
+ },
+ "female_by_species": {
+  "agrees": true,
+  "brief": [
+   73,
+   34,
+   58
+  ],
+  "how": "females per species",
+  "unit": "birds",
+  "value": [
+   73,
+   34,
+   58
+  ]
+ },
+ "female_share_by_species": {
+  "agrees": true,
+  "brief": [
+   0.5,
+   0.5,
+   0.49
+  ],
+  "how": "females / sexed",
+  "shown": [
+   "0.50",
+   "0.50",
+   "0.49"
+  ],
+  "unit": "",
+  "value": [
+   0.5,
+   0.5,
+   0.48739495798319327
+  ]
+ },
+ "five_heads_one_person": {
+  "agrees": true,
+  "brief": 0.031,
+  "how": "(1/2)^5",
+  "shown": "0.031",
+  "unit": "",
+  "value": 0.03125
+ },
+ "flipper_band": {
+  "agrees": true,
+  "brief": [
+   186.9,
+   215.0
+  ],
+  "how": "mean - s to mean + s",
+  "shown": [
+   "186.9",
+   "215.0"
+  ],
+  "unit": "mm",
+  "value": [
+   186.8534909990057,
+   214.97691835771948
+  ]
+ },
+ "flipper_bins_counts": {
+  "agrees": true,
+  "brief": [
+   2,
+   6,
+   24,
+   45,
+   62,
+   51,
+   19,
+   19,
+   35,
+   36,
+   24,
+   11,
+   8
+  ],
+  "how": "flipper length in 13 bins of 5 mm from 170 mm, [a, a+5)",
+  "unit": "birds",
+  "value": [
+   2,
+   6,
+   24,
+   45,
+   62,
+   51,
+   19,
+   19,
+   35,
+   36,
+   24,
+   11,
+   8
+  ]
+ },
+ "flipper_by_species_mean": {
+  "agrees": true,
+  "brief": [
+   190.0,
+   195.8,
+   217.2
+  ],
+  "how": "mean per species",
+  "shown": [
+   "190.0",
+   "195.8",
+   "217.2"
+  ],
+  "unit": "mm",
+  "value": [
+   189.95364238410596,
+   195.8235294117647,
+   217.1869918699187
+  ]
+ },
+ "flipper_by_species_median": {
+  "agrees": true,
+  "brief": [
+   190,
+   196,
+   216
+  ],
+  "how": "median per species (seminar example 5)",
+  "shown": [
+   "190",
+   "196",
+   "216"
+  ],
+  "unit": "mm",
+  "value": [
+   190.0,
+   196.0,
+   216.0
+  ]
+ },
+ "flipper_by_species_n": {
+  "agrees": true,
+  "brief": [
+   151,
+   68,
+   123
+  ],
+  "how": "measured birds per species",
+  "unit": "birds",
+  "value": [
+   151,
+   68,
+   123
+  ]
+ },
+ "flipper_by_species_sd": {
+  "agrees": true,
+  "brief": [
+   6.5,
+   7.1,
+   6.5
+  ],
+  "how": "s per species (N - 1)",
+  "shown": [
+   "6.5",
+   "7.1",
+   "6.5"
+  ],
+  "unit": "mm",
+  "value": [
+   6.539457417191298,
+   7.131894258578147,
+   6.484975818673947
+  ]
+ },
+ "flipper_mean": {
+  "agrees": true,
+  "brief": 200.9,
+  "how": "sum / 342",
+  "shown": "200.9",
+  "unit": "mm",
+  "value": 200.91520467836258
+ },
+ "flipper_median": {
+  "agrees": true,
+  "brief": 197,
+  "how": "mean of sorted values 171 and 172",
+  "shown": "197",
+  "unit": "mm",
+  "value": 197.0
+ },
+ "flipper_min_max": {
+  "agrees": true,
+  "brief": [
+   172,
+   231
+  ],
+  "how": "smallest and largest flipper length",
+  "unit": "mm",
+  "value": [
+   172.0,
+   231.0
+  ]
+ },
+ "flipper_peak_190_195_by_species": {
+  "agrees": true,
+  "brief": [
+   47,
+   15,
+   0
+  ],
+  "how": "birds in [190, 195) mm per species",
+  "unit": "birds",
+  "value": [
+   47,
+   15,
+   0
+  ]
+ },
+ "flipper_peak_215_220_by_species": {
+  "agrees": true,
+  "brief": [
+   0,
+   0,
+   36
+  ],
+  "how": "birds in [215, 220) mm per species",
+  "unit": "birds",
+  "value": [
+   0,
+   0,
+   36
+  ]
+ },
+ "flipper_sd": {
+  "agrees": true,
+  "brief": 14.1,
+  "how": "s with N - 1",
+  "shown": "14.1",
+  "unit": "mm",
+  "value": 14.061713679356888
+ },
+ "flipper_within_one_s": {
+  "agrees": true,
+  "brief": 215,
+  "how": "flipper lengths within mean +/- s",
+  "unit": "birds",
+  "value": 215
+ },
+ "flipper_within_one_s_share": {
+  "agrees": true,
+  "brief": 0.63,
+  "how": "the same / 342",
+  "shown": "0.63",
+  "unit": "",
+  "value": 0.6286549707602339
+ },
+ "four_bills": {
+  "agrees": true,
+  "brief": [
+   39.1,
+   39.5,
+   40.3,
+   36.7
+  ],
+  "how": "the first four non-NA bill lengths (rows 1, 2, 3, 5)",
+  "unit": "mm",
+  "value": [
+   39.1,
+   39.5,
+   40.3,
+   36.7
+  ]
+ },
+ "four_deviations": {
+  "agrees": true,
+  "brief": [
+   0.2,
+   0.6,
+   1.4,
+   -2.2
+  ],
+  "how": "x_i - mean",
+  "shown": [
+   "0.2",
+   "0.6",
+   "1.4",
+   "-2.2"
+  ],
+  "unit": "mm",
+  "value": [
+   0.20000000000000284,
+   0.6000000000000014,
+   1.3999999999999986,
+   -2.1999999999999957
+  ]
+ },
+ "four_deviations_sum": {
+  "agrees": true,
+  "brief": 0,
+  "how": "sum of the deviations (0 up to rounding)",
+  "shown": "0.0",
+  "unit": "mm",
+  "value": 7.105427357601002e-15
+ },
+ "four_largest_square_share": {
+  "agrees": true,
+  "brief": "two thirds",
+  "how": "4.84 / 7.20: the bird 2.2 mm below the mean",
+  "shown": "0.67",
+  "unit": "",
+  "value": 0.6722222222222215
+ },
+ "four_mean": {
+  "agrees": true,
+  "brief": 38.9,
+  "how": "155.6 / 4",
+  "shown": "38.9",
+  "unit": "mm",
+  "value": 38.9
+ },
+ "four_median": {
+  "agrees": true,
+  "brief": 39.3,
+  "how": "(39.1 + 39.5) / 2",
+  "shown": "39.3",
+  "unit": "mm",
+  "value": 39.3
+ },
+ "four_running_total": {
+  "agrees": true,
+  "brief": [
+   39.1,
+   78.6,
+   118.9,
+   155.6
+  ],
+  "how": "total = total + x, four times",
+  "shown": [
+   "39.1",
+   "78.6",
+   "118.9",
+   "155.6"
+  ],
+  "unit": "mm",
+  "value": [
+   39.1,
+   78.6,
+   118.89999999999999,
+   155.6
+  ]
+ },
+ "four_sd": {
+  "agrees": true,
+  "brief": 1.55,
+  "how": "sqrt(2.40)",
+  "shown": "1.55",
+  "unit": "mm",
+  "value": 1.5491933384829646
+ },
+ "four_sd_check_square": {
+  "agrees": true,
+  "brief": 2.4025,
+  "how": "1.55 squared",
+  "shown": "2.4025",
+  "unit": "mm²",
+  "value": 2.4025000000000003
+ },
+ "four_squares": {
+  "agrees": true,
+  "brief": [
+   0.04,
+   0.36,
+   1.96,
+   4.84
+  ],
+  "how": "deviations squared",
+  "shown": [
+   "0.04",
+   "0.36",
+   "1.96",
+   "4.84"
+  ],
+  "unit": "mm²",
+  "value": [
+   0.04000000000000114,
+   0.3600000000000017,
+   1.959999999999996,
+   4.839999999999981
+  ]
+ },
+ "four_ss": {
+  "agrees": true,
+  "brief": 7.2,
+  "how": "sum of the squares",
+  "shown": "7.20",
+  "unit": "mm²",
+  "value": 7.19999999999998
+ },
+ "four_ss_over_N": {
+  "agrees": true,
+  "brief": 1.8,
+  "how": "7.20 / 4",
+  "shown": "1.80",
+  "unit": "mm²",
+  "value": 1.799999999999995
+ },
+ "four_var": {
+  "agrees": true,
+  "brief": 2.4,
+  "how": "7.20 / (4 - 1)",
+  "shown": "2.40",
+  "unit": "mm²",
+  "value": 2.3999999999999932
+ },
+ "gorman_sampling": {
+  "agrees": true,
+  "brief": "blood sample; both adults of each nest; egg stage",
+  "how": "published value, not computed",
+  "quote": "\"When study nests were found at the one-egg stage, both adults were captured to obtain blood samples used for molecular sexing and SI analyses, and measurements of structural size and body mass.\" (Gorman, Williams, Fraser 2014, PLoS ONE 9(3): e90081, Methods)",
+  "read": "17 Dec 2026",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0090081",
+  "unit": "",
+  "value": "both adults of each study nest, at the one-egg stage; sex from blood (molecular sexing)"
+ },
+ "island_counts": {
+  "agrees": true,
+  "brief": [
+   168,
+   124,
+   52
+  ],
+  "how": "birds per island",
+  "unit": "birds",
+  "value": [
+   168,
+   124,
+   52
+  ]
+ },
+ "israel_counts_as_printed": {
+  "agrees": true,
+  "brief": {
+   "50 and over": {
+    "not vaccinated": [
+     171,
+     186078
+    ],
+    "vaccinated": [
+     290,
+     2133516
+    ]
+   },
+   "all": {
+    "not vaccinated": [
+     214,
+     1302912
+    ],
+    "vaccinated": [
+     301,
+     5634634
+    ]
+   },
+   "under 50": {
+    "not vaccinated": [
+     43,
+     1116834
+    ],
+    "vaccinated": [
+     11,
+     3501118
+    ]
+   }
+  },
+  "how": "read from the table image of the post on 17 Dec 2026",
+  "quote": "J. Morris, 'Israeli data: How can efficacy vs. severe disease be strong when 60% of hospitalized are vaccinated?', 17 Aug 2021 (updated 20 Oct 2021), table image: All ages 1,302,912 not vax / 5,634,634 fully vax, severe 214 / 301; <50 1,116,834 / 3,501,118, severe 43 / 11; >50 186,078 / 2,133,516, severe 171 / 290; per 100k 16.4 / 5.3, 3.9 / 0.3, 91.9 / 13.6; efficacy 67.5%, 91.8%, 85.2%",
+  "read": "17 Dec 2026",
+  "source": "https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated",
+  "unit": "severe cases, people",
+  "value": {
+   "50 and over": {
+    "not vaccinated": [
+     171,
+     186078
+    ],
+    "vaccinated": [
+     290,
+     2133516
+    ]
+   },
+   "all": {
+    "not vaccinated": [
+     214,
+     1302912
+    ],
+    "vaccinated": [
+     301,
+     5634634
+    ]
+   },
+   "under 50": {
+    "not vaccinated": [
+     43,
+     1116834
+    ],
+    "vaccinated": [
+     11,
+     3501118
+    ]
+   }
+  }
+ },
+ "israel_rate_50plus_vax_with_corrected_pop": {
+  "how": "290 / 2 170 563 x 100 000: Morris's 'corrected' population does not give his printed 13.6",
+  "shown": "13.4",
+  "unit": "per 100 000",
+  "value": 13.360588934760244
+ },
+ "israel_rates_per_100k": {
+  "agrees": true,
+  "brief": {
+   "50 and over": [
+    91.9,
+    13.6
+   ],
+   "all": [
+    16.4,
+    5.3
+   ],
+   "under 50": [
+    3.9,
+    0.3
+   ]
+  },
+  "how": "severe / population x 100 000, counts as printed",
+  "unit": "per 100 000",
+  "value": {
+   "50 and over": [
+    91.89694644181472,
+    13.592586134812207
+   ],
+   "all": [
+    16.424747028195306,
+    5.34196187365497
+   ],
+   "under 50": [
+    3.850169317911167,
+    0.31418535450676044
+   ]
+  }
+ },
+ "israel_sums_hold_as_printed": {
+  "agrees": true,
+  "brief": [
+   5634634,
+   301,
+   1302912,
+   214
+  ],
+  "how": "vaccinated populations, vaccinated cases, unvaccinated populations, unvaccinated cases summed over ages",
+  "unit": "people, cases",
+  "value": [
+   5634634,
+   301,
+   1302912,
+   214
+  ]
+ },
+ "israel_typo_note": {
+  "how": "quoted from the post on 17 Dec 2026",
+  "quote": "\"BTW, My original table had two typos -- the 91.9 was 90.9 and 2,133,516 was 2,170,563. These were powerpoint cut and paste typos, and did not affect the %, cases per 100k, or effectiveness numbers. These are all correct.\"",
+  "read": "17 Dec 2026",
+  "source": "https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated",
+  "unit": "",
+  "value": "\"BTW, My original table had two typos -- the 91.9 was 90.9 and 2,133,516 was 2,170,563. These were powerpoint cut and paste typos, and did not affect the %, cases per 100k, or effectiveness numbers. These are all correct.\""
+ },
+ "israel_vax_total_with_corrected_pop": {
+  "how": "3 501 118 + 2 170 563: does not add to the printed 5 634 634",
+  "unit": "people",
+  "value": 5671681
+ },
+ "laplace_quote": {
+  "agrees": false,
+  "brief": "The theory of probabilities is at bottom nothing but common sense reduced to calculus. (1814)",
+  "how": "published value, not computed",
+  "quote": "\"It is seen in this essay that the theory of probabilities is at bottom only common sense reduced to calculus; it makes us appreciate with exactitude that which exact minds feel by a sort of instinct ...\" (A Philosophical Essay on Probabilities, tr. F. W. Truscott and F. L. Emory from the sixth French edition, Wiley 1902). French, Wikiquote: \"... la théorie des probabilités n'est, au fond, que le bon sens réduit au calcul\" (Essai philosophique sur les probabilités, 1814). Wikiquote lists \"at bottom nothing but common sense reduced to calculus\" only as \"Also reported as\" (https://en.wikiquote.org/wiki/Pierre-Simon_Laplace)",
+  "read": "17 Dec 2026",
+  "source": "https://archive.org/download/philosophicaless00lapliala/philosophicaless00lapliala_djvu.txt",
+  "unit": "",
+  "value": "the theory of probabilities is at bottom only common sense reduced to calculus"
+ },
+ "laplace_year": {
+  "agrees": true,
+  "brief": 1814,
+  "how": "published value, not computed",
+  "quote": "\"... also published separately as Essai philosophique sur les Probabilités (1814)\"",
+  "read": "17 Dec 2026",
+  "source": "https://en.wikiquote.org/wiki/Pierre-Simon_Laplace",
+  "unit": "",
+  "value": 1814
+ },
+ "looks_at_least_one": {
+  "agrees": true,
+  "brief": [
+   0.05,
+   0.1,
+   0.14,
+   0.51,
+   0.64
+  ],
+  "how": "1 - 0.95^k",
+  "shown": [
+   "0.05",
+   "0.10",
+   "0.14",
+   "0.51",
+   "0.64"
+  ],
+  "unit": "",
+  "value": [
+   0.050000000000000044,
+   0.09750000000000003,
+   0.1426250000000001,
+   0.5123250208844705,
+   0.6415140775914581
+  ]
+ },
+ "looks_first_k_more_likely_than_not": {
+  "agrees": true,
+  "brief": 14,
+  "how": "smallest k with 1 - 0.95^k > 0.5",
+  "unit": "looks",
+  "value": 14
+ },
+ "looks_k10": {
+  "agrees": true,
+  "brief": [
+   0.6,
+   0.4
+  ],
+  "how": "0.95^10; 1 - 0.95^10",
+  "shown": [
+   "0.60",
+   "0.40"
+  ],
+  "unit": "",
+  "value": [
+   0.5987369392383787,
+   0.4012630607616213
+  ]
+ },
+ "looks_k50": {
+  "agrees": true,
+  "brief": 0.92,
+  "how": "1 - 0.95^50",
+  "shown": "0.92",
+  "unit": "",
+  "value": 0.9230550247232868
+ },
+ "looks_k5_mcq5": {
+  "agrees": true,
+  "brief": 0.23,
+  "how": "1 - 0.95^5",
+  "shown": "0.23",
+  "unit": "",
+  "value": 0.22621906250000023
+ },
+ "looks_none": {
+  "agrees": true,
+  "brief": [
+   0.95,
+   0.9025,
+   0.857,
+   0.488,
+   0.358
+  ],
+  "how": "0.95^k for k = 1, 2, 3, 14, 20",
+  "unit": "",
+  "value": [
+   0.95,
+   0.9025,
+   0.8573749999999999,
+   0.48767497911552954,
+   0.3584859224085419
+  ]
+ },
+ "mass_63000_for_6300": {
+  "agrees": true,
+  "brief": [
+   342,
+   4368,
+   4050,
+   3277
+  ],
+  "how": "the heaviest (6300 g) typed as 63 000 g: N, mean, median, s",
+  "shown": [
+   "342",
+   "4368",
+   "4050",
+   "3277"
+  ],
+  "unit": "-, g, g, g",
+  "value": [
+   342,
+   4367.543859649123,
+   4050.0,
+   3277.3722069845344
+  ]
+ },
+ "mass_N": {
+  "agrees": true,
+  "brief": 342,
+  "how": "non-NA masses",
+  "unit": "birds",
+  "value": 342
+ },
+ "mass_add_minus999": {
+  "agrees": true,
+  "brief": [
+   343,
+   4187,
+   4050,
+   849
+  ],
+  "how": "343 values: N, mean, median, s",
+  "shown": [
+   "343",
+   "4187",
+   "4050",
+   "849"
+  ],
+  "unit": "-, g, g, g",
+  "value": [
+   343,
+   4186.591836734694,
+   4050.0,
+   848.5913454143364
+  ]
+ },
+ "mass_all_multiples_of_25": {
+  "agrees": true,
+  "brief": true,
+  "how": "every mass a multiple of 25 g",
+  "unit": "",
+  "value": true
+ },
+ "mass_beyond_fences": {
+  "agrees": true,
+  "brief": 0,
+  "how": "masses outside the fences",
+  "unit": "birds",
+  "value": 0
+ },
+ "mass_box": {
+  "agrees": true,
+  "brief": [
+   3550,
+   4050,
+   4750
+  ],
+  "how": "box: quartiles and median",
+  "shown": [
+   "3550",
+   "4050",
+   "4750"
+  ],
+  "unit": "g",
+  "value": [
+   3550.0,
+   4050.0,
+   4750.0
+  ]
+ },
+ "mass_box_width": {
+  "agrees": true,
+  "brief": 1200,
+  "how": "Q3 - Q1",
+  "shown": "1200",
+  "unit": "g",
+  "value": 1200.0
+ },
+ "mass_by_island": {
+  "agrees": true,
+  "brief": [
+   [
+    4716,
+    167
+   ],
+   [
+    3713,
+    124
+   ],
+   [
+    3706,
+    51
+   ]
+  ],
+  "how": "Biscoe, Dream, Torgersen: mean mass, birds",
+  "unit": "g, birds",
+  "value": [
+   [
+    4716.017964071856,
+    167
+   ],
+   [
+    3712.9032258064517,
+    124
+   ],
+   [
+    3706.372549019608,
+    51
+   ]
+  ]
+ },
+ "mass_by_island_species": {
+  "agrees": true,
+  "brief": {
+   "Adelie on Biscoe": [
+    3710,
+    44
+   ],
+   "Adelie on Dream": [
+    3688,
+    56
+   ],
+   "Adelie on Torgersen": [
+    3706,
+    51
+   ],
+   "Chinstrap on Dream": [
+    3733,
+    68
+   ],
+   "Gentoo on Biscoe": [
+    5076,
+    123
+   ]
+  },
+  "how": "mean mass and birds per species and island",
+  "unit": "g, birds",
+  "value": {
+   "Adelie on Biscoe": [
+    3709.659090909091,
+    44
+   ],
+   "Adelie on Dream": [
+    3688.3928571428573,
+    56
+   ],
+   "Adelie on Torgersen": [
+    3706.372549019608,
+    51
+   ],
+   "Chinstrap on Dream": [
+    3733.0882352941176,
+    68
+   ],
+   "Gentoo on Biscoe": [
+    5076.016260162602,
+    123
+   ]
+  }
+ },
+ "mass_fences": {
+  "agrees": true,
+  "brief": [
+   1750,
+   6550
+  ],
+  "how": "Q1 - 1.5 box, Q3 + 1.5 box",
+  "shown": [
+   "1750",
+   "6550"
+  ],
+  "unit": "g",
+  "value": [
+   1750.0,
+   6550.0
+  ]
+ },
+ "mass_mean": {
+  "agrees": true,
+  "brief": 4202,
+  "how": "mean",
+  "shown": "4202",
+  "unit": "g",
+  "value": 4201.754385964912
+ },
+ "mass_median": {
+  "agrees": true,
+  "brief": 4050,
+  "how": "median",
+  "shown": "4050",
+  "unit": "g",
+  "value": 4050.0
+ },
+ "mass_percentile_places": {
+  "agrees": true,
+  "brief": [
+   17.1,
+   85.5,
+   171,
+   256.5,
+   324.9
+  ],
+  "how": "share x 342",
+  "shown": [
+   "17.1",
+   "85.5",
+   "171.0",
+   "256.5",
+   "324.9"
+  ],
+  "unit": "places",
+  "value": [
+   17.1,
+   85.5,
+   171.0,
+   256.5,
+   324.9
+  ]
+ },
+ "mass_percentiles": {
+  "agrees": true,
+  "brief": [
+   3150,
+   3550,
+   4050,
+   4750,
+   5650
+  ],
+  "how": "the course's rule: share x N places; whole -> halfway to the next; otherwise the next value up",
+  "shown": [
+   "3150",
+   "3550",
+   "4050",
+   "4750",
+   "5650"
+  ],
+  "unit": "g",
+  "value": [
+   3150.0,
+   3550.0,
+   4050.0,
+   4750.0,
+   5650.0
+  ]
+ },
+ "mass_percentiles_linear": {
+  "agrees": true,
+  "brief": [
+   3150,
+   3550,
+   4050,
+   4750,
+   5650
+  ],
+  "how": "linear interpolation (pandas default)",
+  "shown": [
+   "3150",
+   "3550",
+   "4050",
+   "4750",
+   "5650"
+  ],
+  "unit": "g",
+  "value": [
+   3150.0,
+   3550.0,
+   4050.0,
+   4750.0,
+   5650.0
+  ]
+ },
+ "mass_sd": {
+  "agrees": true,
+  "brief": 802,
+  "how": "s",
+  "shown": "802",
+  "unit": "g",
+  "value": 801.9545356980955
+ },
+ "mass_sum_63000_for_6300": {
+  "how": "the sum after the typo (MCQ 3: the sum changes)",
+  "shown": "1493700",
+  "sum_before": 1437000.0,
+  "unit": "g",
+  "value": 1493700.0
+ },
+ "mass_whiskers": {
+  "agrees": true,
+  "brief": [
+   2700,
+   6300
+  ],
+  "how": "most extreme masses inside the fences",
+  "shown": [
+   "2700",
+   "6300"
+  ],
+  "unit": "g",
+  "value": [
+   2700.0,
+   6300.0
+  ]
+ },
+ "mcq1_na_as_0": {
+  "agrees": true,
+  "brief": 43.67,
+  "how": "15 021.3 / 344",
+  "shown": "43.67",
+  "unit": "mm",
+  "value": 43.66656976744186
+ },
+ "mcq2_options": {
+  "agrees": true,
+  "brief": [
+   1.41,
+   1.63,
+   2.0,
+   2.67
+  ],
+  "how": "values 2, 4, 4, 6: s with N, s with N - 1 (the answer), a distractor, s² with N - 1",
+  "shown": [
+   "1.41",
+   "1.63",
+   "2.00",
+   "2.67"
+  ],
+  "unit": "mm",
+  "value": [
+   1.4142135623730951,
+   1.632993161855452,
+   2.0,
+   2.6666666666666665
+  ]
+ },
+ "mcq4_p_chinstrap_given_dream": {
+  "agrees": true,
+  "brief": 0.55,
+  "how": "68 / 124",
+  "shown": "0.55",
+  "unit": "",
+  "value": 0.5483870967741935
+ },
+ "measured_birds": {
+  "agrees": true,
+  "brief": 342,
+  "how": "rows with flipper_length_mm not NA",
+  "unit": "birds",
+  "value": 342
+ },
+ "misssquares_sum_at_38.0": {
+  "agrees": true,
+  "brief": 10.44,
+  "how": "sum of (x_i - 38.0)² over the four bills",
+  "shown": "10.44",
+  "unit": "mm²",
+  "value": 10.439999999999982
+ },
+ "misssquares_sum_at_38.5": {
+  "agrees": true,
+  "brief": 7.84,
+  "how": "sum of (x_i - 38.5)² over the four bills",
+  "shown": "7.84",
+  "unit": "mm²",
+  "value": 7.839999999999981
+ },
+ "misssquares_sum_at_38.9": {
+  "agrees": true,
+  "brief": 7.2,
+  "how": "sum of (x_i - 38.9)² over the four bills",
+  "shown": "7.20",
+  "unit": "mm²",
+  "value": 7.19999999999998
+ },
+ "misssquares_sum_at_39.0": {
+  "agrees": true,
+  "brief": 7.24,
+  "how": "sum of (x_i - 39.0)² over the four bills",
+  "shown": "7.24",
+  "unit": "mm²",
+  "value": 7.23999999999998
+ },
+ "misssquares_sum_at_39.5": {
+  "agrees": true,
+  "brief": 8.64,
+  "how": "sum of (x_i - 39.5)² over the four bills",
+  "shown": "8.64",
+  "unit": "mm²",
+  "value": 8.639999999999977
+ },
+ "misssquares_sum_at_40.0": {
+  "agrees": true,
+  "brief": 12.04,
+  "how": "sum of (x_i - 40.0)² over the four bills",
+  "shown": "12.04",
+  "unit": "mm²",
+  "value": 12.039999999999976
+ },
+ "na_as_minus999": {
+  "agrees": true,
+  "brief": [
+   344,
+   37.86
+  ],
+  "how": "the 2 NA read as -999",
+  "unit": "-, mm",
+  "value": [
+   344,
+   37.858430232558135
+  ]
+ },
+ "na_cells": {
+  "agrees": true,
+  "brief": 19,
+  "how": "cells whose text is NA",
+  "unit": "cells",
+  "value": 19
+ },
+ "na_comments_verbatim": {
+  "how": "the Comments cell of each NA row, verbatim",
+  "unit": "",
+  "value": {
+   "4": "Adult not sampled.",
+   "9": "No blood sample obtained.",
+   "10": "No blood sample obtained for sexing.",
+   "11": "No blood sample obtained for sexing.",
+   "12": "No blood sample obtained.",
+   "48": "Sexing primers did not amplify. Not enough blood for isotopes.",
+   "179": "Sexing primers did not amplify.",
+   "219": "Sexing primers did not amplify.",
+   "257": "Sexing primers did not amplify.",
+   "269": "Sexing primers did not amplify.",
+   "272": "Adult not sampled. Nest never observed with full clutch."
+  }
+ },
+ "na_complete_rows": {
+  "agrees": true,
+  "brief": [
+   333,
+   43.99
+  ],
+  "how": "bill lengths of the 333 rows without any NA",
+  "unit": "-, mm",
+  "value": [
+   333,
+   43.99279279279279
+  ]
+ },
+ "na_filled_species_mean": {
+  "agrees": true,
+  "brief": "43.92 again, s smaller",
+  "how": "the 2 NA filled with their species' mean (rows 4 and 272: Adelie and Gentoo): mean, s after, s before",
+  "species_of_rows": [
+   "Adelie",
+   "Gentoo"
+  ],
+  "unit": "mm",
+  "value": [
+   43.917431013887374,
+   5.454117794261267,
+   5.4595837139265315
+  ]
+ },
+ "na_left_out": {
+  "agrees": true,
+  "brief": [
+   342,
+   43.92
+  ],
+  "how": "mean of the 342",
+  "unit": "-, mm",
+  "value": [
+   342,
+   43.9219298245614
+  ]
+ },
+ "na_per_column": {
+  "agrees": true,
+  "brief": [
+   0,
+   0,
+   2,
+   2,
+   2,
+   2,
+   11,
+   0
+  ],
+  "how": "NA cells per column in file order (= pandas isna().sum())",
+  "unit": "cells",
+  "value": [
+   0,
+   0,
+   2,
+   2,
+   2,
+   2,
+   11,
+   0
+  ]
+ },
+ "na_reasons": {
+  "agrees": true,
+  "brief": {
+   "Adult not sampled.": [
+    4,
+    272
+   ],
+   "No blood sample obtained.": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "Sexing primers did not amplify.": [
+    48,
+    179,
+    219,
+    257,
+    269
+   ]
+  },
+  "how": "Comments of the raw table for the 11 NA rows",
+  "unit": "rows",
+  "value": {
+   "Adult not sampled.": [
+    4,
+    272
+   ],
+   "No blood sample obtained.": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "Sexing primers did not amplify.": [
+    48,
+    179,
+    219,
+    257,
+    269
+   ]
+  }
+ },
+ "na_row_numbers": {
+  "how": "data-row numbers (1-based) of the rows with an NA",
+  "unit": "row",
+  "value": [
+   4,
+   9,
+   10,
+   11,
+   12,
+   48,
+   179,
+   219,
+   257,
+   269,
+   272
+  ]
+ },
+ "na_rows": {
+  "agrees": true,
+  "brief": 11,
+  "how": "rows with at least one NA",
+  "unit": "rows",
+  "value": 11
+ },
+ "na_set_to_0": {
+  "agrees": true,
+  "brief": [
+   344,
+   43.67
+  ],
+  "how": "the 2 NA as 0: 15 021.3 / 344",
+  "unit": "-, mm",
+  "value": [
+   344,
+   43.66656976744186
+  ]
+ },
+ "nests": {
+  "agrees": true,
+  "brief": 172,
+  "how": "rows grouped by (studyName, Species, nest of Individual ID NnAm)",
+  "unit": "nests",
+  "value": [
+   172,
+   {
+    "2": 172
+   }
+  ]
+ },
+ "nests_both_sexed": {
+  "agrees": true,
+  "brief": [
+   163,
+   163
+  ],
+  "how": "nests with both birds sexed; of them one male and one female",
+  "unit": "nests",
+  "value": [
+   163,
+   163
+  ]
+ },
+ "nobody_five_heads": {
+  "agrees": true,
+  "brief": [
+   0.969,
+   0.938,
+   0.909,
+   0.881,
+   0.853,
+   0.728,
+   0.53,
+   0.386
+  ],
+  "how": "(31/32)^n for n = 1, 2, 3, 4, 5, 10, 20, 30",
+  "shown": [
+   "0.969",
+   "0.938",
+   "0.909",
+   "0.881",
+   "0.853",
+   "0.728",
+   "0.530",
+   "0.386"
+  ],
+  "unit": "",
+  "value": [
+   0.96875,
+   0.9384765625,
+   0.909149169921875,
+   0.8807382583618164,
+   0.8532151877880096,
+   0.7279761566721286,
+   0.5299492846831235,
+   0.38579044349476393
+  ]
+ },
+ "nosex_mass_mean": {
+  "agrees": true,
+  "brief": [
+   9,
+   4006,
+   4202
+  ],
+  "how": "birds without sex but with a mass: count, their mean mass, mean of all 342",
+  "unit": "birds, g, g",
+  "value": [
+   9,
+   4005.5555555555557,
+   4201.754385964912
+  ]
+ },
+ "not_five_heads_one_person": {
+  "agrees": true,
+  "brief": 0.969,
+  "how": "31/32",
+  "shown": "0.969",
+  "unit": "",
+  "value": 0.96875
+ },
+ "p_adelie": {
+  "agrees": true,
+  "brief": 0.44,
+  "how": "152 / 344",
+  "shown": "0.44",
+  "unit": "",
+  "value": 0.4418604651162791
+ },
+ "p_adelie_and_dream": {
+  "agrees": true,
+  "brief": 0.16,
+  "how": "56 / 344",
+  "shown": "0.16",
+  "unit": "",
+  "value": 0.16279069767441862
+ },
+ "p_adelie_or_dream": {
+  "agrees": true,
+  "brief": 0.64,
+  "how": "Adelie or Dream: (152 + 124 - 56) / 344",
+  "shown": "0.64",
+  "unit": "",
+  "value": 0.6395348837209303
+ },
+ "p_adelie_sexed": {
+  "agrees": true,
+  "brief": 0.438,
+  "how": "146 / 333",
+  "shown": "0.438",
+  "unit": "",
+  "value": 0.43843843843843844
+ },
+ "p_biscoe": {
+  "agrees": true,
+  "brief": 0.49,
+  "how": "168 / 344",
+  "shown": "0.49",
+  "unit": "",
+  "value": 0.4883720930232558
+ },
+ "p_biscoe_given_gentoo": {
+  "agrees": true,
+  "brief": 1,
+  "how": "124 / 124",
+  "shown": "1",
+  "unit": "",
+  "value": 1.0
+ },
+ "p_female": {
+  "agrees": true,
+  "brief": 0.495,
+  "how": "165 / 333",
+  "shown": "0.495",
+  "unit": "",
+  "value": 0.4954954954954955
+ },
+ "p_female_and_adelie": {
+  "agrees": true,
+  "brief": 0.219,
+  "how": "73 / 333",
+  "shown": "0.219",
+  "unit": "",
+  "value": 0.21921921921921922
+ },
+ "p_female_times_p_adelie": {
+  "agrees": true,
+  "brief": 0.217,
+  "how": "unrounded product; with the shown factors 0.495 x 0.438 = 0.21681",
+  "shown": "0.217",
+  "unit": "",
+  "value": 0.21724427129832535
+ },
+ "p_gentoo": {
+  "agrees": true,
+  "brief": 0.36,
+  "how": "124 / 344",
+  "shown": "0.36",
+  "unit": "",
+  "value": 0.36046511627906974
+ },
+ "p_gentoo_and_biscoe": {
+  "agrees": true,
+  "brief": 0.36,
+  "how": "124 / 344",
+  "shown": "0.36",
+  "unit": "",
+  "value": 0.36046511627906974
+ },
+ "p_gentoo_given_biscoe": {
+  "agrees": true,
+  "brief": 0.74,
+  "how": "124 / 168",
+  "shown": "0.74",
+  "unit": "",
+  "value": 0.7380952380952381
+ },
+ "p_gentoo_times_p_biscoe": {
+  "agrees": true,
+  "brief": 0.18,
+  "how": "0.36 x 0.49 (unrounded)",
+  "shown": "0.18",
+  "unit": "",
+  "value": 0.17604110329908057
+ },
+ "p_not_adelie": {
+  "agrees": true,
+  "brief": [
+   192,
+   0.56
+  ],
+  "how": "344 - 152; 1 - 0.44",
+  "unit": "birds, share",
+  "value": [
+   192,
+   0.5581395348837209
+  ]
+ },
+ "penguins_column_names": {
+  "agrees": true,
+  "brief": [
+   "species",
+   "island",
+   "bill_length_mm",
+   "bill_depth_mm",
+   "flipper_length_mm",
+   "body_mass_g",
+   "sex",
+   "year"
+  ],
+  "how": "the header, in file order",
+  "unit": "",
+  "value": [
+   "species",
+   "island",
+   "bill_length_mm",
+   "bill_depth_mm",
+   "flipper_length_mm",
+   "body_mass_g",
+   "sex",
+   "year"
+  ]
+ },
+ "penguins_columns": {
+  "agrees": true,
+  "brief": 8,
+  "how": "fields of the header",
+  "unit": "columns",
+  "value": 8
+ },
+ "penguins_row1_verbatim": {
+  "agrees": true,
+  "brief": "Adelie,Torgersen,39.1,18.7,181,3750,male,2007",
+  "how": "line 2 of the file (data row 1), byte for byte",
+  "unit": "",
+  "value": "Adelie,Torgersen,39.1,18.7,181,3750,male,2007"
+ },
+ "penguins_row4_verbatim": {
+  "agrees": true,
+  "brief": "Adelie,Torgersen,NA,NA,NA,NA,NA,2007",
+  "how": "line 5 of the file (data row 4), byte for byte",
+  "unit": "",
+  "value": "Adelie,Torgersen,NA,NA,NA,NA,NA,2007"
+ },
+ "penguins_rows": {
+  "agrees": true,
+  "brief": 344,
+  "how": "data rows of penguins.csv (header excluded)",
+  "unit": "rows",
+  "value": 344
+ },
+ "quick11_measured_bills_dropped": {
+  "agrees": true,
+  "brief": 9,
+  "how": "rows with an NA whose bill length is known",
+  "unit": "bills",
+  "value": 9
+ },
+ "quick11_rows_left": {
+  "agrees": true,
+  "brief": 333,
+  "how": "344 - 11",
+  "unit": "rows",
+  "value": 333
+ },
+ "quick24_cm_mean": {
+  "agrees": true,
+  "brief": 3.89,
+  "how": "mean of 3.91, 3.95, 4.03, 3.67",
+  "shown": "3.89",
+  "unit": "cm",
+  "value": 3.89
+ },
+ "quick24_cm_sd": {
+  "agrees": true,
+  "brief": 0.155,
+  "how": "s in cm",
+  "shown": "0.155",
+  "unit": "cm",
+  "value": 0.15491933384829634
+ },
+ "quick24_cm_var": {
+  "agrees": true,
+  "brief": 0.024,
+  "how": "s² in cm²",
+  "shown": "0.0240",
+  "unit": "cm²",
+  "value": 0.023999999999999896
+ },
+ "quick31_mean": {
+  "agrees": true,
+  "brief": [
+   4202,
+   4195
+  ],
+  "how": "mean before and after 2700 -> 270",
+  "shown": [
+   "4202",
+   "4195"
+  ],
+  "unit": "g",
+  "value": [
+   4201.754385964912,
+   4194.649122807017
+  ]
+ },
+ "quick31_median_quartiles_after": {
+  "agrees": true,
+  "brief": [
+   4050,
+   3550,
+   4750
+  ],
+  "how": "median, Q1, Q3 after the typo",
+  "shown": [
+   "4050",
+   "3550",
+   "4750"
+  ],
+  "unit": "g",
+  "value": [
+   4050.0,
+   3550.0,
+   4750.0
+  ]
+ },
+ "quick31_sd": {
+  "agrees": true,
+  "brief": [
+   802,
+   826
+  ],
+  "how": "s before and after",
+  "shown": [
+   "802",
+   "826"
+  ],
+  "unit": "g",
+  "value": [
+   801.9545356980955,
+   825.7119169415487
+  ]
+ },
+ "quick56_mean_of_400": {
+  "agrees": true,
+  "brief": 46,
+  "how": "(100 x 40 + 300 x 48) / 400",
+  "shown": "46",
+  "unit": "mm",
+  "value": 46.0
+ },
+ "quick56_plain_mean": {
+  "agrees": true,
+  "brief": 44,
+  "how": "the wrong answer, (40 + 48) / 2",
+  "shown": "44",
+  "unit": "mm",
+  "value": 44.0
+ },
+ "r_depth_length": {
+  "agrees": true,
+  "brief": -0.24,
+  "how": "r over 342 birds",
+  "shown": "-0.24",
+  "unit": "",
+  "value": -0.2350528703555327
+ },
+ "r_depth_length_by_species": {
+  "agrees": true,
+  "brief": [
+   0.39,
+   0.65,
+   0.64
+  ],
+  "how": "r within Adelie (151), Chinstrap (68), Gentoo (123)",
+  "shown": [
+   "0.39",
+   "0.65",
+   "0.64"
+  ],
+  "unit": "",
+  "value": [
+   0.39149169183587634,
+   0.6535362081800427,
+   0.6433839465253381
+  ]
+ },
+ "r_mass_flipper": {
+  "agrees": true,
+  "brief": 0.87,
+  "how": "r over 342 birds",
+  "shown": "0.87",
+  "unit": "",
+  "value": 0.8712017673060114
+ },
+ "rapid_at_0.1pct": {
+  "agrees": true,
+  "brief": [
+   53,
+   400,
+   0.12
+  ],
+  "how": "true and false positives, purity",
+  "unit": "people, people, purity",
+  "value": [
+   53,
+   400,
+   0.11699779249448124
+  ]
+ },
+ "rapid_at_10pct": {
+  "agrees": true,
+  "brief": [
+   5300,
+   360,
+   0.94
+  ],
+  "how": "true and false positives, purity",
+  "unit": "people, people, purity",
+  "value": [
+   5300,
+   360,
+   0.9363957597173145
+  ]
+ },
+ "rapid_at_5pct": {
+  "agrees": true,
+  "brief": [
+   2650,
+   380,
+   0.87
+  ],
+  "how": "true and false positives, purity",
+  "unit": "people, people, purity",
+  "value": [
+   2650,
+   380,
+   0.8745874587458746
+  ]
+ },
+ "rapid_efficiency": {
+  "agrees": true,
+  "brief": 0.53,
+  "how": "265 / 500",
+  "shown": "0.53",
+  "unit": "",
+  "value": 0.53
+ },
+ "rapid_false_alarm_rate": {
+  "agrees": true,
+  "brief": 0.004,
+  "how": "398 / 99 500",
+  "shown": "0.004",
+  "unit": "",
+  "value": 0.004
+ },
+ "rapid_ppv_published": {
+  "agrees": true,
+  "brief": 0.4,
+  "how": "published value, not computed",
+  "quote": "Cochrane Database Syst Rev, 28 Nov 2025, doi:10.1002/14651858.CD013705.pub4 (PubMed 41312797), abstract, Main results: \"... compared to where COVID-19 testing was reported to be widely available to anyone on presentation for testing (53.0%, 95% CI 48.4% to 57.5%; 103 evaluations; 129,032 samples, 5660 cases) ... Average specificity was similarly high for both groups (99.4% and 99.6%). ... At 0.5% prevalence using summary data for asymptomatic people, where testing was widely available and where epidemiological exposure to COVID-19 was suspected, resulting PPVs would be 40% and 33%\"",
+  "read": "17 Dec 2026",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41312797/",
+  "unit": "%",
+  "value": 40
+ },
+ "rapid_prevalence_example": {
+  "agrees": true,
+  "brief": 0.5,
+  "how": "published value, not computed",
+  "quote": "Cochrane Database Syst Rev, 28 Nov 2025, doi:10.1002/14651858.CD013705.pub4 (PubMed 41312797), abstract, Main results: \"... compared to where COVID-19 testing was reported to be widely available to anyone on presentation for testing (53.0%, 95% CI 48.4% to 57.5%; 103 evaluations; 129,032 samples, 5660 cases) ... Average specificity was similarly high for both groups (99.4% and 99.6%). ... At 0.5% prevalence using summary data for asymptomatic people, where testing was widely available and where epidemiological exposure to COVID-19 was suspected, resulting PPVs would be 40% and 33%\"",
+  "read": "17 Dec 2026",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41312797/",
+  "unit": "%",
+  "value": 0.5
+ },
+ "rapid_purity_0.5pct": {
+  "agrees": true,
+  "brief": 0.4,
+  "how": "265 / 663",
+  "shown": "0.40",
+  "unit": "",
+  "value": 0.3996983408748115
+ },
+ "rapid_review_version": {
+  "agrees": true,
+  "brief": "2025 update",
+  "how": "published value, not computed",
+  "quote": "Cochrane Database Syst Rev, 28 Nov 2025, doi:10.1002/14651858.CD013705.pub4 (PubMed 41312797), abstract, Main results: \"... compared to where COVID-19 testing was reported to be widely available to anyone on presentation for testing (53.0%, 95% CI 48.4% to 57.5%; 103 evaluations; 129,032 samples, 5660 cases) ... Average specificity was similarly high for both groups (99.4% and 99.6%). ... At 0.5% prevalence using summary data for asymptomatic people, where testing was widely available and where epidemiological exposure to COVID-19 was suspected, resulting PPVs would be 40% and 33%\"",
+  "read": "17 Dec 2026",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41312797/",
+  "unit": "",
+  "value": "CD013705.pub4, published 28 Nov 2025"
+ },
+ "rapid_sensitivity": {
+  "agrees": true,
+  "brief": 53.0,
+  "how": "published value, not computed",
+  "quote": "Cochrane Database Syst Rev, 28 Nov 2025, doi:10.1002/14651858.CD013705.pub4 (PubMed 41312797), abstract, Main results: \"... compared to where COVID-19 testing was reported to be widely available to anyone on presentation for testing (53.0%, 95% CI 48.4% to 57.5%; 103 evaluations; 129,032 samples, 5660 cases) ... Average specificity was similarly high for both groups (99.4% and 99.6%). ... At 0.5% prevalence using summary data for asymptomatic people, where testing was widely available and where epidemiological exposure to COVID-19 was suspected, resulting PPVs would be 40% and 33%\"",
+  "read": "17 Dec 2026",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41312797/",
+  "unit": "%",
+  "value": 53.0,
+  "version": "CD013705.pub4, 2025 (28 Nov 2025)"
+ },
+ "rapid_specificity": {
+  "agrees": true,
+  "brief": 99.6,
+  "how": "published value, not computed",
+  "quote": "Cochrane Database Syst Rev, 28 Nov 2025, doi:10.1002/14651858.CD013705.pub4 (PubMed 41312797), abstract, Main results: \"... compared to where COVID-19 testing was reported to be widely available to anyone on presentation for testing (53.0%, 95% CI 48.4% to 57.5%; 103 evaluations; 129,032 samples, 5660 cases) ... Average specificity was similarly high for both groups (99.4% and 99.6%). ... At 0.5% prevalence using summary data for asymptomatic people, where testing was widely available and where epidemiological exposure to COVID-19 was suspected, resulting PPVs would be 40% and 33%\"",
+  "read": "17 Dec 2026",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41312797/",
+  "unit": "%",
+  "value": 99.6
+ },
+ "rapid_table_0.5pct": {
+  "agrees": true,
+  "brief": [
+   500,
+   265,
+   235,
+   398,
+   99102,
+   663,
+   99337
+  ],
+  "how": "100 000 x 0.5%; x 0.53; x 0.004, rounded to whole people: infected, TP, FN, FP, TN, positives, negatives",
+  "unit": "people",
+  "value": [
+   500,
+   265,
+   235,
+   398,
+   99102,
+   663,
+   99337
+  ]
+ },
+ "raw_bytes": {
+  "agrees": true,
+  "brief": 53098,
+  "how": "size of the download",
+  "unit": "bytes",
+  "value": 53098
+ },
+ "raw_rows_align_with_penguins": {
+  "agrees": true,
+  "brief": true,
+  "how": "row i of the raw table has the bill length and mass of row i of penguins.csv",
+  "unit": "",
+  "value": true
+ },
+ "raw_rows_columns": {
+  "agrees": true,
+  "brief": [
+   344,
+   17
+  ],
+  "how": "penguins_raw.csv",
+  "unit": "rows, columns",
+  "value": [
+   344,
+   17
+  ]
+ },
+ "rdatasets_rownames": {
+  "agrees": true,
+  "brief": "rownames (added by Rdatasets)",
+  "how": "published value, not computed",
+  "quote": "header line of the download",
+  "read": "17 Dec 2026",
+  "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv",
+  "unit": "",
+  "value": "rownames"
+ },
+ "readout_biscoe_weighted": {
+  "agrees": true,
+  "brief": 4716,
+  "how": "(44 x 3710 + 123 x 5076) / 167 with the rounded means",
+  "shown": "4716",
+  "unit": "g",
+  "value": 4716.095808383234
+ },
+ "readout_dream_weighted": {
+  "agrees": true,
+  "brief": 3713,
+  "how": "(56 x 3688 + 68 x 3733) / 124 with the rounded means",
+  "shown": "3713",
+  "unit": "g",
+  "value": 3712.6774193548385
+ },
+ "room30_expected_standing": {
+  "agrees": true,
+  "brief": 0.94,
+  "how": "30 / 32",
+  "shown": "0.94",
+  "unit": "people",
+  "value": 0.9375
+ },
+ "room30_nobody": {
+  "agrees": true,
+  "brief": 0.39,
+  "how": "(31/32)^30",
+  "shown": "0.39",
+  "unit": "",
+  "value": 0.38579044349476393
+ },
+ "room_someone_stands": {
+  "agrees": true,
+  "brief": [
+   0.47,
+   0.55,
+   0.61,
+   0.72,
+   0.85,
+   0.96
+  ],
+  "how": "1 - (31/32)^n for rooms of 20, 25, 30, 40, 60, 100",
+  "shown": [
+   "0.47",
+   "0.55",
+   "0.61",
+   "0.72",
+   "0.85",
+   "0.96"
+  ],
+  "unit": "",
+  "value": [
+   0.4700507153168765,
+   0.5478392215509674,
+   0.6142095565052361,
+   0.7191537556638458,
+   0.8511657337081133,
+   0.9582004552833966
+  ]
+ },
+ "row1_measures": {
+  "agrees": true,
+  "brief": [
+   39.1,
+   18.7,
+   181,
+   3750
+  ],
+  "how": "row 1: bill length, bill depth, flipper, mass",
+  "unit": "mm, mm, mm, g",
+  "value": [
+   39.1,
+   18.7,
+   181.0,
+   3750.0
+  ]
+ },
+ "rows_9_12_nests": {
+  "agrees": true,
+  "brief": "nests N5 and N6 on Torgersen, 9 November 2007",
+  "how": "Individual ID, island, Date Egg of rows 9-12",
+  "unit": "",
+  "value": [
+   [
+    "N5A1",
+    "Torgersen",
+    "2007-11-09"
+   ],
+   [
+    "N5A2",
+    "Torgersen",
+    "2007-11-09"
+   ],
+   [
+    "N6A1",
+    "Torgersen",
+    "2007-11-09"
+   ],
+   [
+    "N6A2",
+    "Torgersen",
+    "2007-11-09"
+   ]
+  ]
+ },
+ "rows_without_measurements": {
+  "agrees": true,
+  "brief": [
+   4,
+   272
+  ],
+  "how": "rows where bill_length_mm is NA (all four measurements NA there)",
+  "unit": "row",
+  "value": [
+   4,
+   272
+  ]
+ },
+ "rows_without_na": {
+  "agrees": true,
+  "brief": 333,
+  "how": "344 - rows with an NA",
+  "unit": "rows",
+  "value": 333
+ },
+ "sex_known": {
+  "agrees": true,
+  "brief": 333,
+  "how": "rows with sex male or female",
+  "unit": "birds",
+  "value": 333
+ },
+ "sexed_by_species": {
+  "agrees": true,
+  "brief": [
+   146,
+   68,
+   119
+  ],
+  "how": "sexed birds per species",
+  "unit": "birds",
+  "value": [
+   146,
+   68,
+   119
+  ]
+ },
+ "somebody_five_heads": {
+  "agrees": true,
+  "brief": [
+   0.031,
+   0.062,
+   0.091,
+   0.119,
+   0.147,
+   0.272,
+   0.47,
+   0.614
+  ],
+  "how": "1 - (31/32)^n",
+  "shown": [
+   "0.031",
+   "0.062",
+   "0.091",
+   "0.119",
+   "0.147",
+   "0.272",
+   "0.470",
+   "0.614"
+  ],
+  "unit": "",
+  "value": [
+   0.03125,
+   0.0615234375,
+   0.090850830078125,
+   0.1192617416381836,
+   0.14678481221199036,
+   0.27202384332787144,
+   0.4700507153168765,
+   0.6142095565052361
+  ]
+ },
+ "species_by_island": {
+  "agrees": true,
+  "brief": [
+   [
+    44,
+    56,
+    52
+   ],
+   [
+    0,
+    68,
+    0
+   ],
+   [
+    124,
+    0,
+    0
+   ]
+  ],
+  "how": "rows Adelie, Chinstrap, Gentoo; columns Biscoe, Dream, Torgersen",
+  "unit": "birds",
+  "value": [
+   [
+    44,
+    56,
+    52
+   ],
+   [
+    0,
+    68,
+    0
+   ],
+   [
+    124,
+    0,
+    0
+   ]
+  ]
+ },
+ "species_counts": {
+  "agrees": true,
+  "brief": [
+   152,
+   68,
+   124
+  ],
+  "how": "rows per species (Adelie, Chinstrap, Gentoo)",
+  "unit": "birds",
+  "value": [
+   152,
+   68,
+   124
+  ]
+ },
+ "species_shares": {
+  "agrees": true,
+  "brief": [
+   0.44,
+   0.2,
+   0.36
+  ],
+  "how": "count / 344",
+  "shown": [
+   "0.44",
+   "0.20",
+   "0.36"
+  ],
+  "unit": "",
+  "value": [
+   0.4418604651162791,
+   0.19767441860465115,
+   0.36046511627906974
+  ]
+ },
+ "stage_values": {
+  "agrees": true,
+  "brief": {
+   "Adult, 1 Egg Stage": 344
+  },
+  "how": "values of the Stage column",
+  "unit": "rows",
+  "value": {
+   "Adult, 1 Egg Stage": 344
+  }
+ },
+ "twentylooks_seeded_share": {
+  "agrees": null,
+  "brief": "about 0.05, 0.51, 0.64 (to compute)",
+  "generator": "mulberry32, seed 8 (the component must use the same generator and order to show these)",
+  "how": "share of 1000 runs with at least one lit box; mulberry32(8), a fresh generator per k, k draws per run, a box lights when u < 0.05",
+  "unit": "",
+  "value": {
+   "1": 0.049,
+   "14": 0.487,
+   "20": 0.616
+  }
+ },
+ "ucb_applicants": {
+  "agrees": true,
+  "brief": 4526,
+  "how": "sum of Freq",
+  "unit": "applicants",
+  "value": 4526
+ },
+ "ucb_header_row1": {
+  "agrees": true,
+  "brief": [
+   "rownames,Admit,Gender,Dept,Freq",
+   "1,Admitted,Male,A,512"
+  ],
+  "how": "the first two lines, byte for byte",
+  "unit": "",
+  "value": [
+   "rownames,Admit,Gender,Dept,Freq",
+   "1,Admitted,Male,A,512"
+  ]
+ },
+ "ucb_men_applied": {
+  "agrees": true,
+  "brief": [
+   825,
+   560,
+   325,
+   417,
+   191,
+   373
+  ],
+  "how": "per department A-F",
+  "unit": "applicants",
+  "value": [
+   825,
+   560,
+   325,
+   417,
+   191,
+   373
+  ]
+ },
+ "ucb_men_overall": {
+  "agrees": true,
+  "brief": [
+   1198,
+   2691,
+   44.5
+  ],
+  "how": "men: admitted / applied",
+  "unit": "admitted, applied, %",
+  "value": [
+   1198,
+   2691,
+   44.518766257896694
+  ]
+ },
+ "ucb_men_plain_mean_of_rates": {
+  "agrees": true,
+  "brief": 38.1,
+  "how": "unweighted mean of the six rates",
+  "shown": "38.1",
+  "unit": "%",
+  "value": 38.12662281218777
+ },
+ "ucb_men_rates": {
+  "agrees": true,
+  "brief": [
+   62.1,
+   63.0,
+   36.9,
+   33.1,
+   27.7,
+   5.9
+  ],
+  "how": "admitted / applied per department A-F",
+  "shown": [
+   "62.1",
+   "63.0",
+   "36.9",
+   "33.1",
+   "27.7",
+   "5.9"
+  ],
+  "unit": "%",
+  "value": [
+   62.06060606060606,
+   63.035714285714285,
+   36.92307692307692,
+   33.093525179856115,
+   27.74869109947644,
+   5.898123324396783
+  ]
+ },
+ "ucb_men_share_A_B": {
+  "agrees": true,
+  "brief": 0.51,
+  "how": "share of applications to A and B",
+  "shown": "0.51",
+  "unit": "",
+  "value": 0.5146785581568191
+ },
+ "ucb_men_weighted_products": {
+  "how": "applied x rate (rate rounded to 0.1 %)",
+  "shown": [
+   "512",
+   "353",
+   "120",
+   "138",
+   "53",
+   "22"
+  ],
+  "unit": "people",
+  "value": [
+   512.325,
+   352.8,
+   119.925,
+   138.02700000000002,
+   52.907,
+   22.007
+  ]
+ },
+ "ucb_rows_columns": {
+  "agrees": true,
+  "brief": [
+   24,
+   5
+  ],
+  "how": "UCBAdmissions.csv",
+  "unit": "rows, columns",
+  "value": [
+   24,
+   5
+  ]
+ },
+ "ucb_six_largest": {
+  "agrees": true,
+  "brief": "the six largest departments",
+  "how": "published value, not computed",
+  "quote": "R documentation: \"Aggregate data on applicants to graduate school at Berkeley for the six largest departments in 1973 classified by admission and sex.\" (the six-department table is not printed in the 1975 paper's text)",
+  "read": "17 Dec 2026",
+  "source": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/UCBAdmissions.html",
+  "unit": "",
+  "value": "six largest departments"
+ },
+ "ucb_women_applied": {
+  "agrees": true,
+  "brief": [
+   108,
+   25,
+   593,
+   375,
+   393,
+   341
+  ],
+  "how": "per department A-F",
+  "unit": "applicants",
+  "value": [
+   108,
+   25,
+   593,
+   375,
+   393,
+   341
+  ]
+ },
+ "ucb_women_higher_in": {
+  "agrees": true,
+  "brief": [
+   "A",
+   "B",
+   "D",
+   "F"
+  ],
+  "how": "departments where women's rate is higher",
+  "unit": "",
+  "value": [
+   "A",
+   "B",
+   "D",
+   "F"
+  ]
+ },
+ "ucb_women_overall": {
+  "agrees": true,
+  "brief": [
+   557,
+   1835,
+   30.4
+  ],
+  "how": "women: admitted / applied",
+  "unit": "admitted, applied, %",
+  "value": [
+   557,
+   1835,
+   30.354223433242506
+  ]
+ },
+ "ucb_women_plain_mean_of_rates": {
+  "agrees": true,
+  "brief": 41.7,
+  "how": "unweighted mean of the six rates",
+  "shown": "41.7",
+  "unit": "%",
+  "value": 41.72691998597669
+ },
+ "ucb_women_rates": {
+  "agrees": true,
+  "brief": [
+   82.4,
+   68.0,
+   34.1,
+   34.9,
+   23.9,
+   7.0
+  ],
+  "how": "admitted / applied per department A-F",
+  "shown": [
+   "82.4",
+   "68.0",
+   "34.1",
+   "34.9",
+   "23.9",
+   "7.0"
+  ],
+  "unit": "%",
+  "value": [
+   82.4074074074074,
+   68.0,
+   34.064080944350756,
+   34.93333333333333,
+   23.918575063613233,
+   7.038123167155425
+  ]
+ },
+ "ucb_women_share_A_B": {
+  "agrees": true,
+  "brief": 0.07,
+  "how": "share of applications to A and B",
+  "shown": "0.07",
+  "unit": "",
+  "value": 0.07247956403269755
+ },
+ "ucb_women_weighted_products": {
+  "agrees": true,
+  "brief": [
+   89,
+   17,
+   202,
+   131,
+   94,
+   24
+  ],
+  "how": "applied x rate (rate rounded to 0.1 %)",
+  "shown": [
+   "89",
+   "17",
+   "202",
+   "131",
+   "94",
+   "24"
+  ],
+  "unit": "people",
+  "value": [
+   88.992,
+   17.0,
+   202.213,
+   130.875,
+   93.92699999999999,
+   23.87
+  ]
+ },
+ "units_rule_limits_source": {
+  "agrees": null,
+  "brief": "verify against a source",
+  "how": "no published source for the four limits (bill length 25-70 mm, depth 10-25 mm, flipper 150-250 mm, mass 2000-7000 g) was opened; they are a rule chosen before the count, to be sourced in the lecture notes",
+  "unit": "",
+  "value": "UNVERIFIED"
+ },
+ "year_counts": {
+  "agrees": true,
+  "brief": [
+   110,
+   114,
+   120
+  ],
+  "how": "rows per year 2007, 2008, 2009",
+  "unit": "rows",
+  "value": [
+   110,
+   114,
+   120
+  ],
+  "years": [
+   "2007",
+   "2008",
+   "2009"
+  ]
+ }
+}

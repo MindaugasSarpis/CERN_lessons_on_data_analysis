@@ -1,0 +1,134 @@
+{
+ "by_hour": {
+  "08": 8,
+  "09": 9,
+  "10": 7
+ },
+ "first": 765,
+ "pool": "requests of 13 July 1995 08:00-10:59",
+ "pool_size": 36707,
+ "slips": [
+  {
+   "hour": "08",
+   "n": 915229,
+   "text": "gw1.att.com - - [13/Jul/1995:08:06:39 -0400] \"GET /images/ksclogo-medium.gif HTTP/1.0\" 304 0"
+  },
+  {
+   "hour": "08",
+   "n": 916758,
+   "text": "aibn32.astro.uni-bonn.de - - [13/Jul/1995:08:17:07 -0400] \"GET /htbin/cdt_clock.pl HTTP/1.0\" 200 503"
+  },
+  {
+   "hour": "08",
+   "n": 918287,
+   "text": "tac004.swoca.ohio.gov - - [13/Jul/1995:08:24:33 -0400] \"GET /shuttle/missions/sts-33/sts-33-patch-small.gif HTTP/1.0\" 200 10600"
+  },
+  {
+   "hour": "08",
+   "n": 919816,
+   "text": "www-c5.proxy.aol.com - - [13/Jul/1995:08:31:47 -0400] \"GET /history/apollo/images/apollo-logo1.gif HTTP/1.0\" 304 0"
+  },
+  {
+   "hour": "08",
+   "n": 921345,
+   "text": "199.10.34.84 - - [13/Jul/1995:08:38:19 -0400] \"GET /cgi-bin/imagemap/countdown70?208,101 HTTP/1.0\" 302 97"
+  },
+  {
+   "hour": "08",
+   "n": 922874,
+   "text": "wynns-pc.jhuapl.edu - - [13/Jul/1995:08:44:39 -0400] \"GET /htbin/cdt_clock.pl HTTP/1.0\" 200 752"
+  },
+  {
+   "hour": "08",
+   "n": 924403,
+   "text": "ip18.infocom.net - - [13/Jul/1995:08:53:49 -0400] \"GET /shuttle/missions/sts-64/sts-64-patch-small.gif HTTP/1.0\" 200 15980"
+  },
+  {
+   "hour": "08",
+   "n": 925932,
+   "text": "player.sea.sikorsky.com - - [13/Jul/1995:08:59:42 -0400] \"GET /shuttle/countdown/images/cdtclock.gif HTTP/1.0\" 200 34688"
+  },
+  {
+   "hour": "09",
+   "n": 927461,
+   "text": "hawk.hcsc.com - - [13/Jul/1995:09:04:58 -0400] \"GET /htbin/cdt_main.pl HTTP/1.0\" 200 3584"
+  },
+  {
+   "hour": "09",
+   "n": 928990,
+   "text": "miranda.psychol.ucl.ac.uk - - [13/Jul/1995:09:10:16 -0400] \"GET /htbin/cdt_clock.pl HTTP/1.0\" 200 751"
+  },
+  {
+   "hour": "09",
+   "n": 930519,
+   "text": "ix-wpb-fl1-06.ix.netcom.com - - [13/Jul/1995:09:16:02 -0400] \"GET /images/ksclogosmall.gif HTTP/1.0\" 200 3635"
+  },
+  {
+   "hour": "09",
+   "n": 932048,
+   "text": "piweba2y.prodigy.com - - [13/Jul/1995:09:24:21 -0400] \"GET /htbin/cdt_clock.pl HTTP/1.0\" 200 751"
+  },
+  {
+   "hour": "09",
+   "n": 933577,
+   "text": "ix-tam4-18.ix.netcom.com - - [13/Jul/1995:09:32:03 -0400] \"GET /software/winvn/bluemarb.gif HTTP/1.0\" 304 0"
+  },
+  {
+   "hour": "09",
+   "n": 935106,
+   "text": "outback.aii.com - - [13/Jul/1995:09:37:27 -0400] \"GET /shuttle/countdown/video/livevideo.gif HTTP/1.0\" 200 65296"
+  },
+  {
+   "hour": "09",
+   "n": 936635,
+   "text": "198.209.221.200 - - [13/Jul/1995:09:43:28 -0400] \"GET /htbin/cdt_main.pl HTTP/1.0\" 200 3585"
+  },
+  {
+   "hour": "09",
+   "n": 938164,
+   "text": "imagine.tcs-inc.com - - [13/Jul/1995:09:50:18 -0400] \"GET /mdss/dcy2.gif HTTP/1.0\" 200 5679"
+  },
+  {
+   "hour": "09",
+   "n": 939693,
+   "text": "cliffy.lfwc.lockheed.com - - [13/Jul/1995:09:55:26 -0400] \"GET /shuttle/countdown/liftoff.html HTTP/1.0\" 200 2578"
+  },
+  {
+   "hour": "10",
+   "n": 941222,
+   "text": "hatteras.cs.unc.edu - - [13/Jul/1995:10:01:11 -0400] \"GET /shuttle/missions/sts-70/movies/movies.html HTTP/1.0\" 200 1543"
+  },
+  {
+   "hour": "10",
+   "n": 942751,
+   "text": "nwhiddon.sp.trw.com - - [13/Jul/1995:10:08:17 -0400] \"GET /images/NASA-logosmall.gif HTTP/1.0\" 304 0"
+  },
+  {
+   "hour": "10",
+   "n": 944280,
+   "text": "fiscal-7.tamu.edu - - [13/Jul/1995:10:15:15 -0400] \"GET /shuttle/missions/sts-71/images/KSC-95EC-0916.gif HTTP/1.0\" 200 25814"
+  },
+  {
+   "hour": "10",
+   "n": 945809,
+   "text": "163.205.23.133 - - [13/Jul/1995:10:22:59 -0400] \"GET /ksc.html HTTP/1.0\" 200 7062"
+  },
+  {
+   "hour": "10",
+   "n": 947338,
+   "text": "vax1.mankato.msus.edu - - [13/Jul/1995:10:37:05 -0400] \"GET /images/ksclogo.gif HTTP/1.0\" 200 14298"
+  },
+  {
+   "hour": "10",
+   "n": 948867,
+   "text": "129.252.61.20 - - [13/Jul/1995:10:45:23 -0400] \"GET /images/ksclogosmall.gif HTTP/1.0\" 304 0"
+  },
+  {
+   "hour": "10",
+   "n": 950396,
+   "text": "dialup17.afn.org - - [13/Jul/1995:10:55:04 -0400] \"GET /htbin/cdt_main.pl HTTP/1.0\" 200 3537"
+  }
+ ],
+ "source": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz",
+ "step": 1529
+}

@@ -1,0 +1,874 @@
+"""P1 · Information and Data: every number of the deck, its demos, its machine
+check and its seminar, computed from the files at their public addresses.
+
+Run with the canonical env, isolated (the downloads are untrusted data):
+
+    ~/micromamba/envs/figures/bin/python -I figures/src/data2027/p1_01_information_and_data.py
+
+Downloads go to a cache outside the repository
+(~/claude_sessions/data-cache/course2027/p1, or $COURSE2027_CACHE/p1). A file
+missing from the cache is fetched from its address; every file is then checked
+against the SHA-256 recorded below, and the script stops on a difference (NOAA
+rewrites the Vilnius file: a new SHA-256 means the slides' numbers must be
+checked again). Two API answers carry their own generation time, so for them
+the SHA-256 is taken over the data part only ("content").
+
+Writes, into lectures/content/data2027/:
+  p1.json              every number: value, unit, how, from which file;
+                       the published numbers with their source and the line quoted
+  p01_july2025.json    the 31 days of July 2025 (TwoAnswers)
+  p01_lines.json       two lines of the file, verbatim, with their bytes (TextBytes)
+  p01_cp1257.json      the upper half of Windows-1257 (TextBytes' second table)
+  p01_julys_tavg.csv   the 30 Julys of the seminar: NOAA against the State Data Agency
+
+Deterministic: no clock, no randomness; JSON with sorted keys. Standard library only.
+"""
+
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import gzip
+import hashlib
+import html
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import urllib.request
+import zlib
+from collections import Counter
+from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+OUT = REPO / "lectures" / "content" / "data2027"
+CACHE = Path(os.environ.get("COURSE2027_CACHE", Path.home() / "claude_sessions" / "data-cache" / "course2027")) / "p1"
+UA = "course-data-script/1.0"
+OPENED = "2026-12-17"  # the day every file and page below was fetched and read
+
+# --------------------------------------------------------------------------
+# Sources. sha256 = of the file as fetched; content = SHA-256 of the data part
+# of an API answer that embeds its own timestamp (checked instead of the file).
+# --------------------------------------------------------------------------
+GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily"
+SOURCES = {
+    "ghcn-vilnius": {
+        "file": "LH000026730.csv",
+        "url": f"{GHCN}/access/LH000026730.csv",
+        "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071",
+        "what": "NOAA NCEI GHCN-Daily, by-station CSV, Vilnius LH000026730",
+        "last_modified": "Tue, 15 Dec 2026 01:47:56 GMT",
+    },
+    "ghcn-vilnius-dly": {
+        "file": "LH000026730.dly",
+        "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/LH000026730.dly",
+        "sha256": "138a272af020d9f60df56a88d260da141abef1b8861858a84db97e865fff697c",
+        "what": "the same record in NOAA's fixed-width .dly form",
+    },
+    "ghcnd-stations": {
+        "file": "ghcnd-stations.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
+        "sha256": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056",
+        "what": "NOAA GHCN-Daily station list",
+        "last_modified": "Fri, 11 Dec 2026 12:05:17 GMT",
+    },
+    "ghcn-readme": {
+        "file": "readme.txt",
+        "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+        "sha256": "0e4e6f0e6947cf1add884c328a01760f31c56ef5fb86b85ed57dd5dc4c4aeaa6",
+        "what": "GHCN-Daily readme, version 3.35 (units, flag letters)",
+    },
+    "ghcn-doc-pdf": {
+        "file": "GHCND_documentation.pdf",
+        "url": f"{GHCN}/doc/GHCND_documentation.pdf",
+        "sha256": "d67e69ce657d175dd301c2b9cdb162ff5be95327c9247f82235b1228577d717b",
+        "what": "GHCN-Daily documentation PDF (section B: the order of the flags)",
+    },
+    "ncei-C00861": {
+        "file": "pages/ncei_C00861.xml",
+        "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+        "sha256": None,  # a metadata page: checked by the quotes it must contain
+        "what": "NCEI metadata record of GHCN-Daily (citation, terms)",
+    },
+    "atlas-higgs-328": {
+        "file": "atlas-higgs-challenge-2014-v2.csv.gz",
+        "url": "https://opendata.cern.ch/eos/opendata/atlas/higgs-challenge-2014/atlas-higgs-challenge-2014-v2.csv.gz",
+        "sha256": "f370a6c17b2c8f552fb4620385cf8667f9943a5b1afb3f7c6ead84510d04a8dc",
+        "adler32": "e4717bbe",
+        "what": "CERN Open Data record 328, its one file",
+    },
+    "record-328-metadata": {
+        "file": "record328_source.json",
+        "url": "https://raw.githubusercontent.com/cernopendata/opendata.cern.ch/master/data/records/atlas-higgs-challenge-2014.json",
+        "sha256": "0762b0613c4a2a340174ef3b8a574007739b8b787f0654b8eea28e4f6204b10c",
+        "what": "the portal's own source of records 328-331 (the record page's API answered 504 on 17 Dec 2026)",
+    },
+    "record-329-pdf": {
+        "file": "atlas-higgs-challenge-2014.pdf",
+        "url": "https://opendata.cern.ch/eos/opendata/atlas/higgs-challenge-2014/atlas-higgs-challenge-2014.pdf",
+        "sha256": "3ce35c364b3b2501eae1d5ae560fab1435b8f7d401c1dfcd790005bd8993c55f",
+        "adler32": "da03684c",
+        "what": "CERN Open Data record 329, the challenge's documentation",
+    },
+    "sda-s2r003": {
+        "file": "S2R003_M1010201_1.json",
+        "url": "https://osp-rs.stat.gov.lt/rest_json/data/S2R003_M1010201_1",
+        "sha256": None,
+        "content": "f223f83b842b48e735dae62c441b07e9b5e18d85fb715ec4dc07572ee17b78e1",
+        "what": "State Data Agency, indicator S2R003 'Vidutinė temperatūra', REST JSON",
+    },
+    "open-meteo-2008": {
+        "file": "openmeteo_2008.json",
+        "url": ("https://archive-api.open-meteo.com/v1/archive?latitude=54.6331&longitude=25.1"
+                "&start_date=2008-01-01&end_date=2008-12-31"
+                "&daily=temperature_2m_mean,temperature_2m_max&timezone=Europe%2FVilnius"),
+        "sha256": None,
+        "content": "b94abab1f704d9b308c1b7475b75fe8497da858aee99a928e2ca960dab235d4f",
+        "what": "Open-Meteo historical weather API (reanalysis), 2008 at the station's coordinates",
+    },
+}
+
+# Pages read for published numbers (fetched once into CACHE/pages; each quote is
+# searched for in the page's text and the script stops if it is not there).
+PAGES = {
+    "feynman": ("pages/feynman.htm", "https://calteches.library.caltech.edu/51/2/CargoCult.htm"),
+    "arxiv-atlas": ("pages/arxiv_atlas.html", "https://arxiv.org/abs/1207.7214"),
+    "arxiv-cms": ("pages/arxiv_cms.html", "https://arxiv.org/abs/1207.7235"),
+    "inspire-atlas": ("pages/inspire_atlas.json",
+                      "https://inspirehep.net/api/literature?q=arxiv:1207.7214&fields=author_count,titles,publication_info,dois"),
+    "inspire-cms": ("pages/inspire_cms.json",
+                    "https://inspirehep.net/api/literature?q=arxiv:1207.7235&fields=author_count,titles,publication_info,dois"),
+    "nssdc-mariner4": ("pages/nssdc_mariner4.html",
+                       "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-077A"),
+    "nssdc-mariner4-tv": ("pages/nssdc_m4_tv.html",
+                          "https://nssdc.gsfc.nasa.gov/nmc/experiment/display.action?id=1964-077A-01"),
+    "open-meteo-licence": ("pages/openmeteo_licence.html", "https://open-meteo.com/en/licence"),
+    "wikipedia-ascii": ("pages/wiki_ascii.html", "https://en.wikipedia.org/wiki/ASCII"),
+    "ncei-C00861": ("pages/ncei_C00861.xml", SOURCES["ncei-C00861"]["url"]),
+    "ghcn-version": ("pages/ghcnd-version.txt", "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-version.txt"),
+    "record-328-page": ("pages/record328_api.json", "https://opendata.cern.ch/api/records/328"),
+}
+
+
+# --------------------------------------------------------------------------
+# Fetching and checking
+# --------------------------------------------------------------------------
+def fetch(url: str, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    last = None
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=600) as r, open(dest.with_suffix(dest.suffix + ".part"), "wb") as f:
+                shutil.copyfileobj(r, f)
+            dest.with_suffix(dest.suffix + ".part").rename(dest)
+            return
+        except Exception as e:  # noqa: BLE001 - retried, then reported
+            last = e
+    raise SystemExit(f"could not fetch {url}: {last}")
+
+
+def sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def adler32_file(p: Path) -> str:
+    a = 1
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            a = zlib.adler32(b, a)
+    return f"{a:08x}"
+
+
+def content_sha(key: str, p: Path) -> str:
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if key == "sda-s2r003":
+        part = {"dataSets": d["dataSets"], "structure": d["structure"]}
+    else:
+        part = {k: d[k] for k in ("latitude", "longitude", "elevation", "timezone", "daily_units", "daily")}
+    blob = json.dumps(part, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    return hashlib.sha256(blob).hexdigest()
+
+
+def get(key: str) -> Path:
+    s = SOURCES[key]
+    p = CACHE / s["file"]
+    if not p.exists():
+        fetch(s["url"], p)
+    if s.get("sha256") and sha256_file(p) != s["sha256"]:
+        raise SystemExit(f"{key}: SHA-256 {sha256_file(p)} differs from the recorded {s['sha256']}: "
+                         "the file was rewritten; check every number of the brief again")
+    if s.get("content") and content_sha(key, p) != s["content"]:
+        raise SystemExit(f"{key}: the data part changed (content SHA-256 {content_sha(key, p)})")
+    if s.get("adler32") and adler32_file(p) != s["adler32"]:
+        raise SystemExit(f"{key}: adler32 {adler32_file(p)} differs from the record's {s['adler32']}")
+    return p
+
+
+def page_text(name: str) -> str | None:
+    rel, url = PAGES[name]
+    p = CACHE / rel
+    if not p.exists():
+        try:
+            fetch(url, p)
+        except SystemExit:
+            return None
+    s = p.read_text(encoding="utf-8", errors="replace")
+    if s.lstrip().startswith("<"):
+        s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s, flags=re.S)
+        s = re.sub(r"<[^>]+>", " ", s)
+        s = html.unescape(s)
+    return re.sub(r"\s+", " ", s)
+
+
+def pdf_text(p: Path) -> str | None:
+    if not shutil.which("mutool"):
+        return None
+    out = subprocess.run(["mutool", "draw", "-F", "txt", "-o", "-", str(p)], capture_output=True, check=True).stdout
+    return re.sub(r"\s+", " ", out.decode("utf-8", errors="replace"))
+
+
+# --------------------------------------------------------------------------
+# Output helpers
+# --------------------------------------------------------------------------
+NUM: dict[str, dict] = {}
+PUB: dict[str, dict] = {}
+UNVERIFIED: dict[str, str] = {}
+
+
+def rnd(x, nd: int) -> float:
+    """Round half up (as by hand), from an exact Fraction or int."""
+    f = Fraction(x)
+    d = Decimal(f.numerator) / Decimal(f.denominator)
+    q = Decimal(1).scaleb(-nd)
+    return float(d.quantize(q, rounding=ROUND_HALF_UP))
+
+
+def put(name: str, value, unit: str, how: str, src: str) -> None:
+    if name in NUM:
+        raise SystemExit(f"duplicate number {name}")
+    NUM[name] = {"value": value, "unit": unit, "how": how, "from": src}
+
+
+def quote(name: str, value, unit: str, page: str, q: str, *, text: str | None = None, url: str | None = None) -> None:
+    t = text if text is not None else page_text(page)
+    if t is None:
+        UNVERIFIED[name] = f"page {page} not reachable on the run"
+        return
+    if q not in t:
+        raise SystemExit(f"{name}: the quoted line is not in {page}: {q!r}")
+    PUB[name] = {"value": value, "unit": unit, "source": url or PAGES[page][1], "quote": q, "opened": OPENED}
+
+
+def hexs(b: bytes) -> str:
+    return " ".join(f"{x:02X}" for x in b)
+
+
+# --------------------------------------------------------------------------
+# 1. The Vilnius file
+# --------------------------------------------------------------------------
+def vilnius() -> dict:
+    src = "ghcn-vilnius"
+    p = get(src)
+    raw = p.read_bytes()
+    put("vilnius.file.bytes", len(raw), "bytes", "length of the file", src)
+    put("vilnius.file.sha256", SOURCES[src]["sha256"], "", "SHA-256 of the file", src)
+    put("vilnius.file.bytes_above_7F", sum(1 for b in raw if b > 0x7F), "bytes", "bytes with a value above 7F", src)
+    put("vilnius.file.line_ends_0A", raw.count(b"\n"), "bytes", "count of the byte 0A", src)
+    put("vilnius.file.bytes_0D", raw.count(b"\r"), "bytes", "count of the byte 0D", src)
+    put("vilnius.file.ends_with_0A", raw.endswith(b"\n"), "", "last byte is 0A", src)
+    put("vilnius.editor_last_line", raw.count(b"\n") + 1, "line", "line ends + 1: the empty line an editor shows after the last line end (Ctrl+End)", src)
+
+    text = raw.decode("ascii")
+    lines = text.split("\n")[:-1]
+    rows = list(csv.reader(io.StringIO(text)))
+    header, data = rows[0], rows[1:]
+    put("vilnius.columns", len(header), "columns", "fields of line 1", src)
+    put("vilnius.column_names", header, "", "line 1", src)
+    put("vilnius.rows", len(data), "rows", "lines after line 1", src)
+    put("vilnius.rows_minus_header_check", raw.count(b"\n") + 1 - 1 - 1, "rows", "editor's last line − the empty line − the line of names (seminar)", src)
+    col = {n: i for i, n in enumerate(header)}
+    dates = [dt.date.fromisoformat(r[col["DATE"]]) for r in data]
+    put("vilnius.first_date", dates[0].isoformat(), "", "DATE of the first row", src)
+    put("vilnius.last_date", dates[-1].isoformat(), "", "DATE of the last row", src)
+    st = data[0]
+    put("vilnius.station", {"id": st[0], "lat": st[2], "lon": st[3], "elev_m": st[4], "name": st[5]}, "", "fields 1-6 of row 1", src)
+    put("vilnius.fixed_fields_same_on_every_row", all(r[:6] == st[:6][:1] + r[1:2] + st[2:6] for r in data), "", "STATION, LATITUDE, LONGITUDE, ELEVATION, NAME equal on every row", src)
+
+    # calendar days without a row
+    span = (dates[-1] - dates[0]).days + 1
+    have = set(dates)
+    missing = [dates[0] + dt.timedelta(d) for d in range(span) if dates[0] + dt.timedelta(d) not in have]
+    by_year = Counter(d.year for d in missing)
+    put("vilnius.calendar_days", span, "days", "1 Jan 1881 to 24 Aug 2025, both counted", src)
+    put("vilnius.days_without_row", len(missing), "days", "calendar days with no row", src)
+    put("vilnius.days_without_row_by_year", {str(y): n for y, n in sorted(by_year.items())}, "days", "missing days counted per year", src)
+    put("vilnius.days_without_row_1915_1917", sum(by_year[y] for y in (1915, 1916, 1917)), "days", "sum of 1915, 1916, 1917", src)
+    put("vilnius.days_without_row_1883_1884", by_year[1883] + by_year[1884], "days", "sum of 1883, 1884", src)
+    put("vilnius.days_without_row_1941_1944", by_year[1941] + by_year[1944], "days", "sum of 1941, 1944", src)
+    put("vilnius.share_days_with_row", rnd(Fraction(len(data), span), 3), "", f"{len(data)} ÷ {span}, to 3 decimals", src)
+    put("vilnius.share_days_with_row_slide", rnd(Fraction(len(data), span), 2), "", "the same, to 2 decimals", src)
+    put("vilnius.share_days_with_row_percent", rnd(Fraction(100 * len(data), span), 0), "%", "the same in %", src)
+
+    # attributes: three places, two commas
+    attr_cols = [c for c in header if c.endswith("_ATTRIBUTES")]
+    filled = [r[col[c]] for r in data for c in attr_cols if r[col[c]] != ""]
+    put("vilnius.attributes_filled", len(filled), "fields", "non-empty …_ATTRIBUTES fields, 5 columns", src)
+    put("vilnius.attributes_with_three_places", sum(1 for a in filled if a.count(",") == 2), "fields", "filled attributes with exactly two commas", src)
+
+    def ival(r, c):
+        v = r[col[c]]
+        return None if v == "" else int(v)
+
+    # TMAX over the record
+    tmax = [(dates[i], ival(r, "TMAX"), r[col["TMAX_ATTRIBUTES"]].split(",")) for i, r in enumerate(data) if r[col["TMAX"]] != ""]
+    put("vilnius.tmax.rows", len(tmax), "rows", "rows with a TMAX value", src)
+    q = Counter(a[1] for _, _, a in tmax)
+    put("vilnius.tmax.quality_flags", {("empty" if k == "" else k): n for k, n in sorted(q.items())}, "rows", "second place of TMAX_ATTRIBUTES", src)
+    flagged = sum(n for k, n in q.items() if k != "")
+    put("vilnius.tmax.flagged", flagged, "rows", "TMAX with a quality flag", src)
+    put("vilnius.tmax.source_flags", dict(sorted(Counter(a[2] for _, _, a in tmax).items())), "rows", "third place of TMAX_ATTRIBUTES", src)
+    put("vilnius.tmax.measurement_flag_empty", sum(1 for _, _, a in tmax if a[0] == ""), "rows", "first place empty", src)
+    unfl = [(d, v) for d, v, a in tmax if a[1] == ""]
+    lo = min(unfl, key=lambda t: (t[1], t[0]))
+    hi = max(unfl, key=lambda t: (t[1], -t[0].toordinal()))
+    put("vilnius.tmax.unflagged_min", {"tenths": lo[1], "degC": lo[1] / 10, "date": lo[0].isoformat()}, "tenths of °C", "smallest unflagged TMAX", src)
+    put("vilnius.tmax.unflagged_max", {"tenths": hi[1], "degC": hi[1] / 10, "date": hi[0].isoformat()}, "tenths of °C", "largest unflagged TMAX", src)
+    put("vilnius.tmax.unflagged_count", len(unfl), "rows", "TMAX without a quality flag", src)
+    put("vilnius.tmax.share_flagged", rnd(Fraction(flagged, len(tmax)), 4), "", f"{flagged} ÷ {len(tmax)}, to 4 decimals", src)
+    put("vilnius.tmax.share_flagged_percent", rnd(Fraction(100 * flagged, len(tmax)), 2), "%", "the same in %", src)
+    put("vilnius.tmax.one_in", rnd(Fraction(len(tmax), flagged), 0), "", f"{len(tmax)} ÷ {flagged}, rounded: 1 value in this many", src)
+    put("vilnius.tmax.one_in_exact", rnd(Fraction(len(tmax), flagged), 2), "", f"{len(tmax)} ÷ {flagged}", src)
+    xrows = []
+    for i, r in enumerate(data):
+        if r[col["TMAX"]] and r[col["TMAX_ATTRIBUTES"]].split(",")[1] == "X":
+            xrows.append({"date": r[1], "line": i + 2, "TMAX": r[col["TMAX"]], "TMAX_ATTRIBUTES": r[col["TMAX_ATTRIBUTES"]],
+                          "TMIN": r[col["TMIN"]], "TAVG": r[col["TAVG"]],
+                          "TMAX_degC": int(r[col["TMAX"]]) / 10, "TMIN_degC": int(r[col["TMIN"]]) / 10, "TAVG_degC": int(r[col["TAVG"]]) / 10})
+    put("vilnius.tmax.x_rows", xrows, "", "rows whose TMAX quality flag is X, fields verbatim", src)
+
+    # TAVG over the record
+    tavg_attr = Counter(r[col["TAVG_ATTRIBUTES"]] for r in data if r[col["TAVG"]] != "")
+    put("vilnius.tavg.rows", sum(tavg_attr.values()), "rows", "rows with a TAVG value", src)
+    put("vilnius.tavg.attributes", dict(sorted(tavg_attr.items())), "rows", "TAVG_ATTRIBUTES, whole field", src)
+    put("vilnius.tavg.measurement_flag_H", sum(n for a, n in tavg_attr.items() if a.split(",")[0] == "H"), "rows", "TAVG with H in the first place", src)
+
+    # Line 12 191 (31 July 1915) and line 50 989 (2 July 2025)
+    def line_info(date: str) -> dict:
+        n = next(i for i, ln in enumerate(lines) if ln.split(",")[1] == f'"{date}"')
+        ln = lines[n]
+        b = ln.encode("ascii")
+        s_chars = sum(b)
+        s = s_chars + 0x0A
+        off_line = sum(len(x) + 1 for x in lines[:n])
+        info = {"line_number": n + 1, "text": ln, "chars": len(ln), "bytes_with_line_end": len(b) + 1,
+                "sum_chars": s_chars, "sum_with_line_end": s, "sum_hex_bytes": hexs(s.to_bytes(2, "big")),
+                "checksum_last_byte_hex": f"{s % 256:02X}", "checksum_last_byte": s % 256,
+                "offset_of_line_hex": f"{off_line:08X}", "line_end_hex": "0A"}
+        f = csv.reader([ln]).__next__()
+        tm = f'"{f[col["TMAX"]]}"'
+        if f[col["TMAX"]]:
+            start = ln.index("," + tm + ",") + 2  # 1-based column of the opening quote
+            info["tmax_field"] = {"text": tm, "first_char": start, "last_char": start + len(tm) - 1,
+                                  "bytes": hexs(tm.encode()), "offset_hex": f"{off_line + start - 1:08X}"}
+        return info
+
+    l1915 = line_info("1915-07-31")
+    l2025 = line_info("2025-07-02")
+    put("vilnius.line_1915_07_31", l1915, "", "the line verbatim, its length, its bytes, its byte sum with the line end 0A", src)
+    put("vilnius.line_2025_07_02", l2025, "", "the same for 2 July 2025", src)
+    b = l1915["text"].encode()
+    s = l1915["sum_with_line_end"]
+    put("vilnius.checksum.whole_256s", s // 256, "", f"{s} // 256 (22 × 256 = {22 * 256})", src)
+    put("vilnius.checksum.left_after_256s", s - (s // 256) * 256, "", f"{s} − {(s // 256) * 256}", src)
+    put("vilnius.checksum.D7_as_decimal", "13 × 16 + 7 = " + str(13 * 16 + 7), "", "hex D7 read by place", src)
+    v205 = b.replace(b'"  204"', b'"  205"')
+    v240 = b.replace(b'"  204"', b'"  240"')
+    for tag, vb in (("204_to_205", v205), ("204_to_240", v240)):
+        ss = sum(vb) + 10
+        put(f"vilnius.checksum.{tag}", {"sum": ss, "sum_hex_bytes": hexs(ss.to_bytes(2, "big")), "last_byte_hex": f"{ss % 256:02X}", "last_byte": ss % 256},
+            "", "the line with one field changed, its sum with the line end and its last byte", src)
+    crlf = sum(b) + 0x0D + 0x0A
+    put("vilnius.checksum.with_0D_0A", {"sum": crlf, "last_byte_hex": f"{crlf % 256:02X}", "last_byte": crlf % 256}, "", "the line ended with 0D 0A instead of 0A", src)
+
+    # July 2025
+    july = [(i, r) for i, r in enumerate(data) if r[1].startswith("2025-07-")]
+    put("vilnius.july2025.rows", len(july), "rows", "rows dated 2025-07-*", src)
+    put("vilnius.july2025.lines", [july[0][0] + 2, july[-1][0] + 2], "", "first and last line number", src)
+    days = []
+    for i, r in july:
+        days.append({"day": int(r[1][8:]), "date": r[1], "line": i + 2,
+                     "tmax": ival(r, "TMAX"), "tmax_attributes": r[col["TMAX_ATTRIBUTES"]] or None,
+                     "tmin": ival(r, "TMIN"), "tavg": ival(r, "TAVG"), "tavg_attributes": r[col["TAVG_ATTRIBUTES"]] or None})
+    vals = [d["tmax"] for d in days if d["tmax"] is not None]
+    blanks = [d["day"] for d in days if d["tmax"] is None]
+    S, n, N = sum(vals), len(vals), len(days)
+    put("vilnius.july2025.tmax_list", [d["tmax"] for d in days], "tenths of °C", "TMAX of 1-31 July, null = empty", src)
+    put("vilnius.july2025.tmax_attributes", sorted({d["tmax_attributes"] for d in days if d["tmax"] is not None}), "", "distinct TMAX_ATTRIBUTES on the days with TMAX", src)
+    put("vilnius.july2025.tmax_days", n, "days", "days with TMAX", src)
+    put("vilnius.july2025.blank_days", blanks, "day of July", "days without TMAX", src)
+    put("vilnius.july2025.tmax_sum", S, "tenths of °C", "sum of the 26 values", src)
+    lo = min(days, key=lambda d: (d["tmax"] is None, d["tmax"] if d["tmax"] is not None else 0))
+    hi = max((d for d in days if d["tmax"] is not None), key=lambda d: d["tmax"])
+    put("vilnius.july2025.tmax_min", {"tenths": lo["tmax"], "day": lo["day"]}, "tenths of °C", "smallest value", src)
+    put("vilnius.july2025.tmax_max", {"tenths": hi["tmax"], "day": hi["day"]}, "tenths of °C", "largest value", src)
+    put("vilnius.july2025.quality_flagged", sum(1 for d in days if d["tmax"] is not None and d["tmax_attributes"].split(",")[1] != ""), "days", "TMAX with a quality flag", src)
+    put("vilnius.july2025.mean_tenths_26", rnd(Fraction(S, n), 2), "tenths of °C", f"{S} ÷ {n}", src)
+    put("vilnius.july2025.mean_tenths_26_slide", rnd(Fraction(S, n), 1), "tenths of °C", f"{S} ÷ {n}, one decimal", src)
+    put("vilnius.july2025.mean_degC", rnd(Fraction(S, 10 * n), 1), "°C", f"{S} ÷ {n} ÷ 10, one decimal (the deck's number)", src)
+    put("vilnius.july2025.mean_degC_2dp", rnd(Fraction(S, 10 * n), 2), "°C", f"{S} ÷ {n} ÷ 10", src)
+    put("vilnius.july2025.mean_tenths_31", rnd(Fraction(S, N), 2), "tenths of °C", f"{S} ÷ {N} (blanks as 0)", src)
+    put("vilnius.july2025.mean_tenths_31_slide", rnd(Fraction(S, N), 1), "tenths of °C", f"{S} ÷ {N}, one decimal", src)
+    put("vilnius.july2025.mean_degC_31", rnd(Fraction(S, 10 * N), 1), "°C", f"{S} ÷ {N} ÷ 10, one decimal", src)
+    put("vilnius.july2025.share_days_measured", rnd(Fraction(n, N), 3), "", f"{n} ÷ {N}", src)
+    put("vilnius.july2025.share_days_measured_slide", rnd(Fraction(n, N), 2), "", f"{n} ÷ {N}, two decimals", src)
+    put("vilnius.july2025.share_days_measured_percent", rnd(Fraction(100 * n, N), 0), "%", f"{n} ÷ {N} in %", src)
+    put("vilnius.july2025.share_days_measured_4dp", rnd(Fraction(n, N), 4), "", f"{n} ÷ {N}, four decimals (0.8387…)", src)
+    put("vilnius.july2025.share_days_blank", rnd(Fraction(N - n, N), 3), "", f"{N - n} ÷ {N}", src)
+    put("vilnius.july2025.share_days_blank_slide", rnd(Fraction(N - n, N), 2), "", f"{N - n} ÷ {N}, two decimals", src)
+
+    first5 = [d["tmax"] for d in days[:5]]
+    f4 = [v for v in first5 if v is not None]
+    put("vilnius.july2025.first5_tmax", first5, "tenths of °C", "TMAX of 1-5 July, null = empty", src)
+    put("vilnius.july2025.first5_sum", sum(f4), "tenths of °C", "sum of the four values", src)
+    put("vilnius.july2025.first5_mean_tenths", rnd(Fraction(sum(f4), len(f4)), 2), "tenths of °C", f"{sum(f4)} ÷ {len(f4)}", src)
+    put("vilnius.july2025.first5_mean_degC_exact", rnd(Fraction(sum(f4), 10 * len(f4)), 3), "°C", f"{sum(f4)} ÷ {len(f4)} ÷ 10", src)
+    put("vilnius.july2025.first5_mean_degC", rnd(Fraction(sum(f4), 10 * len(f4)), 1), "°C", "the same, one decimal", src)
+    put("vilnius.july2025.first5_div5_tenths", rnd(Fraction(sum(f4), 5), 2), "tenths of °C", f"{sum(f4)} ÷ 5", src)
+    put("vilnius.july2025.first5_div5_degC_exact", rnd(Fraction(sum(f4), 50), 2), "°C", f"{sum(f4)} ÷ 5 ÷ 10", src)
+    put("vilnius.july2025.first5_div5_degC", rnd(Fraction(sum(f4), 50), 1), "°C", "the same, one decimal", src)
+    put("vilnius.july2025.days_1_2_4_5_6_degC", [d["tmax"] / 10 for d in days if d["day"] in (1, 2, 4, 5, 6)], "°C", "TMAX ÷ 10 on 1, 2, 4, 5, 6 July (seminar check)", src)
+
+    k = len(blanks)
+    for tag, v in (("at_min_170", lo["tmax"]), ("at_max_282", hi["tmax"]), ("at_247", 247), ("at_226", 226)):
+        tot = S + k * v
+        put(f"vilnius.july2025.blanks_{tag}", {"value_tenths": v, "sum": tot, "mean_tenths": rnd(Fraction(tot, N), 2),
+                                               "mean_tenths_slide": rnd(Fraction(tot, N), 1), "mean_degC": rnd(Fraction(tot, 10 * N), 1),
+                                               "mean_degC_2dp": rnd(Fraction(tot, 10 * N), 2)},
+            "tenths of °C / °C", f"{S} + {k} × {v}, ÷ {N}, ÷ 10", src)
+    m = rnd(Fraction(S, 10 * n), 1)
+    put("vilnius.july2025.range_below", rnd(Fraction(m).limit_denominator(10) - Fraction(rnd(Fraction(S + k * lo['tmax'], 10 * N), 1)).limit_denominator(10), 1), "°C", "24.7 − 23.5 (rounded values)", src)
+    put("vilnius.july2025.range_above", rnd(Fraction(rnd(Fraction(S + k * hi['tmax'], 10 * N), 1)).limit_denominator(10) - Fraction(m).limit_denominator(10), 1), "°C", "25.3 − 24.7 (rounded values)", src)
+
+    tv = [d["tavg"] for d in days]
+    tb = [d["tavg"] for d in days if d["tmax"] is None]
+    to = [d["tavg"] for d in days if d["tmax"] is not None]
+    put("vilnius.july2025.tavg_days", sum(1 for v in tv if v is not None), "days", "days with TAVG", src)
+    put("vilnius.july2025.tavg_sum", sum(tv), "tenths of °C", "sum of the 31 TAVG", src)
+    put("vilnius.july2025.tavg_mean_degC", rnd(Fraction(sum(tv), 10 * len(tv)), 1), "°C", "sum ÷ 31 ÷ 10", src)
+    put("vilnius.july2025.tavg_on_blank_days_degC", [v / 10 for v in tb], "°C", "TAVG on the five days without TMAX", src)
+    put("vilnius.july2025.tavg_mean_blank_days_degC", rnd(Fraction(sum(tb), 10 * len(tb)), 1), "°C", "their mean", src)
+    put("vilnius.july2025.tavg_mean_other_days_degC", rnd(Fraction(sum(to), 10 * len(to)), 1), "°C", "TAVG mean on the 26 days with TMAX", src)
+    put("vilnius.july2025.tavg_attributes", sorted({d["tavg_attributes"] for d in days}), "", "distinct TAVG_ATTRIBUTES in July 2025", src)
+    put("vilnius.july2025.tmax_degC_min_max", [lo["tmax"] / 10, hi["tmax"] / 10], "°C", "170 and 282 read as tenths", src)
+    l3 = lines[july[2][0] + 1]
+    put("vilnius.line_2025_07_03_tail", l3[l3.index('"VILNIUS, LH"'):], "", "line of 3 July 2025 from the NAME field on", src)
+
+    put("vilnius.bits_unused_16", 2 ** 16 - len(data), "patterns", f"65 536 − {len(data)}", src)
+
+    # the 30 Julys of the seminar (TAVG)
+    julys = {}
+    for y in [1990] + list(range(1995, 2024)):
+        rr = [(i, r) for i, r in enumerate(data) if r[1].startswith(f"{y}-07-")]
+        tv = [ival(r, "TAVG") for _, r in rr]
+        tv_ok = [v for v in tv if v is not None]
+        fl = sum(1 for _, r in rr if r[col["TAVG"]] and r[col["TAVG_ATTRIBUTES"]].split(",")[1] != "")
+        julys[y] = {"rows": len(rr), "tavg_days": len(tv_ok), "tavg_flagged": fl, "tavg_sum": sum(tv_ok),
+                    "noaa_mean_exact": Fraction(sum(tv_ok), 10 * len(tv_ok)),
+                    "first5": tv[:5], "line_1_july": rr[0][0] + 2,
+                    "attributes": sorted({r[col["TAVG_ATTRIBUTES"]] for _, r in rr})}
+    p_dly = get("ghcn-vilnius-dly")
+    dl = p_dly.read_text(encoding="ascii").split("\n")
+    dly_line = next(x for x in dl if x.startswith("LH000026730202507TMAX"))
+    put("vilnius.dly.address", SOURCES["ghcn-vilnius-dly"]["url"], "", "the fixed-width form of the same record", "ghcn-vilnius-dly")
+    put("vilnius.dly.line_2025_07_TMAX", dly_line, "", "the .dly line of July 2025, TMAX, verbatim", "ghcn-vilnius-dly")
+    dvals = [int(dly_line[21 + 8 * i: 26 + 8 * i]) for i in range(31)]
+    put("vilnius.dly.july2025_matches_csv", dvals == [(-9999 if d["tmax"] is None else d["tmax"]) for d in days], "",
+        "the 31 values of the .dly line (VALUE at 22-26 + 8·(day−1)) equal the CSV's, −9999 for a blank", "ghcn-vilnius-dly")
+    put("vilnius.dly.minus9999_in_july2025_tmax", dvals.count(-9999), "days", "−9999 in that line", "ghcn-vilnius-dly")
+    return {"days": days, "S": S, "n": n, "N": N, "julys": julys, "l1915": l1915, "l2025": l2025, "rows": len(data)}
+
+
+# --------------------------------------------------------------------------
+# 2. Bits, bytes, text (computed with Python's own tables)
+# --------------------------------------------------------------------------
+def bits_and_text() -> None:
+    src = "computed"
+    put("bits.powers_1_to_5", [2 ** k for k in range(1, 6)], "patterns", "2^k, k = 1…5", src)
+    put("bits.powers_8_to_16", [2 ** k for k in range(8, 17)], "patterns", "2^k, k = 8…16", src)
+    put("bits.power_10", 2 ** 10, "patterns", "2^10 (Check Yourself 1)", src)
+    put("bits.power_32", 2 ** 32, "patterns", "2^32", src)
+    put("bits.power_0", 2 ** 0, "patterns", "2^0", src)
+    put("bits.byte_max", 2 ** 8 - 1, "", "largest number of 8 bits", src)
+
+    def need(n):
+        k = 0
+        while 2 ** k < n:
+            k += 1
+        return {"count": n, "bits": k, "too_few": 2 ** (k - 1), "enough": 2 ** k}
+    put("bits.needed_31", need(31), "bits", "fewest k with 2^k at least 31", src)
+    put("bits.needed_366", need(366), "bits", "fewest k with 2^k at least 366", src)
+    put("bits.needed_51041", need(51041), "bits", "fewest k with 2^k at least 51 041", src)
+    put("bits.place_values", [2 ** k for k in range(7, -1, -1)], "", "places of one byte", src)
+    put("bits.byte_5", format(5, "08b"), "", "5 in 8 bits", src)
+    put("bits.byte_65", format(65, "08b"), "", "65 in 8 bits (64 + 1)", src)
+    put("bits.hex_table", [{"dec": i, "bin": format(i, "04b"), "hex": f"{i:X}"} for i in range(16)], "", "0-15", src)
+    put("bits.hex_1100", {"hex": f"{0b1100:X}", "dec": 0b1100}, "", "1100 in hex and decimal", src)
+    put("bits.hex_41", 4 * 16 + 1, "", "4 × 16 + 1", src)
+    put("bits.hex_D7", 0xD7, "", "13 × 16 + 7", src)
+
+    asc = {c: ord(c) for c in ' ",024AHLa'}
+    put("text.ascii_codes", {("space" if c == " " else c): v for c, v in asc.items()}, "", "ord() of each character", src)
+    put("text.A", {"dec": 65, "bin": format(ord("A"), "08b"), "hex": f"{ord('A'):X}"}, "", "A", src)
+    put("text.a", {"dec": ord("a"), "bin": format(ord("a"), "08b"), "hex": f"{ord('a'):X}", "differs_by": ord("a") - ord("A")}, "", "a", src)
+    put("text.LH_bytes", hexs("LH".encode()), "", "L, H", src)
+    put("text.204_bytes", hexs("204".encode()), "", "the characters 2, 0, 4", src)
+    put("text.24_7_bytes", hexs("24.7".encode()), "", "the characters of 24.7", src)
+    put("text.Vilnius_bytes", hexs("Vilnius".encode("utf-8")), "", "UTF-8 bytes", src)
+    sb = "Šiauliai".encode("utf-8")
+    put("text.Siauliai_utf8", {"bytes": hexs(sb), "chars": len("Šiauliai"), "n_bytes": len(sb)}, "", "UTF-8 bytes", src)
+    put("text.Siauliai_utf8_read_cp1257", {"text": sb.decode("cp1257"), "codepoints": [f"U+{ord(c):04X}" for c in sb.decode("cp1257")[:2]]},
+        "", "UTF-8 bytes decoded with Python's cp1257", src)
+    put("text.S_caron", {"codepoint": f"U+{ord('Š'):04X}", "utf8": hexs("Š".encode()), "cp1257": hexs("Š".encode("cp1257"))}, "", "Š", src)
+    put("text.degree", {"codepoint": f"U+{ord('°'):04X}", "utf8": hexs("°".encode())}, "", "°", src)
+    put("text.A_codepoint", f"U+{ord('A'):04X}", "", "A", src)
+    dc = "°C".encode("utf-8")
+    put("text.degC_utf8", {"bytes": hexs(dc), "read_cp1257": dc.decode("cp1257")}, "", "°C in UTF-8, read as cp1257", src)
+    put("text.e_dot_u_macron", {"ė": {"cp1257": hexs("ė".encode("cp1257")), "utf8": hexs("ė".encode())},
+                                "ū": {"cp1257": hexs("ū".encode("cp1257")), "utf8": hexs("ū".encode())}}, "", "ė and ū in both tables", src)
+    put("text.separator_and_comma", {";": f"{ord(';'):02X}", ",": f"{ord(','):02X}"}, "", "bytes of ; and ,", src)
+    cp = 0x160
+    eleven = format(cp, "011b")
+    put("text.utf8_packing_S", {"codepoint_bin": format(cp, "b"), "eleven_bits": f"{eleven[:5]} {eleven[5:]}",
+                                "pattern": "110xxxxx 10xxxxxx", "bytes_bin": " ".join(format(b, "08b") for b in "Š".encode()),
+                                "bytes_hex": hexs("Š".encode())}, "", "U+0160 packed into two bytes", src)
+    line = "Šiaulių AMS: 6 °C\n"
+    u, w = line.encode("utf-8"), line.encode("cp1257")
+    put("text.seminar_line", {"text": line.rstrip("\n"), "chars_with_line_end": len(line), "utf8_bytes": len(u), "utf8_hex": hexs(u),
+                              "cp1257_bytes": len(w), "cp1257_hex": hexs(w),
+                              "cp1257_read_as_utf8": w.decode("utf-8", errors="replace").rstrip("\n")}, "",
+        "the seminar's typed line with its line end 0A, in both tables; cp1257 bytes decoded as UTF-8 with U+FFFD for invalid bytes", src)
+
+
+# --------------------------------------------------------------------------
+# 3. Station list
+# --------------------------------------------------------------------------
+def stations() -> None:
+    src = "ghcnd-stations"
+    raw = get(src).read_bytes()
+    lines = raw.decode("ascii").split("\n")
+    if lines[-1] == "":
+        lines = lines[:-1]
+    put("stations.lines", len(lines), "lines", "lines of ghcnd-stations.txt", src)
+    put("stations.bytes", len(raw), "bytes", "length", src)
+    put("stations.bytes_above_7F", sum(1 for b in raw if b > 0x7F), "bytes", "bytes above 7F", src)
+    lh = [(i + 1, ln[:11], ln[41:71].strip()) for i, ln in enumerate(lines) if ln.startswith("LH")]
+    put("stations.LH_count", len(lh), "stations", "lines whose id starts LH", src)
+    put("stations.LH", [{"line": i, "id": s, "name": nm} for i, s, nm in lh], "", "the LH stations", src)
+    put("stations.LH_names_ascii_only", all(all(ord(c) < 128 for c in nm) for _, _, nm in lh), "", "no byte above 7F in an LH name", src)
+    for nm in ("SIAULIAI", "PANEVEZYS", "VARENA", "SOVETSK", "VILNIUS"):
+        i, s, _ = next(t for t in lh if t[2] == nm)
+        put(f"stations.{nm}", {"line": i, "id": s}, "", f"the LH line named {nm}", src)
+    v = next(ln for ln in lines if ln.startswith("LH000026730"))
+    put("stations.vilnius_line", v.rstrip(), "", "the station's line", src)
+
+
+# --------------------------------------------------------------------------
+# 4. CERN Open Data record 328 (and 329)
+# --------------------------------------------------------------------------
+def record328() -> None:
+    meta = json.loads(get("record-328-metadata").read_text(encoding="utf-8"))
+    r328 = next(r for r in meta if r["recid"] == "328")
+    r329 = next(r for r in meta if r["recid"] == "329")
+    src = "record-328-metadata"
+    put("cern328.title", r328["title"], "", "title", src)
+    put("cern328.doi", r328["doi"], "", "doi", src)
+    put("cern328.file", {"name": r328["files"][0]["uri"].rsplit("/", 1)[1], "size": r328["files"][0]["size"],
+                         "checksum": r328["files"][0]["checksum"]}, "", "files[0]", src)
+    put("cern328.number_files", len(r328["files"]), "files", "files listed", src)
+    put("cern328.distribution", r328["distribution"], "", "distribution block (events, uncompressed size)", src)
+    put("cern328.semantics_columns", len(r328["dataset_semantics"]), "columns", "variables described", src)
+    und = [(x["variable"], x["description"]) for x in r328["dataset_semantics"] if "undefined" in x["description"]]
+    le1 = [v for v, d in und if "leq$ 1" in d]
+    eq0 = [v for v, d in und if "= 0" in d]
+    put("cern328.undefined_columns", len(und), "columns", "descriptions that contain 'undefined'", src)
+    put("cern328.undefined_if_jet_num_le_1", le1, "", "'undefined if PRI_jet_num ≤ 1'", src)
+    put("cern328.undefined_if_jet_num_0", eq0, "", "'undefined if PRI_jet_num = 0'", src)
+    put("cern328.page_writes_minus999", "999" in json.dumps(r328), "", "does the record's metadata contain 999", src)
+    put("cern329.doi", r329["doi"], "", "record 329 doi", src)
+    put("cern328.licence_field", r328.get("license"), "", "the 'license' field of the source JSON (null: the portal shows its default)", src)
+
+    p = get("atlas-higgs-328")
+    src = "atlas-higgs-328"
+    put("cern328.file_bytes", p.stat().st_size, "bytes", "length of the .csv.gz", src)
+    put("cern328.file_adler32", adler32_file(p), "", "adler32 of the .csv.gz (zlib)", src)
+    put("cern328.file_sha256", SOURCES[src]["sha256"], "", "SHA-256 of the .csv.gz", src)
+    with gzip.open(p, "rt", encoding="ascii", newline="") as f:
+        rd = csv.reader(f)
+        head = next(rd)
+        c = {n: i for i, n in enumerate(head)}
+        n = 0
+        de = 0
+        jets = Counter()
+        mmc_m = 0
+        three = []
+        for row in rd:
+            n += 1
+            if row[c["DER_deltaeta_jet_jet"]] == "-999.0":
+                de += 1
+            if row[c["DER_mass_MMC"]] == "-999.0":
+                mmc_m += 1
+            jets[row[c["PRI_jet_num"]]] += 1
+            if row[c["EventId"]] in ("100000", "100001", "100002"):
+                three.append({k: row[c[k]] for k in ("EventId", "DER_mass_MMC", "DER_deltaeta_jet_jet", "PRI_jet_num")})
+    put("cern328.rows", n, "rows", "data lines after the header", src)
+    put("cern328.columns", len(head), "columns", "fields of the header", src)
+    put("cern328.column_names", head, "", "header", src)
+    put("cern328.deltaeta_minus999", de, "rows", "DER_deltaeta_jet_jet == -999.0", src)
+    put("cern328.deltaeta_share", rnd(Fraction(de, n), 3), "", f"{de} ÷ {n}", src)
+    put("cern328.deltaeta_share_slide", rnd(Fraction(de, n), 2), "", f"{de} ÷ {n}, two decimals", src)
+    put("cern328.jet_num_counts", dict(sorted(jets.items())), "rows", "PRI_jet_num", src)
+    put("cern328.mass_mmc_minus999", mmc_m, "rows", "DER_mass_MMC == -999.0", src)
+    put("cern328.rows_100000_100002", three, "", "4 columns of EventId 100000-100002, verbatim", src)
+    m = [Fraction(x["DER_mass_MMC"]) for x in three]
+    put("cern328.mmc_sum_two", float(m[0] + m[1]), "GeV", "138.47 + 160.937", src)
+    put("cern328.mmc_mean_mark_left_out", rnd((m[0] + m[1]) / 2, 1), "GeV", "(138.47 + 160.937) ÷ 2", src)
+    put("cern328.mmc_mean_mark_left_out_exact", float((m[0] + m[1]) / 2), "GeV", "the same, exact", src)
+    put("cern328.mmc_mean_mark_as_number", rnd(sum(m) / 3, 1), "GeV", "(138.47 + 160.937 − 999.0) ÷ 3", src)
+    put("cern328.mmc_mean_mark_as_number_exact", float(sum(m) / 3), "GeV", "the same, exact (float)", src)
+
+    p9 = get("record-329-pdf")
+    t = pdf_text(p9)
+    q = "in this case, their value is −999.0, which is outside the normal range of all variables."
+    if t is None:
+        UNVERIFIED["cern329.minus999_wording"] = "mutool missing: the PDF's text could not be read on this run"
+    elif q not in t:
+        raise SystemExit("record 329: the −999.0 line was not found")
+    else:
+        PUB["cern329.minus999_wording"] = {"value": -999.0, "unit": "", "source": SOURCES["record-329-pdf"]["url"], "quote": q,
+                                           "opened": OPENED}
+    t328 = page_text("record-328-page")
+    if t328 and "Creative Commons" in t328:
+        mm = re.search(r"[^.]{0,120}Creative Commons[^.]{0,120}", t328)
+        PUB["cern328.licence"] = {"value": "CC0 1.0", "unit": "", "source": "https://opendata.cern.ch/record/328",
+                                  "quote": mm.group(0).strip(), "opened": OPENED}
+    else:
+        UNVERIFIED["cern328.licence"] = ("the record's page and API (opendata.cern.ch/record/328, /api/records/328) answered 504 "
+                                         "on every try of 17 Dec 2026 (02:18-02:40 local time); the portal's source JSON has "
+                                         "\"license\": null, so the CC0 wording could not be read today")
+
+
+# --------------------------------------------------------------------------
+# 5. The State Data Agency's table and Open-Meteo
+# --------------------------------------------------------------------------
+def sda_and_openmeteo(v: dict) -> None:
+    src = "sda-s2r003"
+    p = get(src)
+    raw = p.read_bytes()
+    d = json.loads(raw.decode("utf-8"))
+    dims = d["structure"]["dimensions"]["observation"]
+    towns = [x["name"] for x in dims[0]["values"]]
+    per = [x["id"] for x in dims[1]["values"]]
+    years = [x["id"] for x in dims[3]["values"]]
+    obs = d["dataSets"][0]["observations"]
+    table = {}
+    for key, val in obs.items():
+        a, b, _, y = (int(x) for x in key.split(":"))
+        table[(towns[a], per[b], int(years[y]))] = val[0]
+    put("sda.indicator_name", d["structure"]["name"], "", "structure.name", src)
+    put("sda.towns", sorted(towns), "", "the 8 towns", src)
+    put("sda.periods", per, "", "July, January, year", src)
+    put("sda.years", sorted(int(y) for y in years), "", "the years", src)
+    put("sda.values", len(obs), "values", "observations", src)
+    put("sda.values_expected", len(towns) * len(per) * len(years), "values", "towns × periods × years", src)
+    put("sda.last_update", d["structure"]["attributes"]["dataSet"][0]["values"][0]["id"], "", "DS_LAST_UPDATE", src)
+    put("sda.decimals", d["structure"]["attributes"]["observation"][0]["values"][0]["id"], "", "OBS_DECIMALS", src)
+    put("sda.unit", dims[2]["values"][0]["name"], "", "MATVNT", src)
+    put("sda.json_bytes", len(raw), "bytes", "length of the REST answer cached on 17 Dec 2026 (its header carries a generation time)", src)
+    put("sda.json_bytes_above_7F", sum(1 for x in raw if x > 0x7F), "bytes", "bytes above 7F in that answer", src)
+    put("sda.vilnius_july_2018_2023", [table[("Vilnius", "liepa", y)] for y in range(2018, 2024)], "°C", "Vilnius, July, 2018-2023", src)
+    put("sda.vilnius_2008", {"july": table[("Vilnius", "liepa", 2008)], "january": table[("Vilnius", "sausis", 2008)]}, "°C", "Vilnius 2008", src)
+
+    # NOAA against the table, 30 Julys
+    rows = []
+    diffs = {}
+    for y, j in sorted(v["julys"].items()):
+        sda = table[("Vilnius", "liepa", y)]
+        noaa = j["noaa_mean_exact"]
+        diff = Fraction(str(sda)) - noaa
+        diffs[y] = diff
+        rows.append({"year": y, "rows": j["rows"], "tavg_days": j["tavg_days"], "tavg_flagged": j["tavg_flagged"],
+                     "tavg_sum": j["tavg_sum"], "noaa_mean_2dp": rnd(noaa, 2), "noaa_mean_1dp": rnd(noaa, 1), "sda_july": sda,
+                     "sda_minus_noaa_2dp": rnd(diff, 2), "first5_tavg": " + ".join(str(x) for x in j["first5"]),
+                     "first5_sum": sum(j["first5"]), "line_1_july": j["line_1_july"], "attributes": " ".join(j["attributes"])})
+    src2 = "ghcn-vilnius + sda-s2r003"
+    put("seminar.julys_all_31_tavg", all(r["tavg_days"] == 31 for r in rows), "", "every July has 31 TAVG", src2)
+    put("seminar.julys_flagged", sum(r["tavg_flagged"] for r in rows), "values", "TAVG with a quality flag in the 30 Julys", src2)
+    put("seminar.julys", {str(r["year"]): r for r in rows if r["year"] in (2008, 2021, 2023)}, "", "the three Julys of the folded solution", src2)
+    others = {y: dd for y, dd in diffs.items() if y != 2008}
+    worst = max(others, key=lambda y: abs(others[y]))
+    put("seminar.max_abs_diff_without_2008", {"degC": rnd(abs(others[worst]), 2), "year": worst}, "°C", "largest |SDA − NOAA| over 29 Julys", src2)
+    put("seminar.diff_2008", rnd(diffs[2008], 2), "°C", "SDA − NOAA, July 2008", src2)
+    put("seminar.diff_2008_slide", rnd(abs(diffs[2008]), 1), "°C", "|SDA − NOAA|, July 2008, one decimal", src2)
+    put("seminar.diff_counts", {"le_0.31": sum(1 for dd in diffs.values() if abs(dd) <= Fraction(31, 100)),
+                                "between_0.1_and_0.3": sum(1 for dd in others.values() if Fraction(1, 10) <= abs(dd) <= Fraction(3, 10))},
+        "Julys", "how many Julys differ by at most 0.31 °C; how many of the 29 by 0.1 to 0.3 °C", src2)
+    jan = [x for x in v["jan2008"]]
+    put("seminar.noaa_january_2008", {"tavg_days": sum(1 for x in jan if x is not None),
+                                      "mean_degC": rnd(Fraction(sum(x for x in jan if x is not None), 10 * sum(1 for x in jan if x is not None)), 2)},
+        "°C", "NOAA TAVG, January 2008, mean ÷ 10", "ghcn-vilnius")
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / "p01_julys_tavg.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+    src = "open-meteo-2008"
+    o = json.loads(get(src).read_text(encoding="utf-8"))
+    t, tm = o["daily"]["time"], o["daily"]["temperature_2m_mean"]
+    jul = [Fraction(str(x)) for d_, x in zip(t, tm) if d_.startswith("2008-07-")]
+    jan = [Fraction(str(x)) for d_, x in zip(t, tm) if d_.startswith("2008-01-")]
+    put("openmeteo.grid_point", {"latitude": o["latitude"], "longitude": o["longitude"], "elevation": o["elevation"], "timezone": o["timezone"]},
+        "", "the grid point the API answered for 54.6331, 25.1", src)
+    put("openmeteo.july2008_mean", rnd(sum(jul) / len(jul), 2), "°C", f"mean of {len(jul)} daily temperature_2m_mean", src)
+    put("openmeteo.january2008_mean", rnd(sum(jan) / len(jan), 2), "°C", f"mean of {len(jan)} daily temperature_2m_mean", src)
+
+
+# --------------------------------------------------------------------------
+# 6. Published numbers and rules (each quote searched for in the page)
+# --------------------------------------------------------------------------
+def published() -> None:
+    rd = (CACHE / SOURCES["ghcn-readme"]["file"])
+    get("ghcn-readme")
+    rt = re.sub(r"\s+", " ", rd.read_text(encoding="ascii"))
+    u = SOURCES["ghcn-readme"]["url"]
+    for name, q in (
+        ("readme.version", "Version 3.35"),
+        ("readme.tmax_unit", "TMAX = Maximum temperature (tenths of degrees C)"),
+        ("readme.tavg_unit", "TAVG = Average daily temperature (tenths of degrees C)"),
+        ("readme.missing_dly", "VALUE1 is the value on the first day of the month (missing = -9999)."),
+        ("readme.qflag_blank", "Blank = did not fail any quality assurance check"),
+        ("readme.qflag_D", "D = failed duplicate check"),
+        ("readme.qflag_I", "I = failed internal consistency check"),
+        ("readme.qflag_N", "N = failed naught check"),
+        ("readme.qflag_X", "X = failed bounds check"),
+        ("readme.mflag_H", "H = for TMAX/TMIN/TAVG represents highest or lowest hourly temperature (TMAX or TMIN) or the average of hourly values (TAVG)"),
+        ("readme.sflag_E", "E = European Climate Assessment and Dataset (Klein Tank et al., 2002)"),
+        ("readme.sflag_r", "r = All-Russian Research Institute of Hydrometeorological Information-World Data Center"),
+        ("readme.sflag_S", "S = Global Summary of the Day (NCDC DSI-9618)"),
+        ("readme.citation_doi", "NOAA National Climatic Data Center. http://doi.org/10.7289/V5D21VHZ [access date]."),
+    ):
+        quote(name, None, "", "", q, text=rt, url=u)
+    t = pdf_text(get("ghcn-doc-pdf"))
+    u = SOURCES["ghcn-doc-pdf"]["url"]
+    if t is None:
+        UNVERIFIED["pdf.flag_order"] = "mutool missing"
+    else:
+        quote("pdf.flag_order", None, "", "", "Observation(s) | Measurement Flag | Quality Flag | Source Flag | Time of Observation", text=t, url=u)
+        quote("pdf.tmax_unit", None, "", "", "TMAX = Maximum temperature (Fahrenheit or Celsius as per user preference", text=t, url=u)
+    quote("ncei.cite_as", "Menne et al. (2012), doi:10.7289/V5D21VHZ", "", "ncei-C00861",
+          "NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ [access date].")
+    quote("ncei.downloads_free", None, "", "ncei-C00861", "In most cases, electronic downloads of the data are free.")
+    quote("ncei.use_liability", None, "", "ncei-C00861", "Use liability: NOAA and NCEI cannot provide any warranty as to the accuracy, reliability, or completeness of furnished data.")
+    quote("ncei.distribution_liability", None, "", "ncei-C00861", "Distribution liability: NOAA and NCEI make no warranty, expressed or implied, regarding these data")
+    nt = page_text("ncei-C00861")
+    put("ncei.mentions_creative_commons", bool(nt and re.search(r"Creative Commons|CC0|CC BY|CC-BY", nt)), "", "any Creative Commons wording in NCEI's record of the data set", "ncei-C00861")
+    quote("ghcn.version_today", "3.35-upd-2026121518", "", "ghcn-version", "The current version of GHCN Daily is 3.35-upd-2026121518")
+
+    quote("feynman.sentence", "Caltech commencement address, 1974", "", "feynman",
+          "The first principle is that you must not fool yourself—and you are the easiest person to fool.")
+    quote("feynman.year", 1974, "", "feynman", "Caltech’s 1974 commencement address.")
+    quote("atlas.mass", "126.0 ± 0.4 (stat) ± 0.4 (sys)", "GeV", "arxiv-atlas", "126.0 +/- 0.4(stat) +/- 0.4(sys) GeV")
+    quote("atlas.journal", "Phys. Lett. B 716 (2012) 1-29", "", "arxiv-atlas", "Phys.Lett. B716 (2012) 1-29")
+    quote("cms.mass", "125.3 ± 0.4 (stat.) ± 0.5 (syst.)", "GeV", "arxiv-cms", "125.3 +/- 0.4 (stat.) +/- 0.5 (syst.) GeV")
+    quote("cms.journal", "Phys. Lett. B 716 (2012) 30", "", "arxiv-cms", "Phys. Lett. B 716 (2012) 30")
+    for exp in ("atlas", "cms"):
+        pg = f"inspire-{exp}"
+        p = CACHE / PAGES[pg][0]
+        if not p.exists():
+            page_text(pg)
+        h = json.loads(p.read_text(encoding="utf-8"))["hits"]["hits"][0]["metadata"]
+        PUB[f"{exp}.author_count"] = {"value": h["author_count"], "unit": "authors", "source": PAGES[pg][1],
+                                      "quote": f"\"author_count\": {h['author_count']}", "opened": OPENED,
+                                      "pages": f"{h['publication_info'][0]['page_start']}-{h['publication_info'][0]['page_end']}"}
+    quote("atlas.arxiv_submitted", "July 2012", "", "arxiv-atlas", "Submitted on 31 Jul 2012")
+    quote("cms.arxiv_submitted", "July 2012", "", "arxiv-cms", "Submitted on 31 Jul 2012")
+    quote("mariner4.flyby", "14-15 July 1965", "", "nssdc-mariner4", "the spacecraft flew by Mars on July 14 and 15, 1965")
+    quote("mariner4.pictures", "21 pictures and 21 lines of a 22nd", "", "nssdc-mariner4", "21 pictures plus 21 lines of a 22nd picture were taken")
+    quote("mariner4.bit_rate", "8 1/3", "bits per second", "nssdc-mariner4", "at 8 1/3 or 33 1/3 bps")
+    quote("mariner4.picture_format", "200 × 200, 6 bits, 240 000 bits", "", "nssdc-mariner4-tv",
+          "data were stored at 240,000 bits per picture (each picture was 200 lines by 200 pixels, 6 bits per pixel)")
+    quote("mariner4.shades", 64, "shades", "nssdc-mariner4-tv", "using 64 shades")
+    put("mariner4.values_per_picture", 200 * 200, "values", "200 × 200", "nssdc-mariner4-tv")
+    put("mariner4.bits_per_picture", 200 * 200 * 6, "bits", "40 000 × 6", "nssdc-mariner4-tv")
+    put("mariner4.shades_from_bits", 2 ** 6, "shades", "2^6", "computed")
+    put("mariner4.hours_per_picture", rnd(Fraction(240000) / Fraction(25, 3) / 3600, 2), "h", "240 000 ÷ 8⅓ ÷ 3600", "nssdc-mariner4")
+    quote("ascii.year", 1963, "", "wikipedia-ascii", "The first edition of the standard was published in 1963")
+    quote("ascii.lowercase_later", 1967, "", "wikipedia-ascii", "It later underwent a major revision in 1967")
+    quote("openmeteo.licence", "CC BY 4.0", "", "open-meteo-licence", "API data are offered under Attribution 4.0 International (CC BY 4.0)")
+
+
+# --------------------------------------------------------------------------
+def main() -> None:
+    CACHE.mkdir(parents=True, exist_ok=True)
+    v = vilnius()
+    # January 2008 TAVG for the seminar's 2008 comparison
+    data = list(csv.reader(io.StringIO((CACHE / SOURCES["ghcn-vilnius"]["file"]).read_text(encoding="ascii"))))
+    hi = data[0].index("TAVG")
+    v["jan2008"] = [int(r[hi]) if r[hi] else None for r in data[1:] if r[1].startswith("2008-01-")]
+    bits_and_text()
+    stations()
+    record328()
+    sda_and_openmeteo(v)
+    published()
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    datasets = {k: {kk: vv for kk, vv in s.items() if kk != "file"} | {"cache_file": s["file"], "fetched": OPENED}
+                for k, s in SOURCES.items()}
+    for k, s in SOURCES.items():
+        datasets[k]["bytes"] = (CACHE / s["file"]).stat().st_size if s.get("sha256") else None
+    datasets["ghcn-vilnius"]["rows"] = v["rows"]
+    datasets["atlas-higgs-328"]["rows"] = NUM["cern328.rows"]["value"]
+    datasets["ghcnd-stations"]["rows"] = NUM["stations.lines"]["value"]
+    datasets["sda-s2r003"]["rows"] = NUM["sda.values"]["value"]
+    datasets["sda-s2r003"]["bytes"] = NUM["sda.json_bytes"]["value"]
+    datasets["open-meteo-2008"]["rows"] = 366
+    doc = {"week": "P1", "deck": "01-information-and-data",
+           "script": "figures/src/data2027/p1_01_information_and_data.py",
+           "opened": OPENED, "datasets": datasets, "numbers": NUM, "published": PUB, "unverified": UNVERIFIED}
+    (OUT / "p1.json").write_text(json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    july = {"source": SOURCES["ghcn-vilnius"]["url"], "fetched": OPENED, "sha256": SOURCES["ghcn-vilnius"]["sha256"],
+            "unit": "tenths of °C", "column": "TMAX", "sum": v["S"], "days_measured": v["n"], "days": v["N"],
+            "entries": [{"day": d["day"], "tmax": d["tmax"], "tmax_attributes": d["tmax_attributes"],
+                         "tavg": d["tavg"], "tavg_attributes": d["tavg_attributes"]} for d in v["days"]]}
+    (OUT / "p01_july2025.json").write_text(json.dumps(july, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    lines = {"source": SOURCES["ghcn-vilnius"]["url"], "fetched": OPENED, "sha256": SOURCES["ghcn-vilnius"]["sha256"],
+             "rule": "the line end 0A is a cell and is in the sum",
+             "1915-07-31": v["l1915"], "2025-07-02": v["l2025"]}
+    (OUT / "p01_lines.json").write_text(json.dumps(lines, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    cp = {}
+    for b in range(0x80, 0x100):
+        try:
+            ch = bytes([b]).decode("cp1257")
+            cp[f"{b:02X}"] = {"char": ch, "codepoint": f"U+{ord(ch):04X}"}
+        except UnicodeDecodeError:
+            cp[f"{b:02X}"] = None
+    (OUT / "p01_cp1257.json").write_text(json.dumps({"codec": "Python cp1257", "upper_half": cp}, indent=1, sort_keys=True,
+                                                    ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"P1: {len(NUM)} computed, {len(PUB)} published, {len(UNVERIFIED)} unverified -> {OUT.relative_to(REPO)}")
+    for k, r in UNVERIFIED.items():
+        print(f"  UNVERIFIED {k}: {r}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

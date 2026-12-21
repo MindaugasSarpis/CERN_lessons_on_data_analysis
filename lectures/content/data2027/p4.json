@@ -1,0 +1,2419 @@
+{
+ "_about": {
+  "deck": "04-python-and-environments",
+  "checked_on": "2026-12-17",
+  "script": "figures/src/data2027/p4_04_python_and_environments.py",
+  "cache": "~/claude_sessions/data-cache/course2027/p4",
+  "python": "3.14.4",
+  "sources": {
+   "co2_mm_mlo": {
+    "address": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+    "file": "co2_mm_mlo.csv",
+    "sha256": "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16",
+    "bytes": 38821,
+    "terms": "File header: \"These data are made freely available to the public and the scientific community ... To ensure that GML receives fair credit for their work please include relevant citation text in publications.\" Citation asked on gml.noaa.gov/ccgg/trends/data.html: \"Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/).\""
+   },
+   "n_12_extent": {
+    "address": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+    "file": "N_12_extent_v4.0.csv",
+    "sha256": "4bda9d85fd7212bb847dea3a19a5e6a28aa65bb6e38db6a586a88251049ffc94",
+    "bytes": 2352,
+    "terms": "NSIDC Sea Ice Index, Version 4 (G02135, DOI 10.7265/a98x-0f50); nsidc.org/data/g02135/versions/4: \"As a condition of using these data, you must cite the use of this data set.\" Citation: Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index. (G02135, Version 4). [Data Set]. Boulder, Colorado USA. National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50. No named licence on the page."
+   },
+   "ch4_mm_gl": {
+    "address": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+    "file": "ch4_mm_gl.csv",
+    "sha256": "99218fb2f7076a93bef01dc7ef3c95aac14d774ca14bbd3b7b1fc5cc07a61dac",
+    "bytes": 24069,
+    "terms": "Same NOAA GML header as the CO2 file (\"made freely available to the public and the scientific community\"; citation asked)."
+   }
+  }
+ },
+ "co2.bytes": {
+  "value": 38821,
+  "unit": "bytes",
+  "how": "size of the cached file",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 38821,
+  "agrees": true
+ },
+ "co2.crlf": {
+  "value": false,
+  "unit": "bool",
+  "how": "whether the file holds a CR byte (False = LF line ends)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": false,
+  "agrees": true
+ },
+ "co2.lines": {
+  "value": 865,
+  "unit": "lines",
+  "how": "lines of the file",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 865,
+  "agrees": true
+ },
+ "co2.hash_lines": {
+  "value": 40,
+  "unit": "lines",
+  "how": "lines starting with #",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 40,
+  "agrees": true
+ },
+ "co2.hash_lines_contiguous": {
+  "value": true,
+  "unit": "bool",
+  "how": "the # lines are lines 1-40",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.header_line": {
+  "value": 41,
+  "unit": "line number",
+  "how": "line that starts with 'year'",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 41,
+  "agrees": true
+ },
+ "co2.header": {
+  "value": "year,month,decimal date,average,deseasonalized,ndays,sdev,unc",
+  "unit": "text",
+  "how": "the header line verbatim",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "year,month,decimal date,average,deseasonalized,ndays,sdev,unc",
+  "agrees": true
+ },
+ "co2.rows": {
+  "value": 824,
+  "unit": "rows",
+  "how": "data lines (not # and not the header)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 824,
+  "agrees": true
+ },
+ "co2.lines_sum": {
+  "value": "40 + 1 + 824 = 865",
+  "unit": "text",
+  "how": "# lines + header + rows",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "40 + 1 + 824 = 865",
+  "agrees": true
+ },
+ "co2.file_creation": {
+  "value": "File Creation: Thu Nov 19 14:14:34 2026",
+  "unit": "text",
+  "how": "the header's creation line",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "File Creation: Thu Nov 19 14:14:34 2026",
+  "agrees": true
+ },
+ "co2.first_row_verbatim": {
+  "value": "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99",
+  "unit": "text",
+  "how": "first data line verbatim",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99",
+  "agrees": true
+ },
+ "co2.first_row": {
+  "value": "March 1958, 315.71 ppm, line 42",
+  "unit": "text",
+  "how": "first data row",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "March 1958, 315.71 ppm, line 42",
+  "agrees": true
+ },
+ "co2.last_row": {
+  "value": "October 2026, 426.69 ppm",
+  "unit": "text",
+  "how": "last data row",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "October 2026, 426.69 ppm",
+  "agrees": true
+ },
+ "co2.last_row_sdev": {
+  "value": 0.35,
+  "unit": "ppm",
+  "how": "sdev of the last row",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 0.35,
+  "agrees": true
+ },
+ "co2.lowest_month": {
+  "value": "312.42 ppm (October 1958)",
+  "unit": "text",
+  "how": "min of average",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "312.42 ppm (October 1958)",
+  "agrees": true
+ },
+ "co2.highest_month": {
+  "value": "432.34 ppm (May 2026)",
+  "unit": "text",
+  "how": "max of average",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "432.34 ppm (May 2026)",
+  "agrees": true
+ },
+ "co2.marks.sdev": {
+  "value": 196,
+  "unit": "rows",
+  "how": "rows with sdev < 0 (all are -9.99)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 196,
+  "agrees": true
+ },
+ "co2.marks.sdev_values": {
+  "value": [
+   "-9.99"
+  ],
+  "unit": "text",
+  "how": "distinct negative sdev strings",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   "-9.99"
+  ],
+  "agrees": true
+ },
+ "co2.marks.ndays": {
+  "value": 195,
+  "unit": "rows",
+  "how": "rows with ndays < 0 (all are -1)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 195,
+  "agrees": true
+ },
+ "co2.marks.ndays_values": {
+  "value": [
+   -1
+  ],
+  "unit": "days",
+  "how": "distinct negative ndays",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   -1
+  ],
+  "agrees": true
+ },
+ "co2.marks.unc": {
+  "value": 194,
+  "unit": "rows",
+  "how": "rows with unc < 0 (all are -0.99)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 194,
+  "agrees": true
+ },
+ "co2.marks.unc_values": {
+  "value": [
+   "-0.99"
+  ],
+  "unit": "text",
+  "how": "distinct negative unc strings",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   "-0.99"
+  ],
+  "agrees": true
+ },
+ "co2.marks.average": {
+  "value": 0,
+  "unit": "rows",
+  "how": "rows with average < 0",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 0,
+  "agrees": true
+ },
+ "co2.rows_sio": {
+  "value": 194,
+  "unit": "rows",
+  "how": "rows March 1958 to April 1974 (Scripps)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.marks.sdev_sio_all": {
+  "value": true,
+  "unit": "bool",
+  "how": "every Scripps row has sdev < 0",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.marks.sdev_noaa_months": {
+  "value": [
+   "December 1975",
+   "April 1984"
+  ],
+  "unit": "months",
+  "how": "rows after April 1974 with sdev < 0",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   "December 1975",
+   "April 1984"
+  ],
+  "agrees": true
+ },
+ "co2.marks.noaa_unc": {
+  "value": [
+   "December 1975: unc 0.00, ndays -1",
+   "April 1984: unc 0.00, ndays 2"
+  ],
+  "unit": "text",
+  "how": "unc and ndays of the two NOAA interpolated months",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.marks.sdev_not_ndays": {
+  "value": [
+   "April 1984"
+  ],
+  "unit": "months",
+  "how": "rows with sdev < 0 but ndays not -1",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.marks.sdev_not_unc": {
+  "value": [
+   "December 1975",
+   "April 1984"
+  ],
+  "unit": "months",
+  "how": "rows with sdev < 0 but unc not negative",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.sdev_zero_rows": {
+  "value": 0,
+  "unit": "rows",
+  "how": "rows with sdev exactly 0 (an AVERAGEIF \">0\" would drop them, the script keeps them)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.header_lines_32_34": {
+  "value": [
+   "# Missing months have been interpolated, for NOAA data indicated by negative stdev",
+   "# and uncertainty. We have no information for SIO data about Ndays, stdv, unc",
+   "# so that they are also indicated by negative numbers"
+  ],
+  "unit": "text",
+  "how": "lines 32-34 verbatim",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   "# Missing months have been interpolated, for NOAA data indicated by negative stdev",
+   "# and uncertainty. We have no information for SIO data about Ndays, stdv, unc",
+   "# so that they are also indicated by negative numbers"
+  ],
+  "agrees": true
+ },
+ "co2.header_maunakea": {
+  "value": [
+   "# NOTE: Due to the eruption of the Mauna Loa Volcano, measurements from Mauna Loa Observatory",
+   "# were suspended as of Nov. 29, 2022 and resumed in July 2023.",
+   "# Observations starting from December 2022 to July 4, 2023 are from a site at the",
+   "# Maunakea Observatories, approximately 21 miles north of the Mauna Loa Observatory."
+  ],
+  "unit": "text",
+  "how": "lines 36-39 verbatim (the eruption note)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.header_keeling": {
+  "value": [
+   "# Data from March 1958 through April 1974 have been obtained by C. David Keeling",
+   "# of the Scripps Institution of Oceanography (SIO) and were obtained from the",
+   "# Scripps website (scrippsco2.ucsd.edu)."
+  ],
+  "unit": "text",
+  "how": "lines 25-27 verbatim (who made the data before May 1974)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.header_terms": {
+  "value": [
+   "# These data are made freely available to the public and the scientific",
+   "# community in the belief that their wide dissemination will lead to",
+   "# greater understanding and new scientific insights. To ensure that GML",
+   "# receives fair credit for their work please include relevant citation",
+   "# text in publications. We encourage users to contact the data providers,",
+   "# who can provide detailed information about the measurements and",
+   "# scientific insight.  In cases where the data are central to a",
+   "# publication, coauthorship for data providers may be appropriate."
+  ],
+  "unit": "text",
+  "how": "lines 4-11 verbatim (USE OF NOAA GML DATA)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.maunakea_full_months": {
+  "value": 7,
+  "unit": "months",
+  "how": "December 2022 to June 2023 (the header: 'Observations starting from December 2022 to July 4, 2023 are from a site at the Maunakea Observatories'); July 2023 is partly Maunakea (1-4 July)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 7,
+  "agrees": true
+ },
+ "co2.sheet_sdev_range": {
+  "value": "G42:G865",
+  "unit": "cells",
+  "how": "first and last data line, column G",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "G42:G865",
+  "agrees": true
+ },
+ "co2.sdev.average_all": {
+  "value": -1.99,
+  "unit": "ppm",
+  "how": "=AVERAGE over all 824 sdev cells: sum() / 824",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": -1.99,
+  "agrees": true
+ },
+ "co2.sdev.sum_all": {
+  "value": -1638.73,
+  "unit": "ppm",
+  "how": "sum of all sdev cells",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": -1638.73,
+  "agrees": true
+ },
+ "co2.sdev.mean_without_marks": {
+  "value": 0.51,
+  "unit": "ppm",
+  "how": "mean of sdev >= 0",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 0.51,
+  "agrees": true
+ },
+ "co2.sdev.count_without_marks": {
+  "value": 628,
+  "unit": "rows",
+  "how": "rows with sdev >= 0",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 628,
+  "agrees": true
+ },
+ "co2.sdev.range_without_marks": {
+  "value": [
+   0.15,
+   1.31
+  ],
+  "unit": "ppm",
+  "how": "min and max of sdev >= 0",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   0.15,
+   1.31
+  ],
+  "agrees": true
+ },
+ "co2.line_jan_1974": {
+  "value": 232,
+  "unit": "line number",
+  "how": "file line of January 1974",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 232,
+  "agrees": true
+ },
+ "co2.line_dec_1974": {
+  "value": 243,
+  "unit": "line number",
+  "how": "file line of December 1974",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 243,
+  "agrees": true
+ },
+ "co2.lines_before_jan_1974": {
+  "value": "40 + 1 + 10 + 15 × 12 = 231",
+  "unit": "text",
+  "how": "# lines + header + 10 months of 1958 + 15 full years 1959-1973",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "40 + 1 + 10 + 15 × 12 = 231",
+  "agrees": true
+ },
+ "co2.lines_before_jan_1974_check": {
+  "value": true,
+  "unit": "bool",
+  "how": "the sum equals the line before January 1974",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.sdev_1974": {
+  "value": [
+   -9.99,
+   -9.99,
+   -9.99,
+   -9.99,
+   0.31,
+   0.37,
+   0.24,
+   0.31,
+   0.47,
+   0.22,
+   0.43,
+   0.29
+  ],
+  "unit": "ppm",
+  "how": "the 12 sdev cells of 1974",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   -9.99,
+   -9.99,
+   -9.99,
+   -9.99,
+   0.31,
+   0.37,
+   0.24,
+   0.31,
+   0.47,
+   0.22,
+   0.43,
+   0.29
+  ],
+  "agrees": true
+ },
+ "co2.sdev_1974.average": {
+  "value": -3.11,
+  "unit": "ppm",
+  "how": "AVERAGE of the 12",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": -3.11,
+  "agrees": true
+ },
+ "co2.sdev_1974.sum": {
+  "value": -37.32,
+  "unit": "ppm",
+  "how": "sum of the 12",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": -37.32,
+  "agrees": true
+ },
+ "co2.sdev_1974.mean_without_marks": {
+  "value": 0.33,
+  "unit": "ppm",
+  "how": "mean of the 8 cells >= 0",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 0.33,
+  "agrees": true
+ },
+ "co2.sdev_1974.sum_without_marks": {
+  "value": 2.64,
+  "unit": "ppm",
+  "how": "sum of the 8",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 2.64,
+  "agrees": true
+ },
+ "co2.sdev_1974.count_without_marks": {
+  "value": 8,
+  "unit": "cells",
+  "how": "cells >= 0",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 8,
+  "agrees": true
+ },
+ "co2.ndays_1974": {
+  "value": [
+   -1,
+   -1,
+   -1,
+   -1,
+   13,
+   25,
+   24,
+   26,
+   22,
+   24,
+   26,
+   29
+  ],
+  "unit": "days",
+  "how": "the 12 ndays cells of 1974",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   -1,
+   -1,
+   -1,
+   -1,
+   13,
+   25,
+   24,
+   26,
+   22,
+   24,
+   26,
+   29
+  ],
+  "agrees": true
+ },
+ "co2.ndays_1974.sum": {
+  "value": 185,
+  "unit": "days",
+  "how": "sum of the 12",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 185,
+  "agrees": true
+ },
+ "co2.ndays_1974.average": {
+  "value": 15.4,
+  "unit": "days",
+  "how": "AVERAGE of the 12, one decimal",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 15.4,
+  "agrees": true
+ },
+ "co2.ndays_1974.sum_without_marks": {
+  "value": 189,
+  "unit": "days",
+  "how": "sum of the 8 cells >= 0",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 189,
+  "agrees": true
+ },
+ "co2.ndays_1974.mean_without_marks": {
+  "value": 23.6,
+  "unit": "days",
+  "how": "189 / 8, one decimal",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 23.6,
+  "agrees": true
+ },
+ "co2.ndays_1974.quick_check": {
+  "value": "(189 − 4) ÷ 12 = 15.4",
+  "unit": "text",
+  "how": "the quick check's arithmetic",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "(189 − 4) ÷ 12 = 15.4",
+  "agrees": true
+ },
+ "co2.room.values": {
+  "value": [
+   0.31,
+   0.37,
+   0.24,
+   0.31,
+   0.47
+  ],
+  "unit": "ppm",
+  "how": "sdev of May to September 1974",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   0.31,
+   0.37,
+   0.24,
+   0.31,
+   0.47
+  ],
+  "agrees": true
+ },
+ "co2.room.totals": {
+  "value": [
+   0.31,
+   0.68,
+   0.92,
+   1.23,
+   1.7
+  ],
+  "unit": "ppm",
+  "how": "running totals, rounded to 2",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   0.31,
+   0.68,
+   0.92,
+   1.23,
+   1.7
+  ],
+  "agrees": true
+ },
+ "co2.room.mean": {
+  "value": 0.34,
+  "unit": "ppm",
+  "how": "total / count",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 0.34,
+  "agrees": true
+ },
+ "co2.room.mean_unrounded_repr": {
+  "value": "0.33999999999999997",
+  "unit": "text",
+  "how": "Python's sum(cells) / len(cells), unrounded",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "0.33999999999999997",
+  "agrees": true
+ },
+ "co2.means_1959": {
+  "value": [
+   315.58,
+   316.49,
+   316.65,
+   317.72,
+   318.29,
+   318.15,
+   316.54,
+   314.8,
+   313.84,
+   313.33,
+   314.81,
+   315.58
+  ],
+  "unit": "ppm",
+  "how": "the twelve monthly means of 1959",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   315.58,
+   316.49,
+   316.65,
+   317.72,
+   318.29,
+   318.15,
+   316.54,
+   314.8,
+   313.84,
+   313.33,
+   314.81,
+   315.58
+  ],
+  "agrees": true
+ },
+ "co2.totals_1959": {
+  "value": [
+   315.58,
+   632.07,
+   948.72,
+   1266.44,
+   1584.73,
+   1902.88,
+   2219.42,
+   2534.22,
+   2848.06,
+   3161.39,
+   3476.2,
+   3791.78
+  ],
+  "unit": "ppm",
+  "how": "running totals of the loop, rounded to 2",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   315.58,
+   632.07,
+   948.72,
+   1266.44,
+   1584.73,
+   1902.88,
+   2219.42,
+   2534.22,
+   2848.06,
+   3161.39,
+   3476.2,
+   3791.78
+  ],
+  "agrees": true
+ },
+ "co2.totals_1959_raw_second": {
+  "value": "632.0699999999999",
+  "unit": "text",
+  "how": "repr of the second running total",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "632.0699999999999",
+  "agrees": true
+ },
+ "co2.mean_1959_loop_repr": {
+  "value": "315.9816666666667",
+  "unit": "text",
+  "how": "loop total / count, unrounded",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "315.9816666666667",
+  "agrees": true
+ },
+ "co2.mean_1959_sum_repr": {
+  "value": "315.9816666666666",
+  "unit": "text",
+  "how": "sum(year_1959) / len(year_1959), unrounded (Python >= 3.12 sums floats with compensation)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "315.9816666666666",
+  "agrees": true
+ },
+ "co2.trace_1974_no_if": {
+  "value": [
+   -9.99,
+   -19.98,
+   -29.97,
+   -39.96,
+   -39.65,
+   -39.28,
+   -39.04,
+   -38.73,
+   -38.26,
+   -38.04,
+   -37.61,
+   -37.32
+  ],
+  "unit": "ppm",
+  "how": "running totals without the if, rounded to 2",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   -9.99,
+   -19.98,
+   -29.97,
+   -39.96,
+   -39.65,
+   -39.28,
+   -39.04,
+   -38.73,
+   -38.26,
+   -38.04,
+   -37.61,
+   -37.32
+  ],
+  "agrees": true
+ },
+ "co2.trace_1974_with_if": {
+  "value": [
+   0.31,
+   0.68,
+   0.92,
+   1.23,
+   1.7,
+   1.92,
+   2.35,
+   2.64
+  ],
+  "unit": "ppm",
+  "how": "running totals with the if, rounded to 2",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   0.31,
+   0.68,
+   0.92,
+   1.23,
+   1.7,
+   1.92,
+   2.35,
+   2.64
+  ],
+  "agrees": true
+ },
+ "co2.trace_1974_with_if_raw_second": {
+  "value": "0.6799999999999999",
+  "unit": "text",
+  "how": "repr of the second total with the if",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "0.6799999999999999",
+  "agrees": true
+ },
+ "co2.full_years": {
+  "value": [
+   1959,
+   2025,
+   67
+  ],
+  "unit": "years",
+  "how": "first, last and number of full calendar years",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   1959,
+   2025,
+   67
+  ],
+  "agrees": true
+ },
+ "co2.yearly_mean.1959": {
+  "value": 315.98,
+  "unit": "ppm",
+  "how": "loop mean of the 12 months of 1959",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 315.98,
+  "agrees": true
+ },
+ "co2.yearly_mean.1969": {
+  "value": 324.62,
+  "unit": "ppm",
+  "how": "loop mean of the 12 months of 1969",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 324.62,
+  "agrees": true
+ },
+ "co2.yearly_mean.2015": {
+  "value": 401.01,
+  "unit": "ppm",
+  "how": "loop mean of the 12 months of 2015",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 401.01,
+  "agrees": true
+ },
+ "co2.yearly_mean.2025": {
+  "value": 427.35,
+  "unit": "ppm",
+  "how": "loop mean of the 12 months of 2025",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 427.35,
+  "agrees": true
+ },
+ "co2.yearly_sum.1959": {
+  "value": 3791.78,
+  "unit": "ppm",
+  "how": "sum of the 12 months of 1959",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 3791.78,
+  "agrees": true
+ },
+ "co2.yearly_sum.1969": {
+  "value": 3895.45,
+  "unit": "ppm",
+  "how": "sum of the 12 months of 1969",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 3895.45,
+  "agrees": true
+ },
+ "co2.yearly_sum.2015": {
+  "value": 4812.15,
+  "unit": "ppm",
+  "how": "sum of the 12 months of 2015",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 4812.15,
+  "agrees": true
+ },
+ "co2.yearly_sum.2025": {
+  "value": 5128.19,
+  "unit": "ppm",
+  "how": "sum of the 12 months of 2025",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 5128.19,
+  "agrees": true
+ },
+ "co2.rise_1959_1969": {
+  "value": 8.64,
+  "unit": "ppm",
+  "how": "yearly mean 1969 - 1959",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 8.64,
+  "agrees": true
+ },
+ "co2.rise_2015_2025": {
+  "value": 26.34,
+  "unit": "ppm",
+  "how": "yearly mean 2025 - 2015",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 26.34,
+  "agrees": true
+ },
+ "co2.rise_ratio": {
+  "value": 3.05,
+  "unit": "ratio",
+  "how": "26.34 / 8.64 (unrounded rises)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 3.05,
+  "agrees": true
+ },
+ "co2.rise_ratio_rounded_inputs": {
+  "value": 3.05,
+  "unit": "ratio",
+  "how": "26.34 ÷ 8.64 as on the slide",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 3.05,
+  "agrees": true
+ },
+ "co2.rise_1959_1969_1dp": {
+  "value": 8.6,
+  "unit": "ppm",
+  "how": "rounded to one decimal (opening figure)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 8.6,
+  "agrees": true
+ },
+ "co2.rise_2015_2025_1dp": {
+  "value": 26.3,
+  "unit": "ppm",
+  "how": "rounded to one decimal (opening figure)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 26.3,
+  "agrees": true
+ },
+ "co2.rate_first": {
+  "value": 0.86,
+  "unit": "ppm per year",
+  "how": "rise / 10 years",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 0.86,
+  "agrees": true
+ },
+ "co2.rate_last": {
+  "value": 2.63,
+  "unit": "ppm per year",
+  "how": "rise / 10 years",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 2.63,
+  "agrees": true
+ },
+ "co2.rate_first_back": {
+  "value": 8.6,
+  "unit": "ppm",
+  "how": "0.86 × 10",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 8.6,
+  "agrees": true
+ },
+ "co2.rate_last_back": {
+  "value": 26.3,
+  "unit": "ppm",
+  "how": "2.63 × 10",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 26.3,
+  "agrees": true
+ },
+ "co2.rate_round_numbers": {
+  "value": "(325 − 316) ÷ 10 = 0.9",
+  "unit": "text",
+  "how": "slide 32: the two yearly means rounded to whole ppm",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "(325 − 316) ÷ 10 = 0.9",
+  "agrees": true
+ },
+ "co2.rise_1959_2025": {
+  "value": 111.37,
+  "unit": "ppm",
+  "how": "427.35 - 315.98 (rounded means)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 111.37,
+  "agrees": true
+ },
+ "co2.rate_1959_2025": {
+  "value": 1.69,
+  "unit": "ppm per year",
+  "how": "111.37 / 66 years",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 1.69,
+  "agrees": true
+ },
+ "co2.rate_1959_2025_unrounded_inputs": {
+  "value": 1.69,
+  "unit": "ppm per year",
+  "how": "from the unrounded means",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.cycle.1959": {
+  "value": "1959: 318.29 (May) to 313.33 (October), 4.96 ppm",
+  "unit": "text",
+  "how": "highest and lowest month of the year",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "1959: 318.29 (May) to 313.33 (October), 4.96 ppm",
+  "agrees": true
+ },
+ "co2.cycle.2025": {
+  "value": "2025: 430.51 (May) to 424.37 (September), 6.14 ppm",
+  "unit": "text",
+  "how": "highest and lowest month of the year",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "2025: 430.51 (May) to 424.37 (September), 6.14 ppm",
+  "agrees": true
+ },
+ "co2.falls.1": {
+  "value": [
+   306,
+   823
+  ],
+  "unit": "[months falling, month-to-month steps]",
+  "how": "trailing mean, window 1",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   306,
+   823
+  ],
+  "agrees": true
+ },
+ "co2.falls.6": {
+  "value": [
+   368,
+   818
+  ],
+  "unit": "[months falling, steps]",
+  "how": "trailing mean, window 6",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   368,
+   818
+  ],
+  "agrees": true
+ },
+ "co2.falls.12": {
+  "value": [
+   8,
+   812
+  ],
+  "unit": "[months falling, steps]",
+  "how": "trailing mean, window 12",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   8,
+   812
+  ],
+  "agrees": true
+ },
+ "co2.falls.24": {
+  "value": [
+   1,
+   800
+  ],
+  "unit": "[months falling, steps]",
+  "how": "trailing mean, window 24",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   1,
+   800
+  ],
+  "agrees": true
+ },
+ "co2.trail12.points": {
+  "value": 813,
+  "unit": "points",
+  "how": "12-month trailing means",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 813,
+  "agrees": true
+ },
+ "co2.trail12.first": {
+  "value": "315.37 (to February 1959)",
+  "unit": "text",
+  "how": "first 12-month trailing mean",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "315.37 (to February 1959)",
+  "agrees": true
+ },
+ "co2.trail12.last": {
+  "value": "428.87 (to October 2026)",
+  "unit": "text",
+  "how": "last 12-month trailing mean",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "428.87 (to October 2026)",
+  "agrees": true
+ },
+ "co2.trail12.min_max": {
+  "value": [
+   315.37,
+   428.87
+  ],
+  "unit": "ppm",
+  "how": "lowest and highest point of the 12-month line",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   315.37,
+   428.87
+  ],
+  "agrees": true
+ },
+ "co2.divmod_12": {
+  "value": [
+   68,
+   8
+  ],
+  "unit": "[rows of 12, left over]",
+  "how": "824 // 12, 824 % 12",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   68,
+   8
+  ],
+  "agrees": true
+ },
+ "co2.divmod_check": {
+  "value": true,
+  "unit": "bool",
+  "how": "68 × 12 + 8 = 824",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.calendar": {
+  "value": "10 + 67 × 12 + 10 = 824",
+  "unit": "text",
+  "how": "months of 1958, full years, months of 2026",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "10 + 67 × 12 + 10 = 824",
+  "agrees": true
+ },
+ "co2.rise_six_decades": {
+  "value": [
+   8.64,
+   12.21,
+   16.37,
+   15.33,
+   19.1,
+   24.01
+  ],
+  "unit": "ppm",
+  "how": "yearly mean y+10 - y for y = 1959, 1969, ..., 2009",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   8.64,
+   12.21,
+   16.37,
+   15.33,
+   19.1,
+   24.01
+  ],
+  "agrees": true
+ },
+ "co2.decade_months": {
+  "value": {
+   "1950s": 22,
+   "1960s": 120,
+   "1970s": 120,
+   "1980s": 120,
+   "1990s": 120,
+   "2000s": 120,
+   "2010s": 120,
+   "2020s": 82
+  },
+  "unit": "months",
+  "how": "rows per year // 10 * 10",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.decade_months_1950s_2020s": {
+  "value": [
+   22,
+   82
+  ],
+  "unit": "months",
+  "how": "months in the 1950s and the 2020s",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   22,
+   82
+  ],
+  "agrees": true
+ },
+ "co2.decade_rise_1950s_1960s": {
+  "value": 4.64,
+  "unit": "ppm",
+  "how": "mean of the 1960s rows - mean of the 1950s rows",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 4.64,
+  "agrees": true
+ },
+ "co2.decade_rise_2010s_2020s": {
+  "value": 21.04,
+  "unit": "ppm",
+  "how": "mean of the 2020s rows - mean of the 2010s rows",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 21.04,
+  "agrees": true
+ },
+ "co2.line_first_last_per_decade": {
+  "value": 16.18,
+  "unit": "ppm per decade",
+  "how": "(last average - first average) / (last decimal date - first decimal date) × 10",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 16.18,
+  "agrees": true
+ },
+ "co2.line_least_squares_per_decade": {
+  "value": 16.72,
+  "unit": "ppm per decade",
+  "how": "least-squares slope of average on decimal date, all 824 months, × 10 (one straight line through all months)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 16.0,
+  "agrees": false
+ },
+ "co2.bytes_31571": {
+  "value": "33 31 35 2E 37 31",
+  "unit": "hex",
+  "how": "the six ASCII bytes",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": "33 31 35 2E 37 31",
+  "agrees": true
+ },
+ "python.version": {
+  "value": "3.14.4",
+  "unit": "version",
+  "how": "sys.version_info of the canonical figures env",
+  "source": "local run",
+  "status": "computed",
+  "brief": "3.14.4",
+  "agrees": true
+ },
+ "py.s12": {
+  "value": "116.63",
+  "unit": "output",
+  "how": "slide 12 run as written",
+  "source": "local run",
+  "status": "computed",
+  "brief": "116.63",
+  "agrees": true
+ },
+ "py.s12_round": {
+  "value": "116.63",
+  "unit": "output",
+  "how": "the same, rounded to 2",
+  "source": "local run",
+  "status": "computed"
+ },
+ "py.s13": {
+  "value": [
+   "315.58",
+   "318.29",
+   "12"
+  ],
+  "unit": "output lines",
+  "how": "slide 13",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "315.58",
+   "318.29",
+   "12"
+  ],
+  "agrees": true
+ },
+ "py.s14": {
+  "value": [
+   "8",
+   "315.71",
+   "315.711"
+  ],
+  "unit": "output lines",
+  "how": "slide 14",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "8",
+   "315.71",
+   "315.711"
+  ],
+  "agrees": true
+ },
+ "py.s15_step1": {
+  "value": "TypeError: can only concatenate str (not \"int\") to str",
+  "unit": "error",
+  "how": "slide 15 step 1",
+  "source": "local run",
+  "status": "computed",
+  "brief": "TypeError: can only concatenate str (not \"int\") to str",
+  "agrees": true
+ },
+ "py.s15_step2": {
+  "value": [
+   "316.71",
+   "1959"
+  ],
+  "unit": "output lines",
+  "how": "slide 15 step 2",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "316.71",
+   "1959"
+  ],
+  "agrees": true
+ },
+ "py.s15_step3": {
+  "value": "ValueError: could not convert string to float: 'average'",
+  "unit": "error",
+  "how": "slide 15 step 3",
+  "source": "local run",
+  "status": "computed",
+  "brief": "ValueError: could not convert string to float: 'average'",
+  "agrees": true
+ },
+ "py.s16": {
+  "value": [
+   "-9.991",
+   "-8.99"
+  ],
+  "unit": "output lines",
+  "how": "quick check 16",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "-9.991",
+   "-8.99"
+  ],
+  "agrees": true
+ },
+ "py.s17": {
+  "value": "3",
+  "unit": "output",
+  "how": "slide 17",
+  "source": "local run",
+  "status": "computed",
+  "brief": "3",
+  "agrees": true
+ },
+ "py.s18": {
+  "value": [
+   "0.31",
+   "0.37",
+   "0.24",
+   "0.31",
+   "0.47"
+  ],
+  "unit": "output lines",
+  "how": "slide 18",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "0.31",
+   "0.37",
+   "0.24",
+   "0.31",
+   "0.47"
+  ],
+  "agrees": true
+ },
+ "py.s21": {
+  "value": "315.98",
+  "unit": "output",
+  "how": "slide 21",
+  "source": "local run",
+  "status": "computed",
+  "brief": "315.98",
+  "agrees": true
+ },
+ "py.s22": {
+  "value": "315.98\n315.9816666666666",
+  "unit": "output lines",
+  "how": "slide 22: rounded, then unrounded",
+  "source": "local run",
+  "status": "computed",
+  "brief": "315.98\n315.9816666666666",
+  "agrees": true
+ },
+ "py.s23_step1": {
+  "value": [
+   "True",
+   "True",
+   "a mark"
+  ],
+  "unit": "output lines",
+  "how": "slide 23 step 1",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "True",
+   "True",
+   "a mark"
+  ],
+  "agrees": true
+ },
+ "py.s23_step2": {
+  "value": [
+   "0.31",
+   "0.37"
+  ],
+  "unit": "output lines",
+  "how": "slide 23 step 2",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "0.31",
+   "0.37"
+  ],
+  "agrees": true
+ },
+ "py.s24_with_if": {
+  "value": "8 0.33",
+  "unit": "output",
+  "how": "slide 24, the switch on",
+  "source": "local run",
+  "status": "computed",
+  "brief": "8 0.33",
+  "agrees": true
+ },
+ "py.s24_without_if": {
+  "value": "12 -3.11",
+  "unit": "output",
+  "how": "slide 24, the switch off",
+  "source": "local run",
+  "status": "computed",
+  "brief": "12 -3.11",
+  "agrees": true
+ },
+ "py.s29": {
+  "value": "68 8",
+  "unit": "output",
+  "how": "slide 29",
+  "source": "local run",
+  "status": "computed",
+  "brief": "68 8",
+  "agrees": true
+ },
+ "py.mcq3": {
+  "value": "2 0.68",
+  "unit": "output",
+  "how": "MCQ 3: count and total",
+  "source": "local run",
+  "status": "computed",
+  "brief": "2 0.68",
+  "agrees": true
+ },
+ "py.mcq3_distractor": {
+  "value": "-9.31",
+  "unit": "output",
+  "how": "MCQ 3 distractor −9.31",
+  "source": "local run",
+  "status": "computed",
+  "brief": "-9.31",
+  "agrees": true
+ },
+ "py.mcq4": {
+  "value": "2.63",
+  "unit": "output",
+  "how": "MCQ 4 answer",
+  "source": "local run",
+  "status": "computed",
+  "brief": "2.63",
+  "agrees": true
+ },
+ "py.seminar_part1": {
+  "value": [
+   "0.34",
+   "0.33999999999999997"
+  ],
+  "unit": "output lines",
+  "how": "seminar Part 1 step 3",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "0.34",
+   "0.33999999999999997"
+  ],
+  "agrees": true
+ },
+ "py.syntax_missing_colon": {
+  "value": "SyntaxError: expected ':'",
+  "unit": "error",
+  "how": "For the Curious 'Three Kinds of Error': a for line without ':'",
+  "source": "local run",
+  "status": "computed"
+ },
+ "py.module_not_found_pandas": {
+  "value": "ModuleNotFoundError: No module named 'pandas'",
+  "unit": "error",
+  "how": "slide 46 expected case: `import pandas as pd` run with -I -S (no site-packages: an environment without the package)",
+  "source": "local run",
+  "status": "computed",
+  "brief": "ModuleNotFoundError: No module named 'pandas'",
+  "agrees": true
+ },
+ "py.module_not_found_uproot": {
+  "value": "ModuleNotFoundError: No module named 'uproot'",
+  "unit": "error",
+  "how": "slide 46 fallback and quick check 48: `import uproot` with -I -S",
+  "source": "local run",
+  "status": "computed",
+  "brief": "ModuleNotFoundError: No module named 'uproot'",
+  "agrees": true
+ },
+ "py.uproot_in_figures_env": {
+  "value": "not installed",
+  "unit": "text",
+  "how": "whether the canonical figures env has uproot",
+  "source": "local run",
+  "status": "computed"
+ },
+ "run.rise_py": {
+  "value": "824 8.64 26.34",
+  "unit": "output",
+  "how": "python rise.py in a temp folder with co2.py of brief 2.1",
+  "source": "local run",
+  "status": "computed",
+  "brief": "824 8.64 26.34",
+  "agrees": true
+ },
+ "run.sdev_mean_py": {
+  "value": "628 0.51",
+  "unit": "output",
+  "how": "python sdev_mean.py",
+  "source": "local run",
+  "status": "computed",
+  "brief": "628 0.51",
+  "agrees": true
+ },
+ "run.sdev_mean_no_if": {
+  "value": "824 -1.99",
+  "unit": "output",
+  "how": "sdev_mean.py with the two lines of the if taken out",
+  "source": "local run",
+  "status": "computed",
+  "brief": "824 -1.99",
+  "agrees": true
+ },
+ "run.cycle_py": {
+  "value": [
+   "1959 4.96",
+   "2025 6.14"
+  ],
+  "unit": "output lines",
+  "how": "seminar showcase 6, cycle.py (max - min of a year)",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "1959 4.96",
+   "2025 6.14"
+  ],
+  "agrees": true
+ },
+ "run.count_lines_py": {
+  "value": "865 40 824",
+  "unit": "output",
+  "how": "seminar showcase 4, three counters",
+  "source": "local run",
+  "status": "computed",
+  "brief": "865 40 824",
+  "agrees": true
+ },
+ "run.sdev_dictreader": {
+  "value": [
+   "824 -1.99",
+   "628 0.51"
+  ],
+  "unit": "output lines",
+  "how": "seminar showcase 5 with csv.DictReader on the non-# lines, without and with the if",
+  "source": "local run",
+  "status": "computed",
+  "brief": [
+   "824 -1.99",
+   "628 0.51"
+  ],
+  "agrees": true
+ },
+ "run.traceback_case1": {
+  "value": "Traceback (most recent call last):\n  File \"…/rise.py\", line 3, in <module>\n    rows = co2.read_rows(\"co2_mm_mlo.csv\")\n  File \"…/co2.py\", line 9, in read_rows\n    rows.append([int(parts[0]), float(parts[3]), float(parts[6])])\n                 ~~~^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'year'",
+  "unit": "text",
+  "how": "rise.py with the header test taken out of co2.py (slide 41); folder cut to …",
+  "source": "local run",
+  "status": "computed",
+  "brief": "Traceback (most recent call last):\n  File \"…/rise.py\", line 3, in <module>\n    rows = co2.read_rows(\"co2_mm_mlo.csv\")\n  File \"…/co2.py\", line 9, in read_rows\n    rows.append([int(parts[0]), float(parts[3]), float(parts[6])])\n                 ~~~^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'year'",
+  "agrees": true
+ },
+ "run.traceback_case1_line": {
+  "value": 9,
+  "unit": "line number",
+  "how": "line of rows.append in co2.py without the header test",
+  "source": "local run",
+  "status": "computed",
+  "brief": 9,
+  "agrees": true
+ },
+ "run.missing_year": {
+  "value": "ZeroDivisionError: division by zero",
+  "unit": "error",
+  "how": "co2.yearly_mean(rows, 1950)",
+  "source": "local run",
+  "status": "computed",
+  "brief": "ZeroDivisionError",
+  "agrees": true
+ },
+ "run.s25": {
+  "value": "865",
+  "unit": "output",
+  "how": "slide 25: lines counted",
+  "source": "local run",
+  "status": "computed",
+  "brief": "865",
+  "agrees": true
+ },
+ "run.s25_first_line": {
+  "value": "# --------------------------------------------------------------------",
+  "unit": "output",
+  "how": "slide 25: print(line) of the first line (print adds a blank line)",
+  "source": "local run",
+  "status": "computed"
+ },
+ "run.s26_step1": {
+  "value": "825",
+  "unit": "output",
+  "how": "slide 26 step 1",
+  "source": "local run",
+  "status": "computed",
+  "brief": "825",
+  "agrees": true
+ },
+ "run.s26_step2": {
+  "value": "ERROR ValueError: invalid literal for int() with base 10: 'year'",
+  "unit": "output",
+  "how": "slide 26 step 2",
+  "source": "local run",
+  "status": "computed",
+  "brief": "ERROR ValueError: invalid literal for int() with base 10: 'year'",
+  "agrees": true
+ },
+ "run.s26_step3": {
+  "value": "824",
+  "unit": "output",
+  "how": "slide 26 step 3",
+  "source": "local run",
+  "status": "computed",
+  "brief": "824",
+  "agrees": true
+ },
+ "run.s28": {
+  "value": "824 [1958, 315.71, -9.99] [2026, 426.69, 0.35]",
+  "unit": "output",
+  "how": "slide 28",
+  "source": "local run",
+  "status": "computed",
+  "brief": "824 [1958, 315.71, -9.99] [2026, 426.69, 0.35]",
+  "agrees": true
+ },
+ "run.s33_raw": {
+  "value": [
+   "0.8639166666666653",
+   "2.6336666666666586"
+  ],
+  "unit": "output lines",
+  "how": "slide 33's code line, unrounded, for 1959-1969 and 2015-2025",
+  "source": "local run",
+  "status": "computed"
+ },
+ "run.pandas_version": {
+  "value": "3.1.1",
+  "unit": "version",
+  "how": "pandas in the canonical figures env",
+  "source": "local run",
+  "status": "computed",
+  "brief": "3.1.1",
+  "agrees": true
+ },
+ "run.pandas_read_csv_error": {
+  "value": "pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 8, saw 2",
+  "unit": "error",
+  "how": "pd.read_csv('co2_mm_mlo.csv') without comment='#' (machine check, expected failure 2)",
+  "source": "local run",
+  "status": "computed",
+  "brief": "pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 8, saw 2",
+  "agrees": true
+ },
+ "ice.bytes": {
+  "value": 2352,
+  "unit": "bytes",
+  "how": "size of the cached file",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": 2352,
+  "agrees": true
+ },
+ "ice.header": {
+  "value": "year, mo,source_dataset, region, extent,   area",
+  "unit": "text",
+  "how": "header verbatim",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": "year, mo,source_dataset, region, extent,   area",
+  "agrees": true
+ },
+ "ice.fieldnames_plain": {
+  "value": [
+   "year",
+   " mo",
+   "source_dataset",
+   " region",
+   " extent",
+   "   area"
+  ],
+  "unit": "text",
+  "how": "csv.DictReader(f).fieldnames",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": [
+   "year",
+   " mo",
+   "source_dataset",
+   " region",
+   " extent",
+   "   area"
+  ],
+  "agrees": true
+ },
+ "ice.keyerror": {
+  "value": "KeyError: 'extent'",
+  "unit": "error",
+  "how": "row['extent'] with plain DictReader",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": "KeyError: 'extent'",
+  "agrees": true
+ },
+ "ice.fieldnames_skip": {
+  "value": [
+   "year",
+   "mo",
+   "source_dataset",
+   "region",
+   "extent",
+   "area"
+  ],
+  "unit": "text",
+  "how": "fieldnames with skipinitialspace=True",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": [
+   "year",
+   "mo",
+   "source_dataset",
+   "region",
+   "extent",
+   "area"
+  ],
+  "agrees": true
+ },
+ "ice.rows": {
+  "value": 48,
+  "unit": "rows",
+  "how": "data rows",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": 48,
+  "agrees": true
+ },
+ "ice.years": {
+  "value": [
+   1978,
+   2025
+  ],
+  "unit": "years",
+  "how": "first and last year",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": [
+   1978,
+   2025
+  ],
+  "agrees": true
+ },
+ "ice.months": {
+  "value": [
+   "12"
+  ],
+  "unit": "text",
+  "how": "month column values",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": [
+   "12"
+  ],
+  "agrees": true
+ },
+ "ice.marks": {
+  "value": [
+   "1987: extent -9999, area -9999"
+  ],
+  "unit": "text",
+  "how": "rows with a negative value",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": [
+   "1987: extent -9999, area -9999"
+  ],
+  "agrees": true
+ },
+ "ice.rows_used": {
+  "value": 47,
+  "unit": "rows",
+  "how": "rows with extent >= 0",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": 47,
+  "agrees": true
+ },
+ "ice.float_spaces": {
+  "value": "13.67",
+  "unit": "text",
+  "how": "float('  13.67')",
+  "source": "local run",
+  "status": "computed",
+  "brief": "13.67",
+  "agrees": true
+ },
+ "ice.smallest": {
+  "value": -9999.0,
+  "unit": "million km²",
+  "how": "smallest extent read",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": -9999.0,
+  "agrees": true
+ },
+ "ice.first_ten_by_hand": {
+  "value": 13.35,
+  "unit": "million km²",
+  "how": "mean of the Decembers 1978-1987 without the mark (9 values)",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": 13.35,
+  "agrees": true
+ },
+ "ice.first_ten_count": {
+  "value": 9,
+  "unit": "values",
+  "how": "values used of the first ten",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": 9,
+  "agrees": true
+ },
+ "ice.first_ten_with_mark": {
+  "value": -987.89,
+  "unit": "million km²",
+  "how": "mean of the ten with -9999 in it",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": -987.89,
+  "agrees": true
+ },
+ "ice.single_1979_1989": {
+  "value": 0.05,
+  "unit": "million km² per decade",
+  "how": "(extent 1989 - extent 1979) / 10 years × 10",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": 0.05,
+  "agrees": true
+ },
+ "ice.single_2015_2025": {
+  "value": -0.82,
+  "unit": "million km² per decade",
+  "how": "(extent 2025 - extent 2015) / 10 years × 10",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": -0.82,
+  "agrees": true
+ },
+ "ice.last_ten_mean": {
+  "value": 11.73,
+  "unit": "million km²",
+  "how": "mean of 2016-2025",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": 11.73,
+  "agrees": true
+ },
+ "ice.diff_ten_year_means": {
+  "value": -1.61,
+  "unit": "million km²",
+  "how": "last-ten mean - first-ten mean (9 values)",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": -1.61,
+  "agrees": true
+ },
+ "ice.years_apart": {
+  "value": 38.0,
+  "unit": "years",
+  "how": "centre of 2016-2025 minus centre of 1978-1987",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": 38.0,
+  "agrees": true
+ },
+ "ice.per_decade": {
+  "value": -0.42,
+  "unit": "million km² per decade",
+  "how": "difference / 38 years × 10",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed",
+  "brief": -0.42,
+  "agrees": true
+ },
+ "ice.year_extent": {
+  "value": {
+   "1978": 13.67,
+   "1979": 13.34,
+   "1980": 13.59,
+   "1981": 13.34,
+   "1982": 13.64,
+   "1983": 13.3,
+   "1984": 12.99,
+   "1985": 13.05,
+   "1986": 13.22,
+   "1987": -9999.0,
+   "1988": 13.63,
+   "1989": 13.39,
+   "1990": 13.11,
+   "1991": 12.95,
+   "1992": 13.41,
+   "1993": 13.32,
+   "1994": 13.27,
+   "1995": 12.92,
+   "1996": 12.86,
+   "1997": 13.08,
+   "1998": 12.76,
+   "1999": 12.64,
+   "2000": 12.64,
+   "2001": 12.49,
+   "2002": 12.61,
+   "2003": 12.59,
+   "2004": 12.55,
+   "2005": 12.23,
+   "2006": 11.95,
+   "2007": 12.03,
+   "2008": 12.36,
+   "2009": 12.2,
+   "2010": 11.83,
+   "2011": 12.15,
+   "2012": 12.01,
+   "2013": 12.18,
+   "2014": 12.35,
+   "2015": 12.04,
+   "2016": 11.46,
+   "2017": 11.74,
+   "2018": 11.86,
+   "2019": 11.9,
+   "2020": 11.73,
+   "2021": 12.15,
+   "2022": 11.89,
+   "2023": 11.98,
+   "2024": 11.41,
+   "2025": 11.22
+  },
+  "unit": "million km²",
+  "how": "December extent by year",
+  "source": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+  "status": "computed"
+ },
+ "ch4.bytes": {
+  "value": 24069,
+  "unit": "bytes",
+  "how": "size of the cached file",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed"
+ },
+ "ch4.hash_lines": {
+  "value": 45,
+  "unit": "lines",
+  "how": "lines starting with #",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed",
+  "brief": 45,
+  "agrees": true
+ },
+ "ch4.header": {
+  "value": "year,month,decimal,average,average_unc,trend,trend_unc",
+  "unit": "text",
+  "how": "header verbatim",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed"
+ },
+ "ch4.blank_after_header": {
+  "value": true,
+  "unit": "bool",
+  "how": "the line after the header is empty",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed",
+  "brief": true,
+  "agrees": true
+ },
+ "ch4.rows": {
+  "value": 518,
+  "unit": "months",
+  "how": "data rows",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed",
+  "brief": 518,
+  "agrees": true
+ },
+ "ch4.first_last": {
+  "value": [
+   "1983-07",
+   "2026-08"
+  ],
+  "unit": "year-month",
+  "how": "first and last row",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed",
+  "brief": [
+   "1983-07",
+   null
+  ],
+  "agrees": true
+ },
+ "ch4.marks": {
+  "value": 7,
+  "unit": "months",
+  "how": "rows with a negative average_unc or trend_unc",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed",
+  "brief": 7,
+  "agrees": true
+ },
+ "ch4.marks_last_rows": {
+  "value": true,
+  "unit": "bool",
+  "how": "the marked rows are the last ones",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed",
+  "brief": true,
+  "agrees": true
+ },
+ "ch4.mark_values": {
+  "value": [
+   "-9.99"
+  ],
+  "unit": "text",
+  "how": "the mark as written",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed",
+  "brief": [
+   "-9.99"
+  ],
+  "agrees": true
+ },
+ "ch4.header_default_line": {
+  "value": "# quadrature to give the  reported uncertainties. A default value (-9.9)",
+  "unit": "text",
+  "how": "the header's own line on the mark (it says -9.9; the rows hold -9.99)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+  "status": "computed"
+ },
+ "pub.quote_sicp": {
+  "value": "Thus, programs must be written for people to read, and only incidentally for machines to execute.",
+  "unit": "text",
+  "how": "Preface to the First Edition of Structure and Interpretation of Computer Programs (Abelson and Sussman, MIT Press; the first edition is of 1985 — the page itself shows no year)",
+  "source": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-7.html",
+  "status": "published",
+  "quote": "Thus, programs must be written for people to read, and only incidentally for machines to execute.",
+  "brief": "Programs must be written for people to read, and only incidentally for machines to execute.",
+  "agrees": true
+ },
+ "pub.quote_sicp_year": {
+  "value": null,
+  "unit": "year",
+  "how": "the preface page opened shows no date; 1985 is the first edition's year from memory, not confirmed on a page today",
+  "source": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-7.html",
+  "status": "UNVERIFIED",
+  "brief": 1985,
+  "agrees": false
+ },
+ "pub.xls_rows": {
+  "value": 65536,
+  "unit": "rows",
+  "how": "Excel 97-2003 worksheet height; = 2**16",
+  "source": "https://support.microsoft.com/en-us/excel/worksheet-compatibility-issues",
+  "status": "published",
+  "quote": "Beginning with Excel 2007, worksheet size is 1,048,576 rows tall by 16,384 columns wide, but Excel 97-2003 is only 65,536 rows by 256 columns.",
+  "brief": 65536,
+  "agrees": true
+ },
+ "pub.xlsx_rows": {
+  "value": 1048576,
+  "unit": "rows",
+  "how": "Excel 2007+ worksheet height; = 2**20",
+  "source": "https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3",
+  "status": "published",
+  "quote": "Total number of rows and columns on a worksheet | 1,048,576 rows by 16,384 columns",
+  "brief": 1048576,
+  "agrees": true
+ },
+ "calc.2_16": {
+  "value": 65536,
+  "unit": "patterns",
+  "how": "2**16",
+  "source": "local run",
+  "status": "computed",
+  "brief": 65536,
+  "agrees": true
+ },
+ "calc.2_20": {
+  "value": 1048576,
+  "unit": "patterns",
+  "how": "2**20",
+  "source": "local run",
+  "status": "computed",
+  "brief": 1048576,
+  "agrees": true
+ },
+ "pub.phe_cases": {
+  "value": 15841,
+  "unit": "cases",
+  "how": "positive cases left out of England's daily figures",
+  "source": "https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases",
+  "status": "published",
+  "quote": "we have identified that 15,841 cases between 25 September and 2 October were not included (PHE statement, 4 October 2020; the statement names a file size, not Excel: \"some files containing positive test results exceeded the maximum file size\")",
+  "brief": 15841,
+  "agrees": true
+ },
+ "pub.phe_dates": {
+  "value": "25 September to 2 October 2020",
+  "unit": "dates",
+  "how": "the window of the missing cases",
+  "source": "https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases",
+  "status": "published",
+  "quote": "15,841 cases between 25 September and 2 October",
+  "brief": "25 September to 2 October 2020",
+  "agrees": true
+ },
+ "pub.phe_xls": {
+  "value": 65536,
+  "unit": "rows",
+  "how": "the .xls row limit named as the cause (press, not PHE)",
+  "source": "https://www.theregister.com/2020/10/05/excel_england_coronavirus_contact_error/",
+  "status": "published",
+  "quote": "stored in rows in an older .XLS Excel format that limited the number of rows to 65,536 per spreadsheet, rather than the one-million row limit offered by the modern .XLSX file format (The Register, 5 October 2020)"
+ },
+ "pub.ziemann_papers": {
+  "value": [
+   704,
+   3597
+  ],
+  "unit": "papers",
+  "how": "papers with gene name errors; papers with gene lists screened",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/",
+  "status": "published",
+  "quote": "We confirmed gene name errors in 987 supplementary files from 704 published articles ... In total, we screened 35,175 supplementary Excel files, finding 7467 gene lists attached to 3597 published papers. (Ziemann, Eren and El-Osta, Genome Biol. 2016 Aug 23;17(1):177)",
+  "brief": [
+   704,
+   3597
+  ],
+  "agrees": true
+ },
+ "pub.ziemann_share": {
+  "value": 19.57,
+  "unit": "%",
+  "how": "704 / 3597 × 100",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/",
+  "status": "published",
+  "quote": "the proportion of published articles with Excel files containing gene lists that are affected by gene name errors is 19.6 %"
+ },
+ "pub.ziemann_sept2": {
+  "value": "SEPT2 -> 2-Sep",
+  "unit": "text",
+  "how": "the example on the slide",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/",
+  "status": "published",
+  "quote": "gene symbols such as SEPT2 (Septin 2) and MARCH1 [...] are converted by default to ‘2-Sep’ and ‘1-Mar’, respectively.",
+  "brief": "SEPT2 -> 2-Sep",
+  "agrees": true
+ },
+ "pub.hgnc_renamed": {
+  "value": 27,
+  "unit": "genes",
+  "how": "human genes renamed so that Excel does not read them as dates (2020)",
+  "source": "https://www.theverge.com/2020/8/6/21355674/human-genes-rename-microsoft-excel-misreading-dates",
+  "status": "UNVERIFIED",
+  "quote": "Search-result text of The Verge, 6 Aug 2020: \"Scientists have renamed some 27 human genes over the past year to stop Microsoft Excel misinterpreting their alphanumeric codes as dates\"; the article itself could not be opened (fetch refused), and the guideline paper (Bruford et al., Nat Genet, Aug 2020, doi 10.1038/s41588-020-0669-3, metadata from Crossref) gives no count in what was read. 'Some 27' is a press figure, not an HGNC count.",
+  "brief": 27,
+  "agrees": true
+ },
+ "pub.rr_rows": {
+  "value": "lines 30 to 44 instead of lines 30 to 49",
+  "unit": "text",
+  "how": "the spreadsheet error",
+  "source": "https://peri.umass.edu/images/WP322.pdf",
+  "status": "published",
+  "quote": "RR averaged cells in lines 30 to 44 instead of lines 30 to 49. (Herndon, Ash and Pollin, PERI working paper 322, April 15, 2013, footnote 5)",
+  "brief": "rows 30 to 44 instead of 30 to 49",
+  "agrees": true
+ },
+ "pub.rr_growth": {
+  "value": [
+   2.2,
+   -0.1
+  ],
+  "unit": "% per year",
+  "how": "average real GDP growth above 90% debt/GDP: corrected, published",
+  "source": "https://peri.umass.edu/images/WP322.pdf",
+  "status": "published",
+  "quote": "the average real GDP growth rate for countries carrying a public-debt-to-GDP ratio of over 90 percent is actually 2.2 percent, not −0.1 percent as published in Reinhart and Rogoff. (abstract)",
+  "brief": [
+   2.2,
+   -0.1
+  ],
+  "agrees": true
+ },
+ "pub.rr_spreadsheet_share": {
+  "value": -0.3,
+  "unit": "percentage points",
+  "how": "the part of the gap due to the spreadsheet error with other errors",
+  "source": "https://peri.umass.edu/images/WP322.pdf",
+  "status": "published",
+  "quote": "This spreadsheet error, compounded with other errors, is responsible for a −0.3 percentage-point error in RR’s published average real GDP growth in the highest public debt/GDP category."
+ },
+ "pub.rr_years": {
+  "value": "2010 (Reinhart and Rogoff 2010a, 2010b); critique April 15, 2013",
+  "unit": "text",
+  "how": "years of the row",
+  "source": "https://peri.umass.edu/images/WP322.pdf",
+  "status": "published",
+  "quote": "We replicate Reinhart and Rogoff (2010a and 2010b) ... April 15, 2013",
+  "brief": "2010, found in 2013",
+  "agrees": true
+ },
+ "pub.noaa_citation": {
+  "value": "Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/).",
+  "unit": "text",
+  "how": "how to reference the trends page",
+  "source": "https://gml.noaa.gov/ccgg/trends/data.html",
+  "status": "published",
+  "quote": "Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/)."
+ },
+ "pub.nsidc_terms": {
+  "value": "As a condition of using these data, you must cite the use of this data set.",
+  "unit": "text",
+  "how": "NSIDC terms of use for G02135 v4",
+  "source": "https://nsidc.org/data/g02135/versions/4",
+  "status": "published",
+  "quote": "As a condition of using these data, you must cite the use of this data set."
+ },
+ "pub.nsidc_version": {
+  "value": "Sea Ice Index, Version 4 (G02135), DOI 10.7265/a98x-0f50",
+  "unit": "text",
+  "how": "data set and version",
+  "source": "https://nsidc.org/data/g02135/versions/4",
+  "status": "published",
+  "quote": "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index. (G02135, Version 4). [Data Set]. Boulder, Colorado USA. National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50",
+  "brief": "v4.0",
+  "agrees": true
+ },
+ "pub.uproot_pypi": {
+  "value": "5.7.9; BSD-3-Clause; requires Python >=3.10; needs awkward>=2.8.2, cramjam>=2.5.0, fsspec!=2026.2.0, numpy, packaging, xxhash",
+  "unit": "text",
+  "how": "PyPI JSON of uproot (not conda-forge)",
+  "source": "https://pypi.org/pypi/uproot/json",
+  "status": "published",
+  "quote": "info.version 5.7.9; info.requires_dist ['awkward>=2.8.2', 'cramjam>=2.5.0', 'fsspec!=2026.2.0', 'numpy', 'packaging', 'xxhash', ...extras]"
+ },
+ "pub.uproot_conda_forge": {
+  "value": null,
+  "unit": "text",
+  "how": "version and dependencies on conda-forge; `conda install uproot --dry-run`",
+  "source": "https://api.anaconda.org/package/conda-forge/uproot",
+  "status": "UNVERIFIED",
+  "quote": "api.anaconda.org timed out (60 s) and then answered 503 on 17 Dec 2026; the brief marks it 'at build'."
+ },
+ "cern.record_6004": {
+  "value": null,
+  "unit": "record fields",
+  "how": "CMS Open Data record 6004",
+  "source": "https://opendata.cern.ch/api/records/6004",
+  "status": "UNVERIFIED",
+  "quote": "opendata.cern.ch answered 504 Gateway Time-out to /api/records/6004, /api/records/30522, /record/6004 and / on 17 Dec 2026, eight tries over about ten minutes; not read today. The brief's values are kept as 'brief' only.",
+  "brief": {
+   "title": "/DoubleMuParked/Run2012B-22Jan2013-v1/AOD",
+   "doi": "10.7483/OPENDATA.CMS.YLIC.86ZZ",
+   "events": 29308627,
+   "files": 2279,
+   "bytes": 8650555403090,
+   "licence": "CC0-1.0",
+   "release": "CMSSW_5_3_7_patch5",
+   "analysis_release": "CMSSW_5_3_32",
+   "container": "cmssw_5_3_32-slc6_amd64_gcc472"
+  },
+  "agrees": false
+ },
+ "cern.record_30522": {
+  "value": null,
+  "unit": "record fields",
+  "how": "CMS Open Data record 30522",
+  "source": "https://opendata.cern.ch/api/records/30522",
+  "status": "UNVERIFIED",
+  "quote": "opendata.cern.ch answered 504 Gateway Time-out to /api/records/6004, /api/records/30522, /record/6004 and / on 17 Dec 2026, eight tries over about ten minutes; not read today. The brief's values are kept as 'brief' only.",
+  "brief": {
+   "title": "/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD",
+   "doi": "10.7483/OPENDATA.CMS.ZQS3.LGLP",
+   "events": 45235604,
+   "files": 29,
+   "bytes": 42213844893,
+   "licence": "CC0-1.0",
+   "release": "CMSSW_10_6_26"
+  },
+  "agrees": false
+ }
+}

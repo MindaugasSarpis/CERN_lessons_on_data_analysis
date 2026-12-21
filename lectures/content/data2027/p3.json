@@ -1,0 +1,1331 @@
+{
+ "404_day13_day28": {
+  "how": "404 replies on 13 and 28 July",
+  "unit": "requests",
+  "value": [
+   532,
+   94
+  ]
+ },
+ "404_shares": {
+  "how": "404 replies / requests of the day; awk prints %.6g: 640/100960 -> 0.00633914",
+  "unit": "",
+  "value": {
+   "06": 0.00633914,
+   "13": 0.00396414,
+   "all": 0.0057329
+  }
+ },
+ "404_sortn_tail3": {
+  "how": "... | sort -n | tail -n 3",
+  "unit": "[count, key]",
+  "value": [
+   [
+    570,
+    "07"
+   ],
+   [
+    639,
+    "19"
+   ],
+   [
+    640,
+    "06"
+   ]
+  ]
+ },
+ "404_sum": {
+  "how": "sum of the rows",
+  "unit": "requests",
+  "value": 10845
+ },
+ "_about": {
+  "data": {
+   "aug": {
+    "file": "NASA_access_log_Aug95.gz",
+    "licence": "\"The traces may be freely redistributed.\" and \"Please do not however attempt any analysis beyond general traffic patterns.\" (https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html, read 17 Dec 2026)",
+    "sha256": "14995aed0ba4558ab832613ebea9a3ef2d87cb4297fc67f5694e0032bbb6b788",
+    "url": "https://ita.ee.lbl.gov/traces/NASA_access_log_Aug95.gz"
+   },
+   "jul": {
+    "file": "NASA_access_log_Jul95.gz",
+    "licence": "\"The traces may be freely redistributed.\" and \"Please do not however attempt any analysis beyond general traffic patterns.\" (https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html, read 17 Dec 2026)",
+    "sha256": "199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488",
+    "url": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz"
+   }
+  },
+  "script": "figures/src/data2027/p3_03_the_command_line.py",
+  "week": "P3 · The Command Line"
+ },
+ "archive_total_requests": {
+  "how": "July requests + August requests",
+  "unit": "requests",
+  "value": 3461612
+ },
+ "aug_bytes": {
+  "how": "wc -c unpacked",
+  "unit": "bytes",
+  "value": 167813770
+ },
+ "aug_days_missing": {
+  "how": "days without a line",
+  "unit": "day of August",
+  "value": [
+   2
+  ]
+ },
+ "aug_ends_with_0a": {
+  "how": "nothing after the last 0A",
+  "unit": "",
+  "value": true
+ },
+ "aug_first_last_time": {
+  "how": "field 4 of the first and last line",
+  "unit": "text",
+  "value": [
+   "[01/Aug/1995:00:00:01",
+   "[31/Aug/1995:23:59:53"
+  ]
+ },
+ "aug_gap": {
+  "how": "the two lines on either side of the silence",
+  "unit": "[from, to, h:mm:ss]",
+  "value": [
+   "1995-08-01T14:52:01",
+   "1995-08-03T04:36:13",
+   "37:44:12"
+  ]
+ },
+ "aug_gap_lines": {
+  "how": "head -n N | tail -n 2",
+  "unit": "text",
+  "value": [
+   "192.94.94.33 - - [01/Aug/1995:14:52:01 -0400] \"GET /shuttle/countdown/video/livevideo.jpeg HTTP/1.0\" 200 40960",
+   "n1031657.ksc.nasa.gov - - [03/Aug/1995:04:36:13 -0400] \"GET /ksc.html HTTP/1.0\" 200 7280"
+  ]
+ },
+ "aug_grep_n_03Aug_first": {
+  "how": "grep -n '03/Aug/1995' | head -n 1",
+  "unit": "line number",
+  "value": 33997
+ },
+ "aug_gz_bytes": {
+  "how": "len of the .gz fetched from https://ita.ee.lbl.gov/traces/NASA_access_log_Aug95.gz",
+  "unit": "bytes",
+  "value": 16633316
+ },
+ "aug_gz_sha256": {
+  "how": "SHA-256 of the .gz",
+  "unit": "hex",
+  "value": "14995aed0ba4558ab832613ebea9a3ef2d87cb4297fc67f5694e0032bbb6b788"
+ },
+ "aug_hours_missing": {
+  "how": "744 - rows",
+  "unit": "hours",
+  "value": 37
+ },
+ "aug_hours_per_day_not24": {
+  "how": "days with fewer than 24 hours with a line",
+  "unit": "hours",
+  "value": {
+   "01": 15,
+   "03": 20
+  }
+ },
+ "aug_requests": {
+  "how": "wc -l",
+  "unit": "lines",
+  "value": 1569898
+ },
+ "aug_rows_day": {
+  "how": "tally by day",
+  "unit": "rows",
+  "value": 30
+ },
+ "aug_rows_day_hour": {
+  "how": "tally by day and hour",
+  "unit": "rows",
+  "value": 707
+ },
+ "aug_sha256": {
+  "how": "SHA-256 unpacked",
+  "unit": "hex",
+  "value": "c656a5665fcf9c8442bc9e09762de1411f1b97e7bbee65803c6738cdde4cf302"
+ },
+ "aug_uniq_pipeline_not24": {
+  "how": "cut -c2-15 | uniq | cut -c1-2 | uniq -c, rows not 24",
+  "unit": "hours",
+  "value": {
+   "01": 15,
+   "03": 20
+  }
+ },
+ "aug_uniq_pipeline_rows": {
+  "how": "rows of that pipeline",
+  "unit": "rows",
+  "value": 30
+ },
+ "awk_nf_min_max": {
+  "how": "NF as awk splits (runs of spaces and tabs) over the requests",
+  "unit": "fields",
+  "value": [
+   8,
+   56
+  ]
+ },
+ "awk_nf_piece": {
+  "how": "NF of the piece",
+  "unit": "fields",
+  "value": 1
+ },
+ "awk_not_dash_lines": {
+  "how": "awk '$NF != \"-\"' | wc -l (the piece included)",
+  "unit": "lines",
+  "value": 1871989
+ },
+ "awk_status_404": {
+  "how": "awk '$(NF-1) == 404' | wc -l",
+  "unit": "lines",
+  "value": 10845
+ },
+ "bits_per_byte_values": {
+  "how": "2^8",
+  "unit": "values",
+  "value": 256
+ },
+ "busiest_hour_over_mean": {
+  "how": "14 926 / mean hour",
+  "unit": "",
+  "value": 5.2
+ },
+ "bytes_div_87": {
+  "how": "file bytes / 87, rounded: lines if every line were as long as line 1",
+  "unit": "lines",
+  "value": 2359108
+ },
+ "bytes_per_request_mean": {
+  "how": "file bytes / requests",
+  "unit": "bytes",
+  "value": 108.5
+ },
+ "bytes_sent_mean_all": {
+  "how": "sum / 1 891 714 requests",
+  "unit": "bytes",
+  "value": 20456
+ },
+ "bytes_sent_mean_with_size": {
+  "how": "sum / requests with a size",
+  "unit": "bytes",
+  "value": 20671
+ },
+ "bytes_sent_sum": {
+  "how": "awk '{s += $NF} END {print s}' (- and the piece add 0)",
+  "unit": "bytes",
+  "value": 38695973491
+ },
+ "colon_host_distinct": {
+  "how": "distinct such host fields (count only)",
+  "unit": "hosts",
+  "value": 4
+ },
+ "colon_host_lines": {
+  "how": "requests whose host field holds a colon (no host printed)",
+  "unit": "lines",
+  "value": 40
+ },
+ "cut_colon_hour14": {
+  "how": "hour 14 under that cut",
+  "unit": "lines",
+  "value": 122479
+ },
+ "cut_colon_hours_losing": {
+  "how": "hours whose count drops when the whole line is cut at colons",
+  "unit": "lines",
+  "value": {
+   "12": 6,
+   "16": 12,
+   "19": 22
+  }
+ },
+ "cut_f4_head2": {
+  "how": "cut -d' ' -f4 | head -n 2",
+  "unit": "text",
+  "value": [
+   "[01/Jul/1995:00:00:01",
+   "[01/Jul/1995:00:00:06"
+  ]
+ },
+ "cut_f4_lines": {
+  "how": "cut -d' ' -f4 | wc -l",
+  "unit": "lines",
+  "value": 1891715
+ },
+ "cut_hour_head2": {
+  "how": "... | cut -d: -f2 | head -n 2",
+  "unit": "text",
+  "value": [
+   "00",
+   "00"
+  ]
+ },
+ "cut_hour_sort_tail2": {
+  "how": "... | cut -d: -f2 | sort | tail -n 2",
+  "unit": "text",
+  "value": [
+   "23",
+   "alyssa.p"
+  ]
+ },
+ "day13_as_written_utc": {
+  "how": "requests of 13 July, as written and by UTC day",
+  "unit": "requests",
+  "value": [
+   134203,
+   137071
+  ]
+ },
+ "day_hour_sortn_tail3": {
+  "how": "cut -c2-15 | sort | uniq -c | sort -n | tail -n 3",
+  "unit": "[count, key]",
+  "value": [
+   [
+    10214,
+    "13/Jul/1995:10"
+   ],
+   [
+    11567,
+    "13/Jul/1995:08"
+   ],
+   [
+    14926,
+    "13/Jul/1995:09"
+   ]
+  ]
+ },
+ "day_max": {
+  "how": "busiest day",
+  "unit": "[count, day of July]",
+  "value": [
+   134203,
+   13
+  ]
+ },
+ "day_sortn_tail2": {
+  "how": "cut -c2-3 | sort | uniq -c | sort -n | tail -n 2",
+  "unit": "[count, key]",
+  "value": [
+   [
+    100960,
+    "06"
+   ],
+   [
+    134203,
+    "13"
+   ]
+  ]
+ },
+ "days_with_requests": {
+  "how": "rows of the tally by day that are days",
+  "unit": "days",
+  "value": 28
+ },
+ "fields23_dash_requests": {
+  "how": "requests with fields 2 and 3 both -",
+  "unit": "lines",
+  "value": 1891714
+ },
+ "fields_200_6245_bytes": {
+  "how": "bytes of the last two fields of line 1",
+  "unit": "byte values",
+  "value": [
+   50,
+   48,
+   48,
+   32,
+   54,
+   50,
+   52,
+   53
+  ]
+ },
+ "fields_200_6245_hex": {
+  "how": "the same in hexadecimal",
+  "unit": "hex",
+  "value": "32 30 30 20 36 32 34 35"
+ },
+ "fields_200_6245_sum": {
+  "how": "sum and divmod 256",
+  "unit": "[sum, whole 256s, remainder]",
+  "value": [
+   387,
+   1,
+   131
+  ]
+ },
+ "grep_c": {
+  "how": "grep -c PATTERN (fixed text) over the lines read; grep exits 1 when the count is 0",
+  "unit": "lines",
+  "value": {
+   "\" 404 ": 10845,
+   "''": 1891715,
+   "-v GET": 4069,
+   "13/Jul/1995:09": 14926,
+   "13/Jul/1995:09:49": 405,
+   "31/Jul/1995": 0,
+   "404": 16045
+  }
+ },
+ "grep_c_13Jul_09": {
+  "how": "grep -c '13/Jul/1995:09'",
+  "unit": "lines",
+  "value": 14926
+ },
+ "grep_twelve_counts": {
+  "how": "matches among the twelve lines",
+  "unit": "lines",
+  "value": {
+   "\" 404 ": 1,
+   "-v GET": 3,
+   "13/Jul/1995:09": 3,
+   "404": 2
+  }
+ },
+ "grep_v_get_breakdown": {
+  "how": "lines without GET by what the request starts with",
+  "unit": "lines",
+  "value": {
+   "HEAD": 3952,
+   "POST": 111,
+   "no method": 5,
+   "piece": 1
+  }
+ },
+ "hour_fewest": {
+  "how": "smallest hourly count and its hour",
+  "unit": "[count, key]",
+  "value": [
+   316,
+   "18/Jul/1995:04"
+  ]
+ },
+ "hour_mean": {
+  "how": "requests / hours with requests",
+  "unit": "requests per hour",
+  "value": 2857.6
+ },
+ "hour_median": {
+  "how": "median of the 662 hourly counts",
+  "unit": "requests per hour",
+  "value": 2448.5
+ },
+ "hour_of_day_counts_00_23": {
+  "how": "the 24 rows that are hours, 00 to 23",
+  "unit": "requests",
+  "value": [
+   62450,
+   53066,
+   45297,
+   37398,
+   32234,
+   31919,
+   35253,
+   54017,
+   83750,
+   99969,
+   105507,
+   115720,
+   122085,
+   120814,
+   122479,
+   121200,
+   118037,
+   97609,
+   79282,
+   71776,
+   69809,
+   71922,
+   70759,
+   69362
+  ]
+ },
+ "hour_of_day_max": {
+  "how": "largest row of the tally by hour of the day",
+  "unit": "[count, key]",
+  "value": [
+   122479,
+   "14"
+  ]
+ },
+ "hour_of_day_plain_sort_last": {
+  "how": "uniq -c lines (GNU padding %7d) sorted as text: the last line; equals sort -n when counts are padded",
+  "unit": "text",
+  "value": "122479 14"
+ },
+ "hour_of_day_sortn_tail3": {
+  "how": "... | uniq -c | sort -n | tail -n 3",
+  "unit": "[count, key]",
+  "value": [
+   [
+    121200,
+    "15"
+   ],
+   [
+    122085,
+    "12"
+   ],
+   [
+    122479,
+    "14"
+   ]
+  ]
+ },
+ "hour_of_day_sum": {
+  "how": "sum of the 24 rows",
+  "unit": "requests",
+  "value": 1891714
+ },
+ "hours_27x24p14": {
+  "how": "arithmetic",
+  "unit": "hours",
+  "value": 662
+ },
+ "hours_in_span": {
+  "how": "hours from 1 July 00:00 to 28 July 13:00 inclusive = 27 x 24 + 14",
+  "unit": "hours",
+  "value": 662
+ },
+ "hours_top6": {
+  "how": "six largest hours of the file",
+  "unit": "[count, key]",
+  "value": [
+   [
+    14926,
+    "13/Jul/1995:09"
+   ],
+   [
+    11567,
+    "13/Jul/1995:08"
+   ],
+   [
+    10214,
+    "13/Jul/1995:10"
+   ],
+   [
+    9748,
+    "13/Jul/1995:11"
+   ],
+   [
+    8533,
+    "13/Jul/1995:12"
+   ],
+   [
+    8034,
+    "05/Jul/1995:14"
+   ]
+  ]
+ },
+ "hours_with_requests": {
+  "how": "rows of the tally by day and hour that are hours",
+  "unit": "hours",
+  "value": 662
+ },
+ "jul_blocks_4096": {
+  "how": "divmod(bytes, 4096)",
+  "unit": "[blocks, rest]",
+  "value": [
+   50108,
+   0
+  ]
+ },
+ "jul_bytes": {
+  "how": "wc -c of the unpacked file",
+  "unit": "bytes",
+  "value": 205242368
+ },
+ "jul_bytes_sum": {
+  "how": "sum of all byte values of the unpacked file",
+  "unit": "",
+  "value": 14576371463
+ },
+ "jul_bytes_sum_mod256": {
+  "how": "that sum mod 256",
+  "unit": "",
+  "value": 7
+ },
+ "jul_first_time": {
+  "how": "field 4 of line 1",
+  "unit": "text",
+  "value": "[01/Jul/1995:00:00:01"
+ },
+ "jul_gz_bytes": {
+  "how": "len of the .gz fetched from https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz",
+  "unit": "bytes",
+  "value": 20676672
+ },
+ "jul_gz_crc32": {
+  "how": "CRC-32 in the gzip trailer (gzip -lv), equal to zlib.crc32 of the unpacked bytes",
+  "unit": "hex",
+  "value": "6656c0d8"
+ },
+ "jul_gz_sha256": {
+  "how": "SHA-256 of the .gz",
+  "unit": "hex",
+  "value": "199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488"
+ },
+ "jul_gz_tail8_xxd": {
+  "how": "tail -c 8 jul95.log.gz | xxd: CRC-32 then size, each lowest byte first",
+  "unit": "text",
+  "value": "00000000: d8c0 5666 00c0 3b0c                      ..Vf..;."
+ },
+ "jul_high_byte_lines": {
+  "how": "lines holding a byte above 127",
+  "unit": "lines",
+  "value": 8
+ },
+ "jul_last_time": {
+  "how": "field 4 of the last whole line",
+  "unit": "text",
+  "value": "[28/Jul/1995:13:32:25"
+ },
+ "jul_last_whole_line": {
+  "how": "tail -n 2 | head -n 1",
+  "unit": "text",
+  "value": "tornado.umd.edu - - [28/Jul/1995:13:32:25 -0400] \"GET /shuttle/missions/sts-74/sts-74-patch-small.gif HTTP/1.0\" 200 5494"
+ },
+ "jul_line1": {
+  "how": "head -n 1",
+  "unit": "text",
+  "value": "199.72.81.55 - - [01/Jul/1995:00:00:01 -0400] \"GET /history/apollo/ HTTP/1.0\" 200 6245"
+ },
+ "jul_line2": {
+  "how": "line 2",
+  "unit": "text",
+  "value": "unicomp6.unicomp.net - - [01/Jul/1995:00:00:06 -0400] \"GET /shuttle/countdown/ HTTP/1.0\" 200 3985"
+ },
+ "jul_lines_read": {
+  "how": "lines a line reader receives (grep -c '', cut | wc -l): the 0A-ended lines and the piece",
+  "unit": "lines",
+  "value": 1891715
+ },
+ "jul_piece": {
+  "how": "bytes after the last 0A",
+  "unit": "text",
+  "value": "alyssa.p"
+ },
+ "jul_piece_bytes": {
+  "how": "length of the piece",
+  "unit": "bytes",
+  "value": 8
+ },
+ "jul_requests": {
+  "how": "count of byte 0A (wc -l)",
+  "unit": "lines",
+  "value": 1891714
+ },
+ "jul_sha256": {
+  "how": "SHA-256 of the unpacked file",
+  "unit": "hex",
+  "value": "96551161b5bdcaacbc3c17fa108191c478fb35dfe87895c16e34a8f6552bf29a"
+ },
+ "jul_tail12_xxd": {
+  "how": "tail -c 12 jul95.log | xxd",
+  "unit": "text",
+  "value": "00000000: 3439 340a 616c 7973 7361 2e70            494.alyssa.p"
+ },
+ "last_field_not_digits_or_dash": {
+  "how": "last fields that are neither digits nor - (the piece)",
+  "unit": "lines",
+  "value": 1
+ },
+ "last_field_sort_tail3": {
+  "how": "awk '{print $NF}' | sort | tail -n 3",
+  "unit": "text",
+  "value": [
+   "999424",
+   "99981",
+   "alyssa.p"
+  ]
+ },
+ "last_field_sortn_head1": {
+  "how": "... | sort -n | head -n 1",
+  "unit": "text",
+  "value": "-"
+ },
+ "last_field_sortn_tail1": {
+  "how": "... | sort -n | tail -n 1",
+  "unit": "text",
+  "value": "6823936"
+ },
+ "line1_bytes": {
+  "how": "line 1 with its 0A",
+  "unit": "bytes",
+  "value": 87
+ },
+ "line1_chars": {
+  "how": "length of line 1 without its 0A",
+  "unit": "characters",
+  "value": 86
+ },
+ "line1_divmod256": {
+  "how": "divmod(sum, 256)",
+  "unit": "[whole 256s, remainder]",
+  "value": [
+   20,
+   210
+  ]
+ },
+ "line1_mod256_hex": {
+  "how": "the remainder in hexadecimal",
+  "unit": "hex",
+  "value": "d2"
+ },
+ "line1_sum": {
+  "how": "sum of the 87 bytes, 0A included",
+  "unit": "",
+  "value": 5330
+ },
+ "line1_sum_6246": {
+  "how": "line 1 with 6245 -> 6246",
+  "unit": "[sum, whole 256s, remainder]",
+  "value": [
+   5331,
+   20,
+   211
+  ]
+ },
+ "line1_sum_6254": {
+  "how": "line 1 with 6245 -> 6254",
+  "unit": "[sum, whole 256s, remainder]",
+  "value": [
+   5330,
+   20,
+   210
+  ]
+ },
+ "machine_expected_line_output": {
+  "how": "awk '{print $4}' | cut -d: -f2 | sort | uniq -c | sort -nr | head -1",
+  "unit": "[count, key]",
+  "value": [
+   122479,
+   "14"
+  ]
+ },
+ "machine_expected_line_rows": {
+  "how": "rows of that tally (the piece gives an empty key)",
+  "unit": "rows",
+  "value": 25
+ },
+ "minute_sortn_tail3": {
+  "how": "... | sort -n | tail -n 3",
+  "unit": "[count, key]",
+  "value": [
+   [
+    337,
+    "13/Jul/1995:09:13"
+   ],
+   [
+    342,
+    "13/Jul/1995:09:34"
+   ],
+   [
+    405,
+    "13/Jul/1995:09:49"
+   ]
+  ]
+ },
+ "minutes_in_span": {
+  "how": "1 July 00:00 to 28 July 13:32 inclusive = 27 x 1440 + 813",
+  "unit": "minutes",
+  "value": 39693
+ },
+ "minutes_without_request": {
+  "how": "span minus minutes in the tally",
+  "unit": "minutes",
+  "value": 162
+ },
+ "no_method_requests": {
+  "how": "requests whose quoted request starts with no GET, HEAD or POST",
+  "unit": "requests",
+  "value": 5
+ },
+ "no_method_status": {
+  "how": "their statuses",
+  "unit": "status",
+  "value": [
+   "400"
+  ]
+ },
+ "obs_curl_404": {
+  "command": "curl -fsS -o /dev/null https://ita.ee.lbl.gov/traces/NASA_access_log_Jul96.gz; echo $?",
+  "how": "observed on 17 Dec 2026 on this workstation (Linux, WSL2), recorded, not recomputed by this script",
+  "unit": "",
+  "value": {
+   "exit": 22,
+   "message": "curl: (22) The requested URL returned error: 404"
+  }
+ },
+ "obs_grep_implementations": {
+  "command": "grep -c -v GET jul95.log under LC_ALL=C; the brief's 4069 is GNU grep's (and this script's) count",
+  "how": "observed on 17 Dec 2026 on this workstation (Linux, WSL2), recorded, not recomputed by this script",
+  "unit": "lines",
+  "value": {
+   "GNU grep 3.11": 4069,
+   "ugrep 7.8.4": 4068
+  }
+ },
+ "obs_tally_seconds": {
+  "command": "cut -d' ' -f4 jul95.log | cut -c2-15 | sort | uniq -c | sort -n  (GNU coreutils 9.5, 16 cores; outputs identical under both locales)",
+  "how": "observed on 17 Dec 2026 on this workstation (Linux, WSL2), recorded, not recomputed by this script",
+  "unit": "s (two runs each)",
+  "value": {
+   "LC_ALL=C": [
+    0.39,
+    0.39
+   ],
+   "LC_ALL=en_US.utf8": [
+    1.1,
+    1.14
+   ]
+  }
+ },
+ "piece_rows": {
+  "how": "the key the piece becomes under each cut",
+  "unit": "text",
+  "value": {
+   "day": "ly",
+   "day_hour": "lyssa.p",
+   "hour_of_day": "alyssa.p",
+   "minute": "lyssa.p"
+  }
+ },
+ "pub_archive_credit": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "The logs was collected by Jim Dumoulin of the Kennedy Space Center, and contributed by Martin Arlitt ( ... ) and Carey Williamson ( ... ) of the University of Saskatchewan.",
+  "source": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
+  "unit": "text",
+  "value": "Jim Dumoulin (KSC); Martin Arlitt and Carey Williamson (U. Saskatchewan)"
+ },
+ "pub_archive_erin": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "Note that from 01/Aug/1995:14:52:01 until 03/Aug/1995:04:36:13 there are no accesses recorded, as the Web server was shut down, due to Hurricane Erin.",
+  "source": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
+  "unit": "text",
+  "value": "01/Aug/1995:14:52:01 - 03/Aug/1995:04:36:13"
+ },
+ "pub_archive_files": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "Jul 01 to Jul 31, ASCII format, 20.7 MB gzip compressed , 205.2 MB uncompressed, and Aug 04 to Aug 31, ASCII format, 21.8 MB gzip compressed , 167.8 MB uncompressed.",
+  "source": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
+  "unit": "text",
+  "value": "Jul 01 to Jul 31, ASCII format, 20.7 MB gzip compressed, 205.2 MB uncompressed; Aug 04 to Aug 31, ASCII format, 21.8 MB gzip compressed, 167.8 MB uncompressed"
+ },
+ "pub_archive_measurement": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "The first log was collected from 00:00:00 July 1, 1995 through 23:59:59 July 31, 1995, a total of 31 days. The second log was collected from 00:00:00 August 1, 1995 through 23:59:59 Agust 31, 1995, a total of 7 days.",
+  "source": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
+  "unit": "text",
+  "value": "31 days; 7 days"
+ },
+ "pub_archive_terms": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "The traces may be freely redistributed. / Please do not however attempt any analysis beyond general traffic patterns.",
+  "source": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
+  "unit": "text",
+  "value": "\"The traces may be freely redistributed.\" and \"Please do not however attempt any analysis beyond general traffic patterns.\" (https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html, read 17 Dec 2026)"
+ },
+ "pub_archive_timestamp": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "timestamp in the format \"DAY MON DD HH:MM:SS YYYY\", ... The timezone is -0400.",
+  "source": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
+  "unit": "text",
+  "value": "DAY MON DD HH:MM:SS YYYY"
+ },
+ "pub_archive_total": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "In this two week period there were 3,461,612 requests.",
+  "source": "https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html",
+  "unit": "requests",
+  "value": 3461612
+ },
+ "pub_cern_batch_quickstart": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "To most people, that means logging into lxplus.cern.ch | executable = hello_world.sh | output = output/hello.$(ClusterId).$(ProcId).out | error = error/hello.$(ClusterId).$(ProcId).err | output: where the STDOUT of the command or script should be written to. | $ condor_submit hello.sub",
+  "source": "https://batchdocs.web.cern.ch/local/quick.html",
+  "unit": "text",
+  "value": "lxplus.cern.ch; executable/output/error lines"
+ },
+ "pub_mcilroy_memo": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "We should have some ways of coupling programs like garden hose--screw in another segment when it becomes necessary to massage data in another way. ... K. D. McIlroy Oct. 11 1964",
+  "source": "https://thocp.callapple.org/biographies/papers/pipeline_mcIllroy.htm (transcription of the scanned page; Ritchie's copy at nokia.com/bell-labs answered 403 on 17 Dec 2026)",
+  "unit": "date",
+  "value": "11 Oct 1964"
+ },
+ "pub_pipes_editions": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "The appearance of pipes elevated standard-in-standard-out design to the status of a 'philosophy' (v3). ... Thompson proposed the appealing infix |. Thus naturalized, pipelines became describable in just four sentences in v4.",
+  "source": "https://www.cs.dartmouth.edu/~doug/reader.pdf (M. D. McIlroy, A Research UNIX Reader)",
+  "unit": "text",
+  "value": "pipes v3, the sign | by v4"
+ },
+ "pub_pipes_year_ritchie": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "Pipes appeared in Unix in 1972, well after the PDP-11 version of the system was in operation, at the suggestion (or perhaps insistence) of M. D. McIlroy",
+  "source": "https://www.read.seas.harvard.edu/~kohler/class/aosref/ritchie84evolution.pdf (D. M. Ritchie, The Evolution of the Unix Time-sharing System)",
+  "unit": "year",
+  "value": 1972
+ },
+ "pub_sts70_launch": {
+  "how": "published, opened 17 Dec 2026",
+  "quote": "Launched: July 13, 1995 at 9:41:55.078 a.m. EDT",
+  "source": "https://www.nasa.gov/mission/sts-70/",
+  "unit": "local time",
+  "value": "1995-07-13 09:41:55.078 EDT"
+ },
+ "request_len_min_max_with_0A": {
+  "how": "the same with the 0A",
+  "unit": "bytes",
+  "value": [
+   62,
+   390
+  ]
+ },
+ "request_len_min_max_without_0A": {
+  "how": "shortest and longest request, line end not counted",
+  "unit": "bytes",
+  "value": [
+   61,
+   389
+  ]
+ },
+ "requests_per_day_1_28": {
+  "how": "tally by day, 1 to 28 July",
+  "unit": "requests",
+  "value": [
+   64714,
+   60265,
+   89584,
+   70452,
+   94575,
+   100960,
+   87233,
+   38867,
+   35272,
+   72860,
+   80407,
+   92536,
+   134203,
+   84103,
+   45532,
+   47854,
+   74981,
+   64282,
+   72738,
+   66593,
+   64629,
+   35267,
+   39199,
+   64259,
+   62699,
+   58849,
+   61680,
+   27121
+  ]
+ },
+ "requests_with_size": {
+  "how": "requests whose last field is not -",
+  "unit": "requests",
+  "value": 1871988
+ },
+ "rows_404_per_day": {
+  "how": "grep '\" 404 ' | cut -d' ' -f4 | cut -c2-3 | sort | uniq -c | wc -l",
+  "unit": "rows",
+  "value": 28
+ },
+ "rows_cut_colon_whole_line": {
+  "how": "cut -d: -f2 on the whole line | sort | uniq -c",
+  "unit": "rows",
+  "value": 29
+ },
+ "rows_day": {
+  "how": "rows of cut -c2-3 | sort | uniq -c",
+  "unit": "rows",
+  "value": 29
+ },
+ "rows_day_hour": {
+  "how": "rows of cut -c2-15 | sort | uniq -c",
+  "unit": "rows",
+  "value": 663
+ },
+ "rows_hour_of_day": {
+  "how": "rows of the tally by hour of the day",
+  "unit": "rows",
+  "value": 25
+ },
+ "rows_minute": {
+  "how": "cut -c2-18 | sort | uniq -c | wc -l",
+  "unit": "rows",
+  "value": 39532
+ },
+ "rows_nosort": {
+  "how": "uniq -c without sort: runs of equal neighbours",
+  "unit": "rows",
+  "value": {
+   "day": 29,
+   "day_hour": 663,
+   "hour_of_day": 663
+  }
+ },
+ "sha256_bits": {
+  "how": "64 hexadecimal digits x 4 bits",
+  "unit": "bits",
+  "value": 256
+ },
+ "six_lowest_whole_days": {
+  "how": "six smallest of the whole days 1-27 July",
+  "unit": "[day, weekday, requests]",
+  "value": [
+   [
+    8,
+    "Sat",
+    38867
+   ],
+   [
+    9,
+    "Sun",
+    35272
+   ],
+   [
+    15,
+    "Sat",
+    45532
+   ],
+   [
+    16,
+    "Sun",
+    47854
+   ],
+   [
+    22,
+    "Sat",
+    35267
+   ],
+   [
+    23,
+    "Sun",
+    39199
+   ]
+  ]
+ },
+ "size_dash_by_status": {
+  "how": "status of those requests",
+  "unit": "requests",
+  "value": {
+   "200": 83,
+   "302": 8726,
+   "400": 5,
+   "403": 54,
+   "404": 10844,
+   "501": 14
+  }
+ },
+ "size_dash_pct": {
+  "how": "the same in percent",
+  "unit": "%",
+  "value": 1.04
+ },
+ "size_dash_requests": {
+  "how": "awk '$NF == \"-\"' | wc -l",
+  "unit": "requests",
+  "value": 19726
+ },
+ "size_dash_share": {
+  "how": "19 726 / 1 891 714",
+  "unit": "",
+  "value": 0.0104
+ },
+ "slip_pool": {
+  "how": "requests of 13 July 08:00-10:59",
+  "unit": "requests",
+  "value": 36707
+ },
+ "slips": {
+  "how": "every 1529th of them from the 765th",
+  "unit": "[slips, first line numbers..., last]",
+  "value": [
+   24,
+   [
+    915229,
+    916758,
+    950396
+   ]
+  ]
+ },
+ "slips_by_hour": {
+  "how": "tally of the 24 slips",
+  "unit": "slips",
+  "value": {
+   "08": 8,
+   "09": 9,
+   "10": 7
+  }
+ },
+ "space_fields_max": {
+  "how": "fields when every single space separates (cut -d' ')",
+  "unit": "fields",
+  "value": 59
+ },
+ "sum_404": {
+  "how": "sum of the bytes of 404 (52 + 48 + 52)",
+  "unit": "",
+  "value": 152
+ },
+ "tally_hour_of_day": {
+  "how": "cut -d' ' -f4 | cut -d: -f2 | sort | uniq -c",
+  "unit": "[count, key]",
+  "value": [
+   [
+    62450,
+    "00"
+   ],
+   [
+    53066,
+    "01"
+   ],
+   [
+    45297,
+    "02"
+   ],
+   [
+    37398,
+    "03"
+   ],
+   [
+    32234,
+    "04"
+   ],
+   [
+    31919,
+    "05"
+   ],
+   [
+    35253,
+    "06"
+   ],
+   [
+    54017,
+    "07"
+   ],
+   [
+    83750,
+    "08"
+   ],
+   [
+    99969,
+    "09"
+   ],
+   [
+    105507,
+    "10"
+   ],
+   [
+    115720,
+    "11"
+   ],
+   [
+    122085,
+    "12"
+   ],
+   [
+    120814,
+    "13"
+   ],
+   [
+    122479,
+    "14"
+   ],
+   [
+    121200,
+    "15"
+   ],
+   [
+    118037,
+    "16"
+   ],
+   [
+    97609,
+    "17"
+   ],
+   [
+    79282,
+    "18"
+   ],
+   [
+    71776,
+    "19"
+   ],
+   [
+    69809,
+    "20"
+   ],
+   [
+    71922,
+    "21"
+   ],
+   [
+    70759,
+    "22"
+   ],
+   [
+    69362,
+    "23"
+   ],
+   [
+    1,
+    "alyssa.p"
+   ]
+  ]
+ },
+ "tally_status_sortn": {
+  "how": "awk '{print $(NF-1)}' | sort | uniq -c | sort -n",
+  "unit": "[count, key]",
+  "value": [
+   [
+    1,
+    "alyssa.p"
+   ],
+   [
+    5,
+    "400"
+   ],
+   [
+    14,
+    "501"
+   ],
+   [
+    54,
+    "403"
+   ],
+   [
+    62,
+    "500"
+   ],
+   [
+    10845,
+    "404"
+   ],
+   [
+    46573,
+    "302"
+   ],
+   [
+    132627,
+    "304"
+   ],
+   [
+    1701534,
+    "200"
+   ]
+  ]
+ },
+ "ten_lines_bytes": {
+  "how": "wc -c of the first ten lines",
+  "unit": "bytes",
+  "value": 1009
+ },
+ "ten_lines_bytes_crlf": {
+  "how": "the same with CRLF line ends",
+  "unit": "bytes",
+  "value": 1019
+ },
+ "ten_lines_sha256": {
+  "how": "shasum -a 256 ten.log",
+  "unit": "hex",
+  "value": "ea1a8daade33df6047298752bec719b3498f2a0b7988117412c45703b50aca74"
+ },
+ "ten_lines_status_tally": {
+  "how": "cut -d' ' -f9 ten.log | sort | uniq -c",
+  "unit": "[count, key]",
+  "value": [
+   [
+    8,
+    "200"
+   ],
+   [
+    2,
+    "304"
+   ]
+  ]
+ },
+ "timefield_example": {
+  "how": "the time field of 13 July 09:41:55, cut by colons and by characters",
+  "unit": "text",
+  "value": {
+   "c14_15": "09",
+   "c2_15": "13/Jul/1995:09",
+   "c2_18": "13/Jul/1995:09:41",
+   "c2_3": "13",
+   "chars": 21,
+   "colon_fields": [
+    "[13/Jul/1995",
+    "09",
+    "41",
+    "55"
+   ],
+   "text": "[13/Jul/1995:09:41:55"
+  }
+ },
+ "twelve_requests_dash": {
+  "how": "requests among the twelve whose size is -",
+  "unit": "[part, whole, share]",
+  "value": [
+   2,
+   11,
+   0.18
+  ]
+ },
+ "utc_day_hour_max": {
+  "how": "largest hour in UTC",
+  "unit": "[count, key]",
+  "value": [
+   14926,
+   "13/Jul/1995:13"
+  ]
+ },
+ "utc_day_rows": {
+  "how": "days in UTC (the piece not included)",
+  "unit": "rows",
+  "value": 28
+ },
+ "utc_example_2130": {
+  "how": "12 July 21:30 + 4 h",
+  "unit": "UTC",
+  "value": "13/Jul 01:30"
+ },
+ "utc_example_launch": {
+  "how": "09:41:55 + 4 h",
+  "unit": "UTC",
+  "value": "13:41:55"
+ },
+ "utc_hour_of_day_max": {
+  "how": "tally by hour of the day after adding 4 h",
+  "unit": "[count, key]",
+  "value": [
+   122479,
+   "18"
+  ]
+ },
+ "weekday_1jul_13jul": {
+  "how": "calendar",
+  "unit": "",
+  "value": [
+   "Saturday",
+   "Thursday"
+  ]
+ },
+ "zone_minus0400_requests": {
+  "how": "requests with field 5 (space-split) = -0400]",
+  "unit": "lines",
+  "value": 1891714
+ }
+}

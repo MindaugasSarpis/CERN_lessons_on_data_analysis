@@ -1,0 +1,1320 @@
+{
+ "meta": {
+  "week": "P12 · Reproducible Workflows and Tests",
+  "script": "figures/src/data2027/p12_12_reproducible_workflows_and_tests.py",
+  "downloaded": "2026-12-17",
+  "python": "3.12 or later (sum with Neumaier summation)",
+  "note": "values are full floats; the slides round them (see docs/research/2027/P12-numbers.md)"
+ },
+ "datasets": {
+  "gistemp": {
+   "address": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+   "cache": "gistemp/GLB.Ts+dSST.csv",
+   "bytes": 12890,
+   "lines": 149,
+   "sha256": "013cf13e48b738c7a15e702c780d85bcc35bb16903e3ad98e88c74850d739b6a"
+  },
+  "hadcrut_monthly": {
+   "address": "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv",
+   "cache": "hadcrut/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv",
+   "bytes": 89673,
+   "lines": 2122,
+   "sha256": "0374543a368f896c2d9da3ef03630aba1f3b7126fbe6d98f164128456e4ab922"
+  },
+  "hadcrut_annual": {
+   "address": "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.annual.csv",
+   "cache": "hadcrut/HadCRUT.5.2.0.0.analysis.summary_series.global.annual.csv",
+   "bytes": 7047,
+   "lines": 178,
+   "sha256": "ef11ff5df760d5b80a80704379c055e0870e3a4d65aa1b840417ad514ead597c"
+  },
+  "hadcrut_5020": {
+   "address": "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.0.2.0/analysis/diagnostics/HadCRUT.5.0.2.0.analysis.summary_series.global.monthly.csv",
+   "cache": "hadcrut/HadCRUT.5.0.2.0.analysis.summary_series.global.monthly.csv",
+   "bytes": 88951,
+   "lines": 2103,
+   "sha256": "75673adde85c4a3a52c8bd987d4ff643c6fc4fc3174a6168ace10dc1b5a70a99"
+  },
+  "hadcrut_5100": {
+   "address": "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.1.0.0/analysis/diagnostics/HadCRUT.5.1.0.0.analysis.summary_series.global.monthly.csv",
+   "cache": "hadcrut/HadCRUT.5.1.0.0.analysis.summary_series.global.monthly.csv",
+   "bytes": 89575,
+   "lines": 2120,
+   "sha256": "1cb8d36b1cf0a210a45476477e61c855555e0413f72f75dbc70b5d0c04ebacca"
+  },
+  "mpl_files": {
+   "address": "https://api.anaconda.org/package/conda-forge/matplotlib-base/files",
+   "cache": "conda/conda-forge_matplotlib-base.files.json",
+   "bytes": 7988919,
+   "lines": 322458,
+   "sha256": "133d4a2e8c2fdaa81d9f7f82a11c2243b2a044e450d054d8679e1547604b6c6a"
+  },
+  "python_files": {
+   "address": "https://api.anaconda.org/package/conda-forge/python/files",
+   "cache": "conda/conda-forge_python.files.json",
+   "bytes": 9593828,
+   "lines": 352876,
+   "sha256": "01226bc75d329d4d530e88b752d4420c6b78d38315eb6bdc1e804a814776dd43"
+  },
+  "snakemake_files": {
+   "address": "https://api.anaconda.org/package/bioconda/snakemake-minimal/files",
+   "cache": "conda/bioconda_snakemake-minimal.files.json",
+   "bytes": 942686,
+   "lines": 39447,
+   "sha256": "f13991f1e6dd9d9189ade6bf5c5923424af68a834e5392044becad2997baa735"
+  },
+  "graphviz_files": {
+   "address": "https://api.anaconda.org/package/conda-forge/graphviz/files",
+   "cache": "conda/conda-forge_graphviz.files.json",
+   "bytes": 1018517,
+   "lines": 43616,
+   "sha256": "d6ca04345eb6d2d6bb951b88e5a90a1fd0b7c4dfbf9118346cd5e6fb72beb7df"
+  },
+  "solve_osx-arm64": {
+   "address": "CONDA_OVERRIDE_OSX=14.0 micromamba create --dry-run --json -y -n p12solvetest --override-channels -c conda-forge --platform osx-arm64 \"python=3.14\" \"matplotlib-base=3.11\"",
+   "cache": "conda/solve_osx-arm64.json",
+   "bytes": 147192,
+   "lines": 3451,
+   "sha256": "95b5a4daac3515936e40df70eafc71f4d47e03e12ee5ca76b7a19a08a553ed7a"
+  },
+  "solve_osx-64": {
+   "address": "CONDA_OVERRIDE_OSX=14.0 micromamba create --dry-run --json -y -n p12solvetest --override-channels -c conda-forge --platform osx-64 \"python=3.14\" \"matplotlib-base=3.11\"",
+   "cache": "conda/solve_osx-64.json",
+   "bytes": 146434,
+   "lines": 3451,
+   "sha256": "db8b522702312b8860c7d9e091cae02f4d8a1b5fa41387f5c7290e3dcb74a4d1"
+  },
+  "solve_win-64": {
+   "address": "CONDA_OVERRIDE_OSX=14.0 micromamba create --dry-run --json -y -n p12solvetest --override-channels -c conda-forge --platform win-64 \"python=3.14\" \"matplotlib-base=3.11\"",
+   "cache": "conda/solve_win-64.json",
+   "bytes": 156175,
+   "lines": 3647,
+   "sha256": "137909c9a2582c38b19063443494e66da9a8850a5996fdb68980fcda6aaf794a"
+  },
+  "solve_linux-64": {
+   "address": "CONDA_OVERRIDE_OSX=14.0 micromamba create --dry-run --json -y -n p12solvetest --override-channels -c conda-forge --platform linux-64 \"python=3.14\" \"matplotlib-base=3.11\"",
+   "cache": "conda/solve_linux-64.json",
+   "bytes": 98482,
+   "lines": 2302,
+   "sha256": "b4b87fe802530f0eeef93c063e22f4a7e554c72b4be810a43cb6058a4a6e02d4"
+  },
+  "ghcnd_Reykjavik": {
+   "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/IC000004030.csv",
+   "cache": "ghcnd/IC000004030.csv",
+   "bytes": 3696725,
+   "lines": 29570,
+   "sha256": "14eaf892502546d93c9c97461c709eec7244910d20507b57f3eabc03f91b7b92"
+  },
+  "ghcnd_Helsinki": {
+   "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/FIE00142080.csv",
+   "cache": "ghcnd/FIE00142080.csv",
+   "bytes": 4042153,
+   "lines": 27031,
+   "sha256": "ad4ece4b95fea2d66b4e2e86bd0fb6d7366db0393018662b49a458c9728b9274"
+  },
+  "ghcnd_Tallinn": {
+   "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/EN000026038.csv",
+   "cache": "ghcnd/EN000026038.csv",
+   "bytes": 3982383,
+   "lines": 32402,
+   "sha256": "b85c6148c5612e0cd23562d85914f57bd2d03b363be40edf7c8fc9dd756b534f"
+  },
+  "ghcnd_Liepaja": {
+   "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LG000026406.csv",
+   "cache": "ghcnd/LG000026406.csv",
+   "bytes": 5618532,
+   "lines": 47397,
+   "sha256": "ba313ff643ad5fe160c2cd101155895abbb928c2c5c76195ca685ccfa776473d"
+  },
+  "ghcnd_Kaunas": {
+   "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026629.csv",
+   "cache": "ghcnd/LH000026629.csv",
+   "bytes": 4810808,
+   "lines": 39029,
+   "sha256": "27b2f140c8385c2d7e8cb27aef1f76b8159402bacb6eb96caaab90bff92751b4"
+  },
+  "ghcnd_Vilnius": {
+   "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv",
+   "cache": "ghcnd/LH000026730.csv",
+   "bytes": 6119696,
+   "lines": 51042,
+   "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071"
+  },
+  "ghcnd_Warsaw": {
+   "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/PLM00012375.csv",
+   "cache": "ghcnd/PLM00012375.csv",
+   "bytes": 2678522,
+   "lines": 23225,
+   "sha256": "aaacc889dec4bd0de8b8e66e3532466919b94dd5408348799e1a95a56cc962e8"
+  }
+ },
+ "numbers": {
+  "gistemp_lines": {
+   "value": 149,
+   "unit": "lines",
+   "how": "lines of GLB.Ts+dSST.csv (title, header, rows)"
+  },
+  "gistemp_title": {
+   "value": "Land-Ocean: Global Means",
+   "unit": "",
+   "how": "line 1 of the file, verbatim"
+  },
+  "gistemp_columns": {
+   "value": 19,
+   "unit": "columns",
+   "how": "fields of line 2: Year Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec J-D D-N DJF MAM JJA SON"
+  },
+  "gistemp_rows": {
+   "value": 147,
+   "unit": "rows",
+   "how": "data rows, years 1880-2026"
+  },
+  "gistemp_bytes": {
+   "value": 12890,
+   "unit": "bytes",
+   "how": "size of the file"
+  },
+  "gistemp_ascii_lf_only": {
+   "value": true,
+   "unit": "",
+   "how": "every byte ASCII, no CR"
+  },
+  "gistemp_star_cells": {
+   "value": 4,
+   "unit": "cells",
+   "how": "cells written *** : 1880 D-N; 1880 DJF; 2026 Dec; 2026 J-D"
+  },
+  "gistemp_years_kept": {
+   "value": 146,
+   "unit": "years",
+   "how": "years with a J-D value: 1880-2025"
+  },
+  "gistemp_years_dropped": {
+   "value": [
+    2026
+   ],
+   "unit": "",
+   "how": "years whose J-D is ***"
+  },
+  "gistemp_last_month": {
+   "value": "2026-11",
+   "unit": "",
+   "how": "last month with a value"
+  },
+  "gistemp_row_2024": {
+   "value": "2024,1.25,1.43,1.39,1.32,1.16,1.23,1.20,1.30,1.21,1.34,1.29,1.26,1.28,1.29,1.35,1.29,1.24,1.28",
+   "unit": "",
+   "how": "the row of 2024, verbatim"
+  },
+  "hadcrut_header": {
+   "value": "Time,Anomaly (deg C),Lower confidence limit (2.5%),Upper confidence limit (97.5%)",
+   "unit": "",
+   "how": "line 1 of the monthly file, verbatim"
+  },
+  "hadcrut_lines": {
+   "value": 2122,
+   "unit": "lines",
+   "how": "lines of the monthly file (header + months)"
+  },
+  "hadcrut_months": {
+   "value": 2121,
+   "unit": "months",
+   "how": "data rows, 1850-01 to 2026-09"
+  },
+  "hadcrut_bytes": {
+   "value": 89673,
+   "unit": "bytes",
+   "how": "size of the monthly file"
+  },
+  "hadcrut_ascii_lf_only": {
+   "value": true,
+   "unit": "",
+   "how": "every byte ASCII, no CR"
+  },
+  "hadcrut_row_2024_12": {
+   "value": "2024-12,1.1313747,1.0743006,1.1884487",
+   "unit": "",
+   "how": "the row of December 2024, verbatim"
+  },
+  "hadcrut_years_read": {
+   "value": 177,
+   "unit": "years",
+   "how": "1850-2026"
+  },
+  "hadcrut_years_kept": {
+   "value": 176,
+   "unit": "years",
+   "how": "years with 12 months: 1850-2025"
+  },
+  "hadcrut_years_dropped": {
+   "value": {
+    "2026": 9
+   },
+   "unit": "months",
+   "how": "years with fewer than 12 months, and their count of months"
+  },
+  "hadcrut_annual_lines": {
+   "value": 178,
+   "unit": "lines",
+   "how": "lines of the annual file"
+  },
+  "hadcrut_annual_bytes": {
+   "value": 7047,
+   "unit": "bytes",
+   "how": "size of the annual file"
+  },
+  "hadcrut_annual_years": {
+   "value": 177,
+   "unit": "years",
+   "how": "1850-2026"
+  },
+  "hadcrut_annual_2026": {
+   "value": 1.1261083,
+   "unit": "°C",
+   "how": "the annual file's value for 2026 (made from 9 months, no mark)"
+  },
+  "hadcrut_annual_vs_chain_max_diff": {
+   "value": 4.0833333270207106e-08,
+   "unit": "°C",
+   "how": "largest |annual file value - mean of the 12 monthly values|, 1880-2025"
+  },
+  "hadcrut_annual_limits_asymmetry_max": {
+   "value": 1.9999999989472883e-07,
+   "unit": "°C",
+   "how": "largest |(upper - value) - (value - lower)| of the annual file, 1880-2025"
+  },
+  "hadcrut_5020_last_month": {
+   "value": "2025-02",
+   "unit": "",
+   "how": "last row of hadcrut/HadCRUT.5.0.2.0.analysis.summary_series.global.monthly.csv"
+  },
+  "hadcrut_5100_last_month": {
+   "value": "2026-07",
+   "unit": "",
+   "how": "last row of hadcrut/HadCRUT.5.1.0.0.analysis.summary_series.global.monthly.csv"
+  },
+  "years_in_both": {
+   "value": 146,
+   "unit": "years",
+   "how": "1880-2025"
+  },
+  "gistemp_sum_1961_1990": {
+   "value": 2.99,
+   "unit": "°C",
+   "how": "sum of GISTEMP J-D, 1961-1990 (30 values)"
+  },
+  "gistemp_mean_1961_1990": {
+   "value": 0.09966666666666667,
+   "unit": "°C",
+   "how": "the sum / 30"
+  },
+  "hadcrut_mean_1961_1990": {
+   "value": 0.00799069362390278,
+   "unit": "°C",
+   "how": "mean of the yearly means 1961-1990"
+  },
+  "gistemp_mean_1951_1980": {
+   "value": 0.0003333333333333322,
+   "unit": "°C",
+   "how": "mean of GISTEMP J-D over its own reference period"
+  },
+  "gistemp_2024_own": {
+   "value": 1.28,
+   "unit": "°C",
+   "how": "J-D of 2024"
+  },
+  "hadcrut_2024_own": {
+   "value": 1.187449025,
+   "unit": "°C",
+   "how": "mean of the 12 months of 2024"
+  },
+  "gistemp_2024_1961_1990": {
+   "value": 1.1803333333333335,
+   "unit": "°C",
+   "how": "J-D of 2024 minus gistemp_mean_1961_1990"
+  },
+  "hadcrut_2024_1961_1990": {
+   "value": 1.1794583313760973,
+   "unit": "°C",
+   "how": "2024 minus hadcrut_mean_1961_1990"
+  },
+  "diff_2024_own": {
+   "value": 0.09255097499999998,
+   "unit": "°C",
+   "how": "GISTEMP minus HadCRUT5, own baselines"
+  },
+  "diff_2024_1961_1990": {
+   "value": 0.0008750019572361101,
+   "unit": "°C",
+   "how": "GISTEMP minus HadCRUT5, both on 1961-1990"
+  },
+  "gistemp_2025_own": {
+   "value": 1.19,
+   "unit": "°C",
+   "how": "J-D of 2025"
+  },
+  "hadcrut_2025_own": {
+   "value": 1.0732166666666667,
+   "unit": "°C",
+   "how": "mean of the 12 months of 2025"
+  },
+  "gistemp_2025_1961_1990": {
+   "value": 1.0903333333333334,
+   "unit": "°C",
+   "how": "J-D of 2025 minus gistemp_mean_1961_1990"
+  },
+  "hadcrut_2025_1961_1990": {
+   "value": 1.065225973042764,
+   "unit": "°C",
+   "how": "2025 minus hadcrut_mean_1961_1990"
+  },
+  "diff_2025_own": {
+   "value": 0.11678333333333324,
+   "unit": "°C",
+   "how": "GISTEMP minus HadCRUT5, own baselines"
+  },
+  "diff_2025_1961_1990": {
+   "value": 0.02510736029056937,
+   "unit": "°C",
+   "how": "GISTEMP minus HadCRUT5, both on 1961-1990"
+  },
+  "mean_diff_own": {
+   "value": 0.08283068207249714,
+   "unit": "°C",
+   "how": "mean of GISTEMP - HadCRUT5 over 1880-2025 (146 years)"
+  },
+  "mean_abs_diff_own": {
+   "value": 0.0863517122024629,
+   "unit": "°C",
+   "how": "mean of |GISTEMP - HadCRUT5| over 146 years"
+  },
+  "years_within_005_own": {
+   "value": 27,
+   "unit": "years of 146",
+   "how": "years with |GISTEMP - HadCRUT5| <= 0.05 °C"
+  },
+  "largest_diff_own": {
+   "value": {
+    "year": 1892,
+    "value": 0.22760162333333334
+   },
+   "unit": "°C",
+   "how": "the year of the largest |GISTEMP - HadCRUT5|, and the difference"
+  },
+  "years_inside_band_own": {
+   "value": 50,
+   "unit": "years of 146",
+   "how": "years with |GISTEMP - HadCRUT5| <= half of (upper - lower) of the annual file"
+  },
+  "mean_diff_1961_1990": {
+   "value": -0.00884529097026675,
+   "unit": "°C",
+   "how": "mean of GISTEMP - HadCRUT5 over 1880-2025 (146 years)"
+  },
+  "mean_abs_diff_1961_1990": {
+   "value": 0.038970276512382225,
+   "unit": "°C",
+   "how": "mean of |GISTEMP - HadCRUT5| over 146 years"
+  },
+  "years_within_005_1961_1990": {
+   "value": 104,
+   "unit": "years of 146",
+   "how": "years with |GISTEMP - HadCRUT5| <= 0.05 °C"
+  },
+  "largest_diff_1961_1990": {
+   "value": {
+    "year": 1937,
+    "value": -0.15049716270943053
+   },
+   "unit": "°C",
+   "how": "the year of the largest |GISTEMP - HadCRUT5|, and the difference"
+  },
+  "years_inside_band_1961_1990": {
+   "value": 128,
+   "unit": "years of 146",
+   "how": "years with |GISTEMP - HadCRUT5| <= half of (upper - lower) of the annual file"
+  },
+  "band_halfwidth_1880": {
+   "value": 0.12257897999999999,
+   "unit": "°C",
+   "how": "(upper - lower) / 2 of HadCRUT5's annual file, 1880"
+  },
+  "band_halfwidth_from_monthly_1880": {
+   "value": 0.20515153875,
+   "unit": "°C",
+   "how": "(mean of 12 monthly upper - mean of 12 monthly lower) / 2, 1880 (not used)"
+  },
+  "band_halfwidth_1950": {
+   "value": 0.09998338999999999,
+   "unit": "°C",
+   "how": "(upper - lower) / 2 of HadCRUT5's annual file, 1950"
+  },
+  "band_halfwidth_from_monthly_1950": {
+   "value": 0.14267698154166664,
+   "unit": "°C",
+   "how": "(mean of 12 monthly upper - mean of 12 monthly lower) / 2, 1950 (not used)"
+  },
+  "band_halfwidth_2024": {
+   "value": 0.04227265000000002,
+   "unit": "°C",
+   "how": "(upper - lower) / 2 of HadCRUT5's annual file, 2024"
+  },
+  "band_halfwidth_from_monthly_2024": {
+   "value": 0.057266266666666565,
+   "unit": "°C",
+   "how": "(mean of 12 monthly upper - mean of 12 monthly lower) / 2, 2024 (not used)"
+  },
+  "trend_years": {
+   "value": 56,
+   "unit": "years",
+   "how": "1970-2025"
+  },
+  "trend_gistemp": {
+   "value": 0.2020745044429255,
+   "unit": "°C per decade",
+   "how": "least-squares slope x 10, 1970-2025, on 1961-1990"
+  },
+  "trend_gistemp_se": {
+   "value": 0.00870915839178629,
+   "unit": "°C per decade",
+   "how": "standard error of the slope: scatter / sqrt(sum (x - xbar)^2), x 10"
+  },
+  "trend_gistemp_scatter": {
+   "value": 0.1053412220186301,
+   "unit": "°C",
+   "how": "sqrt(sum of squared misses / (n - 2))"
+  },
+  "line_gistemp_1970": {
+   "value": -0.17197869674185462,
+   "unit": "°C",
+   "how": "the fitted line at 1970"
+  },
+  "line_gistemp_2025": {
+   "value": 0.9394310776942356,
+   "unit": "°C",
+   "how": "the fitted line at 2025"
+  },
+  "rise_gistemp_1970_2025": {
+   "value": 1.1114097744360902,
+   "unit": "°C",
+   "how": "slope per year x 55 years (5.5 decades)"
+  },
+  "trend_gistemp_own_baseline": {
+   "value": 0.2020745044429255,
+   "unit": "°C per decade",
+   "how": "the same fit before the move to 1961-1990"
+  },
+  "trend_gistemp_311": {
+   "value": 0.2020745044429255,
+   "unit": "°C per decade",
+   "how": "the same fit with sum() done left to right, as Python 3.11 does"
+  },
+  "trend_hadcrut": {
+   "value": 0.20671259371439393,
+   "unit": "°C per decade",
+   "how": "least-squares slope x 10, 1970-2025, on 1961-1990"
+  },
+  "trend_hadcrut_se": {
+   "value": 0.008579393232830185,
+   "unit": "°C per decade",
+   "how": "standard error of the slope: scatter / sqrt(sum (x - xbar)^2), x 10"
+  },
+  "trend_hadcrut_scatter": {
+   "value": 0.10377165354772365,
+   "unit": "°C",
+   "how": "sqrt(sum of squared misses / (n - 2))"
+  },
+  "line_hadcrut_1970": {
+   "value": -0.16964057324622422,
+   "unit": "°C",
+   "how": "the fitted line at 1970"
+  },
+  "line_hadcrut_2025": {
+   "value": 0.9672786921829424,
+   "unit": "°C",
+   "how": "the fitted line at 2025"
+  },
+  "rise_hadcrut_1970_2025": {
+   "value": 1.1369192654291667,
+   "unit": "°C",
+   "how": "slope per year x 55 years (5.5 decades)"
+  },
+  "trend_hadcrut_own_baseline": {
+   "value": 0.20671259371439393,
+   "unit": "°C per decade",
+   "how": "the same fit before the move to 1961-1990"
+  },
+  "trend_hadcrut_311": {
+   "value": 0.20671259371439402,
+   "unit": "°C per decade",
+   "how": "the same fit with sum() done left to right, as Python 3.11 does"
+  },
+  "gistemp_largest_miss_above": {
+   "value": {
+    "year": 2024,
+    "value": 0.26110970608339046
+   },
+   "unit": "°C",
+   "how": "largest point - line"
+  },
+  "gistemp_largest_miss_below": {
+   "value": {
+    "year": 1993,
+    "value": -0.1624593301435407
+   },
+   "unit": "°C",
+   "how": "most negative point - line"
+  },
+  "trend_difference": {
+   "value": 0.004638089271468443,
+   "unit": "°C per decade",
+   "how": "trend_hadcrut - trend_gistemp"
+  },
+  "trend_difference_percent": {
+   "value": 2.2952372365106744,
+   "unit": "%",
+   "how": "trend_difference / trend_gistemp x 100"
+  },
+  "trend_of_yearly_difference": {
+   "value": 0.004638089271468443,
+   "unit": "°C per decade",
+   "how": "line fitted to HadCRUT5 - GISTEMP per year, 1970-2025"
+  },
+  "trend_of_yearly_difference_se": {
+   "value": 0.0016180973315644102,
+   "unit": "°C per decade",
+   "how": "its standard error"
+  },
+  "trend_of_yearly_difference_scatter": {
+   "value": 0.0195716213420616,
+   "unit": "°C",
+   "how": "scatter of the difference about its line"
+  },
+  "first_last_gistemp": {
+   "value": 0.21090909090909093,
+   "unit": "°C per decade",
+   "how": "(2025 value - 1970 value) / 5.5 decades"
+  },
+  "first_last_hadcrut": {
+   "value": 0.2113814140909091,
+   "unit": "°C per decade",
+   "how": "(2025 value - 1970 value) / 5.5 decades"
+  },
+  "first_last_gistemp_values": {
+   "value": {
+    "1970": -0.06966666666666667,
+    "2025": 1.0903333333333334
+   },
+   "unit": "°C",
+   "how": "GISTEMP on 1961-1990"
+  },
+  "first_last_se": {
+   "value": 0.027086360882854908,
+   "unit": "°C per decade",
+   "how": "scatter x sqrt(2) / 5.5"
+  },
+  "planted_star_gistemp_rows": {
+   "value": 147,
+   "unit": "rows",
+   "how": "results/gistemp.csv with 2026 kept as 0.0"
+  },
+  "planted_star_anomalies_rows": {
+   "value": 146,
+   "unit": "rows",
+   "how": "years in both tables"
+  },
+  "planted_star_trend": {
+   "value": 0.2020745044429255,
+   "unit": "°C per decade",
+   "how": "GISTEMP 1970-2025 with the bad table (2026 is not in the window)"
+  },
+  "planted_star_gistemp_1970_2026": {
+   "value": 0.1828493647912886,
+   "unit": "°C per decade",
+   "how": "GISTEMP alone over 1970-2026 with 2026 as 0.0 (on no slide)"
+  },
+  "four_values": {
+   "value": [
+    0.85,
+    0.89,
+    1.17,
+    1.28
+   ],
+   "unit": "°C",
+   "how": "GISTEMP J-D 2021-2024"
+  },
+  "four_sum_312plus": {
+   "value": "4.1899999999999995",
+   "unit": "°C",
+   "how": "repr(sum(four)) on Python >= 3.12 (Neumaier)"
+  },
+  "four_mean_312plus": {
+   "value": "1.0474999999999999",
+   "unit": "°C",
+   "how": "repr(sum(four) / len(four))"
+  },
+  "four_sum_311": {
+   "value": "4.19",
+   "unit": "°C",
+   "how": "repr of the left-to-right sum, as Python 3.11"
+  },
+  "four_mean_311": {
+   "value": "1.0475",
+   "unit": "°C",
+   "how": "repr(that sum / 4)"
+  },
+  "four_mean_minus_10475": {
+   "value": 2.220446049250313e-16,
+   "unit": "°C",
+   "how": "abs(mean(four) - 1.0475) on 3.12+"
+  },
+  "four_mean_equals_10475_312plus": {
+   "value": false,
+   "unit": "",
+   "how": "mean(four) == 1.0475"
+  },
+  "four_mean_nminus1": {
+   "value": 1.3966666666666665,
+   "unit": "°C",
+   "how": "sum / (N - 1)"
+  },
+  "four_mean_nminus1_error": {
+   "value": 0.3491666666666664,
+   "unit": "°C",
+   "how": "abs(sum / 3 - 1.0475)"
+  },
+  "tolerance_over_rounding": {
+   "value": 4503599.627370496,
+   "unit": "",
+   "how": "1e-9 / 2.2e-16"
+  },
+  "stored_085": {
+   "value": "0.84999999999999997780",
+   "unit": "",
+   "how": "Decimal(0.85), 20 decimals"
+  },
+  "four_exact_sum_of_stored": {
+   "value": "4.1899999999999999467093",
+   "unit": "",
+   "how": "sum of the four stored values, exactly"
+  },
+  "four_dist_419": {
+   "value": 4.440892098500626e-16,
+   "unit": "",
+   "how": "|4.19 (stored) - exact sum|"
+  },
+  "four_dist_419m": {
+   "value": 4.440892098500626e-16,
+   "unit": "",
+   "how": "|4.1899999999999995 - exact sum|"
+  },
+  "room_row": {
+   "value": [
+    "1.24",
+    "1.44",
+    "1.39",
+    "1.54",
+    "1.72",
+    "***"
+   ],
+   "unit": "°C",
+   "how": "GISTEMP Jul-Dec 2026 as printed"
+  },
+  "room_sum": {
+   "value": 7.33,
+   "unit": "°C",
+   "how": "sum of the five numbers"
+  },
+  "room_div5": {
+   "value": 1.466,
+   "unit": "°C",
+   "how": "sum / 5 (procedure B)"
+  },
+  "room_div6": {
+   "value": 1.2216666666666667,
+   "unit": "°C",
+   "how": "sum / 6 (procedure A)"
+  },
+  "y2026_months": {
+   "value": 11,
+   "unit": "months",
+   "how": "months of 2026 with a value"
+  },
+  "y2026_sum": {
+   "value": 14.4,
+   "unit": "°C",
+   "how": "their sum"
+  },
+  "y2026_div11": {
+   "value": 1.309090909090909,
+   "unit": "°C",
+   "how": "sum / 11"
+  },
+  "y2026_div12": {
+   "value": 1.2,
+   "unit": "°C",
+   "how": "sum / 12"
+  },
+  "y2026_DN": {
+   "value": "1.29",
+   "unit": "°C",
+   "how": "NASA's D-N of 2026 (Dec 2025-Nov 2026)"
+  },
+  "y2026_JD": {
+   "value": "***",
+   "unit": "",
+   "how": "NASA's J-D of 2026"
+  },
+  "trend_of_line": {
+   "value": "0.2",
+   "unit": "°C per decade",
+   "how": "repr(trend(years, 0.02*(y-1970)))"
+  },
+  "rowsum_cells": {
+   "value": 38,
+   "unit": "bytes",
+   "how": "characters of the row + the line end"
+  },
+  "rowsum_hex": {
+   "value": "32 30 32 34 2D 31 32 2C 31 2E 31 33 31 33 37 34 37 2C 31 2E 30 37 34 33 30 30 36 2C 31 2E 31 38 38 34 34 38 37 0A",
+   "unit": "",
+   "how": "the bytes in hexadecimal"
+  },
+  "rowsum_sum": {
+   "value": 1865,
+   "unit": "",
+   "how": "sum of the bytes"
+  },
+  "rowsum_checksum": {
+   "value": 73,
+   "unit": "",
+   "how": "sum mod 256"
+  },
+  "rowsum_changed_sum": {
+   "value": 1866,
+   "unit": "",
+   "how": "the same with the last digit 8: 2024-12,1.1313747,1.0743006,1.1884488"
+  },
+  "rowsum_changed_checksum": {
+   "value": 74,
+   "unit": "",
+   "how": "its sum mod 256"
+  },
+  "kat_no_mistake": {
+   "value": {
+    "returns": {
+     "T1": 0.2,
+     "T2": 0.0,
+     "T3": 0.2,
+     "T4": 0.2
+    },
+    "passes": 4,
+    "on_gistemp": 0.2020745044429255
+   },
+   "unit": "°C per decade",
+   "how": "the four tests (tolerance 1e-9) and the value on GISTEMP 1970-2025, 1961-1990"
+  },
+  "kat_per_year_not_per_decade": {
+   "value": {
+    "returns": {
+     "T1": 0.02,
+     "T2": 0.0,
+     "T3": 0.02,
+     "T4": 0.02
+    },
+    "passes": 1,
+    "on_gistemp": 0.02020745044429255
+   },
+   "unit": "°C per decade",
+   "how": "the four tests (tolerance 1e-9) and the value on GISTEMP 1970-2025, 1961-1990"
+  },
+  "kat_no_constant_term": {
+   "value": {
+    "returns": {
+     "T1": 0.2,
+     "T2": 0.13513513513513514,
+     "T3": 0.22702702702702707,
+     "T4": 0.2
+    },
+    "passes": 2,
+    "on_gistemp": 0.1555937755937756
+   },
+   "unit": "°C per decade",
+   "how": "the four tests (tolerance 1e-9) and the value on GISTEMP 1970-2025, 1961-1990"
+  },
+  "kat_position_used_as_the_year": {
+   "value": {
+    "returns": {
+     "T1": 0.2,
+     "T2": 0.0,
+     "T3": 0.2,
+     "T4": 0.2054112554112554
+    },
+    "passes": 3,
+    "on_gistemp": 0.2020745044429255
+   },
+   "unit": "°C per decade",
+   "how": "the four tests (tolerance 1e-9) and the value on GISTEMP 1970-2025, 1961-1990"
+  },
+  "kat_first_and_last_year_only": {
+   "value": {
+    "returns": {
+     "T1": 0.2,
+     "T2": 0.0,
+     "T3": 0.2,
+     "T4": 0.2
+    },
+    "passes": 4,
+    "on_gistemp": 0.21090909090909093
+   },
+   "unit": "°C per decade",
+   "how": "the four tests (tolerance 1e-9) and the value on GISTEMP 1970-2025, 1961-1990"
+  },
+  "kat_no_constant_on_nasa_baseline": {
+   "value": 0.1825307125307125,
+   "unit": "°C per decade",
+   "how": "no constant term, GISTEMP on its own 1951-1980 baseline"
+  },
+  "mpl_releases_since_3_10": {
+   "value": {
+    "3.10.0": "2024-12-16",
+    "3.10.1": "2025-02-28",
+    "3.10.3": "2025-05-09",
+    "3.10.5": "2025-07-31",
+    "3.10.6": "2025-09-02",
+    "3.10.7": "2025-10-15",
+    "3.10.8": "2025-11-13",
+    "3.10.9": "2026-04-24",
+    "3.11.0": "2026-06-16",
+    "3.11.1": "2026-07-20",
+    "3.11.2": "2026-09-17"
+   },
+   "unit": "date (UTC, first upload with label main)",
+   "how": "api.anaconda.org/package/conda-forge/matplotlib-base/files, read 17 Dec 2026"
+  },
+  "version_on_date": {
+   "value": {
+    "2025-12-01": {
+     "- matplotlib-base": "3.10.8",
+     "- matplotlib-base=3.10": "3.10.8",
+     "- matplotlib-base=3.10.8": "3.10.8"
+    },
+    "2026-04-30": {
+     "- matplotlib-base": "3.10.9",
+     "- matplotlib-base=3.10": "3.10.9",
+     "- matplotlib-base=3.10.8": "3.10.8"
+    },
+    "2026-12-17": {
+     "- matplotlib-base": "3.11.2",
+     "- matplotlib-base=3.10": "3.10.9",
+     "- matplotlib-base=3.10.8": "3.10.8"
+    }
+   },
+   "unit": "",
+   "how": "newest release the line allows that was uploaded by that day"
+  },
+  "python_newest_3_14": {
+   "value": "3.14.11",
+   "unit": "",
+   "how": "newest python 3.14.x on conda-forge"
+  },
+  "python_newest_3_15": {
+   "value": "3.15.3",
+   "unit": "",
+   "how": "newest python 3.15.x on conda-forge"
+  },
+  "python_3_14_newest_date": {
+   "value": "2026-12-09",
+   "unit": "",
+   "how": "its first upload"
+  },
+  "python_3_15_newest_date": {
+   "value": "2026-12-13",
+   "unit": "",
+   "how": "its first upload"
+  },
+  "snakemake_minimal_newest": {
+   "value": "9.27.2",
+   "unit": "",
+   "how": "newest snakemake-minimal on bioconda"
+  },
+  "graphviz_newest": {
+   "value": "14.1.2",
+   "unit": "",
+   "how": "newest graphviz on conda-forge"
+  },
+  "packages_python314_mpl311": {
+   "value": {
+    "osx-arm64": 80,
+    "osx-64": 80,
+    "win-64": 80,
+    "linux-64": 86
+   },
+   "unit": "packages",
+   "how": "packages a dry-run solve of python=3.14 matplotlib-base=3.11 installs (conda-forge)"
+  },
+  "packages_python314_mpl311_versions": {
+   "value": {
+    "osx-arm64": {
+     "python": "3.14.11",
+     "numpy": "2.5.5",
+     "matplotlib-base": "3.11.2"
+    },
+    "osx-64": {
+     "python": "3.14.11",
+     "numpy": "2.5.5",
+     "matplotlib-base": "3.11.2"
+    },
+    "win-64": {
+     "python": "3.14.11",
+     "numpy": "2.5.5",
+     "matplotlib-base": "3.11.2"
+    },
+    "linux-64": {
+     "python": "3.14.11",
+     "numpy": "2.5.5",
+     "matplotlib-base": "3.11.2"
+    }
+   },
+   "unit": "",
+   "how": "python, matplotlib-base, numpy in that solve"
+  },
+  "seminar_fits": {
+   "value": {
+    "Reykjavik": {
+     "1991-2024": {
+      "years": 34,
+      "slope": 0.29,
+      "error": 0.09
+     },
+     "1961-1990": {
+      "years": 16,
+      "slope": 0.2,
+      "error": 0.3
+     }
+    },
+    "Helsinki": {
+     "1991-2024": {
+      "years": 34,
+      "slope": 0.46,
+      "error": 0.12
+     },
+     "1961-1990": {
+      "years": 20,
+      "slope": 0.06,
+      "error": 0.32
+     }
+    },
+    "Tallinn": {
+     "1991-2024": {
+      "years": 34,
+      "slope": 0.56,
+      "error": 0.12
+     },
+     "1961-1990": {
+      "years": 30,
+      "slope": 0.19,
+      "error": 0.22
+     }
+    },
+    "Liepaja": {
+     "1991-2024": {
+      "years": 34,
+      "slope": 0.46,
+      "error": 0.12
+     },
+     "1961-1990": {
+      "years": 30,
+      "slope": 0.29,
+      "error": 0.21
+     }
+    },
+    "Kaunas": {
+     "1991-2024": {
+      "years": 34,
+      "slope": 0.58,
+      "error": 0.12
+     },
+     "1961-1990": {
+      "years": 30,
+      "slope": 0.18,
+      "error": 0.21
+     }
+    },
+    "Vilnius": {
+     "1991-2024": {
+      "years": 34,
+      "slope": 0.55,
+      "error": 0.11
+     },
+     "1961-1990": {
+      "years": 30,
+      "slope": 0.14,
+      "error": 0.21
+     }
+    },
+    "Warsaw": {
+     "1991-2024": {
+      "years": 34,
+      "slope": 0.81,
+      "error": 0.12
+     },
+     "1961-1990": {
+      "years": 21,
+      "slope": 0.29,
+      "error": 0.24
+     }
+    }
+   },
+   "unit": "°C per decade",
+   "how": "scripts/fit.py of the seminar: least squares on the yearly TAVG means (>= 350 days, rounded to 3 decimals); slope and ± x 10, rounded to 2 decimals"
+  },
+  "seminar_complete_1991_2024": {
+   "value": {
+    "Reykjavik": true,
+    "Helsinki": true,
+    "Tallinn": true,
+    "Liepaja": true,
+    "Kaunas": true,
+    "Vilnius": true,
+    "Warsaw": true
+   },
+   "unit": "",
+   "how": "every year 1991-2024 has >= 350 days of TAVG"
+  },
+  "seminar_compare": {
+   "value": {
+    "Reykjavik": {
+     "before": 0.2,
+     "after": 0.29,
+     "difference": 0.09,
+     "error": 0.31,
+     "ratio": 0.29
+    },
+    "Helsinki": {
+     "before": 0.06,
+     "after": 0.46,
+     "difference": 0.4,
+     "error": 0.34,
+     "ratio": 1.17
+    },
+    "Tallinn": {
+     "before": 0.19,
+     "after": 0.56,
+     "difference": 0.37,
+     "error": 0.25,
+     "ratio": 1.48
+    },
+    "Liepaja": {
+     "before": 0.29,
+     "after": 0.46,
+     "difference": 0.17,
+     "error": 0.24,
+     "ratio": 0.7
+    },
+    "Kaunas": {
+     "before": 0.18,
+     "after": 0.58,
+     "difference": 0.4,
+     "error": 0.24,
+     "ratio": 1.65
+    },
+    "Vilnius": {
+     "before": 0.14,
+     "after": 0.55,
+     "difference": 0.41,
+     "error": 0.24,
+     "ratio": 1.73
+    },
+    "Warsaw": {
+     "before": 0.29,
+     "after": 0.81,
+     "difference": 0.52,
+     "error": 0.27,
+     "ratio": 1.94
+    }
+   },
+   "unit": "°C per decade",
+   "how": "scripts/compare.py: after - before of the rounded slopes; ± = sqrt(e1^2 + e2^2)"
+  },
+  "seminar_vilnius_by_hand": {
+   "value": {
+    "difference": 0.41,
+    "error": 0.24
+   },
+   "unit": "°C per decade",
+   "how": "0.55 - 0.14 and sqrt(0.21^2 + 0.11^2) from the two fit files"
+  },
+  "seminar_correlations_1961_2024": {
+   "value": {
+    "Vilnius-Kaunas": 0.98,
+    "Helsinki-Warsaw": 0.87,
+    "Vilnius-Reykjavik": 0.23
+   },
+   "unit": "",
+   "how": "Pearson r of the yearly means, years in both"
+  },
+  "seminar_test_known_answer": {
+   "value": "0.2",
+   "unit": "°C per decade",
+   "how": "the fit on a series rising 0.20 °C per decade, 1991-2024"
+  },
+  "trends_txt": {
+   "value": "GISTEMP 1970-2025\n  trend +0.2021 ± 0.0087 °C per decade\n  line -0.172 °C in 1970, +0.939 °C in 2025\nHadCRUT5 1970-2025\n  trend +0.2067 ± 0.0086 °C per decade\n  line -0.170 °C in 1970, +0.967 °C in 2025\ndifference 0.0046 °C per decade\n",
+   "unit": "",
+   "how": "results/trends.txt as trend.py would write it (format of the brief)"
+  }
+ },
+ "published": {
+  "hadcrut_version_date": {
+   "value": "HadCRUT.5.2.0.0, 18 Sep 2026",
+   "source": "https://www.metoffice.gov.uk/hadobs/hadcrut5/",
+   "quote": "Data set version updated to HadCRUT.5.2.0.0 on 18/09/2026",
+   "opened": "2026-12-17"
+  },
+  "hadcrut_reference_period": {
+   "value": "1961-1990",
+   "source": "https://www.metoffice.gov.uk/hadobs/hadcrut5/",
+   "quote": "HadCRUT5 is a gridded dataset of global historical surface temperature anomalies relative to a 1961-1990 reference period.",
+   "opened": "2026-12-17"
+  },
+  "hadcrut_licence": {
+   "value": "Open Government Licence v3",
+   "source": "https://www.metoffice.gov.uk/hadobs/hadcrut5/",
+   "quote": "Data are available from the download page without charge under the Open Government License v3.",
+   "opened": "2026-12-17"
+  },
+  "hadcrut_citation": {
+   "value": "Morice et al. (2021), JGR Atmospheres 126, e2019JD032361, doi:10.1029/2019JD032361",
+   "source": "https://www.metoffice.gov.uk/hadobs/hadcrut5/",
+   "quote": "Morice, C. P., Kennedy, J. J., Rayner, N. A., Winn, J. P., Hogan, E., Killick, R. E., et al. (2021). An updated assessment of near-surface temperature change from 1850: the HadCRUT5 data set. Journal of Geophysical Research: Atmospheres, 126, e2019JD032361. https://doi.org/10.1029/2019JD032361",
+   "opened": "2026-12-17"
+  },
+  "hadcrut_inputs": {
+   "value": "CRUTEM5 and HadSST4",
+   "source": "https://www.metoffice.gov.uk/hadobs/hadcrut5/",
+   "quote": "The gridded data are a blend of the CRUTEM5 land-surface air temperature dataset and the HadSST4 sea-surface temperature (SST) dataset.",
+   "opened": "2026-12-17"
+  },
+  "gistemp_reference_period": {
+   "value": "1951-1980",
+   "source": "https://web.archive.org/web/20261213133446/https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.txt",
+   "quote": "GLOBAL Land-Ocean Temperature Index in 0.01 degrees Celsius   base period: 1951-1980",
+   "opened": "2026-12-17"
+  },
+  "gistemp_missing_mark": {
+   "value": "*** = missing (the .txt version writes *****)",
+   "source": "https://web.archive.org/web/20261213133446/https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.txt",
+   "quote": "Notes: 1950 DJF = Dec 1949 - Feb 1950 ;  ***** = missing",
+   "opened": "2026-12-17"
+  },
+  "gistemp_inputs_and_update": {
+   "value": "GHCN v4 and ERSST v5; updated about the 10th of every month",
+   "source": "https://web.archive.org/web/20261215103538/https://data.giss.nasa.gov/gistemp/",
+   "quote": "Graphs and tables are updated about the 10th of every month using current data files from NOAA GHCN v4 (meteorological stations) and ERSST v5 (ocean areas)",
+   "opened": "2026-12-17"
+  },
+  "gistemp_citation": {
+   "value": "GISTEMP Team, 2026; Lenssen et al. 2024, JGR Atmos. 129, e2023JD040179",
+   "source": "https://web.archive.org/web/20261215103538/https://data.giss.nasa.gov/gistemp/",
+   "quote": "GISTEMP Team, 2026: GISS Surface Temperature Analysis (GISTEMP), version 4. NASA Goddard Institute for Space Studies. Dataset accessed 20YY-MM-DD at https://data.giss.nasa.gov/gistemp/. Lenssen, N., G.A. Schmidt, M. Hendrickson, P. Jacobs, M. Menne, and R. Ruedy, 2024: A GISTEMPv4 observational uncertainty ensemble. J. Geophys. Res. Atmos., 129, no. 17, e2023JD040179, doi:10.1029/2023JD040179.",
+   "opened": "2026-12-17"
+  },
+  "gistemp_trend_and_base_period": {
+   "value": "trends do not depend on the base period",
+   "source": "https://web.archive.org/web/20261204071548/https://data.giss.nasa.gov/gistemp/faq/",
+   "quote": "For the GISS analysis, normal always means the average over the 30-year period 1951-1980 for that place and time of year. This base period is specific to GISS, not universal. But note that trends do not depend on the choice of the base period",
+   "opened": "2026-12-17"
+  },
+  "python_312_sum": {
+   "value": "sum() uses Neumaier summation since 3.12",
+   "source": "https://docs.python.org/3/whatsnew/3.12.html",
+   "quote": "sum() now uses Neumaier summation to improve accuracy and commutativity when summing floats or mixed ints and floats.",
+   "opened": "2026-12-17"
+  },
+  "pyodide_python": {
+   "value": "Pyodide 0.26.x runs Python 3.12.1",
+   "source": "https://pyodide.org/en/stable/project/changelog.html",
+   "quote": "Version 0.26.0 # May 27, 2024 ... Upgraded Python to v3.12.1",
+   "opened": "2026-12-17"
+  },
+  "buckheit_donoho_quote": {
+   "value": "Buckheit and Donoho (1995), distilling Claerbout",
+   "source": "https://web.stanford.edu/dept/statistics/cgi-bin/donoho/wp-content/uploads/2018/08/wavelab.pdf",
+   "quote": "we can distill Claerbout's insight into a slogan: An article about computational science in a scientific publication is not the scholarship itself, it is merely advertising of the scholarship.",
+   "opened": "2026-12-17"
+  },
+  "pinatubo": {
+   "value": "eruption 15 June 1991; global temperatures down about 0.5 °C, 1991 through 1993",
+   "source": "https://pubs.usgs.gov/fs/1997/fs113-97/",
+   "quote": "occurred at Mount Pinatubo in the Philippines on June 15, 1991 ... caused global temperatures to drop temporarily (1991 through 1993) by about 1°F (0.5°C).",
+   "opened": "2026-12-17"
+  },
+  "atlas_recast": {
+   "value": "ATL-PHYS-PUB-2019-032 (2019): RECAST reinterpretation of the ATLAS mono-h(bb) search (79.8 fb^-1; ATLAS-CONF-2018-039, 25 Jul 2018) for a dark Higgs model",
+   "source": "https://inspirehep.net/api/literature?q=r%20ATL-PHYS-PUB-2019-032",
+   "quote": "The reinterpretation of a search for dark matter produced in association with a Higgs boson decaying to b-quarks performed with RECAST ... The reinterpretation targets a model predicting dark matter production in association with a hypothetical dark Higgs boson decaying into b-quarks ... The dataset has an integrated luminosity of 79.8 fb-1 ... exclude model configurations with a mediator mass up to 3.2 TeV.",
+   "opened": "2026-12-17"
+  },
+  "reana_engines": {
+   "value": "CWL, Serial, Snakemake, Yadage",
+   "source": "https://docs.reana.io/",
+   "quote": "Supported workflow engines CWL Serial Snakemake Yadage",
+   "opened": "2026-12-17"
+  },
+  "zenodo_cern": {
+   "value": "launched May 2013, capability provided by CERN",
+   "source": "https://about.zenodo.org/",
+   "quote": "CERN, an OpenAIRE partner and pioneer in open source, open access and open data, provided this capability and Zenodo was launched in May 2013.",
+   "opened": "2026-12-17"
+  },
+  "zenodo_versions": {
+   "value": "each version its own persistent identifier",
+   "source": "https://help.zenodo.org/docs/deposit/manage-versions/",
+   "quote": "a completely new record with separate metadata, files and persistent identifier",
+   "opened": "2026-12-17"
+  },
+  "fair": {
+   "value": "Wilkinson et al., Scientific Data 3, 160018 (2016)",
+   "source": "https://www.nature.com/articles/sdata201618",
+   "quote": "Scientific Data volume 3, Article number: 160018 (2016)",
+   "opened": "2026-12-17"
+  },
+  "turing_way": {
+   "value": "reproducible / replicable / robust / generalisable",
+   "source": "https://book.the-turing-way.org/reproducible-research/overview/overview-definitions",
+   "quote": "Reproducible: A result is reproducible when the same analysis steps performed on the same dataset consistently produces the same answer. Replicable: A result is replicable when the same analysis performed on different datasets produces qualitatively similar answers. Robust: A result is robust when the same dataset is subjected to different analysis workflows to answer the same research question ... Generalisable: Combining replicable and robust findings allow us to form generalisable results.",
+   "opened": "2026-12-17"
+  },
+  "gdpr_art4": {
+   "value": "personal data",
+   "source": "https://gdpr-info.eu/art-4-gdpr/",
+   "quote": "'personal data' means any information relating to an identified or identifiable natural person ('data subject')",
+   "opened": "2026-12-17"
+  },
+  "sweeney_golle": {
+   "value": "87% (1990 census, Sweeney 2000); 63% (2000 census, Golle 2006)",
+   "source": "https://crypto.stanford.edu/~pgolle/papers/census.html",
+   "quote": "According to a famous study [Swe00] of the 1990 census data, 87% of the US population can be uniquely identified by gender, ZIP code and full date of birth. ... (63% of the US population)",
+   "opened": "2026-12-17"
+  },
+  "netflix": {
+   "value": "100 480 507 ratings by 480 189 subscribers, Dec 1999-Dec 2005",
+   "source": "https://arxiv.org/abs/cs/0610105",
+   "quote": "Netflix publicly released a dataset containing 100,480,507 movie ratings, created by 480,189 Netflix subscribers between December 1999 and December 2005.",
+   "opened": "2026-12-17"
+  },
+  "science_europe_dmp": {
+   "value": "six core requirements",
+   "source": "https://scienceeurope.org/media/4brkxxe5/se_rdm_practical_guide_extended_final.pdf",
+   "quote": "1. Data description and collection or re-use of existing data 2. Documentation and data quality 3. Storage and backup during the research process 4. Legal and ethical requirements, codes of conduct 5. Data sharing and long-term preservation 6. Data management responsibilities and resources",
+   "opened": "2026-12-17"
+  },
+  "nasem_2019": {
+   "value": "Reproducibility and Replicability in Science (2019), doi:10.17226/25303",
+   "source": "https://www.ncbi.nlm.nih.gov/books/NBK547546/",
+   "quote": "UNVERIFIED wording: nap.nationalacademies.org answered 403 on 17 Dec 2026; a search summary gives 'obtaining consistent computational results using the same input data, computational steps, methods, code, and conditions of analysis'",
+   "opened": "2026-12-17"
+  }
+ }
+}

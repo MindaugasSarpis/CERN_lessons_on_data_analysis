@@ -1,0 +1,14 @@
+{
+ "rows": 91583,
+ "bytes_per_row_text": 43,
+ "bytes_per_row_float32": 16,
+ "csv_predicted": 3938069,
+ "csv_measured": 3926142,
+ "float32_predicted": 1465328,
+ "root_measured": 1289541,
+ "root_columns": 1273130,
+ "root_description": 16411,
+ "csv_gzip_measured": 1742225,
+ "memory_bytes": 16000000000.0,
+ "storage_bytes": 1000000000000.0
+}

@@ -1,0 +1,3383 @@
+{
+ "_about": "P11 numbers, written by figures/src/data2027/p11_11_a_signal_on_a_background.py",
+ "_datasets": {
+  "lhcb-d0-401-csv": {
+   "file": "lectures/workbook/docs/data/D0_KPi.csv",
+   "bytes": 3926142,
+   "rows": 91583,
+   "sha256": "25c3c97299ea844f27308fde20a00ecaa87580868f3c767d7ade5621c1505136",
+   "header": "M,PT,TAU,IPCHI2",
+   "first_row": "1880.649,3000.9534,0.00041271152,1299.1675",
+   "made_by": "lectures/workbook/docs/data/root_to_csv.py from MasterclassData.root"
+  },
+  "lhcb-d0-401-root": {
+   "address": "https://opendata.cern.ch/record/401/files/MasterclassData.root",
+   "bytes": 1289541,
+   "sha256": "8694a2ed518472b02994629154de3077fdff4aef1065691fa13ae9f6b23b039b",
+   "cache": "claude_sessions/data-cache/course2027/opendata-401/MasterclassData.root",
+   "status": "fetched into the cache, sha256 checked"
+  },
+  "cms-dimuon-545": {
+   "address": "https://opendata.cern.ch/record/545/files/Dimuon_DoubleMu.csv",
+   "bytes": 13935840,
+   "rows": 100000,
+   "columns": 21,
+   "header": "Run,Event,type1,E1,px1,py1,pz1,pt1,eta1,phi1,Q1,type2,E2,px2,py2,pz2,pt2,eta2,phi2,Q2,M",
+   "sha256": "58caa45c580f8bcf4b457281c8525a56de0e0b8eb0e0b29e86a9b655a8e64d35",
+   "cache": "claude_sessions/data-cache/course2027/opendata-545/Dimuon_DoubleMu.csv"
+  }
+ },
+ "file.rows": {
+  "value": 91583,
+  "unit": "rows",
+  "how": "data lines of D0_KPi.csv",
+  "brief": "91583",
+  "agrees": true
+ },
+ "file.bytes": {
+  "value": 3926142,
+  "unit": "bytes",
+  "how": "size of D0_KPi.csv",
+  "brief": "3926142",
+  "agrees": true
+ },
+ "file.tau_minus100": {
+  "value": 49,
+  "unit": "rows",
+  "how": "rows with TAU == -100.0",
+  "brief": "49",
+  "agrees": true
+ },
+ "file.nan": {
+  "value": 0,
+  "unit": "values",
+  "how": "NaN anywhere in the four columns",
+  "brief": "0",
+  "agrees": true
+ },
+ "file.row_verbatim": {
+  "value": "1880.649,3000.9534,0.00041271152,1299.1675",
+  "unit": "",
+  "how": "the first data line of the CSV, as written",
+  "brief": "1880.649,3000.9534,0.00041271152,1299.1675",
+  "agrees": null
+ },
+ "m.min": {
+  "value": 1766.2096,
+  "unit": "MeV/c^2",
+  "how": "minimum of M",
+  "brief": "1766.2",
+  "agrees": true
+ },
+ "m.max": {
+  "value": 2453.6584,
+  "unit": "MeV/c^2",
+  "how": "maximum of M",
+  "brief": "2453.7",
+  "agrees": true
+ },
+ "m.outside_1808_1920": {
+  "value": [
+   1766.2096,
+   1920.3453,
+   2453.6584
+  ],
+  "unit": "MeV/c^2",
+  "how": "the rows outside 1808 <= M < 1920",
+  "brief": "1766.2096, 1920.3453, 2453.6584",
+  "agrees": null
+ },
+ "m.n_1815_1915": {
+  "value": 91244,
+  "unit": "rows",
+  "how": "1815 <= M < 1915",
+  "brief": "91244",
+  "agrees": true
+ },
+ "m.n_outside_1815_1915": {
+  "value": 339,
+  "unit": "rows",
+  "how": "rows - n(1815..1915)",
+  "brief": "339",
+  "agrees": true
+ },
+ "m.n_1820_1910": {
+  "value": 84680,
+  "unit": "rows",
+  "how": "the fit's range",
+  "brief": "84680",
+  "agrees": true
+ },
+ "m.n_1816_1914": {
+  "value": 90120,
+  "unit": "rows",
+  "how": "1816 <= M < 1914",
+  "brief": "90120",
+  "agrees": true
+ },
+ "edge.per0p25_at_1814.0": {
+  "value": 12,
+  "unit": "rows per 0.25 MeV/c^2",
+  "how": "bin [1814.00, 1814.25)",
+  "brief": "12",
+  "agrees": true
+ },
+ "edge.per0p25_at_1816.25": {
+  "value": 192,
+  "unit": "rows per 0.25 MeV/c^2",
+  "how": "bin [1816.25, 1816.50)",
+  "brief": "180",
+  "agrees": false
+ },
+ "edge.per0p25_at_1914.25": {
+  "value": 146,
+  "unit": "rows per 0.25 MeV/c^2",
+  "how": "bin [1914.25, 1914.50)",
+  "brief": "150",
+  "agrees": false
+ },
+ "edge.per0p25_at_1915.5": {
+  "value": 16,
+  "unit": "rows per 0.25 MeV/c^2",
+  "how": "bin [1915.50, 1915.75)",
+  "brief": "16",
+  "agrees": true
+ },
+ "first100.lower_sb": {
+  "value": 17,
+  "unit": "rows",
+  "how": "first 100 rows in 1816-1836",
+  "brief": "17",
+  "agrees": true
+ },
+ "first100.window": {
+  "value": 57,
+  "unit": "rows",
+  "how": "first 100 rows in 1841-1889",
+  "brief": "57",
+  "agrees": true
+ },
+ "first100.upper_sb": {
+  "value": 17,
+  "unit": "rows",
+  "how": "first 100 rows in 1894-1914",
+  "brief": "17",
+  "agrees": true
+ },
+ "first100.other": {
+  "value": 9,
+  "unit": "rows",
+  "how": "100 - the three",
+  "brief": "9",
+  "agrees": true
+ },
+ "first100.N_bkg": {
+  "value": 40.8,
+  "unit": "candidates",
+  "how": "(17 + 17) x 48/40",
+  "brief": "40.8",
+  "agrees": true
+ },
+ "first100.N_sig": {
+  "value": 16.2,
+  "unit": "candidates",
+  "how": "57 - 40.8",
+  "brief": "16.2",
+  "agrees": true
+ },
+ "first100.sqrt_N_bkg": {
+  "value": 6.3875,
+  "unit": "",
+  "how": "sqrt(40.8)",
+  "brief": "6.39",
+  "agrees": true
+ },
+ "first100.z": {
+  "value": 2.5362,
+  "unit": "",
+  "how": "N_sig / sqrt(N_bkg)",
+  "brief": "2.5",
+  "agrees": true
+ },
+ "bkg_density_first100": {
+  "value": 0.85,
+  "unit": "rows per MeV/c^2",
+  "how": "34 / 40",
+  "brief": "0.85",
+  "agrees": true
+ },
+ "first200.window": {
+  "value": 120,
+  "unit": "rows",
+  "how": "",
+  "brief": "120",
+  "agrees": true
+ },
+ "first200.lower_sb": {
+  "value": 33,
+  "unit": "rows",
+  "how": "",
+  "brief": "33",
+  "agrees": true
+ },
+ "first200.upper_sb": {
+  "value": 28,
+  "unit": "rows",
+  "how": "",
+  "brief": "28",
+  "agrees": true
+ },
+ "first200.N_bkg": {
+  "value": 73.2,
+  "unit": "candidates",
+  "how": "61 x 1.2",
+  "brief": "73.2",
+  "agrees": true
+ },
+ "first200.N_sig": {
+  "value": 46.8,
+  "unit": "candidates",
+  "how": "120 - 73.2",
+  "brief": "46.8",
+  "agrees": true
+ },
+ "first200.z": {
+  "value": 5.47,
+  "unit": "",
+  "how": "",
+  "brief": "5.5",
+  "agrees": true
+ },
+ "first50.z": {
+  "value": 4.6586,
+  "unit": "",
+  "how": "z of the first 50 rows",
+  "brief": "4.7",
+  "agrees": true
+ },
+ "first60.z": {
+  "value": 5.1854,
+  "unit": "",
+  "how": "z of the first 60 rows",
+  "brief": "5.2",
+  "agrees": true
+ },
+ "first70.z": {
+  "value": 3.2308,
+  "unit": "",
+  "how": "z of the first 70 rows",
+  "brief": "3.2",
+  "agrees": true
+ },
+ "first150.z": {
+  "value": 5.0351,
+  "unit": "",
+  "how": "z of the first 150 rows",
+  "brief": "5.0",
+  "agrees": true
+ },
+ "first500.window": {
+  "value": 307,
+  "unit": "rows",
+  "how": "",
+  "brief": "307",
+  "agrees": true
+ },
+ "first500.N_bkg": {
+  "value": 181.2,
+  "unit": "candidates",
+  "how": "",
+  "brief": "181.2",
+  "agrees": true
+ },
+ "first500.N_sig": {
+  "value": 125.8,
+  "unit": "candidates",
+  "how": "",
+  "brief": "125.8",
+  "agrees": true
+ },
+ "first500.z": {
+  "value": 9.3455,
+  "unit": "",
+  "how": "",
+  "brief": "9.3",
+  "agrees": true
+ },
+ "first1500.window": {
+  "value": 895,
+  "unit": "rows",
+  "how": "",
+  "brief": "895",
+  "agrees": true
+ },
+ "first1500.N_bkg": {
+  "value": 548.4,
+  "unit": "candidates",
+  "how": "",
+  "brief": "548.4",
+  "agrees": true
+ },
+ "first1500.N_sig": {
+  "value": 346.6,
+  "unit": "candidates",
+  "how": "",
+  "brief": "346.6",
+  "agrees": true
+ },
+ "first1500.z": {
+  "value": 14.8006,
+  "unit": "",
+  "how": "",
+  "brief": "14.8",
+  "agrees": true
+ },
+ "all.window": {
+  "value": 55112,
+  "unit": "rows",
+  "how": "all rows in 1841-1889",
+  "brief": "55112",
+  "agrees": true
+ },
+ "all.sidebands": {
+  "value": 27814,
+  "unit": "rows",
+  "how": "all rows in both sidebands",
+  "brief": "27814",
+  "agrees": true
+ },
+ "all.N_bkg": {
+  "value": 33376.8,
+  "unit": "candidates",
+  "how": "27 814 x 1.2",
+  "brief": "33376.8",
+  "agrees": true
+ },
+ "all.N_sig": {
+  "value": 21735.2,
+  "unit": "candidates",
+  "how": "55 112 - 33 376.8",
+  "brief": "21735",
+  "agrees": true
+ },
+ "all.N_sig_share": {
+  "value": 23.733,
+  "unit": "% of the rows",
+  "how": "21 735 / 91 583",
+  "brief": "23.7",
+  "agrees": true
+ },
+ "all.z": {
+  "value": 118.971,
+  "unit": "",
+  "how": "21 735 / sqrt(33 376.8)",
+  "brief": "119",
+  "agrees": true
+ },
+ "all.upper_sb_share": {
+  "value": 14.542,
+  "unit": "% of the rows",
+  "how": "upper sideband / rows",
+  "brief": "15",
+  "agrees": true
+ },
+ "first100.N_bkg_err": {
+  "value": 6.9971,
+  "unit": "candidates",
+  "how": "1.2 x sqrt(34)",
+  "brief": "7.0",
+  "agrees": true
+ },
+ "first100.sb_sqrt": {
+  "value": 5.831,
+  "unit": "",
+  "how": "sqrt(34)",
+  "brief": "5.8",
+  "agrees": true
+ },
+ "first100.N_bkg_err_sq": {
+  "value": 48.96,
+  "unit": "",
+  "how": "1.2^2 x 34",
+  "brief": "49.0",
+  "agrees": true
+ },
+ "first100.sqrt_window": {
+  "value": 7.5498,
+  "unit": "",
+  "how": "sqrt(57)",
+  "brief": "7.5",
+  "agrees": true
+ },
+ "first100.N_sig_err": {
+  "value": 10.2937,
+  "unit": "candidates",
+  "how": "sqrt(57 + 1.2^2 x 34)",
+  "brief": "10.3",
+  "agrees": true
+ },
+ "first100.z_with_bkg_err": {
+  "value": 1.7099,
+  "unit": "",
+  "how": "16.2 / sqrt(40.8 + 7.0^2)",
+  "brief": "1.7",
+  "agrees": true
+ },
+ "first100.sqrt_bkg_plus_err": {
+  "value": 9.4742,
+  "unit": "",
+  "how": "sqrt(40.8 + 49.0)",
+  "brief": "9.5",
+  "agrees": true
+ },
+ "first100.poisson_tail": {
+  "value": 0.00949,
+  "unit": "",
+  "how": "P(n >= 57 | Poisson mean 40.8)",
+  "brief": "0.0095",
+  "agrees": true
+ },
+ "first100.poisson_z": {
+  "value": 2.3459,
+  "unit": "",
+  "how": "norm.isf of that tail",
+  "brief": "2.35",
+  "agrees": true
+ },
+ "first200.N_sig_err": {
+  "value": 14.4167,
+  "unit": "candidates",
+  "how": "sqrt(120 + 1.2^2 x 61)",
+  "brief": "14.4",
+  "agrees": true
+ },
+ "first200.N_bkg_err": {
+  "value": 9.3723,
+  "unit": "candidates",
+  "how": "1.2 x sqrt(61)",
+  "brief": "9.4",
+  "agrees": true
+ },
+ "first200.N_bkg_err_sq": {
+  "value": 87.84,
+  "unit": "",
+  "how": "1.2^2 x 61",
+  "brief": "87.8",
+  "agrees": true
+ },
+ "first1500.N_bkg_err": {
+  "value": 25.6531,
+  "unit": "candidates",
+  "how": "",
+  "brief": "25.7",
+  "agrees": true
+ },
+ "first1500.N_sig_err": {
+  "value": 39.4091,
+  "unit": "candidates",
+  "how": "",
+  "brief": "39.4",
+  "agrees": true
+ },
+ "all.N_bkg_err": {
+  "value": 200.1304,
+  "unit": "candidates",
+  "how": "1.2 x sqrt(27 814)",
+  "brief": "200.1",
+  "agrees": true
+ },
+ "all.N_sig_err": {
+  "value": 308.4869,
+  "unit": "candidates",
+  "how": "sqrt(55 112 + 200.1^2)",
+  "brief": "309",
+  "agrees": false
+ },
+ "all.z_with_bkg_err": {
+  "value": 80.2103,
+  "unit": "",
+  "how": "21 735 / sqrt(33 377 + 200.1^2)",
+  "brief": "80",
+  "agrees": true
+ },
+ "D6.first100.window": {
+  "value": 59,
+  "unit": "rows",
+  "how": "window 1840-1890",
+  "brief": "59",
+  "agrees": true
+ },
+ "D6.first100.N_bkg": {
+  "value": 42.5,
+  "unit": "candidates",
+  "how": "sidebands x 50/40",
+  "brief": "42.5",
+  "agrees": true
+ },
+ "D6.first100.z": {
+  "value": 2.531,
+  "unit": "",
+  "how": "",
+  "brief": "2.5",
+  "agrees": true
+ },
+ "D6.first200.window": {
+  "value": 122,
+  "unit": "rows",
+  "how": "window 1840-1890",
+  "brief": "122",
+  "agrees": true
+ },
+ "D6.first200.N_bkg": {
+  "value": 76.25,
+  "unit": "candidates",
+  "how": "sidebands x 50/40",
+  "brief": "76.2",
+  "agrees": true
+ },
+ "D6.first200.z": {
+  "value": 5.2393,
+  "unit": "",
+  "how": "",
+  "brief": "5.2",
+  "agrees": true
+ },
+ "D6.first1500.window": {
+  "value": 917,
+  "unit": "rows",
+  "how": "window 1840-1890",
+  "brief": "917",
+  "agrees": true
+ },
+ "D6.first1500.N_bkg": {
+  "value": 571.25,
+  "unit": "candidates",
+  "how": "sidebands x 50/40",
+  "brief": "571.2",
+  "agrees": true
+ },
+ "D6.first1500.z": {
+  "value": 14.466,
+  "unit": "",
+  "how": "",
+  "brief": "14.5",
+  "agrees": true
+ },
+ "D6.all.window": {
+  "value": 56577,
+  "unit": "rows",
+  "how": "window 1840-1890",
+  "brief": "56577",
+  "agrees": true
+ },
+ "D6.all.N_bkg": {
+  "value": 34767.5,
+  "unit": "candidates",
+  "how": "sidebands x 50/40",
+  "brief": "34767.5",
+  "agrees": true
+ },
+ "D6.all.z": {
+  "value": 116.9658,
+  "unit": "",
+  "how": "",
+  "brief": "117",
+  "agrees": true
+ },
+ "blocks100.n": {
+  "value": 915,
+  "unit": "blocks",
+  "how": "rows // 100",
+  "brief": "915",
+  "agrees": true
+ },
+ "blocks100.z_median": {
+  "value": 3.9698,
+  "unit": "",
+  "how": "median z of the 915 blocks",
+  "brief": "4.0",
+  "agrees": true
+ },
+ "blocks100.z_p16": {
+  "value": 2.0996,
+  "unit": "",
+  "how": "z: 16th percentile (the central 68%: two in three)",
+  "brief": "2.1",
+  "agrees": true
+ },
+ "blocks100.z_p84": {
+  "value": 6.0512,
+  "unit": "",
+  "how": "z: 84th percentile",
+  "brief": "6.1",
+  "agrees": true
+ },
+ "blocks100.z_ge3_pct": {
+  "value": 69.945,
+  "unit": "%",
+  "how": "share of blocks with z >= 3",
+  "brief": "70",
+  "agrees": true
+ },
+ "blocks100.z_ge5_pct": {
+  "value": 31.475,
+  "unit": "%",
+  "how": "share of blocks with z >= 5",
+  "brief": "31",
+  "agrees": true
+ },
+ "blocks100.N_bkg_min": {
+  "value": 18.0,
+  "unit": "candidates",
+  "how": "",
+  "brief": "18.0",
+  "agrees": true
+ },
+ "blocks100.N_bkg_max": {
+  "value": 56.4,
+  "unit": "candidates",
+  "how": "",
+  "brief": "56.4",
+  "agrees": true
+ },
+ "blocks100.N_bkg_mean": {
+  "value": 36.4498,
+  "unit": "candidates",
+  "how": "",
+  "brief": "36.4",
+  "agrees": true
+ },
+ "blocks100.N_bkg_scatter": {
+  "value": 5.7251,
+  "unit": "candidates",
+  "how": "standard deviation, ddof=1",
+  "brief": "5.7",
+  "agrees": true
+ },
+ "blocks100.N_sig_min": {
+  "value": -9.4,
+  "unit": "candidates",
+  "how": "",
+  "brief": "-9.4",
+  "agrees": true
+ },
+ "blocks100.N_sig_max": {
+  "value": 58.8,
+  "unit": "candidates",
+  "how": "",
+  "brief": "58.8",
+  "agrees": true
+ },
+ "blocks100.N_sig_mean": {
+  "value": 23.725,
+  "unit": "candidates",
+  "how": "",
+  "brief": "23.7",
+  "agrees": true
+ },
+ "blocks100.N_sig_scatter": {
+  "value": 10.3635,
+  "unit": "candidates",
+  "how": "standard deviation, ddof=1",
+  "brief": "10.4",
+  "agrees": true
+ },
+ "blocks100.N_sig_p16": {
+  "value": 13.8,
+  "unit": "candidates",
+  "how": "16th percentile",
+  "brief": "13.8",
+  "agrees": true
+ },
+ "blocks100.N_sig_p84": {
+  "value": 33.8,
+  "unit": "candidates",
+  "how": "84th percentile",
+  "brief": "33.8",
+  "agrees": true
+ },
+ "blocks100.N_sig_below0": {
+  "value": 12,
+  "unit": "blocks",
+  "how": "",
+  "brief": "12",
+  "agrees": true
+ },
+ "block2.window": {
+  "value": 63,
+  "unit": "rows",
+  "how": "rows 101-200",
+  "brief": "63",
+  "agrees": true
+ },
+ "block2.N_bkg": {
+  "value": 32.4,
+  "unit": "candidates",
+  "how": "",
+  "brief": "32.4",
+  "agrees": true
+ },
+ "block2.N_sig": {
+  "value": 30.6,
+  "unit": "candidates",
+  "how": "",
+  "brief": "30.6",
+  "agrees": true
+ },
+ "block2.z": {
+  "value": 5.3759,
+  "unit": "",
+  "how": "",
+  "brief": "5.4",
+  "agrees": true
+ },
+ "block3.window": {
+  "value": 62,
+  "unit": "rows",
+  "how": "rows 201-300",
+  "brief": "62",
+  "agrees": true
+ },
+ "block3.N_bkg": {
+  "value": 37.2,
+  "unit": "candidates",
+  "how": "",
+  "brief": "37.2",
+  "agrees": true
+ },
+ "block3.N_sig": {
+  "value": 24.8,
+  "unit": "candidates",
+  "how": "",
+  "brief": "24.8",
+  "agrees": true
+ },
+ "block3.z": {
+  "value": 4.0661,
+  "unit": "",
+  "how": "",
+  "brief": "4.1",
+  "agrees": true
+ },
+ "block4.window": {
+  "value": 64,
+  "unit": "rows",
+  "how": "rows 301-400",
+  "brief": "64",
+  "agrees": true
+ },
+ "block4.N_bkg": {
+  "value": 33.6,
+  "unit": "candidates",
+  "how": "",
+  "brief": "33.6",
+  "agrees": true
+ },
+ "block4.N_sig": {
+  "value": 30.4,
+  "unit": "candidates",
+  "how": "",
+  "brief": "30.4",
+  "agrees": true
+ },
+ "block4.z": {
+  "value": 5.2445,
+  "unit": "",
+  "how": "",
+  "brief": "5.2",
+  "agrees": true
+ },
+ "block5.window": {
+  "value": 61,
+  "unit": "rows",
+  "how": "rows 401-500",
+  "brief": "61",
+  "agrees": true
+ },
+ "block5.N_bkg": {
+  "value": 37.2,
+  "unit": "candidates",
+  "how": "",
+  "brief": "37.2",
+  "agrees": true
+ },
+ "block5.N_sig": {
+  "value": 23.8,
+  "unit": "candidates",
+  "how": "",
+  "brief": "23.8",
+  "agrees": true
+ },
+ "block5.z": {
+  "value": 3.9022,
+  "unit": "",
+  "how": "",
+  "brief": "3.9",
+  "agrees": true
+ },
+ "block6.window": {
+  "value": 59,
+  "unit": "rows",
+  "how": "rows 501-600",
+  "brief": "59",
+  "agrees": true
+ },
+ "block6.N_bkg": {
+  "value": 36.0,
+  "unit": "candidates",
+  "how": "",
+  "brief": "36.0",
+  "agrees": true
+ },
+ "block6.N_sig": {
+  "value": 23.0,
+  "unit": "candidates",
+  "how": "",
+  "brief": "23.0",
+  "agrees": true
+ },
+ "block6.z": {
+  "value": 3.8333,
+  "unit": "",
+  "how": "",
+  "brief": "3.8",
+  "agrees": true
+ },
+ "blocks100.sidebands_mean": {
+  "value": 30.3749,
+  "unit": "rows",
+  "how": "both sidebands per block of 100",
+  "brief": "30.4",
+  "agrees": true
+ },
+ "blocks100.sidebands_scatter": {
+  "value": 4.7709,
+  "unit": "rows",
+  "how": "ddof=1",
+  "brief": "4.8",
+  "agrees": true
+ },
+ "blocks100.sidebands_sqrt_mean": {
+  "value": 5.5113,
+  "unit": "",
+  "how": "",
+  "brief": "5.5",
+  "agrees": true
+ },
+ "blocks100.sidebands_within_root_pct": {
+  "value": 75.847,
+  "unit": "%",
+  "how": "share within mean +- sqrt(mean)",
+  "brief": "76",
+  "agrees": true
+ },
+ "z_growth.sqrt_ratio": {
+  "value": 7.8138,
+  "unit": "",
+  "how": "sqrt(91 583 / 1500)",
+  "brief": "7.8",
+  "agrees": true
+ },
+ "z_growth.product_rounded": {
+  "value": 115.44,
+  "unit": "",
+  "how": "14.8 x 7.8 as on the slide",
+  "brief": "116",
+  "agrees": false
+ },
+ "z_growth.product_exact": {
+  "value": 115.6489,
+  "unit": "",
+  "how": "z(1500) x sqrt(N/1500), unrounded"
+ },
+ "first100.hist8": {
+  "value": [
+   1,
+   4,
+   9,
+   6,
+   4,
+   9,
+   16,
+   10,
+   12,
+   5,
+   10,
+   5,
+   7,
+   2
+  ],
+  "unit": "rows per 8 MeV/c^2",
+  "how": "14 bins from 1808",
+  "brief": "1, 4, 9, 6, 4, 9, 16, 10, 12, 5, 10, 5, 7, 2",
+  "agrees": null
+ },
+ "first100.hist8_sum": {
+  "value": 100,
+  "unit": "rows",
+  "how": "rows of the 100 inside 1808-1920"
+ },
+ "sqrtn.blocks": {
+  "value": 61,
+  "unit": "blocks",
+  "how": "rows // 1500",
+  "brief": "61",
+  "agrees": true
+ },
+ "sqrtn.first_block": {
+  "value": 64,
+  "unit": "rows",
+  "how": "first 1500 rows, 1860-1862",
+  "brief": "64",
+  "agrees": true
+ },
+ "sqrtn.first_block_sqrt": {
+  "value": 8.0,
+  "unit": "",
+  "how": "sqrt(64)",
+  "brief": "8.0",
+  "agrees": true
+ },
+ "sqrtn.mean": {
+  "value": 56.1148,
+  "unit": "rows",
+  "how": "mean of the 61 counts",
+  "brief": "56.1",
+  "agrees": true
+ },
+ "sqrtn.sqrt_mean": {
+  "value": 7.491,
+  "unit": "",
+  "how": "",
+  "brief": "7.5",
+  "agrees": true
+ },
+ "sqrtn.within": {
+  "value": 40,
+  "unit": "of 61",
+  "how": "counts within mean +- sqrt(mean)",
+  "brief": "40",
+  "agrees": true
+ },
+ "sqrtn.min": {
+  "value": 40,
+  "unit": "rows",
+  "how": "",
+  "brief": "40",
+  "agrees": true
+ },
+ "sqrtn.max": {
+  "value": 69,
+  "unit": "rows",
+  "how": "",
+  "brief": "69",
+  "agrees": true
+ },
+ "sqrtn.scatter": {
+  "value": 6.8291,
+  "unit": "rows",
+  "how": "ddof=1",
+  "brief": "6.8",
+  "agrees": true
+ },
+ "sqrtn.band_top": {
+  "value": 63.6057,
+  "unit": "rows",
+  "how": "mean + sqrt(mean)",
+  "brief": "63.6",
+  "agrees": true
+ },
+ "bkgonly.blocks": {
+  "value": 305,
+  "unit": "blocks",
+  "how": "rows // 300",
+  "brief": "305",
+  "agrees": true
+ },
+ "bkgonly.mean": {
+  "value": 43.6164,
+  "unit": "rows",
+  "how": "upper sideband per block of 300",
+  "brief": "43.6",
+  "agrees": true
+ },
+ "bkgonly.scatter": {
+  "value": 6.4037,
+  "unit": "rows",
+  "how": "ddof=1",
+  "brief": "6.4",
+  "agrees": true
+ },
+ "bkgonly.sqrt_mean": {
+  "value": 6.6043,
+  "unit": "",
+  "how": "",
+  "brief": "6.6",
+  "agrees": true
+ },
+ "bkgonly.within": {
+  "value": 211,
+  "unit": "of 305",
+  "how": "within mean +- sqrt(mean)",
+  "brief": "211",
+  "agrees": true
+ },
+ "bkgonly.min": {
+  "value": 24,
+  "unit": "rows",
+  "how": "",
+  "brief": "24",
+  "agrees": true
+ },
+ "bkgonly.max": {
+  "value": 58,
+  "unit": "rows",
+  "how": "",
+  "brief": "58",
+  "agrees": true
+ },
+ "gauss.area_within_1": {
+  "value": 0.68269,
+  "unit": "",
+  "how": "",
+  "brief": "0.683",
+  "agrees": true
+ },
+ "gauss.area_within_2": {
+  "value": 0.9544997,
+  "unit": "",
+  "how": "",
+  "brief": "0.954",
+  "agrees": true
+ },
+ "gauss.area_within_3": {
+  "value": 0.9973,
+  "unit": "",
+  "how": "",
+  "brief": "0.9973",
+  "agrees": true
+ },
+ "gauss.height_at_1": {
+  "value": 0.60653,
+  "unit": "of the top",
+  "how": "exp(-1^2/2)",
+  "brief": "0.61",
+  "agrees": true
+ },
+ "gauss.height_at_2": {
+  "value": 0.13534,
+  "unit": "of the top",
+  "how": "exp(-2^2/2)",
+  "brief": "0.14",
+  "agrees": true
+ },
+ "gauss.height_at_3": {
+  "value": 0.01111,
+  "unit": "of the top",
+  "how": "exp(-3^2/2)",
+  "brief": "0.011",
+  "agrees": true
+ },
+ "tail.z1": {
+  "value": 0.158655,
+  "unit": "",
+  "how": "norm.sf(1)",
+  "brief": "0.16",
+  "agrees": true
+ },
+ "tail.z1_one_in": {
+  "value": 6.3,
+  "unit": "",
+  "how": "1 / tail",
+  "brief": "6.3",
+  "agrees": true
+ },
+ "tail.z2": {
+  "value": 0.0227501,
+  "unit": "",
+  "how": "norm.sf(2)",
+  "brief": "0.023",
+  "agrees": true
+ },
+ "tail.z2_one_in": {
+  "value": 44.0,
+  "unit": "",
+  "how": "1 / tail",
+  "brief": "44",
+  "agrees": true
+ },
+ "tail.z3": {
+  "value": 0.0013499,
+  "unit": "",
+  "how": "norm.sf(3)",
+  "brief": "0.0013",
+  "agrees": true
+ },
+ "tail.z3_one_in": {
+  "value": 740.8,
+  "unit": "",
+  "how": "1 / tail",
+  "brief": "741",
+  "agrees": true
+ },
+ "tail.z5": {
+  "value": 2.86652e-07,
+  "unit": "",
+  "how": "norm.sf(5)",
+  "brief": "2.9e-7",
+  "agrees": true
+ },
+ "tail.z5_one_in": {
+  "value": 3488555.8,
+  "unit": "",
+  "how": "1 / tail"
+ },
+ "tail.z5_one_in_million": {
+  "value": 3.489,
+  "unit": "million",
+  "how": "",
+  "brief": "3.5",
+  "agrees": true
+ },
+ "tail.z3_exact": {
+  "value": 0.001349898,
+  "unit": "",
+  "how": "",
+  "brief": "0.00135",
+  "agrees": true
+ },
+ "tail.z2_exact": {
+  "value": 0.02275013,
+  "unit": "",
+  "how": "",
+  "brief": "0.0228",
+  "agrees": true
+ },
+ "tail.z1_exact": {
+  "value": 0.15866,
+  "unit": "",
+  "how": "",
+  "brief": "0.159",
+  "agrees": true
+ },
+ "tail.z5_exact": {
+  "value": 2.86652e-07,
+  "unit": "",
+  "how": "",
+  "brief": "2.87e-7",
+  "agrees": true
+ },
+ "tail.z2.5": {
+  "value": 0.00621,
+  "unit": "",
+  "how": "norm.sf(2.5)",
+  "brief": "0.0062",
+  "agrees": true
+ },
+ "tail.z2.5_one_in": {
+  "value": 161.0,
+  "unit": "",
+  "how": "",
+  "brief": "161",
+  "agrees": true
+ },
+ "tail.first100_exact_z": {
+  "value": 0.005603,
+  "unit": "",
+  "how": "norm.sf(2.536), the unrounded z of the first 100 rows"
+ },
+ "tail.ratio_3_to_5": {
+  "value": 4709.2,
+  "unit": "",
+  "how": "sf(3) / sf(5)",
+  "brief": "4.7e3",
+  "agrees": true
+ },
+ "tail.one_sided_p0.05_z": {
+  "value": 1.6449,
+  "unit": "",
+  "how": "norm.isf(0.05)",
+  "brief": "1.6",
+  "agrees": true
+ },
+ "tail.z5.9": {
+  "value": 1.82e-09,
+  "unit": "",
+  "how": "norm.sf(5.9)",
+  "brief": "1.8e-9",
+  "agrees": true
+ },
+ "quick23.z": {
+  "value": 3.0,
+  "unit": "",
+  "how": "30 / sqrt(100)",
+  "brief": "3.0",
+  "agrees": true
+ },
+ "tail.z3.9_one_in": {
+  "value": 20792.0,
+  "unit": "",
+  "how": "1 / norm.sf(3.9)",
+  "brief": "2.08e4",
+  "agrees": true
+ },
+ "tail.z2.1_one_in": {
+  "value": 56.0,
+  "unit": "",
+  "how": "1 / norm.sf(2.1)",
+  "brief": "56",
+  "agrees": true
+ },
+ "fit.bins": {
+  "value": 45,
+  "unit": "bins",
+  "how": "1820-1910 in 2 MeV/c^2",
+  "brief": "45",
+  "agrees": true
+ },
+ "fit.N_sig": {
+  "value": 20992.801,
+  "unit": "candidates",
+  "how": "curve_fit, sigma=sqrt(n), absolute_sigma",
+  "brief": "20993",
+  "agrees": true
+ },
+ "fit.N_sig_err": {
+  "value": 275.671,
+  "unit": "candidates",
+  "how": "sqrt(diag(pcov))",
+  "brief": "276",
+  "agrees": true
+ },
+ "fit.mu": {
+  "value": 1864.47239,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.472",
+  "agrees": true
+ },
+ "fit.mu_err": {
+  "value": 0.09648,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.096",
+  "agrees": true
+ },
+ "fit.sigma": {
+  "value": 7.64504,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "7.645",
+  "agrees": true
+ },
+ "fit.sigma_err": {
+  "value": 0.099,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.099",
+  "agrees": true
+ },
+ "fit.a": {
+  "value": -1.50823,
+  "unit": "candidates per bin per MeV/c^2",
+  "how": "slope",
+  "brief": "-1.51",
+  "agrees": true
+ },
+ "fit.a_err": {
+  "value": 0.2223,
+  "unit": "",
+  "how": "",
+  "brief": "0.22",
+  "agrees": true
+ },
+ "fit.b": {
+  "value": 1414.0852,
+  "unit": "candidates per bin",
+  "how": "level at 1865",
+  "brief": "1414.1",
+  "agrees": true
+ },
+ "fit.b_err": {
+  "value": 7.6541,
+  "unit": "",
+  "how": "",
+  "brief": "7.7",
+  "agrees": true
+ },
+ "fit.chi2": {
+  "value": 53.3632,
+  "unit": "",
+  "how": "sum of squared pulls",
+  "brief": "53.4",
+  "agrees": true
+ },
+ "fit.ndf": {
+  "value": 40,
+  "unit": "",
+  "how": "45 - 5",
+  "brief": "40",
+  "agrees": true
+ },
+ "fit.chi2_prob": {
+  "value": 0.0768,
+  "unit": "",
+  "how": "chi2.sf(53.36, 40)",
+  "brief": "0.08",
+  "agrees": true
+ },
+ "fit.pulls_within1": {
+  "value": 25,
+  "unit": "of 45",
+  "how": "|pull| <= 1",
+  "brief": "25",
+  "agrees": true
+ },
+ "fit.pulls_within2": {
+  "value": 42,
+  "unit": "of 45",
+  "how": "|pull| <= 2",
+  "brief": "42",
+  "agrees": true
+ },
+ "fit.pull_first": {
+  "value": -0.9858,
+  "unit": "",
+  "how": "bin 1820-1822",
+  "brief": "-0.99",
+  "agrees": true
+ },
+ "fit.pull_last": {
+  "value": -1.0423,
+  "unit": "",
+  "how": "bin 1908-1910",
+  "brief": "-1.04",
+  "agrees": true
+ },
+ "fit.pull_max": {
+  "value": 2.9118,
+  "unit": "",
+  "how": "largest |pull|, bin centre 1863",
+  "brief": "2.91",
+  "agrees": true
+ },
+ "fit.pull_max_bin_centre": {
+  "value": 1863.0,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1863",
+  "agrees": true
+ },
+ "fit.top": {
+  "value": 2190.942,
+  "unit": "candidates per bin",
+  "how": "N_sig x 2 / (sigma sqrt(2 pi))",
+  "brief": "2191",
+  "agrees": true
+ },
+ "fit.sqrt_2pi": {
+  "value": 2.5066,
+  "unit": "",
+  "how": "",
+  "brief": "2.507",
+  "agrees": true
+ },
+ "fit.gauss_sum_45_bins": {
+  "value": 20992.801,
+  "unit": "candidates",
+  "how": "the Gaussian's values in the 45 bins, added",
+  "brief": "20993",
+  "agrees": true
+ },
+ "fit.sigma_rel_pct": {
+  "value": 0.41,
+  "unit": "% of the mass",
+  "how": "sigma / mu",
+  "brief": "0.41",
+  "agrees": true
+ },
+ "bin1820.n": {
+  "value": 1443,
+  "unit": "candidates",
+  "how": "bin 1820-1822",
+  "brief": "1443",
+  "agrees": true
+ },
+ "bin1820.sqrt": {
+  "value": 37.9868,
+  "unit": "",
+  "how": "",
+  "brief": "38.0",
+  "agrees": true
+ },
+ "bin1820.rel_pct": {
+  "value": 2.6325,
+  "unit": "%",
+  "how": "1 / sqrt(n)",
+  "brief": "2.6",
+  "agrees": true
+ },
+ "bin1862.n": {
+  "value": 3746,
+  "unit": "candidates",
+  "how": "bin 1862-1864",
+  "brief": "3746",
+  "agrees": true
+ },
+ "bin1862.sqrt": {
+  "value": 61.2046,
+  "unit": "",
+  "how": "",
+  "brief": "61.2",
+  "agrees": true
+ },
+ "bin1862.rel_pct": {
+  "value": 1.6339,
+  "unit": "%",
+  "how": "1 / sqrt(n)",
+  "brief": "1.6",
+  "agrees": true
+ },
+ "bin1908.n": {
+  "value": 1310,
+  "unit": "candidates",
+  "how": "bin 1908-1910",
+  "brief": "1310",
+  "agrees": true
+ },
+ "bin1908.sqrt": {
+  "value": 36.1939,
+  "unit": "",
+  "how": "",
+  "brief": "36.2",
+  "agrees": true
+ },
+ "bin1908.rel_pct": {
+  "value": 2.7629,
+  "unit": "%",
+  "how": "1 / sqrt(n)",
+  "brief": "2.8",
+  "agrees": true
+ },
+ "bin1863.a_times_dm": {
+  "value": 3.0165,
+  "unit": "candidates",
+  "how": "a x (1863 - 1865)",
+  "brief": "3.0",
+  "agrees": true
+ },
+ "bin1863.background": {
+  "value": 1417.1017,
+  "unit": "candidates",
+  "how": "",
+  "brief": "1417.1",
+  "agrees": true
+ },
+ "bin1863.dist_widths": {
+  "value": -0.19259,
+  "unit": "",
+  "how": "(1863 - mu) / sigma",
+  "brief": "-0.19",
+  "agrees": true
+ },
+ "bin1863.exp": {
+  "value": 0.98162,
+  "unit": "",
+  "how": "",
+  "brief": "0.982",
+  "agrees": true
+ },
+ "bin1863.peak": {
+  "value": 2150.683,
+  "unit": "candidates",
+  "how": "",
+  "brief": "2150.7",
+  "agrees": true
+ },
+ "bin1863.model": {
+  "value": 3567.7847,
+  "unit": "candidates",
+  "how": "",
+  "brief": "3567.8",
+  "agrees": true
+ },
+ "bin1863.miss": {
+  "value": 178.2153,
+  "unit": "candidates",
+  "how": "",
+  "brief": "178.2",
+  "agrees": true
+ },
+ "bin1863.pull": {
+  "value": 2.9118,
+  "unit": "",
+  "how": "",
+  "brief": "2.91",
+  "agrees": true
+ },
+ "bin1863.pull_vs_line": {
+  "value": 61.8657,
+  "unit": "",
+  "how": "(3746 - line) / sqrt(line): BumpHunt's 'the file'",
+  "brief": "61.9",
+  "agrees": true
+ },
+ "bin1863.rounded_check": {
+  "value": 1417.12,
+  "unit": "",
+  "how": "as on slide 25, rounded inputs",
+  "brief": "1417.1",
+  "agrees": true
+ },
+ "valley.chi2_start": {
+  "value": 11589.2,
+  "unit": "",
+  "how": "chi2 at mu=1855, sigma=12, top, a, b at best",
+  "brief": "11589",
+  "agrees": true
+ },
+ "valley.slope_mu": {
+  "value": -1590.79,
+  "unit": "per MeV/c^2",
+  "how": "d chi2 / d mu at (1855, 12)",
+  "brief": "-1591",
+  "agrees": true
+ },
+ "valley.slope_sigma": {
+  "value": 995.83,
+  "unit": "per MeV/c^2",
+  "how": "d chi2 / d sigma at (1855, 12)",
+  "brief": "996",
+  "agrees": true
+ },
+ "valley.step1_mu": {
+  "value": 1856.5908,
+  "unit": "MeV/c^2",
+  "how": "1855 - 0.001 x slope",
+  "brief": "1856.6",
+  "agrees": true
+ },
+ "valley.step1_sigma": {
+  "value": 11.0042,
+  "unit": "MeV/c^2",
+  "how": "12 - 0.001 x slope",
+  "brief": "11.0",
+  "agrees": true
+ },
+ "valley.chi2_step1": {
+  "value": 8219.05,
+  "unit": "",
+  "how": "after 1 steps, eta = 0.001",
+  "brief": "8219",
+  "agrees": true
+ },
+ "valley.chi2_step2": {
+  "value": 5501.69,
+  "unit": "",
+  "how": "after 2 steps, eta = 0.001",
+  "brief": "5502",
+  "agrees": true
+ },
+ "valley.chi2_step3": {
+  "value": 3498.03,
+  "unit": "",
+  "how": "after 3 steps, eta = 0.001",
+  "brief": "3498",
+  "agrees": true
+ },
+ "valley.chi2_step10": {
+  "value": 143.58,
+  "unit": "",
+  "how": "after 10 steps, eta = 0.001",
+  "brief": "144",
+  "agrees": true
+ },
+ "valley.chi2_step100": {
+  "value": 53.36,
+  "unit": "",
+  "how": "after 100 steps, eta = 0.001",
+  "brief": "53.4",
+  "agrees": true
+ },
+ "valley.step10_mu": {
+  "value": 1863.58,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1863.58",
+  "agrees": true
+ },
+ "valley.step10_sigma": {
+  "value": 7.697,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "7.70",
+  "agrees": true
+ },
+ "valley.step100_mu": {
+  "value": 1864.47239,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.47",
+  "agrees": true
+ },
+ "valley.step100_sigma": {
+  "value": 7.64504,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "7.65",
+  "agrees": true
+ },
+ "valley.start1830_chi2_500": {
+  "value": 10453.38,
+  "unit": "",
+  "how": "start (1830, 12), 500 steps",
+  "brief": "10453",
+  "agrees": true
+ },
+ "valley.line_only_chi2": {
+  "value": 10453.38,
+  "unit": "",
+  "how": "chi2 of the line alone",
+  "brief": "10453.39",
+  "agrees": false
+ },
+ "valley.best_chi2": {
+  "value": 53.36,
+  "unit": "",
+  "how": "",
+  "brief": "53.36",
+  "agrees": true
+ },
+ "valley.chi2_start_Nsig_held": {
+  "value": 5921.44,
+  "unit": "",
+  "how": "same trial with N_sig (not the top) held at 20 993"
+ },
+ "drag1869.5.chi2": {
+  "value": 2774.63,
+  "unit": "",
+  "how": "mu = 1869.5, others at best",
+  "brief": "2775",
+  "agrees": true
+ },
+ "drag1869.5.pull_min": {
+  "value": -17.617,
+  "unit": "",
+  "how": "",
+  "brief": "-17.6",
+  "agrees": true
+ },
+ "drag1869.5.pull_max": {
+  "value": 14.294,
+  "unit": "",
+  "how": "",
+  "brief": "14.3",
+  "agrees": true
+ },
+ "gaussonly.sigma": {
+  "value": 33.316,
+  "unit": "MeV/c^2",
+  "how": "Gaussian without background on the 45 bins",
+  "brief": "33.3",
+  "agrees": true
+ },
+ "gaussonly.mu": {
+  "value": 1863.551,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1863.6",
+  "agrees": true
+ },
+ "gaussonly.chi2": {
+  "value": 4368.24,
+  "unit": "",
+  "how": "",
+  "brief": "4368",
+  "agrees": true
+ },
+ "gaussonly.ndf": {
+  "value": 42,
+  "unit": "",
+  "how": "",
+  "brief": "42",
+  "agrees": true
+ },
+ "gaussonly.N": {
+  "value": 97599.5,
+  "unit": "candidates",
+  "how": "the Gaussian's area",
+  "brief": "97599",
+  "agrees": false
+ },
+ "gaussonly.top": {
+  "value": 2337.442,
+  "unit": "candidates per bin",
+  "how": "",
+  "brief": "2337",
+  "agrees": true
+ },
+ "gaussonly.pull_min": {
+  "value": -11.988,
+  "unit": "",
+  "how": "",
+  "brief": "-12.0",
+  "agrees": true
+ },
+ "gaussonly.pull_max": {
+  "value": 23.019,
+  "unit": "",
+  "how": "",
+  "brief": "23.0",
+  "agrees": true
+ },
+ "gaussonly.pulls_beyond2": {
+  "value": 40,
+  "unit": "of 45",
+  "how": "",
+  "brief": "40",
+  "agrees": true
+ },
+ "dchi2.mu_plus_err": {
+  "value": 54.362,
+  "unit": "",
+  "how": "chi2 with mu = mu_hat + 0.096, other four refitted",
+  "brief": "54.4",
+  "agrees": true
+ },
+ "count_yield_rounded": {
+  "value": 21740,
+  "unit": "candidates",
+  "how": "21 735 to tens",
+  "brief": "21740",
+  "agrees": true
+ },
+ "wa.diff": {
+  "value": 0.3676,
+  "unit": "MeV/c^2",
+  "how": "1864.84 - mu",
+  "brief": "0.368",
+  "agrees": true
+ },
+ "wa.comb_err": {
+  "value": 0.1044,
+  "unit": "MeV/c^2",
+  "how": "sqrt(0.096^2 + 0.04^2)",
+  "brief": "0.104",
+  "agrees": true
+ },
+ "wa.z": {
+  "value": 3.52,
+  "unit": "",
+  "how": "0.368 / 0.104",
+  "brief": "3.5",
+  "agrees": true
+ },
+ "wa.z_2024_err": {
+  "value": 3.383,
+  "unit": "",
+  "how": "with the 2024 edition's +- 0.05",
+  "brief": "3.4",
+  "agrees": true
+ },
+ "scale.D": {
+  "value": 1723.704,
+  "unit": "MeV",
+  "how": "(M^2 - m_K^2 - m_pi^2) / M, PDG 2026 masses",
+  "brief": "1724",
+  "agrees": true
+ },
+ "scale.pct": {
+  "value": 0.0213,
+  "unit": "%",
+  "how": "0.368 / 1724: momentum scale that moves the peak by 0.368",
+  "brief": "0.021",
+  "agrees": true
+ },
+ "mc.bin_width_10": {
+  "value": 68.7449,
+  "unit": "MeV/c^2",
+  "how": "(max - min) / 10",
+  "brief": "68.7",
+  "agrees": true
+ },
+ "mc.counts_10": {
+  "value": [
+   14575,
+   69648,
+   7359,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "unit": "rows",
+  "how": "np.histogram(M, bins=10)",
+  "brief": "14575, 69648, 7359, 0, 0, 0, 0, 0, 0, 1",
+  "agrees": null
+ },
+ "mc.gauss10_mu": {
+  "value": 1863.164,
+  "unit": "MeV/c^2",
+  "how": "unweighted Gaussian fit to the ten bins",
+  "brief": "1863.2",
+  "agrees": true
+ },
+ "mc.gauss10_sigma": {
+  "value": 35.211,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "35",
+  "agrees": true
+ },
+ "mc.mean_M": {
+  "value": 1864.1046,
+  "unit": "MeV/c^2",
+  "how": "mean of M",
+  "brief": "1864.10",
+  "agrees": true
+ },
+ "mc.std_M": {
+  "value": 25.5651,
+  "unit": "MeV/c^2",
+  "how": "standard deviation of M, ddof=1",
+  "brief": "25.6",
+  "agrees": true
+ },
+ "bump.line_first": {
+  "value": 1480.447,
+  "unit": "candidates per bin",
+  "how": "a(1821-1865)+b",
+  "brief": "1480",
+  "agrees": true
+ },
+ "bump.line_last": {
+  "value": 1347.723,
+  "unit": "candidates per bin",
+  "how": "a(1909-1865)+b",
+  "brief": "1348",
+  "agrees": true
+ },
+ "bump.line_total": {
+  "value": 63633.84,
+  "unit": "candidates",
+  "how": "sum over 45 bins",
+  "brief": "63634",
+  "agrees": true
+ },
+ "bump.seed45_first3": {
+  "value": [
+   1.062,
+   1.734,
+   2.146
+  ],
+  "unit": "",
+  "how": "largest z of draws 1, 2, 3",
+  "brief": "1.1, 1.7, 2.2",
+  "agrees": null
+ },
+ "bump.seed45_100_above2": {
+  "value": 60,
+  "unit": "of 100",
+  "how": "draws 1-100",
+  "brief": "60",
+  "agrees": true
+ },
+ "bump.seed45_100_above3": {
+  "value": 5,
+  "unit": "of 100",
+  "how": "",
+  "brief": "5",
+  "agrees": true
+ },
+ "bump.seed45_10000_above2_pct": {
+  "value": 65.81,
+  "unit": "%",
+  "how": "draws 1-10000",
+  "brief": "65.8",
+  "agrees": true
+ },
+ "bump.seed45_10000_above3_pct": {
+  "value": 6.76,
+  "unit": "%",
+  "how": "",
+  "brief": "6.8",
+  "agrees": true
+ },
+ "lee.no3_one": {
+  "value": 0.99865,
+  "unit": "",
+  "how": "1 - 0.00135",
+  "brief": "0.99865",
+  "agrees": true
+ },
+ "lee.no3_45": {
+  "value": 0.941,
+  "unit": "",
+  "how": "0.99865^45",
+  "brief": "0.941",
+  "agrees": true
+ },
+ "lee.some3_45": {
+  "value": 0.059,
+  "unit": "",
+  "how": "1 - 0.99865^45",
+  "brief": "0.059",
+  "agrees": true
+ },
+ "lee.some3_45_one_in": {
+  "value": 16.96,
+  "unit": "",
+  "how": "",
+  "brief": "17",
+  "agrees": true
+ },
+ "lee.some2_45": {
+  "value": 0.64498,
+  "unit": "",
+  "how": "1 - 0.97725^45",
+  "brief": "0.64",
+  "agrees": true
+ },
+ "lee.twenty_looks_5pct": {
+  "value": 0.6415,
+  "unit": "",
+  "how": "1 - 0.95^20",
+  "brief": "0.64",
+  "agrees": true
+ },
+ "cy4.some3_100": {
+  "value": 0.1264,
+  "unit": "",
+  "how": "1 - 0.99865^100",
+  "brief": "0.13",
+  "agrees": true
+ },
+ "cy2.z": {
+  "value": 5.774,
+  "unit": "",
+  "how": "100 / sqrt(300)",
+  "brief": "5.8",
+  "agrees": true
+ },
+ "sel.rows_nocut": {
+  "value": 91534,
+  "unit": "rows",
+  "how": "rows without TAU = -100",
+  "brief": "91534",
+  "agrees": true
+ },
+ "sel.mu_nocut": {
+  "value": 1864.474487,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.474",
+  "agrees": true
+ },
+ "sel.mu_nocut_err": {
+  "value": 0.0964,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.096",
+  "agrees": true
+ },
+ "sel.n": {
+  "value": 120,
+  "unit": "selections",
+  "how": "6 x 5 x 4",
+  "brief": "120",
+  "agrees": true
+ },
+ "sel.mu_min": {
+  "value": 1864.21532,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.22",
+  "agrees": true
+ },
+ "sel.mu_max": {
+  "value": 1864.65128,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.65",
+  "agrees": true
+ },
+ "sel.err_min": {
+  "value": 0.0813,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.081",
+  "agrees": true
+ },
+ "sel.err_max": {
+  "value": 0.1693,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.169",
+  "agrees": true
+ },
+ "sel.lowest_err": {
+  "value": 0.107,
+  "unit": "MeV/c^2",
+  "how": "+- of the lowest mass",
+  "brief": "0.11",
+  "agrees": true
+ },
+ "sel.highest_err": {
+  "value": 0.151,
+  "unit": "MeV/c^2",
+  "how": "+- of the highest mass",
+  "brief": "0.15",
+  "agrees": true
+ },
+ "sel.span": {
+  "value": 0.436,
+  "unit": "MeV/c^2",
+  "how": "highest - lowest",
+  "brief": "0.44",
+  "agrees": true
+ },
+ "sel.within1": {
+  "value": 70,
+  "unit": "of 120",
+  "how": "|mu_i - mu_nocut| <= own +-",
+  "brief": "70",
+  "agrees": true
+ },
+ "sel.within2": {
+  "value": 116,
+  "unit": "of 120",
+  "how": "<= 2 x own +-",
+  "brief": "116",
+  "agrees": true
+ },
+ "sel.zwa_max": {
+  "value": 5.463,
+  "unit": "",
+  "how": "(1864.84 - mu_i) / sqrt(e_i^2 + 0.04^2), largest",
+  "brief": "5.5",
+  "agrees": true
+ },
+ "sel.zwa_min": {
+  "value": 1.206,
+  "unit": "",
+  "how": "smallest",
+  "brief": "1.2",
+  "agrees": true
+ },
+ "sel.zwa_max_2024": {
+  "value": 5.284,
+  "unit": "",
+  "how": "with +- 0.05",
+  "brief": "5.3",
+  "agrees": true
+ },
+ "sel.zwa_min_2024": {
+  "value": 1.184,
+  "unit": "",
+  "how": "with +- 0.05",
+  "brief": "1.2",
+  "agrees": true
+ },
+ "half1.rows": {
+  "value": 45791,
+  "unit": "rows",
+  "how": "",
+  "brief": "45791",
+  "agrees": true
+ },
+ "half2.rows": {
+  "value": 45792,
+  "unit": "rows",
+  "how": "",
+  "brief": "45792",
+  "agrees": true
+ },
+ "half1.N_sig": {
+  "value": 10531.9,
+  "unit": "candidates",
+  "how": "fit as fixed",
+  "brief": "10532",
+  "agrees": true
+ },
+ "half1.N_sig_err": {
+  "value": 194.45,
+  "unit": "candidates",
+  "how": "",
+  "brief": "194",
+  "agrees": true
+ },
+ "half1.mu": {
+  "value": 1864.5129,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.51",
+  "agrees": true
+ },
+ "half1.mu_err": {
+  "value": 0.1351,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.14",
+  "agrees": true
+ },
+ "half1.sigma": {
+  "value": 7.5988,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "7.60",
+  "agrees": true
+ },
+ "half1.sigma_err": {
+  "value": 0.1384,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.14",
+  "agrees": true
+ },
+ "half1.chi2": {
+  "value": 29.779,
+  "unit": "",
+  "how": "for 40 degrees of freedom",
+  "brief": "29.8",
+  "agrees": true
+ },
+ "half1.pulls_within2": {
+  "value": 45,
+  "unit": "of 45",
+  "how": "",
+  "brief": "45",
+  "agrees": true
+ },
+ "half2.N_sig": {
+  "value": 10469.46,
+  "unit": "candidates",
+  "how": "fit as fixed",
+  "brief": "10469",
+  "agrees": true
+ },
+ "half2.N_sig_err": {
+  "value": 195.47,
+  "unit": "candidates",
+  "how": "",
+  "brief": "195",
+  "agrees": true
+ },
+ "half2.mu": {
+  "value": 1864.4322,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.43",
+  "agrees": true
+ },
+ "half2.mu_err": {
+  "value": 0.1378,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.14",
+  "agrees": true
+ },
+ "half2.sigma": {
+  "value": 7.6982,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "7.70",
+  "agrees": true
+ },
+ "half2.sigma_err": {
+  "value": 0.1416,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.14",
+  "agrees": true
+ },
+ "half2.chi2": {
+  "value": 49.321,
+  "unit": "",
+  "how": "for 40 degrees of freedom",
+  "brief": "49.3",
+  "agrees": true
+ },
+ "half2.pulls_within2": {
+  "value": 43,
+  "unit": "of 45",
+  "how": "",
+  "brief": "43",
+  "agrees": true
+ },
+ "halves.dN": {
+  "value": 62.44,
+  "unit": "candidates",
+  "how": "first - second",
+  "brief": "62.4",
+  "agrees": true
+ },
+ "halves.dN_err": {
+  "value": 275.72,
+  "unit": "candidates",
+  "how": "sqrt(194^2 + 195^2)",
+  "brief": "275.7",
+  "agrees": true
+ },
+ "halves.dN_z": {
+  "value": 0.226,
+  "unit": "",
+  "how": "",
+  "brief": "0.2",
+  "agrees": true
+ },
+ "halves.dmu": {
+  "value": 0.0807,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.081",
+  "agrees": true
+ },
+ "halves.dmu_err": {
+  "value": 0.193,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.193",
+  "agrees": true
+ },
+ "halves.dmu_z": {
+  "value": 0.418,
+  "unit": "",
+  "how": "",
+  "brief": "0.4",
+  "agrees": true
+ },
+ "halves.sum_N": {
+  "value": 21001.4,
+  "unit": "candidates",
+  "how": "",
+  "brief": "21001",
+  "agrees": true
+ },
+ "halves.dN_err_rounded": {
+  "value": 275.07,
+  "unit": "",
+  "how": "sqrt(194^2 + 195^2) rounded inputs",
+  "brief": "275",
+  "agrees": true
+ },
+ "half1.count_N_sig": {
+  "value": 10745.2,
+  "unit": "candidates",
+  "how": "count and subtract on rows 1-45 791"
+ },
+ "half1.count_N_sig_err": {
+  "value": 218.32,
+  "unit": "candidates",
+  "how": ""
+ },
+ "half2.count_N_sig": {
+  "value": 10990.0,
+  "unit": "candidates",
+  "how": "count and subtract on rows 45 792-91 583",
+  "brief": "10990",
+  "agrees": true
+ },
+ "half2.count_N_sig_err": {
+  "value": 217.95,
+  "unit": "candidates",
+  "how": "",
+  "brief": "218",
+  "agrees": true
+ },
+ "var.range_1830_1900.N_sig": {
+  "value": 20653.16,
+  "unit": "candidates",
+  "how": "",
+  "brief": "20653",
+  "agrees": true
+ },
+ "var.range_1830_1900.N_sig_err": {
+  "value": 303.97,
+  "unit": "candidates",
+  "how": "",
+  "brief": "304",
+  "agrees": true
+ },
+ "var.range_1830_1900.mu": {
+  "value": 1864.481,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.48",
+  "agrees": true
+ },
+ "var.range_1830_1900.chi2": {
+  "value": 43.868,
+  "unit": "",
+  "how": "",
+  "brief": "43.9",
+  "agrees": true
+ },
+ "var.range_1830_1900.ndf": {
+  "value": 30,
+  "unit": "",
+  "how": "",
+  "brief": "30",
+  "agrees": true
+ },
+ "var.bins_3.N_sig": {
+  "value": 21016.52,
+  "unit": "candidates",
+  "how": "",
+  "brief": "21017",
+  "agrees": true
+ },
+ "var.bins_3.N_sig_err": {
+  "value": 276.54,
+  "unit": "candidates",
+  "how": "",
+  "brief": "277",
+  "agrees": true
+ },
+ "var.bins_3.mu": {
+  "value": 1864.4956,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.50",
+  "agrees": true
+ },
+ "var.bins_3.chi2": {
+  "value": 31.095,
+  "unit": "",
+  "how": "",
+  "brief": "31.1",
+  "agrees": true
+ },
+ "var.bins_3.ndf": {
+  "value": 25,
+  "unit": "",
+  "how": "",
+  "brief": "25",
+  "agrees": true
+ },
+ "var.parabola.N_sig": {
+  "value": 19898.4,
+  "unit": "candidates",
+  "how": "",
+  "brief": "19898",
+  "agrees": true
+ },
+ "var.parabola.N_sig_err": {
+  "value": 417.85,
+  "unit": "candidates",
+  "how": "",
+  "brief": "418",
+  "agrees": true
+ },
+ "var.parabola.mu": {
+  "value": 1864.4616,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.46",
+  "agrees": true
+ },
+ "var.parabola.chi2": {
+  "value": 43.307,
+  "unit": "",
+  "how": "",
+  "brief": "43.3",
+  "agrees": true
+ },
+ "var.parabola.ndf": {
+  "value": 39,
+  "unit": "",
+  "how": "",
+  "brief": "39",
+  "agrees": true
+ },
+ "var.two_gauss.N_sig": {
+  "value": 21583.17,
+  "unit": "candidates",
+  "how": "",
+  "brief": "21583",
+  "agrees": true
+ },
+ "var.two_gauss.N_sig_err": {
+  "value": 358.11,
+  "unit": "candidates",
+  "how": "",
+  "brief": "358",
+  "agrees": true
+ },
+ "var.two_gauss.mu": {
+  "value": 1864.449,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1864.45",
+  "agrees": true
+ },
+ "var.two_gauss.chi2": {
+  "value": 37.35,
+  "unit": "",
+  "how": "",
+  "brief": "37.4",
+  "agrees": true
+ },
+ "var.two_gauss.ndf": {
+  "value": 38,
+  "unit": "",
+  "how": "",
+  "brief": "38",
+  "agrees": true
+ },
+ "var.two_gauss.width_narrow": {
+  "value": 5.128,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "5.1",
+  "agrees": true
+ },
+ "var.two_gauss.width_wide": {
+  "value": 8.871,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "8.9",
+  "agrees": true
+ },
+ "var.two_gauss.frac_narrow_pct": {
+  "value": 23.72,
+  "unit": "% of the yield",
+  "how": "",
+  "brief": "24",
+  "agrees": true
+ },
+ "var.two_gauss.frac_wide_pct": {
+  "value": 76.28,
+  "unit": "% of the yield",
+  "how": "",
+  "brief": "76",
+  "agrees": true
+ },
+ "var.N_span": {
+  "value": 1684.8,
+  "unit": "candidates",
+  "how": "largest - smallest fitted yield of the five",
+  "brief": "1685",
+  "agrees": true
+ },
+ "var.N_span_over_err": {
+  "value": 6.111,
+  "unit": "",
+  "how": "span / 276",
+  "brief": "6",
+  "agrees": true
+ },
+ "var.mu_span": {
+  "value": 0.0466,
+  "unit": "MeV/c^2",
+  "how": "largest - smallest mass of the five",
+  "brief": "0.05",
+  "agrees": true
+ },
+ "var.N_span_with_count_half": {
+  "value": 918.4,
+  "unit": "candidates",
+  "how": "(21 735 - 19 898) / 2",
+  "brief": "9e2",
+  "agrees": true
+ },
+ "var.N_span_seminar3": {
+  "value": 1118.1,
+  "unit": "candidates",
+  "how": "fixed, range, bins, parabola (the seminar's loop)",
+  "brief": "1.1e3",
+  "agrees": true
+ },
+ "indep.diff": {
+  "value": 742.4,
+  "unit": "candidates",
+  "how": "21 735 - 20 993",
+  "brief": "742",
+  "agrees": true
+ },
+ "closure20000.sample1": {
+  "value": 19809.17,
+  "unit": "candidates",
+  "how": "sample 1, as fixed",
+  "brief": "19809",
+  "agrees": true
+ },
+ "closure20000.sample1_err": {
+  "value": 272.99,
+  "unit": "candidates",
+  "how": "",
+  "brief": "273",
+  "agrees": true
+ },
+ "closure20000.sample2": {
+  "value": 19928.06,
+  "unit": "candidates",
+  "how": "sample 2, as fixed",
+  "brief": "19928",
+  "agrees": true
+ },
+ "closure20000.sample2_err": {
+  "value": 273.58,
+  "unit": "candidates",
+  "how": "",
+  "brief": "274",
+  "agrees": true
+ },
+ "closure20000.sample3": {
+  "value": 20021.33,
+  "unit": "candidates",
+  "how": "sample 3, as fixed",
+  "brief": "20021",
+  "agrees": true
+ },
+ "closure20000.sample3_err": {
+  "value": 276.64,
+  "unit": "candidates",
+  "how": "",
+  "brief": "277",
+  "agrees": true
+ },
+ "closure20000.mean10": {
+  "value": 20015.93,
+  "unit": "candidates",
+  "how": "mean of samples 1-10",
+  "brief": "20016",
+  "agrees": true
+ },
+ "closure20000.mean200": {
+  "value": 20000.69,
+  "unit": "candidates",
+  "how": "mean of 200",
+  "brief": "20001",
+  "agrees": true
+ },
+ "closure20000.scatter200": {
+  "value": 258.53,
+  "unit": "candidates",
+  "how": "ddof=1",
+  "brief": "259",
+  "agrees": true
+ },
+ "closure20000.within1": {
+  "value": 139,
+  "unit": "of 200",
+  "how": "",
+  "brief": "139",
+  "agrees": true
+ },
+ "closure20000.within2": {
+  "value": 192,
+  "unit": "of 200",
+  "how": "",
+  "brief": "192",
+  "agrees": true
+ },
+ "closure20000.gaussonly.sample1": {
+  "value": 97772.4,
+  "unit": "candidates",
+  "how": "Gaussian only, sample 1",
+  "brief": "97773",
+  "agrees": false
+ },
+ "closure20000.gaussonly.sample1_err": {
+  "value": 571.6,
+  "unit": "candidates",
+  "how": "",
+  "brief": "572",
+  "agrees": true
+ },
+ "closure20000.gaussonly.sample2": {
+  "value": 98156.9,
+  "unit": "candidates",
+  "how": "",
+  "brief": "98157",
+  "agrees": true
+ },
+ "closure20000.gaussonly.sample3": {
+  "value": 98045.0,
+  "unit": "candidates",
+  "how": "",
+  "brief": "98045",
+  "agrees": true
+ },
+ "closure20000.gaussonly.mean200": {
+  "value": 98125.0,
+  "unit": "candidates",
+  "how": "",
+  "brief": "98125",
+  "agrees": true
+ },
+ "closure20000.gaussonly.within1": {
+  "value": 0,
+  "unit": "of 200",
+  "how": "",
+  "brief": "0",
+  "agrees": true
+ },
+ "closure5000.sample1": {
+  "value": 4848.15,
+  "unit": "candidates",
+  "how": "sample 1, as fixed",
+  "brief": "4848",
+  "agrees": true
+ },
+ "closure5000.sample1_err": {
+  "value": 237.85,
+  "unit": "candidates",
+  "how": "",
+  "brief": "238",
+  "agrees": true
+ },
+ "closure5000.sample2": {
+  "value": 4949.32,
+  "unit": "candidates",
+  "how": "sample 2, as fixed",
+  "brief": "4949",
+  "agrees": true
+ },
+ "closure5000.sample2_err": {
+  "value": 239.24,
+  "unit": "candidates",
+  "how": "",
+  "brief": "239",
+  "agrees": true
+ },
+ "closure5000.sample3": {
+  "value": 5032.21,
+  "unit": "candidates",
+  "how": "sample 3, as fixed",
+  "brief": "5032",
+  "agrees": true
+ },
+ "closure5000.sample3_err": {
+  "value": 249.67,
+  "unit": "candidates",
+  "how": "",
+  "brief": "250",
+  "agrees": true
+ },
+ "closure5000.mean10": {
+  "value": 5044.99,
+  "unit": "candidates",
+  "how": "mean of samples 1-10"
+ },
+ "closure5000.mean200": {
+  "value": 5016.48,
+  "unit": "candidates",
+  "how": "mean of 200",
+  "brief": "5016",
+  "agrees": true
+ },
+ "closure5000.scatter200": {
+  "value": 231.19,
+  "unit": "candidates",
+  "how": "ddof=1",
+  "brief": "231",
+  "agrees": true
+ },
+ "closure5000.within1": {
+  "value": 136,
+  "unit": "of 200",
+  "how": "",
+  "brief": "136",
+  "agrees": true
+ },
+ "closure5000.within2": {
+  "value": 193,
+  "unit": "of 200",
+  "how": ""
+ },
+ "closure5000.gaussonly.sample1": {
+  "value": 130552.3,
+  "unit": "candidates",
+  "how": "Gaussian only, sample 1",
+  "brief": "130552",
+  "agrees": true
+ },
+ "closure5000.gaussonly.sample1_err": {
+  "value": 3038.9,
+  "unit": "candidates",
+  "how": ""
+ },
+ "closure5000.gaussonly.sample2": {
+  "value": 132051.6,
+  "unit": "candidates",
+  "how": ""
+ },
+ "closure5000.gaussonly.sample3": {
+  "value": 132268.6,
+  "unit": "candidates",
+  "how": ""
+ },
+ "closure5000.gaussonly.mean200": {
+  "value": 132015.0,
+  "unit": "candidates",
+  "how": "",
+  "brief": "132015",
+  "agrees": true
+ },
+ "closure5000.gaussonly.within1": {
+  "value": 0,
+  "unit": "of 200",
+  "how": "",
+  "brief": "0",
+  "agrees": true
+ },
+ "closure5000.gaussonly.sample1_width": {
+  "value": 63.602,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "63.6",
+  "agrees": true
+ },
+ "closure20000.qc_dist": {
+  "value": -0.699,
+  "unit": "",
+  "how": "(19 809 - 20 000) / 273",
+  "brief": "-0.7",
+  "agrees": true
+ },
+ "closure20000.within1_pct": {
+  "value": 69.5,
+  "unit": "%",
+  "how": "",
+  "brief": "70",
+  "agrees": true
+ },
+ "pair.p_star": {
+  "value": 861.059,
+  "unit": "MeV/c",
+  "how": "momentum of K and pi from a D0 at rest (PDG 2026 masses)"
+ },
+ "pair.E_K": {
+  "value": 992.542,
+  "unit": "MeV",
+  "how": "sqrt(p^2 + m_K^2)"
+ },
+ "pair.E_pi": {
+  "value": 872.298,
+  "unit": "MeV",
+  "how": "sqrt(p^2 + m_pi^2)"
+ },
+ "pair.M": {
+  "value": 1864.84,
+  "unit": "MeV/c^2",
+  "how": "sqrt((E_K + E_pi)^2 - |p_K + p_pi|^2) with p_K + p_pi = 0 (back to back): E_K + E_pi"
+ },
+ "groups20.mu_min": {
+  "value": 1863.416,
+  "unit": "MeV/c^2",
+  "how": "seed 14",
+  "brief": "1863.42",
+  "agrees": true
+ },
+ "groups20.mu_max": {
+  "value": 1865.334,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "1865.33",
+  "agrees": true
+ },
+ "groups20.err_min": {
+  "value": 0.393,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.39",
+  "agrees": true
+ },
+ "groups20.err_max": {
+  "value": 0.474,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.47",
+  "agrees": true
+ },
+ "groups20.z_min": {
+  "value": -2.577,
+  "unit": "",
+  "how": "(mu_k - mu_all) / e_k, lowest",
+  "brief": "-2.6",
+  "agrees": true
+ },
+ "groups20.beyond_1.96": {
+  "value": 2,
+  "unit": "groups",
+  "how": "",
+  "brief": "2",
+  "agrees": true
+ },
+ "tau.mean_above_0.2ps": {
+  "value": 0.736,
+  "unit": "ps",
+  "how": "sideband-subtracted mean of TAU over rows with TAU above the threshold"
+ },
+ "tau.mean_minus_t0_above_0.2ps": {
+  "value": 0.536,
+  "unit": "ps",
+  "how": "the same mean minus the threshold (an exponential's mean life)",
+  "brief": "0.54",
+  "agrees": true
+ },
+ "tau.mean_above_0.5ps": {
+  "value": 1.1141,
+  "unit": "ps",
+  "how": "sideband-subtracted mean of TAU over rows with TAU above the threshold"
+ },
+ "tau.mean_minus_t0_above_0.5ps": {
+  "value": 0.6141,
+  "unit": "ps",
+  "how": "the same mean minus the threshold (an exponential's mean life)",
+  "brief": "0.61",
+  "agrees": true
+ },
+ "tau.mean_above_1ps": {
+  "value": 1.8402,
+  "unit": "ps",
+  "how": "sideband-subtracted mean of TAU over rows with TAU above the threshold"
+ },
+ "tau.mean_minus_t0_above_1ps": {
+  "value": 0.8402,
+  "unit": "ps",
+  "how": "the same mean minus the threshold (an exponential's mean life)",
+  "brief": "0.84",
+  "agrees": true
+ },
+ "d0.width": {
+  "value": 1.604e-09,
+  "unit": "MeV",
+  "how": "hbar / tau, CODATA 2022 and PDG 2026",
+  "brief": "1.6e-9",
+  "agrees": true
+ },
+ "stopping.path": {
+  "value": [
+   [
+    20,
+    0.775
+   ],
+   [
+    30,
+    2.021
+   ],
+   [
+    40,
+    3.32
+   ],
+   [
+    50,
+    4.659
+   ],
+   [
+    60,
+    5.185
+   ],
+   [
+    70,
+    3.231
+   ],
+   [
+    80,
+    3.95
+   ],
+   [
+    90,
+    3.795
+   ],
+   [
+    100,
+    2.536
+   ],
+   [
+    110,
+    2.941
+   ],
+   [
+    120,
+    3.537
+   ],
+   [
+    130,
+    4.474
+   ],
+   [
+    140,
+    4.51
+   ],
+   [
+    150,
+    5.035
+   ],
+   [
+    160,
+    4.721
+   ],
+   [
+    170,
+    4.249
+   ],
+   [
+    180,
+    4.425
+   ],
+   [
+    190,
+    5.015
+   ],
+   [
+    200,
+    5.47
+   ],
+   [
+    210,
+    5.146
+   ],
+   [
+    220,
+    5.69
+   ],
+   [
+    230,
+    6.396
+   ],
+   [
+    240,
+    6.52
+   ],
+   [
+    250,
+    6.2
+   ],
+   [
+    260,
+    6.594
+   ],
+   [
+    270,
+    6.714
+   ],
+   [
+    280,
+    6.733
+   ],
+   [
+    290,
+    6.201
+   ],
+   [
+    300,
+    6.814
+   ]
+  ],
+  "unit": "",
+  "how": "z of the first k rows, k = 20, 30, ..., 300"
+ },
+ "stopping.first_ge5": {
+  "value": 60,
+  "unit": "rows",
+  "how": "first k with z >= 5",
+  "brief": "60",
+  "agrees": true
+ },
+ "sem.sb_bins": {
+  "value": 20,
+  "unit": "bins",
+  "how": "sideband bins of 2 MeV/c^2",
+  "brief": "20",
+  "agrees": true
+ },
+ "sem.sb_level": {
+  "value": 1389.963,
+  "unit": "candidates per bin",
+  "how": "line fit to the sideband bins, at 1865",
+  "brief": "1390.0",
+  "agrees": true
+ },
+ "sem.sb_level_err": {
+  "value": 8.337,
+  "unit": "",
+  "how": "",
+  "brief": "8.3",
+  "agrees": true
+ },
+ "sem.sb_slope": {
+  "value": -1.5279,
+  "unit": "candidates per bin per MeV/c^2",
+  "how": "",
+  "brief": "-1.53",
+  "agrees": true
+ },
+ "sem.sb_slope_err": {
+  "value": 0.2111,
+  "unit": "",
+  "how": "",
+  "brief": "0.21",
+  "agrees": true
+ },
+ "sem.sb_chi2": {
+  "value": 14.74,
+  "unit": "",
+  "how": "for 18 degrees of freedom",
+  "brief": "14.7",
+  "agrees": true
+ },
+ "sem.pred_window": {
+  "value": 33359.11,
+  "unit": "candidates",
+  "how": "the line integrated over 1841-1889, / 2 MeV/c^2",
+  "brief": "33359",
+  "agrees": true
+ },
+ "sem.pred_window_err": {
+  "value": 200.08,
+  "unit": "candidates",
+  "how": "",
+  "brief": "200",
+  "agrees": true
+ },
+ "sem.yield_above_line": {
+  "value": 21752.89,
+  "unit": "candidates",
+  "how": "55 112 - prediction",
+  "brief": "21753",
+  "agrees": true
+ },
+ "sem.yield_above_line_err": {
+  "value": 308.45,
+  "unit": "candidates",
+  "how": "sqrt(55 112 + 200^2)",
+  "brief": "308",
+  "agrees": true
+ },
+ "jpsi.file_bytes": {
+  "value": 13935840,
+  "unit": "bytes",
+  "how": "",
+  "brief": "13935840",
+  "agrees": true
+ },
+ "jpsi.file_rows": {
+  "value": 100000,
+  "unit": "rows",
+  "how": "",
+  "brief": "100000",
+  "agrees": true
+ },
+ "jpsi.file_columns": {
+  "value": 21,
+  "unit": "columns",
+  "how": "",
+  "brief": "21",
+  "agrees": true
+ },
+ "jpsi.first_M": {
+  "value": 17.4922,
+  "unit": "GeV",
+  "how": "M of the first row",
+  "brief": "17.4922",
+  "agrees": true
+ },
+ "jpsi.window_count": {
+  "value": 7283,
+  "unit": "rows",
+  "how": "3.0 <= M < 3.2 GeV"
+ },
+ "jpsi.sideband_count": {
+  "value": 613,
+  "unit": "rows",
+  "how": "2.8-2.9 and 3.3-3.4 GeV"
+ },
+ "jpsi.N_bkg": {
+  "value": 613.0,
+  "unit": "candidates",
+  "how": "sidebands x 0.2/0.2"
+ },
+ "jpsi.N_sig_count": {
+  "value": 6670.0,
+  "unit": "candidates",
+  "how": "count and subtract"
+ },
+ "jpsi.N_sig_count_err": {
+  "value": 88.86,
+  "unit": "candidates",
+  "how": "sqrt(n + N_bkg) (scale 1)"
+ },
+ "jpsi.z_count": {
+  "value": 269.4,
+  "unit": "",
+  "how": "N_sig / sqrt(N_bkg)"
+ },
+ "jpsi.fit_N_sig": {
+  "value": 6511.4,
+  "unit": "candidates",
+  "how": "Gaussian on a line, 2.8-3.4 GeV, 60 bins of 10 MeV"
+ },
+ "jpsi.fit_N_sig_err": {
+  "value": 85.7,
+  "unit": "candidates",
+  "how": ""
+ },
+ "jpsi.fit_mu": {
+  "value": 3093.15,
+  "unit": "MeV",
+  "how": ""
+ },
+ "jpsi.fit_mu_err": {
+  "value": 0.42,
+  "unit": "MeV",
+  "how": ""
+ },
+ "jpsi.fit_sigma": {
+  "value": 31.1,
+  "unit": "MeV",
+  "how": ""
+ },
+ "jpsi.fit_sigma_err": {
+  "value": 0.37,
+  "unit": "MeV",
+  "how": ""
+ },
+ "jpsi.fit_chi2": {
+  "value": 137.8,
+  "unit": "",
+  "how": ""
+ },
+ "jpsi.fit_ndf": {
+  "value": 55,
+  "unit": "",
+  "how": ""
+ },
+ "jpsi.rows_2.8_3.4": {
+  "value": 8628,
+  "unit": "rows",
+  "how": "rows in the fit range"
+ },
+ "jpsi.pdg_mass": {
+  "value": 3096.9,
+  "unit": "MeV",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "3096.9",
+  "agrees": true,
+  "source": "https://pdglive.lbl.gov/DataBlock.action?node=M070M",
+  "quote": "J/psi(1S) mass, OUR AVERAGE 3096.900 +- 0.006 MeV, 2026 Review of Particle Physics"
+ },
+ "pub.pdg_d0_mass": {
+  "value": 1864.84,
+  "unit": "MeV",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "1864.84",
+  "agrees": true,
+  "source": "https://pdglive.lbl.gov/DataBlock.action?node=S032M",
+  "quote": "OUR FIT 1864.84 ±0.04 MeV (2026 release); OUR AVERAGE 1864.85 ±0.04"
+ },
+ "pub.pdg_d0_mass_err": {
+  "value": 0.04,
+  "unit": "MeV",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "0.04",
+  "agrees": true,
+  "source": "same",
+  "quote": "±0.04"
+ },
+ "pub.pdg_d0_tau": {
+  "value": 0.4103,
+  "unit": "ps",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "0.410",
+  "agrees": true,
+  "source": "https://pdglive.lbl.gov/DataBlock.action?node=S032T",
+  "quote": "OUR AVERAGE 410.3 ±1.0 (10^-15 s), 2026 release"
+ },
+ "pub.pdg_k_mass": {
+  "value": 493.677,
+  "unit": "MeV",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "493.677",
+  "agrees": true,
+  "source": "https://pdglive.lbl.gov/DataBlock.action?node=S010M",
+  "quote": "OUR FIT 493.677 ±0.015 MeV, 2026"
+ },
+ "pub.pdg_pi_mass": {
+  "value": 139.57039,
+  "unit": "MeV",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "139.570",
+  "agrees": true,
+  "source": "https://pdglive.lbl.gov/DataBlock.action?node=S008M",
+  "quote": "OUR FIT 139.57039 ±0.00018 MeV, 2026"
+ },
+ "pub.hbar": {
+  "value": 6.582119569e-16,
+  "unit": "eV s",
+  "how": "published, opened 17 Dec 2026",
+  "source": "https://physics.nist.gov/cgi-bin/cuu/Value?hbarev",
+  "quote": "6.582 119 569... x 10-16 eV s (2022 CODATA)"
+ },
+ "pub.atlas_higgs_z": {
+  "value": 5.9,
+  "unit": "standard deviations",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "5.9",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1207.7214",
+  "quote": "a significance of 5.9 standard deviations, corresponding to a background fluctuation probability of 1.7x10^-9"
+ },
+ "pub.atlas_higgs_p": {
+  "value": 1.7e-09,
+  "unit": "",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "1.7e-9",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1207.7214",
+  "quote": "same line"
+ },
+ "pub.atlas_higgs_mass": {
+  "value": 126.0,
+  "unit": "GeV",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "126.0",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1207.7214",
+  "quote": "a measured mass of 126.0 +/- 0.4(stat) +/- 0.4(sys) GeV; Phys.Lett. B716 (2012) 1-29"
+ },
+ "pub.cms_higgs_z": {
+  "value": 5.0,
+  "unit": "standard deviations (local)",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "5.0",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1207.7235",
+  "quote": "with a local significance of 5.0 standard deviations, at a mass near 125 GeV"
+ },
+ "pub.cms_higgs_mass": {
+  "value": 125.3,
+  "unit": "GeV",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "125.3",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1207.7235",
+  "quote": "a mass of 125.3 +/- 0.4 (stat.) +/- 0.5 (syst.) GeV; Phys. Lett. B 716 (2012) 30"
+ },
+ "pub.higgs_date": {
+  "value": "4 July 2012",
+  "unit": "",
+  "how": "published, opened 17 Dec 2026",
+  "source": "https://home.cern/science/physics/higgs-boson",
+  "quote": "On 4 July 2012, the ATLAS and CMS collaborations announced the discovery of a new particle to a packed auditorium at CERN."
+ },
+ "pub.atlas_750_local": {
+  "value": [
+   3.8,
+   3.9
+  ],
+  "unit": "standard deviations",
+  "how": "published, opened 17 Dec 2026",
+  "source": "https://arxiv.org/abs/1606.03833",
+  "quote": "with local significances of 3.8 and 3.9 standard deviations ... 3.2 fb-1 at sqrt(s) = 13 TeV; JHEP 09 (2016) 001"
+ },
+ "pub.atlas_750_global": {
+  "value": 2.1,
+  "unit": "standard deviations",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "2.1",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1606.03833",
+  "quote": "The global significances are estimated to be 2.1 standard deviations for both analyses."
+ },
+ "pub.cms_750_local": {
+  "value": 3.4,
+  "unit": "standard deviations",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "3.4",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1606.04093",
+  "quote": "The local significance of the excess is approximately 3.4 standard deviations. (19.7 and 3.3 fb-1 at 8 and 13 TeV); Phys. Rev. Lett. 117, 051802 (2016)"
+ },
+ "pub.cms_750_global": {
+  "value": 1.6,
+  "unit": "standard deviations",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "1.6",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1606.04093",
+  "quote": "The significance is reduced to 1.6 standard deviations"
+ },
+ "pub.cms_2016_lumi": {
+  "value": 12.9,
+  "unit": "fb-1",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "12.9",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1609.02507",
+  "quote": "integrated luminosity of 12.9 inverse femtobarns ... No significant excess is observed; Phys. Lett. B 767 (2017) 147"
+ },
+ "pub.atlas_2016_lumi": {
+  "value": 15.4,
+  "unit": "fb-1",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "15.4",
+  "agrees": true,
+  "source": "https://inspirehep.net/api/literature?q=reportnumber:ATLAS-CONF-2016-059",
+  "quote": "ATLAS-CONF-2016-059: Search for scalar diphoton resonances with 15.4 fb-1 of data collected at sqrt(s)=13 TeV in 2015 and 2016; a deviation ... 3.4 standard deviations ... in the 2015 data for a resonance mass hypothesis of 730 GeV"
+ },
+ "pub.atlas_2017_lumi": {
+  "value": 36.7,
+  "unit": "fb-1",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "36.7",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1707.04147",
+  "quote": "integrated luminosity of 36.7 fb-1 ... No significant deviation from the Standard Model is observed; Phys. Lett. B 775 (2017) 105"
+ },
+ "pub.dec2015_local": {
+  "value": "ATLAS 3.6, CMS 2.6",
+  "unit": "standard deviations",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "3.6, 2.6",
+  "agrees": null,
+  "source": "https://physicstoday.aip.org/news/prospective-particle-disappears-in-new-lhc-data",
+  "quote": "SECONDARY (Physics Today, 5 Aug 2016): The statistical significance of the bump at around 750 GeV was 2.6 σ for CMS and 3.6 σ for ATLAS. Primary notes ATLAS-CONF-2015-081 (15 Dec 2015, 3.2 fb-1, global about 2) and CMS-PAS-EXO-15-004 (2.6 fb-1) opened on INSPIRE: abstracts give no local value"
+ },
+ "pub.feynman": {
+  "value": "The first principle is that you must not fool yourself—and you are the easiest person to fool.",
+  "unit": "",
+  "how": "published, opened 17 Dec 2026",
+  "source": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
+  "quote": "Caltech’s 1974 commencement address"
+ },
+ "pub.opera_early_ns": {
+  "value": 60.7,
+  "unit": "ns",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "6e1",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1109.4897v1",
+  "quote": "An early arrival time of CNGS muon neutrinos ... (60.7 ± 6.9 (stat.) ± 7.4 (sys.)) ns; v4 (12 Jul 2012): (6.5 +/- 7.4(stat.)(+8.3 -8.0 sys.)) ns, JHEP10(2012)093"
+ },
+ "pub.opera_baseline_km": {
+  "value": 730,
+  "unit": "km",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "730",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1109.4897",
+  "quote": "over a baseline of about 730 km"
+ },
+ "pub.opera_dates": {
+  "value": "23 Sep 2011 seminar; 23 Feb 2012 two effects; 8 Jun 2012 fibre fault",
+  "unit": "",
+  "how": "published, opened 17 Dec 2026",
+  "source": "https://home.cern/opera-experiment-reports-anomaly-in-flight-time-of-neutrinos-from-cern-to-gran-sasso/",
+  "quote": "The first possible effect concerns an oscillator used to provide the time stamps for GPS synchronizations ... the optical fibre connector that brings the external GPS signal to the OPERA master clock"
+ },
+ "pub.icarus_events": {
+  "value": 7,
+  "unit": "events",
+  "how": "published, opened 17 Dec 2026",
+  "brief": "7",
+  "agrees": true,
+  "source": "https://arxiv.org/abs/1203.3433",
+  "quote": "The ICARUS T600 detector has collected 7 beam-associated events ... compatible with the simultaneous arrival of all events with equal speed, the one of light; Phys. Lett. B 713 (2012) 17-22 (Crossref)"
+ }
+}

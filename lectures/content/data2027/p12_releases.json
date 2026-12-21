@@ -1,0 +1,73 @@
+{
+ "read": "2026-12-17",
+ "source": "https://api.anaconda.org/package/conda-forge/matplotlib-base/files",
+ "rule": "first upload with the label main; final versions only",
+ "releases": [
+  [
+   "3.10.0",
+   "2024-12-16"
+  ],
+  [
+   "3.10.1",
+   "2025-02-28"
+  ],
+  [
+   "3.10.3",
+   "2025-05-09"
+  ],
+  [
+   "3.10.5",
+   "2025-07-31"
+  ],
+  [
+   "3.10.6",
+   "2025-09-02"
+  ],
+  [
+   "3.10.7",
+   "2025-10-15"
+  ],
+  [
+   "3.10.8",
+   "2025-11-13"
+  ],
+  [
+   "3.10.9",
+   "2026-04-24"
+  ],
+  [
+   "3.11.0",
+   "2026-06-16"
+  ],
+  [
+   "3.11.1",
+   "2026-07-20"
+  ],
+  [
+   "3.11.2",
+   "2026-09-17"
+  ]
+ ],
+ "lines": [
+  "- matplotlib-base",
+  "- matplotlib-base=3.10",
+  "- matplotlib-base=3.10.8"
+ ],
+ "states": {
+  "2025-12-01": {
+   "- matplotlib-base": "3.10.8",
+   "- matplotlib-base=3.10": "3.10.8",
+   "- matplotlib-base=3.10.8": "3.10.8"
+  },
+  "2026-04-30": {
+   "- matplotlib-base": "3.10.9",
+   "- matplotlib-base=3.10": "3.10.9",
+   "- matplotlib-base=3.10.8": "3.10.8"
+  },
+  "2026-12-17": {
+   "- matplotlib-base": "3.11.2",
+   "- matplotlib-base=3.10": "3.10.9",
+   "- matplotlib-base=3.10.8": "3.10.8"
+  }
+ }
+}

@@ -1,0 +1,2296 @@
+{
+ "_about": {
+  "deck": "05-git-and-github",
+  "checked_on": "2026-12-17",
+  "script": "figures/src/data2027/p5_05_git_and_github.py",
+  "cache": "~/claude_sessions/data-cache/course2027/p5",
+  "git": "2.56.1",
+  "python": "3.14.4"
+ },
+ "root.tip": {
+  "value": "3f091be2807a638b211e9d89a5ba823a3903884e",
+  "unit": "commit id",
+  "how": "the master tip the clone of 17 Dec 2026 holds; every count is at this commit",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "quote": "3f091be280 2026-12-16T23:02:56+01:00 [RF] Use per-event mistag rates in batched RooBMixDecay"
+ },
+ "root.commits_master": {
+  "value": 99811,
+  "unit": "commits",
+  "how": "git rev-list --count <tip>",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": 99811
+ },
+ "root.tip_committed": {
+  "value": "2026-12-16T23:02:56+01:00",
+  "unit": "ISO date",
+  "how": "committer date of the tip",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.first_commit.id": {
+  "value": "16d6408",
+  "unit": "short id",
+  "how": "the root commit (no parent) of master",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "16d6408"
+ },
+ "root.first_commit.date_utc": {
+  "value": "2000-05-16T17:00:58Z",
+  "unit": "ISO date, UTC",
+  "how": "author date of the root commit",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "2000-05-16T17:00:58"
+ },
+ "root.first_commit.author": {
+  "value": "Unknown Author",
+  "unit": "",
+  "how": "author name of the root commit",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "Unknown Author"
+ },
+ "root.first_commit.message": {
+  "value": "New repository initialized by cvs2svn.",
+  "unit": "",
+  "how": "subject of the root commit",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "New repository initialized by cvs2svn."
+ },
+ "root.first_commit.log_line": {
+  "value": "16d6408876 2000-05-16 Unknown Author: New repository initialized by cvs2svn.",
+  "unit": "",
+  "how": "git log --reverse --format=\"%h %ad %an: %s\" --date=short | head -1 (Git 2.56.1)",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "16d6408 2000-05-16 Unknown Author: New repository initialized by cvs2svn."
+ },
+ "root.roots": {
+  "value": 2,
+  "unit": "commits without a parent",
+  "how": "git rev-list --max-parents=0 <tip>",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.days_first_to_2026-12-16": {
+  "value": 9710,
+  "unit": "days",
+  "how": "16 Dec 2026 minus 16 May 2000",
+  "source": "calendar",
+  "status": "computed",
+  "brief": 9710
+ },
+ "root.commits_per_day": {
+  "value": 10.3,
+  "unit": "commits per day",
+  "how": "commits ÷ days",
+  "source": "computed",
+  "status": "computed",
+  "brief": 10.3
+ },
+ "root.years": {
+  "value": 26,
+  "unit": "years",
+  "how": "2026 − 2000 (caption of slide 21)",
+  "source": "calendar",
+  "status": "computed",
+  "brief": 26
+ },
+ "root.github_size_kib": {
+  "value": 1603028,
+  "unit": "KiB (GitHub's `size`)",
+  "how": "repos/root-project/root, field size",
+  "source": "https://api.github.com/repos/root-project/root",
+  "status": "computed"
+ },
+ "root.github_size_GB": {
+  "value": 1.64,
+  "unit": "GB",
+  "how": "size × 1024 ÷ 10⁹",
+  "source": "https://api.github.com/repos/root-project/root",
+  "status": "computed",
+  "brief": 1.6
+ },
+ "root.forks": {
+  "value": 1645,
+  "unit": "forks",
+  "how": "repos/root-project/root, forks_count",
+  "source": "https://api.github.com/repos/root-project/root",
+  "status": "computed",
+  "brief": 1645
+ },
+ "root.github_licence_field": {
+  "value": "NOASSERTION",
+  "unit": "",
+  "how": "GitHub's licence detection (it cannot name ROOT's licence)",
+  "source": "https://api.github.com/repos/root-project/root",
+  "status": "computed"
+ },
+ "root.licence": {
+  "value": "LGPL-2.1-or-later",
+  "unit": "",
+  "how": "the file LICENSE at the tip, lines 2 to 4",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "quote": "modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.",
+  "brief": "LGPL 2.1 or later"
+ },
+ "root.contributors_with_anonymous": {
+  "value": 718,
+  "unit": "entries",
+  "how": "repos/root-project/root/contributors?anon=1, all pages counted",
+  "source": "https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N",
+  "status": "computed",
+  "brief": 718
+ },
+ "root.contributors_accounts": {
+  "value": 320,
+  "unit": "GitHub accounts",
+  "how": "the same list, type User or Bot",
+  "source": "https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N",
+  "status": "computed"
+ },
+ "root.contributors_anonymous": {
+  "value": 398,
+  "unit": "entries",
+  "how": "the same list, type Anonymous (e-mail addresses GitHub links to no account; one person can appear more than once)",
+  "source": "https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N",
+  "status": "computed"
+ },
+ "root.cc20cb7.id": {
+  "value": "cc20cb7f84fae10b9cbf67d9c2459b105a0d3270",
+  "unit": "commit id",
+  "how": "git log -1 --format=%H",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.cc20cb7.parent": {
+  "value": "25e9e46",
+  "unit": "short id",
+  "how": "its one parent",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "25e9e46"
+ },
+ "root.cc20cb7.parents": {
+  "value": 1,
+  "unit": "parents",
+  "how": "count of %P",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": 1
+ },
+ "root.cc20cb7.author": {
+  "value": "Robert Hatcher",
+  "unit": "",
+  "how": "%an",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "Robert Hatcher"
+ },
+ "root.cc20cb7.committer": {
+  "value": "GitHub",
+  "unit": "",
+  "how": "%cn",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "GitHub"
+ },
+ "root.cc20cb7.author_date_local": {
+  "value": "2026-12-15T04:12:27-06:00",
+  "unit": "ISO date with zone",
+  "how": "%aI: the zone git show prints",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.cc20cb7.author_date_utc": {
+  "value": "2026-12-15 10:12:27",
+  "unit": "UTC",
+  "how": "%aI converted to UTC",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "2026-12-15 10:12:27"
+ },
+ "root.cc20cb7.show_date_line": {
+  "value": "Date:   Tue Dec 15 04:12:27 2026 -0600",
+  "unit": "",
+  "how": "git show --stat cc20cb7, Git 2.56.1",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "Date:   Tue Dec 15 10:12:27 2026"
+ },
+ "root.cc20cb7.message": {
+  "value": [
+   "[core] Fix Y2038 overflow in TTimeStamp",
+   "",
+   "* TTimeStamp: fix year-2038 overflow",
+   "* TTimeStamp: fix leap days before 1970",
+   "* TTimeStamp: fix spurious \"mktime returned -1\"",
+   "* add unit tests"
+  ],
+  "unit": "lines",
+  "how": "%B",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.cc20cb7.stat": {
+  "value": [
+   " core/base/inc/TTimeStamp.h         |  28 +++--",
+   " core/base/src/TTimeStamp.cxx       |  73 ++++++++-----",
+   " core/base/test/CMakeLists.txt      |   2 +",
+   " core/base/test/TTimeStampTests.cxx | 203 +++++++++++++++++++++++++++++++++++++",
+   " 4 files changed, 271 insertions(+), 35 deletions(-)"
+  ],
+  "unit": "lines",
+  "how": "git show --stat cc20cb7",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.cc20cb7.numstat": {
+  "value": {
+   "core/base/inc/TTimeStamp.h": [
+    19,
+    9
+   ],
+   "core/base/src/TTimeStamp.cxx": [
+    47,
+    26
+   ],
+   "core/base/test/CMakeLists.txt": [
+    2,
+    0
+   ],
+   "core/base/test/TTimeStampTests.cxx": [
+    203,
+    0
+   ]
+  },
+  "unit": "[insertions, deletions] per file",
+  "how": "git show --numstat",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": {
+   "core/base/inc/TTimeStamp.h": [
+    19,
+    9
+   ],
+   "core/base/src/TTimeStamp.cxx": [
+    47,
+    26
+   ],
+   "core/base/test/CMakeLists.txt": [
+    2,
+    0
+   ],
+   "core/base/test/TTimeStampTests.cxx": [
+    203,
+    0
+   ]
+  }
+ },
+ "root.cc20cb7.files": {
+  "value": 4,
+  "unit": "files",
+  "how": "numstat rows",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": 4
+ },
+ "root.cc20cb7.insertions": {
+  "value": 271,
+  "unit": "lines",
+  "how": "sum of numstat",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": 271
+ },
+ "root.cc20cb7.deletions": {
+  "value": 35,
+  "unit": "lines",
+  "how": "sum of numstat",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": 35
+ },
+ "root.cc20cb7.oneline": {
+  "value": {
+   "2.56 blobless": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp",
+   "2.56 full": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp",
+   "2.47.3 full": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp"
+  },
+  "unit": "",
+  "how": "git log --oneline -1 cc20cb7 on the clones (Git picks the width of the short id from the number of objects)",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "cc20cb7 [core] Fix Y2038 overflow in TTimeStamp"
+ },
+ "root.TTimeStamp.line55_after": {
+  "value": "   Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)",
+  "unit": "",
+  "how": "line 55 at cc20cb7",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "   Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)"
+ },
+ "root.TTimeStamp.line55_before": {
+  "value": "   Int_t  fSec;      // seconds",
+  "unit": "",
+  "how": "line 55 at 25e9e46",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "   Int_t  fSec;      // seconds"
+ },
+ "root.TTimeStamp.line2": {
+  "value": "// Author: R. Hatcher   30/9/2001",
+  "unit": "",
+  "how": "line 2 at cc20cb7",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "// Author: R. Hatcher   30/9/2001"
+ },
+ "root.TTimeStamp.first_hunk": {
+  "value": [
+   "@@ -52,8 +52,8 @@ friend Bool_t operator> (const TTimeStamp &lhs, const TTimeStamp &rhs);",
+   " friend Bool_t operator>=(const TTimeStamp &lhs, const TTimeStamp &rhs);",
+   " ",
+   " private:",
+   "-   Int_t  fSec;      // seconds",
+   "-   Int_t  fNanoSec;  // nanoseconds",
+   "+   Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)",
+   "+   Int_t    fNanoSec;  // nanoseconds",
+   " ",
+   "    void   NormalizeNanoSec();",
+   " "
+  ],
+  "unit": "lines",
+  "how": "git diff 25e9e46 cc20cb7 -- TTimeStamp.h, the first block",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.TTimeStamp.first_hunk_removed_added": {
+  "value": [
+   2,
+   2
+  ],
+  "unit": "[removed, added]",
+  "how": "lines of the first block starting - and +",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": [
+   2,
+   2
+  ]
+ },
+ "root.TTimeStamp.commits_at_path": {
+  "value": 14,
+  "unit": "commits",
+  "how": "git log <tip> -- core/base/inc/TTimeStamp.h",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": 14
+ },
+ "root.TTimeStamp.oldest_at_path": {
+  "value": "2008-04-03",
+  "unit": "date",
+  "how": "the oldest of them",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "2008-04-03"
+ },
+ "root.TTimeStamp.commits_follow": {
+  "value": 38,
+  "unit": "commits",
+  "how": "git log --follow <tip> -- core/base/inc/TTimeStamp.h",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.blame_line55": {
+  "value": "cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)",
+  "unit": "",
+  "how": "git blame -L 55,55 <tip> -- core/base/inc/TTimeStamp.h (Git 2.56.1, blobless clone)",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "cc20cb7… (Robert Hatcher 2026-12-15 … 55) Long64_t fSec; …"
+ },
+ "root.blame_line55_full": {
+  "value": "cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)",
+  "unit": "",
+  "how": "the same on the full clone",
+  "source": "full bare clone of master, 3f091be280",
+  "status": "computed"
+ },
+ "root.blame_line55_before": {
+  "value": "be442dcd8c base/inc/TTimeStamp.h (Rene Brun 2005-06-22 20:18:12 +0000 55)    Int_t  fSec;      // seconds",
+  "unit": "",
+  "how": "git blame -L 55,55 25e9e46: who last wrote `Int_t  fSec` before cc20cb7",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.pr.branch_commits": {
+  "value": [
+   {
+    "id": "bb5f057",
+    "parents": [
+     "e9d8214"
+    ],
+    "author": "Robert Hatcher",
+    "author_utc": "2026-12-11 20:18",
+    "committer_utc": "2026-12-11 20:18",
+    "subject": "TTimeStamp: fix year-2038 overflow",
+    "tree": "fa48fddd54"
+   },
+   {
+    "id": "a75463c",
+    "parents": [
+     "bb5f057"
+    ],
+    "author": "Robert Hatcher",
+    "author_utc": "2026-12-11 20:52",
+    "committer_utc": "2026-12-11 20:52",
+    "subject": "TTimeStamp: fix leap days before 1970",
+    "tree": "9196fe13f9"
+   },
+   {
+    "id": "b70138c",
+    "parents": [
+     "a75463c"
+    ],
+    "author": "Robert Hatcher",
+    "author_utc": "2026-12-11 21:06",
+    "committer_utc": "2026-12-11 21:06",
+    "subject": "TTimeStamp: fix spurious \"mktime returned -1\"",
+    "tree": "135c1f6bd7"
+   },
+   {
+    "id": "138c42e",
+    "parents": [
+     "b70138c"
+    ],
+    "author": "Robert Hatcher",
+    "author_utc": "2026-12-14 15:51",
+    "committer_utc": "2026-12-14 15:51",
+    "subject": "add unit tests",
+    "tree": "67b2772464"
+   },
+   {
+    "id": "0769ce4",
+    "parents": [
+     "138c42e"
+    ],
+    "author": "Robert Hatcher",
+    "author_utc": "2026-12-14 16:12",
+    "committer_utc": "2026-12-14 16:12",
+    "subject": "spline long line",
+    "tree": "a0c3c7e6c6"
+   },
+   {
+    "id": "f8dd03b",
+    "parents": [
+     "138c42e"
+    ],
+    "author": "Robert Hatcher",
+    "author_utc": "2026-12-14 16:12",
+    "committer_utc": "2026-12-14 16:25",
+    "subject": "split long line",
+    "tree": "a0c3c7e6c6"
+   },
+   {
+    "id": "2e0f1ad",
+    "parents": [
+     "f8dd03b",
+     "0769ce4"
+    ],
+    "author": "Robert Hatcher",
+    "author_utc": "2026-12-14 16:28",
+    "committer_utc": "2026-12-14 16:28",
+    "subject": "update commit message Merge branch 'rhatcher/fix_year_2038' of github.com:nusense/root into rhatcher/fix_year_2038",
+    "tree": "a0c3c7e6c6"
+   }
+  ],
+  "unit": "commits",
+  "how": "git log --reverse refs/pull/24588/head ^master (times in UTC)",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 plus refs/pull/24588/head",
+  "status": "computed"
+ },
+ "root.pr.branch_count": {
+  "value": 7,
+  "unit": "commits",
+  "how": "rows of the list above",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": 7
+ },
+ "root.pr.merge_on_branch": {
+  "value": "2e0f1ad parents f8dd03b 0769ce4",
+  "unit": "",
+  "how": "the one commit with two parents on the branch",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "2e0f1ad parents f8dd03b 0769ce4"
+ },
+ "root.pr.merge_on_branch_message": {
+  "value": [
+   "update commit message",
+   "Merge branch 'rhatcher/fix_year_2038' of github.com:nusense/root into rhatcher/fix_year_2038"
+  ],
+  "unit": "lines",
+  "how": "its full message",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.pr.same_tree_0769ce4_f8dd03b_2e0f1ad": {
+  "value": true,
+  "unit": "",
+  "how": "the three commits have the same tree: f8dd03b is 0769ce4 with its message reworded (same author time, later committer time), and the merge 2e0f1ad joins the two and changes no line",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed"
+ },
+ "root.pr.add_unit_tests": {
+  "value": {
+   "core/base/test/CMakeLists.txt": [
+    2,
+    0
+   ],
+   "core/base/test/TTimeStampTests.cxx": [
+    203,
+    0
+   ]
+  },
+  "unit": "[insertions, deletions]",
+  "how": "git show --numstat 138c42e",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": {
+   "core/base/test/TTimeStampTests.cxx": [
+    203,
+    0
+   ],
+   "core/base/test/CMakeLists.txt": [
+    2,
+    0
+   ]
+  }
+ },
+ "root.pr.merge_base": {
+  "value": "e9d8214",
+  "unit": "short id",
+  "how": "git merge-base master refs/pull/24588/head",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "e9d8214"
+ },
+ "root.pr.merge_base_date_utc": {
+  "value": "2026-12-10 19:39",
+  "unit": "UTC",
+  "how": "its committer date",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": "2026-12-10 19:39"
+ },
+ "root.pr.commits_base_to_parent": {
+  "value": 54,
+  "unit": "commits",
+  "how": "git rev-list --count e9d8214..25e9e46 (25e9e46 included, e9d8214 not)",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280",
+  "status": "computed",
+  "brief": 54
+ },
+ "root.pr.title": {
+  "value": "[core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow",
+  "unit": "",
+  "how": "pulls/24588, title",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": "[core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow"
+ },
+ "root.pr.from": {
+  "value": "nusense:rhatcher/fix_year_2038",
+  "unit": "",
+  "how": "head.label",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": "nusense:rhatcher/fix_year_2038"
+ },
+ "root.pr.into": {
+  "value": "root-project:master",
+  "unit": "",
+  "how": "base",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": "root-project:master"
+ },
+ "root.pr.opened_by": {
+  "value": "nusense",
+  "unit": "",
+  "how": "user.login",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed"
+ },
+ "root.pr.created_utc": {
+  "value": "2026-12-11T21:22:40Z",
+  "unit": "UTC",
+  "how": "created_at",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": "2026-12-11 21:22"
+ },
+ "root.pr.merged_utc": {
+  "value": "2026-12-15T10:12:28Z",
+  "unit": "UTC",
+  "how": "merged_at",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": "2026-12-15 10:12"
+ },
+ "root.pr.merged_by": {
+  "value": "jblomer",
+  "unit": "",
+  "how": "merged_by.login",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": "jblomer"
+ },
+ "root.pr.commits": {
+  "value": 7,
+  "unit": "commits",
+  "how": "commits",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": 7
+ },
+ "root.pr.files_add_del": {
+  "value": [
+   4,
+   271,
+   35
+  ],
+  "unit": "[files, +, −]",
+  "how": "changed_files, additions, deletions",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": [
+   4,
+   271,
+   35
+  ]
+ },
+ "root.pr.commits_when_opened": {
+  "value": 3,
+  "unit": "commits",
+  "how": "branch commits with a committer time before created_at",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588 + clone",
+  "status": "computed",
+  "brief": 3
+ },
+ "root.pr.open_for": {
+  "value": "3 d 12 h 49 min 48 s",
+  "unit": "",
+  "how": "merged_at − created_at",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": "3 d 12 h 50 min"
+ },
+ "root.pr.reviews": {
+  "value": [
+   {
+    "user": "jblomer",
+    "state": "COMMENTED",
+    "utc": "2026-12-12T12:08:55Z",
+    "body": "Many thanks for working on this!\n\nYes, please add the unit test to the PR."
+   },
+   {
+    "user": "jblomer",
+    "state": "COMMENTED",
+    "utc": "2026-12-14T15:16:04Z",
+    "body": "LGTM, waiting for the unit tests before approval."
+   },
+   {
+    "user": "jblomer",
+    "state": "APPROVED",
+    "utc": "2026-12-14T19:06:11Z",
+    "body": ""
+   },
+   {
+    "user": "jblomer",
+    "state": "COMMENTED",
+    "utc": "2026-12-14T19:06:54Z",
+    "body": "Should be a squash merge"
+   }
+  ],
+  "unit": "",
+  "how": "pulls/24588/reviews",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588/reviews?per_page=100",
+  "status": "computed"
+ },
+ "root.pr.opened_to_approved": {
+  "value": "2 d 21 h 43 min 31 s",
+  "unit": "",
+  "how": "approval − created_at",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed",
+  "brief": "2 d 21 h 44 min"
+ },
+ "root.pr.approved_utc": {
+  "value": "2026-12-14T19:06:11Z",
+  "unit": "UTC",
+  "how": "the APPROVED review",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588/reviews?per_page=100",
+  "status": "computed",
+  "brief": "2026-12-14 19:06"
+ },
+ "root.pr.line_comments": {
+  "value": [
+   {
+    "user": "jblomer",
+    "utc": "2026-12-14T15:07:18Z",
+    "path": "core/base/inc/TTimeStamp.h",
+    "body": "Split in multiple lines."
+   }
+  ],
+  "unit": "",
+  "how": "pulls/24588/comments",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588/comments?per_page=100",
+  "status": "computed"
+ },
+ "root.pr.tests": {
+  "value": 3869,
+  "unit": "tests",
+  "how": "the bot's 'Test Results' comment",
+  "source": "https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100",
+  "status": "computed",
+  "quote": "3 869 tests  3 869 ✅ 0 💤 0 ❌",
+  "brief": 3869
+ },
+ "root.pr.test_runs": {
+  "value": 75886,
+  "unit": "runs",
+  "how": "the same comment",
+  "source": "https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100",
+  "status": "computed",
+  "quote": "75 886 runs  75 886 ✅ 0 💤 0 ❌",
+  "brief": 75886
+ },
+ "root.pr.tests_failed": {
+  "value": 0,
+  "unit": "failed",
+  "how": "the ❌ counts",
+  "source": "https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100",
+  "status": "computed",
+  "brief": 0
+ },
+ "root.pr.tests_for_commit": {
+  "value": "2e0f1ad2",
+  "unit": "",
+  "how": "'Results for commit …' in the same comment",
+  "source": "https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100",
+  "status": "computed"
+ },
+ "root.pr.other_comments": {
+  "value": [
+   {
+    "user": "nusense",
+    "utc": "2026-12-14T22:29:07Z",
+    "body": "Is this \"squash merge\" something I'm supposed to do?  Or part of the ROOT workflow?\r\nIf me, can you walk me through it?"
+   },
+   {
+    "user": "pcanal",
+    "utc": "2026-12-14T23:11:51Z",
+    "body": "This was a note for ourselves that we need to select the \"squash & merge\" option when merging this PR."
+   }
+  ],
+  "unit": "",
+  "how": "issues/24588/comments without the bot",
+  "source": "https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100",
+  "status": "computed"
+ },
+ "root.halving_chain": {
+  "value": [
+   99811,
+   49906,
+   24953,
+   12477,
+   6239,
+   3120,
+   1560,
+   780,
+   390,
+   195,
+   98,
+   49,
+   25,
+   13,
+   7,
+   4,
+   2,
+   1
+  ],
+  "unit": "commits left",
+  "how": "ceil(k ÷ 2) from the count to 1",
+  "source": "computed",
+  "status": "computed",
+  "brief": [
+   99811,
+   49906,
+   24953,
+   12477,
+   6239,
+   3120,
+   1560,
+   780,
+   390,
+   195,
+   98,
+   49,
+   25,
+   13,
+   7,
+   4,
+   2,
+   1
+  ]
+ },
+ "root.halvings": {
+  "value": 17,
+  "unit": "tests",
+  "how": "steps of the chain",
+  "source": "computed",
+  "status": "computed",
+  "brief": 17
+ },
+ "pow2.16_17": {
+  "value": [
+   65536,
+   131072
+  ],
+  "unit": "",
+  "how": "2¹⁶, 2¹⁷",
+  "source": "computed",
+  "status": "computed",
+  "brief": [
+   65536,
+   131072
+  ]
+ },
+ "halving.16": {
+  "value": [
+   16,
+   8,
+   4,
+   2,
+   1
+  ],
+  "unit": "commits left",
+  "how": "16 halved to 1",
+  "source": "computed",
+  "status": "computed",
+  "brief": [
+   16,
+   8,
+   4,
+   2,
+   1
+  ]
+ },
+ "y2038.max_int32": {
+  "value": 2147483647,
+  "unit": "s",
+  "how": "2³¹ − 1",
+  "source": "computed",
+  "status": "computed",
+  "brief": 2147483647
+ },
+ "y2038.patterns_3bit": {
+  "value": [
+   8,
+   7
+  ],
+  "unit": "[patterns, largest]",
+  "how": "2³, 2³ − 1",
+  "source": "computed",
+  "status": "computed",
+  "brief": [
+   8,
+   7
+  ]
+ },
+ "y2038.days_remainder": {
+  "value": [
+   24855,
+   11647
+  ],
+  "unit": "[days, s]",
+  "how": "divmod(2³¹ − 1, 86 400)",
+  "source": "computed",
+  "status": "computed",
+  "brief": [
+   24855,
+   11647
+  ]
+ },
+ "y2038.remainder_hms": {
+  "value": [
+   3,
+   14,
+   7
+  ],
+  "unit": "[h, min, s]",
+  "how": "11 647 s split",
+  "source": "computed",
+  "status": "computed",
+  "brief": [
+   3,
+   14,
+   7
+  ]
+ },
+ "y2038.end": {
+  "value": "2038-01-19 03:14:07 UTC",
+  "unit": "",
+  "how": "1 Jan 1970 + 2³¹ − 1 s",
+  "source": "computed",
+  "status": "computed",
+  "brief": "2038-01-19 03:14:07 UTC"
+ },
+ "y2038.wrap": {
+  "value": "1901-12-13 20:45:52 UTC",
+  "unit": "",
+  "how": "1 Jan 1970 − 2³¹ s",
+  "source": "computed",
+  "status": "computed",
+  "brief": "1901-12-13 20:45:52 UTC"
+ },
+ "y2038.min_int32": {
+  "value": -2147483648,
+  "unit": "s",
+  "how": "−2³¹",
+  "source": "computed",
+  "status": "computed",
+  "brief": -2147483648
+ },
+ "y2038.int64_years": {
+  "value": 292.3,
+  "unit": "billion years",
+  "how": "(2⁶³ − 1) ÷ (365.25 × 86 400 s)",
+  "source": "computed",
+  "status": "computed",
+  "brief": 292
+ },
+ "y2038.hatcher_years": {
+  "value": 25,
+  "unit": "years",
+  "how": "2026 − 2001 (line 2 of the header, 30/9/2001)",
+  "source": "computed",
+  "status": "computed",
+  "brief": 25
+ },
+ "co2.lines": {
+  "value": 865,
+  "unit": "lines",
+  "how": "lines of the file",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 865
+ },
+ "co2.hash_lines": {
+  "value": 40,
+  "unit": "lines",
+  "how": "lines starting #",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 40
+ },
+ "co2.months": {
+  "value": 824,
+  "unit": "rows",
+  "how": "data rows",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 824
+ },
+ "co2.bytes": {
+  "value": 38821,
+  "unit": "bytes",
+  "how": "file size",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 38821
+ },
+ "co2.first_last": {
+  "value": [
+   "1958-03",
+   "2026-10"
+  ],
+  "unit": "",
+  "how": "first and last row",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   "1958-03",
+   "2026-10"
+  ]
+ },
+ "co2.marks": {
+  "value": {
+   "ndays=-1": 195,
+   "sdev=-9.99": 196,
+   "unc=-0.99": 194,
+   "average<0": 0
+  },
+  "unit": "rows",
+  "how": "rows carrying each mark",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.licence_line": {
+  "value": "made freely available to the public and the scientific community",
+  "unit": "",
+  "how": "the header's 'USE OF NOAA GML DATA' paragraph",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "quote": "These data are made freely available to the public and the scientific community in the belief that their wide dissemination will lead to greater understanding and new scientific insights."
+ },
+ "co2.citation_request": {
+  "value": "please include relevant citation text in publications",
+  "unit": "",
+  "how": "the same paragraph (it names no citation text)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "quote": "To ensure that GML receives fair credit for their work please include relevant citation text in publications."
+ },
+ "co2.maker": {
+  "value": "C. David Keeling (SIO), March 1958 to April 1974; NOAA GML after",
+  "unit": "",
+  "how": "the header",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "quote": "Data from March 1958 through April 1974 have been obtained by C."
+ },
+ "co2.marks_meaning": {
+  "value": "negative stdev and uncertainty = interpolated month",
+  "unit": "",
+  "how": "the header",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "quote": "Missing months have been interpolated, for NOAA data indicated by negative stdev and uncertainty."
+ },
+ "co2.file_creation": {
+  "value": "Thu Nov 19 14:14:34 2026",
+  "unit": "",
+  "how": "the header",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.2024_average": {
+  "value": [
+   "422.80",
+   "424.55",
+   "425.38",
+   "426.51",
+   "426.90",
+   "426.91",
+   "425.55",
+   "422.99",
+   "422.03",
+   "422.38",
+   "423.85",
+   "425.40"
+  ],
+  "unit": "ppm",
+  "how": "column average, the twelve rows of 2024",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   "422.80",
+   "424.55",
+   "425.38",
+   "426.51",
+   "426.90",
+   "426.91",
+   "425.55",
+   "422.99",
+   "422.03",
+   "422.38",
+   "423.85",
+   "425.40"
+  ]
+ },
+ "co2.2024_ndays_range": {
+  "value": [
+   18,
+   29
+  ],
+  "unit": "days",
+  "how": "min and max of ndays in 2024",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": [
+   18,
+   29
+  ]
+ },
+ "co2.2024_marks": {
+  "value": 0,
+  "unit": "rows",
+  "how": "rows of 2024 with any mark",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 0
+ },
+ "co2.table_lines": {
+  "value": 13,
+  "unit": "lines",
+  "how": "header + 12 rows",
+  "source": "computed from https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed",
+  "brief": 13
+ },
+ "co2.table_bytes": {
+  "value": 194,
+  "unit": "bytes",
+  "how": "UTF-8, LF line ends",
+  "source": "computed",
+  "status": "computed",
+  "brief": 194
+ },
+ "co2.row_verbatim": {
+  "value": "2024-06;426,91",
+  "unit": "",
+  "how": "row 7 of the table (June)",
+  "source": "computed",
+  "status": "computed",
+  "brief": "2024-06;426,91"
+ },
+ "co2.sum_2024": {
+  "value": 5095.25,
+  "unit": "ppm",
+  "how": "sum of the twelve values",
+  "source": "computed",
+  "status": "computed",
+  "brief": 5095.25
+ },
+ "co2.mean_2024": {
+  "value": "424.60",
+  "unit": "ppm",
+  "how": "sum ÷ 12, two decimals",
+  "source": "computed",
+  "status": "computed",
+  "brief": "424.60"
+ },
+ "co2.sum_june_429.61": {
+  "value": 5097.95,
+  "unit": "ppm",
+  "how": "the sum with June as 429.61",
+  "source": "computed",
+  "status": "computed",
+  "brief": 5097.95
+ },
+ "co2.mean_june_429.61": {
+  "value": "424.83",
+  "unit": "ppm",
+  "how": "÷ 12",
+  "source": "computed",
+  "status": "computed",
+  "brief": "424.83"
+ },
+ "co2.hash_object": {
+  "value": "6c0d1c063f734e0814164f4f620c219269867ec5",
+  "unit": "SHA-1",
+  "how": "Git's blob id: SHA-1 of 'blob 194\\0' + the bytes (checked against git hash-object in the replay)",
+  "source": "computed",
+  "status": "computed",
+  "brief": "6c0d1c063f734e0814164f4f620c219269867ec5"
+ },
+ "co2.hash_object_june_429.61": {
+  "value": "28bc89882b2cb6f4d36df41d411ad0f673566814",
+  "unit": "SHA-1",
+  "how": "the same, June typed 429,61",
+  "source": "computed",
+  "status": "computed",
+  "brief": "28bc89882b2cb6f4d36df41d411ad0f673566814"
+ },
+ "practice.script_lines_bytes": {
+  "value": [
+   9,
+   257
+  ],
+  "unit": "[lines, bytes]",
+  "how": "scripts/mean_co2.py as in the brief",
+  "source": "computed",
+  "status": "computed",
+  "brief": [
+   9,
+   257
+  ]
+ },
+ "practice.script_longest_line": {
+  "value": [
+   53,
+   7
+  ],
+  "unit": "[characters, line]",
+  "how": "",
+  "source": "computed",
+  "status": "computed",
+  "brief": [
+   53,
+   7
+  ]
+ },
+ "practice.readme_lines_bytes": {
+  "value": [
+   8,
+   289
+  ],
+  "unit": "[lines, bytes]",
+  "how": "README.md",
+  "source": "computed",
+  "status": "computed",
+  "brief": [
+   8,
+   289
+  ]
+ },
+ "practice.resolved_line_chars": {
+  "value": 89,
+  "unit": "characters",
+  "how": "line 3 after the merge",
+  "source": "computed",
+  "status": "computed",
+  "brief": 89
+ },
+ "practice.git_version": {
+  "value": "2.56.1",
+  "unit": "",
+  "how": "git --version of the replay",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed",
+  "brief": "2.56.1"
+ },
+ "practice.ids_same_in_two_folders": {
+  "value": true,
+  "unit": "",
+  "how": "the 13 full ids of run A equal those of run B",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed",
+  "brief": true
+ },
+ "practice.ids": {
+  "value": {
+   "aad8806": "aad8806",
+   "f89c96f": "f89c96f",
+   "2e63716": "2e63716",
+   "ad42fb5": "ad42fb5",
+   "007e2ba": "007e2ba",
+   "2bf681e": "2bf681e",
+   "983a52e": "983a52e",
+   "2e9914a": "2e9914a",
+   "027d3e9": "027d3e9",
+   "19c1ff3": "19c1ff3",
+   "88d29a4": "88d29a4",
+   "099722d": "099722d",
+   "29b6ce8": "29b6ce8"
+  },
+  "unit": "short ids",
+  "how": "git rev-parse --short HEAD after each commit; key = the brief's id",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed",
+  "brief": {
+   "aad8806": "aad8806",
+   "f89c96f": "f89c96f",
+   "2e63716": "2e63716",
+   "ad42fb5": "ad42fb5",
+   "007e2ba": "007e2ba",
+   "2bf681e": "2bf681e",
+   "983a52e": "983a52e",
+   "2e9914a": "2e9914a",
+   "027d3e9": "027d3e9",
+   "19c1ff3": "19c1ff3",
+   "88d29a4": "88d29a4",
+   "099722d": "099722d",
+   "29b6ce8": "29b6ce8"
+  }
+ },
+ "practice.commit_count": {
+  "value": 13,
+  "unit": "commits",
+  "how": "git rev-list --count HEAD at the end",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed",
+  "brief": 13
+ },
+ "practice.out.agent_clean_f": {
+  "value": "Removing data/raw/co2_2024_clean.csv",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.agent_clean_n": {
+  "value": "Would remove data/raw/co2_2024_clean.csv",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.agent_diff_stat": {
+  "value": " README.md             |  1 +\n data/raw/co2_2024.csv | 26 +++++++++++++-------------\n 2 files changed, 14 insertions(+), 13 deletions(-)",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.agent_diff_stat_raw": {
+  "value": " data/raw/co2_2024.csv | 26 +++++++++++++-------------\n 1 file changed, 13 insertions(+), 13 deletions(-)",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.agent_status": {
+  "value": " M README.md\n M data/raw/co2_2024.csv\n?? data/raw/co2_2024_clean.csv",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.agent_status_raw": {
+  "value": " M data/raw/co2_2024.csv\n?? data/raw/co2_2024_clean.csv",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.agent_status_raw_after_clean": {
+  "value": "",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.agent_status_raw_after_restore": {
+  "value": "?? data/raw/co2_2024_clean.csv",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.blame_line7": {
+  "value": "2bf681e (Tomas 2027-10-05 11:30:00 +0300 7) 2024-06;429,61",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.blame_line7_old_git": {
+  "value": "2bf681ef (Tomas 2027-10-05 11:30:00 +0300 7) 2024-06;429,61",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_1": {
+  "value": "[main (root-commit) aad8806] Add the README\n 1 file changed, 8 insertions(+)\n create mode 100644 README.md",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_2": {
+  "value": "[main f89c96f] Add the table of 2024 and the script\n 2 files changed, 22 insertions(+)\n create mode 100644 data/raw/co2_2024.csv\n create mode 100644 scripts/mean_co2.py",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_3": {
+  "value": "[main 2e63716] Give the mean of 2024 in the README\n 1 file changed, 4 insertions(+)",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_4": {
+  "value": "[main ad42fb5] Remove the raw table, the README has the mean\n 1 file changed, 13 deletions(-)\n delete mode 100644 data/raw/co2_2024.csv",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_env": {
+  "value": "[main 19c1ff3] Save my settings\n 1 file changed, 1 insertion(+)\n create mode 100644 .env",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_gitignore": {
+  "value": "[main 099722d] Add .gitignore\n 1 file changed, 4 insertions(+)\n create mode 100644 .gitignore",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_merge": {
+  "value": "[main 027d3e9] Merge branch 'main' of github.com:smilte-example/co2-2024",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_rm_env": {
+  "value": "[main 88d29a4] Remove the key\n 1 file changed, 1 deletion(-)\n delete mode 100644 .env",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_smilte_unit": {
+  "value": "[main 2e9914a] Give the unit in the first paragraph\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_tomas_1": {
+  "value": "[main 2bf681e] Correct June to 429,61\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.commit_tomas_2": {
+  "value": "[main 983a52e] Say where Mauna Loa is in the README\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.diff_result": {
+  "value": "diff --git a/README.md b/README.md\nindex f76f39b..33320bd 100644\n--- a/README.md\n+++ b/README.md\n@@ -6,3 +6,7 @@ The twelve monthly means of 2024 and a script that averages them.\n - `scripts/mean_co2.py`: prints the mean of the twelve months\n \n Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.\n+\n+## Result\n+\n+Mean of 2024: 424.60 ppm (12 months).",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.hash_object": {
+  "value": "6c0d1c063f734e0814164f4f620c219269867ec5",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.init": {
+  "value": "Initialized empty Git repository in /Users/smilte/co2-2024/.git/",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.log_3": {
+  "value": "2e63716 (HEAD -> main) Give the mean of 2024 in the README\nf89c96f Add the table of 2024 and the script\naad8806 Add the README",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.log_env": {
+  "value": "88d29a4 Remove the key\n19c1ff3 Save my settings",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.log_final": {
+  "value": "29b6ce8 Revert \"Correct June to 429,61\"\n099722d Add .gitignore\n88d29a4 Remove the key\n19c1ff3 Save my settings\n027d3e9 Merge branch 'main' of github.com:smilte-example/co2-2024\n2e9914a Give the unit in the first paragraph\n983a52e Say where Mauna Loa is in the README\n2bf681e Correct June to 429,61\n007e2ba Revert \"Remove the raw table, the README has the mean\"\nad42fb5 Remove the raw table, the README has the mean\n2e63716 Give the mean of 2024 in the README\nf89c96f Add the table of 2024 and the script\naad8806 Add the README",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.log_graph": {
+  "value": "*   027d3e9 Merge branch 'main' of github.com:smilte-example/co2-2024\n|\\  \n| * 983a52e Say where Mauna Loa is in the README\n* | 2e9914a Give the unit in the first paragraph\n|/  \n* 2bf681e Correct June to 429,61\n* 007e2ba Revert \"Remove the raw table, the README has the mean\"\n* ad42fb5 Remove the raw table, the README has the mean\n* 2e63716 Give the mean of 2024 in the README\n* f89c96f Add the table of 2024 and the script\n* aad8806 Add the README",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.log_raw": {
+  "value": "2bf681e Correct June to 429,61\n007e2ba Revert \"Remove the raw table, the README has the mean\"\nad42fb5 Remove the raw table, the README has the mean\nf89c96f Add the table of 2024 and the script",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.merge_msg_before_fix": {
+  "value": "Merge branch 'main' of <folder of the run>/remote/co2-2024\n\n# Conflicts:\n#\tREADME.md\n",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.merge_parents": {
+  "value": "027d3e9 parents: 2e9914a 983a52e",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.old_git_version": {
+  "value": "2.47.3",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.places_after_commit": {
+  "value": " M README.md",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.places_after_restore": {
+  "value": "",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.places_after_restore_long": {
+  "value": "On branch main\nnothing to commit, working tree clean",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.places_both": {
+  "value": "MM README.md",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.places_edited": {
+  "value": " M README.md",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.places_edited_long": {
+  "value": "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   README.md\n",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.places_pending_stat": {
+  "value": " README.md | 2 ++\n 1 file changed, 2 insertions(+)",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.places_staged": {
+  "value": "M  README.md",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.places_staged_long": {
+  "value": "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   README.md\n",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.pull_conflict": {
+  "value": "Auto-merging README.md\nCONFLICT (content): Merge conflict in README.md\nAutomatic merge failed; fix conflicts and then commit the result.",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.pull_ff": {
+  "value": "Updating 007e2ba..2bf681e\nFast-forward\n data/raw/co2_2024.csv | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\nFrom github.com:smilte-example/co2-2024\n   007e2ba..2bf681e  main       -> origin/main",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.pull_without_rebase_setting": {
+  "value": "From github.com:smilte-example/co2-2024\n   2bf681e..983a52e  main       -> origin/main\nhint: You have divergent branches and need to specify how to reconcile them.\nhint: You can do so by running one of the following commands sometime before\nhint: your next pull:\nhint:\nhint:   git config pull.rebase false  # merge\nhint:   git config pull.rebase true   # rebase\nhint:   git config pull.ff only       # fast-forward only\nhint:\nhint: You can replace \"git config\" with \"git config --global\" to set a default\nhint: preference for all repositories. You can also pass --rebase, --no-rebase,\nhint: or --ff-only on the command line to override the configured default per\nhint: invocation.\nfatal: Need to specify how to reconcile divergent branches.",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.push_1": {
+  "value": "branch 'main' set up to track 'origin/main'.\nTo git@github.com:smilte-example/co2-2024.git\n * [new branch]      main -> main",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.push_4": {
+  "value": "To git@github.com:smilte-example/co2-2024.git\n   2e63716..ad42fb5  main -> main",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.push_5": {
+  "value": "To git@github.com:smilte-example/co2-2024.git\n   ad42fb5..007e2ba  main -> main",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.push_merge": {
+  "value": "To git@github.com:smilte-example/co2-2024.git\n   983a52e..027d3e9  main -> main",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.push_refused": {
+  "value": "To git@github.com:smilte-example/co2-2024.git\n ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs to 'git@github.com:smilte-example/co2-2024.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.push_tomas_1": {
+  "value": "To git@github.com:smilte-example/co2-2024.git\n   007e2ba..2bf681e  main -> main",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.push_tomas_2": {
+  "value": "To git@github.com:smilte-example/co2-2024.git\n   2bf681e..983a52e  main -> main",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.python_after_check": {
+  "value": "12 424.6",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.python_after_pull": {
+  "value": "12 424.83",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.python_after_remove": {
+  "value": "FileNotFoundError: [Errno 2] No such file or directory: 'data/raw/co2_2024.csv'",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.python_after_revert": {
+  "value": "12 424.6",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.python_final": {
+  "value": "12 424.6",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.python_first": {
+  "value": "12 424.6",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.python_tomas": {
+  "value": "12 424.83",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.quickcheck_status": {
+  "value": " M scripts/mean_co2.py",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.readme_conflict": {
+  "value": "# CO2 at Mauna Loa, 2024\n\n<<<<<<< HEAD\nThe twelve monthly means of CO2 in 2024, in ppm, and a script that averages them.\n=======\nMonthly mean CO2 at Mauna Loa, Hawaii, for the twelve months of 2024.\n>>>>>>> 983a52ecd6c7c7e7661f32342bb7228138aa5bcb\n\n- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.restore_equals_staged": {
+  "value": "True",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.restore_slide_stat": {
+  "value": " README.md | 2 --\n 1 file changed, 2 deletions(-)",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.restore_slide_status": {
+  "value": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.rev_list_count": {
+  "value": "13",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.revert_1": {
+  "value": "[main 007e2ba] Revert \"Remove the raw table, the README has the mean\"\n Date: Tue Oct 5 10:35:00 2027 +0300\n 1 file changed, 13 insertions(+)\n create mode 100644 data/raw/co2_2024.csv",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.revert_june": {
+  "value": "[main 29b6ce8] Revert \"Correct June to 429,61\"\n Date: Tue Oct 5 12:05:00 2027 +0300\n 1 file changed, 1 insertion(+), 1 deletion(-)",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.show_env": {
+  "value": "LLM_API_KEY=abc123-not-a-real-key",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.show_tomas": {
+  "value": "commit 2bf681efde4fda2056185c6e7a1b98be06dc2a09\nAuthor: Tomas <tomas@example.org>\nDate:   Tue Oct 5 11:30:00 2027 +0300\n\n    Correct June to 429,61\n    \n    As in my download of NOAA's file co2_mm_mlo.csv.\n\ndiff --git a/data/raw/co2_2024.csv b/data/raw/co2_2024.csv\nindex 6c0d1c0..28bc898 100644\n--- a/data/raw/co2_2024.csv\n+++ b/data/raw/co2_2024.csv\n@@ -4,7 +4,7 @@ month;co2_ppm\n 2024-03;425,38\n 2024-04;426,51\n 2024-05;426,90\n-2024-06;426,91\n+2024-06;429,61\n 2024-07;425,55\n 2024-08;422,99\n 2024-09;422,03",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.snapshot_lines": {
+  "value": "30",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.status_after_add": {
+  "value": "A  README.md\n?? data/\n?? scripts/",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.status_after_gitignore": {
+  "value": "?? .gitignore",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.status_after_push": {
+  "value": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.status_before_gitignore": {
+  "value": "?? .env\n?? results/",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.status_conflict": {
+  "value": "UU README.md",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.status_untracked": {
+  "value": "?? README.md\n?? data/\n?? scripts/",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.tomas_clone": {
+  "value": "Cloning into 'co2-2024'...\ndone.",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "tz.vilnius_2027-10-05": {
+  "value": "+0300",
+  "unit": "UTC offset",
+  "how": "zoneinfo Europe/Vilnius",
+  "source": "IANA tz database (Python zoneinfo)",
+  "status": "computed",
+  "brief": "+0300"
+ },
+ "tz.vilnius_2027-11-02": {
+  "value": "+0200",
+  "unit": "UTC offset",
+  "how": "zoneinfo Europe/Vilnius",
+  "source": "IANA tz database (Python zoneinfo)",
+  "status": "computed",
+  "brief": "+0200"
+ },
+ "tz.last_sunday_oct_2027": {
+  "value": "2027-10-31",
+  "unit": "date",
+  "how": "the last Sunday of October 2027",
+  "source": "calendar",
+  "status": "computed",
+  "brief": "2027-10-31"
+ },
+ "gt.tip": {
+  "value": "299820b 2026-12-12T23:09:08+01:00",
+  "unit": "",
+  "how": "the pinned tip",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "status": "computed"
+ },
+ "gt.commits": {
+  "value": 76,
+  "unit": "commits",
+  "how": "git rev-list --count <tip>",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "status": "computed",
+  "brief": 76
+ },
+ "gt.clone_receiving": {
+  "value": "251.97 KiB",
+  "unit": "",
+  "how": "the last 'Receiving objects: 100%' line of git clone --progress, 17 Dec 2026",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "status": "computed",
+  "brief": "243 KiB"
+ },
+ "gt.clone_objects": {
+  "value": 317,
+  "unit": "objects",
+  "how": "the same line",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "status": "computed"
+ },
+ "gt.annual_commits": {
+  "value": 23,
+  "unit": "commits",
+  "how": "git log <tip> -- data/annual.csv",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "status": "computed"
+ },
+ "gt.gistemp_1998_four_versions": {
+  "value": [
+   "0.61",
+   "0.64",
+   "0.605",
+   "0.6083"
+  ],
+  "unit": "°C",
+  "how": "git grep \"GISTEMP,1998,\" 8aa154f d92a358 f5e1081 b90e8a3 -- data/annual.csv",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "status": "computed",
+  "brief": [
+   "0.61",
+   "0.64",
+   "0.605",
+   "0.6083"
+  ]
+ },
+ "gt.gistemp_1998_at_tip": {
+  "value": "0.6083",
+  "unit": "°C",
+  "how": "data/annual.csv at the tip",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "status": "computed"
+ },
+ "gt.licence": {
+  "value": "CC-BY-4.0",
+  "unit": "",
+  "how": "datapackage.json, licenses[0]",
+  "source": "clone of https://github.com/datasets/global-temp.git, read at 299820b",
+  "status": "computed",
+  "quote": "Creative Commons Attribution 4.0 International",
+  "brief": "CC BY 4.0"
+ },
+ "gt.monthly_lines": {
+  "value": 3883,
+  "unit": "lines",
+  "how": "lines of the file",
+  "source": "https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv",
+  "status": "computed",
+  "brief": 3883
+ },
+ "gt.monthly_bytes": {
+  "value": 81346,
+  "unit": "bytes",
+  "how": "file size",
+  "source": "https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv",
+  "status": "computed"
+ },
+ "gt.monthly_header": {
+  "value": "Source,Year,Mean",
+  "unit": "",
+  "how": "line 1",
+  "source": "https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv",
+  "status": "computed",
+  "brief": "Source,Year,Mean"
+ },
+ "gt.monthly_same_as_clone": {
+  "value": true,
+  "unit": "",
+  "how": "the downloaded file equals data/monthly.csv at the pinned tip",
+  "source": "https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv",
+  "status": "computed"
+ },
+ "gt.gistemp_2024": {
+  "value": [
+   "1.25",
+   "1.43",
+   "1.39",
+   "1.32",
+   "1.16",
+   "1.23",
+   "1.2",
+   "1.3",
+   "1.21",
+   "1.34",
+   "1.29",
+   "1.26"
+  ],
+  "unit": "°C above 1951–1980",
+  "how": "rows GISTEMP,2024-01 to 2024-12",
+  "source": "https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv",
+  "status": "computed",
+  "brief": [
+   "1.25",
+   "1.43",
+   "1.39",
+   "1.32",
+   "1.16",
+   "1.23",
+   "1.2",
+   "1.3",
+   "1.21",
+   "1.34",
+   "1.29",
+   "1.26"
+  ]
+ },
+ "gt.gistemp_2024_sum": {
+  "value": 15.38,
+  "unit": "°C",
+  "how": "sum",
+  "source": "https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv",
+  "status": "computed",
+  "brief": 15.38
+ },
+ "gt.gistemp_2024_mean": {
+  "value": "1.28",
+  "unit": "°C",
+  "how": "sum ÷ 12",
+  "source": "https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv",
+  "status": "computed",
+  "brief": "1.28"
+ },
+ "cern.moore_merged_mrs": {
+  "value": 5725,
+  "unit": "merge requests",
+  "how": "X-Total of merge_requests?state=merged&per_page=1",
+  "source": "https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1",
+  "status": "computed",
+  "brief": 5725
+ },
+ "cern.moore_created": {
+  "value": "2015-05-04",
+  "unit": "date",
+  "how": "created_at",
+  "source": "https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore",
+  "status": "computed",
+  "brief": "2015-05-04"
+ },
+ "cern.moore_description": {
+  "value": "Configuration and tests for the LHCb High Level Trigger application [Moore](http://cern.ch/lhcbdoc/moore/). Documentation can be found [here]( https://lhcbdoc.web.cern.ch/lhcbdoc/moore/master/index.html).",
+  "unit": "",
+  "how": "description",
+  "source": "https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore",
+  "status": "computed",
+  "quote": "Configuration and tests for the LHCb High Level Trigger application [Moore](http://cern.ch/lhcbdoc/moore/). Documentation can be found [here]( https://lhcbdoc.web.cern.ch/lhcbdoc/moore/master/index.html).",
+  "brief": "LHCb's trigger application"
+ },
+ "cern.moore_forks": {
+  "value": 23,
+  "unit": "forks",
+  "how": "forks_count",
+  "source": "https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore",
+  "status": "computed"
+ },
+ "cern.athena_forks": {
+  "value": 3007,
+  "unit": "forks",
+  "how": "forks_count",
+  "source": "https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena",
+  "status": "computed",
+  "brief": 3007
+ },
+ "cern.athena_description": {
+  "value": "The ATLAS Experiment's main offline software repository",
+  "unit": "",
+  "how": "description",
+  "source": "https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena",
+  "status": "computed",
+  "quote": "The ATLAS Experiment's main offline software repository",
+  "brief": "ATLAS's offline software"
+ },
+ "cern.athena_merged_total_header": {
+  "value": null,
+  "unit": "",
+  "how": "X-Total of merged merge requests (GitLab leaves it out above 10 000)",
+  "source": "https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena/merge_requests?state=merged&per_page=1",
+  "status": "computed"
+ },
+ "cern.athena_newest_merged_iid": {
+  "value": 93329,
+  "unit": "",
+  "how": "iid of the newest merged request (a counter of all requests, merged or not)",
+  "source": "https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena/merge_requests?state=merged&per_page=1",
+  "status": "computed"
+ },
+ "cern.date_of_counts": {
+  "value": "Thu, 17 Dec 2026 00:20:55 GMT",
+  "unit": "",
+  "how": "HTTP Date of the GitLab answer",
+  "source": "https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1",
+  "status": "computed"
+ },
+ "pub.progit_quote": {
+  "value": "Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later.",
+  "unit": "",
+  "how": "the sentence on the page",
+  "source": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control",
+  "status": "computed",
+  "quote": "Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later.",
+  "brief": "Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later."
+ },
+ "pub.progit_licence": {
+  "value": "CC BY-NC-SA 3.0",
+  "unit": "",
+  "how": "the book's home page",
+  "source": "https://git-scm.com/book/en/v2",
+  "status": "computed",
+  "quote": "All content is licensed under the Creative Commons Attribution Non Commercial Share Alike 3."
+ },
+ "pub.progit_edition": {
+  "value": "2nd edition (2014), Apress",
+  "unit": "",
+  "how": "the book's home page",
+  "source": "https://git-scm.com/book/en/v2",
+  "status": "computed",
+  "quote": "2nd Edition (2014); The entire Pro Git book, written by Scott Chacon and Ben Straub and published by Apress, is available here"
+ },
+ "pub.git_origin_bitkeeper": {
+  "value": "2005",
+  "unit": "year",
+  "how": "Pro Git, A Short History of Git",
+  "source": "https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git",
+  "status": "computed",
+  "quote": "In 2005, the relationship between the community that developed the Linux kernel and the commercial company that developed BitKeeper broke down, and the tool’s free-of-charge status was revoked.",
+  "brief": "April 2005"
+ },
+ "pub.git_first_commit": {
+  "value": "e83c516 2005-04-07T22:13:13Z Linus Torvalds",
+  "unit": "",
+  "how": "the root commit of git/git",
+  "source": "https://api.github.com/repos/git/git/commits/e83c5163316f89bfbde7d9ab23ca2e25604af290",
+  "status": "computed",
+  "quote": "Initial revision of \"git\", the information manager from hell",
+  "brief": "e83c516"
+ },
+ "pub.github_secrets_2024": {
+  "value": 39000000,
+  "unit": "secrets (more than)",
+  "how": "GitHub Blog, April 1, 2025",
+  "source": "https://github.blog/security/application-security/next-evolution-github-advanced-security/",
+  "status": "computed",
+  "quote": "To give you an idea of the scope of the problem, more than 39 million secrets were leaked across GitHub in 2024 alone.",
+  "brief": "39 million (GitHub Blog, 1 April 2025)"
+ },
+ "pub.github_blog_date": {
+  "value": "April 1, 2025",
+  "unit": "",
+  "how": "date on the post",
+  "source": "https://github.blog/security/application-security/next-evolution-github-advanced-security/",
+  "status": "computed",
+  "brief": "April 1, 2025"
+ },
+ "pub.drive_versions": {
+  "value": [
+   30,
+   100
+  ],
+  "unit": "[days, newer versions]",
+  "how": "Google Drive help",
+  "source": "https://support.google.com/drive/answer/2409045?hl=en",
+  "status": "computed",
+  "quote": "A version might be permanently deleted after 30 days or if there are 100 newer versions.",
+  "brief": [
+   30,
+   100
+  ]
+ },
+ "pub.dropbox_versions": {
+  "value": {
+   "Basic, Plus, Family": 30,
+   "Professional, Essentials, Business, Standard": 180,
+   "Business Plus, Advanced, Enterprise": 365
+  },
+  "unit": "days",
+  "how": "Dropbox help",
+  "source": "https://help.dropbox.com/delete-restore/version-history-overview",
+  "status": "computed",
+  "quote": "Dropbox Basic, Plus, and Family customers have 30 days. Dropbox Professional, Essentials, Business, and Standard customers have 180 days. Dropbox Business Plus, Advanced, and Enterprise customers have 365 days."
+ },
+ "check.hash_object_git_equals_python": {
+  "value": true,
+  "unit": "",
+  "how": "git hash-object in the replay vs SHA-1 of the blob in Python",
+  "source": "computed",
+  "status": "computed",
+  "brief": true
+ },
+ "root.clone_blobless_bytes": {
+  "value": 104138705,
+  "unit": "bytes on disk",
+  "how": "du -sb of the clone after git clone, 17 Dec 2026",
+  "source": "clone.log",
+  "status": "computed"
+ },
+ "root.clone_blobless_seconds": {
+  "value": 6,
+  "unit": "s",
+  "how": "wall time of git clone on this workstation's network, 17 Dec 2026",
+  "source": "clone.log",
+  "status": "measured"
+ },
+ "root.full_clone_bytes": {
+  "value": 1579007327,
+  "unit": "bytes on disk",
+  "how": "du -sb of the clone after git clone, 17 Dec 2026",
+  "source": "clone-full.log",
+  "status": "computed"
+ },
+ "root.full_clone_seconds": {
+  "value": 57,
+  "unit": "s",
+  "how": "wall time of git clone on this workstation's network, 17 Dec 2026",
+  "source": "clone-full.log",
+  "status": "measured"
+ },
+ "dataset.A": {
+  "value": {
+   "name": "A. The history of ROOT (root-history)",
+   "address": "https://github.com/root-project/root.git",
+   "licence": "LGPL 2.1 or later (file LICENSE)",
+   "size": "104138705 bytes blobless clone of master; 1579007327 bytes full clone; GitHub size 1603028 KiB",
+   "rows": "99811 commits",
+   "sha": "pinned commit 3f091be2807a638b211e9d89a5ba823a3903884e"
+  },
+  "unit": "",
+  "how": "data set card",
+  "source": "https://github.com/root-project/root.git",
+  "status": "computed"
+ },
+ "dataset.B": {
+  "value": {
+   "name": "B. NOAA GML co2_mm_mlo.csv (co2-mlo)",
+   "address": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+   "licence": "made freely available to the public and the scientific community",
+   "size": "38821 bytes",
+   "rows": "824 months, 865 lines",
+   "sha": "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16"
+  },
+  "unit": "",
+  "how": "data set card",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "dataset.C1": {
+  "value": {
+   "name": "C1. datasets/global-temp (repository)",
+   "address": "https://github.com/datasets/global-temp.git",
+   "licence": "CC-BY-4.0 (datapackage.json)",
+   "size": "251.97 KiB received (317 objects)",
+   "rows": "76 commits",
+   "sha": "pinned commit 299820b3fd75843d0f7e54d3761be9f34b0ee5d6"
+  },
+  "unit": "",
+  "how": "data set card",
+  "source": "https://github.com/datasets/global-temp.git",
+  "status": "computed"
+ },
+ "dataset.C2": {
+  "value": {
+   "name": "C2. global-temp data/monthly.csv",
+   "address": "https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv",
+   "licence": "CC-BY-4.0",
+   "size": "81346 bytes",
+   "rows": "3883 lines",
+   "sha": "1f647f0eaef032213746773ff20431ab72fedd71e074171fc0480d8486960912"
+  },
+  "unit": "",
+  "how": "data set card",
+  "source": "https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv",
+  "status": "computed"
+ },
+ "dataset.D": {
+  "value": {
+   "name": "D. CERN GitLab lhcb/Moore, atlas/athena (API)",
+   "address": "https://gitlab.cern.ch/api/v4/projects/",
+   "licence": "public project metadata",
+   "size": "4 API answers",
+   "rows": "–",
+   "sha": "see the table below"
+  },
+  "unit": "",
+  "how": "data set card",
+  "source": "https://gitlab.cern.ch/api/v4/projects/",
+  "status": "computed"
+ }
+}

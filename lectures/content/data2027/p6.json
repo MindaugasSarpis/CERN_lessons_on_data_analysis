@@ -1,0 +1,2861 @@
+{
+ "N_log2_N": {
+  "agrees": true,
+  "brief": 2264559,
+  "how": "N × log2 N, rounded",
+  "unit": "",
+  "value": 2264559
+ },
+ "N_squared": {
+  "agrees": true,
+  "brief": 17699907681,
+  "how": "",
+  "unit": "",
+  "value": 17699907681
+ },
+ "N_squared_sci": {
+  "agrees": true,
+  "brief": "1.77e+10",
+  "how": "",
+  "unit": "",
+  "value": "1.77e+10"
+ },
+ "_about": {
+  "accessed": "2026-12-17",
+  "brief": "docs/superpowers/specs/2027-briefs/P6-06-algorithms-and-data-structures.md",
+  "data": {
+   "airports": {
+    "bytes": 12785388,
+    "file": "airports.csv",
+    "licence": "OurAirports, https://ourairports.com/data/: \"All data is released to the Public Domain, and comes with no guarantee of accuracy or fitness for use.\" (read 17 Dec 2026)",
+    "sha256": "59d6dd5e2caf6c7fe6ef44d7d61b2d8f5d98698cf3f9879437e55631a95b262e",
+    "url": "https://davidmegginson.github.io/ourairports-data/airports.csv"
+   },
+   "countries": {
+    "bytes": 3659,
+    "file": "ghcnd-countries.txt",
+    "licence": "NOAA record gov.noaa.ncdc:C00861, \"Use Constraints\": \"Cite as: Menne, Matthew J., [ten more authors] (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [...] doi:10.7289/V5D21VHZ [access date].\"; \"Fees\": \"In most cases, electronic downloads of the data are free.\"; no licence named, not CC0; no WMO Resolution 40 sentence (record read 17 Dec 2026)",
+    "sha256": "dfc325c0f89cc6f95e03ed5d4155a78b644ad28b044017c76fcb709df104df7f",
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-countries.txt"
+   },
+   "readme": {
+    "bytes": 29587,
+    "file": "readme.txt",
+    "licence": "NOAA record gov.noaa.ncdc:C00861, \"Use Constraints\": \"Cite as: Menne, Matthew J., [ten more authors] (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [...] doi:10.7289/V5D21VHZ [access date].\"; \"Fees\": \"In most cases, electronic downloads of the data are free.\"; no licence named, not CC0; no WMO Resolution 40 sentence (record read 17 Dec 2026)",
+    "sha256": "0e4e6f0e6947cf1add884c328a01760f31c56ef5fb86b85ed57dd5dc4c4aeaa6",
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+   },
+   "stations": {
+    "bytes": 11441526,
+    "file": "ghcnd-stations.txt",
+    "licence": "NOAA record gov.noaa.ncdc:C00861, \"Use Constraints\": \"Cite as: Menne, Matthew J., [ten more authors] (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [...] doi:10.7289/V5D21VHZ [access date].\"; \"Fees\": \"In most cases, electronic downloads of the data are free.\"; no licence named, not CC0; no WMO Resolution 40 sentence (record read 17 Dec 2026)",
+    "sha256": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056",
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
+   }
+  },
+  "pages": {
+   "allen_arxiv": {
+    "file": "pages/arxiv_allen.html",
+    "sha256": "0461cd7e342887d27c8881973453b7b1f063c4e483c1508022d211fcf9b1595c",
+    "url": "https://arxiv.org/abs/1912.09161"
+   },
+   "allen_paper": {
+    "file": "pages/springer_allen.html",
+    "sha256": "0aba65800521da76ff228ad438b9d8c43f7c28dc8e6131bf84c1679ae6266005",
+    "url": "https://doi.org/10.1007/s41781-020-00039-7"
+   },
+   "gergeti_wiki": {
+    "file": "pages/wiki_gergeti.json",
+    "sha256": "9fbfe5f583373a4f14f6f1012981621e4701bcc144f0db6f00d271c646937876",
+    "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=Gergeti_Glacier|Gergeti&format=json"
+   },
+   "kazbek_cg": {
+    "file": "pages/climbinggeorgia_kazbek.html",
+    "sha256": "b531522e41e16ac71482297e05400d2270fd4522d3ad1360c60355b450b1ff8b",
+    "url": "https://climbinggeorgia.com/?p=4372"
+   },
+   "kazbek_vle": {
+    "file": "pages/vle_kazbekas.html",
+    "sha256": "ddd62c0dc3f53d169f3101c91ea4fd407afd47b44c4d12ba248f518c91501de4",
+    "url": "https://www.vle.lt/straipsnis/kazbekas/"
+   },
+   "kazbek_wiki": {
+    "file": "pages/wiki_kazbek.json",
+    "sha256": "d4c6cad0f38e5ffa1920411e5df65d244e72d2df829e720f22b2b697565e114c",
+    "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&explaintext=1&titles=Mount_Kazbek&format=json&rvprop=content&rvslots=main"
+   },
+   "knuth": {
+    "file": "pages/informit_taocp_1_1.html",
+    "sha256": "11855c910ab4bfe79fb5f5673980f6649ed64f84052d352a5ca362bd600bcf01",
+    "url": "https://www.informit.com/articles/article.aspx?p=2221792"
+   },
+   "noaa_record": {
+    "file": "pages/noaa_C00861.html",
+    "sha256": "81e70482afd56c65c684edbc14d3532040b30d347f4293e836e7373c3bb60323",
+    "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html"
+   },
+   "ourairports": {
+    "file": "pages/ourairports_data.html",
+    "sha256": "c6c8554e40fdecc79d5b02178d087f1fcd9128af00704da9b3b7dbb20f1eb3ae",
+    "url": "https://ourairports.com/data/"
+   },
+   "pep456": {
+    "file": "pages/pep456.html",
+    "sha256": "2bc9d31ed30923d9358a062882bbf3e5a7388db362a6fa8e01d476c608371cf9",
+    "url": "https://peps.python.org/pep-0456/"
+   },
+   "py311": {
+    "file": "pages/python_whatsnew_311.html",
+    "sha256": "41f0196bbc1142a1e4eb97acbeddb14cfe3c9abfcfb7d86e9b04d7f48357e2c7",
+    "url": "https://docs.python.org/3/whatsnew/3.11.html"
+   },
+   "sovetsk_wiki": {
+    "file": "pages/wiki_sovetsk.json",
+    "sha256": "1762f702118bb862ac799173efdcfea6a1d965f831bffac2c52e35ab2f810e64",
+    "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts|coordinates&explaintext=1&titles=Sovetsk,_Kaliningrad_Oblast&format=json"
+   }
+  },
+  "python": "3.14.4",
+  "script": "figures/src/data2027/p6_06_algorithms_and_data_structures.py"
+ },
+ "airports_DE_nearest_airports": {
+  "agrees": true,
+  "brief": [
+   841,
+   353220,
+   "Teck Glider Field",
+   "Nabern-Teck Airfield",
+   0.5
+  ],
+  "how": "types small, medium, large airport",
+  "unit": "[rows, distances, name, name, km]",
+  "value": [
+   841,
+   353220,
+   "Teck Glider Field",
+   "Nabern-Teck Airfield",
+   0.5
+  ]
+ },
+ "airports_DE_nearest_all": {
+  "how": "all 1435 German rows",
+  "unit": "[distances, name, type, town, name, type, town, m]",
+  "value": [
+   1028895,
+   "Frankfurt am Main Accident Hospital Roof Helipad (CHX2)",
+   "heliport",
+   "Frankfurt am Main",
+   "Frankfurt am Main Accident Hospital Roof Helipad",
+   "heliport",
+   "Frankfurt",
+   81
+  ]
+ },
+ "airports_DE_rows_pairs": {
+  "agrees": true,
+  "brief": [
+   1435,
+   1028895
+  ],
+  "how": "",
+  "unit": "[rows, distances]",
+  "value": [
+   1435,
+   1028895
+  ]
+ },
+ "airports_LT_nearest": {
+  "agrees": true,
+  "brief": [
+   77,
+   2926,
+   "Paluknys Heli Base",
+   "Paluknys Airfield",
+   0.92
+  ],
+  "how": "",
+  "unit": "[rows, distances, name, name, km]",
+  "value": [
+   77,
+   2926,
+   "Paluknys Heli Base",
+   "Paluknys Airfield",
+   0.92
+  ]
+ },
+ "airports_all_pairs": {
+  "agrees": true,
+  "brief": [
+   3745494525,
+   "3.75e+09"
+  ],
+  "how": "86 551 × 86 550 / 2",
+  "unit": "distances",
+  "value": [
+   3745494525,
+   "3.75e+09"
+  ]
+ },
+ "airports_elev_empty": {
+  "agrees": true,
+  "brief": 15066,
+  "how": "elevation_ft empty",
+  "unit": "rows",
+  "value": 15066
+ },
+ "airports_rows_cols": {
+  "agrees": true,
+  "brief": [
+   86551,
+   19
+  ],
+  "how": "csv.DictReader",
+  "unit": "[rows, columns]",
+  "value": [
+   86551,
+   19
+  ]
+ },
+ "allen_abstract_first_level": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "We describe a fully GPU-based implementation of the first level trigger for the upgrade of the LHCb detector, due to start data taking in 2021.",
+  "source": "https://arxiv.org/abs/1912.09161",
+  "unit": "",
+  "value": "We describe a fully GPU-based implementation of the first level trigger for the upgrade of the LHCb detector, due to start data taking in 2021."
+ },
+ "allen_abstract_rate": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "We further demonstrate that Allen can be implemented in around 500 scientific or consumer GPU cards, that it is not I/O bound, and can be operated at the full LHC collision rate of 30 MHz.",
+  "source": "https://arxiv.org/abs/1912.09161",
+  "unit": "",
+  "value": {
+   "gpus": 500,
+   "rate_MHz": 30
+  }
+ },
+ "allen_citation": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "Volume 4 , article number 7 ( 2020 )",
+  "source": "https://doi.org/10.1007/s41781-020-00039-7",
+  "unit": "",
+  "value": "Volume 4 , article number 7 ( 2020 )"
+ },
+ "allen_sort_by_phi": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "sort hits on every layer by \\(\\phi\\) for fast look-up when combining hits to tracks.",
+  "source": "https://doi.org/10.1007/s41781-020-00039-7",
+  "unit": "",
+  "value": "sort hits on every layer by \\(\\phi\\) for fast look-up when combining hits to tracks."
+ },
+ "allen_triplets": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "Straight-line tracks are reconstructed by first forming seeds of three hits from consecutive layers (\"triplets\"), and then extending these to the other layers in parallel.",
+  "source": "https://doi.org/10.1007/s41781-020-00039-7",
+  "unit": "",
+  "value": "Straight-line tracks are reconstructed by first forming seeds of three hits from consecutive layers (\"triplets\"), and then extending these to the other layers in parallel."
+ },
+ "allen_velo_planes": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "The Velo detector consists of 26 planes of silicon pixel sensors placed around the interaction region.",
+  "source": "https://doi.org/10.1007/s41781-020-00039-7",
+  "unit": "planes",
+  "value": 26
+ },
+ "bytes": {
+  "agrees": true,
+  "brief": 11441526,
+  "how": "size of the file",
+  "unit": "bytes",
+  "value": 11441526
+ },
+ "bytes_is_N_times_86": {
+  "agrees": true,
+  "brief": true,
+  "how": "every line 85 characters + newline",
+  "unit": "",
+  "value": true
+ },
+ "cells_first4_last": {
+  "agrees": true,
+  "brief": [
+   "ACW00011604",
+   "ACW00011647",
+   "AE000041196",
+   "AEM00041194",
+   "ZI000067991"
+  ],
+  "how": "first four ids and the last",
+  "unit": "",
+  "value": [
+   "ACW00011604",
+   "ACW00011647",
+   "AE000041196",
+   "AEM00041194",
+   "ZI000067991"
+  ]
+ },
+ "codes_in_tally_not_in_countries": {
+  "how": "",
+  "unit": "",
+  "value": []
+ },
+ "cost_presets": {
+  "agrees": true,
+  "brief": {
+   "1000": [
+    1000,
+    9966,
+    499500,
+    1000000
+   ],
+   "10000": [
+    10000,
+    132877,
+    49995000,
+    100000000
+   ],
+   "133041": [
+    133041,
+    2264559,
+    8849887320,
+    17699907681
+   ],
+   "2000": [
+    2000,
+    21932,
+    1999000,
+    4000000
+   ],
+   "8": [
+    8,
+    24,
+    28,
+    64
+   ]
+  },
+  "how": "",
+  "unit": "[N, N log2 N, pairs, N^2]",
+  "value": {
+   "1000": [
+    1000,
+    9966,
+    499500,
+    1000000
+   ],
+   "10000": [
+    10000,
+    132877,
+    49995000,
+    100000000
+   ],
+   "133041": [
+    133041,
+    2264559,
+    8849887320,
+    17699907681
+   ],
+   "2000": [
+    2000,
+    21932,
+    1999000,
+    4000000
+   ],
+   "8": [
+    8,
+    24,
+    28,
+    64
+   ]
+  }
+ },
+ "cost_ratio_1000_10000": {
+  "agrees": true,
+  "brief": [
+   10,
+   13.3,
+   100
+  ],
+  "how": "",
+  "unit": "",
+  "value": [
+   10,
+   13.3,
+   100
+  ]
+ },
+ "cost_ratio_1000_2000": {
+  "agrees": true,
+  "brief": [
+   2,
+   2.2,
+   4.0
+  ],
+  "how": "",
+  "unit": "",
+  "value": [
+   2,
+   2.2,
+   4.0
+  ]
+ },
+ "countries_lines": {
+  "agrees": true,
+  "brief": 219,
+  "how": "lines of ghcnd-countries.txt",
+  "unit": "lines",
+  "value": 219
+ },
+ "dictionary_openings": {
+  "agrees": true,
+  "brief": [
+   10,
+   1024
+  ],
+  "how": "2^10 = 1024 (slide 6)",
+  "unit": "[openings, pages]",
+  "value": [
+   10,
+   1024
+  ]
+ },
+ "eight_elev": {
+  "agrees": true,
+  "brief": [
+   15.0,
+   6.0,
+   106.0,
+   58.0,
+   60.0,
+   3.0,
+   77.0,
+   156.0
+  ],
+  "how": "file order",
+  "unit": "m",
+  "value": [
+   15.0,
+   6.0,
+   106.0,
+   58.0,
+   60.0,
+   3.0,
+   77.0,
+   156.0
+  ]
+ },
+ "eight_insertion": {
+  "agrees": true,
+  "brief": [
+   14,
+   9
+  ],
+  "how": "",
+  "unit": "[comparisons, moves]",
+  "value": [
+   14,
+   9
+  ]
+ },
+ "eight_merge": {
+  "agrees": true,
+  "brief": [
+   15,
+   [
+    4,
+    4,
+    7
+   ]
+  ],
+  "how": "top-down merge sort",
+  "unit": "[comparisons, per level bottom up]",
+  "value": [
+   15,
+   [
+    4,
+    4,
+    7
+   ]
+  ]
+ },
+ "eight_merge_two": {
+  "how": "the two sorted halves of slide 41",
+  "unit": "",
+  "value": [
+   [
+    6,
+    15,
+    58,
+    106
+   ],
+   [
+    3,
+    60,
+    77,
+    156
+   ]
+  ]
+ },
+ "eight_p25": {
+  "agrees": true,
+  "brief": {
+   "between": [
+    6.0,
+    15.0
+   ],
+   "course_rule": 10.5,
+   "places": [
+    2,
+    3
+   ],
+   "quantiles_exclusive": 8.25,
+   "quantiles_inclusive": 12.75
+  },
+  "how": "0.25 × 8 = 2 places; statistics.quantiles on Python 3.14.4",
+  "unit": "m",
+  "value": {
+   "between": [
+    6.0,
+    15.0
+   ],
+   "course_rule": 10.5,
+   "places": [
+    2,
+    3
+   ],
+   "quantiles_exclusive": 8.25,
+   "quantiles_inclusive": 12.75
+  }
+ },
+ "eight_selection": {
+  "agrees": true,
+  "brief": [
+   28,
+   3
+  ],
+  "how": "the loop of slide 38",
+  "unit": "[comparisons, swaps]",
+  "value": [
+   28,
+   3
+  ]
+ },
+ "eight_selection_pairs": {
+  "agrees": true,
+  "brief": [
+   22,
+   6
+  ],
+  "how": "unordered pairs of values compared",
+  "unit": "[pairs compared, pairs compared twice]",
+  "value": [
+   22,
+   6
+  ]
+ },
+ "eight_sorted": {
+  "agrees": true,
+  "brief": [
+   3.0,
+   6.0,
+   15.0,
+   58.0,
+   60.0,
+   77.0,
+   106.0,
+   156.0
+  ],
+  "how": "",
+  "unit": "m",
+  "value": [
+   3.0,
+   6.0,
+   15.0,
+   58.0,
+   60.0,
+   77.0,
+   106.0,
+   156.0
+  ]
+ },
+ "eight_sum_mean_median": {
+  "agrees": true,
+  "brief": [
+   481.0,
+   60.1,
+   59.0
+  ],
+  "how": "",
+  "unit": "m",
+  "value": [
+   481.0,
+   60.1,
+   59.0
+  ]
+ },
+ "elev_highest": {
+  "agrees": true,
+  "brief": [
+   5033.0,
+   "KAZBEK MOUNTAIN",
+   "GG000037334",
+   "Georgia",
+   35376,
+   42.7,
+   44.517
+  ],
+  "how": "",
+  "unit": "[m, name, id, country, line, lat, lon]",
+  "value": [
+   5033.0,
+   "KAZBEK MOUNTAIN",
+   "GG000037334",
+   "Georgia",
+   35376,
+   42.7,
+   44.517
+  ]
+ },
+ "elev_lowest_real": {
+  "agrees": true,
+  "brief": [
+   -350.0,
+   "GHOR SAFI",
+   "JOM00040296",
+   "Jordan"
+  ],
+  "how": "",
+  "unit": "[m, name, id, country]",
+  "value": [
+   -350.0,
+   "GHOR SAFI",
+   "JOM00040296",
+   "Jordan"
+  ]
+ },
+ "elev_lowest_real_place": {
+  "agrees": true,
+  "brief": 4738,
+  "how": "GHOR SAFI's place when all 133 041 are sorted (slide 46)",
+  "unit": "place",
+  "value": 4738
+ },
+ "elev_marks": {
+  "agrees": true,
+  "brief": 4737,
+  "how": "lines whose elevation (columns 32-37) is -999.9",
+  "unit": "lines",
+  "value": 4737
+ },
+ "elev_marks_pct": {
+  "agrees": true,
+  "brief": 3.6,
+  "how": "marks / N × 100",
+  "unit": "%",
+  "value": 3.6
+ },
+ "elev_mean_all_real": {
+  "agrees": true,
+  "brief": [
+   443.0,
+   496.2
+  ],
+  "how": "",
+  "unit": "m",
+  "value": [
+   443.0,
+   496.2
+  ]
+ },
+ "elev_mean_median_shift": {
+  "agrees": true,
+  "brief": [
+   53,
+   11.2
+  ],
+  "how": "mean and median without the marks minus with them",
+  "unit": "m",
+  "value": [
+   53,
+   11.2
+  ]
+ },
+ "elev_median_all": {
+  "agrees": true,
+  "brief": [
+   258.2,
+   66521
+  ],
+  "how": "the middle of the 133 041",
+  "unit": "[m, place]",
+  "value": [
+   258.2,
+   66521
+  ]
+ },
+ "elev_median_real": {
+  "agrees": true,
+  "brief": [
+   269.4,
+   269.4,
+   269.4
+  ],
+  "how": "the 64 152nd and 64 153rd real values; statistics.median",
+  "unit": "m",
+  "value": [
+   269.4,
+   269.4,
+   269.4
+  ]
+ },
+ "elev_p25_p75": {
+  "agrees": true,
+  "brief": [
+   106.4,
+   [
+    32076,
+    32077
+   ],
+   106.4,
+   106.4,
+   607.0,
+   [
+    96228,
+    96229
+   ],
+   607.0,
+   607.0
+  ],
+  "how": "the course's rule (share × N places)",
+  "unit": "m",
+  "value": [
+   106.4,
+   [
+    32076,
+    32077
+   ],
+   106.4,
+   106.4,
+   607.0,
+   [
+    96228,
+    96229
+   ],
+   607.0,
+   607.0
+  ]
+ },
+ "elev_p25_p75_all_rules": {
+  "agrees": true,
+  "brief": [
+   [
+    106.4,
+    607.0
+   ]
+  ],
+  "how": "numpy 2.5.0 percentile, all 13 methods: the distinct (25th, 75th) pairs",
+  "unit": "m",
+  "value": [
+   [
+    106.4,
+    607.0
+   ]
+  ]
+ },
+ "elev_p90": {
+  "agrees": true,
+  "brief": [
+   1461.0,
+   [
+    115474
+   ],
+   1461.0,
+   1460.97
+  ],
+  "how": "course rule; statistics.quantiles exclusive; inclusive",
+  "unit": "m",
+  "value": [
+   1461.0,
+   [
+    115474
+   ],
+   1461.0,
+   1460.97
+  ]
+ },
+ "elev_real_count": {
+  "agrees": true,
+  "brief": 128304,
+  "how": "",
+  "unit": "values",
+  "value": 128304
+ },
+ "factor_scan_halving_vilnius": {
+  "agrees": true,
+  "brief": 2450,
+  "how": "41 656 / 17",
+  "unit": "",
+  "value": 2450
+ },
+ "finland_nearest": {
+  "agrees": true,
+  "brief": {
+   "band_pairs": 11909,
+   "m": 24,
+   "pairs": 424581,
+   "same_pair": true,
+   "stations": 922
+  },
+  "how": "all pairs; then sorted by latitude, only pairs within 0.1° of latitude",
+  "unit": "",
+  "value": {
+   "band_pairs": 11909,
+   "ids": [
+    "FIE00144961",
+    "FIE00144877"
+   ],
+   "m": 24,
+   "names": [
+    "LIPERI LENTOASEMA VERTAILUMITT",
+    "LIPERI JOENSUUN LENTOASEMA"
+   ],
+   "pairs": 424581,
+   "same_pair": true,
+   "stations": 922
+  }
+ },
+ "fips_LH_LT_AS": {
+  "agrees": true,
+  "brief": [
+   "Lithuania",
+   "Lesotho",
+   "Australia"
+  ],
+  "how": "names of LH, LT, AS in ghcnd-countries.txt",
+  "unit": "",
+  "value": [
+   "Lithuania",
+   "Lesotho",
+   "Australia"
+  ]
+ },
+ "halving_absent": {
+  "agrees": true,
+  "brief": [
+   "LH000026731",
+   true,
+   17
+  ],
+  "how": "an id not in the list",
+  "unit": "[id, not found, steps]",
+  "value": [
+   "LH000026731",
+   true,
+   17
+  ]
+ },
+ "halving_bound_N_2N_1e6_2e6": {
+  "agrees": true,
+  "brief": [
+   5,
+   10,
+   18,
+   19,
+   20,
+   21
+  ],
+  "how": "most middles the loop reads for N = 22, 1000, N, 2N, 10^6, 2×10^6 (floor(log2 N) + 1)",
+  "unit": "steps",
+  "value": [
+   5,
+   10,
+   18,
+   19,
+   20,
+   21
+  ]
+ },
+ "halving_first_id": {
+  "agrees": true,
+  "brief": [
+   "ACW00011604",
+   17
+  ],
+  "how": "the first id",
+  "unit": "[id, steps]",
+  "value": [
+   "ACW00011604",
+   17
+  ]
+ },
+ "halving_found_17_18": {
+  "agrees": true,
+  "brief": [
+   65536,
+   1970
+  ],
+  "how": "ids found in 17 and in 18 steps",
+  "unit": "ids",
+  "value": [
+   65536,
+   1970
+  ]
+ },
+ "halving_kaunas": {
+  "agrees": true,
+  "brief": [
+   15,
+   41651
+  ],
+  "how": "Kaunas on the sorted list",
+  "unit": "[steps, place]",
+  "value": [
+   15,
+   41651
+  ]
+ },
+ "halving_last_id": {
+  "agrees": true,
+  "brief": [
+   "ZI000067991",
+   18
+  ],
+  "how": "the last id of the sorted list",
+  "unit": "[id, steps]",
+  "value": [
+   "ZI000067991",
+   18
+  ]
+ },
+ "halving_last_left": {
+  "agrees": true,
+  "brief": [
+   133041,
+   66520,
+   33260,
+   16630,
+   8315,
+   4157,
+   2078,
+   1039,
+   519,
+   259,
+   129,
+   64,
+   32,
+   16,
+   8,
+   4,
+   2,
+   1
+  ],
+  "how": "ids left before each step, the last id",
+  "unit": "ids",
+  "value": [
+   133041,
+   66520,
+   33260,
+   16630,
+   8315,
+   4157,
+   2078,
+   1039,
+   519,
+   259,
+   129,
+   64,
+   32,
+   16,
+   8,
+   4,
+   2,
+   1
+  ]
+ },
+ "halving_max_steps": {
+  "agrees": true,
+  "brief": 18,
+  "how": "the most any id needs",
+  "unit": "steps",
+  "value": 18
+ },
+ "halving_mean_steps": {
+  "agrees": true,
+  "brief": 16.03,
+  "how": "mean over all ids",
+  "unit": "steps",
+  "value": 16.03
+ },
+ "halving_steps_histogram": {
+  "how": "ids found in k steps, every id of the sorted list",
+  "unit": "ids",
+  "value": {
+   "1": 1,
+   "10": 512,
+   "11": 1024,
+   "12": 2048,
+   "13": 4096,
+   "14": 8192,
+   "15": 16384,
+   "16": 32768,
+   "17": 65536,
+   "18": 1970,
+   "2": 2,
+   "3": 4,
+   "4": 8,
+   "5": 16,
+   "6": 32,
+   "7": 64,
+   "8": 128,
+   "9": 256
+  }
+ },
+ "halving_vilnius_left": {
+  "agrees": true,
+  "brief": [
+   133041,
+   66520,
+   33260,
+   16629,
+   8314,
+   4156,
+   2077,
+   1038,
+   518,
+   258,
+   128,
+   64,
+   31,
+   15,
+   7,
+   3,
+   1
+  ],
+  "how": "ids left before each step",
+  "unit": "ids",
+  "value": [
+   133041,
+   66520,
+   33260,
+   16629,
+   8314,
+   4156,
+   2077,
+   1038,
+   518,
+   258,
+   128,
+   64,
+   31,
+   15,
+   7,
+   3,
+   1
+  ]
+ },
+ "halving_vilnius_middles": {
+  "agrees": true,
+  "brief": [
+   [
+    "US1GAMT0005",
+    66521
+   ],
+   [
+    "CAN08205900",
+    33260
+   ],
+   [
+    "SF000298630",
+    49890
+   ],
+   [
+    "KZ000038444",
+    41575
+   ],
+   [
+    "MXN00024141",
+    45732
+   ],
+   [
+    "MXN00012201",
+    43653
+   ],
+   [
+    "MXN00007021",
+    42614
+   ],
+   [
+    "MXN00002020",
+    42094
+   ],
+   [
+    "ML000061270",
+    41834
+   ],
+   [
+    "LYM00062120",
+    41704
+   ],
+   [
+    "LH000026515",
+    41639
+   ],
+   [
+    "LT002970830",
+    41671
+   ],
+   [
+    "LH000026728",
+    41655
+   ],
+   [
+    "LOM00011826",
+    41663
+   ],
+   [
+    "LO000011934",
+    41659
+   ],
+   [
+    "LH000026737",
+    41657
+   ],
+   [
+    "LH000026730",
+    41656
+   ]
+  ],
+  "how": "the middle read at each step (place in the sorted list, 1-based)",
+  "unit": "[id, place]",
+  "value": [
+   [
+    "US1GAMT0005",
+    66521
+   ],
+   [
+    "CAN08205900",
+    33260
+   ],
+   [
+    "SF000298630",
+    49890
+   ],
+   [
+    "KZ000038444",
+    41575
+   ],
+   [
+    "MXN00024141",
+    45732
+   ],
+   [
+    "MXN00012201",
+    43653
+   ],
+   [
+    "MXN00007021",
+    42614
+   ],
+   [
+    "MXN00002020",
+    42094
+   ],
+   [
+    "ML000061270",
+    41834
+   ],
+   [
+    "LYM00062120",
+    41704
+   ],
+   [
+    "LH000026515",
+    41639
+   ],
+   [
+    "LT002970830",
+    41671
+   ],
+   [
+    "LH000026728",
+    41655
+   ],
+   [
+    "LOM00011826",
+    41663
+   ],
+   [
+    "LO000011934",
+    41659
+   ],
+   [
+    "LH000026737",
+    41657
+   ],
+   [
+    "LH000026730",
+    41656
+   ]
+  ]
+ },
+ "halving_vilnius_steps": {
+  "agrees": true,
+  "brief": 17,
+  "how": "the loop of slide 15 on the sorted ids",
+  "unit": "steps",
+  "value": 17
+ },
+ "hash16_buckets": {
+  "agrees": true,
+  "brief": {
+   "10": [
+    "KLAIPEDA",
+    "LAUKUVA"
+   ],
+   "12": [
+    "PANEVEZYS",
+    "DUKSTAS"
+   ],
+   "13": [
+    "KAUNAS",
+    "LAZDIJAI",
+    "VARENA"
+   ],
+   "2": [
+    "SILUTE"
+   ],
+   "3": [
+    "PALANGA"
+   ],
+   "4": [
+    "DOTNUVA"
+   ],
+   "5": [
+    "BIRZAI",
+    "NIDA",
+    "RASEINIAI"
+   ],
+   "6": [
+    "VILNIUS"
+   ],
+   "7": [
+    "TELCHAJ",
+    "SIAULIAI",
+    "SOVETSK",
+    "KYBARTAI"
+   ],
+   "8": [
+    "VEJAYCHAY",
+    "TAURAGE",
+    "UTENA"
+   ],
+   "9": [
+    "UKMERGE"
+   ]
+  },
+  "how": "the 22 in 16 buckets, names in drop (file) order",
+  "unit": "",
+  "value": {
+   "10": [
+    "KLAIPEDA",
+    "LAUKUVA"
+   ],
+   "12": [
+    "PANEVEZYS",
+    "DUKSTAS"
+   ],
+   "13": [
+    "KAUNAS",
+    "LAZDIJAI",
+    "VARENA"
+   ],
+   "2": [
+    "SILUTE"
+   ],
+   "3": [
+    "PALANGA"
+   ],
+   "4": [
+    "DOTNUVA"
+   ],
+   "5": [
+    "BIRZAI",
+    "NIDA",
+    "RASEINIAI"
+   ],
+   "6": [
+    "VILNIUS"
+   ],
+   "7": [
+    "TELCHAJ",
+    "SIAULIAI",
+    "SOVETSK",
+    "KYBARTAI"
+   ],
+   "8": [
+    "VEJAYCHAY",
+    "TAURAGE",
+    "UTENA"
+   ],
+   "9": [
+    "UKMERGE"
+   ]
+  }
+ },
+ "hash16_empty": {
+  "agrees": true,
+  "brief": [
+   0,
+   1,
+   11,
+   14,
+   15
+  ],
+  "how": "",
+  "unit": "buckets",
+  "value": [
+   0,
+   1,
+   11,
+   14,
+   15
+  ]
+ },
+ "hash16_lookups": {
+  "agrees": true,
+  "brief": {
+   "VARENA": [
+    13,
+    3
+   ],
+   "VILNIUS": [
+    6,
+    1
+   ],
+   "absent": [
+    7,
+    4
+   ],
+   "mean": 1.8
+  },
+  "how": "the 22 in 16 buckets; mean over the 22",
+  "unit": "[bucket, comparisons]",
+  "value": {
+   "VARENA": [
+    13,
+    3
+   ],
+   "VILNIUS": [
+    6,
+    1
+   ],
+   "absent": [
+    7,
+    4
+   ],
+   "mean": 1.8
+  }
+ },
+ "hash16_mean_sum": {
+  "agrees": true,
+  "brief": 39,
+  "how": "sum over the 22 of the comparisons, 16 buckets",
+  "unit": "comparisons",
+  "value": 39
+ },
+ "hash16_whole_list": {
+  "agrees": true,
+  "brief": [
+   7756,
+   8927,
+   4165
+  ],
+  "how": "all 133 041 ids in 16 buckets, sum of codes",
+  "unit": "[smallest bucket, largest, mean comparisons]",
+  "value": [
+   7756,
+   8927,
+   4165
+  ]
+ },
+ "hash32_lookups": {
+  "agrees": true,
+  "brief": {
+   "VARENA": [
+    29,
+    3
+   ],
+   "VILNIUS": [
+    22,
+    1
+   ],
+   "absent": [
+    23,
+    4
+   ],
+   "mean": 1.8
+  },
+  "how": "the 22 in 32 buckets; mean over the 22",
+  "unit": "[bucket, comparisons]",
+  "value": {
+   "VARENA": [
+    29,
+    3
+   ],
+   "VILNIUS": [
+    22,
+    1
+   ],
+   "absent": [
+    23,
+    4
+   ],
+   "mean": 1.8
+  }
+ },
+ "hash32_used_range_empty": {
+  "agrees": true,
+  "brief": [
+   18,
+   29,
+   21
+  ],
+  "how": "",
+  "unit": "[first, last, empty]",
+  "value": [
+   18,
+   29,
+   21
+  ]
+ },
+ "hash4_lookups": {
+  "agrees": true,
+  "brief": {
+   "VARENA": [
+    1,
+    7
+   ],
+   "VILNIUS": [
+    2,
+    4
+   ],
+   "absent": [
+    3,
+    5
+   ],
+   "mean": 3.4,
+   "sizes": [
+    6,
+    7,
+    4,
+    5
+   ]
+  },
+  "how": "the 22 in 4 buckets; mean over the 22",
+  "unit": "[bucket, comparisons]",
+  "value": {
+   "VARENA": [
+    1,
+    7
+   ],
+   "VILNIUS": [
+    2,
+    4
+   ],
+   "absent": [
+    3,
+    5
+   ],
+   "mean": 3.4,
+   "sizes": [
+    6,
+    7,
+    4,
+    5
+   ]
+  }
+ },
+ "hash8_lookups": {
+  "agrees": true,
+  "brief": {
+   "VARENA": [
+    5,
+    6
+   ],
+   "VILNIUS": [
+    6,
+    1
+   ],
+   "absent": [
+    7,
+    4
+   ],
+   "mean": 2.4,
+   "sizes": [
+    3,
+    1,
+    3,
+    1,
+    3,
+    6,
+    1,
+    4
+   ]
+  },
+  "how": "the 22 in 8 buckets; mean over the 22",
+  "unit": "[bucket, comparisons]",
+  "value": {
+   "VARENA": [
+    5,
+    6
+   ],
+   "VILNIUS": [
+    6,
+    1
+   ],
+   "absent": [
+    7,
+    4
+   ],
+   "mean": 2.4,
+   "sizes": [
+    3,
+    1,
+    3,
+    1,
+    3,
+    6,
+    1,
+    4
+   ]
+  }
+ },
+ "hash_262144_poly31": {
+  "agrees": true,
+  "brief": [
+   104750,
+   7,
+   1.25
+  ],
+  "how": "h = h × 31 + code, remainder after dividing by 262 144",
+  "unit": "[used, fullest, mean comparisons]",
+  "value": [
+   104750,
+   7,
+   1.25
+  ]
+ },
+ "hash_262144_sum": {
+  "agrees": true,
+  "brief": [
+   305,
+   2200,
+   601
+  ],
+  "how": "",
+  "unit": "[used, fullest, mean comparisons]",
+  "value": [
+   305,
+   2200,
+   601
+  ]
+ },
+ "hash_AB": {
+  "agrees": true,
+  "brief": [
+   131,
+   3
+  ],
+  "how": "Check Yourself 5",
+  "unit": "[sum, bucket]",
+  "value": [
+   131,
+   3
+  ]
+ },
+ "hash_absent": {
+  "agrees": true,
+  "brief": [
+   599,
+   7
+  ],
+  "how": "LH000026731",
+  "unit": "[sum, bucket of 16]",
+  "value": [
+   599,
+   7
+  ]
+ },
+ "hash_distinct_sums": {
+  "agrees": true,
+  "brief": 305,
+  "how": "different sums among the ids",
+  "unit": "sums",
+  "value": 305
+ },
+ "hash_kaunas": {
+  "agrees": true,
+  "brief": [
+   605,
+   37,
+   13
+  ],
+  "how": "",
+  "unit": "[sum, quotient, bucket]",
+  "value": [
+   605,
+   37,
+   13
+  ]
+ },
+ "hash_same_sum": {
+  "agrees": true,
+  "brief": true,
+  "how": "LH000026730 and LH000026703 give the same sum",
+  "unit": "",
+  "value": true
+ },
+ "hash_sums_22": {
+  "agrees": true,
+  "brief": [
+   594,
+   605,
+   11
+  ],
+  "how": "",
+  "unit": "[min, max, distinct]",
+  "value": [
+   594,
+   605,
+   11
+  ]
+ },
+ "hash_vilnius": {
+  "agrees": true,
+  "brief": [
+   [
+    76,
+    72,
+    48,
+    48,
+    48,
+    48,
+    50,
+    54,
+    55,
+    51,
+    48
+   ],
+   598,
+   37,
+   6
+  ],
+  "how": "sum of the character codes, remainder after dividing by 16",
+  "unit": "[codes, sum, quotient, bucket]",
+  "value": [
+   [
+    76,
+    72,
+    48,
+    48,
+    48,
+    48,
+    50,
+    54,
+    55,
+    51,
+    48
+   ],
+   598,
+   37,
+   6
+  ]
+ },
+ "ids2000_bisect_file": {
+  "agrees": true,
+  "brief": [
+   1390,
+   13
+  ],
+  "how": "bisect_left on the file as it comes",
+  "unit": "[found, missed]",
+  "value": [
+   1390,
+   13
+  ]
+ },
+ "ids2000_changed_in_list": {
+  "agrees": true,
+  "brief": 403,
+  "how": "changed ids that are other stations' ids",
+  "unit": "ids",
+  "value": 403
+ },
+ "ids2000_distinct": {
+  "how": "distinct ids among the 2000 (a draw can repeat an id)",
+  "unit": "ids",
+  "value": 1994
+ },
+ "ids2000_halving_bound": {
+  "agrees": true,
+  "brief": 36000,
+  "how": "2000 × 18",
+  "unit": "steps",
+  "value": 36000
+ },
+ "ids2000_halving_file": {
+  "agrees": true,
+  "brief": [
+   1392,
+   11,
+   32719
+  ],
+  "how": "the same loop on the file as it comes",
+  "unit": "[found, missed, steps]",
+  "value": [
+   1392,
+   11,
+   32719
+  ]
+ },
+ "ids2000_halving_sorted": {
+  "agrees": true,
+  "brief": [
+   1403,
+   32667
+  ],
+  "how": "the loop of slide 15 with a counter, on the sorted list",
+  "unit": "[found, steps]",
+  "value": [
+   1403,
+   32667
+  ]
+ },
+ "ids2000_in_list": {
+  "agrees": true,
+  "brief": 1403,
+  "how": "of the 2000, in the list",
+  "unit": "ids",
+  "value": 1403
+ },
+ "ids2000_scan_bound": {
+  "agrees": true,
+  "brief": 266082000,
+  "how": "2000 × N",
+  "unit": "comparisons",
+  "value": 266082000
+ },
+ "ids2000_scan_comparisons": {
+  "agrees": true,
+  "brief": 169004756,
+  "how": "`in` on the list in file order: line or N per id",
+  "unit": "comparisons",
+  "value": 169004756
+ },
+ "ids2000_scan_over_halving": {
+  "agrees": true,
+  "brief": 5174,
+  "how": "scan comparisons / halving steps",
+  "unit": "",
+  "value": 5174
+ },
+ "ids_with_lowercase": {
+  "agrees": true,
+  "brief": 1679,
+  "how": "ids that contain a lower-case letter",
+  "unit": "ids",
+  "value": 1679
+ },
+ "kazbek_file_to_summit_km": {
+  "how": "haversine from the file's 42.7000 N 44.5170 E to the summit of the Wikipedia article",
+  "unit": "km",
+  "value": 0.14
+ },
+ "kazbek_height_wiki": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "Lying at 5,054 meters (16,581 ft) above at sea level",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&explaintext=1&titles=Mount_Kazbek&format=json&rvprop=content&rvslots=main",
+  "unit": "m",
+  "value": 5054
+ },
+ "kazbek_older_heights": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "Different sources claimed Mount Kazbek altitude to be 5047 m or 5033 m. In 2019 though the summit height was re-measured using latest technologies and a 5054 m altitude was defined",
+  "source": "https://climbinggeorgia.com/?p=4372",
+  "unit": "m",
+  "value": [
+   5033,
+   5047,
+   5054
+  ]
+ },
+ "kazbek_station_gergeti": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "There is a meteorological station located on the left edge of the Gergeti Glacier at an elevation of 3,650 m (11,980 ft) above sea level.",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=Gergeti_Glacier|Gergeti&format=json",
+  "unit": "m",
+  "value": 3650
+ },
+ "kazbek_summit_coord_wiki": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "coord|42|41|57|N|44|31|06|E",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts|revisions&explaintext=1&titles=Mount_Kazbek&format=json&rvprop=content&rvslots=main",
+  "unit": "° N, ° E",
+  "value": [
+   42.6992,
+   44.5183
+  ]
+ },
+ "kazbek_vle_5033": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "2 viršūnės: rytinė – 5033 m, vakarinė – 4633 m aukščio.",
+  "source": "https://www.vle.lt/straipsnis/kazbekas/",
+  "unit": "m",
+  "value": 5033
+ },
+ "km_per_degree_latitude": {
+  "agrees": true,
+  "brief": 111,
+  "how": "2 π R / 360",
+  "unit": "km",
+  "value": 111
+ },
+ "knuth_section": {
+  "how": "the page is InformIT's excerpt of TAOCP vol. 1, section 1.1 (its title)",
+  "quote": "1.1. Algorithms",
+  "source": "https://www.informit.com/articles/article.aspx?p=2221792",
+  "unit": "",
+  "value": "1.1. Algorithms"
+ },
+ "knuth_sentence": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "An algorithm must be seen to be believed, and the best way to learn what an algorithm is all about is to try it.",
+  "source": "https://www.informit.com/articles/article.aspx?p=2221792",
+  "unit": "",
+  "value": "An algorithm must be seen to be believed, and the best way to learn what an algorithm is all about is to try it."
+ },
+ "lg16_counts": {
+  "agrees": true,
+  "brief": [
+   120,
+   12,
+   38,
+   24,
+   42
+  ],
+  "how": "",
+  "unit": "[selection, swaps, insertion, moves, merge]",
+  "value": [
+   120,
+   12,
+   38,
+   24,
+   42
+  ]
+ },
+ "lg32_counts": {
+  "agrees": true,
+  "brief": [
+   496,
+   27,
+   181,
+   151,
+   116
+  ],
+  "how": "",
+  "unit": "[selection, swaps, insertion, moves, merge]",
+  "value": [
+   496,
+   27,
+   181,
+   151,
+   116
+  ]
+ },
+ "lg_count": {
+  "agrees": true,
+  "brief": 32,
+  "how": "ids beginning with LG",
+  "unit": "stations",
+  "value": 32
+ },
+ "lg_marks": {
+  "how": "LG lines with the -999.9 mark",
+  "unit": "lines",
+  "value": 0
+ },
+ "lh_contiguous": {
+  "agrees": true,
+  "brief": true,
+  "how": "the LH lines are one block",
+  "unit": "",
+  "value": true
+ },
+ "lh_count": {
+  "agrees": true,
+  "brief": 22,
+  "how": "ids beginning with LH",
+  "unit": "stations",
+  "value": 22
+ },
+ "lh_elevations": {
+  "agrees": true,
+  "brief": [
+   15,
+   64,
+   6,
+   153,
+   166,
+   106,
+   58,
+   60,
+   168,
+   5,
+   3,
+   37,
+   35,
+   69,
+   111,
+   77,
+   106,
+   73,
+   59,
+   133,
+   156,
+   111
+  ],
+  "how": "elevations of the 22, file order",
+  "unit": "m",
+  "value": [
+   15,
+   64,
+   6,
+   153,
+   166,
+   106,
+   58,
+   60,
+   168,
+   5,
+   3,
+   37,
+   35,
+   69,
+   111,
+   77,
+   106,
+   73,
+   59,
+   133,
+   156,
+   111
+  ]
+ },
+ "lh_first_four": {
+  "agrees": true,
+  "brief": [
+   "PALANGA",
+   "VEJAYCHAY",
+   "KLAIPEDA",
+   "TELCHAJ"
+  ],
+  "how": "the first four of the 22 (slide 11)",
+  "unit": "",
+  "value": [
+   "PALANGA",
+   "VEJAYCHAY",
+   "KLAIPEDA",
+   "TELCHAJ"
+  ]
+ },
+ "lh_halving_kaunas": {
+  "agrees": true,
+  "brief": [
+   5,
+   [
+    11,
+    17,
+    14,
+    15,
+    16
+   ]
+  ],
+  "how": "Kaunas among the 22",
+  "unit": "[steps, places]",
+  "value": [
+   5,
+   [
+    11,
+    17,
+    14,
+    15,
+    16
+   ]
+  ]
+ },
+ "lh_halving_vilnius": {
+  "agrees": true,
+  "brief": {
+   "ids": [
+    "LH000026603",
+    "LH000026633",
+    "LH000026728",
+    "LH000026730"
+   ],
+   "left": [
+    22,
+    11,
+    5,
+    2
+   ],
+   "names": [
+    "NIDA",
+    "UTENA",
+    "LAZDIJAI",
+    "VILNIUS"
+   ],
+   "places": [
+    11,
+    17,
+    20,
+    21
+   ],
+   "steps": 4
+  },
+  "how": "the loop of slide 15 on the 22",
+  "unit": "",
+  "value": {
+   "ids": [
+    "LH000026603",
+    "LH000026633",
+    "LH000026728",
+    "LH000026730"
+   ],
+   "left": [
+    22,
+    11,
+    5,
+    2
+   ],
+   "names": [
+    "NIDA",
+    "UTENA",
+    "LAZDIJAI",
+    "VILNIUS"
+   ],
+   "places": [
+    11,
+    17,
+    20,
+    21
+   ],
+   "steps": 4
+  }
+ },
+ "lh_in_order": {
+  "agrees": true,
+  "brief": true,
+  "how": "the 22 LH ids are in order in the file",
+  "unit": "",
+  "value": true
+ },
+ "lh_largest_elev": {
+  "agrees": true,
+  "brief": [
+   168.0,
+   "DUKSTAS",
+   21
+  ],
+  "how": "the loop of slide 9",
+  "unit": "[m, name, comparisons]",
+  "value": [
+   168.0,
+   "DUKSTAS",
+   21
+  ]
+ },
+ "lh_lines": {
+  "agrees": true,
+  "brief": [
+   41636,
+   41657
+  ],
+  "how": "first and last line of the LH ids",
+  "unit": "lines",
+  "value": [
+   41636,
+   41657
+  ]
+ },
+ "lh_names_file_order": {
+  "how": "names of the 22, file order",
+  "unit": "",
+  "value": [
+   "PALANGA",
+   "VEJAYCHAY",
+   "KLAIPEDA",
+   "TELCHAJ",
+   "LAUKUVA",
+   "SIAULIAI",
+   "PANEVEZYS",
+   "BIRZAI",
+   "DUKSTAS",
+   "SILUTE",
+   "NIDA",
+   "SOVETSK",
+   "TAURAGE",
+   "DOTNUVA",
+   "RASEINIAI",
+   "KAUNAS",
+   "UTENA",
+   "UKMERGE",
+   "KYBARTAI",
+   "LAZDIJAI",
+   "VILNIUS",
+   "VARENA"
+  ]
+ },
+ "lh_nearest_pair": {
+  "agrees": true,
+  "brief": [
+   231,
+   "PALANGA",
+   "KLAIPEDA",
+   26.1
+  ],
+  "how": "haversine, R = 6371.0 km",
+  "unit": "[pairs, name, name, km]",
+  "value": [
+   231,
+   "PALANGA",
+   "KLAIPEDA",
+   26.1
+  ]
+ },
+ "lh_pairs": {
+  "agrees": true,
+  "brief": 231,
+  "how": "22 × 21 / 2 (slide 53)",
+  "unit": "pairs",
+  "value": 231
+ },
+ "lh_scan_varena": {
+  "agrees": true,
+  "brief": 22,
+  "how": "a scan of the 22 for VARENA",
+  "unit": "steps",
+  "value": 22
+ },
+ "lh_scan_vilnius": {
+  "agrees": true,
+  "brief": 21,
+  "how": "scan of the 22 for Vilnius (slide 10)",
+  "unit": "steps",
+  "value": 21
+ },
+ "lh_vilnius_place": {
+  "agrees": true,
+  "brief": 21,
+  "how": "Vilnius among the 22",
+  "unit": "place",
+  "value": 21
+ },
+ "line_vilnius": {
+  "agrees": true,
+  "brief": 41656,
+  "how": "line of LH000026730 in the file",
+  "unit": "line",
+  "value": 41656
+ },
+ "line_width": {
+  "agrees": true,
+  "brief": [
+   85
+  ],
+  "how": "lengths of the lines",
+  "unit": "characters",
+  "value": [
+   85
+  ]
+ },
+ "lines_N": {
+  "agrees": true,
+  "brief": 133041,
+  "how": "lines of ghcnd-stations.txt",
+  "unit": "lines",
+  "value": 133041
+ },
+ "log2_N": {
+  "agrees": true,
+  "brief": 17.02,
+  "how": "log2 133 041",
+  "unit": "",
+  "value": 17.02
+ },
+ "memory_containers": {
+  "how": "sys.getsizeof of the container alone, CPython 3.14.4 (the seminar's ids = [line[:11] for line in lines], {line[:11]: line ...}, set(ids)); the same on every run of this Python build",
+  "python": "3.14.4",
+  "unit": "bytes",
+  "value": {
+   "dict": 3844864,
+   "list": 1140568,
+   "set": 4194520
+  }
+ },
+ "memory_containers_MB": {
+  "agrees": true,
+  "brief": [
+   1.1,
+   3.8,
+   4.2
+  ],
+  "how": "the bytes above / 10^6, one decimal: list, dict, set",
+  "python": "3.14.4",
+  "unit": "MB",
+  "value": [
+   1.1,
+   3.8,
+   4.2
+  ]
+ },
+ "merge8_bound": {
+  "agrees": true,
+  "brief": 24,
+  "how": "3 levels × 8 (slide 42)",
+  "unit": "comparisons",
+  "value": 24
+ },
+ "merge8_min_max": {
+  "agrees": true,
+  "brief": [
+   12,
+   17
+  ],
+  "how": "over all 40 320 orders of eight values",
+  "unit": "comparisons",
+  "value": [
+   12,
+   17
+  ]
+ },
+ "merge_all_counted_millions": {
+  "agrees": true,
+  "brief": 2.1,
+  "how": "",
+  "unit": "million",
+  "value": 2.1
+ },
+ "merge_all_ids_counted": {
+  "agrees": true,
+  "brief": 2096728,
+  "how": "the merge sort above on the ids shuffled with random.Random(2027).shuffle",
+  "unit": "comparisons",
+  "value": 2096728
+ },
+ "merge_levels_bound": {
+  "agrees": true,
+  "brief": [
+   18,
+   2394738
+  ],
+  "how": "levels × N",
+  "unit": "[levels, at most]",
+  "value": [
+   18,
+   2394738
+  ]
+ },
+ "merge_over_selection": {
+  "agrees": true,
+  "brief": [
+   4221,
+   4000
+  ],
+  "how": "N (N - 1) / 2 / 2 096 728; the brief writes 'about 4000 times fewer'",
+  "unit": "[ratio, to the nearest thousand]",
+  "value": [
+   4221,
+   4000
+  ]
+ },
+ "missed_bisect_file_order": {
+  "agrees": true,
+  "brief": 1321,
+  "how": "bisect.bisect_left on the file as it comes, every id",
+  "unit": "ids",
+  "value": 1321
+ },
+ "missed_halving_file_order": {
+  "agrees": true,
+  "brief": 1192,
+  "how": "the loop of slide 15 on the file as it comes, every id",
+  "unit": "ids",
+  "value": 1192
+ },
+ "missed_halving_sorted": {
+  "agrees": true,
+  "brief": 0,
+  "how": "the loop on the sorted list",
+  "unit": "ids",
+  "value": 0
+ },
+ "netherlands_nearest": {
+  "agrees": true,
+  "brief": {
+   "km": 0.0
+  },
+  "how": "all pairs",
+  "unit": "",
+  "value": {
+   "ids": [
+    "NLE00101982",
+    "NLE00152501"
+   ],
+   "km": 0.0,
+   "names": [
+    "VALKENBURG",
+    "VALKENBURG"
+   ],
+   "stations": 386
+  }
+ },
+ "nlogn_N_millions": {
+  "agrees": true,
+  "brief": 2.26,
+  "how": "",
+  "unit": "million",
+  "value": 2.26
+ },
+ "noaa_fees": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "In most cases, electronic downloads of the data are free.",
+  "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html",
+  "unit": "",
+  "value": "In most cases, electronic downloads of the data are free."
+ },
+ "noaa_record_has_licence_or_wmo": {
+  "agrees": true,
+  "brief": {
+   "CC0": false,
+   "Licen": false,
+   "Resolution 40": false,
+   "WMO": false,
+   "licen": false
+  },
+  "how": "words searched in the record's text, 17 Dec 2026",
+  "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html",
+  "unit": "",
+  "value": {
+   "CC0": false,
+   "Licen": false,
+   "Resolution 40": false,
+   "WMO": false,
+   "licen": false
+  }
+ },
+ "noaa_use_constraints": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "Use Constraints Cite as: Menne, Matthew J., Imke Durre, Bryant Korzeniewski, Shelley McNeill, Kristy Thomas, Xungang Yin, Steven Anthony, Ron Ray, Russell S. Vose, Byron E.Gleason, and Tamara G. Houston (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ [access date].",
+  "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html",
+  "unit": "",
+  "value": "Use Constraints Cite as: Menne, Matthew J., Imke Durre, Bryant Korzeniewski, Shelley McNeill, Kristy Thomas, Xungang Yin, Steven Anthony, Ron Ray, Russell S. Vose, Byron E.Gleason, and Tamara G. Houston (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ [access date]."
+ },
+ "ord_K_k_2_3": {
+  "agrees": true,
+  "brief": [
+   75,
+   107,
+   50,
+   51
+  ],
+  "how": "character codes (slide 13)",
+  "unit": "",
+  "value": [
+   75,
+   107,
+   50,
+   51
+  ]
+ },
+ "order_break_lines": {
+  "how": "each break",
+  "unit": "[line, id before, id]",
+  "value": [
+   [
+    24520,
+    "CAN0850B5R1",
+    "CA1AB000001"
+   ],
+   [
+    127716,
+    "USC00516270",
+    "MQC00516271"
+   ],
+   [
+    127947,
+    "USP00CA0003",
+    "USP00381549"
+   ],
+   [
+    129753,
+    "USS0010k05s",
+    "USS0010K06S"
+   ],
+   [
+    130003,
+    "USS0015h07S",
+    "USS0015H09S"
+   ],
+   [
+    130010,
+    "USS0015j03S",
+    "USS0015J06S"
+   ],
+   [
+    130015,
+    "USS0015j20S",
+    "USS0015J22S"
+   ],
+   [
+    130100,
+    "USS0019k03S",
+    "USS0019K04S"
+   ]
+  ]
+ },
+ "order_breaks": {
+  "agrees": true,
+  "brief": 8,
+  "how": "lines whose id is smaller than the one before",
+  "unit": "places",
+  "value": 8
+ },
+ "ourairports_terms": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "All data is released to the Public Domain, and comes with no guarantee of accuracy or fitness for use.",
+  "source": "https://ourairports.com/data/",
+  "unit": "",
+  "value": "All data is released to the Public Domain, and comes with no guarantee of accuracy or fitness for use."
+ },
+ "pairs_N": {
+  "agrees": true,
+  "brief": 8849887320,
+  "how": "N (N - 1) / 2",
+  "unit": "",
+  "value": 8849887320
+ },
+ "pairs_N_sci": {
+  "agrees": true,
+  "brief": "8.85e+09",
+  "how": "",
+  "unit": "",
+  "value": "8.85e+09"
+ },
+ "pow2_16": {
+  "agrees": true,
+  "brief": 65536,
+  "how": "commits found by 16 tests (For the Curious 4)",
+  "unit": "",
+  "value": 65536
+ },
+ "pow2_17_18": {
+  "agrees": true,
+  "brief": [
+   131072,
+   262144
+  ],
+  "how": "",
+  "unit": "",
+  "value": [
+   131072,
+   262144
+  ]
+ },
+ "python_hash_info": {
+  "how": "sys.hash_info.algorithm on CPython 3.14.4",
+  "python": "3.14.4",
+  "unit": "",
+  "value": "siphash13"
+ },
+ "python_hash_pep456": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "SipHash [sip] is introduced as default hash algorithm.",
+  "source": "https://peps.python.org/pep-0456/",
+  "unit": "",
+  "value": "SipHash [sip] is introduced as default hash algorithm."
+ },
+ "python_hash_siphash13": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "siphash13 is added as a new internal hashing algorithm. It has similar security properties as siphash24 , but it is slightly faster for long inputs. str , bytes , and some other types now use it as the default algorithm for hash() .",
+  "source": "https://docs.python.org/3/whatsnew/3.11.html",
+  "unit": "",
+  "value": "siphash13 is added as a new internal hashing algorithm. It has similar security properties as siphash24 , but it is slightly faster for long inputs. str , bytes , and some other types now use it as the default algorithm for hash() ."
+ },
+ "quick_check_16": {
+  "agrees": true,
+  "brief": [
+   120,
+   64
+  ],
+  "how": "",
+  "unit": "[selection, merge at most]",
+  "value": [
+   120,
+   64
+  ]
+ },
+ "quick_check_pairs_twice": {
+  "agrees": true,
+  "brief": 40,
+  "how": "every pair of rows, twice the rows: 4 × 10 s (slide 52)",
+  "unit": "s",
+  "value": 40
+ },
+ "quick_check_scan_1e6": {
+  "agrees": true,
+  "brief": [
+   1000000,
+   500000.5
+  ],
+  "how": "at most N; on average (1 + N) / 2 (slide 12)",
+  "unit": "steps",
+  "value": [
+   1000000,
+   500000.5
+  ]
+ },
+ "readme_columns": {
+  "how": "quoted from GHCN-Daily's readme.txt",
+  "quote": "ID 1-11 Character LATITUDE 13-20 Real LONGITUDE 22-30 Real ELEVATION 32-37 Real STATE 39-40 Character NAME 42-71 Character GSN FLAG 73-75 Character HCN/CRN FLAG 77-79 Character WMO ID 81-85 Character",
+  "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+  "unit": "",
+  "value": "ID 1-11 Character LATITUDE 13-20 Real LONGITUDE 22-30 Real ELEVATION 32-37 Real STATE 39-40 Character NAME 42-71 Character GSN FLAG 73-75 Character HCN/CRN FLAG 77-79 Character WMO ID 81-85 Character"
+ },
+ "readme_id_format": {
+  "how": "quoted from GHCN-Daily's readme.txt",
+  "quote": "Note that the first two characters denote the FIPS country code, the third character is a network code that identifies the station numbering system used, and the remaining eight characters contain the actual station ID.",
+  "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+  "unit": "",
+  "value": "Note that the first two characters denote the FIPS country code, the third character is a network code that identifies the station numbering system used, and the remaining eight characters contain the actual station ID."
+ },
+ "readme_missing_elev": {
+  "how": "quoted from GHCN-Daily's readme.txt",
+  "quote": "ELEVATION is the elevation of the station (in meters, missing = -999.9).",
+  "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+  "unit": "m",
+  "value": -999.9
+ },
+ "readme_version": {
+  "how": "quoted from GHCN-Daily's readme.txt",
+  "quote": "Version 3.35",
+  "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+  "unit": "",
+  "value": "Version 3.35"
+ },
+ "row_verbatim": {
+  "agrees": true,
+  "brief": "LH000026730  54.6331   25.1000  156.0    VILNIUS                        GSN     26730",
+  "how": "line 41 656 verbatim (trailing spaces dropped)",
+  "unit": "",
+  "value": "LH000026730  54.6331   25.1000  156.0    VILNIUS                        GSN     26730"
+ },
+ "scan_mean_22": {
+  "agrees": true,
+  "brief": [
+   253,
+   11.5
+  ],
+  "how": "(1+...+22) / 22",
+  "unit": "[sum, steps]",
+  "value": [
+   253,
+   11.5
+  ]
+ },
+ "scan_mean_4": {
+  "agrees": true,
+  "brief": 2.5,
+  "how": "(1+2+3+4) / 4",
+  "unit": "steps",
+  "value": 2.5
+ },
+ "scan_mean_N": {
+  "agrees": true,
+  "brief": 66521.0,
+  "how": "(1 + N) / 2",
+  "unit": "steps",
+  "value": 66521.0
+ },
+ "scan_vilnius": {
+  "agrees": true,
+  "brief": 41656,
+  "how": "a scan reads ids from line 1 to Vilnius",
+  "unit": "steps",
+  "value": 41656
+ },
+ "scan_worst": {
+  "agrees": true,
+  "brief": 133041,
+  "how": "an id that is not there: every line",
+  "unit": "steps",
+  "value": 133041
+ },
+ "selection_32_over_8": {
+  "agrees": true,
+  "brief": 17.7,
+  "how": "496 / 28",
+  "unit": "",
+  "value": 17.7
+ },
+ "shared_places": {
+  "agrees": true,
+  "brief": [
+   1321,
+   2749
+  ],
+  "how": "same latitude and longitude, two or more ids",
+  "unit": "[places, stations]",
+  "value": [
+   1321,
+   2749
+  ]
+ },
+ "sorted_line_vilnius": {
+  "agrees": true,
+  "brief": 41656,
+  "how": "Vilnius in the sorted list",
+  "unit": "place",
+  "value": 41656
+ },
+ "sovetsk": {
+  "agrees": true,
+  "brief": {
+   "elev": 37.0,
+   "id": "LH000026614",
+   "lat": 55.08,
+   "line": 41647,
+   "lon": 21.93,
+   "name": "SOVETSK",
+   "place_in_22": 12
+  },
+  "how": "the LH line named SOVETSK",
+  "unit": "",
+  "value": {
+   "elev": 37.0,
+   "id": "LH000026614",
+   "lat": 55.08,
+   "line": 41647,
+   "lon": 21.93,
+   "name": "SOVETSK",
+   "place_in_22": 12
+  }
+ },
+ "sovetsk_coord_wiki": {
+  "how": "coordinates of the Wikipedia article (API, prop=coordinates)",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts|coordinates&explaintext=1&titles=Sovetsk,_Kaliningrad_Oblast&format=json",
+  "unit": "° N, ° E",
+  "value": [
+   55.0808,
+   21.8864
+  ]
+ },
+ "sovetsk_file_to_town_km": {
+  "how": "haversine from the file's 55.08 N 21.93 E to the article's coordinates",
+  "unit": "km",
+  "value": 2.8
+ },
+ "sovetsk_where": {
+  "how": "quoted from the source, opened on 2026-12-17",
+  "quote": "is a town in Kaliningrad Oblast, Russia, located on the south bank of the Neman River which forms the border with Lithuania.",
+  "source": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts|coordinates&explaintext=1&titles=Sovetsk,_Kaliningrad_Oblast&format=json",
+  "unit": "",
+  "value": "is a town in Kaliningrad Oblast, Russia, located on the south bank of the Neman River which forms the border with Lithuania."
+ },
+ "tally_LH": {
+  "agrees": true,
+  "brief": 22,
+  "how": "",
+  "unit": "stations",
+  "value": 22
+ },
+ "tally_US_pct": {
+  "agrees": true,
+  "brief": 59,
+  "how": "",
+  "unit": "%",
+  "value": 59
+ },
+ "tally_codes": {
+  "agrees": true,
+  "brief": 218,
+  "how": "different first two characters",
+  "unit": "codes",
+  "value": 218
+ },
+ "tally_one_station": {
+  "agrees": true,
+  "brief": 40,
+  "how": "codes with one station",
+  "unit": "codes",
+  "value": 40
+ },
+ "tally_scan_per_code": {
+  "agrees": true,
+  "brief": 29002938,
+  "how": "218 × N",
+  "unit": "steps",
+  "value": 29002938
+ },
+ "tally_six_in_file": {
+  "agrees": true,
+  "brief": true,
+  "how": "the six ids of slide 29 are in the file",
+  "unit": "",
+  "value": true
+ },
+ "tally_top10": {
+  "agrees": true,
+  "brief": [
+   [
+    "US",
+    78570
+   ],
+   [
+    "AS",
+    17088
+   ],
+   [
+    "CA",
+    9906
+   ],
+   [
+    "BR",
+    5989
+   ],
+   [
+    "MX",
+    5249
+   ],
+   [
+    "IN",
+    3807
+   ],
+   [
+    "SW",
+    1721
+   ],
+   [
+    "SF",
+    1166
+   ],
+   [
+    "RS",
+    1123
+   ],
+   [
+    "GM",
+    1120
+   ]
+  ],
+  "how": "",
+  "unit": "[code, stations]",
+  "value": [
+   [
+    "US",
+    78570
+   ],
+   [
+    "AS",
+    17088
+   ],
+   [
+    "CA",
+    9906
+   ],
+   [
+    "BR",
+    5989
+   ],
+   [
+    "MX",
+    5249
+   ],
+   [
+    "IN",
+    3807
+   ],
+   [
+    "SW",
+    1721
+   ],
+   [
+    "SF",
+    1166
+   ],
+   [
+    "RS",
+    1123
+   ],
+   [
+    "GM",
+    1120
+   ]
+  ]
+ },
+ "trace_four": {
+  "agrees": true,
+  "brief": [
+   77.0,
+   6.0,
+   156.0,
+   106.0
+  ],
+  "how": "elevations of Kaunas, Klaipeda, Vilnius, Siauliai (slide 7)",
+  "unit": "m",
+  "value": [
+   77.0,
+   6.0,
+   156.0,
+   106.0
+  ]
+ },
+ "two_N": {
+  "agrees": true,
+  "brief": 266082,
+  "how": "",
+  "unit": "ids",
+  "value": 266082
+ },
+ "uss_three_lines": {
+  "agrees": true,
+  "brief": [
+   [
+    129751,
+    "USS0010K02S"
+   ],
+   [
+    129752,
+    "USS0010k05s"
+   ],
+   [
+    129753,
+    "USS0010K06S"
+   ]
+  ],
+  "how": "lines around USS0010k05s (slide 21)",
+  "unit": "[line, id]",
+  "value": [
+   [
+    129751,
+    "USS0010K02S"
+   ],
+   [
+    129752,
+    "USS0010k05s"
+   ],
+   [
+    129753,
+    "USS0010K06S"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "values": [
+  43,
+  44,
+  43,
+  42,
+  40,
+  42,
+  43,
+  43
+ ],
+ "running_sums": [
+  43,
+  87,
+  130,
+  172,
+  212,
+  254,
+  297,
+  340
+ ],
+ "register_bits": 16,
+ "source": "byte lengths of rows 1-8 of D0_KPi.csv, line end included"
+}

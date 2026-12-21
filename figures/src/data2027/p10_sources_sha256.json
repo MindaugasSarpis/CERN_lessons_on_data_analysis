@@ -1,0 +1,117 @@
+{
+ "ghcnd_readme": {
+  "file": "ghcnd_readme.txt",
+  "sha256": "0e4e6f0e6947cf1add884c328a01760f31c56ef5fb86b85ed57dd5dc4c4aeaa6",
+  "bytes": 29587
+ },
+ "noaa_record": {
+  "file": "pages/noaa_C00861.xml",
+  "sha256": "132a61d748baba7f7f18bc0f7a9db49f8036f7a4ef4fd3b7939e0fdb188fe4d5",
+  "bytes": 184457
+ },
+ "factsheet_index": {
+  "file": "pages/factsheet_index.html",
+  "sha256": "4eec48c665260ca52ba0fcefe30bfb0a04fba2fff28c4a5f4236f0b6dad81518",
+  "bytes": 14366
+ },
+ "fact_notes": {
+  "file": "pages/fact_notes.html",
+  "sha256": "549150c04a2fd9bb90d68326adfd604e0f5f028b48c9572bf0972bce1bf87825",
+  "bytes": 14276
+ },
+ "nasa_media": {
+  "file": "pages/nasa_media_policy.html",
+  "sha256": "3d0f7d19117ab734746c86ddb4e245cb10270be1b48d7ee15140dfd691d9ff96",
+  "bytes": 319570
+ },
+ "minuit2": {
+  "file": "pages/minuit2page.html",
+  "sha256": "268a62660f9f6409afd1d06c70eebc4feed045cd715bd1642977450bfca26e97",
+  "bytes": 125295
+ },
+ "iminuit_home": {
+  "file": "pages/iminuit_home.html",
+  "sha256": "24fddfde479791bf5783e46ed1da6fe3e46620babe53f48e2eb8967ca5a7539c",
+  "bytes": 23873
+ },
+ "iminuit_reference": {
+  "file": "pages/iminuit_reference.html",
+  "sha256": "cbfb0ad2940aefef46c5a6167c73ffeae4858bf9002466c81a8008254586b771",
+  "bytes": 498590
+ },
+ "james_roos": {
+  "file": "pages/james_roos_crossref.json",
+  "sha256": "3b09ebb2d9786bf6507230580f95048e95921c2b1fe01bbb300cd89143c12fc5",
+  "bytes": 4158
+ },
+ "box1979": {
+  "file": "pages/box1979_crossref.json",
+  "sha256": "66b412bb69358fe2487340a70269f76d4652c26582addbef053d58b23e114d2e",
+  "bytes": 7087
+ },
+ "wiki_box": {
+  "file": "pages/wiki_all_models.html",
+  "sha256": "4fb9074fb377da9264e139477d21e0edc11b9a14aef48c6074dd6e5c8b38f090",
+  "bytes": 132709
+ },
+ "exo_ack": {
+  "file": "pages/exo_acknowledge.html",
+  "sha256": "480c064570d47c6c4f69baf86767bbb5c1dac20115c66c2b6da8c61a994147b6",
+  "bytes": 27506
+ },
+ "exo_doi": {
+  "file": "pages/exo_doi.html",
+  "sha256": "52de3e7779e10f47c4e7ed3a908c29a5b5ac51706d95b514c767bbb25bb07ff0",
+  "bytes": 39122
+ },
+ "mercury": {
+  "file": "pages/mercuryfact.html",
+  "sha256": "170d9f2d2ba7f7ae322c68d473ccb0b35ab94f4b4aca197bf74fe3b7e4e10f3f",
+  "bytes": 10878
+ },
+ "venus": {
+  "file": "pages/venusfact.html",
+  "sha256": "473c61da0bf7188764ec8ae5b12c0fdc9f922bccd9e3f6b47c885fef0723541c",
+  "bytes": 10558
+ },
+ "earth": {
+  "file": "pages/earthfact.html",
+  "sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef",
+  "bytes": 5490
+ },
+ "mars": {
+  "file": "pages/marsfact.html",
+  "sha256": "366b0ce9b69cbee370be904956748af954468a41b93dc71a796a986519aa8d74",
+  "bytes": 13261
+ },
+ "jupiter": {
+  "file": "pages/jupiterfact.html",
+  "sha256": "9ac7835ae5387261bc02019a641bbfc8450122ffebebffea5678c3de6c54d0cb",
+  "bytes": 11195
+ },
+ "saturn": {
+  "file": "pages/saturnfact.html",
+  "sha256": "6d09ba010cacef61c8ae1a1ff137b06e5464e99461faf8f32c107419c474d06d",
+  "bytes": 11257
+ },
+ "uranus": {
+  "file": "pages/uranusfact.html",
+  "sha256": "02389139f8345a4328fc8f8956012cb72f691c6c7c2854c03c0b2512a063de81",
+  "bytes": 10941
+ },
+ "neptune": {
+  "file": "pages/neptunefact.html",
+  "sha256": "4b9166f959be2b507eea77a9eef56f4e5679b693ba75151072a28bb228f44328",
+  "bytes": 11071
+ },
+ "pypi_iminuit": {
+  "file": "pages/pypi_iminuit.json",
+  "sha256": "47abd07d4420fa2d9df847b262565178a63dc5fa7cd1ee1b1e9d6279b33e8026",
+  "bytes": 2003338
+ },
+ "3b1b": {
+  "file": "pages/3b1b_faq.html",
+  "sha256": "b777c41ac9973271568a0a9f10ec40ab701ecb383d0280752bd3b9a7ea67a3af",
+  "bytes": 105787
+ }
+}

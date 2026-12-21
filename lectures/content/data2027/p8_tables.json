@@ -1,0 +1,138 @@
+{
+ "berkeley": {
+  "cells": [
+   {
+    "cases": 512,
+    "group": "men",
+    "n": 825,
+    "stratum": "A"
+   },
+   {
+    "cases": 353,
+    "group": "men",
+    "n": 560,
+    "stratum": "B"
+   },
+   {
+    "cases": 120,
+    "group": "men",
+    "n": 325,
+    "stratum": "C"
+   },
+   {
+    "cases": 138,
+    "group": "men",
+    "n": 417,
+    "stratum": "D"
+   },
+   {
+    "cases": 53,
+    "group": "men",
+    "n": 191,
+    "stratum": "E"
+   },
+   {
+    "cases": 22,
+    "group": "men",
+    "n": 373,
+    "stratum": "F"
+   },
+   {
+    "cases": 89,
+    "group": "women",
+    "n": 108,
+    "stratum": "A"
+   },
+   {
+    "cases": 17,
+    "group": "women",
+    "n": 25,
+    "stratum": "B"
+   },
+   {
+    "cases": 202,
+    "group": "women",
+    "n": 593,
+    "stratum": "C"
+   },
+   {
+    "cases": 131,
+    "group": "women",
+    "n": 375,
+    "stratum": "D"
+   },
+   {
+    "cases": 94,
+    "group": "women",
+    "n": 393,
+    "stratum": "E"
+   },
+   {
+    "cases": 24,
+    "group": "women",
+    "n": 341,
+    "stratum": "F"
+   }
+  ],
+  "groups": [
+   "men",
+   "women"
+  ],
+  "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv",
+  "strata": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "unit": "%"
+ },
+ "israel": {
+  "address": "https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated",
+  "cells": [
+   {
+    "cases": 11,
+    "group": "vaccinated",
+    "n": 3501118,
+    "stratum": "under 50"
+   },
+   {
+    "cases": 290,
+    "group": "vaccinated",
+    "n": 2133516,
+    "stratum": "50 and over"
+   },
+   {
+    "cases": 43,
+    "group": "not vaccinated",
+    "n": 1116834,
+    "stratum": "under 50"
+   },
+   {
+    "cases": 171,
+    "group": "not vaccinated",
+    "n": 186078,
+    "stratum": "50 and over"
+   }
+  ],
+  "groups": [
+   "vaccinated",
+   "not vaccinated"
+  ],
+  "source": "Severe COVID patients in hospital, 15 August 2021, Israeli Ministry of Health; table by J. Morris, 17 August 2021, counts as printed",
+  "strata": [
+   "under 50",
+   "50 and over"
+  ],
+  "unit": "per 100 000"
+ },
+ "rapid_test": {
+  "efficiency": 0.53,
+  "false_alarm_rate": 0.0040000000000000036,
+  "population": 100000,
+  "prevalence": 0.005,
+  "source": "Rapid antigen tests, people without symptoms: Cochrane review CD013705 (2025 update, doi:10.1002/14651858.CD013705.pub4)"
+ }
+}

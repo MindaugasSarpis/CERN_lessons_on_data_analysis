@@ -1,0 +1,234 @@
+{
+ "counts": {
+  "16": {
+   "insertion": [
+    38,
+    24
+   ],
+   "merge": 42,
+   "selection": [
+    120,
+    12
+   ]
+  },
+  "32": {
+   "insertion": [
+    181,
+    151
+   ],
+   "merge": 116,
+   "selection": [
+    496,
+    27
+   ]
+  },
+  "8": {
+   "insertion": [
+    14,
+    9
+   ],
+   "merge": 15,
+   "selection": [
+    28,
+    3
+   ]
+  }
+ },
+ "eight": [
+  {
+   "elev": 15.0,
+   "name": "PALANGA"
+  },
+  {
+   "elev": 6.0,
+   "name": "KLAIPEDA"
+  },
+  {
+   "elev": 106.0,
+   "name": "SIAULIAI"
+  },
+  {
+   "elev": 58.0,
+   "name": "PANEVEZYS"
+  },
+  {
+   "elev": 60.0,
+   "name": "BIRZAI"
+  },
+  {
+   "elev": 3.0,
+   "name": "NIDA"
+  },
+  {
+   "elev": 77.0,
+   "name": "KAUNAS"
+  },
+  {
+   "elev": 156.0,
+   "name": "VILNIUS"
+  }
+ ],
+ "lg32": [
+  {
+   "elev": 4.0,
+   "id": "LG000026218",
+   "name": "SORVE"
+  },
+  {
+   "elev": 2.0,
+   "id": "LG000026227",
+   "name": "RUHNU"
+  },
+  {
+   "elev": 12.0,
+   "id": "LG000026238",
+   "name": "RUJIENA"
+  },
+  {
+   "elev": 66.0,
+   "id": "LG000026247",
+   "name": "VALGA"
+  },
+  {
+   "elev": 5.0,
+   "id": "LG000026310",
+   "name": "VENTSPILS"
+  },
+  {
+   "elev": 5.0,
+   "id": "LG000026313",
+   "name": "KOLKA"
+  },
+  {
+   "elev": 3.0,
+   "id": "LG000026314",
+   "name": "VENTSPILS"
+  },
+  {
+   "elev": 70.0,
+   "id": "LG000026318",
+   "name": "STENDE"
+  },
+  {
+   "elev": 6.0,
+   "id": "LG000026324",
+   "name": "MERSRAGS"
+  },
+  {
+   "elev": 10.0,
+   "id": "LG000026326",
+   "name": "SKULTE"
+  },
+  {
+   "elev": 122.0,
+   "id": "LG000026335",
+   "name": "PRIEKULI"
+  },
+  {
+   "elev": 180.0,
+   "id": "LG000026339",
+   "name": "ZOSENI"
+  },
+  {
+   "elev": 84.0,
+   "id": "LG000026344",
+   "name": "GAUYENA"
+  },
+  {
+   "elev": 193.0,
+   "id": "LG000026346",
+   "name": "ALUKSNE"
+  },
+  {
+   "elev": 143.0,
+   "id": "LG000026348",
+   "name": "GULBENE"
+  },
+  {
+   "elev": 107.0,
+   "id": "LG000026350",
+   "name": "VILJAKA"
+  },
+  {
+   "elev": 10.0,
+   "id": "LG000026403",
+   "name": "PAVILOSTA"
+  },
+  {
+   "elev": 7.0,
+   "id": "LG000026406",
+   "name": "LIEPAJA"
+  },
+  {
+   "elev": 64.0,
+   "id": "LG000026414",
+   "name": "AIZPUTE"
+  },
+  {
+   "elev": 112.0,
+   "id": "LG000026416",
+   "name": "SALDUS"
+  },
+  {
+   "elev": 104.0,
+   "id": "LG000026419",
+   "name": "AUCE"
+  },
+  {
+   "elev": 17.0,
+   "id": "LG000026422",
+   "name": "RIGA"
+  },
+  {
+   "elev": 44.0,
+   "id": "LG000026424",
+   "name": "DOBELE"
+  },
+  {
+   "elev": 9.0,
+   "id": "LG000026425",
+   "name": "JELGAVA"
+  },
+  {
+   "elev": 33.0,
+   "id": "LG000026429",
+   "name": "BAUSKA"
+  },
+  {
+   "elev": 83.0,
+   "id": "LG000026435",
+   "name": "SKRIVERI"
+  },
+  {
+   "elev": 109.0,
+   "id": "LG000026436",
+   "name": "ZILANI"
+  },
+  {
+   "elev": 157.0,
+   "id": "LG000026446",
+   "name": "REZEKNE"
+  },
+  {
+   "elev": 251.0,
+   "id": "LG000026447",
+   "name": "MADONA"
+  },
+  {
+   "elev": 18.0,
+   "id": "LG000026503",
+   "name": "RUCAVA"
+  },
+  {
+   "elev": 122.0,
+   "id": "LG000026544",
+   "name": "DAUGAVPILS"
+  },
+  {
+   "elev": 181.0,
+   "id": "LG000026551",
+   "name": "DAGDA"
+  }
+ ],
+ "note": "selection: [comparisons, swaps]; insertion: [comparisons, moves]; merge: comparisons; 16 = the first 16 of the 32 LG stations, file order"
+}

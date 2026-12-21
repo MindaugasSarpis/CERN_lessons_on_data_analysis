@@ -1,0 +1,64 @@
+{
+ "about": "Semimajor axis (10^6 km) and sidereal orbit period (days) of the eight planets, as printed on the NASA NSSDCA per-planet fact sheets (author/curator Dr. David R. Williams).",
+ "accessed": "2026-12-17",
+ "names": [
+  "Mercury",
+  "Venus",
+  "Earth",
+  "Mars",
+  "Jupiter",
+  "Saturn",
+  "Uranus",
+  "Neptune"
+ ],
+ "semimajor_axis_1e6km": [
+  57.909,
+  108.21,
+  149.598,
+  227.956,
+  778.479,
+  1432.041,
+  2867.043,
+  4514.953
+ ],
+ "sidereal_period_days": [
+  87.969,
+  224.701,
+  365.256,
+  686.98,
+  4332.589,
+  10755.699,
+  30685.4,
+  60189.018
+ ],
+ "tropical_period_days": [
+  87.968,
+  224.695,
+  365.242,
+  686.972,
+  4330.595,
+  10746.94,
+  30588.74,
+  59799.9
+ ],
+ "source": [
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+  "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+ ],
+ "updated": [
+  "11 January 2024",
+  "11 January 2024",
+  "15 November 2024",
+  "19 May 2025",
+  "2 October 2024",
+  "18 March 2025",
+  "2 October 2024",
+  "3 October 2024"
+ ]
+}

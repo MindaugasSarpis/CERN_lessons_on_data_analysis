@@ -1,0 +1,65 @@
+{
+ "files": [
+  "data/raw/gistemp.csv",
+  "data/raw/hadcrut5.csv",
+  "results/gistemp.csv",
+  "results/hadcrut5.csv",
+  "results/anomalies.csv",
+  "results/trends.txt",
+  "results/two_teams.svg"
+ ],
+ "raw": [
+  "data/raw/gistemp.csv",
+  "data/raw/hadcrut5.csv"
+ ],
+ "steps": [
+  {
+   "script": "scripts/yearly_gistemp.py",
+   "inputs": [
+    "data/raw/gistemp.csv"
+   ],
+   "output": "results/gistemp.csv"
+  },
+  {
+   "script": "scripts/yearly_hadcrut.py",
+   "inputs": [
+    "data/raw/hadcrut5.csv"
+   ],
+   "output": "results/hadcrut5.csv"
+  },
+  {
+   "script": "scripts/baseline.py",
+   "inputs": [
+    "results/gistemp.csv",
+    "results/hadcrut5.csv"
+   ],
+   "output": "results/anomalies.csv"
+  },
+  {
+   "script": "scripts/trend.py",
+   "inputs": [
+    "results/anomalies.csv"
+   ],
+   "output": "results/trends.txt"
+  },
+  {
+   "script": "scripts/plot.py",
+   "inputs": [
+    "results/anomalies.csv",
+    "results/trends.txt"
+   ],
+   "output": "results/two_teams.svg"
+  }
+ ],
+ "start": {
+  "scripts": 1,
+  "data/raw/gistemp.csv": 5,
+  "data/raw/hadcrut5.csv": 5,
+  "results/gistemp.csv": 6,
+  "results/hadcrut5.csv": 6,
+  "results/anomalies.csv": 7,
+  "results/trends.txt": 8,
+  "results/two_teams.svg": 9
+ },
+ "note": "the chain of the brief, section 2; opening save times of section 4"
+}

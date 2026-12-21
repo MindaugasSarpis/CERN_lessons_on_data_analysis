@@ -1,0 +1,1876 @@
+{
+ "week": "P9",
+ "slug": "09-uncertainty-of-a-measurement",
+ "checked": "2026-12-17",
+ "seed": 2027,
+ "datasets": {
+  "morley": {
+   "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/morley.csv",
+   "file": "datasets_morley.csv",
+   "sha256": "a351aa18c2cc85e25c3f8f2496ac4af35e87c7c0b79304422337f3957df110de",
+   "licence": "R package `datasets` (\"License: Part of R\"; R is released under the GNU GPL, version 2 or version 3, R FAQ 2.11); the measurements of 1879 are public domain. Rdatasets README: \"I made a good faith effort to determine the license ... but I was unable to find a definitive answer.\"",
+   "help": "https://vincentarelbundock.github.io/Rdatasets/doc/datasets/morley.html",
+   "bytes": 1283,
+   "rows": 100,
+   "first_row": "001,1,1,850",
+   "checked": "2026-12-17"
+  },
+  "newcomb": {
+   "url": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/newcomb.csv",
+   "file": "MASS_newcomb.csv",
+   "sha256": "fa1289ffe98f14d79cc26758999a4b68f63e6821fc1c0b700be193490bbefb9e",
+   "licence": "R package MASS 7.3-66, \"License: GPL-2 | GPL-3\" (CRAN page); the measurements of 1882 are public domain.",
+   "help": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/newcomb.html",
+   "bytes": 401,
+   "rows": 66,
+   "first_row": "1,28",
+   "checked": "2026-12-17"
+  },
+  "michelson1880": {
+   "url": "https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+   "file": "michelson_pg11753.txt",
+   "sha256": "5b58495b9c65c6b56c727981552ef12de165dc74d1ffb1e079ff5c4e7099cabc",
+   "licence": "Project Gutenberg License (public-domain text, US); paper dated Washington, February 20, 1880.",
+   "help": "https://www.gutenberg.org/ebooks/11753",
+   "bytes": 97564,
+   "rows": 100,
+   "checked": "2026-12-17"
+  },
+  "rutherford1910": {
+   "url": "https://zenodo.org/records/1430880/files/article.pdf",
+   "file": "rg_article.pdf",
+   "sha256": "01204acbf0898ef9b3cbe75b1a4281592413e2755096c0863999bbd914127021",
+   "licence": "Zenodo record 1430880, licence cc-zero (CC0), access open; published 1910, public domain.",
+   "help": "https://zenodo.org/records/1430880",
+   "bytes": 460566,
+   "rows": 15,
+   "checked": "2026-12-17"
+  }
+ },
+ "numbers": {
+  "michelson.rows": {
+   "value": 100,
+   "unit": "rows",
+   "how": "rows of morley.csv",
+   "brief": "100",
+   "agrees": true
+  },
+  "michelson.first_row": {
+   "value": "001,1,1,850",
+   "unit": "text",
+   "how": "first data line of morley.csv"
+  },
+  "michelson.paper_table_equals_file": {
+   "value": true,
+   "unit": "bool",
+   "how": "Speed + 299000 equals the column 'Velocity of light in air, in kilometers' of Michelson's table (Gutenberg #11753), row by row, all 100 in the same order"
+  },
+  "michelson.mean": {
+   "value": 852.4,
+   "unit": "km/s − 299 000",
+   "how": "mean of Speed",
+   "brief": "852.4",
+   "agrees": true
+  },
+  "michelson.mean_full": {
+   "value": 299852.4,
+   "unit": "km/s",
+   "how": "299 000 + mean",
+   "brief": "299852.4",
+   "agrees": true
+  },
+  "michelson.s": {
+   "value": 79.0105478,
+   "unit": "km/s",
+   "how": "standard deviation, N − 1",
+   "brief": "79.01",
+   "agrees": true
+  },
+  "michelson.s_ddof0": {
+   "value": 78.6145025,
+   "unit": "km/s",
+   "how": "standard deviation dividing by N (numpy std() default)",
+   "brief": "78.61",
+   "agrees": true
+  },
+  "michelson.se": {
+   "value": 7.90105478,
+   "unit": "km/s",
+   "how": "s ÷ √100",
+   "brief": "7.90",
+   "agrees": true
+  },
+  "michelson.min_max_median": {
+   "value": [
+    620.0,
+    1070.0,
+    850.0
+   ],
+   "unit": "km/s − 299 000",
+   "how": "smallest, largest, median",
+   "brief": "620, 1070, 850",
+   "agrees": true
+  },
+  "michelson.mean_abs_dev": {
+   "value": 61.24,
+   "unit": "km/s",
+   "how": "mean of |value − mean| (Michelson printed 60, rounded to tens)",
+   "source": "https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+   "quote": "Mean value 299852 / Average difference from mean 60 / Probable error ± 5"
+  },
+  "michelson.set_definition": {
+   "value": 10,
+   "unit": "observations per set",
+   "how": "each of the 100 values is one 'set' of ten micrometer readings",
+   "source": "https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+   "quote": "This was repeated till ten observations were taken, when the mirror was stopped, temperature noted, and beats counted. This was called a set of observations. Usually five such sets were taken morning and evening."
+  },
+  "michelson.probable_error": {
+   "value": 5.32926145,
+   "unit": "km/s",
+   "how": "0.6745 × s ÷ √100 (the probable error of the 19th century): Michelson printed 'Probable error ± 5'",
+   "brief": "5",
+   "agrees": true
+  },
+  "slide5.first4": {
+   "value": [
+    850.0,
+    740.0,
+    900.0,
+    1070.0
+   ],
+   "unit": "km/s − 299 000",
+   "how": "the first four runs",
+   "brief": "850, 740, 900, 1070",
+   "agrees": true
+  },
+  "slide5.first4_sum": {
+   "value": 3560.0,
+   "unit": "km/s",
+   "how": "sum of the first four",
+   "brief": "3560",
+   "agrees": true
+  },
+  "slide5.first4_mean": {
+   "value": 890.0,
+   "unit": "km/s − 299 000",
+   "how": "mean of the first four",
+   "brief": "890.0",
+   "agrees": true
+  },
+  "slide5.first4_deviations": {
+   "value": [
+    -40.0,
+    -150.0,
+    10.0,
+    180.0
+   ],
+   "unit": "km/s",
+   "how": "run − 890",
+   "brief": "−40, −150, 10, 180",
+   "agrees": true
+  },
+  "slide5.first4_ss": {
+   "value": 56600.0,
+   "unit": "(km/s)²",
+   "how": "sum of squared deviations",
+   "brief": "56600",
+   "agrees": true
+  },
+  "slide5.first4_var": {
+   "value": 18866.6667,
+   "unit": "(km/s)²",
+   "how": "÷ (4 − 1)",
+   "brief": "18866.7",
+   "agrees": true
+  },
+  "slide5.first4_s": {
+   "value": 137.355985,
+   "unit": "km/s",
+   "how": "square root",
+   "brief": "137.4",
+   "agrees": true
+  },
+  "slide6.bins_50": {
+   "value": [
+    1,
+    1,
+    6,
+    12,
+    27,
+    28,
+    10,
+    11,
+    3,
+    1
+   ],
+   "unit": "measurements per 50 km/s",
+   "how": "bins of 50 km/s from 600, left edge included",
+   "brief": "1, 1, 6, 12, 27, 28, 10, 11, 3, 1",
+   "agrees": true
+  },
+  "slide23.marks": {
+   "value": [
+    615.368357,
+    694.378904,
+    773.389452,
+    852.4,
+    931.410548,
+    1010.4211,
+    1089.43164
+   ],
+   "unit": "km/s − 299 000",
+   "how": "x̄ + k s for k = −3 … +3",
+   "brief": "615.4, 694.4, 773.4, 852.4, 931.4, 1010.4, 1089.4",
+   "agrees": true
+  },
+  "slide23.bin_counts_at_marks": {
+   "value": [
+    1,
+    1,
+    12,
+    28,
+    10,
+    3,
+    1
+   ],
+   "unit": "measurements",
+   "how": "count of the 50 km/s bin that holds each mark",
+   "brief": "1, 1, 12, 28, 10, 3, 1",
+   "agrees": true
+  },
+  "slide23.bin_beside_centre": {
+   "value": 27,
+   "unit": "measurements",
+   "how": "the bin left of the centre's bin (800–850)",
+   "brief": "27",
+   "agrees": true
+  },
+  "slide28.inside_1_2_3_s": {
+   "value": [
+    67,
+    97,
+    100
+   ],
+   "unit": "of 100",
+   "how": "values with |x − x̄| < k s",
+   "brief": "67, 97, 100",
+   "agrees": true
+  },
+  "slide29.outside_2s": {
+   "value": [
+    620,
+    650,
+    1070
+   ],
+   "unit": "km/s − 299 000",
+   "how": "the values beyond 2 s",
+   "brief": "620, 650, 1070",
+   "agrees": true
+  },
+  "slide22.z_1070_740_850_620": {
+   "value": [
+    2.75443038,
+    -1.42278481,
+    -0.0303797468,
+    -2.94177215
+   ],
+   "unit": "",
+   "how": "(x − 852.4) ÷ 79.0 with the slide's rounded inputs",
+   "brief": "2.75, −1.42, −0.03, −2.94",
+   "agrees": true
+  },
+  "slide22.z_1070_unrounded": {
+   "value": 2.75406267,
+   "unit": "",
+   "how": "(1070 − x̄) ÷ s, unrounded inputs",
+   "brief": "2.75",
+   "agrees": true
+  },
+  "slide24.heights": {
+   "value": [
+    0.60653066,
+    0.135335283,
+    0.0111089965
+   ],
+   "unit": "of the top",
+   "how": "e^(−z²/2) for z = 1, 2, 3",
+   "brief": "0.61, 0.14, 0.011",
+   "agrees": true
+  },
+  "slide24.e_powers": {
+   "value": [
+    1.64872127,
+    7.3890561,
+    90.0171313
+   ],
+   "unit": "",
+   "how": "e^0.5, e^2, e^4.5",
+   "brief": "1.649, 7.39, 90.0",
+   "agrees": true
+  },
+  "slide26.sqrt_2pi": {
+   "value": 2.50662827,
+   "unit": "",
+   "how": "√(2π)",
+   "brief": "2.507",
+   "agrees": true
+  },
+  "slide26.top_density": {
+   "value": 0.00504990228,
+   "unit": "per km/s",
+   "how": "1 ÷ (79.0 × √(2π))",
+   "brief": "0.005049",
+   "agrees": false
+  },
+  "slide26.curve_per_bin": {
+   "value": [
+    25.2495114,
+    15.3146028,
+    3.41714978,
+    0.280496735
+   ],
+   "unit": "values per 50 km/s bin",
+   "how": "top × 100 × 50 × e^(−z²/2), z = 0, 1, 2, 3",
+   "brief": "25.2, 15.3, 3.4, 0.28",
+   "agrees": true
+  },
+  "slide26.top_slide_arith": {
+   "value": [
+    198.053,
+    0.00504915351,
+    25.2457675
+   ],
+   "unit": "",
+   "how": "79.0 × 2.507; its inverse; × 100 × 50",
+   "brief": "198.053, 0.005049, 25.2",
+   "agrees": true
+  },
+  "slide26.one_width_slide_arith": {
+   "value": 15.372,
+   "unit": "values per bin",
+   "how": "25.2 × 0.61 as on the slide",
+   "brief": "15.3",
+   "agrees": false
+  },
+  "slide26.one_width_fixes": {
+   "value": [
+    15.2964,
+    15.314125
+   ],
+   "unit": "values per bin",
+   "how": "25.2 × 0.607; 25.25 × 0.6065"
+  },
+  "slide27.areas_1_2_3": {
+   "value": [
+    68.2689492,
+    95.4499736,
+    99.7300204
+   ],
+   "unit": "%",
+   "how": "erf(z ÷ √2)",
+   "brief": "68.3, 95.4, 99.7",
+   "agrees": true
+  },
+  "slide27.area_1_96": {
+   "value": 95.000421,
+   "unit": "%",
+   "how": "erf(1.96 ÷ √2)",
+   "brief": "95.0",
+   "agrees": true
+  },
+  "slide27.area_2_9": {
+   "value": 99.6268373,
+   "unit": "%",
+   "how": "erf(2.9 ÷ √2)",
+   "brief": "99.6",
+   "agrees": true
+  },
+  "slide27.ends_z1": {
+   "value": [
+    773.389452,
+    931.410548
+   ],
+   "unit": "km/s − 299 000",
+   "how": "x̄ ∓ s",
+   "brief": "773.4, 931.4",
+   "agrees": true
+  },
+  "slide29.expected_beyond_2": {
+   "value": 4.55002639,
+   "unit": "of 100 values",
+   "how": "100 × (1 − 0.9545)",
+   "brief": "4.6",
+   "agrees": true
+  },
+  "slide46.beyond": {
+   "value": [
+    31.7310508,
+    4.55002639,
+    0.269979606,
+    0.37316266
+   ],
+   "unit": "%",
+   "how": "100 × (1 − erf(|z| ÷ √2)), |z| = 1, 2, 3, 2.9",
+   "brief": "31.7, 4.6, 0.27, 0.4",
+   "agrees": true
+  },
+  "slide31.mean_square": {
+   "value": 25.0,
+   "unit": "",
+   "how": "(49 + 1 + 1 + 49) ÷ 4",
+   "brief": "25",
+   "agrees": true
+  },
+  "slide33.sqrt_3_4": {
+   "value": 5.0,
+   "unit": "",
+   "how": "√(3² + 4²)",
+   "brief": "5",
+   "agrees": true
+  },
+  "slide32.presets": {
+   "value": [
+    1.41421356,
+    111.722871,
+    10.0498756
+   ],
+   "unit": "",
+   "how": "√(σ₁² + σ₂²) for (1, 1), (79, 79), (10, 1)",
+   "brief": "1.41, 111.7, 10.05",
+   "agrees": true
+  },
+  "slide34.sum_two": {
+   "value": 111.722871,
+   "unit": "km/s",
+   "how": "√(79.0² + 79.0²)",
+   "brief": "111.7",
+   "agrees": true
+  },
+  "slide34.sum_two_sq": {
+   "value": 12482.0,
+   "unit": "(km/s)²",
+   "how": "79.0² + 79.0²",
+   "brief": "12482",
+   "agrees": true
+  },
+  "slide35.s_sqrtN": {
+   "value": [
+    111.722871,
+    158.0,
+    790.0
+   ],
+   "unit": "km/s",
+   "how": "79.0 × √N for N = 2, 4, 100",
+   "brief": "111.7, 158.0, 790",
+   "agrees": true
+  },
+  "slide36.790_over_100": {
+   "value": 7.9,
+   "unit": "km/s",
+   "how": "790 ÷ 100",
+   "brief": "7.9",
+   "agrees": true
+  },
+  "slide38.s_over_sqrtN": {
+   "value": [
+    79.0105478,
+    55.8688941,
+    39.5052739,
+    19.752637,
+    17.6672956,
+    7.90105478,
+    3.95052739,
+    0.790105478
+   ],
+   "unit": "km/s",
+   "how": "s ÷ √N, N = 1, 2, 4, 16, 20, 100, 400, 10 000",
+   "brief": "79.0, 55.9, 39.5, 19.8, 17.7, 7.9, 3.95, 0.79",
+   "agrees": true
+  },
+  "slide40.runs_needed": {
+   "value": [
+    400,
+    10000
+   ],
+   "unit": "runs",
+   "how": "100 × 2², 100 × 10²",
+   "brief": "400, 10000",
+   "agrees": true
+  },
+  "slide51.printed_se": {
+   "value": "7.901054781905178",
+   "unit": "text",
+   "how": "repr of s ÷ √100 as Python prints it"
+  },
+  "ref.c": {
+   "value": 299792.458,
+   "unit": "km/s",
+   "how": "speed of light in vacuum (exact)",
+   "brief": "299792.458",
+   "agrees": true,
+   "source": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+   "quote": "speed of light in vacuum ... 299 792 458 m s-1 ... (exact) ... Source: 2022 CODATA"
+  },
+  "ref.file_scale": {
+   "value": 299734.5,
+   "unit": "km/s",
+   "how": "the 'true' value on the file's scale, 734.5 + 299 000",
+   "brief": "299734.5",
+   "agrees": true,
+   "source": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/michelson.html ; https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Michelson.html",
+   "quote": "MASS: \"The currently accepted value, on this scale of measurement, is 734.5.\" HistData: \"The \\\"true\\\" value is taken to be 734.5, arrived at by taking the \\\"true\\\" speed of light in a vacuum to be 299,792.5 km/sec, and adjusting for the velocity in air.\""
+  },
+  "ref.c_minus_ref": {
+   "value": 57.958,
+   "unit": "km/s",
+   "how": "c − 299 734.5",
+   "brief": "58",
+   "agrees": true
+  },
+  "open.mean_minus_ref": {
+   "value": 117.9,
+   "unit": "km/s",
+   "how": "x̄ − 734.5",
+   "brief": "117.9",
+   "agrees": true
+  },
+  "open.z_ref_se": {
+   "value": 14.9220583,
+   "unit": "",
+   "how": "(x̄ − 734.5) ÷ (s ÷ √100)",
+   "brief": "14.9",
+   "agrees": true
+  },
+  "open.z_ref_slide_arith": {
+   "value": 14.9240506,
+   "unit": "",
+   "how": "117.9 ÷ 7.9 as on slide 41",
+   "brief": "14.9",
+   "agrees": true
+  },
+  "open.z_ref_blocks": {
+   "value": 7.67000645,
+   "unit": "",
+   "how": "(x̄ − 734.5) ÷ 15.37",
+   "brief": "7.7",
+   "agrees": true
+  },
+  "open.z_ref_blocks_slide_arith": {
+   "value": 7.65584416,
+   "unit": "",
+   "how": "117.9 ÷ 15.4 as on slide 43",
+   "brief": "7.7",
+   "agrees": true
+  },
+  "open.z_ref_N": {
+   "value": [
+    6.67334734,
+    14.9220583,
+    29.8441166,
+    149.220583
+   ],
+   "unit": "",
+   "how": "117.9 ÷ (s ÷ √N), N = 20, 100, 400, 10 000 (the band demo)",
+   "brief": "6.7, 14.9, 29.8, 149",
+   "agrees": true
+  },
+  "open.band_pm": {
+   "value": [
+    17.6672956,
+    7.90105478,
+    3.95052739,
+    0.790105478
+   ],
+   "unit": "km/s",
+   "how": "s ÷ √N for the band demo's chips",
+   "brief": "18, 7.9, 4.0, 0.79",
+   "agrees": true
+  },
+  "open.mean_minus_c": {
+   "value": 59.942,
+   "unit": "km/s",
+   "how": "299 000 + x̄ − c (design's left column)",
+   "brief": "59.9",
+   "agrees": true
+  },
+  "open.z_c": {
+   "value": [
+    7.586582,
+    3.89953797,
+    3.39282261,
+    15.173164,
+    75.86582
+   ],
+   "unit": "",
+   "how": "(x̄ − c) ÷ 7.90, ÷ 15.37, ÷ s/√N for N = 20, 400, 10 000 (D1 left column)",
+   "brief": "7.6, 3.9, 3.4, 15.2, 76",
+   "agrees": true
+  },
+  "exit.rounded": {
+   "value": [
+    299852,
+    118
+   ],
+   "unit": "km/s",
+   "how": "the exit object's rounded value and distance",
+   "brief": "299852, 118",
+   "agrees": true
+  },
+  "blocks.means": {
+   "value": [
+    909.0,
+    856.0,
+    845.0,
+    820.5,
+    831.5
+   ],
+   "unit": "km/s − 299 000",
+   "how": "means of Expt 1–5 (20 consecutive runs each)",
+   "brief": "909.0, 856.0, 845.0, 820.5, 831.5",
+   "agrees": true
+  },
+  "blocks.s_of_means": {
+   "value": 34.3718635,
+   "unit": "km/s",
+   "how": "s of the five block means",
+   "brief": "34.37",
+   "agrees": true
+  },
+  "blocks.se_from_blocks": {
+   "value": 15.3715647,
+   "unit": "km/s",
+   "how": "34.37 ÷ √5",
+   "brief": "15.37",
+   "agrees": true
+  },
+  "blocks.expected_scatter": {
+   "value": 17.6672956,
+   "unit": "km/s",
+   "how": "s ÷ √20",
+   "brief": "17.67",
+   "agrees": true
+  },
+  "blocks.s_each": {
+   "value": [
+    104.926039,
+    61.164145,
+    79.1068564,
+    60.0416522,
+    54.2193401
+   ],
+   "unit": "km/s",
+   "how": "s within each block",
+   "brief": "104.9, 61.2, 79.1, 60.0, 54.2",
+   "agrees": true
+  },
+  "blocks.se_each": {
+   "value": [
+    23.4621756,
+    13.6767186,
+    17.6888309,
+    13.4257216,
+    12.123813
+   ],
+   "unit": "km/s",
+   "how": "s ÷ √20 within each block",
+   "brief": "23.5, 13.7, 17.7, 13.4, 12.1",
+   "agrees": true
+  },
+  "blocks.expt_is_consecutive": {
+   "value": true,
+   "unit": "bool",
+   "how": "Expt = 1…5 in blocks of 20 rows, Run = 1…20 within each"
+  },
+  "blocks.date_spans": {
+   "value": [
+    "June 5 – June 13",
+    "June 13 – June 17",
+    "June 17 – June 20",
+    "June 21 – June 24",
+    "June 26 – July 2"
+   ],
+   "unit": "dates 1879",
+   "how": "first and last date of each block of 20 rows in Michelson's table"
+  },
+  "blocks.boundaries_inside_a_day": {
+   "value": [
+    "between Expt 1 and 2 (June 13)",
+    "between Expt 2 and 3 (June 17)"
+   ],
+   "unit": "",
+   "how": "block boundaries that fall between two sets of the same day in Michelson's table"
+  },
+  "compare.first20": {
+   "value": [
+    909.0,
+    23.4621756
+   ],
+   "unit": "km/s",
+   "how": "mean and s ÷ √20 of runs 1–20",
+   "brief": "909.0, 23.5",
+   "agrees": true
+  },
+  "compare.other80": {
+   "value": [
+    838.25,
+    64.5093458,
+    7.21236412
+   ],
+   "unit": "km/s",
+   "how": "mean, s, s ÷ √80 of runs 21–100",
+   "brief": "838.25, 64.5, 7.21",
+   "agrees": true
+  },
+  "compare.diff": {
+   "value": 70.75,
+   "unit": "km/s",
+   "how": "909.0 − 838.25",
+   "brief": "70.75",
+   "agrees": true
+  },
+  "compare.combined": {
+   "value": 24.54571,
+   "unit": "km/s",
+   "how": "√(se₁² + se₂²), unrounded",
+   "brief": "24.5",
+   "agrees": true
+  },
+  "compare.z": {
+   "value": 2.88237741,
+   "unit": "",
+   "how": "difference ÷ combined, unrounded",
+   "brief": "2.88",
+   "agrees": true
+  },
+  "compare.slide45": {
+   "value": [
+    70.7,
+    24.5782424,
+    2.8765279
+   ],
+   "unit": "",
+   "how": "slide 45 arithmetic from the rounded 909.0, 838.3, 23.5, 7.2",
+   "brief": "70.7, 24.6, 2.9",
+   "agrees": true
+  },
+  "compare.beyond_z": {
+   "value": 0.394686685,
+   "unit": "%",
+   "how": "two-sided Gaussian share beyond |z| = 2.88",
+   "brief": "0.39",
+   "agrees": true
+  },
+  "compare.block1_vs_4": {
+   "value": [
+    3.27390956,
+    0.00106070552,
+    0.0106070552
+   ],
+   "unit": "",
+   "how": "z of block 1 against block 4; two-sided share beyond it; × 10 pairs",
+   "brief": "3.3, 0.0011, 0.011",
+   "agrees": true
+  },
+  "rolling.windows_scatter": {
+   "value": [
+    97,
+    55.7182893,
+    85,
+    34.508721,
+    81,
+    32.3608357
+   ],
+   "unit": "windows, km/s",
+   "how": "every window of N neighbouring runs: count and s of the window means, N = 4, 16, 20",
+   "brief": "97, 55.7, 85, 34.5, 81, 32.4",
+   "agrees": true
+  },
+  "michelson.paper_final": {
+   "value": [
+    299852,
+    12,
+    299864,
+    80,
+    299944,
+    51
+   ],
+   "unit": "km/s",
+   "how": "Michelson's 'Final Result': mean, + temperature, in air, + vacuum, in vacuo ± limit",
+   "brief": "299852, 12, 299864, 80, 299944, 51",
+   "agrees": true,
+   "source": "https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+   "quote": "The mean value of V from the tables is 299852 … Correction for temperature                +12 … Correction for vacuo                       80 … Velocity of light in vacuo             299944±51"
+  },
+  "michelson.paper_final_rounded": {
+   "value": 299940,
+   "unit": "km/s",
+   "how": "Michelson's quoted final value",
+   "source": "https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+   "quote": "The final value of the velocity of light from these experiments is\nthen--299940 kilometers per second"
+  },
+  "michelson.paper_dates": {
+   "value": [
+    "June 5",
+    "July 2"
+   ],
+   "unit": "1879",
+   "how": "first and last date of the table",
+   "brief": "June 5, July 2",
+   "agrees": true,
+   "source": "https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+   "quote": "The first of the final series of observations was made on June 5."
+  },
+  "michelson.paper_letter_date": {
+   "value": "Washington, February 20, 1880",
+   "unit": "text",
+   "how": "date of the transmittal letter",
+   "source": "https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+   "quote": "_Washington, February 20, 1880._"
+  },
+  "michelson.distance_mirrors": {
+   "value": [
+    1986.23,
+    605.402904
+   ],
+   "unit": "feet, m",
+   "how": "1986.23 ft × 0.3048 m/ft",
+   "brief": "1986.23, 605",
+   "agrees": true,
+   "source": "https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+   "quote": "1986.23. True distance between mirrors."
+  },
+  "michelson.light_path_round_trip": {
+   "value": 1210.80581,
+   "unit": "m",
+   "how": "twice the distance between the mirrors"
+  },
+  "michelson.temp_F": {
+   "value": [
+    58.0,
+    76.39,
+    90.0
+   ],
+   "unit": "°F",
+   "how": "lowest, mean, highest of the table's column 'Temperature, Fahr.'"
+  },
+  "michelson.temp_C_mean": {
+   "value": 24.6611111,
+   "unit": "°C",
+   "how": "(mean °F − 32) × 5 ÷ 9"
+  },
+  "air.n_minus_1_from_paper": {
+   "value": 0.00026678761,
+   "unit": "",
+   "how": "Michelson's vacuum correction ÷ speed in air, 80 ÷ 299 864"
+  },
+  "air.c_over_n_paper": {
+   "value": 299712.498,
+   "unit": "km/s",
+   "how": "c ÷ (1 + 80 ÷ 299 864)"
+  },
+  "air.c_minus_michelson_corrections": {
+   "value": 299700.458,
+   "unit": "km/s",
+   "how": "c − (12 + 80): c on the scale of the file by the inverse of Michelson's own corrections"
+  },
+  "air.n_minus_1_std_15C": {
+   "value": [
+    0.000280533356,
+    0.000277837635,
+    0.000276324058
+   ],
+   "unit": "",
+   "how": "Ciddor (1996) standard air at λ = 0.45, 0.55, 0.65 µm",
+   "source": "https://refractiveindex.info/?shelf=other&book=air&page=Ciddor",
+   "quote": "n−1 = 0.05792105/(238.0185−λ^−2) + 0.00167917/(57.362−λ^−2); Standard air: dry air at 15 °C, 101.325 kPa and with 450 ppm CO2 content."
+  },
+  "air.n_minus_1_at_mean_temp": {
+   "value": [
+    0.000271432742,
+    0.000268824472,
+    0.000267359996
+   ],
+   "unit": "",
+   "how": "the same scaled by density to the table's mean temperature at 101 325 Pa (ideal gas; humidity ignored); the brief's range is 2.7 to 2.9 × 10⁻⁴"
+  },
+  "air.c_over_n_range": {
+   "value": [
+    299711.107,
+    299712.327
+   ],
+   "unit": "km/s",
+   "how": "c ÷ n for the largest and smallest n − 1 above",
+   "brief": "299705, 299712",
+   "agrees": false
+  },
+  "air.c_over_n_brief_range": {
+   "value": [
+    299705.543,
+    299711.536
+   ],
+   "unit": "km/s",
+   "how": "c ÷ 1.00029, c ÷ 1.00027 (the brief's range of n − 1)",
+   "brief": "299705, 299712",
+   "agrees": false
+  },
+  "rg.table": {
+   "value": [
+    57,
+    203,
+    383,
+    525,
+    532,
+    408,
+    273,
+    139,
+    45,
+    27,
+    10,
+    4,
+    0,
+    1,
+    1
+   ],
+   "unit": "intervals",
+   "how": "Sum row of the table, p. 701, for 0 … 14 particles",
+   "brief": "57, 203, 383, 525, 532, 408, 273, 139, 45, 27, 10, 4, 0, 1, 1",
+   "agrees": true,
+   "source": "https://zenodo.org/records/1430880/files/article.pdf (Phil. Mag. 20, 1910, p. 701)",
+   "quote": "Sum .... 57 203 383 525 532 408 273 139 45 27 10 4 0 1 1 | 10097 | 2608 | 3·87"
+  },
+  "rg.parts_check": {
+   "value": true,
+   "unit": "bool",
+   "how": "the four parts I–IV add up to the Sum row; their printed particle and interval totals (3179/792, 2334/596, 2373/632, 2211/588) and averages (4·01, 3·92, 3·75, 3·76) follow from them"
+  },
+  "rg.particles": {
+   "value": 10097,
+   "unit": "particles",
+   "how": "Σ particles × intervals",
+   "brief": "10097",
+   "agrees": true
+  },
+  "rg.intervals": {
+   "value": 2608,
+   "unit": "intervals",
+   "how": "Σ intervals",
+   "brief": "2608",
+   "agrees": true
+  },
+  "rg.mean": {
+   "value": 3.87154908,
+   "unit": "particles per interval",
+   "how": "10 097 ÷ 2608",
+   "brief": "3.8715",
+   "agrees": true
+  },
+  "rg.sq_dev_rows": {
+   "value": [
+    854.345198,
+    1673.83899,
+    1341.46219,
+    398.743931,
+    8.784517,
+    519.592998,
+    1236.82984,
+    1360.4642,
+    767.003051,
+    710.140831,
+    375.585123,
+    203.262049,
+    0.0,
+    83.3295122,
+    102.586512
+   ],
+   "unit": "particles²",
+   "how": "intervals × (n − 3.8715)², row by row",
+   "brief": "854.4, 1673.9, 1341.5, 398.8, 8.8, 519.5, 1236.8, 1360.4, 767.0, 710.1, 375.6, 203.3, 0, 83.3, 102.6",
+   "agrees": false
+  },
+  "rg.sq_dev_rows_exact_mean": {
+   "value": [
+    854.36686,
+    1673.89621,
+    1341.53255,
+    398.788844,
+    8.7778079,
+    519.547804,
+    1236.77281,
+    1360.42152,
+    766.984815,
+    710.127239,
+    375.579107,
+    203.25925,
+    0.0,
+    83.3286162,
+    102.585518
+   ],
+   "unit": "particles²",
+   "how": "intervals × (n − 10 097 ÷ 2608)², unrounded mean",
+   "brief": "854.4, 1673.9, 1341.5, 398.8, 8.8, 519.5, 1236.8, 1360.4, 767.0, 710.1, 375.6, 203.3, 0, 83.3, 102.6",
+   "agrees": true
+  },
+  "rg.sq_dev_sum": {
+   "value": 9635.96895,
+   "unit": "particles²",
+   "how": "sum of the rows (mean 3.8715)",
+   "brief": "9636.0",
+   "agrees": true
+  },
+  "rg.sq_dev_sum_exact": {
+   "value": 9635.96894,
+   "unit": "particles²",
+   "how": "the same with the unrounded mean",
+   "brief": "9636.0",
+   "agrees": true
+  },
+  "rg.var": {
+   "value": 3.69619062,
+   "unit": "particles²",
+   "how": "9636.0 ÷ 2607",
+   "brief": "3.696",
+   "agrees": true
+  },
+  "rg.s": {
+   "value": 1.92254795,
+   "unit": "particles",
+   "how": "s of the 2608 counts (np.repeat(...).std(ddof=1))",
+   "brief": "1.9225",
+   "agrees": true
+  },
+  "rg.sqrt_mean": {
+   "value": 1.96762524,
+   "unit": "particles",
+   "how": "√3.8715",
+   "brief": "1.9676",
+   "agrees": true
+  },
+  "rg.time": {
+   "value": [
+    19560.0,
+    326.0
+   ],
+   "unit": "s, min",
+   "how": "2608 × 7.5 s",
+   "brief": "19560, 326",
+   "agrees": true
+  },
+  "rg.sqrt_particles": {
+   "value": 100.48383,
+   "unit": "particles",
+   "how": "√10 097",
+   "brief": "100.5",
+   "agrees": true
+  },
+  "rg.rate": {
+   "value": [
+    0.516206544,
+    0.0051372101,
+    0.995185001
+   ],
+   "unit": "per s, per s, %",
+   "how": "10 097 ÷ 19 560; √10 097 ÷ 19 560; ratio",
+   "brief": "0.5162, 0.0051, 1.0",
+   "agrees": true
+  },
+  "rg.interval": {
+   "value": [
+    1.93720907,
+    0.0192788141
+   ],
+   "unit": "s",
+   "how": "1 ÷ rate; σ_rate ÷ rate²",
+   "brief": "1.937, 0.019",
+   "agrees": true
+  },
+  "rg.interval_slide_arith": {
+   "value": 1.93723363,
+   "unit": "s",
+   "how": "1 ÷ 0.5162",
+   "brief": "1.9372",
+   "agrees": true
+  },
+  "rg.paper_7_5_s": {
+   "value": true,
+   "unit": "bool",
+   "how": "the interval is 7.5 s = 1/8 minute",
+   "source": "https://zenodo.org/records/1430880/files/article.pdf",
+   "quote": "The numbers, given in the horizontal lines, correspond to the number of scintillations for successive intervals of 7·5 seconds."
+  },
+  "rg.paper_setup": {
+   "value": true,
+   "unit": "bool",
+   "how": "source, screen, microscope, tape, hand key",
+   "source": "https://zenodo.org/records/1430880/files/article.pdf",
+   "quote": "The source of radiation was a small disk coated with polonium, which was placed inside an exhausted tube, closed at one end by a zinc sulphide screen. The scintillations were counted in the usual way by means of a microscope on an area of about one sq. mm. of screen. During the time of counting (5 days) … The scintillations were recorded on a chronograph tape by closing an electric circuit by hand at the instant of each scintillation."
+  },
+  "rg.paper_4_is_5pc_high": {
+   "value": 4.72440945,
+   "unit": "%",
+   "how": "532 ÷ 508 − 1; the paper: 'nearly 5 per cent. larger'",
+   "brief": "5",
+   "agrees": true,
+   "source": "https://zenodo.org/records/1430880/files/article.pdf",
+   "quote": "The difference is most marked for four α particles, where the observed number is nearly 5 per cent. larger than the theoretical."
+  },
+  "rg.expected_poisson": {
+   "value": [
+    54.3144249,
+    210.280962,
+    407.056532,
+    525.313114,
+    508.443876,
+    393.693084,
+    254.033683,
+    140.500553,
+    67.9943483,
+    29.2492729,
+    11.3239996,
+    3.98558365,
+    1.28586523,
+    0.38294541,
+    0.105899425
+   ],
+   "unit": "intervals",
+   "how": "2608 × e^(−x̄) x̄ⁿ ÷ n!, x̄ = 3.8715",
+   "brief": "54.3, 210.3, 407.1, 525.3, 508.4, 393.7, 254.0, 140.5, 68.0, 29.2, 11.3, 4.0, 1.3, 0.4, 0.1",
+   "agrees": true
+  },
+  "rg.theoretical_printed": {
+   "value": [
+    54,
+    210,
+    407,
+    525,
+    508,
+    394,
+    254,
+    140,
+    68,
+    29,
+    11,
+    4,
+    1,
+    4,
+    1
+   ],
+   "unit": "intervals",
+   "how": "Bateman's 'Theoretical values' row as printed; 12, 13, 14 print 1, 4, 1 against 1.3, 0.4, 0.1 computed"
+  },
+  "ftc1.share_0": {
+   "value": 0.0208260832,
+   "unit": "",
+   "how": "e^(−3.8715)",
+   "brief": "0.0208",
+   "agrees": true
+  },
+  "rg.bar4": {
+   "value": [
+    23.5561245,
+    23.0651252
+   ],
+   "unit": "intervals",
+   "how": "532 − 508.4; √532",
+   "brief": "23.6, 23.1",
+   "agrees": true
+  },
+  "rg.bars_within_root_poisson": {
+   "value": 8,
+   "unit": "of 12",
+   "how": "bars 0…11 with |n − expected| ≤ √n, Poisson expression",
+   "brief": "8",
+   "agrees": true
+  },
+  "rg.bar4_scatter": {
+   "value": [
+    20.2316573,
+    22.5487001
+   ],
+   "unit": "intervals",
+   "how": "√(508.4 × (1 − 508.4 ÷ 2608)); √508.4",
+   "brief": "20.2, 22.5",
+   "agrees": true
+  },
+  "rg.expected_sim_100k": {
+   "value": [
+    54.33115,
+    210.35358,
+    407.00887,
+    525.31593,
+    508.37507,
+    393.78374,
+    253.97047,
+    140.5529,
+    67.97926,
+    29.22342,
+    11.30857,
+    3.98941,
+    1.27962,
+    0.38399,
+    0.10802
+   ],
+   "unit": "intervals",
+   "how": "average bars of 100 000 simulated sets of 2608 intervals (each interval Binomial(100 000, 3.8715e-5); drawn as multinomial sets, the same distribution), seed 2027"
+  },
+  "rg.expected_binomial_exact": {
+   "value": [
+    54.3103544,
+    210.273343,
+    407.053473,
+    525.318998,
+    508.454003,
+    393.70042,
+    254.035549,
+    140.498595,
+    67.9912734,
+    29.2467427,
+    11.3224393,
+    3.98479025,
+    1.2855176,
+    0.382810764,
+    0.105852526
+   ],
+   "unit": "intervals",
+   "how": "2608 × Binomial(100 000, 3.8715e-5) pmf (the limit of the average)"
+  },
+  "rg.bars_within_root_sim": {
+   "value": 8,
+   "unit": "of 12",
+   "how": "bars 0…11 with |n − simulated average| ≤ √n",
+   "brief": "8",
+   "agrees": true
+  },
+  "slide14.two_sets_bar4": {
+   "value": [
+    537,
+    512
+   ],
+   "unit": "intervals",
+   "how": "bar at 4 in two simulated sets of 2608 (seed 2027, Python reference; the component prints its own)"
+  },
+  "slide14.two_sets_s": {
+   "value": [
+    1.92208827,
+    1.93165345
+   ],
+   "unit": "particles",
+   "how": "s of each simulated set"
+  },
+  "slide14.avg1000_bar4": {
+   "value": [
+    508.748,
+    20.4086503
+   ],
+   "unit": "intervals",
+   "how": "bar at 4 over 1000 simulated sets: average and spread (seed 2027)",
+   "brief": "508, 20",
+   "agrees": true,
+   "brief_about": true
+  },
+  "slide14.avg1000_noise": {
+   "value": 0.645378191,
+   "unit": "intervals",
+   "how": "spread ÷ √1000: the ± left on the average",
+   "brief": "0.6",
+   "agrees": true
+  },
+  "slide14.mean100_s": {
+   "value": 10.0454719,
+   "unit": "particles",
+   "how": "s of 2608 simulated counts at mean 100 (seed 2027)",
+   "brief": "10",
+   "agrees": true,
+   "brief_about": true
+  },
+  "slide14.mean16_s": {
+   "value": 4.01181682,
+   "unit": "particles",
+   "how": "s of 2608 simulated counts at mean 16",
+   "brief": "4",
+   "agrees": true,
+   "brief_about": true
+  },
+  "slide15.counts": {
+   "value": [
+    100.48383,
+    23.0651252,
+    7.54983444
+   ],
+   "unit": "",
+   "how": "√10 097, √532, √57",
+   "brief": "100, 23, 7.5",
+   "agrees": true
+  },
+  "slide17.share": {
+   "value": [
+    0.0218558282,
+    0.00289487517,
+    2.18558282,
+    0.289487517
+   ],
+   "unit": "",
+   "how": "57 ÷ 2608; √57 ÷ 2608; the same in %",
+   "brief": "0.0219, 0.0029, 2.19, 0.29",
+   "agrees": true
+  },
+  "slide17.share_full_rule": {
+   "value": [
+    0.989011715,
+    0.00286306545
+   ],
+   "unit": "",
+   "how": "√(1 − share); √n ÷ N × √(1 − share)",
+   "brief": "0.99, 0.0029",
+   "agrees": true
+  },
+  "slide18.quick": {
+   "value": [
+    3.0,
+    6.0,
+    0.5
+   ],
+   "unit": "%, parts, %",
+   "how": "36 ÷ 1200; √36; √36 ÷ 1200",
+   "brief": "3.00, 6, 0.50",
+   "agrees": true
+  },
+  "slide19.rate_slide_arith": {
+   "value": [
+    0.516206544,
+    0.00513803681
+   ],
+   "unit": "per s",
+   "how": "10 097 ÷ 19 560; 100.5 ÷ 19 560",
+   "brief": "0.5162, 0.0051",
+   "agrees": true
+  },
+  "slide20.nudge_4digit": {
+   "value": [
+    1.93723363,
+    1.91828122,
+    -0.0189524103,
+    1.95656427,
+    0.0193306428
+   ],
+   "unit": "s",
+   "how": "from the four-digit rate 0.5162 and σ 0.0051: interval, at +σ, change, at −σ, change",
+   "brief": "1.9372, 1.9183, −0.0189, 1.9566, 0.0194",
+   "agrees": false
+  },
+  "slide20.nudge_rounded_rows": {
+   "value": [
+    -0.0189,
+    0.0194
+   ],
+   "unit": "s",
+   "how": "the changes as differences of the four-decimal rows (1.9183 − 1.9372, 1.9566 − 1.9372)",
+   "brief": "−0.0189, 0.0194",
+   "agrees": true
+  },
+  "slide20.nudge_sigma_005": {
+   "value": [
+    1.76616037,
+    2.14500215,
+    -0.171073263,
+    0.207768515
+   ],
+   "unit": "s",
+   "how": "σ = 0.05 at 0.5162",
+   "brief": "1.766, 2.145, −0.171, 0.208",
+   "agrees": true
+  },
+  "slide20.nudge_rate_02": {
+   "value": [
+    -0.124329595,
+    0.130836326
+   ],
+   "unit": "s",
+   "how": "rate 0.2, σ 0.0051",
+   "brief": "−0.124, 0.131",
+   "agrees": true
+  },
+  "ftc5.slopes": {
+   "value": [
+    -3.14383906,
+    -3.68155384,
+    -3.745618,
+    -3.75287414
+   ],
+   "unit": "s²",
+   "how": "(interval at rate + h − interval at rate) ÷ h, h = 0.1, 0.01, 0.001; then −1 ÷ rate²",
+   "brief": "−3.14, −3.68, −3.75, −3.75",
+   "agrees": true
+  },
+  "ftc5.sigma_interval": {
+   "value": 0.019125,
+   "unit": "s",
+   "how": "3.75 × 0.0051",
+   "brief": "0.019",
+   "agrees": true
+  },
+  "ftc6.product_rule": {
+   "value": [
+    1.11803399,
+    0.995185001,
+    0.980898296
+   ],
+   "unit": "%",
+   "how": "√(1.0² + 0.5²); rate's relative ±; 0.019 ÷ 1.937",
+   "brief": "1.1, 1.0, 1.0",
+   "agrees": true
+  },
+  "ftc3.root_vs_n": {
+   "value": [
+    50.0,
+    20.0,
+    10.0,
+    5.0,
+    1.0
+   ],
+   "unit": "%",
+   "how": "√n ÷ n",
+   "brief": "50, 20, 10, 5, 1",
+   "agrees": true
+  },
+  "ftc4.share_half": {
+   "value": [
+    0.0818535277,
+    0.574456265,
+    0.0470212718
+   ],
+   "unit": "",
+   "how": "√67 ÷ 100; √0.33; product",
+   "brief": "0.0819, 0.574, 0.047",
+   "agrees": true
+  },
+  "ftc7.middle_terms": {
+   "value": [
+    24,
+    -24,
+    -24,
+    24
+   ],
+   "unit": "",
+   "how": "2 × first × second",
+   "brief": "24, −24, −24, 24",
+   "agrees": true
+  },
+  "ftc10.two_counts": {
+   "value": [
+    260,
+    16.1245155,
+    14.2478068
+   ],
+   "unit": "",
+   "how": "57 + 203; √260; √203",
+   "brief": "260, 16.1, 14",
+   "agrees": true
+  },
+  "ftc2.mean100": {
+   "value": [
+    70.6516477,
+    70.6281887,
+    68.2689492
+   ],
+   "unit": "%",
+   "how": "Poisson(100) from 90 to 110; Gaussian(100, 10) from 89.5 to 110.5; from 90 to 110",
+   "brief": "70.65, 70.63, 68.3",
+   "agrees": true
+  },
+  "slide11.shares": {
+   "value": [
+    16.1505583,
+    32.3011166,
+    29.0710049,
+    15.504536,
+    6.97278426
+   ],
+   "unit": "%",
+   "how": "Binomial(10, 1/6) for 0, 1, 2, 3, 4 or more doubles",
+   "brief": "16.2, 32.3, 29.1, 15.5, 7.0",
+   "agrees": true
+  },
+  "slide11.tallies30": {
+   "value": [
+    4.84516749,
+    9.69033497,
+    8.72130148,
+    4.65136079,
+    2.09183528
+   ],
+   "unit": "students",
+   "how": "30 × share",
+   "brief": "4.8, 9.7, 8.7, 4.7, 2.1",
+   "agrees": true
+  },
+  "slide11.mean_and_scatter": {
+   "value": [
+    1.66666667,
+    1.1785113,
+    1.29099445,
+    0.912870929
+   ],
+   "unit": "doubles",
+   "how": "10 ÷ 6; √(10 × 1/6 × 5/6); √1.67; √(5/6)",
+   "brief": "1.67, 1.18, 1.29, 0.91",
+   "agrees": true
+  },
+  "slide11.room_totals": {
+   "value": [
+    33.3333333,
+    5.77350269,
+    50.0,
+    7.07106781,
+    66.6666667,
+    8.16496581,
+    100.0,
+    10.0
+   ],
+   "unit": "doubles",
+   "how": "room total and √total for 20, 30, 40, 60 students",
+   "brief": "33, 6, 50, 7, 67, 8, 100, 10",
+   "agrees": true
+  },
+  "slide11.room_totals_binomial_sd": {
+   "value": [
+    5.27046277,
+    6.45497224,
+    7.45355992,
+    9.12870929
+   ],
+   "unit": "doubles",
+   "how": "binomial scatter of the room total: √(rolls × 1/6 × 5/6)"
+  },
+  "slide13.sqrt50": {
+   "value": 7.07106781,
+   "unit": "",
+   "how": "√50",
+   "brief": "7.1",
+   "agrees": true
+  },
+  "slide32.sim_sum_spread": {
+   "value": 5.02843129,
+   "unit": "",
+   "how": "s of 2000 sums of N(0, 3) + N(0, 4), seed 2027",
+   "brief": "4.93",
+   "agrees": false
+  },
+  "slide38.spread_of_1000_means": {
+   "value": [
+    80.632882,
+    38.8643823,
+    19.1311513,
+    17.110731,
+    7.89981625
+   ],
+   "unit": "km/s",
+   "how": "1000 means of N draws with replacement, N = 1, 4, 16, 20, 100, seed 2027",
+   "brief": "79.5, 39.5, 19.6, 18.0, 7.9",
+   "agrees": false
+  },
+  "slide39.hold": {
+   "value": [
+    40,
+    68.4
+   ],
+   "unit": "of 50, %",
+   "how": "means of 20 draws ± s ÷ √20 that hold x̄: first 50 of 2000, and share of 2000 (seed 2027)",
+   "brief": "31, 68.6",
+   "agrees": false
+  },
+  "sem.ex1": {
+   "value": [
+    852.4,
+    79.0105478,
+    7.90105478,
+    78.6145025
+   ],
+   "unit": "km/s",
+   "how": "mean, std(ddof=1), ÷ √size, std()",
+   "brief": "852.4, 79.01, 7.90, 78.61",
+   "agrees": true
+  },
+  "sem.ex2": {
+   "value": [
+    909.0,
+    856.0,
+    845.0,
+    820.5,
+    831.5,
+    34.3718635,
+    15.3715647,
+    17.6672956
+   ],
+   "unit": "km/s",
+   "how": "reshape(5, 20).mean(axis=1); std(ddof=1); ÷ √5; s ÷ √20",
+   "brief": "909.0, 856.0, 845.0, 820.5, 831.5, 34.37, 15.37, 17.67",
+   "agrees": true
+  },
+  "sem.ex3_means": {
+   "value": 7.83754896,
+   "unit": "km/s",
+   "how": "rng = default_rng(2027); draws = rng.choice(speed, size=(10_000, 100)); draws.mean(axis=1).std(ddof=1)",
+   "brief": "7.9",
+   "agrees": true,
+   "brief_about": true
+  },
+  "sem.ex3_medians": {
+   "value": 8.04376741,
+   "unit": "km/s",
+   "how": "np.median(draws, axis=1).std(ddof=1), the same draws"
+  },
+  "sem.ex4_table": {
+   "value": [
+    3.87154908,
+    1.92254795,
+    1.96762524
+   ],
+   "unit": "particles",
+   "how": "np.repeat(particles, intervals): mean, std(ddof=1), np.sqrt(mean)",
+   "brief": "3.8715, 1.9225, 1.9676",
+   "agrees": true
+  },
+  "sem.ex4_poisson": {
+   "value": [
+    3.86464724,
+    1.94291573,
+    493
+   ],
+   "unit": "particles, particles, intervals",
+   "how": "default_rng(2027).poisson(3.87, 2608): mean, std(ddof=1), intervals with 4"
+  },
+  "sem.ex5_nudge": {
+   "value": [
+    -0.0190888448,
+    0.0194726025,
+    0.0192904428
+   ],
+   "unit": "s",
+   "how": "unrounded rate: nudge +σ, nudge −σ; rng = default_rng(2027); (1 / rng.normal(rate, sigma_rate, 100_000)).std()",
+   "brief": "−0.0191, 0.0195, 0.0193",
+   "agrees": true
+  },
+  "sem.ex5_sigma01_nudge": {
+   "value": [
+    -0.314376582,
+    0.465444165
+   ],
+   "unit": "s",
+   "how": "σ_rate = 0.1: nudges",
+   "brief": "−0.314, 0.465",
+   "agrees": true
+  },
+  "sem.ex5_sigma01_percentiles": {
+   "value": [
+    1.62507975,
+    2.40284098,
+    -0.312129325,
+    0.465631907
+   ],
+   "unit": "s",
+   "how": "np.percentile(1 / rng.normal(rate, 0.1, 100_000), [16, 84]) with the same rng, drawn after the σ = 0.0051 line; minus 1 ÷ rate",
+   "brief": "1.625, 2.403, −0.312, 0.466",
+   "agrees": true
+  },
+  "sem.ex5_sigma01_percentiles_fresh_rng": {
+   "value": [
+    1.62198022,
+    2.39573526
+   ],
+   "unit": "s",
+   "how": "the same with a fresh default_rng(2027) (not drawn after the first line)"
+  },
+  "sem.ex5_sigma01_seed_range": {
+   "value": [
+    1.62194525,
+    1.62716711,
+    2.39161983,
+    2.4024492
+   ],
+   "unit": "s",
+   "how": "range of the two percentiles over seeds 0–19"
+  },
+  "sem.ex5_sigma01_std_range": {
+   "value": [
+    0.451367019,
+    0.462052886
+   ],
+   "unit": "s",
+   "how": "range of std() of the simulated intervals over seeds 0–19 (why the page prints percentiles)",
+   "brief": "0.45, 0.46",
+   "agrees": true
+  },
+  "sem.ex5_sigma02_nonpositive": {
+   "value": 0.492526225,
+   "unit": "%",
+   "how": "share of N(rate, 0.2) at or below zero",
+   "brief": "0.5",
+   "agrees": true
+  },
+  "newcomb.rows": {
+   "value": 66,
+   "unit": "rows",
+   "how": "rows of newcomb.csv",
+   "brief": "66",
+   "agrees": true
+  },
+  "newcomb.extremes": {
+   "value": [
+    -44.0,
+    40.0
+   ],
+   "unit": "coded",
+   "how": "smallest, largest",
+   "brief": "−44, 40",
+   "agrees": true
+  },
+  "newcomb.all": {
+   "value": [
+    26.2121212,
+    10.7453248,
+    1.32265805,
+    -5.14711931
+   ],
+   "unit": "coded (ns − 24 800)",
+   "how": "mean, s, s ÷ √66, z against 33.02",
+   "brief": "26.21, 10.75, 1.32, −5.1",
+   "agrees": true
+  },
+  "newcomb.positive": {
+   "value": [
+    64,
+    27.75,
+    5.08343091,
+    0.635428864,
+    -8.29361129
+   ],
+   "unit": "coded",
+   "how": "data[data > 0]: count, mean, s, s ÷ √64, z",
+   "brief": "64, 27.75, 5.08, 0.64, −8.3",
+   "agrees": true
+  },
+  "newcomb.boot_se": {
+   "value": 1.31706998,
+   "unit": "coded",
+   "how": "std of 10 000 means of 66 draws with replacement, seed 2027",
+   "brief": "1.32",
+   "agrees": true
+  },
+  "newcomb.first3": {
+   "value": [
+    28.0,
+    -44.0,
+    29.0,
+    4.33333333
+   ],
+   "unit": "coded",
+   "how": "first three values of newcomb.csv and their mean"
+  },
+  "newcomb.ref": {
+   "value": 33.02,
+   "unit": "coded",
+   "how": "the 'true' value on the file's scale",
+   "brief": "33.02",
+   "agrees": true,
+   "source": "https://vincentarelbundock.github.io/Rdatasets/doc/MASS/newcomb.html",
+   "quote": "The given values divided by 1000 plus 24.8 give the time in millionths of a second for light to traverse a known distance. The 'true' value is now considered to be 33.02."
+  },
+  "newcomb.ref_time_and_vacuum_distance": {
+   "value": [
+    24.83302,
+    7444.75211
+   ],
+   "unit": "µs, m",
+   "how": "24.8 + 33.02 ÷ 1000; c × that time"
+  },
+  "newcomb.distance_7442": {
+   "value": [
+    24.82384,
+    23.8399646,
+    24.8304627,
+    30.4626576,
+    299763.813
+   ],
+   "unit": "µs, coded, µs, coded, km/s",
+   "how": "d ÷ c; on the file's scale; × n (Michelson's 1 + 80 ÷ 299 864); on the scale; d ÷ Newcomb's mean time (speed, the optional exercise); the distance itself is UNVERIFIED"
+  },
+  "newcomb.distance_7443.73": {
+   "value": [
+    24.8296106,
+    29.6106235,
+    24.8362349,
+    36.234856,
+    299833.497
+   ],
+   "unit": "µs, coded, µs, coded, km/s",
+   "how": "d ÷ c; on the file's scale; × n (Michelson's 1 + 80 ÷ 299 864); on the scale; d ÷ Newcomb's mean time (speed, the optional exercise); the distance itself is UNVERIFIED"
+  },
+  "cern.higgs": {
+   "value": [
+    125.09,
+    0.21,
+    0.11
+   ],
+   "unit": "GeV",
+   "how": "ATLAS + CMS 2015 combined, stat, syst",
+   "brief": "125.09, 0.21, 0.11",
+   "agrees": true,
+   "source": "https://pdglive.lbl.gov/DataBlock.action?node=S126M ; https://arxiv.org/abs/1503.07589",
+   "quote": "pdgLive (2026 release), H MASS: '125.09 ±0.21 ±0.11 … AAD 2015B LHC pp, 7, 8 TeV' (used in OUR AVERAGE 125.13 ± 0.11); arXiv abstract: 'm_H = 125.09 ± 0.21 (stat.) ± 0.11 (syst.) GeV'"
+  },
+  "cern.pdg_average": {
+   "value": [
+    125.13,
+    0.11
+   ],
+   "unit": "GeV",
+   "how": "PDG 'OUR AVERAGE', 2026 release, error includes scale factor 1.5",
+   "source": "https://pdglive.lbl.gov/DataBlock.action?node=S126M",
+   "quote": "125.13 ±0.11 OUR AVERAGE Error includes scale factor of 1.5."
+  },
+  "cern.higgs_total": {
+   "value": [
+    0.0562,
+    0.237065392
+   ],
+   "unit": "GeV², GeV",
+   "how": "0.21² + 0.11²; its root",
+   "brief": "0.0562, 0.24",
+   "agrees": true
+  },
+  "slide50.four_times": {
+   "value": [
+    0.105,
+    0.11,
+    0.152069063
+   ],
+   "unit": "GeV",
+   "how": "0.21 ÷ 2; 0.11; √(0.105² + 0.11²)",
+   "brief": "0.105, 0.11, 0.15",
+   "agrees": true
+  },
+  "quote.read": {
+   "value": "It is better to be vaguely right than exactly wrong.",
+   "unit": "text",
+   "how": "Carveth Read, Logic: Deductive and Inductive, ch. XXII § 1; first edition June 1898 (Grant Richards)",
+   "source": "https://www.gutenberg.org/cache/epub/18440/pg18440.txt",
+   "quote": "Even in reasoning upon some subjects, it is a mistake to aim at an unattainable precision. It is better to be vaguely right than exactly wrong."
+  },
+  "check.answers": {
+   "value": [
+    30.0,
+    2.0,
+    10.0,
+    -4.0,
+    95.4499736,
+    4.0,
+    0.2
+   ],
+   "unit": "",
+   "how": "Check Yourself 1, 2, 3, 4, 6, 7 (rate, ±)",
+   "brief": "30, 2, 10, −4, 95.4, 4.00, 0.20",
+   "agrees": true
+  }
+ }
+}

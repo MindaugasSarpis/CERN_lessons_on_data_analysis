@@ -1,0 +1,1415 @@
+{
+ "_about": {
+  "week": "P2 02-inside-a-computer",
+  "script": "figures/src/data2027/p2_02_inside_a_computer.py",
+  "files": {
+   "MasterclassData.root": "8694a2ed518472b02994629154de3077fdff4aef1065691fa13ae9f6b23b039b",
+   "D0_KPi.csv": "25c3c97299ea844f27308fde20a00ecaa87580868f3c767d7ade5621c1505136",
+   "LH000026730.csv": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071"
+  }
+ },
+ "rows": {
+  "value": 91583,
+  "unit": "rows",
+  "how": "data lines of D0_KPi.csv; = fEntries of DecayTree"
+ },
+ "values": {
+  "value": 366332,
+  "unit": "values",
+  "how": "rows x 4 columns"
+ },
+ "root_entries": {
+  "value": 91583,
+  "unit": "entries",
+  "how": "fEntries in the TTree header of DecayTree;3"
+ },
+ "root_branches": {
+  "value": 152,
+  "unit": "branches",
+  "how": "size of the TObjArray fBranches as ROOT wrote it in DecayTree;3 (fLeaves also 152); uproot 5.7.7 counts the same"
+ },
+ "root_branches_filled": {
+  "value": 4,
+  "unit": "branches",
+  "how": "branches that own baskets (TBasket keys)"
+ },
+ "root_branches_empty": {
+  "value": 148,
+  "unit": "branches",
+  "how": "declared minus filled"
+ },
+ "root_filled_branch_names": {
+  "value": [
+   "D0_MINIPCHI2",
+   "D0_MM",
+   "D0_PT",
+   "D0_TAU"
+  ],
+  "unit": "",
+  "how": "names of the TBasket keys"
+ },
+ "root_tree_cycles": {
+  "value": 3,
+  "unit": "copies",
+  "how": "TTree keys named DecayTree (cycles 1, 2, 3); sizes on disk [5620, 185, 5620] bytes"
+ },
+ "root_writer_version": {
+  "value": 53000,
+  "unit": "",
+  "how": "fVersion of the file header: ROOT 5.30/00"
+ },
+ "root_compress": {
+  "value": 1,
+  "unit": "",
+  "how": "fCompress of the file header (zlib, level 1)"
+ },
+ "root_first_bytes": {
+  "value": "root",
+  "unit": "",
+  "how": "the first four bytes of the file"
+ },
+ "tau_minus100_rows": {
+  "value": 49,
+  "unit": "rows",
+  "how": "rows whose TAU text is -100.0"
+ },
+ "tau_minus100_rows_float": {
+  "value": 49,
+  "unit": "rows",
+  "how": "float32 values of D0_TAU equal to -100"
+ },
+ "first_row_text": {
+  "value": "1880.649,3000.9534,0.00041271152,1299.1675",
+  "unit": "",
+  "how": "first data line of the CSV"
+ },
+ "header_text": {
+  "value": "M,PT,TAU,IPCHI2",
+  "unit": "",
+  "how": "first line of the CSV"
+ },
+ "csv_equals_root_text": {
+  "value": true,
+  "unit": "",
+  "how": "the CSV rebuilt from the ROOT baskets (str of each float32, root_to_csv.py's rule) equals the file byte for byte: all 366 332 values, row order"
+ },
+ "csv_bytes": {
+  "value": 3926142,
+  "unit": "bytes",
+  "how": "length of D0_KPi.csv"
+ },
+ "csv_line_ends": {
+  "value": 91584,
+  "unit": "LF",
+  "how": "count of 0x0A"
+ },
+ "csv_cr": {
+  "value": 0,
+  "unit": "CR",
+  "how": "count of 0x0D"
+ },
+ "csv_header_bytes": {
+  "value": 16,
+  "unit": "bytes",
+  "how": "header line with its line end"
+ },
+ "row_bytes_mean": {
+  "value": 42.87,
+  "unit": "bytes",
+  "how": "(file - header) / rows, line end included"
+ },
+ "row_bytes_min": {
+  "value": 32,
+  "unit": "bytes",
+  "how": "shortest data line + 1"
+ },
+ "row_bytes_max": {
+  "value": 48,
+  "unit": "bytes",
+  "how": "longest data line + 1"
+ },
+ "first_row_bytes": {
+  "value": 43,
+  "unit": "bytes",
+  "how": "first data line + line end"
+ },
+ "first_row_field_chars": {
+  "value": [
+   8,
+   9,
+   13,
+   9
+  ],
+  "unit": "characters",
+  "how": "M, PT, TAU, IPCHI2"
+ },
+ "first8_row_bytes": {
+  "value": [
+   43,
+   44,
+   43,
+   42,
+   40,
+   42,
+   43,
+   43
+  ],
+  "unit": "bytes",
+  "how": "first eight data lines, line end included"
+ },
+ "first8_running_sums": {
+  "value": [
+   43,
+   87,
+   130,
+   172,
+   212,
+   254,
+   297,
+   340
+  ],
+  "unit": "bytes",
+  "how": "running sums of the eight"
+ },
+ "eight_times_43": {
+  "value": 344,
+  "unit": "bytes",
+  "how": "8 x first row"
+ },
+ "M_text_length_counts": {
+  "value": {
+   "9": 80440,
+   "8": 9989,
+   "7": 1030,
+   "6": 124
+  },
+  "unit": "rows",
+  "how": "rows by the number of characters of M"
+ },
+ "predicted_text_bytes": {
+  "value": 3938069,
+  "unit": "bytes",
+  "how": "rows x 43 (the first row)"
+ },
+ "measured_vs_predicted_pct": {
+  "value": -0.3,
+  "unit": "%",
+  "how": "(measured - predicted) / predicted"
+ },
+ "predicted_float32_bytes": {
+  "value": 1465328,
+  "unit": "bytes",
+  "how": "rows x 4 values x 4 bytes"
+ },
+ "csv_gzip6_bytes": {
+  "value": 1742225,
+  "unit": "bytes",
+  "how": "gzip.compress(level 6, mtime 0, no file name)"
+ },
+ "csv_zipfile_bytes": {
+  "value": 1742325,
+  "unit": "bytes",
+  "how": "Python zipfile, ZIP_DEFLATED (level 6), one member D0_KPi.csv"
+ },
+ "root_bytes": {
+  "value": 1289541,
+  "unit": "bytes",
+  "how": "length of MasterclassData.root"
+ },
+ "root_column_bytes": {
+  "value": {
+   "D0_MM": 289317,
+   "D0_PT": 314364,
+   "D0_TAU": 327369,
+   "D0_MINIPCHI2": 342080
+  },
+  "unit": "bytes",
+  "how": "sum of Nbytes of each branch's TBasket keys (4 baskets each), as on disk"
+ },
+ "root_columns_total": {
+  "value": 1273130,
+  "unit": "bytes",
+  "how": "sum of the four; = fZipBytes 1273130 in the TTree header"
+ },
+ "root_description_bytes": {
+  "value": 16411,
+  "unit": "bytes",
+  "how": "file minus the baskets"
+ },
+ "root_description_parts": {
+  "value": {
+   "TFile MasterclassData.root": 414,
+   "TList StreamerInfo": 4472,
+   "TTree DecayTree": 11425,
+   "file header": 100
+  },
+  "unit": "bytes",
+  "how": "the non-basket bytes: file header, three TFile records (directory, keys list, free list), three cycles of the TTree header, StreamerInfo"
+ },
+ "root_uncompressed_values": {
+  "value": 1465328,
+  "unit": "bytes",
+  "how": "sum of ObjLen of the baskets"
+ },
+ "root_uncompressed_key_headers": {
+  "value": 1264,
+  "unit": "bytes",
+  "how": "sum of KeyLen of the baskets"
+ },
+ "root_uncompressed_total": {
+  "value": 1466592,
+  "unit": "bytes",
+  "how": "values + key headers; = fTotBytes 1466592 in the TTree header"
+ },
+ "root_column_share_pct": {
+  "value": {
+   "D0_MM": 79.0,
+   "D0_PT": 85.8,
+   "D0_TAU": 89.4,
+   "D0_MINIPCHI2": 93.4
+  },
+  "unit": "%",
+  "how": "on disk / 366 332"
+ },
+ "bytes_per_value": {
+  "value": {
+   "text": 10.72,
+   "text_gzip": 4.76,
+   "float32": 4.0,
+   "root": 3.52
+  },
+  "unit": "bytes",
+  "how": "size / 366 332 values"
+ },
+ "ratio_csv_root": {
+  "value": 3.045,
+  "unit": "",
+  "how": "csv / root"
+ },
+ "ratio_csv_gzip": {
+  "value": 2.254,
+  "unit": "",
+  "how": "csv / gzip"
+ },
+ "gzip_minus_float32": {
+  "value": 276897,
+  "unit": "bytes",
+  "how": "gzipped text - four float32 columns"
+ },
+ "mass0_text_hex": {
+  "value": "31 38 38 30 2E 36 34 39",
+  "unit": "",
+  "how": "the 8 bytes of '1880.649'"
+ },
+ "point_hex_value": {
+  "value": 46,
+  "unit": "",
+  "how": "2E = 2 x 16 + 14"
+ },
+ "mass0_float32_hex": {
+  "value": "44 EB 14 C5",
+  "unit": "",
+  "how": "big-endian bytes (as in the ROOT basket)"
+ },
+ "mass0_float32_bits": {
+  "value": "01000100 11101011 00010100 11000101",
+  "unit": "",
+  "how": "the 32 bits"
+ },
+ "mass0_stored_exact": {
+  "value": "15406277/8192",
+  "unit": "",
+  "how": "exact value of the float32 as a fraction"
+ },
+ "mass0_stored_decimal": {
+  "value": "1880.6490478515625",
+  "unit": "",
+  "how": "exact decimal"
+ },
+ "mass0_step": {
+  "value": 0.0001220703125,
+  "unit": "",
+  "how": "next float32 minus the stored value"
+ },
+ "mass0_littleendian_hex": {
+  "value": "C5 14 EB 44",
+  "unit": "",
+  "how": "the same float in little-endian order (x86, Apple silicon)"
+ },
+ "this_machine_byteorder": {
+  "value": "little",
+  "unit": "",
+  "how": "sys.byteorder"
+ },
+ "mass0_power_of_two": {
+  "value": 10,
+  "unit": "",
+  "how": "largest 2^k not above 1880.649"
+ },
+ "mass0_digits": {
+  "value": 1.8365713,
+  "unit": "",
+  "how": "1880.649 / 1024"
+ },
+ "mass0_mantissa_bits": {
+  "value": "11010110001010011000101",
+  "unit": "",
+  "how": "the 23 stored digit bits"
+ },
+ "mass0_binary_digits": {
+  "value": "1.11010110001010011000101",
+  "unit": "",
+  "how": "the 24 binary digits, leading 1 added"
+ },
+ "mass0_exponent_field": {
+  "value": "10001001",
+  "unit": "",
+  "how": "8 power bits; value 137 = 10 + 127"
+ },
+ "row0_float32_hex": {
+  "value": "44 EB 14 C5 45 3B 8F 41 39 D8 61 34 44 A2 65 5C",
+  "unit": "",
+  "how": "the first row, 16 bytes"
+ },
+ "tau0_text": {
+  "value": "0.00041271152",
+  "unit": "",
+  "how": "first row's TAU"
+ },
+ "tau0_sci": {
+  "value": 4.1271152,
+  "unit": "x 10^-4",
+  "how": "TAU x 10^4"
+ },
+ "mass0_decimal_sci": {
+  "value": 1.880649,
+  "unit": "x 10^3",
+  "how": "1880.649 / 1000"
+ },
+ "f32_0p1_hex": {
+  "value": "3D CC CC CD",
+  "unit": "",
+  "how": "struct.pack('>f', 0.1)"
+ },
+ "f32_0p1_exact": {
+  "value": "13421773/134217728",
+  "unit": "",
+  "how": "exact fraction"
+ },
+ "f32_0p1_decimal": {
+  "value": "0.100000001490116",
+  "unit": "",
+  "how": "15 digits"
+ },
+ "f32_0p1_exact_decimal": {
+  "value": "0.100000001490116119384765625",
+  "unit": "",
+  "how": "13421773 / 2^27, written out (checked below)"
+ },
+ "binary_digits_1p6": {
+  "value": "1.10011001100110011001100110011",
+  "unit": "",
+  "how": "1.6 in base 2, 30 digits"
+ },
+ "digit25_of_0p1": {
+  "value": 1,
+  "unit": "",
+  "how": "25th significant binary digit (1 means round up)"
+ },
+ "f32_0p1_cut_off_hex": {
+  "value": "3D CC CC CC",
+  "unit": "",
+  "how": "the float32 just below"
+ },
+ "f32_0p1_cut_off": {
+  "value": "0.099999994",
+  "unit": "",
+  "how": "its value"
+ },
+ "f32_0p1_step": {
+  "value": 7.450580596923828e-09,
+  "unit": "",
+  "how": "next float32 above minus stored"
+ },
+ "f32_0p1_power": {
+  "value": -4,
+  "unit": "",
+  "how": "0.1 = 1.6 x 2^-4"
+ },
+ "binary_0p1_running_sums": {
+  "value": [
+   0.0625,
+   0.09375,
+   0.09765625,
+   0.099609375
+  ],
+  "unit": "",
+  "how": "the 1-digits of 0.000110011: 1/16, 1/32, 1/256, 1/512, summed"
+ },
+ "f32_m100_hex": {
+  "value": "C2 C8 00 00",
+  "unit": "",
+  "how": "struct.pack('>f', -100.0)"
+ },
+ "f32_m100_exact": {
+  "value": true,
+  "unit": "",
+  "how": "stored exactly; 100 = 1.5625 x 2^6"
+ },
+ "f32_16777217_stored": {
+  "value": 16777216,
+  "unit": "",
+  "how": "float32(16777217)"
+ },
+ "f32_step_at_2p24": {
+  "value": 2.0,
+  "unit": "",
+  "how": "step above 16 777 216"
+ },
+ "f32_step_near_1": {
+  "value": 1.1920928955078125e-07,
+  "unit": "",
+  "how": "step above 1"
+ },
+ "two_pow_24": {
+  "value": 16777216,
+  "unit": "",
+  "how": "float32 keeps 24 binary digits"
+ },
+ "f32_decimal_digits": {
+  "value": 7.22,
+  "unit": "digits",
+  "how": "24 x log10(2)"
+ },
+ "f64_decimal_digits": {
+  "value": 15.95,
+  "unit": "digits",
+  "how": "53 x log10(2)"
+ },
+ "sum_0p1_0p2": {
+  "value": "0.30000000000000004",
+  "unit": "",
+  "how": "repr(0.1 + 0.2), 64-bit floats"
+ },
+ "M_min": {
+  "value": 1766.2095947265625,
+  "unit": "MeV/c^2",
+  "how": "smallest float32 of M"
+ },
+ "M_max": {
+  "value": 2453.658447265625,
+  "unit": "MeV/c^2",
+  "how": "largest float32 of M"
+ },
+ "M_mean": {
+  "value": 1864.1,
+  "unit": "MeV/c^2",
+  "how": "mean of M (float64 sum)"
+ },
+ "bits_for_rows": {
+  "value": 17,
+  "unit": "bits",
+  "how": "smallest k with 2^k >= 91 583"
+ },
+ "two_pow_16": {
+  "value": 65536,
+  "unit": "",
+  "how": ""
+ },
+ "two_pow_17": {
+  "value": 131072,
+  "unit": "",
+  "how": ""
+ },
+ "fixed_width_patterns": {
+  "value": {
+   "8": 256,
+   "16": 65536,
+   "32": 4294967296,
+   "64": 18446744073709551616
+  },
+  "unit": "",
+  "how": "2^k"
+ },
+ "two_pow_64_sci": {
+  "value": "1.84e+19",
+  "unit": "",
+  "how": ""
+ },
+ "y2038": {
+  "value": "2038-01-19 03:14:07 UTC",
+  "unit": "",
+  "how": "1970 + (2^31 - 1) s"
+ },
+ "add_7_1_in_4bits": {
+  "value": {
+   "bits": "1000",
+   "carry_out": false,
+   "carries": 3
+  },
+  "unit": "",
+  "how": "binary addition of fixed width"
+ },
+ "add_7_7_in_4bits": {
+  "value": {
+   "bits": "1110",
+   "carry_out": false,
+   "carries": 3
+  },
+  "unit": "",
+  "how": "binary addition of fixed width"
+ },
+ "add_15_1_in_4bits": {
+  "value": {
+   "bits": "0000",
+   "carry_out": true,
+   "carries": 4
+  },
+  "unit": "",
+  "how": "binary addition of fixed width"
+ },
+ "add_6_3_in_4bits": {
+  "value": {
+   "bits": "1001",
+   "carry_out": false,
+   "carries": 2
+  },
+  "unit": "",
+  "how": "binary addition of fixed width"
+ },
+ "add_9_9_in_4bits": {
+  "value": {
+   "bits": "0010",
+   "carry_out": true,
+   "carries": 2
+  },
+  "unit": "",
+  "how": "binary addition of fixed width"
+ },
+ "add_7_1_in_8bits": {
+  "value": {
+   "bits": "00001000",
+   "carry_out": false,
+   "carries": 3
+  },
+  "unit": "",
+  "how": "binary addition of fixed width"
+ },
+ "add_127_1_in_8bits": {
+  "value": {
+   "bits": "10000000",
+   "carry_out": false,
+   "carries": 7
+  },
+  "unit": "",
+  "how": "binary addition of fixed width"
+ },
+ "add_255_1_in_8bits": {
+  "value": {
+   "bits": "00000000",
+   "carry_out": true,
+   "carries": 8
+  },
+  "unit": "",
+  "how": "binary addition of fixed width"
+ },
+ "signed_127_plus_1": {
+  "value": -128,
+  "unit": "",
+  "how": "10000000 read as signed"
+ },
+ "xor_table": {
+  "value": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "unit": "",
+  "how": "00, 01, 10, 11"
+ },
+ "full_adder_1_1_1": {
+  "value": "11",
+  "unit": "",
+  "how": "carry, sum"
+ },
+ "ask_8bit_overflow_at_297": {
+  "value": 41,
+  "unit": "",
+  "how": "297 - 256"
+ },
+ "toy_cpu_instructions": {
+  "value": 8,
+  "unit": "",
+  "how": "one ADD per cell"
+ },
+ "toy_cpu_ticks": {
+  "value": 24,
+  "unit": "ticks",
+  "how": "8 x (fetch, decode, execute)"
+ },
+ "toy_cpu_time_1": {
+  "value": 24.0,
+  "unit": "s",
+  "how": "24 ticks at 1 per s"
+ },
+ "toy_cpu_time_1000": {
+  "value": 0.024,
+  "unit": "s",
+  "how": "24 ticks at 1000 per s"
+ },
+ "toy_cpu_time_1000000": {
+  "value": 2.4e-05,
+  "unit": "s",
+  "how": "24 ticks at 1 million per s"
+ },
+ "toy_cpu_time_3000000000": {
+  "value": 8e-09,
+  "unit": "s",
+  "how": "24 ticks at 3 billion per s"
+ },
+ "all_masses_ticks": {
+  "value": 274749,
+  "unit": "ticks",
+  "how": "91 583 x 3"
+ },
+ "all_masses_ms": {
+  "value": 0.0916,
+  "unit": "ms",
+  "how": "ticks / 3e9"
+ },
+ "tick_ns": {
+  "value": 0.333,
+  "unit": "ns",
+  "how": "1 / 3 GHz"
+ },
+ "light_per_tick_cm": {
+  "value": 9.99,
+  "unit": "cm",
+  "how": "c / 3 GHz; c from CODATA (below)"
+ },
+ "cells_first_masses": {
+  "value": [
+   "1880.649",
+   "1860.6599",
+   "1913.8755",
+   "1888.7571"
+  ],
+  "unit": "MeV/c^2",
+  "how": "M of rows 1-4"
+ },
+ "cell_of_mass_1000": {
+  "value": 3996,
+  "unit": "byte",
+  "how": "(1000 - 1) x 4"
+ },
+ "toy_cpu_cells": {
+  "value": 17,
+  "unit": "cells",
+  "how": "8 values, 8 ADD, 1 STOP"
+ },
+ "python_version": {
+  "value": "3.14.4",
+  "unit": "",
+  "how": "the interpreter that measured the sizes below"
+ },
+ "py_list_bytes": {
+  "value": 800984,
+  "unit": "bytes",
+  "how": "sys.getsizeof of the list built by [float(v) for v in column M]"
+ },
+ "py_float_bytes": {
+  "value": 24,
+  "unit": "bytes",
+  "how": "sys.getsizeof of one float"
+ },
+ "py_list_total": {
+  "value": 2998976,
+  "unit": "bytes",
+  "how": "sys.getsizeof(masses) + 91583 * sys.getsizeof(masses[0])"
+ },
+ "py_items_bytes": {
+  "value": 2197992,
+  "unit": "bytes",
+  "how": "91 583 x 24"
+ },
+ "py_bytes_per_mass": {
+  "value": 32.75,
+  "unit": "bytes",
+  "how": "total / rows"
+ },
+ "py_list_copy_bytes": {
+  "value": 732728,
+  "unit": "bytes",
+  "how": "list(masses)"
+ },
+ "py_array_d_bytes": {
+  "value": 732744,
+  "unit": "bytes",
+  "how": "array('d')"
+ },
+ "py_array_f_bytes": {
+  "value": 366412,
+  "unit": "bytes",
+  "how": "array('f')"
+ },
+ "by_hand_8": {
+  "value": 732664,
+  "unit": "bytes",
+  "how": "91 583 x 8"
+ },
+ "by_hand_4": {
+  "value": 366332,
+  "unit": "bytes",
+  "how": "x 4"
+ },
+ "list_vs_hand": {
+  "value": 4.09,
+  "unit": "",
+  "how": "measured / by hand"
+ },
+ "list_vs_float32": {
+  "value": 8.19,
+  "unit": "",
+  "how": "list / 366 332"
+ },
+ "list_vs_root": {
+  "value": 2.33,
+  "unit": "",
+  "how": "list / ROOT file"
+ },
+ "py_million_floats_list": {
+  "value": 32448728,
+  "unit": "bytes",
+  "how": "list of 10^6 floats by a comprehension + 10^6 x 24 (MCQ 6)"
+ },
+ "mcq4_bytes": {
+  "value": 40000000,
+  "unit": "bytes",
+  "how": "2 000 000 rows x 5 x 4"
+ },
+ "tr_ratio": {
+  "value": 90434783.0,
+  "unit": "",
+  "how": "208e9 / 2300"
+ },
+ "tr_tenfold_steps": {
+  "value": 7.96,
+  "unit": "",
+  "how": "log10 of the ratio"
+ },
+ "tr_doublings": {
+  "value": 26.43,
+  "unit": "",
+  "how": "log2 of the ratio"
+ },
+ "two_pow_26": {
+  "value": 67108864,
+  "unit": "",
+  "how": ""
+ },
+ "two_pow_27": {
+  "value": 134217728,
+  "unit": "",
+  "how": ""
+ },
+ "tr_2300_x_2p26": {
+  "value": 154350387200,
+  "unit": "",
+  "how": ""
+ },
+ "tr_2300_x_2p27": {
+  "value": 308700774400,
+  "unit": "",
+  "how": ""
+ },
+ "tr_years": {
+  "value": 53,
+  "unit": "years",
+  "how": "2024 - 1971"
+ },
+ "tr_years_per_doubling": {
+  "value": 2.01,
+  "unit": "years",
+  "how": "53 / log2(ratio)"
+ },
+ "tr_years_per_26": {
+  "value": 2.04,
+  "unit": "years",
+  "how": "53 / 26 (slide 43)"
+ },
+ "tr_pentium_over_4004": {
+  "value": 1347.8,
+  "unit": "",
+  "how": "3.1e6 / 2300"
+ },
+ "tr_pentium_tenfold": {
+  "value": 3.13,
+  "unit": "",
+  "how": "log10"
+ },
+ "tr_core2_share_of_axis_pct": {
+  "value": 0.132,
+  "unit": "%",
+  "how": "291e6 / 220e9"
+ },
+ "tr_points_below_1pct_of_axis": {
+  "value": 6,
+  "unit": "points",
+  "how": "counts under 2.2 billion on an axis to 220 billion"
+ },
+ "tr_b200_per_die": {
+  "value": 104000000000,
+  "unit": "",
+  "how": "208e9 / 2"
+ },
+ "human_seconds": {
+  "value": {
+   "Registers": 1.0,
+   "Cache": 10.0,
+   "RAM": 333.3,
+   "SSD": 333333.3,
+   "Hard disk": 33333333.3
+  },
+  "unit": "s",
+  "how": "time x (1 s / 0.3 ns)"
+ },
+ "human_ram_min": {
+  "value": 5.56,
+  "unit": "min",
+  "how": ""
+ },
+ "human_ssd_days": {
+  "value": 3.86,
+  "unit": "days",
+  "how": ""
+ },
+ "human_disk_years": {
+  "value": 1.06,
+  "unit": "years",
+  "how": "Julian years"
+ },
+ "human_network_years": {
+  "value": 4.86,
+  "unit": "years",
+  "how": "46 ms x K"
+ },
+ "human_tape_120s_years": {
+  "value": 12675.0,
+  "unit": "years",
+  "how": "120 s x K (the brief's 2 min)"
+ },
+ "human_tape_120s_seconds": {
+  "value": "4.00e+11",
+  "unit": "s",
+  "how": ""
+ },
+ "tape_avg_tb": {
+  "value": 16.67,
+  "unit": "TB",
+  "how": "1 EB / 60 000 tapes"
+ },
+ "root_copies_in_1EB": {
+  "value": "7.755e+11",
+  "unit": "copies",
+  "how": "1e18 / 1 289 541"
+ },
+ "mb_csv": {
+  "value": 3.93,
+  "unit": "MB",
+  "how": ""
+ },
+ "mb_gzip": {
+  "value": 1.74,
+  "unit": "MB",
+  "how": ""
+ },
+ "mb_root": {
+  "value": 1.29,
+  "unit": "MB",
+  "how": ""
+ },
+ "mb_list": {
+  "value": 3.0,
+  "unit": "MB",
+  "how": ""
+ },
+ "mib": {
+  "value": 1048576,
+  "unit": "bytes",
+  "how": "1 MiB"
+ },
+ "estimate_9e4_x_4e1": {
+  "value": 3600000,
+  "unit": "bytes",
+  "how": "9 x 10^4 x 4 x 10^1"
+ },
+ "billion_rows_text_gb": {
+  "value": 43.0,
+  "unit": "GB",
+  "how": "10^9 x 43"
+ },
+ "billion_rows_float32_gb": {
+  "value": 16.0,
+  "unit": "GB",
+  "how": "10^9 x 16"
+ },
+ "sem_first5_bytes": {
+  "value": 228,
+  "unit": "bytes",
+  "how": "header + 5 rows, LF"
+ },
+ "sem_first5_bytes_crlf": {
+  "value": 234,
+  "unit": "bytes",
+  "how": "CRLF: one byte more per line"
+ },
+ "sem_first5_zip": {
+  "value": 264,
+  "unit": "bytes",
+  "how": "Python zipfile"
+ },
+ "sem_first5_mean_row": {
+  "value": 42.4,
+  "unit": "bytes",
+  "how": ""
+ },
+ "sem_scaled_all_rows": {
+  "value": 3883119,
+  "unit": "bytes",
+  "how": "91 583 x 42.4"
+ },
+ "sem_zip_wins_from_rows": {
+  "value": 7,
+  "unit": "rows",
+  "how": "smallest n whose zip (Python zipfile, name d0_first5.csv) is smaller than the text"
+ },
+ "ghcn_bytes": {
+  "value": 6119696,
+  "unit": "bytes",
+  "how": "length of LH000026730.csv (copy of 17 Dec 2026)"
+ },
+ "ghcn_rows": {
+  "value": 51041,
+  "unit": "rows",
+  "how": "data lines"
+ },
+ "ghcn_columns": {
+  "value": 16,
+  "unit": "columns",
+  "how": "header fields"
+ },
+ "ghcn_header_bytes": {
+  "value": 184,
+  "unit": "bytes",
+  "how": "header + line end"
+ },
+ "ghcn_first3_row_bytes": {
+  "value": [
+   100,
+   100,
+   100
+  ],
+  "unit": "bytes",
+  "how": ""
+ },
+ "ghcn_first_date": {
+  "value": "1881-01-01",
+  "unit": "",
+  "how": ""
+ },
+ "ghcn_last_date": {
+  "value": "2025-08-24",
+  "unit": "",
+  "how": ""
+ },
+ "ghcn_mean_row": {
+  "value": 119.89,
+  "unit": "bytes",
+  "how": ""
+ },
+ "ghcn_predicted_100": {
+  "value": 5104100,
+  "unit": "bytes",
+  "how": "rows x 100"
+ },
+ "ghcn_pred_vs_measured_pct": {
+  "value": 19.9,
+  "unit": "%",
+  "how": ""
+ },
+ "ghcn_last_year_row_range": {
+  "value": [
+   89,
+   138
+  ],
+  "unit": "bytes",
+  "how": "rows of 2025"
+ },
+ "ghcn_last_365_row_range": {
+  "value": [
+   89,
+   138
+  ],
+  "unit": "bytes",
+  "how": ""
+ },
+ "ghcn_zip": {
+  "value": 573791,
+  "unit": "bytes",
+  "how": "Python zipfile"
+ },
+ "ghcn_zip_ratio": {
+  "value": 10.67,
+  "unit": "",
+  "how": ""
+ },
+ "ghcn_repeated_bytes_per_row": {
+  "value": 53,
+  "unit": "bytes",
+  "how": "the quoted STATION, LATITUDE, LONGITUDE, ELEVATION, NAME, each with its comma, checked identical in every row"
+ },
+ "feynman_quote": {
+  "value": "What I cannot create, I do not understand.",
+  "unit": "",
+  "how": "published",
+  "source": "https://digital.archives.caltech.edu/ark:77914/66pfxf",
+  "quote": "Caltech Archives, image 1.10-29, 'Richard Feynman's blackboard at time of his death', Dates 1988; the photograph reads 'What I cannot create, I do not understand.'",
+  "read": "2026-12-17"
+ },
+ "record401_licence": {
+  "value": "CC0 1.0",
+  "unit": "",
+  "how": "published",
+  "source": "http://web.archive.org/web/20260211035729/http://opendata.cern.ch/record/401",
+  "quote": "These open data are released under the Creative Commons Zero v1.0 Universal license. (Wayback copy of 11 Feb 2026; opendata.cern.ch answered 504 on 17 Dec 2026)",
+  "read": "2026-12-17"
+ },
+ "record401_events": {
+  "value": 53948,
+  "unit": "events",
+  "how": "published",
+  "source": "http://web.archive.org/web/20260211035729/http://opendata.cern.ch/record/401",
+  "quote": "Dataset characteristics 53948 events. 1 file. 1.2 MiB in total.",
+  "read": "2026-12-17"
+ },
+ "record401_size": {
+  "value": 1289541,
+  "unit": "bytes",
+  "how": "published",
+  "source": "http://web.archive.org/web/20260211035729/http://opendata.cern.ch/record/401",
+  "quote": "data-size=\"1289541\"",
+  "read": "2026-12-17"
+ },
+ "record401_cite_year": {
+  "value": 2014,
+  "unit": "",
+  "how": "published",
+  "source": "http://web.archive.org/web/20260211035729/http://opendata.cern.ch/record/401",
+  "quote": "Cite as: LHCb collaboration (2014). LHCb event file for real measurement.",
+  "read": "2026-12-17"
+ },
+ "cern_exabyte": {
+  "value": 1e+18,
+  "unit": "bytes",
+  "how": "published",
+  "source": "https://home.cern/news/news/computing/cern-hits-one-exabyte-stored-experimental-data-lhc",
+  "quote": "One exabyte of experimental data has now been gathered from the Large Hadron Collider (LHC) ... Written by: Rory Harris — 17 December, 2025",
+  "read": "2026-12-17"
+ },
+ "cern_tapes": {
+  "value": 60000,
+  "unit": "tapes",
+  "how": "published",
+  "source": "https://home.cern/news/news/computing/cern-hits-one-exabyte-stored-experimental-data-lhc",
+  "quote": "the exabyte of LHC data that currently takes up 60 thousand tapes",
+  "read": "2026-12-17"
+ },
+ "cern_mostly_tape": {
+  "value": "most",
+  "unit": "",
+  "how": "published",
+  "source": "https://home.cern/news/news/computing/cern-hits-one-exabyte-stored-experimental-data-lhc",
+  "quote": "Most of the data is stored using magnetic tape",
+  "read": "2026-12-17"
+ },
+ "cta_holds_eb": {
+  "value": 1.4,
+  "unit": "EB",
+  "how": "published",
+  "source": "https://indico.cern.ch/event/1526482/contributions/7027775/attachments/3267151/5835421/",
+  "quote": "CERN Tape Archive holds over 1.4 EB of precious physics experiment data. (V. Bahyl, poster, SC4RC 2026)",
+  "read": "2026-12-17"
+ },
+ "cta_media_mix": {
+  "value": "3592JF 450 PB, 3592JE 150 PB, 3592JD 210 PB, LTO-9 758 PB, LTO-8 17 PB, LTO-7M 40 PB",
+  "unit": "",
+  "how": "published",
+  "source": "https://indico.cern.ch/event/1526482/contributions/7027775/attachments/3267151/5835421/",
+  "quote": "450 PB on 3592JF, 150 PB on 3592JE, 210 PB on 3592JD ... 758 PB on LTO-9, 17 PB on LTO-8, 40 PB on LTO-7M",
+  "read": "2026-12-17"
+ },
+ "cartridge_3592JF_native": {
+  "value": 50,
+  "unit": "TB",
+  "how": "published",
+  "source": "https://indico.in2p3.fr/event/39256/contributions/173542/attachments/102338/159134/TS1170_Performance_Position_Paper_09May2023.pdf",
+  "quote": "The IBM TS1170 tape drive supports a new generation of data cartridge (JF media) that offers a native capacity of 50TB",
+  "read": "2026-12-17"
+ },
+ "cartridge_LTO9_native": {
+  "value": 18,
+  "unit": "TB",
+  "how": "published",
+  "source": "https://www.ibm.com/products/lto-9-tape-media",
+  "quote": "LTO-9 18 TB Native 45 TB with 2:5:1 data compression",
+  "read": "2026-12-17"
+ },
+ "tape_first_byte": {
+  "value": "a few minutes",
+  "unit": "",
+  "how": "published",
+  "source": "https://indico.cern.ch/event/1075584/contributions/4659579/attachments/2378870/4064239/CTA_ArchivalStorageForScientificComputing_MichaelDavis.pdf",
+  "quote": "Latency to first byte: A few minutes (tape) / 5–10 milliseconds (disk); Average positioning time 30 seconds (610 m @ 12 m/s). M. Davis, CERN IT, CS3, 26 January 2022",
+  "read": "2026-12-17"
+ },
+ "cta_home": {
+  "value": "https://cta.web.cern.ch/",
+  "unit": "",
+  "how": "published",
+  "source": "https://cta.web.cern.ch/",
+  "quote": "The CERN Tape Archive (CTA) is the archival storage system for the custodial copy of all physics data at CERN.",
+  "read": "2026-12-17"
+ },
+ "timepix4_pixels": {
+  "value": [
+   448,
+   512
+  ],
+  "unit": "pixels",
+  "how": "published",
+  "source": "https://medipix.web.cern.ch/medipix4",
+  "quote": "The chip consists of a 448 × 512 pixel matrix with a 55 μm pitch, covering an active area of roughly 7 cm².",
+  "read": "2026-12-17"
+ },
+ "timepix4_pitch": {
+  "value": 55,
+  "unit": "µm",
+  "how": "published",
+  "source": "https://medipix.web.cern.ch/medipix4",
+  "quote": "Pixel size 55μm x 55μm",
+  "read": "2026-12-17"
+ },
+ "timepix4_area": {
+  "value": 6.94,
+  "unit": "cm²",
+  "how": "published",
+  "source": "https://medipix.web.cern.ch/medipix4",
+  "quote": "Sensitive area 6.94 cm 2 (the same page also writes 6.93 cm2 and 'roughly 7 cm²')",
+  "read": "2026-12-17"
+ },
+ "timepix4_process": {
+  "value": 65,
+  "unit": "nm",
+  "how": "published",
+  "source": "https://medipix.web.cern.ch/medipix4",
+  "quote": "CMOS technology 65nm",
+  "read": "2026-12-17"
+ },
+ "m2pro_cores": {
+  "value": {
+   "cpu": 12,
+   "gpu": 19
+  },
+  "unit": "cores",
+  "how": "published",
+  "source": "https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/",
+  "quote": "M2 Pro scales up the architecture of M2 to deliver an up to 12-core CPU and up to 19-core GPU",
+  "read": "2026-12-17"
+ },
+ "m2pro_clock": {
+  "value": "not published by Apple",
+  "unit": "",
+  "how": "published",
+  "source": "https://en.wikipedia.org/wiki/Apple_M2",
+  "quote": "Max. CPU clock rate 3.49 GHz [1] [failed verification] (Wikipedia; Apple's newsroom page gives no clock rate)",
+  "read": "2026-12-17"
+ },
+ "speed_of_light": {
+  "value": 299792458,
+  "unit": "m/s",
+  "how": "published",
+  "source": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+  "quote": "speed of light in vacuum Numerical value 299 792 458 m s-1 Standard uncertainty (exact)",
+  "read": "2026-12-17"
+ },
+ "latency_ram": {
+  "value": 1e-07,
+  "unit": "s",
+  "how": "published",
+  "source": "https://gist.github.com/jboner/2841832",
+  "quote": "Main memory reference 100 ns",
+  "read": "2026-12-17"
+ },
+ "latency_l1": {
+  "value": 5e-10,
+  "unit": "s",
+  "how": "published",
+  "source": "https://gist.github.com/jboner/2841832",
+  "quote": "L1 cache reference 0.5 ns",
+  "read": "2026-12-17"
+ },
+ "latency_ssd": {
+  "value": 0.00015,
+  "unit": "s",
+  "how": "published",
+  "source": "https://gist.github.com/jboner/2841832",
+  "quote": "Read 4K randomly from SSD* 150,000 ns 150 us",
+  "read": "2026-12-17"
+ },
+ "latency_disk": {
+  "value": 0.01,
+  "unit": "s",
+  "how": "published",
+  "source": "https://gist.github.com/jboner/2841832",
+  "quote": "Disk seek 10,000,000 ns 10,000 us 10 ms",
+  "read": "2026-12-17"
+ },
+ "and_gate_transistors": {
+  "value": 6,
+  "unit": "transistors",
+  "how": "published",
+  "source": "videos/manifest.toml (Laptop_CPU_Teardown.mp4)",
+  "quote": "6 transistors wired into an AND gate, 650 of 16 billion",
+  "read": "2026-12-17"
+ },
+ "circuitverse_licence": {
+  "value": "MIT",
+  "unit": "",
+  "how": "published",
+  "source": "https://github.com/CircuitVerse/CircuitVerse",
+  "quote": "This project is licensed under the MIT License.",
+  "read": "2026-12-17"
+ },
+ "falstad_licence": {
+  "value": "GPL-2.0",
+  "unit": "",
+  "how": "published",
+  "source": "https://github.com/sharpie7/circuitjs1",
+  "quote": "GPL-2.0 license (CircuitJS1, the JavaScript version of falstad.com/circuit)",
+  "read": "2026-12-17"
+ },
+ "hexeditor_id": {
+  "value": "ms-vscode.hexeditor",
+  "unit": "",
+  "how": "published",
+  "source": "https://marketplace.visualstudio.com/items?itemName=ms-vscode.hexeditor",
+  "quote": "Hex Editor Microsoft microsoft.com | 7,638,578 installs | Free",
+  "read": "2026-12-17"
+ },
+ "libreoffice_version": {
+  "value": "26.8.3",
+  "unit": "",
+  "how": "published",
+  "source": "https://www.libreoffice.org/download/download-libreoffice/",
+  "quote": "Download LibreOffice 26.8.3 ... Windows (x86-64) ... Windows (ARM64) ... macOS (Apple Silicon) ... macOS (Intel)",
+  "read": "2026-12-17"
+ },
+ "ghcn_citation": {
+  "value": "Menne et al. (2012), doi:10.7289/V5D21VHZ",
+  "unit": "",
+  "how": "published",
+  "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html",
+  "quote": "Cite as: Menne, Matthew J., Imke Durre, ... (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. ... doi:10.7289/V5D21VHZ",
+  "read": "2026-12-17"
+ },
+ "ghcn_fees": {
+  "value": "In most cases, electronic downloads of the data are free.",
+  "unit": "",
+  "how": "published",
+  "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html",
+  "quote": "Fees In most cases, electronic downloads of the data are free.",
+  "read": "2026-12-17"
+ },
+ "chip_intel_4004": {
+  "value": 2300,
+  "unit": "transistors",
+  "how": "published",
+  "year": 1971,
+  "source": "https://www.computerhistory.org/revolution/digital-logic/12/285",
+  "quote": "squeeze the 4004 microprocessor's 2,300 transistors onto a single chip",
+  "read": "2026-12-17"
+ },
+ "chip_intel_8086": {
+  "value": 29000,
+  "unit": "transistors",
+  "how": "published",
+  "year": 1978,
+  "source": "https://en.wikipedia.org/wiki/Transistor_count",
+  "quote": "Intel 8086 (16-bit, 40-pin) 29,000 1978 Intel",
+  "read": "2026-12-17"
+ },
+ "chip_intel_80386": {
+  "value": 275000,
+  "unit": "transistors",
+  "how": "published",
+  "year": 1985,
+  "source": "https://en.wikipedia.org/wiki/Transistor_count",
+  "quote": "Intel 80386 (32-bit, 132-pin; no cache) 275,000 1985 Intel",
+  "read": "2026-12-17"
+ },
+ "chip_intel_pentium": {
+  "value": 3100000,
+  "unit": "transistors",
+  "how": "published",
+  "year": 1993,
+  "source": "https://en.wikipedia.org/wiki/Transistor_count",
+  "quote": "Pentium (32-bit, 16 KB of caches) 3,100,000 1993 Intel",
+  "read": "2026-12-17"
+ },
+ "chip_intel_pentium_4": {
+  "value": 42000000,
+  "unit": "transistors",
+  "how": "published",
+  "year": 2000,
+  "source": "https://en.wikipedia.org/wiki/Transistor_count",
+  "quote": "Pentium 4 Willamette (32-bit, large cache) 42,000,000 2000 Intel",
+  "read": "2026-12-17"
+ },
+ "chip_intel_core_2_duo": {
+  "value": 291000000,
+  "unit": "transistors",
+  "how": "published",
+  "year": 2006,
+  "source": "https://en.wikipedia.org/wiki/Transistor_count",
+  "quote": "Core 2 Duo Conroe (dual-core 64-bit, large caches) 291,000,000 2006 Intel",
+  "read": "2026-12-17"
+ },
+ "chip_nvidia_h100": {
+  "value": 80000000000,
+  "unit": "transistors",
+  "how": "published",
+  "year": 2022,
+  "source": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing",
+  "quote": "the NVIDIA H100, packed with 80 billion transistors",
+  "read": "2026-12-17"
+ },
+ "chip_apple_m2_pro": {
+  "value": 40000000000,
+  "unit": "transistors",
+  "how": "published",
+  "year": 2023,
+  "source": "https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/",
+  "quote": "M2 Pro consists of 40 billion transistors",
+  "read": "2026-12-17"
+ },
+ "chip_nvidia_b200": {
+  "value": 208000000000,
+  "unit": "transistors",
+  "how": "published",
+  "year": 2024,
+  "source": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+  "quote": "NVIDIA Blackwell-architecture GPUs pack 208 billion transistors ... All NVIDIA Blackwell products feature two reticle-limited dies",
+  "read": "2026-12-17"
+ }
+}

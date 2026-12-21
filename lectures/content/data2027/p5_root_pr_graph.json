@@ -1,0 +1,88 @@
+{
+ "master_from": "e9d8214",
+ "commits_between_on_master": 54,
+ "master_parent_of_squash": "25e9e46",
+ "squash": "cc20cb7",
+ "branch": [
+  {
+   "id": "bb5f057",
+   "parents": [
+    "e9d8214"
+   ],
+   "author": "Robert Hatcher",
+   "author_utc": "2026-12-11 20:18",
+   "committer_utc": "2026-12-11 20:18",
+   "subject": "TTimeStamp: fix year-2038 overflow",
+   "tree": "fa48fddd54"
+  },
+  {
+   "id": "a75463c",
+   "parents": [
+    "bb5f057"
+   ],
+   "author": "Robert Hatcher",
+   "author_utc": "2026-12-11 20:52",
+   "committer_utc": "2026-12-11 20:52",
+   "subject": "TTimeStamp: fix leap days before 1970",
+   "tree": "9196fe13f9"
+  },
+  {
+   "id": "b70138c",
+   "parents": [
+    "a75463c"
+   ],
+   "author": "Robert Hatcher",
+   "author_utc": "2026-12-11 21:06",
+   "committer_utc": "2026-12-11 21:06",
+   "subject": "TTimeStamp: fix spurious \"mktime returned -1\"",
+   "tree": "135c1f6bd7"
+  },
+  {
+   "id": "138c42e",
+   "parents": [
+    "b70138c"
+   ],
+   "author": "Robert Hatcher",
+   "author_utc": "2026-12-14 15:51",
+   "committer_utc": "2026-12-14 15:51",
+   "subject": "add unit tests",
+   "tree": "67b2772464"
+  },
+  {
+   "id": "0769ce4",
+   "parents": [
+    "138c42e"
+   ],
+   "author": "Robert Hatcher",
+   "author_utc": "2026-12-14 16:12",
+   "committer_utc": "2026-12-14 16:12",
+   "subject": "spline long line",
+   "tree": "a0c3c7e6c6"
+  },
+  {
+   "id": "f8dd03b",
+   "parents": [
+    "138c42e"
+   ],
+   "author": "Robert Hatcher",
+   "author_utc": "2026-12-14 16:12",
+   "committer_utc": "2026-12-14 16:25",
+   "subject": "split long line",
+   "tree": "a0c3c7e6c6"
+  },
+  {
+   "id": "2e0f1ad",
+   "parents": [
+    "f8dd03b",
+    "0769ce4"
+   ],
+   "author": "Robert Hatcher",
+   "author_utc": "2026-12-14 16:28",
+   "committer_utc": "2026-12-14 16:28",
+   "subject": "update commit message Merge branch 'rhatcher/fix_year_2038' of github.com:nusense/root into rhatcher/fix_year_2038",
+   "tree": "a0c3c7e6c6"
+  }
+ ],
+ "fork_branch": "nusense:rhatcher/fix_year_2038",
+ "pull_request": 24588
+}

@@ -1,0 +1,59 @@
+{
+ "chips": [
+  {
+   "name": "Intel 4004",
+   "year": 1971,
+   "transistors": 2300,
+   "source": "https://www.computerhistory.org/revolution/digital-logic/12/285"
+  },
+  {
+   "name": "Intel 8086",
+   "year": 1978,
+   "transistors": 29000,
+   "source": "https://en.wikipedia.org/wiki/Transistor_count"
+  },
+  {
+   "name": "Intel 80386",
+   "year": 1985,
+   "transistors": 275000,
+   "source": "https://en.wikipedia.org/wiki/Transistor_count"
+  },
+  {
+   "name": "Intel Pentium",
+   "year": 1993,
+   "transistors": 3100000,
+   "source": "https://en.wikipedia.org/wiki/Transistor_count"
+  },
+  {
+   "name": "Intel Pentium 4",
+   "year": 2000,
+   "transistors": 42000000,
+   "source": "https://en.wikipedia.org/wiki/Transistor_count"
+  },
+  {
+   "name": "Intel Core 2 Duo",
+   "year": 2006,
+   "transistors": 291000000,
+   "source": "https://en.wikipedia.org/wiki/Transistor_count"
+  },
+  {
+   "name": "Nvidia H100",
+   "year": 2022,
+   "transistors": 80000000000,
+   "source": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing"
+  },
+  {
+   "name": "Apple M2 Pro",
+   "year": 2023,
+   "transistors": 40000000000,
+   "source": "https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/"
+  },
+  {
+   "name": "Nvidia B200 (two dies)",
+   "year": 2024,
+   "transistors": 208000000000,
+   "source": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+   "dies": 2
+  }
+ ]
+}

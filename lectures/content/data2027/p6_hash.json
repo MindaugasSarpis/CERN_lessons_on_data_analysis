@@ -1,0 +1,452 @@
+{
+ "absent_sum": 599,
+ "ids": [
+  {
+   "id": "LH000026502",
+   "name": "PALANGA",
+   "sum": 595
+  },
+  {
+   "id": "LH000026507",
+   "name": "VEJAYCHAY",
+   "sum": 600
+  },
+  {
+   "id": "LH000026509",
+   "name": "KLAIPEDA",
+   "sum": 602
+  },
+  {
+   "id": "LH000026515",
+   "name": "TELCHAJ",
+   "sum": 599
+  },
+  {
+   "id": "LH000026518",
+   "name": "LAUKUVA",
+   "sum": 602
+  },
+  {
+   "id": "LH000026524",
+   "name": "SIAULIAI",
+   "sum": 599
+  },
+  {
+   "id": "LH000026529",
+   "name": "PANEVEZYS",
+   "sum": 604
+  },
+  {
+   "id": "LH000026531",
+   "name": "BIRZAI",
+   "sum": 597
+  },
+  {
+   "id": "LH000026547",
+   "name": "DUKSTAS",
+   "sum": 604
+  },
+  {
+   "id": "LH000026600",
+   "name": "SILUTE",
+   "sum": 594
+  },
+  {
+   "id": "LH000026603",
+   "name": "NIDA",
+   "sum": 597
+  },
+  {
+   "id": "LH000026614",
+   "name": "SOVETSK",
+   "sum": 599
+  },
+  {
+   "id": "LH000026615",
+   "name": "TAURAGE",
+   "sum": 600
+  },
+  {
+   "id": "LH000026620",
+   "name": "DOTNUVA",
+   "sum": 596
+  },
+  {
+   "id": "LH000026621",
+   "name": "RASEINIAI",
+   "sum": 597
+  },
+  {
+   "id": "LH000026629",
+   "name": "KAUNAS",
+   "sum": 605
+  },
+  {
+   "id": "LH000026633",
+   "name": "UTENA",
+   "sum": 600
+  },
+  {
+   "id": "LH000026634",
+   "name": "UKMERGE",
+   "sum": 601
+  },
+  {
+   "id": "LH000026713",
+   "name": "KYBARTAI",
+   "sum": 599
+  },
+  {
+   "id": "LH000026728",
+   "name": "LAZDIJAI",
+   "sum": 605
+  },
+  {
+   "id": "LH000026730",
+   "name": "VILNIUS",
+   "sum": 598
+  },
+  {
+   "id": "LH000026737",
+   "name": "VARENA",
+   "sum": 605
+  }
+ ],
+ "lookups": {
+  "VARENA": "LH000026737",
+  "VILNIUS": "LH000026730",
+  "not a station": "LH000026731"
+ },
+ "scan": {
+  "VARENA": 22,
+  "VILNIUS": 21,
+  "mean": 11.5,
+  "not a station": 22
+ },
+ "tables": {
+  "16": {
+   "VARENA": [
+    13,
+    3
+   ],
+   "VILNIUS": [
+    6,
+    1
+   ],
+   "absent": [
+    7,
+    4
+   ],
+   "buckets": {
+    "0": [],
+    "1": [],
+    "10": [
+     "KLAIPEDA",
+     "LAUKUVA"
+    ],
+    "11": [],
+    "12": [
+     "PANEVEZYS",
+     "DUKSTAS"
+    ],
+    "13": [
+     "KAUNAS",
+     "LAZDIJAI",
+     "VARENA"
+    ],
+    "14": [],
+    "15": [],
+    "2": [
+     "SILUTE"
+    ],
+    "3": [
+     "PALANGA"
+    ],
+    "4": [
+     "DOTNUVA"
+    ],
+    "5": [
+     "BIRZAI",
+     "NIDA",
+     "RASEINIAI"
+    ],
+    "6": [
+     "VILNIUS"
+    ],
+    "7": [
+     "TELCHAJ",
+     "SIAULIAI",
+     "SOVETSK",
+     "KYBARTAI"
+    ],
+    "8": [
+     "VEJAYCHAY",
+     "TAURAGE",
+     "UTENA"
+    ],
+    "9": [
+     "UKMERGE"
+    ]
+   },
+   "empty": [
+    0,
+    1,
+    11,
+    14,
+    15
+   ],
+   "mean_comparisons": 1.8,
+   "sizes_in_use": [
+    1,
+    1,
+    1,
+    3,
+    1,
+    4,
+    3,
+    1,
+    2,
+    2,
+    3
+   ]
+  },
+  "32": {
+   "VARENA": [
+    29,
+    3
+   ],
+   "VILNIUS": [
+    22,
+    1
+   ],
+   "absent": [
+    23,
+    4
+   ],
+   "buckets": {
+    "0": [],
+    "1": [],
+    "10": [],
+    "11": [],
+    "12": [],
+    "13": [],
+    "14": [],
+    "15": [],
+    "16": [],
+    "17": [],
+    "18": [
+     "SILUTE"
+    ],
+    "19": [
+     "PALANGA"
+    ],
+    "2": [],
+    "20": [
+     "DOTNUVA"
+    ],
+    "21": [
+     "BIRZAI",
+     "NIDA",
+     "RASEINIAI"
+    ],
+    "22": [
+     "VILNIUS"
+    ],
+    "23": [
+     "TELCHAJ",
+     "SIAULIAI",
+     "SOVETSK",
+     "KYBARTAI"
+    ],
+    "24": [
+     "VEJAYCHAY",
+     "TAURAGE",
+     "UTENA"
+    ],
+    "25": [
+     "UKMERGE"
+    ],
+    "26": [
+     "KLAIPEDA",
+     "LAUKUVA"
+    ],
+    "27": [],
+    "28": [
+     "PANEVEZYS",
+     "DUKSTAS"
+    ],
+    "29": [
+     "KAUNAS",
+     "LAZDIJAI",
+     "VARENA"
+    ],
+    "3": [],
+    "30": [],
+    "31": [],
+    "4": [],
+    "5": [],
+    "6": [],
+    "7": [],
+    "8": [],
+    "9": []
+   },
+   "empty": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    27,
+    30,
+    31
+   ],
+   "mean_comparisons": 1.8,
+   "sizes_in_use": [
+    1,
+    1,
+    1,
+    3,
+    1,
+    4,
+    3,
+    1,
+    2,
+    2,
+    3
+   ]
+  },
+  "4": {
+   "VARENA": [
+    1,
+    7
+   ],
+   "VILNIUS": [
+    2,
+    4
+   ],
+   "absent": [
+    3,
+    5
+   ],
+   "buckets": {
+    "0": [
+     "VEJAYCHAY",
+     "PANEVEZYS",
+     "DUKSTAS",
+     "TAURAGE",
+     "DOTNUVA",
+     "UTENA"
+    ],
+    "1": [
+     "BIRZAI",
+     "NIDA",
+     "RASEINIAI",
+     "KAUNAS",
+     "UKMERGE",
+     "LAZDIJAI",
+     "VARENA"
+    ],
+    "2": [
+     "KLAIPEDA",
+     "LAUKUVA",
+     "SILUTE",
+     "VILNIUS"
+    ],
+    "3": [
+     "PALANGA",
+     "TELCHAJ",
+     "SIAULIAI",
+     "SOVETSK",
+     "KYBARTAI"
+    ]
+   },
+   "empty": [],
+   "mean_comparisons": 3.4,
+   "sizes_in_use": [
+    6,
+    7,
+    4,
+    5
+   ]
+  },
+  "8": {
+   "VARENA": [
+    5,
+    6
+   ],
+   "VILNIUS": [
+    6,
+    1
+   ],
+   "absent": [
+    7,
+    4
+   ],
+   "buckets": {
+    "0": [
+     "VEJAYCHAY",
+     "TAURAGE",
+     "UTENA"
+    ],
+    "1": [
+     "UKMERGE"
+    ],
+    "2": [
+     "KLAIPEDA",
+     "LAUKUVA",
+     "SILUTE"
+    ],
+    "3": [
+     "PALANGA"
+    ],
+    "4": [
+     "PANEVEZYS",
+     "DUKSTAS",
+     "DOTNUVA"
+    ],
+    "5": [
+     "BIRZAI",
+     "NIDA",
+     "RASEINIAI",
+     "KAUNAS",
+     "LAZDIJAI",
+     "VARENA"
+    ],
+    "6": [
+     "VILNIUS"
+    ],
+    "7": [
+     "TELCHAJ",
+     "SIAULIAI",
+     "SOVETSK",
+     "KYBARTAI"
+    ]
+   },
+   "empty": [],
+   "mean_comparisons": 2.4,
+   "sizes_in_use": [
+    3,
+    1,
+    3,
+    1,
+    3,
+    6,
+    1,
+    4
+   ]
+  }
+ }
+}

@@ -1,0 +1,3338 @@
+{
+ "atlas_adler32": {
+  "how": "adler32 of the .csv.gz; equals the record's metadata",
+  "unit": "",
+  "value": "e4717bbe"
+ },
+ "atlas_columns": {
+  "how": "columns of the file",
+  "unit": "columns",
+  "value": 35
+ },
+ "atlas_file_bytes_csv": {
+  "how": "size of the CSV once unpacked",
+  "unit": "bytes",
+  "value": 195543089
+ },
+ "atlas_file_bytes_gz": {
+  "how": "size of atlas-higgs-challenge-2014-v2.csv.gz",
+  "unit": "bytes",
+  "value": 65630848
+ },
+ "atlas_file_mib_csv": {
+  "how": "unpacked bytes / 2^20",
+  "unit": "MiB",
+  "value": 186.48442
+ },
+ "atlas_first_row": {
+  "how": "the first data row of the file, verbatim",
+  "unit": "",
+  "value": "100000,138.47,51.655,97.827,27.98,0.91,124.711,2.666,3.064,41.928,197.76,1.582,1.396,0.2,32.638,1.017,0.381,51.626,2.273,-2.414,16.824,-0.277,258.733,2,67.435,2.15,0.444,46.062,1.24,-2.475,113.497,0.00081448039868,s,t,0.00265331133733"
+ },
+ "atlas_kaggleset_table": {
+  "how": "rows by KaggleSet and Label",
+  "unit": "rows",
+  "value": {
+   "all": {
+    "background": 538678,
+    "rows": 818238,
+    "signal": 279560
+   },
+   "b": {
+    "background": 65975,
+    "rows": 100000,
+    "signal": 34025
+   },
+   "t": {
+    "background": 164333,
+    "rows": 250000,
+    "signal": 85667
+   },
+   "u": {
+    "background": 12053,
+    "rows": 18238,
+    "signal": 6185
+   },
+   "v": {
+    "background": 296317,
+    "rows": 450000,
+    "signal": 153683
+   }
+  }
+ },
+ "atlas_leading_jet_marked_rows": {
+  "how": "rows with -999.0 in the three leading-jet columns",
+  "same_in_all_three": true,
+  "unit": "rows",
+  "value": 327371
+ },
+ "atlas_leading_jet_marked_share": {
+  "how": "of all rows",
+  "unit": "share",
+  "value": 0.40009264
+ },
+ "atlas_marked_columns": {
+  "how": "columns that hold -999.0 on some row",
+  "unit": "columns",
+  "value": 11
+ },
+ "atlas_marked_rows_by_column": {
+  "how": "rows with -999.0, per column",
+  "unit": "rows",
+  "value": {
+   "DER_deltaeta_jet_jet": 580253,
+   "DER_lep_eta_centrality": 580253,
+   "DER_mass_MMC": 124602,
+   "DER_mass_jet_jet": 580253,
+   "DER_prodeta_jet_jet": 580253,
+   "PRI_jet_leading_eta": 327371,
+   "PRI_jet_leading_phi": 327371,
+   "PRI_jet_leading_pt": 327371,
+   "PRI_jet_subleading_eta": 580253,
+   "PRI_jet_subleading_phi": 580253,
+   "PRI_jet_subleading_pt": 580253
+  }
+ },
+ "atlas_mmc_marked_rows": {
+  "how": "DER_mass_MMC == -999.0, all rows",
+  "unit": "rows",
+  "value": 124602
+ },
+ "atlas_mmc_marked_share": {
+  "how": "of all rows",
+  "unit": "share",
+  "value": 0.15228088
+ },
+ "atlas_mmc_marked_signal_rows": {
+  "how": "signal rows among those with the mark",
+  "unit": "rows",
+  "value": 9189
+ },
+ "atlas_mmc_marked_signal_share": {
+  "how": "signal among rows with the mark",
+  "unit": "share",
+  "value": 0.07374681
+ },
+ "atlas_mmc_mean_with_marks": {
+  "how": "mean of DER_mass_MMC over all rows, -999.0 included",
+  "unit": "GeV",
+  "value": -48.819019
+ },
+ "atlas_mmc_mean_without_marks": {
+  "how": "mean over rows with a value",
+  "unit": "GeV",
+  "value": 121.8677
+ },
+ "atlas_mmc_unmarked_signal_share": {
+  "how": "signal among rows with a value",
+  "unit": "share",
+  "value": 0.38978802
+ },
+ "atlas_n_der": {
+  "how": "columns named DER_*",
+  "unit": "columns",
+  "value": 13
+ },
+ "atlas_n_pri": {
+  "how": "columns named PRI_*",
+  "unit": "columns",
+  "value": 17
+ },
+ "atlas_rows": {
+  "how": "rows of the file",
+  "unit": "rows",
+  "value": 818238
+ },
+ "atlas_rows_after_250000": {
+  "how": "rows 250 001 to the end of the file",
+  "unit": "rows",
+  "value": 568238
+ },
+ "atlas_rows_without_mark": {
+  "how": "rows with no -999.0 in any column",
+  "unit": "rows",
+  "value": 223574
+ },
+ "atlas_sha256": {
+  "how": "sha256 of the .csv.gz",
+  "unit": "",
+  "value": "f370a6c17b2c8f552fb4620385cf8667f9943a5b1afb3f7c6ead84510d04a8dc"
+ },
+ "atlas_signal_share_of_rows": {
+  "how": "signal's share of the rows",
+  "unit": "share",
+  "value": 0.34166098
+ },
+ "atlas_test_rows_contiguous": {
+  "how": "whether the test rows form one block",
+  "unit": "",
+  "value": false
+ },
+ "atlas_test_rows_first_last_row": {
+  "how": "row numbers of the first and last test row (KaggleSet b)",
+  "unit": "row number (1 = first data row)",
+  "value": [
+   250001,
+   799993
+  ]
+ },
+ "atlas_test_rows_longest_run": {
+  "how": "longest run of consecutive test rows in file order",
+  "unit": "rows",
+  "value": 9
+ },
+ "atlas_train_eventid_range": {
+  "how": "EventId of the first and last training row",
+  "unit": "",
+  "value": [
+   100000,
+   349999
+  ]
+ },
+ "atlas_train_rows_are_first_block": {
+  "how": "the training rows (KaggleSet t) are rows 1..250000 of the file",
+  "unit": "",
+  "value": true
+ },
+ "atlas_two_jet_columns": {
+  "how": "columns needing two jets: DER_deltaeta_jet_jet, DER_mass_jet_jet, DER_prodeta_jet_jet, DER_lep_eta_centrality, PRI_jet_subleading_pt, PRI_jet_subleading_eta, PRI_jet_subleading_phi",
+  "unit": "columns",
+  "value": 7
+ },
+ "atlas_two_jet_marked_rows": {
+  "how": "rows with -999.0 in the two-jet columns",
+  "same_in_all": true,
+  "unit": "rows",
+  "value": 580253
+ },
+ "atlas_two_jet_marked_share": {
+  "how": "of all rows",
+  "unit": "share",
+  "value": 0.70914942
+ },
+ "atlas_weight_background_max": {
+  "how": "largest Weight on a background row",
+  "unit": "",
+  "value": 2.3863158
+ },
+ "atlas_weight_background_min": {
+  "how": "smallest Weight on a background row",
+  "unit": "",
+  "value": 0.019532762
+ },
+ "atlas_weight_below_0p01": {
+  "how": "rows with Weight < 0.01, by label (all 818 238 rows)",
+  "unit": "rows",
+  "value": {
+   "background": 0,
+   "signal": 279560
+  }
+ },
+ "atlas_weight_signal_max": {
+  "how": "largest Weight on a signal row",
+  "unit": "",
+  "value": 0.0057206825
+ },
+ "atlas_weight_signal_share_of_sum": {
+  "how": "signal's share of the summed Weight",
+  "unit": "share",
+  "value": 0.0016808412
+ },
+ "atlas_weight_signal_values": {
+  "how": "distinct values of Weight on signal rows",
+  "unit": "",
+  "value": [
+   0.00046102536,
+   0.00046128157,
+   0.0008144804,
+   0.0057206825
+  ]
+ },
+ "atlas_weight_sum_background": {
+  "how": "sum of Weight over background rows",
+  "unit": "collisions",
+  "value": 410999.85
+ },
+ "atlas_weight_sum_signal": {
+  "how": "sum of Weight over signal rows",
+  "unit": "collisions",
+  "value": 691.98861
+ },
+ "best_single_cut_30_column": {
+  "how": "column of the best single cut over the 30 columns",
+  "unit": "",
+  "value": "DER_mass_transverse_met_lep"
+ },
+ "best_single_cut_30_train_share": {
+  "how": "its training accuracy",
+  "unit": "share",
+  "value": 0.698244
+ },
+ "best_single_cut_31_column": {
+  "how": "column of the best single cut over the 31 columns",
+  "unit": "",
+  "value": "Weight"
+ },
+ "best_single_cut_31_test_right": {
+  "how": "test rows right",
+  "unit": "rows",
+  "value": 100000
+ },
+ "best_single_cut_31_threshold": {
+  "how": "its threshold (midway in the gap)",
+  "unit": "",
+  "value": 0.012626722
+ },
+ "best_single_cut_per_column": {
+  "how": "best cut per column on the training rows (every distinct split, both directions; threshold midway between the two training values), applied to the test rows",
+  "unit": "rows",
+  "value": {
+   "DER_deltaeta_jet_jet": {
+    "direction": "above",
+    "test_right": 69466,
+    "threshold": 3.2785,
+    "train_right": 173081
+   },
+   "DER_deltar_tau_lep": {
+    "direction": "above",
+    "test_right": 65974,
+    "threshold": 5.684,
+    "train_right": 164333
+   },
+   "DER_lep_eta_centrality": {
+    "direction": "above",
+    "test_right": 68887,
+    "threshold": 0.6655,
+    "train_right": 171672
+   },
+   "DER_mass_MMC": {
+    "direction": "above",
+    "test_right": 67843,
+    "threshold": 107.8415,
+    "train_right": 169726
+   },
+   "DER_mass_jet_jet": {
+    "direction": "above",
+    "test_right": 69006,
+    "threshold": 433.3495,
+    "train_right": 172021
+   },
+   "DER_mass_transverse_met_lep": {
+    "direction": "below",
+    "test_right": 69733,
+    "threshold": 28.378,
+    "train_right": 174561
+   },
+   "DER_mass_vis": {
+    "direction": "above",
+    "test_right": 65975,
+    "threshold": 1349.351,
+    "train_right": 164333
+   },
+   "DER_met_phi_centrality": {
+    "direction": "above",
+    "test_right": 67024,
+    "threshold": 0.9725,
+    "train_right": 167393
+   },
+   "DER_prodeta_jet_jet": {
+    "direction": "above",
+    "test_right": 65979,
+    "threshold": 12.12,
+    "train_right": 164341
+   },
+   "DER_pt_h": {
+    "direction": "above",
+    "test_right": 66697,
+    "threshold": 133.5435,
+    "train_right": 166628
+   },
+   "DER_pt_ratio_lep_tau": {
+    "direction": "below",
+    "test_right": 68920,
+    "threshold": 0.7655,
+    "train_right": 172065
+   },
+   "DER_pt_tot": {
+    "direction": "above",
+    "test_right": 65975,
+    "threshold": 366.5935,
+    "train_right": 164335
+   },
+   "DER_sum_pt": {
+    "direction": "above",
+    "test_right": 65975,
+    "threshold": 1852.462,
+    "train_right": 164333
+   },
+   "PRI_jet_all_pt": {
+    "direction": "above",
+    "test_right": 65975,
+    "threshold": 1633.433,
+    "train_right": 164333
+   },
+   "PRI_jet_leading_eta": {
+    "direction": "above",
+    "test_right": 66472,
+    "threshold": 2.5875,
+    "train_right": 165856
+   },
+   "PRI_jet_leading_phi": {
+    "direction": "above",
+    "test_right": 65977,
+    "threshold": 3.141,
+    "train_right": 164333
+   },
+   "PRI_jet_leading_pt": {
+    "direction": "above",
+    "test_right": 65989,
+    "threshold": 493.8675,
+    "train_right": 164349
+   },
+   "PRI_jet_num": {
+    "direction": "above",
+    "test_right": 65975,
+    "threshold": 3.0,
+    "train_right": 164333
+   },
+   "PRI_jet_subleading_eta": {
+    "direction": "above",
+    "test_right": 66798,
+    "threshold": 2.2805,
+    "train_right": 166497
+   },
+   "PRI_jet_subleading_phi": {
+    "direction": "above",
+    "test_right": 65977,
+    "threshold": 3.1405,
+    "train_right": 164334
+   },
+   "PRI_jet_subleading_pt": {
+    "direction": "above",
+    "test_right": 65975,
+    "threshold": 721.456,
+    "train_right": 164333
+   },
+   "PRI_lep_eta": {
+    "direction": "above",
+    "test_right": 65973,
+    "threshold": 2.4965,
+    "train_right": 164333
+   },
+   "PRI_lep_phi": {
+    "direction": "above",
+    "test_right": 65975,
+    "threshold": 3.1415,
+    "train_right": 164333
+   },
+   "PRI_lep_pt": {
+    "direction": "below",
+    "test_right": 65976,
+    "threshold": 26.0005,
+    "train_right": 164333
+   },
+   "PRI_met": {
+    "direction": "below",
+    "test_right": 66054,
+    "threshold": 7.5375,
+    "train_right": 164797
+   },
+   "PRI_met_phi": {
+    "direction": "below",
+    "test_right": 65975,
+    "threshold": -3.1415,
+    "train_right": 164336
+   },
+   "PRI_met_sumet": {
+    "direction": "below",
+    "test_right": 65975,
+    "threshold": 18.2325,
+    "train_right": 164335
+   },
+   "PRI_tau_eta": {
+    "direction": "below",
+    "test_right": 65975,
+    "threshold": -2.4975,
+    "train_right": 164333
+   },
+   "PRI_tau_phi": {
+    "direction": "above",
+    "test_right": 65975,
+    "threshold": 3.1415,
+    "train_right": 164334
+   },
+   "PRI_tau_pt": {
+    "direction": "above",
+    "test_right": 68222,
+    "threshold": 45.5175,
+    "train_right": 170420
+   },
+   "Weight": {
+    "direction": "below",
+    "test_right": 100000,
+    "threshold": 0.012626722,
+    "train_right": 250000
+   }
+  }
+ },
+ "candle_I_V": {
+  "how": "Lectures I-V as one stream",
+  "unit": "",
+  "value": {
+   "distinct": 2220,
+   "distinct_pairs": 13111,
+   "words": 27227
+  }
+ },
+ "candle_I_V_self_loss": {
+  "how": "mean -ln p of I-V's pairs under I-V's counts",
+  "unit": "",
+  "value": 3.0844036
+ },
+ "candle_VI": {
+  "how": "Lecture VI scored by the counts of I-V",
+  "unit": "",
+  "value": {
+   "mean_loss_seen": 3.2011796,
+   "pairs": 6022,
+   "seen": 3610,
+   "unseen": 2412,
+   "unseen_share": 0.40053138,
+   "words": 6023
+  }
+ },
+ "candle_after_piece_of": {
+  "how": "words after 'piece of'",
+  "unit": "",
+  "value": {
+   "count": 51,
+   "the": 0,
+   "top": [
+    [
+     "wood",
+     7
+    ],
+    [
+     "potassium",
+     6
+    ],
+    [
+     "paper",
+     5
+    ],
+    [
+     "cane",
+     4
+    ],
+    [
+     "charcoal",
+     3
+    ],
+    [
+     "candle",
+     2
+    ]
+   ]
+  }
+ },
+ "candle_at_rest": {
+  "how": "after 'at', beyond the three most frequent followers",
+  "unit": "occurrences",
+  "value": 49
+ },
+ "candle_attention": {
+  "how": "counts at distance 3, 2, 1 before the gap; softmax of scores 0, 3, 0; weighted mean",
+  "unit": "",
+  "value": {
+   "counts": {
+    "a": [
+     41,
+     1,
+     4,
+     4
+    ],
+    "of": [
+     330,
+     9,
+     7,
+     6
+    ],
+    "piece": [
+     1,
+     7,
+     6,
+     5
+    ]
+   },
+   "e3": 20.085537,
+   "loss_wood_of_alone": 3.6664066,
+   "loss_wood_weighted": 1.0873128,
+   "scores": {
+    "a": 0,
+    "of": 0,
+    "piece": 3
+   },
+   "shares": {
+    "a": [
+     0.82,
+     0.02,
+     0.08,
+     0.08
+    ],
+    "of": [
+     0.9375,
+     0.025568182,
+     0.019886364,
+     0.017045455
+    ],
+    "piece": [
+     0.052631579,
+     0.36842105,
+     0.31578947,
+     0.26315789
+    ]
+   },
+   "total": 22.085537,
+   "weighted_mean": [
+    0.12744239,
+    0.33712121,
+    0.29171523,
+    0.24372118
+   ],
+   "weights": {
+    "a": 0.045278501,
+    "of": 0.045278501,
+    "piece": 0.909443
+   },
+   "words": [
+    "the",
+    "wood",
+    "potassium",
+    "paper"
+   ]
+  }
+ },
+ "candle_bracket_items": {
+  "how": "text in square brackets removed",
+  "unit": "items",
+  "value": 123
+ },
+ "candle_card_sentence_ids": {
+  "how": "ids of the card's sentence",
+  "unit": "",
+  "value": [
+   159,
+   60,
+   309,
+   274,
+   228,
+   19,
+   4,
+   3
+  ]
+ },
+ "candle_card_sentence_lecture": {
+  "how": "lectures holding the sentence",
+  "unit": "lecture",
+  "value": [
+   3
+  ]
+ },
+ "candle_contexts": {
+  "how": "possible contexts of 1, 2, 3 words",
+  "unit": "rows",
+  "value": [
+   2458,
+   6041764,
+   14850655912
+  ]
+ },
+ "candle_distinct": {
+  "how": "different words",
+  "unit": "words",
+  "value": 2458
+ },
+ "candle_distinct_pairs": {
+  "how": "different neighbouring pairs (one stream)",
+  "unit": "pairs",
+  "value": 15317
+ },
+ "candle_distinct_triples": {
+  "how": "different triples",
+  "unit": "triples",
+  "value": 27118
+ },
+ "candle_followers": {
+  "how": "followers of chosen words (count, pairs it starts, distinct followers, top 8)",
+  "unit": "",
+  "value": {
+   "at": {
+    "as_first_of_pair": 118,
+    "count": 118,
+    "different": 28,
+    "top": [
+     [
+      "the",
+      45
+     ],
+     [
+      "once",
+      18
+     ],
+     [
+      "home",
+      6
+     ],
+     [
+      "a",
+      5
+     ],
+     [
+      "it",
+      5
+     ],
+     [
+      "one",
+      5
+     ],
+     [
+      "last",
+      4
+     ],
+     [
+      "all",
+      3
+     ]
+    ]
+   },
+   "carbonic": {
+    "as_first_of_pair": 64,
+    "count": 64,
+    "different": 2,
+    "top": [
+     [
+      "acid",
+      63
+     ],
+     [
+      "oxide",
+      1
+     ]
+    ]
+   },
+   "it": {
+    "as_first_of_pair": 930,
+    "count": 930,
+    "different": 227,
+    "top": [
+     [
+      "is",
+      190
+     ],
+     [
+      "and",
+      47
+     ],
+     [
+      "will",
+      42
+     ],
+     [
+      "does",
+      24
+     ],
+     [
+      "burns",
+      24
+     ],
+     [
+      "in",
+      22
+     ],
+     [
+      "has",
+      18
+     ],
+     [
+      "to",
+      16
+     ]
+    ]
+   },
+   "lime": {
+    "as_first_of_pair": 43,
+    "count": 43,
+    "different": 10,
+    "top": [
+     [
+      "water",
+      31
+     ],
+     [
+      "and",
+      3
+     ],
+     [
+      "which",
+      2
+     ],
+     [
+      "a",
+      1
+     ],
+     [
+      "in",
+      1
+     ],
+     [
+      "if",
+      1
+     ],
+     [
+      "light",
+      1
+     ],
+     [
+      "produced",
+      1
+     ]
+    ]
+   },
+   "of": {
+    "as_first_of_pair": 1156,
+    "count": 1156,
+    "different": 228,
+    "top": [
+     [
+      "the",
+      330
+     ],
+     [
+      "a",
+      63
+     ],
+     [
+      "this",
+      58
+     ],
+     [
+      "water",
+      39
+     ],
+     [
+      "air",
+      35
+     ],
+     [
+      "it",
+      29
+     ],
+     [
+      "carbon",
+      26
+     ],
+     [
+      "these",
+      25
+     ]
+    ]
+   },
+   "see": {
+    "as_first_of_pair": 263,
+    "count": 263,
+    "different": 58,
+    "top": [
+     [
+      "the",
+      33
+     ],
+     [
+      "what",
+      33
+     ],
+     [
+      "how",
+      32
+     ],
+     [
+      "that",
+      27
+     ],
+     [
+      "it",
+      13
+     ],
+     [
+      "by",
+      10
+     ],
+     [
+      "whether",
+      9
+     ],
+     [
+      "here",
+      7
+     ]
+    ]
+   },
+   "the": {
+    "as_first_of_pair": 2271,
+    "count": 2271,
+    "different": 524,
+    "top": [
+     [
+      "air",
+      137
+     ],
+     [
+      "candle",
+      115
+     ],
+     [
+      "water",
+      94
+     ],
+     [
+      "flame",
+      78
+     ],
+     [
+      "same",
+      74
+     ],
+     [
+      "other",
+      52
+     ],
+     [
+      "atmosphere",
+      47
+     ],
+     [
+      "combustion",
+      39
+     ]
+    ]
+   },
+   "you": {
+    "as_first_of_pair": 665,
+    "count": 665,
+    "different": 105,
+    "top": [
+     [
+      "see",
+      112
+     ],
+     [
+      "will",
+      94
+     ],
+     [
+      "have",
+      42
+     ],
+     [
+      "may",
+      38
+     ],
+     [
+      "can",
+      32
+     ],
+     [
+      "know",
+      25
+     ],
+     [
+      "that",
+      21
+     ],
+     [
+      "to",
+      19
+     ]
+    ]
+   }
+  }
+ },
+ "candle_generate_drawn": {
+  "how": "random.Random(3); followers ordered by count, then id; random.choices by counts; 12 words after 'the'",
+  "unit": "",
+  "value": "the other substances this instrument let us in many of the daily amount"
+ },
+ "candle_generate_greedy": {
+  "how": "most frequent follower, 12 words after 'the'",
+  "unit": "",
+  "value": "the air and the air and the air and the air and the"
+ },
+ "candle_id_last": {
+  "how": "the last id",
+  "unit": "",
+  "value": [
+   "duty",
+   2457
+  ]
+ },
+ "candle_ids_first6": {
+  "how": "ids in order of first appearance",
+  "unit": "",
+  "value": [
+   [
+    "lecture",
+    0
+   ],
+   [
+    "i",
+    1
+   ],
+   [
+    "a",
+    2
+   ],
+   [
+    "candle",
+    3
+   ],
+   [
+    "the",
+    4
+   ],
+   [
+    "flame",
+    5
+   ]
+  ]
+ },
+ "candle_imprint": {
+  "how": "title page",
+  "unit": "",
+  "value": [
+   "CHATTO & WINDUS",
+   "1908"
+  ]
+ },
+ "candle_lectures": {
+  "how": "lectures between the markers",
+  "unit": "",
+  "value": 6
+ },
+ "candle_ln_distinct_I_V": {
+  "how": "ln of I-V's different words: equal shares",
+  "unit": "",
+  "value": 7.7052625
+ },
+ "candle_minus_ln_the_after_of": {
+  "how": "-ln of the unrounded and of the rounded share",
+  "unit": "",
+  "value": [
+   1.2536284,
+   1.2552661
+  ]
+ },
+ "candle_once": {
+  "how": "words that occur once",
+  "unit": "words",
+  "value": 1026
+ },
+ "candle_passage_holds": {
+  "how": "the passage holds these words",
+  "unit": "",
+  "value": {
+   "at": false,
+   "the": true,
+   "you": true
+  }
+ },
+ "candle_passage_holds_room_sentence": {
+  "how": "must be false",
+  "unit": "",
+  "value": false
+ },
+ "candle_passage_words": {
+  "how": "the opening paragraph of Lecture I",
+  "unit": "words",
+  "value": 174
+ },
+ "candle_room_hits": {
+  "how": "places where the most frequent follower is the text's word",
+  "unit": "places of 7",
+  "value": 5
+ },
+ "candle_room_product": {
+  "how": "product of the seven shares",
+  "unit": "",
+  "value": 2.704791e-07
+ },
+ "candle_room_sentence_lecture": {
+  "how": "lectures holding the sentence",
+  "unit": "lecture",
+  "value": [
+   4
+  ]
+ },
+ "candle_room_steps": {
+  "how": "the room's sentence, each word given the one before",
+  "unit": "",
+  "value": [
+   {
+    "count": 112,
+    "given": "you",
+    "of": 665,
+    "share": 0.16842105,
+    "top3": [
+     [
+      "see",
+      112
+     ],
+     [
+      "will",
+      94
+     ],
+     [
+      "have",
+      42
+     ]
+    ],
+    "word": "see"
+   },
+   {
+    "count": 32,
+    "given": "see",
+    "of": 263,
+    "share": 0.121673,
+    "top3": [
+     [
+      "the",
+      33
+     ],
+     [
+      "what",
+      33
+     ],
+     [
+      "how",
+      32
+     ]
+    ],
+    "word": "how"
+   },
+   {
+    "count": 13,
+    "given": "how",
+    "of": 86,
+    "share": 0.15116279,
+    "top3": [
+     [
+      "it",
+      13
+     ],
+     [
+      "is",
+      7
+     ],
+     [
+      "beautifully",
+      7
+     ]
+    ],
+    "word": "it"
+   },
+   {
+    "count": 24,
+    "given": "it",
+    "of": 930,
+    "share": 0.025806452,
+    "top3": [
+     [
+      "is",
+      190
+     ],
+     [
+      "and",
+      47
+     ],
+     [
+      "will",
+      42
+     ]
+    ],
+    "word": "burns"
+   },
+   {
+    "count": 9,
+    "given": "burns",
+    "of": 51,
+    "share": 0.17647059,
+    "top3": [
+     [
+      "in",
+      9
+     ],
+     [
+      "with",
+      6
+     ],
+     [
+      "it",
+      5
+     ]
+    ],
+    "word": "in"
+   },
+   {
+    "count": 205,
+    "given": "in",
+    "of": 645,
+    "share": 0.31782946,
+    "top3": [
+     [
+      "the",
+      205
+     ],
+     [
+      "this",
+      52
+     ],
+     [
+      "a",
+      48
+     ]
+    ],
+    "word": "the"
+   },
+   {
+    "count": 137,
+    "given": "the",
+    "of": 2271,
+    "share": 0.060325848,
+    "top3": [
+     [
+      "air",
+      137
+     ],
+     [
+      "candle",
+      115
+     ],
+     [
+      "water",
+      94
+     ]
+    ],
+    "word": "air"
+   }
+  ]
+ },
+ "candle_share_acid_after_carbonic": {
+  "how": "63 / 64",
+  "unit": "share",
+  "value": 0.984375
+ },
+ "candle_share_the_after_of": {
+  "how": "",
+  "unit": "share",
+  "value": 0.28546713
+ },
+ "candle_top6": {
+  "how": "most frequent words",
+  "unit": "",
+  "value": [
+   [
+    "the",
+    2271
+   ],
+   [
+    "of",
+    1156
+   ],
+   [
+    "and",
+    1063
+   ],
+   [
+    "it",
+    930
+   ],
+   [
+    "a",
+    849
+   ],
+   [
+    "is",
+    767
+   ]
+  ]
+ },
+ "candle_updated_line": {
+  "how": "the file header",
+  "unit": "",
+  "value": "Most recently updated: October 20, 2026"
+ },
+ "candle_whole_self_loss": {
+  "how": "whole text on its own counts",
+  "unit": "",
+  "value": 3.1608672
+ },
+ "candle_words": {
+  "how": "words of the six lectures",
+  "unit": "words",
+  "value": 33250
+ },
+ "candle_words_by_lecture": {
+  "how": "words per lecture, heading included",
+  "unit": "words",
+  "value": [
+   5772,
+   4763,
+   5605,
+   5057,
+   6030,
+   6023
+  ]
+ },
+ "check3_u": {
+  "how": "-0.03 x 60 + 0.04 x 30 - 0.9",
+  "unit": "",
+  "value": -1.5
+ },
+ "check3_yhat": {
+  "how": "sigmoid(-1.5)",
+  "unit": "",
+  "value": 0.18242552
+ },
+ "cost_cheapest_0p1_miss1": {
+  "how": "cheapest cut, 0.1 GeV steps, miss costs 1, false alarm 1",
+  "unit": "GeV",
+  "value": 28.4
+ },
+ "cost_cheapest_0p1_miss1_cost": {
+  "how": "its cost",
+  "unit": "",
+  "value": 75444
+ },
+ "cost_cheapest_0p1_miss1_counts": {
+  "how": "signal lost, false alarms at the cheapest cut",
+  "unit": "rows",
+  "value": [
+   37924,
+   37520
+  ]
+ },
+ "cost_cheapest_0p1_miss5": {
+  "how": "cheapest cut, 0.1 GeV steps, miss costs 5, false alarm 1",
+  "unit": "GeV",
+  "value": 66.7
+ },
+ "cost_cheapest_0p1_miss5_cost": {
+  "how": "its cost",
+  "unit": "",
+  "value": 139295
+ },
+ "cost_cheapest_0p1_miss5_counts": {
+  "how": "signal lost, false alarms at the cheapest cut",
+  "unit": "rows",
+  "value": [
+   9161,
+   93490
+  ]
+ },
+ "cost_cheapest_1gev_miss1": {
+  "how": "cheapest cut in 1 GeV steps",
+  "unit": "GeV",
+  "value": 28.0
+ },
+ "cost_cheapest_1gev_miss5": {
+  "how": "cheapest cut in 1 GeV steps",
+  "unit": "GeV",
+  "value": 67.0
+ },
+ "cost_table_miss1": {
+  "how": "cost at the slide's cuts",
+  "unit": "",
+  "value": {
+   "20": 76460,
+   "30": 75598,
+   "40": 77739,
+   "60": 92983,
+   "70": 108290,
+   "80": 127824
+  }
+ },
+ "cost_table_miss5": {
+  "how": "cost at the slide's cuts",
+  "unit": "",
+  "value": {
+   "20": 271856,
+   "30": 220314,
+   "40": 182283,
+   "60": 141871,
+   "70": 139766,
+   "80": 148156
+  }
+ },
+ "cut_best_0p1": {
+  "how": "cut with the most training rows right, 0.1 GeV steps (first maximum)",
+  "unit": "GeV",
+  "value": 28.4
+ },
+ "cut_best_0p1_right": {
+  "how": "rows right at that cut",
+  "unit": "rows",
+  "value": 174556
+ },
+ "cut_best_0p1_ties": {
+  "how": "grid cuts sharing the maximum",
+  "unit": "cuts",
+  "value": 1
+ },
+ "cut_table_train": {
+  "how": "signal if x1 < cut, training rows; exact in MeV",
+  "unit": "rows / share",
+  "value": {
+   "20": {
+    "accuracy": 0.69416,
+    "background_rejected": 136722,
+    "efficiency": 0.42978043,
+    "false_alarm_rate": 0.1680186,
+    "false_alarms": 27611,
+    "purity": 0.57145074,
+    "right": 173540,
+    "rows": 250000,
+    "signal_kept": 36818,
+    "signal_lost": 48849
+   },
+   "28.4": {
+    "accuracy": 0.698224,
+    "background_rejected": 126813,
+    "efficiency": 0.55730912,
+    "false_alarm_rate": 0.22831689,
+    "false_alarms": 37520,
+    "purity": 0.5599498,
+    "right": 174556,
+    "rows": 250000,
+    "signal_kept": 47743,
+    "signal_lost": 37924
+   },
+   "30": {
+    "accuracy": 0.697608,
+    "background_rejected": 124914,
+    "efficiency": 0.57767869,
+    "false_alarm_rate": 0.2398727,
+    "false_alarms": 39419,
+    "purity": 0.55662659,
+    "right": 174402,
+    "rows": 250000,
+    "signal_kept": 49488,
+    "signal_lost": 36179
+   },
+   "40": {
+    "accuracy": 0.689044,
+    "background_rejected": 112730,
+    "efficiency": 0.69491169,
+    "false_alarm_rate": 0.31401484,
+    "false_alarms": 51603,
+    "purity": 0.53566865,
+    "right": 172261,
+    "rows": 250000,
+    "signal_kept": 59531,
+    "signal_lost": 26136
+   },
+   "60": {
+    "accuracy": 0.628068,
+    "background_rejected": 83572,
+    "efficiency": 0.85733129,
+    "false_alarm_rate": 0.49144724,
+    "false_alarms": 80761,
+    "purity": 0.47627848,
+    "right": 157017,
+    "rows": 250000,
+    "signal_kept": 73445,
+    "signal_lost": 12222
+   },
+   "66.7": {
+    "accuracy": 0.589396,
+    "background_rejected": 70843,
+    "efficiency": 0.89306267,
+    "false_alarm_rate": 0.56890582,
+    "false_alarms": 93490,
+    "purity": 0.45004588,
+    "right": 147349,
+    "rows": 250000,
+    "signal_kept": 76506,
+    "signal_lost": 9161
+   },
+   "70": {
+    "accuracy": 0.56684,
+    "background_rejected": 63912,
+    "efficiency": 0.90814433,
+    "false_alarm_rate": 0.61108238,
+    "false_alarms": 100421,
+    "purity": 0.43653034,
+    "right": 141710,
+    "rows": 250000,
+    "signal_kept": 77798,
+    "signal_lost": 7869
+   },
+   "80": {
+    "accuracy": 0.488704,
+    "background_rejected": 41592,
+    "efficiency": 0.9406656,
+    "false_alarm_rate": 0.74690415,
+    "false_alarms": 122741,
+    "purity": 0.396331,
+    "right": 122176,
+    "rows": 250000,
+    "signal_kept": 80584,
+    "signal_lost": 5083
+   }
+  }
+ },
+ "cutscore_mean_loss": {
+  "how": "mean loss, training rows",
+  "unit": "",
+  "value": 0.57593847
+ },
+ "cutscore_right_exact": {
+  "how": "u = -0.03 x1 + 0.9 > 0, exact",
+  "unit": "rows",
+  "value": 174402
+ },
+ "cutscore_right_float": {
+  "how": "the same in float64",
+  "unit": "rows",
+  "value": 174404
+ },
+ "eff30": {
+  "how": "49 488 / 85 667",
+  "unit": "share",
+  "value": 0.57767869
+ },
+ "eff30_block_pm": {
+  "how": "the same x sqrt(1 - share)",
+  "unit": "share",
+  "value": 0.011932815
+ },
+ "eff30_block_sqrt_n_over_N": {
+  "how": "sqrt(n)/N for one block (n, N = totals / 50)",
+  "unit": "share",
+  "value": 0.01836206
+ },
+ "eff30_blocks_fileorder_s": {
+  "how": "50 blocks in file order, s",
+  "unit": "share",
+  "value": 0.014043277
+ },
+ "eff30_blocks_shuffled_s": {
+  "how": "training rows shuffled with numpy.random.default_rng(0).permutation, 50 blocks of 5000, s (ddof 1) of the 50 efficiencies",
+  "unit": "share",
+  "value": 0.011549649
+ },
+ "eff30_factor": {
+  "how": "sqrt(1 - share)",
+  "unit": "",
+  "value": 0.64986253
+ },
+ "eff30_pm": {
+  "how": "sqrt(n)/N x sqrt(1 - share)",
+  "unit": "share",
+  "value": 0.0016875548
+ },
+ "eff30_sqrt_n_over_N": {
+  "how": "sqrt(49 488) / 85 667",
+  "unit": "share",
+  "value": 0.0025967874
+ },
+ "file_atlas": {
+  "how": "checked before use",
+  "unit": "",
+  "value": {
+   "address": "https://opendata.cern.ch/record/328/files/atlas-higgs-challenge-2014-v2.csv.gz",
+   "bytes": 65630848,
+   "name": "atlas-higgs-challenge-2014-v2.csv.gz",
+   "sha256": "f370a6c17b2c8f552fb4620385cf8667f9943a5b1afb3f7c6ead84510d04a8dc"
+  }
+ },
+ "file_candle": {
+  "how": "checked before use",
+  "unit": "",
+  "value": {
+   "address": "https://www.gutenberg.org/cache/epub/14474/pg14474.txt",
+   "bytes": 246936,
+   "name": "pg14474.txt",
+   "sha256": "ee17c709443e87dd8d36e2f8d7065e54344bc5182e0dc856c08f058fbd9b013f"
+  }
+ },
+ "file_vilnius": {
+  "how": "checked before use",
+  "unit": "",
+  "value": {
+   "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv",
+   "bytes": 6119696,
+   "name": "LH000026730.csv",
+   "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071"
+  }
+ },
+ "first8_b_min_loss": {
+  "how": "b with the lowest mean loss, 0.001 steps",
+  "unit": "",
+  "value": 0.805
+ },
+ "first8_jumps_b": {
+  "how": "b = 0.03 x1 for the eight rows: where the count of wrong rows jumps",
+  "unit": "",
+  "value": [
+   0.31254,
+   0.4065,
+   0.50745,
+   0.86586,
+   1.54965,
+   2.06304,
+   2.44251,
+   4.86516
+  ]
+ },
+ "first8_mean_loss_b0p9": {
+  "how": "mean loss of the eight at b = 0.9",
+  "unit": "",
+  "value": 0.56889185
+ },
+ "first8_min_loss": {
+  "how": "that lowest mean loss",
+  "unit": "",
+  "value": 0.56802721
+ },
+ "first8_strip": {
+  "how": "x1 and label, sorted by x1",
+  "unit": "GeV",
+  "value": [
+   [
+    10.418,
+    "s"
+   ],
+   [
+    13.55,
+    "b"
+   ],
+   [
+    16.915,
+    "b"
+   ],
+   [
+    28.862,
+    "s"
+   ],
+   [
+    51.655,
+    "s"
+   ],
+   [
+    68.768,
+    "b"
+   ],
+   [
+    81.417,
+    "b"
+   ],
+   [
+    162.172,
+    "b"
+   ]
+  ]
+ },
+ "first8_wrong_at_b0p9": {
+  "how": "w1 = -0.03, w2 = 0, b = 0.9: rows wrong of the eight",
+  "unit": "rows",
+  "value": 3
+ },
+ "first8_wrong_rows_at_b0p9": {
+  "how": "EventId of the wrong rows",
+  "unit": "",
+  "value": [
+   100000,
+   100004,
+   100005
+  ]
+ },
+ "first8_wrong_sequence_b0_to_5": {
+  "how": "count of wrong rows as b goes from 0 to 5 (each value once per run)",
+  "unit": "rows",
+  "value": [
+   3,
+   2,
+   3,
+   4,
+   3,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "first_eight_rows": {
+  "how": "EventId, DER_mass_MMC, x1, x2, Label of the first eight rows",
+  "unit": "GeV",
+  "value": [
+   {
+    "DER_mass_MMC": 138.47,
+    "DER_mass_transverse_met_lep": 51.655,
+    "EventId": 100000,
+    "Label": "s",
+    "PRI_tau_pt": 32.638
+   },
+   {
+    "DER_mass_MMC": 160.937,
+    "DER_mass_transverse_met_lep": 68.768,
+    "EventId": 100001,
+    "Label": "b",
+    "PRI_tau_pt": 42.014
+   },
+   {
+    "DER_mass_MMC": -999.0,
+    "DER_mass_transverse_met_lep": 162.172,
+    "EventId": 100002,
+    "Label": "b",
+    "PRI_tau_pt": 32.154
+   },
+   {
+    "DER_mass_MMC": 143.905,
+    "DER_mass_transverse_met_lep": 81.417,
+    "EventId": 100003,
+    "Label": "b",
+    "PRI_tau_pt": 22.647
+   },
+   {
+    "DER_mass_MMC": 175.864,
+    "DER_mass_transverse_met_lep": 16.915,
+    "EventId": 100004,
+    "Label": "b",
+    "PRI_tau_pt": 28.209
+   },
+   {
+    "DER_mass_MMC": 89.744,
+    "DER_mass_transverse_met_lep": 13.55,
+    "EventId": 100005,
+    "Label": "b",
+    "PRI_tau_pt": 53.651
+   },
+   {
+    "DER_mass_MMC": 148.754,
+    "DER_mass_transverse_met_lep": 28.862,
+    "EventId": 100006,
+    "Label": "s",
+    "PRI_tau_pt": 28.85
+   },
+   {
+    "DER_mass_MMC": 154.916,
+    "DER_mass_transverse_met_lep": 10.418,
+    "EventId": 100007,
+    "Label": "s",
+    "PRI_tau_pt": 78.8
+   }
+  ]
+ },
+ "fn_exp": {
+  "how": "e to a power",
+  "unit": "",
+  "value": {
+   "-0.5": 0.60653066,
+   "-1.939": 0.14384773,
+   "-2": 0.13533528,
+   "0": 1.0,
+   "1.939": 6.9517957,
+   "2": 7.3890561
+  }
+ },
+ "fn_ln": {
+  "how": "natural log",
+  "unit": "",
+  "value": {
+   "0.01": -4.6051702,
+   "0.1": -2.3025851,
+   "0.25": -1.3862944,
+   "0.5": -0.69314718,
+   "0.9": -0.10536052,
+   "1": 0.0
+  }
+ },
+ "fn_pairs": {
+  "how": "N x N",
+  "unit": "scores",
+  "value": {
+   "1000": 1000000,
+   "33236": 1104631696,
+   "8": 64
+  }
+ },
+ "fn_sigmoid": {
+  "how": "sigmoid",
+  "unit": "",
+  "value": {
+   "-1.5": 0.18242552,
+   "-2": 0.11920292,
+   "0": 0.5,
+   "0.5": 0.62245933,
+   "2": 0.88079708
+  }
+ },
+ "fn_sigmoid_chain_1p939": {
+  "how": "1 + e^-1.939 and its inverse",
+  "unit": "",
+  "value": [
+   1.1438477,
+   0.87424224
+  ]
+ },
+ "fn_softmax_at": {
+  "how": "softmax of the scores / T",
+  "unit": "",
+  "value": {
+   "0.1": {
+    "e": [
+     3.4050629e+16,
+     3570467200000.0,
+     60466176.0
+    ],
+    "shares": [
+     0.99989515,
+     0.00010484661,
+     1.7755865e-09
+    ],
+    "total": 3.4054199e+16
+   },
+   "0.5": {
+    "e": [
+     2025.0,
+     324.0,
+     36.0
+    ],
+    "shares": [
+     0.8490566,
+     0.13584906,
+     0.01509434
+    ],
+    "total": 2385.0
+   },
+   "1": {
+    "e": [
+     45.0,
+     18.0,
+     6.0
+    ],
+    "shares": [
+     0.65217391,
+     0.26086957,
+     0.086956522
+    ],
+    "total": 69.0
+   },
+   "2": {
+    "e": [
+     6.7082039,
+     4.2426407,
+     2.4494897
+    ],
+    "shares": [
+     0.50059974,
+     0.31660708,
+     0.18279318
+    ],
+    "total": 13.400334
+   },
+   "3": {
+    "e": [
+     3.5568933,
+     2.6207414,
+     1.8171206
+    ],
+    "shares": [
+     0.44490334,
+     0.32780758,
+     0.22728908
+    ],
+    "total": 7.9947553
+   }
+  }
+ },
+ "fn_softmax_at_2dec": {
+  "how": "shares from the scores rounded to 2 decimals",
+  "unit": "",
+  "value": [
+   0.65309342,
+   0.26027016,
+   0.086636412
+  ]
+ },
+ "fn_softmax_at_3dec": {
+  "how": "shares from the scores rounded to 3 decimals",
+  "unit": "",
+  "value": [
+   0.65230006,
+   0.26073503,
+   0.086964908
+  ]
+ },
+ "fn_softmax_at_scores": {
+  "how": "ln 45, ln 18, ln 6",
+  "unit": "",
+  "value": [
+   3.8066625,
+   2.8903718,
+   1.7917595
+  ]
+ },
+ "fn_softmax_at_scores_div_0p1": {
+  "how": "scores at T = 0.1",
+  "unit": "",
+  "value": [
+   38.066625,
+   28.903718,
+   17.917595
+  ]
+ },
+ "fn_softmax_textbook": {
+  "how": "scores 2.0, 1.0, 0.1",
+  "unit": "",
+  "value": {
+   "1": {
+    "e": [
+     7.3890561,
+     2.7182818,
+     1.1051709
+    ],
+    "shares": [
+     0.65900114,
+     0.24243297,
+     0.09856589
+    ],
+    "total": 11.212509
+   },
+   "2": {
+    "e": [
+     2.7182818,
+     1.6487213,
+     1.0512711
+    ],
+    "shares": [
+     0.50168776,
+     0.30428901,
+     0.19402324
+    ],
+    "total": 5.4182742
+   }
+  }
+ },
+ "fn_softmax_two_classes": {
+  "how": "scores (2, 0)",
+  "unit": "",
+  "value": 0.88079708
+ },
+ "hand_counts_train": {
+  "how": "w1 = -0.03, w2 = 0.04, b = -0.9, signal if u > 0, exact",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 138664,
+   "false_alarms": 25669,
+   "right": 180403,
+   "rows": 250000,
+   "signal_kept": 41739,
+   "signal_lost": 43928
+  }
+ },
+ "hand_mean_loss": {
+  "how": "mean loss, training rows",
+  "unit": "",
+  "value": 0.56677664
+ },
+ "hand_row100007_doubled_u": {
+  "how": "u with w1, w2, b doubled",
+  "unit": "",
+  "value": 3.87892
+ },
+ "hand_share_train": {
+  "how": "",
+  "unit": "share",
+  "value": 0.721612
+ },
+ "hand_three_loss_sum": {
+  "how": "sum of the three losses",
+  "unit": "",
+  "value": 1.7997519
+ },
+ "hand_three_minus_ln_product": {
+  "how": "-ln of the product",
+  "unit": "",
+  "value": 1.7997519
+ },
+ "hand_three_product": {
+  "how": "product of the three p, unrounded",
+  "unit": "",
+  "value": 0.16533991
+ },
+ "hand_three_product_rounded": {
+  "how": "product of the three shown numbers",
+  "unit": "",
+  "value": 0.16561076
+ },
+ "hand_three_rows": {
+  "how": "three rows through the hand-set neuron",
+  "unit": "",
+  "value": {
+   "100000": {
+    "label": 1,
+    "loss": 1.4206254,
+    "p": 0.2415629,
+    "u": -1.14413,
+    "w1x1": -1.54965,
+    "w2x2": 1.30552,
+    "x1": 51.655,
+    "x2": 32.638,
+    "yhat": 0.2415629
+   },
+   "100001": {
+    "label": 0,
+    "loss": 0.24478654,
+    "p": 0.78287163,
+    "u": -1.28248,
+    "w1x1": -2.06304,
+    "w2x2": 1.68056,
+    "x1": 68.768,
+    "x2": 42.014,
+    "yhat": 0.21712837
+   },
+   "100007": {
+    "label": 1,
+    "loss": 0.13433994,
+    "p": 0.87429281,
+    "u": 1.93946,
+    "w1x1": -0.31254,
+    "w2x2": 3.152,
+    "x1": 10.418,
+    "x2": 78.8,
+    "yhat": 0.87429281
+   }
+  }
+ },
+ "leave_one_out_best_single_cut": {
+  "how": "for each of the 31 columns left out: the best single cut over the other 30 (found on training rows), test rows right",
+  "unit": "rows",
+  "value": {
+   "DER_deltaeta_jet_jet": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_deltar_tau_lep": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_lep_eta_centrality": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_mass_MMC": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_mass_jet_jet": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_mass_transverse_met_lep": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_mass_vis": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_met_phi_centrality": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_prodeta_jet_jet": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_pt_h": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_pt_ratio_lep_tau": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_pt_tot": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "DER_sum_pt": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_jet_all_pt": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_jet_leading_eta": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_jet_leading_phi": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_jet_leading_pt": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_jet_num": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_jet_subleading_eta": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_jet_subleading_phi": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_jet_subleading_pt": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_lep_eta": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_lep_phi": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_lep_pt": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_met": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_met_phi": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_met_sumet": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_tau_eta": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_tau_phi": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "PRI_tau_pt": {
+    "best_column": "Weight",
+    "test_right": 100000
+   },
+   "Weight": {
+    "best_column": "DER_mass_transverse_met_lep",
+    "test_right": 69733
+   }
+  }
+ },
+ "line_update_row100000": {
+  "how": "a line a x1 + b at a = 0, b = 0.5 on row 100000",
+  "unit": "",
+  "value": {
+   "minus_2_miss_x1": -51.655,
+   "miss": 0.5,
+   "miss_sq": 0.25,
+   "miss_sq_a_nudged": 0.24486118,
+   "slope_nudge": -51.388176
+  }
+ },
+ "mmc_best_cut": {
+  "how": "signal if DER_mass_MMC > cut, 0.1 GeV steps, all training rows (-999 below)",
+  "unit": "GeV",
+  "value": 107.8
+ },
+ "mmc_best_cut_right": {
+  "how": "",
+  "unit": "rows",
+  "value": 169722
+ },
+ "mmc_share_by_bin": {
+  "how": "signal share per bin, training rows with a value",
+  "unit": "share",
+  "value": [
+   {
+    "from": null,
+    "rows": 8311,
+    "share": 0.019973529,
+    "to": 60
+   },
+   {
+    "from": 60,
+    "rows": 19108,
+    "share": 0.087764287,
+    "to": 80
+   },
+   {
+    "from": 80,
+    "rows": 20960,
+    "share": 0.17256679,
+    "to": 90
+   },
+   {
+    "from": 90,
+    "rows": 25308,
+    "share": 0.28449502,
+    "to": 100
+   },
+   {
+    "from": 100,
+    "rows": 26251,
+    "share": 0.43986896,
+    "to": 110
+   },
+   {
+    "from": 110,
+    "rows": 25153,
+    "share": 0.59400469,
+    "to": 120
+   },
+   {
+    "from": 120,
+    "rows": 23006,
+    "share": 0.68069199,
+    "to": 130
+   },
+   {
+    "from": 130,
+    "rows": 18290,
+    "share": 0.69278294,
+    "to": 140
+   },
+   {
+    "from": 140,
+    "rows": 12299,
+    "share": 0.63127084,
+    "to": 150
+   },
+   {
+    "from": 150,
+    "rows": 12456,
+    "share": 0.45255299,
+    "to": 170
+   },
+   {
+    "from": 170,
+    "rows": 7931,
+    "share": 0.16202244,
+    "to": 200
+   },
+   {
+    "from": 200,
+    "rows": 12813,
+    "share": 0.052056505,
+    "to": null
+   }
+  ]
+ },
+ "mmc_train_rows_with_value": {
+  "how": "training rows with a value",
+  "unit": "rows",
+  "value": 211886
+ },
+ "mmc_window_rows_100000_100001": {
+  "how": "DER_mass_MMC of rows 100000 and 100001",
+  "unit": "GeV",
+  "value": [
+   138.47,
+   160.937
+  ]
+ },
+ "mmc_window_test_right": {
+  "how": "the window on the test rows",
+  "unit": "rows",
+  "value": 75370
+ },
+ "mmc_window_train": {
+  "how": "signal if 110 < DER_mass_MMC < 155 GeV, training rows",
+  "unit": "rows",
+  "value": {
+   "accuracy": 0.751936,
+   "background_rejected": 134701,
+   "efficiency": 0.62197812,
+   "false_alarm_rate": 0.1803168,
+   "false_alarms": 29632,
+   "purity": 0.64262196,
+   "right": 187984,
+   "rows": 250000,
+   "signal_kept": 53283,
+   "signal_lost": 32384
+  }
+ },
+ "n30_b": {
+  "how": "trained b",
+  "unit": "",
+  "value": -0.91116996
+ },
+ "n30_counts_train": {
+  "how": "training rows, signal if u > 0",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 141943,
+   "false_alarms": 22390,
+   "right": 187560,
+   "rows": 250000,
+   "signal_kept": 45617,
+   "signal_lost": 40050
+  }
+ },
+ "n30_eta1_loss_rises_at": {
+  "how": "with eta = 1: passes where the loss rose",
+  "unit": "passes",
+  "value": [
+   2,
+   3,
+   5,
+   7,
+   9
+  ]
+ },
+ "n30_kept_by_kaggleweight": {
+  "how": "the same summed by KaggleWeight",
+  "unit": "collisions",
+  "value": {
+   "background": 28889.06,
+   "purity": 0.011697903,
+   "signal": 341.94141
+  }
+ },
+ "n30_kept_by_weight": {
+  "how": "test rows kept at 0.5, summed by Weight",
+  "unit": "collisions",
+  "value": {
+   "background": 3547.0936,
+   "purity": 0.011600709,
+   "signal": 41.63176
+  }
+ },
+ "n30_loss_by_pass": {
+  "how": "mean loss after k passes",
+  "unit": "",
+  "value": {
+   "0": 0.69314718,
+   "1": 0.64247498,
+   "10": 0.54860448,
+   "100": 0.50693046,
+   "1000": 0.49747499,
+   "3000": 0.49746914
+  }
+ },
+ "n30_loss_rises_at": {
+  "how": "passes where the loss rose (empty = falls every pass)",
+  "unit": "passes",
+  "value": []
+ },
+ "n30_row100000_largest4": {
+  "how": "the four largest products in size",
+  "unit": "",
+  "value": [
+   [
+    "DER_mass_jet_jet",
+    1.5992323
+   ],
+   [
+    "DER_deltar_tau_lep",
+    0.91110125
+   ],
+   [
+    "PRI_jet_num",
+    -0.48966924
+   ],
+   [
+    "DER_mass_vis",
+    -0.44018137
+   ]
+  ]
+ },
+ "n30_row100000_products": {
+  "how": "w_j x_j for row 100000",
+  "unit": "",
+  "value": {
+   "DER_deltaeta_jet_jet": -0.17332911,
+   "DER_deltar_tau_lep": 0.91110125,
+   "DER_lep_eta_centrality": -0.17280182,
+   "DER_mass_MMC": 0.10092134,
+   "DER_mass_jet_jet": 1.5992323,
+   "DER_mass_transverse_met_lep": -0.04467731,
+   "DER_mass_vis": -0.44018137,
+   "DER_met_phi_centrality": 0.29263225,
+   "DER_prodeta_jet_jet": -0.24403533,
+   "DER_pt_h": -0.10311926,
+   "DER_pt_ratio_lep_tau": -0.13041671,
+   "DER_pt_tot": -0.0034040089,
+   "DER_sum_pt": -0.012197305,
+   "PRI_jet_all_pt": -0.1663479,
+   "PRI_jet_leading_eta": 0.12608911,
+   "PRI_jet_leading_phi": 0.12517231,
+   "PRI_jet_leading_pt": 0.10515847,
+   "PRI_jet_num": -0.48966924,
+   "PRI_jet_subleading_eta": -0.19543709,
+   "PRI_jet_subleading_phi": -0.2038918,
+   "PRI_jet_subleading_pt": -0.20079021,
+   "PRI_lep_eta": -0.0045733523,
+   "PRI_lep_phi": -0.0096196567,
+   "PRI_lep_pt": 0.23489295,
+   "PRI_met": -0.17978613,
+   "PRI_met_phi": -0.00015218836,
+   "PRI_met_sumet": -0.077827579,
+   "PRI_tau_eta": -0.0013276666,
+   "PRI_tau_phi": -0.00045987556,
+   "PRI_tau_pt": -0.14915816
+  }
+ },
+ "n30_row100000_sum": {
+  "how": "sum of the 30 products",
+  "unit": "",
+  "value": 0.49199698
+ },
+ "n30_row100000_u": {
+  "how": "u of row 100000",
+  "unit": "",
+  "value": -0.41917298
+ },
+ "n30_row100000_x1_rescaled": {
+  "how": "(51.655 - mean) / s",
+  "unit": "",
+  "value": 0.06833183
+ },
+ "n30_row100000_yhat": {
+  "how": "sigmoid(u)",
+  "unit": "",
+  "value": 0.39671467
+ },
+ "n30_share_train": {
+  "how": "",
+  "unit": "share",
+  "value": 0.75024
+ },
+ "n30_test": {
+  "how": "test rows at three cuts on yhat (signal if yhat > cut)",
+  "unit": "rows / share",
+  "value": {
+   "0.3": {
+    "accuracy": 0.71624,
+    "background_rejected": 43435,
+    "efficiency": 0.82847906,
+    "false_alarm_rate": 0.34164456,
+    "false_alarms": 22540,
+    "purity": 0.55567821,
+    "right": 71624,
+    "rows": 100000,
+    "signal_kept": 28189,
+    "signal_lost": 5836
+   },
+   "0.5": {
+    "accuracy": 0.75058,
+    "background_rejected": 56835,
+    "efficiency": 0.53557678,
+    "false_alarm_rate": 0.13853732,
+    "false_alarms": 9140,
+    "purity": 0.6659723,
+    "right": 75058,
+    "rows": 100000,
+    "signal_kept": 18223,
+    "signal_lost": 15802
+   },
+   "0.7": {
+    "accuracy": 0.70815,
+    "background_rejected": 63802,
+    "efficiency": 0.20611315,
+    "false_alarm_rate": 0.032936718,
+    "false_alarms": 2173,
+    "purity": 0.76344437,
+    "right": 70815,
+    "rows": 100000,
+    "signal_kept": 7013,
+    "signal_lost": 27012
+   }
+  }
+ },
+ "n30_weights": {
+  "how": "trained weights on rescaled columns",
+  "unit": "per s",
+  "value": {
+   "DER_deltaeta_jet_jet": -0.11105499,
+   "DER_deltar_tau_lep": 1.0324376,
+   "DER_lep_eta_centrality": -0.1105245,
+   "DER_mass_MMC": 0.21872246,
+   "DER_mass_jet_jet": 1.4494847,
+   "DER_mass_transverse_met_lep": -0.65382868,
+   "DER_mass_vis": -1.0797242,
+   "DER_met_phi_centrality": 0.22914147,
+   "DER_prodeta_jet_jet": -0.15526593,
+   "DER_pt_h": 0.21941889,
+   "DER_pt_ratio_lep_tau": -0.76299025,
+   "DER_pt_tot": -0.0032949575,
+   "DER_sum_pt": -0.035885642,
+   "PRI_jet_all_pt": -0.40325818,
+   "PRI_jet_leading_eta": 0.15371093,
+   "PRI_jet_leading_phi": 0.15324112,
+   "PRI_jet_leading_pt": 0.13480117,
+   "PRI_jet_num": -0.46885221,
+   "PRI_jet_subleading_eta": -0.12473671,
+   "PRI_jet_subleading_phi": -0.13081884,
+   "PRI_jet_subleading_pt": -0.13048302,
+   "PRI_lep_eta": -0.002523529,
+   "PRI_lep_phi": 0.0071108326,
+   "PRI_lep_pt": 1.0437195,
+   "PRI_met": 0.23757497,
+   "PRI_met_phi": 0.0010334172,
+   "PRI_met_sumet": -0.20118494,
+   "PRI_tau_eta": -0.0015680291,
+   "PRI_tau_phi": -0.002146832,
+   "PRI_tau_pt": 0.55078495
+  }
+ },
+ "n31_loss_by_pass": {
+  "how": "mean loss with Weight as a 31st column",
+  "unit": "",
+  "value": {
+   "0": 0.69314718,
+   "1000": 0.15216853,
+   "3000": 0.13126291
+  }
+ },
+ "n31_loss_rises_at": {
+  "how": "passes where the loss rose",
+  "unit": "passes",
+  "value": []
+ },
+ "n31_next_largest_weight": {
+  "how": "the next largest weight in size",
+  "unit": "per s",
+  "value": 0.75903145
+ },
+ "n31_test": {
+  "how": "test rows after 3000 passes at three cuts on yhat",
+  "unit": "rows / share",
+  "value": {
+   "0.3": {
+    "accuracy": 0.93068,
+    "background_rejected": 59163,
+    "efficiency": 0.99647318,
+    "false_alarm_rate": 0.10325123,
+    "false_alarms": 6812,
+    "purity": 0.83269887,
+    "right": 93068,
+    "rows": 100000,
+    "signal_kept": 33905,
+    "signal_lost": 120
+   },
+   "0.5": {
+    "accuracy": 0.95091,
+    "background_rejected": 61712,
+    "efficiency": 0.98101396,
+    "false_alarm_rate": 0.064615385,
+    "false_alarms": 4263,
+    "purity": 0.88674884,
+    "right": 95091,
+    "rows": 100000,
+    "signal_kept": 33379,
+    "signal_lost": 646
+   },
+   "0.7": {
+    "accuracy": 0.94931,
+    "background_rejected": 63999,
+    "efficiency": 0.90909625,
+    "false_alarm_rate": 0.029950739,
+    "false_alarms": 1976,
+    "purity": 0.93995381,
+    "right": 94931,
+    "rows": 100000,
+    "signal_kept": 30932,
+    "signal_lost": 3093
+   }
+  }
+ },
+ "n31_test_right_1000": {
+  "how": "test rows right after 1000 passes",
+  "unit": "rows",
+  "value": 94150
+ },
+ "n31_weight_on_Weight": {
+  "how": "the weight on the column Weight after 3000 passes",
+  "unit": "per s",
+  "value": -11.140106
+ },
+ "pairs_top3": {
+  "how": "training rows right for the best pairs (each pair rescaled, eta 1, 300 passes; a screen, not the slide's fit)",
+  "unit": "rows",
+  "value": [
+   [
+    178924,
+    "DER_mass_transverse_met_lep",
+    "PRI_tau_pt"
+   ],
+   [
+    175750,
+    "DER_mass_transverse_met_lep",
+    "DER_pt_ratio_lep_tau"
+   ],
+   [
+    174430,
+    "DER_mass_transverse_met_lep",
+    "DER_pt_tot"
+   ]
+  ]
+ },
+ "pairs_tried": {
+  "how": "pairs of the unmarked columns",
+  "unit": "pairs",
+  "value": 171
+ },
+ "pm_share_0p75_of_100000": {
+  "how": "sqrt(75 000)/100 000 x sqrt(0.25)",
+  "unit": "share",
+  "value": 0.0013693064
+ },
+ "pm_share_0p75_parts": {
+  "how": "sqrt(n)/N and the factor",
+  "unit": "",
+  "value": [
+   0.0027386128,
+   0.5
+  ]
+ },
+ "pub_doc_backgrounds": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "only three background processes were retained for the Challenge. The first comes from the decay of the Z boson (with mass 91.2 GeV) in two taus. [...] The second set contains events with a pair of top quarks [...] third set involves the decay of the W boson",
+  "source": "same, section 3.3",
+  "unit": "",
+  "value": "Z to tau tau, top pairs, W"
+ },
+ "pub_doc_citation": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "Learning to discover: the Higgs boson machine learning challenge. Claire Adam-Bourdarios, Glen Cowan, Cécile Germain, Isabelle Guyon, Balázs Kégl, David Rousseau. 21st January 2015, version 2.3; DOI 10.7483/OPENDATA.ATLAS.MQ5J.GHXA (record 329)",
+  "source": "same, title page",
+  "unit": "",
+  "value": "Adam-Bourdarios, Cowan, Germain, Guyon, Kégl, Rousseau"
+ },
+ "pub_doc_topology": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "events where one tau decays into an electron or a muon and two neutrinos, and the other tau decays in hadrons and a neutrino.",
+  "source": "same, section 3.2",
+  "unit": "",
+  "value": "one tau to e or mu, one to hadrons"
+ },
+ "pub_doc_undefined_value": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "Variables are indicated as “may be undefined” when it can happen that they are meaningless or cannot be computed; in this case, their value is −999.0, which is outside the normal range of all variables.",
+  "source": "https://opendata.cern.ch/eos/opendata/atlas/higgs-challenge-2014/atlas-higgs-challenge-2014.pdf (record 329, version 2.3, 21 Jan 2015), Appendix B",
+  "unit": "",
+  "value": -999.0
+ },
+ "pub_doc_weight": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "the sum of the weights of events falling in the region is an unbiased estimate of the expected number of events falling in the same region during a given fixed time interval. In our case, the weights correspond to the quantity of real data taken during the year 2012.",
+  "source": "same, section 3.3",
+  "unit": "",
+  "value": "sum of weights = expected number of events"
+ },
+ "pub_doc_weight_leak": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "Weights were not provided in the test set since the weight distribution of the signal and background sets are very different and so they would have given away the label immediately.",
+  "source": "same, section 3.3",
+  "unit": "",
+  "value": "weights give away the label"
+ },
+ "pub_faraday_dates": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "The six Christmas lectures delivered by Michael Faraday at the Royal Institution in December 1860 and January 1861 [...] the book [...] has not been out of print since its first publication in March 1861",
+  "source": "https://edu.rsc.org/feature/the-chemistry-of-candles/3007566.article",
+  "unit": "",
+  "value": "December 1860 and January 1861"
+ },
+ "pub_firth_1957": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "“You shall know a word by the company it keeps!” (Firth, 'A Synopsis of Linguistic Theory', Studies in Linguistic Analysis, Philological Society, Oxford 1957; QI cites the 1968 reprint, p. 179)",
+  "source": "https://quoteinvestigator.com/2022/09/18/word-company/",
+  "unit": "year",
+  "value": 1957
+ },
+ "pub_ghcn_citation": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "NOAA National Climatic Data Center. http://doi.org/10.7289/V5D21VHZ [access date]. (no licence is named in the readme)",
+  "source": "same, 'How to cite'",
+  "unit": "",
+  "value": "Menne et al. 2012, doi:10.7289/V5D21VHZ"
+ },
+ "pub_ghcn_flags": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "D = failed duplicate check; I = failed internal consistency check; N = failed naught check; X = failed bounds check",
+  "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt (version 3.35), QFLAG",
+  "unit": "",
+  "value": {
+   "D": "failed duplicate check",
+   "I": "failed internal consistency check",
+   "N": "failed naught check",
+   "X": "failed bounds check"
+  }
+ },
+ "pub_gpt2_parameters": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "Our largest model, GPT-2, is a 1.5B parameter Transformer (abstract; table 2 lists 1542M)",
+  "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+  "unit": "parameters",
+  "value": 1500000000.0
+ },
+ "pub_gpt3_parameters": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "175 billion parameters, 10x more than any previous non-sparse language model",
+  "source": "https://arxiv.org/abs/2005.14165 (Brown et al., 'Language Models are Few-Shot Learners', 28 May 2020)",
+  "unit": "parameters",
+  "value": 175000000000.0
+ },
+ "pub_hls4ml": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "hls4ml is a Python package for machine learning inference in FPGAs. We create firmware implementations of machine learning algorithms using high-level synthesis (HLS).",
+  "source": "https://fastmachinelearning.org/hls4ml/",
+  "unit": "version",
+  "value": "1.3.1"
+ },
+ "pub_nyt_1958": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "WASHINGTON, July 7 (UPI) -- The Navy revealed the embryo of an electronic computer today that it expects will be able to walk, talk, see, write, reproduce itself and be conscious of its existence.",
+  "source": "https://aitopics.org/doc/news:C85C11EF (index of The New York Times, New York edition, p. 25; nytimes.com refused the fetch)",
+  "unit": "",
+  "value": "8 July 1958, p. 25"
+ },
+ "pub_record328_doi": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "\"doi\": \"10.7483/OPENDATA.ATLAS.ZBP2.M5T8\"",
+  "source": "same",
+  "unit": "",
+  "value": "10.7483/OPENDATA.ATLAS.ZBP2.M5T8"
+ },
+ "pub_record328_events": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "\"number_events\": 818238 (the record's metadata; opendata.cern.ch/record/328 answered 504 on 17 Dec 2026)",
+  "source": "https://github.com/cernopendata/opendata.cern.ch/blob/master/data/records/atlas-higgs-challenge-2014.json",
+  "unit": "events",
+  "value": 818238
+ },
+ "pub_record328_file": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "\"checksum\": \"adler32:e4717bbe\", \"size\": 65630848, \"uri\": \"root://eospublic.cern.ch//eos/opendata/atlas/higgs-challenge-2014/atlas-higgs-challenge-2014-v2.csv.gz\"",
+  "source": "same",
+  "unit": "",
+  "value": "atlas-higgs-challenge-2014-v2.csv.gz"
+ },
+ "pub_record328_size_unpacked": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "\"size\": 195543089 (distribution), i.e. 186.5 MiB",
+  "source": "same",
+  "unit": "bytes",
+  "value": 195543089
+ },
+ "pub_teams_bulletin": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "The Challenge, hosted by Kaggle, had an all-time record of 1,785 teams participating.",
+  "source": "https://repository.cern/records/6edxa-d5h55 (CERN Bulletin, 'Machine Learning wins the Higgs Challenge', 26 Nov 2014)",
+  "unit": "teams",
+  "value": 1785
+ },
+ "pub_teams_opendata_docs": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "which ran from May to September 2014 [...] With almost 1,785 teams competing, the event was a huge success.",
+  "source": "https://github.com/cernopendata/opendata.cern.ch/blob/master/data/docs/atlas-higgs-machine-learning-challenge-2015/atlas-higgs-machine-learning-challenge-2015.md (source of opendata.cern.ch/docs/atlas-higgs-machine-learning-challenge, 504 on 17 Dec 2026)",
+  "unit": "teams",
+  "value": 1785
+ },
+ "pub_transformer": {
+  "how": "published; opened 17 Dec 2026",
+  "quote": "Vaswani, A. et al., 'Attention Is All You Need', submitted 12 Jun 2017",
+  "source": "https://arxiv.org/abs/1706.03762",
+  "unit": "year",
+  "value": 2017
+ },
+ "quickcheck_21_u": {
+  "how": "x1 = 20, x2 = 50",
+  "unit": "",
+  "value": 0.5
+ },
+ "quickcheck_21_yhat": {
+  "how": "sigmoid(0.5)",
+  "unit": "",
+  "value": 0.62245933
+ },
+ "second_best_single_cut_30": {
+  "how": "the next column and its training accuracy",
+  "unit": "share",
+  "value": [
+   "DER_deltaeta_jet_jet",
+   0.692324
+  ]
+ },
+ "test_baseline_background_right": {
+  "how": "always background, test rows",
+  "unit": "rows",
+  "value": 65975
+ },
+ "test_baseline_background_share": {
+  "how": "on the 100 000 test rows",
+  "unit": "share",
+  "value": 0.65975
+ },
+ "test_cut28p4_right": {
+  "how": "x1 < 28.4 GeV on the test rows",
+  "unit": "rows",
+  "value": 69727
+ },
+ "test_cut30_counts": {
+  "how": "x1 < 30 GeV on the test rows",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 50089,
+   "false_alarms": 15886,
+   "right": 69732,
+   "rows": 100000,
+   "signal_kept": 19643,
+   "signal_lost": 14382
+  }
+ },
+ "test_rows": {
+  "how": "KaggleSet b",
+  "unit": "rows",
+  "value": 100000
+ },
+ "train2_calibration": {
+  "how": "share of signal per unit of the trained u (rounded weights), beside sigmoid at the bin's middle",
+  "unit": "",
+  "value": [
+   {
+    "from": null,
+    "pm": 0.0063286998,
+    "rows": 3892,
+    "share": 0.19321686,
+    "sigmoid_mid": null,
+    "to": -3
+   },
+   {
+    "from": -3,
+    "pm": 0.0017401077,
+    "rows": 25025,
+    "share": 0.082597403,
+    "sigmoid_mid": 0.07585818,
+    "to": -2
+   },
+   {
+    "from": -2,
+    "pm": 0.0012291397,
+    "rows": 80060,
+    "share": 0.14076942,
+    "sigmoid_mid": 0.18242552,
+    "to": -1
+   },
+   {
+    "from": -1,
+    "pm": 0.0017538762,
+    "rows": 79268,
+    "share": 0.42148156,
+    "sigmoid_mid": 0.37754067,
+    "to": 0
+   },
+   {
+    "from": 0,
+    "pm": 0.0020768049,
+    "rows": 54806,
+    "share": 0.6166843,
+    "sigmoid_mid": 0.62245933,
+    "to": 1
+   },
+   {
+    "from": 1,
+    "pm": 0.0064787277,
+    "rows": 5472,
+    "share": 0.64254386,
+    "sigmoid_mid": 0.81757448,
+    "to": 2
+   },
+   {
+    "from": 2,
+    "pm": 0.012849973,
+    "rows": 1477,
+    "share": 0.57819905,
+    "sigmoid_mid": null,
+    "to": null
+   }
+  ]
+ },
+ "train2_calibration_maxdiff_m3_to_1": {
+  "how": "largest |counted share - sigmoid(middle)| for -3 <= u < 1",
+  "unit": "share",
+  "value": 0.043940887
+ },
+ "train2_calibration_rows_m3_to_1": {
+  "how": "rows with -3 <= u < 1",
+  "unit": "rows",
+  "value": 239159
+ },
+ "train2_counts_test": {
+  "how": "rounded trained weights on the test rows",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 56537,
+   "false_alarms": 9438,
+   "right": 71727,
+   "rows": 100000,
+   "signal_kept": 15190,
+   "signal_lost": 18835
+  }
+ },
+ "train2_counts_train": {
+  "how": "rounded trained weights, signal if u > 0, exact",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 140746,
+   "false_alarms": 23587,
+   "right": 178914,
+   "rows": 250000,
+   "signal_kept": 38168,
+   "signal_lost": 47499
+  }
+ },
+ "train2_loss_by_pass": {
+  "how": "mean loss after k passes (x/100, eta 1, full batch)",
+  "unit": "",
+  "value": {
+   "0": 0.69314718,
+   "1": 0.65586271,
+   "10": 0.6071243,
+   "100": 0.55617582,
+   "1000": 0.55273716,
+   "2": 0.63847941,
+   "3000": 0.55273714
+  }
+ },
+ "train2_loss_rises_at": {
+  "how": "passes where the loss rose (empty = falls every pass)",
+  "unit": "passes",
+  "value": [
+   2300,
+   2346,
+   2348,
+   2365,
+   2408
+  ]
+ },
+ "train2_mean_loss_rounded": {
+  "how": "mean loss with the rounded weights",
+  "unit": "",
+  "value": 0.55273818
+ },
+ "train2_share_train": {
+  "how": "",
+  "unit": "share",
+  "value": 0.715656
+ },
+ "train2_weights_per_gev_1000": {
+  "how": "after 1000 passes",
+  "unit": "1/GeV, 1/GeV, 1",
+  "value": [
+   -0.025666264,
+   0.020120079,
+   -0.31503883
+  ]
+ },
+ "train2_weights_per_gev_3000": {
+  "how": "after 3000 passes",
+  "unit": "1/GeV, 1/GeV, 1",
+  "value": [
+   -0.025661303,
+   0.020144996,
+   -0.31625581
+  ]
+ },
+ "train2_weights_rounded": {
+  "how": "w1, w2 to 4 decimals, b to 3",
+  "unit": "",
+  "value": [
+   -0.0257,
+   0.0201,
+   -0.316
+  ]
+ },
+ "train_baseline_background_right": {
+  "how": "always background, training rows",
+  "unit": "rows",
+  "value": 164333
+ },
+ "train_baseline_background_share": {
+  "how": "164 333 / 250 000",
+  "unit": "share",
+  "value": 0.657332
+ },
+ "train_baseline_signal_right": {
+  "how": "always signal, training rows",
+  "unit": "rows",
+  "value": 85667
+ },
+ "train_baseline_signal_share": {
+  "how": "85 667 / 250 000",
+  "unit": "share",
+  "value": 0.342668
+ },
+ "train_gev_loss": {
+  "how": "in GeV, eta 0.0001, from -0.03, 0, 0.9: mean loss at pass 0 and 20 000",
+  "unit": "",
+  "value": {
+   "0": 0.57593847,
+   "20000": 0.57006638
+  }
+ },
+ "train_rows": {
+  "how": "KaggleSet t",
+  "unit": "rows",
+  "value": 250000
+ },
+ "train_weight_s": {
+  "how": "s (ddof 1) of Weight on the training rows",
+  "unit": "",
+  "value": 0.57173252
+ },
+ "unmarked_columns": {
+  "how": "columns with a value on every row",
+  "unit": "",
+  "value": [
+   "DER_mass_transverse_met_lep",
+   "DER_mass_vis",
+   "DER_pt_h",
+   "DER_deltar_tau_lep",
+   "DER_pt_tot",
+   "DER_sum_pt",
+   "DER_pt_ratio_lep_tau",
+   "DER_met_phi_centrality",
+   "PRI_tau_pt",
+   "PRI_tau_eta",
+   "PRI_tau_phi",
+   "PRI_lep_pt",
+   "PRI_lep_eta",
+   "PRI_lep_phi",
+   "PRI_met",
+   "PRI_met_phi",
+   "PRI_met_sumet",
+   "PRI_jet_num",
+   "PRI_jet_all_pt"
+  ]
+ },
+ "update_row100000": {
+  "how": "one step on row 100000 from w1 = -0.03, w2 = 0, b = 0.9, eta = 0.0001; nudges of +0.0001",
+  "unit": "",
+  "value": {
+   "b_new": 0.90006569,
+   "chain_dloss_dyhat": -2.9148705,
+   "chain_du_dw1": 51.655,
+   "chain_dyhat_du": 0.22537248,
+   "chain_product": -33.933801,
+   "dloss_w1": -0.0033903718,
+   "dloss_w2": -0.0021428925,
+   "loss": 1.0698254,
+   "loss_new": 0.91560403,
+   "loss_w1_nudged": 1.066435,
+   "loss_w2_nudged": 1.0676825,
+   "miss": 0.65693159,
+   "miss_x1": 33.933801,
+   "miss_x2": 21.440933,
+   "slope_w1": -33.903718,
+   "slope_w2": -21.428925,
+   "u": -0.64965,
+   "u_new": -0.40432034,
+   "w1_new": -0.02660662,
+   "w2_new": 0.0021440933,
+   "yhat": 0.34306841,
+   "yhat_new": 0.40027478
+  }
+ },
+ "vilnius_columns": {
+  "how": "",
+  "unit": "columns",
+  "value": 16
+ },
+ "vilnius_flag_nothing_right": {
+  "how": "'flag nothing' on the sample",
+  "unit": "days, share",
+  "value": [
+   946,
+   0.88909774
+  ]
+ },
+ "vilnius_rows": {
+  "how": "rows of LH000026730.csv",
+  "unit": "rows",
+  "value": 51041
+ },
+ "vilnius_sample": {
+  "how": "three years; rule TMAX < TMIN or TMAX < TAVG",
+  "unit": "days",
+  "value": {
+   "1914": {
+    "by_letter": {
+     "D": 62,
+     "I": 8
+    },
+    "days": 334,
+    "flagged": 70,
+    "flagged_months": {
+     "01": 5,
+     "02": 1,
+     "03": 1,
+     "05": 1,
+     "07": 31,
+     "08": 31
+    },
+    "rule_false_alarms": 0,
+    "rule_found": 2
+   },
+   "1999": {
+    "N_tavg_max": 21.8,
+    "N_tmax_values": [
+     0.0
+    ],
+    "by_letter": {
+     "I": 18,
+     "N": 5
+    },
+    "days": 365,
+    "flagged": 23,
+    "flagged_months": {
+     "01": 2,
+     "04": 7,
+     "05": 6,
+     "06": 3,
+     "07": 5
+    },
+    "rule_false_alarms": 10,
+    "rule_found": 23
+   },
+   "2002": {
+    "by_letter": {
+     "I": 25
+    },
+    "days": 365,
+    "flagged": 25,
+    "flagged_months": {
+     "12": 25
+    },
+    "flagged_tmax_below_tmin": 25,
+    "rule_false_alarms": 6,
+    "rule_found": 25
+   }
+  }
+ },
+ "vilnius_sample_totals": {
+  "how": "the three years together",
+  "unit": "days",
+  "value": {
+   "days": 1064,
+   "false_alarms": 16,
+   "flagged": 118,
+   "found": 50
+  }
+ },
+ "vilnius_tmax_days": {
+  "how": "rows with a TMAX",
+  "unit": "days",
+  "value": 42719
+ },
+ "vilnius_tmax_flagged": {
+  "how": "TMAX with a quality flag (second field of TMAX_ATTRIBUTES)",
+  "unit": "days",
+  "value": 280
+ },
+ "vilnius_tmax_flags": {
+  "how": "by letter",
+  "unit": "days",
+  "value": {
+   "D": 62,
+   "I": 210,
+   "N": 6,
+   "X": 2
+  }
+ },
+ "weight_gap": {
+  "how": "largest signal Weight, smallest background Weight (all rows)",
+  "unit": "",
+  "value": [
+   0.0057206825,
+   0.019532762
+  ]
+ },
+ "weight_gap_over_s": {
+  "how": "(gap between the classes) / s of Weight on the training rows",
+  "unit": "",
+  "value": 0.024158289
+ },
+ "x1_bin_rows": {
+  "how": "rows per bin",
+  "unit": "rows",
+  "value": [
+   35419,
+   29010,
+   24478,
+   22227,
+   21143,
+   21929,
+   24013,
+   25106,
+   19301,
+   11502,
+   6245,
+   3531,
+   1971,
+   1207,
+   817,
+   2101
+  ]
+ },
+ "x1_hist_background": {
+  "how": "training background rows per 10 GeV of x1; last bin 150 and above",
+  "unit": "rows",
+  "value": [
+   14672,
+   12939,
+   11808,
+   12184,
+   13329,
+   15829,
+   19660,
+   22320,
+   17547,
+   10469,
+   5637,
+   3100,
+   1671,
+   997,
+   655,
+   1516
+  ]
+ },
+ "x1_hist_signal": {
+  "how": "training signal rows per 10 GeV of x1 from 0; last bin 150 and above",
+  "unit": "rows",
+  "value": [
+   20747,
+   16071,
+   12670,
+   10043,
+   7814,
+   6100,
+   4353,
+   2786,
+   1754,
+   1033,
+   608,
+   431,
+   300,
+   210,
+   162,
+   585
+  ]
+ },
+ "x1_marked_rows": {
+  "how": "transverse mass == -999.0, all rows",
+  "unit": "rows",
+  "value": 0
+ },
+ "x1_range_all": {
+  "how": "min and max of DER_mass_transverse_met_lep, all rows",
+  "unit": "GeV",
+  "value": [
+   0.0,
+   968.669
+  ]
+ },
+ "x1_share_signal_per_bin": {
+  "how": "signal / (signal + background) per bin",
+  "unit": "share",
+  "value": [
+   0.58575906,
+   0.55398139,
+   0.51760765,
+   0.45183785,
+   0.36957858,
+   0.27817046,
+   0.18127681,
+   0.11096949,
+   0.09087612,
+   0.089810468,
+   0.097357886,
+   0.12206174,
+   0.152207,
+   0.17398509,
+   0.19828641,
+   0.27843884
+  ]
+ },
+ "x1_share_signal_per_bin_pm": {
+  "how": "± of each bin's share: sqrt(n)/N x sqrt(1 - share)",
+  "unit": "share",
+  "value": [
+   0.0026173866,
+   0.0029184363,
+   0.0031938358,
+   0.0033381466,
+   0.0033195986,
+   0.0030259616,
+   0.0024860878,
+   0.0019823091,
+   0.0020689334,
+   0.002665893,
+   0.0037512598,
+   0.0055090017,
+   0.0080913114,
+   0.010911798,
+   0.013949064,
+   0.0097788651
+  ]
+ },
+ "x1_train_mean": {
+  "how": "mean on the training rows",
+  "unit": "GeV",
+  "value": 49.239819
+ },
+ "x1_train_s": {
+  "how": "s (ddof 1) on the training rows",
+  "unit": "GeV",
+  "value": 35.344886
+ },
+ "x2_marked_rows": {
+  "how": "tau momentum == -999.0, all rows",
+  "unit": "rows",
+  "value": 0
+ },
+ "x2_range_all": {
+  "how": "min and max of PRI_tau_pt, all rows",
+  "unit": "GeV",
+  "value": [
+   20.0,
+   764.408
+  ]
+ },
+ "x2_train_mean": {
+  "how": "mean on the training rows",
+  "unit": "GeV",
+  "value": 38.707419
+ },
+ "x2_train_s": {
+  "how": "s (ddof 1) on the training rows",
+  "unit": "GeV",
+  "value": 22.412081
+ }
+}

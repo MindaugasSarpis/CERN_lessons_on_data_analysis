@@ -1,0 +1,2842 @@
+{
+ "about": "P10 · Fitting by Gradient Descent: every number of the brief, recomputed by figures/src/data2027/p10_10_fitting_by_gradient_descent.py",
+ "accessed": "2026-12-17",
+ "sources": {
+  "vilnius": {
+   "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv",
+   "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071",
+   "bytes": 6119696
+  },
+  "ghcnd_readme": {
+   "address": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "sha256": "0e4e6f0e6947cf1add884c328a01760f31c56ef5fb86b85ed57dd5dc4c4aeaa6",
+   "bytes": 29587
+  },
+  "noaa_record": {
+   "address": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+   "sha256": "132a61d748baba7f7f18bc0f7a9db49f8036f7a4ef4fd3b7939e0fdb188fe4d5",
+   "bytes": 184457
+  },
+  "co2": {
+   "address": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+   "sha256": "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16",
+   "bytes": 38821
+  },
+  "exoplanets": {
+   "address": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name,hostname,pl_orbper,pl_orbsmax,st_mass,discoverymethod+from+pscomppars&format=csv",
+   "sha256": "ba9baeec4c7f3093f6aec015e2eaf43d14e863fa593bb3e88cfa792d1af07df4",
+   "bytes": 478297
+  },
+  "factsheet_index": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "sha256": "4eec48c665260ca52ba0fcefe30bfb0a04fba2fff28c4a5f4236f0b6dad81518",
+   "bytes": 14366
+  },
+  "fact_notes": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/fact_notes.html",
+   "sha256": "549150c04a2fd9bb90d68326adfd604e0f5f028b48c9572bf0972bce1bf87825",
+   "bytes": 14276
+  },
+  "nasa_media": {
+   "address": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "sha256": "3d0f7d19117ab734746c86ddb4e245cb10270be1b48d7ee15140dfd691d9ff96",
+   "bytes": 319570
+  },
+  "minuit2": {
+   "address": "https://root.cern/doc/master/Minuit2Page.html",
+   "sha256": "268a62660f9f6409afd1d06c70eebc4feed045cd715bd1642977450bfca26e97",
+   "bytes": 125295
+  },
+  "iminuit_home": {
+   "address": "https://scikit-hep.org/iminuit/",
+   "sha256": "24fddfde479791bf5783e46ed1da6fe3e46620babe53f48e2eb8967ca5a7539c",
+   "bytes": 23873
+  },
+  "iminuit_reference": {
+   "address": "https://scikit-hep.org/iminuit/reference.html",
+   "sha256": "cbfb0ad2940aefef46c5a6167c73ffeae4858bf9002466c81a8008254586b771",
+   "bytes": 498590
+  },
+  "james_roos": {
+   "address": "https://api.crossref.org/works/10.1016/0010-4655(75)90039-9",
+   "sha256": "3b09ebb2d9786bf6507230580f95048e95921c2b1fe01bbb300cd89143c12fc5",
+   "bytes": 4158
+  },
+  "box1979": {
+   "address": "https://api.crossref.org/works/10.1016/B978-0-12-438150-6.50018-2",
+   "sha256": "66b412bb69358fe2487340a70269f76d4652c26582addbef053d58b23e114d2e",
+   "bytes": 7087
+  },
+  "pypi_iminuit": {
+   "address": "https://pypi.org/pypi/iminuit/json",
+   "sha256": "47abd07d4420fa2d9df847b262565178a63dc5fa7cd1ee1b1e9d6279b33e8026",
+   "bytes": 2003338
+  },
+  "3b1b": {
+   "address": "https://www.3blue1brown.com/faq",
+   "sha256": "b777c41ac9973271568a0a9f10ec40ab701ecb383d0280752bd3b9a7ea67a3af",
+   "bytes": 105787
+  },
+  "wiki_box": {
+   "address": "https://en.wikipedia.org/wiki/All_models_are_wrong",
+   "sha256": "4fb9074fb377da9264e139477d21e0edc11b9a14aef48c6074dd6e5c8b38f090",
+   "bytes": 132709
+  },
+  "exo_ack": {
+   "address": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html",
+   "sha256": "480c064570d47c6c4f69baf86767bbb5c1dac20115c66c2b6da8c61a994147b6",
+   "bytes": 27506
+  },
+  "exo_doi": {
+   "address": "https://exoplanetarchive.ipac.caltech.edu/docs/doi.html",
+   "sha256": "52de3e7779e10f47c4e7ed3a908c29a5b5ac51706d95b514c767bbb25bb07ff0",
+   "bytes": 39122
+  },
+  "mercury": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+   "sha256": "170d9f2d2ba7f7ae322c68d473ccb0b35ab94f4b4aca197bf74fe3b7e4e10f3f",
+   "bytes": 10878
+  },
+  "venus": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+   "sha256": "473c61da0bf7188764ec8ae5b12c0fdc9f922bccd9e3f6b47c885fef0723541c",
+   "bytes": 10558
+  },
+  "earth": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "sha256": "1b06e3ec31249d063d40d1b38837fac89ddcd2f4b25268b38e8a6d5f413e70ef",
+   "bytes": 5490
+  },
+  "mars": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "sha256": "366b0ce9b69cbee370be904956748af954468a41b93dc71a796a986519aa8d74",
+   "bytes": 13261
+  },
+  "jupiter": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "sha256": "9ac7835ae5387261bc02019a641bbfc8450122ffebebffea5678c3de6c54d0cb",
+   "bytes": 11195
+  },
+  "saturn": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "sha256": "6d09ba010cacef61c8ae1a1ff137b06e5464e99461faf8f32c107419c474d06d",
+   "bytes": 11257
+  },
+  "uranus": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+   "sha256": "02389139f8345a4328fc8f8956012cb72f691c6c7c2854c03c0b2512a063de81",
+   "bytes": 10941
+  },
+  "neptune": {
+   "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "sha256": "4b9166f959be2b507eea77a9eef56f4e5679b693ba75151072a28bb228f44328",
+   "bytes": 11071
+  }
+ },
+ "numbers": {
+  "vilnius_bytes": {
+   "value": 6119696,
+   "unit": "bytes",
+   "how": "size of the downloaded file"
+  },
+  "vilnius_rows": {
+   "value": 51041,
+   "unit": "rows",
+   "how": "data rows of the CSV (header not counted)"
+  },
+  "vilnius_columns": {
+   "value": 16,
+   "unit": "columns",
+   "how": "columns of the CSV header"
+  },
+  "vilnius_first_date": {
+   "value": "1881-01-01",
+   "unit": "",
+   "how": "DATE of the first row"
+  },
+  "vilnius_last_date": {
+   "value": "2025-08-24",
+   "unit": "",
+   "how": "DATE of the last row"
+  },
+  "vilnius_row_verbatim_2024_07_01": {
+   "value": "\"LH000026730\",\"2024-07-01\",\"54.6331\",\"25.1\",\"156.0\",\"VILNIUS, LH\",,,,,,,,,\"  226\",\"H,,S\"",
+   "unit": "",
+   "how": "the line of 1 July 2024 as it stands in the file"
+  },
+  "tavg_rows": {
+   "value": 50814,
+   "unit": "rows",
+   "how": "rows with a TAVG value"
+  },
+  "tavg_quality_flags": {
+   "value": 0,
+   "unit": "rows",
+   "how": "TAVG rows with a quality flag (second attribute) set"
+  },
+  "tavg_mflag_H_rows": {
+   "value": 11635,
+   "unit": "rows",
+   "how": "TAVG rows whose first attribute is H (average of hourly values)"
+  },
+  "tavg_source_last_r": {
+   "value": "1993-12-31",
+   "unit": "",
+   "how": "last DATE whose TAVG source (third attribute) is r"
+  },
+  "tavg_source_first_S_from_1994": {
+   "value": "1994-01-01",
+   "unit": "",
+   "how": "first DATE in 1994 or later with source S"
+  },
+  "tavg_source_S_days_1992": {
+   "value": 92,
+   "unit": "days",
+   "how": "TAVG days of 1992 with source S"
+  },
+  "tavg_source_S_days_before_1994": {
+   "value": 92,
+   "unit": "days",
+   "how": "TAVG days before 1994 with source S"
+  },
+  "tavg_sources": {
+   "value": [
+    "S",
+    "r"
+   ],
+   "unit": "",
+   "how": "TAVG source letters present"
+  },
+  "tmax_source_last_r": {
+   "value": "1993-12-31",
+   "unit": "",
+   "how": "last DATE whose TMAX source is r"
+  },
+  "tmax_source_first_E_from_1994": {
+   "value": "1994-01-01",
+   "unit": "",
+   "how": "first DATE in 1994 or later whose TMAX source is E"
+  },
+  "tmax_source_E_before_1994": {
+   "value": [
+    5832,
+    "1900-01-01",
+    "1992-07-31"
+   ],
+   "unit": "days, first, last",
+   "how": "TMAX days with source E before 1994: count, first and last date"
+  },
+  "tmax_sources_from_1994": {
+   "value": {
+    "E": 5843,
+    "S": 4055,
+    "r": 0
+   },
+   "unit": "days",
+   "how": "TMAX days from 1994 on, by source letter"
+  },
+  "tmin_source_last_r": {
+   "value": "1993-12-31",
+   "unit": "",
+   "how": "last DATE whose TMIN source is r"
+  },
+  "tmin_source_first_E_from_1994": {
+   "value": "1994-01-01",
+   "unit": "",
+   "how": "first DATE in 1994 or later whose TMIN source is E"
+  },
+  "tmin_source_E_before_1994": {
+   "value": [
+    5156,
+    "1900-01-01",
+    "1992-07-31"
+   ],
+   "unit": "days, first, last",
+   "how": "TMIN days with source E before 1994: count, first and last date"
+  },
+  "tmin_sources_from_1994": {
+   "value": {
+    "E": 5844,
+    "S": 1854,
+    "r": 0
+   },
+   "unit": "days",
+   "how": "TMIN days from 1994 on, by source letter"
+  },
+  "years_with_values": {
+   "value": 142,
+   "unit": "years",
+   "how": "calendar years with at least one TAVG value"
+  },
+  "years_without_values": {
+   "value": [
+    1916,
+    1917,
+    1944
+   ],
+   "unit": "",
+   "how": "years between the first and last year of the file with no TAVG value"
+  },
+  "years_counted": {
+   "value": 134,
+   "unit": "years",
+   "how": "years up to 2024 with at least 350 TAVG values"
+  },
+  "years_counted_first_last": {
+   "value": [
+    1881,
+    2024
+   ],
+   "unit": "",
+   "how": "first and last counted year"
+  },
+  "years_under_360_days": {
+   "value": {
+    "1883": 59,
+    "1884": 294,
+    "1890": 335,
+    "1892": 335,
+    "1915": 212,
+    "1920": 213,
+    "1941": 212,
+    "2024": 355,
+    "2025": 236
+   },
+   "unit": "days",
+   "how": "years with fewer than 360 TAVG values, and their counts"
+  },
+  "complete_1961_2024": {
+   "value": true,
+   "unit": "",
+   "how": "every year 1961-2024 has at least 350 values"
+  },
+  "missing_days_2024": {
+   "value": [
+    "2024-03-28",
+    "2024-03-29",
+    "2024-03-30",
+    "2024-03-31",
+    "2024-05-01",
+    "2024-08-12",
+    "2024-11-18",
+    "2024-11-19",
+    "2024-11-20",
+    "2024-11-21",
+    "2024-12-01"
+   ],
+   "unit": "",
+   "how": "dates of 2024 without TAVG"
+  },
+  "days_2024": {
+   "value": 355,
+   "unit": "days",
+   "how": "TAVG values in 2024"
+  },
+  "sum_2024_tenths": {
+   "value": 33095,
+   "unit": "tenths of °C",
+   "how": "sum of TAVG in 2024"
+  },
+  "mean_2024_tenths": {
+   "value": 93.23,
+   "unit": "tenths of °C",
+   "how": "sum ÷ days, two decimals"
+  },
+  "days_1941": {
+   "value": 212,
+   "unit": "days",
+   "how": "TAVG values in 1941"
+  },
+  "days_2025": {
+   "value": 236,
+   "unit": "days",
+   "how": "TAVG values in 2025"
+  },
+  "days_1883": {
+   "value": 59,
+   "unit": "days",
+   "how": "TAVG values in 1883"
+  },
+  "mean_1883_incomplete": {
+   "value": -5.63,
+   "unit": "°C",
+   "how": "mean of the 59 values of 1883 ÷ 10"
+  },
+  "mean_2025_incomplete": {
+   "value": 8.99,
+   "unit": "°C",
+   "how": "mean of the values of 2025 (to the last date) ÷ 10"
+  },
+  "four_values": {
+   "value": [
+    7.05,
+    7.55,
+    8.46,
+    9.32
+   ],
+   "unit": "°C",
+   "how": "yearly means 2021-2024 at two decimals"
+  },
+  "four_sum": {
+   "value": 32.38,
+   "unit": "°C",
+   "how": "sum of the four"
+  },
+  "four_mean": {
+   "value": 8.095,
+   "unit": "°C",
+   "how": "sum ÷ 4"
+  },
+  "four_misses_mu_8": {
+   "value": [
+    -0.95,
+    -0.45,
+    0.46,
+    1.32
+   ],
+   "unit": "°C",
+   "how": "d_i = y_i − μ at μ = 8"
+  },
+  "four_sum_misses_mu_8": {
+   "value": 0.38,
+   "unit": "°C",
+   "how": "Σ d_i"
+  },
+  "four_squares_mu_8": {
+   "value": [
+    0.9025,
+    0.2025,
+    0.2116,
+    1.7424
+   ],
+   "unit": "°C²",
+   "how": "d_i²"
+  },
+  "four_S_mu_8": {
+   "value": 3.059,
+   "unit": "°C²",
+   "how": "S = Σ d_i²"
+  },
+  "four_dSdmu_mu_8": {
+   "value": -0.76,
+   "unit": "°C² per °C",
+   "how": "dS/dμ = −2 Σ d_i"
+  },
+  "four_misses_mu_8_5": {
+   "value": [
+    -1.45,
+    -0.95,
+    -0.04,
+    0.82
+   ],
+   "unit": "°C",
+   "how": "d_i = y_i − μ at μ = 8.5"
+  },
+  "four_sum_misses_mu_8_5": {
+   "value": -1.62,
+   "unit": "°C",
+   "how": "Σ d_i"
+  },
+  "four_squares_mu_8_5": {
+   "value": [
+    2.1025,
+    0.9025,
+    0.0016,
+    0.6724
+   ],
+   "unit": "°C²",
+   "how": "d_i²"
+  },
+  "four_S_mu_8_5": {
+   "value": 3.679,
+   "unit": "°C²",
+   "how": "S = Σ d_i²"
+  },
+  "four_dSdmu_mu_8_5": {
+   "value": 3.24,
+   "unit": "°C² per °C",
+   "how": "dS/dμ = −2 Σ d_i"
+  },
+  "four_misses_mu_mean": {
+   "value": [
+    -1.045,
+    -0.545,
+    0.365,
+    1.225
+   ],
+   "unit": "°C",
+   "how": "d_i = y_i − μ at μ = 8.095"
+  },
+  "four_sum_misses_mu_mean": {
+   "value": 0.0,
+   "unit": "°C",
+   "how": "Σ d_i"
+  },
+  "four_squares_mu_mean": {
+   "value": [
+    1.092025,
+    0.297025,
+    0.133225,
+    1.500625
+   ],
+   "unit": "°C²",
+   "how": "d_i²"
+  },
+  "four_S_mu_mean": {
+   "value": 3.0229,
+   "unit": "°C²",
+   "how": "S = Σ d_i²"
+  },
+  "four_dSdmu_mu_mean": {
+   "value": 0.0,
+   "unit": "°C² per °C",
+   "how": "dS/dμ = −2 Σ d_i"
+  },
+  "four_misses_mu_9": {
+   "value": [
+    -1.95,
+    -1.45,
+    -0.54,
+    0.32
+   ],
+   "unit": "°C",
+   "how": "d_i = y_i − μ at μ = 9"
+  },
+  "four_sum_misses_mu_9": {
+   "value": -3.62,
+   "unit": "°C",
+   "how": "Σ d_i"
+  },
+  "four_squares_mu_9": {
+   "value": [
+    3.8025,
+    2.1025,
+    0.2916,
+    0.1024
+   ],
+   "unit": "°C²",
+   "how": "d_i²"
+  },
+  "four_S_mu_9": {
+   "value": 6.299,
+   "unit": "°C²",
+   "how": "S = Σ d_i²"
+  },
+  "four_dSdmu_mu_9": {
+   "value": 7.24,
+   "unit": "°C² per °C",
+   "how": "dS/dμ = −2 Σ d_i"
+  },
+  "four_S_min": {
+   "value": 3.0229,
+   "unit": "°C²",
+   "how": "S at the mean; S(μ) = S_min + 4 (μ − mean)²"
+  },
+  "four_nudge_S_h_1": {
+   "value": 6.299,
+   "unit": "°C²",
+   "how": "S(8 + 1)"
+  },
+  "four_nudge_rate_h_1": {
+   "value": 3.24,
+   "unit": "°C² per °C",
+   "how": "(S(8 + h) − S(8)) ÷ h, h = 1; differs from the tangent −0.76 by 4h"
+  },
+  "four_nudge_S_h_0.1": {
+   "value": 3.023,
+   "unit": "°C²",
+   "how": "S(8 + 0.1)"
+  },
+  "four_nudge_rate_h_0.1": {
+   "value": -0.36,
+   "unit": "°C² per °C",
+   "how": "(S(8 + h) − S(8)) ÷ h, h = 0.1; differs from the tangent −0.76 by 4h"
+  },
+  "four_nudge_S_h_0.01": {
+   "value": 3.0518,
+   "unit": "°C²",
+   "how": "S(8 + 0.01)"
+  },
+  "four_nudge_rate_h_0.01": {
+   "value": -0.72,
+   "unit": "°C² per °C",
+   "how": "(S(8 + h) − S(8)) ÷ h, h = 0.01; differs from the tangent −0.76 by 4h"
+  },
+  "four_nudge_S_h_0.001": {
+   "value": 3.058244,
+   "unit": "°C²",
+   "how": "S(8 + 0.001)"
+  },
+  "four_nudge_rate_h_0.001": {
+   "value": -0.756,
+   "unit": "°C² per °C",
+   "how": "(S(8 + h) − S(8)) ÷ h, h = 0.001; differs from the tangent −0.76 by 4h"
+  },
+  "one_term_nudge_2024": {
+   "value": -2.63,
+   "unit": "°C² per °C",
+   "how": "((1.32 − 0.01)² − 1.32²) ÷ 0.01 = −2 d + h"
+  },
+  "four_terms_minus2d_mu_8": {
+   "value": [
+    1.9,
+    0.9,
+    -0.92,
+    -2.64
+   ],
+   "unit": "°C² per °C",
+   "how": "−2 d_i at μ = 8"
+  },
+  "descent_first_slope": {
+   "value": -24.76,
+   "unit": "°C² per °C",
+   "how": "dS/dμ at μ = 5"
+  },
+  "descent_eta_0.1_path": {
+   "value": [
+    7.476,
+    7.9712,
+    8.0702,
+    8.09,
+    8.094
+   ],
+   "unit": "°C",
+   "how": "μ ← μ − η dS/dμ from 5, η = 0.1, 5 steps"
+  },
+  "descent_eta_0.1_slopes": {
+   "value": [
+    -24.76,
+    -4.952,
+    -0.9904,
+    -0.1981,
+    -0.0396
+   ],
+   "unit": "°C² per °C",
+   "how": "dS/dμ before each step"
+  },
+  "descent_eta_0.1_gap_factor": {
+   "value": 0.2,
+   "unit": "",
+   "how": "1 − 8η: each step multiplies the gap to the mean by it"
+  },
+  "descent_eta_0.125_path": {
+   "value": [
+    8.095
+   ],
+   "unit": "°C",
+   "how": "μ ← μ − η dS/dμ from 5, η = 0.125, 1 steps"
+  },
+  "descent_eta_0.125_slopes": {
+   "value": [
+    -24.76
+   ],
+   "unit": "°C² per °C",
+   "how": "dS/dμ before each step"
+  },
+  "descent_eta_0.125_gap_factor": {
+   "value": 0.0,
+   "unit": "",
+   "how": "1 − 8η: each step multiplies the gap to the mean by it"
+  },
+  "descent_eta_0.2_path": {
+   "value": [
+    9.952,
+    6.9808,
+    8.7635,
+    7.6939,
+    8.3357
+   ],
+   "unit": "°C",
+   "how": "μ ← μ − η dS/dμ from 5, η = 0.2, 5 steps"
+  },
+  "descent_eta_0.2_slopes": {
+   "value": [
+    -24.76,
+    14.856,
+    -8.9136,
+    5.3482,
+    -3.2089
+   ],
+   "unit": "°C² per °C",
+   "how": "dS/dμ before each step"
+  },
+  "descent_eta_0.2_gap_factor": {
+   "value": -0.6,
+   "unit": "",
+   "how": "1 − 8η: each step multiplies the gap to the mean by it"
+  },
+  "descent_eta_0.25_path": {
+   "value": [
+    11.19,
+    5.0,
+    11.19,
+    5.0
+   ],
+   "unit": "°C",
+   "how": "μ ← μ − η dS/dμ from 5, η = 0.25, 4 steps"
+  },
+  "descent_eta_0.25_slopes": {
+   "value": [
+    -24.76,
+    24.76,
+    -24.76,
+    24.76
+   ],
+   "unit": "°C² per °C",
+   "how": "dS/dμ before each step"
+  },
+  "descent_eta_0.25_gap_factor": {
+   "value": -1.0,
+   "unit": "",
+   "how": "1 − 8η: each step multiplies the gap to the mean by it"
+  },
+  "descent_eta_0.3_path": {
+   "value": [
+    12.428,
+    2.0288,
+    16.5877,
+    -3.7948
+   ],
+   "unit": "°C",
+   "how": "μ ← μ − η dS/dμ from 5, η = 0.3, 4 steps"
+  },
+  "descent_eta_0.3_slopes": {
+   "value": [
+    -24.76,
+    34.664,
+    -48.5296,
+    67.9414
+   ],
+   "unit": "°C² per °C",
+   "how": "dS/dμ before each step"
+  },
+  "descent_eta_0.3_gap_factor": {
+   "value": -1.4,
+   "unit": "",
+   "how": "1 − 8η: each step multiplies the gap to the mean by it"
+  },
+  "descent_eta_0.01_path": {
+   "value": [
+    5.2476,
+    5.4754,
+    5.685,
+    5.8778,
+    6.0551
+   ],
+   "unit": "°C",
+   "how": "μ ← μ − η dS/dμ from 5, η = 0.01, 5 steps"
+  },
+  "descent_eta_0.01_slopes": {
+   "value": [
+    -24.76,
+    -22.7792,
+    -20.9569,
+    -19.2803,
+    -17.7379
+   ],
+   "unit": "°C² per °C",
+   "how": "dS/dμ before each step"
+  },
+  "descent_eta_0.01_gap_factor": {
+   "value": 0.92,
+   "unit": "",
+   "how": "1 − 8η: each step multiplies the gap to the mean by it"
+  },
+  "descent_eta_limit": {
+   "value": 0.25,
+   "unit": "",
+   "how": "the steps settle for η below 2 ÷ 8 (|1 − 8η| < 1)"
+  },
+  "quickcheck_123_mean": {
+   "value": 3.0,
+   "unit": "",
+   "how": "mean of [1, 2, 6]"
+  },
+  "quickcheck_123_S_at_mean": {
+   "value": 14.0,
+   "unit": "",
+   "how": "S at the mean"
+  },
+  "quickcheck_249_mean": {
+   "value": 5.0,
+   "unit": "",
+   "how": "mean of [2, 4, 9]"
+  },
+  "quickcheck_249_S_at_mean": {
+   "value": 26.0,
+   "unit": "",
+   "how": "S at the mean"
+  },
+  "quickcheck_123_S_at_2": {
+   "value": 17.0,
+   "unit": "",
+   "how": "S at 2 for 1, 2, 6: 1 + 0 + 16"
+  },
+  "ten_values": {
+   "value": [
+    8.213,
+    7.273,
+    7.228,
+    7.922,
+    8.613,
+    8.698,
+    7.048,
+    7.547,
+    8.461,
+    9.323
+   ],
+   "unit": "°C",
+   "how": "yearly means 2015-2024, three decimals"
+  },
+  "ten_sum": {
+   "value": 80.326,
+   "unit": "°C",
+   "how": "Σ y"
+  },
+  "ten_mean": {
+   "value": 8.0326,
+   "unit": "°C",
+   "how": "Σ y ÷ 10"
+  },
+  "ten_sum_x": {
+   "value": 45.0,
+   "unit": "",
+   "how": "Σ x, x = year − 2015"
+  },
+  "ten_sum_x2": {
+   "value": 285.0,
+   "unit": "",
+   "how": "Σ x²"
+  },
+  "ten_sxx": {
+   "value": 82.5,
+   "unit": "",
+   "how": "Σ (x − 4.5)²"
+  },
+  "ten_sum_xy": {
+   "value": 370.149,
+   "unit": "",
+   "how": "Σ x y"
+  },
+  "line_a": {
+   "value": 0.10524,
+   "unit": "°C per year",
+   "how": "least squares, closed form, on the three-decimal means"
+  },
+  "line_a_per_decade": {
+   "value": 1.052,
+   "unit": "°C per decade",
+   "how": "â × 10"
+  },
+  "line_b": {
+   "value": 7.559,
+   "unit": "°C",
+   "how": "b̂, the line in 2015"
+  },
+  "line_S": {
+   "value": 4.189,
+   "unit": "°C²",
+   "how": "S at the best line"
+  },
+  "line_at_mid": {
+   "value": 8.0326,
+   "unit": "°C",
+   "how": "b̂ + â × 4.5"
+  },
+  "line_sxy": {
+   "value": 8.682,
+   "unit": "°C",
+   "how": "Σ (x − 4.5)(y − mean): â = this ÷ 82.5"
+  },
+  "flat_S": {
+   "value": 5.1027,
+   "unit": "°C²",
+   "how": "S of the flat line at the mean"
+  },
+  "five_year_means": {
+   "value": [
+    7.8498,
+    8.2154
+   ],
+   "unit": "°C",
+   "how": "means of 2015-2019 and 2020-2024"
+  },
+  "five_year_rate": {
+   "value": 0.0731,
+   "unit": "°C per year",
+   "how": "difference ÷ 5 years"
+  },
+  "change_2020_2021": {
+   "value": -1.65,
+   "unit": "°C",
+   "how": "2021 − 2020"
+  },
+  "rate_2021_2024": {
+   "value": 0.7583,
+   "unit": "°C per year",
+   "how": "(2024 − 2021) ÷ 3"
+  },
+  "trial_A_S": {
+   "value": 5.1133,
+   "unit": "°C²",
+   "how": "S of the line a = 0, b = 8"
+  },
+  "trial_A_misses": {
+   "value": [
+    0.213,
+    -0.727,
+    -0.772,
+    -0.078,
+    0.613,
+    0.698,
+    -0.952,
+    -0.453,
+    0.461,
+    1.323
+   ],
+   "unit": "°C",
+   "how": "d_i = y_i − (a x_i + b)"
+  },
+  "trial_A_sum_d": {
+   "value": 0.326,
+   "unit": "°C",
+   "how": "Σ d_i"
+  },
+  "trial_A_sum_dx": {
+   "value": 10.149,
+   "unit": "°C",
+   "how": "Σ d_i x_i"
+  },
+  "trial_A_dSda": {
+   "value": -20.298,
+   "unit": "°C² per (°C per year)",
+   "how": "∂S/∂a = −2 Σ d_i x_i"
+  },
+  "trial_A_dSdb": {
+   "value": -0.652,
+   "unit": "°C² per °C",
+   "how": "∂S/∂b = −2 Σ d_i"
+  },
+  "trial_B_S": {
+   "value": 6.2797,
+   "unit": "°C²",
+   "how": "S of the line a = 0.2, b = 7.5"
+  },
+  "trial_B_misses": {
+   "value": [
+    0.713,
+    -0.427,
+    -0.672,
+    -0.178,
+    0.313,
+    0.198,
+    -1.652,
+    -1.353,
+    -0.639,
+    0.023
+   ],
+   "unit": "°C",
+   "how": "d_i = y_i − (a x_i + b)"
+  },
+  "trial_B_sum_d": {
+   "value": -3.674,
+   "unit": "°C",
+   "how": "Σ d_i"
+  },
+  "trial_B_sum_dx": {
+   "value": -24.351,
+   "unit": "°C",
+   "how": "Σ d_i x_i"
+  },
+  "trial_B_dSda": {
+   "value": 48.702,
+   "unit": "°C² per (°C per year)",
+   "how": "∂S/∂a = −2 Σ d_i x_i"
+  },
+  "trial_B_dSdb": {
+   "value": 7.348,
+   "unit": "°C² per °C",
+   "how": "∂S/∂b = −2 Σ d_i"
+  },
+  "trial_C_S": {
+   "value": 4.2595,
+   "unit": "°C²",
+   "how": "S of the line a = 0.1, b = 7.5"
+  },
+  "trial_C_misses": {
+   "value": [
+    0.713,
+    -0.327,
+    -0.472,
+    0.122,
+    0.713,
+    0.698,
+    -1.052,
+    -0.653,
+    0.161,
+    0.923
+   ],
+   "unit": "°C",
+   "how": "d_i = y_i − (a x_i + b)"
+  },
+  "trial_C_sum_d": {
+   "value": 0.826,
+   "unit": "°C",
+   "how": "Σ d_i"
+  },
+  "trial_C_sum_dx": {
+   "value": 4.149,
+   "unit": "°C",
+   "how": "Σ d_i x_i"
+  },
+  "trial_C_dSda": {
+   "value": -8.298,
+   "unit": "°C² per (°C per year)",
+   "how": "∂S/∂a = −2 Σ d_i x_i"
+  },
+  "trial_C_dSdb": {
+   "value": -1.652,
+   "unit": "°C² per °C",
+   "how": "∂S/∂b = −2 Σ d_i"
+  },
+  "trial_B_miss_2021": {
+   "value": -1.652,
+   "unit": "°C",
+   "how": "line B's miss of 2021"
+  },
+  "trial_B_miss_2021_squared": {
+   "value": 2.729,
+   "unit": "°C²",
+   "how": "its square"
+  },
+  "trial_C_f9": {
+   "value": 8.4,
+   "unit": "°C",
+   "how": "f(9) of a = 0.1, b = 7.5"
+  },
+  "trial_C_miss_2024": {
+   "value": 0.923,
+   "unit": "°C",
+   "how": "2024 − 8.4"
+  },
+  "one_year_2024_dSda": {
+   "value": -23.814,
+   "unit": "",
+   "how": "−2 × d × x for 2024 at (0, 8)"
+  },
+  "one_year_2024_nudge": {
+   "value": -23.004,
+   "unit": "",
+   "how": "((d − 9h)² − d²) ÷ h, h = 0.01: the nudge of a, 2024's term"
+  },
+  "nudge_a_S_h_0.1": {
+   "value": 5.9335,
+   "unit": "°C²",
+   "how": "S(0 + 0.1, 8)"
+  },
+  "nudge_a_rate_h_0.1": {
+   "value": 8.202,
+   "unit": "",
+   "how": "(S(h, 8) − S(0, 8)) ÷ h; differs from ∂S/∂a by 285 h"
+  },
+  "nudge_a_S_h_0.01": {
+   "value": 4.9388,
+   "unit": "°C²",
+   "how": "S(0 + 0.01, 8)"
+  },
+  "nudge_a_rate_h_0.01": {
+   "value": -17.448,
+   "unit": "",
+   "how": "(S(h, 8) − S(0, 8)) ÷ h; differs from ∂S/∂a by 285 h"
+  },
+  "nudge_a_S_h_0.001": {
+   "value": 5.0933,
+   "unit": "°C²",
+   "how": "S(0 + 0.001, 8)"
+  },
+  "nudge_a_rate_h_0.001": {
+   "value": -20.013,
+   "unit": "",
+   "how": "(S(h, 8) − S(0, 8)) ÷ h; differs from ∂S/∂a by 285 h"
+  },
+  "nudge_b_rate_h_0.001": {
+   "value": -0.642,
+   "unit": "",
+   "how": "(S(0, 8.001) − S(0, 8)) ÷ 0.001; differs from ∂S/∂b by 10 h"
+  },
+  "cut_b8_a_min": {
+   "value": 0.0356,
+   "unit": "°C per year",
+   "how": "lowest S along a with b = 8: −(∂S/∂a) ÷ (2 Σx²)"
+  },
+  "cut_b8_S_min": {
+   "value": 4.7519,
+   "unit": "°C²",
+   "how": "S there"
+  },
+  "gd_step_1": {
+   "value": [
+    0.0609,
+    8.002,
+    4.9436
+   ],
+   "unit": "°C per year, °C, °C²",
+   "how": "(a, b, S) after 1 steps, η = 0.003, from (0, 8)"
+  },
+  "gd_step_2": {
+   "value": [
+    0.0171,
+    7.9874,
+    4.8396
+   ],
+   "unit": "°C per year, °C, °C²",
+   "how": "(a, b, S) after 2 steps, η = 0.003, from (0, 8)"
+  },
+  "gd_step_3": {
+   "value": [
+    0.0521,
+    7.9854,
+    4.7731
+   ],
+   "unit": "°C per year, °C, °C²",
+   "how": "(a, b, S) after 3 steps, η = 0.003, from (0, 8)"
+  },
+  "gd_step_10": {
+   "value": [
+    0.0432,
+    7.935,
+    4.6002
+   ],
+   "unit": "°C per year, °C, °C²",
+   "how": "(a, b, S) after 10 steps, η = 0.003, from (0, 8)"
+  },
+  "gd_step_100": {
+   "value": [
+    0.0923,
+    7.6399,
+    4.2079
+   ],
+   "unit": "°C per year, °C, °C²",
+   "how": "(a, b, S) after 100 steps, η = 0.003, from (0, 8)"
+  },
+  "gd_step_500": {
+   "value": [
+    0.1052,
+    7.5591,
+    4.189
+   ],
+   "unit": "°C per year, °C, °C²",
+   "how": "(a, b, S) after 500 steps, η = 0.003, from (0, 8)"
+  },
+  "gd_steps_to_converge": {
+   "value": 291,
+   "unit": "steps",
+   "how": "first step with a within 0.0005 °C per year and b within 0.005 °C of the best line, η = 0.003"
+  },
+  "gd_sums_to_converge": {
+   "value": 582,
+   "unit": "sums",
+   "how": "two sums (the two partial derivatives) per step"
+  },
+  "hessian_eigenvalues": {
+   "value": [
+    584.353,
+    5.6473
+   ],
+   "unit": "",
+   "how": "eigenvalues of [[2Σx², 2Σx], [2Σx, 2N]]: across and along the valley"
+  },
+  "eta_limit_line": {
+   "value": 0.003423,
+   "unit": "",
+   "how": "2 ÷ the larger eigenvalue"
+  },
+  "eta_limit_ratio": {
+   "value": 73.04,
+   "unit": "",
+   "how": "0.25 ÷ (2 ÷ 584.35)"
+  },
+  "eta_limit_ratio_rounded": {
+   "value": 73.5,
+   "unit": "",
+   "how": "0.25 ÷ 0.0034 as printed on slide 34"
+  },
+  "eigen_ratio": {
+   "value": 103.48,
+   "unit": "",
+   "how": "584.35 ÷ 5.647 (a in °C per year)"
+  },
+  "hessian_centred": {
+   "value": [
+    165.0,
+    20.0
+   ],
+   "unit": "",
+   "how": "with x counted from the middle year: 2 Σ(x − 4.5)², 2N"
+  },
+  "gd_eta_0.0035_S_over_1000_step": {
+   "value": 90,
+   "unit": "step",
+   "how": "first step with S > 1000, η = 0.0035"
+  },
+  "gd_eta_0.004_excess_over_100_step": {
+   "value": 10,
+   "unit": "step",
+   "how": "first step with S − S_min > 100, η = 0.004"
+  },
+  "start_0.3_7.5_S": {
+   "value": 14.0,
+   "unit": "°C²",
+   "how": "S at (0.3, 7.5)"
+  },
+  "start_0.3_7.5_grad": {
+   "value": [
+    105.702,
+    16.348
+   ],
+   "unit": "",
+   "how": "(∂S/∂a, ∂S/∂b)"
+  },
+  "start_0.3_7.5_steps": {
+   "value": [
+    [
+     -0.0171,
+     7.451
+    ],
+    [
+     0.2213,
+     7.4905
+    ],
+    [
+     0.0414,
+     7.4633
+    ]
+   ],
+   "unit": "",
+   "how": "(a, b) after steps 1-3, η = 0.003"
+  },
+  "start_-0.1_8.5_S": {
+   "value": 7.667,
+   "unit": "°C²",
+   "how": "S at (-0.1, 8.5)"
+  },
+  "start_-0.1_8.5_grad": {
+   "value": [
+    -32.298,
+    0.348
+   ],
+   "unit": "",
+   "how": "(∂S/∂a, ∂S/∂b)"
+  },
+  "start_-0.1_8.5_steps": {
+   "value": [
+    [
+     -0.0031,
+     8.499
+    ]
+   ],
+   "unit": "",
+   "how": "(a, b) after steps 1-1, η = 0.003"
+  },
+  "start_-0.05_8.55_S": {
+   "value": 7.032,
+   "unit": "°C²",
+   "how": "S at (-0.05, 8.55)"
+  },
+  "start_-0.05_8.55_grad": {
+   "value": [
+    0.702,
+    5.848
+   ],
+   "unit": "",
+   "how": "(∂S/∂a, ∂S/∂b)"
+  },
+  "start_-0.05_8.55_steps": {
+   "value": [
+    [
+     -0.0521,
+     8.5325
+    ],
+    [
+     -0.0459,
+     8.5165
+    ],
+    [
+     -0.046,
+     8.4999
+    ]
+   ],
+   "unit": "",
+   "how": "(a, b) after steps 1-3, η = 0.003"
+  },
+  "sgd_step_500": {
+   "value": [
+    0.0653,
+    7.8881,
+    4.5433
+   ],
+   "unit": "",
+   "how": "(a, b, S) after 500 one-year steps, η = 0.001, years in order"
+  },
+  "sgd_step_5000": {
+   "value": [
+    0.1152,
+    7.5525,
+    4.2118
+   ],
+   "unit": "",
+   "how": "(a, b, S) after 5000 one-year steps"
+  },
+  "sgd_last_pass_S_range": {
+   "value": [
+    4.1898,
+    4.2702
+   ],
+   "unit": "°C²",
+   "how": "lowest and highest S within the last pass (steps 4991-5000)"
+  },
+  "s_ten": {
+   "value": 0.753,
+   "unit": "°C",
+   "how": "s = √(Σ(y − mean)² ÷ 9)"
+  },
+  "se_ten": {
+   "value": 0.2381,
+   "unit": "°C",
+   "how": "s ÷ √10"
+  },
+  "s_ten_squared": {
+   "value": 0.567,
+   "unit": "°C²",
+   "how": "s²"
+  },
+  "bars_reaching_mean": {
+   "value": 6,
+   "unit": "of 10",
+   "how": "points whose bar ± s reaches the mean"
+  },
+  "bars_missing_mean": {
+   "value": [
+    2016,
+    2017,
+    2021,
+    2024
+   ],
+   "unit": "",
+   "how": "years whose bar does not reach the mean"
+  },
+  "bar_2015": {
+   "value": [
+    8.213,
+    7.46,
+    8.966
+   ],
+   "unit": "°C",
+   "how": "2015 ± s"
+  },
+  "z_flat": {
+   "value": [
+    0.24,
+    -1.009,
+    -1.069,
+    -0.147,
+    0.771,
+    0.884,
+    -1.308,
+    -0.645,
+    0.569,
+    1.714
+   ],
+   "unit": "",
+   "how": "pulls about the mean, σ_i = s"
+  },
+  "z2_flat": {
+   "value": [
+    0.057,
+    1.018,
+    1.142,
+    0.022,
+    0.594,
+    0.781,
+    1.71,
+    0.416,
+    0.324,
+    2.937
+   ],
+   "unit": "",
+   "how": "their squares"
+  },
+  "chi2_flat_own_sigma": {
+   "value": 9.0,
+   "unit": "",
+   "how": "Σ z² = S ÷ s²"
+  },
+  "z_2024_flat": {
+   "value": 1.714,
+   "unit": "",
+   "how": "(9.323 − 8.033) ÷ 0.753"
+  },
+  "chi2_mean_pm1se": {
+   "value": [
+    7.7945,
+    8.2707,
+    10.0
+   ],
+   "unit": "°C, °C, –",
+   "how": "μ = mean ∓ 1 standard errors and χ² there"
+  },
+  "chi2_mean_pm2se": {
+   "value": [
+    7.5564,
+    8.5088,
+    13.0
+   ],
+   "unit": "°C, °C, –",
+   "how": "μ = mean ∓ 2 standard errors and χ² there"
+  },
+  "line_sigma_i": {
+   "value": 0.72362,
+   "unit": "°C",
+   "how": "√(S ÷ 8)"
+  },
+  "line_sigma_i_squared": {
+   "value": 0.5236,
+   "unit": "°C²",
+   "how": "σ_i²"
+  },
+  "line_sigma_a": {
+   "value": 0.07967,
+   "unit": "°C per year",
+   "how": "σ_i ÷ √82.5"
+  },
+  "line_sigma_a_per_decade": {
+   "value": 0.797,
+   "unit": "°C per decade",
+   "how": "× 10"
+  },
+  "line_sigma_a_from_0.72": {
+   "value": 0.0793,
+   "unit": "°C per year",
+   "how": "0.72 ÷ √82.5: why 0.724 is printed"
+  },
+  "line_sigma_b": {
+   "value": 0.4253,
+   "unit": "°C",
+   "how": "σ_i √(Σx² ÷ (N Σ(x − 4.5)²))"
+  },
+  "line_corr_ab": {
+   "value": -0.843,
+   "unit": "",
+   "how": "correlation of â and b̂: −Σx ÷ √(N Σx²)"
+  },
+  "line_pulls": {
+   "value": [
+    0.904,
+    -0.541,
+    -0.748,
+    0.065,
+    0.875,
+    0.847,
+    -1.579,
+    -1.035,
+    0.083,
+    1.129
+   ],
+   "unit": "",
+   "how": "d_i ÷ σ_i about the line"
+  },
+  "line_pulls_inside_1": {
+   "value": 7,
+   "unit": "of 10",
+   "how": "|pull| ≤ 1"
+  },
+  "line_chi2": {
+   "value": 8.0,
+   "unit": "",
+   "how": "S ÷ σ_i²"
+  },
+  "line_z": {
+   "value": 1.321,
+   "unit": "",
+   "how": "â ÷ σ_a"
+  },
+  "line_a_m1sig": {
+   "value": [
+    0.256,
+    9.0
+   ],
+   "unit": "°C per decade, –",
+   "how": "slope one σ_a away with b following (through the mean point) and χ² there"
+  },
+  "line_a_p1sig": {
+   "value": [
+    1.849,
+    9.0
+   ],
+   "unit": "°C per decade, –",
+   "how": "slope one σ_a away with b following (through the mean point) and χ² there"
+  },
+  "line_chi2_b_held": {
+   "value": 11.455,
+   "unit": "",
+   "how": "χ² at â + σ_a with b held at b̂"
+  },
+  "flat_chi2_line_sigma": {
+   "value": 9.745,
+   "unit": "",
+   "how": "S_flat ÷ σ_i² (line's σ_i)"
+  },
+  "flat_minus_line_chi2": {
+   "value": 1.745,
+   "unit": "",
+   "how": "difference = z²"
+  },
+  "interval_68_per_decade": {
+   "value": [
+    0.26,
+    1.85
+   ],
+   "unit": "°C per decade",
+   "how": "â ± σ_a"
+  },
+  "interval_95_per_decade": {
+   "value": [
+    -0.54,
+    2.65
+   ],
+   "unit": "°C per decade",
+   "how": "â ± 2σ_a"
+  },
+  "student_t_8_975": {
+   "value": 2.306,
+   "unit": "",
+   "how": "Student's t, 8 degrees of freedom, 97.5% point (for 'If asked')"
+  },
+  "toys_seed": {
+   "value": 2027,
+   "unit": "",
+   "how": "numpy.random.default_rng(2027); 1000 × normal(0, 0.724, 10) about 7.559 + 0.1052 x"
+  },
+  "toys_slope_mean_per_decade": {
+   "value": 1.04,
+   "unit": "°C per decade",
+   "how": "mean of the 1000 fitted slopes"
+  },
+  "toys_slope_scatter_per_decade": {
+   "value": 0.809,
+   "unit": "°C per decade",
+   "how": "standard deviation (N − 1) of the 1000 slopes"
+  },
+  "toys_within_own_sigma": {
+   "value": 629,
+   "unit": "of 1000",
+   "how": "toys whose |â − 0.1052| is within their own σ_a"
+  },
+  "neighbour_diff_ten": {
+   "value": [
+    0.596,
+    0.626
+   ],
+   "unit": "°C",
+   "how": "differences of neighbouring years ÷ √2: root mean square, standard deviation; 2015-2024"
+  },
+  "neighbour_diff_1991": {
+   "value": [
+    0.545,
+    0.551
+   ],
+   "unit": "°C",
+   "how": "the same on 1991-2024"
+  },
+  "start_year_table": {
+   "value": {
+    "1961": {
+     "N": 64,
+     "a_per_decade": 0.393,
+     "sigma_a_per_decade": 0.057,
+     "sigma_i": 0.847,
+     "z": 6.86
+    },
+    "1971": {
+     "N": 54,
+     "a_per_decade": 0.456,
+     "sigma_a_per_decade": 0.072,
+     "sigma_i": 0.821,
+     "z": 6.36
+    },
+    "1981": {
+     "N": 44,
+     "a_per_decade": 0.484,
+     "sigma_a_per_decade": 0.09,
+     "sigma_i": 0.759,
+     "z": 5.37
+    },
+    "1991": {
+     "N": 34,
+     "a_per_decade": 0.548,
+     "sigma_a_per_decade": 0.112,
+     "sigma_i": 0.641,
+     "z": 4.89
+    },
+    "2001": {
+     "N": 24,
+     "a_per_decade": 0.794,
+     "sigma_a_per_decade": 0.176,
+     "sigma_i": 0.597,
+     "z": 4.51
+    },
+    "2010": {
+     "N": 15,
+     "a_per_decade": 1.3,
+     "sigma_a_per_decade": 0.373,
+     "sigma_i": 0.624,
+     "z": 3.49
+    },
+    "2013": {
+     "N": 12,
+     "a_per_decade": 0.999,
+     "sigma_a_per_decade": 0.545,
+     "sigma_i": 0.652,
+     "z": 1.83
+    },
+    "2015": {
+     "N": 10,
+     "a_per_decade": 1.052,
+     "sigma_a_per_decade": 0.797,
+     "sigma_i": 0.724,
+     "z": 1.32
+    }
+   },
+   "unit": "°C per decade; °C",
+   "how": "least squares on the three-decimal yearly means from the start year to 2024"
+  },
+  "start_years_all_positive": {
+   "value": true,
+   "unit": "",
+   "how": "every start 1961-2015 gives a positive slope"
+  },
+  "start_year_largest_slope": {
+   "value": 2010,
+   "unit": "",
+   "how": "start year with the largest slope"
+  },
+  "start_year_z_below_2_from": {
+   "value": 2013,
+   "unit": "",
+   "how": "first start year from which every later start has z below 2"
+  },
+  "start_year_all": {
+   "value": {
+    "1961": [
+     0.393,
+     0.057
+    ],
+    "1962": [
+     0.426,
+     0.056
+    ],
+    "1963": [
+     0.436,
+     0.057
+    ],
+    "1964": [
+     0.446,
+     0.059
+    ],
+    "1965": [
+     0.454,
+     0.061
+    ],
+    "1966": [
+     0.443,
+     0.063
+    ],
+    "1967": [
+     0.454,
+     0.064
+    ],
+    "1968": [
+     0.477,
+     0.065
+    ],
+    "1969": [
+     0.479,
+     0.068
+    ],
+    "1970": [
+     0.46,
+     0.069
+    ],
+    "1971": [
+     0.456,
+     0.072
+    ],
+    "1972": [
+     0.474,
+     0.074
+    ],
+    "1973": [
+     0.493,
+     0.076
+    ],
+    "1974": [
+     0.504,
+     0.078
+    ],
+    "1975": [
+     0.524,
+     0.081
+    ],
+    "1976": [
+     0.579,
+     0.077
+    ],
+    "1977": [
+     0.558,
+     0.08
+    ],
+    "1978": [
+     0.56,
+     0.083
+    ],
+    "1979": [
+     0.54,
+     0.086
+    ],
+    "1980": [
+     0.527,
+     0.09
+    ],
+    "1981": [
+     0.484,
+     0.09
+    ],
+    "1982": [
+     0.485,
+     0.094
+    ],
+    "1983": [
+     0.491,
+     0.099
+    ],
+    "1984": [
+     0.532,
+     0.101
+    ],
+    "1985": [
+     0.552,
+     0.105
+    ],
+    "1986": [
+     0.504,
+     0.107
+    ],
+    "1987": [
+     0.494,
+     0.113
+    ],
+    "1988": [
+     0.413,
+     0.108
+    ],
+    "1989": [
+     0.408,
+     0.114
+    ],
+    "1990": [
+     0.479,
+     0.113
+    ],
+    "1991": [
+     0.548,
+     0.112
+    ],
+    "1992": [
+     0.58,
+     0.118
+    ],
+    "1993": [
+     0.636,
+     0.12
+    ],
+    "1994": [
+     0.623,
+     0.128
+    ],
+    "1995": [
+     0.646,
+     0.136
+    ],
+    "1996": [
+     0.68,
+     0.145
+    ],
+    "1997": [
+     0.606,
+     0.148
+    ],
+    "1998": [
+     0.591,
+     0.159
+    ],
+    "1999": [
+     0.578,
+     0.172
+    ],
+    "2000": [
+     0.667,
+     0.178
+    ],
+    "2001": [
+     0.794,
+     0.176
+    ],
+    "2002": [
+     0.817,
+     0.191
+    ],
+    "2003": [
+     0.926,
+     0.198
+    ],
+    "2004": [
+     0.92,
+     0.218
+    ],
+    "2005": [
+     0.88,
+     0.24
+    ],
+    "2006": [
+     0.856,
+     0.266
+    ],
+    "2007": [
+     0.884,
+     0.297
+    ],
+    "2008": [
+     1.033,
+     0.319
+    ],
+    "2009": [
+     1.273,
+     0.326
+    ],
+    "2010": [
+     1.3,
+     0.373
+    ],
+    "2011": [
+     1.15,
+     0.419
+    ],
+    "2012": [
+     1.255,
+     0.484
+    ],
+    "2013": [
+     0.999,
+     0.545
+    ],
+    "2014": [
+     0.94,
+     0.654
+    ],
+    "2015": [
+     1.052,
+     0.797
+    ]
+   },
+   "unit": "°C per decade",
+   "how": "â, σ_a for every start year (StartYear demo)"
+  },
+  "window10_lowest": {
+   "value": [
+    "1997-2006",
+    -0.23,
+    0.63
+   ],
+   "unit": "°C per decade",
+   "how": "ten-year windows starting 1991-2015: lowest slope"
+  },
+  "window10_highest": {
+   "value": [
+    "2010-2019",
+    1.74,
+    0.54
+   ],
+   "unit": "°C per decade",
+   "how": "highest slope"
+  },
+  "ten_without_2024": {
+   "value": [
+    0.372,
+    0.869
+   ],
+   "unit": "°C per decade",
+   "how": "2015-2024 without 2024"
+  },
+  "ten_without_2015": {
+   "value": [
+    1.597,
+    0.918
+   ],
+   "unit": "°C per decade",
+   "how": "2015-2024 without 2015"
+  },
+  "ten_without_2021": {
+   "value": [
+    1.29,
+    0.694
+   ],
+   "unit": "°C per decade",
+   "how": "2015-2024 without 2021"
+  },
+  "all_years_fit": {
+   "value": [
+    134,
+    0.05361,
+    0.02045,
+    0.97
+   ],
+   "unit": "years, °C per decade, °C per decade, °C",
+   "how": "all counted years 1881-2024"
+  },
+  "ten_above_all_years_line": {
+   "value": true,
+   "unit": "",
+   "how": "every year 2015-2024 lies above the all-years line"
+  },
+  "all_years_with_incomplete_fit": {
+   "value": [
+    142,
+    0.0843,
+    0.0284
+   ],
+   "unit": "years, °C per decade, °C per decade",
+   "how": "every year with a value, however few days (unrounded means)"
+  },
+  "polynomials": {
+   "value": {
+    "0": {
+     "S": 5.1027,
+     "chi2": 9.745,
+     "value_2025": 8.03
+    },
+    "1": {
+     "S": 4.189,
+     "chi2": 8.0,
+     "value_2025": 8.61
+    },
+    "2": {
+     "S": 3.7334,
+     "chi2": 7.13,
+     "value_2025": 9.26
+    },
+    "3": {
+     "S": 3.4985,
+     "chi2": 6.681,
+     "value_2025": 10.01
+    },
+    "4": {
+     "S": 1.5404,
+     "chi2": 2.942,
+     "value_2025": 13.75
+    },
+    "5": {
+     "S": 1.0894,
+     "chi2": 2.08,
+     "value_2025": 10.31
+    },
+    "6": {
+     "S": 0.3965,
+     "chi2": 0.757,
+     "value_2025": 1.04
+    },
+    "7": {
+     "S": 0.3903,
+     "chi2": 0.745,
+     "value_2025": 3.3
+    },
+    "8": {
+     "S": 0.1522,
+     "chi2": 0.291,
+     "value_2025": 47.65
+    },
+    "9": {
+     "S": 0.0,
+     "chi2": 0.0,
+     "value_2025": 211.11
+    }
+   },
+   "unit": "°C², –, °C",
+   "how": "least-squares polynomial of each degree on x = 0…9; χ² with σ_i of the line; value at x = 10 (2025)"
+  },
+  "chi2_drop_34_years": {
+   "value": 23.91,
+   "unit": "",
+   "how": "1991-2024: (S_flat − S_line) ÷ σ_i², σ_i of the line"
+  },
+  "typo_2016_fit": {
+   "value": [
+    3.17,
+    2.02
+   ],
+   "unit": "°C per decade",
+   "how": "2016 typed as 2.273"
+  },
+  "tavg_minus_midrange_by_year": {
+   "value": {
+    "1984": -0.218,
+    "1985": -0.195,
+    "1986": -0.173,
+    "1987": -0.165,
+    "1988": -0.239,
+    "1989": -0.249,
+    "1990": -0.241,
+    "1991": -0.277,
+    "1992": -0.147,
+    "1993": -0.228,
+    "1994": 0.015,
+    "1995": -0.008,
+    "1996": 0.083,
+    "1997": 0.04,
+    "1998": -0.134,
+    "1999": 0.97,
+    "2000": -0.256,
+    "2001": -0.545,
+    "2002": -0.464,
+    "2003": -0.439,
+    "2004": -0.419,
+    "2005": -0.392,
+    "2006": -0.319,
+    "2007": -0.337,
+    "2008": -0.26,
+    "2009": -0.247
+   },
+   "unit": "°C",
+   "how": "mean per year of TAVG − (TMAX + TMIN) ÷ 2 over days with all three"
+  },
+  "midrange_1984_1993_mean": {
+   "value": -0.213,
+   "unit": "°C",
+   "how": "mean of the ten yearly values 1984-1993"
+  },
+  "midrange_1984_1993_range": {
+   "value": [
+    -0.277,
+    -0.147
+   ],
+   "unit": "°C",
+   "how": "lowest and highest of them"
+  },
+  "midrange_1994_1997_mean": {
+   "value": 0.033,
+   "unit": "°C",
+   "how": "mean of the yearly values 1994-1997"
+  },
+  "midrange_step_1994": {
+   "value": 0.246,
+   "unit": "°C",
+   "how": "1994-1997 mean − 1984-1993 mean"
+  },
+  "midrange_2000_2009_range": {
+   "value": [
+    -0.54,
+    -0.25
+   ],
+   "unit": "°C",
+   "how": "range of the yearly values 2000-2009"
+  },
+  "tmax_tmin_coverage_2010_2024_max": {
+   "value": 0.307,
+   "unit": "",
+   "how": "largest share of the days of a year 2010-2024 that have both TMAX and TMIN"
+  },
+  "step_removed_from_1991": {
+   "value": [
+    0.548,
+    0.513,
+    -0.035
+   ],
+   "unit": "°C per decade",
+   "how": "slope from 1991: as measured, with the step taken off every year from 1994, the shift"
+  },
+  "step_removed_from_1961": {
+   "value": [
+    0.393,
+    0.336,
+    -0.058
+   ],
+   "unit": "°C per decade",
+   "how": "slope from 1961: as measured, with the step taken off every year from 1994, the shift"
+  },
+  "missing_days_normal_mean": {
+   "value": 4.05,
+   "unit": "°C",
+   "how": "mean of the 1991-2020 daily means of the 11 missing days"
+  },
+  "year_normal_mean": {
+   "value": 7.08,
+   "unit": "°C",
+   "how": "mean of the 1991-2020 daily means over the 366 days of 2024"
+  },
+  "mean_2024_filled": {
+   "value": 9.164,
+   "unit": "°C",
+   "how": "2024 with the missing days filled by their 1991-2020 daily means, ÷ 366"
+  },
+  "ten_fit_2024_filled": {
+   "value": [
+    0.966,
+    0.773
+   ],
+   "unit": "°C per decade",
+   "how": "2015-2024 with 2024 filled"
+  },
+  "fill_shift_from_1991": {
+   "value": -0.008,
+   "unit": "°C per decade",
+   "how": "shift of the slope from 1991 when 2024 is filled"
+  },
+  "fill_shift_from_1961": {
+   "value": -0.0023,
+   "unit": "°C per decade",
+   "how": "shift of the slope from 1961 when 2024 is filled"
+  },
+  "fill_shift_ten": {
+   "value": -0.087,
+   "unit": "°C per decade",
+   "how": "shift of the ten-year slope"
+  },
+  "minuit_migrad_calls": {
+   "value": null,
+   "unit": "calls",
+   "how": "UNVERIFIED in this run: iminuit is not installed in the canonical figures environment. The same script run on 17 Dec 2026 in a scratch conda-forge environment with iminuit 2.33.0 gave 32 MIGRAD calls, HESSE +10, and on χ² a = 0.1052 ± 0.0797, b = 7.559 ± 0.425 (docs/research/2027/P10-numbers.md)"
+  },
+  "planets_table": {
+   "value": [
+    [
+     "Mercury",
+     57.909,
+     87.969,
+     87.968,
+     "11 January 2024"
+    ],
+    [
+     "Venus",
+     108.21,
+     224.701,
+     224.695,
+     "11 January 2024"
+    ],
+    [
+     "Earth",
+     149.598,
+     365.256,
+     365.242,
+     "15 November 2024"
+    ],
+    [
+     "Mars",
+     227.956,
+     686.98,
+     686.972,
+     "19 May 2025"
+    ],
+    [
+     "Jupiter",
+     778.479,
+     4332.589,
+     4330.595,
+     "2 October 2024"
+    ],
+    [
+     "Saturn",
+     1432.041,
+     10755.699,
+     10746.94,
+     "18 March 2025"
+    ],
+    [
+     "Uranus",
+     2867.043,
+     30685.4,
+     30588.74,
+     "2 October 2024"
+    ],
+    [
+     "Neptune",
+     4514.953,
+     60189.018,
+     59799.9,
+     "3 October 2024"
+    ]
+   ],
+   "unit": "10⁶ km, days, days",
+   "how": "per-planet fact sheets: semimajor axis, sidereal and tropical orbit period, 'Last Updated'"
+  },
+  "planets_log_slope": {
+   "value": [
+    1.49902,
+    0.0006
+   ],
+   "unit": "",
+   "how": "linregress of log10 period on log10 distance: slope, stderr"
+  },
+  "planets_log_z_from_1.5": {
+   "value": 1.63,
+   "unit": "",
+   "how": "(1.5 − slope) ÷ stderr"
+  },
+  "planets_log_scatter": {
+   "value": 0.00111,
+   "unit": "log10 units",
+   "how": "√(Σ residual² ÷ 6)"
+  },
+  "planets_log_scatter_percent": {
+   "value": 0.257,
+   "unit": "%",
+   "how": "10^scatter − 1"
+  },
+  "planets_misses_percent": {
+   "value": {
+    "Mercury": -0.065,
+    "Venus": -0.005,
+    "Earth": 0.028,
+    "Mars": 0.06,
+    "Jupiter": 0.113,
+    "Saturn": -0.326,
+    "Uranus": 0.45,
+    "Neptune": -0.253
+   },
+   "unit": "%",
+   "how": "period ÷ fitted period − 1 for each planet"
+  },
+  "jupiter_distance_ratio": {
+   "value": 5.2038,
+   "unit": "",
+   "how": "778.479 ÷ 149.598"
+  },
+  "jupiter_log_ratio": {
+   "value": 0.7163,
+   "unit": "",
+   "how": "log10 of it"
+  },
+  "jupiter_log_ratio_x1.5": {
+   "value": 1.0745,
+   "unit": "",
+   "how": "0.7163 × 1.5"
+  },
+  "jupiter_period_pred": {
+   "value": 11.871,
+   "unit": "",
+   "how": "10^1.0745"
+  },
+  "jupiter_period_ratio": {
+   "value": 11.862,
+   "unit": "",
+   "how": "4332.589 ÷ 365.256"
+  },
+  "ten_to_1.5": {
+   "value": 31.62,
+   "unit": "",
+   "how": "10^1.5"
+  },
+  "planets_linear_fit": {
+   "value": [
+    13.116,
+    -3202.6
+   ],
+   "unit": "days per 10⁶ km, days",
+   "how": "straight line on linear axes"
+  },
+  "planets_linear_max_miss": {
+   "value": 4824.7,
+   "unit": "days",
+   "how": "largest |miss| of that line"
+  },
+  "planets_linear_mercury": {
+   "value": -2443.0,
+   "unit": "days",
+   "how": "the line's value at Mercury's distance"
+  },
+  "planets_S_by_slope": {
+   "value": {
+    "1": 0.857239,
+    "1.4": 0.03376,
+    "1.5": 1.1e-05,
+    "1.6": 0.03511,
+    "2": 0.86399
+   },
+   "unit": "",
+   "how": "S of the logs, line through the mean point"
+  },
+  "planets_S_min": {
+   "value": 7.4e-06,
+   "unit": "",
+   "how": "S at the fitted slope"
+  },
+  "planets_log_sxx": {
+   "value": 3.4424,
+   "unit": "",
+   "how": "Σ (log10 a − mean)²"
+  },
+  "planets_dS_at_1": {
+   "value": -3.4357,
+   "unit": "",
+   "how": "dS/d(slope) at slope 1"
+  },
+  "planets_descent_eta_0.1": {
+   "value": [
+    1.3436,
+    1.4506,
+    1.4839,
+    1.4943,
+    1.4976,
+    1.4986
+   ],
+   "unit": "",
+   "how": "slope ← slope − η dS/d(slope) from 1, η = 0.1"
+  },
+  "planets_descent_eta_0.15": {
+   "value": [
+    1.5153,
+    1.4985
+   ],
+   "unit": "",
+   "how": "slope ← slope − η dS/d(slope) from 1, η = 0.15"
+  },
+  "planets_eta_limit": {
+   "value": 0.29,
+   "unit": "",
+   "how": "the steps settle for η below 2 ÷ (2 Σ(log a − mean)²)"
+  },
+  "summary_table_periods": {
+   "value": [
+    88.0,
+    224.7,
+    365.2,
+    687.0,
+    4331.0,
+    10747.0,
+    30589.0,
+    59800.0
+   ],
+   "unit": "days",
+   "how": "'Orbital Period' row of the summary table (Last Updated: 13 November 2026), Moon and Pluto left out"
+  },
+  "summary_table_distances": {
+   "value": [
+    57.9,
+    108.2,
+    149.6,
+    228.0,
+    778.5,
+    1432.0,
+    2867.0,
+    4515.0
+   ],
+   "unit": "10⁶ km",
+   "how": "'Distance from Sun' row of the summary table"
+  },
+  "summary_table_updated": {
+   "value": "13 November 2026",
+   "unit": "",
+   "how": "the summary table's 'Last Updated' line"
+  },
+  "summary_periods_page_axes_slope": {
+   "value": [
+    1.49783,
+    0.00075,
+    2.9
+   ],
+   "unit": "",
+   "how": "summary periods against the per-planet semimajor axes, on the logs: slope, stderr, (1.5 − slope) ÷ stderr"
+  },
+  "summary_periods_summary_distances_slope": {
+   "value": [
+    1.49781,
+    0.00074,
+    2.97
+   ],
+   "unit": "",
+   "how": "summary periods against the summary distances, on the logs"
+  },
+  "planets_saturn_10759.22_slope": {
+   "value": [
+    1.49904,
+    0.00058
+   ],
+   "unit": "",
+   "how": "the same fit with Saturn's period 10 759.22 days"
+  },
+  "planets_direct_fits": {
+   "value": [
+    [
+     1e-06,
+     1.0,
+     0.2114,
+     1.49255,
+     0.00338
+    ],
+    [
+     0.0001,
+     0.82,
+     0.2114,
+     1.49255,
+     0.00338
+    ],
+    [
+     0.01,
+     0.64,
+     0.2114,
+     1.49255,
+     0.00338
+    ],
+    [
+     1.0,
+     0.46,
+     0.2114,
+     1.49255,
+     0.00338
+    ],
+    [
+     100.0,
+     0.28,
+     0.2114,
+     1.49255,
+     0.00338
+    ],
+    [
+     1000.0,
+     0.1,
+     0.2114,
+     1.49255,
+     0.00338
+    ]
+   ],
+   "unit": "",
+   "how": "curve_fit(c d^k) from six p0 (c, k): c, k, ±k (relative sigma, SciPy default)"
+  },
+  "planets_direct_k": {
+   "value": [
+    1.4926,
+    0.0034,
+    0.211
+   ],
+   "unit": "",
+   "how": "k, ±k, c of the direct fit, p0 = (1, 1.5)"
+  },
+  "planets_direct_misses": {
+   "value": {
+    "Mercury": -2.4,
+    "Venus": -5.1,
+    "Earth": -7.3,
+    "Mars": -11.6,
+    "Jupiter": -36.0,
+    "Saturn": -94.4,
+    "Uranus": 107.5,
+    "Neptune": -34.7
+   },
+   "unit": "days",
+   "how": "period − c d^k"
+  },
+  "scipy_version": {
+   "value": "1.18.0",
+   "unit": "",
+   "how": "installed SciPy"
+  },
+  "numpy_version": {
+   "value": "2.5.0",
+   "unit": "",
+   "how": "installed NumPy"
+  },
+  "seminar_linregress_ten": {
+   "value": [
+    0.10518,
+    0.07967,
+    7.5593
+   ],
+   "unit": "°C per year, °C per year, °C",
+   "how": "linregress on the unrounded yearly means 2015-2024"
+  },
+  "seminar_linregress_starts": {
+   "value": {
+    "1961": [
+     0.393,
+     0.057
+    ],
+    "1991": [
+     0.548,
+     0.112
+    ],
+    "2015": [
+     1.052,
+     0.797
+    ]
+   },
+   "unit": "°C per decade",
+   "how": "linregress from 1961, 1991, 2015 to 2024, unrounded means"
+  },
+  "seminar_sigma_i": {
+   "value": 0.72365,
+   "unit": "°C",
+   "how": "σ_i from the unrounded means"
+  },
+  "seminar_curve_fit": {
+   "value": [
+    0.1052,
+    0.0797,
+    7.559,
+    0.425
+   ],
+   "unit": "",
+   "how": "a, ±a, b, ±b with sigma = σ_i, absolute_sigma=True"
+  },
+  "seminar_curve_fit_corr": {
+   "value": -0.843,
+   "unit": "",
+   "how": "correlation of a and b"
+  },
+  "seminar_largest_pull": {
+   "value": [
+    2021,
+    -1.58
+   ],
+   "unit": "",
+   "how": "year and pull"
+  },
+  "seminar_chi2_steps": {
+   "value": [
+    8.0,
+    9.0,
+    11.455
+   ],
+   "unit": "",
+   "how": "χ² at the best fit; a + ±a with b refitted; a + ±a with b held"
+  },
+  "seminar_minimize": {
+   "value": [
+    3,
+    15,
+    0.1052,
+    7.559
+   ],
+   "unit": "",
+   "how": "scipy.optimize.minimize (default method, OptimizeResult) from (0, 8): iterations, calls of S, a, b"
+  },
+  "seminar_gd_steps": {
+   "value": 291,
+   "unit": "steps",
+   "how": "gradient descent η = 0.003 from (0, 8) on the unrounded means, same stopping rule"
+  },
+  "seminar_years_kept": {
+   "value": 134,
+   "unit": "years",
+   "how": "years with ≥ 350 days up to 2024"
+  },
+  "exo_rows": {
+   "value": 6477,
+   "unit": "planets",
+   "how": "rows of the pscomppars query"
+  },
+  "exo_blank_period": {
+   "value": 358,
+   "unit": "rows",
+   "how": "pl_orbper blank"
+  },
+  "exo_blank_distance": {
+   "value": 499,
+   "unit": "rows",
+   "how": "pl_orbsmax blank"
+  },
+  "exo_rows_both": {
+   "value": 5627,
+   "unit": "planets",
+   "how": "period and distance both given and positive"
+  },
+  "exo_slope": {
+   "value": [
+    1.4655,
+    0.0021,
+    16.3
+   ],
+   "unit": "",
+   "how": "linregress log10 P on log10 a: slope, stderr, (1.5 − slope) ÷ stderr"
+  },
+  "exo_largest_pull": {
+   "value": [
+    "Gaia-14 AB b",
+    1344.0,
+    0.0336,
+    27.4
+   ],
+   "unit": "name, days, au, –",
+   "how": "planet with the largest |residual| ÷ scatter"
+  },
+  "exo_sunlike": {
+   "value": [
+    1899,
+    1.4942,
+    0.0028
+   ],
+   "unit": "planets, –, –",
+   "how": "hosts with 0.9 < st_mass < 1.1"
+  },
+  "exo_mass_scaled": {
+   "value": [
+    5627,
+    1.497,
+    0.0011
+   ],
+   "unit": "planets, –, –",
+   "how": "distance ÷ cube root of host mass"
+  },
+  "co2_comment_lines": {
+   "value": 40,
+   "unit": "lines",
+   "how": "lines starting with #"
+  },
+  "co2_full_years": {
+   "value": [
+    67,
+    1959,
+    2025
+   ],
+   "unit": "years",
+   "how": "years with 12 monthly means"
+  },
+  "co2_line": {
+   "value": [
+    1.672,
+    4.623
+   ],
+   "unit": "ppm per year, ppm",
+   "how": "line through the yearly means: slope, √(S ÷ (N − 2))"
+  },
+  "co2_line_sign_runs": {
+   "value": [
+    [
+     1,
+     13
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     -1,
+     39
+    ],
+    [
+     1,
+     13
+    ]
+   ],
+   "unit": "",
+   "how": "runs of misses above (+1) and below (−1) the line, in year order"
+  },
+  "co2_parabola_scatter": {
+   "value": 0.76,
+   "unit": "ppm",
+   "how": "parabola: √(S ÷ (N − 3))"
+  },
+  "readme_version": {
+   "value": "Version 3.35",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "quote": "Version 3.35"
+  },
+  "readme_tavg_S": {
+   "value": "[Note that TAVG from source 'S' corresponds to an average of hourly readings for the period ending at 2400 UTC rather than local midnight or other Local Standard Time according to a specific Met Service's protocol]",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "quote": "[Note that TAVG from source 'S' corresponds to an average of hourly readings for the period ending at 2400 UTC rather than local midnight or other Local Standard Time according to a specific Met Service's protocol]"
+  },
+  "readme_tavg_other": {
+   "value": "[For sources other than 'S' TAVG is computed in a variety of ways including traditional fixed hours of the day whereas TAXN is solely computed as (TMAX+TMIN)/2.0]",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "quote": "[For sources other than 'S' TAVG is computed in a variety of ways including traditional fixed hours of the day whereas TAXN is solely computed as (TMAX+TMIN)/2.0]"
+  },
+  "readme_source_r": {
+   "value": "r = All-Russian Research Institute of Hydrometeorological Information-World Data Center",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "quote": "r = All-Russian Research Institute of Hydrometeorological Information-World Data Center"
+  },
+  "readme_source_S": {
+   "value": "S = Global Summary of the Day (NCDC DSI-9618)",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "quote": "S = Global Summary of the Day (NCDC DSI-9618)"
+  },
+  "readme_mflag_H": {
+   "value": "H = for TMAX/TMIN/TAVG represents highest or lowest hourly temperature (TMAX or TMIN) or the average of hourly values (TAVG)",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "quote": "H = for TMAX/TMIN/TAVG represents highest or lowest hourly temperature (TMAX or TMIN) or the average of hourly values (TAVG)"
+  },
+  "readme_citation": {
+   "value": "NOAA National Climatic Data Center. http://doi.org/10.7289/V5D21VHZ [access date].",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "quote": "NOAA National Climatic Data Center. http://doi.org/10.7289/V5D21VHZ [access date]."
+  },
+  "noaa_record_fees": {
+   "value": "In most cases, electronic downloads of the data are free.",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+   "quote": "In most cases, electronic downloads of the data are free."
+  },
+  "noaa_record_cite": {
+   "value": "Cite as: Menne, Matthew J., Imke Durre, Bryant Korzeniewski, Shelley McNeill, Kristy Thomas, Xungang Yin, Steven Anthony, Ron Ray, Russell S. Vose, Byron E.Gleason, and Tamara G. Houston (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ [access date].",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+   "quote": "Cite as: Menne, Matthew J., Imke Durre, Bryant Korzeniewski, Shelley McNeill, Kristy Thomas, Xungang Yin, Steven Anthony, Ron Ray, Russell S. Vose, Byron E.Gleason, and Tamara G. Houston (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ [access date]."
+  },
+  "noaa_record_homogenized": {
+   "value": "GHCNd data have not been homogenized to account for the potential artifacts associated with the various reporting practices at stations.",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+   "quote": "GHCNd data have not been homogenized to account for the potential artifacts associated with the various reporting practices at stations."
+  },
+  "noaa_record_mentions_wmo": {
+   "value": false,
+   "unit": "",
+   "how": "the record's text contains 'WMO'",
+   "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml"
+  },
+  "nasa_media_policy": {
+   "value": "NASA content – images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format – generally are not subject to copyright in the United States.",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "quote": "NASA content – images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format – generally are not subject to copyright in the United States."
+  },
+  "nasa_sidereal_definition": {
+   "value": "Sidereal orbit period (days) The time it takes the body to make one revolution about the Sun relative to the fixed stars in days.",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/fact_notes.html",
+   "quote": "Sidereal orbit period (days) The time it takes the body to make one revolution about the Sun relative to the fixed stars in days."
+  },
+  "nasa_tropical_definition": {
+   "value": "Tropical orbit period (days) The average time for the body to make one revolution about the Sun from one point in its seasonal orbit to the equivalent point (e.g. equinox to equinox) in days.",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/fact_notes.html",
+   "quote": "Tropical orbit period (days) The average time for the body to make one revolution about the Sun from one point in its seasonal orbit to the equivalent point (e.g. equinox to equinox) in days."
+  },
+  "nasa_semimajor_definition": {
+   "value": "Semimajor axis (10 6 km) Approximate mean distance from the Sun (or other central body in the case of satellites) from center to center in 10^6 kilometers.",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/fact_notes.html",
+   "quote": "Semimajor axis (10 6 km) Approximate mean distance from the Sun (or other central body in the case of satellites) from center to center in 10^6 kilometers."
+  },
+  "minuit_written_at_cern": {
+   "value": "M was initially written in Fortran around 1975-1980 at CERN by Fred James.",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://root.cern/doc/master/Minuit2Page.html",
+   "quote": "M was initially written in Fortran around 1975-1980 at CERN by Fred James."
+  },
+  "iminuit_maintained": {
+   "value": "iminuit is a Jupyter-friendly Python interface for the Minuit2 C++ library maintained by CERN's ROOT team .",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://scikit-hep.org/iminuit/",
+   "quote": "iminuit is a Jupyter-friendly Python interface for the Minuit2 C++ library maintained by CERN's ROOT team ."
+  },
+  "iminuit_docs_version": {
+   "value": "These docs are for iminuit version: 2.33.0",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://scikit-hep.org/iminuit/",
+   "quote": "These docs are for iminuit version: 2.33.0"
+  },
+  "iminuit_reference_bib": {
+   "value": "reportNumber = \"CERN-DD-75-20\"",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://scikit-hep.org/iminuit/",
+   "quote": "reportNumber = \"CERN-DD-75-20\""
+  },
+  "iminuit_errordef": {
+   "value": "Access FCN increment above minimum that corresponds to one standard deviation. Default value is 1.0. errordef should be 1.0 for a least-squares cost function and 0.5 for a negative log-likelihood function.",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://scikit-hep.org/iminuit/reference.html",
+   "quote": "Access FCN increment above minimum that corresponds to one standard deviation. Default value is 1.0. errordef should be 1.0 for a least-squares cost function and 0.5 for a negative log-likelihood function."
+  },
+  "james_roos_reference": {
+   "value": "F. James and M. Roos, \"Minuit - a system for function minimization and analysis of the parameter errors and correlations\", Computer Physics Communications 10 (1975) 343-367, doi:10.1016/0010-4655(75)90039-9",
+   "unit": "",
+   "how": "Crossref record of the DOI",
+   "source": "https://api.crossref.org/works/10.1016/0010-4655(75)90039-9"
+  },
+  "box_1979_reference": {
+   "value": "G.E.P. Box, \"Robustness in the Strategy of Scientific Model Building\", in Robustness in Statistics, 1979, pp. 201-236, doi:10.1016/b978-0-12-438150-6.50018-2",
+   "unit": "",
+   "how": "Crossref record of the DOI (the chapter's text is not open; the 1979 wording of the sentence is UNVERIFIED)",
+   "source": "https://api.crossref.org/works/10.1016/B978-0-12-438150-6.50018-2"
+  },
+  "iminuit_latest_on_pypi": {
+   "value": "2.33.0",
+   "unit": "",
+   "how": "latest iminuit release on PyPI",
+   "source": "https://pypi.org/pypi/iminuit/json"
+  },
+  "3b1b_clip_terms": {
+   "value": "You may use still images or clips from 3b1b videos as long as you follow all of these criteria : You are using less than 60 seconds of material, and clearly adding to it in the surrounding context (i.e. you are not reuploading a clip whole-sale). There is clear on-screen attribution to 3Blue1Brown. You provide links where applicable so someone can easily find the original content.",
+   "unit": "",
+   "how": "3Blue1Brown FAQ (the address redirects to https://www.3blue1brown.com/about/)",
+   "source": "https://www.3blue1brown.com/faq",
+   "quote": "You may use still images or clips from 3b1b videos as long as you follow all of these criteria : You are using less than 60 seconds of material, and clearly adding to it in the surrounding context (i.e. you are not reuploading a clip whole-sale). There is clear on-screen attribution to 3Blue1Brown. You provide links where applicable so someone can easily find the original content."
+  },
+  "box_1987_wording": {
+   "value": "The fact that the polynomial is an approximation does not necessarily detract from its usefulness because all models are approximations. Essentially, all models are wrong, but some are useful.",
+   "unit": "",
+   "how": "Box and Draper (1987), p. 424, as quoted by Wikipedia (secondary source); the deck cites 1979, whose text is not open",
+   "source": "https://en.wikipedia.org/wiki/All_models_are_wrong",
+   "quote": "The fact that the polynomial is an approximation does not necessarily detract from its usefulness because all models are approximations. Essentially, all models are wrong, but some are useful."
+  },
+  "exo_acknowledgement": {
+   "value": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.",
+   "unit": "",
+   "how": "quoted from the source, opened on 2026-12-17",
+   "source": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html",
+   "quote": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+  },
+  "exo_pscomppars_doi": {
+   "value": "10.26133/NEA13",
+   "unit": "",
+   "how": "the DOI listed beside the table on the archive's DOI page",
+   "source": "https://exoplanetarchive.ipac.caltech.edu/docs/doi.html",
+   "quote": "Planetary Systems Composite Parameters Table"
+  },
+  "co2_terms": {
+   "value": "These data are made freely available to the public and the scientific community in the belief that their wide dissemination will lead to greater understanding and new scientific insights.",
+   "unit": "",
+   "how": "quoted from the file's header",
+   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv"
+  }
+ }
+}
