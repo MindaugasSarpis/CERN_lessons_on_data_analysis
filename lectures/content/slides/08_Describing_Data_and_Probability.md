@@ -43,6 +43,7 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
+clicks: 1
 ---
 
 # 342 of 344 Birds Measured; Three **Species**
@@ -50,7 +51,7 @@ class: fill
 <img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist.svg">
 <img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist_species.svg">
 
-<div v-click class="note-text mt-sm">342 of 344 birds measured; three species. A bin is 5 mm wide; a bar counts its birds; peaks of 62 and 36.</div>
+<div class="note-text mt-sm">342 of 344 birds measured; three species. A bin is 5 mm wide; a bar counts its birds; peaks of 62 and 36.</div>
 
 <!--
 **Ask:** which numbers describe this column, and which rows do they leave out?
