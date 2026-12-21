@@ -280,7 +280,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | pipe | A \| B: the standard output of A is the standard input of B. | [Lecture 4, slide 24](lectures/lecture_4.md); also Week 3 (2027), slide 22 |
 | plain text | A file readable by eye that opens in any editor and any language. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | polynomial | A sum of powers of x, each with its own number: a + b x + c x². | Week 10 (2027), slide 49 |
-| power law | y = c × x^k: a straight line on log–log axes, with slope k. | Week 10 (2027), slide 53 |
+| power law | y = c × x^k: a straight line on log–log axes, with slope k. | Week 10 (2027), slide 54 |
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Lecture 8, slide 26](lectures/lecture_8.md); also Week 8 (2027), slide 36 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | [Lecture 9, slide 57](lectures/lecture_9.md) |
 | process | A program while it runs, with its own memory and a number. | Week 2 (2027), slide 55; also Week 3 (2027), slide 11 |

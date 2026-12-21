@@ -42,9 +42,9 @@ downhill step).
    (demo); the scatter about the line; χ² around the best slope (demo); the
    slope's ±; every start year (demo); what the ± does not cover;
    overfitting (demo).
-5. **A known answer** (slides 50–53): eight planets on linear and
+5. **A known answer** (slides 50–54): eight planets on linear and
    logarithmic axes (demo); a power law.
-6. **The answer** (slide 54), **Recap** (55), **For the Curious** (56–69),
+6. **The answer** (slide 55), **Recap** (56), **For the Curious** (57–70),
    **Check Yourself** (70–76), Glossary and Symbols.
 
 Four **Quick Check** slides (16, 21, 33, 43) state a task; the answer
@@ -67,7 +67,7 @@ number from the record pushed through, and a check.
 | σ<sub>i</sub>, the pull z<sub>i</sub> | 39, 40 | z = 1.71 for 2024 |
 | χ² and Δχ² = 1 | 41, 42 | 9.00, 10.00, 13.00 |
 | σ<sub>a</sub>, the slope's ± | 45, 46 | ± 0.80 °C per decade |
-| a power law on logarithmic axes | 52, 53 | × 10 in distance → × 31.6 in period |
+| a power law on logarithmic axes | 53, 54 | × 10 in distance → × 31.6 in period |
 
 ## Lecture notes
 
@@ -208,7 +208,7 @@ missing days are mostly cold-season days.
 Overfitting (slide 49): a polynomial of degree 9 has ten parameters and
 passes through all ten points, χ² = 0, and predicts 211 °C for 2025.
 
-### A known answer (slides 50–53)
+### A known answer (slides 50–54)
 
 Distance is the semimajor axis, the mean distance from the Sun; the period
 is the sidereal one, a full turn against the stars, from NASA's per-planet
@@ -228,12 +228,12 @@ known answer found a fault in the data (For the Curious).
     height; tape on the floor under the lowest point.
 
     **Skip list, in this order:** the η = 0.01 run of slide 20 and the
-    linear "best line" press of slide 52 (about 1 min); slide 31,
+    linear "best line" press of slide 53 (about 1 min); slide 31,
     `LineDescent` (3 min; the descent stays on slide 30). The CERN slide
     and the machine check stay.
 
     **A Business School block** takes slides 1–36, then 37–39, 44, 46, 47,
-    48 and 49; it leaves out 40–43, 45 and the planets (50–53).
+    48 and 49; it leaves out 40–43, 45 and the planets (50–54).
 
     **Before the lecture:** run the student's prompt on the room's own
     chat tools and replace the machine row of slide 35 if the answer
