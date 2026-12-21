@@ -27,7 +27,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | bit | One switch, 0 or 1: a binary digit. | [Lecture 3, slide 12](lectures/lecture_3.md); also Week 1 (2027), slide 7 |
 | block | The lines below a line ending in `:`, indented by 4 spaces. | [Lecture 5, slide 22](lectures/lecture_5.md) |
 | boxplot | A box around the middle half of the values, split at the median. | [Lecture 7, slide 36](lectures/lecture_7.md) |
-| branch | A separate line of commits with a name, such as `main`. | [Lecture 6, slide 17](lectures/lecture_6.md) |
+| branch | A named line of commits, such as main. | [Lecture 6, slide 17](lectures/lecture_6.md); also Week 5 (2027), slide 38 |
 | byte | Eight bits: 2⁸ = 256 patterns, the numbers 0 to 255. | [Lecture 3, slide 16](lectures/lecture_3.md); also Week 1 (2027), slide 11, Week 3 (2027), slide 23 |
 
 ## C
@@ -44,16 +44,18 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | character encoding | The table from characters to bytes. | Week 1 (2027), slide 20 |
 | checksum | One number computed from all the bytes of a file: the same bytes give the same number. | [Lecture 4, slide 55](lectures/lecture_4.md); also Week 1 (2027), slide 23, Week 3 (2027), slide 24 |
 | clock | The pulse that sets a CPU's pace: 3 GHz is 3 billion ticks a second. | Week 2 (2027), slide 32 |
+| clone | A copy of a remote repository with every commit. | Week 5 (2027), slide 34 |
 | code point | The number a character has in Unicode, written U+0160 for Š. | Week 1 (2027), slide 20 |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | [Lecture 7, slide 54](lectures/lecture_7.md) |
 | column | What one field of every row records, with its name and its unit. | Week 1 (2027), slide 27 |
 | command | A typed line: the program's name, then its options and arguments. | Week 3 (2027), slide 12 |
-| commit | A recorded version: every staged file, the commit before it, who, when and why. | [Lecture 6, slide 12](lectures/lecture_6.md) |
+| commit | A recorded version: every staged file, the commit before it, who, when and why. | [Lecture 6, slide 12](lectures/lecture_6.md); also Week 5 (2027), slide 13 |
+| commit id | A commit's name: a checksum of all it holds, 40 hexadecimal digits. | Week 5 (2027), slide 17 |
 | conda | A package manager that installs packages into one environment at a time. | [Lecture 4, slide 48](lectures/lecture_4.md); also Week 4 (2027), slide 43 |
 | `conda activate` | Puts an environment's folder first on `PATH` and its name in the prompt. | [Lecture 4, slide 49](lectures/lecture_4.md) |
 | condition | A test that is True or False; if runs its block only when it is True. | Week 4 (2027), slide 23 |
 | conditional probability | The share of the cases with $B$ in which $A$ happened: $P(A \mid B) = n(A \text{ and } B)/n(B)$. | [Lecture 8, slide 29](lectures/lecture_8.md) |
-| conflict | Two changes to the same line: Git shows both, and a person decides. | [Lecture 6, slide 6](lectures/lecture_6.md) |
+| conflict | Two changes to the same line: Git shows both, and a person decides. | [Lecture 6, slide 6](lectures/lecture_6.md); also Week 5 (2027), slide 36 |
 | continuous | Measured quantities that can take any value in a range: −4.4 °C, 2.5 m/s. | [Lecture 2, slide 22](lectures/lecture_2.md) |
 | contour | A line joining the points where S has the same value. | Week 10 (2027), slide 28 |
 | core | One part of a CPU that runs its own chain of instructions. | Week 2 (2027), slide 32 |
@@ -83,7 +85,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | detector | Layers around the collision point, each measuring a different property of the particles. | [Lecture 1, slide 58](lectures/lecture_1.md) |
 | deviation | A value minus the mean, $x_i - \bar{x}$; those above the mean cancel those below. | [Lecture 8, slide 18](lectures/lecture_8.md) |
 | `dict` | A dictionary: pairs `key: value` in curly brackets; a value is found by its key. | [Lecture 5, slide 18](lectures/lecture_5.md) |
-| diff | What a change adds and removes, line by line; `git diff` prints it before `git add`. | [Lecture 6, slide 25](lectures/lecture_6.md) |
+| diff | What a change removes and adds, line by line: − for removed, + for added. | [Lecture 6, slide 25](lectures/lecture_6.md); also Week 5 (2027), slide 11 |
 | discrete | Counts in whole numbers, such as visitors or goals; they can be averaged. | [Lecture 2, slide 22](lectures/lecture_2.md) |
 | diverging palette | Two hues for values below and above a midpoint, such as 0 °C. | [Lecture 7, slide 56](lectures/lecture_7.md) |
 | DOI | A digital object identifier: an address that stays valid when the site moves. | [Lecture 2, slide 33](lectures/lecture_2.md); also Week 1 (2027), slide 50 |
@@ -113,7 +115,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | float32 | A float in 32 bits: 1 sign, 8 exponent, 23 mantissa; about 7 digits. | [Lecture 3, slide 31](lectures/lecture_3.md) |
 | floating-point number | A number stored as sign × digits × a power of two in a fixed number of bits; most decimals are rounded. | Week 2 (2027), slide 19 |
 | `for` | Runs the block below it once for each item: `for t in temps:`. | [Lecture 5, slide 22](lectures/lecture_5.md) |
-| fork | Your own copy of someone else's repository on GitHub; you may push to it. | [Lecture 6, slide 56](lectures/lecture_6.md) |
+| fork | A copy of someone else's repository under your own account, which you may push to. | [Lecture 6, slide 56](lectures/lecture_6.md); also Week 5 (2027), slide 38 |
 | FPGA | Field-programmable gate array: logic blocks wired by a loaded file into one computation, with the same delay every time. | [Lecture 9, slide 18](lectures/lecture_9.md) |
 | function | Steps written once with def and called by name; return hands the result back. | [Lecture 5, slide 33](lectures/lecture_5.md); also Week 4 (2027), slide 30 |
 
@@ -133,7 +135,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | `git restore` | Puts a file back as at its last commit or `git add`; `--staged` unstages it. | [Lecture 6, slide 30](lectures/lecture_6.md) |
 | `git revert` | Adds a commit with the reverse change of another; safe for pushed commits. | [Lecture 6, slide 33](lectures/lecture_6.md) |
 | `git status` | Says which files are untracked (no version yet), changed or staged; changes nothing. | [Lecture 6, slide 15](lectures/lecture_6.md) |
-| `.gitignore` | A committed file of patterns, one per line, naming the files Git leaves out. | [Lecture 6, slide 22](lectures/lecture_6.md) |
+| .gitignore | A committed file of patterns naming the files Git leaves out. | [Lecture 6, slide 22](lectures/lecture_6.md); also Week 5 (2027), slide 48 |
 | GPU | Graphics processing unit: thousands of simple cores doing one step on many numbers at once; the numbers are copied to it first. | [Lecture 9, slide 11](lectures/lecture_9.md) |
 | gradient | For one parameter the slope of S; for two, the two partial derivatives together. | Week 10 (2027), slide 19 |
 | gradient descent | Stepping against the slope of S, again and again, until it is smallest. | [Lecture 9, slide 39](lectures/lecture_9.md); also Week 10 (2027), slide 19 |
@@ -146,6 +148,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | heatmap | Two positions and a colour: a grid of cells, each coloured by its value. | [Lecture 7, slide 90](lectures/lecture_7.md) |
 | hexadecimal | Base 16, digits 0 to 9 and A to F: one digit for four bits, two for a byte. | [Lecture 3, slide 18](lectures/lecture_3.md); also Week 1 (2027), slide 16 |
 | histogram | Values counted in bins of equal width, one bar per bin; drawn by `ax.hist`. | [Lecture 7, slide 84](lectures/lecture_7.md); also [Lecture 8, slide 14](lectures/lecture_8.md) |
+| history | The commits of a repository, each pointing to its parent. | Week 5 (2027), slide 10 |
 
 ## I
 
@@ -205,7 +208,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | mean | The values added, divided by how many there are. | [Lecture 8, slide 17](lectures/lecture_8.md); also Week 1 (2027), slide 4 |
 | median | The middle value: half of the values lie below it, half above. | [Lecture 7, slide 36](lectures/lecture_7.md); also [Lecture 8, slide 22](lectures/lecture_8.md) |
 | memory | Numbered cells of bytes the CPU reads and writes while a program runs; emptied when the power goes. | Week 2 (2027), slide 25 |
-| merge | Joining two versions from one start; changes to different lines are joined without help. | [Lecture 6, slide 6](lectures/lecture_6.md) |
+| merge | Joining two lines of commits; changes to different lines join without help. | [Lecture 6, slide 6](lectures/lecture_6.md); also Week 5 (2027), slide 33 |
 | method | A function of a value's type, written after a dot: line.split(","). | [Lecture 5, slide 16](lectures/lecture_5.md); also Week 4 (2027), slide 14 |
 | middle of each day | The value halfway between a day's lowest and highest reading: a common daily mean. | [Lecture 1, slide 6](lectures/lecture_1.md) |
 | minimum | The lowest value of S, where its slope is zero. | Week 10 (2027), slide 9 |
@@ -247,6 +250,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | package manager | A program that installs a package and its dependencies by name: `brew`, `winget`, `conda`. | [Lecture 4, slide 47](lectures/lecture_4.md) |
 | parameter | A number a model leaves open, set by the data: μ, or a and b. | [Lecture 5, slide 33](lectures/lecture_5.md); also [Lecture 9, slide 45](lectures/lecture_9.md), Week 10 (2027), slide 7 |
 | parametrisation | Describing a thing by a set of numbers: a place by latitude and longitude. | [Lecture 2, slide 21](lectures/lecture_2.md) |
+| parent | The commit before a commit. | Week 5 (2027), slide 42 |
 | partial derivative | The slope of S when one parameter moves and the others are held. | [Lecture 9, slide 47](lectures/lecture_9.md); also Week 10 (2027), slide 27 |
 | path | Where a file is: folder names joined by /; absolute from the top, relative from the working directory. | [Lecture 4, slide 45](lectures/lecture_4.md); also Week 3 (2027), slide 14 |
 | percentile | The value below which a given share of the values lies: 50 % for the median. | [Lecture 8, slide 24](lectures/lecture_8.md) |
@@ -263,7 +267,9 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | proportional ink | A shaded area grows in proportion to its value: a circle's area, not its radius. | [Lecture 7, slide 72](lectures/lecture_7.md) |
 | provenance | Where a file came from: who made it, from what, when. | [Lecture 2, slide 35](lectures/lecture_2.md); also Week 1 (2027), slide 50 |
 | pull | A miss in units of its uncertainty: (yᵢ − f(xᵢ)) ÷ σᵢ. | [Lecture 7, slide 13](lectures/lecture_7.md); also [Lecture 9, slide 58](lectures/lecture_9.md), Week 10 (2027), slide 40 |
-| pull request | A request for the owner to take a branch in, reviewed on GitHub. | [Lecture 6, slide 59](lectures/lecture_6.md) |
+| pull (Git) | Fetches the remote's new commits and merges them into the working folder. | Week 5 (2027), slide 34 |
+| pull request | A request to take a branch into a repository, reviewed before it is merged. | [Lecture 6, slide 59](lectures/lecture_6.md); also Week 5 (2027), slide 39 |
+| push | Sends the remote the commits it lacks. | Week 5 (2027), slide 23 |
 
 ## Q
 
@@ -283,12 +289,13 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | register | A cell inside the CPU that holds the number being worked on. | Week 2 (2027), slide 31 |
 | regular expression | A text with signs in it that describe many texts; regex for short. | [Lecture 4, slide 32](lectures/lecture_4.md) |
 | remainder | What is left after every whole divisor is taken out: 387 = 1 × 256 + 131. | Week 3 (2027), slide 25 |
-| remote | The same repository on another computer, such as GitHub; usually named `origin`. | [Lecture 6, slide 36](lectures/lecture_6.md) |
-| repository | The project folder together with its `.git` folder, which holds all the commits. | [Lecture 6, slide 14](lectures/lecture_6.md) |
+| remote | The same repository on another computer, such as GitHub; usually named origin. | [Lecture 6, slide 36](lectures/lecture_6.md); also Week 5 (2027), slide 22 |
+| repository | The project folder with its .git folder, which holds every commit. | [Lecture 6, slide 14](lectures/lecture_6.md); also Week 5 (2027), slide 13 |
 | reproducibility | Anyone can rebuild the result from the file as received, the code and the versions. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | [Lecture 9, slide 66](lectures/lecture_9.md) |
 | result | A number with its ± and how it was made. | Week 1 (2027), slide 56 |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | [Lecture 1, slide 27](lectures/lecture_1.md) |
+| review | Reading a pull request's diff and saying what must change before it is merged. | Week 5 (2027), slide 40 |
 | `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | rule | One step written down: its input files, its output file and the script that makes it. | [Lecture 9, slide 83](lectures/lecture_9.md) |
 | running total | A sum kept up to date: each turn of a loop adds one value to it. | Week 4 (2027), slide 21 |
@@ -299,6 +306,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | script | A file of commands, run from the top with one command. | [Lecture 1, slide 11](lectures/lecture_1.md); also [Lecture 5, slide 6](lectures/lecture_5.md), Week 3 (2027), slide 47 |
 | secant | A line through two points of a curve: its slope is the rise ÷ the run. | Week 10 (2027), slide 12 |
+| secret | A password, key or token: never committed, since a commit is kept for good. | Week 5 (2027), slide 47 |
 | semantic versioning | Version numbers as major.minor.patch: major may break old code, minor adds functions, patch only fixes. | [Lecture 5, slide 53](lectures/lecture_5.md) |
 | separator | The character between the values of a row, such as `,` or `;`. | [Lecture 1, slide 12](lectures/lecture_1.md) |
 | sequential palette | Colours ordered by lightness, for values from low to high, such as `viridis`. | [Lecture 7, slide 56](lectures/lecture_7.md) |
@@ -310,7 +318,9 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | single quotes | Every sign between them reaches the program unchanged: the shell replaces nothing. | [Lecture 4, slide 37](lectures/lecture_4.md) |
 | small multiples | One panel per group, every panel with the same axes. | [Lecture 7, slide 62](lectures/lecture_7.md) |
 | specification | The question with the rule of the file written into it. | Week 1 (2027), slide 44 |
-| staging area | The list of what the next commit will hold, also called the index. | [Lecture 6, slide 12](lectures/lecture_6.md) |
+| squash merge | A merge that turns a branch's commits into one commit with one parent. | Week 5 (2027), slide 41 |
+| SSH key | A pair of files: the public one given to GitHub, the private one kept on the laptop, so a push needs no password. | Week 5 (2027), slide 23 |
+| staging area | What the next commit will hold, added file by file with git add. | [Lecture 6, slide 12](lectures/lecture_6.md); also Week 5 (2027), slide 13 |
 | standard deviation | How far a single value typically lies from the mean: $s = \sqrt{s^2}$. | [Lecture 8, slide 19](lectures/lecture_8.md) |
 | standard error | The standard deviation (typical distance from the mean) ÷ √N, for a mean of N values. | [Lecture 7, slide 48](lectures/lecture_7.md); also [Lecture 8, slide 55](lectures/lecture_8.md) |
 | standard error (stream) | Error messages, on their own stream: to the screen, or into a file with 2>. | [Lecture 4, slide 23](lectures/lecture_4.md); also Week 3 (2027), slide 21 |
@@ -349,6 +359,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | Unicode | The table that gives every character of every script a number: its code point. | [Lecture 3, slide 38](lectures/lecture_3.md) |
 | unit | What a number counts in: °C, tenths of °C, ppm, bytes. | Week 1 (2027), slide 28 |
+| untracked | A file Git sees and has no version of. | Week 5 (2027), slide 14 |
 | UTC offset | How far a clock is from UTC, the clock all zones are counted from: −0400 is 4 hours behind. | Week 3 (2027), slide 41 |
 | UTF-8 | The encoding of every Unicode character in 1 to 4 bytes; ASCII text stays as it is. | [Lecture 3, slide 38](lectures/lecture_3.md); also Week 1 (2027), slide 20 |
 
@@ -368,7 +379,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Term | Meaning | First on |
 | --- | --- | --- |
 | working directory | The folder the shell is in; pwd prints it, and relative paths start there. | [Lecture 3, slide 54](lectures/lecture_3.md); also Week 3 (2027), slide 9 |
-| working folder | The project's files as you edit and save them. | [Lecture 6, slide 12](lectures/lecture_6.md) |
+| working folder | The project's files as they are edited and saved. | [Lecture 6, slide 12](lectures/lecture_6.md); also Week 5 (2027), slide 13 |
 
 ## X
 
