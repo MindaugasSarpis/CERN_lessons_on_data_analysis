@@ -48,10 +48,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
-CACHE = Path(os.environ.get("P5_CACHE", Path.home() / "claude_sessions/data-cache/course2027/p5"))
+CACHE = Path(os.environ.get("P5_CACHE", Path.home() / "claude_sessions/data-cache/course2027/p5/2026-12-21"))
 OUT_DIR = ROOT_DIR / "lectures/content/data2027"
 MD_OUT = ROOT_DIR / "docs/research/2027/P5-numbers.md"
-CHECKED_ON = "2026-12-17"
+CHECKED_ON = "2026-12-21"
+CHECKED_ON_WORDS = "21 Dec 2026"
 
 GIT = os.environ.get("P5_GIT") or (
     str(Path.home() / "micromamba/envs/gitfr/bin/git")
@@ -102,42 +103,43 @@ SOURCES = {
 # ROOT's contributors, anonymous ones included: pages fetched until one is empty.
 CONTRIB_URL = "https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page={}"
 
-# Pinned commits of the two clones (the tips on 17 Dec 2026).
+# Pinned commits of the two clones (the tips on 21 Dec 2026; the clones were made on 17 Dec 2026
+# and fetched again on 21 Dec, so the cache folder of 21 Dec links them from its parent).
 ROOT_URL = "https://github.com/root-project/root.git"
-ROOT_TIP = "3f091be2807a638b211e9d89a5ba823a3903884e"
+ROOT_TIP = "eaa32b1fecb69ac0d4168b1790a3ec39ae1c8e3b"
 GT_URL = "https://github.com/datasets/global-temp.git"
-GT_TIP = "299820b3fd75843d0f7e54d3761be9f34b0ee5d6"
+GT_TIP = "784072905a12e2185617d6a7dc37038239654a0d"
 
 RECORDED_SHA256 = {
-    # recorded at the first download, 17 Dec 2026
-    "co2_mm_mlo.csv": "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16",
+    # recorded at the download of 21 Dec 2026
+    "co2_mm_mlo.csv": "6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6",
     "global-temp_monthly.csv": "1f647f0eaef032213746773ff20431ab72fedd71e074171fc0480d8486960912",
-    "api/gh_repo.json": "ced7615120aba1c2ad3b02ecae9b65c6bd712ee83fabe873ebb2d96a56112c8a",
-    "api/gh_pr.json": "7f35f7f8c1a3122388cbf6bb71320f45247ecbfc609e020e2202a9b173a3463f",
-    "api/gh_pr_commits.json": "248b8d8a62c8fc16e187d2dfff5c6b62dd59373f57b4a3089400e3224f8346ca",
-    "api/gh_pr_reviews.json": "219503e6be43dab881882fef0130d114ee1d37e0e03c8df8562f5cf81d1c8bea",
-    "api/gh_pr_review_comments.json": "137863c8144ecd2320df227353bc6de4c8fe60acbbf5043016b0064bf703b120",
-    "api/gh_pr_issue_comments.json": "ee10c56fbd20c3aa22daf11f5684d069401ef2033840a8ca8235af50d431df30",
-    "api/gh_git_first_commit.json": "1ba73d3c2f074462cdd500d8a334b9ebfd43e69dec8451a7c6d52dc2b9729523",
-    "api/gl_moore.json": "5073898e41adc1287ce6b9c11c1d6a44320a403defba475af2bf959744e80f59",
-    "api/gl_moore_merged.json": "c36b4dabc33f3643044cab3055137ed144a46c5e4b9bf15a71bb56733c6dad38",
-    "api/gl_athena.json": "b7cd587ce34f8bb9a64026a119088e258295c57ea1f7dc42e9aa1a9c640500ff",
-    "api/gl_athena_merged.json": "c5a88502bde1003ed183110cc620cc5ba09168eb5e94ae8417097d4f683c5ebe",
-    "web/progit_about_version_control.html": "20bbccd65511132f18282e519f84a5dd36f98e50bd7de21378b0a445cac6f504",
-    "web/progit_home.html": "a6e3f940401f151cd8eae2940d02c979b345f70785138fe896288f306500141e",
-    "web/progit_short_history.html": "4fb50177c84c0a6bc72a0ac67c6b834fd0a0be093dd06191e94f038f3276be94",
+    "api/gh_repo.json": "8208d29e851d67fbea4663272577acb2b808f660673fdfa0403feb967e1f16c6",
+    "api/gh_pr.json": "1969376f039a461a33f03b1077784d915ad6dcfba6553ad83c625ab95cd7b3e9",
+    "api/gh_pr_commits.json": "561be2ee2f49657f8b74748f33689f0d8d8b6fe2815d2f8c129141fb7db523b5",
+    "api/gh_pr_reviews.json": "21fb5446e6a0c76a504a16866a2c55a2b8380f5f8e6c715298b2189b8c57db28",
+    "api/gh_pr_review_comments.json": "5befb2fca3d2fe768140fdc105a8e983ab9073809778304e5ca49a85f07955b8",
+    "api/gh_pr_issue_comments.json": "246d5ad8105d96e175c1e8b562efa3bb9182556479afeb557f2fbc30c388e846",
+    "api/gh_git_first_commit.json": "f72712ade0972124603ccd3f9d98bd96c2789a7561e1f6886a64391ebfbab6d0",
+    "api/gl_moore.json": "632a4942e2d22f8566927d5c1a2fdcf2675e5e23882d7682ba5decda72cebd2d",
+    "api/gl_moore_merged.json": "eee02614bb7dee7037756ecae72880b330f96c8af692e4ba03af2bcc865dabef",
+    "api/gl_athena.json": "ac4ee7887cf20e2a4f79bbb47abdbb6070297f4bfe723bc6d4905fa5cb2f75df",
+    "api/gl_athena_merged.json": "bb3ce174f88cebb3108ceed4c251da009782951a326631b58ece3954e4535dab",
+    "web/progit_about_version_control.html": "170e2f38031473bf00dc49359dc00771b331094b81d70d8aaff7442453746618",
+    "web/progit_home.html": "aa7cd2c4fab9c893dba154b827b33d82b4341f2d9f01e22966fc2f727f9d2518",
+    "web/progit_short_history.html": "63cbde2e63702de9345340e2fe20d487885eefdeada5c324b1309f7acf50aac0",
     "web/github_blog_39m_secrets.html": "47c2faaf55c52b0b788c97b964f5df3fecdadd76ecef53c8a13746f30fe11078",
-    "web/google_drive_versions.html": "dd29ac7048d6890b6cee0f1ed441ae7b9628621cc22c1e1c5a4f6ca31457f572",
+    "web/google_drive_versions.html": "c9f12fccc50b12a72f90a8705888dff514bc83e131102b8e4597b35adce5aced",
     "web/dropbox_version_history.html": "f6f2c87cf77349c93638ba244d92ef74571de2211efe7976aed4f424305952af",
-    "api/gh_contributors_p1.json": "27d08888121fda483cc87cebacf4e4eb2dab0e8dbacec0721cdf1b375252ad3e",
-    "api/gh_contributors_p2.json": "0e2748fd5acfaa237595057a33d0936cbfa69b294fabe304260505cde269c743",
-    "api/gh_contributors_p3.json": "ae01c4906667c27bdbef415e9846c54f27677f70873aced641cd3a1ed57b7d25",
-    "api/gh_contributors_p4.json": "0f635273aaeb81dd3eb109fd2480881d28410041467b36b9e3d4f35c58ace892",
-    "api/gh_contributors_p5.json": "119261e087041d6598e3a5d709ce2d16c2e725fbce1a019d9f98375eef316ea9",
-    "api/gh_contributors_p6.json": "cf28993267d1950e206c47965d9bfd9cc5931cd02edfc2285ae2fe081e041c35",
-    "api/gh_contributors_p7.json": "e5ef1ef6a145172172c2a8e12e60fca7f8d8e4cd7d65e328818253d582a3701d",
-    "api/gh_contributors_p8.json": "0cdca7c010f051fba4930674c4fbd6fa3b625f9293ea66d6076170a3e658cc58",
-    "api/gh_contributors_p9.json": "2c92d89c6180ee8522a1acc64a3449f4c591920b63fd3c97e7331a0d62fcfb26",
+    "api/gh_contributors_p1.json": "4fe3da1190523eccd0ca13e10150173649be7e5cf99784f0944b8daacbb7c59b",
+    "api/gh_contributors_p2.json": "f7841123cc287fbb52a4dd901079f15427d5c7392869676dee51a61c0e8e881e",
+    "api/gh_contributors_p3.json": "622b957132a1a05e790ac56595522c7e5bfa435c61a79bb8095e9028e50a0200",
+    "api/gh_contributors_p4.json": "434f9d2f1b403f0a117456e194d0eeb41abc738a5678b43d6a34f26588251802",
+    "api/gh_contributors_p5.json": "47fd4c7d3f4664ebf5777e5b7b88411329c7ed54771440dcb8c7bf8966c56e17",
+    "api/gh_contributors_p6.json": "8138f9f9818955b008dfdc39d72c3d555e160f28b6744f8d5a897cc6604f2780",
+    "api/gh_contributors_p7.json": "611d920ec7303bb496911af448de3ef69df0ca831dba4b44ca15e64ee9956001",
+    "api/gh_contributors_p8.json": "0453b4f6967d6e1559ac526105d2e47604d947272399ec9be8a668fb30e7febe",
+    "api/gh_contributors_p9.json": "2e69624b6afd31861406b5f845ba881b8645c642e890c3facdfeebae7c325a48",
 }
 
 ENTRIES: dict[str, dict] = {}
@@ -294,7 +296,7 @@ def root_numbers(paths):
     src_clone = f"blobless clone of {ROOT_URL} (master), read at {ROOT_TIP[:10]}"
 
     tip_date = git(rb, "log", "-1", "--format=%cI", ROOT_TIP).strip()
-    put("root.tip", ROOT_TIP, "commit id", "the master tip the clone of 17 Dec 2026 holds; every count is at this commit",
+    put("root.tip", ROOT_TIP, "commit id", f"the master tip the clone of {CHECKED_ON_WORDS} holds; every count is at this commit",
         src_clone, quote=git(rb, "log", "-1", "--format=%h %cI %s", ROOT_TIP).strip())
     n = int(git(rb, "rev-list", "--count", ROOT_TIP).strip())
     put("root.commits_master", n, "commits", "git rev-list --count <tip>", src_clone, brief=99811)
@@ -315,8 +317,10 @@ def root_numbers(paths):
         'git log --reverse --format="%h %ad %an: %s" --date=short | head -1 (Git ' + git_version(GIT) + ")",
         src_clone, brief="16d6408 2000-05-16 Unknown Author: New repository initialized by cvs2svn.")
     put("root.roots", len(first), "commits without a parent", "git rev-list --max-parents=0 <tip>", src_clone)
-    days = (dt.date(2026, 12, 16) - dt.date(2000, 5, 16)).days
-    put("root.days_first_to_2026-12-16", days, "days", "16 Dec 2026 minus 16 May 2000", "calendar", brief=9710)
+    tip_day = dt.date.fromisoformat(tip_date[:10])
+    days = (tip_day - dt.date(2000, 5, 16)).days
+    put("root.days_first_to_tip", days, "days", f"{tip_day} (the tip's commit date) minus 16 May 2000", "calendar",
+        brief=9710)
     put("root.commits_per_day", round(n / days, 1), "commits per day", "commits ÷ days", "computed", brief=10.3)
     put("root.years", 2026 - 2000, "years", "2026 − 2000 (caption of slide 21)", "calendar", brief=26)
 
@@ -593,7 +597,7 @@ def noaa_numbers(p: Path):
     free = re.search(r"These data are made freely available[^.]*\.", prose).group(0)
     put("co2.licence_line", "made freely available to the public and the scientific community", "",
         "the header's 'USE OF NOAA GML DATA' paragraph", U, quote=free)
-    cite = re.search(r"To ensure that GML receives fair credit[^.]*\.", prose).group(0)
+    cite = re.search(r"To ensure that GML[^.]*\.", prose).group(0)
     put("co2.citation_request", "please include relevant citation text in publications", "",
         "the same paragraph (it names no citation text)", U, quote=cite)
     maker = re.search(r"Data from March 1958 through April 1974[^.]*\.", prose).group(0)
@@ -926,7 +930,7 @@ def seminar_numbers(paths):
         src, brief=76)
     cl = clone_log(CACHE / "clone-global-temp.log")
     put("gt.clone_receiving", cl["receiving"][1] if cl["receiving"] else None, "",
-        "the last 'Receiving objects: 100%' line of git clone --progress, 17 Dec 2026", src, brief="243 KiB")
+        "the last 'Receiving objects: 100%' line of git clone --progress, 17 Dec 2026 (the clone was made then)", src, brief="243 KiB")
     put("gt.clone_objects", int(cl["receiving"][0]) if cl["receiving"] else None, "objects", "the same line", src)
     put("gt.annual_commits", len(git(gt, "log", "--format=%h", GT_TIP, "--", "data/annual.csv").splitlines()),
         "commits", "git log <tip> -- data/annual.csv", src)
@@ -1036,7 +1040,7 @@ FORMAT_ONLY = {  # the same number or fact, written in another form
     "root.pr.open_for": "3 d 12 h 49 min 48 s rounds to the brief's 3 d 12 h 50 min ('3 days 13 hours')",
     "root.pr.opened_to_approved": "2 d 21 h 43 min 31 s rounds to the brief's 2 d 21 h 44 min",
     "y2038.int64_years": "292.3 billion years: 'about 292 billion'",
-    "root.github_size_GB": "1 603 028 KiB = 1.64 GB: '1.6 GB'",
+    "root.github_size_GB": "1 603 993 KiB = 1.64 GB: '1.6 GB'",
     "pub.git_first_commit": "the id agrees; date and author added",
     "pub.github_secrets_2024": "the post says 'more than 39 million', dated April 1, 2025",
 }
@@ -1119,15 +1123,16 @@ NOTES = {
                             "blobless or full; the 7-digit id is GitHub's web form.",
     "root.blame_line55": "Same commit and author; the line prints 10 digits and the local time 04:12:27 −0600.",
     "root.first_commit.log_line": "Git prints the short id with 10 digits on today's clone (16d6408876), not 7.",
-    "gt.clone_receiving": "The repository grew by two commits in December (76 now); the clone of 17 Dec 2026 "
-                          "receives 317 objects, 251.97 KiB. The brief's 243 KiB was November's.",
+    "gt.clone_receiving": "The clone of 17 Dec 2026 (76 commits then) received 317 objects, 251.97 KiB; the brief's "
+                          "243 KiB was November's. Two more commits on 18 and 19 Dec (78) change README.md and "
+                          "datapackage.json only.",
     "root.pr.created_utc": "21:22:40 UTC, the brief's minute",
     "root.pr.merged_utc": "10:12:28 UTC, the brief's minute (the commit cc20cb7 carries 10:12:27)",
     "root.pr.approved_utc": "19:06:11 UTC, the brief's minute",
     "root.pr.open_for": "3 d 12 h 49 min 48 s rounds to the brief's 3 d 12 h 50 min ('3 days 13 hours')",
     "root.pr.opened_to_approved": "2 d 21 h 43 min 31 s rounds to the brief's 2 d 21 h 44 min",
     "y2038.int64_years": "292.3 billion years: 'about 292 billion'",
-    "root.github_size_GB": "1 603 028 KiB = 1.64 GB: '1.6 GB'",
+    "root.github_size_GB": "1 603 993 KiB = 1.64 GB: '1.6 GB'",
     "pub.git_first_commit": "the id agrees; date and author added",
     "pub.github_secrets_2024": "the post says 'more than 39 million', dated April 1, 2025",
 }
@@ -1257,8 +1262,10 @@ def main():
         "it was a note for the team (see root.pr.other_comments).",
         "The bot's test comment of #24588 was posted on 12 Dec 2026 and updated in place; it now reads "
         "\"Results for commit 2e0f1ad2\", the last commit of the branch.",
-        "\"1645 forks\", \"1.6 GB\" (1 603 028 KiB in GitHub's field = 1.64 GB) and \"718 authors\" are GitHub's counts of "
-        "17 Dec 2026 and change; the contributors list counts GitHub accounts plus anonymous e-mail entries, not people.",
+        f"The forks ({ENTRIES['root.forks']['value']}), the size ({ENTRIES['root.github_size_kib']['value']} KiB in "
+        f"GitHub's field = {ENTRIES['root.github_size_GB']['value']} GB) and the contributors "
+        f"({ENTRIES['root.contributors_with_anonymous']['value']}) are GitHub's counts of {CHECKED_ON_WORDS} and change; "
+        "the contributors list counts GitHub accounts plus anonymous e-mail entries, not people.",
         "ROOT's blobless clone (`--filter=blob:none --single-branch`, master): see root.clone_*; the full clone of "
         "master: see root.full_clone_*.",
     ])
@@ -1309,7 +1316,7 @@ def main():
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     meta = {"_about": {"deck": "05-git-and-github", "checked_on": CHECKED_ON, "script":
-                       "figures/src/data2027/p5_05_git_and_github.py", "cache": "~/claude_sessions/data-cache/course2027/p5",
+                       "figures/src/data2027/p5_05_git_and_github.py", "cache": "~/claude_sessions/data-cache/course2027/p5/2026-12-21",
                        "git": git_version(GIT), "python": sys.version.split()[0]}}
     meta.update(ENTRIES)
     (OUT_DIR / "p5.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

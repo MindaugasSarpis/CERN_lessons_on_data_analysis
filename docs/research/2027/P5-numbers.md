@@ -1,14 +1,14 @@
 # P5 · Git and GitHub: every number, computed or quoted
 
-Written by `figures/src/data2027/p5_05_git_and_github.py` on the cache of 2026-12-17 (`~/claude_sessions/data-cache/course2027/p5/`). Do not edit by hand: rerun the script. The values with their full text are in `lectures/content/data2027/p5.json`.
+Written by `figures/src/data2027/p5_05_git_and_github.py` on the cache of 2026-12-21 (`~/claude_sessions/data-cache/course2027/p5/`). Do not edit by hand: rerun the script. The values with their full text are in `lectures/content/data2027/p5.json`.
 
 ## Data sets
 
 | Data set | Address | Licence | Size | Rows | SHA-256 / pinned commit |
 |--|--|--|--|--|--|
-| A. The history of ROOT (root-history) | https://github.com/root-project/root.git | LGPL 2.1 or later (file LICENSE) | 104138705 bytes blobless clone of master; 1579007327 bytes full clone; GitHub size 1603028 KiB | 99811 commits | pinned commit 3f091be2807a638b211e9d89a5ba823a3903884e |
-| B. NOAA GML co2_mm_mlo.csv (co2-mlo) | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | made freely available to the public and the scientific community | 38821 bytes | 824 months, 865 lines | 163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16 |
-| C1. datasets/global-temp (repository) | https://github.com/datasets/global-temp.git | CC-BY-4.0 (datapackage.json) | 251.97 KiB received (317 objects) | 76 commits | pinned commit 299820b3fd75843d0f7e54d3761be9f34b0ee5d6 |
+| A. The history of ROOT (root-history) | https://github.com/root-project/root.git | LGPL 2.1 or later (file LICENSE) | 104138705 bytes blobless clone of master; 1579007327 bytes full clone; GitHub size 1603993 KiB | 99890 commits | pinned commit eaa32b1fecb69ac0d4168b1790a3ec39ae1c8e3b |
+| B. NOAA GML co2_mm_mlo.csv (co2-mlo) | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | made freely available to the public and the scientific community | 38894 bytes | 825 months, 867 lines | 6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6 |
+| C1. datasets/global-temp (repository) | https://github.com/datasets/global-temp.git | CC-BY-4.0 (datapackage.json) | 251.97 KiB received (317 objects) | 78 commits | pinned commit 784072905a12e2185617d6a7dc37038239654a0d |
 | C2. global-temp data/monthly.csv | https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv | CC-BY-4.0 | 81346 bytes | 3883 lines | 1f647f0eaef032213746773ff20431ab72fedd71e074171fc0480d8486960912 |
 | D. CERN GitLab lhcb/Moore, atlas/athena (API) | https://gitlab.cern.ch/api/v4/projects/ | public project metadata | 4 API answers | – | see the table below |
 
@@ -16,34 +16,34 @@ Downloaded sources not in the table above (API answers and web pages, each kept 
 
 | File in the cache | Address | SHA-256 |
 |--|--|--|
-| `co2_mm_mlo.csv` | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | `163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16` |
+| `co2_mm_mlo.csv` | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | `6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6` |
 | `global-temp_monthly.csv` | https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv | `1f647f0eaef032213746773ff20431ab72fedd71e074171fc0480d8486960912` |
-| `api/gh_repo.json` | https://api.github.com/repos/root-project/root | `ced7615120aba1c2ad3b02ecae9b65c6bd712ee83fabe873ebb2d96a56112c8a` |
-| `api/gh_pr.json` | https://api.github.com/repos/root-project/root/pulls/24588 | `7f35f7f8c1a3122388cbf6bb71320f45247ecbfc609e020e2202a9b173a3463f` |
-| `api/gh_pr_commits.json` | https://api.github.com/repos/root-project/root/pulls/24588/commits?per_page=100 | `248b8d8a62c8fc16e187d2dfff5c6b62dd59373f57b4a3089400e3224f8346ca` |
-| `api/gh_pr_reviews.json` | https://api.github.com/repos/root-project/root/pulls/24588/reviews?per_page=100 | `219503e6be43dab881882fef0130d114ee1d37e0e03c8df8562f5cf81d1c8bea` |
-| `api/gh_pr_review_comments.json` | https://api.github.com/repos/root-project/root/pulls/24588/comments?per_page=100 | `137863c8144ecd2320df227353bc6de4c8fe60acbbf5043016b0064bf703b120` |
-| `api/gh_pr_issue_comments.json` | https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100 | `ee10c56fbd20c3aa22daf11f5684d069401ef2033840a8ca8235af50d431df30` |
-| `api/gh_git_first_commit.json` | https://api.github.com/repos/git/git/commits/e83c5163316f89bfbde7d9ab23ca2e25604af290 | `1ba73d3c2f074462cdd500d8a334b9ebfd43e69dec8451a7c6d52dc2b9729523` |
-| `api/gl_moore.json` | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore | `5073898e41adc1287ce6b9c11c1d6a44320a403defba475af2bf959744e80f59` |
-| `api/gl_moore_merged.json` | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1 | `c36b4dabc33f3643044cab3055137ed144a46c5e4b9bf15a71bb56733c6dad38` |
-| `api/gl_athena.json` | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena | `b7cd587ce34f8bb9a64026a119088e258295c57ea1f7dc42e9aa1a9c640500ff` |
-| `api/gl_athena_merged.json` | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena/merge_requests?state=merged&per_page=1 | `c5a88502bde1003ed183110cc620cc5ba09168eb5e94ae8417097d4f683c5ebe` |
-| `web/progit_about_version_control.html` | https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control | `20bbccd65511132f18282e519f84a5dd36f98e50bd7de21378b0a445cac6f504` |
-| `web/progit_home.html` | https://git-scm.com/book/en/v2 | `a6e3f940401f151cd8eae2940d02c979b345f70785138fe896288f306500141e` |
-| `web/progit_short_history.html` | https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git | `4fb50177c84c0a6bc72a0ac67c6b834fd0a0be093dd06191e94f038f3276be94` |
+| `api/gh_repo.json` | https://api.github.com/repos/root-project/root | `8208d29e851d67fbea4663272577acb2b808f660673fdfa0403feb967e1f16c6` |
+| `api/gh_pr.json` | https://api.github.com/repos/root-project/root/pulls/24588 | `1969376f039a461a33f03b1077784d915ad6dcfba6553ad83c625ab95cd7b3e9` |
+| `api/gh_pr_commits.json` | https://api.github.com/repos/root-project/root/pulls/24588/commits?per_page=100 | `561be2ee2f49657f8b74748f33689f0d8d8b6fe2815d2f8c129141fb7db523b5` |
+| `api/gh_pr_reviews.json` | https://api.github.com/repos/root-project/root/pulls/24588/reviews?per_page=100 | `21fb5446e6a0c76a504a16866a2c55a2b8380f5f8e6c715298b2189b8c57db28` |
+| `api/gh_pr_review_comments.json` | https://api.github.com/repos/root-project/root/pulls/24588/comments?per_page=100 | `5befb2fca3d2fe768140fdc105a8e983ab9073809778304e5ca49a85f07955b8` |
+| `api/gh_pr_issue_comments.json` | https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100 | `246d5ad8105d96e175c1e8b562efa3bb9182556479afeb557f2fbc30c388e846` |
+| `api/gh_git_first_commit.json` | https://api.github.com/repos/git/git/commits/e83c5163316f89bfbde7d9ab23ca2e25604af290 | `f72712ade0972124603ccd3f9d98bd96c2789a7561e1f6886a64391ebfbab6d0` |
+| `api/gl_moore.json` | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore | `632a4942e2d22f8566927d5c1a2fdcf2675e5e23882d7682ba5decda72cebd2d` |
+| `api/gl_moore_merged.json` | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1 | `eee02614bb7dee7037756ecae72880b330f96c8af692e4ba03af2bcc865dabef` |
+| `api/gl_athena.json` | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena | `ac4ee7887cf20e2a4f79bbb47abdbb6070297f4bfe723bc6d4905fa5cb2f75df` |
+| `api/gl_athena_merged.json` | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena/merge_requests?state=merged&per_page=1 | `bb3ce174f88cebb3108ceed4c251da009782951a326631b58ece3954e4535dab` |
+| `web/progit_about_version_control.html` | https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control | `170e2f38031473bf00dc49359dc00771b331094b81d70d8aaff7442453746618` |
+| `web/progit_home.html` | https://git-scm.com/book/en/v2 | `aa7cd2c4fab9c893dba154b827b33d82b4341f2d9f01e22966fc2f727f9d2518` |
+| `web/progit_short_history.html` | https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git | `63cbde2e63702de9345340e2fe20d487885eefdeada5c324b1309f7acf50aac0` |
 | `web/github_blog_39m_secrets.html` | https://github.blog/security/application-security/next-evolution-github-advanced-security/ | `47c2faaf55c52b0b788c97b964f5df3fecdadd76ecef53c8a13746f30fe11078` |
-| `web/google_drive_versions.html` | https://support.google.com/drive/answer/2409045?hl=en | `dd29ac7048d6890b6cee0f1ed441ae7b9628621cc22c1e1c5a4f6ca31457f572` |
+| `web/google_drive_versions.html` | https://support.google.com/drive/answer/2409045?hl=en | `c9f12fccc50b12a72f90a8705888dff514bc83e131102b8e4597b35adce5aced` |
 | `web/dropbox_version_history.html` | https://help.dropbox.com/delete-restore/version-history-overview | `f6f2c87cf77349c93638ba244d92ef74571de2211efe7976aed4f424305952af` |
-| `api/gh_contributors_p1.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=1 | `27d08888121fda483cc87cebacf4e4eb2dab0e8dbacec0721cdf1b375252ad3e` |
-| `api/gh_contributors_p2.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=2 | `0e2748fd5acfaa237595057a33d0936cbfa69b294fabe304260505cde269c743` |
-| `api/gh_contributors_p3.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=3 | `ae01c4906667c27bdbef415e9846c54f27677f70873aced641cd3a1ed57b7d25` |
-| `api/gh_contributors_p4.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=4 | `0f635273aaeb81dd3eb109fd2480881d28410041467b36b9e3d4f35c58ace892` |
-| `api/gh_contributors_p5.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=5 | `119261e087041d6598e3a5d709ce2d16c2e725fbce1a019d9f98375eef316ea9` |
-| `api/gh_contributors_p6.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=6 | `cf28993267d1950e206c47965d9bfd9cc5931cd02edfc2285ae2fe081e041c35` |
-| `api/gh_contributors_p7.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=7 | `e5ef1ef6a145172172c2a8e12e60fca7f8d8e4cd7d65e328818253d582a3701d` |
-| `api/gh_contributors_p8.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=8 | `0cdca7c010f051fba4930674c4fbd6fa3b625f9293ea66d6076170a3e658cc58` |
-| `api/gh_contributors_p9.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=9 | `2c92d89c6180ee8522a1acc64a3449f4c591920b63fd3c97e7331a0d62fcfb26` |
+| `api/gh_contributors_p1.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=1 | `4fe3da1190523eccd0ca13e10150173649be7e5cf99784f0944b8daacbb7c59b` |
+| `api/gh_contributors_p2.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=2 | `f7841123cc287fbb52a4dd901079f15427d5c7392869676dee51a61c0e8e881e` |
+| `api/gh_contributors_p3.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=3 | `622b957132a1a05e790ac56595522c7e5bfa435c61a79bb8095e9028e50a0200` |
+| `api/gh_contributors_p4.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=4 | `434f9d2f1b403f0a117456e194d0eeb41abc738a5678b43d6a34f26588251802` |
+| `api/gh_contributors_p5.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=5 | `47fd4c7d3f4664ebf5777e5b7b88411329c7ed54771440dcb8c7bf8966c56e17` |
+| `api/gh_contributors_p6.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=6 | `8138f9f9818955b008dfdc39d72c3d555e160f28b6744f8d5a897cc6604f2780` |
+| `api/gh_contributors_p7.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=7 | `611d920ec7303bb496911af448de3ef69df0ca831dba4b44ca15e64ee9956001` |
+| `api/gh_contributors_p8.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=8 | `0453b4f6967d6e1559ac526105d2e47604d947272399ec9be8a668fb30e7febe` |
+| `api/gh_contributors_p9.json` | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=9 | `2e69624b6afd31861406b5f845ba881b8645c642e890c3facdfeebae7c325a48` |
 
 ## Every number
 
@@ -51,61 +51,61 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 
 | Name | Value | Unit | From | How | Brief | Agrees |
 |--|--|--|--|--|--|--|
-| `root.tip` | 3f091be2807a638b211e9d89a5ba823a3903884e | commit id | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | the master tip the clone of 17 Dec 2026 holds; every count is at this commit |  | – |
-| `root.commits_master` | 99811 | commits | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git rev-list --count <tip> | 99811 | yes |
-| `root.tip_committed` | 2026-12-16T23:02:56+01:00 | ISO date | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | committer date of the tip |  | – |
-| `root.first_commit.id` | 16d6408 | short id | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | the root commit (no parent) of master | 16d6408 | yes |
-| `root.first_commit.date_utc` | 2000-05-16T17:00:58Z | ISO date, UTC | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | author date of the root commit | 2000-05-16T17:00:58 | yes |
-| `root.first_commit.author` | Unknown Author |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | author name of the root commit | Unknown Author | yes |
-| `root.first_commit.message` | New repository initialized by cvs2svn. |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | subject of the root commit | New repository initialized by cvs2svn. | yes |
-| `root.first_commit.log_line` | 16d6408876 2000-05-16 Unknown Author: New repository initialized by cvs2svn. |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git log --reverse --format="%h %ad %an: %s" --date=short \| head -1 (Git 2.56.1) | 16d6408 2000-05-16 Unknown Author: New repository initialized by cvs2svn. | NO |
-| `root.roots` | 2 | commits without a parent | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git rev-list --max-parents=0 <tip> |  | – |
-| `root.days_first_to_2026-12-16` | 9710 | days | calendar | 16 Dec 2026 minus 16 May 2000 | 9710 | yes |
+| `root.tip` | eaa32b1fecb69ac0d4168b1790a3ec39ae1c8e3b | commit id | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | the master tip the clone of 21 Dec 2026 holds; every count is at this commit |  | – |
+| `root.commits_master` | 99890 | commits | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git rev-list --count <tip> | 99811 | NO |
+| `root.tip_committed` | 2026-12-21T12:59:14+01:00 | ISO date | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | committer date of the tip |  | – |
+| `root.first_commit.id` | 16d6408 | short id | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | the root commit (no parent) of master | 16d6408 | yes |
+| `root.first_commit.date_utc` | 2000-05-16T17:00:58Z | ISO date, UTC | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | author date of the root commit | 2000-05-16T17:00:58 | yes |
+| `root.first_commit.author` | Unknown Author |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | author name of the root commit | Unknown Author | yes |
+| `root.first_commit.message` | New repository initialized by cvs2svn. |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | subject of the root commit | New repository initialized by cvs2svn. | yes |
+| `root.first_commit.log_line` | 16d6408876 2000-05-16 Unknown Author: New repository initialized by cvs2svn. |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git log --reverse --format="%h %ad %an: %s" --date=short \| head -1 (Git 2.56.1) | 16d6408 2000-05-16 Unknown Author: New repository initialized by cvs2svn. | NO |
+| `root.roots` | 2 | commits without a parent | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git rev-list --max-parents=0 <tip> |  | – |
+| `root.days_first_to_tip` | 9715 | days | calendar | 2026-12-21 (the tip's commit date) minus 16 May 2000 | 9710 | NO |
 | `root.commits_per_day` | 10.3 | commits per day | computed | commits ÷ days | 10.3 | yes |
 | `root.years` | 26 | years | calendar | 2026 − 2000 (caption of slide 21) | 26 | yes |
-| `root.github_size_kib` | 1603028 | KiB (GitHub's `size`) | https://api.github.com/repos/root-project/root | repos/root-project/root, field size |  | – |
+| `root.github_size_kib` | 1603993 | KiB (GitHub's `size`) | https://api.github.com/repos/root-project/root | repos/root-project/root, field size |  | – |
 | `root.github_size_GB` | 1.64 | GB | https://api.github.com/repos/root-project/root | size × 1024 ÷ 10⁹ | 1.6 | yes |
-| `root.forks` | 1645 | forks | https://api.github.com/repos/root-project/root | repos/root-project/root, forks_count | 1645 | yes |
+| `root.forks` | 1653 | forks | https://api.github.com/repos/root-project/root | repos/root-project/root, forks_count | 1645 | NO |
 | `root.github_licence_field` | NOASSERTION |  | https://api.github.com/repos/root-project/root | GitHub's licence detection (it cannot name ROOT's licence) |  | – |
-| `root.licence` | LGPL-2.1-or-later |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | the file LICENSE at the tip, lines 2 to 4 | LGPL 2.1 or later | yes |
-| `root.contributors_with_anonymous` | 718 | entries | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N | repos/root-project/root/contributors?anon=1, all pages counted | 718 | yes |
-| `root.contributors_accounts` | 320 | GitHub accounts | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N | the same list, type User or Bot |  | – |
-| `root.contributors_anonymous` | 398 | entries | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N | the same list, type Anonymous (e-mail addresses GitHub links to no account; one person can appear more than once) |  | – |
-| `root.cc20cb7.id` | cc20cb7f84fae10b9cbf67d9c2459b105a0d3270 | commit id | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git log -1 --format=%H |  | – |
-| `root.cc20cb7.parent` | 25e9e46 | short id | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | its one parent | 25e9e46 | yes |
-| `root.cc20cb7.parents` | 1 | parents | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | count of %P | 1 | yes |
-| `root.cc20cb7.author` | Robert Hatcher |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | %an | Robert Hatcher | yes |
-| `root.cc20cb7.committer` | GitHub |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | %cn | GitHub | yes |
-| `root.cc20cb7.author_date_local` | 2026-12-15T04:12:27-06:00 | ISO date with zone | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | %aI: the zone git show prints |  | – |
-| `root.cc20cb7.author_date_utc` | 2026-12-15 10:12:27 | UTC | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | %aI converted to UTC | 2026-12-15 10:12:27 | yes |
-| `root.cc20cb7.show_date_line` | Date:   Tue Dec 15 04:12:27 2026 -0600 |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git show --stat cc20cb7, Git 2.56.1 | Date:   Tue Dec 15 10:12:27 2026 | NO |
-| `root.cc20cb7.message` | ["[core] Fix Y2038 overflow in TTimeStamp", "", "* TTimeStamp: fix year-2038 overflow", "* TTimeStamp: fix leap days before 1970", "* TTimeStamp: fix spuriou… | lines | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | %B |  | – |
-| `root.cc20cb7.stat` | [" core/base/inc/TTimeStamp.h         \|  28 +++--", " core/base/src/TTimeStamp.cxx       \|  73 ++++++++-----", " core/base/test/CMakeLists.txt      \|   2 … | lines | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git show --stat cc20cb7 |  | – |
-| `root.cc20cb7.numstat` | {"core/base/inc/TTimeStamp.h": [19, 9], "core/base/src/TTimeStamp.cxx": [47, 26], "core/base/test/CMakeLists.txt": [2, 0], "core/base/test/TTimeStampTests.cx… | [insertions, deletions] per file | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git show --numstat | {"core/base/inc/TTimeStamp.h": [19, 9], "core/base/src/TTimeStamp.cxx": [47, 26], "core/base/test/CMakeLists.txt": [2, 0], "core/base/test/TTimeStampTests.cx… | yes |
-| `root.cc20cb7.files` | 4 | files | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | numstat rows | 4 | yes |
-| `root.cc20cb7.insertions` | 271 | lines | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | sum of numstat | 271 | yes |
-| `root.cc20cb7.deletions` | 35 | lines | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | sum of numstat | 35 | yes |
-| `root.cc20cb7.oneline` | {"2.56 blobless": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp", "2.56 full": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp", "2.47.3 full": "cc… |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git log --oneline -1 cc20cb7 on the clones (Git picks the width of the short id from the number of objects) | cc20cb7 [core] Fix Y2038 overflow in TTimeStamp | NO |
-| `root.TTimeStamp.line55_after` |    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow) |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | line 55 at cc20cb7 |    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow) | yes |
-| `root.TTimeStamp.line55_before` |    Int_t  fSec;      // seconds |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | line 55 at 25e9e46 |    Int_t  fSec;      // seconds | yes |
-| `root.TTimeStamp.line2` | // Author: R. Hatcher   30/9/2001 |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | line 2 at cc20cb7 | // Author: R. Hatcher   30/9/2001 | yes |
-| `root.TTimeStamp.first_hunk` | ["@@ -52,8 +52,8 @@ friend Bool_t operator> (const TTimeStamp &lhs, const TTimeStamp &rhs);", " friend Bool_t operator>=(const TTimeStamp &lhs, const TTimeSt… | lines | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git diff 25e9e46 cc20cb7 -- TTimeStamp.h, the first block |  | – |
-| `root.TTimeStamp.first_hunk_removed_added` | [2, 2] | [removed, added] | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | lines of the first block starting - and + | [2, 2] | yes |
-| `root.TTimeStamp.commits_at_path` | 14 | commits | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git log <tip> -- core/base/inc/TTimeStamp.h | 14 | yes |
-| `root.TTimeStamp.oldest_at_path` | 2008-04-03 | date | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | the oldest of them | 2008-04-03 | yes |
-| `root.TTimeStamp.commits_follow` | 38 | commits | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git log --follow <tip> -- core/base/inc/TTimeStamp.h |  | – |
-| `root.blame_line55` | cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow) |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git blame -L 55,55 <tip> -- core/base/inc/TTimeStamp.h (Git 2.56.1, blobless clone) | cc20cb7… (Robert Hatcher 2026-12-15 … 55) Long64_t fSec; … | NO |
-| `root.blame_line55_full` | cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow) |  | full bare clone of master, 3f091be280 | the same on the full clone |  | – |
-| `root.blame_line55_before` | be442dcd8c base/inc/TTimeStamp.h (Rene Brun 2005-06-22 20:18:12 +0000 55)    Int_t  fSec;      // seconds |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git blame -L 55,55 25e9e46: who last wrote `Int_t  fSec` before cc20cb7 |  | – |
-| `root.pr.branch_commits` | [{"id": "bb5f057", "parents": ["e9d8214"], "author": "Robert Hatcher", "author_utc": "2026-12-11 20:18", "committer_utc": "2026-12-11 20:18", "subject": "TTi… | commits | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 plus refs/pull/24588/head | git log --reverse refs/pull/24588/head ^master (times in UTC) |  | – |
-| `root.pr.branch_count` | 7 | commits | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | rows of the list above | 7 | yes |
-| `root.pr.merge_on_branch` | 2e0f1ad parents f8dd03b 0769ce4 |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | the one commit with two parents on the branch | 2e0f1ad parents f8dd03b 0769ce4 | yes |
-| `root.pr.merge_on_branch_message` | ["update commit message", "Merge branch 'rhatcher/fix_year_2038' of github.com:nusense/root into rhatcher/fix_year_2038"] | lines | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | its full message |  | – |
-| `root.pr.same_tree_0769ce4_f8dd03b_2e0f1ad` | True |  | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | the three commits have the same tree: f8dd03b is 0769ce4 with its message reworded (same author time, later committer time), and the merge 2e0f1ad joins the … |  | – |
-| `root.pr.add_unit_tests` | {"core/base/test/CMakeLists.txt": [2, 0], "core/base/test/TTimeStampTests.cxx": [203, 0]} | [insertions, deletions] | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git show --numstat 138c42e | {"core/base/test/TTimeStampTests.cxx": [203, 0], "core/base/test/CMakeLists.txt": [2, 0]} | yes |
-| `root.pr.merge_base` | e9d8214 | short id | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git merge-base master refs/pull/24588/head | e9d8214 | yes |
-| `root.pr.merge_base_date_utc` | 2026-12-10 19:39 | UTC | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | its committer date | 2026-12-10 19:39 | yes |
-| `root.pr.commits_base_to_parent` | 54 | commits | blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280 | git rev-list --count e9d8214..25e9e46 (25e9e46 included, e9d8214 not) | 54 | yes |
+| `root.licence` | LGPL-2.1-or-later |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | the file LICENSE at the tip, lines 2 to 4 | LGPL 2.1 or later | yes |
+| `root.contributors_with_anonymous` | 720 | entries | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N | repos/root-project/root/contributors?anon=1, all pages counted | 718 | NO |
+| `root.contributors_accounts` | 321 | GitHub accounts | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N | the same list, type User or Bot |  | – |
+| `root.contributors_anonymous` | 399 | entries | https://api.github.com/repos/root-project/root/contributors?anon=1&per_page=100&page=N | the same list, type Anonymous (e-mail addresses GitHub links to no account; one person can appear more than once) |  | – |
+| `root.cc20cb7.id` | cc20cb7f84fae10b9cbf67d9c2459b105a0d3270 | commit id | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git log -1 --format=%H |  | – |
+| `root.cc20cb7.parent` | 25e9e46 | short id | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | its one parent | 25e9e46 | yes |
+| `root.cc20cb7.parents` | 1 | parents | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | count of %P | 1 | yes |
+| `root.cc20cb7.author` | Robert Hatcher |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | %an | Robert Hatcher | yes |
+| `root.cc20cb7.committer` | GitHub |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | %cn | GitHub | yes |
+| `root.cc20cb7.author_date_local` | 2026-12-15T04:12:27-06:00 | ISO date with zone | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | %aI: the zone git show prints |  | – |
+| `root.cc20cb7.author_date_utc` | 2026-12-15 10:12:27 | UTC | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | %aI converted to UTC | 2026-12-15 10:12:27 | yes |
+| `root.cc20cb7.show_date_line` | Date:   Tue Dec 15 04:12:27 2026 -0600 |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git show --stat cc20cb7, Git 2.56.1 | Date:   Tue Dec 15 10:12:27 2026 | NO |
+| `root.cc20cb7.message` | ["[core] Fix Y2038 overflow in TTimeStamp", "", "* TTimeStamp: fix year-2038 overflow", "* TTimeStamp: fix leap days before 1970", "* TTimeStamp: fix spuriou… | lines | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | %B |  | – |
+| `root.cc20cb7.stat` | [" core/base/inc/TTimeStamp.h         \|  28 +++--", " core/base/src/TTimeStamp.cxx       \|  73 ++++++++-----", " core/base/test/CMakeLists.txt      \|   2 … | lines | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git show --stat cc20cb7 |  | – |
+| `root.cc20cb7.numstat` | {"core/base/inc/TTimeStamp.h": [19, 9], "core/base/src/TTimeStamp.cxx": [47, 26], "core/base/test/CMakeLists.txt": [2, 0], "core/base/test/TTimeStampTests.cx… | [insertions, deletions] per file | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git show --numstat | {"core/base/inc/TTimeStamp.h": [19, 9], "core/base/src/TTimeStamp.cxx": [47, 26], "core/base/test/CMakeLists.txt": [2, 0], "core/base/test/TTimeStampTests.cx… | yes |
+| `root.cc20cb7.files` | 4 | files | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | numstat rows | 4 | yes |
+| `root.cc20cb7.insertions` | 271 | lines | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | sum of numstat | 271 | yes |
+| `root.cc20cb7.deletions` | 35 | lines | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | sum of numstat | 35 | yes |
+| `root.cc20cb7.oneline` | {"2.56 blobless": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp", "2.56 full": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp", "2.47.3 full": "cc… |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git log --oneline -1 cc20cb7 on the clones (Git picks the width of the short id from the number of objects) | cc20cb7 [core] Fix Y2038 overflow in TTimeStamp | NO |
+| `root.TTimeStamp.line55_after` |    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow) |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | line 55 at cc20cb7 |    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow) | yes |
+| `root.TTimeStamp.line55_before` |    Int_t  fSec;      // seconds |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | line 55 at 25e9e46 |    Int_t  fSec;      // seconds | yes |
+| `root.TTimeStamp.line2` | // Author: R. Hatcher   30/9/2001 |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | line 2 at cc20cb7 | // Author: R. Hatcher   30/9/2001 | yes |
+| `root.TTimeStamp.first_hunk` | ["@@ -52,8 +52,8 @@ friend Bool_t operator> (const TTimeStamp &lhs, const TTimeStamp &rhs);", " friend Bool_t operator>=(const TTimeStamp &lhs, const TTimeSt… | lines | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git diff 25e9e46 cc20cb7 -- TTimeStamp.h, the first block |  | – |
+| `root.TTimeStamp.first_hunk_removed_added` | [2, 2] | [removed, added] | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | lines of the first block starting - and + | [2, 2] | yes |
+| `root.TTimeStamp.commits_at_path` | 14 | commits | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git log <tip> -- core/base/inc/TTimeStamp.h | 14 | yes |
+| `root.TTimeStamp.oldest_at_path` | 2008-04-03 | date | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | the oldest of them | 2008-04-03 | yes |
+| `root.TTimeStamp.commits_follow` | 38 | commits | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git log --follow <tip> -- core/base/inc/TTimeStamp.h |  | – |
+| `root.blame_line55` | cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow) |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git blame -L 55,55 <tip> -- core/base/inc/TTimeStamp.h (Git 2.56.1, blobless clone) | cc20cb7… (Robert Hatcher 2026-12-15 … 55) Long64_t fSec; … | NO |
+| `root.blame_line55_full` | cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow) |  | full bare clone of master, eaa32b1fec | the same on the full clone |  | – |
+| `root.blame_line55_before` | be442dcd8c base/inc/TTimeStamp.h (Rene Brun 2005-06-22 20:18:12 +0000 55)    Int_t  fSec;      // seconds |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git blame -L 55,55 25e9e46: who last wrote `Int_t  fSec` before cc20cb7 |  | – |
+| `root.pr.branch_commits` | [{"id": "bb5f057", "parents": ["e9d8214"], "author": "Robert Hatcher", "author_utc": "2026-12-11 20:18", "committer_utc": "2026-12-11 20:18", "subject": "TTi… | commits | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec plus refs/pull/24588/head | git log --reverse refs/pull/24588/head ^master (times in UTC) |  | – |
+| `root.pr.branch_count` | 7 | commits | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | rows of the list above | 7 | yes |
+| `root.pr.merge_on_branch` | 2e0f1ad parents f8dd03b 0769ce4 |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | the one commit with two parents on the branch | 2e0f1ad parents f8dd03b 0769ce4 | yes |
+| `root.pr.merge_on_branch_message` | ["update commit message", "Merge branch 'rhatcher/fix_year_2038' of github.com:nusense/root into rhatcher/fix_year_2038"] | lines | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | its full message |  | – |
+| `root.pr.same_tree_0769ce4_f8dd03b_2e0f1ad` | True |  | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | the three commits have the same tree: f8dd03b is 0769ce4 with its message reworded (same author time, later committer time), and the merge 2e0f1ad joins the … |  | – |
+| `root.pr.add_unit_tests` | {"core/base/test/CMakeLists.txt": [2, 0], "core/base/test/TTimeStampTests.cxx": [203, 0]} | [insertions, deletions] | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git show --numstat 138c42e | {"core/base/test/TTimeStampTests.cxx": [203, 0], "core/base/test/CMakeLists.txt": [2, 0]} | yes |
+| `root.pr.merge_base` | e9d8214 | short id | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git merge-base master refs/pull/24588/head | e9d8214 | yes |
+| `root.pr.merge_base_date_utc` | 2026-12-10 19:39 | UTC | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | its committer date | 2026-12-10 19:39 | yes |
+| `root.pr.commits_base_to_parent` | 54 | commits | blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec | git rev-list --count e9d8214..25e9e46 (25e9e46 included, e9d8214 not) | 54 | yes |
 | `root.pr.title` | [core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow |  | https://api.github.com/repos/root-project/root/pulls/24588 | pulls/24588, title | [core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow | yes |
 | `root.pr.from` | nusense:rhatcher/fix_year_2038 |  | https://api.github.com/repos/root-project/root/pulls/24588 | head.label | nusense:rhatcher/fix_year_2038 | yes |
 | `root.pr.into` | root-project:master |  | https://api.github.com/repos/root-project/root/pulls/24588 | base | root-project:master | yes |
@@ -126,7 +126,7 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `root.pr.tests_failed` | 0 | failed | https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100 | the ❌ counts | 0 | yes |
 | `root.pr.tests_for_commit` | 2e0f1ad2 |  | https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100 | 'Results for commit …' in the same comment |  | – |
 | `root.pr.other_comments` | [{"user": "nusense", "utc": "2026-12-14T22:29:07Z", "body": "Is this \"squash merge\" something I'm supposed to do?  Or part of the ROOT workflow?\r\nIf me, … |  | https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100 | issues/24588/comments without the bot |  | – |
-| `root.halving_chain` | [99811, 49906, 24953, 12477, 6239, 3120, 1560, 780, 390, 195, 98, 49, 25, 13, 7, 4, 2, 1] | commits left | computed | ceil(k ÷ 2) from the count to 1 | [99811, 49906, 24953, 12477, 6239, 3120, 1560, 780, 390, 195, 98, 49, 25, 13, 7, 4, 2, 1] | yes |
+| `root.halving_chain` | [99890, 49945, 24973, 12487, 6244, 3122, 1561, 781, 391, 196, 98, 49, 25, 13, 7, 4, 2, 1] | commits left | computed | ceil(k ÷ 2) from the count to 1 | [99811, 49906, 24953, 12477, 6239, 3120, 1560, 780, 390, 195, 98, 49, 25, 13, 7, 4, 2, 1] | NO |
 | `root.halvings` | 17 | tests | computed | steps of the chain | 17 | yes |
 | `pow2.16_17` | [65536, 131072] |  | computed | 2¹⁶, 2¹⁷ | [65536, 131072] | yes |
 | `halving.16` | [16, 8, 4, 2, 1] | commits left | computed | 16 halved to 1 | [16, 8, 4, 2, 1] | yes |
@@ -139,17 +139,17 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `y2038.min_int32` | -2147483648 | s | computed | −2³¹ | -2147483648 | yes |
 | `y2038.int64_years` | 292.3 | billion years | computed | (2⁶³ − 1) ÷ (365.25 × 86 400 s) | 292 | yes |
 | `y2038.hatcher_years` | 25 | years | computed | 2026 − 2001 (line 2 of the header, 30/9/2001) | 25 | yes |
-| `co2.lines` | 865 | lines | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | lines of the file | 865 | yes |
-| `co2.hash_lines` | 40 | lines | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | lines starting # | 40 | yes |
-| `co2.months` | 824 | rows | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | data rows | 824 | yes |
-| `co2.bytes` | 38821 | bytes | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | file size | 38821 | yes |
-| `co2.first_last` | ["1958-03", "2026-10"] |  | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | first and last row | ["1958-03", "2026-10"] | yes |
+| `co2.lines` | 867 | lines | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | lines of the file | 865 | NO |
+| `co2.hash_lines` | 41 | lines | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | lines starting # | 40 | NO |
+| `co2.months` | 825 | rows | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | data rows | 824 | NO |
+| `co2.bytes` | 38894 | bytes | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | file size | 38821 | NO |
+| `co2.first_last` | ["1958-03", "2026-11"] |  | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | first and last row | ["1958-03", "2026-10"] | NO |
 | `co2.marks` | {"ndays=-1": 195, "sdev=-9.99": 196, "unc=-0.99": 194, "average<0": 0} | rows | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | rows carrying each mark |  | – |
 | `co2.licence_line` | made freely available to the public and the scientific community |  | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | the header's 'USE OF NOAA GML DATA' paragraph |  | – |
 | `co2.citation_request` | please include relevant citation text in publications |  | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | the same paragraph (it names no citation text) |  | – |
 | `co2.maker` | C. David Keeling (SIO), March 1958 to April 1974; NOAA GML after |  | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | the header |  | – |
 | `co2.marks_meaning` | negative stdev and uncertainty = interpolated month |  | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | the header |  | – |
-| `co2.file_creation` | Thu Nov 19 14:14:34 2026 |  | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | the header |  | – |
+| `co2.file_creation` | Wed Dec 16 14:31:02 2026 |  | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | the header |  | – |
 | `co2.2024_average` | ["422.80", "424.55", "425.38", "426.51", "426.90", "426.91", "425.55", "422.99", "422.03", "422.38", "423.85", "425.40"] | ppm | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | column average, the twelve rows of 2024 | ["422.80", "424.55", "425.38", "426.51", "426.90", "426.91", "425.55", "422.99", "422.03", "422.38", "423.85", "425.40"] | yes |
 | `co2.2024_ndays_range` | [18, 29] | days | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | min and max of ndays in 2024 | [18, 29] | yes |
 | `co2.2024_marks` | 0 | rows | https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv | rows of 2024 with any mark | 0 | yes |
@@ -249,14 +249,14 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `tz.vilnius_2027-10-05` | +0300 | UTC offset | IANA tz database (Python zoneinfo) | zoneinfo Europe/Vilnius | +0300 | yes |
 | `tz.vilnius_2027-11-02` | +0200 | UTC offset | IANA tz database (Python zoneinfo) | zoneinfo Europe/Vilnius | +0200 | yes |
 | `tz.last_sunday_oct_2027` | 2027-10-31 | date | calendar | the last Sunday of October 2027 | 2027-10-31 | yes |
-| `gt.tip` | 299820b 2026-12-12T23:09:08+01:00 |  | clone of https://github.com/datasets/global-temp.git, read at 299820b | the pinned tip |  | – |
-| `gt.commits` | 76 | commits | clone of https://github.com/datasets/global-temp.git, read at 299820b | git rev-list --count <tip> | 76 | yes |
-| `gt.clone_receiving` | 251.97 KiB |  | clone of https://github.com/datasets/global-temp.git, read at 299820b | the last 'Receiving objects: 100%' line of git clone --progress, 17 Dec 2026 | 243 KiB | NO |
-| `gt.clone_objects` | 317 | objects | clone of https://github.com/datasets/global-temp.git, read at 299820b | the same line |  | – |
-| `gt.annual_commits` | 23 | commits | clone of https://github.com/datasets/global-temp.git, read at 299820b | git log <tip> -- data/annual.csv |  | – |
-| `gt.gistemp_1998_four_versions` | ["0.61", "0.64", "0.605", "0.6083"] | °C | clone of https://github.com/datasets/global-temp.git, read at 299820b | git grep "GISTEMP,1998," 8aa154f d92a358 f5e1081 b90e8a3 -- data/annual.csv | ["0.61", "0.64", "0.605", "0.6083"] | yes |
-| `gt.gistemp_1998_at_tip` | 0.6083 | °C | clone of https://github.com/datasets/global-temp.git, read at 299820b | data/annual.csv at the tip |  | – |
-| `gt.licence` | CC-BY-4.0 |  | clone of https://github.com/datasets/global-temp.git, read at 299820b | datapackage.json, licenses[0] | CC BY 4.0 | yes |
+| `gt.tip` | 7840729 2026-12-19T00:42:12+01:00 |  | clone of https://github.com/datasets/global-temp.git, read at 7840729 | the pinned tip |  | – |
+| `gt.commits` | 78 | commits | clone of https://github.com/datasets/global-temp.git, read at 7840729 | git rev-list --count <tip> | 76 | NO |
+| `gt.clone_receiving` | 251.97 KiB |  | clone of https://github.com/datasets/global-temp.git, read at 7840729 | the last 'Receiving objects: 100%' line of git clone --progress, 17 Dec 2026 (the clone was made then) | 243 KiB | NO |
+| `gt.clone_objects` | 317 | objects | clone of https://github.com/datasets/global-temp.git, read at 7840729 | the same line |  | – |
+| `gt.annual_commits` | 23 | commits | clone of https://github.com/datasets/global-temp.git, read at 7840729 | git log <tip> -- data/annual.csv |  | – |
+| `gt.gistemp_1998_four_versions` | ["0.61", "0.64", "0.605", "0.6083"] | °C | clone of https://github.com/datasets/global-temp.git, read at 7840729 | git grep "GISTEMP,1998," 8aa154f d92a358 f5e1081 b90e8a3 -- data/annual.csv | ["0.61", "0.64", "0.605", "0.6083"] | yes |
+| `gt.gistemp_1998_at_tip` | 0.6083 | °C | clone of https://github.com/datasets/global-temp.git, read at 7840729 | data/annual.csv at the tip |  | – |
+| `gt.licence` | CC-BY-4.0 |  | clone of https://github.com/datasets/global-temp.git, read at 7840729 | datapackage.json, licenses[0] | CC BY 4.0 | yes |
 | `gt.monthly_lines` | 3883 | lines | https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv | lines of the file | 3883 | yes |
 | `gt.monthly_bytes` | 81346 | bytes | https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv | file size |  | – |
 | `gt.monthly_header` | Source,Year,Mean |  | https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv | line 1 | Source,Year,Mean | yes |
@@ -264,15 +264,15 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `gt.gistemp_2024` | ["1.25", "1.43", "1.39", "1.32", "1.16", "1.23", "1.2", "1.3", "1.21", "1.34", "1.29", "1.26"] | °C above 1951–1980 | https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv | rows GISTEMP,2024-01 to 2024-12 | ["1.25", "1.43", "1.39", "1.32", "1.16", "1.23", "1.2", "1.3", "1.21", "1.34", "1.29", "1.26"] | yes |
 | `gt.gistemp_2024_sum` | 15.38 | °C | https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv | sum | 15.38 | yes |
 | `gt.gistemp_2024_mean` | 1.28 | °C | https://raw.githubusercontent.com/datasets/global-temp/main/data/monthly.csv | sum ÷ 12 | 1.28 | yes |
-| `cern.moore_merged_mrs` | 5725 | merge requests | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1 | X-Total of merge_requests?state=merged&per_page=1 | 5725 | yes |
+| `cern.moore_merged_mrs` | 5742 | merge requests | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1 | X-Total of merge_requests?state=merged&per_page=1 | 5725 | NO |
 | `cern.moore_created` | 2015-05-04 | date | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore | created_at | 2015-05-04 | yes |
 | `cern.moore_description` | Configuration and tests for the LHCb High Level Trigger application [Moore](http://cern.ch/lhcbdoc/moore/). Documentation can be found [here]( https://lhcbdo… |  | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore | description | LHCb's trigger application | NO |
 | `cern.moore_forks` | 23 | forks | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore | forks_count |  | – |
-| `cern.athena_forks` | 3007 | forks | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena | forks_count | 3007 | yes |
+| `cern.athena_forks` | 3009 | forks | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena | forks_count | 3007 | NO |
 | `cern.athena_description` | The ATLAS Experiment's main offline software repository |  | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena | description | ATLAS's offline software | NO |
 | `cern.athena_merged_total_header` | None |  | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena/merge_requests?state=merged&per_page=1 | X-Total of merged merge requests (GitLab leaves it out above 10 000) |  | – |
-| `cern.athena_newest_merged_iid` | 93329 |  | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena/merge_requests?state=merged&per_page=1 | iid of the newest merged request (a counter of all requests, merged or not) |  | – |
-| `cern.date_of_counts` | Thu, 17 Dec 2026 00:20:55 GMT |  | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1 | HTTP Date of the GitLab answer |  | – |
+| `cern.athena_newest_merged_iid` | 93428 |  | https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena/merge_requests?state=merged&per_page=1 | iid of the newest merged request (a counter of all requests, merged or not) |  | – |
+| `cern.date_of_counts` | Mon, 21 Dec 2026 21:30:42 GMT |  | https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore/merge_requests?state=merged&per_page=1 | HTTP Date of the GitLab answer |  | – |
 | `pub.progit_quote` | Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later. |  | https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control | the sentence on the page | Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later. | yes |
 | `pub.progit_licence` | CC BY-NC-SA 3.0 |  | https://git-scm.com/book/en/v2 | the book's home page |  | – |
 | `pub.progit_edition` | 2nd edition (2014), Apress |  | https://git-scm.com/book/en/v2 | the book's home page |  | – |
@@ -295,15 +295,15 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 
 ## Quoted lines of published sources
 
-- `root.tip` (blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280): "3f091be280 2026-12-16T23:02:56+01:00 [RF] Use per-event mistag rates in batched RooBMixDecay"
-- `root.licence` (blobless clone of https://github.com/root-project/root.git (master), read at 3f091be280): "modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version."
+- `root.tip` (blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec): "eaa32b1fec 2026-12-21T12:59:14+01:00 [ci][wheels] Skip rf621 tutorial, Clad is not enabled in the wheels"
+- `root.licence` (blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec): "modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version."
 - `root.pr.tests` (https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100): "3 869 tests  3 869 ✅ 0 💤 0 ❌"
 - `root.pr.test_runs` (https://api.github.com/repos/root-project/root/issues/24588/comments?per_page=100): "75 886 runs  75 886 ✅ 0 💤 0 ❌"
 - `co2.licence_line` (https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv): "These data are made freely available to the public and the scientific community in the belief that their wide dissemination will lead to greater understanding and new scientific insights."
-- `co2.citation_request` (https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv): "To ensure that GML receives fair credit for their work please include relevant citation text in publications."
+- `co2.citation_request` (https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv): "To ensure that GML and partner labs (INSTAAR) receive fair credit for their work please include relevant citation text in publications."
 - `co2.maker` (https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv): "Data from March 1958 through April 1974 have been obtained by C."
 - `co2.marks_meaning` (https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv): "Missing months have been interpolated, for NOAA data indicated by negative stdev and uncertainty."
-- `gt.licence` (clone of https://github.com/datasets/global-temp.git, read at 299820b): "Creative Commons Attribution 4.0 International"
+- `gt.licence` (clone of https://github.com/datasets/global-temp.git, read at 7840729): "Creative Commons Attribution 4.0 International"
 - `cern.moore_description` (https://gitlab.cern.ch/api/v4/projects/lhcb%2FMoore): "Configuration and tests for the LHCb High Level Trigger application [Moore](http://cern.ch/lhcbdoc/moore/). Documentation can be found [here]( https://lhcbdoc.web.cern.ch/lhcbdoc/moore/master/index.html)."
 - `cern.athena_description` (https://gitlab.cern.ch/api/v4/projects/atlas%2Fathena): "The ATLAS Experiment's main offline software repository"
 - `pub.progit_quote` (https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control): "Version control is a system that records changes to a file or set of files over time so that you can recall specific versions later."
@@ -317,12 +317,25 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 
 ## Disagrees with the brief
 
+- `root.commits_master`: brief 99811; computed 99890.
 - `root.first_commit.log_line`: brief 16d6408 2000-05-16 Unknown Author: New repository initialized by cvs2svn.; computed 16d6408876 2000-05-16 Unknown Author: New repository initialized by cvs2svn..
+- `root.days_first_to_tip`: brief 9710; computed 9715.
+- `root.forks`: brief 1645; computed 1653.
+- `root.contributors_with_anonymous`: brief 718; computed 720.
 - `root.cc20cb7.show_date_line`: brief Date:   Tue Dec 15 10:12:27 2026; computed Date:   Tue Dec 15 04:12:27 2026 -0600. Git prints the author's own zone, −0600: 04:12:27 local is 10:12:27 UTC. The slide must print the line as Git prints it, or say UTC.
 - `root.cc20cb7.oneline`: brief cc20cb7 [core] Fix Y2038 overflow in TTimeStamp; computed {"2.56 blobless": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp", "2.56 full": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp", "2.47.3 full": "cc…. On a clone of today Git prints 10 digits (cc20cb7f84), with Git 2.56.1 and 2.47.3, blobless or full; the 7-digit id is GitHub's web form.
 - `root.blame_line55`: brief cc20cb7… (Robert Hatcher 2026-12-15 … 55) Long64_t fSec; …; computed cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow). Same commit and author; the line prints 10 digits and the local time 04:12:27 −0600.
+- `root.halving_chain`: brief [99811, 49906, 24953, 12477, 6239, 3120, 1560, 780, 390, 195, 98, 49, 25, 13, 7, 4, 2, 1]; computed [99890, 49945, 24973, 12487, 6244, 3122, 1561, 781, 391, 196, 98, 49, 25, 13, 7, 4, 2, 1].
+- `co2.lines`: brief 865; computed 867.
+- `co2.hash_lines`: brief 40; computed 41.
+- `co2.months`: brief 824; computed 825.
+- `co2.bytes`: brief 38821; computed 38894.
+- `co2.first_last`: brief ["1958-03", "2026-10"]; computed ["1958-03", "2026-11"].
+- `gt.commits`: brief 76; computed 78.
 - `gt.clone_receiving`: brief 243 KiB; computed 251.97 KiB.
+- `cern.moore_merged_mrs`: brief 5725; computed 5742.
 - `cern.moore_description`: brief LHCb's trigger application; computed Configuration and tests for the LHCb High Level Trigger application [Moore](http://cern.ch/lhcbdoc/moore/). Documentation can be found [here]( https://lhcbdo…. The project calls itself "Configuration and tests for the LHCb High Level Trigger application Moore": "LHCb's High Level Trigger application" is the exact form.
+- `cern.athena_forks`: brief 3007; computed 3009.
 - `cern.athena_description`: brief ATLAS's offline software; computed The ATLAS Experiment's main offline software repository. The project's words: "The ATLAS Experiment's main offline software repository".
 - `pub.git_origin_bitkeeper`: brief April 2005; computed 2005. Pro Git says "In 2005"; April comes from Git's first commit, 7 April 2005.
 
@@ -337,7 +350,7 @@ Agree, in another form (counted as yes in the table):
 - `root.pr.open_for`: 3 d 12 h 49 min 48 s rounds to the brief's 3 d 12 h 50 min ('3 days 13 hours').
 - `root.pr.opened_to_approved`: 2 d 21 h 43 min 31 s rounds to the brief's 2 d 21 h 44 min.
 - `y2038.int64_years`: 292.3 billion years: 'about 292 billion'.
-- `root.github_size_GB`: 1 603 028 KiB = 1.64 GB: '1.6 GB'.
+- `root.github_size_GB`: 1 603 993 KiB = 1.64 GB: '1.6 GB'.
 - `pub.git_first_commit`: the id agrees; date and author added.
 - `pub.github_secrets_2024`: the post says 'more than 39 million', dated April 1, 2025.
 
@@ -345,7 +358,7 @@ Notes on numbers that agree in value but not in wording:
 
 - Slide 41's note says the reviewer asked for the squash merge "in his approval": the approval (19:06:11 UTC) has an empty body; "Should be a squash merge" is a separate review comment 43 s later (19:06:54 UTC). The author then asked on the page whether the squash was his to do, and a second ROOT developer answered it was a note for the team (see root.pr.other_comments).
 - The bot's test comment of #24588 was posted on 12 Dec 2026 and updated in place; it now reads "Results for commit 2e0f1ad2", the last commit of the branch.
-- "1645 forks", "1.6 GB" (1 603 028 KiB in GitHub's field = 1.64 GB) and "718 authors" are GitHub's counts of 17 Dec 2026 and change; the contributors list counts GitHub accounts plus anonymous e-mail entries, not people.
+- The forks (1653), the size (1603993 KiB in GitHub's field = 1.64 GB) and the contributors (720) are GitHub's counts of 21 Dec 2026 and change; the contributors list counts GitHub accounts plus anonymous e-mail entries, not people.
 - ROOT's blobless clone (`--filter=blob:none --single-branch`, master): see root.clone_*; the full clone of master: see root.full_clone_*.
 
 ## Not computable here
