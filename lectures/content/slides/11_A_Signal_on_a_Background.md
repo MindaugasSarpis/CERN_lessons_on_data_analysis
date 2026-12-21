@@ -310,12 +310,13 @@ class: fill
 
 <div class="card card-primary pad-compact table-compact">
 
-| Upper sideband, 305 blocks of 300 rows | |
+| Upper sideband | |
 |--|--|
+| blocks | 305 of 300 rows |
 | mean μ | 43.6 |
 | scatter | 6.4 |
 | σ = √43.6 | 6.6 |
-| within 43.6 ± 6.6 | 211 of 305 (Gaussian: 68.3%) |
+| within 43.6 ± 6.6 | 211 of 305; Gaussian 68.3% |
 | from, to | 24, 58 |
 
 </div>
@@ -598,20 +599,21 @@ hideInToc: true
 
 # One Step Downhill in μ and **σ**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
 <img class="fig fig-fill" src="/figures/viz_p11_valley.svg">
 
 <div>
 
 <FormulaSteps steps="
-  \mu \leftarrow 1855 − 0.001 \times (−1591)
+  \mu : 1855 − 0.001 \times (−1591)
   = 1856.6
-  \sigma \leftarrow 12 − 0.001 \times 996 = 11.0
-  \chi^2 : \; 11\,589 \to 8219
+  \sigma : 12 − 0.001 \times 996
+  = 11.0
+  \chi^2 : 11\,589 \to 8219
 " />
 
-<div class="note-text mt-md">η = 0.001, the step size; ←: "becomes". After 2, 3, 10, 100 steps: χ² = 5502, 3498, 144, 53.4.</div>
+<div class="note-text mt-md">η = 0.001, the step size; each number moves against its slope. After 2, 3, 10, 100 steps: χ² = 5502, 3498, 144, 53.4.</div>
 
 </div>
 
@@ -1016,18 +1018,14 @@ class: fill
 
 # Two Results Corrected After **Publication**
 
-<div class="grid-side gap-md mt-sm">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p11_corrected.svg">
 
-<img class="fig fig-fill" src="/figures/viz_p11_corrected.svg">
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
 | | First | Corrected |
 |--|--|--|
 | LHCb, R<sub>K</sub>, the same 9 fb⁻¹ | 2021: 0.846 (+0.044, −0.041), 3.1 from 1 | 2022: 0.949 (+0.048, −0.047) |
 | OPERA, neutrinos CERN to Gran Sasso, 730 km | 2011: 60.7 ± 6.9 ± 7.4 ns early | 2012: 6.5 ± 7.4 (+8.3, −8.0) ns |
-
-</div>
 
 </div>
 
