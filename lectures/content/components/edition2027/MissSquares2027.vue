@@ -21,8 +21,8 @@
     syncId    a suffix for a second copy on one slide
 
   Draws. Left: the values against their year, the line μ, a stick from the
-  line to each point with its miss d_i = y_i − μ (above the line --demo-c2,
-  below --demo-c3), from stage 1 each miss as a square on its stick; both
+  line to each point with its miss d_i = y_i − μ, signed (all in one colour, --c2,
+  as the static figure of the misses), from stage 1 each miss as a square on its stick; both
   axes have the same number of px per unit, so a square is square. No error
   bars. Right: the misses and squares as a table; at stage 2 S(μ) for the
   slider's range, the point at μ, the lowest point marked with its μ.
@@ -272,16 +272,16 @@ const muText = computed(() => fmt(mu.value, { digits: 3, trim: 1 }))
 <style scoped>
 .mss-stick { stroke-width: 2.2; }
 .mss-stick.mss-up { stroke: var(--demo-c2); }
-.mss-stick.mss-down { stroke: var(--demo-c3); }
+.mss-stick.mss-down { stroke: var(--demo-c2); }
 .mss-square { stroke-width: 1.2; }
 .mss-square.mss-up { fill: color-mix(in srgb, var(--demo-c2) 16%, transparent); stroke: var(--demo-c2); }
-.mss-square.mss-down { fill: color-mix(in srgb, var(--demo-c3) 16%, transparent); stroke: var(--demo-c3); }
+.mss-square.mss-down { fill: color-mix(in srgb, var(--demo-c2) 16%, transparent); stroke: var(--demo-c2); }
 .mss-square.mss-zero { display: none; }
 .mss-lab.mss-up { fill: var(--demo-c2); }
-.mss-lab.mss-down { fill: var(--demo-c3); }
+.mss-lab.mss-down { fill: var(--demo-c2); }
 .mss-lab.mss-zero { fill: var(--fg-2); }
 .mss-right { flex: 1 1 0; }
 .mss-off { visibility: hidden; }
 .mss-t-up { color: var(--demo-c2) !important; }
-.mss-t-down { color: var(--demo-c3) !important; }
+.mss-t-down { color: var(--demo-c2) !important; }
 </style>

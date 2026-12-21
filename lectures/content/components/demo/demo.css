@@ -2,13 +2,15 @@
  * demo.css — the look the demo kit shares (DemoFrame, DemoPlot, DemoSlider,
  * DemoButtons, DemoReadout, DemoSym). Colours come from the tokens only
  * (theme/styles/tokens.css): --fg, --fg-2, --dim, --accent, --warn, --ok,
- * the hairlines, and the series colours --c1 … --c6, read here with a token
- * as the fallback until tokens.css carries them:
+ * the hairlines, and the series colours --c1 … --c6 of tokens.css (read here
+ * with a fallback, for a deck built without them):
  *
  *   --demo-c1  the thing being moved or fitted (the accent)
- *   --demo-c2  a second series; a miss above the model
- *   --demo-c3  a third series; a miss below the model
- *   --demo-c4  a reference drawn in the text colour
+ *   --demo-c2  a second series; the misses, signed, all in this one colour
+ *   --demo-c3 … --demo-c6  further series
+ *
+ * --warn and --ok are for failure and pass only (a step size that does not
+ * settle, a path that flies off), never for a series or a sign.
  *
  * Sizes: the side column 0.95rem, its labels and the instruction 0.85rem;
  * inside an SVG the sizes of figure-look.css (13.75 px and 15.625 px).
@@ -116,19 +118,20 @@
 .dm-i { font-style: italic; font-size: 1.08em; }
 .dm-sym sub,
 .dm-sym sup { font-size: 0.72em; line-height: 0; }
-.dm-hat { position: relative; display: inline-block; }
+.dm-hat { position: relative; display: inline-block; line-height: 1; }
 .dm-hat::after {
   content: '^';
   position: absolute;
   left: 50%;
-  top: -0.36em;
+  top: -0.17em;
   transform: translateX(-42%);
   font-family: var(--font-figure);
   font-style: normal;
   font-size: 0.8em;
   line-height: 1;
 }
-.dm-hat-tall::after { top: -0.56em; }
+.dm-hat-tall::after { top: -0.42em; }
+.dm-hat:has(> .dm-i)::after { left: 60%; }
 .dm-frac {
   display: inline-flex;
   flex-direction: column;

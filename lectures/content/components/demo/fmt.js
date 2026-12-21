@@ -130,6 +130,16 @@ export function sym(text) {
         continue
       }
     }
+    if (c === '~') {                              // *b*~ : the hat after the closing star
+      const last = out[out.length - 1]
+      if (last && last.t && !last.pos && !last.hat) {
+        const ch = last.t.slice(-1)
+        last.t = last.t.slice(0, -1)
+        if (!last.t) out.pop()
+        out.push(HATTED[ch] ? { t: HATTED[ch], i: last.i } : { t: ch, i: last.i, hat: true })
+        continue
+      }
+    }
     if (s[k + 1] === '~') {
       if (HATTED[c]) push(HATTED[c])
       else out.push({ t: c, i: italic, hat: true })

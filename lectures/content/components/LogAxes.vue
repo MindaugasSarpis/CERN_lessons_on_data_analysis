@@ -1,0 +1,401 @@
+<!--
+  LogAxes — one scatter of labelled points on linear or logarithmic axes: a
+  switch per axis, and the points glide to their new places in 0.4 s. On a
+  logarithmic axis the major marks are the powers of ten, the minor marks 2
+  to 9 of each.
+
+    <LogAxes src="p10_planets" x="semimajor_axis_1e6km" y="sidereal_period_days" labels="names"
+             x-label="distance (10⁶ km)" y-label="period (days)"
+             :line="true" :fit="true" :descend="true" :eta="0.1" class="fig-fill mt-sm" />
+    <LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year"
+             y-label="transistors per package" log-axes="y" :doubling="2" class="fig-fill mt-sm" />
+
+  Props
+    src        the data file; x, y, labels: the names of its three arrays
+    rows       when the file holds a list of records instead ({ chips: [{ name,
+               year, … }] }): the name of the list; x, y, labels then name fields
+    xLabel, yLabel   the axes, "quantity (unit)"
+    logAxes    which axes get a linear/log switch: "x", "y" or "xy" (default)
+    xLog, yLog the axes shown first (false: linear)
+    line       a line that can be dragged: on linear axes with two ends; on
+               log–log axes it turns about the mean point of the logs
+    fit        the button "best line" on linear axes (least squares)
+    descend    the buttons "slope 1" and "descend" on log–log axes: one press
+               is one step, slope ← slope − η × dS/d slope, S the sum of the
+               squared misses of the logs
+    eta        the step size of "descend" (0.1)
+    doubling   N: the button "doubling every N <x unit>" shows a dashed
+               reference line through the first point, y₁ × 2^((x − x₁) ÷ N)
+    syncId     a suffix for a second copy on one slide
+
+  Click a point: its two numbers in the readout. A label that would cover
+  another label is left out (on linear axes the inner planets share a corner).
+  On a linear axis with marks from a million up, the marks are counted in a
+  power of a thousand, named in the axis label.
+
+  Numbers checked
+    data2027/p10_planets.json (eight planets; brief P10, 1.3): linear best
+      line 13.1 days per 10⁶ km (13.116), intercept −3202.6, Mercury at −2443
+      days. Log–log, the line through the mean point of the logs: slope 1:
+      S = 0.857 · 1.4: 0.034 · 1.5: 0.00001 · 1.6: 0.035 · 2: 0.864; dS/d slope
+      at 1: −3.44; "descend" with η = 0.1 from 1: 1.344, 1.451, 1.484, 1.494,
+      1.498, 1.499; with η = 0.15: 1.515, 1.498; settled: 1.49902 ± 0.00060
+    data2027/p02_transistors.json (nine chips): 2300 in 1971 to 208 000 000 000
+      in 2024; doubling every 2 years from 1971 gives 2.18 × 10¹¹ in 2024
+-->
+<script setup>
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import DemoFrame from './demo/DemoFrame.vue'
+import DemoPlot from './demo/DemoPlot.vue'
+import DemoAxes from './demo/DemoAxes.vue'
+import DemoSlider from './demo/DemoSlider.vue'
+import DemoButtons from './demo/DemoButtons.vue'
+import DemoReadout from './demo/DemoReadout.vue'
+import { useData } from './demo/useData.js'
+import { useDemoSync } from './demo/useDemoSync.js'
+import { useAxis, usePlotBox, niceStep } from './demo/useAxis.js'
+import { fmt, pm, pow10 } from './demo/fmt.js'
+import { lineFit } from './demo/fits.js'
+
+const props = defineProps({
+  src: { type: String, required: true },
+  rows: { type: String, default: '' },
+  x: { type: String, required: true },
+  y: { type: String, required: true },
+  labels: { type: String, default: '' },
+  xLabel: { type: String, default: '' },
+  yLabel: { type: String, default: '' },
+  logAxes: { type: String, default: 'xy' },
+  xLog: { type: Boolean, default: false },
+  yLog: { type: Boolean, default: false },
+  line: { type: Boolean, default: false },
+  fit: { type: Boolean, default: false },
+  descend: { type: Boolean, default: false },
+  eta: { type: Number, default: 0.1 },
+  doubling: { type: Number, default: null },
+  syncId: { type: String, default: '' },
+})
+
+const GLIDE_MS = 400
+const data = useData(() => props.src)
+const pts = computed(() => {
+  const d = data.value
+  if (!d) return []
+  const col = (key) => (props.rows ? (d[props.rows] || []).map((r) => r[key]) : d[key] || [])
+  const xs = col(props.x)
+  const ys = col(props.y)
+  const names = props.labels ? col(props.labels) : []
+  return xs.map((x, i) => ({ i, x, y: ys[i], name: names[i] ?? '' })).filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y))
+})
+const ready = computed(() => pts.value.length > 0)
+const canX = computed(() => props.logAxes.includes('x'))
+const canY = computed(() => props.logAxes.includes('y'))
+
+const state = useDemoSync(`LogAxes${props.syncId}`, {
+  xLog: props.xLog && props.logAxes.includes('x'),
+  yLog: props.yLog && props.logAxes.includes('y'),
+  lin: null,            // the line on linear axes: { m, c }
+  s: null,              // the slope of the line on log–log axes
+  n: 0,                 // steps of "descend" taken
+  dbl: false,           // the doubling line
+  pick: null,           // the point whose numbers are shown
+})
+const bothLin = computed(() => !state.xLog && !state.yLog)
+const bothLog = computed(() => state.xLog && state.yLog)
+
+// ---- the axes -----------------------------------------------------------------------------------
+const unitOf = (label) => (label.match(/\(([^)]*)\)\s*$/) || [])[1] || ''
+const nameOf = (label) => label.replace(/\s*\([^)]*\)\s*$/, '')
+function linSpec(values, label) {
+  const lo = Math.min(...values)
+  const hi = Math.max(...values)
+  const from0 = lo >= 0 && lo < 0.5 * hi
+  const step = niceStep(from0 ? hi : (hi - lo) * 1.1, 5)
+  const min = from0 ? 0 : Math.floor((lo - 0.04 * (hi - lo)) / step) * step
+  const max = Math.ceil((hi + 0.03 * (hi - min)) / step) * step
+  const k = max >= 1e6 ? 3 * Math.floor(Math.log10(max) / 3 + 1e-9) : 0
+  const unit = unitOf(label)
+  const named = k ? `${nameOf(label)} (${pow10(k)}${unit ? ` ${unit}` : ''})` : label
+  const plainYear = !k && min >= 1000 && max < 10000 && Number.isInteger(step)
+  return { min, max, step, minor: 2, label: named, format: k ? (v) => fmt(v / 10 ** k, { digits: Math.max(0, k - Math.floor(Math.log10(step) + 1e-9)) }) : plainYear ? (v) => String(v) : undefined }
+}
+function logSpec(values, label) {
+  const lo = Math.min(...values.filter((v) => v > 0))
+  const hi = Math.max(...values)
+  const k0 = Math.floor(Math.log10(lo) + 1e-9)
+  const k1 = Math.ceil(Math.log10(hi) - 1e-9)
+  return { min: 10 ** k0, max: 10 ** k1, log: true, every: k1 - k0 > 7 ? 2 : 1, label }
+}
+const xs = computed(() => pts.value.map((p) => p.x))
+const ys = computed(() => pts.value.map((p) => p.y))
+const specs = computed(() => ({
+  xLin: linSpec(xs.value, props.xLabel),
+  yLin: linSpec(ys.value, props.yLabel),
+  xLog: canX.value ? logSpec(xs.value, props.xLabel) : null,
+  yLog: canY.value ? logSpec(ys.value, props.yLabel) : null,
+}))
+const box = usePlotBox()
+const margin = { l: 62, r: 16 }
+const axLin = useAxis(() => ({ x: specs.value.xLin, y: specs.value.yLin, margin }), box)
+const axLog = useAxis(() => ({ x: specs.value.xLog || specs.value.xLin, y: specs.value.yLog || specs.value.yLin, margin }), box)
+const ax = useAxis(() => ({
+  x: state.xLog ? specs.value.xLog : specs.value.xLin,
+  y: state.yLog ? specs.value.yLog : specs.value.yLin,
+  margin,
+}), box)
+
+// ---- the glide ----------------------------------------------------------------------------------
+const tx = ref(state.xLog ? 1 : 0)
+const ty = ref(state.yLog ? 1 : 0)
+let raf = 0
+const still = typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+function glide() {
+  if (raf) cancelAnimationFrame(raf)
+  raf = 0
+  const from = [tx.value, ty.value]
+  const to = [state.xLog ? 1 : 0, state.yLog ? 1 : 0]
+  if (still || typeof requestAnimationFrame === 'undefined') { tx.value = to[0]; ty.value = to[1]; return }
+  const t0 = performance.now()
+  const tick = (now) => {
+    const u = Math.min(1, (now - t0) / GLIDE_MS)
+    const e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2
+    tx.value = from[0] + (to[0] - from[0]) * e
+    ty.value = from[1] + (to[1] - from[1]) * e
+    raf = u < 1 ? requestAnimationFrame(tick) : 0
+  }
+  raf = requestAnimationFrame(tick)
+}
+watch(() => [state.xLog, state.yLog], glide)
+onBeforeUnmount(() => { if (raf) cancelAnimationFrame(raf) })
+const settled = computed(() => tx.value === (state.xLog ? 1 : 0) && ty.value === (state.yLog ? 1 : 0))
+const mix = (a, b, t) => (t <= 0 ? a : t >= 1 ? b : a + (b - a) * t)
+const px = (x) => mix(axLin.value.x(x), axLog.value.x(Math.max(x, 1e-300)), tx.value)
+const py = (y) => mix(axLin.value.y(y), axLog.value.y(Math.max(y, 1e-300)), ty.value)
+
+const marks = computed(() => {
+  if (!ax.value.ready) return []
+  const b = ax.value.box
+  const placed = []
+  const out = pts.value.map((p) => ({ ...p, px: px(p.x), py: py(p.y), label: null }))
+  for (const p of [...out].sort((a, c) => c.px - a.px)) {       // from the right: the far points keep their labels
+    if (!p.name) continue
+    const w = p.name.length * 6.6 + 4
+    const fits = (left) => {
+      const x0 = left ? p.px - 9 - w : p.px + 9
+      if (x0 < b.l + 2 || x0 + w > b.r - 2) return null
+      const rect = { x0, x1: x0 + w, y0: p.py - 7, y1: p.py + 7 }
+      return placed.some((r) => rect.x0 < r.x1 && rect.x1 > r.x0 && rect.y0 < r.y1 && rect.y1 > r.y0) ? null : rect
+    }
+    const right = fits(false)
+    const rect = right || fits(true)
+    if (!rect) continue
+    placed.push(rect)
+    p.label = { x: right ? p.px + 9 : p.px - 9, y: Math.min(p.py, b.b - 9), anchor: right ? 'start' : 'end' }
+  }
+  return out
+})
+
+// ---- the line on linear axes --------------------------------------------------------------------
+const linFit = computed(() => (ready.value ? lineFit(xs.value, ys.value) : null))
+const xEnds = computed(() => [Math.min(...xs.value), Math.max(...xs.value)])
+const linLine = computed(() => {
+  if (!props.line || !state.lin || !bothLin.value || !settled.value) return null
+  const A = axLin.value
+  const f = (x) => state.lin.m * x + state.lin.c
+  const [x1, x2] = [specs.value.xLin.min, specs.value.xLin.max]
+  return { x1: A.x(x1), y1: A.y(f(x1)), x2: A.x(x2), y2: A.y(f(x2)), ends: xEnds.value.map((x) => ({ x: A.x(x), y: A.y(f(x)) })), f }
+})
+
+// ---- the line on log–log axes: through the mean point of the logs --------------------------------
+const logs = computed(() => {
+  if (!ready.value || xs.value.some((v) => v <= 0) || ys.value.some((v) => v <= 0)) return null
+  const lx = xs.value.map(Math.log10)
+  const ly = ys.value.map(Math.log10)
+  const f = lineFit(lx, ly)
+  return { lx, ly, xbar: f.xbar, ybar: f.ybar, sxx: f.sxx, best: f.a, se: f.sigmaA }
+})
+function sOf(s) {
+  const L = logs.value
+  let S = 0
+  for (let i = 0; i < L.lx.length; i++) S += (L.ly[i] - L.ybar - s * (L.lx[i] - L.xbar)) ** 2
+  return S
+}
+const dS = (s) => -2 * logs.value.sxx * (logs.value.best - s)
+const logLine = computed(() => {
+  if (!props.line || state.s == null || !bothLog.value || !settled.value || !logs.value) return null
+  const A = axLog.value
+  const L = logs.value
+  const f = (x) => 10 ** (L.ybar + state.s * (Math.log10(x) - L.xbar))
+  const [x1, x2] = [specs.value.xLog.min, specs.value.xLog.max]
+  return { x1: A.x(x1), y1: A.y(f(x1)), x2: A.x(x2), y2: A.y(f(x2)), pivot: { x: A.x(10 ** L.xbar), y: A.y(10 ** L.ybar) } }
+})
+const slope = computed({
+  get: () => state.s ?? 1,
+  set: (v) => { state.s = Number(Math.max(0, Math.min(3, v)).toFixed(3)); state.n = 0 },
+})
+const atBest = computed(() => logs.value && state.s != null && Math.abs(state.s - logs.value.best) < 0.0005)
+
+// ---- the doubling line ---------------------------------------------------------------------------
+const first = computed(() => pts.value.reduce((a, p) => (p.x < a.x ? p : a), pts.value[0]))
+const doubleAt = (x) => first.value.y * 2 ** ((x - first.value.x) / props.doubling)
+const dblPath = computed(() => {
+  if (!props.doubling || !state.dbl || !ax.value.ready) return ''
+  const b = ax.value.box
+  const [x1, x2] = [first.value.x, specs.value.xLin.max]
+  let d = ''
+  for (let i = 0; i <= 120; i++) {
+    const x = x1 + ((x2 - x1) * i) / 120
+    const y = Math.max(b.t - 300, Math.min(b.b + 300, py(doubleAt(x))))
+    d += `${i ? 'L' : 'M'}${px(x).toFixed(1)} ${y.toFixed(1)}`
+  }
+  return d
+})
+
+// ---- pointer ---------------------------------------------------------------------------------------
+let grab = null
+function onPress(p) {
+  const hit = marks.value.find((q) => Math.hypot(q.px - p.x, q.py - p.y) < 10)
+  const d = (q) => Math.hypot(q.x - p.x, q.y - p.y)
+  if (linLine.value) {
+    const [e0, e1] = linLine.value.ends
+    if (d(e0) < 14) { grab = { end: 0, other: linLine.value.f(xEnds.value[1]) }; return }
+    if (d(e1) < 14) { grab = { end: 1, other: linLine.value.f(xEnds.value[0]) }; return }
+  }
+  if (hit) { state.pick = state.pick === hit.i ? null : hit.i; grab = null; return }
+  if (linLine.value) {
+    const yLine = axLin.value.y(linLine.value.f(axLin.value.xInv(p.x)))
+    grab = Math.abs(yLine - p.y) < 14 ? { move: axLin.value.yInv(p.y) - state.lin.c } : null
+    return
+  }
+  if (logLine.value) { grab = { turn: true }; onDrag(p); return }
+  grab = null
+}
+function onDrag(p) {
+  if (!grab) return
+  if (grab.turn) {
+    const L = logs.value
+    const dx = Math.log10(axLog.value.xInv(p.x)) - L.xbar
+    if (Math.abs(dx) < 0.12) return
+    slope.value = Math.round(((Math.log10(axLog.value.yInv(p.y)) - L.ybar) / dx) * 100) / 100
+    return
+  }
+  const v = axLin.value.yInv(p.y)
+  if (grab.move != null) { state.lin.c = v - grab.move; return }
+  const [xL, xR] = xEnds.value
+  const yL = grab.end === 0 ? v : grab.other
+  const yR = grab.end === 1 ? v : grab.other
+  const m = (yR - yL) / (xR - xL)
+  state.lin = { m, c: yL - m * xL }
+}
+
+// ---- controls -------------------------------------------------------------------------------------
+const xUnit = computed(() => unitOf(props.xLabel) || nameOf(props.xLabel) || 'steps')
+const actions = computed(() => {
+  const out = []
+  if (props.line && props.fit && bothLin.value) out.push({ id: 'best', label: 'best line' })
+  if (props.line && bothLog.value && logs.value) {
+    out.push({ id: 'one', label: 'slope 1' })
+    if (props.descend) out.push({ id: 'descend', label: 'descend' })
+  }
+  if (props.doubling) out.push({ id: 'doubling', label: `doubling every ${fmt(props.doubling)} ${xUnit.value}${props.doubling === 1 ? '' : 's'}` })
+  return out
+})
+const active = computed(() => {
+  const on = []
+  if (state.dbl) on.push('doubling')
+  if (linLine.value && linFit.value && Math.abs(state.lin.m - linFit.value.a) < 1e-9 && Math.abs(state.lin.c - linFit.value.b) < 1e-9) on.push('best')
+  if (bothLog.value && state.s === 1 && state.n === 0) on.push('one')
+  return on
+})
+function act(id) {
+  if (id === 'best') state.lin = { m: linFit.value.a, c: linFit.value.b }
+  else if (id === 'one') { state.s = 1; state.n = 0 }
+  else if (id === 'descend') { const s = state.s ?? 1; state.s = s - props.eta * dS(s); state.n += 1 }
+  else if (id === 'doubling') state.dbl = !state.dbl
+}
+function setAxis(which, id) { state[which] = id.endsWith('log') }
+function reset() { state.$reset() }
+
+const readout = computed(() => {
+  if (!ready.value) return []
+  const out = []
+  if (linLine.value) {
+    const ux = unitOf(props.xLabel)
+    const uy = unitOf(props.yLabel)
+    out.push(
+      { label: `slope${uy && ux ? ` (${uy} per ${ux})` : ''}`, value: fmt(state.lin.m, { sig: 3 }), tone: 'accent' },
+      { label: `the line at ${first.value.name || fmt(first.value.x)}${uy ? ` (${uy})` : ''}`, value: fmt(linLine.value.f(first.value.x), { digits: 0 }) },
+    )
+  }
+  if (logLine.value) {
+    out.push(
+      { label: 'slope of the line', value: fmt(state.s, { digits: 3 }), tone: 'accent', note: `tenfold steps of ${nameOf(props.yLabel)} per tenfold step of ${nameOf(props.xLabel)}` },
+      { label: '*S* of the logs', value: fmt(sOf(state.s), { digits: sOf(state.s) < 0.001 ? 5 : 3 }) },
+    )
+    if (props.descend) out.push(
+      { label: '*η*, steps taken', value: `${fmt(props.eta)}, ${state.n}` },
+      { wide: 'slope ← slope − *η* × [d*S*|d slope]', tone: 'dim' },
+    )
+    if (atBest.value) out.push({ wide: `settled: ${pm(logs.value.best, logs.value.se)}`, tone: 'accent' })
+  }
+  if (state.dbl && props.doubling) {
+    const last = pts.value.reduce((a, p) => (p.x > a.x ? p : a), pts.value[0])
+    out.push({ label: `doubling line, ${fmt(last.x)}`, value: fmt(doubleAt(last.x), { sig: 3 }) })
+  }
+  const p = state.pick == null ? null : pts.value.find((q) => q.i === state.pick)
+  if (p) {
+    const ux = unitOf(props.xLabel)
+    const uy = unitOf(props.yLabel)
+    out.push(
+      { wide: p.name || 'the point', tone: 'accent' },
+      { wide: `${fmt(p.x, { trim: 0, digits: 3 })}${ux ? ` ${ux}` : ''}; ${fmt(p.y, { trim: 0, digits: 3 })}${uy ? ` ${uy}` : ''}` },
+    )
+  }
+  else if (!out.length) out.push({ wide: 'click a point: its two numbers', tone: 'dim' })
+  return out
+})
+const instruction = computed(() => (props.descend ? 'Switch the axes. Press descend.' : props.doubling ? 'Switch the axis. Press the doubling line.' : 'Switch the axes.'))
+</script>
+
+<template>
+  <DemoFrame class="lga" :ready="ready" side="18.5rem" :instruction="instruction">
+    <template #plot>
+      <DemoPlot v-slot="{ id }" :box="box" interactive :label="`${nameOf(yLabel)} against ${nameOf(xLabel)}: ${state.xLog ? 'logarithmic' : 'linear'} x axis, ${state.yLog ? 'logarithmic' : 'linear'} y axis`" @press="onPress" @drag="onDrag" @release="grab = null">
+        <g v-if="ax.ready" :clip-path="`url(#${id})`">
+          <path v-if="dblPath" class="lga-dbl" :d="dblPath" />
+          <template v-if="linLine">
+            <line class="dm-line dm-grab" :x1="linLine.x1" :y1="linLine.y1" :x2="linLine.x2" :y2="linLine.y2" />
+            <circle v-for="(e, i) in linLine.ends" :key="'h' + i" class="dm-dot dm-grab" :cx="e.x" :cy="e.y" r="6" />
+          </template>
+          <template v-if="logLine">
+            <line class="dm-line dm-grab" :x1="logLine.x1" :y1="logLine.y1" :x2="logLine.x2" :y2="logLine.y2" />
+            <path class="lga-pivot" :d="`M${logLine.pivot.x - 6} ${logLine.pivot.y}h12M${logLine.pivot.x} ${logLine.pivot.y - 6}v12`" />
+          </template>
+        </g>
+        <DemoAxes :axis="ax" :clip="id" />
+        <g v-if="ax.ready">
+          <circle v-if="state.pick != null && marks[state.pick]" class="lga-ring" :cx="marks[state.pick].px" :cy="marks[state.pick].py" r="9" />
+          <circle v-for="p in marks" :key="'p' + p.i" class="dm-point" :cx="p.px" :cy="p.py" r="4.5" />
+          <template v-for="p in marks" :key="'l' + p.i">
+            <text v-if="p.label" class="dm-text dm-halo" :x="p.label.x" :y="p.label.y" :text-anchor="p.label.anchor" dy="0.33em">{{ p.name }}</text>
+          </template>
+        </g>
+      </DemoPlot>
+    </template>
+    <template #controls>
+      <DemoButtons v-if="canX" label="x axis" :buttons="[{ id: 'x-linear', label: 'linear' }, { id: 'x-log', label: 'log' }]" :active="state.xLog ? 'x-log' : 'x-linear'" @press="(id) => setAxis('xLog', id)" />
+      <DemoButtons v-if="canY" label="y axis" :buttons="[{ id: 'y-linear', label: 'linear' }, { id: 'y-log', label: 'log' }]" :active="state.yLog ? 'y-log' : 'y-linear'" @press="(id) => setAxis('yLog', id)" />
+      <DemoSlider v-if="line && bothLog && logs" v-model="slope" label="slope" :min="0.5" :max="2.5" :step="0.01" :format="{ digits: 3, trim: 2 }" />
+      <DemoButtons :buttons="actions" :active="active" reset @press="act" @reset="reset" />
+    </template>
+    <template #readout>
+      <DemoReadout :rows="readout" />
+    </template>
+  </DemoFrame>
+</template>
+
+<style scoped>
+.lga-dbl { fill: none; stroke: var(--demo-c2); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.lga-pivot { fill: none; stroke: var(--demo-c2); stroke-width: 1.6; }
+.lga-ring { fill: none; stroke: var(--demo-c1); stroke-width: 1.8; }
+</style>

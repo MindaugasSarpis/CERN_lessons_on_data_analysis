@@ -177,7 +177,7 @@ const readout = computed(() => {
     { label: '*χ*²', value: fmt(chi(v.value), { digits: 2 }) },
     { label: '*χ*² − *χ*²_{min}', value: fmt(chi(v.value) - chiMin.value, { digits: 2 }) },
     { label: 'standard errors from the best', value: fmt(Math.abs(z.value), { digits: 1 }) },
-    { wide: `a~ ± *σ*_a = ${pm(best.value, se.value, { sign: true })} °C per decade`, tone: 'dim' },
+    { wide: `*a*~ ± *σ*_a = ${pm(best.value, se.value, { sign: true })} °C per decade`, tone: 'dim' },
     sigmaRow,
   ]
 })

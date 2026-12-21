@@ -140,7 +140,6 @@ const rows = computed(() => fits.value.map((f) => ({
   far: !inY(f.at),
 })))
 const readout = computed(() => (fit.value ? [
-  { wide: `degree ${d.value}: ${d.value + 1} parameter${d.value ? 's' : ''}` },
   { wide: `*χ*² with *σ*_i = ${fmt(sigma.value, { digits: 3 })} °C`, tone: 'dim' },
 ] : []))
 const buttons = computed(() => [{ id: 1, label: 'degree 1' }, { id: dMax.value, label: `degree ${dMax.value}` }])
@@ -177,7 +176,7 @@ const buttons = computed(() => [{ id: 1, label: 'degree 1' }, { id: dMax.value, 
       </DemoPlot>
     </template>
     <template #controls>
-      <DemoSlider v-model="d" label="degree" :min="0" :max="dMax" :step="1" :format="{ digits: 0 }" />
+      <DemoSlider v-model="d" label="degree" :min="0" :max="dMax" :step="1" :text="`${d}: ${d + 1} parameter${d ? 's' : ''}`" />
       <DemoButtons :buttons="buttons" :active="d" reset @press="(v) => (d = v)" @reset="state.$reset()" />
     </template>
     <template #readout>

@@ -146,3 +146,195 @@ class: demo
 **Do:** degree 1: χ² = 8.00, 2025: 8.61 °C; then degree 9 at once: χ² = 0, 2025: 211 °C.
 (~0 min)
 -->
+
+---
+hideInToc: true
+class: demo
+---
+# χ² of a Trial **Line**
+
+<FitLine src="p10_yearly_means" slope-first :x0="2015" class="fig-fill mt-sm" />
+
+<!--
+**Do:** "best fit": 0.105, 7.56, χ² = 8.00; click 2024: its pull.
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+# χ² over Slope and Constant Term: One Lowest **Point**
+
+<Chi2Valley src="p10_yearly_means" class="fig-fill mt-sm" />
+
+<!--
+**Do:** the views along, across, above.
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+# One Year per **Step**
+
+<LineDescent src="p10_yearly_means" mode="one" :eta="0.001" s-axis="log" class="fig-fill mt-sm" />
+
+<!--
+**Do:** 500, 5000: S swings near its lowest value, not at it.
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+# The Slope and Its ± for Every Start **Year**
+
+<div class="note-text">From 1961: +0.393 ± 0.057. From 1991: +0.55 ± 0.11. From 2015: +1.05 ± 0.80 °C per decade.</div>
+
+<StartYear src="p10_yearly_means" class="fig-fill mt-sm" />
+
+<!--
+**Do:** "2015", then drag back: 2010 +1.30 ± 0.37, 1991, 1961; z grows from 1.3 to 6.9.
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+# Period Against Distance on Linear and Logarithmic **Axes**
+
+<div class="note-text">On a logarithmic axis each mark is ten times the one below.</div>
+
+<LogAxes src="p10_planets" x="semimajor_axis_1e6km" y="sidereal_period_days" labels="names" x-label="distance (10⁶ km)" y-label="period (days)" :line="true" :fit="true" :descend="true" :eta="0.1" class="fig-fill mt-sm" />
+
+<!--
+**Do:** linear: four planets in the corner; "best line": Mercury at −2443 days; switch both axes to log: the points line up; "slope 1": S = 0.857; "descend", η = 0.1, six presses: 1.34, 1.45, 1.48, 1.494, 1.498, 1.499.
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+# Transistors per Package on a Linear and a Logarithmic **Axis**
+
+<div class="note-text">On a logarithmic axis each mark is ten times the one below.</div>
+
+<LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year" y-label="transistors per package" log-axes="y" :doubling="2" class="fig-fill mt-sm" />
+
+<!--
+**Do:** switch the vertical axis to logarithmic; click the first and the last point; "doubling every 2 years".
+(~0 min)
+-->
+
+---
+hideInToc: true
+---
+# The Data: Daily Mean Temperatures of Vilnius Since **1881**
+
+<DataCard id="ghcn-vilnius" deck="p10" />
+
+<!--
+(~0 min)
+-->
+
+---
+hideInToc: true
+---
+# The Smallest S of Three **Values**
+
+<QuickCheck>
+<template #task>
+
+Values 1, 2, 6: the μ with the smallest S, and that S.
+
+</template>
+<template #answer>
+
+3, the mean: 4 + 1 + 9 = 14. At 2: 17.
+
+</template>
+</QuickCheck>
+
+<!--
+(~0 min)
+-->
+
+---
+hideInToc: true
+---
+# A Machine's Fit of the Yearly **Means**
+
+<MachineCheck
+  asked="Is Vilnius getting warmer? Fit the yearly means."
+  tool="a chat assistant that runs Python, the file attached; three new chats"
+  date="21 December 2026"
+  ran="yes"
+  hand="+0.55 ± 0.11 °C per decade, 1991–2024 (34 years)"
+  machine="+0.054 ± 0.040 °C per decade, 1881–2024 (134 years); the ± a 95% interval"
+/>
+
+<!--
+(~0 min)
+-->
+
+---
+hideInToc: true
+---
+# The Check: the Slope, Its Start Year, Its **±**
+
+<MachineCheck part="check" check="The same years by hand: the same slope? Its start year: named? Its ±: given, and from what?">
+
+| Start | Years | By hand (°C per decade) | The machine |
+|--|--|--|--|
+| 2015 | 10 | +1.05 ± 0.80 | – |
+| 1991 | 34 | +0.55 ± 0.11 | – |
+| 1961 | 64 | +0.393 ± 0.057 | – |
+| 1881 | 134 | +0.054 ± 0.020 | +0.054 ± 0.040 (95%) |
+
+</MachineCheck>
+
+<!--
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: room
+---
+# With the Room: the Lowest Point of a **Rope**
+
+- The corner tag of `class: room`: an activity with the room.
+
+<!--
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: live
+---
+# Live: the Lecturer Types in a **Terminal**
+
+- The corner tag of `class: live`.
+
+<!--
+**Live:** nothing here: the slide shows the tag.
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: cern
+---
+# At CERN: a Fit Is Tested on Simulated **Samples**
+
+- The corner tag of `class: cern`: where the idea is used at CERN.
+
+<!--
+(~0 min)
+-->
