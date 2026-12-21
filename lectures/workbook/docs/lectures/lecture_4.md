@@ -1,341 +1,347 @@
-# 4: Command Line & File Handling
+# 4: Python and Environments
 
-The lecture checks one number with typed commands, then makes the check
-repeatable. In Lecture 1, Smiltė sent the mean air temperature of a weather
-station over ten years, **7.16 °C**, with the folder it came from,
-`weather-project`. Is 7.16 right? The lecture answers in eight steps, each a
-section, and each section ends on a number or a file. Every command runs in zsh on macOS and
-in Git Bash on Windows, almost always as the same line; the slides show two
-columns only where the systems really differ (checksum program, paths, the
-padding of `wc`, error messages).
+Why a script and not a spreadsheet? The lecture answers on NOAA's monthly
+CO₂ record of Mauna Loa, 825 months from March 1958. A spreadsheet's
+`AVERAGE` of the column `sdev` gives −1.99 ppm, because it counts the 196
+marks `-9.99`; a script with one `if` gives 0.51 ppm from 629 months. Then
+one program grows line by line, from one value to the rise of CO₂ per
+decade: 8.64 ppm from 1959 to 1969, 26.34 ppm from 2015 to 2025, three
+times as fast. The last part puts the program's functions into a module
+and Python itself into an environment written down as `environment.yml`.
 
-| Step | Question about 7.16 | Answer, from a typed line |
-|--|--|--|
-| 1 | Which column of `weather.csv` is the temperature? | `temp_c`, column 2 of 4 |
-| 2 | Does the file hold every hour of ten years? | 87 673 lines = 3653 days × 24 hours + the header |
-| 3 | Which rows are not measurements? | 120 rows of −999, 22 to 26 July 2019 |
-| 4 | Is every other row a measurement? | 87 552 rows fit the pattern of a measured row |
-| 5 | The mean without those rows, and with them? | 7.16 and 5.78 °C |
-| 6 | Does a second program give the same mean? | `column_stats.py`: 7.15997 |
-| 7 | Is my `weather.csv` the file Smiltė used? | SHA-256 `3F1AD06D…FBE00756` |
-| 8 | Can anyone run the whole check again? | `./scripts/rebuild.sh` |
+The slides are schematic: code with its output, figures, demos, a formula
+with its numbers. The section **Lecture notes** below says in full
+sentences what the slides leave to the spoken word.
+
+**Uses:** [Information and Data](lecture_1.md) (a file as bytes and text;
+the fraction bar); [Inside a Computer](lecture_2.md) (floating-point
+numbers); [The Command Line](lecture_3.md) (a typed command, `PATH`, a
+script; the remainder).
+**Used later in:** Git and GitHub, Alone and Together (the folder under
+Git; a script built of this lecture's constructs); Algorithms and Data
+Structures (a loop with a step counter); Describing Data and Probability
+(the running total as Σ); [Fitting by Gradient Descent](lecture_10.md) (a
+rate as a slope); Reproducible Workflows and Tests (pins in
+`environment.yml`).
 
 ## What the lecture covers
 
-The lecture is built for the room to predict before it sees: the output of
-a command sits behind a click, and where a command or a script grows step
-by step, one block changes on each click (a Shiki magic move) instead of a
-run of near-identical slides.
+1. **The data and the question** (slides 1–4): the monthly CO₂ file of
+   Mauna Loa; the yearly means of 1959 and 2025 and the rise of the first
+   and the last ten years.
+2. **A spreadsheet and a script** (slides 5–9): the mean of `sdev` with and
+   without its marks (demo); the 65 536 rows of the old `.xls` format and
+   the 15 841 cases left out of England's figures; spreadsheet errors in
+   published research.
+3. **A program, grown in steps** (slides 10–36): a typed command starts
+   Python; a name for a value; a list; a number read from a file is text;
+   `float()`; `count = count + 1`; `for`; three students run the loop (with
+   the room); the mean as total ÷ count; the loop turn by turn (demo); the
+   twelve months of 1959; `if`; the mean of `sdev` with and without the
+   `if` (demo); a file read line by line; the `#` lines and the header
+   skipped; 825 rows in one list; `//` and `%`; `def`; a rate as difference
+   ÷ time; the machine check.
+4. **Modules and environments** (slides 37–51): a module and `import`; a
+   second script on the same module; a traceback through two files (demo);
+   where `import` looks; a package; an environment; activation and `PATH`
+   (live); the machine's script in `analysis` (demo); `environment.yml`;
+   two CMS Open Data records that name their software; the answer; the
+   recap.
+5. **For the Curious** (52–56), **Check Yourself** (57–63), Glossary.
 
-1. **The shell** (slides 5–17): terminal, shell and program, and what comes
-   with each system (zsh on macOS; on Windows, Windows PowerShell, used only
-   for the first install lines); the six things the shell does with a line;
-   the installs: Homebrew, Git and Miniforge on macOS, `winget` for Git and
-   Miniforge on Windows, Git Bash as VS Code's default profile, `conda
-   init`; the two prompts; the commands of Lecture 03 in one table; `pwd`,
-   `ls` and `cd` in one growing session, with relative and absolute paths;
-   program, option and argument; what the shell replaces (`$name`, `~`,
-   `*`) and variables; `Tab` and the history; three error messages in both
-   shells; the four columns of `weather.csv`.
-2. **Read and count** (slides 18–21): `head` and `tail`; one line in bytes
-   with `xxd`, 28 characters and `0a`; the line count predicted from the
-   calendar (2016, 2020 and 2024 are leap years), then `wc -l`, 87 673, and
-   `wc -c`, 2 515 215 bytes.
-3. **Pipes & filters** (slides 22–30): standard output and standard error,
-   `>`, `>>` and `2>`; standard input, `<` and the pipe; line 5000 worked
-   out by hand (27 July 2016, 06:00) and checked with `head | tail`; sorting
-   as text (the lowest humidity "is" 100 %) and with `sort -n` (34 %); the
-   lowest temperatures built filter by filter (`cut`, `tail -n +2`, `sort -n`,
-   `sort -t, -k2,2n`): −999 °C; `awk` finds the same 120 rows by physics,
-   below −273.15 °C; `grep -c` and `grep -n` find them by text, lines 31 154
-   to 31 273; rows per year, days with 24 rows, no hour twice.
-4. **Regular expressions** (slides 31–38): `,-` finds 22 472 lines, the
-   −999 rows among them; four signs for one character (itself, `.`,
-   `[0-9]`, `\.`); `'7.16'` fits 600 lines and none of them is 7.16 °C;
-   three signs for how many and where (`+`, `?`, `^`); the pattern for a
-   frost hour built one sign at a time (22 472, 120, 22 352); a pattern in
-   single quotes; `,-?[0-9]+\.[0-9],` fits 87 552 rows, and the 121 it does not
-   fit (`grep -v`) are the header and the 120 marked rows.
-5. **The mean** (slides 39–42): `weather_valid.csv` with 87 553 lines; an
-   `awk` program built in three steps gives 7.15997 without the marks and
-   5.7828 with them, derived from the sum 626 869.3; a formula for what k
-   marks do to a mean, and one mark already moves the second decimal.
-6. **Programs and packages** (slides 43–53): `type` shows where `head`,
-   `git` and `python` live; `PATH`, searched top to bottom, on both
-   systems; what a package is (files, a name and a version, dependencies, a
-   repository), shown by `conda install numpy`, which brings six more
-   packages; a package manager's jobs in Homebrew and `winget`; `conda` as
-   package and environment manager, channel conda-forge; one environment
-   per project (`np.float_` removed in NumPy 2.0); activation puts the
-   environment first on `PATH`; `environment.yml` from `conda env export
-   --from-history`; `column_stats.py`, a program someone else wrote, gives
-   7.15997, the same as `awk`; the second script cleans the spreadsheet
-   export, 180 bytes to 148. Python itself is Lecture 05: here it is only a
-   program that is run.
-7. **Checksums & backups** (slides 54–59): `shasum -a 256` on macOS and
-   `sha256sum` in Git Bash, the same output; a check against the source with
-   `-c`, and what a checksum does and does not tell; a list of checksums
-   for `data/raw`, and the `FAILED` after one digit changed; which made
-   files have the same bytes on both systems; the 3-2-1 rule with its
-   arithmetic.
-8. **Make it repeatable** (slides 60–66), kept short: the README's result
-   and its three rebuild lines; `scripts/rebuild.sh` growing line by line,
-   then run after deleting everything it makes; exit status, and `set -e`,
-   which stops the script at the first failing line; a second run gives the
-   same checksum; the eight steps, answered.
+Five **Quick Check** slides (9, 16, 27, 34, 48) state a task; the answer
+appears on a click.
 
-## The project folder
+## Mathematics used for the first time
 
-Slide 3 links the project folder as
-[`weather_project.zip`](../data/weather_project.zip) (565 KB): both data
-files, the README and the two scripts. Every command of the lecture runs on
-it.
+No new symbol: each expression is written in words and numbers.
 
-## The lecture, part by part
+| Notion | Slides | The number |
+|--|--|--|
+| the accumulating loop and the mean, total ÷ count | 19–22 | 1.70 ÷ 5 = 0.34 ppm; 3791.78 ÷ 12 = 315.98 ppm |
+| a rate, difference ÷ time | 31–34 | 8.64 ÷ 10 = 0.86 and 26.34 ÷ 10 = 2.63 ppm per year |
+| the remainder (recalled) | 29 | 825 = 68 × 12 + 9 |
 
-The lecture is slides 1–66. Slide 67 opens the self-check section, and slides 68–79 are
-its twelve quizzes: they take no lecture time. To jump, type the slide
-number and press Enter. Many slides take several clicks: the output, or the
-next step of a growing command, comes on the click.
+## Lecture notes
 
-| Slides | Part |
-|--|--|
-| 1–4 | The number to check, and the eight steps |
-| 5–17 | Step 1: the shell, zsh and Git Bash, the installs, the columns |
-| 18–21 | Step 2: 87 673 lines, predicted, then counted (live) |
-| 22–30 | Step 3: streams, line 5000 (live), the lowest temperatures (live), 120 rows |
-| 31–38 | Step 4: a regular expression, one sign at a time |
-| 39–42 | Step 5: 7.16 against 5.78 |
-| 43–53 | Step 6: programs, packages, a conda environment, the second program |
-| 54–59 | Step 7: checksums and backups |
-| 60–66 | Step 8: the README, `rebuild.sh` (live), `set -e`, 7.16 checked |
+### The data and the question (slides 1–4)
+
+NOAA's Global Monitoring Laboratory publishes the monthly mean CO₂ in dry
+air at Mauna Loa Observatory, Hawaii, in ppm (molecules of CO₂ per million
+molecules of air), at
+`https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv`. The data
+from March 1958 to April 1974 are C. D. Keeling's, of the Scripps
+Institution of Oceanography; NOAA has measured since May 1974. The file of
+16 December 2026, fetched on 21 December 2026 (SHA-256
+`6b9fb4b2…7e2c`, 38 894 bytes), has 867 lines: 41 lines of notes that
+start with `#`, one header, `year,month,decimal date,average,deseasonalized,ndays,sdev,unc`,
+and 825 months to November 2026. NOAA adds a row a month and revises recent
+months; the file fetched on 17 December 2026 had 40 notes and 824 months.
+
+The file's terms: "These data are made freely available to the public and
+the scientific community"; NOAA asks for the citation "Dr. Xin Lan,
+NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps
+Institution of Oceanography (scrippsco2.ucsd.edu/)".
+
+The file marks what it does not know with negative numbers: `-1` in
+`ndays` (195 rows), `-9.99` in `sdev` (196 rows), `-0.99` in `unc` (194
+rows); `average` has no marks. Every Scripps month has `sdev` −9.99; two
+NOAA months were interpolated, December 1975 and April 1984. After the
+eruption of Mauna Loa in November 2022 the months December 2022 to June
+2023 (and 1–4 July 2023) come from a site at the Maunakea Observatories.
+
+The opening figure shows the 825 monthly means, with the yearly means of
+1959 (315.98 ppm), 1969 (324.62), 2015 (401.01) and 2025 (427.35): a rise
+of 8.6 ppm in the first ten years and 26.3 ppm in the last ten. The zigzag
+is the year: plants of the northern hemisphere take CO₂ up in summer.
+
+### A spreadsheet and a script (slides 5–9)
+
+Opened in a spreadsheet, each line of the file takes one row: the notes
+rows 1–41, the header row 42, the months rows 43–867, `sdev` in column G.
+`=AVERAGE(G43:G867)` adds all 825 cells, the 196 marks too, and gives
+−1638.20 ÷ 825 = −1.99 ppm: a spread below zero, with no warning.
+`AVERAGEIF` over the cells above zero gives 0.51 ppm from 629. For the
+twelve months of 1974 (rows 233–244): −37.32 ÷ 12 = −3.11 with the marks,
+2.64 ÷ 8 = 0.33 without. A spreadsheet keeps a formula and its number; it
+does not keep why the cells below zero were left out. A script keeps that
+rule as a line.
+
+The old `.xls` format numbers its rows with 16 bits: 2¹⁶ = 65 536 rows.
+`.xlsx` uses 20 bits, 1 048 576 rows. Public Health England's statement of
+4 October 2020 says that 15 841 positive cases of 25 September to
+2 October were left out of the daily figures because a file reached its
+"maximum file size"; the press (The Register, 5 October 2020) named the
+`.xls` row limit.
+
+Ziemann, Eren and El-Osta (Genome Biology 17, 2016, 177) found gene names
+turned into dates, `SEPT2` into `2-Sep`, in 704 of 3597 papers with gene
+lists. In 2020 the HUGO Gene Nomenclature Committee renamed human genes so
+that spreadsheets would not read them as dates (27 by press reports; not
+checked against HGNC's own paper). Herndon, Ash and Pollin (PERI working
+paper 322, 2013) found that Reinhart and Rogoff's 2010 spreadsheet averaged
+rows 30 to 44 instead of 30 to 49; with two other problems corrected, the
+growth of countries with debt above 90% of GDP is 2.2% a year, not −0.1%.
+
+The quick check of slide 9 uses `ndays`: in 1974 four months hold −1 and
+eight add to 189 days; `AVERAGE` gives (189 − 4) ÷ 12 = 15.4 days, a
+number that does not look wrong. Without the marks: 189 ÷ 8 = 23.6 days.
+
+### A program, grown in steps (slides 10–36)
+
+A typed command starts a program: `python rise.py` makes the shell start
+`python`, which reads the text file `rise.py` from the top and runs it
+line by line; what it prints comes back to the terminal.
+
+A name is put on a value with `=`: the right side is worked out first,
+then the name goes on the result. A list holds values in order; positions
+count from 0, so `year_1959[4]` is May, 318.29 ppm. A line read from a file
+is text: `"315.71"` is six characters, stored as the bytes 33 31 35 2E 37
+31. `line.split(",")` is a method, a function that belongs to the text,
+and cuts the line into 8 texts. `"315.71" + "1"` joins texts into
+`315.711`; `float("315.71") + 1` is the number 316.71; `float("average")`
+stops with `ValueError`. A value has a type: `str`, `float`, `int`.
+
+`count = count + 1` is not an equation: the right side uses the value
+`count` has now, then the name goes on the new value. `for value in
+cells:` runs its indented block once for each item. The room runs that
+loop on five values with three roles (slide 19): the reader, `total` and
+`count`; the totals are 0.31, 0.68, 0.92, 1.23, 1.70 and the count 5, so
+the mean is 1.70 ÷ 5 = 0.34 ppm. On the twelve months of 1959 the running
+totals reach 3791.78, and 3791.78 ÷ 12 = 315.98 ppm; `sum` and `len` give
+the same after `round`. Unrounded, the second running total is
+632.0699999999999 and the mean 315.9816666666667 from the loop,
+315.9816666666666 from `sum`: a float holds the nearest binary fraction,
+and `sum` adds with compensation.
+
+`if value < 0:` runs its block only when the condition is `True`;
+`continue` skips the rest of the loop's block and takes the next item.
+The rule for the mark comes from the file's header, lines 33–35: "Missing
+months have been interpolated, for NOAA data indicated by negative stdev
+and uncertainty. We have no information for SIO data about Ndays, stdv,
+unc so that they are also indicated by negative numbers".
+
+`open` hands a loop one line at a time: 867 lines. Skipping the lines that
+start with `#` leaves 826; `int(parts[0])` then stops on the header with
+`ValueError: invalid literal for int() with base 10: 'year'`; skipping the
+header too leaves 825 rows. January 1974 is line 41 + 1 + 10 + 15 × 12 + 1
+= 233. `rows.append(...)` collects each row as a list of year, monthly
+mean and `sdev`: `825 [1958, 315.71, -9.99] [2026, 429.18, 0.55]`.
+
+825 months in rows of twelve make 68 full rows and 9 left over: `825 //
+12` and `825 % 12`. By calendar year the record is 10 months of 1958, 67
+full years and 11 months of 2026. A script that cuts the list every twelve
+items mixes two years in each piece; `yearly_mean` selects the twelve rows
+of one year instead. `def` names the block and its inputs, `return` hands
+the result back; a year the file lacks ends in `ZeroDivisionError`.
+
+A rate is a difference divided by the time it took. Round numbers first:
+(325 − 316) ppm ÷ 10 years = 0.9 ppm per year. Then (324.62 − 315.98) ÷ 10
+= 0.86 and (427.35 − 401.01) ÷ 10 = 2.63 ppm per year; back through the
+expression, 0.86 × 10 = 8.6 ppm and 2.63 × 10 = 26.3 ppm, the brackets of
+the opening figure. 26.34 ÷ 8.64 = 3.05. Over the whole record: (427.35 −
+315.98) ÷ 66 = 1.69 ppm per year.
+
+### The machine check (slides 35–36)
+
+The question as a student types it: "Python for the rise of CO2 per
+decade", with `co2_mm_mlo.csv` attached. Run on 21 December 2026 in three
+new chats of an assistant that runs Python. All three ran code and read
+825 rows.
+
+| Chat | Imports | What it led with | Decades | Hand numbers |
+|--|--|--|--|--|
+| 1 | NumPy, pandas, Matplotlib | a line fitted to `deseasonalized` inside each calendar decade: 8.10 ppm per decade (1960s) to 26.15 (2020s, 83 months); and the change of the decade means, 4.64 for the 1960s | `(df.year // 10) * 10`: 22 months in the 1950s, 83 in the 2020s | 2015 → 2025: 26.34; 1960 → 1970: 8.77 |
+| 2 | NumPy, pandas, Matplotlib | the same fits, 8.10 and 26.15; the decade means' change, 4.6 and 21.1 | `(d["year"] // 10) * 10`: 22 and 83 months | 8.64 and 26.34 printed as a "rolling check" |
+| 3 | NumPy, `csv` | one line through all 825 months of `deseasonalized`: 16.74 ppm per decade ("about 17"); per-decade fits 8.10 to 26.15 | 1960s to 2020s, the 2020s of 83 months | yearly means 1959 = 315.98, 2025 = 427.35 |
+
+Chat 1, in full: "CO2 at Mauna Loa rose by about 8–9 ppm in the 1960s and
+about 24–26 ppm per decade in the 2010s and 2020s. The rise per decade has
+roughly tripled since 1958." It kept the 196 interpolated months (the
+`average` column has no marks), printed a table per calendar decade
+(months, first and last value, decade mean, the fitted slope, the change
+of the decade mean) and the change of the yearly mean over 1960 → 1970,
+…, 2010 → 2020 and 2015 → 2025 (8.77, 13.08, 15.69, 15.26, 20.39, 24.11,
+26.34 ppm), and saved a figure. Its caveats: the 1950s hold 22 months and
+the 2020s stop at November 2026; the decade means' change runs lower than
+the slope.
+
+Chat 2, in full: "CO2 at Mauna Loa rose about 8 ppm per decade in the
+1960s and about 26 ppm per decade in the 2020s so far. The rise per decade
+has roughly tripled since the 1960s." Its table: 1950s 22 months, slope
+8.78; 1960s 8.10; 1970s 12.38; 1980s 16.06; 1990s 15.75; 2000s 20.39;
+2010s 24.28; 2020s 83 months, 26.15 ppm per decade; then the change of the
+decade means (4.6, 10.6, 14.8, 14.9, 18.2, 21.6, 21.1) and "10-year rise
+starting 1959: 8.64 ppm; starting 2015: 26.34 ppm", with the yearly means
+315.98 and 427.35. It warned that the 1950s and the 2020s are partial
+decades.
+
+Chat 3, in full: "CO2 has risen about 17 ppm per decade on average since
+1958 (linear fit of the deseasonalized monthly series). The rate has
+grown: about 8 ppm/decade in the 1960s, about 16 in the 1980s, about 24 in
+the 2010s and about 26 in the 2020s so far." It added the change of the
+decade means of complete years (10.57, 14.80, 14.93, 18.19, 21.64 ppm),
+left the 2020s out of that table as incomplete, and a "sensitivity" of
+18.84 ppm per decade without the interpolated months. It printed the
+yearly means of 1959 (315.98) and 2025 (427.35).
+
+None read the `#` lines as data (pandas with `comment="#"`, or the lines
+filtered by hand). The machine's numbers are right for what each script
+computed; the scripts chose the decades and the method themselves.
+`// 10 * 10` cuts the record at 1960, 1970, …: the first group holds 22
+months and the last 83, the same kind of error as cutting the list every
+twelve items (slide 29). The check on slide 36: the rows read (825), the
+months in each group (120 for a decade), and one year by hand (3791.78 ÷
+12 = 315.98 ppm for 1959, 5128.19 ÷ 12 = 427.35 ppm for 2025).
+
+### Modules and environments (slides 37–51)
+
+A module is a `.py` file of functions, here `co2.py` with `read_rows` and
+`yearly_mean`; it prints nothing. `import co2` runs it once and gives its
+functions under the name `co2`: `co2.read_rows`. `rise.py` prints `825 8.64
+26.34`; `sdev_mean.py`, the loop with the `if` on the third item of each
+row, prints `629 0.51`, and without the `if` `825 -1.99`, the sheet's
+`AVERAGE`.
+
+With the header test taken out of `co2.py`, `python rise.py` stops with a
+traceback of two frames, read from the last line up: what went wrong
+(`ValueError` on `'year'`), where (`co2.py`, line 9, the `int` call), and
+who called it (`rise.py`, line 3).
+
+`import` looks in three places, in order: the script's own folder, the
+standard library that comes with Python (`math`, `csv`), and the packages
+installed in the environment. A new environment made with
+`conda create -n analysis -c conda-forge python=3.14` holds 23 conda
+packages on Linux (21 December 2026, Python 3.14.11), and among the Python
+packages only pip. A package is files with a name, a version and a list of
+what it needs. uproot, a package of the Scikit-HEP project that reads and
+writes ROOT files without ROOT, is version 5.7.9 on conda-forge and needs
+`awkward`, `cramjam`, `numpy`, `fsspec`, `packaging`, `python-xxhash` and
+`typing_extensions`; added to a Python-only environment on Linux it brings
+21 packages, 29.5 MB to download. conda, the package manager, installs
+packages from a channel; Miniforge is an installer for Python and conda,
+set to the channel conda-forge.
+
+An environment is a folder with its own Python and its own packages.
+`conda activate analysis` puts that folder first on `PATH`, the list of
+folders the shell searches for a command; nothing is copied. `type python`
+then shows the environment's `python`. The machine's first script, run in
+`analysis`, stops at its second line with `ModuleNotFoundError: No module
+named 'numpy'`: it ran in the tool's own sandbox, which had NumPy.
+`conda env export --from-history > environment.yml` writes down what was
+asked for (here `python=3.14` from conda-forge); after deleting its last
+line, `prefix:`, `conda env create -f environment.yml` makes the same
+environment on another laptop.
+
+CMS Open Data record 6004 (`/DoubleMuParked/Run2012B-22Jan2013-v1/AOD`,
+2012, 8 TeV, 29 308 627 events in 2 279 files, 8.65 TB, CC0) names the
+release it was made with, `CMSSW_5_3_7_patch5`, and the release and
+container image to read it, `CMSSW_5_3_32` in
+`cmssw_5_3_32-slc6_amd64_gcc472`. Record 30522
+(`/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD`, 2016, 13
+TeV, 45 235 604 events in 29 files, 42 GB, CC0) was made with
+`CMSSW_10_6_26`, and "their analysis does not require the use of CMSSW or
+CMS open data environments. They can be analysed with common ROOT and
+Python tools." CMS's getting-started page for NanoAOD names the
+Scikit-HEP project, "particularly uproot and awkward". Both records read
+through `opendata.cern.ch/api/records/<id>` on 21 December 2026.
+
+The answer: a folder of five text files, `co2.py`, `rise.py`,
+`sdev_mean.py`, `environment.yml` and the data, rebuilds both numbers with
+one command each. A sheet can work out the rise too; the folder adds which
+lines are read, the rule for the mark and the Python they ran on.
 
 ??? info "For the lecturer"
 
-    Showing the slides offline: `node scripts/serve-local.mjs 8123`, then
-    open `http://localhost:8123/04-command-line-and-files/`.
+    **Props for slide 19:** five cards with 0.31, 0.37, 0.24, 0.31, 0.47;
+    two sheets labelled `total` and `count`; a marker. Three volunteers:
+    the reader, `total`, `count`.
 
-    When time is short, skip the slides of this table. Each one deepens a
-    step; none is needed by a later slide.
+    **Before the lecture:** the environment `analysis` exists on the
+    laptop (`conda create -n analysis -c conda-forge python=3.14`), and
+    the terminal starts in `(base)` for slide 45. The recorded output on
+    that slide's click is the fallback; its paths are Homebrew's
+    Miniforge on a Mac, written from its layout and not yet recorded on
+    the lecturer's laptop: check them once. Press one ▶ (slide 18) before
+    the lecture so that the browser's Python is loaded.
 
-    | Skip if time is short | Slides |
-    |--|--|
-    | Read the Prompt; Commands for Files and Folders; Read an Error Message | 10, 11, 16 |
-    | Line 2, Byte by Byte; Standard Input | 20, 24 |
-    | The Lowest Humidity; Keep Rows by a Condition; Count the Rows per Year and per Day | 26, 28, 30 |
-    | A Point Fits Any Character | 34 |
-    | What One Mark Does to a Mean | 42 |
-    | Activation Changes PATH; The Second Script | 50, 53 |
-    | Check Against the Source; Backups: the 3-2-1 Rule | 56, 59 |
+    **Answer slide, live:** the two commands of slide 50 may be typed from
+    a folder made by the seminar's steps; the recorded card stays.
 
-    Never skip slide 4 (the eight steps), 7 (what the shell does), 15
-    (`Tab`, live), 21 (the count, live), 25 (line 5000, live), 27 (the
-    lowest values of `temp_c`, live), 29 (the 120 rows), 36 (below
-    freezing, one sign at a time), 38 (the rows that fit the pattern), 41
-    (the two means), 47 (a package manager), 49 and 51 (an environment and
-    `environment.yml`), 55 and 58 (checksums), 62 (the script, live), 63
-    (`set -e`) and 65 (the eight steps answered).
+    **Machine check:** run the student's prompt on the room's own chat
+    tools before the lecture and replace the machine row of slide 35 if
+    the answer differs. The same question as a specification, for the
+    seminar: "Write a Python script that uses only the standard library,
+    for the file co2_mm_mlo.csv. Lines that start with # are comments; the
+    next line is the header year,month,decimal date,average,deseasonalized,ndays,sdev,unc.
+    Use the column average (ppm). Negative values in ndays, sdev and unc
+    mean unknown. Compute the mean of each calendar year that has 12
+    months, then the rise from 1959 to 1969 and from 2015 to 2025. Print
+    the number of data rows read and the four yearly means."
 
-- **Predict first.** On a slide with a click, ask the note's **Ask** before
-  clicking: the room says what the line will print, then sees it.
-- **Each section slide names its step**, and each section ends on a card
-  that starts with the step's number and its answer. Point back to slide 4 there.
-- **Installing is not done here.** Slides 8 and 9 show the install lines
-  for both systems; the room installs in Seminar 4.
-- **Two columns only where the systems differ.** A card headed
-  *zsh · Git Bash* is one line for both. On a Mac `wc` and `uniq -c` pad
-  their numbers differently from the slides' Git Bash output; slide 21
-  says so in its note.
-- **The slides carry everything.** Every command is on its slide with its
-  output. The live moments run the same lines in a terminal first; the
-  slide is the record.
-- **Every speaker note has the same form**: **Live** (a line run in the
-  terminal, only on the slides below), **Do** (something done with the
-  room), **Say** (the one point of the slide), **Ask** (a question for the
-  room), **If asked** (the detail kept off the slide), then the minutes.
+    **Skip list, in this order:** slide 8 (2.5 min); slide 29 (2 min; the
+    remainder is a recall); the demo to leave out first, slide 41 (3 min;
+    the room has met a traceback on slide 26). The machine check and the
+    CERN slide stay.
 
-## Live in the lecture
-
-Five moments run in a terminal what their slide shows, because a slide
-cannot show a key being pressed or a line growing. If a line misbehaves, go
-to the slide: it has the output.
-
-**Before the lecture.** On the Mac that drives the projector, unzip
-[`weather_project.zip`](../data/weather_project.zip), open the folder
-`weather-project` in VS Code, open its terminal (zsh) and make the font
-large (`Cmd +` a few times). Shorten the prompt: `PROMPT='%1~ %# '`. Make
-the folders the lines write into: `mkdir -p data/processed results`. Run
-`clear` before each moment. Running the five once beforehand also checks
-the macOS outputs on the slides (the Mac pads `wc`'s numbers).
-
-| Slide | What to type |
-|--|--|
-| 15 | `head -n 2 da`, then `Tab` three times, `Enter`; then `↑` brings the line back |
-| 21 | after the prediction: `wc -l data/raw/weather.csv` |
-| 25 | `head -n 5000 data/raw/weather.csv`, then `↑` and add `| tail -n 1` |
-| 27 | `cut -d, -f2 data/raw/weather.csv | head -n 3`; with `↑` put `tail -n +2 data/raw/weather.csv |` in front and `| sort -n` before `head`; then `sort -t, -k2,2n data/raw/weather.csv | head -n 3` |
-| 62 | In VS Code, a new file `scripts/rebuild.sh` with the five lines below; then `chmod +x scripts/rebuild.sh`, `rm -r data/processed results`, `./scripts/rebuild.sh`, `tail -n 1 results/temp_c.txt` |
-| 57, optional | `shasum -a 256 data/raw/* > data/checksums.txt`; change `6,3` to `6,4` in `daily_export.csv` and save; `shasum -a 256 -c data/checksums.txt`. Change it back and save |
-
-The file of slide 62 (slide 63 then adds `set -e` as line 2):
-
-```text
-#!/usr/bin/env bash
-mkdir -p data/processed results
-grep -v ',-999,' data/raw/weather.csv > data/processed/weather_valid.csv
-python scripts/clean_export.py data/raw/daily_export.csv data/processed/daily.csv
-python scripts/column_stats.py data/processed/weather_valid.csv temp_c > results/temp_c.txt
-```
-
-It needs `python` in the terminal: Miniforge's `base` after `conda init zsh`,
-or the environment `weather` after `conda activate weather`.
+    **A Business School block:** the front, Part 1 and slides 10–24 stand
+    alone as "a spreadsheet, a script, and reading code value by value"
+    (53 min); slides 42–48 stand alone after slide 11 as "packages and
+    environments" (14.5 min).
 
 ## Check yourself
 
-No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 67–79: twelve quiz slides for students to try afterwards. The same
-questions, with their answers:
-
-1. The terminal is in `weather-project/results`. Which path names the raw
-   weather file on every laptop?
-   *`../data/raw/weather.csv`. Two points go up one level, from `results` to
-   `weather-project`, and from there the path goes down into `data` and
-   `raw`. A path that starts with `/` starts at the top of the disk, and `~`
-   is the home folder.*
-2. `head -n 3 data/raw/wether.csv > results/out.txt` runs. The file name
-   has a typo. What happens?
-   *The error is printed on the screen, and `out.txt` is an empty file. The
-   error goes to standard error, which still reaches the screen; `>`
-   writes only standard output, and it makes or empties its file before the
-   program runs.*
-3. `notes.txt` has five lines. Then `echo done > notes.txt` and
-   `echo checked >> notes.txt` run. How many bytes does it have?
-   *13, in zsh and in Git Bash alike. A single `>` empties the file first,
-   and `>>` adds a second line. The letters are 4 + 7 = 11, and `echo` ends
-   each line with LF, one byte.*
-4. `cut -d, -f3 weather.csv | sort | head -n 1` prints 100 as the lowest
-   humidity. Why?
-   *Without `-n`, `sort` compares text character by character, and `1`
-   comes before `3`. `sort -n` compares numbers and puts 34 first.*
-5. In zsh, `grep -cE ,-[0-9]+\.[0-9], weather.csv` stops with
-   `no matches found`. Why?
-   *The shell reads `[0-9]` as a pattern for file names before `grep` runs,
-   and no file fits. bash passes it on but drops the backslash, and the
-   count comes out wrong (22 472). In single quotes every character reaches
-   `grep` unchanged.*
-6. A file has the four lines `2025-10-01,6.3`, `2025-10-06,10.4`,
-   `date,temp_c` and `7;2025-10-07;9,2`. Which lines does the pattern
-   `^[0-9-]+,[0-9]+\.[0-9]$` find?
-   *The first two: a whole line of digits and minus signs, a comma, a
-   number, a point and one digit. The header has letters, and the line with
-   semicolons has a semicolon where only digits and minus signs may stand.*
-7. A column has 1000 rows. Ten hold the mark −999 for a missing value, and
-   the other 990 have the mean 2.0. What is the mean of all 1000 values?
-   *(1980 − 9990) / 1000 = −8.01. One row in a hundred gives the mean the
-   wrong sign. The marked rows are taken out first.*
-8. `PATH` lists `/opt/a/bin` before `/opt/b/bin`. Both hold a program named
-   `python`, 3.12 in a and 3.14 in b. What does `python --version` print?
-   *Python 3.12. The shell goes through `PATH` in order and runs the first
-   program of that name it finds; a newer version further down is never
-   reached.*
-9. A colleague receives the project folder with `environment.yml`, which
-   lists `python=3.14` and `numpy=2.5.4`. Which lines give them the same
-   environment?
-   *`conda env create -f environment.yml`, then `conda activate weather`.
-   The file names the channel and the packages, and `numpy=2.5.4` pins the
-   version. A copied environment folder holds the paths of the other
-   laptop, and `base` is shared by every project.*
-10. `results/temp_c.txt`, written by `python scripts/column_stats.py … >
-    results/temp_c.txt`, has 113 bytes on a Mac and 119 on Windows. What
-    follows?
-    *The same six lines, with LF on the Mac and CRLF on Windows: 119 − 113
-    = 6, one byte per line. The checksums differ, the mean does not. The
-    README names such a file by what it says.*
-11. A project is kept on a laptop, in a second folder on the same laptop, and
-    on a USB stick in the laptop bag. Which part of the 3-2-1 rule is not met?
-    *The 1: no copy is in another place. One theft or one fire takes all
-    three.*
-12. `rebuild.sh` has no `set -e`. Its `python` line for the export fails;
-    the last line works. What does `echo $?` print after the script?
-    *0. Without `set -e` a script runs every line, and its exit status is
-    that of its last line. With `set -e` it stops at the failing line and
-    reports 1.*
+1. 825: `AVERAGE` counts every cell, the marks too.
+2. The text `315.711`.
+3. `count` = 2, `total` = 0.68.
+4. 2.63 ppm per year.
+5. The last line.
+6. The folder of the environment is now first on `PATH`.
 
 ## Paired seminar
 
-[Seminar 4](../seminars/seminar_04.md) installs Git and Miniforge with a
-package manager, then runs the lecture's commands on a public file, the
-daily record of the Vilnius weather station since 1881 (NOAA's GHCN-Daily),
-fetched with `curl`: `head`, `wc`, `cut`, `sort`, `uniq -c`, `grep`, `awk`,
-and a script with a loop and `set -e` whose second run gives the same
-checksum. Pairs, with any tools and an LLM, then answer with the shell
-alone whether Vilnius has fewer frost days a year than in 1961–1990: 135.7
-then, about 124 to 126 in 1991–2020, not the 93.5 that counting lines
-gives, because since 2010 the file has the lowest temperature for one day
-in three.
-
-## Slides that left the deck
-
-On 13 October 2026, after the lecture was given, the deck was rebuilt
-around one question, "is 7.16 right?", in eight steps. The course's shells
-became zsh on macOS and Git Bash on Windows, so each command is one line
-for both, and two columns appear only where the systems differ. The
-one-command slides that Lecture 03 already taught became one table. Out
-went the step-by-step clicking (opening a terminal in VS Code, the Find box
-of VS Code), PowerShell 7 and its install, `chsh`, capture groups, and from
-the old section *Tools & Environments* the shell settings (an alias and a
-prompt, the start-up files, Oh My Zsh) and what `conda init` writes.
-Package managers stayed, as a section of their own; the conda environment
-is three slides. New: what the shell does with a line, variables, the two
-output streams, line 5000 by arithmetic, `awk` as a filter and for the
-mean, quotes and the shell, a pattern built one sign at a time, a formula for what a mark does to a mean, exit status, and a
-script as a record. Later the same day the regular-expression
-section was made easier to follow: the forms of the lines (`sed`) and the
-full-row pattern were parked, and the section ends on a short pattern for
-the temperature. The removed slides are in
-`lectures/content/parked/04_cut_slides.md`, each with a note
-saying where it stood.
-
-Later on 13 October the deck was made to read as a lecture: outputs behind
-a click, so the room predicts first, and Shiki magic moves where a line
-grows (the session of `cd`, line 5000, the coldest hour filter by filter,
-the counts per year and day, the frost pattern sign by sign, the `awk`
-mean, `rebuild.sh` line by line, exit status and `set -e`). Runs of
-one-command slides became one slide each. Step 8 was cut to the README,
-the script, `set -e` and a second run. Python is left to Lecture 05: the
-slide that read `column_stats.py` as a text file is parked, with the slide
-on `type` and help and the table of where the answers about 7.16 are
-written. New: one line in bytes with `xxd`, standard input, and
-activation as a change of `PATH`.
-
-## Take-aways
-
-- A typed command is a step that can be kept: in the README, in a script,
-  for the next file.
-- The terminal is the window, the shell reads the line, a program does the
-  work. The course's shells are zsh on macOS and Git Bash on Windows, and
-  almost every line runs in both unchanged.
-- The shell splits a line at spaces and replaces `$names`, `~` and `*`
-  before the program runs; a pattern goes in single quotes.
-- A path that starts at the project folder works on every laptop.
-- `>` writes standard output and empties its file first; errors go to
-  standard error. A pipe passes one program's output to the next.
-- A count derived from the calendar checks a file; the two ends of a sorted
-  column show its wrong values. In `weather.csv` they show −999, the mark of
-  120 hours without a temperature.
-- A regular expression describes a kind of text. Build it a piece at a
-  time and check each piece by its count.
-- A mark for a missing value written as a number is counted as one: 120
-  rows of 87 672 move a ten-year mean from 7.16 to 5.78 °C, and one row
-  moves the second decimal.
-- A package is files, a name, a version and its dependencies, from a
-  repository. A package manager installs it with a line that can be kept:
-  Homebrew or `winget` for programs, `conda` for Python packages in one
-  environment. The shell finds a program in the folders of `PATH`, in
-  order.
-- Two files with the same SHA-256 are the same, byte for byte. A file
-  written by Python's `print` has other bytes on Windows; name it by what
-  it says.
-- A script is the check written down in order. It runs again with one
-  line, and with `set -e` it ends at the first error and reports it in its
-  exit status.
+[Seminar 4 · Python](../seminars/seminar_04.md): Miniforge and the
+environment `analysis`; the CO₂ file counted and averaged with and without
+its mark; a module used by three scripts; the lecture's prompt run in
+`analysis`; `environment.yml` made into a copy of the environment; then a
+problem on NSIDC's December sea-ice extent of the Arctic.

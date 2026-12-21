@@ -1205,10 +1205,10 @@ class: live
 
 ```text
 (base) $ type python
-python is /Users/smilte/miniforge3/bin/python
+python is …/miniforge/base/bin/python
 (base) $ conda activate analysis
 (analysis) $ type python
-python is /Users/smilte/miniforge3/envs/analysis/bin/python
+python is …/miniforge/base/envs/analysis/bin/python
 ```
 
 </div>
@@ -1218,7 +1218,7 @@ python is /Users/smilte/miniforge3/envs/analysis/bin/python
 <!--
 **Live:** in a terminal, `type python`, `conda activate analysis`, `type python`: the prompt changes from `(base)` to `(analysis)`. The card on the click is the fallback.
 **Ask:** which `python` answers after activation?
-**Say:** nothing is copied; one list changes order. In Git Bash the path ends in `envs/analysis/python`.
+**Say:** nothing is copied; one list changes order. `…` is `/opt/homebrew/Caskroom` on a Mac with Homebrew; in Git Bash the path is `/c/Users/<you>/miniforge3/envs/analysis/python`.
 (~3 min)
 -->
 
