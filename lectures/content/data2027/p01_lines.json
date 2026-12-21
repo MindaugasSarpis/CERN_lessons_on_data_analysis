@@ -1,0 +1,46 @@
+{
+ "1915-07-31": {
+  "bytes_with_line_end": 124,
+  "chars": 123,
+  "checksum_last_byte": 215,
+  "checksum_last_byte_hex": "D7",
+  "line_end_hex": "0A",
+  "line_number": 12191,
+  "offset_of_line_hex": "00152DDA",
+  "sum_chars": 5837,
+  "sum_hex_bytes": "16 D7",
+  "sum_with_line_end": 5847,
+  "text": "\"LH000026730\",\"1915-07-31\",\"54.6331\",\"25.1\",\"156.0\",\"VILNIUS, LH\",\"    7\",\",,r\",,,\"  204\",\",,E\",\"   95\",\",,E\",\"  159\",\",,r\"",
+  "tmax_field": {
+   "bytes": "22 20 20 32 30 34 22",
+   "first_char": 83,
+   "last_char": 89,
+   "offset_hex": "00152E2C",
+   "text": "\"  204\""
+  }
+ },
+ "2025-07-02": {
+  "bytes_with_line_end": 113,
+  "chars": 112,
+  "checksum_last_byte": 22,
+  "checksum_last_byte_hex": "16",
+  "line_end_hex": "0A",
+  "line_number": 50989,
+  "offset_of_line_hex": "005D4A03",
+  "sum_chars": 5388,
+  "sum_hex_bytes": "15 16",
+  "sum_with_line_end": 5398,
+  "text": "\"LH000026730\",\"2025-07-02\",\"54.6331\",\"25.1\",\"156.0\",\"VILNIUS, LH\",,,,,\"  273\",\",,S\",\"  126\",\",,S\",\"  208\",\"H,,S\"",
+  "tmax_field": {
+   "bytes": "22 20 20 32 37 33 22",
+   "first_char": 71,
+   "last_char": 77,
+   "offset_hex": "005D4A49",
+   "text": "\"  273\""
+  }
+ },
+ "fetched": "2026-12-17",
+ "rule": "the line end 0A is a cell and is in the sum",
+ "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071",
+ "source": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv"
+}

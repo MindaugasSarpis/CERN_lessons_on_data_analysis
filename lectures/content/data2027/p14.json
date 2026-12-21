@@ -2780,6 +2780,221 @@
    0.692324
   ]
  },
+ "sk_deeptree_test_score": {
+  "how": "the same, test rows",
+  "unit": "share",
+  "value": 0.76423
+ },
+ "sk_deeptree_train_score": {
+  "how": "DecisionTreeClassifier(random_state=0), training rows",
+  "unit": "share",
+  "value": 1.0
+ },
+ "sk_dummy_test_score": {
+  "how": "DummyClassifier(most_frequent) on the test rows",
+  "unit": "share",
+  "value": 0.65975
+ },
+ "sk_hgb30_kept_by_weight": {
+  "how": "rows the boosted trees keep, summed by Weight",
+  "unit": "collisions",
+  "value": {
+   "background": 3371.9452,
+   "purity_rows": 0.78777105,
+   "purity_weighted": 0.016851986,
+   "signal": 57.797985
+  }
+ },
+ "sk_hgb30_test": {
+  "how": "HistGradientBoostingClassifier(random_state=0), 30 columns",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 59349,
+   "confusion_matrix": [
+    [
+     59349,
+     6626
+    ],
+    [
+     9430,
+     24595
+    ]
+   ],
+   "false_alarms": 6626,
+   "right": 83944,
+   "score": 0.83944,
+   "signal_kept": 24595,
+   "signal_lost": 9430
+  }
+ },
+ "sk_hgb31_test": {
+  "how": "the same with Weight",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 65975,
+   "confusion_matrix": [
+    [
+     65975,
+     0
+    ],
+    [
+     0,
+     34025
+    ]
+   ],
+   "false_alarms": 0,
+   "right": 100000,
+   "score": 1.0,
+   "signal_kept": 34025,
+   "signal_lost": 0
+  }
+ },
+ "sk_lr30_proba_cuts": {
+  "how": "predict_proba > cut on the test rows",
+  "unit": "",
+  "value": {
+   "0.3": {
+    "accuracy": 0.71625,
+    "background_rejected": 43438,
+    "efficiency": 0.82842028,
+    "false_alarm_rate": 0.34159909,
+    "false_alarms": 22537,
+    "purity": 0.55569356,
+    "right": 71625,
+    "rows": 100000,
+    "signal_kept": 28187,
+    "signal_lost": 5838
+   },
+   "0.5": {
+    "accuracy": 0.75059,
+    "background_rejected": 56834,
+    "efficiency": 0.53563556,
+    "false_alarm_rate": 0.13855248,
+    "false_alarms": 9141,
+    "purity": 0.66597237,
+    "right": 75059,
+    "rows": 100000,
+    "signal_kept": 18225,
+    "signal_lost": 15800
+   },
+   "0.7": {
+    "accuracy": 0.70817,
+    "background_rejected": 63805,
+    "efficiency": 0.20608376,
+    "false_alarm_rate": 0.032891247,
+    "false_alarms": 2170,
+    "purity": 0.76366805,
+    "right": 70817,
+    "rows": 100000,
+    "signal_kept": 7012,
+    "signal_lost": 27013
+   }
+  }
+ },
+ "sk_lr30_test": {
+  "how": "StandardScaler + LogisticRegression(max_iter=500), 30 columns, test rows",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 56834,
+   "confusion_matrix": [
+    [
+     56834,
+     9141
+    ],
+    [
+     15800,
+     18225
+    ]
+   ],
+   "false_alarms": 9141,
+   "right": 75059,
+   "score": 0.75059,
+   "signal_kept": 18225,
+   "signal_lost": 15800
+  }
+ },
+ "sk_lr31_test": {
+  "how": "the same with Weight",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 65644,
+   "confusion_matrix": [
+    [
+     65644,
+     331
+    ],
+    [
+     6,
+     34019
+    ]
+   ],
+   "false_alarms": 331,
+   "right": 99663,
+   "score": 0.99663,
+   "signal_kept": 34019,
+   "signal_lost": 6
+  }
+ },
+ "sk_rf_test_score": {
+  "how": "the same, test rows",
+  "unit": "share",
+  "value": 0.83709
+ },
+ "sk_rf_train_score": {
+  "how": "RandomForestClassifier(100, random_state=0), training rows",
+  "unit": "share",
+  "value": 0.999992
+ },
+ "sk_split_mean": {
+  "how": "",
+  "unit": "share",
+  "value": 0.84193024
+ },
+ "sk_split_pm": {
+  "how": "sqrt(n)/N, sqrt(1 - share), their product, at the mean share",
+  "unit": "share",
+  "value": [
+   0.0022682071,
+   0.39757988,
+   0.0009017935
+  ]
+ },
+ "sk_split_s": {
+  "how": "s (ddof 1) of the five",
+  "unit": "share",
+  "value": 0.00074491879
+ },
+ "sk_split_scores": {
+  "how": "train_test_split seeds 0-4, test_size 0.2, all rows, boosted trees",
+  "unit": "share",
+  "value": [
+   0.84291284,
+   0.84190458,
+   0.842149,
+   0.84083521,
+   0.84184958
+  ]
+ },
+ "sk_split_test_rows": {
+  "how": "test rows of each split",
+  "unit": "rows",
+  "value": 163648
+ },
+ "sk_tree1_weight_test_score": {
+  "how": "DecisionTreeClassifier(max_depth=1) on Weight alone",
+  "unit": "share",
+  "value": 1.0
+ },
+ "sk_tree1_weight_threshold": {
+  "how": "its cut (Weight <= threshold: left node)",
+  "unit": "",
+  "value": 0.012626722
+ },
+ "sklearn_version": {
+  "how": "scikit-learn used for the seminar numbers",
+  "unit": "",
+  "value": "1.9.1"
+ },
  "test_baseline_background_right": {
   "how": "always background, test rows",
   "unit": "rows",

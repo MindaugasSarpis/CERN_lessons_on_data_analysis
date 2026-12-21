@@ -1,0 +1,229 @@
+{
+ "column": "TMAX",
+ "days": 31,
+ "days_measured": 26,
+ "entries": [
+  {
+   "day": 1,
+   "tavg": 165,
+   "tavg_attributes": "H,,S",
+   "tmax": 218,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 2,
+   "tavg": 208,
+   "tavg_attributes": "H,,S",
+   "tmax": 273,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 3,
+   "tavg": 235,
+   "tavg_attributes": "H,,S",
+   "tmax": null,
+   "tmax_attributes": null
+  },
+  {
+   "day": 4,
+   "tavg": 171,
+   "tavg_attributes": "H,,S",
+   "tmax": 229,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 5,
+   "tavg": 161,
+   "tavg_attributes": "H,,S",
+   "tmax": 219,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 6,
+   "tavg": 210,
+   "tavg_attributes": "H,,S",
+   "tmax": 278,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 7,
+   "tavg": 208,
+   "tavg_attributes": "H,,S",
+   "tmax": 280,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 8,
+   "tavg": 197,
+   "tavg_attributes": "H,,S",
+   "tmax": 248,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 9,
+   "tavg": 160,
+   "tavg_attributes": "H,,S",
+   "tmax": null,
+   "tmax_attributes": null
+  },
+  {
+   "day": 10,
+   "tavg": 159,
+   "tavg_attributes": "H,,S",
+   "tmax": null,
+   "tmax_attributes": null
+  },
+  {
+   "day": 11,
+   "tavg": 165,
+   "tavg_attributes": "H,,S",
+   "tmax": 202,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 12,
+   "tavg": 189,
+   "tavg_attributes": "H,,S",
+   "tmax": 248,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 13,
+   "tavg": 201,
+   "tavg_attributes": "H,,S",
+   "tmax": 265,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 14,
+   "tavg": 189,
+   "tavg_attributes": "H,,S",
+   "tmax": null,
+   "tmax_attributes": null
+  },
+  {
+   "day": 15,
+   "tavg": 182,
+   "tavg_attributes": "H,,S",
+   "tmax": 262,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 16,
+   "tavg": 186,
+   "tavg_attributes": "H,,S",
+   "tmax": 253,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 17,
+   "tavg": 181,
+   "tavg_attributes": "H,,S",
+   "tmax": 233,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 18,
+   "tavg": 192,
+   "tavg_attributes": "H,,S",
+   "tmax": 264,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 19,
+   "tavg": 209,
+   "tavg_attributes": "H,,S",
+   "tmax": 258,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 20,
+   "tavg": 199,
+   "tavg_attributes": "H,,S",
+   "tmax": 249,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 21,
+   "tavg": 204,
+   "tavg_attributes": "H,,S",
+   "tmax": 259,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 22,
+   "tavg": 213,
+   "tavg_attributes": "H,,S",
+   "tmax": 282,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 23,
+   "tavg": 191,
+   "tavg_attributes": "H,,S",
+   "tmax": 226,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 24,
+   "tavg": 182,
+   "tavg_attributes": "H,,S",
+   "tmax": 257,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 25,
+   "tavg": 186,
+   "tavg_attributes": "H,,S",
+   "tmax": 254,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 26,
+   "tavg": 194,
+   "tavg_attributes": "H,,S",
+   "tmax": 256,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 27,
+   "tavg": 202,
+   "tavg_attributes": "H,,S",
+   "tmax": 270,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 28,
+   "tavg": 203,
+   "tavg_attributes": "H,,S",
+   "tmax": 245,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 29,
+   "tavg": 199,
+   "tavg_attributes": "H,,S",
+   "tmax": 230,
+   "tmax_attributes": ",,S"
+  },
+  {
+   "day": 30,
+   "tavg": 169,
+   "tavg_attributes": "H,,S",
+   "tmax": null,
+   "tmax_attributes": null
+  },
+  {
+   "day": 31,
+   "tavg": 142,
+   "tavg_attributes": "H,,S",
+   "tmax": 170,
+   "tmax_attributes": ",,S"
+  }
+ ],
+ "fetched": "2026-12-17",
+ "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071",
+ "source": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv",
+ "sum": 6428,
+ "unit": "tenths of °C"
+}

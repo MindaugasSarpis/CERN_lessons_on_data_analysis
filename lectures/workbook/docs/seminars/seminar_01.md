@@ -1,59 +1,63 @@
 # Seminar 1 · Data
 
-**Paired lecture:** 02 Introduction to Data · **Format:** a showcase, then a problem, in class
+**Paired lecture:** 01 Information and Data · **Format:** a showcase, then a problem, in class
 
 <!-- ~120 min: the length pnpm timing:check reads -->
 
-**Today's question:** How many days are missing from the daily record of the Vilnius weather station, 1881 to 2025, and where does one gap lie?
+**Today's question:** do NOAA's daily record and the State Data Agency's table give the same July for Vilnius?
 
-Part 1 is the room's first VS Code and Markdown, one small step at a time;
-the lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
-Everything happens in VS Code and a web browser: no terminal today. In the
-blocks stands the text to type, or what appears on the screen.
+The lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
+Everything happens in VS Code, a browser and an LLM chat: no terminal and
+no Python today. In the blocks stands the text to type, or what appears on
+the screen.
 
-**If time runs short:** leave out section 9 (the CO₂ file); Part 3 asks the same of another file.
+**If time runs short:** leave out section 4 (the two encodings); its keys are on the editor card.
 
 ??? info "Before the session"
-    - **Room:** internet, and laptops on which students can install programs.
-    - **No file is handed out.** One short file is typed from this page; the
-      others are saved from their public addresses with the browser:
-        - a week of the hourly weather of Vilnius from a weather model:
-          Open-Meteo's historical weather API, CC BY 4.0, "Weather data by
-          Open-Meteo.com" (4 kB);
-        - a day of hourly observations at the Vilnius station: the Meteo LT
-          API of the Lithuanian Hydrometeorological Service (LHMT),
-          CC BY-SA 4.0, the service to be named as the source (7 kB);
-        - the monthly CO₂ at Mauna Loa: NOAA Global Monitoring Laboratory,
-          free to use, credit asked (39 kB);
+    - **Room:** internet, and laptops on which students can install
+      programs. A pair whose laptop cannot install shares a neighbour's
+      screen and installs in the break.
+    - **No file is handed out.** One short file is typed from this page;
+      the other is saved from its public address with the browser:
         - the daily record of the Vilnius station since 1881: NOAA National
-          Centers for Environmental Information (NCEI), GHCN-Daily, free to
-          use; cite Menne et al. (2012), doi:10.7289/V5D21VHZ (6.1 MB).
-    - **The numbers** on this page come from runs on 10 November 2026. The
-      CO₂ file gains a month every month; GHCN-Daily is processed again
-      every day, so a count or a flag in it can change.
+          Centers for Environmental Information (NCEI), GHCN-Daily, station
+          `LH000026730`; no licence named, not CC0; cite Menne et al.
+          (2012), doi:10.7289/V5D21VHZ, with the date of access (6.1 MB).
+          It stays in `data/raw` and is not put online.
+        - the State Data Agency's mean temperatures (Valstybės duomenų
+          agentūra, Official Statistics Portal, indicator `S2R003`,
+          "Vidutinė temperatūra": eight towns, July, January and the year,
+          1990 and 1995–2023, last updated 21 June 2024). Its values are
+          typed from this page; the source is named in the README. Read the
+          portal's terms of use before the session (not found on
+          21 December 2026).
+    - **The numbers** on this page come from the copy of NOAA's file of
+      17 December 2026 and from runs on 21 December 2026. NOAA rewrites the
+      file; a line number or a count can change.
+    - **An LLM chat:** any free one that takes a file. The lecturer's chat
+      should run code; try the question once before the session.
     - **Keys** are written for Windows, macOS in brackets.
 
 ---
 
-## Part 1 · VS Code and the README { #part-1 }
+## Part 1 · Set up { #part-1 }
 
-<!-- 0:00 to 0:34: the room's first VS Code, so longer than the 15 minutes of a later Part 1 -->
+<!-- 0:00 · 15 min -->
 
-VS Code, a folder for the project, and its first file: the README.
+VS Code, its Hex Editor, and an empty project folder.
 
-### 1. Install VS Code { #install }
+### 1. Install VS Code and the Hex Editor { #install }
 
-<!-- 0:00 · 8 min -->
+VS Code is a free editor for text, the same on Windows, macOS and Linux;
+the Hex Editor shows the bytes of a file.
 
-VS Code is a free editor for text, the same on Windows, macOS and Linux.
-
-1. Open the address in a browser, click **Download** for your system.
+1. Open the address in a browser, click **Download** for your system,
+   install it and start it. Close the **Chat** panel on the right if it is
+   open.
 
     ```text
     code.visualstudio.com
     ```
-
-2. Install it.
 
     === "macOS"
 
@@ -62,715 +66,489 @@ VS Code is a free editor for text, the same on Windows, macOS and Linux.
 
     === "Windows"
 
-        Run the installer and keep every default.
+        Run the **User Installer** and keep every default; it needs no
+        administrator password.
 
-3. Start VS Code. Close the **Chat** panel on the right if it is open.
+2. Open the Extensions view: `Ctrl+Shift+X` (macOS `Cmd+Shift+X`). Search
+   for the text below and install **Hex Editor** by **Microsoft** (the
+   publisher under the name).
 
-**Check:** a window with a **Welcome** tab.
+    ```text
+    hex editor
+    ```
 
-!!! warning "Windows asks for an administrator password"
-    Take the **User Installer** on the download page. It needs none.
+**Check:** **Hex Editor** is listed as installed.
 
----
+### 2. Make the project folder { #folder }
 
-### 2. Make and open the project folder { #open-folder }
-
-<!-- 0:08 · 4 min -->
-
-VS Code works on a folder: one project, one folder.
+One project, one folder; the files as they arrived go into `data/raw`.
 
 1. **File** > **Open Folder...**, go to your home folder (the one with your
    user name), click **New Folder** in the dialog and type the name.
 
     ```text
-    weather-s01
+    vilnius-s01
     ```
 
-2. Select `weather-s01`, click **Open** (Windows **Select Folder**), and
-   answer **Yes, I trust the authors**.
-
-**Check:** `WEATHER-S01` at the top of the Side Bar, nothing under it.
-
----
-
-### 3. Name the five regions, try three keys { #interface }
-
-<!-- 0:12 · 5 min -->
-
-The rest of the course calls the parts of the window by these names.
-
-1. Point at each region and name it.
-
-    | | Region | Holds |
-    |--|--|--|
-    | 1 | **Activity Bar** | the icons on the far left |
-    | 2 | **Side Bar** | the files: the **Explorer** |
-    | 3 | **Editor** | the open files, one tab each |
-    | 4 | **Panel** | hidden today; the terminal, from Seminar 4 |
-    | 5 | **Status Bar** | the line at the bottom: facts about the open file |
-
-2. Hide the Side Bar and bring it back: `Ctrl+B` (macOS `Cmd+B`), twice.
-3. Open the **Command Palette**: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`). Type:
-
-    ```text
-    color theme
-    ```
-
-    Pick a theme with the arrow keys and `Enter`.
-
-4. Make the text larger and smaller: `Ctrl+=` and `Ctrl+-` (macOS `Cmd`).
-
-**Check:** everyone can name region 5.
-
----
-
-### 4. Make the four folders and the README { #folders }
-
-<!-- 0:17 · 5 min -->
-
-Files as they arrived are kept apart from everything made from them.
-
-1. Move the mouse over the Side Bar; click the **New Folder** icon. Type:
+2. Select it, click **Open** (Windows **Select Folder**), answer **Yes, I
+   trust the authors**.
+3. Move the mouse over the Side Bar, click the **New Folder** icon, type
+   the path. The `/` makes both folders at once.
 
     ```text
     data/raw
     ```
 
-    The `/` makes both folders at once.
-
-2. Three more folders, one at a time: click the empty area under the
-   folders, then the **New Folder** icon, and type the name.
-
-    ```text
-    data/processed
-    scripts
-    results
-    ```
-
-3. Click the empty area, then the **New File** icon. Type the name; the
-   Explorer then shows the whole tree.
-
-    ```text
-    README.md
-    ```
-
-    ```text
-    WEATHER-S01
-      data
-        processed
-        raw
-      results
-      scripts
-      README.md
-    ```
-
-**Check:** `data` holds `processed` and `raw`; `results`, `scripts` and
-`README.md` stand beside `data`.
-
-!!! warning "A new folder lands inside the selected folder"
-    Drag it onto the empty area of the Side Bar.
+**Check:** `VILNIUS-S01` at the top of the Side Bar, `data` with `raw` inside it.
 
 ---
 
-### 5. Markdown and its preview { #markdown }
+## Part 2 · Showcase { #part-2 }
 
-<!-- 0:22 · 8 min -->
+The lecturer runs these; the room watches or does the same. A file with an
+address: right-click the link > **Save Link As...** (Safari: **Download
+Linked File As...**), go to `vilnius-s01` > `data` > `raw`, keep the name,
+**Save**.
 
-Markdown is plain text with a few signs for structure; `README.md` is the first file anyone opens.
+### 3. The lecture's file by line and by byte, and its question asked of an LLM { #file }
 
-1. In `README.md`, type:
+<!-- 0:15 · 15 min -->
+
+A file is bytes plus a rule kept elsewhere; a chat's answer is checked against both.
+
+1. Save [the station's file](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv)
+   (NOAA NCEI, GHCN-Daily; cite Menne et al. (2012), doi:10.7289/V5D21VHZ)
+   into `data/raw` and click it. Go to the end: `Ctrl+End` (macOS
+   `Cmd+↓`). The Status Bar:
 
     ```text
-    # Weather of Vilnius
-
-    Open data about the weather of Vilnius, saved from public services, and
-    what each file says.
+    Ln 51043, Col 1
     ```
 
-2. A dot on the tab means *not saved*. Save with `Ctrl+S` (macOS `Cmd+S`):
-   the dot goes. Then switch on **File** > **Auto Save**: from now on every
-   change is saved.
-3. Open the preview beside the text: `Ctrl+K`, release, then `V` (macOS
-   `Cmd+K`, then `V`).
-4. Under the paragraph, add a section with a table. Without the second
-   line, `|--|--|`, the preview shows text with `|` signs, not a table.
+    51 043 − 1 (the empty line after the last line end) − 1 (the line of
+    column names) = 51 041 rows, one per day.
+
+2. Go to a line by its number: `Ctrl+G`, then type the number.
 
     ```text
-    ## Folders
+    12191
+    ```
 
-    | Folder | What goes in |
-    |--|--|
-    | `data/raw` | files as they arrived, never edited |
-    | `data/processed` | files made from `data/raw` |
-    | `scripts` | programs |
-    | `results` | numbers and figures the programs produce |
+    ```text
+    "LH000026730","1915-07-31","54.6331","25.1","156.0","VILNIUS, LH","    7",",,r",,,"  204",",,E","   95",",,E","  159",",,r"
+    ```
+
+3. Right-click the file in the Side Bar > **Open With...** > **Hex
+   Editor**. Find by text: `Ctrl+F` (macOS `Cmd+F`), type `1915-07-31`.
+   A few bytes further on, the `TMAX` field `"  204"`:
+
+    ```text
+    00152E20  20 37 22 2C 22 2C 2C 72 22 2C 2C 2C 22 20 20 32   7",",,r",,,"  2
+    00152E30  30 34 22 2C 22 2C 2C 45 22 2C 22 20 20 20 39 35  04",",,E","   95
+    ```
+
+    `22 20 20 32 30 34 22`: a quote, two spaces, the characters `2` `0`
+    `4`, a quote. That this is 20.4 °C is written only in NOAA's
+    [readme](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt),
+    section III: "TMAX = Maximum temperature (tenths of degrees C)". (The
+    offset on the left changes when NOAA rewrites the file; the text does
+    not.)
+
+4. Ask the lecture's question in a new chat, the file attached, typed as a
+   student would:
+
+    ```text
+    What was the mean maximum temperature in July 2025?
+    ```
+
+    **If the chat does not take a 6.1 MB file:** in VS Code search for
+    `"2025-07-` (with the quote mark), select the 31 lines it finds, and
+    paste them into the chat under the file's first line. The 32 lines are
+    folded below.
+
+    ??? note "The 32 lines: the column names and July 2025"
+        ```text
+        "STATION","DATE","LATITUDE","LONGITUDE","ELEVATION","NAME","PRCP","PRCP_ATTRIBUTES","SNWD","SNWD_ATTRIBUTES","TMAX","TMAX_ATTRIBUTES","TMIN","TMIN_ATTRIBUTES","TAVG","TAVG_ATTRIBUTES"
+        "LH000026730","2025-07-01","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  218",",,S",,,"  165","H,,S"
+        "LH000026730","2025-07-02","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  273",",,S","  126",",,S","  208","H,,S"
+        "LH000026730","2025-07-03","54.6331","25.1","156.0","VILNIUS, LH",,,,,,,"  127",",,S","  235","H,,S"
+        "LH000026730","2025-07-04","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  229",",,S",,,"  171","H,,S"
+        "LH000026730","2025-07-05","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  219",",,S",,,"  161","H,,S"
+        "LH000026730","2025-07-06","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  278",",,S","  148",",,S","  210","H,,S"
+        "LH000026730","2025-07-07","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  280",",,S",,,"  208","H,,S"
+        "LH000026730","2025-07-08","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  248",",,S","  159",",,S","  197","H,,S"
+        "LH000026730","2025-07-09","54.6331","25.1","156.0","VILNIUS, LH","  384","B,,S",,,,,,,"  160","H,,S"
+        "LH000026730","2025-07-10","54.6331","25.1","156.0","VILNIUS, LH","   79","B,,S",,,,,"  144",",,S","  159","H,,S"
+        "LH000026730","2025-07-11","54.6331","25.1","156.0","VILNIUS, LH","    3","B,,S",,,"  202",",,S",,,"  165","H,,S"
+        "LH000026730","2025-07-12","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  248",",,S","  138",",,S","  189","H,,S"
+        "LH000026730","2025-07-13","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  265",",,S","  118",",,S","  201","H,,S"
+        "LH000026730","2025-07-14","54.6331","25.1","156.0","VILNIUS, LH",,,,,,,"  132",",,S","  189","H,,S"
+        "LH000026730","2025-07-15","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  262",",,S","  148",",,S","  182","H,,S"
+        "LH000026730","2025-07-16","54.6331","25.1","156.0","VILNIUS, LH","   10","B,,S",,,"  253",",,S",,,"  186","H,,S"
+        "LH000026730","2025-07-17","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  233",",,S","  126",",,S","  181","H,,S"
+        "LH000026730","2025-07-18","54.6331","25.1","156.0","VILNIUS, LH","   43","B,,S",,,"  264",",,S","  164",",,S","  192","H,,S"
+        "LH000026730","2025-07-19","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  258",",,S","  180",",,S","  209","H,,S"
+        "LH000026730","2025-07-20","54.6331","25.1","156.0","VILNIUS, LH","  170","B,,S",,,"  249",",,S",,,"  199","H,,S"
+        "LH000026730","2025-07-21","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  259",",,S",,,"  204","H,,S"
+        "LH000026730","2025-07-22","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  282",",,S",,,"  213","H,,S"
+        "LH000026730","2025-07-23","54.6331","25.1","156.0","VILNIUS, LH","   28","B,,S",,,"  226",",,S",,,"  191","H,,S"
+        "LH000026730","2025-07-24","54.6331","25.1","156.0","VILNIUS, LH","   13","B,,S",,,"  257",",,S",,,"  182","H,,S"
+        "LH000026730","2025-07-25","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  254",",,S",,,"  186","H,,S"
+        "LH000026730","2025-07-26","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  256",",,S","  156",",,S","  194","H,,S"
+        "LH000026730","2025-07-27","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  270",",,S",,,"  202","H,,S"
+        "LH000026730","2025-07-28","54.6331","25.1","156.0","VILNIUS, LH","  191","B,,S",,,"  245",",,S","  177",",,S","  203","H,,S"
+        "LH000026730","2025-07-29","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  230",",,S",,,"  199","H,,S"
+        "LH000026730","2025-07-30","54.6331","25.1","156.0","VILNIUS, LH","  269","B,,S",,,,,,,"  169","H,,S"
+        "LH000026730","2025-07-31","54.6331","25.1","156.0","VILNIUS, LH","  130","B,,S",,,"  170",",,S",,,"  142","H,,S"
+        ```
+
+5. Then the same question as a specification, in a second new chat:
+
+    ```text
+    LH000026730.csv, NOAA GHCN-Daily: one row per day.
+    TMAX is in tenths of °C; an empty TMAX was not measured.
+    The second comma-separated field of TMAX_ATTRIBUTES is a quality flag (empty = passed).
+    Mean TMAX of July 2025 in °C, flagged and empty values left out.
+    Report the days used, the days left out, and the code.
+    ```
+
+    What a chat that runs Python answered on 21 December 2026, three new
+    chats for each prompt (your chat's words differ):
+
+    ```text
+    As asked:            24.7 °C, 26 of 31 days, the blank 3, 9, 10, 14, 30 July left out (three of three);
+                         flags not mentioned (two), read at the first place (one)
+    As a specification:  24.72 °C, 26 days used, 5 left out, 0 flagged (three of three)
+    By hand:             6428 ÷ 26 ÷ 10 ≈ 24.7 °C, 26 of 31 days, 0 flagged
+    ```
+
+6. Make `AI_USE.md` in the folder (Side Bar, **New File**) and type its
+   first entry. Every later seminar and the project keep this file, one
+   entry per result.
+
+    ```text
+    # AI use
+
+    ## Mean maximum of July 2025, Vilnius
+
+    - Tool: a chat assistant that runs Python, the file attached, 21 December 2026.
+    - Predicted: 20 to 30 °C; the five blank days left out.
+    - Checked: the days used, 26 of 31; the quality flags at the second place, 0 of 26. Answer 24.7 °C.
+    ```
+
+**Notice:** the specification's answer names its days and its flags; the plain question's answers had to be read for them.
+
+**Ask the room:** which of the two answers do you trust, and what would you check first?
+
+??? note "Answer"
+    Both gave 24.7 °C here; the second says how. First check the count of
+    days (26 of 31: the blanks were left out, not counted as 0, which gives
+    20.7 °C), then the place where the quality flag was read. One chat read
+    it from the first place, which is empty for every `TMAX` of this file:
+    the right "no flags" by the wrong rule.
+
+---
+
+### 4. One line with Lithuanian letters, in UTF-8 and in Windows-1257 { #encoding }
+
+<!-- 0:30 · 8 min -->
+
+An encoding is the table from characters to bytes. The same text in another table is other bytes, and bytes read by the wrong table come out garbled.
+
+1. Make `note.txt` (Side Bar, **New File**), type the line, press `Enter`
+   once. If the Status Bar, bottom right, reads `CRLF`, click it and pick
+   `LF`. Save: `Ctrl+S` (macOS `Cmd+S`). It is the reading of the Šiauliai
+   station at 00:00 UTC on 1 October 2025.
+
+    ```text
+    Šiaulių AMS: 6 °C
+    ```
+
+2. Open it with the Hex Editor.
+
+    ```text
+    00000000  C5 A0 69 61 75 6C 69 C5 B3 20 41 4D 53 3A 20 36  ..iauli.. AMS: 6
+    00000010  20 C2 B0 43 0A                                    ..C.
+    ```
+
+    18 characters with the line end, 21 bytes: in UTF-8 `Š` is `C5 A0`,
+    `ų` is `C5 B3`, `°` is `C2 B0`.
+
+3. Write the same text by another table. In the text tab of `note.txt`,
+   click `UTF-8` in the Status Bar > **Save with Encoding** > **Baltic
+   (Windows 1257)**. Close the Hex Editor tab and open it again.
+
+    ```text
+    00000000  D0 69 61 75 6C 69 F8 20 41 4D 53 3A 20 36 20 B0  .iauli. AMS: 6 .
+    00000010  43 0A                                            C.
+    ```
+
+    18 bytes, one per character: `Š` is `D0`, `ų` is `F8`, `°` is `B0`.
+
+4. The mistake: read these bytes by the UTF-8 table. Status Bar
+   `Windows 1257` > **Reopen with Encoding** > **UTF-8**.
+
+    ```text
+    �iauli� AMS: 6 �C
+    ```
+
+    `D0`, `F8` and `B0` are not UTF-8 on their own: `�` marks each.
+
+5. The fix: **Reopen with Encoding** > **Baltic (Windows 1257)**: the line
+   is back. Then **Save with Encoding** > **UTF-8**: 21 bytes again.
+
+**Notice:** **Reopen with Encoding** changes only what is shown; **Save with Encoding** changes the bytes.
+
+**Ask the room:** how many bytes does NOAA's file change when saved with Windows-1257?
+
+??? note "Answer"
+    None. Its 6 119 696 bytes are all ASCII (no byte above `7F`), and the
+    128 ASCII characters have the same byte in UTF-8 and in Windows-1257.
+    Only characters such as `Š` or `°` differ.
+
+---
+
+### 5. A table of the State Data Agency, and the README that describes both files { #sda }
+
+<!-- 0:38 · 19 min -->
+
+A file written by a Lithuanian spreadsheet uses `;` between fields and a decimal comma; the README is where a file's rule is written down.
+
+1. The State Data Agency's mean July temperature in Vilnius, 2018–2023, as
+   a Lithuanian export writes it. Make `data/raw/vilnius_july_sda.csv`
+   (Side Bar, **New File**, type the path), type the seven lines, press
+   `Enter` after the last, set `LF`, then **Save with Encoding** >
+   **Baltic (Windows 1257)**.
+
+    ```text
+    Metai;Vidutinė temperatūra (°C)
+    2018;19,5
+    2019;17,1
+    2020;17,6
+    2021;22,4
+    2022;17,7
+    2023;18,1
+    ```
+
+2. Open it with the Hex Editor: 92 bytes.
+
+    ```text
+    00000000  4D 65 74 61 69 3B 56 69 64 75 74 69 6E EB 20 74  Metai;Vidutin. t
+    00000010  65 6D 70 65 72 61 74 FB 72 61 20 28 B0 43 29 0A  emperat.ra (.C).
+    00000020  32 30 31 38 3B 31 39 2C 35 0A 32 30 31 39 3B 31  2018;19,5.2019;1
+    ```
+
+    The separator `;` is `3B`, the decimal comma `2C`; `ė` is `EB`, `ū`
+    `FB`, `°` `B0`, one byte each. Saved as UTF-8 the same text is 95
+    bytes: `ė` `C4 97`, `ū` `C5 AB`, `°` `C2 B0`.
+
+3. Make `README.md` in the folder and open its preview beside it: `Ctrl+K`,
+   release, then `V` (macOS `Cmd+K`, then `V`). Type it; each Markdown
+   sign is in the table under it.
+
+    ```text
+    # Vilnius in July
+
+    Does NOAA's daily record give the State Data Agency's mean July for Vilnius?
+
+    ## Data
+
+    | | `LH000026730.csv` | `vilnius_july_sda.csv` |
+    |--|--|--|
+    | Source | [NOAA NCEI, GHCN-Daily](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv) | State Data Agency, indicator `S2R003`, typed from it |
+    | Licence or terms | none named; cite Menne et al. (2012), doi:10.7289/V5D21VHZ | the source named |
+    | Fetched | (today's date) | (today's date) |
+    | Unit | `TMAX`, `TAVG`: tenths of °C | °C |
+    | Unknown is written | an empty field | – |
+    | Separator | `,` | `;` |
+    | Decimal sign | none (tenths) | `,` |
+    | Encoding | ASCII | Windows-1257 |
     ```
 
     | You type | The preview shows |
     |--|--|
     | `# Title` | the title of the page |
     | `## Section` | a section heading |
-    | `**text**` | **bold** |
     | `- item` | a list item |
+    | `[text](address)` | a link |
+    | `| a | b |` and the line `|--|--|` | a table |
     | `` `name` `` | a file name in code type |
-    | `| a | b |` | a row of a table |
 
-**Check:** the preview shows a large title, a paragraph, a smaller heading and a table of four rows.
+**Notice:** the comma means two things in the two files: between fields in NOAA's, inside a number in the agency's.
 
----
-
-### 6. Three mistakes, on purpose { #mistakes }
-
-<!-- 0:30 · 4 min -->
-
-The preview is the test. Make each mistake, read the preview, undo with `Ctrl+Z` (macOS `Cmd+Z`).
-
-1. Delete the space after `#` in the title.
-
-    ```text
-    #Weather of Vilnius
-    ```
-
-    The preview shows `#Weather of Vilnius` as plain text.
-
-2. Put an empty line inside the paragraph, after `saved`. The preview shows
-   two paragraphs: only an empty line starts a new one.
-3. Write a bold word with a space before the closing stars.
-
-    ```text
-    **Vilnius **
-    ```
-
-    The preview shows the stars.
-
-**Check:** after the undos the preview shows the title, one paragraph and the Folders table again.
-
----
-
-## Part 2 · Showcase { #part-2 }
-
-The lecturer opens four files in VS Code, three saved from public services
-and one typed; the room watches or does the same. A file with an address:
-right-click the link > **Save Link As...** (Safari: **Download Linked File
-As...**), go to `weather-s01` > `data` > `raw`, type the name given,
-**Save**.
-
-### 7. A week of Vilnius from a weather model: the header names the units { #model-csv }
-
-<!-- 0:34 · 8 min -->
-
-A CSV file is a table as text: one line per row, a comma between the values, the column names on a header line.
-
-1. Save [the hourly weather of Vilnius, 1 to 7 October 2025](https://archive-api.open-meteo.com/v1/archive?latitude=54.69&longitude=25.28&start_date=2025-10-01&end_date=2025-10-07&hourly=temperature_2m,relative_humidity_2m&format=csv)
-   as:
-
-    ```text
-    vilnius_week.csv
-    ```
-
-2. Click it in the Side Bar. Lines 1 and 2 say where the values are; line 3
-   is empty; line 4 names the columns.
-
-    ```text
-    latitude,longitude,elevation,utc_offset_seconds,timezone,timezone_abbreviation
-    54.727592,25.256916,95.0,0,GMT,GMT
-
-    time,temperature_2m (°C),relative_humidity_2m (%)
-    2025-10-01T00:00,5.5,86
-    2025-10-01T01:00,4.8,87
-    2025-10-01T02:00,4.0,90
-    2025-10-01T03:00,3.1,94
-    ```
-
-3. Jump to the end: `Ctrl+End` (macOS `Cmd+↓`). The Status Bar:
-
-    ```text
-    Ln 173, Col 1
-    ```
-
-    Line 173 is the empty line after the last line end. 172 lines, minus
-    the four lines on top: 168 rows, 7 days × 24 hours.
-
-4. Write down where the file came from: in `README.md`, under the Folders
-   table, a **Data** section with today's date.
-
-    ```text
-    ## Data
-
-    - `data/raw/vilnius_week.csv`: Vilnius, 1 to 7 October 2025, one row
-      per hour: temperature (°C) and relative humidity (%) from a weather
-      model. Source: Open-Meteo, CC BY 4.0, "Weather data by
-      Open-Meteo.com". Fetched 2026-11-10.
-    ```
-
-**Notice:** the units stand in the header, `(°C)` and `(%)`; the place on line 2, 54.73° N 25.26° E, is not the 54.69, 25.28 of the address but the point of the model's grid that the values belong to.
-
-**Ask the room:** is 5.5 °C, the first row, a measurement?
+**Ask the room:** what would a program that expects `,` between fields make of the line `2021;22,4`?
 
 ??? note "Answer"
-    No. Open-Meteo's archive is a reanalysis: a weather model run over the
-    past and fed with the observations of many stations. The row is the
-    model's value for that hour at its grid point: derived, not measured.
-    The README says so.
+    Two fields, `2021;22` and `4`: the year and the integer part glued
+    together by `;`, and the decimal part as a value of its own. Nothing
+    fails; the numbers are wrong. The README's "Separator" and "Decimal
+    sign" rows say how to read the file.
 
----
+### 6. Editor card { #card }
 
-### 8. One day at the Vilnius station, as JSON: measured, with the units in the documentation { #station-json }
-
-<!-- 0:42 · 8 min -->
-
-JSON writes data as names and values: `{ }` holds one record, `[ ]` a list of records.
-
-1. Save [the observations of the Vilnius station on 1 October 2025](https://api.meteo.lt/v1/stations/vilniaus-ams/observations/2025-10-01)
-   as:
-
-    ```text
-    vilnius_station.json
-    ```
-
-2. Click it. The whole file, 6 508 characters, is one line. Wrap it into
-   the window: **View** > **Word Wrap**, `Alt+Z` (macOS `Option+Z`). The
-   first hour, broken here at the commas:
-
-    ```text
-    {"station":{"code":"vilniaus-ams","name":"Vilniaus AMS",
-    "coordinates":{"latitude":54.625992,"longitude":25.107064}},
-    "observations":[{"observationTimeUtc":"2025-10-01 00:00:00",
-    "airTemperature":6.1,"feelsLikeTemperature":5.1,"windSpeed":1.6,
-    "windGust":2.5,"windDirection":41,"cloudCover":100,
-    "seaLevelPressure":1034.6,"relativeHumidity":95,"precipitation":0,
-    "snowDepth":0,"conditionCode":"cloudy"},
-    ```
-
-3. Find a name: `Ctrl+F` (macOS `Cmd+F`), type `airTemperature`. The
-   counter: one per hour.
-
-    ```text
-    1 of 24
-    ```
-
-    `Enter` three times goes to 03:00:
-
-    ```text
-    "observationTimeUtc":"2025-10-01 03:00:00","airTemperature":5,
-    ```
-
-    The model's file of section 7 has `3.1` at 03:00.
-
-4. Look for a unit in the file: there is none. The service's documentation,
-   [api.meteo.lt](https://api.meteo.lt/) (in Lithuanian), lists them:
-   `airTemperature` in °C, `windSpeed` in m/s, `seaLevelPressure` in hPa,
-   `snowDepth` in cm; a measurement the station did not make is `null`.
-
-**Notice:** the station is at 54.63° N 25.11° E, about 15 km south-west of the model's grid point; its thermometer measured 5.0 °C at 03:00, the model gave 3.1 °C.
-
-**Ask the room:** which file holds the temperature of Vilnius at 03:00 on 1 October 2025?
-
-??? note "Answer"
-    Each holds a different quantity. The JSON holds what one thermometer
-    measured at the station; the CSV holds what a model computed for a
-    point 15 km away. Over the whole day they differ by about half a degree
-    (means of 6.38 and 5.90 °C). A README names which one its numbers are,
-    and the source.
-
----
-
-### 9. CO₂ at Mauna Loa: a file whose notes say how it was made { #notes }
-
-<!-- 0:50 · 6 min -->
-
-Some files carry their own notes: lines that start with `#` are read by people, not as rows.
-
-1. Save [NOAA's monthly CO₂ at Mauna Loa](https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv)
-   as:
-
-    ```text
-    co2_mm_mlo.csv
-    ```
-
-2. Click it. Forty lines of notes, then the header on line 41 and the
-   first month, March 1958, on line 42:
-
-    ```text
-    # Data from March 1958 through April 1974 have been obtained by C. David Keeling
-    # of the Scripps Institution of Oceanography (SIO) and were obtained from the
-    # Scripps website (scrippsco2.ucsd.edu).
-    ...
-    # Missing months have been interpolated, for NOAA data indicated by negative stdev
-    # and uncertainty. We have no information for SIO data about Ndays, stdv, unc
-    # so that they are also indicated by negative numbers
-    #
-    # NOTE: Due to the eruption of the Mauna Loa Volcano, measurements from Mauna Loa Observatory
-    # were suspended as of Nov. 29, 2022 and resumed in July 2023.
-    # Observations starting from December 2022 to July 4, 2023 are from a site at the
-    # Maunakea Observatories, approximately 21 miles north of the Mauna Loa Observatory.
-    #
-    year,month,decimal date,average,deseasonalized,ndays,sdev,unc
-    1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99
-    ```
-
-3. Count one of the marks: `Ctrl+F`, type `-9.99`.
-
-    ```text
-    1 of 196
-    ```
-
-4. `Ctrl+End` (macOS `Cmd+↓`): `Ln 865, Col 1`. 865 − 1 − 41 = 823 months,
-   March 1958 to September 2026. Your count may be higher: the file gains a
-   month every month.
-
-**Notice:** the notes say who measured, how a month is made, how a gap is marked (negative numbers in the last three columns) and where the instrument stood; they do not give the unit of the CO₂.
-
-**Ask the room:** where is the unit, and what does `426.07`, September 2026, mean?
-
-??? note "Answer"
-    On NOAA's page of the record,
-    [gml.noaa.gov/ccgg/trends/mlo.html](https://gml.noaa.gov/ccgg/trends/mlo.html):
-    a dry-air mole fraction in parts per million (ppm). 426.07 ppm is 426
-    molecules of CO₂ in every million molecules of dry air. The README
-    gets the unit and that page's address.
-
----
-
-### 10. A spreadsheet export repaired: the decimal comma first { #repair }
-
-<!-- 0:56 · 8 min -->
-
-A spreadsheet set to a Lithuanian or German region writes `6,3` for 6.3 and `;` between values; a plain CSV has `.` and `,`.
-
-1. In the Side Bar, click the empty area, then **New File**, and type the
-   path. Paste the eleven lines, press `Enter` after the last, and set
-   the line end: if the Status Bar, bottom right, reads `CRLF`, click it
-   and pick `LF`.
-
-    ```text
-    data/raw/daily_export.csv
-    ```
-
-    ```text
-    nr;date;temp_c
-    1;2025-10-01;6,3
-    2;2025-10-02;5,0
-    3;2025-10-03;5,6
-    4;2025-10-04;7,0
-    5;2025-10-05;9,4
-    6;2025-10-06;10,4
-    7;2025-10-07;9,2
-    8;2025-10-08;9,0
-    9;2025-10-09;9,8
-    ;mean;7,97
-    ```
-
-2. Repair a copy, never the raw file: click `daily_export.csv`, `Ctrl+C`,
-   click `data/processed`, `Ctrl+V` (macOS `Cmd`); rename the copy with
-   `F2` (macOS `Enter`) to `daily.csv` and open it.
-3. The mistake first. Open Replace: `Ctrl+H` (macOS `Cmd+Option+F`). Find
-   `;`, replace with `,`. The counter, before anything changes:
-
-    ```text
-    1 of 22
-    ```
-
-    **Replace All** (the button right of the Replace box). Line 2 now has
-    four commas, and `6,3` reads as two values:
-
-    ```text
-    1,2025-10-01,6,3
-    ```
-
-    Undo: `Ctrl+Z` (macOS `Cmd+Z`).
-
-4. The repair, in this order. Click into `;mean;7,97`, delete the line:
-   `Ctrl+Shift+K` (macOS `Cmd+Shift+K`). Find `,`, replace with `.`
-   (`1 of 9`), **Replace All**. Find `;`, replace with `,` (`1 of 20`),
-   **Replace All**, `Esc`.
-5. Delete the column `nr` on all ten lines at once: click before `nr`,
-   `Shift`+click after the last `9.8`; a cursor at the end of every line,
-   `Shift+Alt+I` (macOS `Shift+Option+I`); all to the line start, `Home`
-   (macOS `Cmd+←`); select the first word and the comma after it,
-   `Ctrl+Shift+→` (macOS `Option+Shift+→`), then `Shift+→`; `Delete`
-   (macOS `Backspace`); `Esc`.
-
-    ```text
-    date,temp_c
-    2025-10-01,6.3
-    2025-10-02,5.0
-    ```
-
-6. Right-click `daily.csv` > **Reveal in Finder** (Windows **Reveal in File
-   Explorer**); **Get Info**, `Cmd+I` (Windows right-click > **Properties**):
-   **148 bytes**.
-
-**Notice:** the decimal comma is replaced first, while it is the only comma in the file.
-
-**Ask the room:** Replace All changed twenty characters at once. How do you know it changed nothing else?
-
-??? note "Answer"
-    Two numbers checked it. The counter said 20 before the replacement:
-    two `;` on each of ten lines. The size says the rest: the export has
-    180 bytes; the mean line and its line end are 11, `nr;` and `1;` to
-    `9;` are 21, and each replacement swaps one byte for one:
-    180 − 11 − 21 = 148.
-
----
-
-### 11. Library card { #card }
-
-<!-- 1:04 · 1 min -->
-
-The keys of this page.
+<!-- 0:57 · 3 min -->
 
 | To | Windows | macOS |
 |--|--|--|
-| open the Command Palette | `Ctrl+Shift+P` | `Cmd+Shift+P` |
-| preview Markdown beside the text | `Ctrl+K`, then `V` | `Cmd+K`, then `V` |
-| wrap a long line into the window | `Alt+Z` | `Option+Z` |
 | go to the end of a file | `Ctrl+End` | `Cmd+↓` |
 | go to a line by its number | `Ctrl+G` | `Ctrl+G` |
 | find, with a counter of the matches | `Ctrl+F` | `Cmd+F` |
-| replace | `Ctrl+H` | `Cmd+Option+F` |
-| delete a line | `Ctrl+Shift+K` | `Cmd+Shift+K` |
-| a cursor at the end of every selected line | `Shift+Alt+I` | `Shift+Option+I` |
-| undo | `Ctrl+Z` | `Cmd+Z` |
+| open a file as bytes | right-click > **Open With...** > **Hex Editor** | the same |
+| find by text or by hex in the Hex Editor | `Ctrl+F`, then the text or the bytes | `Cmd+F` |
+| the line end, the encoding | Status Bar: `LF`, `UTF-8` | the same |
+| show the same bytes by another table | Status Bar encoding > **Reopen with Encoding** | the same |
+| write the bytes by another table | Status Bar encoding > **Save with Encoding** | the same |
+| preview Markdown beside the text | `Ctrl+K`, then `V` | `Cmd+K`, then `V` |
 | save a file from a link | right-click > **Save Link As...** | Safari: **Download Linked File As...** |
-| the size in bytes | **Reveal in File Explorer** > **Properties** | **Reveal in Finder** > **Get Info** |
 
 ---
 
 ## Part 3 · The problem { #part-3 }
 
-### 12. How complete is the record of the Vilnius station? { #problem }
+### 7. Does NOAA's record give the State Data Agency's mean July for Vilnius? { #problem }
 
-<!-- 1:05 · 42 min -->
+<!-- 1:00 · 45 min -->
 
-The weather station of Vilnius (station `LH000026730` of GHCN-Daily,
-54.63° N 25.10° E, 156 m) has a daily record from 1 January 1881 to
-24 August 2025: one row per day, 6.1 MB, from NOAA NCEI (citation under
-"Before the session", with the date of access). Section III of the
-[readme](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt) gives
-the meaning of every column and flag. Save [the station's file](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv)
-into `data/raw` under its own name, `LH000026730.csv`.
+The State Data Agency publishes one mean temperature per July for Vilnius
+(Official Statistics Portal, indicator `S2R003`; the values are folded
+below). NOAA's daily record (`data/raw/LH000026730.csv`) has a daily mean,
+`TAVG`, for every day of those Julys. Each pair takes one year from the
+lecturer. Work in pairs, with any tools, an LLM too: the work is the
+reasoning and the checks.
 
-Work in pairs, with any tools, an LLM too: the work is the reasoning and the checks.
-
-1. **Predict**, before opening the file. How many rows should 1 January
-   1881 to 24 August 2025 give, about how many days are missing, and in
-   which years? One reason.
-2. **Solve.** The number of days with no row in total; one gap, shown by
-   two neighbouring rows, with the number of days it leaves out; the unit
-   of `TMAX`; how a value that is missing inside a row is written. If time
-   is left: the years the missing days fall in.
+1. **Predict**, before any computing: by how much may two honest sources
+   differ for one July, and why? One number, one reason.
+2. **Solve.** The agency's value for your July; NOAA's value: the mean of
+   the 31 `TAVG` values of that July, divided by 10. With an LLM (paste the
+   lines found by a search for `"2021-07-`, with the quote mark, for 2021),
+   a spreadsheet, or by hand.
 3. **Check the machine's work.**
-    - Count the days from 1 January 1881 to 24 August 2025 by hand: the
-      whole years with their leap days, then the days of 2025.
-    - Read the number of rows off VS Code: `Ctrl+End`, the Status Bar,
-      minus the header and the empty last line.
-    - Count the days of your gap by hand from the dates of the two rows
-      either side of it.
-    - Read five rows of one July day with the unit you found; then find
-      the largest `TMAX` and decide whether it can be true.
-    - Set the answer against your prediction; where they differ, say which
-      was wrong, and why.
-4. **Hand in.** The number of missing days with how you found it; a
-   **Data** section in `README.md` for this file that says what one row
-   is, how many there are, the units, how a gap is marked, and where the
-   file came from; two sentences in your own words.
+    - the days used: how many, and how many the month has;
+    - the unit: `TAVG` is in tenths of °C;
+    - the column: `TAVG`, not `TMAX`;
+    - the quality flag, read as the second place between the commas: in
+      `H,,S` it is empty, `H` is the measurement flag;
+    - the first five days added by hand, against the machine's sum;
+    - the answer against your prediction.
+4. **Hand in.** In `README.md`, under a heading `## Result`: the two values,
+   their difference and how each was obtained. The one result line also on
+   the board, for example `2021: agency 22.4 °C, NOAA 22.2 °C, 31 days,
+   difference 0.2 °C`. In `AI_USE.md`, an entry of three lines: the
+   prediction, the check, its number.
 
-??? tip "Hint 1: rows and lines"
-    `Ctrl+End` puts the cursor on the empty line after the last line end.
-    Line 1 is the header. The Find box counts the rows of one year: type
-    `"1916-` with the quote mark, so that only the date column matches. No
-    result means the year has no row; `"1915-` then `Shift+Enter` jumps to
-    the last row of 1915, and the line under it is the next day the file
-    has. The counter stops at 19 999, so count year by year.
+??? info "The agency's mean July temperature in Vilnius (°C), from indicator S2R003"
+    | Year | July | Year | July | Year | July |
+    |--|--|--|--|--|--|
+    | 1990 | 15.5 | 2004 | 16.5 | 2014 | 20.1 |
+    | 1995 | 18.1 | 2005 | 19.1 | 2015 | 17.3 |
+    | 1996 | 15.4 | 2006 | 20.8 | 2016 | 18.2 |
+    | 1997 | 17.9 | 2007 | 17.0 | 2017 | 16.7 |
+    | 1998 | 16.4 | 2008 | 15.8 | 2018 | 19.5 |
+    | 1999 | 20.5 | 2009 | 18.0 | 2019 | 17.1 |
+    | 2000 | 15.8 | 2010 | 21.8 | 2020 | 17.6 |
+    | 2001 | 20.8 | 2011 | 19.6 | 2021 | 22.4 |
+    | 2002 | 20.8 | 2012 | 19.5 | 2022 | 17.7 |
+    | 2003 | 19.7 | 2013 | 18.0 | 2023 | 18.1 |
 
-??? tip "Hint 2: the calendar"
-    A year divisible by 4 is a leap year, except 1900 (divisible by 100 but
-    not by 400). From 1884 to 2024, 36 years are divisible by 4: 35 leap
-    years. 2025 up to 24 August: 31 + 28 + 31 + 30 + 31 + 30 + 31 + 24
-    days.
+    Every one of these 30 Julys has 31 `TAVG` values in NOAA's file, none
+    flagged. 2008, 2021 and 2023 are always given out.
 
-??? tip "Hint 3: the units and the flags"
-    On 13 July 2025 `TMAX` reads `"  265"`; a summer afternoon in Vilnius is
-    near 26 °C. The field after a value, `TMAX_ATTRIBUTES`, holds three
-    flags separated by commas; the second is the quality flag, and the
-    readme lists what each letter means.
+??? tip "Hint 1: where a July starts"
+    Search for `"2008-07-01` with the quote mark: the quote stops
+    `2008-07-01` matching inside another field. The 31 lines follow it.
 
-??? note "One solution"
-    The rows: `Ctrl+End`, then the Status Bar.
+??? tip "Hint 2: the unit and the column"
+    `TAVG` is the 15th field, followed by its flags. `  178` is 17.8 °C. The
+    sum of the 31 values is in tenths; divide by 31, then by 10.
 
-    ```text
-    Ln 51043, Col 1
-    ```
+??? note "One solution: three Julys"
+    | July | Agency | NOAA: sum of 31 `TAVG` ÷ 31 ÷ 10 | First five days by hand | Line of 1 July |
+    |--|--|--|--|--|
+    | 2023 | 18.1 °C | 5557 → 17.9 °C | 178 + 158 + 172 + 191 + 192 = 891 | 50 268 |
+    | 2021 | 22.4 °C | 6871 → 22.2 °C | 228 + 221 + 206 + 212 + 218 = 1085 | 49 538 |
+    | 2008 | 15.8 °C | 5482 → 17.7 °C | 156 + 166 + 177 + 173 + 167 = 839 | 44 793 |
 
-    51 043 − 1 (the empty last line) − 1 (the header) = **51 041** rows,
-    one per day. The days by hand:
+    Every `TAVG` of these Julys carries `H,,S`: measurement flag `H` (the
+    average of hourly values), quality flag empty, source `S`. Over the 30
+    Julys the two sources differ by at most 0.31 °C in 29 years; in 2008 by
+    1.9 °C.
 
-    ```text
-    1881 to 2024:  144 × 365 + 35 leap days        = 52 595
-    2025 to 24 August:  31+28+31+30+31+30+31+24    =    236
-                                                     52 831 days
-    52 831 − 51 041 = 1 790 days without a row (3.4 %)
-    ```
-
-    The longest gap shows on two neighbouring lines (`Ctrl+G`, `12191`):
-    31 July 1915 is followed by 1 January 1918.
-
-    ```text
-    "LH000026730","1915-07-31","54.6331","25.1","156.0","VILNIUS, LH","    7",",,r",,,"  204",",,E","   95",",,E","  159",",,r"
-    "LH000026730","1918-01-01","54.6331","25.1","156.0","VILNIUS, LH","    9",",,r",,,"  -45",",,r","  -68",",,r","  -49",",,r"
-    ```
-
-    By hand: August to December 1915, 31 + 30 + 31 + 30 + 31 = 153 days,
-    then 366 days of 1916 and 365 of 1917: **884 days** with no row, about half
-    of the 1 790.
-
-    If time was left, the years, each counted with Find (`"1915-` gives
-    `1 of 212`):
-
-    | Year | Rows | Days | Missing |
-    |--|--|--|--|
-    | 1883 | 59 | 365 | 306 |
-    | 1884 | 294 | 366 | 72 |
-    | 1890 | 335 | 365 | 30 |
-    | 1892 | 335 | 366 | 31 |
-    | 1915 | 212 | 365 | 153 |
-    | 1916 | 0 | 366 | 366 |
-    | 1917 | 0 | 365 | 365 |
-    | 1920 | 213 | 366 | 153 |
-    | 1941 | 279 | 365 | 86 |
-    | 1944 | 152 | 366 | 214 |
-    | 2021 | 362 | 365 | 3 |
-    | 2024 | 355 | 366 | 11 |
-
-    The unit: `TMAX`, `TMIN` and `TAVG` are in tenths of °C (`"  204"` is
-    20.4 °C on 31 July 1915, `"  -68"` is −6.8 °C on 1 January 1918), `PRCP`
-    in tenths of mm.
-    A value missing inside a row is an empty field, nothing between two
-    commas: on 10 July 2025 there is no `TMAX`, and `TMAX` starts only on
-    1 January 1900. The largest `TMAX` values carry the quality flag `X`,
-    "failed bounds check" (Find `,X,`: `1 of 2`):
-
-    ```text
-    "LH000026730","1904-07-10","54.6331","25.1","156.0","VILNIUS, LH","   57",",,r",,," 1680",",X,E","  110",",,E","  146",",,r"
-    "LH000026730","1911-08-27","54.6331","25.1","156.0","VILNIUS, LH","   20",",,r",,," 1980",",X,E","  155",",,E","  173",",,r"
-    ```
-
-    168.0 and 198.0 °C cannot be air temperatures in Vilnius; the next
-    largest, `"  354"` on 13 July 1959, 35.4 °C, carries no flag.
-
-    The README:
-
-    ```text
-    - `data/raw/LH000026730.csv`: the daily record of the weather station
-      of Vilnius, GHCN-Daily station LH000026730, 1 January 1881 to
-      24 August 2025. One row per day: 51 041 rows for 52 831 days; the
-      1 790 missing days have no row, most of them in 1883-1884,
-      1915-1917, 1920, 1941 and 1944.
-    - **Units:** `TMAX`, `TMIN`, `TAVG` in tenths of °C, `PRCP` in tenths
-      of mm. A missing value in a row is an empty field. Two `TMAX` values
-      failed NOAA's bounds check (flag `X`): 1904-07-10 and 1911-08-27.
-    - **Source:** NOAA NCEI, GHCN-Daily; cite Menne et al. (2012),
-      doi:10.7289/V5D21VHZ. Fetched 2026-11-10.
-    ```
-
-    The record of the Vilnius station lacks 1 790 of its 52 831 days, 3.4 %.
-    1 337 of them fall in 1915–1917, 1920, 1941 and 1944, years of war in
-    Vilnius; the file leaves such a day out instead of marking it.
-
-**With your own project data:** the same questions of a file of your own:
-what one row is, how many rows it should have against how many it has, the
-units, how a gap is marked and where it came from, in its README.
+**With your own project data:** the same question for your file: does it
+agree with a second, independent source for one number? Write both, their
+difference and how each was made.
 
 ---
 
 ## Part 4 · Show and discuss { #part-4 }
 
-### 13. Three questions about the pairs' answers { #discuss }
+### 8. The board's results { #discuss }
 
-<!-- 1:47 · 13 min -->
+<!-- 1:45 · 15 min -->
 
-Two or three pairs show their README in the preview and read their two sentences.
+Two or three pairs show their line and their check.
 
-**Ask the room:** one pair counted 51 043 days, another 51 041. Which is right?
-
-??? note "Answer"
-    51 041. `Ln 51043` is the empty line after the last line end, and
-    line 1 is the header: two lines that are not days. A line number is
-    not a count of rows.
-
-**Ask the room:** an LLM answered that the hottest day of the record was 27 August 1911, at 198.0 °C. What went wrong, and where does the file say so?
+**Ask the room:** two honest sources differ by 0.1 to 0.3 °C in most years. Why?
 
 ??? note "Answer"
-    It read the unit right and the value without a check: 198 °C is twice
-    the boiling point of water. The file marks the value: the quality flag
-    `X` in `TMAX_ATTRIBUTES`, "failed bounds check" in the readme. The
-    largest and the smallest value of a column are the first two numbers
-    to read with their unit.
+    A day's mean is made in more than one way: NOAA's `TAVG` with `H` is the
+    average of hourly values; another maker may average fewer readings a
+    day, or the maximum and the minimum. Both are then rounded to one
+    decimal. In 15 of the 29 other years the difference lies between 0.1
+    and 0.3 °C.
 
-**Ask the room:** today's files mark a gap four ways: a number such as `-999`, `null` in the JSON, negative numbers in NOAA's CO₂ file, and in GHCN an empty field or no row at all. Which way is the easiest to get wrong in a mean, and which the easiest to miss?
+**Ask the room:** what do you do about 2008, where they differ by 1.9 °C?
 
 ??? note "Answer"
-    A mark that is a number is the easiest to get wrong: counted as a
-    value it moves a mean (four evening hours at 27.3, 25.6, 24.6 and
-    23.6 °C have the mean 25.275; with two `-999` hours counted, the mean
-    of six is −316.15). A day with no row is the easiest to miss: nothing
-    in the file shows it, only the rows counted against the calendar.
+    Ask a third source, and say which source each number came from. The
+    Open-Meteo archive (a reanalysis, CC BY 4.0, "Weather data by
+    Open-Meteo.com") at the station's coordinates gives 17.7 °C for July
+    2008, and for January 2008 −1.5 °C, against NOAA's −1.8 °C and the
+    agency's −0.4 °C. Write all three in the README and a note to the
+    table's maker; never edit the raw file.
 
-A file is data only with its rule: what one row is, how many rows there should be, the units, how a gap is marked, where it came from; the README writes each one down, checked against the file.
+**Ask the room:** which check caught which machine error in the room?
+
+??? note "Answer"
+    Collected on the board: a wrong count of days, `TMAX` taken for `TAVG`,
+    the tenths not divided, a flag read at the wrong place. Each is caught
+    by one of the checks of step 3, none by reading the answer's tone.
+
+A number from a file is trusted when its rule, its count and a second
+source agree with it.
 
 ---
 
 ## Optional, if the room is fast { #optional }
 
-### 14. Sort the lines: numbers sort as text { #sort }
+### 9. The project: a question, a source, `AI_USE.md` { #project }
 
-<!-- — · 5 min -->
+<!-- 2:00 · 15 min, beyond the session -->
 
-The editor sees characters, not numbers.
+The whole grade is one individual project, on a question and data of your
+own, developed through the semester in a GitHub repository and presented
+in week 15 or 16. Handed in: the repository with the code and the data (or
+a link to them), a one-page report in English, a short video (10–30 s)
+linked from the repository, and the presentation. It is graded on the four
+aims: a reasoned choice of tools that others can use too; reproducibility
+(another person rebuilds the results from the repository); automation (one
+command rebuilds them); data and files well organised and documented.
 
-1. **File** > **New Text File**. Type five temperatures of `daily.csv`, one
-   per line: `6.3`, `5.0`, `10.4`, `9.8`, `5.6`.
-2. Select them, `Ctrl+Shift+P` (macOS `Cmd+Shift+P`), type `sort lines`,
-   take **Sort Lines Ascending**.
-
-    ```text
-    10.4
-    5.0
-    5.6
-    6.3
-    9.8
-    ```
-
-    `10.4` comes first: the character `1` comes before `5`. Close the file
-    with **Don't Save**.
-
-**Check:** everyone can say why `10.4` stands first.
-
----
-
-### 15. The export in a spreadsheet { #spreadsheet }
-
-<!-- — · 10 min -->
-
-A spreadsheet reads a CSV file by the region settings of the laptop.
-
-1. Right-click `data/raw/daily_export.csv` > **Reveal in Finder** (Windows
-   **Reveal in File Explorer**), then double-click the file.
-2. Look: one column per value, or all of a line in column A; `6,3` as a
-   number or as text. Do the same with `data/raw/vilnius_week.csv`. Close
-   the spreadsheet with **Don't Save**: the files in `data/raw` stay as
-   they came.
-
-**Check:** two neighbours with different region settings see the same file differently.
+1. A new folder for the project with its own `README.md`: one sentence with
+   the question.
+2. Its **Data** section: the source with its address, licence or terms,
+   date fetched, unit, how "unknown" is written.
+3. Its own `AI_USE.md`, the first entry in the three-line form of section 3:
+   the tool, the prediction, the check and its number.
 
 ---
 
 ## Aims practised
 
-- 📁 **Files:** raw files kept as they arrived and repaired on a copy; rows
+- 📁 **Files:** the raw files kept as they arrived, in `data/raw`; rows
   counted against what they should be.
-- ♻️ **Reproducibility:** the README says what each file is, its units, how
-  a gap is marked, where it came from and when it was fetched.
-- 🔧 **Tool-agnosticism:** CSV, JSON and Markdown are plain text, read the
-  same by any editor on any system.
+- ♻️ **Reproducibility:** the README says for each file its source, terms,
+  date, unit, mark, separator, decimal sign and encoding; `AI_USE.md` says
+  how each machine answer was checked.
+- 🔧 **Tool-agnosticism:** CSV and Markdown are plain text; the same bytes
+  read by another table, or by a program expecting another separator, give
+  other text and other numbers.

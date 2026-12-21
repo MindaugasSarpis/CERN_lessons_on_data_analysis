@@ -8,8 +8,31 @@ import manifest from '../../decks.json'
 // markdown (author #, course #, lecture ##, aims badge #####), and this layout
 // re-casts it — the lecture title becomes the hero, the course title a small
 // link home. Spec: docs/superpowers/specs/2026-10-05-decks-match-landing-design.md
+//
+// A 2027 cover (kit contract 2026-12-21, section 2) has no markdown body: its
+// frontmatter is `layout: cover`, `title` and `aims: [...]`. gen-entries.mjs
+// puts `courseTerm` and `courseWeek` into the deck's headmatter (Slidev's
+// `$slidev.configs`), and this layout draws the same hero from them: the
+// presenter and the course from decks.json, the title, the aims as words,
+// the term top right and "Week N · Block X" bottom right. No emoji badge, no
+// "Inspired by" line. A 2026 cover (no `courseWeek`) is drawn from its
+// markdown, unchanged.
 
-const { $slidev } = useSlideContext()
+const { $slidev, $frontmatter } = useSlideContext()
+const configs = computed(() => ($slidev?.configs ?? {}) as Record<string, any>)
+const is2027 = computed(() => configs.value.courseWeek != null)
+const AIM_WORDS: Record<string, string> = {
+  'tool-agnosticism': 'tool-agnosticism',
+  reproducibility: 'reproducibility',
+  automation: 'automation',
+  'data-and-files': 'efficient work with data and files',
+}
+const aims = computed(() => {
+  const raw = ($frontmatter as any)?.aims ?? []
+  const list = Array.isArray(raw) ? raw : String(raw).split(',')
+  return list.map((a: string) => AIM_WORDS[String(a).trim()] ?? String(a).trim()).filter(Boolean)
+})
+const heroWords = computed(() => String(configs.value.title ?? '').trim().split(/\s+/).filter(Boolean))
 const coverRoot = ref<HTMLElement | null>(null)
 const mounted = ref(false)
 
@@ -24,10 +47,12 @@ const deckLabel = computed(() => {
   // The number in the slug, as the landing shows it (gen-landing.mjs), so an
   // unused number (no deck 13 since 9 Nov 2026) does not shift the later ones.
   const n = d.slug.split('-')[0]
+  if (is2027.value) return `Week ${configs.value.courseWeek} · Block ${d.block}`
   return `Lecture ${n} · Block ${d.block}`
 })
-// Same text as the landing's top-right corner (scripts/gen-landing.mjs).
-const term = 'Autumn 2026'
+// Same text as the landing's top-right corner (scripts/gen-landing.mjs);
+// a 2027 deck's term comes from decks.json through gen-entries.mjs.
+const term = computed(() => (is2027.value ? configs.value.courseTerm : 'Autumn 2026'))
 
 onMounted(() => {
   const el = coverRoot.value
@@ -82,7 +107,13 @@ onMounted(() => {
     <div v-if="deckLabel" class="corner corner-br" aria-hidden="true">{{ deckLabel }}</div>
 
     <div class="cover-content">
-      <slot />
+      <template v-if="is2027">
+        <h1>{{ manifest.presenter }}</h1>
+        <h1>{{ manifest.course }}</h1>
+        <h2 data-split="1"><template v-for="(w, i) in heroWords" :key="i"><span class="w-wrap"><span class="w" :style="{ '--i': i }">{{ w }}</span></span>{{ i < heroWords.length - 1 ? ' ' : '' }}</template></h2>
+        <p v-if="aims.length" class="cover-aims">{{ aims.join(' · ') }}</p>
+      </template>
+      <slot v-else />
     </div>
   </div>
 </template>

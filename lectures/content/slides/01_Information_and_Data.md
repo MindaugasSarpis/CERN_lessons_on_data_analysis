@@ -1,0 +1,1636 @@
+---
+layout: cover
+title: "Information and Data"
+aims: [tool-agnosticism, reproducibility, automation, data-and-files]
+---
+
+<!--
+**Say:** the lecturer's name, and that the course meets every Tuesday: a lecture, then its seminar. Today: one file of a weather station, from the switches it is made of up to one number it gives.
+(~0.5 min)
+-->
+
+---
+layout: quote
+hideInToc: true
+---
+
+# The first principle is that you must not fool yourself—and you are the easiest person to **fool**.
+
+Richard P. Feynman, *Cargo Cult Science*, Caltech commencement address (1974)
+
+<!--
+**Say:** a number from data can look right and be wrong. Today: what has to be known about a file before its numbers can be trusted.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Data: the Vilnius Station's Daily **Record**
+
+<DataCard id="ghcn-vilnius" deck="p1" />
+
+<!--
+**Do:** read the row aloud: the station's id, the date, the place, its height, then the values, each followed by its flags.
+**Say:** this record comes back twice: all its daily maxima as one picture, and its yearly means with a line through them.
+**If asked:** 1790 calendar days have no row: 884 of them from 1915 to 1917, 378 in 1883 and 1884, 300 in 1941 and 1944.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Mean Daily Maximum in **July** 2025 Was 24.7 °C
+
+<div class="card card-primary pad-balanced mt-lg">
+
+## **24.7 °C**
+
+from 26 of 31 days of `TMAX`
+
+</div>
+
+<div class="note-text mt-md">The mean (the average): the values added, divided by how many there are.</div>
+
+<!--
+**Ask:** what must be known so that two people get the same number from one file? Take two answers, write them on the board, do not resolve them.
+**Say:** the same file gives other numbers too, read another way; by the end of today each of them is explained.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Course Plan, Week by **Week**
+
+<img class="fig fig-fill" src="/figures/viz_p01_course_path.svg">
+
+<div class="note-text">Each Tuesday: a lecture, then its seminar. The whole grade is one project.</div>
+
+<!--
+**Say:** nothing else is graded: no homework, no test. The data and the question of the project are the student's own; it is judged on the four aims under the last box. The seminar follows today and needs a laptop that programs may be installed on.
+**Say:** today goes down to what a file is made of, then back up to 24.7 °C.
+(~2 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# Information in **Bits**
+
+What a file is made of: switches, patterns, numbers, characters.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# A Switch Has Two **States**
+
+<img class="fig fig-fill" src="/figures/viz_p01_switch.svg">
+
+<div class="note-text">A bit (binary digit): one switch, 0 or 1.</div>
+
+<!--
+**Say:** every file and every number in a computer is rows of such switches. Off is written 0, on is written 1.
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Patterns of One, Two and Three **Bulbs**
+
+<div class="grid-3 gap-md mt-sm">
+
+<img v-click class="fig fig-fill" src="/figures/viz_p01_patterns_1.svg">
+
+<img v-click class="fig fig-fill" src="/figures/viz_p01_patterns_2.svg">
+
+<img v-click class="fig fig-fill" src="/figures/viz_p01_patterns_3.svg">
+
+</div>
+
+<!--
+**Do:** three clicks: one bulb, 2 patterns; two bulbs, 4; three bulbs, 8.
+**Ask:** before the third click: how many patterns with three bulbs?
+**Say:** the third bulb is off for the four old patterns and on for the same four again.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Each Added Bit Doubles the Number of **Patterns**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Bits | Patterns | As a product |
+|--|--|--|
+| 1 | 2 | 2 |
+| 2 | 4 | 2 × 2 |
+| 3 | 8 | 2 × 2 × 2 |
+| 4 | 16 | 2 × 2 × 2 × 2 |
+| 8 | 256 | eight twos multiplied |
+
+</div>
+
+<!--
+**Do:** let the room say the fourth row before it shows.
+**Say:** one more bit: every old pattern with the new bit off, and again with it on. Twice as many.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Repeated Doubling, Written as a **Power**
+
+<FormulaSteps steps="
+  2 \times 2 \times 2 = 8
+  2^{3} = 8
+  2^{8} = 256
+  2^{k} \text{ patterns}
+" />
+
+<div class="note-text mt-md">2<sup>k</sup>, read "two to the k": k bits have 2<sup>k</sup> patterns.</div>
+
+<!--
+**Say:** the small raised number counts the twos that are multiplied. k is how many bits.
+**If asked:** 2⁰ = 1: no switch, one pattern.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Eight Bits Are One **Byte**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p01_place_values.svg">
+
+<div class="card card-primary pad-compact">
+
+`00000101` = 4 + 1 = 5
+
+`01000001` = 64 + 1 = 65
+
+</div>
+
+</div>
+
+<div class="note-text mt-sm">A byte: 8 bits, 2⁸ = 256 patterns, the numbers 0 to 255.</div>
+
+<!--
+**Say:** each place is worth twice the place to its right. Add the places whose bulb is on.
+**Say:** a file's size is counted in bytes: the Vilnius file has 6 119 696.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: room
+---
+
+# Eight Volunteers Show One **Byte**
+
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **1. Line up**
+
+Cards 128 … 1; an arm up is 1.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **2. Count**
+
+0 to 5: `00000000` … `00000101`
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **3. Show 65**
+
+`01000001` = 64 + 1
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Expected: 5 as 00000101; 65 as 01000001.</div>
+
+<!--
+**Do:** eight volunteers stand in a row, each with an A4 card: 128, 64, 32, 16, 8, 4, 2, 1 from the room's left. Call the numbers 0 to 5, one every few seconds; then ask for 65 and let the row work it out. Write `01000001 = 65` on the board and leave it there.
+**Ask:** the largest number this row can show? 255, every arm up.
+**If asked:** with fewer than eight volunteers: four, cards 8 … 1, count 0 to 5, then 9.
+(~5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# Switch the Bits of One Byte and Read the **Number**
+
+<div class="note-text">8 bits: 256 patterns. 16 bits: 65 536. 32 bits: 4 294 967 296.</div>
+
+<BitBulbs readouts="binary,decimal" class="fig-fill mt-sm" />
+
+<!--
+**Do:** three presses, each predicted by the room first: click the bulbs 64 and 1 for 65, the room's byte; press "16 bits": 65 536 patterns; press "32 bits": 4 294 967 296. Reset.
+**Say:** sixteen more doublings between the last two counts.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Bits That Number 31 Days, Then 51 041 **Rows**
+
+<img class="fig fig-fill" src="/figures/viz_p01_doublings_31.svg">
+
+<img v-click class="fig fig-fill" src="/figures/viz_p01_doublings_51041.svg">
+
+<!--
+**Say:** to give each of 31 days its own pattern, keep doubling until the count is reached: 2, 4, 8, 16, 32. 16 is too few, 32 is enough: five doublings, 5 bits.
+**Do:** click: the same for the 51 041 rows of the file: 32 768 is too few, 65 536 is enough. 16 bits, two bytes.
+**If asked:** 16 bits leave 14 495 patterns unused.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Bits That Number the Days of a **Year**
+
+<QuickCheck>
+<template #task>
+
+A leap year: 366 days. The fewest bits that give each day its own pattern.
+
+</template>
+<template #answer>
+
+9 bits: 2⁸ = 256 too few, 2⁹ = 512 enough.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Hexadecimal: One Digit for Four **Bits**
+
+<div class="grid-2 gap-md mt-sm">
+
+<div class="card card-primary pad-snug table-compact">
+
+| Decimal | Binary | Hex |
+|--|--|--|
+| 0 | 0000 | 0 |
+| 1 | 0001 | 1 |
+| 2 | 0010 | 2 |
+| 3 | 0011 | 3 |
+| 4 | 0100 | 4 |
+| 5 | 0101 | 5 |
+| 6 | 0110 | 6 |
+| 7 | 0111 | 7 |
+
+</div>
+
+<div class="card card-primary pad-snug table-compact">
+
+| Decimal | Binary | Hex |
+|--|--|--|
+| 8 | 1000 | 8 |
+| 9 | 1001 | 9 |
+| 10 | 1010 | A |
+| 11 | 1011 | B |
+| 12 | 1100 | C |
+| 13 | 1101 | D |
+| 14 | 1110 | E |
+| 15 | 1111 | F |
+
+</div>
+
+</div>
+
+<div class="note-text mt-sm"><code>0100 0001</code> is written <code>41</code>: 4 × 16 + 1 = 65.</div>
+
+<!--
+**Say:** sixteen digits, 0 to 9 and A to F. A byte is always two hex digits, the first worth sixteen times the second; every view of a file's bytes writes them so.
+**Ask:** `1100`? C, which is 12.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# ASCII: a Number for Each **Character**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Character | space | `"` | `,` | `0` | `2` | `4` | `A` | `H` | `L` |
+|--|--|--|--|--|--|--|--|--|--|
+| Number | 32 | 34 | 44 | 48 | 50 | 52 | 65 | 72 | 76 |
+| Hex | 20 | 22 | 2C | 30 | 32 | 34 | 41 | 48 | 4C |
+
+</div>
+
+<div class="note-text mt-md">ASCII: 7 bits, the numbers 0 to 127. Above: the characters of one row of the Vilnius file.</div>
+
+<!--
+**Say:** a table agreed in 1963 turns numbers into characters. The character `2` is the number 50, not the number 2.
+**Ask:** which character is the 65 on the board? A.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# `A` and `a` Differ in One **Bit**
+
+<BitBulbs static :start="65" readouts="binary,decimal,hex,character" class="mt-md" />
+
+<BitBulbs static :start="97" :accent="32" readouts="binary,decimal,hex,character" class="mt-md" />
+
+<div class="note-text mt-md">The room's byte, read as a character; one more bulb, 32, makes the small letter.</div>
+
+<!--
+**Say:** capital and small letters differ in one bit, the one worth 32: 65 is `A`, 97 is `a`.
+**If asked:** the character `2` is the number 50.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Two Bytes of the File, Read with the ASCII **Table**
+
+<QuickCheck>
+<template #task>
+
+Bytes 2 and 3 of the row are `4C 48`. Read them as characters.
+
+</template>
+<template #answer>
+
+`L` (76) and `H` (72): the start of `LH000026730`.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Unicode and UTF-8: the Letters Beyond **ASCII**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact table-compact">
+
+## **Unicode: a number for every character**
+
+| Character | Code point |
+|--|--|
+| `A` | U+0041 |
+| `Š` | U+0160 |
+| `°` | U+00B0 |
+
+</div>
+
+<div class="card card-primary pad-compact table-compact">
+
+## **UTF-8: the bytes of a code point**
+
+| Character | Bytes |
+|--|--|
+| `A` | `41` |
+| `Š` | `C5 A0` |
+| `°` | `C2 B0` |
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">A character encoding: the table from characters to bytes.</div>
+
+<!--
+**Say:** ASCII has no Š. Unicode numbers every letter of every script: its number is the code point, written U+ and four hex digits. UTF-8 writes the ASCII characters in one byte, as before, and the others in two to four.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# Vilnius and Šiauliai as **Bytes**
+
+<div class="note-text"><code>Vilnius</code>: 7 characters, 7 bytes. <code>Šiauliai</code>: 8 characters, 9 bytes.</div>
+
+<TextBytes text="Vilnius" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state `Vilnius`: `56 69 6C 6E 69 75 73`. Type `Šiauliai`: `C5 A0 69 61 75 6C 69 61 69`. Switch to "read as Windows-1257": the first two bytes show `Å` and a no-break space. Switch back.
+**Say:** the bytes did not change, the table did.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Bytes Read by the Wrong **Table**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact table-compact">
+
+## **UTF-8 bytes, read as Windows-1257**
+
+| Written | Shown |
+|--|--|
+| `Šiauliai` | `Å iauliai` |
+| `°C` | `Ā°C` |
+
+</div>
+
+<div class="card card-primary pad-compact table-compact">
+
+## **NOAA's station list: ASCII only**
+
+| Line | Station |
+|--|--|
+| 41 641 | `SIAULIAI` |
+| 41 642 | `PANEVEZYS` |
+| 41 657 | `VARENA` |
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">The bytes are right; the file is opened again with the right table. NOAA's list: 133 041 lines, no byte above 7F.</div>
+
+<!--
+**Say:** a file does not say which table wrote it. NOAA avoids the question and loses the letters.
+**If asked:** Windows-1257 is the one-byte table for the Baltic languages; in it Š is `D0`.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# One Line of the File, Byte by **Byte**
+
+<div class="note-text">The characters <code>204</code> are the bytes <code>32 30 34</code>. That they mean 20.4 °C is not in the file.</div>
+
+<TextBytes mode="line" src="p01_lines" line="1915-07-31" :mark="[83, 89]" checksum-label="checksum (the last byte of the sum)" class="fig-fill mt-sm" />
+
+<!--
+**Say:** 123 characters and the line end, 124 bytes; the `TMAX` field `"  204"` is `22 20 20 32 30 34 22`.
+**Say:** a checksum is one number computed from all the bytes of a file. Here the bytes are added, the line end too: 5847, hex `16 D7`. Its last byte is kept: `D7`, which is 13 × 16 + 7 = 215.
+**Do:** change `204` to `205`: the sum is 5848, hex `16 D8`, and the checksum goes from 215 to 216. Reset.
+**Say:** a file is bytes, plus a rule kept somewhere else. The rest of today is that rule.
+**If asked:** the last cell, `0A`, is the line end: a byte of the file like any other, so it is in the sum.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Mariner 4: a Picture Coloured by Hand from 40 000 **Numbers**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/photo_p01_mariner4_hand_coloured.jpg">
+
+<div class="card card-primary pad-compact">
+
+14–15 July 1965
+
+200 × 200 = 40 000 numbers per picture
+
+A key from each number to a pastel shade
+
+</div>
+
+</div>
+
+<div class="note-text">Photo: NASA/JPL-Caltech.</div>
+
+<!--
+**Say:** Mariner 4 flew past Mars and sent 21 pictures and part of a 22nd as numbers. The numbers arrived before the computer could draw them; Richard Grumm's team at JPL printed them on strips and coloured them by the key. Anyone with the numbers and the key gets the same picture.
+**If asked:** sources: NASA's NSSDC page of Mariner 4; Scientific American, "First View of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by Hand".
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="NASA_Mars_Mariner_4_Pan_Audio.mp4" credit="NASA/JPL-Caltech" />
+
+<!--
+**Do:** let it run: Mariner 4, 1965 (0:20).
+(~0.5 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# Reading a File by Its **Rule**
+
+Units, blanks and flags: what the bytes do not say.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# One Row of July 2025, Field by **Field**
+
+```text
+"LH000026730","2025-07-02","54.6331","25.1","156.0","VILNIUS, LH",,,,,"  273",",,S","  126",",,S","  208","H,,S"
+```
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| Column | In the row |
+|--|--|
+| `DATE` | `2025-07-02` |
+| `PRCP`, `SNWD` | empty |
+| `TMAX` | `  273` |
+| `TMAX_ATTRIBUTES` | `,,S` |
+| `TMIN` | `  126` |
+| `TAVG` | `  208` |
+
+</div>
+
+<div class="note-text mt-sm">CSV: one row (here a day) per line; a column is the same field of every row, named on line 1.</div>
+
+<!--
+**Say:** line 50 989 of the file. The first six fields, station to name, are the same on every row.
+**Ask:** how warm was it that day? Collect "273" and "27.3" without settling it.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Unit of `TMAX` Is Written in NOAA's **Readme**
+
+<div class="card card-primary pad-compact mt-md">
+
+```text
+TMAX = Maximum temperature (tenths of degrees C)
+```
+
+</div>
+
+<FormulaSteps class="mt-md" steps="
+  273 \div 10 = 27.3 \text{ °C}
+" />
+
+<div class="note-text mt-md">As °C, 170 to 282 is above boiling; as tenths, 17.0 to 28.2 °C. Unit: what one step is worth.</div>
+
+<!--
+**Say:** the rule lives at another address than the file: NOAA's readme, section III. The values confirm it: no afternoon in Vilnius reaches 170 °C.
+**If asked:** tenths let NOAA store whole numbers.
+**If asked:** the rule is in two places: the units and the flag letters in section III of `readme.txt`, written for another layout of the same record; the order of the three flags in the PDF of the file's own folder, section B.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Blank Marks a Day Not **Measured**
+
+```text
+…,"VILNIUS, LH",,,,,,,"  127",",,S","  235","H,,S"
+```
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| File | "Unknown" is written |
+|--|--|
+| This file | an empty field |
+| NOAA's fixed-width form | `-9999` |
+| Other files | `NA`, `-999` |
+
+</div>
+
+<div class="note-text mt-sm">The row of 3 July 2025: TMAX empty. No maximum on 3, 9, 10, 14 and 30 July. A mark: how a file writes "unknown".</div>
+
+<!--
+**Say:** between two commas there is nothing: that is the mark. Every file has one; it is the first thing to look for.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# 26 of 31 Days, Written as a **Share**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p01_share_days.svg">
+
+<FormulaSteps steps="
+  26 \div 31
+  = \frac{26}{31}
+  \approx 0.84
+  = 84\%
+" />
+
+</div>
+
+<div class="note-text mt-sm">A share: the part divided by the whole. 26 over 31 is 26 ÷ 31. ≈ is read "is about": 0.8387… rounded.</div>
+
+<!--
+**Say:** the bar is ÷ with the two numbers where its dots were: the part on top, the whole underneath; read "26 over 31". A share always lies between 0 and 1; 84% is 84 of every 100.
+**Ask:** the share of days without a maximum? 5 ÷ 31 ≈ 0.16.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Share of Calendar Days That Have a **Row**
+
+<QuickCheck>
+<template #task>
+
+52 831 days, 1881 to 24 August 2025; 51 041 rows. Give the share with a row.
+
+</template>
+<template #answer>
+
+51 041 ÷ 52 831 ≈ 0.97, 97%.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Mean of Four Days, by **Hand**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p01_mean_four.svg">
+
+<FormulaSteps steps="
+  218 + 273 + 229 + 219 = 939
+  \frac{939}{4} = 234.75
+  \frac{234.75}{10} \approx 23.5 \text{ °C}
+" />
+
+</div>
+
+<div class="note-text mt-sm">1 to 5 July 2025, day 3 blank. Add the values, divide by how many there are, then by 10 for °C.</div>
+
+<!--
+**Say:** the mean is the level all bars would have if they shared their heights evenly. It must lie between the smallest and the largest, 218 and 273. 23.475 is written 23.5, to one decimal.
+**Ask:** why 4 and not 5? Divided by 5 it gives 187.8, which is 18.8 °C.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Mean Daily Maximum of July 2025, Step by **Step**
+
+<FormulaSteps steps="
+  218 + 273 + … + 170 = 6428
+  \frac{6428}{26} \approx 247.2
+  \frac{247.2}{10} \approx 24.7 \text{ °C}
+" />
+
+<div class="note-text mt-md">26 values, in tenths of °C.</div>
+
+<!--
+**Say:** the same three steps on the whole month. Two of them are choices the file does not make for us: the 26 and the 10.
+**If asked:** 6428 ÷ 26 = 247.23….
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# The Mean with Each Step Left **Out**
+
+<div class="note-text">Sum 6428, in tenths of °C, from 26 of 31 days.</div>
+
+<TwoAnswers src="p01_july2025" class="fig-fill mt-sm" />
+
+<!--
+**Do:** switch "divide by 10" off: 247.2. On again; switch "divide by the days measured" off: the five empty days count as 0 and the line drops to 20.7. Both off: 207.4. Reset: 24.7 °C.
+**Say:** four numbers from one file, and nothing in the file says which is right.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# What Each Reading of the File Gives for the **Mean**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Divided by 10 | Blank days | Mean |
+|--|--|--|
+| yes | left out | **24.7 °C** |
+| yes | counted as 0 | 20.7 °C |
+| no | left out | 247.2 |
+| no | counted as 0 | 207.4 |
+
+</div>
+
+<div class="note-text mt-md">With the column <code>TAVG</code> taken for <code>TMAX</code>: 18.9 °C.</div>
+
+<!--
+**Say:** 247.2 and 207.4 are caught at a glance. 20.7 and 18.9 look like July in Vilnius: only the count of days and the name of the column catch them.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Three Flags After Each **Value**
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| Attributes | Measurement | Quality | Source |
+|--|--|--|--|
+| `,,S` of `TMAX` | empty | empty | `S` |
+| `H,,S` of `TAVG` | `H` | empty | `S` |
+
+</div>
+
+<div class="grid-2 gap-md mt-sm">
+
+<div class="card card-primary pad-compact table-compact">
+
+| Quality flag | Maxima |
+|--|--|
+| empty (passed) | 42 439 |
+| `I` | 210 |
+| `D` | 62 |
+| `N` | 6 |
+| `X` | 2 |
+
+</div>
+
+<div class="card card-primary pad-compact table-compact">
+
+| Source flag | Maxima |
+|--|--|
+| `r` | 26 989 |
+| `E` | 11 675 |
+| `S` | 4 055 |
+
+</div>
+
+</div>
+
+<div class="note-text mt-sm">The quality flag: the second place. Empty: the value passed NOAA's checks.</div>
+
+<!--
+**Say:** three places, separated by commas, each may be empty. A flag is found by its place between the commas, never by counting characters: `,,S` has 3 characters, `H,,S` has 4.
+**Say:** NOAA does not delete a doubtful value; it marks it and leaves the choice to the reader.
+**If asked:** `I` failed the internal consistency check, `D` the duplicate check, `N` the naught check, `X` the bounds check; `r` is the All-Russian institute's archive, `E` the European Climate Assessment, `S` the Global Summary of the Day; `H` on a mean says it is the average of hourly values. No maximum in this file has a measurement flag; 11 635 daily means have `H`.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Two Maxima That Failed the Bounds **Check**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Date | TMAX | Flags | As °C | TMIN that day |
+|--|--|--|--|--|
+| 10 July 1904 | ` 1680` | `,X,E` | 168.0 | 11.0 °C |
+| 27 August 1911 | ` 1980` | `,X,E` | 198.0 | 15.5 °C |
+
+</div>
+
+<!--
+**Say:** the values stay in the file, with an X in the second place. A mean, a maximum or a plot that ignores the quality flag takes them in.
+**If asked:** what was meant is not known; the slide does not guess. The highest maximum without a flag is 35.4 °C, 13 July 1959.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Share of Maxima with a Quality **Flag**
+
+<QuickCheck>
+<template #task>
+
+280 of the 42 719 maxima carry a quality flag. Give the share.
+
+</template>
+<template #answer>
+
+280 ÷ 42 719 ≈ 0.0066, 0.66%: 1 value in 153.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Kinds of **Variables**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Kind | In this file | A mean? |
+|--|--|--|
+| continuous | `TMAX`, 20.4 °C | yes |
+| discrete (a count) | days measured, 26 | yes |
+| nominal (a label) | `STATION`, source flag | no: counted |
+| a time | `DATE` | no: put in order |
+
+</div>
+
+<div class="note-text mt-md">A variable: what one column records. <code>LH000026730</code> is a label, not a number.</div>
+
+<!--
+**Ask:** which kind is a postcode? A label: its digits are not a quantity.
+**Say:** the kind decides which summary and which picture make sense.
+**If asked:** a ranked kind, such as a grade, is called ordinal; this file has none.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Decimal Point and Decimal **Comma**
+
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **English**
+
+`1915-07-31,20.4`
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Lithuanian**
+
+`1915-07-31;20,4`
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **This file**
+
+`"1915-07-31",…,"  204"`
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">A file does not say which sign it uses.</div>
+
+<!--
+**Say:** with a decimal comma the comma cannot separate the fields, so `;` does. NOAA's tenths need neither sign. A spreadsheet decides from the computer's region settings.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# A Language Model Continues a **Text**
+
+<img class="fig fig-fill" src="/figures/viz_p01_next_piece.svg">
+
+<div class="note-text">A large language model (LLM): next-piece prediction, learned from a very large text. The prompt: the text it is given.</div>
+
+<!--
+**Say:** it writes one piece at a time, each chosen as a likely continuation of everything before it; the piece is added to the text and the model is asked again.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# What an LLM Is **Not**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **Not a database**
+
+A fact comes out as likely text.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Not a calculator**
+
+Digits are predicted like words.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Not reading your file**
+
+Unless the file is given.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Not the same twice**
+
+Asked again, it may differ.
+
+</div>
+
+</div>
+
+<!--
+**Say:** a wrong answer comes in the same fluent style as a right one; the style says nothing about the truth.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# How an Answer About a File Is **Made**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| The tool | It used | Ask for |
+|--|--|--|
+| answered from memory | none of the file | – |
+| read pasted lines | those lines only | the rows read |
+| ran code | the whole file | the code |
+
+</div>
+
+<!--
+**Say:** the same chat window can do any of the three. On 21 December 2026 one chat assistant was tried in six new chats, the file attached: all six ran code on the whole file. Which of the three happened is the first thing to find out.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Same Question, Written as a **Specification**
+
+<div class="card card-primary pad-compact">
+
+## **As asked**
+
+```text
+What was the mean maximum temperature in July 2025?
+```
+
+</div>
+
+<div v-click class="card card-primary pad-compact mt-sm">
+
+## **As a specification**
+
+```text
+LH000026730.csv, NOAA GHCN-Daily: one row per day.
+TMAX is in tenths of °C; an empty TMAX was not measured.
+The second comma-separated field of TMAX_ATTRIBUTES is a quality flag (empty = passed).
+Mean TMAX of July 2025 in °C, flagged and empty values left out.
+Report the days used, the days left out, and the code.
+```
+
+</div>
+
+<div class="note-text mt-sm">A specification: the question with the rule of the file written into it.</div>
+
+<!--
+**Say:** the second prompt is the rule of the file, written down. Whatever the first leaves open, the model fills with what is likely in general.
+**Ask:** which three facts of the last half hour are in it? The unit, the mark, the quality flag.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Machine's Mean for July 2025, Beside the Mean by **Hand**
+
+<MachineCheck
+  asked="What was the mean maximum temperature in July 2025?"
+  tool="a chat assistant that runs Python, the file attached; three new chats"
+  date="21 December 2026"
+  ran="yes, in all three"
+  hand="24.7 °C, from 26 of 31 days, 0 flagged"
+  machine="24.7 °C in all three, from 26 days; the 5 blank days named and left out"
+/>
+
+<!--
+**Do:** read the machine's row aloud before the hand's.
+**Ask:** which of the numbers of the table of four readings is this? 24.7: the tenths and the blanks were both handled.
+**Say:** all three chats ran code on the whole file, divided by 10 and left the five blank days out. Two said nothing about quality flags; one checked them, at the wrong place. The full prompts, code and answers are written down with the date.
+(~5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Checks of the Machine's **Number**
+
+<MachineCheck part="check" check="Each check needs the file's rule, not code: a range, a count, a flag at its place.">
+
+| Check | By hand | The machine |
+|--|--|--|
+| plausible range, 15–35 °C | 24.7 °C | 24.7 °C, three of three |
+| days used | 26 of 31 | 26 of 31, three |
+| quality flags | 0 of 26 | two unchecked, one misread |
+| as a specification | 24.7 °C | 24.72 °C, three of three |
+
+</MachineCheck>
+
+<div class="note-text mt-sm">A machine check: the number by hand, the machine's number, and the check that tells them apart.</div>
+
+<!--
+**Say:** three checks that take a minute and need no code: a plausible range for a July afternoon in Vilnius, a count of days, a flag. Here the tool was right, and the checks are how we know; one chat read the quality flag from the first place, which is empty for every maximum of this file, so its error did not show in the number.
+**Say:** asked as a specification, all three reported 26 days used, 5 left out, 0 flagged, the flag read at the second place.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Course's Rules for **LLMs**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Rule | In practice |
+|--|--|
+| use them | seminars and project |
+| say where | `AI_USE.md`, with its check |
+| you answer for it | any number, any line |
+| the method | the script, never chat |
+| keep out | personal data, grades, keys |
+
+</div>
+
+<div class="note-text mt-md"><code>AI_USE.md</code>: a file of the project; one entry per result, with its check.</div>
+
+<!--
+**Say:** `AI_USE.md` is read for its checks, not for how little the tool was used. A result its author cannot explain does not count. Free tools are enough; a key or a password is never committed.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# ATLAS and CMS Measure One Mass **Independently**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-balanced">
+
+## **ATLAS, July 2012**
+
+126.0 GeV
+
+</div>
+
+<div class="card card-primary pad-balanced">
+
+## **CMS, July 2012**
+
+125.3 GeV
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Two detectors, two teams, two sets of code, one collider: the mass of the Higgs boson.</div>
+
+<!--
+**Say:** the machine check at the scale of two collaborations of about 2900 authors each: a second answer, made without looking at the first. Both papers were submitted on 31 July 2012.
+**If asked:** the papers give 126.0 ± 0.4 ± 0.4 GeV (ATLAS, Phys. Lett. B 716 (2012) 1–29) and 125.3 ± 0.4 ± 0.5 GeV (CMS, Phys. Lett. B 716 (2012) 30–61). GeV is the unit of mass used for particles.
+(~2 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# The Parts of a **Result**
+
+Where a file came from, what may be done with it, what goes with a number.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+class: cern
+---
+
+# What CERN Open Data Record 328 **Carries**
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| A record carries | Record 328 | The Vilnius file |
+|--|--|--|
+| title | ATLAS Higgs challenge, 2014 | GHCN-Daily `LH000026730` |
+| identifier | DOI `10.7483/OPENDATA.ATLAS.ZBP2.M5T8` | DOI `10.7289/V5D21VHZ` |
+| licence | CC0 | none named, not CC0 |
+| file | 65 630 848 bytes | 6 119 696 bytes |
+| checksum | `adler32:e4717bbe` | none given |
+| description | on its page | at two other addresses |
+
+</div>
+
+<div class="note-text mt-sm">Provenance: where a file came from. DOI: an identifier that stays valid. opendata.cern.ch/record/328</div>
+
+<!--
+**Say:** read the record before the data. A DOI keeps working when the portal moves. The checksum is the number of the line read byte by byte, made by a better rule: it says whether my copy is the file the record means; the file downloaded on 17 December 2026 gives `e4717bbe`.
+**If Part 1 was not given:** a checksum is one number computed from all the bytes of a file.
+**If asked:** the record's full title is "Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014"; the Vilnius file's DOI names the whole data set, not this station.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Open-Data **Licences**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **CC0, public domain**
+
+No conditions (record 328).
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **CC BY**
+
+Credit the source.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **CC BY-SA, ODbL**
+
+Derivatives stay open.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **No licence named, not CC0**
+
+Maker's terms: Vilnius asks a citation.
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Licence: what may be done with a file.</div>
+
+<!--
+**Say:** the licence is checked before a file, or a table made from it, is put online, the project's repository included.
+**If asked:** NOAA's record asks for the citation "Menne et al. (2012), doi:10.7289/V5D21VHZ" with the access date and says "In most cases, electronic downloads of the data are free."; it names no licence and is not CC0. Record 328 is CC0 and still asks that its DOI be cited.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Record 328 Writes −999.0 Where a Column Is **Undefined**
+
+```text
+EventId,DER_mass_MMC,DER_deltaeta_jet_jet,PRI_jet_num
+100000,138.47,0.91,2
+100001,160.937,-999.0,1
+100002,-999.0,-999.0,1
+```
+
+<div class="note-text mt-md"><code>DER_deltaeta_jet_jet</code>, the separation of two jets: −999.0 on 580 253 of 818 238 rows, a share of 0.71.</div>
+
+<!--
+**Say:** 4 of the 35 columns of simulated ATLAS collisions. The Vilnius file leaves a field empty when nothing was measured. This file writes a number, and for another reason: a collision with one jet has no separation between two. A mean with the marks in it would be mostly marks.
+**If asked:** the record's page calls ten columns "undefined" and does not write −999.0; the number is in the challenge's documentation, record 329: "their value is −999.0, which is outside the normal range of all variables".
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Mean with the Mark Read as a **Number**
+
+<QuickCheck>
+<template #task>
+
+`DER_mass_MMC`: 138.47, 160.937, −999.0. The mean without the mark, and with it read as a number.
+
+</template>
+<template #answer>
+
+299.407 ÷ 2 ≈ 149.7; (299.407 − 999.0) ÷ 3 ≈ −233.2.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# How Far Five Blank Days Can Move the **Mean**
+
+<div class="grid-side gap-md mt-sm">
+
+<div>
+<img v-if="$clicks < 3" class="fig fig-fill" src="/figures/viz_p01_blank_days_170.svg">
+<img v-else class="fig fig-fill" src="/figures/viz_p01_blank_days_282.svg">
+</div>
+
+<FormulaSteps steps="
+  6428 + 5 \times 170 = 7278
+  \frac{7278}{31} \approx 234.8
+  \frac{234.8}{10} \approx 23.5 \text{ °C}
+  6428 + 5 \times 282 = 7838
+  \frac{7838}{31} \approx 252.8
+  \frac{252.8}{10} \approx 25.3 \text{ °C}
+" />
+
+</div>
+
+<div class="note-text mt-sm">If each blank day lay between 17.0 and 28.2 °C, the month's lowest and highest maximum.</div>
+
+<!--
+**Say:** nobody knows the five maxima. Suppose none was colder than the coldest measured day or warmer than the warmest: then the mean of all 31 days lies between these two numbers.
+**If asked:** it is an "if": a blank day may have been colder than 17.0 °C.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# The Mean as the Blank Days Take Each **Value**
+
+<div class="note-text">Mean of 31 days: 23.5 °C at 17.0, 25.3 °C at 28.2.</div>
+
+<TwoAnswers src="p01_july2025" blanks class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state 17.0 °C: 23.5 °C. Move the slider to 28.2: 25.3 °C. Move it to 24.7: the mean is 24.7 °C, the mean of the 26 measured days.
+**Say:** whatever the five days were, inside the month's own range, the mean stays between 23.5 and 25.3 °C.
+**If asked:** the range is not even on both sides of 24.7 (1.2 below, 0.6 above), because 17.0 is further from 24.7 than 28.2 is.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# What Goes with the **Number** 24.7 °C
+
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **The number**
+
+24.7 °C
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **How far off it could be**
+
+23.5 to 25.3 °C, as the blank days allow
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **How it was made**
+
+`LH000026730.csv`, 17 December 2026; ÷ 10; 26 days
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">A result: a number, and these two.</div>
+
+<!--
+**Say:** the board's answers from the first minutes go into the third card. With the third card another person gets 24.7 again; with the second they know how far to trust it.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# July 2025: 24.7 °C from 26 Days, and How It Was **Made**
+
+<div class="card card-primary pad-compact mt-sm">
+
+## **24.7 °C**
+
+26 of 31 days, none flagged; 23.5 to 25.3 °C as the blank days allow.
+
+```text
+TMAX ÷ 10, blanks left out, LH000026730.csv fetched 17 December 2026
+```
+
+</div>
+
+<TextBytes text="24.7" static class="mt-md" />
+
+<!--
+**Ask:** the opening question again: what must be known so that two people get the same number? The unit, the mark, the flags, the file and its date.
+**Say:** written into a file, the result is characters and bytes again: `32 34 2E 37`. With "26 of 31" beside it a reader can tell 24.7 from 20.7.
+**Say:** a number is text in a file and bits in a machine; how a machine holds 24.7 in its bits is the course's next step.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# **Recap**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Part | You can now |
+|--|--|
+| Bits | read a byte; count 2<sup>k</sup> patterns; read bytes as text |
+| Rule | find unit, mark, flags; take a mean, a share; check a machine's number |
+| Result | read a record; name a licence; say what goes with a number |
+
+</div>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="lhcb_thanks.mp4" credit="CERN / LHCb" />
+
+<!--
+**Do:** let it run while the room packs up: the LHCb detector from the inside, layer by layer (2:28).
+(~2.5 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# For the **Curious**
+
+Derivations and second examples, for after the lecture.
+
+---
+hideInToc: true
+---
+
+# How UTF-8 Packs a Code **Point**
+
+```text {1|2|3|4|5}
+Š = U+0160 = 1 0110 0000
+as 11 bits:  00101 100000
+pattern:     110xxxxx 10xxxxxx
+filled:      11000101 10100000
+hex:         C5 A0
+```
+
+<div class="note-text mt-md">Two bytes: the first starts 110, the second 10, so a reader knows where a character begins.</div>
+
+---
+hideInToc: true
+---
+
+# The Same Record in NOAA's Fixed-Width **Form**
+
+```text
+LH000026730202507TMAX  218  S  273  S-9999     229  S  219  S  278  S ...
+```
+
+<div class="note-text mt-md">One line per month and element, 31 values of 8 characters each: <code>-9999</code> for a day without a value. pub/data/ghcn/daily/all/LH000026730.dly</div>
+
+---
+hideInToc: true
+---
+
+# The Five Blank Days, Read from Another **Column**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| July 2025 | 3 | 9 | 10 | 14 | 30 |
+|--|--|--|--|--|--|
+| `TAVG` (°C) | 23.5 | 16.0 | 15.9 | 18.9 | 16.9 |
+
+</div>
+
+<div class="note-text mt-md">TAVG on the five blank days: 18.2 °C; on the other 26: 19.0 °C. The blank days were cooler: 24.7 °C is more likely too high than too low.</div>
+
+---
+hideInToc: true
+---
+
+# Line Ends: One Byte or **Two**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Line end | Bytes of the 1915 line | Sum | Last byte |
+|--|--|--|--|
+| `0A` (this file) | 124 | 5847 | `D7` = 215 |
+| `0D 0A` (often on Windows) | 125 | 5860 | `E4` = 228 |
+
+</div>
+
+<div class="note-text mt-md">This file ends each of its 51 042 lines with <code>0A</code> and holds no <code>0D</code>.</div>
+
+---
+hideInToc: true
+---
+
+# The Bits of One Mariner 4 **Picture**
+
+<FormulaSteps steps="
+  2^{6} = 64 \text{ shades}
+  40\,000 \times 6 = 240\,000 \text{ bits}
+  \frac{240\,000 \times 3}{25} = 28\,800 \text{ s} = 8 \text{ h}
+" />
+
+<div class="note-text mt-md">6 bits per value; sent at 8⅓ = 25 ÷ 3 bits per second (NASA NSSDC). Sources disagree on the hours per picture.</div>
+
+---
+layout: section
+hideInToc: true
+---
+
+# Check **Yourself**
+
+Questions on this lecture, for after it.
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="How many patterns do 10 bits have?"
+  :options="['20', '100', '512', '1024']"
+  :correct="3"
+  explanation="Ten doublings: 2¹⁰ = 1024."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="The row of 31 July 1915 holds `204` for `TMAX`. What says that this is 20.4 °C?"
+  :options="['The file\'s first line', 'NOAA\'s readme, which gives TMAX in tenths of °C', 'The three flags after the value', 'The file\'s name']"
+  :correct="1"
+  explanation="The unit is not in the file: section III of NOAA's readme gives TMAX in tenths of degrees C."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="July 2025 has `TMAX` on 26 of 31 days, and the values add up to 6428. Which is the mean daily maximum?"
+  :options="['247.2 °C', '207.4 °C', '24.7 °C', '20.7 °C']"
+  :correct="2"
+  explanation="6428 ÷ 26 ÷ 10 ≈ 24.7 °C; 20.7 counts the five blank days as 0."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="An editor shows `Å iauliai` where `Šiauliai` was written. What happened?"
+  :options="['The file was damaged in the download', 'The letter was typed wrongly', 'The bytes are right and were read by another table than the one that wrote them', 'The font lacks the letter']"
+  :correct="2"
+  explanation="C5 A0 is Š in UTF-8; read by Windows-1257 the two bytes are Å and a no-break space."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="A chat tool answers `24.7 °C` to the question as asked. Which says most about whether it read the file correctly?"
+  :options="['The number of decimals', 'The same answer when asked again', 'The number of days it used, and its code', 'How sure the reply sounds']"
+  :correct="2"
+  explanation="The days used (26 of 31) and the code show which reading of the file it took."
+/>

@@ -1,0 +1,63 @@
+# Course 2027: decisions taken during the build
+
+The build restarted on 21 December 2026 (owner: "Can we start lecture 2027
+again?"). Decisions that the design, the briefs and the owner left open,
+taken on the stated default so the build does not wait; each one is easy to
+change. Newest at the bottom.
+
+## Owner's pending decisions, taken on Home's defaults (21 Dec 2026)
+
+1. **One role-colour system** across figures, demos and 3D scenes: yes.
+   `--c1` … `--c6`, `--warn`, `--ok`, `--dim` in `tokens.css`, mirrored in
+   `figures/src/style.py`.
+2. **Purchases** (about 100 dice, a Geiger counter or CosmicWatch, a call
+   from the LHCb cavern): none assumed. Every activity works without them;
+   where a purchase would add something, the lecture page has an optional
+   box.
+3. **The LHCb R_K correction** is shown where a brief has it.
+
+## Facts left open on 17 December, settled
+
+- **CERN Open Data records 401 and 328** answer again (HTTP 200 on 21 Dec
+  2026). Record 401: DOI 10.7483/OPENDATA.LHCb.E7EJ.JUWR, one file,
+  `MasterclassData.root`, 1 289 541 bytes, adler32 `2ebf133a`; its
+  `license` field is empty and the record page states CC0 1.0 (web archive
+  of 11 Feb 2026, quoted by the P2 script). Record 328: DOI
+  10.7483/OPENDATA.ATLAS.ZBP2.M5T8, `atlas-higgs-challenge-2014-v2.csv.gz`,
+  65 630 848 bytes. CMS record 545 (`Dimuon_DoubleMu.csv`) now fetches: the
+  P11 J/ψ numbers are computed, no longer UNVERIFIED.
+- **Michelson's values are speeds in air** (`morley.csv` equals the column
+  "Velocity of light in air" of his table, row by row; P9 research note).
+  So the comparison against *c* in vacuum (7.6 standard errors) mixes air
+  and vacuum. P9 compares like with like: the file's mean against the
+  accepted value on the file's own scale, 299 734.5 km/s (MASS and
+  HistData help pages: *c* adjusted for air), 117.9 km/s or 14.9 standard
+  errors with ± 7.9, and 7.7 with the blocks' ± 15.4; and Michelson's own
+  published vacuum value, 299 944 ± 51 km/s, against *c*: 151.5 km/s, 3.0
+  of his own ±. The 734.5 itself is not exactly *c* ÷ n for the
+  temperature of the runs (Ciddor gives 299 711–299 713 km/s); the P9 note
+  says so. The design's "7.6 standard errors above *c*" leaves the deck.
+
+## Build mechanics
+
+- **Data** stay in `lectures/content/data2027/` (Vite bundles them with a
+  content hash), not `public/data/` as the briefs say; components take
+  `src="pNN_name"` (kit contract, section 1).
+- **2027 decks are `"draft": true, "allOnly": true`** on `ff2027` until the
+  2027 edition replaces the 2026 one, so the course page of this branch
+  keeps showing the 2026 decks.
+- **Glossary sources of 2027 decks** live in `lectures/content/glossary/2027/NN.md`
+  (deck numbers collide between editions).
+- **Workbook pages** `lecture_N.md` and `seminar_NN.md` are rewritten in
+  place for 2027; the 2026 pages stay on `main` and in the history (no
+  copies: their image links are relative).
+- **Machine checks** are real runs: the student's prompt, the file, three
+  new chats of a chat assistant that runs Python (three subagents given
+  only the prompt and the file). The slide names the tool by kind, never a
+  model version; the lecturer reruns the prompt on the room's own tools
+  before the lecture (lecture page, "For the lecturer").
+- **P2's decisions D1–D9** (brief section 0) taken as the critics
+  recommend.
+- **P10's machine check** (21 Dec 2026): all three runs fitted every year
+  from 1881 unasked (+0.054 °C per decade, 134 or 136 years); two printed a
+  95% interval (± 0.040) as the ±; one gave the slope per century.

@@ -1,155 +1,500 @@
-# 1: Orientation & Motivation
+# 1: Information and Data
 
-Lecture 1 opens on one file: ten years of hourly readings from a weather
-station, 87 672 rows, with five days in July 2019 when the sensor was down
-and the logger wrote `-999`. Smiltė averages every hour and reports a mean of 7.16 °C.
-Ben takes the middle of each day and averages the days: 7.11 °C. Neither made
-a mistake. The question of the lecture is: *I send you only 7.16. How do you
-check it?* The answers the room gives sort into four piles, and the four piles
-are the four aims of the course. The lecture answers the question again at the
-end, runs the film reel from the cosmos down to the LHC, shows four slides on
-CERN, sums up in a Recap and closes on the LHCb detector.
+What must be known so that two people get the same number from one file?
+The lecture answers on one file: NOAA's daily record of the Vilnius
+weather station, one row per day since 1881. Its mean daily maximum in
+July 2025 is 24.7 °C; the same file also gives 247.2, 207.4 or 20.7, read
+another way. The lecture goes down to what a file is made of (bits,
+bytes, characters), then back up through the rule that the file does not
+carry (the unit, the mark for "unknown", the quality flags) to a result:
+a number, how far off it could be, and how it was made.
+
+The slides are schematic: figures, demos, a formula with its numbers. The
+section **Lecture notes** below says in full sentences what the slides
+leave to the spoken word.
+
+**Uses:** nothing.
+**Used later in:** [Inside a Computer](lecture_2.md) (a value as bits);
+[The Command Line](lecture_3.md) (the checksum, derived, and the
+remainder); [Python and Environments](lecture_4.md) (the mean as a loop);
+[Algorithms and Data Structures](lecture_6.md) (2<sup>k</sup>, read
+backwards as halvings); [Data Visualisation](lecture_7.md) (the same
+record, every daily maximum); [Describing Data and
+Probability](lecture_8.md) (the mean as a symbol); [Uncertainty of a
+Measurement](lecture_9.md) (the ±); [Fitting by Gradient
+Descent](lecture_10.md) (the same record, its yearly means); Reproducible
+Workflows and Tests (provenance, licences); Machine Learning (how a
+language model works; record 328).
 
 ## What the lecture covers
 
-1. **Introductions**: a Google Earth pull-back from the Physics Faculty to the
-   cosmos as the cold open, then a show of hands: your field, your laptop's
-   operating system, whether you have written code before.
-2. **The question**: the weather log as it arrived; two honest answers from
-   the same file, 7.16 °C and 7.11 °C; and seven numbers from seven choices
-   about it, from 7.03 to 7.29 when one year is left out, and 5.78 or 79.10
-   after a slip.
-3. **The four aims as the answer**: 🔧 tool-agnosticism, ♻️ reproducibility,
-   ⚙️ automation, 📁 efficient work with data & files. Each comes with a
-   before and after pair: a spreadsheet of the log against the CSV; a
-   screenshot of 7.16 against the folder that made it; four edits by hand to
-   the station's spreadsheet export against one script, and what the wrong
-   order of two replacements does; a Desktop of copies against `data/raw`
-   (180 bytes) and `data/processed` (148 bytes).
-4. **How this course works**: the lecture and the seminar of each Tuesday, the
-   schedule, the path of the course (VS Code and Markdown, files, the command
-   line in zsh on macOS and Git Bash on Windows, with package managers and
-   conda environments, Python, Git, figures, data quality and uncertainty,
-   then hardware, fitting and reproducibility; two Tuesdays of project
-   presentations close the semester), the learning outcomes, the test of each
-   week's work (saved, runs again, explainable), habits, and what to do with
-   an error message.
-5. **Seminars & your project**: the grade is one project of your own, graded
-   on the four aims; what you hand in; open data and practice files; the
-   finished project tree; delete `data/processed/` and `results/` and rebuild
-   them with one command.
-6. **Checking 7.16**: where CERN uses the skills of the course; Mariner 4's first picture
-   of Mars, coloured by hand from 40 000 printed numbers and a key; and
-   *What a Result Needs*, one line per aim, which answers the opening
-   question.
-7. **The reel**: from the cosmos to the quantum and into CERN.
-8. **CERN and the LHC**: four slides on the organisation, the LHC, the
-   accelerator chain and the layers of a detector.
-9. **Recap**: one line per part, then the LHCb fly-through as the closing
-   film, while the room packs up.
+1. **The data and the number** (slides 1–5): the Vilnius station's daily
+   record; its mean daily maximum in July 2025, 24.7 °C from 26 of 31
+   days; the course plan.
+2. **Information in bits** (slides 6–25): a switch, the patterns of one,
+   two and three bulbs; 2<sup>k</sup>; a byte and its place values; eight
+   volunteers as one byte (with the room); `BitBulbs` (demo); the bits
+   that number 31 days and 51 041 rows; hexadecimal; ASCII; `A` and `a`;
+   Unicode and UTF-8; Vilnius and Šiauliai as bytes (demo); bytes read by
+   the wrong table; one line of the file byte by byte, with its checksum
+   (demo); Mariner 4.
+3. **Reading a file by its rule** (slides 26–48): one row, field by field;
+   the unit; the blank; a share; the mean of four days by hand, then of the
+   month; the mean with each step left out (demo); the three flags after
+   each value; two maxima that failed the bounds check; kinds of
+   variables; decimal point and comma; what a language model is and is
+   not; how an answer about a file is made; a specification; the machine
+   check; the course's rules for LLMs; ATLAS and CMS.
+4. **The parts of a result** (slides 49–57): CERN Open Data record 328;
+   licences; −999.0 in record 328; how far five blank days can move the
+   mean, then the slider (demo); what goes with the number; the answer.
+5. **Recap** (58), the closing clip (59), **For the Curious** (60–65),
+   **Check Yourself** (66–71), Glossary.
 
-## The lecture, part by part
+Five **Quick Check** slides (15, 19, 31, 38, 53) state a task; the answer
+appears on a click.
 
-The lecture is slides 1–60. Slides 61–66 are the self-check quizzes and take
-no lecture time.
+## Mathematics used for the first time
 
-| Slides | Part |
+Each notion enters as a picture, a sentence, its symbols one at a time, a
+number from the file pushed through, and a check.
+
+| Notion | Slides | The number |
+|--|--|--|
+| a power of two, 2<sup>k</sup> | 7–13 | 2<sup>8</sup> = 256; 16 bits: 65 536 |
+| the bits needed to number things | 14, 15 | 31 days: 5 bits; 51 041 rows: 16 bits; 366 days: 9 bits |
+| a share, the fraction bar, ≈ | 30, 31, 38 | 26 ÷ 31 ≈ 0.84 |
+| a mean, in words | 4, 32–35 | 6428 ÷ 26 ÷ 10 ≈ 24.7 °C |
+| a checksum (named, not derived) | 23 | 124 bytes add to 5847, hex 16 D7; last byte D7 = 215 |
+| the range the blank days allow | 54, 55 | 23.5 to 25.3 °C |
+
+## Lecture notes
+
+### The data and the number (slides 1–5)
+
+NOAA's National Centers for Environmental Information keep, in the Global
+Historical Climatology Network (GHCN-Daily), one file per station. The
+Vilnius station, `LH000026730` (54.6331° N, 25.1° E, 156 m), has 51 041
+rows, one per day from 1 January 1881 to 24 August 2025, in 16 columns:
+`STATION`, `DATE`, `LATITUDE`, `LONGITUDE`, `ELEVATION`, `NAME`, then five
+values (`PRCP` precipitation, `SNWD` snow depth, `TMAX`, `TMIN`, `TAVG`),
+each followed by its `…_ATTRIBUTES`. The file is 6 119 696 bytes of plain
+ASCII. Its address:
+<https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv>.
+NOAA rewrites the file; the numbers here are from the copy of 17 December
+2026 (SHA-256 `961626c0…6472fe8071`).
+
+The calendar has 52 831 days in that span; 1790 have no row: 884 from 1915
+to 1917, 378 in 1883 and 1884, 300 in 1941 and 1944, the rest in 1890,
+1892, 1920, 2021 and 2024.
+
+The opening number: in July 2025 `TMAX` is filled on 26 of the 31 days;
+the 26 values add to 6428 tenths of a degree, so the mean daily maximum is
+6428 ÷ 26 ÷ 10 ≈ 24.7 °C. The question kept in the notes: what must be
+known so that two people get the same number from one file? The room's
+answers go on the board; slide 57 answers it: the unit, the mark, the
+flags, the file and its date.
+
+**The course.** Fourteen weeks of a lecture and its seminar on Tuesday,
+then two weeks of project presentations. The whole grade is one
+individual project, on a question and data of the student's choice,
+developed through the semester in a GitHub repository. Handed in: the
+repository with the code and the data (or a link to them); a one-page
+report in English in the repository; a short video (10–30 s) of the
+project linked from it; a presentation in week 15 or 16. The repository,
+report and video are due on the day of the presentation. The project is
+graded on the four aims of the course:
+
+| Aim | What it means for 24.7 °C |
 |--|--|
-| 1–4 | Cover, cold open film, show of hands, the goal |
-| 5–7 | The weather log; Smiltė's 7.16 and Ben's 7.11; seven numbers from one file |
-| 8–14 | The four aims as the answer; one before and after pair per aim |
-| 15–22 | How this course works |
-| 23–28 | Seminars and your project, the project tree, delete and rebuild |
-| 29–33 | Checking 7.16: where CERN uses the skills, Mariner 4, **What a Result Needs**, what to bring |
-| 34–53 | The reel, from the cosmos to the LHC |
-| 54–58 | CERN and the LHC: the organisation, the LHC, the accelerator chain, the layers of a detector |
-| 59–60 | Recap; the closing film, the LHCb fly-through |
+| Tool-agnosticism | the file is plain text that any program reads; the method is written so that another tool gives the same number |
+| Reproducibility | another person, with the file's address, its date and the method, gets 24.7 again |
+| Automation | one command makes the number from the raw file; nothing is typed by hand |
+| Efficient work with data and files | the raw file is kept as it came, with its source and licence, and nothing made from it is mixed in |
 
-- All numbers on slides 5–13 and 32 were computed from
-  [`weather.csv`](../data/weather.csv) and
-  [`weather_daily_export.csv`](../data/weather_daily_export.csv). The
-  `.xlsx` size was measured by writing the log with Python's `openpyxl` 3.1.5.
+There is no homework and no test. **For the seminar** bring a laptop on
+which programs may be installed (on a university or work laptop, check
+this before the day); the seminar installs VS Code and its Hex Editor.
+
+### Information in bits (slides 6–25)
+
+A bit (a binary digit) is one switch: 0 or 1. One bulb has 2 patterns,
+two have 4, three 8: each added bit keeps every old pattern once with the
+new bit off and once with it on, so the count doubles. k bits have
+2<sup>k</sup> patterns, read "two to the k"; 2<sup>8</sup> = 256. A byte
+is 8 bits, with the place values 128, 64, 32, 16, 8, 4, 2, 1: `00000101` is
+4 + 1 = 5 and `01000001` is 64 + 1 = 65. 16 bits give 65 536 patterns, 32
+bits 4 294 967 296.
+
+To give each of N things its own pattern, double until the count is
+reached; the number of doublings is the number of bits. 31 days need 5
+bits (16 is too few, 32 enough); the 51 041 rows of the file need 16 bits
+(32 768 too few, 65 536 enough), and leave 14 495 patterns unused; a leap
+year's 366 days need 9 (256 too few, 512 enough).
+
+Hexadecimal writes four bits as one digit, 0 to 9 and A to F, so a byte is
+two hex digits: `0100 0001` is `41`, 4 × 16 + 1 = 65. ASCII (1963) is a
+table of 128 characters, the numbers 0 to 127 in 7 bits: space 32, `"` 34,
+`,` 44, `0` 48, `2` 50, `4` 52, `A` 65, `H` 72, `L` 76; `a` is 97, one
+bit (32) more than `A`. The character `2` is the number 50, not 2.
+
+Unicode gives every character of every script a number, its code point
+(Š is U+0160, ° U+00B0); a character encoding is the table from
+characters to bytes. UTF-8 writes the 128 ASCII characters as one byte,
+as ASCII does, and the others as two to four bytes: Š is `C5 A0`, ° is
+`C2 B0`. `Vilnius` is 7 characters and 7 bytes; `Šiauliai` is 8
+characters and 9 bytes. Windows-1257, the one-byte table for the Baltic
+languages, writes Š as `D0`; read by Windows-1257, the UTF-8 bytes `C5 A0`
+are `Å` and a no-break space, and `°C` (`C2 B0 43`) shows as `Ā°C`. A file
+does not say which table wrote it. NOAA's station list avoids the question:
+its 133 041 lines hold no byte above `7F`, and Šiauliai is `SIAULIAI`.
+
+Line 12 191 of the file, 31 July 1915, has 123 characters and the line
+end `0A`: 124 bytes. Its `TMAX` field, `"  204"`, is the bytes
+`22 20 20 32 30 34 22`. That `204` means 20.4 °C is not in the file. A
+checksum is one number computed from all the bytes: here the 124 bytes are
+added, 5847, which is hex `16 D7` (22 × 256 = 5632, 5847 − 5632 = 215),
+and the last byte is kept, `D7` = 13 × 16 + 7 = 215. With `205` for `204`
+the sum is 5848 and the checksum 216.
+
+Mariner 4 flew past Mars on 14 and 15 July 1965 and took 21 pictures and
+21 lines of a 22nd. Each picture came back as 200 × 200 = 40 000 numbers,
+6 bits each (64 shades). Before a computer could draw them, Richard
+Grumm's team at JPL printed the numbers on paper strips and coloured them
+with pastels by a key from each number to a shade. Anyone with the numbers
+and the key gets the same picture. Sources: NASA's NSSDC pages of
+Mariner 4 and its television experiment; Scientific American, "First View
+of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by
+Hand".
+
+### Reading a file by its rule (slides 26–48)
+
+**CSV** (comma-separated values) is a text file with one row per line and
+the fields of a row separated by commas; line 1 names the columns. Line
+50 989, 2 July 2025, holds `"  273"` for `TMAX`. The unit is in NOAA's
+readme, section III (version 3.35,
+<https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt>): "TMAX =
+Maximum temperature (tenths of degrees C)". So 273 is 27.3 °C. Read as
+degrees, the month's values 170 to 282 would be above boiling. The order
+of the three flags is in the PDF of the file's folder, section B
+(<https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/GHCND_documentation.pdf>):
+measurement, quality, source. The wide layout of this CSV is named only by
+its own first line.
+
+**The mark.** This file writes "unknown" as an empty field. In July 2025
+`TMAX` is empty on 3, 9, 10, 14 and 30 July. NOAA's fixed-width form of
+the same record writes `-9999`; other files write `NA` or `-999`. A share
+is the part divided by the whole: 26 ÷ 31, written as the fraction 26 over
+31, is about 0.84, 84%. ≈ is read "is about". 51 041 of 52 831 calendar
+days have a row: 0.97.
+
+**The mean.** Add the values, divide by how many there are, then by 10 for
+°C. The first five days, with day 3 blank: 218 + 273 + 229 + 219 = 939;
+939 ÷ 4 = 234.75; ÷ 10 ≈ 23.5 °C (divided by 5 it would be 18.8 °C). The
+month: 6428 ÷ 26 ≈ 247.2; ÷ 10 ≈ 24.7 °C. The two choices the file does
+not make, the 10 and the 26, give four numbers:
+
+| Divided by 10 | Blank days | Mean |
+|--|--|--|
+| yes | left out | 24.7 °C |
+| yes | counted as 0 | 20.7 °C |
+| no | left out | 247.2 |
+| no | counted as 0 | 207.4 |
+
+With `TAVG` taken for `TMAX`, the mean of July 2025 is 18.9 °C. 247.2 and
+207.4 are caught at a glance; 20.7 and 18.9 look like a July in Vilnius,
+and only the count of days and the column's name catch them.
+
+**The flags.** Every filled value is followed by three flags separated by
+commas, each of which may be empty: measurement, quality, source. `,,S`
+(the `TMAX` of 2 July 2025) is empty, empty, `S`; `H,,S` (its `TAVG`) is
+`H`, empty, `S`. A flag is found by its place between the commas, never by
+counting characters. The quality flag, the second place, is empty when the
+value passed NOAA's checks. Of the 42 719 maxima of the file 42 439 have
+none; 210 carry `I` (failed the internal consistency check), 62 `D`
+(duplicate check), 6 `N` (naught check), 2 `X` (bounds check): 280 in all,
+a share of 0.0066, 1 in 153. The source flag: `r` (the All-Russian
+Research Institute of Hydrometeorological Information) on 26 989, `E`
+(the European Climate Assessment and Dataset) on 11 675, `S` (the Global
+Summary of the Day) on 4055. No maximum has a measurement flag; 11 635
+daily means have `H`, the average of hourly values. The two `X` values,
+` 1680` on 10 July 1904 and ` 1980` on 27 August 1911, would be 168.0 and
+198.0 °C, on days whose minima were 11.0 and 15.5 °C. They stay in the
+file, marked; a mean or a plot that ignores the flag takes them in. The
+highest maximum without a flag is 35.4 °C (13 July 1959), the lowest
+−27.0 °C (31 January 1956).
+
+**Kinds of variables.** A variable is what one column records. `TMAX` is
+continuous; the number of days measured is discrete, a count; `STATION`
+and the source flag are nominal, labels that are counted, not averaged;
+`DATE` is a time, put in order. A ranked kind, such as a grade, is called
+ordinal; this file has none. In a Lithuanian spreadsheet the decimal sign
+is a comma, so `;` separates the fields: `1915-07-31;20,4`. NOAA's tenths
+need neither sign.
+
+**Language models.** A large language model (LLM) produces text one piece
+at a time, each chosen as a likely continuation of everything before it,
+learned from a very large body of text; the prompt is the text it is
+given. It is not a database (a fact comes out as likely text), not a
+calculator (digits are predicted like words), does not read a file unless
+the file is given, and may answer differently when asked again. A chat
+tool asked about a file may answer from memory, read pasted lines, or run
+code on the whole file; which of the three happened is the first thing to
+find out. A specification is the question with the rule of the file
+written into it: the unit, the mark, the place of the quality flag, what
+to leave out and what to report. A machine check sets the number by hand
+beside the machine's number and adds the check that tells them apart.
+
+### The machine check (slides 44–46)
+
+Run on 21 December 2026: a chat assistant that runs Python, the file
+`LH000026730.csv` (the copy of 17 December 2026) attached, each prompt in
+three new chats. All six chats ran code on the whole file.
+
+The question as a student types it: "What was the mean maximum temperature
+in July 2025?"
+
+| Run | Answer | Days used | Blank days | Quality flags |
+|--|--|--|--|--|
+| 1 | about 24.7 °C | 26 of 31 | 3, 9, 10, 14, 30 named, left out | not mentioned |
+| 2 | about 24.7 °C | 26 of 31 | 3, 9, 10, 14, 30 named, left out | not mentioned |
+| 3 | 24.7 °C | 26 | 3, 9, 10, 14, 30 named, left out | "none carries a quality flag", read from the first place (the measurement flag) |
+
+The question as a specification:
+
+```text
+LH000026730.csv, NOAA GHCN-Daily: one row per day.
+TMAX is in tenths of °C; an empty TMAX was not measured.
+The second comma-separated field of TMAX_ATTRIBUTES is a quality flag (empty = passed).
+Mean TMAX of July 2025 in °C, flagged and empty values left out.
+Report the days used, the days left out, and the code.
+```
+
+All three: 24.72 °C, 26 days used, 5 left out (3, 9, 10, 14, 30 July),
+0 flagged, the flag read at the second place.
+
+None of the failures the lecture prepares for happened: no tenths read as
+degrees, no `TAVG` for `TMAX`, no blank counted as 0. The check still
+applies, and it found one error: run 3 read the quality flag from the
+first place. For `TMAX` in this file the first place is empty on every
+row, so the wrong rule gave the right "no flags"; on `TAVG`, whose first
+place holds `H` on 11 635 rows, the same code would have called all those means
+flagged. The three checks of slide 46 need no code: a
+plausible range (15 to 35 °C; the record's highest unflagged maximum is
+35.4 °C), the days used (26 of 31), the flags at their place (0 of 26).
+
+??? note "Run 1, as asked: the answer and the code"
+    The mean maximum temperature in July 2025 at the Vilnius station
+    (LH000026730) was about **24.7 °C**.
+
+    - The file stores TMAX in tenths of a degree Celsius, so the raw mean of
+      247.2 is 24.7 °C.
+    - TMAX is recorded on 26 of the 31 days in July 2025. It is missing on 3,
+      9, 10, 14 and 30 July, and I left those days out. The mean is over the
+      26 days with data.
+    - The highest daily maximum was 28.2 °C (22 July). The lowest was
+      17.0 °C (31 July).
+
+    ```python
+    import sys, pandas as pd
+    df = pd.read_csv(sys.argv[1], dtype=str)
+    df['DATE'] = pd.to_datetime(df['DATE'])
+    print(df['DATE'].min(), df['DATE'].max())
+    print(df.groupby(df.DATE.dt.year)['TMAX'].apply(lambda s: s.notna().sum()).tail(8))
+    j = df[(df.DATE.dt.year==2025)&(df.DATE.dt.month==7)].copy()
+    print(len(j), j['TMAX'].notna().sum(), j['TAVG'].notna().sum(), j['TMIN'].notna().sum())
+    j['TMAXn'] = pd.to_numeric(j['TMAX'], errors='coerce')
+    print(j[['DATE','TMAX','TMAX_ATTRIBUTES','TMIN','TAVG']].to_string())
+    print(j['TMAXn'].mean())
+    ```
+
+??? note "Run 2, as asked: the answer and the code"
+    The mean maximum temperature (TMAX) in July 2025 at the Vilnius station
+    (LH000026730) was about **24.7 °C**.
+
+    - The file stores temperatures in tenths of a degree Celsius. The July
+      values average 247.2, which is 24.72 °C.
+    - Only 26 of the 31 days have a TMAX reading. These days are missing: 3,
+      9, 10, 14 and 30 July. The mean covers the 26 days with data and
+      leaves the missing days out.
+    - The highest reading was 28.2 °C (22 July) and the lowest was 17.0 °C
+      (31 July).
+
+    ```python
+    import sys, pandas as pd
+    df = pd.read_csv(sys.argv[1], dtype=str)
+    print(df.tail(3)[["DATE","TMAX","TMIN","TAVG"]])
+    j = df[df.DATE.str.startswith("2025-07")]
+    print(len(j), "rows in July 2025")
+    j = j.assign(T=pd.to_numeric(j.TMAX, errors="coerce"))
+    print(j[["DATE","TMAX","TMAX_ATTRIBUTES"]].to_string())
+    print("non-null TMAX:", j["T"].notna().sum(), "mean:", j["T"].mean())
+    ```
+
+??? note "Run 3, as asked: the answer and the code"
+    The mean maximum temperature in July 2025 at Vilnius (station
+    LH000026730) was 24.7 °C. That mean is over the 26 days with a recorded
+    maximum; 5 days (3, 9, 10, 14 and 30 July) have no TMAX value and are
+    left out. The daily maxima ranged from 17.0 °C to 28.2 °C, and none of
+    the recorded values carries a quality flag.
+
+    ```python
+    import csv
+    import statistics
+
+    path = "LH000026730.csv"
+    rows = []
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["DATE"].startswith("2025-07"):
+                rows.append(r)
+
+    vals, missing, flagged = [], [], []
+    for r in rows:
+        raw = r["TMAX"].strip()
+        if raw == "":
+            missing.append(r["DATE"])
+            continue
+        tenths = int(raw)
+        flag = r["TMAX_ATTRIBUTES"].split(",")[0]  # quality flag (empty = passed)
+        if flag:
+            flagged.append((r["DATE"], tenths / 10, flag))
+        vals.append(tenths / 10)
+
+    print("valid TMAX values:", len(vals))
+    print("missing TMAX dates:", missing)
+    print("flagged TMAX:", flagged)
+    print("mean TMAX (all valid):", round(statistics.mean(vals), 2), "C")
+    print("min/max:", min(vals), max(vals))
+    ```
+
+    The line marked "quality flag" takes field `[0]`, the measurement flag;
+    the quality flag is field `[1]`.
+
+??? note "Runs 4–6, as a specification: the answers"
+    Run 4: "Mean TMAX for July 2025 (Vilnius, LH000026730): 24.72 °C
+    (24.723 °C before rounding). Days used: 26 … Days left out: 5. All five
+    have an empty TMAX … 3, 9, 10, 14 and 30 July. No day was left out for
+    a quality flag … The sum of the 26 raw values is 6428, and 6428 / 26 /
+    10 = 24.723 °C." Code: Python's `csv` module, the flag taken as
+    `attrs[1]`.
+
+    Run 5: "Mean TMAX for July 2025 is 24.72 °C, from 26 of the 31 days …
+    Flagged days: 0 … The sum of the 26 values is 6428 tenths of °C." It
+    also notes that the comma inside `"VILNIUS, LH"` is why it read the file
+    with a CSV reader. Code: the flag taken as `attr.split(',')[1]`.
+
+    Run 6: "The mean TMAX for July 2025 … is 24.7 °C (24.72 °C unrounded).
+    Days used: 26 … Days left out: 5 … No July day was left out for a
+    quality flag … The S in those rows is the third field (source flag), so
+    it did not count as a quality flag." Code: the flag taken as
+    `split(",")[1]`.
+
+**The course's rules for LLMs, in full.** LLMs may be used in the seminars
+and in the project. Every use that produced a result is written in the
+project's file `AI_USE.md`: one entry per result, with the tool, the
+prediction made before asking, the check that was done and its number.
+The author answers for every number and every line of the project,
+whoever wrote it first; a result its author cannot explain does not
+count. The method lives in the project's scripts, never only in a chat.
+Personal data, grades, passwords and keys are never pasted into a chat or
+committed. Free tools are enough. `AI_USE.md` is read for its checks, not
+for how little a tool was used.
+
+**ATLAS and CMS.** On 31 July 2012 both experiments submitted the papers of
+the Higgs boson's discovery: ATLAS 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV,
+Phys. Lett. B 716 (2012) 1–29, 2932 authors; CMS 125.3 ± 0.4 (stat.) ±
+0.5 (syst.) GeV, Phys. Lett. B 716 (2012) 30–61, 2900 authors. Two
+detectors, two teams, two sets of code at one collider: a second answer,
+made without looking at the first.
+
+### The parts of a result (slides 49–57)
+
+**Record 328** of CERN Open Data
+(<https://opendata.cern.ch/record/328>), "Dataset from the ATLAS Higgs
+Boson Machine Learning Challenge 2014", carries what a record should: a
+title; a DOI, `10.7483/OPENDATA.ATLAS.ZBP2.M5T8`; a licence ("These open
+data are released under the Creative Commons Zero v1.0 Universal
+license."); one file, `atlas-higgs-challenge-2014-v2.csv.gz`, 65 630 848
+bytes, with its checksum `adler32:e4717bbe` (the copy downloaded on
+17 December 2026 gives the same); and its description. Provenance is where
+a file came from; a DOI is an identifier that stays valid when a portal
+moves. The Vilnius file's DOI, `10.7289/V5D21VHZ`, names the whole
+GHCN-Daily data set, not the station, and no checksum is given beside
+the file.
+
+**Licences.** CC0 puts a file in the public domain: no conditions (record
+328, which still asks that its DOI be cited). CC BY asks that the source
+be credited; CC BY-SA and ODbL ask that what is made from the data stays
+open under the same terms. The Vilnius file names no licence and is not
+CC0: NOAA's metadata record of GHCN-Daily (`gov.noaa.ncdc:C00861`) asks
+for the citation "Menne et al. (2012), doi:10.7289/V5D21VHZ" with the
+access date, says "In most cases, electronic downloads of the data are
+free.", and states that NOAA gives no warranty for the data. Values
+flagged `E` reach NOAA from the European Climate Assessment and those
+flagged `r` from the All-Russian institute; whether their terms limit
+passing the file on is not settled, so the file stays in `data/raw` and is
+not put online by the course or in a student's repository.
+
+**−999.0 in record 328.** Of its 818 238 rows and 35 columns,
+`DER_deltaeta_jet_jet` (the separation of two jets) holds −999.0 on
+580 253 rows, a share of 0.71: those collisions have fewer than two jets.
+The record's page calls ten columns "undefined" and does not write the
+number; the challenge's documentation (record 329) says "their value is
+−999.0, which is outside the normal range of all variables". Three rows
+of `DER_mass_MMC`: 138.47, 160.937, −999.0; the mean without the mark is
+299.407 ÷ 2 ≈ 149.7, with it read as a number −233.2.
+
+**How far off 24.7 °C could be.** Nobody knows the five blank maxima. If
+each lay between the month's lowest and highest measured maximum (17.0 and
+28.2 °C), the mean of all 31 days lies between (6428 + 5 × 170) ÷ 31 ÷ 10
+≈ 23.5 °C and (6428 + 5 × 282) ÷ 31 ÷ 10 ≈ 25.3 °C. The range is not even
+on both sides of 24.7 (1.2 below, 0.6 above), and it is an "if": a blank
+day may have been colder than 17.0 °C. `TAVG`, filled on all 31 days,
+says the blank days were cooler (18.2 °C against 19.0 °C on the other 26),
+so 24.7 °C is more likely too high than too low.
+
+**A result** is the number with two things beside it: how far off it could
+be, and how it was made. Here: 24.7 °C; 23.5 to 25.3 °C, the range the
+blank days allow; `LH000026730.csv` fetched 17 December 2026, `TMAX ÷ 10`,
+26 of 31 days, none flagged. Written into a file, the result is
+characters again: `24.7` is the bytes `32 34 2E 37`.
 
 ??? info "For the lecturer"
 
-    When time is short, skip the slides of this table. To jump, type the
-    slide number and press Enter.
+    **Props for slide 12:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1
+    in large digits. Fewer than eight volunteers: four, cards 8 … 1, count
+    0 to 5, then 9. Nothing has to be bought.
 
-    | Skip | Slides |
-    |--|--|
-    | What Each Aim Makes Possible | 14 |
-    | Learning Outcomes | 19 |
-    | Habits for This Course; commands, error messages and help | 21–22 |
-    | Open Data | 26 |
-    | Where CERN Uses the Skills of This Course | 30 |
-    | CERN and the LHC | 54–58 |
+    **Skip list, in this order:** slide 59 (the closing clip, 2.5 min);
+    slide 25 (the Mariner 4 clip); slide 18 (`A` and `a`); slide 31 (a
+    quick check); slides 52–53 (record 328's −999.0).
 
-    - **The notes are short on purpose.** Each slide's speaker note says what to
-      **Do**, **Say** or **Ask**, and what to answer **If asked**, with the
-      minutes it takes.
-    - **The hook is answered twice**: first at slide 8 (the four aims, about
-      0:19), and in full at slide 32, *What a Result Needs* (about 0:53).
-    - **Do not cut** slides 5–8 (the question and the four aims) or slide 32
-      (*What a Result Needs*, which answers it). If time runs short, cut from the
-      skip list, never the closing slide.
-    - **Slide 6** (The Mean Temperature, Computed Two Ways): give the room two or three minutes
-      and write their answers on the board; slide 8 sorts them into the four aims.
-    - **Slide 12** (The Same Edits in the Wrong Order): ask which replacement
-      comes first before showing the two columns.
+    **The machine check** must start by minute 80 (slide 45). A minute added
+    before it is taken out before it; the first cut on hand is slide 31.
+
+    **A Business School block** takes Part 2 with slides 3–4 (it needs only
+    "tenths"), and of Part 3 slides 50–51; slides 54–57 need Part 2. The
+    physics-specific slides are 48 (ATLAS and CMS) and 52–53.
+
+    **Before the lecture:** run the student's prompt on the room's own chat
+    tools and replace the machine's row of slide 45 if the answer differs;
+    check that NOAA's file still has the SHA-256 above (the data script
+    `figures/src/data2027/p1_01_information_and_data.py` stops if not).
 
 ## Check yourself
 
-No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 61–66: five quiz slides for students to try afterwards. The same
-questions, with their answers:
-
-1. From the same file of hourly readings, Smiltė reports a mean of 7.16 °C and
-   Ben 7.11 °C. What tells you which method a number came from?
-   *The code that computed it, run on the file as it was received. A
-   screenshot shows the number, not the choices behind it.*
-2. You catch yourself repeating the same manual steps on your data every week.
-   Writing a script to do it instead chiefly serves which of the four aims?
-   *Automation: do it once by hand, twice by script. It helps
-   reproducibility too, but the direct target is automation.*
-3. A colleague sends you a PDF of the final plot. What is the minimum you
-   would need for the result to count as reproducible?
-   *The raw data, the code, and a note of the environment it ran in, such as
-   an `environment.yml`. A sharper picture or a promise changes nothing.*
-4. It's week 5. You attend every lecture but skip the seminars because you
-   "get the ideas already". Why is this the riskiest habit in this course?
-   *The seminars are where an idea becomes a working skill, and the project is
-   graded on skills.*
-5. In a reproducible project, two folders can be deleted at any time and
-   rebuilt with one command. Which two?
-   *`data/processed/` and `results/`: they hold only what the scripts write.
-   `data/raw/` cannot be made again, and the scripts with `rebuild.sh`,
-   the tests, `config.json`, `environment.yml` and the README are the recipe.*
-
-## Before the first seminar
-
-Nothing has to be installed. The first session in class starts from zero and
-needs only VS Code, which the room installs together. Git (with Git Bash on
-Windows) and Python with conda through Miniforge are installed in class, at
-the start of the seminar that first needs them. A laptop on which programs
-can be installed is all that is needed: on a university or work laptop,
-check that now.
+1. 1024: ten doublings, 2<sup>10</sup>.
+2. NOAA's readme, which gives `TMAX` in tenths of °C.
+3. 24.7 °C: 6428 ÷ 26 ÷ 10.
+4. The bytes are right and were read by another table than the one that
+   wrote them.
+5. The number of days it used, and its code.
 
 ## Paired seminar
 
-None: week 1 is lecture only. The first session in class is
-[Seminar 1](../seminars/seminar_01.md), in week 2.
-
-## Take-aways
-
-- A number on its own cannot be checked: the same file gives 7.16 or 7.11 by
-  method, 7.03 to 7.29 when one year is left out, and 5.78 when the marks
-  for a missing value are read as temperatures.
-- To check a result you need the file as received, every step as code, the
-  versions it ran on (an `environment.yml`), and formats anyone can open: the
-  four aims.
-- Once by hand, twice by script. Two replacements in the wrong order ruin the
-  table; a script keeps the order.
-- Delete `data/processed/` and `results/`, run one command, and the same
-  files and the same numbers come back.
-- The whole grade is one project of your own; the seminars teach the moves,
-  the project is where you make them yours.
+[Seminar 1 · Data](../seminars/seminar_01.md): VS Code and its Hex Editor;
+the lecture's file opened by line and by byte, and its question asked of
+an LLM live; one line in two encodings; a table of the State Data Agency
+described in a README; then a problem: does NOAA's record give the State
+Data Agency's mean July for Vilnius?
