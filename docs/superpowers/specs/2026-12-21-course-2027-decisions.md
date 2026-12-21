@@ -79,3 +79,11 @@ change. Newest at the bottom.
   errors); the check slide shows that, against the reference on the file's
   scale. Seeded numbers in the notes are the data script's (seed 2027);
   the demos print their own and the notes follow them when built.
+- **The binary lecture as the model** (owner, 22 Dec 2026: "I like the
+  lecture about binary system"): Lecture 2, Inside a Computer, builds the
+  machine from its smallest part (a bit, the four cases of adding two
+  bits, the half adder, the full adder, eight in a chain, overflow, floats)
+  on one real number from the LHCb data, with the room acting out the
+  carry. Proposal, not yet decided: an LLM lecture built the same way
+  (word-pair counts, probabilities, softmax and temperature, attention,
+  the stack), and verification and validation as the course frame.

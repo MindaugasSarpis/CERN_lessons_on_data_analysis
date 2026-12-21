@@ -1020,6 +1020,39 @@ def published():
     for name, val, unit, src, quote, brief in P:
         add(name, val, unit, "published, opened 17 Dec 2026", brief, source=src, quote=quote)
 
+    # The LHCb R_K correction (owner's default, decisions log of 21 Dec 2026;
+    # improvements K7). Both papers read in full on 22 Dec 2026.
+    RK21 = "https://arxiv.org/abs/2103.11769"
+    RK22 = "https://arxiv.org/abs/2212.09153"
+    Q = [
+        ("pub.rk2021", 0.846, "", RK21,
+         "RK (1.1 < q2 < 6.0 GeV2/c4) = 0.846 +0.042 -0.039 (stat) +0.013 -0.012 (syst) ... Combining the uncertainties gives RK = 0.846 +0.044 -0.041; Nature Physics 18 (2022) 277"),
+        ("pub.rk2021_err_up", 0.044, "", RK21, "combined uncertainty"),
+        ("pub.rk2021_err_down", 0.041, "", RK21, "combined uncertainty"),
+        ("pub.rk2021_z", 3.1, "standard deviations", RK21,
+         "consistent with the SM expectation, 1.00 +- 0.01, at the level of 0.10% (3.1 standard deviations)"),
+        ("pub.rk_lumi", 9, "fb-1", RK21, "integrated luminosity of 9 fb-1 (2011-2018); the 2022 paper uses the same data sample"),
+        ("pub.rk_sm", 1.00, "", RK21, "the SM expectation, 1.00 +- 0.01"),
+        ("pub.rk2022", 0.949, "", RK22,
+         "central-q2 RK = 0.949 +0.042 -0.041 (stat) +0.022 -0.022 (syst); combined 0.949 +0.048 -0.047 (Fig. 28); Phys. Rev. D 108 (2023) 032002, with PRL 131 (2023) 051803"),
+        ("pub.rk2022_err_up", 0.048, "", RK22, "Fig. 28: RK central-q2 = 0.949 +0.048 -0.047"),
+        ("pub.rk2022_err_down", 0.047, "", RK22, "Fig. 28"),
+        ("pub.rk2022_shift_pid", 0.064, "", RK22,
+         "The biggest shift (0.064 with respect to Ref. [24]) is found to be due to the more stringent PID criteria applied here, which reduce the contribution from misidentified background processes that had previously not been accounted for appropriately."),
+        ("pub.rk2022_shift_fit", 0.038, "", RK22,
+         "the residual misidentified backgrounds are explicitly modeled in the fit, resulting in a further shift (0.038) compared to the previous analysis. These shifts add linearly."),
+        ("pub.rk2022_stat_width", 0.033, "", RK22,
+         "the statistical component of the difference ... a Gaussian distribution of width 0.033"),
+        ("pub.opera_final_ns", 6.5, "ns", "https://arxiv.org/abs/1109.4897v4",
+         "(6.5 +/- 7.4(stat.)(+8.3 -8.0 sys.)) ns, JHEP10(2012)093"),
+    ]
+    for name, val, unit, src, quote in Q:
+        add(name, val, unit, "published, opened 22 Dec 2026", None, source=src, quote=quote)
+    add("rk.diff", r(0.949 - 0.846, 3), "", "2022 minus 2021, same 9 fb-1 of data")
+    add("rk.shifts_sum", r(0.064 + 0.038, 3), "", "the two systematic shifts, added linearly")
+    add("rk2021.z_from_1", r((1.0 - 0.846) / 0.044, 2), "", "(1 - 0.846) / 0.044, the upper ±; the paper quotes 3.1 from its likelihood")
+    add("rk2022.z_from_1", r((1.0 - 0.949) / 0.048, 2), "", "(1 - 0.949) / 0.048")
+
 
 if __name__ == "__main__":
     main()

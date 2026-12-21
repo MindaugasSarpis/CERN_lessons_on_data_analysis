@@ -18,11 +18,12 @@ leave to the spoken word.
 [Algorithms and Data Structures](lecture_6.md) (steps and log₂),
 [Describing Data and Probability](lecture_8.md) (the 2 × 2 table),
 [Uncertainty of a Measurement](lecture_9.md) (the ± of a share),
-A Signal on a Background (signal and background in a window),
-Reproducible Workflows and Tests (a graph of steps with independent
+[A Signal on a Background, and How a Collaboration Checks It](lecture_11.md)
+(signal and background in a window),
+[Reproducible Workflows and Tests](lecture_12.md) (a graph of steps with independent
 branches, here run as jobs at the same time).
-**Used later in:** Machine Learning: from a Threshold to a Language Model
-(a threshold as a choice; a graphics card as many small multiply-adds).
+**Used later in:** [Machine Learning: from a Threshold to a Language
+Model](lecture_14.md) (a threshold as a choice; a graphics card as many small multiply-adds).
 
 ## What the lecture covers
 
