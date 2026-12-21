@@ -525,6 +525,7 @@ def distance_km(lat1, lon1, lat2, lon2):
 
     Add each check to `AI_USE.md` as three lines: the prediction, the
     check, its number.
+
 4. **Hand in** (5 min). The script, `environment.yml`, `AI_USE.md`, and one
    result line: the pair, the distance, the rows counted and why, the
    number of distances and the seconds, and what all 86 585 rows would
