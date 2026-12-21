@@ -637,7 +637,7 @@ class: fill cern
 <!--
 **Say:** across: the momentum of each charged particle across the beam; up: how often a collision of two protons makes such a particle. Points with error bars are the measurement; each line is the prediction of one simulation program; the lower panel divides each prediction by the measurement, so 1 means agreement. Both axes are logarithmic. A plot leaves the collaboration only after its review.
 **Ask:** point at the error bar, a prediction, the lower panel.
-**If asked:** the grey band on the left is where the detector cannot measure; the predictions run 20% to 50% above the data at high momentum.
+**If asked:** the grey band on the left is where the detector cannot measure; above 1 GeV/c the predictions lie from about 5% (Pythia 8.1 LHCb) to 50% (QGSJetII-04) above the measurement, and Sibyll 2.3d far above it at the highest momenta.
 (~2 min)
 -->
 
