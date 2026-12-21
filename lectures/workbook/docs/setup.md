@@ -2,16 +2,17 @@
 
 Everything the course needs on a laptop, step by step. The seminars install
 the same things in class (VS Code in [Seminar 1](seminars/seminar_01.md),
-the rest in [Seminar 4](seminars/seminar_04.md)); this page is for doing it
+the shell in [Seminar 3](seminars/seminar_03.md), Python in
+[Seminar 4](seminars/seminar_04.md)); this page is for doing it
 before, or catching up after.
 
 | Program | What it is for | First used |
 |--|--|--|
 | **VS Code** | the editor, with a terminal inside | Seminar 1 |
-| **the shell** | reads typed commands: zsh on macOS, Git Bash on Windows | Seminar 4 |
-| **Git** | keeps the versions of a project | Seminar 6 |
+| **the shell** | reads typed commands: zsh on macOS, Git Bash on Windows | Seminar 3 |
+| **Git** | keeps the versions of a project | Seminar 5 |
 | **Miniforge** | Python with **conda**, which installs packages into environments | Seminar 4 |
-| **a GitHub account** | a copy of your project online | Seminar 6 |
+| **a GitHub account** | a copy of your project online | Seminar 5 |
 
 **Windows: two ways.** **Git Bash** comes with Git and is what the seminars
 show; take it if unsure. **WSL2** runs a real Linux (Ubuntu) inside Windows,

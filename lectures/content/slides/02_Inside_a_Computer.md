@@ -34,8 +34,8 @@ hideInToc: true
 
 <!--
 **Say:** a line of a text file is bytes, and a rule kept elsewhere says what they mean; today a table of numbers from LHCb is followed down to its bytes, and then the machine that holds it.
-**Say:** each row is one pair of particles found together; four numbers were kept for it. Today only this matters: 91 583 rows, four numbers each.
-**If asked:** the mass peaks at 1865 MeV/c², the D⁰; `-100.0` marks a decay time that could not be computed. The record counts 53 948 events: one collision can give more than one pair.
+**Say:** each row is one pair of particles found together; four numbers were kept for it. Today only this matters: 91 583 rows, four numbers each.
+**If asked:** the mass peaks at 1865 MeV/c², the D⁰; `-100.0` marks a decay time that could not be computed. The record counts 53 948 events: one collision can give more than one pair.
 (~2.5 min)
 -->
 
@@ -46,13 +46,13 @@ class: fill
 
 # The Sizes of the Table as CSV, Compressed and **ROOT**
 
-<div class="note-text">91 583 rows × 4 numbers. The first mass, <code>1880.649</code>: 8 bytes as text, 4 as a number.</div>
+<div class="note-text">91 583 rows × 4 numbers. The first mass, <code>1880.649</code>: 8 bytes as text, 4 as a number.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes.svg">
 
 <!--
 **Ask:** where do the bytes go? Collect two guesses, answer none.
-**Say:** the same 366 332 numbers in three files; CSV is 3.0 times ROOT. ROOT is the binary file format of CERN's experiments. The hatched bar is a prediction: four numbers of 4 bytes a row.
+**Say:** the same 366 332 numbers in three files; CSV is 3.0 times ROOT. ROOT is the binary file format of CERN's experiments. The hatched bar is a prediction: four numbers of 4 bytes a row.
 (~2.5 min)
 -->
 
@@ -383,13 +383,13 @@ hideInToc: true
 | Bits | Patterns | Values |
 |--|--|--|
 | 8 | 256 | 0 to 255 |
-| 16 | 65 536 | 0 to 65 535 |
-| 32 | 4 294 967 296 | 0 to 4 294 967 295 |
+| 16 | 65 536 | 0 to 65 535 |
+| 32 | 4 294 967 296 | 0 to 4 294 967 295 |
 | 64 | about 1.8 × 10¹⁹ | 0 to about 1.8 × 10¹⁹ |
 
 </div>
 
-<div class="note-text mt-md">91 583 rows: 2¹⁶ = 65 536 is too few, 2¹⁷ = 131 072 is enough: 17 bits. A program counts them in a 32-bit integer.</div>
+<div class="note-text mt-md">91 583 rows: 2¹⁶ = 65 536 is too few, 2¹⁷ = 131 072 is enough: 17 bits. A program counts them in a 32-bit integer.</div>
 
 <!--
 **Say:** a binary file or an array fixes the width of each number in advance; that is what makes every row the same size.
@@ -423,7 +423,7 @@ hideInToc: true
 
 <!--
 **Say:** half of the patterns are given to the negative numbers, the ones that start with 1: a pattern from `10000000` on stands for its value − 256. The adder did nothing wrong: it has eight columns.
-**Ask:** a 16-bit unsigned counter shows 65 535; one more event? 0.
+**Ask:** a 16-bit unsigned counter shows 65 535; one more event? 0.
 (~2 min)
 -->
 
@@ -488,7 +488,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-float32 keeps 24 binary digits, about 7 decimal: 2²⁴ = 16 777 216.
+float32 keeps 24 binary digits, about 7 decimal: 2²⁴ = 16 777 216.
 
 </div>
 
@@ -545,7 +545,7 @@ class: demo
 <FloatBits :value="1880.649" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on 1880.649: sign `0`, power `10001001` (read out as 10), digits `11010110001010011000101`; bytes `44 EB 14 C5`, the four bytes of the mass as a number; stored 1880.6490478515625, step to the next float 0.000122. Pick 0.1: `3D CC CC CD`, stored 0.100000001490116, step 0.0000000075. Pick −100.0: the sign square turns on, `C2 C8 00 00`, stored exactly. Type 16777217: stored 16 777 216, step 2.
+**Do:** opens on 1880.649: sign `0`, power `10001001` (read out as 10), digits `11010110001010011000101`; bytes `44 EB 14 C5`, the four bytes of the mass as a number; stored 1880.6490478515625, step to the next float 0.000122. Pick 0.1: `3D CC CC CD`, stored 0.100000001490116, step 0.0000000075. Pick −100.0: the sign square turns on, `C2 C8 00 00`, stored exactly. Type 16777217: stored 16 777 216, step 2.
 **Ask:** before the three presses: 0.1, above or below? −100.0, exact? 16777217, what is stored?
 **Say:** the step grows with the number; its share of the number stays near one part in ten million.
 **If asked:** the eight power squares read 137 = 10 + 127; the power is stored plus 127, so that the stored pattern is never negative.
@@ -616,7 +616,7 @@ Every row: 16 bytes.
 <div class="note-text mt-md">Neither form says what the four numbers mean.</div>
 
 <!--
-**Say:** text can be read in any editor and every digit costs a byte. Binary is fixed in size and needs the rule: which kind of number, in which order. Here nothing is lost going from one to the other: all 366 332 values print back the same.
+**Say:** text can be read in any editor and every digit costs a byte. Binary is fixed in size and needs the rule: which kind of number, in which order. Here nothing is lost going from one to the other: all 366 332 values print back the same.
 (~2 min)
 -->
 
@@ -786,7 +786,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Toy CPU on 91 583 **Masses**
+# The Toy CPU on 91 583 **Masses**
 
 <QuickCheck>
 <template #task>
@@ -796,7 +796,7 @@ One instruction a mass, 3 ticks each, 3 GHz: ticks and time?
 </template>
 <template #answer>
 
-91 583 × 3 = 274 749 ticks: 0.09 ms.
+91 583 × 3 = 274 749 ticks: 0.09 ms.
 
 </template>
 </QuickCheck>
@@ -827,17 +827,17 @@ class: fill
 hideInToc: true
 ---
 
-# The Memory of 91 583 Masses in a Python List, by Hand and by the **Machine**
+# The Memory of 91 583 Masses in a Python List, by Hand and by the **Machine**
 
 <div class="note-text">Python, a programming language, keeps each number as a 64-bit float: 8 bytes. A list is its ordinary container.</div>
 
 <MachineCheck
-  asked="How much memory do 91 583 masses take in Python? (the file attached)"
+  asked="How much memory do 91 583 masses take in Python? (the file attached)"
   tool="a chat assistant that runs Python, the file attached; three new chats"
   date="21 December 2026"
   ran="yes, in all three"
-  hand="91 583 × 8 bytes = 732 664 bytes, 0.73 MB"
-  machine="3.0 MB as a list (2 998 976 bytes, 32 bytes a mass); 0.73 MB as an array; the same in all three"
+  hand="91 583 × 8 bytes = 732 664 bytes, 0.73 MB"
+  machine="3.0 MB as a list (2 998 976 bytes, 32 bytes a mass); 0.73 MB as an array; the same in all three"
 />
 
 <!--
@@ -858,7 +858,7 @@ hideInToc: true
 | Check | By hand | The machine |
 |--|--|--|
 | Bytes a number | 8 | 32 (8 + 24) |
-| The list | 732 664 bytes | 2 998 976 bytes |
+| The list | 732 664 bytes | 2 998 976 bytes |
 
 </MachineCheck>
 
@@ -870,7 +870,7 @@ sys.getsizeof(masses) + 91583 * sys.getsizeof(masses[0])
 <div class="note-text">Recorded on 64-bit CPython 3.14.</div>
 
 <!--
-**Say:** the line adds the size of the list itself, 800 984 bytes, and 91 583 times the size of one item, 24 bytes: 2 998 976, four times the hand's 732 664. The machine was right; the hand counted the values only, which is right for an array and not for a list.
+**Say:** the line adds the size of the list itself, 800 984 bytes, and 91 583 times the size of one item, 24 bytes: 2 998 976, four times the hand's 732 664. The machine was right; the hand counted the values only, which is right for an array and not for a list.
 (~2 min)
 -->
 
@@ -881,13 +881,13 @@ class: fill
 
 # A List Holds Addresses, an Array Holds the **Values**
 
-<div class="note-text">The same 91 583 numbers: 32.7 bytes each as a list, 8 as an array.</div>
+<div class="note-text">The same 91 583 numbers: 32.7 bytes each as a list, 8 as an array.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_list_array.svg">
 
 <!--
-**Say:** a Python list can hold anything, so it holds addresses, the numbers of memory cells, and every number is an object with a label: 800 984 + 2 197 992 = 2 998 976 bytes. An array fixes the kind of number, as a binary file does: 732 744 bytes. Following 91 583 addresses is also 91 583 jumps through memory.
-**If asked:** 8 + 24 = 32 bytes a number; a list built one item at a time keeps spare room for growth, hence 32.7; a copy made with `list()` takes 732 728 for the list itself.
+**Say:** a Python list can hold anything, so it holds addresses, the numbers of memory cells, and every number is an object with a label: 800 984 + 2 197 992 = 2 998 976 bytes. An array fixes the kind of number, as a binary file does: 732 744 bytes. Following 91 583 addresses is also 91 583 jumps through memory.
+**If asked:** 8 + 24 = 32 bytes a number; a list built one item at a time keeps spare room for growth, hence 32.7; a copy made with `list()` takes 732 728 for the list itself.
 (~2.5 min)
 -->
 
@@ -900,18 +900,18 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-91 583 masses as 4-byte floats: how many bytes?
+91 583 masses as 4-byte floats: how many bytes?
 
 </template>
 <template #answer>
 
-91 583 × 4 = 366 332 bytes: an eighth of the list.
+91 583 × 4 = 366 332 bytes: an eighth of the list.
 
 </template>
 </QuickCheck>
 
 <!--
-**If asked:** measured as `array('f')`: 366 412 bytes, 0.37 MB.
+**If asked:** measured as `array('f')`: 366 412 bytes, 0.37 MB.
 (~1 min)
 -->
 
@@ -926,8 +926,8 @@ hideInToc: true
 | Chip | Year | Transistors |
 |--|--|--|
 | Intel 4004 | 1971 | 2 300 |
-| Intel 8086 | 1978 | 29 000 |
-| Intel 80386 | 1985 | 275 000 |
+| Intel 8086 | 1978 | 29 000 |
+| Intel 80386 | 1985 | 275 000 |
 | Intel Pentium | 1993 | 3.1 million |
 | Intel Pentium 4 | 2000 | 42 million |
 | Intel Core 2 Duo | 2006 | 291 million |
@@ -1088,7 +1088,7 @@ hideInToc: true
 
 | | |
 |--|--|
-| Pixels | 448 × 512 = 229 376 |
+| Pixels | 448 × 512 = 229 376 |
 | Pixel to pixel | 55 µm |
 | Area | about 7 cm² |
 | Made in | 65 nm CMOS |
@@ -1141,7 +1141,7 @@ class: demo
 <MemoryScale src="p02_memory" view="time" extras tape class="fig-fill mt-sm" />
 
 <!--
-**Do:** "time": registers 0.3 ns to SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days, hard disk 1.1 years, tape about 13 000 years (2 minutes to the first byte); under the rule, apart from the levels, another computer, Vilnius–CERN and back: 4.9 years. "Size": the slow levels are the large ones.
+**Do:** "time": registers 0.3 ns to SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days, hard disk 1.1 years, tape about 13 000 years (2 minutes to the first byte); under the rule, apart from the levels, another computer, Vilnius–CERN and back: 4.9 years. "Size": the slow levels are the large ones.
 **Ask:** before "in human time", before the tape and before the other computer: how long?
 **Say:** a register read takes about one tick of the clock. No linear axis shows 0.3 ns and two minutes together.
 (~3 min)
@@ -1159,8 +1159,8 @@ class: cern
 | | |
 |--|--|
 | LHC data stored, December 2025 | 1 exabyte = 10¹⁸ bytes, most of it on tape |
-| Tapes | about 60 000 |
-| On average | 10¹⁸ ÷ 60 000 = 17 TB a tape |
+| Tapes | about 60 000 |
+| On average | 10¹⁸ ÷ 60 000 = 17 TB a tape |
 | The ROOT file of this lecture, 1.3 MB | fits 7.8 × 10¹¹ times |
 
 </div>
@@ -1208,7 +1208,7 @@ hideInToc: true
 
 <!--
 **Say:** each prefix is three tenfold steps.
-**If asked:** 1 MiB is 2²⁰ = 1 048 576 bytes; file managers differ in which they print.
+**If asked:** 1 MiB is 2²⁰ = 1 048 576 bytes; file managers differ in which they print.
 (~1.5 min)
 -->
 
@@ -1231,7 +1231,7 @@ hideInToc: true
 
 <div v-click class="card card-primary pad-compact">
 
-Measured: 3 926 142 bytes, 0.3% less.
+Measured: 3 926 142 bytes, 0.3% less.
 
 </div>
 
@@ -1252,14 +1252,14 @@ class: demo
 
 # The Size of the Table for Any Number of **Rows**
 
-<div class="note-text">Predicted: rows × bytes per row. Measured: the file on disk, shown at 91 583 rows.</div>
+<div class="note-text">Predicted: rows × bytes per row. Measured: the file on disk, shown at 91 583 rows.</div>
 
 <RowsTimesBytes src="p02_sizes" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on CSV: predicted 3 938 069, measured 3 926 142. Button "four float32": 91 583 × 16 = 1 465 328; the measured ROOT file, 1 289 541, is smaller. Button "CSV compressed": no prediction, measured 1 742 225. Move the rows to 1 billion: 43 GB as text, 16 GB as float32, the whole memory of this laptop.
+**Do:** opens on CSV: predicted 3 938 069, measured 3 926 142. Button "four float32": 91 583 × 16 = 1 465 328; the measured ROOT file, 1 289 541, is smaller. Button "CSV compressed": no prediction, measured 1 742 225. Move the rows to 1 billion: 43 GB as text, 16 GB as float32, the whole memory of this laptop.
 **Ask:** before "four float32": larger or smaller than ROOT? Before "CSV compressed" and before 1 billion rows: how large?
-**Say:** ROOT compresses each column on its own: 1 273 130 bytes of numbers and 16 411 that describe the table. A compressed size is not found by multiplying; it is measured.
+**Say:** ROOT compresses each column on its own: 1 273 130 bytes of numbers and 16 411 that describe the table. A compressed size is not found by multiplying; it is measured.
 (~3 min)
 -->
 
@@ -1292,7 +1292,7 @@ hideInToc: true
 | *to record* | | | |
 | *to record* | | | |
 | *to record* | | | |
-| Python, the 91 583 masses as a list | *to record* | | |
+| Python, the 91 583 masses as a list | *to record* | | |
 | *to record* | | | |
 
 </div>
@@ -1348,7 +1348,7 @@ hideInToc: true
 | Kept beside the bytes | |
 |--|--|
 | Name | `D0_KPi.csv` |
-| Size | 3 926 142 bytes |
+| Size | 3 926 142 bytes |
 | Changed | the day it was saved |
 | Owner | the user who saved it |
 
@@ -1371,11 +1371,11 @@ hideInToc: true
 
 | Form | Bytes | A value |
 |--|--|--|
-| CSV | 3 926 142 | 10.7 |
-| CSV compressed | 1 742 225 | 4.8 |
-| Four float32 | 1 465 328 | 4.0 |
-| ROOT | 1 289 541 | 3.5 |
-| Python list (masses) | 2 998 976 | 32.7 |
+| CSV | 3 926 142 | 10.7 |
+| CSV compressed | 1 742 225 | 4.8 |
+| Four float32 | 1 465 328 | 4.0 |
+| ROOT | 1 289 541 | 3.5 |
+| Python list (masses) | 2 998 976 | 32.7 |
 
 </div>
 
@@ -1392,7 +1392,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** as text every digit, comma and line end is a byte. As numbers a value is four bytes. ROOT compresses each column on its own. In memory the list takes 8 times the masses' 366 332 bytes as float32.
+**Say:** as text every digit, comma and line end is a byte. As numbers a value is four bytes. ROOT compresses each column on its own. In memory the list takes 8 times the masses' 366 332 bytes as float32.
 **Say:** every row of this list is a program someone started: a process, with its own memory. A program can also be started by typing its name.
 (~3.5 min)
 -->
@@ -1471,7 +1471,7 @@ hideInToc: true
 | 1 | 0.00000012 |
 | 0.1 | 0.0000000075 |
 | 1880.649 | 0.000122 |
-| 16 777 216 | 2 |
+| 16 777 216 | 2 |
 
 </div>
 
@@ -1502,13 +1502,13 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Column | Bytes on disk | Of 366 332 |
+| Column | Bytes on disk | Of 366 332 |
 |--|--|--|
-| `D0_MM` | 289 317 | 79% |
-| `D0_PT` | 314 364 | 86% |
-| `D0_TAU` | 327 369 | 89% |
-| `D0_MINIPCHI2` | 342 080 | 93% |
-| The description of the tree | 16 411 | |
+| `D0_MM` | 289 317 | 79% |
+| `D0_PT` | 314 364 | 86% |
+| `D0_TAU` | 327 369 | 89% |
+| `D0_MINIPCHI2` | 342 080 | 93% |
+| The description of the tree | 16 411 | |
 
 </div>
 
@@ -1579,10 +1579,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A table of 2 000 000 rows and five float32 columns, as binary: about how large?"
+  question="A table of 2 000 000 rows and five float32 columns, as binary: about how large?"
   :options="['10 MB', '40 MB', '80 MB', '400 MB']"
   :correct="1"
-  explanation="2 000 000 × 5 × 4 bytes = 40 000 000 bytes = 40 MB."
+  explanation="2 000 000 × 5 × 4 bytes = 40 000 000 bytes = 40 MB."
 />
 
 ---
@@ -1604,5 +1604,5 @@ hideInToc: true
   question="One million floats in a Python list take about:"
   :options="['4 MB', '8 MB', '32 MB', '1 GB']"
   :correct="2"
-  explanation="8 bytes of address and a 24-byte object each: about 32 bytes a number, 32 MB (measured 32 448 728 bytes). As an array, 8 MB."
+  explanation="8 bytes of address and a 24-byte object each: about 32 bytes a number, 32 MB (measured 32 448 728 bytes). As an array, 8 MB."
 />

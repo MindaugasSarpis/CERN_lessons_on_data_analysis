@@ -200,7 +200,7 @@ class: fill
 
 <!--
 **Say:** each place is worth twice the place to its right. Add the places whose bulb is on.
-**Say:** a file's size is counted in bytes: the Vilnius file has 6 119 696.
+**Say:** a file's size is counted in bytes: the Vilnius file has 6 119 696.
 (~2 min)
 -->
 
@@ -255,12 +255,12 @@ class: demo
 
 # Switch the Bits of One Byte and Read the **Number**
 
-<div class="note-text">8 bits: 256 patterns. 16 bits: 65 536. 32 bits: 4 294 967 296.</div>
+<div class="note-text">8 bits: 256 patterns. 16 bits: 65 536. 32 bits: 4 294 967 296.</div>
 
 <BitBulbs readouts="binary,decimal" class="fig-fill mt-sm" />
 
 <!--
-**Do:** three presses, each predicted by the room first: click the bulbs 64 and 1 for 65, the room's byte; press "16 bits": 65 536 patterns; press "32 bits": 4 294 967 296. Reset.
+**Do:** three presses, each predicted by the room first: click the bulbs 64 and 1 for 65, the room's byte; press "16 bits": 65 536 patterns; press "32 bits": 4 294 967 296. Reset.
 **Say:** sixteen more doublings between the last two counts.
 (~3 min)
 -->
@@ -270,7 +270,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Bits That Number 31 Days, Then 51 041 **Rows**
+# The Bits That Number 31 Days, Then 51 041 **Rows**
 
 <img class="fig fig-fill" src="/figures/viz_p01_doublings_31.svg">
 
@@ -278,8 +278,8 @@ class: fill
 
 <!--
 **Say:** to give each of 31 days its own pattern, keep doubling until the count is reached: 2, 4, 8, 16, 32. 16 is too few, 32 is enough: five doublings, 5 bits.
-**Do:** click: the same for the 51 041 rows of the file: 32 768 is too few, 65 536 is enough. 16 bits, two bytes.
-**If asked:** 16 bits leave 14 495 patterns unused.
+**Do:** click: the same for the 51 041 rows of the file: 32 768 is too few, 65 536 is enough. 16 bits, two bytes.
+**If asked:** 16 bits leave 14 495 patterns unused.
 (~2.5 min)
 -->
 
@@ -501,15 +501,15 @@ hideInToc: true
 
 | Line | Station |
 |--|--|
-| 41 641 | `SIAULIAI` |
-| 41 642 | `PANEVEZYS` |
-| 41 657 | `VARENA` |
+| 41 641 | `SIAULIAI` |
+| 41 642 | `PANEVEZYS` |
+| 41 657 | `VARENA` |
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">The bytes are right; the file is opened again with the right table. NOAA's list: 133 041 lines, no byte above 7F.</div>
+<div class="note-text mt-md">The bytes are right; the file is opened again with the right table. NOAA's list: 133 041 lines, no byte above 7F.</div>
 
 <!--
 **Say:** a file does not say which table wrote it. NOAA avoids the question and loses the letters.
@@ -541,7 +541,7 @@ class: demo
 hideInToc: true
 ---
 
-# Mariner 4: a Picture Coloured by Hand from 40 000 **Numbers**
+# Mariner 4: a Picture Coloured by Hand from 40 000 **Numbers**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -551,7 +551,7 @@ hideInToc: true
 
 14–15 July 1965
 
-200 × 200 = 40 000 numbers per picture
+200 × 200 = 40 000 numbers per picture
 
 A key from each number to a pastel shade
 
@@ -617,7 +617,7 @@ hideInToc: true
 <div class="note-text mt-sm">CSV: one row (here a day) per line; a column is the same field of every row, named on line 1.</div>
 
 <!--
-**Say:** line 50 989 of the file. The first six fields, station to name, are the same on every row.
+**Say:** line 50 989 of the file. The first six fields, station to name, are the same on every row.
 **Ask:** how warm was it that day? Collect "273" and "27.3" without settling it.
 (~1.5 min)
 -->
@@ -712,12 +712,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-52 831 days, 1881 to 24 August 2025; 51 041 rows. Give the share with a row.
+52 831 days, 1881 to 24 August 2025; 51 041 rows. Give the share with a row.
 
 </template>
 <template #answer>
 
-51 041 ÷ 52 831 ≈ 0.97, 97%.
+51 041 ÷ 52 831 ≈ 0.97, 97%.
 
 </template>
 </QuickCheck>
@@ -834,7 +834,7 @@ hideInToc: true
 
 | Quality flag | Maxima |
 |--|--|
-| empty (passed) | 42 439 |
+| empty (passed) | 42 439 |
 | `I` | 210 |
 | `D` | 62 |
 | `N` | 6 |
@@ -846,8 +846,8 @@ hideInToc: true
 
 | Source flag | Maxima |
 |--|--|
-| `r` | 26 989 |
-| `E` | 11 675 |
+| `r` | 26 989 |
+| `E` | 11 675 |
 | `S` | 4 055 |
 
 </div>
@@ -859,7 +859,7 @@ hideInToc: true
 <!--
 **Say:** three places, separated by commas, each may be empty. A flag is found by its place between the commas, never by counting characters: `,,S` has 3 characters, `H,,S` has 4.
 **Say:** NOAA does not delete a doubtful value; it marks it and leaves the choice to the reader.
-**If asked:** `I` failed the internal consistency check, `D` the duplicate check, `N` the naught check, `X` the bounds check; `r` is the All-Russian institute's archive, `E` the European Climate Assessment, `S` the Global Summary of the Day; `H` on a mean says it is the average of hourly values. No maximum in this file has a measurement flag; 11 635 daily means have `H`.
+**If asked:** `I` failed the internal consistency check, `D` the duplicate check, `N` the naught check, `X` the bounds check; `r` is the All-Russian institute's archive, `E` the European Climate Assessment, `S` the Global Summary of the Day; `H` on a mean says it is the average of hourly values. No maximum in this file has a measurement flag; 11 635 daily means have `H`.
 (~2.5 min)
 -->
 
@@ -893,12 +893,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-280 of the 42 719 maxima carry a quality flag. Give the share.
+280 of the 42 719 maxima carry a quality flag. Give the share.
 
 </template>
 <template #answer>
 
-280 ÷ 42 719 ≈ 0.0066, 0.66%: 1 value in 153.
+280 ÷ 42 719 ≈ 0.0066, 0.66%: 1 value in 153.
 
 </template>
 </QuickCheck>
@@ -1229,7 +1229,7 @@ class: cern
 | title | ATLAS Higgs challenge, 2014 | GHCN-Daily `LH000026730` |
 | identifier | DOI `10.7483/OPENDATA.ATLAS.ZBP2.M5T8` | DOI `10.7289/V5D21VHZ` |
 | licence | CC0 | none named, not CC0 |
-| file | 65 630 848 bytes | 6 119 696 bytes |
+| file | 65 630 848 bytes | 6 119 696 bytes |
 | checksum | `adler32:e4717bbe` | none given |
 | description | on its page | at two other addresses |
 
@@ -1307,7 +1307,7 @@ EventId,DER_mass_MMC,DER_deltaeta_jet_jet,PRI_jet_num
 100002,-999.0,-999.0,1
 ```
 
-<div class="note-text mt-md"><code>DER_deltaeta_jet_jet</code>, the separation of two jets: −999.0 on 580 253 of 818 238 rows, a share of 0.71.</div>
+<div class="note-text mt-md"><code>DER_deltaeta_jet_jet</code>, the separation of two jets: −999.0 on 580 253 of 818 238 rows, a share of 0.71.</div>
 
 <!--
 **Say:** 4 of the 35 columns of simulated ATLAS collisions. The Vilnius file leaves a field empty when nothing was measured. This file writes a number, and for another reason: a collision with one jet has no separation between two. A mean with the marks in it would be mostly marks.
@@ -1555,7 +1555,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">This file ends each of its 51 042 lines with <code>0A</code> and holds no <code>0D</code>.</div>
+<div class="note-text mt-md">This file ends each of its 51 042 lines with <code>0A</code> and holds no <code>0D</code>.</div>
 
 ---
 hideInToc: true

@@ -46,7 +46,7 @@ hideInToc: true
 
 <div class="card card-primary pad-balanced mt-lg">
 
-## **14 926 requests**
+## **14 926 requests**
 
 13 July 1995, 09:00–10:00 on the server's clock: the most of the 662 hours in the file.
 
@@ -251,7 +251,7 @@ class: fill
 
 # The Shell Is a Process That Starts **Processes**
 
-<div class="note-text">A line of text ends in one byte, <code>0A</code> (the number 10). <code>wc -l</code> counts those bytes: 1 891 714.</div>
+<div class="note-text">A line of text ends in one byte, <code>0A</code> (the number 10). <code>wc -l</code> counts those bytes: 1 891 714.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p03_process.svg">
 
@@ -562,7 +562,7 @@ $ wc -c data/raw/jul95.log
 205242368 data/raw/jul95.log
 ```
 
-205 242 368 ÷ 87 = 2 359 108 lines, if every line were like line 1.
+205 242 368 ÷ 87 = 2 359 108 lines, if every line were like line 1.
 
 </div>
 
@@ -687,9 +687,9 @@ $ tail -c 12 data/raw/jul95.log | xxd
 <div class="note-text mt-md">Two hexadecimal digits are one byte: <code>61</code> is <code>a</code>, <code>0a</code> the line end. After the last <code>0a</code>: 8 bytes <code>wc -l</code> does not count.</div>
 
 <!--
-**Say:** `xxd` shows each byte in hexadecimal and its characters on the right. Step 3 of the eight: 1 891 714 whole lines, each one request, and a piece, from 1 July to 28 July.
+**Say:** `xxd` shows each byte in hexadecimal and its characters on the right. Step 3 of the eight: 1 891 714 whole lines, each one request, and a piece, from 1 July to 28 July.
 **Ask:** was this copy cut on the way here, or does the archive's file end like this?
-**If asked:** 205 242 368 is 50 108 blocks of 4096 bytes: the file seems to have been cut at the end of a block.
+**If asked:** 205 242 368 is 50 108 blocks of 4096 bytes: the file seems to have been cut at the end of a block.
 (~1.5 min)
 -->
 
@@ -815,7 +815,7 @@ $ shasum -a 256 data/raw/jul95.log
   = 256 \text{ bits}
 " />
 
-<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes; one byte changed, or two swapped, gives other digits.</div>
+<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes; one byte changed, or two swapped, gives other digits.</div>
 
 <!--
 **Say:** the same 64 digits on every computer that holds these bytes.
@@ -846,9 +846,9 @@ data/raw/jul95.log.gz: OK
 
 | | From the source | Here |
 |--|--|--|
-| Packed | 20.7 MB | 20 676 672 bytes |
-| Unpacked | 205.2 MB | 205 242 368 bytes |
-| Requests, July and August | 3 461 612 | 1 891 714 + 1 569 898 |
+| Packed | 20.7 MB | 20 676 672 bytes |
+| Unpacked | 205.2 MB | 205 242 368 bytes |
+| Requests, July and August | 3 461 612 | 1 891 714 + 1 569 898 |
 
 </div>
 
@@ -881,7 +881,7 @@ $ grep -c '13/Jul/1995:09' data/raw/jul95.log
 <div class="note-text mt-md"><code>grep</code> passes on the lines that hold the text; <code>-c</code> counts them. Whether another hour had more, this count cannot say.</div>
 
 <!--
-**Say:** step 5 of the eight: 14 926, as stated. The pattern is in single quotes, so the shell hands it over unchanged.
+**Say:** step 5 of the eight: 14 926, as stated. The pattern is in single quotes, so the shell hands it over unchanged.
 (~2 min)
 -->
 
@@ -896,8 +896,8 @@ hideInToc: true
   tool="a chat assistant that runs Python, the .gz attached; five new chats"
   date="21 December 2026"
   ran="yes, in all five"
-  hand="13/Jul/1995:09, one hour of one day, as written: 14 926, with grep -c"
-  machine="13 July, 09:00–10:00: 14 926, in all five; all five named the other reading, four with hour 14 of every day: 122 479"
+  hand="13/Jul/1995:09, one hour of one day, as written: 14 926, with grep -c"
+  machine="13 July, 09:00–10:00: 14 926, in all five; all five named the other reading, four with hour 14 of every day: 122 479"
 />
 
 ```text
@@ -924,7 +924,7 @@ class: demo
 
 <!--
 **Do:** three presses. `404`: 2 lines light, one of them a reply of 4045 bytes with status 200. `" 404 `: 1 line. `-v GET`: 3 lines, a `HEAD` request, a request with no method and the piece `alyssa.p`.
-**Say:** on the whole file the three counts are 16 045, 10 845 and 4069.
+**Say:** on the whole file the three counts are 16 045, 10 845 and 4069.
 (~3 min)
 -->
 
@@ -932,12 +932,12 @@ class: demo
 hideInToc: true
 ---
 
-# `grep -c 404` Counts 16 045 **Lines**
+# `grep -c 404` Counts 16 045 **Lines**
 
 <QuickCheck>
 <template #task>
 
-`grep -c 404` prints 16 045; status 404 is on 10 845 requests. Name the other 5200.
+`grep -c 404` prints 16 045; status 404 is on 10 845 requests. Name the other 5200.
 
 </template>
 <template #answer>
@@ -948,7 +948,7 @@ hideInToc: true
 </QuickCheck>
 
 <!--
-**Say:** `grep -c '" 404 '`, the status with its quote and spaces, prints 10 845.
+**Say:** `grep -c '" 404 '`, the status with its quote and spaces, prints 10 845.
 (~1 min)
 -->
 
@@ -1103,7 +1103,7 @@ $ cut -d' ' -f4 data/raw/jul95.log | cut -d: -f2 | sort | uniq -c | sort -n | ta
 **Live:** `↑` and one stage more each time.
 **Do:** on the figure, count the colons to field 2.
 **Ask:** before the fifth step: how many rows?
-**Say:** the sort pushed the odd line to the end; a sorted column shows its ends first, and a wrong value usually sits at an end. Over the month the busiest hour of the day is 14:00–15:00, 122 479 requests in 28 days: not yet one hour of one day. A plain `sort` compares text, character by character: as text, `99981` comes after `999424`.
+**Say:** the sort pushed the odd line to the end; a sorted column shows its ends first, and a wrong value usually sits at an end. Over the month the busiest hour of the day is 14:00–15:00, 122 479 requests in 28 days: not yet one hour of one day. A plain `sort` compares text, character by character: as text, `99981` comes after `999424`.
 **If asked:** `cut -d: -f2` on the whole line gives 29 rows: 40 lines, from 4 hosts, have a colon in the host name. A plain `sort` gives the same three lines here, because `uniq -c` pads its counts to one width.
 (~5 min)
 -->
@@ -1115,12 +1115,12 @@ class: demo
 
 # Lines In and Out of Each **Stage**
 
-<div class="note-text">1 891 715 lines enter <code>uniq -c</code>. 25 leave; without <code>sort</code>, 663.</div>
+<div class="note-text">1 891 715 lines enter <code>uniq -c</code>. 25 leave; without <code>sort</code>, 663.</div>
 
 <PipeStages src="p3_pipe" keyname="hour_of_day" stage="uniq -c" class="fig-fill mt-sm" />
 
 <!--
-**Do:** read the counts between the boxes left to right, with no press: 1 891 714 requests and a piece in; 1 891 715 lines after each `cut` and after `sort`; 25 after `uniq -c`; 25 after `sort -n`; 1 after `tail -n 1`. Then three presses: the stage `sort`, its first lines out; the switch `sort` off, 663 rows, the first of them `3565 00`; the switch on again.
+**Do:** read the counts between the boxes left to right, with no press: 1 891 714 requests and a piece in; 1 891 715 lines after each `cut` and after `sort`; 25 after `uniq -c`; 25 after `sort -n`; 1 after `tail -n 1`. Then three presses: the stage `sort`, its first lines out; the switch `sort` off, 663 rows, the first of them `3565 00`; the switch on again.
 **Ask:** a day has 24 hours and the tally has 25 rows: name the 25th. (`1 alyssa.p`: the piece has no space, and `cut` passes such a line on whole.)
 **Say:** only one stage makes the file small; the others change each line or the order. `uniq -c` counts equal lines that are neighbours, and the log is in time order: every hour of every day is a run of its own, 662 of them and the piece.
 (~3 min)
@@ -1152,7 +1152,7 @@ $ cut -d' ' -f4 data/raw/jul95.log | wc -l
 <div class="note-text mt-md">Every line read is in exactly one row: none dropped, none counted twice.</div>
 
 <!--
-**Say:** `cut` ended the piece with a `0A` of its own, so the pipe carries one line more than `wc -l` found in the file: 1 891 714 requests, 1 891 715 lines read.
+**Say:** `cut` ended the piece with a `0A` of its own, so the pipe carries one line more than `wc -l` found in the file: 1 891 714 requests, 1 891 715 lines read.
 (~2 min)
 -->
 
@@ -1188,11 +1188,11 @@ $ ... | uniq -c | sort -n | tail -n 3
 
 </div>
 
-<div class="note-text mt-sm">One stage changed: <code>-c2-15</code> keeps characters 2 to 15. 662 hours and the piece; the largest row equals <code>grep -c</code>: 14 926.</div>
+<div class="note-text mt-sm">One stage changed: <code>-c2-15</code> keeps characters 2 to 15. 662 hours and the piece; the largest row equals <code>grep -c</code>: 14 926.</div>
 
 <!--
 **Ask:** how many rows, before the first command?
-**Say:** 1 July 00:00 to 28 July 13:32: 27 whole days and 14 hours. Step 6 of the eight. Every hour has a row, so no hour is missing from the count; two ways of counting give 14 926. A mean hour has 2858.
+**Say:** 1 July 00:00 to 28 July 13:32: 27 whole days and 14 hours. Step 6 of the eight. Every hour has a row, so no hour is missing from the count; two ways of counting give 14 926. A mean hour has 2858.
 (~3 min)
 -->
 
@@ -1215,7 +1215,7 @@ class: demo
 |--|--|--|
 | The hour | 13 July 09:00 | 13 July 13:00 |
 | Hour of the day | 14 | 18 |
-| Requests of 13 July | 134 203 | 137 071 |
+| Requests of 13 July | 134 203 | 137 071 |
 
 </div>
 
@@ -1231,7 +1231,7 @@ class: demo
 <div class="note-text mt-sm"><code>-0400</code>: the server's clock is 4 hours behind UTC, the clock all zones are counted from.</div>
 
 <!--
-**Do:** three presses. Flip the zone switch: the keys move by 4 hours, the count of the hour stays. Switch the key to "day": 13 July has 137 071 in UTC. Flip back: 134 203 as written.
+**Do:** three presses. Flip the zone switch: the keys move by 4 hours, the count of the hour stays. Switch the key to "day": 13 July has 137 071 in UTC. Flip back: 134 203 as written.
 **Say:** step 7 of the eight. The switch is computed by a program, not by the pipeline: adding 4 hours across midnight is arithmetic the filters do not do.
 (~3 min)
 -->
@@ -1250,7 +1250,7 @@ hideInToc: true
 </template>
 <template #answer>
 
-13 July, 01:30. Counted per day, 13 July has 134 203 requests or 137 071, by the clock chosen.
+13 July, 01:30. Counted per day, 13 July has 134 203 requests or 137 071, by the clock chosen.
 
 </template>
 </QuickCheck>
@@ -1270,9 +1270,9 @@ hideInToc: true
 | Check | By hand | The machine's line |
 |--|--|--|
 | Rows of the tally | 663: 662 hours and the piece | 663: 662 hours and one empty key |
-| Counts added | 1 891 715 lines read | 1 891 715 |
+| Counts added | 1 891 715 lines read | 1 891 715 |
 | The clock | as written, `-0400` | as written; `-0400` named in 4 of 5 answers |
-| A second count | `grep -c`: 14 926 | 14 926 |
+| A second count | `grep -c`: 14 926 | 14 926 |
 
 </MachineCheck>
 
@@ -1315,7 +1315,7 @@ $ awk '$(NF-1) == 404' data/raw/jul95.log | wc -l
 <div class="note-text mt-md">A request may hold spaces, so the status and the size are counted from the end of the line.</div>
 
 <!--
-**Say:** `awk` runs a small test on every line and passes on the lines for which it holds. 10 845 agrees with `grep -c '" 404 '`.
+**Say:** `awk` runs a small test on every line and passes on the lines for which it holds. 10 845 agrees with `grep -c '" 404 '`.
 **If asked:** `awk` finds 8 to 56 fields on a request.
 (~2 min)
 -->
@@ -1350,11 +1350,11 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
   = 1\,891\,714
 " />
 
-<div class="note-text mt-sm">A sum of the sizes counts each <code>-</code> as 0: mean reply 20 456 bytes; over the requests with a size, 20 671.</div>
+<div class="note-text mt-sm">A sum of the sizes counts each <code>-</code> as 0: mean reply 20 456 bytes; over the requests with a size, 20 671.</div>
 
 <!--
 **Say:** share = part ÷ whole, written with the bar; 2 of 11 is the twelve lines of the demo. Kept and dropped together are the requests, and the piece is in neither. Two means from one column, by what was done with the mark. Counting and filtering is what these programs are for; arithmetic over a column wants a programming language.
-**If asked:** the sum is 38 695 973 491 bytes; the `awk` line that adds it is in For the Curious.
+**If asked:** the sum is 38 695 973 491 bytes; the `awk` line that adds it is in For the Curious.
 (~2 min)
 -->
 
@@ -1565,7 +1565,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p03_requests_per_hour.svg">
 
 <!--
-**Say:** the tally by day and hour, drawn: day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July lowest, 35 267 to 47 854 requests a day; and one Thursday morning 5.2 times a mean hour.
+**Say:** the tally by day and hour, drawn: day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July lowest, 35 267 to 47 854 requests a day; and one Thursday morning 5.2 times a mean hour.
 (~2 min)
 -->
 
@@ -1577,7 +1577,7 @@ hideInToc: true
 
 <div class="card card-primary pad-balanced mt-md">
 
-## **14 926 of 1 891 714 requests**
+## **14 926 of 1 891 714 requests**
 
 13 July 1995, 09:00–10:00 on the server's clock, 13:00–14:00 UTC: the most of the 662 hours in the file.
 
@@ -1681,9 +1681,9 @@ $ awk '{s += $NF} END {print s}' data/raw/jul95.log
 
 | | Bytes |
 |--|--|
-| Sent in all | 38 695 973 491 |
-| ÷ 1 891 714 requests | 20 456 |
-| ÷ 1 871 988 requests with a size | 20 671 |
+| Sent in all | 38 695 973 491 |
+| ÷ 1 891 714 requests | 20 456 |
+| ÷ 1 871 988 requests with a size | 20 671 |
 
 </div>
 
@@ -1730,7 +1730,7 @@ $ tail -c 8 data/raw/jul95.log.gz | xxd
 | Bytes | Lowest first | Read |
 |--|--|--|
 | `d8 c0 56 66` | `66 56 c0 d8` | the CRC-32 checksum, `6656c0d8` |
-| `00 c0 3b 0c` | `0c 3b c0 00` | 205 242 368, the unpacked size |
+| `00 c0 3b 0c` | `0c 3b c0 00` | 205 242 368, the unpacked size |
 
 </div>
 
@@ -1738,7 +1738,7 @@ $ tail -c 8 data/raw/jul95.log.gz | xxd
 hideInToc: true
 ---
 
-# The File Is 50 108 Whole **Blocks** of 4096 Bytes
+# The File Is 50 108 Whole **Blocks** of 4096 Bytes
 
 <FormulaSteps class="mt-md" steps="
   205\,242\,368 = 50\,108 \times 4096
@@ -1817,7 +1817,7 @@ $ awk '{print $NF}' data/raw/jul95.log | sort -n | tail -n 1
 
 <div class="note-text mt-md">
 
-As text, `99981` comes after `999424`: the fourth character decides, 8 after 4. As a number, the largest reply is 6 823 936 bytes.
+As text, `99981` comes after `999424`: the fourth character decides, 8 after 4. As a number, the largest reply is 6 823 936 bytes.
 
 </div>
 
