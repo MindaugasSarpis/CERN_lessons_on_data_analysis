@@ -2187,6 +2187,107 @@
   "status": "computed",
   "quote": "Dropbox Basic, Plus, and Family customers have 30 days. Dropbox Professional, Essentials, Business, and Standard customers have 180 days. Dropbox Business Plus, Advanced, and Enterprise customers have 365 days."
  },
+ "mc.run1.status": {
+  "value": [],
+  "unit": "lines",
+  "how": "git status --short after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run1.summary": {
+  "value": "",
+  "unit": "",
+  "how": "git diff --stat, last line",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run1.raw_lines": {
+  "value": 0,
+  "unit": "lines",
+  "how": "git status --short -- data/raw",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run1.python": {
+  "value": "12 424.6",
+  "unit": "",
+  "how": "python scripts/mean_co2.py after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run2.status": {
+  "value": [
+   " M README.md",
+   "?? data/clean/",
+   "?? scripts/clean_co2.py"
+  ],
+  "unit": "lines",
+  "how": "git status --short after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run2.summary": {
+  "value": "1 file changed, 9 insertions(+), 1 deletion(-)",
+  "unit": "",
+  "how": "git diff --stat, last line",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run2.raw_lines": {
+  "value": 0,
+  "unit": "lines",
+  "how": "git status --short -- data/raw",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run2.python": {
+  "value": "12 424.6",
+  "unit": "",
+  "how": "python scripts/mean_co2.py after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run3.status": {
+  "value": [
+   " M README.md",
+   " M scripts/mean_co2.py",
+   "?? data/clean/",
+   "?? scripts/clean_co2.py"
+  ],
+  "unit": "lines",
+  "how": "git status --short after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run3.summary": {
+  "value": "2 files changed, 23 insertions(+), 9 deletions(-)",
+  "unit": "",
+  "how": "git diff --stat, last line",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run3.raw_lines": {
+  "value": 0,
+  "unit": "lines",
+  "how": "git status --short -- data/raw",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.run3.python": {
+  "value": "12 424.60",
+  "unit": "",
+  "how": "python scripts/mean_co2.py after the run",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed"
+ },
+ "mc.runs_touching_raw": {
+  "value": 0,
+  "unit": "runs",
+  "how": "runs with a line under data/raw",
+  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "status": "computed",
+  "brief": "expected: the raw table rewritten"
+ },
  "check.hash_object_git_equals_python": {
   "value": true,
   "unit": "",

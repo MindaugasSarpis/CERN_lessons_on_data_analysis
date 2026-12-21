@@ -1,0 +1,11 @@
+$ git status --short -- data/raw
+$ git diff --stat -- scripts
+ scripts/mean_co2.py | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+$ git restore scripts/mean_co2.py
+$ python scripts/mean_co2.py
+12 424.6
+$ git status --short
+ M README.md
+?? data/clean/
+?? scripts/clean_co2.py

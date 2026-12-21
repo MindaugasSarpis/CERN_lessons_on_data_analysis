@@ -1239,6 +1239,61 @@ WORDING_NOTES: list[str] = []
 UNRESOLVED: list[str] = []
 
 
+# ---------------------------------------------------------------- the machine check, recorded
+MC_DIR = ROOT_DIR / "docs/research/2027/P5-machine-check"
+
+
+def machine_check():
+    """Parse the three recorded runs (docs/research/2027/P5-machine-check) into p5_agent_diff.json."""
+    runs = []
+    for d in sorted(MC_DIR.glob("run*")):
+        status = [l for l in (d / "status.txt").read_text(encoding="utf-8").splitlines() if l]
+        stat = (d / "diff_stat.txt").read_text(encoding="utf-8").splitlines()
+        files = []
+        for l in stat[:-1]:
+            path, bar = [x.strip() for x in l.split("|")]
+            files.append({"path": path, "lines": int(bar.split()[0])})
+        diff = (d / "diff.txt").read_text(encoding="utf-8")
+        per = {}
+        cur = None
+        for l in diff.splitlines():
+            if l.startswith("diff --git "):
+                cur = l.split(" b/", 1)[1]
+                per[cur] = {"plus": 0, "minus": 0, "lines": []}
+            elif cur and not l.startswith(("+++", "---", "index ")):
+                if l.startswith("+"):
+                    per[cur]["plus"] += 1
+                elif l.startswith("-"):
+                    per[cur]["minus"] += 1
+                per[cur]["lines"].append(l)
+        for f in files:
+            f.update(per[f["path"]])
+        new = []
+        nd = d / "new"
+        for f in sorted(nd.rglob("*")) if nd.exists() else []:
+            if f.is_file():
+                t = f.read_text(encoding="utf-8")
+                new.append({"path": str(f.relative_to(nd)), "lines": t.count("\n"), "text": t})
+        runs.append({"run": int(d.name[3:]), "status": status, "files": files,
+                     "summary": stat[-1].strip() if stat else "", "new": new,
+                     "status_raw": [l for l in (d / "status_raw.txt").read_text(encoding="utf-8").splitlines() if l],
+                     "python": (d / "python.txt").read_text(encoding="utf-8").strip()})
+    shown = max(runs, key=lambda r: len(r["status"]))
+    chk = (MC_DIR / f"run{shown['run']}" / "check_session.txt")
+    out = {"asked": "clean the data and update the README", "asked_for": ["README.md"], "guard": "data/raw",
+           "tool": "a coding agent that reads files and runs commands; three new sessions",
+           "date": "21 December 2026", "start_commit": "007e2ba", "shown": shown["run"], "runs": runs,
+           "check_session": chk.read_text(encoding="utf-8").splitlines() if chk.exists() else []}
+    for r in runs:
+        put(f"mc.run{r['run']}.status", r["status"], "lines", "git status --short after the run", str(MC_DIR))
+        put(f"mc.run{r['run']}.summary", r["summary"], "", "git diff --stat, last line", str(MC_DIR))
+        put(f"mc.run{r['run']}.raw_lines", len(r["status_raw"]), "lines", "git status --short -- data/raw", str(MC_DIR))
+        put(f"mc.run{r['run']}.python", r["python"], "", "python scripts/mean_co2.py after the run", str(MC_DIR))
+    put("mc.runs_touching_raw", sum(1 for r in runs if r["status_raw"]), "runs", "runs with a line under data/raw",
+        str(MC_DIR), brief="expected: the raw table rewritten")
+    return out
+
+
 def main():
     paths = load_sources()
     rootinfo = root_numbers(paths)
@@ -1249,6 +1304,7 @@ def main():
     seminar_numbers(paths)
     cern_numbers(paths)
     published(paths)
+    agent = machine_check()
 
     # cross-check: Git's hash-object in the replay equals the computed blob id
     ok = r1["out"]["hash_object"].strip() == ENTRIES["co2.hash_object"]["value"]
@@ -1329,6 +1385,16 @@ def main():
              "fork_branch": ENTRIES["root.pr.from"]["value"], "pull_request": 24588}
     (OUT_DIR / "p5_root_pr_graph.json").write_text(json.dumps(graph, indent=1, ensure_ascii=False) + "\n",
                                                    encoding="utf-8")
+    show = r1["out"]["show_tomas"]
+    pair = {"file": "data/raw/co2_2024.csv", "before": table, "after": alt_table, "changed_line": 7,
+            "diff": show[show.index("diff --git"):].splitlines(),
+            "summary": r1["out"]["commit_tomas_1"].splitlines()[-1].strip(),
+            "mean_before": ENTRIES["co2.mean_2024"]["value"], "mean_after": ENTRIES["co2.mean_june_429.61"]["value"],
+            "unit": "ppm"}
+    (OUT_DIR / "p5_diff_table.json").write_text(json.dumps(pair, indent=1, ensure_ascii=False) + "\n",
+                                                encoding="utf-8")
+    (OUT_DIR / "p5_agent_diff.json").write_text(json.dumps(agent, indent=1, ensure_ascii=False) + "\n",
+                                                encoding="utf-8")
     write_md(datasets)
     if PROBLEMS:
         print("PROBLEMS:", *PROBLEMS, sep="\n  ")

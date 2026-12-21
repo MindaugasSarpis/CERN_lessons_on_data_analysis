@@ -282,6 +282,19 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `pub.github_blog_date` | April 1, 2025 |  | https://github.blog/security/application-security/next-evolution-github-advanced-security/ | date on the post | April 1, 2025 | yes |
 | `pub.drive_versions` | [30, 100] | [days, newer versions] | https://support.google.com/drive/answer/2409045?hl=en | Google Drive help | [30, 100] | yes |
 | `pub.dropbox_versions` | {"Basic, Plus, Family": 30, "Professional, Essentials, Business, Standard": 180, "Business Plus, Advanced, Enterprise": 365} | days | https://help.dropbox.com/delete-restore/version-history-overview | Dropbox help |  | – |
+| `mc.run1.status` | [] | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short after the run |  | – |
+| `mc.run1.summary` |  |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git diff --stat, last line |  | – |
+| `mc.run1.raw_lines` | 0 | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short -- data/raw |  | – |
+| `mc.run1.python` | 12 424.6 |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | python scripts/mean_co2.py after the run |  | – |
+| `mc.run2.status` | [" M README.md", "?? data/clean/", "?? scripts/clean_co2.py"] | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short after the run |  | – |
+| `mc.run2.summary` | 1 file changed, 9 insertions(+), 1 deletion(-) |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git diff --stat, last line |  | – |
+| `mc.run2.raw_lines` | 0 | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short -- data/raw |  | – |
+| `mc.run2.python` | 12 424.6 |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | python scripts/mean_co2.py after the run |  | – |
+| `mc.run3.status` | [" M README.md", " M scripts/mean_co2.py", "?? data/clean/", "?? scripts/clean_co2.py"] | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short after the run |  | – |
+| `mc.run3.summary` | 2 files changed, 23 insertions(+), 9 deletions(-) |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git diff --stat, last line |  | – |
+| `mc.run3.raw_lines` | 0 | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short -- data/raw |  | – |
+| `mc.run3.python` | 12 424.60 |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | python scripts/mean_co2.py after the run |  | – |
+| `mc.runs_touching_raw` | 0 | runs | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | runs with a line under data/raw | expected: the raw table rewritten | NO |
 | `check.hash_object_git_equals_python` | True |  | computed | git hash-object in the replay vs SHA-1 of the blob in Python | True | yes |
 | `root.clone_blobless_bytes` | 104138705 | bytes on disk | clone.log | du -sb of the clone after git clone, 17 Dec 2026 |  | – |
 | `root.clone_blobless_seconds` | 6 | s | clone.log | wall time of git clone on this workstation's network, 17 Dec 2026 |  | – |
@@ -338,6 +351,7 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 - `cern.athena_forks`: brief 3007; computed 3009.
 - `cern.athena_description`: brief ATLAS's offline software; computed The ATLAS Experiment's main offline software repository. The project's words: "The ATLAS Experiment's main offline software repository".
 - `pub.git_origin_bitkeeper`: brief April 2005; computed 2005. Pro Git says "In 2005"; April comes from Git's first commit, 7 April 2005.
+- `mc.runs_touching_raw`: brief expected: the raw table rewritten; computed 0.
 
 Agree, in another form (counted as yes in the table):
 

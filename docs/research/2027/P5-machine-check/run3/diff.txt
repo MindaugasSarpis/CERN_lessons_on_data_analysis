@@ -1,0 +1,50 @@
+diff --git a/README.md b/README.md
+index 33320bd..5f03c31 100644
+--- a/README.md
++++ b/README.md
+@@ -2,8 +2,17 @@
+ 
+ The twelve monthly means of 2024 and a script that averages them.
+ 
+-- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma
+-- `scripts/mean_co2.py`: prints the mean of the twelve months
++- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma (as received, not edited)
++- `data/clean/co2_2024.csv`: the same table as a plain CSV (`month,co2_ppm`, decimal point)
++- `scripts/clean_co2.py`: makes `data/clean/co2_2024.csv` from the raw file and checks it has twelve months, 2024-01 to 2024-12, with values from 350 to 500 ppm
++- `scripts/mean_co2.py`: prints the number of months and their mean from the clean file
++
++Run from the repository root:
++
++```
++python scripts/clean_co2.py
++python scripts/mean_co2.py
++```
+ 
+ Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.
+ 
+diff --git a/scripts/mean_co2.py b/scripts/mean_co2.py
+index d3d682f..b1343e3 100644
+--- a/scripts/mean_co2.py
++++ b/scripts/mean_co2.py
+@@ -1,9 +1,14 @@
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++CLEAN = ROOT / "data" / "clean" / "co2_2024.csv"
++
+ total = 0.0
+ count = 0
+-for line in open("data/raw/co2_2024.csv"):
+-    if line.startswith("month"):
+-        continue
+-    parts = line.split(";")
+-    total = total + float(parts[1].replace(",", "."))
+-    count = count + 1
+-print(count, round(total / count, 2))
++with CLEAN.open(encoding="ascii") as f:
++    next(f)  # header
++    for line in f:
++        month, value = line.strip().split(",")
++        total = total + float(value)
++        count = count + 1
++print(count, f"{total / count:.2f}")
