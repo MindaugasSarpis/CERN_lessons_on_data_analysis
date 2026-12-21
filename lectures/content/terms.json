@@ -1,0 +1,1536 @@
+{
+ "_about": "The terms of the 2027 edition (design 2026-12-17, section 8, with the terms the briefs add). term, one-line meaning (the words every deck's generated Glossary shows), week (the week that first defines it), other_names, source (a brief's proposal beyond the design's list), note. Two words carry two meanings and are always written with their qualifier: baseline (reference period / classifier) and weight (a neuron's; the file's column is `Weight`). Edit here, then run node scripts/gen-entries.mjs.",
+ "terms": [
+  {
+   "term": "bit",
+   "meaning": "One switch, 0 or 1: a binary digit.",
+   "week": 1,
+   "other_names": [
+    "binary digit"
+   ]
+  },
+  {
+   "term": "byte",
+   "meaning": "Eight bits: 2⁸ = 256 patterns, the numbers 0 to 255.",
+   "week": 1
+  },
+  {
+   "term": "binary",
+   "meaning": "Written with two digits, 0 and 1, each place worth twice the one to its right.",
+   "week": 1
+  },
+  {
+   "term": "hexadecimal",
+   "meaning": "Base 16, digits 0 to 9 and A to F: one digit for four bits, two for a byte.",
+   "week": 1,
+   "other_names": [
+    "hex"
+   ]
+  },
+  {
+   "term": "character encoding",
+   "meaning": "The table from characters to bytes.",
+   "week": 1,
+   "other_names": [
+    "encoding"
+   ]
+  },
+  {
+   "term": "ASCII",
+   "meaning": "The 7-bit table of 128 characters: the numbers 0 to 127.",
+   "week": 1
+  },
+  {
+   "term": "UTF-8",
+   "meaning": "The encoding of every Unicode character in 1 to 4 bytes; ASCII text stays as it is.",
+   "week": 1
+  },
+  {
+   "term": "code point",
+   "meaning": "The number a character has in Unicode, written U+0160 for Š.",
+   "week": 1
+  },
+  {
+   "term": "file",
+   "meaning": "Bytes stored under a name; what they mean is a rule kept elsewhere.",
+   "week": 1
+  },
+  {
+   "term": "format",
+   "meaning": "The rule that turns a file's bytes into values.",
+   "week": 1
+  },
+  {
+   "term": "CSV",
+   "meaning": "A text table: one row per line, a column the same field of every row, named on line 1.",
+   "week": 1,
+   "other_names": [
+    "comma-separated values"
+   ]
+  },
+  {
+   "term": "column",
+   "meaning": "What one field of every row records, with its name and its unit.",
+   "week": 1,
+   "other_names": [
+    "variable"
+   ]
+  },
+  {
+   "term": "unit",
+   "meaning": "What a number counts in: °C, tenths of °C, ppm, bytes.",
+   "week": 1
+  },
+  {
+   "term": "mark",
+   "meaning": "How a file writes \"unknown\": an empty field, NA, −9.99, −999.0.",
+   "week": 1,
+   "other_names": [
+    "missing-value mark"
+   ]
+  },
+  {
+   "term": "quality flag",
+   "meaning": "A letter beside a value that failed a check; empty when the value passed.",
+   "week": 1
+  },
+  {
+   "term": "provenance",
+   "meaning": "Where a file came from: who made it, from what, when.",
+   "week": 1
+  },
+  {
+   "term": "licence",
+   "meaning": "What may be done with a file, by whom, on what conditions.",
+   "week": 1,
+   "other_names": [
+    "license"
+   ]
+  },
+  {
+   "term": "DOI",
+   "meaning": "A digital object identifier: an address that stays valid when the site moves.",
+   "week": 1
+  },
+  {
+   "term": "checksum",
+   "meaning": "One number computed from all the bytes of a file: the same bytes give the same number.",
+   "week": 1
+  },
+  {
+   "term": "mean",
+   "meaning": "The values added, divided by how many there are.",
+   "week": 1,
+   "other_names": [
+    "average"
+   ]
+  },
+  {
+   "term": "share",
+   "meaning": "The part divided by the whole: 26 ÷ 31 = 0.84, 84%.",
+   "week": 1
+  },
+  {
+   "term": "result",
+   "meaning": "A number with its ± and how it was made.",
+   "week": 1
+  },
+  {
+   "term": "LLM",
+   "meaning": "A large language model: a program that predicts the next piece of text, learned from a very large text.",
+   "week": 1,
+   "other_names": [
+    "large language model"
+   ]
+  },
+  {
+   "term": "prompt",
+   "meaning": "The text an LLM is given.",
+   "week": 1
+  },
+  {
+   "term": "specification",
+   "meaning": "The question with the rule of the file written into it.",
+   "week": 1
+  },
+  {
+   "term": "machine check",
+   "meaning": "The number by hand, the machine's number, and the check that tells them apart.",
+   "week": 1
+  },
+  {
+   "term": "transistor",
+   "meaning": "A switch with no moving parts, turned on and off by a voltage.",
+   "week": 2
+  },
+  {
+   "term": "logic gate",
+   "meaning": "A few transistors that give one output bit from one or two input bits: AND, OR, NOT, XOR.",
+   "week": 2,
+   "other_names": [
+    "gate"
+   ]
+  },
+  {
+   "term": "truth table",
+   "meaning": "Every combination of a gate's inputs with its output.",
+   "week": 2
+  },
+  {
+   "term": "adder",
+   "meaning": "Gates that add two bits and a carry: a sum bit and a carry out.",
+   "week": 2
+  },
+  {
+   "term": "carry",
+   "meaning": "The 1 passed to the next place when a column's sum is 2 or more.",
+   "week": 2
+  },
+  {
+   "term": "integer of fixed width",
+   "meaning": "A whole number in a set number of bits: 8 bits hold −128 to 127.",
+   "week": 2
+  },
+  {
+   "term": "overflow",
+   "meaning": "A result too large for its bits: it wraps around with no error, 127 + 1 = −128 in 8 bits.",
+   "week": 2
+  },
+  {
+   "term": "floating-point number",
+   "meaning": "A number stored as sign × digits × a power of two in a fixed number of bits; most decimals are rounded.",
+   "week": 2,
+   "other_names": [
+    "float"
+   ]
+  },
+  {
+   "term": "text format",
+   "meaning": "A file whose bytes are characters: readable by eye, larger, slower to read.",
+   "week": 2
+  },
+  {
+   "term": "binary format",
+   "meaning": "A file whose bytes are numbers of fixed size, read only by a program told their types and order.",
+   "week": 2
+  },
+  {
+   "term": "CPU",
+   "meaning": "The processor: it fetches instructions from memory and carries them out, one after another.",
+   "week": 2,
+   "other_names": [
+    "processor"
+   ]
+  },
+  {
+   "term": "instruction",
+   "meaning": "One step a CPU can do: load, add, compare, jump.",
+   "week": 2
+  },
+  {
+   "term": "clock",
+   "meaning": "The pulse that sets a CPU's pace: 3 GHz is 3 billion ticks a second.",
+   "week": 2
+  },
+  {
+   "term": "core",
+   "meaning": "One part of a CPU that runs its own chain of instructions.",
+   "week": 2
+  },
+  {
+   "term": "register",
+   "meaning": "A cell inside the CPU that holds the number being worked on.",
+   "week": 2
+  },
+  {
+   "term": "memory",
+   "meaning": "Numbered cells of bytes the CPU reads and writes while a program runs; emptied when the power goes.",
+   "week": 2,
+   "other_names": [
+    "RAM"
+   ]
+  },
+  {
+   "term": "storage",
+   "meaning": "A disk or SSD: keeps files when the power is off, slower than memory.",
+   "week": 2
+  },
+  {
+   "term": "latency",
+   "meaning": "The time from asking for a byte to having it: 1 ns from a cache, 100 ns from memory, 10 ms from a disk.",
+   "week": 2
+  },
+  {
+   "term": "order of magnitude",
+   "meaning": "A factor of ten: 3.9 MB and 1.3 MB are the same order of magnitude.",
+   "week": 2
+  },
+  {
+   "term": "logarithmic axis",
+   "meaning": "An axis on which each mark is ten times the one below.",
+   "week": 2,
+   "other_names": [
+    "log axis",
+    "logarithmic scale"
+   ]
+  },
+  {
+   "term": "operating system",
+   "meaning": "The program that shares the CPU, memory and files among the other programs.",
+   "week": 2
+  },
+  {
+   "term": "process",
+   "meaning": "A program while it runs, with its own memory and a number.",
+   "week": 2
+  },
+  {
+   "term": "permission",
+   "meaning": "Who may read, write or run a file.",
+   "week": 2
+  },
+  {
+   "term": "shell",
+   "meaning": "The program that reads a typed line and starts the program it names: zsh or Git Bash.",
+   "week": 3
+  },
+  {
+   "term": "terminal",
+   "meaning": "The window that shows text and passes what is typed to the shell.",
+   "week": 3,
+   "source": "P3 brief, proposed"
+  },
+  {
+   "term": "prompt (shell)",
+   "meaning": "The text the shell prints when it waits for a line; it ends in $ or %.",
+   "week": 3,
+   "source": "P3 brief, proposed",
+   "note": "\"prompt\" alone is the text given to an LLM (P1)."
+  },
+  {
+   "term": "command",
+   "meaning": "A typed line: the program's name, then its options and arguments.",
+   "week": 3
+  },
+  {
+   "term": "argument",
+   "meaning": "What a program works on, such as a path; written after the options.",
+   "week": 3
+  },
+  {
+   "term": "option",
+   "meaning": "A dash and a letter that tell a program how to work: -n 2.",
+   "week": 3,
+   "other_names": [
+    "flag"
+   ]
+  },
+  {
+   "term": "path",
+   "meaning": "Where a file is: folder names joined by /; absolute from the top, relative from the working directory.",
+   "week": 3,
+   "other_names": [
+    "absolute path",
+    "relative path"
+   ]
+  },
+  {
+   "term": "working directory",
+   "meaning": "The folder the shell is in; pwd prints it, and relative paths start there.",
+   "week": 3
+  },
+  {
+   "term": "standard input",
+   "meaning": "What a program reads: the keyboard, a file given with <, or a pipe.",
+   "week": 3
+  },
+  {
+   "term": "standard output",
+   "meaning": "What a program prints; > writes it into a file.",
+   "week": 3
+  },
+  {
+   "term": "standard error (stream)",
+   "meaning": "Error messages, on their own stream: to the screen, or into a file with 2>.",
+   "week": 3,
+   "note": "The statistic of P9 is \"standard error\"."
+  },
+  {
+   "term": "pipe",
+   "meaning": "A | B: the standard output of A is the standard input of B.",
+   "week": 3
+  },
+  {
+   "term": "filter",
+   "meaning": "A program that reads lines and passes on some of them, or part of each.",
+   "week": 3
+  },
+  {
+   "term": "tally",
+   "meaning": "Each key once, with the number of lines that carry it.",
+   "week": 3
+  },
+  {
+   "term": "script",
+   "meaning": "A file of commands, run from the top with one command.",
+   "week": 3
+  },
+  {
+   "term": "exit status",
+   "meaning": "The number a program ends with: 0 for success; $? holds the last one.",
+   "week": 3
+  },
+  {
+   "term": "remainder",
+   "meaning": "What is left after every whole divisor is taken out: 387 = 1 × 256 + 131.",
+   "week": 3,
+   "source": "P3 brief, proposed"
+  },
+  {
+   "term": "UTC offset",
+   "meaning": "How far a clock is from UTC, the clock all zones are counted from: −0400 is 4 hours behind.",
+   "week": 3,
+   "source": "P3 brief, proposed"
+  },
+  {
+   "term": "value",
+   "meaning": "One piece of data in a program: 315.71, \"Vilnius\", True.",
+   "week": 4
+  },
+  {
+   "term": "name",
+   "meaning": "A word that refers to a value: total = 0 puts the name total on 0.",
+   "week": 4,
+   "other_names": [
+    "variable"
+   ]
+  },
+  {
+   "term": "type",
+   "meaning": "What a value is, int, float, str or bool; it decides what can be done with it.",
+   "week": 4
+  },
+  {
+   "term": "list",
+   "meaning": "Values in order, in square brackets; each has a position, counted from 0.",
+   "week": 4
+  },
+  {
+   "term": "method",
+   "meaning": "A function of a value's type, written after a dot: line.split(\",\").",
+   "week": 4,
+   "source": "P4 brief, proposed"
+  },
+  {
+   "term": "loop",
+   "meaning": "A block run once for each item: for value in values.",
+   "week": 4
+  },
+  {
+   "term": "running total",
+   "meaning": "A sum kept up to date: each turn of a loop adds one value to it.",
+   "week": 4
+  },
+  {
+   "term": "condition",
+   "meaning": "A test that is True or False; if runs its block only when it is True.",
+   "week": 4
+  },
+  {
+   "term": "function",
+   "meaning": "Steps written once with def and called by name; return hands the result back.",
+   "week": 4
+  },
+  {
+   "term": "module",
+   "meaning": "A .py file of functions that a script imports.",
+   "week": 4
+  },
+  {
+   "term": "traceback",
+   "meaning": "Python's report of an error: the lines it was running, the last one first to read at the bottom.",
+   "week": 4
+  },
+  {
+   "term": "package",
+   "meaning": "Modules with a name and a version, installed together by a package manager.",
+   "week": 4
+  },
+  {
+   "term": "conda",
+   "meaning": "A package manager that installs packages into one environment at a time.",
+   "week": 4,
+   "source": "P4 brief, proposed"
+  },
+  {
+   "term": "package channel",
+   "meaning": "Where conda fetches packages from: conda-forge.",
+   "week": 4,
+   "source": "P4 brief, proposed"
+  },
+  {
+   "term": "environment",
+   "meaning": "A folder with one Python and the packages installed for it; one per project.",
+   "week": 4
+  },
+  {
+   "term": "environment.yml",
+   "meaning": "An environment written down: Python and its packages, to make it again on another computer.",
+   "week": 4
+  },
+  {
+   "term": "rate",
+   "meaning": "A change or a count per unit of time: 2.4 ppm a year, 40 million crossings a second.",
+   "week": 4
+  },
+  {
+   "term": "repository",
+   "meaning": "The project folder with its .git folder, which holds every commit.",
+   "week": 5
+  },
+  {
+   "term": "working folder",
+   "meaning": "The project's files as they are edited and saved.",
+   "week": 5
+  },
+  {
+   "term": "staging area",
+   "meaning": "What the next commit will hold, added file by file with git add.",
+   "week": 5,
+   "other_names": [
+    "index"
+   ]
+  },
+  {
+   "term": "commit",
+   "meaning": "A recorded version: every staged file, the commit before it, who, when and why.",
+   "week": 5
+  },
+  {
+   "term": "commit id",
+   "meaning": "A commit's name: a checksum of all it holds, 40 hexadecimal digits.",
+   "week": 5,
+   "other_names": [
+    "hash"
+   ]
+  },
+  {
+   "term": "parent",
+   "meaning": "The commit before a commit.",
+   "week": 5,
+   "source": "P5 brief, proposed"
+  },
+  {
+   "term": "diff",
+   "meaning": "What a change removes and adds, line by line: − for removed, + for added.",
+   "week": 5
+  },
+  {
+   "term": "history",
+   "meaning": "The commits of a repository, each pointing to its parent.",
+   "week": 5
+  },
+  {
+   "term": "untracked",
+   "meaning": "A file Git sees and has no version of.",
+   "week": 5,
+   "source": "P5 brief, proposed"
+  },
+  {
+   "term": "remote",
+   "meaning": "The same repository on another computer, such as GitHub; usually named origin.",
+   "week": 5
+  },
+  {
+   "term": "push",
+   "meaning": "Sends the remote the commits it lacks.",
+   "week": 5
+  },
+  {
+   "term": "pull (Git)",
+   "meaning": "Fetches the remote's new commits and merges them into the working folder.",
+   "week": 5,
+   "note": "\"pull\" alone is a miss in units of its uncertainty (P10)."
+  },
+  {
+   "term": "clone",
+   "meaning": "A copy of a remote repository with every commit.",
+   "week": 5
+  },
+  {
+   "term": "branch",
+   "meaning": "A named line of commits, such as main.",
+   "week": 5
+  },
+  {
+   "term": "merge",
+   "meaning": "Joining two lines of commits; changes to different lines join without help.",
+   "week": 5
+  },
+  {
+   "term": "squash merge",
+   "meaning": "A merge that turns a branch's commits into one commit with one parent.",
+   "week": 5,
+   "source": "P5 brief, proposed"
+  },
+  {
+   "term": "conflict",
+   "meaning": "Two changes to the same line: Git shows both, and a person decides.",
+   "week": 5
+  },
+  {
+   "term": "fork",
+   "meaning": "A copy of someone else's repository under your own account, which you may push to.",
+   "week": 5
+  },
+  {
+   "term": "pull request",
+   "meaning": "A request to take a branch into a repository, reviewed before it is merged.",
+   "week": 5
+  },
+  {
+   "term": "review",
+   "meaning": "Reading a pull request's diff and saying what must change before it is merged.",
+   "week": 5
+  },
+  {
+   "term": ".gitignore",
+   "meaning": "A committed file of patterns naming the files Git leaves out.",
+   "week": 5
+  },
+  {
+   "term": "secret",
+   "meaning": "A password, key or token: never committed, since a commit is kept for good.",
+   "week": 5
+  },
+  {
+   "term": "SSH key",
+   "meaning": "A pair of files: the public one given to GitHub, the private one kept on the laptop, so a push needs no password.",
+   "week": 5
+  },
+  {
+   "term": "algorithm",
+   "meaning": "A finite list of exact steps from an input to an output.",
+   "week": 6
+  },
+  {
+   "term": "scan",
+   "meaning": "Reading from the top until the item is found.",
+   "week": 6,
+   "other_names": [
+    "linear search"
+   ]
+  },
+  {
+   "term": "halving",
+   "meaning": "Looking at the middle of a sorted list and keeping the half that can hold the item.",
+   "week": 6,
+   "other_names": [
+    "binary search"
+   ]
+  },
+  {
+   "term": "log₂",
+   "meaning": "log₂ N: how many halvings until one is left; log₂ 133 041 = 17.02.",
+   "week": 6,
+   "other_names": [
+    "log two"
+   ]
+  },
+  {
+   "term": "sort",
+   "meaning": "Putting values in order.",
+   "week": 6
+  },
+  {
+   "term": "comparison",
+   "meaning": "One check of which of two values comes first: the step a sort is counted in.",
+   "week": 6
+  },
+  {
+   "term": "cost",
+   "meaning": "How the steps grow with N: N for a scan, log₂ N for halving, N² for every pair.",
+   "week": 6
+  },
+  {
+   "term": "array",
+   "meaning": "Values in numbered cells, side by side in memory.",
+   "week": 6
+  },
+  {
+   "term": "dict",
+   "meaning": "Pairs key: value; a list finds a value by its position, a dict by its key.",
+   "week": 6,
+   "other_names": [
+    "dictionary"
+   ]
+  },
+  {
+   "term": "set",
+   "meaning": "A dict with keys only: each key once.",
+   "week": 6,
+   "source": "P6 brief, proposed"
+  },
+  {
+   "term": "hash",
+   "meaning": "A number computed from a key, which says which bucket the key goes in.",
+   "week": 6
+  },
+  {
+   "term": "hash table",
+   "meaning": "Buckets in an array, filled by the hash of each key.",
+   "week": 6
+  },
+  {
+   "term": "selection sort",
+   "meaning": "A sort that finds the smallest value left and moves it to the front, again and again.",
+   "week": 6,
+   "source": "P6 brief, proposed"
+  },
+  {
+   "term": "merge sort",
+   "meaning": "A sort that sorts each half, then merges the two sorted halves.",
+   "week": 6,
+   "source": "P6 brief, proposed"
+  },
+  {
+   "term": "median",
+   "meaning": "The middle of the sorted values: as many below it as above.",
+   "week": 6
+  },
+  {
+   "term": "percentile",
+   "meaning": "The value a given share of the way along the sorted list.",
+   "week": 6
+  },
+  {
+   "term": "axis",
+   "meaning": "A line with ticks that gives each value a position, labelled with the quantity and its unit.",
+   "week": 7
+  },
+  {
+   "term": "tick",
+   "meaning": "A mark on an axis with its value.",
+   "week": 7
+  },
+  {
+   "term": "legend",
+   "meaning": "The list of each colour or shape with a sample of it.",
+   "week": 7
+  },
+  {
+   "term": "histogram",
+   "meaning": "Values counted in bins of equal width, one bar per bin.",
+   "week": 7
+  },
+  {
+   "term": "bin",
+   "meaning": "An interval of values; a value on an edge goes to the bin on its right.",
+   "week": 7
+  },
+  {
+   "term": "bin width",
+   "meaning": "The width of each bin: too wide hides the shape, too narrow shows the noise.",
+   "week": 7
+  },
+  {
+   "term": "density",
+   "meaning": "A bin's share divided by the bin width: share per unit of the value.",
+   "week": 7
+  },
+  {
+   "term": "error bar",
+   "meaning": "A line from value − ± to value + ±; for a count n, ± √n.",
+   "week": 7
+  },
+  {
+   "term": "channel",
+   "meaning": "Position, length, colour, shape or size, each showing one variable; position is read most exactly.",
+   "week": 7,
+   "other_names": [
+    "visual channel"
+   ]
+  },
+  {
+   "term": "palette",
+   "meaning": "The colours of the colour channel: one per name, a scale for an amount, or two hues about a midpoint.",
+   "week": 7
+  },
+  {
+   "term": "scatter plot",
+   "meaning": "Two columns as the two positions of one dot per row.",
+   "week": 7
+  },
+  {
+   "term": "box plot",
+   "meaning": "The quartiles as a box, the median as a line, whiskers within 1.5 box lengths.",
+   "week": 7
+  },
+  {
+   "term": "quartile",
+   "meaning": "The 25th and 75th percentiles.",
+   "week": 7
+  },
+  {
+   "term": "time series",
+   "meaning": "Each value at its date, a line between neighbours, so a change reads as a slope.",
+   "week": 7
+  },
+  {
+   "term": "lie factor",
+   "meaning": "The change the eye sees divided by the change in the numbers.",
+   "week": 7
+  },
+  {
+   "term": "correlation",
+   "meaning": "How closely two columns follow a line: r is +1 on a rising line, −1 on a falling one, near 0 with no line.",
+   "week": 7
+  },
+  {
+   "term": "sample",
+   "meaning": "The rows a table holds, of all there could be.",
+   "week": 8
+  },
+  {
+   "term": "deviation",
+   "meaning": "A value minus the mean.",
+   "week": 8
+  },
+  {
+   "term": "variance",
+   "meaning": "The squared deviations added and divided by N − 1.",
+   "week": 8
+  },
+  {
+   "term": "standard deviation",
+   "meaning": "The root of the variance, in the unit of the values.",
+   "week": 8
+  },
+  {
+   "term": "spread",
+   "meaning": "How far data lie from their mean, measured by s.",
+   "week": 8
+  },
+  {
+   "term": "outlier",
+   "meaning": "A value far from the rest.",
+   "week": 8
+  },
+  {
+   "term": "probability",
+   "meaning": "The share of the rows where a statement is true: P(A) = rows where A is true ÷ N.",
+   "week": 8
+  },
+  {
+   "term": "conditional probability",
+   "meaning": "The share among the rows where B is true: P(A | B) = rows where A and B are true ÷ rows where B is true.",
+   "week": 8
+  },
+  {
+   "term": "independent events",
+   "meaning": "B says nothing about A: P(A | B) = P(A).",
+   "week": 8
+  },
+  {
+   "term": "base rate",
+   "meaning": "The share with the condition before any test.",
+   "week": 8
+  },
+  {
+   "term": "2×2 table",
+   "meaning": "Four counts: the truth in the rows, the test's decision in the columns.",
+   "week": 8,
+   "other_names": [
+    "two-by-two table"
+   ]
+  },
+  {
+   "term": "efficiency",
+   "meaning": "The share of true cases kept.",
+   "week": 8,
+   "other_names": [
+    "sensitivity",
+    "recall"
+   ]
+  },
+  {
+   "term": "false-alarm rate",
+   "meaning": "The share of non-cases kept.",
+   "week": 8,
+   "other_names": [
+    "fake rate"
+   ]
+  },
+  {
+   "term": "purity",
+   "meaning": "The share of kept cases that are true.",
+   "week": 8,
+   "other_names": [
+    "precision"
+   ]
+  },
+  {
+   "term": "weighted mean",
+   "meaning": "Each value counted as often as its weight says: the group means, each times its rows, ÷ all rows.",
+   "week": 8
+  },
+  {
+   "term": "Simpson's paradox",
+   "meaning": "A relation that reverses when the table is split into groups.",
+   "week": 8
+  },
+  {
+   "term": "confounder",
+   "meaning": "A third column that goes with both columns compared.",
+   "week": 8
+  },
+  {
+   "term": "cause",
+   "meaning": "A change in one thing that brings a change in another; a table alone does not show it.",
+   "week": 8
+  },
+  {
+   "term": "count",
+   "meaning": "A number of events, n: particles in an interval, rows in a bin.",
+   "week": 9
+  },
+  {
+   "term": "Poisson scatter",
+   "meaning": "The scatter of a count about its expected value: ± √n.",
+   "week": 9
+  },
+  {
+   "term": "Gaussian",
+   "meaning": "The bell curve: centred on μ, as wide as σ; 68.3% of its area within μ ± σ.",
+   "week": 9
+  },
+  {
+   "term": "width",
+   "meaning": "σ of a curve.",
+   "week": 9
+  },
+  {
+   "term": "scatter",
+   "meaning": "The spread of repeats about what is expected: of a count, of a point about a model.",
+   "week": 9
+  },
+  {
+   "term": "uncertainty",
+   "meaning": "The ± of a result.",
+   "week": 9
+  },
+  {
+   "term": "standard error",
+   "meaning": "How far a mean of N independent values typically lies from the long-run mean: s ÷ √N.",
+   "week": 9
+  },
+  {
+   "term": "independent measurements",
+   "meaning": "Measurements whose errors do not depend on one another.",
+   "week": 9
+  },
+  {
+   "term": "statistical uncertainty",
+   "meaning": "The ± from the scatter of repeats; it shrinks as 1 ÷ √N.",
+   "week": 9
+  },
+  {
+   "term": "systematic uncertainty",
+   "meaning": "The ± of an error shared by all repeats, such as a shifted scale; more repeats do not shrink it.",
+   "week": 9
+  },
+  {
+   "term": "systematic error",
+   "meaning": "An offset shared by all measurements.",
+   "week": 9,
+   "other_names": [
+    "offset"
+   ]
+  },
+  {
+   "term": "propagation",
+   "meaning": "Carrying a ± through a calculation: a nudge of the input, and how far the output moves.",
+   "week": 9
+  },
+  {
+   "term": "adding in squares",
+   "meaning": "Independent spreads add as the sides of a right angle: √(3² + 4²) = 5.",
+   "week": 9,
+   "other_names": [
+    "quadrature"
+   ]
+  },
+  {
+   "term": "relative uncertainty",
+   "meaning": "The ± divided by the value: 7.9 ÷ 299 852.4 = 0.003%.",
+   "week": 9
+  },
+  {
+   "term": "z",
+   "meaning": "A distance counted in uncertainties: (value − reference) ÷ uncertainty.",
+   "week": 9
+  },
+  {
+   "term": "simulation",
+   "meaning": "Drawing random numbers by a stated rule many times, to see what the rule gives.",
+   "week": 9
+  },
+  {
+   "term": "drawing with replacement",
+   "meaning": "Picking rows at random, each pick from all the rows, so a row may come twice.",
+   "week": 9,
+   "source": "P9 brief, proposed"
+  },
+  {
+   "term": "model",
+   "meaning": "A formula with numbers left open: f(x) = a x + b.",
+   "week": 10
+  },
+  {
+   "term": "parameter",
+   "meaning": "A number a model leaves open, set by the data: μ, or a and b.",
+   "week": 10
+  },
+  {
+   "term": "miss",
+   "meaning": "Data minus model: d_i = y_i − f(x_i).",
+   "week": 10,
+   "other_names": [
+    "residual"
+   ]
+  },
+  {
+   "term": "least squares",
+   "meaning": "Choosing the parameters with the smallest sum of squared misses, S.",
+   "week": 10
+  },
+  {
+   "term": "nudge",
+   "meaning": "A small change h of an input, to see how far the output moves.",
+   "week": 10,
+   "source": "P10 brief, proposed"
+  },
+  {
+   "term": "secant",
+   "meaning": "A line through two points of a curve: its slope is the rise ÷ the run.",
+   "week": 10,
+   "source": "P10 brief, proposed"
+  },
+  {
+   "term": "tangent",
+   "meaning": "The line that touches a curve at one point, with the curve's slope there.",
+   "week": 10,
+   "source": "P10 brief, proposed"
+  },
+  {
+   "term": "derivative",
+   "meaning": "The slope of a curve at one point: the secant's slope as the nudge h shrinks.",
+   "week": 10
+  },
+  {
+   "term": "partial derivative",
+   "meaning": "The slope of S when one parameter moves and the others are held.",
+   "week": 10
+  },
+  {
+   "term": "gradient",
+   "meaning": "For one parameter the slope of S; for two, the two partial derivatives together.",
+   "week": 10,
+   "source": "P10 brief, proposed"
+  },
+  {
+   "term": "gradient descent",
+   "meaning": "Stepping against the slope of S, again and again, until it is smallest.",
+   "week": 10
+  },
+  {
+   "term": "step size",
+   "meaning": "η: how far one step of gradient descent goes; too large and the steps overshoot.",
+   "week": 10
+  },
+  {
+   "term": "minimum",
+   "meaning": "The lowest value of S, where its slope is zero.",
+   "week": 10
+  },
+  {
+   "term": "contour",
+   "meaning": "A line joining the points where S has the same value.",
+   "week": 10,
+   "source": "P10 brief, proposed"
+  },
+  {
+   "term": "pull",
+   "meaning": "A miss in units of its uncertainty: (y_i − f(x_i)) ÷ σ_i.",
+   "week": 10
+  },
+  {
+   "term": "χ²",
+   "meaning": "The sum of the squared pulls; a fit makes it smallest.",
+   "week": 10,
+   "other_names": [
+    "chi squared"
+   ]
+  },
+  {
+   "term": "degrees of freedom",
+   "meaning": "The number of points minus the number of parameters fitted.",
+   "week": 10
+  },
+  {
+   "term": "toy",
+   "meaning": "A sample simulated from a known model, to try a fit where the answer is known.",
+   "week": 10,
+   "other_names": [
+    "simulated sample"
+   ],
+   "source": "P10 brief, proposed"
+  },
+  {
+   "term": "polynomial",
+   "meaning": "A sum of powers of x, each with its own number: a + b x + c x².",
+   "week": 10,
+   "source": "P10 brief, proposed"
+  },
+  {
+   "term": "degree",
+   "meaning": "The highest power of a polynomial.",
+   "week": 10,
+   "source": "P10 brief, proposed"
+  },
+  {
+   "term": "overfitting",
+   "meaning": "Fitting the scatter: too many parameters, a curve through every point, a wild forecast.",
+   "week": 10
+  },
+  {
+   "term": "power law",
+   "meaning": "y = c × x^k: a straight line on log–log axes, with slope k.",
+   "week": 10
+  },
+  {
+   "term": "candidate",
+   "meaning": "A combination of particles that may come from the decay looked for.",
+   "week": 11
+  },
+  {
+   "term": "invariant mass",
+   "meaning": "The mass of the pair, computed from the two momenta; the same in every frame.",
+   "week": 11
+  },
+  {
+   "term": "signal",
+   "meaning": "The candidates from the decay looked for.",
+   "week": 11
+  },
+  {
+   "term": "background",
+   "meaning": "The candidates from everything else.",
+   "week": 11
+  },
+  {
+   "term": "signal window",
+   "meaning": "The range of mass where the signal lies.",
+   "week": 11
+  },
+  {
+   "term": "sideband",
+   "meaning": "A range of mass beside the window, with background only, used to predict the background inside it.",
+   "week": 11
+  },
+  {
+   "term": "yield",
+   "meaning": "The number of signal candidates, N_sig, with its ±.",
+   "week": 11
+  },
+  {
+   "term": "significance",
+   "meaning": "How many uncertainties the signal stands above zero: z for a yield.",
+   "week": 11
+  },
+  {
+   "term": "tail area",
+   "meaning": "The probability of a result at least this far out if there were no signal: the p-value.",
+   "week": 11,
+   "other_names": [
+    "p-value"
+   ]
+  },
+  {
+   "term": "look-elsewhere effect",
+   "meaning": "Looking in many places raises the chance that one shows a large excess by chance.",
+   "week": 11
+  },
+  {
+   "term": "resolution",
+   "meaning": "How wide a sharp peak is drawn by the detector: σ of the measured mass.",
+   "week": 11
+  },
+  {
+   "term": "calibration",
+   "meaning": "Setting a detector's scale against something known, such as a known mass.",
+   "week": 11
+  },
+  {
+   "term": "cut",
+   "meaning": "A selection threshold: rows on one side are kept.",
+   "week": 11
+  },
+  {
+   "term": "blinding",
+   "meaning": "Hiding the signal region until the selection and the checks are fixed.",
+   "week": 11
+  },
+  {
+   "term": "cross-check",
+   "meaning": "The same quantity found a second way, to see whether the two agree.",
+   "week": 11
+  },
+  {
+   "term": "closure test",
+   "meaning": "Running the analysis on a sample with a known answer and getting that answer back.",
+   "week": 11
+  },
+  {
+   "term": "independent analysis",
+   "meaning": "A second team doing the analysis alone, compared only at the end.",
+   "week": 11
+  },
+  {
+   "term": "analysis note",
+   "meaning": "The internal document that records every step and check of an analysis before it is published.",
+   "week": 11
+  },
+  {
+   "term": "workflow",
+   "meaning": "A chain of files, each made from the ones before by one step.",
+   "week": 12,
+   "other_names": [
+    "chain of files"
+   ]
+  },
+  {
+   "term": "dependency",
+   "meaning": "What a step or a package needs before it can run.",
+   "week": 12
+  },
+  {
+   "term": "target",
+   "meaning": "The file a rule makes.",
+   "week": 12
+  },
+  {
+   "term": "rule",
+   "meaning": "One step written down: its input files, its output file and the command that makes it.",
+   "week": 12
+  },
+  {
+   "term": "out of date",
+   "meaning": "A target older than one of its inputs: its step must run again.",
+   "week": 12
+  },
+  {
+   "term": "test",
+   "meaning": "A small program that runs a function on a known input and compares the result with the known answer.",
+   "week": 12
+  },
+  {
+   "term": "known answer",
+   "meaning": "The result a test expects, worked out by hand or from a trusted source.",
+   "week": 12
+  },
+  {
+   "term": "tolerance",
+   "meaning": "How far two numbers may differ and still count as equal.",
+   "week": 12
+  },
+  {
+   "term": "pin",
+   "meaning": "A version written down exactly, so the same one is installed later.",
+   "week": 12
+  },
+  {
+   "term": "fresh clone",
+   "meaning": "A new copy of the repository with nothing made in it yet: the test of one command.",
+   "week": 12
+  },
+  {
+   "term": "baseline (reference period)",
+   "meaning": "The mean over a reference period, from which anomalies are counted.",
+   "week": 12,
+   "note": "Always written with its qualifier: baseline (classifier) is P14's."
+  },
+  {
+   "term": "anomaly",
+   "meaning": "A temperature minus its baseline (reference period).",
+   "week": 12,
+   "source": "P12 brief, proposed"
+  },
+  {
+   "term": "FAIR",
+   "meaning": "Findable, accessible, interoperable, reusable: four tests of published data.",
+   "week": 12
+  },
+  {
+   "term": "data plan",
+   "meaning": "A document that says what data a project makes, where it is kept, and who may use it.",
+   "week": 12,
+   "other_names": [
+    "data management plan"
+   ]
+  },
+  {
+   "term": "personal data",
+   "meaning": "Data that can identify a person, directly or by joining with other data.",
+   "week": 12
+  },
+  {
+   "term": "pseudonymised",
+   "meaning": "Names replaced by codes, with the key to them kept apart.",
+   "week": 12,
+   "source": "P12 brief, proposed"
+  },
+  {
+   "term": "analysis preservation",
+   "meaning": "Keeping the data, code and environment of an analysis so it can be run again years later.",
+   "week": 12
+  },
+  {
+   "term": "reproducible",
+   "meaning": "The same data and the same code give the same result.",
+   "week": 12,
+   "source": "P12 brief, proposed"
+  },
+  {
+   "term": "replicable",
+   "meaning": "New data and the same method give the same result.",
+   "week": 12,
+   "source": "P12 brief, proposed"
+  },
+  {
+   "term": "robust",
+   "meaning": "The same data and a different method give the same result.",
+   "week": 12,
+   "source": "P12 brief, proposed"
+  },
+  {
+   "term": "generalisable",
+   "meaning": "New data and a different method give the same result.",
+   "week": 12,
+   "source": "P12 brief, proposed"
+  },
+  {
+   "term": "bunch crossing",
+   "meaning": "One meeting of two bunches of protons in the LHC, 40 million a second.",
+   "week": 13
+  },
+  {
+   "term": "trigger",
+   "meaning": "The decision, crossing by crossing, which to keep.",
+   "week": 13
+  },
+  {
+   "term": "kept share",
+   "meaning": "The rows a cut keeps ÷ all rows.",
+   "week": 13
+  },
+  {
+   "term": "GPU",
+   "meaning": "The chip of a graphics card: thousands of small cores doing one step on many numbers at once.",
+   "week": 13
+  },
+  {
+   "term": "FPGA",
+   "meaning": "Field-programmable gate array: logic blocks wired by a loaded file into one computation.",
+   "week": 13
+  },
+  {
+   "term": "ASIC",
+   "meaning": "A chip made for one computation only.",
+   "week": 13
+  },
+  {
+   "term": "parallel",
+   "meaning": "Done at the same time on several cores.",
+   "week": 13
+  },
+  {
+   "term": "sequential",
+   "meaning": "Done one step after another, each waiting for the one before.",
+   "week": 13
+  },
+  {
+   "term": "speed-up",
+   "meaning": "The time on one core ÷ the time on many.",
+   "week": 13
+  },
+  {
+   "term": "Amdahl's law",
+   "meaning": "The speed-up when only the share f of the work splits: 1 ÷ ((1 − f) + f ÷ cores).",
+   "week": 13
+  },
+  {
+   "term": "overhead",
+   "meaning": "The time spent starting and joining the parts of the work, not doing it.",
+   "week": 13
+  },
+  {
+   "term": "batch system",
+   "meaning": "A queue that runs jobs on many computers as they become free.",
+   "week": 13
+  },
+  {
+   "term": "job",
+   "meaning": "A program with its request for cores, memory and time, run with nobody watching.",
+   "week": 13
+  },
+  {
+   "term": "grid",
+   "meaning": "Computing centres in many countries joined to run jobs and store data as one.",
+   "week": 13
+  },
+  {
+   "term": "tier",
+   "meaning": "A level of the grid: CERN's Tier 0, national Tier 1 centres, university Tier 2s.",
+   "week": 13
+  },
+  {
+   "term": "bandwidth",
+   "meaning": "How many bytes a link carries a second.",
+   "week": 13
+  },
+  {
+   "term": "packet",
+   "meaning": "A piece of a file sent on its own over a network, with its address.",
+   "week": 13
+  },
+  {
+   "term": "label",
+   "meaning": "The answer a row is known to have: signal or background.",
+   "week": 14
+  },
+  {
+   "term": "feature",
+   "meaning": "A column a classifier reads.",
+   "week": 14
+  },
+  {
+   "term": "classifier",
+   "meaning": "A rule that gives each row a label from its features.",
+   "week": 14
+  },
+  {
+   "term": "baseline (classifier)",
+   "meaning": "The accuracy of a rule that ignores the features.",
+   "week": 14,
+   "note": "Always written with its qualifier: baseline (reference period) is P12's."
+  },
+  {
+   "term": "threshold",
+   "meaning": "The cut on a score: above it, signal.",
+   "week": 14
+  },
+  {
+   "term": "confusion matrix",
+   "meaning": "The 2×2 table of a classifier: the true label in the rows, its decision in the columns.",
+   "week": 14
+  },
+  {
+   "term": "accuracy",
+   "meaning": "The share of rows a classifier labels right.",
+   "week": 14
+  },
+  {
+   "term": "leakage",
+   "meaning": "An input that exists only because the label is known.",
+   "week": 14
+  },
+  {
+   "term": "training set",
+   "meaning": "The rows a classifier learns from.",
+   "week": 14
+  },
+  {
+   "term": "test set",
+   "meaning": "The rows kept apart to measure a classifier once it is trained.",
+   "week": 14
+  },
+  {
+   "term": "weight",
+   "meaning": "A neuron's number that multiplies one input; the file's column is `Weight`, a different thing.",
+   "week": 14,
+   "note": "The file's column is written `Weight` in code type."
+  },
+  {
+   "term": "bias",
+   "meaning": "The constant term of a neuron's sum, b, as of a line.",
+   "week": 14
+  },
+  {
+   "term": "score",
+   "meaning": "The neuron's sum u = w₁x₁ + w₂x₂ + b before the sigmoid.",
+   "week": 14
+  },
+  {
+   "term": "neuron",
+   "meaning": "A weighted sum of inputs plus a bias, passed through a sigmoid.",
+   "week": 14
+  },
+  {
+   "term": "sigmoid",
+   "meaning": "The curve that turns a score into a number between 0 and 1.",
+   "week": 14
+  },
+  {
+   "term": "loss",
+   "meaning": "How wrong the outputs are, as one number a training step makes smaller.",
+   "week": 14
+  },
+  {
+   "term": "network",
+   "meaning": "Neurons whose outputs are the inputs of other neurons.",
+   "week": 14,
+   "source": "P14 brief"
+  },
+  {
+   "term": "hidden layer",
+   "meaning": "Neurons between the inputs and the output.",
+   "week": 14
+  },
+  {
+   "term": "token",
+   "meaning": "A piece of text a language model reads and writes: a word or part of one.",
+   "week": 14
+  },
+  {
+   "term": "next-word counts",
+   "meaning": "How often each word follows a given word in a text.",
+   "week": 14
+  },
+  {
+   "term": "softmax",
+   "meaning": "Turns scores into shares that add to 1, a larger score a larger share.",
+   "week": 14
+  },
+  {
+   "term": "temperature",
+   "meaning": "T in softmax: low picks the top word, high spreads the choice.",
+   "week": 14
+  },
+  {
+   "term": "attention",
+   "meaning": "A weighted mean of the other words, with weights from how well each matches the current word.",
+   "week": 14
+  },
+  {
+   "term": "pretraining",
+   "meaning": "Training a language model to predict the next token of a very large text.",
+   "week": 14
+  },
+  {
+   "term": "instruction tuning",
+   "meaning": "Training a pretrained model further on questions and the answers people want.",
+   "week": 14
+  }
+ ]
+}
