@@ -30,7 +30,7 @@ hideInToc: true
 
 # The Data: K⁻π⁺ Pairs from **LHCb**
 
-<DataCard id="lhcb-d0-401" deck="p02" />
+<DataCard id="lhcb-d0-401" deck="p2" />
 
 <!--
 **Say:** a line of a text file is bytes, and a rule kept elsewhere says what they mean; today a table of numbers from LHCb is followed down to its bytes, and then the machine that holds it.

@@ -26,11 +26,42 @@
  *   note          a main-path slide without a note ending in (~N min)       [7]
  *   skeleton      cover not first, quote not second, no Recap, or Recap /
  *                 For the Curious / Check Yourself out of order             [2]
+ *   percent       a space between a digit and %                             [5]
+ *   thousands     a number of five or more digits without a thin space      [5]
+ *   division      warn: "/" between two digits in prose (÷ or a fraction)   [5]
+ *
+ * The 2027 rules (design 2026-12-17, section 6.6; style guide sections 2,
+ * 3, 9 and 10), run only on a deck marked `"style": 2027`:
+ *   card-glass       the class card-glass                                   [3]
+ *   cross-lecture    "last week", "next week", "Lecture N", "as we saw",
+ *                    "previous lecture" in visible slide text                [1]
+ *   notation-retired a retired token of notation.json (λ and k! on the
+ *                    main path only)                                         [10]
+ *   notation-early   a token on the main path before its first week (off
+ *                    the main path: a warning)                               [10]
+ *   notation-unknown warn: a token notation.json does not know               [10]
+ *   symbol-budget    warn: more new symbols on the main path than the budget [10]
+ *   formula-steps    a $$ block on the main path with no FormulaSteps after
+ *                    it on its slide or the next                             [10]
+ *   demos            fewer than 3 `class: demo` slides (warn: more than 6 on
+ *                    the main path; P7 7, P10 9)                              [2]
+ *   room             no `class: room` slide                                  [2]
+ *   live             more than 3 `class: live` slides                        [2]
+ *   videos           more than 3 VideoPlayers, or one without `credit`       [4]
+ *   recap            the Recap's rows differ from the section keywords       [2]
+ *   data-card        no <DataCard> among the first four slides               [2]
+ *   quick-check      fewer than 4 or more than 6 <QuickCheck> on the main path [2]
+ *   machine-check    a <MachineCheck> at or after the last section of the
+ *                    main path (warn: none at all)                           [2]
+ *
+ * A finding is `fail` or `warn`; a 2027 deck fails on a `fail` only.
+ * Tests: node scripts/check-style.test.mjs
  */
 import { readFile } from 'node:fs/promises';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { splitSlides } from './timing-model.mjs';
+import { loadNotation, makeLookup, mathSources, texTokens, firstWeek, deckWeek } from './notation.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = join(ROOT, 'lectures', 'content');
@@ -72,11 +103,56 @@ function readable(content) {
     .replace(/`[^`\n]*`/g, ' ');
 }
 
-export function checkDeck(slides) {
+const fmOf = (s) => s.frontmatter || '';
+const layoutOfSlide = (s) => (fmOf(s).match(/^layout:\s*(\S+)/m) || [])[1] || (s.content.match(/^layout:\s*(\S+)/m) || [])[1];
+/** The frontmatter classes of a slide: `class: demo` or `class: "fill live"`. */
+const classesOf = (s) => ((fmOf(s).match(/^class:\s*(.+)$/m) || [])[1] || '').replace(/["']/g, '').split(/\s+/).filter(Boolean);
+
+/** Visible prose for the typography rules: no tags, links' targets or addresses. */
+function proseForNumbers(text) {
+  return text
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\]\([^)]*\)/g, '] ')
+    .replace(/\b(?:https?:\/\/|www\.)\S+/g, ' ')
+    .replace(/\b[\w.-]+\.(?:csv|txt|json|gz|zip|root|py|md|yml|yaml|svg|png|pdf|html)\b/g, ' ');
+}
+
+const CROSS_LECTURE = /\b(?:(?:last|next|previous|earlier|coming)\s+(?:week|lecture|lesson|class)|lecture\s+\d+|as\s+we\s+saw|we\s+saw\s+(?:last|before))\b/gi;
+const DEMO_MAX = { 7: 7, 10: 9 };
+
+/** The bold keyword of a `# Section **KeyWord**` title. */
+const sectionKeyword = (c) => {
+  const t = (c.match(/^#\s+(.+)$/m) || [])[1] || '';
+  const bold = [...t.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]);
+  return (bold.length ? bold[bold.length - 1] : t).trim();
+};
+const norm = (s) => s.replace(/[*`_]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+/** The first column of the Recap's table, header and rule left out. */
+function recapRows(c) {
+  const rows = c.replace(/<!--[\s\S]*?-->/g, '').split('\n').filter((l) => /^\s*\|/.test(l));
+  return rows.slice(1).filter((l) => !/^\s*\|[\s:|-]+\|?\s*$/.test(l)).map((l) => l.trim().replace(/^\|/, '').split('|')[0].trim());
+}
+
+/**
+ * The findings of one deck.
+ * @param slides  [{frontmatter, content}] in the deck's order (timing-model's splitSlides)
+ * @param opts    { edition2027, week, notation } — the 2027 rules run when edition2027
+ */
+export function checkDeck(slides, opts = {}) {
   const out = [];
-  const add = (n, rule, detail) => out.push({ slide: n, rule, detail });
+  // one finding per slide, rule and detail (a FormulaSteps line repeats a token)
+  const add = (n, rule, detail, level = 'fail') => {
+    if (!out.some((f) => f.slide === n && f.rule === rule && f.detail === detail)) out.push({ slide: n, rule, detail, level });
+  };
+  const strict = !!opts.edition2027;
+  const week = opts.week;
+  const notation = strict ? (opts.notation || loadNotation()) : null;
+  const lookup = notation ? makeLookup(notation) : null;
   let offPath = false;
   let recapAt = -1, curiousAt = -1, checkAt = -1;
+  const sections = []; // main-path section slides before the Recap: { n, keyword }
+  const newOnMain = new Set(); // registry rows of this week seen on the main path
   slides.forEach((s, i) => {
     const n = i + 1;
     const c = s.content;
@@ -91,6 +167,7 @@ export function checkDeck(slides) {
       const bad = classes.filter((k) => /^card-(secondary|accent|info|success|warning)$/.test(k));
       if (bad.length) add(n, 'card-colour', bad.join(' '));
       if (classes.includes('gradient-text')) add(n, 'gradient', 'gradient-text');
+      if (strict && classes.includes('card-glass')) add(n, 'card-glass', 'card-glass');
     }
     for (const line of c.replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
       if (/^\s*#{1,2}\s/.test(line) && EMOJI.test(line) && !SYSTEM_LABEL.test(line)) add(n, 'emoji', line.trim().slice(0, 60));
@@ -102,18 +179,52 @@ export function checkDeck(slides) {
     }
     const prose = readable(c);
     for (const m of prose.matchAll(/(^|[\s(=:≈~,])-(\d)/gm)) add(n, 'minus', `…${prose.slice(Math.max(0, m.index - 10), m.index + 8).replace(/\s+/g, ' ')}…`);
+    // typography (style guide 5)
+    const numbers = proseForNumbers(prose);
+    const around = (m) => `…${numbers.slice(Math.max(0, m.index - 8), m.index + m[0].length + 4).replace(/\s+/g, ' ')}…`;
+    for (const m of numbers.matchAll(/\d[ \u00A0\u2009\u202F]+%/g)) add(n, 'percent', around(m));
+    for (const m of numbers.matchAll(/(?<![\w.,\u2009\u202F\/#'"=:-])(?<![A-Z][A-Za-z]+ )\d{5,}(?![\w])/g)) if (!/^[01]+$/.test(m[0])) add(n, 'thousands', around(m)); // 0/1 runs: bits; a number after a capitalised name (Intel 80386) is a name
+    for (const m of numbers.matchAll(/\d\s*\/\s*\d/g)) add(n, 'division', around(m), 'warn');
     if (/learning\s+objectives/i.test(title)) add(n, 'objectives', title);
     if (/<!--[\s\S]*?\bSpeaker:/.test(c)) add(n, 'speaker', 'Speaker: note');
+    const isSection = /^section$/.test(layout || '');
     if (!offPath && n > 1) {
       if (title.endsWith('?')) add(n, 'question', title);
       const words = proseWords(c);
       if (words > MAX_WORDS) add(n, 'words', `${words} words`);
       const notes = (c.match(/<!--([\s\S]*?)-->/g) || []).join(' ');
-      const isSection = /^section$/.test(layout || '');
       if (!isSection && !/\(~\s*\d+(\.\d+)?\s*min\)/.test(notes)) add(n, 'note', 'no note with (~N min)');
+      if (isSection && recapAt < 0) sections.push({ n, keyword: sectionKeyword(c) });
     }
+    if (!strict) return;
+
+    // ---- the 2027 rules, per slide ----
+    for (const m of prose.matchAll(CROSS_LECTURE)) add(n, 'cross-lecture', `"${m[0]}"`);
+    for (const src of mathSources(c)) {
+      for (const tok of texTokens(src.tex)) {
+        const { entries, retired } = lookup(tok);
+        if (retired) {
+          if (retired.where === 'main' && offPath) continue;
+          add(n, 'notation-retired', `${tok} (${retired.symbol}: ${retired.why})`);
+        } else if (!entries.length) {
+          add(n, 'notation-unknown', `${tok} is not in notation.json`, 'warn');
+        } else if (week != null) {
+          const first = firstWeek(entries);
+          if (first > week) add(n, 'notation-early', `${tok} is first on a main path in P${first}, this is P${week}`, offPath ? 'warn' : 'fail');
+          else if (!offPath) for (const e of entries) if (e.week === week) newOnMain.add(e.id);
+        }
+      }
+    }
+    if (!offPath && /\$\$/.test(c.replace(/<!--[\s\S]*?-->/g, ''))) {
+      const body = c.replace(/<!--[\s\S]*?-->/g, '');
+      const after = body.slice(body.lastIndexOf('$$'));
+      const next = slides[i + 1]?.content || '';
+      if (!/<FormulaSteps\b/.test(after) && !/<FormulaSteps\b/.test(next)) add(n, 'formula-steps', 'a $$ block with no FormulaSteps after it');
+    }
+    for (const m of c.matchAll(/<VideoPlayer\b([^>]*)>/g)) if (!/\bcredit\s*=/.test(m[1])) add(n, 'videos', 'a VideoPlayer without credit');
   });
-  const layoutOf = (k) => slides[k] && (((slides[k].frontmatter || '').match(/^layout:\s*(\S+)/m) || [])[1] || (slides[k].content.match(/^layout:\s*(\S+)/m) || [])[1]);
+
+  const layoutOf = (k) => slides[k] && layoutOfSlide(slides[k]);
   if (layoutOf(0) !== 'cover') add(1, 'skeleton', 'the first slide is not the cover');
   if (layoutOf(1) !== 'quote') add(2, 'skeleton', 'the second slide is not the quote');
   if (recapAt < 0) add(0, 'skeleton', 'no Recap slide');
@@ -121,30 +232,80 @@ export function checkDeck(slides) {
   if (recapAt > 0 && curiousAt > 0 && curiousAt < recapAt) add(curiousAt, 'skeleton', 'For the Curious before the Recap');
   if (recapAt > 0 && checkAt > 0 && checkAt < recapAt) add(checkAt, 'skeleton', 'Check Yourself before the Recap');
   if (curiousAt > 0 && checkAt > 0 && checkAt < curiousAt) add(checkAt, 'skeleton', 'Check Yourself before For the Curious');
+  if (!strict) return out;
+
+  // ---- the 2027 rules, per deck ----
+  const mainEnd = [curiousAt, checkAt].filter((k) => k > 0).reduce((a, b) => Math.min(a, b), slides.length + 1);
+  const main = slides.slice(0, mainEnd - 1).map((s, i) => ({ s, n: i + 1 }));
+  const withClass = (k, list = slides.map((s, i) => ({ s, n: i + 1 }))) => list.filter(({ s }) => classesOf(s).includes(k));
+  const demos = withClass('demo');
+  if (demos.length < 3) add(0, 'demos', `${demos.length} class: demo slide(s), at least 3`);
+  const demoMax = DEMO_MAX[week] ?? 6;
+  const mainDemos = withClass('demo', main).length;
+  if (mainDemos > demoMax) add(0, 'demos', `${mainDemos} demos on the main path, at most ${demoMax}`, 'warn');
+  if (!withClass('room').length) add(0, 'room', 'no class: room slide');
+  const lives = withClass('live');
+  if (lives.length > 3) add(lives[3].n, 'live', `${lives.length} class: live slides, at most 3`);
+  const videos = slides.reduce((k, s) => k + (s.content.match(/<VideoPlayer\b/g) || []).length, 0);
+  if (videos > 3) add(0, 'videos', `${videos} VideoPlayers, at most 3`);
+  if (recapAt > 0) {
+    const want = sections.map((x) => x.keyword);
+    const got = recapRows(slides[recapAt - 1].content);
+    if (want.map(norm).join('|') !== got.map(norm).join('|'))
+      add(recapAt, 'recap', `rows [${got.join(', ')}] ≠ section keywords [${want.join(', ')}]`);
+  }
+  if (!slides.slice(0, 4).some((s) => /<DataCard\b/.test(s.content))) add(0, 'data-card', 'no <DataCard> among the first four slides');
+  const quick = main.reduce((k, { s }) => k + (s.content.match(/<QuickCheck\b/g) || []).length, 0);
+  if (quick < 4 || quick > 6) add(0, 'quick-check', `${quick} Quick checks on the main path, 4 to 6`);
+  const machine = slides.map((s, i) => ({ s, n: i + 1 })).filter(({ s }) => /<MachineCheck\b/.test(s.content));
+  const lastSection = sections.length ? sections[sections.length - 1].n : 0;
+  if (!machine.length) add(0, 'machine-check', 'no <MachineCheck>', 'warn');
+  for (const { n } of machine) if (lastSection && n >= lastSection && n < mainEnd) add(n, 'machine-check', `a machine check in the last part (its section is slide ${lastSection})`);
+  const budget = notation?.budget?.[`P${week}`];
+  if (budget != null && newOnMain.size > budget)
+    add(0, 'symbol-budget', `${newOnMain.size} new symbols on the main path (${[...newOnMain].join(', ')}), budget ${budget}`, 'warn');
   return out;
+}
+
+/**
+ * The slides of one markdown file as Slidev counts them: timing-model's
+ * splitSlides, less the empty "slide" it makes of an empty frontmatter
+ * (`---` directly followed by `---`, which Slidev reads as one slide).
+ */
+export const sourceSlides = (markdown) =>
+  splitSlides(markdown).filter((s) => (s.frontmatter || '').trim() || s.content.trim());
+
+/** The slides of a deck's srcs, in order. */
+export async function deckSourceSlides(deck) {
+  const slides = [];
+  for (const src of deck.srcs) slides.push(...sourceSlides(await readFile(join(CONTENT, 'slides', src), 'utf8')));
+  return slides;
 }
 
 const isMain = resolve(process.argv[1] || '') === fileURLToPath(import.meta.url);
 if (isMain) {
   const manifest = JSON.parse(await readFile(join(CONTENT, 'decks.json'), 'utf8'));
   const decks = manifest.decks.filter((d) => !ONLY || ONLY.includes(d.slug));
+  const notation = loadNotation();
+  const line = (f) => `    slide ${String(f.slide).padStart(3)}  ${f.rule.padEnd(16)} ${f.detail}`;
   let failing = 0;
   for (const d of decks) {
-    const slides = [];
-    for (const src of d.srcs) slides.push(...splitSlides(await readFile(join(CONTENT, 'slides', src), 'utf8')));
-    const found = checkDeck(slides);
     const strict = d.style === 2027;
+    const found = checkDeck(await deckSourceSlides(d), { edition2027: strict, week: deckWeek(d), notation });
+    const fails = found.filter((f) => f.level === 'fail');
+    const warns = found.filter((f) => f.level === 'warn');
     const byRule = {};
     for (const f of found) byRule[f.rule] = (byRule[f.rule] || 0) + 1;
     const tally = Object.entries(byRule).map(([r, k]) => `${r} ${k}`).join(', ');
     if (!found.length) { console.log(`✓ ${d.slug}: style clean`); continue; }
     if (strict) {
-      failing += 1;
-      console.log(`✗ ${d.slug}: ${found.length} style finding(s) (${tally})`);
-      for (const f of found) console.log(`    slide ${String(f.slide).padStart(3)}  ${f.rule.padEnd(12)} ${f.detail}`);
+      if (fails.length) failing += 1;
+      console.log(`${fails.length ? '✗' : '✓'} ${d.slug}: ${fails.length} style finding(s), ${warns.length} warning(s) (${tally})`);
+      for (const f of fails) console.log(line(f));
+      if (!QUIET) for (const f of warns) console.log(line(f).replace('slide', 'warn '));
     } else {
       console.log(`– ${d.slug}: ${found.length} style finding(s), 2026 edition, reported only (${tally})`);
-      if (!QUIET) for (const f of found.slice(0, 5)) console.log(`    slide ${String(f.slide).padStart(3)}  ${f.rule.padEnd(12)} ${f.detail}`);
+      if (!QUIET) for (const f of found.slice(0, 5)) console.log(line(f));
     }
   }
   if (failing) { console.error(`\n❌ ${failing} deck(s) of the 2027 edition break the style guide.`); process.exit(1); }
