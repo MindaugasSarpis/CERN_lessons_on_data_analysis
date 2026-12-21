@@ -1515,12 +1515,12 @@ hideInToc: true
 # The Likelihood of Ten **Years**
 
 <FormulaSteps steps="
-  p(y_i) \propto e^{−z_i^2 / 2}
-  L = p(y_1) \times p(y_2) \times \ldots \times p(y_{10}) \propto e^{−\chi^2 / 2}
-  −2 \ln L = \chi^2 + \text{const}
+  p(y_i) = c \, e^{−z_i^2 / 2}
+  p(y_1) \times p(y_2) \times \ldots \times p(y_{10}) = c^{10} \, e^{−\chi^2 / 2}
+  −2 \ln (\text{product}) = \chi^2 − 20 \ln c
 " />
 
-<div class="note-text mt-md">If each year scatters as a Gaussian about the line, the most likely line is the one with the smallest χ²: maximum likelihood is minimum χ².</div>
+<div class="note-text mt-md">If each year scatters as a Gaussian about the line, the product of the ten probabilities, the likelihood, is largest where χ² is smallest.</div>
 
 ---
 hideInToc: true

@@ -183,7 +183,7 @@ export function checkDeck(slides, opts = {}) {
     const numbers = proseForNumbers(prose);
     const around = (m) => `…${numbers.slice(Math.max(0, m.index - 8), m.index + m[0].length + 4).replace(/\s+/g, ' ')}…`;
     for (const m of numbers.matchAll(/\d[ \u00A0\u2009\u202F]+%/g)) add(n, 'percent', around(m));
-    for (const m of numbers.matchAll(/(?<![\w.,\u2009\u202F\/#'"=:-])\d{5,}(?![\w])/g)) if (!/^[01]+$/.test(m[0])) add(n, 'thousands', around(m)); // 0/1 runs: bits
+    for (const m of numbers.matchAll(/(?<![\w.,\u2009\u202F\/#'"=:-])(?<![A-Z][A-Za-z]+ )\d{5,}(?![\w])/g)) if (!/^[01]+$/.test(m[0])) add(n, 'thousands', around(m)); // 0/1 runs: bits; a number after a capitalised name (Intel 80386) is a name
     for (const m of numbers.matchAll(/\d\s*\/\s*\d/g)) add(n, 'division', around(m), 'warn');
     if (/learning\s+objectives/i.test(title)) add(n, 'objectives', title);
     if (/<!--[\s\S]*?\bSpeaker:/.test(c)) add(n, 'speaker', 'Speaker: note');
