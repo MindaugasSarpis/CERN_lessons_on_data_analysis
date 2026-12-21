@@ -1286,7 +1286,7 @@ hideInToc: true
 </QuickCheck>
 
 <!--
-**Say:** 18 400 ÷ 400 = 46: the 300 count three times as often as the 100. 44 is the plain mean of the two means.
+**Say:** 18 400 ÷ 400 = 46: the 300 count three times as often as the 100. 44 is the plain mean of the two means.
 (~1 min)
 -->
 
