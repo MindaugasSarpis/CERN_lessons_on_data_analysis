@@ -1,0 +1,1537 @@
+---
+layout: cover
+title: "Python and Environments"
+aims: [automation, reproducibility]
+---
+
+<!--
+**Say:** no Python is assumed. One file, one program grown line by line, then what the program needs around it.
+(~1 min)
+-->
+
+---
+layout: quote
+hideInToc: true
+---
+
+# Programs must be written for people to read, and only incidentally for machines to **execute**.
+
+Harold Abelson and Gerald Jay Sussman, *Structure and Interpretation of Computer Programs*, preface to the first edition
+
+<!--
+**Say:** a program is written for a reader first: the next person, or ourselves in a year. Today's program is short enough to read aloud.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Data: Mauna Loa Monthly **CO₂**
+
+<DataCard id="co2-mlo" deck="p4" />
+
+<!--
+**Say:** a typed command starts a program that someone else wrote. Today the program is ours, and it reads this file line by line.
+**Say:** 867 lines: 41 lines of notes that start with `#`, one header, 825 months from March 1958 to November 2026. Fetched on 21 December 2026; NOAA adds a row a month.
+**Do:** point at `-9.99` in the row: the mark for "no information".
+**If asked:** two months that NOAA interpolated (December 1975, April 1984) have `unc` 0.00 and `sdev` −9.99. After the 2022 eruption seven months, December 2022 to June 2023, come from Maunakea (the file's header).
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Rise of CO₂ in the First and the Last **Decade**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p04_co2_record.svg">
+
+<div class="note-text">Yearly means: 315.98 ppm in 1959, 427.35 ppm in 2025. Ten-year rise: 8.6 ppm from 1959, 26.3 ppm to 2025.</div>
+
+<!--
+**Ask:** why a script and not a spreadsheet?
+**Say:** the zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means; the two brackets are the rises of the first and the last ten years.
+(~3 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# A Spreadsheet and a **Script**
+
+One column, averaged by a formula and by a script.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# The Mean of `sdev` in a **Spreadsheet**
+
+<div class="note-text"><code>sdev</code>: how much the days of one month differ, in ppm. Negative: no information (Scripps, to April 1974) or an interpolated month (NOAA).</div>
+
+<AverageWithMark src="p4_co2" class="fig-fill mt-sm" />
+
+<!--
+**Do:** AVERAGE (12 cells lit, −3.11), AVERAGEIF (8 lit, 0.33), script (`8 0.33`), then the switch to "whole column": −1.99, 0.51, `629 0.51`.
+**Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. The sheet's rows 233 to 244 are the twelve months of 1974.
+**If asked:** some spreadsheets write `,` between arguments; a Lithuanian system may not read `315.71` as a number at all.
+(~4 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Old `.xls` Format Holds 65 536 **Rows**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| | Old `.xls` | `.xlsx` |
+|--|--|--|
+| Bits for the row number | 16 | 20 |
+| Rows | 2¹⁶ = 65 536 | 2²⁰ = 1 048 576 |
+
+</div>
+
+<div class="note-text mt-sm">16 bits give 2¹⁶ = 65 536 patterns.</div>
+
+<div v-click class="card card-primary pad-compact table-compact mt-md">
+
+| What | When | How many | Source |
+|--|--|--|--|
+| Positive COVID-19 cases left out of England's daily figures | 25 September to 2 October 2020 | 15 841 | Public Health England |
+
+</div>
+
+<!--
+**Say:** the sheet showed a full table and a total; the rows past the limit were not there. Public Health England's statement names "the maximum file size"; the press named the old `.xls` row limit.
+**If asked:** PHE, statement of 4 October 2020; The Register, 5 October 2020.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Spreadsheet Errors in Published **Research**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| What | When | How many | Source |
+|--|--|--|--|
+| Gene names shown as dates: `SEPT2` as `2-Sep` | 2016 | 704 of 3597 papers with gene lists | Ziemann and others, *Genome Biology* |
+| Human genes renamed for this reason | 2020 | 27 | HUGO Gene Nomenclature Committee |
+| A mean over rows 30 to 44 instead of 30 to 49 | 2010, found in 2013 | one of three errors behind 2.2%, not −0.1% | Reinhart and Rogoff; Herndon, Ash and Pollin |
+
+</div>
+
+<!--
+**Say:** each error was found years later, by people who had the file. Written steps can be read the same day.
+**Say:** the 2.2% against −0.1% is growth above 90% debt; the row range was one of three errors that together made the difference.
+**If asked:** Ziemann, Eren and El-Osta, Genome Biology 17 (2016) 177; Herndon, Ash and Pollin, PERI working paper 322 (2013).
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# `AVERAGE` over a Column with a **Mark**
+
+<QuickCheck>
+<template #task>
+
+`ndays` of 1974: four cells −1, eight adding to 189 days. `AVERAGE`?
+
+</template>
+<template #answer>
+
+(189 − 4) ÷ 12 = 15.4 days; without the marks 189 ÷ 8 = 23.6.
+
+</template>
+</QuickCheck>
+
+<!--
+**Say:** 15.4 days is a possible answer, so this mean does not look wrong; −1.99 ppm did.
+(~1 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# A Program, Grown in **Steps**
+
+From one value to the rise per decade.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Typed Command Starts **Python**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p04_command_starts.svg">
+
+<div class="card card-primary pad-compact mt-sm">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ python rise.py
+825 8.64 26.34
+```
+
+</div>
+
+<!--
+**Say:** the shell starts the program `python`; `python` reads `rise.py` from the top, one line at a time; what it prints comes back to the terminal. A script is a text file of steps.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Name for a **Value**: `=`
+
+````md magic-move {lines: true}
+```py
+first = 315.71              # March 1958, ppm
+```
+```py
+first = 315.71              # March 1958, ppm
+highest = 432.34            # May 2026
+```
+```py
+first = 315.71              # March 1958, ppm
+highest = 432.34            # May 2026
+print(highest - first)      # 116.63
+```
+````
+
+<div class="card card-primary pad-compact mt-md">
+
+`=`: work out the right side, then put the name on it. `#`: the rest of the line is for the reader.
+
+</div>
+
+<!--
+**Ask:** what does `print(first)` show, the word or the number?
+**Say:** the number, 315.71: a name stands for its value.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A `list`: Values in **Order**
+
+````md magic-move {lines: true}
+```py
+year_1959 = [315.58, 316.49, 316.65, 317.72, 318.29, 318.15,
+             316.54, 314.80, 313.84, 313.33, 314.81, 315.58]
+print(year_1959[0])       # 315.58
+```
+```py
+year_1959 = [315.58, 316.49, 316.65, 317.72, 318.29, 318.15,
+             316.54, 314.80, 313.84, 313.33, 314.81, 315.58]
+print(year_1959[0])       # 315.58
+print(year_1959[4])       # 318.29
+```
+```py
+year_1959 = [315.58, 316.49, 316.65, 317.72, 318.29, 318.15,
+             316.54, 314.80, 313.84, 313.33, 314.81, 315.58]
+print(year_1959[0])       # 315.58
+print(year_1959[4])       # 318.29
+print(len(year_1959))     # 12
+```
+````
+
+<div class="note-text mt-sm">Positions are counted from 0. <code>len</code> counts the items.</div>
+
+<!--
+**Ask:** which month is position 4? May, the highest of the year.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Number Read from a File Is **Text**
+
+````md magic-move {lines: true}
+```py
+line = "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99"
+parts = line.split(",")
+print(len(parts))         # 8
+```
+```py
+line = "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99"
+parts = line.split(",")
+print(len(parts))         # 8
+print(parts[3])           # 315.71
+```
+```py
+line = "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99"
+parts = line.split(",")
+print(len(parts))         # 8
+print(parts[3])           # 315.71
+print(parts[3] + "1")     # 315.711
+```
+````
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| character | `3` | `1` | `5` | `.` | `7` | `1` |
+|--|--|--|--|--|--|--|
+| its byte, as two hex digits | 33 | 31 | 35 | 2E | 37 | 31 |
+
+</div>
+
+<div class="note-text mt-sm"><code>line.split(",")</code>: a function that belongs to the text, written after a dot (a method).</div>
+
+<!--
+**Say:** a file holds bytes; each character is stored as one byte, and `3` is the byte 33. Read as text they are six characters, not yet a number. `split` cuts the line at each comma into a list of 8 texts.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Text Is Not a **Number**: `float()`
+
+````md magic-move {lines: true}
+```py
+text = "315.71"
+print(text + 1)
+# TypeError: can only concatenate str
+# (not "int") to str
+```
+```py
+text = "315.71"
+value = float(text)
+print(value + 1)          # 316.71
+print(int("1958") + 1)    # 1959
+```
+```py
+print(float("average"))
+# ValueError: could not convert string
+# to float: 'average'
+```
+````
+
+<div class="note-text mt-sm">A value has a type: <code>"315.71"</code> is text (<code>str</code>), <code>315.71</code> a number (<code>float</code>), <code>1958</code> a whole number (<code>int</code>).</div>
+
+<!--
+**Say:** Python does not guess. Where the sheet made `SEPT2` a date, `float` stops and names the text. `average` is the header's fourth part. `int()` does the same for a whole number such as the year.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# What `+` Does with Text and with **Numbers**
+
+<QuickCheck>
+<template #task>
+
+What do `"-9.99" + "1"` and `float("-9.99") + 1` give?
+
+</template>
+<template #answer>
+
+The text `-9.991`; the number −8.99.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Add One to a **Count**: `count = count + 1`
+
+````md magic-move {lines: true}
+```py
+count = 0
+count = count + 1
+print(count)   # 1
+```
+```py
+count = 0
+count = count + 1
+count = count + 1
+count = count + 1
+print(count)   # 3
+```
+````
+
+<div class="card card-primary pad-compact mt-md">
+
+The right side first, with the value `count` has now; then the name goes on the result. Not an equation.
+
+</div>
+
+<!--
+**Do:** the room says the value of `count` aloud at each line: 0, 1, 2, 3.
+**Say:** the same name on both sides of `=`: the old value goes in, the new one comes out.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# `for`: Once for Each **Item**
+
+```py {monaco-run} {autorun:false}
+cells = [0.31, 0.37, 0.24, 0.31, 0.47]
+for value in cells:
+    print(value)
+```
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| | |
+|--|--|
+| `for ... :` | the line ends with `:` |
+| the block | indented by 4 spaces, run once per item |
+| `value` | names each item in turn |
+
+</div>
+
+<!--
+**Say:** five `sdev` values, May to September 1974.
+**Ask:** how many lines does it print? Five.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: room
+---
+
+# Three Students Run the **Loop**
+
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **1. Reader**
+
+Says the next value.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **2. `total`**
+
+Adds it, says the new total.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **3. `count`**
+
+Adds one.
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Expected totals: 0.31, 0.68, 0.92, 1.23, 1.70; count 5.</div>
+
+<!--
+**Do:** three volunteers. The reader holds five cards, 0.31, 0.37, 0.24, 0.31, 0.47; the two others hold sheets labelled `total` and `count`, both starting at 0, and write each new value with a marker. The room says each total before `total` does.
+**Say:** a start value before the loop, an update inside it, the result after it.
+(~5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Mean of Five Values: Total ÷ **Count**
+
+<FormulaSteps steps="
+  \text{mean} = \frac{\text{total}}{\text{count}}
+  = \frac{0.31 + 0.37 + 0.24 + 0.31 + 0.47}{5}
+  = \frac{1.70}{5}
+  = 0.34 \,\text{ppm}
+" />
+
+<div class="note-text mt-md">Add every value, divide by how many.</div>
+
+<!--
+**Say:** the two sheets of the room, one divided by the other.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# The Loop, Turn by **Turn**
+
+<TraceLoop src="p4_co2" values="year_1959" unit="ppm" class="fig-fill mt-sm" />
+
+<!--
+**Do:** "step" through two turns (315.58, then 632.07), then "run": 3791.78, count 12, 315.98.
+**Say:** the two sheets of the room are two names; the computer keeps the total. `round(x, 2)` keeps two decimals.
+**If asked:** unrounded, the second total prints 632.0699999999999: a float is rounded.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Mean of the Twelve **Months** of 1959
+
+<FormulaSteps steps="
+  \text{mean} = \frac{\text{total}}{\text{count}}
+  = \frac{315.58 + 316.49 + \ldots + 315.58}{12}
+  = \frac{3791.78}{12}
+  = 315.98 \,\text{ppm}
+" />
+
+<div v-click class="mt-md">
+
+```py {monaco-run} {autorun:false}
+year_1959 = [315.58, 316.49, 316.65, 317.72, 318.29, 318.15,
+             316.54, 314.80, 313.84, 313.33, 314.81, 315.58]
+print(round(sum(year_1959) / len(year_1959), 2))   # 315.98
+```
+
+</div>
+
+<!--
+**Say:** `sum` and `len` are built in; the loop is what they do. This is the 315.98 of the opening figure.
+**If asked:** unrounded, `sum` gives 315.9816666666666 and the loop 315.9816666666667: the last digit of a float.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Condition Is True or **False**: `if`
+
+<div class="grid-2 gap-md mt-sm">
+
+````md magic-move {lines: true}
+```py
+value = -9.99
+print(value < 0)        # True
+print(value == -9.99)   # True
+if value < 0:
+    print("a mark")     # a mark
+```
+```py
+for value in [-9.99, 0.31, 0.37]:
+    if value < 0:
+        continue
+    print(value)        # 0.31, 0.37
+```
+````
+
+```text
+co2_mm_mlo.csv, lines 34–35:
+# and uncertainty. We have no information
+  for SIO data about Ndays, stdv, unc
+# so that they are also indicated by
+  negative numbers
+```
+
+</div>
+
+<div class="note-text mt-sm"><code>==</code> asks "equal?". <code>continue</code>: skip the rest of the block, take the next item.</div>
+
+<!--
+**Say:** the rule for the mark comes from the file's own header, not from a guess. SIO is Scripps. Negative `sdev`: no information (Scripps, to April 1974) or an interpolated month (NOAA).
+**If asked:** line 33 says the same of the two months NOAA interpolated, December 1975 and April 1984.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# The Mean of `sdev` With and **Without** the `if`
+
+<TraceLoop src="p4_co2" values="sdev_1974" unit="ppm" with-if class="fig-fill mt-sm" />
+
+<!--
+**Do:** "run" with the switch off: `12 -3.11` (total −37.32). Turn it on and step to the first mark; point at `continue`: the two lines below it are skipped. "Run": `8 0.33` (total 2.64).
+**Say:** the sheet's two formulas, with the rule visible.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Read a File Line by **Line**: `open`
+
+<div class="grid-2 gap-md mt-md">
+
+```py
+count = 0
+for line in open("co2_mm_mlo.csv"):
+    count = count + 1
+print(count)
+```
+
+<div class="card card-primary pad-compact">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ python count.py
+867
+```
+
+</div>
+
+</div>
+
+<div class="note-text mt-sm">The first line, as <code>print(line)</code> shows it: <code>#</code> and 68 dashes.</div>
+
+<!--
+**Say:** `open` hands the loop one line of text at a time. 867 lines: notes, the header, the months.
+**If asked:** the browser's Python cannot read a file on this laptop, so the output is recorded.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Skip the **Lines** That Start with `#`
+
+````md magic-move {lines: true}
+```py
+count = 0
+for line in open("co2_mm_mlo.csv"):
+    if line.startswith("#"):
+        continue
+    count = count + 1
+print(count)    # 826
+```
+```py
+count = 0
+for line in open("co2_mm_mlo.csv"):
+    if line.startswith("#"):
+        continue
+    parts = line.split(",")
+    year = int(parts[0])
+    count = count + 1
+print(count)
+# ValueError: invalid literal for int()
+# with base 10: 'year'
+```
+```py
+count = 0
+for line in open("co2_mm_mlo.csv"):
+    if line.startswith("#"):
+        continue
+    if line.startswith("year"):
+        continue
+    parts = line.split(",")
+    year = int(parts[0])
+    count = count + 1
+print(count)    # 825
+```
+````
+
+<div class="note-text mt-sm">A traceback is Python's report of where it stopped. Its last line says what went wrong.</div>
+
+<!--
+**Ask:** before the second step: which line is left that is not data? The header.
+**Say:** `startswith` is a method of the text, like `split`.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The **Line** That Holds January 1974
+
+<QuickCheck>
+<template #task>
+
+41 `#` lines, the header, then months from March 1958. January 1974 is on line:
+
+</template>
+<template #answer>
+
+41 + 1 + 10 + 15 × 12 = 232 lines before it: 233.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# All 825 Rows in One **List**
+
+```py {1,5-6}
+rows = []
+for line in open("co2_mm_mlo.csv"):
+    ...
+    parts = line.split(",")
+    rows.append([int(parts[0]), float(parts[3]), float(parts[6])])
+print(len(rows), rows[0], rows[824])
+```
+
+<div class="card card-primary pad-compact mt-md">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ python rows.py
+825 [1958, 315.71, -9.99] [2026, 429.18, 0.55]
+```
+
+</div>
+
+<!--
+**Say:** the two `if` tests stand as `...`. Each row is a small list: the year, the monthly mean, its `sdev`. `append` is a method of the list: it adds one item at the end.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# 825 Months in Rows of **Twelve**: `//` and `%`
+
+<div class="grid-side gap-md mt-sm">
+
+<div>
+<img v-if="$clicks < 2" class="fig fig-fill" src="/figures/viz_p04_months_grid.svg">
+<img v-else class="fig fig-fill" src="/figures/viz_p04_months_grid_years.svg">
+</div>
+
+<div>
+
+<FormulaSteps steps="
+  825 = 68 \times 12 + 9
+" />
+
+```py
+print(825 // 12, 825 % 12)   # 68 9
+```
+
+<div class="note-text mt-sm">%: what is left after every whole 12 is taken out.</div>
+
+<div v-click="2" class="note-text mt-sm">By calendar year: 10 + 67 × 12 + 11 = 825. <code>//</code> counts rows of twelve, not years.</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** `%` gives the remainder, with the year's 12 in place of a byte's 256; `//` counts the whole rows. The record starts in March, so each row of twelve holds months of two years; a yearly mean needs the twelve months of one year. A script that cuts the list every twelve items gets this wrong.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Write a Step **Once**: `def`
+
+````md magic-move {lines: true}
+```py
+total = 0.0
+count = 0
+for row in rows:
+    if row[0] == 1959:
+        total = total + row[1]
+        count = count + 1
+print(round(total / count, 2))             # 315.98
+```
+```py
+def yearly_mean(rows, year):
+    total = 0.0
+    count = 0
+    for row in rows:
+        if row[0] == year:
+            total = total + row[1]
+            count = count + 1
+    return total / count
+
+print(round(yearly_mean(rows, 1959), 2))   # 315.98
+```
+```py
+def yearly_mean(rows, year):
+    total = 0.0
+    count = 0
+    for row in rows:
+        if row[0] == year:
+            total = total + row[1]
+            count = count + 1
+    return total / count
+
+print(round(yearly_mean(rows, 1959), 2))   # 315.98
+print(round(yearly_mean(rows, 2025), 2))   # 427.35
+```
+````
+
+<div class="note-text mt-sm"><code>def</code> names a block and its inputs; <code>return</code> hands the result back.</div>
+
+<!--
+**Ask:** what changes for 2025? One number in the call.
+**If asked:** a year the file does not have ends in `ZeroDivisionError`: no row matched, so `count` stays 0.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Yearly Means, 1959–2025, with Two Ten-Year **Steps**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p04_co2_rate.svg">
+
+<!--
+**Say:** the same width, three times the height: 8.64 ppm in the ten years from 1959, 26.34 ppm in the ten years to 2025.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Rate: Difference ÷ **Time**
+
+<FormulaSteps steps="
+  \text{rate} = \frac{\text{rise}}{\text{time}}
+  = \frac{325 − 316}{1969 − 1959}
+  = \frac{9 \,\text{ppm}}{10 \,\text{years}}
+  = 0.9 \,\text{ppm per year}
+" />
+
+<div class="note-text mt-md">ppm gained per year.</div>
+
+<!--
+**Say:** round numbers first: 1959 and 1969 to the whole ppm. The unit is the rise's unit per the time's unit.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Rate in the First and in the Last **Decade**
+
+<div class="grid-2 gap-md mt-md">
+
+<FormulaSteps steps="
+  \text{rate} = \frac{324.62 − 315.98}{10}
+  = \frac{8.64}{10}
+  = 0.86 \,\text{ppm per year}
+" />
+
+<FormulaSteps steps="
+  \text{rate} = \frac{427.35 − 401.01}{10}
+  = \frac{26.34}{10}
+  = 2.63 \,\text{ppm per year}
+" />
+
+</div>
+
+```py
+(yearly_mean(rows, 1969) - yearly_mean(rows, 1959)) / 10
+```
+
+<div v-click class="note-text mt-sm">Back: 0.86 ppm per year × 10 years = 8.6 ppm; 2.63 × 10 = 26.3 ppm.</div>
+
+<!--
+**Say:** 26.34 ÷ 8.64 = 3.05: three times as fast. Per decade: 8.6 and 26.3 ppm, the numbers of the opening.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Rate over the Whole **Record**
+
+<QuickCheck>
+<template #task>
+
+315.98 ppm in 1959, 427.35 ppm in 2025. The rate over the whole record?
+
+</template>
+<template #answer>
+
+(427.35 − 315.98) ÷ 66 = 111.37 ÷ 66 = 1.69 ppm per year.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Rise per Decade, Asked of a **Machine**
+
+<MachineCheck
+  asked="Python for the rise of CO2 per decade"
+  tool="a chat assistant that runs Python, the file attached; three new chats"
+  date="21 December 2026"
+  ran="yes, in all three"
+  hand="8.64 ppm (1959 to 1969) and 26.34 ppm (2015 to 2025), from 825 rows"
+  machine="8.1 and 26.2 ppm per decade (lines fitted inside 1960–1969 and 2020–2026); one chat: 17, one line through all months"
+/>
+
+<!--
+**Say:** the prompt is as a student writes it, with the file, in three new chats. All three ran code. Two fitted a line inside each calendar decade, from 1960–1969 to 2020–2026, the last of 83 months; the third led with one line through all 825 months, 17 ppm per decade.
+**Ask:** which decades did it take, and from how many months each?
+(~4 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Four Checks of the Machine's **Script**
+
+<MachineCheck part="check" check="Rows read: all? Months in each decade: 120? One year by hand: the same mean?">
+
+| Check | By hand | Chat 1 | Chat 2 | Chat 3 |
+|--|--|--|--|--|
+| Rows read | 825 | 825 | 825 | 825 |
+| Months, first and last decade | 120, 120 | 22, 83 | 22, 83 | 120, 83 |
+| Mean of 1959 | 3791.78 ÷ 12 = 315.98 | – | 315.98 | 315.98 |
+| Mean of 2025 | 5128.19 ÷ 12 = 427.35 | 427.35 | 427.35 | 427.35 |
+
+</MachineCheck>
+
+<div class="note-text mt-sm">Chats 1 and 2: <code>d["decade"] = (d["year"] // 10) * 10</code></div>
+
+<!--
+**Say:** count the rows first; then the months in each group; then one year by hand, from twelve numbers of the file. `// 10 * 10` cuts the record at 1960, 1970, …: the first "decade" holds 22 months, the last 83. Their change of the decade means reads 4.64 ppm for the 1960s.
+**Ask:** which of the three checks catches decades cut at 1960, 1970, …? The months per group.
+**Say:** chat 2 also printed the hand numbers, 8.64 and 26.34, as a side check; it led with the fitted lines.
+(~3 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# Modules and **Environments**
+
+Where the program's functions and Python itself come from.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Module: a File of **Functions**, `co2.py`
+
+````md magic-move {lines: true}
+```py
+# co2.py: read NOAA's monthly CO2 file
+
+def read_rows(path):
+    rows = []
+    for line in open(path):
+        ...
+        rows.append([int(parts[0]), float(parts[3]), float(parts[6])])
+    return rows
+```
+```py
+# co2.py: read NOAA's monthly CO2 file
+
+def read_rows(path):
+    rows = []
+    for line in open(path):
+        ...
+    return rows
+
+
+def yearly_mean(rows, year):
+    total = 0.0
+    count = 0
+    ...
+    return total / count
+```
+````
+
+<!--
+**Say:** a module is a `.py` file of definitions; it prints nothing. `read_rows` is the loop over the lines with its two `if` tests; `yearly_mean` is the function of the twelve months.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Use the **Module**: `import co2`
+
+<div class="grid-side gap-md mt-md">
+
+```py
+import co2
+
+rows = co2.read_rows("co2_mm_mlo.csv")
+first = co2.yearly_mean(rows, 1969) - co2.yearly_mean(rows, 1959)
+last = co2.yearly_mean(rows, 2025) - co2.yearly_mean(rows, 2015)
+print(len(rows), round(first, 2), round(last, 2))
+```
+
+<div class="card card-primary pad-compact">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ python rise.py
+825 8.64 26.34
+```
+
+</div>
+
+</div>
+
+<!--
+**Say:** the script holds its own question; how a line is read is in the module, written once. The dot again: `co2.read_rows` is the function `read_rows` of the module `co2`.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Second Script on the Same **Module**: `sdev_mean.py`
+
+<div class="grid-side gap-md mt-sm">
+
+````md magic-move {lines: true}
+```py
+total = 0.0
+count = 0
+for value in cells:
+    if value < 0:
+        continue
+    total = total + value
+    count = count + 1
+print(count, round(total / count, 2))
+```
+```py
+import co2
+
+rows = co2.read_rows("co2_mm_mlo.csv")
+total = 0.0
+count = 0
+for row in rows:
+    if row[2] < 0:
+        continue
+    total = total + row[2]
+    count = count + 1
+print(count, round(total / count, 2))
+```
+````
+
+<div class="card card-primary pad-compact">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ python sdev_mean.py
+629 0.51
+```
+
+</div>
+
+</div>
+
+<div class="note-text mt-sm">
+
+Without the `if`: `825 -1.99`, the sheet's `AVERAGE`.
+
+</div>
+
+<!--
+**Say:** the sheet's −1.99 and the 0.51, now from the whole file. The rule for the mark is one line of this script; the module reads the file for both scripts.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# A Traceback Through Two Files, Read from the Last Line **Up**
+
+<TracebackSteps case="1" class="fig-fill mt-sm" />
+
+<!--
+**Do:** click the last line (what: `ValueError` on `'year'`), the frame above it (where: `co2.py`, line 9, the line with `int`), the frame above that (called from: `rise.py`, line 3).
+**Say:** the header test was taken out of `co2.py`. The error is in the module; the script that called it is named one frame up.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Where `import` Looks: Three **Places**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p04_import_places.svg">
+
+<div class="note-text mt-sm">In a new environment the third place holds one package, pip.</div>
+
+<!--
+**Say:** searched in order: the script's own folder (`co2.py`), the standard library that comes with Python (`math`, `csv`), the installed packages. A name found in none ends the program with `ModuleNotFoundError`.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Package: Files, a Version and What It **Needs**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| uproot, on conda-forge | |
+|--|--|
+| Files | Python modules |
+| Name and version | `uproot` 5.7.9 |
+| Needs | `awkward`, `cramjam`, `numpy`, `fsspec`, `packaging`, `xxhash`, `typing_extensions` |
+| Added to a Python-only environment | 21 packages, 29.5 MB (Linux) |
+
+</div>
+
+<div class="card card-primary pad-compact mt-sm">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ conda install uproot
+```
+
+</div>
+
+<div class="note-text mt-sm"><code>conda</code>: a package manager. It installs packages from a channel, here conda-forge.</div>
+
+<!--
+**Say:** uproot is a Python package that reads the files of ROOT, the analysis program of CERN. One package asked for, 21 installed: conda reads what each needs.
+**If asked:** conda comes with Miniforge, an installer set to conda-forge. The count differs on macOS and Windows.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# An Environment: One Python and Its **Packages**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p04_environments.svg">
+
+<div class="card card-primary pad-compact mt-sm">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ conda create -n analysis python=3.14
+```
+
+</div>
+
+<div class="note-text mt-sm"><code>conda create</code>: a new environment, a folder of its own.</div>
+
+<!--
+**Say:** a project gets its own folder of Python and packages; an upgrade for one project cannot break another.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: live
+---
+
+# Activation Puts the Environment **First** on `PATH`
+
+<div v-click class="card card-primary pad-compact mt-md">
+
+## 💻 **zsh · Git Bash**
+
+```text
+(base) $ type python
+python is …/miniforge/base/bin/python
+(base) $ conda activate analysis
+(analysis) $ type python
+python is …/miniforge/base/envs/analysis/bin/python
+```
+
+</div>
+
+<div class="note-text mt-sm">The shell takes the first folder of <code>PATH</code> that holds <code>python</code>.</div>
+
+<!--
+**Live:** in a terminal, `type python`, `conda activate analysis`, `type python`: the prompt changes from `(base)` to `(analysis)`. The card on the click is the fallback.
+**Ask:** which `python` answers after activation?
+**Say:** nothing is copied; one list changes order. `…` is `/opt/homebrew/Caskroom` on a Mac with Homebrew; in Git Bash the path is `/c/Users/<you>/miniforge3/envs/analysis/python`.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# The Machine's **Script** in `analysis`: `ModuleNotFoundError`
+
+<TracebackSteps case="2" class="fig-fill mt-sm" />
+
+<!--
+**Do:** click the last line (what: `No module named 'numpy'`), then the frame (where: line 2, the `import`).
+**Ask:** what has to change, the script or the environment?
+**Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Write the Environment **Down**: `environment.yml`
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ conda env export --from-history > environment.yml
+```
+
+On another laptop:
+
+```text
+$ conda env create -f environment.yml
+```
+
+</div>
+
+```yaml
+name: analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+```
+
+</div>
+
+<!--
+**Say:** the environment as a text file, kept beside the script.
+**If asked:** delete the last line, `prefix:`, which names a folder on this laptop.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# What a `ModuleNotFoundError` on a Second Laptop **Means**
+
+<QuickCheck>
+<template #task>
+
+Laptop 2 stops on `import uproot` with `ModuleNotFoundError`; laptop 1 runs it.
+
+</template>
+<template #answer>
+
+The package, in laptop 2's environment: install it, or rebuild it from `environment.yml`.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: cern
+---
+
+# A CMS Open Data Record Names Its **Software**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| | Record 6004 | Record 30522 |
+|--|--|--|
+| Data | CMS, 2012: 29 308 627 events, 2 279 files | CMS, 2016: 45 235 604 events, 29 files |
+| Made with | release `CMSSW_5_3_7_patch5` | release `CMSSW_10_6_26` |
+| Read with | release `CMSSW_5_3_32`, in a container image | "common ROOT and Python tools" |
+
+</div>
+
+<div class="note-text mt-sm">opendata.cern.ch/record/6004 · opendata.cern.ch/record/30522</div>
+
+<!--
+**Say:** CMSSW is the software of the CMS experiment; a release is one numbered version of all of it. The record of 2012 names the release that reads it, as `environment.yml` names our Python. The record of 2016 needs no CMSSW: CMS's getting-started page for these files names uproot.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Rise and the Mean of `sdev`, Rebuilt from a Folder of Text **Files**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact table-compact">
+
+| | |
+|--|--|
+| Rise per decade | 8.64 and 26.34 ppm: 0.86 and 2.63 ppm per year, 3.05 times |
+| Mean of `sdev` | sheet −1.99; script 0.51 from 629 rows |
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## 💻 **zsh · Git Bash**
+
+```text
+$ ls
+co2.py  co2_mm_mlo.csv  environment.yml  rise.py  sdev_mean.py
+$ python rise.py
+825 8.64 26.34
+$ python sdev_mean.py
+629 0.51
+```
+
+</div>
+
+</div>
+
+<!--
+**Say:** the answer to the opening question. A sheet can work out the rise too. What the folder adds is written down: `co2.py` says which lines are read (the `#` lines and the header are skipped), `sdev_mean.py` has the rule for the mark, `environment.yml` the Python they ran on; one command rebuilds each number.
+**Say:** a folder of text files gives both numbers. Each of these files can also keep a history of its changes.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# **Recap**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Part | You can now |
+|--|--|
+| Script | say what `AVERAGE` does with a mark, and what a script records that a sheet does not |
+| Steps | read a loop value by value; keep a running total and a count; skip a mark with `if`; read a file line by line; work out a rate |
+| Environments | say where `import` looks; make an environment and write it down; read a traceback from the last line up |
+
+</div>
+
+<!--
+(~1.5 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# For the **Curious**
+
+Second examples, for after the lecture.
+
+---
+hideInToc: true
+class: demo
+---
+
+# A Mean over 12 Months Removes the Yearly **Cycle**
+
+<div class="note-text">Each point: the mean of that month and the months before it. At 1 month the line falls in 306 of 824 months; at 12 in 8.</div>
+
+<SmoothingWindow src="p4_co2" unit="ppm" step="month" mode="trailing" :window="1" class="fig-fill mt-sm" />
+
+<!--
+**Do:** "2016–2026", slide from 1 to 12: the zigzag goes; "whole record": the rise stays. The 12-month line runs from 315.37 to 429.09 ppm.
+**Say:** the yearly cycle is 4.96 ppm in 1959 and 6.14 ppm in 2025.
+-->
+
+---
+hideInToc: true
+---
+
+# Three Kinds of **Error**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| What happens | Example | Python says |
+|--|--|--|
+| Will not start | `for value in cells` without `:` | `SyntaxError: expected ':'` |
+| Stops with a traceback | `int("year")` | `ValueError: invalid literal for int() with base 10: 'year'` |
+| Runs and is wrong | `AVERAGE` over the marks | nothing: −1.99 |
+
+</div>
+
+---
+hideInToc: true
+---
+
+# A `float` Is **Rounded**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| | Printed |
+|--|--|
+| 315.58 + 316.49 | 632.0699999999999 |
+| `sum(year_1959) / 12` | 315.9816666666666 |
+| the loop, `total / count` | 315.9816666666667 |
+| `round(total / count, 2)` | 315.98 |
+
+</div>
+
+<div class="note-text mt-sm">A float holds the nearest binary fraction; <code>sum</code> adds with compensation, the loop does not.</div>
+
+---
+hideInToc: true
+---
+
+# The Rise in Six **Decades**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| From | 1959 | 1969 | 1979 | 1989 | 1999 | 2009 |
+|--|--|--|--|--|--|--|
+| Rise in ten years (ppm) | 8.64 | 12.21 | 16.37 | 15.33 | 19.10 | 24.01 |
+
+</div>
+
+<div class="note-text mt-sm">Yearly mean ten years later minus yearly mean of the start year. 2015 to 2025: 26.34.</div>
+
+---
+layout: section
+hideInToc: true
+---
+
+# Check **Yourself**
+
+Questions on this lecture, for after it.
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="A column of 825 cells holds 196 marks `-9.99`. `AVERAGE` divides the total by:"
+  :options="['825', '629', '196', '12']"
+  :correct="0"
+  explanation="AVERAGE counts every number in the range, the marks too: 825 cells. Without the marks, 629."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="The expression `'315.71' + '1'` gives:"
+  :options="['the text 315.711', '316.71', '315.72', 'a TypeError']"
+  :correct="0"
+  explanation="Two texts joined end to end: 315.711. A number appears only after float()."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="A loop over `[-9.99, 0.31, 0.37]` with `if value < 0: continue` before the two updates ends with:"
+  :options="['count = 2, total = 0.68', 'count = 3, total = −9.31', 'count = 2, total = −9.31', 'count = 3, total = 0.68']"
+  :correct="0"
+  explanation="The mark is skipped before either update: two values added, 0.31 + 0.37 = 0.68."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="401.01 ppm in 2015 and 427.35 ppm in 2025 give a rate of:"
+  :options="['2.63 ppm per year', '26.34 ppm per year', '0.38 ppm per year', '42.7 ppm per year']"
+  :correct="0"
+  explanation="(427.35 − 401.01) ÷ 10 = 26.34 ÷ 10 = 2.63 ppm per year."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="In a traceback, the kind of error is named on:"
+  :options="['the last line', 'the first line', 'the line with the file name', 'every line']"
+  :correct="0"
+  explanation="Read from the last line up: what went wrong, then where, then who called it."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="After `conda activate analysis`, `type python` shows another path because:"
+  :options="['the folder of the environment is now first on PATH', 'Python was copied', 'the script changed', 'base was deleted']"
+  :correct="0"
+  explanation="Activation puts the environment's folder at the front of PATH; the shell takes the first python it finds."
+/>
