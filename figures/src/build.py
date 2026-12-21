@@ -22,7 +22,7 @@ FAMILIES = ["anatomy", "amounts", "distributions", "associations",
             "arrays", "probability", "perceptron", "cleaning",
             "concepts", "computing", "git", "language", "lasting", "gallery",
             "lifecycle", "reading", "hardware", "workflows",
-            "p01", "p04", "p10"]
+            "p01", "p02", "p04", "p10"]
 
 
 def is_2027(family: str) -> bool:

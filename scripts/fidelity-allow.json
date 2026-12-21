@@ -10,6 +10,7 @@
     "figures/light_bulb_on.png": "L03: a photo, a bit as a switch; 1200x1600 px, shown at the same height as the off bulb",
     "figures/gpu1.webp": "L15: a photo of a graphics card, its VRAM chips outlined; 1500 x 900 px, 3.4x its 440 x 264 on a 1280 x 720 slide",
     "figures/first_transistor.jpg": "L03: a photo of the first transistor (1947); 1000x896 px, shown 31rem wide (496 px of the 980-px slide, 972 px on a 1920-px screen): no larger than its pixels",
-    "figures/photo_p01_mariner4_hand_coloured.jpg": "P1: a photo of the hand-coloured first Mariner 4 picture of Mars (NASA PIA14033; figures/src/photos.md); 1600 x 947 px, shown about 541 px wide in a grid-side (1060 px on a 1920-px screen)"
+    "figures/photo_p01_mariner4_hand_coloured.jpg": "P1: a photo of the hand-coloured first Mariner 4 picture of Mars (NASA PIA14033; figures/src/photos.md); 1600 x 947 px, shown about 541 px wide in a grid-side (1060 px on a 1920-px screen)",
+    "figures/photo_p02_timepix4.jpg": "P2: a photo of a Timepix4 chip on its carrier board (figures/src/photos.md); 1396 x 931 px, 2.5x its 554 px on the 980-px slide"
   }
 }
