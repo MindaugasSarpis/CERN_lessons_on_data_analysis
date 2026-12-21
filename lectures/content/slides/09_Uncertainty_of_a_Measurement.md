@@ -306,13 +306,13 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-n: a count, of particles in an interval or of intervals in a bin. <span v-click>Written n ± √n; the ± is its uncertainty.</span>
+n: a count, of particles in an interval or of intervals in a bin. <span v-click="1">Written n ± √n; the ± is its uncertainty.</span>
 
 </div>
 
 <div class="grid-2 gap-md mt-md">
 
-<FormulaSteps steps="
+<FormulaSteps at="2" steps="
   n \pm \sqrt{n}
   = 10\,097 \pm \sqrt{10\,097}
   = 10\,097 \pm 100 \text{ particles}
@@ -325,7 +325,7 @@ n: a count, of particles in an interval or of intervals in a bin. <span v-click>
 | all particles | 10 097 ± 100 |
 | intervals with four | 532 ± 23 |
 | intervals with none | 57 ± 7.5 |
-| <span v-click>the bar at 4: two simulated sets, 537 and 512; average 508.4</span> | <span v-click>√532 = 23</span> |
+| <span v-click="4">the bar at 4: two simulated sets, 537 and 512; average 508.4</span> | <span v-click="4">√532 = 23</span> |
 
 </div>
 
@@ -743,11 +743,15 @@ Deviation: how far one measurement lies from the long-run mean.
 
 </div>
 
-<FormulaSteps at="4" steps="
+<div v-click="4">
+
+<FormulaSteps at="5" steps="
   \text{mean of the squares} = \frac{49 + 1 + 1 + 49}{4}
   = 25
   \sqrt{25} = 5
 " />
+
+</div>
 
 </div>
 
@@ -1030,12 +1034,16 @@ hideInToc: true
 
 <div class="mt-md">
 
-<FormulaSteps at="3" steps="
+<div v-click="3">
+
+<FormulaSteps at="4" steps="
   \sigma_{\bar{x}} = \frac{34.4}{\sqrt{5}}
   = 15.4 \text{ km/s}
   z = \frac{117.9}{15.4}
   = +7.7
 " />
+
+</div>
 
 </div>
 
