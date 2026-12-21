@@ -141,7 +141,10 @@ function recapRows(c) {
  */
 export function checkDeck(slides, opts = {}) {
   const out = [];
-  const add = (n, rule, detail, level = 'fail') => out.push({ slide: n, rule, detail, level });
+  // one finding per slide, rule and detail (a FormulaSteps line repeats a token)
+  const add = (n, rule, detail, level = 'fail') => {
+    if (!out.some((f) => f.slide === n && f.rule === rule && f.detail === detail)) out.push({ slide: n, rule, detail, level });
+  };
   const strict = !!opts.edition2027;
   const week = opts.week;
   const notation = strict ? (opts.notation || loadNotation()) : null;

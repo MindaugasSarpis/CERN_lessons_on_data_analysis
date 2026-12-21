@@ -54,6 +54,8 @@ export function texTokens(tex) {
     return ' ';
   });
   s = s.replace(TEXTLIKE, ' ');
+  // a temperature unit: 9.32 °C, 9.32^\circ C, \degree C
+  s = s.replace(/(?:°|\^\s*\{?\s*\\circ\s*\}?|\\degree(?![A-Za-z]))\s*[CFK]?(?![A-Za-z])/g, ' ');
   // retired forms that are more than one character
   if (/(^|[^A-Za-z\\])S\s*\(\s*N\s*\)/.test(s)) push('S(N)');
   if (/(^|[^A-Za-z\\])k\s*!/.test(s)) push('k!');
