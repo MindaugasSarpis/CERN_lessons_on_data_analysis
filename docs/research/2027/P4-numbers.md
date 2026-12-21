@@ -56,7 +56,7 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `co2.header_terms` | ["# These data are made freely available to the public and the scientific", "# community in the belief that their wide dissemination will lead to", "# greater understanding and new scientific insights. To ensure that GML", "# and partner labs (INSTAAR) rece… | text | computed | `co2_mm_mlo.csv` | lines 4-12 verbatim (USE OF NOAA GML DATA) |
 | `co2.maunakea_full_months` | 7 | months | computed | `co2_mm_mlo.csv` | December 2022 to June 2023 (the header: 'Observations starting from December 2022 to July 4, 2023 are from a site at the Maunakea Observatories'); July 2023 is partly Maunakea (1-4 July) |
 | `co2.sheet_sdev_range` | G43:G867 | cells | computed | `co2_mm_mlo.csv` | first and last data line, column G |
-| `co2.sdev.average_all` | -1.99 | ppm | computed | `co2_mm_mlo.csv` | =AVERAGE over all 824 sdev cells: sum() / 824 |
+| `co2.sdev.average_all` | -1.99 | ppm | computed | `co2_mm_mlo.csv` | =AVERAGE over all 825 sdev cells: sum() / 825 |
 | `co2.sdev.sum_all` | -1638.2 | ppm | computed | `co2_mm_mlo.csv` | sum of all sdev cells |
 | `co2.sdev.mean_without_marks` | 0.51 | ppm | computed | `co2_mm_mlo.csv` | mean of sdev >= 0 |
 | `co2.sdev.count_without_marks` | 629 | rows | computed | `co2_mm_mlo.csv` | rows with sdev >= 0 |
@@ -122,8 +122,8 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `co2.trail12.first` | 315.37 (to February 1959) | text | computed | `co2_mm_mlo.csv` | first 12-month trailing mean |
 | `co2.trail12.last` | 429.09 (to November 2026) | text | computed | `co2_mm_mlo.csv` | last 12-month trailing mean |
 | `co2.trail12.min_max` | [315.37, 429.09] | ppm | computed | `co2_mm_mlo.csv` | lowest and highest point of the 12-month line |
-| `co2.divmod_12` | [68, 9] | [rows of 12, left over] | computed | `co2_mm_mlo.csv` | 824 // 12, 824 % 12 |
-| `co2.divmod_check` | True | bool | computed | `co2_mm_mlo.csv` | 68 × 12 + 8 = 824 |
+| `co2.divmod_12` | [68, 9] | [rows of 12, left over] | computed | `co2_mm_mlo.csv` | 825 // 12, 825 % 12 |
+| `co2.divmod_check` | True | bool | computed | `co2_mm_mlo.csv` | 68 × 12 + 9 = 825 |
 | `co2.calendar` | 10 + 67 × 12 + 11 = 825 | text | computed | `co2_mm_mlo.csv` | months of 1958, full years, months of 2026 |
 | `co2.rise_six_decades` | [8.64, 12.21, 16.37, 15.33, 19.1, 24.01] | ppm | computed | `co2_mm_mlo.csv` | yearly mean y+10 - y for y = 1959, 1969, ..., 2009 |
 | `co2.decade_months` | {"1950s": 22, "1960s": 120, "1970s": 120, "1980s": 120, "1990s": 120, "2000s": 120, "2010s": 120, "2020s": 83} | months | computed | `co2_mm_mlo.csv` | rows per year // 10 * 10 |
@@ -131,7 +131,7 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `co2.decade_rise_1950s_1960s` | 4.64 | ppm | computed | `co2_mm_mlo.csv` | mean of the 1960s rows - mean of the 1950s rows |
 | `co2.decade_rise_2010s_2020s` | 21.13 | ppm | computed | `co2_mm_mlo.csv` | mean of the 2020s rows - mean of the 2010s rows |
 | `co2.line_first_last_per_decade` | 16.52 | ppm per decade | computed | `co2_mm_mlo.csv` | (last average - first average) / (last decimal date - first decimal date) × 10 |
-| `co2.line_least_squares_per_decade` | 16.73 | ppm per decade | computed | `co2_mm_mlo.csv` | least-squares slope of average on decimal date, all 824 months, × 10 (one straight line through all months) |
+| `co2.line_least_squares_per_decade` | 16.73 | ppm per decade | computed | `co2_mm_mlo.csv` | least-squares slope of average on decimal date, all 825 months, × 10 (one straight line through all months) |
 | `co2.bytes_31571` | 33 31 35 2E 37 31 | hex | computed | `co2_mm_mlo.csv` | the six ASCII bytes |
 | `python.version` | 3.14.4 | version | computed | local run | sys.version_info of the canonical figures env |
 | `py.s12` | 116.63 | output | computed | local run | slide 12 run as written |

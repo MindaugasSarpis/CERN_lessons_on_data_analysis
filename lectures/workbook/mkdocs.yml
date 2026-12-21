@@ -60,7 +60,7 @@ nav:
       - 03 The Command Line: lectures/lecture_3.md
       - 04 Python and Environments: lectures/lecture_4.md
       - 05 Git and GitHub, Alone and Together: lectures/lecture_5.md
-      - 06 Version Control with Git: lectures/lecture_6.md
+      - 06 Algorithms and Data Structures: lectures/lecture_6.md
       - 07 Data Visualisation: lectures/lecture_7.md
       - 08 Data Quality and Uncertainty: lectures/lecture_8.md
       - 09 Hardware, Fitting, Reproducibility: lectures/lecture_9.md
@@ -73,7 +73,7 @@ nav:
       - 04 · Python (Seminar 4): seminars/seminar_04.md
       - 04 · Install Python and Git (reference for Seminar 4): seminars/install_python_git.md
       - 05 · Git and GitHub (Seminar 5): seminars/seminar_05.md
-      - 06 · Git (Seminar 6): seminars/seminar_06.md
+      - 06 · Algorithms (Seminar 6): seminars/seminar_06.md
       - 07 · Visualisation (Seminar 7): seminars/seminar_07.md
       - 08 · pandas (Seminar 8): seminars/seminar_08.md
       - 09 · Snakemake (Seminar 9): seminars/seminar_09.md

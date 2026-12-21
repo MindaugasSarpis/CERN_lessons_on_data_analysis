@@ -559,7 +559,7 @@ A key from each number to a pastel shade
 
 </div>
 
-<div class="note-text">Photo: NASA/JPL-Caltech.</div>
+<div class="note-text">Photo: NASA/JPL-Caltech/Dan Goods.</div>
 
 <!--
 **Say:** Mariner 4 flew past Mars and sent 21 pictures and part of a 22nd as numbers. The numbers arrived before the computer could draw them; Richard Grumm's team at JPL printed them on strips and coloured them by the key. Anyone with the numbers and the key gets the same picture.
