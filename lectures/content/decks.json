@@ -32,7 +32,7 @@
     {"slug": "02-inside-a-computer", "title": "Inside a Computer", "block": "A", "srcs": ["02_Inside_a_Computer.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 2},
     {"slug": "03-the-command-line", "title": "The Command Line", "block": "A", "srcs": ["03_The_Command_Line.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 3},
     {"slug": "04-python-and-environments", "title": "Python and Environments", "block": "A", "srcs": ["04_Python_and_Environments.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "split": {"lecture": 105, "seminar": 135}, "seminar": 4},
-    {"slug": "05-git-and-github", "title": "Git and GitHub, Alone and Together", "block": "A", "srcs": ["05_Git_and_GitHub.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 5},
+    {"slug": "05-git-and-github", "title": "Git and GitHub, Alone and Together", "block": "A", "srcs": ["05_Git_and_GitHub.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "split": {"lecture": 120, "seminar": 120}, "seminar": 5},
     {"slug": "10-fitting-by-gradient-descent", "title": "Fitting by Gradient Descent", "block": "C", "srcs": ["10_Fitting_by_Gradient_Descent.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 10}
   ]
 }
