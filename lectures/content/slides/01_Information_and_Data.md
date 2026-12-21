@@ -1566,10 +1566,10 @@ hideInToc: true
 <FormulaSteps steps="
   2^{6} = 64 \text{ shades}
   40\,000 \times 6 = 240\,000 \text{ bits}
-  \frac{240\,000}{8.33} \approx 28\,800 \text{ s} \approx 8 \text{ h}
+  \frac{240\,000 \times 3}{25} = 28\,800 \text{ s} = 8 \text{ h}
 " />
 
-<div class="note-text mt-md">6 bits per value; sent at 8⅓ bits per second (NASA NSSDC). Sources disagree on the hours per picture.</div>
+<div class="note-text mt-md">6 bits per value; sent at 8⅓ = 25 ÷ 3 bits per second (NASA NSSDC). Sources disagree on the hours per picture.</div>
 
 ---
 layout: section
