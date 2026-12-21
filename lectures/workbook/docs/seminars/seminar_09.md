@@ -1,927 +1,543 @@
-# Seminar 9 · Snakemake
+# Seminar 9 · NumPy
 
-**Paired lecture:** 09 Hardware, Fitting, Reproducibility · **Format:** a showcase, then a problem, in class
+**Paired lecture:** 09 Uncertainty of a Measurement · **Format:** a showcase, then a problem, in class
 
 <!-- ~120 min: the length pnpm timing:check reads -->
 
-**Today's question:** Has the warming around the Baltic Sea sped up since 1990, and can one command rebuild the answer for every station?
+**Today's question:** How sure is a number, and how do you check the ± a program hands you?
 
-Everything is typed in VS Code: the files in the editor, the commands in
+The lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
+Everything is typed in VS Code: the scripts in the editor, the commands in
 its terminal (zsh on macOS, Git Bash on Windows; the lines are the same in
-both). In the blocks, a line that starts with `$` is typed in the terminal,
-without the `$`; every other line is what comes back; `...` stands for lines
-left out. Snakemake prints a header (date, platform, folders) before its
-work; the blocks leave it out.
+both). A line that starts with `$` is typed without the `$`; every other
+line is what comes back; `...` stands for lines left out.
 
-**If time runs short:** leave out section 5 (adding Reykjavík); Part 3
-keeps its 50 minutes.
+**If time runs short:** leave out section 5 (counts); Part 3 keeps its 50 minutes.
 
 ??? info "Before the session"
     - **Room:** Miniforge and VS Code with its Python extension on every
-      laptop (the [Setup](../setup.md) page), internet for conda and for
-      the data. A new `analysis` environment with pandas, Matplotlib,
-      Snakemake and Graphviz downloads about 250 MB on Windows and 130 MB
-      on a Mac; adding Snakemake and Graphviz to the `analysis` of
-      Seminar 8 downloads about 35 MB.
-    - **Snakemake comes from bioconda**, a conda channel for science tools
-      built on conda-forge: the one package of the course not on
-      conda-forge itself. Part 1 adds the channel to the environment
-      (`conda config --env --append channels bioconda`), so that
-      `environment.yml` names it and rebuilds the environment elsewhere.
-      Graphviz (the command `dot`, which draws the workflow) is on
-      conda-forge.
-    - **No file is handed out.** The workflow downloads the daily records
-      of seven stations of NOAA's GHCN-Daily when it runs, 2.7 to 6.1 MB
-      each, about 31 MB per laptop: Helsinki-Vantaa `FIE00142080`, Tallinn
-      `EN000026038`, Liepāja `LG000026406`, Kaunas `LH000026629`, Vilnius
-      `LH000026730`, Warsaw-Okęcie `PLM00012375` and, in section 5,
-      Reykjavík `IC000004030`. They are the stations of the region whose
-      daily mean temperature (`TAVG`) has every year from 1991 to 2024;
-      Riga's stops in 2004, Stockholm's and Oslo's start in 1996.
-    - **Terms:** GHCN-Daily, NOAA NCEI, free for research and education
-      (WMO Resolution 40); cite Menne et al. 2012, [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ),
-      accessed 7 December 2026.
-    - **The numbers:** every output on this page was printed on 7 December
-      2026 with Snakemake 9.27.2, Python 3.14.10, pandas 3.1.2,
-      Matplotlib 3.11.2 and Graphviz 14.1.2; the fits use complete years
-      up to 2024, so they print the same on the day. Times and the order
-      of the jobs differ per run and per laptop. If NOAA's address does
-      not answer, show the outputs and figures on this page; a student who
-      has the files from a neighbour copies them into `data/raw/` under the
-      names the rules use (`data/raw/Vilnius.csv`), and Snakemake skips the
-      downloads. Part 3 downloads nothing new. A download gives up after
-      60 s.
-    - **Tested:** the whole page on Linux, from an empty folder, with an
-      environment made by Part 1's lines in conda 26.10. The install
-      resolves the same versions for Windows and for macOS (Apple silicon
-      and Intel) in a dry run; it has not been run there. Try sections 1
-      to 4 on a Windows laptop in Git Bash before the session, `-c 4` and
-      `dot` included. If a rule fails on a student's Windows laptop, they
-      pair with a neighbour on macOS or Linux; the same page in WSL2 is the
-      fallback for the next session.
+      laptop (the [Setup](../setup.md) page), internet for conda (Python
+      and NumPy, a few tens of MB) and for the two files. Each pair needs
+      one chat tool for section 2 and Part 3, the one they use.
+    - **No file is handed out.** Two small open files are fetched in
+      section 1 with `curl`, and one table is typed from this page:
+        - `morley.csv` (1283 bytes): Michelson's 100 measurements of the
+          speed of light, 5 June to 2 July 1879, US Naval Academy,
+          Annapolis, as R's `datasets` package holds them, from
+          Rdatasets; `Speed` is km/s minus 299 000, in air. The
+          measurements are public domain; R's `datasets` is GPL;
+        - `newcomb.csv` (401 bytes): Newcomb's 66 measurements of the
+          time light takes over a known distance, 1882, as R's MASS
+          package holds them (GPL-2 | GPL-3), from Rdatasets; public
+          domain measurements;
+        - the table of Rutherford and Geiger, 1910 (2608 intervals of
+          7.5 s), typed in section 5: Philosophical Magazine 20 (1910)
+          698–707, p. 701; open scan at
+          [zenodo.org/records/1430880](https://zenodo.org/records/1430880),
+          CC0.
+    - **The numbers** on this page were printed on 22 December 2026 with
+      Python 3.14.10 and NumPy 2.5.4. Every random draw comes from
+      `np.random.default_rng(2027)`, so the room's numbers are the same.
+    - **Before section 2:** open one chat tool that runs code.
     - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
-      `conda` (Miniforge): [Setup, steps 2–4](../setup.md#shell).
+      `conda` (Miniforge): [Setup, steps 2–4](../setup.md#shell); the Python
+      extension: [Setup, step 7](../setup.md#extensions).
+    - **Keys** are written for Windows, macOS in brackets. Paths are shown
+      for a Mac (`/Users/smilte/...`); Git Bash shows `/c/Users/smilte/...`.
 
 ---
 
 ## Part 1 · Set up { #part-1 }
 
-### 1. Make the folder and the environment `analysis` with Snakemake { #start }
+### 1. A new folder, the environment `analysis` and the two files { #start }
 
 <!-- 0:00 · 12 min -->
 
-Snakemake runs an analysis written as rules: each rule names its input
-files, its output file and the script that makes one from the other. It
-lives in the conda environment of the analysis.
+An environment is a folder with its own Python and its own packages; `analysis` is the course's, made again at the start of each seminar.
 
-1. In VS Code, **View** > **Terminal**. Make the folder, with a folder
-   `scripts` in it, and go into it.
+1. In VS Code, **View** > **Terminal**. Make the folder and go into it.
 
     ```text
-    $ mkdir -p ~/weather-s09/scripts
-    $ cd ~/weather-s09
+    $ mkdir ~/uncertainty-s09
+    $ cd ~/uncertainty-s09
+    $ pwd
+    /Users/smilte/uncertainty-s09
     ```
 
-2. **File** > **Open Folder...** > `weather-s09` (in your home folder) >
-   **Open**, then **View** > **Terminal**. The Explorer shows `scripts`.
+2. **File** > **Open Folder...** > `uncertainty-s09` (in your home folder) >
+   **Open**, then **View** > **Terminal**. The Explorer on the left is empty.
 
-3. **With the `analysis` of Seminar 8:** go on to step 4. **Without it:**
-   make it. At `Proceed ([y]/n)?` press `Enter`.
+3. Make `analysis` with Python and today's one package, from conda-forge.
+   `--yes` answers conda's questions: an older `analysis` on this laptop is
+   replaced. A few minutes.
 
     ```text
-    $ conda create -n analysis python=3.14
+    $ conda create -n analysis -c conda-forge python=3.14 numpy=2.5 --yes
     ...
     #     $ conda activate analysis
     ```
 
-4. Switch it on.
+    NumPy is today's library: arrays of numbers and the arithmetic on all
+    of them at once, means, spreads and random draws. `conda: command not
+    found`: install Miniforge as on the [Setup page, steps
+    2–4](../setup.md#shell), then open a new terminal.
+
+4. Switch it on, and ask NumPy for its version.
 
     ```text
     $ conda activate analysis
+    $ python -c "import numpy; print(numpy.__version__)"
+    2.5.4
     ```
 
-5. Add the channel bioconda to this environment, after conda-forge, then
-   install Snakemake and Graphviz with pandas and Matplotlib for the
-   scripts (already there with Seminar 8's environment). At
-   `Proceed ([y]/n)?` press `Enter`.
+5. Write the environment into a file. Click `environment.yml` in the
+   Explorer, delete its last line, `prefix: ...` (a folder on this laptop),
+   save (`Ctrl+S`, macOS `Cmd+S`).
 
     ```text
-    $ conda config --env --append channels bioconda
-    $ conda install pandas=3.1 matplotlib-base=3.11 snakemake-minimal=9 graphviz=14
-    ...
-      added / updated specs:
-        - graphviz=14
-        - matplotlib-base=3.11
-        - pandas=3.1
-        - snakemake-minimal=9
-    ...
-    Proceed ([y]/n)?
+    $ conda env export --from-history > environment.yml
     ```
 
-    `--env`: the channel is written into this environment only;
-    `--append`: after conda-forge, which keeps the first say.
-
-6. Ask which Snakemake and which Graphviz answer, and write the
-   environment into a file.
-
-    ```text
-    $ snakemake --version
-    9.27.2
-    $ dot -V
-    dot - graphviz version 14.1.2 (20260126.1125)
-    $ conda env export --from-history -f environment.yml
-    ```
-
-7. Click `environment.yml` in the Explorer, delete its last line,
-   `prefix: ...` (a folder on this laptop), and save. The packages may
-   stand in another order; with the environment of Seminar 8 its lines are
-   there too.
-
-    ```text
+    ```yaml title="environment.yml"
     name: analysis
     channels:
       - conda-forge
-      - bioconda
     dependencies:
       - python=3.14
-      - matplotlib-base=3.11
-      - graphviz=14
-      - pandas=3.1
-      - snakemake-minimal=9
+      - numpy=2.5
     ```
 
-**Check:** `(analysis)` at the start of the prompt, `9.27.2` from
-`snakemake --version` and `14.1.2` from `dot -V` (the last numbers may be
-higher), and `- bioconda` and `- snakemake-minimal=9` in `environment.yml`.
+6. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
+   File...**). It is the log of what a chat tool did for you and how you
+   checked it, three lines per check: the prediction, the check, its
+   number.
+
+7. Fetch the two files, once, and count their lines: a header and 100
+   rows, a header and 66 rows.
+
+    ```text
+    $ curl -O https://vincentarelbundock.github.io/Rdatasets/csv/datasets/morley.csv
+    $ curl -O https://vincentarelbundock.github.io/Rdatasets/csv/MASS/newcomb.csv
+    $ wc -l morley.csv newcomb.csv
+      101 morley.csv
+       67 newcomb.csv
+      168 total
+    $ head -3 morley.csv
+    rownames,Expt,Run,Speed
+    001,1,1,850
+    002,1,2,740
+    ```
+
+8. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
+   `Python: Select Interpreter`, pick the entry with `envs/analysis` in its
+   path. The Status Bar shows `analysis`.
+
+**Check:** `(analysis)` at the start of the prompt, `2.5.4` (the last digit may be higher), `101` and `67` lines, and `environment.yml` and `AI_USE.md` in the Explorer.
 
 ---
 
 ## Part 2 · Showcase { #part-2 }
 
-The lecturer builds one workflow in four steps; the room watches and may
-type along. Each step changes the file `Snakefile` (no extension) in
-`weather-s09`, and adds a script to `scripts/`.
+The lecturer runs five complete scripts; the room watches or types along.
+For each: in the Explorer, right-click > **New File...**, the name above the
+code, paste, save, run it in the terminal.
 
-### 2. One rule downloads any station: a wildcard in the file name { #download }
+### 2. The mean of 100 measurements and its ±, and the same asked of a chat tool { #mean }
 
-<!-- 0:12 · 8 min -->
+<!-- 0:12 · 12 min -->
 
-A rule says which file it makes and how; Snakemake runs it only when that
-file is missing or out of date. `{station}` in a file name is a wildcard:
-Snakemake fills it from the name of the file you ask for. GHCN-Daily, at
-NOAA, holds the daily records of weather stations worldwide, one file per
-station code; the dictionary `STATIONS` gives each city its code.
+`speed.std(ddof=1)` is s, with N − 1 below the line; the ± of the mean is s ÷ √N.
 
-`Snakefile`:
+```python title="mean.py"
+import numpy as np
 
-```python
-STATIONS = {"Helsinki": "FIE00142080", "Tallinn": "EN000026038",
-            "Liepaja": "LG000026406", "Kaunas": "LH000026629",
-            "Vilnius": "LH000026730", "Warsaw": "PLM00012375"}
+data = np.genfromtxt("morley.csv", delimiter=",", names=True)
+speed = data["Speed"]  # km/s minus 299 000
 
-rule download:
-    output: "data/raw/{station}.csv"
-    params: code=lambda wildcards: STATIONS[wildcards.station]
-    script: "scripts/download.py"
+mean = speed.mean()
+s = speed.std(ddof=1)
+se = s / np.sqrt(speed.size)
+
+print("runs:", speed.size)
+print(f"mean {mean:.1f}  s {s:.2f}  s / sqrt(N) {se:.2f}")
+print(f"speed of light: {299_000 + mean:.1f} ± {se:.1f} km/s")
+print(f"std() without ddof=1: {speed.std():.2f}")
 ```
-
-`params: code=...` looks up the station's code for the script. The
-city names are written without ā and ę: they become file names.
-
-The script `scripts/download.py` fetches the station's file from NOAA and
-writes it to `snakemake.output[0]`, the file the rule makes: the script does
-not repeat its name.
-
-??? note "`scripts/download.py`"
-    ```python
-    import urllib.request
-
-    url = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily"
-           f"/access/{snakemake.params.code}.csv")
-    with urllib.request.urlopen(url, timeout=60) as answer:       # give up after 60 s
-        open(snakemake.output[0], "wb").write(answer.read())
-    ```
-
-Ask for Vilnius's file, then ask again.
 
 ```text
-$ snakemake -c 1 data/raw/Vilnius.csv
-...
-Job stats:
-job         count
---------  -------
-download        1
-total           1
-...
-localrule download:
-    output: data/raw/Vilnius.csv
-    jobid: 0
-    reason: Missing output files: data/raw/Vilnius.csv
-    wildcards: station=Vilnius
-...
-1 of 1 steps (100%) done
-...
-$ snakemake -c 1 data/raw/Vilnius.csv
-...
-Nothing to be done (all requested files are present and up to date).
+$ python mean.py
+runs: 100
+mean 852.4  s 79.01  s / sqrt(N) 7.90
+speed of light: 299852.4 ± 7.9 km/s
+std() without ddof=1: 78.61
 ```
 
-`-c 1`: use one core.
+`np.genfromtxt(..., names=True)` reads the header as column names;
+`data["Speed"]` is one column as an array.
 
-**Notice:** `wildcards: station=Vilnius`: Snakemake read the station from
-the file name; the second run does nothing, the file is there.
+Then the same question in a new chat, `morley.csv` attached, as a student
+types it, word for word:
 
-**Ask the room:** what does `snakemake -c 1 data/raw/Riga.csv` do?
+```text
+Here is morley.csv, Michelson's measurements of the speed of light. What
+is the speed of light from these 100 measurements, with its uncertainty?
+```
+
+And in a second new chat, as a specification:
+
+```text
+morley.csv: Expt 1–5 (blocks of 20 consecutive runs), Run 1–20, Speed =
+measured speed of light in km/s minus 299 000. Give the mean with its
+standard error and say what the ± covers. Give the five block means and
+say whether their scatter agrees with s / sqrt(20). Compare the mean with
+the reference 299 734.5 km/s, in standard errors.
+```
+
+The reference: the first prompt, run on 22 December 2026 in three new
+chats of a tool that runs Python. All three ran code.
+
+| Run | Result | The blocks | Compared with |
+|--|--|--|--|
+| 1 | 299 852 ± 8 km/s, "too optimistic"; ± 15 from the blocks | "5 experiments", ANOVA p = 0.003 | 299 792.458, in vacuum: 7.6 and about 4 standard errors |
+| 2 | 299 852 ± 8 km/s; "more honest" ± 15 | "5 experiments", ANOVA p = 0.003 | the same |
+| 3 | 299 852 ± 15 km/s | "5 experiments", ANOVA p = 0.003 | the same: about 4 standard errors |
+
+**Notice:** `std()` without `ddof=1` divides by N: 78.61, not 79.01.
+
+**Ask the room:** which of the two answers do you trust, and what would you check first?
 
 ??? note "Answer"
-    The rule matches any name, but the dictionary knows six:
+    The one you can redo line by line: the specification names the
+    columns, the kind of ± and the reference. Check first what the machine
+    compared with: the file holds speeds in air, so the speed of light in
+    vacuum, 299 792.458 km/s, is not on the file's scale; and whether the
+    `Expt` blocks are experiments (they are not: 20 runs in a row each,
+    drawn in 1977).
 
-    ```text
-    $ snakemake -c 1 data/raw/Riga.csv
-    ...
-    Error:
-      KeyError: 'Riga'
-    Wildcards:
-      station=Riga
-    ```
+### 3. Five blocks of 20 runs as the rows of an array { #blocks }
 
-    Riga is left out on purpose: its daily mean temperature in GHCN-Daily
-    stops in 2004.
+<!-- 0:24 · 8 min -->
 
----
+`reshape(5, 20)` lays the 100 runs, in time order, into five rows of 20; `mean(axis=1)` takes the mean of each row.
 
-### 3. Six stations through the same rules, four jobs at a time { #yearly }
+```python title="blocks.py"
+import numpy as np
 
-<!-- 0:20 · 10 min -->
+data = np.genfromtxt("morley.csv", delimiter=",", names=True)
+speed = data["Speed"]
 
-A rule's input is another rule's output: that is how Snakemake knows the
-order. A rule `all` at the top, with only an `input:`, asks for the final
-files; `expand` writes one name per station.
+blocks = speed.reshape(5, 20)  # five blocks of 20 runs, in time order
+means = blocks.mean(axis=1)
+scatter = means.std(ddof=1)
+expected = speed.std(ddof=1) / np.sqrt(20)
 
-In `Snakefile`, under `STATIONS`, the years of the fits; above
-`rule download`, `rule all`; below it, two new rules:
-
-```python
-FIRST, LAST = 1991, 2024                          # the years of the fits
-
-rule all:
-    input: expand("results/{station}_fit.csv", station=STATIONS)
-
-rule yearly:
-    input: "data/raw/{station}.csv"
-    output: "results/{station}_yearly.csv"
-    script: "scripts/yearly.py"
-
-rule fit:
-    input: "results/{station}_yearly.csv"
-    output: "results/{station}_fit.csv"
-    params: first=FIRST, last=LAST
-    script: "scripts/fit.py"
+print("block means:", means)
+print(f"scatter of the five means: {scatter:.2f}")
+print(f"expected for 20 independent runs: {expected:.2f}")
+print(f"± of the mean from the blocks: {scatter / np.sqrt(5):.2f}")
 ```
-
-??? note "`Snakefile`, the whole file now"
-    ```python
-    STATIONS = {"Helsinki": "FIE00142080", "Tallinn": "EN000026038",
-                "Liepaja": "LG000026406", "Kaunas": "LH000026629",
-                "Vilnius": "LH000026730", "Warsaw": "PLM00012375"}
-    FIRST, LAST = 1991, 2024                          # the years of the fits
-
-    rule all:
-        input: expand("results/{station}_fit.csv", station=STATIONS)
-
-    rule download:
-        output: "data/raw/{station}.csv"
-        params: code=lambda wildcards: STATIONS[wildcards.station]
-        script: "scripts/download.py"
-
-    rule yearly:
-        input: "data/raw/{station}.csv"
-        output: "results/{station}_yearly.csv"
-        script: "scripts/yearly.py"
-
-    rule fit:
-        input: "results/{station}_yearly.csv"
-        output: "results/{station}_fit.csv"
-        params: first=FIRST, last=LAST
-        script: "scripts/fit.py"
-    ```
-
-`scripts/yearly.py` makes the mean of each year with at least 350
-measured days; `scripts/fit.py` a straight line by least squares with its ±
-from the scatter of the years around it, per decade.
-
-??? note "`scripts/yearly.py`"
-    ```python
-    import pandas as pd
-
-    df = pd.read_csv(snakemake.input[0], usecols=["DATE", "TAVG"], parse_dates=["DATE"])
-    df["temp"] = df["TAVG"] / 10                       # the file stores tenths of °C
-    by_year = df.groupby(df["DATE"].dt.year)["temp"]
-    table = pd.DataFrame({"mean": by_year.mean(), "days": by_year.count()})
-    table = table[table["days"] >= 350]                # years with at least 350 measured days
-    table.round(3).to_csv(snakemake.output[0], index_label="year")
-    ```
-
-??? note "`scripts/fit.py`"
-    ```python
-    import numpy as np
-    import pandas as pd
-
-    first, last = snakemake.params.first, snakemake.params.last
-    station = snakemake.wildcards.station
-    t = pd.read_csv(snakemake.input[0], index_col="year").loc[first:last]
-    x, y = t.index.to_numpy() - first, t["mean"].to_numpy()
-    a, b = np.polyfit(x, y, 1)                         # slope per year, intercept
-    s = np.sqrt(np.sum((y - (a * x + b)) ** 2) / (len(x) - 2))   # scatter around the line
-    sa = s / np.sqrt(np.sum((x - x.mean()) ** 2))      # the slope's ±
-    fit = pd.DataFrame({"station": [station], "years": [len(x)],
-                        "slope": [10 * a], "error": [10 * sa]})   # °C per decade
-    fit.round(2).to_csv(snakemake.output[0], index=False)
-    print(f"{station}: {10 * a:+.2f} ± {10 * sa:.2f} °C per decade, {len(x)} years")
-    ```
-
-Run it on four cores:
 
 ```text
-$ snakemake -c 4
-...
-Job stats:
-job         count
---------  -------
-download        5
-yearly          6
-fit             6
-all             1
-total          18
-...
-Execute 4 jobs...
-
-[Mon Dec  7 17:01:30 2026]
-localrule download:
-    output: data/raw/Warsaw.csv
-...
-[Mon Dec  7 17:01:30 2026]
-localrule download:
-    output: data/raw/Liepaja.csv
-...
-[Mon Dec  7 17:01:30 2026]
-localrule download:
-    output: data/raw/Tallinn.csv
-...
-[Mon Dec  7 17:01:30 2026]
-localrule download:
-    output: data/raw/Helsinki.csv
-...
-[Mon Dec  7 17:01:31 2026]
-Finished jobid: 18 (Rule: download)
-1 of 18 steps (6%) done
-Execute 1 jobs...
-
-[Mon Dec  7 17:01:31 2026]
-localrule yearly:
-    input: data/raw/Warsaw.csv
-    output: results/Warsaw_yearly.csv
-...
-Warsaw: +0.81 ± 0.12 °C per decade, 34 years
-...
-Tallinn: +0.56 ± 0.12 °C per decade, 34 years
-...
-Vilnius: +0.55 ± 0.11 °C per decade, 34 years
-...
-Helsinki: +0.46 ± 0.12 °C per decade, 34 years
-Liepaja: +0.46 ± 0.12 °C per decade, 34 years
-...
-Kaunas: +0.58 ± 0.12 °C per decade, 34 years
-...
-18 of 18 steps (100%) done
-...
-Elapsed time: 0:00:04.108610
-$ cat results/Vilnius_fit.csv
-station,years,slope,error
-Vilnius,34,0.55,0.11
+$ python blocks.py
+block means: [909.  856.  845.  820.5 831.5]
+scatter of the five means: 34.37
+expected for 20 independent runs: 17.67
+± of the mean from the blocks: 15.37
 ```
 
-`-c 4`: up to four jobs at once. Vilnius is not downloaded again: its file
-is there from section 2.
+**Notice:** the five means scatter twice as far as 20 independent runs would.
 
-**Notice:** four downloads start in the same second, and Warsaw's yearly
-means start as soon as Warsaw's file is in, while the other downloads still
-run.
-
-**Ask the room:** the same 18 jobs with `snakemake -c 1`: how long?
+**Ask the room:** which ± goes into the report, 7.9 or 15?
 
 ??? note "Answer"
-    About 11 s on the laptop of this page, against 4 s with `-c 4`. The
-    six stations share nothing until the end, so their jobs split across
-    the cores; the downloads mostly wait for the network, and four waits
-    overlap. The order of the jobs differs from run to run; the results
-    do not.
+    15, with the reason: runs close in time share something, so the 100
+    runs are not 100 independent values. The five block means are taken
+    as five values: 34.37 ÷ √5 = 15.37. Neither ± covers what all runs
+    share.
 
----
+### 4. A ± checked by simulation { #simulation }
 
-### 4. One figure from all stations, and the workflow as a picture { #fit }
+<!-- 0:32 · 8 min -->
 
-<!-- 0:30 · 9 min -->
+`rng.choice(speed, size=(10_000, 100))` draws 10 000 new sets of 100 from the 100 runs, each run put back after it is drawn; the spread of their means is the ± of the mean.
 
-A rule can read the outputs of every station: `input:` takes lists, named
-`yearly=` and `fits=` so the script can tell them apart. In the figure, each
-row is a station, each stripe a year, red warmer than the station's own
-mean, blue colder; on the right, each slope with its ±.
+```python title="simulate.py"
+import numpy as np
 
-In `Snakefile`, `rule all` now asks for the figure only:
+data = np.genfromtxt("morley.csv", delimiter=",", names=True)
+speed = data["Speed"]
 
-```python
-rule all:
-    input: "results/summary.svg"
+rng = np.random.default_rng(2027)
+draws = rng.choice(speed, size=(10_000, 100))  # 10 000 new sets of 100
+
+means = draws.mean(axis=1)
+medians = np.median(draws, axis=1)
+
+print(f"s / sqrt(100):            {speed.std(ddof=1) / np.sqrt(100):.2f}")
+print(f"spread of 10 000 means:   {means.std(ddof=1):.2f}")
+print(f"spread of 10 000 medians: {medians.std(ddof=1):.2f}")
 ```
-
-and at the end of the file, a new rule:
-
-```python
-rule summary:
-    input:
-        yearly=expand("results/{station}_yearly.csv", station=STATIONS),
-        fits=expand("results/{station}_fit.csv", station=STATIONS)
-    output: "results/summary.svg"
-    params: first=FIRST, last=LAST
-    script: "scripts/summary.py"
-```
-
-`scripts/summary.py` draws the stripes of every station on the left and
-the slopes with their ± on the right, into `results/summary.svg`.
-
-??? note "`scripts/summary.py`"
-    ```python
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    import numpy as np
-    import pandas as pd
-
-    first, last = snakemake.params.first, snakemake.params.last
-    fits = pd.concat(pd.read_csv(f) for f in snakemake.input.fits)
-    fig, (left, right) = plt.subplots(1, 2, sharey=True, figsize=(9, 3.5),
-                                      width_ratios=[3, 1], layout="constrained")
-    edges = np.arange(first, last + 2) - 0.5           # one stripe per year
-    for row, f in enumerate(snakemake.input.yearly):
-        t = pd.read_csv(f, index_col="year")["mean"].reindex(range(first, last + 1))
-        stripes = left.pcolormesh(edges, [row - 0.4, row + 0.4], [t - t.mean()],
-                                  cmap="RdBu_r", vmin=-2, vmax=2)
-    bar = fig.colorbar(stripes, ax=left, location="left", label="°C from the station's mean")
-    bar.solids.set(rasterized=False, edgecolor="face")  # a vector colour bar, no seams
-    left.set_yticks(range(len(fits)), fits["station"])
-    left.invert_yaxis()
-    left.set_xlabel("year")
-    right.errorbar(fits["slope"], range(len(fits)), xerr=fits["error"], fmt="o", capsize=3)
-    right.axvline(0, color="grey", linewidth=0.8)      # zero: no warming
-    right.set_xlabel("°C per decade")
-    fig.savefig(snakemake.output[0])
-    ```
-
-Before running it, ask Snakemake for the workflow as a picture: `--dag`
-writes the jobs and their arrows in Graphviz's language, and `dot` draws
-them into an SVG file.
 
 ```text
-$ snakemake --dag | dot -Tsvg > dag.svg
-Building DAG of jobs...
+$ python simulate.py
+s / sqrt(100):            7.90
+spread of 10 000 means:   7.84
+spread of 10 000 medians: 8.04
 ```
 
-Open it:
+**Notice:** the simulation gives a ± where no formula is at hand: the median's, 8.04.
 
-=== "macOS"
-
-    ```text
-    $ open dag.svg
-    ```
-
-=== "Windows"
-
-    ```text
-    $ start dag.svg
-    ```
-
-![The jobs of the workflow as boxes with arrows: six columns, one per station from Helsinki to Warsaw, each a dashed download box over a dashed yearly box over a dashed fit box; arrows from every yearly and every fit box meet in one solid box, summary, and an arrow leads from it to a solid box, all](img/s09/dag.svg)
-
-A dashed box is up to date; a solid one will run. Then run it, and open
-`results/summary.svg` the same way.
-
-```text
-$ snakemake -c 4
-...
-Job stats:
-job        count
--------  -------
-summary        1
-all            1
-total          2
-...
-localrule summary:
-...
-    output: results/summary.svg
-...
-2 of 2 steps (100%) done
-```
-
-![Left: six rows of coloured stripes, Helsinki, Tallinn, Liepaja, Kaunas, Vilnius and Warsaw from top to bottom, one stripe per year from 1991 to 2024, from dark blue at 2 °C below the station's mean to dark red at 2 °C above it; the early years are mostly blue, 1996 and 2010 blue in every row, the years since 2018 mostly red. Right: the slope of each station with its error bar, between 0.46 and 0.58 °C per decade, Warsaw at 0.81, every bar far from the grey line at zero](img/s09/stations.svg)
-
-**Notice:** the six columns of the picture never meet until `summary`: the
-work splits by station, and only the last step needs all of it.
-
-**Ask the room:** Warsaw's point lies right of the others. Does Warsaw
-warm faster than Vilnius?
+**Ask the room:** the simulation draws runs at random. Which ± does it give, 7.9 or 15?
 
 ??? note "Answer"
-    Not shown: 0.81 − 0.55 = 0.26 °C per decade, with a ± of
-    √(0.12² + 0.11²) = 0.16, so 1.6 times its ±; a difference that size
-    turns up by chance about one time in nine. That every station warms is
-    shown: each slope is at least 3.8 times its ± from zero (Helsinki and
-    Liepāja, 0.46 ± 0.12).
+    7.9: drawing at random throws away the order of the runs, so it
+    assumes them independent, as s ÷ √N does. Drawing whole blocks would
+    keep what neighbours share.
 
----
+### 5. Counts: the 1910 table and simulated counts { #counts }
 
-### 5. Add a station, and only its jobs and the figure run { #change }
+<!-- 0:40 · 6 min -->
 
-<!-- 0:39 · 8 min -->
+`np.repeat(particles, intervals)` rebuilds one count per interval from the table; `rng.poisson(mean, size)` simulates counts with that mean.
 
-Snakemake remembers what made each file: its inputs, parameters and
-script. A new station adds new files; the stations already done stay done.
+```python title="counts.py"
+import numpy as np
 
-In `Snakefile`, add Reykjavík at the top of `STATIONS` and save:
+# Rutherford and Geiger 1910: intervals of 7.5 s with 0, 1, ..., 14 particles
+particles = np.arange(15)
+intervals = np.array([57, 203, 383, 525, 532, 408, 273, 139,
+                      45, 27, 10, 4, 0, 1, 1])
 
-```python
-STATIONS = {"Reykjavik": "IC000004030",
-            "Helsinki": "FIE00142080", "Tallinn": "EN000026038",
-            "Liepaja": "LG000026406", "Kaunas": "LH000026629",
-            "Vilnius": "LH000026730", "Warsaw": "PLM00012375"}
+counts = np.repeat(particles, intervals)  # one count per interval
+print("intervals:", counts.size, " particles:", counts.sum())
+print(f"mean {counts.mean():.4f}  s {counts.std(ddof=1):.4f}"
+      f"  sqrt(mean) {np.sqrt(counts.mean()):.4f}")
+
+rng = np.random.default_rng(2027)
+sim = rng.poisson(3.87, 2608)  # 2608 simulated intervals
+print(f"simulated: mean {sim.mean():.4f}  s {sim.std(ddof=1):.4f}")
+print("intervals with 4: table", intervals[4], " simulated", np.sum(sim == 4))
 ```
-
-First ask what would run (`-n`, a dry run), then run it.
 
 ```text
-$ snakemake -n
-...
-Job stats:
-job         count
---------  -------
-download        1
-yearly          1
-fit             1
-summary         1
-all             1
-total           5
-...
-rule summary:
-...
-    reason: Input files updated by another job: results/Reykjavik_fit.csv, results/Reykjavik_yearly.csv; Set of input files has changed since last execution
-...
-This was a dry-run (flag -n). The order of jobs does not reflect the order of execution.
-$ snakemake -c 4
-...
-Reykjavik: +0.29 ± 0.09 °C per decade, 34 years
-...
-5 of 5 steps (100%) done
+$ python counts.py
+intervals: 2608  particles: 10097
+mean 3.8715  s 1.9225  sqrt(mean) 1.9676
+simulated: mean 3.8646  s 1.9429
+intervals with 4: table 532  simulated 493
 ```
 
-**Notice:** 5 jobs, not 23: Reykjavík's download, yearly means and fit,
-then the figure, whose list of inputs has changed. Drawn with `--dag`
-before the run, only Reykjavík's column and the bottom are solid.
+**Notice:** s of the counts, 1.92, is close to the root of their mean, 1.97.
 
-**Ask the room:** before opening `results/summary.svg`: where will
-Reykjavík's point lie, and will its stripes look like the others?
+**Ask the room:** with a mean of 100 per interval, how far would the counts scatter?
 
 ??? note "Answer"
-    ![The same figure with Reykjavik as a seventh row at the top: its stripes do not follow the Baltic rows, 2010 is red there and 2020 pale, and its slope, 0.29 °C per decade with the shortest error bar, lies left of all the others](img/s09/stations_reykjavik.svg)
+    About √100 = 10. Change 3.87 to 100 in the script: s comes out near
+    10.
 
-    +0.29 ± 0.09 °C per decade, the slowest of the seven. Its years differ
-    from the Baltic ones: 2010, cold around the Baltic, was warm in
-    Reykjavík, and 2020, the warmest Baltic year, was ordinary there. An
-    island in the North Atlantic has other weather, and the sea around it
-    warms more slowly than land. Its ± is the smallest: its years scatter
-    least around the line.
+### 6. Propagation by a nudge and by simulation { #propagation }
 
----
+<!-- 0:46 · 6 min -->
 
-### 6. Library card { #card }
+A ± is carried through `1 / rate` by moving the rate by its ± (a nudge) or by drawing many rates (a simulation); with a large ± one number no longer describes the result.
 
-<!-- 0:47 · 5 min -->
+```python title="propagate.py"
+import numpy as np
 
-The parts of Snakemake used above, one line each.
+rate = 10097 / 19560                 # particles per s
+sigma_rate = np.sqrt(10097) / 19560
+interval = 1 / rate                  # mean interval in s
+print(f"rate {rate:.4f} ± {sigma_rate:.4f} per s, interval {interval:.4f} s")
 
-| Part | What it does |
+# a nudge of the rate by its ± up and down
+print(f"nudge +: {1 / (rate + sigma_rate) - interval:+.4f} s")
+print(f"nudge -: {1 / (rate - sigma_rate) - interval:+.4f} s")
+
+# simulation: 100 000 rates drawn with that ±
+rng = np.random.default_rng(2027)
+sim = 1 / rng.normal(rate, sigma_rate, 100_000)
+print(f"simulated: ± {sim.std():.4f} s")
+
+# the same with a ± of 0.1 per s: one ± no longer describes it
+big = 0.1
+print(f"nudges: {1 / (rate + big) - interval:+.3f} and {1 / (rate - big) - interval:+.3f} s")
+lo, hi = np.percentile(1 / rng.normal(rate, big, 100_000), [16, 84])
+print(f"16th and 84th percentile: {lo:.3f} and {hi:.3f} s"
+      f" ({lo - interval:+.3f}, {hi - interval:+.3f})")
+```
+
+```text
+$ python propagate.py
+rate 0.5162 ± 0.0051 per s, interval 1.9372 s
+nudge +: -0.0191 s
+nudge -: +0.0195 s
+simulated: ± 0.0193 s
+nudges: -0.314 and +0.465 s
+16th and 84th percentile: 1.625 and 2.403 s (-0.312, +0.466)
+```
+
+The variable is `sigma_rate`, not `s`: s is a standard deviation of data.
+The second draw uses the same `rng` after the first, so its percentiles are
+these exact numbers only when the script runs as it stands.
+
+**Notice:** with σ = 0.0051 the two nudges and the simulation agree, 1.937 ± 0.019 s; with σ = 0.1 the result is lopsided, −0.31 and +0.47 s.
+
+**Ask the room:** with a ± of 0.1 per s, what do you write in the report?
+
+??? note "Answer"
+    The two ends, 1.625 to 2.403 s (−0.312, +0.466), not one ±: the curve
+    1 ÷ rate is much steeper below the rate than above it. With a ± of 0.2
+    some draws reach zero and 1 ÷ rate has no meaning.
+
+### 7. Library card { #card }
+
+<!-- 0:52 · read during Part 3 -->
+
+Every call of the examples and of the solution below, one line each.
+
+| Call | What it does |
 |--|--|
-| `rule name:` | one step of the workflow |
-| `input:`, `output:` | the files a rule reads and writes; an input that is another rule's output sets the order |
-| `"data/raw/{station}.csv"`, `snakemake.wildcards.station` | a wildcard: one rule for every station, filled from the file name asked for |
-| `expand("results/{station}_fit.csv", station=STATIONS)` | the list of file names, one per station |
-| `params: first=FIRST`, `snakemake.params.first` | a value passed to the script; a change reruns the rule |
-| `params: code=lambda wildcards: STATIONS[wildcards.station]` | a value that depends on the wildcard: each job gets its own |
-| `input: yearly=..., fits=...`, `snakemake.input.fits` | named inputs, read by name in the script |
-| `script: "scripts/fit.py"`, `snakemake.input[0]`, `snakemake.output[0]` | the Python file that does the step, and the rule's files inside it |
-| `rule all:` with only `input:` | the first rule: what `snakemake` makes when no file is named |
-| `snakemake -c 4` | run what is missing or out of date, up to four jobs at once |
-| `snakemake -c 1 data/raw/Vilnius.csv` | make this file and what it needs, nothing else |
-| `snakemake -n` | a dry run: show what would run, and why |
-| `snakemake --dag`, piped into `dot -Tsvg > dag.svg` | the jobs as a picture: dashed up to date, solid to run |
+| `np.genfromtxt("f.csv", delimiter=",", names=True)` | a CSV file as an array whose columns are named by the header: `data["Speed"]` |
+| `np.array([57, 203, ...])`, `np.arange(15)` | an array typed in; the numbers 0 to 14 |
+| `x.size` | how many values |
+| `x.mean()`, `x.std(ddof=1)` | the mean; s, with N − 1 below the line (`std()` alone divides by N) |
+| `np.sqrt(x)`, `np.abs(x)` | the root, the size without its sign, of every element |
+| `np.median(x, axis=1)`, `np.percentile(x, [16, 84])` | the median of each row; the values below which 16% and 84% lie |
+| `x.reshape(5, 20)`, `.mean(axis=1)` | the values as 5 rows of 20; one mean per row |
+| `np.repeat(values, times)` | each value repeated as often as `times` says |
+| `x[x > 0]` | the values that pass a test |
+| `rng = np.random.default_rng(2027)` | a random generator with a seed: the same draws on every run |
+| `rng.choice(x, size=(10_000, 100))` | 10 000 sets of 100 drawn from `x`, each value put back |
+| `rng.normal(mean, sigma, n)`, `rng.poisson(mean, n)` | n draws from a Gaussian; n simulated counts |
 
 ---
 
 ## Part 3 · The problem { #part-3 }
 
-### 7. Did the warming speed up after 1990? { #problem }
+### 8. What passage time did Newcomb measure, with its ±, and does it agree with the reference? { #problem }
 
-<!-- 0:52 · 50 min: predict 5, solve 25, check 10, hand in 10 -->
+<!-- 0:55 · 50 min -->
 
-The data: the station files of Part 2, already in `data/raw/` (GHCN-Daily;
-terms and citation under "Before the session"); nothing new is downloaded.
-The years: 1961 to 1990 against 1991 to 2024, for every station.
+In 1882 Simon Newcomb timed light over a known distance in Washington, with
+a rotating mirror, 66 times. `newcomb.csv` (fetched in section 1) holds
+them in one column, `dat`: the time in millionths of a second is 24.8 +
+`dat` ÷ 1000. On the same scale the reference value is 33.02 (R's MASS help
+page: "The 'true' value is now considered to be 33.02"). Source: R package
+MASS 7.3-66 (GPL-2 | GPL-3) via Rdatasets; the measurements of 1882 are
+public domain.
 
-Work in pairs. Any tools are allowed, an LLM too; what counts is the
-prediction, the checks and the answer in your own words.
+Work in pairs, with any tools, an LLM too: the work is the idea and the checks, not the typing.
 
-1. **Predict**, before any code, on paper: was the warming per decade
-   faster after 1990, slower, or the same, and by how much? One reason.
-2. **Solve.** Make the years a wildcard, so that one `snakemake -c 4`
-   writes a fit per station and per period, and a table of the two slopes
-   of each station and their difference with its ±.
-3. **Check the machine's work.**
-    - By hand, for Vilnius: the difference of its two slopes and the ± of
-      the difference, from the two fit files.
-    - The years: does each fit say 30 or 34 years? Which stations have
-      fewer, and where does the figure of 1961–1990 show why?
-    - The rebuild: `snakemake -n` after your change: does any download or
-      yearly mean run again? Delete `results/`, run `snakemake -c 4`: the
-      same table?
-    - Against your prediction: if the answer differs, write why.
-4. **Hand in** the difference for Vilnius with its ±, the table of all
-   stations, and two sentences in your own words: what it means, and how
-   sure it is.
+1. **Predict** (5 min), on paper, before any code: the size of the ± as a
+   share of the spread of one measurement (√66 is about 8); agree with
+   33.02 or not, and one reason.
+2. **Solve** (25 min). The mean, s, s ÷ √N and z against 33.02.
+3. **Check the machine's work** (10 min). Each check goes into
+   `AI_USE.md` as three lines: the prediction, the check, its number.
+    - The smallest and largest value by eye: two values lie far from the
+      other 64. Did the machine keep them, drop them, or not say?
+    - The result without them, and which way z moves.
+    - The ± of the mean by simulation against s ÷ √N; the first three
+      values' mean by hand.
+4. **Hand in** (10 min). The script, `environment.yml`, one result line
+   (value ± uncertainty, unit, how the ± was found, z; what the ± does not
+   cover), and the check log in `AI_USE.md`.
 
-??? tip "Hint 1: the years as a wildcard"
-    Write the period into the file name, `"results/{station}_{period}_fit.csv"`,
-    with periods such as `"1961-1990"`. In the script, the years come from
-    the wildcard:
+??? tip "Hint 1: how the file codes the time"
+    `dat` is the time minus 24.8 millionths of a second, times 1000: 28
+    means 24.828 millionths of a second. Work on `dat` as it stands, and
+    on 33.02.
 
-    ```python
-    first, last = map(int, snakemake.wildcards.period.split("-"))
-    ```
+??? tip "Hint 2: s"
+    `t.std(ddof=1)`: with N − 1 below the line.
 
-??? tip "Hint 2: two wildcards in one list, one kept for later"
-    ```python
-    PERIODS = ["1961-1990", "1991-2024"]
-
-    expand("results/{station}_{period}_fit.csv", station=STATIONS, period=PERIODS)
-    ```
-
-    In a rule whose own output has `{period}`, double braces keep it as a
-    wildcard while `expand` fills the stations:
-    `expand("results/{station}_{{period}}_fit.csv", station=STATIONS)`.
-
-??? tip "Hint 3: the ± of a difference"
-    Two independent slopes a₁ ± σ₁ and a₂ ± σ₂: their difference is
-    a₂ − a₁ ± √(σ₁² + σ₂²).
+??? tip "Hint 3: the two far values"
+    `t[t > 0]` keeps the 64 values above zero.
 
 ??? note "One solution"
-    `Snakefile`: `FIRST, LAST` give way to `PERIODS`; `fit` and `summary`
-    take the period from the file name, and a new rule `compare` makes the
-    table.
-
-    ```python
-    STATIONS = {"Reykjavik": "IC000004030",
-                "Helsinki": "FIE00142080", "Tallinn": "EN000026038",
-                "Liepaja": "LG000026406", "Kaunas": "LH000026629",
-                "Vilnius": "LH000026730", "Warsaw": "PLM00012375"}
-    PERIODS = ["1961-1990", "1991-2024"]
-
-    rule all:
-        input:
-            "results/compare.csv",
-            expand("results/summary_{period}.svg", period=PERIODS)
-
-    rule download:
-        output: "data/raw/{station}.csv"
-        params: code=lambda wildcards: STATIONS[wildcards.station]
-        script: "scripts/download.py"
-
-    rule yearly:
-        input: "data/raw/{station}.csv"
-        output: "results/{station}_yearly.csv"
-        script: "scripts/yearly.py"
-
-    rule fit:
-        input: "results/{station}_yearly.csv"
-        output: "results/{station}_{period}_fit.csv"
-        script: "scripts/fit.py"
-
-    rule summary:
-        input:
-            yearly=expand("results/{station}_yearly.csv", station=STATIONS),
-            fits=expand("results/{station}_{{period}}_fit.csv", station=STATIONS)
-        output: "results/summary_{period}.svg"
-        script: "scripts/summary.py"
-
-    rule compare:
-        input: expand("results/{station}_{period}_fit.csv", station=STATIONS, period=PERIODS)
-        output: "results/compare.csv"
-        script: "scripts/compare.py"
-    ```
-
-    `scripts/fit.py`: three lines change, the rest stays.
-
-    ```python
-    period = snakemake.wildcards.period                # "1961-1990"
-    first, last = map(int, period.split("-"))
-    ...
-    fit = pd.DataFrame({"station": [station], "period": [period], "years": [len(x)],
-                        "slope": [10 * a], "error": [10 * sa]})   # °C per decade
-    ...
-    print(f"{station} {period}: {10 * a:+.2f} ± {10 * sa:.2f} °C per decade, {len(x)} years")
-    ```
-
-    `scripts/summary.py`: one line changes.
-
-    ```python
-    first, last = map(int, snakemake.wildcards.period.split("-"))
-    ```
-
-    `scripts/compare.py`:
-
-    ```python
+    ```python title="newcomb.py"
     import numpy as np
-    import pandas as pd
 
-    fits = pd.concat(pd.read_csv(f) for f in snakemake.input)
-    t = fits.pivot(index="station", columns="period", values=["slope", "error"])
-    before, after = "1961-1990", "1991-2024"
-    table = pd.DataFrame({
-        "before": t["slope", before], "after": t["slope", after],
-        "difference": t["slope", after] - t["slope", before],
-        "error": np.sqrt(t["error", before] ** 2 + t["error", after] ** 2)})
-    table["ratio"] = table["difference"] / table["error"]   # the difference in units of its ±
-    table.round(2).to_csv(snakemake.output[0])
-    print(table.round(2))
+    data = np.genfromtxt("newcomb.csv", delimiter=",", names=True)
+    t = data["dat"]  # passage time: 24.8 + t / 1000 millionths of a second
+    ref = 33.02      # the reference value on the same scale
+
+    def result(x, label):
+        se = x.std(ddof=1) / np.sqrt(x.size)
+        z = (x.mean() - ref) / se
+        print(f"{label}: N {x.size}  mean {x.mean():.2f}  s {x.std(ddof=1):.2f}"
+              f"  ± {se:.2f}  z {z:+.1f}")
+
+    print("smallest and largest:", t.min(), t.max())
+    result(t, "all")
+    result(t[t > 0], "without the two negative values")
+
+    rng = np.random.default_rng(2027)
+    means = rng.choice(t, size=(10_000, t.size)).mean(axis=1)
+    print(f"± of the mean by simulation: {means.std(ddof=1):.2f}")
+    print("first three values:", t[:3], " their mean:", round(t[:3].mean(), 2))
     ```
 
     ```text
-    $ snakemake -n
-    ...
-    Job stats:
-    job        count
-    -------  -------
-    fit           14
-    compare        1
-    summary        2
-    all            1
-    total         18
-    ...
-    $ snakemake -c 4
-    ...
-    Vilnius 1961-1990: +0.14 ± 0.21 °C per decade, 30 years
-    ...
-    Reykjavik 1961-1990: +0.20 ± 0.30 °C per decade, 16 years
-    ...
-    Warsaw 1961-1990: +0.29 ± 0.24 °C per decade, 21 years
-    ...
-    Helsinki 1961-1990: +0.06 ± 0.32 °C per decade, 20 years
-    ...
-               before  after  difference  error  ratio
-    station
-    Helsinki     0.06   0.46        0.40   0.34   1.17
-    Kaunas       0.18   0.58        0.40   0.24   1.65
-    Liepaja      0.29   0.46        0.17   0.24   0.70
-    Reykjavik    0.20   0.29        0.09   0.31   0.29
-    Tallinn      0.19   0.56        0.37   0.25   1.48
-    Vilnius      0.14   0.55        0.41   0.24   1.73
-    Warsaw       0.29   0.81        0.52   0.27   1.94
-    ...
+    $ python newcomb.py
+    smallest and largest: -44.0 40.0
+    all: N 66  mean 26.21  s 10.75  ± 1.32  z -5.1
+    without the two negative values: N 64  mean 27.75  s 5.08  ± 0.64  z -8.3
+    ± of the mean by simulation: 1.32
+    first three values: [ 28. -44.  29.]  their mean: 4.33
     ```
 
-    No download and no yearly mean ran: their files and scripts did not
-    change. After `rm -r results`, `snakemake -c 4` runs 25 jobs, still
-    without a download, and writes the same table.
+    The two far values are −44 and −2. A result line: "26.2 ± 1.3 on
+    the file's scale (24.8262 ± 0.0013 millionths of a second), s ÷ √66 of
+    all 66 values; z = −5.1 against 33.02. The ± covers the
+    scatter of the 66 runs, not an offset they share."
 
-    By hand, Vilnius: 0.55 − 0.14 = 0.41 °C per decade, ±
-    √(0.21² + 0.11²) = 0.24. Reykjavík, Helsinki and Warsaw have fewer than
-    30 years before 1990: the figure shows their missing years as gaps.
-
-    ![Seven rows of stripes from 1961 to 1990: Reykjavik's row starts only in 1975, Helsinki's and Warsaw's have a gap from 1964 to 1972, Helsinki's also in 1986; 1987 is dark blue in every Baltic row and 1989 and 1990 red. Right: the seven slopes of 1961 to 1990 between 0.06 and 0.29 °C per decade, with error bars from 0.21 to 0.32 that reach zero or cross it for five of them](img/s09/stations_1961-1990.svg)
-
-    Handed in: *Vilnius warmed by 0.14 ± 0.21 °C per decade from 1961 to
-    1990 and by 0.55 ± 0.11 since 1991, a difference of 0.41 ± 0.24, 1.7
-    times its ±. Every station's slope is larger after 1990, by 0.09 to
-    0.52 °C per decade, but no station alone shows it at twice its ±.*
-
-**If NOAA does not answer in Part 3:** nothing changes; the problem uses
-the files of Part 2. A pair without them copies `data/raw/` from a
-neighbour.
-
-**With your own project data:** write the steps of your own analysis as
-rules, with a wildcard where the same steps run on several files (runs,
-samples, detectors): the raw files, one script per step, one output per
-script, and a rule `all` that asks for the final result. Then delete the
-results and rebuild with `-c 4`.
+**With your own project data:** the same question on one column of your
+file: its mean, its ± by s ÷ √N and by simulation, and one thing that could
+shift every value the same way.
 
 ---
 
 ## Part 4 · Show and discuss { #part-4 }
 
-### 8. Compare the answers of two or three pairs { #discuss }
+### 9. Three questions about the pairs' results { #discuss }
 
-<!-- 1:42 · 15 min -->
+<!-- 1:45 · 15 min -->
 
-Two or three pairs show their table and read their two sentences.
+Two or three pairs show their result line and their check log.
 
-**Ask the room:** did the warming speed up after 1990?
-
-??? note "Answer"
-    In every one of the seven stations the slope since 1991 is larger, by
-    0.09 to 0.52 °C per decade; each difference is 0.3 to 1.9 times its ±,
-    so no station alone settles it.
-
-**Ask the room:** seven stations agree. Is that seven times as sure as
-one?
+**Ask the room:** who dropped the two values, and on what ground?
 
 ??? note "Answer"
-    No. Neighbouring stations share their weather: a cold year is cold in
-    all of them, so their slopes rise and fall together. The correlation
-    of the yearly means, 1961 to 2024:
+    A value may be dropped only for a reason found outside the numbers (a
+    note in the log, a fault of the instrument). "It lies far from the
+    rest" is a reason to look, and to report both results.
 
-    ```pycon
-    >>> import pandas as pd
-    >>> def yearly(station):
-    ...     return pd.read_csv(f"results/{station}_yearly.csv", index_col="year")["mean"].loc[1961:2024]
-    ...
-    >>> for a, b in [("Vilnius", "Kaunas"), ("Helsinki", "Warsaw"), ("Vilnius", "Reykjavik")]:
-    ...     print(a, b, round(yearly(a).corr(yearly(b)), 2))
-    ...
-    Vilnius Kaunas 0.98
-    Helsinki Warsaw 0.87
-    Vilnius Reykjavik 0.23
-    ```
-
-    The six Baltic stations are close to one measurement made six times.
-    Reykjavík, with its own weather, is a second one, and it shows almost
-    no change: 0.09 ± 0.31.
-
-**Ask the room:** a classmate sends you only `results/` from their laptop.
-What do you need to check their numbers?
+**Ask the room:** without the two values the ± halves, and the disagreement grows from 5.1 to 8.3 standard errors. Why?
 
 ??? note "Answer"
-    The `Snakefile`, `scripts/` and `environment.yml`: with them, one
-    `snakemake -c 4` downloads the data and makes every result again. The
-    results themselves can always be made again.
+    The ± halves, from 1.32 to 0.64, because the spread falls from 10.75
+    to 5.08. The distance to 33.02 shrinks less, from 6.81 to 5.27, so it
+    counts for more standard errors: an offset does not shrink with a
+    tidier sample.
 
-With the steps written as rules, the `Snakefile` lists where each file
-comes from, Snakemake runs the stations side by side, and `snakemake -c 4`
-makes all of them again.
+**Ask the room:** what would Newcomb have needed to find the offset?
 
----
+??? note "Answer"
+    A second, different method, or the same distance measured again
+    another way: scatter shows only what changes from run to run.
 
-## Optional, if the room is fast { #optional }
-
-### 9. A station of your choice { #more-stations }
-
-<!-- — · 10 min -->
-
-NOAA's list of stations gives each code; add one to `STATIONS` and run.
-Klaipėda, as an example:
-
-```text
-$ curl -s https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt | grep KLAIPEDA
-LH000026509  55.7331   21.0667    6.0    KLAIPEDA                               26509
-```
-
-The list is 11 MB. Not every station has a daily mean temperature for
-every year: the fit says how many years it found.
-
-??? note "One solution"
-    In the `Snakefile` of Part 3, `"Klaipeda": "LH000026509",` added to
-    `STATIONS`:
-
-    ```text
-    $ snakemake -c 4
-    ...
-    Klaipeda 1991-2024: +0.50 ± 0.13 °C per decade, 33 years
-    Klaipeda 1961-1990: +0.55 ± 0.27 °C per decade, 24 years
-    ...
-    $ grep Klaipeda results/compare.csv
-    Klaipeda,0.55,0.5,-0.05,0.3,-0.17
-    ```
-
-    Eight jobs: Klaipėda's download, yearly means and two fits, the table
-    and both figures. 1993 has no measured day, and 1961–1963 and
-    1970–1972 are missing; with 24 years before 1990, Klaipėda shows no
-    speed-up: −0.05 ± 0.30.
+A ± from scatter is checked by simulation; an offset is found only against another measurement.
 
 ---
 
 ## Aims practised
 
-- ♻️ **Reproducibility:** raw data in `data/raw/`, never edited; every
-  result in `results/` is made by a rule from the raw files, so deleting
-  `results/` and running `snakemake -c 4` makes the same numbers again.
-- ⚙️ **Automation:** one set of rules runs every station; Snakemake finds
-  the order of the steps, runs independent jobs side by side and only what
-  is missing or out of date: after adding a station, 5 jobs of 23.
-- 🔧 **Tool-agnosticism:** the steps are plain Python scripts that also run
-  without Snakemake; the rules only say what each reads and writes.
+- ♻️ **Reproducibility:** each number comes from one script that reads a
+  file fetched from a public address or typed from the page; every random
+  draw has a seed; `environment.yml` lists the packages.
+- 🔧 **Tool-agnosticism:** the same ± by hand, by `std(ddof=1) / sqrt(N)`,
+  by simulation and from a chat tool; the chat tool's answer is checked
+  against the scripts.
+- ⚙️ **Automation:** `rng.choice` draws 10 000 new sets in one line, where
+  no formula for the ± of a median is at hand.

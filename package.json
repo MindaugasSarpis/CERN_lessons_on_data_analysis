@@ -20,6 +20,7 @@
     "qa": "node scripts/qa-all.mjs",
     "qa:shots": "node scripts/qa-all.mjs --shots",
     "qa:runners": "node scripts/check-runners.mjs",
+    "qa:demos": "node scripts/check-demos.mjs",
     "timing": "node scripts/timing-report.mjs",
     "timing:check": "node scripts/timing-report.mjs --check",
     "videos:sync": "python3 scripts/videos.py sync",

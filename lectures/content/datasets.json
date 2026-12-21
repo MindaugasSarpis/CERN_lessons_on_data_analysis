@@ -462,14 +462,13 @@
  "morley-1879": {
   "name": "Michelson's 100 measurements of the speed of light, 1879",
   "common": {
-   "maker": "A. A. Michelson (published 1880, Astronomical Papers of the American Ephemeris, vol. 1); tabulated by S. M. Stigler, Annals of Statistics 5 (1977), Table 6; R's `morley`",
+   "maker": "A. A. Michelson, US Naval Academy, report dated 20 February 1880 (Astronomical Papers of the American Ephemeris, vol. 1); the five blocks of 20 runs drawn by S. M. Stigler, Annals of Statistics 5 (1977); R's `morley`",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/morley.csv",
-   "licence": "measurements of 1879, public domain; the R `datasets` package is GPL",
-   "size": "`Expt` 1–5, `Run` 1–20, `Speed` in km/s minus 299 000; 100 rows in time order",
+   "licence": "measurements of 1879, public domain; R's `datasets` package is GPL",
+   "size": "`Expt` 1–5 (five blocks of 20 runs in a row), `Run` 1–20, `Speed` in km/s minus 299 000; 100 rows in time order",
    "mark": "no mark: every row has a value. The file does not say that the speeds are in air, nor which corrections were applied",
    "checked": "2026-12-17",
-   "verify": "the publication year 1880 (the brief's first draft said 1882, the year of his second determination); the licence wording for the card (GPL of the R `datasets` package); who made the five `Expt` blocks (facts item 3)",
-   "notes": "Address returned 200 on 17 Dec 2026. `Expt` numbers five blocks of 20 consecutive runs (computed). Reference value on the file's scale 299 734.5 km/s (MASS `michelson`, HistData `Michelson`; Stigler 1977 Table 6, verify), D1; if the paper does not explain the 58 km/s, the card gets one line: \"speeds in air; Michelson added 58 km/s to reach his value in vacuum\" (verify the 58). Header `rownames,Expt,Run,Speed`. Data script figures/src/p09_data.py."
+   "notes": "Address returned 200 on 17 Dec 2026. `Speed` + 299 000 equals the column \"Velocity of light in air\" of Michelson's table (Project Gutenberg #11753), row by row. Each row is one set of ten readings; mirrors 1986.23 ft = 605.4 m apart. The blocks are Stigler's division (HistData help page), not Michelson's experiments; two block boundaries fall inside a day. Reference on the file's scale 299 734.5 km/s (MASS `michelson`, HistData `Michelson` help pages: c adjusted for air); decisions log of 21 Dec 2026. The printed volume's year (1880 or 1882) is not settled. Data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py."
   },
   "decks": {
    "p9": {
@@ -477,8 +476,8 @@
     "columns_used": "`Expt`, `Run`, `Speed`",
     "row_verbatim": "001,1,1,850",
     "row_reading": "850 means 299 850 km/s",
-    "notes": "Slide 3, `<DataCard>`. Mean 852.4, s = 79.01, s ÷ √100 = 7.90 (computed). Note: a rotating mirror and a light path of about 600 m and back (verify).",
-    "use": "card"
+    "use": "card",
+    "notes": "Slide 3. Mean 852.4, s = 79.01, s ÷ √100 = 7.90 (computed)."
    }
   }
  },
@@ -486,22 +485,20 @@
   "name": "Rutherford and Geiger's α-particle counts, 1910",
   "common": {
    "maker": "E. Rutherford and H. Geiger, with a note by H. Bateman, \"The probability variations in the distribution of α particles\", Philosophical Magazine 20 (1910) 698–707",
-   "address": "doi:10.1080/14786441008636955",
-   "licence": "published 1910, public domain",
+   "address": "https://zenodo.org/records/1430880 (open scan, CC0); doi:10.1080/14786441008636955",
+   "licence": "published 1910, public domain; the scan on Zenodo CC0",
    "size": "particles in an interval (0 to 14); number of intervals; 15 rows; 2608 intervals, 10 097 particles",
    "mark": "no mark. The 0 beside 12 particles is a count of zero, not a missing value",
    "checked": "2026-12-17",
-   "verify": "the DOI, and one open scan for the card; each entry of the table against the paper (the published totals 2608 and 10 097 come out of it, computed)",
-   "notes": "Not on Rdatasets (index searched 17 Dec 2026): the table is typed into the data script figures/src/p09_data.py as a constant with its citation. Table, intervals for 0–14 particles: 57, 203, 383, 525, 532, 408, 273, 139, 45, 27, 10, 4, 0, 1, 1."
+   "notes": "Not on Rdatasets: the table is typed into the data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py, checked entry by entry against the scan (p. 701), with the four parts I–IV and their printed totals. Setup from the paper: polonium on a disk in an exhausted tube closed by a zinc sulphide screen; scintillations counted through a microscope on about 1 mm² and recorded on a chronograph tape by a hand key; 5 days; intervals of 7.5 s. The paper does not say which author counted."
   },
   "decks": {
    "p9": {
-    "what": "flashes of α particles from a polonium source on a zinc-sulphide screen, counted in intervals of 7.5 s (an eighth of a minute)",
+    "what": "flashes of α particles from a polonium source on a zinc-sulphide screen, seen through a microscope and marked by hand on a paper tape, then counted in intervals of 7.5 s",
     "columns_used": "particles in an interval; number of intervals",
     "row_verbatim": "4  532",
     "row_reading": "532 intervals of 7.5 s held 4 particles each",
-    "verify": "in the paper: the source, the screen, who counted and how the flashes were recorded; row_reading is not worded in the brief (proposed here)",
-    "notes": "Slide 8, `<DataCard>`. Mean 10 097 ÷ 2608 = 3.8715; 326 min in all; rate 0.5162 ± 0.0051 per s (computed).",
+    "notes": "Slide 8. Mean 10 097 ÷ 2608 = 3.8715; 326 min in all; rate 0.5162 ± 0.0051 per s (computed).",
     "use": "card"
    }
   }

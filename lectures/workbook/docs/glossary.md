@@ -9,6 +9,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Term | Meaning | First on |
 | --- | --- | --- |
 | adder | Gates that add two bits and a carry: a sum bit and a carry out. | Week 2 (2027), slide 14 |
+| adding in squares | Independent spreads add as the sides of a right angle: √(3² + 4²) = 5. | Week 9 (2027), slide 33 |
 | algorithm | A finite list of exact steps from an input to an output. | [Lecture 3, slide 6](lectures/lecture_3.md); also Week 6 (2027), slide 6 |
 | analysis note | The internal document that records every step and check of an analysis before it is published. | Week 11 (2027), slide 43 |
 | Anscombe's quartet | Four tables with the same means and line, told apart only by a plot. | [Lecture 7, slide 6](lectures/lecture_7.md) |
@@ -77,6 +78,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | correlation | How closely two columns follow a line: r is +1 on a rising line, −1 on a falling one, near 0 with no line. | Week 7 (2027), slide 49; also Week 8 (2027), slide 53 |
 | correlation coefficient $r$ | How closely two columns follow a straight line, from −1 to +1: $r = s_{xy}/(s_x\, s_y)$. | [Lecture 8, slide 49](lectures/lecture_8.md) |
 | cost | How the steps grow with N: N for a scan, log₂ N for halving, N² for every pair. | Week 6 (2027), slide 51 |
+| count | A number of events, n: particles in an interval, rows in a bin. | Week 9 (2027), slide 15 |
 | covariance | How two columns move together: $s_{xy} = \frac{1}{N-1} \sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y})$. | [Lecture 8, slide 48](lectures/lecture_8.md) |
 | `cp` | Copies a file into a folder, replacing one of the same name without asking. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | CPU | The processor: it fetches instructions from memory and carries them out, one after another. | [Lecture 9, slide 11](lectures/lecture_9.md); also Week 2 (2027), slide 25 |
@@ -108,6 +110,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | discrete | Counts in whole numbers, such as visitors or goals; they can be averaged. | [Lecture 2, slide 22](lectures/lecture_2.md) |
 | diverging palette | Two hues for values below and above a midpoint, such as 0 °C. | [Lecture 7, slide 56](lectures/lecture_7.md) |
 | DOI | A digital object identifier: an address that stays valid when the site moves. | [Lecture 2, slide 33](lectures/lecture_2.md); also Week 1 (2027), slide 50 |
+| drawing with replacement | Picking rows at random, each pick from all the rows, so a row may come twice. | Week 9 (2027), slide 38 |
 
 ## E
 
@@ -144,7 +147,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| Gaussian | A curve highest at its centre $\mu$, falling off symmetrically; $\sigma$ is its width. | [Lecture 8, slide 39](lectures/lecture_8.md); also [Lecture 9, slide 57](lectures/lecture_9.md) |
+| Gaussian | The bell curve: centred on μ, as wide as σ; 68.3% of its area within μ ± σ. | [Lecture 8, slide 39](lectures/lecture_8.md); also [Lecture 9, slide 57](lectures/lecture_9.md), Week 9 (2027), slide 26 |
 | `git add` | Copies a file, as it is saved now, into the staging area. | [Lecture 6, slide 12](lectures/lecture_6.md) |
 | `git clone` | Copies a remote to the laptop: every commit and every committed file. | [Lecture 6, slide 43](lectures/lecture_6.md) |
 | `git commit` | Keeps everything staged as one version, a commit; `-m` gives its message. | [Lecture 6, slide 12](lectures/lecture_6.md) |
@@ -184,6 +187,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | independent | When $B$ says nothing about $A$: $P(A \mid B) = P(A)$, so $P(A \text{ and } B) = P(A)\,P(B)$. | [Lecture 8, slide 32](lectures/lecture_8.md) |
 | independent analysis | A second team doing the analysis alone, compared only at the end. | Week 11 (2027), slide 50 |
 | independent events | B says nothing about A: P(A \| B) = P(A). | Week 8 (2027), slide 44 |
+| independent measurements | Measurements whose errors do not depend on one another. | Week 9 (2027), slide 33 |
 | information | What the symbols say once their kind, source, row and unit are known. | [Lecture 2, slide 7](lectures/lecture_2.md) |
 | instruction | One step a CPU can do: load, add, compare, jump. | Week 2 (2027), slide 30 |
 | integer of fixed width | A whole number in a set number of bits: 8 bits hold −128 to 127. | Week 2 (2027), slide 16 |
@@ -290,13 +294,15 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | permission | Who may read, write or run a file. | Week 2 (2027), slide 66 |
 | pipe | A \| B: the standard output of A is the standard input of B. | [Lecture 4, slide 24](lectures/lecture_4.md); also Week 3 (2027), slide 22 |
 | plain text | A file readable by eye that opens in any editor and any language. | [Lecture 1, slide 8](lectures/lecture_1.md) |
+| Poisson scatter | The scatter of a count about its expected value: ± √n. | Week 9 (2027), slide 13 |
 | polynomial | A sum of powers of x, each with its own number: a + b x + c x². | Week 10 (2027), slide 49 |
-| power law | y = c × x^k: a straight line on log–log axes, with slope k. | Week 10 (2027), slide 53 |
+| power law | y = c × x^k: a straight line on log–log axes, with slope k. | Week 10 (2027), slide 54 |
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Lecture 8, slide 26](lectures/lecture_8.md); also Week 8 (2027), slide 36 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | [Lecture 9, slide 57](lectures/lecture_9.md) |
 | process | A program while it runs, with its own memory and a number. | Week 2 (2027), slide 55; also Week 3 (2027), slide 11 |
 | prompt | The text an LLM is given. | Week 1 (2027), slide 41 |
 | prompt (shell) | The text the shell prints when it waits for a line; it ends in $ or %. | Week 3 (2027), slide 9 |
+| propagation | Carrying a ± through a calculation: a nudge of the input, and how far the output moves. | Week 9 (2027), slide 20 |
 | proportional ink | A shaded area grows in proportion to its value: a circle's area, not its radius. | [Lecture 7, slide 72](lectures/lecture_7.md) |
 | provenance | Where a file came from: who made it, from what, when. | [Lecture 2, slide 35](lectures/lecture_2.md); also Week 1 (2027), slide 50 |
 | pull | A miss in units of its uncertainty: (yᵢ − f(xᵢ)) ÷ σᵢ. | [Lecture 7, slide 13](lectures/lecture_7.md); also [Lecture 9, slide 58](lectures/lecture_9.md), Week 7 (2027), slide 24, Week 10 (2027), slide 40 |
@@ -323,6 +329,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | record | One dataset in a portal's catalogue, with a stable address, licence, files and description. | [Lecture 2, slide 32](lectures/lecture_2.md) |
 | register | A cell inside the CPU that holds the number being worked on. | Week 2 (2027), slide 31 |
 | regular expression | A text with signs in it that describe many texts; regex for short. | [Lecture 4, slide 32](lectures/lecture_4.md) |
+| relative uncertainty | The ± divided by the value: 7.9 ÷ 299 852.4 = 0.003%. | Week 9 (2027), slide 19 |
 | remainder | What is left after every whole divisor is taken out: 387 = 1 × 256 + 131. | Week 3 (2027), slide 25; also Week 6 (2027), slide 24 |
 | remote | The same repository on another computer, such as GitHub; usually named origin. | [Lecture 6, slide 36](lectures/lecture_6.md); also Week 5 (2027), slide 22 |
 | repository | The project folder with its .git folder, which holds every commit. | [Lecture 6, slide 14](lectures/lecture_6.md); also Week 5 (2027), slide 13 |
@@ -342,6 +349,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | sample | The rows a table holds, of all there could be. | Week 8 (2027), slide 3 |
 | scan | Reading from the top until the item is found. | Week 6 (2027), slide 10 |
+| scatter | The spread of repeats about what is expected: of a count, of a point about a model. | Week 9 (2027), slide 13 |
 | scatter plot | Two columns as the two positions of one dot per row. | Week 7 (2027), slide 49 |
 | script | A file of commands, run from the top with one command. | [Lecture 1, slide 11](lectures/lecture_1.md); also [Lecture 5, slide 6](lectures/lecture_5.md), Week 3 (2027), slide 47 |
 | secant | A line through two points of a curve: its slope is the rise ÷ the run. | Week 10 (2027), slide 12 |
@@ -361,6 +369,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | significance | How many uncertainties the signal stands above zero: z for a yield. | Week 11 (2027), slide 17 |
 | significant digits | The digits from the first non-zero one; a ± keeps two: 0.0299096 → 0.030. | [Lecture 8, slide 67](lectures/lecture_8.md) |
 | Simpson's paradox | A relation that reverses when the table is split into groups. | Week 8 (2027), slide 54 |
+| simulation | Drawing random numbers by a stated rule many times, to see what the rule gives. | Week 9 (2027), slide 14 |
 | single quotes | Every sign between them reaches the program unchanged: the shell replaces nothing. | [Lecture 4, slide 37](lectures/lecture_4.md) |
 | small multiples | One panel per group, every panel with the same axes. | [Lecture 7, slide 62](lectures/lecture_7.md) |
 | sort | Putting values in order. | Week 6 (2027), slide 36 |
@@ -370,17 +379,19 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | SSH key | A pair of files: the public one given to GitHub, the private one kept on the laptop, so a push needs no password. | Week 5 (2027), slide 23 |
 | staging area | What the next commit will hold, added file by file with git add. | [Lecture 6, slide 12](lectures/lecture_6.md); also Week 5 (2027), slide 13 |
 | standard deviation | The root of the variance, in the unit of the values. | [Lecture 8, slide 19](lectures/lecture_8.md); also Week 8 (2027), slide 23 |
-| standard error | The standard deviation (typical distance from the mean) ÷ √N, for a mean of N values. | [Lecture 7, slide 48](lectures/lecture_7.md); also [Lecture 8, slide 55](lectures/lecture_8.md) |
+| standard error | How far a mean of N independent values typically lies from the long-run mean: s ÷ √N. | [Lecture 7, slide 48](lectures/lecture_7.md); also [Lecture 8, slide 55](lectures/lecture_8.md), Week 9 (2027), slide 36 |
 | standard error (stream) | Error messages, on their own stream: to the screen, or into a file with 2>. | [Lecture 4, slide 23](lectures/lecture_4.md); also Week 3 (2027), slide 21 |
 | standard input | What a program reads: the keyboard, a file given with <, or a pipe. | [Lecture 4, slide 24](lectures/lecture_4.md); also Week 3 (2027), slide 22 |
 | standard library | Modules that come with every Python, such as `math`, `json` and `csv`. | [Lecture 5, slide 49](lectures/lecture_5.md) |
 | standard output | What a program prints; > writes it into a file. | [Lecture 4, slide 23](lectures/lecture_4.md); also Week 3 (2027), slide 21 |
+| statistical uncertainty | The ± from the scatter of repeats; it shrinks as 1 ÷ √N. | Week 9 (2027), slide 48 |
 | step size | η: how far one step of gradient descent goes; too large and the steps overshoot. | Week 10 (2027), slide 19 |
 | step size η | How far one step of gradient descent goes; too large and the steps overshoot and fly off. | [Lecture 9, slide 41](lectures/lecture_9.md) |
 | storage | A disk or SSD: keeps files when the power is off, slower than memory. | Week 2 (2027), slide 25 |
 | `str` | Text in quotes: a row of characters with positions counted from 0. | [Lecture 5, slide 9](lectures/lecture_5.md) |
 | sum sign Σ | Adds the term after it, once for each $i$: $\sum_{i=1}^{N} x_i = x_1 + x_2 + \dots + x_N$. | [Lecture 8, slide 16](lectures/lecture_8.md) |
-| systematic error | An error shared by many points, such as a sensor shift; χ² cannot see it. The statistical uncertainty is the ± from the scatter of the points, the one a fit gives. | [Lecture 9, slide 72](lectures/lecture_9.md) |
+| systematic error | An offset shared by all measurements. | [Lecture 9, slide 72](lectures/lecture_9.md); also Week 9 (2027), slide 48 |
+| systematic uncertainty | The ± of an error shared by all repeats, such as a shifted scale; more repeats do not shrink it. | Week 9 (2027), slide 48 |
 
 ## T
 
@@ -408,6 +419,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
+| uncertainty | The ± of a result. | Week 9 (2027), slide 15 |
 | Unicode | The table that gives every character of every script a number: its code point. | [Lecture 3, slide 38](lectures/lecture_3.md) |
 | unit | What a number counts in: °C, tenths of °C, ppm, bytes. | Week 1 (2027), slide 28 |
 | untracked | A file Git sees and has no version of. | Week 5 (2027), slide 14 |
@@ -430,6 +442,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Term | Meaning | First on |
 | --- | --- | --- |
 | weighted mean | Each value counted as often as its weight says: the group means, each times its rows, ÷ all rows. | Week 8 (2027), slide 55 |
+| width | σ of a curve. | Week 9 (2027), slide 25 |
 | working directory | The folder the shell is in; pwd prints it, and relative paths start there. | [Lecture 3, slide 54](lectures/lecture_3.md); also Week 3 (2027), slide 9 |
 | working folder | The project's files as they are edited and saved. | [Lecture 6, slide 12](lectures/lecture_6.md); also Week 5 (2027), slide 13 |
 
@@ -449,6 +462,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
+| z | A distance counted in uncertainties: (value − reference) ÷ uncertainty. | Week 9 (2027), slide 22 |
 | $z$ | The distance of a value from the mean in units of $s$: $z = (x - \bar{x})/s$. | [Lecture 8, slide 43](lectures/lecture_8.md) |
 
 ## Δ

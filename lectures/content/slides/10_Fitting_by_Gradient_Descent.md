@@ -43,7 +43,7 @@ hideInToc: true
 class: fill
 ---
 
-# Slopes of the Vilnius Yearly Means from Three Start **Years**
+# The Vilnius Slope Depends on the Start **Year**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -1086,7 +1086,7 @@ class: demo
 
 <div class="note-text">One standard error of the slope, σ<sub>a</sub>, raises χ² by 1: from 8.00 to 9.00. â = +1.05 ± 0.80 °C per decade.</div>
 
-<SlopeChi2 src="p10_yearly_means" :sigma-i="0.7236" :x0="2015" class="fig-fill mt-sm" />
+<SlopeChi2 src="p10_yearly_means" :x0="2015" class="fig-fill mt-sm" />
 
 <!--
 **Do:** "best": +1.05, χ² = 8.00. Drag to each side: the line tilts around the mean point. "−1σ_a", "+1σ_a": +0.26 and +1.85, χ² = 9.00. "no trend": 9.74, 1.3 standard errors from the best.
@@ -1182,7 +1182,7 @@ class: demo
 
 <div class="note-text">A polynomial of degree 2 adds c x² to the line, degree 3 adds a term in x³. Degree 9: ten parameters for ten points.</div>
 
-<PolyDegree src="p10_yearly_means" :degree="1" :sigma-i="0.7236" class="fig-fill mt-sm" />
+<PolyDegree src="p10_yearly_means" :degree="1" class="fig-fill mt-sm" />
 
 <!--
 **Do:** degree 1: χ² = 8.00, 2025: 8.61 °C. Then degree 9 at once: χ² = 0, 2025: 211 °C.
@@ -1209,11 +1209,20 @@ hideInToc: true
 
 # The Data: Eight Planets, Distance and **Period**
 
-<div class="grid-side gap-md mt-sm">
-
 <DataCard id="nasa-planets" deck="p10" />
 
-<div class="card card-primary pad-compact table-compact">
+<!--
+**Say:** NASA's planetary fact sheet: one row per planet, the distance from the Sun and the time of one turn.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Distance and Period of the Eight **Planets**
+
+<div class="card card-primary pad-compact table-compact mt-sm">
 
 | Planet | Distance (10⁶ km) | Period (days) |
 |--|--|--|
@@ -1228,11 +1237,9 @@ hideInToc: true
 
 </div>
 
-</div>
-
 <!--
 **Say:** the whole data set is on the slide. Distance is the semimajor axis, the mean distance from the Sun; the period is the sidereal one, a full turn against the stars.
-(~2 min)
+(~1 min)
 -->
 
 ---
@@ -1366,7 +1373,7 @@ class: demo
 
 # χ² of a Trial **Line**
 
-<FitLine src="p10_yearly_means" slope-first :x0="2015" :sigma-i="0.7236" class="fig-fill mt-sm" />
+<FitLine src="p10_yearly_means" slope-first :x0="2015" class="fig-fill mt-sm" />
 
 ---
 hideInToc: true
@@ -1375,7 +1382,7 @@ class: demo
 
 # χ² over Slope and Intercept: One Lowest **Point**
 
-<Chi2Valley src="p10_yearly_means" :sigma-i="0.7236" class="fig-fill mt-sm" />
+<Chi2Valley src="p10_yearly_means" class="fig-fill mt-sm" />
 
 ---
 hideInToc: true
