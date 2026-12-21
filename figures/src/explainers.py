@@ -20,7 +20,8 @@ title: the slide has it. Numbers are written as the slides write them
 
 Built: error_bar, gaussian_areas, derivative_as_slope, miss_and_pull,
 surface_two_parameters (the five of P10), log_axis (P2), bin_and_density,
-box_whiskers with box_numbers (P7). The others are stubs with their
+box_whiskers with box_numbers (P7), fit_components_and_tail with
+count_points, pull_panel and tail_area (P11). The others are stubs with their
 signature and what they are to draw; the week named in each builds it.
 """
 import math
@@ -837,18 +838,253 @@ def box_whiskers(values, *, xlabel, unit="", whisker=1.5, size=WIDE, counts=None
     return fig
 
 
-def fit_components_and_tail(edges, counts, components, *, xlabel, unit, tail=None,
-                            pulls=True, size=WIDE):
-    """STUB (P11 "A Signal on a Background"): a fit drawn with its components,
-    and a tail area.
+# ---- a fit with its components, its pulls, and a tail area -----------------------------
 
-    To draw, left: the counts with their √n bars, the fitted sum as a line
-    and each of `components` ({name: function of x}) under it (the
-    background dashed, the signal filled), the pulls below when `pulls`.
-    Right, with tail = (distribution, observed): the distribution of the
-    test quantity with the area beyond the observed value shaded and named
-    as the p-value. Shares the pull panel with miss_and_pull(part="pulls")."""
-    raise NotImplementedError("explainers.fit_components_and_tail: built with P11")
+SIGNAL = style.C1       # the peak: the part of a model that is the signal
+BACKGROUND = style.C2   # what is under the peak, and a count of background alone
+SUM = style.C4          # the model: background + signal
+MARKED = style.C3       # the one bin, miss or pull a slide reads out
+
+
+def count_points(ax, x, n, *, colour=DATA, ms=3.6, label=None, zorder=6):
+    """Counts as a paper draws them: a point per bin with its bar of ± √n.
+    A bin with no count gets no point."""
+    x, n = np.asarray(x, float), np.asarray(n, float)
+    on = n > 0
+    return ax.errorbar(x[on], n[on], yerr=np.sqrt(n[on]), fmt="o", color=colour, ms=ms,
+                       elinewidth=1.1, capsize=0, zorder=zorder, label=label)
+
+
+def pull_panel(ax, x, z=None, *, mark=None, label="pull", reach=3.6, mark_side="right"):
+    """The panel under a fit: the pull of every bin, (count − model) ÷ √count,
+    as a stick with a dot, over the band of ± 1 and dashed lines at ± 2.
+    z=None draws the empty panel (a state of a slide before the fit is
+    shown). mark: the index of the bin whose pull is drawn in the marked
+    colour and written out."""
+    ax.axhspan(-1, 1, color=REF, alpha=0.22, lw=0)
+    for v in (-2, 2):
+        ax.axhline(v, color=REF, lw=0.8, ls=(0, (4, 3)))
+    ax.axhline(0, color=DATA, lw=0.8, zorder=2)
+    if z is not None:
+        x, z = np.asarray(x, float), np.asarray(z, float)
+        ax.vlines(x, 0, z, color=DATA, lw=1.2, zorder=3)
+        ax.plot(x, z, "o", color=DATA, ms=3.0, zorder=4)
+        if mark is not None:
+            ax.vlines(x[mark], 0, z[mark], color=MARKED, lw=2.0, zorder=5)
+            ax.plot(x[mark], z[mark], "o", color=MARKED, ms=4.5, zorder=6)
+            right = mark_side == "right"
+            ax.annotate(style.signed(z[mark], 2), xy=(x[mark], z[mark]),
+                        xytext=(6 if right else -6, -1), textcoords="offset points",
+                        color=MARKED, fontsize=11.5, ha="left" if right else "right", va="center")
+    ax.set_ylim(-reach, reach)
+    ax.set_yticks([-2, 0, 2])
+    ax.yaxis.set_minor_locator(plt.MultipleLocator(1))
+    ax.set_ylabel(label)
+
+
+def tail_area(mu, sigma, observed, *, xlabel, ylabel, zlabel="$z$", area_label="tail area $p$",
+              observed_label=None, centre_label=None, reach=4.2, inset=None, ax=None, size=WIDE):
+    """The tail area beyond an observed value: the Gaussian of centre mu and
+    width sigma (what the quantity does when nothing is there), the area
+    from `observed` upward filled and named, and a second scale on the upper
+    side of the frame, z = (value − mu) ÷ sigma. observed_label: the text at
+    the observed value; centre_label: the text at the centre. inset =
+    [left, bottom, width, height] (axes fractions): the tail drawn again,
+    enlarged, with the area named there (a tail beyond two widths is a
+    sliver at the scale of the whole curve)."""
+    if ax is None:
+        fig, ax = plt.subplots(figsize=size)
+    else:
+        fig = ax.figure
+    lo, hi = mu - reach * sigma, mu + reach * sigma
+    t = np.linspace(lo, hi, 600)
+    pdf = np.exp(-(t - mu) ** 2 / (2 * sigma ** 2)) / (sigma * math.sqrt(2 * math.pi))
+    top = pdf.max()
+    ax.fill_between(t, pdf, color=BACKGROUND, alpha=0.12, lw=0)
+    beyond = t >= observed
+    ax.fill_between(t[beyond], pdf[beyond], color=BACKGROUND, alpha=0.85, lw=0, zorder=3)
+    ax.plot(t, pdf, color=BACKGROUND, lw=2, zorder=4)
+    at = float(np.exp(-(observed - mu) ** 2 / (2 * sigma ** 2)) / (sigma * math.sqrt(2 * math.pi)))
+    ax.plot([observed, observed], [0, 0.30 * top], color=DATA, lw=1.2, zorder=5)
+    if observed_label:
+        ax.text(observed + 0.14 * sigma, 0.30 * top, observed_label, color=DATA,
+                fontsize=TEXT_PT, ha="left", va="top", linespacing=1.3)
+    if inset is None:
+        ax.annotate(area_label, xy=(observed + 0.28 * sigma, 0.45 * at),
+                    xytext=(observed + 0.75 * sigma, 0.24 * top), color=BACKGROUND,
+                    fontsize=TEXT_PT, ha="left", va="bottom",
+                    arrowprops=dict(arrowstyle="-", color=BACKGROUND, lw=1.0, shrinkA=2,
+                                    shrinkB=1))
+    else:
+        x0, x1, y1 = observed - 0.35 * sigma, hi, 1.45 * at
+        ins = ax.inset_axes(inset)
+        ins.set(xlim=(x0, x1), ylim=(0, y1))
+        near = t >= x0
+        ins.fill_between(t[near], pdf[near], color=BACKGROUND, alpha=0.12, lw=0)
+        ins.fill_between(t[beyond], pdf[beyond], color=BACKGROUND, alpha=0.85, lw=0, zorder=3)
+        ins.plot(t[near], pdf[near], color=BACKGROUND, lw=2, zorder=4)
+        ins.plot([observed, observed], [0, y1], color=DATA, lw=1.2, zorder=5)
+        ins.text(observed + 0.42 * (x1 - observed), 0.62 * y1, area_label, color=BACKGROUND,
+                 fontsize=TEXT_PT + 1, ha="center", va="center")
+        ins.set_xticks([])
+        ins.set_yticks([])
+        ax.add_patch(plt.Rectangle((x0, 0), x1 - x0, y1, fc="none", ec=REF, lw=0.8, zorder=6,
+                                   clip_on=False))
+        for corner_in, corner_out in (((0, 0), (x0, y1)), ((1, 0), (x1, y1))):
+            ax.add_artist(mpatches.ConnectionPatch(xyA=corner_out, coordsA=ax.transData,
+                                                   xyB=corner_in, coordsB=ins.transAxes,
+                                                   color=REF, lw=0.8, zorder=1))
+    ax.plot([mu, mu], [0, top], color=REF, lw=1.0, ls="--", zorder=1)
+    if centre_label:
+        ax.text(mu, 1.03 * top, centre_label, color=style.FG2, fontsize=11.5, ha="center",
+                va="bottom")
+    ax.set(xlabel=xlabel, ylabel=ylabel, xlim=(lo, hi), ylim=(0, 1.18 * top))
+    ax.tick_params(axis="x", which="both", top=False)
+    upper = ax.secondary_xaxis("top", functions=(lambda v: (v - mu) / sigma,
+                                                 lambda z: mu + z * sigma))
+    upper.set_xticks(range(-int(reach), int(reach) + 1),
+                     [style.thousands(k) for k in range(-int(reach), int(reach) + 1)])
+    upper.minorticks_off()
+    upper.set_xlabel(zlabel)
+    return fig
+
+
+def fit_components_and_tail(edges, counts, components=None, *, xlabel, ylabel, layers=2,
+                            pulls=True, show_pulls=True, mark=None, tail=None, xlim=None,
+                            ylim=None, pull_reach=3.6, data_label=r"data, ± $\sqrt{n}$",
+                            sum_label="background + peak", legend="upper left", ms=3.6,
+                            axes=None, size=WIDE):
+    """A fit drawn with its components (P11 "A Signal on a Background"), and
+    a tail area.
+
+    The counts in the bins of `edges` as points with their bars of ± √n.
+    components: [(name, function of x, role), ...], role "background" or
+    "signal"; the model is their sum, evaluated at the bin centres as the
+    fit does. The background is a dashed line, the signal the filled area
+    that stands on it, the sum a line through the points. `layers` builds
+    the drawing up on one canvas: 0 the counts alone, 1 with the background,
+    2 with the signal and the sum; limits, labels and frame are the same in
+    every state, so nothing moves between them.
+
+    pulls: the panel of pulls under the fit (pull_panel); show_pulls=False
+    keeps the panel empty (a state before the fit is shown). mark =
+    dict(bin=k, zoom=(x0, x1, y0, y1), inset=[left, bottom, width, height]):
+    bin k is read out: at the bin the background's and the signal's share
+    as two thick strokes, in an inset the counts of zoom enlarged with the
+    model and the miss of bin k written, and its pull written in the panel.
+    tail = dict(mu=, sigma=, observed=, xlabel=, ylabel=, ...): a second
+    axes on the right with tail_area(**tail). axes = (top, low): draw into
+    these axes (two fits side by side). The figure keeps what it drew as
+    fig._course_fit = dict(top, low, model, pulls).
+
+    (The stub had components as {name: function} and `unit`; the role of a
+    component decides how it is drawn, and the unit is in the axis labels
+    the deck passes.)
+    """
+    edges, n = np.asarray(edges, float), np.asarray(counts, float)
+    x = 0.5 * (edges[:-1] + edges[1:])
+    low = right = None
+    if axes is not None:
+        top, low = axes
+        fig = top.figure
+    else:
+        fig = plt.figure(figsize=size)
+        outer = fig.add_gridspec(1, 2, width_ratios=(1.7, 1)) if tail else fig.add_gridspec(1, 1)
+        if pulls:
+            inner = outer[0].subgridspec(2, 1, height_ratios=(3.0, 1), hspace=0.06)
+            top = fig.add_subplot(inner[0])
+            low = fig.add_subplot(inner[1], sharex=top)
+        else:
+            top = fig.add_subplot(outer[0])
+        if tail:
+            right = fig.add_subplot(outer[1])
+    lo, hi = xlim or (edges[0], edges[-1])
+    count_points(top, x, n, label=data_label, ms=ms)
+    model = z = None
+    handles = {}
+    if components:
+        xs = np.linspace(lo, hi, 500)
+
+        def total(role, v):
+            parts = [np.asarray(f(v), float) * np.ones_like(v) for _, f, r in components if r == role]
+            return sum(parts) if parts else np.zeros_like(v)
+
+        model = total("background", x) + total("signal", x)
+        z = (n - model) / np.sqrt(np.maximum(n, 1))
+        names = {r: nm for nm, _, r in components}
+        if layers >= 1:
+            b = total("background", xs)
+            top.fill_between(xs, b, color=BACKGROUND, alpha=0.10, lw=0, zorder=1)
+            handles["background"], = top.plot(xs, b, color=BACKGROUND, lw=1.8, ls=(0, (5, 2.5)),
+                                              zorder=5, label=names["background"])
+        if layers >= 2:
+            b, s = total("background", xs), total("signal", xs)
+            handles["signal"] = top.fill_between(xs, b, b + s, color=SIGNAL, alpha=0.32, lw=0,
+                                                 zorder=2, label=names["signal"])
+            handles["sum"], = top.plot(xs, b + s, color=SUM, lw=2.0, zorder=4, label=sum_label)
+    if mark is not None and model is not None:
+        k = mark["bin"]
+        bk = float(total("background", x[k:k + 1])[0])
+        top.plot([x[k], x[k]], [0, bk], color=BACKGROUND, lw=3.2, zorder=5, solid_capstyle="butt")
+        top.plot([x[k], x[k]], [bk, model[k]], color=SIGNAL, lw=3.2, zorder=5,
+                 solid_capstyle="butt")
+        x0, x1, y0, y1 = mark["zoom"]
+        ins = top.inset_axes(mark["inset"])
+        ins.set(xlim=(x0, x1), ylim=(y0, y1))
+        inside = (x > x0) & (x < x1)
+        xi = np.linspace(x0, x1, 100)
+        ins.plot(xi, total("background", xi) + total("signal", xi), color=SUM, lw=2.0, zorder=3)
+        count_points(ins, x[inside], n[inside], ms=4.5)
+        ins.plot([x[k], x[k]], [model[k], n[k]], color=MARKED, lw=2.6, zorder=5,
+                 solid_capstyle="butt")
+        ins.plot(x[k], model[k], "o", ms=5.5, mfc=style.BG, mec=SUM, mew=1.6, zorder=7)
+        dec = mark.get("decimals", 1)
+        step = edges[1] - edges[0]
+        ins.text(x[k] + 0.13 * step, n[k], style.thousands(n[k]), color=DATA, fontsize=11,
+                 ha="left", va="center")
+        ins.text(x[k] - 0.1 * step, model[k] - 0.05 * (y1 - y0),
+                 f"{sum_label} {style.thousands(model[k], dec)}", color=SUM, fontsize=11,
+                 ha="left", va="top")
+        ins.text(x[k] - 0.13 * step, (model[k] + n[k]) / 2,
+                 "miss\n" + style.signed(n[k] - model[k], dec), color=MARKED, fontsize=11,
+                 ha="right", va="center", linespacing=1.2)
+        ins.tick_params(labelsize=style.TICK_PT, which="both", top=False, right=False)
+        ins.set_xticks([edges[k], edges[k + 1]])
+        ins.xaxis.set_minor_locator(plt.NullLocator())
+        ins.yaxis.set_major_locator(plt.MaxNLocator(3))
+        ins.yaxis.set_major_formatter(style.ThousandsFormatter())
+        top.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fc="none", ec=REF, lw=0.8,
+                                    zorder=7))
+        for corner_in, corner_out in (((0, 0), (x1, y0)), ((0, 1), (x1, y1))):
+            top.add_artist(mpatches.ConnectionPatch(xyA=corner_out, coordsA=top.transData,
+                                                    xyB=corner_in, coordsB=ins.transAxes,
+                                                    color=REF, lw=0.8, zorder=1))
+        fig._course_inset = ins
+    top.set_xlim(lo, hi)
+    top.set_ylabel(ylabel)
+    if ylim:
+        top.set_ylim(*ylim)
+    top.yaxis.set_major_formatter(style.ThousandsFormatter())
+    if legend:
+        # in the order the layers come, so an entry keeps its place from state to state
+        order = [h for h in (handles.get("background"), handles.get("signal"),
+                             handles.get("sum")) if h is not None]
+        data_handle = top.get_legend_handles_labels()[0][-1]
+        hs = [data_handle, *order]
+        top.legend(hs, [h.get_label() for h in hs], loc=legend, fontsize=11,
+                   handlelength=1.7, labelspacing=0.35)
+    if low is not None:
+        top.tick_params(axis="x", labelbottom=False)
+        pull_panel(low, x, z if (show_pulls and layers >= 2) else None,
+                   mark=None if mark is None else mark["bin"], reach=pull_reach)
+        low.set_xlabel(xlabel)
+        fig.align_ylabels((top, low))
+    else:
+        top.set_xlabel(xlabel)
+    if right is not None:
+        tail_area(ax=right, **tail)
+    fig._course_fit = dict(top=top, low=low, model=model, pulls=z)
+    return fig
 
 
 def two_by_two(counts, *, rows, columns, highlight=None, size=SIDE):
