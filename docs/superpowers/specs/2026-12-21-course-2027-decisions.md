@@ -49,7 +49,8 @@ change. Newest at the bottom.
 - **Glossary sources of 2027 decks** live in `lectures/content/glossary/2027/NN.md`
   (deck numbers collide between editions).
 - **Workbook pages** `lecture_N.md` and `seminar_NN.md` are rewritten in
-  place for 2027; the 2026 pages are kept under `lectures/workbook/docs/2026/`.
+  place for 2027; the 2026 pages stay on `main` and in the history (no
+  copies: their image links are relative).
 - **Machine checks** are real runs: the student's prompt, the file, three
   new chats of a chat assistant that runs Python (three subagents given
   only the prompt and the file). The slide names the tool by kind, never a

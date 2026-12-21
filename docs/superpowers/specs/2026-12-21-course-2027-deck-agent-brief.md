@@ -28,7 +28,7 @@ says how, and where the files go.
 | Deck | `lectures/content/slides/NN_<Title_With_Underscores>.md` (the brief names it) |
 | Manifest entry | `lectures/content/decks.json`, form of the contract section 6, `"draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027` (+ `"split"` where the brief says) |
 | Glossary source | `lectures/content/glossary/2027/NN.md`, `\| Term \| Meaning \| First on \|`, Meaning left empty (filled from `terms.json`), First on = the exact `# ` title |
-| Lecture page | `lectures/workbook/docs/lectures/lecture_N.md` (N without a leading zero), rewritten; the 2026 page is kept under `docs/2026/` by the branch owner |
+| Lecture page | `lectures/workbook/docs/lectures/lecture_N.md` (N without a leading zero), rewritten in place (the 2026 page stays on `main` and in the history); add or rename its nav line in `lectures/workbook/mkdocs.yml` |
 | Seminar page | `lectures/workbook/docs/seminars/seminar_NN.md`, rewritten or new, `<!-- ~120 min -->` (or the split's minutes) |
 | Data | `lectures/content/data2027/pNN*.json` from `figures/src/data2027/pNN_*.py` (already committed; fix the script if a source changed, rerun with `~/micromamba/envs/figures/bin/python -I`) |
 | Static figures | not yours: list each `viz_pNN_<name>.svg` the deck uses, with what it shows and its numbers, in your report; reference them as `/figures/viz_pNN_<name>.svg` |
