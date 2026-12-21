@@ -1,0 +1,481 @@
+{
+ "codec": "Python cp1257",
+ "upper_half": {
+  "80": {
+   "char": "€",
+   "codepoint": "U+20AC"
+  },
+  "81": null,
+  "82": {
+   "char": "‚",
+   "codepoint": "U+201A"
+  },
+  "83": null,
+  "84": {
+   "char": "„",
+   "codepoint": "U+201E"
+  },
+  "85": {
+   "char": "…",
+   "codepoint": "U+2026"
+  },
+  "86": {
+   "char": "†",
+   "codepoint": "U+2020"
+  },
+  "87": {
+   "char": "‡",
+   "codepoint": "U+2021"
+  },
+  "88": null,
+  "89": {
+   "char": "‰",
+   "codepoint": "U+2030"
+  },
+  "8A": null,
+  "8B": {
+   "char": "‹",
+   "codepoint": "U+2039"
+  },
+  "8C": null,
+  "8D": {
+   "char": "¨",
+   "codepoint": "U+00A8"
+  },
+  "8E": {
+   "char": "ˇ",
+   "codepoint": "U+02C7"
+  },
+  "8F": {
+   "char": "¸",
+   "codepoint": "U+00B8"
+  },
+  "90": null,
+  "91": {
+   "char": "‘",
+   "codepoint": "U+2018"
+  },
+  "92": {
+   "char": "’",
+   "codepoint": "U+2019"
+  },
+  "93": {
+   "char": "“",
+   "codepoint": "U+201C"
+  },
+  "94": {
+   "char": "”",
+   "codepoint": "U+201D"
+  },
+  "95": {
+   "char": "•",
+   "codepoint": "U+2022"
+  },
+  "96": {
+   "char": "–",
+   "codepoint": "U+2013"
+  },
+  "97": {
+   "char": "—",
+   "codepoint": "U+2014"
+  },
+  "98": null,
+  "99": {
+   "char": "™",
+   "codepoint": "U+2122"
+  },
+  "9A": null,
+  "9B": {
+   "char": "›",
+   "codepoint": "U+203A"
+  },
+  "9C": null,
+  "9D": {
+   "char": "¯",
+   "codepoint": "U+00AF"
+  },
+  "9E": {
+   "char": "˛",
+   "codepoint": "U+02DB"
+  },
+  "9F": null,
+  "A0": {
+   "char": " ",
+   "codepoint": "U+00A0"
+  },
+  "A1": null,
+  "A2": {
+   "char": "¢",
+   "codepoint": "U+00A2"
+  },
+  "A3": {
+   "char": "£",
+   "codepoint": "U+00A3"
+  },
+  "A4": {
+   "char": "¤",
+   "codepoint": "U+00A4"
+  },
+  "A5": null,
+  "A6": {
+   "char": "¦",
+   "codepoint": "U+00A6"
+  },
+  "A7": {
+   "char": "§",
+   "codepoint": "U+00A7"
+  },
+  "A8": {
+   "char": "Ø",
+   "codepoint": "U+00D8"
+  },
+  "A9": {
+   "char": "©",
+   "codepoint": "U+00A9"
+  },
+  "AA": {
+   "char": "Ŗ",
+   "codepoint": "U+0156"
+  },
+  "AB": {
+   "char": "«",
+   "codepoint": "U+00AB"
+  },
+  "AC": {
+   "char": "¬",
+   "codepoint": "U+00AC"
+  },
+  "AD": {
+   "char": "­",
+   "codepoint": "U+00AD"
+  },
+  "AE": {
+   "char": "®",
+   "codepoint": "U+00AE"
+  },
+  "AF": {
+   "char": "Æ",
+   "codepoint": "U+00C6"
+  },
+  "B0": {
+   "char": "°",
+   "codepoint": "U+00B0"
+  },
+  "B1": {
+   "char": "±",
+   "codepoint": "U+00B1"
+  },
+  "B2": {
+   "char": "²",
+   "codepoint": "U+00B2"
+  },
+  "B3": {
+   "char": "³",
+   "codepoint": "U+00B3"
+  },
+  "B4": {
+   "char": "´",
+   "codepoint": "U+00B4"
+  },
+  "B5": {
+   "char": "µ",
+   "codepoint": "U+00B5"
+  },
+  "B6": {
+   "char": "¶",
+   "codepoint": "U+00B6"
+  },
+  "B7": {
+   "char": "·",
+   "codepoint": "U+00B7"
+  },
+  "B8": {
+   "char": "ø",
+   "codepoint": "U+00F8"
+  },
+  "B9": {
+   "char": "¹",
+   "codepoint": "U+00B9"
+  },
+  "BA": {
+   "char": "ŗ",
+   "codepoint": "U+0157"
+  },
+  "BB": {
+   "char": "»",
+   "codepoint": "U+00BB"
+  },
+  "BC": {
+   "char": "¼",
+   "codepoint": "U+00BC"
+  },
+  "BD": {
+   "char": "½",
+   "codepoint": "U+00BD"
+  },
+  "BE": {
+   "char": "¾",
+   "codepoint": "U+00BE"
+  },
+  "BF": {
+   "char": "æ",
+   "codepoint": "U+00E6"
+  },
+  "C0": {
+   "char": "Ą",
+   "codepoint": "U+0104"
+  },
+  "C1": {
+   "char": "Į",
+   "codepoint": "U+012E"
+  },
+  "C2": {
+   "char": "Ā",
+   "codepoint": "U+0100"
+  },
+  "C3": {
+   "char": "Ć",
+   "codepoint": "U+0106"
+  },
+  "C4": {
+   "char": "Ä",
+   "codepoint": "U+00C4"
+  },
+  "C5": {
+   "char": "Å",
+   "codepoint": "U+00C5"
+  },
+  "C6": {
+   "char": "Ę",
+   "codepoint": "U+0118"
+  },
+  "C7": {
+   "char": "Ē",
+   "codepoint": "U+0112"
+  },
+  "C8": {
+   "char": "Č",
+   "codepoint": "U+010C"
+  },
+  "C9": {
+   "char": "É",
+   "codepoint": "U+00C9"
+  },
+  "CA": {
+   "char": "Ź",
+   "codepoint": "U+0179"
+  },
+  "CB": {
+   "char": "Ė",
+   "codepoint": "U+0116"
+  },
+  "CC": {
+   "char": "Ģ",
+   "codepoint": "U+0122"
+  },
+  "CD": {
+   "char": "Ķ",
+   "codepoint": "U+0136"
+  },
+  "CE": {
+   "char": "Ī",
+   "codepoint": "U+012A"
+  },
+  "CF": {
+   "char": "Ļ",
+   "codepoint": "U+013B"
+  },
+  "D0": {
+   "char": "Š",
+   "codepoint": "U+0160"
+  },
+  "D1": {
+   "char": "Ń",
+   "codepoint": "U+0143"
+  },
+  "D2": {
+   "char": "Ņ",
+   "codepoint": "U+0145"
+  },
+  "D3": {
+   "char": "Ó",
+   "codepoint": "U+00D3"
+  },
+  "D4": {
+   "char": "Ō",
+   "codepoint": "U+014C"
+  },
+  "D5": {
+   "char": "Õ",
+   "codepoint": "U+00D5"
+  },
+  "D6": {
+   "char": "Ö",
+   "codepoint": "U+00D6"
+  },
+  "D7": {
+   "char": "×",
+   "codepoint": "U+00D7"
+  },
+  "D8": {
+   "char": "Ų",
+   "codepoint": "U+0172"
+  },
+  "D9": {
+   "char": "Ł",
+   "codepoint": "U+0141"
+  },
+  "DA": {
+   "char": "Ś",
+   "codepoint": "U+015A"
+  },
+  "DB": {
+   "char": "Ū",
+   "codepoint": "U+016A"
+  },
+  "DC": {
+   "char": "Ü",
+   "codepoint": "U+00DC"
+  },
+  "DD": {
+   "char": "Ż",
+   "codepoint": "U+017B"
+  },
+  "DE": {
+   "char": "Ž",
+   "codepoint": "U+017D"
+  },
+  "DF": {
+   "char": "ß",
+   "codepoint": "U+00DF"
+  },
+  "E0": {
+   "char": "ą",
+   "codepoint": "U+0105"
+  },
+  "E1": {
+   "char": "į",
+   "codepoint": "U+012F"
+  },
+  "E2": {
+   "char": "ā",
+   "codepoint": "U+0101"
+  },
+  "E3": {
+   "char": "ć",
+   "codepoint": "U+0107"
+  },
+  "E4": {
+   "char": "ä",
+   "codepoint": "U+00E4"
+  },
+  "E5": {
+   "char": "å",
+   "codepoint": "U+00E5"
+  },
+  "E6": {
+   "char": "ę",
+   "codepoint": "U+0119"
+  },
+  "E7": {
+   "char": "ē",
+   "codepoint": "U+0113"
+  },
+  "E8": {
+   "char": "č",
+   "codepoint": "U+010D"
+  },
+  "E9": {
+   "char": "é",
+   "codepoint": "U+00E9"
+  },
+  "EA": {
+   "char": "ź",
+   "codepoint": "U+017A"
+  },
+  "EB": {
+   "char": "ė",
+   "codepoint": "U+0117"
+  },
+  "EC": {
+   "char": "ģ",
+   "codepoint": "U+0123"
+  },
+  "ED": {
+   "char": "ķ",
+   "codepoint": "U+0137"
+  },
+  "EE": {
+   "char": "ī",
+   "codepoint": "U+012B"
+  },
+  "EF": {
+   "char": "ļ",
+   "codepoint": "U+013C"
+  },
+  "F0": {
+   "char": "š",
+   "codepoint": "U+0161"
+  },
+  "F1": {
+   "char": "ń",
+   "codepoint": "U+0144"
+  },
+  "F2": {
+   "char": "ņ",
+   "codepoint": "U+0146"
+  },
+  "F3": {
+   "char": "ó",
+   "codepoint": "U+00F3"
+  },
+  "F4": {
+   "char": "ō",
+   "codepoint": "U+014D"
+  },
+  "F5": {
+   "char": "õ",
+   "codepoint": "U+00F5"
+  },
+  "F6": {
+   "char": "ö",
+   "codepoint": "U+00F6"
+  },
+  "F7": {
+   "char": "÷",
+   "codepoint": "U+00F7"
+  },
+  "F8": {
+   "char": "ų",
+   "codepoint": "U+0173"
+  },
+  "F9": {
+   "char": "ł",
+   "codepoint": "U+0142"
+  },
+  "FA": {
+   "char": "ś",
+   "codepoint": "U+015B"
+  },
+  "FB": {
+   "char": "ū",
+   "codepoint": "U+016B"
+  },
+  "FC": {
+   "char": "ü",
+   "codepoint": "U+00FC"
+  },
+  "FD": {
+   "char": "ż",
+   "codepoint": "U+017C"
+  },
+  "FE": {
+   "char": "ž",
+   "codepoint": "U+017E"
+  },
+  "FF": {
+   "char": "˙",
+   "codepoint": "U+02D9"
+  }
+ }
+}
