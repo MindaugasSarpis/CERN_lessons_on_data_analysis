@@ -901,14 +901,30 @@
   line-height: 1.3;
 }
 
-/* A slide with a planned live moment (frontmatter `class: live`): a corner
-   tag in the style of the cover's corner labels, so the presenter sees on
-   the slide itself that its steps are done on the laptop now; the
-   speaker note's **Live:** line says what. Absolutely positioned: adds no
-   layout height. */
-.slidev-layout.live { position: relative; }
-.slidev-layout.live::after {
-  content: "Live demo";
+/* Corner tags (the kit contract, docs/superpowers/specs/2026-12-21-course-2027-kit-contract.md,
+   section 2): one tag at the bottom right says what kind of slide this is,
+   in the style of the cover's corner labels. Set by the slide's frontmatter
+   class (`class: demo`, `room`, `live`, `cern`) or by the slide form on it
+   (<QuickCheck>, <MachineCheck> add `quick-check`, `machine-check` to their
+   slide). A slide carries at most one tag. Absolutely positioned: a tag adds
+   no layout height.
+
+     demo   an interactive demo; the note's **Do:** line gives the presses
+     room   an activity with the room
+     live   the lecturer types in a terminal; the note's **Live:** line says what
+     cern   where the idea is used at CERN */
+.slidev-layout.demo,
+.slidev-layout.room,
+.slidev-layout.live,
+.slidev-layout.cern,
+.slidev-layout.quick-check,
+.slidev-layout.machine-check { position: relative; }
+.slidev-layout.demo::after,
+.slidev-layout.room::after,
+.slidev-layout.live::after,
+.slidev-layout.cern::after,
+.slidev-layout.quick-check::after,
+.slidev-layout.machine-check::after {
   position: absolute;
   right: 4rem;
   bottom: 0.3rem;
@@ -921,4 +937,21 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   pointer-events: none;
+}
+.slidev-layout.demo::after { content: "Demo"; }
+.slidev-layout.room::after { content: "With the room"; }
+.slidev-layout.live::after { content: "Live"; }
+.slidev-layout.cern::after { content: "CERN"; }
+.slidev-layout.quick-check::after { content: "Quick check"; }
+.slidev-layout.machine-check::after { content: "Machine check"; }
+
+/* A demo slide is a fill slide: the demo (`fig-fill`) takes the height left
+   under the title and the caption, as a figure does on `class: fill`. */
+.slidev-layout.demo {
+  display: flex;
+  flex-direction: column;
+}
+.slidev-layout.demo > .fig-fill {
+  flex: 1 1 0;
+  min-height: 0;
 }
