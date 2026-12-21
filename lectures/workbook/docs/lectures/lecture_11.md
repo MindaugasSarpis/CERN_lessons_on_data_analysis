@@ -23,8 +23,8 @@ axis); [Describing Data and Probability](lecture_8.md) (twenty looks);
 statistical against systematic); [Fitting by Gradient
 Descent](lecture_10.md) (the miss, the pull, χ², the walk downhill,
 Δχ² = 1).
-**Used later in:** Reproducible Workflows and Tests (a known-answer test,
-a second analysis); From a Laptop to the Grid (signal and background after
+**Used later in:** [Reproducible Workflows and Tests](lecture_12.md) (a
+known-answer test, a second analysis); From a Laptop to the Grid (signal and background after
 a trigger cut); Machine Learning: from a Threshold to a Language Model (two
 classes in one column; checks fixed before the result).
 
