@@ -17,8 +17,11 @@ Writes, into lectures/content/data2027/:
   p1.json              every number: value, unit, how, from which file;
                        the published numbers with their source and the line quoted
   p01_july2025.json    the 31 days of July 2025 (TwoAnswers)
-  p01_lines.json       two lines of the file, verbatim, with their bytes (TextBytes)
+  p01_lines.json       two lines of the file, verbatim, with their bytes (TextBytes);
+                       the 1915 line with the change the demo's button makes
   p01_cp1257.json      the upper half of Windows-1257 (TextBytes' second table)
+                       and the words the demo offers, in both tables
+  p01_ascii.json       the names of the ASCII control codes (BitBulbs, TextBytes)
   p01_julys_tavg.csv   the 30 Julys of the seminar: NOAA against the State Data Agency
 
 Deterministic: no clock, no randomness; JSON with sorted keys. Standard library only.
@@ -27,6 +30,7 @@ Deterministic: no clock, no randomness; JSON with sorted keys. Standard library 
 from __future__ import annotations
 
 import csv
+import curses.ascii
 import datetime as dt
 import gzip
 import hashlib
@@ -854,9 +858,19 @@ def main() -> None:
             "entries": [{"day": d["day"], "tmax": d["tmax"], "tmax_attributes": d["tmax_attributes"],
                          "tavg": d["tavg"], "tavg_attributes": d["tavg_attributes"]} for d in v["days"]]}
     (OUT / "p01_july2025.json").write_text(json.dumps(july, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    # The 1915 line as the demo changes it: "204 -> 205" is its button; "204 -> 240" is a
+    # check of the component only (the swap is derived in The Command Line, not here).
+    def changed(to: str) -> dict:
+        t = v["l1915"]["text"]
+        at = t.index('"  204"') + 3                      # 0-based place of the 2 of 204
+        c = NUM[f"vilnius.checksum.204_to_{to}"]["value"]
+        return {"label": f"204 \u2192 {to}", "from": "204", "to": to, "first_char": at + 1, "last_char": at + 3,
+                "sum_with_line_end": c["sum"], "sum_hex_bytes": c["sum_hex_bytes"],
+                "checksum_last_byte": c["last_byte"], "checksum_last_byte_hex": c["last_byte_hex"]}
     lines = {"source": SOURCES["ghcn-vilnius"]["url"], "fetched": OPENED, "sha256": SOURCES["ghcn-vilnius"]["sha256"],
              "rule": "the line end 0A is a cell and is in the sum",
-             "1915-07-31": v["l1915"], "2025-07-02": v["l2025"]}
+             "1915-07-31": {**v["l1915"], "presets": [changed("205")], "checks": [changed("240")]},
+             "2025-07-02": v["l2025"]}
     (OUT / "p01_lines.json").write_text(json.dumps(lines, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     cp = {}
     for b in range(0x80, 0x100):
@@ -865,8 +879,20 @@ def main() -> None:
             cp[f"{b:02X}"] = {"char": ch, "codepoint": f"U+{ord(ch):04X}"}
         except UnicodeDecodeError:
             cp[f"{b:02X}"] = None
-    (OUT / "p01_cp1257.json").write_text(json.dumps({"codec": "Python cp1257", "upper_half": cp}, indent=1, sort_keys=True,
-                                                    ensure_ascii=False) + "\n", encoding="utf-8")
+    # The words the demo offers: each as UTF-8 bytes, and those bytes read by the other table.
+    def word(t: str) -> dict:
+        b = t.encode("utf-8")
+        r = b.decode("cp1257")
+        return {"text": t, "chars": len(t), "bytes": len(b), "utf8_hex": hexs(b),
+                "codepoints": [f"U+{ord(c):04X}" for c in t],
+                "read_cp1257": r, "read_cp1257_codepoints": [f"U+{ord(c):04X}" for c in r]}
+    (OUT / "p01_cp1257.json").write_text(json.dumps({"codec": "Python cp1257", "name": "Windows-1257", "upper_half": cp,
+                                                     "words": [word(t) for t in ("Vilnius", "Šiauliai", "°C")]},
+                                                    indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    # ASCII: the names of the codes that draw nothing (0-31, the space, 127).
+    names = {str(i): n for i, n in enumerate(curses.ascii.controlnames)} | {"127": "DEL"}
+    (OUT / "p01_ascii.json").write_text(json.dumps({"source": "Python curses.ascii.controlnames, and DEL for 127", "names": names},
+                                                   indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"P1: {len(NUM)} computed, {len(PUB)} published, {len(UNVERIFIED)} unverified -> {OUT.relative_to(REPO)}")
     for k, r in UNVERIFIED.items():
         print(f"  UNVERIFIED {k}: {r}")
