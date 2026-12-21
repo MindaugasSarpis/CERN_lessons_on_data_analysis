@@ -6,7 +6,8 @@ Source: CERN Open Data Portal, record 401 — "LHCb event file for real measurem
         https://opendata.cern.ch/record/401/files/MasterclassData.root
         sha256 8694a2ed518472b02994629154de3077fdff4aef1065691fa13ae9f6b23b039b
 
-The file's DecayTree declares 147 columns, but only four are filled. Those four
+The file's DecayTree declares 152 columns (the size of its branch list as ROOT
+wrote it, read on 21 Dec 2026), but only four are filled. Those four
 are written out with shorter names — values, row order and float32 precision
 are unchanged:
 

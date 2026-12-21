@@ -55,7 +55,7 @@ nav:
   - Glossary: glossary.md
   - Lecture notes:
       - 01 Orientation & Motivation: lectures/lecture_1.md
-      - 02 Introduction to Data: lectures/lecture_2.md
+      - 02 Inside a Computer: lectures/lecture_2.md
       - 03 How Computers Work: lectures/lecture_3.md
       - 04 Command Line & File Handling: lectures/lecture_4.md
       - 05 Python Foundations: lectures/lecture_5.md
@@ -66,6 +66,7 @@ nav:
   - Seminars:
       - Overview: seminars/overview.md
       - 02 · Data (Seminar 1): seminars/seminar_01.md
+      - 02 · Inside a Computer (Seminar 2): seminars/seminar_02.md
       - 03 · Computers (Seminar 3): seminars/seminar_03.md
       - 04 · Command Line (Seminar 4): seminars/seminar_04.md
       - 04 · Install Python and Git (reference for Seminar 4): seminars/install_python_git.md

@@ -27,6 +27,7 @@
     {"slug": "14-concepts-of-data-analysis", "title": "Concepts of Data Analysis", "block": "E", "srcs": ["14_Concepts_of_Data_Analysis.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null},
     {"slug": "15-computing-infrastructure", "title": "Computing Infrastructure & HPC", "block": "E", "srcs": ["15_Computing_Infrastructure.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null},
     {"slug": "16-machine-learning", "title": "Machine Learning & AI", "block": "E", "srcs": ["16_Machine_Learning_and_AI.md"], "optional": false, "draft": true, "allOnly": true, "seminar": null},
-    {"slug": "10-fitting-by-gradient-descent", "title": "Fitting by Gradient Descent", "block": "C", "srcs": ["10_Fitting_by_Gradient_Descent.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 10}
+    {"slug": "10-fitting-by-gradient-descent", "title": "Fitting by Gradient Descent", "block": "C", "srcs": ["10_Fitting_by_Gradient_Descent.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 10},
+    {"slug": "02-inside-a-computer", "title": "Inside a Computer", "block": "A", "srcs": ["02_Inside_a_Computer.md"], "optional": false, "draft": true, "allOnly": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 2}
   ]
 }

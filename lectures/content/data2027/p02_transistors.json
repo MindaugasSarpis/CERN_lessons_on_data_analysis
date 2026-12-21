@@ -1,4 +1,37 @@
 {
+ "names": [
+  "Intel 4004",
+  "Intel 8086",
+  "Intel 80386",
+  "Intel Pentium",
+  "Intel Pentium 4",
+  "Intel Core 2 Duo",
+  "Nvidia H100",
+  "Apple M2 Pro",
+  "Nvidia B200 (two dies)"
+ ],
+ "year": [
+  1971,
+  1978,
+  1985,
+  1993,
+  2000,
+  2006,
+  2022,
+  2023,
+  2024
+ ],
+ "transistors": [
+  2300,
+  29000,
+  275000,
+  3100000,
+  42000000,
+  291000000,
+  80000000000,
+  40000000000,
+  208000000000
+ ],
  "chips": [
   {
    "name": "Intel 4004",

@@ -747,7 +747,11 @@ dump("p02_sizes.json", {
     "csv_gzip_measured": len(gz), "memory_bytes": 16e9, "storage_bytes": 1e12})
 dump("p02_row.json", {"values": eight, "running_sums": run, "register_bits": 16,
                       "source": "byte lengths of rows 1-8 of D0_KPi.csv, line end included"})
-dump("p02_transistors.json", {"chips": [
+dump("p02_transistors.json", {
+    # columns for LogAxes (x="year", y="transistors", labels="names"), as P10's planets
+    "names": [n for n, *_ in CHIPS], "year": [y for _n, y, *_ in CHIPS],
+    "transistors": [c for _n, _y, c, *_ in CHIPS],
+    "chips": [
     {"name": n, "year": y, "transistors": c, "source": s, **({"dies": 2} if "B200" in n else {})}
     for n, y, c, s, _q in CHIPS]})
 dump("p02_memory.json", {"levels": [

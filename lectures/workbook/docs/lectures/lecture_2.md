@@ -1,238 +1,369 @@
-# 2: Introduction to Data
+# 2: Inside a Computer
 
-Lecture 2 opens on a file that arrived with no note: the first four lines of
-`weather.csv`, the hourly log of a weather station, 87 673 lines and
-2 515 215 bytes. The room lists what the file does not say, and the lecture
-answers those five questions one section at a time, each on the file itself.
-A CERN file is asked the same questions: what becomes a row at the LHC, how
-the ATLAS file of CERN Open Data record 328 marks a value that cannot exist
-(`-999.0`, as the station does), and what its record says that the station's
-e-mail did not. The answers close on the file's first four lines, annotated.
-The last part gives the tools for writing them down: VS Code, a README in
-Markdown, and edits made on many lines at once.
+Where do the bytes of a table go? The lecture follows one table from LHCb,
+91 583 pairs of a kaon and a pion with four numbers each, down to its bits
+and then into the machine that holds it. As text the table takes 3 926 142
+bytes, compressed 1 742 225, in CERN's ROOT format 1 289 541, and as a
+Python list of its masses alone 2 998 976. The lecture first builds an adder
+from switches and a number with a fraction from bits; then the processor,
+its clock and cores, memory as numbered cells and the levels of memory from
+registers to tape; then sizes predicted before they are measured, the
+operating system, processes and paths.
+
+The slides are schematic: figures, demos, a formula with its numbers. The
+section **Lecture notes** below says in full sentences what the slides
+leave to the spoken word.
+
+**Uses:** [Information and Data](lecture_1.md) (bits, bytes and
+hexadecimal; a file is bytes plus a rule kept elsewhere).
+**Used later in:** [The Command Line](lecture_3.md) (processes, files,
+paths); [Algorithms and Data Structures](lecture_6.md) (numbered cells, the
+time of one access); [Data Visualisation](lecture_7.md) and
+[Fitting by Gradient Descent](lecture_10.md) (the logarithmic axis);
+A Signal on a Background, and How a Collaboration Checks It (the same
+table); From a Laptop to the Grid (cores, sizes).
 
 ## What the lecture covers
 
-1. **A file with no note**: four lines of `weather.csv`; the five questions
-   they leave open, each next to the part of the file it is about; data as
-   symbols plus the rule that lets someone else read them back; the
-   lifecycle.
-2. **How one row was made**: one line per hour at the station; the same
-   question at the LHC, where the trigger keeps a few thousand collisions a
-   second; the data-flow clip.
-3. **Reading the file**: the rows counted with `Ctrl+End` and checked against
-   10 years of hours; line 5000 found with `Ctrl+G` and checked against its
-   time; the units worked out from the numbers; `-999` found with `Ctrl+F`,
-   below absolute zero, and what it does to a mean; `-999.0` in a CERN file,
-   580 253 of 818 238 rows, where a value cannot exist.
-4. **Kinds of data**: everything as numbers; the four kinds of variables and
-   the columns of `weather.csv`; the anatomy of a table on the nine-day
-   spreadsheet export `daily_export.csv`; which columns can be averaged, and
-   why a mean line left in does not move the mean; the 24 hourly values of
-   1 October behind the export's `6,3`; CSV, spreadsheet and binary with the
-   size of the log in each; the decimal comma; the same file opened in a
-   spreadsheet; one row as text and as binary numbers.
-5. **Where the file came from**: portals; the anatomy of a record, CERN Open
-   Data record 328 next to `weather.csv`; licences; the provenance note for
-   `weather.csv`; from record to project folder; the five questions answered
-   for both files, then asked of other datasets and of the student's own;
-   the four lines of `weather.csv`, annotated.
-6. **Writing the README**: the project folder and rules for file names; VS Code, the
-   five regions of its window, first keys, files in the Side Bar, saving.
-7. **Markdown**: source and preview, headings, lists, links and images,
-   tables, usual mistakes.
-8. **Editing many lines**: the daily export repaired in the editor with
-   whole-line keys, Find and Replace, a cursor on every line and selected
-   matches; turned into a Markdown table; the four edits written into the
-   README and checked by size; text commands and the key sheet. The Recap
-   gives one line per part.
+1. **The data and the question** (slides 1–4): the LHCb table of CERN Open
+   Data record 401; its sizes as CSV, compressed, predicted as numbers of
+   4 bytes, and as ROOT.
+2. **Numbers in bits** (slides 5–23): eight switches and 256 patterns; one
+   mass as text and as bits; adding two bits; 7 + 1 in binary; four people
+   add with a carry card (with the room); AND, OR, NOT; XOR; the half adder;
+   a full adder and a chain of eight (demo); integers of fixed width;
+   overflow; a number as sign, digits and a power of ten, then of two; 0.1 in
+   binary; the 32 bits of a float32 (demo); the first row as text and as
+   four float32.
+3. **The machine** (slides 24–49): the parts of a computer; a transistor is
+   a switch (two clips); switches make AND and OR; the CPU cycle; a toy CPU
+   adds eight row lengths (demo); clock and cores; memory as numbered cells;
+   the machine check; a list holds addresses, an array the values; the
+   transistor counts of nine chips on a linear axis, the logarithmic axis,
+   both axes (demo), the doublings; the EUV clip; Timepix4; memory from
+   registers to tape; the time of one access (demo); the CERN Tape Archive.
+4. **Sizes and the operating system** (slides 50–57): prefixes; rows ×
+   bytes per row; the size for any number of rows (demo); the operating
+   system; a process; a file under a path.
+5. **The answer** (slide 58), **Recap** (59), **For the Curious** (60–66),
+   **Check Yourself** (67–73), Glossary.
 
-## The definition of data
+Six **Quick Check** slides (11, 22, 33, 38, 44, 56) state a task; the
+answer appears on a click.
 
-Slide 6 gives the definition of ISO/IEC 2382, *Information technology,
-Vocabulary*:
+## Mathematics used for the first time
 
-> Data is a reinterpretable representation of information in a formalized
-> manner suitable for communication, interpretation, or processing.
+Each notion enters as a picture, a sentence, its symbols, a number from the
+table pushed through, and a check.
 
-Three words carry it. A **representation**: the symbols `-4.4` are not a
-temperature, they may stand for one. **Formalized**: the symbols follow a
-fixed rule. **Reinterpretable**: someone else, or a program, can get the
-information back. The lecture's thesis is one sentence, on slide 7: *a number
-is data only together with the rule that lets someone else read it back.*
-Each section adds one part of the rule for `weather.csv`, and slide 39 shows
-them all on the file's first four lines.
+| Notion | Slides | The number |
+|--|--|--|
+| binary addition and the carry | 8–11 | `0111` + `0001` = `1000`, 7 + 1 = 8 |
+| truth tables, from gates to an adder | 12–15 | 1 + 1 + 1 = `11` |
+| integers of fixed width, overflow | 16, 17 | 127 + 1 = −128 in 8 signed bits |
+| a float: sign, digits, power | 18–22 | 1880.649 = 1.8365713 × 2¹⁰; 0.1 is stored as 0.100000001490116 |
+| the memory of a list | 34–38 | 91 583 × 8 = 732 664 bytes by hand; 2 998 976 measured |
+| the logarithmic axis | 39–44 | 2300 to 208 billion: 8 tenfold steps, 26 doublings |
+| orders of magnitude; rows × bytes per row | 51–53 | 91 583 × 43 = 3 938 069 bytes, measured 3 926 142 |
 
-## The numbers on the slides
+## Lecture notes
 
-The weather numbers were computed on the files in `lectures/workbook/docs/data/`.
+### The data and the question (slides 1–4)
 
-- `weather.csv`: 87 673 lines (87 672 rows and a header), 2 515 215 bytes,
-  28.7 bytes per row. Row 1, `2016-01-01T00:00,-4.4,93,2.5`, is 28
-  characters and a line end. As four 4-byte numbers per row the file would be
-  87 672 × 16 = 1 402 752 bytes; the text is 1.8× larger. Saved as `.xlsx`
-  with `openpyxl` 3.1.5 it is 1 922 248 bytes.
-- Rows: 10 × 365 × 24 = 87 600, plus 3 leap days × 24 = 72, gives 87 672: one
-  row per hour from 2016 to 2025. Line 5000 is
-  `2016-07-27T06:00,18.2,71,1.1`, 4 998 = 208 × 24 + 6 hours after the first.
-- `temp_c` from −16.3 to 32.4, median 6.7; `humidity_pct` from 34 to 100;
-  `wind_ms` from 0.0 to 12.0, median 3.5 (all without the marked rows).
-- `-999` in `temp_c`: 120 rows, `2019-07-22T00:00` to `2019-07-26T23:00`,
-  5 × 24 = 120. Mean temperature without them 7.16 °C, with them 5.78 °C;
-  120 × (−999) / 87 672 = −1.37 °C.
-- 1 October 2025 in `weather.csv`: 24 hourly values from 2.7 (02:00) to 10.1
-  (14:00), sum 151.1, and 151.1 / 24 = 6.30, the `6,3` of the export.
-- `daily_export.csv` (in the workbook `weather_daily_export.csv`): 180 bytes,
-  nine days of October 2025. Sums 45 (`nr`) and 71.7 (`temp_c`);
-  71.7 / 9 = 7.967, the `7,97` of its mean line; (71.7 + 7.97) / 10 = 7.967
-  again. Repaired by hand it is 148 bytes: the mean line is 11 bytes, column
-  `nr` 3 + 9 × 2 = 21, and 180 − 11 − 21 = 148.
-- CERN Open Data record 328, *Dataset from the ATLAS Higgs Boson Machine
-  Learning Challenge 2014*, DOI `10.7483/OPENDATA.ATLAS.ZBP2.M5T8`, CC0: one
-  file, `atlas-higgs-challenge-2014-v2.csv.gz`, 65 630 848 bytes, 818 238 rows
-  of simulated collisions and 35 columns. Counted on the file (13 October
-  2026): `PRI_jet_num` is 0 in 327 371 rows and 1 in 252 882;
-  `DER_deltaeta_jet_jet` is `-999.0` in exactly those 580 253 rows (71 %);
-  `DER_mass_MMC` is `-999.0` in 124 602 rows. Rows 100000 to 100002 are
-  shown on slide 19, 4 of their 35 columns. The record describes every
-  column (`DER_deltaeta_jet_jet`: "undefined if PRI_jet_num ≤ 1") but gives
-  no units; the mass columns, near the Higgs mass of 125 GeV, point to GeV.
+The table comes from CERN Open Data record 401, "LHCb event file for real
+measurement" (DOI 10.7483/OPENDATA.LHCb.E7EJ.JUWR), made by the LHCb
+collaboration for the International Masterclasses and released under
+Creative Commons Zero v1.0 Universal (CC0 1.0). Each row is a candidate for
+the decay of a D⁰ meson into a kaon and a pion: a pair of particles found
+together, with four numbers kept for it: `M`, the mass of the pair
+(MeV/c²); `PT`, its momentum across the beam (MeV/c); `TAU`, its decay time
+(ns); `IPCHI2`, how well it points back to the collision (no unit). The
+record counts 53 948 collisions; one collision can give more than one pair,
+so the table has 91 583 rows. `TAU` holds `-100.0` in 49 rows: the mark for
+a decay time that could not be computed.
 
-## The lecture, part by part
+The file at the public address is `MasterclassData.root` (1 289 541 bytes),
+in ROOT, the binary format of CERN's experiments. `D0_KPi.csv` (3 926 142
+bytes) is its four filled columns written as text by `root_to_csv.py`,
+committed with it in the workbook's `data/` folder. Every one of the
+366 332 values of the CSV is the shortest decimal text of the 32-bit number
+in the ROOT file, in the same order: nothing is lost either way.
 
-The lecture is slides 1–66. Slides 67–75 are the self-check quizzes and
-take no lecture time. To jump, type the slide number and press Enter.
+### Numbers in bits (slides 5–23)
 
-| Slides | Part |
-|--|--|
-| 1–4 | Four lines of `weather.csv` and the five questions |
-| 5–8 | Data and information: the definition of data, symbols plus a rule, the lifecycle |
-| 9–12 | One line per hour; one row at the LHC; the data-flow clip |
-| 13–19 | The rows counted, line 5000, the units, `-999` and the mean, `-999.0` in a CERN file |
-| 20–30 | Numbers, kinds of variables, the daily export, which columns can be averaged, measured or derived, formats, the decimal comma, a spreadsheet, text and binary |
-| 31–39 | Portals, the record next to `weather.csv`, licences, the provenance note, the project folder, the five answers, the file annotated |
-| 40–47 | Writing the README: the project folder and VS Code |
-| 48–54 | Markdown: the source and its preview |
-| 55–65 | The daily export repaired, then made a Markdown table |
-| 66 | Recap |
+Eight switches have 2⁸ = 256 patterns. The pattern `00110001` is 32 + 16 +
+1 = 49, and the text rule called ASCII says 49 is the character "1", the
+first byte of the file's first row. The same mass, 1880.649, is 8 bytes as
+text (one per character, the point is `2E` = 46) and 4 bytes as a number:
+the 32 bits `01000100 11101011 00010100 11000101`, labelled `44 EB 14 C5`
+in hexadecimal.
 
-- **The slides carry everything.** Each step in VS Code is shown on its
-  slide with its result, so nothing is opened beside the deck. Ask the room
-  for each unit before showing its card.
-- **Slides 40–54 are what Part 1 of Seminar 1 practises** by hand; the repair of slides 55–62 is its section 10.
-- **The speaker notes** of every slide have the same short form: **Do**,
-  **Say**, **Ask**, **If asked**, and the minutes.
+Adding in binary is adding in decimal with a column that overflows at two:
+1 + 1 = 10, write 0 and carry 1. In 7 + 1 = `0111` + `0001` the carry runs
+through three columns, as in 999 + 1. Each column needs only one rule:
+count the ones, the carry included; show the last bit of the count; pass a
+carry when the count is 2 or 3. That is what the four volunteers do and
+what a full adder does.
+
+A logic gate takes bits in and gives one bit out; its truth table lists the
+output for every input. AND gives 1 only when both inputs are 1, OR when at
+least one is, NOT turns a bit over. XOR, "exactly one of two", is (A OR B)
+AND NOT (A AND B). The sum column of the two-bit addition table is XOR of
+the inputs and the carry column is AND: a half adder. A full adder also
+takes the carry from the right: two half adders and an OR. Eight full
+adders in a chain add two bytes; a carry out of the last one has nowhere to
+go.
+
+A binary file or an array fixes the width of each integer: 8 bits hold 0
+to 255, 16 bits 0 to 65 535, 32 bits 0 to 4 294 967 295. Counting the
+91 583 rows needs 17 bits (2¹⁶ = 65 536 is too few). Past the top the
+pattern wraps round without an error: `01111111` + 1 = `10000000`, which is
+128 read as unsigned and 128 − 256 = −128 read as signed, where the
+patterns from `10000000` on stand for their value minus 256.
+
+A number with a fraction is kept as a sign, digits and a power: 1880.649 =
+1.880649 × 10³ and 0.00041271152 = 4.1271152 × 10⁻⁴, where 10⁻⁴ means
+1 ÷ 10⁴. A computer uses a power of two: the largest one below the number,
+2¹⁰ = 1024 for the mass, so 1880.649 = 1.8365713 × 2¹⁰, with the digits
+then written in binary. This triple is a floating-point number; float32
+keeps it in 32 bits: 1 for the sign, 8 for the power (stored plus 127) and
+23 for the digits after the leading 1, which is always 1 and not stored. 24
+binary digits are about 7 decimal digits. One tenth has no end in binary,
+0.000110011001100…, as one third has none in decimal; rounded to 24 binary
+digits it is stored as 0.100000001490116. In 64-bit floats, which keep 53
+binary digits (about 16 decimal), 0.1 + 0.2 gives 0.30000000000000004.
+Measured numbers are therefore compared within a tolerance.
+
+The first row is 43 bytes as text (8 + 9 + 13 + 9 characters, 3 commas, a
+line end) and 16 bytes as four float32; text rows run from 32 to 48 bytes,
+binary rows are all 16. Neither form says what the numbers mean: that rule
+is kept elsewhere.
+
+### The machine (slides 24–49)
+
+The processor (CPU) runs instructions; memory (RAM) holds what is being
+worked on and loses it without power; storage (an SSD) keeps the files. The
+laptop of the slides is an Apple M2 Pro with 12 CPU cores, 19 GPU cores,
+16 GB of memory and 1 TB of storage.
+
+A transistor is a switch worked by a voltage on its gate (the transistor's
+control input, not a logic gate): 1 V lets current through, 0 V stops it.
+Two in a row pass current only when both are on, an AND; two side by side
+when either is, an OR. In a chip an AND gate takes six transistors: four
+make "not AND" and two more turn it over, as the teardown clip shows.
+
+The CPU repeats a cycle: fetch the next instruction from memory, decode
+which operation on which cell, execute it through the gates. An instruction
+is itself a number: in the toy byte `0001 0011`, `0001` means add and
+`0011` names cell 3. The toy CPU of slide 31 adds the lengths of the file's
+first eight rows (43, 44, 43, 42, 40, 42, 43, 43 bytes) into a register, a
+cell inside the processor: 43, 87, 130, 172, 212, 254, 297, 340, in eight
+instructions and 24 ticks of its clock. An 8-bit register would overflow at
+the seventh: 297 − 256 = 41. At 3 billion ticks a second (3 GHz) one tick
+is 0.33 ns, in which light travels 10 cm, and all 91 583 masses take
+274 749 ticks, 0.09 ms. Each of the 12 cores is a processor of its own.
+Apple publishes no clock rate for the M2 Pro; 3 GHz is a round number.
+
+Memory is a row of numbered cells; the number of a cell is its address.
+With 4 bytes a mass, mass 1000 sits at byte 999 × 4 = 3996, one step away;
+in the text file, whose rows are 32 to 48 bytes long, row 1000 is found
+only by counting line ends from the start.
+
+A Python list holds, for each item, the 8-byte address of an object; a
+Python float is an object of 24 bytes (8 of value, 16 of bookkeeping). The
+list of the 91 583 masses, built with `[float(v) for v in column]`, takes
+800 984 bytes itself (it keeps spare room for growth; a copy made with
+`list()` takes 732 728) and its items 91 583 × 24 = 2 197 992: 2 998 976
+bytes in all, 32.7 a mass. An array fixes the kind of number, as a binary
+file does: `array('d')` takes 732 744 bytes, `array('f')` 366 412.
+
+Nine chips, from the Intel 4004 (1971, 2300 transistors) to the Nvidia
+B200 (2024, 208 billion in one package of two dies of about 104 billion),
+span a factor of 9.0 × 10⁷. On a linear axis to 220 billion six of the nine
+points lie on zero. On a logarithmic axis each mark is ten times the one
+below, so equal distances are equal factors and the counts fall on a
+straight line: 7.96 tenfold steps, 26.4 doublings in 53 years, one doubling
+every 2.0 years (Moore's observation). Sources:
+`docs/research/2026-12-week9-hardware-facts.md`.
+
+The levels of memory trade speed for size: registers take about 0.3 ns
+(one tick), cache 3 ns, RAM 100 ns, an SSD 100 µs, a hard disk 10 ms, a
+tape a few minutes to the first byte (2 minutes in the demo). With a
+register read stretched to one second, RAM takes 5.6 minutes, the SSD 3.9
+days, the hard disk 1.1 years and the tape about 13 000 years; a round trip
+from Vilnius to CERN, 46 ms, would be 4.9 years. The latencies are orders
+of magnitude, not measurements of this laptop.
+
+CERN announced on 17 December 2025 that it stores one exabyte (10¹⁸ bytes)
+of LHC data, most of it on magnetic tape, on about 60 000 tapes: 17 TB a
+tape on average. The CERN Tape Archive (`cta.web.cern.ch`) holds over
+1.4 EB in all; its cartridges hold 18 TB (LTO-9) to 50 TB (IBM 3592 JF)
+natively. Timepix4, designed by the Medipix4 collaboration at CERN, has
+448 × 512 pixels 55 µm apart on about 7 cm², made in 65 nm CMOS; each pixel
+counts and times the hits of particles (`medipix.web.cern.ch/medipix4`).
+
+### The machine check (slides 35–36)
+
+The question as a student types it, with `D0_KPi.csv` attached: "How much
+memory do 91 583 masses take in Python?" Run on 21 December 2026 in three
+new chats of a chat assistant that runs Python. All three ran code on the
+file; all three gave the list and the array apart. The answers in full:
+
+**Run 1.**
+
+> 91,583 masses take about 0.73 MB as a NumPy float64 array, or about 3.0
+> MB as a plain Python list of floats. I checked this by loading the `M`
+> column from your file, which has exactly 91,583 rows.
+>
+> | Storage | Per value | Total for 91,583 values |
+> |---|---|---|
+> | NumPy `float64` array (or pandas column, or `array.array('d')`) | 8 bytes | 732,664 bytes, about 0.73 MB |
+> | NumPy `float32` array | 4 bytes | 366,332 bytes, about 0.37 MB |
+> | Python `list` of `float` | 8-byte pointer plus a 24-byte float object, so 32 bytes | 800,984 bytes for the pointers plus 2,197,992 bytes for the float objects, so 2,998,976 bytes, about 3.0 MB |
+>
+> - **Overhead:** Each container adds roughly 100 bytes of its own, which
+>   is negligible here.
+> - **float32 precision:** `float32` halves the memory, but it keeps only
+>   about 7 significant digits. That is enough for masses near 1865 MeV
+>   only if you don't need sub-keV precision.
+> - **Other columns:** Each extra column of the same length (`PT`, `TAU`,
+>   `IPCHI2`) costs the same again. All four columns as `float64` would be
+>   about 2.9 MB.
+
+**Run 2.**
+
+> It depends on how you store them. I loaded the M (mass) column of your
+> file, which has 91 583 values, and measured it on 64-bit CPython 3.14.
+>
+> | Storage | Memory |
+> |---|---|
+> | Python `list` of `float` objects | about 3.0 MB (2 998 976 bytes) |
+> | NumPy `float64` array | 732 664 bytes of data (about 0.73 MB; 732 776 bytes counting the array object) |
+> | `array.array('d')` | about 0.73 MB (732 744 bytes) |
+> | NumPy `float32` array | 366 332 bytes (about 0.37 MB) |
+>
+> - **List:** the list itself holds one 8-byte pointer per element, which
+>   is 800 984 bytes. Each float is a separate Python object of 24 bytes,
+>   which adds another 2 197 992 bytes. Together that is about 3.0 MB,
+>   roughly 33 bytes per mass.
+> - **`float64` array:** the values are stored contiguously at 8 bytes
+>   each, so 91 583 × 8 = 732 664 bytes. This is about 4 times smaller than
+>   the list.
+> - **`float32` array:** it is half the size again, but it keeps only about
+>   7 significant digits. A mass like 1880.649 survives, but you should
+>   check that it is precise enough for your fit.
+>
+> If you just want the data in memory, use a NumPy `float64` array. That
+> is about 0.7 MB, which is small by any modern standard.
+>
+> These numbers cover only the mass column. Your file has four columns (M,
+> PT, TAU, IPCHI2). As `float64` arrays they would take about 2.9 MB in
+> total, or about 12 MB as lists of floats.
+
+**Run 3.**
+
+> The 91,583 mass values (column M of D0_KPi.csv, range 1766.2096 to
+> 2453.6584) take about:
+>
+> - Plain Python list of float objects: about 3.0 MB (2,998,976 bytes).
+>   That is the list's pointer array (800,984 bytes) plus 91,583 float
+>   objects at 24 bytes each (2,197,992 bytes).
+> - array.array('d') or NumPy float64 array: 732,664 bytes (about 0.73
+>   MB), 8 bytes per value.
+> - NumPy float32 array: 366,332 bytes (about 0.37 MB), half the precision.
+>
+> So in a plain list the values take about four times the memory they need
+> in a NumPy or array.array. These figures cover the values only, not the
+> rest of the CSV or the Python process.
+
+The number by hand, 91 583 × 8 bytes = 732 664 bytes, counts the values
+only: right for an array, not for a list. The expected failure, a tool that
+gives 0.73 MB for a list, did not happen in these three runs: each counted
+8 bytes of address in the list and 24 bytes of object for each number. The
+check of slide 36 is one line run on 64-bit CPython 3.14.10, with its two
+parts:
+
+```pycon
+>>> sys.getsizeof(masses)
+800984
+>>> sys.getsizeof(masses[0])
+24
+>>> sys.getsizeof(masses) + 91583 * sys.getsizeof(masses[0])
+2998976
+```
+
+(Run 1 rounds `array.array('d')` to 732 664; it measures 732 744 with its
+header.) The same question as a specification: "A Python list holds 91 583
+floats, read from the column M of a CSV file with `[float(v) for v in
+column]` (CPython 3.14, 64-bit). How many bytes do the list and its items
+take together? Give code that measures it with `sys.getsizeof`, and say
+what the number includes." The slide shows the line as recorded, not as a
+runner block: the Python that runs in a browser is a 32-bit build, where an
+address takes 4 bytes, not 8, so it would print another number.
+
+### Sizes and the operating system (slides 50–58)
+
+Each prefix is three tenfold steps: kB 10³, MB 10⁶, GB 10⁹, TB 10¹², PB
+10¹⁵, EB 10¹⁸ bytes (file managers that print MiB use 2²⁰ = 1 048 576). An
+order of magnitude is the power of ten of a number. A size is predicted
+before it is measured: 9 × 10⁴ rows × 4 × 10¹ bytes = 36 × 10⁵, about
+4 MB; exactly, 91 583 × 43 = 3 938 069 bytes against 3 926 142 measured,
+0.3% less, because the mean row is 42.87 bytes and the header adds 16. A
+compressed size cannot be predicted by multiplying: gzip makes the CSV
+1 742 225 bytes, still larger than the four float32 columns uncompressed
+(1 465 328). ROOT compresses each column on its own: 1 273 130 bytes of
+numbers and 16 411 that describe the table.
+
+The operating system (macOS, Windows, Linux) sits between the programs and
+the hardware: it shares the cores, hands out memory, keeps the files and
+guards who may do what. A program is a file; a process is that program
+running, with a number (its process id), its own memory and a share of the
+cores. Two programs that open the same file make two copies in memory and
+leave one on disk. A file is bytes under a path; the name, the size, the
+dates and the owner are kept by the operating system, beside the bytes.
+
+Bytes per value, for the 366 332 values: 10.7 as text, 4.8 as gzipped text,
+4.0 as float32, 3.5 as ROOT; in a Python list, 32.7 a mass.
 
 ??? info "For the lecturer"
 
-    Showing the slides offline: `node scripts/serve-local.mjs 8123`, then
-    open `http://localhost:8123/02-intro-to-data/`.
+    **Props for slide 10:** 8 bit cards (A = 0 1 1 1, B = 0 0 0 1), 4
+    two-sided answer cards (0 on one side, 1 on the other) and 4 carry
+    cards, made of paper. About 2 min to place four volunteers and explain
+    the rule card, then three sums: 7 + 1 → `1000`, three carries;
+    7 + 7 → `1110`; 15 + 1 → `0000` and one carry card left over. Optional,
+    if bought: an LED or a lamp per volunteer instead of the answer cards.
 
-    When time is short, skip the slides of this table.
+    **Skip list, in this order:** the FinFET clip (28; slide 27 draws the
+    same switch), Timepix4 (46), the Quick Check "Two Programs Open the Same
+    File" (56), the demo `RowsTimesBytes` (53; its sizes are on slides 52
+    and 58). The CERN slide and the machine check stay.
 
-    | Skip if time is short | Slides |
-    |--|--|
-    | The lifecycle | 8 |
-    | A line in the middle | 15 |
-    | File formats; the spreadsheet; a row as text and as binary | 27, 29–30 |
-    | Portals, licences | 32, 34 |
-    | The five questions for other datasets | 38 |
-    | Rules for file names, first keys | 42, 45 |
-    | Links and images, usual mistakes | 52, 54 |
-    | Every match of a word, the size check, text commands, the key sheet | 61, 63–65 |
+    **A Business School block** can take Part 2 (slides 24–49) and Part 3
+    (50–59) alone; from Part 1 it needs slides 6, 7 and 23.
 
-    Never skip slides 3–4 (the questions), 7 (the thesis), 17–19 (`-999`,
-    its effect on the mean, the CERN file), 23–25 (the table and its mean),
-    37 (the answers) and 39 (The File, Annotated): together they carry the
-    story.
+    **Before the lecture, to record on the lecture laptop** (cells marked
+    *to record* on the slides): five rows of Activity Monitor or Task
+    Manager (name, process id, CPU share, memory), among them a Python
+    process holding the 91 583 masses as a list, and the number of
+    processes (slide 55); the memory of an editor, a spreadsheet and Python
+    with the table open (slide 58). Check that the three clips play from
+    the deck's video host. Run the student's prompt on the room's own chat
+    tools and replace the machine row of slide 35 if the answer differs.
 
 ## Check yourself
 
-No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 67–75: eight quiz slides for students to try afterwards. The same
-questions, with their answers:
-
-1. A colleague sends a file of numbers with no header and no note. By the
-   definition of data, what is missing?
-   *The rule that lets someone else read the numbers back: what each one is,
-   in which unit, from where.*
-2. You downloaded a CSV file six months ago and want a reader to get exactly
-   the same data. What must you have recorded?
-   *The record's DOI or stable URL, the version or the date you fetched it,
-   and the checksum of the file.*
-3. The detectors of the LHC see about 40 million bunch crossings a second.
-   Why is not every collision stored?
-   *No system can write the raw signal, about 1 PB a second, to disk. The
-   trigger keeps the few thousand collisions a second that computing can
-   absorb.*
-4. A weather service publishes its station logs on an open portal years
-   after recording them. Which stage of the lifecycle is that, and what makes
-   it possible?
-   *Sharing, the last stage. It works only because the rule of the data was
-   kept at every stage before it.*
-5. In `weather.csv`, what does one row represent?
-   *One hour at one station.*
-6. A column is named `wind_ms` and holds values from 0.0 to 12.0, median 3.5.
-   Which unit fits?
-   *Metres per second: 3.5 m/s is a breeze and 12 m/s a strong wind. A wind
-   in milliseconds makes no sense.*
-7. A file has lines like `1;2025-10-01;6,3` and must become
-   `1,2025-10-01,6.3`. Which replacement comes first?
-   *The decimal comma, `,` to `.`, while it is the only comma in the file. In
-   the other order it cannot be told from the separators.*
-8. An editor sorts `10.4`, `5.0` and `9.8` as text. Which comes first?
-   *`10.4`: the character `1` comes before `5` and `9`.*
+1. `1001`.
+2. −128.
+3. 0.100000001490116.
+4. 40 MB.
+5. Equal factors.
+6. About 32 MB (8 MB as an array).
 
 ## Paired seminar
 
-[Seminar 1](../seminars/seminar_01.md) is the first session in class and
-starts from zero. Part 1 installs VS Code and writes a README in Markdown,
-step by step (slides 40–54). Part 2 opens three open-data files in the
-editor (a week of Vilnius from a weather model as CSV, a day at the Vilnius
-station as JSON, NOAA's CO₂ at Mauna Loa) and repairs the export of slides
-55–62 with Find and Replace and a cursor on every line. In Part 3 pairs,
-LLMs allowed, count the days missing from the daily record of the Vilnius
-station since 1881 and write the file's rule into the README. All of it is
-done in class.
-
-## Slides that left the deck
-
-Slides that left the deck are kept in
-`lectures/content/parked/02_cut_slides.md`. On 13 October 2026,
-when the look at the file moved to the first third of the deck and the CERN
-examples were tied to the same five questions, four text-card slides left
-it: Learning Objectives, Read a Row Aloud (slide 7 reads the same row),
-Structured vs Unstructured and Your Own Dataset. On 12 October 2026, when the
-deck changed its example to the weather station, the CERN detector slides
-left it: ATLAS and CMS, ALICE, LHCb, their fly-in clips and the quark-gluon
-plasma clip, From Collision to Dataset, From Events to Petabytes, What the
-Trigger Kept and 147 Columns, 4 Filled. Earlier parked slides: What Each
-Flavour Is Used For, Data at Work, Common Threads, Working with the Data, the
-section Beyond Physics, A Day in Data, Every One of These Is a Dataset,
-Measurement vs Metadata, the thought exercise, Why Data Analysis Matters at
-CERN, the old Recap and two quiz slides. The file is not built. To put a
-slide back, move it into the lecture file.
-
-## Take-aways
-
-- Data is a representation of information by a fixed rule, which someone
-  else can read back. `-4.4` became information once its kind, source, row
-  and unit were found.
-- A row is one observation, a column is one variable of one kind, a cell is
-  one value. A mean line in a table breaks the first rule, and the mean
-  cannot show it: only the count can.
-- A derived column is checkable only if the README says how it was computed.
-- A spreadsheet shows an interpretation of a CSV file that depends on the
-  computer; a text editor shows its characters.
-- Write provenance down: source, licence, date, files, changes. Cite the
-  record, not the file.
-- A row is a decision: one hour at a station, one kept collision at CERN.
-- Units and missing-value marks come from the numbers when the file is
-  silent: −999 °C is below absolute zero, so it is a mark, and counted as a
-  number it moves a ten-year mean by more than a degree. A CERN file uses
-  the same mark for a value that cannot exist for a collision.
-- A file in `data/raw` is never edited. It is cleaned on a copy, and the
-  README lists what was changed.
-- An edit that is the same on every line is made once: Find and Replace for
-  the same text everywhere, a cursor on every line for the same place on
-  every line.
+[Seminar 2 · Inside a Computer](../seminars/seminar_02.md): a half adder
+and a 4-bit adder in a browser logic simulator; the laptop's process list;
+a typed table predicted, then measured as text, zipped, as a spreadsheet
+file and as ROOT; the lecture's prompt live; then a problem on the size of
+the Vilnius weather record.
