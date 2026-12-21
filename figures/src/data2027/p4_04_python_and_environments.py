@@ -44,12 +44,12 @@ import urllib.request
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
-CACHE = Path(os.environ.get("P4_CACHE", Path.home() / "claude_sessions/data-cache/course2027/p4"))
+CACHE = Path(os.environ.get("P4_CACHE", Path.home() / "claude_sessions/data-cache/course2027/p4/2026-12-21"))
 OUT_DIR = ROOT_DIR / "lectures/content/data2027"
 JSON_OUT = OUT_DIR / "p4.json"
 TABLE_OUT = OUT_DIR / "p4_co2.json"
 MD_OUT = ROOT_DIR / "docs/research/2027/P4-numbers.md"
-CHECKED_ON = "2026-12-17"
+CHECKED_ON = "2026-12-21"
 UA = "course-data-script/1.0 (Python urllib)"
 
 # name: (address, file in CACHE, SHA-256 recorded on CHECKED_ON, bytes, licence/terms)
@@ -57,8 +57,8 @@ SOURCES = {
     "co2_mm_mlo": (
         "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
         "co2_mm_mlo.csv",
-        "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16",
-        38821,
+        "6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6",
+        38894,
         "File header: \"These data are made freely available to the public and the "
         "scientific community ... To ensure that GML receives fair credit for their work "
         "please include relevant citation text in publications.\" Citation asked on "
@@ -79,8 +79,8 @@ SOURCES = {
     "ch4_mm_gl": (
         "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
         "ch4_mm_gl.csv",
-        "99218fb2f7076a93bef01dc7ef3c95aac14d774ca14bbd3b7b1fc5cc07a61dac",
-        24069,
+        "d3c7dd3557720cc08d069b6ee10e223b955a86c741e4cead06bf301d3d775e2c",
+        24097,
         "Same NOAA GML header as the CO2 file (\"made freely available to the public and the "
         "scientific community\"; citation asked).",
     ),
@@ -303,7 +303,7 @@ def exit_folder(co2_path: Path):
                    '        continue\n    if line.startswith("year"):\n        continue\n'
                    '    parts = line.split(",")\n'
                    '    rows.append([int(parts[0]), float(parts[3]), float(parts[6])])\n'
-                   'print(len(rows), rows[0], rows[823])\n',
+                   'print(len(rows), rows[0], rows[len(rows) - 1])\n',
             "s33_raw": CO2_PY + '\nrows = read_rows("co2_mm_mlo.csv")\n'
                        'print((yearly_mean(rows, 1969) - yearly_mean(rows, 1959)) / 10)\n'
                        'print((yearly_mean(rows, 2025) - yearly_mean(rows, 2015)) / 10)\n',
@@ -364,7 +364,7 @@ def co2_numbers(path: Path):
     put("co2.crlf", b"\r" in raw, "bool", "whether the file holds a CR byte (False = LF line ends)", brief=False)
     put("co2.lines", len(lines), "lines", "lines of the file", brief=865)
     put("co2.hash_lines", len(hash_lines), "lines", "lines starting with #", brief=40)
-    put("co2.hash_lines_contiguous", hash_lines == list(range(1, 41)), "bool", "the # lines are lines 1-40")
+    put("co2.hash_lines_contiguous", hash_lines == list(range(1, len(hash_lines) + 1)), "bool", "the # lines are the first lines of the file")
     put("co2.header_line", header_no, "line number", "line that starts with 'year'", brief=41)
     put("co2.header", lines[header_no - 1], "text", "the header line verbatim",
         brief="year,month,decimal date,average,deseasonalized,ndays,sdev,unc")
@@ -411,13 +411,20 @@ def co2_numbers(path: Path):
         "rows with sdev < 0 but unc not negative")
     put("co2.sdev_zero_rows", sum(1 for r in rows if r["sdev"] == 0), "rows",
         "rows with sdev exactly 0 (an AVERAGEIF \">0\" would drop them, the script keeps them)")
-    put("co2.header_lines_32_34", lines[31:34], "text", "lines 32-34 verbatim", brief=[
+    k = next(i for i, l in enumerate(lines) if l.startswith("# Missing months"))
+    put("co2.header_mark_rule_lines", [k + 1, k + 3], "line numbers", "first and last line of the header's rule for the marks",
+        brief=[32, 34])
+    put("co2.header_lines_32_34", lines[k:k + 3], "text", "the header's rule for the marks, verbatim", brief=[
         "# Missing months have been interpolated, for NOAA data indicated by negative stdev",
         "# and uncertainty. We have no information for SIO data about Ndays, stdv, unc",
         "# so that they are also indicated by negative numbers"])
-    put("co2.header_maunakea", lines[35:39], "text", "lines 36-39 verbatim (the eruption note)")
-    put("co2.header_keeling", lines[24:27], "text", "lines 25-27 verbatim (who made the data before May 1974)")
-    put("co2.header_terms", lines[3:11], "text", "lines 4-11 verbatim (USE OF NOAA GML DATA)")
+    k = next(i for i, l in enumerate(lines) if l.startswith("# NOTE: Due to the eruption"))
+    put("co2.header_maunakea", lines[k:k + 4], "text", f"lines {k + 1}-{k + 4} verbatim (the eruption note)")
+    k = next(i for i, l in enumerate(lines) if l.startswith("# Data from March 1958"))
+    put("co2.header_keeling", lines[k:k + 3], "text", f"lines {k + 1}-{k + 3} verbatim (who made the data before May 1974)")
+    k = next(i for i, l in enumerate(lines) if l.startswith("# These data are made freely"))
+    k2 = next(i for i, l in enumerate(lines) if i > k and l.strip() == "#")
+    put("co2.header_terms", lines[k:k2], "text", f"lines {k + 1}-{k2} verbatim (USE OF NOAA GML DATA)")
     mk = [r for r in rows if (2022, 12) <= (r["year"], r["month"]) <= (2023, 6)]
     put("co2.maunakea_full_months", len(mk), "months",
         "December 2022 to June 2023 (the header: 'Observations starting from December 2022 to July 4, 2023 "
@@ -930,24 +937,43 @@ def published_numbers():
         source="https://pypi.org/pypi/uproot/json", status=P,
         quote="info.version 5.7.9; info.requires_dist ['awkward>=2.8.2', 'cramjam>=2.5.0', 'fsspec!=2026.2.0', 'numpy', "
               "'packaging', 'xxhash', ...extras]")
-    put("pub.uproot_conda_forge", None, "text", "version and dependencies on conda-forge; `conda install uproot --dry-run`",
-        source="https://api.anaconda.org/package/conda-forge/uproot", status="UNVERIFIED",
-        quote="api.anaconda.org timed out (60 s) and then answered 503 on 17 Dec 2026; the brief marks it 'at build'.")
-    cms_reason = ("opendata.cern.ch answered 504 Gateway Time-out to /api/records/6004, /api/records/30522, "
-                  "/record/6004 and / on 17 Dec 2026, eight tries over about ten minutes; not read today. "
-                  "The brief's values are kept as 'brief' only.")
-    for rid, brief in [
+    put("pub.uproot_conda_forge", "5.7.9 (noarch); depends on python >=3.10, awkward >=2.4.6, cramjam >=2.5.0, "
+        "python-xxhash, numpy, fsspec !=2026.2.0, packaging, typing_extensions >=4.1.0", "text",
+        "version and dependencies on conda-forge (api.anaconda.org, latest_version and its file's depends)",
+        source="https://api.anaconda.org/package/conda-forge/uproot", status=P,
+        quote="latest_version 5.7.9; noarch/uproot-5.7.9-pyhc364b38_0.conda depends ['python >=3.10', 'awkward >=2.4.6', "
+              "'cramjam >=2.5.0', 'python-xxhash', 'numpy', 'fsspec !=2026.2.0', 'packaging', 'typing_extensions >=4.1.0']")
+    put("conda.python_only_env", "23 packages, python 3.14.11 and pip 26.3.1 among them", "text",
+        "micromamba 2.3.3 create --dry-run -c conda-forge --override-channels python=3.14 (linux-64)",
+        source="local run", status="computed")
+    put("conda.uproot_adds", "21 packages, 29.5 MB to download (linux-64): uproot 5.7.9, awkward 2.15.1, awkward-cpp, "
+        "cramjam, fsspec, numpy 2.5.5, packaging, python-xxhash, xxhash, typing_extensions, importlib-metadata, zipp, "
+        "lazy-importer, libblas, libcblas, liblapack, libopenblas, libgfortran, libgfortran5, libstdcxx, "
+        "_x86_64-microarch-level", "text",
+        "the same dry run with uproot added, minus the Python-only list; sizes of the added packages summed",
+        source="local run", status="computed")
+    put("cern.nanoaod_uproot", "uproot named", "text", "CMS's getting-started page for NanoAOD names uproot",
+        source="https://opendata.cern.ch/docs/cms-getting-started-nanoaod", status=P,
+        quote="... interpreting ROOT file formats are found in the Scikit-HEP project (particularly uproot and awkward).")
+    for rid, val, quote in [
         ("6004", {"title": "/DoubleMuParked/Run2012B-22Jan2013-v1/AOD", "doi": "10.7483/OPENDATA.CMS.YLIC.86ZZ",
                   "events": 29308627, "files": 2279, "bytes": 8650555403090, "licence": "CC0-1.0",
                   "release": "CMSSW_5_3_7_patch5", "analysis_release": "CMSSW_5_3_32",
-                  "container": "cmssw_5_3_32-slc6_amd64_gcc472"}),
+                  "container": "cmssw_5_3_32-slc6_amd64_gcc472"},
+         "date_created 2012, published 2017, 8TeV pp; distribution number_events 29308627, number_files 2279, size "
+         "8650555403090; license CC0-1.0; methodology 'Step: RECO Release: CMSSW_5_3_7_patch5 Global tag: FT_R_53_V18::All'; "
+         "system_details release CMSSW_5_3_32, global_tag FT53_V21A_AN6, container_images "
+         "docker.io/cmsopendata/cmssw_5_3_32-slc6_amd64_gcc472:latest"),
         ("30522", {"title": "/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD",
                    "doi": "10.7483/OPENDATA.CMS.ZQS3.LGLP", "events": 45235604, "files": 29, "bytes": 42213844893,
-                   "licence": "CC0-1.0", "release": "CMSSW_10_6_26"}),
+                   "licence": "CC0-1.0", "release": "CMSSW_10_6_26"},
+         "date_created 2016, published 2024, 13TeV pp; number_events 45235604, number_files 29, size 42213844893; "
+         "license CC0-1.0; methodology 'Step NANO Release: CMSSW_10_6_26 Global tag: 106X_dataRun2_v35'; system_details: "
+         "'NANOAOD datasets are in the ROOT tree format and their analysis does not require the use of CMSSW or CMS open "
+         "data environments. They can be analysed with common ROOT and Python tools.'"),
     ]:
-        put(f"cern.record_{rid}", None, "record fields", "CMS Open Data record " + rid,
-            source=f"https://opendata.cern.ch/api/records/{rid}", status="UNVERIFIED", quote=cms_reason, brief=brief,
-            agrees=False)
+        put(f"cern.record_{rid}", val, "record fields", "CMS Open Data record " + rid,
+            source=f"https://opendata.cern.ch/api/records/{rid}", status=P, quote=quote, brief=val)
 
 
 # ------------------------------------------------------------------ output
@@ -986,9 +1012,12 @@ def write_md():
     for name, (url, fname, h, nb, lic) in SOURCES.items():
         L.append(f"| `{fname}` | {url} | {lic.replace('|', '/')} | {nb} | {rows_of[name]} | `{h}` |")
     L.append("| CMS Open Data records 6004, 30522 | https://opendata.cern.ch/api/records/6004 , /30522 | "
-             "not read: 504 all day | — | — | — |")
+             "CC0-1.0 (each record's `license`) | — | — | — |")
     L.append("")
-    L.append("Cache: `~/claude_sessions/data-cache/course2027/p4/` (outside the repository).")
+    L.append("Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the repository). "
+             "The fetch of 17 Dec 2026 (File Creation 19 Nov 2026: 40 `#` lines, 824 months, SHA-256 "
+             "`163cadae…5549d16`) stays in `p4/`; NOAA's file of 16 Dec 2026 adds November 2026, one `#` line, "
+             "and revises some monthly means in the second decimal.")
     L.append("")
     L.append("## Every number")
     L.append("")
@@ -1035,12 +1064,11 @@ def annotate():
               "py.seminar_part1", "run.cycle_py", "run.sdev_dictreader"):
         if not NUMBERS[k]["agrees"]:
             NOTES[k] = "a run prints this; the slide's comment must follow the run."
-    NOTES["pub.quote_sicp_year"] = ("the preface page opened today shows no year; 1985 (first edition) is not "
-                                    "confirmed by a page read today.")
+    NOTES["pub.quote_sicp_year"] = ("the preface page opened today shows no year; Wikipedia (read 21 Dec 2026) says "
+                                    "MIT Press published the first edition in 1984; the deck names the book and its "
+                                    "first edition's preface, no year.")
     NOTES["pub.hgnc_renamed"] = ("UNVERIFIED: 27 comes only from The Verge's search snippet ('some 27'); the article "
                                  "could not be opened and HGNC's paper was not read.")
-    NOTES["cern.record_6004"] = "UNVERIFIED: opendata.cern.ch answered 504 all session."
-    NOTES["cern.record_30522"] = "UNVERIFIED: opendata.cern.ch answered 504 all session."
     NOTES["ch4.first_last"] = "the brief gives no last month; here the last row is " + str(NUMBERS["ch4.first_last"]["value"][1])
     GENERAL_NOTES.extend([
         "Reinhart-Rogoff: the brief's row puts \"2.2%, not −0.1%\" beside \"a mean over rows 30 to 44 instead of 30 "
@@ -1056,13 +1084,12 @@ def annotate():
         "`sum()` against the loop (slide 22): Python 3.12+ adds floats in `sum` with compensation, so `sum` and the "
         "loop can differ in the last digit; both values are recorded.",
         "The machine check's straight line: \"about 16 ppm per decade (first to last row: 16.18)\"; the least-squares "
-        "line through all 824 months is recorded beside it (`co2.line_least_squares_per_decade`).",
+        "line through all months is recorded beside it (`co2.line_least_squares_per_decade`).",
         "Paths: this script and JSON follow the task (`figures/src/data2027/`, `lectures/content/data2027/p4.json`, "
         "`p4_co2.json`), not the brief's `figures/src/p04_data.py` → `public/data/p04_co2.json`; the build decides "
         "which one the deck reads.",
-        "uproot on conda-forge (version, dependencies, `conda install uproot --dry-run`) and the contents of a new "
-        "`python=3.14` environment were not recorded: api.anaconda.org timed out and then answered 503; "
-        "the PyPI metadata is recorded instead.",
+        "uproot on conda-forge and the dry runs: read and run on 21 Dec 2026 (api.anaconda.org; micromamba 2.3.3 "
+        "on linux-64, conda-forge only); the counts differ on macOS and Windows.",
     ])
 
 
