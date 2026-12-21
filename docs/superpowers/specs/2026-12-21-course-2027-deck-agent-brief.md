@@ -43,7 +43,9 @@ says how, and where the files go.
 - Cards `card card-primary` + one padding class; no `card-glass`, no other
   colour, no emoji in titles or headings (except the three system labels).
 - Captions one `note-text` line; numbers as style guide section 5 (U+2212,
-  thin space from five digits, no space before %, ± with spaces).
+  a thin space U+2009 between digit groups from five digits, `14 926`
+  never `14 926`; no space before %, ± with spaces). The gate fails a
+  plain space between groups.
 - Every formula through `<FormulaSteps steps="…">`, one new symbol per
   click; static KaTeX only restates.
 - Demo slides `class: demo` (figure with `class="fig-fill mt-sm"`), the room
@@ -66,6 +68,9 @@ helpful chat assistant that may run Python, with scripts under
 `/tmp/mcNN/runK/`. Put what they really answered on the slide (tool: "a
 chat assistant that runs Python, the file attached; three new chats",
 date) and all three answers in full on the lecture page. Name no model.
+Begin each machine-check prompt with: "Use only file reading and
+Python/shell commands. Do not use session, remote, web, messaging or
+agent tools." (Runs in weeks 1 and 3 tried to send messages.)
 If the brief's expected failure does not happen, the slide shows what did
 happen, and the check still applies.
 
