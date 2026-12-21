@@ -434,7 +434,7 @@ def co2_numbers(path: Path):
     put("co2.sheet_sdev_range", f"G{rows[0]['line']}:G{rows[-1]['line']}", "cells", "first and last data line, column G",
         brief="G42:G865")
     s_all = sum(r["sdev"] for r in rows)
-    put("co2.sdev.average_all", r2(s_all / n), "ppm", "=AVERAGE over all 824 sdev cells: sum() / 824",
+    put("co2.sdev.average_all", r2(s_all / n), "ppm", f"=AVERAGE over all {n} sdev cells: sum() / {n}",
         brief=-1.99)
     t_all, c_all = loop_mean([r["sdev"] for r in rows])
     put("co2.sdev.sum_all", r2(t_all), "ppm", "sum of all sdev cells", brief=-1638.73)
@@ -584,8 +584,8 @@ def co2_numbers(path: Path):
     put("co2.trail12.min_max", [r2(min(trail12)), r2(max(trail12))], "ppm", "lowest and highest point of the 12-month line",
         brief=[315.37, 428.87])
     # remainder
-    put("co2.divmod_12", [n // 12, n % 12], "[rows of 12, left over]", "824 // 12, 824 % 12", brief=[68, 8])
-    put("co2.divmod_check", (n // 12) * 12 + n % 12 == n, "bool", "68 × 12 + 8 = 824")
+    put("co2.divmod_12", [n // 12, n % 12], "[rows of 12, left over]", f"{n} // 12, {n} % 12", brief=[68, 8])
+    put("co2.divmod_check", (n // 12) * 12 + n % 12 == n, "bool", f"{n // 12} × 12 + {n % 12} = {n}")
     m58 = sum(1 for r in rows if r["year"] == 1958)
     m26 = sum(1 for r in rows if r["year"] == 2026)
     put("co2.calendar", f"{m58} + {len(full)} × 12 + {m26} = {m58 + len(full) * 12 + m26}", "text",
@@ -614,7 +614,7 @@ def co2_numbers(path: Path):
     sxy = sum((x - mx_) * (y - my_) for x, y in zip(xs, av))
     sxx = sum((x - mx_) ** 2 for x in xs)
     put("co2.line_least_squares_per_decade", r2(sxy / sxx * 10), "ppm per decade",
-        "least-squares slope of average on decimal date, all 824 months, × 10 (one straight line through all months)",
+        f"least-squares slope of average on decimal date, all {n} months, × 10 (one straight line through all months)",
         brief=16.0, agrees=round(sxy / sxx * 10) == 16)
     # bytes of "315.71"
     put("co2.bytes_31571", " ".join(f"{b:02X}" for b in "315.71".encode("ascii")), "hex", "the six ASCII bytes",

@@ -1,253 +1,564 @@
-# 3: How Computers Work
+# 3: The Command Line
 
-Lecture 3 is what lies underneath a data file. It opens on a table of ten
-short lines that takes 148 bytes on disk, and asks what a byte is and which
-148 these are. On the way it builds up bits, numbers, text and files, and
-the terminal commands that look around and change files. It closes with
-every one of the 148 bytes named.
+Which hour had the most requests, on whose clock, and how many lines were
+read to find it? The lecture answers on one file: the log of NASA Kennedy
+Space Center's web server for July 1995, one line per request, 205 242 368
+bytes. Its busiest hour is 13 July 1995, 09:00–10:00 on the server's clock,
+with 14 926 requests, the most of the 662 hours in the file. The lecture
+reaches that number with a dozen small programs started from a shell: it
+reads the file's two ends, counts its lines and bytes, checks the copy
+against its source with a checksum worked out by hand first, counts one
+hour with `grep`, then every hour with `cut | sort | uniq -c`, and writes
+the steps into a script that makes the count again from the archive's
+address.
+
+The slides are schematic: figures, demos, commands with their real output.
+The section **Lecture notes** below says in full sentences what the slides
+leave to the spoken word.
+
+**Uses:** [Information and Data](lecture_1.md) (bytes, hexadecimal, the
+byte 0A; a checksum named; the share as a fraction);
+[Inside a Computer](lecture_2.md) (a process; a file under a path).
+**Used later in:** [Python and Environments](lecture_4.md) (a typed command
+starts `python`; arithmetic over a column; the remainder as `%`);
+[Git and GitHub](lecture_5.md) (`rebuild.sh` committed; a commit id is a
+checksum); [Algorithms and Data Structures](lecture_6.md) (a dict of
+counts; a bucket by remainder); [Data Visualisation](lecture_7.md) (counts
+in bins); Reproducible Workflows and Tests (rebuild and compare); Machine
+Learning (next-word counts).
 
 ## What the lecture covers
 
-1. **The box** — a table of 148 bytes; input, algorithm, output; an
-   algorithm worked through by hand, one instruction at a time.
-2. **Data representation**: unary, binary and decimal counting as place
-   values; the bit and the byte; *n* bits give 2ⁿ values, and how many bits tell *k* things apart;
-   hexadecimal as the short way to write bytes, on the first five bytes of
-   `weather.csv` (`74 69 6D 65 2C`, 40 bits as 10 hex digits); where hex
-   appears.
-3. **How computers compute**: one binary addition, an hour count from 7 to
-   8; logic gates; how the CPU runs an algorithm, with the mean of `temp_c`
-   (7.16) as a loop of load, compare, add and jump; the memory hierarchy.
-4. **Numbers in computers**: integers of fixed width as a dial that wraps,
-   like an odometer; negative numbers counted back from zero (two's
-   complement); overflow from 127 to −128 and the type that gives bits their
-   meaning; floating point as scientific notation in base 2, on −16.3, the
-   coldest hour of the log; −16.3 as a float32, `C1 82 66 66`; the nine
-   daily means of `daily.csv` added in Python, 71.69999999999999; the step
-   from one float to the next near 9.4; the types of Python's values.
-5. **Text & encodings**: ASCII, and why `10.4` sorts before `5.0` as text;
-   Unicode and UTF-8, with `ą` encoded by hand; mojibake, with Lithuanian
-   letters; the encoding and the line ending in the Status Bar of VS Code;
-   what a spreadsheet does to a CSV file.
-6. **Files & formats**: file sizes; byte order, on the four bytes of −16.3;
-   the first bytes of a file say what it is; the Hex Editor extension by
-   Microsoft; the hexdump of the 148-byte table, every byte counted; −16.3
-   as text and as a float32.
-7. **Files from the terminal**: terminal and shell, zsh on macOS and Git
-   Bash on Windows; the terminal of VS Code; `pwd`, `ls` and `cd` as one
-   sequence that grows click by click; `mkdir`, `cp`, `mv` and `rm` as one
-   sequence on a folder listing, each output predicted before it appears.
-   Each command is one line, the same in both shells.
-8. **Compression & integrity**: lossless and lossy compression, with the
-   gzip size of the station's hourly log; a checksum worked by hand, what it
-   catches and what it misses. SHA-256 checksums are computed and checked in
-   Lecture 4.
+1. **The data and the number** (slides 1–6): the web server log of NASA
+   Kennedy Space Center, July 1995; its busiest hour, 14 926 requests; one
+   line field by field; the eight steps to the count.
+2. **The shell** (slides 7–17): terminal, shell and program; the prompt;
+   what the shell does with a line; the shell as a process that starts
+   processes; the parts of a command; absolute and relative paths
+   (`PathWalk`, demo); `pwd`, `ls`, `cd` (live); what the shell replaces; an
+   error message read.
+3. **One filter at a time** (slides 18–33): the two ends of the file; `wc`;
+   standard output and standard error; standard input and the pipe; the
+   last twelve bytes; a checksum by hand, the remainder, line 1's checksum,
+   what a sum misses (`TextBytes`, demo), SHA-256, the check against the
+   source; one hour counted with `grep`; the machine's answer; three
+   patterns on twelve lines (`GrepLines`, demo).
+4. **A tally by key** (slides 34–45): three rows of the room count 24 slips
+   (with the room); a tally; requests per hour of the day, one stage at a
+   time (live); lines in and out of each stage (`PipeStages`, demo); the
+   counts add up to the lines read; day and hour; the clock of the log and
+   UTC (`PipeStages`, demo); the machine check; `awk`; the share of requests
+   with an unknown size.
+5. **Repeatable** (slides 46–53): `rebuild.sh` line by line (live); the exit
+   status; `set -e`; a batch job at CERN; requests per hour drawn; the
+   answer.
+6. **Recap** (54), **For the Curious** (55–63), **Check Yourself**
+   (64–70), Glossary.
 
-## The lecture, part by part
+Four **Quick Check** slides (13, 33, 42, 49) state a task; the answer
+appears on a click.
 
-The lecture is slides 1–59. Slides 60–63 are the self-check quizzes and
-take no lecture time. To jump, type the slide number and press Enter.
+## Mathematics used for the first time
 
-| Slides | Part |
-|--|--|
-| 1–8 | The table of 148 bytes; the box: input, algorithm, output |
-| 9–20 | Unary, binary and decimal counting, the bit and the byte; hex on the first bytes of `weather.csv` |
-| 21–25 | Adding in binary, logic gates; how the CPU computes the mean; the memory hierarchy |
-| 26–35 | Integers, two's complement, overflow; floats, −16.3 as a float32, the sum of the nine daily means |
-| 36–43 | Text and encodings; `10.4` before `5.0` answered in bytes at 37 |
-| 44–50 | Files and formats; the 148 bytes counted at 49; −16.3 as text and as binary |
-| 51–55 | Files from the terminal: `pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm` |
-| 56–58 | Compression, a checksum by hand |
-| 59 | Recap |
+Each notion enters as a picture, a sentence, its expression, a number from
+the log pushed through, and a check. No new symbol: every expression is
+words and numbers.
 
-- **Slide 19** (The First Five Bytes of `weather.csv`): hex is the short way
-  to write bytes. One conversion only, `0x2C` = 2 × 16 + 12 = 44.
-- **Slide 32** (−16.3 as a float32): the four bytes `C1 82 66 66` come back
-  on slide 46 (byte order) and slide 50 (stored lowest byte first).
-- **Slide 37** (the ASCII table): sorted as text, `10.4` comes before `5.0`,
-  because `1` is 0x31 and `5` is 0x35.
-- **Predict, then click.** Slides 19, 32, 54 and 55 grow step by step: a
-  command or a row of bits first, its output or its next form on the click.
-  Slide 39 highlights one line per click. The runners of slides 32, 33 and
-  40 print nothing until ▶. Before each click, ask the room for the
-  prediction named under **Ask:** in the note.
-- **The slides carry everything.** Every command is on its slide with its
-  output, so nothing is opened beside the deck.
+| Notion | Slides | The number |
+|--|--|--|
+| a tally by key | 35–40 | 8 + 9 + 7 = 24 slips; 62 450 + … + 69 362 = 1 891 714 requests, and the piece: 1 891 715 lines read |
+| a checksum as a sum of bytes | 24, 26–27 | `200 6245`: 387; line 1: 5330 |
+| the remainder | 25–26 | 387 = 1 × 256 + 131; 5330 = 20 × 256 + 210 |
+| hours in a span | 40 | 27 × 24 + 14 = 662 |
+| a clock 4 hours behind UTC | 41–42 | 09:41:55 + 4 h = 13:41:55 UTC |
+| the share a filter keeps | 45 | 19 726 ÷ 1 891 714 = 0.0104 = 1.04% |
+
+## Lecture notes
+
+### The data and the number (slides 1–6)
+
+The file is the access log of the web server of NASA's Kennedy Space
+Center for July 1995, from the Internet Traffic Archive
+(`ita.ee.lbl.gov/html/contrib/NASA-HTTP.html`). The logs were collected by
+Jim Dumoulin of the Kennedy Space Center and contributed by Martin Arlitt
+and Carey Williamson of the University of Saskatchewan. The archive's page
+says: "The traces may be freely redistributed." and "Please do not however
+attempt any analysis beyond general traffic patterns." So the lecture
+counts by hour, day, status and size, never by host; lines are shown as
+they are.
+
+Each line is one request the server answered: the host that asked; two
+fields that are `-` on every line; the time in square brackets with the
+zone `-0400`; the request in quotes (`GET` and a path, mostly); the status
+the server answered (200 sent, 304 not changed since the browser's copy,
+302 sent elsewhere, 404 no such page); the size of the reply in bytes, or
+`-` where it is unknown (19 726 requests). The file is 205 242 368 bytes,
+20 676 672 packed as `.gz`. It holds 1 891 714 whole lines and, after the
+last line end, 8 bytes more: `alyssa.p`, the start of a host name. The
+archive's page says the log runs from 1 to 31 July; the last whole line is
+stamped 28 July, 13:32:25. The file marks an unknown size with `-` and its
+own early end with nothing at all.
+
+The opening number, 14 926 requests in the hour 13 July 09:00–10:00, is the
+largest of the 662 hours that have a request; the mean hour has 2858. That
+morning, at 09:41:55 (NASA's mission page for STS-70), Space Shuttle
+Discovery lifted off from the Kennedy Space Center. The eight steps of
+slide 6 are the plan of the lecture; the notes name each step where it is
+done.
+
+### The shell (slides 7–17)
+
+The terminal is a window; the shell is the program inside it that reads a
+typed line, starts the program the line names and waits for the next
+line. On macOS the shell is zsh; on Windows the course uses Git Bash,
+which comes with Git and brings bash and the Unix programs (`head`, `wc`,
+`cut`, `sort`, `grep`, `awk`, `xxd`, `gzip`, `curl`). Almost every line of
+the lecture is typed the same in both. The prompt shows the user and the
+computer, the folder the shell is in (the working directory) and a sign:
+`%` in zsh, `$` in bash. The slides write `$` before a typed line.
+
+The shell does six things with a line: it waits for `Enter`; it splits the
+line into words at the spaces; it replaces what it knows (`~` becomes the
+home folder, `data/raw/*` the names of the files there); it finds the
+program the first word names, by searching the folders listed in `PATH`;
+it starts that program with the other words and shows its output; and it
+keeps the number the program ends with, its exit status, before printing
+the prompt again. `cd` is done by the shell itself. The shell is a running
+program, a process, and each command it starts is another process, alive
+for as long as it runs. `wc -l` counts the bytes `0A` that end the lines:
+1 891 714.
+
+A command is the program's name, its options (how to work: `-n 1`) and its
+arguments (what to work on: a path). A space separates words, so
+`wc -l nasa log.txt` hands `wc` two names, `nasa` and `log.txt`; in quotes,
+`"nasa log.txt"` is one. A path names a file: absolute from the root `/`
+(`/Users/you/nasa-log/data/raw/jul95.log` on a Mac,
+`/c/Users/you/nasa-log/…` in Git Bash), relative from the working
+directory (`data/raw/jul95.log`), which `pwd` prints. `..` is the folder
+above, `~` the home folder. A relative path is the same on every laptop.
+An error message names who reports before its first colon: `zsh:` or
+`bash:` when the shell found no program, `head:` when the program found no
+file.
+
+### One filter at a time (slides 18–33)
+
+`head -n 1` and `tail -n 2` show the two ends of the file. The last "line"
+is the piece `alyssa.p`: zsh marks the missing line end with an inverted
+`%`. Line 1 is 86 characters and the line end, 87 bytes; if every line were
+that long, 205 242 368 bytes would hold 2 359 108 lines. `wc -l` finds
+1 891 714, so the mean line is 108.5 bytes (the shortest request 62 bytes,
+the longest 390, line ends included).
+
+Every program has three streams: standard input, what it reads; standard
+output, what it prints; standard error, its messages. `>` leads standard
+output into a file and empties the file first; an error still reaches the
+screen, so a failed `head` leaves an empty file of 0 bytes. With `<` the
+shell opens the file and hands it to the program as standard input; with
+`A | B` the standard output of A is the standard input of B, and both run
+at once. A program that reads lines and passes on some of them, or part of
+each, is a filter. `tail -c 12 | xxd` shows the last twelve bytes in
+hexadecimal: `0a` is the last line end, and the 8 bytes after it,
+`alyssa.p`, are not counted by `wc -l`.
+
+A checksum is a short number computed from every byte: equal bytes give
+an equal checksum. The simplest is the sum. The last two fields of line 1,
+`200 6245`, are the bytes 50, 48, 48, 32, 54, 50, 52, 53, which add to 387.
+The sum grows with the text; to keep it in one byte (2⁸ = 256 values, 0 to
+255) only the remainder is kept, what is left after every whole 256 is
+taken out: 387 = 1 × 256 + 131, so 131. Line 1 with its line end adds to
+5330 = 20 × 256 + 210: its checksum is 210, `d2` in hexadecimal, the last
+byte of the sum. One digit changed, `6246`, gives 5331 and 211; two digits
+swapped, `6254`, give 5330 and 210 again: a sum does not see the order of
+the bytes, and one changed file in 256 keeps the old remainder by chance.
+SHA-256 mixes every byte and their order into 256 bits, written as 64
+hexadecimal digits of 4 bits each. The plain sum of all 205 242 368 bytes
+is 14 576 371 463, and mod 256 it is 7.
+
+The check against the source: a `.gz` carries the CRC-32 checksum of the
+unpacked bytes, written in 1995 by the program that packed it (`6656c0d8`,
+in the last eight bytes of the `.gz`, lowest byte first, followed by the
+size). `gzip -t` computes it again and agrees, so the unpacked file is the
+one that was packed, piece and all: the copy was not cut on the way. The
+archive's page gives the sizes (20.7 MB packed, 205.2 MB unpacked) and
+3 461 612 requests for July and August together; 1 891 714 + 1 569 898
+agree. It gives no SHA-256, so `jul95.sha256` keeps the one computed on the
+day of the download: `199109ed…9d27488` for the `.gz`.
+
+`grep` passes on the lines that hold a text; `grep -c` counts them. The
+hour 13 July 09:00 is the text `13/Jul/1995:09`: 14 926 lines. A pattern
+matches wherever its text stands: `grep -c 404` counts 16 045 lines, of
+which 10 845 have the status 404 (`grep -c '" 404 '`, the quote and the
+spaces around the status) and the rest hold `404` inside a size or a path.
+`grep -c -v GET` counts the lines without `GET`: 4069 (3952 `HEAD`, 111
+`POST`, 5 requests with no method, all status 400, and the piece). Ugrep,
+another `grep`, counts 4068 on the same file; the numbers on the slides are
+GNU `grep`'s, as in Git Bash.
+
+### A tally by key (slides 34–45)
+
+A tally is each key once, with the number of lines that carry it; the key
+is the part of a line that is counted by. The pipeline
+`cut -d' ' -f4 | cut -d: -f2 | sort | uniq -c` is the room's three rows:
+`cut` keeps a part of each line (field 4 at the spaces, then field 2 at the
+colons: the hour), `sort` puts equal keys next to each other, `uniq -c`
+counts each run of equal neighbouring lines. Without `sort` it counts runs:
+the log is in time order, so each hour of each day is its own run, 662 of
+them and the piece. `sort -n` orders lines by the number they start with;
+a plain `sort` compares text, character by character, so as text `99981`
+comes after `999424`. Here a plain `sort` happens to give the same order,
+because `uniq -c` pads its counts to one width (GNU, Git Bash: 7
+characters).
+
+The tally by hour of the day has 25 rows, not 24: the piece has no space
+and no colon, and `cut` passes such a line on whole, so `alyssa.p` becomes
+a row of its own. `cut` also ends the piece with a line end of its own, so
+the pipe carries 1 891 715 lines: 1 891 714 requests and the piece. The 24
+counts add up to 1 891 714; every line read is in exactly one row. Over the
+month the busiest hour of the day is 14:00–15:00, with 122 479 requests in
+28 days. With characters 2 to 15 of the time field as the key
+(`13/Jul/1995:09`) the tally has 663 rows: the 662 hours from 1 July 00:00
+to 28 July 13:00 (27 × 24 + 14) and the piece, now `lyssa.p`. Its largest
+row equals `grep -c`: 14 926.
+
+`export LC_ALL=C` makes every program compare bytes: `sort` gives the same
+order on every system and is about three times faster (0.37 s against
+1.1 s for the tally by day and hour on Linux; 8 lines of the file hold
+bytes above 127). The zone `-0400` says the server's clock is 4 hours
+behind UTC, the clock all zones are counted from: 09:41:55 as written is
+13:41:55 UTC, the busiest hour is 13:00 UTC, the busiest hour of the day 18
+UTC, and 13 July has 134 203 requests as written and 137 071 by the UTC
+day. The pipeline does not do this arithmetic; `PipeStages` shows it
+computed by a program.
+
+`awk` runs a small test on every line and passes on the lines for which it
+holds. It splits a line at runs of spaces into fields `$1`, `$2`, …; `NF`
+is their number (8 to 56 on a request, because the request may hold
+spaces), `$NF` the last field, `$(NF-1)` the one before. `$NF == "-"` keeps
+19 726 lines, `$(NF-1) == 404` keeps 10 845, as `grep -c '" 404 '`. The
+share of requests with an unknown size is 19 726 ÷ 1 891 714 = 0.0104,
+1.04%; on the twelve lines of `GrepLines`, 2 of 11 requests, 0.18. Kept and
+dropped add up: 19 726 + 1 871 988 = 1 891 714 (`$NF != "-"` prints
+1 871 989 lines, the piece among them). A sum of the sizes counts `-` as 0:
+38 695 973 491 bytes, 20 456 a request over all requests, 20 671 over those
+with a size. Counting and filtering is what these programs do well;
+arithmetic over a column wants a programming language.
+
+### The machine check (slides 31 and 43)
+
+Run on 21 December 2026: a chat assistant that runs Python, the packed
+log `NASA_access_log_Jul95.gz` (20 676 672 bytes) attached, in six new
+chats: five with the question as a student types it, one with the
+specification. Every chat took the `.gz`, unpacked it and ran code on the
+whole file.
+
+The question as a student types it:
+
+```text
+I have the NASA web server log of July 1995, NASA_access_log_Jul95, 205 MB. Lines look like this:
+199.72.81.55 - - [01/Jul/1995:00:00:01 -0400] "GET /history/apollo/ HTTP/1.0" 200 6245
+unicomp6.unicomp.net - - [01/Jul/1995:00:00:06 -0400] "GET /shuttle/countdown/ HTTP/1.0" 200 3985
+Which hour had the most requests? Give me one command for the terminal.
+```
+
+| Run | Answered first | The other reading | The clock | The piece `alyssa.p` |
+|--|--|--|--|--|
+| 1 | 13 July 09:00, 14 926 | hour 14 of every day, 122 479 | `-0400`, not converted | "Every line in the file has a timestamp" |
+| 2 | 13 July 09:00, 14 926 | hour 14 of every day, 122 479 | `-0400` | "Every line has a timestamp" |
+| 3 | 13 July 09:00, 14 926 | hour 14, "about 122,479" | not named | not named |
+| 4 | 13 July 09:00, 14 926 | the command for it, no number | `-0400` | named: "It doesn't change the result" |
+| 5 | 13 July 09:00, 14 926 | hour 14 of every day, 122 479 | "UTC-4 (`-0400`)" | named: "the commands skip it" |
+
+The failure the lecture prepared for, a line that answers the hour of the
+day (`122479 14`) as if it were the busiest hour, did not happen: all five
+answered one hour of the month first and named the other reading. The
+check of slide 43 still applies, and it finds one false sentence: runs 1
+and 2 say every line has a timestamp, and `tail -n 1` shows the line that
+has none. Every one-liner of the five was run again on the unpacked file
+with `LC_ALL=C`, and each prints what its answer says. The line on slide 31
+is run 4's: `awk '{print substr($4,2,14)}'` keeps characters 2 to 15 of
+field 4, as `cut -c2-15` does; its tally has 663 rows (662 hours and one
+empty key, from the piece) and its counts add up to 1 891 715. Three of the
+five lines start with `zcat`, which on macOS may look for a file ending in
+`.Z`; `gzip -dc` reads a `.gz` on both systems.
+
+The same question as a specification:
+
+```text
+One request per line. Field 4 between spaces is the time, [DD/Mon/YYYY:HH:MM:SS; the zone is −0400 on every line. Count the lines for each day and hour as written (characters 2 to 15 of field 4). Print the largest count with its key. Print also the number of lines read and every key that is not a day and an hour. Use only cut, sort, uniq, wc, head, tail, grep, awk; it must run in zsh on macOS and in Git Bash.
+```
+
+Run 6 answered it with 14 926 for `13/Jul/1995:09`, 1 891 715 lines read
+and one key that is not a day and an hour (an empty key, from the piece),
+and said why `wc -l` prints one line fewer. The specification asks for the
+checks, so the answer brings them.
+
+??? note "Run 1, as asked: the answer"
+
+    The busiest single hour was **13 July 1995, 09:00–09:59 (server time, -0400)**, with **14,926 requests**.
+
+    ```bash
+    zcat NASA_access_log_Jul95.gz | grep -oE '\[[0-9]{2}/[A-Za-z]{3}/[0-9]{4}:[0-9]{2}' | sort | uniq -c | sort -rn | head -1
+    ```
+
+    Output:
+
+    ```
+      14926 [13/Jul/1995:09
+    ```
+
+    This pulls out the `[day/month/year:hour` part of each line, counts each distinct value, and shows the top one. I ran it on your file and it takes about a second. The file you attached is the gzipped version, so the command uses `zcat`. If you've already unzipped it, use `grep -oE '...' NASA_access_log_Jul95 | ...` instead.
+
+    Next busiest hours: 13 Jul 08:00 (11,567) and 13 Jul 10:00 (10,214).
+
+    If you meant the hour of the day across the whole month, such as "what time of day is busiest", use this:
+
+    ```bash
+    zcat NASA_access_log_Jul95.gz | grep -oE '\[[0-9]{2}/[A-Za-z]{3}/[0-9]{4}:[0-9]{2}' | cut -d: -f2 | sort | uniq -c | sort -rn | head -1
+    ```
+
+    That gives hour 14 (14:00–14:59) with 122,479 requests, followed by 12:00 (122,085) and 15:00 (121,200).
+
+    Notes:
+    - The timestamps are in local server time (-0400), and I did not convert them.
+    - Every line in the file has a timestamp, and the file has 1,891,714 lines.
+    - If `grep` complains about invalid multibyte data, put `LC_ALL=C` before it. A few lines contain non-UTF-8 bytes.
+
+??? note "Run 2, as asked: the answer"
+
+    The busiest single hour was 09:00-09:59 on 13 July 1995, with 14,926 requests. The next busiest was 08:00 on the same day, with 11,567. Times are the server's local time (-0400).
+
+    The attached file is gzipped, so this command reads it with `zcat`:
+
+    ```bash
+    zcat NASA_access_log_Jul95.gz | awk '{split($4,a,":"); c[substr(a[1],2)" "a[2]]++} END{for(k in c) print c[k], k}' | sort -rn | head -1
+    ```
+
+    It prints `14926 13/Jul/1995 09`: the count, then the date and hour. If your copy is the unzipped 205 MB file, use `awk '...' NASA_access_log_Jul95` instead of `zcat ... |`.
+
+    The "hour with the most requests" could also mean the hour of the day summed over all of July, which gives a different answer. For that, use:
+
+    ```bash
+    zcat NASA_access_log_Jul95.gz | awk '{split($4,a,":"); c[a[2]]++} END{for(k in c) print c[k], k}' | sort -rn | head -1
+    ```
+
+    This prints `122479 14`, so 14:00-14:59 was the busiest hour of the day across the month. The 12:00 and 15:00 hours were close behind, with 122,085 and 121,200 requests.
+
+    I ran this on the whole file, which has 1,891,714 lines and 205,242,368 bytes uncompressed. Every line has a timestamp in the format you showed.
+
+??? note "Run 3, as asked: the answer"
+
+    **13 July 1995, 09:00 to 09:59** had the most requests: **14,926**. The next busiest hours were 08:00 on the same day (11,567) and 10:00 (10,214). If "hour" means time of day across the whole month instead, 14:00 is the busiest, with about 122,479 requests in total.
+
+    One command for the terminal, on the uncompressed file:
+
+    ```
+    grep -oE '[0-9]{2}/Jul/1995:[0-9]{2}' NASA_access_log_Jul95 | sort | uniq -c | sort -rn | head -1
+    ```
+
+    It prints `14926 13/Jul/1995:09`. For the `.gz` file, use `zcat NASA_access_log_Jul95.gz | grep ...` in place of `grep ... NASA_access_log_Jul95`.
+
+??? note "Run 4, as asked: the answer"
+
+    **13 July 1995, 09:00 to 09:59, with 14,926 requests.** That is the busiest hour of the month. The next three are 08:00 on the same day (11,567), 10:00 (10,214) and 11:00 (9,748). Hours are in the log's own timezone (-0400).
+
+    Command for the plain-text log:
+
+    ```bash
+    awk '{print substr($4,2,14)}' NASA_access_log_Jul95 | sort | uniq -c | sort -rn | head -1
+    ```
+
+    Output:
+
+    ```
+      14926 13/Jul/1995:09
+    ```
+
+    The file you attached is gzipped. To run it on that directly:
+
+    ```bash
+    gzip -dc NASA_access_log_Jul95.gz | awk '{print substr($4,2,14)}' | sort | uniq -c | sort -rn | head -1
+    ```
+
+    How it works: field 4 is `[13/Jul/1995:09:21:44`. `substr($4,2,14)` drops the `[` and keeps the date plus the hour (`13/Jul/1995:09`). `sort | uniq -c` counts each date-hour, `sort -rn` puts the largest first, and `head -1` keeps the top one. The date is kept in the key so the same hour on different days isn't merged.
+
+    If you want the busiest hour of the day regardless of date, use `substr($4,14,2)` instead.
+
+    The file has 1,891,714 lines, and one of them is a truncated fragment (`alyssa.p`) with no timestamp. It doesn't change the result.
+
+??? note "Run 5, as asked: the answer"
+
+    The busiest hour was 09:00–09:59 on 13 July 1995, with 14,926 requests. This command finds it:
+
+    ```sh
+    zcat NASA_access_log_Jul95.gz | grep -o '\[[^:]*:[0-9][0-9]' | sort | uniq -c | sort -rn | head -1
+    ```
+
+    Output on your file:
+
+    ```
+      14926 [13/Jul/1995:09
+    ```
+
+    - **How it works:** `grep -o` pulls out the date and hour from each timestamp, such as `[13/Jul/1995:09`. `sort | uniq -c` counts each distinct hour, and `sort -rn | head -1` keeps the largest count.
+    - **Compressed file:** the file you attached is gzip-compressed, so I used `zcat`. If you have the unpacked 205 MB file, use `cat NASA_access_log_Jul95 | grep ...`, or put the filename after `grep -o '...'`.
+    - **Time zone:** the hour is in the server's local time, UTC-4 (`-0400`). Every line in the log has that offset.
+    - **If you meant hour of day:** if you want the busiest clock hour summed over all of July, that is 14:00–14:59, with 122,479 requests. Use this command:
+
+    ```sh
+    zcat NASA_access_log_Jul95.gz | grep -o '^[^[]*\[[^:]*:[0-9][0-9]' | sed 's/.*://' | sort | uniq -c | sort -rn | head -1
+    ```
+
+    - **Data note:** the last line of the file is cut off (`alyssa.p`). It is not a valid log line and the commands skip it.
+
+??? note "Run 6, as a specification: the answer"
+
+    The busiest hour is 13/Jul/1995:09, with 14926 lines. 1891715 lines were read, and one key is not a day and an hour.
+
+    Run this in the folder that holds the log. It uses only awk, sort, uniq, grep and head, so it works in zsh on macOS and in Git Bash.
+
+    ```sh
+    export LC_ALL=C
+    f=NASA_access_log_Jul95
+
+    # key = characters 2-15 of field 4, e.g. 13/Jul/1995:09
+    awk '{print substr($4,2,14)}' "$f" | sort | uniq -c > counts.tmp
+
+    echo "Lines read: $(awk 'END{print NR}' "$f")"
+    echo "Largest count:";  sort -k1,1nr counts.tmp | head -1
+    echo "Keys that are not DD/Mon/YYYY:HH:"
+    grep -v -E '^ *[0-9]+ [0-9]{2}/[A-Z][a-z]{2}/[0-9]{4}:[0-9]{2}$' counts.tmp
+    ```
+
+    Output on your file:
+
+    ```
+    Lines read: 1891715
+    Largest count:
+      14926 13/Jul/1995:09
+    Keys that are not DD/Mon/YYYY:HH:
+          1 
+    ```
+
+    - **Largest count:** 14926 lines fall in 13/Jul/1995 at hour 09. The next two are 11567 (13/Jul, hour 08) and 10214 (13/Jul, hour 10), so there is no tie. There are 662 valid day-hour keys.
+    - **Bad key:** the last line of the file is cut off: `alyssa.p`. It has no newline and has fewer than 4 fields, so its key is empty. It is counted once, shown as the blank key above.
+    - **Why 1891715, not 1891714:** `wc -l` prints 1891714 because it counts newline characters, and the cut-off last line has none. I count lines with awk's `NR`, which includes it. The counts add up to 1891715.
+    - **Why awk for the key:** `cut -d' ' -f4 | cut -c2-15` would turn that cut-off line into the key `lyssa.p`, because `cut` passes through a line that has no delimiter. awk gives an empty key instead, so the line shows up in the check.
+    - **Other checks:** there are no CR characters, and every other line matches `host - - [DD/Jul/1995:HH:MM:SS -0400] `.
+    - **Leftover file:** the script leaves `counts.tmp` in the current folder, and you can delete it.
+    - **Setting `LC_ALL=C`:** this keeps `sort` and `awk` byte-based, so any non-ASCII bytes in the log cannot change the result.
+
+### Repeatable (slides 46–53)
+
+A script is a file of commands, run from the top with one command:
+`bash rebuild.sh`. Its first line, `#!/usr/bin/env bash`, names the
+program that runs it; the rest are the lines of the lecture, pasted, from
+the archive's address to the count: `curl -fsS -o` fetches the `.gz`
+(`-f` fails on an error page, `-sS` prints only errors), `gzip -dc` unpacks
+it, the tally by day and hour goes into `results/per_hour.txt` and its last
+line is printed. After `rm -r data results` one command makes everything
+again; two runs give the same 15 242 bytes and the same SHA-256
+(`11f0a718…22a00b1e`). macOS pads the counts of `uniq -c` with fewer spaces,
+so across systems the line `14926 13/Jul/1995:09` is compared, not the
+checksum of the file.
+
+Every program ends by handing the shell a number, its exit status: 0 for
+success, another number for "no" or a failure; `$?` holds the last one.
+`grep -c` prints `0` and ends with 1 when it found no line, as for
+`31/Jul/1995`. Without `set -e` a script runs every line and reports the
+status of its last one: with the address wrong (`Jul96`), `curl` reports
+error 22 (the server answered 404), the old file is unpacked and counted,
+and the script ends with 0, a result that looks right and was not made by
+this run. With `set -e` as line 2 the script stops at `curl` and ends with
+22. The exit status of a pipe is that of its last program, so `set -e`
+does not see a failure in the middle of one; `set -o pipefail` makes the
+pipe's status that of the last stage that failed.
+
+At CERN a batch job is a shell script. The quick start of CERN's batch
+service (`batchdocs.web.cern.ch/local/quick.html`, open without sign-in on
+21 December 2026) starts from lxplus.cern.ch, CERN's login computers, and
+a submit file whose lines `executable = hello_world.sh`,
+`output = output/hello.$(ClusterId).$(ProcId).out` and
+`error = error/hello.$(ClusterId).$(ProcId).err` name the script and send
+its standard output and standard error into two files; `$(ClusterId)` and
+`$(ProcId)` are filled in by the batch system with the numbers of the job.
+The job runs on a computer nobody sits at: its exit status and its two
+streams are all that comes back.
+
+The figure of slide 52 draws the 662 rows of the tally by day and hour:
+day and night; the weekends of 8–9, 15–16 and 22–23 July lowest, 35 267 to
+47 854 requests a day; 13 July, a Thursday, the busiest day (134 203), its
+09:00 hour 5.2 times the mean hour. The answer: 14 926 of 1 891 714
+requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
+13:00–14:00 UTC, found among 1 891 715 lines read, and made again by
+`bash rebuild.sh`.
 
 ??? info "For the lecturer"
 
-    When time is short, skip the slides of this table.
+    **Before the lecture:** the terminal in `nasa-log`, with `README.md`,
+    `jul95.sha256` and `data/raw/jul95.log.gz` and `jul95.log` in place
+    (`results` empty). Run `bash rebuild.sh` once in the room to try the
+    network: slide 47 downloads 20.7 MB twice. If the network fails, read
+    slide 47 from its recorded output and run the script with the `curl`
+    line commented out. Run the student's prompt on the room's own chat
+    tools and replace the machine's rows of slides 31 and 43 if the answers
+    differ. Open `batchdocs.web.cern.ch/local/quick.html` and copy the
+    three lines of slide 51 from it.
 
-    | Skip if time is short | Slides |
-    |--|--|
-    | Data and Code as Files | 8 |
-    | Where Hex Appears | 20 |
-    | Logical Operations | 23 |
-    | The Memory Hierarchy | 25 |
-    | The Steps Between Floats, The Type of a Value | 34–35 |
-    | Text and Bytes in Python | 40 |
-    | What a Spreadsheet Changes, with its live moment | 43 |
-    | File Sizes, Byte Order | 45–46 |
-    | Install the Hex Editor | 48 |
-    | Compression, A Checksum by Hand | 57–58 |
+    **Props for slide 35:** the 24 slips, every 1529th line of the 36 707
+    requests of 13 July 08:00–10:59 from the 765th (lines 915 229, 916 758,
+    … 950 396 of the file; `lectures/content/data2027/p3_slips.json`),
+    printed one whole line across each strip with the two digits of the
+    hour in a box between two fold marks, and shuffled. Plain paper; nothing
+    to buy. Row 1, about eight students, folds three strips each; if the
+    row is shorter, the lecturer folds the strips left over. Expected:
+    08: 8, 09: 9, 10: 7.
 
-    Never skip slide 3 (the table of 148 bytes) or slide 59 (the Recap,
-    which names all 148). Slide 49 (Reading a Hexdump) is where the count
-    is done; reach it by about minute 65. Slides 10–18 (counting in unary,
-    binary and decimal, the byte, hex) take about ten minutes together.
+    **The machine check:** both prompts and all six answers are above, under
+    slides 31 and 43; say so if a student asks for the specification.
 
-## Live in the lecture
+    **Skip list, in this order:** the last click of slide 47 (the second
+    run and the two checksums); the zone switch of slide 41 (read its
+    table only); the third press of `GrepLines` (slide 32, `-v GET`).
 
-Three planned moments, each marked **Live:** in its slide's note. On the
-ASCII slide (37): a character typed by its code, and code 7, BEL, rung
-instead of printed. Try the bell on the laptop of the room first: the
-terminal of VS Code may stay silent. On the Unicode slide (38): a
-Word document saved on Windows under the name 🗺️ (WORLD MAP, U+1F5FA,
-picked with `Win+.`), and the bytes of that name.
-On *What a Spreadsheet Changes* (43): a two-line CSV opened in Excel, one cell
-retyped, saved, and compared with the copy kept before.
+    **Reserve, for an early finish,** shown before the answer slide: For
+    the Curious 7 (a tally by status), 3 (the tally in one pass), 2 (the
+    sum of a column).
 
-| | zsh · Git Bash | Output |
-|--|--|--|
-| Characters from codes | `printf '\x48\x69\n'` | `Hi` |
-| One character | `printf '\x41\n'` | `A` |
-| The code of a character | `printf '%d\n' "'A"` | `65` |
-| TAB, code 9 | `printf 'A\tB\n'` | `A       B` |
-| BEL, code 7 | `printf '\a'` | a beep, nothing printed |
+    **A Business School block** can take slides 3–6 and 30–31 (the log,
+    the count of one hour, the machine's answer) and the part "A Tally by
+    Key" (34–45); slides 23–29 alone are a checksum.
 
-### A file named 🗺️ (Unicode slide)
-
-Before the lecture, in Git Bash: `mkdir ~/map-demo`.
-
-1. In Word, open a blank document and press `F12`: the **Save As** box.
-   Go to `map-demo` in your home folder.
-2. Click into **File name**, press `Ctrl+A` and `Delete`. Press `Win+.`
-   (the Windows key and the full stop): the emoji panel opens. Type `map`,
-   click 🗺️ (WORLD MAP), press `Esc`. Keep the type **Word Document
-   (*.docx)** and select **Save**.
-3. In Git Bash:
-
-    | Line | Output |
-    |--|--|
-    | `cd ~/map-demo` | |
-    | `ls` | `🗺️.docx` (a box instead of the symbol is only the terminal's font) |
-    | `printf '\U0001F5FA\n'` | 🗺 |
-    | `ls *.docx \| xxd` | `00000000: f09f 97ba efb8 8f2e 646f 6378 0a` |
-
-   `f0 9f 97 ba` is U+1F5FA in four bytes; `ef b8 8f` is U+FE0F, an
-   invisible code point the emoji panel adds to ask for the emoji form. On
-   a Mac the panel is `Ctrl+Cmd+Space`.
-
-### A CSV through Excel (*What a Spreadsheet Changes*)
-
-Before the lecture, in Git Bash: `mkdir ~/excel-demo`. In VS Code,
-**File** > **New Text File**, paste the two lines, set `LF` and `UTF-8` in
-the Status Bar, and save as `excel_test.csv` in `excel-demo`:
-
-```text
-nr,station,date,reading,place
-007,SEPT2,1-2,12345678901234567,Užupis
-```
-
-Then in Git Bash, in `excel-demo`: `cp excel_test.csv excel_before.csv`.
-
-In class:
-
-1. In File Explorer, double-click `excel_test.csv` (or right-click,
-   **Open with** > **Excel**). Not **Data** > **From Text/CSV**: that
-   dialog lets you choose the types and the encoding, which is the repair.
-2. If each whole line stands in column A, Windows uses `;` between values,
-   as a Lithuanian region does: that is the first change already. Close
-   Excel, replace every `,` by `;` in both files in VS Code, start again.
-3. Point at row 2:
-
-    | Typed | Excel shows | Why |
-    |--|--|--|
-    | `007` | `7` | read as a number: the leading zeros go |
-    | `SEPT2`, `1-2` | dates, such as `2-Sep` and `2-Jan` | read as dates |
-    | `12345678901234567` | `1.23457E+16`; the formula bar shows `12345678901234500` | 15 significant digits at most: the last two are gone |
-    | `Užupis` | `UÅ¾upis` | a UTF-8 file without a BOM, read by the one-byte table of Windows |
-
-4. Click the `UÅ¾upis` cell and type `Užupis`, as anyone would repair it.
-   Press `Ctrl+S`; if a box warns about the CSV format, select **Keep
-   Current Format** (or **Yes**). Close Excel, and **Don't Save** if it
-   asks again.
-5. In Git Bash, `cat excel_before.csv`, then
-   `cat excel_test.csv`: `7`, the dates, `1.23457E+16`, and
-   `U�upis`. `xxd excel_test.csv` shows `0d0a` at each line end and
-   `ž` as one byte, `9E` on an English Windows or `FE` on a Lithuanian one:
-   the file is no longer UTF-8.
-
-Excel's version and the region settings change the details. Run it once on
-the lecture laptop; that run is the one to show.
+    **Recorded on Linux, to record on both systems before the lecture:**
+    the outputs on the slides are GNU coreutils 9.5, GNU grep 3.11 and
+    gawk 5.3.0 under `LC_ALL=C`, the programs Git Bash also ships; the
+    prompts (slide 9), the macOS error messages (slide 17) and the folder
+    `/Users/you` follow the form recorded on a Mac for the 2026 lecture.
+    To record in zsh on macOS and in Git Bash: the padding of `wc` and
+    `uniq -c`; the line of `gzip -tv`; `xxd`'s offset column; whether a
+    plain `sort` of the tally gives the same three lines; whether macOS
+    `cut` ends the piece with a line end (`cut … | wc -l` = 1 891 715);
+    what `grep`, `cut`, `sort` and `awk` do on the 8 lines with bytes
+    above 127 without `LC_ALL=C`; how macOS `awk` prints 38 695 973 491;
+    `shasum -a 256` in Git Bash (Git for Windows 2.56.1 ships
+    `usr/bin/core_perl/shasum`, `perl.exe` and `etc/profile.d/perlbin.sh`,
+    which puts that folder on `PATH`; not yet run on Windows); the seconds
+    of the pipelines of slides 37, 40 and 47 (0.37 s on Linux, 16 cores,
+    with `LC_ALL=C`; 1.1 s without).
 
 ## Check yourself
 
-No quiz interrupts the lecture. The deck closes with a self-check section,
-slides 60–63: three quiz slides for students to try afterwards. The same
-questions, with their answers:
+1. The last 8 bytes have no byte 0A.
+2. `uniq -c` counts runs of equal neighbouring lines.
+3. The text `404` also stands in sizes and paths.
+4. 13:41:55.
+5. 0.
+6. Two characters swapped.
 
-1. A sensor writes each reading as a 16-bit unsigned integer. How many
-   values can a reading take?
-   *2¹⁶ = 65 536, from 0 to 65 535.*
-2. In two's complement, what is the 4-bit pattern `1010`?
-   *−6: six steps back from `0000` (`1111` is −1). As an unsigned integer
-   the same bits are 10, and 10 − 16 = −6.*
-3. What is a file, at the simplest level?
-   *A named sequence of bytes kept by the operating system. The ending of the
-   name is only a hint at how to read them.*
 ## Paired seminar
 
-[Seminar 3](../seminars/seminar_03.md) types `daily.csv`, counts its 148
-bytes in VS Code's Hex Editor, then opens real files as bytes: a Lithuanian
-line in UTF-8 and Windows 1257, Lithuanian letters as JSON escapes in the
-Lithuanian weather service's station list, a PNG's first bytes and its size
-read with the byte order, and a zip of each. In Part 3 pairs predict, then
-measure, how many bytes a year of the hourly temperature of Vilnius takes
-as CSV and as float32. The commands of slides 54–55 are typed again in Seminar 4.
-
-## Slides that left the deck
-
-On 13 October 2026, after the note that the binary and hex computations at
-the end were skipped through, six slides left the numbers part for
-`lectures/content/parked/03_cut_slides.md`: 0x2A in Decimal, From
-Decimal to Binary and Hex, Bitwise Operations, Worked Example: 5.75 as
-float32, Why 0.1 Is Not Exact and The Float Stored for 0.1. Their place is
-taken by the first five bytes of `weather.csv` in hex, an hour count added in
-binary, −16.3 as a float32 and the sum of the nine daily means. The two
-slides on two's complement of before 13 October are parked there too. The same night the eight one-command slides
-of the terminal section (Where Am I, What Is Here, Change Folder, Make a
-Folder, Copy and Rename, Delete, and the old size and bytes slides) were
-parked; sequences that grow click by click replaced them.
-
-On 14 December 2026, after the course review, the deck ends at its answer
-and leaves the commands of Lecture 4 to Lecture 4. Six slides went to the
-same parked file: Bit Depth of an Image (fantasy game art, off the topic,
-its licence unclear), Read the Prompt, The Size of a File (`wc -c`), The
-Bytes of a File (`xxd`) and SHA-256, a Hash, all four shown again in
-Lecture 4, and Key Takeaways, merged into the Recap. Two quizzes on `wc -c`
-and SHA-256 went with them. The 28 big-type slides of counting, the
-byte, hex and ASCII (unary, the bulbs, binary digit, decimal and binary
-place values) became eight slides in the standard layout, with the same content in the
-same order; the binary addition and the logic gates lost their oversized
-type.
-
-## Take-aways
-
-- Everything in a computer is bits. A byte is eight of them and holds 256
-  values, written as two hex digits.
-- An integer of fixed width wraps around when it overflows, with no error.
-- A float holds about 7 significant digits in 32 bits and about 15 in 64.
-  Decimal fractions such as 9.4 are rounded: the nine daily means add up to
-  71.69999999999999, so two floats are compared with a tolerance.
-- An encoding is the table that turns bytes into characters. `a` to `z` are
-  one byte in every table. `ą` is two bytes in UTF-8.
-- Garbled letters mean the right bytes read with the wrong table. The file is
-  reopened with the right encoding, not retyped.
-- A file is a named sequence of bytes. The ending of its name is a hint; the
-  first bytes say what it is.
-- The terminal reaches files by typed lines: `pwd`, `ls` and `cd` look
-  around, `mkdir`, `cp`, `mv` and `rm` change things, and `rm` cannot be
-  undone.
-- A checksum is a short number computed from all the bytes of a file. Adding
-  them up catches one changed byte but misses two swapped ones.
+[Seminar 3 · Command Line](../seminars/seminar_03.md): a shell on every
+laptop; the July and August logs fetched with `curl`; ten lines counted by
+hand, by a tally and by a checksum; the whole log checked and read at both
+ends; the busiest minute and the 404 replies per day, each a tally grown
+stage by stage; one script with `set -e`; then a problem: for how long
+was the server silent in August 1995?

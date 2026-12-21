@@ -31,7 +31,7 @@ const GOOD = [
   { body: `# Is Vilnius Getting **Warmer**\n\n<MachineCheck asked="Fit the yearly means." tool="a chat assistant" date="21 December 2026" ran="yes" hand="+0.55 ± 0.11 °C per decade" machine="+0.054 °C per decade" />\n\n${note(5)}` },
   { fm: 'layout: section\nhideInToc: true', body: '# Section **Line**' },
   { fm: 'class: demo', body: `# A Line Walks **Downhill**\n\n<LineDescent src="p10_yearly_means" />\n\n${note(3)}` },
-  { body: `# One Step of the **Slope**\n\n$\\hat{a} \\leftarrow a - \\eta \\frac{\\partial S}{\\partial a}$, 12% of the 42 439 days.\n\n<QuickCheck>\n<template #task>\n\nη = 0.1, slope 2: the step.\n\n</template>\n<template #answer>\n\n0.2.\n\n</template>\n</QuickCheck>\n\n${note()}` },
+  { body: `# One Step of the **Slope**\n\n$\\hat{a} \\leftarrow a - \\eta \\frac{\\partial S}{\\partial a}$, 12% of the 42 439 days.\n\n<QuickCheck>\n<template #task>\n\nη = 0.1, slope 2: the step.\n\n</template>\n<template #answer>\n\n0.2.\n\n</template>\n</QuickCheck>\n\n${note()}` },
   { fm: 'class: demo', body: `# The Slope by Start **Year**\n\n<StartYear src="p10_yearly_means" />\n\n<VideoPlayer src="x.mp4" credit="CERN" />\n\n${note(3)}` },
   { body: `# Two Starts, One **Slope**\n\n<QuickCheck>\n<template #task>\n\nFrom 1961 and 1991.\n\n</template>\n<template #answer>\n\n+0.39 and +0.55.\n\n</template>\n</QuickCheck>\n\n${note()}` },
   { body: `# Recap\n\n| Part | You can now |\n|--|--|\n| Number | find the μ with the smallest S |\n| Line | fit a and b by steps |\n\n${note()}` },
@@ -94,8 +94,9 @@ expect('no machine check', 'machine-check', 'warn', (d) => { d.splice(10, 1); })
 expect('more new symbols than the budget', 'symbol-budget', 'warn', body(13, (b) => b.replace('$\\hat{a}', '$h, \\chi^2$, $\\hat{a}')));
 cases.at(-1).opts = { notation: { ...notation, budget: { P10: 8 } } };
 expect('a space before %', 'percent', 'fail', body(13, (b) => b.replace('12%', '12 %')));
-expect('five digits without a thin space', 'thousands', 'fail', body(13, (b) => b.replace('42 439', '42439')));
-expect('a run of bits is not a number', null, null, body(13, (b) => b.replace('42 439 days', '42 439 days; 01000001 is A')));
+expect('five digits without a thin space', 'thousands', 'fail', body(13, (b) => b.replace('42 439', '42439')));
+expect('five digits grouped with a plain space', 'thousands', 'fail', body(13, (b) => b.replace('42\u2009439', '42 439')));
+expect('a run of bits is not a number', null, null, body(13, (b) => b.replace('42 439 days', '42 439 days; 01000001 is A')));
 expect('a station id is not a number', null, null, body(3, (b) => `${b}\n\nStation LH000026730.`));
 expect('a slash between digits', 'division', 'warn', body(13, (b) => b.replace('12%', '56/124 = 0.45, 12%')));
 expect('a unit with a solidus is allowed', null, null, body(13, (b) => b.replace('12%', '59.9 km/s, 12%')));

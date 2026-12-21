@@ -79,7 +79,7 @@ conda installs Python and packages into **environments**: a folder with one Pyth
     ```
 
     `conda: command not found`: install Miniforge as in
-    [Seminar 4, sections 1 and 2](seminar_04.md#installs) or on the
+    [Seminar 4, section 1](seminar_04.md#miniforge) or on the
     [Setup page, steps 2–4](../setup.md#shell), then open a new terminal.
 
 4. Switch it on, and ask which Python answers. Each new terminal starts in

@@ -92,7 +92,7 @@ hideInToc: true
 <div class="note-text mt-sm">A year counts with at least 350 days.</div>
 
 <!--
-**Say:** 2024 has 355 daily means; their sum is 33 095 tenths of a degree. Nine years of the record have fewer than 360 days; 1941 has 212.
+**Say:** 2024 has 355 daily means; their sum is 33 095 tenths of a degree. Nine years of the record have fewer than 360 days; 1941 has 212.
 **If asked:** 2024 lacks 11 days, most of them in the cold season; how much that moves the year comes later.
 (~2 min)
 -->
@@ -1222,9 +1222,9 @@ hideInToc: true
 | Earth | 149.598 | 365.256 |
 | Mars | 227.956 | 686.980 |
 | Jupiter | 778.479 | 4 332.589 |
-| Saturn | 1 432.041 | 10 755.699 |
-| Uranus | 2 867.043 | 30 685.400 |
-| Neptune | 4 514.953 | 60 189.018 |
+| Saturn | 1 432.041 | 10 755.699 |
+| Uranus | 2 867.043 | 30 685.400 |
+| Neptune | 4 514.953 | 60 189.018 |
 
 </div>
 
@@ -1546,8 +1546,8 @@ hideInToc: true
 
 | Source | Jupiter | Neptune | Slope on log axes |
 |--|--|--|--|
-| Per-planet pages, sidereal | 4 332.589 | 60 189.018 | 1.49902 ± 0.00060 |
-| Summary table | 4 331 | 59 800 | 1.49781 ± 0.00074 |
+| Per-planet pages, sidereal | 4 332.589 | 60 189.018 | 1.49902 ± 0.00060 |
+| Summary table | 4 331 | 59 800 | 1.49781 ± 0.00074 |
 
 </div>
 
