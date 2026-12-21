@@ -1,0 +1,2376 @@
+{
+ "datasets": {
+  "atlas-higgs-328": {
+   "adler32": "e4717bbe",
+   "bytes": 65630848,
+   "cache_file": "atlas-higgs-challenge-2014-v2.csv.gz",
+   "fetched": "2026-12-17",
+   "rows": 818238,
+   "sha256": "f370a6c17b2c8f552fb4620385cf8667f9943a5b1afb3f7c6ead84510d04a8dc",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/higgs-challenge-2014/atlas-higgs-challenge-2014-v2.csv.gz",
+   "what": "CERN Open Data record 328, its one file"
+  },
+  "ghcn-doc-pdf": {
+   "bytes": 104748,
+   "cache_file": "GHCND_documentation.pdf",
+   "fetched": "2026-12-17",
+   "sha256": "d67e69ce657d175dd301c2b9cdb162ff5be95327c9247f82235b1228577d717b",
+   "url": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/GHCND_documentation.pdf",
+   "what": "GHCN-Daily documentation PDF (section B: the order of the flags)"
+  },
+  "ghcn-readme": {
+   "bytes": 29587,
+   "cache_file": "readme.txt",
+   "fetched": "2026-12-17",
+   "sha256": "0e4e6f0e6947cf1add884c328a01760f31c56ef5fb86b85ed57dd5dc4c4aeaa6",
+   "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "what": "GHCN-Daily readme, version 3.35 (units, flag letters)"
+  },
+  "ghcn-vilnius": {
+   "bytes": 6119696,
+   "cache_file": "LH000026730.csv",
+   "fetched": "2026-12-17",
+   "last_modified": "Tue, 15 Dec 2026 01:47:56 GMT",
+   "rows": 51041,
+   "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071",
+   "url": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv",
+   "what": "NOAA NCEI GHCN-Daily, by-station CSV, Vilnius LH000026730"
+  },
+  "ghcn-vilnius-dly": {
+   "bytes": 1791180,
+   "cache_file": "LH000026730.dly",
+   "fetched": "2026-12-17",
+   "sha256": "138a272af020d9f60df56a88d260da141abef1b8861858a84db97e865fff697c",
+   "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/LH000026730.dly",
+   "what": "the same record in NOAA's fixed-width .dly form"
+  },
+  "ghcnd-stations": {
+   "bytes": 11441526,
+   "cache_file": "ghcnd-stations.txt",
+   "fetched": "2026-12-17",
+   "last_modified": "Fri, 11 Dec 2026 12:05:17 GMT",
+   "rows": 133041,
+   "sha256": "c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056",
+   "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
+   "what": "NOAA GHCN-Daily station list"
+  },
+  "ncei-C00861": {
+   "bytes": null,
+   "cache_file": "pages/ncei_C00861.xml",
+   "fetched": "2026-12-17",
+   "sha256": null,
+   "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+   "what": "NCEI metadata record of GHCN-Daily (citation, terms)"
+  },
+  "open-meteo-2008": {
+   "bytes": null,
+   "cache_file": "openmeteo_2008.json",
+   "content": "b8478a4c464832040210ea880af664a1f6febbb99a9be843ad7330a97643ca62",
+   "fetched": "2026-12-17",
+   "rows": 366,
+   "sha256": null,
+   "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.6331&longitude=25.1&start_date=2008-01-01&end_date=2008-12-31&daily=temperature_2m_mean,temperature_2m_max&timezone=Europe%2FVilnius",
+   "what": "Open-Meteo historical weather API (reanalysis), 2008 at the station's coordinates"
+  },
+  "record-328-metadata": {
+   "bytes": 17901,
+   "cache_file": "record328_source.json",
+   "fetched": "2026-12-17",
+   "sha256": "0762b0613c4a2a340174ef3b8a574007739b8b787f0654b8eea28e4f6204b10c",
+   "url": "https://raw.githubusercontent.com/cernopendata/opendata.cern.ch/master/data/records/atlas-higgs-challenge-2014.json",
+   "what": "the portal's own source of records 328-331 (the record page's API answered 504 on 17 Dec 2026)"
+  },
+  "record-329-pdf": {
+   "adler32": "da03684c",
+   "bytes": 381738,
+   "cache_file": "atlas-higgs-challenge-2014.pdf",
+   "fetched": "2026-12-17",
+   "sha256": "3ce35c364b3b2501eae1d5ae560fab1435b8f7d401c1dfcd790005bd8993c55f",
+   "url": "https://opendata.cern.ch/eos/opendata/atlas/higgs-challenge-2014/atlas-higgs-challenge-2014.pdf",
+   "what": "CERN Open Data record 329, the challenge's documentation"
+  },
+  "sda-s2r003": {
+   "bytes": 21878,
+   "cache_file": "S2R003_M1010201_1.json",
+   "content": "f223f83b842b48e735dae62c441b07e9b5e18d85fb715ec4dc07572ee17b78e1",
+   "fetched": "2026-12-17",
+   "rows": 720,
+   "sha256": null,
+   "url": "https://osp-rs.stat.gov.lt/rest_json/data/S2R003_M1010201_1",
+   "what": "State Data Agency, indicator S2R003 'Vidutinė temperatūra', REST JSON"
+  }
+ },
+ "deck": "01-information-and-data",
+ "numbers": {
+  "bits.byte_5": {
+   "from": "computed",
+   "how": "5 in 8 bits",
+   "unit": "",
+   "value": "00000101"
+  },
+  "bits.byte_65": {
+   "from": "computed",
+   "how": "65 in 8 bits (64 + 1)",
+   "unit": "",
+   "value": "01000001"
+  },
+  "bits.byte_max": {
+   "from": "computed",
+   "how": "largest number of 8 bits",
+   "unit": "",
+   "value": 255
+  },
+  "bits.hex_1100": {
+   "from": "computed",
+   "how": "1100 in hex and decimal",
+   "unit": "",
+   "value": {
+    "dec": 12,
+    "hex": "C"
+   }
+  },
+  "bits.hex_41": {
+   "from": "computed",
+   "how": "4 × 16 + 1",
+   "unit": "",
+   "value": 65
+  },
+  "bits.hex_D7": {
+   "from": "computed",
+   "how": "13 × 16 + 7",
+   "unit": "",
+   "value": 215
+  },
+  "bits.hex_table": {
+   "from": "computed",
+   "how": "0-15",
+   "unit": "",
+   "value": [
+    {
+     "bin": "0000",
+     "dec": 0,
+     "hex": "0"
+    },
+    {
+     "bin": "0001",
+     "dec": 1,
+     "hex": "1"
+    },
+    {
+     "bin": "0010",
+     "dec": 2,
+     "hex": "2"
+    },
+    {
+     "bin": "0011",
+     "dec": 3,
+     "hex": "3"
+    },
+    {
+     "bin": "0100",
+     "dec": 4,
+     "hex": "4"
+    },
+    {
+     "bin": "0101",
+     "dec": 5,
+     "hex": "5"
+    },
+    {
+     "bin": "0110",
+     "dec": 6,
+     "hex": "6"
+    },
+    {
+     "bin": "0111",
+     "dec": 7,
+     "hex": "7"
+    },
+    {
+     "bin": "1000",
+     "dec": 8,
+     "hex": "8"
+    },
+    {
+     "bin": "1001",
+     "dec": 9,
+     "hex": "9"
+    },
+    {
+     "bin": "1010",
+     "dec": 10,
+     "hex": "A"
+    },
+    {
+     "bin": "1011",
+     "dec": 11,
+     "hex": "B"
+    },
+    {
+     "bin": "1100",
+     "dec": 12,
+     "hex": "C"
+    },
+    {
+     "bin": "1101",
+     "dec": 13,
+     "hex": "D"
+    },
+    {
+     "bin": "1110",
+     "dec": 14,
+     "hex": "E"
+    },
+    {
+     "bin": "1111",
+     "dec": 15,
+     "hex": "F"
+    }
+   ]
+  },
+  "bits.needed_31": {
+   "from": "computed",
+   "how": "fewest k with 2^k at least 31",
+   "unit": "bits",
+   "value": {
+    "bits": 5,
+    "count": 31,
+    "enough": 32,
+    "too_few": 16
+   }
+  },
+  "bits.needed_366": {
+   "from": "computed",
+   "how": "fewest k with 2^k at least 366",
+   "unit": "bits",
+   "value": {
+    "bits": 9,
+    "count": 366,
+    "enough": 512,
+    "too_few": 256
+   }
+  },
+  "bits.needed_51041": {
+   "from": "computed",
+   "how": "fewest k with 2^k at least 51 041",
+   "unit": "bits",
+   "value": {
+    "bits": 16,
+    "count": 51041,
+    "enough": 65536,
+    "too_few": 32768
+   }
+  },
+  "bits.place_values": {
+   "from": "computed",
+   "how": "places of one byte",
+   "unit": "",
+   "value": [
+    128,
+    64,
+    32,
+    16,
+    8,
+    4,
+    2,
+    1
+   ]
+  },
+  "bits.power_0": {
+   "from": "computed",
+   "how": "2^0",
+   "unit": "patterns",
+   "value": 1
+  },
+  "bits.power_10": {
+   "from": "computed",
+   "how": "2^10 (Check Yourself 1)",
+   "unit": "patterns",
+   "value": 1024
+  },
+  "bits.power_32": {
+   "from": "computed",
+   "how": "2^32",
+   "unit": "patterns",
+   "value": 4294967296
+  },
+  "bits.powers_1_to_5": {
+   "from": "computed",
+   "how": "2^k, k = 1…5",
+   "unit": "patterns",
+   "value": [
+    2,
+    4,
+    8,
+    16,
+    32
+   ]
+  },
+  "bits.powers_8_to_16": {
+   "from": "computed",
+   "how": "2^k, k = 8…16",
+   "unit": "patterns",
+   "value": [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536
+   ]
+  },
+  "cern328.column_names": {
+   "from": "atlas-higgs-328",
+   "how": "header",
+   "unit": "",
+   "value": [
+    "EventId",
+    "DER_mass_MMC",
+    "DER_mass_transverse_met_lep",
+    "DER_mass_vis",
+    "DER_pt_h",
+    "DER_deltaeta_jet_jet",
+    "DER_mass_jet_jet",
+    "DER_prodeta_jet_jet",
+    "DER_deltar_tau_lep",
+    "DER_pt_tot",
+    "DER_sum_pt",
+    "DER_pt_ratio_lep_tau",
+    "DER_met_phi_centrality",
+    "DER_lep_eta_centrality",
+    "PRI_tau_pt",
+    "PRI_tau_eta",
+    "PRI_tau_phi",
+    "PRI_lep_pt",
+    "PRI_lep_eta",
+    "PRI_lep_phi",
+    "PRI_met",
+    "PRI_met_phi",
+    "PRI_met_sumet",
+    "PRI_jet_num",
+    "PRI_jet_leading_pt",
+    "PRI_jet_leading_eta",
+    "PRI_jet_leading_phi",
+    "PRI_jet_subleading_pt",
+    "PRI_jet_subleading_eta",
+    "PRI_jet_subleading_phi",
+    "PRI_jet_all_pt",
+    "Weight",
+    "Label",
+    "KaggleSet",
+    "KaggleWeight"
+   ]
+  },
+  "cern328.columns": {
+   "from": "atlas-higgs-328",
+   "how": "fields of the header",
+   "unit": "columns",
+   "value": 35
+  },
+  "cern328.deltaeta_minus999": {
+   "from": "atlas-higgs-328",
+   "how": "DER_deltaeta_jet_jet == -999.0",
+   "unit": "rows",
+   "value": 580253
+  },
+  "cern328.deltaeta_share": {
+   "from": "atlas-higgs-328",
+   "how": "580253 ÷ 818238",
+   "unit": "",
+   "value": 0.709
+  },
+  "cern328.deltaeta_share_slide": {
+   "from": "atlas-higgs-328",
+   "how": "580253 ÷ 818238, two decimals",
+   "unit": "",
+   "value": 0.71
+  },
+  "cern328.distribution": {
+   "from": "record-328-metadata",
+   "how": "distribution block (events, uncompressed size)",
+   "unit": "",
+   "value": {
+    "formats": [
+     "gz"
+    ],
+    "number_events": 818238,
+    "number_files": 1,
+    "size": 195543089
+   }
+  },
+  "cern328.doi": {
+   "from": "record-328-metadata",
+   "how": "doi",
+   "unit": "",
+   "value": "10.7483/OPENDATA.ATLAS.ZBP2.M5T8"
+  },
+  "cern328.file": {
+   "from": "record-328-metadata",
+   "how": "files[0]",
+   "unit": "",
+   "value": {
+    "checksum": "adler32:e4717bbe",
+    "name": "atlas-higgs-challenge-2014-v2.csv.gz",
+    "size": 65630848
+   }
+  },
+  "cern328.file_adler32": {
+   "from": "atlas-higgs-328",
+   "how": "adler32 of the .csv.gz (zlib)",
+   "unit": "",
+   "value": "e4717bbe"
+  },
+  "cern328.file_bytes": {
+   "from": "atlas-higgs-328",
+   "how": "length of the .csv.gz",
+   "unit": "bytes",
+   "value": 65630848
+  },
+  "cern328.file_sha256": {
+   "from": "atlas-higgs-328",
+   "how": "SHA-256 of the .csv.gz",
+   "unit": "",
+   "value": "f370a6c17b2c8f552fb4620385cf8667f9943a5b1afb3f7c6ead84510d04a8dc"
+  },
+  "cern328.jet_num_counts": {
+   "from": "atlas-higgs-328",
+   "how": "PRI_jet_num",
+   "unit": "rows",
+   "value": {
+    "0": 327371,
+    "1": 252882,
+    "2": 165027,
+    "3": 72958
+   }
+  },
+  "cern328.licence_field": {
+   "from": "record-328-metadata",
+   "how": "the 'license' field of the source JSON (null: the portal shows its default)",
+   "unit": "",
+   "value": null
+  },
+  "cern328.mass_mmc_minus999": {
+   "from": "atlas-higgs-328",
+   "how": "DER_mass_MMC == -999.0",
+   "unit": "rows",
+   "value": 124602
+  },
+  "cern328.mmc_mean_mark_as_number": {
+   "from": "atlas-higgs-328",
+   "how": "(138.47 + 160.937 − 999.0) ÷ 3",
+   "unit": "GeV",
+   "value": -233.2
+  },
+  "cern328.mmc_mean_mark_as_number_exact": {
+   "from": "atlas-higgs-328",
+   "how": "the same, exact (float)",
+   "unit": "GeV",
+   "value": -233.19766666666666
+  },
+  "cern328.mmc_mean_mark_left_out": {
+   "from": "atlas-higgs-328",
+   "how": "(138.47 + 160.937) ÷ 2",
+   "unit": "GeV",
+   "value": 149.7
+  },
+  "cern328.mmc_mean_mark_left_out_exact": {
+   "from": "atlas-higgs-328",
+   "how": "the same, exact",
+   "unit": "GeV",
+   "value": 149.7035
+  },
+  "cern328.mmc_sum_two": {
+   "from": "atlas-higgs-328",
+   "how": "138.47 + 160.937",
+   "unit": "GeV",
+   "value": 299.407
+  },
+  "cern328.number_files": {
+   "from": "record-328-metadata",
+   "how": "files listed",
+   "unit": "files",
+   "value": 1
+  },
+  "cern328.page_writes_minus999": {
+   "from": "record-328-metadata",
+   "how": "does the record's metadata contain 999",
+   "unit": "",
+   "value": false
+  },
+  "cern328.rows": {
+   "from": "atlas-higgs-328",
+   "how": "data lines after the header",
+   "unit": "rows",
+   "value": 818238
+  },
+  "cern328.rows_100000_100002": {
+   "from": "atlas-higgs-328",
+   "how": "4 columns of EventId 100000-100002, verbatim",
+   "unit": "",
+   "value": [
+    {
+     "DER_deltaeta_jet_jet": "0.91",
+     "DER_mass_MMC": "138.47",
+     "EventId": "100000",
+     "PRI_jet_num": "2"
+    },
+    {
+     "DER_deltaeta_jet_jet": "-999.0",
+     "DER_mass_MMC": "160.937",
+     "EventId": "100001",
+     "PRI_jet_num": "1"
+    },
+    {
+     "DER_deltaeta_jet_jet": "-999.0",
+     "DER_mass_MMC": "-999.0",
+     "EventId": "100002",
+     "PRI_jet_num": "1"
+    }
+   ]
+  },
+  "cern328.semantics_columns": {
+   "from": "record-328-metadata",
+   "how": "variables described",
+   "unit": "columns",
+   "value": 35
+  },
+  "cern328.title": {
+   "from": "record-328-metadata",
+   "how": "title",
+   "unit": "",
+   "value": "Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014"
+  },
+  "cern328.undefined_columns": {
+   "from": "record-328-metadata",
+   "how": "descriptions that contain 'undefined'",
+   "unit": "columns",
+   "value": 10
+  },
+  "cern328.undefined_if_jet_num_0": {
+   "from": "record-328-metadata",
+   "how": "'undefined if PRI_jet_num = 0'",
+   "unit": "",
+   "value": [
+    "PRI_jet_leading_pt",
+    "PRI_jet_leading_eta",
+    "PRI_jet_leading_phi"
+   ]
+  },
+  "cern328.undefined_if_jet_num_le_1": {
+   "from": "record-328-metadata",
+   "how": "'undefined if PRI_jet_num ≤ 1'",
+   "unit": "",
+   "value": [
+    "DER_deltaeta_jet_jet",
+    "DER_mass_jet_jet",
+    "DER_prodeta_jet_jet",
+    "DER_lep_eta_centrality",
+    "PRI_jet_subleading_pt",
+    "PRI_jet_subleading_eta",
+    "PRI_jet_subleading_phi"
+   ]
+  },
+  "cern329.doi": {
+   "from": "record-328-metadata",
+   "how": "record 329 doi",
+   "unit": "",
+   "value": "10.7483/OPENDATA.ATLAS.MQ5J.GHXA"
+  },
+  "mariner4.bits_per_picture": {
+   "from": "nssdc-mariner4-tv",
+   "how": "40 000 × 6",
+   "unit": "bits",
+   "value": 240000
+  },
+  "mariner4.hours_per_picture": {
+   "from": "nssdc-mariner4",
+   "how": "240 000 ÷ 8⅓ ÷ 3600",
+   "unit": "h",
+   "value": 8.0
+  },
+  "mariner4.shades_from_bits": {
+   "from": "computed",
+   "how": "2^6",
+   "unit": "shades",
+   "value": 64
+  },
+  "mariner4.values_per_picture": {
+   "from": "nssdc-mariner4-tv",
+   "how": "200 × 200",
+   "unit": "values",
+   "value": 40000
+  },
+  "ncei.mentions_creative_commons": {
+   "from": "ncei-C00861",
+   "how": "any Creative Commons wording in NCEI's record of the data set",
+   "unit": "",
+   "value": false
+  },
+  "openmeteo.grid_point": {
+   "from": "open-meteo-2008",
+   "how": "the grid point the API answered for 54.6331, 25.1",
+   "unit": "",
+   "value": {
+    "elevation": 146.0,
+    "latitude": 54.586994,
+    "longitude": 25.15748,
+    "timezone": "Europe/Vilnius"
+   }
+  },
+  "openmeteo.january2008_mean": {
+   "from": "open-meteo-2008",
+   "how": "mean of 31 daily temperature_2m_mean",
+   "unit": "°C",
+   "value": -1.54
+  },
+  "openmeteo.july2008_mean": {
+   "from": "open-meteo-2008",
+   "how": "mean of 31 daily temperature_2m_mean",
+   "unit": "°C",
+   "value": 17.65
+  },
+  "sda.decimals": {
+   "from": "sda-s2r003",
+   "how": "OBS_DECIMALS",
+   "unit": "",
+   "value": "1"
+  },
+  "sda.indicator_name": {
+   "from": "sda-s2r003",
+   "how": "structure.name",
+   "unit": "",
+   "value": "S2R003 - Vidutinė temperatūra"
+  },
+  "sda.json_bytes": {
+   "from": "sda-s2r003",
+   "how": "length of the REST answer cached on 17 Dec 2026 (its header carries a generation time)",
+   "unit": "bytes",
+   "value": 21878
+  },
+  "sda.json_bytes_above_7F": {
+   "from": "sda-s2r003",
+   "how": "bytes above 7F in that answer",
+   "unit": "bytes",
+   "value": 0
+  },
+  "sda.last_update": {
+   "from": "sda-s2r003",
+   "how": "DS_LAST_UPDATE",
+   "unit": "",
+   "value": "2024-06-21"
+  },
+  "sda.periods": {
+   "from": "sda-s2r003",
+   "how": "July, January, year",
+   "unit": "",
+   "value": [
+    "liepa",
+    "sausis",
+    "metine"
+   ]
+  },
+  "sda.towns": {
+   "from": "sda-s2r003",
+   "how": "the 8 towns",
+   "unit": "",
+   "value": [
+    "Biržai",
+    "Kaunas",
+    "Klaipėda",
+    "Laukuva",
+    "Utena",
+    "Varėna",
+    "Vilnius",
+    "Šiauliai"
+   ]
+  },
+  "sda.unit": {
+   "from": "sda-s2r003",
+   "how": "MATVNT",
+   "unit": "",
+   "value": "°C"
+  },
+  "sda.values": {
+   "from": "sda-s2r003",
+   "how": "observations",
+   "unit": "values",
+   "value": 720
+  },
+  "sda.values_expected": {
+   "from": "sda-s2r003",
+   "how": "towns × periods × years",
+   "unit": "values",
+   "value": 720
+  },
+  "sda.vilnius_2008": {
+   "from": "sda-s2r003",
+   "how": "Vilnius 2008",
+   "unit": "°C",
+   "value": {
+    "january": -0.4,
+    "july": 15.8
+   }
+  },
+  "sda.vilnius_july_2018_2023": {
+   "from": "sda-s2r003",
+   "how": "Vilnius, July, 2018-2023",
+   "unit": "°C",
+   "value": [
+    19.5,
+    17.1,
+    17.6,
+    22.4,
+    17.7,
+    18.1
+   ]
+  },
+  "sda.years": {
+   "from": "sda-s2r003",
+   "how": "the years",
+   "unit": "",
+   "value": [
+    1990,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ]
+  },
+  "seminar.diff_2008": {
+   "from": "ghcn-vilnius + sda-s2r003",
+   "how": "SDA − NOAA, July 2008",
+   "unit": "°C",
+   "value": -1.88
+  },
+  "seminar.diff_2008_slide": {
+   "from": "ghcn-vilnius + sda-s2r003",
+   "how": "|SDA − NOAA|, July 2008, one decimal",
+   "unit": "°C",
+   "value": 1.9
+  },
+  "seminar.diff_counts": {
+   "from": "ghcn-vilnius + sda-s2r003",
+   "how": "how many Julys differ by at most 0.31 °C; how many of the 29 by 0.1 to 0.3 °C",
+   "unit": "Julys",
+   "value": {
+    "between_0.1_and_0.3": 15,
+    "le_0.31": 29
+   }
+  },
+  "seminar.julys": {
+   "from": "ghcn-vilnius + sda-s2r003",
+   "how": "the three Julys of the folded solution",
+   "unit": "",
+   "value": {
+    "2008": {
+     "attributes": "H,,S",
+     "first5_sum": 839,
+     "first5_tavg": "156 + 166 + 177 + 173 + 167",
+     "line_1_july": 44793,
+     "noaa_mean_1dp": 17.7,
+     "noaa_mean_2dp": 17.68,
+     "rows": 31,
+     "sda_july": 15.8,
+     "sda_minus_noaa_2dp": -1.88,
+     "tavg_days": 31,
+     "tavg_flagged": 0,
+     "tavg_sum": 5482,
+     "year": 2008
+    },
+    "2021": {
+     "attributes": "H,,S",
+     "first5_sum": 1085,
+     "first5_tavg": "228 + 221 + 206 + 212 + 218",
+     "line_1_july": 49538,
+     "noaa_mean_1dp": 22.2,
+     "noaa_mean_2dp": 22.16,
+     "rows": 31,
+     "sda_july": 22.4,
+     "sda_minus_noaa_2dp": 0.24,
+     "tavg_days": 31,
+     "tavg_flagged": 0,
+     "tavg_sum": 6871,
+     "year": 2021
+    },
+    "2023": {
+     "attributes": "H,,S",
+     "first5_sum": 891,
+     "first5_tavg": "178 + 158 + 172 + 191 + 192",
+     "line_1_july": 50268,
+     "noaa_mean_1dp": 17.9,
+     "noaa_mean_2dp": 17.93,
+     "rows": 31,
+     "sda_july": 18.1,
+     "sda_minus_noaa_2dp": 0.17,
+     "tavg_days": 31,
+     "tavg_flagged": 0,
+     "tavg_sum": 5557,
+     "year": 2023
+    }
+   }
+  },
+  "seminar.julys_all_31_tavg": {
+   "from": "ghcn-vilnius + sda-s2r003",
+   "how": "every July has 31 TAVG",
+   "unit": "",
+   "value": true
+  },
+  "seminar.julys_flagged": {
+   "from": "ghcn-vilnius + sda-s2r003",
+   "how": "TAVG with a quality flag in the 30 Julys",
+   "unit": "values",
+   "value": 0
+  },
+  "seminar.max_abs_diff_without_2008": {
+   "from": "ghcn-vilnius + sda-s2r003",
+   "how": "largest |SDA − NOAA| over 29 Julys",
+   "unit": "°C",
+   "value": {
+    "degC": 0.31,
+    "year": 2019
+   }
+  },
+  "seminar.noaa_january_2008": {
+   "from": "ghcn-vilnius",
+   "how": "NOAA TAVG, January 2008, mean ÷ 10",
+   "unit": "°C",
+   "value": {
+    "mean_degC": -1.76,
+    "tavg_days": 31
+   }
+  },
+  "stations.LH": {
+   "from": "ghcnd-stations",
+   "how": "the LH stations",
+   "unit": "",
+   "value": [
+    {
+     "id": "LH000026502",
+     "line": 41636,
+     "name": "PALANGA"
+    },
+    {
+     "id": "LH000026507",
+     "line": 41637,
+     "name": "VEJAYCHAY"
+    },
+    {
+     "id": "LH000026509",
+     "line": 41638,
+     "name": "KLAIPEDA"
+    },
+    {
+     "id": "LH000026515",
+     "line": 41639,
+     "name": "TELCHAJ"
+    },
+    {
+     "id": "LH000026518",
+     "line": 41640,
+     "name": "LAUKUVA"
+    },
+    {
+     "id": "LH000026524",
+     "line": 41641,
+     "name": "SIAULIAI"
+    },
+    {
+     "id": "LH000026529",
+     "line": 41642,
+     "name": "PANEVEZYS"
+    },
+    {
+     "id": "LH000026531",
+     "line": 41643,
+     "name": "BIRZAI"
+    },
+    {
+     "id": "LH000026547",
+     "line": 41644,
+     "name": "DUKSTAS"
+    },
+    {
+     "id": "LH000026600",
+     "line": 41645,
+     "name": "SILUTE"
+    },
+    {
+     "id": "LH000026603",
+     "line": 41646,
+     "name": "NIDA"
+    },
+    {
+     "id": "LH000026614",
+     "line": 41647,
+     "name": "SOVETSK"
+    },
+    {
+     "id": "LH000026615",
+     "line": 41648,
+     "name": "TAURAGE"
+    },
+    {
+     "id": "LH000026620",
+     "line": 41649,
+     "name": "DOTNUVA"
+    },
+    {
+     "id": "LH000026621",
+     "line": 41650,
+     "name": "RASEINIAI"
+    },
+    {
+     "id": "LH000026629",
+     "line": 41651,
+     "name": "KAUNAS"
+    },
+    {
+     "id": "LH000026633",
+     "line": 41652,
+     "name": "UTENA"
+    },
+    {
+     "id": "LH000026634",
+     "line": 41653,
+     "name": "UKMERGE"
+    },
+    {
+     "id": "LH000026713",
+     "line": 41654,
+     "name": "KYBARTAI"
+    },
+    {
+     "id": "LH000026728",
+     "line": 41655,
+     "name": "LAZDIJAI"
+    },
+    {
+     "id": "LH000026730",
+     "line": 41656,
+     "name": "VILNIUS"
+    },
+    {
+     "id": "LH000026737",
+     "line": 41657,
+     "name": "VARENA"
+    }
+   ]
+  },
+  "stations.LH_count": {
+   "from": "ghcnd-stations",
+   "how": "lines whose id starts LH",
+   "unit": "stations",
+   "value": 22
+  },
+  "stations.LH_names_ascii_only": {
+   "from": "ghcnd-stations",
+   "how": "no byte above 7F in an LH name",
+   "unit": "",
+   "value": true
+  },
+  "stations.PANEVEZYS": {
+   "from": "ghcnd-stations",
+   "how": "the LH line named PANEVEZYS",
+   "unit": "",
+   "value": {
+    "id": "LH000026529",
+    "line": 41642
+   }
+  },
+  "stations.SIAULIAI": {
+   "from": "ghcnd-stations",
+   "how": "the LH line named SIAULIAI",
+   "unit": "",
+   "value": {
+    "id": "LH000026524",
+    "line": 41641
+   }
+  },
+  "stations.SOVETSK": {
+   "from": "ghcnd-stations",
+   "how": "the LH line named SOVETSK",
+   "unit": "",
+   "value": {
+    "id": "LH000026614",
+    "line": 41647
+   }
+  },
+  "stations.VARENA": {
+   "from": "ghcnd-stations",
+   "how": "the LH line named VARENA",
+   "unit": "",
+   "value": {
+    "id": "LH000026737",
+    "line": 41657
+   }
+  },
+  "stations.VILNIUS": {
+   "from": "ghcnd-stations",
+   "how": "the LH line named VILNIUS",
+   "unit": "",
+   "value": {
+    "id": "LH000026730",
+    "line": 41656
+   }
+  },
+  "stations.bytes": {
+   "from": "ghcnd-stations",
+   "how": "length",
+   "unit": "bytes",
+   "value": 11441526
+  },
+  "stations.bytes_above_7F": {
+   "from": "ghcnd-stations",
+   "how": "bytes above 7F",
+   "unit": "bytes",
+   "value": 0
+  },
+  "stations.lines": {
+   "from": "ghcnd-stations",
+   "how": "lines of ghcnd-stations.txt",
+   "unit": "lines",
+   "value": 133041
+  },
+  "stations.vilnius_line": {
+   "from": "ghcnd-stations",
+   "how": "the station's line",
+   "unit": "",
+   "value": "LH000026730  54.6331   25.1000  156.0    VILNIUS                        GSN     26730"
+  },
+  "text.204_bytes": {
+   "from": "computed",
+   "how": "the characters 2, 0, 4",
+   "unit": "",
+   "value": "32 30 34"
+  },
+  "text.24_7_bytes": {
+   "from": "computed",
+   "how": "the characters of 24.7",
+   "unit": "",
+   "value": "32 34 2E 37"
+  },
+  "text.A": {
+   "from": "computed",
+   "how": "A",
+   "unit": "",
+   "value": {
+    "bin": "01000001",
+    "dec": 65,
+    "hex": "41"
+   }
+  },
+  "text.A_codepoint": {
+   "from": "computed",
+   "how": "A",
+   "unit": "",
+   "value": "U+0041"
+  },
+  "text.LH_bytes": {
+   "from": "computed",
+   "how": "L, H",
+   "unit": "",
+   "value": "4C 48"
+  },
+  "text.S_caron": {
+   "from": "computed",
+   "how": "Š",
+   "unit": "",
+   "value": {
+    "codepoint": "U+0160",
+    "cp1257": "D0",
+    "utf8": "C5 A0"
+   }
+  },
+  "text.Siauliai_utf8": {
+   "from": "computed",
+   "how": "UTF-8 bytes",
+   "unit": "",
+   "value": {
+    "bytes": "C5 A0 69 61 75 6C 69 61 69",
+    "chars": 8,
+    "n_bytes": 9
+   }
+  },
+  "text.Siauliai_utf8_read_cp1257": {
+   "from": "computed",
+   "how": "UTF-8 bytes decoded with Python's cp1257",
+   "unit": "",
+   "value": {
+    "codepoints": [
+     "U+00C5",
+     "U+00A0"
+    ],
+    "text": "Å iauliai"
+   }
+  },
+  "text.Vilnius_bytes": {
+   "from": "computed",
+   "how": "UTF-8 bytes",
+   "unit": "",
+   "value": "56 69 6C 6E 69 75 73"
+  },
+  "text.a": {
+   "from": "computed",
+   "how": "a",
+   "unit": "",
+   "value": {
+    "bin": "01100001",
+    "dec": 97,
+    "differs_by": 32,
+    "hex": "61"
+   }
+  },
+  "text.ascii_codes": {
+   "from": "computed",
+   "how": "ord() of each character",
+   "unit": "",
+   "value": {
+    "\"": 34,
+    ",": 44,
+    "0": 48,
+    "2": 50,
+    "4": 52,
+    "A": 65,
+    "H": 72,
+    "L": 76,
+    "a": 97,
+    "space": 32
+   }
+  },
+  "text.degC_utf8": {
+   "from": "computed",
+   "how": "°C in UTF-8, read as cp1257",
+   "unit": "",
+   "value": {
+    "bytes": "C2 B0 43",
+    "read_cp1257": "Ā°C"
+   }
+  },
+  "text.degree": {
+   "from": "computed",
+   "how": "°",
+   "unit": "",
+   "value": {
+    "codepoint": "U+00B0",
+    "utf8": "C2 B0"
+   }
+  },
+  "text.e_dot_u_macron": {
+   "from": "computed",
+   "how": "ė and ū in both tables",
+   "unit": "",
+   "value": {
+    "ė": {
+     "cp1257": "EB",
+     "utf8": "C4 97"
+    },
+    "ū": {
+     "cp1257": "FB",
+     "utf8": "C5 AB"
+    }
+   }
+  },
+  "text.seminar_line": {
+   "from": "computed",
+   "how": "the seminar's typed line with its line end 0A, in both tables; cp1257 bytes decoded as UTF-8 with U+FFFD for invalid bytes",
+   "unit": "",
+   "value": {
+    "chars_with_line_end": 18,
+    "cp1257_bytes": 18,
+    "cp1257_hex": "D0 69 61 75 6C 69 F8 20 41 4D 53 3A 20 36 20 B0 43 0A",
+    "cp1257_read_as_utf8": "�iauli� AMS: 6 �C",
+    "text": "Šiaulių AMS: 6 °C",
+    "utf8_bytes": 21,
+    "utf8_hex": "C5 A0 69 61 75 6C 69 C5 B3 20 41 4D 53 3A 20 36 20 C2 B0 43 0A"
+   }
+  },
+  "text.separator_and_comma": {
+   "from": "computed",
+   "how": "bytes of ; and ,",
+   "unit": "",
+   "value": {
+    ",": "2C",
+    ";": "3B"
+   }
+  },
+  "text.utf8_packing_S": {
+   "from": "computed",
+   "how": "U+0160 packed into two bytes",
+   "unit": "",
+   "value": {
+    "bytes_bin": "11000101 10100000",
+    "bytes_hex": "C5 A0",
+    "codepoint_bin": "101100000",
+    "eleven_bits": "00101 100000",
+    "pattern": "110xxxxx 10xxxxxx"
+   }
+  },
+  "vilnius.attributes_filled": {
+   "from": "ghcn-vilnius",
+   "how": "non-empty …_ATTRIBUTES fields, 5 columns",
+   "unit": "fields",
+   "value": 185061
+  },
+  "vilnius.attributes_with_three_places": {
+   "from": "ghcn-vilnius",
+   "how": "filled attributes with exactly two commas",
+   "unit": "fields",
+   "value": 185061
+  },
+  "vilnius.bits_unused_16": {
+   "from": "ghcn-vilnius",
+   "how": "65 536 − 51041",
+   "unit": "patterns",
+   "value": 14495
+  },
+  "vilnius.calendar_days": {
+   "from": "ghcn-vilnius",
+   "how": "1 Jan 1881 to 24 Aug 2025, both counted",
+   "unit": "days",
+   "value": 52831
+  },
+  "vilnius.checksum.204_to_205": {
+   "from": "ghcn-vilnius",
+   "how": "the line with one field changed, its sum with the line end and its last byte",
+   "unit": "",
+   "value": {
+    "last_byte": 216,
+    "last_byte_hex": "D8",
+    "sum": 5848,
+    "sum_hex_bytes": "16 D8"
+   }
+  },
+  "vilnius.checksum.204_to_240": {
+   "from": "ghcn-vilnius",
+   "how": "the line with one field changed, its sum with the line end and its last byte",
+   "unit": "",
+   "value": {
+    "last_byte": 215,
+    "last_byte_hex": "D7",
+    "sum": 5847,
+    "sum_hex_bytes": "16 D7"
+   }
+  },
+  "vilnius.checksum.D7_as_decimal": {
+   "from": "ghcn-vilnius",
+   "how": "hex D7 read by place",
+   "unit": "",
+   "value": "13 × 16 + 7 = 215"
+  },
+  "vilnius.checksum.left_after_256s": {
+   "from": "ghcn-vilnius",
+   "how": "5847 − 5632",
+   "unit": "",
+   "value": 215
+  },
+  "vilnius.checksum.whole_256s": {
+   "from": "ghcn-vilnius",
+   "how": "5847 // 256 (22 × 256 = 5632)",
+   "unit": "",
+   "value": 22
+  },
+  "vilnius.checksum.with_0D_0A": {
+   "from": "ghcn-vilnius",
+   "how": "the line ended with 0D 0A instead of 0A",
+   "unit": "",
+   "value": {
+    "last_byte": 228,
+    "last_byte_hex": "E4",
+    "sum": 5860
+   }
+  },
+  "vilnius.column_names": {
+   "from": "ghcn-vilnius",
+   "how": "line 1",
+   "unit": "",
+   "value": [
+    "STATION",
+    "DATE",
+    "LATITUDE",
+    "LONGITUDE",
+    "ELEVATION",
+    "NAME",
+    "PRCP",
+    "PRCP_ATTRIBUTES",
+    "SNWD",
+    "SNWD_ATTRIBUTES",
+    "TMAX",
+    "TMAX_ATTRIBUTES",
+    "TMIN",
+    "TMIN_ATTRIBUTES",
+    "TAVG",
+    "TAVG_ATTRIBUTES"
+   ]
+  },
+  "vilnius.columns": {
+   "from": "ghcn-vilnius",
+   "how": "fields of line 1",
+   "unit": "columns",
+   "value": 16
+  },
+  "vilnius.days_without_row": {
+   "from": "ghcn-vilnius",
+   "how": "calendar days with no row",
+   "unit": "days",
+   "value": 1790
+  },
+  "vilnius.days_without_row_1883_1884": {
+   "from": "ghcn-vilnius",
+   "how": "sum of 1883, 1884",
+   "unit": "days",
+   "value": 378
+  },
+  "vilnius.days_without_row_1915_1917": {
+   "from": "ghcn-vilnius",
+   "how": "sum of 1915, 1916, 1917",
+   "unit": "days",
+   "value": 884
+  },
+  "vilnius.days_without_row_1941_1944": {
+   "from": "ghcn-vilnius",
+   "how": "sum of 1941, 1944",
+   "unit": "days",
+   "value": 300
+  },
+  "vilnius.days_without_row_by_year": {
+   "from": "ghcn-vilnius",
+   "how": "missing days counted per year",
+   "unit": "days",
+   "value": {
+    "1883": 306,
+    "1884": 72,
+    "1890": 30,
+    "1892": 31,
+    "1915": 153,
+    "1916": 366,
+    "1917": 365,
+    "1920": 153,
+    "1941": 86,
+    "1944": 214,
+    "2021": 3,
+    "2024": 11
+   }
+  },
+  "vilnius.dly.address": {
+   "from": "ghcn-vilnius-dly",
+   "how": "the fixed-width form of the same record",
+   "unit": "",
+   "value": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/LH000026730.dly"
+  },
+  "vilnius.dly.july2025_matches_csv": {
+   "from": "ghcn-vilnius-dly",
+   "how": "the 31 values of the .dly line (VALUE at 22-26 + 8·(day−1)) equal the CSV's, −9999 for a blank",
+   "unit": "",
+   "value": true
+  },
+  "vilnius.dly.line_2025_07_TMAX": {
+   "from": "ghcn-vilnius-dly",
+   "how": "the .dly line of July 2025, TMAX, verbatim",
+   "unit": "",
+   "value": "LH000026730202507TMAX  218  S  273  S-9999     229  S  219  S  278  S  280  S  248  S-9999   -9999     202  S  248  S  265  S-9999     262  S  253  S  233  S  264  S  258  S  249  S  259  S  282  S  226  S  257  S  254  S  256  S  270  S  245  S  230  S-9999     170  S"
+  },
+  "vilnius.dly.minus9999_in_july2025_tmax": {
+   "from": "ghcn-vilnius-dly",
+   "how": "−9999 in that line",
+   "unit": "days",
+   "value": 5
+  },
+  "vilnius.editor_last_line": {
+   "from": "ghcn-vilnius",
+   "how": "line ends + 1: the empty line an editor shows after the last line end (Ctrl+End)",
+   "unit": "line",
+   "value": 51043
+  },
+  "vilnius.file.bytes": {
+   "from": "ghcn-vilnius",
+   "how": "length of the file",
+   "unit": "bytes",
+   "value": 6119696
+  },
+  "vilnius.file.bytes_0D": {
+   "from": "ghcn-vilnius",
+   "how": "count of the byte 0D",
+   "unit": "bytes",
+   "value": 0
+  },
+  "vilnius.file.bytes_above_7F": {
+   "from": "ghcn-vilnius",
+   "how": "bytes with a value above 7F",
+   "unit": "bytes",
+   "value": 0
+  },
+  "vilnius.file.ends_with_0A": {
+   "from": "ghcn-vilnius",
+   "how": "last byte is 0A",
+   "unit": "",
+   "value": true
+  },
+  "vilnius.file.line_ends_0A": {
+   "from": "ghcn-vilnius",
+   "how": "count of the byte 0A",
+   "unit": "bytes",
+   "value": 51042
+  },
+  "vilnius.file.sha256": {
+   "from": "ghcn-vilnius",
+   "how": "SHA-256 of the file",
+   "unit": "",
+   "value": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071"
+  },
+  "vilnius.first_date": {
+   "from": "ghcn-vilnius",
+   "how": "DATE of the first row",
+   "unit": "",
+   "value": "1881-01-01"
+  },
+  "vilnius.fixed_fields_same_on_every_row": {
+   "from": "ghcn-vilnius",
+   "how": "STATION, LATITUDE, LONGITUDE, ELEVATION, NAME equal on every row",
+   "unit": "",
+   "value": true
+  },
+  "vilnius.july2025.blank_days": {
+   "from": "ghcn-vilnius",
+   "how": "days without TMAX",
+   "unit": "day of July",
+   "value": [
+    3,
+    9,
+    10,
+    14,
+    30
+   ]
+  },
+  "vilnius.july2025.blanks_at_226": {
+   "from": "ghcn-vilnius",
+   "how": "6428 + 5 × 226, ÷ 31, ÷ 10",
+   "unit": "tenths of °C / °C",
+   "value": {
+    "mean_degC": 24.4,
+    "mean_degC_2dp": 24.38,
+    "mean_tenths": 243.81,
+    "mean_tenths_slide": 243.8,
+    "sum": 7558,
+    "value_tenths": 226
+   }
+  },
+  "vilnius.july2025.blanks_at_247": {
+   "from": "ghcn-vilnius",
+   "how": "6428 + 5 × 247, ÷ 31, ÷ 10",
+   "unit": "tenths of °C / °C",
+   "value": {
+    "mean_degC": 24.7,
+    "mean_degC_2dp": 24.72,
+    "mean_tenths": 247.19,
+    "mean_tenths_slide": 247.2,
+    "sum": 7663,
+    "value_tenths": 247
+   }
+  },
+  "vilnius.july2025.blanks_at_max_282": {
+   "from": "ghcn-vilnius",
+   "how": "6428 + 5 × 282, ÷ 31, ÷ 10",
+   "unit": "tenths of °C / °C",
+   "value": {
+    "mean_degC": 25.3,
+    "mean_degC_2dp": 25.28,
+    "mean_tenths": 252.84,
+    "mean_tenths_slide": 252.8,
+    "sum": 7838,
+    "value_tenths": 282
+   }
+  },
+  "vilnius.july2025.blanks_at_min_170": {
+   "from": "ghcn-vilnius",
+   "how": "6428 + 5 × 170, ÷ 31, ÷ 10",
+   "unit": "tenths of °C / °C",
+   "value": {
+    "mean_degC": 23.5,
+    "mean_degC_2dp": 23.48,
+    "mean_tenths": 234.77,
+    "mean_tenths_slide": 234.8,
+    "sum": 7278,
+    "value_tenths": 170
+   }
+  },
+  "vilnius.july2025.days_1_2_4_5_6_degC": {
+   "from": "ghcn-vilnius",
+   "how": "TMAX ÷ 10 on 1, 2, 4, 5, 6 July (seminar check)",
+   "unit": "°C",
+   "value": [
+    21.8,
+    27.3,
+    22.9,
+    21.9,
+    27.8
+   ]
+  },
+  "vilnius.july2025.first5_div5_degC": {
+   "from": "ghcn-vilnius",
+   "how": "the same, one decimal",
+   "unit": "°C",
+   "value": 18.8
+  },
+  "vilnius.july2025.first5_div5_degC_exact": {
+   "from": "ghcn-vilnius",
+   "how": "939 ÷ 5 ÷ 10",
+   "unit": "°C",
+   "value": 18.78
+  },
+  "vilnius.july2025.first5_div5_tenths": {
+   "from": "ghcn-vilnius",
+   "how": "939 ÷ 5",
+   "unit": "tenths of °C",
+   "value": 187.8
+  },
+  "vilnius.july2025.first5_mean_degC": {
+   "from": "ghcn-vilnius",
+   "how": "the same, one decimal",
+   "unit": "°C",
+   "value": 23.5
+  },
+  "vilnius.july2025.first5_mean_degC_exact": {
+   "from": "ghcn-vilnius",
+   "how": "939 ÷ 4 ÷ 10",
+   "unit": "°C",
+   "value": 23.475
+  },
+  "vilnius.july2025.first5_mean_tenths": {
+   "from": "ghcn-vilnius",
+   "how": "939 ÷ 4",
+   "unit": "tenths of °C",
+   "value": 234.75
+  },
+  "vilnius.july2025.first5_sum": {
+   "from": "ghcn-vilnius",
+   "how": "sum of the four values",
+   "unit": "tenths of °C",
+   "value": 939
+  },
+  "vilnius.july2025.first5_tmax": {
+   "from": "ghcn-vilnius",
+   "how": "TMAX of 1-5 July, null = empty",
+   "unit": "tenths of °C",
+   "value": [
+    218,
+    273,
+    null,
+    229,
+    219
+   ]
+  },
+  "vilnius.july2025.lines": {
+   "from": "ghcn-vilnius",
+   "how": "first and last line number",
+   "unit": "",
+   "value": [
+    50988,
+    51018
+   ]
+  },
+  "vilnius.july2025.mean_degC": {
+   "from": "ghcn-vilnius",
+   "how": "6428 ÷ 26 ÷ 10, one decimal (the deck's number)",
+   "unit": "°C",
+   "value": 24.7
+  },
+  "vilnius.july2025.mean_degC_2dp": {
+   "from": "ghcn-vilnius",
+   "how": "6428 ÷ 26 ÷ 10",
+   "unit": "°C",
+   "value": 24.72
+  },
+  "vilnius.july2025.mean_degC_31": {
+   "from": "ghcn-vilnius",
+   "how": "6428 ÷ 31 ÷ 10, one decimal",
+   "unit": "°C",
+   "value": 20.7
+  },
+  "vilnius.july2025.mean_tenths_26": {
+   "from": "ghcn-vilnius",
+   "how": "6428 ÷ 26",
+   "unit": "tenths of °C",
+   "value": 247.23
+  },
+  "vilnius.july2025.mean_tenths_26_slide": {
+   "from": "ghcn-vilnius",
+   "how": "6428 ÷ 26, one decimal",
+   "unit": "tenths of °C",
+   "value": 247.2
+  },
+  "vilnius.july2025.mean_tenths_31": {
+   "from": "ghcn-vilnius",
+   "how": "6428 ÷ 31 (blanks as 0)",
+   "unit": "tenths of °C",
+   "value": 207.35
+  },
+  "vilnius.july2025.mean_tenths_31_slide": {
+   "from": "ghcn-vilnius",
+   "how": "6428 ÷ 31, one decimal",
+   "unit": "tenths of °C",
+   "value": 207.4
+  },
+  "vilnius.july2025.quality_flagged": {
+   "from": "ghcn-vilnius",
+   "how": "TMAX with a quality flag",
+   "unit": "days",
+   "value": 0
+  },
+  "vilnius.july2025.range_above": {
+   "from": "ghcn-vilnius",
+   "how": "25.3 − 24.7 (rounded values)",
+   "unit": "°C",
+   "value": 0.6
+  },
+  "vilnius.july2025.range_below": {
+   "from": "ghcn-vilnius",
+   "how": "24.7 − 23.5 (rounded values)",
+   "unit": "°C",
+   "value": 1.2
+  },
+  "vilnius.july2025.rows": {
+   "from": "ghcn-vilnius",
+   "how": "rows dated 2025-07-*",
+   "unit": "rows",
+   "value": 31
+  },
+  "vilnius.july2025.share_days_blank": {
+   "from": "ghcn-vilnius",
+   "how": "5 ÷ 31",
+   "unit": "",
+   "value": 0.161
+  },
+  "vilnius.july2025.share_days_blank_slide": {
+   "from": "ghcn-vilnius",
+   "how": "5 ÷ 31, two decimals",
+   "unit": "",
+   "value": 0.16
+  },
+  "vilnius.july2025.share_days_measured": {
+   "from": "ghcn-vilnius",
+   "how": "26 ÷ 31",
+   "unit": "",
+   "value": 0.839
+  },
+  "vilnius.july2025.share_days_measured_4dp": {
+   "from": "ghcn-vilnius",
+   "how": "26 ÷ 31, four decimals (0.8387…)",
+   "unit": "",
+   "value": 0.8387
+  },
+  "vilnius.july2025.share_days_measured_percent": {
+   "from": "ghcn-vilnius",
+   "how": "26 ÷ 31 in %",
+   "unit": "%",
+   "value": 84.0
+  },
+  "vilnius.july2025.share_days_measured_slide": {
+   "from": "ghcn-vilnius",
+   "how": "26 ÷ 31, two decimals",
+   "unit": "",
+   "value": 0.84
+  },
+  "vilnius.july2025.tavg_attributes": {
+   "from": "ghcn-vilnius",
+   "how": "distinct TAVG_ATTRIBUTES in July 2025",
+   "unit": "",
+   "value": [
+    "H,,S"
+   ]
+  },
+  "vilnius.july2025.tavg_days": {
+   "from": "ghcn-vilnius",
+   "how": "days with TAVG",
+   "unit": "days",
+   "value": 31
+  },
+  "vilnius.july2025.tavg_mean_blank_days_degC": {
+   "from": "ghcn-vilnius",
+   "how": "their mean",
+   "unit": "°C",
+   "value": 18.2
+  },
+  "vilnius.july2025.tavg_mean_degC": {
+   "from": "ghcn-vilnius",
+   "how": "sum ÷ 31 ÷ 10",
+   "unit": "°C",
+   "value": 18.9
+  },
+  "vilnius.july2025.tavg_mean_other_days_degC": {
+   "from": "ghcn-vilnius",
+   "how": "TAVG mean on the 26 days with TMAX",
+   "unit": "°C",
+   "value": 19.0
+  },
+  "vilnius.july2025.tavg_on_blank_days_degC": {
+   "from": "ghcn-vilnius",
+   "how": "TAVG on the five days without TMAX",
+   "unit": "°C",
+   "value": [
+    23.5,
+    16.0,
+    15.9,
+    18.9,
+    16.9
+   ]
+  },
+  "vilnius.july2025.tavg_sum": {
+   "from": "ghcn-vilnius",
+   "how": "sum of the 31 TAVG",
+   "unit": "tenths of °C",
+   "value": 5852
+  },
+  "vilnius.july2025.tmax_attributes": {
+   "from": "ghcn-vilnius",
+   "how": "distinct TMAX_ATTRIBUTES on the days with TMAX",
+   "unit": "",
+   "value": [
+    ",,S"
+   ]
+  },
+  "vilnius.july2025.tmax_days": {
+   "from": "ghcn-vilnius",
+   "how": "days with TMAX",
+   "unit": "days",
+   "value": 26
+  },
+  "vilnius.july2025.tmax_degC_min_max": {
+   "from": "ghcn-vilnius",
+   "how": "170 and 282 read as tenths",
+   "unit": "°C",
+   "value": [
+    17.0,
+    28.2
+   ]
+  },
+  "vilnius.july2025.tmax_list": {
+   "from": "ghcn-vilnius",
+   "how": "TMAX of 1-31 July, null = empty",
+   "unit": "tenths of °C",
+   "value": [
+    218,
+    273,
+    null,
+    229,
+    219,
+    278,
+    280,
+    248,
+    null,
+    null,
+    202,
+    248,
+    265,
+    null,
+    262,
+    253,
+    233,
+    264,
+    258,
+    249,
+    259,
+    282,
+    226,
+    257,
+    254,
+    256,
+    270,
+    245,
+    230,
+    null,
+    170
+   ]
+  },
+  "vilnius.july2025.tmax_max": {
+   "from": "ghcn-vilnius",
+   "how": "largest value",
+   "unit": "tenths of °C",
+   "value": {
+    "day": 22,
+    "tenths": 282
+   }
+  },
+  "vilnius.july2025.tmax_min": {
+   "from": "ghcn-vilnius",
+   "how": "smallest value",
+   "unit": "tenths of °C",
+   "value": {
+    "day": 31,
+    "tenths": 170
+   }
+  },
+  "vilnius.july2025.tmax_sum": {
+   "from": "ghcn-vilnius",
+   "how": "sum of the 26 values",
+   "unit": "tenths of °C",
+   "value": 6428
+  },
+  "vilnius.last_date": {
+   "from": "ghcn-vilnius",
+   "how": "DATE of the last row",
+   "unit": "",
+   "value": "2025-08-24"
+  },
+  "vilnius.line_1915_07_31": {
+   "from": "ghcn-vilnius",
+   "how": "the line verbatim, its length, its bytes, its byte sum with the line end 0A",
+   "unit": "",
+   "value": {
+    "bytes_with_line_end": 124,
+    "chars": 123,
+    "checksum_last_byte": 215,
+    "checksum_last_byte_hex": "D7",
+    "line_end_hex": "0A",
+    "line_number": 12191,
+    "offset_of_line_hex": "00152DDA",
+    "sum_chars": 5837,
+    "sum_hex_bytes": "16 D7",
+    "sum_with_line_end": 5847,
+    "text": "\"LH000026730\",\"1915-07-31\",\"54.6331\",\"25.1\",\"156.0\",\"VILNIUS, LH\",\"    7\",\",,r\",,,\"  204\",\",,E\",\"   95\",\",,E\",\"  159\",\",,r\"",
+    "tmax_field": {
+     "bytes": "22 20 20 32 30 34 22",
+     "first_char": 83,
+     "last_char": 89,
+     "offset_hex": "00152E2C",
+     "text": "\"  204\""
+    }
+   }
+  },
+  "vilnius.line_2025_07_02": {
+   "from": "ghcn-vilnius",
+   "how": "the same for 2 July 2025",
+   "unit": "",
+   "value": {
+    "bytes_with_line_end": 113,
+    "chars": 112,
+    "checksum_last_byte": 22,
+    "checksum_last_byte_hex": "16",
+    "line_end_hex": "0A",
+    "line_number": 50989,
+    "offset_of_line_hex": "005D4A03",
+    "sum_chars": 5388,
+    "sum_hex_bytes": "15 16",
+    "sum_with_line_end": 5398,
+    "text": "\"LH000026730\",\"2025-07-02\",\"54.6331\",\"25.1\",\"156.0\",\"VILNIUS, LH\",,,,,\"  273\",\",,S\",\"  126\",\",,S\",\"  208\",\"H,,S\"",
+    "tmax_field": {
+     "bytes": "22 20 20 32 37 33 22",
+     "first_char": 71,
+     "last_char": 77,
+     "offset_hex": "005D4A49",
+     "text": "\"  273\""
+    }
+   }
+  },
+  "vilnius.line_2025_07_03_tail": {
+   "from": "ghcn-vilnius",
+   "how": "line of 3 July 2025 from the NAME field on",
+   "unit": "",
+   "value": "\"VILNIUS, LH\",,,,,,,\"  127\",\",,S\",\"  235\",\"H,,S\""
+  },
+  "vilnius.rows": {
+   "from": "ghcn-vilnius",
+   "how": "lines after line 1",
+   "unit": "rows",
+   "value": 51041
+  },
+  "vilnius.rows_minus_header_check": {
+   "from": "ghcn-vilnius",
+   "how": "editor's last line − the empty line − the line of names (seminar)",
+   "unit": "rows",
+   "value": 51041
+  },
+  "vilnius.share_days_with_row": {
+   "from": "ghcn-vilnius",
+   "how": "51041 ÷ 52831, to 3 decimals",
+   "unit": "",
+   "value": 0.966
+  },
+  "vilnius.share_days_with_row_percent": {
+   "from": "ghcn-vilnius",
+   "how": "the same in %",
+   "unit": "%",
+   "value": 97.0
+  },
+  "vilnius.share_days_with_row_slide": {
+   "from": "ghcn-vilnius",
+   "how": "the same, to 2 decimals",
+   "unit": "",
+   "value": 0.97
+  },
+  "vilnius.station": {
+   "from": "ghcn-vilnius",
+   "how": "fields 1-6 of row 1",
+   "unit": "",
+   "value": {
+    "elev_m": "156.0",
+    "id": "LH000026730",
+    "lat": "54.6331",
+    "lon": "25.1",
+    "name": "VILNIUS, LH"
+   }
+  },
+  "vilnius.tavg.attributes": {
+   "from": "ghcn-vilnius",
+   "how": "TAVG_ATTRIBUTES, whole field",
+   "unit": "rows",
+   "value": {
+    ",,r": 39179,
+    "H,,S": 11635
+   }
+  },
+  "vilnius.tavg.measurement_flag_H": {
+   "from": "ghcn-vilnius",
+   "how": "TAVG with H in the first place",
+   "unit": "rows",
+   "value": 11635
+  },
+  "vilnius.tavg.rows": {
+   "from": "ghcn-vilnius",
+   "how": "rows with a TAVG value",
+   "unit": "rows",
+   "value": 50814
+  },
+  "vilnius.tmax.flagged": {
+   "from": "ghcn-vilnius",
+   "how": "TMAX with a quality flag",
+   "unit": "rows",
+   "value": 280
+  },
+  "vilnius.tmax.measurement_flag_empty": {
+   "from": "ghcn-vilnius",
+   "how": "first place empty",
+   "unit": "rows",
+   "value": 42719
+  },
+  "vilnius.tmax.one_in": {
+   "from": "ghcn-vilnius",
+   "how": "42719 ÷ 280, rounded: 1 value in this many",
+   "unit": "",
+   "value": 153.0
+  },
+  "vilnius.tmax.one_in_exact": {
+   "from": "ghcn-vilnius",
+   "how": "42719 ÷ 280",
+   "unit": "",
+   "value": 152.57
+  },
+  "vilnius.tmax.quality_flags": {
+   "from": "ghcn-vilnius",
+   "how": "second place of TMAX_ATTRIBUTES",
+   "unit": "rows",
+   "value": {
+    "D": 62,
+    "I": 210,
+    "N": 6,
+    "X": 2,
+    "empty": 42439
+   }
+  },
+  "vilnius.tmax.rows": {
+   "from": "ghcn-vilnius",
+   "how": "rows with a TMAX value",
+   "unit": "rows",
+   "value": 42719
+  },
+  "vilnius.tmax.share_flagged": {
+   "from": "ghcn-vilnius",
+   "how": "280 ÷ 42719, to 4 decimals",
+   "unit": "",
+   "value": 0.0066
+  },
+  "vilnius.tmax.share_flagged_percent": {
+   "from": "ghcn-vilnius",
+   "how": "the same in %",
+   "unit": "%",
+   "value": 0.66
+  },
+  "vilnius.tmax.source_flags": {
+   "from": "ghcn-vilnius",
+   "how": "third place of TMAX_ATTRIBUTES",
+   "unit": "rows",
+   "value": {
+    "E": 11675,
+    "S": 4055,
+    "r": 26989
+   }
+  },
+  "vilnius.tmax.unflagged_count": {
+   "from": "ghcn-vilnius",
+   "how": "TMAX without a quality flag",
+   "unit": "rows",
+   "value": 42439
+  },
+  "vilnius.tmax.unflagged_max": {
+   "from": "ghcn-vilnius",
+   "how": "largest unflagged TMAX",
+   "unit": "tenths of °C",
+   "value": {
+    "date": "1959-07-13",
+    "degC": 35.4,
+    "tenths": 354
+   }
+  },
+  "vilnius.tmax.unflagged_min": {
+   "from": "ghcn-vilnius",
+   "how": "smallest unflagged TMAX",
+   "unit": "tenths of °C",
+   "value": {
+    "date": "1956-01-31",
+    "degC": -27.0,
+    "tenths": -270
+   }
+  },
+  "vilnius.tmax.x_rows": {
+   "from": "ghcn-vilnius",
+   "how": "rows whose TMAX quality flag is X, fields verbatim",
+   "unit": "",
+   "value": [
+    {
+     "TAVG": "  146",
+     "TAVG_degC": 14.6,
+     "TMAX": " 1680",
+     "TMAX_ATTRIBUTES": ",X,E",
+     "TMAX_degC": 168.0,
+     "TMIN": "  110",
+     "TMIN_degC": 11.0,
+     "date": "1904-07-10",
+     "line": 8153
+    },
+    {
+     "TAVG": "  173",
+     "TAVG_degC": 17.3,
+     "TMAX": " 1980",
+     "TMAX_ATTRIBUTES": ",X,E",
+     "TMAX_degC": 198.0,
+     "TMIN": "  155",
+     "TMIN_degC": 15.5,
+     "date": "1911-08-27",
+     "line": 10757
+    }
+   ]
+  }
+ },
+ "opened": "2026-12-17",
+ "published": {
+  "ascii.lowercase_later": {
+   "opened": "2026-12-17",
+   "quote": "It later underwent a major revision in 1967",
+   "source": "https://en.wikipedia.org/wiki/ASCII",
+   "unit": "",
+   "value": 1967
+  },
+  "ascii.year": {
+   "opened": "2026-12-17",
+   "quote": "The first edition of the standard was published in 1963",
+   "source": "https://en.wikipedia.org/wiki/ASCII",
+   "unit": "",
+   "value": 1963
+  },
+  "atlas.arxiv_submitted": {
+   "opened": "2026-12-17",
+   "quote": "Submitted on 31 Jul 2012",
+   "source": "https://arxiv.org/abs/1207.7214",
+   "unit": "",
+   "value": "July 2012"
+  },
+  "atlas.author_count": {
+   "opened": "2026-12-17",
+   "pages": "1-29",
+   "quote": "\"author_count\": 2932",
+   "source": "https://inspirehep.net/api/literature?q=arxiv:1207.7214&fields=author_count,titles,publication_info,dois",
+   "unit": "authors",
+   "value": 2932
+  },
+  "atlas.journal": {
+   "opened": "2026-12-17",
+   "quote": "Phys.Lett. B716 (2012) 1-29",
+   "source": "https://arxiv.org/abs/1207.7214",
+   "unit": "",
+   "value": "Phys. Lett. B 716 (2012) 1-29"
+  },
+  "atlas.mass": {
+   "opened": "2026-12-17",
+   "quote": "126.0 +/- 0.4(stat) +/- 0.4(sys) GeV",
+   "source": "https://arxiv.org/abs/1207.7214",
+   "unit": "GeV",
+   "value": "126.0 ± 0.4 (stat) ± 0.4 (sys)"
+  },
+  "cern328.licence": {
+   "opened": "2026-12-21",
+   "quote": "These open data are released under the Creative Commons Zero v1.0 Universal license.",
+   "source": "https://opendata.cern.ch/record/328",
+   "unit": "",
+   "value": "CC0 1.0"
+  },
+  "cern329.minus999_wording": {
+   "opened": "2026-12-17",
+   "quote": "in this case, their value is −999.0, which is outside the normal range of all variables.",
+   "source": "https://opendata.cern.ch/eos/opendata/atlas/higgs-challenge-2014/atlas-higgs-challenge-2014.pdf",
+   "unit": "",
+   "value": -999.0
+  },
+  "cms.arxiv_submitted": {
+   "opened": "2026-12-17",
+   "quote": "Submitted on 31 Jul 2012",
+   "source": "https://arxiv.org/abs/1207.7235",
+   "unit": "",
+   "value": "July 2012"
+  },
+  "cms.author_count": {
+   "opened": "2026-12-17",
+   "pages": "30-61",
+   "quote": "\"author_count\": 2900",
+   "source": "https://inspirehep.net/api/literature?q=arxiv:1207.7235&fields=author_count,titles,publication_info,dois",
+   "unit": "authors",
+   "value": 2900
+  },
+  "cms.journal": {
+   "opened": "2026-12-17",
+   "quote": "Phys. Lett. B 716 (2012) 30",
+   "source": "https://arxiv.org/abs/1207.7235",
+   "unit": "",
+   "value": "Phys. Lett. B 716 (2012) 30"
+  },
+  "cms.mass": {
+   "opened": "2026-12-17",
+   "quote": "125.3 +/- 0.4 (stat.) +/- 0.5 (syst.) GeV",
+   "source": "https://arxiv.org/abs/1207.7235",
+   "unit": "GeV",
+   "value": "125.3 ± 0.4 (stat.) ± 0.5 (syst.)"
+  },
+  "feynman.sentence": {
+   "opened": "2026-12-17",
+   "quote": "The first principle is that you must not fool yourself—and you are the easiest person to fool.",
+   "source": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
+   "unit": "",
+   "value": "Caltech commencement address, 1974"
+  },
+  "feynman.year": {
+   "opened": "2026-12-17",
+   "quote": "Caltech’s 1974 commencement address.",
+   "source": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
+   "unit": "",
+   "value": 1974
+  },
+  "ghcn.version_today": {
+   "opened": "2026-12-17",
+   "quote": "The current version of GHCN Daily is 3.35-upd-2026121518",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-version.txt",
+   "unit": "",
+   "value": "3.35-upd-2026121518"
+  },
+  "mariner4.bit_rate": {
+   "opened": "2026-12-17",
+   "quote": "at 8 1/3 or 33 1/3 bps",
+   "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-077A",
+   "unit": "bits per second",
+   "value": "8 1/3"
+  },
+  "mariner4.flyby": {
+   "opened": "2026-12-17",
+   "quote": "the spacecraft flew by Mars on July 14 and 15, 1965",
+   "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-077A",
+   "unit": "",
+   "value": "14-15 July 1965"
+  },
+  "mariner4.picture_format": {
+   "opened": "2026-12-17",
+   "quote": "data were stored at 240,000 bits per picture (each picture was 200 lines by 200 pixels, 6 bits per pixel)",
+   "source": "https://nssdc.gsfc.nasa.gov/nmc/experiment/display.action?id=1964-077A-01",
+   "unit": "",
+   "value": "200 × 200, 6 bits, 240 000 bits"
+  },
+  "mariner4.pictures": {
+   "opened": "2026-12-17",
+   "quote": "21 pictures plus 21 lines of a 22nd picture were taken",
+   "source": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1964-077A",
+   "unit": "",
+   "value": "21 pictures and 21 lines of a 22nd"
+  },
+  "mariner4.shades": {
+   "opened": "2026-12-17",
+   "quote": "using 64 shades",
+   "source": "https://nssdc.gsfc.nasa.gov/nmc/experiment/display.action?id=1964-077A-01",
+   "unit": "shades",
+   "value": 64
+  },
+  "ncei.cite_as": {
+   "opened": "2026-12-17",
+   "quote": "NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ [access date].",
+   "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+   "unit": "",
+   "value": "Menne et al. (2012), doi:10.7289/V5D21VHZ"
+  },
+  "ncei.distribution_liability": {
+   "opened": "2026-12-17",
+   "quote": "Distribution liability: NOAA and NCEI make no warranty, expressed or implied, regarding these data",
+   "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+   "unit": "",
+   "value": null
+  },
+  "ncei.downloads_free": {
+   "opened": "2026-12-17",
+   "quote": "In most cases, electronic downloads of the data are free.",
+   "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+   "unit": "",
+   "value": null
+  },
+  "ncei.use_liability": {
+   "opened": "2026-12-17",
+   "quote": "Use liability: NOAA and NCEI cannot provide any warranty as to the accuracy, reliability, or completeness of furnished data.",
+   "source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/xml",
+   "unit": "",
+   "value": null
+  },
+  "openmeteo.licence": {
+   "opened": "2026-12-17",
+   "quote": "API data are offered under Attribution 4.0 International (CC BY 4.0)",
+   "source": "https://open-meteo.com/en/licence",
+   "unit": "",
+   "value": "CC BY 4.0"
+  },
+  "pdf.flag_order": {
+   "opened": "2026-12-17",
+   "quote": "Observation(s) | Measurement Flag | Quality Flag | Source Flag | Time of Observation",
+   "source": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/GHCND_documentation.pdf",
+   "unit": "",
+   "value": null
+  },
+  "pdf.tmax_unit": {
+   "opened": "2026-12-17",
+   "quote": "TMAX = Maximum temperature (Fahrenheit or Celsius as per user preference",
+   "source": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/GHCND_documentation.pdf",
+   "unit": "",
+   "value": null
+  },
+  "readme.citation_doi": {
+   "opened": "2026-12-17",
+   "quote": "NOAA National Climatic Data Center. http://doi.org/10.7289/V5D21VHZ [access date].",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.mflag_H": {
+   "opened": "2026-12-17",
+   "quote": "H = for TMAX/TMIN/TAVG represents highest or lowest hourly temperature (TMAX or TMIN) or the average of hourly values (TAVG)",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.missing_dly": {
+   "opened": "2026-12-17",
+   "quote": "VALUE1 is the value on the first day of the month (missing = -9999).",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.qflag_D": {
+   "opened": "2026-12-17",
+   "quote": "D = failed duplicate check",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.qflag_I": {
+   "opened": "2026-12-17",
+   "quote": "I = failed internal consistency check",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.qflag_N": {
+   "opened": "2026-12-17",
+   "quote": "N = failed naught check",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.qflag_X": {
+   "opened": "2026-12-17",
+   "quote": "X = failed bounds check",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.qflag_blank": {
+   "opened": "2026-12-17",
+   "quote": "Blank = did not fail any quality assurance check",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.sflag_E": {
+   "opened": "2026-12-17",
+   "quote": "E = European Climate Assessment and Dataset (Klein Tank et al., 2002)",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.sflag_S": {
+   "opened": "2026-12-17",
+   "quote": "S = Global Summary of the Day (NCDC DSI-9618)",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.sflag_r": {
+   "opened": "2026-12-17",
+   "quote": "r = All-Russian Research Institute of Hydrometeorological Information-World Data Center",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.tavg_unit": {
+   "opened": "2026-12-17",
+   "quote": "TAVG = Average daily temperature (tenths of degrees C)",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.tmax_unit": {
+   "opened": "2026-12-17",
+   "quote": "TMAX = Maximum temperature (tenths of degrees C)",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  },
+  "readme.version": {
+   "opened": "2026-12-17",
+   "quote": "Version 3.35",
+   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+   "unit": "",
+   "value": null
+  }
+ },
+ "script": "figures/src/data2027/p1_01_information_and_data.py",
+ "unverified": {},
+ "week": "P1"
+}

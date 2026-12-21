@@ -128,7 +128,7 @@ SOURCES = {
                 "&start_date=2008-01-01&end_date=2008-12-31"
                 "&daily=temperature_2m_mean,temperature_2m_max&timezone=Europe%2FVilnius"),
         "sha256": None,
-        "content": "b94abab1f704d9b308c1b7475b75fe8497da858aee99a928e2ca960dab235d4f",
+        "content": "b8478a4c464832040210ea880af664a1f6febbb99a9be843ad7330a97643ca62",  # re-recorded 21 Dec 2026: July 2008 17.65 °C (17.66 on 17 Dec), January −1.54; 17.7 and −1.5 at one decimal unchanged
         "what": "Open-Meteo historical weather API (reanalysis), 2008 at the station's coordinates",
     },
 }
@@ -152,6 +152,8 @@ PAGES = {
     "ncei-C00861": ("pages/ncei_C00861.xml", SOURCES["ncei-C00861"]["url"]),
     "ghcn-version": ("pages/ghcnd-version.txt", "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-version.txt"),
     "record-328-page": ("pages/record328_api.json", "https://opendata.cern.ch/api/records/328"),
+    # the record's HTML page carries the licence sentence (the API answer does not); read 21 Dec 2026
+    "record-328-html": ("pages/record328.html", "https://opendata.cern.ch/record/328"),
 }
 
 
@@ -656,11 +658,11 @@ def record328() -> None:
     else:
         PUB["cern329.minus999_wording"] = {"value": -999.0, "unit": "", "source": SOURCES["record-329-pdf"]["url"], "quote": q,
                                            "opened": OPENED}
-    t328 = page_text("record-328-page")
-    if t328 and "Creative Commons" in t328:
-        mm = re.search(r"[^.]{0,120}Creative Commons[^.]{0,120}", t328)
+    t328 = page_text("record-328-html")
+    q328 = "These open data are released under the Creative Commons Zero v1.0 Universal license."
+    if t328 and q328 in t328:
         PUB["cern328.licence"] = {"value": "CC0 1.0", "unit": "", "source": "https://opendata.cern.ch/record/328",
-                                  "quote": mm.group(0).strip(), "opened": OPENED}
+                                  "quote": q328, "opened": "2026-12-21"}
     else:
         UNVERIFIED["cern328.licence"] = ("the record's page and API (opendata.cern.ch/record/328, /api/records/328) answered 504 "
                                          "on every try of 17 Dec 2026 (02:18-02:40 local time); the portal's source JSON has "
