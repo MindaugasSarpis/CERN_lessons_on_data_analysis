@@ -245,23 +245,23 @@
  "root-history": {
   "name": "The history of ROOT",
   "common": {
-   "maker": "the ROOT team at CERN and its contributors; 718 authors by GitHub's count (anonymous ones included)",
+   "maker": "the ROOT team at CERN and its contributors; 720 authors by GitHub's count (anonymous ones included)",
    "address": "github.com/root-project/root",
    "licence": "LGPL 2.1 or later (file `LICENSE`)",
-   "size": "one commit = id, author, date, message, lines changed; 99 811 commits on `master` on 17 Dec 2026; 1.6 GB on GitHub; 1645 forks",
+   "size": "one commit = id, author, date, message, lines changed; 99 890 commits on `master` on 21 Dec 2026; 1.6 GB on GitHub; 1653 forks",
    "mark": "a change that was never committed is not in it; the oldest commit names its author \"Unknown Author\"",
-   "checked": "2026-12-17",
-   "verify": "the author count (718) and the maker wording; `git rev-list --count master` on a clone (grows by about 10 a day); recount on the build day and print the date of the count",
-   "notes": "P5 1.1 A (lines 45-117). Computed with GitHub's API on 17 Dec 2026. For reading only; nobody in the room clones it. First commit `16d6408`, 16 May 2000, author \"Unknown Author\", \"New repository initialized by cvs2svn.\"; 10.3 commits a day. Key `root-history` named by the brief (line 295)."
+   "checked": "2026-12-21",
+   "verify": "the maker wording; `git rev-list --count master` on a clone (grows by about 10 a day): recount on the build day and print the date of the count",
+   "notes": "P5 1.1 A (lines 45-117). Computed with GitHub's API on 17 Dec 2026 and again on 21 Dec 2026 (figures/src/data2027/p5_05_git_and_github.py, cache p5/2026-12-21): 99 811 → 99 890 commits, 1645 → 1653 forks, 718 → 720 contributor entries (accounts plus anonymous e-mail entries, not people). For reading only; nobody in the room clones it. First commit `16d6408`, 16 May 2000, author \"Unknown Author\", \"New repository initialized by cvs2svn.\"; 10.3 commits a day. Key `root-history` named by the brief (line 295)."
   },
   "decks": {
    "p5": {
     "what": "every change to the source of ROOT, CERN's data-analysis framework, since 16 May 2000",
     "columns_used": "the commit `cc20cb7`: id, author, dates, message, 4 files, +271 −35",
-    "row_verbatim": "cc20cb7 [core] Fix Y2038 overflow in TTimeStamp",
-    "verify": "id length of the `git log --oneline` line on the clone; the zone `git show` prints",
-    "notes": "row_verbatim is as `git log --oneline` prints it on the clone. columns_used and row_reading are not worded as card fields in the brief (proposed here from 1.1 A). The commit: Robert Hatcher, written 11-14 Dec, in `master` 15 Dec 2026 10:12 UTC (squash merge of PR #24588, 7 commits); line 55 of `core/base/inc/TTimeStamp.h`, `Int_t  fSec;` → `Long64_t fSec;`.",
-    "row_reading": "commit cc20cb7: the first 7 of its id's 40 hexadecimal digits, then its message",
+    "row_verbatim": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp",
+    "verify": "the zone `git show` prints is the author's, −0600 (04:12:27 = 10:12:27 UTC)",
+    "notes": "row_verbatim is as `git log --oneline` prints it on a clone of 21 Dec 2026, Git 2.56.1 and 2.47.3: 10 digits (GitHub's pages show 7). columns_used and row_reading are not worded as card fields in the brief (proposed here from 1.1 A). The commit: Robert Hatcher, written 11-14 Dec, in `master` 15 Dec 2026 10:12 UTC (squash merge of PR #24588, 7 commits); line 55 of `core/base/inc/TTimeStamp.h`, `Int_t  fSec;` → `Long64_t fSec;`.",
+    "row_reading": "commit cc20cb7: the first 10 of its id's 40 hexadecimal digits, then its message",
     "use": "card"
    }
   }

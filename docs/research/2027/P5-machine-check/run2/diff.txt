@@ -1,0 +1,24 @@
+diff --git a/README.md b/README.md
+index 33320bd..323145d 100644
+--- a/README.md
++++ b/README.md
+@@ -3,10 +3,18 @@
+ The twelve monthly means of 2024 and a script that averages them.
+ 
+ - `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma
+-- `scripts/mean_co2.py`: prints the mean of the twelve months
++- `data/clean/co2_2024.csv`: the same table, comma-separated with a decimal point; made by `scripts/clean_co2.py`
++- `scripts/clean_co2.py`: converts the raw table to the clean one and checks that the twelve months of 2024 are present once each; the raw file is not changed
++- `scripts/mean_co2.py`: prints the mean of the twelve months (reads the raw file)
+ 
+ Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.
+ 
++## Cleaning
++
++The raw table already had twelve rows, one per month, with no gaps, duplicates or non-numeric values. The only change is the format: `;` becomes `,` and the decimal comma becomes a decimal point, so the file opens correctly in pandas, R and spreadsheets without settings. Run from the repository root:
++
++    python scripts/clean_co2.py
++
+ ## Result
+ 
+ Mean of 2024: 424.60 ppm (12 months).
