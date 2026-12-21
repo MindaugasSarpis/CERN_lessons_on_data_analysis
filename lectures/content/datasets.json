@@ -647,5 +647,26 @@
     "use": "card"
    }
   }
+ },
+ "cms-dimuon-545": {
+  "name": "Dimuon events of CMS, 2011 (Dimuon_DoubleMu.csv)",
+  "common": {
+   "maker": "the CMS collaboration; CERN Open Data record 545",
+   "address": "https://opendata.cern.ch/record/545, file Dimuon_DoubleMu.csv",
+   "licence": "CC0-1.0",
+   "size": "100 000 rows × 21 columns: Run, Event, then type, E, px, py, pz, pt, eta, phi, Q for each muon (1 and 2), and M, the pair's mass in GeV; 13 935 840 bytes",
+   "mark": "none found; M from 0.3002 to 299.202 GeV",
+   "checked": "2026-12-22",
+   "sha256": "58caa45c580f8bcf4b457281c8525a56de0e0b8eb0e0b29e86a9b655a8e64d35",
+   "verify": "the record page and its licence on the build day",
+   "notes": "First row M = 17.4922. 9658 rows in 2.6–3.5 GeV; 7283 in 3.0–3.2 GeV; 613 in the sidebands 2.8–2.9 and 3.3–3.4 GeV."
+  },
+  "decks": {
+   "p11": {
+    "what": "Seminar 11's Part 3 problem: the J/ψ → μ⁺μ⁻ peak",
+    "columns_used": "`M`",
+    "use": "seminar"
+   }
+  }
  }
 }

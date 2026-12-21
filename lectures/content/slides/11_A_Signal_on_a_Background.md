@@ -650,9 +650,9 @@ hideInToc: true
 | Parameter | Value |
 |--|--|
 | N<sub>sig</sub> | 20 990 ± 280 |
-| μ | 1 864.472 ± 0.096 MeV/c² |
+| μ | 1864.472 ± 0.096 MeV/c² |
 | σ | 7.645 ± 0.099 MeV/c² |
-| *b* | 1 414.1 ± 7.7 |
+| *b* | 1414.1 ± 7.7 |
 | *a* | −1.51 ± 0.22 |
 
 </div>
@@ -720,11 +720,11 @@ hideInToc: true
   date="22 December 2026"
   ran="yes"
   hand="N_sig = 20 993 ± 276; μ = 1864.472 ± 0.096 MeV/c²; σ = 7.645 ± 0.099 MeV/c² (45 bins, 1820–1910)"
-  machine="MACHINE_SUMMARY"
+  machine="μ = 1864.46 ± 0.10 MeV/c² in all three; N_sig = 21 281 ± 275, 21 900 ± 460, 26 740 ± 980 (unbinned fits, about 1815–1914)"
 />
 
 <!--
-**Say:** MACHINE_SAY
+**Say:** the question as a student types it, with the file, in three new chats. All three ran code, cut the range near the file's edges and fitted a background: a line or an exponential. The mass agrees with ours to 0.01. The yields differ by 5500: two of the fits gave the peak a second, wider Gaussian, and in one it reached 30 MeV/c², the limit the machine had set, and took background as signal.
 **Say:** the answer comes with code and a plot. What is checked is on the next slide, and none of it needs the machine.
 (~2.5 min)
 -->
@@ -737,12 +737,18 @@ hideInToc: true
 
 <MachineCheck part="check" check="The range it used, the background it subtracted, its χ² for the degrees of freedom, its mass against 1864.84 ± 0.04 MeV/c².">
 
-MACHINE_TABLE
+| Check | By hand | Run 1 | Run 2 | Run 3 |
+|--|--|--|--|--|
+| range (MeV/c²) | 1820–1910 | 1816–1912 | 1815–1912 | 1815–1914 |
+| background | a line | a line | an exponential | an exponential |
+| χ² for the degrees of freedom | 53.4 for 40 | 95 for 90 | 108.5 for 91 | 136.6 for 94 |
+| mass against 1864.84 ± 0.04 | 3.5 below | 3.5 below | 3.6 below | 3.4 below |
+| N<sub>sig</sub> | 20 993 ± 276 | 21 900 ± 460 | 26 740 ± 980 | 21 281 ± 275 |
 
 </MachineCheck>
 
 <!--
-**Say:** each check is one number that was on a slide today. The same prompt written as a specification (range, bins, model, what to report) is on the lecture page with its answer.
+**Say:** each check is one number that was on a slide today. χ² is near the degrees of freedom in three; run 3's 136.6 for 94 has a chance of 0.3%. The four agree on the mass, all about 3.5 standard errors below the world average: run 1 calls that agreement, runs 2 and 3 a possible calibration they did not check. The yield is where they part: it depends on the shape given to the peak's foot, which the cross-check of the second part measures. The same prompt written as a specification (range, bins, model, what to report) is on the lecture page; the seminar runs both.
 (~2.5 min)
 -->
 
