@@ -7,75 +7,75 @@
   "start_method": "forkserver",
   "numpy": "2.5.0",
   "date": "2026-12-22",
-  "load_average_before": 12.9150390625,
+  "load_average_before": 1.7822265625,
   "rule": "each time the smallest of five runs, in ms; run under flock /tmp/slidev-stage-shots.lock"
  },
- "loop_ms": 0.9588729953975417,
- "array_ms": 0.014266996004153043,
- "four_started_ms": 39.88449900498381,
- "four_running_ms": 2.831491998222191,
+ "loop_ms": 0.6041000015102327,
+ "array_ms": 0.011001000530086458,
+ "four_started_ms": 13.674754001840483,
+ "four_running_ms": 2.9432920055114664,
  "passes": [
   {
    "passes": 1,
    "additions": 91583,
-   "loop_ms": 0.9729399971547537,
-   "four_ms": 32.98616599931847,
-   "array_ms": 0.015008998161647469
+   "loop_ms": 0.6099509992054664,
+   "four_ms": 13.752623002801556,
+   "array_ms": 0.011611999070737511
   },
   {
    "passes": 3,
    "additions": 274749,
-   "loop_ms": 3.0560770028387196,
-   "four_ms": 35.84634599974379,
-   "array_ms": 0.043231004383414984
+   "loop_ms": 1.8399010004941374,
+   "four_ms": 14.476353004283737,
+   "array_ms": 0.032340998586732894
   },
   {
    "passes": 10,
    "additions": 915830,
-   "loop_ms": 17.70101000147406,
-   "four_ms": 42.14789599791402,
-   "array_ms": 0.14428199938265607
+   "loop_ms": 6.19260199891869,
+   "four_ms": 15.807197996764444,
+   "array_ms": 0.10639999527484179
   },
   {
    "passes": 30,
    "additions": 2747490,
-   "loop_ms": 30.657166003948078,
-   "four_ms": 48.30599799606716,
-   "array_ms": 0.4305100010242313
+   "loop_ms": 18.630475002282765,
+   "four_ms": 20.931645995005965,
+   "array_ms": 0.32743799965828657
   },
   {
    "passes": 100,
    "additions": 9158300,
-   "loop_ms": 98.56380600103876,
-   "four_ms": 98.12888700253097,
-   "array_ms": 1.4555679954355583
+   "loop_ms": 61.69484299607575,
+   "four_ms": 31.271665000531357,
+   "array_ms": 1.0736260010162368
   },
   {
    "passes": 300,
    "additions": 27474900,
-   "loop_ms": 294.2850749968784,
-   "four_ms": 168.00980800326215,
-   "array_ms": 4.416114999912679
+   "loop_ms": 185.0098180002533,
+   "four_ms": 63.190102999215014,
+   "array_ms": 3.2914690018515103
   },
   {
    "passes": 1000,
    "additions": 91583000,
-   "loop_ms": 991.737408003246,
-   "four_ms": 408.0619260057574,
-   "array_ms": 14.840287003607955
+   "loop_ms": 619.510803000594,
+   "four_ms": 175.3345149991219,
+   "array_ms": 10.940067004412413
   }
  ],
- "two_1000_ms": 687.0191789930686,
- "load_average_after": 13.900390625,
+ "two_1000_ms": 332.6390360016376,
+ "load_average_after": 2.1298828125,
  "ping": [
   "PING cern.ch (188.184.77.250) 56(84) bytes of data.",
-  "64 bytes from lbaas-73ae2b4e-5554-441e-b8e3-8d558b25f161.cern.ch (188.184.77.250): icmp_seq=1 ttl=48 time=42.1 ms",
-  "64 bytes from lbaas-73ae2b4e-5554-441e-b8e3-8d558b25f161.cern.ch (188.184.77.250): icmp_seq=2 ttl=48 time=42.8 ms",
-  "64 bytes from lbaas-73ae2b4e-5554-441e-b8e3-8d558b25f161.cern.ch (188.184.77.250): icmp_seq=3 ttl=48 time=42.5 ms",
-  "64 bytes from lbaas-73ae2b4e-5554-441e-b8e3-8d558b25f161.cern.ch (188.184.77.250): icmp_seq=4 ttl=48 time=42.5 ms",
+  "64 bytes from lbaas-73ae2b4e-5554-441e-b8e3-8d558b25f161.cern.ch (188.184.77.250): icmp_seq=1 ttl=48 time=41.9 ms",
+  "64 bytes from lbaas-73ae2b4e-5554-441e-b8e3-8d558b25f161.cern.ch (188.184.77.250): icmp_seq=2 ttl=48 time=42.1 ms",
+  "64 bytes from lbaas-73ae2b4e-5554-441e-b8e3-8d558b25f161.cern.ch (188.184.77.250): icmp_seq=3 ttl=48 time=42.0 ms",
+  "64 bytes from lbaas-73ae2b4e-5554-441e-b8e3-8d558b25f161.cern.ch (188.184.77.250): icmp_seq=4 ttl=48 time=41.9 ms",
   "",
   "--- cern.ch ping statistics ---",
-  "4 packets transmitted, 4 received, 0% packet loss, time 3007ms",
-  "rtt min/avg/max/mdev = 42.062/42.482/42.782/0.261 ms"
+  "4 packets transmitted, 4 received, 0% packet loss, time 3003ms",
+  "rtt min/avg/max/mdev = 41.891/41.969/42.101/0.083 ms"
  ]
 }

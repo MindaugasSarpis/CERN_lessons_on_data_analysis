@@ -13,7 +13,7 @@ from the rounded counts.
 
 ## The machine of the times
 
-AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsoft-standard-WSL2 (WSL2), Python 3.14.4, start method `forkserver`, NumPy 2.5.0, measured 2026-12-22; load average 12.9 before and 13.9 after (other sessions were running). Each time is the smallest of five. These stand in for the lecturer's laptop until `--measure` is run there.
+AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsoft-standard-WSL2 (WSL2), Python 3.14.4, start method `forkserver`, NumPy 2.5.0, measured 2026-12-22; load average 1.8 before and 2.1 after (other sessions were running). Each time is the smallest of five. These stand in for the lecturer's laptop until `--measure` is run there.
 
 ## Numbers that differ from the brief
 
@@ -24,23 +24,24 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `atlas_loose_next` | 330 | 333 | 1 MHz ÷ 3 kHz |
 | `lhcb_bytes_per_crossing` | 170 | 167 | 5 TB ÷ 30 million |
 | `lhcb_after_hlt1_gb` | 170 | 167 | 5 TB ÷ 30 |
-| `t_loop_ms` | 0.62 | 0.96 | the loop, one pass, smallest of five |
-| `t_four_started_ms` | 16.6 | 39.9 | Pool(4) started each time, one pass |
-| `t_four_running_ms` | 3.2 | 2.83 | Pool(4) already running, one pass |
-| `ratio_four_over_loop` | 27 | 42 | four started ÷ loop |
-| `ratio_loop_over_array` | 44 | 67 | loop ÷ array |
-| `t1000_one_ms` | 623 | 992 | 1000 passes, one process |
-| `t1000_four_ms` | 200 | 408 | 1000 passes, four processes |
-| `amdahl_diff_ms` | 423 | 584 | one − four |
-| `amdahl_split_ms` | 564 | 779 | difference ÷ 0.75 |
-| `amdahl_rest_ms` | 59 | 213 | one − split |
-| `amdahl_f` | 0.905 | 0.785 | split ÷ one |
-| `amdahl_f_4` | 3.1 | 2.43161 | law on 4 cores |
-| `ratio_1000` | 3.1 | 2.43137 | one ÷ four, measured |
-| `amdahl_f_12` | 5.87 | 3.56612 | law on 12 cores |
-| `amdahl_f_ceiling` | 10.5 | 4.65116 | 1 ÷ (1 − f) |
-| `amdahl_pred_two_ms` | 341 | 602.5 | rest + split ÷ 2 |
-| `ping_cern_ms` | 46 | 42.5 | mean of four ping times to cern.ch |
+| `t_loop_ms` | 0.62 | 0.6 | the loop, one pass, smallest of five |
+| `t_array_ms` | 0.014 | 0.011 | numpy sum, smallest of five |
+| `t_four_started_ms` | 16.6 | 13.7 | Pool(4) started each time, one pass |
+| `t_four_running_ms` | 3.2 | 2.94 | Pool(4) already running, one pass |
+| `ratio_four_over_loop` | 27 | 23 | four started ÷ loop |
+| `ratio_loop_over_array` | 44 | 55 | loop ÷ array |
+| `t1000_one_ms` | 623 | 620 | 1000 passes, one process |
+| `t1000_four_ms` | 200 | 175 | 1000 passes, four processes |
+| `amdahl_diff_ms` | 423 | 445 | one − four |
+| `amdahl_split_ms` | 564 | 593 | difference ÷ 0.75 |
+| `amdahl_rest_ms` | 59 | 27 | one − split |
+| `amdahl_f` | 0.905 | 0.956 | split ÷ one |
+| `amdahl_f_4` | 3.1 | 3.53357 | law on 4 cores |
+| `ratio_1000` | 3.1 | 3.54286 | one ÷ four, measured |
+| `amdahl_f_12` | 5.87 | 8.08625 | law on 12 cores |
+| `amdahl_f_ceiling` | 10.5 | 22.7273 | 1 ÷ (1 − f) |
+| `amdahl_pred_two_ms` | 341 | 323.5 | rest + split ÷ 2 |
+| `ping_cern_ms` | 46 | 42 | mean of four ping times to cern.ch |
 
 ## Every number
 
@@ -215,31 +216,31 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `laptop_disk_full_s` | 0.2 | s | 1 TB ÷ 5 TB a second | 0.2 |
 | `lhcb_bytes_kept` | 500 |  | 5 TB ÷ 10 GB | 500 |
 | `measured_machine` | AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsoft-standard-WSL2 (WSL2), Python 3.14.4, start method forkserver, 2026-12-22 |  | p13_overhead.json |  |
-| `t_loop_ms` | 0.96 | ms | the loop, one pass, smallest of five | 0.62 |
-| `t_array_ms` | 0.0143 | ms | numpy sum, smallest of five | 0.014 |
-| `t_four_started_ms` | 39.9 | ms | Pool(4) started each time, one pass | 16.6 |
-| `t_four_running_ms` | 2.83 | ms | Pool(4) already running, one pass | 3.2 |
-| `t_loop_per_row_ns` | 10.5 | ns | loop ÷ 91 583 |  |
-| `ratio_four_over_loop` | 42 |  | four started ÷ loop | 27 |
-| `ratio_loop_over_array` | 67 |  | loop ÷ array | 44 |
-| `t1000_one_ms` | 992 | ms | 1000 passes, one process | 623 |
-| `t1000_four_ms` | 408 | ms | 1000 passes, four processes | 200 |
-| `amdahl_diff_ms` | 584 | ms | one − four | 423 |
-| `amdahl_split_ms` | 779 | ms | difference ÷ 0.75 | 564 |
-| `amdahl_rest_ms` | 213 | ms | one − split | 59 |
-| `amdahl_f` | 0.785 |  | split ÷ one | 0.905 |
-| `amdahl_f_4` | 2.43161 |  | law on 4 cores | 3.1 |
-| `ratio_1000` | 2.43137 |  | one ÷ four, measured | 3.1 |
-| `amdahl_f_12` | 3.56612 |  | law on 12 cores | 5.87 |
-| `amdahl_f_ceiling` | 4.65116 |  | 1 ÷ (1 − f) | 10.5 |
-| `amdahl_pred_two_ms` | 602.5 | ms | rest + split ÷ 2 | 341 |
-| `t1000_two_ms` | 687 | ms | 1000 passes, two processes, measured |  |
+| `t_loop_ms` | 0.6 | ms | the loop, one pass, smallest of five | 0.62 |
+| `t_array_ms` | 0.011 | ms | numpy sum, smallest of five | 0.014 |
+| `t_four_started_ms` | 13.7 | ms | Pool(4) started each time, one pass | 16.6 |
+| `t_four_running_ms` | 2.94 | ms | Pool(4) already running, one pass | 3.2 |
+| `t_loop_per_row_ns` | 6.6 | ns | loop ÷ 91 583 |  |
+| `ratio_four_over_loop` | 23 |  | four started ÷ loop | 27 |
+| `ratio_loop_over_array` | 55 |  | loop ÷ array | 44 |
+| `t1000_one_ms` | 620 | ms | 1000 passes, one process | 623 |
+| `t1000_four_ms` | 175 | ms | 1000 passes, four processes | 200 |
+| `amdahl_diff_ms` | 445 | ms | one − four | 423 |
+| `amdahl_split_ms` | 593 | ms | difference ÷ 0.75 | 564 |
+| `amdahl_rest_ms` | 27 | ms | one − split | 59 |
+| `amdahl_f` | 0.956 |  | split ÷ one | 0.905 |
+| `amdahl_f_4` | 3.53357 |  | law on 4 cores | 3.1 |
+| `ratio_1000` | 3.54286 |  | one ÷ four, measured | 3.1 |
+| `amdahl_f_12` | 8.08625 |  | law on 12 cores | 5.87 |
+| `amdahl_f_ceiling` | 22.7273 |  | 1 ÷ (1 − f) | 10.5 |
+| `amdahl_pred_two_ms` | 323.5 | ms | rest + split ÷ 2 | 341 |
+| `t1000_two_ms` | 333 | ms | 1000 passes, two processes, measured |  |
 | `four_faster_from_passes` | 100 | passes | the first measured point where four processes beat the loop |  |
 | `four_faster_from_additions` | 9158300 | additions | passes × 91 583 |  |
-| `ping_cern_ms` | 42.5 | ms | mean of four ping times to cern.ch | 46 |
-| `ping_over_memory` | 424750 |  | ping ÷ 100 ns |  |
+| `ping_cern_ms` | 42 | ms | mean of four ping times to cern.ch | 46 |
+| `ping_over_memory` | 419750 |  | ping ÷ 100 ns |  |
 | `one_request_all_rows_s` | 0.35 | s | ping + 0.31 s |  |
-| `one_request_per_row_min` | 65 | min | 91 583 × ping |  |
+| `one_request_per_row_min` | 64 | min | 91 583 × ping |  |
 | `brief_46ms_per_row_s` | 4213 | s | 91 583 × 46 ms | 4213 |
 | `brief_46ms_per_row_min` | 70 | min | 4213 s ÷ 60 | 70 |
 | `yellow_2024_01_bytes` | 49961641 | bytes | file size | 49961641 |

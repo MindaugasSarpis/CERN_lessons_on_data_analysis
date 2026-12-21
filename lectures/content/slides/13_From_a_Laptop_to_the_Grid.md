@@ -711,7 +711,7 @@ print(total)
 ```
 
 ```text
-315863189.718998
+315862089.718998
 ```
 
 </div>
@@ -721,14 +721,14 @@ print(total)
 | | |
 |--|--|
 | additions | 91 582, one after another |
-| time | ⟦LOOP⟧ ms |
-| per row | ⟦NS⟧ ns |
+| time | 0.60 ms |
+| per row | 6.6 ns |
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">Process: a running program with its own memory; four processes can run on four cores. ⟦MACHINE⟧.</div>
+<div class="note-text mt-md">Process: a running program with its own memory; four can run on four cores. Ryzen 7 9800X3D, 16 logical cores, 22 December 2026.</div>
 
 <!--
 **Say:** this loop is one process on one core, one addition after another. A time without its machine is not a measurement: here the smallest of five runs on the machine named under the table.
@@ -746,7 +746,7 @@ hideInToc: true
   tool="a chat assistant that runs Python, the file attached; three new chats"
   date="22 December 2026"
   ran="yes, all three"
-  hand="the loop: ⟦LOOP⟧ ms for 91 583 additions"
+  hand="the loop: 0.60 ms for 91 582 additions"
   machine="all three: p.map(chunk_sum, chunks) is slower than the loop, 22 to 134 ms; 93–95% of the run is reading the file"
 />
 
@@ -772,7 +772,7 @@ class: fill
 <div class="note-text mt-sm">Overhead: the fixed price of splitting: starting the processes, sending the numbers, collecting the results.</div>
 
 <!--
-**Say:** the check is a stopwatch: the loop ⟦LOOP⟧ ms; four processes started each time ⟦FOUR⟧ ms, ⟦X4⟧ times the loop; four processes already running ⟦RUN⟧ ms; one array operation ⟦ARR⟧ ms. The sums: 315 863 189.718998 and, in four parts, ⟦SUM4⟧. The machines were right.
+**Say:** the check is a stopwatch: the loop 0.60 ms; four processes started each time 13.7 ms, 23 times the loop; four processes already running 2.94 ms; one array operation 0.011 ms. The sums: 315 863 189.718998 and, in four parts, 315 863 189.7190018. The machines were right.
 **Say:** at CERN a trigger algorithm is timed on the trigger's own hardware before it may run.
 (~2.5 min)
 -->
@@ -789,7 +789,7 @@ class: demo
 <ProcessOverhead src="p13_overhead" class="fig-fill mt-sm" />
 
 <!--
-**Do:** slider at "once over the rows": four processes ⟦FOUR⟧ ms against ⟦LOOP⟧ ms. Move to 10, 100, 1000 passes: the bars cross at about ⟦CROSS⟧ passes, ⟦CROSSADD⟧ additions; at 1000 the readout shows ⟦T1⟧ ms against ⟦T4⟧ ms, ⟦R4⟧ times, not 4.
+**Do:** slider at "once over the rows": four processes 13.7 ms against 0.60 ms. Move to 10, 100, 1000 passes: the bars cross between 30 and 100 passes; four processes are faster from 100 passes, 9 158 300 additions; at 1000 the readout shows 620 ms against 175 ms, 3.54 times, not 4.
 **Say:** the price is fixed and the work grows. Four processes still do not give four times.
 (~3 min)
 -->
@@ -883,18 +883,18 @@ hideInToc: true
 # f of the Sum of PT, from Two Measured **Times**
 
 <FormulaSteps steps="
-  \text{1000 passes: one process } ⟦T1⟧ \text{ ms, four } ⟦T4⟧ \text{ ms}
+  \text{1000 passes: one process } 620 \text{ ms, four } 175 \text{ ms}
   \text{four processes remove three quarters of the part that splits}
-  ⟦T1⟧ − ⟦T4⟧ = ⟦DIFF⟧ \text{ ms}, \quad ⟦DIFF⟧ \div 0.75 = ⟦SPLIT⟧ \text{ ms}
-  \text{the rest: } ⟦T1⟧ − ⟦SPLIT⟧ = ⟦REST⟧ \text{ ms}
-  f = \frac{⟦SPLIT⟧}{⟦T1⟧} = ⟦F⟧
-  \text{12 cores: } \frac{1}{⟦X1MF⟧ + \frac{⟦F⟧}{12}} = ⟦F12⟧ , \quad \text{ever more: } \frac{1}{⟦X1MF⟧} = ⟦FCEIL⟧
+  620 − 175 = 445 \text{ ms}, \quad 445 \div 0.75 = 593 \text{ ms}
+  \text{the rest: } 620 − 593 = 27 \text{ ms}
+  f = \frac{593}{620} = 0.956
+  \text{12 cores: } \frac{1}{0.044 + \frac{0.956}{12}} = 8.09 , \quad \text{ever more: } \frac{1}{0.044} = 22.7
 " />
 
-<div class="note-text mt-md">⟦MACHINE⟧.</div>
+<div class="note-text mt-md">Timed on a Ryzen 7 9800X3D with 16 logical cores, 22 December 2026.</div>
 
 <!--
-**Say:** the law on this deck's own sum and this machine's own times: f is measured, not chosen. The ⟦REST⟧ ms are the overhead of the timing slide and the parts that run one after another.
+**Say:** the law on this deck's own sum and this machine's own times: f is measured, not chosen. The 27 ms are the overhead of the timing slide and the parts that run one after another.
 (~2 min)
 -->
 
@@ -910,7 +910,7 @@ class: demo
 <AmdahlLaw :f="0.95" :cores="12" measured-src="p13_overhead" class="fig-fill mt-sm" />
 
 <!--
-**Do:** f = 95%, 12 cores: 7.74. Press 16 384: 19.98, under the ceiling of 20. Press "measured": f = ⟦FPCT⟧%: ⟦R4⟧ on 4 cores, as timed; ⟦F12⟧ on 12; ceiling ⟦FCEIL⟧. Press 99%: 10.81 on 12 cores, ceiling 100. Press 50%: at most 2.
+**Do:** f = 95%, 12 cores: 7.74. Press 16 384: 19.98, under the ceiling of 20. Press "measured": f = 95.6%: 3.54 on 4 cores, as timed; 8.09 on 12; ceiling 22.7. Press 99%: 10.81 on 12 cores, ceiling 100. Press 50%: at most 2.
 **Say:** the dotted line is all of the work splitting; every real program bends away from it.
 (~4 min)
 -->
@@ -1031,8 +1031,8 @@ class: live
 
 ```text
 $ ping -c 4 cern.ch
-64 bytes from 188.184.77.250: icmp_seq=0 time=42.1 ms
-round-trip min/avg/max = 42.1/42.5/42.8 ms
+64 bytes from 188.184.77.250: icmp_seq=0 time=41.9 ms
+round-trip min/avg/max = 41.9/42.0/42.1 ms
 ```
 
 </div>
@@ -1044,7 +1044,7 @@ round-trip min/avg/max = 42.1/42.5/42.8 ms
 ```text
 $ ping cern.ch
 Reply from 188.184.77.250: bytes=32 time=42ms
-Minimum = 42ms, Maximum = 43ms, Average = 42ms
+Minimum = 42ms, Maximum = 42ms, Average = 42ms
 ```
 
 </div>
@@ -1056,7 +1056,7 @@ Minimum = 42ms, Maximum = 43ms, Average = 42ms
 <!--
 **Live:** run the command of the lecturer's system and compare with 16.5 ms.
 **Say:** the cable does not run straight and every router adds a little; a faster link does not shorten this wait.
-**If asked:** on macOS `ping` runs until Ctrl-C without `-c 4`; on Windows it stops after four answers. The times shown are one run on the course's workstation on 22 December 2026 (four answers, 42.1 to 42.8 ms), written in each system's format; rerecord on both systems before the lecture.
+**If asked:** on macOS `ping` runs until Ctrl-C without `-c 4`; on Windows it stops after four answers. The times shown are one run on the course's workstation on 22 December 2026 (four answers, 41.9 to 42.1 ms), written in each system's format; rerecord on both systems before the lecture.
 (~1.5 min)
 -->
 
@@ -1172,7 +1172,7 @@ class: fill
 
 <!--
 **Say:** the answer to the opening question: the cut is the price of a disk of fixed size and of a clean peak. 30 MHz of crossings, about 500 graphics cards keep 1 in 30, the second level, about 10 GB a second to storage, Tier 0, the grid, a file of 91 583 rows and 3.9 MB, a laptop: 0.35 s to fetch, a millisecond to sum; then four counts and the ± of the kept share.
-**Say:** the cut at 6000 was chosen by hand, by reading four counts.
+**Say:** the cut at 5930 was chosen by hand, by reading four counts.
 **If asked:** the chain shows LHCb's trigger since 2022; the masterclass file holds collisions of 2011 (the portal's masterclass page; LHCb's masterclass proceedings say 2012), when the first level was hardware: below 1.1 MHz, then software that stored about 3 kHz.
 (~2 min)
 -->
@@ -1216,13 +1216,13 @@ hideInToc: true
 
 | 1000 passes | Predicted | Measured |
 |--|--|--|
-| one process | – | ⟦T1⟧ ms |
-| two processes | ⟦REST⟧ + ⟦SPLIT⟧ ÷ 2 = ⟦PRED2⟧ ms | ⟦T2⟧ ms |
-| four processes | – | ⟦T4⟧ ms |
+| one process | – | 620 ms |
+| two processes | 27 + 593 ÷ 2 = 324 ms | 333 ms |
+| four processes | – | 175 ms |
 
 </div>
 
-<div class="note-text mt-md">⟦REST⟧ ms that do not split and ⟦SPLIT⟧ ms that do, from the times on one and four processes.</div>
+<div class="note-text mt-md">27 ms that do not split and 593 ms that do, from the times on one and four processes.</div>
 
 ---
 hideInToc: true
@@ -1253,7 +1253,7 @@ hideInToc: true
 | Added | Sum of PT (MeV/c) |
 |--|--|
 | row by row, one loop | 315 863 189.718998 |
-| four quarters, then the four parts | ⟦SUM4⟧ |
+| four quarters, then the four parts | 315 863 189.7190018 |
 | exactly, rounded once | 315 863 189.719 |
 
 </div>
@@ -1310,7 +1310,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-Developed at CERN to synchronise the accelerators' timing over ordinary network fibre; open hardware, used by laboratories and stock exchanges.
+Developed at CERN to give the accelerators one clock over ordinary network fibre, to within a nanosecond; its designs are open hardware.
 
 </div>
 

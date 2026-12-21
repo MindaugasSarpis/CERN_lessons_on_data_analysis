@@ -1832,131 +1832,131 @@
    "how": "p13_overhead.json"
   },
   "t_loop_ms": {
-   "value": 0.96,
+   "value": 0.6,
    "unit": "ms",
    "how": "the loop, one pass, smallest of five",
    "brief": "0.62",
    "agrees": false
   },
   "t_array_ms": {
-   "value": 0.0143,
+   "value": 0.011,
    "unit": "ms",
    "how": "numpy sum, smallest of five",
    "brief": "0.014",
-   "agrees": true
+   "agrees": false
   },
   "t_four_started_ms": {
-   "value": 39.9,
+   "value": 13.7,
    "unit": "ms",
    "how": "Pool(4) started each time, one pass",
    "brief": "16.6",
    "agrees": false
   },
   "t_four_running_ms": {
-   "value": 2.83,
+   "value": 2.94,
    "unit": "ms",
    "how": "Pool(4) already running, one pass",
    "brief": "3.2",
    "agrees": false
   },
   "t_loop_per_row_ns": {
-   "value": 10.5,
+   "value": 6.6,
    "unit": "ns",
    "how": "loop ÷ 91 583"
   },
   "ratio_four_over_loop": {
-   "value": 42.0,
+   "value": 23.0,
    "unit": "",
    "how": "four started ÷ loop",
    "brief": "27",
    "agrees": false
   },
   "ratio_loop_over_array": {
-   "value": 67.0,
+   "value": 55.0,
    "unit": "",
    "how": "loop ÷ array",
    "brief": "44",
    "agrees": false
   },
   "t1000_one_ms": {
-   "value": 992.0,
+   "value": 620.0,
    "unit": "ms",
    "how": "1000 passes, one process",
    "brief": "623",
    "agrees": false
   },
   "t1000_four_ms": {
-   "value": 408.0,
+   "value": 175.0,
    "unit": "ms",
    "how": "1000 passes, four processes",
    "brief": "200",
    "agrees": false
   },
   "amdahl_diff_ms": {
-   "value": 584,
+   "value": 445,
    "unit": "ms",
    "how": "one − four",
    "brief": "423",
    "agrees": false
   },
   "amdahl_split_ms": {
-   "value": 779,
+   "value": 593,
    "unit": "ms",
    "how": "difference ÷ 0.75",
    "brief": "564",
    "agrees": false
   },
   "amdahl_rest_ms": {
-   "value": 213,
+   "value": 27,
    "unit": "ms",
    "how": "one − split",
    "brief": "59",
    "agrees": false
   },
   "amdahl_f": {
-   "value": 0.785,
+   "value": 0.956,
    "unit": "",
    "how": "split ÷ one",
    "brief": "0.905",
    "agrees": false
   },
   "amdahl_f_4": {
-   "value": 2.43161094224924,
+   "value": 3.5335689045936394,
    "unit": "",
    "how": "law on 4 cores",
    "brief": "3.1",
    "agrees": false
   },
   "ratio_1000": {
-   "value": 2.4313725490196076,
+   "value": 3.5428571428571427,
    "unit": "",
    "how": "one ÷ four, measured",
    "brief": "3.1",
    "agrees": false
   },
   "amdahl_f_12": {
-   "value": 3.5661218424962855,
+   "value": 8.086253369272235,
    "unit": "",
    "how": "law on 12 cores",
    "brief": "5.87",
    "agrees": false
   },
   "amdahl_f_ceiling": {
-   "value": 4.651162790697675,
+   "value": 22.72727272727271,
    "unit": "",
    "how": "1 ÷ (1 − f)",
    "brief": "10.5",
    "agrees": false
   },
   "amdahl_pred_two_ms": {
-   "value": 602.5,
+   "value": 323.5,
    "unit": "ms",
    "how": "rest + split ÷ 2",
    "brief": "341",
    "agrees": false
   },
   "t1000_two_ms": {
-   "value": 687.0,
+   "value": 333.0,
    "unit": "ms",
    "how": "1000 passes, two processes, measured"
   },
@@ -1971,14 +1971,14 @@
    "how": "passes × 91 583"
   },
   "ping_cern_ms": {
-   "value": 42.5,
+   "value": 42.0,
    "unit": "ms",
    "how": "mean of four ping times to cern.ch",
    "brief": "46",
    "agrees": false
   },
   "ping_over_memory": {
-   "value": 424750,
+   "value": 419750,
    "unit": "",
    "how": "ping ÷ 100 ns"
   },
@@ -1988,7 +1988,7 @@
    "how": "ping + 0.31 s"
   },
   "one_request_per_row_min": {
-   "value": 65.0,
+   "value": 64.0,
    "unit": "min",
    "how": "91 583 × ping"
   },
