@@ -2259,7 +2259,7 @@ z
    </g>
    <g id="text_19">
     <!-- lowest: $S$ = 4.75 -->
-    <g style="fill: #c3ccd8" transform="translate(130.68397 250.493797) scale(0.11 -0.11)">
+    <g style="fill: #c3ccd8" transform="translate(131.211331 253.53452) scale(0.11 -0.11)">
      <defs>
       <path id="STIXGeneral-Regular-5a" d="M 4442 2880 
 L 4442 2784 
@@ -2321,7 +2321,7 @@ z
      <use xlink:href="#STIXGeneral-Regular-18" transform="translate(607.399414 0.203125)"/>
     </g>
     <!-- at $a$ = 0.036 -->
-    <g style="fill: #c3ccd8" transform="translate(149.05397 264.793797) scale(0.11 -0.11)">
+    <g style="fill: #c3ccd8" transform="translate(149.581331 267.83452) scale(0.11 -0.11)">
      <use xlink:href="#STIXGeneral-Regular-44" transform="translate(0 0.59375)"/>
      <use xlink:href="#STIXGeneral-Regular-57" transform="translate(44.399963 0.59375)"/>
      <use xlink:href="#STIXGeneral-Regular-3" transform="translate(72.199936 0.59375)"/>

@@ -140,7 +140,7 @@ CYCLE = [ACCENT, "#f8b64f", "#6edb98", "#e88bc0", "#8a9cfc", "#f1e075", "#e67502
 # The 2027 series colours, the tokens --c1 ... --c6 (see the docstring).
 C1, C2, C3, C4, C5, C6 = SERIES = [_T[f"c{k}"] for k in range(1, 7)]
 assert C1 == ACCENT, "tokens.css: --c1 is the course cyan, the value of --accent"
-assert len({*SERIES, WARN, OK, DIM, FG}) == 10, "tokens.css: a series colour repeats a meaning colour"
+assert len({*SERIES, WARN, OK, DIM, FG}) == 10, "tokens.css: a series colour repeats another"
 
 TICK_PT = 11           # tick labels; save() steps a crowded axis down to TICK_MIN_PT
 TICK_MIN_PT = 10       # the old size: no figure gets smaller ticks than before
@@ -659,7 +659,8 @@ def diagram(w: float = 846, h: float = 386):
 
 
 def _tint(color: str, alpha: float) -> str:
-    return _over("rgba({}, {}, {}, {})".format(*(int(color[i:i + 2], 16) for i in (1, 3, 5)), alpha), BG)
+    rgb = (int(color[i:i + 2], 16) for i in (1, 3, 5))
+    return _over("rgba({}, {}, {}, {})".format(*rgb, alpha), BG)
 
 
 def dtext(ax, x, y, s, *, size: float = 16, color=None, kind: str = "sans",
@@ -700,7 +701,8 @@ def darrow(ax, a, b, *, tone=None, dashed: bool = False, rad: float = 0.0,
     """An arrow from a to b (slide pixels). Solid in ACCENT for what moves
     forward; tone=DIM with dashed for looking or undoing; rad bends it."""
     color = tone or ACCENT
-    arrow = f"{'<|' if both else ''}-|>,head_length={head * PX_PT:.2f},head_width={head * PX_PT * 0.42:.2f}"
+    arrow = (f"{'<|' if both else ''}-|>,head_length={head * PX_PT:.2f},"
+             f"head_width={head * PX_PT * 0.42:.2f}")
     ax.add_patch(FancyArrowPatch(
         a, b, arrowstyle=arrow, color=color, lw=lw * PX_PT, ls=(0, (4, 3)) if dashed else "-",
         connectionstyle=f"arc3,rad={rad}", shrinkA=0, shrinkB=0, mutation_scale=1,

@@ -49,8 +49,8 @@ def halo(artist, width: float = 3.5):
     return artist
 
 
-def _line_span(ax, f, lo, hi, n=2, **kw):
-    xs = np.linspace(lo, hi, n)
+def _line_span(ax, f, lo, hi, **kw):
+    xs = np.linspace(lo, hi, 200)
     return ax.plot(xs, np.asarray(f(xs), float) * np.ones_like(xs), **kw)
 
 
@@ -108,13 +108,15 @@ def error_bar(x, y, sigma, *, level=None, read=0, xlabel, ylabel, unit="",
                                 mutation_scale=9))
     ax.text(xr - 0.1 * step, y[k] + sig[k] / 2, sigma_label, color=colour, fontsize=TEXT_PT,
             ha="right", va="center")
-    text = style.pm(y[k], sig[k]) if decimals is None else (
-        f"{style.thousands(y[k], decimals)} ± {style.thousands(sig[k], decimals)}")
+    text = f"{style.thousands(y[k], decimals)} ± {style.thousands(sig[k], decimals)}"
     ax.annotate(f"{text} {unit}".rstrip(), xy=(x[k], y[k] + sig[k]), xytext=(-18, 7),
                 textcoords="offset points", color=colour, fontsize=TEXT_PT, ha="left", va="bottom")
     ax.set(xlabel=xlabel, ylabel=ylabel, xlim=(lo, hi))
     if ylim:
         ax.set_ylim(*ylim)
+    else:                  # room above the highest bar for the read-out
+        bottom, top = ax.get_ylim()
+        ax.set_ylim(bottom, top + 0.14 * (top - bottom))
     if xticks is not None:
         ax.set_xticks(xticks, xticklabels)
     return fig
@@ -193,8 +195,10 @@ def derivative_as_slope(f, x0, nudges, *, xlim, xlabel, ylabel, ylim=None, decim
     the right end of its line). tangent: also draw the line that touches the
     curve at x0 (off by default: a deck draws no tangent before it has
     named one); its rate is found from a nudge of 1e-6 and written as
-    tangent_label. lowest = (x, text): a mark at the lowest point of the
-    curve. note: a line of text in the upper left corner ("b held at 8 °C").
+    tangent_label. lowest = (x, text): the lowest point of the curve, an open
+    mark with a dashed line down to the axis and its text at the foot of
+    that line, on its left. note: a line of text in the upper left corner
+    ("b held at 8 °C").
     """
     fig, ax = plt.subplots(figsize=size)
     xs = np.linspace(*xlim, 400)
@@ -224,27 +228,28 @@ def derivative_as_slope(f, x0, nudges, *, xlim, xlabel, ylabel, ylim=None, decim
         text, dx, dy, ha, va = point_label
         ax.annotate(text, xy=(x0, y0), xytext=(dx, dy), textcoords="offset points",
                     color=DATA, fontsize=TEXT_PT, ha=ha, va=va)
-    if lowest is not None:
-        xl, text = lowest
-        yl = float(f(xl))
-        ax.plot([xl, xl], [ax.get_ylim()[0] if ylim is None else ylim[0], yl],
-                color=REF, lw=1.0, ls="--", zorder=1)
-        ax.plot(xl, yl, "o", ms=5, mfc=style.BG, mec=REF, mew=1.3, zorder=5)
-        ax.annotate(text, xy=(xl, yl), xytext=(7, -5), textcoords="offset points",
-                    color=style.FG2, fontsize=11, ha="left", va="top")
     if note:
         ax.text(0.03, 0.95, note, transform=ax.transAxes, color=DATA, fontsize=TEXT_PT,
                 ha="left", va="top")
     ax.set(xlabel=xlabel, ylabel=ylabel, xlim=xlim)
     if ylim:
         ax.set_ylim(*ylim)
+    if lowest is not None:
+        xl, text = lowest
+        yl, foot = float(f(xl)), ax.get_ylim()[0]
+        ax.plot([xl, xl], [foot, yl], color=REF, lw=1.0, ls="--", zorder=1)
+        ax.plot(xl, yl, "o", ms=5.5, mfc=style.BG, mec=style.FG2, mew=1.3, zorder=5)
+        ax.annotate(text, xy=(xl, foot), xytext=(-6, 7), textcoords="offset points",
+                    color=style.FG2, fontsize=11, ha="right", va="bottom", linespacing=1.3)
+        ax.set_ylim(foot, ax.get_ylim()[1])
     return fig
 
 
 # ---- miss and pull ----------------------------------------------------------------
 
 def miss_and_pull(x, y, model, *, part="misses", sigma=None, mark=None, numbers="all",
-                  xlabel, ylabel, unit="", decimals=2, model_label=None, model_label_at=None,
+                  xlabel, ylabel, unit="", decimals=2, sigma_decimals=None, model_label=None,
+                  model_label_at=None,
                   sigma_name=r"$\sigma_i$", pull_label="pull", xticks=None, xticklabels=None,
                   xlim=None, ylim=None, pull_ylim=None, size=SIDE, ax=None):
     """A miss is data minus model; a pull is the miss counted in error bars.
@@ -265,8 +270,9 @@ def miss_and_pull(x, y, model, *, part="misses", sigma=None, mark=None, numbers=
 
     model: a function of x, or one number for a flat line. sigma: one number
     or one per point (parts "one" and "pulls"). unit: of y, written after a
-    miss ("°C"). model_label: text at the line, at model_label_at = (x, y,
-    ha, va) or by the line's right end.
+    miss ("°C"). decimals: of a miss; sigma_decimals: of the bar's length in
+    part "one" (default: one more). model_label: text at the line, at
+    model_label_at = (x, y, ha, va) or by the line's right end.
     """
     x, y = np.asarray(x, float), np.asarray(y, float)
     f = _as_model(model)
@@ -276,7 +282,7 @@ def miss_and_pull(x, y, model, *, part="misses", sigma=None, mark=None, numbers=
     lo, hi = xlim or (x.min() - 0.6 * step, x.max() + 0.6 * step)
 
     def line(a):
-        _line_span(a, f, lo, hi, n=200, color=MODEL, lw=2, zorder=2)
+        _line_span(a, f, lo, hi, color=MODEL, lw=2, zorder=2)
         if model_label:
             xt, yt, ha, va = model_label_at or (hi - 0.1 * step, float(f(np.array([hi]))[0]),
                                                 "right", "bottom")
@@ -295,27 +301,27 @@ def miss_and_pull(x, y, model, *, part="misses", sigma=None, mark=None, numbers=
         line(ax)
         ax.vlines(x, fx, y, color=MISS, lw=1.8, zorder=3)
         ax.plot(x, y, "o", color=DATA, ms=7, zorder=5)
-        which = range(len(x)) if numbers == "all" else (numbers or ())
-        order = np.argsort(x)
-        rank = {int(k): r for r, k in enumerate(order)}
-        for k in which:
-            mid = (y[k] + fx[k]) / 2
-            # to the right of its stick, unless the next stick passes there
-            # and the one before does not
-            def crossed(r):
-                if not 0 <= r < len(order):
-                    return False
-                j = order[r]
-                pad = 0.04 * abs(np.subtract(*ax.get_ylim())) if ylim is None else 0.04 * (ylim[1] - ylim[0])
-                return min(y[j], fx[j]) - pad <= mid <= max(y[j], fx[j]) + pad
-            left = crossed(rank[k] + 1) and not crossed(rank[k] - 1)
-            ax.annotate(style.signed(d[k], decimals), xy=(x[k], mid),
-                        xytext=(-6 if left else 6, 0), textcoords="offset points", color=MISS,
-                        fontsize=TEXT_PT, ha="right" if left else "left", va="center")
         ax.set_ylabel(ylabel)
         axes_labels(ax)
         if ylim:
             ax.set_ylim(*ylim)
+        # Each number beside the middle of its stick: on the right, unless the
+        # next stick passes there and the one before does not.
+        pad = 0.04 * abs(np.subtract(*ax.get_ylim()))
+        order = [int(k) for k in np.argsort(x)]
+
+        def crossed(rank, level):
+            if not 0 <= rank < len(order):
+                return False
+            j = order[rank]
+            return min(y[j], fx[j]) - pad <= level <= max(y[j], fx[j]) + pad
+
+        for k in (range(len(x)) if numbers == "all" else (numbers or ())):
+            mid, rank = (y[k] + fx[k]) / 2, order.index(k)
+            left = crossed(rank + 1, mid) and not crossed(rank - 1, mid)
+            ax.annotate(style.signed(d[k], decimals), xy=(x[k], mid),
+                        xytext=(-6 if left else 6, 0), textcoords="offset points", color=MISS,
+                        fontsize=TEXT_PT, ha="right" if left else "left", va="center")
         return fig
 
     if sigma is None:
@@ -343,16 +349,20 @@ def miss_and_pull(x, y, model, *, part="misses", sigma=None, mark=None, numbers=
             ax.plot([xr - 0.11 * step, xr + 0.11 * step], [yn, yn], color=MISS, lw=1.4, zorder=6)
             ax.text(xr + 0.2 * step, yn, str(n), color=MISS, fontsize=11, ha="left", va="center")
         ax.plot([x[k], xr], [y[k], y[k]], color=MISS, lw=1.0, ls=(0, (1, 2)), zorder=4)
+        bar_length = style.thousands(
+            sig[k], decimals + 1 if sigma_decimals is None else sigma_decimals)
         ax.text(0.035, 0.95,
                 f"miss: {style.signed(d[k], decimals)} {unit}\n"
-                f"= {style.thousands(abs(z[k]), 2)} bars of {sigma_name} = "
-                f"{style.thousands(sig[k], 3)} {unit}",
+                f"= {style.thousands(abs(z[k]), 2)} bars of {sigma_name} = {bar_length} {unit}",
                 transform=ax.transAxes, color=MISS, fontsize=TEXT_PT, ha="left", va="top",
                 linespacing=1.45)
         ax.set_ylabel(ylabel)
         axes_labels(ax)
         if ylim:
             ax.set_ylim(*ylim)
+        else:              # room above the points for the two lines of text
+            bottom, top = ax.get_ylim()
+            ax.set_ylim(bottom, top + 0.25 * (top - bottom))
         return fig
 
     if part == "pulls":
@@ -368,8 +378,10 @@ def miss_and_pull(x, y, model, *, part="misses", sigma=None, mark=None, numbers=
         low.vlines(x, 0, z, color=MISS, lw=1.8, zorder=3)
         low.plot(x, z, "o", color=DATA, ms=6, zorder=5)
         k = int(np.argmax(np.abs(z))) if mark is None else mark
-        low.annotate(style.signed(z[k], 2), xy=(x[k], z[k]), xytext=(7, 0),
-                     textcoords="offset points", color=DATA, fontsize=11.5, ha="left", va="center")
+        last = x[k] == x.max()
+        low.annotate(style.signed(z[k], 2), xy=(x[k], z[k]), xytext=(-7 if last else 7, 0),
+                     textcoords="offset points", color=DATA, fontsize=11.5,
+                     ha="right" if last else "left", va="center")
         low.text(hi - 0.08 * step, 1.0, "± 1 ", color=style.FG2, fontsize=11, ha="right",
                  va="bottom" if z[np.argmax(x)] < 0.6 else "top")
         low.set_ylabel(pull_label)

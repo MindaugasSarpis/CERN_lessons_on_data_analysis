@@ -247,12 +247,8 @@ def _cut_along_a():
         xlabel=f"slope $a$ ({PER_YEAR})", ylabel=r"sum of squared misses $S$ (°C²)",
         point_label=(rf"$a$ = 0:  $S$ = {float(cut(0.0)):.3f}", 12, 22, "left", "bottom"),
         labels={0.1: (0.143, 5.82, "right", "top"), 0.01: (0.104, 3.5, "left", "bottom")},
+        lowest=(a_min, f"lowest: $S$ = {s_min:.2f}\nat $a$ = {a_min:.3f}"),
         note="$b$ held at 8 °C")
-    ax = fig.axes[0]
-    ax.plot([a_min, a_min], [3.3, s_min], color=style.DIM, lw=1.0, ls="--", zorder=1)
-    ax.plot(a_min, s_min, "o", ms=5.5, mfc=style.BG, mec=style.FG2, mew=1.3, zorder=5)
-    ax.text(a_min - 0.003, 3.5, f"lowest: $S$ = {s_min:.2f}\nat $a$ = {a_min:.3f}",
-            color=style.FG2, fontsize=11, ha="right", va="bottom", linespacing=1.3)
     style.save(fig, "viz_p10_cut_along_a")
 
 
@@ -398,7 +394,8 @@ def _slope_interval():
     _same([a - s, a + s], "interval_68_per_decade"), _same([a - 2 * s, a + 2 * s],
                                                           "interval_95_per_decade")
     fig = ex.gaussian_areas(a, s, sign=True, decimals=2, reference=(0.0, "no trend"),
-                            xlabel=f"slope $a$ ({PER_DECADE})", ylabel=f"density (per {PER_DECADE})")
+                            xlabel=f"slope $a$ ({PER_DECADE})",
+                            ylabel=f"density (per {PER_DECADE})")
     style.save(fig, "viz_p10_slope_interval")
 
 
@@ -412,7 +409,7 @@ def _answer():
     assert abs(a - row["a_per_decade"]) < 6e-4 and abs(sa - row["sigma_a_per_decade"]) < 6e-4
     chi_min = f["S"] / f["sigma_i"] ** 2                   # = N - 2
 
-    def chi2(slope):                                       # b re-fitted: S rises by sxx (a - a_hat)^2
+    def chi2(slope):          # b re-fitted at each slope: one sigma_a away adds 1
         return chi_min + ((np.asarray(slope, float) - a) / sa) ** 2
 
     drop = _same(float(chi2(0.0)) - chi_min, "chi2_drop_34_years")
