@@ -1235,6 +1235,11 @@
    "week": 12
   },
   {
+   "term": "seed",
+   "meaning": "The number a program's random draws start from: the same seed gives the same draws.",
+   "week": 12
+  },
+  {
    "term": "known answer",
    "meaning": "The result a test expects, worked out by hand or from a trusted source.",
    "week": 12

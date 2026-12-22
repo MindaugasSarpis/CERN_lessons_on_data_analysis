@@ -90,7 +90,7 @@ def fit_line(x, y):
     return a, b, scatter
 
 
-# ---- the chain of files (slides 8 and 52) ------------------------------------------------
+# ---- the chain of files (slides 8 and 53) ------------------------------------------------
 
 def _tw(s, size=T, kind="mono"):
     """The width of s in slide pixels."""
@@ -291,7 +291,7 @@ def _two_teams_trend():
     style.save(fig, "viz_p12_two_teams_trend")
 
 
-# ---- slide 26: the tolerance ---------------------------------------------------------------
+# ---- slide 27: the tolerance ---------------------------------------------------------------
 
 def _sci(x):
     """2.2 × 10⁻¹⁶, 10⁻⁹, 0.35."""
@@ -357,7 +357,7 @@ def _tolerance():
     style.save(fig, "viz_p12_tolerance")
 
 
-# ---- slide 37: the packages ----------------------------------------------------------------
+# ---- slide 38: the packages ----------------------------------------------------------------
 
 def _packages():
     """One square per package of an environment made from python=3.14 and

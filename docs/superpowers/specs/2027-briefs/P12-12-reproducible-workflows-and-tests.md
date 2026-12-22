@@ -23,6 +23,11 @@ Revised again on 17 December 2026 for the cross-course coherence fixes
 (eleven findings over all fourteen briefs); what changed in this brief is
 listed in section 13.
 
+Revised on 22 December 2026 after the review of the whole course: the seed
+slide, the ± of the difference of the two trends, its start years. What
+changed, and how the slide numbers below map to the deck's, is in section 14;
+where an earlier section disagrees with it, section 14 holds.
+
 ## 0. Step 0 and the decisions to confirm before the build
 
 ### Step 0 (blocking): commit the downloads of 17 Dec 2026
@@ -207,7 +212,7 @@ method, not the month of the data.
 | Trend 1970–2025, GISTEMP | +0.2021 ± 0.0087 °C per decade (0.20207, ± 0.00871; scatter about the line 0.105 °C) |
 | Trend 1970–2025, HadCRUT5 | +0.2067 ± 0.0086 °C per decade (0.20671, ± 0.00858; scatter 0.104 °C) |
 | The fitted lines at 1970 and at 2025 | GISTEMP −0.172 and +0.939 °C, a rise of 1.11 °C = 0.2021 × 5.5 decades; HadCRUT5 −0.170 and +0.967 °C, a rise of 1.14 °C |
-| Largest misses of GISTEMP's line | +0.26 °C (2024); −0.15 °C (1992) |
+| Largest misses of GISTEMP's line | +0.26 °C (2024); −0.16 °C (1993; 1992 is next, −0.15) |
 | Difference of the two trends | 0.0046 °C per decade, 2% of the trend |
 | A line fitted to the yearly difference itself (HadCRUT5 minus GISTEMP) | 0.0046 ± 0.0016 °C per decade (scatter of the difference 0.020 °C) |
 | The trend before and after the move | unchanged: 0.2021 and 0.2021; 0.2067 and 0.2067 (the 16th digit of HadCRUT5's moves) |
@@ -508,7 +513,7 @@ figure) · recall slide 2; the drawings "points with a fitted line" and
 "miss" of `explainers.py` with this deck's numbers · (~2.5 min)
 - Figure: both series on 1961–1990, 1880–2025, as points; the two fitted
   lines over 1970–2025; two misses of GISTEMP's line drawn as in the shared
-  "miss" picture: 2024 (+0.26 °C) and 1992 (−0.15 °C).
+  "miss" picture: 2024 (+0.26 °C) and 1993 (−0.16 °C).
 - Beside it, FS: `rise of the line = 0.2021 °C per decade × 5.5 decades` →
   `= 1.11 °C` (GISTEMP, 1970 to 2025); under it the two results: +0.2021 ±
   0.0087 and +0.2067 ± 0.0086 °C per decade.
@@ -969,7 +974,7 @@ NEW `TwoTeams` (mode `difference`) · (~3 min)
 - `note-text`: both series minus their own mean over 1961–1990 (0.100 and
   0.008 °C) · then 0.04 °C apart in a typical year (mean size of the
   yearly difference, 146 years).
-- Note: **Do:** opening state "own baselines": every bar above zero, mean
+- Note: **Do:** opening state "own baselines": GISTEMP above in 137 of 146 years, mean
   0.083 °C, 27 of 146 years within ± 0.05 °C, GISTEMP inside the band in
   50 years. Press "both on 1961–1990": the bars scatter around zero, 104
   of 146 within ± 0.05 °C, the largest 0.15 °C in 1937, inside the band in
@@ -1006,8 +1011,9 @@ NEW `TwoTeams` (mode `difference`) · (~3 min)
 
 ### Skip list (lecture page, "For the lecturer")
 
-Leave out first, in this order: slide 51 (say its three numbers over slide
-50); slide 10 (its line is on slide 4); slide 48; slide 37. The two live
+Leave out first, in this order (the deck's numbers): slide 10 (its line is
+on slide 4); slide 38; slide 44. Slide 51 stays: it carries the ± of the
+lecture's number (section 14). The two live
 slides (18, 41) fall back to their recorded steps. No clips in this deck.
 
 ## 3. Mathematics: the ladders
@@ -1793,3 +1799,43 @@ numbers, slide count (53) and the order of the deck are unchanged.
 4. The tolerance figure's axis label reads "each mark ten times the one
    before" (a horizontal axis); A Signal on a Background's recall line
    reads "the one below". One wording for both is the shared brief's call.
+
+## 14. The review of 22 December 2026, applied
+
+Source: `2026-12-22-course-2027-review.md`, items 12.1 and 12.2, critic
+items 11 and 25, errors 18 and 19. Not applied: 12.3 (the owner decides).
+
+**Slide numbers.** The deck has one slide more: this brief's 19–47 are the
+deck's 20–48, 48 is the deck's 67 (For the Curious), 49–51 keep their
+number, 52 is new, 52–53 are the deck's 53–54. 54 slides on the main path,
+119 min by the notes.
+
+- **The seed (slide 19, new).** The ± of GISTEMP's trend from 1000 draws of
+  its 56 years, each put back. No seed: 0.0103 and 0.0097, two checksums;
+  seed 2027 twice: 0.0094, one checksum. The program is
+  `figures/data/p12/trend_resampled.py` (standard library). The review's
+  0.0097 for seed 2027 came from another generator. For the Curious: a rule
+  that makes random numbers by hand.
+- **The yearly difference (slide 51).** Drawn as HadCRUT5 minus GISTEMP, so
+  that its line has the sign of the difference of the trends. The line is
+  fitted from a chosen start year to 2025: 1970 +0.0046 ± 0.0016; 1980
+  +0.0009 ± 0.0020; 1990 −0.0056 ± 0.0026; 2000 −0.0097 ± 0.0036 °C per
+  decade: 2%, 0.4%, −2% and −4% of GISTEMP's trend over the same years (the
+  review's "a twentieth from 2000" divides by the trend from 1970).
+- **Its ± (slide 52, new).** As two independent numbers √(0.0087² +
+  0.0086²) = 0.0122, ratio 0.4; from the difference in each year 0.0087 ×
+  0.0196 ÷ 0.1053 = 0.0016, ratio 2.9. The rule is on the slide. With
+  neighbouring years alike (r = 0.51) ± 0.0028, ratio 1.6: on the answer
+  slide as a number, derived in For the Curious (slide 59), checked with
+  4000 simulated series (factor 1.75 against √3.04 = 1.74).
+- **Paid with** the re-identification cases (this brief's slide 48, 2 min).
+
+`TwoTeams`, mode `difference`, as the deck uses it:
+`src="p12_two_teams" mode="difference" :starts="[1970, 1980, 1990, 2000]"
+sync-id="difference"`. Controls: "own baselines" (opening), "both on
+1961–1990", then "line from 1970 / 1980 / 1990 / 2000", reset (no line).
+Bars and band as in section 4 with the sign turned; the line from the start
+year to 2025 over the bars; readout "line from 1970: +0.0046 ± 0.0016 °C per
+decade · scatter 0.020 °C". Slope and ± are the same on either baseline. The
+component may fit the line itself; `difference_lines` in
+`p12_two_teams.json` holds the values it must give.

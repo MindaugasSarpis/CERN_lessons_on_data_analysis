@@ -393,6 +393,11 @@
    "unit": "years of 146",
    "how": "years with |GISTEMP - HadCRUT5| <= 0.05 °C"
   },
+  "years_gistemp_above_own": {
+   "value": 137,
+   "unit": "years of 146",
+   "how": "years with GISTEMP above HadCRUT5; below in 1932, 1933, 1934, 1935, 1936, 1937, 1938, 1939, 1940"
+  },
   "largest_diff_own": {
    "value": {
     "year": 1892,
@@ -420,6 +425,11 @@
    "value": 104,
    "unit": "years of 146",
    "how": "years with |GISTEMP - HadCRUT5| <= 0.05 °C"
+  },
+  "years_gistemp_above_1961_1990": {
+   "value": 59,
+   "unit": "years of 146",
+   "how": "years with GISTEMP above HadCRUT5"
   },
   "largest_diff_1961_1990": {
    "value": {
@@ -589,6 +599,305 @@
    "value": 0.0195716213420616,
    "unit": "°C",
    "how": "scatter of the difference about its line"
+  },
+  "trend_difference_se_independent": {
+   "value": 0.012225196445732639,
+   "unit": "°C per decade",
+   "how": "sqrt(trend_gistemp_se^2 + trend_hadcrut_se^2): the rule for two independent numbers"
+  },
+  "trend_difference_ratio_independent": {
+   "value": 0.3793877089874844,
+   "unit": "",
+   "how": "trend_difference / that"
+  },
+  "trend_difference_ratio_paired": {
+   "value": 2.866384599364144,
+   "unit": "",
+   "how": "trend_difference / trend_of_yearly_difference_se"
+  },
+  "trend_difference_se_from_scatter": {
+   "value": 0.00161809733156441,
+   "unit": "°C per decade",
+   "how": "trend_gistemp_se x (scatter of the differences / scatter of GISTEMP): the same 56 years"
+  },
+  "misses_correlation": {
+   "value": 0.9825921805545481,
+   "unit": "",
+   "how": "r of the two series' misses, year by year, 1970-2025"
+  },
+  "misses_2024": {
+   "value": {
+    "gistemp": 0.26110970608339046,
+    "hadcrut": 0.2328508985645943
+   },
+   "unit": "°C",
+   "how": "2024 minus each series' line"
+  },
+  "difference_neighbours_r": {
+   "value": 0.5055309151541496,
+   "unit": "",
+   "how": "r of a year's miss of the difference and the next year's"
+  },
+  "difference_two_apart_r": {
+   "value": 0.39250109088136115,
+   "unit": "",
+   "how": "the same two years apart"
+  },
+  "difference_neighbours_factor": {
+   "value": 3.044742252437269,
+   "unit": "",
+   "how": "(1 + r) / (1 - r)"
+  },
+  "difference_neighbours_series": {
+   "value": 3.0816326530612246,
+   "unit": "",
+   "how": "1 + 2 (r + r^2 + r^3 + ...) with r = 0.51"
+  },
+  "difference_neighbours_years": {
+   "value": 18.39236144050383,
+   "unit": "years",
+   "how": "56 / that factor: independent years with the same ±"
+  },
+  "trend_difference_se_neighbours": {
+   "value": 0.002823448747964448,
+   "unit": "°C per decade",
+   "how": "± x sqrt(factor)"
+  },
+  "trend_difference_ratio_neighbours": {
+   "value": 1.6427035464384652,
+   "unit": "",
+   "how": "trend_difference / that"
+  },
+  "neighbours_simulated_factor": {
+   "value": 1.7509127808684612,
+   "unit": "",
+   "how": "4000 simulated series of 56 years with r between neighbours and no trend (seed 2027): scatter of the fitted slopes / the ± that takes the years as independent; compare sqrt(factor)"
+  },
+  "trend_difference_by_start": {
+   "value": {
+    "1970": {
+     "years": 56,
+     "slope": 0.004638089271468443,
+     "se": 0.0016180973315644102,
+     "ratio": 2.8663845993641446,
+     "neighbours_r": 0.5055309151541496,
+     "se_neighbours": 0.002823448747964448,
+     "gistemp": [
+      0.2020745044429255,
+      0.00870915839178629
+     ],
+     "percent_of_gistemp": 2.295237236510675
+    },
+    "1980": {
+     "years": 46,
+     "slope": 0.00088562112328605,
+     "se": 0.0020233430044441013,
+     "ratio": 0.43770192267987107,
+     "neighbours_r": 0.4066964110489505,
+     "se_neighbours": 0.0031155248110304196,
+     "gistemp": [
+      0.20833795868023433,
+      0.011932503874060668
+     ],
+     "percent_of_gistemp": 0.42508870150030503
+    },
+    "1990": {
+     "years": 36,
+     "slope": -0.005572486514264269,
+     "se": 0.002566197292302631,
+     "ratio": -2.171495750143246,
+     "neighbours_r": 0.305002613559874,
+     "se_neighbours": 0.0035164475774453804,
+     "gistemp": [
+      0.23576576576576577,
+      0.016685219986440996
+     ],
+     "percent_of_gistemp": -2.3635689838874048
+    },
+    "2000": {
+     "years": 26,
+     "slope": -0.009729803179487163,
+     "se": 0.0035823593302474577,
+     "ratio": -2.716032168335012,
+     "neighbours_r": 0.12011224546320257,
+     "se_neighbours": 0.004041906673478593,
+     "gistemp": [
+      0.26389743589743586,
+      0.02595868191523298
+     ],
+     "percent_of_gistemp": -3.6869638942868193
+    }
+   },
+   "unit": "°C per decade",
+   "how": "line fitted to HadCRUT5 - GISTEMP from each start year to 2025; ± from the scatter about it"
+  },
+  "seed_runs": {
+   "value": [
+    {
+     "seed": null,
+     "first": [
+      1982,
+      1988,
+      2019,
+      2020,
+      1977
+     ],
+     "error": "0.010280",
+     "sha256_16": "76963e03f00bd845"
+    },
+    {
+     "seed": null,
+     "first": [
+      2005,
+      1999,
+      2014,
+      1987,
+      1982
+     ],
+     "error": "0.009730",
+     "sha256_16": "92a415d3e466eae8"
+    },
+    {
+     "seed": 2027,
+     "first": [
+      1976,
+      1995,
+      1970,
+      1988,
+      1992
+     ],
+     "error": "0.009363",
+     "sha256_16": "ba818f81bce68d1b"
+    },
+    {
+     "seed": 2027,
+     "first": [
+      1976,
+      1995,
+      1970,
+      1988,
+      1992
+     ],
+     "error": "0.009363",
+     "sha256_16": "ba818f81bce68d1b"
+    },
+    {
+     "seed": 1,
+     "first": [
+      1977,
+      2017,
+      2012,
+      1984,
+      1997
+     ],
+     "error": "0.009827",
+     "sha256_16": "4b3284036bc61df0"
+    }
+   ],
+   "unit": "°C per decade",
+   "how": "figures/data/p12/trend_resampled.py: 1000 draws of the 56 years, each put back; ± = the scatter of the 1000 slopes; seed null = no seed (recorded 22 Dec 2026, not repeatable)"
+  },
+  "seed_rule": {
+   "value": [
+    {
+     "from": 7,
+     "times5plus3": 38,
+     "next": 6,
+     "year": 1991
+    },
+    {
+     "from": 6,
+     "times5plus3": 33,
+     "next": 1,
+     "year": 1973
+    },
+    {
+     "from": 1,
+     "times5plus3": 8,
+     "next": 8,
+     "year": 1998
+    },
+    {
+     "from": 8,
+     "times5plus3": 43,
+     "next": 11,
+     "year": 2008
+    },
+    {
+     "from": 11,
+     "times5plus3": 58,
+     "next": 10,
+     "year": 2005
+    },
+    {
+     "from": 10,
+     "times5plus3": 53,
+     "next": 5,
+     "year": 1987
+    },
+    {
+     "from": 5,
+     "times5plus3": 28,
+     "next": 12,
+     "year": 2012
+    },
+    {
+     "from": 12,
+     "times5plus3": 63,
+     "next": 15,
+     "year": 2022
+    },
+    {
+     "from": 15,
+     "times5plus3": 78,
+     "next": 14,
+     "year": 2019
+    },
+    {
+     "from": 14,
+     "times5plus3": 73,
+     "next": 9,
+     "year": 2001
+    },
+    {
+     "from": 9,
+     "times5plus3": 48,
+     "next": 0,
+     "year": 1970
+    },
+    {
+     "from": 0,
+     "times5plus3": 3,
+     "next": 3,
+     "year": 1980
+    },
+    {
+     "from": 3,
+     "times5plus3": 18,
+     "next": 2,
+     "year": 1977
+    },
+    {
+     "from": 2,
+     "times5plus3": 13,
+     "next": 13,
+     "year": 2015
+    },
+    {
+     "from": 13,
+     "times5plus3": 68,
+     "next": 4,
+     "year": 1984
+    },
+    {
+     "from": 4,
+     "times5plus3": 23,
+     "next": 7,
+     "year": 1994
+    }
+   ],
+   "unit": "",
+   "how": "next = remainder of (5 x previous + 3) / 16, seed 7; the year = 1970 + the whole part of next / 16 x 56; all 16 numbers come before 7 returns"
   },
   "first_last_gistemp": {
    "value": 0.21090909090909093,
@@ -1231,6 +1540,12 @@
    "source": "https://docs.python.org/3/whatsnew/3.12.html",
    "quote": "sum() now uses Neumaier summation to improve accuracy and commutativity when summing floats or mixed ints and floats.",
    "opened": "2026-12-17"
+  },
+  "python_random": {
+   "value": "Mersenne Twister, period 2^19937 - 1; the same seed, the same sequence",
+   "source": "https://docs.python.org/3/library/random.html",
+   "quote": "Python uses the Mersenne Twister as the core generator. It produces 53-bit precision floats and has a period of 2**19937-1. ... By reusing a seed value, the same sequence should be reproducible from run to run as long as multiple threads are not running.",
+   "opened": "2026-12-22"
   },
   "pyodide_python": {
    "value": "Pyodide 0.26.x runs Python 3.12.1",

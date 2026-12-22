@@ -321,3 +321,23 @@ No other number differs after the brief's rounding.
   a coding agent: `run.sh` ran in `analysis`, not in the environment made
   from the file; 27 MB of data and results committed; fingerprints of the
   raw files stop the rebuild when a file grows.
+
+## The review of 22 December 2026: numbers added
+
+From the same script; every random draw has a seed, two runs byte-identical.
+
+| Name | Value | Unit | How |
+|--|--|--|--|
+| `trend_difference_se_independent`, ratio | 0.012225; 0.38 | °C per decade | √(se₁² + se₂²) |
+| `trend_difference_se_from_scatter`, ratio | 0.0016181; 2.87 | °C per decade | GISTEMP's ± × 0.01957 ÷ 0.10534: the same 56 years |
+| `misses_correlation` | 0.983 | | r of the two series' misses, 1970–2025 |
+| `difference_neighbours_r`, two apart | 0.506; 0.393 | | the misses of the yearly difference |
+| `trend_difference_se_neighbours`, ratio | 0.0028234; 1.64 | °C per decade | ± × √((1 + r) ÷ (1 − r)) |
+| `neighbours_simulated_factor` | 1.751 | | 4000 simulated series, seed 2027; the formula gives 1.745 |
+| `trend_difference_by_start` | 1970 +0.0046 ± 0.0016 · 1980 +0.0009 ± 0.0020 · 1990 −0.0056 ± 0.0026 · 2000 −0.0097 ± 0.0036 | °C per decade | line through HadCRUT5 − GISTEMP |
+| `years_gistemp_above_own` | 137 of 146 | years | not in 1932–1940; the deck said every year |
+| `seed_runs` | no seed 0.010280, 0.009730; seed 2027 0.009363; seed 1 0.009827 | °C per decade | `figures/data/p12/trend_resampled.py`; the runs without a seed recorded on Python 3.14.11 |
+
+The seeded runs give the same file on Python 3.11.18 and 3.14.11. From 1995
+the difference is −0.0114 ± 0.0028, the largest of the start years tried; it
+is on no slide.

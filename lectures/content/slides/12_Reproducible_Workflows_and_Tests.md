@@ -123,6 +123,7 @@ difference 0.0046 °C per decade
 <!--
 **Ask:** what must another person have to get this line on their own laptop? Leave it open.
 **Say:** the two teams differ by 0.0046 °C per decade, 2% of the trend; and the file was made again from nothing while you watched.
+**Ask:** which number in the file has no ±? The difference. Leave that open too.
 (~2.5 min)
 -->
 
@@ -568,6 +569,34 @@ b78354819c20b611…  results/anomalies.csv
 **Ask:** which folder must never be deleted? `data/raw`: the one thing the scripts cannot make.
 **If asked:** the figure is left out of the comparison; its file differs from run to run though the picture is the same.
 (~3.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Seed of a Step That Draws at **Random**
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| The ± of GISTEMP's trend | First years drawn | ± (°C per decade) | sha256 of the file |
+|--|--|--|--|
+| no seed, run 1 | 1982, 1988, 2019, … | 0.0103 | `76963e03f00bd845…` |
+| no seed, run 2 | 2005, 1999, 2014, … | 0.0097 | `92a415d3e466eae8…` |
+| seed 2027, run 1 | <span v-click="1">1976, 1995, 1970, …</span> | <span v-click="1">0.0094</span> | <span v-click="1"><code>ba818f81bce68d1b…</code></span> |
+| seed 2027, run 2 | <span v-click="2">1976, 1995, 1970, …</span> | <span v-click="2">0.0094</span> | <span v-click="2"><code>ba818f81bce68d1b…</code></span> |
+
+</div>
+
+<div class="note-text mt-md">±: the scatter of 1000 slopes, each of 56 years drawn from the 56, each put back. A <strong>seed</strong>: the number the draws start from.</div>
+
+<!--
+**Say:** another way to a ±, without a formula: draw 56 of the 56 years at random, a year may come twice; fit the line; do it 1000 times; the slopes scatter by about 0.010. The two runs without a seed answer alike, and no checksum can match.
+**Ask:** before the clicks: the program is started with the number 2027, twice. What happens?
+**Do:** click for run 1, click for run 2: the same years, the same ±, the same checksum.
+**Say:** a computer's random numbers come from a rule, each from the one before; the seed is where the rule starts. A seed makes the digits repeat; it does not make them truer: seed 1 gives 0.0098. So the script names its seed, and a second seed is tried once: here the ± stays at 0.009 to 0.010.
+**If asked:** 1000 draws leave the ± itself uncertain by about 2%, 0.0002. Python keeps the sequence of `random()` for a seed from version to version; 3.11 and 3.14 give this checksum.
+(~2.5 min)
 -->
 
 ---
@@ -1313,31 +1342,9 @@ class: room
 
 <!--
 **Do:** read each row aloud; a show of hands before each click; say the count of hands aloud. Expected: rows 3 and 4 split the room.
-**Say:** most data in most fields has people in it. Such a file does not go into a public repository as it is.
+**Say:** most data in most fields has people in it. Such a file does not go into a public repository as it is. A row is personal as long as someone can link it back, with a key or with another table: row 4 needs no name for that.
 **If asked:** the university's data protection officer answers questions on a real project; this slide is not legal advice.
 (~5 min)
--->
-
----
-hideInToc: true
----
-
-# Two Data Sets Re-identified After Names Were **Removed**
-
-<div class="card card-primary pad-compact table-compact mt-sm">
-
-| Case | Published | What identified people |
-|--|--|--|
-| Sweeney (2000) | postcode, date of birth, sex | 87% of the US unique on the three (1990 census); 63% on the 2000 census (Golle, 2006) |
-| Netflix (2006) | 100 480 507 film ratings of 480 189 subscribers, names removed | their public reviews on another site (Narayanan and Shmatikov, 2008) |
-
-</div>
-
-<div class="note-text mt-sm"><strong>Pseudonymised</strong>: names replaced by codes, with the key kept apart; still personal data. Anonymous: no reasonable means links a row to a person.</div>
-
-<!--
-**Say:** a row is personal as long as someone can link it back, with a key or with another table.
-(~2 min)
 -->
 
 ---
@@ -1393,14 +1400,60 @@ class: demo
 
 # The Yearly Difference Between the Two **Teams**
 
-<div class="note-text">Both series minus their own mean over 1961–1990 (0.100 and 0.008 °C): 0.04 °C apart in a typical year.</div>
+<div class="note-text">HadCRUT5 minus GISTEMP, both on 1961–1990: 0.04 °C apart in a typical year. The line from 1970: +0.0046 ± 0.0016 °C per decade.</div>
 
-<TwoTeams src="p12_two_teams" mode="difference" sync-id="difference" class="fig-fill mt-sm" />
+<TwoTeams src="p12_two_teams" mode="difference" :starts="[1970, 1980, 1990, 2000]" sync-id="difference" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state "own baselines": every bar above zero, mean 0.083 °C, 27 of 146 years within ± 0.05 °C, GISTEMP inside the band in 50 years. Press "both on 1961–1990": the bars scatter around zero, 104 of 146 within ± 0.05 °C, the largest 0.15 °C in 1937, inside the band in 128 of 146 years. The band is HadCRUT5's own 95% interval for each year, from its annual file: 0.12 °C each way in 1880, 0.10 in 1950, 0.04 in 2024.
-**Say:** the line has risen 1.1 °C since 1970; the teams differ by about a thirtieth of that in a typical year. Different methods, mostly the same thermometers: GHCN v4 stations and ERSST v5 for NASA, CRUTEM5 and HadSST4 for the Met Office.
-**Ask:** the two teams agree this closely: does that show the thermometers are right? No: a systematic error in the thermometers both use would be in both series.
+**Do:** opening state "own baselines": HadCRUT5 below GISTEMP in 137 of 146 years, mean −0.083 °C, 27 years within ± 0.05 °C, 50 inside the band. Press "both on 1961–1990": the bars scatter around zero, 104 of 146 within ± 0.05 °C, the largest +0.15 °C in 1937, inside the band in 128 of 146. Press "line from 1970": +0.0046 ± 0.0016 °C per decade; the differences scatter about it by 0.020 °C. Then 1980: +0.0009 ± 0.0020; 1990: −0.0056 ± 0.0026; 2000: −0.0097 ± 0.0036.
+**Ask:** before 1990: will the sign stay?
+**Say:** the slope of this line is the difference of the two trends, and it has a ± of its own. From 1970 it is 2% of the trend, from 2000 4%, with the other sign: the differences do not follow one line, so no single number says how the two teams drift apart. The start year is named beside the slope.
+**If asked:** the band is HadCRUT5's own 95% interval for each year, from its annual file: 0.12 °C each way in 1880, 0.10 in 1950, 0.04 in 2024. The close agreement does not show that the thermometers are right: the teams use mostly the same ones (GHCN v4 and ERSST v5; CRUTEM5 and HadSST4), and a systematic error of theirs is in both series.
+(~4 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The ± of the Difference Between the Two **Trends**
+
+<div class="grid-2 gap-md mt-sm">
+
+<div class="card card-primary pad-compact">
+
+## **From the two trends**
+
+<FormulaSteps steps="
+  \sigma = \sqrt{\sigma_1^2 + \sigma_2^2}
+  = \sqrt{0.0087^2 + 0.0086^2}
+  = 0.0122
+  \frac{\text{difference}}{\sigma} = \frac{0.0046}{0.0122} = 0.4
+" />
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **From the difference in each year**
+
+<FormulaSteps steps="
+  \text{its ±} = 0.0087 \times \frac{0.0196 °C}{0.1053 °C}
+  = 0.0016
+  \frac{\text{difference}}{\text{its ±}} = \frac{0.0046}{0.0016} = 2.9
+" />
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">σ₁, σ₂: the ± of the two trends, taken as independent. Both series miss their lines in the same years: 2024, +0.26 and +0.23 °C.</div>
+
+<!--
+**Say:** left: σ₁ and σ₂ are the ± of the two trends; for two independent numbers the squares add, for a difference as for a sum. That says 0.4 of a ±: nothing to see. But a warm year is warm in both series, so the two misses are not independent: most of each cancels in the subtraction.
+**Say:** right: subtract first, year by year, then fit. The years are the same 56, so the ± shrinks as the scatter does: 0.0196 °C about the line of the differences, 0.1053 °C about GISTEMP's own. Now the difference is 2.9 of its ±.
+**Ask:** which card describes these data? The second: it uses that the years are the same.
+**If asked:** neighbouring years are alike too: a year's miss and the next year's correlate with r = 0.51, so the 56 years count as about 18; the ± becomes 0.0028 and the ratio 1.6 (For the Curious).
 (~3 min)
 -->
 
@@ -1419,7 +1472,8 @@ class: fill
 
 | Checked by | Result |
 |--|--|
-| the trends, °C per decade | +0.2021 ± 0.0087 and +0.2067 ± 0.0086: 0.0046 apart |
+| its ±, °C per decade | +0.0046 ± 0.0016; ± 0.0028 with neighbouring years alike |
+| another start year, 1990 | −0.0056 ± 0.0026 |
 | a fresh clone, one command | the same checksum |
 | seven tests, five seen to fail today | 7 of 7 pass |
 | a second team, its own method | 0.04 °C apart in a typical year |
@@ -1431,8 +1485,8 @@ class: fill
 <div class="note-text mt-sm">No arrow joins the two yearly steps: either may run first.</div>
 
 <!--
-**Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The two yearly tables do not depend on each other; steps like these can run at the same time.
-**If asked:** 0.0046 lies well inside either ±, but the two ± are not independent: both series carry the same thermometers and the same warm and cold years. A line fitted to the yearly difference itself gives 0.0046 ± 0.0016 °C per decade: small, and not zero.
+**Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild makes the number repeat; it does not decide what the number shows.
+**Say:** the two yearly tables do not depend on each other; steps like these can run at the same time.
 (~2 min)
 -->
 
@@ -1446,10 +1500,10 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Files | write an analysis as a chain of files that one command rebuilds; say which steps are out of date after an edit; move two series to one baseline before comparing them |
+| Files | write an analysis as a chain of files that one command rebuilds; say which steps are out of date after an edit; name the seed of a step that draws at random; move two series to one baseline before comparing them |
 | Tests | check a function against a known answer within a tolerance, and see the test fail once |
 | Environments | pin versions, and rebuild in a fresh environment and a fresh clone |
-| Others | say whether a file can be found, fetched, read and reused, and whether it is personal data; say what stayed the same when a result was obtained again |
+| Others | say whether a file can be found, fetched, read and reused, and whether it is personal data; say what stayed the same when a result was obtained again; give a difference its own ± and its start year |
 
 </div>
 
@@ -1540,6 +1594,65 @@ hideInToc: true
 </div>
 
 <div class="note-text mt-md">Exact on any line, so it passes all four known-answer tests. What separates the two methods is the ±.</div>
+
+---
+hideInToc: true
+---
+
+# The ± When Neighbouring Years Are **Alike**
+
+<div class="grid-side gap-md mt-sm">
+
+<FormulaSteps steps="
+  \text{factor on } \sigma^2 = 1 + 2 r + 2 r^2 + 2 r^3 + \ldots = \frac{1 + r}{1 − r}
+  1 + 2 \times (0.51 + 0.26 + 0.13 + \ldots) = 3.1
+  \frac{1 + 0.51}{1 − 0.51} = \frac{1.51}{0.49} = 3.1
+  \text{±} = 0.0016 \times \sqrt{3.1} = 0.0028
+  \frac{0.0046}{0.0028} = 1.6
+" />
+
+<div class="card card-primary pad-compact table-compact">
+
+| HadCRUT5 − GISTEMP, 1970–2025 | |
+|--|--|
+| r, a year's miss and the next year's | 0.51 |
+| 56 years count as 56 ÷ 3.1 | 18 |
+| √3.1 | 1.8 |
+| the same factor in 4000 simulated series | 1.8 |
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Independent years: only each year with itself counts, 1. Alike: each neighbour adds r, before and after; two years apart r².</div>
+
+---
+hideInToc: true
+---
+
+# Random Numbers from a Rule and a **Seed**
+
+<div class="grid-2 gap-md mt-sm">
+
+<FormulaSteps steps="
+  \text{next} = \text{remainder of } (5 \times \text{last} + 3) \div 16
+  \text{seed 7:} \quad 5 \times 7 + 3 = 38 = 2 \times 16 + 6 \to 6
+  5 \times 6 + 3 = 33 = 2 \times 16 + 1 \to 1
+  \text{a year: } \frac{6}{16} \times 56 = 21 , \quad 1970 + 21 = 1991
+" />
+
+<div class="card card-primary pad-compact table-compact">
+
+| Seed 7 | | | | | |
+|--|--|--|--|--|--|
+| number | 6 | 1 | 8 | 11 | 10 |
+| year drawn | 1991 | 1973 | 1998 | 2008 | 2005 |
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">After 16 numbers 7 returns and the row repeats. Python's rule, the Mersenne Twister, repeats after 2<sup>19 937</sup> − 1 numbers.</div>
 
 ---
 hideInToc: true
@@ -1703,6 +1816,23 @@ hideInToc: true
 hideInToc: true
 ---
 
+# Two Data Sets Re-identified After Names Were **Removed**
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| Case | Published | What identified people |
+|--|--|--|
+| Sweeney (2000) | postcode, date of birth, sex | 87% of the US unique on the three (1990 census); 63% on the 2000 census (Golle, 2006) |
+| Netflix (2006) | 100 480 507 film ratings of 480 189 subscribers, names removed | their public reviews on another site (Narayanan and Shmatikov, 2008) |
+
+</div>
+
+<div class="note-text mt-sm"><strong>Pseudonymised</strong>: names replaced by codes, with the key kept apart; still personal data. Anonymous: no reasonable means links a row to a person.</div>
+
+---
+hideInToc: true
+---
+
 # GDPR for a **Researcher**
 
 <div class="card card-primary pad-compact table-compact mt-sm">
@@ -1735,7 +1865,7 @@ hideInToc: true
   question="`rm -r results`, then `bash rebuild.sh`, and `trends.txt` has another checksum. What does that show?"
   :options="['The disk is faulty', 'A result did not come from the raw files and the scripts alone', 'sha256 changes with the time of day', 'Nothing: checksums of text files always differ']"
   :correct="1"
-  explanation="The scripts read only data/raw and write results; if the same inputs give other bytes, something else entered: a file by hand, another version, the clock."
+  explanation="The scripts read only data/raw and write results; if the same inputs give other bytes, something else entered: a file by hand, another version, the clock, a random draw without a seed."
 />
 
 ---
@@ -1791,4 +1921,15 @@ hideInToc: true
   :options="['It returns °C per year', 'It uses the position in the list as the year', 'It returns the last value']"
   :correct="1"
   explanation="That line has no missing year, so position and year differ only by a constant: the slope is the same. Only a test with a gap catches it."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="Two trends over the same 56 years: +0.2021 ± 0.0087 and +0.2067 ± 0.0086. How is the ± of their difference found?"
+  :options="['√(0.0087² + 0.0086²) = 0.0122', '0.0087 + 0.0086 = 0.0173', 'From the scatter of the 56 yearly differences about their line: 0.0016', 'The smaller of the two: 0.0086']"
+  :correct="2"
+  explanation="Squares add for independent numbers. These two share the warm and the cold years, which cancel when each year is subtracted first."
 />
