@@ -271,7 +271,7 @@ function onDrag(p) {
             <tr>
               <th>step</th>
               <th><DemoSym text="*μ*" /></th>
-              <th>slope <DemoSym text="[d*S*|d*μ*]" /></th>
+              <th>slope <DemoSym text="[*dS*|*dμ*]" /></th>
               <th><DemoSym :text="`*μ* − ${fmt(best, { digits: 3, trim: 1 })}`" /></th>
             </tr>
           </thead>

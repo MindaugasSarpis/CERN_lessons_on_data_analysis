@@ -26,28 +26,31 @@ downhill step).
 
 1. **The data and the question** (slides 1–5): the daily means of Vilnius,
    the slopes from three start years, a yearly mean from 355 daily values.
-2. **One number** (slides 6–21): four yearly means; the miss of each; the
-   sum of squared misses S (demo); Σ; the slope of S from a nudge; from the
-   secant to the tangent (demo); the derivative of one squared miss and of
-   S; the minimum of S is the mean; the lowest point of a rope, found
+2. **One number** (slides 6–22): four yearly means; the miss of each; the
+   sum of squared misses S beside the sum of their sizes (demo); Σ; the
+   slope of S from a nudge; from the secant to the tangent (demo); the
+   derivative of one squared miss and of S; the minimum of S is the mean;
+   how fast S rises from there; the lowest point of a rope, found
    blindfolded (with the room); one step downhill in numbers; the update
    rule; the step size η (demo).
-3. **A line** (slides 22–36): ten yearly means; the line f(x) = a x + b;
-   two trial lines; S nudged along a; the partial derivatives; the map of
-   S; the first step; the descent on the surface (demo) and as the fitted
-   line (demo); the least-squares line; Minuit, written at CERN; the
-   machine check.
-4. **The uncertainty of the slope** (slides 37–49): mean, spread, standard
-   error; error bars; the pull; χ²; one standard error raises χ² by 1
-   (demo); the scatter about the line; χ² around the best slope (demo); the
-   slope's ±; every start year (demo); what the ± does not cover;
-   overfitting (demo).
-5. **A known answer** (slides 50–54): eight planets on linear and
+3. **A line** (slides 23–38): ten yearly means; the line f(x) = a x + b;
+   two trial lines; S nudged along a; one squared miss when a moves; the
+   partial derivatives; the map of S; the first step; the descent on the
+   surface (demo) and as the fitted line (demo); the least-squares line;
+   Minuit, written at CERN; the machine check.
+4. **The uncertainty of the slope** (slides 39–55): mean, spread, standard
+   error; error bars; the pull; χ²; χ² around the mean; one standard error
+   raises χ² by 1 (demo); the scatter about the line; the ± of the slope
+   from the rise of χ²; χ² around the best slope (demo); the slope's ±;
+   every start year (demo); the misses of the longest line in order; the
+   fall of χ² when a term is added; what the ± does not cover; overfitting
+   (demo).
+5. **A known answer** (slides 56–60): eight planets on linear and
    logarithmic axes (demo); a power law.
-6. **The answer** (slide 55), **Recap** (56), **For the Curious** (57–70),
-   **Check Yourself** (70–76), Glossary and Symbols.
+6. **The answer** (slide 61), **Recap** (62), **For the Curious** (63–75),
+   **Check Yourself** (76–82), Glossary and Symbols.
 
-Four **Quick Check** slides (16, 21, 33, 43) state a task; the answer
+Four **Quick Check** slides (17, 22, 35, 46) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
@@ -61,13 +64,15 @@ number from the record pushed through, and a check.
 | S = Σ d<sub>i</sub>² | 9, 10 | 3.059 °C² at μ = 8 |
 | the nudge h and the derivative | 11–14 | −0.76 at μ = 8 |
 | the minimum of S is the mean, μ̂ | 15 | 32.38 ÷ 4 = 8.095 °C |
-| the update μ ← μ − η dS/dμ | 18–20 | 5 → 7.476 with η = 0.1 |
-| the line f(x) = a x + b | 24 | f(9) = 8.4 °C |
-| the partial derivatives ∂S/∂a, ∂S/∂b | 26, 27 | −20.30 and −0.65 |
-| σ<sub>i</sub>, the pull z<sub>i</sub> | 39, 40 | z = 1.71 for 2024 |
-| χ² and Δχ² = 1 | 41, 42 | 9.00, 10.00, 13.00 |
-| σ<sub>a</sub>, the slope's ± | 45, 46 | ± 0.80 °C per decade |
-| a power law on logarithmic axes | 53, 54 | × 10 in distance → × 31.6 in period |
+| S(μ) = S(μ̂) + N (μ − μ̂)² | 16 | 3.0229 + 4 × 0.095² = 3.0590 at μ = 8 |
+| the update μ ← μ − η dS/dμ | 19–21 | 5 → 7.476 with η = 0.1 |
+| the line f(x) = a x + b | 25 | f(9) = 8.4 °C |
+| the partial derivatives ∂S/∂a, ∂S/∂b | 27–29 | −20.30 and −0.65 |
+| σ<sub>i</sub>, the pull z<sub>i</sub> | 41, 42 | z = 1.71 for 2024 |
+| χ² and Δχ² = 1 | 43–45 | 9.00, 10.00, 13.00 |
+| σ<sub>a</sub>, the slope's ± | 48–50 | 0.724 ÷ √82.5 = 0.0797 °C per year, 0.80 per decade |
+| the fall of χ² when a term is added | 53 | 1.32² = 1.74 |
+| a power law on logarithmic axes | 59, 60 | × 10 in distance → × 31.6 in period |
 
 ## Lecture notes
 
@@ -89,13 +94,17 @@ least 350 days. 134 years count (1881–2024); 1916, 1917 and 1944 have no
 values at all, and nine years have fewer than 360 days (1883: 59, 1941:
 212, 2024: 355).
 
-### One number (slides 6–21)
+### One number (slides 6–22)
 
 Why squares: a plain sum of misses lets a miss above cancel a miss below
 (the four misses from 8 °C add to +0.38); a square is never negative, and
-a large miss counts more than a small one. The smallest sum of squares is
-at the mean; the smallest sum of the sizes of the misses would be at the
-median.
+a large miss counts more than a small one. The sizes of the misses, signs
+dropped, do not cancel either, and their sum is a fair measure too, but it
+has no single lowest point here: it is 3.18 °C for every μ from 7.55 to
+8.46, since moving μ between the two middle values brings it nearer to two
+of them by as much as it takes it away from the other two. The sum of
+sizes is smallest at the median, S at the mean, and S has a slope at every
+μ, which is what walking downhill needs.
 
 The nudge table (slide 11): moving μ from 8 by h and dividing the change
 of S by h gives +3.24, −0.36, −0.72, −0.756 for h = 1, 0.1, 0.01, 0.001.
@@ -106,7 +115,14 @@ sum of the slopes of its terms, so dS/dμ = −2 Σ d<sub>i</sub>. At the
 lowest point it is 0: −2 Σ (y<sub>i</sub> − μ̂) = 0, Σ y<sub>i</sub> = N μ̂,
 μ̂ = Σ y<sub>i</sub> ÷ N.
 
-The rope (slide 17): with a fixed pace the volunteer overshoots and steps
+How fast S rises (slide 16): write each miss as the miss from the mean
+minus the distance of the guess from the mean, y<sub>i</sub> − μ =
+(y<sub>i</sub> − μ̂) − (μ − μ̂). Squared and added, the middle term is
+−2 (μ − μ̂) Σ (y<sub>i</sub> − μ̂) = 0, because the misses from the mean add
+to 0. What is left is S(μ) = S(μ̂) + N (μ − μ̂)²: with N = 4, S at 8 is
+3.0229 + 4 × 0.095² = 3.0590.
+
+The rope (slide 18): with a fixed pace the volunteer overshoots and steps
 back and forth across the lowest point; with steps that shrink where the
 rope flattens, they settle. Each step of gradient descent on this S
 multiplies the gap to 8.095 by 1 − 8η: for η = 0.01 by 0.92 (a creep), 0.1
@@ -114,7 +130,7 @@ by 0.2 (settles), 0.125 by 0 (one step), 0.2 by −0.6 (zigzags and
 settles), 0.25 by −1 (swings for ever between 5 and 11.19), 0.3 by −1.4
 (flies off).
 
-### A line (slides 22–36)
+### A line (slides 23–38)
 
 With x counted in years since 2015 the ten values are fitted by f(x) =
 a x + b: a is the slope in °C per year, b the line's value in 2015. Two
@@ -123,11 +139,15 @@ uses all ten. The miss is always data minus model, d<sub>i</sub> =
 y<sub>i</sub> − f(x<sub>i</sub>), also called the residual.
 
 Nudging a by h with b held, each miss shrinks by h x<sub>i</sub>, and (d −
-hx)² − d² = −2dhx + h²x²; checked on 2024 (x = 9, d = 1.323). The rate
+hx)² − d² = −2dhx + h²x² (slide 28). For 2024, x = 9 and d = 1.323: with
+h = 0.001 both sides divided by h give −23.73, and as h shrinks the rate
+becomes −2 × 1.323 × 9 = −23.81. Slide 29 adds the ten products
+d<sub>i</sub> x<sub>i</sub>: 2024 alone gives 11.907 of the 10.149, the
+other nine −1.758. The rate
 differs from the partial derivative by 285 h for a (285 = Σ x²) and by 10 h
 for b.
 
-The map (slide 28) is the surface S(a, b) seen from above. The valley is
+The map (slide 30) is the surface S(a, b) seen from above. The valley is
 narrow: S rises 584 times faster per unit across it than along it,
 because x runs from 0 to 9. The largest step size that settles is 2 ÷
 584.35 = 0.0034; with η = 0.003 it takes 291 steps to reach the bottom,
@@ -135,7 +155,7 @@ since the flat direction is slow. With x counted from the middle year the
 two numbers would be 2 × 82.5 = 165 and 2 × 10 = 20, and the walk much
 shorter.
 
-Minuit (slide 34) evaluates S at chosen points, estimates from them both
+Minuit (slide 36) evaluates S at chosen points, estimates from them both
 how fast S changes and how that rate itself changes, and so takes steps of
 the right length in both directions at once: 32 calls of S from (0, 8),
 where plain descent needs 291 steps of two sums each. Minuit was written
@@ -143,7 +163,7 @@ at CERN by F. James and M. Roos (Comput. Phys. Commun. 10 (1975) 343); it
 is used today as Minuit2 in ROOT and as iminuit from Python. SciPy's
 `minimize` in the seminar takes 3 iterations and 15 calls of S.
 
-### The machine check (slides 35–36)
+### The machine check (slides 37–38)
 
 The question as a student types it: "Is Vilnius getting warmer? Fit the
 yearly means.", with `LH000026730.csv` attached. Run on 21 December 2026 in
@@ -159,9 +179,13 @@ and ran code:
 By hand, 1881–2024 gives +0.054 ± 0.020 °C per decade (one standard
 error); 1991–2024 gives +0.55 ± 0.11. The machines' slopes are right for
 the years they took, but each chose the years itself, and two gave a 95%
-interval where a ± means one standard error. The check on slide 36: the
+interval where a ± means one standard error. The check on slide 38: the
 same years by hand, the start year named, the ± given and where it comes
-from.
+from, and the misses in order: scattered, or in runs. A run is a number of
+years one after another on the same side of the line. The longest is 3
+years from 2015, 5 from 1991, 7 from 1961 and 12 from 1881 (2013–2024).
+Half of all sequences of fair coin tosses as long as these reach 3, 5, 6
+and 7; a run of 12 in 134 tosses comes in 3% of them.
 
 The same question as a specification: "The file is NOAA GHCN-Daily for
 Vilnius. `TAVG` is the daily mean in tenths of °C; a blank is a day not
@@ -171,7 +195,7 @@ in °C per decade with its standard error, the number of years, the first
 and last year and the scatter about the line. Show the code. Repeat from
 1961 and from 2015." Both prompts are run live in the seminar.
 
-### The uncertainty of the slope (slides 37–49)
+### The uncertainty of the slope (slides 39–55)
 
 σ<sub>i</sub> is the scatter of one year about the model, √(S ÷ (N − number
 of fitted parameters)): 0.753 °C about the mean, 0.724 °C about the line.
@@ -182,20 +206,90 @@ minus the number of parameters (9.00 and 8.00) by construction: here χ²
 gives the ±, it does not test the model. Testing a model by χ² needs
 σ<sub>i</sub> from elsewhere, for example from counting.
 
-χ² as a function of the mean is χ²(μ) = 9 + ((μ − 8.033) ÷ 0.238)²: one
-standard error away adds 1, k away adds k². For the slope, with b following
-it, χ²(a) = 8 + ((a − â) ÷ σ<sub>a</sub>)²; with b held at its best value
-χ² rises faster (11.45 one standard error away), because the line then
-pivots about 2015 instead of the middle year.
+Why one standard error raises χ² by 1 (slide 44). For the ten years S(μ) =
+5.103 + 10 (μ − 8.033)², the form of slide 16. Dividing by σ<sub>i</sub>² =
+0.753² gives χ²(μ) = 9.00 + 10 (μ − 8.033)² ÷ 0.753², and 10 ÷ 0.753² is
+1 ÷ 0.238², because 0.753 ÷ √10 = 0.238 °C is the standard error of the
+mean. So χ²(μ) = 9.00 + ((μ − 8.033) ÷ 0.238)²: the rise is the distance
+from the mean, counted in standard errors, squared. One away adds 1, k
+away adds k².
 
-σ<sub>a</sub> = σ<sub>i</sub> ÷ √Σ(x<sub>i</sub> − 4.5)² = 0.724 ÷ √82.5 =
-0.0797 °C per year: the slope is better known when the years lie far from
-their middle. 1000 simulated decades (ten values drawn about the fitted
-line with a scatter of 0.724 °C, fitted each time) give slopes with a
-scatter of 0.81 °C per decade, beside the formula's 0.80. With 8 degrees
-of freedom the 68% and 95% ranges are a little wider (Student's t).
+The slope goes the same way (slide 48). For every slope a the best b is the
+one whose misses add to 0, b = 8.033 − 4.5 a, so the line always passes the
+mean point (4.5, 8.033) and turns about it. The miss of year i is then the
+best line's miss minus (a − 0.1052)(x<sub>i</sub> − 4.5). Squared and
+added over the ten years: the squares of the best line's misses give 4.189,
+the squares of the second part give (a − 0.1052)² Σ (x<sub>i</sub> − 4.5)² =
+82.5 (a − 0.1052)², and the doubled products add to 0, because both partial
+derivatives are 0 at the best line (slide 68). So S(a) = 4.189 +
+82.5 (a − 0.1052)². At a = 0 this is 4.189 + 82.5 × 0.10524² = 5.103, the
+flat line's S. Dividing by
+0.724² gives χ²(a) = 8.00 + ((a − 0.1052) ÷ 0.0797)² with σ<sub>a</sub> =
+0.724 ÷ √82.5 = 0.0797 °C per year: the slope is better known when the
+years lie far from their middle. A flat line, a = 0, is 1.32 standard
+errors away: 8.00 + 1.32² = 9.74. With b held at its best value χ² rises
+faster (11.45 one standard error away), because the line then pivots about
+2015 instead of the middle year.
 
-What the ± leaves out (slide 48): the start year, the change of source in
+What ± 0.80 promises (slide 50). When σ<sub>i</sub> is known, 68% of
+repetitions lie within one standard error and 95% within 1.96. Here
+σ<sub>i</sub> is itself an estimate from ten points, and with 8 degrees of
+freedom the shares come from Student's t: 65% within one standard error,
+95% within 2.31. The 95% range of the slope is −0.78 to +2.89 °C per
+decade. 1000 simulated decades (ten values drawn about the fitted line with
+a scatter of 0.724 °C, fitted each time) give slopes with a scatter of
+0.81; the true slope lies within one of their own standard errors in 629,
+within 2.31 in 950. Zero is inside the range: **ten years do not establish
+the trend.**
+
+Does a straight line describe the years? The ± does not say (slides
+51–53). From 1881 the slope has the smallest ± of all, +0.054 ± 0.020, and
+z = 2.6, but its misses run: 22 of the 32 years to 1920 lie above, 24 of
+the 30 years 1961–1990 below (mean −0.68 °C), all of the last ten above
+(mean +1.17 °C), the last twelve in a row. A run of twelve or more somewhere
+in 134 fair coin tosses comes in 3% of cases. (Ten years named beforehand
+fall all on one side in 2 × 0.5¹⁰ = 0.2%; these were picked after looking.)
+
+The same question in χ² (slide 53): add a term and see how far χ² falls.
+The fall is the square of the added number ÷ its ±, so a term that is not
+needed takes off 1 on average, and more than 3.84 = 1.96² in 1 case of 20.
+With σ<sub>i</sub> taken from the same few points the limit is a little
+higher, Student's t squared: 5.3 for ten years, 4.15 for 34, 4.0 for 64. No
+row of the table changes its answer. The rule: a term stays if χ² falls by
+more than the limit.
+
+| Years | χ², flat line | χ², line | χ², line with c x² | fall for the slope | fall for c x² |
+|--|--|--|--|--|--|
+| 2015–2024 | 9.74 | 8.00 | 7.13 | 1.74 | 0.87 |
+| 1991–2024 | 55.91 | 32.00 | 28.71 | 23.9 | 3.29 |
+| 1961–2024 | 109.10 | 62.00 | 56.79 | 47.1 | 5.21 |
+| 1881–2024 | 138.87 | 132.00 | 108.78 | 6.87 | 23.2 |
+
+Each row uses the σ<sub>i</sub> of its own line. Ten years need neither the
+slope nor the bend. From 1991 the slope stays and the bend does not: a line
+is enough. From 1961 the bend stays as well: the curve's slope runs from
+−0.1 °C per decade in 1961 to +0.9 in 2024, and the line's +0.39 is the
+average over the 64 years. From 1881 the bend takes off three times as much
+as the slope: a straight line does not describe the years.
+
+Two of the effects of slide 54 move the bends' falls: the 1994 change of
+source (its 0.25 °C taken out), and neighbouring years alike. The second is
+estimated in two ways: the fall divided by (1 + r) ÷ (1 − r), and a fit in
+which a year and the one k years later are correlated by r<sup>k</sup>.
+
+| Years | fall for c x² | 1994 step out | neighbours alike | both |
+|--|--|--|--|--|
+| 1991–2024 | 3.29 | 4.39 | 2.2 to 2.8 | 2.8 to 3.6 |
+| 1961–2024 | 5.21 | 5.00 | 3.2 to 4.2 | 3.0 to 4.1 |
+| 1881–2024 | 23.2 | 18.4 | 13 to 14 | 11 to 12 |
+
+From 1991, with both, the bend stays below the limit, and the slope's fall,
+23.9, is still 12.6 to 13.8. From 1961 the bend lies on either side of the
+limit: the record does not settle it. That is why the answer is the slope from
+1991, and why the slope from 1961 stands on slide 61 as an average with a
+bend beside it.
+
+What the ± leaves out (slide 54): the start year, the change of source in
 1994 and the missing days are not scatter; they shift every later year or
 the whole fit. The 1994 test: `TAVG` minus (`TMAX` + `TMIN`) ÷ 2 averages
 −0.21 °C in 1984–1993 and +0.03 °C in 1994–1997, a step of 0.25 °C on the
@@ -205,10 +299,45 @@ size of the effect, not a correction. Filling 2024's eleven missing days
 with their 1991–2020 means lowers 2024 from 9.32 to 9.16 °C, because the
 missing days are mostly cold-season days.
 
-Overfitting (slide 49): a polynomial of degree 9 has ten parameters and
-passes through all ten points, χ² = 0, and predicts 211 °C for 2025.
+The formula for σ<sub>a</sub> takes the years as independent. From 1961 the
+miss of a year and of the next go together a little, r = 0.24. If that
+likeness dies away as r, r², r³ over the following years, the ± grows by
+√((1 + r) ÷ (1 − r)) = 1.28, from 0.057 to 0.073, and z falls from 6.9 to
+5.4; from 1991 (r = 0.19) by 1.22, z from 4.9 to 4.0. Means of blocks of
+misses check it: for blocks of 4 years they scatter by 0.56 °C, where
+independent years would give 0.42, for blocks of 8 by 0.29 against 0.30.
+The factor 1.3 is therefore the larger estimate; the trend stays.
 
-### A known answer (slides 50–54)
+Overfitting (slide 55): a polynomial is a sum of powers of x, its degree
+the highest one. Degree 9 has ten parameters and passes through all ten
+points: χ² = 0. It misses 2014, a measured year outside the fit (7.70 °C),
+by 124 °C. Leaving out each of the ten years in turn, fitting the other
+nine and comparing the year with the curve gives a typical miss (the root
+of the mean square) for each degree:
+
+| Degree | χ² | fall | miss of 2014 (°C) | typical miss of a year left out (°C) |
+|--|--|--|--|--|
+| 0 | 9.74 | – | −0.33 | 0.79 |
+| 1 | 8.00 | 1.74 | +0.25 | 0.82 |
+| 2 | 7.13 | 0.87 | −0.40 | 0.87 |
+| 3 | 6.68 | 0.45 | +0.35 | 1.30 |
+| 4 | 2.94 | 3.74 | −3.39 | 1.32 |
+| 5 | 2.08 | 0.86 | −6.83 | 2.46 |
+| 6 | 0.76 | 1.32 | +2.44 | 1.64 |
+| 7 | 0.75 | 0.01 | +4.69 | 11.35 |
+| 8 | 0.29 | 0.45 | −39.66 | 38.73 |
+| 9 | 0 | 0.29 | +123.79 | – |
+
+χ² falls with every degree, whether the term is needed or not; the miss of
+a year left out does not. On ten years the flat line does as well as the
+sloped one, the same answer as the 95% range and the fall of 1.74 gave: ten
+years do not establish the trend. The largest fall, 3.74 at degree 4, is
+below 3.84, and the largest of nine falls is that large by chance in 39% of
+cases. On more years the line wins: 0.67 against 0.85 °C from 1991, 0.86
+against 1.12 °C from 1961. A bend gives 0.65 and 0.84 °C, 0.02 °C better than
+the line in both: for predicting one year it hardly matters.
+
+### A known answer (slides 56–60)
 
 Distance is the semimajor axis, the mean distance from the Sun; the period
 is the sidereal one, a full turn against the stars, from NASA's per-planet
@@ -217,27 +346,32 @@ a straight line of slope k means: distance × 10 gives period × 10<sup>k</sup>.
 The fit is made on the logs, so that a 1% miss counts the same for Mercury
 and Neptune. Kepler's third law: the period squared grows as the distance
 cubed, k = 1.5. The fit gives 1.49902 ± 0.00060, 1.6 standard errors from
-1.5. The summary table of the same site prints tropical periods for the
+1.5. The ± comes from the planets' misses from the line, shown under the
+plot once the descent has settled: Uranus +0.45%, Saturn −0.33%, Neptune
+−0.25%, the other five within 0.11%. The rounding of the printed values is
+far smaller. The summary table of the same site prints tropical periods for the
 outer planets and gives 1.49781 ± 0.00074, three standard errors away: a
 known answer found a fault in the data (For the Curious).
 
 ??? info "For the lecturer"
 
-    **Props for slide 17:** a rope of about 5 m, a scarf, tape. Two
+    **Props for slide 18:** a rope of about 5 m, a scarf, tape. Two
     students hold the ends at shoulder height so that it sags to knee
     height; tape on the floor under the lowest point.
 
-    **Skip list, in this order:** the η = 0.01 run of slide 20 and the
-    linear "best line" press of slide 53 (about 1 min); slide 31,
-    `LineDescent` (3 min; the descent stays on slide 30). The CERN slide
-    and the machine check stay.
+    **Skip list, in this order:** the η = 0.01 run of slide 21 and the
+    linear "best line" press of slide 59 (about 1 min); slide 33,
+    `LineDescent` (3 min; the descent stays on slide 32); slide 52 (2 min;
+    the "1881" press of slide 51 shows the same run). The CERN slide and
+    the machine check stay.
 
-    **A Business School block** takes slides 1–36, then 37–39, 44, 46, 47,
-    48 and 49; it leaves out 40–43, 45 and the planets (50–54).
+    **A Business School block** takes slides 1–38, then 39–41, 47, 50–52,
+    54 and 55; it leaves out 42–46, 48, 49, 53 and the planets (56–60). On
+    slide 51 say "miss in error bars" for "pull".
 
     **Before the lecture:** run the student's prompt on the room's own
-    chat tools and replace the machine row of slide 35 if the answer
-    differs; open the two addresses of slide 34.
+    chat tools and replace the machine row of slide 37 if the answer
+    differs; open the two addresses of slide 36.
 
 ## Check yourself
 

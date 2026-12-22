@@ -198,12 +198,14 @@ The steps settle for η below 2 ÷ 8 = 0.25.
   inside ± 1; χ² = 4.189 ÷ 0.524 = 8.00. χ² = 9.00 at â = +0.26 and +1.85
   per decade with b following (11.45 if b is held). The flat line with the
   line's σ_i: χ² = 5.103 ÷ 0.524 = 9.74 (it was 9.00 with σ_i = 0.753);
-  9.74 − 8.00 = 1.74 = 1.32². 68%: +0.26 to +1.85; 95% (two standard
-  errors): −0.54 to +2.65.
+  9.74 − 8.00 = 1.74 = 1.32². Student's t, 8 degrees of freedom: 65%
+  within one standard error, +0.26 to +1.85; 95% within 2.306: −0.78 to
+  +2.89.
 - 1000 simulated decades (toys): ten values drawn about the line 7.559 +
   0.1052 x with a Gaussian scatter of 0.724 °C, fitted each time, NumPy
   `default_rng(2027)`: the 1000 slopes have mean +1.04 and scatter 0.81 °C
-  per decade; 629 of 1000 lie within one of their own ± of 1.05.
+  per decade; 629 of 1000 lie within one of their own ± of 1.05, 950
+  within 2.306.
 - Differences between neighbouring years ÷ √2: 0.60 to 0.63 °C on the ten
   years (root mean square, standard deviation); 0.55 on 1991–2024.
 - Start years, to 2024 (N; â ± σ_a per decade; σ_i; z):
@@ -257,8 +259,8 @@ The steps settle for η below 2 ÷ 8 = 0.25.
 
 **Planets** (the per-planet values of 1.2 B): log₁₀ period against log₁₀
 distance: slope 1.49902 ± 0.00060; Kepler's third law gives 1.5, 1.6 of
-the fit's standard errors away. The ± comes from the scatter of eight
-rounded values about the line: 0.0011 in the logs (0.26%); largest misses
+the fit's standard errors away. The ± comes from the planets'
+misses from the line (the rounding of the values is far smaller): 0.0011 in the logs (0.26%); largest misses
 Uranus +0.45%, Saturn −0.33%, Neptune −0.25%. The design's 1.4997 is
 not reproduced. Jupiter
 against Earth: 778.479 ÷ 149.598 = 5.204; log₁₀ 5.204 = 0.7163; × 1.5 =
@@ -896,7 +898,7 @@ gradient".
 **47. The Slope of Ten Years and Its **±**** · `class: fill` · 2.5 min
 - Figure `viz_p10_slope_interval.svg` (explainer "the Gaussian and its
   areas"). Cards: "â = +1.05 ± 0.80 °C per decade; z = 1.05 ÷ 0.80 = 1.3
-  from zero" · "68%: +0.26 to +1.85; 95%: −0.54 to +2.65: zero inside" ·
+  from zero" · "65%: +0.26 to +1.85; 95%: −0.78 to +2.89: zero inside" (Student's t) ·
   "The ± checked: 0.724 ÷ √82.5 = 0.0797 °C per year; 1000 simulated
   decades: the slopes scatter by 0.81 °C per decade."
 - Recall line: "68% of a Gaussian lies within one standard error, 95%
@@ -978,8 +980,8 @@ gradient".
   1.5} = × 10^{1.0745}` · `= × 11.87`. Card: "Measured: 4332.589 ÷ 365.256
   = 11.86." Card: "Kepler's third law: period squared grows as distance
   cubed: (× 10)³ = 1000 = (× 31.6)²."
-- Caption: "Fitted: 1.49902 ± 0.00060. The ± comes from the scatter of
-  eight rounded values."
+- Caption: "Fitted: 1.49902 ± 0.00060." The note: the ± comes from the
+  planets' misses, up to 0.45% (Uranus).
 - Source: NEW.
 - Note: log₁₀ 5.204 = 0.7163: Jupiter is 0.7163 tenfold steps farther
   than Earth; the slope turns them into 1.0745 tenfold steps of period.
@@ -1695,3 +1697,26 @@ The eleven cross-course fixes, as applied to this brief:
     four words are in section 2 and the glossary section.
 11. **Python on a slide.** Only on the machine-check slides; stated in
     section 2 and 7.2 with a pointer to the style guide's "Mathematics".
+
+### Content review (22 December 2026)
+
+The deck has 82 slides, 62 on the main path with the Recap, 132 min, still
+10 demos. Slide numbers in sections 2 to 7 are those of the first build;
+the deck and `lecture_10.md` carry the present ones. Every new number is in
+`p10.json`.
+
+| Slide now | What changed |
+|--|--|
+| 9 | `MissSquares` compares the sum of the sizes (3.18 for every μ from 7.55 to 8.46) with S |
+| 16 (new) | S(μ) = S(μ̂) + N (μ − μ̂)², checked at three guesses; its algebra on 68, in place of "σ_a in Closed Form" |
+| 28 (new), 29 | one squared miss when a moves, by a nudge; then the ten products and both partial derivatives |
+| 38 | fourth check: the misses, scattered or in runs (longest run 3, 5, 7, 12 years) |
+| 44 (new), 48 (new) | χ²(μ) and χ²(a) from S: one standard error away adds 1, derived |
+| 50 | 65% and 95% from Student's t; ten years do not establish the trend |
+| 51 | `StartYear` from 1881, with the pulls and the longest run |
+| 52 (new) | the misses of the 1881–2024 line, in order |
+| 53 (new) | the fall of χ² when a slope or c x² is added: more than 3.84 to keep a term; replaces "χ² With and Without the Slope". By this rule the bend stays from 1961 (5.21) and from 1881 (23.2), not from 1991 (3.29) |
+| 54 | neighbouring years alike: ± from 1961 up to 1.3 times larger |
+| 55 | `PolyDegree` compares with 2014, a measured year outside the fit, and with each year left out |
+| 59, 60 | the planets' misses in % under the settled fit |
+| 61 | z of 1881–2024 is 2.6 (0.0536 ÷ 0.0205), not 2.7; the windows from 1961 and from 1881 are marked: a bend stays |

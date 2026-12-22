@@ -298,14 +298,16 @@ def _map_of_s():
 def _map_of_s_step():
     """Slide 30: the same map, small, with the first step of eta = 0.003
     drawn from (0, 8) to (0.0609, 8.0020)."""
-    f, start, s0, step, s1, kw = _map(ex.SIDE, MAP_LEVELS, label_levels=[4.6, 6, 8, 12, 20, 35])
+    f, start, _, step, _, kw = _map((4.6, 3.8), MAP_LEVELS, label_levels=[6, 12, 20, 35])   # half a slide wide
     fig = ex.surface_two_parameters(
-        start=(*start, f"(0, 8)\n$S$ = {s0:.2f}"), start_at=(-8, 5, "right", "bottom"),
-        steps=[step], lowest=(f["a"], f["b"]), **kw)
+        start=start, steps=[step], lowest=(f["a"], f["b"]), **kw)
     ax = fig.axes[0]
-    ex.halo(ax.annotate(f"({step[0]:.4f}, {step[1]:.4f})\n$S$ = {s1:.2f}", xy=step, xytext=(-2, 10),
-                        textcoords="offset points", color=style.C1, fontsize=ex.TEXT_PT,
-                        ha="left", va="bottom", linespacing=1.3, zorder=9))
+    # the two labels in a cleared patch, as the contours' own numbers stand
+    clear = dict(boxstyle="square,pad=0.05", fc=style.BG, ec="none")
+    for (a, b), text, at, ha, colour in ((start, "(0, 8)", (-9, 0), "right", ex.DATA),
+                                         (step, f"({step[0]:.4f}, {step[1]:.4f})", (2, 9), "left", style.C1)):
+        ax.annotate(text, xy=(a, b), xytext=at, textcoords="offset points", color=colour, fontsize=ex.TEXT_PT,
+                    ha=ha, va="bottom" if ha == "left" else "center", linespacing=1.3, zorder=5, bbox=clear)
     style.save(fig, "viz_p10_map_of_s_step")
 
 
@@ -386,17 +388,107 @@ def _pulls():
 
 
 def _slope_interval():
-    """The Gaussian of the ten years' slope, +1.05 ± 0.80 °C per decade: 68%
-    from +0.26 to +1.85, 95% from -0.54 to +2.65, zero inside."""
+    """Where the ten years' slope lies, +1.05 ± 0.80 °C per decade, with
+    sigma_i taken from the same ten points: Student's t with 8 degrees of
+    freedom. 65% within one ± (+0.26 to +1.85), 95% within 2.31 of them
+    (-0.78 to +2.89), zero inside."""
     a, s = num("line_a_per_decade"), num("line_sigma_a_per_decade")
     f = fit_line(YEARS[TEN] - X0, Y[TEN])
     _same(10 * f["a"], "line_a_per_decade"), _same(10 * f["sigma_a"], "line_sigma_a_per_decade")
-    _same([a - s, a + s], "interval_68_per_decade"), _same([a - 2 * s, a + 2 * s],
-                                                          "interval_95_per_decade")
-    fig = ex.gaussian_areas(a, s, sign=True, decimals=2, reference=(0.0, "no trend"),
-                            xlabel=f"slope $a$ ({PER_DECADE})",
-                            ylabel=f"density (per {PER_DECADE})")
+    a, s = 10 * f["a"], 10 * f["sigma_a"]          # unrounded: the ends then print as on the slide
+    k95, dof = num("student_t_8_975"), 8
+    _same([a - s, a + s], "interval_68_per_decade")
+    _same([10 * (f["a"] + k * f["sigma_a"]) for k in (-k95, k95)], "interval_95_per_decade")
+    norm = math.gamma((dof + 1) / 2) / (math.sqrt(dof * math.pi) * math.gamma(dof / 2))
+
+    def pdf(v):
+        return norm * (1 + ((v - a) / s) ** 2 / dof) ** (-(dof + 1) / 2) / s
+
+    for k, share in ((1, num("student_t_8_within")[0]), (k95, 95.0)):     # the areas drawn
+        v = np.linspace(a - k * s, a + k * s, 4001)
+        area = 100 * float(np.sum((pdf(v)[1:] + pdf(v)[:-1]) / 2 * np.diff(v)))
+        assert abs(area - share) < 0.06, (k, area, share)
+    t = np.linspace(a - 4 * s, a + 4 * s, 600)
+    top = pdf(a)
+    fig, ax = plt.subplots(figsize=ex.SIDE)
+    for k, alpha in ((k95, 0.18), (1, 0.40)):
+        v = np.linspace(a - k * s, a + k * s, 400)
+        ax.fill_between(v, pdf(v), color=ex.MODEL, alpha=alpha, lw=0)
+    ax.plot(t, pdf(t), color=ex.MODEL, lw=2)
+    for k, h, label in ((1, 0.33, "65%"), (k95, 0.045, "95%")):
+        ax.annotate("", xy=(a - k * s, h * top), xytext=(a + k * s, h * top),
+                    arrowprops=dict(arrowstyle="<->", color=ex.DATA, lw=1.1, shrinkA=0, shrinkB=0,
+                                    mutation_scale=10))
+        ax.text(a, (h + 0.025) * top, label, ha="center", va="bottom", fontsize=13, color=ex.DATA)
+    ax.plot([0, 0], [0, 1.06 * top], color=ex.REF, lw=1.2, ls="--")
+    ax.text(0, 1.075 * top, "no trend", color=style.FG2, fontsize=11.5, ha="center", va="bottom")
+    marks = [a - k95 * s, a - s, a, a + s, a + k95 * s]
+    ax.set_xticks(marks, [style.signed(v, 2) for v in marks])
+    ax.minorticks_off()
+    ax.set(xlabel=f"slope $a$ ({PER_DECADE})", ylabel=f"density (per {PER_DECADE})",
+           xlim=(t[0], t[-1]), ylim=(0, 1.2 * top))
     style.save(fig, "viz_p10_slope_interval")
+
+
+BLOCKS = ((1881, 1920), (1921, 1960), (1961, 1990), (1991, 2014), (2015, 2024))
+
+
+def _misses_134():
+    """The misses of the line fitted to all 134 counted years, in order, with
+    the mean miss of five stretches of years: the last twelve
+    lie all above."""
+    t = np.array(MEANS["all_counted"]["years"], float)
+    y = np.array(MEANS["all_counted"]["means"], float)
+    f = fit_line(t - X0, y)
+    d = y - f["b"] - f["a"] * (t - X0)
+    stored = num("all_years_misses_blocks")
+    fig, ax = plt.subplots(figsize=ex.WIDE)
+    last = t >= 2013                                # the run of twelve; the bar below it is the mean of 2015-2024
+    ax.axhline(0, color=style.C1, lw=1.8, zorder=2)
+    ax.plot(t[~last], d[~last], "o", color=style.FG, ms=4, zorder=3)
+    ax.plot(t[last], d[last], "o", color=style.C3, ms=5, zorder=4)
+    for lo, hi in BLOCKS:
+        sel = (t >= lo) & (t <= hi)
+        n, m, above = stored[f"{lo}-{hi}"]
+        assert sel.sum() == n and abs(d[sel].mean() - m) < 0.0051 and (d[sel] > 0).sum() == above
+        colour = style.C3 if lo == BLOCKS[-1][0] else style.C2
+        ax.plot([lo - 0.5, hi + 0.5], [d[sel].mean()] * 2, color=colour, lw=3, zorder=5,
+                solid_capstyle="butt")
+        ax.text((lo + hi) / 2, -3.05, f"{lo}–{hi}\n{style.signed(m, 2)}", color=colour, fontsize=12,
+                ha="center", va="center", linespacing=1.3)
+    ax.text(1879.5, 2.45, "bars: the mean miss of a stretch of years (°C)", color=style.FG2,
+            fontsize=11.5, ha="left", va="center")
+    ax.set(xlabel="year", ylabel="miss from the line (°C)", xlim=(1878, 2027.5), ylim=(-3.6, 2.8))
+    style.save(fig, "viz_p10_misses_134")
+
+
+def _line_and_bend():
+    """The four windows of the table, each with its least-squares line and
+    with a term c x² added: the fall of chi-squared from one to the other."""
+    checks = num("line_checks")
+    t = np.array(MEANS["all_counted"]["years"], float)
+    y = np.array(MEANS["all_counted"]["means"], float)
+    fig, axes = plt.subplots(1, 4, figsize=(9.4, 2.0), sharey=True)
+    for ax, start, ticks in zip(axes, (2015, 1991, 1961, 1881),
+                                ((2015, 2019, 2023), (1995, 2005, 2015), (1970, 1990, 2010), (1900, 1940, 1980, 2020))):
+        sel = t >= start
+        x, v = t[sel] - X0, y[sel]
+        f = fit_line(x, v)
+        bend = np.polynomial.Polynomial.fit(x, v, 2)
+        fall = (f["S"] - float(((v - bend(x)) ** 2).sum())) / f["sigma_i"] ** 2
+        assert abs(fall - checks[str(start)]["fall"]) < 0.0051, (start, fall)
+        pad = 0.04 * (x[-1] - x[0])
+        xx = np.linspace(x[0] - pad, x[-1] + pad, 200)
+        ax.plot(t[sel], v, "o", color=style.FG, ms=2.6 if start < 1991 else 4, zorder=2)
+        ax.plot(xx + X0, f["b"] + f["a"] * xx, color=style.C1, lw=2, zorder=3)
+        ax.plot(xx + X0, bend(xx), color=style.C2, lw=2, ls=(0, (4, 2)), zorder=4)
+        ax.set_xticks(ticks, [str(k) for k in ticks])
+        ax.minorticks_off()
+        ax.set(xlim=(xx[0] + X0, xx[-1] + X0), ylim=(4, 10.4), xlabel="year")
+    axes[0].set_ylabel("yearly mean (°C)")
+    axes[1].text(0.05, 0.93, "line", color=style.C1, fontsize=ex.TEXT_PT, ha="left", va="top", transform=axes[1].transAxes)
+    axes[1].text(0.25, 0.93, "with the bend", color=style.C2, fontsize=ex.TEXT_PT, ha="left", va="top", transform=axes[1].transAxes)
+    style.save(fig, "viz_p10_line_and_bend")
 
 
 def _answer():
@@ -504,6 +596,8 @@ FIGURES = {
     "viz_p10_error_bars_2024": _error_bars_2024,
     "viz_p10_pulls": _pulls,
     "viz_p10_slope_interval": _slope_interval,
+    "viz_p10_misses_134": _misses_134,
+    "viz_p10_line_and_bend": _line_and_bend,
     "viz_p10_answer": _answer,
     "viz_p10_toys": _toys,
 }
