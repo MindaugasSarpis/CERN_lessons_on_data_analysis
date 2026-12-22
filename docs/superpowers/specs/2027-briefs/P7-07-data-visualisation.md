@@ -1099,7 +1099,7 @@ categories that have an order of their own.
 "Misleading Figures" · (~0.5 min)
 One line: "Figures whose marks do not follow the numbers."
 
-**54. Days of 20 °C or More on an Axis from 88, Then from **Zero**** ·
+**54. Days of 20 °C or More: Axis from 88, Then **Zero**** ·
 `class: room`, `clicks: 2` · L07 "Bars That Do Not Start at Zero" and "The
 Same Bars from Zero", one slide, on the record · with the room · (~5 min)
 `<AxisStartBars :values="[96, 97, 96, 90, 93]" :labels="['2005', '2006',

@@ -1185,7 +1185,7 @@ class: "fill room"
 clicks: 2
 ---
 
-# Days of 20 °C or More on an Axis from 88, Then from **Zero**
+# Days of 20 °C or More: Axis from 88, Then **Zero**
 
 <AxisStartBars src="p07_warm_days" :start="88" :max="88" :top="100" :stage="$clicks + 1" question="How many times more warm days had 2006 than 2008?" ylabel="days of 20 °C or more" source="NOAA NCEI, GHCN-Daily, Vilnius" class="fig-fill mt-sm" />
 
