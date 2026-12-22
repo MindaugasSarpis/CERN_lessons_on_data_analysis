@@ -2,13 +2,15 @@
 """Regenerate the course's scripted figures. Usage:
     python3 figures/src/build.py [--only family[,family...]]
 Families are modules in figures/src that define FIGURES: {name: callable}.
-A 2027 family (pNN: the module pNN_figures.py) makes viz_pNN_<name>.svg from
+A 2027 family (pNN, or pNNb for a week's second module: pNN_figures.py,
+pNNb_figures.py) makes viz_pNN_<name>.svg from
 lectures/content/data2027/ and draws in the 2027 edition of the style
 (style.edition: the series colours C1 ... C6, BAD = --warn); the others keep
 the 2026 cycle and red, so they regenerate as before.
 """
 import argparse
 import importlib
+import re
 import sys
 from pathlib import Path
 
@@ -22,11 +24,12 @@ FAMILIES = ["anatomy", "amounts", "distributions", "associations",
             "arrays", "probability", "perceptron", "cleaning",
             "concepts", "computing", "git", "language", "lasting", "gallery",
             "lifecycle", "reading", "hardware", "workflows",
-            "p01", "p02", "p03", "p04", "p05", "p06", "p10"]
+            "p01", "p02", "p03", "p04", "p05", "p06", "p07", "p07b", "p08", "p09", "p10", "p11", "p12", "p14"]
 
 
 def is_2027(family: str) -> bool:
-    return family[0] == "p" and family[1:].isdigit()
+    """pNN, or pNN with one lowercase letter (p07b: a week drawn in two modules)."""
+    return re.fullmatch(r"p\d+[a-z]?", family) is not None
 
 
 def module_of(family: str) -> str:

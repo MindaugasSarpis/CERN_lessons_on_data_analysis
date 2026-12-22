@@ -83,6 +83,7 @@ async function reportLectures() {
   }
   const rows = [];
   for (const d of manifest.decks) {
+    if (d.gallery) continue; // the kit gallery is a test deck, not a lecture
     const band = bandOf(d.split);
     if (d.split) seminarMinutes.set(d.seminar ?? Number(d.slug.slice(0, 2)), d.split.seminar);
     for (const f of d.srcs) {

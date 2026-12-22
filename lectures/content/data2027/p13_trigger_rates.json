@@ -1,0 +1,105 @@
+{
+ "bunch_crossings_hz": 40000000,
+ "bunch_spacing_ns": 25,
+ "note": "every number with its source and quoted line; LHCb's stored rate in crossings a second is not sourced and is null",
+ "experiments": [
+  {
+   "id": "atlas",
+   "name": "ATLAS",
+   "in_hz": 40000000,
+   "first_level_hz": 100000,
+   "first_level_time_us": 2.5,
+   "first_level_time_text": "below 2.5 µs",
+   "stored_hz": 3000,
+   "keep_first": 400,
+   "keep_second": 33.333333333333336,
+   "keep_all": 13333.333333333334,
+   "sources": [
+    {
+     "source": "https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 and trigger performance in 2022\", JINST 19 (2024) P06029)",
+     "quote": "accepted at a rate up to the maximum detector read-out rate of 100 kHz (down from the bunch crossing rate of about 40 MHz) at a fixed latency (detector read-out time window) below 2.5 µs."
+    },
+    {
+     "source": "https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 and trigger performance in 2022\", JINST 19 (2024) P06029)",
+     "quote": "The physics output rate of the HLT during an ATLAS data-taking run is expected to be 3 kHz on average"
+    }
+   ]
+  },
+  {
+   "id": "cms",
+   "name": "CMS",
+   "in_hz": 40000000,
+   "first_level_hz": 110000,
+   "first_level_time_us": 4,
+   "first_level_time_text": "about 4 µs",
+   "stored_hz": 5000,
+   "keep_first": 363.6363636363636,
+   "keep_second": 22.0,
+   "keep_all": 8000.0,
+   "sources": [
+    {
+     "source": "https://arxiv.org/abs/2309.05466 (CMS, \"Development of the CMS detector for the CERN LHC Run 3\", CERN-EP-2023-136)",
+     "quote": "select events at a rate of up to 110 kHz within a fixed latency of about 4 µs."
+    },
+    {
+     "source": "https://arxiv.org/abs/2309.05466 (CMS, \"Development of the CMS detector for the CERN LHC Run 3\", CERN-EP-2023-136)",
+     "quote": "During Run 3, the L1 trigger and HLT operate at typical output rates of 110 kHz and 5 kHz, respectively."
+    }
+   ]
+  },
+  {
+   "id": "lhcb",
+   "name": "LHCb",
+   "in_hz": 30000000,
+   "first_level_hz": 1000000,
+   "first_level_time_us": null,
+   "first_level_time_text": "graphics cards, every crossing",
+   "stored_hz": null,
+   "keep_first": 30,
+   "keep_first_range": [
+    20,
+    60
+   ],
+   "bytes_in_per_s": 5000000000000.0,
+   "bytes_in_text": "40 Tbit/s = 5 TB a second",
+   "bytes_stored_per_s": 10000000000.0,
+   "gpus": 500,
+   "sources": [
+    {
+     "source": "https://doi.org/10.1007/s41781-020-00039-7 (LHCb, \"Allen: A high level trigger on GPUs for LHCb\", Comput. Softw. Big Sci. 4 (2020) 7; arXiv:1912.09161)",
+     "quote": "the full bunch crossing rate of 30 MHz, or a maximum data rate of 40 Tbit/s."
+    },
+    {
+     "source": "https://arxiv.org/abs/2502.09557 (LHCb, \"An Automated Bandwidth Division for the LHCb Upgrade Trigger\", 2025)",
+     "quote": "reduces the event rate from 30 MHz to approximately 1 MHz"
+    },
+    {
+     "source": "https://arxiv.org/abs/2502.09557 (LHCb, \"An Automated Bandwidth Division for the LHCb Upgrade Trigger\", 2025)",
+     "quote": "typically between 0.5 and 1.5 MHz"
+    },
+    {
+     "source": "https://arxiv.org/abs/2502.09557 (LHCb, \"An Automated Bandwidth Division for the LHCb Upgrade Trigger\", 2025)",
+     "quote": "HLT1 runs on ∼ 500 GPUs"
+    },
+    {
+     "source": "https://arxiv.org/abs/2502.09557 (LHCb, \"An Automated Bandwidth Division for the LHCb Upgrade Trigger\", 2025)",
+     "quote": "approximately 10 GB/s is written to permanent offline storage."
+    }
+   ]
+  }
+ ],
+ "slider_marks": [
+  {
+   "value": 30,
+   "label": "LHCb"
+  },
+  {
+   "value": 364,
+   "label": "CMS"
+  },
+  {
+   "value": 400,
+   "label": "ATLAS"
+  }
+ ]
+}
