@@ -15,7 +15,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | algorithm | A finite list of exact steps from an input to an output. | [Lecture 3, slide 6](lectures/lecture_3.md); also Week 6 (2027), slide 6 |
 | Amdahl's law | The speed-up when only the share f of the work splits: 1 ÷ ((1 − f) + f ÷ cores). | Week 13 (2027), slide 40 |
 | analysis note | The internal document that records every step and check of an analysis before it is published. | Week 11 (2027), slide 45 |
-| analysis preservation | Keeping the data, code and environment of an analysis so it can be run again years later. | Week 12 (2027), slide 44 |
+| analysis preservation | Keeping the data, code and environment of an analysis so it can be run again years later. | Week 12 (2027), slide 45 |
 | anomaly | A temperature minus its baseline (reference period). | Week 12 (2027), slide 3 |
 | Anscombe's quartet | Four tables with the same means and line, told apart only by a plot. | [Lecture 7, slide 6](lectures/lecture_7.md) |
 | argument | What a program works on, such as a path; written after the options. | [Lecture 4, slide 13](lectures/lecture_4.md); also Week 3 (2027), slide 12 |
@@ -110,7 +110,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | data | Symbols written by a fixed rule that lets someone else read the information back. | [Lecture 2, slide 6](lectures/lecture_2.md) |
 | data checks | Completeness (a value in every cell, −999 counted as missing), validity (each value in its allowed range), uniqueness (every hour once), consistency (one row per hour), units. | [Lecture 8, slide 11](lectures/lecture_8.md) |
 | data lifecycle | The six stages data passes through: collect, store, clean, analyse, decide, share and archive. | [Lecture 2, slide 8](lectures/lecture_2.md) |
-| data plan | A document that says what data a project makes, where it is kept, and who may use it. | Week 12 (2027), slide 63 |
+| data plan | A document that says what data a project makes, where it is kept, and who may use it. | Week 12 (2027), slide 66 |
 | data-ink ratio | The ink that shows data ÷ all the ink of the figure. | [Lecture 7, slide 52](lectures/lecture_7.md) |
 | `data/processed/` | The folder of cleaned copies written by a script; safe to delete and rebuild. | [Lecture 1, slide 13](lectures/lecture_1.md) |
 | `data/raw/` | The folder of files as received, never edited; they cannot be made again. | [Lecture 1, slide 13](lectures/lecture_1.md); also [Lecture 2, slide 36](lectures/lecture_2.md) |
@@ -119,7 +119,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | degrees of freedom | The number of points minus the number of parameters fitted. | Week 10 (2027), slide 47 |
 | delete and rebuild | The reproducibility test: delete `data/processed/` and `results/`, rebuild both with one command. | [Lecture 1, slide 28](lectures/lecture_1.md) |
 | density | A bin's share divided by the bin width: share per unit of the value. | [Lecture 7, slide 35](lectures/lecture_7.md); also [Lecture 8, slide 39](lectures/lecture_8.md), Week 7 (2027), slide 16 |
-| dependency | What a step or a package needs before it can run. | Week 12 (2027), slide 21 |
+| dependency | What a step or a package needs before it can run. | Week 12 (2027), slide 22 |
 | derivative | The slope of a curve at one point: the secant's slope as the nudge h shrinks. | [Lecture 9, slide 35](lectures/lecture_9.md); also Week 10 (2027), slide 12 |
 | derived value | A value computed from others, such as a daily mean from 24 hourly values. | [Lecture 2, slide 26](lectures/lecture_2.md) |
 | detector | Layers around the collision point, each measuring a different property of the particles. | [Lecture 1, slide 58](lectures/lecture_1.md) |
@@ -139,7 +139,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | efficient work with data & files | Knowing which file is which: the one as received, never edited, apart from cleaned copies. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | encoding | The table from characters to bytes; UTF-8 is the usual one. | [Lecture 3, slide 36](lectures/lecture_3.md) |
 | environment | A folder with one Python and the packages installed for it; one per project. | [Lecture 4, slide 48](lectures/lecture_4.md); also [Lecture 5, slide 55](lectures/lecture_5.md), Week 4 (2027), slide 46 |
-| `environment.yml` | An environment written down: Python and its packages, to make it again on another computer. | [Lecture 1, slide 27](lectures/lecture_1.md); also [Lecture 4, slide 51](lectures/lecture_4.md), [Lecture 5, slide 56](lectures/lecture_5.md), Week 4 (2027), slide 49, Week 12 (2027), slide 38 |
+| `environment.yml` | An environment written down: Python and its packages, to make it again on another computer. | [Lecture 1, slide 27](lectures/lecture_1.md); also [Lecture 4, slide 51](lectures/lecture_4.md), [Lecture 5, slide 56](lectures/lecture_5.md), Week 4 (2027), slide 49, Week 12 (2027), slide 39 |
 | error bar | A line from value − ± to value + ±; for a count n, ± √n. | [Lecture 7, slide 11](lectures/lecture_7.md); also [Lecture 8, slide 57](lectures/lecture_8.md), [Lecture 9, slide 55](lectures/lecture_9.md), Week 7 (2027), slide 23 |
 | error propagation | A ± carried through a calculation: a factor scales it; for a difference, $\sigma_{x - y} = \sqrt{\sigma_x^2 + \sigma_y^2}$. | [Lecture 8, slide 80](lectures/lecture_8.md) |
 | exit status | The number a program ends with: 0 for success; $? holds the last one. | [Lecture 4, slide 63](lectures/lecture_4.md); also Week 3 (2027), slide 53, Week 12 (2027), slide 17 |
@@ -148,7 +148,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| FAIR | Findable, accessible, interoperable, reusable: four tests of published data. | Week 12 (2027), slide 46 |
+| FAIR | Findable, accessible, interoperable, reusable: four tests of published data. | Week 12 (2027), slide 47 |
 | false-alarm rate | The share of non-cases kept. | Week 8 (2027), slide 43 |
 | feature | A column a classifier reads. | Week 14 (2027), slide 6 |
 | Figure | The whole picture in Matplotlib; `fig, ax = plt.subplots()` makes it and one Axes. | [Lecture 7, slide 82](lectures/lecture_7.md) |
@@ -162,7 +162,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | `for` | Runs the block below it once for each item: `for t in temps:`. | [Lecture 5, slide 22](lectures/lecture_5.md) |
 | fork | A copy of someone else's repository under your own account, which you may push to. | [Lecture 6, slide 56](lectures/lecture_6.md); also Week 5 (2027), slide 39 |
 | FPGA | Field-programmable gate array: logic blocks wired by a loaded file into one computation. | [Lecture 9, slide 18](lectures/lecture_9.md); also Week 13 (2027), slide 12 |
-| fresh clone | A new copy of the repository with nothing made in it yet: the test of one command. | Week 12 (2027), slide 41 |
+| fresh clone | A new copy of the repository with nothing made in it yet: the test of one command. | Week 12 (2027), slide 42 |
 | function | Named steps that take their input in brackets and can hand a result back: len(year_1959) gives 12. def writes a new one. | [Lecture 5, slide 33](lectures/lecture_5.md); also Week 4 (2027), slide 12 |
 
 ## G
@@ -234,7 +234,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | kept share | The rows a cut keeps ÷ all rows. | Week 13 (2027), slide 22 |
 | key | A written rule that matches each number to a shade. | [Lecture 1, slide 31](lectures/lecture_1.md) |
-| known answer | The result a test expects, worked out by hand or from a trusted source. | Week 12 (2027), slide 29 |
+| known answer | The result a test expects, worked out by hand or from a trusted source. | Week 12 (2027), slide 30 |
 
 ## L
 
@@ -306,7 +306,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | option | A dash and a letter that tell a program how to work: -n 2. | [Lecture 4, slide 13](lectures/lecture_4.md); also Week 3 (2027), slide 12 |
 | order of magnitude | A factor of ten: 3.9 MB and 1.3 MB are the same order of magnitude. | Week 2 (2027), slide 56 |
 | ordinal | Categories with an order, such as grades from low to high: ranked, not averaged. | [Lecture 2, slide 22](lectures/lecture_2.md); also [Lecture 7, slide 27](lectures/lecture_7.md) |
-| out of date | A target older than one of its inputs: its step must run again. | [Lecture 9, slide 81](lectures/lecture_9.md); also Week 12 (2027), slide 19 |
+| out of date | A target older than one of its inputs: its step must run again. | [Lecture 9, slide 81](lectures/lecture_9.md); also Week 12 (2027), slide 20 |
 | outlier | A value far from the rest. | Week 8 (2027), slide 29 |
 | overfitting | Fitting the scatter: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 67](lectures/lecture_9.md); also Week 10 (2027), slide 55 |
 | overflow | A result too large for its bits: it wraps around with no error, 127 + 1 = −128 in 8 bits. | [Lecture 3, slide 29](lectures/lecture_3.md); also Week 2 (2027), slide 17 |
@@ -329,8 +329,8 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | path | Where a file is: folder names joined by /; absolute from the top, relative from the working directory. | [Lecture 4, slide 45](lectures/lecture_4.md); also Week 3 (2027), slide 14 |
 | percentile | The value a given share of the way along the sorted list. | [Lecture 8, slide 24](lectures/lecture_8.md); also Week 6 (2027), slide 49, Week 7 (2027), slide 48, Week 8 (2027), slide 30 |
 | permission | Who may read, write or run a file. | Week 2 (2027), slide 70 |
-| personal data | Data that can identify a person, directly or by joining with other data. | Week 12 (2027), slide 47 |
-| pin | A version written down exactly, so the same one is installed later. | Week 12 (2027), slide 38 |
+| personal data | Data that can identify a person, directly or by joining with other data. | Week 12 (2027), slide 48 |
+| pin | A version written down exactly, so the same one is installed later. | Week 12 (2027), slide 39 |
 | pipe | A \| B: the standard output of A is the standard input of B. | [Lecture 4, slide 24](lectures/lecture_4.md); also Week 3 (2027), slide 22 |
 | plain text | A file readable by eye that opens in any editor and any language. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | Poisson scatter | The scatter of a count about its expected value: ± √n. | Week 9 (2027), slide 13 |
@@ -346,7 +346,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | propagation | Carrying a ± through a calculation: a nudge of the input, and how far the output moves. | Week 9 (2027), slide 20 |
 | proportional ink | A shaded area grows in proportion to its value: a circle's area, not its radius. | [Lecture 7, slide 72](lectures/lecture_7.md) |
 | provenance | Where a file came from: who made it, from what, when. | [Lecture 2, slide 35](lectures/lecture_2.md); also Week 1 (2027), slide 47 |
-| pseudonymised | Names replaced by codes, with the key to them kept apart. | Week 12 (2027), slide 48 |
+| pseudonymised | Names replaced by codes, with the key to them kept apart. | Week 12 (2027), slide 67 |
 | pull | A miss in units of its uncertainty: (yᵢ − f(xᵢ)) ÷ σᵢ. | [Lecture 7, slide 13](lectures/lecture_7.md); also [Lecture 9, slide 58](lectures/lecture_9.md), Week 7 (2027), slide 26, Week 10 (2027), slide 42 |
 | pull (Git) | Fetches the remote's new commits and merges them into the working folder. | Week 5 (2027), slide 35 |
 | pull request | A request to take a branch into a repository, reviewed before it is merged. | [Lecture 6, slide 59](lectures/lecture_6.md); also Week 5 (2027), slide 40 |
@@ -385,7 +385,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | review | Reading a pull request's diff and saying what must change before it is merged. | Week 5 (2027), slide 41 |
 | `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | robust | The same data and a different method give the same result. | Week 12 (2027), slide 50 |
-| rule | One step written down: its input files, its output file and the command that makes it. | [Lecture 9, slide 83](lectures/lecture_9.md); also Week 12 (2027), slide 21 |
+| rule | One step written down: its input files, its output file and the command that makes it. | [Lecture 9, slide 83](lectures/lecture_9.md); also Week 12 (2027), slide 22 |
 | running total | A sum kept up to date: each turn of a loop adds one value to it. | Week 4 (2027), slide 21 |
 
 ## S
@@ -400,6 +400,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | script | A file of commands, run from the top with one command. | [Lecture 1, slide 11](lectures/lecture_1.md); also [Lecture 5, slide 6](lectures/lecture_5.md), Week 3 (2027), slide 51 |
 | secant | A line through two points of a curve: its slope is the rise ÷ the run. | Week 10 (2027), slide 12 |
 | secret | A password, key or token: never committed, since a commit is kept for good. | Week 5 (2027), slide 48 |
+| seed | The number a program's random draws start from: the same seed gives the same draws. | Week 12 (2027), slide 19 |
 | selection sort | A sort that finds the smallest value left and moves it to the front, again and again. | Week 6 (2027), slide 38 |
 | semantic versioning | Version numbers as major.minor.patch: major may break old code, minor adds functions, patch only fixes. | [Lecture 5, slide 53](lectures/lecture_5.md) |
 | separator | The character between the values of a row, such as `,` or `;`. | [Lecture 1, slide 12](lectures/lecture_1.md) |
@@ -450,10 +451,10 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | tail area (p-value) | The probability of a result at least this far out if there were no signal: the p-value. | Week 11 (2027), slide 21 |
 | tally | Each key once, with the number of lines that carry it. | Week 3 (2027), slide 36; also Week 6 (2027), slide 31, Week 7 (2027), slide 8 |
 | tangent | The line that touches a curve at one point, with the curve's slope there. | Week 10 (2027), slide 12 |
-| target | The file a rule makes. | Week 12 (2027), slide 21 |
+| target | The file a rule makes. | Week 12 (2027), slide 22 |
 | temperature | T in softmax: low picks the top word, high spreads the choice. | Week 14 (2027), slide 45 |
 | terminal | The window that shows text and passes what is typed to the shell. | [Lecture 3, slide 52](lectures/lecture_3.md); also Week 3 (2027), slide 9 |
-| test | A small program that runs a function on a known input and compares the result with the known answer. | Week 12 (2027), slide 25 |
+| test | A small program that runs a function on a known input and compares the result with the known answer. | Week 12 (2027), slide 26 |
 | test set | The rows kept apart to measure a classifier once it is trained. | Week 14 (2027), slide 27 |
 | text editor | A program that shows a file's characters and writes them back, nothing added. | [Lecture 2, slide 43](lectures/lecture_2.md) |
 | text format | A file whose bytes are characters: readable by eye, larger, slower to read. | Week 2 (2027), slide 26 |
@@ -463,7 +464,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | tier | A level of the grid: CERN's Tier 0, national Tier 1 centres, university Tier 2s. | Week 13 (2027), slide 53 |
 | time series | Each value at its date, a line between neighbours, so a change reads as a slope. | Week 7 (2027), slide 53 |
 | token | A piece of text a language model reads and writes: a word or part of one. | Week 14 (2027), slide 37 |
-| tolerance | How far two numbers may differ and still count as equal. | Week 12 (2027), slide 26 |
+| tolerance | How far two numbers may differ and still count as equal. | Week 12 (2027), slide 27 |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | Week 10 (2027), slide 38 |
 | traceback | Python's report of an error: the lines it was running, the last one first to read at the bottom. | Week 4 (2027), slide 26 |

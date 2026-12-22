@@ -110,7 +110,9 @@ function tex(src, st = { prev: 'start' }) {
         out += `<span class="fs-hat${lo}">${tex(arg)}</span>`
         st.prev = 'atom'
       } else if (name === 'text' || name === 'mathrm' || name === 'textrm' || name === 'operatorname') {
-        out += `<span class="fs-up">${esc(readArg())}</span>`
+        // a space at either end counts, as in LaTeX; °C inside the text is drawn as the unit
+        const words = esc(readArg()).replace(/^ | $/g, '&nbsp;').replace(/(?:&nbsp;| )?°([CF])/g, '<span class="fs-unit">°$1</span>')
+        out += `<span class="fs-up">${words}</span>`
         st.prev = 'atom'
       } else if (name === 'hl') {
         out += `<span class="fs-hl">${tex(readArg())}</span>`
