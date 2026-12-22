@@ -199,7 +199,7 @@ All (computed) unless marked.
 | Bytes per value (366 332 values) | text 10.7; text gzipped 4.8; float32 4.0; ROOT 3.5 |
 | Ratios | CSV ÷ ROOT 3.04; CSV ÷ gzip 2.25; the gzipped text (1 742 225) is larger than the float32 columns not compressed (1 465 328) |
 | The first mass as text | `1880.649`: bytes `31 38 38 30 2E 36 34 39`; `2E` = 2 × 16 + 14 = 46, the point |
-| The first mass as float32 | `44 EB 14 C5` = `01000100 11101011 00010100 11000101`; stored value 1880.6490478515625; step to the next float 0.000122 |
+| The first mass as float32 | `44 EB 14 C5` = `01000100 11101011 00010100 11000101`; stored value 1880.6490478515625; step to the next float 0.00012 |
 | The first mass in base 2 | 2¹⁰ = 1024 fits under 1880.649, 2¹¹ = 2048 does not; 1880.649 ÷ 1024 = 1.8365713; 1880.649 = 1.8365713 × 2¹⁰; the digits in binary `1.11010110001010011000101` |
 | The first row as four float32 | `44 EB 14 C5 45 3B 8F 41 39 D8 61 34 44 A2 65 5C` (16 bytes, the byte order of the ROOT file) |
 | 0.1 as float32 | `3D CC CC CD`; stored 0.100000001490116 (exactly 0.100000001490116119384765625): rounded up, because the 25th binary digit is 1. Cut off instead: `3D CC CC CC` = 0.099999994. Step 0.0000000075. As digits and power: 1.6 × 2⁻⁴ |
@@ -473,7 +473,7 @@ Caption: "Sign 1 bit, power 8 bits, digits 23 bits. The leading 1 is always
 Note. **Do:** opens on 1880.649, the number of slide 19: sign `0`, power
 `10001001` (read out as 10), digits `11010110001010011000101`; bytes
 `44 EB 14 C5` (the four bytes of slide 7); stored 1880.6490478515625, step
-to the next float 0.000122. Pick 0.1: stored 0.100000001490116, step
+to the next float 0.00012. Pick 0.1: stored 0.100000001490116, step
 0.0000000075. Pick −100.0: the sign square turns on; stored exactly. Type
 16777217: stored 16 777 216, step 2. **Ask:** before the three predicted
 presses (0.1: above or below?; −100.0: exact?; 16777217: what is stored?).
@@ -903,7 +903,7 @@ then three sums.
   to type a number; `reset`.
 - **Prints.** Typed; digits × 2^power; stored (15 significant digits); step
   to the next float. 1880.649 → `44 EB 14 C5`, 1.8365713 × 2¹⁰,
-  1880.6490478515625, 0.000122. 0.1 → `3D CC CC CD`, 1.6 × 2⁻⁴ (printed
+  1880.6490478515625, 0.00012. 0.1 → `3D CC CC CD`, 1.6 × 2⁻⁴ (printed
   with its meaning, "÷ 16"), 0.100000001490116, 0.0000000075. −100.0 →
   `C2 C8 00 00`, 1.5625 × 2⁶, exact. 16777217 → 16 777 216, step 2.
 - **Data.** None; the values come from the browser's own 32-bit floats
@@ -1066,7 +1066,7 @@ the 2026 deck. A credit on a slide writes the date as the style guide does
    1024 fits under 1880.649 and 2048 does not, so the power is 10; 1880.649 ÷ 1024 =
    1.8365713…, its binary digits rounded to 23 after the leading 1.
 3. "The Steps Between **Floats**" (L03 same title): near 1 the step is
-   0.00000012; near 1880.649, 0.000122; from 16 777 216 on, 2.
+   0.00000012; near 1880.649, 0.00012; from 16 777 216 on, 2.
 4. "Byte **Order**" (L03 same title): the ROOT file writes the first mass
    as `44 EB 14 C5`; this laptop's memory holds `C5 14 EB 44`.
 5. "The Four Columns Inside the ROOT **File**": a table of the compressed

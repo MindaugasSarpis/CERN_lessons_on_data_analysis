@@ -27,6 +27,9 @@ Writes, in lectures/content/data2027/:
 - p02_row.json          FetchExecute: the byte lengths of the first eight rows
 - p02_transistors.json  LogAxes: the nine chips, with their sources
 - p02_memory.json       MemoryScale: the levels, their times and sizes
+- p02_adder.json        GateAdder: the width, the three sums and what they give
+- p02_floats.json       FloatBits: the four numbers and what a float32 keeps
+- p02_seek.json         SeekRow: where rows 1, 8, 1000 and 91 583 start
 
     ~/micromamba/envs/figures/bin/python -I figures/src/data2027/p2_02_inside_a_computer.py
 
@@ -391,6 +394,11 @@ put("f32_0p1_cut_off_hex", " ".join(f"{c:02X}" for c in struct.pack(">f", trunc)
     "the float32 just below")
 put("f32_0p1_cut_off", format(trunc, ".8g"), "", "its value")
 put("f32_0p1_step", f32_step(0.1), "", "next float32 above minus stored")
+put("f32_0p1_below", format(trunc, ".15g"), "", "the float32 just below 0.1, 15 digits")
+put("f32_0p1_below_exact", "0.0999999940395355224609375", "", "13421772 / 2^27, written out (checked below)")
+assert Fraction(13421772, 2 ** 27) == Fraction(float(trunc))
+put("mass0_above", f"{float(nxt):.13f}".rstrip("0"), "", "the float32 just above the stored mass, exact decimal")
+assert Fraction(float(nxt)) == Fraction("1880.649169921875")
 put("f32_0p1_power", -4, "", "0.1 = 1.6 x 2^-4")
 put("binary_0p1_running_sums", [1 / 16, 1 / 16 + 1 / 32, 1 / 16 + 1 / 32 + 1 / 256,
                                 1 / 16 + 1 / 32 + 1 / 256 + 1 / 512], "",
@@ -437,6 +445,10 @@ put("signed_127_plus_1", 128 - 256, "", "10000000 read as signed")
 put("xor_table", [a ^ b for a in (0, 1) for b in (0, 1)], "", "00, 01, 10, 11")
 put("full_adder_1_1_1", f"{1 + 1 + 1:02b}", "", "carry, sum")
 put("ask_8bit_overflow_at_297", 297 - 256, "", "297 - 256")
+run_8bit = [v % 256 for v in run]
+put("toy_cpu_8bit_running_sums", run_8bit, "", "the running sums modulo 256: an 8-bit register")
+put("toy_cpu_8bit_final", 340 - 256, "", "340 - 256")
+assert run_8bit[-1] == 84 and run_8bit[6] == 41
 
 # ---------------------------------------------------------------- toy CPU
 
@@ -453,6 +465,28 @@ put("light_per_tick_cm", r(C / 3e9 * 100, 2), "cm", "c / 3 GHz; c from CODATA (b
 put("cells_first_masses", [str(col32["M"][i]) for i in range(4)], "MeV/c^2", "M of rows 1-4")
 put("cell_of_mass_1000", 999 * 4, "byte", "(1000 - 1) x 4")
 put("toy_cpu_cells", 8 + 8 + 1, "cells", "8 values, 8 ADD, 1 STOP")
+
+# ---------------------------------------------------------------- finding row n
+
+SEEK_ROWS = (1, 8, 1000, n_rows)
+starts = np.concatenate(([0], np.cumsum(row_bytes))) + len(header) + 1   # byte where row n starts
+seek = []
+for n in SEEK_ROWS:
+    before = int(starts[n - 1])
+    assert csv[before - 1:before] == b"\n" and csv.count(b"\n", 0, before) == n
+    assert csv[before:before + row_bytes[n - 1]] == rows[n - 1] + b"\n"
+    seek.append({"n": n, "bytes_before": before, "line_ends": csv.count(b"\n", 0, before),
+                 "row_bytes": row_bytes[n - 1], "mass": M_text[n - 1],
+                 "address": (n - 1) * 4})
+put("seek_bytes_before", {str(t["n"]): t["bytes_before"] for t in seek}, "bytes",
+    "bytes of D0_KPi.csv before data row n (header and its line end included)")
+put("seek_line_ends", {str(t["n"]): t["line_ends"] for t in seek}, "LF",
+    "line ends before data row n")
+put("seek_addresses", {str(t["n"]): t["address"] for t in seek}, "byte", "(n - 1) x 4")
+put("seek_bytes_after_last_start", len(csv) - seek[-1]["bytes_before"], "bytes",
+    "the file's size minus the start of its last row = the last row")
+assert seek[-1]["bytes_before"] + seek[-1]["row_bytes"] == len(csv)
+assert [t["bytes_before"] for t in seek] == [16, 313, 42858, 3926099]
 
 # ---------------------------------------------------------------- Python memory
 
@@ -538,7 +572,44 @@ put("human_seconds", {k: r(v, 1) for k, v in human.items()}, "s", "time x (1 s /
 put("human_ram_min", r(human["RAM"] / 60, 2), "min", "")
 put("human_ssd_days", r(human["SSD"] / 86400, 2), "days", "")
 put("human_disk_years", r(human["Hard disk"] / YEAR, 2), "years", "Julian years")
-put("human_network_years", r(46e-3 * K / YEAR, 2), "years", "46 ms x K")
+# Another computer: a round trip Vilnius-CERN. Not a level of memory, a link.
+# 46 ms is a measurement: `ping cern.ch` from Vilnius in 2026, the best of the
+# pings, from the lecturer's connection (lectures/workbook/parked/lectures/
+# lecture_15.md, "ping cern.ch gave 46 ms at best"). Two checks of its size:
+# a public series of pings Vilnius-Geneva (below), and the least time light
+# in glass needs for the distance.
+NET_S = 46e-3
+NET_SOURCE = ("`ping cern.ch` from Vilnius, 2026, the best of the pings, the lecturer's "
+              "connection (lectures/workbook/parked/lectures/lecture_15.md)")
+# WonderNetwork: 30 pings from Vilnius to Geneva every hour. The page of
+# 22 Dec 2026 lists 336 runs, 8 Dec 02:20 to 22 Dec 02:20: the run averages
+# have a median of 41.122 ms, the least 41.050 ms, the greatest 49.209 ms,
+# 329 of the 336 under 42 ms.
+NET_PUBLIC_URL = "https://wondernetwork.com/pings/Vilnius/Geneva"
+NET_PUBLIC_MS = 41.122
+VILNIUS, CERN = (54.69, 25.28), (46.23, 6.06)   # degrees north, east
+GLASS_KM_S = 200_000                            # light in a glass fibre, about 2/3 of c
+
+
+def great_circle_km(a, b, radius=6371.0):
+    (la1, lo1), (la2, lo2) = (tuple(math.radians(v) for v in p) for p in (a, b))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * radius * math.asin(math.sqrt(h))
+
+
+NET_KM = great_circle_km(VILNIUS, CERN)
+NET_FLOOR_MS = 2 * NET_KM / GLASS_KM_S * 1e3
+assert NET_FLOOR_MS < NET_PUBLIC_MS < NET_S * 1e3 < 2 * NET_PUBLIC_MS
+put("network_ping_ms", r(NET_S * 1e3, 0), "ms", "measured: " + NET_SOURCE)
+put("network_ping_public_ms", r(NET_PUBLIC_MS, 1), "ms", "published", source=NET_PUBLIC_URL,
+    quote="Table generated with the unix command line tool ping, executing 30 pings from "
+          "Vilnius to Geneva (336 hourly runs, 8 to 22 Dec 2026: the median of the run "
+          "averages 41.122 ms, least 41.050, greatest 49.209)", read="2026-12-22")
+put("network_great_circle_km", r(NET_KM, 0), "km",
+    "Vilnius 54.69 N 25.28 E to CERN 46.23 N 6.06 E, a sphere of radius 6371 km")
+put("network_floor_ms", r(NET_FLOOR_MS, 1), "ms",
+    "there and back along the great circle at 200 000 km/s (light in glass)")
+put("human_network_years", r(NET_S * K / YEAR, 2), "years", "46 ms x K")
 put("human_tape_120s_years", r(120 * K / YEAR, 0), "years", "120 s x K (the brief's 2 min)")
 put("human_tape_120s_seconds", f"{120 * K:.2e}", "s", "")
 put("tape_avg_tb", r(1e18 / 60_000 / 1e12, 2), "TB", "1 EB / 60 000 tapes")
@@ -739,14 +810,78 @@ dump("p2.json", {"_about": {
     "script": "figures/src/data2027/p2_02_inside_a_computer.py",
     "files": {"MasterclassData.root": ROOT_SHA, "D0_KPi.csv": CSV_SHA,
               "LH000026730.csv": GHCN_SHA}}, **N})
+# The stops of the rows slider: 1, 2, 5 in every power of ten to 10^9, and the table itself.
+row_stops = sorted({m * 10 ** k for k in range(9) for m in (1, 2, 5)} | {10 ** 9, n_rows})
+assert len(row_stops) == 29
 dump("p02_sizes.json", {
     "rows": n_rows, "bytes_per_row_text": row_bytes[0], "bytes_per_row_float32": 16,
     "csv_predicted": pred_text, "csv_measured": len(csv),
     "float32_predicted": pred_f32, "root_measured": len(root),
     "root_columns": cols_disk, "root_description": len(root) - cols_disk,
-    "csv_gzip_measured": len(gz), "memory_bytes": 16e9, "storage_bytes": 1e12})
-dump("p02_row.json", {"values": eight, "running_sums": run, "register_bits": 16,
+    "csv_gzip_measured": len(gz), "memory_bytes": 16e9, "storage_bytes": 1e12,
+    "row_stops": row_stops, "bytes_per_row_min": 1, "bytes_per_row_max": 64})
+dump("p02_row.json", {"values": eight, "running_sums": run, "running_sums_8bit": run_8bit,
+                      "register_bits": 16,
                       "source": "byte lengths of rows 1-8 of D0_KPi.csv, line end included"})
+
+# GateAdder: the component adds through its gates; "expect" is what the sums above gave.
+ADDER_SUMS = ((7, 1), (127, 1), (255, 1))
+dump("p02_adder.json", {
+    "width": 8,
+    "presets": [{"a": a, "b": b,
+                 "expect": dict(zip(("bits", "carry_out", "carries"), add_bits(a, b, 8)))}
+                for a, b in ADDER_SUMS],
+    "full_adder_1_1_1": N["full_adder_1_1_1"]["value"]})
+
+
+# FloatBits: the component reads the bits with the browser's own float32; "expect" is
+# what struct gives here.
+def f32_facts(text):
+    x = float(f32(float(text)))
+    u = int.from_bytes(struct.pack(">f", x), "big")
+    sign, mag = u >> 31, u & 0x7FFFFFFF
+    order = -mag if sign else mag                        # the floats in the order of their values
+    def at(o):
+        v = (0x80000000 | -o) if o < 0 else o
+        return struct.unpack(">f", v.to_bytes(4, "big"))[0]
+    exact = Fraction(x)
+    def dec(fr):                                         # an exact decimal, written out
+        fr = Fraction(fr)
+        neg, fr = fr < 0, abs(fr)
+        k = 0
+        while (fr * 10 ** k).denominator != 1:
+            k += 1
+        digits = str(int(fr * 10 ** k)).rjust(k + 1, "0")
+        out = digits[:len(digits) - k] + ("." + digits[len(digits) - k:] if k else "")
+        return ("-" if neg else "") + out
+    e = ((u >> 23) & 0xFF) - 127
+    return {"text": text, "hex": " ".join(f"{c:02X}" for c in struct.pack(">f", x)),
+            "bits": f"{u:032b}", "power": e,
+            "significand_times_2p23": (u & 0x7FFFFF) | 0x800000,
+            "stored": dec(exact), "step": dec(Fraction(2) ** (e - 23)),
+            "below": dec(at(order - 1)), "above": dec(at(order + 1))}
+
+
+FLOATS = [f32_facts(t) for t in ("1880.649", "0.1", "-100.0", "16777217")]
+assert FLOATS[0]["hex"] == N["mass0_float32_hex"]["value"]
+assert FLOATS[0]["stored"] == N["mass0_stored_decimal"]["value"]
+assert FLOATS[0]["above"] == N["mass0_above"]["value"]
+assert FLOATS[1]["hex"] == N["f32_0p1_hex"]["value"]
+assert FLOATS[1]["stored"] == N["f32_0p1_exact_decimal"]["value"]
+assert FLOATS[1]["below"] == N["f32_0p1_below_exact"]["value"]
+assert FLOATS[2]["hex"] == N["f32_m100_hex"]["value"] and FLOATS[2]["stored"] == "-100"
+assert FLOATS[3]["stored"] == "16777216" and FLOATS[3]["step"] == "2"
+dump("p02_floats.json", {
+    "presets": [f["text"] for f in FLOATS],
+    "note": "-100.0 is the file's mark for a decay time that is not known (49 rows)",
+    "expect": FLOATS})
+
+dump("p02_seek.json", {
+    "header_bytes": len(header) + 1, "first8_row_bytes": eight, "csv_bytes": len(csv),
+    "rows": n_rows, "mass_bytes": 4,
+    "first_masses": [str(col32["M"][i]) for i in range(4)],
+    "targets": seek,
+    "source": "D0_KPi.csv: where data rows 1, 8, 1000 and 91 583 start"})
 dump("p02_transistors.json", {
     # columns for LogAxes (x="year", y="transistors", labels="names"), as P10's planets
     "names": [n for n, *_ in CHIPS], "year": [y for _n, y, *_ in CHIPS],
@@ -757,9 +892,15 @@ dump("p02_transistors.json", {
 dump("p02_memory.json", {"levels": [
     {"name": n, "seconds": t, "bytes": b, "size_text": st} for n, t, b, st in LEVELS] + [
     {"name": "Tape", "seconds": 120, "bytes": 1e18, "size_text": "1 EB (CERN archive)",
+     "about": True,
      "note": "time to first byte: 'a few minutes' (CTA talk, 2022); 120 s is the brief's value"}],
-    "apart": {"name": "Another computer", "sub": "Vilnius–CERN and back", "seconds": 46e-3,
-              "note": "46 ms: the value of MemoryScale.vue; no source found"}})
+    "apart": {"name": "Another computer", "sub": "Vilnius–CERN and back", "seconds": NET_S,
+              "size_text": "holds nothing: a link", "about": True,
+              "source": NET_SOURCE,
+              "note": f"a link, not a level. Checks of the 46 ms: {NET_PUBLIC_URL} (30 pings "
+                      f"an hour, 8 to 22 Dec 2026) has a median of {NET_PUBLIC_MS:.1f} ms; "
+                      f"light in glass needs {NET_FLOOR_MS:.1f} ms for {NET_KM:.0f} km "
+                      "there and back"}})
 
 for k, v in N.items():
     if v["how"] != "published":

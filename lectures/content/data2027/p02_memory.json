@@ -35,6 +35,7 @@
    "seconds": 120,
    "bytes": 1e+18,
    "size_text": "1 EB (CERN archive)",
+   "about": true,
    "note": "time to first byte: 'a few minutes' (CTA talk, 2022); 120 s is the brief's value"
   }
  ],
@@ -42,6 +43,9 @@
   "name": "Another computer",
   "sub": "Vilnius–CERN and back",
   "seconds": 0.046,
-  "note": "46 ms: the value of MemoryScale.vue; no source found"
+  "size_text": "holds nothing: a link",
+  "about": true,
+  "source": "`ping cern.ch` from Vilnius, 2026, the best of the pings, the lecturer's connection (lectures/workbook/parked/lectures/lecture_15.md)",
+  "note": "a link, not a level. Checks of the 46 ms: https://wondernetwork.com/pings/Vilnius/Geneva (30 pings an hour, 8 to 22 Dec 2026) has a median of 41.1 ms; light in glass needs 16.5 ms for 1645 km there and back"
  }
 }
