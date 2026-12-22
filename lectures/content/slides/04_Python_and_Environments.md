@@ -223,13 +223,13 @@ print(highest - first)      # 116.63
 ```
 ````
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="card card-primary pad-compact mt-md">
 
 | | |
 |--|--|
 | `=` | works out the right side, then puts the name on it |
 | `#` | the rest of the line is for the reader |
-| `print(…)` | a **function**: named steps that take their input in brackets; these write it to the terminal |
+| `print(…)` | a **function**: named steps, their input in brackets. `print` writes its input to the terminal |
 
 </div>
 
@@ -505,9 +505,11 @@ class: demo
 
 <TraceLoop src="p4_co2" values="year_1959" unit="ppm" class="fig-fill mt-sm" />
 
+<div class="note-text mt-sm"><code>round(x, 2)</code>: a function of two inputs, a number and how many decimals to keep.</div>
+
 <!--
 **Do:** "step" twice, the room says each total first (315.58, then 632.07); then "run": the other ten turns, total 3791.78, count 12, printed `12 315.98`.
-**Say:** the two sheets of the room are two names; the computer keeps the total. The lit lines are the ones this turn ran. `round(x, 2)` keeps two decimals.
+**Say:** the two sheets of the room are two names; the computer keeps the total. The lit lines are the ones this turn ran. `round` keeps two decimals of the mean.
 **If asked:** unrounded, the second total prints 632.0699999999999: a float is rounded.
 (~3 min)
 -->
@@ -535,8 +537,6 @@ count = len(year_1959)      # 12
 mean = total / count        # about 315.98
 print(round(mean, 2))       # 315.98
 ```
-
-<div class="note-text mt-sm"><code>round(mean, 2)</code>: a function with two inputs, a number and how many decimals to keep.</div>
 
 </div>
 
@@ -784,31 +784,24 @@ hideInToc: true
 
 # Functions So Far: **Input** and Result
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="card card-primary pad-compact mt-md">
 
 | Call | Input | Result |
 |--|--|--|
-| `len(year_1959)` | a list | `12` |
-| `float("315.71")` | a text | `315.71` |
-| `int("1958")` | a text | `1958` |
-| `"1958,3".split(",")` | the text before the dot; where to cut | `['1958', '3']` |
-| `round(315.9817, 2)` | a number; how many decimals | `315.98` |
+| `len(year_1959)` | a list | <code v-click="1">12</code> |
+| `float("315.71")` | a text | <code v-click="1">315.71</code> |
+| `int("1958")` | a text | <code v-click="1">1958</code> |
+| `"1958,3".split(",")` | the text before the dot; where to cut | <code v-click="1">['1958', '3']</code> |
+| `round(315.9817, 2)` | a number; how many decimals | <code v-click="1">315.98</code> |
+| `yearly_mean(rows, 1959)` | the 825 rows; a year | <code v-click="2">315.9816666666667</code> |
 
 </div>
 
-<div v-click class="card card-primary pad-compact table-compact mt-sm">
-
-| Wanted | Input | Result |
-|--|--|--|
-| `yearly_mean(rows, 1959)` | the 825 rows; a year | `315.9816666666667` |
-
-</div>
-
-<div v-click class="note-text mt-sm">Python does not come with <code>yearly_mean</code>: we write it.</div>
+<div v-click="2" class="note-text mt-sm">Python does not come with <code>yearly_mean</code>: we write it.</div>
 
 <!--
-**Ask:** what goes in and what comes out, line by line? Cover the last column with a hand.
-**Say:** a function is known by its input and its result. The last row is the one this question needs: the rows and a year in, that year's mean out.
+**Ask:** what goes in and what comes out, line by line? The first click shows five results.
+**Say:** a function is known by its input and its result. The last row is the one this question needs: the rows and a year in, that year's mean out, on the second click.
 (~1.5 min)
 -->
 
@@ -1018,9 +1011,9 @@ class: fill
   195 \times 10 = 1950
 " />
 
-<div v-click>
+<div v-click="2">
 
-<FormulaSteps steps="
+<FormulaSteps at="3" steps="
   \text{1950s:} \; 10 + 12 = 22 \,\text{months}
   \text{2020s:} \; 6 \times 12 + 11 = 83 \,\text{months}
 " />
@@ -1031,12 +1024,12 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_decades.svg">
 
-<div class="note-text mt-sm">By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
+<div class="note-text mt-sm">Chats 1 and 2 printed this change too: 4.64 and 4.6 ppm. By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
 
 <!--
 **Say:** the machine's line, on one year: `1958 // 10` counts the whole tens, 195; times 10 it is 1950, the group's name. 2026 gives 2020.
-**Say:** on the click, the months: 10 of 1958 and 12 of 1959; six full years, 2020 to 2025, and 11 months of 2026.
-**Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months, and the two middles are 71 months apart, 5.9 years.
+**Say:** then the months, a line a click: 10 of 1958 and 12 of 1959; six full years, 2020 to 2025, and 11 months of 2026.
+**Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months. Half of 22 is 11 months to the end of 1959, half of 120 is 60 months into the 1960s: 11 + 60 = 71 months, 5.9 years.
 **If asked:** 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months, near the 8.64 of 1959 to 1969.
 (~2 min)
 -->
@@ -1288,7 +1281,7 @@ class: live
 
 <div v-click class="card card-primary pad-compact">
 
-## 💻 **zsh · Git Bash**
+## 💻 **zsh (Linux)**
 
 ```text
 (base) $ echo $PATH | tr ':' '\n'
@@ -1304,7 +1297,7 @@ python is …/bin/python
 
 <div v-click class="card card-primary pad-compact">
 
-## 💻 **zsh · Git Bash**
+## 💻 **zsh (Linux)**
 
 ```text
 (analysis) $ echo $PATH | tr ':' '\n'
@@ -1320,7 +1313,7 @@ python is …/envs/analysis/bin/python
 
 </div>
 
-<div class="note-text mt-sm"><code>PATH</code>: the folders the shell searches for a program, the first one first. <code>…</code>: the folder of Miniforge.</div>
+<div class="note-text mt-sm"><code>PATH</code>: the folders the shell searches, the first one first. <code>…</code>: Miniforge's folder. In Git Bash: <code>…/envs/analysis</code>, without <code>bin</code>.</div>
 
 <!--
 **Live:** in a terminal, `echo $PATH | tr ':' '\n'` and `type python`; then `conda activate analysis` and the same two lines: the prompt changes from `(base)` to `(analysis)`. The two cards on the clicks are the fallback.

@@ -103,7 +103,6 @@ const blocks = computed(() => {
 
 // the file a clicked frame names: a window of lines around its line
 const hasFiles = computed(() => Object.keys(tb.value?.files ?? {}).length > 0)
-// With a file window a line of 66 characters and its number fit the slide's width at 1.18 of the body size.
 const windowLines = computed(() => 2 * props.around + 1)
 const file = computed(() => {
   const f = sel.value?.frame
@@ -167,8 +166,10 @@ const readout = computed(() => parts.value.map((p) => ({
 /* 1.18 and 1.25: the theme's --font-size-lg and --font-size-xl, of the body size */
 .tbs-two { --slidev-code-font-size: calc(var(--card-text) * 1.18); --slidev-code-line-height: 24px; }
 .tbs-one { --slidev-code-font-size: calc(var(--card-text) * 1.25); --slidev-code-line-height: 29px; }
-/* line 9 of co2.py, 70 characters and its number, has to fit the slide's width */
-.tbs-file :deep(.cl) { padding-left: 0.1rem; padding-right: 0; }
+/* line 9 of co2.py, 70 characters and its number, has to fit the slide's width with room at its
+   end: the file window is set at 1.05, the theme's --font-size-md */
+.tbs-file { --slidev-code-font-size: calc(var(--card-text) * 1.05); }
+.tbs-file :deep(.cl) { padding-left: 0.1rem; padding-right: 0.4rem; }
 .tbs-file :deep(.cl-gutter) { flex-basis: 1.4rem; padding-right: 0.4rem; }
 .tbs-file :deep(.cl-text) { padding-right: 0; }
 /* the file window keeps its height before a frame is clicked, so nothing moves */

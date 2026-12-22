@@ -225,7 +225,7 @@ def _months_grid_years():
 def _decades():
     """The 825 months cut at 1960, 1970, …: a strip of eight groups, its two
     short ones in coral; under it the first two groups drawn larger, each mean
-    standing in the middle of its months, 71 months apart."""
+    standing in the middle of its months: half of 22 and half of 120, 71 months apart."""
     n, *_ = _counts()
     groups = {}
     for year, value in zip(YEAR.tolist(), AVERAGE.tolist()):
@@ -237,7 +237,7 @@ def _decades():
     change = _same(round(m60 - m50, 2), "co2.decade_rise_1950s_1960s")
     gap = _same(count[1950] / 2 + count[1960] / 2, "co2.decade_middles_1950s_1960s")
 
-    fig, ax = style.diagram(846, 232)
+    fig, ax = style.diagram(846, 236)
 
     def block(x, y, w, h, d, size, label=None):
         tone = style.C1 if count[d] == 120 else style.C2
@@ -268,13 +268,19 @@ def _decades():
         block(x, y1, w, h1, d, 16, f"{count[d]} months" if d == 1950 else f"1960s: {count[d]} months")
         xm[d] = x + w / 2
         x += w
-    y2 = y1 + h1 + 10
+    y2 = y1 + h1 + 14
     for d, mean in ((1950, m50), (1960, m60)):
         ax.plot([xm[d], xm[d]], [y1 + h1, y2 + 14], color=style.FG, lw=1.6 * style.PX_PT)
         ax.plot(xm[d], y1 + h1, "o", ms=7 * style.PX_PT, color=style.FG, zorder=5)
         style.dtext(ax, xm[d], y2 + 60, f"mean {mean:.3f} ppm", size=16, kind="bold", ha="center")
-    style.darrow(ax, (xm[1950] + 3, y2 + 14), (xm[1960] - 3, y2 + 14), tone=style.C2, both=True)
-    style.dtext(ax, (xm[1950] + xm[1960]) / 2, y2 + 38, f"{change:.2f} ppm over {gap:.0f} months, not 120",
+    # the gap in its two halves, met where the 1950s end: half of 22 months and half of 120
+    half = {d: count[d] / 2 for d in (1950, 1960)}
+    edge60 = xm[1950] + half[1950] * k
+    for a, b, d in ((xm[1950], edge60, 1950), (edge60, xm[1960], 1960)):
+        style.darrow(ax, (a + 3, y2 + 14), (b - 3, y2 + 14), tone=style.C2, both=True)
+        style.dtext(ax, (a + b) / 2, y2 + 8, f"{half[d]:.0f}", size=15, kind="bold", color=style.C2, ha="center")
+    ax.plot([edge60, edge60], [y1 + h1, y2 + 20], color=style.C2, lw=1.4 * style.PX_PT)
+    style.dtext(ax, (xm[1950] + xm[1960]) / 2, y2 + 38, f"{change:.2f} ppm over {half[1950]:.0f} + {half[1960]:.0f} = {gap:.0f} months",
                 size=16, kind="bold", color=style.C2, ha="center")
     style.save(fig, "viz_p04_decades")
 

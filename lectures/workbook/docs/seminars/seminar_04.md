@@ -346,12 +346,13 @@ $ python cycle.py
 The lecture's prompt asked live: "Python for the rise of CO2 per decade", with `co2_mm_mlo.csv` attached. The answer saved as `machine_rise.py` and run in `analysis`.
 
 On 21 December 2026, in three new chats of an assistant that runs Python,
-all three answers imported NumPy, two pandas as well. The first, run here:
+all three answers imported NumPy, two also pandas and Matplotlib. The
+first, run here:
 
 ```text
 $ python machine_rise.py co2_mm_mlo.csv
 Traceback (most recent call last):
-  File "/Users/smilte/co2-s04/machine_rise.py", line 2, in <module>
+  File "…/co2-s04/machine_rise.py", line 2, in <module>
     import numpy as np
 ModuleNotFoundError: No module named 'numpy'
 ```
@@ -396,8 +397,8 @@ $ conda env remove -n analysis-copy --yes
 **Ask the room:** what would `environment.yml` need for the machine's script to run?
 
 ??? note "Answer"
-    The packages it imports under `dependencies:`, such as `- numpy` and
-    `- pandas`, and the environment made again from the file.
+    The packages it imports under `dependencies:`, `- numpy`, `- pandas`
+    and `- matplotlib`, and the environment made again from the file.
 
 ### 9. Library card { #card }
 

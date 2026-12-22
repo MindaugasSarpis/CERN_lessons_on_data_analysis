@@ -260,8 +260,10 @@ months in each group (120 for a decade), and one year by hand (3791.78 ÷
 Why the short group matters (slide 38): the 22 months of the 1950s have the
 mean 315.643 ppm, the 120 of the 1960s 320.287 ppm, a change of 4.64 ppm. A
 mean stands in the middle of its months. The middle of March 1958 to
-December 1959 is 1 February 1959, that of the 1960s 1 January 1965: 71
-months, not the 120 of ten years. 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months;
+December 1959 is 1 February 1959, 22 ÷ 2 = 11 months before the end of
+1959; that of the 1960s is 1 January 1965, 120 ÷ 2 = 60 months after it:
+11 + 60 = 71 months, not the 120 of ten years. Chats 1 and 2 gave this
+change, 4.64 and 4.6 ppm, as the change of the decade means. 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months;
 by hand, from the yearly mean of 1959 to that of 1969, 8.64 ppm.
 
 ### Modules and environments (slides 39–53)
@@ -301,6 +303,7 @@ activate analysis` puts `envs/analysis/bin` in the place of `bin`; the rest
 of the list stays, and nothing is copied. `type python` then shows the
 environment's `python`. The two lists on slide 47 were recorded on Linux with
 zsh and conda 26.11.0 on 22 December 2026; `…` stands for Miniforge's folder.
+In Git Bash the environment's folder is `…/envs/analysis`, without `bin`.
 
 The machine's first script, run in `analysis`, stops at its second line with
 `ModuleNotFoundError: No module named 'numpy'`: it ran in the tool's own
