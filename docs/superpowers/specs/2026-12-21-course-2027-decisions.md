@@ -240,3 +240,12 @@ change. Newest at the bottom.
   Decided on the way: a table row that waits for its click hides its ruled line too, in
   the decks of 2027 only (`.course-2027`, set by `global-top.vue` when the deck has a
   `courseWeek`); visible text has curly quotes, code keeps straight ones.
+- **How the machine-check runs are named** (22 December 2026): "a chat assistant, new
+  chats" was wrong. The runs were sessions of Claude started by a coding tool and told to
+  answer as a chat assistant, on two models of different size. Slides, notes, pages and
+  seminars say so; `checks.md`, "How the runs were made", has the details. The entries
+  above that speak of chats mean these runs. They are not repeated the same way; before
+  teaching, a person repeats them in the chat tools of the room.
+- **Installs on macOS** (22 December 2026): Git comes with Apple's developer tools, by
+  `git --version` in Seminar 3; Miniforge by its own installer in Seminar 4; Homebrew is
+  optional. No install is left for home.
