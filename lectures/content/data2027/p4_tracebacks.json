@@ -1,0 +1,88 @@
+{
+ "about": "The two tracebacks of the demo TracebackSteps and the files they name; written by figures/src/data2027/p4_04_python_and_environments.py",
+ "1": {
+  "source": "recorded by this script: rise.py with the header test taken out of co2.py",
+  "text": "Traceback (most recent call last):\n  File \"…/rise.py\", line 3, in <module>\n    rows = co2.read_rows(\"co2_mm_mlo.csv\")\n  File \"…/co2.py\", line 9, in read_rows\n    rows.append([int(parts[0]), float(parts[3]), float(parts[6])])\n                 ~~~^^^^^^^^^^\nValueError: invalid literal for int() with base 10: 'year'",
+  "frames": [
+   {
+    "file": "rise.py",
+    "line": 3,
+    "func": "<module>",
+    "code": "rows = co2.read_rows(\"co2_mm_mlo.csv\")",
+    "rows": [
+     1,
+     2
+    ]
+   },
+   {
+    "file": "co2.py",
+    "line": 9,
+    "func": "read_rows",
+    "code": "rows.append([int(parts[0]), float(parts[3]), float(parts[6])])",
+    "rows": [
+     3,
+     5
+    ]
+   }
+  ],
+  "last": {
+   "type": "ValueError",
+   "message": "invalid literal for int() with base 10: 'year'",
+   "row": 6
+  },
+  "files": {
+   "rise.py": [
+    "import co2",
+    "",
+    "rows = co2.read_rows(\"co2_mm_mlo.csv\")",
+    "first = co2.yearly_mean(rows, 1969) - co2.yearly_mean(rows, 1959)",
+    "last = co2.yearly_mean(rows, 2025) - co2.yearly_mean(rows, 2015)",
+    "print(len(rows), round(first, 2), round(last, 2))"
+   ],
+   "co2.py": [
+    "# co2.py: read NOAA's monthly CO2 file",
+    "",
+    "def read_rows(path):",
+    "    rows = []",
+    "    for line in open(path):",
+    "        if line.startswith(\"#\"):",
+    "            continue",
+    "        parts = line.split(\",\")",
+    "        rows.append([int(parts[0]), float(parts[3]), float(parts[6])])",
+    "    return rows",
+    "",
+    "",
+    "def yearly_mean(rows, year):",
+    "    total = 0.0",
+    "    count = 0",
+    "    for row in rows:",
+    "        if row[0] == year:",
+    "            total = total + row[1]",
+    "            count = count + 1",
+    "    return total / count"
+   ]
+  }
+ },
+ "2": {
+  "source": "lectures/workbook/docs/seminars/seminar_04.md, section 7",
+  "text": "Traceback (most recent call last):\n  File \"…/machine_rise.py\", line 2, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'",
+  "frames": [
+   {
+    "file": "machine_rise.py",
+    "line": 2,
+    "func": "<module>",
+    "code": "import numpy as np",
+    "rows": [
+     1,
+     2
+    ]
+   }
+  ],
+  "last": {
+   "type": "ModuleNotFoundError",
+   "message": "No module named 'numpy'",
+   "row": 3
+  },
+  "files": {}
+ }
+}

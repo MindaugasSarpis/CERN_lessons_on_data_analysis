@@ -23,7 +23,10 @@ What it does, in order:
    with the address opened on CHECKED_ON and the line quoted from it.
 5. Writes lectures/content/data2027/p4.json (name -> value, unit, how,
    source, status, quote, brief, agrees), the demo table
-   lectures/content/data2027/p4_co2.json, and docs/research/2027/P4-numbers.md.
+   lectures/content/data2027/p4_co2.json, the two tracebacks of the demo
+   TracebackSteps with the files they name,
+   lectures/content/data2027/p4_tracebacks.json, and
+   docs/research/2027/P4-numbers.md.
 
 Deterministic: no clock is read; two runs on the same cache write
 byte-identical files.
@@ -48,6 +51,8 @@ CACHE = Path(os.environ.get("P4_CACHE", Path.home() / "claude_sessions/data-cach
 OUT_DIR = ROOT_DIR / "lectures/content/data2027"
 JSON_OUT = OUT_DIR / "p4.json"
 TABLE_OUT = OUT_DIR / "p4_co2.json"
+TRACEBACKS_OUT = OUT_DIR / "p4_tracebacks.json"
+SEMINAR_PAGE = ROOT_DIR / "lectures/workbook/docs/seminars/seminar_04.md"
 MD_OUT = ROOT_DIR / "docs/research/2027/P4-numbers.md"
 CHECKED_ON = "2026-12-21"
 UA = "course-data-script/1.0 (Python urllib)"
@@ -279,6 +284,7 @@ def exit_folder(co2_path: Path):
         assert rc != 0
         tb = err.replace(str(d.resolve()), "…").replace(str(d), "…").rstrip("\n")
         res["traceback_case1"] = tb
+        res["co2_py_broken"] = broken
         res["co2_py_append_line_broken"] = broken.splitlines().index(
             '        rows.append([int(parts[0]), float(parts[3]), float(parts[6])])') + 1
         # a year the file does not have
@@ -591,9 +597,38 @@ def co2_numbers(path: Path):
     put("co2.calendar", f"{m58} + {len(full)} × 12 + {m26} = {m58 + len(full) * 12 + m26}", "text",
         "months of 1958, full years, months of 2026", brief="10 + 67 × 12 + 10 = 824")
     # six decades
-    six = [r2(ylmean[y + 10] - ylmean[y]) for y in range(1959, 2010, 10)]
-    put("co2.rise_six_decades", six, "ppm", "yearly mean y+10 - y for y = 1959, 1969, ..., 2009",
+    # Two conventions, both kept. The deck subtracts the printed (two-decimal) yearly means, so
+    # that every line checks by hand (slide 33: 324.62 − 315.98 = 8.64); the unrounded means give
+    # a value 0.01 away for some start years (1969: 12.21).
+    y2 = {y: r2(ylmean[y]) for y in sorted(full)}
+    six = [r2(y2[y + 10] - y2[y]) for y in range(1959, 2010, 10)]
+    put("co2.rise_six_decades", six, "ppm",
+        "two-decimal yearly mean of y+10 minus that of y, for y = 1959, 1969, ..., 2009 (slide 56)",
         brief=[8.64, 12.21, 16.37, 15.33, 19.10, 24.01])
+    put("co2.rise_six_decades_unrounded_means", [r2(ylmean[y + 10] - ylmean[y]) for y in range(1959, 2010, 10)],
+        "ppm", "the same from the unrounded yearly means, rounded to 2 at the end")
+    # the demo RiseStep (slide 31): a step of n years from a start year, on the two-decimal means
+    starts = [y for y in sorted(y2) if y + 10 in y2]
+    rise10 = {y: r2(y2[y + 10] - y2[y]) for y in starts}
+    put("co2.rise10_by_start", {str(y): rise10[y] for y in starts}, "ppm",
+        f"two-decimal yearly mean of y+10 minus that of y, for the {len(starts)} start years "
+        f"{starts[0]} to {starts[-1]}")
+    put("co2.rise10_starts", len(starts), "start years", "start years with a full year ten years later")
+    lo10 = min(starts, key=lambda y: rise10[y])
+    hi10 = max(starts, key=lambda y: rise10[y])
+    put("co2.rise10_lowest", [lo10, rise10[lo10]], "[start year, ppm]", "the smallest ten-year rise")
+    put("co2.rise10_highest", [hi10, rise10[hi10]], "[start year, ppm]", "the largest ten-year rise")
+    put("co2.rise10_differs_from_unrounded", sum(1 for y in starts if rise10[y] != r2(ylmean[y + 10] - ylmean[y])),
+        "start years", "ten-year rises that differ by 0.01 between the two conventions")
+    for y in (1979, 1987, 1991, 1997, 2016):
+        put(f"co2.yearly_mean.{y}", y2[y], "ppm", f"loop mean of the 12 months of {y}")
+    put("co2.rise_1987_1997", r2(y2[1997] - y2[1987]), "ppm", "two-decimal yearly means, 1997 - 1987")
+    put("co2.rise_1959_1979", r2(y2[1979] - y2[1959]), "ppm", "two-decimal yearly means, 1979 - 1959 (20 years)")
+    put("co2.rise_1959_1960", r2(y2[1960] - y2[1959]), "ppm", "two-decimal yearly means, 1960 - 1959 (1 year)")
+    put("co2.rise_2015_2016", r2(y2[2016] - y2[2015]), "ppm",
+        "two-decimal yearly means, 2016 - 2015 (RiseStep: years at 1, from at 2015)")
+    put("co2.rise_1991_2025", r2(y2[2025] - y2[1991]), "ppm",
+        "two-decimal yearly means, 2025 - 1991 (RiseStep: years at 34, from held at 1991)")
     # machine check, expected failures 3 and 4
     dec = {}
     for r in rows:
@@ -711,6 +746,10 @@ def python_numbers():
     put("py.module_not_found_pandas", last_line(err), "error",
         "slide 46 expected case: `import pandas as pd` run with -I -S (no site-packages: an environment "
         "without the package)", source="local run", brief="ModuleNotFoundError: No module named 'pandas'")
+    out, err, rc = run_py("import numpy as np", flags=("-I", "-S"))
+    put("py.module_not_found_numpy", last_line(err), "error",
+        "slide 46: `import numpy as np` run with -I -S (no site-packages: an environment without the package)",
+        source="local run")
     out, err, rc = run_py("import uproot", flags=("-I", "-S"))
     put("py.module_not_found_uproot", last_line(err), "error",
         "slide 46 fallback and quick check 48: `import uproot` with -I -S", source="local run",
@@ -742,6 +781,7 @@ def exit_numbers(co2_path: Path):
               "ValueError: invalid literal for int() with base 10: 'year'")
     put("run.traceback_case1_line", res["co2_py_append_line_broken"], "line number",
         "line of rows.append in co2.py without the header test", source="local run", brief=9)
+    tracebacks = traceback_numbers(res)
     put("run.missing_year", res["missing_year_error"], "error", "co2.yearly_mean(rows, 1950)", source="local run",
         brief="ZeroDivisionError", agrees=res["missing_year_error"].startswith("ZeroDivisionError"))
     put("run.s25", res["s25"], "output", "slide 25: lines counted", source="local run", brief="865")
@@ -760,6 +800,66 @@ def exit_numbers(co2_path: Path):
         "pd.read_csv('co2_mm_mlo.csv') without comment='#' (machine check, expected failure 2)", source="local run",
         brief="pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in line 8, saw 2",
         agrees=res["pandas_error"].endswith("Error tokenizing data. C error: Expected 1 fields in line 8, saw 2"))
+    return tracebacks
+
+
+# ------------------------------------------------------------------ the two tracebacks (TracebackSteps)
+FRAME = re.compile(r'^  File "(?:…/)?([^"]+)", line (\d+), in (.+)$')
+
+
+def traceback_record(text: str, files: dict[str, list[str]], source: str) -> dict:
+    """A traceback as the demo reads it: its text, its frames (the file, the line, the function,
+    the quoted code and the rows of the text that belong to the frame, counted from 0), its last
+    line cut at the first ": ", and the files it names (line by line; empty when not recorded)."""
+    lines = text.split("\n")
+    frames = []
+    for i, l in enumerate(lines):
+        m = FRAME.match(l)
+        if m:
+            frames.append({"file": m[1], "line": int(m[2]), "func": m[3], "code": lines[i + 1].strip(),
+                           "rows": [i, i + 1]})
+    if not frames or not lines[0].startswith("Traceback"):
+        raise SystemExit(f"not a traceback:\n{text}")
+    for j, f in enumerate(frames):
+        f["rows"][1] = frames[j + 1]["rows"][0] - 1 if j + 1 < len(frames) else len(lines) - 2
+        if f["file"] in files and files[f["file"]][f["line"] - 1].strip() != f["code"]:
+            raise SystemExit(f"{f['file']} line {f['line']} is not the line the traceback quotes")
+    kind, sep, message = lines[-1].partition(": ")
+    if not sep:
+        raise SystemExit(f"no error message in {lines[-1]!r}")
+    return {"source": source, "text": text, "frames": frames,
+            "last": {"type": kind, "message": message, "row": len(lines) - 1}, "files": files}
+
+
+def seminar_traceback() -> str:
+    """The run of the machine's script that the seminar page records (section 7), the folder cut
+    to …. The script itself is not in the repository, so the text is taken from the page."""
+    page = SEMINAR_PAGE.read_text(encoding="utf-8").split("\n")
+    k = next(i for i, l in enumerate(page) if l.startswith("$ python machine_rise.py"))
+    end = next(i for i in range(k, len(page)) if page[i].startswith("```"))
+    text = "\n".join(page[k + 1:end])
+    return re.sub(r'File "[^"]*/([^"/]+)"', r'File "…/\1"', text)
+
+
+def traceback_numbers(res: dict) -> dict:
+    case1 = traceback_record(res["traceback_case1"],
+                             {"rise.py": RISE_PY.splitlines(), "co2.py": res["co2_py_broken"].splitlines()},
+                             "recorded by this script: rise.py with the header test taken out of co2.py")
+    text2 = seminar_traceback()
+    put("run.traceback_case2", text2, "text",
+        "the machine's script run in the environment analysis (slide 46), as recorded on the seminar page, "
+        "section 7; folder cut to …", source="lectures/workbook/docs/seminars/seminar_04.md", status="recorded")
+    case2 = traceback_record(text2, {}, "lectures/workbook/docs/seminars/seminar_04.md, section 7")
+    want = NUMBERS["py.module_not_found_numpy"]["value"]
+    got = f"{case2['last']['type']}: {case2['last']['message']}"
+    if got != want:
+        raise SystemExit(f"the seminar page's last line {got!r} is not this Python's {want!r}")
+    put("run.traceback_case2_line", case2["frames"][-1]["line"], "line number",
+        "the line of machine_rise.py the frame names", source="lectures/workbook/docs/seminars/seminar_04.md",
+        status="recorded")
+    return {"about": "The two tracebacks of the demo TracebackSteps and the files they name; written by "
+                     "figures/src/data2027/p4_04_python_and_environments.py",
+            "1": case1, "2": case2}
 
 
 # ------------------------------------------------------------------ sea ice and CH4
@@ -994,11 +1094,13 @@ def write_md():
     L.append("")
     L.append(f"Checked {CHECKED_ON}. Written by `figures/src/data2027/p4_04_python_and_environments.py` "
              "(run with `~/micromamba/envs/figures/bin/python -I`); the same numbers are in "
-             "`lectures/content/data2027/p4.json`, the demo table in `lectures/content/data2027/p4_co2.json`. "
+             "`lectures/content/data2027/p4.json`, the demo table in `lectures/content/data2027/p4_co2.json`, the "
+             "tracebacks of the demo in `lectures/content/data2027/p4_tracebacks.json`. "
              "Do not edit by hand: rerun the script.")
     L.append("")
     L.append("Status: `computed` = from the cached file or a run of the code in this session's Python; "
              "`published` = from the page named, opened today, with the line quoted in the JSON; "
+             "`recorded` = copied by the script from a run written down in the repository (the file named); "
              "`UNVERIFIED` = the source did not answer or does not state it (reason in the JSON's `quote`).")
     L.append("")
     L.append("## Data sets")
@@ -1069,6 +1171,10 @@ def annotate():
                                     "first edition's preface, no year.")
     NOTES["pub.hgnc_renamed"] = ("UNVERIFIED: 27 comes only from The Verge's search snippet ('some 27'); the article "
                                  "could not be opened and HGNC's paper was not read.")
+    if not NUMBERS["co2.rise_six_decades"]["agrees"]:
+        NOTES["co2.rise_six_decades"] = ("the brief subtracted the unrounded means (12.21 from 1969); the deck subtracts "
+                                         "the printed two-decimal means, 336.84 − 324.62 = 12.22 "
+                                         "(`co2.rise_six_decades_unrounded_means` keeps the other).")
     NOTES["ch4.first_last"] = "the brief gives no last month; here the last row is " + str(NUMBERS["ch4.first_last"]["value"][1])
     GENERAL_NOTES.extend([
         "Reinhart-Rogoff: the brief's row puts \"2.2%, not −0.1%\" beside \"a mean over rows 30 to 44 instead of 30 "
@@ -1097,7 +1203,7 @@ def main() -> int:
     paths = fetch_all()
     rows, table = co2_numbers(paths["co2_mm_mlo"])
     python_numbers()
-    exit_numbers(paths["co2_mm_mlo"])
+    tracebacks = exit_numbers(paths["co2_mm_mlo"])
     seaice_numbers(paths["n_12_extent"])
     ch4_numbers(paths["ch4_mm_gl"])
     published_numbers()
@@ -1111,12 +1217,13 @@ def main() -> int:
                                     for k, v in SOURCES.items()}}}
     JSON_OUT.write_text(json.dumps({**about, **NUMBERS}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     TABLE_OUT.write_text(json.dumps(table, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    TRACEBACKS_OUT.write_text(json.dumps(tracebacks, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     write_md()
     bad = [k for k, e in NUMBERS.items() if "brief" in e and not e["agrees"]]
     print(f"{len(NUMBERS)} numbers; {len(bad)} differ from the brief or are unverified:")
     for k in bad:
         print(f"  {k}: here {NUMBERS[k]['value']!r}, brief {NUMBERS[k]['brief']!r}")
-    for p in (JSON_OUT, TABLE_OUT, MD_OUT):
+    for p in (JSON_OUT, TABLE_OUT, TRACEBACKS_OUT, MD_OUT):
         print(f"{p.relative_to(ROOT_DIR)}: {p.stat().st_size} bytes")
     return 0
 

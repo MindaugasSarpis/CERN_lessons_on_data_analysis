@@ -501,8 +501,8 @@ class: demo
 <TraceLoop src="p4_co2" values="year_1959" unit="ppm" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "step" through two turns (315.58, then 632.07), then "run": 3791.78, count 12, 315.98.
-**Say:** the two sheets of the room are two names; the computer keeps the total. `round(x, 2)` keeps two decimals.
+**Do:** "step" twice, the room says each total first (315.58, then 632.07); then "run": the other ten turns, total 3791.78, count 12, printed `12 315.98`.
+**Say:** the two sheets of the room are two names; the computer keeps the total. The lit lines are the ones this turn ran. `round(x, 2)` keeps two decimals.
 **If asked:** unrounded, the second total prints 632.0699999999999: a float is rounded.
 (~3 min)
 -->
@@ -585,11 +585,11 @@ class: demo
 
 # The Mean of `sdev` With and **Without** the `if`
 
-<TraceLoop src="p4_co2" values="sdev_1974" unit="ppm" with-if class="fig-fill mt-sm" />
+<TraceLoop src="p4_co2" values="sdev_1974" name="cells" unit="ppm" with-if class="fig-fill mt-sm" />
 
 <!--
-**Do:** "run" with the switch off: `12 -3.11` (total −37.32). Turn it on and step to the first mark; point at `continue`: the two lines below it are skipped. "Run": `8 0.33` (total 2.64).
-**Say:** the sheet's two formulas, with the rule visible.
+**Do:** "run" with the switch off: total −37.32, printed `12 −3.11`. Press "with the if": two lines enter the loop and the trace starts again. "step" once: the first item is a mark, `continue` is lit, the two lines below it are dim and the table gains no row. "run": total 2.64, count 8, printed `8 0.33`.
+**Say:** the sheet's two formulas, with the rule visible. Python prints the minus as a hyphen, `12 -3.11`.
 (~3 min)
 -->
 
@@ -821,16 +821,20 @@ print(round(yearly_mean(rows, 2025), 2))   # 427.35
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
-# Yearly Means, 1959–2025, with Two Ten-Year **Steps**
+# A Ten-Year Step Along the Yearly **Means**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p04_co2_rate.svg">
+<div class="note-text">67 yearly means, 1959–2025. The step: the mean ten years later minus the mean of the start year.</div>
+
+<RiseStep src="p4_co2" :from="1959" :years="10" unit="ppm" y-label="yearly mean CO₂ (ppm)" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the same width, three times the height: 8.64 ppm in the ten years from 1959, 26.34 ppm in the ten years to 2025.
-(~1.5 min)
+**Do:** drag "from" 1959 → 1987 → 2015: +8.64, +14.57, +26.34 ppm; the first and the last are the smallest and the largest of the 57 start years. Press "1959", widen "years" from 10 to 20: +20.86 ppm.
+**Ask:** +20.86 ppm in 20 years from 1959, or +26.34 ppm in 10 years from 2015: which climbs faster?
+**Say:** the same width, three times the height: 8.64 against 26.34. A wider step rises more, so two steps are compared by the rise over the time it took.
+(~3 min)
 -->
 
 ---
@@ -1109,10 +1113,10 @@ class: demo
 
 # A Traceback Through Two Files, Read from the Last Line **Up**
 
-<TracebackSteps case="1" class="fig-fill mt-sm" />
+<TracebackSteps src="p4_tracebacks" case="1" class="fig-fill mt-sm" />
 
 <!--
-**Do:** click the last line (what: `ValueError` on `'year'`), the frame above it (where: `co2.py`, line 9, the line with `int`), the frame above that (called from: `rise.py`, line 3).
+**Do:** click the last line (what: `ValueError` on `'year'`), the frame above it (where: `co2.py`, line 9; lines 7 to 11 of the file appear, the line with `int` lit), the frame above that (called from: `rise.py`, line 3, in its lines 1 to 5).
 **Say:** the header test was taken out of `co2.py`. The error is in the module; the script that called it is named one frame up.
 (~3 min)
 -->
@@ -1229,10 +1233,10 @@ class: demo
 
 # The Machine's **Script** in `analysis`: `ModuleNotFoundError`
 
-<TracebackSteps case="2" class="fig-fill mt-sm" />
+<TracebackSteps src="p4_tracebacks" case="2" class="fig-fill mt-sm" />
 
 <!--
-**Do:** click the last line (what: `No module named 'numpy'`), then the frame (where: line 2, the `import`).
+**Do:** click the last line (what: `ModuleNotFoundError: No module named 'numpy'`), then the frame (where: `machine_rise.py`, line 2, the `import`).
 **Ask:** what has to change, the script or the environment?
 **Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy.
 (~3 min)
@@ -1403,10 +1407,10 @@ class: demo
 
 <div class="note-text">Each point: the mean of that month and the months before it. At 1 month the line falls in 306 of 824 months; at 12 in 8.</div>
 
-<SmoothingWindow src="p4_co2" unit="ppm" step="month" mode="trailing" :window="1" class="fig-fill mt-sm" />
+<SmoothingWindow src="p4_co2" unit="ppm" step="month" mode="trailing" :window="1" zoom-from="2016-01" y-label="CO₂ (ppm)" instruction="Slide to 12 months." class="fig-fill mt-sm" />
 
 <!--
-**Do:** "2016–2026", slide from 1 to 12: the zigzag goes; "whole record": the rise stays. The 12-month line runs from 315.37 to 429.09 ppm.
+**Do:** "2016–2026", slide from 1 to 12: the zigzag goes (falls in 306 of 824 months at 1, in 8 of 813 at 12); "whole record": the rise stays. The 12-month line runs from 315.37 to 429.09 ppm.
 **Say:** the yearly cycle is 4.96 ppm in 1959 and 6.14 ppm in 2025.
 -->
 
@@ -1455,7 +1459,7 @@ hideInToc: true
 
 | From | 1959 | 1969 | 1979 | 1989 | 1999 | 2009 |
 |--|--|--|--|--|--|--|
-| Rise in ten years (ppm) | 8.64 | 12.21 | 16.37 | 15.33 | 19.10 | 24.01 |
+| Rise in ten years (ppm) | 8.64 | 12.22 | 16.37 | 15.33 | 19.10 | 24.01 |
 
 </div>
 
