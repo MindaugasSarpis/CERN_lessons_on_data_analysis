@@ -109,6 +109,10 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `root.pr.title` | [core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow |  | https://api.github.com/repos/root-project/root/pulls/24588 | pulls/24588, title | [core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow | yes |
 | `root.pr.from` | nusense:rhatcher/fix_year_2038 |  | https://api.github.com/repos/root-project/root/pulls/24588 | head.label | nusense:rhatcher/fix_year_2038 | yes |
 | `root.pr.into` | root-project:master |  | https://api.github.com/repos/root-project/root/pulls/24588 | base | root-project:master | yes |
+| `root.pr.into_repo` | root-project/root |  | https://api.github.com/repos/root-project/root/pulls/24588 | base.repo.full_name |  | – |
+| `root.pr.into_branch` | master |  | https://api.github.com/repos/root-project/root/pulls/24588 | base.ref |  | – |
+| `root.pr.from_repo` | nusense/root |  | https://api.github.com/repos/root-project/root/pulls/24588 | head.repo.full_name |  | – |
+| `root.pr.from_branch` | rhatcher/fix_year_2038 |  | https://api.github.com/repos/root-project/root/pulls/24588 | head.ref |  | – |
 | `root.pr.opened_by` | nusense |  | https://api.github.com/repos/root-project/root/pulls/24588 | user.login |  | – |
 | `root.pr.created_utc` | 2026-12-11T21:22:40Z | UTC | https://api.github.com/repos/root-project/root/pulls/24588 | created_at | 2026-12-11 21:22 | yes |
 | `root.pr.merged_utc` | 2026-12-15T10:12:28Z | UTC | https://api.github.com/repos/root-project/root/pulls/24588 | merged_at | 2026-12-15 10:12 | yes |
@@ -206,6 +210,7 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `practice.out.places_after_restore` |  |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
 | `practice.out.places_after_restore_long` | On branch main ⏎ nothing to commit, working tree clean |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
 | `practice.out.places_both` | MM README.md |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
+| `practice.out.places_both_long` | On branch main ⏎ Changes to be committed: ⏎   (use "git restore --staged <file>..." to unstage) ⏎ 	modified:   README.md ⏎  ⏎ Changes not staged for commit: … |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
 | `practice.out.places_edited` |  M README.md |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
 | `practice.out.places_edited_long` | On branch main ⏎ Changes not staged for commit: ⏎   (use "git add <file>..." to update what will be committed) ⏎   (use "git restore <file>..." to discard ch… |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
 | `practice.out.places_pending_stat` |  README.md \| 2 ++ ⏎  1 file changed, 2 insertions(+) |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
@@ -246,6 +251,15 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `practice.out.status_conflict` | UU README.md |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
 | `practice.out.status_untracked` | ?? README.md ⏎ ?? data/ ⏎ ?? scripts/ |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
 | `practice.out.tomas_clone` | Cloning into 'co2-2024'... ⏎ done. |  | replay of the story of brief 1.1 B with Git 2.56.1, two folders | Git's or Python's output, temp path written as the brief's |  | – |
+| `practice.places.versions` | [{"label": "v1", "lines": 8, "last_line": "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`."}, {"label": "v2", "lines": 12, "last_line": "Mean of… | [label, lines, last line] | replay of the story of brief 1.1 B with Git 2.56.1, two folders | README.md read from the working folder after each edit of the replay |  | – |
+| `practice.places.laptop` | [[null, "v2", "v1", ["aad8806", "f89c96f"], " M README.md"], ["add", "v2", "v2", ["aad8806", "f89c96f"], "M  README.md"], ["edit", "v3", "v2", ["aad8806", "f… | [step, working folder, staging area, commits, git status --short] | replay of the story of brief 1.1 B with Git 2.56.1, two folders | the folder, git show :README.md, git log and git status after each step (GitPlaces, slide 19) |  | – |
+| `practice.places.github` | [[null, []], ["push", ["aad8806", "f89c96f", "2e63716"]]] | [step, commits on the remote] | replay of the story of brief 1.1 B with Git 2.56.1, two folders | git log in the bare remote before and after the first push (GitPlaces) |  | – |
+| `practice.commits` | [["aad8806", [], "Smiltė", "10:00", null], ["f89c96f", ["aad8806"], "Smiltė", "10:10", null], ["2e63716", ["f89c96f"], "Smiltė", "10:20", null], ["ad42fb5", … | [id, parents, author, minute, reverts] | replay of the story of brief 1.1 B with Git 2.56.1, two folders | git show of the 13 commits; the minute is the replay's clock, checked against Git's author date |  | – |
+| `practice.push_order` | [["tomas-first", [["Tomas", "983a52e", true], ["Smiltė", "2e9914a", false]], ["2bf681e", "983a52e"]], ["smilte-first", [["Smiltė", "2e9914a", true], ["Tomas"… | [order, [who, commit, accepted], commits on GitHub after] | replay of the story of brief 1.1 B with Git 2.56.1, two folders | git push in both orders, in copies of the three repositories with the remote set back to 2bf681e; 'tomas-first' is checked against practice.out.push_tomas_2 … |  | – |
+| `commit_id.ids` | {"0-0-0": "f89c96fc03393f93ef43b5db772f60b3b0c27ae4", "0-0-1": "5bc6eec20a281a11f82c4086111e3d13c0d282b5", "0-1-0": "64fb60e33d53d4d1a9de34424aef11fb8f49cf04… | SHA-1 | computed with Git and with hashlib | git commit-tree in a scratch repository after aad8806: June ['426,91', '426,90', '429,61'] x who and when ['Smiltė 10:10', 'Tomas 10:11'] x why ['Add the tab… |  | – |
+| `commit_id.june` | [["426,91", "6c0d1c063f734e0814164f4f620c219269867ec5", 194, "12 424.6"], ["426,90", "55d0bb81c5f52213f761f45ccc2e44b680c9c973", 194, "12 424.6"], ["429,61",… | [June, blob id, bytes, the script prints] | computed with Git and with hashlib | git hash-object and python scripts/mean_co2.py for each table |  | – |
+| `commit_id.digits_differing` | {"0-0-0": 0, "0-0-1": 36, "0-1-0": 38, "0-1-1": 37, "1-0-0": 36, "1-0-1": 38, "1-1-0": 40, "1-1-1": 35, "2-0-0": 38, "2-0-1": 37, "2-1-0": 37, "2-1-1": 38} | of 40 hexadecimal digits | computed | digits of each id that differ from f89c96f's, place by place |  | – |
+| `commit_id.blob_digits_differing_429_61` | 39 | of 40 hexadecimal digits | computed | the file's id with June 426,91 against 429,61 |  | – |
 | `tz.vilnius_2027-10-05` | +0300 | UTC offset | IANA tz database (Python zoneinfo) | zoneinfo Europe/Vilnius | +0300 | yes |
 | `tz.vilnius_2027-11-02` | +0200 | UTC offset | IANA tz database (Python zoneinfo) | zoneinfo Europe/Vilnius | +0200 | yes |
 | `tz.last_sunday_oct_2027` | 2027-10-31 | date | calendar | the last Sunday of October 2027 | 2027-10-31 | yes |
@@ -282,19 +296,19 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `pub.github_blog_date` | April 1, 2025 |  | https://github.blog/security/application-security/next-evolution-github-advanced-security/ | date on the post | April 1, 2025 | yes |
 | `pub.drive_versions` | [30, 100] | [days, newer versions] | https://support.google.com/drive/answer/2409045?hl=en | Google Drive help | [30, 100] | yes |
 | `pub.dropbox_versions` | {"Basic, Plus, Family": 30, "Professional, Essentials, Business, Standard": 180, "Business Plus, Advanced, Enterprise": 365} | days | https://help.dropbox.com/delete-restore/version-history-overview | Dropbox help |  | – |
-| `mc.run1.status` | [] | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short after the run |  | – |
-| `mc.run1.summary` |  |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git diff --stat, last line |  | – |
-| `mc.run1.raw_lines` | 0 | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short -- data/raw |  | – |
-| `mc.run1.python` | 12 424.6 |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | python scripts/mean_co2.py after the run |  | – |
-| `mc.run2.status` | [" M README.md", "?? data/clean/", "?? scripts/clean_co2.py"] | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short after the run |  | – |
-| `mc.run2.summary` | 1 file changed, 9 insertions(+), 1 deletion(-) |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git diff --stat, last line |  | – |
-| `mc.run2.raw_lines` | 0 | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short -- data/raw |  | – |
-| `mc.run2.python` | 12 424.6 |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | python scripts/mean_co2.py after the run |  | – |
-| `mc.run3.status` | [" M README.md", " M scripts/mean_co2.py", "?? data/clean/", "?? scripts/clean_co2.py"] | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short after the run |  | – |
-| `mc.run3.summary` | 2 files changed, 23 insertions(+), 9 deletions(-) |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git diff --stat, last line |  | – |
-| `mc.run3.raw_lines` | 0 | lines | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | git status --short -- data/raw |  | – |
-| `mc.run3.python` | 12 424.60 |  | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | python scripts/mean_co2.py after the run |  | – |
-| `mc.runs_touching_raw` | 0 | runs | /home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check | runs with a line under data/raw | expected: the raw table rewritten | NO |
+| `mc.run1.status` | [] | lines | docs/research/2027/P5-machine-check | git status --short after the run |  | – |
+| `mc.run1.summary` |  |  | docs/research/2027/P5-machine-check | git diff --stat, last line |  | – |
+| `mc.run1.raw_lines` | 0 | lines | docs/research/2027/P5-machine-check | git status --short -- data/raw |  | – |
+| `mc.run1.python` | 12 424.6 |  | docs/research/2027/P5-machine-check | python scripts/mean_co2.py after the run |  | – |
+| `mc.run2.status` | [" M README.md", "?? data/clean/", "?? scripts/clean_co2.py"] | lines | docs/research/2027/P5-machine-check | git status --short after the run |  | – |
+| `mc.run2.summary` | 1 file changed, 9 insertions(+), 1 deletion(-) |  | docs/research/2027/P5-machine-check | git diff --stat, last line |  | – |
+| `mc.run2.raw_lines` | 0 | lines | docs/research/2027/P5-machine-check | git status --short -- data/raw |  | – |
+| `mc.run2.python` | 12 424.6 |  | docs/research/2027/P5-machine-check | python scripts/mean_co2.py after the run |  | – |
+| `mc.run3.status` | [" M README.md", " M scripts/mean_co2.py", "?? data/clean/", "?? scripts/clean_co2.py"] | lines | docs/research/2027/P5-machine-check | git status --short after the run |  | – |
+| `mc.run3.summary` | 2 files changed, 23 insertions(+), 9 deletions(-) |  | docs/research/2027/P5-machine-check | git diff --stat, last line |  | – |
+| `mc.run3.raw_lines` | 0 | lines | docs/research/2027/P5-machine-check | git status --short -- data/raw |  | – |
+| `mc.run3.python` | 12 424.60 |  | docs/research/2027/P5-machine-check | python scripts/mean_co2.py after the run |  | – |
+| `mc.runs_touching_raw` | 0 | runs | docs/research/2027/P5-machine-check | runs with a line under data/raw | expected: the raw table rewritten | NO |
 | `check.hash_object_git_equals_python` | True |  | computed | git hash-object in the replay vs SHA-1 of the blob in Python | True | yes |
 | `root.clone_blobless_bytes` | 104138705 | bytes on disk | clone.log | du -sb of the clone after git clone, 17 Dec 2026 |  | – |
 | `root.clone_blobless_seconds` | 6 | s | clone.log | wall time of git clone on this workstation's network, 17 Dec 2026 |  | – |

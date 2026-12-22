@@ -2,11 +2,37 @@
  "1915-07-31": {
   "bytes_with_line_end": 124,
   "chars": 123,
+  "checks": [
+   {
+    "checksum_last_byte": 215,
+    "checksum_last_byte_hex": "D7",
+    "first_char": 86,
+    "from": "204",
+    "label": "204 → 240",
+    "last_char": 88,
+    "sum_hex_bytes": "16 D7",
+    "sum_with_line_end": 5847,
+    "to": "240"
+   }
+  ],
   "checksum_last_byte": 215,
   "checksum_last_byte_hex": "D7",
   "line_end_hex": "0A",
   "line_number": 12191,
   "offset_of_line_hex": "00152DDA",
+  "presets": [
+   {
+    "checksum_last_byte": 216,
+    "checksum_last_byte_hex": "D8",
+    "first_char": 86,
+    "from": "204",
+    "label": "204 → 205",
+    "last_char": 88,
+    "sum_hex_bytes": "16 D8",
+    "sum_with_line_end": 5848,
+    "to": "205"
+   }
+  ],
   "sum_chars": 5837,
   "sum_hex_bytes": "16 D7",
   "sum_with_line_end": 5847,

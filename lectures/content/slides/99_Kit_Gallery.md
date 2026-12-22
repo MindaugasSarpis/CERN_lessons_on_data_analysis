@@ -233,6 +233,109 @@ class: demo
 
 ---
 hideInToc: true
+class: demo
+---
+# Switch the Bits of One Byte and Read the **Number**
+
+<div class="note-text">8 bits: 256 patterns. 16 bits: 65 536. 32 bits: 4 294 967 296.</div>
+
+<BitBulbs :start="65" readouts="binary,decimal,hex,character" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state 01000001 = 65 = hex 41 = A, 64 + 1 = 65. Click the bulb 32: 97, hex 61, a. "16 bits": 65 536 patterns; "32 bits": 4 294 967 296. Reset.
+(~0 min)
+-->
+
+---
+hideInToc: true
+---
+# One Byte as a Picture: `A` and `a` Differ in One **Bit**
+
+<BitBulbs static :start="65" readouts="binary,decimal,hex,character" class="mt-md" />
+
+<BitBulbs static :start="97" :accent="32" readouts="binary,decimal,hex,character" class="mt-md" />
+
+<TextBytes text="24.7" static class="mt-md" />
+
+<!--
+The static forms: no controls. 65 = 01000001 = hex 41 = A; 97 = 01100001 = hex 61 = a, the bulb 32 in the accent; 24.7 = 32 34 2E 37.
+(~0 min)
+-->
+
+---
+hideInToc: true
+---
+# Eight Switches Hold 256 **Patterns**
+
+<div class="grid-side gap-md mt-md">
+
+<BitBulbs static :start="49" readouts="binary,decimal" />
+
+<div class="card card-primary pad-compact table-compact">
+
+| | |
+|--|--|
+| 32 + 16 + 1 | 49 |
+| 2 × 2 × … × 2, eight times | 2⁸ = 256 patterns |
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">49 is the code of the character 1.</div>
+
+<!--
+The static bulbs in the wide column of a `grid-side`: 00110001 = 49.
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+# A Word as Characters, Code Points and **Bytes**
+
+<div class="note-text"><code>Šiauliai</code>: 8 characters, 9 bytes. Read as Windows-1257: 9 characters.</div>
+
+<TextBytes text="Šiauliai" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state `C5 A0 69 61 75 6C 69 61 69`, 8 characters, 9 bytes. "Windows-1257": Å, a no-break space, iauliai, 9 characters. "Vilnius": 7 and 7. "°C": `C2 B0 43`, read as Ā°C. Reset.
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+# One Line of the File, Byte by **Byte**
+
+<div class="note-text">The characters <code>204</code> are the bytes <code>32 30 34</code>.</div>
+
+<TextBytes mode="line" src="p01_lines" line="1915-07-31" :mark="[83, 89]" checksum-label="checksum (the last byte of the sum)" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state 124 bytes, sum 5847 = hex 16 D7, checksum D7 = 215. "204 → 205": 5848 = hex 16 D8, D8 = 216. Reset.
+(~0 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+# What a Sum of Bytes Misses: a **Swap**
+
+<div class="note-text">A sum does not see the order of the bytes.</div>
+
+<TextBytes mode="sum" src="p3_line1" checksum-label="sum of the bytes mod 256" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state 5330, 20, 210. "6245 → 6246": 5331, 20, 211. Reset. "6245 → 6254": 5330, 20, 210 again.
+(~0 min)
+-->
+
+---
+hideInToc: true
 ---
 # The Data: Daily Mean Temperatures of Vilnius Since **1881**
 

@@ -1,0 +1,68 @@
+{
+ "commit": "f89c96f",
+ "id": "f89c96fc03393f93ef43b5db772f60b3b0c27ae4",
+ "parent": "aad8806",
+ "snapshot": {
+  "files": [
+   "README.md",
+   "data/raw/co2_2024.csv",
+   "scripts/mean_co2.py"
+  ],
+  "lines": 30,
+  "file": "data/raw/co2_2024.csv",
+  "line": 7
+ },
+ "june": [
+  {
+   "value": "426,91",
+   "row": "2024-06;426,91",
+   "blob": "6c0d1c063f734e0814164f4f620c219269867ec5",
+   "bytes": 194,
+   "prints": "12 424.6"
+  },
+  {
+   "value": "426,90",
+   "row": "2024-06;426,90",
+   "blob": "55d0bb81c5f52213f761f45ccc2e44b680c9c973",
+   "bytes": 194,
+   "prints": "12 424.6"
+  },
+  {
+   "value": "429,61",
+   "row": "2024-06;429,61",
+   "blob": "28bc89882b2cb6f4d36df41d411ad0f673566814",
+   "bytes": 194,
+   "prints": "12 424.83"
+  }
+ ],
+ "who_when": [
+  {
+   "name": "Smiltė",
+   "mail": "smilte@example.org",
+   "time": "10:10"
+  },
+  {
+   "name": "Tomas",
+   "mail": "tomas@example.org",
+   "time": "10:11"
+  }
+ ],
+ "why": [
+  "Add the table of 2024 and the script",
+  "update"
+ ],
+ "ids": {
+  "0-0-0": "f89c96fc03393f93ef43b5db772f60b3b0c27ae4",
+  "0-0-1": "5bc6eec20a281a11f82c4086111e3d13c0d282b5",
+  "0-1-0": "64fb60e33d53d4d1a9de34424aef11fb8f49cf04",
+  "0-1-1": "3c2b5f11911e3371ea68334621bfeef243036e02",
+  "1-0-0": "d5e09d096e4980b202f8d10b5ef7a59ebffd8f2b",
+  "1-0-1": "d8ea6a78600750559ea26bb6fe4ee453c8571432",
+  "1-1-0": "6118e366d292ba4bad541abc6a0049288cf4918f",
+  "1-1-1": "f8c7f14b34a9948434dee1d95b7c201c7be88c4f",
+  "2-0-0": "6c27d4f3af6be4f27a95224f6e2d87c897fcf945",
+  "2-0-1": "4962e2e464069dad5051d82bea3409b9bc56c3fb",
+  "2-1-0": "2747214c231cf374e4a7f28c2a98aec5785066fc",
+  "2-1-1": "a66149b19f20be4b3ce6f4cfaff7670acecfb0b9"
+ }
+}

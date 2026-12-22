@@ -24,7 +24,8 @@ beside it, the command of the step on an arrow above; the columns keep
 their order and their shares of the width, the rows their heights, so that
 places, add, commit, remote_empty, remote_pushed, push and restore read as
 one picture changing. One commit dot (_node) serves the commit graphs:
-remote_clone, refused, fork_branch, halving_16.
+remote_clone, fork_branch, halving_16. (The refused push of "Both Commit, the
+Second Push Is Refused" is the demo PushOrder, not a figure.)
 
 The slide of each figure: changes "A File as a Sequence of Changes"; places
 "Where a Change Goes: add, commit, push"; add "Choose What Goes into the
@@ -32,7 +33,7 @@ Next Commit: add"; commit "Store the Staged Files as a Commit: commit";
 remote_empty, remote_pushed "A Remote Is a Second Copy"; push "Send the
 Commits to GitHub: push"; restore "Undo an Edit: restore"; ways_shared,
 ways_fork "Two Ways to Work Together"; remote_clone "Tomas Clones and
-Pushes, Smiltė Pulls"; refused "Both Commit, the Second Push Is Refused";
+Pushes, Smiltė Pulls";
 fork_branch "Fork: a Copy on GitHub Under Your Own Name"; halving_16,
 halving_bar "Find the Commit That Broke a Result by Halving".
 """
@@ -64,7 +65,6 @@ FULL_W = 830           # under a title, the whole width
 SIDE_W = 544           # the wide column of a grid-side
 HALF_W = 394           # a column of a grid-2
 CARD_W = 372           # ... inside a card
-REFUSED_W = 350        # the column a grid-2 leaves beside a card of long code lines
 T = 14                 # the smallest type, the slide's code size (11.2 pt)
 
 
@@ -173,11 +173,6 @@ def _node(ax, x, y, color=COMMIT, *, r=6.5, solid=False, ghost=False):
     edge = DIM if ghost else color
     face = color if solid else style._tint(edge, 0.18)
     ax.plot(x, y, "o", ms=2 * r * PT, mfc=face, mec=edge, mew=2 * PT, zorder=5)
-
-
-def _cross(ax, x, y, r=6, color=WARN):
-    for s in (1, -1):
-        _line(ax, [(x - r, y - s * r), (x + r, y + s * r)], color=color, lw=2.4, zorder=6)
 
 
 def _arrow_label(ax, a, b, s, color, *, above=True, size=T):
@@ -455,32 +450,6 @@ def _remote_clone():
     style.save(fig, "viz_p05_remote_clone")
 
 
-def _refused():
-    """GitHub has 983a52e (Tomas, 11:40) on 2bf681e; Smiltė's laptop has
-    2e9914a (11:45) on the same 2bf681e: her push is refused."""
-    base, his, hers = C_JUNE[0], C_WHERE[0], C_UNIT[0]
-    w = REFUSED_W
-    fig, ax = style.diagram(w, 264)
-    xb, xn = 112, 222
-    for y, title, cid, tone in ((2, "GitHub", his, REMOTE), (158, "Smiltė's laptop", hers, None)):
-        style.dbox(ax, 1, y, w - 2, 104, tone=tone)
-        style.dtext(ax, 14, y + 25, title, size=15, kind="bold", color=tone or FG)
-        yn = y + 54
-        _line(ax, [(xb - 64, yn), (xb - 40, yn)], dashed=True)
-        _line(ax, [(xb - 40, yn), (xn, yn)])
-        _node(ax, xb, yn, _author(base))
-        _node(ax, xn, yn, _author(cid), solid=True)
-        style.dcode(ax, xb, yn + 28, base, color=FG2, ha="center")
-        style.dcode(ax, xn, yn + 28, cid, color=_author(cid), bold=True, ha="center")
-        who, when = WHEN[cid]
-        style.dtext(ax, xn + 16, yn - 12, f"{who}, {when}", size=T, color=FG)
-    style.darrow(ax, (xn, 198), (xn, 112), tone=WARN, dashed=True)
-    _cross(ax, xn, 134)
-    style.dcode(ax, xn - 14, 138, "git push", color=WARN, bold=True, ha="right")
-    style.dtext(ax, xn + 14, 138, "refused", size=T, color=WARN, kind="bold")
-    style.save(fig, "viz_p05_refused")
-
-
 def _fork_branch():
     """master of root-project/root as a line of commits; the branch
     rhatcher/fix_year_2038 of nusense/root leaves it at e9d8214 (10
@@ -613,7 +582,6 @@ FIGURES = {
     "viz_p05_ways_shared": _ways_shared,
     "viz_p05_ways_fork": _ways_fork,
     "viz_p05_remote_clone": _remote_clone,
-    "viz_p05_refused": _refused,
     "viz_p05_fork_branch": _fork_branch,
     "viz_p05_halving_16": _halving_16,
     "viz_p05_halving_bar": _halving_bar,

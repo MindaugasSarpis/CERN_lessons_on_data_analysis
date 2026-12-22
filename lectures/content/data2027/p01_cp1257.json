@@ -1,5 +1,6 @@
 {
  "codec": "Python cp1257",
+ "name": "Windows-1257",
  "upper_half": {
   "80": {
    "char": "€",
@@ -477,5 +478,76 @@
    "char": "˙",
    "codepoint": "U+02D9"
   }
- }
+ },
+ "words": [
+  {
+   "bytes": 7,
+   "chars": 7,
+   "codepoints": [
+    "U+0056",
+    "U+0069",
+    "U+006C",
+    "U+006E",
+    "U+0069",
+    "U+0075",
+    "U+0073"
+   ],
+   "read_cp1257": "Vilnius",
+   "read_cp1257_codepoints": [
+    "U+0056",
+    "U+0069",
+    "U+006C",
+    "U+006E",
+    "U+0069",
+    "U+0075",
+    "U+0073"
+   ],
+   "text": "Vilnius",
+   "utf8_hex": "56 69 6C 6E 69 75 73"
+  },
+  {
+   "bytes": 9,
+   "chars": 8,
+   "codepoints": [
+    "U+0160",
+    "U+0069",
+    "U+0061",
+    "U+0075",
+    "U+006C",
+    "U+0069",
+    "U+0061",
+    "U+0069"
+   ],
+   "read_cp1257": "Å iauliai",
+   "read_cp1257_codepoints": [
+    "U+00C5",
+    "U+00A0",
+    "U+0069",
+    "U+0061",
+    "U+0075",
+    "U+006C",
+    "U+0069",
+    "U+0061",
+    "U+0069"
+   ],
+   "text": "Šiauliai",
+   "utf8_hex": "C5 A0 69 61 75 6C 69 61 69"
+  },
+  {
+   "bytes": 3,
+   "chars": 2,
+   "codepoints": [
+    "U+00B0",
+    "U+0043"
+   ],
+   "read_cp1257": "Ā°C",
+   "read_cp1257_codepoints": [
+    "U+0100",
+    "U+00B0",
+    "U+0043"
+   ],
+   "text": "°C",
+   "utf8_hex": "C2 B0 43"
+  }
+ ]
 }

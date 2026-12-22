@@ -44,6 +44,7 @@
   "places_staged": "M  README.md",
   "places_staged_long": "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   README.md\n",
   "places_both": "MM README.md",
+  "places_both_long": "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   README.md\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   README.md",
   "commit_3": "[main 2e63716] Give the mean of 2024 in the README\n 1 file changed, 4 insertions(+)",
   "places_after_commit": " M README.md",
   "places_pending_stat": " README.md | 2 ++\n 1 file changed, 2 insertions(+)",
@@ -106,5 +107,351 @@
   "rev_list_count": "13",
   "log_final": "29b6ce8 Revert \"Correct June to 429,61\"\n099722d Add .gitignore\n88d29a4 Remove the key\n19c1ff3 Save my settings\n027d3e9 Merge branch 'main' of github.com:smilte-example/co2-2024\n2e9914a Give the unit in the first paragraph\n983a52e Say where Mauna Loa is in the README\n2bf681e Correct June to 429,61\n007e2ba Revert \"Remove the raw table, the README has the mean\"\nad42fb5 Remove the raw table, the README has the mean\n2e63716 Give the mean of 2024 in the README\nf89c96f Add the table of 2024 and the script\naad8806 Add the README",
   "quickcheck_status": " M scripts/mean_co2.py"
- }
+ },
+ "places": {
+  "file": "README.md",
+  "versions": [
+   {
+    "label": "v1",
+    "lines": 8,
+    "last_line": "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`."
+   },
+   {
+    "label": "v2",
+    "lines": 12,
+    "last_line": "Mean of 2024: 424.60 ppm (12 months)."
+   },
+   {
+    "label": "v3",
+    "lines": 14,
+    "last_line": "Checked by hand: 5095.25 ÷ 12."
+   }
+  ],
+  "laptop": [
+   {
+    "step": null,
+    "command": null,
+    "work": "v2",
+    "staged": "v1",
+    "commits": [
+     {
+      "id": "aad8806",
+      "holds": "v1"
+     },
+     {
+      "id": "f89c96f",
+      "holds": "v1"
+     }
+    ],
+    "status": " M README.md",
+    "long": [
+     "Changes not staged for commit"
+    ],
+    "printed": [],
+    "remote": null
+   },
+   {
+    "step": "add",
+    "command": "git add README.md",
+    "work": "v2",
+    "staged": "v2",
+    "commits": [
+     {
+      "id": "aad8806",
+      "holds": "v1"
+     },
+     {
+      "id": "f89c96f",
+      "holds": "v1"
+     }
+    ],
+    "status": "M  README.md",
+    "long": [
+     "Changes to be committed"
+    ],
+    "printed": [],
+    "remote": null
+   },
+   {
+    "step": "edit",
+    "command": null,
+    "work": "v3",
+    "staged": "v2",
+    "commits": [
+     {
+      "id": "aad8806",
+      "holds": "v1"
+     },
+     {
+      "id": "f89c96f",
+      "holds": "v1"
+     }
+    ],
+    "status": "MM README.md",
+    "long": [
+     "Changes to be committed",
+     "Changes not staged for commit"
+    ],
+    "printed": [],
+    "remote": null
+   },
+   {
+    "step": "commit",
+    "command": "git commit -m \"Give the mean of 2024 in the README\"",
+    "work": "v3",
+    "staged": "v2",
+    "commits": [
+     {
+      "id": "aad8806",
+      "holds": "v1"
+     },
+     {
+      "id": "f89c96f",
+      "holds": "v1"
+     },
+     {
+      "id": "2e63716",
+      "holds": "v2"
+     }
+    ],
+    "status": " M README.md",
+    "long": [
+     "Changes not staged for commit"
+    ],
+    "printed": [
+     "[main 2e63716] Give the mean of 2024 in the README",
+     "1 file changed, 4 insertions(+)"
+    ],
+    "remote": null
+   },
+   {
+    "step": "restore",
+    "command": "git restore README.md",
+    "work": "v2",
+    "staged": "v2",
+    "commits": [
+     {
+      "id": "aad8806",
+      "holds": "v1"
+     },
+     {
+      "id": "f89c96f",
+      "holds": "v1"
+     },
+     {
+      "id": "2e63716",
+      "holds": "v2"
+     }
+    ],
+    "status": "",
+    "long": [
+     "nothing to commit, working tree clean"
+    ],
+    "printed": [],
+    "remote": null,
+    "lost": {
+     "version": "v3",
+     "lines": 2
+    }
+   }
+  ],
+  "github": [
+   {
+    "step": null,
+    "command": null,
+    "work": "v2",
+    "staged": "v2",
+    "commits": [
+     {
+      "id": "aad8806",
+      "holds": "v1"
+     },
+     {
+      "id": "f89c96f",
+      "holds": "v1"
+     },
+     {
+      "id": "2e63716",
+      "holds": "v2"
+     }
+    ],
+    "status": "",
+    "long": [
+     "nothing to commit, working tree clean"
+    ],
+    "printed": [],
+    "remote": {
+     "name": "origin",
+     "commits": []
+    }
+   },
+   {
+    "step": "push",
+    "command": "git push -u origin main",
+    "work": "v2",
+    "staged": "v2",
+    "commits": [
+     {
+      "id": "aad8806",
+      "holds": "v1"
+     },
+     {
+      "id": "f89c96f",
+      "holds": "v1"
+     },
+     {
+      "id": "2e63716",
+      "holds": "v2"
+     }
+    ],
+    "status": "",
+    "long": [
+     "Your branch is up to date with 'origin/main'.",
+     "nothing to commit, working tree clean"
+    ],
+    "printed": [
+     " * [new branch]      main -> main"
+    ],
+    "remote": {
+     "name": "origin",
+     "commits": [
+      "aad8806",
+      "f89c96f",
+      "2e63716"
+     ]
+    }
+   }
+  ]
+ },
+ "commits": [
+  {
+   "id": "aad8806",
+   "parents": [],
+   "author": "Smiltė",
+   "time": "10:00",
+   "subject": "Add the README",
+   "reverts": null
+  },
+  {
+   "id": "f89c96f",
+   "parents": [
+    "aad8806"
+   ],
+   "author": "Smiltė",
+   "time": "10:10",
+   "subject": "Add the table of 2024 and the script",
+   "reverts": null
+  },
+  {
+   "id": "2e63716",
+   "parents": [
+    "f89c96f"
+   ],
+   "author": "Smiltė",
+   "time": "10:20",
+   "subject": "Give the mean of 2024 in the README",
+   "reverts": null
+  },
+  {
+   "id": "ad42fb5",
+   "parents": [
+    "2e63716"
+   ],
+   "author": "Smiltė",
+   "time": "10:30",
+   "subject": "Remove the raw table, the README has the mean",
+   "reverts": null
+  },
+  {
+   "id": "007e2ba",
+   "parents": [
+    "ad42fb5"
+   ],
+   "author": "Smiltė",
+   "time": "10:35",
+   "subject": "Revert \"Remove the raw table, the README has the mean\"",
+   "reverts": "ad42fb5"
+  },
+  {
+   "id": "2bf681e",
+   "parents": [
+    "007e2ba"
+   ],
+   "author": "Tomas",
+   "time": "11:30",
+   "subject": "Correct June to 429,61",
+   "reverts": null
+  },
+  {
+   "id": "983a52e",
+   "parents": [
+    "2bf681e"
+   ],
+   "author": "Tomas",
+   "time": "11:40",
+   "subject": "Say where Mauna Loa is in the README",
+   "reverts": null
+  },
+  {
+   "id": "2e9914a",
+   "parents": [
+    "2bf681e"
+   ],
+   "author": "Smiltė",
+   "time": "11:45",
+   "subject": "Give the unit in the first paragraph",
+   "reverts": null
+  },
+  {
+   "id": "027d3e9",
+   "parents": [
+    "2e9914a",
+    "983a52e"
+   ],
+   "author": "Smiltė",
+   "time": "11:55",
+   "subject": "Merge branch 'main' of github.com:smilte-example/co2-2024",
+   "reverts": null
+  },
+  {
+   "id": "19c1ff3",
+   "parents": [
+    "027d3e9"
+   ],
+   "author": "Smiltė",
+   "time": "12:00",
+   "subject": "Save my settings",
+   "reverts": null
+  },
+  {
+   "id": "88d29a4",
+   "parents": [
+    "19c1ff3"
+   ],
+   "author": "Smiltė",
+   "time": "12:02",
+   "subject": "Remove the key",
+   "reverts": null
+  },
+  {
+   "id": "099722d",
+   "parents": [
+    "88d29a4"
+   ],
+   "author": "Smiltė",
+   "time": "12:04",
+   "subject": "Add .gitignore",
+   "reverts": null
+  },
+  {
+   "id": "29b6ce8",
+   "parents": [
+    "099722d"
+   ],
+   "author": "Smiltė",
+   "time": "12:05",
+   "subject": "Revert \"Correct June to 429,61\"",
+   "reverts": "2bf681e"
+  }
+ ]
 }
