@@ -1681,7 +1681,7 @@ no "/" outside code and paths, a stacked fraction in each defining
 (`check-style.mjs`, decisions 10 and 12);
 screenshots read as contact sheets, the pairs of section 4 and of slides
 44 and 45 at both clicks, slide 54 at its three; heavy renders under
-`flock /tmp/slidev-stage-shots.lock`.
+`render-slot`.
 
 The data script `p07_maxima.py` prints every number of 1.1 and 1.2 and
 stops with an error when a printed number differs from the one a slide,

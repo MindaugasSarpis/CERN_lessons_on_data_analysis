@@ -1556,8 +1556,7 @@ the Curious 7–8); L14 slides 48, 51, 55, 56 (lecture page; For the Curious
   12-reproducible-workflows-and-tests --max 25`; `pnpm qa:runners --only
   12-reproducible-workflows-and-tests` (slides 7, 24, 25, 27, 29; the two
   expected error messages are named in a comment); `mkdocs build --strict` without
-  `-q`; screenshots read as contact sheets. Heavy renders under `flock
-  /tmp/slidev-stage-shots.lock`.
+  `-q`; screenshots read as contact sheets. Heavy renders under `render-slot`.
 - The runner is Pyodide 0.26.4: confirm its Python gives
   1.0474999999999999 for the mean of slide 25; if not, the slide's numbers
   follow the runner and slide 36 names it.

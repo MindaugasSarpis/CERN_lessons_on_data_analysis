@@ -1318,7 +1318,7 @@ checker failing; `pnpm timing:check`; `node scripts/slide-words.mjs
 09-uncertainty-of-a-measurement --max 25`; `scripts/check-demos.mjs` for
 the components; `mkdocs build --strict` (without `-q`); contact sheets read
 in batches; FS slides and demos looked at on every click; heavy renders
-under `flock /tmp/slidev-stage-shots.lock`. Figures regenerated only with
+under `render-slot`. Figures regenerated only with
 `~/micromamba/envs/figures/bin/python figures/src/build.py --only counts`;
 `grep -c '<image'` = 0.
 

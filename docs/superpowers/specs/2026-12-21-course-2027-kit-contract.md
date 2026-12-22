@@ -170,7 +170,7 @@ number shown is the number used; each component's header comment lists the
 numbers it was checked against.
 
 `scripts/check-demos.mjs [--only <slug>]` (Playwright, run under
-`flock /tmp/slidev-stage-shots.lock`): on every `class: demo` slide of a
+`render-slot`): on every `class: demo` slide of a
 `"style": 2027` deck, every slider at its minimum, middle and maximum and
 every button once; fails on overflow, "NaN", "Infinity", a hyphen before a
 digit in visible text, "−0", or an audience window that differs from the

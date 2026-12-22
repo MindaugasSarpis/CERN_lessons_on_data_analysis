@@ -1436,7 +1436,7 @@ components (`CandidateCount`, `GaussianAreas`, `PeakFit`, `BumpHunt`,
 `ClosureTest`, and `PeakValley` in For the Curious); `mkdocs build
 --strict` (without `-q`); contact sheets read in batches; FS slides, the
 three states of slide 24, the two states of slide 47 and every demo looked
-at on each click; heavy renders under `flock /tmp/slidev-stage-shots.lock`.
+at on each click; heavy renders under `render-slot`.
 Figures only with `~/micromamba/envs/figures/bin/python
 figures/src/build.py --only signal`, and the JSON from
 `figures/src/p11_data.py` in the same environment; `grep -c '<image'` = 0 (slide 29's

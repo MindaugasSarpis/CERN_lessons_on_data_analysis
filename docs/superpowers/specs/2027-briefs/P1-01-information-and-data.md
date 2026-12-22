@@ -1465,7 +1465,7 @@ before 30, and in every dividing `FormulaSteps` step from 30 on; " %"
 (a space before %) with no hit; four-digit numbers closed outside the
 tables and strips of slides 14 and 36; `mkdocs build --strict` (without `-q`);
 screenshots read as contact sheets; heavy renders inside
-`flock /tmp/slidev-stage-shots.lock`. `pnpm qa:runners` has nothing to press
+`render-slot`. `pnpm qa:runners` has nothing to press
 on this deck.
 
 House rules: no library call and no code to run on a slide; no

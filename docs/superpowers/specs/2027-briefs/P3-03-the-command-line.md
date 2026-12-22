@@ -1538,7 +1538,7 @@ at minute 56. For the Curious, Check Yourself, Glossary: 0 min. Seminar:
 exemption of section 8); `node scripts/slide-words.mjs 03-the-command-line
 --max 25`; `mkdocs build --strict` (without `-q`); screenshots read as
 contact sheets, the magic-move slides (15, 16, 19, 22, 37, 47, 50) at
-every click; heavy renders under `flock /tmp/slidev-stage-shots.lock`.
+every click; heavy renders under `render-slot`.
 `pnpm qa:runners` has nothing to run: the deck has no runner block.
 
 ### 7.3 House rules restated

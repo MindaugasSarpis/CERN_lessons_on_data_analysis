@@ -1421,7 +1421,7 @@ space and the bold keyword of each title included), `pnpm timing:check`, `node s
 `pnpm qa:runners --only 04-python-and-environments`, `mkdocs build
 --strict` without `-q`, contact sheets read in batches; magic-move slides
 looked at on every click, and every magic-move step run once as a program;
-heavy renders under `flock /tmp/slidev-stage-shots.lock`.
+heavy renders under `render-slot`.
 
 Slides to watch for the 25-word limit, because they carry two short lines:
 14 (the method caption; the byte recall sits in table labels), 23 (two

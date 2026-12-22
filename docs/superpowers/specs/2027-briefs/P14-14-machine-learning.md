@@ -1630,7 +1630,7 @@ from the second. 56 slides, inside the design's 50 to 62. Seminar:
 --max 25` (slides 54, 50 and 30 first); `scripts/check-demos.mjs`;
 `pnpm qa:runners` (no runner block is planned; the gate confirms it);
 `mkdocs build --strict` without `-q`; contact sheets read in batches.
-Heavy renders inside `flock /tmp/slidev-stage-shots.lock`. Slides 14, 19,
+Heavy renders inside `render-slot`. Slides 14, 19,
 20, 22, 23, 26, 43 and 48 are looked at on every click.
 
 House rules that bind the build: no library call on a slide; no title

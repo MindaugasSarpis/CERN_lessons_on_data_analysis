@@ -923,7 +923,7 @@ A kit in `components/demo/`, built before any new demo:
 - Data: one script per week in `figures/src` reads the real file, writes
   `public/data/pNN_*.json` and prints every number the demos and slides
   show. The 2026 JSON files stay, so the 2026 decks remain deployable.
-- A gate, `scripts/check-demos.mjs` (Playwright, under the flock lock):
+- A gate, `scripts/check-demos.mjs` (Playwright, under `render-slot`):
   every slider at its minimum, middle and maximum, every button once; zero
   overflow, no "NaN", no hyphen before a digit, no "−0", the audience
   window equal to the presenter's; one screenshot per state.
@@ -1153,7 +1153,7 @@ One brief per week, written from this file. Each brief holds:
 13. **Gates:** `pnpm qa --only <slug>` with the style checker failing,
     `pnpm timing:check`, `check-demos.mjs`, `slide-words.mjs --max 25`,
     `pnpm qa:runners`, `mkdocs build --strict`, screenshots read as contact
-    sheets; heavy renders under the flock lock.
+    sheets; heavy renders under `render-slot`.
 14. **House rules restated:** no library call on a slide; no question-first
     slide; no slogan; no reference to another lecture in visible text;
     U+2212; every figure vector; zsh and Git Bash; a deck never sends the

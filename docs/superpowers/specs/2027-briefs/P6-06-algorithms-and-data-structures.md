@@ -1559,7 +1559,7 @@ scripts/check-demos.mjs` for the five new components;
 blocks: slides 9, 10, 15, 29, 38; each printed value checked against its
 comment); `mkdocs build --strict` without `-q`;
 contact sheets read in batches. Heavy renders inside
-`flock /tmp/slidev-stage-shots.lock`. Magic-move (slide 23), the
+`render-slot`. Magic-move (slide 23), the
 click-built figures (slides 14, 39, 41), the click-built tables (slides
 7, 47) and the two-column table of slide 17 are looked at on every click.
 

@@ -1548,7 +1548,7 @@ failing on any finding; `pnpm timing:check`; `node scripts/slide-words.mjs
 23); `scripts/check-demos.mjs` on the three new components; `mkdocs build
 --strict` without `-q`; screenshots read as contact sheets, the magic-move
 slides (4, 14, 21, 25, 26, 30, 34, 36, 46, 47) at every click; heavy
-renders under `flock /tmp/slidev-stage-shots.lock`. The build script is
+renders under `render-slot`. The build script is
 run twice in two folders and its 13 ids compared. Before the deck is
 handed back, every `# ` title is listed and put through the title test of
 the skill `writing-lecture-slides`; every content title carries one bold

@@ -31,7 +31,7 @@
  * .qa-demos/<slug>/slide-NNN-KK-<state>.png.
  *
  * Usage (a heavy render: run it under the lock, one at a time):
- *   flock /tmp/slidev-stage-shots.lock node scripts/check-demos.mjs [--only <slug>[,<slug>]] [--no-build] [--slides 3,7]
+ *   render-slot node scripts/check-demos.mjs [--only <slug>[,<slug>]] [--no-build] [--slides 3,7]
  *     --only      these decks (default: every style-2027 and gallery deck)
  *     --no-build  reuse .qa-dist/<slug> (otherwise built with --flat-base)
  *     --slides    only these slide numbers

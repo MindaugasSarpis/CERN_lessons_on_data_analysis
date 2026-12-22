@@ -1050,7 +1050,7 @@ checker failing; `pnpm timing:check`; `scripts/check-demos.mjs`;
 `node scripts/slide-words.mjs 13-from-a-laptop-to-the-grid --max 25`;
 `mkdocs build --strict` without `-q`; the screenshots read as contact
 sheets, slides 17, 19, 39 and 40 at every click; every heavy render inside
-`flock /tmp/slidev-stage-shots.lock`. The deck has no runner block (its
+`render-slot`. The deck has no runner block (its
 code cannot be timed in a browser), so `pnpm qa:runners` has nothing to
 press.
 

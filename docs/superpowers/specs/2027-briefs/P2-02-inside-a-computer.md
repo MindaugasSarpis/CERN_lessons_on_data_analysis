@@ -1290,7 +1290,7 @@ checker failing); `pnpm timing:check`; `scripts/check-demos.mjs` on the six
 components; `node scripts/slide-words.mjs 02-inside-a-computer --max 25`;
 `mkdocs build --strict` (not `-q`); screenshots read as contact sheets,
 slides 7, 9, 13, 18, 19, 20, 43 and 52 at every click. Heavy renders under
-`flock /tmp/slidev-stage-shots.lock`. `pnpm qa:runners` has nothing to
+`render-slot`. `pnpm qa:runners` has nothing to
 press here (D7).
 
 ### 8.3 House rules restated

@@ -96,7 +96,7 @@ happen, and the check still applies.
 - Commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
   and name no AI model; no model name in any file. The repository is
   public: no private data.
-- Heavy renders inside `flock /tmp/slidev-stage-shots.lock <cmd>`.
+- Heavy renders inside `render-slot <cmd>`.
 - Do not stop to ask. Where the brief leaves a decision to Home or the
   owner, take the brief's (or its critics') recommendation, and list it.
 

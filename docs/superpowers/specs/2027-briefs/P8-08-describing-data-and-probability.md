@@ -1608,7 +1608,7 @@ failing; `pnpm timing:check`; `node scripts/slide-words.mjs
 (with the assertion of section 3.1); `pnpm qa:runners --only
 08-describing-data-and-probability` if the runner stays; `mkdocs build
 --strict` without `-q`; contact sheets read in batches; heavy renders under
-`flock /tmp/slidev-stage-shots.lock`. Figures regenerated only with
+`render-slot`. Figures regenerated only with
 `~/micromamba/envs/figures/bin/python figures/src/build.py --only
 penguins,probability,cleaning,explainers` after `figures/src/p08_data.py`
 has written the JSON; a first regeneration of `probability` and `cleaning`

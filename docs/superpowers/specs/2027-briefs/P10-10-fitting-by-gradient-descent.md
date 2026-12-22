@@ -1516,8 +1516,7 @@ digits); `pnpm timing:check`; `node scripts/slide-words.mjs
 10-fitting-by-gradient-descent --max 25`; `check-demos.mjs`; `mkdocs build
 --strict` without `-q`; the seminar's code run in the `seminars`
 environment; screenshots read as contact sheets; every demo slide looked
-at in each state of its `**Do:**` line; heavy renders under `flock
-/tmp/slidev-stage-shots.lock`.
+at in each state of its `**Do:**` line; heavy renders under `render-slot`.
 
 Read by hand before the deck is handed back, because no gate checks them:
 the word "slope" in every title, caption and note from slide 27 on
