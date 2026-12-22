@@ -1,0 +1,251 @@
+diff --git a/components/Explain3D.vue b/components/Explain3D.vue
+index c6f0573f4c2076719d8b11672be097a08cf2edab..60ebcd475ba1bb790f1c82fac232f0a643118779 100644
+--- a/components/Explain3D.vue
++++ b/components/Explain3D.vue
+@@ -291,7 +291,7 @@ onBeforeUnmount(() => {
+             <line :x1="t.x" :y1="t.y" :x2="t.x2" :y2="t.y2" />
+             <text :x="t.lx" :y="t.ly" :text-anchor="ax.anchor" dominant-baseline="central">{{ t.text }}</text>
+           </g>
+-          <text class="x3d-name" :x="ax.name.x" :y="ax.name.y" :text-anchor="ax.name.anchor" dominant-baseline="central">{{ ax.name.text }}</text>
++          <text class="x3d-name" :x="ax.name.x" :y="ax.name.y" :text-anchor="ax.name.anchor" :transform="ax.name.rotate ? `rotate(${ax.name.rotate} ${ax.name.x} ${ax.name.y})` : undefined" dominant-baseline="central">{{ ax.name.text }}</text>
+         </g>
+         <text v-for="(l, i) in frame.labels" :key="'l' + i" class="x3d-label" :x="l.x" :y="l.y" :text-anchor="l.anchor" :fill="l.fill" dominant-baseline="central">{{ l.text }}</text>
+         <g v-if="frame.key" class="x3d-key">
+diff --git a/engine/axes.js b/engine/axes.js
+index 6298e487cf2df601db1275b7d518f261f5bacf16..1863980a1e990c4ebd75aa2353d0540700fc1522 100644
+--- a/engine/axes.js
++++ b/engine/axes.js
+@@ -11,10 +11,68 @@ export const fmt = (v, d = 0) => {
+ /** A data value of an axis { lo, hi, len } in box units. */
+ export const axisMap = (a) => (v) => ((v - a.lo) / (a.hi - a.lo) - 0.5) * a.len;
+ 
++// About the width of a text in the figures' serif face (STIX General), in em:
++// rather more than less.
++const EM = [[/[0-9]/, 0.5], [/[ .,:;'!|]/, 0.28], [/[()[\]ijlrtf/]/, 0.34], [/°/, 0.4], [/[MW]/, 0.95], [/[mw]/, 0.78],
++  [/[−+=±×÷<>≈~]/, 0.7], [/[⁰¹²³⁴-⁹₀-₉]/, 0.32], [/[A-ZΑ-Ω]/, 0.7]];
++export function textWidth(text, size) {
++  let em = 0;
++  for (const ch of String(text)) { const hit = EM.find(([re]) => re.test(ch)); em += hit ? hit[1] : 0.5; }
++  return em * size;
++}
++
++// The room a label takes: its width, and of its line the part the ink fills
++// (digits, 0.72 em; a name with its descenders and brackets, 0.9 em).
++const TICK_H = 0.72, NAME_H = 0.9;
++const GAP = 8;                    // px kept clear between a name and the tick labels of its axis
++const GAP_OTHER = 4;              // … and between a name and the labels of the other axes
++const rectOf = (x, y, anchor, w, h) => {
++  const l = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
++  return [[l, y - h / 2], [l + w, y - h / 2], [l + w, y + h / 2], [l, y + h / 2]];
++};
++/** The four corners of a name: w × h, centred on (x, y), turned by `rotate` degrees. */
++const nameQuad = (n, w, h) => {
++  const a = ((n.rotate || 0) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
++  return [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([u, v]) => [n.x + u * c - v * s, n.y + u * s + v * c]);
++};
++/** The distance between two convex quadrilaterals; 0 when they overlap. */
++function quadGap(P, Q) {
++  let apart = false;
++  for (const A of [P, Q]) {
++    for (let i = 0; i < 4 && !apart; i++) {
++      const nx = A[(i + 1) % 4][1] - A[i][1], ny = A[i][0] - A[(i + 1) % 4][0];
++      const span = (S) => { let lo = Infinity, hi = -Infinity; for (const [x, y] of S) { const d = x * nx + y * ny; if (d < lo) lo = d; if (d > hi) hi = d; } return [lo, hi]; };
++      const [a0, a1] = span(P), [b0, b1] = span(Q);
++      if (a1 < b0 || b1 < a0) apart = true;
++    }
++  }
++  if (!apart) return 0;
++  const toSeg = (p, a, b) => {
++    const vx = b[0] - a[0], vy = b[1] - a[1];
++    const t = clamp(((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / (vx * vx + vy * vy || 1), 0, 1);
++    return Math.hypot(p[0] - a[0] - t * vx, p[1] - a[1] - t * vy);
++  };
++  let best = Infinity;
++  for (const [A, B] of [[P, Q], [Q, P]]) for (const p of A) for (let i = 0; i < 4; i++) best = Math.min(best, toSeg(p, B[i], B[(i + 1) % 4]));
++  return best;
++}
++
+ /**
+  * axes: three of { lo, hi, len, ticks, label, decimals }. Returns the edges in
+  * pixels, and for every axis its ticks and name; the height axis is left
+  * out when the scene is seen from above (a tilt over 75°), and any axis seen end-on.
++ *
++ * A name keeps clear of the tick labels at every view. The name of a floor
++ * axis is set along its edge, beyond the tick labels, as the label of an
++ * axis is set in a paper (name.rotate, in degrees, about (name.x, name.y));
++ * it needs the tick labels' width and its own height beside the edge, not its
++ * own width. The name of the height axis stands above the edge's upper end,
++ * over the highest tick label (the scene keeps that room above the box:
++ * NAME_T in scene.js). The height axis is read on the leftmost upright edge;
++ * when a floor axis seen nearly end-on has its labels there, on the rightmost
++ * one. A floor axis with no room beside its labels has its
++ * name upright beyond one end of the edge. A name that still lies on a label
++ * of another axis moves further out.
+  */
+ export function boxFrame(axes, cam, vp, size) {
+   const lens = axes.map((a) => a.len);
+@@ -31,7 +89,14 @@ export function boxFrame(axes, cam, vp, size) {
+   const centre = toScreen(cam, vp, 0, 0, 0);
+   const h = lens.map((l) => l / 2);
+   const fromAbove = cam.v[2] > 0.966;                        // tilted more than 75°
+-  const pick = (k) => {
++  const nameH = NAME_H * LOOK.name;
++  const settle = (L) => {                                    // inside the picture, 4 px from its sides
++    const a = ((L.name.rotate || 0) * Math.PI) / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a));
++    const hx = (c * L.w + s * nameH) / 2, hy = (s * L.w + c * nameH) / 2;
++    L.name.x = clamp(L.name.x, 4 + hx, Math.max(4 + hx, size.width - 4 - hx));
++    L.name.y = clamp(L.name.y, 4 + hy, Math.max(4 + hy, size.height - 4 - hy));
++  };
++  const pick = (k, right = false) => {
+     let best = null;
+     const others = [0, 1, 2].filter((q) => q !== k);
+     for (const s1 of [-1, 1]) {
+@@ -40,9 +105,9 @@ export function boxFrame(axes, cam, vp, size) {
+         const a = toScreen(cam, vp, ...at(-h[k]));
+         const b = toScreen(cam, vp, ...at(h[k]));
+         const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: (a.d + b.d) / 2 };
+-        // the two floor axes: a bottom edge in front; the height: the leftmost upright edge
++        // the two floor axes: a bottom edge in front; the height: the leftmost upright edge (or the rightmost)
+         // (seen from above, a top edge: the floor's edges lie inside the picture of the top)
+-        const score = k < 2 ? ((at(0)[2] < 0) !== fromAbove ? 1000 : 0) + mid.d * 10 + (mid.y - centre.y) * 0.001 : -mid.x;
++        const score = k < 2 ? ((at(0)[2] < 0) !== fromAbove ? 1000 : 0) + mid.d * 10 + (mid.y - centre.y) * 0.001 : right ? mid.x : -mid.x;
+         if (!best || score > best.score) best = { score, at, a, b, mid };
+       }
+     }
+@@ -54,7 +119,7 @@ export function boxFrame(axes, cam, vp, size) {
+     const n = Math.hypot(ox, oy) || 1;
+     ox /= n; oy /= n;
+     if ((best.mid.x - centre.x) * ox + (best.mid.y - centre.y) * oy < 0) { ox = -ox; oy = -oy; }
+-    if (k === 2) { ox = -1; oy = 0; }
++    if (k === 2) { ox = right ? 1 : -1; oy = 0; }
+     const anchor = ox < -0.45 ? 'end' : ox > 0.45 ? 'start' : 'middle';
+     const ax = axes[k];
+     const map = axisMap(ax);
+@@ -64,21 +129,80 @@ export function boxFrame(axes, cam, vp, size) {
+     });
+     // … or nearly: its tick labels would lie on one another
+     for (let t = 1; t < ticks.length; t++) if (Math.hypot(ticks[t].x - ticks[t - 1].x, ticks[t].y - ticks[t - 1].y) < 17) return null;
++    const rects = ticks.map((t) => rectOf(t.lx, t.ly, anchor, textWidth(t.text, LOOK.tick), TICK_H * LOOK.tick));
++    // how far the tick labels reach from the edge, and how high
++    let reach = LOOK.tickLen, top = Infinity;
++    ticks.forEach((t, i) => { for (const [x, y] of rects[i]) { reach = Math.max(reach, (x - t.x) * ox + (y - t.y) * oy); top = Math.min(top, y); } });
+     const label = ax.label || '';
+-    const width = label.length * LOOK.name * 0.55;            // about the name's width, rather more than less
+-    let name;
+-    if (k === 2) name = { x: best.b.x, y: best.b.y - 18, anchor: 'middle' };
+-    else {
+-      // beside the tick labels, not over them; under a slanted edge, far enough for the name's ends to clear it
+-      const far = anchor === 'middle' ? LOOK.nameOff + (Math.abs(best.b.y - best.a.y) / edgeLen) * width * 0.5 : Math.min(96, Math.max(LOOK.nameOff + 24, 50 / Math.abs(ox)));
+-      name = { x: best.mid.x + ox * far, y: best.mid.y + oy * far, anchor };
++    const w = textWidth(label, LOOK.name);
++    let name, out;
++    if (k === 2) {
++      name = { x: best.b.x, y: Math.min(best.b.y - 18, top - GAP - nameH / 2), anchor: 'middle' };
++      out = [0, -1];
++    } else {
++      let deg = (Math.atan2(best.b.y - best.a.y, best.b.x - best.a.x) * 180) / Math.PI;
++      if (deg >= 90) deg -= 180; else if (deg < -90) deg += 180;   // read from the left, or from below
++      if (Math.abs(deg) < 2) deg = 0;
++      const far = Math.max(LOOK.nameOff, reach + GAP + nameH / 2);
++      name = { x: best.mid.x + ox * far, y: best.mid.y + oy * far, anchor: 'middle' };
++      if (deg) name.rotate = Math.round(deg * 10) / 10;
++      out = [ox, oy];
+     }
+-    const lo = name.anchor === 'start' ? 4 : name.anchor === 'end' ? 4 + width : 4 + width / 2;
+-    const hi = size.width - 4 - (name.anchor === 'start' ? width : name.anchor === 'end' ? 0 : width / 2);
+-    name.x = clamp(name.x, lo, Math.max(lo, hi));
+-    name.y = clamp(name.y, 12, size.height - 12);
+     name.text = label;
+-    return { k, ticks, anchor, name };
++    const L = { k, ticks, anchor, name, rects, w, out, ends: [best.a, best.b], col: (LOOK.tickOff + reach) / 2 };
++    settle(L);
++    return L;
++  };
++  const quadOf = (L) => nameQuad(L.name, L.w, nameH);
++  const lay = [pick(0), pick(1), pick(2)];
++  // the height axis and a floor axis with their labels on one another: the height axis on the other side
++  const clash = (z) => [lay[0], lay[1]].some((f) => f && [...z.rects, quadOf(z)].some((p) => [...f.rects, quadOf(f)].some((q) => quadGap(p, q) < 2)));
++  if (lay[2] && clash(lay[2])) {
++    const alt = pick(2, true);
++    if (alt && !clash(alt)) lay[2] = alt;
++  }
++  // A floor axis whose edge lies at the picture's side has no room beside its
++  // labels (the picture's side pushes the name back onto them): its name stands
++  // upright beyond one end of the edge, in line with the labels; of an upright
++  // edge the upper end first, of a level one the right end.
++  const room = (L) => {
++    const q = quadOf(L);
++    const own = Math.min(Infinity, ...L.rects.map((r) => quadGap(r, q))) - GAP;
++    const rest = Math.min(Infinity, ...lay.filter((M) => M && M.k !== L.k).flatMap((M) => [...M.rects, quadOf(M)]).map((p) => quadGap(p, q))) - GAP_OTHER;
++    return Math.min(own, rest);
+   };
+-  return { edges, axes: [pick(0), pick(1), pick(2)].filter(Boolean) };
++  for (const k of [0, 1]) {
++    const L = lay[k];
++    if (!L || !L.rects.length || Math.min(...L.rects.map((r) => quadGap(r, quadOf(L)))) >= GAP - 0.5) continue;
++    const [a, b] = L.ends;
++    const upright = Math.abs(b.y - a.y) > Math.abs(b.x - a.x);
++    const first = (upright ? a.y < b.y : a.x > b.x) ? [[a, b], [b, a]] : [[b, a], [a, b]];
++    let best = { L, room: room(L) };
++    search: for (const [e, f] of first) {
++      const len = Math.hypot(e.x - f.x, e.y - f.y) || 1, ux = (e.x - f.x) / len, uy = (e.y - f.y) / len;
++      for (let d = nameH / 2 + 4; d <= 120; d += 3) {
++        const alt = { ...L, out: [ux, uy], name: { x: e.x + L.out[0] * L.col + ux * d, y: e.y + L.out[1] * L.col + uy * d, anchor: 'middle', text: L.name.text } };
++        settle(alt);
++        const r = room(alt);
++        if (r > best.room + 0.01) best = { L: alt, room: r };
++        if (r >= -0.5) break search;
++      }
++    }
++    lay[k] = best.L;
++  }
++  // a name on a label of another axis moves further out, while there is room
++  for (const L of lay) {
++    if (!L) continue;
++    const crowded = () => {
++      const q = quadOf(L);
++      return lay.some((M) => M && M !== L && ([...M.rects, quadOf(M)].some((p) => quadGap(p, q) < GAP_OTHER)));
++    };
++    for (let n = 0; n < 16 && crowded(); n++) {
++      const { x, y } = L.name;
++      L.name.x += L.out[0] * 5; L.name.y += L.out[1] * 5;
++      settle(L);
++      if (L.name.x === x && L.name.y === y) break;
++    }
++  }
++  return { edges, axes: lay.filter(Boolean).map(({ k, ticks, anchor, name }) => ({ k, ticks, anchor, name })) };
+ }
+diff --git a/engine/scene.js b/engine/scene.js
+index b50cb7fd3c1af2d9fffc35c2b52c2ebad0154dc8..b72cf42a868690a5de1ed839d078da0f9be7d023 100644
+--- a/engine/scene.js
++++ b/engine/scene.js
+@@ -13,6 +13,7 @@ export const LAYER_TYPES = ['surface', 'bars', 'line', 'points', 'marker'];
+ const DEFAULT_VIEW = { azim: -55, elev: 25, dist: 5, turn: 40, elevRange: [5, 85] };
+ const KEY_W = 92;                 // room for a colour key at the right
+ const PAD = { l: 44, r: 22, t: 12, b: 44 };
++const NAME_T = 20;                // above the box: the name of the height axis, over its highest tick label
+ const SEAM = 0.45;                // px each corner of an opaque polygon is pushed outwards: no seam shows
+ const r1 = (v) => Math.round(v * 10) / 10;
+ 
+@@ -190,7 +191,7 @@ export function drawFrame(scene, view = {}, size, opts = {}) {
+   const active = state.u < 0.5 ? state.a : state.b;
+   const cam = makeCamera(azim, elev, scene.view.dist);
+   const left = PAD.l + (opts.left || 0);
+-  const plot = { x: left, y: PAD.t, w: Math.max(40, size.width - left - PAD.r - (scene.key ? KEY_W : 0)), h: Math.max(40, size.height - PAD.t - PAD.b) };
++  const plot = { x: left, y: PAD.t + NAME_T, w: Math.max(40, size.width - left - PAD.r - (scene.key ? KEY_W : 0)), h: Math.max(40, size.height - PAD.t - NAME_T - PAD.b) };
+   // the scale: the box over a whole turn at this tilt; seen from above, the box as it lies
+   const bk = elev.toFixed(1);
+   if (!scene.bounds.has(bk)) { if (scene.bounds.size > 400) scene.bounds.clear(); scene.bounds.set(bk, turnBounds(scene.lens, elev, scene.view.dist)); }
+diff --git a/engine/svg.js b/engine/svg.js
+index cb7bc3a78f7617295ede3ba9a27716fd8a07da6b..a3dfd99eb7842496bbd265371c220b9c873f9724 100644
+--- a/engine/svg.js
++++ b/engine/svg.js
+@@ -29,7 +29,7 @@ export function toSVG(frame, size, { label = '', id = 'x3d' } = {}) {
+       o.push(`<line x1="${t.x}" y1="${t.y}" x2="${t.x2}" y2="${t.y2}" stroke="${fg}" stroke-width="1"/>`);
+       o.push(`<text x="${t.lx}" y="${t.ly}" text-anchor="${ax.anchor}" dominant-baseline="central">${esc(t.text)}</text>`);
+     }
+-    o.push(`<text x="${ax.name.x}" y="${ax.name.y}" text-anchor="${ax.name.anchor}" dominant-baseline="central" font-size="${LOOK.name}">${esc(ax.name.text)}</text>`);
++    o.push(`<text x="${ax.name.x}" y="${ax.name.y}" text-anchor="${ax.name.anchor}"${ax.name.rotate ? ` transform="rotate(${ax.name.rotate} ${ax.name.x} ${ax.name.y})"` : ''} dominant-baseline="central" font-size="${LOOK.name}">${esc(ax.name.text)}</text>`);
+     o.push('</g>');
+   }
+   for (const l of frame.labels) {

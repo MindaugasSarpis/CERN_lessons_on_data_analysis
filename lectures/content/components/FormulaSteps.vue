@@ -107,7 +107,9 @@ function tex(src, st = { prev: 'start' }) {
         const arg = readArg()
         // a letter without an ascender (y, a, μ) carries its hat lower than d or b
         const lo = /^([acegm-suv-zαγεμνπρσω]|\\(alpha|gamma|epsilon|mu|nu|pi|rho|sigma|omega))$/.test(arg.trim()) ? ' fs-hat-lo' : ''
-        out += `<span class="fs-hat${lo}">${tex(arg)}</span>`
+        // the hat stands over the ascender of an italic d, f, l or t, to the right of the letter's middle (TeX's skew)
+        const skew = { d: ' fs-hat-r2', f: ' fs-hat-r2', l: ' fs-hat-r1', t: ' fs-hat-r1' }[arg.trim()] || ''
+        out += `<span class="fs-hat${lo}${skew}">${tex(arg)}</span>`
         st.prev = 'atom'
       } else if (name === 'text' || name === 'mathrm' || name === 'textrm' || name === 'operatorname') {
         // a space at either end counts, as in LaTeX; °C inside the text is drawn as the unit
@@ -276,7 +278,7 @@ const n = computed(() => parsed.value.length)
 
 // ---- clicks: the same registration as Slidev's own v-switch ---------------------------
 const { $clicksContext: clicks, $slidev } = useSlideContext()
-// the 2027 decks (their entry has a courseWeek) set the hat of a low letter close to it; the 2026 decks stay as they were
+// the 2027 decks (their entry has a courseWeek) set a hat close to its letter, low or tall; the 2026 decks stay as they were
 const is2027 = computed(() => $slidev?.configs?.courseWeek != null)
 const offset = ref(0)
 const id = `formula-steps-${++uid}`
@@ -405,7 +407,12 @@ function beforeLeave(el) {
   font-style: normal;
 }
 .fs :deep(.fs-hat-lo)::before { top: -0.27em; }
+/* the 2027 decks: the hat as far over the top of its letter as TeX sets it, 0.26 em higher over an
+   ascender (b, d: 0.69 em tall) than over a low letter (a, y, μ: 0.43 em), and over the ascender itself */
+.fs-2027 :deep(.fs-hat)::before { top: -0.36em; }
 .fs-2027 :deep(.fs-hat-lo)::before { top: -0.1em; }
+.fs-2027 :deep(.fs-hat-r1)::before { left: 0.08em; right: -0.08em; }
+.fs-2027 :deep(.fs-hat-r2)::before { left: 0.17em; right: -0.17em; }
 .fs :deep(.fs-hl) { color: var(--accent); }
 
 /* ---- stack: one step per line, the first relation in one column ---- */

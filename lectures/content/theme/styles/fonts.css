@@ -8,3 +8,57 @@
 @import '@fontsource/space-grotesk/700.css';
 @import '@fontsource/space-mono/400.css';
 @import '@fontsource/space-mono/700.css';
+
+/* The superscripts ⁰ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁺ ⁻ ⁿ. fontsource's files stop at Latin-1, which
+   has ¹ ² ³ only, so the 4 of 10⁴ came from a system font, larger than the 2 of
+   10². These files hold the rest in the same two faces, one per weight loaded
+   above (figures/src/web_fonts.py writes them from figures/fonts/; SIL Open
+   Font License 1.1, fonts/OFL-*.txt), so every exponent is one design. */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./fonts/SpaceGrotesk-Superscripts-400.woff2') format('woff2');
+  unicode-range: U+2070, U+2074-207B, U+207F;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('./fonts/SpaceGrotesk-Superscripts-500.woff2') format('woff2');
+  unicode-range: U+2070, U+2074-207B, U+207F;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('./fonts/SpaceGrotesk-Superscripts-600.woff2') format('woff2');
+  unicode-range: U+2070, U+2074-207B, U+207F;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('./fonts/SpaceGrotesk-Superscripts-700.woff2') format('woff2');
+  unicode-range: U+2070, U+2074-207B, U+207F;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('./fonts/SpaceMono-Superscripts-400.woff2') format('woff2');
+  unicode-range: U+2070, U+2074-207B, U+207F;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('./fonts/SpaceMono-Superscripts-700.woff2') format('woff2');
+  unicode-range: U+2070, U+2074-207B, U+207F;
+}

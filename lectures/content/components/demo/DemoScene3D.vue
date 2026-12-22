@@ -14,6 +14,10 @@
   { az, el, spin, view, state }, or null for the opening view; v-model it into
   a useDemoSync state and the audience's window follows a drag), label.
 
+  The engine sets the name of a floor axis along its edge, beyond the tick
+  labels (name.rotate, in degrees; patches/slidev-addon-explain3d@0.1.1.patch,
+  until the toolkit's engine does it itself).
+
   A drag turns and tilts it, a double-click or double-tap goes back to the
   opening view; it turns by itself (the spec's view.turn seconds a turn) only
   while its slide is shown, and not at all in the overview or the next-slide
@@ -240,7 +244,7 @@ onBeforeUnmount(() => {
             <line :x1="t.x" :y1="t.y" :x2="t.x2" :y2="t.y2" />
             <text :x="t.lx" :y="t.ly" :text-anchor="ax.anchor" dominant-baseline="central">{{ t.text }}</text>
           </g>
-          <text class="ds3-name" :x="ax.name.x" :y="ax.name.y" :text-anchor="ax.name.anchor" dominant-baseline="central">{{ ax.name.text }}</text>
+          <text class="ds3-name" :x="ax.name.x" :y="ax.name.y" :text-anchor="ax.name.anchor" :transform="ax.name.rotate ? `rotate(${ax.name.rotate} ${ax.name.x} ${ax.name.y})` : undefined" dominant-baseline="central">{{ ax.name.text }}</text>
         </g>
         <text v-for="(l, i) in frame.labels" :key="'l' + i" class="ds3-label" :x="l.x" :y="l.y" :text-anchor="l.anchor" :fill="l.fill" dominant-baseline="central">{{ l.text }}</text>
         <g v-if="frame.key" class="ds3-key">
