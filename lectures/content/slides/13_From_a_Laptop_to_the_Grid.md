@@ -340,12 +340,12 @@ class: fill
   \text{seen} = 55\,112
   \text{sidebands} = 14\,496 + 13\,318
   = 27\,814
-  N_\text{bkg} = 27\,814 \times \frac{48}{40} = 33\,377
-  N_\text{sig} = 55\,112 − 33\,377 = 21\,735
-  \frac{N_\text{sig}}{N_\text{bkg}} = 0.65
+  N_{\text{bkg}} = 27\,814 \times \frac{48}{40} = 33\,377
+  N_{\text{sig}} = 55\,112 − 33\,377 = 21\,735
+  \frac{N_{\text{sig}}}{N_{\text{bkg}}} = 0.65
 " />
 
-<div class="note-text mt-md">Error bar: √n of the count in the bin. Signal to background: N<sub>sig</sub> ÷ N<sub>bkg</sub>.</div>
+<div class="note-text mt-md">Error bar: √n. Last line: signal to background.</div>
 
 </div>
 
@@ -432,7 +432,7 @@ hideInToc: true
   = \frac{574}{33\,377} = 1.7\%
   \text{purity} = \frac{\text{kept D}^0}{\text{all kept}}
   = \frac{2423}{2997} = 81\%
-  \text{purity before the cut} = \frac{21\,735}{55\,112} = 39\%
+  \text{purity before the cut} = 21\,735 \div 55\,112 = 39\%
 " />
 
 <div class="note-text mt-md">In a detector the false-alarm rate is called the fake rate.</div>
@@ -462,14 +462,14 @@ hideInToc: true
   3.984 \pm 0.066\%
 " />
 
-<div class="note-text mt-md">n: the rows that pass, N: all rows. The share inherits the ± √n of the count.</div>
+<div class="note-text mt-md">n: the rows that pass. N: all rows.</div>
 
 </div>
 
 </div>
 
 <!--
-**Say:** every rung is on the slide: a count, its root, both divided by all rows. Read "n over N, plus or minus root n over N".
+**Say:** a count n has the ± √n, 3649 ± 60, and the share inherits it: both are divided by all rows. Read "n over N, plus or minus root n over N".
 **If asked:** times √(1 − share): 0.98 here, so 3.984 ± 0.065%; for a small share the factor is close to 1.
 (~2 min)
 -->
@@ -483,9 +483,9 @@ hideInToc: true
 <FormulaSteps steps="
   \text{seen} = 2997 \pm \sqrt{2997} = 2997 \pm 54.7
   \text{sidebands} = 478 \pm \sqrt{478} = 478 \pm 21.9
-  N_\text{bkg} = (478 \pm 21.9) \times \frac{48}{40} = 573.6 \pm 26.2
+  N_{\text{bkg}} = (478 \pm 21.9) \times \frac{48}{40} = 573.6 \pm 26.2
   \sqrt{54.7^2 + 26.2^2} = 60.7
-  N_\text{sig} = 2423 \pm 61
+  N_{\text{sig}} = 2423 \pm 61
   61 \div 2423 = 2.5\%
 " />
 
@@ -508,7 +508,7 @@ hideInToc: true
   \text{scatter of the random pairs} = \sqrt{574} = 24.0
   \text{± of the expected 574} = 26.2
   \sqrt{24.0^2 + 26.2^2} = 35.5
-  z = \frac{N_\text{sig}}{35.5} = \frac{2423}{35.5} = 68
+  z = \frac{N_{\text{sig}}}{35.5} = \frac{2423}{35.5} = 68
   \text{without the cut:} \; z = \frac{21\,735}{271} = 80
 " />
 
@@ -676,8 +676,8 @@ hideInToc: true
 
 <FormulaSteps steps="
   32 \to 16 \to 8 \to 4 \to 2 \to 1
-  \text{rounds} = \log_2 N \text{, rounded up}
-  \log_2 32 = 5 \quad \text{because} \; 2^5 = 32
+  \text{rounds} = \log_2 \, N \text{, rounded up}
+  \log_2 \, 32 = 5 \quad \text{because} \; 2^5 = 32
 " />
 
 <div class="card card-primary pad-compact table-compact mt-md">
@@ -843,7 +843,7 @@ hideInToc: true
 <img class="fig mt-sm" src="/figures/viz_p13_amdahl_bar_12.svg">
 
 <FormulaSteps class="mt-md" steps="
-  5 \; \text{s} + \frac{95 \; \text{s}}{12} = 12.92 \; \text{s}
+  5 \; \text{s} + 95 \; \text{s} \div 12 = 12.92 \; \text{s}
   \text{speed-up} = \frac{\text{time on one core}}{\text{time on 12 cores}}
   = \frac{100}{12.92} = 7.74
 " />
@@ -1048,7 +1048,7 @@ hideInToc: true
   \text{time} = \frac{\text{distance}}{\text{speed}}
   = \frac{1645 \; \text{km}}{200\,000 \; \text{km/s}}
   = 8.23 \; \text{ms}
-  2 \times 8.23 = 16.5 \; \text{ms}
+  \times \, 2 = 16.5 \; \text{ms}
 " />
 
 <div class="note-text mt-md">Round trip: a request there and its answer back. Light in glass fibre: about 200 000 km/s.</div>

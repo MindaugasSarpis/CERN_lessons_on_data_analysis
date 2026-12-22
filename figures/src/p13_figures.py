@@ -323,7 +323,7 @@ def _d0_window():
     _same(level * (hi - lo) / 2, "n_bkg_exact", 1e-6)
     edges = np.arange(1816, 1914.001, 2)
     h, _ = np.histogram(m, edges)
-    fig, ax = plt.subplots(figsize=ex.SIDE)
+    fig, ax = plt.subplots(figsize=(4.6, 4.4))
     top = 4900
     ax.axvspan(lo, hi, color=KEPT, alpha=0.16, lw=0, zorder=0)
     for sb in (sb1, sb2):
@@ -447,9 +447,9 @@ def _amdahl_bar_12():
     _same(5 + piece, "amdahl95_12_run", 1e-9)
     _need(f"{piece:.2f} {5 + piece:.2f} {100 / (5 + piece):.2f}" == "7.92 12.92 7.74",
           "7.92 s, 12.92 s, 7.74")
-    w, h = FULL_W, 176
+    w, h = FULL_W, 164
     fig, ax = style.diagram(w, h)
-    lane, y0 = 9.5, 40
+    lane, y0 = 8.6, 38
     x5, xe = BAR_X + 5 * SCALE, BAR_X + (5 + piece) * SCALE
     style.dbox(ax, BAR_X, 6, 100 * SCALE, 22, dashed=True, r=0)
     style.dtext(ax, BAR_X + 50 * SCALE, 22, "one core: 100 s", size=14, color=FG2, ha="center")
