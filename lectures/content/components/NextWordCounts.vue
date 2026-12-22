@@ -3,7 +3,7 @@
   a line generated from those counts one word at a time.
 
     <NextWordCounts src="p14_text" class="fig-fill mt-sm" />
-    <NextWordCounts src="p14_text" word="the" class="fig-fill mt-sm" />    opens on a word
+    <NextWordCounts src="p14_text" word="of" class="fig-fill mt-sm" />     opens on a word
 
   Props
     src      the data file: passage (shown, its words can be clicked), vocab
@@ -34,15 +34,20 @@
   in the console.
 
   Numbers checked (data2027/p14_text.json; p14.json candle_followers,
-  candle_generate_greedy, candle_generate_drawn, candle_generate_drawn_more)
+  candle_followers_question, candle_generate_because)
+    of (1156): the 330 (0.285), a 63, this 58, water 39, air 35, it 29,
+      carbon 26, these 25; 228 different, 220 more
+    piece (57): of 51 (0.895), and 3, on 1, which 1, started 1; 5 different
     the (2271): air 137, candle 115, water 94; 524 different, 516 more
-    you (665): see 112, will 94, have 42; 105 different
-    at (118): the 45, once 18, home 6; 28 different
-    of (1156): the 330 (0.285); 228 different
-    carbonic (64): acid 63 (0.984), oxide 1 · lime (43): water 31, and 3, which 2
-    most frequent from "the": the air and the air and the air and the air and the
-    drawn from "the": the acid and by the bladder will do not merely let us and;
-      again: the darkest part of the other thing to recognise hydrogen this very same
+    because (69): the 16, it 15, we 10, you 5, of 5; 15 different
+    water (295): and 48, in 13, i 12; 93 different
+    carbonic (64): acid 63 (0.984), oxide 1
+    most frequent from "because": because the air and the air and the air and
+      the air and
+    drawn from "because": because of the light the bladder will do not merely
+      let us and; again: because when i am about to do not sour it still
+      higher you; a third time: because of sugar or chalk to understand
+      thoroughly these pieces of being changed
 -->
 <script setup>
 import { computed, watchEffect } from 'vue'

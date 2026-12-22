@@ -1,9 +1,9 @@
 <!--
-  SoftmaxTemperature (2027) — the scores of three next words into shares, at
+  SoftmaxTemperature (2027) — the scores of a few next words into shares, at
   a chosen temperature, and twenty words drawn with those shares.
 
-    <SoftmaxTemperature src="p14_text" prompt="at" :words="['the', 'once', 'home']"
-                        :scores="[3.807, 2.890, 1.792]" :t="1" class="fig-fill mt-sm" />
+    <SoftmaxTemperature src="p14_text" prompt="of" :words="['the', 'wood', 'potassium', 'paper']"
+                        :scores="[5.799, 2.197, 1.946, 1.792]" :t="1" class="fig-fill mt-sm" />
 
   Props
     src      the data file; its block `softmax` holds { prompt, words, counts,
@@ -14,11 +14,11 @@
     t        the temperature shown first (one of the block's temperatures)
     instruction, syncId
 
-  share = e^(score ÷ T) ÷ the total of the three; every step is a column:
+  share = e^(score ÷ T) ÷ the total over the words; every step is a column:
   score, score ÷ T, e to that power, share (also as a bar), and the number
   of the twenty drawn words. A score is ln of the word's count in the block:
   it is printed to three decimals (the slide's `scores`) and used with every
-  digit, so e^score is the count itself (45, not 45.02). "draw" draws `draws` words with the shares of
+  digit, so e^score is the count itself (330, not 329.97). "draw" draws `draws` words with the shares of
   the temperature shown; pressing it again draws another twenty; a change of
   temperature empties the tally.
 
@@ -31,16 +31,17 @@
   Colours: what the model computes (the shares) --c4; what is read off (the
   drawn words) --c3.
 
-  Numbers checked (data2027/p14_text.json, softmax; p14.json fn_softmax_at,
-  fn_softmax_at_3dec, softmax_draws)
-    T = 1: e 45.0, 18.0, 6.00, total 69.0; shares 0.652, 0.261, 0.087;
-      drawn 15, 3, 2 then 14, 3, 3
-    T = 0.5: scores ÷ T 7.613, 5.781, 3.584; e 2025, 324, 36.0, total 2385;
-      shares 0.849, 0.136, 0.015; drawn 17, 3, 0
-    T = 2: 0.501, 0.317, 0.183; drawn 13, 4, 3 then 14, 2, 4
-    T = 3: 0.445, 0.328, 0.227; drawn 12, 5, 3
-    T = 0.1: scores ÷ T 38.07, 28.90, 17.92; shares 1.000, 0.000, 0.000;
-      drawn 20, 0, 0
+  Numbers checked (data2027/p14_text.json, softmax; p14.json softmax_of,
+  softmax_draws_of), the words the, wood, potassium, paper after "of"
+    T = 1: e 330, 9, 7, 6, total 352; shares 0.938, 0.026, 0.020, 0.017;
+      drawn 20, 0, 0, 0 then 17, 3, 0, 0
+    T = 0.5: scores ÷ T 11.598, 4.394, 3.892, 3.584; e 108 900, 81, 49, 36,
+      total 109 066; shares 0.998, 0.001, 0.000, 0.000; drawn 20, 0, 0, 0
+      twice
+    T = 2: e 18.17, 3.00, 2.65, 2.45, total 26.26; shares 0.692, 0.114, 0.101,
+      0.093; drawn 16, 1, 1, 2 then 15, 1, 1, 3
+    T = 3: 0.543, 0.164, 0.150, 0.143; drawn 14, 2, 1, 3 then 14, 1, 1, 4
+    T = 0.1: shares 1.000, 0.000, 0.000, 0.000; drawn 20, 0, 0, 0 twice
 -->
 <script setup>
 import { computed, watchEffect } from 'vue'

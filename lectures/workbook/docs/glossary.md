@@ -200,7 +200,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | hash table | Buckets in an array, filled by the hash of each key. | [Week 12, slide 26](lectures/lecture_12.md) |
 | heatmap | Two positions and a colour: a grid of cells, each coloured by its value. | Lecture 7 (2026), slide 90 |
 | hexadecimal | Base 16, digits 0 to 9 and A to F: one digit for four bits, two for a byte. | [Week 1, slide 16](lectures/lecture_1.md); also Lecture 3 (2026), slide 18 |
-| hidden layer | Neurons between the inputs and the output. | [Week 14, slide 52](lectures/lecture_14.md) |
+| hidden layer | Neurons between the inputs and the output. | [Week 14, slide 53](lectures/lecture_14.md) |
 | histogram | Values counted in bins of equal width, one bar per bin. | [Week 6, slide 7](lectures/lecture_6.md); also [Week 7, slide 4](lectures/lecture_7.md), Lecture 7 (2026), slide 84, Lecture 8 (2026), slide 14 |
 | history | The commits of a repository, each pointing to its parent. | [Week 5, slide 10](lectures/lecture_5.md) |
 
@@ -217,7 +217,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | independent measurements | Measurements whose errors do not depend on one another. | [Week 8, slide 33](lectures/lecture_8.md) |
 | information | What the symbols say once their kind, source, row and unit are known. | Lecture 2 (2026), slide 7 |
 | instruction | One step a CPU can do: load, add, compare, jump. | [Week 2, slide 34](lectures/lecture_2.md) |
-| instruction tuning | Training a pretrained model further on questions and the answers people want. | [Week 14, slide 53](lectures/lecture_14.md) |
+| instruction tuning | Training a pretrained model further on questions and the answers people want. | [Week 14, slide 54](lectures/lecture_14.md) |
 | integer of fixed width | A whole number in a set number of bits: 8 bits hold −128 to 127. | [Week 2, slide 16](lectures/lecture_2.md) |
 | intercept | The value of the line at x = 0: b̂ = 7.41 °C, the line in 2016. | Lecture 9 (2026), slide 45 |
 | interpreter | The program `python`, which carries out the lines one by one from the top. | Lecture 5 (2026), slide 6 |

@@ -332,7 +332,7 @@ class: demo
 
 <div class="note-text">Upright at 30 GeV: 174 402 right. With w₁ = −0.03, w₂ = 0.04, b = −0.9: 180 403.</div>
 
-<PerceptronPlayground src="p14_points" :w1="-0.03" :w2="0" :b="0.9" row="100007" class="fig-fill mt-sm" />
+<PerceptronPlayground src="p14_points" :w1="-0.03" :w2="0" :b="0.9" row="100000" class="fig-fill mt-sm" />
 
 <!--
 **Do:** it opens on the cut at 30 GeV, 174 402 right, 69.8%; row 100007 is ringed, u = 0.587. Press "by hand" (w₂ to 0.04, b to −0.9): 180 403, 72.2%, and u = −0.313 + 3.152 − 0.9 = 1.939. Click another row.
@@ -1032,7 +1032,7 @@ class: demo
 
 <div class="note-text">Generating: draw a word from the row of the last word, append it, repeat.</div>
 
-<NextWordCounts src="p14_text" class="fig-fill mt-sm" />
+<NextWordCounts src="p14_text" word="of" class="fig-fill mt-sm" />
 
 <!--
 **Do:** click "the": air 137, candle 115, water 94, and 516 more. Click the bar of "air": and 37. Press the button "the", then "generate" on "most frequent": "the air and the air and the air …". Switch to "drawn" (the switch draws the line again from the same word): "the acid and by the bladder will do not merely let us and".
@@ -1199,7 +1199,7 @@ class: demo
 
 <div class="note-text">Each chip divides every score by one number before softmax.</div>
 
-<SoftmaxTemperature src="p14_text" prompt="at" :words="['the', 'once', 'home']" :scores="[3.807, 2.890, 1.792]" :t="1" class="fig-fill mt-sm" />
+<SoftmaxTemperature src="p14_text" prompt="of" :words="['the', 'wood', 'potassium', 'paper']" :scores="[5.799, 2.197, 1.946, 1.792]" :t="1" class="fig-fill mt-sm" />
 
 <!--
 **Do:** it opens on 0.652, 0.261, 0.087. Chip 0.5: the 0.849. "draw" (one press draws twenty words): the 17, once 3, home 0. Chip 2: the 0.501, home 0.183.
@@ -1377,7 +1377,7 @@ class: demo
 
 <div class="note-text">The mean loss falls as the score grows: training raises it. Every word scores every word: 1000 words, 1 000 000 scores.</div>
 
-<AttentionLines src="p14_attention" context="piece" :score="3" class="fig-fill mt-sm" />
+<AttentionLines src="p14_attention" context="piece" :score="3" :rules="true" class="fig-fill mt-sm" />
 
 <!--
 **Do:** it opens on "a piece of", score 3: weights 0.045, 0.909, 0.045, mean loss 1.28 over the 8 places of the text (potassium 4, paper 3, wood 1). Score to 0: three equal weights, 2.03. Score to 6: 1.21; it cannot go below 1.20. Switch to "of the carbonic": 0.70 at 0, 0.07 at 3.
@@ -1417,6 +1417,22 @@ hideInToc: true
 **Say:** the room's sentence again: each word's share, each word's loss, their mean 2.16. "burns" costs most.
 **Say:** the counts of Lectures I–V of the book are tried on Lecture VI, which they were not made from, as the neuron was tried on test rows. 2412 of its 6022 pairs, 40%, never occur in I–V: a counted table gives them p = 0, and −ln 0 has no finite value. Softmax never gives 0, so a network has a finite loss on every word.
 (~2.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# Two Numbers for Every **Word**
+
+<div class="note-text">Every word holds two trained numbers, x₁ and x₂. A next word's score: u = w₁x₁ + w₂x₂ + b; then softmax, and one draw.</div>
+
+<WordLists src="p14_wordlists" word="will" :pass="3000" class="fig-fill mt-sm" />
+
+<!--
+**Do:** it opens after 3000 passes, mean loss 4.86, on "will": its nearest words are may, would, must, cannot, should, can. Pass 0: loss 7.80, the nearest are weight, and, me, power, larger, cotton. Chip "of", then "next word": u of "the" = 3.030 × 0.227 + (−1.978) × (−0.776) + 6.666 = 8.889, share 0.273, counted 0.285. Chip "because", then "draw".
+(~4 min)
 -->
 
 ---

@@ -14,7 +14,10 @@ p14.json; a difference stops the build (_same).
 The slide of each figure (deck 14_Machine_Learning.md): opening 4,
 collision 6, cut 8, points 14, share 17, exp 18, sigmoid 19, ln 21, loss 22,
 step_loss 24, training 27, calibration 28, products 29, weight 31,
-pair_score 48, sizes 52, answer 56; For the Curious: window 61, bend 69.
+pair_score 48, sizes 53, answer 57; For the Curious: window 62, bend 70.
+One row is followed from the score to the loss, row 100000 at the weights of
+the cut (w1 = -0.03, w2 = 0, b = 0.9): ringed in points, its u = -0.650 in exp
+and sigmoid, its loss in loss.
 
 Colours, the same in every figure of the week (as in P11): signal C1,
 background C2; the neuron's function (e to a power, the sigmoid, the loss,
@@ -241,10 +244,10 @@ def points():
 
 def _points():
     """2000 training rows as points, one colour per label; the cut at 30 GeV
-    upright; row 100007 ringed (x1 = 10.418, x2 = 78.800 GeV, signal)."""
+    upright; row 100000 ringed (x1 = 51.655, x2 = 32.638 GeV, signal)."""
     ids, x1, x2, y = points()
-    row = num("hand_three_rows")["100007"]
-    k = int(np.flatnonzero(ids == 100007)[0])
+    row = num("cut_three_rows")["rows"]["100000"]
+    k = int(np.flatnonzero(ids == 100000)[0])
     assert (x1[k], x2[k], y[k]) == (row["x1"], row["x2"], row["label"])
     xlim, ylim = (0, 200), (20, 160)
     beyond = int(((x1 > xlim[1]) | (x2 > ylim[1])).sum())
@@ -254,8 +257,8 @@ def _points():
     ax.text(31.5, ylim[1] - 3, "cut at 30 GeV", color=style.FG, fontsize=TXT, ha="left",
             va="top")
     ax.plot(x1[k], x2[k], "o", ms=13, mfc="none", mec=style.FG, mew=1.6, zorder=5)
-    ax.annotate(f"row 100007\n({row['x1']:.3f}, {row['x2']:.3f})", xy=(x1[k], x2[k]),
-                xytext=(58, 118), textcoords="data", color=style.FG, fontsize=TXT,
+    ax.annotate(f"row 100000\n({row['x1']:.3f}, {row['x2']:.3f})", xy=(x1[k], x2[k]),
+                xytext=(72, 118), textcoords="data", color=style.FG, fontsize=TXT,
                 ha="left", va="center", linespacing=1.3,
                 arrowprops=dict(arrowstyle="-", color=style.FG, lw=0.9, shrinkA=2, shrinkB=8))
     handles = [Line2D([], [], ls="", marker="o", ms=6, color=c, label=f"{n} ({style.thousands(m)})")
@@ -294,18 +297,29 @@ def _share():
 # ---- slides 18 to 22: e, the sigmoid, ln, the loss -----------------------------------------
 
 def _exp():
-    """e to the power u from -2 to 2, the three points of the table."""
+    """e to the power u from -2 to 2, the three points of the table, and the
+    two powers of the worked steps, 0.650 and -0.650, in the read-out colour."""
     e = num("fn_exp")
     u = np.linspace(-2, 2, 300)
     fig, ax = plt.subplots(figsize=SIDE)
     ax.plot(u, np.exp(u), color=FUNC, lw=2.2, zorder=3)
-    for v, (dx, dy, ha) in ((-2, (2, 14, "left")), (0, (-10, 10, "right")), (2, (-10, 0, "right"))):
+    for v, (dx, dy, ha, va) in ((-2, (2, 14, "left", "bottom")), (0, (9, -5, "left", "top")),
+                                (2, (-10, 0, "right", "bottom"))):
         val = _same(math.exp(v), "fn_exp", pick=lambda d, v=v: d[str(v)])
         ax.plot(v, val, "o", ms=7, color=style.FG, zorder=5)
         text = f"{val:.3f}" if v < 0 else (f"{val:.0f}" if v == 0 else f"{val:.2f}")
         power = f"{style.MINUS}2" if v < 0 else str(v)
         ax.annotate(f"$e^{{{power}}}$ = {text}", xy=(v, val), xytext=(dx, dy),
-                    textcoords="offset points", color=style.FG, fontsize=13, ha=ha, va="bottom")
+                    textcoords="offset points", color=style.FG, fontsize=13, ha=ha, va=va)
+    # the score of row 100000 at the cut is -0.650: e to 0.650 and to -0.650
+    for v, (dx, dy, ha, va) in ((-0.65, (-8, 24, "right", "bottom")), (0.65, (-9, 6, "right", "bottom"))):
+        val = _same(math.exp(v), "fn_exp", pick=lambda d, v=v: d[str(v)])
+        ax.plot(v, val, "o", ms=7, color=READ, zorder=6)
+        power = f"{style.MINUS}0.650" if v < 0 else "0.650"
+        ax.annotate(f"$e^{{{power}}}$ = {val:.3f}", xy=(v, val), xytext=(dx, dy),
+                    textcoords="offset points", color=READ, fontsize=13, ha=ha, va=va,
+                    arrowprops=dict(arrowstyle="-", color=READ, lw=0.8, shrinkA=1, shrinkB=5)
+                    if abs(dy) > 12 else None)
     assert abs(e["2"] - 7.3890561) < 1e-7
     ax.axhline(0, color=style.DIM, lw=0.8, zorder=1)
     ax.set(xlabel="power $u$", ylabel="$e^u$", xlim=(-2.2, 2.2), ylim=(-0.4, 8.0))
@@ -313,7 +327,8 @@ def _exp():
 
 
 def _sigmoid():
-    """The sigmoid of u with the step it replaces; u = -2, 0, 2 marked."""
+    """The sigmoid of u with the step it replaces; u = -2, 0, 2 marked, and
+    the score of row 100000 at the cut, u = -0.650, in the read-out colour."""
     u = np.linspace(-6, 6, 400)
     fig, ax = plt.subplots(figsize=SIDE)
     ax.plot([-6, 0, 0, 6], [0, 0, 1, 1], color=style.DIM, lw=1.4, ls="--", zorder=2)
@@ -329,6 +344,12 @@ def _sigmoid():
         ax.plot(v, val, "o", ms=7, color=style.FG, zorder=5)
         ax.annotate(f"$u$ = {style.thousands(v)}:  {val:.2f}", xy=(v, val), xytext=(dx, dy),
                     textcoords="offset points", color=style.FG, fontsize=TXT, ha=ha, va=va)
+    v = -0.65
+    val = _same(float(sigmoid(v)), "fn_sigmoid", pick=lambda d: d["-0.65"])
+    _same(val, "cut_three_rows", pick=lambda d: d["rows"]["100000"]["yhat"], tol=2e-4)   # u = -0.64965
+    ax.plot(v, val, "o", ms=8, color=READ, zorder=6)
+    ax.annotate(f"$u$ = {style.MINUS}0.650:  {val:.3f}", xy=(v, val), xytext=(-9, 7),
+                textcoords="offset points", color=READ, fontsize=TXT, ha="right", va="bottom")
     ax.set(xlabel="score $u$", ylabel=r"$\hat{y}$", xlim=(-6, 6), ylim=(-0.06, 1.08))
     style.save(fig, "viz_p14_sigmoid")
 
@@ -370,16 +391,18 @@ def _ln():
 
 
 def three_rows():
-    """The three rows of slide 22 through w1 = -0.03, w2 = 0.04, b = -0.9."""
+    """The three rows of the loss table through the weights of the cut,
+    w1 = -0.03, w2 = 0, b = 0.9."""
     out = {}
-    for rid, r in num("hand_three_rows").items():
-        u = -0.03 * r["x1"] + 0.04 * r["x2"] - 0.9
+    stored = num("cut_three_rows")
+    for rid, r in stored["rows"].items():
+        u = -0.03 * r["x1"] + 0.9
         yhat = float(sigmoid(u))
         p = yhat if r["label"] == 1 else 1 - yhat
         assert abs(u - r["u"]) < 6e-6 and abs(p - r["p"]) < 1e-7 and abs(-math.log(p) - r["loss"]) < 1e-6
         out[rid] = dict(label=r["label"], yhat=yhat, p=p, loss=-math.log(p))
-    _same(math.prod(v["p"] for v in out.values()), "hand_three_product")
-    _same(sum(v["loss"] for v in out.values()), "hand_three_loss_sum")
+    _same(math.prod(v["p"] for v in out.values()), "cut_three_rows", pick=lambda d: d["product"])
+    _same(sum(v["loss"] for v in out.values()), "cut_three_rows", pick=lambda d: d["loss_sum"])
     return out
 
 
@@ -390,8 +413,8 @@ def _loss():
     p = np.linspace(0.01, 1, 400)
     fig, ax = plt.subplots(figsize=SIDE)
     ax.plot(p, -np.log(p), color=FUNC, lw=2.2, zorder=3)
-    place = {"100007": (0.905, 0.72, "center"), "100001": (0.70, 0.86, "right"),
-             "100000": (0.27, 1.62, "left")}
+    place = {"100001": (0.905, 0.72, "center"), "100007": (0.50, 1.02, "left"),
+             "100000": (0.42, 1.95, "left")}
     for rid, r in rows.items():
         c = SIG if r["label"] else BKG
         ax.plot(r["p"], r["loss"], "o", ms=8, color=c, zorder=5)
