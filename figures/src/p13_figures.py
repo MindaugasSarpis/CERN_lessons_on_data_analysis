@@ -9,13 +9,15 @@ lectures/workbook/docs/data/D0_KPi.csv (LHCb, CERN Open Data record 401) and
 compared with what the week's data script wrote to
 lectures/content/data2027/ (p13.json, p13_pt.json, p13_d0_trigger.json); the
 trigger rates come from p13_trigger_rates.json, the four times from
-p13_overhead.json. A difference stops the build (_same, _need).
+p13_overhead.json, the law's predicted and measured times from
+p13_amdahl.json. A difference stops the build (_same, _need).
 
 Colours, the same in every figure of the week and in its demos: what a cut
 or a trigger keeps, the signal window and the part of a run that splits in
 C1; the random pairs and the bunches of the second beam in C2; graphics
 cards in C3; CPUs in C5; the part that does not split, the sidebands and the
-reference lines in the dim grey.
+reference lines in the dim grey. The sum timed (three_ways and the demo
+ProcessOverhead): the loop C1, four processes C2, one array operation C3.
 
 The slide of each figure:
   cut_before_after  A Cut on PT Keeps 3649 of 91 583 Candidates
@@ -26,6 +28,7 @@ The slide of each figure:
   error_bar         The +- of a Kept Share
   pt_low            69 of 91 583 Candidates Lie Below 2500 MeV/c
   three_ways        The Sum of PT Timed Four Ways on One Machine
+  law_times_0|1|2   The Law's Times for Four and Eight Processes (one per click)
   amdahl_bar        A Run of 100 s, of Which 95 s Split
   amdahl_bar_12     The Same Run on 12 Cores
   move_1tb          Time to Move One Terabyte
@@ -56,12 +59,14 @@ NUM = json.loads((DATA / "p13.json").read_text())["numbers"]
 CUTS = json.loads((DATA / "p13_d0_trigger.json").read_text())
 RATES = json.loads((DATA / "p13_trigger_rates.json").read_text())
 OVERHEAD = json.loads((DATA / "p13_overhead.json").read_text())
+LAW = json.loads((DATA / "p13_amdahl.json").read_text())
 PT_HIST = json.loads((DATA / "p13_pt.json").read_text())
 
 FG, FG2, DIM = style.FG, style.FG2, style.DIM
 KEPT = style.C1        # kept by a cut or a level; the signal window; what splits
 PAIRS = style.C2       # random pairs; the second beam
 GPU = style.C3
+ARRAY = style.C3       # one array operation, in the figure of the four times and in ProcessOverhead
 CPU = style.C5
 FPGA = style.C1
 PX = style.PX_PT       # one slide pixel in points
@@ -388,7 +393,7 @@ def _ms(v):
 
 def _three_ways():
     """The four times of p13_overhead.json on a logarithmic axis, in ms."""
-    rows = (("one array operation", OVERHEAD["array_ms"], FG),
+    rows = (("one array operation", OVERHEAD["array_ms"], ARRAY),
             ("the loop, one process", OVERHEAD["loop_ms"], KEPT),
             ("four processes, already running", OVERHEAD["four_running_ms"], PAIRS),
             ("four processes, started each time", OVERHEAD["four_started_ms"], PAIRS))
@@ -410,6 +415,64 @@ def _three_ways():
     ax.xaxis.set_major_locator(mticker.LogLocator(numticks=9))
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:g}"))
     style.save(fig, "viz_p13_three_ways")
+
+
+# ---- the law's times against the measured ones ------------------------------------------
+
+def _law_times(shown):
+    """Left: the run time the law gives, rest + split ÷ processes, with the
+    times of one and two processes that gave it (hollow) and the first
+    `shown` of the times measured afterwards (filled). Right: measured minus
+    predicted for the same points, in ms. Every number is p13_amdahl.json's,
+    as the slide's table prints it."""
+    rest, split = LAW["rest_ms"], LAW["split_ms"]
+    times = {e["processes"]: e["ms"] for e in LAW["times_ms"]}
+    tests = LAW["tests"]
+    _need((rest, split, LAW["used_for_f"]) == (27, 606, [1, 2]) and [t["processes"] for t in tests] == [4, 8],
+          "27 ms, 606 ms from one and two processes, tested on four and eight")
+    for n in LAW["used_for_f"]:
+        _need(rest + split / n == times[n], f"the law through the time of {n}")
+    for t in tests:
+        _need(abs(rest + split / t["processes"] - t["predicted_ms"]) < 0.051 and
+              t["measured_ms"] == times[t["processes"]], f"the times of {t['processes']} processes")
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 2.75), gridspec_kw={"width_ratios": (1.25, 1),
+                                                                               "wspace": 0.34})
+    n = np.linspace(1, 8.6, 300)
+    left.plot(n, rest + split / n, color=KEPT, lw=2.0, zorder=3)
+    left.text(8.5, 400, f"the law: {rest} + {split} ÷ processes", color=KEPT, fontsize=ex.TEXT_PT, ha="right",
+              va="center")
+    right.axhline(0, color=KEPT, lw=2.0, zorder=3)
+    right.text(8.75, -0.6, "the law", color=KEPT, fontsize=ex.TEXT_PT, ha="right", va="top")
+    hollow = dict(marker="o", ms=8.5, mfc=style.BG, mec=FG, mew=1.8, ls="none", zorder=5)
+    filled = dict(marker="o", ms=8.5, mfc=FG, mec=FG, mew=1.8, ls="none", zorder=5)
+    for k in LAW["used_for_f"]:
+        left.plot(k, times[k], **hollow)
+        left.text(k + 0.28, times[k] + 14, f"{times[k]} ms", fontsize=ex.TEXT_PT, va="bottom")
+        right.plot(k, 0, **hollow)
+    left.text(1.45, 545, "gave the 27 and the 606", color=FG2, fontsize=ex.TEXT_PT, va="center")
+    right.text(0.75, 0.95, "0: these two gave the law", color=FG2, fontsize=ex.TEXT_PT, va="bottom")
+    for t in tests[:shown]:
+        k, diff = t["processes"], round(t["measured_ms"] - t["predicted_ms"], 1)
+        left.plot(k, t["measured_ms"], **filled)
+        left.text(k, t["measured_ms"] + 42, f"{t['measured_ms']} ms", fontsize=ex.TEXT_PT, ha="center",
+                  va="bottom")
+        right.plot(k, diff, **filled)
+        if diff < 0:
+            right.text(k, diff - 0.9, f"{style.signed(diff, 1)} ms", fontsize=ex.TEXT_PT, ha="center", va="top")
+        else:
+            right.text(k - 0.3, diff, f"{style.signed(diff, 1)} ms", fontsize=ex.TEXT_PT, ha="right", va="center")
+    _need(shown < 2 or [round(t["measured_ms"] - t["predicted_ms"], 1) for t in tests] == [-0.5, 4.2],
+          "−0.5 ms and +4.2 ms")
+    for ax in (left, right):
+        ax.set(xlim=(0.4, 8.9), xlabel="processes")
+        ax.xaxis.set_major_locator(mticker.FixedLocator([1, 2, 4, 8]))
+        ax.xaxis.set_minor_locator(mticker.FixedLocator([3, 5, 6, 7]))
+    left.set(ylim=(0, 720), ylabel="run time (ms)")
+    left.yaxis.set_major_locator(mticker.MultipleLocator(200))
+    right.set(ylim=(-6, 6), ylabel="measured − predicted (ms)")
+    right.yaxis.set_major_locator(mticker.MultipleLocator(2))
+    right.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: style.signed(v, 0) if v else "0"))
+    style.save(fig, f"viz_p13_law_times_{shown}")
 
 
 # ---- the run of 100 s ------------------------------------------------------------------
@@ -681,7 +744,9 @@ def _job_to_data():
 def _collision_to_plot():
     """The chain of the lecture: crossings, graphics cards, CPUs, storage,
     the grid, the file, a laptop; under it the four counts of the cut, the
-    kept share and the efficiency."""
+    kept share and the efficiency, and at the right what the cut changes:
+    the candidates, the purity, z and the ± of the yield without the cut and
+    with it."""
     e = next(x for x in RATES["experiments"] if x["id"] == "lhcb")
     c, a = cut_row(6000), cut_row(0)
     _need(_hz(e["in_hz"]) == "30 MHz" and e["keep_first"] == 30 and e["gpus"] == 500
@@ -710,8 +775,24 @@ def _collision_to_plot():
     last = w - 2 - 50
     style.darrow(ax, (last, 121), (last, 166), tone=FG2)
     style.dtext(ax, last - 12, 148, "the cut PT > 6000 MeV/c", size=15, ha="right")
+    # what the cut changes: without it and with it, under the arrow
+    change = (("candidates", style.thousands(a["kept"]), style.thousands(c["kept"])),
+              ("purity", f"{100 * a['purity']:.0f}%", f"{100 * c['purity']:.0f}%"),
+              ("z", f"{a['z']:.0f}", f"{c['z']:.0f}"),
+              ("± of the yield", f"{a['err_sig_pct']:.1f}%", f"{c['err_sig_pct']:.1f}%"))
+    _need([row[1:] for row in change] == [(style.thousands(91583), "3649"), ("39%", "81%"), ("80", "68"),
+                                          ("1.4%", "2.5%")], "what the cut changes")
+    lx, c1 = 592, last - 68
+    style.dtext(ax, c1, 198, "no cut", size=14, color=FG2, ha="center")
+    style.dtext(ax, last, 198, "cut", size=14, color=FG2, ha="center")
+    ax.plot([lx, w - 2], [208, 208], color=style.HAIR, lw=1.0 * PX)
+    for k, (name, before, after) in enumerate(change):
+        y = 234 + 28 * k
+        style.dtext(ax, lx, y, name, size=15, color=FG2)
+        style.dtext(ax, c1, y, before, size=16, ha="center")
+        style.dtext(ax, last, y, after, size=16, kind="bold", ha="center")
     # the four counts
-    tx, ty, cw, ch = 372, 208, 112, 44
+    tx, ty, cw, ch = 300, 208, 90, 44
     for k, head in enumerate(("kept", "removed", "all")):
         style.dtext(ax, tx + cw * (k + 0.5), ty - 10, head, size=14, color=FG2, ha="center")
     data = (("D⁰", (c["n_sig"], a["n_sig"] - c["n_sig"], a["n_sig"]), KEPT),
@@ -733,7 +814,7 @@ def _collision_to_plot():
     m, pt = table()
     edges = np.arange(1816, 1914.001, 2)
     hc, _ = np.histogram(m[pt > 6000], edges)
-    px, py, pw, ph = 24, 340, 214, 140
+    px, py, pw, ph = 6, 340, 172, 140
     sx, sy = pw / (edges[-1] - edges[0]), ph / 270
     pts = [(px, py)]
     for k, v in enumerate(hc):
@@ -795,6 +876,9 @@ FIGURES = {
     "viz_p13_error_bar": _error_bar,
     "viz_p13_pt_low": _pt_low,
     "viz_p13_three_ways": _three_ways,
+    "viz_p13_law_times_0": functools.partial(_law_times, 0),
+    "viz_p13_law_times_1": functools.partial(_law_times, 1),
+    "viz_p13_law_times_2": functools.partial(_law_times, 2),
     "viz_p13_amdahl_bar": _amdahl_bar,
     "viz_p13_amdahl_bar_12": _amdahl_bar_12,
     "viz_p13_move_1tb": _move_1tb,

@@ -3,8 +3,9 @@
  "near": "Vilnius",
  "far": "CERN",
  "km": 1645.0,
- "routers": 3,
- "far_label": "info.cern.ch · the address of the first website, CERN, 1991",
+ "routers_drawn": 3,
+ "routers_note": "drawing only: how many diamonds stand on the line. No router was counted; the recorded ping (p13_overhead.json, ttl=48) does not give their number",
+ "far_label": "info.cern.ch · the address of the first website",
  "far_label_sources": [
   "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
  ],

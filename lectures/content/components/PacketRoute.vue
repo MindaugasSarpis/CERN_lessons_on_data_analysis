@@ -7,8 +7,10 @@
   Props
     src        the data file (data2027/<src>.json, written by
                figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py): near,
-               far, km, routers, far_label, light_round_trip_ms,
-               round_trip_max_ms, round_trip_step_ms, packet_bytes, files
+               far, km, routers_drawn (how many diamonds stand on the line:
+               a drawing, not a count, so no number of routers is printed),
+               far_label, light_round_trip_ms, round_trip_max_ms,
+               round_trip_step_ms, packet_bytes, files
                ({ id, label, bytes[, rows] }), mbit_stops
     sizeBytes  the file shown first (the entry of `files` with these bytes)
     rttMs      the round trip shown first, in ms
@@ -19,23 +21,29 @@
   one wait, then the bytes at the full rate; no slow start, no lost packets.
   With "one request per row" the wait is paid once for every row of the file
   that has rows; pressing it shows that file, and pressing a file without
-  rows turns it off. packets = size ÷ packet_bytes, rounded up. The round
-  trip cannot go under the file's light_round_trip_ms.
+  rows turns it off. packets = size ÷ packet_bytes, rounded up; with one
+  request per row every answer travels on its own, so there is at least one
+  packet per row. The round trip cannot go under the file's
+  light_round_trip_ms. A part under 1 ms prints in ms (0.31 ms) and in the
+  sum with one significant digit (0.0003), never as 0.000.
 
-  Draws: the route from `near` to `far` with its routers, the file as packets
-  moving along it (a dashed line that runs; still under reduced motion), and
-  one bar of the transfer time cut into its two parts. Prints: the packets,
-  the requests, both parts, their sum, and which part is the larger.
+  Draws: the route from `near` to `far` with routers on it, the file as
+  packets moving along it (a dashed line that runs; still under reduced
+  motion), and one bar of the transfer time cut into its two parts. Prints:
+  the packets, the requests, both parts, their sum, and which part is the
+  larger.
 
   Numbers checked (data2027/p13_route.json; p13.json file_time_100mbit,
   packets_1500, one_request_*, tb_time_*)
     3.9 MB, 100 Mbit/s, 42 ms: 2618 packets; 0.042 + 0.314 = 0.36 s; sending is the larger part
     1 Gbit/s: 0.042 + 0.031 = 0.07 s; waiting is the larger part
-    10 Mbit/s: 0.042 + 3.141 = 3.18 s · 100 Gbit/s: 0.042 + 0.000 = 0.04 s
+    10 Mbit/s: 0.042 + 3.141 = 3.18 s · 100 Gbit/s: sending 0.31 ms,
+      0.042 + 0.0003 = 0.04 s
     round trip 16.5 ms (the limit set by light): 0.017 + 0.314 = 0.33 s · 300 ms: 0.61 s
     1 TB, 100 Mbit/s: 666 666 667 packets; 0.042 s + 22 h = 22 h
-    one request per row, 3.9 MB: 91 583 requests; 64 min + 0.314 s = 64 min;
-      at 1 Gbit/s still 64 min
+    one request per row, 3.9 MB: 91 583 requests, 91 583 packets, one row of
+      about 43 bytes each (3 926 142 ÷ 91 583 = 42.9); 64 min + 0.314 s =
+      64 min; at 1 Gbit/s still 64 min
 -->
 <script setup>
 import { computed } from 'vue'
@@ -88,12 +96,15 @@ const T = computed(() => {
   const requests = perRow.value ? F.value.rows : 1
   const wait = (requests * rtt.value) / 1000
   const send = (F.value.bytes * 8) / (mbit.value * 1e6)
-  return { requests, wait, send, total: wait + send, packets: Math.ceil(F.value.bytes / data.value.packet_bytes) }
+  const full = Math.ceil(F.value.bytes / data.value.packet_bytes)
+  // every answer is sent on its own: one request per row cannot take fewer packets than rows
+  return { requests, wait, send, total: wait + send, packets: perRow.value ? Math.max(requests, full) : full }
 })
 
 // ---- how the numbers are written ----
 const linkText = (m) => (m >= 1000 ? fmt(m / 1000, { unit: 'Gbit/s' }) : fmt(m, { unit: 'Mbit/s' }))
 function dur(s, digits = 2) {
+  if (s > 0 && s < 0.001) return fmt(s * 1000, { sig: 2, unit: 'ms' })
   if (s < 10) return fmt(s, { digits, unit: 's' })
   if (s < 100) return fmt(s, { digits: 0, unit: 's' })
   if (s < 7200) return fmt(s / 60, { digits: 0, unit: 'min' })
@@ -101,12 +112,17 @@ function dur(s, digits = 2) {
   return fmt(s / 86400, { digits: s < 864000 ? 1 : 0, unit: 'days' })
 }
 const small = computed(() => T.value.wait < 10 && T.value.send < 10)
+// seconds without the unit, for the sum: three decimals, one significant digit under 1 ms
+const secs = (s) => (s > 0 && s < 0.001 ? fmt(s, { sig: 1 }) : fmt(s, { digits: 3 }))
 const sumText = computed(() => {
   const t = T.value
-  if (small.value) return `${fmt(t.wait, { digits: 3 })} + ${fmt(t.send, { digits: 3 })} = ${dur(t.total)}`
+  if (small.value) return `${secs(t.wait)} + ${secs(t.send)} = ${dur(t.total)}`
   return `${dur(t.wait, 3)} + ${dur(t.send, 3)} = ${dur(t.total)}`
 })
 const larger = computed(() => (T.value.wait > T.value.send ? 'waiting is the larger part' : 'sending is the larger part'))
+const packetText = computed(() => (perRow.value
+  ? `${fmt(T.value.packets)} packets, one row of about ${fmt(Math.round(F.value.bytes / F.value.rows))} bytes each`
+  : `${F.value.label} in ${fmt(T.value.packets)} packets of ${fmt(data.value.packet_bytes)} bytes`))
 const waitName = computed(() => (perRow.value ? `waiting for ${fmt(T.value.requests)} answers` : 'waiting for the answer'))
 
 // ---- the drawing ----
@@ -119,7 +135,7 @@ const G = computed(() => {
   const x1 = w - 34
   const yr = Math.round(h * 0.27)                    // the route
   const yb = Math.round(h * 0.74)                    // the bar of the time
-  const n = data.value.routers
+  const n = data.value.routers_drawn ?? 0
   const routers = Array.from({ length: n }, (_, j) => x0 + ((x1 - x0) * (j + 1)) / (n + 1))
   const t = T.value
   const full = x1 - x0
@@ -165,8 +181,8 @@ const label = computed(() => (ready.value ? `${F.value.label} from ${data.value.
           <circle class="prt-end" :cx="G.x1" :cy="G.yr" r="8" />
           <text class="ixf-label prt-fg" :x="G.x0 - 12" :y="G.yr - 20">{{ data.near }}</text>
           <text class="ixf-label prt-fg" :x="G.x1 + 12" :y="G.yr - 20" text-anchor="end">{{ data.far }}</text>
-          <text class="ixf-tl prt-dim" :x="(G.x0 + G.x1) / 2" :y="G.yr - 20" text-anchor="middle">{{ F.label }} in {{ fmt(T.packets) }} packets of {{ fmt(data.packet_bytes) }} bytes</text>
-          <text class="ixf-tl prt-dim" :x="(G.x0 + G.x1) / 2" :y="G.yr + 30" text-anchor="middle">{{ fmt(data.km) }} km, {{ fmt(data.routers) }} routers on the way</text>
+          <text class="ixf-tl prt-dim" :x="(G.x0 + G.x1) / 2" :y="G.yr - 20" text-anchor="middle">{{ packetText }}</text>
+          <text class="ixf-tl prt-dim" :x="(G.x0 + G.x1) / 2" :y="G.yr + 30" text-anchor="middle">{{ fmt(data.km) }} km along the surface; routers on the way</text>
           <text class="ixf-tl prt-dim" :x="G.x1 + 12" :y="G.yr + 52" text-anchor="end">{{ data.far_label }}</text>
           <!-- the time, in its two parts -->
           <text class="ixf-tl prt-wait-text" :x="G.x0" :y="G.yb - G.barH / 2 - 10">{{ waitName }} · {{ dur(T.wait, 3) }}</text>

@@ -16,10 +16,12 @@
             (pt_hist); the window, the sidebands and the three marks.
     cut     the cut shown first, 0 to 10 000 MeV/c in steps of 250 (0: none)
     view    "counts" (default): the PT histogram with the cut, and the
-            readout kept, N_sig, N_bkg, signal to background, the share of the
-            D⁰ kept. "z": z against the cut in place of the PT histogram, the
-            file's marks as buttons, and the readout z, the ± of N_sig, purity
-            and efficiency.
+            readout kept, kept share, N_sig, N_bkg, signal to background,
+            the share of the D⁰ kept. "z": z against the cut in place of the
+            PT histogram, the file's marks as buttons, and the readout z, the
+            ± of N_sig, purity, efficiency, kept and kept share. The count
+            and its share stand on two rows: "91 583 · 100%" on one is wider
+            than the column.
     syncId  a suffix for a second copy
 
   Draws. Left, view "counts": the candidates per 250 MeV/c of PT on a
@@ -114,11 +116,13 @@ const readout = computed(() => {
       { label: '± of *N*_{sig}', value: `${fmt(k.err_sig, { digits: 0 })} · ${fmt(k.err_sig_pct, { digits: 2, unit: '%' })}` },
       { label: 'purity', value: pct(k.n_sig, k.window) },
       { label: 'efficiency', value: pct(k.n_sig, a.n_sig) },
-      { label: 'kept', value: `${fmt(k.kept)} · ${pct(k.kept, data.value.rows)}` },
+      { label: 'kept', value: fmt(k.kept) },
+      { label: 'kept share', value: pct(k.kept, data.value.rows) },
     ]
   }
   return [
-    { label: 'kept', value: `${fmt(k.kept)} · ${pct(k.kept, data.value.rows)}` },
+    { label: 'kept', value: fmt(k.kept) },
+    { label: 'kept share', value: pct(k.kept, data.value.rows) },
     { label: '*N*_{sig}', value: fmt(k.n_sig) },
     { label: '*N*_{bkg}', value: fmt(k.n_bkg) },
     { label: 'signal to background', value: fmt(k.n_sig / k.n_bkg, { digits: 2 }), tone: 'accent' },
@@ -177,7 +181,13 @@ const zDot = computed(() => {
   const rising = !!next && next.z > c.value.z
   const edge = x > A.box.r - 54
   const left = rising || edge
-  return { x, y: A.y(c.value.z), text: fmt(c.value.z, { digits: 1 }), tx: x + (left ? -9 : 9), ty: A.y(c.value.z) - (edge && !rising ? 18 : 10), anchor: left ? 'end' : 'start' }
+  // at the right edge the curve comes down to the dot from the left and the frame's
+  // ticks stand beside it: the number goes under the curve, left of the ticks
+  // (above the curve when the dot is too near the bottom axis)
+  const y = A.y(c.value.z)
+  const lift = edge && !rising
+  const under = lift && y + 17 < A.box.b - 8
+  return { x, y, text: fmt(c.value.z, { digits: 1 }), tx: x + (lift ? -12 : left ? -9 : 9), ty: y + (lift ? (under ? 17 : -36) : -10), anchor: left ? 'end' : 'start' }
 })
 function dragTo(p) {
   const A = zView.value ? zAx.value : ptAx.value

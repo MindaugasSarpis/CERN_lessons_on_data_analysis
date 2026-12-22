@@ -158,6 +158,9 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `cut6000_err_no_d0` | 35.5 | rows | √(24.0² + 26.2²) |  |
 | `cut6000_sqrt_n_bkg` | 24 | rows | √574 |  |
 | `cut0_err_no_d0` | 271 | rows | √(33 377 + (1.2 × √27 814)²) |  |
+| `cut0_sqrt_n_bkg` | 183 | rows | √33 377 |  |
+| `cut0_err_bkg` | 200 | rows | 1.2 × √27 814 |  |
+| `cut0_err_no_d0_rounded` | 271 | rows | √(183² + 200²), from the two rounded parts |  |
 | `yield_err_ratio_6000` | 1.8 |  | ± of the yield in % at 6000 ÷ without a cut |  |
 | `file_ratio_6000` | 25 |  | 91 583 ÷ 3649 |  |
 | `mark_purest` | 7000 | MeV/c | among the cuts in steps of 250 |  |
@@ -277,6 +280,14 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `law_speedup_8` | 5.91589 |  | one ÷ 8 processes, measured |  |
 | `law_speedup_pred_8` | 6.16058 |  | one ÷ 8 processes, predicted |  |
 | `law_speedup_2` | 1.91818 |  | one ÷ two processes, measured |  |
+| `law_alt_t1_ms` | 637 | ms | 1000 passes as a loop, no process started (t1000_loop_ms) |  |
+| `law_alt_minus_t1_ms` | 4 | ms | the loop − the program with one process |  |
+| `law_alt_split_ms` | 614 | ms | 2 × (loop − two processes) |  |
+| `law_alt_rest_ms` | 23 | ms | loop − split |  |
+| `law_alt_f` | 0.964 |  | split ÷ loop |  |
+| `law_alt_ceiling` | 27.7778 |  | 1 ÷ (1 − f), from the rounded f |  |
+| `law_alt_pred_8_ms` | 99.75 | ms | rest + split ÷ 8 |  |
+| `law_alt_8_longer_pct` | 7.26817 | % | measured ÷ predicted − 1 |  |
 | `law_curve_2` | 1.92 |  | 1 ÷ ((1 − f) + f ÷ 2), from the rounded f |  |
 | `law_curve_4` | 3.54 |  | 1 ÷ ((1 − f) + f ÷ 4), from the rounded f |  |
 | `law_curve_8` | 6.15 |  | 1 ÷ ((1 − f) + f ÷ 8), from the rounded f |  |

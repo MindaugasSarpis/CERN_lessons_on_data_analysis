@@ -575,7 +575,7 @@ fraction bar was laddered in P1, so it needs no rung of its own here.
 
 **49 · A File in Packets from Vilnius to **CERN**** · `class: demo` · NEW `PacketRoute` · 3 min
 - Caption: "Packet: a piece of about 1500 bytes, sent on its own; 3.9 MB is 2618 packets."
-- The demo adds the two numbers the room already has: the round trip (slides 46–47) and size ÷ bandwidth (slides 44–45). The far end of the route is labelled "info.cern.ch · the address of the first website, CERN, 1991" (*verify*).
+- The demo adds the two numbers the room already has: the round trip (slides 46–47) and size ÷ bandwidth (slides 44–45). The far end of the route is labelled "info.cern.ch · the address of the first website", with no year: the source gives the address, the first server ran at CERN by the end of 1990, and 1991 is the year the software was released.
 - **Do:** opens on 3.9 MB at 100 Mbit/s and 46 ms: 0.046 + 0.31 = 0.36 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.08 s, "waiting is the larger part". Press "one request per row": 70 min for the 3.9 MB, the quick check's number, and the faster link does not shorten it. Two presses, 3 min; the terabyte stays on slide 45 (its button is in the component for questions).
 - **Say:** two numbers describe a link: how much it carries a second, and how long one answer takes. The web was written at CERN to move documents between institutes: the proposal of the quote slide.
 
@@ -683,22 +683,27 @@ ms: a Python loop, one array operation, four processes. Control: a slider
 times; "four processes ÷ loop"; the fixed price (the four-process time at
 one pass); "four processes are faster from … additions". The slider stops
 only at measured points, so every number shown was measured. Under the
-plot, small: the machine, the system, the Python version, the start
-method. Data: `p13_overhead.json`; its times at 1000 passes are the two
-times of slide 40. Instruction: "Give the processes more work; watch the
-bars cross." If it is not built in time, slide 34's figure and a table of
-the seven points stand in.
+plot, small, on one line: the machine, the system by its short name, the
+Python version and the date (the start method stays in the file and in the
+slide's note). Colours as in the figure of the four times: the loop C1,
+four processes C2, the array operation C3. Data: `p13_overhead.json`; its
+times at 1000 passes are the two times of slide 40. Instruction: "Give the
+processes more work; compare the two bars." (horizontal bars do not cross).
+If it is not built in time, slide 34's figure and a table of the seven
+points stand in.
 
 **NEW `PacketRoute`.** Shown after the round trip and size ÷ bandwidth
 have each had their slide. Draws a line from Vilnius to CERN (1645 km)
-with three routers, the far end labelled "info.cern.ch · the address of
-the first website, CERN, 1991", the file as a row of packets leaving one
+with routers on it (three diamonds, a drawing: no router was counted, so
+no number of routers is printed; the recorded ping came back with ttl=48,
+about 16 routers from a start of 64), the far end labelled
+"info.cern.ch · the address of the first website", the file as a row of packets leaving one
 after another, and a time bar in two parts, "waiting for the answer" and
 "sending the bytes". Controls: a slider for the bandwidth (10 Mbit/s to
 100 Gbit/s in steps of 1, 2, 5); a slider for the round trip (16.5 ms,
 the limit set by light, to 300 ms; opens at 46); buttons "3.9 MB" and
 "1 TB"; a switch "one request / one request per row"; `reset`. Printed:
-the packets (2618); the transfer time = round trip + size ÷ bandwidth with
+the packets (2618; with one request per row 91 583, one per answer); the transfer time = round trip + size ÷ bandwidth with
 both terms (0.046 + 0.31 = 0.36 s; 22 h for 1 TB); in words, which part is
 the larger. The model is stated in the header and the note: one wait, then
 the bytes at the full rate; no slow start, no lost packets. Instruction:
@@ -757,7 +762,7 @@ WLCG (51), with the corner tag, the address in its `note-text` and a label
 that places this lecture's file on the tiers. The lecture's line runs
 through the triggers (slides 8 and 15), the batch system and the grid
 (50–53) and the answer (54). The web is two dated lines: the quote of
-slide 2 (March 1989) and the label at the far end of `PacketRoute` (1991);
+slide 2 (March 1989) and the label at the far end of `PacketRoute` (the address, no year);
 the page itself is For the Curious 12. Addresses: `wlcg.web.cern.ch`
 (answered on 16 Dec 2026); `home.cern/science/computing/grid` and
 `home.cern/science/computing/data-centre` (numbers read);

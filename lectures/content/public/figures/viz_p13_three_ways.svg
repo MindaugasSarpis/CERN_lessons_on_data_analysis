@@ -1427,7 +1427,7 @@ z
    </g>
    <g id="line2d_48">
     <defs>
-     <path id="md4667fe73c" d="M 0 5 
+     <path id="m55ccd33701" d="M 0 5 
 C 1.326016 5 2.597899 4.473168 3.535534 3.535534 
 C 4.473168 2.597899 5 1.326016 5 0 
 C 5 -1.326016 4.473168 -2.597899 3.535534 -3.535534 
@@ -1437,10 +1437,10 @@ C -4.473168 -2.597899 -5 -1.326016 -5 0
 C -5 1.326016 -4.473168 2.597899 -3.535534 3.535534 
 C -2.597899 4.473168 -1.326016 5 0 5 
 z
-" style="stroke: #f2f5f9; stroke-width: 0.8"/>
+" style="stroke: #8ff2b0; stroke-width: 0.8"/>
     </defs>
     <g clip-path="url(#p80ef590a91)">
-     <use xlink:href="#md4667fe73c" x="230.467835" y="24.732862" style="fill: #f2f5f9; stroke: #f2f5f9; stroke-width: 0.8"/>
+     <use xlink:href="#m55ccd33701" x="230.467835" y="24.732862" style="fill: #8ff2b0; stroke: #8ff2b0; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="line2d_49">
@@ -1486,7 +1486,7 @@ z
    </g>
    <g id="text_11">
     <!-- 0.011 ms -->
-    <g style="fill: #f2f5f9" transform="translate(242.37671 27.982862) scale(0.13 -0.13)">
+    <g style="fill: #8ff2b0" transform="translate(242.37671 27.982862) scale(0.13 -0.13)">
      <use xlink:href="#STIXGeneral-Regular-13"/>
      <use xlink:href="#STIXGeneral-Regular-11" transform="translate(50 0)"/>
      <use xlink:href="#STIXGeneral-Regular-13" transform="translate(75 0)"/>

@@ -46,13 +46,13 @@ class: fill
 
 # A Cut on PT Keeps 3649 of 91 583 **Candidates**
 
-<div class="note-text">PT &gt; 6000 MeV/c: 4% of the candidates kept, 89% of the D⁰ lost.</div>
+<div class="note-text">PT &gt; 6000 MeV/c: 4% of the candidates kept, 89% of the D⁰ lost. On the plot PT is written <em>p</em><sub>T</sub>.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_cut_before_after.svg">
 
 <!--
 **Ask:** the cut throws away 89% of the D⁰ the detector was built to record. Who would choose it, and why?
-**Say:** the lecture follows one collision from the detector to this plot.
+**Say:** the lecture follows one collision from the detector to this plot. The p_T of the plot is the column PT of the file; what it measures comes with its own slide.
 (~2 min)
 -->
 
@@ -111,7 +111,7 @@ hideInToc: true
   \text{LHCb, one second:} \; 30\,000\,000 \times 170 \; \text{kB} = 5 \; \text{TB}
   \text{to fill a disk of 1 TB:} \; 1 \div 5 = 0.2 \; \text{s}
   \text{written to storage in one second} = 10 \; \text{GB}
-  5 \; \text{TB} \div 10 \; \text{GB} = 500
+  \text{stored: 1 byte in} \; 5 \; \text{TB} \div 10 \; \text{GB} = 500
 " />
 
 <div class="note-text mt-md">Bandwidth: the bytes a link or a disk takes per second.</div>
@@ -316,7 +316,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">PT: the part of the momentum across the beam, in MeV/c. The count axis is logarithmic.</div>
+<div class="note-text mt-sm">PT, on the plots <em>p</em><sub>T</sub>: the part of the momentum across the beam, in MeV/c. The count axis is logarithmic.</div>
 
 <!--
 **Say:** the beams carry no momentum across their own line, so all of it comes from the collision; the decay of a heavy particle gives its products more. On the count axis each mark is ten times the one below: 233 candidates lie above 12 000 MeV/c.
@@ -509,14 +509,15 @@ hideInToc: true
   \text{± of the expected 574} = 26.2
   \sqrt{24.0^2 + 26.2^2} = 35.5
   z = \frac{N_{\text{sig}}}{35.5} = \frac{2423}{35.5} = 68
-  \text{without the cut:} \; z = \frac{21\,735}{271} = 80
+  \text{without the cut:} \; \sqrt{183^2 + 200^2} = 271
+  z = \frac{21\,735}{271} = 80
 " />
 
-<div class="note-text mt-md">z: the yield counted in the scatter of a window that holds no D⁰.</div>
+<div class="note-text mt-md">z: how many times larger the yield is than the scatter of a window without D⁰.</div>
 
 <!--
 **Say:** the ± of the yield uses what was seen, 2997. z asks how large an excess chance would give with no D⁰ there: random pairs alone, expected 574, scatter by 24.0, and the 574 is known only to ± 26.2.
-**Say:** 271 is made the same way without the cut: √33 377 = 183 and 27 814 sideband candidates give ± 200. The cut lowers z from 80 to 68: a cleaner peak, fewer D⁰.
+**Say:** the same two parts without the cut: the 33 377 random pairs scatter by √33 377 = 183, and their 27 814 sideband candidates give 1.2 × √27 814 = ± 200. The cut lowers z from 80 to 68: a cleaner peak, fewer D⁰.
 **If asked:** N_sig ÷ √N_bkg, here 2423 ÷ 24.0 = 101, holds only for a background known without a ± of its own, as from a large simulation. With these sidebands it is too large by √2.2 = 1.48.
 (~2 min)
 -->
@@ -758,6 +759,7 @@ print(total)
 
 <!--
 **Say:** this loop is one process on one core, one addition after another. A time without its machine is not a measurement: here the smallest of five runs on the machine named under the table.
+**If asked:** the loop starts from 0.0, so it makes one addition more than the 91 582 of the table of rounds.
 (~2 min)
 -->
 
@@ -773,7 +775,7 @@ hideInToc: true
   date="22 December 2026"
   ran="yes, all three"
   hand="the loop: 0.63 ms for 91 583 additions"
-  machine="all three: p.map(chunk_sum, chunks) is slower than the loop, 22 to 134 ms; 93–95% of the run is reading the file"
+  machine="all three: the sum on a pool of processes takes longer than the loop, 22 to 100 ms where it was timed alone; 93–95% of the run is reading the file"
 />
 
 <!--
@@ -810,13 +812,14 @@ class: demo
 
 # Where Four Processes Become **Faster**
 
-<div class="note-text">The sum repeated over the rows: the price of splitting is fixed, the work grows.</div>
+<div class="note-text">The price of splitting is fixed, the work grows. Each mark is ten times the one before.</div>
 
 <ProcessOverhead src="p13_overhead" class="fig-fill mt-sm" />
 
 <!--
-**Do:** slider at 1 pass over the rows: four processes 14.4 ms against 0.63 ms for the loop, 23 times the loop. Move to 10, 30, 100, 1000 passes: the bars cross between 30 and 100 passes; four processes are faster from 100 passes, 9 158 300 additions; at 1000 the bars read 637 ms and 178 ms, the loop 3.58 times the four processes, not 4.
+**Do:** slider at 1 pass over the rows: four processes 14.4 ms against 0.63 ms for the loop, 23 times the loop. Move to 10, 30, 100, 1000 passes, the sum repeated over the rows: four processes become the shorter bar between 30 and 100 passes; they are faster from 100 passes, 9 158 300 additions; at 1000 the bars read 637 ms and 178 ms, the loop 3.58 times the four processes, not 4.
 **Say:** the price is fixed and the work grows. Four processes still do not give four times.
+**If asked:** the processes were started with Python's method "forkserver"; another method has another fixed price.
 (~3 min)
 -->
 
@@ -919,16 +922,19 @@ hideInToc: true
 
 <!--
 **Say:** the law on this deck's own sum and this machine's own times: f is measured, not chosen. The same program ran twice, once with one process and once with two; both times include starting the processes. The 27 ms are that overhead and the parts that run one after another.
+**If asked:** the loop of the demo took 637 ms, this program with one process 633 ms: two timings of the same work differ by a few milliseconds. With 637 in place of 633, f would be 0.964 and the ceiling 28.
 (~2 min)
 -->
 
 ---
 hideInToc: true
+class: fill
+clicks: 2
 ---
 
 # The Law's Times for Four and Eight **Processes**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
 | Processes | Predicted | Measured |
 |--|--|--|
@@ -937,12 +943,15 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The 27 ms and the 606 ms come from one and two processes only.</div>
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p13_law_times_0.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p13_law_times_1.svg">
+<img v-if="$clicks >= 2" class="fig fig-fill mt-sm" src="/figures/viz_p13_law_times_2.svg">
 
 <!--
 **Ask:** before the clicks: will the measured time of eight processes lie above the predicted one, on it or under it?
-**Say:** the check of a law is a time it was not fitted to. Four processes: 178.5 ms predicted, 178 ms measured. Eight take 4% longer than predicted: the law has no term that grows with the number of processes, and starting eight costs more than starting two.
-**If asked:** the machine has 8 cores that run 16 threads; with all eight busy the clock is lower and the memory is shared, so some of the 4% may come from there. The times are each the smallest of five.
+**Do:** click: 178 ms, on the curve, 0.5 ms under the predicted time. Click: 107 ms, 4.2 ms above it. The hollow points, one and two processes, gave the 27 and the 606, so they lie on the law by construction.
+**Say:** the check of a law is a time it was not fitted to. Eight take 4% longer than predicted: the law has no term that grows with the number of processes, and starting eight costs more than starting two.
+**If asked:** the machine has 8 cores that run 16 threads; with all eight busy the clock is lower and the memory is shared, so some of the 4% may come from there. The times are each the smallest of five. With the loop's 637 ms in place of 633, the predicted time is 99.8 ms and eight processes are 7% longer: longer in both cases.
 (~2 min)
 -->
 
@@ -958,7 +967,7 @@ class: demo
 <AmdahlLaw :f="0.95" :cores="12" measured-src="p13_amdahl" class="fig-fill mt-sm" />
 
 <!--
-**Do:** f = 95%, 12 cores: 7.74. Press 16 384: 19.98, under the ceiling of 20. Press "measured": f = 95.7% from one and two processes, 8.15 on 12 cores, ceiling 23.3; the timed points lie at 1.92 on 2 (hollow: it gave f), 3.56 on 4 (the curve: 3.54) and 5.92 on 8 (the curve: 6.15); the point at 8 lies a little under the curve because that run was 4% longer than predicted. Press 99%: 10.81 on 12 cores, ceiling 100. Press 50%: at most 2.
+**Do:** f = 95%, 12 cores: 7.74. Press 16 384: 19.98, under the ceiling of 20. Press "measured": f = 95.7% from one and two processes, 8.15 on 12 cores, ceiling 23.3; the timed points lie at 1.92 on 2 (hollow: it gave f), 3.56 on 4 (the curve: 3.54) and 5.92 on 8 (the curve: 6.15). On these axes the point at 8 sits on the curve to the eye; the table beside the plot shows the difference, the 4% of the slide before. Press 99%: 10.81 on 12 cores, ceiling 100. Press 50%: at most 2.
 **Say:** the dotted line is all of the work splitting; every real program bends away from it.
 (~4 min)
 -->
@@ -1145,7 +1154,7 @@ class: demo
 <PacketRoute src="p13_route" :size-bytes="3926142" :rtt-ms="42" :mbit="100" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on 3.9 MB at 100 Mbit/s and 42 ms: 0.042 + 0.314 = 0.36 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.042 + 0.031 = 0.07 s, "waiting is the larger part". Press "one request per row": 64 min for the 3.9 MB, the quick check's number, and the faster link does not shorten it.
+**Do:** opens on 3.9 MB at 100 Mbit/s and 42 ms: 0.042 + 0.314 = 0.36 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.042 + 0.031 = 0.07 s, "waiting is the larger part". Press "one request per row": 91 583 requests, 91 583 packets of about 43 bytes of the file each, and 64 min for the 3.9 MB, the quick check's number; the faster link does not shorten it.
 **Say:** two numbers describe a link: how much it carries a second, and how long one answer takes. The web was written at CERN to move documents between institutes: the proposal of the quote.
 (~3 min)
 -->
@@ -1190,17 +1199,17 @@ hideInToc: true
 # Amdahl's Law on 1.4 Million **Cores**
 
 <FormulaSteps steps="
-  \text{one job:} \; \frac{1}{0.05 + 0.95 \div 1\,400\,000} = 20.0
-  \text{700 000 times faster needs} \; 1 − f = \frac{1}{1\,400\,000} = 0.000\,000\,7
+  \text{one job,} \; f = 0.95 \text{:} \; \frac{1}{0.05 + 0.95 \div 1\,400\,000} = 20.0
+  \text{the two terms equal:} \; 1 − f = f \div \text{cores} \approx \frac{1}{1\,400\,000} = 0.000\,000\,7
+  \text{then speed-up} = \frac{1}{2 \div 1\,400\,000} = 700\,000
   \text{jobs:} \; \frac{2\,000\,000 \; \text{a day}}{86\,400 \; \text{s}} = 23 \; \text{finished a second}
 " />
 
-<div class="note-text mt-md">With f = 0.95 the law bounds one job. Jobs that need nothing from each other share the day's work.</div>
+<div class="note-text mt-md">The law bounds one job. Jobs that need nothing from each other run at the same time.</div>
 
 <!--
-**Say:** one run with 5% that does not split ends 20 times sooner on the whole grid, as on 16 384 cores. To be 700 000 times faster, the part that does not split must be as small as f ÷ cores: 0.7 s of a run of a million seconds.
+**Say:** one run with 5% that does not split ends 20 times sooner on the whole grid, as on 16 384 cores. The law's denominator, (1 − f) + f ÷ cores, is a sum of two terms. When the part that does not split is as small as the share of one core, the terms are equal, the sum is twice one of them, and the speed-up is half the number of cores: 700 000. That needs 1 − f near 0.000 000 7: 0.7 s of a run of a million seconds.
 **Say:** the grid is not one fast computer. Its two million jobs a day each run on a few cores, and none waits for another's result, so the ceiling of 20 holds for each job and not for the day.
-**If asked:** (1 − f) + f ÷ cores is a sum of two terms; when they are equal, the speed-up is half the number of cores.
 (~2 min)
 -->
 

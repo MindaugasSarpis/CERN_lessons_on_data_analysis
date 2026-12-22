@@ -123,7 +123,7 @@ An ASIC is wired once, for good. Apple's M2 Pro has 12 CPU cores and
 own (the makers' pages).
 
 `PT`, transverse momentum, is the part of a particle's momentum across the
-beam. The beams carry none across their own line, so all of it comes from
+beam; the axes of the plots write it p_T, as physics papers do. The beams carry none across their own line, so all of it comes from
 the collision; the products of a heavy particle's decay carry more. In the
 file the median is 3049 MeV/c and the mean 3449; 233 candidates lie above
 12 000 MeV/c. The D⁰ alone, counted as the window minus 1.2 times the
@@ -167,7 +167,9 @@ The significance z (slide 24) asks another question: how far is the yield
 above what a window without any D⁰ would give? Random pairs alone, 574
 expected, scatter by √574 = 24.0; the 574 itself is known only to ± 26.2,
 because it comes from the sidebands. Together √(24.0² + 26.2²) = 35.5,
-and z = 2423 ÷ 35.5 = 68. Without the cut z = 21 735 ÷ 271 = 80. The short
+and z = 2423 ÷ 35.5 = 68. Without the cut the same two parts are
+√33 377 = 183 and 1.2 × √27 814 = 200, together √(183² + 200²) = 271, and
+z = 21 735 ÷ 271 = 80. The short
 form N_sig ÷ √N_bkg, 2423 ÷ 24.0 = 101, leaves out the ± of the expected
 background. It holds only when the background is known much better than
 √N_bkg, for example from a simulation many times larger than the data.
@@ -205,10 +207,15 @@ of 31 additions in a row, 91 583 numbers 17 rounds (2¹⁶ = 65 536 <
 91 583 ≤ 2¹⁷ = 131 072; log₂ 91 583 = 16.48), a billion 30.
 
 The loop over the column (slide 33) is one process on one core: 0.63 ms
-for 91 583 additions, 6.9 ns a row, the smallest of five runs on an AMD
-Ryzen 7 9800X3D with 16 logical cores, 22 December 2026 (the course's
+for 91 583 additions, 6.9 ns a row. The loop starts from 0.0, so it makes
+one addition more than the 91 582 of the table of rounds on slide 31. The
+time is the smallest of five runs on an AMD
+Ryzen 7 9800X3D with 16 logical cores, under WSL2 with Python 3.14.4,
+22 December 2026 (the course's
 workstation, timed while other programs used less than one core; the
-lecturer's laptop gives its own numbers with `--measure`, below). Four
+lecturer's laptop gives its own numbers with `--measure`, below). The
+processes are started with Python's method `forkserver`; another start
+method has another fixed price. Four
 processes started each time take 14.4 ms, 23 times the loop; four already
 running 2.87 ms; one NumPy
 array operation 0.011 ms. The fixed price of splitting, the overhead, is
@@ -232,6 +239,15 @@ gives 8.15 on 12 cores and at most 23.3. That f is close to the 0.95 of
 the run of 100 s by chance; another laptop, or the same one under another
 load, gives its own.
 
+How well is f known? The demo of slide 36 timed the same 1000 passes as a
+loop with no process started: 637 ms, where this program with one process
+took 633 ms. Two timings of the same work differ by a few milliseconds.
+With 637 in place of 633 the part that splits is 2 × (637 − 330) = 614 ms,
+the rest 23 ms, f = 614 ÷ 637 = 0.964 and the ceiling 1 ÷ 0.036 = 28. Four
+milliseconds on the one-core time move the ceiling from 23 to 28: a
+ceiling is 1 ÷ (1 − f), and 1 − f is a small difference of two large
+times.
+
 A law is checked on times it was not fitted to (slide 42):
 
 | Processes | Predicted | Measured |
@@ -239,12 +255,26 @@ A law is checked on times it was not fitted to (slide 42):
 | 4 | 27 + 606 ÷ 4 = 178.5 ms | 178 ms |
 | 8 | 27 + 606 ÷ 8 = 102.8 ms | 107 ms, 4% longer |
 
+The figure under the table has two panels. Left: the run time the law
+gives, 27 + 606 ÷ processes, as a curve, with the times of one and two
+processes as hollow points (they gave the 27 and the 606, so they lie on
+the curve by construction) and the times of four and eight as filled
+points, one per click. Right: measured minus predicted for the same
+points: 0 and 0, then 178 − 178.5 = −0.5 ms and 107 − 102.8 = +4.2 ms. On
+the left panel 4 ms cannot be seen against 600; the right panel is where
+"above, on or under" is read.
+
 A longer time lies above the predicted one on a plot of run time and under
 the curve on a plot of speed-up: 5.92 on eight processes, where the
 predicted time gives 633 ÷ 102.8 = 6.16. On four the measured 3.56 lies
 just above the predicted 633 ÷ 178.5 = 3.55. The demo of slide 43 draws
 the curve with f rounded to 0.957, as slide 41 prints it, and reads 3.54
-and 6.15 there. The law has no term that grows with the number of processes;
+and 6.15 there. On its logarithmic axes the point at 8 sits on the curve
+to the eye (the gap is under 2 px); the table beside the plot shows the
+difference. With the loop's 637 ms as the one-core time the law predicts
+23 + 614 ÷ 8 = 99.8 ms for eight processes, and 107 ms is 7% longer
+instead of 4%: longer in both cases, by an amount that depends on a few
+milliseconds. The law has no term that grows with the number of processes;
 starting eight costs more than starting two, and the machine has 8 cores
 that share one memory.
 
@@ -433,7 +463,10 @@ straight and every router adds a little. A read from memory takes about
 100 ns, 420 000 times less. A program that asks for the 91 583 rows one at
 a time waits 91 583 × 42 ms = 3846 s, 64 minutes; one request for the
 whole file takes 0.042 + 0.314 = 0.36 s. A file travels as packets of
-about 1500 bytes, 2618 for this one.
+about 1500 bytes, 2618 for this one; asked for row by row it travels in
+91 583 packets, one per answer, each with about 43 bytes of the file
+(3 926 142 ÷ 91 583 = 42.9). The demo draws routers on the line from
+Vilnius to CERN and prints no number of them: none was counted.
 
 A batch system shares a cluster: a job script names the commands, cores,
 memory and time it needs; the job waits in a queue, starts on a free node
@@ -452,10 +485,13 @@ a few kilobytes moves in under a second, a petabyte in 22 hours.
 
 What do 1.4 million cores do for one job (slide 54)? With f = 0.95 Amdahl's
 law gives 1 ÷ (0.05 + 0.95 ÷ 1 400 000) = 20.0, no more than 16 384 cores
-gave. For a speed-up of half the cores, 700 000 times, the two terms
-(1 − f) and f ÷ cores must be equal, so 1 − f has to be about
-1 ÷ 1 400 000 = 0.000 000 7: 0.7 s in a run of a million seconds. The law
-bounds one job. The grid finishes about 2 000 000 jobs a day, 23 a
+gave. The law's denominator is a sum of two terms, (1 − f) and f ÷ cores.
+When they are equal, 1 − f = f ÷ cores, which is about 1 ÷ 1 400 000 =
+0.000 000 7 because f is then next to 1; the sum is twice that, and the
+speed-up is 1 ÷ (2 ÷ 1 400 000) = 700 000, half the number of cores. So
+half of what the cores could give needs a part that does not split of
+0.7 s in a run of a million seconds. The law
+bounds one job, whatever its f. The grid finishes about 2 000 000 jobs a day, 23 a
 second, because the jobs need nothing from each other: splitting the
 events of a data set into files, one job a file, leaves next to nothing
 that must wait.
@@ -467,7 +503,8 @@ graphics cards keep about 1 in 30; a second software level; about
 millisecond; then the cut's four counts and the ± of its kept share. The
 cut at 6000 buys a file 25 times smaller and a purity of 81% against 39%;
 it costs 89% of the D⁰, z falls from 80 to 68 and the ± of the yield grows
-from 1.4% to 2.5%. The
+from 1.4% to 2.5% (the table at the right of the slide's figure: no cut
+against cut). The
 file's collisions were recorded in 2011 (the portal's masterclass page:
 "during 2011 data taking"; LHCb's masterclass proceedings, PoS(FFP14)228,
 say "the LHCb 2012 data set"), when LHCb's first level was hardware:
@@ -517,6 +554,10 @@ domain on 30 April 1993; the first website restored at info.cern.ch in
     numbers are on 46, 47, 49 and 50); the clip of slide 11 (2 min; its Ask
     moves to slide 10); slide 54 (2 min); slide 15 (2 min); slide 25
     (2 min).
+
+    **Minutes:** the notes of slides 1–58 add up to 123.5 min: inside the
+    band of 105–145, above the 110–118 the plan aimed at. Without the first
+    two items of the skip list it is 118.5 min.
 
     **A Business School block:** slide 3, read as "one column of 91 583
     numbers, 3.9 MB, from CERN Open Data record 401"; then slides 27–56;

@@ -43,8 +43,9 @@ Writes (lectures/content/data2027/)
                          predicted and measured on four and eight; the two
                          chips marked on the plot
   p13_cards.json         PairSum: the 32 numbers of the room's cards
-  p13_route.json         PacketRoute: the route Vilnius - CERN, the two files,
-                         the stops of the two sliders
+  p13_route.json         PacketRoute: the route Vilnius - CERN (the routers on
+                         it are a drawing, not a count), the two files, the
+                         stops of the two sliders
   p13_memory.json        MemoryScale: the levels of p02_memory.json with this
                          week's measured round trip to CERN as the row apart
 and docs/research/2027/P13-numbers.md (every number, the sources, what
@@ -418,6 +419,10 @@ def lecture(m, pt_list, tau, first):
     add("cut6000_err_no_d0", r(cuts[6000]["err_no_d0"], 1), "rows", "√(24.0² + 26.2²)")
     add("cut6000_sqrt_n_bkg", r(math.sqrt(cuts[6000]["n_bkg"]), 1), "rows", "√574")
     add("cut0_err_no_d0", r(cuts[0]["err_no_d0"], 0), "rows", "√(33 377 + (1.2 × √27 814)²)")
+    add("cut0_sqrt_n_bkg", r(math.sqrt(cuts[0]["n_bkg"]), 0), "rows", "√33 377")
+    add("cut0_err_bkg", r(cuts[0]["err_bkg"], 0), "rows", "1.2 × √27 814")
+    add("cut0_err_no_d0_rounded", r(math.hypot(r(math.sqrt(cuts[0]["n_bkg"]), 0), r(cuts[0]["err_bkg"], 0)), 0),
+        "rows", "√(183² + 200²), from the two rounded parts")
     add("yield_err_ratio_6000", r(cuts[6000]["err_sig_pct"] / cuts[0]["err_sig_pct"], 1), "",
         "± of the yield in % at 6000 ÷ without a cut")
     add("file_ratio_6000", r(N / cuts[6000]["kept"], 0), "", "91 583 ÷ 3649")
@@ -850,11 +855,13 @@ def platform_text():
 LAW = {}
 
 
-def law_1000(times):
+def law_1000(times, loop_ms):
     """Amdahl's law on the same program run with 1, 2, 4 and 8 processes: f from
     the times on one and two, the times on four and eight predicted, then
     compared. Rounded ms first, as the slide shows them, then every step from
-    the rounded numbers."""
+    the rounded numbers. `loop_ms`: the same 1000 passes as a loop with no
+    process started (ProcessOverhead's last stop), a second timing of the work
+    of one process; the law_alt_* numbers say what f would be with it."""
     t = {n: round(ms) for n, ms in times.items()}
     add("law_t1_ms", t[1], "ms", "1000 passes, the program with one process")
     add("law_t2_ms", t[2], "ms", "1000 passes, two processes")
@@ -875,6 +882,16 @@ def law_1000(times):
                      "longer_pct": r(longer, 1), "speedup_predicted": r(t[1] / pred, 2),
                      "speedup_measured": r(t[1] / t[n], 2)})
     add("law_speedup_2", t[1] / t[2], "", "one ÷ two processes, measured")
+    # the scatter of f: the loop of ProcessOverhead timed the same work without starting a process
+    alt = round(loop_ms)
+    add("law_alt_t1_ms", alt, "ms", "1000 passes as a loop, no process started (t1000_loop_ms)")
+    add("law_alt_minus_t1_ms", alt - t[1], "ms", "the loop − the program with one process")
+    a_split = add("law_alt_split_ms", 2 * (alt - t[2]), "ms", "2 × (loop − two processes)")
+    a_rest = add("law_alt_rest_ms", alt - a_split, "ms", "loop − split")
+    a_f = add("law_alt_f", round(a_split / alt, 3), "", "split ÷ loop")
+    add("law_alt_ceiling", 1 / (1 - a_f), "", "1 ÷ (1 − f), from the rounded f")
+    a_pred = add("law_alt_pred_8_ms", a_rest + a_split / 8, "ms", "rest + split ÷ 8")
+    add("law_alt_8_longer_pct", 100 * (t[8] / a_pred - 1), "%", "measured ÷ predicted − 1")
     # AmdahlLaw draws the curve of the rounded f (the f of the slide); its value at the timed points
     points = []
     for n in (2, 4, 8):
@@ -910,7 +927,7 @@ def overhead_numbers(ov):
     add("t1000_loop_ms", r(t1, 0), "ms", "1000 passes, the loop, no process started", brief="623")
     add("t1000_four_ms", r(t4, 0), "ms", "1000 passes, four processes", brief="200")
     add("ratio_1000", round(t1) / round(t4), "", "loop ÷ four processes, measured", brief="3.1")
-    law_1000({e["processes"]: e["ms"] for e in ov["processes_1000"]})
+    law_1000({e["processes"]: e["ms"] for e in ov["processes_1000"]}, t1)
     cross = next((e for e in ov["passes"] if e["four_ms"] < e["loop_ms"]), None)
     add("four_faster_from_passes", cross["passes"] if cross else None, "passes",
         "the first measured point where four processes beat the loop")
@@ -944,8 +961,11 @@ def route(ov):
     return {
         "model": "time = round trip + size × 8 ÷ bandwidth: one wait, then the bytes at the full rate; "
                  "no slow start, no lost packets",
-        "near": "Vilnius", "far": "CERN", "km": NUM["vilnius_cern_km"]["value"], "routers": 3,
-        "far_label": "info.cern.ch · the address of the first website, CERN, 1991",
+        "near": "Vilnius", "far": "CERN", "km": NUM["vilnius_cern_km"]["value"],
+        "routers_drawn": 3,
+        "routers_note": "drawing only: how many diamonds stand on the line. No router was counted; the recorded "
+                        "ping (p13_overhead.json, ttl=48) does not give their number",
+        "far_label": "info.cern.ch · the address of the first website",
         "far_label_sources": [NUM["web_info_cern"]["source"]],
         # 16.45 ms, written 16.5 on the slides (half away from zero, on the decimal number)
         "light_round_trip_ms": float(Decimal(str(NUM["light_round_trip_ms"]["value"])).quantize(

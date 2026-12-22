@@ -18,9 +18,13 @@
   1 ms); a ratio is made from the two times as they are printed. The fixed
   price is the four-process time at the first stop (one pass); it stays
   marked on the four-process row. "Faster from": the first measured stop
-  where four processes take less time than the loop. Under the plot: the
-  machine, the system, the Python version, the start method and the date of
-  the measurement, as the file gives them.
+  where four processes take less time than the loop. Under the plot, on one
+  line: the machine (the processor's name without the ending "8-Core
+  Processor") and its logical cores, the system by its short name (what the
+  file gives in brackets, "WSL2"; the whole text when there are none), the
+  Python version and the date of the measurement written out. The start
+  method stays in the file. Colours by role, as in the week's figure of the
+  four times: the loop C1, four processes C2, the array operation C3.
 
   Numbers checked (data2027/p13_overhead.json of 22 December 2026; p13.json
   t_*, four_faster_from_*)
@@ -122,16 +126,20 @@ const readout = computed(() => {
   if (faster.value) out.push({ label: 'four are faster from', value: `${fmt(faster.value.passes)} passes`, note: `${fmt(faster.value.additions)} additions` })
   return out
 })
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const dayText = (iso) => { const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? ''); return d ? `${Number(d[3])} ${MONTHS[Number(d[2]) - 1]} ${d[1]}` : iso }
 const machine = computed(() => {
   const m = data.value?.machine
   if (!m) return []
-  return [`${m.cpu}, ${m.logical_cores} logical cores`, m.system, `Python ${m.python}`, `start method ${m.start_method}`, m.date].filter(Boolean)
+  const system = /\(([^)]+)\)\s*$/.exec(m.system ?? '')?.[1] ?? m.system
+  const cpu = (m.cpu ?? '').replace(/\s+(\d+-Core\s+)?Processor$/, '')
+  return [`${cpu}, ${m.logical_cores} logical cores`, system, `Python ${m.python}`, dayText(m.date)].filter(Boolean)
 })
 const label = computed(() => (ready.value ? `${fmt(P.value.passes)} passes over the rows: ${rows.value.map((r) => `${r.name} ${r.text}`).join(', ')}` : ''))
 </script>
 
 <template>
-  <DemoFrame class="pov" :ready="ready" instruction="Give the processes more work; watch the bars cross.">
+  <DemoFrame class="pov" :ready="ready" instruction="Give the processes more work; compare the two bars.">
     <template #plot>
       <div class="pov-left">
         <DemoPlot v-slot="{ id }" :box="box" :label="label">
@@ -170,12 +178,12 @@ const label = computed(() => (ready.value ? `${fmt(P.value.passes)} passes over 
   min-width: 0;
   min-height: 0;
 }
-.pov-bar { fill: var(--demo-c1); }
-.pov-bar.pov-loop { fill: var(--demo-c2); }
+.pov-bar.pov-loop { fill: var(--demo-c1); }
+.pov-bar.pov-four { fill: var(--demo-c2); }
 .pov-bar.pov-array { fill: var(--demo-c3); }
 .pov-val { fill: var(--fg); }
 .pov-val.inside { fill: var(--bg); }
 .pov-name { fill: var(--fg); }
 .pov-price { stroke: var(--fg); stroke-width: 1.4; stroke-dasharray: 3 3; }
-.pov-machine { font-size: 0.8rem; line-height: 1.25; color: var(--dim); }
+.pov-machine { font-size: 0.85rem; line-height: 1.25; color: var(--dim); }
 </style>

@@ -1074,6 +1074,21 @@
    "unit": "rows",
    "how": "√(33 377 + (1.2 × √27 814)²)"
   },
+  "cut0_sqrt_n_bkg": {
+   "value": 183.0,
+   "unit": "rows",
+   "how": "√33 377"
+  },
+  "cut0_err_bkg": {
+   "value": 200.0,
+   "unit": "rows",
+   "how": "1.2 × √27 814"
+  },
+  "cut0_err_no_d0_rounded": {
+   "value": 271.0,
+   "unit": "rows",
+   "how": "√(183² + 200²), from the two rounded parts"
+  },
   "yield_err_ratio_6000": {
    "value": 1.8,
    "unit": "",
@@ -2200,6 +2215,46 @@
    "value": 1.9181818181818182,
    "unit": "",
    "how": "one ÷ two processes, measured"
+  },
+  "law_alt_t1_ms": {
+   "value": 637,
+   "unit": "ms",
+   "how": "1000 passes as a loop, no process started (t1000_loop_ms)"
+  },
+  "law_alt_minus_t1_ms": {
+   "value": 4,
+   "unit": "ms",
+   "how": "the loop − the program with one process"
+  },
+  "law_alt_split_ms": {
+   "value": 614,
+   "unit": "ms",
+   "how": "2 × (loop − two processes)"
+  },
+  "law_alt_rest_ms": {
+   "value": 23,
+   "unit": "ms",
+   "how": "loop − split"
+  },
+  "law_alt_f": {
+   "value": 0.964,
+   "unit": "",
+   "how": "split ÷ loop"
+  },
+  "law_alt_ceiling": {
+   "value": 27.777777777777754,
+   "unit": "",
+   "how": "1 ÷ (1 − f), from the rounded f"
+  },
+  "law_alt_pred_8_ms": {
+   "value": 99.75,
+   "unit": "ms",
+   "how": "rest + split ÷ 8"
+  },
+  "law_alt_8_longer_pct": {
+   "value": 7.268170426065157,
+   "unit": "%",
+   "how": "measured ÷ predicted − 1"
   },
   "law_curve_2": {
    "value": 1.92,
