@@ -25,8 +25,8 @@ counts, the bars that do not reach the expected count, the extremes) in
 coral C2; the bins of 2 °C in mint C3; the names of the parts in violet C4;
 the two years of the legend pair in blue C5 and ochre C6.
 
-The slide of each figure (deck 07_Data_Visualisation_2027.md): hist_1c 4
-and 63, series 5, bin 7, one_bar 10, comb 13, bin2 15, density 17, sample
+The slide of each figure (deck 07_Data_Visualisation_2027.md): hist_1c 4,
+hist_1c_side 63, series 5, bin 7, one_bar 10, comb 13, bin2 15, density 17, sample
 19, expected 20, spread_counts and spread 22, repeats 23, widths 25, pull
 26, anatomy_stage1-7 27, labels_* 28, legend_* 29, size_* 30, log 31, lhcb
 33, machine 34.
@@ -165,11 +165,13 @@ def _record(ax, *, mean=True, text_pt=ex.TEXT_PT):
 
 # ---- slides 4 and 61 ----------------------------------------------------------------
 
-def _hist_1c():
-    fig, ax = plt.subplots(figsize=(9.4, 3.3))
+def _hist_1c(side=False):
+    """side: the same on the canvas of a figure beside a table (the answer,
+    slide 63), so that its labels keep their size there."""
+    fig, ax = plt.subplots(figsize=ex.SIDE if side else (9.4, 3.3))
     _record(ax)
     assert n(MEAN, 1) == "10.4"
-    style.save(fig, "viz_p07_hist_1c")
+    style.save(fig, "viz_p07_hist_1c_side" if side else "viz_p07_hist_1c")
 
 
 # ---- slide 5 -------------------------------------------------------------------------
@@ -329,7 +331,7 @@ def _sample():
 # ---- the 200 draws against the expected count ---------------------------------------------
 
 STEPS = (9.4, 3.15)      # the full width over one line of steps and a caption
-PULL_SIZE = (9.4, 3.3)
+PULL_SIZE = (9.4, 2.8)
 SPREAD_ORDER = (31, 10, 20, 1)     # by the days expected in 1500
 
 
@@ -351,7 +353,7 @@ def _spread(with_root=True):
     ax.set_yticks([])
     ax.xaxis.set_major_locator(mticker.MultipleLocator(20))
     ax.xaxis.set_minor_locator(mticker.MultipleLocator(5))
-    cols = [(0.625, "expected"), (0.745, "middle 136"), (0.865, "half of it"), (0.96, "its root")]
+    cols = [(0.625, "expected"), (0.745, "middle 136"), (0.865, "half of it"), (0.96, "root of\nexpected")]
     trans = ax.get_yaxis_transform()
 
     def at(x):                                     # figure fraction -> fraction of the axes' width
@@ -360,7 +362,7 @@ def _spread(with_root=True):
     if not with_root:
         cols = cols[:-1]
     for x, name in cols:
-        fig.text(x, 0.915, name, color=FG2, fontsize=ex.TEXT_PT, ha="center", va="center")
+        fig.text(x, 0.935, name, color=FG2, fontsize=ex.TEXT_PT, ha="center", va="center", linespacing=1.05)
     for row, left in enumerate(SPREAD_ORDER):
         c, e, stored = np.sort(_counts_of(left)), EXPECTED[bin_of(left)], num("spread4")[str(left)]
         lo, hi = int(c[32]), int(c[167])
@@ -516,8 +518,8 @@ def _names(ax):
     """A name at each: the points and the step line."""
     ax.text(0.035, 0.94, "1500 days", transform=ax.transAxes, color=FG, fontsize=ex.TEXT_PT,
             ha="left", va="top")
-    ax.text(0.035, 0.84, f"expected from\nall {n(N)} days", transform=ax.transAxes, color=PICK,
-            fontsize=ex.TEXT_PT, ha="left", va="top", linespacing=1.25)
+    ax.annotate(f"expected from\nall {n(N)} days", xy=(0.035, 0.94), xycoords="axes fraction", xytext=(0, -17),
+                textcoords="offset points", color=PICK, fontsize=ex.TEXT_PT, ha="left", va="top", linespacing=1.25)
 
 
 def _expected():
@@ -806,10 +808,10 @@ def _machine():
     """The figure of the first chat of the machine check (21 December 2026),
     drawn by its own code: the plotting lines of its plot_tmax.py are below
     as it wrote them, title, colours, mean and median lines and bins of 2 °C
-    included, on Matplotlib's own defaults, as it ran. Two things differ:
+    included, on Matplotlib's own defaults, as it ran. Three things differ:
     the values come from the course's tables (the 42 439 unflagged values
     and the flagged ones the chat kept: it dropped only the two flagged X),
-    and the file is an SVG. The slide shows the machine's choices, so this
+    and the file is an SVG, its empty margin cut off. The slide shows the machine's choices, so this
     figure does not pass through style.save(), which refuses a title."""
     kept = [v / 10 for _, v, flag in FLAGGED["rows"] if flag != "X"]
     dropped = [[d, v / 10] for d, v, flag in FLAGGED["rows"] if flag == "X"]
@@ -841,7 +843,8 @@ def _machine():
         # ---- end of the machine's lines ----
         assert bins[1] - bins[0] == 2 and bins[0] == -27
         buf = io.StringIO()
-        fig.savefig(buf, format="svg", metadata={"Date": None}, facecolor="white")
+        fig.savefig(buf, format="svg", metadata={"Date": None}, facecolor="white", bbox_inches="tight",
+                    pad_inches=0.05)
         plt.close(fig)
     svg = buf.getvalue()
     assert "<image" not in svg
@@ -850,6 +853,7 @@ def _machine():
 
 FIGURES = {
     "viz_p07_hist_1c": _hist_1c,
+    "viz_p07_hist_1c_side": lambda: _hist_1c(side=True),
     "viz_p07_series": _series,
     "viz_p07_bin": _bin,
     "viz_p07_one_bar": _one_bar,

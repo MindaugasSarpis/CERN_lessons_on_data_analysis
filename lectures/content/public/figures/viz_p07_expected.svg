@@ -2065,7 +2065,7 @@ L 658.945803 188.226782
    </g>
    <g id="text_19">
     <!-- expected from -->
-    <g style="fill: #7dd3fc" transform="translate(62.040483 46.471548) scale(0.12 -0.12)">
+    <g style="fill: #7dd3fc" transform="translate(62.040483 45.361596) scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Regular-46" d="M 2547 998 
 L 2637 941 
@@ -2179,7 +2179,7 @@ z
      <use xlink:href="#STIXGeneral-Regular-50" transform="translate(494.328125 0)"/>
     </g>
     <!-- all 42 439 days -->
-    <g style="fill: #7dd3fc" transform="translate(62.040483 61.465923) scale(0.12 -0.12)">
+    <g style="fill: #7dd3fc" transform="translate(62.040483 60.355971) scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Regular-cde" transform="scale(0.015625)"/>
       <path id="STIXGeneral-Regular-1c" d="M 378 -141 

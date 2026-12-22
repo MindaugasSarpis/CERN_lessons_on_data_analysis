@@ -359,13 +359,13 @@ hideInToc: true
 class: fill
 ---
 
-# The Expected Count: What All 42 439 Days Predict for **1500**
+# The Expected Count in 1500 **Days**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_expected.svg">
 
-<FormulaSteps mode="morph" steps="
+<FormulaSteps mode="morph" class="mt-sm" steps="
   2016 \div 42\,439 = 0.0475
-  0.0475 \times 1500 = 71.3 \text{ days}
+  0.0475 \times 1500 = 71.3 \; \text{days}
   \text{expected count} = \frac{\text{days of the bin in the record}}{\text{all days}} \times 1500
 " />
 
@@ -404,9 +404,9 @@ class: fill
 <img v-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread_counts.svg">
 <img v-if="$clicks >= 2" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread.svg">
 
-<FormulaSteps mode="morph" steps="
-  \text{expected count}: \; 71.3 \div 4.0 \approx 18 \text{ times}
-  \text{half of the middle}: \; 8.5 \div 2.0 = 4.25 \text{ times}
+<FormulaSteps mode="morph" class="mt-sm" steps="
+  \text{expected count}: \; 71.3 \div 4.0 \approx 18 \; \text{times}
+  \text{half of the middle}: \; 8.5 \div 2.0 = 4.25 \; \text{times}
   4.25 \times 4.25 \approx 18 : \; \text{4.25 is the square root of 18}
   \text{spread} \approx \text{the square root of the expected count}
 " />
@@ -429,9 +429,9 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_repeats.svg">
 
-<FormulaSteps mode="morph" steps="
+<FormulaSteps mode="morph" class="mt-sm" steps="
   8.3 \times 8.3 \approx 69
-  69 − 8.3 = 60.7 \text{ to } 69 + 8.3 = 77.3 \text{ days}
+  69 − 8.3 = 60.7 \quad \text{to} \quad 69 + 8.3 = 77.3 \; \text{days}
   \text{bar} = \text{the square root of the count}
 " />
 
@@ -490,13 +490,13 @@ hideInToc: true
 class: fill
 ---
 
-# A Pull: the Distance from the Expected Count, in **Bars**
+# A Pull: Distance from the Expected Count, in **Bars**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_pull.svg">
 
-<FormulaSteps mode="morph" steps="
-  \text{20–21 °C}: \; 67 − 52.7 = 14.3 \text{ days}
-  14.3 \div 8.2 = +1.7 \text{ bars}
+<FormulaSteps mode="morph" class="mt-sm" steps="
+  \text{20–21}\ °C : \; 67 − 52.7 = 14.3 \; \text{days}
+  14.3 \div 8.2 = +1.7 \; \text{bars}
   \text{pull} = \frac{\text{count} − \text{expected count}}{\text{bar}}
 " />
 
@@ -667,7 +667,10 @@ class: fill cern
 ---
 hideInToc: true
 class: fill
+clicks: 1
 ---
+
+<div v-if="$clicks === 0">
 
 # A Chat Assistant's Histogram of the Daily **Maxima**
 
@@ -680,10 +683,13 @@ class: fill
   machine="42 717, 42 439 and 42 661 values; bins of 2, 1 and 1 °C; all three: two peaks"
 />
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p07_machine.svg">
+</div>
+
+<img v-if="$clicks === 1" class="fig fig-fill" src="/figures/viz_p07_machine.svg">
 
 <!--
-**Say:** the sentence as a student types it, the file attached, three new chats. All three divided by 10, found two peaks and drew the mean or the median in the dip. The figure is the first chat's: bins of 2 °C, 42 717 values.
+**Say:** the sentence as a student types it, the file attached, three new chats. All three divided by 10, found two peaks and drew the mean or the median in the dip.
+**Do:** click: the first chat's figure, as its code drew it: bins of 2 °C, 42 717 values.
 **Ask:** three counts of days from one file. Which is right, and how would you know?
 (~4 min)
 -->
@@ -777,7 +783,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_area.svg">
 
-<FormulaSteps mode="morph" steps="
+<FormulaSteps mode="morph" class="mt-sm" steps="
   \text{radius 1}: \; 3.14 \times 1 \times 1 = 3.14
   \text{radius 2}: \; 3.14 \times 2 \times 2 = 12.56 = 4 \times 3.14
   \text{radius 1.41}: \; 3.14 \times 1.41 \times 1.41 = 6.24 \approx 2 \times 3.14
@@ -987,18 +993,18 @@ class: fill
 clicks: 3
 ---
 
-# The 26 Maxima of July 2025, Sorted: Median and **Quartiles**
+# Median and Quartiles of the July 2025 **Maxima**
 
 <img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p07_july_box_1.svg">
 <img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p07_july_box_2.svg">
 <img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p07_july_box_3.svg">
 <img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p07_july_box_4.svg">
 
-<FormulaSteps mode="morph" steps="
+<FormulaSteps mode="morph" class="mt-sm" steps="
   0.5 \times 26 = 13 : \; (25.3 + 25.4) \div 2 = 25.35\ °C
   0.25 \times 26 = 6.5 \to \text{the 7th value}: \; 23.0\ °C
   0.75 \times 26 = 19.5 \to \text{the 20th value}: \; 26.4\ °C
-  1.5 \times (26.4 − 23.0) = 5.1\ °C \text{ beyond the box}: \; \text{17.9 and 31.5 °C}
+  1.5 \times (26.4 − 23.0) = 5.1\ °C \; \text{beyond the box}: \; \text{17.9 and 31.5}\ °C
 " />
 
 <div class="note-text mt-sm">A percentile: the value a given share of the way along the sorted list. Quartiles: the 25th and 75th percentiles.</div>
@@ -1385,7 +1391,7 @@ class: fill
 
 <div class="grid-side gap-md mt-sm">
 
-<img class="fig fig-fill" src="/figures/viz_p07_hist_1c.svg">
+<img class="fig fig-fill" src="/figures/viz_p07_hist_1c_side.svg">
 
 <div class="card card-primary pad-compact table-compact">
 

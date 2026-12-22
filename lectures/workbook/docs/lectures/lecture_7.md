@@ -570,8 +570,8 @@ and the lowest and the highest."
 
 The answers are quoted as the chats gave them (their own number format);
 the scripts are shown with the file paths shortened to the file's name
-and two long lines of chat 3 wrapped. The figure on slide 34 is chat 1's,
-drawn as SVG by its own code.
+and two long lines of chat 3 wrapped. The figure on slide 34, after the
+click, is chat 1's, drawn as SVG by its own code.
 
 ### Channels and charts (slides 36–54)
 
