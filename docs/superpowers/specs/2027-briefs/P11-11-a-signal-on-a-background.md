@@ -27,35 +27,41 @@ U+2212; no space before % (23.7%); a thin space from five digits upward
 that mixes four- and five-digit numbers, where every number gets it
 (slide 31).
 
+**Corrected on 22 December 2026** after the course review: the significance
+carries the ± of the expected background, the second part has two checks
+that can fail, and the R_K slide is written down. Section 14 lists every
+change and the deck's present slide numbers; where an older section
+disagrees with section 14, section 14 holds. The numbers below were
+corrected in place.
+
 ## 0. Decisions to confirm before the build
 
-**D1. The opening's 2.5 is a low block of 100 rows.** The first 100 rows give
-57 against 40.8: 2.5 (design, confirmed). The same count on other rows:
+**D1. The opening's 1.7 is a low block of 100 rows.** The first 100 rows give
+57 against 40.8 ± 7.0: 1.7. The same count on other rows:
 
-| Rows | z = N_sig ÷ √N_bkg |
+| Rows | z = N_sig ÷ √(N_bkg + its ±²) |
 |--|--|
-| first 50, 60, 70 | 4.7, 5.2, 3.2 |
-| first 100, 150, 200 | 2.5, 5.0, 5.5 |
-| the 915 blocks of 100 rows | median 4.0; two in three between 2.1 and 6.1; 70% at 3 or more; 31% at 5 or more |
+| first 50, 60, 70 | 3.1, 3.5, 2.2 |
+| first 100, 150, 200 | 1.7, 3.4, 3.7 |
+| the 915 blocks of 100 rows | median 2.7; two in three between 1.4 and 4.1; 39% at 3 or more; 6% at 5 or more |
 
 Recommended, and used below: the opening stays as designed (it is what the
 first 100 rows give); the path of z over the first 300 rows is For the
-Curious 11 (slide 43 of the first revision; "an analyst who stops at 60
-rows reports 5.2"), and `CandidateCount` has a
-button "another 100 rows". Nothing on a slide calls 2.5 typical.
+Curious 11 (slide 43 of the first revision; an analyst who stops at the
+first 3 stops at 50 rows, z = 3.1), and `CandidateCount` has a
+button "another 100 rows". Nothing on a slide calls 1.7 typical.
 
-**D2. z = N_sig ÷ √N_bkg takes N_bkg as exact; the ± of a yield is off the
-main path.** N_bkg comes from 34 sideband rows and carries ± 7.0 of its own.
-With it, 2.5 becomes 1.7 and 119 becomes 80; the exact Poisson tail for 57
-against 40.8 is 0.0095 (2.35). The main path keeps the design's z and names
-the correction in one `note-text` line on slide 17 ("N_bkg taken as exact;
-with its own ± counted in: 1.7") and in one line of the Answer slide. The
-two propagation rules behind 7.0 and 10.3 are For the Curious 1 and 2: the
-design's mathematics for P11 does not list the ± of a yield, and three
-different ± within six slides was the steep step of the first draft. On the
-main path the room sees the same thing by counting: `CandidateCount` steps
-through the 915 blocks of 100 rows, whose yields scatter by 10.4 and whose
-expected background runs from 18.0 to 56.4.
+**D2. z includes the ± of N_bkg (reversed on 22 December 2026).** N_bkg is
+1.2 × a count of 34 rows, so it carries ± 7.0 of its own, and the
+difference n − N_bkg scatters, with background alone, by √(40.8 + 7.0²) =
+9.5: z = 1.7 for the first 100 rows, 3.7 for 200, 80 for all. The first
+version divided by √40.8 (2.5, 5.5, 119) and named the correction in a
+caption. The file refutes that rule: on a window with no D⁰ (1899–1909
+MeV/c², 305 blocks of 300 rows) it scatters by 1.41 and puts 10 blocks
+above 3; with the ± of N_bkg in the squares z scatters by 1.00 and puts 4
+there. N_sig ÷ √N_bkg stays right for a background known exactly, as from
+a large simulation (For the Curious). The ± of the yield itself is still
+off the main path.
 
 **D3. The PDG edition.** pdgLive (opened) shows the 2026 edition: D⁰ mass
 1864.84 ± 0.04 MeV (OUR FIT). The design quotes 1864.84 ± 0.05 (the 2024
@@ -76,7 +82,7 @@ pass mark before the comparison is seen. Blinding is defined on slide 44,
 with the sentence that today's file was not blinded, and is done for real
 in the seminar, on a file whose window nobody in the room has seen.
 The alternative, part 1 on rows 1 to 45 791 only, would change the design's
-registered numbers (119; 20 993 ± 276; the readouts of `CandidateCount`) and
+registered numbers (80; 20 993 ± 276; the readouts of `CandidateCount`) and
 the machine check, which runs on the file a student attaches: not taken.
 
 **D5. Six demo slides, five components; two changes to the design's list.**
@@ -93,8 +99,8 @@ sidebands 1816–1836, 1894–1914 are the design's (their numbers are
 registered); the fit's 45 bins of 2 MeV/c² have even edges. Used below:
 `CandidateCount` counts rows, not bars, and draws the three regions as bands
 at their exact masses. A window of 1840–1890 would end on bin edges and give
-(seen, expected, z) 59, 42.5, 2.5; 122, 76.2, 5.2; 917, 571.2, 14.5;
-56 577, 34 767.5, 117: not taken.
+(seen, expected, z) 59, 42.5, 1.7; 122, 76.2, 3.5; 917, 571.2, 9.6;
+56 577, 34 767.5, 78: not taken.
 
 **D7. The seminar's files.** `opendata.cern.ch` answered from the build
 machine on 17 Dec 2026, in the revision session (it had not earlier that
@@ -159,7 +165,7 @@ them as written; this deck adds the per-deck fields `columns_used` and
 | Who made it (common) | the LHCb collaboration, for the International Masterclasses; record title "LHCb event file for real measurement" (opened) |
 | Address (common) | `https://opendata.cern.ch/record/401`, file `MasterclassData.root`, 1 289 541 bytes; DOI 10.7483/OPENDATA.LHCb.E7EJ.JUWR (opened; the file fetched, its sha256 equal to the one in `root_to_csv.py`) |
 | Licence (common) | CC0 1.0: the record page carries the mark "Creative Commons Zero v1.0 Universal" (opened); the `license` field of the record's metadata is empty. The shared entry takes this row as written |
-| Columns | `M` mass of the pair, MeV/c²; `PT` momentum across the beam, MeV/c; `TAU` decay time, ns; `IPCHI2`, no unit; `columns_used` here: `M` |
+| Columns | `M` mass of the pair, MeV/c²; `PT` momentum across the beam, MeV/c; `TAU` decay time, ns; `IPCHI2`, no unit; `columns_used` here: `M`, `PT`, `TAU`, `IPCHI2` (`M` throughout; the other three for the 120 selections, `PT` also to split the rows) |
 | Size (common) | 91 583 rows, 3 926 142 bytes as CSV, four columns; written from the ROOT file by `lectures/workbook/docs/data/root_to_csv.py`. No count of the ROOT file's columns or branches on any card until ROOT's own count is read (P2 D2) |
 | How it marks "unknown" (common) | `-100.0` in `TAU`, 49 rows; no mark in `M`; no `NaN`. What the selection removed is not in the file |
 | One row (`row_verbatim`) | `1880.649,3000.9534,0.00041271152,1299.1675` |
@@ -181,14 +187,14 @@ moved outward counts too little background.
 ### 1.2 Opening, question, answer, handover
 
 - **Opening object (slide 4):** the same peak in the first 100 candidates
-  (57 in the window where 40.8 are expected: 2.5) and in all 91 583 (55 112
-  against 33 377: 119).
+  (57 in the window where 40.8 are expected: 1.7) and in all 91 583 (55 112
+  against 33 377: 80).
 - **The question, in the notes only** (`**Ask:**` on slide 4): when is a
   bump a signal?
 - **Answer slide (53):** a bump is a signal when (1) its count stands far
   above what the background alone gives, the number of places looked at
-  counted; here one window, because the D⁰ mass is known (100 rows: 2.5
-  with the background taken as exact, 1.7 with its ±; all rows: 119); (2)
+  counted; here one window, because the D⁰ mass is known (100 rows: 1.7
+  with the background's own ±; all rows: 80); (2)
   the procedure and its pass marks were fixed before the result was seen;
   (3) the same procedure returns a known answer (20 000 planted,
   19 809 ± 273 found); (4) a second analysis agrees or the difference is
@@ -253,7 +259,7 @@ peak's own widths are written out as (m − μ) ÷ σ, with the recall line
 "(m − μ) ÷ σ: the distance from the centre in widths" on slides 16 and 26,
 which ties the expression to the z with which P9 builds the Gaussian; on a
 slide it is not called z. On slides z is
-written as a number ("z = 2.5"); "2.5 sigma" is spoken. Where a result is
+written as a number ("z = 1.7"); "1.7 sigma" is spoken. Where a result is
 stated (slides 31, 32, 53) its ± has two significant digits, the registry's
 rule; tables that compare variants and demo readouts keep the fit's digits
 (20 993 ± 276), so a difference can be recomputed from them. The captions
@@ -289,7 +295,7 @@ NEW figure `viz_signal_opening.svg` · (~2 min)
   bar ± √n: the first 100 rows in 14 bins of 8 MeV/c² from 1808 (1, 4, 9,
   6, 4, 9, 16, 10, 12, 5, 10, 5, 7, 2); all rows in bins of 2 MeV/c². The
   window as an accent band, the sidebands as `--dim` bands. Panel labels:
-  "excess ÷ √expected = 2.5" and "= 119".
+  "first 100 candidates" and "all 91 583".
 - `note-text`: 100 candidates: 57 in the window, 40.8 expected · all
   91 583: 55 112, 33 377 expected.
 - Note: **Ask:** when is a bump a signal? Leave it open. **Say:** the left
@@ -427,37 +433,37 @@ drawing "the Gaussian and its areas" (`viz_signal_bkg_only.svg`) · NEW
   mean 30.4, scatter 4.8, √30.4 = 5.5); the upper sideband holds 15% of
   the rows.
 
-**17.** `# Significance: the Excess in Units of the Background's **Scatter**` ·
+**17.** `# Significance: the Excess in Units of **Scatter**` ·
 default · NEW · (~2.5 min)
 - Recall line: "z: a distance counted in uncertainties, (value − reference)
   ÷ uncertainty."
-- FS: `z = \frac{n − N_bkg}{\sqrt{N_bkg}}` →
-  `= \frac{57 − 40.8}{\sqrt{40.8}}` → `= \frac{16.2}{6.39}` → `= 2.5`.
-- `note-text`: the significance of the excess · N_bkg taken as exact; with
-  its own ± counted in: 1.7.
-- Note: **Say:** the reference is what background alone gives, 40.8; the
-  uncertainty is the scatter of a background-only count, √40.8 = 6.4, the
-  width of the last slide's Gaussian. The window's 57 lies 2.5 of those
-  widths above. Spoken: 2.5 sigma. **If asked:** the 40.8 itself rests on
-  34 rows; the step from 2.5 to 1.7 is in For the Curious.
+- Table: the count in the window scatters by √40.8 = 6.4, the expected
+  background by 7.0, their difference by √(40.8 + 7.0²) = 9.5.
+- FS: `z = \frac{n − N_bkg}{\sqrt{N_bkg + (its ±)^2}}` →
+  `= \frac{57 − 40.8}{\sqrt{40.8 + 7.0^2}}` → `= \frac{16.2}{9.5}` → `= 1.7`.
+- Before it a slide for the ± of N_bkg, after it the check on a window with
+  no D⁰: section 14, slides 17 and 19 of the deck.
 
 **18.** `# Significance as Candidates Are **Added**` · `class: demo` ·
 `CandidateCount` (`:show-z="true"`) · (~3 min: three presses)
-- Opening state: N = 100: 57, 40.8, z = 2.5.
-- Note: **Do:** 1500: 14.8. All: 119. "All 915 blocks": the strip of 915
-  values of z. **Say:** z grows about as √N: 14.8 × √(91 583 ÷ 1500) =
-  14.8 × 7.8 = 116, against 119. Of the file's 915 blocks of 100 rows, two
-  in three give between 2.1 and 6.1; the median is 4.0. (200 rows give
-  5.5, on slide 22's table.)
+- Opening state: N = 100: 57, 40.8 ± 7.0, z = 1.7.
+- Note: **Do:** 1500: 10.0. All: 80. "All 915 blocks": the strip of 915
+  values of z. **Say:** z grows about as √N: 10.0 × √(91 583 ÷ 1500) =
+  10.0 × 7.8 = 78, against 80. Of the file's 915 blocks of 100 rows, two
+  in three give between 1.4 and 4.1; the median is 2.7. (200 rows give
+  3.7.)
 
 **19.** `# The Tail Area Beyond **z**` · `class: fill` · explainer drawing "a
 tail area" (`viz_signal_tail.svg`) · NEW · (~1 min)
-- The Gaussian of a window with background alone (μ = 40.8, σ = 6.4) with
-  the area from 57 upward shaded; a second axis in z.
-- `note-text`: tail area: the share of background-only counts at z or
-  beyond; also called the p-value, written *p*.
+- The Gaussian of the difference seen − expected with background alone
+  (centre 0, width 9.5, the scatter of n − N_bkg of the slide on z) with
+  the area from 57 − 40.8 = 16.2 upward shaded; a second axis in
+  z = (n − N_bkg) ÷ 9.5.
+- `note-text`: tail area: with background alone, the share of differences
+  at z or beyond; the p-value, *p*.
 - Note: **Say:** the question behind every significance: if only
-  background were there, how often would the count be this high or higher?
+  background were there, how often would the count stand this far above
+  the expectation, or further?
 
 **20.** `# Tail Areas from the Areas Within **± z**` · default · NEW ·
 (~2 min)
@@ -469,8 +475,8 @@ tail area" (`viz_signal_tail.svg`) · NEW · (~1 min)
 
 **21.** `# Tail Areas for z from 1 to **5**` · `class: demo` · `GaussianAreas`
 (`mode="tail"`, the component of P9) · (~3 min: three presses)
-- Opening state: μ = 40.8, σ = 6.4, z = 2.5 (the count 57): *p* = 0.0062,
-  1 in 161.
+- Opening state: seen − expected with background alone, centre 0, width
+  9.5, z = 1.7 (the excess 57 − 40.8 = 16.2): *p* = 0.044, 1 in 23.
 - Recall line: "logarithmic axis: each mark ten times the one below."
 - Note: **Do:** z = 3: 0.0013 (1 in 741), slide 20's value. Press
   "logarithmic axis", then z = 5: 2.9 × 10⁻⁷, 1 in 3.5 million. **Say:**
@@ -480,16 +486,17 @@ tail area" (`viz_signal_tail.svg`) · NEW · (~1 min)
 **22.** `# Evidence at z = 3, Observation at z = **5**` · default · NEW ·
 (~1.5 min)
 - Table: z ≥ 3, *p* ≤ 0.0013: "evidence" · z ≥ 5, *p* ≤ 2.9 × 10⁻⁷:
-  "observation" · this file: 100 rows 2.5, 200 rows 5.5, all rows 119.
+  "observation" · this file: 100 rows 1.7, 200 rows 3.7, all rows 80.
 - Note: **Say:** 3 and 5 are conventions of particle physics. Why 5 and
   not 3: many places are looked at, and not every effect is in the ±; both
   come in the second part. **If asked:** other fields use *p* < 0.05, about
   z = 1.6 on one side.
 
-**23.** `# Quick check: A Count of 130 Where 100 Are **Expected**` ·
-`<QuickCheck>` · NEW · (~1 min)
-- Task: "A window holds 130 candidates; the sidebands predict 100. z and
-  the tail area." Answer: 30 ÷ √100 = 3.0; *p* = 0.0013, about 1 in 740.
+**23.** `# A Count of 240 Where 200 Are **Expected**` · `<QuickCheck>` ·
+NEW · (~1 min)
+- Task: a window of 240 candidates, sidebands of the same total width with
+  200: z and the tail area. Answer: 40 ÷ √(200 + 200) = 2.0; *p* = 0.023,
+  1 in 44.
 
 **24.** `# A Model in Two Parts: a Line and a **Gaussian**` · `class: fill` ·
 explainer drawing "fit components" (`viz_signal_components_1…3.svg`, three
@@ -607,10 +614,10 @@ L14 "Why 3.4σ Is Not a Discovery" · (~2.5 min)
   `\sqrt{σ_1^2 + σ_2^2} = \sqrt{0.096^2 + 0.04^2} = 0.104` →
   `z = \frac{0.368}{0.104}` → `= 3.5, the fitted mass below`.
 - `note-text`: world average 1864.84 ± 0.04 MeV/c² (Particle Data Group,
-  2026) · the ± 0.096 is statistical · a momentum scale 0.021% low moves
+  2026) · the ± 0.096 is statistical · a momentum scale 0.023% low moves
   the peak by 0.37 MeV/c².
 - Note: **Say:** the mass comes from measured momenta. If the detector
-  reads every momentum 0.021% too low, two parts in ten thousand, the
+  reads every momentum 0.023% too low, two parts in ten thousand, the
   peak moves by the whole difference. Setting a scale against a known
   value is calibration; this file comes without one, so the result reads
   value ± statistical, the systematic part unknown. **If asked:** the file
@@ -738,10 +745,18 @@ L14 "Decide Before You Look" · (~2 min)
 
 **45.** `# The Review Chain of an LHC **Result**` · default · adapt L14 "A
 Result at an LHC Experiment" · (~2 min)
-- Mermaid, left to right: analysis note → working group → reviewers from
-  outside the analysis → whole collaboration → journal referees.
-- `note-text`: analysis note: every selection, fit, check and number, with
-  the code · the window is opened after the method is reviewed.
+- `class: fill`, a scripted diagram at the card's text size
+  (`viz_p11_review_chain.svg`), five rows from the top, each with who and
+  what is read or checked: analysis note (written by the analysts; every
+  selection, fit, check and number; the code) → working group (colleagues
+  on the same topic; the method, in talks, step by step) → reviewers
+  (members outside the analysis; the note, line by line; more checks asked
+  for) → whole collaboration (every member may comment; the result and the
+  text of the paper) → journal referees (physicists chosen by the journal;
+  the paper, before it is published). A dashed line after the reviewers:
+  the window is opened once the method is accepted.
+- `note-text`: analysis note: every selection, fit, check and number of a
+  result, with its code.
 - Note: **Say:** the reviewers are a few members who did not do the
   analysis. Then every member may comment; the journal's referees come
   last. From the first note to the paper: many months, often more than a
@@ -861,9 +876,9 @@ the clip, counted)
 
 **53.** `# When a Bump Is a **Signal**` · default · NEW (the Answer) ·
 (~2.5 min)
-- Table: 100 candidates: 57 against 40.8 · z = 2.5 with the background
-  taken as exact (tail area 0.006); 1.7 with its ± · one window: the D⁰
-  mass is known · all 91 583: 55 112 against 33 377, z = 119 ·
+- Table: 100 candidates: 57 against 40.8 · z = 1.7 with the ± of
+  the background (tail area 0.044) · one window: the D⁰
+  mass is known · all 91 583: 55 112 against 33 377, z = 80 ·
   N_sig = 21 000 ± 280 (stat) ± 900 (method) · *m* = 1864.472 ± 0.096
   MeV/c² (stat), 0.37 below the world average.
 - Then, on a click, two lines: closure test: 20 000 planted, 19 809 ± 273
@@ -942,13 +957,23 @@ draws); data by `src`, no constants in a component; symbol labels from
 ### `GaussianAreas`, tail mode (slide 21; the component is P9's)
 
 - Added by this week: `mode="tail"`: the area from z upward shaded; axis
-  "candidates in the window" with a second axis in z; props `mu`, `sigma`,
-  `mark` (here 40.8, 6.4, 57).
+  "seen − expected, background alone (candidates)" with a second axis in
+  z; props `mu`, `sigma`, `mark` (here 0, 9.5, 16.2: the difference
+  n − N_bkg, whose scatter the 9.5 is, not the count).
 - Controls: slider z (0 to 6, step 0.01); buttons 1, 2, 3, 5; "logarithmic axis"
   (the vertical axis, so the tail stays visible to z = 6); reset.
 - Printed: *p* and "1 in …": 0.159 (6.3), 0.0228 (44), 0.00135 (741),
-  2.87 × 10⁻⁷ (3.5 million); at the mark, z = 2.5: 0.0062 (161).
+  2.87 × 10⁻⁷ (3.5 million); at the mark, z = 1.7: 0.044 (23).
 - Instruction: "Set z and read the tail."
+- As built: `src="p11_tail"` (centre 0, width 9.474, mark 16.2, with the
+  count 57 and the expectation 40.8 it comes from, written by the data
+  script; the three props are checked against the file at the slide's
+  decimals). The mark's line is labelled "57 − 40.8 = 16.2"; the readout
+  row is "excess at z". The label of the tail's edge moves to the left of
+  its line near the right edge, the mark's label to the top when the edge
+  is left of it; the logarithmic axis reaches 30 at its top, above z = 1. The tail mode is `GaussianTail.vue`, which
+  `GaussianAreas` renders for `mode="tail"`; the central mode and Lecture 9
+  are unchanged. The readout opens at z = 1.71.
 
 ### NEW: `CandidateCount` (slides 15, 18; priority 1)
 
@@ -961,21 +986,26 @@ draws); data by `src`, no constants in a component; symbol labels from
   buttons 100, 200, 1500, all; "another 100 rows" (steps through the
   file's 915 blocks of 100); "all 915 blocks"; prop `show-z`; a switch "±"
   (off at the start, for For the Curious 1); reset.
-- Printed: seen, expected, N_sig, and with `show-z` z: 57, 40.8, 16.2, 2.5
-  (100) · 120, 73.2, 46.8, 5.5 (200) · 307, 181.2, 125.8, 9.3 (500) · 895,
-  548.4, 346.6, 14.8 (1500) · 55 112, 33 376.8, 21 735, 119 (all). Blocks 2
-  to 6 of 100 rows: 63, 32.4, 30.6, 5.4 · 62, 37.2, 24.8, 4.1 · 64, 33.6,
-  30.4, 5.2 · 61, 37.2, 23.8, 3.9 · 59, 36.0, 23.0, 3.8. Over the 915
+- Printed: seen, expected, N_sig, and with `show-z` z: 57, 40.8, 16.2, 1.7
+  (100) · 120, 73.2, 46.8, 3.7 (200) · 307, 181.2, 125.8, 6.3 (500) · 895,
+  548.4, 346.6, 10.0 (1500) · 55 112, 33 376.8, 21 735, 80 (all). Blocks 2
+  to 6 of 100 rows: 63, 32.4, 30.6, 3.6 · 62, 37.2, 24.8, 2.7 · 64, 33.6,
+  30.4, 3.5 · 61, 37.2, 23.8, 2.6 · 59, 36.0, 23.0, 2.6. Over the 915
   blocks: expected from 18.0 to 56.4, mean 36.4, scatter 5.7; N_sig from
   −9.4 to 58.8, mean 23.7, scatter 10.4, two in three between 13.8 and
-  33.8, 12 below zero; z: median 4.0, two in three between 2.1 and 6.1.
+  33.8, 12 below zero; z: median 2.7, two in three between 1.4 and 4.1.
   With the switch "±": 40.8 ± 7.0, 16.2 ± 10.3 (100) · 73.2 ± 9.4,
   46.8 ± 14.4 (200) · 548.4 ± 25.7, 346.6 ± 39.4 (1500) · 33 376.8 ± 200.1,
-  21 735 ± 309 (all). One line under the readout: "counted from the rows".
+  21 735 ± 309 (all).
 - Data: `p11_candidates.json`: per stop, the counts in 112 bins of 1
   MeV/c² from 1808 (bars and regions are sums of them, so every number
   shown is the number used); for each block of 100, its three counts.
 - Instruction: "Add candidates and read the yield."
+- As built: the slider moves over the ten stops; "all 915 blocks" draws,
+  under the first plot, a histogram of the 915 yields (or of z) with the
+  middle 68% as a band and the block shown as a line. The file also holds
+  each block's counts in 14 bars of 8 MeV/c² (`blocks100.bars8`), from
+  which a block of 100 is drawn. N_sig of all rows prints as 21 735.2.
 
 ### NEW: `PeakFit` (slide 30; priority 1)
 
@@ -994,6 +1024,13 @@ draws); data by `src`, no constants in a component; symbol labels from
 - Data: `p11_peak.json` (the 45 counts, both best fits with their ±, the
   reference mass and its edition).
 - Instruction: "Move a slider and watch the pulls."
+- As built: in "Gaussian only" the sliders for *a* and *b* are hidden, N_sig
+  runs to 120 000 and σ to 45; the readout adds "candidates in the 45
+  bins: 84 680". The readout's rows: "χ², degrees of freedom" (53.4, 40),
+  "pulls within ± 1, ± 2", "pulls from, to" (two decimals below 10, one
+  from 10). The largest pull is marked in the pull panel, its number past
+  the end of its stem with the readout's decimals; the pulls' axis reaches
+  1.8 times the largest pull at least.
 
 ### NEW: `BumpHunt` (slide 38; priority 1)
 
@@ -1006,7 +1043,9 @@ draws); data by `src`, no constants in a component; symbol labels from
 - Printed: the largest local z of this draw; over the draws so far, in how
   many some bin was above 2 and above 3, beside the expected 0.64 and
   0.059; for "the file", 61.9 at 1863 MeV/c².
-- Data: `p11_bumps.json` (the line's 45 values; the seed).
+- Data: `p11_bumps.json` (the line's 45 values; the first 100 draws of
+  the script's 10 000 as stored counts, `draws`: the component draws
+  nothing itself). Draws 1 to 3: largest z 1.1, 1.7, 2.1.
 - Instruction: "Draw new data and find the tallest bin."
 
 ### NEW: `ClosureTest` (slide 49; priority 1)
@@ -1034,6 +1073,13 @@ draws); data by `src`, no constants in a component; symbol labels from
   with their ±. The component fits nothing itself, so the numbers on the
   slide, in the seminar's `closure.py` and in the demo are the same run.
 - Instruction: "Draw another sample and compare found with planted."
+- As built (after the review): the two buttons of the planted yield are
+  replaced by the switch planted peak "one width / two widths", both at
+  20 000 (prop `planted`); "planted 5000" is not a button. Two widths, as
+  fixed: sample 1 19 254 ± 272; 200: mean 19 442, scatter 276, 31 within
+  one ±. Two widths, Gaussian only: 98 473 ± 578; mean 98 835. The stored
+  fit rows carry the line's *a* and *b*, so the fit drawn is the stored
+  one.
 
 ### Not built: `BlindWindow`
 
@@ -1050,6 +1096,17 @@ As it is (design section 7): χ² over μ and σ for the 45 bins, *A*, *c0*,
 −1591 in μ, +996 in σ; step 1 at (1856.59, 11.00) with χ² = 8219). Port to
 the kit's chrome with the other descent demos; its axis letters stay μ and
 σ. Slide 29's figure and numbers come from the same model.
+
+As built: `edition2027/PeakValley2027.vue` on `DemoScene3D`, with
+`src="p11_peak"` (the bins and the best fit); `components/PeakValley.vue`
+is the switch, and without `src` the 2026 component
+(`edition2026/PeakValley2026.vue`) renders as before. The height is
+log₁₀ χ², its axis labelled so with ticks 2, 3, 4; beside the surface the
+45 bins with the curve of the step shown. It opens standing still, seen
+from the front right (azimuth −68°, 52° above), where the three axes, the
+starts and the walk into the pit are drawn clear of one another; "turn"
+starts the turning, "reset" and a double-click bring the opening view
+back.
 
 ## 5. The machine check and the CERN link
 
@@ -1174,11 +1231,11 @@ the kit's chrome with the other descent demos; its axis letters stay μ and
 11. `# Significance While the First 300 Candidates Are **Added**`: slide 43
     of the first revision, `class: fill`, figure `viz_signal_stopping.svg`,
     adapt L14 "Stopping When It Looks Good". z against the number of rows,
-    every 10 rows from 20 to 300; lines at 3 and 5; marked points: 60 rows
-    5.2, 100 rows 2.5, 200 rows 5.5. `note-text`: stopping at 60 rows
-    reports 5.2; at 100 rows, 2.5. Note: **Say:** the same file, the same
+    every 10 rows from 20 to 300; lines at 3 and 5; marked points:
+    50 rows 3.1, 100 rows 1.7, 200 rows 3.7. `note-text`: stopping
+    at the first 3 reports 3.1 at row 50; at 100 rows, 1.7. Note: **Say:** the same file, the same
     formula, read in order. Whoever looks after every ten rows and stops at
-    the first 5 stops at row 60. The number of rows is fixed before the
+    the first 3 stops at row 50. The number of rows is fixed before the
     first look.
 
 ### Check Yourself (0 min; answers on the lecture page)
@@ -1186,8 +1243,8 @@ the kit's chrome with the other descent demos; its axis letters stay μ and
 1. A window holds 400 candidates; sidebands of the same total width hold
    300. N_bkg and N_sig: **300 and 100** · 300 and 700 · 360 and 40 · 150
    and 250.
-2. The same counts: the significance with N_bkg taken as exact: **5.8** ·
-   3.8 · 10 · 1.7.
+2. The same counts: the significance, the sidebands' own ± included:
+   **4.1** · 5.8 · 10 · 1.7.
 3. The tail area beyond z = 3: **0.0013** · 0.05 · 0.003 · 2.9 × 10⁻⁷.
 4. 100 bins with no signal; the chance that at least one is above 3:
    **0.13** (1 − 0.99865¹⁰⁰) · 0.0013 · 0.5 · 0.87.
@@ -1207,7 +1264,7 @@ First defined in this week (design section 8), with "First on":
 | candidate, signal, background, invariant mass | The Mass of a Kaon–Pion Pair |
 | signal window, sideband | The Signal Window and Two Sidebands |
 | yield | The Yield: Seen Minus Expected |
-| significance | Significance: the Excess in Units of the Background's Scatter |
+| significance | Significance: the Excess in Units of Scatter |
 | tail area (p-value) | The Tail Area Beyond z |
 | calibration | The Fitted Mass Against the World Average |
 | resolution | The Width of the Peak Is the Detector's Resolution (For the Curious 10) |
@@ -1272,8 +1329,8 @@ lines each, run by the lecturer from the page.
    would mean "no signal"?
 2. **The window opened: the yield, its ±, its significance (6 min).**
    `open.py`: 55 112 seen; 21 753 ± 308 above the line; `scipy.stats.norm.sf`
-   for the tail of 3 and 5; the first 100 rows: 57, 40.8, 2.5, `sf(2.5)` =
-   0.0062. **Notice:** the yield's ± and the significance are two
+   for the tail of 3 and 5; the first 100 rows: 57, 40.8 ± 7.0, z = 1.7,
+   tail area 0.044. **Notice:** the yield's ± and the significance are two
    different numbers. **Ask the room:** which of them falls when the
    sidebands are made narrower?
 3. **The fit and its pulls, and the same asked of an LLM (12 min).**
@@ -1471,10 +1528,11 @@ are not; no student's project framed as the course example.
    Dec 2026: 1864.84 ± 0.04 MeV, 2026 edition; 2024 edition: ± 0.05), and
    z of slide 32 with it. The D⁰ lifetime, 0.410 ps, and the width it
    gives, 1.6 × 10⁻⁹ MeV.
-4. The momentum scale of slide 32: 0.368 MeV ÷ 1724 MeV = 0.021%
-   (computed; 1724 MeV is (M² − m_K² − m_π²) ÷ M with the masses of
-   `concepts.py`, 493.677 and 139.570 MeV: *verify* the two masses against
-   the same edition).
+4. The momentum scale of slide 32, corrected: 0.368 MeV ÷ 1597 MeV =
+   0.023% (computed; 1597 MeV is p*² (1 ÷ E_K + 1 ÷ E_π) for a D⁰ at rest,
+   the kaon and pion masses kept; averaged over the directions of a D⁰ of
+   50 GeV/c, 0.024%). The first version used (M² − m_K² − m_π²) ÷ M = 1724
+   MeV, which scales the energies with the momenta.
 5. 750 GeV: ATLAS's 15.4 fb⁻¹ of August 2016 (ATLAS-CONF-2016-059, not
    opened); the first showing on 15 December 2015 with local 3.6 (ATLAS)
    and 2.6 (CMS). Opened today: the published numbers on slide 40
@@ -1707,3 +1765,87 @@ changed in this brief:
 13. **Python on slides.** None on the main path, which section 2 now
     states: this deck is not about code. The machine's code on slide 35
     stands on a machine-check slide (section 10).
+
+## 14. Corrections of 22 December 2026 (course review)
+
+From `2026-12-22-course-2027-review.md`, items 11.1 to 11.5 and errors 2 and
+17, with the critic's items 5, 6, 7, 13 and 15. Every number was recomputed
+by the week's data script and is in `p11.json` under the key named. Slide
+numbers here are the deck's.
+
+| Slide | Change | Key |
+|--|--|--|
+| 4 | the panel labels name the rows only: no significance before it is defined | – |
+| 17, new | `# The ± of the Expected **Background**`: 34 ± 5.8, × 1.2 at both ends, 40.8 ± 7.0 (~1.5 min) | `first100.N_bkg_err` |
+| 18 | z = 16.2 ÷ √(40.8 + 7.0²) = 1.7 | `first100.z` |
+| 19, new | `# z of a Window with No **D⁰**`: 305 blocks; scatter 1.41 and 10 above 3 without the ± of N_bkg, 1.00 and 4 with it (~2 min) | `empty.*` |
+| 20–24 | z 1.7, 3.7, 10.0, 80; tail area 0.044, 1 in 23; blocks: median 2.7 | `first*.z`, `blocks100.*`, `tail.first100` |
+| 25 | the quick check on 240 against 200 ± √200: z = 2.0 | `quick.tail.z` |
+| 34 | momentum scale 0.023% | `scale.pct` |
+| 42 | the answer gains the ratio, 371 looks (exactly 375; CMS about 165) | `looks.*` |
+| 46, 47 | the envelope holds two cards; the yields' mark does not carry over to the second | – |
+| 48, new | `# Two Halves Split at the Middle **PT**`: masses 0.50 ± 0.25 apart, 2.0; the quarters of PT, the top one 0.63 below the world average (~2.5 min) | `ptlow.*`, `pthigh.*`, `pthalves.*`, `ptq*` |
+| 50 | the R_K row beside OPERA (below) | `pub.rk*`, `pub.opera*` |
+| 51 | the closure test with a planted peak of one width or two: 20 001 and 139 of 200, 19 442 and 31 of 200 | `closure20000.*`, `closure2w20000.*` |
+| 52 | the quick check turns 19 442 of 20 000 into a correction: 20 993 ÷ 0.972 ≈ 21 600 | `corrected.*` |
+| 53 | about 600 of the 742 explained by the two widths; ± 900 (method) kept | `corrected.*` |
+| For the Curious | the ± of the yield; the background known exactly or from the sidebands (2.5, 2.35, 1.7, 1.45); background only, given z ≥ 3 (0.77 and 0.97 measured, 0.26 and 0.78 with the Gaussian); stopping at the first 3 | `first100.*`, `swap.*`, `stopping.path` |
+
+**The correction by the closure test.** The review quotes 19 448, the fit of
+the expected counts without scatter, and 21 589 from it. The slide shows the
+mean of the 200 samples the demo draws, 19 442 ± 19, which gives 21 595; both
+round to 21 600, the number printed. The two widths come from the file's own
+fit with two Gaussians (21 583), so the correction is no second measurement.
+
+**The cause of the PT trend is open.** One wrong momentum scale would move
+the four quarters alike; against each other they give χ² = 7.6 for 3 degrees
+of freedom (5.5%). LHCb's own calibrated scale carried ± 0.03%
+(arXiv:1304.6865).
+
+**The slide on two corrected results (50).** `class: fill`, figure
+`viz_p11_corrected.svg`, (~3 min). Table: LHCb, R_K, the same 9 fb⁻¹: 2021,
+0.846 (+0.044, −0.041), 3.1 from 1; 2022, 0.949 (+0.048, −0.047) · OPERA,
+CERN to Gran Sasso, 730 km: 2011, 60.7 ± 6.9 ± 7.4 ns early (arXiv:1109.4897
+version 1); 2012, 6.5 ± 7.4 (+8.3, −8.0) ns (version 4, published as JHEP 10
+(2012) 093). `note-text`: R_K: hadrons taken for electrons, shifts 0.064 +
+0.038 · OPERA: a fibre connector of the master clock. On the main path by
+the owner's decision.
+
+**Demos.** `GaussianAreas` mode "tail" with `sigma` 9.5 (since the check
+of the same day on the difference n − N_bkg: `mu` 0, `mark` 16.2;
+section 15). `CandidateCount`
+with `show-z` prints N_bkg with its ± and z = N_sig ÷ √(N_bkg + (1.2² ×
+sideband rows)). `ClosureTest` gains `peak="one" | "two"` and the switch
+"planted peak: one width / two widths", read from `two_widths` in
+`p11_closure.json`.
+
+Minutes: 121 by the notes for 56 main-path slides, six of them demos, as
+before.
+
+## 15. After the check of 22 December 2026
+
+The independent check of the corrected deck listed 13 findings (1 major).
+What changed; no slide was added, removed or renamed, and no number of the
+week changed:
+
+| Slide | Change | Source |
+|---|---|---|
+| 21, 23 | the tail is the tail of the difference seen − expected with background alone: centre 0, width 9.5 (the scatter of n − N_bkg of slide 18, not of the count), shaded from 57 − 40.8 = 16.2; the top axis is z = (n − N_bkg) ÷ 9.5; figure, demo, `p11_tail.json`, notes and the lecture page | `first100.*`, `tail.first100` |
+| 18 | caption: independent uncertainties add in squares; z is (value − reference) ÷ uncertainty, for a yield its significance | – |
+| 32 | `PeakFit`: the readout fits its column ("χ², degrees of freedom": 53.4, 40); the largest pull's number stands past its stem, clear of the other stems and of the lines at ± 2 | `fit.*`, `gaussonly.*` |
+| 23 | `GaussianTail`: the labels stay inside the frame at z = 6 and clear of the dashed line at z = 1 | – |
+| 62 | `PeakValley`: a fixed opening view, no turning until "turn" is pressed | – |
+| 36, 69 | "yield" and "the background expected in the window" in words where N_sig and N_bkg were printed without subscripts | – |
+| 8, 29 | tables with one number in each row | `sqrtn.*`, `fit.pull_max` |
+| 45 | the review chain as a scripted figure with who reads and what is checked at each of the five stages, and where the window is opened | – |
+| 51 | the line above `ClosureTest`: planted 20 000 in each of 200 samples; within one ± of it 139 (one width), 31 (two widths) | `closure20000.*`, `closure2w20000.*` |
+| 15, 20 | `CandidateCount`: the readout row "counted from the rows" is gone | – |
+| 3 | the columns used: `M` throughout; `PT`, `TAU` and `IPCHI2` for the 120 selections, `PT` to split the rows (`datasets.json`, note, lecture page) | – |
+
+Left for the kit (`DemoScene3D` and the engine under it, which this lecture
+does not edit): beside an upright axis in a narrow scene the axis name is
+pushed back into the picture, onto the tick labels and the surface (the
+"above" view of slide 62: "σ (MeV/c²)" on the tick 10); a marker's label
+keeps one side at every angle, so it cannot move to the left of its point
+near the right edge after a drag; markers and lines are drawn through the
+surface, so the minimum's dot shows below the pit's front edge.

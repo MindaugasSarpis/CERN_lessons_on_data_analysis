@@ -21,11 +21,19 @@ Reads
 Writes (lectures/content/data2027/)
   p11.json             name -> {value, unit, how[, brief, agrees, source, quote]}
   p11_candidates.json  CandidateCount: counts per 1 MeV/c^2 at each stop, the
-                       915 blocks of 100 rows
-  p11_peak.json        PeakFit: the 45 counts, both best fits with their +-
-  p11_bumps.json       BumpHunt: the line's 45 values, the seed, the first draws
+                       915 blocks of 100 rows (their three counts, and their
+                       counts in 14 bars of 8 MeV/c^2)
+  p11_peak.json        PeakFit and PeakValley: the 45 counts, both best fits
+                       with their +-
+  p11_bumps.json       BumpHunt: the line's 45 values, the seed, the first 100
+                       draws (their 45 counts and their largest z)
   p11_closure.json     ClosureTest: 200 seeded samples per planted yield and
-                       both procedures' fits
+                       both procedures' fits (as fixed: with the fitted line's
+                       a and b, so the demo draws the fit it reports);
+                       two_widths: the same with a peak of two widths planted
+  p11_tail.json        GaussianAreas, tail mode: seen − expected with background
+                       alone (centre 0, its width) and the excess marked, from
+                       the first 100 rows
 
 Deterministic: fixed seeds, no clock, no network unless a cache file is missing.
 """
@@ -142,11 +150,14 @@ def count(m, window=WINDOW, scale=SCALE):
     nw = int(inside(m, *window).sum())
     nb = (nl + nu) * scale
     ns = nw - nb
-    z = ns / math.sqrt(nb) if nb > 0 else float("nan")
     nb_err = scale * math.sqrt(nl + nu)
     ns_err = math.sqrt(nw + nb_err ** 2)
-    return dict(nl=nl, nu=nu, nw=nw, nb=nb, ns=ns, z=z, nb_err=nb_err, ns_err=ns_err,
-                z_with_bkg_err=ns / math.sqrt(nb + nb_err ** 2) if nb > 0 else float("nan"))
+    # z: the excess over what it scatters by with background alone: the window's
+    # own sqrt(N_bkg) and the +- of N_bkg, in squares. z_exact: N_bkg without a +-.
+    z = ns / math.sqrt(nb + nb_err ** 2) if nb > 0 else float("nan")
+    z_exact = ns / math.sqrt(nb) if nb > 0 else float("nan")
+    return dict(nl=nl, nu=nu, nw=nw, nb=nb, ns=ns, z=z, z_exact=z_exact, nb_err=nb_err,
+                ns_err=ns_err)
 
 
 # --- the fit ------------------------------------------------------------------
@@ -260,17 +271,19 @@ def main():
     add("first100.N_bkg", r(c100["nb"], 4), "candidates", "(17 + 17) x 48/40", "40.8")
     add("first100.N_sig", r(c100["ns"], 4), "candidates", "57 - 40.8", "16.2")
     add("first100.sqrt_N_bkg", r(math.sqrt(c100["nb"]), 4), "", "sqrt(40.8)", "6.39")
-    add("first100.z", r(c100["z"], 4), "", "N_sig / sqrt(N_bkg)", "2.5")
+    add("first100.z", r(c100["z"], 4), "", "N_sig / sqrt(N_bkg + its +- squared) = 16.2 / sqrt(40.8 + 7.0^2)", "1.7")
+    add("first100.z_exact", r(c100["z_exact"], 4), "", "N_sig / sqrt(N_bkg), the background without a +-", "2.5")
     add("bkg_density_first100", r((c100["nl"] + c100["nu"]) / 40, 4), "rows per MeV/c^2", "34 / 40", "0.85")
     add("first200.window", c200["nw"], "rows", "", "120")
     add("first200.lower_sb", c200["nl"], "rows", "", "33")
     add("first200.upper_sb", c200["nu"], "rows", "", "28")
     add("first200.N_bkg", r(c200["nb"], 4), "candidates", "61 x 1.2", "73.2")
     add("first200.N_sig", r(c200["ns"], 4), "candidates", "120 - 73.2", "46.8")
-    add("first200.z", r(c200["z"], 4), "", "", "5.5")
-    for k, bz in ((50, "4.7"), (60, "5.2"), (70, "3.2"), (150, "5.0")):
+    add("first200.z", r(c200["z"], 4), "", "46.8 / sqrt(73.2 + 9.4^2)", "3.7")
+    add("first200.z_exact", r(c200["z_exact"], 4), "", "46.8 / sqrt(73.2)", "5.5")
+    for k, bz in ((50, "3.1"), (60, "3.5"), (70, "2.2"), (150, "3.4"), (300, "4.6")):
         add(f"first{k}.z", r(first[k]["z"], 4), "", f"z of the first {k} rows", bz)
-    for k, bs in ((500, ("307", "181.2", "125.8", "9.3")), (1500, ("895", "548.4", "346.6", "14.8"))):
+    for k, bs in ((500, ("307", "181.2", "125.8", "6.3")), (1500, ("895", "548.4", "346.6", "10.0"))):
         c = first[k]
         add(f"first{k}.window", c["nw"], "rows", "", bs[0])
         add(f"first{k}.N_bkg", r(c["nb"], 4), "candidates", "", bs[1])
@@ -281,22 +294,28 @@ def main():
     add("all.N_bkg", r(allc["nb"], 4), "candidates", "27 814 x 1.2", "33376.8")
     add("all.N_sig", r(allc["ns"], 4), "candidates", "55 112 - 33 376.8", "21735")
     add("all.N_sig_share", r(100 * allc["ns"] / N, 3), "% of the rows", "21 735 / 91 583", "23.7")
-    add("all.z", r(allc["z"], 4), "", "21 735 / sqrt(33 376.8)", "119")
+    add("all.z", r(allc["z"], 4), "", "21 735 / sqrt(33 377 + 200.1^2)", "80")
+    add("all.z_exact", r(allc["z_exact"], 4), "", "21 735 / sqrt(33 376.8)", "119")
     add("all.upper_sb_share", r(100 * allc["nu"] / N, 3), "% of the rows", "upper sideband / rows", "15")
 
-    # with the background's own +- (For the Curious 1, 2)
+    # the +- of the expected background and of the yield
     add("first100.N_bkg_err", r(c100["nb_err"], 4), "candidates", "1.2 x sqrt(34)", "7.0")
     add("first100.sb_sqrt", r(math.sqrt(c100["nl"] + c100["nu"]), 4), "", "sqrt(34)", "5.8")
     add("first100.N_bkg_err_sq", r(c100["nb_err"] ** 2, 4), "", "1.2^2 x 34", "49.0")
     add("first100.sqrt_window", r(math.sqrt(c100["nw"]), 4), "", "sqrt(57)", "7.5")
     add("first100.N_sig_err", r(c100["ns_err"], 4), "candidates", "sqrt(57 + 1.2^2 x 34)", "10.3")
-    add("first100.z_with_bkg_err", r(c100["z_with_bkg_err"], 4), "",
-        "16.2 / sqrt(40.8 + 7.0^2)", "1.7")
+    add("first100.sb_low_scaled", r(1.2 * 28.2, 4), "candidates", "1.2 x (34 - 5.8), as on the slide", "33.8")
+    add("first100.sb_high_scaled", r(1.2 * 39.8, 4), "candidates", "1.2 x (34 + 5.8), as on the slide", "47.8")
     add("first100.sqrt_bkg_plus_err", r(math.sqrt(c100["nb"] + c100["nb_err"] ** 2), 4), "",
         "sqrt(40.8 + 49.0)", "9.5")
     p_pois = float(stats.poisson.sf(c100["nw"] - 1, c100["nb"]))
     add("first100.poisson_tail", r(p_pois, 6), "", "P(n >= 57 | Poisson mean 40.8)", "0.0095")
     add("first100.poisson_z", r(float(stats.norm.isf(p_pois)), 4), "", "norm.isf of that tail", "2.35")
+    # the same with the 34 sideband rows counted too: of the 91 rows in window and
+    # sidebands, each lies in the window with chance 48 / 88 when all are background
+    p_bin = float(stats.binom.sf(c100["nw"] - 1, c100["nw"] + c100["nl"] + c100["nu"], 48 / 88))
+    add("first100.binomial_tail", r(p_bin, 6), "", "P(57 or more of 91 | chance 48 / 88)")
+    add("first100.binomial_z", r(float(stats.norm.isf(p_bin)), 4), "", "norm.isf of that tail")
     add("first200.N_sig_err", r(c200["ns_err"], 4), "candidates", "sqrt(120 + 1.2^2 x 61)", "14.4")
     add("first200.N_bkg_err", r(c200["nb_err"], 4), "candidates", "1.2 x sqrt(61)", "9.4")
     add("first200.N_bkg_err_sq", r(c200["nb_err"] ** 2, 4), "", "1.2^2 x 61", "87.8")
@@ -304,11 +323,10 @@ def main():
     add("first1500.N_sig_err", r(first[1500]["ns_err"], 4), "candidates", "", "39.4")
     add("all.N_bkg_err", r(allc["nb_err"], 4), "candidates", "1.2 x sqrt(27 814)", "200.1")
     add("all.N_sig_err", r(allc["ns_err"], 4), "candidates", "sqrt(55 112 + 200.1^2)", "309")
-    add("all.z_with_bkg_err", r(allc["z_with_bkg_err"], 4), "", "21 735 / sqrt(33 377 + 200.1^2)", "80")
 
     # D6: a window 1840-1890 that ends on bin edges (sidebands unchanged, x 50/40)
-    for k, bs in ((100, ("59", "42.5", "2.5")), (200, ("122", "76.2", "5.2")),
-                  (1500, ("917", "571.2", "14.5")), (N, ("56577", "34767.5", "117"))):
+    for k, bs in ((100, ("59", "42.5", "1.7")), (200, ("122", "76.2", "3.5")),
+                  (1500, ("917", "571.2", "9.6")), (N, ("56577", "34767.5", "78"))):
         c = count(m[:k], window=(1840.0, 1890.0), scale=50 / 40)
         tag = "all" if k == N else f"first{k}"
         add(f"D6.{tag}.window", c["nw"], "rows", "window 1840-1890", bs[0])
@@ -322,11 +340,14 @@ def main():
     bns = np.array([b["ns"] for b in blocks])
     bnb = np.array([b["nb"] for b in blocks])
     add("blocks100.n", nblk, "blocks", "rows // 100", "915")
-    add("blocks100.z_median", r(np.median(bz), 4), "", "median z of the 915 blocks", "4.0")
-    add("blocks100.z_p16", r(np.quantile(bz, 0.16), 4), "", "z: 16th percentile (the central 68%: two in three)", "2.1")
-    add("blocks100.z_p84", r(np.quantile(bz, 0.84), 4), "", "z: 84th percentile", "6.1")
-    add("blocks100.z_ge3_pct", r(100 * (bz >= 3).mean(), 3), "%", "share of blocks with z >= 3", "70")
-    add("blocks100.z_ge5_pct", r(100 * (bz >= 5).mean(), 3), "%", "share of blocks with z >= 5", "31")
+    add("blocks100.z_median", r(np.median(bz), 4), "", "median z of the 915 blocks", "2.7")
+    add("blocks100.z_p16", r(np.quantile(bz, 0.16), 4), "", "z: 16th percentile (the central 68%: two in three)", "1.4")
+    add("blocks100.z_p84", r(np.quantile(bz, 0.84), 4), "", "z: 84th percentile", "4.1")
+    add("blocks100.z_ge3_pct", r(100 * (bz >= 3).mean(), 3), "%", "share of blocks with z >= 3", "38.6")
+    add("blocks100.z_ge3", int((bz >= 3).sum()), "of 915", "blocks with z >= 3", "353")
+    add("blocks100.z_min", r(bz.min(), 4), "", "")
+    add("blocks100.z_max", r(bz.max(), 4), "", "")
+    add("blocks100.z_ge5_pct", r(100 * (bz >= 5).mean(), 3), "%", "share of blocks with z >= 5", "6.3")
     add("blocks100.N_bkg_min", r(bnb.min(), 4), "candidates", "", "18.0")
     add("blocks100.N_bkg_max", r(bnb.max(), 4), "candidates", "", "56.4")
     add("blocks100.N_bkg_mean", r(bnb.mean(), 4), "candidates", "", "36.4")
@@ -338,9 +359,9 @@ def main():
     add("blocks100.N_sig_p16", r(np.quantile(bns, 0.16), 4), "candidates", "16th percentile", "13.8")
     add("blocks100.N_sig_p84", r(np.quantile(bns, 0.84), 4), "candidates", "84th percentile", "33.8")
     add("blocks100.N_sig_below0", int((bns < 0).sum()), "blocks", "", "12")
-    for i, bs in zip(range(1, 6), (("63", "32.4", "30.6", "5.4"), ("62", "37.2", "24.8", "4.1"),
-                                   ("64", "33.6", "30.4", "5.2"), ("61", "37.2", "23.8", "3.9"),
-                                   ("59", "36.0", "23.0", "3.8"))):
+    for i, bs in zip(range(1, 6), (("63", "32.4", "30.6", "3.6"), ("62", "37.2", "24.8", "2.7"),
+                                   ("64", "33.6", "30.4", "3.5"), ("61", "37.2", "23.8", "2.6"),
+                                   ("59", "36.0", "23.0", "2.6"))):
         b = blocks[i]
         add(f"block{i + 1}.window", b["nw"], "rows", f"rows {i * 100 + 1}-{i * 100 + 100}", bs[0])
         add(f"block{i + 1}.N_bkg", r(b["nb"], 4), "candidates", "", bs[1])
@@ -356,7 +377,7 @@ def main():
 
     # slide 18
     add("z_growth.sqrt_ratio", r(math.sqrt(N / 1500), 4), "", "sqrt(91 583 / 1500)", "7.8")
-    add("z_growth.product_rounded", r(14.8 * 7.8, 4), "", "14.8 x 7.8 as on the slide", "116")
+    add("z_growth.product_rounded", r(10.0 * 7.8, 4), "", "10.0 x 7.8 as on the slide", "78")
     add("z_growth.product_exact", r(first[1500]["z"] * math.sqrt(N / 1500), 4), "",
         "z(1500) x sqrt(N/1500), unrounded")
 
@@ -392,6 +413,58 @@ def main():
         "within mean +- sqrt(mean)", "211")
     add("bkgonly.min", int(k16.min()), "rows", "", "24")
     add("bkgonly.max", int(k16.max()), "rows", "", "58")
+    # a window with no D0: 1899-1909 inside the upper sideband, its own sidebands
+    # 1894-1899 and 1909-1914 (10 wide together, as the window: factor 1)
+    empty = []
+    for i in range(N // 300):
+        q = m[i * 300:(i + 1) * 300]
+        nw_ = int(inside(q, 1899, 1909).sum())
+        sb_ = int(inside(q, 1894, 1899).sum() + inside(q, 1909, 1914).sum())
+        empty.append((nw_, sb_, (nw_ - sb_) / math.sqrt(sb_), (nw_ - sb_) / math.sqrt(2 * sb_)))
+    empty = np.array(empty)
+    add("empty.blocks", len(empty), "blocks", "rows // 300", "305")
+    add("empty.window_mean", r(empty[:, 0].mean(), 3), "rows", "1899-1909 per block of 300")
+    add("empty.sidebands_mean", r(empty[:, 1].mean(), 3), "rows", "1894-1899 and 1909-1914 per block")
+    for col, tag, bs in ((2, "exact", ("1.41", "34", "10")), (3, "z", ("1.00", "12", "4"))):
+        q = empty[:, col]
+        how = "(n - N_bkg) / sqrt(N_bkg)" if tag == "exact" else "(n - N_bkg) / sqrt(N_bkg + N_bkg)"
+        add(f"empty.{tag}_scatter", r(q.std(ddof=1), 4), "", f"{how}, ddof=1", bs[0])
+        add(f"empty.{tag}_mean", r(q.mean(), 4), "", how)
+        add(f"empty.{tag}_above2", int((q > 2).sum()), "of 305", how, bs[1])
+        add(f"empty.{tag}_above3", int((q > 3).sum()), "of 305", how, bs[2])
+    add("empty.z_ge3", int((empty[:, 3] >= 3).sum()), "of 305", "z >= 3", "4")
+    add("empty.gauss_above2", r(len(empty) * float(stats.norm.sf(2)), 3), "of 305", "305 x norm.sf(2)", "6.9")
+    add("empty.gauss_above3", r(len(empty) * float(stats.norm.sf(3)), 3), "of 305", "305 x norm.sf(3)", "0.4")
+
+    def pass_rate(bkg, scale, cut):
+        """The chance that a window with background alone gives z >= cut: the
+        window's count and the sidebands' both Poisson, added over every pair."""
+        k = np.arange(0, 400)
+        seen_, side = np.meshgrid(k, k, indexing="ij")
+        b_ = scale * side
+        zz = np.where(b_ > 0, (seen_ - b_) / np.sqrt(np.maximum(b_ * (1 + scale), 1e-12)), np.inf)
+        prob = np.outer(stats.poisson.pmf(k, bkg), stats.poisson.pmf(k, bkg / scale))
+        return float(prob[zz >= cut].sum())
+
+    pr_e, pr_100 = pass_rate(empty[:, 0].mean(), 1.0, 3), pass_rate(bnb.mean(), SCALE, 3)
+    add("empty.pass3_from_counts", r(pr_e, 5), "", "chance of z >= 3 with 22 expected and factor 1, from the counts' own distribution")
+    add("empty.pass3_from_counts_of305", r(305 * pr_e, 2), "of 305", "305 x that chance")
+    add("blocks100.pass3_from_counts", r(pr_100, 5), "", "the same with 36.4 expected and factor 1.2 (blocks of 100 rows)")
+
+    # For the Curious: background only, given z >= 3, of 100 000 windows
+    share3 = float((bz >= 3).mean())
+    meas = NUM["empty.z_ge3"]["value"] / len(empty)
+    add("swap.pass_bkg_measured", r(meas, 6), "", "4 of 305 windows with no D0", "0.0131")
+    add("swap.pass_bkg_measured_err", r(2 / len(empty), 5), "", "sqrt(4) / 305")
+    for one_in, bs in ((100, ("386", "1298", "0.77", "134", "0.26")), (1000, ("39", "1310", "0.97", "135", "0.78"))):
+        peaks = 100000 / one_in
+        bkgs = 100000 - peaks
+        a_ = peaks * share3
+        for tag, rate, j in (("measured", meas, 1), ("gauss", float(stats.norm.sf(3)), 3)):
+            add(f"swap.1in{one_in}.{tag}_bkg", r(bkgs * rate, 1), "windows", f"{bkgs:.0f} x pass rate", bs[j])
+            add(f"swap.1in{one_in}.{tag}_share", r(bkgs * rate / (a_ + bkgs * rate), 4), "",
+                "background only, of the windows with z >= 3", bs[j + 1])
+        add(f"swap.1in{one_in}.peaks", r(a_, 1), "windows", f"{peaks:.0f} x 353 / 915", bs[0])
     add("gauss.area_within_1", r(1 - 2 * stats.norm.sf(1), 5), "", "", "0.683")
     add("gauss.area_within_2", r(1 - 2 * stats.norm.sf(2), 7), "", "", "0.954")
     add("gauss.area_within_3", r(1 - 2 * stats.norm.sf(3), 6), "", "", "0.9973")
@@ -410,14 +483,27 @@ def main():
     add("tail.z5_exact", float(f"{stats.norm.sf(5):.6g}"), "", "", "2.87e-7")
     add("tail.z2.5", r(float(stats.norm.sf(2.5)), 6), "", "norm.sf(2.5)", "0.0062")
     add("tail.z2.5_one_in", r(1 / stats.norm.sf(2.5), 1), "", "", "161")
-    add("tail.first100_exact_z", r(float(stats.norm.sf(c100["z"])), 6), "",
-        "norm.sf(2.536), the unrounded z of the first 100 rows")
+    add("tail.first100", r(float(stats.norm.sf(c100["z"])), 5), "",
+        "norm.sf(1.710), the unrounded z of the first 100 rows", "0.044")
+    add("tail.first100_one_in", r(1 / float(stats.norm.sf(c100["z"])), 1), "", "", "23")
+    add("tail.first100_demo_z", r(16.2 / 9.5, 4), "", "(57 - 40.8) / 9.5: GaussianAreas' mark", "1.7")
+    add("tail.first100_demo", r(float(stats.norm.sf(16.2 / 9.5)), 5), "", "its tail area", "0.044")
+    add("tail.first100_bkg_exact", r(float(stats.norm.sf(c100["z_exact"])), 6), "",
+        "norm.sf(2.536), the background without a +-", "0.0056")
     add("tail.ratio_3_to_5", r(stats.norm.sf(3) / stats.norm.sf(5), 1), "", "sf(3) / sf(5)", "4.7e3")
     add("tail.one_sided_p0.05_z", r(float(stats.norm.isf(0.05)), 4), "", "norm.isf(0.05)", "1.6")
     add("tail.z5.9", float(f"{stats.norm.sf(5.9):.3g}"), "", "norm.sf(5.9)", "1.8e-9")
-    add("quick23.z", r(30 / math.sqrt(100), 4), "", "30 / sqrt(100)", "3.0")
+    add("quick.tail.z", r(40 / math.sqrt(200 + 200), 4), "", "240 against 200 from sidebands of the same width: 40 / sqrt(200 + 200)", "2.0")
     for z, b in ((3.9, "2.08e4"), (2.1, "56")):
         add(f"tail.z{z}_one_in", r(1 / stats.norm.sf(z), 0), "", f"1 / norm.sf({z})", b)
+
+    for loc, glo, tag in ((3.9, 2.1, "atlas"), (3.4, 1.6, "cms")):
+        pl, pg = float(stats.norm.sf(loc)), float(stats.norm.sf(glo))
+        add(f"looks.{tag}.local_one_in", r(1 / pl, 1), "", f"1 / norm.sf({loc})")
+        add(f"looks.{tag}.global_one_in", r(1 / pg, 2), "", f"1 / norm.sf({glo})")
+        add(f"looks.{tag}.ratio", r(pg / pl, 1), "looks", "global tail / local tail")
+        add(f"looks.{tag}.exact", r(math.log(1 - pg) / math.log(1 - pl), 1), "looks",
+            "N in 1 - (1 - local)^N = global")
 
     # ---------------------------------------------------------------- the fit
     x, n = hist(m)
@@ -555,9 +641,27 @@ def main():
     add("wa.z", r(diff / comb, 3), "", "0.368 / 0.104", "3.5")
     add("wa.z_2024_err", r(diff / math.hypot(emu, PDG_D0_MASS_ERR_2024), 3), "",
         "with the 2024 edition's +- 0.05", "3.4")
-    D = (PDG_D0_MASS ** 2 - PDG_K_MASS ** 2 - PDG_PI_MASS ** 2) / PDG_D0_MASS
-    add("scale.D", r(D, 3), "MeV", "(M^2 - m_K^2 - m_pi^2) / M, PDG 2026 masses", "1724")
-    add("scale.pct", r(100 * diff / D, 4), "%", "0.368 / 1724: momentum scale that moves the peak by 0.368", "0.021")
+    # every momentum times (1 + e), the kaon and pion masses kept: dm/de
+    M0, mk0, mp0 = PDG_D0_MASS, PDG_K_MASS, PDG_PI_MASS
+    ps0 = math.sqrt((M0 ** 2 - (mk0 + mp0) ** 2) * (M0 ** 2 - (mk0 - mp0) ** 2)) / (2 * M0)
+    ek0, ep0 = math.hypot(ps0, mk0), math.hypot(ps0, mp0)
+    D = ps0 ** 2 * (1 / ek0 + 1 / ep0)
+    add("scale.D", r(D, 3), "MeV", "p*^2 (1/E_K + 1/E_pi), a D0 at rest: dm/de with the masses kept", "1597")
+    add("scale.pct", r(100 * diff / D, 4), "%", "0.368 / 1597: momentum scale that moves the peak by 0.368", "0.023")
+
+    def slope_in_flight(p, cos):
+        """dm/de for a D0 of momentum p (MeV/c), the kaon at angle cos to the
+        flight in the D0's own frame."""
+        g, bg = math.hypot(p, M0) / M0, p / M0
+        kz, pz = g * ps0 * cos + bg * ek0, -g * ps0 * cos + bg * ep0
+        t2 = ps0 ** 2 * (1 - cos ** 2)
+        k2, q2 = kz ** 2 + t2, pz ** 2 + t2
+        ek_, ep_ = math.sqrt(k2 + mk0 ** 2), math.sqrt(q2 + mp0 ** 2)
+        return ((ek_ + ep_) * (k2 / ek_ + q2 / ep_) - p ** 2) / M0
+
+    flight = np.mean([slope_in_flight(50000.0, c_) for c_ in np.linspace(-0.8, 0.8, 161)])
+    add("scale.pct_in_flight", r(100 * diff / float(flight), 4), "%",
+        "the same for D0 of 50 GeV/c, averaged over the kaon's angle to the flight, |cos| <= 0.8")
 
     # slide 36 and the machine check: ten bins over the file's range
     h10, e10 = np.histogram(m, bins=10)
@@ -671,6 +775,49 @@ def main():
     add("half2.count_N_sig", r(ch2["ns"], 2), "candidates", "count and subtract on rows 45 792-91 583", "10990")
     add("half2.count_N_sig_err", r(ch2["ns_err"], 2), "candidates", "", "218")
 
+    # two halves split at the middle PT, and the four quarters of PT
+    mid = float(np.median(pt))
+    add("pt.median", r(mid, 4), "MeV/c", "the middle value of PT", "3048.9")
+    low, high = fit_peak(*hist(m[pt < mid])), fit_peak(*hist(m[pt >= mid]))
+    for tag, fh, mask, bs in (("ptlow", low, pt < mid, ("5699", "186", "1864.82", "0.23", "7.43", "0.24")),
+                              ("pthigh", high, pt >= mid, ("15327", "200", "1864.32", "0.10", "7.75", "0.10"))):
+        add(f"{tag}.rows", int(mask.sum()), "rows", "")
+        for j, name in enumerate(("N_sig", "mu", "sigma")):
+            add(f"{tag}.{name}", r(fh["p"][j], 4), "", "fit as fixed", bs[2 * j])
+            add(f"{tag}.{name}_err", r(fh["e"][j], 4), "", "", bs[2 * j + 1])
+        add(f"{tag}.chi2", r(fh["chi2"], 3), "", "for 40 degrees of freedom")
+        add(f"{tag}.pulls_within2", pull_counts(fh["pulls"])[1], "of 45", "", "43")
+    for j, name, bz_ in ((1, "mu", "2.0"), (2, "sigma", "-1.3")):
+        d_, e_ = low["p"][j] - high["p"][j], math.hypot(low["e"][j], high["e"][j])
+        add(f"pthalves.d{name}", r(d_, 4), "MeV/c^2", "low - high, unrounded fits")
+        add(f"pthalves.d{name}_err", r(e_, 4), "MeV/c^2", "the two +- in squares")
+        add(f"pthalves.d{name}_z", r(d_ / e_, 3), "", "", bz_)
+    edges_pt = np.quantile(pt, [0.25, 0.5, 0.75])
+    add("ptq.edges", [r(v, 1) for v in edges_pt], "MeV/c", "quarters of the 91 583 values of PT")
+    quarter = np.digitize(pt, edges_pt)
+    pq = []
+    for k in range(4):
+        fq = fit_peak(*hist(m[quarter == k]))
+        pq.append((fq["p"][1], fq["e"][1]))
+        add(f"ptq{k + 1}.N_sig", r(fq["p"][0], 1), "candidates", "fit as fixed")
+        b_mu, b_e = (("1864.69", "0.36"), ("1864.91", "0.29"), ("1864.59", "0.19"), ("1864.21", "0.11"))[k]
+        add(f"ptq{k + 1}.rows", int((quarter == k).sum()), "rows", "")
+        add(f"ptq{k + 1}.mu", r(pq[-1][0], 4), "MeV/c^2", "fit as fixed", b_mu)
+        add(f"ptq{k + 1}.mu_err", r(pq[-1][1], 4), "MeV/c^2", "", b_e)
+    pq = np.array(pq)
+    add("ptq4.below_wa", r(PDG_D0_MASS - pq[3, 0], 4), "MeV/c^2", "1864.84 - mu of the top quarter", "0.63")
+    add("ptq4.z_wa", r((PDG_D0_MASS - pq[3, 0]) / math.hypot(pq[3, 1], PDG_D0_MASS_ERR), 3), "",
+        "unrounded; 5.4 from 0.63, 0.11 and 0.04", "5.3")
+    rest = fit_peak(*hist(m[quarter < 3]))
+    add("ptq.top_vs_rest_z", r((rest["p"][1] - pq[3, 0]) / math.hypot(rest["e"][1], pq[3, 1]), 3), "",
+        "the top quarter against the other three", "2.7")
+    w_ = 1 / pq[:, 1] ** 2
+    mean_q = float((w_ * pq[:, 0]).sum() / w_.sum())
+    chi_q = float((((pq[:, 0] - mean_q) / pq[:, 1]) ** 2).sum())
+    add("ptq.mean", r(mean_q, 4), "MeV/c^2", "weighted mean of the four masses")
+    add("ptq.chi2", r(chi_q, 3), "", "the four masses against that mean, 3 degrees of freedom")
+    add("ptq.chi2_prob", r(float(stats.chi2.sf(chi_q, 3)), 4), "", "chi2.sf(that, 3)")
+
     # slide 48: variants
     variants = {}
     xr, nr = hist(m, 1830.0, 1900.0)
@@ -718,7 +865,7 @@ def main():
         for s in samples:
             ff = fit_peak(x, s, p0=[float(planted), REF, 8.0, 0.0, float(s[:5].mean())])
             rows_fix.append([float(ff["p"][0]), float(ff["e"][0]), float(ff["p"][1]), float(ff["p"][2]),
-                             float(ff["chi2"])])
+                             float(ff["chi2"]), float(ff["p"][3]), float(ff["p"][4])])
             fg = fit_peak(x, s, model="gauss_only")
             rows_go.append([float(fg["p"][0]), float(fg["e"][0]), float(fg["p"][1]), float(abs(fg["p"][2])),
                             float(fg["chi2"])])
@@ -750,6 +897,47 @@ def main():
     add("closure20000.qc_dist", r((closure[20000][1][0, 0] - 20000) / closure[20000][1][0, 1], 3), "",
         "(19 809 - 20 000) / 273", "-0.7")
     add("closure20000.within1_pct", r(100 * NUM["closure20000.within1"]["value"] / 200, 2), "%", "", "70")
+
+    # the same test with a peak of two widths, those of the fit with two Gaussians
+    rng = np.random.default_rng(11)
+    lam2 = line + fr * gauss_line(x, 20000, mu, abs(s1), 0, 0) \
+        + (1 - fr) * gauss_line(x, 20000, mu, abs(s2), 0, 0)
+    samples2 = rng.poisson(lam2, size=(200, len(x)))
+    two_fix, two_go = [], []
+    for s in samples2:
+        ff = fit_peak(x, s, p0=[20000.0, REF, 8.0, 0.0, float(s[:5].mean())])
+        two_fix.append([float(ff["p"][0]), float(ff["e"][0]), float(ff["p"][1]), float(ff["p"][2]), float(ff["chi2"]),
+                        float(ff["p"][3]), float(ff["p"][4])])
+        fg = fit_peak(x, s, model="gauss_only")
+        two_go.append([float(fg["p"][0]), float(fg["e"][0]), float(fg["p"][1]), float(abs(fg["p"][2])), float(fg["chi2"])])
+    two_fix, two_go = np.array(two_fix), np.array(two_go)
+    t = "closure2w20000"
+    for i in range(3):
+        add(f"{t}.sample{i + 1}", r(two_fix[i, 0], 2), "candidates", f"two widths planted, sample {i + 1}, as fixed")
+        add(f"{t}.sample{i + 1}_err", r(two_fix[i, 1], 2), "candidates", "")
+    mean2 = float(two_fix[:, 0].mean())
+    add(f"{t}.mean200", r(mean2, 2), "candidates", "mean of 200")
+    add(f"{t}.scatter200", r(two_fix[:, 0].std(ddof=1), 2), "candidates", "ddof=1")
+    add(f"{t}.mean200_err", r(two_fix[:, 0].std(ddof=1) / math.sqrt(200), 2), "candidates", "scatter / sqrt(200)")
+    dist2 = np.abs(two_fix[:, 0] - 20000)
+    add(f"{t}.within1", int((dist2 <= two_fix[:, 1]).sum()), "of 200", "")
+    add(f"{t}.within2", int((dist2 <= 2 * two_fix[:, 1]).sum()), "of 200", "")
+    add(f"{t}.kept", r(mean2 / 20000, 4), "", "mean found / planted")
+    add(f"{t}.low_pct", r(100 * (1 - mean2 / 20000), 2), "%", "too few", "2.8")
+    flat = fit_peak(x, lam2)
+    add(f"{t}.no_scatter", r(flat["p"][0], 2), "candidates", "the fit of the expected counts themselves", "19448")
+    add(f"{t}.no_scatter_err", r(flat["e"][0], 2), "candidates", "", "273")
+    add(f"{t}.gaussonly.mean200", r(two_go[:, 0].mean(), 1), "candidates", "Gaussian only")
+    add(f"{t}.gaussonly.sample1", r(two_go[0, 0], 1), "candidates", "Gaussian only")
+    corr = Ns * 20000 / mean2
+    add("corrected.N_sig", r(corr, 1), "candidates", "20 993 / (mean found / 20 000)")
+    add("corrected.shift", r(corr - Ns, 1), "candidates", "corrected - 20 993")
+    add("corrected.left", r(allc["ns"] - corr, 1), "candidates", "21 735 - corrected")
+    add("corrected.no_scatter", r(Ns * 20000 / flat["p"][0], 1), "candidates", "the same with 19 448", "21589")
+    cdf = lambda v, w: float(stats.norm.cdf((v - mu) / w))
+    part_ = lambda lo_, hi_: fr * (cdf(hi_, abs(s1)) - cdf(lo_, abs(s1))) + (1 - fr) * (cdf(hi_, abs(s2)) - cdf(lo_, abs(s2)))
+    add("count.kept_pct", r(100 * (part_(*WINDOW) - SCALE * (part_(*SB_LO) + part_(*SB_HI))), 2), "%",
+        "two widths: the share of the peak that count and subtract finds", "99.4")
 
     # For the Curious 6: a worked pair, a D0 at rest (typed example from PDG masses)
     M_, mk, mp = PDG_D0_MASS, PDG_K_MASS, PDG_PI_MASS
@@ -797,7 +985,7 @@ def main():
     # For the Curious 11: z every 10 rows from 20 to 300
     path = [(k, r(count(m[:k])["z"], 3)) for k in range(20, 301, 10)]
     add("stopping.path", path, "", "z of the first k rows, k = 20, 30, ..., 300")
-    add("stopping.first_ge5", next(k for k, z in path if z >= 5), "rows", "first k with z >= 5", "60")
+    add("stopping.first_ge3", next(k for k, z in path if z >= 3), "rows", "first k with z >= 3", "50")
 
     # ---------------------------------------------------------------- seminar
     # bins of 2 MeV/c^2 from 1816: 1816-1836 and 1894-1914 (the fit's bins start at 1820)
@@ -835,6 +1023,8 @@ def main():
     write("p11.json", {**meta, **NUM})
     write("p11_peak.json", {
         "bins": {"lo": LO, "hi": HI, "width": BW, "centres": x.tolist(), "counts": n.tolist()},
+        # the line is a (m - ref) + b; the Gaussian's top is N_sig x width / (sigma sqrt(2 pi))
+        "ref": REF,
         "best": {"N_sig": Ns, "mu": mu, "sigma": sg, "a": a, "b": b, "errors": best["e"].tolist(),
                  "chi2": best["chi2"], "ndf": best["ndf"], "pulls": [r(v, 4) for v in best["pulls"]]},
         "gauss_only": {"N": gN, "mu": gmu, "sigma": abs(gsg), "errors": go["e"].tolist(),
@@ -842,23 +1032,47 @@ def main():
         "reference": {"mass": PDG_D0_MASS, "err": PDG_D0_MASS_ERR, "edition": "PDG 2026, OUR FIT"}})
     stops = [100, 200, 300, 500, 1000, 1500, 3000, 10000, 30000, N]
     e1 = np.arange(1808, 1920.001, 1.0)
+    e8 = np.arange(1808, 1920.001, 8.0)
     write("p11_candidates.json", {
         "edges_1mev": {"lo": 1808, "hi": 1920, "width": 1},
         "window": WINDOW, "sidebands": [SB_LO, SB_HI],
         "stops": {str(k): np.histogram(m[:k], e1)[0].tolist() for k in stops},
         "blocks100": {"columns": ["lower_sb", "window", "upper_sb"],
-                      "rows": [[b_["nl"], b_["nw"], b_["nu"]] for b_ in blocks]}})
+                      "rows": [[b_["nl"], b_["nw"], b_["nu"]] for b_ in blocks],
+                      # the same blocks in 14 bars of 8 MeV/c^2 from 1808, for the demo's histogram
+                      "bars8": {"lo": 1808, "width": 8,
+                                "rows": [np.histogram(m[i * 100:(i + 1) * 100], e8)[0].tolist()
+                                         for i in range(len(blocks))]}}})
     write("p11_bumps.json", {"centres": x.tolist(), "line": [r(v, 3) for v in line], "seed": 45,
                              "first_draws_zmax": [r(v, 3) for v in zmax[:100]],
+                             # draws 1 to 100 themselves: the demo draws nothing at random
+                             "draws": draws[:100].tolist(),
                              "file_counts": n.tolist()})
+    fix_row = lambda row: [r(v, 2) for v in row[:5]] + [r(row[5], 4), r(row[6], 2)]
     write("p11_closure.json", {
         "seed": 11, "centres": x.tolist(), "line": [r(v, 3) for v in line],
-        "mu": mu, "sigma": sg,
+        "mu": mu, "sigma": sg, "bin_width": BW, "ref": REF,
         "columns": ["found", "err", "mu", "sigma", "chi2"],
+        "columns_as_fixed": ["found", "err", "mu", "sigma", "chi2", "a", "b"],
         "planted": {str(p): {"counts": closure[p][0].tolist(),
-                             "as_fixed": [[r(v, 2) for v in row] for row in closure[p][1]],
+                             "as_fixed": [fix_row(row) for row in closure[p][1]],
                              "gauss_only": [[r(v, 2) for v in row] for row in closure[p][2]]}
-                    for p in closure}})
+                    for p in closure},
+        # the same yield planted as a peak of two widths (one centre)
+        "two_widths": {"20000": {"sigmas": [r(abs(s1), 3), r(abs(s2), 3)], "shares": [r(fr, 4), r(1 - fr, 4)],
+                                 "counts": samples2.tolist(),
+                                 "as_fixed": [fix_row(row) for row in two_fix],
+                                 "gauss_only": [[r(v, 2) for v in row] for row in two_go]}}})
+    # GaussianAreas, tail mode (slide "Tail Areas for z from 1 to 5"): what seen − expected does for
+    # a window with background alone, from the first 100 rows: centre 0; the width is the scatter of
+    # the difference n − N_bkg, sqrt(N_bkg + (± of N_bkg)²); the mark is the excess, with the two
+    # counts it comes from
+    write("p11_tail.json", {
+        "label": "seen − expected, background alone (candidates)",
+        "mu": 0, "sigma": r(math.sqrt(c100["nb"] + c100["nb_err"] ** 2), 6),
+        "mark": r(c100["ns"], 4), "seen": c100["nw"], "expected": r(c100["nb"], 4),
+        "how": "first 100 rows: the difference n - N_bkg with background alone: centre 0; "
+               "sigma = sqrt(N_bkg + (1.2 sqrt 34)^2); mark = n - N_bkg = seen - expected"})
     bad = [k for k, v in NUM.items() if isinstance(v, dict) and v.get("agrees") is False]
     print(f"{len(NUM)} numbers; {len(bad)} differ from the brief:")
     for k in bad:
@@ -1024,6 +1238,7 @@ def published():
     # improvements K7). Both papers read in full on 22 Dec 2026.
     RK21 = "https://arxiv.org/abs/2103.11769"
     RK22 = "https://arxiv.org/abs/2212.09153"
+    OPERA12 = "https://arxiv.org/abs/1109.4897v4"
     Q = [
         ("pub.rk2021", 0.846, "", RK21,
          "RK (1.1 < q2 < 6.0 GeV2/c4) = 0.846 +0.042 -0.039 (stat) +0.013 -0.012 (syst) ... Combining the uncertainties gives RK = 0.846 +0.044 -0.041; Nature Physics 18 (2022) 277"),
@@ -1043,8 +1258,18 @@ def published():
          "the residual misidentified backgrounds are explicitly modeled in the fit, resulting in a further shift (0.038) compared to the previous analysis. These shifts add linearly."),
         ("pub.rk2022_stat_width", 0.033, "", RK22,
          "the statistical component of the difference ... a Gaussian distribution of width 0.033"),
-        ("pub.opera_final_ns", 6.5, "ns", "https://arxiv.org/abs/1109.4897v4",
-         "(6.5 +/- 7.4(stat.)(+8.3 -8.0 sys.)) ns, JHEP10(2012)093"),
+        ("pub.opera_early_stat", 6.9, "ns", "https://arxiv.org/abs/1109.4897v1",
+         "abstract of version 1 (22 Sep 2011): (60.7 \\pm 6.9 (stat.) \\pm 7.4 (sys.)) ns"),
+        ("pub.opera_early_sys", 7.4, "ns", "https://arxiv.org/abs/1109.4897v1", "same line"),
+        ("pub.opera_final_ns", 6.5, "ns", OPERA12,
+         "abstract of version 4 (12 Jul 2012): (6.5 +/- 7.4(stat.)((+8.3)(-8.0)sys.))ns; the version published as JHEP 10 (2012) 093"),
+        ("pub.opera_final_stat", 7.4, "ns", OPERA12, "same line"),
+        ("pub.opera_final_sys_up", 8.3, "ns", OPERA12, "same line"),
+        ("pub.opera_final_sys_down", 8.0, "ns", OPERA12, "same line"),
+        ("pub.lhcb_scale_pct", 0.03, "%", "https://arxiv.org/abs/1304.6865",
+         "The largest value of |alpha| found in these studies is 0.03% ... Conservatively, this is taken as the uncertainty on the calibrated momentum scale. JHEP 06 (2013) 065; the scale is calibrated with B+ -> J/psi K+ and J/psi -> mu+ mu-"),
+        ("pub.lhcb_d0_mass_2013", 1864.75, "MeV", "https://arxiv.org/abs/1304.6865",
+         "M(D0) = 1864.75 +- 0.15 (stat) +- 0.11 (syst) MeV/c^2, from D0 -> K+ K- K- pi+"),
     ]
     for name, val, unit, src, quote in Q:
         add(name, val, unit, "published, opened 22 Dec 2026", None, source=src, quote=quote)

@@ -33,29 +33,31 @@ classes in one column; checks fixed before the result).
 1. **The data and the question** (slides 1–4): the quote; the LHCb file
    and its four columns; the peak in the first 100 rows and in all
    91 583.
-2. **A Signal on a Background** (slides 5–35): the mass of a kaon–pion
+2. **A Signal on a Background** (slides 5–37): the mass of a kaon–pion
    pair; the masses the selection kept; a count per bin and its √n; each
    bin's σ<sub>i</sub>; the signal window and two sidebands; the first 100
    rows counted; the background expected in the window; the yield; the
    yield as rows are added (demo); background alone, counted 305 times;
-   the significance z, and as rows are added (demo); the tail area beyond
+   the ± of the expected background; the significance z, checked on a
+   window with no D⁰, and as rows are added (demo); the tail area beyond
    z, from the areas within ± z, and from 1 to 5 (demo); evidence and
    observation; the model in two parts, a line and a Gaussian; the miss
    and the pull in one bin; χ²; one step downhill; the fitted model and
    its pulls (demo); the fitted numbers and their ±; the mass against the
    world average; the machine check.
-3. **How a Collaboration Checks a Result** (slides 36–51): histograms of
+3. **How a Collaboration Checks a Result** (slides 38–54): histograms of
    background only (demo); the chance that some bin of 45 is above 3; the
    750 GeV excess of 2015–2016; local and global significance; the mass
    under 120 selections; what is fixed before the window is opened; the
    review chain; two halves of the file with the pass marks fixed first
-   (with the room); the cross-check; two results corrected after
-   publication (LHCb's R<sub>K</sub>, OPERA's neutrinos); the closure test
-   (demo); the independent analysis; the Higgs boson, 4 July 2012 (CERN).
-4. **The answer** (slide 52), **Recap** (53), **For the Curious**
-   (54–63), **Check Yourself** (64–70), Glossary and Symbols.
+   (with the room), and two halves split by `PT`; the cross-check; two
+   results corrected after publication (LHCb's R<sub>K</sub>, OPERA's
+   neutrinos); the closure test (demo) and the yield it corrects; the
+   independent analysis; the Higgs boson, 4 July 2012 (CERN).
+4. **The answer** (slide 55), **Recap** (56), **For the Curious**
+   (57–67), **Check Yourself** (68–74), Glossary and Symbols.
 
-Five **Quick Check** slides (14, 23, 33, 40, 49) state a task; the answer
+Five **Quick Check** slides (14, 25, 35, 42, 52) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
@@ -68,13 +70,14 @@ number from the file pushed through, and a check.
 | σ<sub>i</sub> = √n<sub>i</sub> for a count | 8, 9 | √3746 = 61.2 in the bin 1862–1864 MeV/c² |
 | the background expected in the window, N<sub>bkg</sub> | 12 | (17 + 17) × 48 ÷ 40 = 40.8 |
 | the yield, N<sub>sig</sub> = n − N<sub>bkg</sub> | 13 | 57 − 40.8 = 16.2 |
-| the significance z = N<sub>sig</sub> ÷ √N<sub>bkg</sub> | 17 | 16.2 ÷ 6.39 = 2.5 |
-| the tail area p | 19–21 | (1 − 0.9973) ÷ 2 = 0.0013 for z = 3; 0.0062 for 2.5 |
-| the line a (m − 1865) + b | 25 | −1.51 × (−2) + 1414.1 = 1417.1 candidates |
-| the Gaussian e<sup>−½((m − μ) ÷ σ)²</sup> | 26 | 0.982 × 2191 = 2150.7 candidates |
-| the pull and χ² of a five-parameter model | 27, 28 | +178.2 ÷ 61.2 = +2.91; χ² = 53.4 for 40 |
-| the difference of two values in units of √(σ₁² + σ₂²) | 32 | 0.368 ÷ 0.104 = 3.5 |
-| the chance that some bin of N is above z, 1 − (1 − p)<sup>N</sup> | 38 | 1 − 0.99865<sup>45</sup> = 0.059 |
+| the ± of the expected background | 17 | 1.2 × (34 ± 5.8) = 40.8 ± 7.0 |
+| the significance z = N<sub>sig</sub> ÷ √(N<sub>bkg</sub> + its ±²) | 18 | 16.2 ÷ √(40.8 + 7.0²) = 1.7 |
+| the tail area p | 21–23 | (1 − 0.9973) ÷ 2 = 0.0013 for z = 3; 0.044 for 1.7 |
+| the line a (m − 1865) + b | 27 | −1.51 × (−2) + 1414.1 = 1417.1 candidates |
+| the Gaussian e<sup>−½((m − μ) ÷ σ)²</sup> | 28 | 0.982 × 2191 = 2150.7 candidates |
+| the pull and χ² of a five-parameter model | 29, 30 | +178.2 ÷ 61.2 = +2.91; χ² = 53.4 for 40 |
+| the difference of two values in units of √(σ₁² + σ₂²) | 34 | 0.368 ÷ 0.104 = 3.5 |
+| the chance that some bin of N is above z, 1 − (1 − p)<sup>N</sup> | 40 | 1 − 0.99865<sup>45</sup> = 0.059 |
 
 ## Lecture notes
 
@@ -87,11 +90,12 @@ collision of 2012. Four columns are filled: `M`, the mass of the pair in
 MeV/c², computed from the two measured momenta; `PT`, its momentum
 transverse to the beam; `TAU`, its decay time (49 rows carry `-100.0`, no
 valid time); and `IPCHI2`, how well the pair points back to the collision.
-Only `M` is used. The question of the opening slide, when a bump is a
-signal, is left open until slide 52, which answers it with the numbers
+`M` is used throughout; `PT`, `TAU` and `IPCHI2` for the 120 selections,
+and `PT` to split the rows. The question of the
+opening slide, when a bump is a signal, is left open until slide 55, which answers it with the numbers
 of the whole lecture.
 
-### A Signal on a Background (slides 5–35)
+### A Signal on a Background (slides 5–37)
 
 A D⁰ is a meson of a charm quark and an up antiquark; it lives 0.41 ps and
 is seen only through what it decays into, here K⁻π⁺. One row cannot say
@@ -115,23 +119,62 @@ window; 57 are there, and the yield is 16.2. With all rows: 55 112 seen,
 rows repeats within about ± 10 (the 915 blocks of the file give yields from
 −9.4 to 58.8; two in three lie between 13.8 and 33.8).
 
-The significance measures the excess in units of what background alone
-scatters by. Counted 305 times in a region with no D⁰, the background
-follows a Gaussian whose width is the root of its mean; a window with
-background only would scatter about 40.8 by √40.8 = 6.4. The first 100 rows
-lie 2.5 of those widths above: "2.5 sigma". z grows about as √N:
-14.8 after 1500 rows, 119 with all rows. The note-text gives the
-significance with the background taken as exact; its own ± (7.0 on 40.8,
-from the 34 sideband rows) lowers it to 1.7 (For the Curious).
+The expected background has a ± of its own. It rests on the 34 rows of the
+sidebands, and a count of 34 repeats only within √34 = 5.8. Multiplied by
+1.2, both ends of 34 ± 5.8 move: 28.2 becomes 33.8 and 39.8 becomes 47.8,
+so N<sub>bkg</sub> = 40.8 ± 7.0. A factor scales the ± with the value.
+
+The significance measures the excess in units of what the difference
+between seen and expected scatters by when there is no signal. Two things
+scatter. The first is the count in the window. Counted 305 times in a
+region with no D⁰, the background follows a Gaussian whose width is the
+root of its mean; a window with background only would scatter about 40.8
+by √40.8 = 6.4. The second is the expectation itself, by 7.0. The two
+come from different rows, so they are independent and add in squares:
+√(40.8 + 7.0²) = √(40.8 + 49.0) = 9.5. The first 100 rows lie
+16.2 ÷ 9.5 = 1.7 of those above: "1.7 sigma".
+
+The rule is checked on a window that holds no signal: 1899–1909 MeV/c²,
+inside the upper sideband, with the sidebands 1894–1899 and 1909–1914, in
+305 blocks of 300 rows. A distance counted in uncertainties must scatter
+by 1. Divided by √N<sub>bkg</sub> alone, z scatters by 1.41, and 10 of the
+305 empty windows stand above 3, where a Gaussian of width 1 gives 0.4.
+With the ± of N<sub>bkg</sub> in the squares it scatters by 1.00, and 4
+stand above 3. (Four are still more than 0.4: a count near 22 has a longer
+upper tail than the Gaussian. From the counts' own distribution about 2.5
+of 305 are expected.) The shorter z = N<sub>sig</sub> ÷ √N<sub>bkg</sub> is right when the
+background is known without a ± worth counting, as from a large
+simulation; here it would give 2.5. For the Curious sets both beside the
+chances computed from the counts themselves.
+
+z grows about as √N: 10.0 after 1500 rows, 80 with all rows. Of the 915
+blocks of 100 rows, two in three give a z between 1.4 and 4.1; the median
+is 2.7, and 353 of them reach 3.
 
 The tail area answers the question behind every significance: if only
-background were there, how often would the count be this high or higher?
-It is the Gaussian's share beyond z on one side, half of what lies outside
+background were there, how often would the count stand this far above the
+expectation, or further? With background alone the difference, seen −
+expected, scatters about 0 with the width of slide 18: 9.5 for the first
+100 rows, where the excess is 57 − 40.8 = 16.2, z = 1.7. The figure of
+slide 21 and the demo of slide 23 draw that Gaussian, centre 0 and width
+9.5, shaded from 16.2 upward.
+The tail area is the Gaussian's share beyond z on one side, half of what lies outside
 ± z: 0.16, 0.023 and 0.0013 for z = 1, 2 and 3; 2.9 × 10⁻⁷ for z = 5. From
 3 to 5 the tail falls by a factor of about 4700. Particle physics calls
 z ≥ 3 evidence and z ≥ 5 observation: conventions, set high because many
 places are looked at and not every effect is in the ±. Other fields use
-p < 0.05, about z = 1.6 on one side.
+p < 0.05, about z = 1.6 on one side; the first 100 rows, with z = 1.7 and
+a tail area of 0.044 (1 in 23), would pass that and are far from evidence.
+
+The tail area is not the chance that a result is background. For the
+Curious turns the condition round on this file's own numbers: of 100 000
+windows of which 1 in 100 holds a peak like this one, 386 of the 1000 with
+a peak reach z = 3 (353 of the 915 blocks do), and 1298 of the 99 000 empty
+ones, if 4 of 305 empty windows do, as measured. Of the windows at 3 or
+more, 1298 ÷ (386 + 1298) = 77% are then background only; with 1 peak in
+1000 windows, 97%. With the Gaussian's 0.00135 in place of the measured
+share the two are 26% and 78%. The measured share is itself uncertain, 4 ± 2
+of 305; from the counts' own distribution it is 0.8%.
 
 Counting gives a yield, not where the peak sits, how wide it is, or
 whether its shape is right. For those the histogram needs a model: a line
@@ -156,13 +199,18 @@ the model does not describe the data.
 
 The world average of the D⁰ mass is 1864.84 ± 0.04 MeV/c² (Particle Data
 Group, 2026). The fit lies 0.368 below it, 3.5 standard errors. The mass
-comes from measured momenta: if the detector reads every momentum 0.021%
-too low, the peak moves by the whole difference. Setting that scale
-against a known value is calibration; this file, made for teaching, comes
-without one, so the result reads value ± statistical, the systematic part
-unknown. LHCb's published masses carry a calibrated scale.
+comes from measured momenta: if the detector reads every momentum 0.023%
+too low, the peak moves by the whole difference. (With the kaon and pion
+masses kept, a scale error e moves the mass of a D⁰ at rest by e × 1597
+MeV/c²: 0.368 ÷ 1597 = 0.023%; averaged over the directions of a fast D⁰,
+0.024%.) Setting that scale against a known value is calibration. LHCb
+does it with J/ψ → μ⁺μ⁻ and B⁺ → J/ψ K⁺ decays and gave the calibrated
+scale a ± of 0.03% in its own measurement of the D⁰ mass, 1864.75 ± 0.15
+± 0.11 MeV/c² (JHEP 06 (2013) 065, arXiv:1304.6865). This file, made for
+teaching, comes with no word on its scale, so the result reads value ±
+statistical, the systematic part unknown.
 
-### The machine check (slides 34–35)
+### The machine check (slides 36–37)
 
 The question as a student types it, with the file attached: "Fit the D0
 mass peak in D0_KPi.csv." Run on 22 December 2026 in three new chats of an
@@ -271,7 +319,7 @@ The three answers in full, as the machines wrote them:
     - The sample has a soft edge near 1814.5-1815 and near 1914.5-1915, so events outside 1815-1914 were excluded (218 below and 121 above, plus the sentinel-like outliers). No selection on PT, TAU or IPCHI2 was applied, since none was requested.
     - The mass mean 1864.47 MeV sits about 0.4 MeV below the PDG D0 mass (1864.84 MeV). I did not investigate a calibration offset.
 
-### How a Collaboration Checks a Result (slides 36–51)
+### How a Collaboration Checks a Result (slides 38–54)
 
 The look-elsewhere effect. Histograms drawn from the fitted line with no
 peak at all, 45 bins each, show a bin two roots high in 60 of 100 draws
@@ -288,7 +336,10 @@ photons than expected near a mass of 750 GeV; the published analyses
 (arXiv:1606.03833, arXiv:1606.04093) gave local significances of 3.9 and
 3.4 and global ones of 2.1 and 1.6. With four to five times the data of
 2016, neither saw an excess. A local 3.9 is a tail area of 1 in 20 800; a
-global 2.1, 1 in 56.
+global 2.1, 1 in 56. For a small tail area, N looks multiply it by about
+N, so the ratio counts the looks: 20 800 ÷ 56 = 371, and the search behaved
+like about 370 independent looks (375 from 1 − (1 − p)<sup>N</sup>). For CMS, 1 in
+2970 and 1 in 18: about 165.
 
 The choice of cuts. 120 selections of rows (cuts on `PT`, `TAU` and
 `IPCHI2`) give masses between 5.5 and 1.2 standard errors below the world
@@ -305,8 +356,16 @@ does the same when a trial is registered before its first patient. Today's
 file was not blinded: its peak was on slide 4. The review chain: an
 analysis note with every selection, fit, check and number, and the code;
 the working group; reviewers from outside the analysis; the whole
-collaboration; the journal's referees. The boxes on slide 43 are
-descriptions, not any collaboration's own names for its stages.
+collaboration; the journal's referees. Slide 45 lists the five with who
+reads and what is read or checked: the analysts write the note; colleagues
+on the same topic follow the method in talks, step by step; a few members
+outside the analysis go through the note line by line and ask for more
+checks; every member may comment on the result and the text of the paper;
+physicists chosen by the journal read the paper before it is published.
+The window is opened once the method is accepted, between the reviewers
+and the whole collaboration. The rows are
+descriptions, not any collaboration's own names for its stages, and who
+allows the window to be opened differs between collaborations.
 
 The two halves (with the room). Rows 1–45 791 and 45 792–91 583 are fitted
 separately after the room has fixed three pass marks: the suggested ones
@@ -317,6 +376,26 @@ First half: N<sub>sig</sub> = 10 532 ± 194, μ = 1864.51 ± 0.14, 45 of 45
 pulls within ± 2; second half: 10 469 ± 195, 1864.43 ± 0.14, 43 of 45. The
 yields are 63 apart (0.2 standard errors), the masses 0.08 (0.4). This is
 a split-half cross-check, not blinding: the room has seen every row.
+
+Halves by row order can hardly fail: the order of the rows has nothing to
+do with the mass. Halves split at the middle value of `PT`, 3048.9 MeV/c,
+can. The mark on the yields does not carry over, since D⁰ mesons are not
+as common among slow pairs as among fast ones: 5699 ± 186 at low `PT`,
+15 327 ± 200 at high. The masses are 1864.82 ± 0.23 and 1864.32 ± 0.10,
+0.50 ± 0.25 apart: 2.0 standard errors, at the edge of the mark. The
+widths, 7.43 ± 0.24 and 7.75 ± 0.10, are 1.2 apart. In quarters of `PT` the
+masses are 1864.69 ± 0.36, 1864.91 ± 0.29, 1864.59 ± 0.19 and 1864.21 ±
+0.11. The three lower ones agree with the world average, 1864.84 ± 0.04;
+the top one lies 0.63 below it, 5.3 standard errors (from the unrounded
+fit). This does not say that the world average is wrong: the fit of all
+rows is already 3.5 standard errors below it, and the quarters show that
+most of the offset sits in the fastest pairs, which hold half of the D⁰.
+The likely cause is the calibration of the momenta; nothing in the file
+shows it, and a single wrong scale would move all four quarters by the same
+0.37. Compared with each other, the four masses give χ² = 7.6 for 3 degrees
+of freedom, a chance of 5.5%: neither equal nor clearly different. Several
+splits were tried in preparing the slide, so the 2.7 standard errors
+between the top quarter and the rest are a local number.
 
 The cross-check repeats the result with one choice changed. A range of
 1830–1900 gives 20 653 ± 304; bins of 3 MeV/c², 21 017 ± 277; a parabola
@@ -347,60 +426,76 @@ same hall, measured seven neutrinos arriving with the speed of light
 
 The closure test runs the same procedure on generated data where the
 answer is known: 20 000 signal candidates planted on the fitted line in
-each of 200 histograms. The fit finds 19 809 ± 273 in the first, a mean of
-20 001 over 200, a scatter of 259, and 139 of 200 (70%) within one ± of
-20 000, where a ± should give 68%. The procedure without a background
-returns 97 772 in the first sample and 98 125 on average, none within its
-±. The real file cannot show such a mistake by itself, because its true
-yield is not known.
+each of 200 histograms. Planted as a Gaussian of one width, the fit finds
+19 809 ± 273 in the first, a mean of 20 001 over 200, a scatter of 259,
+and 139 of 200 (70%) within one ± of 20 000, where a ± should give 68%.
+Such a peak is drawn from the model the fit assumes, so this test can only
+find a mistake in the code. The file's peak has a wider foot: two
+Gaussians, of 5.1 and 8.9 MeV/c² with 24% and 76% of the yield, describe
+it better (χ² 37.4 for 38 against 53.4 for 40). Planted with these two
+widths, the same fit finds 19 254 ± 272 in the first sample, 19 442 on
+average, a scatter of 276, and 31 of 200 within one ±. It returns 2.8% too
+few, because it gives part of the foot to the line. Turned round, this is
+a correction: 19 442 ÷ 20 000 = 0.972, and the file's 20 993 ÷ 0.972 is
+about 21 600, some 600 more. (A fit of the expected counts, without
+scatter, finds 19 448 and gives 21 589.) The two widths come from a fit of
+the same file, which gives 21 583, so the correction is no second
+measurement. The procedure without a background returns 97 772 in the
+first sample and 98 125 on average, none within its ±. The real file
+cannot show either mistake by itself, because its true yield is not known.
 
 The independent analysis. A reader of the fit's code can find a mistake
 in that code; what the method leaves out shows only when a second method
 is run. The count of the first part gives 21 735 ± 308 on the same rows,
 742 above the fit's 20 993: the count takes the peak's wide foot as
-signal, the single Gaussian does not, and the two-Gaussian fit, 21 583,
-sits between. ATLAS and CMS go further: two detectors, two teams, two sets
+signal (it keeps 99.4% of a peak with the two widths), the single Gaussian
+does not. The closure test puts that at about 600 of the 742; some 140 are
+left. The quoted ± 900 (method) stays, because the shape given to the
+background moves the yield as well: 19 898 with a parabola. ATLAS and CMS go further: two detectors, two teams, two sets
 of collisions. On 4 July 2012 each announced a new boson near 125 GeV with
 its own analyses and its own review: ATLAS at 5.9 (a tail area of
 1.7 × 10⁻⁹) and 126.0 ± 0.4 ± 0.4 GeV, CMS at 5.0 and 125.3 ± 0.4 ± 0.5 GeV
 (Phys. Lett. B 716 (2012), pages 1 and 30).
 
-The answer (slide 52): 57 against 40.8 in the first 100 rows is z = 2.5
-with the background taken as exact and 1.7 with its ±; one window was
-looked at; all rows give z = 119; N<sub>sig</sub> = 21 000 ± 280 (stat)
-± 900 (method); m = 1864.472 ± 0.096 MeV/c² (stat), 0.37 below the world
-average; the closure test returns the planted yield; the second analysis
-lies within the method's ±. A test with a known answer and a second
-analysis are what a project needs built in, and one command can rebuild a
-result and run its tests.
+The answer (slide 55): 57 against 40.8 ± 7.0 in the first 100 rows is
+z = 1.7, a tail area of 0.044; one window was looked at; all rows give
+z = 80; N<sub>sig</sub> = 21 000 ± 280 (stat) ± 900 (method); m =
+1864.472 ± 0.096 MeV/c² (stat), 0.37 below the world average; the closure
+test returns the planted yield for a peak of one width and 2.8% too few
+for a peak of two; the second analysis lies within the method's ±. A test
+with a known answer and a second analysis are what a project needs built
+in, and one command can rebuild a result and run its tests.
 
 ??? info "For the lecturer"
 
-    **The envelope for slide 44:** a card in a closed envelope, written
-    before the lecture: "First half (rows 1–45 791): N_sig = 10 532 ± 194,
+    **The envelope for slide 46:** two cards in a closed envelope, written
+    before the lecture. Card 1: "First half (rows 1–45 791): N_sig = 10 532 ± 194,
     μ = 1864.51 ± 0.14 MeV/c², 45 of 45 pulls within ± 2. Second half
     (rows 45 792–91 583): N_sig = 10 469 ± 195, μ = 1864.43 ± 0.14 MeV/c²,
-    43 of 45 pulls within ± 2." A student holds it from step 1 and opens
-    it on slide 45.
+    43 of 45 pulls within ± 2." Card 2: "Low PT (below 3048.9 MeV/c): N_sig =
+    5699 ± 186, μ = 1864.82 ± 0.23 MeV/c², σ = 7.43 ± 0.24 MeV/c², 43 of 45
+    pulls within ± 2. High PT: N_sig = 15 327 ± 200, μ = 1864.32 ± 0.10
+    MeV/c², σ = 7.75 ± 0.10 MeV/c², 43 of 45." A student holds the envelope
+    from step 1, reads card 1 on slide 47 and card 2 on slide 48.
 
-    **Skip list, in this order:** the "Gaussian only" state of slide 30
-    and of slide 48 (about 2 min); slide 39, the 750 GeV excess (2 min;
-    slide 38 keeps the effect); slide 43, the review chain (2 min). The
+    **Skip list, in this order:** the "Gaussian only" state of slide 32
+    and of slide 51 (about 2 min); slide 41, the 750 GeV excess (2 min;
+    slide 40 keeps the effect); slide 45, the review chain (1.5 min). The
     room slide, the closure test and the CERN slide stay.
 
-    **A Business School block** takes the second part (slides 36–51) after
-    a lead-in of six slides: 3 (the data), 4 (the opening), 10 (window and
-    sidebands), 17 (significance), 19 (the tail area) and 30 (the fitted
-    model and its pulls), about 13.5 min.
+    **A Business School block** takes the second part (slides 38–54) after
+    a lead-in of seven slides: 3 (the data), 4 (the opening), 10 (window and
+    sidebands), 17 (the ± of the background), 18 (significance), 21 (the
+    tail area) and 32 (the fitted model and its pulls), about 15 min.
 
     **Before the lecture:** run the student's prompt on the room's own
-    chat tools and replace the machine rows of slides 34 and 35 if the
+    chat tools and replace the machine rows of slides 36 and 37 if the
     answers differ; prepare the envelope.
 
 ## Check yourself
 
 1. 300 and 100.
-2. 5.8.
+2. 4.1 (5.8 without the sidebands' own ±).
 3. 0.0013.
 4. 0.13.
 5. The model does not describe the data.

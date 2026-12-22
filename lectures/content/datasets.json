@@ -153,7 +153,7 @@
    },
    "p11": {
     "what": "91 583 candidates: pairs of a kaon (K⁻) and a pion (π⁺) from proton–proton collisions at the LHC, one row per pair",
-    "columns_used": "`M` mass of the pair, MeV/c²",
+    "columns_used": "`M` mass of the pair, MeV/c²; `PT` momentum across the beam, MeV/c; `TAU` decay time, ns; `IPCHI2` how far the pair's path passes from the collision point, in uncertainties, squared",
     "row_verbatim": "1880.649,3000.9534,0.00041271152,1299.1675",
     "row_reading": "a pair of mass 1880.649 MeV/c²",
     "checked": "2026-12-17",
