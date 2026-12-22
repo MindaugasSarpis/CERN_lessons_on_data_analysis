@@ -1445,7 +1445,7 @@ hideInToc: true
 
 # The Share of Requests with an Unknown **Size**
 
-<div class="grid-2 gap-md mt-sm" style="grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr)">
+<div class="grid-2 gap-sm mt-sm" style="grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr)">
 
 <FormulaSteps steps="
   \text{share} = \frac{\text{part}}{\text{whole}}
