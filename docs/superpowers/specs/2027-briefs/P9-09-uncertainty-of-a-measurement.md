@@ -1563,7 +1563,7 @@ slides and 120 min; the slide numbers above are the brief's own.
    moments × 0.0000387 = 3.87, root 1.97. Slide 13's second row is the
    counts of 30 students (mean 1.67, s expected 1.18, √mean 1.29) in place of
    the room's total and √50.
-3. **The squares rule on the file** (slides 34, 66): 50 sums of two runs
+3. **The squares rule on the file** (slides 34, 65): 50 sums of two runs
    scatter by 111.7 km/s in a shuffled order, 137.0 as measured. By day
    (slide 43): 4 of 18 days beyond |z| = 3.
 4. **Two numbers compared** (slides 47, 48) on the parts of the 1910 tape,

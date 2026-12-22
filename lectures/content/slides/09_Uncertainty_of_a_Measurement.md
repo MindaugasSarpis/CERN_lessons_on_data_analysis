@@ -151,7 +151,7 @@ hideInToc: true
 
 <FormulaSteps steps="
   \frac{10\,097 \text{ particles}}{2608 \text{ intervals}}
-  = 3.87 \text{ particles per interval}
+  = 3.87 \; \text{particles per interval}
 " />
 
 </div>
@@ -242,11 +242,11 @@ hideInToc: true
 
 <FormulaSteps steps="
   57 \times (0 − 3.8715)^2 + 203 \times (1 − 3.8715)^2 + \ldots
-  = 854.3 + 1673.8 + \ldots \text{ (15 rows)}
+  = 854.3 + 1673.8 + \ldots \; \text{(15 rows)}
   = 9636.0
   s = \sqrt{\frac{9636.0}{2608 − 1}}
   = \sqrt{3.696}
-  = 1.92 \text{ particles}
+  = 1.92 \; \text{particles}
 " />
 
 </div>
@@ -314,7 +314,7 @@ n: a count, of particles in an interval or of intervals in a bin. <span v-click=
 <FormulaSteps at="2" steps="
   n \pm \sqrt{n}
   = 10\,097 \pm \sqrt{10\,097}
-  = 10\,097 \pm 100 \text{ particles}
+  = 10\,097 \pm 100 \; \text{particles}
 " />
 
 <div class="card card-primary pad-compact table-compact">
@@ -438,10 +438,10 @@ hideInToc: true
 
 <FormulaSteps steps="
   \text{rate} = \frac{10\,097}{19\,560}
-  = 0.5162 \text{ per s}
+  = 0.5162 \; \text{per s}
   \pm = \frac{100.5}{19\,560}
-  = 0.0051 \text{ per s}
-  \text{rate} = 0.5162 \pm 0.0051 \text{ per s}
+  = 0.0051 \; \text{per s}
+  \text{rate} = 0.5162 \pm 0.0051 \; \text{per s}
 " />
 
 </div>
@@ -850,7 +850,7 @@ hideInToc: true
 <FormulaSteps steps="
   \sigma_{\text{sum}} = \sqrt{79.0^2 + 79.0^2}
   = \sqrt{12\,482}
-  = 111.7 \text{ km/s}
+  = 111.7 \; \text{km/s}
 " />
 
 <div v-click="3" class="card card-primary pad-compact table-compact mt-md">
@@ -920,7 +920,7 @@ hideInToc: true
   = 0.116 + 0.023 = 0.139
   = \frac{1}{6} \times \frac{5}{6}
   \text{ten rolls:} \; \sigma^2 = 10 \times 0.139 = 1.39
-  \sigma = \sqrt{1.39} = 1.18 \text{ doubles}
+  \sigma = \sqrt{1.39} = 1.18 \; \text{doubles}
 " />
 
 </div>
@@ -945,9 +945,9 @@ An interval: 100 000 moments, a particle in each with a chance of 0.0000387.
 <div class="mt-md">
 
 <FormulaSteps steps="
-  \text{one moment:} \; \text{chance} \times (1 − \text{chance}) = 0.0000387 \times 0.99996 = 0.0000387
+  \text{one moment:} \; \sigma^2 = 0.0000387 \times (1 − 0.0000387) = 0.0000387
   \text{100 000 moments:} \; \sigma^2 = 100\,000 \times 0.0000387 = 3.87
-  \sigma = \sqrt{3.87} = 1.97 \text{ particles}
+  \sigma = \sqrt{3.87} = 1.97 \; \text{particles}
 " />
 
 </div>
@@ -1100,7 +1100,7 @@ hideInToc: true
 class: demo
 ---
 
-# The 100 Runs in Order, in Blocks of Twenty and by **Day**
+# The 100 Runs in Blocks of Twenty and by **Day**
 
 <div class="note-text">Block means 909.0, 856.0, 845.0, 820.5, 831.5 · by day: z = (mean of the day − 852.4) ÷ (62.5 ÷ √runs).</div>
 
@@ -1136,7 +1136,7 @@ hideInToc: true
 
 <FormulaSteps at="4" steps="
   \sigma_{\bar{x}} = \frac{34.4}{\sqrt{5}}
-  = 15.4 \text{ km/s}
+  = 15.4 \; \text{km/s}
   z = \frac{117.9}{15.4}
   = +7.7
 " />
@@ -1199,8 +1199,8 @@ hideInToc: true
 
 | The 1910 tape | Particles | Intervals | Per interval, ± √n ÷ N |
 |--|--|--|--|
-| parts I and II | 5513 | 1388 | x̄₁ = 3.972 ± 0.053 |
-| parts III and IV | 4584 | 1220 | x̄₂ = 3.757 ± 0.055 |
+| parts I and II | 5513 | 1388 | $\bar{x}_1$ = 3.972 ± 0.053 |
+| parts III and IV | 4584 | 1220 | $\bar{x}_2$ = 3.757 ± 0.055 |
 
 </div>
 
@@ -1210,8 +1210,7 @@ $$
 
 <FormulaSteps steps="
   z = \frac{3.972 − 3.757}{\sqrt{0.0535^2 + 0.0555^2}}
-  = \frac{0.215}{0.0771}
-  = +2.8
+  = \frac{0.215}{0.0771} = +2.8
 " />
 
 <!--
@@ -1349,8 +1348,8 @@ hideInToc: true
 
 <FormulaSteps steps="
   \text{weighted mean} = \frac{3.125 \times 126.0 + 2.439 \times 125.3}{3.125 + 2.439}
-  = \frac{699.4}{5.564} = 125.69 \text{ GeV}
-  \sigma = \frac{1}{\sqrt{3.125 + 2.439}} = 0.42 \text{ GeV}
+  = \frac{699.4}{5.564} = 125.69 \; \text{GeV}
+  \sigma = \frac{1}{\sqrt{3.125 + 2.439}} = 0.42 \; \text{GeV}
 " />
 
 </div>
@@ -1553,7 +1552,7 @@ hideInToc: true
 
 <FormulaSteps steps="
   \pm = \frac{\sqrt{n}}{N} \times \sqrt{1 − \text{share}}
-  67 \text{ of } 100 : \; \frac{\sqrt{67}}{100} \times \sqrt{0.33}
+  67 \; \text{of} \; 100 : \; \frac{\sqrt{67}}{100} \times \sqrt{0.33}
   = 0.0819 \times 0.574
   = 0.047
 " />
@@ -1574,8 +1573,8 @@ h: a small nudge of the input.
 
 <FormulaSteps steps="
   \text{slope} = \frac{\text{interval at (rate} + h) − \text{interval at rate}}{h}
-  h = 0.1 : \; −3.14 ; \; h = 0.01 : \; −3.68 ; \; h = 0.001 : \; −3.75 \text{ s}^2
-  \sigma_{\text{interval}} = |\text{slope}| \times \sigma_{\text{rate}} = 3.75 \times 0.0051 = 0.019 \text{ s}
+  h = 0.1 : \; −3.14 ; \; h = 0.01 : \; −3.68 ; \; h = 0.001 : \; −3.75 \; \text{s}^2
+  \sigma_{\text{interval}} = |\text{slope}| \times \sigma_{\text{rate}} = 3.75 \times 0.0051 = 0.019 \; \text{s}
 " />
 
 <div class="note-text mt-md">The ± of an output: the slope of the curve times the ± of the input, for a small ±.</div>
@@ -1640,7 +1639,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Reference | km/s | 299 852.4 lies above it by | ÷ 7.9 | ÷ 15.4 |
+| Reference | km/s | 299 852.4 lies above it by | ÷ 7.9 | ÷ 15.4 |
 |--|--|--|--|--|
 | in air, given with the file in R (after Stigler, 1977) | 299 734.5 | 117.9 | 14.9 | 7.7 |
 | in air at 24.7 °C: c ÷ 1.000269 | 299 711.9 | 140.5 | 17.8 | 9.1 |

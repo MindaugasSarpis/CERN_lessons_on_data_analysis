@@ -25,7 +25,7 @@
   of the means) and ± s ÷ √block (the first colour). "shuffle" shows the next
   of the stored orders; "as measured" the file's.
   "by day": left, the boundaries and the mean of each day (a day beyond |z| = 3 in
-  the second colour, its mean written); right, z of each day's mean, its distance
+  the second colour, its date, mean and z in the readout); right, z of each day's mean, its distance
   from the mean of all values in units of (scatter within a day) ÷ √(its runs),
   with lines at 0 and ± 3. The scatter within a day is √(Σ (value − mean of its
   day)² ÷ (values − days)).
@@ -139,7 +139,7 @@ const lines = computed(() => {
     return byDay.value.list.map((g, b) => {
       const lo = g.from + 0.5
       const hi = lo + g.values.length
-      return { b, x1: A.x(lo + 0.15), x2: A.x(hi - 0.15), y: A.y(g.mean), edge: b ? A.x(lo) : null, mid: A.x((lo + hi) / 2), text: g.far ? fmt(g.mean, { digits: 0 }) : '', far: g.far }
+      return { b, x1: A.x(lo + 0.15), x2: A.x(hi - 0.15), y: A.y(g.mean), edge: b ? A.x(lo) : null, mid: A.x((lo + hi) / 2), text: '', far: g.far }
     })
   }
   return blockLines(A)
@@ -202,7 +202,7 @@ const readout = computed(() => (dayView.value ? [
   { wide: `${byDay.value.list.length} days, *z* of each day's mean` },
   { label: 'scatter within a day', value: num(byDay.value.within), unit: props.unit, tone: 'accent' },
   { label: `days beyond |*z*| = ${LIMIT}`, value: `${byDay.value.far.length} of ${byDay.value.list.length}`, tone: 'dev' },
-  ...byDay.value.far.map((g) => ({ label: g.text, value: fmt(g.z, { digits: 1, sign: true }), tone: 'dev' })),
+  ...byDay.value.far.map((g) => ({ label: `${g.text}: mean ${fmt(g.mean, { digits: 0 })}`, value: fmt(g.z, { digits: 1, sign: true }), tone: 'dev' })),
 ] : [
   { wide: state.order ? `order: shuffled, ${state.order} of ${nOrders.value}` : 'order: as measured' },
   { label: 'scatter of the block means', value: num(scatter.value), unit: props.unit, tone: 'mean' },
