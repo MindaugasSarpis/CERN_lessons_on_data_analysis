@@ -306,6 +306,11 @@ def part1(exact):
         put(f"four_S_mu_{tag}", r(S(mu), 6), "°C²", "S = Σ d_i²")
         put(f"four_dSdmu_mu_{tag}", r(dS(mu), 4), "°C² per °C", "dS/dμ = −2 Σ d_i")
     put("four_S_min", r(S(mu_hat), 5), "°C²", "S at the mean; S(μ) = S_min + 4 (μ − mean)²")
+    # the sum of the sizes against the sum of the squares; S measured from its lowest point
+    sizes = {f"{m:g}": [r(abs(y - m).sum(), 3), r(S(m), 4)] for m in (7.55, 8, 8.095, 8.46, 8.5)}
+    put("four_sizes_and_squares", sizes, "°C, °C²", "μ: Σ |d_i| and Σ d_i²")
+    rise = {f"{m:g}": [r(S(m), 4), r(S(m) - S(mu_hat), 4), r(4 * (m - mu_hat) ** 2, 4)] for m in (7.55, 8, 8.5)}
+    put("four_rise_from_lowest", rise, "°C²", "μ: S(μ), S(μ) − S_min, 4 (μ − 8.095)²")
     for h in (1, 0.1, 0.01, 0.001):
         put(f"four_nudge_S_h_{h:g}", r(S(8 + h), 6), "°C²", f"S(8 + {h:g})")
         put(f"four_nudge_rate_h_{h:g}", r((S(8 + h) - S(8)) / h, 4), "°C² per °C",
@@ -388,6 +393,11 @@ def part2(means3, exact):
     dd = y[9] - 8
     put("one_year_2024_nudge", r(((dd - 0.01 * 9) ** 2 - dd ** 2) / 0.01, 4), "",
         "((d − 9h)² − d²) ÷ h, h = 0.01: the nudge of a, 2024's term")
+    put("one_year_2024_nudge_0.001", [r(((dd - 0.001 * 9) ** 2 - dd ** 2) / 0.001, 3), r(-18 * dd + 81 * 0.001, 3)], "",
+        "((d − 9h)² − d²) ÷ h and −18 d + 81 h, h = 0.001")
+    dA = y - 8
+    put("trial_A_dx", [r(v, 3) for v in dA * x], "°C", "d_i x_i at (0, 8); their sum is trial_A_sum_dx")
+    put("trial_A_dx_without_2024", r((dA * x)[:9].sum(), 3), "°C", "the sum of the first nine")
     for h in (0.1, 0.01, 0.001):
         put(f"nudge_a_S_h_{h:g}", r(S(h, 8), 4), "°C²", f"S(0 + {h:g}, 8)")
         put(f"nudge_a_rate_h_{h:g}", r((S(h, 8) - S(0, 8)) / h, 4), "",
@@ -453,6 +463,95 @@ def part2(means3, exact):
     return x, y, L, S_flat
 
 
+def left_out(x, y, deg):
+    """The miss of each point when the polynomial is fitted to the others."""
+    out = []
+    for i in range(len(x)):
+        keep = np.arange(len(x)) != i
+        p = np.polynomial.Polynomial.fit(x[keep], y[keep], deg, domain=[x.min(), x.max()])
+        out.append(float(y[i] - p(x[i])))
+    return np.array(out)
+
+
+def longest_run(d):
+    """The longest stretch of misses on one side: length, first and last index."""
+    best = (0, 0, 0)
+    start = 0
+    for i in range(len(d)):
+        if i and (d[i] > 0) != (d[i - 1] > 0):
+            start = i
+        if i - start + 1 > best[0]:
+            best = (i - start + 1, start, i)
+    return best
+
+
+def run_at_least(k, n):
+    """Share of n fair tosses with k or more in a row on one side."""
+    state = [0.0] * k          # state[j]: the present run has j tosses, no run of k yet
+    state[1 if k > 1 else 0] = 1.0
+    done = 1.0 if k == 1 else 0.0
+    for _ in range(n - 1):
+        new = [0.0] * k
+        for j in range(1, k):
+            new[1] += state[j] / 2
+            if j + 1 == k:
+                done += state[j] / 2
+            else:
+                new[j + 1] += state[j] / 2
+        state = new
+    return done
+
+
+def line_checks(means3, counted, Fall, step):
+    """Does a straight line describe each window? Pulls inside ± 1, the longest
+    run on one side, the fall of χ² when a term c x² is added."""
+    corr = {t: (v - step if t >= 1994 else v) for t, v in means3.items()}
+    table = {}
+    for st in (1881, 1961, 1991, 2015):
+        ty = [t for t in counted if t >= st]
+        x = np.array(ty, float) - 2015
+        y = np.array([means3[t] for t in ty])
+        F = fit_line(x, y)
+        n, i0, i1 = longest_run(F["d"])
+        q = np.polynomial.Polynomial.fit(x, y, 2)
+        S2 = float(((y - q(x)) ** 2).sum())
+        yc = np.array([corr[t] for t in ty])
+        Fc = fit_line(x, yc)
+        S2c = float(((yc - np.polynomial.Polynomial.fit(x, yc, 2)(x)) ** 2).sum())
+        table[str(st)] = {
+            "N": len(ty), "pulls_inside_1": int((abs(F["d"]) <= F["sig_i"]).sum()),
+            "longest_run": [n, ty[i0], ty[i1]],
+            "run_by_chance": [next(k for k in range(1, 60) if run_at_least(k, len(ty)) < 0.5) - 1, r(100 * run_at_least(n, len(ty)), 1)],
+            "fall_slope": r(((y - y.mean()) ** 2).sum() / F["sig_i"] ** 2 - F["S"] / F["sig_i"] ** 2, 2),
+            "chi2_line": r(F["S"] / F["sig_i"] ** 2, 2), "chi2_with_x2": r(S2 / F["sig_i"] ** 2, 2),
+            "fall": r((F["S"] - S2) / F["sig_i"] ** 2, 2), "fall_step_removed": r((Fc["S"] - S2c) / Fc["sig_i"] ** 2, 2)}
+    put("line_checks", table, "", "from each start year to 2024: years; pulls inside ± 1; the longest run of misses on one side "
+        "(years, first, last); the run that half of all fair tosses of N reach, and the share (%) that reach the run seen; the fall of χ² when the slope is "
+        "added to a flat line; χ² of the line (σ_i of the line), with a term c x² added, its fall; the fall with the 1994 step taken off")
+    d = dict(zip(counted, Fall["d"]))
+    blocks = {}
+    for a, b in ((1881, 1920), (1921, 1960), (1961, 1990), (1991, 2014), (2015, 2024)):
+        v = [d[t] for t in counted if a <= t <= b]
+        blocks[f"{a}-{b}"] = [len(v), r(float(np.mean(v)), 2), sum(1 for q in v if q > 0)]
+    put("all_years_misses_blocks", blocks, "years, °C, years", "misses of the 1881-2024 line: years counted, mean miss, years above the line")
+    put("ten_on_one_side", r(100 * 2 * 0.5 ** 10, 1), "%", "ten fair tosses all on one side: 2 × 0.5¹⁰")
+    # neighbouring years alike
+    near = {}
+    for st in (1961, 1991):
+        ty = np.array([t for t in counted if t >= st], float)
+        F = fit_line(ty - 2015, np.array([means3[int(t)] for t in ty]))
+        e = F["d"]
+        rho = float((e[:-1] * e[1:]).sum() / (e ** 2).sum())
+        k = math.sqrt((1 + rho) / (1 - rho))
+        near[str(st)] = {"r": r(rho, 2), "factor": r(k, 2), "sigma_a": r(10 * k * F["sig_a"], 3), "z": r(F["z"] / k, 1)}
+        if st == 1961:
+            for B in (4, 8):
+                bm = e.reshape(-1, B).mean(axis=1)
+                near[f"blocks_of_{B}"] = [r(float(bm.std(ddof=1)), 2), r(F["sig_i"] / math.sqrt(B), 2)]
+    put("neighbouring_years", near, "", "misses of a year and the next: r; √((1 + r) ÷ (1 − r)); σ_a times it, °C per decade; z; "
+        "from 1961: scatter of the means of blocks of B misses against σ_i ÷ √B")
+
+
 # ================================================================ Part 3
 def part3(x, y, L, S_flat, means3, exact, vals, counted):
     n = 10
@@ -497,9 +596,15 @@ def part3(x, y, L, S_flat, means3, exact, vals, counted):
     put("flat_chi2_line_sigma", r(S_flat / si ** 2, 3), "", "S_flat ÷ σ_i² (line's σ_i)")
     put("flat_minus_line_chi2", r(S_flat / si ** 2 - L["S"] / si ** 2, 3), "", "difference = z²")
     put("interval_68_per_decade", [r(10 * (L["a"] - L["sig_a"]), 2), r(10 * (L["a"] + L["sig_a"]), 2)], "°C per decade", "â ± σ_a")
-    put("interval_95_per_decade", [r(10 * (L["a"] - 2 * L["sig_a"]), 2), r(10 * (L["a"] + 2 * L["sig_a"]), 2)], "°C per decade", "â ± 2σ_a")
     t8 = stats.t.ppf(0.975, 8)
-    put("student_t_8_975", r(t8, 3), "", "Student's t, 8 degrees of freedom, 97.5% point (for 'If asked')")
+    put("student_t_8_975", r(t8, 3), "", "Student's t, 8 degrees of freedom: 95% lie within this many of the estimated ±")
+    put("student_t_8_within", [r(100 * (2 * stats.t.cdf(k, 8) - 1), 1) for k in (1, 2)], "%",
+        "share within 1 and within 2 of the estimated ±, 8 degrees of freedom")
+    put("interval_95_per_decade", [r(10 * (L["a"] - t8 * L["sig_a"]), 2), r(10 * (L["a"] + t8 * L["sig_a"]), 2)],
+        "°C per decade", "â ± 2.306 σ_a (Student's t, 8 degrees of freedom)")
+    drops = {"best": 0.0, "one standard error": 1.0, "no trend": S_flat / si ** 2 - 8, "two standard errors": 4.0}
+    put("relative_likelihood", {k: r(math.exp(-v / 2), 3) for k, v in drops.items()}, "",
+        "e^(−Δχ² ÷ 2): how probable the ten years are at that slope, against the best one")
 
     # toys
     rng = np.random.default_rng(2027)
@@ -515,6 +620,8 @@ def part3(x, y, L, S_flat, means3, exact, vals, counted):
     put("toys_slope_scatter_per_decade", r(10 * slopes.std(ddof=1), 3), "°C per decade", "standard deviation (N − 1) of the 1000 slopes")
     put("toys_within_own_sigma", int((abs(slopes - 0.1052) <= own).sum()), "of 1000",
         "toys whose |â − 0.1052| is within their own σ_a")
+    put("toys_within_2.306_own_sigma", int((abs(slopes - 0.1052) <= t8 * own).sum()), "of 1000",
+        "toys whose |â − 0.1052| is within 2.306 of their own σ_a")
 
     # neighbouring differences
     def nd(arr):
@@ -558,18 +665,37 @@ def part3(x, y, L, S_flat, means3, exact, vals, counted):
         "years, °C per decade, °C per decade, °C", "all counted years 1881-2024")
     put("ten_above_all_years_line", bool(all(means3[t] > Fall["a"] * (t - 2015) + Fall["b"] for t in range(2015, 2025))), "",
         "every year 2015-2024 lies above the all-years line")
+    put("all_years_z", r(Fall["z"], 2), "", "â ÷ σ_a, all counted years 1881-2024")
     every = sorted(vals)
     Finc = fit_line(np.array(every, float) - 2015, np.array([float(exact[t]) for t in every]))
     put("all_years_with_incomplete_fit", [Finc["n"], r(10 * Finc["a"], 4), r(10 * Finc["sig_a"], 4)],
         "years, °C per decade, °C per decade", "every year with a value, however few days (unrounded means)")
     # polynomials
     si_line = L["sig_i"]
-    poly = {}
+    poly, before = {}, None
+    y14 = means3[2014]
     for deg in range(10):
         p = np.polynomial.Polynomial.fit(x, y, deg)
         Sd = float(((y - p(x)) ** 2).sum())
-        poly[str(deg)] = {"S": r(Sd, 4), "chi2": r(Sd / si_line ** 2, 3), "value_2025": r(p(10.0), 2)}
-    put("polynomials", poly, "°C², –, °C", "least-squares polynomial of each degree on x = 0…9; χ² with σ_i of the line; value at x = 10 (2025)")
+        poly[str(deg)] = {"S": r(Sd, 4), "chi2": r(Sd / si_line ** 2, 3), "value_2025": r(p(10.0), 2),
+                          "fall": None if before is None else r((before - Sd) / si_line ** 2, 3),
+                          "value_2014": r(p(-1.0), 2), "miss_2014": r(y14 - p(-1.0), 2)}
+        if deg <= 8:
+            m = left_out(x, y, deg)
+            poly[str(deg)] |= {"left_out_rms": r(math.sqrt((m ** 2).mean()), 3), "left_out_2024": [r(y[9] - m[9], 2), r(m[9], 2)]}
+        before = Sd
+    put("mean_2014", y14, "°C", "the year before the window, not used by the fit")
+    put("polynomials", poly, "°C², –, °C", "least-squares polynomial of each degree on x = 0…9; χ² with σ_i of the line; "
+        "its fall when the degree is added; the value at x = 10 (2025) and at x = −1 (2014), 2014's miss; each of the ten "
+        "years left out in turn: root mean square miss; 2024 left out: the value there, its miss")
+    put("fall_3.74_by_chance", [r(stats.chi2.sf(3.74, 1), 3), r(1 - stats.chi2.cdf(3.74, 1) ** 9, 2), r(stats.chi2.ppf(0.95, 1), 2)], "",
+        "an unneeded term lowers χ² by more than 3.74: share of cases; at least one of nine terms; the fall exceeded in 1 case of 20")
+    lo = {}
+    for st in (1991, 1961):
+        ty = [t for t in range(st, 2025)]
+        xx, yy = np.array(ty, float) - 2015, np.array([means3[t] for t in ty])
+        lo[str(st)] = [r(math.sqrt((left_out(xx, yy, dg) ** 2).mean()), 3) for dg in (0, 1, 2)]
+    put("left_out_longer_windows", lo, "°C", "each year left out in turn, from that year to 2024: root mean square miss at degree 0, 1, 2")
     F34 = fit_from(1991)
     y34 = np.array([means3[t] for t in range(1991, 2025)])
     Sflat34 = float(((y34 - y34.mean()) ** 2).sum())
@@ -602,6 +728,7 @@ def part3(x, y, L, S_flat, means3, exact, vals, counted):
     put("midrange_2000_2009_range", [r(min(ydiff[t] for t in range(2000, 2010)), 2), r(max(ydiff[t] for t in range(2000, 2010)), 2)], "°C", "range of the yearly values 2000-2009")
     put("tmax_tmin_coverage_2010_2024_max", r(max(cover[t][1] / cover[t][0] for t in range(2010, 2025)), 3), "",
         "largest share of the days of a year 2010-2024 that have both TMAX and TMIN")
+    line_checks(means3, counted, Fall, step)
     corr = {t: (v - step if t >= 1994 else v) for t, v in means3.items()}
     for st in (1991, 1961):
         F0, F1 = fit_from(st), fit_from(st, series=corr)

@@ -24,6 +24,9 @@
                is one step, slope ← slope − η × dS/d slope, S the sum of the
                squared misses of the logs
     eta        the step size of "descend" (0.1)
+    misses     true: once the line on log–log axes has settled, a strip under the
+               plot with the miss of each point from the fitted line, in %:
+               100 × (y ÷ the line's value − 1)
     doubling   N: the button "doubling every N <x unit>" shows a dashed
                reference line through the first point, y₁ × 2^((x − x₁) ÷ N)
     syncId     a suffix for a second copy on one slide
@@ -39,7 +42,9 @@
       days. Log–log, the line through the mean point of the logs: slope 1:
       S = 0.857 · 1.4: 0.034 · 1.5: 0.00001 · 1.6: 0.035 · 2: 0.864; dS/d slope
       at 1: −3.44; "descend" with η = 0.1 from 1: 1.344, 1.451, 1.484, 1.494,
-      1.498, 1.499; with η = 0.15: 1.515, 1.498; settled: 1.49902 ± 0.00060
+      1.498, 1.499; with η = 0.15: 1.515, 1.498; settled: 1.49902 ± 0.00060;
+      the misses (p10.json planets_misses_percent): Uranus +0.45%, Saturn
+      −0.33%, Neptune −0.25%, the other five within 0.11%
     data2027/p02_transistors.json (nine chips): 2300 in 1971 to 208 000 000 000
       in 2024; doubling every 2 years from 1971 gives 2.18 × 10¹¹ in 2024
 -->
@@ -73,6 +78,7 @@ const props = defineProps({
   descend: { type: Boolean, default: false },
   eta: { type: Number, default: 0.1 },
   doubling: { type: Number, default: null },
+  misses: { type: Boolean, default: false },
   syncId: { type: String, default: '' },
 })
 
@@ -237,6 +243,24 @@ const slope = computed({
 })
 const atBest = computed(() => logs.value && state.s != null && Math.abs(state.s - logs.value.best) < 0.0005)
 
+// ---- under the plot: the misses from the fitted line, in % ---------------------------------------
+const boxM = usePlotBox()
+const strip = computed(() => props.misses && bothLog.value && settled.value && !!atBest.value)
+const missPercent = computed(() => {
+  const L = logs.value
+  return L ? L.lx.map((lx, i) => 100 * (10 ** (L.ly[i] - L.ybar - L.best * (lx - L.xbar)) - 1)) : []
+})
+const missTop = computed(() => Math.max(...missPercent.value.map(Math.abs)) * 1.6 || 1)
+const axM = useAxis(() => ({
+  x: specs.value.xLog || specs.value.xLin,
+  y: { min: -missTop.value, max: missTop.value, step: niceStep(missTop.value, 2), minor: 0, label: 'miss (%)' },
+  margin,
+}), boxM)
+const missMarks = computed(() => (strip.value && axM.value.ready ? pts.value.map((p, i) => {
+  const m = missPercent.value[i]
+  return { i, x: axM.value.x(p.x), y0: axM.value.y(0), y: axM.value.y(m), text: Math.abs(m) > 0.4 * Math.max(...missPercent.value.map(Math.abs)) ? fmt(m, { digits: 2, sign: true }) : '', up: m > 0 }
+}) : []))
+
 // ---- the doubling line ---------------------------------------------------------------------------
 const first = computed(() => pts.value.reduce((a, p) => (p.x < a.x ? p : a), pts.value[0]))
 const doubleAt = (x) => first.value.y * 2 ** ((x - first.value.x) / props.doubling)
@@ -362,27 +386,40 @@ const instruction = computed(() => (props.descend ? 'Switch the axes. Press desc
 <template>
   <DemoFrame class="lga" :ready="ready" side="18.5rem" :instruction="instruction">
     <template #plot>
-      <DemoPlot v-slot="{ id }" :box="box" interactive :label="`${nameOf(yLabel)} against ${nameOf(xLabel)}: ${state.xLog ? 'logarithmic' : 'linear'} x axis, ${state.yLog ? 'logarithmic' : 'linear'} y axis`" @press="onPress" @drag="onDrag" @release="grab = null">
-        <g v-if="ax.ready" :clip-path="`url(#${id})`">
-          <path v-if="dblPath" class="lga-dbl" :d="dblPath" />
-          <template v-if="linLine">
-            <line class="dm-line dm-grab" :x1="linLine.x1" :y1="linLine.y1" :x2="linLine.x2" :y2="linLine.y2" />
-            <circle v-for="(e, i) in linLine.ends" :key="'h' + i" class="dm-dot dm-grab" :cx="e.x" :cy="e.y" r="6" />
-          </template>
-          <template v-if="logLine">
-            <line class="dm-line dm-grab" :x1="logLine.x1" :y1="logLine.y1" :x2="logLine.x2" :y2="logLine.y2" />
-            <path class="lga-pivot" :d="`M${logLine.pivot.x - 6} ${logLine.pivot.y}h12M${logLine.pivot.x} ${logLine.pivot.y - 6}v12`" />
-          </template>
-        </g>
-        <DemoAxes :axis="ax" :clip="id" />
-        <g v-if="ax.ready">
-          <circle v-if="state.pick != null && marks[state.pick]" class="lga-ring" :cx="marks[state.pick].px" :cy="marks[state.pick].py" r="9" />
-          <circle v-for="p in marks" :key="'p' + p.i" class="dm-point" :cx="p.px" :cy="p.py" r="4.5" />
-          <template v-for="p in marks" :key="'l' + p.i">
-            <text v-if="p.label" class="dm-text dm-halo" :x="p.label.x" :y="p.label.y" :text-anchor="p.label.anchor" dy="0.33em">{{ p.name }}</text>
-          </template>
-        </g>
-      </DemoPlot>
+      <div class="lga-stack" :class="{ 'lga-two': strip }">
+        <DemoPlot v-slot="{ id }" :box="box" interactive :label="`${nameOf(yLabel)} against ${nameOf(xLabel)}: ${state.xLog ? 'logarithmic' : 'linear'} x axis, ${state.yLog ? 'logarithmic' : 'linear'} y axis`" @press="onPress" @drag="onDrag" @release="grab = null">
+          <g v-if="ax.ready" :clip-path="`url(#${id})`">
+            <path v-if="dblPath" class="lga-dbl" :d="dblPath" />
+            <template v-if="linLine">
+              <line class="dm-line dm-grab" :x1="linLine.x1" :y1="linLine.y1" :x2="linLine.x2" :y2="linLine.y2" />
+              <circle v-for="(e, i) in linLine.ends" :key="'h' + i" class="dm-dot dm-grab" :cx="e.x" :cy="e.y" r="6" />
+            </template>
+            <template v-if="logLine">
+              <line class="dm-line dm-grab" :x1="logLine.x1" :y1="logLine.y1" :x2="logLine.x2" :y2="logLine.y2" />
+              <path class="lga-pivot" :d="`M${logLine.pivot.x - 6} ${logLine.pivot.y}h12M${logLine.pivot.x} ${logLine.pivot.y - 6}v12`" />
+            </template>
+          </g>
+          <DemoAxes :axis="ax" :clip="id" />
+          <g v-if="ax.ready">
+            <circle v-if="state.pick != null && marks[state.pick]" class="lga-ring" :cx="marks[state.pick].px" :cy="marks[state.pick].py" r="9" />
+            <circle v-for="p in marks" :key="'p' + p.i" class="dm-point" :cx="p.px" :cy="p.py" r="4.5" />
+            <template v-for="p in marks" :key="'l' + p.i">
+              <text v-if="p.label" class="dm-text dm-halo" :x="p.label.x" :y="p.label.y" :text-anchor="p.label.anchor" dy="0.33em">{{ p.name }}</text>
+            </template>
+          </g>
+        </DemoPlot>
+        <DemoPlot v-if="strip" v-slot="{ id }" :box="boxM" label="the miss of each point from the fitted line, in percent">
+          <g v-if="axM.ready" :clip-path="`url(#${id})`">
+            <line class="dm-ref-solid" :x1="axM.box.l" :x2="axM.box.r" :y1="axM.y(0)" :y2="axM.y(0)" />
+            <template v-for="m in missMarks" :key="m.i">
+              <line class="lga-miss" :x1="m.x" :x2="m.x" :y1="m.y0" :y2="m.y" />
+              <circle class="dm-point" :cx="m.x" :cy="m.y" r="4" />
+              <text v-if="m.text" class="dm-text dm-halo" :x="m.x - 8" :y="m.y" text-anchor="end" dy="0.33em">{{ m.text }}</text>
+            </template>
+          </g>
+          <DemoAxes :axis="axM" :clip="id" />
+        </DemoPlot>
+      </div>
     </template>
     <template #controls>
       <DemoButtons v-if="canX" label="x axis" :buttons="[{ id: 'x-linear', label: 'linear' }, { id: 'x-log', label: 'log' }]" :active="state.xLog ? 'x-log' : 'x-linear'" @press="(id) => setAxis('xLog', id)" />
@@ -398,6 +435,9 @@ const instruction = computed(() => (props.descend ? 'Switch the axes. Press desc
 
 <style scoped>
 .lga-dbl { fill: none; stroke: var(--demo-c2); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.lga-stack { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 0.35rem; min-width: 0; min-height: 0; }
+.lga-two { grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
+.lga-miss { stroke: var(--demo-c2); stroke-width: 2; }
 .lga-pivot { fill: none; stroke: var(--demo-c2); stroke-width: 1.6; }
 .lga-ring { fill: none; stroke: var(--demo-c1); stroke-width: 1.8; }
 </style>

@@ -386,17 +386,77 @@ def _pulls():
 
 
 def _slope_interval():
-    """The Gaussian of the ten years' slope, +1.05 ± 0.80 °C per decade: 68%
-    from +0.26 to +1.85, 95% from -0.54 to +2.65, zero inside."""
+    """Where the ten years' slope lies, +1.05 ± 0.80 °C per decade, with
+    sigma_i taken from the same ten points: Student's t with 8 degrees of
+    freedom. 65% within one ± (+0.26 to +1.85), 95% within 2.31 of them
+    (-0.78 to +2.89), zero inside."""
     a, s = num("line_a_per_decade"), num("line_sigma_a_per_decade")
     f = fit_line(YEARS[TEN] - X0, Y[TEN])
     _same(10 * f["a"], "line_a_per_decade"), _same(10 * f["sigma_a"], "line_sigma_a_per_decade")
-    _same([a - s, a + s], "interval_68_per_decade"), _same([a - 2 * s, a + 2 * s],
-                                                          "interval_95_per_decade")
-    fig = ex.gaussian_areas(a, s, sign=True, decimals=2, reference=(0.0, "no trend"),
-                            xlabel=f"slope $a$ ({PER_DECADE})",
-                            ylabel=f"density (per {PER_DECADE})")
+    a, s = 10 * f["a"], 10 * f["sigma_a"]          # unrounded: the ends then print as on the slide
+    k95, dof = num("student_t_8_975"), 8
+    _same([a - s, a + s], "interval_68_per_decade")
+    _same([10 * (f["a"] + k * f["sigma_a"]) for k in (-k95, k95)], "interval_95_per_decade")
+    norm = math.gamma((dof + 1) / 2) / (math.sqrt(dof * math.pi) * math.gamma(dof / 2))
+
+    def pdf(v):
+        return norm * (1 + ((v - a) / s) ** 2 / dof) ** (-(dof + 1) / 2) / s
+
+    for k, share in ((1, num("student_t_8_within")[0]), (k95, 95.0)):     # the areas drawn
+        v = np.linspace(a - k * s, a + k * s, 4001)
+        area = 100 * float(np.sum((pdf(v)[1:] + pdf(v)[:-1]) / 2 * np.diff(v)))
+        assert abs(area - share) < 0.06, (k, area, share)
+    t = np.linspace(a - 4 * s, a + 4 * s, 600)
+    top = pdf(a)
+    fig, ax = plt.subplots(figsize=ex.SIDE)
+    for k, alpha in ((k95, 0.18), (1, 0.40)):
+        v = np.linspace(a - k * s, a + k * s, 400)
+        ax.fill_between(v, pdf(v), color=ex.MODEL, alpha=alpha, lw=0)
+    ax.plot(t, pdf(t), color=ex.MODEL, lw=2)
+    for k, h, label in ((1, 0.33, "65%"), (k95, 0.045, "95%")):
+        ax.annotate("", xy=(a - k * s, h * top), xytext=(a + k * s, h * top),
+                    arrowprops=dict(arrowstyle="<->", color=ex.DATA, lw=1.1, shrinkA=0, shrinkB=0,
+                                    mutation_scale=10))
+        ax.text(a, (h + 0.025) * top, label, ha="center", va="bottom", fontsize=13, color=ex.DATA)
+    ax.plot([0, 0], [0, 1.06 * top], color=ex.REF, lw=1.2, ls="--")
+    ax.text(0, 1.075 * top, "no trend", color=style.FG2, fontsize=11.5, ha="center", va="bottom")
+    marks = [a - k95 * s, a - s, a, a + s, a + k95 * s]
+    ax.set_xticks(marks, [style.signed(v, 2) for v in marks])
+    ax.minorticks_off()
+    ax.set(xlabel=f"slope $a$ ({PER_DECADE})", ylabel=f"density (per {PER_DECADE})",
+           xlim=(t[0], t[-1]), ylim=(0, 1.2 * top))
     style.save(fig, "viz_p10_slope_interval")
+
+
+BLOCKS = ((1881, 1920), (1921, 1960), (1961, 1990), (1991, 2014), (2015, 2024))
+
+
+def _misses_134():
+    """The misses of the line fitted to all 134 counted years, in order, with
+    the mean miss of five stretches of years: the last ten lie all above."""
+    t = np.array(MEANS["all_counted"]["years"], float)
+    y = np.array(MEANS["all_counted"]["means"], float)
+    f = fit_line(t - X0, y)
+    d = y - f["b"] - f["a"] * (t - X0)
+    stored = num("all_years_misses_blocks")
+    fig, ax = plt.subplots(figsize=ex.WIDE)
+    last = t >= BLOCKS[-1][0]
+    ax.axhline(0, color=style.C1, lw=1.8, zorder=2)
+    ax.plot(t[~last], d[~last], "o", color=style.FG, ms=4, zorder=3)
+    ax.plot(t[last], d[last], "o", color=style.C3, ms=5, zorder=4)
+    for lo, hi in BLOCKS:
+        sel = (t >= lo) & (t <= hi)
+        n, m, above = stored[f"{lo}-{hi}"]
+        assert sel.sum() == n and abs(d[sel].mean() - m) < 0.0051 and (d[sel] > 0).sum() == above
+        colour = style.C3 if lo == BLOCKS[-1][0] else style.C2
+        ax.plot([lo - 0.5, hi + 0.5], [d[sel].mean()] * 2, color=colour, lw=3, zorder=5,
+                solid_capstyle="butt")
+        ax.text((lo + hi) / 2, -3.05, f"{lo}–{hi}\n{style.signed(m, 2)}", color=colour, fontsize=12,
+                ha="center", va="center", linespacing=1.3)
+    ax.text(1879.5, 2.45, "bars: the mean miss of a stretch of years (°C)", color=style.FG2,
+            fontsize=11.5, ha="left", va="center")
+    ax.set(xlabel="year", ylabel="miss from the line (°C)", xlim=(1878, 2027.5), ylim=(-3.6, 2.8))
+    style.save(fig, "viz_p10_misses_134")
 
 
 def _answer():
@@ -504,6 +564,7 @@ FIGURES = {
     "viz_p10_error_bars_2024": _error_bars_2024,
     "viz_p10_pulls": _pulls,
     "viz_p10_slope_interval": _slope_interval,
+    "viz_p10_misses_134": _misses_134,
     "viz_p10_answer": _answer,
     "viz_p10_toys": _toys,
 }

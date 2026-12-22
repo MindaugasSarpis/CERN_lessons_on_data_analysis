@@ -20,6 +20,8 @@
   mode: through the mean point, so the constant term follows the slope; the
   best line dashed), right: χ² against the parameter, a parabola, with the
   levels χ²_min and χ²_min + 1 (mean mode: + 4 as well, once "±2" is pressed).
+  The readout writes χ² as its lowest value plus the distance from the best in
+  standard errors, squared: 8.00 + 1.32² = 9.74.
   Drag on the right plot, or the slider. Buttons, slope mode: "best",
   "−1σ_a", "+1σ_a" (exact, so χ² − χ²_min reads 1.00), "no trend". Mean mode:
   "best", "±1", "±2" (a second press goes to the other side); each fills its
@@ -162,21 +164,22 @@ const table = computed(() => [0, 1, 2].map((k) => ({
   mu: k === 0 ? fmt(best.value, { digits: 2 }) : `${fmt(best.value + k * se.value, { digits: 2 })} (${fmt(best.value - k * se.value, { digits: 2 })})`,
   chi: fmt(chiMin.value + k * k, { digits: 2 }),
 })))
+// χ² as the slide's formula writes it: the lowest value plus the distance in standard errors, squared
+const chiText = computed(() => `${fmt(chiMin.value, { digits: 2 })} + ${fmt(Math.abs(z.value), { digits: 2 })}² = ${fmt(chi(v.value), { digits: 2 })}`)
 const readout = computed(() => {
   if (!fit.value) return []
   const sigmaRow = { wide: `*σ*_i = ${fmt(sigma.value, { digits: 3 })} °C`, tone: 'dim' }
   if (isMean.value) return [
     { label: 'the mean *μ* (°C)', value: fmt(v.value, { digits: 2 }), tone: 'accent' },
-    { label: '*χ*²', value: fmt(chi(v.value), { digits: 2 }) },
-    { label: 'standard errors from the best', value: fmt(Math.abs(z.value), { digits: 1 }) },
+    { label: 'standard errors from the best', value: fmt(Math.abs(z.value), { digits: 2 }) },
+    { wide: `*χ*² = ${chiText.value}` },
     sigmaRow,
   ]
   return [
     { label: 'slope *a* (°C per decade)', value: fmt(v.value, { digits: 2, sign: true }), tone: 'accent' },
     { label: 'constant term *b* (°C)', value: fmt(intercept.value, { digits: 2 }) },
-    { label: '*χ*²', value: fmt(chi(v.value), { digits: 2 }) },
-    { label: '*χ*² − *χ*²_{min}', value: fmt(chi(v.value) - chiMin.value, { digits: 2 }) },
-    { label: 'standard errors from the best', value: fmt(Math.abs(z.value), { digits: 1 }) },
+    { label: 'standard errors from the best', value: fmt(Math.abs(z.value), { digits: 2 }) },
+    { wide: `*χ*² = ${chiText.value}` },
     { wide: `*a*~ ± *σ*_a = ${pm(best.value, se.value, { sign: true })} °C per decade`, tone: 'dim' },
     sigmaRow,
   ]

@@ -254,7 +254,7 @@ digits are the brief's). Lists follow the order named in "How".
 | `flat_chi2_line_sigma` | 9.745 |  | S_flat ÷ σ_i² (line's σ_i) |
 | `flat_minus_line_chi2` | 1.745 |  | difference = z² |
 | `interval_68_per_decade` | [0.26, 1.85] | °C per decade | â ± σ_a |
-| `interval_95_per_decade` | [-0.54, 2.65] | °C per decade | â ± 2σ_a |
+| `interval_95_per_decade` | [-0.78, 2.89] | °C per decade | â ± 2.306 σ_a (Student's t, 8 degrees of freedom); until 22 December 2026 [-0.54, 2.65], â ± 2σ_a |
 | `student_t_8_975` | 2.306 |  | Student's t, 8 degrees of freedom, 97.5% point (for 'If asked') |
 | `toys_seed` | 2027 |  | numpy.random.default_rng(2027); 1000 × normal(0, 0.724, 10) about 7.559 + 0.1052 x |
 | `toys_slope_mean_per_decade` | 1.04 | °C per decade | mean of the 1000 fitted slopes |
@@ -520,3 +520,28 @@ Small roundings, no disagreement: the missing days' normals average
 - **3Blue1Brown excerpt**: its terms were read (FAQ, quoted above: under
   60 seconds, on-screen attribution, links); which excerpt is used is not
   in the brief, so its length is not checked.
+
+## Added by the content review (22 December 2026)
+
+One stored number changed, `interval_95_per_decade` (above). `polynomials`
+gained, per degree, the fall of χ², the value and miss of 2014 and the
+misses of years left out.
+
+| Name | Value | Unit | How |
+|--|--|--|--|
+| `four_sizes_and_squares` | {"7.55": [3.18, 4.211], "8": [3.18, 3.059], "8.095": [3.18, 3.0229], "8.46": [3.18, 3.5558], "8.5": [3.26, 3.679]} | °C, °C² | μ: Σ ∣d_i∣ and Σ d_i² |
+| `four_rise_from_lowest` | {"7.55": [4.211, 1.1881, 1.1881], "8": [3.059, 0.0361, 0.0361], "8.5": [3.679, 0.6561, 0.6561]} | °C² | μ: S(μ), S(μ) − S_min, 4 (μ − 8.095)² |
+| `one_year_2024_nudge_0.001` | [-23.733, -23.733] |  | ((d − 9h)² − d²) ÷ h and −18 d + 81 h, h = 0.001 |
+| `trial_A_dx` | [0.0, -0.727, -1.544, -0.234, 2.452, 3.49, -5.712, -3.171, 3.688, 11.907] | °C | d_i x_i at (0, 8); their sum is trial_A_sum_dx |
+| `trial_A_dx_without_2024` | -1.758 | °C | the sum of the first nine |
+| `student_t_8_within` | [65.3, 91.9] | % | share within 1 and within 2 of the estimated ±, 8 degrees of freedom |
+| `relative_likelihood` | {"best": 1.0, "one standard error": 0.607, "no trend": 0.418, "two standard errors": 0.135} |  | e^(−Δχ² ÷ 2): how probable the ten years are at that slope, against the best one |
+| `toys_within_2.306_own_sigma` | 950 | of 1000 | toys whose ∣â − 0.1052∣ is within 2.306 of their own σ_a |
+| `all_years_z` | 2.62 |  | â ÷ σ_a, all counted years 1881-2024 |
+| `mean_2014` | 7.702 | °C | the year before the window, not used by the fit |
+| `fall_3.74_by_chance` | [0.053, 0.39, 3.84] |  | an unneeded term lowers χ² by more than 3.74: share of cases; at least one of nine terms; the fall exceeded in 1 case of 20 |
+| `left_out_longer_windows` | {"1991": [0.848, 0.666, 0.649], "1961": [1.123, 0.862, 0.838]} | °C | each year left out in turn, from that year to 2024: root mean square miss at degree 0, 1, 2 |
+| `line_checks` | {"1881": {"N": 134, "pulls_inside_1": 94, "longest_run": [12, 2013, 2024], "run_by_chance": [7, 3.0], "fall_slope": 6.87, "chi2_line": 132.0, "chi2_with_x2": 108.78, "fall": 23.22, "fall_step_removed": 18.36}, "1961": {"N": 64, "pulls_inside_1": 45, "longest_run": [7, 1976, 1982], "run_by_chance": [6, 38.4], "fall_slope": 47.1, "chi2_line": 62.0, "chi2_with_x2": 56.79, "fall": 5.21, "fall_step_rem … |  | from each start year to 2024: years; pulls inside ± 1; the longest run of misses on one side (years, first, last); the run that half of all fair tosses of N reach, and the share (%) that reach the run seen; the fall of χ² when the slope is added to a flat line; χ² of the line (σ_i of the line), with a term c x² added, its fall; the fall with the 1994 step taken off |
+| `all_years_misses_blocks` | {"1881-1920": [32, 0.32, 22], "1921-1960": [38, -0.1, 20], "1961-1990": [30, -0.68, 6], "1991-2014": [24, 0.1, 12], "2015-2024": [10, 1.17, 10]} | years, °C, years | misses of the 1881-2024 line: years counted, mean miss, years above the line |
+| `ten_on_one_side` | 0.2 | % | ten fair tosses all on one side: 2 × 0.5¹⁰ |
+| `neighbouring_years` | {"1961": {"r": 0.24, "factor": 1.28, "sigma_a": 0.073, "z": 5.4}, "blocks_of_4": [0.56, 0.42], "blocks_of_8": [0.29, 0.3], "1991": {"r": 0.19, "factor": 1.22, "sigma_a": 0.137, "z": 4.0}} |  | misses of a year and the next: r; √((1 + r) ÷ (1 − r)); σ_a times it, °C per decade; z; from 1961: scatter of the means of blocks of B misses against σ_i ÷ √B |

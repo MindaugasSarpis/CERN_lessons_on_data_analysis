@@ -17,6 +17,10 @@
               smallest value to the half unit above the largest, steps of 0.005)
     presets   the buttons before "the mean" (default: the half units on each
               side of the mean)
+    sizes     true: at stage 2 the buttons "squares" and "sizes" choose what is
+              added up. "sizes" drops the signs and adds the misses themselves:
+              the squares leave the plot, the curve is that sum against μ, with
+              its flat part (between the two middle values) marked
     xLabel, yLabel, unit   the axes' words ("year", "temperature (°C)", "°C")
     syncId    a suffix for a second copy on one slide
 
@@ -55,6 +59,8 @@
     μ = 8.5    misses −1.45, −0.95, −0.04, +0.82, sum −1.62; S ≈ 3.68 (3.679); slope +3.24
     the mean   8.095: misses −1.045, −0.545, +0.365, +1.225, sum 0; S ≈ 3.02 (3.0229); slope 0
     slider     7 to 9.5 in steps of 0.005; buttons "8", "8.5", "the mean"
+    sizes      the sum is 3.18 °C at 7.55, 8, 8.095 and 8.46, flat between 7.55
+               and 8.46; 3.26 at 8.5 (p10.json four_sizes_and_squares)
 
   Numbers checked, week 8 (data2027/p8_penguins.json, key "four_bills": 39.1,
   39.5, 40.3, 36.7 mm; p8.json misssquares_sum_at_*; brief P8, section 3.1):
@@ -90,6 +96,7 @@ const props = defineProps({
   muMax: { type: Number, default: null },
   muStep: { type: Number, default: 0.005 },
   presets: { type: Array, default: null },
+  sizes: { type: Boolean, default: false },
   xLabel: { type: String, default: 'year' },
   yLabel: { type: String, default: 'temperature (°C)' },
   unit: { type: String, default: '°C' },
@@ -123,7 +130,9 @@ const best = computed(() => (ready.value ? Number(mean(ys.value).toPrecision(12)
 const lo = computed(() => (byField.value ? props.min : null) ?? props.muMin ?? Math.floor(Math.min(...ys.value)))
 const hi = computed(() => (byField.value ? props.max : null) ?? props.muMax ?? Math.ceil(Math.max(...ys.value) * 2) / 2)
 const step = computed(() => (byField.value ? props.step : null) ?? props.muStep)
-const state = useDemoSync(`MissSquares${props.syncId}`, { mu: props.mu })
+const state = useDemoSync(`MissSquares${props.syncId}`, { mu: props.mu, how: 'squares' })
+// what is added up: the squares, or (with `sizes`, once the curve is drawn) the sizes of the misses
+const bySize = computed(() => props.sizes && !byField.value && stage.value >= 2 && state.how === 'sizes')
 // μ: the opening value until the data says otherwise; "the mean" is not on the slider's grid
 const mu = computed({
   get: () => state.mu ?? Math.round(best.value * 2) / 2,
@@ -164,6 +173,7 @@ const rows = computed(() => ys.value.map((y, i) => {
 }))
 const S = computed(() => clean(sum(rows.value.map((r) => r.sq))))
 const missTotal = computed(() => clean(sum(ys.value) - ys.value.length * mu.value))
+const sizeSum = computed(() => clean(sum(rows.value.map((r) => Math.abs(r.d)))))
 const slope = computed(() => clean(-2 * missTotal.value))
 const missSum = computed(() => rows.value.map((r, j) => {
   const m = fmt(Math.abs(r.d), diffFormat.value)
@@ -188,7 +198,8 @@ const readout = computed(() => {
   const out = [
     { wide: `Σ *d_i* = ${missSum.value} = ${fmt(missTotal.value, { digits: 3, trim: 2, sign: true })} ${props.unit}` },
   ]
-  if (stage.value >= 1) out.push({ wide: `*S* = ${rows.value.map((r) => r.square).join(' + ')} ${approx.value} ${fmt(S.value, { digits: 2 })} ${props.unit}²`, tone: 'accent' })
+  if (bySize.value) out.push({ wide: `sizes: ${rows.value.map((r) => fmt(Math.abs(r.d), diffFormat.value)).join(' + ')} = ${fmt(sizeSum.value, { digits: 3, trim: 2 })} ${props.unit}`, tone: 'accent' })
+  else if (stage.value >= 1) out.push({ wide: `*S* = ${rows.value.map((r) => r.square).join(' + ')} ${approx.value} ${fmt(S.value, { digits: 2 })} ${props.unit}²`, tone: 'accent' })
   if (stage.value >= 2 && props.tangent) out.push({ label: 'slope of *S*, [d*S*|d*μ*]', value: fmt(slope.value, { digits: 2, sign: true }), unit: props.unit })
   return out
 })
@@ -234,7 +245,13 @@ const sticks = computed(() => {
 
 // ---- right: S against μ --------------------------------------------------------------------------
 const right = usePlotBox()
-const Sof = (m) => sumSquares(ys.value, m)
+const Sof = (m) => (bySize.value ? sum(ys.value.map((y) => Math.abs(y - m))) : sumSquares(ys.value, m))
+// the sum of the sizes is smallest anywhere between the two middle values
+const flat = computed(() => {
+  const v = [...ys.value].sort((a, b) => a - b)
+  const [a, b] = [v[Math.floor((v.length - 1) / 2)], v[Math.ceil((v.length - 1) / 2)]]
+  return { a, b, y: sum(v.map((y) => Math.abs(y - a))) }
+})
 const sTop = computed(() => {
   const top = Math.max(Sof(lo.value), Sof(hi.value))
   const step = niceStep(top, 4)
@@ -242,7 +259,7 @@ const sTop = computed(() => {
 })
 const rax = useAxis(() => ({
   x: { min: lo.value, max: hi.value, step: niceStep(hi.value - lo.value, 4), minor: 5, label: `*μ* (${props.unit})` },
-  y: { min: 0, max: sTop.value, step: niceStep(sTop.value, 4), minor: 5, label: `*S* (${props.unit}²)` },
+  y: { min: 0, max: sTop.value, step: niceStep(sTop.value, 4), minor: 5, label: bySize.value ? `sum of sizes (${props.unit})` : `*S* (${props.unit}²)` },
   margin: { l: 50 },
 }), right)
 const curve = computed(() => (rax.value.ready ? pathOf(rax.value, Sof, lo.value, hi.value) : ''))
@@ -277,7 +294,7 @@ const leftLabel = computed(() => (byField.value
         @drag="setFromLeft"
       >
         <g v-if="lax.ready" :clip-path="`url(#${id})`">
-          <g v-if="stage >= 1">
+          <g v-if="stage >= 1 && !bySize">
             <rect v-for="s in sticks" :key="'q' + s.i" class="mss-square" :class="`mss-${s.side}`" :x="s.sq.x" :y="s.sq.y" :width="s.sq.s" :height="s.sq.s" />
           </g>
           <line class="dm-line" :x1="lax.box.l" :x2="lax.box.r" :y1="lax.y(mu)" :y2="lax.y(mu)" />
@@ -293,6 +310,7 @@ const leftLabel = computed(() => (byField.value
 
     <template #controls>
       <DemoSlider v-model="mu" :label="byField ? `line (${unit})` : 'the guess *μ*'" :min="lo" :max="hi" :step="step" :text="`${muText} ${unit}`" />
+      <DemoButtons v-if="sizes && stage >= 2" label="add up the" :buttons="[{ id: 'squares', label: 'squares' }, { id: 'sizes', label: 'sizes' }]" :active="state.how" @press="(id) => (state.how = id)" />
       <DemoButtons :buttons="presets" :active="activePreset" reset @press="pick" @reset="state.$reset()" />
     </template>
 
@@ -303,18 +321,26 @@ const leftLabel = computed(() => (byField.value
         class="mss-right"
         :box="right"
         interactive
-        :label="`S against mu; at mu = ${muText}, S = ${fmt(S, { digits: 2 })}; lowest at ${fmt(best, { digits: 3 })}`"
+        :label="bySize ? `the sum of the sizes against mu; at mu = ${muText}, ${fmt(sizeSum, { digits: 2 })}; the same from ${fmt(flat.a)} to ${fmt(flat.b)}` : `S against mu; at mu = ${muText}, S = ${fmt(S, { digits: 2 })}; lowest at ${fmt(best, { digits: 3 })}`"
         @press="setFromRight"
         @drag="setFromRight"
       >
         <template v-if="rax.ready">
-          <line class="dm-ref" :x1="rax.x(best)" :x2="rax.x(best)" :y1="rax.box.t" :y2="rax.box.b" />
-          <text class="dm-text-dim dm-halo" :x="rax.x(best) + 6" :y="rax.box.t + 16">{{ fmt(best, { digits: 3, trim: 1 }) }}</text>
+          <template v-if="!bySize">
+            <line class="dm-ref" :x1="rax.x(best)" :x2="rax.x(best)" :y1="rax.box.t" :y2="rax.box.b" />
+            <text class="dm-text-dim dm-halo" :x="rax.x(best) + 6" :y="rax.box.t + 16">{{ fmt(best, { digits: 3, trim: 1 }) }}</text>
+          </template>
+          <template v-else>
+            <line v-for="v in [flat.a, flat.b]" :key="'f' + v" class="dm-ref" :x1="rax.x(v)" :x2="rax.x(v)" :y1="rax.y(flat.y)" :y2="rax.box.b" />
+            <text class="dm-text-dim dm-halo" :x="rax.x(flat.a) - 5" :y="rax.box.b - 8" text-anchor="end">{{ fmt(flat.a) }}</text>
+            <text class="dm-text-dim dm-halo" :x="rax.x(flat.b) + 5" :y="rax.box.b - 8">{{ fmt(flat.b) }}</text>
+          </template>
           <g :clip-path="`url(#${id})`">
             <path class="dm-line" :d="curve" />
-            <line v-if="tangent && tangentLine" class="dm-tangent" v-bind="tangentLine" />
+            <line v-if="bySize" class="mss-flat" :x1="rax.x(flat.a)" :x2="rax.x(flat.b)" :y1="rax.y(flat.y)" :y2="rax.y(flat.y)" />
+            <line v-if="tangent && tangentLine && !bySize" class="dm-tangent" v-bind="tangentLine" />
           </g>
-          <circle class="dm-dot-open" :cx="rax.x(best)" :cy="rax.y(Sof(best))" r="4" />
+          <circle v-if="!bySize" class="dm-dot-open" :cx="rax.x(best)" :cy="rax.y(Sof(best))" r="4" />
           <circle class="dm-dot-fg" :cx="rax.x(mu)" :cy="rax.y(Sof(mu))" r="5.5" />
         </template>
         <DemoAxes :axis="rax" :clip="id" />
@@ -359,6 +385,7 @@ const leftLabel = computed(() => (byField.value
 .mss-lab.mss-up { fill: var(--demo-c2); }
 .mss-lab.mss-down { fill: var(--demo-c2); }
 .mss-lab.mss-zero { fill: var(--fg-2); }
+.mss-flat { stroke: var(--demo-c2); stroke-width: 4; stroke-linecap: round; }
 .mss-right { flex: 1 1 0; }
 .mss-off { visibility: hidden; }
 .mss-t-up { color: var(--demo-c2) !important; }
