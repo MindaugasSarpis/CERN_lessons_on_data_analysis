@@ -1450,9 +1450,14 @@ class: demo
 
 # A Running Mean over 1 to 61 **Days**
 
-<div class="note-text">2008 and 2009: each day from −12.9 to 31.0 °C; over 21 days from −4.3 to 24.6 °C; over 61 days from −1.9 to 23.2 °C.</div>
+<div class="note-text">2008 and 2009: each day −12.9 to 31.0 °C; over 21 days −4.3 to 24.6 °C; over 61 days −1.9 to 23.2 °C.</div>
 
 <SmoothingWindow src="p07_daily" class="fig-fill mt-sm" />
+
+<!--
+**Do:** it opens at 21 days: −4.3 to 24.6 °C. Slide to 1 day: the thick line is every day, −12.9 to 31.0 °C. Slide to 61 days: −1.9 to 23.2 °C. Reset: 21 days again.
+**Say:** each point is the mean of the day and the same number of days on each side. A wider window removes the day-to-day jumps and keeps the year; the highest point drops from 31.0 to 23.2 °C.
+-->
 
 ---
 hideInToc: true

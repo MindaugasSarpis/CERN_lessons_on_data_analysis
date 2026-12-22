@@ -1207,6 +1207,56 @@
   ],
   "agrees": false
  },
+ "co2.zoom2016.months": {
+  "value": [
+   131,
+   130
+  ],
+  "unit": "[months, steps]",
+  "how": "January 2016 to the last row",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.zoom2016.falls.1": {
+  "value": [
+   47,
+   130
+  ],
+  "unit": "[months falling, steps]",
+  "how": "trailing mean, window 1, from January 2016",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.zoom2016.min_max.1": {
+  "value": [
+   401.23,
+   432.34
+  ],
+  "unit": "ppm",
+  "how": "lowest and highest point of the 1-month line from January 2016, rounded half up",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.zoom2016.falls.12": {
+  "value": [
+   0,
+   130
+  ],
+  "unit": "[months falling, steps]",
+  "how": "trailing mean, window 12, from January 2016",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.zoom2016.min_max.12": {
+  "value": [
+   401.23,
+   429.09
+  ],
+  "unit": "ppm",
+  "how": "lowest and highest point of the 12-month line from January 2016, rounded half up",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
  "co2.divmod_12": {
   "value": [
    68,
@@ -1241,14 +1291,14 @@
  "co2.rise_six_decades": {
   "value": [
    8.64,
-   12.21,
+   12.22,
    16.37,
    15.33,
    19.1,
    24.01
   ],
   "unit": "ppm",
-  "how": "yearly mean y+10 - y for y = 1959, 1969, ..., 2009",
+  "how": "two-decimal yearly mean of y+10 minus that of y, for y = 1959, 1969, ..., 2009 (slide 56)",
   "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
   "status": "computed",
   "brief": [
@@ -1259,7 +1309,190 @@
    19.1,
    24.01
   ],
-  "agrees": true
+  "agrees": false
+ },
+ "co2.rise_six_decades_unrounded_means": {
+  "value": [
+   8.64,
+   12.21,
+   16.37,
+   15.33,
+   19.1,
+   24.01
+  ],
+  "unit": "ppm",
+  "how": "the same from the unrounded yearly means, rounded to 2 at the end",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise10_by_start": {
+  "value": {
+   "1959": 8.64,
+   "1960": 8.77,
+   "1961": 8.68,
+   "1962": 9.01,
+   "1963": 10.69,
+   "1964": 10.57,
+   "1965": 11.09,
+   "1966": 10.66,
+   "1967": 11.66,
+   "1968": 12.36,
+   "1969": 12.22,
+   "1970": 13.08,
+   "1971": 13.8,
+   "1972": 14.02,
+   "1973": 13.47,
+   "1974": 14.68,
+   "1975": 15.22,
+   "1976": 15.58,
+   "1977": 15.47,
+   "1978": 16.28,
+   "1979": 16.37,
+   "1980": 15.69,
+   "1981": 15.58,
+   "1982": 15.07,
+   "1983": 14.06,
+   "1984": 14.09,
+   "1985": 14.62,
+   "1986": 15.13,
+   "1987": 14.57,
+   "1988": 15.15,
+   "1989": 15.33,
+   "1990": 15.26,
+   "1991": 15.62,
+   "1992": 16.9,
+   "1993": 18.77,
+   "1994": 18.74,
+   "1995": 19.01,
+   "1996": 19.35,
+   "1997": 20.14,
+   "1998": 18.99,
+   "1999": 19.1,
+   "2000": 20.39,
+   "2001": 20.53,
+   "2002": 20.61,
+   "2003": 20.76,
+   "2004": 21.11,
+   "2005": 21.03,
+   "2006": 22.32,
+   "2007": 22.74,
+   "2008": 22.88,
+   "2009": 24.01,
+   "2010": 24.11,
+   "2011": 24.56,
+   "2012": 24.47,
+   "2013": 24.34,
+   "2014": 25.79,
+   "2015": 26.34
+  },
+  "unit": "ppm",
+  "how": "two-decimal yearly mean of y+10 minus that of y, for the 57 start years 1959 to 2015",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise10_starts": {
+  "value": 57,
+  "unit": "start years",
+  "how": "start years with a full year ten years later",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise10_lowest": {
+  "value": [
+   1959,
+   8.64
+  ],
+  "unit": "[start year, ppm]",
+  "how": "the smallest ten-year rise",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise10_highest": {
+  "value": [
+   2015,
+   26.34
+  ],
+  "unit": "[start year, ppm]",
+  "how": "the largest ten-year rise",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise10_differs_from_unrounded": {
+  "value": 11,
+  "unit": "start years",
+  "how": "ten-year rises that differ by 0.01 between the two conventions",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.yearly_mean.1979": {
+  "value": 336.84,
+  "unit": "ppm",
+  "how": "loop mean of the 12 months of 1979",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.yearly_mean.1987": {
+  "value": 349.31,
+  "unit": "ppm",
+  "how": "loop mean of the 12 months of 1987",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.yearly_mean.1991": {
+  "value": 355.7,
+  "unit": "ppm",
+  "how": "loop mean of the 12 months of 1991",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.yearly_mean.1997": {
+  "value": 363.88,
+  "unit": "ppm",
+  "how": "loop mean of the 12 months of 1997",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.yearly_mean.2016": {
+  "value": 404.41,
+  "unit": "ppm",
+  "how": "loop mean of the 12 months of 2016",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise_1987_1997": {
+  "value": 14.57,
+  "unit": "ppm",
+  "how": "two-decimal yearly means, 1997 - 1987",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise_1959_1979": {
+  "value": 20.86,
+  "unit": "ppm",
+  "how": "two-decimal yearly means, 1979 - 1959 (20 years)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise_1959_1960": {
+  "value": 0.93,
+  "unit": "ppm",
+  "how": "two-decimal yearly means, 1960 - 1959 (1 year)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise_2015_2016": {
+  "value": 3.4,
+  "unit": "ppm",
+  "how": "two-decimal yearly means, 2016 - 2015 (RiseStep: years at 1, from at 2015)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.rise_1991_2025": {
+  "value": 71.65,
+  "unit": "ppm",
+  "how": "two-decimal yearly means, 2025 - 1991 (RiseStep: years at 34, from held at 1991)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
  },
  "co2.decade_months": {
   "value": {
@@ -1609,6 +1842,13 @@
   "brief": "ModuleNotFoundError: No module named 'pandas'",
   "agrees": true
  },
+ "py.module_not_found_numpy": {
+  "value": "ModuleNotFoundError: No module named 'numpy'",
+  "unit": "error",
+  "how": "slide 46: `import numpy as np` run with -I -S (no site-packages: an environment without the package)",
+  "source": "local run",
+  "status": "computed"
+ },
  "py.module_not_found_uproot": {
   "value": "ModuleNotFoundError: No module named 'uproot'",
   "unit": "error",
@@ -1708,6 +1948,20 @@
   "status": "computed",
   "brief": 9,
   "agrees": true
+ },
+ "run.traceback_case2": {
+  "value": "Traceback (most recent call last):\n  File \"…/machine_rise.py\", line 2, in <module>\n    import numpy as np\nModuleNotFoundError: No module named 'numpy'",
+  "unit": "text",
+  "how": "the machine's script run in the environment analysis (slide 46), as recorded on the seminar page, section 7; folder cut to …",
+  "source": "lectures/workbook/docs/seminars/seminar_04.md",
+  "status": "recorded"
+ },
+ "run.traceback_case2_line": {
+  "value": 2,
+  "unit": "line number",
+  "how": "the line of machine_rise.py the frame names",
+  "source": "lectures/workbook/docs/seminars/seminar_04.md",
+  "status": "recorded"
  },
  "run.missing_year": {
   "value": "ZeroDivisionError: division by zero",

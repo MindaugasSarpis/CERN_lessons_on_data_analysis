@@ -12,7 +12,9 @@ difference stops the build (_same).
 
 The slide of each figure (brief P4, section 3.7, numbered as the brief):
 co2_record 4, command_starts 11, months_grid and months_grid_years 29 (two
-states of one slide), co2_rate 31, import_places 42, environments 44.
+states of one slide), import_places 42, environments 44. co2_rate was slide
+31 until 22 December 2026, when the demo RiseStep took its place; its SVG
+stays as the static stand-in and is in no deck.
 
 Colours, the same role in every figure of the week: the record and what is
 counted in the accent (C1), a yearly mean as a point in the text colour, a
@@ -130,7 +132,7 @@ def _co2_record():
     style.save(fig, "viz_p04_co2_record")
 
 
-# ---- slide 31 -------------------------------------------------------------------------
+# ---- the static stand-in of slide 31's demo (RiseStep) ---------------------------------
 
 def _co2_rate():
     """The 67 yearly means as points; two right-angled steps, ten years

@@ -39,8 +39,9 @@ rate as a slope); Reproducible Workflows and Tests (pins in
    the room); the mean as total ÷ count; the loop turn by turn (demo); the
    twelve months of 1959; `if`; the mean of `sdev` with and without the
    `if` (demo); a file read line by line; the `#` lines and the header
-   skipped; 825 rows in one list; `//` and `%`; `def`; a rate as difference
-   ÷ time; the machine check.
+   skipped; 825 rows in one list; `//` and `%`; `def`; a ten-year step
+   along the yearly means (demo); a rate as difference ÷ time; the machine
+   check.
 4. **Modules and environments** (slides 37–51): a module and `import`; a
    second script on the same module; a traceback through two files (demo);
    where `import` looks; a package; an environment; activation and `PATH`
@@ -175,11 +176,21 @@ items mixes two years in each piece; `yearly_mean` selects the twelve rows
 of one year instead. `def` names the block and its inputs, `return` hands
 the result back; a year the file lacks ends in `ZeroDivisionError`.
 
+Slide 31 draws the 67 yearly means and a step on them: a run of ten years
+from the mean of a start year, then a riser to the mean ten years later.
+From 1959 the step rises 324.62 − 315.98 = 8.64 ppm, from 1987 363.88 −
+349.31 = 14.57 ppm, from 2015 427.35 − 401.01 = 26.34 ppm. 8.64 and 26.34
+are the smallest and the largest rise among the 57 start years the record
+allows, 1959 to 2015. A wider step rises more: 20 years from 1959 give
+336.84 − 315.98 = 20.86 ppm, less than the ten years from 2015. Two steps
+of different width are compared by the rise over the time it took.
+
 A rate is a difference divided by the time it took. Round numbers first:
 (325 − 316) ppm ÷ 10 years = 0.9 ppm per year. Then (324.62 − 315.98) ÷ 10
 = 0.86 and (427.35 − 401.01) ÷ 10 = 2.63 ppm per year; back through the
 expression, 0.86 × 10 = 8.6 ppm and 2.63 × 10 = 26.3 ppm, the brackets of
-the opening figure. 26.34 ÷ 8.64 = 3.05. Over the whole record: (427.35 −
+the opening figure. 20.86 ÷ 20 = 1.04 ppm per year for the 20 years from
+1959. 26.34 ÷ 8.64 = 3.05. Over the whole record: (427.35 −
 315.98) ÷ 66 = 1.69 ppm per year.
 
 ### The machine check (slides 35–36)

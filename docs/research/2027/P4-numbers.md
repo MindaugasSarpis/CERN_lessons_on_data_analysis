@@ -1,8 +1,8 @@
 # P4 · Python and Environments: the numbers
 
-Checked 2026-12-21. Written by `figures/src/data2027/p4_04_python_and_environments.py` (run with `~/micromamba/envs/figures/bin/python -I`); the same numbers are in `lectures/content/data2027/p4.json`, the demo table in `lectures/content/data2027/p4_co2.json`. Do not edit by hand: rerun the script.
+Checked 2026-12-21. Written by `figures/src/data2027/p4_04_python_and_environments.py` (run with `~/micromamba/envs/figures/bin/python -I`); the same numbers are in `lectures/content/data2027/p4.json`, the demo table in `lectures/content/data2027/p4_co2.json`, the tracebacks of the demo in `lectures/content/data2027/p4_tracebacks.json`. Do not edit by hand: rerun the script.
 
-Status: `computed` = from the cached file or a run of the code in this session's Python; `published` = from the page named, opened today, with the line quoted in the JSON; `UNVERIFIED` = the source did not answer or does not state it (reason in the JSON's `quote`).
+Status: `computed` = from the cached file or a run of the code in this session's Python; `published` = from the page named, opened today, with the line quoted in the JSON; `recorded` = copied by the script from a run written down in the repository (the file named); `UNVERIFIED` = the source did not answer or does not state it (reason in the JSON's `quote`).
 
 ## Data sets
 
@@ -122,10 +122,31 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `co2.trail12.first` | 315.37 (to February 1959) | text | computed | `co2_mm_mlo.csv` | first 12-month trailing mean |
 | `co2.trail12.last` | 429.09 (to November 2026) | text | computed | `co2_mm_mlo.csv` | last 12-month trailing mean |
 | `co2.trail12.min_max` | [315.37, 429.09] | ppm | computed | `co2_mm_mlo.csv` | lowest and highest point of the 12-month line |
+| `co2.zoom2016.months` | [131, 130] | [months, steps] | computed | `co2_mm_mlo.csv` | January 2016 to the last row |
+| `co2.zoom2016.falls.1` | [47, 130] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 1, from January 2016 |
+| `co2.zoom2016.min_max.1` | [401.23, 432.34] | ppm | computed | `co2_mm_mlo.csv` | lowest and highest point of the 1-month line from January 2016, rounded half up |
+| `co2.zoom2016.falls.12` | [0, 130] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 12, from January 2016 |
+| `co2.zoom2016.min_max.12` | [401.23, 429.09] | ppm | computed | `co2_mm_mlo.csv` | lowest and highest point of the 12-month line from January 2016, rounded half up |
 | `co2.divmod_12` | [68, 9] | [rows of 12, left over] | computed | `co2_mm_mlo.csv` | 825 // 12, 825 % 12 |
 | `co2.divmod_check` | True | bool | computed | `co2_mm_mlo.csv` | 68 × 12 + 9 = 825 |
 | `co2.calendar` | 10 + 67 × 12 + 11 = 825 | text | computed | `co2_mm_mlo.csv` | months of 1958, full years, months of 2026 |
-| `co2.rise_six_decades` | [8.64, 12.21, 16.37, 15.33, 19.1, 24.01] | ppm | computed | `co2_mm_mlo.csv` | yearly mean y+10 - y for y = 1959, 1969, ..., 2009 |
+| `co2.rise_six_decades` | [8.64, 12.22, 16.37, 15.33, 19.1, 24.01] | ppm | computed | `co2_mm_mlo.csv` | two-decimal yearly mean of y+10 minus that of y, for y = 1959, 1969, ..., 2009 (slide 56) |
+| `co2.rise_six_decades_unrounded_means` | [8.64, 12.21, 16.37, 15.33, 19.1, 24.01] | ppm | computed | `co2_mm_mlo.csv` | the same from the unrounded yearly means, rounded to 2 at the end |
+| `co2.rise10_by_start` | {"1959": 8.64, "1960": 8.77, "1961": 8.68, "1962": 9.01, "1963": 10.69, "1964": 10.57, "1965": 11.09, "1966": 10.66, "1967": 11.66, "1968": 12.36, "1969": 12.22, "1970": 13.08, "1971": 13.8, "1972": 14.02, "1973": 13.47, "1974": 14.68, "1975": 15.22, "1976"… | ppm | computed | `co2_mm_mlo.csv` | two-decimal yearly mean of y+10 minus that of y, for the 57 start years 1959 to 2015 |
+| `co2.rise10_starts` | 57 | start years | computed | `co2_mm_mlo.csv` | start years with a full year ten years later |
+| `co2.rise10_lowest` | [1959, 8.64] | [start year, ppm] | computed | `co2_mm_mlo.csv` | the smallest ten-year rise |
+| `co2.rise10_highest` | [2015, 26.34] | [start year, ppm] | computed | `co2_mm_mlo.csv` | the largest ten-year rise |
+| `co2.rise10_differs_from_unrounded` | 11 | start years | computed | `co2_mm_mlo.csv` | ten-year rises that differ by 0.01 between the two conventions |
+| `co2.yearly_mean.1979` | 336.84 | ppm | computed | `co2_mm_mlo.csv` | loop mean of the 12 months of 1979 |
+| `co2.yearly_mean.1987` | 349.31 | ppm | computed | `co2_mm_mlo.csv` | loop mean of the 12 months of 1987 |
+| `co2.yearly_mean.1991` | 355.7 | ppm | computed | `co2_mm_mlo.csv` | loop mean of the 12 months of 1991 |
+| `co2.yearly_mean.1997` | 363.88 | ppm | computed | `co2_mm_mlo.csv` | loop mean of the 12 months of 1997 |
+| `co2.yearly_mean.2016` | 404.41 | ppm | computed | `co2_mm_mlo.csv` | loop mean of the 12 months of 2016 |
+| `co2.rise_1987_1997` | 14.57 | ppm | computed | `co2_mm_mlo.csv` | two-decimal yearly means, 1997 - 1987 |
+| `co2.rise_1959_1979` | 20.86 | ppm | computed | `co2_mm_mlo.csv` | two-decimal yearly means, 1979 - 1959 (20 years) |
+| `co2.rise_1959_1960` | 0.93 | ppm | computed | `co2_mm_mlo.csv` | two-decimal yearly means, 1960 - 1959 (1 year) |
+| `co2.rise_2015_2016` | 3.4 | ppm | computed | `co2_mm_mlo.csv` | two-decimal yearly means, 2016 - 2015 (RiseStep: years at 1, from at 2015) |
+| `co2.rise_1991_2025` | 71.65 | ppm | computed | `co2_mm_mlo.csv` | two-decimal yearly means, 2025 - 1991 (RiseStep: years at 34, from held at 1991) |
 | `co2.decade_months` | {"1950s": 22, "1960s": 120, "1970s": 120, "1980s": 120, "1990s": 120, "2000s": 120, "2010s": 120, "2020s": 83} | months | computed | `co2_mm_mlo.csv` | rows per year // 10 * 10 |
 | `co2.decade_months_1950s_2020s` | [22, 83] | months | computed | `co2_mm_mlo.csv` | months in the 1950s and the 2020s |
 | `co2.decade_rise_1950s_1960s` | 4.64 | ppm | computed | `co2_mm_mlo.csv` | mean of the 1960s rows - mean of the 1950s rows |
@@ -157,6 +178,7 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `py.seminar_part1` | ["0.34", "0.33999999999999997"] | output lines | computed | local run | seminar Part 1 step 3 |
 | `py.syntax_missing_colon` | SyntaxError: expected ':' | error | computed | local run | For the Curious 'Three Kinds of Error': a for line without ':' |
 | `py.module_not_found_pandas` | ModuleNotFoundError: No module named 'pandas' | error | computed | local run | slide 46 expected case: `import pandas as pd` run with -I -S (no site-packages: an environment without the package) |
+| `py.module_not_found_numpy` | ModuleNotFoundError: No module named 'numpy' | error | computed | local run | slide 46: `import numpy as np` run with -I -S (no site-packages: an environment without the package) |
 | `py.module_not_found_uproot` | ModuleNotFoundError: No module named 'uproot' | error | computed | local run | slide 46 fallback and quick check 48: `import uproot` with -I -S |
 | `py.uproot_in_figures_env` | not installed | text | computed | local run | whether the canonical figures env has uproot |
 | `run.rise_py` | 825 8.64 26.34 | output | computed | local run | python rise.py in a temp folder with co2.py of brief 2.1 |
@@ -167,6 +189,8 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `run.sdev_dictreader` | ["825 -1.99", "629 0.51"] | output lines | computed | local run | seminar showcase 5 with csv.DictReader on the non-# lines, without and with the if |
 | `run.traceback_case1` | Traceback (most recent call last): ⏎   File "…/rise.py", line 3, in <module> ⏎     rows = co2.read_rows("co2_mm_mlo.csv") ⏎   File "…/co2.py", line 9, in read_rows ⏎     rows.append([int(parts[0]), float(parts[3]), float(parts[6])]) ⏎                  ~~~^^… | text | computed | local run | rise.py with the header test taken out of co2.py (slide 41); folder cut to … |
 | `run.traceback_case1_line` | 9 | line number | computed | local run | line of rows.append in co2.py without the header test |
+| `run.traceback_case2` | Traceback (most recent call last): ⏎   File "…/machine_rise.py", line 2, in <module> ⏎     import numpy as np ⏎ ModuleNotFoundError: No module named 'numpy' | text | recorded | lectures/workbook/docs/seminars/seminar_04.md | the machine's script run in the environment analysis (slide 46), as recorded on the seminar page, section 7; folder cut to … |
+| `run.traceback_case2_line` | 2 | line number | recorded | lectures/workbook/docs/seminars/seminar_04.md | the line of machine_rise.py the frame names |
 | `run.missing_year` | ZeroDivisionError: division by zero | error | computed | local run | co2.yearly_mean(rows, 1950) |
 | `run.s25` | 867 | output | computed | local run | slide 25: lines counted |
 | `run.s25_first_line` | # -------------------------------------------------------------------- | output | computed | local run | slide 25: print(line) of the first line (print adds a blank line) |
@@ -269,6 +293,7 @@ Each number whose value here differs from the brief's (or that could not be chec
 | `co2.trail12.min_max` | [315.37, 429.09] | [315.37, 428.87] | computed |
 | `co2.divmod_12` | [68, 9] | [68, 8] | computed |
 | `co2.calendar` | 10 + 67 × 12 + 11 = 825 | 10 + 67 × 12 + 10 = 824 | computed |
+| `co2.rise_six_decades` | [8.64, 12.22, 16.37, 15.33, 19.1, 24.01] | [8.64, 12.21, 16.37, 15.33, 19.1, 24.01] | the brief subtracted the unrounded means (12.21 from 1969); the deck subtracts the printed two-decimal means, 336.84 − 324.62 = 12.22 (`co2.rise_six_decades_unrounded_means` keeps the other). |
 | `co2.decade_months_1950s_2020s` | [22, 83] | [22, 82] | computed |
 | `co2.decade_rise_2010s_2020s` | 21.13 | 21.04 | computed |
 | `co2.line_first_last_per_decade` | 16.52 | 16.18 | computed |

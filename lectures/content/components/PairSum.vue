@@ -145,7 +145,7 @@ function reset(e) {
   if (e?.detail) e.currentTarget.blur()
 }
 // A native range input: after a drag the focus goes back to the deck, so the
-// arrow keys move the slides again (see SmoothingWindow.vue).
+// arrow keys move the slides again (see edition2026/SmoothingWindow2026.vue).
 function releaseOnPointerUp(e) {
   const el = e.currentTarget
   const fin = () => {
