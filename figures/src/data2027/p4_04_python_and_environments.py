@@ -28,6 +28,9 @@ What it does, in order:
    lectures/content/data2027/p4_tracebacks.json, and
    docs/research/2027/P4-numbers.md.
 
+The slide numbers in `how` are the brief's (P4, 17 December 2026); the deck
+has gained slides since.
+
 Deterministic: no clock is read; two runs on the same cache write
 byte-identical files.
 """
@@ -657,6 +660,22 @@ def co2_numbers(path: Path):
         brief=4.64)
     put("co2.decade_rise_2010s_2020s", r2(dmean[2020] - dmean[2010]), "ppm", "mean of the 2020s rows - mean of the 2010s rows",
         brief=21.04)
+    # why 4.64 is not the rise of ten years: a mean stands in the middle of its months, and the
+    # middles of the 22 months of the 1950s and of the 120 of the 1960s are not 120 months apart
+    put("co2.decade_means_1950s_1960s", [round(dmean[1950], 3), round(dmean[1960], 3)], "ppm",
+        "mean of the months of 1958 and 1959 in the file, and of the 120 months of the 1960s")
+    middle = {}
+    at = 0
+    for d in sorted(dec):
+        middle[d] = at + len(dec[d]) / 2
+        at += len(dec[d])
+    gap = middle[1960] - middle[1950]
+    put("co2.decade_middles_1950s_1960s", int(gap) if gap == int(gap) else gap, "months",
+        "from the middle of the 1950s' months (1 February 1959) to the middle of the 1960s' (1 January 1965)")
+    put("co2.decade_rise_1950s_1960s_per_120", round((dmean[1960] - dmean[1950]) / gap * 120, 1), "ppm per 120 months",
+        "the change of the two means ÷ the months between their middles × 120")
+    put("co2.decade_group_of", {"1958 // 10": 1958 // 10, "1958 // 10 * 10": 1958 // 10 * 10,
+                                "2026 // 10 * 10": 2026 // 10 * 10}, "int", "the machine's line on the first and the last year")
     slope_fl = (last["average"] - first["average"]) / (last["dec"] - first["dec"]) * 10
     put("co2.line_first_last_per_decade", r2(slope_fl), "ppm per decade",
         "(last average - first average) / (last decimal date - first decimal date) × 10", brief=16.18)
@@ -732,6 +751,15 @@ def python_numbers():
                             "print(round(sum(year_1959) / len(year_1959), 2))\n"
                             "print(sum(year_1959) / len(year_1959))"),
         "output lines", "slide 22: rounded, then unrounded", source="local run", brief="315.98\n315.9816666666666")
+    put("py.s22_named", stdout_of("year_1959 = [315.58, 316.49, 316.65, 317.72, 318.29, 318.15,\n"
+                                  "             316.54, 314.80, 313.84, 313.33, 314.81, 315.58]\n"
+                                  "total = sum(year_1959)\ncount = len(year_1959)\nmean = total / count\n"
+                                  "print(round(mean, 2))\nprint(total)\nprint(count)\nprint(mean)").split("\n"),
+        "output lines", "slide 22, one function a line: printed, then total, count and mean unrounded",
+        source="local run")
+    put("py.functions_so_far", stdout_of("print(float('315.71'))\nprint(int('1958'))\nprint('1958,3'.split(','))\n"
+                                         "print(round(315.9817, 2))").split("\n"),
+        "output lines", "the slide 'Functions So Far' (its yearly_mean row: co2.mean_1959_loop_repr)", source="local run")
     put("py.s23_step1", stdout_of('value = -9.99\nprint(value < 0)\nprint(value == -9.99)\nif value < 0:\n'
                                   '    print("a mark")').split("\n"), "output lines", "slide 23 step 1",
         source="local run", brief=["True", "True", "a mark"])
@@ -744,7 +772,12 @@ def python_numbers():
     put("py.s24_with_if", stdout_of(s24), "output", "slide 24, the switch on", source="local run", brief="8 0.33")
     put("py.s24_without_if", stdout_of(s24.replace("    if value < 0:\n        continue\n", "")), "output",
         "slide 24, the switch off", source="local run", brief="12 -3.11")
-    put("py.s29", stdout_of("print(824 // 12, 824 % 12)"), "output", "slide 29", source="local run", brief="68 8")
+    n = NUMBERS["co2.rows"]["value"]
+    s29 = stdout_of(f"print({n} // 12, {n} % 12)")
+    if s29 != " ".join(str(v) for v in NUMBERS["co2.divmod_12"]["value"]):
+        raise SystemExit(f"slide 29 prints {s29}, co2.divmod_12 is {NUMBERS['co2.divmod_12']['value']}")
+    put("py.s29", s29, "output", f"slide 29: print({n} // 12, {n} % 12), the rows counted in the file; "
+        "the same two numbers as co2.divmod_12", source="local run", brief="68 8")
     put("py.mcq3", stdout_of("total = 0.0\ncount = 0\nfor value in [-9.99, 0.31, 0.37]:\n    if value < 0:\n"
                              "        continue\n    total = total + value\n    count = count + 1\n"
                              "print(count, round(total, 2))"), "output", "MCQ 3: count and total", source="local run",
@@ -760,11 +793,11 @@ def python_numbers():
         "For the Curious 'Three Kinds of Error': a for line without ':'", source="local run")
     out, err, rc = run_py("import pandas as pd", flags=("-I", "-S"))
     put("py.module_not_found_pandas", last_line(err), "error",
-        "slide 46 expected case: `import pandas as pd` run with -I -S (no site-packages: an environment "
-        "without the package)", source="local run", brief="ModuleNotFoundError: No module named 'pandas'")
+        "not on a slide: the brief of 17 December expected `import pandas` first; the recorded script imports "
+        "NumPy first (py.module_not_found_numpy). Run with -I -S (no site-packages)", source="local run", brief="ModuleNotFoundError: No module named 'pandas'")
     out, err, rc = run_py("import numpy as np", flags=("-I", "-S"))
     put("py.module_not_found_numpy", last_line(err), "error",
-        "slide 46: `import numpy as np` run with -I -S (no site-packages: an environment without the package)",
+        "slide 46, the first import of the machine's script: `import numpy as np` run with -I -S (no site-packages: an environment without the package)",
         source="local run")
     out, err, rc = run_py("import uproot", flags=("-I", "-S"))
     put("py.module_not_found_uproot", last_line(err), "error",
@@ -1068,6 +1101,21 @@ def published_numbers():
         "_x86_64-microarch-level", "text",
         "the same dry run with uproot added, minus the Python-only list; sizes of the added packages summed",
         source="local run", status="computed")
+    # recorded by hand on 22 December 2026: conda 26.11.0 and Python in a folder laid out as Miniforge lays
+    # out its own (channel conda-forge only), zsh 5.9, linux-64; the folder cut to …
+    REC = "recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64)"
+    put("conda.path_base", ["…/bin", "…/condabin", "/usr/local/bin"], "first lines",
+        "echo $PATH | tr ':' '\\n' in (base)", source=REC, status="recorded")
+    put("conda.path_analysis", ["…/envs/analysis/bin", "…/condabin", "/usr/local/bin"], "first lines",
+        "the same after conda activate analysis: base's bin is replaced, the rest stays", source=REC, status="recorded")
+    put("conda.type_python", ["python is …/bin/python", "python is …/envs/analysis/bin/python"], "output",
+        "type python in (base) and in (analysis)", source=REC, status="recorded")
+    put("conda.machine_imports_adds", 115, "packages",
+        "conda install numpy pandas matplotlib in an environment of Python 3.14 alone: 23 packages before, 138 after; "
+        "numpy 2.5.5, pandas 3.1.2, matplotlib 3.11.2; the three imports then run", source=REC, status="recorded")
+    put("conda.export_from_history", {"before": ["python=3.14"], "after": ["python=3.14", "pandas", "numpy", "matplotlib"]},
+        "dependencies", "conda env export --from-history before and after that install, in the order printed",
+        source=REC, status="recorded")
     put("cern.nanoaod_uproot", "uproot named", "text", "CMS's getting-started page for NanoAOD names uproot",
         source="https://opendata.cern.ch/docs/cms-getting-started-nanoaod", status=P,
         quote="... interpreting ROOT file formats are found in the Scikit-HEP project (particularly uproot and awkward).")
@@ -1212,6 +1260,9 @@ def annotate():
         "which one the deck reads.",
         "uproot on conda-forge and the dry runs: read and run on 21 Dec 2026 (api.anaconda.org; micromamba 2.3.3 "
         "on linux-64, conda-forge only); the counts differ on macOS and Windows.",
+        "Machine check, slide 46: the module is NumPy. The recorded run (seminar page, section 7) stops on line 2, "
+        "`import numpy as np`; pandas and Matplotlib are that script's other imports (lecture page, chat 1). The brief "
+        "had expected pandas before any run was made.",
     ])
 
 

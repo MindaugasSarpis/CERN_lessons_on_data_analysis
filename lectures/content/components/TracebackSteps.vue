@@ -2,7 +2,9 @@
   TracebackSteps — a recorded traceback, read from the last line up by
   clicks: the last line says what went wrong, the frame above it where, the
   frame above that who called it. A clicked frame shows the lines of the file
-  it names, its own line lit.
+  it names, its own line lit. The traceback takes the full width of the slide,
+  in the larger steps of the theme's scale; what the clicks found stands in a
+  row under it, with "reset" at its end.
 
     <TracebackSteps src="p4_tracebacks" case="1" class="fig-fill mt-sm" />
     <TracebackSteps src="p4_tracebacks" case="2" class="fig-fill mt-sm" />
@@ -101,7 +103,7 @@ const blocks = computed(() => {
 
 // the file a clicked frame names: a window of lines around its line
 const hasFiles = computed(() => Object.keys(tb.value?.files ?? {}).length > 0)
-// With a file window the plot needs 70 characters of code and the line numbers (9 px a character): the side column is 11rem.
+// With a file window a line of 66 characters and its number fit the slide's width at 1.18 of the body size.
 const windowLines = computed(() => 2 * props.around + 1)
 const file = computed(() => {
   const f = sel.value?.frame
@@ -126,14 +128,14 @@ const readout = computed(() => parts.value.map((p) => ({
 </script>
 
 <template>
-  <DemoFrame class="tbs" :ready="ready" :side="hasFiles ? '11rem' : '13rem'" instruction="Click the last line, then each frame above it.">
+  <DemoFrame class="tbs" :class="hasFiles ? 'tbs-two' : 'tbs-one'" :ready="ready" instruction="Click the last line, then each frame above it.">
     <template #plot>
       <figure class="demo-plot demo-plot-plain tbs-plot">
         <CodeLines :blocks="blocks" @press="press" />
         <div v-if="hasFiles" class="tbs-file" :style="{ '--tbs-lines': windowLines }">
           <template v-if="file">
-            <div class="tbs-name"><span class="tbs-mono">{{ file.name }}</span>, lines {{ file.first }} to {{ file.last }}</div>
             <CodeLines numbered :blocks="file.blocks" />
+            <div class="tbs-name">{{ file.name }}</div>
           </template>
         </div>
       </figure>
@@ -153,15 +155,28 @@ const readout = computed(() => parts.value.map((p) => ({
 </template>
 
 <style scoped>
-.tbs-plot { display: flex; flex-direction: column; gap: 0.6rem; }
+/* the frame's side column becomes a row under the traceback */
+.tbs :deep(.demo-body) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0.5rem; }
+.tbs :deep(.demo-side) { flex-direction: row; align-items: flex-end; gap: 1.2rem; font-size: var(--card-text); }
+.tbs :deep(.demo-readouts) { order: 1; flex: 1 1 auto; }
+.tbs :deep(.demo-controls) { order: 2; flex: 0 0 auto; }
+.tbs :deep(.demo-btn) { font-size: var(--card-text); }
+.tbs :deep(.demo-readout) { display: flex; gap: 0 1.6rem; padding-top: 0.3rem; }
+.tbs-plot { display: flex; flex-direction: column; gap: 0.5rem; }
 .tbs-plot > :deep(.cl) { flex: 0 0 auto; }
+/* 1.18 and 1.25: the theme's --font-size-lg and --font-size-xl, of the body size */
+.tbs-two { --slidev-code-font-size: calc(var(--card-text) * 1.18); --slidev-code-line-height: 24px; }
+.tbs-one { --slidev-code-font-size: calc(var(--card-text) * 1.25); --slidev-code-line-height: 29px; }
+/* line 9 of co2.py, 70 characters and its number, has to fit the slide's width */
+.tbs-file :deep(.cl) { padding-left: 0.1rem; padding-right: 0; }
+.tbs-file :deep(.cl-gutter) { flex-basis: 1.4rem; padding-right: 0.4rem; }
+.tbs-file :deep(.cl-text) { padding-right: 0; }
 /* the file window keeps its height before a frame is clicked, so nothing moves */
-.tbs-file { flex: 0 0 auto; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; min-height: calc(1.2rem + 0.25rem + var(--tbs-lines) * var(--slidev-code-line-height, 21px) + 0.7rem + 2px); }
-.tbs-name { font-size: 0.85rem; line-height: 1.2rem; color: var(--dim); }
-.tbs-mono { font-family: var(--font-mono); color: var(--fg-2); }
-.tbs-cell { display: flex; flex-direction: column; margin-bottom: 0.4rem; min-width: 0; }
-.tbs-cell-label { color: var(--dim); font-size: 0.85rem; line-height: 1.2; }
-.tbs-cell-value { color: var(--fg); overflow-wrap: anywhere; }
+.tbs-file { position: relative; flex: 0 0 auto; min-width: 0; min-height: calc(var(--tbs-lines) * var(--slidev-code-line-height) + 0.7rem + 2px); }
+.tbs-name { position: absolute; top: 0.35rem; right: 0.7rem; font-family: var(--font-mono); font-size: var(--card-text); line-height: 1.5rem; color: var(--fg-2); }
+.tbs-cell { display: flex; flex-direction: column; min-width: 0; }
+.tbs-cell-label { color: var(--dim); font-size: 0.92em; line-height: 1.2; }
+.tbs-cell-value { color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }
 .tbs-cell-value.tbs-on { color: var(--accent); }
 .tbs-cell-value.tbs-none { color: var(--dim); }
 </style>

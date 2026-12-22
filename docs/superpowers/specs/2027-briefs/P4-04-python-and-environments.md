@@ -843,12 +843,13 @@ L04 "Activation Changes PATH" · 3 min
 **46.** `` # The Machine's **Script** in `analysis`: `ModuleNotFoundError` `` ·
 `class: demo`, `<TracebackSteps case="2">` · NEW · 3 min (two clicks and
 the room's answer)
-- The machine's script of slide 35 run in `analysis`; one frame, line 1;
-  expected last line `ModuleNotFoundError: No module named 'pandas'` (*at
-  build*). If no recorded run imports a package, the case is `import
-  uproot` run in `analysis` before any install: `No module named 'uproot'`
-  (*at build*).
-- Note: **Do:** click the last line (what), then the frame (where: line 1,
+- The machine's script of slide 35 run in `analysis`; one frame, line 2;
+  last line `ModuleNotFoundError: No module named 'numpy'`, as recorded on
+  21 December 2026 (seminar page, section 7). This brief had expected
+  pandas before any run; pandas and Matplotlib are the script's other two
+  imports. On a click: `conda install numpy pandas matplotlib` (115
+  packages on Linux, recorded 22 December 2026).
+- Note: **Do:** click the last line (what), then the frame (where: line 2,
   the `import`). **Ask:** what has to change, the script or the
   environment? **Say:** it ran where the machine wrote it and stops here:
   the script is the same, the environment is not.
@@ -1048,10 +1049,9 @@ Traceback (most recent call last):
 ValueError: invalid literal for int() with base 10: 'year'
 ```
 
-- Case 2, slide 46: the machine's script; expected `File
-  "…/machine_rise.py", line 1`, `import pandas as pd`,
-  `ModuleNotFoundError: No module named 'pandas'` (*at build*; the fallback
-  of slide 46 otherwise).
+- Case 2, slide 46: the machine's script, as recorded: `File
+  "…/machine_rise.py", line 2`, `import numpy as np`,
+  `ModuleNotFoundError: No module named 'numpy'`.
 - Printed: a label per click: "what", "where", "called from".
 - Static stand-in until it is built: the two tracebacks as `<pre>` blocks
   with `v-click` highlights.
@@ -1112,8 +1112,9 @@ family module, `figures/src/python.py`, with the prefix `viz_python_`
   the first prompt, with the date, the tier and whether the tool ran code.
   The slide shows that run.
 - **Expected, to confirm, never shown as a transcript:**
-  1. `import pandas`: runs in the tool's own sandbox, stops in `analysis`
-     with `ModuleNotFoundError` (slide 46).
+  1. An import that `analysis` lacks: runs in the tool's own sandbox, stops
+     in `analysis` with `ModuleNotFoundError` (slide 46). Recorded: `import
+     numpy as np`, line 2.
   2. `pd.read_csv(path)` without `comment="#"`: `ParserError: Error
      tokenizing data. C error: Expected 1 fields in line 8, saw 2`
      (reproduced today, pandas 3.1.1).
@@ -1531,8 +1532,8 @@ proposed, or part of an issue was kept as it was:
   week: "Each of these files can also keep a history of its changes."
 - **19 (CERN).** Two records, not one: record 6004 names a release and a
   container image; record 30522 says its files need no CMSSW, which is the
-  case uproot serves. pandas stays only as the import the machine is
-  expected to write (slide 46).
+  case uproot serves. NumPy stays only as the import the machine's script
+  stops on (slide 46).
 - **24 (seminar minutes).** Part 3 gets the 5 min (50); the split stays
   105/135.
 

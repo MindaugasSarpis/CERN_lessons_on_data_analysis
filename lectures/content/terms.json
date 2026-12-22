@@ -438,7 +438,7 @@
   },
   {
    "term": "function",
-   "meaning": "Steps written once with def and called by name; return hands the result back.",
+   "meaning": "Named steps that take their input in brackets and can hand a result back: len(year_1959) gives 12. def writes a new one.",
    "week": 4
   },
   {

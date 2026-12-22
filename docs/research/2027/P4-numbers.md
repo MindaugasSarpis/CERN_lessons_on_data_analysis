@@ -151,6 +151,10 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `co2.decade_months_1950s_2020s` | [22, 83] | months | computed | `co2_mm_mlo.csv` | months in the 1950s and the 2020s |
 | `co2.decade_rise_1950s_1960s` | 4.64 | ppm | computed | `co2_mm_mlo.csv` | mean of the 1960s rows - mean of the 1950s rows |
 | `co2.decade_rise_2010s_2020s` | 21.13 | ppm | computed | `co2_mm_mlo.csv` | mean of the 2020s rows - mean of the 2010s rows |
+| `co2.decade_means_1950s_1960s` | [315.643, 320.287] | ppm | computed | `co2_mm_mlo.csv` | mean of the months of 1958 and 1959 in the file, and of the 120 months of the 1960s |
+| `co2.decade_middles_1950s_1960s` | 71 | months | computed | `co2_mm_mlo.csv` | from the middle of the 1950s' months (1 February 1959) to the middle of the 1960s' (1 January 1965) |
+| `co2.decade_rise_1950s_1960s_per_120` | 7.8 | ppm per 120 months | computed | `co2_mm_mlo.csv` | the change of the two means ÷ the months between their middles × 120 |
+| `co2.decade_group_of` | {"1958 // 10": 195, "1958 // 10 * 10": 1950, "2026 // 10 * 10": 2020} | int | computed | `co2_mm_mlo.csv` | the machine's line on the first and the last year |
 | `co2.line_first_last_per_decade` | 16.52 | ppm per decade | computed | `co2_mm_mlo.csv` | (last average - first average) / (last decimal date - first decimal date) × 10 |
 | `co2.line_least_squares_per_decade` | 16.73 | ppm per decade | computed | `co2_mm_mlo.csv` | least-squares slope of average on decimal date, all 825 months, × 10 (one straight line through all months) |
 | `co2.bytes_31571` | 33 31 35 2E 37 31 | hex | computed | `co2_mm_mlo.csv` | the six ASCII bytes |
@@ -167,18 +171,20 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `py.s18` | ["0.31", "0.37", "0.24", "0.31", "0.47"] | output lines | computed | local run | slide 18 |
 | `py.s21` | 315.98 | output | computed | local run | slide 21 |
 | `py.s22` | 315.98 ⏎ 315.9816666666666 | output lines | computed | local run | slide 22: rounded, then unrounded |
+| `py.s22_named` | ["315.98", "3791.7799999999997", "12", "315.9816666666666"] | output lines | computed | local run | slide 22, one function a line: printed, then total, count and mean unrounded |
+| `py.functions_so_far` | ["315.71", "1958", "['1958', '3']", "315.98"] | output lines | computed | local run | the slide 'Functions So Far' (its yearly_mean row: co2.mean_1959_loop_repr) |
 | `py.s23_step1` | ["True", "True", "a mark"] | output lines | computed | local run | slide 23 step 1 |
 | `py.s23_step2` | ["0.31", "0.37"] | output lines | computed | local run | slide 23 step 2 |
 | `py.s24_with_if` | 8 0.33 | output | computed | local run | slide 24, the switch on |
 | `py.s24_without_if` | 12 -3.11 | output | computed | local run | slide 24, the switch off |
-| `py.s29` | 68 8 | output | computed | local run | slide 29 |
+| `py.s29` | 68 9 | output | computed | local run | slide 29: print(825 // 12, 825 % 12), the rows counted in the file; the same two numbers as co2.divmod_12 |
 | `py.mcq3` | 2 0.68 | output | computed | local run | MCQ 3: count and total |
 | `py.mcq3_distractor` | -9.31 | output | computed | local run | MCQ 3 distractor −9.31 |
 | `py.mcq4` | 2.63 | output | computed | local run | MCQ 4 answer |
 | `py.seminar_part1` | ["0.34", "0.33999999999999997"] | output lines | computed | local run | seminar Part 1 step 3 |
 | `py.syntax_missing_colon` | SyntaxError: expected ':' | error | computed | local run | For the Curious 'Three Kinds of Error': a for line without ':' |
-| `py.module_not_found_pandas` | ModuleNotFoundError: No module named 'pandas' | error | computed | local run | slide 46 expected case: `import pandas as pd` run with -I -S (no site-packages: an environment without the package) |
-| `py.module_not_found_numpy` | ModuleNotFoundError: No module named 'numpy' | error | computed | local run | slide 46: `import numpy as np` run with -I -S (no site-packages: an environment without the package) |
+| `py.module_not_found_pandas` | ModuleNotFoundError: No module named 'pandas' | error | computed | local run | not on a slide: the brief of 17 December expected `import pandas` first; the recorded script imports NumPy first (py.module_not_found_numpy). Run with -I -S (no site-packages) |
+| `py.module_not_found_numpy` | ModuleNotFoundError: No module named 'numpy' | error | computed | local run | slide 46, the first import of the machine's script: `import numpy as np` run with -I -S (no site-packages: an environment without the package) |
 | `py.module_not_found_uproot` | ModuleNotFoundError: No module named 'uproot' | error | computed | local run | slide 46 fallback and quick check 48: `import uproot` with -I -S |
 | `py.uproot_in_figures_env` | not installed | text | computed | local run | whether the canonical figures env has uproot |
 | `run.rise_py` | 825 8.64 26.34 | output | computed | local run | python rise.py in a temp folder with co2.py of brief 2.1 |
@@ -257,6 +263,11 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `pub.uproot_conda_forge` | 5.7.9 (noarch); depends on python >=3.10, awkward >=2.4.6, cramjam >=2.5.0, python-xxhash, numpy, fsspec !=2026.2.0, packaging, typing_extensions >=4.1.0 | text | published | https://api.anaconda.org/package/conda-forge/uproot | version and dependencies on conda-forge (api.anaconda.org, latest_version and its file's depends) |
 | `conda.python_only_env` | 23 packages, python 3.14.11 and pip 26.3.1 among them | text | computed | local run | micromamba 2.3.3 create --dry-run -c conda-forge --override-channels python=3.14 (linux-64) |
 | `conda.uproot_adds` | 21 packages, 29.5 MB to download (linux-64): uproot 5.7.9, awkward 2.15.1, awkward-cpp, cramjam, fsspec, numpy 2.5.5, packaging, python-xxhash, xxhash, typing_extensions, importlib-metadata, zipp, lazy-importer, libblas, libcblas, liblapack, libopenblas, li… | text | computed | local run | the same dry run with uproot added, minus the Python-only list; sizes of the added packages summed |
+| `conda.path_base` | ["…/bin", "…/condabin", "/usr/local/bin"] | first lines | recorded | recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64) | echo $PATH \| tr ':' '\n' in (base) |
+| `conda.path_analysis` | ["…/envs/analysis/bin", "…/condabin", "/usr/local/bin"] | first lines | recorded | recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64) | the same after conda activate analysis: base's bin is replaced, the rest stays |
+| `conda.type_python` | ["python is …/bin/python", "python is …/envs/analysis/bin/python"] | output | recorded | recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64) | type python in (base) and in (analysis) |
+| `conda.machine_imports_adds` | 115 | packages | recorded | recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64) | conda install numpy pandas matplotlib in an environment of Python 3.14 alone: 23 packages before, 138 after; numpy 2.5.5, pandas 3.1.2, matplotlib 3.11.2; the three imports then run |
+| `conda.export_from_history` | {"before": ["python=3.14"], "after": ["python=3.14", "pandas", "numpy", "matplotlib"]} | dependencies | recorded | recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64) | conda env export --from-history before and after that install, in the order printed |
 | `cern.nanoaod_uproot` | uproot named | text | published | https://opendata.cern.ch/docs/cms-getting-started-nanoaod | CMS's getting-started page for NanoAOD names uproot |
 | `cern.record_6004` | {"title": "/DoubleMuParked/Run2012B-22Jan2013-v1/AOD", "doi": "10.7483/OPENDATA.CMS.YLIC.86ZZ", "events": 29308627, "files": 2279, "bytes": 8650555403090, "licence": "CC0-1.0", "release": "CMSSW_5_3_7_patch5", "analysis_release": "CMSSW_5_3_32", "container"… | record fields | published | https://opendata.cern.ch/api/records/6004 | CMS Open Data record 6004 |
 | `cern.record_30522` | {"title": "/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD", "doi": "10.7483/OPENDATA.CMS.ZQS3.LGLP", "events": 45235604, "files": 29, "bytes": 42213844893, "licence": "CC0-1.0", "release": "CMSSW_10_6_26"} | record fields | published | https://opendata.cern.ch/api/records/30522 | CMS Open Data record 30522 |
@@ -298,6 +309,7 @@ Each number whose value here differs from the brief's (or that could not be chec
 | `co2.decade_rise_2010s_2020s` | 21.13 | 21.04 | computed |
 | `co2.line_first_last_per_decade` | 16.52 | 16.18 | computed |
 | `co2.line_least_squares_per_decade` | 16.73 | 16.0 | computed |
+| `py.s29` | 68 9 | 68 8 | computed |
 | `run.rise_py` | 825 8.64 26.34 | 824 8.64 26.34 | computed |
 | `run.sdev_mean_py` | 629 0.51 | 628 0.51 | computed |
 | `run.sdev_mean_no_if` | 825 -1.99 | 824 -1.99 | computed |
@@ -321,3 +333,4 @@ Each number whose value here differs from the brief's (or that could not be chec
 - The machine check's straight line: "about 16 ppm per decade (first to last row: 16.18)"; the least-squares line through all months is recorded beside it (`co2.line_least_squares_per_decade`).
 - Paths: this script and JSON follow the task (`figures/src/data2027/`, `lectures/content/data2027/p4.json`, `p4_co2.json`), not the brief's `figures/src/p04_data.py` → `public/data/p04_co2.json`; the build decides which one the deck reads.
 - uproot on conda-forge and the dry runs: read and run on 21 Dec 2026 (api.anaconda.org; micromamba 2.3.3 on linux-64, conda-forge only); the counts differ on macOS and Windows.
+- Machine check, slide 46: the module is NumPy. The recorded run (seminar page, section 7) stops on line 2, `import numpy as np`; pandas and Matplotlib are that script's other imports (lecture page, chat 1). The brief had expected pandas before any run was made.

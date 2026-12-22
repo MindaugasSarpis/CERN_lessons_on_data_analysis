@@ -33,24 +33,25 @@ rate as a slope); Reproducible Workflows and Tests (pins in
    without its marks (demo); the 65 536 rows of the old `.xls` format and
    the 15 841 cases left out of England's figures; spreadsheet errors in
    published research.
-3. **A program, grown in steps** (slides 10–36): a typed command starts
+3. **A program, grown in steps** (slides 10–38): a typed command starts
    Python; a name for a value; a list; a number read from a file is text;
    `float()`; `count = count + 1`; `for`; three students run the loop (with
    the room); the mean as total ÷ count; the loop turn by turn (demo); the
    twelve months of 1959; `if`; the mean of `sdev` with and without the
    `if` (demo); a file read line by line; the `#` lines and the header
-   skipped; 825 rows in one list; `//` and `%`; `def`; a ten-year step
-   along the yearly means (demo); a rate as difference ÷ time; the machine
-   check.
-4. **Modules and environments** (slides 37–51): a module and `import`; a
+   skipped; 825 rows in one list; `//` and `%`; the functions used so far;
+   `def`; a ten-year step along the yearly means (demo); a rate as
+   difference ÷ time; the machine check, and the 22 and 83 months of its
+   first and last decade.
+4. **Modules and environments** (slides 39–53): a module and `import`; a
    second script on the same module; a traceback through two files (demo);
    where `import` looks; a package; an environment; activation and `PATH`
    (live); the machine's script in `analysis` (demo); `environment.yml`;
    two CMS Open Data records that name their software; the answer; the
    recap.
-5. **For the Curious** (52–56), **Check Yourself** (57–63), Glossary.
+5. **For the Curious** (54–58), **Check Yourself** (59–65), Glossary.
 
-Five **Quick Check** slides (9, 16, 27, 34, 48) state a task; the answer
+Five **Quick Check** slides (9, 16, 27, 35, 50) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
@@ -60,7 +61,7 @@ No new symbol: each expression is written in words and numbers.
 | Notion | Slides | The number |
 |--|--|--|
 | the accumulating loop and the mean, total ÷ count | 19–22 | 1.70 ÷ 5 = 0.34 ppm; 3791.78 ÷ 12 = 315.98 ppm |
-| a rate, difference ÷ time | 31–34 | 8.64 ÷ 10 = 0.86 and 26.34 ÷ 10 = 2.63 ppm per year |
+| a rate, difference ÷ time | 32–35 | 8.64 ÷ 10 = 0.86 and 26.34 ÷ 10 = 2.63 ppm per year |
 | the remainder (recalled) | 29 | 825 = 68 × 12 + 9 |
 
 ## Lecture notes
@@ -128,14 +129,17 @@ The quick check of slide 9 uses `ndays`: in 1974 four months hold −1 and
 eight add to 189 days; `AVERAGE` gives (189 − 4) ÷ 12 = 15.4 days, a
 number that does not look wrong. Without the marks: 189 ÷ 8 = 23.6 days.
 
-### A program, grown in steps (slides 10–36)
+### A program, grown in steps (slides 10–38)
 
 A typed command starts a program: `python rise.py` makes the shell start
 `python`, which reads the text file `rise.py` from the top and runs it
 line by line; what it prints comes back to the terminal.
 
 A name is put on a value with `=`: the right side is worked out first,
-then the name goes on the result. A list holds values in order; positions
+then the name goes on the result. `print(…)` is the first function: named
+steps that take their input in brackets; `print` writes it to the terminal.
+`len(year_1959)` is a function that also gives a result back, 12, and the
+line goes on with that number in its place. A list holds values in order; positions
 count from 0, so `year_1959[4]` is May, 318.29 ppm. A line read from a file
 is text: `"315.71"` is six characters, stored as the bytes 33 31 35 2E 37
 31. `line.split(",")` is a method, a function that belongs to the text,
@@ -149,8 +153,9 @@ cells:` runs its indented block once for each item. The room runs that
 loop on five values with three roles (slide 19): the reader, `total` and
 `count`; the totals are 0.31, 0.68, 0.92, 1.23, 1.70 and the count 5, so
 the mean is 1.70 ÷ 5 = 0.34 ppm. On the twelve months of 1959 the running
-totals reach 3791.78, and 3791.78 ÷ 12 = 315.98 ppm; `sum` and `len` give
-the same after `round`. Unrounded, the second running total is
+totals reach 3791.78, and 3791.78 ÷ 12 = 315.98 ppm. `total = sum(year_1959)`, `count =
+len(year_1959)`, `mean = total / count` give the same after `round(mean,
+2)`, a function of two inputs: the number and how many decimals to keep. Unrounded, the second running total is
 632.0699999999999 and the mean 315.9816666666667 from the loop,
 315.9816666666666 from `sum`: a float holds the nearest binary fraction,
 and `sum` adds with compensation.
@@ -173,10 +178,16 @@ mean and `sdev`: `825 [1958, 315.71, -9.99] [2026, 429.18, 0.55]`.
 12` and `825 % 12`. By calendar year the record is 10 months of 1958, 67
 full years and 11 months of 2026. A script that cuts the list every twelve
 items mixes two years in each piece; `yearly_mean` selects the twelve rows
-of one year instead. `def` names the block and its inputs, `return` hands
+of one year instead.
+
+A function is known by what goes in and what comes out (slide 30): `len` of
+a list gives 12; `float("315.71")` a number from a text; `int("1958")` a
+whole number; `"1958,3".split(",")` the list `['1958', '3']`; `round(315.9817,
+2)` gives 315.98. The function this question needs takes the rows and a year
+and gives that year's mean; Python does not come with it. `def` names the block and its inputs, `return` hands
 the result back; a year the file lacks ends in `ZeroDivisionError`.
 
-Slide 31 draws the 67 yearly means and a step on them: a run of ten years
+Slide 32 draws the 67 yearly means and a step on them: a run of ten years
 from the mean of a start year, then a riser to the mean ten years later.
 From 1959 the step rises 324.62 − 315.98 = 8.64 ppm, from 1987 363.88 −
 349.31 = 14.57 ppm, from 2015 427.35 − 401.01 = 26.34 ppm. 8.64 and 26.34
@@ -193,7 +204,7 @@ the opening figure. 20.86 ÷ 20 = 1.04 ppm per year for the 20 years from
 1959. 26.34 ÷ 8.64 = 3.05. Over the whole record: (427.35 −
 315.98) ÷ 66 = 1.69 ppm per year.
 
-### The machine check (slides 35–36)
+### The machine check (slides 36–38)
 
 The question as a student types it: "Python for the rise of CO2 per
 decade", with `co2_mm_mlo.csv` attached. Run on 21 December 2026 in three
@@ -239,13 +250,21 @@ yearly means of 1959 (315.98) and 2025 (427.35).
 None read the `#` lines as data (pandas with `comment="#"`, or the lines
 filtered by hand). The machine's numbers are right for what each script
 computed; the scripts chose the decades and the method themselves.
-`// 10 * 10` cuts the record at 1960, 1970, …: the first group holds 22
-months and the last 83, the same kind of error as cutting the list every
-twelve items (slide 29). The check on slide 36: the rows read (825), the
+`// 10 * 10` cuts the record at 1960, 1970, …: 1958 // 10 = 195 and 195 × 10
+= 1950, the group's name. The first group holds 10 + 12 = 22
+months and the last 6 × 12 + 11 = 83, the same kind of error as cutting the list every
+twelve items (slide 29). The check on slide 37: the rows read (825), the
 months in each group (120 for a decade), and one year by hand (3791.78 ÷
 12 = 315.98 ppm for 1959, 5128.19 ÷ 12 = 427.35 ppm for 2025).
 
-### Modules and environments (slides 37–51)
+Why the short group matters (slide 38): the 22 months of the 1950s have the
+mean 315.643 ppm, the 120 of the 1960s 320.287 ppm, a change of 4.64 ppm. A
+mean stands in the middle of its months. The middle of March 1958 to
+December 1959 is 1 February 1959, that of the 1960s 1 January 1965: 71
+months, not the 120 of ten years. 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months;
+by hand, from the yearly mean of 1959 to that of 1969, 8.64 ppm.
+
+### Modules and environments (slides 39–53)
 
 A module is a `.py` file of functions, here `co2.py` with `read_rows` and
 `yearly_mean`; it prints nothing. `import co2` runs it once and gives its
@@ -273,14 +292,26 @@ writes ROOT files without ROOT, is version 5.7.9 on conda-forge and needs
 packages from a channel; Miniforge is an installer for Python and conda,
 set to the channel conda-forge.
 
-An environment is a folder with its own Python and its own packages.
-`conda activate analysis` puts that folder first on `PATH`, the list of
-folders the shell searches for a command; nothing is copied. `type python`
-then shows the environment's `python`. The machine's first script, run in
-`analysis`, stops at its second line with `ModuleNotFoundError: No module
-named 'numpy'`: it ran in the tool's own sandbox, which had NumPy.
+An environment is a folder with its own Python and its own packages. `PATH`
+is the list of folders the shell searches for a program, the first one
+first, written as one text with a `:` between folders; `echo $PATH | tr ':'
+'\n'` prints it a folder a line. In `(base)` it begins with Miniforge's `bin`,
+then `condabin`, then the system's folders such as `/usr/local/bin`. `conda
+activate analysis` puts `envs/analysis/bin` in the place of `bin`; the rest
+of the list stays, and nothing is copied. `type python` then shows the
+environment's `python`. The two lists on slide 47 were recorded on Linux with
+zsh and conda 26.11.0 on 22 December 2026; `…` stands for Miniforge's folder.
+
+The machine's first script, run in `analysis`, stops at its second line with
+`ModuleNotFoundError: No module named 'numpy'`: it ran in the tool's own
+sandbox, which had NumPy. The script stays, the environment changes: it
+imports NumPy, pandas and Matplotlib, and `conda install numpy pandas
+matplotlib` adds the three and what they need, 115 packages on Linux.
+`rise.py` imports only `co2.py`, from its own folder, and runs without them.
+
 `conda env export --from-history > environment.yml` writes down what was
-asked for (here `python=3.14` from conda-forge); after deleting its last
+asked for: `python=3.14` from conda-forge, and after that install also
+`pandas`, `numpy` and `matplotlib`, not the 115. After deleting its last
 line, `prefix:`, `conda env create -f environment.yml` makes the same
 environment on another laptop.
 
@@ -310,17 +341,18 @@ lines are read, the rule for the mark and the Python they ran on.
 
     **Before the lecture:** the environment `analysis` exists on the
     laptop (`conda create -n analysis -c conda-forge python=3.14`), and
-    the terminal starts in `(base)` for slide 45. The recorded output on
-    that slide's click is the fallback; its paths are Homebrew's
-    Miniforge on a Mac, written from its layout and not yet recorded on
-    the lecturer's laptop: check them once. Press one ▶ (slide 18) before
-    the lecture so that the browser's Python is loaded.
+    the terminal starts in `(base)` for slide 47. The recorded output on
+    that slide's two clicks is the fallback; it was recorded on Linux, with
+    the folder of Miniforge cut to `…`. On the lecturer's Mac and in Git
+    Bash the lists are not yet recorded: run the two lines once there.
+    Press one ▶ (slide 18) before the lecture so that the browser's Python
+    is loaded.
 
-    **Answer slide, live:** the two commands of slide 50 may be typed from
+    **Answer slide, live:** the two commands of slide 52 may be typed from
     a folder made by the seminar's steps; the recorded card stays.
 
     **Machine check:** run the student's prompt on the room's own chat
-    tools before the lecture and replace the machine row of slide 35 if
+    tools before the lecture and replace the machine row of slide 36 if
     the answer differs. The same question as a specification, for the
     seminar: "Write a Python script that uses only the standard library,
     for the file co2_mm_mlo.csv. Lines that start with # are comments; the
@@ -331,14 +363,14 @@ lines are read, the rule for the mark and the Python they ran on.
     the number of data rows read and the four yearly means."
 
     **Skip list, in this order:** slide 8 (2.5 min); slide 29 (2 min; the
-    remainder is a recall); the demo to leave out first, slide 41 (3 min;
+    remainder is a recall); the demo to leave out first, slide 43 (3 min;
     the room has met a traceback on slide 26). The machine check and the
     CERN slide stay.
 
     **A Business School block:** the front, Part 1 and slides 10–24 stand
     alone as "a spreadsheet, a script, and reading code value by value"
-    (53 min); slides 42–48 stand alone after slide 11 as "packages and
-    environments" (14.5 min).
+    (53.5 min); slides 44–50 stand alone after slide 11 as "packages and
+    environments" (15.5 min).
 
 ## Check yourself
 
