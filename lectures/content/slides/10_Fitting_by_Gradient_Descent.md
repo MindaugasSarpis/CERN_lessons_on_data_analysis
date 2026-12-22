@@ -1316,7 +1316,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The fall is (number ÷ its ±)²: 1.32² = 1.74. Above 3.84 = 1.96² the term stays. An unneeded term gets there in 1 case of 20.</div>
+<div class="note-text mt-sm">The fall is (number ÷ its ±)²: 1.32² = 1.74. Above 3.84 = 1.96² the term stays; so does 1 unneeded term in 20.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p10_line_and_bend.svg">
 
