@@ -2,8 +2,9 @@
 
 Everything the course needs on a laptop, step by step. The seminars install
 the same things in class (VS Code in [Seminar 1](seminars/seminar_01.md),
-the shell in [Seminar 3](seminars/seminar_03.md), Python in
-[Seminar 4](seminars/seminar_04.md)); this page is for doing it
+the shell and Git in [Seminar 3](seminars/seminar_03.md), Python and VS
+Code's Python extension in [Seminar 4](seminars/seminar_04.md), a GitHub
+account in [Seminar 5](seminars/seminar_05.md)); this page is for doing it
 before, or catching up after.
 
 | Program | What it is for | First used |
@@ -55,19 +56,21 @@ later updates or removes it.
 
 === "macOS"
 
-    The shell is **zsh**, built in. The package manager is **Homebrew**.
+    The shell is **zsh**, built in: `Cmd+Space`, type `Terminal`, `Enter`.
 
-    1. `Cmd+Space`, type `Terminal`, `Enter`.
-    2. Install Homebrew; type the laptop's password when asked (nothing
+    The package manager is **Homebrew**. It is optional: no seminar needs
+    it, and step 3 works without it. To have it for other programs:
+
+    1. Install Homebrew; type the laptop's password when asked (nothing
        shows while typing).
 
         ```text
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
         ```
 
-    3. At the end it prints **Next steps**: copy those lines, paste them,
+    2. At the end it prints **Next steps**: copy those lines, paste them,
        `Enter`.
-    4. Check.
+    3. Check.
 
         ```text
         brew --version
@@ -125,7 +128,7 @@ later updates or removes it.
         sudo apt update
         ```
 
-**Check:** `brew --version`, `winget --version` or `wsl -l -v` answers.
+**Check:** on Windows, `winget --version` or `wsl -l -v` answers; on macOS, a Terminal window is open.
 
 ---
 
@@ -135,22 +138,31 @@ later updates or removes it.
 
     In Terminal:
 
-    1. Git.
+    1. Git, which comes with Apple's command line developer tools.
 
         ```text
-        brew install git
+        git --version
         ```
 
-    2. Miniforge.
+        A version, or an offer to install the tools: press **Install**,
+        agree to the licence, and wait for the window to finish.
+
+    2. Download the Miniforge installer for this Mac.
 
         ```text
-        brew install --cask miniforge
+        curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
         ```
 
-    3. Let zsh find conda, then close Terminal.
+    3. Install it into `~/miniforge3`, without questions.
 
         ```text
-        conda init zsh
+        bash Miniforge3-$(uname)-$(uname -m).sh -b
+        ```
+
+    4. Let zsh find conda, then close Terminal.
+
+        ```text
+        ~/miniforge3/bin/conda init zsh
         ```
 
 === "Windows · Git Bash"
@@ -331,7 +343,7 @@ in the **WSL: Ubuntu** window.
 |--|--|
 | `conda: command not found`, no `(base)` | The `conda init` line of step 3 (macOS, WSL2) or step 4 (Git Bash) did not run. Run it, then a new terminal |
 | `python: command not found`, or Python from Microsoft Store opens (Windows) | **Settings** > **Apps** > **Advanced app settings** > **App execution aliases**: switch off `python.exe` and `python3.exe`. New terminal |
-| macOS: `zsh: command not found: brew` | The **Next steps** lines of Homebrew were not run: step 2.3 |
+| macOS: `zsh: command not found: brew` | Homebrew is optional. If you installed it, its **Next steps** lines were not run: step 2 |
 | Windows: no **Git Bash** in **Select Default Profile** | Git is missing or VS Code was open during the install: step 3, then restart VS Code |
 | Windows: `~/miniforge3/Scripts/conda.exe: No such file or directory` | Miniforge went elsewhere: `ls ~ /c/ProgramData`, find `miniforge3`, use that path |
 | `wsl --install` says virtualisation is off | Switch on **Virtualization** (Intel VT-x or AMD-V) in the laptop's BIOS/UEFI, or use Git Bash instead |

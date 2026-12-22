@@ -14,7 +14,9 @@ line is what comes back; `...` stands for lines left out.
 **If time runs short:** leave out section 8 (status 404 per day); the script of section 9 then makes the count by minute only.
 
 ??? info "Before the session"
-    - **Room:** internet for two downloads per laptop, 20.7 MB and 16.6 MB;
+    - **Room:** internet for two downloads per laptop, 20.7 MB and 16.6 MB,
+      and for Git (section 1; on a Mac without it, Apple's developer tools,
+      a large download that runs in the background);
       about 400 MB of free disk per laptop. Test the address below from the
       room the day before. Each pair needs one chat tool for section 7 and
       Part 3, the one they use.
@@ -66,11 +68,16 @@ The **terminal** is the window; the **shell** is the program in it that reads ea
 
 === "macOS"
 
-    Nothing to install: zsh is built in.
+    zsh is built in. Git, for Seminar 5, comes with Apple's command line
+    developer tools.
 
-    1. Open VS Code, with no folder.
-    2. Command Palette, `Cmd+Shift+P`: `Terminal: Select Default Profile`,
-       **zsh**; then `Terminal: Create New Terminal`.
+    1. Open VS Code, with no folder. Command Palette, `Cmd+Shift+P`:
+       `Terminal: Select Default Profile`, **zsh**; then
+       `Terminal: Create New Terminal`.
+    2. Type `git --version`. A version: Git is there. If macOS offers to
+       install the command line developer tools, press **Install**, agree to
+       the licence and go on with the page: they download in the
+       background, and today does not need them.
 
 === "Windows"
 

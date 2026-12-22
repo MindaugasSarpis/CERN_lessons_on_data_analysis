@@ -25,12 +25,14 @@ the screen.
           (2012), doi:10.7289/V5D21VHZ, with the date of access (6.1 MB).
           It stays in `data/raw` and is not put online.
         - the State Data Agency's mean temperatures (Valstybės duomenų
-          agentūra, Official Statistics Portal, indicator `S2R003`,
-          "Vidutinė temperatūra": eight towns, July, January and the year,
-          1990 and 1995–2023, last updated 21 June 2024). Its values are
-          typed from this page; the source is named in the README. Read the
-          portal's terms of use before the session (not found on
-          21 December 2026).
+          agentūra, indicator `S2R003`, "Vidutinė temperatūra": eight
+          towns, July, January and the year, 1990 and 1995–2023). Licence
+          CC BY 4.0: the table's record on the
+          [Lithuanian Data Portal](https://dataportal.gov.lt/en/datasets/sd000231),
+          under **Distribution information**, read on 22 December 2026. The
+          agency's older Official Statistics Portal is announced to be
+          unavailable from 1 January 2027. The values are typed from this
+          page; the README names the source and the licence.
     - **The numbers** on this page come from the copy of NOAA's file of
       17 December 2026 and from runs on 21 December 2026. NOAA rewrites the
       file; a line number or a count can change.
@@ -212,8 +214,9 @@ A file is bytes plus a rule kept elsewhere; a chat's answer is checked against b
     Report the days used, the days left out, and the code.
     ```
 
-    What a chat that runs Python answered on 21 December 2026, three new
-    chats for each prompt (your chat's words differ):
+    What Claude, told to answer as a chat assistant that runs Python,
+    answered on 21 December 2026, three new sessions for each prompt
+    ([how the runs were made](../checks.md#runs); your chat's words differ):
 
     ```text
     As asked:            24.7 °C, 26 of 31 days, the blank 3, 9, 10, 14, 30 July left out (three of three);
@@ -233,7 +236,7 @@ A file is bytes plus a rule kept elsewhere; a chat's answer is checked against b
 
     ## Mean maximum of July 2025, Vilnius
 
-    - Tool: a chat assistant that runs Python, the file attached, 21 December 2026.
+    - Tool: Claude, told to answer as a chat assistant that runs Python; the file given; 21 December 2026.
     - Predicted: 20 to 30 °C; the five blank days left out.
     - Verified: the days used, 26 of 31; the quality flags at the second place, 0 of 26. Answer 24.7 °C.
     - Validated: 24.7 °C lies in the predicted range; the 5 days not measured can move the mean to 23.5 or 25.3 °C.
@@ -246,7 +249,7 @@ A file is bytes plus a rule kept elsewhere; a chat's answer is checked against b
 ??? note "Answer"
     Both gave 24.7 °C here; the second says how. First check the count of
     days (26 of 31: the blanks were left out, not counted as 0, which gives
-    20.7 °C), then the place where the quality flag was read. One chat read
+    20.7 °C), then the place where the quality flag was read. One run read
     it from the first place, which is empty for every `TMAX` of this file:
     the right "no flags" by the wrong rule.
 
@@ -358,8 +361,8 @@ A file written by a Lithuanian spreadsheet uses `;` between fields and a decimal
 
     | | `LH000026730.csv` | `vilnius_july_sda.csv` |
     |--|--|--|
-    | Source | [NOAA NCEI, GHCN-Daily](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv) | State Data Agency, indicator `S2R003`, typed from it |
-    | Licence or terms | none named; cite Menne et al. (2012), doi:10.7289/V5D21VHZ | the source named |
+    | Source | [NOAA NCEI, GHCN-Daily](https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv) | [State Data Agency](https://dataportal.gov.lt/en/datasets/sd000231), indicator `S2R003`, typed from it |
+    | Licence or terms | none named; cite Menne et al. (2012), doi:10.7289/V5D21VHZ | CC BY 4.0; credit the State Data Agency |
     | Fetched | (today's date) | (today's date) |
     | Unit | `TMAX`, `TAVG`: tenths of °C | °C |
     | Unknown is written | an empty field | – |
@@ -413,8 +416,7 @@ A file written by a Lithuanian spreadsheet uses `;` between fields and a decimal
 <!-- 1:00 · 45 min -->
 
 The State Data Agency publishes one mean temperature per July for Vilnius
-(Official Statistics Portal, indicator `S2R003`; the values are folded
-below). NOAA's daily record (`data/raw/LH000026730.csv`) has a daily mean,
+(indicator `S2R003`; the values are folded below). NOAA's daily record (`data/raw/LH000026730.csv`) has a daily mean,
 `TAVG`, for every day of those Julys. Each pair takes one year from the
 lecturer. Work in pairs, with any tools, an LLM too: the work is the
 reasoning and the checks.

@@ -244,7 +244,7 @@ slide "The Sum of the PT Column as a Loop" does.
 
 <!-- 0:25 · 12 min -->
 
-The lecture asked a chat tool to make this sum faster with processes. Here the room asks, and times the answer on the same laptop.
+The lecture asked a machine to make this sum faster with processes. Here the room asks a chat tool, and times the answer on the same laptop.
 
 1. Open a new chat. Attach `D0_KPi.csv`, paste `sum_pt.py`, and type the
    question as a student types it:
@@ -312,8 +312,10 @@ one process:   0.585 ms, sum 315863189.718998
 four processes: 18.975 ms, sum 315863189.7190018
 ```
 
-The reference: the first prompt, run on 22 December 2026 in three new chats
-of a tool that runs Python. All three ran code, and none offered processes
+The reference: the first prompt, run on 22 December 2026 in three new
+sessions of Claude, told to answer as a chat assistant that runs Python;
+run 3 a smaller model than runs 1 and 2
+([how the runs were made](../checks.md#runs)). All three ran code, and none offered processes
 as faster.
 
 | Run | The loop | A pool of processes on the sum | What it proposed |

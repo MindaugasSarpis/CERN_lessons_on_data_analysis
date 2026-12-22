@@ -118,9 +118,15 @@ The old `.xls` format numbers its rows with 16 bits: 2¹⁶ = 65 536 rows.
 
 Ziemann, Eren and El-Osta (Genome Biology 17, 2016, 177) found gene names
 turned into dates, `SEPT2` into `2-Sep`, in 704 of 3597 papers with gene
-lists. In 2020 the HUGO Gene Nomenclature Committee renamed human genes so
-that spreadsheets would not read them as dates (27 by press reports; not
-checked against HGNC's own paper). Herndon, Ash and Pollin (PERI working
+lists. Between April and October 2019 the HUGO Gene Nomenclature Committee
+(HGNC) renamed 27 human genes so that spreadsheets would not read them as
+dates: `SEPT2` is now `SEPTIN2`, `MARCH1` is `MARCHF1`. The dates are those
+of HGNC's database. The number is the one its coordinator gave The Verge
+(6 August 2020, "some 27 genes"); the database gives the same count for
+`SEPT1`–`SEPT12`, `SEPT14`, `MARCH1`–`MARCH11`, `MARC1`, `MARC2` and `DEC1`,
+without the pseudogene `SEPT13`. The rule is in HGNC's guidelines (Bruford
+and others, Nature Genetics 52, 2020, 754–758), which give no number.
+Herndon, Ash and Pollin (PERI working
 paper 322, 2013) found that Reinhart and Rogoff's 2010 spreadsheet averaged
 rows 30 to 44 instead of 30 to 49; with two other problems corrected, the
 growth of countries with debt above 90% of GDP is 2.2% a year, not −0.1%.
@@ -212,17 +218,19 @@ months, not 22 or 83) and what a rise is (the difference of two yearly
 means, 8.64 ppm, or a line fitted inside ten years, 8.1 ppm).
 
 The question as a student types it: "Python for the rise of CO2 per
-decade", with `co2_mm_mlo.csv` attached. Run on 21 December 2026 in three
-new chats of an assistant that runs Python. All three ran code and read
+decade", with `co2_mm_mlo.csv` given. Run on 21 December 2026 in three
+new sessions of Claude, told to answer as a chat assistant that may run
+Python, run 3 with a smaller model than runs 1 and 2
+([how the runs were made](../checks.md#runs)). All three ran code and read
 825 rows.
 
-| Chat | Imports | What it led with | Decades | Hand numbers |
+| Run | Imports | What it led with | Decades | Hand numbers |
 |--|--|--|--|--|
 | 1 | NumPy, pandas, Matplotlib | a line fitted to `deseasonalized` inside each calendar decade: 8.10 ppm per decade (1960s) to 26.15 (2020s, 83 months); and the change of the decade means, 4.64 for the 1960s | `(df.year // 10) * 10`: 22 months in the 1950s, 83 in the 2020s | 2015 → 2025: 26.34; 1960 → 1970: 8.77 |
 | 2 | NumPy, pandas, Matplotlib | the same fits, 8.10 and 26.15; the decade means' change, 4.6 and 21.1 | `(d["year"] // 10) * 10`: 22 and 83 months | 8.64 and 26.34 printed as a "rolling check" |
 | 3 | NumPy, `csv` | one line through all 825 months of `deseasonalized`: 16.74 ppm per decade ("about 17"); per-decade fits 8.10 to 26.15 | 1960s to 2020s, the 2020s of 83 months | yearly means 1959 = 315.98, 2025 = 427.35 |
 
-Chat 1, in full: "CO2 at Mauna Loa rose by about 8–9 ppm in the 1960s and
+Run 1, in full: "CO2 at Mauna Loa rose by about 8–9 ppm in the 1960s and
 about 24–26 ppm per decade in the 2010s and 2020s. The rise per decade has
 roughly tripled since 1958." It kept the 196 interpolated months (the
 `average` column has no marks), printed a table per calendar decade
@@ -233,7 +241,7 @@ of the decade mean) and the change of the yearly mean over 1960 → 1970,
 the 2020s stop at November 2026; the decade means' change runs lower than
 the slope.
 
-Chat 2, in full: "CO2 at Mauna Loa rose about 8 ppm per decade in the
+Run 2, in full: "CO2 at Mauna Loa rose about 8 ppm per decade in the
 1960s and about 26 ppm per decade in the 2020s so far. The rise per decade
 has roughly tripled since the 1960s." Its table: 1950s 22 months, slope
 8.78; 1960s 8.10; 1970s 12.38; 1980s 16.06; 1990s 15.75; 2000s 20.39;
@@ -243,7 +251,7 @@ starting 1959: 8.64 ppm; starting 2015: 26.34 ppm", with the yearly means
 315.98 and 427.35. It warned that the 1950s and the 2020s are partial
 decades.
 
-Chat 3, in full: "CO2 has risen about 17 ppm per decade on average since
+Run 3, in full: "CO2 has risen about 17 ppm per decade on average since
 1958 (linear fit of the deseasonalized monthly series). The rate has
 grown: about 8 ppm/decade in the 1960s, about 16 in the 1980s, about 24 in
 the 2010s and about 26 in the 2020s so far." It added the change of the
@@ -267,7 +275,7 @@ mean 315.643 ppm, the 120 of the 1960s 320.287 ppm, a change of 4.64 ppm. A
 mean stands in the middle of its months. The middle of March 1958 to
 December 1959 is 1 February 1959, 22 ÷ 2 = 11 months before the end of
 1959; that of the 1960s is 1 January 1965, 120 ÷ 2 = 60 months after it:
-11 + 60 = 71 months, not the 120 of ten years. Chats 1 and 2 gave this
+11 + 60 = 71 months, not the 120 of ten years. Runs 1 and 2 gave this
 change, 4.64 and 4.6 ppm, as the change of the decade means. 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months;
 by hand, from the yearly mean of 1959 to that of 1969, 8.64 ppm.
 
@@ -311,8 +319,8 @@ zsh and conda 26.11.0 on 22 December 2026; `…` stands for Miniforge's folder.
 In Git Bash the environment's folder is `…/envs/analysis`, without `bin`.
 
 The machine's first script, run in `analysis`, stops at its second line with
-`ModuleNotFoundError: No module named 'numpy'`: it ran in the tool's own
-sandbox, which had NumPy. The script stays, the environment changes: it
+`ModuleNotFoundError: No module named 'numpy'`: it ran in the
+Python that session was given, which had NumPy. The script stays, the environment changes: it
 imports NumPy, pandas and Matplotlib, and `conda install numpy pandas
 matplotlib` adds the three and what they need, 115 packages on Linux.
 `rise.py` imports only `co2.py`, from its own folder, and runs without them.
@@ -360,7 +368,9 @@ lines are read, the rule for the mark and the Python they ran on.
     a folder made by the seminar's steps; the recorded card stays.
 
     **Machine check:** run the student's prompt on the room's own chat
-    tools before the lecture and replace the machine row of slide 36 if
+    tools before the lecture (the recorded runs used no chat
+    product, and another tool may answer otherwise)
+    and replace the machine row of slide 36 if
     the answer differs. The same question as a specification, for the
     seminar: "Write a Python script that uses only the standard library,
     for the file co2_mm_mlo.csv. Lines that start with # are comments; the

@@ -278,8 +278,9 @@ The lecture's prompt, then the line that checks the answer.
     ```
 
 **Notice:** the list itself holds 8 bytes of address for each number; each
-number is a separate object of 24 bytes. On 21 December 2026 three chats
-all answered 3.0 MB for a list and 0.73 MB for an array.
+number is a separate object of 24 bytes. On 21 December 2026 three
+sessions of Claude, told to answer as a chat assistant
+([how the runs were made](../checks.md#runs)), all answered 3.0 MB for a list and 0.73 MB for an array.
 
 **Ask the room:** what would you add to the prompt so that the answer is
 the one you need?

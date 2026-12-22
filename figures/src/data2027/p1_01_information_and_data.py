@@ -368,7 +368,7 @@ def vilnius() -> dict:
                           "TMIN": r[col["TMIN"]], "TAVG": r[col["TAVG"]],
                           "TMAX_degC": int(r[col["TMAX"]]) / 10, "TMIN_degC": int(r[col["TMIN"]]) / 10, "TAVG_degC": int(r[col["TAVG"]]) / 10})
     put("vilnius.tmax.x_rows", xrows, "", "rows whose TMAX quality flag is X, fields verbatim", src)
-    # One question on this file in three chats of 21 December 2026 ("Plot the distribution of
+    # One question on this file in three runs of 21 December 2026 ("Plot the distribution of
     # the daily maximum temperature."): the maxima each kept, by the rule each reported.
     pairs = [(ival(r, "TMAX"), ival(r, "TMIN"), r[col["TMAX_ATTRIBUTES"]].split(",")[1]) for r in data if r[col["TMAX"]] != ""]
     put("llm.three_chats_maxima_kept", {
@@ -376,7 +376,7 @@ def vilnius() -> dict:
         "below the day's minimum, or outside -40 to 40 °C, left out": sum(
             1 for hi_, lo_, _ in pairs if -400 <= hi_ <= 400 and not (lo_ is not None and hi_ < lo_)),
         "the two values flagged X left out": sum(1 for _, _, f in pairs if f != "X")},
-        "maxima", "the values kept under each chat's rule, recounted here; the answers are on the workbook page of the histogram lecture", src)
+        "maxima", "the values kept under each run's rule, recounted here; the answers are on the workbook page of the histogram lecture", src)
     assert sorted(NUM["llm.three_chats_maxima_kept"]["value"].values()) == [42439, 42661, 42717]
 
     # TAVG over the record

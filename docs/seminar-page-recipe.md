@@ -290,7 +290,7 @@ The idea in one sentence.
   a student's project:
 
     ```text
-    - Tool: a chat assistant that runs Python, the file attached, 21 December 2026.
+    - Tool: Claude, told to answer as a chat assistant that runs Python; the file given; 21 December 2026.
     - Predicted: 20 to 30 °C; the five blank days left out.
     - Verified: the days used, 26 of 31; the quality flags at the second place, 0 of 26. Answer 24.7 °C.
     - Validated: 24.7 °C lies in the predicted range; the 5 days not measured can move the mean to 23.5 or 25.3 °C.

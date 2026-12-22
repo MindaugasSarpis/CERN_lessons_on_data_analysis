@@ -1261,7 +1261,7 @@ def annotate():
         "uproot on conda-forge and the dry runs: read and run on 21 Dec 2026 (api.anaconda.org; micromamba 2.3.3 "
         "on linux-64, conda-forge only); the counts differ on macOS and Windows.",
         "Machine check, slide 46: the module is NumPy. The recorded run (seminar page, section 7) stops on line 2, "
-        "`import numpy as np`; pandas and Matplotlib are that script's other imports (lecture page, chat 1). The brief "
+        "`import numpy as np`; pandas and Matplotlib are that script's other imports (lecture page, run 1). The brief "
         "had expected pandas before any run was made.",
     ])
 

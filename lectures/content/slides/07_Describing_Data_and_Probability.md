@@ -662,16 +662,16 @@ hideInToc: true
 # The Mean Bill Length, by Hand and by **Machine**
 
 <MachineCheck
-  asked="What is the mean bill length? (penguins.csv attached)"
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  asked="What is the mean bill length? (penguins.csv given)"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
   hand="15 021.3 mm ÷ 342 = 43.92 mm; 342 of 344 values, 2 NA left out"
-  machine="43.92 mm in all three chats; each said 2 rows are NA and the mean is over 342"
+  machine="43.92 mm in all three runs; each said 2 rows are NA and the mean is over 342"
 />
 
 <!--
-**Say:** the number may be right. The count says which mean it is. Here all three chats read the file, left the 2 NA out and said so.
+**Say:** the number may be right. The count says which mean it is. Here all three runs read the file, left the 2 NA out and said so.
 **If asked:** the same question as a specification (344 rows, NA is missing, the mean over the rows with a value, the counts, the code) gave the same 43.92 mm, 342 used, 2 left out, with a script of eleven lines.
 (~3.5 min)
 -->
@@ -698,7 +698,7 @@ hideInToc: true
 <div class="note-text mt-sm">A mean is reported with its count and its treatment of missing values.</div>
 
 <!--
-**Say:** each line is one decision in a script; a machine's answer is one of these lines. The three chats took the first; a script that drops every row with any NA takes the third without a word.
+**Say:** each line is one decision in a script; a machine's answer is one of these lines. The three runs took the first; a script that drops every row with any NA takes the third without a word.
 **If asked:** filling the 2 with their species' means gives 43.92 mm again and makes s smaller.
 (~2.5 min)
 -->

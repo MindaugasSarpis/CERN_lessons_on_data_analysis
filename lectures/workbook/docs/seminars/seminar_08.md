@@ -194,7 +194,9 @@ the reference 299 734.5 km/s, in standard errors.
 ```
 
 The reference: the first prompt, run on 22 December 2026 in three new
-chats of a tool that runs Python. All three ran code.
+sessions of Claude, told to answer as a chat assistant that runs Python;
+run 3 a smaller model than runs 1 and 2
+([how the runs were made](../checks.md#runs)). All three ran code.
 
 | Run | Result | The blocks | Compared with |
 |--|--|--|--|

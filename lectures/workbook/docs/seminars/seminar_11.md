@@ -691,7 +691,9 @@ A machine's claim that something is reproducible is checked the way the lecture 
 
 **Ask the room:** which line of its answer would you check first, and how?
 
-??? note "Recorded run, 22 December 2026 (a coding agent with file and shell access, one try)"
+??? note "Recorded run, 22 December 2026 (Claude, started by a coding tool, with file and shell access; one session)"
+    How the session was started: [how the runs were made](../checks.md#runs).
+
     **What it said:** it added `run.sh` (the one command), `README.md`,
     `.gitignore` (`.snakemake/`, `__pycache__/`), `data/raw.sha256` (the
     fingerprint of each of the 8 raw files), `scripts/checksums.py` and
@@ -1088,7 +1090,8 @@ pair runs `snakemake -n` in its fresh clone on the projector.
 ??? note "Answer"
     The `Snakefile`, `scripts/` and the pinned `environment.yml`, in a
     repository you can clone: with them, one `snakemake -c 4` downloads the
-    data and makes every result again, the tests included.
+    data and makes the yearly means, the fits, the table, the figures and
+    the test result again.
 
 ---
 

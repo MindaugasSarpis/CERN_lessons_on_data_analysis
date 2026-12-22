@@ -95,8 +95,10 @@ in that time the turning mirror moved on by a small angle, read on a
 micrometer. Each of the 100 values is one "set" of ten readings ("This
 was repeated till ten observations were taken, when the mirror was
 stopped, temperature noted, and beats counted. This was called a set of
-observations."). His report is dated Washington, 20 February 1880; the
-text and table are on Project Gutenberg (ebook 11753). `morley.csv`,
+observations."). His report is part III of the Astronomical Papers of the
+American Ephemeris and Nautical Almanac, vol. 1 (1882), pp. 109–145, with a
+note by Simon Newcomb dated 20 February 1880; the text and table are on
+Project Gutenberg (ebook 11753). `morley.csv`,
 R's copy, has the columns `Expt`, `Run` and `Speed`, the speed in km/s
 minus 299 000; its 100 values equal, row by row, the column "Velocity of
 light in air" of Michelson's table. The file does not say that the
@@ -105,7 +107,8 @@ speeds are in air.
 The `Expt` column numbers five blocks of 20 runs in a row. They are not
 five experiments of Michelson's: S. M. Stigler divided the 100
 measurements, in time order, into five sets of 20 for a paper of 1977
-(HistData's help page). Two block boundaries fall between two sets of the
+(HistData's help page). R's help page for `morley` does call them "five
+experiments"; Michelson's table has no such division. Two block boundaries fall between two sets of the
 same day (13 and 17 June).
 
 The file holds speeds in air, so it is compared with the speed of light in
@@ -113,8 +116,10 @@ air, reached by three routes. (1) 299 734.5 km/s is what R's MASS and
 HistData packages give with the same data: "The currently accepted value, on
 this scale of measurement, is 734.5" (MASS); "arrived at by taking the
 'true' speed of light in a vacuum to be 299,792.5 km/sec, and adjusting for
-the velocity in air" (HistData). How it was derived is in none of the
-sources read for this lecture. (2) *c* divided by 1.00027, how many times
+the velocity in air" (HistData). The DASL data library reports that
+S. M. Stigler (1977) reached it by applying the corrections used by
+Michelson; the steps are in none of the sources read for this lecture, and
+Stigler's paper itself was not read. (2) *c* divided by 1.00027, how many times
 slower light travels in air at 24.7 °C, the mean temperature of Michelson's
 table (76.4 °F; Ciddor's formula, green light), is 299 712 km/s. Michelson's
 own step between air and vacuum was 80 km/s, and *c* − 80 is 299 712.5: the
@@ -320,8 +325,10 @@ reference on the file's own scale, in air.
 
 The question as a student types it: "Here is `morley.csv`, Michelson's
 measurements of the speed of light. What is the speed of light from these
-100 measurements, with its uncertainty?", with `morley.csv` attached. Run
-on 22 December 2026 in three new chats of an assistant that runs Python.
+100 measurements, with its uncertainty?", with `morley.csv` given. Run
+on 22 December 2026 in three new sessions of Claude, told to answer as a
+chat assistant that may run Python, run 3 with a smaller model than runs 1
+and 2 ([how the runs were made](../checks.md#runs)).
 All three ran code. The expected failure, a bare ± 8 read as the whole
 uncertainty, did not happen: all three found the blocks' scatter and gave
 ± 15 as the more honest ±. All three called the blocks "5 experiments",
@@ -555,7 +562,8 @@ the same decimal place, its unit and how the ± was found: 299 852.4 ±
     Gaussian is needed for z; slides 19–20 (rate, nudge) can be left out.
 
     **Before the lecture:** run the student's prompt on the room's own
-    chat tools with `morley.csv` attached, and replace the machine rows of
+    chat tools with `morley.csv` attached (the recorded runs used no chat
+    product, and another tool may answer otherwise), and replace the machine rows of
     slides 37 and 45 if the answer differs. Open pdgLive, H, mass, and
     check that the 2015 entry (slide 54) is still listed with both parts.
 
@@ -569,3 +577,13 @@ the same decimal place, its unit and how the ± was found: 299 852.4 ±
 6. 95.4%.
 7. 4.00 ± 0.20 per s.
 8. 400: four times the runs, half the ±.
+
+## Paired seminar
+
+[Seminar 8 · NumPy](../seminars/seminar_08.md): the mean of Michelson's 100
+runs and its ±, and the same asked of a chat tool live; the five blocks of
+20 runs as the rows of an array; the ± checked by the bootstrap; the 1910
+counts beside simulated ones; a ± carried through a formula by a nudge and
+by simulation; then a problem: what passage time did Newcomb measure, with
+its ±, and does it agree with the reference? It ends with one mean and its ±
+in each student's project.

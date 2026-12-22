@@ -1,46 +1,62 @@
 # Workbook
 
 Notes for **Best Research and Data Analysis Practices from CERN**, autumn
-2026: nine lectures, given from 8 September to 8 December, then two sessions
-of project presentations. The lectures are Slidev decks; this workbook holds
-a page of notes for each lecture and the pages of the hands-on seminars,
-one with every lecture from the second on. Seminar 9 (Snakemake) was not
-held in class; its page is here as written.
+2027: fourteen weeks, each with a lecture and its seminar, then two weeks of
+project presentations. The lectures are Slidev decks; this workbook holds a
+page of notes for each lecture and the page of each hands-on seminar.
+Seminar N goes with Lecture N.
 
-## This week: 15 December
+## This week: one lecture and its seminar
 
 | | Page |
 |--|--|
-| Presentations | Project presentations on 15 December and 22 December 2026, in the order agreed in class |
+| Lecture | The page with the week's number, under [Lecture notes](#lecture-notes) |
+| Seminar | The page with the same number, in the table of the [Overview](seminars/overview.md#questions) |
 
 ## Setup
 
 [Setup](setup.md): VS Code, the shell, Git, Python (Miniforge) and a GitHub
 account, on macOS and on Windows (Git Bash, or WSL2 if you prefer Linux).
+The seminars install the same programs in class: VS Code in Seminar 1, Git
+in Seminar 3 (on Windows with Git Bash), Miniforge and the Python extension
+of VS Code in Seminar 4, a GitHub account in Seminar 5.
 
 ## Hands-on seminars
 
-Every lecture from week 2 on has a paired seminar. They share the daily
-record of the Vilnius weather station since 1881 and other open data sets,
-fetched from their public addresses, and add one tool a week: one question
-per session, in zsh on macOS and Git Bash on Windows. Students' semester projects are separate and entirely
-their own choice. Start here:
+Each seminar has one question and works on open data in class: the
+daily record of the Vilnius weather station since 1881, a web server's log,
+CO₂ and sea ice, particle collisions recorded at CERN, and others. The data
+are typed from the page or fetched from a public address, in a new folder;
+no file is handed out. A student's semester project is separate, on a
+question and data of their own choice. Start here:
 
-- **[Overview](seminars/overview.md)**: the project, the files, and what each
-  session asks.
+- **[Overview](seminars/overview.md)**: the fourteen questions, the conda
+  environments, the check log `AI_USE.md`, and which seminars have a step
+  for the project.
 
 The seminar pages are in the **Seminars** section of the navigation.
 
 ## Lecture notes
 
-1. [Orientation & Motivation](lectures/lecture_1.md)
-2. [Introduction to Data](lectures/lecture_2.md)
-3. [How Computers Work](lectures/lecture_3.md)
-4. [Command Line & File Handling](lectures/lecture_4.md)
-5. [Python Foundations](lectures/lecture_5.md)
-6. [Version Control with Git](lectures/lecture_6.md)
-7. [Data Visualisation](lectures/lecture_6.md)
-8. [Data Quality and Uncertainty](lectures/lecture_8.md)
-9. [Hardware, Fitting, Reproducibility](lectures/lecture_9.md)
+1. [Information and Data](lectures/lecture_1.md)
+2. [Inside a Computer](lectures/lecture_2.md)
+3. [The Command Line](lectures/lecture_3.md)
+4. [Python and Environments](lectures/lecture_4.md)
+5. [Git and GitHub, Alone and Together](lectures/lecture_5.md)
+6. [Data Visualisation](lectures/lecture_6.md)
+7. [Describing Data and Probability](lectures/lecture_7.md)
+8. [Uncertainty of a Measurement](lectures/lecture_8.md)
+9. [Fitting by Gradient Descent](lectures/lecture_9.md)
+10. [A Signal on a Background, and How a Collaboration Checks It](lectures/lecture_10.md)
+11. [Reproducible Workflows and Tests](lectures/lecture_11.md)
+12. [Algorithms and Data Structures](lectures/lecture_12.md)
+13. [From a Laptop to the Grid](lectures/lecture_13.md)
+14. [Machine Learning: from a Threshold to a Language Model](lectures/lecture_14.md)
 
-The last two sessions, 15 and 22 December, are the project presentations.
+Weeks 15 and 16 are the project presentations; what is handed in and how it
+is graded is in the notes of [Lecture 1](lectures/lecture_1.md).
+
+Three pages cover all the lectures: the [Glossary](glossary.md) of their
+words, the [Symbols](symbols.md) they write, and the
+[Course map of the checks](checks.md), where one question per lecture is put to
+a language model and its answer checked.

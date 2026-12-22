@@ -283,12 +283,14 @@ that share one memory.
 By kind ([Course map of the checks](../checks.md)): verification, a
 stopwatch on one machine and the two sums compared; validation, whether
 the sum was the part to make faster: reading the file takes 93 to 96% of
-the run, which all three chats said unasked.
+the run, which all three runs said unasked.
 
 The question as a student types it: the loop pasted with the line that
 reads the column, then "Make this sum faster with multiprocessing.", with
-`D0_KPi.csv` attached. Run on 22 December 2026 in three new chats of an
-assistant that runs Python. All three ran code, and none offered
+`D0_KPi.csv` given. Run on 22 December 2026 in three new sessions of
+Claude, told to answer as a chat assistant that may run Python, run 3 with
+a smaller model than runs 1 and 2
+([how the runs were made](../checks.md#runs)). All three ran code, and none offered
 multiprocessing as faster:
 
 | Run | The loop | A pool of processes on the sum | What it proposed |
@@ -304,8 +306,8 @@ process and four, timed on one machine, the smallest of five, and the two
 sums compared. On the course's workstation it confirms the three answers
 (slide 35).
 
-The three answers in full, as the tool wrote them (the paths are in the
-tool's own sandbox):
+The three answers in full, as the runs gave them (the paths are of each
+run's own folder):
 
 ??? note "Run 1"
     Multiprocessing is the wrong tool for the loop as you wrote it. A small change to how the file is read is faster, and it needs no extra processes.
@@ -553,7 +555,9 @@ domain on 30 April 1993; the first website restored at info.cern.ch in
     `--ping` is given. Record `ping -c 4
     cern.ch` on macOS and `ping cern.ch` in Git Bash and replace the lines
     of slide 49. Run the student's prompt of slide 34 on the room's own
-    chat tools and replace the machine row if the answer differs.
+    chat tools (the recorded runs used no chat
+    product, and another tool may answer otherwise)
+    and replace the machine row if the answer differs.
 
     **Skip list, in this order:** `PacketRoute` (slide 51, 3 min; its
     numbers are on 46, 47, 49 and 50); the clip of slide 11 (2 min; its Ask

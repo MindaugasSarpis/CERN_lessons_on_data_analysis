@@ -52,9 +52,10 @@ change. Newest at the bottom.
   place for 2027; the 2026 pages stay on `main` and in the history (no
   copies: their image links are relative).
 - **Machine checks** are real runs: the student's prompt, the file, three
-  new chats of a chat assistant that runs Python (three subagents given
-  only the prompt and the file). The slide names the tool by kind, never a
-  model version; the lecturer reruns the prompt on the room's own tools
+  new sessions of Claude, told to answer as a chat assistant that runs
+  Python (three subagents, two of one model and one of a smaller, given
+  only the prompt and the file; `checks.md`, "How the runs were made").
+  The slide says how the tool was run, never a model version; the lecturer reruns the prompt on the room's own tools
   before the lecture (lecture page, "For the lecturer").
 - **P2's decisions D1–D9** (brief section 0) taken as the critics
   recommend.
@@ -63,7 +64,7 @@ change. Newest at the bottom.
   95% interval (± 0.040) as the ±; one gave the slope per century.
 - **Interactive visuals in every lecture** (owner, 21 Dec 2026: "Introduce
   relevant interactive visuals with fable at least a few per lecture"):
-  each week gets a pass on the Fable model after its deck is written:
+  each week gets a pass on a larger model after its deck is written:
   build the demos the deck calls, then add interactive visuals where
   a static figure, table or worked number teaches better when the room can
   move it (at least three distinct interactive components a lecture). Each
@@ -73,7 +74,7 @@ change. Newest at the bottom.
   the brief's three: a section "An **Offset**" opens after the machine
   check (slide 45), because the style gate allows no machine check in the
   last part; the Recap gains the row Offset. The machine check was run in
-  three new chats with the student's prompt: all three gave 299 852 ± 8
+  three new sessions with the student's prompt: all three gave 299 852 ± 8
   and ± 15 from the five blocks, called the blocks "5 experiments" and
   compared the mean with *c* in vacuum (60 km/s, 7.6 and about 4 standard
   errors); the check slide shows that, against the reference on the file's

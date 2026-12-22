@@ -683,7 +683,7 @@
   },
   "llm.three_chats_maxima_kept": {
    "from": "ghcn-vilnius",
-   "how": "the values kept under each chat's rule, recounted here; the answers are on the workbook page of the histogram lecture",
+   "how": "the values kept under each run's rule, recounted here; the answers are on the workbook page of the histogram lecture",
    "unit": "maxima",
    "value": {
     "below the day's minimum, or outside -40 to 40 °C, left out": 42661,

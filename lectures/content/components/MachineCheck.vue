@@ -4,7 +4,7 @@
 
     <MachineCheck
       asked="Is Vilnius getting warmer? Fit the yearly means."
-      tool="a chat assistant that runs Python"
+      tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
       date="21 December 2026"
       ran="yes"
       hand="+0.55 ± 0.11 °C per decade, 1991–2024 (34 years)"
@@ -28,8 +28,8 @@
   and the label's key: "Verification, the result against its specification"
   and "Validation, the specification against the question" (the meanings of
   terms.json, week 1). `check` is the one line of the 2026 decks, without a
-  label. Both parts put the corner tag "Machine check" on their slide. The tool is named as the room knows it
-  on the day; no model version in a committed file.
+  label. Both parts put the corner tag "Machine check" on their slide. The tool is named as it was run
+  (what it was told and given); no model version in a committed file.
 -->
 <script setup>
 import { useSlideTag } from './useSlideTag.js'

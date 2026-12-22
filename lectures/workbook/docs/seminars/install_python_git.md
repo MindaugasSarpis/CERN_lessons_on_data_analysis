@@ -4,78 +4,70 @@
 
 **This page is the reference for the installs of Seminar 4**, for a helper at
 a laptop: the same steps as the seminar, then every check and the usual
-failures.
+failures. Git is installed in [Seminar 3](seminar_03.md#shell); its line is
+here for a laptop that missed it.
 The full walkthrough of everything the course needs, with WSL2 as an
 optional way on Windows, is [Setup](../setup.md).
 
 | Program | What it is | macOS | Windows |
 |--|--|--|--|
 | the shell | reads the typed lines | `zsh`, built in | Git Bash, comes with Git |
-| Git | keeps the versions of a project, from Seminar 5 | Homebrew | `winget` |
-| Miniforge | Python with **conda**, which installs packages into environments; packages from **conda-forge** only | Homebrew | `winget` |
+| Git | keeps the versions of a project, from Seminar 5 | Apple's command line developer tools | `winget` |
+| Miniforge | Python with **conda**, which installs packages into environments; packages from **conda-forge** only | its installer script | `winget` |
 
 A **package manager** fetches a program, puts it in one known folder and on
-`PATH`, and later updates or removes it: **Homebrew** (`brew`) on macOS,
-**`winget`** on Windows. VS Code stays closed until the installs are done, so
-that it finds them when it starts.
+`PATH`, and later updates or removes it: **`winget`** on Windows. On macOS it
+would be **Homebrew** (`brew`); no seminar needs it, and Miniforge's makers
+advise against installing Miniforge with it. VS Code stays closed until the
+installs are done, so that it finds them when it starts.
 
 ??? info "For the lecturer: a slow network"
     Thirty laptops downloading at once make the room's network slow. Start
     section 1 first thing: the installs are the large downloads of
-    Seminar 4; its data file (section 4) is 0.8 MB.
+    Seminar 4; its data file (section 4) is 39 kB.
 
 ---
 
 ## 1. Install the tools { #install }
 
 **macOS:** in Terminal.app. **Windows:** in Windows PowerShell, which has
-`winget`; only these two lines are typed there. One line at a time.
+`winget`; only the two `winget` lines are typed there. One line at a time.
 
 === "macOS"
 
     1. `Cmd+Space`, type `Terminal`, `Enter`.
-    2. Install Homebrew.
+    2. Git.
 
         ```text
-        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        git --version
         ```
 
-        Type the laptop's password (nothing shows while typing), then
-        `Enter`. It may install the developer tools of macOS first, 5 to
-        15 minutes.
+        A version, or an offer to install the command line developer tools:
+        press **Install**, agree to the licence. They download in the
+        background; go on with step 3.
 
-    3. At the end Homebrew prints **Next steps**. Copy the lines listed
-       there, paste them, `Enter`. Check:
-
-        ```text
-        brew --version
-        ```
-
-        A line that starts with `Homebrew`.
-
-    4. Git and Miniforge.
+    3. Miniforge: the installer for this Mac, then the install into
+       `~/miniforge3`, without questions.
 
         ```text
-        brew install git
+        curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
         ```
 
         ```text
-        brew install --cask miniforge
+        bash Miniforge3-$(uname)-$(uname -m).sh -b
         ```
 
-        The second ends with `🍺  miniforge was successfully installed!`
-
-    5. Let conda set up `zsh`.
+    4. Let conda set up `zsh`.
 
         ```text
-        conda init zsh
+        ~/miniforge3/bin/conda init zsh
         ```
 
         ```text
         ==> For changes to take effect, close and re-open your current shell. <==
         ```
 
-    6. Quit Terminal: `Cmd+Q`.
+    5. Quit Terminal: `Cmd+Q`.
 
 === "Windows"
 
@@ -198,8 +190,8 @@ In the terminal of VS Code. The lines are the same on both systems.
     === "macOS"
 
         ```text
-        /opt/homebrew/bin/git
-        /opt/homebrew/Caskroom/miniforge/base/bin/python
+        /usr/bin/git
+        /Users/smilte/miniforge3/bin/python
         ```
 
     === "Windows"
@@ -220,19 +212,18 @@ In the terminal of VS Code. The lines are the same on both systems.
 | Windows: the terminal of VS Code says `powershell`, or its prompt starts with `PS` | Section 2 again: take **Git Bash**, then a new terminal |
 | macOS: `echo $SHELL` prints `/bin/bash` | `chsh -s /bin/zsh`, the laptop's password, then quit VS Code (`Cmd+Q`) and start it again |
 | **Git Bash** is not in the profile list | VS Code was open during the install. Quit it (**File** > **Exit**) and start it again |
-| No `(base)` in the prompt; `conda: command not found` | `conda init zsh` (macOS, section 1) or `~/miniforge3/Scripts/conda.exe init bash` (Git Bash, section 2) did not run. Run it, then a new terminal |
+| No `(base)` in the prompt; `conda: command not found` | `~/miniforge3/bin/conda init zsh` (macOS, section 1) or `~/miniforge3/Scripts/conda.exe init bash` (Git Bash, section 2) did not run. Run it, then a new terminal |
 | `python: command not found`, or Windows: `Python was not found; run without arguments to install from the Microsoft Store, …` | conda is not on in this terminal: the row above. Do not install Python from the Store |
 | Windows: the same message with `(base)` in the prompt | **Settings** > **Apps** > **Advanced app settings** > **App execution aliases**: switch off **App Installer** `python.exe` and `python3.exe`. Restart VS Code |
 | `git` or `conda` not found right after installing | Quit VS Code and start it again; closing the terminal is not enough |
-| macOS: `zsh: command not found: brew` | The **Next steps** lines of Homebrew were not run. Run them, or open a new Terminal window |
-| macOS: `zsh: command not found: conda` in Terminal.app | The same: Homebrew's folder is not on `PATH` yet. Then `conda init zsh` again |
-| macOS: `xcode-select: note: No developer tools were found, requesting install.` | The developer tools are being installed. Wait for their window to finish, then run the Homebrew line again |
+| macOS: `xcode-select: note: No developer tools were found, requesting install.` | The developer tools are being offered. **Install** in their window; when it has finished, `git --version` again |
+| macOS: `~/miniforge3/bin/conda: No such file or directory` | The `bash Miniforge3-…` line did not finish. Run it again |
 | Windows: `winget` is not recognized | Update **App Installer** in the Microsoft Store, then a new PowerShell window |
 | Windows: `winget` asks about the source agreements | Type `Y`, `Enter` |
 | Windows: `~/miniforge3/Scripts/conda.exe: No such file or directory` | Miniforge went elsewhere: `ls ~ /c/ProgramData` and look for `miniforge3`; or open **Miniforge Prompt** from Start and run `conda init bash` there |
 | An installer asks for a password or an administrator's **Yes** the student does not have | The laptop is managed by the university or an employer. Pair with a neighbour today |
 | VS Code runs in the browser (`vscode.dev`) | It has no terminal. Pair with a neighbour today |
-| A download stalls | Wait, or run the line again; Homebrew and `winget` go on where they stopped |
+| A download stalls | Wait, or run the line again |
 
 ## Aims practised
 

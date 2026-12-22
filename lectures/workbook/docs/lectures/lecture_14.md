@@ -95,10 +95,12 @@ number from the file pushed through, and a check.
 
 ### The data and the question (slides 1–4)
 
-The quote of slide 2 is from The New York Times of 8 July 1958, on the
-perceptron the US Navy showed that day ("[the Navy]" stands for the
-sentence's "it"). The machine computed one weighted sum and compared it
-with zero, the neuron of slide 13.
+The quote of slide 2 is from The New York Times of 8 July 1958, page 25 (a
+UPI report from Washington, 7 July), on the perceptron the US Navy showed
+the day before as a program on an IBM 704 computer; the machine itself was
+still to be built. "[the Navy]" stands for the sentence's "it", the dots
+before "that" for "today". In its textbook form today a perceptron compares
+one weighted sum with zero, the neuron of slide 13.
 
 Record 328 holds one row per simulated proton–proton collision as the
 ATLAS detector would record it. The record page: signal, "events in which
@@ -401,15 +403,17 @@ test rows alone do not carry a claim; more simulated rows do.
 ### The machine check (slides 29, 30 and 32)
 
 By kind ([Course map of the checks](../checks.md)): verification, the
-prompt asked five times (84.1 to 84.2%) and one sentence set against its
+prompt run five times, by two models (84.1 to 84.2%) and one sentence set against its
 code ("300 iterations at most" over `max_iter=500`, run 2); validation,
 the baseline on the same rows, the columns a recorded collision has, and
 which rows chose the cut (the test rows, in three of five runs).
 
 The question as a student types it: "Train a classifier for signal
 against background and report the accuracy", with
-`atlas-higgs-challenge-2014-v2.csv.gz` attached. Run on 22 December 2026
-in five new chats of an assistant that runs Python. All five ran code,
+`atlas-higgs-challenge-2014-v2.csv.gz` given. Run on 22 December 2026
+in five new sessions of Claude, told to answer as a chat assistant that
+may run Python: run 3 a smaller model, the other four one model
+([how the runs were made](../checks.md#runs)). All five ran code,
 used scikit-learn's `HistGradientBoostingClassifier` (boosted trees: many
 small cuts added up) on the 30 `DER_` and `PRI_` columns, treated
 `-999.0` as missing, trained on the file's own `t` rows, gave the
@@ -775,21 +779,24 @@ the counted pairs cannot; it still gives a share to each next word, and
 nothing in that says whether the sentence is true.
 
 The parts of one reply (slide 53). In run 1 of the machine check the model
-wrote a program (18 lines, in full above) and the chat tool ran it on the
+wrote a program (18 lines, in full above) and the tool around the model,
+here the coding tool that had started the session, ran it on the
 file, 195.5 MB when unpacked. What the program printed was appended to the
-chat's text, and the model went on from there: 84.2% is the printed
+session's text, and the model went on from there: 84.2% is the printed
 0.8415854545454545, rounded. The number is Python's. The choice of the
 method, the columns and the test rows is the model's, and so is every
 sentence around the number: in run 2 it wrote "300 iterations at most", and
 its code sets `max_iter=500`. A tool call is text
-written by the model that the chat tool carries out, here a program that it
+written by the model that the tool around it carries out, here a program that it
 runs; the result is appended to the text.
 
 The five runs of the prompt: 84.2%, 84.2%, 84.1% and 84.2%, 84.2%, 84.2%,
 all with the same method, so they lie within 0.001 of each other; the ± of
 a share near 0.84 of 450 000 rows is √378 900 ÷ 450 000 × √0.158 = 0.0005.
 What differed between the replies is the rows tested and what came with
-the number: three picked a cut on the test rows and reported the
+the number. The four runs of one model tested on two different sets of
+rows (runs 1 and 2, runs 4 and 5); the third set is run 3's, the smaller
+model's, and may come from the model. Three picked a cut on the test rows and reported the
 challenge's score (AMS) from it. The table is in For the Curious (slide 74)
 and above.
 
@@ -798,8 +805,9 @@ no number for "true": open the source of a statement. It draws every token:
 ask more than once. It reads only its context: count the rows yourself. It
 writes digits as tokens, unless a tool computes: find the printed line. It
 chooses what the prompt left open: ask which rows chose the cut. A number
-without a program can still be right: asked "What is 33236 squared?" in a
-chat without code on 22 December 2026, the tool answered 1,104,631,696,
+without a program can still be right: asked "What is 33236 squared?" on 22
+December 2026 and told to run no code, one session of the smaller model
+answered 1,104,631,696,
 which is right, and showed the expansion (33 000 + 236)²; the check is
 still to compute it.
 
@@ -832,8 +840,9 @@ every week.
    none examined why the D⁰ mass lies 3.5 standard errors below the world
    average.
 
-These are counts of what was seen on 21 and 22 December 2026 with one kind
-of tool, three or five runs a prompt. They are not rates, and they are
+These are counts of what was seen on 21 and 22 December 2026 with two
+models of one maker and no chat product, three or five runs a prompt. They
+are not rates, and they are
 not a rule about every model: the lecturer runs each prompt again before
 its lecture, and the table is recounted when a row changes.
 
@@ -878,18 +887,21 @@ signal by both rules that read it.
   and h₂ are the outputs of the two hidden neurons.
 - **Backward (64).** The update of a hidden neuron's weight multiplies one
   rate per link from the loss back to that weight: backpropagation.
-- **Rosenblatt (65).** The perceptron of 1958 used the step as its output
-  and the same update; a weight moves only on a row labelled wrong.
+- **The perceptron rule (65).** The perceptron, named by Rosenblatt in 1958,
+  has the step as its output; with the same update a weight moves only on a
+  row labelled wrong.
 - **The ROC curve (66).** Efficiency against false-alarm rate, one point
   per cut; the demo draws the curve beside the two histograms and moves
   the point with the cut.
 - **The ATLAS challenge and hls4ml (67).** The challenge ran on Kaggle from
-  May to September 2014; CERN Open Data's page on it writes "almost 1,785
-  teams". hls4ml is "a Python package for machine learning inference in
+  May to September 2014; 1785 teams took part (Adam-Bourdarios et al.,
+  2015). hls4ml is "a Python package for machine learning inference in
   FPGAs" (its page, version 1.3.1): it turns a trained network, neurons
   whose outputs are the inputs of other neurons, into firmware for an FPGA,
-  a chip whose circuit is loaded from a file, so a trigger can label a
-  collision before the next ones arrive.
+  a chip whose circuit is loaded from a file. In the example of the hls4ml
+  paper (Duarte et al., 2018) an answer takes about 100 ns, four crossings of
+  the LHC; the circuit is built to take in new collisions before the earlier
+  answers are out, so it can keep up with 40 million crossings a second.
 - **−999.0 in a mean (68).** `DER_mass_MMC` averages −48.8 GeV with the
   marks and 121.9 GeV without.
 - **What one line cannot follow (69).** The counted share of signal beside
@@ -913,12 +925,18 @@ signal by both rules that read it.
   eight 4.13 and 5.36. More numbers and more passes fit the text they were
   trained on better; on the lecture they never saw, 3000 passes are worse
   than 300. A model is judged on text no step has seen.
-- **Five runs of the prompt (74)**: on its slide.
+- **Five runs of the prompt (74)**: on its slide. The winning entry of the
+  2014 challenge had an AMS of 3.806 on the `v` rows (Adam-Bourdarios et al.,
+  2015, Table 2). That can be set beside the 3.56 of runs 4 and 5, which used
+  `v` alone; not beside run 2's 4.99, on `b` + `v`, where it was not checked
+  whether the weights were rescaled.
 
 ??? info "For the lecturer"
 
     **Before the lecture:** run the student's prompt of slide 29 in five
-    new chats on the room's own chat tools, with the file attached. If the
+    new chats on the room's own chat tools, with the file attached (the
+    recorded runs used no chat product, and another tool may answer
+    otherwise). If the
     answers differ, slides 29, 30, 53, 54, 55 and 74 and the table above
     change together. Open the address of slide 31.
 
@@ -954,3 +972,13 @@ signal by both rules that read it.
 6. Which columns it was given, each left out in turn.
 7. 0.045, 0.045, 0.909: e³ ÷ (e⁰ + e⁰ + e³) = 20.09 ÷ 22.09.
 8. The 0.8416 of the output.
+
+## Paired seminar
+
+[Seminar 14 · scikit-learn](../seminars/seminar_14.md): the "always
+background" baseline and one neuron on 30 columns; the four counts at three
+cuts on the score; the lecture's prompt run live; rows the model has seen
+and rows it has not; five splits and their five accuracies; then a problem:
+how well does an LLM find the daily maxima that NOAA flagged in the Vilnius
+record? It ends with the check log of each student's project brought up to
+date.

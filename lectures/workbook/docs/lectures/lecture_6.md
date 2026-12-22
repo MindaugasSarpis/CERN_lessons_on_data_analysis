@@ -305,27 +305,29 @@ figure leaves the collaboration only after its internal review.
 
 By kind ([Course map of the checks](../checks.md)): verification, the
 range and the count of the values kept; validation, which rows (the 280
-flagged) and which bin width: three chats made three choices of rows.
+flagged) and which bin width: three runs made three choices of rows.
 
 The question as a student types it: "Plot the distribution of the daily
-maximum temperature.", with `LH000026730.csv` attached. Run on 21
-December 2026 in three new chats of a chat assistant that runs Python.
+maximum temperature.", with `LH000026730.csv` given. Run on 21
+December 2026 in three new sessions of Claude, told to answer as a chat
+assistant that may run Python ([how the runs were made](../checks.md#runs)).
 All three ran code, divided by 10 and found two peaks; none used the
-library's default of ten bins. They differed in what they left out:
+library's default of ten bins. They differed in what they left out,
+runs 1 and 2 too, which are one model; run 3 is a smaller one:
 
-| Chat | Left out | Values kept | Bins |
+| Run | Left out | Values kept | Bins |
 |--|--|--|--|
 | 1 | the two `X` values (168.0, 198.0 °C) | 42 717 | 2 °C, from −27 |
 | 2 | all 280 values with a quality flag | 42 439 | 1 °C, from −27 |
 | 3 | its own rules: a maximum below the day's minimum (56 days, 45 of them flagged `I`), and outside −40 to 40 °C (2) | 42 661 | 1 °C, from −40, as a density |
 
-By hand: 42 439 values, bins of 1 °C. Chat 2 matches it bar for bar. Chat
-1 keeps 278 flagged values; chat 3 keeps 233 flagged values and drops 11
+By hand: 42 439 values, bins of 1 °C. Run 2 matches it bar for bar. Run
+1 keeps 278 flagged values; run 3 keeps 233 flagged values and drops 11
 that carry no flag. The three checks of slide 35 need no code from the
 machine: the range of the values kept (−27.0 to 35.4 °C in all three; in
 the file, with the flags, to 198.0), the flag column (how many of the 280
 letters were left out), and the bin width against the file's step of
-0.1 °C. Chat 3 found a fault the flags miss: 40 days of 1999 with a
+0.1 °C. Run 3 found a fault the flags miss: 40 days of 1999 with a
 maximum of exactly 0 °C (18 flagged `I`, 5 `N`, 17 without a flag).
 
 The expected failure, the library's default of ten bins on all 42 719
@@ -340,7 +342,7 @@ rows whose `TMAX_ATTRIBUTES` has a letter in its second field; divide by
 'daily maximum (°C)' and 'days per 1 °C'; print how many values were used
 and the lowest and the highest."
 
-??? note "Chat 1: the full answer"
+??? note "Run 1: the full answer"
 
     Here is the distribution of the daily maximum temperature (`TMAX`)
     for the Vilnius station in your file.
@@ -418,7 +420,7 @@ and the lowest and the highest."
     fig.savefig("tmax_distribution.svg")
     ```
 
-??? note "Chat 2: the full answer"
+??? note "Run 2: the full answer"
 
     Here is the distribution of the daily maximum temperature (`TMAX`) as
     a histogram with 1 °C bins. The red line marks the median.
@@ -489,7 +491,7 @@ and the lowest and the highest."
         fig.savefig(f"tmax_distribution.{ext}")
     ```
 
-??? note "Chat 3: the full answer"
+??? note "Run 3: the full answer"
 
     The figure shows the distribution of daily maximum temperature (TMAX)
     for Vilnius (station LH000026730), 1900 to 2025 (last date in the
@@ -582,21 +584,23 @@ and the lowest and the highest."
     fig.savefig(OUT + ".svg")
     ```
 
-The answers are quoted as the chats gave them (their own number format);
+The answers are quoted as the runs gave them (their own number format);
 the scripts are shown with the file paths shortened to the file's name
-and two long lines of chat 3 wrapped. The figure on slide 34, after the
-click, is chat 1's, drawn as SVG by its own code.
+and two long lines of run 3 wrapped. The figure on slide 34, after the
+click, is run 1's, drawn as SVG by its own code.
 
 ### Channels and charts (slides 36–54)
 
 A visual channel is one way a mark can carry a number: position, length,
 angle, area, colour, shape, line width. Cleveland and McGill (J. Am.
 Stat. Assoc. 79 (1984) 531–554) let people judge the same values from
-different marks. Their experiments measured position on a common scale,
-position on unaligned scales, length and angle; the rest of their order
-(area, volume, shading) is their reasoning from earlier studies. Colour as
-hue is not in their list: it names groups and has no order. The most
-important column goes on the most exact channel still free.
+different marks. Their two experiments measured position on a common scale,
+length and angle; the rest of their order (unaligned scales, area, volume,
+shading) is a hypothesis, from their reasoning and earlier experiments.
+Position was judged 1.4 to 2.5 times as accurately as length, and 1.96 times
+as accurately as angle. Colour as hue is not in their list: it names groups
+and has no order. The most important column goes on the most exact channel
+still free.
 
 The eye reads a circle by its area, which grows as radius × radius: a
 value twice as large needs a circle 1.41 times as wide (1.41 × 1.41 =
@@ -731,7 +735,9 @@ of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
     beside the ratio of the two values (1.08).
 
     **Before the lecture:** run the student's prompt on the room's own
-    chat tools and replace the machine row of slide 34 if the answers
+    chat tools (the recorded runs used no chat
+    product, and another tool may answer otherwise)
+    and replace the machine row of slide 34 if the answers
     differ; the three checks of slide 35 stay. Press ▶ once on slide 9 so
     that the browser's Python is loaded.
 

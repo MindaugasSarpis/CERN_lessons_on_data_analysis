@@ -159,8 +159,9 @@ First the machine: the lecturer attaches `data/LH000026730.csv` to a chat tool t
 | The flag column: did it read `TMAX_ATTRIBUTES`? | 280 values carry a letter; two of them `X`, 168.0 and 198.0 °C |
 | The bin width against the file's step, 0.1 °C | ten default bins on all values are 22.5 °C wide: 3078, 26 856, 12 783, 0, 0, 0, 0, 0, 1, 1 days |
 
-On 21 December 2026, in new chats of a chat assistant that runs Python
-with the file attached, every run divided by 10; one dropped only the two
+On 21 December 2026, in three new sessions of Claude, told to answer as a
+chat assistant that runs Python, the file given
+([how the runs were made](../checks.md#runs)), every run divided by 10; one dropped only the two
 values flagged `X` and drew bins of 2 °C on 42 717 values; another dropped
 all 280 flagged values and drew bins of 1 °C on 42 439. Then the same by
 hand, every choice in the code. `[f(row) for row in rows if test]` builds a

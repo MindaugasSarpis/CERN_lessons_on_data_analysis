@@ -285,16 +285,17 @@ lines, or run code on the whole file; which of the three happened is the
 first thing to find out.
 
 What it is not, slide 41 says with recorded runs of 21 and 22 December
-2026: a chat assistant that runs Python, new chats. They show what happened in
+2026: new sessions of Claude, told to answer as a chat assistant
+([how the runs were made](../checks.md#runs)). They show what happened in
 these runs, not what every model does:
 
 | It is not | The run |
 |--|--|
-| a reader of a file it was not given | asked by how much two published temperature records differ in 2024, with no file attached, one chat answered from memory and ran no code; it said so. With the files attached three chats read them. The answers in full: [Reproducible Workflows and Tests](lecture_11.md) |
-| the same twice | "Plot the distribution of the daily maximum temperature.", this file, three chats: 42 439 maxima used (every flagged value left out), 42 661 (its own rules: a maximum below the day's minimum, or outside −40 to 40 °C, left out) and 42 717 (the two values flagged `X` left out), of 42 719. The answers in full: [Data Visualisation](lecture_6.md) |
+| a reader of a file it was not given | asked by how much two published temperature records differ in 2024, with no file given, one session answered from memory and ran no code; it said so. With the files given three sessions read them. The answers in full: [Reproducible Workflows and Tests](lecture_11.md) |
+| the same twice | "Plot the distribution of the daily maximum temperature.", this file, three runs: 42 439 maxima used (every flagged value left out), 42 661 (its own rules: a maximum below the day's minimum, or outside −40 to 40 °C, left out) and 42 717 (the two values flagged `X` left out), of 42 719. The answers in full: [Data Visualisation](lecture_6.md) |
 | its own check | run 3 below: "none of the recorded values carries a quality flag". True, 0 of 26 are flagged, but read from the first place, the measurement flag, which is empty for all 42 719 maxima: it checked nothing |
 
-In all six chats of the check below Python computed the mean. No run of a
+In all six runs of the check below Python computed the mean. No run of a
 mean predicted digit by digit is on record, so the table claims nothing
 about a model's own arithmetic.
 
@@ -319,16 +320,18 @@ fulfilled" (quoted from NIST's glossary,
 <https://csrc.nist.gov/glossary/term/validation>); P. J. Roache, following
 Boehm and Blottner, as "solving the equations right" and "solving the right
 equations" (AIAA Journal 36, 1998, 696–702,
-<https://doi.org/10.2514/2.457>). The chat
+<https://doi.org/10.2514/2.457>). The run
 that read the flag at the first place failed a verification that its
 number did not show. Every lecture's check by kind:
 [Course map of the checks](../checks.md).
 
 ### The machine check (slides 43–44)
 
-Run on 21 December 2026: a chat assistant that runs Python, the file
-`LH000026730.csv` (the copy of 17 December 2026) attached, each prompt in
-three new chats. All six chats ran code on the whole file.
+Run on 21 December 2026: Claude, told to answer as a chat assistant that
+may run Python, given the file `LH000026730.csv` (the copy of 17 December
+2026), each prompt in three new sessions: runs 1, 2, 4 and 5 one model,
+runs 3 and 6 a smaller one ([how the runs were made](../checks.md#runs)).
+All six ran code on the whole file.
 
 The question as a student types it: "What was the mean maximum temperature
 in July 2025?"
@@ -354,7 +357,7 @@ All three: 24.72 °C, 26 days used, 5 left out (3, 9, 10, 14, 30 July),
 
 None of the failures the lecture prepares for happened: no tenths read as
 degrees, no `TAVG` for `TMAX`, no blank counted as 0. The check still
-applies, and it found one error: run 3 read the quality flag from the
+applies, and it found one error: run 3, the smaller model's, read the quality flag from the
 first place. For `TMAX` in this file the first place is empty on every
 row, so the wrong rule gave the right "no flags"; on `TAVG`, whose first
 place holds `H` on 11 635 rows, the same code would have called all those means
@@ -586,7 +589,9 @@ and outside both of its bars.
     The physics-specific slides are 49–50 and 54 (ATLAS and CMS).
 
     **Before the lecture:** run the student's prompt on the room's own chat
-    tools and replace the machine's row of slide 43 if the answer differs;
+    tools (the recorded runs used no chat
+    product, and another tool may answer otherwise) and replace
+    the machine's row of slide 43 if the answer differs;
     check that NOAA's file still has the SHA-256 above (the data script
     `figures/src/data2027/p1_01_information_and_data.py` stops if not).
 

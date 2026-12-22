@@ -15,10 +15,11 @@ line is what comes back; `...` stands for lines left out.
 **If time runs short:** leave out section 8 (the environment made again from its file); its commands are on the library card.
 
 ??? info "Before the session"
-    - **Room:** VS Code with its Python extension and Miniforge on every
-      laptop (the [Setup](../setup.md) page, steps 1–4 and 7); internet for conda (Python
-      alone: about 30 MB) and for the two data files. Each pair needs one
-      chat tool for section 7 and Part 3, the one they use.
+    - **Room:** VS Code on every laptop, on Windows with Git Bash
+      (Seminars 1 and 3). Miniforge is installed in section 1 and VS Code's
+      Python extension in section 2. Internet for Miniforge (about 90 MB),
+      for conda (Python alone: about 30 MB) and for the two data files. Each
+      pair needs one chat tool for section 7 and Part 3, the one they use.
     - **No file is handed out.** The data come from two public addresses:
         - the monthly mean CO₂ at Mauna Loa, `co2_mm_mlo.csv` (39 kB),
           `https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv`:
@@ -45,8 +46,8 @@ line is what comes back; `...` stands for lines left out.
       move in the second decimal. The sea-ice file gains the row of 2026 in
       January 2027.
     - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
-      Miniforge: [Setup, steps 2–4](../setup.md#git-python); the Python
-      extension: [Setup, step 7](../setup.md#extensions).
+      Git Bash: [Setup, step 3](../setup.md#git-python). An install of
+      today that fails: [Install Python and Git](install_python_git.md#troubleshooting).
     - **Keys** are written for Windows, macOS in brackets. Paths are shown
       for a Mac (`/Users/smilte/...`); Git Bash shows `/c/Users/smilte/...`.
 
@@ -60,12 +61,28 @@ line is what comes back; `...` stands for lines left out.
 
 Miniforge is an installer for Python and conda, the package manager, set to the channel conda-forge.
 
-1. If `conda --version` answers `command not found`, install Miniforge as
-   on the [Setup page, step 3](../setup.md#git-python) (`brew install --cask
-   miniforge` on macOS, `winget install --id CondaForge.Miniforge3 -e` on
-   Windows), then let the shell find conda
-   ([step 4](../setup.md#terminal)): `conda init zsh` on macOS,
-   `~/miniforge3/Scripts/conda.exe init bash` in Git Bash.
+1. If `conda --version` answers `command not found`, install Miniforge and
+   let the shell find conda.
+
+    === "macOS"
+
+        In the terminal of VS Code:
+
+        ```text
+        $ cd ~
+        $ curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+        $ bash Miniforge3-$(uname)-$(uname -m).sh -b
+        $ ~/miniforge3/bin/conda init zsh
+        ```
+
+    === "Windows"
+
+        The first line in PowerShell, the second in Git Bash:
+
+        ```text
+        $ winget install --id CondaForge.Miniforge3 -e
+        $ ~/miniforge3/Scripts/conda.exe init bash
+        ```
 
 2. Close the terminal (bin icon) and open a new one: **View** >
    **Terminal**.
@@ -113,7 +130,7 @@ An environment is a folder with its own Python and its own packages; `analysis` 
         ```text
         $ conda activate analysis
         $ type python
-        python is /opt/homebrew/Caskroom/miniforge/base/envs/analysis/bin/python
+        python is /Users/smilte/miniforge3/envs/analysis/bin/python
         $ python --version
         Python 3.14.11
         ```
@@ -152,9 +169,10 @@ An environment is a folder with its own Python and its own packages; `analysis` 
    checked it, one entry of four lines per result, which begin
    `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
-7. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
-   `Python: Select Interpreter`, pick the entry with `envs/analysis` in its
-   path.
+7. **Extensions** (`Ctrl+Shift+X`, macOS `Cmd+Shift+X`), search **Python**,
+   the one by Microsoft: **Install**. Then tell VS Code which Python to use:
+   `Ctrl+Shift+P` (macOS `Cmd+Shift+P`), `Python: Select Interpreter`, pick
+   the entry with `envs/analysis` in its path.
 
 **Check:** `(analysis)` at the start of the prompt, a path that ends in `envs/analysis/bin/python` (Git Bash: `envs/analysis/python`), and `environment.yml` and `AI_USE.md` in the Explorer.
 
@@ -346,7 +364,8 @@ $ python cycle.py
 
 The lecture's prompt asked live: "Python for the rise of CO2 per decade", with `co2_mm_mlo.csv` attached. The answer saved as `machine_rise.py` and run in `analysis`.
 
-On 21 December 2026, in three new chats of an assistant that runs Python,
+On 21 December 2026, in three new sessions of Claude, told to answer as a
+chat assistant that runs Python ([how the runs were made](../checks.md#runs)),
 all three answers imported NumPy, two also pandas and Matplotlib. The
 first, run here:
 
@@ -367,7 +386,7 @@ Compute the mean of each calendar year that has 12 months, then the rise
 from 1959 to 1969 and from 2015 to 2025. Print the number of data rows read
 and the four yearly means."
 
-**Notice:** the script ran in the tool's own sandbox, which has NumPy; here it stops on line 2. The script is the same; the environment is not.
+**Notice:** the script ran in the Python that session was given, which has NumPy; here it stops on line 2. The script is the same; the environment is not.
 
 **Ask the room:** which of the two scripts do you trust, and what do you check first?
 

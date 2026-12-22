@@ -770,7 +770,7 @@ hideInToc: true
 
 <MachineCheck
   asked="Fit the D0 mass peak in D0_KPi.csv."
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="22 December 2026"
   ran="yes"
   hand="yield 20 993 ± 276; μ = 1864.472 ± 0.096 MeV/c²; σ = 7.645 ± 0.099 MeV/c² (45 bins, 1820–1910)"
@@ -778,7 +778,7 @@ hideInToc: true
 />
 
 <!--
-**Say:** the question as a student types it, with the file, in three new chats. All three ran code, cut the range near the file's edges and fitted a background: a line or an exponential. The mass agrees with ours to 0.01. The yields differ by 5500: two of the fits gave the peak a second, wider Gaussian, and in one it reached 30 MeV/c², the limit the machine had set, and took background as signal.
+**Say:** the question as a student types it, with the file, in three new sessions. All three ran code, cut the range near the file's edges and fitted a background: a line or an exponential. The mass agrees with ours to 0.01. The yields differ by 5500: two of the fits gave the peak a second, wider Gaussian, and in one it reached 30 MeV/c², the limit the machine had set, and took background as signal. Those two are one model; run 3 is a smaller one.
 **Say:** the answer comes with code and a plot. What is checked is on the next slide, and none of it needs the machine.
 (~2.5 min)
 -->

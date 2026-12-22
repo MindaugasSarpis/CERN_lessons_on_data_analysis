@@ -17,7 +17,7 @@ Every symbol the lectures write, how it is read aloud and what it means, in the 
 | $\bar{x}$ | x bar | the mean of the data: the sum divided by the count; x̄₁, x̄₂ two means compared | week 1 in words, week 4 as code, week 7 as a symbol | – |
 | $s^2,\ s$ | s squared, s | variance and standard deviation from data, with N − 1 | week 7 | units through every step |
 | $\sqrt{\ }$ | root | the side of a square with that area | week 6 in words, week 7 as a symbol | – |
-| $P(A),\ P(A \mid B)$ | P of A; P of A given B | probability; A is a statement true or false for each row; the bar reads "given": only the rows where B is true are counted | week 7 | "and", "or", "not" as words; no ∩, ∪ |
+| $P(A),\ P(A \mid B)$ | P of A; P of A given B | probability; A is a statement true or false for each row; the bar reads “given”: only the rows where B is true are counted | week 7 | "and", "or", "not" as words; no ∩, ∪ |
 | $p$ | p | one probability as a number (one look, a tail area: the p-value) | weeks 7 and 10 | never a share of work |
 | $y_i$ | y i | the measured value of the pair (xᵢ, yᵢ) | weeks 7 and 9 | used from week 9 on |
 | $n,\ n_i$ | n, n i | a counted number of events (in a bin, an interval, rows that pass) | week 6 as a picture, week 8 as a symbol | always n ± √n |
@@ -27,7 +27,7 @@ Every symbol the lectures write, how it is read aloud and what it means, in the 
 | $e$ | e | 2.718… | week 8 | – |
 | $\pi$ | pi | 3.14…, known from school; in the Gaussian's height | week 8 | – |
 | $\lvert z \rvert$ | the size of | the size of a number, its sign dropped | week 8 | a and b stay the line's |
-| $z,\ z_i$ | z | a distance counted in uncertainties, (value − reference) / uncertainty; "pull" for a point against a fit, "significance" for a yield, spoken "five sigma" | weeks 8, 9 and 10 | keeps its sign; never the neuron's sum; one letter in all three weeks; a peak's own (m − μ) ÷ σ is not called z |
+| $z,\ z_i$ | z | a distance counted in uncertainties, (value − reference) / uncertainty; “pull” for a point against a fit, “significance” for a yield, spoken “five sigma” | weeks 8, 9 and 10 | keeps its sign; never the neuron's sum; one letter in all three weeks; a peak's own (m − μ) ÷ σ is not called z |
 | $c$ | c | speed of light | week 8 | never a threshold: a threshold is "the cut" |
 | $h$ | h | a small nudge of an input | week 8, For the Curious; week 9 | – |
 | $f(x) = a x + b$ | f of x | slope a (unit of y per unit of x), constant term b; in a neuron b is the bias | week 4 as a rate in words, week 9 | axes named in words where a letter would clash (week 9's planets) |

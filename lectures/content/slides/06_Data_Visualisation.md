@@ -673,11 +673,11 @@ clicks: 1
 
 <div v-if="$clicks === 0">
 
-# A Chat Assistant's Histogram of the Daily **Maxima**
+# A Machine's Histogram of the Daily **Maxima**
 
 <MachineCheck
   asked="Plot the distribution of the daily maximum temperature."
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
   hand="42 439 values, the 280 flagged left out; bins of 1 °C; 2016 days at 1–2 °C"
@@ -689,8 +689,8 @@ clicks: 1
 <img v-if="$clicks === 1" class="fig fig-fill" src="/figures/viz_p07_machine.svg">
 
 <!--
-**Say:** the sentence as a student types it, the file attached, three new chats. All three divided by 10, found two peaks and drew the mean or the median in the dip.
-**Do:** click: the first chat's figure, as its code drew it: bins of 2 °C, 42 717 values.
+**Say:** the sentence as a student types it, the file given, three new sessions. All three divided by 10, found two peaks and drew the mean or the median in the dip.
+**Do:** click: the first run's figure, as its code drew it: bins of 2 °C, 42 717 values.
 **Ask:** three counts of days from one file. Which is right, and how would you know?
 (~4 min)
 -->
@@ -705,7 +705,7 @@ hideInToc: true
   verify="the range of the values kept, −27.0 to 35.4 °C; how many were kept"
   validate="which rows: the 280 flagged values; which bin: 1 °C for a file in steps of 0.1 °C">
 
-| Check | By hand | Chat 1 | Chat 2 | Chat 3 |
+| Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
 | Range of the values kept | −27.0 to 35.4 °C | the same | the same | the same |
 | Values kept | 42 439 | 42 717 | 42 439 | 42 661 |
@@ -715,8 +715,8 @@ hideInToc: true
 </MachineCheck>
 
 <!--
-**Say:** none of the checks needs the machine's code: a printed range, one more column, one division. Chat 1 dropped only the two values flagged `X`, 168.0 and 198.0 °C; chat 3 made its own rules (a maximum below the day's minimum, a range of −40 to 40 °C) and kept 233 flagged values. Only chat 2 used the file's own flags.
-**If asked:** chat 3 also found 40 days of 1999 with a maximum of exactly 0 °C; 23 of them carry a flag. The full answers and code are on the lecture page.
+**Say:** none of the checks needs the machine's code: a printed range, one more column, one division. Run 1 dropped only the two values flagged `X`, 168.0 and 198.0 °C; run 3 made its own rules (a maximum below the day's minimum, a range of −40 to 40 °C) and kept 233 flagged values. Only run 2 used the file's own flags. Runs 1 and 2 are one model, so the choice differs without a change of model; run 3 is a smaller one.
+**If asked:** run 3 also found 40 days of 1999 with a maximum of exactly 0 °C; 23 of them carry a flag. The full answers and code are on the lecture page.
 (~4 min)
 -->
 
@@ -772,8 +772,8 @@ hideInToc: true
 <div class="note-text mt-sm">W. S. Cleveland, R. McGill, J. Am. Stat. Assoc. 79 (1984) 531</div>
 
 <!--
-**Say:** people judged the same values from each kind of mark. Cleveland and McGill measured position, length and angle; the rest of the order is their reasoning, and shading comes last by it. The most important column goes on the best channel still free.
-**If asked:** colour as hue (red, green, blue) is not in their list: it names groups and has no order.
+**Say:** Cleveland and McGill had people judge values from position, length and angle; the rest of the order is their hypothesis, from reasoning and earlier experiments, and shading comes last in it. The most important column goes on the best channel still free.
+**If asked:** colour as hue (red, green, blue) is not in their list: it names groups and has no order. In their experiments position was judged 1.4 to 2.5 times as accurately as length, and 1.96 times as accurately as angle.
 (~2 min)
 -->
 

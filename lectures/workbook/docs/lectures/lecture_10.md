@@ -222,9 +222,10 @@ analysis. The mass by hand, 1864.47 against the machines' 1864.46 to
 shapes. The masses agree whatever shape was chosen; the yields part by the
 shape given to the peak's foot.
 
-The question as a student types it, with the file attached: "Fit the D0
-mass peak in D0_KPi.csv." Run on 22 December 2026 in three new chats of an
-assistant that runs Python, with the file in its working folder. All three
+The question as a student types it, with the file given: "Fit the D0
+mass peak in D0_KPi.csv." Run on 22 December 2026 in three new sessions of
+Claude, told to answer as a chat assistant that may run Python, run 3 with
+a smaller model than runs 1 and 2 ([how the runs were made](../checks.md#runs)). All three
 ran code, cut the range near the file's edges and fitted a background. The
 expected failure (a default histogram over the whole range, no
 background) did not occur.
@@ -242,7 +243,8 @@ background) did not occur.
 The machines' masses agree with the fit by hand to 0.01. The yields part
 by 5500, because the shape given to the peak's foot decides how much of it
 is signal: run 2's second Gaussian grew to the limit its own code had set
-and took background in. Run 3's χ² of 136.6 for 94 has a chance of 0.3%;
+and took background in. The two largest
+yields are from one model, so the spread is not only one between models. Run 3's χ² of 136.6 for 94 has a chance of 0.3%;
 its largest pull, −4.3, sits in the first bin, at the file's edge. Each
 answer named the 0.4 MeV/c² below the world average; none checked it.
 
@@ -516,7 +518,9 @@ in, and one command can rebuild a result and run its tests.
     tail area) and 32 (the fitted model and its pulls), about 15 min.
 
     **Before the lecture:** run the student's prompt on the room's own
-    chat tools and replace the machine rows of slides 36 and 37 if the
+    chat tools (the recorded runs used no chat
+    product, and another tool may answer otherwise)
+    and replace the machine rows of slides 36 and 37 if the
     answers differ; prepare the envelope.
 
 ## Check yourself
@@ -535,4 +539,4 @@ procedure written into a README before the window is opened; the
 background from the sidebands, the yield and its tail area, the fit with
 its pulls, a closure test and a cross-check, all with SciPy on the LHCb
 file; the lecture's prompt run live; then a problem on CMS's J/ψ → μ⁺μ⁻
-events of record 545, with a chat tool's analysis to check.
+events of record 545, with an analysis written by an LLM to check.

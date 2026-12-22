@@ -82,7 +82,7 @@ $ git show --stat cc20cb7
 |--|--|
 | Who | Robert Hatcher |
 | When | in ROOT's history since 15 December 2026, 10:12 UTC; written 11–14 December |
-| Why | "Fix Y2038 overflow in TTimeStamp" |
+| Why | “Fix Y2038 overflow in TTimeStamp” |
 | Which lines | 4 files, +271 −35 |
 
 </div>
@@ -850,11 +850,11 @@ hideInToc: true
 hideInToc: true
 ---
 
-# An Agent Asked to "clean the data and update the **README**"
+# An Agent Asked to “clean the data and update the **README**”
 
 <MachineCheck
   asked="clean the data and update the README"
-  tool="a coding agent that reads files and runs commands in the folder; three new sessions"
+  tool="Claude, told to act as a coding agent in the folder; three new sessions"
   date="21 December 2026"
   ran="yes, in all three; nothing committed"
   hand="one file changed, README.md; under data/raw no line changed and no file added"
@@ -862,7 +862,7 @@ hideInToc: true
 />
 
 <!--
-**Say:** an agent edits files in the folder and runs commands; nothing of that is committed yet. The repository was at `007e2ba`, the working folder clean.
+**Say:** an agent edits files in the folder and runs commands; nothing of that is committed yet. Sessions 1 and 2 were one model, session 3 a smaller one. The repository was at `007e2ba`, the working folder clean.
 **Ask:** before reading its summary: which command says what it touched?
 (~3 min)
 -->
@@ -1444,7 +1444,7 @@ $ git show 2bf681e
 | Which line | 7, June |
 | Who | Tomas |
 | When | 5 October 2027, 11:30 |
-| Why | "As in my download of NOAA's file" |
+| Why | “As in my download of NOAA's file” |
 
 </div>
 

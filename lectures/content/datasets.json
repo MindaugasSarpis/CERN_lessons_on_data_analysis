@@ -3,9 +3,9 @@
  "atlas-higgs-328": {
   "name": "ATLAS Higgs boson machine-learning challenge 2014 (CERN Open Data record 328)",
   "common": {
-   "maker": "the ATLAS collaboration, for the Higgs boson machine-learning challenge (Kaggle, May to September 2014); record title \"Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014\"",
+   "maker": "the ATLAS collaboration, for the Higgs boson machine-learning challenge (Kaggle, May to September 2014); record title “Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014”",
    "address": "https://opendata.cern.ch/record/328, file atlas-higgs-challenge-2014-v2.csv.gz; DOI 10.7483/OPENDATA.ATLAS.ZBP2.M5T8",
-   "licence": "CC0 1.0: \"released under the Creative Commons Zero v1.0 Universal license\", with a request to cite the DOI",
+   "licence": "CC0 1.0: “released under the Creative Commons Zero v1.0 Universal license”, with a request to cite the DOI",
    "size": "818 238 rows × 35 columns; 65 630 848 bytes compressed (checksum adler32:e4717bbe), 195.5 MB as CSV",
    "mark": "-999.0 where a quantity cannot be computed for that collision, in 11 columns (DER_deltaeta_jet_jet: 580 253 rows); 223 574 rows have no mark",
    "checked": "2026-12-17",
@@ -40,7 +40,7 @@
   "common": {
    "maker": "NOAA National Centers for Environmental Information, GHCN-Daily version 3.35, station LH000026730 (Menne et al. 2012)",
    "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv",
-   "licence": "A US government work: no licence named; not CC0. Cite Menne et al. (2012), doi:10.7289/V5D21VHZ, with the access date; \"In most cases, electronic downloads of the data are free.\"",
+   "licence": "A US government work: no licence named; not CC0. Cite Menne et al. (2012), doi:10.7289/V5D21VHZ, with the access date; “In most cases, electronic downloads of the data are free.”",
    "size": "16 columns, 51 041 rows (one per day, 1 January 1881 to 24 August 2025), 6.1 MB",
    "mark": "an empty field for a value not measured; no row for 1790 of the 52 831 days; a quality flag (the second of three flags) on a value that failed a check",
    "checked": "2026-12-17",
@@ -54,7 +54,7 @@
     "columns_used": "DATE, TMAX, TMAX_ATTRIBUTES, TAVG, TAVG_ATTRIBUTES",
     "row_verbatim": "\"LH000026730\",\"1915-07-31\",\"54.6331\",\"25.1\",\"156.0\",\"VILNIUS, LH\",\"    7\",\",,r\",,,\"  204\",\",,E\",\"   95\",\",,E\",\"  159\",\",,r\"",
     "notes": "Line 12 191 of the file, 31 July 1915: 123 characters, then the line end 0A, 124 bytes; TMAX field characters 83–89, bytes 22 20 20 32 30 34 22, offset 00152E2C. If 123 characters do not fit at 14 px, the card cuts the row to \"LH000026730\",\"1915-07-31\",…,\"  204\",\",,E\",…. No row_reading line is worded in the brief; slide 23's note-text reads: \"The characters 204 are the bytes 32 30 34. That they mean 20.4 °C is not in the file.\" Slide 3, <DataCard set=\"ghcn-vilnius\">; the brief's data script is figures/src/p01_information_and_data.py.",
-    "row_reading": "31 July 1915: TMAX \"  204\" = 20.4 °C by NOAA's rule (tenths of °C); source E",
+    "row_reading": "31 July 1915: `TMAX` `\"  204\"` = 20.4 °C by NOAA's rule (tenths of °C); source E",
     "use": "card"
    },
    "p7": {
@@ -101,7 +101,7 @@
   "common": {
    "maker": "NOAA National Centers for Environmental Information, GHCN-Daily (Menne et al. 2012)",
    "address": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
-   "licence": "A US government work: no licence named; not CC0. Cite Menne et al. (2012), doi:10.7289/V5D21VHZ, with the access date; \"In most cases, electronic downloads of the data are free.\"",
+   "licence": "A US government work: no licence named; not CC0. Cite Menne et al. (2012), doi:10.7289/V5D21VHZ, with the access date; “In most cases, electronic downloads of the data are free.”",
    "size": "133 041 lines of 86 characters, 11 441 526 bytes; ASCII only (the file grows)",
    "mark": "elevation -999.9 on 4737 lines, 3.6%",
    "checked": "2026-12-17",
@@ -132,9 +132,9 @@
  "lhcb-d0-401": {
   "name": "K⁻π⁺ candidates of LHCb (D0_KPi.csv)",
   "common": {
-   "maker": "the LHCb collaboration, for the International Masterclasses; record title \"LHCb event file for real measurement\"",
+   "maker": "the LHCb collaboration, for the International Masterclasses; record title “LHCb event file for real measurement”",
    "address": "https://opendata.cern.ch/record/401, file MasterclassData.root; DOI 10.7483/OPENDATA.LHCb.E7EJ.JUWR",
-   "licence": "CC0 1.0: the record page carries the mark \"Creative Commons Zero v1.0 Universal\"",
+   "licence": "CC0 1.0: the record page carries the mark “Creative Commons Zero v1.0 Universal”",
    "size": "91 583 rows × 4 columns: M (MeV/c²), PT (MeV/c), TAU (ns), IPCHI2 (no unit); 3.9 MB as CSV, 1.3 MB as ROOT",
    "mark": "-100.0 in TAU, 49 rows; no mark in M, no NaN; what the selection removed is not in the file",
    "checked": "2026-12-17",
@@ -181,7 +181,7 @@
   "common": {
    "maker": "collected by Jim Dumoulin, Kennedy Space Center; contributed to the Internet Traffic Archive by Martin Arlitt and Carey Williamson, University of Saskatchewan",
    "address": "page https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html; file https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz",
-   "licence": "\"The traces may be freely redistributed.\" and \"Please do not however attempt any analysis beyond general traffic patterns.\"",
+   "licence": "“The traces may be freely redistributed.” and “Please do not however attempt any analysis beyond general traffic patterns.”",
    "size": "1 891 714 requests, one a line, and a piece of 8 bytes; 205 242 368 bytes; 20 676 672 bytes as .gz",
    "mark": "- for an unknown reply size, on 19 726 requests. Nothing marks the end: the file stops in the middle of a line on 28 July, where its description says 31 July",
    "checked": "2026-12-17",
@@ -205,7 +205,7 @@
   "common": {
    "maker": "C. D. Keeling, Scripps Institution of Oceanography, March 1958 to April 1974; NOAA Global Monitoring Laboratory since May 1974 (the file's header)",
    "address": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
-   "licence": "\"made freely available to the public and the scientific community\" (the file's header); NOAA asks for a citation",
+   "licence": "“made freely available to the public and the scientific community” (the file's header); NOAA asks for a citation",
    "size": "867 lines: 41 starting #, 1 header, 825 months (March 1958 to November 2026); 38 894 bytes",
    "mark": "-1 in ndays (195 rows), -9.99 in sdev (196 rows), -0.99 in unc (194 rows); never in average",
    "checked": "2026-12-21",
@@ -219,7 +219,7 @@
     "columns_used": "year, average, sdev; ndays in quick check 9",
     "row_verbatim": "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99",
     "notes": "Line 43, March 1958, 315.71 ppm. Slide 3 'The Data: Mauna Loa Monthly CO₂': the five rows and the first row verbatim; numbers 867 lines = 41 + 1 + 825; marks −1, −9.99, −0.99; Do: point at -9.99 in the row. The brief words no row_reading line.",
-    "row_reading": "March 1958: 315.71 ppm; sdev -9.99, the mark for \"not measured\"",
+    "row_reading": "March 1958: 315.71 ppm; sdev -9.99, the mark for “not measured”",
     "use": "card"
    },
    "p5": {
@@ -249,7 +249,7 @@
    "address": "github.com/root-project/root",
    "licence": "LGPL 2.1 or later (file `LICENSE`)",
    "size": "one commit = id, author, date, message, lines changed; 99 890 commits on `master` on 21 Dec 2026; 1.6 GB on GitHub; 1653 forks",
-   "mark": "a change that was never committed is not in it; the oldest commit names its author \"Unknown Author\"",
+   "mark": "a change that was never committed is not in it; the oldest commit names its author “Unknown Author”",
    "checked": "2026-12-21",
    "verify": "the maker wording; `git rev-list --count master` on a clone (grows by about 10 a day): recount on the build day and print the date of the count",
    "notes": "P5 1.1 A (lines 45-117). Computed with GitHub's API on 17 Dec 2026 and again on 21 Dec 2026 (figures/src/data2027/p5_05_git_and_github.py, cache p5/2026-12-21): 99 811 → 99 890 commits, 1645 → 1653 forks, 718 → 720 contributor entries (accounts plus anonymous e-mail entries, not people). For reading only; nobody in the room clones it. First commit `16d6408`, 16 May 2000, author \"Unknown Author\", \"New repository initialized by cvs2svn.\"; 10.3 commits a day. Key `root-history` named by the brief (line 295)."
@@ -313,7 +313,7 @@
   },
   "decks": {
    "p7": {
-    "what": "income, life expectancy, population of 142 countries, 1952–2007 (slide 38); life expectancy in 2007 of the 25 countries filed under \"Americas\" (slide 45)",
+    "what": "income, life expectancy, population of 142 countries, 1952–2007 (slide 38); life expectancy in 2007 of the 25 countries filed under “Americas” (slide 45)",
     "notes": "Rwanda 1992: 23.6 years (checked in the file: 23.599). Slide 45: 60.9 years (Haiti) to 80.7 (Canada), drawn by the script, no value typed by hand.",
     "use": "source line"
    }
@@ -362,7 +362,7 @@
   "common": {
    "maker": "R's `volcano`, digitised by Ross Ihaka",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/volcano.csv",
-   "licence": "part of R's datasets package (R Core Team, GPL 2 or later); \"These data should not be regarded as accurate.\" (volcano.Rd)",
+   "licence": "part of R's datasets package (R Core Team, GPL 2 or later); “These data should not be regarded as accurate.” (volcano.Rd)",
    "size": "87 × 61 heights",
    "mark": "",
    "verify": "the licence line",
@@ -440,7 +440,7 @@
   "common": {
    "maker": "Bickel, Hammel and O'Connell, Science 187 (1975) 398–404; R's `UCBAdmissions`, via Rdatasets",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv",
-   "licence": "no licence stated for the data; Rdatasets README: \"My understanding is that these datasets are free to re-distribute\" (read 17 Dec 2026)",
+   "licence": "no licence stated for the data; Rdatasets README: “My understanding is that these datasets are free to re-distribute” (read 17 Dec 2026)",
    "size": "24 rows, 5 columns: `rownames`, `Admit`, `Gender`, `Dept`, `Freq`; 4526 applicants; 590 bytes",
    "mark": "no mark; the departments are letters A to F, and the university's other departments are not in the table",
    "checked": "2026-12-17",
@@ -462,13 +462,13 @@
  "morley-1879": {
   "name": "Michelson's 100 measurements of the speed of light, 1879",
   "common": {
-   "maker": "A. A. Michelson, US Naval Academy, report dated 20 February 1880 (Astronomical Papers of the American Ephemeris, vol. 1); the five blocks of 20 runs drawn by S. M. Stigler, Annals of Statistics 5 (1977); R's `morley`",
+   "maker": "A. A. Michelson, US Naval Academy, Astronomical Papers of the American Ephemeris and Nautical Almanac 1 (1882) 109; the five blocks of 20 runs drawn by S. M. Stigler, Annals of Statistics 5 (1977) 1055; R's `morley`",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/morley.csv",
    "licence": "measurements of 1879, public domain; R's `datasets` package is GPL",
    "size": "`Expt` 1–5 (five blocks of 20 runs in a row), `Run` 1–20, `Speed` in km/s minus 299 000; 100 rows in time order",
    "mark": "no mark: every row has a value. The file does not say that the speeds are in air, nor which corrections were applied",
    "checked": "2026-12-17",
-   "notes": "Address returned 200 on 17 Dec 2026. `Speed` + 299 000 equals the column \"Velocity of light in air\" of Michelson's table (Project Gutenberg #11753), row by row. Each row is one set of ten readings; mirrors 1986.23 ft = 605.4 m apart. The blocks are Stigler's division (HistData help page), not Michelson's experiments; two block boundaries fall inside a day. Three values for light in air on the file's scale, 299 700.5 to 299 734.5 km/s (the highest from the MASS `michelson` and HistData `Michelson` help pages); derivations in lectures/workbook/docs/lectures/lecture_9.md. The printed volume's year (1880 or 1882) is not settled. Data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py."
+   "notes": "Address returned 200 on 17 Dec 2026. `Speed` + 299 000 equals the column \"Velocity of light in air\" of Michelson's table (Project Gutenberg #11753), row by row. Each row is one set of ten readings; mirrors 1986.23 ft = 605.4 m apart. The blocks are Stigler's division (HistData help page), not Michelson's experiments; two block boundaries fall inside a day. Three values for light in air on the file's scale, 299 700.5 to 299 734.5 km/s (the highest from the MASS `michelson` and HistData `Michelson` help pages); derivations in lectures/workbook/docs/lectures/lecture_8.md. The volume's title page says 1882; Newcomb's note before Michelson's part is dated 20 February 1880. Data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py."
   },
   "decks": {
    "p9": {
@@ -484,7 +484,7 @@
  "rutherford-geiger-1910": {
   "name": "Rutherford and Geiger's α-particle counts, 1910",
   "common": {
-   "maker": "E. Rutherford and H. Geiger, with a note by H. Bateman, \"The probability variations in the distribution of α particles\", Philosophical Magazine 20 (1910) 698–707",
+   "maker": "E. Rutherford and H. Geiger, with a note by H. Bateman, “The probability variations in the distribution of α particles”, Philosophical Magazine 20 (1910) 698–707",
    "address": "https://zenodo.org/records/1430880 (open scan, CC0); doi:10.1080/14786441008636955",
    "licence": "published 1910, public domain; the scan on Zenodo CC0",
    "size": "particles in an interval (0 to 14); number of intervals; 15 rows; 2608 intervals, 10 097 particles",
@@ -509,7 +509,7 @@
    "maker": "NASA planetary fact sheets, one page per planet; Dr. David R. Williams, NSSDCA, NASA Goddard Space Flight Center",
    "address": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/<planet>fact.html",
    "licence": "US government work",
-   "size": "8 rows × 2 values, from \"Orbital parameters\": \"Semimajor axis (10⁶ km)\", \"Sidereal orbit period (days)\"",
+   "size": "8 rows × 2 values, from “Orbital parameters”: “Semimajor axis (10⁶ km)”, “Sidereal orbit period (days)”",
    "mark": "no mark and no uncertainty",
    "checked": "2026-12-17",
    "verify": "the pages' terms; on the build day the eight pages, their \"Last Updated\" lines and the sixteen values (P10 7.3 item 3); Saturn's sidereal period 10 755.699 days against 10 759.22 in other tables (from memory)",

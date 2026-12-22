@@ -300,8 +300,9 @@ The five checks of slide 10 set a table against rules written before
 the count, which is verification, although one of them is named Validity
 and such checks are often called data validation.
 
-Run on 21 December 2026: a chat assistant that runs Python, with
-`penguins.csv` attached, in three new chats. The question as a student
+Run on 21 December 2026: Claude, told to answer as a chat assistant that
+may run Python, given `penguins.csv`, in three new sessions, run 3 with a
+smaller model than runs 1 and 2 ([how the runs were made](../checks.md#runs)). The question as a student
 types it:
 
 ```text
@@ -317,7 +318,7 @@ it is not NA, to two decimals, the number of rows used and the number left
 out, and show the code.
 ```
 
-All three chats ran code on the file and answered 43.92 mm, and each said
+All three runs used code on the file and answered 43.92 mm, and each said
 that 2 rows are `NA` and that the mean is over the other 342. The
 expectation of the brief (a mean with no count, a mean of the 333
 complete rows, or a number from memory) did not happen. The slide shows
@@ -336,19 +337,19 @@ Filling the two with their species' means (an Adelie and a Gentoo) gives
 that calls `dropna()` on the whole table before taking the mean gets the
 third line without a word.
 
-??? note "Chat 1, as asked: the answer"
+??? note "Run 1, as asked: the answer"
 
     The mean bill length is **43.92 mm**. That is 43.9219 before rounding.
 
     The file has 344 rows. Two of them have no bill length (they are marked `NA`), so I left them out and averaged the other 342. The script is at mean_bill.py.
 
-??? note "Chat 2, as asked: the answer"
+??? note "Run 2, as asked: the answer"
 
     The mean bill length is **43.92 mm**.
 
     I took it from the `bill_length_mm` column of `penguins.csv`. The file has 344 rows, and 2 of them have no bill length (they show as `NA`). The mean is over the other 342 penguins: 43.9219 mm before rounding.
 
-??? note "Chat 3, as asked: the answer"
+??? note "Run 3, as asked: the answer"
 
     The mean bill length is 43.92 mm (43.9219 to four decimals).
 
@@ -356,7 +357,7 @@ third line without a word.
 
     The script is mean_bill.py.
 
-??? note "The specification, in a fourth chat: the answer"
+??? note "Run 4, the specification in a fourth session: the answer"
 
     The mean of bill_length_mm over the rows where it is not NA is **43.92 mm**.
 
@@ -680,7 +681,8 @@ common; within each age group the vaccinated rate is the lower one.
     add nothing this lecture needs.
 
     **The machine check:** run the student's prompt on the room's own chat
-    tools before the lecture, with `penguins.csv` attached, and replace
+    tools before the lecture, with `penguins.csv` attached (the recorded runs used no chat
+    product, and another tool may answer otherwise), and replace
     the machine's line of slide 32 if the answer differs (a mean with no
     count, or 43.99 mm from 333 rows). Slide 33 holds whatever the tools
     answer.

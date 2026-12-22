@@ -246,8 +246,10 @@ each number. A test (slides 23–33) is a verification kept in the
 repository and run on every rebuild.
 
 The question as a student types it: "By how much do GISTEMP and HadCRUT5
-differ in 2024?", with the two files of 17 December 2026 attached. Run on
-22 December 2026 in three new chats of an assistant that runs Python, and
+differ in 2024?", with the two files of 17 December 2026 given. Run on
+22 December 2026 in three new sessions of Claude, told to answer as a chat
+assistant that may run Python, run 3 with a smaller model than runs 1 and
+2 ([how the runs were made](../checks.md#runs)), and
 once with no file. All three runs with the files ran code (each tried
 pandas first, which was not installed, and rewrote the script with the
 standard library); none gave the plain subtraction.
@@ -621,7 +623,8 @@ Science Europe's six headings, filled in for this lecture's folder:
     (√(3² + 4²) = 5).
 
     **Before the lecture:** run the student's question of slide 34 on the
-    room's own chat tools, with and without the two files, and replace the
+    room's own chat tools, with and without the two files (the recorded runs used no chat
+    product, and another tool may answer otherwise), and replace the
     machine row of slides 34–35 if the answers differ.
 
 ## Check yourself

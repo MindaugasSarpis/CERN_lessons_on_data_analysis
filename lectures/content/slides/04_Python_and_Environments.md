@@ -129,7 +129,7 @@ hideInToc: true
 | What | When | How many | Source |
 |--|--|--|--|
 | Gene names shown as dates: `SEPT2` as `2-Sep` | 2016 | 704 of 3597 papers with gene lists | Ziemann and others, *Genome Biology* |
-| Human genes renamed for this reason | 2020 | 27 | HUGO Gene Nomenclature Committee |
+| Human genes renamed for this reason | 2019 | 27 | HUGO Gene Nomenclature Committee |
 | A mean over rows 30 to 44 instead of 30 to 49 | 2010, found in 2013 | one of three errors behind 2.2%, not −0.1% | Reinhart and Rogoff; Herndon, Ash and Pollin |
 
 </div>
@@ -137,7 +137,7 @@ hideInToc: true
 <!--
 **Say:** each error was found years later, by people who had the file. Written steps can be read the same day.
 **Say:** the 2.2% against −0.1% is growth above 90% debt; the row range was one of three errors that together made the difference.
-**If asked:** Ziemann, Eren and El-Osta, Genome Biology 17 (2016) 177; Herndon, Ash and Pollin, PERI working paper 322 (2013).
+**If asked:** Ziemann, Eren and El-Osta, Genome Biology 17 (2016) 177; the genes were renamed from April to October 2019 (dates in HGNC's database), the rule was published in August 2020 (Bruford and others, Nature Genetics 52, 754–758); Herndon, Ash and Pollin, PERI working paper 322 (2013).
 (~2.5 min)
 -->
 
@@ -958,15 +958,15 @@ hideInToc: true
 
 <MachineCheck
   asked="Python for the rise of CO2 per decade"
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
   hand="8.64 ppm (1959 to 1969) and 26.34 ppm (2015 to 2025), from 825 rows"
-  machine="8.1 and 26.2 ppm per decade (lines fitted inside 1960–1969 and 2020–2026); one chat: 17, one line through all months"
+  machine="8.1 and 26.2 ppm per decade (lines fitted inside 1960–1969 and 2020–2026); run 3: 17, one line through all months"
 />
 
 <!--
-**Say:** the prompt is as a student writes it, with the file, in three new chats. All three ran code. Two fitted a line inside each calendar decade, from 1960–1969 to 2020–2026, the last of 83 months; the third led with one line through all 825 months, 17 ppm per decade.
+**Say:** the prompt is as a student writes it, with the file, in three new sessions. All three ran code. Two, of one model, fitted a line inside each calendar decade, from 1960–1969 to 2020–2026, the last of 83 months; the third, a smaller model, led with one line through all 825 months, 17 ppm per decade.
 **Ask:** which decades did it take, and from how many months each?
 (~4 min)
 -->
@@ -979,9 +979,9 @@ hideInToc: true
 
 <MachineCheck part="check"
   verify="825 rows read; the mean of 1959 by hand, 315.98 ppm"
-  validate="a decade is 120 months: the first holds 22 in two chats, the last 83 in all three">
+  validate="a decade is 120 months: the first holds 22 in two runs, the last 83 in all three">
 
-| Check | By hand | Chat 1 | Chat 2 | Chat 3 |
+| Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
 | Rows read | 825 | 825 | 825 | 825 |
 | Months, first and last decade | 120, 120 | 22, 83 | 22, 83 | 120, 83 |
@@ -990,12 +990,12 @@ hideInToc: true
 
 </MachineCheck>
 
-<div class="note-text mt-sm">Chats 1 and 2: <code>d["decade"] = (d["year"] // 10) * 10</code></div>
+<div class="note-text mt-sm">Runs 1 and 2: <code>d["decade"] = (d["year"] // 10) * 10</code></div>
 
 <!--
 **Say:** count the rows first; then the months in each group; then one year by hand, from twelve numbers of the file.
 **Ask:** which of the checks fails? The months per group: 22 and 83, not 120.
-**Say:** chat 2 also printed the hand numbers, 8.64 and 26.34, as a side check; it led with the fitted lines.
+**Say:** run 2 also printed the hand numbers, 8.64 and 26.34, as a side check; it led with the fitted lines.
 (~3 min)
 -->
 
@@ -1026,7 +1026,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_decades.svg">
 
-<div class="note-text mt-sm">Chats 1 and 2 printed this change too: 4.64 and 4.6 ppm. By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
+<div class="note-text mt-sm">Runs 1 and 2 printed this change too: 4.64 and 4.6 ppm. By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
 
 <!--
 **Say:** the machine's line, on one year: `1958 // 10` counts the whole tens, 195; times 10 it is 1950, the group's name. 2026 gives 2020.
@@ -1321,7 +1321,7 @@ python is …/envs/analysis/bin/python
 **Live:** in a terminal, `echo $PATH | tr ':' '\n'` and `type python`; then `conda activate analysis` and the same two lines: the prompt changes from `(base)` to `(analysis)`. The two cards on the clicks are the fallback.
 **Ask:** which line of the list changed? The first; so another `python` answers.
 **Say:** `PATH` is one text with a `:` between folders; `tr` puts each on a line of its own. Nothing is copied: the environment's `bin` takes the place of base's.
-**If asked:** the cards were recorded on Linux with zsh. `…` is `/opt/homebrew/Caskroom/miniforge/base` on a Mac with Homebrew; in Git Bash the path is `/c/Users/<you>/miniforge3/envs/analysis/python`, without `bin`.
+**If asked:** the cards were recorded on Linux with zsh. `…` is `/Users/<you>/miniforge3` on a Mac (`/opt/homebrew/Caskroom/miniforge/base` where Homebrew installed it); in Git Bash the path is `/c/Users/<you>/miniforge3/envs/analysis/python`, without `bin`.
 (~3.5 min)
 -->
 
@@ -1442,7 +1442,7 @@ class: cern
 |--|--|--|
 | Data | CMS, 2012: 29 308 627 events, 2 279 files | CMS, 2016: 45 235 604 events, 29 files |
 | Made with | release `CMSSW_5_3_7_patch5` | release `CMSSW_10_6_26` |
-| Read with | release `CMSSW_5_3_32`, in a container image | "common ROOT and Python tools" |
+| Read with | release `CMSSW_5_3_32`, in a container image | “common ROOT and Python tools” |
 
 </div>
 

@@ -770,7 +770,7 @@ hideInToc: true
 
 <MachineCheck
   asked="Find which of these 2000 station ids are in GHCN's station list."
-  tool="a chat assistant that runs Python, the 2000 ids and the station list attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; files given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
   hand="1403 of the 2000 lines are in the list, 1397 different ids (six stand twice)"
@@ -785,7 +785,7 @@ found = [x for x in ids if x in S]
 <div class="note-text mt-sm">For each id in <code>ids</code>, keep it if it is in the set <code>S</code>. <code>in</code> on a set: one bucket, about one comparison.</div>
 
 <!--
-**Say:** the prompt as a student types it, both files attached, in three new chats. All three ran code and built a set of the 133 041 ids before testing a single id: no scan. In this chat `ids` holds the 2000 wanted ids.
+**Say:** the prompt as a student types it, both files given, in three new sessions. All three ran code and built a set of the 133 041 ids before testing a single id: no scan. In the code shown, run 1's, `ids` holds the 2000 wanted ids.
 **Ask:** the same line with `sid`, a list, in place of `S`: how many comparisons for 2000 ids? At most 2000 × 133 041 = 266 million.
 **Say:** `in` is written as one word whatever it costs: on a set one bucket, on a list a scan.
 (~4 min)

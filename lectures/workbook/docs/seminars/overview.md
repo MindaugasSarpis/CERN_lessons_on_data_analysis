@@ -1,99 +1,152 @@
-# The Seminars — How They Work
+# The Seminars: How They Work
 
-Every lecture from week 2 on is paired with a **hands-on seminar**. Week 1 is
-lecture only. A page carries the number of its lecture, except Seminar 1,
-which pairs with Lecture 2; there is no Seminar 2. Each seminar takes about
-two hours (Seminar 5, the first Python, runs longer), all of it in class: there is no homework, and no session depends on
-work done at home. The seminars practise the course's four aims:
-🔧 tool-agnostic, ♻️ reproducible, ⚙️ automated, 📁 well-organised data & files.
+Every lecture is paired with a **hands-on seminar** of the same number, from
+Seminar 1 with Lecture 1 to Seminar 14 with Lecture 14. A seminar takes
+about two hours (Seminar 4, the first Python, 15 minutes more), all of it in
+class: there is no homework, and no session needs a file from an earlier
+one. The seminars practise the course's four aims:
+🔧 tool-agnosticism, ♻️ reproducibility, ⚙️ automation, 📁 efficient work
+with data and files.
 
-**Which seminar goes with which lecture:** Lecture 02 → Seminar 1,
-03 → 3, 04 → 4 (and the install page), 05 → 5, 06 → 6, 07 → 7, 08 → 8,
-09 → 9.
+## One question per week { #questions }
 
-## One thread, one question per week
+The daily record of the Vilnius station since 1881 is used in Seminars 1, 2,
+6, 9, 11 and 14; the others use other open data.
 
-The seminars ask one question per week about real weather and climate data
-that anyone can fetch: the daily record of the Vilnius station since 1881
-(NOAA's GHCN-Daily), the weather of Vilnius from a weather model, CO₂ at
-Mauna Loa, the temperature of the Earth. Each question is answered by the
-end of the session. Week by week they add one tool: the editor and a
-README (1), the bytes of a file (3), the shell (4), Python (5), Git (6),
-plots (7), pandas (8), Snakemake (9).
+| Seminar | The question | New in this session | Folder |
+|--|--|--|--|
+| [1 · Data](seminar_01.md) | Do NOAA's daily record and the State Data Agency's table give the same July for Vilnius? | VS Code, its Hex Editor, a README | `vilnius-s01` |
+| [2 · Inside a Computer](seminar_02.md) | How large is the Vilnius record: as text, zipped, as a spreadsheet file, and open in a spreadsheet? | a logic simulator, the process list | `inside-a-computer` |
+| [3 · Command Line](seminar_03.md) | For how long was NASA's web server silent in August 1995? | the shell, a script `rebuild.sh` | `log-seminar` |
+| [4 · Python](seminar_04.md) | By how much did the Arctic's December sea ice change per decade? | Python, conda | `co2-s04` |
+| [5 · Git and GitHub](seminar_05.md) | Your partner proposes a change to your repository: what exactly does it change, and do you take it? | Git, GitHub | `s05` |
+| [6 · Visualisation](seminar_06.md) | Which bin width and which chart tell a visitor how long to wait for the next eruption of Old Faithful? | Matplotlib | `figures-s06` |
+| [7 · pandas](seminar_07.md) | Was the ozone over New York in the summer of 1973 higher on hot days? | pandas | `seminar-07` |
+| [8 · NumPy](seminar_08.md) | How sure is a number, and how do you check the ± a program hands you? | NumPy | `uncertainty-s08` |
+| [9 · SciPy](seminar_09.md) | How fast has Vilnius warmed, with what ±, and does the tool change the answer? | SciPy | `fit-seminar` |
+| [10 · Signal and Background](seminar_10.md) | How many D⁰ decays are in the LHCb file, and what is their mass? | uproot, for ROOT files | `peak-s10` |
+| [11 · Snakemake](seminar_11.md) | Has the warming around the Baltic Sea sped up since 1990, and can one command rebuild the answer? | Snakemake | `workflow-seminar` |
+| [12 · Algorithms](seminar_12.md) | Which two airports of Germany are nearest to each other, and how many distances did it take to find them? | `bisect` and `time`, from Python's standard library | `algorithms` |
+| [13 · Computing](seminar_13.md) | How long does this laptop need for one month and for one year of New York taxi trips, and do four processes help? | `multiprocessing`, pyarrow for Parquet files | `computing-s13` |
+| [14 · scikit-learn](seminar_14.md) | How well does an LLM find the daily maxima that NOAA flagged in the Vilnius record? | scikit-learn | `ml-seminar` |
 
-- **Every seminar stands on its own.** It starts in a new, empty folder
-  and hands out no file: the data is typed from the page or fetched by the
-  code itself from an openly available data set at its public address
-  (the real weather of Vilnius from the Open-Meteo archive, NOAA's Mauna
-  Loa CO₂ table, and others, each with its source and licence). Missing a
-  week costs nothing; nothing has to be carried over from an earlier
-  session.
-- **Seminar 5** is the first Python of the room and its first conda
-  environment: the interpreter, a script in VS Code, a list and a loop over
-  six typed hours; then scripts on Open-Meteo's forecast and NOAA's station
-  files.
-- **Seminar 6** is Git: the lecturer reads the history of a public data
-  repository, `datasets/global-temp`; the room clones
-  [MindaugasSarpis/weather-project](https://github.com/MindaugasSarpis/weather-project)
-  (about 0.5 MB), finds who changed its mean, takes the change back and
-  publishes it to their own GitHub. The other seminars do not need Git.
-- **Weeks 8 and 9 share one conda environment, `analysis`.** Seminar 8
-  creates it with one `conda create` line and adds pandas and Matplotlib;
-  Seminar 9 adds the package of its week (`conda install`, then
-  the file is written again). Whoever missed a week creates it with the
-  line on that week's page.
-- **One new tool per seminar from week 8:** pandas (8), Snakemake (9). The
-  lecture of the week gives the idea; the seminar shows
-  the tool at work and then gives the room a problem to solve with it.
-- **Your project:** from week 8, the problem of each seminar can be asked
-  of your own file instead.
-- **The terminal:** zsh on macOS and Git Bash on Windows, in the terminal
-  of VS Code. They take the same commands, so a line typed on the projector
-  is the line typed on every laptop.
+In Seminars 8, 9 and 10 the showcase answers the question above, and the
+pairs then solve a second one on other data: Newcomb's timing of light (8), the
+periods of exoplanets (9), the J/ψ in CMS events (10).
+
+- **Every seminar stands on its own.** It starts in a new, empty folder and
+  hands out no file: the data are typed from the page or fetched from a
+  public address, with the source, and the licence where one is named, on
+  the page.
+- **Installs are part of the session:** VS Code in Seminar 1; Git in
+  Seminar 3, on Windows with Git Bash; Miniforge and the Python extension of
+  VS Code in Seminar 4; a GitHub account in Seminar 5.
+  Whoever missed one follows [Setup](../setup.md) or, for Seminar 4,
+  [Install Python and Git](install_python_git.md).
+- **The terminal**, from Seminar 3: zsh on macOS and Git Bash on Windows, in
+  the terminal of VS Code. The lines typed are the same in both.
+- **Git**, installed in Seminar 3, is used in Seminar 5, in Seminar 11 (a
+  commit and a fresh clone on the same laptop) and in the project steps that
+  commit or clone.
+
+## The conda environments { #environments }
+
+Seminars 1 to 3 need no Python and make no environment. After that there
+are two, `analysis` for the seminars and `project` for a student's project:
+
+| | `analysis` | `project` |
+|--|--|--|
+| For | the seminar of the day | your own project |
+| Made in | Part 1 of each page from [Seminar 4](seminar_04.md#start) on, by the `conda create` line there | [Seminar 11, section 9](seminar_11.md#project-env), from the `environment.yml` in the project's folder |
+| Holds | Python and the packages of the day; an older `analysis` is replaced (Seminar 13 adds to it instead) | the packages the project's scripts import |
+| Used in | Seminars 4 to 14 | the project steps of Seminars 11, 12 and 13 |
+
+The packages come from conda-forge, with one exception: Snakemake, in
+Seminar 11, comes from the channel bioconda. From Seminar 4 on, each session
+writes its environment into `environment.yml`.
 
 ## How a page works
 
-A seminar has four parts. **Set up** makes the day's folder and, when
-needed, the conda environment. In the **Showcase** the lecturer runs three
-to five complete examples from the page, each on real data, with what to
-notice and a question for the room; a table of the calls they used closes
-it. Then **the problem**: one real question, worked on in pairs with any
-tools, an LLM included. First a prediction, then the work, then checks that
-no LLM can do for you (a number by hand, the units and the uncertainty read
-off the result, the answer set against the prediction), and last one
-figure or number with two sentences. Hints and a worked solution are
-folded under it. In **Show and discuss** two or three pairs show their
-answer. The **▶ Steps** button (bottom right) shows the page one step at a
-time.
+A seminar has four parts. **Set up** makes the day's folder and, from
+Seminar 4 on, the environment. In the **Showcase** the lecturer runs three
+to five examples from the page, with what to notice and questions for the
+room; one of them puts a question to a chat tool or a coding agent and checks
+what comes back. A card of the tools or calls used closes it. Then **the
+problem**, worked on in pairs with any tools, an LLM included: predict,
+solve, check the machine's work, hand in. Hints and a worked solution are
+folded under it. In **Show and discuss** a few pairs show their answer. Near
+the top, "If time runs short" names what to leave out. The **▶ Steps**
+button (bottom right) shows the page one step at a time.
+
+## The check log, `AI_USE.md` { #check-log }
+
+Each session's folder has a file `AI_USE.md` (in Seminar 5 it is in the
+repository `temp-2024`), with one entry of four lines per result:
+
+```text
+- Tool: its name, what it was given, the date.
+- Predicted: the value expected before asking, with a reason.
+- Verified: the check, its number.
+- Validated: the check, its number.
+```
+
+**Verified** sets the result against its specification: the rows counted,
+the unit, a few values by hand. **Validated** sets the specification against
+the question: a second source, a reference, the prediction. A kind that was
+not checked is written "not checked". The project has its own `AI_USE.md` in
+the same form. The [Course map of the checks](../checks.md) lists the
+checks of the lectures.
 
 ## The folder of a seminar
 
-Each seminar makes a new folder in the home folder, `weather-s01` to
-`weather-s09` (Seminar 6 clones its repositories into `s06`). Seminar 9
-ends with this layout:
+The folders are named in the table above. Seminar 11 ends with this layout:
 
 ```text
-weather-s09/
+workflow-seminar/
 |- Snakefile            # the rules: what each step reads and writes
 |- environment.yml      # the conda environment `analysis`
+|- AI_USE.md            # the check log
 |- data/
-|  |- raw/              # the station files as downloaded, never edited
-|- scripts/             # one Python script per step
-|- results/             # yearly means, fits and the figure, made by the rules
+|  |- raw/              # the files as downloaded
+|- scripts/             # the Python scripts that the rules run
+|- results/             # yearly means, fits, the table and the figures, made by the rules
 |- dag.svg              # the workflow as a picture
+|- .gitignore           # keeps data/ and results/ out of Git
 ```
 
-Deleting `results/` and running `snakemake -c 4` makes every result again.
-The same layout is a sound default for your own project.
+Deleting `results/` and running `snakemake -c 4` makes the yearly means, the
+fits, the table, the figures and the test result again.
+The project's one command, written in the same seminar, uses the same two
+folders, `data/raw` and `results`.
 
 ## Seminars and your project
 
 | | **The seminars** | **Your project** |
 |--|--|--|
-| What | One hands-on session per week on open weather and climate data | One project of your own, developed across the semester |
-| Topic | Set by the page | **Entirely your choice**: field, data, and form (analysis, app, dashboard, educational piece) |
-| Continuity | Each seminar starts from an empty folder; its data is typed or fetched from a public address | Grows all term; the seminar skills are meant to be carried into it |
-| Assessed | No | Yes: repository, one-page report, short video, final presentation (see Lecture 1) |
+| What | One hands-on session per week on open data | One project of your own, developed through the semester in a GitHub repository |
+| Topic | Set by the page | **Your choice**: the question and the data |
+| Continuity | Each seminar starts from an empty folder | Developed through the semester, one step per project section |
+| Assessed | No | Yes, the whole grade: the repository, a one-page report, a short video, a presentation in week 15 or 16 (see [Lecture 1](../lectures/lecture_1.md)) |
 
-How much the two overlap is up to you: a seminar step can be repeated on
-your own data, or your project can go somewhere else entirely.
+Every page has a line "With your own project data": the week's method,
+applied to your own project. Twelve pages also have a step for the project.
+
+**In the session:** one mean with its ± ([8](seminar_08.md#project)); one fit
+([9](seminar_09.md#project)); the environment `project` and one command that
+runs every step ([11](seminar_11.md#project)); a test with a known answer and
+the exact versions ([12](seminar_12.md#project)); the one command run in a
+fresh clone and timed ([13](seminar_13.md#project)); the check log brought up
+to date ([14](seminar_14.md#project)).
+
+**Optional:** a question, a source and `AI_USE.md`
+([1](seminar_01.md#project)); `environment.yml`, the check log and a first
+script ([4](seminar_04.md#project)); the repository on GitHub
+([5](seminar_05.md#project)); one figure ([6](seminar_06.md#project)); five
+checks of the table ([7](seminar_07.md#project)); the procedure and three
+checks, written before the result is looked at
+([10](seminar_10.md#project)).
+
+The project steps of Seminars 6 to 9 run in `analysis` and add their library
+to the project's `environment.yml`, from which Seminar 11 makes `project`.
+Nothing is due outside class until the day of the presentation, when the
+repository, the report and the video are due.

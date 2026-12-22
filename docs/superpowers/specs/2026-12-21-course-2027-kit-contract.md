@@ -99,7 +99,7 @@ answer below.
 ```md
 <MachineCheck
   asked="Is Vilnius getting warmer? Fit the yearly means."
-  tool="a chat assistant that runs Python"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes"
   hand="+0.55 ± 0.11 °C per decade, 1991–2024 (34 years)"
@@ -119,8 +119,9 @@ answer below.
 machine", columns "Result" and, for the machine row, a line under it with
 the prompt as asked, the tool, the date and whether code ran. `part="check"`:
 the slot (a table) and then the check line in the accent colour. Both carry
-the corner tag "Machine check". The tool is named as the room knows it on
-the day; a committed file names no model version.
+the corner tag "Machine check". The tool is named as it was run: what it
+is, what it was told and given, how many sessions (workbook page `checks.md`,
+"How the runs were made"); a committed file names no model version.
 
 ### Corner tags
 

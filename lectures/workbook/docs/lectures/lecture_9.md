@@ -172,8 +172,10 @@ answer (1.49902 ± 0.00060 for 1.5, slides 56–60); validation, the start
 year, what the ± is, and whether a straight line suits 134 years.
 
 The question as a student types it: "Is Vilnius getting warmer? Fit the
-yearly means.", with `LH000026730.csv` attached. Run on 21 December 2026 in
-three new chats of an assistant that runs Python. All three answered "yes"
+yearly means.", with `LH000026730.csv` given. Run on 21 December 2026 in
+three new sessions of Claude, told to answer as a chat assistant that may
+run Python, run 3 with a smaller model than runs 1 and 2
+([how the runs were made](../checks.md#runs)). All three answered "yes"
 and ran code:
 
 | Run | Years kept | Slope | Its ± |
@@ -376,7 +378,9 @@ known answer found a fault in the data (For the Curious).
     slide 51 say "miss in error bars" for "pull".
 
     **Before the lecture:** run the student's prompt on the room's own
-    chat tools and replace the machine row of slide 37 if the answer
+    chat tools (the recorded runs used no chat
+    product, and another tool may answer otherwise)
+    and replace the machine row of slide 37 if the answer
     differs; open the two addresses of slide 36.
 
 ## Check yourself

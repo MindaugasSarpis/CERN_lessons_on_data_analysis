@@ -268,15 +268,15 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | --- | --- | --- |
 | machine check | The number by hand, the machine's number, and the check that tells them apart. | [Week 1, slide 44](lectures/lecture_1.md); also [Week 6, slide 34](lectures/lecture_6.md), [Week 7, slide 32](lectures/lecture_7.md) |
 | magic number | The first bytes of a file, saying what it is: `%PDF` for a PDF. | Lecture 3 (2026), slide 47 |
-| mark | How a file writes "unknown": an empty field, NA, −9.99, −999.0. | [Week 3, slide 3](lectures/lecture_3.md); also [Week 6, slide 3](lectures/lecture_6.md), [Week 7, slide 7](lectures/lecture_7.md), [Week 12, slide 48](lectures/lecture_12.md), Lecture 4 (2026), slide 27 |
-| mark (missing-value mark) | How a file writes "unknown": an empty field, NA, −9.99, −999.0. | [Week 1, slide 28](lectures/lecture_1.md) |
+| mark | How a file writes “unknown”: an empty field, NA, −9.99, −999.0. | [Week 3, slide 3](lectures/lecture_3.md); also [Week 6, slide 3](lectures/lecture_6.md), [Week 7, slide 7](lectures/lecture_7.md), [Week 12, slide 48](lectures/lecture_12.md), Lecture 4 (2026), slide 27 |
+| mark (missing-value mark) | How a file writes “unknown”: an empty field, NA, −9.99, −999.0. | [Week 1, slide 28](lectures/lecture_1.md) |
 | Markdown | Plain text with a few signs for structure: `#` for headings, `-` for lists. | Lecture 2 (2026), slide 48 |
 | mean | The values added, divided by how many there are. | [Week 1, slide 4](lectures/lecture_1.md); also [Week 6, slide 4](lectures/lecture_6.md), [Week 7, slide 18](lectures/lecture_7.md), [Week 12, slide 49](lectures/lecture_12.md), Lecture 8 (2026), slide 17 |
 | median | The middle of the sorted values: as many below it as above. | [Week 6, slide 48](lectures/lecture_6.md); also [Week 7, slide 28](lectures/lecture_7.md), [Week 12, slide 49](lectures/lecture_12.md), Lecture 7 (2026), slide 36, Lecture 8 (2026), slide 22 |
 | memory | Numbered cells of bytes the CPU reads and writes while a program runs; emptied when the power goes. | [Week 2, slide 28](lectures/lecture_2.md) |
 | merge | Joining two lines of commits; changes to different lines join without help. | [Week 5, slide 34](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
 | merge sort | A sort that sorts each half, then merges the two sorted halves. | [Week 12, slide 43](lectures/lecture_12.md) |
-| method | A function of a value's type, written after a dot: line.split(","). | [Week 4, slide 14](lectures/lecture_4.md); also Lecture 5 (2026), slide 16 |
+| method | A function of a value's type, written after a dot: `line.split(",")`. | [Week 4, slide 14](lectures/lecture_4.md); also Lecture 5 (2026), slide 16 |
 | middle of each day | The value halfway between a day's lowest and highest reading: a common daily mean. | Lecture 1 (2026), slide 6 |
 | minimum | The lowest value of S, where its slope is zero. | [Week 9, slide 9](lectures/lecture_9.md) |
 | miss (residual) | Data minus model: dᵢ = yᵢ − f(xᵢ). | [Week 9, slide 8](lectures/lecture_9.md) |
@@ -466,7 +466,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | token | A piece of text a language model reads and writes: a word or part of one. | [Week 14, slide 35](lectures/lecture_14.md) |
 | tolerance | How far two numbers may differ and still count as equal. | [Week 11, slide 27](lectures/lecture_11.md) |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | Lecture 1 (2026), slide 8 |
-| tool call | Text written by the model that the chat tool carries out, here a program that it runs; the result is appended to the text. | [Week 14, slide 53](lectures/lecture_14.md) |
+| tool call | Text written by the model that the tool around it carries out, here a program that it runs; the result is appended to the text. | [Week 14, slide 53](lectures/lecture_14.md) |
 | toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | [Week 9, slide 38](lectures/lecture_9.md) |
 | traceback | Python's report of an error: the lines it was running, the last one first to read at the bottom. | [Week 4, slide 26](lectures/lecture_4.md) |
 | training set | The rows a classifier learns from. | [Week 14, slide 26](lectures/lecture_14.md) |
@@ -492,7 +492,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | Term | Meaning | First on |
 | --- | --- | --- |
 | validation | A check of a specification against the question: the rows, the definition and what the result is compared with suit this use. | [Week 1, slide 44](lectures/lecture_1.md) |
-| value | One piece of data in a program: 315.71, "Vilnius", True. | [Week 4, slide 12](lectures/lecture_4.md) |
+| value | One piece of data in a program: `315.71`, `"Vilnius"`, `True`. | [Week 4, slide 12](lectures/lecture_4.md) |
 | variable | What one field of every row records, with its name and its unit. | [Week 1, slide 37](lectures/lecture_1.md); also Lecture 5 (2026), slide 7 |
 | variance | The squared deviations added and divided by N − 1. | [Week 7, slide 21](lectures/lecture_7.md); also Lecture 8 (2026), slide 19 |
 | vector | A picture stored as shapes (`.svg`, `.pdf`), sharp at any size; a raster (`.png`) stores pixels. | Lecture 7 (2026), slide 88 |

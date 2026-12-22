@@ -889,7 +889,7 @@ hideInToc: true
 
 <MachineCheck
   asked="Which hour had the most requests? Give me one command for the terminal. (Lines 1 and 2 of the log in the prompt.)"
-  tool="a chat assistant that runs Python, the .gz attached; five new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; .gz given; five new sessions"
   date="21 December 2026"
   ran="yes, in all five"
   hand="13/Jul/1995:09, one hour of one day, as written: 14 926, with grep -c"
@@ -897,7 +897,7 @@ hideInToc: true
 />
 
 <!--
-**Say:** the question as a student types it, with two lines of the log and the packed file, in five new chats. All five ran code and gave the same hour as the hand count. `grep -c` counted the one hour it was told; the machine compared every hour.
+**Say:** the question as a student types it, with two lines of the log and the packed file, in five new sessions, four of one model and one of a smaller. All five ran code and gave the same hour as the hand count. `grep -c` counted the one hour it was told; the machine compared every hour.
 **Ask:** what must be counted by hand to say that no other hour had more?
 (~2 min)
 -->

@@ -968,7 +968,7 @@ hideInToc: true
 
 <MachineCheck
   asked="By how much do GISTEMP and HadCRUT5 differ in 2024?"
-  tool="a chat assistant that runs Python, the two files attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; files given; three new sessions"
   date="22 December 2026"
   ran="yes"
   hand="1.180 and 1.179 °C, both on 1961–1990: 0.001 °C apart"
@@ -976,7 +976,7 @@ hideInToc: true
 />
 
 <!--
-**Say:** the question as a student types it, with the two files, in three new chats. All three ran code, saw the two reference periods in the data unasked, and moved both series to 1961–1990: 1.18 and 1.18. All three then added that the difference is "0.00 to 0.03" depending on the period chosen.
+**Say:** the question as a student types it, with the two files, in three new sessions. All three ran code, saw the two reference periods in the data unasked, and moved both series to 1961–1990: 1.18 and 1.18. All three then added that the difference is "0.00 to 0.03" depending on the period chosen.
 **Ask:** which reference period is each of the machine's numbers on?
 (~3.5 min)
 -->
@@ -991,7 +991,7 @@ hideInToc: true
   verify="a series against itself plus 0.10 must give 0.00 in every year; both on 1961–1990: 1.18 and 1.18 °C"
   validate="the reference period of each number, named before the subtraction">
 
-| The check | Must give | The three chats |
+| The check | Must give | The three runs |
 |--|--|--|
 | The same code on GISTEMP and on GISTEMP + 0.10 | 0.00 °C in every year | not asked, not run |
 | Both on 1961–1990: 0.100 and 0.008 subtracted | 1.18 and 1.18 °C | 1.18 and 1.18 in all three |
@@ -1340,7 +1340,7 @@ class: room
 
 </div>
 
-<div class="note-text mt-sm">"Any information relating to an identified or identifiable natural person": GDPR, Article 4.</div>
+<div class="note-text mt-sm">“Any information relating to an identified or identifiable natural person”: GDPR, Article 4.</div>
 
 <!--
 **Do:** read each row aloud; a show of hands before each click; say the count of hands aloud. Expected: rows 3 and 4 split the room.

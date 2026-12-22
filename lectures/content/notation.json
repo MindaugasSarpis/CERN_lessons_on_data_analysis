@@ -200,7 +200,7 @@
     "B"
    ],
    "read": "P of A; P of A given B",
-   "meaning": "probability; A is a statement true or false for each row; the bar reads \"given\": only the rows where B is true are counted",
+   "meaning": "probability; A is a statement true or false for each row; the bar reads “given”: only the rows where B is true are counted",
    "first": "week 7",
    "week": 7,
    "rule": "\"and\", \"or\", \"not\" as words; no ∩, ∪"
@@ -315,7 +315,7 @@
     "z"
    ],
    "read": "z",
-   "meaning": "a distance counted in uncertainties, (value − reference) / uncertainty; \"pull\" for a point against a fit, \"significance\" for a yield, spoken \"five sigma\"",
+   "meaning": "a distance counted in uncertainties, (value − reference) / uncertainty; “pull” for a point against a fit, “significance” for a yield, spoken “five sigma”",
    "first": "weeks 8, 9 and 10",
    "week": 8,
    "rule": "keeps its sign; never the neuron's sum; one letter in all three weeks; a peak's own (m − μ) ÷ σ is not called z"

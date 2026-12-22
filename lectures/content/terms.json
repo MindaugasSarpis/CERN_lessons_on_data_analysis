@@ -83,7 +83,7 @@
   },
   {
    "term": "mark",
-   "meaning": "How a file writes \"unknown\": an empty field, NA, −9.99, −999.0.",
+   "meaning": "How a file writes “unknown”: an empty field, NA, −9.99, −999.0.",
    "week": 1,
    "other_names": [
     "missing-value mark"
@@ -413,7 +413,7 @@
   },
   {
    "term": "value",
-   "meaning": "One piece of data in a program: 315.71, \"Vilnius\", True.",
+   "meaning": "One piece of data in a program: `315.71`, `\"Vilnius\"`, `True`.",
    "week": 4
   },
   {
@@ -436,7 +436,7 @@
   },
   {
    "term": "method",
-   "meaning": "A function of a value's type, written after a dot: line.split(\",\").",
+   "meaning": "A function of a value's type, written after a dot: `line.split(\",\")`.",
    "week": 4,
    "source": "P4 brief, proposed"
   },
@@ -1584,7 +1584,7 @@
   },
   {
    "term": "tool call",
-   "meaning": "Text written by the model that the chat tool carries out, here a program that it runs; the result is appended to the text.",
+   "meaning": "Text written by the model that the tool around it carries out, here a program that it runs; the result is appended to the text.",
    "week": 14
   }
  ]

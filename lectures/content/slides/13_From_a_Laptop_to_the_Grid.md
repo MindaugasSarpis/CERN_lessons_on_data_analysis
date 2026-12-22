@@ -771,7 +771,7 @@ hideInToc: true
 
 <MachineCheck
   asked="The loop pasted, then: Make this sum faster with multiprocessing."
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="22 December 2026"
   ran="yes, all three"
   hand="the loop: 0.63 ms for 91 583 additions"
@@ -779,7 +779,7 @@ hideInToc: true
 />
 
 <!--
-**Say:** the question as a student types it, with the file, in three new chats. All three ran code, timed a pool of processes on the sum, found it slower than the loop, and moved to reading the file, which takes about 95% of the run.
+**Say:** the question as a student types it, with the file, in three new sessions. All three ran code, timed a pool of processes on the sum, found it slower than the loop, and moved to reading the file, which takes about 95% of the run.
 **Ask:** by what factor will four processes be faster?
 (~4 min)
 -->

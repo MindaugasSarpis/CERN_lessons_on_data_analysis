@@ -35,7 +35,7 @@ hideInToc: true
 <!--
 **Say:** a mean says where values lie and a standard deviation how far one value typically lies from it; today the mean itself gets a ±.
 **Say:** a rotating mirror sent a flash to a fixed mirror 605 m away and back, 1211 m in all; the turn of the mirror in that time gives the speed. 100 values in four weeks, kept in order; each value is a set of ten readings.
-**If asked:** the speeds are in air, not corrected to vacuum. `Expt` numbers five blocks of 20 runs in a row; the blocks were drawn later (Stigler, 1977), they are not five experiments of Michelson's.
+**If asked:** the speeds are in air, not corrected to vacuum. `Expt` numbers five blocks of 20 runs in a row; the blocks were drawn later (by Stigler in 1977, according to R's HistData package); R's help page calls them five experiments, but Michelson's table has no such division.
 (~2.5 min)
 -->
 
@@ -53,7 +53,7 @@ class: fill
 <!--
 **Ask:** what does the ± 7.9 say, and what can it not say? Leave it open.
 **Say:** the band is ten times narrower than the cloud of dots, and all three lines lie far outside it. The file holds speeds in air, so the reference is light in air. Three routes lead to it, and by each the mean lies at least 118 km/s too high.
-**If asked:** 734.5 is given with the file in R (after Stigler, 1977), without its derivation. 712 is the speed in vacuum ÷ 1.00027, for air at 24.7 °C; Michelson's own 80 km/s between air and vacuum gives 712.5. 700.5 is that 712.5 less the 12 km/s he added at the end for the warmth of his screw, scale and tape: the file's values lack it (the table is in For the Curious).
+**If asked:** 734.5 is given with the same data in R's MASS and HistData packages (after Stigler, 1977), without its derivation. 712 is the speed in vacuum ÷ 1.00027, for air at 24.7 °C; Michelson's own 80 km/s between air and vacuum gives 712.5. 700.5 is that 712.5 less the 12 km/s he added at the end for the warmth of his screw, scale and tape: the file's values lack it (the table is in For the Curious).
 (~2 min)
 -->
 
@@ -950,17 +950,17 @@ hideInToc: true
 
 <MachineCheck
   asked="Here is morley.csv, Michelson's measurements of the speed of light. What is the speed of light from these 100 measurements, with its uncertainty?"
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="22 December 2026"
   ran="yes, in all three"
   hand="852.4 ± 79.0 ÷ √100: 299 852.4 ± 7.9 km/s"
-  machine="299 852 ± 8 km/s in two chats, ± 15 in the third; all three: ± 8 too small, the five blocks of Expt disagree"
+  machine="299 852 ± 8 km/s in two runs, ± 15 in the third; all three: ± 8 too small, the five blocks of Expt disagree"
 />
 
 <!--
 **Do:** read the machine's numbers and its sentence about the ± aloud.
 **Ask:** does its ± agree with the hand number? What did it compare the mean with?
-**Say:** the arithmetic agrees: 852.4, 79.0, 7.9. All three also took the five blocks of `Expt` as five experiments, and compared the mean with the speed of light in vacuum.
+**Say:** the arithmetic agrees: 852.4, 79.0, 7.9. All three also took the five blocks of `Expt` as five experiments, and compared the mean with the speed of light in vacuum. The run that led with ± 15 was a smaller model than the other two.
 (~2.5 min)
 -->
 
@@ -1115,7 +1115,7 @@ class: demo
 **Ask:** do the five lines look like five draws from one cloud?
 **Do:** the opening state: the block means scatter by 34.4 km/s against 17.7 for independent runs. Press "shuffle": the same 100 values in another order, block means 865.5, 872.5, 843.0, 827.0, 854.0, scatter 18.1. Press it again: 13.2. Of 1000 shuffled orders one reaches 34.4. Press "by day": 18 days; runs of one day scatter by 62.5; 4 of the 18 days lie beyond |z| = 3: 9 June +3.8, 12 June −3.1, 13 June +4.4, 21 June −3.1.
 **Say:** the values are the same in every order: the order measured carries the extra scatter. A Gaussian puts 3 days in 1000 beyond 3, not 4 in 18: runs of one day share something, the setting of the mirrors, the air, the eye.
-**If asked:** the blocks are the file's column `Expt`: 20 runs in a row each, drawn by Stigler in 1977, not Michelson's own experiments. Two block boundaries fall inside a day of measuring; a day has 1 to 10 runs.
+**If asked:** the blocks are the file's column `Expt`: 20 runs in a row each, drawn by Stigler in 1977 according to R's HistData package, not Michelson's own experiments. Two block boundaries fall inside a day of measuring; a day has 1 to 10 runs.
 (~3.5 min)
 -->
 
@@ -1166,7 +1166,7 @@ hideInToc: true
   verify="299 852.4 ± 7.9 km/s again by hand"
   validate="the runs as independent: 34.4 against 17.7; what a block is; the reference, in air">
 
-| | By hand | The machine, three chats |
+| | By hand | The machine, three runs |
 |--|--|--|
 | ± from the 100 runs | 7.9 km/s | 7.9 (8) |
 | the five block means | scatter 34.4 against 17.7; ± 15.4 | the same; ± 15.4 |
@@ -1179,7 +1179,7 @@ hideInToc: true
 <!--
 **Do:** read the machine's sentence about the ± aloud again.
 **Ask:** what would you check before quoting it?
-**Say:** the machine found the blocks' scatter itself. It called them experiments, which the file does not say, and it mixed air and vacuum: 59.9 km/s, where the file's own scale gives 118 to 152.
+**Say:** the machine found the blocks' scatter itself. It called them experiments, as R's help page for the file does; Michelson's table has no such blocks. It also mixed air and vacuum: 59.9 km/s, where the file's own scale gives 118 to 152.
 (~2.5 min)
 -->
 
@@ -1276,7 +1276,7 @@ hideInToc: true
 
 <!--
 **Say:** an uncertainty is stated before the true value is known; the offset is what turns out afterwards. Michelson's scatter could not show the offset; only later, different measurements did.
-**If asked:** Michelson's ± 51 km/s is his limit for errors all in the same direction plus his scatter; his value in vacuum, 299 944 ± 51 km/s, lies 151.5 km/s above c, 3.0 of his ±.
+**If asked:** Michelson's ± 51 km/s is his limit for errors all in the same direction, 45 km/s, plus the probable error of his mean, 6 km/s; he rounded his final value to 299 940 km/s; his value in vacuum, 299 944 ± 51 km/s, lies 151.5 km/s above c, 3.0 of his ±.
 (~2.5 min)
 -->
 
@@ -1650,14 +1650,14 @@ hideInToc: true
 
 | Reference | km/s | 299 852.4 lies above it by | ÷ 7.9 | ÷ 15.4 |
 |--|--|--|--|--|
-| in air, given with the file in R (after Stigler, 1977) | 299 734.5 | 117.9 | 14.9 | 7.7 |
+| in air, given in R's MASS and HistData packages (after Stigler, 1977) | 299 734.5 | 117.9 | 14.9 | 7.7 |
 | in air at 24.7 °C: c ÷ 1.00027 | 299 712 | 140.4 | 17.8 | 9.1 |
 | c − 80 (vacuum to air) − 12 (Michelson's correction for his warm screw, scale and tape, not in the file) | 299 700.5 | 151.9 | 19.2 | 9.9 |
 | c, in vacuum: not the file's scale | 299 792.5 | 59.9 | 7.6 | 3.9 |
 
 </div>
 
-<div class="note-text mt-md">Michelson's value in vacuum: 299 852 + 12 + 80 = 299 944 ± 51 km/s, 151.5 km/s above c: 3.0 of his own ±. The ± 51 adds his limits for errors in one direction to his scatter.</div>
+<div class="note-text mt-md">Michelson's value in vacuum: 299 852 + 12 + 80 = 299 944 ± 51 km/s, 151.5 km/s above c: 3.0 of his own ±. The ± 51 is his limit for errors all in one direction plus the probable error of his mean.</div>
 
 ---
 hideInToc: true

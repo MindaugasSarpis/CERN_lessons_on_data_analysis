@@ -39,8 +39,9 @@ line is what comes back; `...` stands for lines left out.
       Python 3.14.10 and pandas 3.1.1 from conda-forge, on the two files of
       that day (`penguins.csv`: SHA-256 `f204db2c…7a93`, the same file as on
       17 December).
-    - **Part 3's script** was written by a chat assistant that runs
-      Python, asked the question of Part 3 on 21 December 2026; six
+    - **Part 3's script** was written by Claude, told to answer as a chat
+      assistant that runs Python, asked the question of Part 3 on 21
+      December 2026 ([how the runs were made](../checks.md#runs)); six
       mistakes were then planted in it by hand.
     - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
       Miniforge: [Setup, steps 2–4](../setup.md#git-python).
@@ -206,7 +207,8 @@ NA set to 0: 43.66656976744186
 complete rows: 43.9927927927928
 ```
 
-On 21 December 2026 three new chats of an assistant that runs Python
+On 21 December 2026 three new sessions of Claude, told to answer as a chat
+assistant that runs Python ([how the runs were made](../checks.md#runs)),
 answered the short prompt with 43.92 mm, and each said that 2 rows are
 `NA` and the mean is over 342; the specification gave the same, with a
 script.
@@ -399,7 +401,8 @@ billion, ppb: the mean from 13:00 to 15:00 at Roosevelt Island), `Solar.R`
 Fahrenheit, at LaGuardia Airport), `Month`, `Day`. A missing value is an
 empty cell. Work in pairs, in `analysis`; any tools, an LLM too.
 
-The script below was written by a chat assistant that runs Python, asked
+The script below was written by Claude, told to answer as a chat assistant
+that runs Python, asked
 "Was the ozone over New York in the summer of 1973 higher on hot days?
 Write me a short pandas script (about 25 lines) that answers it from
 airquality.csv". Then **six mistakes were planted in it by hand**. Copy it
@@ -518,7 +521,7 @@ r: 0.7 so heat drives ozone
     counts, a unit, a label that its code does not compute); the fourth and
     the sixth fail a validation (which mean is meant, what *r* can show).
 
-    What the assistant wrote before the mistakes were planted, apart from
+    What the machine wrote before the mistakes were planted, apart from
     them: it dropped the days without ozone and said so (116 days), and
     found the same 62.4 and 22.6 ppb; but it called a day hot when it was
     above the median of the days used (79 °F), a threshold chosen from the
@@ -579,7 +582,7 @@ r: 0.7 so heat drives ozone
     The check log in `AI_USE.md`:
 
     ```text
-    - Tool: ozone_hot.py, written by a chat assistant that runs Python, six mistakes planted by hand.
+    - Tool: ozone_hot.py, written by Claude, told to answer as a chat assistant that runs Python, 21 December 2026; six mistakes planted by hand.
     - Predicted: higher on hot days, about twice; about 120 days with ozone.
     - Verified: d["Ozone"].notna().sum(), 116 days with ozone; the counts in the groupby table, 57 hot, 59 not. Answer 62.4 and 22.6 ppb.
     - Validated: the mean over days, 42.1 ppb, not over months, 40.7; r with wind -0.60, so heat is not shown to be the cause.

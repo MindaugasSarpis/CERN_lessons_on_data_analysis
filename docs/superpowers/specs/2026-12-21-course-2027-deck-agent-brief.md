@@ -83,11 +83,11 @@ the folder of the table's row. A row without one has none yet and takes a new na
 ## Machine check
 
 The brief gives the prompt as a student types it. Run it for real: spawn
-three subagents (model `sonnet`, one `haiku`), each given ONLY the student's
+three subagents (two of one model, the third of a smaller one), each given ONLY the student's
 prompt and the data file at a path under `/tmp/mcNN/`, told to answer as a
 helpful chat assistant that may run Python, with scripts under
-`/tmp/mcNN/runK/`. Put what they really answered on the slide (tool: "a
-chat assistant that runs Python, the file attached; three new chats",
+`/tmp/mcNN/runK/`. Put what they really answered on the slide (tool:
+"Claude, told to answer as a chat assistant that runs Python; file given; three new sessions",
 date) and all three answers in full on the lecture page. Name no model.
 Begin each machine-check prompt with: "Use only file reading and
 Python/shell commands. Do not use session, remote, web, messaging or

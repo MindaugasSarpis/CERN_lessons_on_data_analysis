@@ -135,7 +135,7 @@ LH000026730  54.6331   25.1000  156.0    VILNIUS                        GSN     
 
 ## Part 2 · Showcase { #part-2 }
 
-The lecturer runs six examples; the room watches or types along. Each
+The lecturer runs five examples; the room watches or types along. Each
 script sits beside `stations.py` and starts with `import stations`.
 
 ### 3. A scan and its time { #scan }
@@ -438,7 +438,8 @@ list: 1403 0.976 s
 set:  1403 0.0069 s
 ```
 
-On 21 December 2026 three new chats of an assistant that runs Python
+On 21 December 2026 three new sessions of Claude, told to answer as a chat
+assistant that runs Python ([how the runs were made](../checks.md#runs)),
 all built a set of the station ids first; two answered 1403, one led with
 1397, the number of different ids (six ids stand twice among the 2000).
 

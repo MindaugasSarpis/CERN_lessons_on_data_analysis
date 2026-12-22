@@ -959,14 +959,14 @@ hideInToc: true
 
 | The tool | It used | Seen in | Ask for |
 |--|--|--|--|
-| answered from memory | none of the file | 1 chat, no file attached | – |
+| answered from memory | none of the file | 1 run, no file given | – |
 | read pasted lines | those lines only | not tried | the rows read |
-| ran code | the whole file | 6 chats, the file attached | the code |
+| ran code | the whole file | 6 runs, the file given | the code |
 
 </div>
 
 <!--
-**Say:** which of the three happened is the first thing to find out. On 21 December 2026 a chat assistant was tried in six new chats, this file attached: all six ran code on the whole file, so the arithmetic was Python's. On 22 December one chat was asked about two other temperature records with no file: it answered from memory. Pasted lines were not tried.
+**Say:** which of the three happened is the first thing to find out. On 21 December 2026 Claude, told to answer as a chat assistant, was given this file in six new sessions: all six ran code on the whole file, so the arithmetic was Python's. On 22 December one session was asked about two other temperature records with no file: it answered from memory. Pasted lines were not tried.
 (~1.5 min)
 -->
 
@@ -980,8 +980,8 @@ hideInToc: true
 
 | It is not | Asked | What was seen |
 |--|--|--|
-| a reader of a file it was not given | how much two published temperature records differ in 2024; no file attached | numbers from memory, no code |
-| the same twice | “Plot the distribution of the daily maximum temperature”; this file, three chats | 42 439 maxima: none flagged<br>42 661: rules of its own<br>42 717: all but the two marked `X` |
+| a reader of a file it was not given | how much two published temperature records differ in 2024; no file given | numbers from memory, no code |
+| the same twice | “Plot the distribution of the daily maximum temperature”; this file, three runs | 42 439 maxima: none flagged<br>42 717, same model: `X` left out<br>42 661, smaller model: own rules |
 | its own check | the mean maximum of July 2025; this file | “none of the recorded values carries a quality flag”: true, but read from the wrong place |
 
 </div>
@@ -989,9 +989,9 @@ hideInToc: true
 <div class="note-text mt-md">Runs of 21 and 22 December 2026. The file has 42 719 maxima.</div>
 
 <!--
-**Say:** each row is what was seen on 21 or 22 December 2026, not a rule about every model. First: one chat, no file attached; it said itself that the numbers were from memory. With the two files attached, three chats read them.
-**Say:** second: one question, three new chats, three rules for what to leave out. The rule of the middle one: a maximum below the day's minimum, or outside −40 to 40 °C.
-**Say:** third: one chat of three. The sentence happens to be true, 0 of 26 are flagged, but it was read from the first place, which is empty for all 42 719 maxima, instead of the second. So it checked nothing.
+**Say:** each row is what was seen on 21 or 22 December 2026, not a rule about every model. First: one session, no file given; it said itself that the numbers were from memory. With the two files given, three sessions read them.
+**Say:** second: one question, three new sessions, three rules for what to leave out. The first two are one model, and they already differ: every flagged value left out, or only the two marked `X`. The third is a smaller model; its rule: a maximum below the day's minimum, or outside −40 to 40 °C.
+**Say:** third: one run of three, the smaller model's. The sentence happens to be true, 0 of 26 are flagged, but it was read from the first place, which is empty for all 42 719 maxima, instead of the second. So it checked nothing.
 **Say:** a wrong answer comes in the same fluent style as a right one.
 (~2 min)
 -->
@@ -1042,7 +1042,7 @@ hideInToc: true
 
 <MachineCheck
   asked="What was the mean maximum temperature in July 2025?"
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
   hand="24.7 °C, from 26 of 31 days, 0 flagged"
@@ -1052,7 +1052,7 @@ hideInToc: true
 <!--
 **Do:** read the machine's row aloud before the hand's.
 **Ask:** which of the numbers of the table of four readings is this? 24.7: the tenths and the blanks were both handled.
-**Say:** all three chats ran code on the whole file, divided by 10 and left the five blank days out. Two said nothing about quality flags; one checked them, at the wrong place. The full prompts, code and answers are written down with the date.
+**Say:** all three runs used code on the whole file, divided by 10 and left the five blank days out. Two, of one model, said nothing about quality flags; the third, a smaller model, checked them, at the wrong place. The full prompts, code and answers are written down with the date.
 (~5 min)
 -->
 
@@ -1082,7 +1082,7 @@ hideInToc: true
 **Say:** two kinds of check. Verification sets the result against its specification: were the steps done as written? The specification is ours, the rule of the file from two slides back, whether or not the machine was given it. The days were counted, 26; the flag has its place, the second.
 **Say:** validation sets the specification against the question: is the mean of 26 measured days the mean maximum of the month, and is 24.7 °C possible for July afternoons in Vilnius? The fourth row is open: nobody has said how far five blank days can move it.
 **If asked:** why is the range validation, if it catches tenths read as degrees? The range is in no file: it is what is known of July here. A check is named by what the number is compared with, not by the mistake it catches.
-**Say:** here the tool was right, and the checks are how we know. One chat read the quality flag from the first place, which is empty for every maximum of this file: a step done wrong that the number did not show.
+**Say:** here the tool was right, and the checks are how we know. One run read the quality flag from the first place, which is empty for every maximum of this file: a step done wrong that the number did not show.
 **Say:** asked as a specification, all three reported 26 days used, 5 left out, 0 flagged, the flag read at the second place.
 (~4 min)
 -->

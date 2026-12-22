@@ -914,7 +914,7 @@ hideInToc: true
 
 <MachineCheck
   asked="Is Vilnius getting warmer? Fit the yearly means."
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes"
   hand="+0.55 ± 0.11 °C per decade, 1991–2024 (34 years)"
@@ -922,7 +922,7 @@ hideInToc: true
 />
 
 <!--
-**Say:** the question as a student types it, with the file, in three new chats. All three ran code and chose every complete year from 1881 without being asked: +0.054 °C per decade, ten times smaller than the slope since 1991. Two printed a 95% interval as the ±; one gave the slope per century.
+**Say:** the question as a student types it, with the file, in three new sessions. All three ran code and chose every complete year from 1881 without being asked: +0.054 °C per decade, ten times smaller than the slope since 1991. Two, of one model, printed a 95% interval as the ±; the third, a smaller model, gave the slope per century with one standard error.
 **Ask:** which number answers "is Vilnius getting warmer"?
 (~3.5 min)
 -->

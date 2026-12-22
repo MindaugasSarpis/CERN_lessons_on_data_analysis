@@ -33,7 +33,7 @@ hist_1c_side 63, series 5, bin 7, one_bar 10, comb 13, bin2 15, density 17, samp
 
 Two figures do not pass through style.save(), and say why where they are
 made: viz_p07_lhcb is a published figure placed unchanged, viz_p07_machine
-is a chat assistant's figure drawn by its own code, title and colours
+is a machine's figure drawn by its own code, title and colours
 included.
 """
 import datetime as dt
@@ -805,12 +805,12 @@ def _lhcb():
 # ---- slide 34: the machine's figure --------------------------------------------------
 
 def _machine():
-    """The figure of the first chat of the machine check (21 December 2026),
+    """The figure of the first run of the machine check (21 December 2026),
     drawn by its own code: the plotting lines of its plot_tmax.py are below
     as it wrote them, title, colours, mean and median lines and bins of 2 °C
     included, on Matplotlib's own defaults, as it ran. Three things differ:
     the values come from the course's tables (the 42 439 unflagged values
-    and the flagged ones the chat kept: it dropped only the two flagged X),
+    and the flagged ones the run kept: it dropped only the two flagged X),
     and the file is an SVG, its empty margin cut off. The slide shows the machine's choices, so this
     figure does not pass through style.save(), which refuses a title."""
     kept = [v / 10 for _, v, flag in FLAGGED["rows"] if flag != "X"]

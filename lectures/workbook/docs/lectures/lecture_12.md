@@ -293,9 +293,11 @@ halving loop counted; a fourth, the halving loop on an unsorted file,
 misses 11 without an error. Validation, whether lines or different ids are
 counted (1403 or 1397).
 
-Run on 21 December 2026: a chat assistant that runs Python, with the 2000
-ids (`ids2000.txt`, one per line) and the station list attached, in three
-new chats. The question as a student types it:
+Run on 21 December 2026: Claude, told to answer as a chat assistant that
+may run Python, given the 2000
+ids (`ids2000.txt`, one per line) and the station list, in three
+new sessions, run 3 with a smaller model than runs 1 and 2
+([how the runs were made](../checks.md#runs)). The question as a student types it:
 
 ```text
 Find which of these 2000 station ids are in GHCN's station list.
@@ -316,7 +318,7 @@ and 403 of the changed ones, which are other stations' ids. Six ids are
 drawn twice, so the 2000 lines hold 1994 different ids, of which 1397 are
 in the list.
 
-| Chat | Method | Led with | Also said |
+| Run | Method | Led with | Also said |
 |--|--|--|--|
 | 1 | `S = set(sid)`, then `[x for x in ids if x in S]` | 1403 of 2000, 597 not | 1994 different ids, 1397 found; case-sensitive, 27 ids with small letters |
 | 2 | `stations = set(l[:11] for l in st_lines)`, then `in stations` over the different ids | 1397 of 1994 different ids | 1403 counting every line; the six repeated ids named |
@@ -327,7 +329,8 @@ comparisons), did not happen: all three built a set (or a dict) of the
 133 041 ids before testing one id. The slide shows that run, and the check
 keeps the list version as the contrast. What the check finds is the
 count: two of the three led with the 2000 lines (1403), one with the 1994
-different ids (1397); each said the other number further down. Chat 3
+different ids (1397); each said the other number further down.
+Runs 1 and 2 are one model and led with different counts. Run 3
 found its repeated ids with `ids.count(x)` for each of the 2000 lines, a
 scan of 2000 for each: 4 million comparisons, harmless at this size and a
 cost that grows as N².
@@ -349,7 +352,7 @@ the file as it comes finds 1390 (13 missed): it halves to the end, while
 the lecture's loop stops when it reads the wanted id, so on a list out of
 order the two read different middles.
 
-??? note "Chat 1, as asked: the answer"
+??? note "Run 1, as asked: the answer"
 
     Of your 2000 station ids, 1403 are in GHCN's station list (ghcnd-stations.txt) and 597 are not.
 
@@ -366,7 +369,7 @@ order the two read different middles.
     - found.txt has the 1403 matching ids, in your order, duplicates kept.
     - not_found.txt has the 597 ids that are not in the station list.
 
-??? note "Chat 2, as asked: the answer"
+??? note "Run 2, as asked: the answer"
 
     Of your 2,000 ids, 1,397 are in GHCN's station list (`ghcnd-stations.txt`) and 597 are not.
 
@@ -378,7 +381,7 @@ order the two read different middles.
       - `found.txt` has the 1,397 ids that are in the list.
       - `missing.txt` has the 597 ids that are not.
 
-??? note "Chat 3, as asked: the answer"
+??? note "Run 3, as asked: the answer"
 
     Of the 2000 lines in ids2000.txt, 1403 are in the GHCN station list (ghcnd-stations.txt) and 597 are not. The 1403 matches cover 1397 distinct ids. Six ids appear twice in the input (ASN00012126, ASN00083005, MXN00008097, MXN00015068, US1OHAT0013, US1WIBR0022); all six are in the station list.
 
@@ -657,7 +660,9 @@ lecture's id, not its week):
     --measure` there once and use its numbers.
 
     **The machine check:** run the student's prompt on the room's own chat
-    tools before the lecture and replace the machine's line of slide 33 if
+    tools before the lecture (the recorded runs used no chat
+    product, and another tool may answer otherwise)
+    and replace the machine's line of slide 33 if
     the answer differs. If a tool scans a list, slide 33 shows that line,
     and its caption reads it: for each wanted id, a scan of the list.
 

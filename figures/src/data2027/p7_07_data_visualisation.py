@@ -1268,8 +1268,8 @@ PUBLISHED = {
         "read": "2026-12-17",
         "reference": "W. S. Cleveland, R. McGill, Graphical Perception: Theory, Experimentation, and Application "
                      "to the Development of Graphical Methods, J. Am. Stat. Assoc. 79(387), 531-554 (1984)",
-        "ordering": "UNVERIFIED: the paper's own list of six groups was not opened (the copy at vis.pku.edu.cn "
-                    "did not answer)"},
+        "ordering": "the paper's own list of six groups read on 22 Dec 2026, p. 536 (copy at "
+                    "math.pku.edu.cn)"},
     "anscombe_1973": {
         "address": "https://api.crossref.org/works/10.1080/00031305.1973.10478966", "read": "2026-12-17",
         "reference": "F. J. Anscombe, Graphs in Statistical Analysis, The American Statistician 27(1), 17-21 (1973)"},

@@ -7,7 +7,7 @@ p07_series.json   every day from 1 January 1900 to 24 August 2025 with its
                   unflagged daily maximum in tenths of a degC, null where
                   the field is empty or flagged (viz_p07_series).
 p07_flagged.json  the 280 flagged daily maxima: date, tenths, flag
-                  (viz_p07_machine: the first chat kept 278 of them).
+                  (viz_p07_machine: the first run kept 278 of them).
 
 Same file, cache and SHA-256 check as the week's script,
 p7_07_data_visualisation.py, whose reader this one uses; the counts are

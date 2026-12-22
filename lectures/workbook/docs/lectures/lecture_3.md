@@ -296,10 +296,12 @@ tally's 663 rows, its counts added to 1 891 715 and `grep -c` giving
 14 926 again, and the sentence "every line has a time", false in two of
 five answers; validation, which hour was meant and on which clock.
 
-Run on 21 December 2026: a chat assistant that runs Python, the packed
-log `NASA_access_log_Jul95.gz` (20 676 672 bytes) attached, in six new
-chats: five with the question as a student types it, one with the
-specification. Every chat took the `.gz`, unpacked it and ran code on the
+Run on 21 December 2026: Claude, told to answer as a chat assistant that
+may run Python and shell commands, given the packed
+log `NASA_access_log_Jul95.gz` (20 676 672 bytes), in six new
+sessions: five with the question as a student types it, one with the
+specification; run 3 with a smaller model than the other five
+([how the runs were made](../checks.md#runs)). Every run took the `.gz`, unpacked it and ran code on the
 whole file.
 
 The question as a student types it:
@@ -567,7 +569,9 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     network: slides 51 and 52 download 20.7 MB each. If the network fails,
     read both from their recorded output and run the script with the `curl`
     line commented out. Run the student's prompt on the room's own chat
-    tools and replace the machine's rows of slides 31, 45 and 46 if the answers
+    tools (the recorded runs used no chat
+    product, and another tool may answer otherwise)
+    and replace the machine's rows of slides 31, 45 and 46 if the answers
     differ. Open `batchdocs.web.cern.ch/local/quick.html` and copy the
     three lines of slide 57 from it.
 

@@ -295,8 +295,9 @@ The list of changed and new files is read beside what was asked.
    answer over them: "clean the data and update the README".
 
 2. Read what it did, from Git, before reading its summary. The output
-   below is one of the lecture's recorded runs (21 December 2026); yours
-   will differ.
+   below is one of the lecture's recorded runs (21 December 2026; session 3 of
+   Claude, told to act as a coding agent: [how the runs were made](../checks.md#runs));
+   yours will differ.
 
     ```text
     $ git status --short

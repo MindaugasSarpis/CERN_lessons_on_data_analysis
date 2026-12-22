@@ -256,14 +256,16 @@ A chat tool's fit is checked against a fit whose years and ± are known: section
    prompt and run 2 of the reference below, the entry reads:
 
     ```text
-    - Tool: a chat assistant that runs Python, the file attached, 21 December 2026.
+    - Tool: Claude, told to answer as a chat assistant that runs Python; the file given; 21 December 2026.
     - Predicted: the machine fits every year of the file and gives no ±.
     - Verified: section 2 from 1881, 134 years: +0.054 ± 0.020 °C per decade; the machine's +0.054, 134 years.
     - Validated: the years were the machine's choice, from 1991 section 2 has +0.55 ± 0.11; its ± 0.040 is a 95% interval, not one standard error.
     ```
 
 The reference: the first prompt, run on 21 December 2026 in three new
-chats of a tool that runs Python. All three ran code and answered "yes".
+sessions of Claude, told to answer as a chat assistant that runs Python;
+run 3 a smaller model than runs 1 and 2
+([how the runs were made](../checks.md#runs)). All three ran code and answered "yes".
 
 | Run | Years kept | Slope | Its ± |
 |--|--|--|--|

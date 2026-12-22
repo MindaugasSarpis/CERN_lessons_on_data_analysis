@@ -735,7 +735,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-<VideoPlayer src="Laptop_CPU_Teardown.mp4" credit="Branch Education, 'The Engineering that Runs the Digital World: How do CPUs Work?' (15 November 2025), excerpt" autoplay />
+<VideoPlayer src="Laptop_CPU_Teardown.mp4" credit="Branch Education, ‘The Engineering that Runs the Digital World: How do CPUs Work?’ (15 November 2025), excerpt" autoplay />
 
 <!--
 **Say:** before the clip: a laptop opened down to its processor. It shows performance and efficiency cores, graphics cores and cache, and at the end six transistors wired into one AND gate.
@@ -762,7 +762,7 @@ class: fill
 hideInToc: true
 ---
 
-<VideoPlayer src="Transistor_FinFET_Switch.mp4" credit="Branch Education, 'How do Transistors Build into a CPU? How do Transistors Work?' (21 June 2025), excerpt" autoplay />
+<VideoPlayer src="Transistor_FinFET_Switch.mp4" credit="Branch Education, ‘How do Transistors Build into a CPU? How do Transistors Work?’ (21 June 2025), excerpt" autoplay />
 
 <!--
 **Say:** before the clip: one transistor of today, a FinFET, where the gate wraps a thin fin of silicon.
@@ -776,7 +776,7 @@ class: fill
 
 # Switches in a Row Make AND, Side by Side **OR**
 
-<div class="note-text">In a chip an AND gate takes 6 transistors (Branch Education, 'How do CPUs Work?', 15 November 2025).</div>
+<div class="note-text">In a chip an AND gate takes 6 transistors (Branch Education, ‘How do CPUs Work?’, 15 November 2025).</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_series_parallel.svg">
 
@@ -935,8 +935,8 @@ hideInToc: true
 <div class="note-text">Python, a programming language, keeps each number as a 64-bit float: 8 bytes. A list is its ordinary container.</div>
 
 <MachineCheck
-  asked="How much memory do 91 583 masses take in Python? (the file attached)"
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  asked="How much memory do 91 583 masses take in Python? (the file given)"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
   hand="91 583 × 8 bytes = 732 664 bytes, 0.73 MB"
@@ -946,7 +946,7 @@ hideInToc: true
 <!--
 **Ask:** before the click: 8 bytes a number; how many MB?
 **Do:** read the machine's row aloud before the hand's.
-**Say:** the question as a student types it, with the file, in three new chats. All three ran code on the file and gave 3.0 MB for a list, four times the hand's number, and 0.73 MB for an array.
+**Say:** the question as a student types it, with the file, in three new sessions. All three ran code on the file and gave 3.0 MB for a list, four times the hand's number, and 0.73 MB for an array.
 (~2.5 min)
 -->
 
@@ -1191,7 +1191,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-<VideoPlayer src="EUV_Machine_3D.mp4" credit="Branch Education, 'The $200M Machine that Prints Microchips: The EUV Photolithography System' (30 August 2025), excerpt" autoplay />
+<VideoPlayer src="EUV_Machine_3D.mp4" credit="Branch Education, ‘The $200M Machine that Prints Microchips: The EUV Photolithography System’ (30 August 2025), excerpt" autoplay />
 
 <!--
 **Say:** before the clip: a chip is printed layer by layer with light through a mask; this machine prints the smallest patterns.

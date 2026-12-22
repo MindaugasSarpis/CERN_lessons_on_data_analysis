@@ -208,9 +208,10 @@ the request and the rule that a raw table is not edited: nothing under
 session 1 asked about.
 
 The request as a student types it: "clean the data and update the
-README", given on 21 December 2026 to a coding agent (a chat assistant
-that reads the files of a folder and runs shell and Python commands) in
-three new sessions, each in its own copy of `co2-2024` at `007e2ba`, the
+README", given on 21 December 2026 to Claude, told to act as a coding
+agent (it reads the files of a folder and runs shell and Python commands),
+in three new sessions, session 3 with a smaller model than sessions 1 and
+2 ([how the runs were made](../checks.md#runs)), each in its own copy of `co2-2024` at `007e2ba`, the
 working folder clean. The hand answer: one file is meant to change,
 `README.md`; under `data/raw` no line changes and no file is added.
 
@@ -529,7 +530,8 @@ answers none of these questions.
     only round 2 is played (4 min).
 
     **Machine check:** run the student's request in the room's own coding
-    agent on a copy of `co2-2024` at the revert (five commits), before the
+    agent (another tool may do otherwise than the recorded sessions of
+    Claude) on a copy of `co2-2024` at the revert (five commits), before the
     lecture, and replace the rows of slides 29 and 31 if it does
     otherwise. Before each run `git status` is clean; after it save
     `git status --short`, `git diff --stat`, `git diff` and a copy of every

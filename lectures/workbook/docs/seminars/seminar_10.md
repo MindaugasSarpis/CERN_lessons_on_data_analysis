@@ -363,7 +363,9 @@ pulls, and the centre against 1864.84 ± 0.04 MeV/c2. Give the code.
 On the board, beside `fit.py`'s output: the machine's range, its background, its χ² for the degrees of freedom, and its mass against 1864.84 ± 0.04.
 
 The reference: the first prompt, run on 22 December 2026 in three new
-chats of a tool that runs Python, the file attached. All three ran code
+sessions of Claude, told to answer as a chat assistant that runs Python,
+the file given; run 3 a smaller model than runs 1 and 2
+([how the runs were made](../checks.md#runs)). All three ran code
 and fitted a background.
 
 | Run | Range and method | Background | Yield | Mass (MeV/c²) | χ² |
@@ -575,8 +577,9 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
    count and subtract; then fit a Gaussian on a line, with the pulls
    under it.
 3. **Check the machine's work** (8 min). `jpsi_llm.py` below is an analysis
-   of this file: a chat tool wrote it on 22 December 2026, and three lines
-   were then changed by hand. It has five mistakes. Find as many as the time
+   of this file: Claude, told to answer as a chat assistant, wrote it on
+   22 December 2026 ([how the runs were made](../checks.md#runs)), and three
+   lines were then changed by hand. It has five mistakes. Find as many as the time
    allows, at least one by a check of each kind; for each, the check that
    exposes it and its number. Checks to use:
     - **Verify**, the result against its specification:
@@ -652,8 +655,8 @@ against 3096.9 MeV: -3.9 MeV, a calibration effect
     | no background term | the pulls at both ends of the range | +5.7 to +7.1 in the first ten bins, +3.0 to +4.8 in the last ten; χ² 2624 for 87 | planted |
     | the yield without ÷ the bin width | the yield against the rows in the window | 70 against 7283 rows in 3.0–3.2 GeV | planted |
     | no `sigma=`: every bin weighs the same | `sigma=np.sqrt(n), absolute_sigma=True` | with it, still without background: 7149, χ² 2509 | planted |
-    | the range chosen after a failed fit, left in a comment | the README written first | none: a choice made after seeing the data | the chat tool |
-    | "a calibration effect" from the statistical ± alone | χ² against the degrees of freedom, and the mass from another shape | the fixed fit: χ² 137.8 for 55; the chat tool's own first script, a shape with a tail: 3093.9 ± 0.5 MeV | the chat tool |
+    | the range chosen after a failed fit, left in a comment | the README written first | none: a choice made after seeing the data | the machine |
+    | "a calibration effect" from the statistical ± alone | χ² against the degrees of freedom, and the mass from another shape | the fixed fit: χ² 137.8 for 55; the machine's own first script, a shape with a tail: 3093.9 ± 0.5 MeV | the machine |
 
     By kind: the count of rows and the closure test verify the procedure;
     the pulls, χ² and the mass from another shape validate its model; the

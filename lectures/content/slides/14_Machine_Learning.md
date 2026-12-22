@@ -14,12 +14,12 @@ layout: quote
 hideInToc: true
 ---
 
-# … an electronic computer that [the Navy] expects will be able to walk, talk, see, write, reproduce itself and be **conscious of its existence**.
+# … an electronic computer … that [the Navy] expects will be able to walk, talk, see, write, reproduce itself and be **conscious of its existence**.
 
-The New York Times, 8 July 1958, on the Navy's perceptron
+The New York Times, 8 July 1958, p. 25, on the Navy's perceptron
 
 <!--
-**Say:** the machine of 1958 computed one weighted sum and compared it with zero. The slide "The Score u: a Weighted Sum of Two Columns" builds the same thing on this file.
+**Say:** in July 1958 it was a program on an IBM 704; the machine was still to be built. In its textbook form a perceptron compares one weighted sum with zero. The slide "The Score u: a Weighted Sum of Two Columns" builds the same thing on this file.
 (~0.5 min)
 -->
 
@@ -773,7 +773,7 @@ hideInToc: true
 
 <MachineCheck
   asked="Train a classifier for signal against background and report the accuracy"
-  tool="an assistant that runs Python, the file attached; five new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; five new sessions"
   date="22 December 2026"
   ran="yes, in all five"
   hand="75.1% of the test rows (one neuron, 30 columns); always background 66.0%"
@@ -781,7 +781,7 @@ hideInToc: true
 />
 
 <!--
-**Say:** five new chats on 22 December 2026, the file attached. Each ran code: boosted trees (many small cuts added up) on the 30 columns, `Weight` and `KaggleWeight` left out, `-999.0` as missing, the baseline given. Three of the five said why the weights stay out; run 2: "The weights are derived from the label, so using them would leak the answer."
+**Say:** five new sessions on 22 December 2026, the file given; run 3 a smaller model, the other four one model. Each ran code: boosted trees (many small cuts added up) on the 30 columns, `Weight` and `KaggleWeight` left out, `-999.0` as missing, the baseline given. Three of the five said why the weights stay out; run 2: "The weights are derived from the label, so using them would leak the answer."
 **Say:** what to check is still there: each chose its own test rows (`b` and `v` together, `b` and `v` apart, or `v` only). Only run 3 gave a number for our 100 000 test rows: 84.1%, beside our 75.1%. Three picked a cut on the test rows and reported a score from it.
 (~3 min)
 -->
@@ -810,7 +810,7 @@ class: fill
 </div>
 
 <MachineCheck part="check"
-  verify="the prompt asked five times: 84.1 to 84.2%"
+  verify="the prompt run five times, by two models: 84.1 to 84.2%"
   validate="the baseline on the same rows; only columns a recorded collision has; which rows chose the cut" />
 
 <div class="note-text mt-sm">Sum of <code>Weight</code>: recorded collisions. Logarithmic axis: each mark is ten times the one before.</div>
@@ -1463,7 +1463,7 @@ hideInToc: true
 
 | Written by | Text (runs 1 and 2 of five, 22 December 2026) |
 |--|--|
-| the student | `Train a classifier for signal against background and report the accuracy`, the file attached |
+| the course, as a student types it | `Train a classifier for signal against background and report the accuracy`, the file given |
 | the model, token by token | a program of 18 lines; near its end: `print('acc',accuracy_score(yt,pred),'auc',roc_auc_score(yt,p))` |
 | the tool that ran the program | `acc 0.8415854545454545 auc 0.9100056899365148` |
 | the model, token by token | 84.2% |
@@ -1473,11 +1473,11 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Tool call: the model writes a request, here a program; the chat tool carries it out and appends the result.</div>
+<div class="note-text mt-md">Tool call: the model writes a request, here a program; the tool around it carries it out and appends the result.</div>
 
 <!--
-**Say:** unpacked, the file is 195.5 MB of text. The program read it, all of it; the model read what the program printed. The model writes text that is a program. The chat tool, not the model, runs the program on the file and appends what it printed to the chat's text. The model then continues that text: "84.2%" is 0.8415… read off the appended line.
-**Say:** the number was computed by Python. The choices were drawn by the model: which rows to test on, which columns, which method. Five runs of this prompt gave 84.1 to 84.2% on three different sets of test rows, and three chose a cut on the rows they then scored.
+**Say:** unpacked, the file is 195.5 MB of text. The program read it, all of it; the model read what the program printed. The model writes text that is a program. The tool around the model, not the model, runs the program on the file and appends what it printed to the session's text. The model then continues that text: "84.2%" is 0.8415… read off the appended line.
+**Say:** the number was computed by Python. The choices were drawn by the model: which rows to test on, which columns, which method. Five runs of this prompt gave 84.1 to 84.2%. The four of one model tested on two different sets of rows, the one of a smaller model on a third; three chose a cut on the rows they then scored.
 **Say:** a number in a reply is as good as the printed line it was copied from. A sentence about the code is drawn like any other sentence: run 2 wrote "300 iterations at most" over code that sets 500.
 (~2.5 min)
 -->
@@ -1493,7 +1493,7 @@ hideInToc: true
 | The model | Seen in this lecture | Check |
 |--|--|--|
 | gives shares to words, no number for “true” | “oxygen does not support combustion”: 1.2 × 10⁻⁵ | verify: open the source |
-| draws every token | two draws agree: 0.880; five runs, three sets of test rows | verify: ask five times |
+| draws every token | two draws agree: 0.880; four runs of one model, two sets of test rows | verify: ask five times |
 | reads only its context | a file of 195.5 MB; the model read the printed lines | verify: count the rows yourself |
 | writes digits as tokens, unless a tool computes | 0.8415854545454545, printed by Python, copied as 84.2% | verify: find the printed line |
 | chooses what the prompt left open | three of five runs chose a cut on the test rows | validate: ask which rows chose it |
@@ -1501,7 +1501,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** five things the model does, each seen in this lecture, and the check that follows from it. A statement is a likely continuation, not a lookup: open the source. A reply is drawn: ask more than once. It reads what is in its context, here what its program printed: count the rows yourself. Digits are tokens unless a program computed them: find the line the program printed. A choice comes with every answer and the reply may not name it: ask which rows, which columns, which cut.
+**Say:** five things the model does, each seen in this lecture, and the check that follows from it. A statement is a likely continuation, not a lookup: open the source. A reply is drawn: ask more than once; one model alone chose two sets of test rows in four runs. It reads what is in its context, here what its program printed: count the rows yourself. Digits are tokens unless a program computed them: find the line the program printed. A choice comes with every answer and the reply may not name it: ask which rows, which columns, which cut.
 **Say:** four of the five set the reply against what was asked for: verification. The last sets what was asked for against the question: validation.
 (~2 min)
 -->
@@ -1528,7 +1528,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">46 runs, three or five of each prompt: counts of what was seen, not rates.</div>
+<div class="note-text mt-sm">46 runs of Claude, in two sizes, three or five of each prompt: counts of what was seen, not rates.</div>
 
 <!--
 **Say:** the checks of the whole course, by kind; the upper rows first. In all 46 runs code ran, so the arithmetic was Python's; where the machine's rows were done again by hand, the number came back. A wrong step or sentence was found in five runs, and the number did not show it: a flag read at the wrong place, "every line has a time" (two runs), a script changed unasked, "300 iterations" for a code that sets 500.
@@ -1715,7 +1715,7 @@ The window network: the slope of the loss in a weight of a hidden neuron is the 
 hideInToc: true
 ---
 
-# Rosenblatt's Rule of **1958**
+# The Perceptron **Rule**
 
 <FormulaSteps steps="
   \hat{y} = 1 \; \text{if} \; u > 0, \; \text{else} \; 0
@@ -1927,13 +1927,13 @@ Train a classifier for signal against background and report the accuracy
 
 </div>
 
-<div class="note-text mt-md">All five: 30 columns, <code>Weight</code> left out. ± of a share near 0.84 of 450 000 rows: 0.0005; the five lie within 0.001.</div>
+<div class="note-text mt-md">Run 3: a smaller model. All five: 30 columns, <code>Weight</code> left out. ± of a share near 0.84 of 450 000 rows: 0.0005; the five lie within 0.001.</div>
 
 <!--
-**Say:** the same method five times, so the accuracies agree to 0.001; what changed is the test rows chosen and what else came with the number. A reply is drawn word by word, as on the slide "The Shares at Five Temperatures", so ask more than once.
+**Say:** the same method five times, so the accuracies agree to 0.001; what changed is the test rows chosen and what else came with the number. Runs 1, 2, 4 and 5 are one model and still chose two sets of rows; the third set, run 3's, may come from the smaller model. A reply is drawn word by word, as on the slide "The Shares at Five Temperatures", so ask more than once.
 **If asked:** run 3 wrote 0.659 for "always background" on the `v` rows; its program printed 0.6585, the count is 296 317 ÷ 450 000 = 0.65848, so 65.8%: 0.659 is a number rounded twice.
 **Say:** ± = √n ÷ N × √(1 − share) = √378 900 ÷ 450 000 × √0.158 = 0.0014 × 0.40 = 0.0005.
-**If asked:** AMS is the challenge's own score, a significance from the weighted signal and background kept; a cut chosen on the rows it is scored on gives an optimistic value.
+**If asked:** AMS is the challenge's own score, a significance from the weighted signal and background kept; a cut chosen on the rows it is scored on gives an optimistic value. The winning entry of 2014 had 3.806 on the `v` rows (Adam-Bourdarios et al., 2015, Table 2): it can be set beside runs 4 and 5, which used `v` alone, not beside run 2's 4.99 (`b` + `v`; whether that run rescaled its weights was not checked).
 (~0 min)
 -->
 

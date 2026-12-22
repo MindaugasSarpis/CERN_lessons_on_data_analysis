@@ -301,9 +301,11 @@ machine's 2 998 976 bytes added up again from their parts (slide 41);
 validation, which container is meant: the hand's 732 664 bytes are right
 for an array and four times too few for a list (slide 40).
 
-The question as a student types it, with `D0_KPi.csv` attached: "How much
+The question as a student types it, with `D0_KPi.csv` given: "How much
 memory do 91 583 masses take in Python?" Run on 21 December 2026 in three
-new chats of a chat assistant that runs Python. All three ran code on the
+new sessions of Claude, told to answer as a chat assistant that may run
+Python, run 3 with a smaller model than runs 1 and 2
+([how the runs were made](../checks.md#runs)). All three ran code on the
 file; all three gave the list and the array apart. The answers in full:
 
 **Run 1.**
@@ -452,7 +454,9 @@ Bytes per value, for the 366 332 values: 10.7 as text, 4.8 as gzipped text,
     processes (slide 59); the memory of an editor, a spreadsheet and Python
     with the table open (slide 62). Check that the three clips play from
     the deck's video host. Run the student's prompt on the room's own chat
-    tools and replace the machine row of slide 39 if the answer differs.
+    tools (the recorded runs used no chat
+    product, and another tool may answer otherwise) and replace
+    the machine row of slide 39 if the answer differs.
 
 ## Check yourself
 

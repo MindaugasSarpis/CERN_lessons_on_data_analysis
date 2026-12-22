@@ -352,7 +352,7 @@ both sides stay mostly background, and 0.6597 is the score of "always
 background". The lecture's cut on the transverse mass, chosen by rows
 right, scores 0.6973.
 
-**Notice:** with `Weight` the trees reach 1.0, and one cut on `Weight` alone at 0.0126 does too; without it, 0.8394. When the first prompt was run in five new chats on 22 December 2026, every reply left `Weight` out (three said why: the weights follow from the label), gave the baseline, and reported 84.1 to 84.2% on test rows it chose itself (`b` and `v` together, `b` and `v` apart, or `v` only). Today's replies may differ: the loop above is the check either way.
+**Notice:** with `Weight` the trees reach 1.0, and one cut on `Weight` alone at 0.0126 does too; without it, 0.8394. When the first prompt was run on 22 December 2026 in five new sessions of Claude, told to answer as a chat assistant ([how the runs were made](../checks.md#runs)), every reply left `Weight` out (three said why: the weights follow from the label), gave the baseline, and reported 84.1 to 84.2% on test rows it chose itself (`b` and `v` together, `b` and `v` apart, or `v` only). Today's replies may differ: the loop above is the check either way.
 
 **Ask the room:** which of the two results do you trust, and what would you check first?
 
@@ -630,11 +630,14 @@ Work in pairs, with any tools, an LLM too: the LLM is the instrument being measu
     ```
 
     The five replies counted here are the reference runs of 22 December
-    2026: five new chats of a tool that runs Python, `days.csv` attached,
-    the prompt above. Four replies named the same 66 dates, the days that
+    2026: five new sessions of Claude, told to answer as a chat assistant
+    that runs Python, `days.csv` given, the prompt above; run 3 a smaller
+    model, the other four one model
+    ([how the runs were made](../checks.md#runs)). Four replies named the same 66 dates, the days that
     fail the one-line rule; the second named 66 dates in part different
     (every `TMAX` of 0.0 in January to July 1999 but three, and every
-    `TMAX` below `TMIN`).
+    `TMAX` below `TMIN`). The smaller model named the 66 of the rule; the
+    reply that differs is one of the larger model's four.
 
     ```text
     $ python score.py
@@ -647,8 +650,8 @@ Work in pairs, with any tools, an LLM too: the LLM is the instrument being measu
     efficiency: mean 0.420, s of the five 0.008, ± of one: 0.045
     ```
 
-    Result line: the LLM's efficiency 0.42 ± 0.05 (spread of five runs
-    0.008), false-alarm rate 0.017; the one-line rule the same, 50 of 118
+    Result line: the LLM's efficiency 0.42 ± 0.05 (spread of the five
+    replies 0.008), false-alarm rate 0.017; the one-line rule the same, 50 of 118
     (2002: 25 of 25; 1999: 23 of 23; 1914: 2 of 70), 16 false alarms.
 
 **With your own project data:** if your file marks values that failed a check, the same question on your file: the marks are the reference, the LLM the instrument.

@@ -374,7 +374,7 @@ hideInToc: true
 
 <MachineCheck
   asked="Is Vilnius getting warmer? Fit the yearly means."
-  tool="a chat assistant that runs Python, the file attached; three new chats"
+  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes"
   hand="+0.55 ± 0.11 °C per decade, 1991–2024 (34 years)"
