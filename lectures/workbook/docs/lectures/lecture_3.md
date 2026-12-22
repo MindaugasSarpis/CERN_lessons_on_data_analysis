@@ -50,8 +50,8 @@ Learning (next-word counts).
    UTC (`PipeStages`, demo); the machine check; `awk`; the share of requests
    with an unknown size.
 5. **Repeatable** (slides 46–53): `rebuild.sh` line by line (live); the exit
-   status; `set -e`; a batch job at CERN; requests per hour drawn; the
-   answer.
+   status; `set -e`; a batch job at CERN; requests per hour drawn
+   (`TallyChart`, demo); the answer.
 6. **Recap** (54), **For the Curious** (55–63), **Check Yourself**
    (64–70), Glossary.
 
@@ -136,6 +136,11 @@ arguments (what to work on: a path). A space separates words, so
 `/c/Users/you/nasa-log/…` in Git Bash), relative from the working
 directory (`data/raw/jul95.log`), which `pwd` prints. `..` is the folder
 above, `~` the home folder. A relative path is the same on every laptop.
+`PathWalk` shows what `cd` does with a path: from `nasa-log`, `data/row`
+names `/Users/you/nasa-log/data/row`, no folder has that name, and zsh
+prints `cd: no such file or directory: data/row` (Git Bash:
+`bash: cd: data/row: No such file or directory`); `../../results` from
+`data/raw` names `/Users/you/nasa-log/results`.
 An error message names who reports before its first colon: `zsh:` or
 `bash:` when the shell found no program, `head:` when the program found no
 file.
@@ -484,7 +489,10 @@ its standard output and standard error into two files; `$(ClusterId)` and
 The job runs on a computer nobody sits at: its exit status and its two
 streams are all that comes back.
 
-The figure of slide 52 draws the 662 rows of the tally by day and hour:
+`TallyChart` on slide 52 draws the 662 hour rows of the tally by day and
+hour, one row at a time under the cursor, and the same file counted by day
+(28 days) and by hour of the day (24 hours); each tally has one row more,
+the piece, and its counts add up to 1 891 715. By day and hour:
 day and night; the weekends of 8–9, 15–16 and 22–23 July lowest, 35 267 to
 47 854 requests a day; 13 July, a Thursday, the busiest day (134 203), its
 09:00 hour 5.2 times the mean hour. The answer: 14 926 of 1 891 714
@@ -517,8 +525,8 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     slides 31 and 43; say so if a student asks for the specification.
 
     **Skip list, in this order:** the last click of slide 47 (the second
-    run and the two checksums); the zone switch of slide 41 (read its
-    table only); the third press of `GrepLines` (slide 32, `-v GET`).
+    run and the two checksums); the "UTC" button of slide 41 (read its
+    caption only); the third press of `GrepLines` (slide 32, `-v GET`).
 
     **Reserve, for an early finish,** shown before the answer slide: For
     the Curious 7 (a tally by status), 3 (the tally in one pass), 2 (the

@@ -1,0 +1,25 @@
+{
+ "home": {
+  "gitbash": "/c/Users/you",
+  "zsh": "/Users/you"
+ },
+ "observed": "22 Dec 2026: zsh 5.9 (zsh -f -i) and GNU bash 5.2.26 (bash --norc --noprofile -i), a typed line",
+ "order": [
+  "zsh",
+  "gitbash"
+ ],
+ "shells": {
+  "gitbash": {
+   "dash": "{dir}",
+   "label": "Git Bash",
+   "no_such_file": "bash: cd: {path}: No such file or directory",
+   "not_a_directory": "bash: cd: {path}: Not a directory"
+  },
+  "zsh": {
+   "dash": "{tilde}",
+   "label": "zsh on macOS",
+   "no_such_file": "cd: no such file or directory: {path}",
+   "not_a_directory": "cd: not a directory: {path}"
+  }
+ }
+}

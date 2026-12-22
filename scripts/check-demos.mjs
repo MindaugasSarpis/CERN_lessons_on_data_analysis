@@ -17,7 +17,9 @@
  *   - overflow: the slide's layout scrolls, or a part of the demo is wider or
  *     taller than its box, or the instruction line is cut or over 60 characters
  *   - "NaN" or "Infinity" in the visible text
- *   - a hyphen before a digit (a minus is U+2212), or "−0" as a number
+ *   - a hyphen before a digit (a minus is U+2212), or "−0" as a number; text
+ *     shown as it is typed or stored (`-0400`, `-n 1`: class `data-verbatim`,
+ *     <code>, <pre>) is left out of this one check
  *   - an audience window that differs from the presenter's (text, slider
  *     values, chosen buttons, and the marks of the 2D plots)
  *   - "reset" not giving the opening state back
@@ -121,7 +123,14 @@ function readState({ scope, tol }) {
   if (!frames.length) problems.push('no demo (a .demo-frame) on a `class: demo` slide');
   if (/NaN/.test(text)) problems.push('"NaN" in the visible text');
   if (/Infinity/.test(text)) problems.push('"Infinity" in the visible text');
-  const hyphen = text.match(/(^|[^\w\d])-\d[\d.,]*/);
+  // bytes of a file and typed commands keep their hyphens: such text is taken out before the check
+  const hyphenRe = /(^|[^\w\d])-\d[\d.,]*/;
+  const asIs = [...pg.querySelectorAll('.data-verbatim, code, pre')]
+    .flatMap((el) => (el instanceof SVGElement ? (el.matches('text') ? [el] : [...el.querySelectorAll('text')]).map((x) => x.textContent) : [el.innerText]))
+    .map((s) => (s || '').trim()).filter((s) => hyphenRe.test(s));
+  let plain = text;
+  for (const s of asIs) plain = plain.split(s).join(' ');
+  const hyphen = plain.match(hyphenRe);
   if (hyphen) problems.push(`a hyphen before a digit: "${hyphen[0].trim()}" (a minus is U+2212)`);
   const minusZero = text.match(/\u22120(?:[.,]0+)?(?![\d.,])/);
   if (minusZero) problems.push(`"${minusZero[0]}" in the visible text`);

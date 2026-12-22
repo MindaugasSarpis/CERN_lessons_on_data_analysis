@@ -24,8 +24,9 @@ coreutils, GNU grep and gawk behave under LC_ALL=C:
 
 Writes (all small, deterministic, sorted keys):
   lectures/content/data2027/p3.json               name -> {value, unit, how}
-  lectures/content/data2027/p3_pipe.json          PipeStages
+  lectures/content/data2027/p3_pipe.json          PipeStages, TallyChart
   lectures/content/data2027/p3_grep.json          GrepLines (twelve lines)
+  lectures/content/data2027/p3_paths.json         PathWalk (home folders, the shells' cd messages)
   lectures/content/data2027/p3_line1.json         TextBytes, sum mode
   lectures/content/data2027/p3_slips.json         the 24 slips of the room
   lectures/content/data2027/p3_requests_per_hour.csv  662 hours, the figure
@@ -43,8 +44,11 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import statistics
+import subprocess
 import sys
+import tempfile
 import urllib.request
 import zlib
 from collections import Counter
@@ -178,6 +182,52 @@ def parse_time(tf: bytes) -> dt.datetime:
 
 def r(x, nd):
     return round(x, nd)
+
+
+# ---------------------------------------------------------------- the shells' cd messages
+# Observed on 22 Dec 2026 (zsh 5.9, GNU bash 5.2.26) in interactive shells fed
+# on stdin, as a typed line gives them. A non-interactive run prints another
+# form ("zsh:cd:1: ...", "bash: line 1: cd: ..."), which no slide shows.
+CD_SHELLS = {
+    "zsh": {"label": "zsh on macOS", "argv": ["zsh", "-f", "-i"],
+            "no_such_file": "cd: no such file or directory: {path}",
+            "not_a_directory": "cd: not a directory: {path}", "dash": "{tilde}"},
+    "gitbash": {"label": "Git Bash", "argv": ["bash", "--norc", "--noprofile", "-i"],
+                "no_such_file": "bash: cd: {path}: No such file or directory",
+                "not_a_directory": "bash: cd: {path}: Not a directory", "dash": "{dir}"},
+}
+CD_CASES = [("no_such_file", "data/row", "nasa-log"), ("not_a_directory", "README.md", "nasa-log"),
+            ("no_such_file", "data/raw", "nasa-log/data/raw"), ("no_such_file", "nasa-log", "nasa-log")]
+
+
+def check_cd_messages() -> dict:
+    """Run the cases in each shell that is installed; a message that differs from the record stops the script."""
+    ran = {}
+    for name, sh in CD_SHELLS.items():
+        if not shutil.which(sh["argv"][0]):
+            ran[name] = False
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "nasa-log" / "data" / "raw").mkdir(parents=True)
+            (root / "nasa-log" / "results").mkdir()
+            (root / "nasa-log" / "README.md").write_text("")
+            for kind, path, where in CD_CASES:
+                out = subprocess.run(sh["argv"], input=f"cd {path}\nexit\n", cwd=root / where, text=True,
+                                     capture_output=True, timeout=30, env={"PATH": os.environ.get("PATH", ""), "HOME": tmp, "TERM": "dumb"})
+                want = sh[kind].format(path=path)
+                got = [l for l in (out.stdout + out.stderr).splitlines() if l.endswith(want)]
+                if not got:
+                    raise SystemExit(f"{name}: 'cd {path}' in {where} did not print {want!r}:\n{out.stdout}{out.stderr}")
+            # `cd -` goes back and prints the folder: {dir} in full, {tilde} with the home folder as ~
+            real = root.resolve()
+            out = subprocess.run(sh["argv"], input="cd data/raw\ncd ..\ncd -\nexit\n", cwd=real / "nasa-log", text=True,
+                                 capture_output=True, timeout=30, env={"PATH": os.environ.get("PATH", ""), "HOME": str(real), "TERM": "dumb"})
+            want = sh["dash"].format(dir=f"{real}/nasa-log/data/raw", tilde="~/nasa-log/data/raw")
+            if not [l for l in (out.stdout + out.stderr).splitlines() if l.endswith(want)]:
+                raise SystemExit(f"{name}: 'cd -' did not print {want!r}:\n{out.stdout}{out.stderr}")
+        ran[name] = True
+    return ran
 
 
 # ---------------------------------------------------------------- main
@@ -418,12 +468,15 @@ def main() -> int:
     twelve_nums = [1, 4, 48, 51, 281, 1079, 936332, 936360, 939693, 1092621, 1421675, len(read)]
     twelve = [read[i - 1] for i in twelve_nums]
     pats = [("404", b"404", False), ('" 404 ', b'" 404 ', False), ("13/Jul/1995:09", b"13/Jul/1995:09", False), ("-v GET", b"GET", True)]
+    # the command as the deck types it (slides 30, 33; -v GET as grep -c -v GET)
+    GREP_CMD = {"404": "grep -c 404 data/raw/jul95.log", '" 404 ': "grep -c '\" 404 ' data/raw/jul95.log",
+                "13/Jul/1995:09": "grep -c '13/Jul/1995:09' data/raw/jul95.log", "-v GET": "grep -c -v GET data/raw/jul95.log"}
     grep_json = {
         "lines": [{"n": n, "text": s(l), "status": s(status[n - 1]), "size": s(last[n - 1])} for n, l in zip(twelve_nums, twelve)],
-        "presets": [{"label": lab, "pattern": s(p), "invert": inv,
+        "presets": [{"label": lab, "pattern": s(p), "invert": inv, "command": GREP_CMD[lab],
                      "lit": [n for n, l in zip(twelve_nums, twelve) if (p in l) != inv],
                      "count_twelve": sum(1 for l in twelve if (p in l) != inv),
-                     "count_file": gc(p, inv)} for lab, p, inv in pats],
+                     "count_file": gc(p, inv), "prints": str(gc(p, inv))} for lab, p, inv in pats],
         "source": SOURCES["jul"]["url"],
     }
     put("grep_twelve_counts", {p["label"]: p["count_twelve"] for p in grep_json["presets"]}, "lines", "matches among the twelve lines")
@@ -559,6 +612,18 @@ def main() -> int:
     put("obs_grep_implementations", {"GNU grep 3.11": 4069, "ugrep 7.8.4": 4068}, "lines", O,
         command="grep -c -v GET jul95.log under LC_ALL=C; the brief's 4069 is GNU grep's (and this script's) count")
 
+    O22 = ("observed on 22 Dec 2026 on this workstation (Linux, WSL2; zsh 5.9, GNU bash 5.2.26), recorded; "
+           "this script runs the cases again in each of the two shells it finds and stops if a message differs")
+    cd_ran = check_cd_messages()
+    put("obs_cd_messages", {k: {"no_such_file": v["no_such_file"], "not_a_directory": v["not_a_directory"], "dash": v["dash"]} for k, v in CD_SHELLS.items()},
+        "text, {path} = the path as typed; dash = what `cd -` prints: {dir} the folder in full, {tilde} with the home folder as ~", O22,
+        command="cd data/row; cd README.md (in nasa-log); cd data/raw, cd .., cd -; typed into an interactive shell fed on stdin: "
+                "zsh -f -i; bash --norc --noprofile -i. Git Bash is bash; a non-interactive run (zsh -c, bash -c) "
+                "prints another form, with the shell's name and a line number")
+    print("cd messages run again in:", ", ".join(k for k, v in cd_ran.items() if v) or "no shell found")
+    put("path_homes", {"zsh": "/Users/you", "gitbash": "/c/Users/you"}, "path",
+        "the home folder the slides write: macOS; Git Bash, where the disk C: is /c")
+
     # ---------------------------------------------------------------- derived files
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -588,8 +653,9 @@ def main() -> int:
     KEYS = {"hour_of_day": k_hour, "day_hour": k_dh, "day": k_day}
     pipe = {"file": {"requests": nl, "piece": s(piece), "piece_bytes": len(piece), "lines_read": len(read)},
             "note": "uniq -c lines carry GNU's padding (%7d); macOS pads differently (at build)", "keys": {}}
+    PIECE_KEY = {"hour_of_day": cut_f(cut_f(piece, b" ", 4), b":", 2), "day_hour": cut_c(piece, 2, 15), "day": cut_c(piece, 2, 3)}
     for key in KEYS:
-        entry = {"command": KEYCMD[key]}
+        entry = {"command": KEYCMD[key], "piece_key": s(PIECE_KEY[key])}
         for sort_on in (True, False):
             st, t = stage_rows(key, KEYS[key], sort_on)
             entry["with_sort" if sort_on else "without_sort"] = {
@@ -602,6 +668,49 @@ def main() -> int:
     pipe["utc"] = {"caption": "the shift is done by a program, not by a stage",
                    **{k: {"rows": len(v), "tally": [[n, s(kk)] for kk, n in v],
                           "largest": [max(n for _, n in v), s(max(v, key=lambda kv: kv[1])[0])]} for k, v in utc_t.items()}}
+
+    # The same pipeline on UTC times. The shift is a program between the first cut and the key's cut:
+    # it adds 4 h to each time field and passes on no line without a time (the piece).
+    shift = {k: utc_dh(k) for k in dh}
+    f4_utc = [b"[" + shift[x[1:15]] + x[15:] for x in f4 if x[1:15] in shift]
+    assert len(f4_utc) == nl
+    KEYS_UTC = {"hour_of_day": [cut_f(x, b":", 2) for x in f4_utc], "day_hour": [cut_c(x, 2, 15) for x in f4_utc],
+                "day": [cut_c(x, 2, 3) for x in f4_utc]}
+    for key, ku in KEYS_UTC.items():
+        t = tally_sorted(ku)
+        assert [[n, s(k)] for n, k in t] == sorted(pipe["utc"][key]["tally"], key=lambda r_: r_[1]), key
+        tl = [uniq_line(n, k) for n, k in t]
+        sn_ = [uniq_line(n, k) for n, k in sort_n_tally(t)]
+        assert [sort_n_tally(t)[-1][0], s(sort_n_tally(t)[-1][1])] == pipe["utc"][key]["largest"], key
+        srt_ = sorted(ku)
+        st = [("jul95.log", None, read), ("cut -d' ' -f4", read, f4), ("+4 h", f4, f4_utc), (KEYCMD[key], f4_utc, ku),
+              ("sort", ku, srt_), ("uniq -c", srt_, tl), ("sort -n", tl, sn_), ("tail -n 1", sn_, sn_[-1:])]
+        pipe["utc"][key]["stages"] = [
+            {"stage": name, "lines_in": None if i is None else len(i), "lines_out": len(o),
+             "first_in": None if i is None else [s(x) for x in i[:8]], "first_out": [s(x) for x in o[:8]],
+             **({"program": True} if name == "+4 h" else {})} for name, i, o in st]
+        pipe["utc"][key]["last_after_sort_n"] = [sort_n_tally(t)[-1][0], s(sort_n_tally(t)[-1][1])]
+
+    # TallyChart: the days of the file with their weekday, the lift-off, the end of the file
+    pipe["days"] = [{"day": d, "weekday": dt.date(1995, 7, d).strftime("%A"), "weekend": dt.date(1995, 7, d).weekday() >= 5,
+                     "requests": day_counts[d]} for d in range(1, 29)]
+    lift = dt.datetime.strptime(N["pub_sts70_launch"]["value"].rsplit(" ", 1)[0], "%Y-%m-%d %H:%M:%S.%f")
+    pipe["launch"] = {"key": lift.strftime("%d/%b/%Y:%H"), "time": lift.strftime("%H:%M:%S"), "what": "lift-off",
+                      "source": N["pub_sts70_launch"]["source"]}
+    assert pipe["launch"]["key"] in {s(k) for k in dh}
+    end = parse_time(cut_f(reqs[-1], b" ", 4))
+    pipe["file"]["last_time"] = {"key": end.strftime("%d/%b/%Y:%H"), "day": end.day, "time": end.strftime("%H:%M")}
+    pipe["file"]["first_key"] = s(k_dh[0])
+    # the hours of the tally are every hour from the first to the last: row i is hour i of the file
+    hours_sorted = sorted(dh, key=lambda k: dt.datetime.strptime(s(k), "%d/%b/%Y:%H"))
+    assert [dt.datetime.strptime(s(k), "%d/%b/%Y:%H") for k in hours_sorted] == [first + dt.timedelta(hours=i) for i in range(len(dh))]
+    assert [k for _, k in t_dh if k in dh] == hours_sorted
+
+    paths = {"home": N["path_homes"]["value"],
+             "order": list(CD_SHELLS),
+             "shells": {k: {"label": v["label"], "no_such_file": v["no_such_file"], "not_a_directory": v["not_a_directory"], "dash": v["dash"]}
+                        for k, v in CD_SHELLS.items()},
+             "observed": "22 Dec 2026: zsh 5.9 (zsh -f -i) and GNU bash 5.2.26 (bash --norc --noprofile -i), a typed line"}
 
     line1 = {"text": s(reqs[0]), "line_end": "0a", "bytes": list(l1), "hex": [f"{b:02x}" for b in l1],
              "sum": sum(l1), "whole_256s": sum(l1) // 256, "mod256": sum(l1) % 256,
@@ -635,7 +744,7 @@ def main() -> int:
                **N}
     sizes = {"p3.json": dump("p3.json", numbers), "p3_pipe.json": dump("p3_pipe.json", pipe, compact=True),
              "p3_grep.json": dump("p3_grep.json", grep_json), "p3_line1.json": dump("p3_line1.json", line1),
-             "p3_slips.json": dump("p3_slips.json", slips_json)}
+             "p3_slips.json": dump("p3_slips.json", slips_json), "p3_paths.json": dump("p3_paths.json", paths)}
     (OUT / "p3_requests_per_hour.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     sizes["p3_requests_per_hour.csv"] = (OUT / "p3_requests_per_hour.csv").stat().st_size
 
