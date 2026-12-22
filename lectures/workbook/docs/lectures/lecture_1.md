@@ -145,17 +145,19 @@ hundred numbers, 0 to 99; the third is worth a hundred. With bulbs the same
 happens sooner: one bulb writes 0 and 1, so 2 needs a second bulb (`10`),
 worth 2; two bulbs write 0 to 3, so 4 needs a third (`100`), worth 4; three
 write 0 to 7, so 8 needs a fourth (`1000`), worth 8. A new place is worth
-the number of patterns of the places before it: k bulbs have written the
+the number of patterns of the places to its right: k bulbs have written the
 2<sup>k</sup> numbers 0 to 2<sup>k</sup> − 1, and the next number is
 2<sup>k</sup>.
 
 A byte is 8 bits, with the place values 128, 64, 32, 16, 8, 4, 2, 1:
 `00000101` is 4 + 1 = 5 and `01000001` is 64 + 1 = 65. The other way round,
-take the largest place that fits and go on with the rest. The 31 days of
-July: 31 = 3 × 10 + 1 × 1 by tens, and 16 + 8 + 4 + 2 + 1 = `00011111` by
-twos, five bits. The 26 days with a maximum: 26 − 16 = 10, 10 − 8 = 2,
-2 − 2 = 0, so 26 = 16 + 8 + 2 = `00011010`. 31 + 1 = 32 puts all five bulbs
-out and the next one on: `00100000`. 16 bits, two bytes,
+take the largest place that fits and go on with the rest; a place in the
+sum gets a 1, every other place a 0. The 26 days of July 2025 with a
+maximum: 26 = 2 × 10 + 6 × 1 by tens. By twos, 26 − 16 = 10, 10 − 8 = 2,
+2 − 2 = 0, so 26 = 16 + 8 + 2, and with every place written 0 × 128 +
+0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 0 × 4 + 1 × 2 + 0 × 1: `00011010`. The
+31 days of July: 16 + 8 + 4 + 2 + 1 = `00011111`, five bits. 31 + 1 = 32
+puts all five bulbs out and the next one on: `00100000`. 16 bits, two bytes,
 give 65 536 patterns, 32 bits 4 294 967 296.
 
 Hexadecimal writes four bits as one digit, 0 to 9 and A to F, so a byte is
@@ -289,10 +291,13 @@ these runs, not what every model does:
 
 | It is not | The run |
 |--|--|
-| a reader of your file | asked by how much two published temperature records differ in 2024, with no file attached, one chat answered from memory and ran no code; it said so. With the files attached three chats read them. The answers in full: [Reproducible Workflows and Tests](lecture_12.md) |
-| a calculator | with the file attached, all six chats of the check below wrote and ran Python, and the mean is Python's; no run of a mean predicted digit by digit is on record |
+| a reader of a file it was not given | asked by how much two published temperature records differ in 2024, with no file attached, one chat answered from memory and ran no code; it said so. With the files attached three chats read them. The answers in full: [Reproducible Workflows and Tests](lecture_12.md) |
 | the same twice | "Plot the distribution of the daily maximum temperature.", this file, three chats: 42 439 maxima used (every flagged value left out), 42 661 (its own rules: a maximum below the day's minimum, or outside −40 to 40 °C, left out) and 42 717 (the two values flagged `X` left out), of 42 719. The answers in full: [Data Visualisation](lecture_7.md) |
-| its own check | run 3 below: "none of the recorded values carries a quality flag", read from the first place, the measurement flag |
+| its own check | run 3 below: "none of the recorded values carries a quality flag". True, 0 of 26 are flagged, but read from the first place, the measurement flag, which is empty for all 42 719 maxima: it checked nothing |
+
+In all six chats of the check below Python computed the mean. No run of a
+mean predicted digit by digit is on record, so the table claims nothing
+about a model's own arithmetic.
 
 A specification is the question with the rule of the file
 written into it: the unit, the mark, the place of the quality flag, what
@@ -518,16 +523,17 @@ from the number minus the part to the number plus the part:
 
 | | From the number of collisions (statistical) | From the method (systematic) |
 |--|--|--|
-| ATLAS, 126.0 GeV | 0.4 each way: 125.6 to 126.4 | 0.4 each way: 125.6 to 126.4 |
-| CMS, 125.3 GeV | 0.4 each way: 124.9 to 125.7 | 0.5 each way: 124.8 to 125.8 |
+| ATLAS, 126.0 GeV | 0.4 GeV each way: 125.6 to 126.4 | 0.4 GeV each way: 125.6 to 126.4 |
+| CMS, 125.3 GeV | 0.4 GeV each way: 124.9 to 125.7 | 0.5 GeV each way: 124.8 to 125.8 |
 
 The first part gets smaller when more collisions are counted; the second,
 such as the energy scale of the detector, does not get smaller by counting
 alone. How two parts are joined into one is not used here: it is derived in
 [Uncertainty of a Measurement](lecture_9.md). The two numbers are 0.7 GeV
-apart, about the size of the parts, so they do not show a disagreement. A
-bar is not a wall: in 2015 the two experiments together gave 125.09 ± 0.21
-(stat.) ± 0.11 (syst.) GeV (Phys. Rev. Lett. 114, 191803,
+apart, and the bars overlap: ATLAS's begin at 125.6, CMS's end at 125.7 and
+125.8. So they do not show a disagreement; the rule that decides it is
+derived in the same lecture. A bar is not a wall: in 2015 the two
+experiments together gave 125.09 ± 0.21 (stat.) ± 0.11 (syst.) GeV (Phys. Rev. Lett. 114, 191803,
 <https://arxiv.org/abs/1503.07589>), 0.9 GeV below the ATLAS number of 2012
 and outside both of its bars.
 

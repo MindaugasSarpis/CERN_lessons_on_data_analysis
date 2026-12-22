@@ -67,11 +67,12 @@ and its lecture page (`lectures/workbook/docs/lectures/lecture_1.md`) hold.
   the answer 55; the recap 56.
 - **Place values are derived** (slide 11, "A New Place When the Patterns Run
   Out"): counting by tens and by bulbs, a new place opens when the patterns
-  have run out and is worth their number. Slide 12 then writes 31 and 26 by
-  twos. `BitBulbs` has a button "+1" (7 to 8, 31 to 32).
+  have run out and is worth their number. Slide 12 then writes 26 by tens
+  and by twos; 31 is for the room to predict with `BitBulbs`. `BitBulbs` has a button "+1" (7 to 8, 31 to 32).
 - **"What an LLM Is Not"** (slide 41) follows "How an Answer About a File Is
-  Made" and names a recorded run in each row. "Not a database" is cut: no
-  run shows it.
+  Made" and names a recorded run in each of its three rows. "Not a
+  database" and "Not a calculator" are cut: no run shows them. For the
+  second, a run with values pasted into a chat without code is still to do.
 - **ATLAS and CMS** (slide 54) follow "What Goes with the Number 24.7 °C":
   each number with the two parts of its uncertainty side by side, not
   joined; the joining rule belongs to P9.

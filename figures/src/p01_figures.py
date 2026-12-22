@@ -496,15 +496,15 @@ def _two_masses():
         rows.append((exp.upper(), y, m))
     apart = num("higgs.marks_apart")
     assert round(rows[0][2]["mass"] - rows[1][2]["mass"], 1) == apart
-    fig, (ax, side) = plt.subplots(1, 2, figsize=(9.4, 3.75), sharey=True, width_ratios=(1.75, 1))
+    fig, (ax, side) = plt.subplots(1, 2, figsize=(9.4, 3.75), sharey=True, width_ratios=(1.4, 1))
     side.axis("off")
     for name, y, m in rows:
-        for part, dy, colour, why in (("stat", 0.30, style.C1, "number of collisions"),
-                                      ("syst", -0.30, style.C4, "the method")):
+        for part, dy, colour, why in (("stat", 0.30, style.C1, "from the number of collisions"),
+                                      ("syst", -0.30, style.C4, "from the method")):
             d = m[part]
             ax.errorbar([m["mass"]], [y + dy], xerr=[[d["each_way"]]] * 2, fmt="o", color=colour,
                         ms=7, lw=2.4, capsize=6, capthick=2.0, zorder=3)
-            side.text(0.0, y + dy, f"{d['each_way']} each way: {why}", color=colour, fontsize=13,
+            side.text(0.0, y + dy, f"{d['each_way']} GeV each way, {why}", color=colour, fontsize=13,
                       va="center", ha="left")
         ax.text(m["mass"], y + 0.60, f"{m['mass']}", color=style.FG, fontsize=14, ha="center", va="bottom")
     a, c = (m["mass"] for _, _, m in rows)

@@ -184,7 +184,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">A new place is worth the number of patterns the places before it have.</div>
+<div class="note-text mt-sm">A new place is worth the number of patterns of the places to its right.</div>
 
 <!--
 **Say:** left, counting as we always do: one place writes ten numbers, 0 to 9; the next number, 10, needs a second place, and a 1 there is worth ten. Two places write a hundred, 0 to 99; the third is worth a hundred.
@@ -205,20 +205,20 @@ class: fill
 <img class="fig fig-fill" src="/figures/viz_p01_place_values.svg">
 
 <FormulaSteps steps="
-  31 = 3 \times 10 + 1 \times 1
-  31 = 16 + 8 + 4 + 2 + 1
-  \to 00011111
-  26 = 16 + 8 + 2
+  26 = 2 \times 10 + 6 \times 1
+  26 = 16 + 10
+  = 16 + 8 + 2
   \to 00011010
 " />
 
 </div>
 
-<div class="note-text mt-sm">A byte: 8 bits, 2⁸ = 256 patterns, the numbers 0 to 255.</div>
+<div class="note-text mt-sm">A place in the sum is 1, any other 0. A byte: 8 bits, 2⁸ = 256 patterns, the numbers 0 to 255.</div>
 
 <!--
 **Say:** eight places, each worth twice the place to its right, up to 2⁷ = 128. To read a byte, add the places whose bulb is on: 4 + 1 = 5, 64 + 1 = 65.
-**Do:** four clicks, the other way round: the 31 days of July by tens and by twos, then the 26 days with a maximum. Take the largest place that fits: 26 − 16 = 10, 10 − 8 = 2, 2 − 2 = 0.
+**Do:** three clicks, the other way round: 26, the days of July 2025 with a maximum, by tens (2 tens, 6 ones) and by twos. Take the largest place that fits: 26 − 16 = 10, then 10 − 8 = 2, then 2 − 2 = 0.
+**Say:** last click, one digit under each place: 128 no, 64 no, 32 no, 16 yes, 8 yes, 4 no, 2 yes, 1 no: 00011010, 1 × 16 + 1 × 8 + 0 × 4 + 1 × 2 + 0 × 1.
 **Say:** a file's size is counted in bytes: the Vilnius file has 6 119 696. The 16 bits that number its 51 041 rows are two bytes.
 (~2 min)
 -->
@@ -964,7 +964,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** which of the three happened is the first thing to find out. On 21 December 2026 a chat assistant was tried in six new chats, this file attached: all six ran code on the whole file. On 22 December one chat was asked about two other temperature records with no file: it answered from memory. Pasted lines were not tried.
+**Say:** which of the three happened is the first thing to find out. On 21 December 2026 a chat assistant was tried in six new chats, this file attached: all six ran code on the whole file, so the arithmetic was Python's. On 22 December one chat was asked about two other temperature records with no file: it answered from memory. Pasted lines were not tried.
 (~1.5 min)
 -->
 
@@ -974,20 +974,22 @@ hideInToc: true
 
 # What an LLM Is **Not**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="card card-primary pad-compact mt-md">
 
-| It is not | What a run showed |
-|--|--|
-| a reader of your file | no file attached: an answer from memory, no code |
-| a calculator | Python computed the mean, in six chats of six |
-| the same twice | one question, three chats: 42 439, 42 661 and 42 717 maxima used |
-| its own check | “none of the recorded values carries a quality flag”, read from the wrong place |
+| It is not | Asked | What was seen |
+|--|--|--|
+| a reader of a file it was not given | how much two published temperature records differ in 2024; no file attached | numbers from memory, no code |
+| the same twice | “Plot the distribution of the daily maximum temperature”; this file, three chats | 42 439 maxima: none flagged<br>42 661: rules of its own<br>42 717: all but the two marked `X` |
+| its own check | the mean maximum of July 2025; this file | “none of the recorded values carries a quality flag”: true, but read from the wrong place |
 
 </div>
 
+<div class="note-text mt-md">Runs of 21 and 22 December 2026. The file has 42 719 maxima.</div>
+
 <!--
-**Say:** each row is a run of 21 or 22 December 2026, not a rule about every model. First: asked how much two published temperature records differ in 2024, with no file attached, one chat gave numbers from memory, ran no code and said so. Second: the six chats with this file attached; the arithmetic was Python's.
-**Say:** third: "Plot the distribution of the daily maximum temperature", this file, three new chats: one left out every flagged value, one used rules of its own, one left out only the two values with an X. Fourth: one chat read the first flag, which is empty for every maximum, instead of the second.
+**Say:** each row is what was seen on 21 or 22 December 2026, not a rule about every model. First: one chat, no file attached; it said itself that the numbers were from memory. With the two files attached, three chats read them.
+**Say:** second: one question, three new chats, three rules for what to leave out. The rule of the middle one: a maximum below the day's minimum, or outside −40 to 40 °C.
+**Say:** third: one chat of three. The sentence happens to be true, 0 of 26 are flagged, but it was read from the first place, which is empty for all 42 719 maxima, instead of the second. So it checked nothing.
 **Say:** a wrong answer comes in the same fluent style as a right one.
 (~2 min)
 -->
@@ -1338,12 +1340,12 @@ class: fill
 
 <img class="fig fig-fill" src="/figures/viz_p01_two_masses.svg">
 
-<div class="note-text">July 2012. A bar: the mass minus and plus that part. GeV: the unit of mass used for particles.</div>
+<div class="note-text">2012: two detectors, two teams, two sets of code. A bar: mass minus and plus that part. GeV: a unit of mass.</div>
 
 <!--
-**Say:** two results, each a number and how far off it could be. Two detectors, two teams of about 2900 authors each, two sets of code at one collider: a second answer, made without looking at the first.
+**Say:** July 2012: two results, each a number and how far off it could be, in GeV, the unit used for the mass of particles. Two detectors, two teams of about 2900 authors each, two sets of code at one collider: a second answer, made without looking at the first.
 **Say:** each paper names two parts. One comes from how many collisions were counted, and more data make it smaller; the other from the method, such as the detector's energy scale. They stand side by side, as printed: nothing is added up.
-**Ask:** 0.7 GeV apart: do the two disagree? The gap is about the size of the parts, so these numbers do not show a disagreement. A bar is not a wall: the true mass may lie outside it.
+**Ask:** 0.7 GeV apart: do the two disagree? The bars overlap: ATLAS's begin at 125.6, CMS's end at 125.7 and 125.8. So these numbers do not show a disagreement; the rule that decides it comes in week 9. A bar is not a wall: the true mass may lie outside it.
 **If asked:** ATLAS 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV, Phys. Lett. B 716 (2012) 1–29; CMS 125.3 ± 0.4 (stat.) ± 0.5 (syst.) GeV, Phys. Lett. B 716 (2012) 30–61; both submitted on 31 July 2012. In 2015 the two together gave 125.09 ± 0.21 ± 0.11 GeV (Phys. Rev. Lett. 114, 191803), 0.9 below the ATLAS number of 2012: outside both of its bars.
 (~2.5 min)
 -->
