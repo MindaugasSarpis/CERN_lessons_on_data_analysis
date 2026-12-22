@@ -15,13 +15,13 @@ section **Lecture notes** below says in full sentences what the slides
 leave to the spoken word.
 
 **Uses:** [Inside a Computer](lecture_2.md) (cores and latencies),
-[Algorithms and Data Structures](lecture_6.md) (steps and log₂),
-[Describing Data and Probability](lecture_8.md) (the 2 × 2 table),
-[Uncertainty of a Measurement](lecture_9.md) (the ± of a share),
-[A Signal on a Background, and How a Collaboration Checks It](lecture_11.md)
+[Describing Data and Probability](lecture_7.md) (the 2 × 2 table),
+[Uncertainty of a Measurement](lecture_8.md) (the ± of a share),
+[A Signal on a Background, and How a Collaboration Checks It](lecture_10.md)
 (signal and background in a window),
-[Reproducible Workflows and Tests](lecture_12.md) (a graph of steps with independent
-branches, here run as jobs at the same time).
+[Reproducible Workflows and Tests](lecture_11.md) (a graph of steps with independent
+branches, here run as jobs at the same time),
+[Algorithms and Data Structures](lecture_12.md) (steps and log₂).
 **Used later in:** [Machine Learning: from a Threshold to a Language
 Model](lecture_14.md) (a threshold as a choice; a graphics card as many small multiply-adds).
 

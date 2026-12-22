@@ -14,12 +14,13 @@ The slides are schematic: figures, demos, a formula with its numbers. The
 section **Lecture notes** below says in full sentences what the slides
 leave to the spoken word.
 
-**Uses:** [Algorithms and Data Structures](lecture_6.md) (a dict of counts
-and N²), [Describing Data and Probability](lecture_8.md) (the 2 × 2 table
-and the weighted mean), [Uncertainty of a Measurement](lecture_9.md) (the
-± of a share), [Fitting by Gradient Descent](lecture_10.md) (the valley and
-the step), [A Signal on a Background, and How a Collaboration Checks It](lecture_11.md)
-(signal and background), From a Laptop to the Grid (a cut's kept share; a
+**Uses:** [Describing Data and Probability](lecture_7.md) (the 2 × 2 table
+and the weighted mean), [Uncertainty of a Measurement](lecture_8.md) (the
+± of a share), [Fitting by Gradient Descent](lecture_9.md) (the valley and
+the step), [A Signal on a Background, and How a Collaboration Checks It](lecture_10.md)
+(signal and background), [Algorithms and Data
+Structures](lecture_12.md) (a dict of counts and N²), From a Laptop to the
+Grid (a cut's kept share; a
 graphics card as many small multiply-adds).
 **Used later in:** the presentations (the check log of `AI_USE.md`).
 
@@ -353,7 +354,7 @@ the most rows right and the best search are two different aims.
 
 The expression holds because N<sub>bkg</sub> comes from the simulation and
 is taken as known. A background measured in sidebands has a ± of its own,
-which joins the root ([A Signal on a Background](lecture_11.md)). The
+which joins the root ([A Signal on a Background](lecture_10.md)). The
 simulation is not exact either: the 9140 background rows that make 28 889
 scatter by √(sum of the squared weights) = 404, more than the 170, so these
 test rows alone do not carry a claim; more simulated rows do.

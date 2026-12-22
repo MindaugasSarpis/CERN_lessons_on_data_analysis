@@ -1,10 +1,10 @@
-# Seminar 8 · pandas
+# Seminar 8 · NumPy
 
-**Paired lecture:** 08 Describing Data and Probability · **Format:** a showcase, then a problem, in class
+**Paired lecture:** 08 Uncertainty of a Measurement · **Format:** a showcase, then a problem, in class
 
 <!-- ~120 min: the length pnpm timing:check reads -->
 
-**Today's question:** Was the ozone over New York in the summer of 1973 higher on hot days, and what do 37 empty cells do to the answer?
+**Today's question:** How sure is a number, and how do you check the ± a program hands you?
 
 The lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
 Everything is typed in VS Code: the scripts in the editor, the commands in
@@ -12,71 +12,87 @@ its terminal (zsh on macOS, Git Bash on Windows; the lines are the same in
 both). A line that starts with `$` is typed without the `$`; every other
 line is what comes back; `...` stands for lines left out.
 
-**If time runs short:** leave out section 6 (the tables of counts and *r*); Part 3 keeps its 50 minutes.
+**If time runs short:** leave out section 5 (counts); Part 3 keeps its 50 minutes.
 
 ??? info "Before the session"
-    - **Room:** VS Code and Miniforge on every laptop (the
-      [Setup](../setup.md) page, steps 1–4); internet for conda and for the
-      two tables. Each pair
-      needs one chat tool for section 3 and Part 3, the one they use.
-    - **No file is handed out.** The scripts read two public tables:
-        - Palmer penguins, `penguins.csv` (15 241 bytes, 344 rows, 8
-          columns),
-          `https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv`:
-          Kristen Gorman and the Palmer Station Long Term Ecological
-          Research programme, packaged by Horst, Hill and Gorman
-          (`palmerpenguins`, doi:10.5281/zenodo.3960218); CC0.
-        - New York air quality, May to September 1973, R's `airquality`
-          via Rdatasets, `airquality.csv` (3315 bytes, 153 rows, 7
-          columns),
-          `https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv`.
-          R's documentation: "The data were obtained from the New York
-          State Department of Conservation (ozone data) and the National
-          Weather Service (meteorological data)." No licence is stated for
-          the data; Rdatasets: "My understanding is that these datasets
-          are free to re-distribute."
-    - **The numbers** on this page were printed on 21 December 2026 with
-      Python 3.14.10 and pandas 3.1.1 from conda-forge, on the two files of
-      that day (`penguins.csv`: SHA-256 `f204db2c…7a93`, the same file as on
-      17 December).
-    - **Part 3's script** was written by a chat assistant that runs
-      Python, asked the question of Part 3 on 21 December 2026; six
-      mistakes were then planted in it by hand.
+    - **Room:** Miniforge and VS Code with its Python extension on every
+      laptop (the [Setup](../setup.md) page), internet for conda (Python
+      and NumPy, a few tens of MB) and for the two files. Each pair needs
+      one chat tool for section 2 and Part 3, the one they use.
+    - **No file is handed out.** Two small open files are fetched in
+      section 1 with `curl`, and one table is typed from this page:
+        - `morley.csv` (1283 bytes): Michelson's 100 measurements of the
+          speed of light, 5 June to 2 July 1879, US Naval Academy,
+          Annapolis, as R's `datasets` package holds them, from
+          Rdatasets; `Speed` is km/s minus 299 000, in air. The
+          measurements are public domain; R's `datasets` is GPL;
+        - `newcomb.csv` (401 bytes): Newcomb's 66 measurements of the
+          time light takes over a known distance, 1882, as R's MASS
+          package holds them (GPL-2 | GPL-3), from Rdatasets; public
+          domain measurements;
+        - the table of Rutherford and Geiger, 1910 (2608 intervals of
+          7.5 s), typed in section 5: Philosophical Magazine 20 (1910)
+          698–707, p. 701; open scan at
+          [zenodo.org/records/1430880](https://zenodo.org/records/1430880),
+          CC0.
+    - **The numbers** on this page were printed on 22 December 2026 with
+      Python 3.14.10 and NumPy 2.5.4. Every random draw comes from
+      `np.random.default_rng(2027)`, so the room's numbers are the same.
+    - **Before section 2:** open one chat tool that runs code.
     - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
-      Miniforge: [Setup, steps 2–4](../setup.md#git-python).
+      `conda` (Miniforge): [Setup, steps 2–4](../setup.md#shell); the Python
+      extension: [Setup, step 7](../setup.md#extensions).
+    - **Keys** are written for Windows, macOS in brackets. Paths are shown
+      for a Mac (`/Users/smilte/...`); Git Bash shows `/c/Users/smilte/...`.
 
 ---
 
 ## Part 1 · Set up { #part-1 }
 
-### 1. A new folder, the environment `analysis` and its file { #start }
+### 1. A new folder, the environment `analysis` and the two files { #start }
 
 <!-- 0:00 · 12 min -->
 
-Today's library is pandas: tables of rows and named columns, read from a file in one line.
+An environment is a folder with its own Python and its own packages; `analysis` is the course's, made again at the start of each seminar.
 
-1. Make the folder and go into it; then **File** > **Open Folder...** >
-   `seminar-08` > **Open**, and **View** > **Terminal**.
+1. In VS Code, **View** > **Terminal**. Make the folder and go into it.
 
     ```text
-    $ mkdir ~/seminar-08
-    $ cd ~/seminar-08
+    $ mkdir ~/uncertainty-s08
+    $ cd ~/uncertainty-s08
+    $ pwd
+    /Users/smilte/uncertainty-s08
     ```
 
-2. Make `analysis` with Python, Matplotlib and pandas, from conda-forge,
-   and switch it on. `--yes` answers conda's questions: an older
-   `analysis` is replaced.
+2. **File** > **Open Folder...** > `uncertainty-s08` (in your home folder) >
+   **Open**, then **View** > **Terminal**. The Explorer on the left is empty.
+
+3. Make `analysis` with Python and today's one package, from conda-forge.
+   `--yes` answers conda's questions: an older `analysis` on this laptop is
+   replaced. A few minutes.
 
     ```text
-    $ conda create -n analysis -c conda-forge python=3.14 matplotlib pandas --yes
+    $ conda create -n analysis -c conda-forge python=3.14 numpy=2.5 --yes
     ...
-    $ conda activate analysis
-    $ python -c "import pandas; print(pandas.__version__)"
-    3.1.1
+    #     $ conda activate analysis
     ```
 
-3. Write the environment into a file; delete its last line, `prefix: ...`,
-   and save.
+    NumPy is today's library: arrays of numbers and the arithmetic on all
+    of them at once, means, spreads and random draws. `conda: command not
+    found`: install Miniforge as on the [Setup page, steps
+    2–4](../setup.md#shell), then open a new terminal.
+
+4. Switch it on, and ask NumPy for its version.
+
+    ```text
+    $ conda activate analysis
+    $ python -c "import numpy; print(numpy.__version__)"
+    2.5.4
+    ```
+
+5. Write the environment into a file. Click `environment.yml` in the
+   Explorer, delete its last line, `prefix: ...` (a folder on this laptop),
+   save (`Ctrl+S`, macOS `Cmd+S`).
 
     ```text
     $ conda env export --from-history > environment.yml
@@ -88,547 +104,481 @@ Today's library is pandas: tables of rows and named columns, read from a file in
       - conda-forge
     dependencies:
       - python=3.14
-      - matplotlib
-      - pandas
+      - numpy=2.5
     ```
 
-4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
-   and how you checked it, three lines per check: the prediction, the
-   check, its number.
+6. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
+   File...**). It is the log of what a chat tool did for you and how you
+   checked it, three lines per check: the prediction, the check, its
+   number.
 
-**Check:** `python -c "import pandas; print(pandas.__version__)"` prints a version (3.1.1 or later).
+7. Fetch the two files, once, and count their lines: a header and 100
+   rows, a header and 66 rows.
+
+    ```text
+    $ curl -O https://vincentarelbundock.github.io/Rdatasets/csv/datasets/morley.csv
+    $ curl -O https://vincentarelbundock.github.io/Rdatasets/csv/MASS/newcomb.csv
+    $ wc -l morley.csv newcomb.csv
+      101 morley.csv
+       67 newcomb.csv
+      168 total
+    $ head -3 morley.csv
+    rownames,Expt,Run,Speed
+    001,1,1,850
+    002,1,2,740
+    ```
+
+8. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
+   `Python: Select Interpreter`, pick the entry with `envs/analysis` in its
+   path. The Status Bar shows `analysis`.
+
+**Check:** `(analysis)` at the start of the prompt, `2.5.4` (the last digit may be higher), `101` and `67` lines, and `environment.yml` and `AI_USE.md` in the Explorer.
 
 ---
 
 ## Part 2 · Showcase { #part-2 }
 
-The lecturer runs five examples; the room watches or types along. Every
-script sits in `seminar-08` and reads `penguins.csv`, which the first one
-saves.
+The lecturer runs five complete scripts; the room watches or types along.
+For each: in the Explorer, right-click > **New File...**, the name above the
+code, paste, save, run it in the terminal.
 
-### 2. The table read from its address, and the NA of each column { #read }
+### 2. The mean of 100 measurements and its ±, and the same asked of a chat tool { #mean }
 
-<!-- 0:12 · 8 min -->
+<!-- 0:12 · 12 min -->
 
-`read_csv` reads a CSV file into a table, a `DataFrame`; `isna` marks every missing cell.
-
-```python title="read.py"
-import os
-import urllib.request
-import pandas as pd
-
-URL = ("https://raw.githubusercontent.com/allisonhorst/"
-       "palmerpenguins/main/inst/extdata/penguins.csv")
-if not os.path.exists("penguins.csv"):
-    urllib.request.urlretrieve(URL, "penguins.csv")
-
-pd.set_option("display.width", 120)
-pd.set_option("display.max_columns", 10)
-df = pd.read_csv("penguins.csv")
-print(df.shape)
-print(df.dtypes)
-print(df.head())
-print(df.isna().sum())
-```
-
-```text
-$ python read.py
-(344, 8)
-species                  str
-island                   str
-bill_length_mm       float64
-bill_depth_mm        float64
-flipper_length_mm    float64
-body_mass_g          float64
-sex                      str
-year                   int64
-dtype: object
-  species     island  bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g     sex  year
-0  Adelie  Torgersen            39.1           18.7              181.0       3750.0    male  2007
-1  Adelie  Torgersen            39.5           17.4              186.0       3800.0  female  2007
-2  Adelie  Torgersen            40.3           18.0              195.0       3250.0  female  2007
-3  Adelie  Torgersen             NaN            NaN                NaN          NaN     NaN  2007
-4  Adelie  Torgersen            36.7           19.3              193.0       3450.0  female  2007
-species               0
-island                0
-bill_length_mm        2
-bill_depth_mm         2
-flipper_length_mm     2
-body_mass_g           2
-sex                  11
-year                  0
-dtype: int64
-```
-
-**Notice:** the file writes `NA`; `read_csv` turned it into a missing value, `NaN`, without being told, and the columns with an `NA` became numbers (`float64`) all the same. pandas counts the rows from 0: row 4 of the file is `3`.
-
-**Ask the room:** a file that wrote `-999` for a missing mass: what would `read_csv` do with it?
-
-??? note "Answer"
-    Read it as the number −999, a mass like any other, and every mean
-    would take it in. `pd.read_csv("file.csv", na_values=["-999"])` names
-    the mark, and the cell becomes `NaN`.
-
-### 3. The mean bill length, from a chat tool and from the page { #machine }
-
-<!-- 0:20 · 9 min -->
-
-The lecture's machine check, run live: the same question, then the counts that say which mean it is.
-
-Give a chat tool `penguins.csv` with the prompt "What is the mean bill
-length?", then with the specification: "The file penguins.csv has 344
-rows; a missing value is written NA. Take the column bill_length_mm
-(millimetres). Give its mean over the rows where it is not NA, to two
-decimals, the number of rows used and the number left out, and show the
-code." Then:
+`speed.std(ddof=1)` is s, with N − 1 below the line; the ± of the mean is s ÷ √N.
 
 ```python title="mean.py"
-import pandas as pd
+import numpy as np
 
-df = pd.read_csv("penguins.csv")
-bill = df["bill_length_mm"]
-print(bill.agg(["count", "mean", "std"]))
-print("NA set to 0:", bill.fillna(0).mean())
-print(df.dropna(subset=["bill_length_mm"]).shape)
-print(df.dropna().shape)
-print("complete rows:", df.dropna()["bill_length_mm"].mean())
+data = np.genfromtxt("morley.csv", delimiter=",", names=True)
+speed = data["Speed"]  # km/s minus 299 000
+
+mean = speed.mean()
+s = speed.std(ddof=1)
+se = s / np.sqrt(speed.size)
+
+print("runs:", speed.size)
+print(f"mean {mean:.1f}  s {s:.2f}  s / sqrt(N) {se:.2f}")
+print(f"speed of light: {299_000 + mean:.1f} ± {se:.1f} km/s")
+print(f"std() without ddof=1: {speed.std():.2f}")
 ```
 
 ```text
 $ python mean.py
-count    342.000000
-mean      43.921930
-std        5.459584
-Name: bill_length_mm, dtype: float64
-NA set to 0: 43.66656976744186
-(342, 8)
-(333, 8)
-complete rows: 43.9927927927928
+runs: 100
+mean 852.4  s 79.01  s / sqrt(N) 7.90
+speed of light: 299852.4 ± 7.9 km/s
+std() without ddof=1: 78.61
 ```
 
-On 21 December 2026 three new chats of an assistant that runs Python
-answered the short prompt with 43.92 mm, and each said that 2 rows are
-`NA` and the mean is over 342; the specification gave the same, with a
-script.
+`np.genfromtxt(..., names=True)` reads the header as column names;
+`data["Speed"]` is one column as an array.
 
-**Notice:** three counts, three means: 342 → 43.92, 344 → 43.67, 333 → 43.99 mm. `.mean()` skips a missing value without a word; `dropna()` without `subset=` drops every row with any `NA`, and 9 measured bills with them. `std` divides by N − 1.
+Then the same question in a new chat, `morley.csv` attached, as a student
+types it, word for word:
 
-**Ask the room:** which of the answers do you trust, and what would you check first?
+```text
+Here is morley.csv, Michelson's measurements of the speed of light. What
+is the speed of light from these 100 measurements, with its uncertainty?
+```
+
+And in a second new chat, as a specification:
+
+```text
+morley.csv: Expt 1–5 (blocks of 20 consecutive runs), Run 1–20, Speed =
+measured speed of light in km/s minus 299 000. Give the mean with its
+standard error and say what the ± covers. Give the five block means and
+say whether their scatter agrees with s / sqrt(20). Compare the mean with
+the reference 299 734.5 km/s, in standard errors.
+```
+
+The reference: the first prompt, run on 22 December 2026 in three new
+chats of a tool that runs Python. All three ran code.
+
+| Run | Result | The blocks | Compared with |
+|--|--|--|--|
+| 1 | 299 852 ± 8 km/s, "too optimistic"; ± 15 from the blocks | "5 experiments", ANOVA p = 0.003 | 299 792.458, in vacuum: 7.6 and about 4 standard errors |
+| 2 | 299 852 ± 8 km/s; "more honest" ± 15 | "5 experiments", ANOVA p = 0.003 | the same |
+| 3 | 299 852 ± 15 km/s | "5 experiments", ANOVA p = 0.003 | the same: about 4 standard errors |
+
+**Notice:** `std()` without `ddof=1` divides by N: 78.61, not 79.01.
+
+**Ask the room:** which of the two answers do you trust, and what would you check first?
 
 ??? note "Answer"
-    The one that states its count. Check the count first: 344 − 2 = 342,
-    and 15 021.3 ÷ 342 = 43.92. A mean of 43.99 comes from 333 rows: the
-    script dropped the birds without a sex as well.
+    The one you can redo line by line: the specification names the
+    columns, the kind of ± and the reference. Check first what the machine
+    compared with: the file holds speeds in air, so the speed of light in
+    vacuum, 299 792.458 km/s, is not on the file's scale; and whether the
+    `Expt` blocks are experiments (they are not: 20 runs in a row each,
+    drawn in 1977).
 
-### 4. Five checks, each a line with a count { #checks }
+### 3. Five blocks of 20 runs as the rows of an array { #blocks }
 
-<!-- 0:29 · 7 min -->
+<!-- 0:24 · 8 min -->
 
-Each rule of the lecture's five checks is one line of pandas, and each prints a count.
+`reshape(5, 20)` lays the 100 runs, in time order, into five rows of 20; `mean(axis=1)` takes the mean of each row.
 
-```python title="checks.py"
-import pandas as pd
+```python title="blocks.py"
+import numpy as np
 
-df = pd.read_csv("penguins.csv")
-print("rows twice:", df.duplicated().sum())
-print(df["species"].value_counts())
-print(df["year"].value_counts().sort_index())
-mass = df["body_mass_g"].dropna()
-print("masses outside 2000-7000 g:", (~mass.between(2000, 7000)).sum())
-print(df.describe().round(1))
+data = np.genfromtxt("morley.csv", delimiter=",", names=True)
+speed = data["Speed"]
+
+blocks = speed.reshape(5, 20)  # five blocks of 20 runs, in time order
+means = blocks.mean(axis=1)
+scatter = means.std(ddof=1)
+expected = speed.std(ddof=1) / np.sqrt(20)
+
+print("block means:", means)
+print(f"scatter of the five means: {scatter:.2f}")
+print(f"expected for 20 independent runs: {expected:.2f}")
+print(f"± of the mean from the blocks: {scatter / np.sqrt(5):.2f}")
 ```
 
 ```text
-$ python checks.py
-rows twice: 0
-species
-Adelie       152
-Gentoo       124
-Chinstrap     68
-Name: count, dtype: int64
-year
-2007    110
-2008    114
-2009    120
-Name: count, dtype: int64
-masses outside 2000-7000 g: 0
-       bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g    year
-count           342.0          342.0              342.0        342.0   344.0
-mean             43.9           17.2              200.9       4201.8  2008.0
-std               5.5            2.0               14.1        802.0     0.8
-min              32.1           13.1              172.0       2700.0  2007.0
-25%              39.2           15.6              190.0       3550.0  2007.0
-50%              44.4           17.3              197.0       4050.0  2008.0
-75%              48.5           18.7              213.0       4750.0  2009.0
-max              59.6           21.5              231.0       6300.0  2009.0
+$ python blocks.py
+block means: [909.  856.  845.  820.5 831.5]
+scatter of the five means: 34.37
+expected for 20 independent runs: 17.67
+± of the mean from the blocks: 15.37
 ```
 
-**Notice:** a zero is a result: it is written down with its rule. `describe` gives each column's count first: 342 measurements, 344 years.
+**Notice:** the five means scatter twice as far as 20 independent runs would.
 
-**Ask the room:** `between(2000, 7000)` passes every mass. Was the rule made from the data?
+**Ask the room:** which ± goes into the report, 7.9 or 15?
 
 ??? note "Answer"
-    It must not be: the limits come from what an adult penguin can
-    weigh, written before the count. A rule made from the smallest and
-    largest values found (2700 and 6300 g) passes every file by
-    construction.
+    15, with the reason: runs close in time share something, so the 100
+    runs are not 100 independent values. The five block means are taken
+    as five values: 34.37 ÷ √5 = 15.37. Neither ± covers what all runs
+    share.
 
-### 5. A summary table by species { #groups }
+### 4. A ± checked by the bootstrap { #simulation }
 
-<!-- 0:36 · 8 min -->
+<!-- 0:32 · 8 min -->
 
-`groupby` splits the rows by a column and computes the same numbers for each group.
+`rng.choice(speed, size=(10_000, 100))` draws 10 000 new sets of 100 from the 100 runs, each run put back after it is drawn; the spread of their means is the ± of the mean. This is called the bootstrap: measured values drawn again with replacement, the number computed each time, its spread read off.
 
-```python title="groups.py"
-import pandas as pd
+```python title="simulate.py"
+import numpy as np
 
-df = pd.read_csv("penguins.csv")
-flipper = df.groupby("species")["flipper_length_mm"]
-print(flipper.agg(["count", "mean", "std", "median"]).round(1))
-print(df["body_mass_g"].quantile([0.25, 0.5, 0.75]))
+data = np.genfromtxt("morley.csv", delimiter=",", names=True)
+speed = data["Speed"]
+
+rng = np.random.default_rng(2027)
+draws = rng.choice(speed, size=(10_000, 100))  # 10 000 new sets of 100
+
+means = draws.mean(axis=1)
+medians = np.median(draws, axis=1)
+
+print(f"s / sqrt(100):            {speed.std(ddof=1) / np.sqrt(100):.2f}")
+print(f"spread of 10 000 means:   {means.std(ddof=1):.2f}")
+print(f"spread of 10 000 medians: {medians.std(ddof=1):.2f}")
 ```
 
 ```text
-$ python groups.py
-           count   mean  std  median
-species                             
-Adelie       151  190.0  6.5   190.0
-Chinstrap     68  195.8  7.1   196.0
-Gentoo       123  217.2  6.5   216.0
-0.25    3550.0
-0.50    4050.0
-0.75    4750.0
-Name: body_mass_g, dtype: float64
+$ python simulate.py
+s / sqrt(100):            7.90
+spread of 10 000 means:   7.84
+spread of 10 000 medians: 8.04
 ```
 
-**Notice:** all 342 flippers: mean 200.9 mm, s = 14.1 mm; each species alone has s of 6.5 to 7.1 mm. `quantile` interpolates between neighbours, where the lecture counts share × N places along the sorted values; here both rules give 3550, 4050 and 4750 g.
+**Notice:** the simulation gives a ± where no formula is at hand: the median's, 8.04.
 
-**Ask the room:** why is s of all birds twice the s of any one species?
+**Ask the room:** the simulation draws runs at random. Which ± does it give, 7.9 or 15?
 
 ??? note "Answer"
-    The three species lie at different places: Adelie near 190 mm,
-    Gentoo near 217 mm. Mixed together, the values lie far from their
-    common mean, 200.9 mm, which lies between the groups.
+    7.9: drawing at random throws away the order of the runs, so it
+    assumes them independent, as s ÷ √N does. Drawing whole blocks would
+    keep what neighbours share.
 
-### 6. Two columns together: a table of counts, and r { #tables }
+### 5. Counts: the 1910 table and simulated counts { #counts }
 
-<!-- 0:44 · 8 min -->
+<!-- 0:40 · 6 min -->
 
-`crosstab` counts the rows for each pair of values of two columns; `normalize` turns the counts into conditional probabilities.
+`np.repeat(particles, intervals)` rebuilds one count per interval from the table; `rng.poisson(mean, size)` simulates counts with that mean.
 
-```python title="tables.py"
-import pandas as pd
+```python title="counts.py"
+import numpy as np
 
-df = pd.read_csv("penguins.csv")
-species, island = df["species"], df["island"]
-print(pd.crosstab(species, island, margins=True, margins_name="all"))
-print(pd.crosstab(species, island, normalize="columns").round(2))
-print(pd.crosstab(species, island, normalize="index").round(2))
-print("r, all birds:", round(df["bill_length_mm"].corr(df["bill_depth_mm"]), 2))
-gentoo = df[df["species"] == "Gentoo"]
-print("r, Gentoo:   ", round(gentoo["bill_length_mm"].corr(gentoo["bill_depth_mm"]), 2))
+# Rutherford and Geiger 1910: intervals of 7.5 s with 0, 1, ..., 14 particles
+particles = np.arange(15)
+intervals = np.array([57, 203, 383, 525, 532, 408, 273, 139,
+                      45, 27, 10, 4, 0, 1, 1])
+
+counts = np.repeat(particles, intervals)  # one count per interval
+print("intervals:", counts.size, " particles:", counts.sum())
+print(f"mean {counts.mean():.4f}  s {counts.std(ddof=1):.4f}"
+      f"  sqrt(mean) {np.sqrt(counts.mean()):.4f}")
+
+rng = np.random.default_rng(2027)
+sim = rng.poisson(3.87, 2608)  # 2608 simulated intervals
+print(f"simulated: mean {sim.mean():.4f}  s {sim.std(ddof=1):.4f}")
+print("intervals with 4: table", intervals[4], " simulated", np.sum(sim == 4))
 ```
 
 ```text
-$ python tables.py
-island     Biscoe  Dream  Torgersen  all
-species                                 
-Adelie         44     56         52  152
-Chinstrap       0     68          0   68
-Gentoo        124      0          0  124
-all           168    124         52  344
-island     Biscoe  Dream  Torgersen
-species                            
-Adelie       0.26   0.45        1.0
-Chinstrap    0.00   0.55        0.0
-Gentoo       0.74   0.00        0.0
-island     Biscoe  Dream  Torgersen
-species                            
-Adelie       0.29   0.37       0.34
-Chinstrap    0.00   1.00       0.00
-Gentoo       1.00   0.00       0.00
-r, all birds: -0.24
-r, Gentoo:    0.64
+$ python counts.py
+intervals: 2608  particles: 10097
+mean 3.8715  s 1.9225  sqrt(mean) 1.9676
+simulated: mean 3.8646  s 1.9429
+intervals with 4: table 532  simulated 493
 ```
 
-**Notice:** `normalize="columns"` divides by each island's count: P(Adelie | Dream) = 56 ÷ 124 = 0.45. `normalize="index"` divides by each species' count: P(Dream | Adelie) = 56 ÷ 152 = 0.37. Over all birds *r* = −0.24; within the Gentoo +0.64.
+**Notice:** s of the counts, 1.92, is close to the root of their mean, 1.97.
 
-**Ask the room:** which of the two normalised tables answers "where do the Adelie live"?
+**Ask the room:** with a mean of 100 per interval, how far would the counts scatter?
 
 ??? note "Answer"
-    The second, divided by rows: of 152 Adelie, 29% on Biscoe, 37% on
-    Dream, 34% on Torgersen. The first answers "who lives on Dream".
+    About √100 = 10. Change 3.87 to 100 in the script: s comes out near
+    10.
+
+### 6. Propagation by a nudge and by simulation { #propagation }
+
+<!-- 0:46 · 6 min -->
+
+A ± is carried through `1 / rate` by moving the rate by its ± (a nudge) or by drawing many rates (a simulation); with a large ± one number no longer describes the result.
+
+```python title="propagate.py"
+import numpy as np
+
+rate = 10097 / 19560                 # particles per s
+sigma_rate = np.sqrt(10097) / 19560
+interval = 1 / rate                  # mean interval in s
+print(f"rate {rate:.4f} ± {sigma_rate:.4f} per s, interval {interval:.4f} s")
+
+# a nudge of the rate by its ± up and down
+print(f"nudge +: {1 / (rate + sigma_rate) - interval:+.4f} s")
+print(f"nudge -: {1 / (rate - sigma_rate) - interval:+.4f} s")
+
+# simulation: 100 000 rates drawn with that ±
+rng = np.random.default_rng(2027)
+sim = 1 / rng.normal(rate, sigma_rate, 100_000)
+print(f"simulated: ± {sim.std():.4f} s")
+
+# the same with a ± of 0.1 per s: one ± no longer describes it
+big = 0.1
+print(f"nudges: {1 / (rate + big) - interval:+.3f} and {1 / (rate - big) - interval:+.3f} s")
+lo, hi = np.percentile(1 / rng.normal(rate, big, 100_000), [16, 84])
+print(f"16th and 84th percentile: {lo:.3f} and {hi:.3f} s"
+      f" ({lo - interval:+.3f}, {hi - interval:+.3f})")
+```
+
+```text
+$ python propagate.py
+rate 0.5162 ± 0.0051 per s, interval 1.9372 s
+nudge +: -0.0191 s
+nudge -: +0.0195 s
+simulated: ± 0.0193 s
+nudges: -0.314 and +0.465 s
+16th and 84th percentile: 1.625 and 2.403 s (-0.312, +0.466)
+```
+
+The variable is `sigma_rate`, not `s`: s is a standard deviation of data.
+The second draw uses the same `rng` after the first, so its percentiles are
+these exact numbers only when the script runs as it stands.
+
+**Notice:** with σ = 0.0051 the two nudges and the simulation agree, 1.937 ± 0.019 s; with σ = 0.1 the result is lopsided, −0.31 and +0.47 s.
+
+**Ask the room:** with a ± of 0.1 per s, what do you write in the report?
+
+??? note "Answer"
+    The two ends, 1.625 to 2.403 s (−0.312, +0.466), not one ±: the curve
+    1 ÷ rate is much steeper below the rate than above it. With a ± of 0.2
+    some draws reach zero and 1 ÷ rate has no meaning.
 
 ### 7. Library card { #card }
 
-<!-- 0:52 · 3 min -->
+<!-- 0:52 · read during Part 3 -->
+
+Every call of the examples and of the solution below, one line each.
 
 | Call | What it does |
 |--|--|
-| `pd.read_csv(path, na_values=["-999"])` | a table from a CSV file; `NA` and empty cells become `NaN`, and so does each mark in `na_values` |
-| `df.shape`, `df.dtypes`, `df.head()` | rows and columns; each column's type; the first five rows |
-| `df.isna().sum()` | the missing cells of each column |
-| `df.dropna(subset=["col"])` | the rows where `col` has a value (without `subset`: the rows with no `NaN` at all) |
-| `s.fillna(0)` | every missing value replaced by 0 |
-| `s.agg(["count", "mean", "std"])` | several numbers of one column; `count` leaves `NaN` out, `std` divides by N − 1 |
-| `s.value_counts()` | how many rows hold each value |
-| `s.between(2000, 7000)` | `True` where the value lies in the range, ends included |
-| `df.duplicated().sum()` | the rows equal to an earlier row |
-| `df.describe()` | count, mean, std, min, quartiles and max of each numeric column |
-| `df.groupby("col")["x"].agg([...])` | the same numbers for each group |
-| `s.quantile([0.25, 0.5, 0.75])` | percentiles, interpolated between neighbours |
-| `pd.crosstab(a, b, margins=True, normalize=...)` | a table of counts of two columns; shares by column or by row |
-| `a.corr(b)` | *r* of two columns, rows with a `NaN` left out |
-| `pd.set_option("display.width", 120)` | wider printed tables |
+| `np.genfromtxt("f.csv", delimiter=",", names=True)` | a CSV file as an array whose columns are named by the header: `data["Speed"]` |
+| `np.array([57, 203, ...])`, `np.arange(15)` | an array typed in; the numbers 0 to 14 |
+| `x.size` | how many values |
+| `x.mean()`, `x.std(ddof=1)` | the mean; s, with N − 1 below the line (`std()` alone divides by N) |
+| `np.sqrt(x)`, `np.abs(x)` | the root, the size without its sign, of every element |
+| `np.median(x, axis=1)`, `np.percentile(x, [16, 84])` | the median of each row; the values below which 16% and 84% lie |
+| `x.reshape(5, 20)`, `.mean(axis=1)` | the values as 5 rows of 20; one mean per row |
+| `np.repeat(values, times)` | each value repeated as often as `times` says |
+| `x[x > 0]` | the values that pass a test |
+| `rng = np.random.default_rng(2027)` | a random generator with a seed: the same draws on every run |
+| `rng.choice(x, size=(10_000, 100))` | the bootstrap's draws: 10 000 sets of 100 from `x`, each value put back |
+| `rng.normal(mean, sigma, n)`, `rng.poisson(mean, n)` | n draws from a Gaussian; n simulated counts |
 
 ---
 
 ## Part 3 · The problem { #part-3 }
 
-### 8. Was the ozone higher on hot days? { #problem }
+### 8. What passage time did Newcomb measure, with its ±, and does it agree with the reference? { #problem }
 
 <!-- 0:55 · 50 min -->
 
-The table: daily air quality in New York, 1 May to 30 September 1973,
-R's `airquality` via Rdatasets,
-`https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv`
-(source and licence in "Before the session"). 153 rows, 7 columns:
-`rownames` (the row number, added by Rdatasets), `Ozone` (parts per
-billion, ppb: the mean from 13:00 to 15:00 at Roosevelt Island), `Solar.R`
-(sunlight), `Wind` (miles per hour), `Temp` (the day's highest, in degrees
-Fahrenheit, at LaGuardia Airport), `Month`, `Day`. A missing value is an
-empty cell. Work in pairs, in `analysis`; any tools, an LLM too.
+In 1882 Simon Newcomb timed light over a known distance in Washington, with
+a rotating mirror, 66 times. `newcomb.csv` (fetched in section 1) holds
+them in one column, `dat`: the time in millionths of a second is 24.8 +
+`dat` ÷ 1000. On the same scale the reference value is 33.02 (R's MASS help
+page: "The 'true' value is now considered to be 33.02"). Source: R package
+MASS 7.3-66 (GPL-2 | GPL-3) via Rdatasets; the measurements of 1882 are
+public domain.
 
-The script below was written by a chat assistant that runs Python, asked
-"Was the ozone over New York in the summer of 1973 higher on hot days?
-Write me a short pandas script (about 25 lines) that answers it from
-airquality.csv". Then **six mistakes were planted in it by hand**. Copy it
-into `ozone_hot.py`.
+Work in pairs, with any tools, an LLM too: the work is the idea and the checks, not the typing.
 
-```python title="ozone_hot.py"
-import pandas as pd
+1. **Predict** (5 min), on paper, before any code: the size of the ± as a
+   share of the spread of one measurement (√66 is about 8); agree with
+   33.02 or not, and one reason.
+2. **Solve** (25 min). The mean, s, s ÷ √N and z against 33.02.
+3. **Check the machine's work** (10 min). Each check goes into
+   `AI_USE.md` as three lines: the prediction, the check, its number.
+    - The smallest and largest value by eye: two values lie far from the
+      other 64. Did the machine keep them, drop them, or not say?
+    - The result without them, and which way z moves.
+    - The ± of the mean by simulation against s ÷ √N; the first three
+      values' mean by hand.
+4. **Hand in** (10 min). The script, `environment.yml`, one result line
+   (value ± uncertainty, unit, how the ± was found, z; what the ± does not
+   cover), and the check log in `AI_USE.md`.
 
-URL = ("https://vincentarelbundock.github.io/"
-       "Rdatasets/csv/datasets/airquality.csv")
-df = pd.read_csv(URL)
+??? tip "Hint 1: how the file codes the time"
+    `dat` is the time minus 24.8 millionths of a second, times 1000: 28
+    means 24.828 millionths of a second. Work on `dat` as it stands, and
+    on 33.02.
 
-print("rows:", len(df), "| missing Ozone:", df["Ozone"].isna().sum(),
-      "| missing Temp:", df["Temp"].isna().sum())
+??? tip "Hint 2: s"
+    `t.std(ddof=1)`: with N − 1 below the line.
 
-d = df.fillna({"Ozone": 0})                  # keep every day
-print("days used:", len(d))
-
-# the summer's mean ozone per day
-monthly = df.groupby("Month")["Ozone"].mean()
-print("mean ozone per day:", round(monthly.mean(), 1), "ppb")
-
-# hot = a day above 30 degrees
-cut = 30
-d["hot"] = d["Temp"] > cut
-print(d.groupby("hot")["Ozone"].agg(["count", "mean", "median"]).round(1))
-
-# how likely is high ozone (above 60 ppb) on a hot day?
-high = d["Ozone"] > 60
-print("P(high ozone | hot):", round((high & d["hot"]).sum() / high.sum(), 2))
-
-r = df["Temp"].corr(df["Ozone"])
-print("r:", round(r, 2), "so heat drives ozone")
-```
-
-```text
-$ python ozone_hot.py
-rows: 153 | missing Ozone: 37 | missing Temp: 0
-days used: 153
-mean ozone per day: 40.7 ppb
-      count  mean  median
-hot                      
-True    153  31.9    21.0
-P(high ozone | hot): 1.0
-r: 0.7 so heat drives ozone
-```
-
-1. **Predict** (5 min). On paper, before any code: is the ozone higher or
-   lower on hot days, and by what factor? How many of the 153 days have
-   an ozone value? Write both as the first lines of `AI_USE.md`.
-2. **Solve** (25 min). Find the six mistakes, with any tools; correct the
-   script so that it prints the mean ozone on hot days and on the other
-   days, each with its count of days, and the two conditional
-   probabilities with their counts.
-3. **Check the machine's work** (10 min). For each mistake: the check that
-   exposes it and its number. A count (how many days went into each
-   mean), five rows by hand (`df.head()`, the hot days among them), a unit
-   (what 30 means in this column). Add each check to `AI_USE.md` as three
-   lines: the prediction, the check, its number.
-4. **Hand in** (10 min). The corrected script, `environment.yml`,
-   `AI_USE.md`, and one result line: the two means with their counts.
-
-??? tip "Hint 1"
-    The empty cells by month, May to September:
-    `df["Ozone"].isna().groupby(df["Month"]).sum().tolist()` gives
-    `[5, 21, 5, 5, 1]`. And the range of `Temp`: `df["Temp"].min()`,
-    `.max()` give 56 and 97. In which unit is 56 a cold day?
-
-??? tip "Hint 2"
-    °F to °C: (°F − 32) × 5 ÷ 9; 80 °F = 26.7 °C, 30 °C = 86 °F. And the
-    two conditionals in one table:
-
-    ```python
-    d = df.dropna(subset=["Ozone"])
-    print(pd.crosstab(d["Ozone"] > 60, d["Temp"] >= 80, margins=True))
-    ```
-
-    ```text
-    Temp   False  True  All
-    Ozone                  
-    False     58    27   85
-    True       1    30   31
-    All       59    57  116
-    ```
-
-    P(high | hot) is divided by a column total, P(hot | high) by a row
-    total.
-
-??? tip "Hint 3"
-    *r* with `corr`: `df["Wind"].corr(df["Ozone"])`. What else goes with a
-    hot day in New York in summer?
+??? tip "Hint 3: the two far values"
+    `t[t > 0]` keeps the 64 values above zero.
 
 ??? note "One solution"
-    The six planted mistakes, each with the number that exposes it:
+    ```python title="newcomb.py"
+    import numpy as np
 
-    | Planted mistake | Its number | The right number |
-    |--|--|--|
-    | the empty cells filled with 0 before the means (`fillna`) | mean ozone 31.9 ppb | 42.1 ppb from 116 days |
-    | "a hot day is above 30" with `Temp` read as °C | 153 of 153 days hot (the coldest day is 56 °F) | 80 °F = 26.7 °C: 73 of 153 days |
-    | N quoted as `len(df)`, "days used: 153" | 153 | 116 days with an ozone value |
-    | the mean of the five monthly means given as the mean per day | 40.7 ppb | 42.1 ppb (June has 9 measured days of 30) |
-    | P(hot \| high ozone) printed as P(high ozone \| hot) | 30 ÷ 31 = 0.97 (once the hot days are right) | 30 ÷ 57 = 0.53 |
-    | "heat drives ozone" from *r* = 0.70 alone | – | sunlight and wind go with both: *r* of ozone with wind −0.60 |
+    data = np.genfromtxt("newcomb.csv", delimiter=",", names=True)
+    t = data["dat"]  # passage time: 24.8 + t / 1000 millionths of a second
+    ref = 33.02      # the reference value on the same scale
 
-    What the assistant wrote before the mistakes were planted, apart from
-    them: it dropped the days without ozone and said so (116 days), and
-    found the same 62.4 and 22.6 ppb; but it called a day hot when it was
-    above the median of the days used (79 °F), a threshold chosen from the
-    data after looking at them, and it reported Spearman's rank
-    correlation, 0.77, as "r" (the lecture's *r* is 0.70). Its own answer
-    named the confounding: "sunlight and stagnant air raise both".
+    def result(x, label):
+        se = x.std(ddof=1) / np.sqrt(x.size)
+        z = (x.mean() - ref) / se
+        print(f"{label}: N {x.size}  mean {x.mean():.2f}  s {x.std(ddof=1):.2f}"
+              f"  ± {se:.2f}  z {z:+.1f}")
 
-    ```python title="ozone_hot.py, corrected"
-    import pandas as pd
+    print("smallest and largest:", t.min(), t.max())
+    result(t, "all")
+    result(t[t > 0], "without the two negative values")
 
-    URL = ("https://vincentarelbundock.github.io/"
-           "Rdatasets/csv/datasets/airquality.csv")
-    df = pd.read_csv(URL)
-
-    print("rows:", len(df), "| missing Ozone:", df["Ozone"].isna().sum(),
-          "| missing Temp:", df["Temp"].isna().sum())
-
-    d = df.dropna(subset=["Ozone"]).copy()       # days with an ozone value
-    print("days used:", len(d))
-    print("mean ozone per day:", round(d["Ozone"].mean(), 1), "ppb")
-    print(d["Month"].value_counts().sort_index().tolist())
-
-    # hot = at least 80 degrees Fahrenheit (26.7 degrees Celsius)
-    cut = 80
-    df["hot"] = df["Temp"] >= cut
-    d["hot"] = d["Temp"] >= cut
-    print("hot days:", df["hot"].sum(), "of", len(df))
-    print(d.groupby("hot")["Ozone"].agg(["count", "mean", "median"]).round(1))
-
-    high = d["Ozone"] > 60
-    print("P(high ozone | hot):", round((high & d["hot"]).sum() / d["hot"].sum(), 2))
-    print("P(hot | high ozone):", round((high & d["hot"]).sum() / high.sum(), 2))
-    print("r with Temp:", round(d["Temp"].corr(d["Ozone"]), 2),
-          "| r with Wind:", round(d["Wind"].corr(d["Ozone"]), 2))
+    rng = np.random.default_rng(2027)
+    means = rng.choice(t, size=(10_000, t.size)).mean(axis=1)
+    print(f"± of the mean by simulation: {means.std(ddof=1):.2f}")
+    print("first three values:", t[:3], " their mean:", round(t[:3].mean(), 2))
     ```
 
     ```text
-    $ python ozone_hot.py
-    rows: 153 | missing Ozone: 37 | missing Temp: 0
-    days used: 116
-    mean ozone per day: 42.1 ppb
-    [26, 9, 26, 26, 29]
-    hot days: 73 of 153
-           count  mean  median
-    hot                       
-    False     59  22.6    20.0
-    True      57  62.4    63.0
-    P(high ozone | hot): 0.53
-    P(hot | high ozone): 0.97
-    r with Temp: 0.7 | r with Wind: -0.6
+    $ python newcomb.py
+    smallest and largest: -44.0 40.0
+    all: N 66  mean 26.21  s 10.75  ± 1.32  z -5.1
+    without the two negative values: N 64  mean 27.75  s 5.08  ± 0.64  z -8.3
+    ± of the mean by simulation: 1.32
+    first three values: [ 28. -44.  29.]  their mean: 4.33
     ```
 
-    The result line: 62.4 ppb on the 57 hot days with a value (at least
-    80 °F), 22.6 ppb on the 59 others; medians 63 and 20 ppb. About 2.8
-    times higher. That hot days have more ozone is what the table shows;
-    that heat causes it, it does not: sunny, still days are hot as well.
+    The two far values are −44 and −2. A result line: "26.2 ± 1.3 on
+    the file's scale (24.8262 ± 0.0013 millionths of a second), s ÷ √66 of
+    all 66 values; z = −5.1 against 33.02. The ± covers the
+    scatter of the 66 runs, not an offset they share."
 
-    The check log in `AI_USE.md`:
-
-    ```text
-    Predicted: higher on hot days, about twice; about 120 days with ozone.
-    Checked: d["Ozone"].notna().sum() and the counts in the groupby table.
-    Number: 116 days with ozone; 57 hot, 59 not; 62.4 and 22.6 ppb.
-    ```
-
-**With your own project data:** the five checks of section 4 on your own table, each with its count, and the mark your file uses for a missing value, named and counted.
+**With your own project data:** [section 10](#project).
 
 ---
 
 ## Part 4 · Show and discuss { #part-4 }
 
-### 9. Three questions about the pairs' answers { #discuss }
+### 9. Three questions about the pairs' results { #discuss }
 
-<!-- 1:45 · 13 min -->
+<!-- 1:45 · 8 min -->
 
-Two or three pairs show one mistake each and the check that found it.
+Two or three pairs show their result line and their check log.
 
-**Ask the room:** June has 9 measured days of 30. What does leaving June's gaps out do to a summer mean?
-
-??? note "Answer"
-    The mean of all 116 measured days is 42.1 ppb, and June counts 9 times
-    in it. The monthly means weighted by the days of each month give
-    40.9 ppb; the plain mean of the five monthly means gives 40.7. Three
-    answers, three rules for the gaps: the count says which one was used.
-
-    ```text
-           count  mean  days
-    Month                   
-    5         26  23.6    31
-    6          9  29.4    30
-    7         26  59.1    31
-    8         26  60.0    31
-    9         29  31.4    30
-    ```
-
-**Ask the room:** which mistake did the machine's own first version not make, and which did it make?
+**Ask the room:** who dropped the two values, and on what ground?
 
 ??? note "Answer"
-    It dropped the empty cells and said so, and it read `Temp` as
-    Fahrenheit. It chose "hot" as above the median, a threshold taken
-    from the data, and it gave a rank correlation under the name *r*.
+    A value may be dropped only for a reason found outside the numbers (a
+    note in the log, a fault of the instrument). "It lies far from the
+    rest" is a reason to look, and to report both results.
 
-**Ask the room:** P(hot | high ozone) = 0.97 and P(high ozone | hot) = 0.53. Which one answers "on a hot day, should I expect high ozone"?
+**Ask the room:** without the two values the ± halves, and the disagreement grows from 5.1 to 8.3 standard errors. Why?
 
 ??? note "Answer"
-    The second: it counts among the hot days. Almost every high-ozone day
-    is hot, but only about half the hot days have high ozone.
+    The ± halves, from 1.32 to 0.64, because the spread falls from 10.75
+    to 5.08. The distance to 33.02 shrinks less, from 6.81 to 5.27, so it
+    counts for more standard errors: an offset does not shrink with a
+    tidier sample.
 
-A mean is reported with its count and its treatment of the empty cells.
+**Ask the room:** what would Newcomb have needed to find the offset?
+
+??? note "Answer"
+    A second, different method, or the same distance measured again
+    another way: scatter shows only what changes from run to run.
+
+A ± from scatter is checked by simulation; an offset is found only against another measurement.
 
 ---
 
-## Optional, if the room is fast { #optional }
+### 10. Your project: one mean with its ± { #project }
 
-### 10. Your project: the five checks { #project }
+<!-- 1:53 · 7 min -->
 
-In your own repository: the five checks of section 4 on your project's
-table, each with its rule written first and its count after it, in the
-README; the table's mark for a missing value named and counted.
+The project's main column, in today's environment `analysis`. Copy the
+project's file into `uncertainty-s08`, put its name and the column's into
+the two marked lines, and run it; as it stands, the script reads Michelson.
+
+```python title="project_mean.py"
+import numpy as np
+
+data = np.genfromtxt("morley.csv", delimiter=",", names=True)  # your file
+x = data["Speed"]            # your column, in the order it was taken
+x = x[~np.isnan(x)]          # empty cells left out
+n = x.size // 5              # rows in a block
+means = x[:5 * n].reshape(5, n).mean(axis=1)
+
+scatter = means.std(ddof=1)
+expected = x.std(ddof=1) / np.sqrt(n)
+print(f"N {x.size}  mean {x.mean():.2f}  ± {x.std(ddof=1) / np.sqrt(x.size):.2f}")
+print(f"blocks: {scatter:.2f} / {expected:.2f} = {scatter / expected:.2f}"
+      f"  ± {scatter / np.sqrt(5):.2f}")
+```
+
+```text
+$ python project_mean.py
+N 100  mean 852.40  ± 7.90
+blocks: 34.37 / 17.67 = 1.95  ± 15.37
+```
+
+Then three lines in the project's `README.md`, committed:
+
+1. The mean with its ±, the ± to two significant digits, and N.
+2. The ratio of the five blocks. Independent rows give between 0.4 and 1.5
+   nine times in ten; above that, as for Michelson, the ± to report is the
+   one from the blocks.
+3. One thing that would shift every value the same way, and is in neither ±.
+
+A mark such as −999.9 is left out like an empty cell: `x = x[x > -999]`.
+No measured column yet: write line 3 for the column you plan.
 
 ---
 
 ## Aims practised
 
-- ♻️ **Reproducibility:** a rule written before the count, and the count written down, zeros included.
-- 📁 **Data and files:** a file's mark for a missing value read, named and counted before any mean.
-- 🔧 **Tool-agnosticism:** a chat tool's script checked by counts and units that any tool can print.
+- ♻️ **Reproducibility:** each number comes from one script that reads a
+  file fetched from a public address or typed from the page; every random
+  draw has a seed; `environment.yml` lists the packages.
+- 🔧 **Tool-agnosticism:** the same ± by hand, by `std(ddof=1) / sqrt(N)`,
+  by simulation and from a chat tool; the chat tool's answer is checked
+  against the scripts.
+- ⚙️ **Automation:** `rng.choice` draws 10 000 new sets in one line, where
+  no formula for the ± of a median is at hand.

@@ -204,9 +204,9 @@ and `style.py` in the same commit.
 A 2027 deck's entry in `decks.json`:
 
 ```json
-{"slug": "10-fitting-by-gradient-descent", "title": "Fitting by Gradient Descent",
- "block": "C", "srcs": ["10_Fitting_by_Gradient_Descent.md"], "optional": false,
- "draft": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 10}
+{"slug": "09-fitting-by-gradient-descent", "title": "Fitting by Gradient Descent",
+ "block": "C", "srcs": ["09_Fitting_by_Gradient_Descent.md"], "optional": false,
+ "draft": true, "style": 2027, "timing": "notes", "edition": 2027, "seminar": 9}
 ```
 
 The 2026 decks keep their entries until P7 is built; then they move to an

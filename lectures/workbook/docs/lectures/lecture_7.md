@@ -1,790 +1,739 @@
-# 7: Data Visualisation
+# 7: Describing Data and Probability
 
-What does the mean of a column leave out that a figure shows? The lecture
-answers on one column of one file: the daily maximum temperature of the
-Vilnius station, NOAA's GHCN-Daily record, 42 439 values from 1900 to
-2025. Their mean is 10.4 °C, and a histogram in bins of 1 °C shows that
-almost no day is like that: one peak at 1–2 °C (2016 days), one at
-20–21 °C (1490 days), and the mean in the dip between them (997 days).
-The lecture builds the histogram from its bins; then the parts of a
-figure (an expected count, an error bar on a count, a pull, axes, labels,
-a legend, a logarithmic axis); then which visual channel and which chart
-suit which comparison; then six figures whose marks do not follow their
-numbers, each beside its honest version.
+Which numbers describe one column of a table, and which rows do they leave
+out? The lecture answers on one file: the Palmer penguins, 344 adult birds
+of three species on three islands of the Palmer Archipelago, Antarctica,
+measured in 2007–2009. Their flipper lengths have two peaks and a mean of
+200.9 mm between them. The lecture first checks the table with five rules,
+each with a count; then builds the mean, the variance and the standard
+deviation by hand on four bill lengths and on all 342; then counts
+probabilities as shares of rows, draws birds at random to see a share
+become a chance, writes P(A and B) as a product, and multiplies P(A) and
+P(B) for independent events; and ends by splitting the table into groups,
+where a mean of all birds turns out to be a weighted mean of the species,
+and the sign of *r* turns.
 
-The slides are schematic: figures, demos, a formula with its numbers. The
-section **Lecture notes** below says in full sentences what the slides
-leave to the spoken word.
+The slides are schematic: tables, figures, demos, a formula with its
+numbers. The section **Lecture notes** below says in full sentences what
+the slides leave to the spoken word.
 
-**Uses:** [Information and Data](lecture_1.md) (a table with units);
-[The Command Line](lecture_3.md) and [Algorithms and Data
-Structures](lecture_6.md) (counting by key); [Inside a
-Computer](lecture_2.md) (the logarithmic axis). The median, a percentile
-and the square root are explained here from their first number.
-**Used later in:** [Describing Data and Probability](lecture_8.md) (the
-shape of a distribution; quartiles and the box plot again); [Uncertainty
-of a Measurement](lecture_9.md) (the error bar); [Fitting by Gradient
-Descent](lecture_10.md) (points against a prediction, the pull); A Signal
-on a Background (a count per bin with its bar).
+**Uses:** [Information and Data](lecture_1.md) (the mark a file writes for
+"unknown"); [Python and Environments](lecture_4.md) (the running total of
+a loop; Python counts from 0); [Data Visualisation](lecture_6.md) (a
+histogram and its bins; the median, a percentile, quartiles and the box
+plot).
+**Used later in:** [Uncertainty of a Measurement](lecture_8.md) (the
+uncertainty of a mean; the product rule); A Signal on a Background, and
+How a Collaboration Checks It (twenty looks; the product rule); From a
+Laptop to the Grid (signal and background counted in the 2 × 2 table);
+Machine Learning: from a Threshold to a Language Model (the 2 × 2 table; a
+weighted mean).
 
 ## What the lecture covers
 
-1. **The data and the question** (slides 1–5): the daily maxima of
-   Vilnius, their histogram in bins of 1 °C, every value at its date.
-2. **A histogram** (slides 6–17): a bin; the 26 maxima of July 2025
-   walk into their bins (demo); the same tally in Python; reading one bar;
-   the bin width from 10 °C to 0.05 °C (demo); the comb at the file's
-   step; bins of 1 °C and of 2 °C; density.
-3. **The parts of a figure** (slides 18–35): 1500 days drawn at random;
-   the expected count; the count of one bin in 200 draws (demo); the spread
-   of the counts in four bins; an error bar on a count; three bin widths
-   with their error bars; a pull; the parts of a figure assembled; axis
-   labels; a name at each line; label size; the logarithmic axis; a figure
-   of LHCb; the machine check.
-4. **Channels and charts** (slides 36–54): the visual channels and how
-   exactly each is read; circle area and radius; a bubble chart of 142
-   countries (demo); palettes; weekly means in four palettes (demo);
-   red–green colour-vision deficiency; Maunga Whau as a surface and a map
-   (demo); which chart for which comparison; bars or dots; sorted dots;
-   median and quartiles of 26 sorted values; the box plot; what it hides;
-   r, counted and then read from scatter plots; Anscombe's four tables; a
-   time series.
-5. **Misleading and honest** (slides 55–64): an axis from 88 and from zero
-   (with the room); the lie factor; circles sized by radius; a running
-   total; a count from years with days missing; a line through a gap; the
-   answer; the recap.
-6. **For the Curious** (65–80), **Check Yourself** (81–87), Glossary.
+1. **The data and the question** (slides 1–5): the Palmer penguins; 342 of
+   344 birds measured, three species; what was measured on each bird.
+2. **Checking a Table** (slides 6–12): how files mark a missing value; the
+   NA cells of each column; why 11 rows have an NA; five checks, each with
+   a count (demo); ATLAS data certified for physics (CERN).
+3. **Centre and Spread** (slides 13–33): *i* and *x<sub>i</sub>*; the
+   running total and Σ; the mean; deviations; each deviation as a square
+   (demo); the variance; the variance of four bills drawn 100 000 times
+   (demo); the root and the standard deviation; the same steps on all 342
+   bills; the bills within one s; the median; the mean and the median when one
+   value is wrong (demo); percentiles, quartiles and the box plot; the
+   machine check.
+4. **Counting a Probability** (slides 34–52): species as shares; P(A); one
+   bird drawn at random, 10, 100 and 1000 times; two columns counted
+   together; a condition makes the table smaller (demo);
+   P(A | B); swapping the condition; P(A and B) as a product; a rapid
+   test on 100 000 people; the 663 who test positive (demo); independent events; probabilities
+   multiply; five coin tosses each (with the room); powers of 31 ÷ 32;
+   twenty looks at noise; at least one false find in *k* looks (demo).
+5. **A Table Split into Groups** (slides 53–61): *r* on two scatter plots,
+   the birds counted by the sides of the two means; the mean of all birds
+   from three species means; mean body mass on three islands, split by
+   species (demo; a confounder); bill depth against bill length by species
+   (Simpson's paradox); what allows the word cause; the answer; the
+   recap.
+6. **For the Curious** (62–69), **Check Yourself** (70–76), Glossary and
+   Symbols.
 
-Six **Quick Check** slides (11, 14, 24, 32, 54, 62) state a task; the
+Five **Quick Check** slides (11, 25, 31, 52, 56) state a task; the
 answer appears on a click.
 
 ## Mathematics used for the first time
 
-Each notion enters as a picture, a sentence, the deck's number pushed
-through, and a check. No new symbol: square root, density, expected
-count, pull and lie factor are words; ± and r are read.
-
 | Notion | Slides | The number |
 |--|--|--|
-| a bin, a value on an edge to its right | 7–10 | 21.8 °C to the bin 21–22 °C; 2016 days at 1–2 °C |
-| the bin width against the file's step | 12–14 | 0.05 °C: 21 values, 41 bins, 20 empty; ten default bins: 6.24 °C |
-| share and density | 15–17 | 2016 ÷ 42 439 = 0.0475 per °C; 3873 ÷ 42 439 ÷ 2 °C = 0.0456 per °C |
-| the expected count | 20 | 2016 ÷ 42 439 × 1500 = 71.3 days |
-| the square root in words: the spread of a count | 22 | 71.3 ÷ 4.0 ≈ 18; 8.5 ÷ 2.0 = 4.25; 4.25 × 4.25 ≈ 18 |
-| an error bar on a count | 23–25 | 69 ± 8.3 (8.3 × 8.3 ≈ 69); 133 of 200 bars reach 71.3 |
-| a pull | 26 | (67 − 52.7) ÷ 8.2 = +1.7 bars; 26 of 37 bins within one bar |
-| circle area, radius × radius | 39 | radius 1.41: 6.24 ≈ 2 × 3.14 |
-| median, percentile, quartiles | 48 | 26 values: 25.35 °C; the 7th and 20th: 23.0 and 26.4 °C |
-| the box plot | 48–49 | July 2025: whiskers 20.2 and 28.2 °C; all days: quartiles 1.7 and 19.4 °C |
-| r, counted, then read | 51–52 | same side 1356, opposite 93: 0.96; also 0.92, 0.09, −0.26; Anscombe's 0.82 four times |
-| the lie factor | 57 | 3.5 ÷ 0.078 = 45; from zero 1.0 |
-
-**The course's rule for a percentile**: share × N places along the sorted
-values; a whole number: halfway between that value and the next;
-otherwise the next value up. For the 26 maxima of July 2025: 0.5 × 26 =
-13 places, so halfway between the 13th and the 14th value, 25.35 °C; 0.25
-× 26 = 6.5, the 7th, 23.0 °C; 0.75 × 26 = 19.5, the 20th, 26.4 °C. For the
-42 439 maxima: 0.5 × 42 439 =
-21 219.5 places, so the 21 220th value, 10.5 °C, the median; 0.25 ×
-42 439 = 10 609.75, the 10 610th, 1.7 °C; 0.75 × 42 439 = 31 829.25, the
-31 830th, 19.4 °C. Python's `statistics.quantiles`, by both of its
-methods, gives the same three numbers here, because the neighbours are
-equal.
+| *N*, how many values; *i*, which row; *x<sub>i</sub>*, the i-th value | 14–15 | N = 4; x<sub>4</sub> = 36.7 mm, row 5 of the file |
+| Σ, the sum | 16–17 | 39.1 + 39.5 + 40.3 + 36.7 = 155.6 mm |
+| *x̄*, the mean | 18 | 155.6 ÷ 4 = 38.9 mm; all 342: 15 021.3 ÷ 342 = 43.92 mm |
+| a deviation, *x<sub>i</sub>* − *x̄* | 19 | +0.2, +0.6, +1.4, −2.2 mm; they add to 0 |
+| *s²*, the variance | 20–22 | 7.20 ÷ (4 − 1) = 2.40 mm² (÷ 4: 1.80 mm²) |
+| √, the root | 23 | √2.40 = 1.55, since 1.55² = 2.4025 |
+| *s*, the standard deviation | 24 | 1.55 mm; all 342: 5.46 mm |
+| P(A), a probability | 35–36 | P(Adelie) = 152 ÷ 344 = 0.44 |
+| a share as the chance of one draw | 37 | 438 Adelie in 1000 draws, 0.438; 152 ÷ 344 = 0.442 |
+| P(A \| B), a conditional probability | 38–41 | P(Adelie \| Dream) = 56 ÷ 124 = 0.45; P(Dream \| Adelie) = 56 ÷ 152 = 0.37 |
+| P(A and B) = P(A \| B) × P(B), the product rule | 42 | 0.262 × 0.488 = 44 ÷ 344 = 0.128 |
+| P(A) × P(B) for independent events | 45–49 | 0.495 × 0.438 = 0.217 against 73 ÷ 333 = 0.219; (31 ÷ 32)³⁰ = 0.39 |
+| *p*, the probability of one look; (1 − *p*)<sup>k</sup> | 50–51 | 1 − 0.95²⁰ = 0.64 |
+| the sides of the two means and the sign of *r* | 54, 58 | 107 on the same side, 235 opposite: −0.24 |
+| a weighted mean | 55–57 | (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm |
 
 ## Lecture notes
 
 ### The data and the question (slides 1–5)
 
-NOAA's Global Historical Climatology Network keeps one row per day for
-the Vilnius station, `LH000026730` (54.63° N, 25.10° E, 156 m), at
-`https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv`:
-51 041 rows and 16 columns, 1 January 1881 to 24 August 2025, 6 119 696
-bytes (the copy of 17 December 2026; the same file on 21 December).
-`TMAX` is the highest air temperature of the day in tenths of a degree
-Celsius, written right-aligned with spaces: `  354` is 35.4 °C. The row of
-13 July 1959, the highest value without a flag:
-
-```text
-"LH000026730","1959-07-13","54.6331","25.1","156.0","VILNIUS, LH","    0",",,r",,,"  354",",,r","  223",",,r","  292",",,r"
-```
-
-`TMAX` stands on 42 719 rows, the first on 1 January 1900. It is absent
-in 1881–1899, 1916 and 1917, and in each year 2010–2024 on 62 to 174
-days: 8322 rows have the field empty. Each value carries three flags in
-`TMAX_ATTRIBUTES`, separated by commas: measurement, quality, source. A
-letter in the second place marks a value that failed a check. NOAA's
-readme (version 3.35) gives the letters: "D = failed duplicate check; I =
-failed internal consistency check; N = failed naught check; X = failed
-bounds check". Here 280 values carry one: `I` 210, `D` 62 (all of 1914),
-`N` 6, `X` 2 (168.0 °C on 10 July 1904 and 198.0 °C on 27 August 1911).
-42 439 values remain. The third flag names the archive the value came
-from: `r` (All-Russian Research Institute of Hydrometeorological
-Information–World Data Center) 26 989 values, `E` (European Climate
-Assessment and Dataset) 11 675, `S` (Global Summary of the Day) 4055.
-
-The file's terms: NOAA's record `gov.noaa.ncdc:C00861` asks for the
-citation Menne, M. J., et al. (2012): Global Historical Climatology
-Network - Daily (GHCN-Daily), Version 3, doi:10.7289/V5D21VHZ, with the
-access date; "In most cases, electronic downloads of the data are free."
-No licence is named; it is not CC0.
-
-The 42 439 values: mean 10.44 °C, median 10.5 °C, quartiles 1.7 and
-19.4 °C, lowest −27.0 °C on 31 January 1956, highest 35.4 °C on 13 July
-1959, 566 different values. Of the 2016 days at 1–2 °C, 1889 (94%) fall
-from November to March; of the 1490 days at 20–21 °C, 1369 (92%) from May
-to September. The two peaks are winter and summer, and the mean lies
-where few days are.
-
-The series (slide 5) joins each measured day to the next and leaves the
-line open where a day has no value: 1193 runs of consecutive measured
-days, 348 of them a single day (drawn as a dot), the longest 11 399 days.
-
-### A histogram (slides 6–17)
-
-A histogram counts values in bins of equal width, one bar per bin; a bin
-is an interval of values, and a value on an edge goes to the bin on its
-right (the rule of NumPy and Matplotlib). Counting into bins is counting
-by key, with the bin as the key: in Python the left edge, `int(t // 1)`
-for bins of 1 °C, `int(t // 2) * 2` for bins of 2 °C (`//` rounds down,
-so −0.3 goes to −1 to 0). The 26 measured days of July 2025 (3, 9, 10, 14
-and 30 July are empty) fall as 17–18: 1, 20–21: 1, 21–22: 2, 22–23: 2,
-23–24: 2, 24–25: 4, 25–26: 6, 26–27: 3, 27–28: 3, 28–29: 2.
-
-All 42 439 values in bins of 1 °C from −27 to 36 °C: 63 bins, one empty
-(−26 to −25 °C). Wide bins hide the shape: in bins of 10 °C from −30 the
-counts are 29, 774, 6269, 13 574, 11 927, 9470, 396, one hump. In bins of
-5 °C two peaks show: 8329 at 0–5 °C and 6789 at 15–20 °C, with 5138 at
-10–15 °C. Bins narrower than the file's step show the step: the file
-writes tenths, so between 0.0 and 2.0 °C there are 21 possible values, and
-bins of 0.05 °C leave 20 of 41 empty. Over the whole record, from −27.0 to
-35.4 °C, such bins number 1249, and 683 of them are empty; drawn on one
-axis from −30 to 40 °C they are too narrow to tell apart (1400 bin widths
-across the plot) and merge into one shape, so the demo's last press is the
-range 0 to 2 °C, where the comb shows. A plotting library's default, ten
-equal bins from the lowest to the highest value, gives (35.4 − (−27.0)) ÷
-10 = 6.24 °C, a width nobody chose; with the two `X` values in, 22.5 °C.
-
-Counts from bins of different widths cannot be compared: the tallest bar
-is 2016 days per 1 °C and 3873 days per 2 °C (1857 + 2016). Divided by
-all days, a count is a share; divided again by the bin width, a density,
-the share per °C: 0.0475 per °C in the bin 1–2 °C, 0.0456 per °C in the
-bin 0–2 °C, 0.039 per °C in the bin 0–5 °C. The widths times the heights
-of all bars add up to 1 at any bin width, so histograms of different bins,
-or of files of different size, can be laid over each other.
-
-### The parts of a figure (slides 18–35)
-
-The 1500 days are drawn at random from the 42 439 (NumPy's generator with
-seed 7, `rng.choice(42439, 1500, replace=False)`, 200 times, over the
-unflagged values in file order; the draws are written into the data
-file, so the notes can quote them). Draw 1: 52 bins with days, from
-−19.8 to 33.1 °C, mean 10.8 °C; 69 days at 1–2 °C, 67 at 20–21 °C, 35 at
-10–11 °C.
-
-The expected count of a bin is what 1500 days that follow the whole
-record would hold: the bin's share of the record times 1500. At 1–2 °C:
-2016 ÷ 42 439 = 0.0475, × 1500 = 71.3 days. The step line through all
-bins is a prediction; a prediction from a formula would be drawn as a
-smooth curve.
-
-In the 200 draws the bin 1–2 °C counts from 51 to 92 days, mean 70.6. A
-spread needs a rule before it can be a number: sort the 200 counts, leave
-out the 32 lowest and the 32 highest, and take half the distance between
-the ends of the 136 that remain. The same for three more bins, chosen
-because their expected counts differ:
-
-| Bin | Expected | Middle 136 of 200 | Half of it | Square root of the expected | Lowest and highest |
-|--|--|--|--|--|--|
-| 31–32 °C | 4.0 | 2 to 6 | 2.0 | 2.0 | 0, 11 |
-| 10–11 °C | 35.2 | 29 to 40 | 5.5 | 5.9 | 22, 51 |
-| 20–21 °C | 52.7 | 46 to 59 | 6.5 | 7.3 | 33, 74 |
-| 1–2 °C | 71.3 | 62 to 79 | 8.5 | 8.4 | 51, 92 |
-
-From the first row to the last the expected count grows 18 times and the
-spread 4.25 times. The square root of a number is the number that, times
-itself, gives it, and 4.25 × 4.25 ≈ 18: the spread grows as the square
-root of the expected count, and is about equal to it. Two simpler rules
-fail on the same draws. Of the 200 counts, within 10% of the expected
-count lie 39, 94, 106 and 115 (rows in the order of the table); within 8.4
-days, 200, 170, 157 and 136; within the square root, 142, 136, 142 and
-136. The square root is the only one of the three that means the same in
-every bin.
-
-A real measurement has one draw and no expected count. The square root of
-the count itself stands in for it: the root of 69 is 8.3, where the root
-of 71.3 is 8.4. So an error bar on a count runs from the count minus its
-square root to the count plus it, for draw 1 from 60.7 to 77.3. What it
-says: the bar reaches the expected count in about two draws out of three.
-Of the 200 draws 133 reach 71.3 at 1–2 °C, 149 reach 52.7 at 20–21 °C, 136
-reach 35.2 at 10–11 °C, 132 reach 4.0 at 31–32 °C. Over the 39 bins with
-an expected count of 10 or more the share runs from 60% to 79% and is 70%
-on average. The first draws at 1–2 °C, with the number of bars that reach
-71.3 so far:
-
-| Draw | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|--|--|--|--|--|--|--|--|--|--|--|
-| Count | 69 | 69 | 74 | 69 | 90 | 77 | 63 | 55 | 82 | 76 |
-| Reached so far | 1 | 2 | 3 | 4 | 4 | 5 | 5 | 5 | 5 | 6 |
-
-Draw 7 misses narrowly: its bar ends at 63 + 7.9 = 70.9 days, under 71.3,
-though on the figure of slide 23 its cap seems to touch the line.
-
-The bar does not say where the next counts will land. Two of three counts
-of other draws lie inside the bar of draw 1 only if draw 1 happens to be
-near the expected count: at 20–21 °C draw 1 is a high one, 67 ± 8.2, and
-39 of the other 199 draws land inside its bar, though the bars of 149
-draws reach the expected 52.7. Why the counts scatter by the square root,
-and why about two in three, is derived where uncertainty is the subject.
-
-The same 1500 days in six bin widths (the peak: the fullest bin of the
-cold peak; the dip: the bin that holds 11.0 °C):
-
-| Width | Bins with days | Peak | Dip | Typical count (median) |
-|--|--|--|--|--|
-| 0.2 °C | 222 | 1.4–1.6: 24 ± 4.9 | 11.0–11.2: 8 ± 2.8 | 7 |
-| 0.5 °C | 97 | 0.5–1.0: 38 ± 6.2 | 11.0–11.5: 17 ± 4.1 | 16 |
-| 1 °C | 52 | 1–2: 69 ± 8.3 | 11–12: 29 ± 5.4 | 31.5 |
-| 2 °C | 27 | 0–2: 132 ± 11.5 | 10–12: 64 ± 8.0 | 64 |
-| 5 °C | 11 | 0–5: 288 ± 17.0 | 10–15: 178 ± 13.3 | 146 |
-| 10 °C | 6 | 0–10: 480 ± 21.9 | none: 441, then 334 | 270.5 |
-
-A narrow bin holds few days, and its bar is a large part of its count: 4.9
-of 24, a fifth, against 21.9 of 480, a twentieth. At 0.2 °C neighbouring
-bins differ by about a bar, so most of the jumps say nothing; at 10 °C the
-bars are short and the dip is gone. At 1 °C peak and dip are both there,
-and far apart in bars.
-
-A pull is the distance of a count from its expected count, counted in
-bars. At 20–21 °C: expected 1490 ÷ 42 439 × 1500 = 52.7, counted 67, its
-bar 8.2: (67 − 52.7) ÷ 8.2 = +1.7 (1.75 unrounded). It is the farthest of
-the 37 bins that hold 10 days or more; the next is 13–14 °C, 49 days
-against 37.0, also +1.7. 26 of the 37, 70%, lie within one bar (the bins
-16–17, 24–25 and 18–19 °C just miss, at 1.00, 1.02 and 1.03 bars), all 37
-within two. A distance in days says little: 14 days is much for a bin of
-36 and little for a bin of 2016. Here the pull is measured against a
-prediction from the whole record; a fitted model is the usual prediction.
-
-A bin farther than two bars is not yet a discovery. Draw 2 has 24 days at
-7–8 °C where 37.0 are expected, 2.7 bars low, though it was drawn from the
-same record as the others. In the 200 draws 7701 bins hold 10 days or
-more; 309 of them, 1 in 25, are more than two bars from their expected
-count, and 157 of the 200 draws have at least one such bin.
-
-The parts of a figure, each answering a reader's question: the points
-(what was measured), the error bars (how sure), the expected count (compared
-with what), axis labels with units and ticks (in which unit), the legend
-(which mark is which), the lower panel of pulls (does it agree). An axis
-label names the quantity and, in brackets, its unit; the file's names
-(`TMAX`, ticks from −270 to 354) say neither. With two lines, a name at
-the end of each line needs no legend: the monthly means of the daily
-maximum in 1956 and 2008 differ most in February, −9.1 and 3.2 °C. Type
-sized for a printed page cannot be read from the back of a lecture room.
-
-On a logarithmic axis each mark is ten times the one below, so equal
-distances are equal factors: the counts 1 (35–36 °C), 14 (34–35 °C), 112
-(31–32 °C) and 2016 all read on one axis, where on a linear axis every
-bin beyond 32 °C lies on the floor. A logarithmic axis has no zero, so
-the counts are drawn as points.
-
-The CERN figure (slide 33) is Figure "final_0" of LHCb, "Measurement of
-prompt charged-particle production in pp collisions at √s = 13 TeV",
-JHEP 01 (2022) 166, arXiv:2107.10090, LHCb-PAPER-2021-010, CC BY 4.0:
-the cross-section of charged particles in the pseudorapidity interval
-2.0–2.5 against their transverse momentum, measured points with error
-bars against five simulation programs (Pythia 8.3, EPOS-LHC, QGSJetII-04,
-Sibyll 2.3d, Pythia 8.1 LHCb), and a lower panel "model/data", each
-prediction divided by the measurement: 1 means agreement. The parts are
-those of slides 19–31, with a ratio where the lecture's lower panel
-subtracts; the light-grey area is outside the detector's acceptance. A
-figure leaves the collaboration only after its internal review.
-
-### The machine check (slides 34–35)
-
-The question as a student types it: "Plot the distribution of the daily
-maximum temperature.", with `LH000026730.csv` attached. Run on 21
-December 2026 in three new chats of a chat assistant that runs Python.
-All three ran code, divided by 10 and found two peaks; none used the
-library's default of ten bins. They differed in what they left out:
-
-| Chat | Left out | Values kept | Bins |
-|--|--|--|--|
-| 1 | the two `X` values (168.0, 198.0 °C) | 42 717 | 2 °C, from −27 |
-| 2 | all 280 values with a quality flag | 42 439 | 1 °C, from −27 |
-| 3 | its own rules: a maximum below the day's minimum (56 days, 45 of them flagged `I`), and outside −40 to 40 °C (2) | 42 661 | 1 °C, from −40, as a density |
-
-By hand: 42 439 values, bins of 1 °C. Chat 2 matches it bar for bar. Chat
-1 keeps 278 flagged values; chat 3 keeps 233 flagged values and drops 11
-that carry no flag. The three checks of slide 35 need no code from the
-machine: the range of the values kept (−27.0 to 35.4 °C in all three; in
-the file, with the flags, to 198.0), the flag column (how many of the 280
-letters were left out), and the bin width against the file's step of
-0.1 °C. Chat 3 found a fault the flags miss: 40 days of 1999 with a
-maximum of exactly 0 °C (18 flagged `I`, 5 `N`, 17 without a flag).
-
-The expected failure, the library's default of ten bins on all 42 719
-values, did not happen in these runs. It would give bins of 22.5 °C from
-−27.0 to 198.0 °C, holding 3078, 26 856, 12 783, 0, 0, 0, 0, 0, 1 and 1
-values; the same three checks find it.
-
-The same question as a specification: "From `LH000026730.csv` take the
-column `TMAX`, tenths of °C; leave out the rows where it is empty and the
-rows whose `TMAX_ATTRIBUTES` has a letter in its second field; divide by
-10; count the values in bins of 1 °C from −27 to 36 °C; label the axes
-'daily maximum (°C)' and 'days per 1 °C'; print how many values were used
-and the lowest and the highest."
-
-??? note "Chat 1: the full answer"
-
-    Here is the distribution of the daily maximum temperature (`TMAX`)
-    for the Vilnius station in your file.
-
-    **Figure:** `tmax_distribution.png` (also `.svg`). It is a histogram
-    with 2 °C bins and the mean and median marked.
-
-    What the file contains and what I did with it:
-
-    - **Data:** 42,719 days with a `TMAX` value, from 1 Jan 1900 to 24
-      Aug 2025. The file starts in 1881, but `TMAX` is empty before 1900.
-    - **Units:** the values are stored in tenths of a degree Celsius
-      (GHCN-Daily format), so I divided by 10.
-    - **Two values removed:** 1904-07-10 (168.0 °C) and 1911-08-27
-      (198.0 °C). Both carry the quality flag `X` (failed quality check),
-      and neighbouring days are around 15–24 °C. They look like a decimal
-      slip (16.8 and 19.8), but I can't be sure, so I dropped them rather
-      than correct them. The plot uses the remaining 42,717 days.
-
-    What the plot shows:
-
-    - **Two humps, not one bell.** One peak sits at about 0 to +3 °C,
-      which is the winter days hovering around freezing. A second,
-      broader peak sits at about 17 to 23 °C, the summer days. Spring and
-      autumn days fill the dip between them at about 5 to 13 °C.
-    - **Mean and median are almost the same (10.4 and 10.5 °C).** They
-      sit in the dip between the humps, so they are not a typical
-      temperature on any actual day. This is why a single average
-      describes this variable poorly.
-    - **Range:** −27.0 °C to +35.4 °C. The cold tail is longer than the
-      warm one, and the skew is small (−0.11).
-
-    The distribution pools all seasons and all 126 years. If you want it
-    for one season or to compare decades, that is a small change to the
-    script.
-
-    The final script (two short exploration scripts before it read the
-    columns and the two outliers):
-
-    ```python
-    import pandas as pd, numpy as np
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    df = pd.read_csv("LH000026730.csv")
-    df["DATE"] = pd.to_datetime(df["DATE"])
-    # GHCN-Daily stores temperature in tenths of a degree C
-    df["tmax"] = df["TMAX"] / 10.0
-    d = df.dropna(subset=["tmax"]).copy()
-    print("TMAX days:", len(d), d.DATE.min().date(), d.DATE.max().date())
-    flag = d["TMAX_ATTRIBUTES"].str.split(",").str[1]
-    print("quality flags:\n", flag.value_counts(dropna=False))
-    bad = d[flag == "X"]
-    print("failed quality check (flag X):\n", bad[["DATE", "tmax"]])
-    d = d[flag != "X"]
-    t = d["tmax"]
-    print(t.describe())
-    print("mean %.2f median %.2f" % (t.mean(), t.median()))
-    print("skew", t.skew())
-
-    fig, ax = plt.subplots(figsize=(9, 5.2))
-    bins = np.arange(np.floor(t.min()), np.ceil(t.max()) + 2, 2)
-    ax.hist(t, bins=bins, color="#4C78A8", edgecolor="white", linewidth=0.6)
-    ax.axvline(t.mean(), color="#E45756", lw=2, label=f"mean {t.mean():.1f} °C")
-    ax.axvline(t.median(), color="#222222", lw=2, ls="--", label=f"median {t.median():.1f} °C")
-    ax.set_xlabel("Daily maximum temperature (°C)")
-    ax.set_ylabel("Number of days")
-    ax.set_title(f"Vilnius: daily maximum temperature, {d.DATE.min().year}–{d.DATE.max().year} (n = {len(t):,} days)")
-    ax.legend(frameon=False)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    fig.tight_layout()
-    fig.savefig("tmax_distribution.png", dpi=150)
-    fig.savefig("tmax_distribution.svg")
-    ```
-
-??? note "Chat 2: the full answer"
-
-    Here is the distribution of the daily maximum temperature (`TMAX`) as
-    a histogram with 1 °C bins. The red line marks the median.
-
-    The file is the NOAA GHCN-Daily record for Vilnius (station
-    LH000026730). I made three choices you may want to know about:
-
-    - **Units:** `TMAX` is stored in tenths of a degree Celsius, so I
-      divided by 10. Without that, the axis would run from -270 to 1980.
-    - **Flagged values dropped:** 280 of the 42,719 `TMAX` readings carry
-      a quality-control flag (I, D, N or X), so I dropped them. Two of
-      them were obviously wrong: 168 °C on 1904-07-10 and 198 °C on
-      1911-08-27. That leaves 42,439 days.
-    - **Missing values:** `TMAX` is empty for the first 19 years of the
-      file, so the plot covers 1900-01-01 to 2025-08-24. Some days within
-      that span are also missing and are not plotted.
-
-    What the plot shows:
-
-    - The mean is 10.4 °C and the median is 10.5 °C. The standard
-      deviation is 10.5 °C.
-    - The range is -27.0 °C to 35.4 °C (the 35.4 °C was on 1959-07-13).
-    - The middle half of days falls between 1.7 °C and 19.4 °C.
-    - The distribution has two peaks, not one bell. One is a tall, narrow
-      peak at about 0 to 3 °C. The other is a broader, lower one at about
-      17 to 22 °C.
-    - The two peaks are probably the winter and summer seasons. I did not
-      check that by splitting the data by month.
-    - The median falls in the dip between the two peaks. It is therefore
-      not a typical day, and the mean has the same problem.
-
-    If you want, I can split it by season or month, use another bin
-    width, or show a single decade.
-
-    The final script (four short exploration scripts before it read the
-    columns, the extremes and the flags):
-
-    ```python
-    import pandas as pd, numpy as np
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    d = pd.read_csv("LH000026730.csv")
-    d["q"] = d.TMAX_ATTRIBUTES.str.split(",").str[1].str.strip()
-    d["tmax"] = d.TMAX / 10            # GHCN-Daily stores tenths of a degree C
-    raw = d.dropna(subset=["tmax"])
-    ok = raw[raw.q.fillna("") == ""]   # drop rows with a quality-control flag
-    t = ok.tmax
-    print(len(raw), "TMAX values;", len(raw) - len(ok), "flagged and dropped;", len(t), "kept")
-    print(ok.DATE.min(), ok.DATE.max())
-    print(t.describe().round(1))
-    print("skew", round(t.skew(), 2))
-
-    fig, ax = plt.subplots(figsize=(9, 5.2), dpi=150)
-    bins = np.arange(np.floor(t.min()), np.ceil(t.max()) + 1, 1)
-    ax.hist(t, bins=bins, color="#3b6ea5", edgecolor="white", linewidth=0.4)
-    med = t.median()
-    ax.axvline(med, color="#c0392b", lw=1.6)
-    ax.text(med + 0.5, ax.get_ylim()[1] * 0.95, f"median {med:.1f} °C", color="#c0392b", va="top")
-    ax.set_xlabel("Daily maximum temperature (°C)")
-    ax.set_ylabel("Number of days")
-    ax.set_title(f"Vilnius, daily maximum temperature, {ok.DATE.min()[:4]}–{ok.DATE.max()[:4]} (n = {len(t):,} days)")
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    fig.tight_layout()
-    for ext in ("png", "svg"):
-        fig.savefig(f"tmax_distribution.{ext}")
-    ```
-
-??? note "Chat 3: the full answer"
-
-    The figure shows the distribution of daily maximum temperature (TMAX)
-    for Vilnius (station LH000026730), 1900 to 2025 (last date in the
-    file: 2025-08-24).
-
-    - Days used: 42,661 (of 42,719 days with a TMAX value).
-    - Mean 10.4 °C, median 10.5 °C, standard deviation 10.5 °C.
-    - 5th to 95th percentile: -6.2 °C to 26.4 °C. Minimum -27.0 °C,
-      maximum 35.4 °C.
-    - The distribution is bimodal. One peak sits near 0 to 3 °C (winter
-      days) and one near 20 °C (summer days). That is why the spread is
-      so wide: the histogram mixes seasons. Monthly mean TMAX runs from
-      -2.8 °C in January to 22.9 °C in July.
-
-    Data cleaning, before plotting:
-
-    - The file stores temperatures in tenths of a degree, so I divided by
-      10.
-    - I removed 56 days where TMAX was below that day's TMIN, which is
-      impossible.
-    - I removed 2 days outside -40 to 40 °C (1904-07-10 at 168 °C and
-      1911-08-27 at 198 °C, both flagged X,E). Vilnius records are far
-      below 40 °C.
-    - Not removed: 1999 has 40 days with TMAX exactly 0 °C. 18 of them
-      are inconsistent with TMIN and are in the 56 removed. The other 22
-      have TMIN at or below 0 °C, so the rule does not catch them. They
-      are a likely defect block, and they sit in the winter peak. They
-      are still in the plot. Check them against the source before using
-      the distribution for anything quantitative.
-    - TMAX is missing for all of the 1880s and 1890s, and for about 29%
-      of days in the 2010s and 2020s. The plot therefore starts in 1900.
-
-    The final script (three exploration scripts before it read the
-    columns, the outliers and the zeros of 1999):
-
-    ```python
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    import numpy as np
-    import pandas as pd
-
-    SRC = "LH000026730.csv"
-    OUT = "tmax_distribution"
-
-    df = pd.read_csv(SRC, dtype=str)
-    df["DATE"] = pd.to_datetime(df["DATE"])
-    # GHCN-Daily values are in tenths of a degree Celsius
-    df["tmax"] = pd.to_numeric(df["TMAX"].str.strip(), errors="coerce") / 10.0
-    df["tmin"] = pd.to_numeric(df["TMIN"].str.strip(), errors="coerce") / 10.0
-
-    raw = df["tmax"].dropna()
-    print("days with TMAX:", len(raw))
-
-    # Rule 1: a daily maximum below the same day's minimum is impossible
-    below_min = df["tmax"] < df["tmin"]
-    # Rule 2: outside a plausible range for Vilnius (record high ~35 C, record low ~-35 C)
-    implausible = (df["tmax"] > 40) | (df["tmax"] < -40)
-
-    print("removed, TMAX below TMIN:", int((below_min & df["tmax"].notna()).sum()))
-    print("removed, outside -40..40 C:", int((implausible & df["tmax"].notna()).sum()))
-    clean = df.loc[df["tmax"].notna() & ~below_min & ~implausible, ["DATE", "tmax"]].copy()
-    print("days kept:", len(clean))
-
-    x = clean["tmax"].to_numpy()
-    stats = {"n": len(x), "mean": x.mean(), "median": np.median(x), "sd": x.std(ddof=1),
-             "min": x.min(), "p5": np.percentile(x, 5), "p95": np.percentile(x, 95), "max": x.max()}
-    for k, v in stats.items():
-        print(f"{k}: {v:.2f}" if isinstance(v, float) else f"{k}: {v}")
-
-    month_means = clean.groupby(clean["DATE"].dt.month)["tmax"].mean()
-    print(month_means.round(1).to_string())
-
-    fig, ax = plt.subplots(figsize=(10, 5.6), dpi=150)
-    bins = np.arange(-40, 40.5, 1.0)
-    ax.hist(x, bins=bins, density=True, color="#4C78A8", edgecolor="white", linewidth=0.4)
-    ax.axvline(stats["mean"], color="#E45756", lw=1.6, label=f"mean {stats['mean']:.1f} °C")
-    ax.axvline(stats["median"], color="#F58518", lw=1.6, ls="--", label=f"median {stats['median']:.1f} °C")
-    ax.set_xlabel("Daily maximum temperature (°C)")
-    ax.set_ylabel("Share of days per 1 °C bin")
-    ax.set_title(f"Vilnius (LH000026730): daily maximum temperature, {clean['DATE'].min():%Y} to "
-                 f"{clean['DATE'].max():%Y}, n = {stats['n']:,} days", fontsize=11, loc="left")
-    ax.set_xlim(-40, 40)
-    ax.legend(frameon=False)
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.text(0.01, 0.01, "Source: attached GHCN-Daily file. Removed: TMAX below TMIN (same day), "
-             "and TMAX outside -40 to 40 °C.", fontsize=8, color="#555555")
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(OUT + ".png", dpi=150)
-    fig.savefig(OUT + ".svg")
-    ```
-
-The answers are quoted as the chats gave them (their own number format);
-the scripts are shown with the file paths shortened to the file's name
-and two long lines of chat 3 wrapped. The figure on slide 34, after the
-click, is chat 1's, drawn as SVG by its own code.
-
-### Channels and charts (slides 36–54)
-
-A visual channel is one way a mark can carry a number: position, length,
-angle, area, colour, shape, line width. Cleveland and McGill (J. Am.
-Stat. Assoc. 79 (1984) 531–554) let people judge the same values from
-different marks. Their experiments measured position on a common scale,
-position on unaligned scales, length and angle; the rest of their order
-(area, volume, shading) is their reasoning from earlier studies. Colour as
-hue is not in their list: it names groups and has no order. The most
-important column goes on the most exact channel still free.
-
-The eye reads a circle by its area, which grows as radius × radius: a
-value twice as large needs a circle 1.41 times as wide (1.41 × 1.41 =
-1.99). The bubble chart puts five columns of 142 countries (Gapminder,
-1952–2007, CC BY 4.0) on two positions, an area, a colour and motion. On
-a linear income axis most countries lie in the first tenth of the width;
-on a logarithmic one they spread.
-
-A palette is the scale of the colour channel: qualitative for names,
-sequential for an amount, diverging for a distance below and above a
-midpoint such as 0 °C. The weekly means of 1921–2009 (89 years × 52
-weeks, 4582 of 4628 cells with at least 4 measured days; coldest 8–14
-January 1987, −16.8 °C; warmest 30 July–5 August 1963, 32.0 °C) show that
-a rainbow puts sharp edges where the data have none: its lightness rises
-and falls along the scale. About 8% of men and 0.4% of women of European
-descent have a red–green colour-vision deficiency (J. Birch, J. Opt. Soc.
-Am. A 29 (2012) 313); a second channel, a marker shape or a name at the
-line, still tells the groups apart. Maunga Whau's heights (R's `volcano`,
-87 × 61 on a 10 m grid, 94 to 195 m, digitised by Ross Ihaka, part of R,
-GPL 2 or later) show a shape as a surface and a readable value as a
-contour map.
-
-Amounts across categories go on bars from zero or on dots. A temperature
-in °C has no zero that means none: the July means of the daily maximum,
-2005–2009, are 24.9, 27.1, 21.6, 22.7 and 23.2 °C, and the bar of 2006
-looks 1.25 times as long as that of 2007, but in kelvin, whose zero is
-the lowest temperature there is, the ratio is 300.2 ÷ 294.8 = 1.02. A dot
-gives the value a position and claims no length. The 25 countries filed
-under "Americas" in the Gapminder table of 2007 run from 60.9 years
-(Haiti) to 80.7 (Canada); six live 78 years or more (the United States
-78.2, Cuba 78.3, Chile 78.6, Puerto Rico 78.7, Costa Rica 78.8, Canada
-80.7). Categories with an order of their own keep it (slide 70): median household
-income in the USA in 2016 by age of the householder (US Census Bureau,
-table H10, as prepared by C. O. Wilke for *Fundamentals of Data
-Visualization*) rises from 42 thousand dollars at 15–24 to 77 at 45–54
-and falls to 31 at 75 and over.
+The quote is from Laplace's *Essai philosophique sur les probabilités*
+(1814), in the English translation by F. W. Truscott and F. L. Emory
+(*A Philosophical Essay on Probabilities*, Wiley, 1902): "the theory of
+probabilities is at bottom only common sense reduced to calculus". A
+variant with "nothing but" circulates; the 1902 translation says "only".
+
+The Palmer penguins were measured by Kristen Gorman and the Palmer
+Station Long Term Ecological Research programme (K. B. Gorman, T. D.
+Williams and W. R. Fraser, "Ecological sexual dimorphism and environmental
+variability within a community of Antarctic penguins (genus
+*Pygoscelis*)", PLoS ONE 9(3): e90081, 2014), and packaged as
+`palmerpenguins` by Allison Horst, Alison Hill and Kristen Gorman (2020,
+doi:10.5281/zenodo.3960218). The file is
+`https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv`:
+15 241 bytes, 344 rows and 8 columns (`species`, `island`,
+`bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, `body_mass_g`,
+`sex`, `year`), SHA-256 `f204db2c…7a93`, the same on 17 and 21 December
+2026. The package's README: "Data are available by CC-0 license". The
+file writes `NA` for a value not known: 19 cells in 11 rows. Row 1 is
+`Adelie,Torgersen,39.1,18.7,181,3750,male,2007`; row 4,
+`Adelie,Torgersen,NA,NA,NA,NA,NA,2007`, is a bird with no measurement.
+
+The 344 birds are a sample: the rows the table holds, of all the birds
+that nest on the three islands. The paper says how they were chosen:
+"When study nests were found at the one-egg stage, both adults were
+captured to obtain blood samples used for molecular sexing and SI
+analyses, and measurements of structural size and body mass." Species:
+Adelie 152, Chinstrap 68, Gentoo 124.
+
+The opening histogram counts the 342 flipper lengths in 13 bins of 5 mm
+from 170 mm: 2, 6, 24, 45, 62, 51, 19, 19, 35, 36, 24, 11, 8. The peaks
+are at 190–195 mm (62 birds: 47 Adelie and 15 Chinstrap) and 215–220 mm
+(36, all Gentoo). The mean, 200.9 mm, lies between them, in a bin of 19;
+the median is 197 mm.
+
+The bill is measured along its upper ridge (the culmen), its depth as its
+height at the base; flipper length in millimetres, body mass in grams.
+
+### Checking a Table (slides 6–12)
+
+A file marks a value it does not know in one of three ways: an empty
+cell, a word (`NA`, `NaN`, `n/a`) or a number (`−999`, `9999`). The first
+two cannot be added; a number can, and enters every mean without a
+warning. The mark is found in the file or in its description, then
+counted.
+
+The `NA` of each column: none in `species`, `island` and `year`; two in
+each of the four measurements, in rows 4 and 272; eleven in `sex`. That
+is 19 cells in 11 rows; 333 rows have no `NA` at all, and 342 birds have
+their four measurements.
+
+The reasons are in the `Comments` column of the package's raw table,
+`…/inst/extdata/penguins_raw.csv` (53 098 bytes, the same 344 birds in
+the same order, 17 columns). Rows 4 and 272: "Adult not sampled." Rows 9,
+10, 11 and 12: "No blood sample obtained." (rows 10 and 11 add "for
+sexing"). Rows 48, 179, 219, 257 and 269: "Sexing primers did not
+amplify." (row 48 adds "Not enough blood for isotopes."). Sex was read
+from DNA in a blood sample. Rows 9–12 are the two adults of the nests N5
+and N6 on Torgersen, both dated 9 November 2007: missing values come in
+clusters. The nine birds without sex but with a mass weigh 4006 g on
+average, against 4202 g for all 342.
+
+A check is a rule with a count. Each rule is written from what a column
+means, before the file is counted, and its count is written down, zeros
+included:
+
+| Check | The rule | Rows that break it |
+|--|--|--|
+| Completeness | a value in every cell | 11 rows (19 cells) |
+| Validity | species and island each one of three names; sex `male` or `female`; year 2007, 2008 or 2009, the study's three seasons | 0, the `NA` aside |
+| Uniqueness | no row twice | 0 |
+| Consistency | a bird has all four measurements or none; its bill is longer than it is deep | 0; 2 birds have none; the smallest length − depth is 13.5 mm |
+| Units | bill length 25–70 mm, bill depth 10–25 mm, flipper 150–250 mm, body mass 2000–7000 g | 0; found 32.1–59.6 mm, 13.1–21.5 mm, 172–231 mm, 2700–6300 g |
+
+The limits of the Units rule are generous bounds around the size of an
+adult penguin of these species, chosen so that a value in the wrong unit
+falls outside: a mass typed in kilograms (3.75) or a flipper in
+centimetres (18.1). The table has no bird id, so Uniqueness here means
+that no two rows are equal in every column; the raw table has an id per
+bird.
+
+Slide 10 is a demo: the table of the five checks, and five buttons that
+each plant one mistake in a copy of the file and count the five rules
+again. Row 1's mass written in kilograms (3750 → 3.75): Units counts 1,
+and the masses found run from 3.75 to 6300 g. Row 1 written twice (345
+rows): Uniqueness 1. The eight `NA` measurements of rows 4 and 272
+written −999: Completeness still 11 rows, now 11 cells (the `NA` of
+`sex`); Units 2, with −999 the smallest value of all four columns;
+Consistency 2, since −999 − (−999) = 0 is not a bill longer than deep,
+and no bird is left with no measurement. Row 1's bill depth erased:
+Completeness 12 rows (20 cells), Consistency 1 (three measurements of
+four). `Adelie` typed `adelie` in row 1: Validity 1. The kilograms, the
+double row and the lower-case name are each counted by one check; the
+erased depth and the −999 by two. With the −999 Completeness counts
+fewer cells than in the published file: a mark that is a number passes
+the rule "a value in every cell".
+
+The CERN link: ATLAS certifies its data before any analysis uses them.
+Each part of the detector flags each luminosity block, a stretch of
+data-taking of about one minute ("In general one LB corresponds to a time
+period of 60 s"), and the blocks that pass every flag go into the Good
+Runs List, the files every analysis reads. Of the proton–proton data
+recorded at 13 TeV in 2015–2018, 95.6% were certified for physics (ATLAS
+Collaboration, "ATLAS data quality operations and performance for
+2015–2018 data-taking", JINST 15 (2020) P04003,
+[arXiv:1911.04632](https://arxiv.org/abs/1911.04632), abstract, read on
+21 December 2026). CMS publishes its lists of validated runs with its open
+data, for example
+[opendata.cern.ch/record/14211](https://opendata.cern.ch/record/14211).
+
+### Centre and Spread (slides 13–33)
+
+*i* numbers the rows that have a value, from 1 to N: the first five rows
+of `bill_length_mm` are 39.1, 39.5, 40.3, `NA` and 36.7 mm, so row 5 of
+the file is *i* = 4 and N = 4 (342 in the whole column). *i* is a label,
+not a measurement; Python counts from 0. *x<sub>i</sub>* is the value of
+row *i*: x<sub>1</sub> = 39.1 mm, x<sub>4</sub> = 36.7 mm.
+
+The running total of a loop, `total = total + x`, gives 39.1, 78.6, 118.9,
+155.6 mm. Σ, the Greek capital S, read "sum", writes it as one sign:
+Σ x<sub>i</sub> adds x<sub>i</sub> once for each *i* from 1 to N. The mean
+*x̄*, read "x bar", is the sum divided by the count: 155.6 ÷ 4 = 38.9 mm.
+
+A deviation is a value minus the mean: +0.2, +0.6, +1.4 and −2.2 mm. The
+deviations add to 0 for any values, because the mean is what makes them
+balance; so their mean says nothing about the spread. Squared, they
+cannot cancel: 0.04, 0.36, 1.96 and 4.84 mm², 7.20 mm² in all. The bird
+2.2 mm below the mean gives 4.84 of the 7.20, two thirds. Moving the line
+away from the mean makes the sum grow: 7.24 at 39.0 mm, 7.84 at 38.5, 8.64
+at 39.5, 10.44 at 38.0, 12.04 at 40.0; it is smallest at the mean.
+
+The variance *s²* is the squared deviations added and divided by N − 1:
+7.20 ÷ 3 = 2.40 mm². Divided by N it would be 1.80 mm². The four values
+lie closer to their own mean than to the mean of the whole column (the
+sum of squares is smallest at their own mean), so dividing by N gives too
+little on average; N − 1 makes up for it.
+
+The check of N − 1 by drawing (slide 22, a demo): four bills drawn at
+random from the 342, with replacement, the sum of their squared
+deviations from their own mean divided by 4 and by 3, 100 000 times. The
+demo's generator is mulberry32 with seed 8; each bill is the value at
+place ⌊u × 342⌋ of the column, counted from 0, for the next number *u*
+between 0 and 1. The first draw is 34.5, 45.7, 37.8 and 51.3 mm: mean
+42.3 mm, sum of squares 173.6 mm², 43.4 mm² divided by 4 and 57.9 mm² by
+3. Taken from 43.92 mm, the mean of all 342 bills, the squares of the same
+four add to 183.8 mm², more than from their own mean; that holds in every
+draw. The second, 45.2, 48.7, 46.1 and 36.7 mm, gives 20.3 and 27.0 mm²;
+over the two draws the means are 31.8 and 42.5 mm². One draw says
+little. After 1000 draws: 22.1 and 29.5 mm². After 100 000: 22.3 mm² and
+29.7 mm². Here the
+342 bills are all there is to draw from, so their own spread is the plain mean
+of their squares from 43.92 mm, 29.72 mm². Divided by 3 the four-bill variance agrees
+with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it, the
+(N − 1) ÷ N = 3 ÷ 4 of For the Curious.
+
+The root, √, is the side of a
+square with that area: √2.40 = 1.55, since 1.55² = 2.4025. The standard
+deviation *s* is the root of the variance, in the unit of the values:
+1.55 mm. It measures the spread, how far data lie from their mean. In
+centimetres the four bills give 3.89 cm, 0.0240 cm² and 0.155 cm: s
+follows the unit, s² its square.
+
+All 342 bills: Σ x<sub>i</sub> = 15 021.3 mm, *x̄* = 43.92 mm, the sum
+of squared deviations 10 164.2 mm², divided by N 29.72 mm², by N − 1
+29.81 mm², s = 5.46 mm. For four values the divisor changes the first
+digit, for 342 the third. s is larger than for the four because the four
+are Adelie of one island and the 342 are three species.
+
+The meaning of s, counted: 204 of the 342 bills (60%) lie within one s of
+the mean, between 38.46 and 49.38 mm; 336 (98%) within two s. The bills
+in bins of 2 mm from 32 mm: 3, 19, 40, 38, 36, 31, 37, 44, 37, 39, 11, 5,
+0, 2.
+
+The median is the middle of the sorted values: as many below it as
+above. With an even count it is the mean of the two in the middle: for
+the four bills (39.1 + 39.5) ÷ 2 = 39.3 mm; for the 342, the 171st and
+172nd, 44.4 and 44.5 mm, so 44.45 mm (mean 43.92 mm).
+
+The body masses (all multiples of 25 g): N = 342, mean 4202 g, median
+4050 g, s = 802 g. An outlier is a value far from the rest. One added
+value of −999, a mark read as a number, gives 343 values, mean 4187 g,
+median 4050 g, s 849 g. The heaviest bird, 6300 g, typed as 63 000 g
+gives mean 4368 g, median 4050 g, s 3277 g. The band from mean − s to
+mean + s is 3400–5004 g for the 342, 3338–5035 g with the −999 and
+1090–7645 g with the 63 000: with the typing mistake it holds every
+other bird. In the demo's quartile mode the box stays 3550–4750 g in
+both cases; the whiskers are 2700 and 6300 g with the −999 and 2700 and
+6050 g with the 63 000, and the wrong value is the one point beyond them. The median does not move: it
+reads a place in the sorted list. Whether an outlier is a mistake is found
+in the source, not in the plot. The lightest bird typed as 270 g in place
+of 2700 g: mean 4195 g, s 826 g; median and quartiles unchanged.
 
 A percentile is the value a given share of the way along the sorted list;
-the median is the 50th, the quartiles are the 25th and the 75th. The 26
-maxima of July 2025, sorted: 17.0, 20.2, 21.8, 21.9, 22.6, 22.9, 23.0,
-23.3, 24.5, 24.8, 24.8, 24.9, 25.3, 25.4, 25.6, 25.7, 25.8, 25.9, 26.2,
-26.4, 26.5, 27.0, 27.3, 27.8, 28.0, 28.2. Half of 26 is 13 places, a whole
-number: halfway between the 13th and the 14th value, (25.3 + 25.4) ÷ 2 =
-25.35 °C, the median. A quarter is 6.5 places: the next value up, the 7th,
-23.0 °C. Three quarters is 19.5: the 20th, 26.4 °C. The mean, 642.8 ÷ 26 =
-24.7 °C, lies below the median, pulled down by the one cold day.
+the quartiles are the 25th and 75th percentiles. The course's rule:
+count share × N places along the sorted values; a whole number, halfway
+between that value and the next; otherwise the next value up. For the
+342 masses: 5% → 17.1 places, the 18th value, 3150 g; 25% → 85.5, the
+86th, 3550 g; 50% → 171, halfway between the 171st and 172nd, 4050 g;
+75% → 256.5, the 257th, 4750 g; 95% → 324.9, the 325th, 5650 g. Linear
+interpolation, pandas' default, gives the same five values here. The box
+plot draws the quartiles as a box, the median as a line, and whiskers to
+the last values within 1.5 box lengths: the box is 3550–4750 g, 1200 g
+wide, the fences 1750 and 6550 g, the whiskers 2700 and 6300 g; no mass
+lies beyond them.
 
-A box plot draws the quartiles as a box, the median as a line, and
-whiskers to the last value within 1.5 box lengths of the box; values
-beyond are dots. For July 2025 the box is 26.4 − 23.0 = 3.4 °C long, 1.5
-box lengths are 5.1 °C, the limits 17.9 and 31.5 °C, the whiskers end at
-20.2 and 28.2 °C, and 31 July, 17.0 °C, is a dot. For the daily maxima the box runs from 1.7 to 19.4 °C
-(17.7 °C long), the median is 10.5 °C, the limits are 1.7 − 26.55 =
-−24.85 and 19.4 + 26.55 = 45.95 °C, the whiskers end at −24.8 and 35.4 °C,
-and three colder days are dots: −24.9, −25.0 and −27.0 °C. The box runs
-across both peaks and the dip: five numbers cannot say "two peaks". The
-mirrored histogram shows them; with a smoothed outline it is called a
-violin plot.
+### The machine check (slides 32–33)
 
-A scatter plot gives two columns a position each, one dot per row. Draw
-the mean of each column as a line and the plot falls into four parts. A
-point above both means or below both is on the same side; above one and
-below the other, on opposite sides. If the columns rise together, most
-points are on the same side; if one falls as the other rises, most are on
-opposite sides:
+Run on 21 December 2026: a chat assistant that runs Python, with
+`penguins.csv` attached, in three new chats. The question as a student
+types it:
 
-| Pair | Days | Same side | Opposite | r |
+```text
+What is the mean bill length?
+```
+
+The same question as a specification:
+
+```text
+The file penguins.csv has 344 rows; a missing value is written NA. Take
+the column bill_length_mm (millimetres). Give its mean over the rows where
+it is not NA, to two decimals, the number of rows used and the number left
+out, and show the code.
+```
+
+All three chats ran code on the file and answered 43.92 mm, and each said
+that 2 rows are `NA` and that the mean is over the other 342. The
+expectation of the brief (a mean with no count, a mean of the 333
+complete rows, or a number from memory) did not happen. The slide shows
+what did happen; the check still applies, since the count is what tells
+the four means apart:
+
+| The 2 `NA` are | Values in the mean | Mean |
+|--|--|--|
+| left out | 342 | 43.92 mm |
+| set to 0 | 344 | 15 021.3 ÷ 344 = 43.67 mm |
+| left out with every row that has any `NA` | 333 | 43.99 mm |
+| read as −999, had the file used that mark | 344 | 37.86 mm |
+
+Filling the two with their species' means (an Adelie and a Gentoo) gives
+43.92 mm again and makes s smaller (5.454 against 5.460 mm). A script
+that calls `dropna()` on the whole table before taking the mean gets the
+third line without a word.
+
+??? note "Chat 1, as asked: the answer"
+
+    The mean bill length is **43.92 mm**. That is 43.9219 before rounding.
+
+    The file has 344 rows. Two of them have no bill length (they are marked `NA`), so I left them out and averaged the other 342. The script is at mean_bill.py.
+
+??? note "Chat 2, as asked: the answer"
+
+    The mean bill length is **43.92 mm**.
+
+    I took it from the `bill_length_mm` column of `penguins.csv`. The file has 344 rows, and 2 of them have no bill length (they show as `NA`). The mean is over the other 342 penguins: 43.9219 mm before rounding.
+
+??? note "Chat 3, as asked: the answer"
+
+    The mean bill length is 43.92 mm (43.9219 to four decimals).
+
+    I averaged the bill_length_mm column of penguins.csv across 342 penguins. Two rows have NA for bill length and were left out, so the file's 344 data rows give 342 values. No value failed to parse.
+
+    The script is mean_bill.py.
+
+??? note "The specification, in a fourth chat: the answer"
+
+    The mean of bill_length_mm over the rows where it is not NA is **43.92 mm**.
+
+    - Rows in the file: 344
+    - Rows used (value present): 342
+    - Rows left out (NA): 2
+
+    The unrounded mean is 43.9219298245614. I checked that 342 + 2 = 344. I used only the standard library, so there are no pandas or NaN-handling surprises. The script treats the literal `NA` (and an empty cell) as missing.
+
+    ```python
+    import csv, sys
+    path = sys.argv[1]
+    vals, na = [], 0
+    with open(path, newline="") as f:
+        r = csv.DictReader(f)
+        for row in r:
+            v = row["bill_length_mm"].strip()
+            if v == "NA" or v == "":
+                na += 1
+            else:
+                vals.append(float(v))
+    print(len(vals) + na, len(vals), na, f"{sum(vals)/len(vals):.2f}", sum(vals)/len(vals))
+    ```
+
+    It printed `344 342 2 43.92 43.9219298245614`.
+
+    The pandas equivalent is `s = pd.read_csv("penguins.csv", na_values="NA")["bill_length_mm"]`, then `round(s.mean(), 2)`, `s.notna().sum()` and `s.isna().sum()`.
+
+The paths in the answers are shortened to the file names.
+
+### Counting a Probability (slides 34–52)
+
+A probability is the share of the rows where a statement is true:
+P(A) = rows where A is true ÷ N, read "P of A". Species and island are
+never `NA`, so N = 344: P(Adelie) = 152 ÷ 344 = 0.44, P(Chinstrap) = 0.20,
+P(Gentoo) = 0.36. A probability lies between 0 and 1, and A and not A add
+to 1: P(not Adelie) = 192 ÷ 344 = 0.56.
+
+A share of rows is also the chance of one draw (slide 37). At random means
+that each of the 344 birds has the same chance of being drawn; 152 of the
+344 are Adelie. One bird is drawn, written down and put back, again and
+again (mulberry32 with seed 8, each bird the row at place ⌊u × 344⌋ of the
+file, counted from 0). The first ten are Adelie, Gentoo, Adelie, Gentoo,
+Gentoo, Gentoo, Chinstrap, Adelie, Gentoo, Adelie: 4 of 10 Adelie, 0.40.
+After 100 draws 45, 0.45; after 1000, 438, 0.438, beside the table's
+0.442. The share of the first draws jumps, since one bird of two or three
+is a large part; the share of a thousand moves little. A coin is a table
+of two rows, heads and tails, drawn from again and again; the person who
+tests positive on slide 43 is one draw from the 663 of the positive
+column.
+
+Two columns counted together give a table of counts:
+
+| | Biscoe | Dream | Torgersen | all |
 |--|--|--|--|--|
-| the maximum, the maximum of the day before | 1449 | 1356 | 93 | 0.96 |
-| the maximum, the day's minimum | 1367 | 1247 | 120 | 0.92 |
-| the maximum, the day's precipitation | 1297 | 683 | 614 | 0.09 |
-| snow depth, the maximum, December to February | 2399 | 916 | 1483 | −0.26 |
+| Adelie | 44 | 56 | 52 | 152 |
+| Chinstrap | 0 | 68 | 0 | 68 |
+| Gentoo | 124 | 0 | 0 | 124 |
+| all | 168 | 124 | 52 | 344 |
 
-The first three rows are the days of the 1500 drawn that have both values
-(on all 41 246 days with the day before, r is also 0.96). r, the
-correlation, is +1 on a rising line, −1 on a falling one, near 0 with no
-line. The count gives its sign and, roughly, its size, but r also weighs
-how far each point is from the two means. Anscombe's four tables (F. J.
-Anscombe, The American Statistician 27 (1973) 17) show the difference: 11
-points each, mean of x 9.0, mean of y 7.5 and r = 0.82 in all four, with
-10, 9, 9 and 7 points on the same side, 0, 1, 1 and 4 on opposite sides,
-and one on a mean line in each of the first three. They look nothing
-alike: a line with scatter, a curve, a line with one point off it, and ten
-points at one x with one point that makes the
-slope. A time series puts each value at its date and joins neighbours:
-86 years have 360 or more measured days (1918–2009), from 8.0 °C (1980)
-to 12.5 °C (1934), mean 10.3 °C. Whether they rise is a question for a
-fit with an uncertainty, not for the eye.
+"And" is one cell: P(Adelie and Dream) = 56 ÷ 344 = 0.16. "Or" is a row
+plus a column with the shared cell counted once: (152 + 124 − 56) ÷ 344 =
+0.64.
 
-### Misleading and honest (slides 55–64)
+A condition makes the table smaller. P(A | B), read "P of A given B",
+counts only the rows where B is true: P(A | B) = rows where A and B are
+true ÷ rows where B is true. On Dream: P(Adelie | Dream) = 56 ÷ 124 =
+0.45, P(Chinstrap | Dream) = 68 ÷ 124 = 0.55, P(Gentoo | Dream) = 0. Among
+the Adelie: on Biscoe 44 ÷ 152 = 0.29, on Dream 56 ÷ 152 = 0.37, on
+Torgersen 52 ÷ 152 = 0.34. Swapping the condition changes the count below
+the line: P(Dream | Adelie) = 0.37, not 0.45. P(Gentoo | Biscoe) = 124 ÷
+168 = 0.74, but P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo of the
+table lives on Biscoe.
 
-The days of 20 °C or more in 2005–2009 were 96, 97, 96, 90 and 93. On an
-axis from 88 the bars of 2006 and 2008 are 9 and 2 units long, 4.5 times
-apart; the values are 1.08 times apart. Tufte's lie factor is the effect
-shown divided by the effect in the data, each effect a change over its
-starting value: shown (9 − 2) ÷ 2 = 3.5, in the data (97 − 90) ÷ 90 =
-0.078, lie factor 45; from zero, 1.0. Tufte: "Lie Factors greater than
-1.05 or less than .95 indicate substantial distortion" (E. R. Tufte, *The
-Visual Display of Quantitative Information*, 1983, p. 57).
+The product rule (slide 42) puts "and" and "given" together. The cell
+Adelie and Biscoe holds 44 of the 344 birds, 0.128. Write the same
+fraction with the 168 birds of Biscoe between: 44 ÷ 168 × 168 ÷ 344, where
+the 168 is divided out and multiplied back in. The first factor is
+P(Adelie | Biscoe) = 0.262, the second P(Biscoe) = 0.488, and 0.262 ×
+0.488 = 0.128. No property of penguins was used, so for any two statements
+about the rows P(A and B) = P(A | B) × P(B). For the Gentoo on Biscoe:
+0.738 × 0.488 = 0.360 = 124 ÷ 344.
 
-Ice days, days whose maximum stays below 0 °C, in 2003–2009: 58, 56, 65,
-64, 46, 28, 53. Circles with the radius following the days give 2005
-(65) twice the area of 2007 (46), where the count is 1.41 times: lie
-factor 1.0 ÷ 0.41 = 2.4. A running total of the days of 25 °C or more
-(32, 52, 84, 120, 160, 184, 203) never falls, though 2008 had 24 such
-days against 40 in 2007: −40% in the data, +15% in the total, lie factor
-−0.38. Since 2010 the file has an empty `TMAX` on many days, most of them
-in winter (2015: 239 of 365 days measured, 41 of the 90 days of January,
-February and December), so the ice days of incomplete years cannot be
-compared with complete ones: 2003–2025: 58, 56, 65, 64, 46, 28, 53, 44,
-27, 36, 39, 30, 8, 12, 17, 50, 21, 9, 38, 21, 9, 13, 17 (2025 to 24
-August). From 30 August to 4 October 2022 no value was recorded (36
-days); a line joined across the gap shows about 22 °C on 15 September,
-which nobody measured.
+The rapid test: the Cochrane review CD013705 of rapid antigen tests
+(Cochrane Database of Systematic Reviews, 28 November 2025,
+doi:10.1002/14651858.CD013705.pub4) gives, for people without symptoms
+tested where testing was open to anyone, a sensitivity of 53.0% and a
+specificity of 99.6%, and works the example of a prevalence of 0.5%. On
+100 000 people: 500 infected, of whom 265 test positive and 235 negative;
+99 500 not infected, of whom 398 test positive and 99 102 negative; 663
+positive in all. The table is a 2 × 2 table: four counts, the truth in
+the rows and the test's decision in the columns, with margins labelled
+"all". Efficiency (also called sensitivity, or recall) is the share of
+true cases kept, read along the infected row: P(positive | infected) =
+265 ÷ 500 = 0.53. The false-alarm rate is the share of non-cases kept,
+read along the other row: P(positive | not infected) = 398 ÷ 99 500 =
+0.004. Purity is the share of kept cases that are true, read down the
+positive column: P(infected | positive) = 265 ÷ 663 = 0.40; the review
+gives the same 40%. It is counted on slide 43 as the other two are, after
+the room has guessed it; the demo of slide 44 then moves the share
+infected. The base rate is the share with the condition before
+any test, here 0.5%: 0.4% of 99 500 people is more people than 53% of 500.
+Of the positive, those infected are the true positives, those not infected
+the false positives. At 5% infected: 2650 true and 380 false positives, purity 0.87; at 0.1%:
+53 and 400, 0.12; at 10%: 5300 and 360, 0.94. The first slider of the
+demo has eight stops; the other four: 0.2%, 106 and 399, 0.21; 1%, 530
+and 396, 0.57; 2%, 1060 and 392, 0.73; 20%, 10 600 and 320, 0.97. Counts
+are rounded to whole people.
 
-The answer (slide 63): the mean, 10.4 °C, leaves out that there are two
-kinds of day, winter near 1–2 °C and summer near 20–21 °C, and few
-between them (997 days at 10–11 °C). The histogram shows it because each
-choice was made on a number: the 42 439 unflagged values of 42 719; bins
-of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
+Independent events: B says nothing about A, P(A | B) = P(A). Among the
+333 birds with a known sex, 165 are female (0.50): 73 of 146 Adelie
+(0.50), 34 of 68 Chinstrap (0.50), 58 of 119 Gentoo (0.49). Knowing the
+species does not help guess the sex. If the two were exactly independent,
+165 ÷ 333 × 119 = 59.0 of the Gentoo would be female; 58 are. Counts
+scatter, so a counted share is never exactly equal to another; "close to" is as much as a table can
+show. The equal sexes are how the birds were chosen, both adults of each
+nest, a male and a female (172 nests of two birds in the raw table; in the
+163 nests where both are sexed, one male and one female), not a fact
+about penguins. Island and species are not independent: P(Gentoo) = 0.36,
+P(Gentoo | Biscoe) = 0.74.
+
+For independent events the product rule becomes shorter (slide 46): P(A | B)
+is P(A), so P(A and B) = P(A) × P(B). Two cells of the penguin table show
+when that may be written:
+
+| A, B | counted | P(A \| B) × P(B) | P(A) × P(B) |
+|--|--|--|--|
+| female, Adelie (of 333) | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
+| Adelie, Biscoe (of 344) | 44 ÷ 344 = 0.128 | 0.262 × 0.488 = 0.128 | 0.442 × 0.488 = 0.216 |
+
+The third column gives the count in both rows, as the product rule always
+does. In the last column P(A) stands in place of P(A | B): 0.495 for 0.500
+in the first row, a gap of 0.002 in the product; 0.442 for 0.262 in the
+second, and the product is 0.216 where 0.128 is counted, because the
+species depends on the island: 44 of the 168 birds on Biscoe are Adelie,
+152 of all 344. The first row is of the 333 birds with a known sex, so its
+P(Adelie) is 146 ÷ 333 = 0.438, not 152 ÷ 344 = 0.442.
+
+Two coin tosses have four outcomes, HH, HT, TH, TT, and heads twice is one
+of the four: one toss does not change the next, and 1 ÷ 2 × 1 ÷ 2 = 0.25
+(slide 48, after the room has tossed).
+
+Five tosses give five heads with probability 1 ÷ 2 × 1 ÷ 2 × 1 ÷ 2 ×
+1 ÷ 2 × 1 ÷ 2 = (1 ÷ 2)⁵ = 1 ÷ 32 = 0.031, and anything else with 31 ÷ 32 = 0.96875. People toss independently, so
+each further person multiplies the chance that nobody has five heads by
+31 ÷ 32: 0.969, 0.938, 0.909, 0.881, 0.853 for one to five people, 0.728
+for 10, 0.530 for 20, 0.386 for 30. A power counts the factors:
+0.969³⁰ = 0.39, so somebody in a room of 30 has five heads with
+probability 0.61. On average a room of 30 holds 30 ÷ 32 = 0.94 people
+with five heads.
+
+The same steps with a look at noise: *p* is the probability of a false
+find in one look, here 0.05. A look is another column, another group,
+another threshold, another binning. In *k* independent looks, P(no false
+find) = (1 − *p*)<sup>k</sup>: 0.95, 0.9025, 0.857 for one to three
+looks, 0.488 for 14, 0.358 for 20; at least one false find: 0.05, 0.10,
+0.14, 0.51, 0.64. From 14 looks on a false find is more likely than not;
+for 50 looks, 0.92; for 10, 1 − 0.60 = 0.40. The demo's 1000 runs (its
+generator, mulberry32 with seed 8, a fresh generator for each *k*) count
+616 runs with a find at *k* = 20, 487 at *k* = 14 and 49 at *k* = 1:
+0.62, 0.49 and 0.05 against the computed 0.64, 0.51 and 0.05. At
+*k* = 20 the first run has its find in look 20, the second in look 5.
+
+### A Table Split into Groups (slides 53–61)
+
+*r* says how closely two columns follow a line: +1 on a rising line, −1
+on a falling one, near 0 with no line. On these plots its sign can be read
+from a count (slide 54). Draw the mean of each column as a line; a bird is on the same side of both
+if both its values lie above their means, or both below, and on opposite
+sides if one is above and the other below. Body mass and flipper length:
+297 of the 342 birds on the same side, 45 on opposite sides, *r* = +0.87.
+Bill depth and bill length: 107 and 235, *r* = −0.24. No bird lies exactly
+on a mean. The two deviations multiplied are positive on the same side and
+negative on opposite sides, and *r* adds these products; so a bird far
+from both means counts more in *r* than a bird near them. In every plot of
+this lecture the larger count has the sign of *r*; it does not have to: one
+bird far enough from both means can outweigh several near them.
+
+A weighted mean counts each group as often as it has rows. The mean bill
+length by species: Adelie 38.79 mm (151 birds), Chinstrap 48.83 mm (68),
+Gentoo 47.50 mm (123). The plain mean of the three is 45.04 mm; weighted
+by the birds, (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm,
+the mean of all 342 bills. The weighted sum is 15 020.2 mm, not 15 021.3,
+because the three means are rounded; both give 43.92. A quick check:
+(100 × 40 + 300 × 48) ÷ 400 = 18 400 ÷ 400 = 46 mm, not 44.
+
+Mean body mass by island: Biscoe 4716 g (167 birds weighed), Dream 3713 g
+(124), Torgersen 3706 g (51). Split by species: the Adelie weigh 3710 g on
+Biscoe (44), 3688 g on Dream (56) and 3706 g on Torgersen (51), within
+22 g; the Chinstrap on Dream 3733 g (68); the Gentoo, all on Biscoe,
+5076 g (123). Biscoe's mean is high because 123 of its 167 birds are
+Gentoo: (44 × 3710 + 123 × 5076) ÷ 167 = 4716 g, and Dream's (56 × 3688 +
+68 × 3733) ÷ 124 = 3713 g. An island's mean is the weighted mean of its
+species. The difference between the islands vanishes inside a species; it
+does not reverse. Species is a confounder here: a third column that goes
+with both columns compared, with the island and with the body mass.
+
+Bill depth against bill length again, now by species (slide 58). Over all
+342 birds, with means 43.92 and 17.15 mm, 107 are on the same side and 235
+opposite. Each species about its own two means:
+
+| Species | Birds | Mean length, depth | Same side | Opposite | *r* |
+|--|--|--|--|--|--|
+| Adelie | 151 | 38.79, 18.35 mm | 93 | 58 | +0.39 |
+| Chinstrap | 68 | 48.83, 18.42 mm | 55 | 13 | +0.65 |
+| Gentoo | 123 | 47.50, 14.98 mm | 96 | 27 | +0.64 |
+| added | 342 | | 244 | 98 | |
+
+The same birds, and the count turns from 107 against 235 to 244 against
+98: within every species a longer bill goes with a deeper one. The minus
+over all birds comes from the means of the species. A Gentoo's bill is on
+average 8.7 mm longer than an Adelie's and 3.4 mm shallower, so the step
+from one cloud of points to the other goes down while each cloud goes up.
+Simpson's paradox is a relation that reverses when the table is split into
+groups; the confounder is again the species.
+
+What allows the word cause, a change in one thing that brings a change in
+another: before "A causes B", rule out chance (twenty looks give a false
+find with probability 0.64), a confounder (a third column that goes with
+both columns compared: species goes with the island and with body mass,
+and with bill length and with bill depth), and selection (which rows are
+in the table: adults at study nests, in the egg stage; 2 of 344 not
+measured). In an experiment the treatment is assigned at random, by
+drawing lots, so no third column goes with it. Nobody assigned a bird to
+an island or a bill to a bird: the table is an observation.
+
+The answer: flipper length 200.9 mm, s = 14.1 mm, from 342 of 344 birds.
+By species: Adelie 190.0 mm (s 6.5 mm, 151 birds), Chinstrap 195.8 mm
+(s 7.1 mm, 68), Gentoo 217.2 mm (s 6.5 mm, 123). The band from mean − s to
+mean + s, 186.9–215.0 mm, holds 215 of the 342 birds, 63%. One number
+leaves out the 2 birds not measured, the spread and the species. The two
+peaks of the opening histogram are two groups of species, and the mean of
+all lies between them because it is their weighted mean.
+
+### For the Curious (slides 62–69)
+
+**Why N − 1.** For any draw of four bills the squares taken from the mean
+of all 342, 43.92 mm, are the squares taken from the draw's own mean *x̄*
+plus 4 × (*x̄* − 43.92)²: each deviation from 43.92 is the deviation from
+*x̄* plus the same step *x̄* − 43.92, and the cross terms cancel because
+the deviations from *x̄* add to 0. In the first draw of slide 22 that is
+183.8 = 173.6 + 4 × (42.325 − 43.92)² = 173.6 + 10.2 mm². Over the 100 000
+draws the means of the three parts are 118.86 = 89.12 + 29.74 mm². The
+first, divided by 4, is the column's own 29.7 mm². The last part, which
+squares from *x̄* lack, is one quarter of the first, 1 of N: what is left,
+89.12, is three quarters, N − 1 of N, and 89.12 ÷ 3 = 29.7 again. The
+quarter is counted here on the draws; that it is exactly 1 ÷ N on average
+follows from how much the mean of N values scatters.
+
+**The formula of *r*.** For the first four measured birds: lengths 39.1,
+39.5, 40.3, 36.7 mm, mean 38.9 mm; depths 18.7, 17.4, 18.0, 19.3 mm, mean
+18.35 mm. The products of the deviations: 0.07, −0.57, −0.49, −2.09 mm²,
+sum −3.08 mm². s of the lengths 1.549 mm, of the depths 0.827 mm.
+*r* = −3.08 ÷ (3 × 1.549 × 0.827) = −3.08 ÷ 3.843 = −0.80. Four birds of
+one species; over all 151 Adelie *r* is +0.39. Four points say little.
+
+**Bayes' rule.** P(infected | positive) = P(positive | infected) ×
+P(infected) ÷ P(positive) = 0.53 × 0.005 ÷ 0.00663 = 0.40, the same as the
+count 265 ÷ 663.
+
+**Berkeley, 1973.** The table: P. J. Bickel, E. A. Hammel and J. W.
+O'Connell, "Sex Bias in Graduate Admissions: Data from Berkeley", Science
+187 (1975) 398–404 (pages as Crossref gives them; R's documentation
+prints 398–403); R's `UCBAdmissions`, "Aggregate data on applicants to
+graduate school at Berkeley for the six largest departments in 1973
+classified by admission and sex", via Rdatasets,
+`https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv`
+(590 bytes, 24 rows, 5 columns: `rownames`, `Admit`, `Gender`, `Dept`,
+`Freq`; header `rownames,Admit,Gender,Dept,Freq`, row 1
+`1,Admitted,Male,A,512`). No licence is stated for the data; Rdatasets:
+"My understanding is that these datasets are free to re-distribute." The
+counts add to 4526 applicants. The paper's whole study is a different
+table: 12 763 applications to 101 departments, 8442 men (about 44%
+admitted) and 4321 women (about 35%).
+
+In the six departments, men 1198 of 2691 were admitted (44.5%), women 557
+of 1835 (30.4%). By department, A to F:
+
+| Dept. | men: applied | men: admitted | women: applied | women: admitted |
+|--|--|--|--|--|
+| A | 825 | 62.1% | 108 | 82.4% |
+| B | 560 | 63.0% | 25 | 68.0% |
+| C | 325 | 36.9% | 593 | 34.1% |
+| D | 417 | 33.1% | 375 | 34.9% |
+| E | 191 | 27.7% | 393 | 23.9% |
+| F | 373 | 5.9% | 341 | 7.0% |
+| all | 2691 | 44.5% | 1835 | 30.4% |
+
+Women are admitted more often in A, B, D and F. Each overall rate is the
+weighted mean of the six rates, weighted by applications: women (89 + 17
++ 202 + 131 + 94 + 24) ÷ 1835 = 557 ÷ 1835 = 30.4%; men (512 + 353 + 120
++ 138 + 53 + 22) ÷ 2691 = 1198 ÷ 2691 = 44.5%. The confounder is the
+department each applicant chose: 51% of the men and 7% of the women
+applied to A and B, the two departments that admit most. The plain means
+of the six rates are 38.1% (men) and 41.7% (women).
+
+**Severe COVID in Israel, 15 August 2021.** The counts as printed in
+J. Morris's table of 17 August 2021 (Israeli Ministry of Health data;
+[covid-datascience.com](https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated)):
+severe cases 301 of 5 634 634 fully vaccinated (5.3 per 100 000) and 214
+of 1 302 912 not vaccinated (16.4); under 50, 11 of 3 501 118 (0.3) and
+43 of 1 116 834 (3.9); 50 and over, 290 of 2 133 516 (13.6) and 171 of
+186 078 (91.9). Morris later added: "My original table had two typos --
+the 91.9 was 90.9 and 2,133,516 was 2,170,563 … These were powerpoint cut
+and paste typos, and did not affect the %, cases per 100k, or
+effectiveness numbers." The counts as printed add to the table's totals
+(3 501 118 + 2 133 516 = 5 634 634; 11 + 290 = 301) and give the printed
+rates; 2 170 563 would give 13.4 per 100 000 and a total of 5 671 681. The
+slide shows the counts as printed and says so. Age is the confounder: most
+vaccinated people are 50 and over, where severe disease is far more
+common; within each age group the vaccinated rate is the lower one.
 
 ??? info "For the lecturer"
 
-    **Slide 56, with the room:** step 1, ask "How many times more warm
-    days had 2006 than 2008? Hands up for about the same, for twice, for
-    four times or more." Count the hands aloud before step 2; ask one
-    person who said "four times" what they looked at; then the numbers
-    (97 and 90); then drag the axis from 88 to 0. `AxisStartBars` with
-    `src="p07_warm_days"` (2005–2009: 96, 97, 96, 90, 93 days),
-    `:start="88"`, `:stage` bound to the slide's clicks. From step 2 the
-    readout gives the ratio of the two bars (4.5 times at 88, 1.08 at 0)
-    beside the ratio of the two values (1.08).
+    **Props:** a coin for each student (or a coin-toss page on a phone)
+    for slide 47. Expected by room size, someone with five heads: 20
+    people 0.47, 25: 0.55, 30: 0.61, 40: 0.72, 60: 0.85, 100: 0.96; on
+    average 0.94 people with five heads in a room of 30. If nobody
+    stands: (31 ÷ 32)³⁰ = 0.39, said aloud, then built up on slides 48 and
+    49. No purchase is assumed; about 100 dice or a Geiger counter would
+    add nothing this lecture needs.
 
-    **Before the lecture:** run the student's prompt on the room's own
-    chat tools and replace the machine row of slide 34 if the answers
-    differ; the three checks of slide 35 stay. Press ▶ once on slide 9 so
-    that the browser's Python is loaded.
+    **The machine check:** run the student's prompt on the room's own chat
+    tools before the lecture, with `penguins.csv` attached, and replace
+    the machine's line of slide 32 if the answer differs (a mean with no
+    count, or 43.99 mm from 333 rows). Slide 33 holds whatever the tools
+    answer.
 
-    **Time:** the main path is 122 minutes by the notes.
+    **Skip list, in this order, with the minutes each gives back:** the
+    slider presses of slide 44, keeping its opening state (1); slide 27
+    (2); slide 9 (2); slide 51's last two presses, *k* = 14 and *k* = 1
+    (1). Slide 30 is not on the list: slide 31 and the
+    quartile mode of slide 29's demo use its numbers.
 
-    **Skip list, in this order:** slide 44 (Maunga Whau, 3 min), slide 30
-    (label size, 1), slide 61 (the line through the gap, 1.5), slide 25
-    (three bin widths, 1.5): 115 min without them. Anscombe's tables
-    (slide 52) stay: they are the check of r. Slide 48 stays: it defines
-    the median and the quartiles.
+    **Swaps:** *the admissions in place of the islands*: after slide 56,
+    in place of slide 57, show slides 66, 67 and 68 (the Berkeley card 2
+    min, the split 3 min, the weighted mean of six rates 2.5 min): 7.5
+    min in place of 3, paid by the first three items of the skip list:
+    122.5 min. *The vaccine table in place of the islands*: in place of
+    slide 57, show slide 69 (3 min, the same as slide 57). On slide 59
+    the confounder then reads the department, or age; slide 58 follows
+    either.
 
-    **Two demos have an optional second use:** slide 21 with the bars on,
-    after slide 23 (5 of the first 6 bars reach 71.3, 133 of 200); slide
-    12 with "a sample of 1500", after slide 25.
+    **A later start:** a session that begins at slide 34 needs slides 3,
+    4 and 8 (the table, the 344 rows, the 2 birds not measured); slides
+    53–61, the answer among them, also use the mean (slide 18) and s
+    (slide 24).
+    Slide 55 states the mean of all 342 bills with its division, so it
+    does not lean on slide 26.
 
-    **A Business School block** can take each part alone; slides 20–26
-    and 33 (the expected count, the error bar, the pull, the LHCb figure)
-    are the physics-specific run and fold together.
+    **The Units rule (slide 10):** its four limits are generous bounds
+    chosen before the count; no published table of adult sizes was
+    opened for them. Name a field guide's ranges here if the room asks
+    where they come from.
 
-    **The demos' controls** (each has "reset" and one line of
-    instruction at its foot; the audience's window follows the
-    presenter's):
-
-    - Slide 8: "next row", "all rows".
-    - Slide 12: the bin widths 10 to 0.05 °C; "counts" / "density"; "all
-      days" / "a sample of 1500"; "−30 to 40 °C" / "0 to 2 °C". A tap on a
-      bar reads its count. The sequence of the note: 5, 1, 0.05, then "0
-      to 2 °C"; at 0.05 °C on the whole range the bars merge, and the comb
-      shows only after the last press. The readout counts the bins from
-      the first one with a day to the last one and names that range: at
-      1 °C 63 bins from −27 to 36 °C, one empty.
-    - Slide 21: "draw again", "200 draws"; the bins 1–2, 20–21, 10–11 and
-      31–32 °C; "bars".
-    - Slide 40: the year (1952 to 2007 in steps of 5), "play" (about
-      20 s), "linear" / "log". A tap on a bubble names the country and
-      reads its three numbers; a tap on a continent's name dims the
-      others.
-    - Slide 42: "rainbow", "viridis", "diverging", "greys"; "coldest",
-      "warmest"; a tap on the grid reads any week.
-    - Slide 44: "surface", "map", "turn"; a drag turns it.
-    - For the Curious: slide 67, the month and "play"; slide 68, the
-      window in days; slide 79, the views "above", "front", "side", a
-      season under "months", "turn".
+    **Demos:** eight on the main path (slides 10, 20, 22, 29, 39, 44,
+    51 and 57) and two in For the Curious (67 and 69). Each has a reset
+    button; the presenter's window and the room's show the same state.
+    On slide 29 a value is dragged with the mouse; every other demo is
+    worked with buttons and sliders. The components: `FiveChecks`,
+    `MissSquares` (2027), `FourDraws`, `MeanMedianDrag`, `CountsTable`,
+    `NaturalFrequencies`, `TwentyLooks` and `SimpsonSplit`; their numbers
+    are read from `data2027/p8*.json`, written by
+    `figures/src/data2027/p8_08_describing_data_and_probability.py`.
 
 ## Check yourself
 
-1. Four of every five bins empty: the step of the file.
-2. 0.039 per °C: 8329 ÷ 42 439 = 0.196, ÷ 5 °C.
-3. From 210 to 240 days: 15 × 15 = 225.
-4. About 2.2 bars below: (30 − 42) ÷ 5.5 = −2.2.
-5. 20: bars of 4 and 8, shown (8 − 4) ÷ 4 = 1, in the data (84 − 80) ÷
-   80 = 0.05.
-6. Diverging, centred on 0.
+1. 43.67 mm: 15 021.3 ÷ 344; the zeros add nothing to the sum and two to
+   the count.
+2. 1.63 mm: squared deviations 4, 0, 0, 4; 8 ÷ 3 = 2.67 mm²; √2.67 = 1.63.
+   1.41 divides by 4.
+3. The median: the heaviest bird stays the heaviest. The mean goes from
+   4202 to 4368 g; s and the sum change too.
+4. 0.55: 68 ÷ 124. 0.20 is P(Chinstrap); P(Dream | Chinstrap) = 1.
+5. 0.23: 1 − 0.95⁵ = 1 − 0.77. 0.25 counts the runs with two finds twice.
+6. Most birds on Biscoe are Gentoo: 123 of 167, 5076 g on average; an
+   Adelie weighs the same on both islands.
 
 ## Paired seminar
 
-[Seminar 7 · Visualisation](../seminars/seminar_07.md): Matplotlib on the
-Vilnius file fetched in class: the lecture's prompt run live, then the
-histogram in bins of 1 °C; 1500 days with error bars, the expected count
-and a logarithmic axis; the summer of 2022 with its gaps on two panels;
-142 countries on a linear and a logarithmic axis; then a problem: which
-bin width and which chart tell a visitor how long to wait for the next
-eruption of Old Faithful.
+[Seminar 7 · pandas](../seminars/seminar_07.md): the penguin table read
+from its address with pandas, its `NA` counted per column; the lecture's
+machine check run live and the mean for each count; the five checks as
+lines of pandas; a summary table by species; a table of counts and its
+conditional shares, and *r*; then a problem: was the ozone over New York
+in the summer of 1973 higher on hot days, checked against a script an LLM
+wrote and six mistakes planted in it.

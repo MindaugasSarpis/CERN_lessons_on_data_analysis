@@ -39,7 +39,7 @@ The seminar pages are in the **Seminars** section of the navigation.
 4. [Command Line & File Handling](lectures/lecture_4.md)
 5. [Python Foundations](lectures/lecture_5.md)
 6. [Version Control with Git](lectures/lecture_6.md)
-7. [Data Visualisation](lectures/lecture_7.md)
+7. [Data Visualisation](lectures/lecture_6.md)
 8. [Data Quality and Uncertainty](lectures/lecture_8.md)
 9. [Hardware, Fitting, Reproducibility](lectures/lecture_9.md)
 

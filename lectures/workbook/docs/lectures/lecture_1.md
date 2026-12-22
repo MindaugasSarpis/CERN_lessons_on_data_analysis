@@ -17,14 +17,13 @@ leave to the spoken word.
 **Used later in:** [Inside a Computer](lecture_2.md) (a value as bits);
 [The Command Line](lecture_3.md) (the checksum, derived, and the
 remainder); [Python and Environments](lecture_4.md) (the mean as a loop);
-[Algorithms and Data Structures](lecture_6.md) (2<sup>k</sup>, read
-backwards as halvings); [Data Visualisation](lecture_7.md) (the same
-record, every daily maximum); [Describing Data and
-Probability](lecture_8.md) (the mean as a symbol); [Uncertainty of a
-Measurement](lecture_9.md) (the ±); [Fitting by Gradient
-Descent](lecture_10.md) (the same record, its yearly means); Reproducible
-Workflows and Tests (provenance, licences); Machine Learning (how a
-language model works; record 328).
+[Data Visualisation](lecture_6.md) (the same record, every daily
+maximum); [Describing Data and Probability](lecture_7.md) (the mean as a
+symbol); [Uncertainty of a Measurement](lecture_8.md) (the ±); [Fitting
+by Gradient Descent](lecture_9.md) (the same record, its yearly means);
+Reproducible Workflows and Tests (provenance, licences); [Algorithms and
+Data Structures](lecture_12.md) (2<sup>k</sup>, read backwards as
+halvings); Machine Learning (how a language model works; record 328).
 
 ## What the lecture covers
 
@@ -291,8 +290,8 @@ these runs, not what every model does:
 
 | It is not | The run |
 |--|--|
-| a reader of a file it was not given | asked by how much two published temperature records differ in 2024, with no file attached, one chat answered from memory and ran no code; it said so. With the files attached three chats read them. The answers in full: [Reproducible Workflows and Tests](lecture_12.md) |
-| the same twice | "Plot the distribution of the daily maximum temperature.", this file, three chats: 42 439 maxima used (every flagged value left out), 42 661 (its own rules: a maximum below the day's minimum, or outside −40 to 40 °C, left out) and 42 717 (the two values flagged `X` left out), of 42 719. The answers in full: [Data Visualisation](lecture_7.md) |
+| a reader of a file it was not given | asked by how much two published temperature records differ in 2024, with no file attached, one chat answered from memory and ran no code; it said so. With the files attached three chats read them. The answers in full: [Reproducible Workflows and Tests](lecture_11.md) |
+| the same twice | "Plot the distribution of the daily maximum temperature.", this file, three chats: 42 439 maxima used (every flagged value left out), 42 661 (its own rules: a maximum below the day's minimum, or outside −40 to 40 °C, left out) and 42 717 (the two values flagged `X` left out), of 42 719. The answers in full: [Data Visualisation](lecture_6.md) |
 | its own check | run 3 below: "none of the recorded values carries a quality flag". True, 0 of 26 are flagged, but read from the first place, the measurement flag, which is empty for all 42 719 maxima: it checked nothing |
 
 In all six chats of the check below Python computed the mean. No run of a
@@ -529,7 +528,7 @@ from the number minus the part to the number plus the part:
 The first part gets smaller when more collisions are counted; the second,
 such as the energy scale of the detector, does not get smaller by counting
 alone. How two parts are joined into one is not used here: it is derived in
-[Uncertainty of a Measurement](lecture_9.md). The two numbers are 0.7 GeV
+[Uncertainty of a Measurement](lecture_8.md). The two numbers are 0.7 GeV
 apart, and the bars overlap: ATLAS's begin at 125.6, CMS's end at 125.7 and
 125.8. So they do not show a disagreement; the rule that decides it is
 derived in the same lecture. A bar is not a wall: in 2015 the two

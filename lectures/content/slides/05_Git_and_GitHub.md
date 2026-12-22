@@ -1571,7 +1571,7 @@ cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec; …
 
 <!--
 **Say:** the question of the start, answered by one command and the page of one pull request; a folder of copies answers none of the rows.
-**Say:** the history is a list of 99 890 rows, and one command searched it for the row that last changed line 55.
+**Say:** the history is a list of 99 890 rows, one per change, and one command found the row that last changed line 55. What a table of that length holds as a whole is read by counting its rows and drawing the counts.
 **If asked:** a commit can also be found by what it broke, not by a line: `git bisect`, For the Curious.
 (~2 min)
 -->

@@ -1,637 +1,687 @@
-# 12: Reproducible Workflows and Tests
+# 12: Algorithms and Data Structures
 
-Two teams, NASA's and the Met Office's, each with its own method and code,
-measure how much warmer the Earth's surface is than it was. Their trends
-from 1970 to 2025 differ by 0.0046 °C per decade, printed at the opening
-without a ±, at the end with one: ± 0.0016. The lecture builds that number
-as a chain of files that one command makes again; tests the chain with
-answers known without a computer; writes down the environment it ran in, and
-rebuilds it in a fresh clone; and ends on what can be shared with others,
-and what cannot because it describes people.
+How many steps does it take to find one station among 133 041, and why so
+few? The lecture answers on one file: GHCN-Daily's station list, one line
+per weather station. Vilnius, `LH000026730`, is line 41 656. Read from the
+top, a program reads 41 656 ids to reach it; halving the sorted list reads
+17; a dict computes its place from the key and reads about one. The
+lecture counts the steps of each: a scan, halving and a hash; then the
+comparisons of two sorts, selection sort (28 for eight values, 8.85 × 10⁹
+for the whole list) and merge sort (15, and 2 096 728); then how those
+counts grow with the length of the list.
 
-The slides are schematic: figures, demos, a formula with its numbers. The
-section **Lecture notes** below says in full sentences what the slides
-leave to the spoken word.
+The slides are schematic: code with its output, figures, demos, a formula
+with its numbers. The section **Lecture notes** below says in full
+sentences what the slides leave to the spoken word.
 
-**Uses:** [The Command Line](lecture_3.md) (a script, exit status,
-checksum), [Python and Environments](lecture_4.md) (`environment.yml`),
-[Git and GitHub, Alone and Together](lecture_5.md) (commit, clone),
-[Describing Data and Probability](lecture_8.md) (the mean),
-[Uncertainty of a Measurement](lecture_9.md) (| |, the size of a number;
-±, and the ± of two independent numbers added or subtracted, restated on
-slide 52), [Fitting by Gradient Descent](lecture_10.md) (a slope), A Signal on a
-Background (a known answer, an independent analysis).
-**Used later in:** From a Laptop to the Grid (independent steps side by
-side), the Machine Learning seminar (a classmate's repository rebuilt),
-the presentations.
+**Uses:** [Information and Data](lecture_1.md) (character codes, 2^k);
+[Inside a Computer](lecture_2.md) (memory cells, the logarithmic axis);
+[The Command Line](lecture_3.md) (a checksum; a tally by key; the
+remainder); [Python and Environments](lecture_4.md) (a list, a loop,
+counting from 0, `count = count + 1`); [Data
+Visualisation](lecture_6.md) (a dict of counts; the median and a
+percentile); [Describing Data and Probability](lecture_7.md) (*N*);
+[Fitting by Gradient Descent](lecture_9.md) (a power as a slope on
+logarithmic axes); its seminar uses [Reproducible Workflows and
+Tests](lecture_11.md) (an analysis as steps that one command runs).
+**Used later in:** From a Laptop to the Grid (steps and log₂; run time on
+many machines); Machine Learning (a dict of counts; pairs of words).
 
 ## What the lecture covers
 
-1. **Opening** (slides 1–4): the two files, GISTEMP v4 and HadCRUT5; the
-   results deleted and rebuilt by one command.
-2. **A Chain of Files** (slides 5–22): one mean by two written procedures
-   (with the room); the procedure as a script; the five steps; the two
-   downloads and their checksums; a byte sum by hand (demo); the rows each
-   table drops; the baseline of a reference period; both series moved to
-   1961–1990 (demo); the trend and its line; `rebuild.sh`; results deleted
-   and rebuilt (live); the seed of a step that draws at random; out-of-date
-   steps (demo); the chain as rules.
-3. **Tests** (slides 23–35): the mean of four years by hand; `assert`; a
-   test that fails on a correct function; the size of a difference; a
-   tolerance; a test seen to fail; a test with a known answer; four tests
-   on a trend function with a planted mistake (demo); the seven tests of
-   the chain; the machine check.
-4. **Environments** (slides 36–45): Python 3.12 changed the last digit of
-   a mean; two packages asked for, 80 to 86 installed; the version one line
-   installs, by date (demo); an environment made from the file alone; a
-   fresh clone (live); what goes into Git; another folder, laptop and year;
-   a preserved ATLAS search run again.
-5. **Data for Others** (slides 46–53): FAIR on the two files; what counts as
-   personal data (with the room); reproducible, replicable, robust,
-   generalisable; the yearly difference of the two teams, with a line from
-   four start years (demo); the ± of the difference of the two trends; the
-   answer.
-6. **Recap** (54), **For the Curious** (55–68), **Check Yourself**
-   (69–76), Glossary and Symbols.
+1. **The data and the question** (slides 1–4): the station list of
+   GHCN-Daily; Vilnius among 133 041 stations.
+2. **Searching** (slides 5–22): what an algorithm is; the largest number,
+   step by step; a list as numbered cells; a loop with a counter; a scan
+   and its steps for N ids; how two ids compare; halving on the 22 LH
+   stations, in Python, and on the whole list (demo); log₂ N and the most
+   steps halving needs; the file out of order (demo) and the check of the
+   order.
+3. **A dict** (slides 23–34): a `dict`; a hash as arithmetic on codes;
+   sixteen buckets; lookups (demo) and the comparisons in a bucket; list,
+   sorted list and dict compared; a tally per country code (demo); the
+   machine check.
+4. **Sorting** (slides 35–50): eight stations; eight volunteers sorted by
+   height (with the room); selection sort, its demo and its triangle of
+   comparisons; merging; merge sort, its demo and its count; many lookups,
+   with the sort counted; the two ends of the sorted elevations; the median and a percentile
+   (demo).
+5. **Cost** (slides 51–58): the logarithmic axis; N, N log₂ N and all
+   pairs (demo); a run time predicted from a smaller run; track finding at
+   LHCb; the answer; the recap.
+6. **For the Curious** (59–68), with the nearest pair of stations;
+   **Check Yourself** (69–75); Glossary.
 
-Five **Quick Check** slides (12, 21, 33, 40, 49) state a task; the answer
+Five **Quick Check** slides (12, 20, 29, 46, 55) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
 
-Each notion enters as a picture, a sentence, its symbols one at a time, a
-number from the files pushed through, and a check.
-
 | Notion | Slides | The number |
 |--|--|--|
-| a checksum: the sum of the bytes, its last byte | 10 | 1865 = 7 × 256 + 73: checksum 73 |
-| the baseline: the mean of a reference period | 13 | 2.99 ÷ 30 = 0.0997 °C |
-| a series moved to another baseline | 14, 15 | 2024: 1.28 − 0.0997 = 1.18 °C |
-| a trend and the rise it gives | 16 | 0.2021 × 5.5 = 1.11 °C from 1970 to 2025 |
-| a tolerance: \|result − expected\| ≤ tolerance | 27, 28 | \|1.0474999999999999 − 1.0475\| = 2.2 × 10⁻¹⁶ ≤ 10⁻⁹ |
-| a known answer | 30, 31 | a line of 0.20 °C per decade in, 0.20 out |
-| a seed: the number random draws start from | 19 | seed 2027 twice: ± 0.0094 and one checksum |
-| the ± of a difference from the same years | 52 | 0.0087 × 0.0196 ÷ 0.1053 = 0.0016 °C per decade, not √(0.0087² + 0.0086²) = 0.0122 |
+| the mean of 1 to *N*, (1 + *N*) ÷ 2 | 11 | a scan: at most N = 133 041 steps, on average (1 + N) ÷ 2 = 66 521 |
+| log₂ *N*, the number of halvings | 16–18 | log₂ 12 = 3.58; log₂ 133 041 = 17.02 |
+| 2^k > *N*: k steps of halving are enough | 19 | 133 041 < 2¹⁸ = 262 144: 18 at most; 17 to Vilnius |
+| 1 + (others in the bucket) ÷ 2, the comparisons of a lookup | 28 | 22 ids in 16 buckets: 1.7 (counted 1.8); 133 041 in 262 144: 1.25 (counted 1.25) |
+| the pairs among N, N (N − 1) ÷ 2 | 40–41 | 8 × 7 ÷ 2 = 28; 133 041 × 133 040 ÷ 2 = 8 849 887 320 |
+| levels × N, the bound of merge sort | 45 | 3 × 8 = 24 (counted 15); 18 × 133 041 = 2 394 738 (counted 2 096 728) |
+| the sort shared by many lookups | 47 | 2 096 728 ÷ (66 521 − 18) = 31.5: cheaper from the 32nd lookup on |
+| a run time predicted by N² | 54 | 33.26² = 1106; 1106 × 0.14 s = 155 s = 2.6 min |
+
+The median and a percentile (slides 49–50) are known; here they are read off
+a sorted list of 128 304 elevations: 0.25 × 128 304 = 32 076 places: 106.4 m.
+
+**The course's rule for a percentile**, used by every data script of the
+course: share × N places along the sorted values; a whole number: halfway
+between that value and the next; otherwise the next value up. For the
+eight elevations, 0.25 × 8 = 2 places: halfway between the 2nd and the 3rd,
+(6 + 15) ÷ 2 = 10.5 m. Libraries interpolate differently on few values
+(Python's `statistics.quantiles` gives 8.25 m by its default rule,
+"exclusive", and 12.75 m by "inclusive"); on the 128 304 real elevations
+every rule gives the same 106.4 m and 607.0 m.
 
 ## Lecture notes
 
 ### The data and the question (slides 1–4)
 
-Two files, fetched on 17 December 2026 and committed with their checksums
-(the course's repository keeps them in `figures/data/p12/`):
+The station list of GHCN-Daily, the Global Historical Climatology Network
+of daily weather records, is published by NOAA's National Centers for
+Environmental Information at
+`https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt`. The
+copy of 17 December 2026 (SHA-256 `c0269123…2056`; the same file on 21
+December) has 133 041 lines of 85 characters and a line end, 11 441 526 =
+133 041 × 86 bytes, ASCII only. Its readme (version 3.35) gives the
+columns: id (characters 1–11), latitude (13–20), longitude (22–30),
+elevation in metres (32–37), state (39–40), name (42–71), GSN flag
+(73–75), HCN/CRN flag (77–79), WMO id (81–85). An unknown elevation is
+written `-999.9` ("missing = -999.9"), on 4737 lines, 3.6%. The id's
+first two characters are a FIPS country code, the third a network code,
+the rest the station's number. FIPS is not ISO: `LH` is Lithuania, `LT`
+Lesotho, `AS` Australia (`ghcnd-countries.txt`, 219 lines).
 
-- **GISTEMP v4**, NASA Goddard Institute for Space Studies,
-  `https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv`:
-  12 890 bytes, one title line, a header and 147 rows (1880–2026), 19
-  columns: the year, the twelve months, the yearly mean `J-D`, and four
-  other means. Anomalies in °C from the mean of 1951–1980. `***` marks a
-  value not available: `Dec` and `J-D` of 2026, and `D-N` and `DJF` of 1880
-  (no December 1879). sha256 `013cf13e…`. The page states no licence; it
-  asks for the citation GISTEMP Team, GISS Surface Temperature Analysis
-  (GISTEMP), version 4, with the date of access, and Lenssen et al. (2024),
-  J. Geophys. Res. Atmos. 129, e2023JD040179.
-- **HadCRUT5** 5.2.0.0, Met Office Hadley Centre and the Climatic Research
-  Unit of the University of East Anglia, the global monthly summary series,
-  `https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv`:
-  89 673 bytes, a header and 2121 months (January 1850 to September 2026),
-  4 columns (time, anomaly, the lower and upper end of its 95% interval).
-  Anomalies from the mean of 1961–1990. sha256 `0374543a…`. Open
-  Government Licence v3, © British Crown Copyright, Met Office; cite
-  Morice et al. (2021), J. Geophys. Res. Atmos. 126, e2019JD032361. The
-  annual file in the same folder gives the 95% interval of each year that
-  slide 51 draws as a band.
+The file's terms: NOAA's record `gov.noaa.ncdc:C00861` asks for the
+citation Menne, M. J., et al. (2012): Global Historical Climatology
+Network - Daily (GHCN-Daily), Version 3, doi:10.7289/V5D21VHZ, with the
+access date; "In most cases, electronic downloads of the data are free."
+No licence is named; it is not CC0.
 
-Both addresses are replaced in place every month and past values are
-revised: the same address will serve another file next month. That is why
-the copies are kept, never edited, with their date.
+The code is the file's label, not a border. 22 ids begin with `LH` (lines
+41 636–41 657, in order). One of them, line 41 647, `LH000026614  55.0800
+21.9300   37.0    SOVETSK`, is Sovetsk, the former Tilsit, in Kaliningrad
+Oblast, Russia, on the south bank of the Nemunas, 2.8 km from the town's
+coordinates. The lecture says "the 22 stations with the code LH".
 
-The opening object (slide 4) is the end of the lecture shown first:
-`results/` deleted, `bash rebuild.sh`, and `trends.txt` back with the same
-checksum: +0.2021 ± 0.0087 and +0.2067 ± 0.0086 °C per decade, a difference
-of 0.0046, to which the file gives no ± (slide 52 does). The question,
-asked aloud and left open: what must another person have to get this line
-on their own laptop?
+Vilnius, `LH000026730  54.6331   25.1000  156.0    VILNIUS
+GSN     26730`, is line 41 656.
 
-### A Chain of Files (slides 5–22)
+### Searching (slides 5–22)
 
-The two procedures (slide 6) differ in one sentence. A ("add the six
-values, divide by 6") meets `***` and leaves the reader to decide; B ("add
-the values that are numbers, divide by how many you added") gives
-7.33 ÷ 5 = 1.47 from everyone. A gives 1.22 from those who skip the mark
-and divide by 6, 1.47 from those who repair the procedure, and nothing
-from those who stop. For the whole year, the same choice gives 1.31 (÷ 11)
-or 1.20 (÷ 12); NASA's own `J-D` column writes `***`, its `D-N` column
-(December to November) 1.29. A script (slide 7) is a procedure with
-nothing left open.
+An algorithm is a finite list of exact steps from an input to an output.
+Finding a word in a paper dictionary of about 1000 pages by opening the
+middle, keeping the half that holds the word and repeating takes about 10
+openings, since 2¹⁰ = 1024. The largest of four numbers (77, 6, 156, 106:
+the elevations of Kaunas, Klaipėda, Vilnius and Šiauliai) takes 3
+comparisons; of the 22 LH elevations, 21 comparisons give 168 m, DUKSTAS.
 
-The chain (slide 8): `yearly_gistemp.py` and `yearly_hadcrut.py` make one
-row per year from each raw file; `baseline.py` moves both to 1961–1990 and
-keeps the years in both tables; `trend.py` fits the line through
-1970–2025 and writes `trends.txt`; `plot.py` draws the figure. Each step
-reads files and writes one; nothing is typed by hand in between.
+A list is stored as an array: values in numbered cells, side by side.
+Python numbers the cells from 0, so cell 41 655 is line 41 656. Reading any
+cell costs one step, because its place in memory is the start plus its
+number times the size of a cell; halving depends on that.
 
-A checksum (slides 9, 10) is a short number computed from every byte of a
-file. The sum of the bytes is one that can be done by hand: the row of
-December 2024 with its line end has 38 bytes summing to 1865 = 7 × 256 +
-73, so its checksum is 73; one digit changed (1884487 → 1884488) gives 1866
-and 74. Two different files can share a byte sum; sha256, the checksum
-used, gives 64 hexadecimal digits that two different files practically
-never share. Equal checksums: equal files.
+A scan reads from the top until it finds the id: 21 steps for Vilnius
+among the 22, 41 656 in the whole list, 133 041 for an id that is not
+there. With N ids and every id asked for equally often, the steps 1, 2,
+…, N are evenly spaced, so their mean is halfway between the first and the
+last: (1 + N) ÷ 2 = 66 521 for the whole list; for four ids, (1 + 2 + 3 +
+4) ÷ 4 = 2.5; for the 22, 253 ÷ 22 = 11.5.
 
-The yearly tables (slide 11) say what they dropped: GISTEMP's 2026 (its
-`J-D` is `***`), HadCRUT5's 2026 (nine months only; HadCRUT5 marks nothing,
-it simply has fewer rows). 146 years are in both tables, 1880–2025.
+Ids are compared as text, code by code from the left: `LH000026728` comes
+before `LH000026730` because at place 10 the code of "2" (50) is smaller
+than that of "3" (51). Capital letters come before small ones: "K" is 75,
+"k" is 107.
 
-The baseline (slides 13–15). Zero on an anomaly axis is not 0 °C but the
-mean of thirty chosen years: 1951–1980 for NASA, 1961–1990 for the Met
-Office. On NASA's scale 1961–1990 were 0.0997 °C warmer, so the same year
-gets a smaller number from the Met Office: 2024 is 1.28 °C in GISTEMP and
-1.19 °C in HadCRUT5. Moved to 1961–1990 (each series minus its own mean
-over those years: 0.0997 and 0.0080), 2024 is 1.18 in both; the mean
-difference over all years falls from 0.083 to 0.009 °C. Moving a baseline
-shifts a whole line; it cannot tilt it, so both trends stay the same in
-both states. HadCRUT5's mean over its own reference period is 0.008 °C and
-not 0, because each team sets its zero month by month and place by place.
+Halving reads the middle id of what is left: equal to the wanted one,
+found; smaller, keep the right half; larger, keep the left half. Among the
+22 LH ids Vilnius takes 4 steps (the 11th NIDA, the 17th UTENA, the 20th
+LAZDIJAI, the 21st VILNIUS; ids left 22, 11, 5, 2), Kaunas `LH000026629`
+5 (the 11th, 17th, 14th, 15th, 16th). In the sorted list of 133 041 ids
+Vilnius takes 17 steps (ids left 133 041, 66 520, 33 260, 16 629, 8314,
+4156, 2077, 1038, 518, 258, 128, 64, 31, 15, 7, 3, 1; the first middle is
+`US1GAMT0005`, place 66 521 of the sorted list); the last id, `ZI000067991`, takes 18, the
+most any id needs. 65 536 ids are found in 17 steps, 1970 in 18; the mean
+is 16.03.
 
-The trend (slide 16) is the slope of the least-squares line through
-1970–2025: +0.2021 °C per decade for GISTEMP, 1.11 °C over the 5.5
-decades. Its ± (0.0087) is computed from the scatter of the years about
-the line; neighbouring years are not independent, so the published
-uncertainty of such a trend is larger. The largest misses: 2024, 0.26 °C
-above the line; 1993, 0.16 °C below, after the eruption of Pinatubo in
-June 1991.
+Slide 17 lists the ids left before each step of the longest search. A
+step reads the middle id, drops it and one side, so what stays is at most
+half of what was left, rounded down: of 33 260 ids the middle is the
+16 630th, with 16 629 before it and 16 630 after.
 
-`rebuild.sh` (slide 17) runs the five steps in order and then the tests;
-`set -e` on its first line stops it at the first step that fails, so a
-later step never reads an old file.
+log₂ N, read "log two of N", is the number of halvings that bring N down
+to 1: log₂ 8 = 3 (8, 4, 2, 1), log₂ 16 = 4, log₂ 131 072 = 17. Between
+two powers of 2 it is not a whole number: 12 lies between 8 and 16, so
+log₂ 12 lies between 3 and 4, 3.58; 133 041 is 1.5% more than 131 072, so
+log₂ 133 041 is a little more than 17, 17.02.
 
-A step that draws at random (slide 19) breaks "rebuild, the same checksum",
-unless it names its seed. The example is a second way to the ± of GISTEMP's
-trend: draw 56 of the 56 years at random, each put back, so that a year may
-come twice; fit the line to the drawn years; do it 1000 times. The scatter
-of the 1000 slopes is the ±. Two runs without a seed drew other years (1982,
-1988, 2019, … and 2005, 1999, 2014, …), gave ± 0.0103 and ± 0.0097 and wrote
-files with different checksums. With the seed 2027 both runs drew 1976,
-1995, 1970, …, gave ± 0.0094 and the same checksum (`ba818f81bce68d1b…`). A
-computer's random numbers come from a rule, each from the one before, and
-the seed is where the rule starts (slide 60 runs such a rule by hand: 7 → 6
-→ 1 → 8 → …; a number becomes a year by the whole part of number ÷ 16 × 56,
-so 1 gives 3.5, 3, and 1973). A seed makes the digits repeat; it does not
-make them truer: seed 1 gives 0.0098. A ± from 1000 draws is itself
-uncertain by about 1 ÷ √2000 = 2%, 0.0002, which is the size of these
-differences. All of them lie a little above the 0.0087 of slide 16, which
-takes the scatter as the same in every year; the last 14 years scatter more
-about the line, 0.12 °C against 0.09 to 0.10. The program is
-`figures/data/p12/trend_resampled.py` in the course's repository.
+The most steps follow from the same halving. After k steps at most
+N ÷ 2^k ids are left. When that is less than 1, none is left and the
+search has ended: k steps are enough once N < 2^k. Hence 4 steps for 8
+ids (8 < 16), 5 for 22 (22 < 32), 10 for 1000 (1000 < 1024), 18 for
+133 041 (133 041 < 262 144). At an exact power of 2 the number is one more
+than log₂ N, because the last id left has to be read too: 1024 ids take up
+to 11 steps, 131 072 up to 18. The data script ran the loop for every id
+of sorted lists of 8, 22, 1000, 1024, 131 072 and 133 041 and counted at
+most 4, 5, 10, 11, 18 and 18 steps. Doubling the list adds one step: 19
+for 266 082 ids, 20 for 1 000 000, 21 for 2 000 000.
 
-Out of date (slides 20, 21): a step
-whose input was saved after its output. After a new `gistemp.csv`,
-`yearly_hadcrut.py` does not rerun; the other four do. A rule (slide 22)
-writes one arrow of the diagram as input, output and script; Snakemake
-and Make read such rules, draw the chain and run only what is out of
-date. The seminar does this.
+The file is almost in order of id, not quite: comparing ids as Python
+compares text, the order breaks in 8 places (a block `CA1…` after `CAN…` at
+line 24 520; `MQC00516271` among `USC…`; `USP00381549` after `USP00CA0003`;
+five ids with small letters, the first `USS0010k05s` at line 129 752).
+Halving on the file as it comes misses 1192 of the 133 041 ids and reports
+each as not there; after sorting it misses none. Vilnius is line 41 656 in
+the file and in the sorted list alike.
 
-### Tests (slides 23–33)
+The demo of slide 21 runs the loop on the file as it comes. For
+`USS0010K06S`, line 129 753, it takes 17 steps; at step 14, with 15 ids
+left, the middle is `USS0010k05s` at line 129 752, which compares as
+larger, so the left half is kept and the wanted id is dropped; steps 15 to
+17 read lines 129 748, 129 750 and 129 751, and the answer is "not found".
+On the sorted list the same id is found in 14 steps at place 129 752. For
+Vilnius the file as it comes gives the right answer, 17 steps to line
+41 656: 131 849 of the 133 041 ids are still found, so the fault does not
+show on a few tries.
 
-A test compares a result with a number known from outside the code. The
-mean of 2021–2024 in GISTEMP, (0.85 + 0.89 + 1.17 + 1.28) ÷ 4 = 4.19 ÷ 4 =
-1.0475, comes from a pencil. `assert` stops a script with an error when
-its statement is false; the line count `assert len(rows) == 146` stops if
-the unfinished 2026 is kept (147).
+Slide 22 checks the order: one pass over the list, each id compared with
+the one before it, counts the places where an id is smaller. For the whole
+file that is 133 040 comparisons and 8 breaks, against 2 096 728
+comparisons to merge sort the ids when shuffled; no break means that
+halving can be trusted. On the three lines 129 751 to 129 753 (`USS0010K02S`,
+`USS0010k05s`, `USS0010K06S`) it counts 1, on the 22 LH ids 0.
 
-On Python 3.12 and later, `assert mean(four) == 1.0475` fails with
-`AssertionError: 1.0474999999999999`: 0.85 has no exact form in bits
-(stored as 0.84999999999999997780), the four values are each a hair off,
-and their sum is rounded once more. The function is right; `==` asks for
-more digits than a floating-point number can promise. The comparison that
-works asks for the size of the difference, |result − expected|, to be at
-most a tolerance (slides 27, 28): 10⁻⁹, far above the rounding (2.2 ×
-10⁻¹⁶) and far below the last digit written (0.0001 °C). A mean that
-divides by N − 1 (1.3967) fails it by 0.35.
+### A dict (slides 23–34)
 
-A test that has never failed may be checking nothing (`assert True`;
-`assert mean(v) == mean(v)`): break the code once, see the test stop it,
-put the line back (slide 29).
+A dict holds pairs `key: value`; a list finds a value by its number, a
+dict by its key. A key that is not there gives `KeyError`.
 
-Nobody knows the true trend of the Earth, so the real series cannot test
-`trend`. A series made from a chosen slope can (slide 30). Four tests on
-made-up series (slide 31): a line of 0.20 °C per decade must give 0.20; a
-constant must give 0; the same line shifted up must give 0.20; a series
-with a missing year must give 0.20. Three planted mistakes:
+A hash turns the key into a number. The lecture's hash adds the codes of
+the eleven characters: for `LH000026730`, 76 + 72 + 48 + 48 + 48 + 48 + 50
++ 54 + 55 + 51 + 48 = 598; the remainder after dividing by 16, 598 = 37 ×
+16 + 6, is the bucket: 6. The buckets are cells of an array, so reaching
+one costs one step; inside a bucket the ids are compared one by one. This
+is a hash table. The 22 LH ids fall into 11 of 16 buckets (sums from 594 to
+605):
 
-| Mistake | Tests passed | GISTEMP trend |
-|--|--|--|
-| none | 4 of 4 | +0.2021 |
-| per year, not per decade | 1 of 4 (the constant) | +0.0202 |
-| no constant term | 2 of 4 (constant 0.135, shifted line 0.227) | +0.1556 |
-| the position used as the year | 3 of 4 (only the missing year catches it: 0.205) | +0.2021 |
+| Bucket | Stations |
+|--|--|
+| 2 | SILUTE |
+| 3 | PALANGA |
+| 4 | DOTNUVA |
+| 5 | BIRZAI, NIDA, RASEINIAI |
+| 6 | VILNIUS |
+| 7 | TELCHAJ, SIAULIAI, SOVETSK, KYBARTAI |
+| 8 | VEJAYCHAY, TAURAGE, UTENA |
+| 9 | UKMERGE |
+| 10 | KLAIPEDA, LAUKUVA |
+| 12 | PANEVEZYS, DUKSTAS |
+| 13 | KAUNAS, LAZDIJAI, VARENA |
+| 0, 1, 11, 14, 15 | empty |
 
-The third mistake gives the right trend on the real table, because no year
-is missing there, and waits for the first table with a gap.
+Lookups in the 16 buckets against a scan of the 22:
 
-`test_trend.py` (slide 32) has seven tests: the four above and three on
-the files (146 rows in `gistemp.csv`, 146 in `anomalies.csv`, GISTEMP's
-trend 0.2021 within 0.00005, half the last digit written). With `***`
-read as 0.0, the first file test stops the rebuild with
-`AssertionError: 147`, exit status 1; the end of the chain does not see
-it, because `baseline.py` keeps only the years in both tables.
+| Looked up | Sum | Bucket | Comparisons in the bucket | A scan |
+|--|--|--|--|--|
+| VILNIUS, `LH000026730` | 598 | 6 | 1 | 21 |
+| VARENA, `LH000026737` | 605 | 13 | 3 | 22 |
+| not a station, `LH000026731` | 599 | 7 | 4, then "not there" | 22 |
+| mean over the 22 | | | 39 ÷ 22 = 1.8 | 11.5 |
 
-### The machine check (slides 34–35)
+With 8 buckets the mean is 2.4 comparisons, with 4 buckets 3.4. With 32
+it stays 1.8: the 22 sums lie between 594 and 605, fewer than 16
+different values, so no bucket splits. A hash helps only as far as it
+spreads the keys. The sum of the codes spreads the whole list badly: the
+133 041 ids have only 305 different sums, so 16 buckets hold 7756 to 8927
+ids each and a lookup compares 4165 ids on average; in 262 144 buckets the
+sum uses 305 buckets, the fullest holds 2200, and a lookup compares 601.
+"Multiply by 31, then add the code" uses 104 750 buckets, the fullest
+holds 7, and a lookup compares 1.25. Python's hash for text, SipHash
+(siphash13 since Python 3.11), spreads keys further, and its table grows
+as keys are added.
 
-The question as a student types it: "By how much do GISTEMP and HadCRUT5
-differ in 2024?", with the two files of 17 December 2026 attached. Run on
-22 December 2026 in three new chats of an assistant that runs Python, and
-once with no file. All three runs with the files ran code (each tried
-pandas first, which was not installed, and rewrote the script with the
-standard library); none gave the plain subtraction.
+Slide 28 derives the "about one" of a dict. A lookup in a bucket is a
+short scan: in bucket 7, with four ids, 1, 2, 3 and 4 comparisons, on
+average 2.5. That is one comparison for the id itself plus half of the
+three others, since on average half of them stand before it. If the hash spreads the ids evenly, an id shares its bucket
+with (N − 1) ÷ buckets others on average, so a lookup takes
+1 + (N − 1) ÷ buckets ÷ 2 comparisons:
 
-| Run | As published | On 1961–1990 | Further |
+| Ids | Buckets | Hash | Others in the bucket | By the rule | Counted |
+|--|--|--|--|--|--|
+| 22 | 4 | sum of codes | 5.25 | 3.6 | 3.4 |
+| 22 | 8 | sum of codes | 2.6 | 2.3 | 2.4 |
+| 22 | 16 | sum of codes | 1.3 | 1.7 | 1.8 |
+| 133 041 | 262 144 | × 31, then add | 0.5 | 1.25 | 1.25 |
+
+The 22 are counted with the sum of the codes, the whole list with
+"multiply by 31, then add the code". With the sum of the codes the
+whole list would take 601 comparisons in the same 262 144 buckets, not
+1.25: the rule holds only for a hash that spreads the ids. With such a
+hash and more buckets than ids the number stays near one however long the
+list is. 262 144 = 2¹⁸ is also the number
+of cells in the table of Python's set of these ids: (4 194 520 − 216) ÷ 16
+bytes. (Python looks for a free cell elsewhere in the table when a cell is
+taken, instead of keeping several keys in one bucket; the effect is the
+same, a few comparisons at most.)
+
+A set is a dict with keys only. Finding an id: a list by a scan, at most
+133 041 steps, needing nothing; a sorted list by halving, at most 18,
+needing the list sorted first; a dict or a set by a hash, about one step,
+needing memory for the buckets. For the 133 041 ids the containers alone
+take 1.1 MB (list), 3.8 MB (dict) and 4.2 MB (set), by `sys.getsizeof`.
+
+A tally is a dict of counts: for each row, its key (here the first two
+characters of the id) and one more on that key's count. One pass over the
+133 041 rows gives 218 codes: US 78 570 (59%), AS 17 088, CA 9906, BR 5989,
+MX 5249, IN 3807, SW 1721, SF 1166, RS 1123, GM 1120; LH 22; 40 codes have
+one station each. One scan of the file per code would take 218 × 133 041 =
+29 002 938 steps.
+
+### The machine check (slides 33–34)
+
+Run on 21 December 2026: a chat assistant that runs Python, with the 2000
+ids (`ids2000.txt`, one per line) and the station list attached, in three
+new chats. The question as a student types it:
+
+```text
+Find which of these 2000 station ids are in GHCN's station list.
+```
+
+The same question as a specification: the station list at
+`https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt`; an id
+is characters 1–11 of a line; a match is exact and case-sensitive (1679
+ids of the list contain small letters); the answer is the number of the
+2000 lines found, the number of different ids found, and the ids; report
+the method, the number of comparisons and the run time.
+
+The 2000 ids are made by the data script, and in Seminar 12 by hand:
+`random.Random(2027)`; 1000 ids drawn from the list; 1000 more drawn and
+their last character replaced by the next one ("9" becomes "0", "Z"
+becomes "A"); shuffled. Of the 2000 lines, 1403 are in the list: the 1000,
+and 403 of the changed ones, which are other stations' ids. Six ids are
+drawn twice, so the 2000 lines hold 1994 different ids, of which 1397 are
+in the list.
+
+| Chat | Method | Led with | Also said |
 |--|--|--|--|
-| 1 | 1.28 and 1.19, 0.09 apart | 1.182 and 1.179, +0.003 | four periods: +0.011 (1951–1980), +0.003, +0.024 (1981–2010), +0.029 (1991–2020) |
-| 2 | 1.28 and 1.19, 0.09 apart | 1.18 and 1.18, +0.001 | +0.009 (1951–1980), +0.022 (1981–2010), −0.067 (1880–1900) |
-| 3 | 1.28 and 1.19, about 0.09 apart | 1.1822 and 1.1795, 0.003 | about 0.03 on 1991–2020 |
-| no file | from memory, no code: 1.28 on 1951–1980; 1.53 on 1850–1900 | — | "about 0.05–0.06" on 1850–1900, from two remembered numbers |
+| 1 | `S = set(sid)`, then `[x for x in ids if x in S]` | 1403 of 2000, 597 not | 1994 different ids, 1397 found; case-sensitive, 27 ids with small letters |
+| 2 | `stations = set(l[:11] for l in st_lines)`, then `in stations` over the different ids | 1397 of 1994 different ids | 1403 counting every line; the six repeated ids named |
+| 3 | `stations` a dict of id to line numbers, then `in stations` | 1403 lines, 1397 different ids | the 597 by prefix; "the station file is a snapshot" |
 
-By hand (slides 14, 15): both on 1961–1990, 1.180 and 1.179, 0.001 °C
-apart. All three runs with the files found the two reference periods in
-the data unasked (GISTEMP's mean over 1951–1980 is 0.000, HadCRUT5's over
-1961–1990 is 0.008) and moved both series. Their small differences come
-from how each made the baseline: runs 1 and 3 averaged the monthly values
-of the period, run 2 the yearly ones. All three then added that the
-difference is "0.00 to 0.03" depending on the period chosen, which is
-true: the two series do not drift by the same amount, so the difference in
-one year depends on the period both are moved to.
+The expectation of the brief, `in` on a list inside a loop (169 004 756
+comparisons), did not happen: all three built a set (or a dict) of the
+133 041 ids before testing one id. The slide shows that run, and the check
+keeps the list version as the contrast. What the check finds is the
+count: two of the three led with the 2000 lines (1403), one with the 1994
+different ids (1397); each said the other number further down. Chat 3
+found its repeated ids with `ids.count(x)` for each of the 2000 lines, a
+scan of 2000 for each: 4 million comparisons, harmless at this size and a
+cost that grows as N².
 
-The three checks of slide 35: which period each number is on; a known
-answer (a series compared with a copy of itself moved by 0.10 must differ
-by nothing on any baseline; a method that reports 0.10 has measured the
-baseline); the count of years, 146.
+The check on slide 34, with the three scripts below:
 
-The run from memory answers a different question: it names two remembered
-numbers on two baselines and a third from a press release, ran no code,
-and says so.
+| Method | Comparisons | Seconds | In the list |
+|--|--|--|--|
+| A scan per id (`in` on a list) | 169 004 756 | 0.65 | 1403 |
+| A set, one lookup per id | about 2 000 | 0.00003 (0.003 to build the set) | 1403 |
+| The halving loop, on the sorted list (the sort not counted) | 32 667 | 0.002 | 1403 |
+| The same loop, on the file as it comes | 32 719 | – | 1392 |
 
-**The same question as a specification:** "Two files are attached.
-GISTEMP v4, `GLB.Ts+dSST.csv`: anomalies in °C relative to 1951–1980;
-line 1 is a title; use the column `J-D`; `***` means not available.
-HadCRUT.5.2.0.0, global monthly: anomalies relative to 1961–1990; a year
-counts with 12 months. Move both to 1961–1990 by subtracting each series'
-own mean over those 30 years. Give the two means subtracted, the two
-values for 2024, their difference and the code. Then run the same code on
-GISTEMP and on a copy with 0.10 added to every value, and give that
-difference." Run once on 22 December 2026: means 0.099667 and 0.007991
-subtracted; 2024 1.180333 and 1.179458; difference 0.000875 °C; GISTEMP
-against its copy plus 0.10: exactly 0.0. Its script, in full:
+At most 2000 × 133 041 = 266 082 000 comparisons for the scan, and at most
+2000 × 18 = 36 000 steps for halving. The scan makes 5174 times the
+comparisons of halving and takes about 350 times the seconds: `in` runs
+inside Python's compiled code, the halving loop line by line. `bisect` on
+the file as it comes finds 1390 (13 missed): it halves to the end, while
+the lecture's loop stops when it reads the wanted id, so on a list out of
+order the two read different middles.
 
-??? note "The machine's code for the specification, as it ran"
-    ```python
-    import csv, sys
-    from collections import defaultdict
+??? note "Chat 1, as asked: the answer"
 
-    def load_gistemp(path):
-        """Annual J-D anomalies {year: value}; '***' skipped."""
-        out = {}
-        with open(path) as f:
-            lines = f.read().splitlines()[1:]          # line 1 is a title
-        for row in csv.DictReader(lines):
-            v = row["J-D"].strip()
-            if v and v != "***":
-                out[int(row["Year"])] = float(v)
-        return out
+    Of your 2000 station ids, 1403 are in GHCN's station list (ghcnd-stations.txt) and 597 are not.
 
-    def load_hadcrut(path):
-        """Annual mean of the 12 monthly values; only years with all 12 months count."""
-        months = defaultdict(list)
-        with open(path) as f:
-            for row in csv.DictReader(f):
-                months[int(row["Time"][:4])].append(float(row["Anomaly (deg C)"]))
-        return {y: sum(v) / 12 for y, v in months.items() if len(v) == 12}
+    Six ids appear twice in your file, so you have 1994 distinct ids. Of those, 1397 are in the station list and 597 are not. The 597 that are missing are all distinct.
 
-    def rebase(series, y0=1961, y1=1990):
-        base = [series[y] for y in range(y0, y1 + 1)]
-        assert len(base) == 30                          # KeyError above if a year is missing
-        m = sum(base) / 30
-        return m, {y: v - m for y, v in series.items()}
+    How I matched: I took the first 11 characters of each line in ghcnd-stations.txt, which is the station id field. The file has 133,041 stations, and every line is 85 characters wide with an 11-character id. I then checked each of your ids for an exact match.
 
-    def diff_2024(a, b):
-        ma, ra = rebase(a)
-        mb, rb = rebase(b)
-        return ma, mb, ra[2024], rb[2024], ra[2024] - rb[2024]
+    Details:
+    - Matching was case-sensitive and exact. 27 of your ids contain lowercase letters, for example `US10buff013` and `US1Cust5477`. Real GHCN ids can be mixed case, and many of these matched. Uppercasing them would have broken those matches. None of the missing ids would match if case were ignored, so case is not why any are missing.
+    - Your file ends with a blank line, which I ignored. There was no stray whitespace.
+    - The missing ids are mostly US ones (374 of the 597), then Canadian (75), Brazilian (35) and Indian (24). Examples: `BR00D5-009B`, `CAN06140349`, `USC00210755`, `USS0009J01T`, `KZ000038585`. They are well-formed 11-character ids that are simply not in this station file.
 
-    g = load_gistemp("GLB.Ts+dSST.csv")
-    h = load_hadcrut("HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv")
+    I saved both lists:
+    - found.txt has the 1403 matching ids, in your order, duplicates kept.
+    - not_found.txt has the 597 ids that are not in the station list.
 
-    ma, mb, ga, hb, d = diff_2024(g, h)
-    print(f"GISTEMP mean 1961-1990 subtracted : {ma:.6f}")
-    print(f"HadCRUT mean 1961-1990 subtracted : {mb:.6f}")
-    print(f"2024 GISTEMP (1961-1990 base)     : {ga:.6f}")
-    print(f"2024 HadCRUT (1961-1990 base)     : {hb:.6f}")
-    print(f"2024 difference GISTEMP - HadCRUT : {d:.6f}")
-    print(f"HadCRUT complete years: {min(h)}-{max(h)}, 2025 in it: {2025 in h}, 2026 in it: {2026 in h}")
+??? note "Chat 2, as asked: the answer"
 
-    g_shift = {y: v + 0.10 for y, v in g.items()}
-    ma2, mb2, a2, b2, d2 = diff_2024(g, g_shift)
-    print(f"\nGISTEMP vs GISTEMP+0.10: means {ma2:.6f} / {mb2:.6f}, 2024 {a2:.6f} / {b2:.6f}")
-    print(f"difference: {d2!r}  ({d2:.6f})")
+    Of your 2,000 ids, 1,397 are in GHCN's station list (`ghcnd-stations.txt`) and 597 are not.
+
+    - The 2,000 lines hold only 1,994 distinct ids, because 6 ids appear twice: US1WIBR0022, US1OHAT0013, ASN00012126, ASN00083005, MXN00015068 and MXN00008097. Counting each id once gives 1,397 found and 597 not found, 1,994 in total. Counting every line gives 1,403 found and 597 not found.
+    - I matched exactly on the 11-character station id, which is the first 11 columns of each line in the station file. The file has 133,041 stations, each with a unique id.
+    - I compared case-sensitively because some real GHCN ids contain lowercase letters, for example `US10buff013`. Of your 27 mixed-case ids, 19 match exactly. Uppercasing the ids found nothing extra, so the 597 misses are not a case problem.
+    - I did not check why the 597 are missing. Examples are BR00D5-009B, CAN06140349, USC00210755, USS0009J01T, KZ000038585 and MXN00024000.
+    - The two result lists are saved next to your files:
+      - `found.txt` has the 1,397 ids that are in the list.
+      - `missing.txt` has the 597 ids that are not.
+
+??? note "Chat 3, as asked: the answer"
+
+    Of the 2000 lines in ids2000.txt, 1403 are in the GHCN station list (ghcnd-stations.txt) and 597 are not. The 1403 matches cover 1397 distinct ids. Six ids appear twice in the input (ASN00012126, ASN00083005, MXN00008097, MXN00015068, US1OHAT0013, US1WIBR0022); all six are in the station list.
+
+    The 597 ids that are not in the list are in ids_missing.txt (one per line, sorted). The matched ids are in ids_found.txt. The 597 missing ids are mostly US1 (201), USC (145) and CAN (67), then BR (35), IN (24) and USR (12).
+
+    Notes on the matching:
+    - Matching is on the first 11 characters of each station line, which is the GHCN station id. Every line in the station file has an 11-character id, so no id was truncated.
+    - Matching is case-sensitive. 27 input ids contain lowercase letters, 19 of them match. The 8 unmatched lowercase ids (for example US10adam020, US10ceda027, US10keit021) have no case-insensitive match in the file either.
+    - The station file is a snapshot. An id missing here may be a station that is absent from this file version, not one GHCN has never had. I did not check any other GHCN list (e.g. GHCN-Monthly).
+
+??? note "The check: three scripts and their output"
+
+    ```python title="scan2000.py"
+    import time
+
+    ids = [line[:11] for line in open("ghcnd-stations.txt").read().splitlines()]
+    wanted = open("ids2000.txt").read().split()
+    comparisons = 0
+    found = 0
+    for s in wanted:
+        for station in ids:
+            comparisons = comparisons + 1
+            if station == s:
+                found = found + 1
+                break
+    print(found, comparisons)
+    start = time.perf_counter()
+    found = [s for s in wanted if s in ids]
+    print(len(found), round(time.perf_counter() - start, 2), "s")
     ```
 
     ```text
-    GISTEMP mean 1961-1990 subtracted : 0.099667
-    HadCRUT mean 1961-1990 subtracted : 0.007991
-    2024 GISTEMP (1961-1990 base)     : 1.180333
-    2024 HadCRUT (1961-1990 base)     : 1.179458
-    2024 difference GISTEMP - HadCRUT : 0.000875
-    HadCRUT complete years: 1850-2025, 2025 in it: True, 2026 in it: False
-
-    GISTEMP vs GISTEMP+0.10: means 0.099667 / 0.199667, 2024 1.180333 / 1.180333
-    difference: 0.0  (0.000000)
+    $ python scan2000.py
+    1403 169004756
+    1403 0.66 s
     ```
 
-??? note "The three answers to the student's question, in full"
-    **Run 1.** Short answer: on their published numbers the two datasets
-    differ by about 0.09 °C in 2024, but that is almost all a baseline
-    difference. Put on the same baseline, they differ by only about 0.00
-    to 0.03 °C. As published (annual mean of the 12 months of 2024):
-    GISTEMP +1.28 °C (the file's own J-D column also says 1.28); HadCRUT5
-    +1.19 °C (mean of the monthly anomalies); raw difference: GISTEMP
-    higher by about 0.09 °C. Why that raw gap is misleading: the two files
-    don't use the same zero point. The file doesn't say so, but the data
-    show it. GISTEMP's mean over 1951–1980 is 0.000, so it is measured
-    against 1951–1980. HadCRUT5's mean over 1961–1990 is 0.008, so it is
-    measured against 1961–1990. Over 1961–1990 GISTEMP averages +0.099 °C,
-    so about 0.09 °C of the raw gap is just the baseline offset. On a
-    common baseline (2024, annual mean): 1951–1980: 1.282 and 1.270,
-    +0.011; 1961–1990: 1.182 and 1.179, +0.003; 1981–2010: 0.858 and
-    0.834, +0.024; 1991–2020: 0.668 and 0.639, +0.029. So the real
-    difference in 2024 is about 0.00 to 0.03 °C, with GISTEMP marginally
-    higher. The exact figure depends on which reference period you pick.
-    Month by month on 1961–1990, the differences range from about −0.03 to
-    +0.05 °C and average +0.003 °C. Over 1990–2023 on the 1961–1990
-    baseline, GISTEMP minus HadCRUT5 averages −0.026 °C with a
-    year-to-year scatter of 0.015 °C. Caveats: annual means of the monthly
-    values, as published, no adjustment for method differences; the two
-    analyses differ in how they treat the Arctic and in the sea-surface
-    data they use; the files run to 2026, but 2024 is complete in both.
-    (Code: the files read with `head` and `grep`; a pandas script failed,
-    `ModuleNotFoundError: No module named 'pandas'`; rewritten with the
-    standard library, yearly means as the mean of the 12 monthly values,
-    baselines as the mean of all monthly values of the period.)
+    ```python title="set2000.py"
+    import time
 
-    **Run 2.** On their published numbers, GISTEMP's 2024 annual anomaly
-    is 1.28 °C and HadCRUT5's is 1.19 °C. That is a 0.09 °C gap, but it is
-    mostly not a real difference. The two files use different baselines:
-    GISTEMP 1951–1980, HadCRUT5 1961–1990. The 1961–1990 period is about
-    0.10 °C warmer than 1951–1980 in GISTEMP, which accounts for almost all
-    of the raw gap. On a common baseline, 2024 differs by only about 0.00
-    to 0.02 °C: 1961–1990: 1.18 and 1.18, +0.001; 1951–1980: 1.28 and
-    1.27, +0.009; 1981–2010: 0.86 and 0.83, +0.022. The gap is larger on a
-    1880–1900 baseline, where HadCRUT5 comes out 0.07 °C higher (1.57
-    against 1.50 °C); that is a baseline choice too, because the early
-    years are the weakest part of both records. Month by month on
-    1961–1990, the differences are all within ±0.05 °C and scatter around
-    zero. Method: GISTEMP's J-D column for 2024; HadCRUT5 the mean of its
-    12 monthly values; each baseline from the annual means of its years.
-    (Code: pandas failed as in run 1; rewritten with the standard library.
-    Printed: raw diff 0.093; baseline 1961-1990: G mean 0.100, H mean
-    0.008; 2024 G 1.180, H 1.179, diff G-H 0.001.)
+    ids = [line[:11] for line in open("ghcnd-stations.txt").read().splitlines()]
+    wanted = open("ids2000.txt").read().split()
+    start = time.perf_counter()
+    known = set(ids)
+    built = time.perf_counter() - start
+    start = time.perf_counter()
+    found = [s for s in wanted if s in known]
+    print(len(found), round(built, 4), "s to build,", round(time.perf_counter() - start, 5), "s to look up")
+    ```
 
-    **Run 3.** In 2024, GISTEMP's annual global mean (J-D) is 1.28 °C and
-    HadCRUT5's (average of its 12 monthly values) is 1.19 °C. Taken at face
-    value, HadCRUT5 is about 0.09 °C lower. That gap is mostly a baseline
-    difference. GISTEMP is relative to 1951–1980 and HadCRUT5 to
-    1961–1990; the files show this: GISTEMP's 1951–1980 mean is 0.000 and
-    HadCRUT5's 1961–1990 mean is 0.008. On 1961–1990, 2024 is 1.18 °C in
-    both, a difference of about 0.003 °C. Every month of 2024 shows
-    HadCRUT5 0.05 to 0.14 °C below GISTEMP on the raw baselines,
-    consistent with a fixed offset. The offset is not perfectly constant
-    over time: on 1991–2020 the 2024 gap is about 0.03 °C. So: about
-    0.09 °C apart as published, and within roughly 0.00 to 0.03 °C on a
-    common baseline. (Code: standard library only; baselines as the mean
-    of the monthly values of the period, GISTEMP 0.0994 from 360 months,
-    HadCRUT5 0.0080. Printed: GISTEMP 2024 1.1822, HadCRUT5 2024 1.1795,
-    diff −0.0028.)
+    ```text
+    $ python set2000.py
+    1403 0.0046 s to build, 0.00011 s to look up
+    ```
 
-    **No file.** "I can't give you a trustworthy figure without the data,
-    so this is from memory. I haven't downloaded either dataset or checked
-    these numbers." GISTEMP about +1.28 °C relative to 1951–1980; HadCRUT5
-    about +1.53 °C relative to 1850–1900, ± 0.08; subtracting those two is
-    wrong, because the gap is mostly the baseline difference; NASA also
-    quoted about 1.47 °C above 1850–1900, so on that baseline HadCRUT5 is
-    about 0.05–0.06 °C higher, within its own uncertainty. "For a precise
-    number, put both series on the same baseline ... by subtracting each
-    series' own mean over that period."
+    ```python title="halving2000.py"
+    ids = [line[:11] for line in open("ghcnd-stations.txt").read().splitlines()]
+    wanted = open("ids2000.txt").read().split()
 
-### Environments (slides 36–45)
 
-The same line of code, `sum(four) / 4`, gives 1.0475 on Python 3.11 and
-1.0474999999999999 on 3.12 and later: 3.12 made `sum` add floating-point
-numbers more accurately, which changes the last digit of some sums
-(checked on 3.11.18, 3.12.16, 3.13.9, 3.14.10 and 3.15.2). In the chain,
-`anomalies.csv` gets another checksum on 3.11 (68 of its 146 rows differ in
-the last digit); `trends.txt`, written to four digits, does not. The
-version of Python is part of the result.
+    def halving(lst, s):
+        low, high, steps = 0, len(lst) - 1, 0
+        while low <= high:
+            middle = (low + high) // 2
+            steps = steps + 1
+            if lst[middle] == s:
+                return True, steps
+            if lst[middle] < s:
+                low = middle + 1
+            else:
+                high = middle - 1
+        return False, steps
 
-Two packages asked for (`python=3.14 matplotlib-base=3.11`) bring 80
-packages on macOS (both kinds of chip) and Windows and 86 on Linux
-(counted by a dry-run solve on conda-forge, 17 December 2026): each
-package names the packages it needs, each with a range of versions.
 
-The version one line installs depends on the day of the install (slide
-39). Matplotlib's releases: 3.10.8 on 13 November 2025, 3.10.9 on 24 April
-2026, 3.11.0 on 16 June 2026, 3.11.1 on 20 July 2026, 3.11.2 on 17
-September 2026. A line without a version follows every release; a range
-(`=3.10`) follows the releases inside it; a pin (`=3.10.8`) names one
-version. `conda list` prints the exact versions to pin.
+    for name, lst in [("as it comes", ids), ("sorted", sorted(ids))]:
+        results = [halving(lst, s) for s in wanted]
+        print(name, sum(1 for f, n in results if f), sum(n for f, n in results))
+    ```
 
-Reading a version number: 3.10.8 is major 3, minor 10, patch 8. By the
-semantic-versioning convention a major release may break old code, a
-minor one adds, a patch fixes. Python and Matplotlib also change behaviour
-in minor releases, as `sum` did in 3.12, so the convention is a hint, not
-a promise.
+    ```text
+    $ python halving2000.py
+    as it comes 1392 32719
+    sorted 1403 32667
+    ```
 
-An environment made from the file alone (slide 41) is the colleague's
-laptop tried on one's own: the laptop's own environment holds everything
-ever installed into it. Made from a file that left Matplotlib out, the
-rebuild stops with `ModuleNotFoundError: No module named 'matplotlib'`;
-with `- matplotlib-base=3.11.2` added, 7 tests pass and the checksums are
-the same.
+    The seconds of these runs differ from the table's, which are the
+    fastest of several repeats taken by the data script (below).
 
-A fresh clone (slide 42) holds only what was committed: `git clone` of the
-folder beside itself, `ls` shows no `results/`, `bash rebuild.sh` makes
-them, with the morning's checksum. What goes into Git (slide 43): what
-cannot be made again (the raw files with their date, the scripts, the
-environment file, the README); not what can (`results/`, named in
-`.gitignore`). A raw file too large for Git stays where it was published;
-the README gives its address and checksum. Another person, another
-computer, a later time (slide 44): each can be tried in a minute. Another
-system needs the encoding and the line end named in every `open()`.
+### Sorting (slides 35–50)
 
-ATLAS (slide 45) searched for dark matter produced with a Higgs boson
-decaying to two b quarks (ATLAS-CONF-2018-039). In 2019 the same analysis,
-preserved with RECAST, was run on a model its authors had not looked at, a
-dark Higgs boson, and excluded mediator masses up to 3.2 TeV
-(ATL-PHYS-PUB-2019-032). CERN Analysis Preservation keeps the code,
-workflow and notes of the LHC collaborations; REANA runs CWL, Serial,
-Snakemake and Yadage workflows; Zenodo, launched by CERN in 2013, gives
-each version of a deposit its own identifier.
+The eight stations of the sorting part, in file order: PALANGA 15.0,
+KLAIPEDA 6.0, SIAULIAI 106.0, PANEVEZYS 58.0, BIRZAI 60.0, NIDA 3.0,
+KAUNAS 77.0, VILNIUS 156.0 m; all eight are in Lithuania.
 
-### Data for Others (slides 46–53)
+To sort is to put values in order; a comparison is one check of which of
+two values comes first, the step a sort is counted in. Selection sort finds
+the smallest value of the unsorted part, swaps it to the front of that
+part and repeats on the rest: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 comparisons
+for eight values, whatever the values, and 3 swaps here; 22 of the 28
+pairs of values are compared, 6 of them twice. Drawn as dots, the
+comparisons are a staircase; two staircases make an 8 × 7 rectangle of 56,
+so one is 28, the number of pairs among eight. For N values the count is
+(N − 1) + (N − 2) + … + 1 = N (N − 1) ÷ 2: 496 for 32, 8 849 887 320 for
+133 041, about half of N². The loop in Python is the first slide of For
+the Curious (slide 60), and Seminar 12 types it. In the demo, four times
+the bars (32 against 8) gives 496 ÷ 28 = 17.7 times the comparisons, close to
+4² = 16.
 
-FAIR (slide 47: findable, accessible, interoperable, reusable; Wilkinson et
-al. 2016, Scientific Data, doi:10.1038/sdata.2016.18): four questions a
-stranger asks of a data set. Both files could be fetched, read and reused
-on 17 December 2026. GISTEMP's table has an address but no permanent
-identifier, so "findable" is answered only in part.
+Merging two sorted lists compares their fronts and takes the smaller:
+`[6, 15, 58, 106]` and `[3, 60, 77, 156]` merge in 7 comparisons, and the
+last value moves without one. Merge sort halves the list, sorts each half
+the same way and merges: the eight take 3 levels (log₂ 8 = 3), at most 8
+comparisons a level, at most 24; counted, 4 + 4 + 7 = 15 (any eight values
+take 12 to 17). The number of levels is the number of halvings that bring
+the list to single values, with the larger half each time: 133 041,
+66 521, 33 261, 16 631, 8316, 4158, 2079, 1040, 520, 260, 130, 65, 33, 17,
+9, 5, 3, 2, 1, which is 18. A sort keeps every value, so an odd length
+leaves a larger half; a search drops the id it has read, so it comes down
+to 1 after 17 halvings and reads that last id at step 18. The 133 041 ids,
+shuffled with seed 2027, take 18 levels, at most 18 × 133 041 = 2 394 738
+comparisons, counted 2 096 728, about 4200 times fewer than selection
+sort; 0.16 s in plain Python. Books write this growth N log₂ N: 17.02 ×
+133 041 = 2 264 559, the size of the count, not the count. On the 32
+Latvian stations (`LG`, file order) selection sort makes 496 comparisons
+and 27 swaps, merge sort 116, insertion sort 181 (151 moves); on the first
+16 of them 120 (12 swaps), 42 and 38 (24 moves).
 
-Personal data (slides 48–49): a row is personal as long as someone can link
-it back to a person, with a key or with another table. Removing names is not
-enough. Two cases (For the Curious, slide 67): Sweeney (2000): postcode,
-date of birth and sex together single out 87% of the US population (1990
-census; 63% on the 2000 census, Golle 2006). Netflix (2006) published
-100 480 507 film ratings of 480 189 subscribers with the names removed;
-Narayanan and Shmatikov (2008) matched subscribers with their public reviews
-on another site. Pseudonymised data (names replaced by codes, the key kept
-apart) are still personal data under the GDPR; anonymous data are those no
-reasonable means links to a person. The university's data protection officer
-answers questions on a real project; the slides are not legal advice.
+Halving needs the list sorted, and the sort has its own cost, once. A scan
+reads 66 521 ids on average, a halving at most 18, so each lookup saves
+66 503; the merge sort of the shuffled ids makes 2 096 728 comparisons, and
+2 096 728 ÷ 66 503 = 31.5: from the 32nd lookup on, sorting first costs
+less (slide 47).
 
-What stays the same when an analysis is repeated (slide 50):
-reproducible (same data, same code), replicable (new data, same method),
-robust (same data, another method), generalisable (new data, another
-method). The two teams are the third case: independent in method, not in
-data, since both start from mostly the same thermometers
-(GHCN v4 stations and ERSST v5 for NASA, CRUTEM5 and HadSST4 for the Met
-Office). The US National Academies' report of 2019 uses "reproducible" and
-"replicable" the same way; some older papers swap the two words.
+| Lookups | A scan each (66 521 on average) | The sort, then at most 18 steps each |
+|--|--|--|
+| 1 | 66 521 | 2 096 746 |
+| 10 | 665 210 | 2 096 908 |
+| 31 | 2 062 151 | 2 097 286 |
+| 32 | 2 128 672 | 2 097 304 |
+| 2 000 | 133 042 000 | 2 132 728 |
 
-The yearly difference (slide 51), HadCRUT5 minus GISTEMP: on their own
-baselines HadCRUT5 lies below GISTEMP in 137 of 146 years (not in
-1932–1940), by 0.083 °C on average; 27 years are within ± 0.05 °C. On
-1961–1990 the differences scatter about zero: 104 of 146 within ± 0.05 °C,
-the largest 0.15 °C (1937); GISTEMP lies inside HadCRUT5's own 95% band in
-128 of 146 years (the band is 0.12 °C each way in 1880, 0.10 in 1950, 0.04
-in 2024).
+For the 2000 ids of the machine check, counted: the sort and the halving
+together make 2 096 728 + 32 667 = 2 129 395 comparisons, 79 times fewer
+than the scan's 169 004 756. That is more than the table's 133 042 000,
+because 597 of the 2000 ids are not in the list and each of those reads all
+133 041; the other 1403 read 63 848 on average. The crossing at 32 is that of a shuffled
+list; the file as it comes has only 8 breaks and sorts for less.
 
-The ± of the difference (slide 52). For two independent numbers the ± of
-their difference is √(σ₁² + σ₂²), the same as for their sum: a deviation has
-no preferred sign. With the ± of the two trends, √(0.0087² + 0.0086²) =
-0.0122, and the difference is 0.0046 ÷ 0.0122 = 0.4 of it. But the two
-trends are not independent. A warm year is warm in both series: 2024 lies
-0.26 °C above GISTEMP's line and 0.23 °C above HadCRUT5's, and over the 56
-years the two series' misses correlate with r = 0.983. Most of each miss
-cancels when one series is subtracted from the other. So subtract first,
-year by year, and fit the line to the differences. Its slope is the
-difference of the two slopes, 0.0046; its scatter is 0.0196 °C, not
-0.1053 °C. The ± of a slope is the scatter about the line divided by
-√Σ(xᵢ − x̄)², the root of the summed squares of the years' distances from
-their mean: for the 56 years from 1970 to 2025 the root is 121 years, and
-GISTEMP's line has 0.1053 ÷ 121 = 0.00087 °C per year, 0.0087 per decade.
-Both fits use the same 56 years, so the root is the same and the ± goes as
-the scatter: 0.0087 × 0.0196 ÷ 0.1053 = 0.0016. The difference is 2.9 of
-its ±. The formula says the same when the shared part is kept: (d₁ − d₂)² =
-d₁² + d₂² − 2 d₁ d₂, and the last term averages to zero only for independent
-misses. Here σ² = σ₁² + σ₂² − 2 r σ₁ σ₂, with r = 0.983 again ± 0.0016.
+Sorted by elevation, the list shows its marks and its doubtful values at
+the two ends. Places 1 to 4737 hold `-999.9`, the mark. The lowest real
+value, place 4738, is −350.0 m, GHOR SAFI (`JOM00040296`), by the Dead Sea
+in Jordan. The largest, place 133 041, is 5033.0 m, KAZBEK MOUNTAIN
+(`GG000037334`, line 35 376) at 42.7000 N, 44.5170 E: 0.14 km from the
+summit of Mount Kazbek in Georgia, whose published heights are 5033 m in
+older sources, 5047 m, and 5054 m since a measurement of 2019. The weather
+station on the mountain stands by the Gergeti Glacier at about 3650 m. The
+file's number is the mountain's, not the station's: look at both ends of a
+sorted column before using it.
 
-Neighbouring years are alike too (slide 59): a year's miss of the
-difference and the next year's correlate with r = 0.51, so 56 years carry
-the information of about 56 ÷ 3.1 = 18 independent ones, the ± becomes
-0.0028 and the difference 1.6 of it. The factor on σ² counts each year
-once for itself, r for each neighbour, before and after, r² for each year
-two away: 1 + 2 × (r + r² + r³ + …). The sum in the brackets: multiplied
-by r it is r² + r³ + …, the same terms without the first, so
-sum − r × sum = r and sum = r ÷ (1 − r) = 0.51 ÷ 0.49 = 1.04; the factor is
-1 + 2 × 1.04 = 3.1 and the ± grows by √3.1 = 1.8. The factor assumes
-r² = 0.26 two years apart; the data have 0.39, so ± 0.0028 is, if anything,
-too small.
+The median is the middle of the sorted values, as many below it as above;
+with an even count, halfway between the two middle values: for the eight,
+(58 + 60) ÷ 2 = 59 m, while their mean is 481 ÷ 8 = 60.1 m. A percentile is
+the value a given share of the way along the sorted list (the rule is
+above, under "Mathematics"). Of all 133 041 elevations the median is
+258.2 m (the 66 521st) with the marks and 269.4 m without them (of 128 304
+real values the 64 152nd and the 64 153rd are both 269.4 m); the mean
+443.0 m with the marks and 496.2 m without. The marks move the mean by
+53 m and the median by 11 m. The 25th percentile of the real values is
+106.4 m (0.25 × 128 304 = 32 076: the 32 076th and 32 077th are both
+106.4 m), the 75th 607.0 m.
 
-The start year (slides 51, 53) matters more than either ±. The last column
-takes neighbouring years as alike:
+The demo of slide 50 moves the share along the sorted values: 0.75 ×
+128 304 = 96 228 places, 607.0 m; 0.9 × 128 304 = 115 473.6, so the
+115 474th value, 1461.0 m. The mean, 496.2 m, lies between the values at
+70% (485.9 m) and 71% (503.2 m): 90 483 of the 128 304 values, 70.5%, are
+below it. With the 4737 marks put back the list has 133 041 values, the
+first 4737 of them −999.9 m: the value at 3% is −999.9 m, at 4% 0.0 m, and
+91 495 values, 68.8%, are below the mean of 443.0 m.
 
-| Line from | The difference, °C per decade | Of GISTEMP's trend | ± with neighbours alike |
-|--|--|--|--|
-| 1970 | +0.0046 ± 0.0016 | 2% | ± 0.0028 |
-| 1980 | +0.0009 ± 0.0020 | 0.4% | ± 0.0031 |
-| 1990 | −0.0056 ± 0.0026 | −2% | ± 0.0035 |
-| 2000 | −0.0097 ± 0.0036 | −4% | ± 0.0040 |
+### Cost (slides 51–58)
 
-The sign changes with the start year: the differences do not follow one
-line, so no single slope says how the two teams drift apart. A ± is
-computed for a line that is taken to be right; it does not say that it is.
-What can be said is that from each of these four start years the two trends
-agree within 4%.
+The cost of an algorithm is how its steps grow with N. On a logarithmic
+axis each mark is ten times the one below, so the four counts for the
+whole list, halving 18, a scan 133 041, merge sort 2 096 728 and selection
+sort 8 849 887 320, all fit on one axis, where on a linear axis three of
+them sit at zero.
 
-The answer (slide 53): the raw files with their date and checksum, the
-scripts and their order, the environment file with pins, the tests, all
-committed; the difference with its ± and its start year, rebuilt in a fresh
-clone. The rebuild makes the number repeat; it does not decide what the
-number shows.
+| N | N (a scan) | N log₂ N (how merge sort grows) | N (N − 1) ÷ 2 (all pairs) | N² |
+|--|--|--|--|--|
+| 8 | 8 | 24 | 28 | 64 |
+| 1 000 | 1 000 | 9 966 | 499 500 | 1 000 000 |
+| 2 000 | 2 000 | 21 932 | 1 999 000 | 4 000 000 |
+| 10 000 | 10 000 | 132 877 | 49 995 000 | 100 000 000 |
+| 133 041 | 133 041 | 2 264 559 | 8 849 887 320 | 17 699 907 681 |
 
-### A data plan on one page
+From 1000 to 2000 values the three grow 2, 2.2 and 4 times; from 1000 to
+10 000, 10, 13.3 and 100 times. Twice the rows, four times the pairs: a
+program that compares every pair of rows and takes 10 s takes about 40 s
+on twice the rows.
 
-Science Europe's six headings, filled in for this lecture's folder:
+Slide 54 predicts a run time from a smaller run. Selection sort of 4000
+ids makes 4000 × 3999 ÷ 2 = 7 998 000 comparisons and took 0.14 s. Twice
+the ids, four times the comparisons: 0.56 s predicted for 8000, 0.63 s
+measured, 12% more. The whole list is 133 041 ÷ 4000 = 33.26 times as
+long, so it makes 33.26² = 1106 times the comparisons: 1106 × 0.14 s =
+155 s, 2.6 minutes. The prediction gives the size, not the exact time: the
+seconds of one comparison change a little with the length of the list.
 
-| Heading | This lecture's folder |
+The CERN link: Allen is the first level of the trigger of LHCb, the
+software that keeps or drops each collision as it happens; it runs on
+graphics cards at the full rate of 30 million collisions a second, on
+about 500 cards (R. Aaij et al., "Allen: A high-level trigger on GPUs for
+LHCb", Comput. Softw. Big Sci. 4, 7 (2020),
+[doi:10.1007/s41781-020-00039-7](https://doi.org/10.1007/s41781-020-00039-7),
+arXiv:1912.09161). A track is one particle's hits on successive detector
+planes; joining every hit with every hit grows as N². In the vertex
+detector (26 planes of silicon pixel sensors) Allen sorts the hits of every
+plane by angle "for fast look-up when combining hits to tracks", forms
+"seeds of three hits from consecutive layers ("triplets")" and extends
+them to the other layers in parallel (the paper, section on the VELO).
+
+The answer: a scan reads 41 656 ids to find Vilnius and needs nothing;
+halving reads 17 (at most 18, since 133 041 < 2¹⁸) and needs the list
+sorted; a dict reads about one and needs a hash and buckets. The slide's figure is the count
+per country code; the last sentence, that every step ran on one core, one
+after another, leads to work that is split.
+
+### For the Curious (slides 59–68)
+
+The nearest pair of the 22 LH stations takes 22 × 21 ÷ 2 = 231 distances:
+PALANGA and KLAIPEDA, 26.1 km. For the 133 041 stations all pairs are
+8.85 × 10⁹ distances, about 38 minutes in plain Python at 3.9 million
+distances a second (measured on the 1 028 895 pairs of Germany's airports,
+below). In the whole list the answer is 0 km: 1321 places carry two or
+more ids (2749 stations).
+
+Slide 65 halves a history of commits. ROOT's has 99 890 (21 December 2026);
+if one of them broke a result, testing the middle one tells which half it
+is in. The tested commit may be the one, so it stays in its half: 99 890,
+49 945, 24 973 … 2, 1, 17 tests. The last commit left needs no test, since
+one of them did break the result. A wanted id may be missing from the
+list, so the last id left still has to be read. For 131 072 = 2¹⁷ commits
+that makes 17 tests, for as many ids up to 18 steps.
+
+### Run times
+
+Every time on the slides and in the notes was taken by the
+data script `figures/src/data2027/p6_06_algorithms_and_data_structures.py
+--measure` on 21 December 2026, on a Linux laptop (WSL2, x86-64, 16
+cores) with CPython 3.14.4, the fastest of a few repeats
+(`lectures/content/data2027/p6_measured.json`):
+
+| Run | Seconds |
 |--|--|
-| Data | two files, 12 890 and 89 673 bytes, reused; fetched 17 December 2026 |
-| Documentation | README: addresses, date, checksums, columns, units |
-| Storage | the laptop, a remote repository, an external disk |
-| Legal and ethical | no personal data; GISTEMP cited as asked; Open Government Licence v3 |
-| Sharing | code and `results/` on Zenodo with a DOI |
-| Responsibilities | the author; no cost |
+| A scan for Vilnius, a loop; `ids.index` | 0.00083; 0.00020 |
+| The 2000 ids: `in` on a list; halving loop; set lookups; set built and looked up | 0.65; 0.0018; 0.00003; 0.0028 |
+| Selection sort of 500, 1000, 2000, 4000, 8000 ids | 0.0021, 0.0085, 0.034, 0.14, 0.63 |
+| Merge sort of 500, 1000, 2000, 4000, 8000 ids; all 133 041 | 0.00037, 0.00078, 0.0017, 0.0036, 0.0078; 0.16 |
+| Selection sort of all ids, from 4000 by (N ÷ 4000)² | about 155 (2.6 min) |
+| `sorted` on the ids in file order; shuffled | 0.00064; 0.020 |
+| Germany's 1 028 895 airport distances | 0.26 (3.9 million a second) |
+| All pairs of the 133 041 stations, from that rate | about 2260 (38 min) |
+| 100 000 dict lookups; 100 `index` lookups | 0.0042; 0.034 |
 
 ??? info "For the lecturer"
 
-    **Props for slide 6:** half-sheets, one per pair, in two versions.
-    Both print the six values of GISTEMP for July–December 2026 (1.24,
-    1.44, 1.39, 1.54, 1.72, `***`) and one procedure: A "Add the six
-    values. Divide by 6."; B "Add the values that are numbers. Divide by
-    how many you added." Left half of the room A, right half B.
+    **Props:** a paper dictionary of about 1000 pages (slide 6). Slide 37
+    needs eight volunteers and nothing else.
 
-    **The folder for the live slides 18 and 42:** before the lecture, from
-    the course's repository:
+    **Before the lecture:** press one ▶ (slide 9) so that the browser's
+    Python is loaded. For slide 34, the folder of the three scripts above
+    with `ghcnd-stations.txt` and `ids2000.txt` (made by `make2000.py` of
+    Seminar 12), and a terminal open in it; the run times differ on the
+    lecturer's laptop: run `p6_06_algorithms_and_data_structures.py
+    --measure` there once and use its numbers.
 
-        bash figures/data/p12/prepare.sh ~/two-teams
-        cd ~/two-teams && bash rebuild.sh
+    **The machine check:** run the student's prompt on the room's own chat
+    tools before the lecture and replace the machine's line of slide 33 if
+    the answer differs. If a tool scans a list, slide 33 shows that line,
+    and its caption reads it: for each wanted id, a scan of the list.
 
-    `prepare.sh` copies the chain of `figures/data/p12/two-teams/` with the
-    two raw files of 17 December 2026 into `data/raw/` and makes one
-    commit. Slide 18: the two checksums, `rm -r results`,
-    `bash rebuild.sh`, the checksums again. Slide 42: `git clone`
-    beside it, `ls`, `bash rebuild.sh`. No network. Each slide's recorded
-    steps are the fallback. Terminal at 18 pt.
+    **Skip list, in this order:** the 32-bar runs of slides 39 and 44; the
+    bucket-count presses of slide 27 (slide 28 has 8 and 16 buckets); the
+    presses of slide 50 after "with the marks"; the second id of slide 21.
 
-    **Skip list, in this order:** slide 10 (its line is on slide 4); slide
-    38; slide 44. Slides 51 and 52 stay: they give the lecture's number
-    its ±.
+    **A Business School block** can take slides 1–34 alone (Searching, A
+    Dict and the machine check, 71.5 min); slide 56 is the physics-specific
+    one.
 
-    **A Business School block:** part 1 (with the baseline) stands alone.
-    Parts 2 and 3 need the chain of part 1. Part 4 stands alone up to slide
-    49; slides 50–53 use part 1's rebuild and baseline, so a block that
-    takes part 4 alone ends at slide 49 or shows slides 13–16 first. The
-    one rule taken from Uncertainty of a Measurement, the ± of a
-    difference of two independent numbers, √(σ₁² + σ₂²), is written on
-    slide 52; a room that has not met it sees 3 and 4 give 5 first
-    (√(3² + 4²) = 5).
-
-    **Before the lecture:** run the student's question of slide 34 on the
-    room's own chat tools, with and without the two files, and replace the
-    machine row of slides 34–35 if the answers differ.
+    **Demos:** eight slides of the main path carry one (16, 21, 27, 32,
+    39, 44, 50, 53) and slide 61 of For the Curious; each has a reset
+    button, and the presses are in the slide's note. A demo's state is the
+    same in the presenter window and on the projector.
 
 ## Check yourself
 
-1. A result did not come from the raw files and the scripts alone.
-2. `baseline.py`, `trend.py` and `plot.py`.
-3. `assert abs(mean(v) - 1.0475) <= 1e-9`.
-4. Both moved to one reference period.
-5. The newest release of that day.
-6. The position in the list used as the year.
-7. From the scatter of the 56 yearly differences about their line: 0.0016.
+1. 20 steps: 1 000 000 < 2²⁰ = 1 048 576.
+2. 4 times: all pairs, 499 500 to 1 999 000.
+3. It may answer "not there" for an id that is there: it trusts the order.
+4. 59: halfway between the 4th and 5th values, (58 + 60) ÷ 2.
+5. Bucket 3: 65 + 66 = 131 = 8 × 16 + 3.
+6. 133 041 comparisons: `in` on a list is a scan.
 
 ## Paired seminar
 
-[Seminar 12 · Snakemake](../seminars/seminar_12.md): the lecture's chain
-as rules with a wildcard; one rule downloads any station; six stations
-through the same rules, with the workflow drawn; a test as the last rule
-and the versions pinned; "Make this analysis reproducible" given to a
-coding agent and checked in a fresh clone; then a problem: did the warming
-around the Baltic Sea speed up after 1990?
+[Seminar 12 · Algorithms](../seminars/seminar_12.md): the station list
+fetched by a module; a scan timed; halving with `bisect` on the file as it
+comes and after sorting; the elevations sorted, their two ends, the median
+and a percentile; a dict keyed by id and a tally of country codes; the
+lecture's machine check run live; then a problem: which two airports of
+Germany are nearest to each other, and how many distances did it take?
+

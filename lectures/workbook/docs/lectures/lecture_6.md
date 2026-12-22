@@ -1,98 +1,127 @@
-# 6: Algorithms and Data Structures
+# 6: Data Visualisation
 
-How many steps does it take to find one station among 133 041, and why so
-few? The lecture answers on one file: GHCN-Daily's station list, one line
-per weather station. Vilnius, `LH000026730`, is line 41 656. Read from the
-top, a program reads 41 656 ids to reach it; halving the sorted list reads
-17; a dict computes its place from the key and reads about one. The
-lecture counts the steps of each: a scan, halving and a hash; then the
-comparisons of two sorts, selection sort (28 for eight values, 8.85 × 10⁹
-for the whole list) and merge sort (15, and 2 096 728); then how those
-counts grow with the length of the list.
+What does the mean of a column leave out that a figure shows? The lecture
+answers on one column of one file: the daily maximum temperature of the
+Vilnius station, NOAA's GHCN-Daily record, 42 439 values from 1900 to
+2025. Their mean is 10.4 °C, and a histogram in bins of 1 °C shows that
+almost no day is like that: one peak at 1–2 °C (2016 days), one at
+20–21 °C (1490 days), and the mean in the dip between them (997 days).
+The lecture builds the histogram from its bins; then the parts of a
+figure (an expected count, an error bar on a count, a pull, axes, labels,
+a legend, a logarithmic axis); then which visual channel and which chart
+suit which comparison; then six figures whose marks do not follow their
+numbers, each beside its honest version.
 
-The slides are schematic: code with its output, figures, demos, a formula
-with its numbers. The section **Lecture notes** below says in full
-sentences what the slides leave to the spoken word.
+The slides are schematic: figures, demos, a formula with its numbers. The
+section **Lecture notes** below says in full sentences what the slides
+leave to the spoken word.
 
-**Uses:** [Information and Data](lecture_1.md) (character codes, 2^k);
-[Inside a Computer](lecture_2.md) (memory cells, the logarithmic axis);
-[The Command Line](lecture_3.md) (a checksum; a tally by key; the
-remainder); [Python and Environments](lecture_4.md) (a list, a loop,
-counting from 0, `count = count + 1`).
-**Used later in:** [Data Visualisation](lecture_7.md) (counts in bins);
-Describing Data and Probability (the median, percentiles); From a Laptop
-to the Grid (run time on many machines); Machine Learning (pairs of
-words).
+**Uses:** [Information and Data](lecture_1.md) (a table with units);
+[The Command Line](lecture_3.md) (counting by key); [Python and
+Environments](lecture_4.md) (a loop, a list); [Inside a
+Computer](lecture_2.md) (the logarithmic axis). A dict, the median, a
+percentile and the square root are explained here from their first number.
+**Used later in:** [Describing Data and Probability](lecture_7.md) (the
+shape of a distribution; quartiles and the box plot again); [Uncertainty
+of a Measurement](lecture_8.md) (the error bar); [Fitting by Gradient
+Descent](lecture_9.md) (points against a prediction, the pull); A Signal
+on a Background (a count per bin with its bar); Algorithms and Data
+Structures (a dict of counts; the median and a percentile).
 
 ## What the lecture covers
 
-1. **The data and the question** (slides 1–4): the station list of
-   GHCN-Daily; Vilnius among 133 041 stations.
-2. **Searching** (slides 5–22): what an algorithm is; the largest number,
-   step by step; a list as numbered cells; a loop with a counter; a scan
-   and its steps for N ids; how two ids compare; halving on the 22 LH
-   stations, in Python, and on the whole list (demo); log₂ N and the most
-   steps halving needs; the file out of order (demo) and the check of the
-   order.
-3. **A dict** (slides 23–34): a `dict`; a hash as arithmetic on codes;
-   sixteen buckets; lookups (demo) and the comparisons in a bucket; list,
-   sorted list and dict compared; a tally per country code (demo); the
-   machine check.
-4. **Sorting** (slides 35–50): eight stations; eight volunteers sorted by
-   height (with the room); selection sort, its demo and its triangle of
-   comparisons; merging; merge sort, its demo and its count; many lookups,
-   with the sort counted; the two ends of the sorted elevations; the median and a percentile
-   (demo).
-5. **Cost** (slides 51–58): the logarithmic axis; N, N log₂ N and all
-   pairs (demo); a run time predicted from a smaller run; track finding at
-   LHCb; the answer; the recap.
-6. **For the Curious** (59–68), with the nearest pair of stations;
-   **Check Yourself** (69–75); Glossary.
+1. **The data and the question** (slides 1–5): the daily maxima of
+   Vilnius, their histogram in bins of 1 °C, every value at its date.
+2. **A histogram** (slides 6–17): a bin; the 26 maxima of July 2025
+   walk into their bins (demo); the same tally in Python; reading one bar;
+   the bin width from 10 °C to 0.05 °C (demo); the comb at the file's
+   step; bins of 1 °C and of 2 °C; density.
+3. **The parts of a figure** (slides 18–35): 1500 days drawn at random;
+   the expected count; the count of one bin in 200 draws (demo); the spread
+   of the counts in four bins; an error bar on a count; three bin widths
+   with their error bars; a pull; the parts of a figure assembled; axis
+   labels; a name at each line; label size; the logarithmic axis; a figure
+   of LHCb; the machine check.
+4. **Channels and charts** (slides 36–54): the visual channels and how
+   exactly each is read; circle area and radius; a bubble chart of 142
+   countries (demo); palettes; weekly means in four palettes (demo);
+   red–green colour-vision deficiency; Maunga Whau as a surface and a map
+   (demo); which chart for which comparison; bars or dots; sorted dots;
+   median and quartiles of 26 sorted values; the box plot; what it hides;
+   r, counted and then read from scatter plots; Anscombe's four tables; a
+   time series.
+5. **Misleading and honest** (slides 55–64): an axis from 88 and from zero
+   (with the room); the lie factor; circles sized by radius; a running
+   total; a count from years with days missing; a line through a gap; the
+   answer; the recap.
+6. **For the Curious** (65–80), **Check Yourself** (81–87), Glossary.
 
-Five **Quick Check** slides (12, 20, 29, 46, 55) state a task; the answer
-appears on a click.
+Six **Quick Check** slides (11, 14, 24, 32, 54, 62) state a task; the
+answer appears on a click.
 
 ## Mathematics used for the first time
 
+Each notion enters as a picture, a sentence, the deck's number pushed
+through, and a check. No new symbol: square root, density, expected
+count, pull and lie factor are words; ± and r are read.
+
 | Notion | Slides | The number |
 |--|--|--|
-| *N*, how many values | 11 | a scan: at most N = 133 041 steps, on average (1 + N) ÷ 2 = 66 521 |
-| log₂ *N*, the number of halvings | 16–18 | log₂ 12 = 3.58; log₂ 133 041 = 17.02 |
-| 2^k > *N*: k steps of halving are enough | 19 | 133 041 < 2¹⁸ = 262 144: 18 at most; 17 to Vilnius |
-| 1 + (others in the bucket) ÷ 2, the comparisons of a lookup | 28 | 22 ids in 16 buckets: 1.7 (counted 1.8); 133 041 in 262 144: 1.25 (counted 1.25) |
-| the pairs among N, N (N − 1) ÷ 2 | 40–41 | 8 × 7 ÷ 2 = 28; 133 041 × 133 040 ÷ 2 = 8 849 887 320 |
-| ≤, "at most"; levels × N, the bound of merge sort | 45 | 3 × 8 = 24 (counted 15); 18 × 133 041 = 2 394 738 (counted 2 096 728) |
-| the sort shared by many lookups | 47 | 2 096 728 ÷ (66 521 − 18) = 31.5: cheaper from the 32nd lookup on |
-| a run time predicted by N² | 54 | 33.26² = 1106; 1106 × 0.14 s = 155 s = 2.6 min |
-| the median and a percentile | 49–50 | (58 + 60) ÷ 2 = 59 m; 0.25 × 128 304 = 32 076 places: 106.4 m |
+| a bin, a value on an edge to its right | 7–10 | 21.8 °C to the bin 21–22 °C; 2016 days at 1–2 °C |
+| the bin width against the file's step | 12–14 | 0.05 °C: 21 values, 41 bins, 20 empty; ten default bins: 6.24 °C |
+| share and density | 15–17 | 2016 ÷ 42 439 = 0.0475 per °C; 3873 ÷ 42 439 ÷ 2 °C = 0.0456 per °C |
+| the expected count | 20 | 2016 ÷ 42 439 × 1500 = 71.3 days |
+| the square root in words: the spread of a count | 22 | 71.3 ÷ 4.0 ≈ 18; 8.5 ÷ 2.0 = 4.25; 4.25 × 4.25 ≈ 18 |
+| an error bar on a count | 23–25 | 69 ± 8.3 (8.3 × 8.3 ≈ 69); 133 of 200 bars reach 71.3 |
+| a pull | 26 | (67 − 52.7) ÷ 8.2 = +1.7 bars; 26 of 37 bins within one bar |
+| circle area, radius × radius | 39 | radius 1.41: 6.24 ≈ 2 × 3.14 |
+| median, percentile, quartiles | 48 | 26 values: 25.35 °C; the 7th and 20th: 23.0 and 26.4 °C |
+| the box plot | 48–49 | July 2025: whiskers 20.2 and 28.2 °C; all days: quartiles 1.7 and 19.4 °C |
+| r, counted, then read | 51–52 | same side 1356, opposite 93: 0.96; also 0.92, 0.09, −0.26; Anscombe's 0.82 four times |
+| the lie factor | 57 | 3.5 ÷ 0.078 = 45; from zero 1.0 |
 
-**The course's rule for a percentile**, used by every data script of the
-course: share × N places along the sorted values; a whole number: halfway
-between that value and the next; otherwise the next value up. For the
-eight elevations, 0.25 × 8 = 2 places: halfway between the 2nd and the 3rd,
-(6 + 15) ÷ 2 = 10.5 m. Libraries interpolate differently on few values
-(Python's `statistics.quantiles` gives 8.25 m by its default rule,
-"exclusive", and 12.75 m by "inclusive"); on the 128 304 real elevations
-every rule gives the same 106.4 m and 607.0 m.
+**The course's rule for a percentile**: share × N places along the sorted
+values; a whole number: halfway between that value and the next;
+otherwise the next value up. For the 26 maxima of July 2025: 0.5 × 26 =
+13 places, so halfway between the 13th and the 14th value, 25.35 °C; 0.25
+× 26 = 6.5, the 7th, 23.0 °C; 0.75 × 26 = 19.5, the 20th, 26.4 °C. For the
+42 439 maxima: 0.5 × 42 439 =
+21 219.5 places, so the 21 220th value, 10.5 °C, the median; 0.25 ×
+42 439 = 10 609.75, the 10 610th, 1.7 °C; 0.75 × 42 439 = 31 829.25, the
+31 830th, 19.4 °C. Python's `statistics.quantiles`, by both of its
+methods, gives the same three numbers here, because the neighbours are
+equal.
 
 ## Lecture notes
 
-### The data and the question (slides 1–4)
+### The data and the question (slides 1–5)
 
-The station list of GHCN-Daily, the Global Historical Climatology Network
-of daily weather records, is published by NOAA's National Centers for
-Environmental Information at
-`https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt`. The
-copy of 17 December 2026 (SHA-256 `c0269123…2056`; the same file on 21
-December) has 133 041 lines of 85 characters and a line end, 11 441 526 =
-133 041 × 86 bytes, ASCII only. Its readme (version 3.35) gives the
-columns: id (characters 1–11), latitude (13–20), longitude (22–30),
-elevation in metres (32–37), state (39–40), name (42–71), GSN flag
-(73–75), HCN/CRN flag (77–79), WMO id (81–85). An unknown elevation is
-written `-999.9` ("missing = -999.9"), on 4737 lines, 3.6%. The id's
-first two characters are a FIPS country code, the third a network code,
-the rest the station's number. FIPS is not ISO: `LH` is Lithuania, `LT`
-Lesotho, `AS` Australia (`ghcnd-countries.txt`, 219 lines).
+NOAA's Global Historical Climatology Network keeps one row per day for
+the Vilnius station, `LH000026730` (54.63° N, 25.10° E, 156 m), at
+`https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv`:
+51 041 rows and 16 columns, 1 January 1881 to 24 August 2025, 6 119 696
+bytes (the copy of 17 December 2026; the same file on 21 December).
+`TMAX` is the highest air temperature of the day in tenths of a degree
+Celsius, written right-aligned with spaces: `  354` is 35.4 °C. The row of
+13 July 1959, the highest value without a flag:
+
+```text
+"LH000026730","1959-07-13","54.6331","25.1","156.0","VILNIUS, LH","    0",",,r",,,"  354",",,r","  223",",,r","  292",",,r"
+```
+
+`TMAX` stands on 42 719 rows, the first on 1 January 1900. It is absent
+in 1881–1899, 1916 and 1917, and in each year 2010–2024 on 62 to 174
+days: 8322 rows have the field empty. Each value carries three flags in
+`TMAX_ATTRIBUTES`, separated by commas: measurement, quality, source. A
+letter in the second place marks a value that failed a check. NOAA's
+readme (version 3.35) gives the letters: "D = failed duplicate check; I =
+failed internal consistency check; N = failed naught check; X = failed
+bounds check". Here 280 values carry one: `I` 210, `D` 62 (all of 1914),
+`N` 6, `X` 2 (168.0 °C on 10 July 1904 and 198.0 °C on 27 August 1911).
+42 439 values remain. The third flag names the archive the value came
+from: `r` (All-Russian Research Institute of Hydrometeorological
+Information–World Data Center) 26 989 values, `E` (European Climate
+Assessment and Dataset) 11 675, `S` (Global Summary of the Day) 4055.
 
 The file's terms: NOAA's record `gov.noaa.ncdc:C00861` asks for the
 citation Menne, M. J., et al. (2012): Global Historical Climatology
@@ -100,582 +129,665 @@ Network - Daily (GHCN-Daily), Version 3, doi:10.7289/V5D21VHZ, with the
 access date; "In most cases, electronic downloads of the data are free."
 No licence is named; it is not CC0.
 
-The code is the file's label, not a border. 22 ids begin with `LH` (lines
-41 636–41 657, in order). One of them, line 41 647, `LH000026614  55.0800
-21.9300   37.0    SOVETSK`, is Sovetsk, the former Tilsit, in Kaliningrad
-Oblast, Russia, on the south bank of the Nemunas, 2.8 km from the town's
-coordinates. The lecture says "the 22 stations with the code LH".
+The 42 439 values: mean 10.44 °C, median 10.5 °C, quartiles 1.7 and
+19.4 °C, lowest −27.0 °C on 31 January 1956, highest 35.4 °C on 13 July
+1959, 566 different values. Of the 2016 days at 1–2 °C, 1889 (94%) fall
+from November to March; of the 1490 days at 20–21 °C, 1369 (92%) from May
+to September. The two peaks are winter and summer, and the mean lies
+where few days are.
 
-Vilnius, `LH000026730  54.6331   25.1000  156.0    VILNIUS
-GSN     26730`, is line 41 656.
+The series (slide 5) joins each measured day to the next and leaves the
+line open where a day has no value: 1193 runs of consecutive measured
+days, 348 of them a single day (drawn as a dot), the longest 11 399 days.
 
-### Searching (slides 5–22)
+### A histogram (slides 6–17)
 
-An algorithm is a finite list of exact steps from an input to an output.
-Finding a word in a paper dictionary of about 1000 pages by opening the
-middle, keeping the half that holds the word and repeating takes about 10
-openings, since 2¹⁰ = 1024. The largest of four numbers (77, 6, 156, 106:
-the elevations of Kaunas, Klaipėda, Vilnius and Šiauliai) takes 3
-comparisons; of the 22 LH elevations, 21 comparisons give 168 m, DUKSTAS.
+A histogram counts values in bins of equal width, one bar per bin; a bin
+is an interval of values, and a value on an edge goes to the bin on its
+right (the rule of NumPy and Matplotlib). Counting into bins is counting
+by key, with the bin as the key: in Python the left edge, `int(t // 1)`
+for bins of 1 °C, `int(t // 2) * 2` for bins of 2 °C (`//` rounds down,
+so −0.3 goes to −1 to 0). The counts are kept in a dict: pairs `key: value`,
+here a bin's left edge and its count; `counts.get(left, 0)` gives the count
+under a key, or 0 for a key that is not there yet. The 26 measured days of July 2025 (3, 9, 10, 14
+and 30 July are empty) fall as 17–18: 1, 20–21: 1, 21–22: 2, 22–23: 2,
+23–24: 2, 24–25: 4, 25–26: 6, 26–27: 3, 27–28: 3, 28–29: 2.
 
-A list is stored as an array: values in numbered cells, side by side.
-Python numbers the cells from 0, so cell 41 655 is line 41 656. Reading any
-cell costs one step, because its place in memory is the start plus its
-number times the size of a cell; halving depends on that.
+All 42 439 values in bins of 1 °C from −27 to 36 °C: 63 bins, one empty
+(−26 to −25 °C). Wide bins hide the shape: in bins of 10 °C from −30 the
+counts are 29, 774, 6269, 13 574, 11 927, 9470, 396, one hump. In bins of
+5 °C two peaks show: 8329 at 0–5 °C and 6789 at 15–20 °C, with 5138 at
+10–15 °C. Bins narrower than the file's step show the step: the file
+writes tenths, so between 0.0 and 2.0 °C there are 21 possible values, and
+bins of 0.05 °C leave 20 of 41 empty. Over the whole record, from −27.0 to
+35.4 °C, such bins number 1249, and 683 of them are empty; drawn on one
+axis from −30 to 40 °C they are too narrow to tell apart (1400 bin widths
+across the plot) and merge into one shape, so the demo's last press is the
+range 0 to 2 °C, where the comb shows. A plotting library's default, ten
+equal bins from the lowest to the highest value, gives (35.4 − (−27.0)) ÷
+10 = 6.24 °C, a width nobody chose; with the two `X` values in, 22.5 °C.
 
-A scan reads from the top until it finds the id: 21 steps for Vilnius
-among the 22, 41 656 in the whole list, 133 041 for an id that is not
-there. With N ids and every id asked for equally often, the steps 1, 2,
-…, N are evenly spaced, so their mean is halfway between the first and the
-last: (1 + N) ÷ 2 = 66 521 for the whole list; for four ids, (1 + 2 + 3 +
-4) ÷ 4 = 2.5; for the 22, 253 ÷ 22 = 11.5.
+Counts from bins of different widths cannot be compared: the tallest bar
+is 2016 days per 1 °C and 3873 days per 2 °C (1857 + 2016). Divided by
+all days, a count is a share; divided again by the bin width, a density,
+the share per °C: 0.0475 per °C in the bin 1–2 °C, 0.0456 per °C in the
+bin 0–2 °C, 0.039 per °C in the bin 0–5 °C. The widths times the heights
+of all bars add up to 1 at any bin width, so histograms of different bins,
+or of files of different size, can be laid over each other.
 
-Ids are compared as text, code by code from the left: `LH000026728` comes
-before `LH000026730` because at place 10 the code of "2" (50) is smaller
-than that of "3" (51). Capital letters come before small ones: "K" is 75,
-"k" is 107.
+### The parts of a figure (slides 18–35)
 
-Halving reads the middle id of what is left: equal to the wanted one,
-found; smaller, keep the right half; larger, keep the left half. Among the
-22 LH ids Vilnius takes 4 steps (the 11th NIDA, the 17th UTENA, the 20th
-LAZDIJAI, the 21st VILNIUS; ids left 22, 11, 5, 2), Kaunas `LH000026629`
-5 (the 11th, 17th, 14th, 15th, 16th). In the sorted list of 133 041 ids
-Vilnius takes 17 steps (ids left 133 041, 66 520, 33 260, 16 629, 8314,
-4156, 2077, 1038, 518, 258, 128, 64, 31, 15, 7, 3, 1; the first middle is
-`US1GAMT0005`, place 66 521 of the sorted list); the last id, `ZI000067991`, takes 18, the
-most any id needs. 65 536 ids are found in 17 steps, 1970 in 18; the mean
-is 16.03.
+The 1500 days are drawn at random from the 42 439 (NumPy's generator with
+seed 7, `rng.choice(42439, 1500, replace=False)`, 200 times, over the
+unflagged values in file order; the draws are written into the data
+file, so the notes can quote them). Draw 1: 52 bins with days, from
+−19.8 to 33.1 °C, mean 10.8 °C; 69 days at 1–2 °C, 67 at 20–21 °C, 35 at
+10–11 °C.
 
-Slide 17 lists the ids left before each step of the longest search. A
-step reads the middle id, drops it and one side, so what stays is at most
-half of what was left, rounded down: of 33 260 ids the middle is the
-16 630th, with 16 629 before it and 16 630 after.
+The expected count of a bin is what 1500 days that follow the whole
+record would hold: the bin's share of the record times 1500. At 1–2 °C:
+2016 ÷ 42 439 = 0.0475, × 1500 = 71.3 days. The step line through all
+bins is a prediction; a prediction from a formula would be drawn as a
+smooth curve.
 
-log₂ N, read "log two of N", is the number of halvings that bring N down
-to 1: log₂ 8 = 3 (8, 4, 2, 1), log₂ 16 = 4, log₂ 131 072 = 17. Between
-two powers of 2 it is not a whole number: 12 lies between 8 and 16, so
-log₂ 12 lies between 3 and 4, 3.58; 133 041 is 1.5% more than 131 072, so
-log₂ 133 041 is a little more than 17, 17.02.
+In the 200 draws the bin 1–2 °C counts from 51 to 92 days, mean 70.6. A
+spread needs a rule before it can be a number: sort the 200 counts, leave
+out the 32 lowest and the 32 highest, and take half the distance between
+the ends of the 136 that remain. The same for three more bins, chosen
+because their expected counts differ:
 
-The most steps follow from the same halving. After k steps at most
-N ÷ 2^k ids are left. When that is less than 1, none is left and the
-search has ended: k steps are enough once N < 2^k. Hence 4 steps for 8
-ids (8 < 16), 5 for 22 (22 < 32), 10 for 1000 (1000 < 1024), 18 for
-133 041 (133 041 < 262 144). At an exact power of 2 the number is one more
-than log₂ N, because the last id left has to be read too: 1024 ids take up
-to 11 steps, 131 072 up to 18. The data script ran the loop for every id
-of sorted lists of 8, 22, 1000, 1024, 131 072 and 133 041 and counted at
-most 4, 5, 10, 11, 18 and 18 steps. Doubling the list adds one step: 19
-for 266 082 ids, 20 for 1 000 000, 21 for 2 000 000.
-
-The file is almost in order of id, not quite: comparing ids as Python
-compares text, the order breaks in 8 places (a block `CA1…` after `CAN…` at
-line 24 520; `MQC00516271` among `USC…`; `USP00381549` after `USP00CA0003`;
-five ids with small letters, the first `USS0010k05s` at line 129 752).
-Halving on the file as it comes misses 1192 of the 133 041 ids and reports
-each as not there; after sorting it misses none. Vilnius is line 41 656 in
-the file and in the sorted list alike.
-
-The demo of slide 21 runs the loop on the file as it comes. For
-`USS0010K06S`, line 129 753, it takes 17 steps; at step 14, with 15 ids
-left, the middle is `USS0010k05s` at line 129 752, which compares as
-larger, so the left half is kept and the wanted id is dropped; steps 15 to
-17 read lines 129 748, 129 750 and 129 751, and the answer is "not found".
-On the sorted list the same id is found in 14 steps at place 129 752. For
-Vilnius the file as it comes gives the right answer, 17 steps to line
-41 656: 131 849 of the 133 041 ids are still found, so the fault does not
-show on a few tries.
-
-Slide 22 checks the order: one pass over the list, each id compared with
-the one before it, counts the places where an id is smaller. For the whole
-file that is 133 040 comparisons and 8 breaks, against 2 096 728
-comparisons to merge sort the ids when shuffled; no break means that
-halving can be trusted. On the three lines 129 751 to 129 753 (`USS0010K02S`,
-`USS0010k05s`, `USS0010K06S`) it counts 1, on the 22 LH ids 0.
-
-### A dict (slides 23–34)
-
-A dict holds pairs `key: value`; a list finds a value by its number, a
-dict by its key. A key that is not there gives `KeyError`.
-
-A hash turns the key into a number. The lecture's hash adds the codes of
-the eleven characters: for `LH000026730`, 76 + 72 + 48 + 48 + 48 + 48 + 50
-+ 54 + 55 + 51 + 48 = 598; the remainder after dividing by 16, 598 = 37 ×
-16 + 6, is the bucket: 6. The buckets are cells of an array, so reaching
-one costs one step; inside a bucket the ids are compared one by one. This
-is a hash table. The 22 LH ids fall into 11 of 16 buckets (sums from 594 to
-605):
-
-| Bucket | Stations |
-|--|--|
-| 2 | SILUTE |
-| 3 | PALANGA |
-| 4 | DOTNUVA |
-| 5 | BIRZAI, NIDA, RASEINIAI |
-| 6 | VILNIUS |
-| 7 | TELCHAJ, SIAULIAI, SOVETSK, KYBARTAI |
-| 8 | VEJAYCHAY, TAURAGE, UTENA |
-| 9 | UKMERGE |
-| 10 | KLAIPEDA, LAUKUVA |
-| 12 | PANEVEZYS, DUKSTAS |
-| 13 | KAUNAS, LAZDIJAI, VARENA |
-| 0, 1, 11, 14, 15 | empty |
-
-Lookups in the 16 buckets against a scan of the 22:
-
-| Looked up | Sum | Bucket | Comparisons in the bucket | A scan |
-|--|--|--|--|--|
-| VILNIUS, `LH000026730` | 598 | 6 | 1 | 21 |
-| VARENA, `LH000026737` | 605 | 13 | 3 | 22 |
-| not a station, `LH000026731` | 599 | 7 | 4, then "not there" | 22 |
-| mean over the 22 | | | 39 ÷ 22 = 1.8 | 11.5 |
-
-With 8 buckets the mean is 2.4 comparisons, with 4 buckets 3.4. With 32
-it stays 1.8: the 22 sums lie between 594 and 605, fewer than 16
-different values, so no bucket splits. A hash helps only as far as it
-spreads the keys. The sum of the codes spreads the whole list badly: the
-133 041 ids have only 305 different sums, so 16 buckets hold 7756 to 8927
-ids each and a lookup compares 4165 ids on average; in 262 144 buckets the
-sum uses 305 buckets, the fullest holds 2200, and a lookup compares 601.
-"Multiply by 31, then add the code" uses 104 750 buckets, the fullest
-holds 7, and a lookup compares 1.25. Python's hash for text, SipHash
-(siphash13 since Python 3.11), spreads keys further, and its table grows
-as keys are added.
-
-Slide 28 derives the "about one" of a dict. A lookup in a bucket is a
-short scan: in bucket 7, with four ids, 1, 2, 3 and 4 comparisons, on
-average 2.5. That is one comparison for the id itself plus half of the
-three others, since on average half of them stand before it. If the hash spreads the ids evenly, an id shares its bucket
-with (N − 1) ÷ buckets others on average, so a lookup takes
-1 + (N − 1) ÷ buckets ÷ 2 comparisons:
-
-| Ids | Buckets | Hash | Others in the bucket | By the rule | Counted |
+| Bin | Expected | Middle 136 of 200 | Half of it | Square root of the expected | Lowest and highest |
 |--|--|--|--|--|--|
-| 22 | 4 | sum of codes | 5.25 | 3.6 | 3.4 |
-| 22 | 8 | sum of codes | 2.6 | 2.3 | 2.4 |
-| 22 | 16 | sum of codes | 1.3 | 1.7 | 1.8 |
-| 133 041 | 262 144 | × 31, then add | 0.5 | 1.25 | 1.25 |
+| 31–32 °C | 4.0 | 2 to 6 | 2.0 | 2.0 | 0, 11 |
+| 10–11 °C | 35.2 | 29 to 40 | 5.5 | 5.9 | 22, 51 |
+| 20–21 °C | 52.7 | 46 to 59 | 6.5 | 7.3 | 33, 74 |
+| 1–2 °C | 71.3 | 62 to 79 | 8.5 | 8.4 | 51, 92 |
 
-The 22 are counted with the sum of the codes, the whole list with
-"multiply by 31, then add the code". With the sum of the codes the
-whole list would take 601 comparisons in the same 262 144 buckets, not
-1.25: the rule holds only for a hash that spreads the ids. With such a
-hash and more buckets than ids the number stays near one however long the
-list is. 262 144 = 2¹⁸ is also the number
-of cells in the table of Python's set of these ids: (4 194 520 − 216) ÷ 16
-bytes. (Python looks for a free cell elsewhere in the table when a cell is
-taken, instead of keeping several keys in one bucket; the effect is the
-same, a few comparisons at most.)
+From the first row to the last the expected count grows 18 times and the
+spread 4.25 times. The square root of a number is the number that, times
+itself, gives it, and 4.25 × 4.25 ≈ 18: the spread grows as the square
+root of the expected count, and is about equal to it. Two simpler rules
+fail on the same draws. Of the 200 counts, within 10% of the expected
+count lie 39, 94, 106 and 115 (rows in the order of the table); within 8.4
+days, 200, 170, 157 and 136; within the square root, 142, 136, 142 and
+136. The square root is the only one of the three that means the same in
+every bin.
 
-A set is a dict with keys only. Finding an id: a list by a scan, at most
-133 041 steps, needing nothing; a sorted list by halving, at most 18,
-needing the list sorted first; a dict or a set by a hash, about one step,
-needing memory for the buckets. For the 133 041 ids the containers alone
-take 1.1 MB (list), 3.8 MB (dict) and 4.2 MB (set), by `sys.getsizeof`.
+A real measurement has one draw and no expected count. The square root of
+the count itself stands in for it: the root of 69 is 8.3, where the root
+of 71.3 is 8.4. So an error bar on a count runs from the count minus its
+square root to the count plus it, for draw 1 from 60.7 to 77.3. What it
+says: the bar reaches the expected count in about two draws out of three.
+Of the 200 draws 133 reach 71.3 at 1–2 °C, 149 reach 52.7 at 20–21 °C, 136
+reach 35.2 at 10–11 °C, 132 reach 4.0 at 31–32 °C. Over the 39 bins with
+an expected count of 10 or more the share runs from 60% to 79% and is 70%
+on average. The first draws at 1–2 °C, with the number of bars that reach
+71.3 so far:
 
-A tally is a dict of counts: for each row, its key (here the first two
-characters of the id) and one more on that key's count. One pass over the
-133 041 rows gives 218 codes: US 78 570 (59%), AS 17 088, CA 9906, BR 5989,
-MX 5249, IN 3807, SW 1721, SF 1166, RS 1123, GM 1120; LH 22; 40 codes have
-one station each. One scan of the file per code would take 218 × 133 041 =
-29 002 938 steps.
+| Draw | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|--|--|--|--|--|--|--|--|--|--|--|
+| Count | 69 | 69 | 74 | 69 | 90 | 77 | 63 | 55 | 82 | 76 |
+| Reached so far | 1 | 2 | 3 | 4 | 4 | 5 | 5 | 5 | 5 | 6 |
 
-### The machine check (slides 33–34)
+Draw 7 misses narrowly: its bar ends at 63 + 7.9 = 70.9 days, under 71.3,
+though on the figure of slide 23 its cap seems to touch the line.
 
-Run on 21 December 2026: a chat assistant that runs Python, with the 2000
-ids (`ids2000.txt`, one per line) and the station list attached, in three
-new chats. The question as a student types it:
+The bar does not say where the next counts will land. Two of three counts
+of other draws lie inside the bar of draw 1 only if draw 1 happens to be
+near the expected count: at 20–21 °C draw 1 is a high one, 67 ± 8.2, and
+39 of the other 199 draws land inside its bar, though the bars of 149
+draws reach the expected 52.7. Why the counts scatter by the square root,
+and why about two in three, is derived where uncertainty is the subject.
 
-```text
-Find which of these 2000 station ids are in GHCN's station list.
-```
+The same 1500 days in six bin widths (the peak: the fullest bin of the
+cold peak; the dip: the bin that holds 11.0 °C):
 
-The same question as a specification: the station list at
-`https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt`; an id
-is characters 1–11 of a line; a match is exact and case-sensitive (1679
-ids of the list contain small letters); the answer is the number of the
-2000 lines found, the number of different ids found, and the ids; report
-the method, the number of comparisons and the run time.
-
-The 2000 ids are made by the data script, and in Seminar 6 by hand:
-`random.Random(2027)`; 1000 ids drawn from the list; 1000 more drawn and
-their last character replaced by the next one ("9" becomes "0", "Z"
-becomes "A"); shuffled. Of the 2000 lines, 1403 are in the list: the 1000,
-and 403 of the changed ones, which are other stations' ids. Six ids are
-drawn twice, so the 2000 lines hold 1994 different ids, of which 1397 are
-in the list.
-
-| Chat | Method | Led with | Also said |
-|--|--|--|--|
-| 1 | `S = set(sid)`, then `[x for x in ids if x in S]` | 1403 of 2000, 597 not | 1994 different ids, 1397 found; case-sensitive, 27 ids with small letters |
-| 2 | `stations = set(l[:11] for l in st_lines)`, then `in stations` over the different ids | 1397 of 1994 different ids | 1403 counting every line; the six repeated ids named |
-| 3 | `stations` a dict of id to line numbers, then `in stations` | 1403 lines, 1397 different ids | the 597 by prefix; "the station file is a snapshot" |
-
-The expectation of the brief, `in` on a list inside a loop (169 004 756
-comparisons), did not happen: all three built a set (or a dict) of the
-133 041 ids before testing one id. The slide shows that run, and the check
-keeps the list version as the contrast. What the check finds is the
-count: two of the three led with the 2000 lines (1403), one with the 1994
-different ids (1397); each said the other number further down. Chat 3
-found its repeated ids with `ids.count(x)` for each of the 2000 lines, a
-scan of 2000 for each: 4 million comparisons, harmless at this size and a
-cost that grows as N².
-
-The check on slide 34, with the three scripts below:
-
-| Method | Comparisons | Seconds | In the list |
-|--|--|--|--|
-| A scan per id (`in` on a list) | 169 004 756 | 0.65 | 1403 |
-| A set, one lookup per id | about 2 000 | 0.00003 (0.003 to build the set) | 1403 |
-| The halving loop, on the sorted list (the sort not counted) | 32 667 | 0.002 | 1403 |
-| The same loop, on the file as it comes | 32 719 | – | 1392 |
-
-At most 2000 × 133 041 = 266 082 000 comparisons for the scan, and at most
-2000 × 18 = 36 000 steps for halving. The scan makes 5174 times the
-comparisons of halving and takes about 350 times the seconds: `in` runs
-inside Python's compiled code, the halving loop line by line. `bisect` on
-the file as it comes finds 1390 (13 missed): it halves to the end, while
-the lecture's loop stops when it reads the wanted id, so on a list out of
-order the two read different middles.
-
-??? note "Chat 1, as asked: the answer"
-
-    Of your 2000 station ids, 1403 are in GHCN's station list (ghcnd-stations.txt) and 597 are not.
-
-    Six ids appear twice in your file, so you have 1994 distinct ids. Of those, 1397 are in the station list and 597 are not. The 597 that are missing are all distinct.
-
-    How I matched: I took the first 11 characters of each line in ghcnd-stations.txt, which is the station id field. The file has 133,041 stations, and every line is 85 characters wide with an 11-character id. I then checked each of your ids for an exact match.
-
-    Details:
-    - Matching was case-sensitive and exact. 27 of your ids contain lowercase letters, for example `US10buff013` and `US1Cust5477`. Real GHCN ids can be mixed case, and many of these matched. Uppercasing them would have broken those matches. None of the missing ids would match if case were ignored, so case is not why any are missing.
-    - Your file ends with a blank line, which I ignored. There was no stray whitespace.
-    - The missing ids are mostly US ones (374 of the 597), then Canadian (75), Brazilian (35) and Indian (24). Examples: `BR00D5-009B`, `CAN06140349`, `USC00210755`, `USS0009J01T`, `KZ000038585`. They are well-formed 11-character ids that are simply not in this station file.
-
-    I saved both lists:
-    - found.txt has the 1403 matching ids, in your order, duplicates kept.
-    - not_found.txt has the 597 ids that are not in the station list.
-
-??? note "Chat 2, as asked: the answer"
-
-    Of your 2,000 ids, 1,397 are in GHCN's station list (`ghcnd-stations.txt`) and 597 are not.
-
-    - The 2,000 lines hold only 1,994 distinct ids, because 6 ids appear twice: US1WIBR0022, US1OHAT0013, ASN00012126, ASN00083005, MXN00015068 and MXN00008097. Counting each id once gives 1,397 found and 597 not found, 1,994 in total. Counting every line gives 1,403 found and 597 not found.
-    - I matched exactly on the 11-character station id, which is the first 11 columns of each line in the station file. The file has 133,041 stations, each with a unique id.
-    - I compared case-sensitively because some real GHCN ids contain lowercase letters, for example `US10buff013`. Of your 27 mixed-case ids, 19 match exactly. Uppercasing the ids found nothing extra, so the 597 misses are not a case problem.
-    - I did not check why the 597 are missing. Examples are BR00D5-009B, CAN06140349, USC00210755, USS0009J01T, KZ000038585 and MXN00024000.
-    - The two result lists are saved next to your files:
-      - `found.txt` has the 1,397 ids that are in the list.
-      - `missing.txt` has the 597 ids that are not.
-
-??? note "Chat 3, as asked: the answer"
-
-    Of the 2000 lines in ids2000.txt, 1403 are in the GHCN station list (ghcnd-stations.txt) and 597 are not. The 1403 matches cover 1397 distinct ids. Six ids appear twice in the input (ASN00012126, ASN00083005, MXN00008097, MXN00015068, US1OHAT0013, US1WIBR0022); all six are in the station list.
-
-    The 597 ids that are not in the list are in ids_missing.txt (one per line, sorted). The matched ids are in ids_found.txt. The 597 missing ids are mostly US1 (201), USC (145) and CAN (67), then BR (35), IN (24) and USR (12).
-
-    Notes on the matching:
-    - Matching is on the first 11 characters of each station line, which is the GHCN station id. Every line in the station file has an 11-character id, so no id was truncated.
-    - Matching is case-sensitive. 27 input ids contain lowercase letters, 19 of them match. The 8 unmatched lowercase ids (for example US10adam020, US10ceda027, US10keit021) have no case-insensitive match in the file either.
-    - The station file is a snapshot. An id missing here may be a station that is absent from this file version, not one GHCN has never had. I did not check any other GHCN list (e.g. GHCN-Monthly).
-
-??? note "The check: three scripts and their output"
-
-    ```python title="scan2000.py"
-    import time
-
-    ids = [line[:11] for line in open("ghcnd-stations.txt").read().splitlines()]
-    wanted = open("ids2000.txt").read().split()
-    comparisons = 0
-    found = 0
-    for s in wanted:
-        for station in ids:
-            comparisons = comparisons + 1
-            if station == s:
-                found = found + 1
-                break
-    print(found, comparisons)
-    start = time.perf_counter()
-    found = [s for s in wanted if s in ids]
-    print(len(found), round(time.perf_counter() - start, 2), "s")
-    ```
-
-    ```text
-    $ python scan2000.py
-    1403 169004756
-    1403 0.66 s
-    ```
-
-    ```python title="set2000.py"
-    import time
-
-    ids = [line[:11] for line in open("ghcnd-stations.txt").read().splitlines()]
-    wanted = open("ids2000.txt").read().split()
-    start = time.perf_counter()
-    known = set(ids)
-    built = time.perf_counter() - start
-    start = time.perf_counter()
-    found = [s for s in wanted if s in known]
-    print(len(found), round(built, 4), "s to build,", round(time.perf_counter() - start, 5), "s to look up")
-    ```
-
-    ```text
-    $ python set2000.py
-    1403 0.0046 s to build, 0.00011 s to look up
-    ```
-
-    ```python title="halving2000.py"
-    ids = [line[:11] for line in open("ghcnd-stations.txt").read().splitlines()]
-    wanted = open("ids2000.txt").read().split()
-
-
-    def halving(lst, s):
-        low, high, steps = 0, len(lst) - 1, 0
-        while low <= high:
-            middle = (low + high) // 2
-            steps = steps + 1
-            if lst[middle] == s:
-                return True, steps
-            if lst[middle] < s:
-                low = middle + 1
-            else:
-                high = middle - 1
-        return False, steps
-
-
-    for name, lst in [("as it comes", ids), ("sorted", sorted(ids))]:
-        results = [halving(lst, s) for s in wanted]
-        print(name, sum(1 for f, n in results if f), sum(n for f, n in results))
-    ```
-
-    ```text
-    $ python halving2000.py
-    as it comes 1392 32719
-    sorted 1403 32667
-    ```
-
-    The seconds of these runs differ from the table's, which are the
-    fastest of several repeats taken by the data script (below).
-
-### Sorting (slides 35–50)
-
-The eight stations of the sorting part, in file order: PALANGA 15.0,
-KLAIPEDA 6.0, SIAULIAI 106.0, PANEVEZYS 58.0, BIRZAI 60.0, NIDA 3.0,
-KAUNAS 77.0, VILNIUS 156.0 m; all eight are in Lithuania.
-
-To sort is to put values in order; a comparison is one check of which of
-two values comes first, the step a sort is counted in. Selection sort finds
-the smallest value of the unsorted part, swaps it to the front of that
-part and repeats on the rest: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 comparisons
-for eight values, whatever the values, and 3 swaps here; 22 of the 28
-pairs of values are compared, 6 of them twice. Drawn as dots, the
-comparisons are a staircase; two staircases make an 8 × 7 rectangle of 56,
-so one is 28, the number of pairs among eight. For N values the count is
-(N − 1) + (N − 2) + … + 1 = N (N − 1) ÷ 2: 496 for 32, 8 849 887 320 for
-133 041, about half of N². The loop in Python is the first slide of For
-the Curious (slide 60), and Seminar 6 types it. In the demo, four times
-the bars (32 against 8) gives 496 ÷ 28 = 17.7 times the comparisons, close to
-4² = 16.
-
-Merging two sorted lists compares their fronts and takes the smaller:
-`[6, 15, 58, 106]` and `[3, 60, 77, 156]` merge in 7 comparisons, and the
-last value moves without one. Merge sort halves the list, sorts each half
-the same way and merges: the eight take 3 levels (log₂ 8 = 3), at most 8
-comparisons a level, at most 24; counted, 4 + 4 + 7 = 15 (any eight values
-take 12 to 17). The number of levels is the number of halvings that bring
-the list to single values, with the larger half each time: 133 041,
-66 521, 33 261, 16 631, 8316, 4158, 2079, 1040, 520, 260, 130, 65, 33, 17,
-9, 5, 3, 2, 1, which is 18. A sort keeps every value, so an odd length
-leaves a larger half; a search drops the id it has read, so it comes down
-to 1 after 17 halvings and reads that last id at step 18. The 133 041 ids,
-shuffled with seed 2027, take 18 levels, at most 18 × 133 041 = 2 394 738
-comparisons, counted 2 096 728, about 4200 times fewer than selection
-sort; 0.16 s in plain Python. Books write this growth N log₂ N: 17.02 ×
-133 041 = 2 264 559, the size of the count, not the count. On the 32
-Latvian stations (`LG`, file order) selection sort makes 496 comparisons
-and 27 swaps, merge sort 116, insertion sort 181 (151 moves); on the first
-16 of them 120 (12 swaps), 42 and 38 (24 moves).
-
-Halving needs the list sorted, and the sort has its own cost, once. A scan
-reads 66 521 ids on average, a halving at most 18, so each lookup saves
-66 503; the merge sort of the shuffled ids makes 2 096 728 comparisons, and
-2 096 728 ÷ 66 503 = 31.5: from the 32nd lookup on, sorting first costs
-less (slide 47).
-
-| Lookups | A scan each (66 521 on average) | The sort, then at most 18 steps each |
-|--|--|--|
-| 1 | 66 521 | 2 096 746 |
-| 10 | 665 210 | 2 096 908 |
-| 31 | 2 062 151 | 2 097 286 |
-| 32 | 2 128 672 | 2 097 304 |
-| 2 000 | 133 042 000 | 2 132 728 |
-
-For the 2000 ids of the machine check, counted: the sort and the halving
-together make 2 096 728 + 32 667 = 2 129 395 comparisons, 79 times fewer
-than the scan's 169 004 756. That is more than the table's 133 042 000,
-because 597 of the 2000 ids are not in the list and each of those reads all
-133 041; the other 1403 read 63 848 on average. The crossing at 32 is that of a shuffled
-list; the file as it comes has only 8 breaks and sorts for less.
-
-Sorted by elevation, the list shows its marks and its doubtful values at
-the two ends. Places 1 to 4737 hold `-999.9`, the mark. The lowest real
-value, place 4738, is −350.0 m, GHOR SAFI (`JOM00040296`), by the Dead Sea
-in Jordan. The largest, place 133 041, is 5033.0 m, KAZBEK MOUNTAIN
-(`GG000037334`, line 35 376) at 42.7000 N, 44.5170 E: 0.14 km from the
-summit of Mount Kazbek in Georgia, whose published heights are 5033 m in
-older sources, 5047 m, and 5054 m since a measurement of 2019. The weather
-station on the mountain stands by the Gergeti Glacier at about 3650 m. The
-file's number is the mountain's, not the station's: look at both ends of a
-sorted column before using it.
-
-The median is the middle of the sorted values, as many below it as above;
-with an even count, halfway between the two middle values: for the eight,
-(58 + 60) ÷ 2 = 59 m, while their mean is 481 ÷ 8 = 60.1 m. A percentile is
-the value a given share of the way along the sorted list (the rule is
-above, under "Mathematics"). Of all 133 041 elevations the median is
-258.2 m (the 66 521st) with the marks and 269.4 m without them (of 128 304
-real values the 64 152nd and the 64 153rd are both 269.4 m); the mean
-443.0 m with the marks and 496.2 m without. The marks move the mean by
-53 m and the median by 11 m. The 25th percentile of the real values is
-106.4 m (0.25 × 128 304 = 32 076: the 32 076th and 32 077th are both
-106.4 m), the 75th 607.0 m.
-
-The demo of slide 50 moves the share along the sorted values: 0.75 ×
-128 304 = 96 228 places, 607.0 m; 0.9 × 128 304 = 115 473.6, so the
-115 474th value, 1461.0 m. The mean, 496.2 m, lies between the values at
-70% (485.9 m) and 71% (503.2 m): 90 483 of the 128 304 values, 70.5%, are
-below it. With the 4737 marks put back the list has 133 041 values, the
-first 4737 of them −999.9 m: the value at 3% is −999.9 m, at 4% 0.0 m, and
-91 495 values, 68.8%, are below the mean of 443.0 m.
-
-### Cost (slides 51–58)
-
-The cost of an algorithm is how its steps grow with N. On a logarithmic
-axis each mark is ten times the one below, so the four counts for the
-whole list, halving 18, a scan 133 041, merge sort 2 096 728 and selection
-sort 8 849 887 320, all fit on one axis, where on a linear axis three of
-them sit at zero.
-
-| N | N (a scan) | N log₂ N (how merge sort grows) | N (N − 1) ÷ 2 (all pairs) | N² |
+| Width | Bins with days | Peak | Dip | Typical count (median) |
 |--|--|--|--|--|
-| 8 | 8 | 24 | 28 | 64 |
-| 1 000 | 1 000 | 9 966 | 499 500 | 1 000 000 |
-| 2 000 | 2 000 | 21 932 | 1 999 000 | 4 000 000 |
-| 10 000 | 10 000 | 132 877 | 49 995 000 | 100 000 000 |
-| 133 041 | 133 041 | 2 264 559 | 8 849 887 320 | 17 699 907 681 |
+| 0.2 °C | 222 | 1.4–1.6: 24 ± 4.9 | 11.0–11.2: 8 ± 2.8 | 7 |
+| 0.5 °C | 97 | 0.5–1.0: 38 ± 6.2 | 11.0–11.5: 17 ± 4.1 | 16 |
+| 1 °C | 52 | 1–2: 69 ± 8.3 | 11–12: 29 ± 5.4 | 31.5 |
+| 2 °C | 27 | 0–2: 132 ± 11.5 | 10–12: 64 ± 8.0 | 64 |
+| 5 °C | 11 | 0–5: 288 ± 17.0 | 10–15: 178 ± 13.3 | 146 |
+| 10 °C | 6 | 0–10: 480 ± 21.9 | none: 441, then 334 | 270.5 |
 
-From 1000 to 2000 values the three grow 2, 2.2 and 4 times; from 1000 to
-10 000, 10, 13.3 and 100 times. Twice the rows, four times the pairs: a
-program that compares every pair of rows and takes 10 s takes about 40 s
-on twice the rows.
+A narrow bin holds few days, and its bar is a large part of its count: 4.9
+of 24, a fifth, against 21.9 of 480, a twentieth. At 0.2 °C neighbouring
+bins differ by about a bar, so most of the jumps say nothing; at 10 °C the
+bars are short and the dip is gone. At 1 °C peak and dip are both there,
+and far apart in bars.
 
-Slide 54 predicts a run time from a smaller run. Selection sort of 4000
-ids makes 4000 × 3999 ÷ 2 = 7 998 000 comparisons and took 0.14 s. Twice
-the ids, four times the comparisons: 0.56 s predicted for 8000, 0.63 s
-measured, 12% more. The whole list is 133 041 ÷ 4000 = 33.26 times as
-long, so it makes 33.26² = 1106 times the comparisons: 1106 × 0.14 s =
-155 s, 2.6 minutes. The prediction gives the size, not the exact time: the
-seconds of one comparison change a little with the length of the list.
+A pull is the distance of a count from its expected count, counted in
+bars. At 20–21 °C: expected 1490 ÷ 42 439 × 1500 = 52.7, counted 67, its
+bar 8.2: (67 − 52.7) ÷ 8.2 = +1.7 (1.75 unrounded). It is the farthest of
+the 37 bins that hold 10 days or more; the next is 13–14 °C, 49 days
+against 37.0, also +1.7. 26 of the 37, 70%, lie within one bar (the bins
+16–17, 24–25 and 18–19 °C just miss, at 1.00, 1.02 and 1.03 bars), all 37
+within two. A distance in days says little: 14 days is much for a bin of
+36 and little for a bin of 2016. Here the pull is measured against a
+prediction from the whole record; a fitted model is the usual prediction.
 
-The CERN link: Allen is the first level of the trigger of LHCb, the
-software that keeps or drops each collision as it happens; it runs on
-graphics cards at the full rate of 30 million collisions a second, on
-about 500 cards (R. Aaij et al., "Allen: A high-level trigger on GPUs for
-LHCb", Comput. Softw. Big Sci. 4, 7 (2020),
-[doi:10.1007/s41781-020-00039-7](https://doi.org/10.1007/s41781-020-00039-7),
-arXiv:1912.09161). A track is one particle's hits on successive detector
-planes; joining every hit with every hit grows as N². In the vertex
-detector (26 planes of silicon pixel sensors) Allen sorts the hits of every
-plane by angle "for fast look-up when combining hits to tracks", forms
-"seeds of three hits from consecutive layers ("triplets")" and extends
-them to the other layers in parallel (the paper, section on the VELO).
+A bin farther than two bars is not yet a discovery. Draw 2 has 24 days at
+7–8 °C where 37.0 are expected, 2.7 bars low, though it was drawn from the
+same record as the others. In the 200 draws 7701 bins hold 10 days or
+more; 309 of them, 1 in 25, are more than two bars from their expected
+count, and 157 of the 200 draws have at least one such bin.
 
-The answer: a scan reads 41 656 ids to find Vilnius and needs nothing;
-halving reads 17 (at most 18, since 133 041 < 2¹⁸) and needs the list
-sorted; a dict reads about one and needs a hash and buckets. The exit object is the count per
-country code, a count per key.
+The parts of a figure, each answering a reader's question: the points
+(what was measured), the error bars (how sure), the expected count (compared
+with what), axis labels with units and ticks (in which unit), the legend
+(which mark is which), the lower panel of pulls (does it agree). An axis
+label names the quantity and, in brackets, its unit; the file's names
+(`TMAX`, ticks from −270 to 354) say neither. With two lines, a name at
+the end of each line needs no legend: the monthly means of the daily
+maximum in 1956 and 2008 differ most in February, −9.1 and 3.2 °C. Type
+sized for a printed page cannot be read from the back of a lecture room.
 
-### For the Curious (slides 59–68)
+On a logarithmic axis each mark is ten times the one below, so equal
+distances are equal factors: the counts 1 (35–36 °C), 14 (34–35 °C), 112
+(31–32 °C) and 2016 all read on one axis, where on a linear axis every
+bin beyond 32 °C lies on the floor. A logarithmic axis has no zero, so
+the counts are drawn as points.
 
-The nearest pair of the 22 LH stations takes 22 × 21 ÷ 2 = 231 distances:
-PALANGA and KLAIPEDA, 26.1 km. For the 133 041 stations all pairs are
-8.85 × 10⁹ distances, about 38 minutes in plain Python at 3.9 million
-distances a second (measured on the 1 028 895 pairs of Germany's airports,
-below). In the whole list the answer is 0 km: 1321 places carry two or
-more ids (2749 stations).
+The CERN figure (slide 33) is Figure "final_0" of LHCb, "Measurement of
+prompt charged-particle production in pp collisions at √s = 13 TeV",
+JHEP 01 (2022) 166, arXiv:2107.10090, LHCb-PAPER-2021-010, CC BY 4.0:
+the cross-section of charged particles in the pseudorapidity interval
+2.0–2.5 against their transverse momentum, measured points with error
+bars against five simulation programs (Pythia 8.3, EPOS-LHC, QGSJetII-04,
+Sibyll 2.3d, Pythia 8.1 LHCb), and a lower panel "model/data", each
+prediction divided by the measurement: 1 means agreement. The parts are
+those of slides 19–31, with a ratio where the lecture's lower panel
+subtracts; the light-grey area is outside the detector's acceptance. A
+figure leaves the collaboration only after its internal review.
 
-Slide 65 halves a history of commits. ROOT's has 99 890 (21 December 2026);
-if one of them broke a result, testing the middle one tells which half it
-is in. The tested commit may be the one, so it stays in its half: 99 890,
-49 945, 24 973 … 2, 1, 17 tests. The last commit left needs no test, since
-one of them did break the result. A wanted id may be missing from the
-list, so the last id left still has to be read. For 131 072 = 2¹⁷ commits
-that makes 17 tests, for as many ids up to 18 steps.
+### The machine check (slides 34–35)
 
-### Run times
+The question as a student types it: "Plot the distribution of the daily
+maximum temperature.", with `LH000026730.csv` attached. Run on 21
+December 2026 in three new chats of a chat assistant that runs Python.
+All three ran code, divided by 10 and found two peaks; none used the
+library's default of ten bins. They differed in what they left out:
 
-Every time on the slides and in the notes was taken by the
-data script `figures/src/data2027/p6_06_algorithms_and_data_structures.py
---measure` on 21 December 2026, on a Linux laptop (WSL2, x86-64, 16
-cores) with CPython 3.14.4, the fastest of a few repeats
-(`lectures/content/data2027/p6_measured.json`):
+| Chat | Left out | Values kept | Bins |
+|--|--|--|--|
+| 1 | the two `X` values (168.0, 198.0 °C) | 42 717 | 2 °C, from −27 |
+| 2 | all 280 values with a quality flag | 42 439 | 1 °C, from −27 |
+| 3 | its own rules: a maximum below the day's minimum (56 days, 45 of them flagged `I`), and outside −40 to 40 °C (2) | 42 661 | 1 °C, from −40, as a density |
 
-| Run | Seconds |
-|--|--|
-| A scan for Vilnius, a loop; `ids.index` | 0.00083; 0.00020 |
-| The 2000 ids: `in` on a list; halving loop; set lookups; set built and looked up | 0.65; 0.0018; 0.00003; 0.0028 |
-| Selection sort of 500, 1000, 2000, 4000, 8000 ids | 0.0021, 0.0085, 0.034, 0.14, 0.63 |
-| Merge sort of 500, 1000, 2000, 4000, 8000 ids; all 133 041 | 0.00037, 0.00078, 0.0017, 0.0036, 0.0078; 0.16 |
-| Selection sort of all ids, from 4000 by (N ÷ 4000)² | about 155 (2.6 min) |
-| `sorted` on the ids in file order; shuffled | 0.00064; 0.020 |
-| Germany's 1 028 895 airport distances | 0.26 (3.9 million a second) |
-| All pairs of the 133 041 stations, from that rate | about 2260 (38 min) |
-| 100 000 dict lookups; 100 `index` lookups | 0.0042; 0.034 |
+By hand: 42 439 values, bins of 1 °C. Chat 2 matches it bar for bar. Chat
+1 keeps 278 flagged values; chat 3 keeps 233 flagged values and drops 11
+that carry no flag. The three checks of slide 35 need no code from the
+machine: the range of the values kept (−27.0 to 35.4 °C in all three; in
+the file, with the flags, to 198.0), the flag column (how many of the 280
+letters were left out), and the bin width against the file's step of
+0.1 °C. Chat 3 found a fault the flags miss: 40 days of 1999 with a
+maximum of exactly 0 °C (18 flagged `I`, 5 `N`, 17 without a flag).
+
+The expected failure, the library's default of ten bins on all 42 719
+values, did not happen in these runs. It would give bins of 22.5 °C from
+−27.0 to 198.0 °C, holding 3078, 26 856, 12 783, 0, 0, 0, 0, 0, 1 and 1
+values; the same three checks find it.
+
+The same question as a specification: "From `LH000026730.csv` take the
+column `TMAX`, tenths of °C; leave out the rows where it is empty and the
+rows whose `TMAX_ATTRIBUTES` has a letter in its second field; divide by
+10; count the values in bins of 1 °C from −27 to 36 °C; label the axes
+'daily maximum (°C)' and 'days per 1 °C'; print how many values were used
+and the lowest and the highest."
+
+??? note "Chat 1: the full answer"
+
+    Here is the distribution of the daily maximum temperature (`TMAX`)
+    for the Vilnius station in your file.
+
+    **Figure:** `tmax_distribution.png` (also `.svg`). It is a histogram
+    with 2 °C bins and the mean and median marked.
+
+    What the file contains and what I did with it:
+
+    - **Data:** 42,719 days with a `TMAX` value, from 1 Jan 1900 to 24
+      Aug 2025. The file starts in 1881, but `TMAX` is empty before 1900.
+    - **Units:** the values are stored in tenths of a degree Celsius
+      (GHCN-Daily format), so I divided by 10.
+    - **Two values removed:** 1904-07-10 (168.0 °C) and 1911-08-27
+      (198.0 °C). Both carry the quality flag `X` (failed quality check),
+      and neighbouring days are around 15–24 °C. They look like a decimal
+      slip (16.8 and 19.8), but I can't be sure, so I dropped them rather
+      than correct them. The plot uses the remaining 42,717 days.
+
+    What the plot shows:
+
+    - **Two humps, not one bell.** One peak sits at about 0 to +3 °C,
+      which is the winter days hovering around freezing. A second,
+      broader peak sits at about 17 to 23 °C, the summer days. Spring and
+      autumn days fill the dip between them at about 5 to 13 °C.
+    - **Mean and median are almost the same (10.4 and 10.5 °C).** They
+      sit in the dip between the humps, so they are not a typical
+      temperature on any actual day. This is why a single average
+      describes this variable poorly.
+    - **Range:** −27.0 °C to +35.4 °C. The cold tail is longer than the
+      warm one, and the skew is small (−0.11).
+
+    The distribution pools all seasons and all 126 years. If you want it
+    for one season or to compare decades, that is a small change to the
+    script.
+
+    The final script (two short exploration scripts before it read the
+    columns and the two outliers):
+
+    ```python
+    import pandas as pd, numpy as np
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    df = pd.read_csv("LH000026730.csv")
+    df["DATE"] = pd.to_datetime(df["DATE"])
+    # GHCN-Daily stores temperature in tenths of a degree C
+    df["tmax"] = df["TMAX"] / 10.0
+    d = df.dropna(subset=["tmax"]).copy()
+    print("TMAX days:", len(d), d.DATE.min().date(), d.DATE.max().date())
+    flag = d["TMAX_ATTRIBUTES"].str.split(",").str[1]
+    print("quality flags:\n", flag.value_counts(dropna=False))
+    bad = d[flag == "X"]
+    print("failed quality check (flag X):\n", bad[["DATE", "tmax"]])
+    d = d[flag != "X"]
+    t = d["tmax"]
+    print(t.describe())
+    print("mean %.2f median %.2f" % (t.mean(), t.median()))
+    print("skew", t.skew())
+
+    fig, ax = plt.subplots(figsize=(9, 5.2))
+    bins = np.arange(np.floor(t.min()), np.ceil(t.max()) + 2, 2)
+    ax.hist(t, bins=bins, color="#4C78A8", edgecolor="white", linewidth=0.6)
+    ax.axvline(t.mean(), color="#E45756", lw=2, label=f"mean {t.mean():.1f} °C")
+    ax.axvline(t.median(), color="#222222", lw=2, ls="--", label=f"median {t.median():.1f} °C")
+    ax.set_xlabel("Daily maximum temperature (°C)")
+    ax.set_ylabel("Number of days")
+    ax.set_title(f"Vilnius: daily maximum temperature, {d.DATE.min().year}–{d.DATE.max().year} (n = {len(t):,} days)")
+    ax.legend(frameon=False)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    fig.tight_layout()
+    fig.savefig("tmax_distribution.png", dpi=150)
+    fig.savefig("tmax_distribution.svg")
+    ```
+
+??? note "Chat 2: the full answer"
+
+    Here is the distribution of the daily maximum temperature (`TMAX`) as
+    a histogram with 1 °C bins. The red line marks the median.
+
+    The file is the NOAA GHCN-Daily record for Vilnius (station
+    LH000026730). I made three choices you may want to know about:
+
+    - **Units:** `TMAX` is stored in tenths of a degree Celsius, so I
+      divided by 10. Without that, the axis would run from -270 to 1980.
+    - **Flagged values dropped:** 280 of the 42,719 `TMAX` readings carry
+      a quality-control flag (I, D, N or X), so I dropped them. Two of
+      them were obviously wrong: 168 °C on 1904-07-10 and 198 °C on
+      1911-08-27. That leaves 42,439 days.
+    - **Missing values:** `TMAX` is empty for the first 19 years of the
+      file, so the plot covers 1900-01-01 to 2025-08-24. Some days within
+      that span are also missing and are not plotted.
+
+    What the plot shows:
+
+    - The mean is 10.4 °C and the median is 10.5 °C. The standard
+      deviation is 10.5 °C.
+    - The range is -27.0 °C to 35.4 °C (the 35.4 °C was on 1959-07-13).
+    - The middle half of days falls between 1.7 °C and 19.4 °C.
+    - The distribution has two peaks, not one bell. One is a tall, narrow
+      peak at about 0 to 3 °C. The other is a broader, lower one at about
+      17 to 22 °C.
+    - The two peaks are probably the winter and summer seasons. I did not
+      check that by splitting the data by month.
+    - The median falls in the dip between the two peaks. It is therefore
+      not a typical day, and the mean has the same problem.
+
+    If you want, I can split it by season or month, use another bin
+    width, or show a single decade.
+
+    The final script (four short exploration scripts before it read the
+    columns, the extremes and the flags):
+
+    ```python
+    import pandas as pd, numpy as np
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    d = pd.read_csv("LH000026730.csv")
+    d["q"] = d.TMAX_ATTRIBUTES.str.split(",").str[1].str.strip()
+    d["tmax"] = d.TMAX / 10            # GHCN-Daily stores tenths of a degree C
+    raw = d.dropna(subset=["tmax"])
+    ok = raw[raw.q.fillna("") == ""]   # drop rows with a quality-control flag
+    t = ok.tmax
+    print(len(raw), "TMAX values;", len(raw) - len(ok), "flagged and dropped;", len(t), "kept")
+    print(ok.DATE.min(), ok.DATE.max())
+    print(t.describe().round(1))
+    print("skew", round(t.skew(), 2))
+
+    fig, ax = plt.subplots(figsize=(9, 5.2), dpi=150)
+    bins = np.arange(np.floor(t.min()), np.ceil(t.max()) + 1, 1)
+    ax.hist(t, bins=bins, color="#3b6ea5", edgecolor="white", linewidth=0.4)
+    med = t.median()
+    ax.axvline(med, color="#c0392b", lw=1.6)
+    ax.text(med + 0.5, ax.get_ylim()[1] * 0.95, f"median {med:.1f} °C", color="#c0392b", va="top")
+    ax.set_xlabel("Daily maximum temperature (°C)")
+    ax.set_ylabel("Number of days")
+    ax.set_title(f"Vilnius, daily maximum temperature, {ok.DATE.min()[:4]}–{ok.DATE.max()[:4]} (n = {len(t):,} days)")
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    fig.tight_layout()
+    for ext in ("png", "svg"):
+        fig.savefig(f"tmax_distribution.{ext}")
+    ```
+
+??? note "Chat 3: the full answer"
+
+    The figure shows the distribution of daily maximum temperature (TMAX)
+    for Vilnius (station LH000026730), 1900 to 2025 (last date in the
+    file: 2025-08-24).
+
+    - Days used: 42,661 (of 42,719 days with a TMAX value).
+    - Mean 10.4 °C, median 10.5 °C, standard deviation 10.5 °C.
+    - 5th to 95th percentile: -6.2 °C to 26.4 °C. Minimum -27.0 °C,
+      maximum 35.4 °C.
+    - The distribution is bimodal. One peak sits near 0 to 3 °C (winter
+      days) and one near 20 °C (summer days). That is why the spread is
+      so wide: the histogram mixes seasons. Monthly mean TMAX runs from
+      -2.8 °C in January to 22.9 °C in July.
+
+    Data cleaning, before plotting:
+
+    - The file stores temperatures in tenths of a degree, so I divided by
+      10.
+    - I removed 56 days where TMAX was below that day's TMIN, which is
+      impossible.
+    - I removed 2 days outside -40 to 40 °C (1904-07-10 at 168 °C and
+      1911-08-27 at 198 °C, both flagged X,E). Vilnius records are far
+      below 40 °C.
+    - Not removed: 1999 has 40 days with TMAX exactly 0 °C. 18 of them
+      are inconsistent with TMIN and are in the 56 removed. The other 22
+      have TMIN at or below 0 °C, so the rule does not catch them. They
+      are a likely defect block, and they sit in the winter peak. They
+      are still in the plot. Check them against the source before using
+      the distribution for anything quantitative.
+    - TMAX is missing for all of the 1880s and 1890s, and for about 29%
+      of days in the 2010s and 2020s. The plot therefore starts in 1900.
+
+    The final script (three exploration scripts before it read the
+    columns, the outliers and the zeros of 1999):
+
+    ```python
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import pandas as pd
+
+    SRC = "LH000026730.csv"
+    OUT = "tmax_distribution"
+
+    df = pd.read_csv(SRC, dtype=str)
+    df["DATE"] = pd.to_datetime(df["DATE"])
+    # GHCN-Daily values are in tenths of a degree Celsius
+    df["tmax"] = pd.to_numeric(df["TMAX"].str.strip(), errors="coerce") / 10.0
+    df["tmin"] = pd.to_numeric(df["TMIN"].str.strip(), errors="coerce") / 10.0
+
+    raw = df["tmax"].dropna()
+    print("days with TMAX:", len(raw))
+
+    # Rule 1: a daily maximum below the same day's minimum is impossible
+    below_min = df["tmax"] < df["tmin"]
+    # Rule 2: outside a plausible range for Vilnius (record high ~35 C, record low ~-35 C)
+    implausible = (df["tmax"] > 40) | (df["tmax"] < -40)
+
+    print("removed, TMAX below TMIN:", int((below_min & df["tmax"].notna()).sum()))
+    print("removed, outside -40..40 C:", int((implausible & df["tmax"].notna()).sum()))
+    clean = df.loc[df["tmax"].notna() & ~below_min & ~implausible, ["DATE", "tmax"]].copy()
+    print("days kept:", len(clean))
+
+    x = clean["tmax"].to_numpy()
+    stats = {"n": len(x), "mean": x.mean(), "median": np.median(x), "sd": x.std(ddof=1),
+             "min": x.min(), "p5": np.percentile(x, 5), "p95": np.percentile(x, 95), "max": x.max()}
+    for k, v in stats.items():
+        print(f"{k}: {v:.2f}" if isinstance(v, float) else f"{k}: {v}")
+
+    month_means = clean.groupby(clean["DATE"].dt.month)["tmax"].mean()
+    print(month_means.round(1).to_string())
+
+    fig, ax = plt.subplots(figsize=(10, 5.6), dpi=150)
+    bins = np.arange(-40, 40.5, 1.0)
+    ax.hist(x, bins=bins, density=True, color="#4C78A8", edgecolor="white", linewidth=0.4)
+    ax.axvline(stats["mean"], color="#E45756", lw=1.6, label=f"mean {stats['mean']:.1f} °C")
+    ax.axvline(stats["median"], color="#F58518", lw=1.6, ls="--", label=f"median {stats['median']:.1f} °C")
+    ax.set_xlabel("Daily maximum temperature (°C)")
+    ax.set_ylabel("Share of days per 1 °C bin")
+    ax.set_title(f"Vilnius (LH000026730): daily maximum temperature, {clean['DATE'].min():%Y} to "
+                 f"{clean['DATE'].max():%Y}, n = {stats['n']:,} days", fontsize=11, loc="left")
+    ax.set_xlim(-40, 40)
+    ax.legend(frameon=False)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.text(0.01, 0.01, "Source: attached GHCN-Daily file. Removed: TMAX below TMIN (same day), "
+             "and TMAX outside -40 to 40 °C.", fontsize=8, color="#555555")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(OUT + ".png", dpi=150)
+    fig.savefig(OUT + ".svg")
+    ```
+
+The answers are quoted as the chats gave them (their own number format);
+the scripts are shown with the file paths shortened to the file's name
+and two long lines of chat 3 wrapped. The figure on slide 34, after the
+click, is chat 1's, drawn as SVG by its own code.
+
+### Channels and charts (slides 36–54)
+
+A visual channel is one way a mark can carry a number: position, length,
+angle, area, colour, shape, line width. Cleveland and McGill (J. Am.
+Stat. Assoc. 79 (1984) 531–554) let people judge the same values from
+different marks. Their experiments measured position on a common scale,
+position on unaligned scales, length and angle; the rest of their order
+(area, volume, shading) is their reasoning from earlier studies. Colour as
+hue is not in their list: it names groups and has no order. The most
+important column goes on the most exact channel still free.
+
+The eye reads a circle by its area, which grows as radius × radius: a
+value twice as large needs a circle 1.41 times as wide (1.41 × 1.41 =
+1.99). The bubble chart puts five columns of 142 countries (Gapminder,
+1952–2007, CC BY 4.0) on two positions, an area, a colour and motion. On
+a linear income axis most countries lie in the first tenth of the width;
+on a logarithmic one they spread.
+
+A palette is the scale of the colour channel: qualitative for names,
+sequential for an amount, diverging for a distance below and above a
+midpoint such as 0 °C. The weekly means of 1921–2009 (89 years × 52
+weeks, 4582 of 4628 cells with at least 4 measured days; coldest 8–14
+January 1987, −16.8 °C; warmest 30 July–5 August 1963, 32.0 °C) show that
+a rainbow puts sharp edges where the data have none: its lightness rises
+and falls along the scale. About 8% of men and 0.4% of women of European
+descent have a red–green colour-vision deficiency (J. Birch, J. Opt. Soc.
+Am. A 29 (2012) 313); a second channel, a marker shape or a name at the
+line, still tells the groups apart. Maunga Whau's heights (R's `volcano`,
+87 × 61 on a 10 m grid, 94 to 195 m, digitised by Ross Ihaka, part of R,
+GPL 2 or later) show a shape as a surface and a readable value as a
+contour map.
+
+Amounts across categories go on bars from zero or on dots. A temperature
+in °C has no zero that means none: the July means of the daily maximum,
+2005–2009, are 24.9, 27.1, 21.6, 22.7 and 23.2 °C, and the bar of 2006
+looks 1.25 times as long as that of 2007, but in kelvin, whose zero is
+the lowest temperature there is, the ratio is 300.2 ÷ 294.8 = 1.02. A dot
+gives the value a position and claims no length. The 25 countries filed
+under "Americas" in the Gapminder table of 2007 run from 60.9 years
+(Haiti) to 80.7 (Canada); six live 78 years or more (the United States
+78.2, Cuba 78.3, Chile 78.6, Puerto Rico 78.7, Costa Rica 78.8, Canada
+80.7). Categories with an order of their own keep it (slide 70): median household
+income in the USA in 2016 by age of the householder (US Census Bureau,
+table H10, as prepared by C. O. Wilke for *Fundamentals of Data
+Visualization*) rises from 42 thousand dollars at 15–24 to 77 at 45–54
+and falls to 31 at 75 and over.
+
+A percentile is the value a given share of the way along the sorted list;
+the median is the 50th, the quartiles are the 25th and the 75th. The 26
+maxima of July 2025, sorted: 17.0, 20.2, 21.8, 21.9, 22.6, 22.9, 23.0,
+23.3, 24.5, 24.8, 24.8, 24.9, 25.3, 25.4, 25.6, 25.7, 25.8, 25.9, 26.2,
+26.4, 26.5, 27.0, 27.3, 27.8, 28.0, 28.2. Half of 26 is 13 places, a whole
+number: halfway between the 13th and the 14th value, (25.3 + 25.4) ÷ 2 =
+25.35 °C, the median. A quarter is 6.5 places: the next value up, the 7th,
+23.0 °C. Three quarters is 19.5: the 20th, 26.4 °C. The mean, 642.8 ÷ 26 =
+24.7 °C, lies below the median, pulled down by the one cold day.
+
+A box plot draws the quartiles as a box, the median as a line, and
+whiskers to the last value within 1.5 box lengths of the box; values
+beyond are dots. For July 2025 the box is 26.4 − 23.0 = 3.4 °C long, 1.5
+box lengths are 5.1 °C, the limits 17.9 and 31.5 °C, the whiskers end at
+20.2 and 28.2 °C, and 31 July, 17.0 °C, is a dot. For the daily maxima the box runs from 1.7 to 19.4 °C
+(17.7 °C long), the median is 10.5 °C, the limits are 1.7 − 26.55 =
+−24.85 and 19.4 + 26.55 = 45.95 °C, the whiskers end at −24.8 and 35.4 °C,
+and three colder days are dots: −24.9, −25.0 and −27.0 °C. The box runs
+across both peaks and the dip: five numbers cannot say "two peaks". The
+mirrored histogram shows them; with a smoothed outline it is called a
+violin plot.
+
+A scatter plot gives two columns a position each, one dot per row. Draw
+the mean of each column as a line and the plot falls into four parts. A
+point above both means or below both is on the same side; above one and
+below the other, on opposite sides. If the columns rise together, most
+points are on the same side; if one falls as the other rises, most are on
+opposite sides:
+
+| Pair | Days | Same side | Opposite | r |
+|--|--|--|--|--|
+| the maximum, the maximum of the day before | 1449 | 1356 | 93 | 0.96 |
+| the maximum, the day's minimum | 1367 | 1247 | 120 | 0.92 |
+| the maximum, the day's precipitation | 1297 | 683 | 614 | 0.09 |
+| snow depth, the maximum, December to February | 2399 | 916 | 1483 | −0.26 |
+
+The first three rows are the days of the 1500 drawn that have both values
+(on all 41 246 days with the day before, r is also 0.96). r, the
+correlation, is +1 on a rising line, −1 on a falling one, near 0 with no
+line. The count gives its sign and, roughly, its size, but r also weighs
+how far each point is from the two means. Anscombe's four tables (F. J.
+Anscombe, The American Statistician 27 (1973) 17) show the difference: 11
+points each, mean of x 9.0, mean of y 7.5 and r = 0.82 in all four, with
+10, 9, 9 and 7 points on the same side, 0, 1, 1 and 4 on opposite sides,
+and one on a mean line in each of the first three. They look nothing
+alike: a line with scatter, a curve, a line with one point off it, and ten
+points at one x with one point that makes the
+slope. A time series puts each value at its date and joins neighbours:
+86 years have 360 or more measured days (1918–2009), from 8.0 °C (1980)
+to 12.5 °C (1934), mean 10.3 °C. Whether they rise is a question for a
+fit with an uncertainty, not for the eye.
+
+### Misleading and honest (slides 55–64)
+
+The days of 20 °C or more in 2005–2009 were 96, 97, 96, 90 and 93. On an
+axis from 88 the bars of 2006 and 2008 are 9 and 2 units long, 4.5 times
+apart; the values are 1.08 times apart. Tufte's lie factor is the effect
+shown divided by the effect in the data, each effect a change over its
+starting value: shown (9 − 2) ÷ 2 = 3.5, in the data (97 − 90) ÷ 90 =
+0.078, lie factor 45; from zero, 1.0. Tufte: "Lie Factors greater than
+1.05 or less than .95 indicate substantial distortion" (E. R. Tufte, *The
+Visual Display of Quantitative Information*, 1983, p. 57).
+
+Ice days, days whose maximum stays below 0 °C, in 2003–2009: 58, 56, 65,
+64, 46, 28, 53. Circles with the radius following the days give 2005
+(65) twice the area of 2007 (46), where the count is 1.41 times: lie
+factor 1.0 ÷ 0.41 = 2.4. A running total of the days of 25 °C or more
+(32, 52, 84, 120, 160, 184, 203) never falls, though 2008 had 24 such
+days against 40 in 2007: −40% in the data, +15% in the total, lie factor
+−0.38. Since 2010 the file has an empty `TMAX` on many days, most of them
+in winter (2015: 239 of 365 days measured, 41 of the 90 days of January,
+February and December), so the ice days of incomplete years cannot be
+compared with complete ones: 2003–2025: 58, 56, 65, 64, 46, 28, 53, 44,
+27, 36, 39, 30, 8, 12, 17, 50, 21, 9, 38, 21, 9, 13, 17 (2025 to 24
+August). From 30 August to 4 October 2022 no value was recorded (36
+days); a line joined across the gap shows about 22 °C on 15 September,
+which nobody measured.
+
+The answer (slide 63): the mean, 10.4 °C, leaves out that there are two
+kinds of day, winter near 1–2 °C and summer near 20–21 °C, and few
+between them (997 days at 10–11 °C). The histogram shows it because each
+choice was made on a number: the 42 439 unflagged values of 42 719; bins
+of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
 
 ??? info "For the lecturer"
 
-    **Props:** a paper dictionary of about 1000 pages (slide 6). Slide 37
-    needs eight volunteers and nothing else.
+    **Slide 56, with the room:** step 1, ask "How many times more warm
+    days had 2006 than 2008? Hands up for about the same, for twice, for
+    four times or more." Count the hands aloud before step 2; ask one
+    person who said "four times" what they looked at; then the numbers
+    (97 and 90); then drag the axis from 88 to 0. `AxisStartBars` with
+    `src="p07_warm_days"` (2005–2009: 96, 97, 96, 90, 93 days),
+    `:start="88"`, `:stage` bound to the slide's clicks. From step 2 the
+    readout gives the ratio of the two bars (4.5 times at 88, 1.08 at 0)
+    beside the ratio of the two values (1.08).
 
-    **Before the lecture:** press one ▶ (slide 9) so that the browser's
-    Python is loaded. For slide 34, the folder of the three scripts above
-    with `ghcnd-stations.txt` and `ids2000.txt` (made by `make2000.py` of
-    Seminar 6), and a terminal open in it; the run times differ on the
-    lecturer's laptop: run `p6_06_algorithms_and_data_structures.py
-    --measure` there once and use its numbers.
+    **Before the lecture:** run the student's prompt on the room's own
+    chat tools and replace the machine row of slide 34 if the answers
+    differ; the three checks of slide 35 stay. Press ▶ once on slide 9 so
+    that the browser's Python is loaded.
 
-    **The machine check:** run the student's prompt on the room's own chat
-    tools before the lecture and replace the machine's line of slide 33 if
-    the answer differs. If a tool scans a list, slide 33 shows that line,
-    and its caption reads it: for each wanted id, a scan of the list.
+    **Time:** the main path is 122 minutes by the notes.
 
-    **Skip list, in this order:** the 32-bar runs of slides 39 and 44; the
-    bucket-count presses of slide 27 (slide 28 has 8 and 16 buckets); the
-    presses of slide 50 after "with the marks"; the second id of slide 21.
+    **Skip list, in this order:** slide 44 (Maunga Whau, 3 min), slide 30
+    (label size, 1), slide 61 (the line through the gap, 1.5), slide 25
+    (three bin widths, 1.5): 115 min without them. Anscombe's tables
+    (slide 52) stay: they are the check of r. Slide 48 stays: it defines
+    the median and the quartiles.
 
-    **A Business School block** can take slides 1–34 alone (Searching, A
-    Dict and the machine check, 71.5 min); slide 56 is the physics-specific
-    one.
+    **Two demos have an optional second use:** slide 21 with the bars on,
+    after slide 23 (5 of the first 6 bars reach 71.3, 133 of 200); slide
+    12 with "a sample of 1500", after slide 25.
 
-    **Demos:** eight slides of the main path carry one (16, 21, 27, 32,
-    39, 44, 50, 53) and slide 61 of For the Curious; each has a reset
-    button, and the presses are in the slide's note. A demo's state is the
-    same in the presenter window and on the projector.
+    **A Business School block** can take each part alone; slides 20–26
+    and 33 (the expected count, the error bar, the pull, the LHCb figure)
+    are the physics-specific run and fold together.
+
+    **The demos' controls** (each has "reset" and one line of
+    instruction at its foot; the audience's window follows the
+    presenter's):
+
+    - Slide 8: "next row", "all rows".
+    - Slide 12: the bin widths 10 to 0.05 °C; "counts" / "density"; "all
+      days" / "a sample of 1500"; "−30 to 40 °C" / "0 to 2 °C". A tap on a
+      bar reads its count. The sequence of the note: 5, 1, 0.05, then "0
+      to 2 °C"; at 0.05 °C on the whole range the bars merge, and the comb
+      shows only after the last press. The readout counts the bins from
+      the first one with a day to the last one and names that range: at
+      1 °C 63 bins from −27 to 36 °C, one empty.
+    - Slide 21: "draw again", "200 draws"; the bins 1–2, 20–21, 10–11 and
+      31–32 °C; "bars".
+    - Slide 40: the year (1952 to 2007 in steps of 5), "play" (about
+      20 s), "linear" / "log". A tap on a bubble names the country and
+      reads its three numbers; a tap on a continent's name dims the
+      others.
+    - Slide 42: "rainbow", "viridis", "diverging", "greys"; "coldest",
+      "warmest"; a tap on the grid reads any week.
+    - Slide 44: "surface", "map", "turn"; a drag turns it.
+    - For the Curious: slide 67, the month and "play"; slide 68, the
+      window in days; slide 79, the views "above", "front", "side", a
+      season under "months", "turn".
 
 ## Check yourself
 
-1. 20 steps: 1 000 000 < 2²⁰ = 1 048 576.
-2. 4 times: all pairs, 499 500 to 1 999 000.
-3. It may answer "not there" for an id that is there: it trusts the order.
-4. 59: halfway between the 4th and 5th values, (58 + 60) ÷ 2.
-5. Bucket 3: 65 + 66 = 131 = 8 × 16 + 3.
-6. 133 041 comparisons: `in` on a list is a scan.
+1. Four of every five bins empty: the step of the file.
+2. 0.039 per °C: 8329 ÷ 42 439 = 0.196, ÷ 5 °C.
+3. From 210 to 240 days: 15 × 15 = 225.
+4. About 2.2 bars below: (30 − 42) ÷ 5.5 = −2.2.
+5. 20: bars of 4 and 8, shown (8 − 4) ÷ 4 = 1, in the data (84 − 80) ÷
+   80 = 0.05.
+6. Diverging, centred on 0.
 
 ## Paired seminar
 
-[Seminar 6 · Algorithms](../seminars/seminar_06.md): the station list
-fetched by a module; a scan timed; halving with `bisect` on the file as it
-comes and after sorting; the elevations sorted, their two ends, the median
-and a percentile; a dict keyed by id and a tally of country codes; the
-lecture's machine check run live; then a problem: which two airports of
-Germany are nearest to each other, and how many distances did it take?
-
+[Seminar 6 · Visualisation](../seminars/seminar_06.md): Matplotlib on the
+Vilnius file fetched in class: the lecture's prompt run live, then the
+histogram in bins of 1 °C; 1500 days with error bars, the expected count
+and a logarithmic axis; the summer of 2022 with its gaps on two panels;
+142 countries on a linear and a logarithmic axis; then a problem: which
+bin width and which chart tell a visitor how long to wait for the next
+eruption of Old Faithful.

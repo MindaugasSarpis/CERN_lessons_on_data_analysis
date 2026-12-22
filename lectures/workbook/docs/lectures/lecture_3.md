@@ -22,10 +22,10 @@ byte 0A; a checksum named; the share as a fraction);
 **Used later in:** [Python and Environments](lecture_4.md) (a typed command
 starts `python`; arithmetic over a column; the remainder as `%`);
 [Git and GitHub](lecture_5.md) (`rebuild.sh` committed; a commit id is a
-checksum); [Algorithms and Data Structures](lecture_6.md) (a dict of
-counts; a bucket by remainder); [Data Visualisation](lecture_7.md) (counts
-in bins); Reproducible Workflows and Tests (rebuild and compare); Machine
-Learning (next-word counts).
+checksum); [Data Visualisation](lecture_6.md) (counts in bins, in a dict);
+Reproducible Workflows and Tests (rebuild and compare); [Algorithms and
+Data Structures](lecture_12.md) (a bucket by remainder); Machine Learning
+(next-word counts).
 
 ## What the lecture covers
 

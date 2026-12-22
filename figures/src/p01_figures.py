@@ -95,12 +95,13 @@ def bulbs(ax, x, cy, pattern, *, r=11, pitch=30):
 
 WEEKS = [  # the fourteen titles of the design's section 1, their short forms
     "Information and Data", "Inside a Computer", "The Command Line",
-    "Python and Environments", "Git and GitHub", "Algorithms and Data Structures",
+    "Python and Environments", "Git and GitHub",
     "Data Visualisation", "Describing Data and Probability", "Uncertainty of a Measurement",
     "Fitting by Gradient Descent", "A Signal on a Background",
-    "Reproducible Workflows and Tests", "From a Laptop to the Grid", "Machine Learning"]
-GROUPS = (("Tools", range(1, 7)), ("Data and statistics", range(7, 12)),
-          ("Scale and models", range(12, 15)))
+    "Reproducible Workflows and Tests", "Algorithms and Data Structures",
+    "From a Laptop to the Grid", "Machine Learning"]
+GROUPS = (("Tools", range(1, 6)), ("Data and statistics", range(6, 11)),
+          ("Workflows, scale and models", range(11, 15)))
 AIMS = ("tool-agnosticism", "reproducibility", "automation", "efficient work with data and files")
 
 
@@ -118,7 +119,7 @@ def _course_path():
             week = int(deck["slug"].split("-")[0])
             assert deck["title"].startswith(WEEKS[week - 1]), f"decks.json: week {week} is {deck['title']}"
     assert [w for _, weeks in GROUPS for w in weeks] == list(range(1, 15))
-    W, H = 846, 318
+    W, H = 846, 338
     fig, ax = style.diagram(W, H)
     row, top, head, size = 27, 6, 36, 14.5
     # each column as wide as its longest title needs
@@ -129,7 +130,7 @@ def _course_path():
     cols = [max(widths[w - 1] for w in weeks) + 44 for _, weeks in GROUPS]
     gap = (W - 2 - sum(cols)) / 2
     assert gap >= 12, f"course_path: the three columns leave a gap of {gap:.1f} px"
-    bottom = top + head + 6 * row + 8
+    bottom = top + head + 4 * row + 8 + 10 + 2 * row + 8   # the last group, the two weeks under it
     x = 1
     for (name, weeks), w in zip(GROUPS, cols):
         h = head + len(weeks) * row + 8

@@ -1,740 +1,566 @@
-# 8: Describing Data and Probability
+# 8: Uncertainty of a Measurement
 
-Which numbers describe one column of a table, and which rows do they leave
-out? The lecture answers on one file: the Palmer penguins, 344 adult birds
-of three species on three islands of the Palmer Archipelago, Antarctica,
-measured in 2007–2009. Their flipper lengths have two peaks and a mean of
-200.9 mm between them. The lecture first checks the table with five rules,
-each with a count; then builds the mean, the variance and the standard
-deviation by hand on four bill lengths and on all 342; then counts
-probabilities as shares of rows, draws birds at random to see a share
-become a chance, writes P(A and B) as a product, and multiplies P(A) and
-P(B) for independent events; and ends by splitting the table into groups,
-where a mean of all birds turns out to be a weighted mean of the species,
-and the sign of *r* turns.
+What does a ± say, and what can it not say? The lecture answers on two
+records. Michelson's 100 measurements of the speed of light, 1879, give a
+mean of 299 852.4 ± 7.9 km/s, which lies 118 to 152 km/s above the speed of
+light in air, depending on the route to that value. Rutherford and Geiger's
+counts of α particles, 1910, show that a count scatters by about its square
+root. From the counts the lecture builds n ± √n, the ± of a share and of a
+rate, and the ± of a calculated number by a nudge; then the Gaussian and its
+areas; then the ± of a mean, s ÷ √N, from the rule that independent
+uncertainties add in squares, which also explains the root of a count; then
+two measured numbers compared and combined; and it ends on what no ± from
+scatter shows: an offset shared by every run.
 
-The slides are schematic: tables, figures, demos, a formula with its
-numbers. The section **Lecture notes** below says in full sentences what
-the slides leave to the spoken word.
+The slides are schematic: figures, demos, a formula with its numbers. The
+section **Lecture notes** below says in full sentences what the slides
+leave to the spoken word.
 
-**Uses:** [Information and Data](lecture_1.md) (the mark a file writes for
-"unknown"); [Python and Environments](lecture_4.md) (the running total of
-a loop; Python counts from 0); [Algorithms and Data
-Structures](lecture_6.md) (sorting, the median, a percentile); [Data
-Visualisation](lecture_7.md) (a histogram and its bins; quartiles and the
-box plot).
-**Used later in:** [Uncertainty of a Measurement](lecture_9.md) (the
-uncertainty of a mean; the product rule); A Signal on a Background, and
-How a Collaboration Checks It (twenty looks; the product rule); From a
-Laptop to the Grid (signal and background counted in the 2 × 2 table);
-Machine Learning: from a Threshold to a Language Model (the 2 × 2 table; a
-weighted mean).
+**Uses:** [Data Visualisation](lecture_6.md) (a histogram and an error bar
+read off a figure); [Describing Data and Probability](lecture_7.md) (the
+mean and the standard deviation).
+**Used later in:** [Fitting by Gradient Descent](lecture_9.md) (the
+uncertainty of each point, the pull, χ²); A Signal on a Background, and
+How a Collaboration Checks It (√n per bin, significance, statistical
+against systematic); From a Laptop to the Grid and Machine Learning: from
+a Threshold to a Language Model (the ± of a share).
 
 ## What the lecture covers
 
-1. **The data and the question** (slides 1–5): the Palmer penguins; 342 of
-   344 birds measured, three species; what was measured on each bird.
-2. **Checking a Table** (slides 6–12): how files mark a missing value; the
-   NA cells of each column; why 11 rows have an NA; five checks, each with
-   a count (demo); ATLAS data certified for physics (CERN).
-3. **Centre and Spread** (slides 13–33): *i* and *x<sub>i</sub>*; the
-   running total and Σ; the mean; deviations; each deviation as a square
-   (demo); the variance; the variance of four bills drawn 100 000 times
-   (demo); the root and the standard deviation; the same steps on all 342
-   bills; the bills within one s; the median; the mean and the median when one
-   value is wrong (demo); percentiles, quartiles and the box plot; the
-   machine check.
-4. **Counting a Probability** (slides 34–52): species as shares; P(A); one
-   bird drawn at random, 10, 100 and 1000 times; two columns counted
-   together; a condition makes the table smaller (demo);
-   P(A | B); swapping the condition; P(A and B) as a product; a rapid
-   test on 100 000 people; the 663 who test positive (demo); independent events; probabilities
-   multiply; five coin tosses each (with the room); powers of 31 ÷ 32;
-   twenty looks at noise; at least one false find in *k* looks (demo).
-5. **A Table Split into Groups** (slides 53–61): *r* on two scatter plots,
-   the birds counted by the sides of the two means; the mean of all birds
-   from three species means; mean body mass on three islands, split by
-   species (demo; a confounder); bill depth against bill length by species
-   (Simpson's paradox); what allows the word cause; the answer; the
-   recap.
-6. **For the Curious** (62–69), **Check Yourself** (70–76), Glossary and
-   Symbols.
+1. **The data and the question** (slides 1–6): Michelson's 100
+   measurements; their mean more than 100 km/s above the speed of light in air; the mean
+   and s of four runs; the spread of 100 runs and the uncertainty of their
+   mean.
+2. **Counts** (slides 7–20): Rutherford and Geiger's 2608 intervals; the
+   table as bars; doubles in ten rolls of two dice (with the room); s of
+   the counts; a count scatters by about its root; counts simulated for a
+   chosen mean (demo); n ± √n; what an error bar shows; a share and its ±;
+   from a count to a rate; the ± of the mean interval by a nudge (demo).
+3. **The Gaussian** (slides 21–29): z; the histogram at the centre and
+   one, two, three widths out; the heights as powers of e; μ and σ; the
+   height of the top; the area between −z and +z (demo); the areas counted
+   on the 100 measurements.
+4. **The ± of a Mean** (slides 30–45): the four sums of two deviations;
+   the uncertainty of a sum as the long side of a triangle (demo);
+   independent uncertainties add in squares; two runs added, and the rule
+   checked on 50 pairs of the file; the sum of N; s ÷ √N; the machine
+   check; the scatter of the doubles and the root of a count, both from the
+   squares rule; 1000 means drawn at random (demo); what ±
+   one standard error means (demo); the distance from the reference in
+   standard errors; five blocks of twenty runs, as measured, shuffled
+   and by day (demo), and the scatter of their means; the machine's ± checked.
+5. **An Offset** (slides 46–57): the difference of two measured numbers in
+   uncertainties; the share of cases beyond |z|; statistical and
+   systematic uncertainty; the ± and the offset as runs are added (demo);
+   the Higgs boson mass measured twice in 2012 (CERN); two
+   measurements of one quantity combined;
+   writing a result; the answer; the recap.
+6. **For the Curious** (slides 58–68), **Check Yourself** (69–77),
+   Glossary and Symbols.
 
-Five **Quick Check** slides (11, 25, 31, 52, 56) state a task; the
-answer appears on a click.
+Four **Quick Check** slides (18, 29, 53, 54) state a
+task; the answer appears on a click.
 
 ## Mathematics used for the first time
 
+Each notion enters as a picture, a sentence, its symbols one at a time, a
+number from the records pushed through, and a check.
+
 | Notion | Slides | The number |
 |--|--|--|
-| *i*, which row; *x<sub>i</sub>*, the i-th value | 14–15 | x<sub>4</sub> = 36.7 mm, row 5 of the file |
-| Σ, the sum | 16–17 | 39.1 + 39.5 + 40.3 + 36.7 = 155.6 mm |
-| *x̄*, the mean | 18 | 155.6 ÷ 4 = 38.9 mm; all 342: 15 021.3 ÷ 342 = 43.92 mm |
-| a deviation, *x<sub>i</sub>* − *x̄* | 19 | +0.2, +0.6, +1.4, −2.2 mm; they add to 0 |
-| *s²*, the variance | 20–22 | 7.20 ÷ (4 − 1) = 2.40 mm² (÷ 4: 1.80 mm²) |
-| √, the root | 23 | √2.40 = 1.55, since 1.55² = 2.4025 |
-| *s*, the standard deviation | 24 | 1.55 mm; all 342: 5.46 mm |
-| P(A), a probability | 35–36 | P(Adelie) = 152 ÷ 344 = 0.44 |
-| a share as the chance of one draw | 37 | 438 Adelie in 1000 draws, 0.438; 152 ÷ 344 = 0.442 |
-| P(A \| B), a conditional probability | 38–41 | P(Adelie \| Dream) = 56 ÷ 124 = 0.45; P(Dream \| Adelie) = 56 ÷ 152 = 0.37 |
-| P(A and B) = P(A \| B) × P(B), the product rule | 42 | 0.262 × 0.488 = 44 ÷ 344 = 0.128 |
-| P(A) × P(B) for independent events | 45–49 | 0.495 × 0.438 = 0.217 against 73 ÷ 333 = 0.219; (31 ÷ 32)³⁰ = 0.39 |
-| *p*, the probability of one look; (1 − *p*)<sup>k</sup> | 50–51 | 1 − 0.95²⁰ = 0.64 |
-| the sides of the two means and the sign of *r* | 54, 58 | 107 on the same side, 235 opposite: −0.24 |
-| a weighted mean | 55–57 | (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm |
+| a count n and its ± √n | 13–16 | 10 097 ± 100 particles |
+| the ± of a share, √n ÷ N | 17 | 57 ÷ 2608 = 2.19 ± 0.29% |
+| a fixed factor; relative uncertainty | 19 | 0.5162 ± 0.0051 per s, 1.0% |
+| propagation by a nudge | 20 | 1.937 ± 0.019 s |
+| z, a distance in widths | 22 | (1070 − 852.4) ÷ 79.0 = +2.75 |
+| e and the Gaussian's heights | 24 | 0.607, 0.135, 0.011 at z = 1, 2, 3 |
+| μ, σ; the height of the top | 25, 26 | 25.2 values per bin |
+| the areas 68.3, 95.4, 99.7% | 27, 28 | 67, 97, 100 of the 100 runs |
+| σ₁, σ₂: adding in squares | 31–34 | √(3² + 4²) = 5; √(79.0² + 79.0²) = 111.7 km/s |
+| √n from the squares rule | 38, 39 | doubles: 1.18; particles: √3.87 = 1.97 |
+| σ<sub>x̄</sub> = s ÷ √N, the standard error | 35, 36 | 79.0 ÷ √100 = 7.9 km/s |
+| c, z against a reference; \|z\| | 42 | 117.9 ÷ 7.9 = +14.9 |
+| x̄₁, x̄₂: two means compared | 47, 48 | 0.215 ÷ 0.0771 = +2.8; 0.5% |
+| σ<sub>stat</sub>, σ<sub>syst</sub> | 49 | 7.9 (15) km/s; Michelson's ± 51 km/s |
+| the weighted mean, weights 1 ÷ σ² | 52 | 125.69 ± 0.42 GeV |
 
 ## Lecture notes
 
-### The data and the question (slides 1–5)
-
-The quote is from Laplace's *Essai philosophique sur les probabilités*
-(1814), in the English translation by F. W. Truscott and F. L. Emory
-(*A Philosophical Essay on Probabilities*, Wiley, 1902): "the theory of
-probabilities is at bottom only common sense reduced to calculus". A
-variant with "nothing but" circulates; the 1902 translation says "only".
-
-The Palmer penguins were measured by Kristen Gorman and the Palmer
-Station Long Term Ecological Research programme (K. B. Gorman, T. D.
-Williams and W. R. Fraser, "Ecological sexual dimorphism and environmental
-variability within a community of Antarctic penguins (genus
-*Pygoscelis*)", PLoS ONE 9(3): e90081, 2014), and packaged as
-`palmerpenguins` by Allison Horst, Alison Hill and Kristen Gorman (2020,
-doi:10.5281/zenodo.3960218). The file is
-`https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv`:
-15 241 bytes, 344 rows and 8 columns (`species`, `island`,
-`bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, `body_mass_g`,
-`sex`, `year`), SHA-256 `f204db2c…7a93`, the same on 17 and 21 December
-2026. The package's README: "Data are available by CC-0 license". The
-file writes `NA` for a value not known: 19 cells in 11 rows. Row 1 is
-`Adelie,Torgersen,39.1,18.7,181,3750,male,2007`; row 4,
-`Adelie,Torgersen,NA,NA,NA,NA,NA,2007`, is a bird with no measurement.
-
-The 344 birds are a sample: the rows the table holds, of all the birds
-that nest on the three islands. The paper says how they were chosen:
-"When study nests were found at the one-egg stage, both adults were
-captured to obtain blood samples used for molecular sexing and SI
-analyses, and measurements of structural size and body mass." Species:
-Adelie 152, Chinstrap 68, Gentoo 124.
-
-The opening histogram counts the 342 flipper lengths in 13 bins of 5 mm
-from 170 mm: 2, 6, 24, 45, 62, 51, 19, 19, 35, 36, 24, 11, 8. The peaks
-are at 190–195 mm (62 birds: 47 Adelie and 15 Chinstrap) and 215–220 mm
-(36, all Gentoo). The mean, 200.9 mm, lies between them, in a bin of 19;
-the median is 197 mm.
-
-The bill is measured along its upper ridge (the culmen), its depth as its
-height at the base; flipper length in millimetres, body mass in grams.
-
-### Checking a Table (slides 6–12)
-
-A file marks a value it does not know in one of three ways: an empty
-cell, a word (`NA`, `NaN`, `n/a`) or a number (`−999`, `9999`). The first
-two cannot be added; a number can, and enters every mean without a
-warning. The mark is found in the file or in its description, then
-counted.
-
-The `NA` of each column: none in `species`, `island` and `year`; two in
-each of the four measurements, in rows 4 and 272; eleven in `sex`. That
-is 19 cells in 11 rows; 333 rows have no `NA` at all, and 342 birds have
-their four measurements.
-
-The reasons are in the `Comments` column of the package's raw table,
-`…/inst/extdata/penguins_raw.csv` (53 098 bytes, the same 344 birds in
-the same order, 17 columns). Rows 4 and 272: "Adult not sampled." Rows 9,
-10, 11 and 12: "No blood sample obtained." (rows 10 and 11 add "for
-sexing"). Rows 48, 179, 219, 257 and 269: "Sexing primers did not
-amplify." (row 48 adds "Not enough blood for isotopes."). Sex was read
-from DNA in a blood sample. Rows 9–12 are the two adults of the nests N5
-and N6 on Torgersen, both dated 9 November 2007: missing values come in
-clusters. The nine birds without sex but with a mass weigh 4006 g on
-average, against 4202 g for all 342.
-
-A check is a rule with a count. Each rule is written from what a column
-means, before the file is counted, and its count is written down, zeros
-included:
-
-| Check | The rule | Rows that break it |
-|--|--|--|
-| Completeness | a value in every cell | 11 rows (19 cells) |
-| Validity | species and island each one of three names; sex `male` or `female`; year 2007, 2008 or 2009, the study's three seasons | 0, the `NA` aside |
-| Uniqueness | no row twice | 0 |
-| Consistency | a bird has all four measurements or none; its bill is longer than it is deep | 0; 2 birds have none; the smallest length − depth is 13.5 mm |
-| Units | bill length 25–70 mm, bill depth 10–25 mm, flipper 150–250 mm, body mass 2000–7000 g | 0; found 32.1–59.6 mm, 13.1–21.5 mm, 172–231 mm, 2700–6300 g |
-
-The limits of the Units rule are generous bounds around the size of an
-adult penguin of these species, chosen so that a value in the wrong unit
-falls outside: a mass typed in kilograms (3.75) or a flipper in
-centimetres (18.1). The table has no bird id, so Uniqueness here means
-that no two rows are equal in every column; the raw table has an id per
-bird.
-
-Slide 10 is a demo: the table of the five checks, and five buttons that
-each plant one mistake in a copy of the file and count the five rules
-again. Row 1's mass written in kilograms (3750 → 3.75): Units counts 1,
-and the masses found run from 3.75 to 6300 g. Row 1 written twice (345
-rows): Uniqueness 1. The eight `NA` measurements of rows 4 and 272
-written −999: Completeness still 11 rows, now 11 cells (the `NA` of
-`sex`); Units 2, with −999 the smallest value of all four columns;
-Consistency 2, since −999 − (−999) = 0 is not a bill longer than deep,
-and no bird is left with no measurement. Row 1's bill depth erased:
-Completeness 12 rows (20 cells), Consistency 1 (three measurements of
-four). `Adelie` typed `adelie` in row 1: Validity 1. The kilograms, the
-double row and the lower-case name are each counted by one check; the
-erased depth and the −999 by two. With the −999 Completeness counts
-fewer cells than in the published file: a mark that is a number passes
-the rule "a value in every cell".
-
-The CERN link: ATLAS certifies its data before any analysis uses them.
-Each part of the detector flags each luminosity block, a stretch of
-data-taking of about one minute ("In general one LB corresponds to a time
-period of 60 s"), and the blocks that pass every flag go into the Good
-Runs List, the files every analysis reads. Of the proton–proton data
-recorded at 13 TeV in 2015–2018, 95.6% were certified for physics (ATLAS
-Collaboration, "ATLAS data quality operations and performance for
-2015–2018 data-taking", JINST 15 (2020) P04003,
-[arXiv:1911.04632](https://arxiv.org/abs/1911.04632), abstract, read on
-21 December 2026). CMS publishes its lists of validated runs with its open
-data, for example
-[opendata.cern.ch/record/14211](https://opendata.cern.ch/record/14211).
-
-### Centre and Spread (slides 13–33)
-
-*i* numbers the rows that have a value, from 1 to N: the first five rows
-of `bill_length_mm` are 39.1, 39.5, 40.3, `NA` and 36.7 mm, so row 5 of
-the file is *i* = 4 and N = 4 (342 in the whole column). *i* is a label,
-not a measurement; Python counts from 0. *x<sub>i</sub>* is the value of
-row *i*: x<sub>1</sub> = 39.1 mm, x<sub>4</sub> = 36.7 mm.
-
-The running total of a loop, `total = total + x`, gives 39.1, 78.6, 118.9,
-155.6 mm. Σ, the Greek capital S, read "sum", writes it as one sign:
-Σ x<sub>i</sub> adds x<sub>i</sub> once for each *i* from 1 to N. The mean
-*x̄*, read "x bar", is the sum divided by the count: 155.6 ÷ 4 = 38.9 mm.
-
-A deviation is a value minus the mean: +0.2, +0.6, +1.4 and −2.2 mm. The
-deviations add to 0 for any values, because the mean is what makes them
-balance; so their mean says nothing about the spread. Squared, they
-cannot cancel: 0.04, 0.36, 1.96 and 4.84 mm², 7.20 mm² in all. The bird
-2.2 mm below the mean gives 4.84 of the 7.20, two thirds. Moving the line
-away from the mean makes the sum grow: 7.24 at 39.0 mm, 7.84 at 38.5, 8.64
-at 39.5, 10.44 at 38.0, 12.04 at 40.0; it is smallest at the mean.
-
-The variance *s²* is the squared deviations added and divided by N − 1:
-7.20 ÷ 3 = 2.40 mm². Divided by N it would be 1.80 mm². The four values
-lie closer to their own mean than to the mean of the whole column (the
-sum of squares is smallest at their own mean), so dividing by N gives too
-little on average; N − 1 makes up for it.
-
-The check of N − 1 by drawing (slide 22, a demo): four bills drawn at
-random from the 342, with replacement, the sum of their squared
-deviations from their own mean divided by 4 and by 3, 100 000 times. The
-demo's generator is mulberry32 with seed 8; each bill is the value at
-place ⌊u × 342⌋ of the column, counted from 0, for the next number *u*
-between 0 and 1. The first draw is 34.5, 45.7, 37.8 and 51.3 mm: mean
-42.3 mm, sum of squares 173.6 mm², 43.4 mm² divided by 4 and 57.9 mm² by
-3. Taken from 43.92 mm, the mean of all 342 bills, the squares of the same
-four add to 183.8 mm², more than from their own mean; that holds in every
-draw. The second, 45.2, 48.7, 46.1 and 36.7 mm, gives 20.3 and 27.0 mm²;
-over the two draws the means are 31.8 and 42.5 mm². One draw says
-little. After 1000 draws: 22.1 and 29.5 mm². After 100 000: 22.3 mm² and
-29.7 mm². Here the
-342 bills are all there is to draw from, so their own spread is the plain mean
-of their squares from 43.92 mm, 29.72 mm². Divided by 3 the four-bill variance agrees
-with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it, the
-(N − 1) ÷ N = 3 ÷ 4 of For the Curious.
-
-The root, √, is the side of a
-square with that area: √2.40 = 1.55, since 1.55² = 2.4025. The standard
-deviation *s* is the root of the variance, in the unit of the values:
-1.55 mm. It measures the spread, how far data lie from their mean. In
-centimetres the four bills give 3.89 cm, 0.0240 cm² and 0.155 cm: s
-follows the unit, s² its square.
-
-All 342 bills: Σ x<sub>i</sub> = 15 021.3 mm, *x̄* = 43.92 mm, the sum
-of squared deviations 10 164.2 mm², divided by N 29.72 mm², by N − 1
-29.81 mm², s = 5.46 mm. For four values the divisor changes the first
-digit, for 342 the third. s is larger than for the four because the four
-are Adelie of one island and the 342 are three species.
-
-The meaning of s, counted: 204 of the 342 bills (60%) lie within one s of
-the mean, between 38.46 and 49.38 mm; 336 (98%) within two s. The bills
-in bins of 2 mm from 32 mm: 3, 19, 40, 38, 36, 31, 37, 44, 37, 39, 11, 5,
-0, 2.
-
-The median is the middle of the sorted values: as many below it as
-above. With an even count it is the mean of the two in the middle: for
-the four bills (39.1 + 39.5) ÷ 2 = 39.3 mm; for the 342, the 171st and
-172nd, 44.4 and 44.5 mm, so 44.45 mm (mean 43.92 mm).
-
-The body masses (all multiples of 25 g): N = 342, mean 4202 g, median
-4050 g, s = 802 g. An outlier is a value far from the rest. One added
-value of −999, a mark read as a number, gives 343 values, mean 4187 g,
-median 4050 g, s 849 g. The heaviest bird, 6300 g, typed as 63 000 g
-gives mean 4368 g, median 4050 g, s 3277 g. The band from mean − s to
-mean + s is 3400–5004 g for the 342, 3338–5035 g with the −999 and
-1090–7645 g with the 63 000: with the typing mistake it holds every
-other bird. In the demo's quartile mode the box stays 3550–4750 g in
-both cases; the whiskers are 2700 and 6300 g with the −999 and 2700 and
-6050 g with the 63 000, and the wrong value is the one point beyond them. The median does not move: it
-reads a place in the sorted list. Whether an outlier is a mistake is found
-in the source, not in the plot. The lightest bird typed as 270 g in place
-of 2700 g: mean 4195 g, s 826 g; median and quartiles unchanged.
-
-A percentile is the value a given share of the way along the sorted list;
-the quartiles are the 25th and 75th percentiles. The course's rule:
-count share × N places along the sorted values; a whole number, halfway
-between that value and the next; otherwise the next value up. For the
-342 masses: 5% → 17.1 places, the 18th value, 3150 g; 25% → 85.5, the
-86th, 3550 g; 50% → 171, halfway between the 171st and 172nd, 4050 g;
-75% → 256.5, the 257th, 4750 g; 95% → 324.9, the 325th, 5650 g. Linear
-interpolation, pandas' default, gives the same five values here. The box
-plot draws the quartiles as a box, the median as a line, and whiskers to
-the last values within 1.5 box lengths: the box is 3550–4750 g, 1200 g
-wide, the fences 1750 and 6550 g, the whiskers 2700 and 6300 g; no mass
-lies beyond them.
-
-### The machine check (slides 32–33)
-
-Run on 21 December 2026: a chat assistant that runs Python, with
-`penguins.csv` attached, in three new chats. The question as a student
-types it:
-
-```text
-What is the mean bill length?
-```
-
-The same question as a specification:
-
-```text
-The file penguins.csv has 344 rows; a missing value is written NA. Take
-the column bill_length_mm (millimetres). Give its mean over the rows where
-it is not NA, to two decimals, the number of rows used and the number left
-out, and show the code.
-```
-
-All three chats ran code on the file and answered 43.92 mm, and each said
-that 2 rows are `NA` and that the mean is over the other 342. The
-expectation of the brief (a mean with no count, a mean of the 333
-complete rows, or a number from memory) did not happen. The slide shows
-what did happen; the check still applies, since the count is what tells
-the four means apart:
-
-| The 2 `NA` are | Values in the mean | Mean |
-|--|--|--|
-| left out | 342 | 43.92 mm |
-| set to 0 | 344 | 15 021.3 ÷ 344 = 43.67 mm |
-| left out with every row that has any `NA` | 333 | 43.99 mm |
-| read as −999, had the file used that mark | 344 | 37.86 mm |
-
-Filling the two with their species' means (an Adelie and a Gentoo) gives
-43.92 mm again and makes s smaller (5.454 against 5.460 mm). A script
-that calls `dropna()` on the whole table before taking the mean gets the
-third line without a word.
-
-??? note "Chat 1, as asked: the answer"
-
-    The mean bill length is **43.92 mm**. That is 43.9219 before rounding.
-
-    The file has 344 rows. Two of them have no bill length (they are marked `NA`), so I left them out and averaged the other 342. The script is at mean_bill.py.
-
-??? note "Chat 2, as asked: the answer"
-
-    The mean bill length is **43.92 mm**.
-
-    I took it from the `bill_length_mm` column of `penguins.csv`. The file has 344 rows, and 2 of them have no bill length (they show as `NA`). The mean is over the other 342 penguins: 43.9219 mm before rounding.
-
-??? note "Chat 3, as asked: the answer"
-
-    The mean bill length is 43.92 mm (43.9219 to four decimals).
-
-    I averaged the bill_length_mm column of penguins.csv across 342 penguins. Two rows have NA for bill length and were left out, so the file's 344 data rows give 342 values. No value failed to parse.
-
-    The script is mean_bill.py.
-
-??? note "The specification, in a fourth chat: the answer"
-
-    The mean of bill_length_mm over the rows where it is not NA is **43.92 mm**.
-
-    - Rows in the file: 344
-    - Rows used (value present): 342
-    - Rows left out (NA): 2
-
-    The unrounded mean is 43.9219298245614. I checked that 342 + 2 = 344. I used only the standard library, so there are no pandas or NaN-handling surprises. The script treats the literal `NA` (and an empty cell) as missing.
-
-    ```python
-    import csv, sys
-    path = sys.argv[1]
-    vals, na = [], 0
-    with open(path, newline="") as f:
-        r = csv.DictReader(f)
-        for row in r:
-            v = row["bill_length_mm"].strip()
-            if v == "NA" or v == "":
-                na += 1
-            else:
-                vals.append(float(v))
-    print(len(vals) + na, len(vals), na, f"{sum(vals)/len(vals):.2f}", sum(vals)/len(vals))
-    ```
-
-    It printed `344 342 2 43.92 43.9219298245614`.
-
-    The pandas equivalent is `s = pd.read_csv("penguins.csv", na_values="NA")["bill_length_mm"]`, then `round(s.mean(), 2)`, `s.notna().sum()` and `s.isna().sum()`.
-
-The paths in the answers are shortened to the file names.
-
-### Counting a Probability (slides 34–52)
-
-A probability is the share of the rows where a statement is true:
-P(A) = rows where A is true ÷ N, read "P of A". Species and island are
-never `NA`, so N = 344: P(Adelie) = 152 ÷ 344 = 0.44, P(Chinstrap) = 0.20,
-P(Gentoo) = 0.36. A probability lies between 0 and 1, and A and not A add
-to 1: P(not Adelie) = 192 ÷ 344 = 0.56.
-
-A share of rows is also the chance of one draw (slide 37). At random means
-that each of the 344 birds has the same chance of being drawn; 152 of the
-344 are Adelie. One bird is drawn, written down and put back, again and
-again (mulberry32 with seed 8, each bird the row at place ⌊u × 344⌋ of the
-file, counted from 0). The first ten are Adelie, Gentoo, Adelie, Gentoo,
-Gentoo, Gentoo, Chinstrap, Adelie, Gentoo, Adelie: 4 of 10 Adelie, 0.40.
-After 100 draws 45, 0.45; after 1000, 438, 0.438, beside the table's
-0.442. The share of the first draws jumps, since one bird of two or three
-is a large part; the share of a thousand moves little. A coin is a table
-of two rows, heads and tails, drawn from again and again; the person who
-tests positive on slide 43 is one draw from the 663 of the positive
-column.
-
-Two columns counted together give a table of counts:
-
-| | Biscoe | Dream | Torgersen | all |
-|--|--|--|--|--|
-| Adelie | 44 | 56 | 52 | 152 |
-| Chinstrap | 0 | 68 | 0 | 68 |
-| Gentoo | 124 | 0 | 0 | 124 |
-| all | 168 | 124 | 52 | 344 |
-
-"And" is one cell: P(Adelie and Dream) = 56 ÷ 344 = 0.16. "Or" is a row
-plus a column with the shared cell counted once: (152 + 124 − 56) ÷ 344 =
-0.64.
-
-A condition makes the table smaller. P(A | B), read "P of A given B",
-counts only the rows where B is true: P(A | B) = rows where A and B are
-true ÷ rows where B is true. On Dream: P(Adelie | Dream) = 56 ÷ 124 =
-0.45, P(Chinstrap | Dream) = 68 ÷ 124 = 0.55, P(Gentoo | Dream) = 0. Among
-the Adelie: on Biscoe 44 ÷ 152 = 0.29, on Dream 56 ÷ 152 = 0.37, on
-Torgersen 52 ÷ 152 = 0.34. Swapping the condition changes the count below
-the line: P(Dream | Adelie) = 0.37, not 0.45. P(Gentoo | Biscoe) = 124 ÷
-168 = 0.74, but P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo of the
-table lives on Biscoe.
-
-The product rule (slide 42) puts "and" and "given" together. The cell
-Adelie and Biscoe holds 44 of the 344 birds, 0.128. Write the same
-fraction with the 168 birds of Biscoe between: 44 ÷ 168 × 168 ÷ 344, where
-the 168 is divided out and multiplied back in. The first factor is
-P(Adelie | Biscoe) = 0.262, the second P(Biscoe) = 0.488, and 0.262 ×
-0.488 = 0.128. No property of penguins was used, so for any two statements
-about the rows P(A and B) = P(A | B) × P(B). For the Gentoo on Biscoe:
-0.738 × 0.488 = 0.360 = 124 ÷ 344.
-
-The rapid test: the Cochrane review CD013705 of rapid antigen tests
-(Cochrane Database of Systematic Reviews, 28 November 2025,
-doi:10.1002/14651858.CD013705.pub4) gives, for people without symptoms
-tested where testing was open to anyone, a sensitivity of 53.0% and a
-specificity of 99.6%, and works the example of a prevalence of 0.5%. On
-100 000 people: 500 infected, of whom 265 test positive and 235 negative;
-99 500 not infected, of whom 398 test positive and 99 102 negative; 663
-positive in all. The table is a 2 × 2 table: four counts, the truth in
-the rows and the test's decision in the columns, with margins labelled
-"all". Efficiency (also called sensitivity, or recall) is the share of
-true cases kept, read along the infected row: P(positive | infected) =
-265 ÷ 500 = 0.53. The false-alarm rate is the share of non-cases kept,
-read along the other row: P(positive | not infected) = 398 ÷ 99 500 =
-0.004. Purity is the share of kept cases that are true, read down the
-positive column: P(infected | positive) = 265 ÷ 663 = 0.40; the review
-gives the same 40%. It is counted on slide 43 as the other two are, after
-the room has guessed it; the demo of slide 44 then moves the share
-infected. The base rate is the share with the condition before
-any test, here 0.5%: 0.4% of 99 500 people is more people than 53% of 500.
-Of the positive, those infected are the true positives, those not infected
-the false positives. At 5% infected: 2650 true and 380 false positives, purity 0.87; at 0.1%:
-53 and 400, 0.12; at 10%: 5300 and 360, 0.94. The first slider of the
-demo has eight stops; the other four: 0.2%, 106 and 399, 0.21; 1%, 530
-and 396, 0.57; 2%, 1060 and 392, 0.73; 20%, 10 600 and 320, 0.97. Counts
-are rounded to whole people.
-
-Independent events: B says nothing about A, P(A | B) = P(A). Among the
-333 birds with a known sex, 165 are female (0.50): 73 of 146 Adelie
-(0.50), 34 of 68 Chinstrap (0.50), 58 of 119 Gentoo (0.49). Knowing the
-species does not help guess the sex. If the two were exactly independent,
-165 ÷ 333 × 119 = 59.0 of the Gentoo would be female; 58 are. Counts
-scatter, so a counted share is never exactly equal to another; "close to" is as much as a table can
-show. The equal sexes are how the birds were chosen, both adults of each
-nest, a male and a female (172 nests of two birds in the raw table; in the
-163 nests where both are sexed, one male and one female), not a fact
-about penguins. Island and species are not independent: P(Gentoo) = 0.36,
-P(Gentoo | Biscoe) = 0.74.
-
-For independent events the product rule becomes shorter (slide 46): P(A | B)
-is P(A), so P(A and B) = P(A) × P(B). Two cells of the penguin table show
-when that may be written:
-
-| A, B | counted | P(A \| B) × P(B) | P(A) × P(B) |
+### The data and the question (slides 1–6)
+
+Michelson measured the speed of light at the US Naval Academy, Annapolis,
+from 5 June to 2 July 1879, with a rotating mirror: a flash went from the
+turning mirror to a fixed mirror 1986.23 feet (605.4 m) away and back, and
+in that time the turning mirror moved on by a small angle, read on a
+micrometer. Each of the 100 values is one "set" of ten readings ("This
+was repeated till ten observations were taken, when the mirror was
+stopped, temperature noted, and beats counted. This was called a set of
+observations."). His report is dated Washington, 20 February 1880; the
+text and table are on Project Gutenberg (ebook 11753). `morley.csv`,
+R's copy, has the columns `Expt`, `Run` and `Speed`, the speed in km/s
+minus 299 000; its 100 values equal, row by row, the column "Velocity of
+light in air" of Michelson's table. The file does not say that the
+speeds are in air.
+
+The `Expt` column numbers five blocks of 20 runs in a row. They are not
+five experiments of Michelson's: S. M. Stigler divided the 100
+measurements, in time order, into five sets of 20 for a paper of 1977
+(HistData's help page). Two block boundaries fall between two sets of the
+same day (13 and 17 June).
+
+The file holds speeds in air, so it is compared with the speed of light in
+air, reached by three routes. (1) 299 734.5 km/s is what R's MASS and
+HistData packages give with the same data: "The currently accepted value, on
+this scale of measurement, is 734.5" (MASS); "arrived at by taking the
+'true' speed of light in a vacuum to be 299,792.5 km/sec, and adjusting for
+the velocity in air" (HistData). How it was derived is in none of the
+sources read for this lecture. (2) *c* divided by 1.00027, how many times
+slower light travels in air at 24.7 °C, the mean temperature of Michelson's
+table (76.4 °F; Ciddor's formula, green light), is 299 712 km/s. Michelson's
+own step between air and vacuum was 80 km/s, and *c* − 80 is 299 712.5: the
+two agree within 1 km/s. (3) Michelson takes
+75.6 °F as the average temperature of his experiments (the mean of his
+table's column is 76.4 °F), so his instruments were 13.1 °F warmer
+than the temperature he corrects them to, 62.5 °F. For the expansion of his
+micrometer screw, brass scale and steel tape he multiplied the final result
+by 1.00004, + 12 km/s; the 100 values in the file lack this. On the file's
+scale light in air is therefore 12 km/s lower still, 299 792.5 − 80 − 12 =
+299 700.5 km/s. Routes 2 and 3 are the same speed of light in air, without
+and with that correction; only the first differs from them for a reason not
+found. The mean of the file lies 117.9, 140.4 and 151.9 km/s above the
+three. The lecture computes z with the first, the highest, because it gives
+the smallest distance: 14.9 standard errors of 7.9 km/s, or 7.7 of 15.4; the
+other two give 17.8 and 19.2 (9.1 and 9.9). *c* in vacuum, 299 792.458 km/s,
+is not on the file's scale; the distance to it, 59.9 km/s or 7.6 standard
+errors (3.9), mixes air and vacuum. The conclusion is the same for each of
+the four: scatter alone does not explain the distance. Michelson's own value
+in vacuum was 299 944 ± 51 km/s (299 852 + 12 for his instruments + 80 for
+the air), 151.5 km/s above *c*, 3.0 of his own ±.
+
+The four runs of slide 5: 850, 740, 900, 1070; mean 890.0; deviations −40,
+−150, +10, +180; their squares add to 56 600 (km/s)²; divided by 3,
+18 866.7; s = 137.4 km/s. On all 100: mean 852.4, s = 79.0 km/s, and the
+mean is quoted ± 7.9 km/s. The bins of slide 6 (50 km/s from 600 km/s)
+hold 1, 1, 6, 12, 27, 28, 10, 11, 3, 1 runs.
+
+### Counts (slides 7–20)
+
+Rutherford and Geiger (with a note by H. Bateman), Philosophical
+Magazine 20 (1910) 698–707: "The source of radiation was a small disk
+coated with polonium, which was placed inside an exhausted tube, closed at
+one end by a zinc sulphide screen. The scintillations were counted in the
+usual way by means of a microscope on an area of about one sq. mm. of
+screen." Each flash was "recorded on a chronograph tape by closing an
+electric circuit by hand"; the counting took 5 days, and the tape was read
+off in intervals of 7.5 s. The paper does not say which of the two
+counted. The table (p. 701) adds four parts; its totals are 2608 intervals
+and 10 097 particles, a mean of 3.8715 per interval and 326 min in all.
+The open scan is on Zenodo (record 1430880, CC0). The paper notes that the
+bar at 4 particles is "nearly 5 per cent. larger than the theoretical":
+532 against 508.
+
+The dice (slide 11): a double has a chance of 1 in 6, so ten rolls give 1.67
+doubles on average. The shares of 0, 1, 2, 3 and 4 or more doubles are 16.2,
+32.3, 29.1, 15.5 and 7.0%. One student's count scatters by √(10 × 1/6 × 5/6)
+= 1.18, a little under √1.67 = 1.29 (derived on slide 38). On slide 13 the s
+of the room's own counts is worked out on the board by the steps of slide
+12: with 30 students, and "4 or more" taken as 4, it comes out at 1.15 give
+or take 0.15. With a much smaller chance per try the factor √(1 − chance)
+goes to 1 and the scatter is the root of the count: polonium atoms are many,
+and each decays in a 7.5 s interval with a tiny chance.
+
+s of the 2608 counts (slide 12): each row of the table stands for many
+equal intervals, so its squared distance from 3.8715 is counted that
+many times: 57 × 3.8715² = 854.3, 203 × 2.8715² = 1673.8, …; the 15 rows add
+to 9636.0; ÷ 2607 = 3.696; s = 1.92. The root of the mean is 1.97.
+
+The simulation (slide 14) splits each interval into 100 000 moments and
+lets a particle appear in each with a chance of mean ÷ 100 000. Its
+average over many sets is the expected number of intervals with each
+count; Poisson's expression (For the Curious) gives the same numbers
+without simulating. Over 100 000 simulated sets the bar at 4 averages
+508.4; between sets it scatters by 20 (√(508.4 × (1 − 508.4 ÷ 2608))).
+The two sets the demo shows have 537 and 512 intervals at 4 particles,
+beside the 532 of the table, and s = 1.92 and 1.93. With a mean of 100 a
+set has s = 10.05, with 16 it has 4.01, with 1 it has 1.00.
+
+Why the root stands in for the scatter (slide 15): a single count is the
+only estimate of its own mean, and a count scatters by the root of its
+mean. The same rule gives the ± of each bar of a histogram. Eight of the
+twelve bars from 0 to 11 reach the expected line within ± √n, as two in
+three should.
+
+The lower part of slide 16's figure gives the distance of each count from
+the expected line in units of its own bar, (count − expected) ÷ √count:
++0.4, −0.5, −1.2, 0.0, +1.0, +0.7, +1.2, −0.1, −3.4, −0.4, −0.4 and 0.0 for
+0 to 11 particles (at 4 particles 1.02, so the bar just misses the line).
+The far one is at 8 particles: 45 intervals against 68.0 expected. A bar of
+√45 = 6.7 is itself too short because the count came out low; in units of
+the root of the expected number, √68.0 = 8.2, the distance is −2.8. The
+counts at 12, 13 and 14 particles are 0, 1 and 1 against 1.3, 0.4 and 0.1
+expected, together 2 against 1.8. They have no number in the figure: the bar
+of a count of 0 has no length, and with less than about one interval
+expected ± √n describes nothing.
+
+A share (slide 17): with N fixed by the experiment, only n scatters, so
+the share n ÷ N carries √n ÷ N. The full rule has a further factor
+√(1 − share), which matters only for a large share. A rate (slide 19):
+10 097 ± 100 particles in 19 560 s, the time taken as exact: 0.5162 ±
+0.0051 per s, 1.0% either way. The mean interval between particles is
+1 ÷ rate (slide 20): moving the rate by its ± moves the interval from
+1.9372 s to 1.9183 and to 1.9566 s, by −0.0189 and +0.0194 s (the
+differences of the intervals as the demo prints them, to four decimals),
+1.937 ± 0.019 s. With a ± of 0.05 per s, ten times larger, the two changes
+differ (−0.171, +0.208 s): the curve bends, and one ± no longer describes
+the result. At a rate of 0.2 per s the same ± of 0.0051 moves the interval
+by −0.124 and +0.131 s: the curve is steeper there.
+
+### The Gaussian (slides 21–29)
+
+z counts how many widths a value lies from the centre, with its sign:
+(1070 − 852.4) ÷ 79.0 = +2.75. The histogram of the 100 runs has one peak
+and falls off alike on both sides. The Gaussian's height, as a share of
+its top, is e<sup>−z²/2</sup>: 0.607 at z = 1, 0.135 at 2, 0.011 at 3. e =
+2.718… is a fixed number, as π is. The factor 1 ÷ (σ √(2π)) in front
+makes the whole area 1; times 100 values and a bin of 50 km/s it gives
+25.2 values in the top bin of the 100 runs (28 in the file). One width out
+the curve gives 15.3; a bin's number is a count and scatters about it by
+√15.3 = 3.9, so the file's 12 and 10 lie 0.8 and 1.4 roots away. The areas
+between −z and +z belong to z, not to the unit: 68.3% for z = 1, 95.4%
+for 2, 99.7% for 3, 95.0% for 1.96. Counted on the file: 67, 97 and 100 of
+the 100 runs.
+
+### The ± of a mean (slides 30–45)
+
+Two independent deviations of ±3 and ±4, each high or low by the toss of a
+coin, give four sums: +7, −1, +1, −7. The mean of their squares is 25: a
+typical sum of 5, not 7. In general (first + second)² = first² + second² +
+2 × first × second, and the middle term averages zero when the two do not
+depend on each other: independent uncertainties add in squares. Two runs
+added scatter by 79.0 × √2 = 111.7 km/s.
+
+Slide 34 tests that on the file. With the 100 runs in a shuffled order, 50
+sums of two scatter by 111.7 km/s, the rule's number to the digit, which is
+luck: 50 sums give their scatter only roughly. Over 1000 shuffled orders it
+is 111.8 give or take 8, from 85.5 to 131.6. With the runs paired as they
+were measured, 1 and 2, 3 and 4, the 50 sums scatter by 137.0, more than in
+any of the 1000 shuffled orders. The table "The Squares Rule Written Out"
+(For the Curious) shows where the difference sits: averaged over the 50
+pairs (÷ 49) and rounded to tens, first² + second² is 12 550 (km/s)² for
+neighbours and 12 610 for the shuffled pairs, but 2 × first × second is
++6220 for neighbours and −140 for the shuffled ones; 12 550 + 6220 = 18 770
+= 137.0². Neighbouring runs tend to lie on the same side of the mean: they
+are not independent.
+
+N independent runs added scatter by s √N; the mean, the sum divided by N,
+by s √N ÷ N = s ÷ √N: 7.9 km/s for 100 runs. That is the standard error of
+the mean. Four times the runs halve it: 400 runs give ± 4.0 km/s.
+
+A count is a sum too, so the same rule gives its root (slides 38 and 39).
+Count a roll of two dice as 1 for a double and 0 for none. Its mean is 1/6.
+One roll in six lies 5/6 above it, five in six lie 1/6 below; the mean of
+the squares is 1/6 × (5/6)² + 5/6 × (1/6)². Both terms hold 1/6 × 5/6, and
+what is left of them, 5/6 + 1/6, is 1, so the mean of the squares is 1/6 ×
+5/6 = 0.139: chance × (1 − chance), whatever the chance. Ten independent
+rolls add ten of these: 1.39, and the root is 1.18 doubles. For the α
+particles each interval is 100 000 moments, each with a particle by a chance
+of 3.8715 ÷ 100 000 = 0.0000387. One minus that chance is 0.99996, so the
+mean of the squares of one moment is the chance itself, and 100 000 of them
+add to 3.87: the mean count. The root of the mean count, 1.97, is therefore
+the scatter; the table has 1.92. This is why a count n carries ± √n, and why
+the rule needs events that are rare in each moment and independent.
+
+Drawn at random from the 100 runs, 1000 means of N = 1, 4, 16 and 100
+scatter by 80.6, 38.9, 19.1 and 7.90 km/s, beside s ÷ √N = 79.0, 39.5, 19.8
+and 7.90 (slide 40). Drawing the measured values again with replacement and
+reading the spread of the recomputed number is called the bootstrap; it
+needs no formula, so it also gives the ± of a median. An interval of ± one
+standard error holds the long-run mean in about two repetitions of three. In
+the demo of slide 41, 40 of the first 50 intervals hold it, more than the 34
+expected, and 35 of the next 50; the 40 sets of 50 hold it between 27 and 42
+times, and all 2000 intervals 1368 times, 68.4%. With ± two standard errors
+1923 of the 2000 hold it, 96.2% beside the Gaussian's 95.4%: these 2000
+means scatter by 17.2 km/s, a little less than the 17.7 used for the ±.
+
+The z of the mean against the highest of the three values for light in air
+is 117.9 ÷ 7.9 = +14.9: far beyond anything scatter gives. The five blocks of 20 runs answer part of
+it: their means, 909.0, 856.0, 845.0, 820.5 and 831.5, scatter by
+34.4 km/s, twice the 17.7 expected for 20 independent runs; the 81 means of
+any 20 neighbouring runs scatter by 32.4. The same 100 values in a
+shuffled order give block means that scatter by 18.1, 13.2 and 9.4 km/s
+(the three orders of slide 43's demo); over 1000 shuffled orders the
+scatter is typically 17.4 km/s, and one order of the 1000 reaches 34.4.
+Runs close in time share
+something (the setting of the apparatus, the air, the observer's eye), so
+the 100 runs are not 100 independent values. Taking the five block means
+as five values gives ± 15.4 km/s, and z = 7.7.
+
+Michelson's table gives the date of every run, so the demo can also sort
+the runs by day: 18 days with 1 to 10 runs each. Within a day the runs
+scatter by 62.5 km/s about the mean of the day. If the days shared nothing,
+the mean of a day with n runs would lie within 62.5 ÷ √n of 852.4 about two
+times in three, and beyond three times that in 3 cases of 1000. Four of the
+18 days lie beyond 3: 9 June (958.0 km/s, 5 runs, z = +3.8), 12 June
+(740.0, 3 runs, −3.1), 13 June (940.0, 10 runs, +4.4) and 21 June (791.0,
+10 runs, −3.1). Runs of one day share something that changes from day to
+day.
+
+The step from 7.9 to 15.4 is a factor of 34.4 ÷ 17.7 = 1.95. The Particle
+Data Group does the same with an average whose inputs scatter more than
+their own ± allow: "We increase our quoted error … by a scale factor S"
+(Review of Particle Physics 2024, introduction, section 5.2.2), where S is
+this ratio written with χ², a sum that the lecture on fitting explains.
+
+### The machine check (slides 37 and 45)
+
+The question as a student types it: "Here is `morley.csv`, Michelson's
+measurements of the speed of light. What is the speed of light from these
+100 measurements, with its uncertainty?", with `morley.csv` attached. Run
+on 22 December 2026 in three new chats of an assistant that runs Python.
+All three ran code. The expected failure, a bare ± 8 read as the whole
+uncertainty, did not happen: all three found the blocks' scatter and gave
+± 15 as the more honest ±. All three called the blocks "5 experiments",
+which the file does not say, and compared the mean with the speed of light
+in vacuum, while the file holds speeds in air.
+
+| Run | Result | The blocks | Compared with |
 |--|--|--|--|
-| female, Adelie (of 333) | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
-| Adelie, Biscoe (of 344) | 44 ÷ 344 = 0.128 | 0.262 × 0.488 = 0.128 | 0.442 × 0.488 = 0.216 |
+| 1 | 299 852 ± 8 km/s, "too optimistic"; ± 15 "between-experiment-aware" | "5 experiments of 20 runs", ANOVA F = 4.29, p = 0.003, "a shared systematic error per experiment" | 299 792.458: "about 60 km/s too high", 7.6 standard errors naive, about 4 with ± 15 |
+| 2 | 299 852 ± 8 km/s; "a more honest uncertainty is about ± 15" | the same ANOVA; a 95% interval of ± 43 (t, 4 degrees of freedom) | the same: 7.6 and about 4 |
+| 3 | 299 852 ± 15 km/s; ± 8 "too optimistic" | the same ANOVA; ± 43 for 95% | "about 4 standard errors away" |
 
-The third column gives the count in both rows, as the product rule always
-does. In the last column P(A) stands in place of P(A | B): 0.495 for 0.500
-in the first row, a gap of 0.002 in the product; 0.442 for 0.262 in the
-second, and the product is 0.216 where 0.128 is counted, because the
-species depends on the island: 44 of the 168 birds on Biscoe are Adelie,
-152 of all 344. The first row is of the 333 birds with a known sex, so its
-P(Adelie) is 146 ÷ 333 = 0.438, not 152 ÷ 344 = 0.442.
+The answers in full:
 
-Two coin tosses have four outcomes, HH, HT, TH, TT, and heads twice is one
-of the four: one toss does not change the next, and 1 ÷ 2 × 1 ÷ 2 = 0.25
-(slide 48, after the room has tossed).
+??? note "Run 1"
+    From the 100 measurements, the speed of light comes out as
+    **299,852 ± 8 km/s** (mean ± standard error). The 8 is only the
+    statistical part, and I'd call it too optimistic. The
+    between-experiment-aware uncertainty is about ±15 km/s.
 
-Five tosses give five heads with probability 1 ÷ 2 × 1 ÷ 2 × 1 ÷ 2 ×
-1 ÷ 2 × 1 ÷ 2 = (1 ÷ 2)⁵ = 1 ÷ 32 = 0.031, and anything else with 31 ÷ 32 = 0.96875. People toss independently, so
-each further person multiplies the chance that nobody has five heads by
-31 ÷ 32: 0.969, 0.938, 0.909, 0.881, 0.853 for one to five people, 0.728
-for 10, 0.530 for 20, 0.386 for 30. A power counts the factors:
-0.969³⁰ = 0.39, so somebody in a room of 30 has five heads with
-probability 0.61. On average a room of 30 holds 30 ÷ 32 = 0.94 people
-with five heads.
+    The file doesn't say what the `Speed` column means. These are the
+    standard Michelson data from R's `morley` set, where `Speed` is km/s
+    minus 299,000. I assumed that, so a value of 850 means 299,850 km/s.
 
-The same steps with a look at noise: *p* is the probability of a false
-find in one look, here 0.05. A look is another column, another group,
-another threshold, another binning. In *k* independent looks, P(no false
-find) = (1 − *p*)<sup>k</sup>: 0.95, 0.9025, 0.857 for one to three
-looks, 0.488 for 14, 0.358 for 20; at least one false find: 0.05, 0.10,
-0.14, 0.51, 0.64. From 14 looks on a false find is more likely than not;
-for 50 looks, 0.92; for 10, 1 − 0.60 = 0.40. The demo's 1000 runs (its
-generator, mulberry32 with seed 8, a fresh generator for each *k*) count
-616 runs with a find at *k* = 20, 487 at *k* = 14 and 49 at *k* = 1:
-0.62, 0.49 and 0.05 against the computed 0.64, 0.51 and 0.05. At
-*k* = 20 the first run has its find in look 20, the second in look 5.
+    **Simple analysis, treating all 100 as one sample**: the mean of
+    `Speed` is 852.4, the standard deviation is 79.0 and the median is
+    850. The standard error is 79.0 / √100 = 7.9. That gives 299,852.4 ±
+    7.9 km/s. A 95% interval is about ±15.7, so roughly 299,837 to
+    299,868 km/s. The file has no missing values or duplicates. The range
+    is 620 to 1070, so there are a few high and low outliers, but the
+    median agrees with the mean.
 
-### A Table Split into Groups (slides 53–61)
+    **Why ±8 is too optimistic.** The 100 measurements are 5 experiments
+    of 20 runs each, and the experiments don't agree with each other
+    (means 909.0, 856.0, 845.0, 820.5, 831.5; standard deviations 104.9,
+    61.2, 79.1, 60.0, 54.2). An ANOVA across experiments gives F = 4.29
+    and p = 0.003, so the differences between experiments are real.
+    Experiment 1 is the high one. That means a shared systematic error per
+    experiment, and the 100 runs are not independent. A standard error
+    treating them as independent understates the uncertainty. Using the
+    scatter of the five experiment means instead, the standard error is
+    15.4 km/s. The result is then 299,852 ± 15 km/s.
 
-*r* says how closely two columns follow a line: +1 on a rising line, −1
-on a falling one, near 0 with no line. On these plots its sign can be read
-from a count (slide 54). Draw the mean of each column as a line; a bird is on the same side of both
-if both its values lie above their means, or both below, and on opposite
-sides if one is above and the other below. Body mass and flipper length:
-297 of the 342 birds on the same side, 45 on opposite sides, *r* = +0.87.
-Bill depth and bill length: 107 and 235, *r* = −0.24. No bird lies exactly
-on a mean. The two deviations multiplied are positive on the same side and
-negative on opposite sides, and *r* adds these products; so a bird far
-from both means counts more in *r* than a bird near them. In every plot of
-this lecture the larger count has the sign of *r*; it does not have to: one
-bird far enough from both means can outweigh several near them.
+    **Compared with the modern value.** The modern value is 299,792.458
+    km/s. Michelson's result is about 60 km/s too high. That is roughly
+    7.6 standard errors on the naive ±7.9 and about 4 on the ±15 version.
+    The difference is a systematic bias in the apparatus or method, not
+    statistical noise. It also shows that the statistical uncertainty
+    alone misses most of the real error.
 
-A weighted mean counts each group as often as it has rows. The mean bill
-length by species: Adelie 38.79 mm (151 birds), Chinstrap 48.83 mm (68),
-Gentoo 47.50 mm (123). The plain mean of the three is 45.04 mm; weighted
-by the birds, (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm,
-the mean of all 342 bills. The weighted sum is 15 020.2 mm, not 15 021.3,
-because the three means are rounded; both give 43.92. A quick check:
-(100 × 40 + 300 × 48) ÷ 400 = 18 400 ÷ 400 = 46 mm, not 44.
+??? note "Run 2"
+    From these 100 measurements the speed of light is 299,852 ± 8 km/s
+    (standard error, 1 sigma). A more honest uncertainty is about ± 15
+    km/s, because the five experiments disagree with each other.
 
-Mean body mass by island: Biscoe 4716 g (167 birds weighed), Dream 3713 g
-(124), Torgersen 3706 g (51). Split by species: the Adelie weigh 3710 g on
-Biscoe (44), 3688 g on Dream (56) and 3706 g on Torgersen (51), within
-22 g; the Chinstrap on Dream 3733 g (68); the Gentoo, all on Biscoe,
-5076 g (123). Biscoe's mean is high because 123 of its 167 birds are
-Gentoo: (44 × 3710 + 123 × 5076) ÷ 167 = 4716 g, and Dream's (56 × 3688 +
-68 × 3733) ÷ 124 = 3713 g. An island's mean is the weighted mean of its
-species. The difference between the islands vanishes inside a species; it
-does not reverse. Species is a confounder here: a third column that goes
-with both columns compared, with the island and with the body mass.
+    **Units.** The `Speed` column in `morley.csv` is km/s with 299,000
+    subtracted, as in the standard Michelson-Morley dataset. A value of
+    852.4 means 299,852.4 km/s.
 
-Bill depth against bill length again, now by species (slide 58). Over all
-342 birds, with means 43.92 and 17.15 mm, 107 are on the same side and 235
-opposite. Each species about its own two means:
+    **Simple estimate, treating all 100 values as independent**: mean
+    852.4, so 299,852.4 km/s; sample standard deviation 79.0 km/s;
+    standard error 79.0 / √100 = 7.9 km/s; 95% interval about ±15.7 km/s,
+    so 299,837 to 299,868 km/s; median 850, so the mean is not being
+    pulled much by outliers. The range is 620 to 1070.
 
-| Species | Birds | Mean length, depth | Same side | Opposite | *r* |
-|--|--|--|--|--|--|
-| Adelie | 151 | 38.79, 18.35 mm | 93 | 58 | +0.39 |
-| Chinstrap | 68 | 48.83, 18.42 mm | 55 | 13 | +0.65 |
-| Gentoo | 123 | 47.50, 14.98 mm | 96 | 27 | +0.64 |
-| added | 342 | | 244 | 98 | |
+    **Why the ±8 is too small.** The 100 values are 5 experiments of 20
+    runs each, and the experiments differ more than chance allows (the
+    same five means and standard deviations as run 1). A one-way ANOVA
+    across experiments gives F = 4.29, p = 0.003. Experiment 1 is high and
+    noisier than the rest. The runs inside an experiment share setup
+    conditions, so they are not fully independent.
 
-The same birds, and the count turns from 107 against 235 to 244 against
-98: within every species a longer bill goes with a deeper one. The minus
-over all birds comes from the means of the species. A Gentoo's bill is on
-average 8.7 mm longer than an Adelie's and 3.4 mm shallower, so the step
-from one cloud of points to the other goes down while each cloud goes up.
-Simpson's paradox is a relation that reverses when the table is split into
-groups; the confounder is again the species.
+    **More defensible uncertainty.** Treat the 5 experiment means as the
+    independent units. Their spread is 34.4 km/s, so the standard error of
+    the grand mean is 34.4 / √5 ≈ 15.4 km/s. A 95% interval using a
+    t-distribution with 4 degrees of freedom is about ±43 km/s.
 
-What allows the word cause, a change in one thing that brings a change in
-another: before "A causes B", rule out chance (twenty looks give a false
-find with probability 0.64), a confounder (a third column that goes with
-both columns compared: species goes with the island and with body mass,
-and with bill length and with bill depth), and selection (which rows are
-in the table: adults at study nests, in the egg stage; 2 of 344 not
-measured). In an experiment the treatment is assigned at random, by
-drawing lots, so no third column goes with it. Nobody assigned a bird to
-an island or a bill to a bird: the table is an observation.
+    **Result:** c ≈ 299,852 ± 8 km/s (statistical, naive), or ± 15 km/s
+    allowing for experiment-to-experiment variation.
 
-The answer: flipper length 200.9 mm, s = 14.1 mm, from 342 of 344 birds.
-By species: Adelie 190.0 mm (s 6.5 mm, 151 birds), Chinstrap 195.8 mm
-(s 7.1 mm, 68), Gentoo 217.2 mm (s 6.5 mm, 123). The band from mean − s to
-mean + s, 186.9–215.0 mm, holds 215 of the 342 birds, 63%. One number
-leaves out the 2 birds not measured, the spread and the species. The two
-peaks of the opening histogram are two groups of species, and the mean of
-all lies between them because it is their weighted mean.
+    **Comparison with the modern value.** The modern value is 299,792.458
+    km/s, about 60 km/s below this mean. That is roughly 7.6 sigma against
+    the naive error and about 4 sigma against the ±15 km/s error. So the
+    data are biased high by something the scatter does not capture, a
+    systematic error in the apparatus or method. The 100 runs cannot
+    reveal that bias on their own. The quoted uncertainty is only the
+    random part.
 
-### For the Curious (slides 62–69)
+??? note "Run 3"
+    The speed of light from Michelson's 100 runs is 299 852 km/s, with an
+    uncertainty of about ±15 km/s (1 standard error, 5 experiments). If
+    you ignore the experiment-to-experiment differences, the uncertainty
+    is ±8 km/s, but that is too optimistic.
 
-**Why N − 1.** For any draw of four bills the squares taken from the mean
-of all 342, 43.92 mm, are the squares taken from the draw's own mean *x̄*
-plus 4 × (*x̄* − 43.92)²: each deviation from 43.92 is the deviation from
-*x̄* plus the same step *x̄* − 43.92, and the cross terms cancel because
-the deviations from *x̄* add to 0. In the first draw of slide 22 that is
-183.8 = 173.6 + 4 × (42.325 − 43.92)² = 173.6 + 10.2 mm². Over the 100 000
-draws the means of the three parts are 118.86 = 89.12 + 29.74 mm². The
-first, divided by 4, is the column's own 29.7 mm². The last part, which
-squares from *x̄* lack, is one quarter of the first, 1 of N: what is left,
-89.12, is three quarters, N − 1 of N, and 89.12 ÷ 3 = 29.7 again. The
-quarter is counted here on the draws; that it is exactly 1 ÷ N on average
-follows from how much the mean of N values scatters.
+    The file has 5 experiments of 20 runs each. The values are speeds in
+    km/s minus 299 000, which is how Michelson's data is usually stored,
+    so I added 299 000 back. Mean of all 100 runs: 852.4, so c = 299 852.4
+    km/s. Standard deviation of the runs: 79.0. Treating the 100 runs as
+    independent gives a standard error of 7.9 km/s, and a 95% interval of
+    about 299 837 to 299 868. The runs are not independent, though. The
+    experiment means are 909, 856, 845, 820.5 and 831.5, and a one-way
+    ANOVA gives F = 4.29, p = 0.003. Each experiment has its own offset,
+    so the right error bar comes from the spread between experiments:
+    15.4 km/s. A 95% interval from that is about ±43 km/s (t with 4
+    degrees of freedom), so roughly 299 810 to 299 895 km/s.
 
-**The formula of *r*.** For the first four measured birds: lengths 39.1,
-39.5, 40.3, 36.7 mm, mean 38.9 mm; depths 18.7, 17.4, 18.0, 19.3 mm, mean
-18.35 mm. The products of the deviations: 0.07, −0.57, −0.49, −2.09 mm²,
-sum −3.08 mm². s of the lengths 1.549 mm, of the depths 0.827 mm.
-*r* = −3.08 ÷ (3 × 1.549 × 0.827) = −3.08 ÷ 3.843 = −0.80. Four birds of
-one species; over all 151 Adelie *r* is +0.39. Four points say little.
+    Result: c = 299 852 ± 15 km/s (1 standard error). The accepted value,
+    299 792.458 km/s, lies about 60 km/s below this, roughly 4 standard
+    errors away. That is a systematic offset in the 1879 measurements that
+    the spread of the runs does not capture.
 
-**Bayes' rule.** P(infected | positive) = P(positive | infected) ×
-P(infected) ÷ P(positive) = 0.53 × 0.005 ÷ 0.00663 = 0.40, the same as the
-count 265 ÷ 663.
+By hand: 852.4 ± 79.0 ÷ √100 = 299 852.4 ± 7.9 km/s; the five block means
+scatter by 34.4 km/s against 17.7 expected, ± 15.4; against light in air,
+118 to 152 km/s, at least 14.9 or 7.7 standard errors. The check on
+slide 45: the arithmetic agrees; what the blocks are (20 runs in a row,
+not experiments) and which reference is on the file's scale (light in
+air, not in vacuum) the machine did not check: it mixed air and vacuum and
+gave 59.9 km/s, where the file's own scale gives 118 to 152.
 
-**Berkeley, 1973.** The table: P. J. Bickel, E. A. Hammel and J. W.
-O'Connell, "Sex Bias in Graduate Admissions: Data from Berkeley", Science
-187 (1975) 398–404 (pages as Crossref gives them; R's documentation
-prints 398–403); R's `UCBAdmissions`, "Aggregate data on applicants to
-graduate school at Berkeley for the six largest departments in 1973
-classified by admission and sex", via Rdatasets,
-`https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv`
-(590 bytes, 24 rows, 5 columns: `rownames`, `Admit`, `Gender`, `Dept`,
-`Freq`; header `rownames,Admit,Gender,Dept,Freq`, row 1
-`1,Admitted,Male,A,512`). No licence is stated for the data; Rdatasets:
-"My understanding is that these datasets are free to re-distribute." The
-counts add to 4526 applicants. The paper's whole study is a different
-table: 12 763 applications to 101 departments, 8442 men (about 44%
-admitted) and 4321 women (about 35%).
+The same question as a specification: "`morley.csv`: `Expt` 1–5 (blocks
+of 20 consecutive runs), `Run` 1–20, `Speed` = measured speed of light in
+km/s minus 299 000. Give the mean with its standard error and say what the
+± covers. Give the five block means and say whether their scatter agrees
+with s ÷ √20. Compare the mean with the reference 299 734.5 km/s, in
+standard errors." Both prompts are run live in the seminar.
 
-In the six departments, men 1198 of 2691 were admitted (44.5%), women 557
-of 1835 (30.4%). By department, A to F:
+### An offset (slides 46–57)
 
-| Dept. | men: applied | men: admitted | women: applied | women: admitted |
-|--|--|--|--|--|
-| A | 825 | 62.1% | 108 | 82.4% |
-| B | 560 | 63.0% | 25 | 68.0% |
-| C | 325 | 36.9% | 593 | 34.1% |
-| D | 417 | 33.1% | 375 | 34.9% |
-| E | 191 | 27.7% | 393 | 23.9% |
-| F | 373 | 5.9% | 341 | 7.0% |
-| all | 2691 | 44.5% | 1835 | 30.4% |
+Two measured numbers are compared by the squares rule, which asks that they
+be independent. Rutherford and Geiger's table is printed in four parts:
+"For convenience the tape was measured up in four parts, the results of
+which are given separately in horizontal columns I. to IV." They are
+separate stretches of the tape, so separate counts. Parts I and II together
+hold 5513 particles in 1388 intervals, 3.972 ± 0.053 per interval (√5513 ÷
+1388 = 0.0535); parts III and IV hold 4584 in 1220, 3.757 ± 0.055 (0.0555).
+The difference, 0.215, over √(0.0535² + 0.0555²) = 0.0771 gives z = +2.8; a
+Gaussian puts 0.5% of cases beyond |z| = 2.8, both sides together. Was the
+average really constant? The counting took five days, and "in order to
+correct for the decay, the polonium was moved daily closer to the screen in
+order that the average number of α particles impinging on the screen should
+be nearly constant": it was kept constant by hand. The paper does not say
+that the parts follow each other in time, so no more is read into the
+difference here. The four parts alone read 4.01, 3.92, 3.75 and 3.76. They
+can be paired in three ways, and the other two pairings give z = 0.8 and
+0.9; whoever looks at all three and shows the largest has up to three times
+0.5%.
 
-Women are admitted more often in A, B, D and F. Each overall rate is the
-weighted mean of the six rates, weighted by applications: women (89 + 17
-+ 202 + 131 + 94 + 24) ÷ 1835 = 557 ÷ 1835 = 30.4%; men (512 + 353 + 120
-+ 138 + 53 + 22) ÷ 2691 = 1198 ÷ 2691 = 44.5%. The confounder is the
-department each applicant chose: 51% of the men and 7% of the women
-applied to A and B, the two departments that admit most. The plain means
-of the six rates are 38.1% (men) and 41.7% (women).
+A statistical uncertainty describes scatter from run to run, is found from
+the data and narrows as 1 ÷ √N. A systematic uncertainty is how far an
+offset shared by every run could be, estimated by the experimenter from
+the instrument and the method; more runs do not narrow it. Michelson gave
+± 51 km/s for his vacuum value: "the total constant error, in the most
+unfavorable case, where the errors are all in the same direction, would
+be .00015. Adding to this the probable error of the result, .00002, we
+have for the limiting value of the error of the final result ±.00017.
+This corresponds to an error of ±51 kilometers." The offset, 118 to 152 km/s
+against light in air, was found only afterwards, against later, different
+measurements: a systematic error.
 
-**Severe COVID in Israel, 15 August 2021.** The counts as printed in
-J. Morris's table of 17 August 2021 (Israeli Ministry of Health data;
-[covid-datascience.com](https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated)):
-severe cases 301 of 5 634 634 fully vaccinated (5.3 per 100 000) and 214
-of 1 302 912 not vaccinated (16.4); under 50, 11 of 3 501 118 (0.3) and
-43 of 1 116 834 (3.9); 50 and over, 290 of 2 133 516 (13.6) and 171 of
-186 078 (91.9). Morris later added: "My original table had two typos --
-the 91.9 was 90.9 and 2,133,516 was 2,170,563 … These were powerpoint cut
-and paste typos, and did not affect the %, cases per 100k, or
-effectiveness numbers." The counts as printed add to the table's totals
-(3 501 118 + 2 133 516 = 5 634 634; 11 + 290 = 301) and give the printed
-rates; 2 170 563 would give 13.4 per 100 000 and a total of 5 671 681. The
-slide shows the counts as printed and says so. Age is the confounder: most
-vaccinated people are 50 and over, where severe disease is far more
-common; within each age group the vaccinated rate is the lower one.
+The two papers of 2012 on the discovery of the Higgs boson give its mass as
+126.0 ± 0.4 (stat) ± 0.4 (sys) GeV (ATLAS, Physics Letters B 716 (2012)
+1–29, arXiv:1207.7214) and 125.3 ± 0.4 (stat.) ± 0.5 (syst.) GeV (CMS, the
+same volume from page 30, arXiv:1207.7235). For a comparison the two parts
+of each add in squares, since scatter and offset are independent: 0.57 and
+0.64 GeV. The difference, 0.7 GeV, is 0.8 of the combined 0.86: the two
+agree.
+
+Two measurements that agree are combined into one (slide 52). The mean of N
+runs has σ = s ÷ √N; turned round, N = s² ÷ σ²: the ± tells how many runs a
+measurement is worth. The s is common to both and drops out, so each value
+counts in proportion to 1 ÷ σ², its weight: 1 ÷ 0.566² = 3.125 and 1 ÷
+0.640² = 2.439, shares of 56% and 44%. The weighted mean is (3.125 × 126.0
++ 2.439 × 125.3) ÷ 5.564 = 125.69 GeV. Joining two sets of runs adds their
+N, so the weights add: 1 ÷ σ² = 5.564 and σ = 0.42 GeV, narrower than
+either. Two checks: with equal σ the weights are one half each and σ
+becomes σ ÷ √2, which is s ÷ √N for N = 2; and the two halves of the 1910
+tape, weighted by their intervals, give back 3.8715. The rule takes the two
+measurements as independent, their systematic parts too, which for two
+different detectors is nearly so.
+
+In 2015 ATLAS and CMS combined all their data of 2011 and 2012: 125.09 ±
+0.21 ± 0.11 GeV, statistical then systematic (pdgLive, 2026 release, H
+mass; Phys. Rev. Lett. 114, 191803; arXiv:1503.07589); together √(0.21² +
+0.11²) = 0.24 GeV. The listing's average of all measurements is 125.13 ±
+0.11 GeV.
+
+A combination is only as good as the ± that go into it (slide 53).
+Michelson's first 20 runs give 909.0 ± 23.5 km/s and the other 80 give
+838.25 ± 7.21, each ± s ÷ √N of its own runs; z = 70.7 ÷ 24.6 = 2.9, so
+with these ± they do not agree, and the weighted mean, 844.4 ± 6.9 km/s,
+would lie 8 km/s below the plain mean of the 100 runs. But s ÷ √N takes the
+runs as independent, and the block means showed that they scatter 1.95
+times as far. With both ± enlarged by 1.95, z = 1.5: the two agree. The
+result of the lecture stays the plain mean of the 100 runs, 299 852 ± 15
+km/s: the weights would rest on the s of each part, 104.9 km/s for the first
+20 runs against 64.5 for the rest, and that s leaves out the shift that
+neighbouring runs share.
+
+A result is written with its ± to two significant digits, the value to
+the same decimal place, its unit and how the ± was found: 299 852.4 ±
+7.9 km/s, the standard error of 100 runs; with the blocks' ±, 299 852 ±
+15 km/s.
 
 ??? info "For the lecturer"
 
-    **Props:** a coin for each student (or a coin-toss page on a phone)
-    for slide 47. Expected by room size, someone with five heads: 20
-    people 0.47, 25: 0.55, 30: 0.61, 40: 0.72, 60: 0.85, 100: 0.96; on
-    average 0.94 people with five heads in a room of 30. If nobody
-    stands: (31 ÷ 32)³⁰ = 0.39, said aloud, then built up on slides 48 and
-    49. No purchase is assumed; about 100 dice or a Geiger counter would
-    add nothing this lecture needs.
+    **Props for slide 11:** none by default: everyone rolls two dice ten
+    times with a dice roller on a phone. Optionally two dice per student
+    laid on the desks before the lecture (8 min instead of 6); chalk for
+    the tally.
 
-    **The machine check:** run the student's prompt on the room's own chat
-    tools before the lecture, with `penguins.csv` attached, and replace
-    the machine's line of slide 32 if the answer differs (a mean with no
-    count, or 43.99 mm from 333 rows). Slide 33 holds whatever the tools
-    answer.
+    **Skip list, in this order:** on slide 20 the two nudge buttons only,
+    no widening of σ (−0.5 min); on slide 43 one shuffle, not two (−0.5); on
+    slide 41 no "± 2" (−0.5); slide 23 (−1.5; slide 24's figure shows the
+    points); slide 53 (−1.5). The CERN slide and the machine check stay.
 
-    **Skip list, in this order, with the minutes each gives back:** the
-    slider presses of slide 44, keeping its opening state (1); slide 27
-    (2); slide 9 (2); slide 51's last two presses, *k* = 14 and *k* = 1
-    (1). Slide 30 is not on the list: slide 31 and the
-    quartile mode of slide 29's demo use its numbers.
+    **Slide 13, the s of the room:** tally × (doubles − 1.67)² for the five
+    tallies ("4 or more" taken as 4), added, divided by the number of
+    students less one, and the root: a pocket calculator, one minute. With
+    the expected tallies of 30 students it gives 1.15, a little under 1.18
+    because a count above 4 is taken as 4.
 
-    **Swaps:** *the admissions in place of the islands*: after slide 56,
-    in place of slide 57, show slides 66, 67 and 68 (the Berkeley card 2
-    min, the split 3 min, the weighted mean of six rates 2.5 min): 7.5
-    min in place of 3, paid by the first three items of the skip list:
-    122.5 min. *The vaccine table in place of the islands*: in place of
-    slide 57, show slide 69 (3 min, the same as slide 57). On slide 59
-    the confounder then reads the department, or age; slide 58 follows
-    either.
+    **The demos replay stored draws** (made once by the week's data
+    script, seed 2027): the numbers in the notes are the numbers on the
+    screen, at every showing. The means of the counts demo are the four
+    stored ones (1, 3.87, 16, 100), and the block demo has three shuffled
+    orders.
 
-    **A later start:** a session that begins at slide 34 needs slides 3,
-    4 and 8 (the table, the 344 rows, the 2 birds not measured); slides
-    53–61, the answer among them, also use the mean (slide 18) and s
-    (slide 24).
-    Slide 55 states the mean of all 342 bills with its division, so it
-    does not lean on slide 26.
+    **A Business School block** takes Counts up to slide 18 (a share and
+    its ±) and the ± of a Mean with An Offset (a mean and its ±, the
+    difference of two means, an offset no sample size removes); the
+    Gaussian is needed for z; slides 19–20 (rate, nudge) can be left out.
 
-    **The Units rule (slide 10):** its four limits are generous bounds
-    chosen before the count; no published table of adult sizes was
-    opened for them. Name a field guide's ranges here if the room asks
-    where they come from.
-
-    **Demos:** eight on the main path (slides 10, 20, 22, 29, 39, 44,
-    51 and 57) and two in For the Curious (67 and 69). Each has a reset
-    button; the presenter's window and the room's show the same state.
-    On slide 29 a value is dragged with the mouse; every other demo is
-    worked with buttons and sliders. The components: `FiveChecks`,
-    `MissSquares` (2027), `FourDraws`, `MeanMedianDrag`, `CountsTable`,
-    `NaturalFrequencies`, `TwentyLooks` and `SimpsonSplit`; their numbers
-    are read from `data2027/p8*.json`, written by
-    `figures/src/data2027/p8_08_describing_data_and_probability.py`.
+    **Before the lecture:** run the student's prompt on the room's own
+    chat tools with `morley.csv` attached, and replace the machine rows of
+    slides 37 and 45 if the answer differs. Open pdgLive, H, mass, and
+    check that the 2015 entry (slide 54) is still listed with both parts.
 
 ## Check yourself
 
-1. 43.67 mm: 15 021.3 ÷ 344; the zeros add nothing to the sum and two to
-   the count.
-2. 1.63 mm: squared deviations 4, 0, 0, 4; 8 ÷ 3 = 2.67 mm²; √2.67 = 1.63.
-   1.41 divides by 4.
-3. The median: the heaviest bird stays the heaviest. The mean goes from
-   4202 to 4368 g; s and the sum change too.
-4. 0.55: 68 ÷ 124. 0.20 is P(Chinstrap); P(Dream | Chinstrap) = 1.
-5. 0.23: 1 − 0.95⁵ = 1 − 0.77. 0.25 counts the runs with two finds twice.
-6. Most birds on Biscoe are Gentoo: 123 of 167, 5076 g on average; an
-   Adelie weighs the same on both islands.
-
-## Paired seminar
-
-[Seminar 8 · pandas](../seminars/seminar_08.md): the penguin table read
-from its address with pandas, its `NA` counted per column; the lecture's
-machine check run live and the mean for each count; the five checks as
-lines of pandas; a summary table by species; a table of counts and its
-conditional shares, and *r*; then a problem: was the ozone over New York
-in the summer of 1973 higher on hot days, checked against a script an LLM
-wrote and six mistakes planted in it.
+1. 30.
+2. 2 mm.
+3. 10.
+4. −4: four standard errors below.
+5. The statistical one.
+6. 95.4%.
+7. 4.00 ± 0.20 per s.
+8. 400: four times the runs, half the ±.

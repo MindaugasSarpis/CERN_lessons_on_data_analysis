@@ -60,13 +60,13 @@ nav:
       - 03 The Command Line: lectures/lecture_3.md
       - 04 Python and Environments: lectures/lecture_4.md
       - 05 Git and GitHub, Alone and Together: lectures/lecture_5.md
-      - 06 Algorithms and Data Structures: lectures/lecture_6.md
-      - 07 Data Visualisation: lectures/lecture_7.md
-      - 08 Describing Data and Probability: lectures/lecture_8.md
-      - 09 Uncertainty of a Measurement: lectures/lecture_9.md
-      - 10 Fitting by Gradient Descent: lectures/lecture_10.md
-      - 11 A Signal on a Background: lectures/lecture_11.md
-      - 12 Reproducible Workflows and Tests: lectures/lecture_12.md
+      - 06 Data Visualisation: lectures/lecture_6.md
+      - 07 Describing Data and Probability: lectures/lecture_7.md
+      - 08 Uncertainty of a Measurement: lectures/lecture_8.md
+      - 09 Fitting by Gradient Descent: lectures/lecture_9.md
+      - 10 A Signal on a Background: lectures/lecture_10.md
+      - 11 Reproducible Workflows and Tests: lectures/lecture_11.md
+      - 12 Algorithms and Data Structures: lectures/lecture_12.md
       - 13 From a Laptop to the Grid: lectures/lecture_13.md
       - 14 Machine Learning: lectures/lecture_14.md
   - Seminars:
@@ -77,12 +77,12 @@ nav:
       - 04 · Python (Seminar 4): seminars/seminar_04.md
       - 04 · Install Python and Git (reference for Seminar 4): seminars/install_python_git.md
       - 05 · Git and GitHub (Seminar 5): seminars/seminar_05.md
-      - 06 · Algorithms (Seminar 6): seminars/seminar_06.md
-      - 07 · Visualisation (Seminar 7): seminars/seminar_07.md
-      - 08 · pandas (Seminar 8): seminars/seminar_08.md
-      - 09 · NumPy (Seminar 9): seminars/seminar_09.md
-      - 10 · SciPy (Seminar 10): seminars/seminar_10.md
-      - 11 · Signal and Background (Seminar 11): seminars/seminar_11.md
-      - 12 · Snakemake (Seminar 12): seminars/seminar_12.md
+      - 06 · Visualisation (Seminar 6): seminars/seminar_06.md
+      - 07 · pandas (Seminar 7): seminars/seminar_07.md
+      - 08 · NumPy (Seminar 8): seminars/seminar_08.md
+      - 09 · SciPy (Seminar 9): seminars/seminar_09.md
+      - 10 · Signal and Background (Seminar 10): seminars/seminar_10.md
+      - 11 · Snakemake (Seminar 11): seminars/seminar_11.md
+      - 12 · Algorithms (Seminar 12): seminars/seminar_12.md
       - 13 · Computing (Seminar 13): seminars/seminar_13.md
       - 14 · scikit-learn (Seminar 14): seminars/seminar_14.md

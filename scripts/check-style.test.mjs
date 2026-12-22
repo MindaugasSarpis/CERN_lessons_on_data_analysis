@@ -4,7 +4,7 @@
  *
  *   node scripts/check-style.test.mjs
  *
- * GOOD is a 2027 deck of week 10 that passes every rule. Each case changes it
+ * GOOD is a 2027 deck of week 9 that passes every rule. Each case changes it
  * in one place and expects the rule it breaks, at its level (fail or warn);
  * GOOD itself must give no finding at all. Exit 1 on any failed case.
  */
@@ -58,7 +58,7 @@ expect('a retired token in FormulaSteps (∝)', 'notation-retired', 'fail', body
 expect('a bare log (base not written)', 'notation-retired', 'fail', body(6, (b) => b.replace('= 14\n', '= 14\n= \\log 14\n')));
 expect('λ off the main path is allowed', null, null, () => {});
 expect('λ on the main path', 'notation-retired', 'fail', body(13, (b) => b.replace('$\\hat{a}', '$\\lambda$, $\\hat{a}')));
-expect('a token before its week (m, P11, in P10)', 'notation-early', 'fail', body(6, (b) => b.replace('S = \\sum d_i^2', 'S = \\sum d_i^2 + m')));
+expect('a token before its week (m, P10, in P9)', 'notation-early', 'fail', body(6, (b) => b.replace('S = \\sum d_i^2', 'S = \\sum d_i^2 + m')));
 expect('a token before its week off the main path', 'notation-early', 'warn', body(18, (b) => b.replace('$\\lambda^k$', '$\\lambda^k + u$')));
 expect('a temperature unit in a formula is not a symbol', null, null, body(6, (b) => b.replace('S = \\sum d_i^2', 'S = \\sum d_i^2 = 9.32 °C = 9.32^\\circ C')));
 expect('an unknown token', 'notation-unknown', 'warn', body(6, (b) => b.replace('S = \\sum d_i^2', 'S = \\sum d_i^2 + g')));
@@ -94,7 +94,7 @@ expect('a machine check in the last part', 'machine-check', 'fail', (d) => {
 });
 expect('no machine check', 'machine-check', 'warn', (d) => { d.splice(10, 1); });
 expect('more new symbols than the budget', 'symbol-budget', 'warn', body(13, (b) => b.replace('$\\hat{a}', '$h, \\chi^2$, $\\hat{a}')));
-cases.at(-1).opts = { notation: { ...notation, budget: { P10: 8 } } };
+cases.at(-1).opts = { notation: { ...notation, budget: { P9: 8 } } };
 expect('a space before %', 'percent', 'fail', body(13, (b) => b.replace('12%', '12 %')));
 expect('five digits without a thin space', 'thousands', 'fail', body(13, (b) => b.replace('42 439', '42439')));
 expect('five digits grouped with a plain space', 'thousands', 'fail', body(13, (b) => b.replace('42\u2009439', '42 439')));
@@ -108,7 +108,7 @@ expect('a 2026 deck with card-glass is not flagged', null, null, body(3, (b) => 
 cases.at(-1).opts = { edition2027: false };
 
 let failed = 0;
-const run = (deck, opts) => checkDeck(sourceSlides(md(deck)), { edition2027: true, week: 10, notation, ...opts });
+const run = (deck, opts) => checkDeck(sourceSlides(md(deck)), { edition2027: true, week: 9, notation, ...opts });
 
 const base = run(GOOD.map((s) => ({ ...s })));
 if (base.length) {

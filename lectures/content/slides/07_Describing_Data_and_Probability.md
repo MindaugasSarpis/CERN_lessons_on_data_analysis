@@ -248,7 +248,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-*i*: which row, 1 to N; here N = 4.
+*i*: which row, 1 to *N*. *N*: how many values; here 4.
 
 </div>
 

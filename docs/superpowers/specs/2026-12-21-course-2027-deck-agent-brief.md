@@ -15,8 +15,8 @@ says how, and where the files go.
    slide forms (`DataCard`, `QuickCheck`, `MachineCheck`), corner tags,
    the cover's `aims`, the manifest entry, where data and figures go.
 4. The week's brief, all of it. It is the specification, slide by slide.
-5. The reference deck `lectures/content/slides/10_Fitting_by_Gradient_Descent.md`
-   and its page `lectures/workbook/docs/lectures/lecture_10.md`: the form
+5. The reference deck `lectures/content/slides/09_Fitting_by_Gradient_Descent.md`
+   and its page `lectures/workbook/docs/lectures/lecture_9.md`: the form
    every 2027 deck and lecture page follows.
 6. The skill `.claude/skills/writing-lecture-slides/SKILL.md`; the recipes
    `docs/seminar-page-recipe.md`, `docs/python-runner-recipe.md`.
@@ -33,6 +33,27 @@ says how, and where the files go.
 | Data | `lectures/content/data2027/pNN*.json` from `figures/src/data2027/pNN_*.py` (already committed; fix the script if a source changed, rerun with `~/micromamba/envs/figures/bin/python -I`) |
 | Static figures | not yours: list each `viz_pNN_<name>.svg` the deck uses, with what it shows and its numbers, in your report; reference them as `/figures/viz_pNN_<name>.svg` |
 | Demo components | not yours: use the names and props of the brief's demo section; list every component and prop you used in your report |
+
+## Week numbers and ids since Algorithms moved to week 12
+
+Moved on 22 December 2026 (decisions log; `scripts/move-week-2027.py`). Weeks 1 to 5, 13 and 14
+stay. Slide files, slugs, workbook pages, the glossary sources, `decks.json`, and the
+weeks in `notation.json` and `terms.json` carry the week of now. The ids of the build,
+which no reader sees, keep the number of the week before, and so do the comments of
+components and scripts ("week 8" in `MissSquares2027.vue` is Describing Data), the
+briefs, the research notes and the review. New images of a seminar page go into
+the folder of the table's row. A row without one has none yet and takes a new name:
+`img/s08/`, `img/s09/` and `img/s10/` belong to pages of 2026.
+
+| Week now | Lecture | Week before; name of its brief | Ids that keep the old number |
+|--|--|--|--|
+| 6 | Data Visualisation | 7; P7 | `data2027/p7*.json`, `deck="p7"`, `viz_p07_*.svg`, `p07_figures.py`, `img/s07/` |
+| 7 | Describing Data and Probability | 8; P8 | `data2027/p8*.json`, `deck="p8"`, `viz_p08_*.svg`, `p08_figures.py` |
+| 8 | Uncertainty of a Measurement | 9; P9 | `data2027/p9*.json`, `deck="p9"`, `viz_p09_*.svg`, `p09_figures.py` |
+| 9 | Fitting by Gradient Descent | 10; P10 | `data2027/p10*.json`, `deck="p10"`, `viz_p10_*.svg`, `p10_figures.py`, `img/s10_scipy/` |
+| 10 | A Signal on a Background | 11; P11 | `data2027/p11*.json`, `deck="p11"`, `viz_p11_*.svg`, `p11_figures.py`, `img/s11/` |
+| 11 | Reproducible Workflows and Tests | 12; P12 | `data2027/p12*.json`, `deck="p12"`, `viz_p12_*.svg`, `p12_figures.py`, `img/s12/` |
+| 12 | Algorithms and Data Structures | 6; P6 | `data2027/p6*.json`, `deck="p6"`, `viz_p06_*.svg`, `p06_figures.py` |
 
 ## Slide form (as the reference deck)
 

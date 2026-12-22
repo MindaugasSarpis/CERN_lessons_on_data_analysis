@@ -121,7 +121,7 @@ export const firstWeek = (entries) => Math.min(...entries.map((e) => e.week));
 
 /**
  * The one entry a deck of week `week` means by a token with several entries
- * (`f`: the line in P10, the share of the work in P13): the latest entry
+ * (`f`: the line in P9, the share of the work in P13): the latest entry
  * introduced by that week, else the earliest.
  */
 export function entryForWeek(entries, week) {

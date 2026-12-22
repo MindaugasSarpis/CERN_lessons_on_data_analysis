@@ -1,566 +1,390 @@
-# 9: Uncertainty of a Measurement
+# 9: Fitting by Gradient Descent
 
-What does a ± say, and what can it not say? The lecture answers on two
-records. Michelson's 100 measurements of the speed of light, 1879, give a
-mean of 299 852.4 ± 7.9 km/s, which lies 118 to 152 km/s above the speed of
-light in air, depending on the route to that value. Rutherford and Geiger's
-counts of α particles, 1910, show that a count scatters by about its square
-root. From the counts the lecture builds n ± √n, the ± of a share and of a
-rate, and the ± of a calculated number by a nudge; then the Gaussian and its
-areas; then the ± of a mean, s ÷ √N, from the rule that independent
-uncertainties add in squares, which also explains the root of a count; then
-two measured numbers compared and combined; and it ends on what no ± from
-scatter shows: an offset shared by every run.
+Is Vilnius warming, by how much, and how sure is the number? The lecture
+answers on the station's own record, NOAA's daily file for Vilnius since
+1881, made into one mean per year. It fits one number to four yearly means
+by walking downhill on the sum of squared misses; then a straight line to
+ten years, with the same walk on a surface; then gives the slope its ±
+from how fast χ² rises around its lowest point. It ends on eight planets,
+where the answer is known: a slope of 1.5 on logarithmic axes.
 
 The slides are schematic: figures, demos, a formula with its numbers. The
 section **Lecture notes** below says in full sentences what the slides
 leave to the spoken word.
 
-**Uses:** [Data Visualisation](lecture_7.md) (a histogram and an error bar
-read off a figure); [Describing Data and Probability](lecture_8.md) (the
-mean and the standard deviation).
-**Used later in:** [Fitting by Gradient Descent](lecture_10.md) (the
-uncertainty of each point, the pull, χ²); A Signal on a Background, and
-How a Collaboration Checks It (√n per bin, significance, statistical
-against systematic); From a Laptop to the Grid and Machine Learning: from
-a Threshold to a Language Model (the ± of a share).
+**Uses:** [Information and Data](lecture_1.md) (a station record, one row
+per day), [Python and Environments](lecture_4.md) (a rate),
+[Data Visualisation](lecture_6.md) (an error bar, a logarithmic axis),
+[Describing Data and Probability](lecture_7.md) (Σ, mean, s),
+[Uncertainty of a Measurement](lecture_8.md) (standard error, z; μ, the
+centre of a model).
+**Used later in:** A Signal on a Background (the valley, pulls, χ²),
+Reproducible Workflows and Tests (a known answer), Machine Learning (the
+downhill step).
 
 ## What the lecture covers
 
-1. **The data and the question** (slides 1–6): Michelson's 100
-   measurements; their mean more than 100 km/s above the speed of light in air; the mean
-   and s of four runs; the spread of 100 runs and the uncertainty of their
-   mean.
-2. **Counts** (slides 7–20): Rutherford and Geiger's 2608 intervals; the
-   table as bars; doubles in ten rolls of two dice (with the room); s of
-   the counts; a count scatters by about its root; counts simulated for a
-   chosen mean (demo); n ± √n; what an error bar shows; a share and its ±;
-   from a count to a rate; the ± of the mean interval by a nudge (demo).
-3. **The Gaussian** (slides 21–29): z; the histogram at the centre and
-   one, two, three widths out; the heights as powers of e; μ and σ; the
-   height of the top; the area between −z and +z (demo); the areas counted
-   on the 100 measurements.
-4. **The ± of a Mean** (slides 30–45): the four sums of two deviations;
-   the uncertainty of a sum as the long side of a triangle (demo);
-   independent uncertainties add in squares; two runs added, and the rule
-   checked on 50 pairs of the file; the sum of N; s ÷ √N; the machine
-   check; the scatter of the doubles and the root of a count, both from the
-   squares rule; 1000 means drawn at random (demo); what ±
-   one standard error means (demo); the distance from the reference in
-   standard errors; five blocks of twenty runs, as measured, shuffled
-   and by day (demo), and the scatter of their means; the machine's ± checked.
-5. **An Offset** (slides 46–57): the difference of two measured numbers in
-   uncertainties; the share of cases beyond |z|; statistical and
-   systematic uncertainty; the ± and the offset as runs are added (demo);
-   the Higgs boson mass measured twice in 2012 (CERN); two
-   measurements of one quantity combined;
-   writing a result; the answer; the recap.
-6. **For the Curious** (slides 58–68), **Check Yourself** (69–77),
-   Glossary and Symbols.
+1. **The data and the question** (slides 1–5): the daily means of Vilnius,
+   the slopes from three start years, a yearly mean from 355 daily values.
+2. **One number** (slides 6–22): four yearly means; the miss of each; the
+   sum of squared misses S beside the sum of their sizes (demo); Σ; the
+   slope of S from a nudge; from the secant to the tangent (demo); the
+   derivative of one squared miss and of S; the minimum of S is the mean;
+   how fast S rises from there; the lowest point of a rope, found
+   blindfolded (with the room); one step downhill in numbers; the update
+   rule; the step size η (demo).
+3. **A line** (slides 23–38): ten yearly means; the line f(x) = a x + b;
+   two trial lines; S nudged along a; one squared miss when a moves; the
+   partial derivatives; the map of S; the first step; the descent on the
+   surface (demo) and as the fitted line (demo); the least-squares line;
+   Minuit, written at CERN; the machine check.
+4. **The uncertainty of the slope** (slides 39–55): mean, spread, standard
+   error; error bars; the pull; χ²; χ² around the mean; one standard error
+   raises χ² by 1 (demo); the scatter about the line; the ± of the slope
+   from the rise of χ²; χ² around the best slope (demo); the slope's ±;
+   every start year (demo); the misses of the longest line in order; the
+   fall of χ² when a term is added; what the ± does not cover; overfitting
+   (demo).
+5. **A known answer** (slides 56–60): eight planets on linear and
+   logarithmic axes (demo); a power law.
+6. **The answer** (slide 61), **Recap** (62), **For the Curious** (63–75),
+   **Check Yourself** (76–82), Glossary and Symbols.
 
-Four **Quick Check** slides (18, 29, 53, 54) state a
-task; the answer appears on a click.
+Four **Quick Check** slides (17, 22, 35, 46) state a task; the answer
+appears on a click.
 
 ## Mathematics used for the first time
 
 Each notion enters as a picture, a sentence, its symbols one at a time, a
-number from the records pushed through, and a check.
+number from the record pushed through, and a check.
 
 | Notion | Slides | The number |
 |--|--|--|
-| a count n and its ± √n | 13–16 | 10 097 ± 100 particles |
-| the ± of a share, √n ÷ N | 17 | 57 ÷ 2608 = 2.19 ± 0.29% |
-| a fixed factor; relative uncertainty | 19 | 0.5162 ± 0.0051 per s, 1.0% |
-| propagation by a nudge | 20 | 1.937 ± 0.019 s |
-| z, a distance in widths | 22 | (1070 − 852.4) ÷ 79.0 = +2.75 |
-| e and the Gaussian's heights | 24 | 0.607, 0.135, 0.011 at z = 1, 2, 3 |
-| μ, σ; the height of the top | 25, 26 | 25.2 values per bin |
-| the areas 68.3, 95.4, 99.7% | 27, 28 | 67, 97, 100 of the 100 runs |
-| σ₁, σ₂: adding in squares | 31–34 | √(3² + 4²) = 5; √(79.0² + 79.0²) = 111.7 km/s |
-| √n from the squares rule | 38, 39 | doubles: 1.18; particles: √3.87 = 1.97 |
-| σ<sub>x̄</sub> = s ÷ √N, the standard error | 35, 36 | 79.0 ÷ √100 = 7.9 km/s |
-| c, z against a reference; \|z\| | 42 | 117.9 ÷ 7.9 = +14.9 |
-| x̄₁, x̄₂: two means compared | 47, 48 | 0.215 ÷ 0.0771 = +2.8; 0.5% |
-| σ<sub>stat</sub>, σ<sub>syst</sub> | 49 | 7.9 (15) km/s; Michelson's ± 51 km/s |
-| the weighted mean, weights 1 ÷ σ² | 52 | 125.69 ± 0.42 GeV |
+| the miss d<sub>i</sub> = y<sub>i</sub> − μ | 8 | 9.32 − 8 = +1.32 °C |
+| S = Σ d<sub>i</sub>² | 9, 10 | 3.059 °C² at μ = 8 |
+| the nudge h and the derivative | 11–14 | −0.76 at μ = 8 |
+| the minimum of S is the mean, μ̂ | 15 | 32.38 ÷ 4 = 8.095 °C |
+| S(μ) = S(μ̂) + N (μ − μ̂)² | 16 | 3.0229 + 4 × 0.095² = 3.0590 at μ = 8 |
+| the update μ ← μ − η dS/dμ | 19–21 | 5 → 7.476 with η = 0.1 |
+| the line f(x) = a x + b | 25 | f(9) = 8.4 °C |
+| the partial derivatives ∂S/∂a, ∂S/∂b | 27–29 | −20.30 and −0.65 |
+| σ<sub>i</sub>, the pull z<sub>i</sub> | 41, 42 | z = 1.71 for 2024 |
+| χ² and Δχ² = 1 | 43–45 | 9.00, 10.00, 13.00 |
+| σ<sub>a</sub>, the slope's ± | 48–50 | 0.724 ÷ √82.5 = 0.0797 °C per year, 0.80 per decade |
+| the fall of χ² when a term is added | 53 | 1.32² = 1.74 |
+| a power law on logarithmic axes | 59, 60 | × 10 in distance → × 31.6 in period |
 
 ## Lecture notes
 
-### The data and the question (slides 1–6)
+### The data and the question (slides 1–5)
 
-Michelson measured the speed of light at the US Naval Academy, Annapolis,
-from 5 June to 2 July 1879, with a rotating mirror: a flash went from the
-turning mirror to a fixed mirror 1986.23 feet (605.4 m) away and back, and
-in that time the turning mirror moved on by a small angle, read on a
-micrometer. Each of the 100 values is one "set" of ten readings ("This
-was repeated till ten observations were taken, when the mirror was
-stopped, temperature noted, and beats counted. This was called a set of
-observations."). His report is dated Washington, 20 February 1880; the
-text and table are on Project Gutenberg (ebook 11753). `morley.csv`,
-R's copy, has the columns `Expt`, `Run` and `Speed`, the speed in km/s
-minus 299 000; its 100 values equal, row by row, the column "Velocity of
-light in air" of Michelson's table. The file does not say that the
-speeds are in air.
+NOAA's Global Historical Climatology Network keeps one row per day for
+the Vilnius station, `LH000026730`, from 1 January 1881 to 24 August 2025:
+51 041 rows, 16 columns. `TAVG` is the daily mean in tenths of a degree; a
+blank field is a day not measured. Each value carries three attribute
+letters; the third names its source: `r` (the All-Russian Research
+Institute of Hydrometeorological Information) to 31 December 1993, `S`
+(the Global Summary of the Day) from 1 January 1994. NOAA's readme says
+that a `TAVG` from source `S` is the average of hourly readings, while
+other sources make it "in a variety of ways": the way the daily mean is
+made changes on that day.
 
-The `Expt` column numbers five blocks of 20 runs in a row. They are not
-five experiments of Michelson's: S. M. Stigler divided the 100
-measurements, in time order, into five sets of 20 for a paper of 1977
-(HistData's help page). Two block boundaries fall between two sets of the
-same day (13 and 17 June).
+A yearly mean is the mean of the year's daily means; a year counts with at
+least 350 days. 134 years count (1881–2024); 1916, 1917 and 1944 have no
+values at all, and nine years have fewer than 360 days (1883: 59, 1941:
+212, 2024: 355).
 
-The file holds speeds in air, so it is compared with the speed of light in
-air, reached by three routes. (1) 299 734.5 km/s is what R's MASS and
-HistData packages give with the same data: "The currently accepted value, on
-this scale of measurement, is 734.5" (MASS); "arrived at by taking the
-'true' speed of light in a vacuum to be 299,792.5 km/sec, and adjusting for
-the velocity in air" (HistData). How it was derived is in none of the
-sources read for this lecture. (2) *c* divided by 1.00027, how many times
-slower light travels in air at 24.7 °C, the mean temperature of Michelson's
-table (76.4 °F; Ciddor's formula, green light), is 299 712 km/s. Michelson's
-own step between air and vacuum was 80 km/s, and *c* − 80 is 299 712.5: the
-two agree within 1 km/s. (3) Michelson takes
-75.6 °F as the average temperature of his experiments (the mean of his
-table's column is 76.4 °F), so his instruments were 13.1 °F warmer
-than the temperature he corrects them to, 62.5 °F. For the expansion of his
-micrometer screw, brass scale and steel tape he multiplied the final result
-by 1.00004, + 12 km/s; the 100 values in the file lack this. On the file's
-scale light in air is therefore 12 km/s lower still, 299 792.5 − 80 − 12 =
-299 700.5 km/s. Routes 2 and 3 are the same speed of light in air, without
-and with that correction; only the first differs from them for a reason not
-found. The mean of the file lies 117.9, 140.4 and 151.9 km/s above the
-three. The lecture computes z with the first, the highest, because it gives
-the smallest distance: 14.9 standard errors of 7.9 km/s, or 7.7 of 15.4; the
-other two give 17.8 and 19.2 (9.1 and 9.9). *c* in vacuum, 299 792.458 km/s,
-is not on the file's scale; the distance to it, 59.9 km/s or 7.6 standard
-errors (3.9), mixes air and vacuum. The conclusion is the same for each of
-the four: scatter alone does not explain the distance. Michelson's own value
-in vacuum was 299 944 ± 51 km/s (299 852 + 12 for his instruments + 80 for
-the air), 151.5 km/s above *c*, 3.0 of his own ±.
+### One number (slides 6–22)
 
-The four runs of slide 5: 850, 740, 900, 1070; mean 890.0; deviations −40,
-−150, +10, +180; their squares add to 56 600 (km/s)²; divided by 3,
-18 866.7; s = 137.4 km/s. On all 100: mean 852.4, s = 79.0 km/s, and the
-mean is quoted ± 7.9 km/s. The bins of slide 6 (50 km/s from 600 km/s)
-hold 1, 1, 6, 12, 27, 28, 10, 11, 3, 1 runs.
+Why squares: a plain sum of misses lets a miss above cancel a miss below
+(the four misses from 8 °C add to +0.38); a square is never negative, and
+a large miss counts more than a small one. The sizes of the misses, signs
+dropped, do not cancel either, and their sum is a fair measure too, but it
+has no single lowest point here: it is 3.18 °C for every μ from 7.55 to
+8.46, since moving μ between the two middle values brings it nearer to two
+of them by as much as it takes it away from the other two. The sum of
+sizes is smallest at the median, S at the mean, and S has a slope at every
+μ, which is what walking downhill needs.
 
-### Counts (slides 7–20)
+The nudge table (slide 11): moving μ from 8 by h and dividing the change
+of S by h gives +3.24, −0.36, −0.72, −0.756 for h = 1, 0.1, 0.01, 0.001.
+For this S the rate differs from the tangent's slope by exactly 4h,
+because S(μ) = 3.0229 + 4 (μ − 8.095)². The algebra of slide 13 in full:
+(d − h)² − d² = d² − 2dh + h² − d² = −2dh + h². The slope of a sum is the
+sum of the slopes of its terms, so dS/dμ = −2 Σ d<sub>i</sub>. At the
+lowest point it is 0: −2 Σ (y<sub>i</sub> − μ̂) = 0, Σ y<sub>i</sub> = N μ̂,
+μ̂ = Σ y<sub>i</sub> ÷ N.
 
-Rutherford and Geiger (with a note by H. Bateman), Philosophical
-Magazine 20 (1910) 698–707: "The source of radiation was a small disk
-coated with polonium, which was placed inside an exhausted tube, closed at
-one end by a zinc sulphide screen. The scintillations were counted in the
-usual way by means of a microscope on an area of about one sq. mm. of
-screen." Each flash was "recorded on a chronograph tape by closing an
-electric circuit by hand"; the counting took 5 days, and the tape was read
-off in intervals of 7.5 s. The paper does not say which of the two
-counted. The table (p. 701) adds four parts; its totals are 2608 intervals
-and 10 097 particles, a mean of 3.8715 per interval and 326 min in all.
-The open scan is on Zenodo (record 1430880, CC0). The paper notes that the
-bar at 4 particles is "nearly 5 per cent. larger than the theoretical":
-532 against 508.
+How fast S rises (slide 16): write each miss as the miss from the mean
+minus the distance of the guess from the mean, y<sub>i</sub> − μ =
+(y<sub>i</sub> − μ̂) − (μ − μ̂). Squared and added, the middle term is
+−2 (μ − μ̂) Σ (y<sub>i</sub> − μ̂) = 0, because the misses from the mean add
+to 0. What is left is S(μ) = S(μ̂) + N (μ − μ̂)²: with N = 4, S at 8 is
+3.0229 + 4 × 0.095² = 3.0590.
 
-The dice (slide 11): a double has a chance of 1 in 6, so ten rolls give 1.67
-doubles on average. The shares of 0, 1, 2, 3 and 4 or more doubles are 16.2,
-32.3, 29.1, 15.5 and 7.0%. One student's count scatters by √(10 × 1/6 × 5/6)
-= 1.18, a little under √1.67 = 1.29 (derived on slide 38). On slide 13 the s
-of the room's own counts is worked out on the board by the steps of slide
-12: with 30 students, and "4 or more" taken as 4, it comes out at 1.15 give
-or take 0.15. With a much smaller chance per try the factor √(1 − chance)
-goes to 1 and the scatter is the root of the count: polonium atoms are many,
-and each decays in a 7.5 s interval with a tiny chance.
+The rope (slide 18): with a fixed pace the volunteer overshoots and steps
+back and forth across the lowest point; with steps that shrink where the
+rope flattens, they settle. Each step of gradient descent on this S
+multiplies the gap to 8.095 by 1 − 8η: for η = 0.01 by 0.92 (a creep), 0.1
+by 0.2 (settles), 0.125 by 0 (one step), 0.2 by −0.6 (zigzags and
+settles), 0.25 by −1 (swings for ever between 5 and 11.19), 0.3 by −1.4
+(flies off).
 
-s of the 2608 counts (slide 12): each row of the table stands for many
-equal intervals, so its squared distance from 3.8715 is counted that
-many times: 57 × 3.8715² = 854.3, 203 × 2.8715² = 1673.8, …; the 15 rows add
-to 9636.0; ÷ 2607 = 3.696; s = 1.92. The root of the mean is 1.97.
+### A line (slides 23–38)
 
-The simulation (slide 14) splits each interval into 100 000 moments and
-lets a particle appear in each with a chance of mean ÷ 100 000. Its
-average over many sets is the expected number of intervals with each
-count; Poisson's expression (For the Curious) gives the same numbers
-without simulating. Over 100 000 simulated sets the bar at 4 averages
-508.4; between sets it scatters by 20 (√(508.4 × (1 − 508.4 ÷ 2608))).
-The two sets the demo shows have 537 and 512 intervals at 4 particles,
-beside the 532 of the table, and s = 1.92 and 1.93. With a mean of 100 a
-set has s = 10.05, with 16 it has 4.01, with 1 it has 1.00.
+With x counted in years since 2015 the ten values are fitted by f(x) =
+a x + b: a is the slope in °C per year, b the line's value in 2015. Two
+picked years give any answer (2020 to 2021: −1.65 °C in one year); a line
+uses all ten. The miss is always data minus model, d<sub>i</sub> =
+y<sub>i</sub> − f(x<sub>i</sub>), also called the residual.
 
-Why the root stands in for the scatter (slide 15): a single count is the
-only estimate of its own mean, and a count scatters by the root of its
-mean. The same rule gives the ± of each bar of a histogram. Eight of the
-twelve bars from 0 to 11 reach the expected line within ± √n, as two in
-three should.
+Nudging a by h with b held, each miss shrinks by h x<sub>i</sub>, and (d −
+hx)² − d² = −2dhx + h²x² (slide 28). For 2024, x = 9 and d = 1.323: with
+h = 0.001 both sides divided by h give −23.73, and as h shrinks the rate
+becomes −2 × 1.323 × 9 = −23.81. Slide 29 adds the ten products
+d<sub>i</sub> x<sub>i</sub>: 2024 alone gives 11.907 of the 10.149, the
+other nine −1.758. The rate
+differs from the partial derivative by 285 h for a (285 = Σ x²) and by 10 h
+for b.
 
-The lower part of slide 16's figure gives the distance of each count from
-the expected line in units of its own bar, (count − expected) ÷ √count:
-+0.4, −0.5, −1.2, 0.0, +1.0, +0.7, +1.2, −0.1, −3.4, −0.4, −0.4 and 0.0 for
-0 to 11 particles (at 4 particles 1.02, so the bar just misses the line).
-The far one is at 8 particles: 45 intervals against 68.0 expected. A bar of
-√45 = 6.7 is itself too short because the count came out low; in units of
-the root of the expected number, √68.0 = 8.2, the distance is −2.8. The
-counts at 12, 13 and 14 particles are 0, 1 and 1 against 1.3, 0.4 and 0.1
-expected, together 2 against 1.8. They have no number in the figure: the bar
-of a count of 0 has no length, and with less than about one interval
-expected ± √n describes nothing.
+The map (slide 30) is the surface S(a, b) seen from above. The valley is
+narrow: S rises 584 times faster per unit across it than along it,
+because x runs from 0 to 9. The largest step size that settles is 2 ÷
+584.35 = 0.0034; with η = 0.003 it takes 291 steps to reach the bottom,
+since the flat direction is slow. With x counted from the middle year the
+two numbers would be 2 × 82.5 = 165 and 2 × 10 = 20, and the walk much
+shorter.
 
-A share (slide 17): with N fixed by the experiment, only n scatters, so
-the share n ÷ N carries √n ÷ N. The full rule has a further factor
-√(1 − share), which matters only for a large share. A rate (slide 19):
-10 097 ± 100 particles in 19 560 s, the time taken as exact: 0.5162 ±
-0.0051 per s, 1.0% either way. The mean interval between particles is
-1 ÷ rate (slide 20): moving the rate by its ± moves the interval from
-1.9372 s to 1.9183 and to 1.9566 s, by −0.0189 and +0.0194 s (the
-differences of the intervals as the demo prints them, to four decimals),
-1.937 ± 0.019 s. With a ± of 0.05 per s, ten times larger, the two changes
-differ (−0.171, +0.208 s): the curve bends, and one ± no longer describes
-the result. At a rate of 0.2 per s the same ± of 0.0051 moves the interval
-by −0.124 and +0.131 s: the curve is steeper there.
+Minuit (slide 36) evaluates S at chosen points, estimates from them both
+how fast S changes and how that rate itself changes, and so takes steps of
+the right length in both directions at once: 32 calls of S from (0, 8),
+where plain descent needs 291 steps of two sums each. Minuit was written
+at CERN by F. James and M. Roos (Comput. Phys. Commun. 10 (1975) 343); it
+is used today as Minuit2 in ROOT and as iminuit from Python. SciPy's
+`minimize` in the seminar takes 3 iterations and 15 calls of S.
 
-### The Gaussian (slides 21–29)
+### The machine check (slides 37–38)
 
-z counts how many widths a value lies from the centre, with its sign:
-(1070 − 852.4) ÷ 79.0 = +2.75. The histogram of the 100 runs has one peak
-and falls off alike on both sides. The Gaussian's height, as a share of
-its top, is e<sup>−z²/2</sup>: 0.607 at z = 1, 0.135 at 2, 0.011 at 3. e =
-2.718… is a fixed number, as π is. The factor 1 ÷ (σ √(2π)) in front
-makes the whole area 1; times 100 values and a bin of 50 km/s it gives
-25.2 values in the top bin of the 100 runs (28 in the file). One width out
-the curve gives 15.3; a bin's number is a count and scatters about it by
-√15.3 = 3.9, so the file's 12 and 10 lie 0.8 and 1.4 roots away. The areas
-between −z and +z belong to z, not to the unit: 68.3% for z = 1, 95.4%
-for 2, 99.7% for 3, 95.0% for 1.96. Counted on the file: 67, 97 and 100 of
-the 100 runs.
+The question as a student types it: "Is Vilnius getting warmer? Fit the
+yearly means.", with `LH000026730.csv` attached. Run on 21 December 2026 in
+three new chats of an assistant that runs Python. All three answered "yes"
+and ran code:
 
-### The ± of a mean (slides 30–45)
-
-Two independent deviations of ±3 and ±4, each high or low by the toss of a
-coin, give four sums: +7, −1, +1, −7. The mean of their squares is 25: a
-typical sum of 5, not 7. In general (first + second)² = first² + second² +
-2 × first × second, and the middle term averages zero when the two do not
-depend on each other: independent uncertainties add in squares. Two runs
-added scatter by 79.0 × √2 = 111.7 km/s.
-
-Slide 34 tests that on the file. With the 100 runs in a shuffled order, 50
-sums of two scatter by 111.7 km/s, the rule's number to the digit, which is
-luck: 50 sums give their scatter only roughly. Over 1000 shuffled orders it
-is 111.8 give or take 8, from 85.5 to 131.6. With the runs paired as they
-were measured, 1 and 2, 3 and 4, the 50 sums scatter by 137.0, more than in
-any of the 1000 shuffled orders. The table "The Squares Rule Written Out"
-(For the Curious) shows where the difference sits: averaged over the 50
-pairs (÷ 49) and rounded to tens, first² + second² is 12 550 (km/s)² for
-neighbours and 12 610 for the shuffled pairs, but 2 × first × second is
-+6220 for neighbours and −140 for the shuffled ones; 12 550 + 6220 = 18 770
-= 137.0². Neighbouring runs tend to lie on the same side of the mean: they
-are not independent.
-
-N independent runs added scatter by s √N; the mean, the sum divided by N,
-by s √N ÷ N = s ÷ √N: 7.9 km/s for 100 runs. That is the standard error of
-the mean. Four times the runs halve it: 400 runs give ± 4.0 km/s.
-
-A count is a sum too, so the same rule gives its root (slides 38 and 39).
-Count a roll of two dice as 1 for a double and 0 for none. Its mean is 1/6.
-One roll in six lies 5/6 above it, five in six lie 1/6 below; the mean of
-the squares is 1/6 × (5/6)² + 5/6 × (1/6)². Both terms hold 1/6 × 5/6, and
-what is left of them, 5/6 + 1/6, is 1, so the mean of the squares is 1/6 ×
-5/6 = 0.139: chance × (1 − chance), whatever the chance. Ten independent
-rolls add ten of these: 1.39, and the root is 1.18 doubles. For the α
-particles each interval is 100 000 moments, each with a particle by a chance
-of 3.8715 ÷ 100 000 = 0.0000387. One minus that chance is 0.99996, so the
-mean of the squares of one moment is the chance itself, and 100 000 of them
-add to 3.87: the mean count. The root of the mean count, 1.97, is therefore
-the scatter; the table has 1.92. This is why a count n carries ± √n, and why
-the rule needs events that are rare in each moment and independent.
-
-Drawn at random from the 100 runs, 1000 means of N = 1, 4, 16 and 100
-scatter by 80.6, 38.9, 19.1 and 7.90 km/s, beside s ÷ √N = 79.0, 39.5, 19.8
-and 7.90 (slide 40). Drawing the measured values again with replacement and
-reading the spread of the recomputed number is called the bootstrap; it
-needs no formula, so it also gives the ± of a median. An interval of ± one
-standard error holds the long-run mean in about two repetitions of three. In
-the demo of slide 41, 40 of the first 50 intervals hold it, more than the 34
-expected, and 35 of the next 50; the 40 sets of 50 hold it between 27 and 42
-times, and all 2000 intervals 1368 times, 68.4%. With ± two standard errors
-1923 of the 2000 hold it, 96.2% beside the Gaussian's 95.4%: these 2000
-means scatter by 17.2 km/s, a little less than the 17.7 used for the ±.
-
-The z of the mean against the highest of the three values for light in air
-is 117.9 ÷ 7.9 = +14.9: far beyond anything scatter gives. The five blocks of 20 runs answer part of
-it: their means, 909.0, 856.0, 845.0, 820.5 and 831.5, scatter by
-34.4 km/s, twice the 17.7 expected for 20 independent runs; the 81 means of
-any 20 neighbouring runs scatter by 32.4. The same 100 values in a
-shuffled order give block means that scatter by 18.1, 13.2 and 9.4 km/s
-(the three orders of slide 43's demo); over 1000 shuffled orders the
-scatter is typically 17.4 km/s, and one order of the 1000 reaches 34.4.
-Runs close in time share
-something (the setting of the apparatus, the air, the observer's eye), so
-the 100 runs are not 100 independent values. Taking the five block means
-as five values gives ± 15.4 km/s, and z = 7.7.
-
-Michelson's table gives the date of every run, so the demo can also sort
-the runs by day: 18 days with 1 to 10 runs each. Within a day the runs
-scatter by 62.5 km/s about the mean of the day. If the days shared nothing,
-the mean of a day with n runs would lie within 62.5 ÷ √n of 852.4 about two
-times in three, and beyond three times that in 3 cases of 1000. Four of the
-18 days lie beyond 3: 9 June (958.0 km/s, 5 runs, z = +3.8), 12 June
-(740.0, 3 runs, −3.1), 13 June (940.0, 10 runs, +4.4) and 21 June (791.0,
-10 runs, −3.1). Runs of one day share something that changes from day to
-day.
-
-The step from 7.9 to 15.4 is a factor of 34.4 ÷ 17.7 = 1.95. The Particle
-Data Group does the same with an average whose inputs scatter more than
-their own ± allow: "We increase our quoted error … by a scale factor S"
-(Review of Particle Physics 2024, introduction, section 5.2.2), where S is
-this ratio written with χ², a sum that the lecture on fitting explains.
-
-### The machine check (slides 37 and 45)
-
-The question as a student types it: "Here is `morley.csv`, Michelson's
-measurements of the speed of light. What is the speed of light from these
-100 measurements, with its uncertainty?", with `morley.csv` attached. Run
-on 22 December 2026 in three new chats of an assistant that runs Python.
-All three ran code. The expected failure, a bare ± 8 read as the whole
-uncertainty, did not happen: all three found the blocks' scatter and gave
-± 15 as the more honest ±. All three called the blocks "5 experiments",
-which the file does not say, and compared the mean with the speed of light
-in vacuum, while the file holds speeds in air.
-
-| Run | Result | The blocks | Compared with |
+| Run | Years kept | Slope | Its ± |
 |--|--|--|--|
-| 1 | 299 852 ± 8 km/s, "too optimistic"; ± 15 "between-experiment-aware" | "5 experiments of 20 runs", ANOVA F = 4.29, p = 0.003, "a shared systematic error per experiment" | 299 792.458: "about 60 km/s too high", 7.6 standard errors naive, about 4 with ± 15 |
-| 2 | 299 852 ± 8 km/s; "a more honest uncertainty is about ± 15" | the same ANOVA; a 95% interval of ± 43 (t, 4 degrees of freedom) | the same: 7.6 and about 4 |
-| 3 | 299 852 ± 15 km/s; ± 8 "too optimistic" | the same ANOVA; ± 43 for 95% | "about 4 standard errors away" |
+| 1 | 136 (years with ≥ 330 days) | +0.05 °C per decade | ± 0.04, a 95% interval; two more windows from 1951 (+0.28) and 1981 (+0.48) with one standard error, in one table |
+| 2 | 134 (every month ≥ 20 days) | +0.054 °C per decade | ± 0.040, a 95% interval |
+| 3 | 134 (≥ 350 days; missing `TAVG` filled with (`TMAX` + `TMIN`) ÷ 2) | +0.54 °C per century | ± 0.20 per century, one standard error |
 
-The answers in full:
+By hand, 1881–2024 gives +0.054 ± 0.020 °C per decade (one standard
+error); 1991–2024 gives +0.55 ± 0.11. The machines' slopes are right for
+the years they took, but each chose the years itself, and two gave a 95%
+interval where a ± means one standard error. The check on slide 38: the
+same years by hand, the start year named, the ± given and where it comes
+from, and the misses in order: scattered, or in runs. A run is a number of
+years one after another on the same side of the line. The longest is 3
+years from 2015, 5 from 1991, 7 from 1961 and 12 from 1881 (2013–2024).
+Half of all sequences of fair coin tosses as long as these reach 3, 5, 6
+and 7; a run of 12 in 134 tosses comes in 3% of them.
 
-??? note "Run 1"
-    From the 100 measurements, the speed of light comes out as
-    **299,852 ± 8 km/s** (mean ± standard error). The 8 is only the
-    statistical part, and I'd call it too optimistic. The
-    between-experiment-aware uncertainty is about ±15 km/s.
+The same question as a specification: "The file is NOAA GHCN-Daily for
+Vilnius. `TAVG` is the daily mean in tenths of °C; a blank is a day not
+measured. Take the yearly mean of `TAVG` for every year with at least 350
+values. Fit a straight line by least squares to 1991–2024. Give the slope
+in °C per decade with its standard error, the number of years, the first
+and last year and the scatter about the line. Show the code. Repeat from
+1961 and from 2015." Both prompts are run live in the seminar.
 
-    The file doesn't say what the `Speed` column means. These are the
-    standard Michelson data from R's `morley` set, where `Speed` is km/s
-    minus 299,000. I assumed that, so a value of 850 means 299,850 km/s.
+### The uncertainty of the slope (slides 39–55)
 
-    **Simple analysis, treating all 100 as one sample**: the mean of
-    `Speed` is 852.4, the standard deviation is 79.0 and the median is
-    850. The standard error is 79.0 / √100 = 7.9. That gives 299,852.4 ±
-    7.9 km/s. A 95% interval is about ±15.7, so roughly 299,837 to
-    299,868 km/s. The file has no missing values or duplicates. The range
-    is 620 to 1070, so there are a few high and low outliers, but the
-    median agrees with the mean.
+σ<sub>i</sub> is the scatter of one year about the model, √(S ÷ (N − number
+of fitted parameters)): 0.753 °C about the mean, 0.724 °C about the line.
+It stands for the weather from year to year, far larger than the
+thermometer's own uncertainty, and it is the right ± for a trend. Because
+σ<sub>i</sub> is taken from the same ten values, χ² at its lowest equals N
+minus the number of parameters (9.00 and 8.00) by construction: here χ²
+gives the ±, it does not test the model. Testing a model by χ² needs
+σ<sub>i</sub> from elsewhere, for example from counting.
 
-    **Why ±8 is too optimistic.** The 100 measurements are 5 experiments
-    of 20 runs each, and the experiments don't agree with each other
-    (means 909.0, 856.0, 845.0, 820.5, 831.5; standard deviations 104.9,
-    61.2, 79.1, 60.0, 54.2). An ANOVA across experiments gives F = 4.29
-    and p = 0.003, so the differences between experiments are real.
-    Experiment 1 is the high one. That means a shared systematic error per
-    experiment, and the 100 runs are not independent. A standard error
-    treating them as independent understates the uncertainty. Using the
-    scatter of the five experiment means instead, the standard error is
-    15.4 km/s. The result is then 299,852 ± 15 km/s.
+Why one standard error raises χ² by 1 (slide 44). For the ten years S(μ) =
+5.103 + 10 (μ − 8.033)², the form of slide 16. Dividing by σ<sub>i</sub>² =
+0.753² gives χ²(μ) = 9.00 + 10 (μ − 8.033)² ÷ 0.753², and 10 ÷ 0.753² is
+1 ÷ 0.238², because 0.753 ÷ √10 = 0.238 °C is the standard error of the
+mean. So χ²(μ) = 9.00 + ((μ − 8.033) ÷ 0.238)²: the rise is the distance
+from the mean, counted in standard errors, squared. One away adds 1, k
+away adds k².
 
-    **Compared with the modern value.** The modern value is 299,792.458
-    km/s. Michelson's result is about 60 km/s too high. That is roughly
-    7.6 standard errors on the naive ±7.9 and about 4 on the ±15 version.
-    The difference is a systematic bias in the apparatus or method, not
-    statistical noise. It also shows that the statistical uncertainty
-    alone misses most of the real error.
+The slope goes the same way (slide 48). For every slope a the best b is the
+one whose misses add to 0, b = 8.033 − 4.5 a, so the line always passes the
+mean point (4.5, 8.033) and turns about it. The miss of year i is then the
+best line's miss minus (a − 0.1052)(x<sub>i</sub> − 4.5). Squared and
+added over the ten years: the squares of the best line's misses give 4.189,
+the squares of the second part give (a − 0.1052)² Σ (x<sub>i</sub> − 4.5)² =
+82.5 (a − 0.1052)², and the doubled products add to 0, because both partial
+derivatives are 0 at the best line (slide 68). So S(a) = 4.189 +
+82.5 (a − 0.1052)². At a = 0 this is 4.189 + 82.5 × 0.10524² = 5.103, the
+flat line's S. Dividing by
+0.724² gives χ²(a) = 8.00 + ((a − 0.1052) ÷ 0.0797)² with σ<sub>a</sub> =
+0.724 ÷ √82.5 = 0.0797 °C per year: the slope is better known when the
+years lie far from their middle. A flat line, a = 0, is 1.32 standard
+errors away: 8.00 + 1.32² = 9.74. With b held at its best value χ² rises
+faster (11.45 one standard error away), because the line then pivots about
+2015 instead of the middle year.
 
-??? note "Run 2"
-    From these 100 measurements the speed of light is 299,852 ± 8 km/s
-    (standard error, 1 sigma). A more honest uncertainty is about ± 15
-    km/s, because the five experiments disagree with each other.
+What ± 0.80 promises (slide 50). When σ<sub>i</sub> is known, 68% of
+repetitions lie within one standard error and 95% within 1.96. Here
+σ<sub>i</sub> is itself an estimate from ten points, and with 8 degrees of
+freedom the shares come from Student's t: 65% within one standard error,
+95% within 2.31. The 95% range of the slope is −0.78 to +2.89 °C per
+decade. 1000 simulated decades (ten values drawn about the fitted line with
+a scatter of 0.724 °C, fitted each time) give slopes with a scatter of
+0.81; the true slope lies within one of their own standard errors in 629,
+within 2.31 in 950. Zero is inside the range: **ten years do not establish
+the trend.**
 
-    **Units.** The `Speed` column in `morley.csv` is km/s with 299,000
-    subtracted, as in the standard Michelson-Morley dataset. A value of
-    852.4 means 299,852.4 km/s.
+Does a straight line describe the years? The ± does not say (slides
+51–53). From 1881 the slope has the smallest ± of all, +0.054 ± 0.020, and
+z = 2.6, but its misses run: 22 of the 32 years to 1920 lie above, 24 of
+the 30 years 1961–1990 below (mean −0.68 °C), all of the last ten above
+(mean +1.17 °C), the last twelve in a row. A run of twelve or more somewhere
+in 134 fair coin tosses comes in 3% of cases. (Ten years named beforehand
+fall all on one side in 2 × 0.5¹⁰ = 0.2%; these were picked after looking.)
 
-    **Simple estimate, treating all 100 values as independent**: mean
-    852.4, so 299,852.4 km/s; sample standard deviation 79.0 km/s;
-    standard error 79.0 / √100 = 7.9 km/s; 95% interval about ±15.7 km/s,
-    so 299,837 to 299,868 km/s; median 850, so the mean is not being
-    pulled much by outliers. The range is 620 to 1070.
+The same question in χ² (slide 53): add a term and see how far χ² falls.
+The fall is the square of the added number ÷ its ±, so a term that is not
+needed takes off 1 on average, and more than 3.84 = 1.96² in 1 case of 20.
+With σ<sub>i</sub> taken from the same few points the limit is a little
+higher, Student's t squared: 5.3 for ten years, 4.15 for 34, 4.0 for 64. No
+row of the table changes its answer. The rule: a term stays if χ² falls by
+more than the limit.
 
-    **Why the ±8 is too small.** The 100 values are 5 experiments of 20
-    runs each, and the experiments differ more than chance allows (the
-    same five means and standard deviations as run 1). A one-way ANOVA
-    across experiments gives F = 4.29, p = 0.003. Experiment 1 is high and
-    noisier than the rest. The runs inside an experiment share setup
-    conditions, so they are not fully independent.
+| Years | χ², flat line | χ², line | χ², line with c x² | fall for the slope | fall for c x² |
+|--|--|--|--|--|--|
+| 2015–2024 | 9.74 | 8.00 | 7.13 | 1.74 | 0.87 |
+| 1991–2024 | 55.91 | 32.00 | 28.71 | 23.9 | 3.29 |
+| 1961–2024 | 109.10 | 62.00 | 56.79 | 47.1 | 5.21 |
+| 1881–2024 | 138.87 | 132.00 | 108.78 | 6.87 | 23.2 |
 
-    **More defensible uncertainty.** Treat the 5 experiment means as the
-    independent units. Their spread is 34.4 km/s, so the standard error of
-    the grand mean is 34.4 / √5 ≈ 15.4 km/s. A 95% interval using a
-    t-distribution with 4 degrees of freedom is about ±43 km/s.
+Each row uses the σ<sub>i</sub> of its own line. Ten years need neither the
+slope nor the bend. From 1991 the slope stays and the bend does not: a line
+is enough. From 1961 the bend stays as well: the curve's slope runs from
+−0.1 °C per decade in 1961 to +0.9 in 2024, and the line's +0.39 is the
+average over the 64 years. From 1881 the bend takes off three times as much
+as the slope: a straight line does not describe the years.
 
-    **Result:** c ≈ 299,852 ± 8 km/s (statistical, naive), or ± 15 km/s
-    allowing for experiment-to-experiment variation.
+Two of the effects of slide 54 move the bends' falls: the 1994 change of
+source (its 0.25 °C taken out), and neighbouring years alike. The second is
+estimated in two ways: the fall divided by (1 + r) ÷ (1 − r), and a fit in
+which a year and the one k years later are correlated by r<sup>k</sup>.
 
-    **Comparison with the modern value.** The modern value is 299,792.458
-    km/s, about 60 km/s below this mean. That is roughly 7.6 sigma against
-    the naive error and about 4 sigma against the ±15 km/s error. So the
-    data are biased high by something the scatter does not capture, a
-    systematic error in the apparatus or method. The 100 runs cannot
-    reveal that bias on their own. The quoted uncertainty is only the
-    random part.
+| Years | fall for c x² | 1994 step out | neighbours alike | both |
+|--|--|--|--|--|
+| 1991–2024 | 3.29 | 4.39 | 2.2 to 2.8 | 2.8 to 3.6 |
+| 1961–2024 | 5.21 | 5.00 | 3.2 to 4.2 | 3.0 to 4.1 |
+| 1881–2024 | 23.2 | 18.4 | 13 to 14 | 11 to 12 |
 
-??? note "Run 3"
-    The speed of light from Michelson's 100 runs is 299 852 km/s, with an
-    uncertainty of about ±15 km/s (1 standard error, 5 experiments). If
-    you ignore the experiment-to-experiment differences, the uncertainty
-    is ±8 km/s, but that is too optimistic.
+From 1991, with both, the bend stays below the limit, and the slope's fall,
+23.9, is still 12.6 to 13.8. From 1961 the bend lies on either side of the
+limit: the record does not settle it. That is why the answer is the slope from
+1991, and why the slope from 1961 stands on slide 61 as an average with a
+bend beside it.
 
-    The file has 5 experiments of 20 runs each. The values are speeds in
-    km/s minus 299 000, which is how Michelson's data is usually stored,
-    so I added 299 000 back. Mean of all 100 runs: 852.4, so c = 299 852.4
-    km/s. Standard deviation of the runs: 79.0. Treating the 100 runs as
-    independent gives a standard error of 7.9 km/s, and a 95% interval of
-    about 299 837 to 299 868. The runs are not independent, though. The
-    experiment means are 909, 856, 845, 820.5 and 831.5, and a one-way
-    ANOVA gives F = 4.29, p = 0.003. Each experiment has its own offset,
-    so the right error bar comes from the spread between experiments:
-    15.4 km/s. A 95% interval from that is about ±43 km/s (t with 4
-    degrees of freedom), so roughly 299 810 to 299 895 km/s.
+What the ± leaves out (slide 54): the start year, the change of source in
+1994 and the missing days are not scatter; they shift every later year or
+the whole fit. The 1994 test: `TAVG` minus (`TMAX` + `TMIN`) ÷ 2 averages
+−0.21 °C in 1984–1993 and +0.03 °C in 1994–1997, a step of 0.25 °C on the
+day the source changes. `TMAX` and `TMIN` change their source on the same
+day, so the step may lie on either side of the difference: 0.25 °C is the
+size of the effect, not a correction. Filling 2024's eleven missing days
+with their 1991–2020 means lowers 2024 from 9.32 to 9.16 °C, because the
+missing days are mostly cold-season days.
 
-    Result: c = 299 852 ± 15 km/s (1 standard error). The accepted value,
-    299 792.458 km/s, lies about 60 km/s below this, roughly 4 standard
-    errors away. That is a systematic offset in the 1879 measurements that
-    the spread of the runs does not capture.
+The formula for σ<sub>a</sub> takes the years as independent. From 1961 the
+miss of a year and of the next go together a little, r = 0.24. If that
+likeness dies away as r, r², r³ over the following years, the ± grows by
+√((1 + r) ÷ (1 − r)) = 1.28, from 0.057 to 0.073, and z falls from 6.9 to
+5.4; from 1991 (r = 0.19) by 1.22, z from 4.9 to 4.0. Means of blocks of
+misses check it: for blocks of 4 years they scatter by 0.56 °C, where
+independent years would give 0.42, for blocks of 8 by 0.29 against 0.30.
+The factor 1.3 is therefore the larger estimate; the trend stays.
 
-By hand: 852.4 ± 79.0 ÷ √100 = 299 852.4 ± 7.9 km/s; the five block means
-scatter by 34.4 km/s against 17.7 expected, ± 15.4; against light in air,
-118 to 152 km/s, at least 14.9 or 7.7 standard errors. The check on
-slide 45: the arithmetic agrees; what the blocks are (20 runs in a row,
-not experiments) and which reference is on the file's scale (light in
-air, not in vacuum) the machine did not check: it mixed air and vacuum and
-gave 59.9 km/s, where the file's own scale gives 118 to 152.
+Overfitting (slide 55): a polynomial is a sum of powers of x, its degree
+the highest one. Degree 9 has ten parameters and passes through all ten
+points: χ² = 0. It misses 2014, a measured year outside the fit (7.70 °C),
+by 124 °C. Leaving out each of the ten years in turn, fitting the other
+nine and comparing the year with the curve gives a typical miss (the root
+of the mean square) for each degree:
 
-The same question as a specification: "`morley.csv`: `Expt` 1–5 (blocks
-of 20 consecutive runs), `Run` 1–20, `Speed` = measured speed of light in
-km/s minus 299 000. Give the mean with its standard error and say what the
-± covers. Give the five block means and say whether their scatter agrees
-with s ÷ √20. Compare the mean with the reference 299 734.5 km/s, in
-standard errors." Both prompts are run live in the seminar.
+| Degree | χ² | fall | miss of 2014 (°C) | typical miss of a year left out (°C) |
+|--|--|--|--|--|
+| 0 | 9.74 | – | −0.33 | 0.79 |
+| 1 | 8.00 | 1.74 | +0.25 | 0.82 |
+| 2 | 7.13 | 0.87 | −0.40 | 0.87 |
+| 3 | 6.68 | 0.45 | +0.35 | 1.30 |
+| 4 | 2.94 | 3.74 | −3.39 | 1.32 |
+| 5 | 2.08 | 0.86 | −6.83 | 2.46 |
+| 6 | 0.76 | 1.32 | +2.44 | 1.64 |
+| 7 | 0.75 | 0.01 | +4.69 | 11.35 |
+| 8 | 0.29 | 0.45 | −39.66 | 38.73 |
+| 9 | 0 | 0.29 | +123.79 | – |
 
-### An offset (slides 46–57)
+χ² falls with every degree, whether the term is needed or not; the miss of
+a year left out does not. On ten years the flat line does as well as the
+sloped one, the same answer as the 95% range and the fall of 1.74 gave: ten
+years do not establish the trend. The largest fall, 3.74 at degree 4, is
+below 3.84, and the largest of nine falls is that large by chance in 39% of
+cases. On more years the line wins: 0.67 against 0.85 °C from 1991, 0.86
+against 1.12 °C from 1961. A bend gives 0.65 and 0.84 °C, 0.02 °C better than
+the line in both: for predicting one year it hardly matters.
 
-Two measured numbers are compared by the squares rule, which asks that they
-be independent. Rutherford and Geiger's table is printed in four parts:
-"For convenience the tape was measured up in four parts, the results of
-which are given separately in horizontal columns I. to IV." They are
-separate stretches of the tape, so separate counts. Parts I and II together
-hold 5513 particles in 1388 intervals, 3.972 ± 0.053 per interval (√5513 ÷
-1388 = 0.0535); parts III and IV hold 4584 in 1220, 3.757 ± 0.055 (0.0555).
-The difference, 0.215, over √(0.0535² + 0.0555²) = 0.0771 gives z = +2.8; a
-Gaussian puts 0.5% of cases beyond |z| = 2.8, both sides together. Was the
-average really constant? The counting took five days, and "in order to
-correct for the decay, the polonium was moved daily closer to the screen in
-order that the average number of α particles impinging on the screen should
-be nearly constant": it was kept constant by hand. The paper does not say
-that the parts follow each other in time, so no more is read into the
-difference here. The four parts alone read 4.01, 3.92, 3.75 and 3.76. They
-can be paired in three ways, and the other two pairings give z = 0.8 and
-0.9; whoever looks at all three and shows the largest has up to three times
-0.5%.
+### A known answer (slides 56–60)
 
-A statistical uncertainty describes scatter from run to run, is found from
-the data and narrows as 1 ÷ √N. A systematic uncertainty is how far an
-offset shared by every run could be, estimated by the experimenter from
-the instrument and the method; more runs do not narrow it. Michelson gave
-± 51 km/s for his vacuum value: "the total constant error, in the most
-unfavorable case, where the errors are all in the same direction, would
-be .00015. Adding to this the probable error of the result, .00002, we
-have for the limiting value of the error of the final result ±.00017.
-This corresponds to an error of ±51 kilometers." The offset, 118 to 152 km/s
-against light in air, was found only afterwards, against later, different
-measurements: a systematic error.
-
-The two papers of 2012 on the discovery of the Higgs boson give its mass as
-126.0 ± 0.4 (stat) ± 0.4 (sys) GeV (ATLAS, Physics Letters B 716 (2012)
-1–29, arXiv:1207.7214) and 125.3 ± 0.4 (stat.) ± 0.5 (syst.) GeV (CMS, the
-same volume from page 30, arXiv:1207.7235). For a comparison the two parts
-of each add in squares, since scatter and offset are independent: 0.57 and
-0.64 GeV. The difference, 0.7 GeV, is 0.8 of the combined 0.86: the two
-agree.
-
-Two measurements that agree are combined into one (slide 52). The mean of N
-runs has σ = s ÷ √N; turned round, N = s² ÷ σ²: the ± tells how many runs a
-measurement is worth. The s is common to both and drops out, so each value
-counts in proportion to 1 ÷ σ², its weight: 1 ÷ 0.566² = 3.125 and 1 ÷
-0.640² = 2.439, shares of 56% and 44%. The weighted mean is (3.125 × 126.0
-+ 2.439 × 125.3) ÷ 5.564 = 125.69 GeV. Joining two sets of runs adds their
-N, so the weights add: 1 ÷ σ² = 5.564 and σ = 0.42 GeV, narrower than
-either. Two checks: with equal σ the weights are one half each and σ
-becomes σ ÷ √2, which is s ÷ √N for N = 2; and the two halves of the 1910
-tape, weighted by their intervals, give back 3.8715. The rule takes the two
-measurements as independent, their systematic parts too, which for two
-different detectors is nearly so.
-
-In 2015 ATLAS and CMS combined all their data of 2011 and 2012: 125.09 ±
-0.21 ± 0.11 GeV, statistical then systematic (pdgLive, 2026 release, H
-mass; Phys. Rev. Lett. 114, 191803; arXiv:1503.07589); together √(0.21² +
-0.11²) = 0.24 GeV. The listing's average of all measurements is 125.13 ±
-0.11 GeV.
-
-A combination is only as good as the ± that go into it (slide 53).
-Michelson's first 20 runs give 909.0 ± 23.5 km/s and the other 80 give
-838.25 ± 7.21, each ± s ÷ √N of its own runs; z = 70.7 ÷ 24.6 = 2.9, so
-with these ± they do not agree, and the weighted mean, 844.4 ± 6.9 km/s,
-would lie 8 km/s below the plain mean of the 100 runs. But s ÷ √N takes the
-runs as independent, and the block means showed that they scatter 1.95
-times as far. With both ± enlarged by 1.95, z = 1.5: the two agree. The
-result of the lecture stays the plain mean of the 100 runs, 299 852 ± 15
-km/s: the weights would rest on the s of each part, 104.9 km/s for the first
-20 runs against 64.5 for the rest, and that s leaves out the shift that
-neighbouring runs share.
-
-A result is written with its ± to two significant digits, the value to
-the same decimal place, its unit and how the ± was found: 299 852.4 ±
-7.9 km/s, the standard error of 100 runs; with the blocks' ±, 299 852 ±
-15 km/s.
+Distance is the semimajor axis, the mean distance from the Sun; the period
+is the sidereal one, a full turn against the stars, from NASA's per-planet
+fact sheets. On logarithmic axes each mark is ten times the one below, and
+a straight line of slope k means: distance × 10 gives period × 10<sup>k</sup>.
+The fit is made on the logs, so that a 1% miss counts the same for Mercury
+and Neptune. Kepler's third law: the period squared grows as the distance
+cubed, k = 1.5. The fit gives 1.49902 ± 0.00060, 1.6 standard errors from
+1.5. The ± comes from the planets' misses from the line, shown under the
+plot once the descent has settled: Uranus +0.45%, Saturn −0.33%, Neptune
+−0.25%, the other five within 0.11%. The rounding of the printed values is
+far smaller. The summary table of the same site prints tropical periods for the
+outer planets and gives 1.49781 ± 0.00074, three standard errors away: a
+known answer found a fault in the data (For the Curious).
 
 ??? info "For the lecturer"
 
-    **Props for slide 11:** none by default: everyone rolls two dice ten
-    times with a dice roller on a phone. Optionally two dice per student
-    laid on the desks before the lecture (8 min instead of 6); chalk for
-    the tally.
+    **Props for slide 18:** a rope of about 5 m, a scarf, tape. Two
+    students hold the ends at shoulder height so that it sags to knee
+    height; tape on the floor under the lowest point.
 
-    **Skip list, in this order:** on slide 20 the two nudge buttons only,
-    no widening of σ (−0.5 min); on slide 43 one shuffle, not two (−0.5); on
-    slide 41 no "± 2" (−0.5); slide 23 (−1.5; slide 24's figure shows the
-    points); slide 53 (−1.5). The CERN slide and the machine check stay.
+    **Skip list, in this order:** the η = 0.01 run of slide 21 and the
+    linear "best line" press of slide 59 (about 1 min); slide 33,
+    `LineDescent` (3 min; the descent stays on slide 32); slide 52 (2 min;
+    the "1881" press of slide 51 shows the same run). The CERN slide and
+    the machine check stay.
 
-    **Slide 13, the s of the room:** tally × (doubles − 1.67)² for the five
-    tallies ("4 or more" taken as 4), added, divided by the number of
-    students less one, and the root: a pocket calculator, one minute. With
-    the expected tallies of 30 students it gives 1.15, a little under 1.18
-    because a count above 4 is taken as 4.
-
-    **The demos replay stored draws** (made once by the week's data
-    script, seed 2027): the numbers in the notes are the numbers on the
-    screen, at every showing. The means of the counts demo are the four
-    stored ones (1, 3.87, 16, 100), and the block demo has three shuffled
-    orders.
-
-    **A Business School block** takes Counts up to slide 18 (a share and
-    its ±) and the ± of a Mean with An Offset (a mean and its ±, the
-    difference of two means, an offset no sample size removes); the
-    Gaussian is needed for z; slides 19–20 (rate, nudge) can be left out.
+    **A Business School block** takes slides 1–38, then 39–41, 47, 50–52,
+    54 and 55; it leaves out 42–46, 48, 49, 53 and the planets (56–60). On
+    slide 51 say "miss in error bars" for "pull".
 
     **Before the lecture:** run the student's prompt on the room's own
-    chat tools with `morley.csv` attached, and replace the machine rows of
-    slides 37 and 45 if the answer differs. Open pdgLive, H, mass, and
-    check that the 2015 entry (slide 54) is still listed with both parts.
+    chat tools and replace the machine row of slide 37 if the answer
+    differs; open the two addresses of slide 36.
 
 ## Check yourself
 
-1. 30.
-2. 2 mm.
-3. 10.
-4. −4: four standard errors below.
-5. The statistical one.
-6. 95.4%.
-7. 4.00 ± 0.20 per s.
-8. 400: four times the runs, half the ±.
+1. 5, the mean; S = 26.
+2. To a smaller μ.
+3. Each overshoots further: they grow.
+4. Its pull is 2: it adds 4.
+5. 0.80.
+6. y × 100.
+
+## Paired seminar
+
+[Seminar 9 · SciPy](../seminars/seminar_09.md): the yearly means and a
+line with `linregress`; the lecture's two prompts run live; `curve_fit`
+with error bars, pulls and Δχ² = 1; the planets fitted two ways; then a
+problem on the exoplanets of NASA's archive.

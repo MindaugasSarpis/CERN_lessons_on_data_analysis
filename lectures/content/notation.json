@@ -1,5 +1,5 @@
 {
- "_about": "The notation registry of the 2027 edition (design 2026-12-17, section 4, with the changes of the 2027 briefs). One row per symbol: symbol as printed, tex (KaTeX for the Symbols slide and the workbook page), tokens (what scripts/notation.mjs finds in a slide's KaTeX), read (aloud), meaning, first (the weeks as the design gives them), week (the first week the symbol may stand on a main path), rule. retired: tokens a 2027 deck may not use (where: main = on the main path only). budget: new symbols per deck on the main path, at most. Written as words, never letters: sigmoid, softmax, loss, speed-up, efficiency.",
+ "_about": "The notation registry of the 2027 edition (design 2026-12-17, section 4, with the changes of the 2027 briefs). One row per symbol: symbol as printed, tex (KaTeX for the Symbols slide and the workbook page), tokens (what scripts/notation.mjs finds in a slide's KaTeX), read (aloud), meaning, first (the weeks as the design gives them), week (the first week the symbol may stand on a main path), rule. retired: tokens a 2027 deck may not use (where: main = on the main path only). budget: new symbols per deck on the main path, at most. Written as words, never letters: sigmoid, softmax, loss, speed-up, efficiency. P1 to P14 in first, meaning, rule, budget and budget_notes are weeks in the order since Algorithms moved to week 12; in source, and in \"P6 brief\", they are the names of the briefs, in the order before it.",
  "words": [
   "sigmoid",
   "softmax",
@@ -44,8 +44,8 @@
    ],
    "read": "N",
    "meaning": "how many values (rows, items)",
-   "first": "P1 words, P6 symbol",
-   "week": 6,
+   "first": "P1 words, P7 symbol",
+   "week": 7,
    "rule": "never cores, never a count of events"
   },
   {
@@ -58,8 +58,8 @@
    ],
    "read": "at most",
    "meaning": "the left side is smaller than or equal to the right",
-   "first": "P6 (\"<\" in P4 as code)",
-   "week": 6,
+   "first": "P10 (\"<\" in P4 as code)",
+   "week": 10,
    "rule": "one reading line at its first use",
    "source": "P6 brief, slide 45"
   },
@@ -72,8 +72,8 @@
    ],
    "read": "log two of N",
    "meaning": "how many halvings bring N down to 1",
-   "first": "P6",
-   "week": 6,
+   "first": "P12",
+   "week": 12,
    "rule": "the base is always written"
   },
   {
@@ -85,8 +85,8 @@
    ],
    "read": "order N",
    "meaning": "how a cost grows with N, constant factors dropped",
-   "first": "P6 For the Curious",
-   "week": 6,
+   "first": "P12 For the Curious",
+   "week": 12,
    "rule": "For the Curious only",
    "source": "P6 brief, For the Curious 5"
   },
@@ -99,8 +99,8 @@
    ],
    "read": "log ten",
    "meaning": "tenfold steps; the log axis",
-   "first": "P2 picture, P7 restated, P10 used",
-   "week": 7,
+   "first": "P2 picture, P6 restated, P9 used",
+   "week": 6,
    "rule": "the base is always written"
   },
   {
@@ -112,8 +112,8 @@
    ],
    "read": "r",
    "meaning": "correlation coefficient",
-   "first": "P7 read, P8 read with its number; formula in P8 For the Curious",
-   "week": 7,
+   "first": "P6 read, P7 read with its number; formula in P7 For the Curious",
+   "week": 6,
    "rule": "never a residual"
   },
   {
@@ -125,8 +125,8 @@
    ],
    "read": "i",
    "meaning": "which row, 1 … N",
-   "first": "P8",
-   "week": 8,
+   "first": "P7",
+   "week": 7,
    "rule": "Python counts from 0: said once in P4, again only where code shows a position"
   },
   {
@@ -138,8 +138,8 @@
    ],
    "read": "x i",
    "meaning": "the i-th value",
-   "first": "P8",
-   "week": 8
+   "first": "P7",
+   "week": 7
   },
   {
    "id": "sum",
@@ -151,8 +151,8 @@
    ],
    "read": "sum",
    "meaning": "add over all rows: add xᵢ once for each i from 1 to N",
-   "first": "P4 the loop, P8 the sign",
-   "week": 8
+   "first": "P4 the loop, P7 the sign",
+   "week": 7
   },
   {
    "id": "mean",
@@ -164,8 +164,8 @@
    ],
    "read": "x bar",
    "meaning": "the mean of the data: the sum divided by the count; x̄₁, x̄₂ two means compared",
-   "first": "P1 words, P4 code, P8 symbol",
-   "week": 8
+   "first": "P1 words, P4 code, P7 symbol",
+   "week": 7
   },
   {
    "id": "s",
@@ -176,8 +176,8 @@
    ],
    "read": "s squared, s",
    "meaning": "variance and standard deviation from data, with N − 1",
-   "first": "P8",
-   "week": 8,
+   "first": "P7",
+   "week": 7,
    "rule": "units through every step"
   },
   {
@@ -189,8 +189,8 @@
    ],
    "read": "root",
    "meaning": "the side of a square with that area",
-   "first": "P7 words, P8 symbol",
-   "week": 8
+   "first": "P6 words, P7 symbol",
+   "week": 7
   },
   {
    "id": "prob",
@@ -203,8 +203,8 @@
    ],
    "read": "P of A; P of A given B",
    "meaning": "probability; A is a statement true or false for each row; the bar reads \"given\": only the rows where B is true are counted",
-   "first": "P8",
-   "week": 8,
+   "first": "P7",
+   "week": 7,
    "rule": "\"and\", \"or\", \"not\" as words; no ∩, ∪"
   },
   {
@@ -216,8 +216,8 @@
    ],
    "read": "p",
    "meaning": "one probability as a number (one look, a tail area: the p-value)",
-   "first": "P8, P11",
-   "week": 8,
+   "first": "P7, P10",
+   "week": 7,
    "rule": "never a share of work"
   },
   {
@@ -229,8 +229,8 @@
    ],
    "read": "n, n i",
    "meaning": "a counted number of events (in a bin, an interval, rows that pass)",
-   "first": "P7 picture, P9 symbol",
-   "week": 9,
+   "first": "P6 picture, P8 symbol",
+   "week": 8,
    "rule": "always n ± √n"
   },
   {
@@ -242,8 +242,8 @@
    ],
    "read": "plus or minus",
    "meaning": "one standard error unless the slide says otherwise",
-   "first": "P7 read, P9 defined",
-   "week": 9,
+   "first": "P6 read, P8 defined",
+   "week": 8,
    "rule": "two significant digits"
   },
   {
@@ -255,9 +255,9 @@
     "\\sigma"
    ],
    "read": "mu, sigma",
-   "meaning": "μ the centre of a model: the one number of a constant model (P10), a Gaussian's centre (P9, P11); σ the width of a Gaussian",
-   "first": "P9",
-   "week": 9,
+   "meaning": "μ the centre of a model: the one number of a constant model, or a Gaussian's centre; σ the width of a Gaussian",
+   "first": "P8",
+   "week": 8,
    "rule": "Greek for the curve, Latin for the data; bare σ only as a Gaussian width"
   },
   {
@@ -269,8 +269,8 @@
    ],
    "read": "sigma of …",
    "meaning": "the uncertainty of that thing: σ_x̄ = s/√N, σᵢ, σₐ; σ₁, σ₂ two independent uncertainties; σ_stat, σ_syst",
-   "first": "P9, P10",
-   "week": 9
+   "first": "P8, P9",
+   "week": 8
   },
   {
    "id": "e",
@@ -281,8 +281,8 @@
    ],
    "read": "e",
    "meaning": "2.718…",
-   "first": "P9",
-   "week": 9
+   "first": "P8",
+   "week": 8
   },
   {
    "id": "pi",
@@ -293,8 +293,8 @@
    ],
    "read": "pi",
    "meaning": "3.14…, known from school; in the Gaussian's height",
-   "first": "P9",
-   "week": 9,
+   "first": "P8",
+   "week": 8,
    "rule": "not counted as new",
    "source": "P9 brief"
   },
@@ -305,8 +305,8 @@
    "tokens": [],
    "read": "the size of",
    "meaning": "the size of a number, its sign dropped",
-   "first": "P9",
-   "week": 9,
+   "first": "P8",
+   "week": 8,
    "rule": "a and b stay the line's",
    "source": "P9 brief: replaces |a − b|"
   },
@@ -319,8 +319,8 @@
    ],
    "read": "z",
    "meaning": "a distance counted in uncertainties, (value − reference) / uncertainty; \"pull\" for a point against a fit, \"significance\" for a yield, spoken \"five sigma\"",
-   "first": "P9, P10, P11",
-   "week": 9,
+   "first": "P8, P9, P10",
+   "week": 8,
    "rule": "keeps its sign; never the neuron's sum; one letter in all three weeks; a peak's own (m − μ) ÷ σ is not called z"
   },
   {
@@ -332,8 +332,8 @@
    ],
    "read": "c",
    "meaning": "speed of light",
-   "first": "P9",
-   "week": 9,
+   "first": "P8",
+   "week": 8,
    "rule": "never a threshold: a threshold is \"the cut\""
   },
   {
@@ -345,9 +345,9 @@
    ],
    "read": "y i",
    "meaning": "the measured value of the pair (xᵢ, yᵢ)",
-   "first": "P8, P10",
-   "week": 8,
-   "rule": "used from P10 on"
+   "first": "P7, P9",
+   "week": 7,
+   "rule": "used from P9 on"
   },
   {
    "id": "h",
@@ -358,9 +358,9 @@
    ],
    "read": "h",
    "meaning": "a small nudge of an input",
-   "first": "P9 For the Curious, P10",
-   "week": 10,
-   "rule": "first on a main path in P10"
+   "first": "P8 For the Curious, P9",
+   "week": 9,
+   "rule": "first on a main path in P9"
   },
   {
    "id": "line",
@@ -373,9 +373,9 @@
    ],
    "read": "f of x",
    "meaning": "a the slope (unit of y per unit of x), b the constant term; the same b is the bias in Lecture 14",
-   "first": "P4 a rate in words, P10",
-   "week": 10,
-   "rule": "axes named in words where a letter would clash (P10's planets)"
+   "first": "P4 a rate in words, P9",
+   "week": 9,
+   "rule": "axes named in words where a letter would clash (P9's planets)"
   },
   {
    "id": "hat",
@@ -386,8 +386,8 @@
    ],
    "read": "mu hat",
    "meaning": "computed from the fit or the model, not measured",
-   "first": "P10, P14",
-   "week": 10
+   "first": "P9, P14",
+   "week": 9
   },
   {
    "id": "miss",
@@ -398,8 +398,8 @@
    ],
    "read": "d i",
    "meaning": "the miss, yᵢ − f(xᵢ): data minus model",
-   "first": "P10",
-   "week": 10,
+   "first": "P9",
+   "week": 9,
    "rule": "one sign everywhere"
   },
   {
@@ -411,8 +411,8 @@
    ],
    "read": "S",
    "meaning": "the sum of the squared misses, Σ dᵢ²",
-   "first": "P10",
-   "week": 10,
+   "first": "P9",
+   "week": 9,
    "rule": "never a speed-up or a signal"
   },
   {
@@ -424,8 +424,8 @@
    ],
    "read": "d S by d mu",
    "meaning": "the slope of S in μ: how fast S changes",
-   "first": "P10",
-   "week": 10,
+   "first": "P9",
+   "week": 9,
    "rule": "written stacked"
   },
   {
@@ -437,8 +437,8 @@
    ],
    "read": "partial S by partial a",
    "meaning": "the slope of S in a with the others held: the partial derivative",
-   "first": "P10",
-   "week": 10,
+   "first": "P9",
+   "week": 9,
    "rule": "no ∇, no bold vectors"
   },
   {
@@ -450,8 +450,8 @@
    ],
    "read": "eta",
    "meaning": "the step size",
-   "first": "P10, P14",
-   "week": 10
+   "first": "P9, P14",
+   "week": 9
   },
   {
    "id": "update",
@@ -463,8 +463,8 @@
    ],
    "read": "becomes",
    "meaning": "the update: the left side takes the value of the right",
-   "first": "P10, P14",
-   "week": 10
+   "first": "P9, P14",
+   "week": 9
   },
   {
    "id": "chi2",
@@ -476,8 +476,8 @@
    ],
    "read": "chi squared",
    "meaning": "the sum of the squared pulls, Σ zᵢ²",
-   "first": "P10 (words only in P7)",
-   "week": 10
+   "first": "P9 (words only in P6)",
+   "week": 9
   },
   {
    "id": "delta",
@@ -488,8 +488,8 @@
    ],
    "read": "change in",
    "meaning": "the change of what follows it; Δχ² = 1 marks the ± of a fitted parameter",
-   "first": "P10",
-   "week": 10
+   "first": "P9",
+   "week": 9
   },
   {
    "id": "m",
@@ -500,8 +500,8 @@
    ],
    "read": "m",
    "meaning": "invariant mass: the mass of the pair, computed from the two momenta",
-   "first": "P11",
-   "week": 11
+   "first": "P10",
+   "week": 10
   },
   {
    "id": "yields",
@@ -513,8 +513,8 @@
    ],
    "read": "N sig, N background",
    "meaning": "yields of signal and background: the numbers of signal and of background candidates",
-   "first": "P11",
-   "week": 11,
+   "first": "P10",
+   "week": 10,
    "rule": "not S and B"
   },
   {
@@ -541,7 +541,7 @@
    "meaning": "two columns of one row; their weights",
    "first": "P14",
    "week": 14,
-   "rule": "one line says xᵢ was the i-th row in P8; no \"w = (…)\""
+   "rule": "one line says xᵢ was the i-th row in P7; no \"w = (…)\""
   },
   {
    "id": "j",
@@ -695,22 +695,23 @@
   "P3": 0,
   "P4": 0,
   "P5": 0,
-  "P6": 3,
-  "P7": 0,
+  "P6": 0,
+  "P7": 9,
   "P8": 8,
-  "P9": 8,
-  "P10": 11,
-  "P11": 4,
-  "P12": 0,
+  "P9": 11,
+  "P10": 5,
+  "P11": 0,
+  "P12": 1,
   "P13": 1,
   "P14": 8
  },
  "budget_notes": {
   "P1": "2^k and ≈; the fraction bar is laddered once in P1 and not counted (open: P1 brief, section 8)",
-  "P6": "N, log₂ N and ≤ (\"at most\"); the design gives 2, the P6 brief adds ≤",
-  "P9": "n, z, e, μ and σ, σ with a subscript, ±, c, | |; π not counted; h moved to P10",
-  "P10": "d_i, S, h, dS/dμ, the hat, ←, η, f(x) = a x + b, ∂, χ², Δ: 11 by the P10 brief (the design gave 10, before h moved from P9)",
-  "P11": "m, N_bkg, N_sig, p as a tail area",
+  "P7": "N, i, xᵢ, Σ, x̄, s² and s, √, P(A) and P(A | B), p; yᵢ is registered here, used from P9 on",
+  "P8": "n, z, e, μ and σ, σ with a subscript, ±, c, | |; π not counted; h moved to P9",
+  "P9": "d_i, S, h, dS/dμ, the hat, ←, η, f(x) = a x + b, ∂, χ², Δ: 11 by the P10 brief (the design gave 10, before h moved from P8)",
+  "P10": "m, N_bkg, N_sig, p as a tail area, ≤ (\"at most\", in a table)",
+  "P12": "log₂ N; N is week 7's since Algorithms moved to week 12, ≤ is week 10's",
   "P13": "f",
   "P14": "x₁, x₂, w₁, w₂, u, ln, T (five of eight used by the brief)"
  }

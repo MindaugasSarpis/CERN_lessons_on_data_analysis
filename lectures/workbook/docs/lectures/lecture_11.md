@@ -1,511 +1,637 @@
-# 11: A Signal on a Background, and How a Collaboration Checks It
+# 11: Reproducible Workflows and Tests
 
-When is a bump in a histogram a signal? The lecture answers on one file:
-91 583 kaon–pion pairs recorded by LHCb, of which some come from the decay
-of a D⁰ meson and the rest are background. In the first 100 rows, 57 lie
-in the signal window where 40.8 are expected; in all rows, 55 112 where
-33 377 are expected. The first part counts a yield with sidebands, turns
-the excess into a significance and a tail area, fits a Gaussian on a line
-with its pulls and χ², and sets the fitted mass against the world average.
-The second part shows how a collaboration keeps itself from being fooled
-by its own data: the look-elsewhere effect, the choice of cuts, a
-procedure fixed before the window is opened, the review chain, a
-cross-check, a closure test with a known answer, and a second, independent
-analysis.
+Two teams, NASA's and the Met Office's, each with its own method and code,
+measure how much warmer the Earth's surface is than it was. Their trends
+from 1970 to 2025 differ by 0.0046 °C per decade, printed at the opening
+without a ±, at the end with one: ± 0.0016. The lecture builds that number
+as a chain of files that one command makes again; tests the chain with
+answers known without a computer; writes down the environment it ran in, and
+rebuilds it in a fresh clone; and ends on what can be shared with others,
+and what cannot because it describes people.
 
 The slides are schematic: figures, demos, a formula with its numbers. The
 section **Lecture notes** below says in full sentences what the slides
 leave to the spoken word.
 
-**Uses:** [Data Visualisation](lecture_7.md) (a histogram, a logarithmic
-axis); [Describing Data and Probability](lecture_8.md) (twenty looks);
-[Uncertainty of a Measurement](lecture_9.md) (√n, the Gaussian, z,
-statistical against systematic); [Fitting by Gradient
-Descent](lecture_10.md) (the miss, the pull, χ², the walk downhill,
-Δχ² = 1).
-**Used later in:** [Reproducible Workflows and Tests](lecture_12.md) (a
-known-answer test, a second analysis); From a Laptop to the Grid (signal and background after
-a trigger cut); Machine Learning: from a Threshold to a Language Model (two
-classes in one column; checks fixed before the result).
+**Uses:** [The Command Line](lecture_3.md) (a script, exit status,
+checksum), [Python and Environments](lecture_4.md) (`environment.yml`),
+[Git and GitHub, Alone and Together](lecture_5.md) (commit, clone),
+[Describing Data and Probability](lecture_7.md) (the mean),
+[Uncertainty of a Measurement](lecture_8.md) (| |, the size of a number;
+±, and the ± of two independent numbers added or subtracted, restated on
+slide 52), [Fitting by Gradient Descent](lecture_9.md) (a slope), A Signal on a
+Background (a known answer, an independent analysis).
+**Used later in:** the Algorithms seminar (the steps of the chain timed),
+From a Laptop to the Grid (independent steps side by side), the Machine Learning seminar (a classmate's repository rebuilt),
+the presentations.
 
 ## What the lecture covers
 
-1. **The data and the question** (slides 1–4): the quote; the LHCb file
-   and its four columns; the peak in the first 100 rows and in all
-   91 583.
-2. **A Signal on a Background** (slides 5–37): the mass of a kaon–pion
-   pair; the masses the selection kept; a count per bin and its √n; each
-   bin's σ<sub>i</sub>; the signal window and two sidebands; the first 100
-   rows counted; the background expected in the window; the yield; the
-   yield as rows are added (demo); background alone, counted 305 times;
-   the ± of the expected background; the significance z, checked on a
-   window with no D⁰, and as rows are added (demo); the tail area beyond
-   z, from the areas within ± z, and from 1 to 5 (demo); evidence and
-   observation; the model in two parts, a line and a Gaussian; the miss
-   and the pull in one bin; χ²; one step downhill; the fitted model and
-   its pulls (demo); the fitted numbers and their ±; the mass against the
-   world average; the machine check.
-3. **How a Collaboration Checks a Result** (slides 38–54): histograms of
-   background only (demo); the chance that some bin of 45 is above 3; the
-   750 GeV excess of 2015–2016; local and global significance; the mass
-   under 120 selections; what is fixed before the window is opened; the
-   review chain; two halves of the file with the pass marks fixed first
-   (with the room), and two halves split by `PT`; the cross-check; two
-   results corrected after publication (LHCb's R<sub>K</sub>, OPERA's
-   neutrinos); the closure test (demo) and the yield it corrects; the
-   independent analysis; the Higgs boson, 4 July 2012 (CERN).
-4. **The answer** (slide 55), **Recap** (56), **For the Curious**
-   (57–67), **Check Yourself** (68–74), Glossary and Symbols.
+1. **Opening** (slides 1–4): the two files, GISTEMP v4 and HadCRUT5; the
+   results deleted and rebuilt by one command.
+2. **A Chain of Files** (slides 5–22): one mean by two written procedures
+   (with the room); the procedure as a script; the five steps; the two
+   downloads and their checksums; a byte sum by hand (demo); the rows each
+   table drops; the baseline of a reference period; both series moved to
+   1961–1990 (demo); the trend and its line; `rebuild.sh`; results deleted
+   and rebuilt (live); the seed of a step that draws at random; out-of-date
+   steps (demo); the chain as rules.
+3. **Tests** (slides 23–35): the mean of four years by hand; `assert`; a
+   test that fails on a correct function; the size of a difference; a
+   tolerance; a test seen to fail; a test with a known answer; four tests
+   on a trend function with a planted mistake (demo); the seven tests of
+   the chain; the machine check.
+4. **Environments** (slides 36–45): Python 3.12 changed the last digit of
+   a mean; two packages asked for, 80 to 86 installed; the version one line
+   installs, by date (demo); an environment made from the file alone; a
+   fresh clone (live); what goes into Git; another folder, laptop and year;
+   a preserved ATLAS search run again.
+5. **Data for Others** (slides 46–53): FAIR on the two files; what counts as
+   personal data (with the room); reproducible, replicable, robust,
+   generalisable; the yearly difference of the two teams, with a line from
+   four start years (demo); the ± of the difference of the two trends; the
+   answer.
+6. **Recap** (54), **For the Curious** (55–68), **Check Yourself**
+   (69–76), Glossary and Symbols.
 
-Five **Quick Check** slides (14, 25, 35, 42, 52) state a task; the answer
+Five **Quick Check** slides (12, 21, 33, 40, 49) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
 
 Each notion enters as a picture, a sentence, its symbols one at a time, a
-number from the file pushed through, and a check.
+number from the files pushed through, and a check.
 
 | Notion | Slides | The number |
 |--|--|--|
-| σ<sub>i</sub> = √n<sub>i</sub> for a count | 8, 9 | √3746 = 61.2 in the bin 1862–1864 MeV/c² |
-| the background expected in the window, N<sub>bkg</sub> | 12 | (17 + 17) × 48 ÷ 40 = 40.8 |
-| the yield, N<sub>sig</sub> = n − N<sub>bkg</sub> | 13 | 57 − 40.8 = 16.2 |
-| the ± of the expected background | 17 | 1.2 × (34 ± 5.8) = 40.8 ± 7.0 |
-| the significance z = N<sub>sig</sub> ÷ √(N<sub>bkg</sub> + its ±²) | 18 | 16.2 ÷ √(40.8 + 7.0²) = 1.7 |
-| the tail area p | 21–23 | (1 − 0.9973) ÷ 2 = 0.0013 for z = 3; 0.044 for 1.7 |
-| the line a (m − 1865) + b | 27 | −1.51 × (−2) + 1414.1 = 1417.1 candidates |
-| the Gaussian e<sup>−½((m − μ) ÷ σ)²</sup> | 28 | 0.982 × 2191 = 2150.7 candidates |
-| the pull and χ² of a five-parameter model | 29, 30 | +178.2 ÷ 61.2 = +2.91; χ² = 53.4 for 40 |
-| the difference of two values in units of √(σ₁² + σ₂²) | 34 | 0.368 ÷ 0.104 = 3.5 |
-| the chance that some bin of N is above z, 1 − (1 − p)<sup>N</sup> | 40 | 1 − 0.99865<sup>45</sup> = 0.059 |
+| a checksum: the sum of the bytes, its last byte | 10 | 1865 = 7 × 256 + 73: checksum 73 |
+| the baseline: the mean of a reference period | 13 | 2.99 ÷ 30 = 0.0997 °C |
+| a series moved to another baseline | 14, 15 | 2024: 1.28 − 0.0997 = 1.18 °C |
+| a trend and the rise it gives | 16 | 0.2021 × 5.5 = 1.11 °C from 1970 to 2025 |
+| a tolerance: \|result − expected\| ≤ tolerance | 27, 28 | \|1.0474999999999999 − 1.0475\| = 2.2 × 10⁻¹⁶ ≤ 10⁻⁹ |
+| a known answer | 30, 31 | a line of 0.20 °C per decade in, 0.20 out |
+| a seed: the number random draws start from | 19 | seed 2027 twice: ± 0.0094 and one checksum |
+| the ± of a difference from the same years | 52 | 0.0087 × 0.0196 ÷ 0.1053 = 0.0016 °C per decade, not √(0.0087² + 0.0086²) = 0.0122 |
 
 ## Lecture notes
 
 ### The data and the question (slides 1–4)
 
-The file is CERN Open Data record 401, the data of the LHCb masterclass on
-the D⁰ lifetime, released under CC0. It holds 91 583 rows, one per
-candidate: a kaon and a pion of opposite charge found together in one
-collision of 2012. Four columns are filled: `M`, the mass of the pair in
-MeV/c², computed from the two measured momenta; `PT`, its momentum
-transverse to the beam; `TAU`, its decay time (49 rows carry `-100.0`, no
-valid time); and `IPCHI2`, how well the pair points back to the collision.
-`M` is used throughout; `PT`, `TAU` and `IPCHI2` for the 120 selections,
-and `PT` to split the rows. The question of the
-opening slide, when a bump is a signal, is left open until slide 55, which answers it with the numbers
-of the whole lecture.
+Two files, fetched on 17 December 2026 and committed with their checksums
+(the course's repository keeps them in `figures/data/p12/`):
 
-### A Signal on a Background (slides 5–37)
+- **GISTEMP v4**, NASA Goddard Institute for Space Studies,
+  `https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv`:
+  12 890 bytes, one title line, a header and 147 rows (1880–2026), 19
+  columns: the year, the twelve months, the yearly mean `J-D`, and four
+  other means. Anomalies in °C from the mean of 1951–1980. `***` marks a
+  value not available: `Dec` and `J-D` of 2026, and `D-N` and `DJF` of 1880
+  (no December 1879). sha256 `013cf13e…`. The page states no licence; it
+  asks for the citation GISTEMP Team, GISS Surface Temperature Analysis
+  (GISTEMP), version 4, with the date of access, and Lenssen et al. (2024),
+  J. Geophys. Res. Atmos. 129, e2023JD040179.
+- **HadCRUT5** 5.2.0.0, Met Office Hadley Centre and the Climatic Research
+  Unit of the University of East Anglia, the global monthly summary series,
+  `https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv`:
+  89 673 bytes, a header and 2121 months (January 1850 to September 2026),
+  4 columns (time, anomaly, the lower and upper end of its 95% interval).
+  Anomalies from the mean of 1961–1990. sha256 `0374543a…`. Open
+  Government Licence v3, © British Crown Copyright, Met Office; cite
+  Morice et al. (2021), J. Geophys. Res. Atmos. 126, e2019JD032361. The
+  annual file in the same folder gives the 95% interval of each year that
+  slide 51 draws as a band.
 
-A D⁰ is a meson of a charm quark and an up antiquark; it lives 0.41 ps and
-is seen only through what it decays into, here K⁻π⁺. One row cannot say
-whether it is a D⁰ decay or a chance pair: only counts can. The selection
-that made the file kept pairs between about 1815 and 1915 MeV/c²; two rows,
-at 1766.2 and 2453.7, set its minimum and maximum, and nothing outside the
-range can be said.
+Both addresses are replaced in place every month and past values are
+revised: the same address will serve another file next month. That is why
+the copies are kept, never edited, with their date.
 
-A count repeats only within about its root. The file allows the claim to
-be counted: in 61 blocks of 1500 rows, the bin 1860–1862 MeV/c² holds 56.1
-on average, and 40 of the 61 counts lie within 56.1 ± 7.5. Each bin
-therefore carries its own bar, σ<sub>i</sub> = √n<sub>i</sub>; a tall bin
-has a longer bar and a shorter relative one (1.6% against 2.8%).
+The opening object (slide 4) is the end of the lecture shown first:
+`results/` deleted, `bash rebuild.sh`, and `trends.txt` back with the same
+checksum: +0.2021 ± 0.0087 and +0.2067 ± 0.0086 °C per decade, a difference
+of 0.0046, to which the file gives no ± (slide 52 does). The question,
+asked aloud and left open: what must another person have to get this line
+on their own laptop?
 
-The signal window is 1841–1889 MeV/c², 48 wide; the sidebands 1816–1836
-and 1894–1914, 20 each, placed equally far from 1865 so that a background
-falling along a straight line is averaged correctly. In the first 100 rows
-the sidebands hold 34 rows, 0.85 per MeV/c², so 40.8 are expected in the
-window; 57 are there, and the yield is 16.2. With all rows: 55 112 seen,
-33 376.8 expected, a yield of 21 735, 23.7% of the file. The yield of 100
-rows repeats within about ± 10 (the 915 blocks of the file give yields from
-−9.4 to 58.8; two in three lie between 13.8 and 33.8).
+### A Chain of Files (slides 5–22)
 
-The expected background has a ± of its own. It rests on the 34 rows of the
-sidebands, and a count of 34 repeats only within √34 = 5.8. Multiplied by
-1.2, both ends of 34 ± 5.8 move: 28.2 becomes 33.8 and 39.8 becomes 47.8,
-so N<sub>bkg</sub> = 40.8 ± 7.0. A factor scales the ± with the value.
+The two procedures (slide 6) differ in one sentence. A ("add the six
+values, divide by 6") meets `***` and leaves the reader to decide; B ("add
+the values that are numbers, divide by how many you added") gives
+7.33 ÷ 5 = 1.47 from everyone. A gives 1.22 from those who skip the mark
+and divide by 6, 1.47 from those who repair the procedure, and nothing
+from those who stop. For the whole year, the same choice gives 1.31 (÷ 11)
+or 1.20 (÷ 12); NASA's own `J-D` column writes `***`, its `D-N` column
+(December to November) 1.29. A script (slide 7) is a procedure with
+nothing left open.
 
-The significance measures the excess in units of what the difference
-between seen and expected scatters by when there is no signal. Two things
-scatter. The first is the count in the window. Counted 305 times in a
-region with no D⁰, the background follows a Gaussian whose width is the
-root of its mean; a window with background only would scatter about 40.8
-by √40.8 = 6.4. The second is the expectation itself, by 7.0. The two
-come from different rows, so they are independent and add in squares:
-√(40.8 + 7.0²) = √(40.8 + 49.0) = 9.5. The first 100 rows lie
-16.2 ÷ 9.5 = 1.7 of those above: "1.7 sigma".
+The chain (slide 8): `yearly_gistemp.py` and `yearly_hadcrut.py` make one
+row per year from each raw file; `baseline.py` moves both to 1961–1990 and
+keeps the years in both tables; `trend.py` fits the line through
+1970–2025 and writes `trends.txt`; `plot.py` draws the figure. Each step
+reads files and writes one; nothing is typed by hand in between.
 
-The rule is checked on a window that holds no signal: 1899–1909 MeV/c²,
-inside the upper sideband, with the sidebands 1894–1899 and 1909–1914, in
-305 blocks of 300 rows. A distance counted in uncertainties must scatter
-by 1. Divided by √N<sub>bkg</sub> alone, z scatters by 1.41, and 10 of the
-305 empty windows stand above 3, where a Gaussian of width 1 gives 0.4.
-With the ± of N<sub>bkg</sub> in the squares it scatters by 1.00, and 4
-stand above 3. (Four are still more than 0.4: a count near 22 has a longer
-upper tail than the Gaussian. From the counts' own distribution about 2.5
-of 305 are expected.) The shorter z = N<sub>sig</sub> ÷ √N<sub>bkg</sub> is right when the
-background is known without a ± worth counting, as from a large
-simulation; here it would give 2.5. For the Curious sets both beside the
-chances computed from the counts themselves.
+A checksum (slides 9, 10) is a short number computed from every byte of a
+file. The sum of the bytes is one that can be done by hand: the row of
+December 2024 with its line end has 38 bytes summing to 1865 = 7 × 256 +
+73, so its checksum is 73; one digit changed (1884487 → 1884488) gives 1866
+and 74. Two different files can share a byte sum; sha256, the checksum
+used, gives 64 hexadecimal digits that two different files practically
+never share. Equal checksums: equal files.
 
-z grows about as √N: 10.0 after 1500 rows, 80 with all rows. Of the 915
-blocks of 100 rows, two in three give a z between 1.4 and 4.1; the median
-is 2.7, and 353 of them reach 3.
+The yearly tables (slide 11) say what they dropped: GISTEMP's 2026 (its
+`J-D` is `***`), HadCRUT5's 2026 (nine months only; HadCRUT5 marks nothing,
+it simply has fewer rows). 146 years are in both tables, 1880–2025.
 
-The tail area answers the question behind every significance: if only
-background were there, how often would the count stand this far above the
-expectation, or further? With background alone the difference, seen −
-expected, scatters about 0 with the width of slide 18: 9.5 for the first
-100 rows, where the excess is 57 − 40.8 = 16.2, z = 1.7. The figure of
-slide 21 and the demo of slide 23 draw that Gaussian, centre 0 and width
-9.5, shaded from 16.2 upward.
-The tail area is the Gaussian's share beyond z on one side, half of what lies outside
-± z: 0.16, 0.023 and 0.0013 for z = 1, 2 and 3; 2.9 × 10⁻⁷ for z = 5. From
-3 to 5 the tail falls by a factor of about 4700. Particle physics calls
-z ≥ 3 evidence and z ≥ 5 observation: conventions, set high because many
-places are looked at and not every effect is in the ±. Other fields use
-p < 0.05, about z = 1.6 on one side; the first 100 rows, with z = 1.7 and
-a tail area of 0.044 (1 in 23), would pass that and are far from evidence.
+The baseline (slides 13–15). Zero on an anomaly axis is not 0 °C but the
+mean of thirty chosen years: 1951–1980 for NASA, 1961–1990 for the Met
+Office. On NASA's scale 1961–1990 were 0.0997 °C warmer, so the same year
+gets a smaller number from the Met Office: 2024 is 1.28 °C in GISTEMP and
+1.19 °C in HadCRUT5. Moved to 1961–1990 (each series minus its own mean
+over those years: 0.0997 and 0.0080), 2024 is 1.18 in both; the mean
+difference over all years falls from 0.083 to 0.009 °C. Moving a baseline
+shifts a whole line; it cannot tilt it, so both trends stay the same in
+both states. HadCRUT5's mean over its own reference period is 0.008 °C and
+not 0, because each team sets its zero month by month and place by place.
 
-The tail area is not the chance that a result is background. For the
-Curious turns the condition round on this file's own numbers: of 100 000
-windows of which 1 in 100 holds a peak like this one, 386 of the 1000 with
-a peak reach z = 3 (353 of the 915 blocks do), and 1298 of the 99 000 empty
-ones, if 4 of 305 empty windows do, as measured. Of the windows at 3 or
-more, 1298 ÷ (386 + 1298) = 77% are then background only; with 1 peak in
-1000 windows, 97%. With the Gaussian's 0.00135 in place of the measured
-share the two are 26% and 78%. The measured share is itself uncertain, 4 ± 2
-of 305; from the counts' own distribution it is 0.8%.
+The trend (slide 16) is the slope of the least-squares line through
+1970–2025: +0.2021 °C per decade for GISTEMP, 1.11 °C over the 5.5
+decades. Its ± (0.0087) is computed from the scatter of the years about
+the line; neighbouring years are not independent, so the published
+uncertainty of such a trend is larger. The largest misses: 2024, 0.26 °C
+above the line; 1993, 0.16 °C below, after the eruption of Pinatubo in
+June 1991.
 
-Counting gives a yield, not where the peak sits, how wide it is, or
-whether its shape is right. For those the histogram needs a model: a line
-for the background, measured from 1865 so that its constant term is the
-level under the peak, and a Gaussian of centre μ and width σ whose area is
-the yield. In the bin 1862–1864 MeV/c² the line gives 1417.1 and the peak
-2150.7; the model 3567.8 against 3746 counted, a miss of +178.2 and a pull
-of +2.91, the largest of the 45. χ² adds the squared pulls; the fit looks
-for the five numbers with the smallest χ², and since the model is not a
-straight line in μ and σ, it walks downhill: from (1855, 12), χ² falls from
-11 589 to 8219 in one step of η = 0.001, and after 100 steps stands at
-μ = 1864.47, σ = 7.65, χ² = 53.4. A start at (1830, 12) ends on the line
-alone, χ² = 10 453: the starting values matter.
+`rebuild.sh` (slide 17) runs the five steps in order and then the tests;
+`set -e` on its first line stops it at the first step that fails, so a
+later step never reads an old file.
 
-The fit gives N<sub>sig</sub> = 20 993 ± 276, μ = 1864.472 ± 0.096 and σ =
-7.645 ± 0.099 MeV/c², χ² = 53.4 for 40 degrees of freedom (a chance of 8%;
-25 of 45 pulls within ± 1, 42 within ± 2). The ± of each number is the
-distance at which χ² has risen by 1 with the other four refitted. Without
-a background the Gaussian widens to 33.3 MeV/c² and claims 97 600
-candidates, more than the 84 680 rows in the range: χ² = 4368 for 42 says
-the model does not describe the data.
+A step that draws at random (slide 19) breaks "rebuild, the same checksum",
+unless it names its seed. The example is a second way to the ± of GISTEMP's
+trend: draw 56 of the 56 years at random, each put back, so that a year may
+come twice; fit the line to the drawn years; do it 1000 times. The scatter
+of the 1000 slopes is the ±. Two runs without a seed drew other years (1982,
+1988, 2019, … and 2005, 1999, 2014, …), gave ± 0.0103 and ± 0.0097 and wrote
+files with different checksums. With the seed 2027 both runs drew 1976,
+1995, 1970, …, gave ± 0.0094 and the same checksum (`ba818f81bce68d1b…`). A
+computer's random numbers come from a rule, each from the one before, and
+the seed is where the rule starts (slide 60 runs such a rule by hand: 7 → 6
+→ 1 → 8 → …; a number becomes a year by the whole part of number ÷ 16 × 56,
+so 1 gives 3.5, 3, and 1973). A seed makes the digits repeat; it does not
+make them truer: seed 1 gives 0.0098. A ± from 1000 draws is itself
+uncertain by about 1 ÷ √2000 = 2%, 0.0002, which is the size of these
+differences. All of them lie a little above the 0.0087 of slide 16, which
+takes the scatter as the same in every year; the last 14 years scatter more
+about the line, 0.12 °C against 0.09 to 0.10. The program is
+`figures/data/p12/trend_resampled.py` in the course's repository.
 
-The world average of the D⁰ mass is 1864.84 ± 0.04 MeV/c² (Particle Data
-Group, 2026). The fit lies 0.368 below it, 3.5 standard errors. The mass
-comes from measured momenta: if the detector reads every momentum 0.023%
-too low, the peak moves by the whole difference. (With the kaon and pion
-masses kept, a scale error e moves the mass of a D⁰ at rest by e × 1597
-MeV/c²: 0.368 ÷ 1597 = 0.023%; averaged over the directions of a fast D⁰,
-0.024%.) Setting that scale against a known value is calibration. LHCb
-does it with J/ψ → μ⁺μ⁻ and B⁺ → J/ψ K⁺ decays and gave the calibrated
-scale a ± of 0.03% in its own measurement of the D⁰ mass, 1864.75 ± 0.15
-± 0.11 MeV/c² (JHEP 06 (2013) 065, arXiv:1304.6865). This file, made for
-teaching, comes with no word on its scale, so the result reads value ±
-statistical, the systematic part unknown.
+Out of date (slides 20, 21): a step
+whose input was saved after its output. After a new `gistemp.csv`,
+`yearly_hadcrut.py` does not rerun; the other four do. A rule (slide 22)
+writes one arrow of the diagram as input, output and script; Snakemake
+and Make read such rules, draw the chain and run only what is out of
+date. The seminar does this.
 
-### The machine check (slides 36–37)
+### Tests (slides 23–33)
 
-The question as a student types it, with the file attached: "Fit the D0
-mass peak in D0_KPi.csv." Run on 22 December 2026 in three new chats of an
-assistant that runs Python, with the file in its working folder. All three
-ran code, cut the range near the file's edges and fitted a background. The
-expected failure (a default histogram over the whole range, no
-background) did not occur.
+A test compares a result with a number known from outside the code. The
+mean of 2021–2024 in GISTEMP, (0.85 + 0.89 + 1.17 + 1.28) ÷ 4 = 4.19 ÷ 4 =
+1.0475, comes from a pencil. `assert` stops a script with an error when
+its statement is false; the line count `assert len(rows) == 146` stops if
+the unfinished 2026 is kept (147).
 
-| Check | By hand | Run 1 | Run 2 | Run 3 |
-|--|--|--|--|--|
-| range (MeV/c²) | 1820–1910, 45 bins | 1816–1912, unbinned | 1815–1912, unbinned | 1815–1914, unbinned |
-| background | a line | a line | an exponential | an exponential |
-| peak | one Gaussian | two Gaussians, one mean | two Gaussians, one mean, the wider at its limit of 30 | one Gaussian |
-| χ² for the degrees of freedom | 53.4 for 40 | 95 for 90 (1 MeV bins) | 108.5 for 91 (1 MeV bins) | 136.6 for 94 (1 MeV bins) |
-| μ (MeV/c²) | 1864.472 ± 0.096 | 1864.46 ± 0.10 | 1864.459 ± 0.097 | 1864.47 ± 0.10 |
-| against 1864.84 ± 0.04 | 3.5 below | 3.5 below: "agrees … to within about 0.4" | 3.6 below: "plausible as a … calibration offset", not investigated | 3.4 below: "I did not investigate a calibration offset" |
-| N<sub>sig</sub> | 20 993 ± 276 | 21 900 ± 460, "roughly 22 000 ± 500" | 26 740 ± 980, "roughly 21 000 to 27 000" | 21 281 ± 275 |
+On Python 3.12 and later, `assert mean(four) == 1.0475` fails with
+`AssertionError: 1.0474999999999999`: 0.85 has no exact form in bits
+(stored as 0.84999999999999997780), the four values are each a hair off,
+and their sum is rounded once more. The function is right; `==` asks for
+more digits than a floating-point number can promise. The comparison that
+works asks for the size of the difference, |result − expected|, to be at
+most a tolerance (slides 27, 28): 10⁻⁹, far above the rounding (2.2 ×
+10⁻¹⁶) and far below the last digit written (0.0001 °C). A mean that
+divides by N − 1 (1.3967) fails it by 0.35.
 
-The machines' masses agree with the fit by hand to 0.01. The yields part
-by 5500, because the shape given to the peak's foot decides how much of it
-is signal: run 2's second Gaussian grew to the limit its own code had set
-and took background in. Run 3's χ² of 136.6 for 94 has a chance of 0.3%;
-its largest pull, −4.3, sits in the first bin, at the file's edge. Each
-answer named the 0.4 MeV/c² below the world average; none checked it.
+A test that has never failed may be checking nothing (`assert True`;
+`assert mean(v) == mean(v)`): break the code once, see the test stop it,
+put the line back (slide 29).
 
-The same question as a specification: "`D0_KPi.csv`: 91 583 rows; `M` is
-the mass of a K⁻π⁺ pair in MeV/c². The selection kept about 1815–1915; two
-rows lie at 1766.2 and 2453.7. Histogram `M` from 1820 to 1910 in 45 bins
-of 2 MeV/c², each bin ± √n. Fit a Gaussian on a straight line by least
-squares with those uncertainties. Report the yield (the Gaussian's area in
-candidates), the centre and the width with their ±, χ² and the degrees of
-freedom, the pulls, and the centre against 1864.84 ± 0.04 MeV/c². Give the
-code." Both prompts are run live in the seminar.
+Nobody knows the true trend of the Earth, so the real series cannot test
+`trend`. A series made from a chosen slope can (slide 30). Four tests on
+made-up series (slide 31): a line of 0.20 °C per decade must give 0.20; a
+constant must give 0; the same line shifted up must give 0.20; a series
+with a missing year must give 0.20. Three planted mistakes:
 
-The three answers in full, as the machines wrote them:
+| Mistake | Tests passed | GISTEMP trend |
+|--|--|--|
+| none | 4 of 4 | +0.2021 |
+| per year, not per decade | 1 of 4 (the constant) | +0.0202 |
+| no constant term | 2 of 4 (constant 0.135, shifted line 0.227) | +0.1556 |
+| the position used as the year | 3 of 4 (only the missing year catches it: 0.205) | +0.2021 |
 
-??? note "Run 1"
-    **D0 mass peak fit: mean 1864.46 ± 0.10 MeV/c², effective width about 8.4 MeV/c², roughly 21,900 signal candidates**
+The third mistake gives the right trend on the real table, because no year
+is missing there, and waits for the first table with a gap.
 
-    I fitted the D0 → Kπ invariant mass `M` in the window 1816–1912 MeV/c² with an unbinned maximum-likelihood fit.
+`test_trend.py` (slide 32) has seven tests: the four above and three on
+the files (146 rows in `gistemp.csv`, 146 in `anomalies.csv`, GISTEMP's
+trend 0.2021 within 0.00005, half the last digit written). With `***`
+read as 0.0, the first file test stops the rebuild with
+`AssertionError: 147`, exit status 1; the end of the chain does not see
+it, because `baseline.py` keeps only the years in both tables.
 
-    Model: signal, two Gaussians sharing one mean; background, a straight line; each component normalised on the window.
+### The machine check (slides 34–35)
 
-    | Quantity | Value |
-    |---|---|
-    | D0 mass (mean) | 1864.46 ± 0.10 MeV/c² |
-    | Narrow Gaussian width σ1 | 6.0 ± 1.1 MeV/c² |
-    | Wide Gaussian width σ2 | 10.0 ± 2.1 MeV/c² |
-    | Narrow Gaussian fraction | 0.47 ± 0.35 |
-    | Effective width √(f1σ1² + (1−f1)σ2²) | 8.4 MeV/c² |
-    | Signal yield | 21,900 ± 460 |
-    | Background yield | 67,000 |
-    | Candidates in the window | 88,854 of 91,583 |
-    | Background slope (relative change over the window) | −0.10 ± 0.014 |
-    | χ²/ndf from the 1 MeV binned pulls | 95/90 |
+The question as a student types it: "By how much do GISTEMP and HadCRUT5
+differ in 2024?", with the two files of 17 December 2026 attached. Run on
+22 December 2026 in three new chats of an assistant that runs Python, and
+once with no file. All three runs with the files ran code (each tried
+pandas first, which was not installed, and rewrote the script with the
+standard library); none gave the plain subtraction.
 
-    - The mean agrees with the PDG D0 mass of about 1864.8 MeV/c² to within about 0.4 MeV/c².
-    - The pulls scatter around zero with nothing above about 3σ.
-    - The two widths and the fraction are strongly anticorrelated, so their individual errors are large. Treat the effective width as the stable number.
-    - Quote the signal yield as roughly 22,000 ± 500, not as five significant digits.
+| Run | As published | On 1961–1990 | Further |
+|--|--|--|--|
+| 1 | 1.28 and 1.19, 0.09 apart | 1.182 and 1.179, +0.003 | four periods: +0.011 (1951–1980), +0.003, +0.024 (1981–2010), +0.029 (1991–2020) |
+| 2 | 1.28 and 1.19, 0.09 apart | 1.18 and 1.18, +0.001 | +0.009 (1951–1980), +0.022 (1981–2010), −0.067 (1880–1900) |
+| 3 | 1.28 and 1.19, about 0.09 apart | 1.1822 and 1.1795, 0.003 | about 0.03 on 1991–2020 |
+| no file | from memory, no code: 1.28 on 1951–1980; 1.53 on 1850–1900 | — | "about 0.05–0.06" on 1850–1900, from two remembered numbers |
 
-    Choices: window cut to 1816–1912 (the file has a sharp selection window of about 1814–1915 and one stray candidate at 2453 MeV; a first fit over 1810–1915 failed because the second Gaussian soaked up the background). Narrowing to 1820–1908 gives mean 1864.45, yield 21,600 ± 390, effective σ 8.15. A third check at 1825–1905 hung and was killed. BFGS reports "converged False" in the final run; errors from a numerical Hessian. TAU, PT, IPCHI2 not used.
+By hand (slides 14, 15): both on 1961–1990, 1.180 and 1.179, 0.001 °C
+apart. All three runs with the files found the two reference periods in
+the data unasked (GISTEMP's mean over 1951–1980 is 0.000, HadCRUT5's over
+1961–1990 is 0.008) and moved both series. Their small differences come
+from how each made the baseline: runs 1 and 3 averaged the monthly values
+of the period, run 2 the yearly ones. All three then added that the
+difference is "0.00 to 0.03" depending on the period chosen, which is
+true: the two series do not drift by the same amount, so the difference in
+one year depends on the period both are moved to.
 
-??? note "Run 2"
-    **D0 -> K pi mass fit**
+The three checks of slide 35: which period each number is on; a known
+answer (a series compared with a copy of itself moved by 0.10 must differ
+by nothing on any baseline; a method that reports 0.10 has measured the
+baseline); the count of years, 146.
 
-    The D0 mass peak is at **m(D0) = 1864.46 ± 0.10 MeV/c² (statistical)**, with a core resolution of about 7.2 MeV. The mean is stable across every fit I tried (1864.455 to 1864.479). The signal yield is not well determined, because it depends on how the signal's wide tail is modelled.
+The run from memory answers a different question: it names two remembered
+numbers on two baselines and a third from a press release, ran no code,
+and says so.
 
-    **The data.** D0_KPi.csv has 91,583 rows and the columns M, PT, TAU and IPCHI2. M is the K pi invariant mass in MeV. It was selected in a window of roughly 1812 to 1918 MeV, with sharp edges there. Three rows lie outside it (M = 1766, 2453.7 and 1920.3). I removed them by fitting only inside 1815 to 1912 MeV, which leaves 89,482 candidates. I did not use TAU, but it holds a sentinel value of -100 in 49 rows.
+**The same question as a specification:** "Two files are attached.
+GISTEMP v4, `GLB.Ts+dSST.csv`: anomalies in °C relative to 1951–1980;
+line 1 is a title; use the column `J-D`; `***` means not available.
+HadCRUT.5.2.0.0, global monthly: anomalies relative to 1961–1990; a year
+counts with 12 months. Move both to 1961–1990 by subtracting each series'
+own mean over those 30 years. Give the two means subtracted, the two
+values for 2024, their difference and the code. Then run the same code on
+GISTEMP and on a copy with 0.10 added to every value, and give that
+difference." Run once on 22 December 2026: means 0.099667 and 0.007991
+subtracted; 2024 1.180333 and 1.179458; difference 0.000875 °C; GISTEMP
+against its copy plus 0.10: exactly 0.0. Its script, in full:
 
-    **Method.** I used an unbinned extended-style maximum-likelihood fit: signal, two Gaussians with a common mean; background, an exponential, nearly flat; every component normalised inside the fit window; errors from a numerical Hessian of the negative log-likelihood.
+??? note "The machine's code for the specification, as it ran"
+    ```python
+    import csv, sys
+    from collections import defaultdict
 
-    **Nominal fit, window 1815 to 1912 MeV, exponential background:** mean mu = 1864.459 ± 0.097 MeV; narrow Gaussian sigma1 = 7.24 MeV, with fraction 0.72; wide Gaussian sigma2 = 30 MeV, which is stuck at the upper bound I set; signal fraction 0.30, so N_sig = 26,740 ± 980 out of 89,482 candidates; background slope k = -0.10 over the window, nearly flat at about 650 to 700 candidates per MeV bin; binned chi2/ndf = 108.5/91 = 1.19 with 1 MeV bins.
+    def load_gistemp(path):
+        """Annual J-D anomalies {year: value}; '***' skipped."""
+        out = {}
+        with open(path) as f:
+            lines = f.read().splitlines()[1:]          # line 1 is a title
+        for row in csv.DictReader(lines):
+            v = row["J-D"].strip()
+            if v and v != "***":
+                out[int(row["Year"])] = float(v)
+        return out
 
-    **Cross-checks:**
+    def load_hadcrut(path):
+        """Annual mean of the 12 monthly values; only years with all 12 months count."""
+        months = defaultdict(list)
+        with open(path) as f:
+            for row in csv.DictReader(f):
+                months[int(row["Time"][:4])].append(float(row["Anomaly (deg C)"]))
+        return {y: sum(v) / 12 for y, v in months.items() if len(v) == 12}
 
-    | Window (MeV) | Background | mu (MeV) | Core sigma (MeV) | N_sig |
-    |---|---|---|---|---|
-    | 1815 to 1912 | linear | 1864.455 | 7.24 | 26,667 |
-    | 1820 to 1905 | exponential | 1864.479 | 7.6 (second Gaussian collapses onto the first) | 20,955 ± 278 |
-    | 1830 to 1900 | exponential | 1864.469 | 5.0 and 8.5 | 21,295 ± 441 |
+    def rebase(series, y0=1961, y1=1990):
+        base = [series[y] for y in range(y0, y1 + 1)]
+        assert len(base) == 30                          # KeyError above if a year is missing
+        m = sum(base) / 30
+        return m, {y: v - m for y, v in series.items()}
 
-    **Caveats:** Yield (model-dependent): the wide Gaussian is nearly degenerate with the background level, so the yield moves between about 21,000 and 27,000 with the window and model. Quote it as roughly 21,000 to 27,000. The ± 980 in the nominal fit does not include this model dependence. If you need a better yield, use a Crystal Ball or a fixed tail shape and a wider mass range. Window edges: the data are cut sharply at about 1812 and 1918 MeV. I stayed inside them. The first bin shows a pull near -3. PDG comparison: the PDG D0 mass is 1864.84 MeV. The fitted mean is about 0.4 MeV lower, which is about 4 sigma of the statistical error. That is plausible as a detector momentum-scale or calibration offset, but I did not investigate it. The 0.10 MeV error is statistical only.
+    def diff_2024(a, b):
+        ma, ra = rebase(a)
+        mb, rb = rebase(b)
+        return ma, mb, ra[2024], rb[2024], ra[2024] - rb[2024]
 
-    The plot is a data-with-fit panel plus a pull panel. It shows the total, signal and background curves, and the pulls have no large structure beyond the edge bin.
+    g = load_gistemp("GLB.Ts+dSST.csv")
+    h = load_hadcrut("HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv")
 
-??? note "Run 3"
-    D0 -> K pi mass peak fit, D0_KPi.csv (91,583 rows, columns M, PT, TAU, IPCHI2; no missing values).
+    ma, mb, ga, hb, d = diff_2024(g, h)
+    print(f"GISTEMP mean 1961-1990 subtracted : {ma:.6f}")
+    print(f"HadCRUT mean 1961-1990 subtracted : {mb:.6f}")
+    print(f"2024 GISTEMP (1961-1990 base)     : {ga:.6f}")
+    print(f"2024 HadCRUT (1961-1990 base)     : {hb:.6f}")
+    print(f"2024 difference GISTEMP - HadCRUT : {d:.6f}")
+    print(f"HadCRUT complete years: {min(h)}-{max(h)}, 2025 in it: {2025 in h}, 2026 in it: {2026 in h}")
 
-    Result (main fit, unbinned extended maximum likelihood, window 1815-1914 MeV, 90,748 candidates):
+    g_shift = {y: v + 0.10 for y, v in g.items()}
+    ma2, mb2, a2, b2, d2 = diff_2024(g, g_shift)
+    print(f"\nGISTEMP vs GISTEMP+0.10: means {ma2:.6f} / {mb2:.6f}, 2024 {a2:.6f} / {b2:.6f}")
+    print(f"difference: {d2!r}  ({d2:.6f})")
+    ```
 
-    - Signal mean: 1864.47 +/- 0.10 MeV
-    - Signal width sigma: 7.69 +/- 0.10 MeV (FWHM 18.1 MeV)
-    - Signal yield: N_sig = 21,281 +/- 275
-    - Background yield: N_bkg = 69,467 +/- 352 (exponential slope -0.00099 +/- 0.00014 per MeV)
-    - Within +/-2 sigma of the mean: S = 20,313, B = 21,586, S/(S+B) = 0.49
+    ```text
+    GISTEMP mean 1961-1990 subtracted : 0.099667
+    HadCRUT mean 1961-1990 subtracted : 0.007991
+    2024 GISTEMP (1961-1990 base)     : 1.180333
+    2024 HadCRUT (1961-1990 base)     : 1.179458
+    2024 difference GISTEMP - HadCRUT : 0.000875
+    HadCRUT complete years: 1850-2025, 2025 in it: True, 2026 in it: False
 
-    Cross-checks:
+    GISTEMP vs GISTEMP+0.10: means 0.099667 / 0.199667, 2024 1.180333 / 1.180333
+    difference: 0.0  (0.000000)
+    ```
 
-    - Binned chi2 fit (1 MeV bins, Poisson errors): N_sig = 21,282 +/- 269, mean 1864.47 +/- 0.10 MeV, sigma 7.71 +/- 0.10 MeV, chi2/ndf = 136.6/94. The binned pulls are mostly within +/-2; the largest, -4.3, is the first bin at the lower window edge.
-    - Narrower window 1816-1913 MeV: mean 1864.48 +/- 0.10 MeV, sigma 7.66 +/- 0.10 MeV, N_sig = 21,167 +/- 276. The peak parameters are stable.
-    - Double-Gaussian signal + exponential, window 1815-1914: N_sig = 26,960, with the second Gaussian pinned at its 30 MeV bound and a mean of 1864.45 MeV. Its likelihood improves by 13.1 for two extra parameters. Over 1816-1913 the double Gaussian gives N_sig = 22,040 with sigma1 6.27 MeV, sigma2 10.6 MeV. So the yield depends on the signal shape at the level of 4% (narrow window) to 27% (wide window); the single-Gaussian value is the one I would quote, with the shape systematic stated next to it.
+??? note "The three answers to the student's question, in full"
+    **Run 1.** Short answer: on their published numbers the two datasets
+    differ by about 0.09 °C in 2024, but that is almost all a baseline
+    difference. Put on the same baseline, they differ by only about 0.00
+    to 0.03 °C. As published (annual mean of the 12 months of 2024):
+    GISTEMP +1.28 °C (the file's own J-D column also says 1.28); HadCRUT5
+    +1.19 °C (mean of the monthly anomalies); raw difference: GISTEMP
+    higher by about 0.09 °C. Why that raw gap is misleading: the two files
+    don't use the same zero point. The file doesn't say so, but the data
+    show it. GISTEMP's mean over 1951–1980 is 0.000, so it is measured
+    against 1951–1980. HadCRUT5's mean over 1961–1990 is 0.008, so it is
+    measured against 1961–1990. Over 1961–1990 GISTEMP averages +0.099 °C,
+    so about 0.09 °C of the raw gap is just the baseline offset. On a
+    common baseline (2024, annual mean): 1951–1980: 1.282 and 1.270,
+    +0.011; 1961–1990: 1.182 and 1.179, +0.003; 1981–2010: 0.858 and
+    0.834, +0.024; 1991–2020: 0.668 and 0.639, +0.029. So the real
+    difference in 2024 is about 0.00 to 0.03 °C, with GISTEMP marginally
+    higher. The exact figure depends on which reference period you pick.
+    Month by month on 1961–1990, the differences range from about −0.03 to
+    +0.05 °C and average +0.003 °C. Over 1990–2023 on the 1961–1990
+    baseline, GISTEMP minus HadCRUT5 averages −0.026 °C with a
+    year-to-year scatter of 0.015 °C. Caveats: annual means of the monthly
+    values, as published, no adjustment for method differences; the two
+    analyses differ in how they treat the Arctic and in the sea-surface
+    data they use; the files run to 2026, but 2024 is complete in both.
+    (Code: the files read with `head` and `grep`; a pandas script failed,
+    `ModuleNotFoundError: No module named 'pandas'`; rewritten with the
+    standard library, yearly means as the mean of the 12 monthly values,
+    baselines as the mean of all monthly values of the period.)
 
-    Method and caveats:
+    **Run 2.** On their published numbers, GISTEMP's 2024 annual anomaly
+    is 1.28 °C and HadCRUT5's is 1.19 °C. That is a 0.09 °C gap, but it is
+    mostly not a real difference. The two files use different baselines:
+    GISTEMP 1951–1980, HadCRUT5 1961–1990. The 1961–1990 period is about
+    0.10 °C warmer than 1951–1980 in GISTEMP, which accounts for almost all
+    of the raw gap. On a common baseline, 2024 differs by only about 0.00
+    to 0.02 °C: 1961–1990: 1.18 and 1.18, +0.001; 1951–1980: 1.28 and
+    1.27, +0.009; 1981–2010: 0.86 and 0.83, +0.022. The gap is larger on a
+    1880–1900 baseline, where HadCRUT5 comes out 0.07 °C higher (1.57
+    against 1.50 °C); that is a baseline choice too, because the early
+    years are the weakest part of both records. Month by month on
+    1961–1990, the differences are all within ±0.05 °C and scatter around
+    zero. Method: GISTEMP's J-D column for 2024; HadCRUT5 the mean of its
+    12 monthly values; each baseline from the annual means of its years.
+    (Code: pandas failed as in run 1; rewritten with the standard library.
+    Printed: raw diff 0.093; baseline 1961-1990: G mean 0.100, H mean
+    0.008; 2024 G 1.180, H 1.179, diff G-H 0.001.)
 
-    - The sample has a soft edge near 1814.5-1815 and near 1914.5-1915, so events outside 1815-1914 were excluded (218 below and 121 above, plus the sentinel-like outliers). No selection on PT, TAU or IPCHI2 was applied, since none was requested.
-    - The mass mean 1864.47 MeV sits about 0.4 MeV below the PDG D0 mass (1864.84 MeV). I did not investigate a calibration offset.
+    **Run 3.** In 2024, GISTEMP's annual global mean (J-D) is 1.28 °C and
+    HadCRUT5's (average of its 12 monthly values) is 1.19 °C. Taken at face
+    value, HadCRUT5 is about 0.09 °C lower. That gap is mostly a baseline
+    difference. GISTEMP is relative to 1951–1980 and HadCRUT5 to
+    1961–1990; the files show this: GISTEMP's 1951–1980 mean is 0.000 and
+    HadCRUT5's 1961–1990 mean is 0.008. On 1961–1990, 2024 is 1.18 °C in
+    both, a difference of about 0.003 °C. Every month of 2024 shows
+    HadCRUT5 0.05 to 0.14 °C below GISTEMP on the raw baselines,
+    consistent with a fixed offset. The offset is not perfectly constant
+    over time: on 1991–2020 the 2024 gap is about 0.03 °C. So: about
+    0.09 °C apart as published, and within roughly 0.00 to 0.03 °C on a
+    common baseline. (Code: standard library only; baselines as the mean
+    of the monthly values of the period, GISTEMP 0.0994 from 360 months,
+    HadCRUT5 0.0080. Printed: GISTEMP 2024 1.1822, HadCRUT5 2024 1.1795,
+    diff −0.0028.)
 
-### How a Collaboration Checks a Result (slides 38–54)
+    **No file.** "I can't give you a trustworthy figure without the data,
+    so this is from memory. I haven't downloaded either dataset or checked
+    these numbers." GISTEMP about +1.28 °C relative to 1951–1980; HadCRUT5
+    about +1.53 °C relative to 1850–1900, ± 0.08; subtracting those two is
+    wrong, because the gap is mostly the baseline difference; NASA also
+    quoted about 1.47 °C above 1850–1900, so on that baseline HadCRUT5 is
+    about 0.05–0.06 °C higher, within its own uncertainty. "For a precise
+    number, put both series on the same baseline ... by subtracting each
+    series' own mean over that period."
 
-The look-elsewhere effect. Histograms drawn from the fitted line with no
-peak at all, 45 bins each, show a bin two roots high in 60 of 100 draws
-and three roots high in 5 (over 10 000 draws: 65.8% and 6.8%). The tail
-area beyond 3 is 0.00135 for one bin; the chance that none of 45
-independent bins is above 3 is 0.99865<sup>45</sup> = 0.941, so some bin is
-above 3 one time in 17, not one in 741. The significance of the one bin is
-local; the chance of such an excess anywhere in the range is global.
-Twenty looks at a 5% chance give the same 0.64 as 45 bins at z = 2. The
-D⁰ window was one look: its mass was known before the file was opened.
+### Environments (slides 36–45)
 
-The 750 GeV excess. In December 2015 ATLAS and CMS both saw more pairs of
-photons than expected near a mass of 750 GeV; the published analyses
-(arXiv:1606.03833, arXiv:1606.04093) gave local significances of 3.9 and
-3.4 and global ones of 2.1 and 1.6. With four to five times the data of
-2016, neither saw an excess. A local 3.9 is a tail area of 1 in 20 800; a
-global 2.1, 1 in 56. For a small tail area, N looks multiply it by about
-N, so the ratio counts the looks: 20 800 ÷ 56 = 371, and the search behaved
-like about 370 independent looks (375 from 1 − (1 − p)<sup>N</sup>). For CMS, 1 in
-2970 and 1 in 18: about 165.
+The same line of code, `sum(four) / 4`, gives 1.0475 on Python 3.11 and
+1.0474999999999999 on 3.12 and later: 3.12 made `sum` add floating-point
+numbers more accurately, which changes the last digit of some sums
+(checked on 3.11.18, 3.12.16, 3.13.9, 3.14.10 and 3.15.2). In the chain,
+`anomalies.csv` gets another checksum on 3.11 (68 of its 146 rows differ in
+the last digit); `trends.txt`, written to four digits, does not. The
+version of Python is part of the result.
 
-The choice of cuts. 120 selections of rows (cuts on `PT`, `TAU` and
-`IPCHI2`) give masses between 5.5 and 1.2 standard errors below the world
-average; 70 of the 120 lie within one of their own ± of the mass with no
-cut, 116 within two. The selections share rows, so the figure cannot say
-whether a cut moves the mass; who chooses the cut after seeing the figure
-chooses which number is reported. Twenty groups of rows drawn by lot,
-which share none, are in For the Curious.
+Two packages asked for (`python=3.14 matplotlib-base=3.11`) bring 80
+packages on macOS (both kinds of chip) and Windows and 86 on Linux
+(counted by a dry-run solve on conda-forge, 17 December 2026): each
+package names the packages it needs, each with a range of versions.
 
-Blinding. What is fixed before the window is opened: the rows, the window
-and sidebands, the model and its range, the checks and their pass marks.
-LHC analyses that search for something new do this as a rule; medicine
-does the same when a trial is registered before its first patient. Today's
-file was not blinded: its peak was on slide 4. The review chain: an
-analysis note with every selection, fit, check and number, and the code;
-the working group; reviewers from outside the analysis; the whole
-collaboration; the journal's referees. Slide 45 lists the five with who
-reads and what is read or checked: the analysts write the note; colleagues
-on the same topic follow the method in talks, step by step; a few members
-outside the analysis go through the note line by line and ask for more
-checks; every member may comment on the result and the text of the paper;
-physicists chosen by the journal read the paper before it is published.
-The window is opened once the method is accepted, between the reviewers
-and the whole collaboration. The rows are
-descriptions, not any collaboration's own names for its stages, and who
-allows the window to be opened differs between collaborations.
+The version one line installs depends on the day of the install (slide
+39). Matplotlib's releases: 3.10.8 on 13 November 2025, 3.10.9 on 24 April
+2026, 3.11.0 on 16 June 2026, 3.11.1 on 20 July 2026, 3.11.2 on 17
+September 2026. A line without a version follows every release; a range
+(`=3.10`) follows the releases inside it; a pin (`=3.10.8`) names one
+version. `conda list` prints the exact versions to pin.
 
-The two halves (with the room). Rows 1–45 791 and 45 792–91 583 are fitted
-separately after the room has fixed three pass marks: the suggested ones
-are the two yields within two standard errors of their difference, the
-two masses likewise, and at least 40 of 45 pulls within ± 2 in each half.
-The ± of a difference is the two ± added in squares, √(194² + 195²) = 275.
-First half: N<sub>sig</sub> = 10 532 ± 194, μ = 1864.51 ± 0.14, 45 of 45
-pulls within ± 2; second half: 10 469 ± 195, 1864.43 ± 0.14, 43 of 45. The
-yields are 63 apart (0.2 standard errors), the masses 0.08 (0.4). This is
-a split-half cross-check, not blinding: the room has seen every row.
+Reading a version number: 3.10.8 is major 3, minor 10, patch 8. By the
+semantic-versioning convention a major release may break old code, a
+minor one adds, a patch fixes. Python and Matplotlib also change behaviour
+in minor releases, as `sum` did in 3.12, so the convention is a hint, not
+a promise.
 
-Halves by row order can hardly fail: the order of the rows has nothing to
-do with the mass. Halves split at the middle value of `PT`, 3048.9 MeV/c,
-can. The mark on the yields does not carry over, since D⁰ mesons are not
-as common among slow pairs as among fast ones: 5699 ± 186 at low `PT`,
-15 327 ± 200 at high. The masses are 1864.82 ± 0.23 and 1864.32 ± 0.10,
-0.50 ± 0.25 apart: 2.0 standard errors, at the edge of the mark. The
-widths, 7.43 ± 0.24 and 7.75 ± 0.10, are 1.2 apart. In quarters of `PT` the
-masses are 1864.69 ± 0.36, 1864.91 ± 0.29, 1864.59 ± 0.19 and 1864.21 ±
-0.11. The three lower ones agree with the world average, 1864.84 ± 0.04;
-the top one lies 0.63 below it, 5.3 standard errors (from the unrounded
-fit). This does not say that the world average is wrong: the fit of all
-rows is already 3.5 standard errors below it, and the quarters show that
-most of the offset sits in the fastest pairs, which hold half of the D⁰.
-The likely cause is the calibration of the momenta; nothing in the file
-shows it, and a single wrong scale would move all four quarters by the same
-0.37. Compared with each other, the four masses give χ² = 7.6 for 3 degrees
-of freedom, a chance of 5.5%: neither equal nor clearly different. Several
-splits were tried in preparing the slide, so the 2.7 standard errors
-between the top quarter and the rest are a local number.
+An environment made from the file alone (slide 41) is the colleague's
+laptop tried on one's own: the laptop's own environment holds everything
+ever installed into it. Made from a file that left Matplotlib out, the
+rebuild stops with `ModuleNotFoundError: No module named 'matplotlib'`;
+with `- matplotlib-base=3.11.2` added, 7 tests pass and the checksums are
+the same.
 
-The cross-check repeats the result with one choice changed. A range of
-1830–1900 gives 20 653 ± 304; bins of 3 MeV/c², 21 017 ± 277; a parabola
-for the background, 19 898 ± 418; a peak of two Gaussians, 21 583 ± 358.
-The mass moves by 0.05, half its ±; the yields span 1685, six times its ±.
-That span is a systematic uncertainty of the method: N<sub>sig</sub> =
-21 000 ± 280 (stat) ± 900 (method), the ± 900 about half the span from
-19 898 to 21 735, the count's yield included.
+A fresh clone (slide 42) holds only what was committed: `git clone` of the
+folder beside itself, `ls` shows no `results/`, `bash rebuild.sh` makes
+them, with the morning's checksum. What goes into Git (slide 43): what
+cannot be made again (the raw files with their date, the scripts, the
+environment file, the README); not what can (`results/`, named in
+`.gitignore`). A raw file too large for Git stays where it was published;
+the README gives its address and checksum. Another person, another
+computer, a later time (slide 44): each can be tried in a minute. Another
+system needs the encoding and the line end named in every `open()`.
 
-Two results corrected after publication. LHCb's R<sub>K</sub>, the rate of
-one B-meson decay into a kaon and two muons divided by the same with two
-electrons, is 1.00 ± 0.01 in the Standard Model. In 2021 LHCb published
-0.846 (+0.044, −0.041) from 9 fb⁻¹, 3.1 standard deviations below 1. In
-2022 the same data were analysed again, with stricter identification of
-electrons (a shift of 0.064) and with the remaining hadrons that look like
-electrons modelled in the fit (0.038): 0.949 (+0.048, −0.047), about one
-standard deviation from 1 (Phys. Rev. Lett. 131 (2023) 051803; Phys. Rev.
-D 108 (2023) 032002). The two shifts add to 0.102 of the whole change of
-0.103; the statistical part of the difference alone scatters by 0.033. A
-background that was not in the model was not in the ±. OPERA timed
-neutrinos sent from CERN to Gran Sasso, 730 km, and found them 60.7 ± 6.9
-(stat) ± 7.4 (syst) ns early in 2011. The collaboration made the result
-public with a request for checks; in 2012 a badly connected optical fibre
-of the master clock and an oscillator fault were found, and the final
-value is 6.5 ± 7.4 (+8.3, −8.0) ns, consistent with zero. ICARUS, in the
-same hall, measured seven neutrinos arriving with the speed of light
-(arXiv:1203.3433).
+ATLAS (slide 45) searched for dark matter produced with a Higgs boson
+decaying to two b quarks (ATLAS-CONF-2018-039). In 2019 the same analysis,
+preserved with RECAST, was run on a model its authors had not looked at, a
+dark Higgs boson, and excluded mediator masses up to 3.2 TeV
+(ATL-PHYS-PUB-2019-032). CERN Analysis Preservation keeps the code,
+workflow and notes of the LHC collaborations; REANA runs CWL, Serial,
+Snakemake and Yadage workflows; Zenodo, launched by CERN in 2013, gives
+each version of a deposit its own identifier.
 
-The closure test runs the same procedure on generated data where the
-answer is known: 20 000 signal candidates planted on the fitted line in
-each of 200 histograms. Planted as a Gaussian of one width, the fit finds
-19 809 ± 273 in the first, a mean of 20 001 over 200, a scatter of 259,
-and 139 of 200 (70%) within one ± of 20 000, where a ± should give 68%.
-Such a peak is drawn from the model the fit assumes, so this test can only
-find a mistake in the code. The file's peak has a wider foot: two
-Gaussians, of 5.1 and 8.9 MeV/c² with 24% and 76% of the yield, describe
-it better (χ² 37.4 for 38 against 53.4 for 40). Planted with these two
-widths, the same fit finds 19 254 ± 272 in the first sample, 19 442 on
-average, a scatter of 276, and 31 of 200 within one ±. It returns 2.8% too
-few, because it gives part of the foot to the line. Turned round, this is
-a correction: 19 442 ÷ 20 000 = 0.972, and the file's 20 993 ÷ 0.972 is
-about 21 600, some 600 more. (A fit of the expected counts, without
-scatter, finds 19 448 and gives 21 589.) The two widths come from a fit of
-the same file, which gives 21 583, so the correction is no second
-measurement. The procedure without a background returns 97 772 in the
-first sample and 98 125 on average, none within its ±. The real file
-cannot show either mistake by itself, because its true yield is not known.
+### Data for Others (slides 46–53)
 
-The independent analysis. A reader of the fit's code can find a mistake
-in that code; what the method leaves out shows only when a second method
-is run. The count of the first part gives 21 735 ± 308 on the same rows,
-742 above the fit's 20 993: the count takes the peak's wide foot as
-signal (it keeps 99.4% of a peak with the two widths), the single Gaussian
-does not. The closure test puts that at about 600 of the 742; some 140 are
-left. The quoted ± 900 (method) stays, because the shape given to the
-background moves the yield as well: 19 898 with a parabola. ATLAS and CMS go further: two detectors, two teams, two sets
-of collisions. On 4 July 2012 each announced a new boson near 125 GeV with
-its own analyses and its own review: ATLAS at 5.9 (a tail area of
-1.7 × 10⁻⁹) and 126.0 ± 0.4 ± 0.4 GeV, CMS at 5.0 and 125.3 ± 0.4 ± 0.5 GeV
-(Phys. Lett. B 716 (2012), pages 1 and 30).
+FAIR (slide 47: findable, accessible, interoperable, reusable; Wilkinson et
+al. 2016, Scientific Data, doi:10.1038/sdata.2016.18): four questions a
+stranger asks of a data set. Both files could be fetched, read and reused
+on 17 December 2026. GISTEMP's table has an address but no permanent
+identifier, so "findable" is answered only in part.
 
-The answer (slide 55): 57 against 40.8 ± 7.0 in the first 100 rows is
-z = 1.7, a tail area of 0.044; one window was looked at; all rows give
-z = 80; N<sub>sig</sub> = 21 000 ± 280 (stat) ± 900 (method); m =
-1864.472 ± 0.096 MeV/c² (stat), 0.37 below the world average; the closure
-test returns the planted yield for a peak of one width and 2.8% too few
-for a peak of two; the second analysis lies within the method's ±. A test
-with a known answer and a second analysis are what a project needs built
-in, and one command can rebuild a result and run its tests.
+Personal data (slides 48–49): a row is personal as long as someone can link
+it back to a person, with a key or with another table. Removing names is not
+enough. Two cases (For the Curious, slide 67): Sweeney (2000): postcode,
+date of birth and sex together single out 87% of the US population (1990
+census; 63% on the 2000 census, Golle 2006). Netflix (2006) published
+100 480 507 film ratings of 480 189 subscribers with the names removed;
+Narayanan and Shmatikov (2008) matched subscribers with their public reviews
+on another site. Pseudonymised data (names replaced by codes, the key kept
+apart) are still personal data under the GDPR; anonymous data are those no
+reasonable means links to a person. The university's data protection officer
+answers questions on a real project; the slides are not legal advice.
+
+What stays the same when an analysis is repeated (slide 50):
+reproducible (same data, same code), replicable (new data, same method),
+robust (same data, another method), generalisable (new data, another
+method). The two teams are the third case: independent in method, not in
+data, since both start from mostly the same thermometers
+(GHCN v4 stations and ERSST v5 for NASA, CRUTEM5 and HadSST4 for the Met
+Office). The US National Academies' report of 2019 uses "reproducible" and
+"replicable" the same way; some older papers swap the two words.
+
+The yearly difference (slide 51), HadCRUT5 minus GISTEMP: on their own
+baselines HadCRUT5 lies below GISTEMP in 137 of 146 years (not in
+1932–1940), by 0.083 °C on average; 27 years are within ± 0.05 °C. On
+1961–1990 the differences scatter about zero: 104 of 146 within ± 0.05 °C,
+the largest 0.15 °C (1937); GISTEMP lies inside HadCRUT5's own 95% band in
+128 of 146 years (the band is 0.12 °C each way in 1880, 0.10 in 1950, 0.04
+in 2024).
+
+The ± of the difference (slide 52). For two independent numbers the ± of
+their difference is √(σ₁² + σ₂²), the same as for their sum: a deviation has
+no preferred sign. With the ± of the two trends, √(0.0087² + 0.0086²) =
+0.0122, and the difference is 0.0046 ÷ 0.0122 = 0.4 of it. But the two
+trends are not independent. A warm year is warm in both series: 2024 lies
+0.26 °C above GISTEMP's line and 0.23 °C above HadCRUT5's, and over the 56
+years the two series' misses correlate with r = 0.983. Most of each miss
+cancels when one series is subtracted from the other. So subtract first,
+year by year, and fit the line to the differences. Its slope is the
+difference of the two slopes, 0.0046; its scatter is 0.0196 °C, not
+0.1053 °C. The ± of a slope is the scatter about the line divided by
+√Σ(xᵢ − x̄)², the root of the summed squares of the years' distances from
+their mean: for the 56 years from 1970 to 2025 the root is 121 years, and
+GISTEMP's line has 0.1053 ÷ 121 = 0.00087 °C per year, 0.0087 per decade.
+Both fits use the same 56 years, so the root is the same and the ± goes as
+the scatter: 0.0087 × 0.0196 ÷ 0.1053 = 0.0016. The difference is 2.9 of
+its ±. The formula says the same when the shared part is kept: (d₁ − d₂)² =
+d₁² + d₂² − 2 d₁ d₂, and the last term averages to zero only for independent
+misses. Here σ² = σ₁² + σ₂² − 2 r σ₁ σ₂, with r = 0.983 again ± 0.0016.
+
+Neighbouring years are alike too (slide 59): a year's miss of the
+difference and the next year's correlate with r = 0.51, so 56 years carry
+the information of about 56 ÷ 3.1 = 18 independent ones, the ± becomes
+0.0028 and the difference 1.6 of it. The factor on σ² counts each year
+once for itself, r for each neighbour, before and after, r² for each year
+two away: 1 + 2 × (r + r² + r³ + …). The sum in the brackets: multiplied
+by r it is r² + r³ + …, the same terms without the first, so
+sum − r × sum = r and sum = r ÷ (1 − r) = 0.51 ÷ 0.49 = 1.04; the factor is
+1 + 2 × 1.04 = 3.1 and the ± grows by √3.1 = 1.8. The factor assumes
+r² = 0.26 two years apart; the data have 0.39, so ± 0.0028 is, if anything,
+too small.
+
+The start year (slides 51, 53) matters more than either ±. The last column
+takes neighbouring years as alike:
+
+| Line from | The difference, °C per decade | Of GISTEMP's trend | ± with neighbours alike |
+|--|--|--|--|
+| 1970 | +0.0046 ± 0.0016 | 2% | ± 0.0028 |
+| 1980 | +0.0009 ± 0.0020 | 0.4% | ± 0.0031 |
+| 1990 | −0.0056 ± 0.0026 | −2% | ± 0.0035 |
+| 2000 | −0.0097 ± 0.0036 | −4% | ± 0.0040 |
+
+The sign changes with the start year: the differences do not follow one
+line, so no single slope says how the two teams drift apart. A ± is
+computed for a line that is taken to be right; it does not say that it is.
+What can be said is that from each of these four start years the two trends
+agree within 4%.
+
+The answer (slide 53): the raw files with their date and checksum, the
+scripts and their order, the environment file with pins, the tests, all
+committed; the difference with its ± and its start year, rebuilt in a fresh
+clone. The rebuild makes the number repeat; it does not decide what the
+number shows.
+
+### A data plan on one page
+
+Science Europe's six headings, filled in for this lecture's folder:
+
+| Heading | This lecture's folder |
+|--|--|
+| Data | two files, 12 890 and 89 673 bytes, reused; fetched 17 December 2026 |
+| Documentation | README: addresses, date, checksums, columns, units |
+| Storage | the laptop, a remote repository, an external disk |
+| Legal and ethical | no personal data; GISTEMP cited as asked; Open Government Licence v3 |
+| Sharing | code and `results/` on Zenodo with a DOI |
+| Responsibilities | the author; no cost |
 
 ??? info "For the lecturer"
 
-    **The envelope for slide 46:** two cards in a closed envelope, written
-    before the lecture. Card 1: "First half (rows 1–45 791): N_sig = 10 532 ± 194,
-    μ = 1864.51 ± 0.14 MeV/c², 45 of 45 pulls within ± 2. Second half
-    (rows 45 792–91 583): N_sig = 10 469 ± 195, μ = 1864.43 ± 0.14 MeV/c²,
-    43 of 45 pulls within ± 2." Card 2: "Low PT (below 3048.9 MeV/c): N_sig =
-    5699 ± 186, μ = 1864.82 ± 0.23 MeV/c², σ = 7.43 ± 0.24 MeV/c², 43 of 45
-    pulls within ± 2. High PT: N_sig = 15 327 ± 200, μ = 1864.32 ± 0.10
-    MeV/c², σ = 7.75 ± 0.10 MeV/c², 43 of 45." A student holds the envelope
-    from step 1, reads card 1 on slide 47 and card 2 on slide 48.
+    **Props for slide 6:** half-sheets, one per pair, in two versions.
+    Both print the six values of GISTEMP for July–December 2026 (1.24,
+    1.44, 1.39, 1.54, 1.72, `***`) and one procedure: A "Add the six
+    values. Divide by 6."; B "Add the values that are numbers. Divide by
+    how many you added." Left half of the room A, right half B.
 
-    **Skip list, in this order:** the "Gaussian only" state of slide 32
-    and of slide 51 (about 2 min); slide 41, the 750 GeV excess (2 min;
-    slide 40 keeps the effect); slide 45, the review chain (1.5 min). The
-    room slide, the closure test and the CERN slide stay.
+    **The folder for the live slides 18 and 42:** before the lecture, from
+    the course's repository:
 
-    **A Business School block** takes the second part (slides 38–54) after
-    a lead-in of seven slides: 3 (the data), 4 (the opening), 10 (window and
-    sidebands), 17 (the ± of the background), 18 (significance), 21 (the
-    tail area) and 32 (the fitted model and its pulls), about 15 min.
+        bash figures/data/p12/prepare.sh ~/two-teams
+        cd ~/two-teams && bash rebuild.sh
 
-    **Before the lecture:** run the student's prompt on the room's own
-    chat tools and replace the machine rows of slides 36 and 37 if the
-    answers differ; prepare the envelope.
+    `prepare.sh` copies the chain of `figures/data/p12/two-teams/` with the
+    two raw files of 17 December 2026 into `data/raw/` and makes one
+    commit. Slide 18: the two checksums, `rm -r results`,
+    `bash rebuild.sh`, the checksums again. Slide 42: `git clone`
+    beside it, `ls`, `bash rebuild.sh`. No network. Each slide's recorded
+    steps are the fallback. Terminal at 18 pt.
+
+    **Skip list, in this order:** slide 10 (its line is on slide 4); slide
+    38; slide 44. Slides 51 and 52 stay: they give the lecture's number
+    its ±.
+
+    **A Business School block:** part 1 (with the baseline) stands alone.
+    Parts 2 and 3 need the chain of part 1. Part 4 stands alone up to slide
+    49; slides 50–53 use part 1's rebuild and baseline, so a block that
+    takes part 4 alone ends at slide 49 or shows slides 13–16 first. The
+    one rule taken from Uncertainty of a Measurement, the ± of a
+    difference of two independent numbers, √(σ₁² + σ₂²), is written on
+    slide 52; a room that has not met it sees 3 and 4 give 5 first
+    (√(3² + 4²) = 5).
+
+    **Before the lecture:** run the student's question of slide 34 on the
+    room's own chat tools, with and without the two files, and replace the
+    machine row of slides 34–35 if the answers differ.
 
 ## Check yourself
 
-1. 300 and 100.
-2. 4.1 (5.8 without the sidebands' own ±).
-3. 0.0013.
-4. 0.13.
-5. The model does not describe the data.
-6. The fit run on generated data with a known yield.
+1. A result did not come from the raw files and the scripts alone.
+2. `baseline.py`, `trend.py` and `plot.py`.
+3. `assert abs(mean(v) - 1.0475) <= 1e-9`.
+4. Both moved to one reference period.
+5. The newest release of that day.
+6. The position in the list used as the year.
+7. From the scatter of the 56 yearly differences about their line: 0.0016.
 
 ## Paired seminar
 
-[Seminar 11 · Signal and Background](../seminars/seminar_11.md): the
-procedure written into a README before the window is opened; the
-background from the sidebands, the yield and its tail area, the fit with
-its pulls, a closure test and a cross-check, all with SciPy on the LHCb
-file; the lecture's prompt run live; then a problem on CMS's J/ψ → μ⁺μ⁻
-events of record 545, with a chat tool's analysis to check.
+[Seminar 11 · Snakemake](../seminars/seminar_11.md): the lecture's chain
+as rules with a wildcard; one rule downloads any station; six stations
+through the same rules, with the workflow drawn; a test as the last rule
+and the versions pinned; "Make this analysis reproducible" given to a
+coding agent and checked in a fresh clone; then a problem: did the warming
+around the Baltic Sea speed up after 1990?

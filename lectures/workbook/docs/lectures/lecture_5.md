@@ -19,9 +19,9 @@ the slides leave to the spoken word.
 [Python and Environments](lecture_4.md) (a script read line by line;
 `environment.yml`); [Inside a Computer](lecture_2.md) (an integer of fixed
 width).
-**Used later in:** Algorithms and Data Structures (searching a long list;
-halving); Reproducible Workflows and Tests (commit ids; a fresh clone
-rebuilt); Machine Learning: from a Threshold to a Language Model (a
+**Used later in:** Reproducible Workflows and Tests (commit ids; a fresh
+clone rebuilt); Algorithms and Data Structures (searching a long list;
+halving); Machine Learning: from a Threshold to a Language Model (a
 classmate's review, in its seminar); every machine check that reads an
 agent's diff.
 

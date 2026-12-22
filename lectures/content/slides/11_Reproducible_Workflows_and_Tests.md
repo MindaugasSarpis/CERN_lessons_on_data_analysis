@@ -787,7 +787,7 @@ hideInToc: true
 
 # Compare Within a **Tolerance**
 
-<div class="note-text">| |: the size of a number, its sign dropped; <code>abs</code> in Python.</div>
+<div class="note-text">| |: the size of a number, its sign dropped; <code>abs</code> in Python. ≤: at most.</div>
 
 <FormulaSteps class="mt-sm" steps="
   |\text{result} − \text{expected}| \le \text{tolerance}
@@ -1494,7 +1494,7 @@ class: fill
 
 <!--
 **Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild makes the number repeat; it does not decide what the number shows.
-**Say:** five of the seven tests were seen to fail today. The two yearly tables do not depend on each other; steps like these can run at the same time.
+**Say:** five of the seven tests were seen to fail today. The two yearly tables do not depend on each other; steps like these can run at the same time. How long a step runs depends on how many rows it reads, and on how it searches and sorts them.
 (~2 min)
 -->
 

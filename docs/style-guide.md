@@ -113,7 +113,7 @@ through four things (design, section 3.1):
 
 1. **Recall slide.** An idea built in an earlier week is derived again on
    this deck's data, with one number, using the same picture (one drawing
-   per notion). About 2 min, at most three a deck (four in P11 and P14). It
+   per notion). About 2 min, at most three a deck (four in P10 and P14). It
    applies the idea to new data; it does not summarise a past lecture.
 2. **Recall line.** A symbol laddered in an earlier week gets one
    `note-text` line at its point of use, with one number of this deck
@@ -163,9 +163,9 @@ One word for one thing in every deck (design, section 6.2):
 | false-alarm rate | the share of non-cases kept | "fake rate" outside the detector context of P13 and P14, where it is defined |
 | purity | the share of kept cases that are true | – |
 | cut | a selection threshold | a letter (c is the speed of light) |
-| miss | data minus model; "residual" named once, in P10 | – |
+| miss | data minus model; "residual" named once, in P9 | – |
 | mark | how a file writes "unknown" (an empty field, `NA`, `-9.99`, `-999.0`) | – |
-| baseline (reference period) | the years an anomaly is measured from (P12) | bare "baseline" |
+| baseline (reference period) | the years an anomaly is measured from (P11) | bare "baseline" |
 | baseline (classifier) | the simplest rule a classifier is compared with (P14) | bare "baseline" |
 | weight | a neuron's number that multiplies an input (P14) | the file's column, written `Weight` in code type |
 
@@ -276,8 +276,8 @@ Static KaTeX only restates: a `$$` block on the main path is followed by a
 rule); the workbook page "Symbols" and each deck's generated "Symbols"
 slide are made from it, and demos take their labels from it. A symbol
 stands on a main path only from its first week on; the deck's new symbols
-stay within its budget (P1 2, P6 3, P8 8, P9 8, P10 11, P11 4, P13 1, P14 8;
-P2–P5, P7 and P12 none). Retired: θ, r_i, S(N), p and s as shares of work,
+stay within its budget (P1 2, P7 9, P8 8, P9 11, P10 5, P12 1, P13 1, P14 8;
+P2–P6 and P11 none). Retired: θ, r_i, S(N), p and s as shares of work,
 L, σ( ) as a function, ∝, λ and k! on a main path, letters for a float's
 parts, capital Z, ∩, ∪, ∇, bold vectors, a log without its base. Written as
 words: sigmoid, softmax, loss, speed-up, efficiency.

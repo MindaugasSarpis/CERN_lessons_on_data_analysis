@@ -193,3 +193,18 @@ change. Newest at the bottom.
   some angles; FormulaSteps sets a hat rather high; `10²` and `10³` on a log
   axis are drawn smaller than `10⁴`; the 2026 figure `viz_hardware_fpga` on
   Lecture 13's slide 12 has small labels.
+- **Algorithms and Data Structures is week 12** (done on 22 December 2026; the owner's answer 1
+  above). `scripts/move-week-2027.py` renamed the files and changed the numbers of the
+  2027 edition; the texts that needed a reader were edited by hand from its list. New
+  order: 6 Data Visualisation, 7 Describing Data and Probability, 8 Uncertainty of a
+  Measurement, 9 Fitting by Gradient Descent, 10 A Signal on a Background,
+  11 Reproducible Workflows and Tests, 12 Algorithms and Data Structures. The briefs
+  (`2027-briefs/`), the review and the entries above keep the old numbers; which id
+  belongs to which week stands in the deck agent's brief, under "Week numbers and ids".
+  Decided with it, open to the owner: (1) curriculum 4.3, fold 3 ("P6 is cut to its
+  first half and joins P4") cannot be done any more, since week 4 has passed by then;
+  if Tuesdays are lost, the first half of Algorithms (searching, a dict) joins week 13
+  as the cost of an analysis, and sorting is dropped; (2) Algorithms stands in block C
+  of the all-decks page, with weeks 13 and 14; (3) week 7 brings 9 new symbols, one
+  more than before, because N is its own now; (4) Seminar 8 has a timed project step,
+  one mean with its ±, 7 minutes taken from its discussion (15 to 8).

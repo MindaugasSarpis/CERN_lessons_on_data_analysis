@@ -75,7 +75,7 @@
     "use": "card"
    },
    "p12": {
-    "notes": "Seminar 12 only: example 2, one Snakemake rule downloads any station (`snakemake -c 1 data/raw/Vilnius.csv`); the Vilnius slope 1991–2024 0.55 °C per decade.",
+    "notes": "Seminar 11 only: example 2, one Snakemake rule downloads any station (`snakemake -c 1 data/raw/Vilnius.csv`); the Vilnius slope 1991–2024 0.55 °C per decade.",
     "verify": "the Vilnius slope 1991–2024 (0.55) from the workflow",
     "use": "seminar"
    },
@@ -662,7 +662,7 @@
   },
   "decks": {
    "p11": {
-    "what": "Seminar 11's Part 3 problem: the J/ψ → μ⁺μ⁻ peak",
+    "what": "Seminar 10's Part 3 problem: the J/ψ → μ⁺μ⁻ peak",
     "columns_used": "`M`",
     "use": "seminar"
    }

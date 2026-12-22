@@ -13,7 +13,7 @@ python:
 ---
 
 <!--
-**Say:** today we count steps: how many ids a program reads to find one station, and how many comparisons it makes to sort a list.
+**Say:** one command can run a whole analysis; how long it runs depends on the steps inside. Today we count them: how many ids a program reads to find one station, and how many comparisons it makes to sort a list.
 (~0.5 min)
 -->
 
@@ -572,7 +572,7 @@ print(station["LH000026731"])
 
 <!--
 **Ask:** before step 4: what does a key that is not there give?
-**Say:** no scan and no sorted order: the place of the pair is computed from the key.
+**Say:** a dict has held the counts of a histogram's bins; here its pairs one at a time, and why it needs no scan and no sorted order: the place of the pair is computed from the key.
 (~2 min)
 -->
 
@@ -600,6 +600,7 @@ hideInToc: true
 
 <!--
 **Say:** the same key always gives the same bucket. In Python the remainder is `598 % 16`, which gives 6.
+**Say:** a checksum of a file is arithmetic on its bytes too: there the number is compared with a kept one, here its remainder names a bucket.
 (~3 min)
 -->
 
@@ -738,7 +739,7 @@ print(counts)        # {'LH': 2, 'EN': 2, 'LG': 2}
 <div class="note-text mt-sm">The key: the first two characters. The value: how many so far.</div>
 
 <!--
-**Say:** one pass over the rows; each row costs one lookup. EN is Estonia, LG Latvia.
+**Say:** the loop that counted days per bin, with the country code as the key; `if code not in counts` does what `counts.get(code, 0)` did. One pass over the rows; each row costs one lookup. EN is Estonia, LG Latvia.
 (~2 min)
 -->
 
@@ -1170,7 +1171,7 @@ clicks: 3
 
 <!--
 **Do:** three clicks: the median (the 4th and 5th cells light), the 25th percentile (the 2nd and 3rd), the mean.
-**Say:** no formula beyond share × N: sort, then count along. The mean needs no sorting.
+**Say:** the median and the percentile are known; new is their cost: both need the list sorted, then a count along of share × N places. The mean needs one pass and no sorting.
 **If asked:** halfway between 6 and 15 is 10.5 m; libraries place it by other rules (Python's `statistics.quantiles` gives 8.25 m for these eight). With many values the rules agree.
 (~2.5 min)
 -->
@@ -1239,7 +1240,7 @@ class: demo
 <!--
 **Ask:** before each press: the pairs from 1000 to 2000; how many marks each curve moves from 1000 to 10 000; what the linear axes show.
 **Do:** preset 8: 8, 24, 28. 1000: 1000, 9966, 499 500. 2000: 2000, 21 932, 1 999 000; the column "× from 1000" reads 2, 2.2, 4.0. 1000, then 10 000: 10 000, 132 877, 49 995 000; × 10, 13.3, 100. 133 041: 133 041; 2 264 559; 8 849 887 320; × from 10 000: 13.3, 17.0, 177 (the readout adds N² = 17 699 907 681: the pairs are half of it). "linear axes": two curves lie on the floor.
-**Say:** twice the list, four times the pairs: that is "grows as N²". One tenfold step in N, from 1000 to 10 000: N moves up one mark, the pairs two marks, N log₂ N a little more than one. The open dots are the comparisons counted on the slides before: selection sort's 28, 120, 496 lie on the pairs curve; merge sort's lie under N log₂ N, which is the size of its count, not the count: 2.26 million lies between the 2 096 728 counted and the bound 2 394 738.
+**Say:** twice the list, four times the pairs: that is "grows as N²". On logarithmic axes a power is a straight line and its slope is the power: 1 for the scan, 2 for the pairs. One tenfold step in N, from 1000 to 10 000: N moves up one mark, the pairs two marks, N log₂ N a little more than one. The open dots are the comparisons counted on the slides before: selection sort's 28, 120, 496 lie on the pairs curve; merge sort's lie under N log₂ N, which is the size of its count, not the count: 2.26 million lies between the 2 096 728 counted and the bound 2 394 738.
 (~3 min)
 -->
 
@@ -1329,7 +1330,7 @@ hideInToc: true
 
 <!--
 **Say:** the opening's question, answered: each halving throws away half of what is left, and a hash computes the place. On the right, the stations per country code: a count per key.
-**Say:** a count per key is what a histogram draws.
+**Say:** every step counted here ran after the one before it, on one core. Work that can be split runs on many cores at once.
 (~2 min)
 -->
 

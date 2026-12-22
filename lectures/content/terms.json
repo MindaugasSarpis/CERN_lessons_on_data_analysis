@@ -361,7 +361,7 @@
    "term": "standard error (stream)",
    "meaning": "Error messages, on their own stream: to the screen, or into a file with 2>.",
    "week": 3,
-   "note": "The statistic of P9 is \"standard error\"."
+   "note": "The statistic of P8 is \"standard error\"."
   },
   {
    "term": "pipe",
@@ -558,7 +558,7 @@
    "term": "pull (Git)",
    "meaning": "Fetches the remote's new commits and merges them into the working folder.",
    "week": 5,
-   "note": "\"pull\" alone is a miss in units of its uncertainty (P10)."
+   "note": "\"pull\" alone is a miss in units of its uncertainty (P9)."
   },
   {
    "term": "clone",
@@ -619,12 +619,12 @@
   {
    "term": "algorithm",
    "meaning": "A finite list of exact steps from an input to an output.",
-   "week": 6
+   "week": 12
   },
   {
    "term": "scan",
    "meaning": "Reading from the top until the item is found.",
-   "week": 6,
+   "week": 12,
    "other_names": [
     "linear search"
    ]
@@ -632,7 +632,7 @@
   {
    "term": "halving",
    "meaning": "Looking at the middle of a sorted list and keeping the half that can hold the item.",
-   "week": 6,
+   "week": 12,
    "other_names": [
     "binary search"
    ]
@@ -640,7 +640,7 @@
   {
    "term": "log₂",
    "meaning": "log₂ N: how many halvings bring N down to 1; log₂ 133 041 = 17.02.",
-   "week": 6,
+   "week": 12,
    "other_names": [
     "log two"
    ]
@@ -648,22 +648,22 @@
   {
    "term": "sort",
    "meaning": "Putting values in order.",
-   "week": 6
+   "week": 12
   },
   {
    "term": "comparison",
    "meaning": "One check of which of two values comes first: the step a sort is counted in.",
-   "week": 6
+   "week": 12
   },
   {
    "term": "cost",
    "meaning": "How the steps grow with N: N for a scan, log₂ N for halving, N² for every pair.",
-   "week": 6
+   "week": 12
   },
   {
    "term": "array",
    "meaning": "Values in numbered cells, side by side in memory.",
-   "week": 6
+   "week": 12
   },
   {
    "term": "dict",
@@ -676,29 +676,29 @@
   {
    "term": "set",
    "meaning": "A dict with keys only: each key once.",
-   "week": 6,
+   "week": 12,
    "source": "P6 brief, proposed"
   },
   {
    "term": "hash",
    "meaning": "A number computed from a key, which says which bucket the key goes in.",
-   "week": 6
+   "week": 12
   },
   {
    "term": "hash table",
    "meaning": "Buckets in an array, filled by the hash of each key.",
-   "week": 6
+   "week": 12
   },
   {
    "term": "selection sort",
    "meaning": "A sort that finds the smallest value left and moves it to the front, again and again.",
-   "week": 6,
+   "week": 12,
    "source": "P6 brief, proposed"
   },
   {
    "term": "merge sort",
    "meaning": "A sort that sorts each half, then merges the two sorted halves.",
-   "week": 6,
+   "week": 12,
    "source": "P6 brief, proposed"
   },
   {
@@ -714,47 +714,47 @@
   {
    "term": "axis",
    "meaning": "A line with ticks that gives each value a position, labelled with the quantity and its unit.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "tick",
    "meaning": "A mark on an axis with its value.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "legend",
    "meaning": "The list of each colour or shape with a sample of it.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "histogram",
    "meaning": "Values counted in bins of equal width, one bar per bin.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "bin",
    "meaning": "An interval of values; a value on an edge goes to the bin on its right.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "bin width",
    "meaning": "The width of each bin: too wide hides the shape, too narrow shows the noise.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "density",
    "meaning": "A bin's share divided by the bin width: share per unit of the value.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "error bar",
    "meaning": "A line from value − ± to value + ±; for a count n, ± √n.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "channel",
    "meaning": "Position, length, colour, shape or size, each showing one variable; position is read most exactly.",
-   "week": 7,
+   "week": 6,
    "other_names": [
     "visual channel"
    ]
@@ -762,102 +762,102 @@
   {
    "term": "palette",
    "meaning": "The colours of the colour channel: one per name, a scale for an amount, or two hues about a midpoint.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "scatter plot",
    "meaning": "Two columns as the two positions of one dot per row.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "box plot",
    "meaning": "The quartiles as a box, the median as a line, whiskers within 1.5 box lengths.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "quartile",
    "meaning": "The 25th and 75th percentiles.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "time series",
    "meaning": "Each value at its date, a line between neighbours, so a change reads as a slope.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "lie factor",
    "meaning": "The change the eye sees divided by the change in the numbers.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "correlation",
    "meaning": "How closely two columns follow a line: r is +1 on a rising line, −1 on a falling one, near 0 with no line.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "sample",
    "meaning": "The rows a table holds, of all there could be.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "deviation",
    "meaning": "A value minus the mean.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "variance",
    "meaning": "The squared deviations added and divided by N − 1.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "standard deviation",
    "meaning": "The root of the variance, in the unit of the values.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "spread",
    "meaning": "How far data lie from their mean, measured by s.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "outlier",
    "meaning": "A value far from the rest.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "probability",
    "meaning": "The share of the rows where a statement is true: P(A) = rows where A is true ÷ N.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "conditional probability",
    "meaning": "The share among the rows where B is true: P(A | B) = rows where A and B are true ÷ rows where B is true.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "at random",
    "meaning": "Drawn so that every row has the same chance.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "product rule",
    "meaning": "P(A and B) = P(A | B) × P(B); for independent events P(A) × P(B).",
-   "week": 8
+   "week": 7
   },
   {
    "term": "independent events",
    "meaning": "B says nothing about A: P(A | B) = P(A).",
-   "week": 8
+   "week": 7
   },
   {
    "term": "base rate",
    "meaning": "The share with the condition before any test.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "2×2 table",
    "meaning": "Four counts: the truth in the rows, the test's decision in the columns.",
-   "week": 8,
+   "week": 7,
    "other_names": [
     "two-by-two table"
    ]
@@ -865,7 +865,7 @@
   {
    "term": "efficiency",
    "meaning": "The share of true cases kept.",
-   "week": 8,
+   "week": 7,
    "other_names": [
     "sensitivity",
     "recall"
@@ -874,7 +874,7 @@
   {
    "term": "false-alarm rate",
    "meaning": "The share of non-cases kept.",
-   "week": 8,
+   "week": 7,
    "other_names": [
     "fake rate"
    ]
@@ -882,7 +882,7 @@
   {
    "term": "purity",
    "meaning": "The share of kept cases that are true.",
-   "week": 8,
+   "week": 7,
    "other_names": [
     "precision"
    ]
@@ -890,77 +890,77 @@
   {
    "term": "weighted mean",
    "meaning": "Each value counted as often as its weight says: the group means, each times its rows, ÷ all rows.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "Simpson's paradox",
    "meaning": "A relation that reverses when the table is split into groups.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "confounder",
    "meaning": "A third column that goes with both columns compared.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "cause",
    "meaning": "A change in one thing that brings a change in another; a table alone does not show it.",
-   "week": 8
+   "week": 7
   },
   {
    "term": "count",
    "meaning": "A number of events, n: particles in an interval, rows in a bin.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "Poisson scatter",
    "meaning": "The scatter of a count about its expected value: ± √n.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "Gaussian",
    "meaning": "The bell curve: centred on μ, as wide as σ; 68.3% of its area within μ ± σ.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "width",
    "meaning": "σ of a curve.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "scatter",
    "meaning": "The spread of repeats about what is expected: of a count, of a point about a model.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "uncertainty",
    "meaning": "The ± of a result.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "standard error",
    "meaning": "How far a mean of N independent values typically lies from the long-run mean: s ÷ √N.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "independent measurements",
    "meaning": "Measurements whose errors do not depend on one another.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "statistical uncertainty",
    "meaning": "The ± from the scatter of repeats; it shrinks as 1 ÷ √N.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "systematic uncertainty",
    "meaning": "The ± of an error shared by all repeats, such as a shifted scale; more repeats do not shrink it.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "systematic error",
    "meaning": "An offset shared by all measurements.",
-   "week": 9,
+   "week": 8,
    "other_names": [
     "offset"
    ]
@@ -968,12 +968,12 @@
   {
    "term": "propagation",
    "meaning": "Carrying a ± through a calculation: a nudge of the input, and how far the output moves.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "adding in squares",
    "meaning": "Independent spreads add as the sides of a right angle: √(3² + 4²) = 5.",
-   "week": 9,
+   "week": 8,
    "other_names": [
     "quadrature"
    ]
@@ -981,44 +981,44 @@
   {
    "term": "relative uncertainty",
    "meaning": "The ± divided by the value: 7.9 ÷ 299 852.4 = 0.003%.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "z",
    "meaning": "A distance counted in uncertainties: (value − reference) ÷ uncertainty.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "simulation",
    "meaning": "Drawing random numbers by a stated rule many times, to see what the rule gives.",
-   "week": 9
+   "week": 8
   },
   {
    "term": "drawing with replacement",
    "meaning": "Picking rows at random, each pick from all the rows, so a row may come twice.",
-   "week": 9,
+   "week": 8,
    "source": "P9 brief, proposed"
   },
   {
    "term": "bootstrap",
    "meaning": "Drawing the measured values again with replacement and computing the number each time: its spread is its ±.",
-   "week": 9,
+   "week": 8,
    "source": "review of 22 December 2026, item 9.6"
   },
   {
    "term": "model",
    "meaning": "A formula with numbers left open: f(x) = a x + b.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "parameter",
    "meaning": "A number a model leaves open, set by the data: μ, or a and b.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "miss",
    "meaning": "Data minus model: dᵢ = yᵢ − f(xᵢ).",
-   "week": 10,
+   "week": 9,
    "other_names": [
     "residual"
    ]
@@ -1026,72 +1026,72 @@
   {
    "term": "least squares",
    "meaning": "Choosing the parameters with the smallest sum of squared misses, S.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "nudge",
    "meaning": "A small change h of an input, to see how far the output moves.",
-   "week": 10,
+   "week": 9,
    "source": "P10 brief, proposed"
   },
   {
    "term": "secant",
    "meaning": "A line through two points of a curve: its slope is the rise ÷ the run.",
-   "week": 10,
+   "week": 9,
    "source": "P10 brief, proposed"
   },
   {
    "term": "tangent",
    "meaning": "The line that touches a curve at one point, with the curve's slope there.",
-   "week": 10,
+   "week": 9,
    "source": "P10 brief, proposed"
   },
   {
    "term": "derivative",
    "meaning": "The slope of a curve at one point: the secant's slope as the nudge h shrinks.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "partial derivative",
    "meaning": "The slope of S when one parameter moves and the others are held.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "gradient",
    "meaning": "For one parameter the slope of S; for two, the two partial derivatives together.",
-   "week": 10,
+   "week": 9,
    "source": "P10 brief, proposed"
   },
   {
    "term": "gradient descent",
    "meaning": "Stepping against the slope of S, again and again, until it is smallest.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "step size",
    "meaning": "η: how far one step of gradient descent goes; too large and the steps overshoot.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "minimum",
    "meaning": "The lowest value of S, where its slope is zero.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "contour",
    "meaning": "A line joining the points where S has the same value.",
-   "week": 10,
+   "week": 9,
    "source": "P10 brief, proposed"
   },
   {
    "term": "pull",
    "meaning": "A miss in units of its uncertainty: (yᵢ − f(xᵢ)) ÷ σᵢ.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "χ²",
    "meaning": "The sum of the squared pulls; a fit makes it smallest.",
-   "week": 10,
+   "week": 9,
    "other_names": [
     "chi squared"
    ]
@@ -1099,12 +1099,12 @@
   {
    "term": "degrees of freedom",
    "meaning": "The number of points minus the number of parameters fitted.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "toy",
    "meaning": "A sample simulated from a known model, to try a fit where the answer is known.",
-   "week": 10,
+   "week": 9,
    "other_names": [
     "simulated sample"
    ],
@@ -1113,69 +1113,69 @@
   {
    "term": "polynomial",
    "meaning": "A sum of powers of x, each with its own number: a + b x + c x².",
-   "week": 10,
+   "week": 9,
    "source": "P10 brief, proposed"
   },
   {
    "term": "degree",
    "meaning": "The highest power of a polynomial.",
-   "week": 10,
+   "week": 9,
    "source": "P10 brief, proposed"
   },
   {
    "term": "overfitting",
    "meaning": "Fitting the scatter: too many parameters, a curve through every point, a wild forecast.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "power law",
    "meaning": "y = c × x^k: a straight line on log–log axes, with slope k.",
-   "week": 10
+   "week": 9
   },
   {
    "term": "candidate",
    "meaning": "A combination of particles that may come from the decay looked for.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "invariant mass",
    "meaning": "The mass of the pair, computed from the two momenta; the same in every frame.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "signal",
    "meaning": "The candidates from the decay looked for.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "background",
    "meaning": "The candidates from everything else.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "signal window",
    "meaning": "The range of mass where the signal lies.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "sideband",
    "meaning": "A range of mass beside the window, with background only, used to predict the background inside it.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "yield",
    "meaning": "The number of signal candidates, N_sig, with its ±.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "significance",
    "meaning": "How many uncertainties the signal stands above zero: z for a yield.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "tail area",
    "meaning": "The probability of a result at least this far out if there were no signal: the p-value.",
-   "week": 11,
+   "week": 10,
    "other_names": [
     "p-value"
    ]
@@ -1183,52 +1183,52 @@
   {
    "term": "look-elsewhere effect",
    "meaning": "Looking in many places raises the chance that one shows a large excess by chance.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "resolution",
    "meaning": "How wide a sharp peak is drawn by the detector: σ of the measured mass.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "calibration",
    "meaning": "Setting a detector's scale against something known, such as a known mass.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "cut",
    "meaning": "A selection threshold: rows on one side are kept.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "blinding",
    "meaning": "Hiding the signal region until the selection and the checks are fixed.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "cross-check",
    "meaning": "The same quantity found a second way, to see whether the two agree.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "closure test",
    "meaning": "Running the analysis on a sample with a known answer and getting that answer back.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "independent analysis",
    "meaning": "A second team doing the analysis alone, compared only at the end.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "analysis note",
    "meaning": "The internal document that records every step and check of an analysis before it is published.",
-   "week": 11
+   "week": 10
   },
   {
    "term": "workflow",
    "meaning": "A chain of files, each made from the ones before by one step.",
-   "week": 12,
+   "week": 11,
    "other_names": [
     "chain of files"
    ]
@@ -1236,74 +1236,74 @@
   {
    "term": "dependency",
    "meaning": "What a step or a package needs before it can run.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "target",
    "meaning": "The file a rule makes.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "rule",
    "meaning": "One step written down: its input files, its output file and the command that makes it.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "out of date",
    "meaning": "A target older than one of its inputs: its step must run again.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "test",
    "meaning": "A small program that runs a function on a known input and compares the result with the known answer.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "seed",
    "meaning": "The number a program's random draws start from: the same seed gives the same draws.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "known answer",
    "meaning": "The result a test expects, worked out by hand or from a trusted source.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "tolerance",
    "meaning": "How far two numbers may differ and still count as equal.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "pin",
    "meaning": "A version written down exactly, so the same one is installed later.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "fresh clone",
    "meaning": "A new copy of the repository with nothing made in it yet: the test of one command.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "baseline (reference period)",
    "meaning": "The mean over a reference period, from which anomalies are counted.",
-   "week": 12,
+   "week": 11,
    "note": "Always written with its qualifier: baseline (classifier) is P14's."
   },
   {
    "term": "anomaly",
    "meaning": "A temperature minus its baseline (reference period).",
-   "week": 12,
+   "week": 11,
    "source": "P12 brief, proposed"
   },
   {
    "term": "FAIR",
    "meaning": "Findable, accessible, interoperable, reusable: four tests of published data.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "data plan",
    "meaning": "A document that says what data a project makes, where it is kept, and who may use it.",
-   "week": 12,
+   "week": 11,
    "other_names": [
     "data management plan"
    ]
@@ -1311,41 +1311,41 @@
   {
    "term": "personal data",
    "meaning": "Data that can identify a person, directly or by joining with other data.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "pseudonymised",
    "meaning": "Names replaced by codes, with the key to them kept apart.",
-   "week": 12,
+   "week": 11,
    "source": "P12 brief, proposed"
   },
   {
    "term": "analysis preservation",
    "meaning": "Keeping the data, code and environment of an analysis so it can be run again years later.",
-   "week": 12
+   "week": 11
   },
   {
    "term": "reproducible",
    "meaning": "The same data and the same code give the same result.",
-   "week": 12,
+   "week": 11,
    "source": "P12 brief, proposed"
   },
   {
    "term": "replicable",
    "meaning": "New data and the same method give the same result.",
-   "week": 12,
+   "week": 11,
    "source": "P12 brief, proposed"
   },
   {
    "term": "robust",
    "meaning": "The same data and a different method give the same result.",
-   "week": 12,
+   "week": 11,
    "source": "P12 brief, proposed"
   },
   {
    "term": "generalisable",
    "meaning": "New data and a different method give the same result.",
-   "week": 12,
+   "week": 11,
    "source": "P12 brief, proposed"
   },
   {
@@ -1452,7 +1452,7 @@
    "term": "baseline (classifier)",
    "meaning": "The accuracy of a rule that ignores the features.",
    "week": 14,
-   "note": "Always written with its qualifier: baseline (reference period) is P12's."
+   "note": "Always written with its qualifier: baseline (reference period) is P11's."
   },
   {
    "term": "threshold",

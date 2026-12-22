@@ -728,7 +728,9 @@ A time is reported with the machine, the date and how it was taken (the smallest
 
 <!-- 1:55 · 5 min -->
 
-In the project's `README.md`, three lines:
+In the project's own environment, not today's `analysis`: `conda activate
+project`; if there is none, first `conda env create -f environment.yml -n
+project --yes` in the project's folder. Then three lines in its `README.md`:
 
 1. The one command that rebuilds the analysis, and its time.
 2. Its slowest step, timed with `time.perf_counter()`, the smallest of five.

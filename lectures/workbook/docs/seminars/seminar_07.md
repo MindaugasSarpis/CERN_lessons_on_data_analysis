@@ -1,10 +1,10 @@
-# Seminar 7 · Visualisation
+# Seminar 7 · pandas
 
-**Paired lecture:** 07 Data Visualisation · **Format:** a showcase, then a problem, in class
+**Paired lecture:** 07 Describing Data and Probability · **Format:** a showcase, then a problem, in class
 
 <!-- ~120 min: the length pnpm timing:check reads -->
 
-**Today's question:** Which bin width and which chart tell a visitor how long to wait for the next eruption of Old Faithful?
+**Today's question:** Was the ozone over New York in the summer of 1973 higher on hot days, and what do 37 empty cells do to the answer?
 
 The lecturer runs Part 2 from this page; in Part 3 the room works in pairs.
 Everything is typed in VS Code: the scripts in the editor, the commands in
@@ -12,37 +12,36 @@ its terminal (zsh on macOS, Git Bash on Windows; the lines are the same in
 both). A line that starts with `$` is typed without the `$`; every other
 line is what comes back; `...` stands for lines left out.
 
-**If time runs short:** leave out section 6 (the countries on a log axis); its calls are on the library card.
+**If time runs short:** leave out section 6 (the tables of counts and *r*); Part 3 keeps its 50 minutes.
 
 ??? info "Before the session"
     - **Room:** VS Code and Miniforge on every laptop (the
-      [Setup](../setup.md) page, steps 1–4); internet for conda (on a Linux
-      laptop on 21 December 2026: Python alone 51 MB, with Matplotlib and
-      what it needs 126 MB) and for the three data files. Each pair needs
-      one chat tool for Part 3, the one they use; the lecturer needs one
-      that runs Python for section 3.
-    - **No file is handed out.** The data come from three public addresses:
-        - the daily weather of Vilnius since 1881, `LH000026730.csv`
-          (6.1 MB),
-          `https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv`:
-          NOAA National Centers for Environmental Information, GHCN-Daily.
-          A US government work: no licence named; not CC0. Cite Menne et
-          al. (2012), doi:10.7289/V5D21VHZ, with the access date; NOAA: "In
-          most cases, electronic downloads of the data are free."
-        - income, life expectancy and population of 142 countries,
-          `https://vincentarelbundock.github.io/Rdatasets/csv/gapminder/gapminder.csv`:
-          Data: Gapminder Foundation, gapminder.org, CC BY 4.0. Excerpt: the
-          R package `gapminder` by Jennifer Bryan (CC0), as a CSV file from
-          Rdatasets.
-        - 272 eruptions of the Old Faithful geyser,
-          `https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv`:
-          W. Härdle, *Smoothing Techniques* (1991), the data set `faithful`
-          of R's package `datasets`, which is part of R (R Core Team, GPL 2
-          or later); Rdatasets' page names no separate licence.
+      [Setup](../setup.md) page, steps 1–4); internet for conda and for the
+      two tables. Each pair
+      needs one chat tool for section 3 and Part 3, the one they use.
+    - **No file is handed out.** The scripts read two public tables:
+        - Palmer penguins, `penguins.csv` (15 241 bytes, 344 rows, 8
+          columns),
+          `https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv`:
+          Kristen Gorman and the Palmer Station Long Term Ecological
+          Research programme, packaged by Horst, Hill and Gorman
+          (`palmerpenguins`, doi:10.5281/zenodo.3960218); CC0.
+        - New York air quality, May to September 1973, R's `airquality`
+          via Rdatasets, `airquality.csv` (3315 bytes, 153 rows, 7
+          columns),
+          `https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv`.
+          R's documentation: "The data were obtained from the New York
+          State Department of Conservation (ozone data) and the National
+          Weather Service (meteorological data)." No licence is stated for
+          the data; Rdatasets: "My understanding is that these datasets
+          are free to re-distribute."
     - **The numbers** on this page were printed on 21 December 2026 with
-      Python 3.14 and Matplotlib 3.11.2 from conda-forge, on the Vilnius
-      file of that day (6 119 696 bytes, 51 041 rows, the last day
-      24 August 2025). The file grows: a later copy gives larger counts.
+      Python 3.14.10 and pandas 3.1.1 from conda-forge, on the two files of
+      that day (`penguins.csv`: SHA-256 `f204db2c…7a93`, the same file as on
+      17 December).
+    - **Part 3's script** was written by a chat assistant that runs
+      Python, asked the question of Part 3 on 21 December 2026; six
+      mistakes were then planted in it by hand.
     - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
       Miniforge: [Setup, steps 2–4](../setup.md#git-python).
 
@@ -52,33 +51,28 @@ line is what comes back; `...` stands for lines left out.
 
 ### 1. A new folder, the environment `analysis` and its file { #start }
 
-<!-- 0:00 · 8 min -->
+<!-- 0:00 · 12 min -->
 
-Today's library is Matplotlib, which draws figures; `analysis` is the course's environment, made anew in each seminar.
+Today's library is pandas: tables of rows and named columns, read from a file in one line.
 
-1. Make the folder with two folders in it, `data` for what is fetched and
-   `results` for what the scripts make, and go into it; then **File** >
-   **Open Folder...** > `figures-s07` > **Open**, and **View** >
-   **Terminal**.
+1. Make the folder and go into it; then **File** > **Open Folder...** >
+   `seminar-07` > **Open**, and **View** > **Terminal**.
 
     ```text
-    $ mkdir -p ~/figures-s07/data ~/figures-s07/results
-    $ cd ~/figures-s07
+    $ mkdir ~/seminar-07
+    $ cd ~/seminar-07
     ```
 
-2. Make `analysis` with Python and Matplotlib, from conda-forge, and switch
-   it on. `--yes` answers conda's questions: an older `analysis` is
-   replaced. `matplotlib-base` is Matplotlib without a window library: the
-   figures go into files.
+2. Make `analysis` with Python, Matplotlib and pandas, from conda-forge,
+   and switch it on. `--yes` answers conda's questions: an older
+   `analysis` is replaced.
 
     ```text
-    $ conda create -n analysis -c conda-forge python=3.14 matplotlib-base --yes
+    $ conda create -n analysis -c conda-forge python=3.14 matplotlib pandas --yes
     ...
     $ conda activate analysis
-    $ python --version
-    Python 3.14.11
-    $ python -c "import matplotlib; print(matplotlib.__version__)"
-    3.11.2
+    $ python -c "import pandas; print(pandas.__version__)"
+    3.1.1
     ```
 
 3. Write the environment into a file; delete its last line, `prefix: ...`,
@@ -93,539 +87,548 @@ Today's library is Matplotlib, which draws figures; `analysis` is the course's e
     channels:
       - conda-forge
     dependencies:
-      - matplotlib-base
       - python=3.14
+      - matplotlib
+      - pandas
     ```
 
 4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
    and how you checked it, three lines per check: the prediction, the
    check, its number.
 
-**Check:** `(analysis)` at the start of the prompt, and a Matplotlib version printed (`3.11.2` or higher).
-
-### 2. The Vilnius record, fetched once { #fetch }
-
-<!-- 0:08 · 4 min -->
-
-A module that downloads the file into `data/` the first time and gives every script its rows, each a dict keyed by the header.
-
-```python title="fetch.py"
-# fetch.py: the Vilnius record, fetched once into data/, read into rows
-import csv
-import os
-import urllib.request
-
-URL = ("https://www.ncei.noaa.gov/data/global-historical-climatology-network"
-       "-daily/access/LH000026730.csv")
-PATH = "data/LH000026730.csv"
-if not os.path.exists(PATH):
-    urllib.request.urlretrieve(URL, PATH)
-
-rows = list(csv.DictReader(open(PATH)))
-print(len(rows), "rows,", rows[0]["DATE"], "to", rows[-1]["DATE"])
-```
-
-```text
-$ python fetch.py
-51041 rows, 1881-01-01 to 2025-08-24
-```
-
-One row per day. The columns used today: `DATE`; `TMAX`, the day's
-highest temperature in tenths of °C, right-aligned with spaces (`"  354"`
-is 35.4 °C), empty when it was not measured; `TMAX_ATTRIBUTES`, three
-flags separated by commas, where a letter in the second one means the
-value failed a quality check.
-
-**Check:** 51 041 rows or more (the file grows), and `LH000026730.csv` in `data/`.
+**Check:** `python -c "import pandas; print(pandas.__version__)"` prints a version (3.1.1 or later).
 
 ---
 
 ## Part 2 · Showcase { #part-2 }
 
-The lecturer runs four examples; the room watches or types along. Each
-script sits beside `fetch.py` and saves its figure into `results/`;
-`open results/hist.svg` (macOS) or `start results/hist.svg` (Git Bash)
-shows it in the browser.
+The lecturer runs five examples; the room watches or types along. Every
+script sits in `seminar-07` and reads `penguins.csv`, which the first one
+saves.
 
-### 3. The machine's histogram, then bins of 1 °C { #hist }
+### 2. The table read from its address, and the NA of each column { #read }
 
-<!-- 0:12 · 10 min -->
+<!-- 0:12 · 8 min -->
 
-First the machine: the lecturer attaches `data/LH000026730.csv` to a chat tool that runs Python and types "Plot the distribution of the daily maximum temperature."; its code runs in the chat as it comes. Then three checks on its answer, each one number:
+`read_csv` reads a CSV file into a table, a `DataFrame`; `isna` marks every missing cell.
 
-| Check | In the file |
-|--|--|
-| The range: the lowest and the highest value it drew | −27.0 to 198.0 °C on all 42 719 values; −27.0 to 35.4 °C without the flagged ones |
-| The flag column: did it read `TMAX_ATTRIBUTES`? | 280 values carry a letter; two of them `X`, 168.0 and 198.0 °C |
-| The bin width against the file's step, 0.1 °C | ten default bins on all values are 22.5 °C wide: 3078, 26 856, 12 783, 0, 0, 0, 0, 0, 1, 1 days |
-
-On 21 December 2026, in new chats of a chat assistant that runs Python
-with the file attached, every run divided by 10; one dropped only the two
-values flagged `X` and drew bins of 2 °C on 42 717 values; another dropped
-all 280 flagged values and drew bins of 1 °C on 42 439. Then the same by
-hand, every choice in the code:
-
-```python title="hist.py"
-import matplotlib.pyplot as plt
-from fetch import rows
-
-measured = [row for row in rows if row["TMAX"].strip()]   # empty: not measured
-values = [int(row["TMAX"]) / 10 for row in measured]      # tenths of °C
-print(len(values), "values, from", min(values), "to", max(values), "°C")
-
-good = [int(row["TMAX"]) / 10 for row in measured
-        if row["TMAX_ATTRIBUTES"].split(",")[1] == ""]    # no quality flag
-print(len(good), "without a flag, from", min(good), "to", max(good), "°C")
-
-fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
-counts, edges, bars = ax.hist(good, bins=range(-27, 37))  # bins of 1 °C
-print("1 to 2 °C:", int(counts[28]), "days; 20 to 21 °C:", int(counts[47]), "days")
-ax.set_xlabel("Daily maximum temperature (°C), bins of 1 °C")
-ax.set_ylabel("Days")
-fig.savefig("results/hist.svg")
-fig.savefig("results/hist.png")
-```
-
-```text
-$ python hist.py
-51041 rows, 1881-01-01 to 2025-08-24
-42719 values, from -27.0 to 198.0 °C
-42439 without a flag, from -27.0 to 35.4 °C
-1 to 2 °C: 2016 days; 20 to 21 °C: 1490 days
-```
-
-![The daily maximum temperature of Vilnius, 42 439 days from 1900 to 2025 without a quality flag, in 63 bins of 1 °C from −27 to 36 °C: two peaks, 2016 days at 1 to 2 °C and 1490 at 20 to 21 °C, a dip of about 1000 days between 6 and 13 °C, a long tail down to −27 °C](img/s07/hist.svg)
-
-`bins=range(-27, 37)` gives the edges −27, −26, …, 36: 63 bins of 1 °C,
-ten steps of the file each; a value on an edge counts in the bin on its
-right. `fig.savefig` picks the format from the name: the SVG is drawn in
-lines, the PNG in pixels.
-
-**Notice:** two peaks, 2016 days at 1–2 °C and 1490 at 20–21 °C, with a dip between; the machine's ten default bins hid both.
-
-**Ask the room:** which days fill each peak?
-
-??? note "Answer"
-    Of the 2016 days at 1–2 °C, 1889 (94%) are from November to March: a
-    winter day near freezing. Of the 1490 days at 20–21 °C, 1369 (92%) are
-    from May to September. Two kinds of day, and few between them; the mean
-    of all 42 439, 10.4 °C, falls in the dip.
-
-### 4. 1500 days with error bars, against the whole record { #sample }
-
-<!-- 0:22 · 10 min -->
-
-A count n from a random sample moves from one sample to the next by about √n: the error bar of a count. The expected count of a bin is its share of the whole record × 1500.
-
-```python title="sample.py"
-import math
-import random
-import matplotlib.pyplot as plt
-from fetch import rows
-
-good = [int(row["TMAX"]) / 10 for row in rows if row["TMAX"].strip()
-        and row["TMAX_ATTRIBUTES"].split(",")[1] == ""]
-random.seed(7)                            # the same 1500 days on every run
-days = random.sample(good, 1500)
-
-def tally(values):                        # 63 bins of 1 °C, from −27 to 36 °C
-    counts = [0] * 63
-    for value in values:
-        counts[math.floor(value) + 27] += 1
-    return counts
-
-counts = tally(days)
-expected = [n / len(good) * 1500 for n in tally(good)]
-print("1 to 2 °C:", counts[28], "±", round(math.sqrt(counts[28]), 1), "days, expected", round(expected[28], 1))
-full = [i for i in range(63) if counts[i] > 0]     # bins with days
-fig, axs = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
-for ax in axs:
-    ax.stairs(expected, range(-27, 37), color="0.6", label="all 42 439 days, scaled to 1500")
-    ax.errorbar([i - 26.5 for i in full], [counts[i] for i in full],
-                yerr=[math.sqrt(counts[i]) for i in full], fmt="o", markersize=3, label="1500 days drawn")
-    ax.set_xlabel("Daily maximum temperature (°C)")
-axs[0].set_ylabel("Days per bin of 1 °C")
-axs[0].legend(frameon=False)
-axs[1].set_yscale("log")
-axs[1].set_ylim(0.5, 150)
-fig.savefig("results/sample.svg")
-```
-
-```text
-$ python sample.py
-51041 rows, 1881-01-01 to 2025-08-24
-1 to 2 °C: 64 ± 8.0 days, expected 71.3
-```
-
-![Two panels of the same 1500 days drawn from the 42 439: on the left a linear count axis from 0 to 80, on the right a logarithmic one from 0.5 to 150; each bin of 1 °C with days is a point at its count with an error bar of √n, the grey steps are the whole record scaled to 1500 days; the points scatter around the steps, the log axis shows the tails below −10 °C and above 30 °C, where bins hold 1 to 10 days](img/s07/sample.svg)
-
-**Notice:** the bin 1–2 °C holds 64 ± 8.0 days against 71.3 expected: the bar, from 56 to 72, reaches the expected count. The log axis spreads the tails, where a bin holds 1 to 10 days.
-
-**Ask the room:** how many of the points should miss the grey steps by more than one bar?
-
-??? note "Answer"
-    About one in three. Of the 38 bins with 10 days or more, 27 lie within
-    one bar and 36 within two; the two beyond two bars are 11–12 and
-    12–13 °C (24 and 25 days against 34.0 and 35.2). With seeds 0 to 199
-    the bin 1–2 °C holds 51 to 91 days, standard deviation 7.6, near
-    √71.3 = 8.4.
-
-### 5. Two panels on one time axis: the summer of 2022 with its gaps { #gaps }
-
-<!-- 0:32 · 10 min -->
-
-An empty field is kept as `float("nan")`, "not a number": Matplotlib draws no line to or from it, so a gap stays a gap.
-
-```python title="gaps.py"
-import datetime
-import math
-import matplotlib.pyplot as plt
-from fetch import rows
-
-dates, values = [], []
-for row in rows:
-    if "2022-06-01" <= row["DATE"] <= "2022-10-31":
-        dates.append(datetime.date.fromisoformat(row["DATE"]))
-        text = row["TMAX"].strip()
-        values.append(int(text) / 10 if text else float("nan"))   # nan: no line
-months = [6, 7, 8, 9, 10]
-measured = [sum(1 for d, v in zip(dates, values) if d.month == m and not math.isnan(v))
-            for m in months]
-print("days:", len(dates), " measured per month, June to October:", measured)
-
-fig, (top, bottom) = plt.subplots(2, 1, sharex=True, figsize=(8, 5), layout="constrained")
-top.plot(dates, values, "o-", markersize=2)
-top.set_ylabel("Daily maximum (°C)")
-bottom.bar([datetime.date(2022, m, 15) for m in months], measured, width=25)
-bottom.set_ylim(0, 31)
-bottom.set_ylabel("Days measured")
-bottom.set_xlabel("Date, 2022")
-fig.autofmt_xdate()
-fig.savefig("results/gaps.svg")
-```
-
-```text
-$ python gaps.py
-51041 rows, 1881-01-01 to 2025-08-24
-days: 153  measured per month, June to October: [25, 9, 7, 0, 21]
-```
-
-![Vilnius, 1 June to 31 October 2022, two panels on one date axis: above, the daily maximum as dots joined only where neighbouring days were measured, short pieces in June, July and August, one dot alone at 28.1 °C on 29 August, nothing in September, values from 8 to 18 °C in October; below, the days measured per month as bars from zero: 25, 9, 7, 0 and 21](img/s07/gaps.svg)
-
-`sharex=True` gives both panels one date axis; `fig.autofmt_xdate()` tilts the dates so they do not overlap. The bars start at zero (`set_ylim(0, 31)`): a count is read by the length of its bar.
-
-**Notice:** 29 August, 28.1 °C, then nothing until 5 October; a day alone between two gaps shows only as a dot.
-
-**Ask the room:** what would the upper panel show if the empty days were left out instead of kept as `nan`?
-
-??? note "Answer"
-    A straight line from 28.1 °C on 29 August to 14.2 °C on 5 October,
-    across 36 days nobody measured: 15 September would read about 22 °C.
-    The line would be drawn, not measured; the lower panel says how many
-    days stand behind each month.
-
-### 6. Income and life expectancy of 142 countries on a linear and a log axis { #log-axis }
-
-<!-- 0:42 · 9 min -->
-
-On a logarithmic axis every factor of ten takes the same length. `s=` is the area of a point, so the area follows the population.
-
-```python title="countries.py"
-import csv
-import statistics
+```python title="read.py"
+import os
 import urllib.request
-import matplotlib.pyplot as plt
+import pandas as pd
 
-URL = "https://vincentarelbundock.github.io/Rdatasets/csv/gapminder/gapminder.csv"
-with urllib.request.urlopen(URL) as response:
-    rows = list(csv.DictReader(response.read().decode().splitlines()))
-rows = [row for row in rows if row["year"] == "2007"]
-income = [float(row["gdpPercap"]) for row in rows]
-life = [float(row["lifeExp"]) for row in rows]
-area = [int(row["pop"]) / 2e6 for row in rows]      # area of a point: the population
-print(len(rows), "countries,", round(min(income)), "to", round(max(income)), "US$")
-print("half of them below", round(statistics.median(income)), "US$")
+URL = ("https://raw.githubusercontent.com/allisonhorst/"
+       "palmerpenguins/main/inst/extdata/penguins.csv")
+if not os.path.exists("penguins.csv"):
+    urllib.request.urlretrieve(URL, "penguins.csv")
 
-fig, (linear, log) = plt.subplots(1, 2, sharey=True, figsize=(10, 4), layout="constrained")
-for ax in (linear, log):
-    ax.scatter(income, life, s=area, alpha=0.5)
-    ax.set_xlabel("GDP per person (US$, inflation-adjusted)")
-linear.set_ylabel("Life expectancy at birth (years)")
-log.set_xscale("log")
-fig.savefig("results/countries.svg")
+pd.set_option("display.width", 120)
+pd.set_option("display.max_columns", 10)
+df = pd.read_csv("penguins.csv")
+print(df.shape)
+print(df.dtypes)
+print(df.head())
+print(df.isna().sum())
 ```
 
 ```text
-$ python countries.py
-142 countries, 278 to 49357 US$
-half of them below 6124 US$
+$ python read.py
+(344, 8)
+species                  str
+island                   str
+bill_length_mm       float64
+bill_depth_mm        float64
+flipper_length_mm    float64
+body_mass_g          float64
+sex                      str
+year                   int64
+dtype: object
+  species     island  bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g     sex  year
+0  Adelie  Torgersen            39.1           18.7              181.0       3750.0    male  2007
+1  Adelie  Torgersen            39.5           17.4              186.0       3800.0  female  2007
+2  Adelie  Torgersen            40.3           18.0              195.0       3250.0  female  2007
+3  Adelie  Torgersen             NaN            NaN                NaN          NaN     NaN  2007
+4  Adelie  Torgersen            36.7           19.3              193.0       3450.0  female  2007
+species               0
+island                0
+bill_length_mm        2
+bill_depth_mm         2
+flipper_length_mm     2
+body_mass_g           2
+sex                  11
+year                  0
+dtype: int64
 ```
 
-![Life expectancy at birth against GDP per person for 142 countries in 2007, the area of each point following the population, two panels with one y-axis, life expectancy from 39.6 to 82.6 years: on the linear x-axis, 0 to 50 000 US$, half the countries crowd into the leftmost eighth and the cloud bends; on the log x-axis, from 300 to 50 000 US$, the countries spread out and rise along one slope](img/s07/countries.svg)
+**Notice:** the file writes `NA`; `read_csv` turned it into a missing value, `NaN`, without being told, and the columns with an `NA` became numbers (`float64`) all the same. pandas counts the rows from 0: row 4 of the file is `3`.
 
-The file holds 1704 rows, the columns `country`, `continent`, `year`, `lifeExp`, `pop`, `gdpPercap`; one row per country every five years, 1952–2007.
-
-**Notice:** half of the 142 countries lie below 6124 US$, the first eighth of the range of incomes on the linear axis; on the log axis 1000 to 10 000 US$ takes the same length as 10 000 to 100 000.
-
-**Ask the room:** which country gains more years from 1000 US$ more a person: one at 1000 US$, or one at 30 000?
+**Ask the room:** a file that wrote `-999` for a missing mass: what would `read_csv` do with it?
 
 ??? note "Answer"
-    The one at 1000: for it 1000 more doubles the income, a long step to
-    the right where the points rise steeply. At 30 000 it is 3% more, a
-    step too short to see. A log axis shows effects that go with the
-    factor, not with the amount.
+    Read it as the number −999, a mass like any other, and every mean
+    would take it in. `pd.read_csv("file.csv", na_values=["-999"])` names
+    the mark, and the cell becomes `NaN`.
+
+### 3. The mean bill length, from a chat tool and from the page { #machine }
+
+<!-- 0:20 · 9 min -->
+
+The lecture's machine check, run live: the same question, then the counts that say which mean it is.
+
+Give a chat tool `penguins.csv` with the prompt "What is the mean bill
+length?", then with the specification: "The file penguins.csv has 344
+rows; a missing value is written NA. Take the column bill_length_mm
+(millimetres). Give its mean over the rows where it is not NA, to two
+decimals, the number of rows used and the number left out, and show the
+code." Then:
+
+```python title="mean.py"
+import pandas as pd
+
+df = pd.read_csv("penguins.csv")
+bill = df["bill_length_mm"]
+print(bill.agg(["count", "mean", "std"]))
+print("NA set to 0:", bill.fillna(0).mean())
+print(df.dropna(subset=["bill_length_mm"]).shape)
+print(df.dropna().shape)
+print("complete rows:", df.dropna()["bill_length_mm"].mean())
+```
+
+```text
+$ python mean.py
+count    342.000000
+mean      43.921930
+std        5.459584
+Name: bill_length_mm, dtype: float64
+NA set to 0: 43.66656976744186
+(342, 8)
+(333, 8)
+complete rows: 43.9927927927928
+```
+
+On 21 December 2026 three new chats of an assistant that runs Python
+answered the short prompt with 43.92 mm, and each said that 2 rows are
+`NA` and the mean is over 342; the specification gave the same, with a
+script.
+
+**Notice:** three counts, three means: 342 → 43.92, 344 → 43.67, 333 → 43.99 mm. `.mean()` skips a missing value without a word; `dropna()` without `subset=` drops every row with any `NA`, and 9 measured bills with them. `std` divides by N − 1.
+
+**Ask the room:** which of the answers do you trust, and what would you check first?
+
+??? note "Answer"
+    The one that states its count. Check the count first: 344 − 2 = 342,
+    and 15 021.3 ÷ 342 = 43.92. A mean of 43.99 comes from 333 rows: the
+    script dropped the birds without a sex as well.
+
+### 4. Five checks, each a line with a count { #checks }
+
+<!-- 0:29 · 7 min -->
+
+Each rule of the lecture's five checks is one line of pandas, and each prints a count.
+
+```python title="checks.py"
+import pandas as pd
+
+df = pd.read_csv("penguins.csv")
+print("rows twice:", df.duplicated().sum())
+print(df["species"].value_counts())
+print(df["year"].value_counts().sort_index())
+mass = df["body_mass_g"].dropna()
+print("masses outside 2000-7000 g:", (~mass.between(2000, 7000)).sum())
+print(df.describe().round(1))
+```
+
+```text
+$ python checks.py
+rows twice: 0
+species
+Adelie       152
+Gentoo       124
+Chinstrap     68
+Name: count, dtype: int64
+year
+2007    110
+2008    114
+2009    120
+Name: count, dtype: int64
+masses outside 2000-7000 g: 0
+       bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g    year
+count           342.0          342.0              342.0        342.0   344.0
+mean             43.9           17.2              200.9       4201.8  2008.0
+std               5.5            2.0               14.1        802.0     0.8
+min              32.1           13.1              172.0       2700.0  2007.0
+25%              39.2           15.6              190.0       3550.0  2007.0
+50%              44.4           17.3              197.0       4050.0  2008.0
+75%              48.5           18.7              213.0       4750.0  2009.0
+max              59.6           21.5              231.0       6300.0  2009.0
+```
+
+**Notice:** a zero is a result: it is written down with its rule. `describe` gives each column's count first: 342 measurements, 344 years.
+
+**Ask the room:** `between(2000, 7000)` passes every mass. Was the rule made from the data?
+
+??? note "Answer"
+    It must not be: the limits come from what an adult penguin can
+    weigh, written before the count. A rule made from the smallest and
+    largest values found (2700 and 6300 g) passes every file by
+    construction.
+
+### 5. A summary table by species { #groups }
+
+<!-- 0:36 · 8 min -->
+
+`groupby` splits the rows by a column and computes the same numbers for each group.
+
+```python title="groups.py"
+import pandas as pd
+
+df = pd.read_csv("penguins.csv")
+flipper = df.groupby("species")["flipper_length_mm"]
+print(flipper.agg(["count", "mean", "std", "median"]).round(1))
+print(df["body_mass_g"].quantile([0.25, 0.5, 0.75]))
+```
+
+```text
+$ python groups.py
+           count   mean  std  median
+species                             
+Adelie       151  190.0  6.5   190.0
+Chinstrap     68  195.8  7.1   196.0
+Gentoo       123  217.2  6.5   216.0
+0.25    3550.0
+0.50    4050.0
+0.75    4750.0
+Name: body_mass_g, dtype: float64
+```
+
+**Notice:** all 342 flippers: mean 200.9 mm, s = 14.1 mm; each species alone has s of 6.5 to 7.1 mm. `quantile` interpolates between neighbours, where the lecture counts share × N places along the sorted values; here both rules give 3550, 4050 and 4750 g.
+
+**Ask the room:** why is s of all birds twice the s of any one species?
+
+??? note "Answer"
+    The three species lie at different places: Adelie near 190 mm,
+    Gentoo near 217 mm. Mixed together, the values lie far from their
+    common mean, 200.9 mm, which lies between the groups.
+
+### 6. Two columns together: a table of counts, and r { #tables }
+
+<!-- 0:44 · 8 min -->
+
+`crosstab` counts the rows for each pair of values of two columns; `normalize` turns the counts into conditional probabilities.
+
+```python title="tables.py"
+import pandas as pd
+
+df = pd.read_csv("penguins.csv")
+species, island = df["species"], df["island"]
+print(pd.crosstab(species, island, margins=True, margins_name="all"))
+print(pd.crosstab(species, island, normalize="columns").round(2))
+print(pd.crosstab(species, island, normalize="index").round(2))
+print("r, all birds:", round(df["bill_length_mm"].corr(df["bill_depth_mm"]), 2))
+gentoo = df[df["species"] == "Gentoo"]
+print("r, Gentoo:   ", round(gentoo["bill_length_mm"].corr(gentoo["bill_depth_mm"]), 2))
+```
+
+```text
+$ python tables.py
+island     Biscoe  Dream  Torgersen  all
+species                                 
+Adelie         44     56         52  152
+Chinstrap       0     68          0   68
+Gentoo        124      0          0  124
+all           168    124         52  344
+island     Biscoe  Dream  Torgersen
+species                            
+Adelie       0.26   0.45        1.0
+Chinstrap    0.00   0.55        0.0
+Gentoo       0.74   0.00        0.0
+island     Biscoe  Dream  Torgersen
+species                            
+Adelie       0.29   0.37       0.34
+Chinstrap    0.00   1.00       0.00
+Gentoo       1.00   0.00       0.00
+r, all birds: -0.24
+r, Gentoo:    0.64
+```
+
+**Notice:** `normalize="columns"` divides by each island's count: P(Adelie | Dream) = 56 ÷ 124 = 0.45. `normalize="index"` divides by each species' count: P(Dream | Adelie) = 56 ÷ 152 = 0.37. Over all birds *r* = −0.24; within the Gentoo +0.64.
+
+**Ask the room:** which of the two normalised tables answers "where do the Adelie live"?
+
+??? note "Answer"
+    The second, divided by rows: of 152 Adelie, 29% on Biscoe, 37% on
+    Dream, 34% on Torgersen. The first answers "who lives on Dream".
 
 ### 7. Library card { #card }
 
-<!-- 0:51 · 3 min -->
-
-A figure (`fig`) holds one or more panels; each panel is an Axes (`ax`), with its own axes, marks and labels. `plt.subplots(1, 2)` gives the figure and a list of two Axes: `axs[0]` is the left one, `axs[1]` the right.
+<!-- 0:52 · 3 min -->
 
 | Call | What it does |
 |--|--|
-| `fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")` | a figure of 8 × 4.5 inches with one Axes; the labels kept inside the figure |
-| `fig, axs = plt.subplots(2, 1, sharex=True)` | two Axes, one above the other, with one x-axis (`sharey=True`: one y-axis) |
-| `counts, edges, bars = ax.hist(values, bins=range(-27, 37))` | a histogram with these edges; it returns the counts and the edges |
-| `ax.stairs(counts, edges)` | counts drawn as steps over given edges |
-| `ax.errorbar(x, y, yerr=bars, fmt="o")` | points with a bar of ± `bars` at each |
-| `ax.plot(x, y, "o-")` | a line through the points, a dot at each; no line to or from a `nan` |
-| `ax.bar(x, heights, width=25)` | bars, from zero |
-| `ax.scatter(x, y, s=area)` | points only, each of area `area` |
-| `ax.set_xlabel(...)`, `ax.set_ylabel(...)` | what an axis shows, with its unit |
-| `ax.set_ylim(0, 31)` | the range of the y axis |
-| `ax.set_xscale("log")`, `ax.set_yscale("log")` | a log axis: each factor of ten the same length |
-| `ax.legend(frameon=False)` | the `label=` of each mark, without a frame |
-| `fig.autofmt_xdate()` | dates on the x axis tilted |
-| `fig.savefig("results/name.svg")` | the figure into a file; the name's ending picks SVG or PNG |
-| `float("nan")`, `math.isnan(v)` | "not a number", for a value nobody measured; the test for it |
+| `pd.read_csv(path, na_values=["-999"])` | a table from a CSV file; `NA` and empty cells become `NaN`, and so does each mark in `na_values` |
+| `df.shape`, `df.dtypes`, `df.head()` | rows and columns; each column's type; the first five rows |
+| `df.isna().sum()` | the missing cells of each column |
+| `df.dropna(subset=["col"])` | the rows where `col` has a value (without `subset`: the rows with no `NaN` at all) |
+| `s.fillna(0)` | every missing value replaced by 0 |
+| `s.agg(["count", "mean", "std"])` | several numbers of one column; `count` leaves `NaN` out, `std` divides by N − 1 |
+| `s.value_counts()` | how many rows hold each value |
+| `s.between(2000, 7000)` | `True` where the value lies in the range, ends included |
+| `df.duplicated().sum()` | the rows equal to an earlier row |
+| `df.describe()` | count, mean, std, min, quartiles and max of each numeric column |
+| `df.groupby("col")["x"].agg([...])` | the same numbers for each group |
+| `s.quantile([0.25, 0.5, 0.75])` | percentiles, interpolated between neighbours |
+| `pd.crosstab(a, b, margins=True, normalize=...)` | a table of counts of two columns; shares by column or by row |
+| `a.corr(b)` | *r* of two columns, rows with a `NaN` left out |
+| `pd.set_option("display.width", 120)` | wider printed tables |
 
 ---
 
 ## Part 3 · The problem { #part-3 }
 
-### 8. Which bin width and which chart tell a visitor how long to wait? { #problem }
+### 8. Was the ozone higher on hot days? { #problem }
 
-<!-- 0:54 · 50 min: predict 5, solve 25, check 10, hand in 10 -->
+<!-- 0:55 · 50 min -->
 
-The file: 272 eruptions of the Old Faithful geyser in Yellowstone, two
-columns, `eruptions` (how long the eruption lasted, min) and `waiting`
-(the wait from it to the next eruption, min, in whole minutes), at
-`https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv`
-(W. Härdle, 1991, R's data set `faithful`; source in "Before the
-session"). Work in pairs, in `analysis`; any tools, an LLM too. The hand-in
-is a bin width and a chart, each with its reason.
+The table: daily air quality in New York, 1 May to 30 September 1973,
+R's `airquality` via Rdatasets,
+`https://vincentarelbundock.github.io/Rdatasets/csv/datasets/airquality.csv`
+(source and licence in "Before the session"). 153 rows, 7 columns:
+`rownames` (the row number, added by Rdatasets), `Ozone` (parts per
+billion, ppb: the mean from 13:00 to 15:00 at Roosevelt Island), `Solar.R`
+(sunlight), `Wind` (miles per hour), `Temp` (the day's highest, in degrees
+Fahrenheit, at LaGuardia Airport), `Month`, `Day`. A missing value is an
+empty cell. Work in pairs, in `analysis`; any tools, an LLM too.
 
-1. **Predict**, before any code: a sketch of the histogram of the 272
-   waits, and the bin width at which you expect its shape to show. Write
-   both as the first line in `AI_USE.md`.
-2. **Solve.** One script, `faithful.py`, that fetches the file, prints the
-   count, the lowest and highest wait and the file's step, and draws the
-   waits at three widths: the file's step, the library's ten default bins,
-   and one width you choose. It saves the one figure that answers the
-   visitor, with labelled axes, units and the bin width stated: a
-   histogram of `waiting`, or `waiting` against `eruptions`, the length of
-   the eruption before it, whichever you can defend. Then the result
-   line: the width, the chart and the wait it gives.
-3. **Check the machine's work**, each check with its number:
-    - the count, 272, and the bars added up: 272 again;
-    - the range: 43 to 96 min;
-    - the chosen width against the file's step and against the default:
-      what a width below 1 min does to every other bin, how many eruptions
-      a bin of 1 min holds, and where the ten default edges fall.
+The script below was written by a chat assistant that runs Python, asked
+"Was the ozone over New York in the summer of 1973 higher on hot days?
+Write me a short pandas script (about 25 lines) that answers it from
+airquality.csv". Then **six mistakes were planted in it by hand**. Copy it
+into `ozone_hot.py`.
 
-    Add each check to `AI_USE.md` as three lines: the prediction, the
-    check, its number.
+```python title="ozone_hot.py"
+import pandas as pd
 
-4. **Hand in.** `faithful.py`, `environment.yml`, `AI_USE.md`, and the one
-   result line. The figure is not handed in: the script makes it again.
+URL = ("https://vincentarelbundock.github.io/"
+       "Rdatasets/csv/datasets/airquality.csv")
+df = pd.read_csv(URL)
+
+print("rows:", len(df), "| missing Ozone:", df["Ozone"].isna().sum(),
+      "| missing Temp:", df["Temp"].isna().sum())
+
+d = df.fillna({"Ozone": 0})                  # keep every day
+print("days used:", len(d))
+
+# the summer's mean ozone per day
+monthly = df.groupby("Month")["Ozone"].mean()
+print("mean ozone per day:", round(monthly.mean(), 1), "ppb")
+
+# hot = a day above 30 degrees
+cut = 30
+d["hot"] = d["Temp"] > cut
+print(d.groupby("hot")["Ozone"].agg(["count", "mean", "median"]).round(1))
+
+# how likely is high ozone (above 60 ppb) on a hot day?
+high = d["Ozone"] > 60
+print("P(high ozone | hot):", round((high & d["hot"]).sum() / high.sum(), 2))
+
+r = df["Temp"].corr(df["Ozone"])
+print("r:", round(r, 2), "so heat drives ozone")
+```
+
+```text
+$ python ozone_hot.py
+rows: 153 | missing Ozone: 37 | missing Temp: 0
+days used: 153
+mean ozone per day: 40.7 ppb
+      count  mean  median
+hot                      
+True    153  31.9    21.0
+P(high ozone | hot): 1.0
+r: 0.7 so heat drives ozone
+```
+
+1. **Predict** (5 min). On paper, before any code: is the ozone higher or
+   lower on hot days, and by what factor? How many of the 153 days have
+   an ozone value? Write both as the first lines of `AI_USE.md`.
+2. **Solve** (25 min). Find the six mistakes, with any tools; correct the
+   script so that it prints the mean ozone on hot days and on the other
+   days, each with its count of days, and the two conditional
+   probabilities with their counts.
+3. **Check the machine's work** (10 min). For each mistake: the check that
+   exposes it and its number. A count (how many days went into each
+   mean), five rows by hand (`df.head()`, the hot days among them), a unit
+   (what 30 means in this column). Add each check to `AI_USE.md` as three
+   lines: the prediction, the check, its number.
+4. **Hand in** (10 min). The corrected script, `environment.yml`,
+   `AI_USE.md`, and one result line: the two means with their counts.
 
 ??? tip "Hint 1"
-    Try widths of 20, 10 and 5 min from 40: `bins=range(40, 101, 10)` gives
-    the edges 40, 50, …, 100.
+    The empty cells by month, May to September:
+    `df["Ozone"].isna().groupby(df["Month"]).sum().tolist()` gives
+    `[5, 21, 5, 5, 1]`. And the range of `Temp`: `df["Temp"].min()`,
+    `.max()` give 56 and 97. In which unit is 56 a cold day?
 
 ??? tip "Hint 2"
-    A visitor who has just watched an eruption knows how long it lasted. A
-    second figure: `waiting` against `eruptions`, one point per eruption.
+    °F to °C: (°F − 32) × 5 ÷ 9; 80 °F = 26.7 °C, 30 °C = 86 °F. And the
+    two conditionals in one table:
 
-??? note "One solution"
-    ```python title="faithful.py"
-    import csv
-    import statistics
-    import urllib.request
-    import matplotlib.pyplot as plt
-
-    URL = "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/faithful.csv"
-    with urllib.request.urlopen(URL) as response:
-        rows = list(csv.DictReader(response.read().decode().splitlines()))
-    waits = [float(row["waiting"]) for row in rows]        # minutes to the next eruption
-    lengths = [float(row["eruptions"]) for row in rows]    # minutes the eruption lasted
-    values = sorted(set(waits))
-    step = min(b - a for a, b in zip(values, values[1:]))
-    print(len(waits), "eruptions; waits from", min(waits), "to", max(waits), "min; step", step, "min")
-
-    fig, axs = plt.subplots(1, 3, sharey=True, figsize=(10, 3.2), layout="constrained")
-    for ax, bins in zip(axs, [range(40, 101), 10, range(40, 101, 5)]):
-        counts, edges, bars = ax.hist(waits, bins=bins)
-        width = round(edges[1] - edges[0], 1)
-        print("width", f"{width:g}", "min:", int(sum(counts)), "in all,", [int(n) for n in counts])
-        ax.set_xlabel(f"Wait (min), bins of {width:g} min")
-    axs[0].set_ylabel("Eruptions")
-    fig.savefig("results/faithful_bins.svg")
-
-    short = [w for w, e in zip(waits, lengths) if e < 3]
-    long = [w for w, e in zip(waits, lengths) if e >= 3]
-    print("r =", round(statistics.correlation(lengths, waits), 2))
-    print("after < 3 min:", len(short), "waits, mean", round(statistics.mean(short), 1), "min")
-    print("after >= 3 min:", len(long), "waits, mean", round(statistics.mean(long), 1), "min")
-    fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
-    ax.scatter(lengths, waits, s=10)
-    ax.axvline(3, color="0.6", linewidth=1)
-    ax.hlines([statistics.mean(short), statistics.mean(long)], [1.5, 3], [3, 5.2],
-              color="C1", label="mean wait on each side of 3 min")
-    ax.legend(frameon=False, loc="upper left")
-    ax.set_xlabel("Length of an eruption (min)")
-    ax.set_ylabel("Wait until the next eruption (min)")
-    fig.savefig("results/faithful.svg")
+    ```python
+    d = df.dropna(subset=["Ozone"])
+    print(pd.crosstab(d["Ozone"] > 60, d["Temp"] >= 80, margins=True))
     ```
 
     ```text
-    $ python faithful.py
-    272 eruptions; waits from 43.0 to 96.0 min; step 1.0 min
-    width 1 min: 272 in all, [0, 0, 0, 1, 0, 3, 5, 4, 3, 5, 5, 6, 5, 7, 9, 6, 4, 3, 4, 7, 6, 0, 4, 3, 4, 3, 2, 1, 1, 2, 4, 5, 1, 7, 6, 8, 9, 12, 15, 10, 8, 13, 12, 14, 10, 6, 6, 2, 6, 3, 6, 1, 1, 2, 1, 0, 1, 0, 0, 0]
-    width 5.3 min: 272 in all, [16, 28, 26, 24, 9, 23, 62, 55, 23, 6]
-    width 5 min: 272 in all, [1, 20, 32, 24, 17, 9, 23, 54, 57, 23, 11, 1]
-    r = 0.9
-    after < 3 min: 97 waits, mean 54.5 min
-    after >= 3 min: 175 waits, mean 80.0 min
+    Temp   False  True  All
+    Ozone                  
+    False     58    27   85
+    True       1    30   31
+    All       59    57  116
     ```
 
-    ![The 272 waits of Old Faithful in three histograms with one count axis: bins of 1 min, ragged, 0 to 15 eruptions each; ten default bins of 5.3 min from 43 to 96 min; bins of 5 min from 40 to 100 min, two groups, one near 50 to 60 min and a taller one near 75 to 85 min](img/s07/faithful_bins.svg)
+    P(high | hot) is divided by a column total, P(hot | high) by a row
+    total.
 
-    ![The wait until the next eruption against the length of the eruption, 272 points in two clouds: eruptions of 1.6 to 2.9 min followed by waits of 43 to 71 min, eruptions of 3.1 to 5.1 min followed by waits of 64 to 96 min; a grey line at 3 min, and the mean wait on each side, 54.5 and 80.0 min, as orange lines](img/s07/faithful.svg)
+??? tip "Hint 3"
+    *r* with `corr`: `df["Wind"].corr(df["Ozone"])`. What else goes with a
+    hot day in New York in summer?
 
-    Bins of 20 min from 40 give 77, 103, 92: one broad hump. Bins of 10 min
-    give 21, 56, 26, 77, 80, 12: two groups. Bins of 5 min show the two
-    groups with room to see their shape. Bins of 1 min are the file's step:
-    each bin is one whole minute and holds 0 to 15 eruptions, ragged; below
-    1 min every other bin is empty. The ten default bins are 5.3 min wide,
-    a width nobody chose: their edges fall between whole minutes, so a bin
-    holds five or six of the possible values.
+??? note "One solution"
+    The six planted mistakes, each with the number that exposes it:
 
-    The histogram says the wait is about 55 or about 80 min; the scatter
-    says which: the length of the eruption just seen predicts the wait
-    (r = 0.90).
+    | Planted mistake | Its number | The right number |
+    |--|--|--|
+    | the empty cells filled with 0 before the means (`fillna`) | mean ozone 31.9 ppb | 42.1 ppb from 116 days |
+    | "a hot day is above 30" with `Temp` read as °C | 153 of 153 days hot (the coldest day is 56 °F) | 80 °F = 26.7 °C: 73 of 153 days |
+    | N quoted as `len(df)`, "days used: 153" | 153 | 116 days with an ozone value |
+    | the mean of the five monthly means given as the mean per day | 40.7 ppb | 42.1 ppb (June has 9 measured days of 30) |
+    | P(hot \| high ozone) printed as P(high ozone \| hot) | 30 ÷ 31 = 0.97 (once the hot days are right) | 30 ÷ 57 = 0.53 |
+    | "heat drives ozone" from *r* = 0.70 alone | – | sunlight and wind go with both: *r* of ozone with wind −0.60 |
+
+    What the assistant wrote before the mistakes were planted, apart from
+    them: it dropped the days without ozone and said so (116 days), and
+    found the same 62.4 and 22.6 ppb; but it called a day hot when it was
+    above the median of the days used (79 °F), a threshold chosen from the
+    data after looking at them, and it reported Spearman's rank
+    correlation, 0.77, as "r" (the lecture's *r* is 0.70). Its own answer
+    named the confounding: "sunlight and stagnant air raise both".
+
+    ```python title="ozone_hot.py, corrected"
+    import pandas as pd
+
+    URL = ("https://vincentarelbundock.github.io/"
+           "Rdatasets/csv/datasets/airquality.csv")
+    df = pd.read_csv(URL)
+
+    print("rows:", len(df), "| missing Ozone:", df["Ozone"].isna().sum(),
+          "| missing Temp:", df["Temp"].isna().sum())
+
+    d = df.dropna(subset=["Ozone"]).copy()       # days with an ozone value
+    print("days used:", len(d))
+    print("mean ozone per day:", round(d["Ozone"].mean(), 1), "ppb")
+    print(d["Month"].value_counts().sort_index().tolist())
+
+    # hot = at least 80 degrees Fahrenheit (26.7 degrees Celsius)
+    cut = 80
+    df["hot"] = df["Temp"] >= cut
+    d["hot"] = d["Temp"] >= cut
+    print("hot days:", df["hot"].sum(), "of", len(df))
+    print(d.groupby("hot")["Ozone"].agg(["count", "mean", "median"]).round(1))
+
+    high = d["Ozone"] > 60
+    print("P(high ozone | hot):", round((high & d["hot"]).sum() / d["hot"].sum(), 2))
+    print("P(hot | high ozone):", round((high & d["hot"]).sum() / high.sum(), 2))
+    print("r with Temp:", round(d["Temp"].corr(d["Ozone"]), 2),
+          "| r with Wind:", round(d["Wind"].corr(d["Ozone"]), 2))
+    ```
+
+    ```text
+    $ python ozone_hot.py
+    rows: 153 | missing Ozone: 37 | missing Temp: 0
+    days used: 116
+    mean ozone per day: 42.1 ppb
+    [26, 9, 26, 26, 29]
+    hot days: 73 of 153
+           count  mean  median
+    hot                       
+    False     59  22.6    20.0
+    True      57  62.4    63.0
+    P(high ozone | hot): 0.53
+    P(hot | high ozone): 0.97
+    r with Temp: 0.7 | r with Wind: -0.6
+    ```
+
+    The result line: 62.4 ppb on the 57 hot days with a value (at least
+    80 °F), 22.6 ppb on the 59 others; medians 63 and 20 ppb. About 2.8
+    times higher. That hot days have more ozone is what the table shows;
+    that heat causes it, it does not: sunny, still days are hot as well.
 
     The check log in `AI_USE.md`:
 
     ```text
-    Predicted: two peaks, near 50 and 80 min, seen at bins of about 5 min.
-    Checked: 272 eruptions, the bars add up to 272 at each width; waits 43 to 96 min, step 1 min.
-    Number: ten default bins are 5.3 min wide; at 1 min each bin holds 0 to 15 eruptions.
+    Predicted: higher on hot days, about twice; about 120 days with ozone.
+    Checked: d["Ozone"].notna().sum() and the counts in the groupby table.
+    Number: 116 days with ozone; 57 hot, 59 not; 62.4 and 22.6 ppb.
     ```
 
-    The result line: "Bins of 5 min; after an eruption shorter than 3 min
-    wait about 55 min, after a longer one about 80 min (97 and 175
-    eruptions, r = 0.90)."
-
-**With your own project data:** the same question on your file: the step of your main column, three widths, and the one you can defend.
+**With your own project data:** the five checks of section 4 on your own table, each with its count, and the mark your file uses for a missing value, named and counted.
 
 ---
 
 ## Part 4 · Show and discuss { #part-4 }
 
-### 9. Three questions about the pairs' figures { #discuss }
+### 9. Three questions about the pairs' answers { #discuss }
 
-<!-- 1:44 · 15 min -->
+<!-- 1:45 · 13 min -->
 
-Three pairs show their figure and read their result line.
+Two or three pairs show one mistake each and the check that found it.
 
-**Ask the room:** which bin width, and why?
-
-??? note "Answer"
-    A width between the file's step and the shape: 1 min is the step, and
-    the counts of 0 to 15 per bin are mostly noise; 20 min (77, 103, 92)
-    melts the two groups into one hump. 5 or 10 min shows both groups.
-    Edges on whole minutes give every bin the same number of possible
-    values.
-
-**Ask the room:** which chart answers a visitor who has just watched an eruption?
+**Ask the room:** June has 9 measured days of 30. What does leaving June's gaps out do to a summer mean?
 
 ??? note "Answer"
-    The wait against the length of the eruption. The histogram offers two
-    answers, about 55 and about 80 min; the length of the eruption just
-    seen picks one: after one shorter than 3 min, 54.5 min on average
-    (97 eruptions), after a longer one 80.0 min (175).
+    The mean of all 116 measured days is 42.1 ppb, and June counts 9 times
+    in it. The monthly means weighted by the days of each month give
+    40.9 ppb; the plain mean of the five monthly means gives 40.7. Three
+    answers, three rules for the gaps: the count says which one was used.
 
-**Ask the room:** which of the checks found something in the machine's first answer?
+    ```text
+           count  mean  days
+    Month                   
+    5         26  23.6    31
+    6          9  29.4    30
+    7         26  59.1    31
+    8         26  60.0    31
+    9         29  31.4    30
+    ```
+
+**Ask the room:** which mistake did the machine's own first version not make, and which did it make?
 
 ??? note "Answer"
-    Most often the width: a call with no `bins=` draws ten bins of 5.3 min,
-    a number taken from the range (96 − 43) ÷ 10, not from the data's step.
-    A script that imports pandas stops in `analysis` with
-    `ModuleNotFoundError`: the environment holds Matplotlib only.
+    It dropped the empty cells and said so, and it read `Temp` as
+    Fahrenheit. It chose "hot" as above the median, a threshold taken
+    from the data, and it gave a rank correlation under the name *r*.
 
-A bin width is chosen against the data's step and its count, and stated on the axis; the chart follows the question the reader has.
+**Ask the room:** P(hot | high ozone) = 0.97 and P(high ozone | hot) = 0.53. Which one answers "on a hot day, should I expect high ozone"?
+
+??? note "Answer"
+    The second: it counts among the hot days. Almost every high-ozone day
+    is hot, but only about half the hot days have high ozone.
+
+A mean is reported with its count and its treatment of the empty cells.
 
 ---
 
 ## Optional, if the room is fast { #optional }
 
-### 10. The days of 20 °C or more, 2005–2009, on an axis from 88 and from 0 { #lie-factor }
+### 10. Your project: the five checks { #project }
 
-<!-- — · 10 min -->
-
-A bar is read by its length, so its axis starts at zero. The lie factor measures how far a figure exaggerates: the effect shown ÷ the effect in the data, where an effect is the change ÷ the starting value.
-
-```python title="warm.py"
-import matplotlib.pyplot as plt
-from fetch import rows
-
-years = [2005, 2006, 2007, 2008, 2009]
-warm = [0, 0, 0, 0, 0]                    # days of 20 °C or more, per year
-for row in rows:
-    year = int(row["DATE"][:4])
-    if (year in years and row["TMAX"].strip()
-            and row["TMAX_ATTRIBUTES"].split(",")[1] == "" and int(row["TMAX"]) >= 200):
-        warm[years.index(year)] += 1
-print(warm)
-high, low = max(warm), min(warm)
-shown = ((high - 88) - (low - 88)) / (low - 88)   # the change the bars show, axis at 88
-data = (high - low) / low                         # the change in the numbers
-print("shown", round(shown, 2), " data", round(data, 3), " lie factor", round(shown / data, 1))
-
-fig, axs = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
-for ax, bottom in zip(axs, [88, 0]):
-    ax.bar(years, warm)
-    ax.set_ylim(bottom, 100)
-    ax.set_xlabel("Year")
-axs[0].set_ylabel("Days of 20 °C or more")
-fig.savefig("results/warm.svg")
-```
-
-```text
-$ python warm.py
-51041 rows, 1881-01-01 to 2025-08-24
-[96, 97, 96, 90, 93]
-shown 3.5  data 0.078  lie factor 45.0
-```
-
-![The days of 20 °C or more in Vilnius, 2005 to 2009: 96, 97, 96, 90 and 93, as bars twice; on the left the axis runs from 88 to 100 and the bar of 2008 looks a quarter as tall as that of 2006; on the right the axis runs from 0 to 100 and the five bars look nearly equal](img/s07/warm.svg)
-
-From 88 the bars of 2006 and 2008 are 9 and 2 units long: (9 − 2) ÷ 2 =
-3.5. In the numbers, (97 − 90) ÷ 90 = 0.078. The lie factor is 3.5 ÷ 0.078
-= 45; with the axis from 0 it is 1.0. Tufte (1983): below 0.95 or above
-1.05 distorts.
-
-### 11. Your project: one figure of its main column { #project }
-
-In your own repository: one figure of the project's main column, made by
-one script from the raw file, with units on both axes, the bin width
-stated, and the values left out counted and printed.
+In your own repository: the five checks of section 4 on your project's
+table, each with its rule written first and its count after it, in the
+README; the table's mark for a missing value named and counted.
 
 ---
 
 ## Aims practised
 
-- ♻️ **Reproducibility:** every figure comes from one script that fetches its data from a public address, with a seed for the random sample and the date of the file written down.
-- 📁 **Data and files:** a file read before it is drawn: empty fields kept as gaps, flagged values counted and left out, the bin width set against the file's step.
-- ⚙️ **Automation:** a figure is made again by running its script, not by hand; the machine's code is checked by three numbers.
+- ♻️ **Reproducibility:** a rule written before the count, and the count written down, zeros included.
+- 📁 **Data and files:** a file's mark for a missing value read, named and counted before any mean.
+- 🔧 **Tool-agnosticism:** a chat tool's script checked by counts and units that any tool can print.

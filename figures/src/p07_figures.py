@@ -25,7 +25,7 @@ counts, the bars that do not reach the expected count, the extremes) in
 coral C2; the bins of 2 °C in mint C3; the names of the parts in violet C4;
 the two years of the legend pair in blue C5 and ochre C6.
 
-The slide of each figure (deck 07_Data_Visualisation_2027.md): hist_1c 4,
+The slide of each figure (deck 06_Data_Visualisation.md): hist_1c 4,
 hist_1c_side 63, series 5, bin 7, one_bar 10, comb 13, bin2 15, density 17, sample
 19, expected 20, spread_counts and spread 22, repeats 23, widths 25, pull
 26, anatomy_stage1-7 27, labels_* 28, legend_* 29, size_* 30, log 31, lhcb

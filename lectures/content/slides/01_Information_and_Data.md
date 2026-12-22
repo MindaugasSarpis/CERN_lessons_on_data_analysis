@@ -1345,7 +1345,7 @@ class: fill
 <!--
 **Say:** July 2012: two results, each a number and how far off it could be, in GeV, the unit used for the mass of particles. Two detectors, two teams of about 2900 authors each, two sets of code at one collider: a second answer, made without looking at the first.
 **Say:** each paper names two parts. One comes from how many collisions were counted, and more data make it smaller; the other from the method, such as the detector's energy scale. They stand side by side, as printed: nothing is added up.
-**Ask:** 0.7 GeV apart: do the two disagree? The bars overlap: ATLAS's begin at 125.6, CMS's end at 125.7 and 125.8. So these numbers do not show a disagreement; the rule that decides it comes in week 9. A bar is not a wall: the true mass may lie outside it.
+**Ask:** 0.7 GeV apart: do the two disagree? The bars overlap: ATLAS's begin at 125.6, CMS's end at 125.7 and 125.8. So these numbers do not show a disagreement; the rule that decides it comes in week 8. A bar is not a wall: the true mass may lie outside it.
 **If asked:** ATLAS 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV, Phys. Lett. B 716 (2012) 1–29; CMS 125.3 ± 0.4 (stat.) ± 0.5 (syst.) GeV, Phys. Lett. B 716 (2012) 30–61; both submitted on 31 July 2012. In 2015 the two together gave 125.09 ± 0.21 ± 0.11 GeV (Phys. Rev. Lett. 114, 191803), 0.9 below the ATLAS number of 2012: outside both of its bars.
 (~2.5 min)
 -->

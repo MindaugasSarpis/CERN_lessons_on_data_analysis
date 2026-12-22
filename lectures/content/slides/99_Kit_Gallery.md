@@ -10,7 +10,7 @@ title: "Kit Gallery"
 ## Kit Gallery
 
 <!--
-The demo kit, the slide forms and the demos of week P10, each in its opening state. Not a lecture: a deck for the gates (`pnpm qa --only kit-gallery`, `node scripts/check-demos.mjs --only kit-gallery`).
+The demo kit, the slide forms and the demos of Fitting by Gradient Descent, each in its opening state. Not a lecture: a deck for the gates (`pnpm qa --only kit-gallery`, `node scripts/check-demos.mjs --only kit-gallery`).
 (~0 min)
 -->
 

@@ -17,11 +17,11 @@ leave to the spoken word.
 **Uses:** [Information and Data](lecture_1.md) (bits, bytes and
 hexadecimal; a file is bytes plus a rule kept elsewhere).
 **Used later in:** [The Command Line](lecture_3.md) (processes, files,
-paths); [Algorithms and Data Structures](lecture_6.md) (numbered cells, the
-time of one access); [Data Visualisation](lecture_7.md) and
-[Fitting by Gradient Descent](lecture_10.md) (the logarithmic axis);
+paths); [Data Visualisation](lecture_6.md) and
+[Fitting by Gradient Descent](lecture_9.md) (the logarithmic axis);
 A Signal on a Background, and How a Collaboration Checks It (the same
-table); From a Laptop to the Grid (cores, sizes).
+table); [Algorithms and Data Structures](lecture_12.md) (numbered cells, the
+time of one access); From a Laptop to the Grid (cores, sizes).
 
 ## What the lecture covers
 

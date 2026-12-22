@@ -115,6 +115,7 @@ class: demo
 
 <!--
 **Do:** three presses: "next row" twice (27.3, then 3 July, which has no value and walks nowhere); "all rows": 17–18: 1, 20–21: 1, 21–22: 2, 22–23: 2, 23–24: 2, 24–25: 4, 25–26: 6, 26–27: 3, 27–28: 3, 28–29: 2.
+**Say:** each press reads one row, finds its key, the bin, and puts one more block on that bin's stack.
 **Say:** the stacks are the histogram; the fullest bin, 25–26 °C, holds 6 days.
 **Ask:** which bins between 17 and 29 °C stay empty? 18–19 and 19–20.
 (~3 min)
@@ -137,11 +138,12 @@ print(sorted(counts.items()))
 # [(17, 1), (20, 1), (21, 2), (22, 2), (23, 2), (24, 4), (25, 6), (26, 3), (27, 3), (28, 2)]
 ```
 
-<div class="note-text mt-sm">The key is the left edge of the bin. <code>//</code>: divide and round down.</div>
+<div class="note-text mt-sm">A <strong>dict</strong> holds pairs <code>key: value</code>: here a bin's left edge and its count. <code>//</code>: divide and round down.</div>
 
 <!--
 **Do:** press ▶; then change `int(t // 1)` to `int(t // 2) * 2`: bins of 2 °C, 16: 1, 20: 3, 22: 4, 24: 10, 26: 6, 28: 2.
-**Say:** the same loop as the tally by hand; `counts.get(left, 0)` starts a new bin at 0.
+**Say:** the same loop as the tally by hand. `{}` is an empty dict; `counts.get(left, 0)` reads the count under that key, 0 for a new bin; the line writes it back one higher.
+**Say:** in the last line `counts.items()` gives the pairs (key, count); `sorted` puts them in the order of the key.
 **If asked:** `//` rounds down, so −0.3 goes to the bin −1 to 0.
 (~2 min)
 -->
