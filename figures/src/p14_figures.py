@@ -11,16 +11,10 @@ scatter (p14_points.csv, in MeV) and the attention example
 a sigmoid, a loss, a sum of products) is recomputed here and compared with
 p14.json; a difference stops the build (_same).
 
-One table is not in p14.json: the rows of each label per tenth of a decade
-of `Weight` (WEIGHT_BINS, slide 30), counted once from
-atlas-higgs-challenge-2014-v2.csv.gz (sha256 of p14.json's atlas_sha256) on
-22 Dec 2026. Its totals, the four distinct signal values and the gap
-between the classes are checked against p14.json.
-
 The slide of each figure (deck 14_Machine_Learning.md): opening 4,
-collision 6, cut 8, points 14, share 18, exp 19, sigmoid 20, ln 22, loss 23,
-step_loss 25, training 27, products 28, weight 30, pair_score 48, sizes 51,
-answer 55; For the Curious: window 60, calibration 68.
+collision 6, cut 8, points 14, share 17, exp 18, sigmoid 19, ln 21, loss 22,
+step_loss 24, training 27, calibration 28, products 29, weight 31,
+pair_score 48, sizes 52, answer 56; For the Curious: window 61, bend 69.
 
 Colours, the same in every figure of the week (as in P11): signal C1,
 background C2; the neuron's function (e to a power, the sigmoid, the loss,
@@ -65,15 +59,6 @@ HEADER = ("EventId,DER_mass_MMC,DER_mass_transverse_met_lep,DER_mass_vis,DER_pt_
           "PRI_jet_leading_eta,PRI_jet_leading_phi,PRI_jet_subleading_pt,"
           "PRI_jet_subleading_eta,PRI_jet_subleading_phi,PRI_jet_all_pt,Weight,Label,"
           "KaggleSet,KaggleWeight").split(",")
-
-# Rows per tenth of a decade of `Weight`, all 818 238 rows: bin k holds
-# 10^(k/10) <= Weight < 10^((k+1)/10). Counted from the file (see the docstring).
-WEIGHT_BINS = {
-    "s": {-34: 149229, -31: 24953, -23: 105378},
-    "b": {-18: 10001, -17: 31509, -16: 4514, -11: 26477, -10: 4054, -9: 473, -7: 36124,
-          -6: 8777, -5: 11798, -4: 33404, -3: 100194, -2: 87793, -1: 32074, 0: 6129,
-          1: 95317, 2: 43432, 3: 6608},
-}
 
 
 def num(key):
@@ -207,7 +192,7 @@ def _collision():
     style.save(fig, "viz_p14_collision")
 
 
-# ---- slides 8, 14 and 18: one cut on x1 ------------------------------------------------------
+# ---- slides 8, 14 and 17: one cut on x1 ------------------------------------------------------
 
 def x1_hists():
     """Training rows per 10 GeV of x1, from 0; the last bin is 150 and above."""
@@ -306,7 +291,7 @@ def _share():
     style.save(fig, "viz_p14_share")
 
 
-# ---- slides 19 to 23: e, the sigmoid, ln, the loss -----------------------------------------
+# ---- slides 18 to 22: e, the sigmoid, ln, the loss -----------------------------------------
 
 def _exp():
     """e to the power u from -2 to 2, the three points of the table."""
@@ -335,12 +320,14 @@ def _sigmoid():
     ax.text(-5.8, 0.97, "step: 0 if $u$ < 0, 1 if $u$ > 0", color=style.FG2, fontsize=11.5,
             ha="left", va="top")
     ax.plot(u, sigmoid(u), color=FUNC, lw=2.2, zorder=3)
-    ax.text(3.0, 0.80, "sigmoid", color=FUNC, fontsize=13, ha="left", va="top")
-    for v, (dx, dy, ha, va) in ((-2, (8, 10, "left", "bottom")), (0, (-10, 4, "right", "bottom")),
-                                (2, (-8, 9, "right", "bottom"))):
+    ax.text(3.2, 0.70, "sigmoid", color=FUNC, fontsize=13, ha="left", va="top")
+    # each label clear of the curve and of the dashed step: left and above the curve
+    # below u = 0, right and below it above
+    for v, (dx, dy, ha, va) in ((-2, (-9, 5, "right", "bottom")), (0, (-10, 4, "right", "bottom")),
+                                (2, (9, -5, "left", "top"))):
         val = _same(float(sigmoid(v)), "fn_sigmoid", pick=lambda d, v=v: d[str(v)])
         ax.plot(v, val, "o", ms=7, color=style.FG, zorder=5)
-        ax.annotate(f"{style.thousands(v)}:  {val:.2f}", xy=(v, val), xytext=(dx, dy),
+        ax.annotate(f"$u$ = {style.thousands(v)}:  {val:.2f}", xy=(v, val), xytext=(dx, dy),
                     textcoords="offset points", color=style.FG, fontsize=TXT, ha=ha, va=va)
     ax.set(xlabel="score $u$", ylabel=r"$\hat{y}$", xlim=(-6, 6), ylim=(-0.06, 1.08))
     style.save(fig, "viz_p14_sigmoid")
@@ -383,7 +370,7 @@ def _ln():
 
 
 def three_rows():
-    """The three rows of slide 23 through w1 = -0.03, w2 = 0.04, b = -0.9."""
+    """The three rows of slide 22 through w1 = -0.03, w2 = 0.04, b = -0.9."""
     out = {}
     for rid, r in num("hand_three_rows").items():
         u = -0.03 * r["x1"] + 0.04 * r["x2"] - 0.9
@@ -421,7 +408,7 @@ def _loss():
     style.save(fig, "viz_p14_loss")
 
 
-# ---- slides 25 and 27: the slope, the passes ---------------------------------------------------
+# ---- slides 24, 27 and 28: the slope, the passes ---------------------------------------------------
 
 def _step_loss():
     """The first eight rows, w1 = -0.03, w2 = 0: over b, the wrong rows
@@ -484,34 +471,60 @@ def _step_loss():
 
 
 def _training():
-    """The mean loss of the two-column neuron after 0, 1, 2, 10 and 100
-    passes, on a linear axis; the value after 1000 passes as a dashed line.
-    Only the passes the data script recorded are drawn."""
+    """The mean loss of the two-column neuron (columns rescaled, η = 0.5)
+    after 0, 1, 2, 5, 10, 20, 50 and 100 passes, on a linear axis; the value
+    after 1000 passes as a dashed line. Only the recorded passes are drawn."""
     by = num("train2_loss_by_pass")
-    passes = [0, 1, 2, 10, 100]
+    passes = [0, 1, 2, 5, 10, 20, 50, 100]
     loss = np.array([by[str(k)] for k in passes])
     _same(loss[0], "train2_loss_by_pass", pick=lambda d: math.log(2), tol=1e-8)
     end = by["1000"]
     fig, ax = plt.subplots(figsize=SIDE_CAP)
     ax.plot([-3, 106], [end, end], color=style.DIM, lw=1.2, ls="--", zorder=1)
-    ax.text(50, end + 0.003, f"after 1000 passes: {end:.3f}", color=style.FG2, fontsize=TXT,
-            ha="center", va="bottom")
+    ax.text(70, end - 0.003, f"after 1000 passes: {end:.3f}", color=style.FG2, fontsize=TXT,
+            ha="center", va="top")
     ax.plot(passes, loss, "o", ms=7, color=FUNC, zorder=4)
-    labels = {0: (f"{loss[0]:.3f} = {style.MINUS}ln 0.5", 8, 0, "left", "center"),
-              1: (f"{loss[1]:.3f}", 8, 0, "left", "center"),
-              2: (f"{loss[2]:.3f}", 8, -2, "left", "top"),
-              10: (f"{loss[3]:.3f}", 8, 0, "left", "center"),
-              100: (f"{loss[4]:.3f}", -2, 9, "right", "bottom")}
-    for k, v in zip(passes, loss):
-        text, dx, dy, ha, va = labels[k]
-        ax.annotate(text, xy=(k, v), xytext=(dx, dy), textcoords="offset points", color=FUNC,
-                    fontsize=TXT, ha=ha, va=va)
+    named = {0: f"{loss[0]:.3f} = {style.MINUS}ln 0.5", 1: f"{loss[1]:.3f}", 2: f"{loss[2]:.3f}",
+             10: f"{loss[4]:.3f}", 100: f"{loss[7]:.3f}"}
+    for k, text in named.items():
+        dx, dy, ha, va = (-2, 9, "right", "bottom") if k == 100 else (9, 0, "left", "center")
+        ax.annotate(text, xy=(k, loss[passes.index(k)]), xytext=(dx, dy), textcoords="offset points",
+                    color=FUNC, fontsize=TXT, ha=ha, va=va)
     ax.set(xlabel="passes over the 250 000 training rows", ylabel="mean loss",
-           xlim=(-3, 106), ylim=(0.54, 0.71))
+           xlim=(-3, 106), ylim=(0.535, 0.71))
     style.save(fig, "viz_p14_training")
 
 
-# ---- slide 28: 30 columns ---------------------------------------------------------------------
+def _calibration():
+    """What the neuron says against what the rows say: the rows in seven
+    groups of u (below -3, one per unit, above 2); across the mean ŷ of a
+    group, up its counted share of signal, by hand (open) and trained
+    (filled); equal on the dashed line."""
+    fig, ax = plt.subplots(figsize=SIDE_CAP)
+    ax.plot([0, 1], [0, 1], color=style.DIM, lw=1.2, ls="--", zorder=1)
+    ax.text(0.70, 0.76, "equal", color=style.FG2, fontsize=TXT, ha="right", va="bottom")
+    for key, kw, name in (("hand_calibration", dict(mfc=style.BG, mec=READ, color=READ, mew=1.6), "by hand"),
+                          ("train2_calibration", dict(color=FUNC), "trained")):
+        bins = num(key)
+        assert len(bins) == 7 and sum(r["rows"] for r in bins) == num("train_rows")
+        ax.errorbar([r["mean_yhat"] for r in bins], [r["share"] for r in bins],
+                    yerr=[r["pm"] for r in bins], fmt="o", ms=7.5, elinewidth=1.0, capsize=0,
+                    zorder=4, label=name, **kw)
+    cal = num("train2_calibration")
+    inner = [r for r in cal if r["from"] is not None and r["to"] is not None and -3 <= r["from"] < 1]
+    _same(sum(r["rows"] for r in inner), "train2_calibration_rows_m3_to_1")
+    _same(max(abs(r["share"] - r["mean_yhat"]) for r in inner),
+          "train2_calibration_maxdiff_m3_to_1", tol=1e-7)
+    ax.annotate(f"$u$ > 2: says {cal[-1]['mean_yhat']:.2f},\n{cal[-1]['share']:.2f} are signal",
+                xy=(cal[-1]["mean_yhat"], cal[-1]["share"]), xytext=(0.93, 0.33), textcoords="data",
+                color=FUNC, fontsize=TXT, ha="right", va="center", linespacing=1.25,
+                arrowprops=dict(arrowstyle="-", color=FUNC, lw=0.8, shrinkA=2, shrinkB=6))
+    ax.legend(loc="upper left", fontsize=11.5, handletextpad=0.3)
+    ax.set(xlabel=r"mean $\hat{y}$ of the rows", ylabel="counted share of signal", xlim=(0, 1), ylim=(0, 1))
+    style.save(fig, "viz_p14_calibration")
+
+
+# ---- slide 29: 30 columns ---------------------------------------------------------------------
 
 def _products():
     """Row 100000's 30 products (weight × rescaled input), largest first,
@@ -550,14 +563,14 @@ def _products():
     style.save(fig, "viz_p14_products")
 
 
-# ---- slide 30: `Weight` --------------------------------------------------------------------------
+# ---- slide 31: `Weight` --------------------------------------------------------------------------
 
 def _weight():
     """`Weight` of all 818 238 rows on a logarithmic axis, the rows of each
     label per tenth of a decade; nothing between 0.0057 and 0.0195, the cut
     at 0.01 in the gap."""
     table = num("atlas_kaggleset_table")["all"]
-    s, b = WEIGHT_BINS["s"], WEIGHT_BINS["b"]
+    s, b = ({int(k): n for k, n in num("weight_bins")[lab].items()} for lab in ("signal", "background"))
     assert sum(s.values()) == table["signal"] and sum(b.values()) == table["background"]
     sig_vals = num("atlas_weight_signal_values")
     assert sorted({math.floor(math.log10(w) * 10 + 1e-12) for w in sig_vals}) == sorted(s)
@@ -578,10 +591,10 @@ def _weight():
     ax.axvspan(lo, hi, color=style.FG, alpha=0.06, lw=0, zorder=0)
     ax.plot([0.01, 0.01], [0, 1.6e5], color=style.FG, lw=1.3, ls="--", zorder=4)
     ax.text(0.0094, 1.5e5, "0.01", color=style.FG, fontsize=TXT, ha="right", va="top")
-    ax.text(0.024, 0.78e5, f"nothing between\n{lo:.4f} and {hi:.4f}",
+    ax.text(0.024, 0.66e5, f"nothing between\n{lo:.4f} and {hi:.4f}",
             color=style.FG2, fontsize=11.5, ha="left", va="center", linespacing=1.2)
     ax.set_xscale("log")
-    ax.legend(loc="upper right", fontsize=11.5, handlelength=1.4)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.455, 1.02), fontsize=11.5, handlelength=1.4)
     ax.yaxis.set_major_formatter(style.ThousandsFormatter())
     ax.set_yticks([0, 50000, 100000, 150000])
     ax.set(xlabel="Weight (logarithmic axis)", ylabel="rows", xlim=(1e-4, 10), ylim=(0, 1.6e5))
@@ -592,35 +605,38 @@ def _weight():
 
 def _pair_score():
     """The score of a pair as multiply-and-add: "of" asks with (3, 0);
-    "piece" holds (1, 0), score 3; "a" and "of" hold (0, 1), score 0.
+    "piece" holds (1, 0), score 3; "a" and "of" hold (0, 0), score 0.
     Under it the shares of the next word: "of" alone against the weighted
     mean of the three rows (the 0.94 -> 0.13)."""
-    asks, hold = (3, 0), {"piece": (1, 0), "a": (0, 1), "of": (0, 1)}
+    ctx = ATT["contexts"]["piece"]
+    text = ctx["text"]
+    asks, hold = tuple(ctx["ask"]), {w: tuple(h) for w, h in zip(text, ctx["hold"])}
+    assert asks == (3, 0) and hold == {"a": (0, 0), "piece": (1, 0), "of": (0, 0)}
     scores = {w: asks[0] * h[0] + asks[1] * h[1] for w, h in hold.items()}
-    assert scores == ATT["scores"]
-    e = {w: math.exp(s) for w, s in scores.items()}
+    assert [scores[w] for w in text] == ctx["scores"]
+    e = {w: math.exp(v) for w, v in scores.items()}
     total = sum(e.values())
     assert abs(total - ATT["total"]) < 1e-6
     weights = {w: v / total for w, v in e.items()}
-    for w in weights:
-        assert abs(weights[w] - ATT["weights"][w]) < 1e-8
+    assert np.allclose([weights[w] for w in text], ctx["weights"], atol=1e-8)
     words = ATT["words"]
-    shares = {w: np.array(c, float) / sum(c) for w, c in ATT["counts"].items()}
-    mean = sum(weights[w] * shares[w] for w in weights)
-    assert np.allclose(mean, ATT["weighted_mean"], atol=1e-7)
-    assert np.allclose(shares["of"], ATT["shares"]["of"], atol=1e-7)
+    shares = {w: np.array(c, float) / sum(c) for w, c in zip(text, ctx["counts"])}
+    mean = sum(weights[w] * shares[w] for w in text)
+    assert np.allclose(mean, ctx["weighted_mean"], atol=1e-7)
 
     fig, (a1, a2) = plt.subplots(2, 1, figsize=SIDE, gridspec_kw=dict(height_ratios=[1.0, 1.05]))
     arrow = dict(arrowstyle="-|>", shrinkA=0, shrinkB=0, mutation_scale=14)
     a1.annotate("", xy=asks, xytext=(0, 0), arrowprops=dict(color=FUNC, lw=5.0, alpha=0.55, **arrow))
     a1.annotate("", xy=hold["piece"], xytext=(0, 0), arrowprops=dict(color=READ, lw=2.0, **arrow))
-    a1.annotate("", xy=hold["a"], xytext=(0, 0), arrowprops=dict(color=style.FG2, lw=2.0, **arrow))
+    a1.plot(*hold["a"], "o", ms=8, color=style.FG2, zorder=5)
     a1.text(3.0, 0.16, "“of” asks:\n(3, 0)", color=FUNC, fontsize=TXT, ha="center",
             va="bottom", linespacing=1.25)
     a1.text(1.0, 0.16, f"“piece” holds (1, 0):\n3 × 1 + 0 × 0 = {scores['piece']}", color=READ,
             fontsize=TXT, ha="center", va="bottom", linespacing=1.25)
-    a1.text(0.12, 1.0, f"“a”, “of” hold (0, 1):  3 × 0 + 0 × 1 = {scores['a']}", color=style.FG2,
-            fontsize=TXT, ha="left", va="center")
+    a1.annotate(f"“a”, “of” hold (0, 0):  3 × 0 + 0 × 0 = {scores['a']}", xy=(0, 0), xytext=(0.12, 1.0),
+                textcoords="data", color=style.FG2, fontsize=TXT, ha="left", va="center",
+                arrowprops=dict(arrowstyle="-", color=style.FG2, lw=0.8, shrinkA=2, shrinkB=6,
+                                relpos=(0.0, 0.0)))
     a1.set(xlim=(-0.15, 3.55), ylim=(-0.12, 1.25))
     a1.set_xticks([0, 1, 2, 3])
     a1.set_yticks([0, 1])
@@ -638,23 +654,23 @@ def _pair_score():
                 va="bottom")
     a2.set_xticks(x, words)
     a2.legend(loc="upper right", fontsize=11, handlelength=1.2)
-    a2.set(ylabel="share", ylim=(0, 1.28), xlim=(-0.6, 3.6))
+    a2.set(ylabel="share", ylim=(0, 1.28), xlim=(-0.6, 4.6))
     a2.set_yticks([0, 0.5, 1])
     style.panel_label(a2, "next word after “a piece of”")
     style.save(fig, "viz_p14_pair_score")
 
 
-# ---- slide 51: parameters ------------------------------------------------------------------------
+# ---- slide 52: parameters ------------------------------------------------------------------------
 
 def _sizes():
     """The number of trained numbers on a logarithmic axis: one neuron on
-    two columns (3), on 30 columns (31), the counted word pairs (15 317),
+    two columns (3), on 30 columns (31), the counted word pairs (15 303),
     GPT-2 (1.5 × 10^9), GPT-3 (1.75 × 10^11)."""
     two = len(num("train2_weights_rounded"))
     thirty = len(num("n30_weights")) + 1
     pairs = num("candle_distinct_pairs")
     gpt2, gpt3 = num("pub_gpt2_parameters"), num("pub_gpt3_parameters")
-    assert (two, thirty, pairs, gpt2, gpt3) == (3, 31, 15317, 1.5e9, 1.75e11)
+    assert (two, thirty, pairs, gpt2, gpt3) == (3, 31, 15303, 1.5e9, 1.75e11)
     rows = [("one neuron, two columns", two, "3"), ("one neuron, 30 columns", thirty, "31"),
             ("counted word pairs", pairs, style.thousands(pairs)),
             ("GPT-2", gpt2, r"1.5 × $10^{9}$"), ("GPT-3", gpt3, r"1.75 × $10^{11}$")]
@@ -672,21 +688,22 @@ def _sizes():
     style.save(fig, "viz_p14_sizes")
 
 
-# ---- slide 55: the answer ------------------------------------------------------------------------
+# ---- slide 56: the answer ------------------------------------------------------------------------
 
 def _answer():
     """Every rule of the deck on the same 100 000 test rows: 66.0, 69.7,
-    71.7, 75.1, 95.1, 100.0%. The two that use `Weight` in --warn."""
+    72.3, 71.7, 75.1, 95.1, 100.0%. The two that use `Weight` in --warn."""
     rows = num("test_rows")
     cut30 = num("test_cut30_counts")
     assert cut30["signal_kept"] + cut30["background_rejected"] == cut30["right"]
     rules = [("always background", num("test_baseline_background_right"), style.DIM),
              ("one cut, x₁ < 30 GeV", cut30["right"], style.FG),
-             ("one neuron, two columns", num("train2_counts_test")["right"], style.FG),
-             ("one neuron, 30 columns", num("n30_test")["0.5"]["right"], style.FG),
+             ("two columns, by hand", num("hand_counts_test")["right"], style.FG),
+             ("two columns, trained", num("train2_counts_test")["right"], style.FG),
+             ("30 columns, trained", num("n30_test")["0.5"]["right"], style.FG),
              ("the same + Weight", num("n31_test")["0.5"]["right"], style.WARN),
              ("one cut on Weight", num("best_single_cut_31_test_right"), style.WARN)]
-    assert [r[1] for r in rules] == [65975, 69732, 71727, 75058, 95091, 100000]
+    assert [r[1] for r in rules] == [65975, 69732, 72302, 71727, 75058, 95091, 100000]
     assert num("leave_one_out_best_single_cut")["Weight"]["test_right"] == 69733
     fig, ax = plt.subplots(figsize=SIDE)
     _rows_bars(ax, [r[0] for r in rules], [r[1] for r in rules], [r[2] for r in rules],
@@ -697,7 +714,7 @@ def _answer():
     style.save(fig, "viz_p14_answer")
 
 
-# ---- For the Curious: the window, the calibration -------------------------------------------------
+# ---- For the Curious: the window, the bend -------------------------------------------------
 
 def _binned(ax, bins, *, key_share="share", lo_at, hi_at, pm=None, color=style.FG):
     """Shares per bin: a point with a horizontal bar over each closed bin,
@@ -740,37 +757,28 @@ def _window():
     style.save(fig, "viz_p14_window")
 
 
-def _calibration():
-    """The trained two-column neuron: the counted share of signal per unit
-    of u with its ±, beside the sigmoid. From -3 to 1 they differ by at
-    most 0.044; from 1 to 2 the sigmoid says 0.82, the rows 0.64."""
-    bins = num("train2_calibration")
-    for r in bins:
-        if r["sigmoid_mid"] is not None:
-            _same(float(sigmoid((r["from"] + r["to"]) / 2)), "train2_calibration",
-                  pick=lambda v, r=r: r["sigmoid_mid"], tol=1e-7)
-    inner = [r for r in bins if r["from"] is not None and r["to"] is not None and -3 <= r["from"] < 1]
-    _same(sum(r["rows"] for r in inner), "train2_calibration_rows_m3_to_1")
-    _same(max(abs(r["share"] - r["sigmoid_mid"]) for r in inner),
-          "train2_calibration_maxdiff_m3_to_1", tol=1e-7)
-    assert sum(r["rows"] for r in bins) == num("train_rows")
-    u = np.linspace(-4.2, 3.2, 300)
-    fig, ax = plt.subplots(figsize=ex.WIDE)
-    ax.axvspan(-3, 1, color=style.FG, alpha=0.05, lw=0, zorder=0)
-    ax.plot(u, sigmoid(u), color=FUNC, lw=2.0, zorder=2, label="sigmoid($u$)")
-    _binned(ax, bins, lo_at=-4.1, hi_at=3.1, pm=[r["pm"] for r in bins])
-    ax.plot([], [], "o", ms=5.5, color=style.FG, label="counted share (its ± is smaller than the dot)")
-    one = next(r for r in bins if r["from"] == 1)
-    ax.annotate(f"1 to 2: rows {one['share']:.2f}, sigmoid {one['sigmoid_mid']:.2f}",
-                xy=(1.5, one["share"]), xytext=(1.5, 0.36), textcoords="data", color=style.FG,
-                fontsize=TXT, ha="center", va="top",
-                arrowprops=dict(arrowstyle="-", color=style.FG, lw=0.8, shrinkA=2, shrinkB=6))
-    ax.text(-1.0, 0.03, f"−3 to 1: {style.thousands(sum(r['rows'] for r in inner))} rows",
-            color=style.FG2, fontsize=TXT, ha="center", va="bottom")
-    ax.legend(loc="upper left", fontsize=11.5, handlelength=1.5)
-    ax.set(xlabel="score $u$ of the trained neuron", ylabel="share of signal",
-           xlim=(-4.2, 3.2), ylim=(0, 1.02))
-    style.save(fig, "viz_p14_calibration")
+def _bend():
+    """Why one line fails at the ends: the counted share of signal with its
+    ± and the trained neuron's mean ŷ, per range of the tau momentum (left)
+    and of the transverse mass (right); training rows. The range open at the
+    top is drawn at a place of its own, labelled."""
+    panels = (("train2_share_by_x2", X2, 170, "above 150", (20, 185), [20, 60, 100, 140]),
+              ("train2_share_by_x1", X1, 215, "above 200", (0, 232), [0, 50, 100, 150]))
+    fig, axes = plt.subplots(1, 2, figsize=ex.WIDE, sharey=True)
+    for ax, (key, label, open_at, open_text, xlim, ticks) in zip(axes, panels):
+        rows = num(key)
+        assert sum(r["rows"] for r in rows) == num("train_rows")
+        mid = [open_at if r["to"] is None else (r["from"] + r["to"]) / 2 for r in rows]
+        ax.plot(mid, [r["mean_yhat"] for r in rows], "o-", ms=4.5, lw=1.6, color=FUNC, zorder=3,
+                label=r"the neuron's mean $\hat{y}$")
+        ax.errorbar(mid, [r["share"] for r in rows], yerr=[r["pm"] for r in rows], fmt="o", ms=5.5,
+                    color=style.FG, elinewidth=1.0, capsize=0, zorder=4, label="counted share")
+        ax.set(xlabel=label, xlim=xlim, ylim=(0, 1.0))
+        ax.set_xticks(ticks + [open_at], [str(t) for t in ticks] + [open_text])
+        ax.minorticks_off()
+    axes[0].set_ylabel("share of signal")
+    axes[0].legend(loc="upper left", fontsize=11.5, handlelength=1.4)
+    style.save(fig, "viz_p14_bend")
 
 
 FIGURES = {
@@ -785,11 +793,12 @@ FIGURES = {
     "viz_p14_loss": _loss,
     "viz_p14_step_loss": _step_loss,
     "viz_p14_training": _training,
+    "viz_p14_calibration": _calibration,
     "viz_p14_products": _products,
     "viz_p14_weight": _weight,
     "viz_p14_pair_score": _pair_score,
     "viz_p14_sizes": _sizes,
     "viz_p14_answer": _answer,
     "viz_p14_window": _window,
-    "viz_p14_calibration": _calibration,
+    "viz_p14_bend": _bend,
 }

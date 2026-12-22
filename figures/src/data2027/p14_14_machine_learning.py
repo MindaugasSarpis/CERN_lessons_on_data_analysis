@@ -16,15 +16,22 @@ against the SHA-256 recorded below before any number is computed):
 Outputs (lectures/content/data2027/):
 
   p14.json             name -> {value, unit, how[, source, quote]}
-  p14_scores.json      cumulative counts for ThresholdCounts (sets mt, neuron30, neuron30_weight)
-  p14_points.csv       2000 training rows for the PerceptronPlayground drawing (MeV integers)
-  p14_text.json        the NextWordCounts passage, the vocabulary and every counted pair
-  p14_attention.json   the three rows of "a piece of ___" and their weighted mean
+  p14_scores.json      cumulative counts for ThresholdCounts (sets mt, neuron30, neuron30_weight);
+                       neuron30 also in recorded collisions (KaggleWeight); per set the axis, the
+                       histogram's bin and the cuts of the slides
+  p14_points.csv       2000 training rows for the static figure of the points (MeV integers)
+  p14_points.json      PerceptronPlayground: the same 2000 rows to draw, all 250 000 training rows
+                       packed for the exact count, the sliders' ranges and the presets
+  p14_text.json        the NextWordCounts passage, the vocabulary and every counted pair; the
+                       generated lines and the twenty-word draws of SoftmaxTemperature
+  p14_attention.json   the contexts "a piece of ___" and "of the carbonic ___": rows, lists, weights,
+                       weighted means, and the mean loss against the score
 
 Deterministic: fixed seeds, sorted keys, floats rounded to 8 significant digits.
 """
 from __future__ import annotations
 
+import base64
 import collections
 import gzip
 import hashlib
@@ -158,6 +165,33 @@ def sigmoid(u):
     return 1.0 / (1.0 + np.exp(-u))
 
 
+def mulberry32(seed: int):
+    """The generator of lectures/content/components/demo/rng.js, bit for bit: the demos draw with it,
+    so a line or a tally written here is the one the slide shows."""
+    M = 0xFFFFFFFF
+    a = seed & M
+    def imul(x, y_):
+        return (x * y_) & M
+    def nxt():
+        nonlocal a
+        a = (a + 0x6D2B79F5) & M
+        t = imul(a ^ (a >> 15), 1 | a)
+        t = ((t + imul(t ^ (t >> 7), 61 | t)) & M) ^ t
+        return ((t ^ (t >> 14)) & M) / 4294967296
+    return nxt
+
+
+def draw_index(weights, r):
+    """The first index whose running sum of the weights passes r x total (r in [0, 1)); as the demos draw."""
+    x = r * sum(weights)
+    run = 0
+    for k, w_ in enumerate(weights):
+        run += w_
+        if x < run:
+            return k
+    return len(weights) - 1
+
+
 def counts(pred, y):
     """Four counts with signal = 1: kept (TP), lost (FN), false alarms (FP), rejected (TN)."""
     pred = np.asarray(pred, bool)
@@ -262,6 +296,11 @@ def part_atlas():
     put("atlas_signal_share_of_rows", y_all.mean(), "share", "signal's share of the rows")
     put("atlas_weight_below_0p01", {"signal": int((w[y_all] < 0.01).sum()), "background": int((w[~y_all] < 0.01).sum())},
         "rows", "rows with Weight < 0.01, by label (all 818 238 rows)")
+    def tenth_decades(v):
+        k, c = np.unique(np.floor(np.log10(v) * 10 + 1e-12).astype(int), return_counts=True)
+        return {str(int(a)): int(b) for a, b in zip(k, c)}
+    put("weight_bins", {"signal": tenth_decades(w[y_all]), "background": tenth_decades(w[~y_all])}, "rows",
+        "rows per tenth of a decade of Weight, all rows: bin k holds 10^(k/10) <= Weight < 10^((k+1)/10); empty bins left out")
 
     # ---------------------------------------------------- training rows
     tr = df[ks == "t"].reset_index(drop=True)
@@ -348,7 +387,11 @@ def part_atlas():
     mt_steps = 3001
     scores = {"mt": {"unit": "GeV", "direction": "signal below", "step": 0.1, "start": 0.0,
                      "rule": "kept = x1 < cut", "rows": len(y), "signal": ns, "background": nb,
-                     "signal_kept": kept_s[:mt_steps].tolist(), "background_kept": kept_b[:mt_steps].tolist()}}
+                     "signal_kept": kept_s[:mt_steps].tolist(), "background_kept": kept_b[:mt_steps].tolist(),
+                     # what ThresholdCounts draws with: the axis (the kit's symbol markup), the part of it shown,
+                     # the histogram's bin and the pointer's step in steps of the cut, the cuts of the slides
+                     "axis": "transverse mass *x*_1 (GeV)", "rows_name": "training rows", "shown": [0.0, 150.0],
+                     "bin_steps": 50, "drag_steps": 10, "digits": 1, "stops": [20.0, 28.4, 30.0, 40.0, 60.0]}}
 
     # best single cut over every column (both directions), training rows
     def best_cut(col_tr, yy):
@@ -446,6 +489,19 @@ def part_atlas():
     put("first8_min_loss", ls.min(), "", "that lowest mean loss")
     put("first8_strip", [[float(a), "s" if t else "b"] for a, t in sorted(zip(x8, y8))], "GeV", "x1 and label, sorted by x1")
 
+    # the mean step over the eight rows, from the cut at 30 GeV
+    miss8 = y8 - sigmoid(-0.03 * x8 + 0.9)
+    x28 = x2[:8]
+    put("mean_step_first8", {
+        "rows": [{"EventId": int(e), "label": "s" if t else "b", "x1": a, "x2": c, "yhat": t - m, "miss": m,
+                  "miss_x1": m * a, "miss_x2": m * c}
+                 for e, t, a, c, m in zip(tr["EventId"][:8], y8, x8, x28, miss8)],
+        "mean_miss_x1": (miss8 * x8).mean(), "mean_miss_x2": (miss8 * x28).mean(), "mean_miss": miss8.mean(),
+        "sum_miss_x1": (miss8 * x8).sum(), "eta": 1e-4,
+        "w1_new": -0.03 + 1e-4 * (miss8 * x8).mean(), "w2_new": 1e-4 * (miss8 * x28).mean(),
+        "b_new": 0.9 + 1e-4 * miss8.mean()}, "",
+        "miss y - yhat and miss x input on the first eight rows at w1 = -0.03, w2 = 0, b = 0.9; the mean step with eta = 0.0001")
+
     # the cut as a score
     put("cutscore_right_exact", int((((-30 * x1m + 900000) > 0) == (y == 1)).sum()), "rows", "u = -0.03 x1 + 0.9 > 0, exact")
     put("cutscore_right_float", int((((-0.03 * x1 + 0.9) > 0) == (y == 1)).sum()), "rows", "the same in float64")
@@ -456,6 +512,7 @@ def part_atlas():
     ch = counts(hand, y == 1)
     put("hand_counts_train", ch, "rows", "w1 = -0.03, w2 = 0.04, b = -0.9, signal if u > 0, exact")
     put("hand_share_train", ch["right"] / len(y), "share", "")
+    put("hand_counts_test", counts((-30 * x1tm + 40 * x2tm - 900000) > 0, yt == 1), "rows", "the same on the test rows, exact")
     put("hand_mean_loss", mean_loss(sigmoid(-0.03 * x1 + 0.04 * x2 - 0.9), y), "", "mean loss, training rows")
     ids = tr["EventId"].to_numpy()
     rows3 = {}
@@ -503,8 +560,11 @@ def part_atlas():
     put("line_update_row100000", {"miss": 0.5, "miss_sq": m0, "miss_sq_a_nudged": m1, "slope_nudge": (m1 - m0) / 1e-4,
                                   "minus_2_miss_x1": -2 * 0.5 * xa}, "", "a line a x1 + b at a = 0, b = 0.5 on row 100000")
 
-    # train one neuron on two columns: /100, eta = 1, the mean step over all rows
-    X2 = np.column_stack([x1 / 100, x2 / 100])
+    # train one neuron on two columns, each rescaled to mean 0 and spread 1 (training mean and s, ddof 1),
+    # eta = 0.5, the mean step over all rows: the same recipe as the 30 columns below
+    X2g = np.column_stack([x1, x2])
+    mu2, sd2 = X2g.mean(0), X2g.std(0, ddof=1)
+    X2 = (X2g - mu2) / sd2
     def train(X, yy, eta, passes, record, w0=None, b0=0.0):
         w = np.zeros(X.shape[1]) if w0 is None else np.array(w0, float)
         b = float(b0)
@@ -516,7 +576,7 @@ def part_atlas():
             l_ = mean_loss(yh, yy)
             if p_ in record:
                 hist_[p_] = l_
-            if prev is not None and l_ > prev + 1e-15:
+            if prev is not None and l_ > prev + 1e-12:
                 rising.append(p_)
             prev = l_
             if p_ == passes:
@@ -525,13 +585,19 @@ def part_atlas():
             w = w + eta * (X.T @ g) / len(yy)
             b = b + eta * g.mean()
         return w, b, hist_, rising
-    w2c, b2c, h2c, r2c = train(X2, y, 1.0, 3000, {0, 1, 2, 10, 100, 1000, 3000})
-    put("train2_loss_by_pass", {str(k): v for k, v in h2c.items()}, "", "mean loss after k passes (x/100, eta 1, full batch)")
-    put("train2_loss_rises_at", r2c[:5], "passes", "passes where the loss rose (empty = falls every pass)")
-    w1k, b1k, _, _ = train(X2, y, 1.0, 1000, set())
-    put("train2_weights_per_gev_1000", [w1k[0] / 100, w1k[1] / 100, b1k], "1/GeV, 1/GeV, 1", "after 1000 passes")
-    put("train2_weights_per_gev_3000", [w2c[0] / 100, w2c[1] / 100, b2c], "1/GeV, 1/GeV, 1", "after 3000 passes")
-    rw = [round(w2c[0] / 100, 4), round(w2c[1] / 100, 4), round(b2c, 3)]
+    w2c, b2c, h2c, r2c = train(X2, y, 0.5, 3000, {0, 1, 2, 5, 10, 20, 50, 100, 1000, 3000})
+    put("train2_loss_by_pass", {str(k): v for k, v in h2c.items()}, "",
+        "mean loss after k passes (columns rescaled to mean 0 and spread 1, eta 0.5, full batch)")
+    put("train2_loss_rises_at", r2c[:5], "passes", "passes where the loss rose by more than 1e-12 (empty = never)")
+    def per_gev(w_, b_):
+        return [w_[0] / sd2[0], w_[1] / sd2[1], b_ - float((w_ * mu2 / sd2).sum())]
+    w1k, b1k, _, _ = train(X2, y, 0.5, 1000, set())
+    put("train2_weights_rescaled", [w2c[0], w2c[1], b2c], "per s, per s, 1", "after 3000 passes, on the rescaled columns")
+    put("train2_weights_per_gev_1000", per_gev(w1k, b1k), "1/GeV, 1/GeV, 1", "after 1000 passes")
+    w2g = per_gev(w2c, b2c)
+    put("train2_weights_per_gev_3000", w2g, "1/GeV, 1/GeV, 1", "after 3000 passes: w / s, and b - sum of w x mean / s")
+    put("train2_row100000_rescaled", X2[0].tolist(), "", "(51.655 - mean) / s and (32.638 - mean) / s")
+    rw = [round(w2g[0], 4), round(w2g[1], 4), round(w2g[2], 3)]
     put("train2_weights_rounded", rw, "", "w1, w2 to 4 decimals, b to 3")
     num = (int(round(rw[0] * 1e7)), int(round(rw[1] * 1e7)), int(round(rw[2] * 1e7)))
     pred_tr2 = (num[0] * x1m + num[1] * x2m + num[2] * 1000) > 0  # numerator in units of 1e-10
@@ -546,24 +612,41 @@ def part_atlas():
     Xg = np.column_stack([x1, x2])
     _, _, hg, _ = train(Xg, y, 1e-4, 20000, {0, 20000}, w0=[-0.03, 0.0], b0=0.9)
     put("train_gev_loss", {str(k): v for k, v in hg.items()}, "", "in GeV, eta 0.0001, from -0.03, 0, 0.9: mean loss at pass 0 and 20 000")
-    # calibration of the trained u (rounded weights)
+    # calibration of the trained u (rounded weights): counted share of signal beside the rows' mean yhat
     ut = rw[0] * x1 + rw[1] * x2 + rw[2]
-    cal = []
-    for lo, hi in [(-np.inf, -3), (-3, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, np.inf)]:
-        m = (ut >= lo) & (ut < hi)
-        n_ = int(m.sum())
-        if n_ == 0:
-            continue
-        sh = float(y[m].mean())
-        mid = (lo + hi) / 2 if math.isfinite(lo) and math.isfinite(hi) else None
-        cal.append({"from": lo if math.isfinite(lo) else None, "to": hi if math.isfinite(hi) else None, "rows": n_,
-                    "share": sh, "pm": math.sqrt(y[m].sum()) / n_ * math.sqrt(1 - sh),
-                    "sigmoid_mid": float(sigmoid(mid)) if mid is not None else None})
-    put("train2_calibration", cal, "", "share of signal per unit of the trained u (rounded weights), beside sigmoid at the bin's middle")
+    uh = -0.03 * x1 + 0.04 * x2 - 0.9
+    def bin_of(u_, m):
+        n_ = int(m.sum()); sh = float(y[m].mean())
+        return {"rows": n_, "share": sh, "pm": math.sqrt(y[m].sum()) / n_ * math.sqrt(1 - sh),
+                "mean_yhat": float(sigmoid(u_[m]).mean())}
+    def calibrate(u_):
+        return [{"from": lo if math.isfinite(lo) else None, "to": hi if math.isfinite(hi) else None,
+                 **bin_of(u_, (u_ >= lo) & (u_ < hi))}
+                for lo, hi in [(-np.inf, -3), (-3, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, np.inf)]]
+    cal = calibrate(ut)
+    put("train2_calibration", cal, "", "share of signal per unit of the trained u (rounded weights), beside the mean yhat of the same rows")
+    put("hand_calibration", calibrate(uh), "", "the same for w1 = -0.03, w2 = 0.04, b = -0.9")
+    put("u_above_1", {"hand": bin_of(uh, uh > 1), "trained": bin_of(ut, ut > 1)}, "",
+        "training rows with u > 1: how many, their share of signal, their mean yhat")
+    hi = uh > 1
+    lh, lt = (-np.log(np.where(y == 1, sigmoid(v), 1 - sigmoid(v))) for v in (uh, ut))
+    put("hand_u_above_1_loss", {"hand": float(lh[hi].mean()), "trained": float(lt[hi].mean()),
+                                "sum_change_there": float((lt - lh)[hi].sum()), "sum_change_all": float((lt - lh).sum())}, "",
+        "mean loss of the rows with hand-set u > 1 under both sets of weights, and the change of the summed loss there and over all rows")
     inside = [c for c in cal if c["from"] is not None and c["to"] is not None and c["from"] >= -3 and c["to"] <= 1]
     put("train2_calibration_rows_m3_to_1", sum(c["rows"] for c in inside), "rows", "rows with -3 <= u < 1")
-    put("train2_calibration_maxdiff_m3_to_1", max(abs(c["share"] - c["sigmoid_mid"]) for c in inside), "share",
-        "largest |counted share - sigmoid(middle)| for -3 <= u < 1")
+    put("train2_calibration_maxdiff_m3_to_1", max(abs(c["share"] - c["mean_yhat"]) for c in inside), "share",
+        "largest |counted share - mean yhat| for -3 <= u < 1")
+    def by_range(col, bounds):
+        out_ = []
+        for lo, hi in bounds:
+            m = (col >= lo) & ((col < hi) if hi is not None else True)
+            out_.append({"from": lo, "to": hi, **bin_of(ut, m)})
+        return out_
+    put("train2_share_by_x2", by_range(x2, [(20, 30), (30, 40), (40, 50), (50, 60), (60, 80), (80, 100), (100, 150), (150, None)]),
+        "share", "tau momentum (GeV): counted share of signal and the trained neuron's mean yhat, training rows")
+    put("train2_share_by_x1", by_range(x1, [(10 * k, 10 * k + 10) for k in range(15)] + [(150, 200), (200, None)]),
+        "share", "transverse mass (GeV): the same")
     # 45 pairs of the ten unmarked columns
     unmarked = [c for c in feats if c not in marked]
     put("unmarked_columns", unmarked, "", "columns with a value on every row")
@@ -615,6 +698,43 @@ def part_atlas():
     put("n30_kept_by_kaggleweight", {"signal": kwte[keep & (yt == 1)].sum(), "background": kwte[keep & (yt == 0)].sum(),
                                      "purity": kwte[keep & (yt == 1)].sum() / kwte[keep].sum()},
         "collisions", "the same summed by KaggleWeight")
+    # the kept rows as recorded collisions (KaggleWeight: Weight scaled so that the 100 000 test rows alone
+    # stand for all 692 and 411 000), and N_sig / sqrt(N_bkg)
+    put("test_kaggleweight_over_weight", {"signal": float(np.median((kwte / wte)[yt == 1])),
+                                          "background": float(np.median((kwte / wte)[yt == 0]))}, "",
+        "KaggleWeight / Weight on the test rows, one constant per label")
+    def collisions(keep_):
+        s_, b_ = kwte[keep_ & (yt == 1)].sum(), kwte[keep_ & (yt == 0)].sum()
+        return {"rows": int(keep_.sum()), "signal_share_of_rows": float(yt[keep_].mean()), "n_sig": s_, "n_bkg": b_,
+                "signal_share": s_ / (s_ + b_), "sqrt_n_bkg": math.sqrt(b_), "ratio": s_ / math.sqrt(b_),
+                "n_bkg_simulation_pm": math.sqrt((kwte[keep_ & (yt == 0)] ** 2).sum())}
+    put("kept_as_collisions", {"all": collisions(np.ones(len(yt), bool)), "cut30": collisions(x1tm < 30000),
+                               "neuron30": collisions(keep)}, "collisions",
+        "test rows kept by three rules, summed by KaggleWeight; ratio = N_sig / sqrt(N_bkg); n_bkg_simulation_pm = "
+        "sqrt(sum of the squared weights), the scatter of the simulated background sum itself")
+    best_r = max(((collisions(yh30 > c)["ratio"], -c) for c in np.round(np.arange(0, 96) / 100, 2)))
+    cb = float(-best_r[1])
+    put("n30_best_ratio_cut", {"cut": cb, "ratio": best_r[0], "right": counts(yh30 > cb, yt == 1)["right"]}, "",
+        "the cut on yhat (0.01 steps) with the largest N_sig / sqrt(N_bkg), and the test rows right there",
+        shares=_clean(shares(counts(yh30 > cb, yt == 1))))
+
+    # -999.0 taken as a number, replaced by the column mean, and with columns that say "marked"
+    mk, mkt = Xtr == -999.0, Xte == -999.0
+    means = np.array([Xtr[~mk[:, j], j].mean() for j in range(30)])
+    kinds = [feats.index(c) for c in ("DER_mass_MMC", "PRI_jet_leading_pt", "DER_mass_jet_jet")]
+    ok_num = (yh30 > 0.5) == (yt == 1)
+    def marked_fit(A, At):
+        m_, s_ = A.mean(0), A.std(0, ddof=1)
+        w_, b_, _, _ = train((A - m_) / s_, y, 0.5, 3000, set())
+        ok = (((At - m_) / s_ @ w_ + b_) > 0) == (yt == 1)
+        return {"test_right": int(ok.sum()), "won": int((ok & ~ok_num).sum()), "lost": int((~ok & ok_num).sum())}
+    fill, fillt = np.where(mk, means, Xtr), np.where(mkt, means, Xte)
+    put("n30_marks", {"number": int(ok_num.sum()), "mean": marked_fit(fill, fillt),
+                      "mean_and_marked": marked_fit(np.hstack([fill, mk[:, kinds]]), np.hstack([fillt, mkt[:, kinds]]))}, "rows",
+        "test rows right (3000 passes, eta 0.5): -999.0 as a number; replaced by the column's training mean; the same with "
+        "three added 0/1 columns (no DER_mass_MMC, no leading jet, no second jet); won, lost = rows that change side")
+    put("n30_test_right_pm", math.sqrt(75058) * math.sqrt(1 - 0.75058), "rows", "sqrt(n) x sqrt(1 - share) for 75 058 of 100 000")
+
     # with Weight as a 31st column
     Xtr31 = tr[cols31].to_numpy(float); Xte31 = te[cols31].to_numpy(float)
     mu31, sd31 = Xtr31.mean(0), Xtr31.std(0, ddof=1)
@@ -636,9 +756,15 @@ def part_atlas():
     edges01 = np.round(np.arange(0, 101) / 100, 2)
     for nm, yh_ in [("neuron30", yh30), ("neuron30_weight", yh31)]:
         scores[nm] = {"unit": "", "direction": "signal above", "step": 0.01, "start": 0.0, "rule": "kept = yhat > cut",
+                      "axis": "*y~* of the neuron", "rows_name": "test rows", "shown": [0.0, 1.0],
+                      "bin_steps": 5, "drag_steps": 1, "digits": 2, "stops": [0.3, 0.41, 0.5, 0.7],
                       "rows": len(yt), "signal": int(yt.sum()), "background": int((yt == 0).sum()),
                       "signal_kept": [int(((yh_ > c) & (yt == 1)).sum()) for c in edges01],
                       "background_kept": [int(((yh_ > c) & (yt == 0)).sum()) for c in edges01]}
+    # for neuron30 only: a recorded collision has no Weight, so the other set has no such count
+    scores["neuron30"]["signal_collisions"] = [round(float(kwte[(yh30 > c) & (yt == 1)].sum()), 3) for c in edges01]
+    scores["neuron30"]["background_collisions"] = [round(float(kwte[(yh30 > c) & (yt == 0)].sum()), 3) for c in edges01]
+    scores["neuron30"]["collisions_rule"] = "sums of KaggleWeight over the kept test rows; N_sig / sqrt(N_bkg)"
 
     # DER_mass_MMC: shares per bin on training rows with a value; one cut; the window
     m_tr = tr["DER_mass_MMC"].to_numpy(); mm = np.rint(m_tr * 1000).astype(np.int64)
@@ -676,8 +802,69 @@ def part_atlas():
     pick = np.sort(np.r_[np.random.default_rng(14).choice(others_idx, 1999, replace=False), 7])
     pts = pd.DataFrame({"EventId": ids[pick], "x1_MeV": x1m[pick], "x2_MeV": x2m[pick], "signal": y[pick]})
 
+    # PerceptronPlayground: every training row, for a count that is exact. Rows sorted by x1, then x2; x1 as the
+    # gap to the row before (LEB128: seven bits a byte, low bits first, the eighth bit says "more"), x2 as three
+    # bytes (low first), the labels as bits (low first); each base64.
+    order_ = np.lexsort((x2m, x1m))
+    gaps = np.diff(np.r_[0, x1m[order_]])
+    assert gaps.min() >= 0 and x2m.min() >= 0 and x2m.max() < 2 ** 24
+    vb = bytearray()
+    for g_ in gaps.tolist():
+        while g_ >= 0x80:
+            vb.append((g_ & 0x7F) | 0x80); g_ >>= 7
+        vb.append(g_)
+    x2b = x2m[order_].astype("<u4").tobytes()
+    x2b = bytes(b_ for k_, b_ in enumerate(x2b) if k_ % 4 != 3)
+    lab = np.packbits(y[order_].astype(np.uint8), bitorder="little").tobytes()
+    b64 = lambda raw_: base64.b64encode(bytes(raw_)).decode("ascii")
+    def rows_right(a_, b_, c_):
+        """w1, w2 in units of 0.0001 per GeV, b in units of 0.001: signal if u > 0, exact in integers."""
+        return int((((a_ * x1m + b_ * x2m + c_ * 10000) > 0) == (y == 1)).sum())
+    def preset(id_, label, w1_, w2_, b_):
+        return {"id": id_, "label": label, "w1": w1_ / 10000, "w2": w2_ / 10000, "b": b_ / 1000,
+                "right": rows_right(w1_, w2_, b_)}
+    presets = [preset("cut", "cut at 30 GeV", -300, 0, 900), preset("hand", "by hand", -300, 400, -900),
+               preset("doubled", "doubled", -600, 800, -1800),
+               preset("trained", "trained", int(round(rw[0] * 1e4)), int(round(rw[1] * 1e4)), int(round(rw[2] * 1e3))),
+               preset("background", "always background", 0, 0, -1000)]
+    assert presets[0]["right"] == NUM["cutscore_right_exact"]["value"] and presets[1]["right"] == ch["right"]
+    assert presets[2]["right"] == ch["right"] and presets[3]["right"] == ct2["right"] and presets[4]["right"] == nb
+    put("playground_presets", presets, "rows", "PerceptronPlayground: w1, w2 per GeV and b of each preset, and the "
+        "training rows right (signal if u > 0, exact in integers of MeV)")
+    k7 = int(np.flatnonzero(ids == 100007)[0])
+    put("playground_row100007_u", {p_["id"]: (round(p_["w1"] * 1e4) * int(x1m[k7]) + round(p_["w2"] * 1e4) * int(x2m[k7])
+                                               + round(p_["b"] * 1e3) * 10000) / 1e7 for p_ in presets}, "",
+        "u of row 100007 at each preset, exact")
+    points_json = {
+        "rule": "u = w1 x1 + w2 x2 + b with x in GeV; signal if u > 0. Counted over all training rows in whole numbers: "
+                "w1, w2 in units of 0.0001, b in units of 0.001, x in MeV",
+        "rows": len(y), "signal": ns, "background": nb, "classes": ["background", "signal"],
+        "x1": {"axis": "transverse mass *x*_1 (GeV)", "unit": "GeV", "column": "DER_mass_transverse_met_lep", "shown": [0, 200]},
+        "x2": {"axis": "tau momentum *x*_2 (GeV)", "unit": "GeV", "column": "PRI_tau_pt", "shown": [20, 160]},
+        "range": {"w1": [-0.1, 0.1, 0.001], "w2": [-0.1, 0.1, 0.001], "b": [-3.0, 3.0, 0.1]},
+        "range_note": "min, max and the sliders' step; a preset may hold w to 0.0001 and b to 0.001",
+        "presets": presets,
+        "drawn": {"EventId": ids[pick].tolist(), "x1_MeV": x1m[pick].tolist(), "x2_MeV": x2m[pick].tolist(),
+                  "signal": y[pick].astype(int).tolist()},
+        "all": {"order": "by x1, then x2", "x1_gaps_leb128": b64(vb), "x2_u24le": b64(x2b), "signal_bits": b64(lab)},
+    }
+
+    # NudgeChain: row 100000 at the cut of 30 GeV, w1 raised by h
+    def chain(h):
+        ln = L(-0.03 + h, 0, 0.9)
+        u_h = (-0.03 + h) * xa + 0.9; y_h = 1 / (1 + math.exp(-u_h))
+        return {"h": h, "u": u_h, "yhat": y_h, "loss": ln, "u_per_w1": (u_h - u0) / h, "yhat_per_u": (y_h - yh0) / (u_h - u0),
+                "loss_per_yhat": (ln - up["loss"]) / (y_h - yh0), "loss_per_w1": (ln - up["loss"]) / h}
+    put("nudge_chain", {"row": 100000, "label": 1, "x1": xa, "x2": xb, "w1": -0.03, "w2": 0.0, "b": 0.9,
+                        "u": u0, "yhat": yh0, "loss": up["loss"],
+                        "rates": {"u_per_w1": xa, "yhat_per_u": yh0 * (1 - yh0), "loss_per_yhat": -1 / yh0},
+                        "product": up["chain_product"], "minus_miss_x1": -(1 - yh0) * xa,
+                        "nudges": [chain(h) for h in (0.01, 0.001, 0.0001)]}, "",
+        "NudgeChain: w1 -> u -> yhat -> loss on row 100000 at w1 = -0.03, w2 = 0, b = 0.9; the three rates, their "
+        "product, and the same four numbers with w1 raised by h (each change divided by the change before it)")
+
     sk = {} if FAST else seminar_sklearn(df, tr, te, feats, y, yt)
-    return scores, pts, sk
+    return scores, pts, sk, points_json
 
 
 # ================================================================ seminar: scikit-learn
@@ -762,7 +949,13 @@ def part_candle():
     put("candle_bracket_items", nbr, "items", "text in square brackets removed")
     clean = re.sub(r"\[[^\]]*\]", " ", six)
     clean = clean.replace("’", "'").replace("_", " ").lower()
-    word_re = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)?")
+    # a word is a run of letters, with one apostrophe inside ("don't"). The class is spelled out:
+    # [^\W\d_] would also take the numeric characters of the book's fractions and indices
+    # ("1⅙ ounce", "10⁴⁄₁₀ grains"), which \w matches and \d does not
+    letter = "a-zà-öø-ÿœ"
+    word_re = re.compile(rf"[{letter}]+(?:'[{letter}]+)?")
+    assert all(ch.isalpha() or ch == "'" for ch in set("".join(word_re.findall(clean))))
+    assert not [ch for ch in set(clean) if ch.isalpha() and not re.match(f"[{letter}]", ch)], "a letter outside the class"
     heads = [m.start() for m in re.finditer(r"^lecture [ivx]+\.\s*$", clean, re.M)]
     lects = [clean[a:b] for a, b in zip(heads, heads[1:] + [len(clean)])]
     words_by = [word_re.findall(t) for t in lects]
@@ -829,20 +1022,36 @@ def part_candle():
     put("candle_room_steps", steps, "", "the room's sentence, each word given the one before")
     put("candle_room_hits", hits, "places of 7", "places where the most frequent follower is the text's word")
     put("candle_room_product", prod, "", "product of the seven shares")
+    put("candle_room_losses", {"minus_ln": [-math.log(t["share"]) for t in steps],
+                               "mean": -math.log(prod) / len(steps)}, "", "-ln of each of the seven shares, and their mean")
     # generation
     g = ["the"]
     for _ in range(12):
         g.append(top(g[-1], 1)[0][0])
+    g_greedy = list(g)
     put("candle_generate_greedy", " ".join(g), "", "most frequent follower, 12 words after 'the'")
-    r = random.Random(3)
-    g = ["the"]
-    for _ in range(12):
-        items = sorted(fol[g[-1]].items(), key=lambda t: (-t[1], ids[t[0]]))
-        if not items:
-            break
-        g.append(r.choices([a for a, _ in items], weights=[c for _, c in items])[0])
-    put("candle_generate_drawn", " ".join(g), "",
-        "random.Random(3); followers ordered by count, then id; random.choices by counts; 12 words after 'the'")
+    GEN_SEED, GEN_WORDS = 3, 12
+    def drawn_line(start, n_):
+        """Draw number n_ (1, 2, ...) from `start`: mulberry32(seed + n_ - 1), as NextWordCounts draws."""
+        r = mulberry32(GEN_SEED + n_ - 1)
+        g_ = [start]
+        for _ in range(GEN_WORDS):
+            items = sorted(fol[g_[-1]].items(), key=lambda t: (-t[1], ids[t[0]]))
+            if not items:
+                break
+            g_.append(items[draw_index([c for _, c in items], r())][0])
+        return " ".join(g_)
+    put("candle_generate_drawn", drawn_line("the", 1), "",
+        "mulberry32(3) of components/demo/rng.js; followers ordered by count, then id; the first whose running "
+        "count passes r x the word's count; 12 words after 'the'")
+    put("candle_generate_drawn_more", {w_: [drawn_line(w_, n_) for n_ in (1, 2, 3)] for w_ in ["the", "you", "at"]}, "",
+        "the first three drawn lines from each word (seeds 3, 4, 5)")
+    def pairs_of_line_in_text(line):
+        ws = line.split()
+        return all(fol[a][b] > 0 for a, b in zip(ws, ws[1:]))
+    put("candle_generate_drawn_in_text", {"every_pair_occurs": pairs_of_line_in_text(drawn_line("the", 1)),
+                                          "line_occurs": (" " + drawn_line("the", 1) + " ") in (" " + " ".join(W) + " ")}, "",
+        "the drawn line from 'the': every neighbouring pair occurs in the text; the line as a whole does not")
     # counts on I-V, tried on VI
     A = [w for ws in words_by[:5] for w in ws]; B = words_by[5]
     fa = collections.Counter(A[:-1]); pa = collections.Counter(zip(A, A[1:]))
@@ -857,34 +1066,94 @@ def part_candle():
     put("candle_ln_distinct_I_V", math.log(len(set(A))), "", "ln of I-V's different words: equal shares")
     put("candle_whole_self_loss", float(np.mean([-math.log(fol[a][b] / first[a]) for a, b in zip(W, W[1:])])), "",
         "whole text on its own counts")
-    # attention on "a piece of ___"
-    cands = ["the", "wood", "potassium", "paper"]
+    # attention on two contexts, "a piece of ___" and "of the carbonic ___", one vocabulary of five words
+    cands = ["the", "wood", "potassium", "paper", "acid"]
     def at_dist(key, d):
         return [sum(1 for k in range(len(W) - d) if W[k] == key and W[k + d] == c) for c in cands]
-    rows = {"a": at_dist("a", 3), "piece": at_dist("piece", 2), "of": at_dist("of", 1)}
-    sh = {k: [c / sum(v) for c in v] for k, v in rows.items()}
-    e3 = math.exp(3)
-    wts = [1 / (2 + e3), e3 / (2 + e3), 1 / (2 + e3)]  # a, piece, of
-    mean = [wts[0] * sh["a"][j] + wts[1] * sh["piece"][j] + wts[2] * sh["of"][j] for j in range(4)]
-    att = {"words": cands, "counts": rows, "shares": sh, "scores": {"a": 0, "piece": 3, "of": 0},
-           "e3": e3, "total": 2 + e3, "weights": dict(zip(["a", "piece", "of"], wts)), "weighted_mean": mean,
-           "loss_wood_of_alone": -math.log(sh["of"][1]), "loss_wood_weighted": -math.log(mean[1])}
-    put("candle_attention", att, "", "counts at distance 3, 2, 1 before the gap; softmax of scores 0, 3, 0; weighted mean")
+    def soft_(sc):
+        ex = [math.exp(v) for v in sc]
+        return [v / sum(ex) for v in ex]
+    def context(text, ask, hold):
+        """text: the three words; ask: the last word's two numbers; hold: two numbers per word."""
+        cts = [at_dist(w_, 3 - k) for k, w_ in enumerate(text)]
+        sh_ = [[c / sum(v) for c in v] for v in cts]
+        sc = [ask[0] * h[0] + ask[1] * h[1] for h in hold]
+        nxt = collections.Counter(W[k + 3] for k in range(len(W) - 3) if W[k:k + 3] == text)
+        return {"text": text, "back": [3, 2, 1], "counts": cts, "shares": sh_, "ask": ask, "hold": hold, "scores": sc,
+                "weights": soft_(sc), "weighted_mean": mix(sh_, soft_(sc)), "occurs": sum(nxt.values()),
+                "next": [[w_, c] for w_, c in sorted(nxt.items(), key=lambda t: (-t[1], ids[t[0]]))[:6]],
+                "next_in_words": {c: nxt.get(c, 0) for c in cands}}
+    def mix(sh_, wt_):
+        return [sum(wt_[i] * sh_[i][j] for i in range(3)) for j in range(len(cands))]
+    ctxs = {"piece": context(["a", "piece", "of"], [3, 0], [[0, 0], [1, 0], [0, 0]]),
+            "carbonic": context(["of", "the", "carbonic"], [0, 3], [[0, 0], [0, 0], [0, 1]])}
+    # the losses of "wood" and "acid" with the weight 0.909 always at one place, and with attention
+    truth = {"piece": "wood", "carbonic": "acid"}
+    def loss_of(key, wt_):
+        return -math.log(mix(ctxs[key]["shares"], wt_)[cands.index(truth[key])])
+    fixed = {"two_back": {k: loss_of(k, soft_([0, 3, 0])) for k in ctxs}, "last": {k: loss_of(k, soft_([0, 0, 3])) for k in ctxs},
+             "attention": {k: loss_of(k, ctxs[k]["weights"]) for k in ctxs}}
+    # mean loss over the places of the text where one of the five words follows the context, against the score
+    grid_s = [round(0.5 * k, 1) for k in range(0, 13)]
+    for k, c_ in ctxs.items():
+        at_ = c_["scores"].index(3)
+        def mean_loss_at(wt_, c_=c_):
+            m_ = mix(c_["shares"], wt_); n_ = c_["next_in_words"]
+            return sum(n_[w_] * -math.log(m_[j]) for j, w_ in enumerate(cands) if n_[w_]) / sum(n_.values())
+        c_["places"] = sum(c_["next_in_words"].values())
+        c_["mean_loss_by_score"] = [mean_loss_at(soft_([v if i == at_ else 0 for i in range(3)])) for v in grid_s]
+        c_["mean_loss_limit"] = mean_loss_at([1.0 if i == at_ else 0.0 for i in range(3)])
+    att = {"words": cands, "contexts": ctxs, "score_grid": grid_s, "loss_table": fixed, "loss_table_words": truth,
+           "e3": math.exp(3), "total": 2 + math.exp(3), "vocabulary": len(cnt)}
+    put("candle_attention", att, "", "counts at distance 3, 2, 1 before the gap, as shares of five words; scores = ask x hold, "
+        "added; softmax; weighted mean of the three rows")
+    p_of = ctxs["piece"]["shares"][2][1]
+    put("candle_wood_of_alone", [p_of, -math.log(p_of)], "", "'wood' from the row of 'of' alone: 9 / 352, and its loss")
     # passage for NextWordCounts: the opening paragraph of Lecture I
     paras = re.split(r"\n\s*\n", six)
     para = next(p for p in paras if p.strip().startswith("I purpose"))
-    passage = re.sub(r"\s+", " ", para).strip()
+    paragraph = re.sub(r"\s+", " ", para).strip()
+    put("candle_paragraph_words", len(word_re.findall(paragraph.replace("’", "'").replace("_", " ").lower())), "words",
+        "the opening paragraph of Lecture I")
+    # the demo shows its first two sentences: the whole paragraph does not fit beside the bars
+    passage = " ".join(re.split(r"(?<=[.])\s+", paragraph)[:2])
     pw = word_re.findall(passage.replace("’", "'").replace("_", " ").lower())
-    put("candle_passage_words", len(pw), "words", "the opening paragraph of Lecture I")
-    put("candle_passage_holds", {w: w in pw for w in ["the", "you", "at"]}, "", "the passage holds these words")
+    put("candle_passage_words", len(pw), "words", "the first two sentences of the opening paragraph of Lecture I")
+    chips = ["the", "you", "at", "of", "carbonic", "lime"]
+    put("candle_passage_holds", {w: w in pw for w in chips}, "",
+        "whether the passage holds the words the slides name; NextWordCounts offers all six as buttons")
+    assert all(w in ids for w in chips) and "the" in pw and "you" in pw
     joined = " " + " ".join(pw) + " "
     put("candle_passage_holds_room_sentence", " you see how it burns in the air " in joined, "", "must be false")
     # the text JSON for the component: vocabulary, counts, pairs grouped by first word
     grouped = {}
     for (a, b), c in sorted(pairs.items(), key=lambda t: (ids[t[0][0]], -t[1], ids[t[0][1]])):
         grouped.setdefault(ids[a], []).extend([ids[b], c])
+    # SoftmaxTemperature: twenty words after "at" at each temperature, the first two presses of "draw"
+    SM_SEED, SM_N, SM_T = 14, 20, [0.1, 0.5, 1, 2, 3]
+    sm_words = [b for b, _ in top("at", 3)]; sm_counts = [c for _, c in top("at", 3)]
+    sm_scores = [round(math.log(c), 3) for c in sm_counts]      # as the slides print them
+    def sm_tally(T, press):
+        z = [math.log(c) / T for c in sm_counts]; zt = max(z)   # the arithmetic keeps every digit
+        sh_ = [math.exp(v - zt) for v in z]
+        r = mulberry32(SM_SEED + press - 1)
+        out_ = [0, 0, 0]
+        for _ in range(SM_N):
+            out_[draw_index(sh_, r())] += 1
+        return out_
+    softmax_json = {"prompt": "at", "words": sm_words, "counts": sm_counts, "scores": sm_scores, "seed": SM_SEED,
+                    "draws": SM_N, "temperatures": SM_T,
+                    "tally": {str(T): [sm_tally(T, 1), sm_tally(T, 2)] for T in SM_T}}
+    put("softmax_draws", softmax_json, "", "SoftmaxTemperature: scores = ln of the counts after 'at' (printed to three "
+        "decimals, used with every digit); twenty draws at each temperature with mulberry32(14) (first press of 'draw') "
+        "and mulberry32(15) (second)")
     text_json = {"source": "Project Gutenberg eBook 14474, Lectures I-VI; rule in figures/src/data2027/p14_14_machine_learning.py",
                  "passage": passage, "vocab": inv, "count": [cnt[w] for w in inv],
+                 "words": len(W), "pairs_different": len(pairs),
+                 "checked_words": chips,
+                 "generate": {"seed": GEN_SEED, "words": GEN_WORDS, "start": "the", "top": " ".join(g_greedy),
+                              "drawn": [drawn_line("the", n_) for n_ in (1, 2, 3)]},
+                 "softmax": softmax_json,
                  "pairs": {str(k): v for k, v in grouped.items()},
                  "pairs_note": "pairs[id of a word] = [id of follower, count, id, count, ...], most frequent first"}
     return text_json, att
@@ -1013,7 +1282,7 @@ def main():
     for k, spec in FILES.items():
         put(f"file_{k}", {"name": spec["name"], "address": spec["urls"][0], "bytes": spec["bytes"], "sha256": spec["sha256"]},
             "", "checked before use")
-    scores, pts, _ = part_atlas()
+    scores, pts, _, points_json = part_atlas()
     text_json, att = part_candle()
     part_vilnius()
     part_functions()
@@ -1031,6 +1300,9 @@ def main():
     print(f"p14_text.json: {len(s.encode())} bytes")
     pts.to_csv(OUT / "p14_points.csv", index=False, lineterminator="\n")
     print(f"p14_points.csv: {(OUT / 'p14_points.csv').stat().st_size} bytes")
+    s = json.dumps(_clean(points_json), separators=(",", ":"), sort_keys=True, ensure_ascii=False) + "\n"
+    (OUT / "p14_points.json").write_text(s, encoding="utf-8")
+    print(f"p14_points.json: {len(s.encode())} bytes")
 
 
 if __name__ == "__main__":

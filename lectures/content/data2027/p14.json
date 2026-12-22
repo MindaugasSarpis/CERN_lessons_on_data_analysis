@@ -479,15 +479,15 @@
   "how": "Lectures I-V as one stream",
   "unit": "",
   "value": {
-   "distinct": 2220,
-   "distinct_pairs": 13111,
-   "words": 27227
+   "distinct": 2212,
+   "distinct_pairs": 13097,
+   "words": 27213
   }
  },
  "candle_I_V_self_loss": {
   "how": "mean -ln p of I-V's pairs under I-V's counts",
   "unit": "",
-  "value": 3.0844036
+  "value": 3.0855102
  },
  "candle_VI": {
   "how": "Lecture VI scored by the counts of I-V",
@@ -541,74 +541,321 @@
   "value": 49
  },
  "candle_attention": {
-  "how": "counts at distance 3, 2, 1 before the gap; softmax of scores 0, 3, 0; weighted mean",
+  "how": "counts at distance 3, 2, 1 before the gap, as shares of five words; scores = ask x hold, added; softmax; weighted mean of the three rows",
   "unit": "",
   "value": {
-   "counts": {
-    "a": [
-     41,
-     1,
-     4,
-     4
-    ],
-    "of": [
-     330,
-     9,
-     7,
-     6
-    ],
-    "piece": [
-     1,
-     7,
-     6,
-     5
-    ]
+   "contexts": {
+    "carbonic": {
+     "ask": [
+      0,
+      3
+     ],
+     "back": [
+      3,
+      2,
+      1
+     ],
+     "counts": [
+      [
+       51,
+       0,
+       0,
+       0,
+       5
+      ],
+      [
+       30,
+       0,
+       0,
+       0,
+       20
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       63
+      ]
+     ],
+     "hold": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "mean_loss_by_score": [
+      0.70031567,
+      0.53450269,
+      0.38593184,
+      0.26536518,
+      0.17542731,
+      0.11263094,
+      0.07085483,
+      0.043974201,
+      0.027054636,
+      0.016554015,
+      0.010094543,
+      0.006142718,
+      0.0037331732
+     ],
+     "mean_loss_limit": 0.0,
+     "next": [
+      [
+       "acid",
+       5
+      ]
+     ],
+     "next_in_words": {
+      "acid": 5,
+      "paper": 0,
+      "potassium": 0,
+      "the": 0,
+      "wood": 0
+     },
+     "occurs": 5,
+     "places": 5,
+     "scores": [
+      0,
+      0,
+      3
+     ],
+     "shares": [
+      [
+       0.91071429,
+       0.0,
+       0.0,
+       0.0,
+       0.089285714
+      ],
+      [
+       0.6,
+       0.0,
+       0.0,
+       0.0,
+       0.4
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "text": [
+      "of",
+      "the",
+      "carbonic"
+     ],
+     "weighted_mean": [
+      0.068402878,
+      0.0,
+      0.0,
+      0.0,
+      0.93159712
+     ],
+     "weights": [
+      0.045278501,
+      0.045278501,
+      0.909443
+     ]
+    },
+    "piece": {
+     "ask": [
+      3,
+      0
+     ],
+     "back": [
+      3,
+      2,
+      1
+     ],
+     "counts": [
+      [
+       41,
+       1,
+       4,
+       4,
+       1
+      ],
+      [
+       1,
+       7,
+       6,
+       5,
+       0
+      ],
+      [
+       330,
+       9,
+       7,
+       6,
+       0
+      ]
+     ],
+     "hold": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "mean_loss_by_score": [
+      2.0343294,
+      1.8261167,
+      1.6465102,
+      1.5046155,
+      1.4006576,
+      1.3289152,
+      1.2815392,
+      1.2511955,
+      1.2321504,
+      1.2203511,
+      1.2131005,
+      1.2086676,
+      1.2059657
+     ],
+     "mean_loss_limit": 1.2017813,
+     "next": [
+      [
+       "potassium",
+       4
+      ],
+      [
+       "paper",
+       3
+      ],
+      [
+       "candle",
+       2
+      ],
+      [
+       "iron",
+       2
+      ],
+      [
+       "phosphorus",
+       2
+      ],
+      [
+       "this",
+       1
+      ]
+     ],
+     "next_in_words": {
+      "acid": 0,
+      "paper": 3,
+      "potassium": 4,
+      "the": 0,
+      "wood": 1
+     },
+     "occurs": 28,
+     "places": 8,
+     "scores": [
+      0,
+      3,
+      0
+     ],
+     "shares": [
+      [
+       0.80392157,
+       0.019607843,
+       0.078431373,
+       0.078431373,
+       0.019607843
+      ],
+      [
+       0.052631579,
+       0.36842105,
+       0.31578947,
+       0.26315789,
+       0.0
+      ],
+      [
+       0.9375,
+       0.025568182,
+       0.019886364,
+       0.017045455,
+       0.0
+      ]
+     ],
+     "text": [
+      "a",
+      "piece",
+      "of"
+     ],
+     "weighted_mean": [
+      0.12671438,
+      0.33710345,
+      0.29164421,
+      0.24365015,
+      0.00088781374
+     ],
+     "weights": [
+      0.045278501,
+      0.909443,
+      0.045278501
+     ]
+    }
    },
    "e3": 20.085537,
-   "loss_wood_of_alone": 3.6664066,
-   "loss_wood_weighted": 1.0873128,
-   "scores": {
-    "a": 0,
-    "of": 0,
-    "piece": 3
+   "loss_table": {
+    "attention": {
+     "carbonic": 0.07085483,
+     "piece": 1.0873654
+    },
+    "last": {
+     "carbonic": 0.07085483,
+     "piece": 3.1985299
+    },
+    "two_back": {
+     "carbonic": 0.8840694,
+     "piece": 1.0873654
+    }
    },
-   "shares": {
-    "a": [
-     0.82,
-     0.02,
-     0.08,
-     0.08
-    ],
-    "of": [
-     0.9375,
-     0.025568182,
-     0.019886364,
-     0.017045455
-    ],
-    "piece": [
-     0.052631579,
-     0.36842105,
-     0.31578947,
-     0.26315789
-    ]
+   "loss_table_words": {
+    "carbonic": "acid",
+    "piece": "wood"
    },
-   "total": 22.085537,
-   "weighted_mean": [
-    0.12744239,
-    0.33712121,
-    0.29171523,
-    0.24372118
+   "score_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0
    ],
-   "weights": {
-    "a": 0.045278501,
-    "of": 0.045278501,
-    "piece": 0.909443
-   },
+   "total": 22.085537,
+   "vocabulary": 2450,
    "words": [
     "the",
     "wood",
     "potassium",
-    "paper"
+    "paper",
+    "acid"
    ]
   }
  },
@@ -642,25 +889,25 @@
   "how": "possible contexts of 1, 2, 3 words",
   "unit": "rows",
   "value": [
-   2458,
-   6041764,
-   14850655912
+   2450,
+   6002500,
+   14706125000
   ]
  },
  "candle_distinct": {
   "how": "different words",
   "unit": "words",
-  "value": 2458
+  "value": 2450
  },
  "candle_distinct_pairs": {
   "how": "different neighbouring pairs (one stream)",
   "unit": "pairs",
-  "value": 15317
+  "value": 15303
  },
  "candle_distinct_triples": {
   "how": "different triples",
   "unit": "triples",
-  "value": 27118
+  "value": 27102
  },
  "candle_followers": {
   "how": "followers of chosen words (count, pairs it starts, distinct followers, top 8)",
@@ -957,9 +1204,38 @@
   }
  },
  "candle_generate_drawn": {
-  "how": "random.Random(3); followers ordered by count, then id; random.choices by counts; 12 words after 'the'",
+  "how": "mulberry32(3) of components/demo/rng.js; followers ordered by count, then id; the first whose running count passes r x the word's count; 12 words after 'the'",
   "unit": "",
-  "value": "the other substances this instrument let us in many of the daily amount"
+  "value": "the acid and by the bladder will do not merely let us and"
+ },
+ "candle_generate_drawn_in_text": {
+  "how": "the drawn line from 'the': every neighbouring pair occurs in the text; the line as a whole does not",
+  "unit": "",
+  "value": {
+   "every_pair_occurs": true,
+   "line_occurs": false
+  }
+ },
+ "candle_generate_drawn_more": {
+  "how": "the first three drawn lines from each word (seeds 3, 4, 5)",
+  "unit": "",
+  "value": {
+   "at": [
+    "at last time that the bladder will do not merely let us and",
+    "at different kinds of the other thing to recognise hydrogen this very same",
+    "at one burning in our purpose i place when our experiment from what"
+   ],
+   "the": [
+    "the acid and by the bladder will do not merely let us and",
+    "the darkest part of the other thing to recognise hydrogen this very same",
+    "the temperature which we get the steam into it why it for years"
+   ],
+   "you": [
+    "you i have this is bad burning so that is left behind me",
+    "you ought to shew you will have here crushing itself burning like that",
+    "you how moulds are most intense fire the heat them a telegram if"
+   ]
+  }
  },
  "candle_generate_greedy": {
   "how": "most frequent follower, 12 words after 'the'",
@@ -971,7 +1247,7 @@
   "unit": "",
   "value": [
    "duty",
-   2457
+   2449
   ]
  },
  "candle_ids_first6": {
@@ -1020,7 +1296,7 @@
  "candle_ln_distinct_I_V": {
   "how": "ln of I-V's different words: equal shares",
   "unit": "",
-  "value": 7.7052625
+  "value": 7.7016524
  },
  "candle_minus_ln_the_after_of": {
   "how": "-ln of the unrounded and of the rounded share",
@@ -1033,13 +1309,21 @@
  "candle_once": {
   "how": "words that occur once",
   "unit": "words",
-  "value": 1026
+  "value": 1021
+ },
+ "candle_paragraph_words": {
+  "how": "the opening paragraph of Lecture I",
+  "unit": "words",
+  "value": 174
  },
  "candle_passage_holds": {
-  "how": "the passage holds these words",
+  "how": "whether the passage holds the words the slides name; NextWordCounts offers all six as buttons",
   "unit": "",
   "value": {
    "at": false,
+   "carbonic": false,
+   "lime": false,
+   "of": true,
    "the": true,
    "you": true
   }
@@ -1050,14 +1334,30 @@
   "value": false
  },
  "candle_passage_words": {
-  "how": "the opening paragraph of Lecture I",
+  "how": "the first two sentences of the opening paragraph of Lecture I",
   "unit": "words",
-  "value": 174
+  "value": 88
  },
  "candle_room_hits": {
   "how": "places where the most frequent follower is the text's word",
   "unit": "places of 7",
   "value": 5
+ },
+ "candle_room_losses": {
+  "how": "-ln of each of the seven shares, and their mean",
+  "unit": "",
+  "value": {
+   "mean": 2.1604387,
+   "minus_ln": [
+    1.7812882,
+    2.1064181,
+    1.8893979,
+    3.6571308,
+    1.7346011,
+    1.1462403,
+    2.8079946
+   ]
+  }
  },
  "candle_room_product": {
   "how": "product of the seven shares",
@@ -1272,12 +1572,20 @@
  "candle_whole_self_loss": {
   "how": "whole text on its own counts",
   "unit": "",
-  "value": 3.1608672
+  "value": 3.1618054
+ },
+ "candle_wood_of_alone": {
+  "how": "'wood' from the row of 'of' alone: 9 / 352, and its loss",
+  "unit": "",
+  "value": [
+   0.025568182,
+   3.6664066
+  ]
  },
  "candle_words": {
   "how": "words of the six lectures",
   "unit": "words",
-  "value": 33250
+  "value": 33236
  },
  "candle_words_by_lecture": {
   "how": "words per lecture, heading included",
@@ -1287,7 +1595,7 @@
    4763,
    5605,
    5057,
-   6030,
+   6016,
    6023
   ]
  },
@@ -1927,6 +2235,80 @@
   "unit": "",
   "value": 0.88079708
  },
+ "hand_calibration": {
+  "how": "the same for w1 = -0.03, w2 = 0.04, b = -0.9",
+  "unit": "",
+  "value": [
+   {
+    "from": null,
+    "mean_yhat": 0.029136532,
+    "pm": 0.0033898942,
+    "rows": 9676,
+    "share": 0.12742869,
+    "to": -3
+   },
+   {
+    "from": -3,
+    "mean_yhat": 0.085833633,
+    "pm": 0.0012182605,
+    "rows": 45474,
+    "share": 0.072788846,
+    "to": -2
+   },
+   {
+    "from": -2,
+    "mean_yhat": 0.18412433,
+    "pm": 0.0015771575,
+    "rows": 62161,
+    "share": 0.19116488,
+    "to": -1
+   },
+   {
+    "from": -1,
+    "mean_yhat": 0.38630116,
+    "pm": 0.0019325529,
+    "rows": 65280,
+    "share": 0.42129289,
+    "to": 0
+   },
+   {
+    "from": 0,
+    "mean_yhat": 0.60175273,
+    "pm": 0.0022821003,
+    "rows": 46056,
+    "share": 0.60070349,
+    "to": 1
+   },
+   {
+    "from": 1,
+    "mean_yhat": 0.7968059,
+    "pm": 0.0038947091,
+    "rows": 14224,
+    "share": 0.68503937,
+    "to": 2
+   },
+   {
+    "from": 2,
+    "mean_yhat": 0.94355043,
+    "pm": 0.0057840213,
+    "rows": 7129,
+    "share": 0.60723804,
+    "to": null
+   }
+  ]
+ },
+ "hand_counts_test": {
+  "how": "the same on the test rows, exact",
+  "unit": "rows",
+  "value": {
+   "background_rejected": 55651,
+   "false_alarms": 10324,
+   "right": 72302,
+   "rows": 100000,
+   "signal_kept": 16651,
+   "signal_lost": 17374
+  }
+ },
  "hand_counts_train": {
   "how": "w1 = -0.03, w2 = 0.04, b = -0.9, signal if u > 0, exact",
   "unit": "rows",
@@ -2010,6 +2392,52 @@
     "x1": 10.418,
     "x2": 78.8,
     "yhat": 0.87429281
+   }
+  }
+ },
+ "hand_u_above_1_loss": {
+  "how": "mean loss of the rows with hand-set u > 1 under both sets of weights, and the change of the summed loss there and over all rows",
+  "unit": "",
+  "value": {
+   "hand": 0.92148741,
+   "sum_change_all": -3509.6137,
+   "sum_change_there": -4774.5127,
+   "trained": 0.69788826
+  }
+ },
+ "kept_as_collisions": {
+  "how": "test rows kept by three rules, summed by KaggleWeight; ratio = N_sig / sqrt(N_bkg); n_bkg_simulation_pm = sqrt(sum of the squared weights), the scatter of the simulated background sum itself",
+  "unit": "collisions",
+  "value": {
+   "all": {
+    "n_bkg": 410999.85,
+    "n_bkg_simulation_pm": 1969.0886,
+    "n_sig": 691.98861,
+    "ratio": 1.0793893,
+    "rows": 100000,
+    "signal_share": 0.0016808412,
+    "signal_share_of_rows": 0.34025,
+    "sqrt_n_bkg": 641.0927
+   },
+   "cut30": {
+    "n_bkg": 51365.906,
+    "n_bkg_simulation_pm": 555.26563,
+    "n_sig": 397.22043,
+    "ratio": 1.7526456,
+    "rows": 35529,
+    "signal_share": 0.0076738107,
+    "signal_share_of_rows": 0.5528723,
+    "sqrt_n_bkg": 226.64048
+   },
+   "neuron30": {
+    "n_bkg": 28889.06,
+    "n_bkg_simulation_pm": 403.55071,
+    "n_sig": 341.94141,
+    "ratio": 2.0118009,
+    "rows": 27363,
+    "signal_share": 0.011697903,
+    "signal_share_of_rows": 0.6659723,
+    "sqrt_n_bkg": 169.96782
    }
   }
  },
@@ -2154,6 +2582,102 @@
    "slope_nudge": -51.388176
   }
  },
+ "mean_step_first8": {
+  "how": "miss y - yhat and miss x input on the first eight rows at w1 = -0.03, w2 = 0, b = 0.9; the mean step with eta = 0.0001",
+  "unit": "",
+  "value": {
+   "b_new": 0.89999819,
+   "eta": 0.0001,
+   "mean_miss": -0.018138723,
+   "mean_miss_x1": -0.050810369,
+   "mean_miss_x2": -0.12190939,
+   "rows": [
+    {
+     "EventId": 100000,
+     "label": "s",
+     "miss": 0.65693159,
+     "miss_x1": 33.933801,
+     "miss_x2": 21.440933,
+     "x1": 51.655,
+     "x2": 32.638,
+     "yhat": 0.34306841
+    },
+    {
+     "EventId": 100001,
+     "label": "b",
+     "miss": -0.23811534,
+     "miss_x1": -16.374716,
+     "miss_x2": -10.004178,
+     "x1": 68.768,
+     "x2": 42.014,
+     "yhat": 0.23811534
+    },
+    {
+     "EventId": 100002,
+     "label": "b",
+     "miss": -0.018612025,
+     "miss_x1": -3.0183493,
+     "miss_x2": -0.59845105,
+     "x1": 162.172,
+     "x2": 32.154,
+     "yhat": 0.018612025
+    },
+    {
+     "EventId": 100003,
+     "label": "b",
+     "miss": -0.17617069,
+     "miss_x1": -14.343289,
+     "miss_x2": -3.9897376,
+     "x1": 81.417,
+     "x2": 22.647,
+     "yhat": 0.17617069
+    },
+    {
+     "EventId": 100004,
+     "label": "b",
+     "miss": -0.59689641,
+     "miss_x1": -10.096503,
+     "miss_x2": -16.837851,
+     "x1": 16.915,
+     "x2": 28.209,
+     "yhat": 0.59689641
+    },
+    {
+     "EventId": 100005,
+     "label": "b",
+     "miss": -0.6209306,
+     "miss_x1": -8.4136096,
+     "miss_x2": -33.313547,
+     "x1": 13.55,
+     "x2": 53.651,
+     "yhat": 0.6209306
+    },
+    {
+     "EventId": 100006,
+     "label": "s",
+     "miss": 0.49146583,
+     "miss_x1": 14.184687,
+     "miss_x2": 14.178789,
+     "x1": 28.862,
+     "x2": 28.85,
+     "yhat": 0.50853417
+    },
+    {
+     "EventId": 100007,
+     "label": "s",
+     "miss": 0.35721786,
+     "miss_x1": 3.7214957,
+     "miss_x2": 28.148767,
+     "x1": 10.418,
+     "x2": 78.8,
+     "yhat": 0.64278214
+    }
+   ],
+   "sum_miss_x1": -0.40648295,
+   "w1_new": -0.030005081,
+   "w2_new": -1.2190939e-05
+  }
+ },
  "mmc_best_cut": {
   "how": "signal if DER_mass_MMC > cut, 0.1 GeV steps, all training rows (-999 below)",
   "unit": "GeV",
@@ -2281,6 +2805,21 @@
   "unit": "",
   "value": -0.91116996
  },
+ "n30_best_ratio_cut": {
+  "how": "the cut on yhat (0.01 steps) with the largest N_sig / sqrt(N_bkg), and the test rows right there",
+  "shares": {
+   "accuracy": 0.74688,
+   "efficiency": 0.67832476,
+   "false_alarm_rate": 0.2177643,
+   "purity": 0.61633776
+  },
+  "unit": "",
+  "value": {
+   "cut": 0.41,
+   "ratio": 2.0465661,
+   "right": 74688
+  }
+ },
  "n30_counts_train": {
   "how": "training rows, signal if u > 0",
   "unit": "rows",
@@ -2338,6 +2877,23 @@
   "how": "passes where the loss rose (empty = falls every pass)",
   "unit": "passes",
   "value": []
+ },
+ "n30_marks": {
+  "how": "test rows right (3000 passes, eta 0.5): -999.0 as a number; replaced by the column's training mean; the same with three added 0/1 columns (no DER_mass_MMC, no leading jet, no second jet); won, lost = rows that change side",
+  "unit": "rows",
+  "value": {
+   "mean": {
+    "lost": 2324,
+    "test_right": 75096,
+    "won": 2362
+   },
+   "mean_and_marked": {
+    "lost": 1072,
+    "test_right": 75202,
+    "won": 1216
+   },
+   "number": 75058
+  }
  },
  "n30_row100000_largest4": {
   "how": "the four largest products in size",
@@ -2464,6 +3020,11 @@
    }
   }
  },
+ "n30_test_right_pm": {
+  "how": "sqrt(n) x sqrt(1 - share) for 75 058 of 100 000",
+  "unit": "rows",
+  "value": 136.82458
+ },
  "n30_weights": {
   "how": "trained weights on rescaled columns",
   "unit": "per s",
@@ -2571,6 +3132,61 @@
   "unit": "per s",
   "value": -11.140106
  },
+ "nudge_chain": {
+  "how": "NudgeChain: w1 -> u -> yhat -> loss on row 100000 at w1 = -0.03, w2 = 0, b = 0.9; the three rates, their product, and the same four numbers with w1 raised by h (each change divided by the change before it)",
+  "unit": "",
+  "value": {
+   "b": 0.9,
+   "label": 1,
+   "loss": 1.0698254,
+   "minus_miss_x1": -33.933801,
+   "nudges": [
+    {
+     "h": 0.01,
+     "loss": 0.76191,
+     "loss_per_w1": -30.79154,
+     "loss_per_yhat": -2.4890978,
+     "u": -0.1331,
+     "u_per_w1": 51.655,
+     "yhat": 0.46677404,
+     "yhat_per_u": 0.23948432
+    },
+    {
+     "h": 0.001,
+     "loss": 1.0361939,
+     "loss_per_w1": -33.631526,
+     "loss_per_yhat": -2.8661295,
+     "u": -0.597995,
+     "u_per_w1": 51.655,
+     "yhat": 0.35480254,
+     "yhat_per_u": 0.22716342
+    },
+    {
+     "h": 0.0001,
+     "loss": 1.066435,
+     "loss_per_w1": -33.903718,
+     "loss_per_yhat": -2.9099321,
+     "u": -0.6444845,
+     "u_per_w1": 51.655,
+     "yhat": 0.34423352,
+     "yhat_per_u": 0.22555482
+    }
+   ],
+   "product": -33.933801,
+   "rates": {
+    "loss_per_yhat": -2.9148705,
+    "u_per_w1": 51.655,
+    "yhat_per_u": 0.22537248
+   },
+   "row": 100000,
+   "u": -0.64965,
+   "w1": -0.03,
+   "w2": 0.0,
+   "x1": 51.655,
+   "x2": 32.638,
+   "yhat": 0.34306841
+  }
+ },
  "pairs_top3": {
   "how": "training rows right for the best pairs (each pair rescaled, eta 1, 300 passes; a screen, not the slide's fit)",
   "unit": "rows",
@@ -2596,6 +3212,63 @@
   "how": "pairs of the unmarked columns",
   "unit": "pairs",
   "value": 171
+ },
+ "playground_presets": {
+  "how": "PerceptronPlayground: w1, w2 per GeV and b of each preset, and the training rows right (signal if u > 0, exact in integers of MeV)",
+  "unit": "rows",
+  "value": [
+   {
+    "b": 0.9,
+    "id": "cut",
+    "label": "cut at 30 GeV",
+    "right": 174402,
+    "w1": -0.03,
+    "w2": 0.0
+   },
+   {
+    "b": -0.9,
+    "id": "hand",
+    "label": "by hand",
+    "right": 180403,
+    "w1": -0.03,
+    "w2": 0.04
+   },
+   {
+    "b": -1.8,
+    "id": "doubled",
+    "label": "doubled",
+    "right": 180403,
+    "w1": -0.06,
+    "w2": 0.08
+   },
+   {
+    "b": -0.316,
+    "id": "trained",
+    "label": "trained",
+    "right": 178914,
+    "w1": -0.0257,
+    "w2": 0.0201
+   },
+   {
+    "b": -1.0,
+    "id": "background",
+    "label": "always background",
+    "right": 164333,
+    "w1": 0.0,
+    "w2": 0.0
+   }
+  ]
+ },
+ "playground_row100007_u": {
+  "how": "u of row 100007 at each preset, exact",
+  "unit": "",
+  "value": {
+   "background": -1.0,
+   "cut": 0.58746,
+   "doubled": 3.87892,
+   "hand": 1.93946,
+   "trained": 1.0001374
+  }
  },
  "pm_share_0p75_of_100000": {
   "how": "sqrt(75 000)/100 000 x sqrt(0.25)",
@@ -2995,6 +3668,99 @@
   "unit": "",
   "value": "1.9.1"
  },
+ "softmax_draws": {
+  "how": "SoftmaxTemperature: scores = ln of the counts after 'at' (printed to three decimals, used with every digit); twenty draws at each temperature with mulberry32(14) (first press of 'draw') and mulberry32(15) (second)",
+  "unit": "",
+  "value": {
+   "counts": [
+    45,
+    18,
+    6
+   ],
+   "draws": 20,
+   "prompt": "at",
+   "scores": [
+    3.807,
+    2.89,
+    1.792
+   ],
+   "seed": 14,
+   "tally": {
+    "0.1": [
+     [
+      20,
+      0,
+      0
+     ],
+     [
+      20,
+      0,
+      0
+     ]
+    ],
+    "0.5": [
+     [
+      17,
+      3,
+      0
+     ],
+     [
+      16,
+      4,
+      0
+     ]
+    ],
+    "1": [
+     [
+      15,
+      3,
+      2
+     ],
+     [
+      14,
+      3,
+      3
+     ]
+    ],
+    "2": [
+     [
+      13,
+      4,
+      3
+     ],
+     [
+      14,
+      2,
+      4
+     ]
+    ],
+    "3": [
+     [
+      12,
+      5,
+      3
+     ],
+     [
+      13,
+      3,
+      4
+     ]
+    ]
+   },
+   "temperatures": [
+    0.1,
+    0.5,
+    1,
+    2,
+    3
+   ],
+   "words": [
+    "the",
+    "once",
+    "home"
+   ]
+  }
+ },
  "test_baseline_background_right": {
   "how": "always background, test rows",
   "unit": "rows",
@@ -3022,77 +3788,85 @@
    "signal_lost": 14382
   }
  },
+ "test_kaggleweight_over_weight": {
+  "how": "KaggleWeight / Weight on the test rows, one constant per label",
+  "unit": "",
+  "value": {
+   "background": 8.1444312,
+   "signal": 8.2134747
+  }
+ },
  "test_rows": {
   "how": "KaggleSet b",
   "unit": "rows",
   "value": 100000
  },
  "train2_calibration": {
-  "how": "share of signal per unit of the trained u (rounded weights), beside sigmoid at the bin's middle",
+  "how": "share of signal per unit of the trained u (rounded weights), beside the mean yhat of the same rows",
   "unit": "",
   "value": [
    {
     "from": null,
+    "mean_yhat": 0.026835816,
     "pm": 0.0063286998,
     "rows": 3892,
     "share": 0.19321686,
-    "sigmoid_mid": null,
     "to": -3
    },
    {
     "from": -3,
+    "mean_yhat": 0.091511248,
     "pm": 0.0017401077,
     "rows": 25025,
     "share": 0.082597403,
-    "sigmoid_mid": 0.07585818,
     "to": -2
    },
    {
     "from": -2,
+    "mean_yhat": 0.18600699,
     "pm": 0.0012291397,
     "rows": 80060,
     "share": 0.14076942,
-    "sigmoid_mid": 0.18242552,
     "to": -1
    },
    {
     "from": -1,
+    "mean_yhat": 0.38592541,
     "pm": 0.0017538762,
     "rows": 79268,
     "share": 0.42148156,
-    "sigmoid_mid": 0.37754067,
     "to": 0
    },
    {
     "from": 0,
+    "mean_yhat": 0.58295047,
     "pm": 0.0020768049,
     "rows": 54806,
     "share": 0.6166843,
-    "sigmoid_mid": 0.62245933,
     "to": 1
    },
    {
     "from": 1,
+    "mean_yhat": 0.78936778,
     "pm": 0.0064787277,
     "rows": 5472,
     "share": 0.64254386,
-    "sigmoid_mid": 0.81757448,
     "to": 2
    },
    {
     "from": 2,
+    "mean_yhat": 0.93321366,
     "pm": 0.012849973,
     "rows": 1477,
     "share": 0.57819905,
-    "sigmoid_mid": null,
     "to": null
    }
   ]
  },
  "train2_calibration_maxdiff_m3_to_1": {
-  "how": "largest |counted share - sigmoid(middle)| for -3 <= u < 1",
+  "how": "largest |counted share - mean yhat| for -3 <= u < 1",
   "unit": "share",
-  "value": 0.043940887
+  "value": 0.045237566
  },
  "train2_calibration_rows_m3_to_1": {
   "how": "rows with -3 <= u < 1",
@@ -3124,33 +3898,250 @@
   }
  },
  "train2_loss_by_pass": {
-  "how": "mean loss after k passes (x/100, eta 1, full batch)",
+  "how": "mean loss after k passes (columns rescaled to mean 0 and spread 1, eta 0.5, full batch)",
   "unit": "",
   "value": {
    "0": 0.69314718,
-   "1": 0.65586271,
-   "10": 0.6071243,
-   "100": 0.55617582,
-   "1000": 0.55273716,
-   "2": 0.63847941,
-   "3000": 0.55273714
+   "1": 0.66282403,
+   "10": 0.57175097,
+   "100": 0.55273768,
+   "1000": 0.55273714,
+   "2": 0.64006588,
+   "20": 0.55709394,
+   "3000": 0.55273714,
+   "5": 0.59923228,
+   "50": 0.55285808
   }
  },
  "train2_loss_rises_at": {
-  "how": "passes where the loss rose (empty = falls every pass)",
+  "how": "passes where the loss rose by more than 1e-12 (empty = never)",
   "unit": "passes",
-  "value": [
-   2300,
-   2346,
-   2348,
-   2365,
-   2408
-  ]
+  "value": []
  },
  "train2_mean_loss_rounded": {
   "how": "mean loss with the rounded weights",
   "unit": "",
   "value": 0.55273818
+ },
+ "train2_row100000_rescaled": {
+  "how": "(51.655 - mean) / s and (32.638 - mean) / s",
+  "unit": "",
+  "value": [
+   0.06833183,
+   -0.27081016
+  ]
+ },
+ "train2_share_by_x1": {
+  "how": "transverse mass (GeV): the same",
+  "unit": "share",
+  "value": [
+   {
+    "from": 0,
+    "mean_yhat": 0.60249357,
+    "pm": 0.0026173866,
+    "rows": 35419,
+    "share": 0.58575906,
+    "to": 10
+   },
+   {
+    "from": 10,
+    "mean_yhat": 0.54095174,
+    "pm": 0.0029184363,
+    "rows": 29010,
+    "share": 0.55398139,
+    "to": 20
+   },
+   {
+    "from": 20,
+    "mean_yhat": 0.47417528,
+    "pm": 0.0031938358,
+    "rows": 24478,
+    "share": 0.51760765,
+    "to": 30
+   },
+   {
+    "from": 30,
+    "mean_yhat": 0.40355863,
+    "pm": 0.0033381466,
+    "rows": 22227,
+    "share": 0.45183785,
+    "to": 40
+   },
+   {
+    "from": 40,
+    "mean_yhat": 0.33472398,
+    "pm": 0.0033195986,
+    "rows": 21143,
+    "share": 0.36957858,
+    "to": 50
+   },
+   {
+    "from": 50,
+    "mean_yhat": 0.27173545,
+    "pm": 0.0030259616,
+    "rows": 21929,
+    "share": 0.27817046,
+    "to": 60
+   },
+   {
+    "from": 60,
+    "mean_yhat": 0.21725009,
+    "pm": 0.0024860878,
+    "rows": 24013,
+    "share": 0.18127681,
+    "to": 70
+   },
+   {
+    "from": 70,
+    "mean_yhat": 0.17479604,
+    "pm": 0.0019823091,
+    "rows": 25106,
+    "share": 0.11096949,
+    "to": 80
+   },
+   {
+    "from": 80,
+    "mean_yhat": 0.14278482,
+    "pm": 0.0020689334,
+    "rows": 19301,
+    "share": 0.09087612,
+    "to": 90
+   },
+   {
+    "from": 90,
+    "mean_yhat": 0.11650264,
+    "pm": 0.002665893,
+    "rows": 11502,
+    "share": 0.089810468,
+    "to": 100
+   },
+   {
+    "from": 100,
+    "mean_yhat": 0.096576815,
+    "pm": 0.0037512598,
+    "rows": 6245,
+    "share": 0.097357886,
+    "to": 110
+   },
+   {
+    "from": 110,
+    "mean_yhat": 0.081709176,
+    "pm": 0.0055090017,
+    "rows": 3531,
+    "share": 0.12206174,
+    "to": 120
+   },
+   {
+    "from": 120,
+    "mean_yhat": 0.066595828,
+    "pm": 0.0080913114,
+    "rows": 1971,
+    "share": 0.152207,
+    "to": 130
+   },
+   {
+    "from": 130,
+    "mean_yhat": 0.054935386,
+    "pm": 0.010911798,
+    "rows": 1207,
+    "share": 0.17398509,
+    "to": 140
+   },
+   {
+    "from": 140,
+    "mean_yhat": 0.04661383,
+    "pm": 0.013949064,
+    "rows": 817,
+    "share": 0.19828641,
+    "to": 150
+   },
+   {
+    "from": 150,
+    "mean_yhat": 0.031010275,
+    "pm": 0.011483847,
+    "rows": 1413,
+    "share": 0.24769993,
+    "to": 200
+   },
+   {
+    "from": 200,
+    "mean_yhat": 0.01020229,
+    "pm": 0.018080081,
+    "rows": 688,
+    "share": 0.34156977,
+    "to": null
+   }
+  ]
+ },
+ "train2_share_by_x2": {
+  "how": "tau momentum (GeV): counted share of signal and the trained neuron's mean yhat, training rows",
+  "unit": "share",
+  "value": [
+   {
+    "from": 20,
+    "mean_yhat": 0.24872062,
+    "pm": 0.0011885187,
+    "rows": 112006,
+    "share": 0.19704302,
+    "to": 30
+   },
+   {
+    "from": 30,
+    "mean_yhat": 0.33006138,
+    "pm": 0.002018061,
+    "rows": 56680,
+    "share": 0.3615561,
+    "to": 40
+   },
+   {
+    "from": 40,
+    "mean_yhat": 0.40239531,
+    "pm": 0.0027356599,
+    "rows": 33400,
+    "share": 0.49368263,
+    "to": 50
+   },
+   {
+    "from": 50,
+    "mean_yhat": 0.46217487,
+    "pm": 0.0035975135,
+    "rows": 18990,
+    "share": 0.56503423,
+    "to": 60
+   },
+   {
+    "from": 60,
+    "mean_yhat": 0.51572011,
+    "pm": 0.003756877,
+    "rows": 17521,
+    "share": 0.55202329,
+    "to": 80
+   },
+   {
+    "from": 80,
+    "mean_yhat": 0.60271006,
+    "pm": 0.0064428478,
+    "rows": 5948,
+    "share": 0.55564896,
+    "to": 100
+   },
+   {
+    "from": 100,
+    "mean_yhat": 0.71512939,
+    "pm": 0.0077352652,
+    "rows": 4161,
+    "share": 0.53208363,
+    "to": 150
+   },
+   {
+    "from": 150,
+    "mean_yhat": 0.88519292,
+    "pm": 0.013862895,
+    "rows": 1294,
+    "share": 0.53632148,
+    "to": null
+   }
+  ]
  },
  "train2_share_train": {
   "how": "",
@@ -3161,18 +4152,27 @@
   "how": "after 1000 passes",
   "unit": "1/GeV, 1/GeV, 1",
   "value": [
-   -0.025666264,
-   0.020120079,
-   -0.31503883
+   -0.025661303,
+   0.020144996,
+   -0.31625582
   ]
  },
  "train2_weights_per_gev_3000": {
-  "how": "after 3000 passes",
+  "how": "after 3000 passes: w / s, and b - sum of w x mean / s",
   "unit": "1/GeV, 1/GeV, 1",
   "value": [
    -0.025661303,
    0.020144996,
-   -0.31625581
+   -0.31625582
+  ]
+ },
+ "train2_weights_rescaled": {
+  "how": "after 3000 passes, on the rescaled columns",
+  "unit": "per s, per s, 1",
+  "value": [
+   -0.90699582,
+   0.45149128,
+   -0.80005293
   ]
  },
  "train2_weights_rounded": {
@@ -3221,6 +4221,24 @@
   "how": "s (ddof 1) of Weight on the training rows",
   "unit": "",
   "value": 0.57173252
+ },
+ "u_above_1": {
+  "how": "training rows with u > 1: how many, their share of signal, their mean yhat",
+  "unit": "",
+  "value": {
+   "hand": {
+    "mean_yhat": 0.84579863,
+    "pm": 0.0032439241,
+    "rows": 21353,
+    "share": 0.6590643
+   },
+   "trained": {
+    "mean_yhat": 0.81994202,
+    "pm": 0.0057953934,
+    "rows": 6949,
+    "share": 0.62886746
+   }
+  }
  },
  "unmarked_columns": {
   "how": "columns with a value on every row",
@@ -3379,6 +4397,36 @@
    "I": 210,
    "N": 6,
    "X": 2
+  }
+ },
+ "weight_bins": {
+  "how": "rows per tenth of a decade of Weight, all rows: bin k holds 10^(k/10) <= Weight < 10^((k+1)/10); empty bins left out",
+  "unit": "rows",
+  "value": {
+   "background": {
+    "-1": 32074,
+    "-10": 4054,
+    "-11": 26477,
+    "-16": 4514,
+    "-17": 31509,
+    "-18": 10001,
+    "-2": 87793,
+    "-3": 100194,
+    "-4": 33404,
+    "-5": 11798,
+    "-6": 8777,
+    "-7": 36124,
+    "-9": 473,
+    "0": 6129,
+    "1": 95317,
+    "2": 43432,
+    "3": 6608
+   },
+   "signal": {
+    "-23": 105378,
+    "-31": 24953,
+    "-34": 149229
+   }
   }
  },
  "weight_gap": {

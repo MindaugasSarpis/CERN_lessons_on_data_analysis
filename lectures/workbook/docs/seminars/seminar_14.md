@@ -341,6 +341,11 @@ correcting the ones before; it takes `-999.0` as a number like the
 neuron. `DecisionTreeClassifier(max_depth=1)` is one cut on one column,
 the best it finds; `tree_.threshold[0]` is where it cuts. The loop prints
 only the left-out columns after which one cut is no longer perfect.
+The tree picks the cut that separates the two labels most, not the cut
+with the most rows right: without `Weight` it cuts `DER_mass_MMC` at 96.2,
+both sides stay mostly background, and 0.6597 is the score of "always
+background". The lecture's cut on the transverse mass, chosen by rows
+right, scores 0.6973.
 
 **Notice:** with `Weight` the trees reach 1.0, and one cut on `Weight` alone at 0.0126 does too; without it, 0.8394. When the first prompt was run in five new chats on 22 December 2026, every reply left `Weight` out and said why, gave the baseline, and reported 84.1 to 84.2% on test rows it chose itself (`b` and `v`, or `v` only). Today's replies may differ: the loop above is the check either way.
 
