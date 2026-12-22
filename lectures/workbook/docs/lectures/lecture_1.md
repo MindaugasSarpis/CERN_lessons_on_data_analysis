@@ -450,11 +450,12 @@ plausible range (15 to 35 °C; the record's highest unflagged maximum is
 
 **The course's rules for LLMs, in full.** LLMs may be used in the seminars
 and in the project. Every use that produced a result is written in the
-project's file `AI_USE.md`: one entry per result, with the tool, the
-prediction made before asking, the check that was done and its number.
-The author answers for every number and every line of the project,
-whoever wrote it first; a result its author cannot explain does not
-count. The method lives in the project's scripts, never only in a chat.
+project's file `AI_USE.md`: one entry per result, in four lines: the tool,
+the prediction made before asking, what was verified and what was
+validated, each check with its number. A kind that was not checked is
+written "not checked". The author answers for every number and every line
+of the project, whoever wrote it first; a result its author cannot explain
+does not count. The method lives in the project's scripts, never only in a chat.
 Personal data, grades, passwords and keys are never pasted into a chat or
 committed. Free tools are enough. `AI_USE.md` is read for its checks, not
 for how little a tool was used.
