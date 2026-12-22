@@ -916,16 +916,16 @@ hideInToc: true
 class: demo
 ---
 
-# Three Patterns on Twelve Lines of the **Log**
+# Four Patterns on Twelve Lines of the **Log**
 
 <div class="note-text">A pattern is text. It matches wherever that text stands on the line.</div>
 
 <GrepLines src="p3_grep" class="fig-fill mt-sm" />
 
 <!--
-**Do:** three presses; the room counts the lit lines before the number is read. `404`: 2 of 12 lit, lines 51 (status 404) and 281 (status 200, size 4045); the command prints `16045`. `" 404 `: 1 of 12, line 51; `10845`. `-v GET`: 3 of 12, lines 1079 (a `HEAD` request), 1 421 675 (no method, status 400) and 1 891 715 (the piece `alyssa.p`); `4069`.
+**Do:** three of the four buttons; the room counts the lit lines before the number is read. `404`: 2 of 12 lit, lines 51 (status 404) and 281 (status 200, size 4045); the command prints `16045`. `" 404 `: 1 of 12, line 51; `10845`. `-v GET`: 3 of 12, lines 1079 (a `HEAD` request), 1 421 675 (no method, status 400) and 1 891 715 (the piece `alyssa.p`); `4069`.
 **Say:** each request is cut in the middle to fit the row; host, time, status and size are whole. On the whole file the three counts are 16 045, 10 845 and 4069.
-**If asked:** the third button, `13/Jul/1995:09`: 3 of 12, `14926` on the file.
+**If asked:** the button not pressed, `13/Jul/1995:09`: 3 of 12, `14926` on the file.
 (~3 min)
 -->
 
@@ -1546,7 +1546,7 @@ class: demo
 
 # Requests per Hour, 1–28 July **1995**
 
-<div class="note-text">Each step is one row of the tally. Space Shuttle Discovery lifted off from Kennedy Space Center on 13 July at 09:41:55 (NASA).</div>
+<div class="note-text">Each step or bar is one row of the tally. Space Shuttle Discovery lifted off from Kennedy Space Center on 13 July at 09:41:55 (NASA).</div>
 
 <TallyChart src="p3_pipe" keyname="day_hour" class="fig-fill mt-sm" />
 

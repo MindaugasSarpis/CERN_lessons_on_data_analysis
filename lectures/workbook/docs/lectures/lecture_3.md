@@ -41,8 +41,8 @@ Learning (next-word counts).
    standard output and standard error; standard input and the pipe; the
    last twelve bytes; a checksum by hand, the remainder, line 1's checksum,
    what a sum misses (`TextBytes`, demo), SHA-256, the check against the
-   source; one hour counted with `grep`; the machine's answer; three
-   patterns on twelve lines (`GrepLines`, demo).
+   source; one hour counted with `grep`; the machine's answer; patterns
+   on twelve lines (`GrepLines`, demo).
 4. **A tally by key** (slides 34–45): three rows of the room count 24 slips
    (with the room); a tally; requests per hour of the day, one stage at a
    time (live); lines in and out of each stage (`PipeStages`, demo); the
@@ -526,7 +526,7 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
 
     **Skip list, in this order:** the last click of slide 47 (the second
     run and the two checksums); the "UTC" button of slide 41 (read its
-    caption only); the third press of `GrepLines` (slide 32, `-v GET`).
+    caption only); the button `-v GET` of `GrepLines` (slide 32).
 
     **Reserve, for an early finish,** shown before the answer slide: For
     the Curious 7 (a tally by status), 3 (the tally in one pass), 2 (the

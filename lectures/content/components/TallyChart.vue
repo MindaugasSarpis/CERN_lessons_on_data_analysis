@@ -200,7 +200,7 @@ const label = computed(() => (cur.value
 </script>
 
 <template>
-  <DemoFrame class="tc" :ready="ready" side="13rem" instruction="Drag along the hours; then count by another key.">
+  <DemoFrame class="tc" :ready="ready" side="13rem" instruction="Drag along the rows; then count by another key.">
     <template #plot>
       <DemoPlot v-slot="{ id }" :box="box" interactive :label="label" @press="at" @drag="at">
         <template v-if="ax.ready">

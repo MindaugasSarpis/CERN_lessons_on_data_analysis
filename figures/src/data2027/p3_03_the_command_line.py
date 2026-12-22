@@ -665,7 +665,7 @@ def main() -> int:
     # UTC: computed by a program, not by a stage
     utc_t = {"hour_of_day": sorted(hod_utc.items()), "day_hour": sorted(dh_utc.items(),
              key=lambda kv: dt.datetime.strptime(s(kv[0]), "%d/%b/%Y:%H")), "day": sorted(day_utc.items())}
-    pipe["utc"] = {"caption": "the shift is done by a program, not by a stage",
+    pipe["utc"] = {"caption": "+4 h is a program, not a filter; the piece has no time",
                    **{k: {"rows": len(v), "tally": [[n, s(kk)] for kk, n in v],
                           "largest": [max(n for _, n in v), s(max(v, key=lambda kv: kv[1])[0])]} for k, v in utc_t.items()}}
 
