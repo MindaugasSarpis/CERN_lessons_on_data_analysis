@@ -46,7 +46,7 @@ Every symbol the lectures write, how it is read aloud and what it means, in the 
 | $\log_2 N$ | log two of N | how many halvings bring N down to 1 | week 12 | the base is always written |
 | $O(N)$ | order N | how a cost grows with N, constant factors dropped | week 12, For the Curious | For the Curious only |
 | $f$ | f | the share of the work that splits | week 13 | cores written as a word in the formula |
-| $x_1,\ x_2;\ w_1,\ w_2$ | x one, x two; w one, w two | two columns of one row; their weights | week 14 | here the small number is the column; in xᵢ of week 7 it is the row |
+| $x_1,\ x_2;\ w_1,\ w_2$ | x one, x two; w one, w two | two inputs of a neuron and their weights: two columns of one row, or the two numbers of a word | week 14 | here the small number is the column; in xᵢ of week 7 it is the row |
 | $j$ | j | which column, feature or parameter | week 14 | For the Curious only in week 14 |
 | $u$ | u | the score, w₁x₁ + w₂x₂ + b | week 14 | not z |
 | $\ln$ | natural log | the power of e that gives the number after it | week 9, For the Curious; week 14 | – |

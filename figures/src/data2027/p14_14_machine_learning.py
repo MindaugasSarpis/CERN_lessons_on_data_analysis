@@ -530,22 +530,7 @@ def part_atlas():
     put("hand_counts_test", counts((-30 * x1tm + 40 * x2tm - 900000) > 0, yt == 1), "rows", "the same on the test rows, exact")
     put("hand_mean_loss", mean_loss(sigmoid(-0.03 * x1 + 0.04 * x2 - 0.9), y), "", "mean loss, training rows")
     ids = tr["EventId"].to_numpy()
-    rows3 = {}
-    for e in [100007, 100001, 100000]:
-        k = int(np.flatnonzero(ids == e)[0])
-        a, b_ = -0.03 * x1[k], 0.04 * x2[k]
-        u = a + b_ - 0.9
-        yh = float(sigmoid(u)); p = yh if y[k] == 1 else 1 - yh
-        rows3[str(e)] = {"x1": x1[k], "x2": x2[k], "w1x1": a, "w2x2": b_, "u": u, "yhat": yh, "p": p,
-                         "loss": -math.log(p), "label": int(y[k])}
-    put("hand_three_rows", rows3, "", "three rows through the hand-set neuron")
-    prod = math.prod(r["p"] for r in rows3.values())
-    put("hand_three_product", prod, "", "product of the three p, unrounded")
-    put("hand_three_product_rounded", 0.874 * 0.783 * 0.242, "", "product of the three shown numbers")
-    put("hand_three_minus_ln_product", -math.log(prod), "", "-ln of the product")
-    put("hand_three_loss_sum", sum(r["loss"] for r in rows3.values()), "", "sum of the three losses")
-    put("hand_row100007_doubled_u", 2 * rows3["100007"]["u"], "", "u with w1, w2, b doubled")
-    # the same three rows at the weights of the cut (w1 = -0.03, w2 = 0, b = 0.9): row 100000 is then
+    # three rows at the weights of the cut (w1 = -0.03, w2 = 0, b = 0.9): row 100000 is then
     # followed with one set of weights from the score to the update
     cut3 = {}
     for e in [100000, 100001, 100007]:
@@ -788,6 +773,7 @@ def part_atlas():
     put("n31_test", n31_test, "rows / share", "test rows after 3000 passes at three cuts on yhat")
     # row 100000 (the row of the slide "The Columns of One Collision") under every rule of the lecture
     u_cut = -0.03 * x1[0] + 0.9
+    u_hand = -0.03 * x1[0] + 0.04 * x2[0] - 0.9
     u_tr2 = rw[0] * x1[0] + rw[1] * x2[0] + rw[2]
     u_tr2_full = w2g[0] * x1[0] + w2g[1] * x2[0] + w2g[2]
     u30 = float(Z[0] @ w30 + b30)
@@ -798,8 +784,7 @@ def part_atlas():
     put("row100000_by_rule", {
         "row": {"EventId": int(ids[0]), "x1": x1[0], "x2": x2[0], "Weight": wtr[0], "label": "s" if y[0] else "b"},
         "cut": {"w1": -0.03, "w2": 0.0, "b": 0.9, "u": u_cut, "yhat": float(sigmoid(u_cut)), "says": says(u_cut)},
-        "hand": {"w1": -0.03, "w2": 0.04, "b": -0.9, "u": rows3["100000"]["u"], "yhat": rows3["100000"]["yhat"],
-                 "says": says(rows3["100000"]["u"])},
+        "hand": {"w1": -0.03, "w2": 0.04, "b": -0.9, "u": u_hand, "yhat": float(sigmoid(u_hand)), "says": says(u_hand)},
         "trained2": {"w1": rw[0], "w2": rw[1], "b": rw[2], "u": u_tr2, "yhat": float(sigmoid(u_tr2)), "says": says(u_tr2),
                      "u_unrounded_weights": u_tr2_full, "yhat_unrounded_weights": float(sigmoid(u_tr2_full))},
         "n30": {"u": u30, "yhat": float(sigmoid(u30)), "says": says(u30)},
@@ -898,10 +883,6 @@ def part_atlas():
     assert presets[2]["right"] == ch["right"] and presets[3]["right"] == ct2["right"] and presets[4]["right"] == nb
     put("playground_presets", presets, "rows", "PerceptronPlayground: w1, w2 per GeV and b of each preset, and the "
         "training rows right (signal if u > 0, exact in integers of MeV)")
-    k7 = int(np.flatnonzero(ids == 100007)[0])
-    put("playground_row100007_u", {p_["id"]: (round(p_["w1"] * 1e4) * int(x1m[k7]) + round(p_["w2"] * 1e4) * int(x2m[k7])
-                                               + round(p_["b"] * 1e3) * 10000) / 1e7 for p_ in presets}, "",
-        "u of row 100007 at each preset, exact")
     put("playground_row100000_u", {p_["id"]: (round(p_["w1"] * 1e4) * int(x1m[0]) + round(p_["w2"] * 1e4) * int(x2m[0])
                                                + round(p_["b"] * 1e3) * 10000) / 1e7 for p_ in presets}, "",
         "u of row 100000 at each preset, exact")
@@ -1102,51 +1083,22 @@ def part_candle():
     inv = list(ids)
     put("candle_ids_first6", [[w, ids[w]] for w in inv[:6]], "", "ids in order of first appearance")
     put("candle_id_last", [inv[-1], len(inv) - 1], "", "the last id")
-    sent = "now that water was produced by the candle".split()
-    put("candle_card_sentence_ids", [ids[w] for w in sent], "", "ids of the card's sentence")
     raw_l = [re.sub(r"\s+", " ", t) for t in (six[a:b] for a, b in zip(
         [m.start() for m in re.finditer(r"^LECTURE [IVX]+\.\s*$", six, re.M)],
         [m.start() for m in re.finditer(r"^LECTURE [IVX]+\.\s*$", six, re.M)][1:] + [len(six)]))]
     def where(s):
         return [k + 1 for k, t in enumerate(raw_l) if s in t.replace("’", "'")]
-    put("candle_card_sentence_lecture", where("Now, that water was produced by the candle."), "lecture", "lectures holding the sentence")
-    put("candle_room_sentence_lecture", where("You see how it burns in the air."), "lecture", "lectures holding the sentence")
-
     first = collections.Counter(W[:-1])   # how often a word has a next word
     fol = collections.defaultdict(collections.Counter)
     for a, b in zip(W, W[1:]):
         fol[a][b] += 1
     def top(w, n):
         return [[b, c] for b, c in sorted(fol[w].items(), key=lambda t: (-t[1], ids[t[0]]))[:n]]
-    after = {}
-    for w in ["carbonic", "lime", "the", "at", "of", "you", "see", "it"]:
-        after[w] = {"count": cnt[w], "as_first_of_pair": first[w], "different": len(fol[w]), "top": top(w, 8)}
-    put("candle_followers", after, "", "followers of chosen words (count, pairs it starts, distinct followers, top 8)")
-    put("candle_share_acid_after_carbonic", fol["carbonic"]["acid"] / first["carbonic"], "share", "63 / 64")
     put("candle_share_the_after_of", fol["of"]["the"] / first["of"], "share", "")
-    put("candle_minus_ln_the_after_of", [-math.log(fol["of"]["the"] / first["of"]), -math.log(0.285)], "",
-        "-ln of the unrounded and of the rounded share")
-    at_top3 = sum(c for _, c in top("at", 3))
-    put("candle_at_rest", first["at"] - at_top3, "occurrences", "after 'at', beyond the three most frequent followers")
     pof = [(a, b, c) for (a, b, c) in zip(W, W[1:], W[2:]) if a == "piece" and b == "of"]
     pc = collections.Counter(c for _, _, c in pof)
     put("candle_after_piece_of", {"count": len(pof), "top": sorted(pc.items(), key=lambda t: (-t[1], ids[t[0]]))[:6],
                                   "the": pc.get("the", 0)}, "", "words after 'piece of'")
-    room = "you see how it burns in the air".split()
-    steps = []
-    prod = 1.0
-    hits = 0
-    for a, b in zip(room, room[1:]):
-        sh = fol[a][b] / first[a]
-        prod *= sh
-        best = top(a, 3)
-        hits += best[0][0] == b
-        steps.append({"given": a, "word": b, "count": fol[a][b], "of": first[a], "share": sh, "top3": best})
-    put("candle_room_steps", steps, "", "the room's sentence, each word given the one before")
-    put("candle_room_hits", hits, "places of 7", "places where the most frequent follower is the text's word")
-    put("candle_room_product", prod, "", "product of the seven shares")
-    put("candle_room_losses", {"minus_ln": [-math.log(t["share"]) for t in steps],
-                               "mean": -math.log(prod) / len(steps)}, "", "-ln of each of the seven shares, and their mean")
     # ---- the question of Lecture IV and its answer: the thread of the lecture's second half
     QUESTION, ANSWER = "Why does a piece of potassium decompose water?", "Because it finds oxygen in the water."
     q_words, a_words = word_re.findall(QUESTION.lower()), word_re.findall(ANSWER.lower())
@@ -1175,8 +1127,8 @@ def part_candle():
     put("candle_question_marks", {"six_lectures": six.count("?"), "per_lecture": [t.count("?") for t in raw_l]}, "characters",
         "question marks between the heading of Lecture I and the Lecture on Platinum")
     put("candle_followers_question", {w: {"count": cnt[w], "as_first_of_pair": first[w], "different": len(fol[w]),
-                                          "top": top(w, 8)} for w in ["of", "piece", "decompose", "because", "finds", "water"]}, "",
-        "followers of words of the question and of its answer (count, pairs it starts, distinct followers, top 8)")
+                                          "top": top(w, 8)} for w in ["of", "piece", "decompose", "because", "finds", "water", "the", "carbonic"]}, "",
+        "followers of words of the question, of its answer and of the demo's buttons (count, pairs it starts, distinct followers, top 8)")
 
     # ---- pieces of words: the most frequent pair of neighbouring pieces is joined, again and again
     def learn_pieces(n_merges, tie):
@@ -1296,11 +1248,6 @@ def part_candle():
         "count of each pair / pairs its first word starts, the product, and whether the words stand in the text in this order")
 
     # generation
-    g = ["the"]
-    for _ in range(12):
-        g.append(top(g[-1], 1)[0][0])
-    g_greedy = list(g)
-    put("candle_generate_greedy", " ".join(g), "", "most frequent follower, 12 words after 'the'")
     GEN_SEED, GEN_WORDS = 3, 12
     def drawn_line(start, n_):
         """Draw number n_ (1, 2, ...) from `start`: mulberry32(seed + n_ - 1), as NextWordCounts draws."""
@@ -1312,17 +1259,9 @@ def part_candle():
                 break
             g_.append(items[draw_index([c for _, c in items], r())][0])
         return " ".join(g_)
-    put("candle_generate_drawn", drawn_line("the", 1), "",
-        "mulberry32(3) of components/demo/rng.js; followers ordered by count, then id; the first whose running "
-        "count passes r x the word's count; 12 words after 'the'")
-    put("candle_generate_drawn_more", {w_: [drawn_line(w_, n_) for n_ in (1, 2, 3)] for w_ in ["the", "you", "at"]}, "",
-        "the first three drawn lines from each word (seeds 3, 4, 5)")
     def pairs_of_line_in_text(line):
         ws = line.split()
         return all(fol[a][b] > 0 for a, b in zip(ws, ws[1:]))
-    put("candle_generate_drawn_in_text", {"every_pair_occurs": pairs_of_line_in_text(drawn_line("the", 1)),
-                                          "line_occurs": (" " + drawn_line("the", 1) + " ") in (" " + " ".join(W) + " ")}, "",
-        "the drawn line from 'the': every neighbouring pair occurs in the text; the line as a whole does not")
     GEN_START = "because"
     g_top = [GEN_START]
     for _ in range(GEN_WORDS):
@@ -1370,7 +1309,7 @@ def part_candle():
     ctxs = {"piece": context(["a", "piece", "of"], [3, 0], [[0, 0], [1, 0], [0, 0]]),
             "carbonic": context(["of", "the", "carbonic"], [0, 3], [[0, 0], [0, 0], [0, 1]])}
     # the loss of the text's word ("potassium", "acid") with the weight 0.909 always at one place, and with
-    # attention; the same table for "wood", the first choice, under its own name
+    # attention
     def loss_table(truth_):
         def loss_of(key, wt_):
             return -math.log(mix(ctxs[key]["shares"], wt_)[cands.index(truth_[key])])
@@ -1390,13 +1329,11 @@ def part_candle():
         c_["mean_loss_by_score"] = [mean_loss_at(soft_([v if i == at_ else 0 for i in range(3)])) for v in grid_s]
         c_["mean_loss_limit"] = mean_loss_at([1.0 if i == at_ else 0.0 for i in range(3)])
     att = {"words": cands, "contexts": ctxs, "score_grid": grid_s, "loss_table": fixed, "loss_table_words": truth,
-           "loss_table_score": 3, "loss_table_wood": loss_table({"piece": "wood", "carbonic": "acid"}),
+           "loss_table_score": 3,
            "potassium_share_weight_on_last": p_last,
            "e3": math.exp(3), "total": 2 + math.exp(3), "vocabulary": len(cnt)}
     put("candle_attention", att, "", "counts at distance 3, 2, 1 before the gap, as shares of five words; scores = ask x hold, "
         "added; softmax; weighted mean of the three rows")
-    p_of = ctxs["piece"]["shares"][2][1]
-    put("candle_wood_of_alone", [p_of, -math.log(p_of)], "", "'wood' from the row of 'of' alone: 9 / 352, and its loss")
     # ---- WordLists: two numbers for every word and three for every next word, trained by the lecture's step
     def count_matrix(ws):
         Cm = np.zeros((V, V))
@@ -1577,7 +1514,6 @@ def part_candle():
         "whether the passage holds the words the slides name; NextWordCounts offers all six as buttons")
     assert all(w in ids for w in chips) and "the" in pw and "of" in pw
     joined = " " + " ".join(pw) + " "
-    put("candle_passage_holds_room_sentence", " you see how it burns in the air " in joined, "", "must be false")
     put("candle_passage_holds_answer", (" " + " ".join(a_words) + " ") in joined or (" " + " ".join(q_words) + " ") in joined, "",
         "whether the passage holds the question or its answer: must be false")
     assert not NUM["candle_passage_holds_answer"]["value"]
@@ -1586,7 +1522,7 @@ def part_candle():
     for (a, b), c in sorted(pairs.items(), key=lambda t: (ids[t[0][0]], -t[1], ids[t[0][1]])):
         grouped.setdefault(ids[a], []).extend([ids[b], c])
     # SoftmaxTemperature: twenty words at each temperature, the first two presses of "draw". The block the demo
-    # reads is the row of "of" (the, wood, potassium, paper); the old example after "at" stays in p14.json
+    # reads is the row of "of" (the, wood, potassium, paper)
     SM_SEED, SM_N, SM_T = 14, 20, [0.1, 0.5, 1, 2, 3]
     def softmax_block(prompt, sm_words, sm_counts):
         sm_scores = [round(math.log(c), 3) for c in sm_counts]      # as the slides print them
@@ -1601,10 +1537,6 @@ def part_candle():
         return {"prompt": prompt, "words": sm_words, "counts": sm_counts, "scores": sm_scores, "seed": SM_SEED,
                 "draws": SM_N, "temperatures": SM_T,
                 "tally": {str(T): [sm_tally(T, 1), sm_tally(T, 2)] for T in SM_T}}
-    put("softmax_draws", softmax_block("at", [b for b, _ in top("at", 3)], [c for _, c in top("at", 3)]), "",
-        "the old example of SoftmaxTemperature: scores = ln of the counts after 'at' (printed to three "
-        "decimals, used with every digit); twenty draws at each temperature with mulberry32(14) (first press of 'draw') "
-        "and mulberry32(15) (second)")
     softmax_json = softmax_block("of", of_words, of_counts)
     put("softmax_draws_of", softmax_json, "", "SoftmaxTemperature: scores = ln of the counts of four words after 'of'; twenty "
         "draws at each temperature with mulberry32(14) (first press of 'draw') and mulberry32(15) (second); the tally in "
@@ -1665,7 +1597,7 @@ def part_vilnius():
 # ================================================================ functions
 def part_functions():
     e = math.e
-    put("fn_exp", {"-2": math.exp(-2), "0": 1.0, "2": math.exp(2), "1.939": math.exp(1.939), "-1.939": math.exp(-1.939),
+    put("fn_exp", {"-2": math.exp(-2), "0": 1.0, "2": math.exp(2),
                    "-0.5": math.exp(-0.5), "0.65": math.exp(0.65), "-0.65": math.exp(-0.65)}, "", "e to a power")
     # the score of row 100000 at the cut, u = -0.650, through e, the sigmoid and the softmax of two scores:
     # each step from the three decimals of the step before, as the slides show them
@@ -1677,26 +1609,15 @@ def part_functions():
     em65 = round(math.exp(-0.65), 3)
     put("fn_softmax_two_scores_m0p65", [math.exp(-0.65), em65 + 1, em65 / (em65 + 1), math.exp(-0.65) / (math.exp(-0.65) + 1)], "",
         "scores (-0.650, 0): e^-0.650; the total of the shown numbers; 0.522 / 1.522; the share unrounded (the sigmoid of -0.650)")
-    put("fn_sigmoid_chain_1p939", [1 + math.exp(-1.939), 1 / (1 + math.exp(-1.939))], "", "1 + e^-1.939 and its inverse")
     put("fn_sigmoid", {"-2": 1 / (1 + e ** 2), "0": 0.5, "2": 1 / (1 + e ** -2), "-1.5": 1 / (1 + e ** 1.5),
                        "0.5": 1 / (1 + e ** -0.5), "-0.65": 1 / (1 + e ** 0.65)}, "", "sigmoid")
     put("fn_ln", {"1": 0.0, "0.5": math.log(0.5), "0.1": math.log(0.1), "0.01": math.log(0.01), "0.25": math.log(0.25),
                   "0.9": math.log(0.9)}, "", "natural log")
-    sc = [math.log(45), math.log(18), math.log(6)]
     def soft(s, T):
         ex = [math.exp(v / T) for v in s]
         return ex, sum(ex), [v / sum(ex) for v in ex]
-    put("fn_softmax_at_scores", sc, "", "ln 45, ln 18, ln 6")
-    put("fn_softmax_at", {str(T): dict(zip(["e", "total", "shares"], soft(sc, T))) for T in [0.1, 0.5, 1, 2, 3]}, "",
-        "softmax of the scores / T")
-    put("fn_softmax_at_scores_div_0p1", [v / 0.1 for v in sc], "", "scores at T = 0.1")
-    sc3 = [round(v, 3) for v in sc]
-    put("fn_softmax_at_3dec", soft(sc3, 1)[2], "", "shares from the scores rounded to 3 decimals")
-    sc2 = [round(v, 2) for v in sc]
-    put("fn_softmax_at_2dec", soft(sc2, 1)[2], "", "shares from the scores rounded to 2 decimals")
     put("fn_softmax_textbook", {str(T): dict(zip(["e", "total", "shares"], soft([2.0, 1.0, 0.1], T))) for T in [1, 2]}, "",
         "scores 2.0, 1.0, 0.1")
-    put("fn_softmax_two_classes", math.exp(2) / (math.exp(2) + 1), "", "scores (2, 0)")
     put("fn_pairs", {"8": 64, "1000": 10 ** 6, "33236": 33236 ** 2}, "scores", "N x N")
 
 
@@ -1729,8 +1650,6 @@ def part_published():
          "hls4ml is a Python package for machine learning inference in FPGAs. We create firmware implementations of machine learning algorithms using high-level synthesis (HLS)."),
         ("pub_gpt2_parameters", 1.5e9, "parameters", "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
          "Our largest model, GPT-2, is a 1.5B parameter Transformer (abstract; table 2 lists 1542M)"),
-        ("pub_gpt3_parameters", 1.75e11, "parameters", "https://arxiv.org/abs/2005.14165 (Brown et al., 'Language Models are Few-Shot Learners', 28 May 2020)",
-         "175 billion parameters, 10x more than any previous non-sparse language model"),
         ("pub_gpt2_sizes", {"pieces": 50257, "context_tokens": 1024, "layers": 48, "list_length": 1600,
                             "parameters_millions": 1542, "text_GB": 40}, "",
          "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf (Radford et al., 2019)",

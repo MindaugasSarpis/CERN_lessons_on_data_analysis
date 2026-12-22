@@ -285,20 +285,6 @@
   }
  },
  "loss_table_score": 3,
- "loss_table_wood": {
-  "attention": {
-   "carbonic": 0.07085483,
-   "piece": 1.0873654
-  },
-  "last": {
-   "carbonic": 0.07085483,
-   "piece": 3.1985299
-  },
-  "two_back": {
-   "carbonic": 0.8840694,
-   "piece": 1.0873654
-  }
- },
  "loss_table_words": {
   "carbonic": "acid",
   "piece": "potassium"

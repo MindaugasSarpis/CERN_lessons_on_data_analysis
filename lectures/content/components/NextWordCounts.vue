@@ -33,7 +33,7 @@
   stores the first three lines from the start word; a difference is an error
   in the console.
 
-  Numbers checked (data2027/p14_text.json; p14.json candle_followers,
+  Numbers checked (data2027/p14_text.json; p14.json
   candle_followers_question, candle_generate_because)
     of (1156): the 330 (0.285), a 63, this 58, water 39, air 35, it 29,
       carbon 26, these 25; 228 different, 220 more

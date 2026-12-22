@@ -534,7 +534,7 @@
     "w"
    ],
    "read": "x one, x two; w one, w two",
-   "meaning": "two columns of one row; their weights",
+   "meaning": "two inputs of a neuron and their weights: two columns of one row, or the two numbers of a word",
    "first": "week 14",
    "week": 14,
    "rule": "here the small number is the column; in xᵢ of week 7 it is the row"

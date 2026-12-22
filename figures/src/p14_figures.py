@@ -12,9 +12,9 @@ a sigmoid, a loss, a sum of products) is recomputed here and compared with
 p14.json; a difference stops the build (_same).
 
 The slide of each figure (deck 14_Machine_Learning.md): opening 4,
-collision 6, cut 8, points 14, share 17, exp 18, sigmoid 19, ln 21, loss 22,
-step_loss 24, training 27, calibration 28, products 29, weight 31,
-pair_score 48, sizes 53, answer 57; For the Curious: window 62, bend 70.
+collision 6, cut 8, points 13, share 16, exp 17, sigmoid 18, ln 20, loss 21,
+step_loss 23, training 26, calibration 27, products 28, weight 30,
+pair_score 45, answer 56; For the Curious: window 62, bend 69.
 One row is followed from the score to the loss, row 100000 at the weights of
 the cut (w1 = -0.03, w2 = 0, b = 0.9): ringed in points, its u = -0.650 in exp
 and sigmoid, its loss in loss.
@@ -144,8 +144,8 @@ def _collision():
     lep, tau, met = (float(r[k]) for k in ("PRI_lep_pt", "PRI_tau_pt", "PRI_met"))
     phi = {k: float(r[f"PRI_{k}_phi"]) for k in ("lep", "tau", "met")}
     x1, x2 = float(r["DER_mass_transverse_met_lep"]), float(r["PRI_tau_pt"])
-    _same(x1, "hand_three_rows", pick=lambda v: v["100000"]["x1"])
-    _same(x2, "hand_three_rows", pick=lambda v: v["100000"]["x2"])
+    _same(x1, "cut_three_rows", pick=lambda v: v["rows"]["100000"]["x1"])
+    _same(x2, "cut_three_rows", pick=lambda v: v["rows"]["100000"]["x2"])
     mt = math.sqrt(2 * lep * met * (1 - math.cos(phi["lep"] - phi["met"])))
     assert abs(mt - x1) < 0.05, f"transverse mass {mt} against {x1}"
     assert r["Label"] == "s" and r["EventId"] == "100000"
@@ -195,7 +195,7 @@ def _collision():
     style.save(fig, "viz_p14_collision")
 
 
-# ---- slides 8, 14 and 17: one cut on x1 ------------------------------------------------------
+# ---- slides 8, 13 and 16: one cut on x1 ------------------------------------------------------
 
 def x1_hists():
     """Training rows per 10 GeV of x1, from 0; the last bin is 150 and above."""
@@ -294,7 +294,7 @@ def _share():
     style.save(fig, "viz_p14_share")
 
 
-# ---- slides 18 to 22: e, the sigmoid, ln, the loss -----------------------------------------
+# ---- slides 17 to 21: e, the sigmoid, ln, the loss -----------------------------------------
 
 def _exp():
     """e to the power u from -2 to 2, the three points of the table, and the
@@ -431,7 +431,7 @@ def _loss():
     style.save(fig, "viz_p14_loss")
 
 
-# ---- slides 24, 27 and 28: the slope, the passes ---------------------------------------------------
+# ---- slides 23, 26 and 27: the slope, the passes ---------------------------------------------------
 
 def _step_loss():
     """The first eight rows, w1 = -0.03, w2 = 0: over b, the wrong rows
@@ -547,7 +547,7 @@ def _calibration():
     style.save(fig, "viz_p14_calibration")
 
 
-# ---- slide 29: 30 columns ---------------------------------------------------------------------
+# ---- slide 28: 30 columns ---------------------------------------------------------------------
 
 def _products():
     """Row 100000's 30 products (weight × rescaled input), largest first,
@@ -586,7 +586,7 @@ def _products():
     style.save(fig, "viz_p14_products")
 
 
-# ---- slide 31: `Weight` --------------------------------------------------------------------------
+# ---- slide 30: `Weight` --------------------------------------------------------------------------
 
 def _weight():
     """`Weight` of all 818 238 rows on a logarithmic axis, the rows of each
@@ -603,28 +603,27 @@ def _weight():
     assert hi == num("atlas_weight_background_min")
     assert math.floor(math.log10(num("atlas_weight_background_max")) * 10) == max(b)
     assert num("atlas_weight_below_0p01") == {"background": 0, "signal": table["signal"]}
-    fig, ax = plt.subplots(figsize=(9.4, 2.0))
-    for bins, c, name in ((s, SIG, "signal"), (b, BKG, "background")):
+    fig, ax = plt.subplots(figsize=(6.2, 3.2))
+    for bins, c, name, at in ((s, SIG, "signal", (1.7e-3, 1.0e5)), (b, BKG, "background", (0.1, 0.8e5))):
         ks = np.arange(min(bins), max(bins) + 1)
         counts = np.array([bins.get(int(k), 0) for k in ks])
         edges = 10.0 ** (np.append(ks, ks[-1] + 1) / 10)
         ax.stairs(counts, edges, fill=True, color=c, alpha=0.30, lw=0, zorder=2)
-        ax.stairs(counts, edges, color=c, lw=1.5, zorder=3,
-                  label=f"{name}: {style.thousands(sum(bins.values()))} rows")
+        ax.stairs(counts, edges, color=c, lw=1.5, zorder=3)
+        ax.text(*at, name, color=c, fontsize=12, ha="center", va="center")
     ax.axvspan(lo, hi, color=style.FG, alpha=0.06, lw=0, zorder=0)
     ax.plot([0.01, 0.01], [0, 1.6e5], color=style.FG, lw=1.3, ls="--", zorder=4)
     ax.text(0.0094, 1.5e5, "0.01", color=style.FG, fontsize=TXT, ha="right", va="top")
-    ax.text(0.024, 0.66e5, f"nothing between\n{lo:.4f} and {hi:.4f}",
-            color=style.FG2, fontsize=11.5, ha="left", va="center", linespacing=1.2)
+    ax.text(0.0265, 1.5e5, f"nothing between\n{lo:.4f} and {hi:.4f}",
+            color=style.FG2, fontsize=11.5, ha="left", va="top", linespacing=1.2)
     ax.set_xscale("log")
-    ax.legend(loc="upper left", bbox_to_anchor=(0.455, 1.02), fontsize=11.5, handlelength=1.4)
     ax.yaxis.set_major_formatter(style.ThousandsFormatter())
     ax.set_yticks([0, 50000, 100000, 150000])
     ax.set(xlabel="Weight (logarithmic axis)", ylabel="rows", xlim=(1e-4, 10), ylim=(0, 1.6e5))
     style.save(fig, "viz_p14_weight")
 
 
-# ---- slide 48: attention -------------------------------------------------------------------------
+# ---- slide 45: attention -------------------------------------------------------------------------
 
 def _pair_score():
     """The score of a pair as multiply-and-add: "of" asks with (3, 0);
@@ -681,34 +680,6 @@ def _pair_score():
     a2.set_yticks([0, 0.5, 1])
     style.panel_label(a2, "next word after “a piece of”")
     style.save(fig, "viz_p14_pair_score")
-
-
-# ---- slide 52: parameters ------------------------------------------------------------------------
-
-def _sizes():
-    """The number of trained numbers on a logarithmic axis: one neuron on
-    two columns (3), on 30 columns (31), the counted word pairs (15 303),
-    GPT-2 (1.5 × 10^9), GPT-3 (1.75 × 10^11)."""
-    two = len(num("train2_weights_rounded"))
-    thirty = len(num("n30_weights")) + 1
-    pairs = num("candle_distinct_pairs")
-    gpt2, gpt3 = num("pub_gpt2_parameters"), num("pub_gpt3_parameters")
-    assert (two, thirty, pairs, gpt2, gpt3) == (3, 31, 15303, 1.5e9, 1.75e11)
-    rows = [("one neuron, two columns", two, "3"), ("one neuron, 30 columns", thirty, "31"),
-            ("counted word pairs", pairs, style.thousands(pairs)),
-            ("GPT-2", gpt2, r"1.5 × $10^{9}$"), ("GPT-3", gpt3, r"1.75 × $10^{11}$")]
-    fig, ax = plt.subplots(figsize=ex.WIDE)
-    y = np.arange(len(rows))[::-1]
-    for yi, (name, v, text) in zip(y, rows):
-        ax.plot([1, v], [yi, yi], color=style.DIM, lw=1.2, zorder=2)
-        ax.plot(v, yi, "o", ms=8, color=style.FG, zorder=4)
-        ax.text(v * 1.9, yi, text, color=style.FG, fontsize=13, ha="left", va="center")
-    ax.set_xscale("log")
-    ax.set_xticks([10.0 ** k for k in range(0, 13)])
-    ax.set_yticks(y, [r[0] for r in rows], fontsize=12.5)
-    ax.tick_params(axis="y", which="both", left=False, right=False)
-    ax.set(xlabel="trained numbers (logarithmic axis)", xlim=(0.6, 3e13), ylim=(-0.6, len(rows) - 0.4))
-    style.save(fig, "viz_p14_sizes")
 
 
 # ---- slide 56: the answer ------------------------------------------------------------------------
@@ -820,7 +791,6 @@ FIGURES = {
     "viz_p14_products": _products,
     "viz_p14_weight": _weight,
     "viz_p14_pair_score": _pair_score,
-    "viz_p14_sizes": _sizes,
     "viz_p14_answer": _answer,
     "viz_p14_window": _window,
     "viz_p14_bend": _bend,
