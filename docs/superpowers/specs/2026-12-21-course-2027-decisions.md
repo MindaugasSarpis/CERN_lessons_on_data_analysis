@@ -126,3 +126,24 @@ change. Newest at the bottom.
   counts slide the Gaussian is in the third series colour, since the
   average of the sets holds the first; a readout row that counts over one
   series names it ("set 2: …", "table: …").
+- **What of the review is applied** (owner, 22 Dec 2026, "Go ahead and
+  implement", after the evaluation): (1) the errors corrected and the
+  missing derivations added in all 14 lectures; (2) Lecture 7 finished and
+  the demos of Lectures 11 to 14 built on the corrected content, with
+  Lecture 13's figures. The source is `2026-12-22-course-2027-review.md`;
+  where its two parts differ, the critic's holds. Taken without asking
+  again, the cautious reading of the review's owner list:
+  - Lecture 9 shows the four references (59.9 to 151.9 km/s) in place of
+    734.5 alone, since 734.5 is unverified and slide 64 contradicts it;
+  - Lecture 11's z carries the sideband's own ±; its slide of growing z
+    stays, with the corrected numbers; the swapped condition goes to For the
+    Curious, with the pass rate measured on empty windows; the ± of the
+    method stays, and the two-width closure test explains part of it;
+  - the word likelihood stays in For the Curious (Lecture 10);
+  - Lecture 5 stays within 120 minutes;
+  - no lecture gains a demo slide on its main path.
+  **Not applied, the owner's to decide:** Algorithms to week 12, the LLM
+  lecture, verification and validation as the frame, `assert` in week 4
+  (4.2), the report slides (12.3), new theme tokens, the demo-slide limit.
+  Also left out: 7.7, 9.5, 10.5 as a new demo, and sections T1, T2, 4.1
+  and 4.3 of the review.
