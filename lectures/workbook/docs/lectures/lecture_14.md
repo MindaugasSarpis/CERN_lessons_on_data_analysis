@@ -504,8 +504,9 @@ Attention (slide 48) mixes these rows. The last word, "of", asks with the
 numbers (3, 0); each word holds two numbers, "piece" (1, 0), "a" and "of"
 itself (0, 0). The score of a pair is a multiply-and-add, the neuron's sum
 again: 3 for "piece", 0 for the others. Softmax of 0, 3, 0 gives the
-weights 0.045, 0.909, 0.045, and the weighted mean of the three rows is the
-0.127, wood 0.337, potassium 0.292, paper 0.244, acid 0.001.
+weights 0.045, 0.909, 0.045. The weighted mean of the three rows gives the
+five words the shares 0.127 (the), 0.337 (wood), 0.292 (potassium), 0.244
+(paper) and 0.001 (acid).
 
 A second context (slide 49) shows what the words are asked for. "of the
 carbonic ___" stands five times in the text, each time before "acid". Its

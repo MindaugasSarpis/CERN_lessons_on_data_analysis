@@ -1708,7 +1708,7 @@ z
    </g>
    <g id="text_14">
     <!-- nothing between -->
-    <g style="fill: #c3ccd8" transform="translate(352.32941 56.253004) scale(0.115 -0.115)">
+    <g style="fill: #c3ccd8" transform="translate(352.32941 64.049968) scale(0.115 -0.115)">
      <defs>
       <path id="STIXGeneral-Regular-51" d="M 3104 0 
 L 1773 0 
@@ -1794,7 +1794,7 @@ z
      <use xlink:href="#STIXGeneral-Regular-51" transform="translate(611.109375 0)"/>
     </g>
     <!-- 0.0057 and 0.0195 -->
-    <g style="fill: #c3ccd8" transform="translate(352.32941 71.208395) scale(0.115 -0.115)">
+    <g style="fill: #c3ccd8" transform="translate(352.32941 79.005359) scale(0.115 -0.115)">
      <defs>
       <path id="STIXGeneral-Regular-1a" d="M 2874 4134 
 L 1517 -51 
@@ -1899,13 +1899,13 @@ L 306.198214 7.2
    </g>
    <g id="legend_1">
     <g id="line2d_102">
-     <path d="M 512.256786 23.3 
-L 528.356786 23.3 
+     <path d="M 351.064084 21.22081 
+L 367.164084 21.22081 
 " style="fill: none; stroke: #7dd3fc; stroke-width: 1.5"/>
     </g>
     <g id="text_15">
      <!-- signal: 279 560 rows -->
-     <g style="fill: #f2f5f9" transform="translate(537.556786 27.325) scale(0.115 -0.115)">
+     <g style="fill: #f2f5f9" transform="translate(376.364084 25.24581) scale(0.115 -0.115)">
       <defs>
        <path id="STIXGeneral-Regular-1d" d="M 1123 2832 
 Q 1229 2726 1229 2579 
@@ -1977,13 +1977,13 @@ z
      </g>
     </g>
     <g id="line2d_103">
-     <path d="M 512.256786 40.55 
-L 528.356786 40.55 
+     <path d="M 351.064084 38.47081 
+L 367.164084 38.47081 
 " style="fill: none; stroke: #fb9584; stroke-width: 1.5"/>
     </g>
     <g id="text_16">
      <!-- background: 538 678 rows -->
-     <g style="fill: #f2f5f9" transform="translate(537.556786 44.575) scale(0.115 -0.115)">
+     <g style="fill: #f2f5f9" transform="translate(376.364084 42.49581) scale(0.115 -0.115)">
       <defs>
        <path id="STIXGeneral-Regular-4e" d="M 3232 0 
 L 1837 0 

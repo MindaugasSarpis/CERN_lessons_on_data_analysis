@@ -137,7 +137,7 @@ class: fill
 
 # The Four Counts of the Cut at 30 **GeV**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_cut.svg">
 
@@ -167,19 +167,10 @@ hideInToc: true
 
 # Efficiency, False-Alarm Rate, **Purity**
 
-<FormulaSteps steps="
-  \text{efficiency} = \frac{\text{signal kept}}{\text{all signal}}
-  = \frac{49\,488}{85\,667} = 0.578
-" />
-
-<FormulaSteps class="mt-sm" steps="
-  \text{false-alarm rate} = \frac{\text{false alarms}}{\text{all background}}
-  = \frac{39\,419}{164\,333} = 0.240
-" />
-
-<FormulaSteps class="mt-sm" steps="
-  \text{purity} = \frac{\text{signal kept}}{\text{all rows kept}}
-  = \frac{49\,488}{88\,907} = 0.557
+<FormulaSteps class="mt-md" steps="
+  \text{efficiency} = \frac{\text{signal kept}}{\text{all signal}} = \frac{49\,488}{85\,667} = 0.578
+  \text{false-alarm rate} = \frac{\text{false alarms}}{\text{all background}} = \frac{39\,419}{164\,333} = 0.240
+  \text{purity} = \frac{\text{signal kept}}{\text{all rows kept}} = \frac{49\,488}{88\,907} = 0.557
 " />
 
 <div class="note-text mt-md">The ± of a share: √n ÷ N × √(1 − share) = 0.0026 × 0.650. Efficiency: 0.5777 ± 0.0017.</div>
@@ -280,14 +271,15 @@ class: fill
 
 # The Score u: a Weighted Sum of Two **Columns**
 
-<div class="grid-side gap-md mt-sm">
+<FormulaSteps steps="\text{score} = \text{weight} \times \text{mass} + \text{weight} \times \text{momentum} + \text{constant}" />
+
+<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_points.svg">
 
 <div>
 
 <FormulaSteps steps="
-  \text{score} = \text{weight} \times \text{mass} + \text{weight} \times \text{momentum} + \text{constant}
   x_1 = 10.418
   w_1 x_1 = −0.03 \times 10.418 = −0.313
   w_2 x_2 = 0.04 \times 78.800 = +3.152
@@ -295,7 +287,7 @@ class: fill
   u = −0.313 + 3.152 − 0.9 = 1.939
 " />
 
-<div class="note-text mt-md">Row `100007`, ringed. Signal if u > 0. The subscript counts columns, not rows.</div>
+<div class="note-text mt-md">The ringed row: x₁ = 10.418, x₂ = 78.800. Signal if u > 0. The subscript counts columns, not rows.</div>
 
 </div>
 
@@ -430,7 +422,7 @@ class: fill
 
 # From a Step to the **Sigmoid**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_sigmoid.svg">
 
@@ -451,7 +443,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">ŷ = sigmoid(u): the neuron's probability that the row is signal.</div>
+<div class="note-text mt-sm">ŷ = sigmoid(u): the probability of signal.</div>
 
 </div>
 
@@ -494,7 +486,7 @@ class: fill
 
 # ln p: the Power of e That Gives **p**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_ln.svg">
 
@@ -505,7 +497,8 @@ class: fill
   e^{−0.693} = 0.5 : \quad \ln 0.5 = −0.693
   \ln 0.1 = −2.303
   \ln 0.01 = −4.605
-  \ln 0.25 = \ln (0.5 \times 0.5) = −0.693 − 0.693 = −1.386
+  \ln 0.25 = \ln (0.5 \times 0.5)
+  = −0.693 − 0.693 = −1.386
 " />
 
 <div class="note-text mt-md">The ln of a product is the sum of the ln's. Each factor of 10 lost in p adds −2.30.</div>
@@ -526,7 +519,7 @@ class: fill
 
 # The Loss of One Row: −ln **p**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_loss.svg">
 
@@ -542,8 +535,9 @@ class: fill
 
 </div>
 
-<FormulaSteps class="mt-sm" steps="
-  0.874 \times 0.783 \times 0.242 = 0.166
+<FormulaSteps class="mt-sm" steps="0.874 \times 0.783 \times 0.242 = 0.166" />
+
+<FormulaSteps steps="
   −\ln 0.166 = 1.80
   = 0.134 + 0.245 + 1.421
 " />
@@ -685,14 +679,14 @@ class: fill
 
 # The Mean Loss, Pass by **Pass**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_training.svg">
 
 <div>
 
 <FormulaSteps steps="
-  \text{rescaled } x_1 = \frac{51.655 − 49.240}{35.345} = 0.068
+  x_1 \to \frac{51.655 − 49.240}{35.345} = 0.068
   w_1 = \frac{−0.907}{35.345} = −0.0257
 " />
 
@@ -706,7 +700,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Rescaled: minus the mean, divided by s.</div>
+<div class="note-text mt-sm">Rescaled (→): minus the mean, divided by s.</div>
 
 </div>
 
@@ -728,7 +722,7 @@ class: fill
 
 # Mean Loss and Rows Right, by Hand and **Trained**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_calibration.svg">
 
@@ -775,7 +769,7 @@ class: fill
 
 <div class="card card-primary pad-compact table-compact">
 
-| Test rows right | of 100 000 |
+| Of 100 000 test rows | right |
 |--|--|
 | always background | 65 975 |
 | one cut | 69 732 |
@@ -826,17 +820,21 @@ class: fill
 
 <MachineCheck part="check" check="The baseline beside the number; the columns used; each left out in turn; the prompt asked five times.">
 
+<div class="table-compact">
+
 | Column `Weight` | rows | sum of `Weight` |
 |--|--|--|
 | signal | 279 560 | 692 |
 | background | 538 678 | 410 999.8 |
 | below 0.01 | every signal row | no background row |
 
+</div>
+
 </MachineCheck>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p14_weight.svg">
 
-<div class="note-text mt-sm">`Weight`, added over rows: the number of recorded collisions they stand for. Logarithmic axis: each mark is ten times the one before.</div>
+<div class="note-text mt-sm">Sum of <code>Weight</code>: recorded collisions. Logarithmic axis: each mark is ten times the one before.</div>
 
 <!--
 **Say:** leakage: an input that exists only because the label is known. A recorded collision has no `Weight`. One cut, `Weight` below 0.01, labels all 818 238 rows right: signal is 34.2% of the rows and 0.17% of the collisions they stand for. Nothing lies between 0.0057 and 0.0195.
@@ -867,7 +865,7 @@ class: cern
   \frac{N_\text{sig}}{\sqrt{N_\text{bkg}}} = \frac{342}{170} = 2.01
 " />
 
-<div class="note-text mt-md">N: recorded collisions, by `Weight`. √N<sub>bkg</sub>: the scatter of the background count. N<sub>bkg</sub> comes from simulation, taken as known: no sideband ±.</div>
+<div class="note-text mt-md">N: recorded collisions, by <code>Weight</code>. √N<sub>bkg</sub>: the scatter of the background count. N<sub>bkg</sub> comes from simulation, taken as known: no sideband ±.</div>
 
 <div class="note-text mt-sm">opendata.cern.ch/record/328</div>
 
@@ -886,7 +884,7 @@ class: demo
 
 # The Scores with and without `Weight`
 
-<div class="note-text">30 columns: 75 058 of 100 000 right. With `Weight`: 95 091; its weight is −11.1, the next largest 0.76.</div>
+<div class="note-text">30 columns: 75 058 of 100 000 right. With <code>Weight</code>: 95 091; its weight is −11.1, the next largest 0.76.</div>
 
 <ThresholdCounts src="p14_scores" set="neuron30" alt="neuron30_weight" :cut="0.5" class="fig-fill mt-sm" />
 
@@ -999,8 +997,6 @@ hideInToc: true
 
 # Which Word Follows **Which**
 
-<div class="grid-side gap-md mt-md">
-
 <div class="card card-primary pad-compact table-compact">
 
 | Word (count) | Followers |
@@ -1011,13 +1007,11 @@ hideInToc: true
 
 </div>
 
-<FormulaSteps steps="
+<FormulaSteps class="mt-md" steps="
   \text{share of acid after carbonic} = \frac{\text{count of carbonic acid}}{\text{count of carbonic}}
   = \frac{63}{64}
   = 0.98
 " />
-
-</div>
 
 <div class="note-text mt-md">Next-word counts: a tally with the word before as the key. 15 317 different pairs.</div>
 
@@ -1294,7 +1288,7 @@ class: fill
 
 # Attention: a Weighted Mean of the **Rows**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_pair_score.svg">
 
@@ -1303,8 +1297,7 @@ class: fill
 <FormulaSteps steps="
   \text{piece} : \; 3 \times 1 + 0 \times 0 = 3
   \text{a} : \; 3 \times 0 + 0 \times 0 = 0
-  e^{0}, e^{3}, e^{0} = 1, 20.09, 1 : \quad \frac{20.09}{22.09} = 0.909
-  \text{wood} : \; 0.045 \times 0.02 + 0.909 \times 0.368 + 0.045 \times 0.026 = 0.337
+  \frac{e^{3}}{e^{0} + e^{3} + e^{0}} = \frac{20.09}{22.09} = 0.909
 " />
 
 <div class="note-text mt-md">Scores by multiply-and-add, weights by softmax, then a weighted mean. "the" falls from 0.94 to 0.13.</div>
@@ -1312,6 +1305,8 @@ class: fill
 </div>
 
 </div>
+
+<FormulaSteps class="mt-sm" steps="\text{wood} : \; 0.045 \times 0.02 + 0.909 \times 0.368 + 0.045 \times 0.026 = 0.337" />
 
 <!--
 **Say:** the last word asks, every word answers. "of" asks with the numbers (3, 0); "piece" holds (1, 0); "a" and "of" itself hold (0, 0). The multiply-and-add is the neuron's score: weight × input, added. Softmax of 0, 3, 0 gives weights 0.045, 0.909, 0.045; they add to 1, so the weighted sum is already the mean. The row of results: the 0.13, wood 0.34, potassium 0.29, paper 0.24, acid 0.00.
@@ -1496,7 +1491,7 @@ Train a classifier for signal against background and report the accuracy
 
 </div>
 
-<div class="note-text mt-md">All five: 30 columns, `Weight` left out. ± of a share near 0.84 of 450 000 rows: 0.0005; the five lie within 0.001.</div>
+<div class="note-text mt-md">All five: 30 columns, <code>Weight</code> left out. ± of a share near 0.84 of 450 000 rows: 0.0005; the five lie within 0.001.</div>
 
 <!--
 **Say:** the same method five times, so the accuracies agree to 0.001; what changed is the test rows chosen and what else came with the number. A reply is drawn word by word, as on the slide "The Shares at Five Temperatures", so ask more than once.
@@ -1625,10 +1620,10 @@ class: fill
 
 <div class="card card-primary pad-compact table-compact">
 
-| Rule on `DER_mass_MMC` | Training rows right |
+| Rule on `DER_mass_MMC` | right |
 |--|--|
-| one cut, above 107.8 GeV | 169 722, 67.9% |
-| window, 110 to 155 GeV | 187 984, 75.2% |
+| one cut, above 107.8 GeV | 67.9% |
+| window, 110 to 155 GeV | 75.2% |
 
 </div>
 
@@ -1668,7 +1663,7 @@ hideInToc: true
 # Rosenblatt's Rule of **1958**
 
 <FormulaSteps steps="
-  \hat{y} = 1 \text{ if } u > 0, \text{ else } 0
+  \hat{y} = 1 \; \text{if} \; u > 0, \; \text{else} \; 0
   w_1 \leftarrow w_1 + \eta (y − \hat{y}) x_1
 " />
 

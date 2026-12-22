@@ -589,10 +589,10 @@ def _weight():
     ax.axvspan(lo, hi, color=style.FG, alpha=0.06, lw=0, zorder=0)
     ax.plot([0.01, 0.01], [0, 1.6e5], color=style.FG, lw=1.3, ls="--", zorder=4)
     ax.text(0.0094, 1.5e5, "0.01", color=style.FG, fontsize=TXT, ha="right", va="top")
-    ax.text(0.024, 0.78e5, f"nothing between\n{lo:.4f} and {hi:.4f}",
+    ax.text(0.024, 0.66e5, f"nothing between\n{lo:.4f} and {hi:.4f}",
             color=style.FG2, fontsize=11.5, ha="left", va="center", linespacing=1.2)
     ax.set_xscale("log")
-    ax.legend(loc="upper right", fontsize=11.5, handlelength=1.4)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.455, 1.02), fontsize=11.5, handlelength=1.4)
     ax.yaxis.set_major_formatter(style.ThousandsFormatter())
     ax.set_yticks([0, 50000, 100000, 150000])
     ax.set(xlabel="Weight (logarithmic axis)", ylabel="rows", xlim=(1e-4, 10), ylim=(0, 1.6e5))
