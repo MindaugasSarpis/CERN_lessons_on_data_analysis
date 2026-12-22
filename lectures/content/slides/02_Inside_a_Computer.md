@@ -505,7 +505,9 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-float32 keeps 24 binary digits, about 7 decimal: 2²⁴ = 16 777 216.
+float32 keeps 24 binary digits, about 7 decimal:
+
+2²⁴ = 16 777 216.
 
 </div>
 
@@ -1201,7 +1203,7 @@ hideInToc: true
 
 | | |
 |--|--|
-| Pixels | 229 376 = 448 × 512 |
+| Pixels | 229 376<br>= 448 × 512 |
 | Pixel to pixel | 55 µm |
 | Area | about 7 cm² |
 | Made in | 65 nm CMOS |
