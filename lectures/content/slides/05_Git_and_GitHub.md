@@ -308,12 +308,13 @@ class: demo
 
 <div class="note-text">A <strong>diff</strong> lists the lines that went (<code>-</code>) and the lines that came (<code>+</code>). A changed line is one of each.</div>
 
-<DiffHunks mode="pair" src="p5_diff_table" class="fig-fill mt-sm" />
+<DiffHunks mode="pair" src="p5_diff_table" :labels="['Smiltė’s copy', 'the copy Tomas sent back']" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "two versions": line 7 lit in both; then "as a diff": one `-`, one `+`, and the readout `1 file changed, 1 insertion(+), 1 deletion(-)`, mean 424.60 → 424.83 ppm.
-**Say:** a line with a space in front is unchanged, shown so that the place can be found; the other 11 lines of the table did not change.
-**If asked:** `@@ -4,7 +4,7 @@`: seven lines from line 4 before, seven lines from line 4 after.
+**Ask:** "two versions", 13 lines and 194 bytes in each: which line differs? Line 7, lit in both: `2024-06;426,91` and `2024-06;429,61`; means 424.60 and 424.83 ppm.
+**Do:** "as a diff": the 8 lines Git prints, one `-`, one `+`; under them `1 file changed, 1 insertion(+), 1 deletion(-)`; unchanged 12 of 13 lines, mean 424.60 → 424.83 ppm. Then reset.
+**Say:** the lines without a sign are unchanged, shown so that the place can be found; the other 12 lines of the table did not change.
+**If asked:** Git prints four lines naming the file and `@@ -4,7 +4,7 @@` above these: seven lines from line 4 before, seven lines from line 4 after.
 (~3 min)
 -->
 
@@ -498,49 +499,20 @@ $ git commit -m "Add the README"
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # What a Commit **Keeps**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="note-text"><strong>commit id</strong>: a checksum (a number computed from all the bytes), 40 hexadecimal digits, 0–9 and a–f.</div>
 
-<div class="card card-primary pad-compact table-compact">
-
-## Commit `f89c96f`
-
-| | |
-|--|--|
-| Snapshot | every file as staged: `README.md`, `data/raw/co2_2024.csv`, `scripts/mean_co2.py`, 30 lines |
-| Before it | `aad8806` |
-| Who, when | Smiltė, 10:10 |
-| Why | "Add the table of 2024 and the script" |
-
-</div>
-
-<div class="card card-primary pad-compact table-compact">
-
-## 💻 **zsh · Git Bash**
-
-```text
-$ git hash-object data/raw/co2_2024.csv
-6c0d1c063f734e0814164f4f620c219269867ec5
-```
-
-| June | Checksum |
-|--|--|
-| `426,91` | `6c0d1c06…` |
-| `429,61` | `28bc8988…` |
-
-</div>
-
-</div>
-
-<div class="note-text mt-sm"><strong>commit id</strong>: a checksum (a number computed from all the bytes), 40 hexadecimal digits, 0–9 and a–f.</div>
+<CommitId src="p5_commit_id" class="fig-fill mt-sm" />
 
 <!--
-**Say:** one digit of one month changed, and all 40 digits differ. Git computes the commit's id the same way from the four rows on the left: `f89c96f…`. The same commit has the same id on every copy of the repository.
+**Do:** June `426,90`: the file's checksum `6c0d1c06…` becomes `55d0bb81…`, the commit id `d5e09d096e…`, 36 of 40 digits differ; the script still prints `12 424.6`, the table still has 194 bytes. Back to `426,91`: `f89c96fc03…` again, 0 of 40. "who, when" (Tomas, 10:11): `64fb60e3…`, 38 of 40; with "why" ("update"): `3c2b5f11…`, 37. June `429,61`, the value Tomas sent back: file `28bc8988…`, the script prints `12 424.83`. Then reset.
+**Say:** one digit of one month, and the file's checksum and the commit's id are other numbers; the old value gives the old id back. The same commit has the same id on every copy of the repository; the room's ids on the last slide differ because the name and the minute differ.
 **If asked:** Git puts a short header before the bytes, `blob 194` and a zero byte; For the Curious hashes one by hand.
-(~3 min)
+(~3.5 min)
 -->
 
 ---
@@ -586,8 +558,8 @@ class: demo
 <GitPlaces stage="laptop" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Do:** add (`M  README.md`, "Changes to be committed"); edit (`MM README.md`: a second line, in the working folder only); commit (`[main 2e63716] Give the mean of 2024 in the README`, `1 file changed, 4 insertions(+)`; status ` M README.md`: the commit holds the first edit); restore (the second edit is gone, in the failure colour; "nothing to commit, working tree clean").
-**Say:** the GitHub column is empty: nothing is connected yet, and nobody else sees any of this.
+**Do:** the room says the status line before each press. add (`M  README.md`, "Changes to be committed"); edit (`MM README.md`: v3, two more lines, in the working folder only); commit (`[main 2e63716] Give the mean of 2024 in the README`, `1 file changed, 4 insertions(+)`; status ` M README.md`: the commit holds the first edit); restore (the second edit is gone, crossed in the failure colour, "2 lines, no copy"; "nothing to commit, working tree clean"). Then reset.
+**Say:** the GitHub column is dimmed, "not connected yet": nobody else sees any of this. Under the columns, the last line of each version; "different versions" counts 2, 2, 3, 2, 1.
 (~4 min)
 -->
 
@@ -857,14 +829,14 @@ hideInToc: true
 class: demo
 ---
 
-# What the Agent Changed: git status and git diff **--stat**
+# What the Agent Changed: git status, git diff **-&#45;stat**
 
 <div class="note-text">The list is read beside the one file that was asked for.</div>
 
 <DiffHunks mode="stat" src="p5_agent_diff" guard="data/raw" class="fig-fill mt-sm" />
 
 <!--
-**Do:** open `README.md` (asked for, +11 −2), then `scripts/mean_co2.py` (not asked for, +12 −7: it now reads `data/clean`), then "new files": `data/clean/` and `scripts/clean_co2.py`. Git's summary: `2 files changed, 23 insertions(+), 9 deletions(-)`; the status lists four entries.
+**Do:** open `README.md` (asked for, +11 −2: six changed lines, 7 more), then `scripts/mean_co2.py` (not asked for, +12 −7: it now reads `data/clean`; 13 more), then "new files": `data/clean/co2_2024.csv`, 13 lines, and `scripts/clean_co2.py`, 37 lines. Git's summary: `2 files changed, 23 insertions(+), 9 deletions(-)`; the status lists four entries. Readout: changed, not asked for 1; new 2; under `data/raw` 0. Sessions 1 and 2 only if asked.
 **Say:** `git status --short` is the complete list; `git diff --stat` counts lines only in files Git already has. Nothing under `data/raw`: in all three sessions the raw table stayed as it was.
 (~3 min)
 -->
@@ -1049,34 +1021,20 @@ Fast-forward
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # Both Commit, the Second Push Is **Refused**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="note-text">A push may only add commits on top of what GitHub has. First <code>git pull</code>, then push.</div>
 
-<div class="card card-primary pad-compact">
-
-## 💻 **zsh · Git Bash**
-
-```text
-$ git push
-To git@github.com:smilte-example/co2-2024.git
- ! [rejected]        main -> main (fetch first)
-error: failed to push some refs to '…'
-```
-
-</div>
-
-<img class="fig fig-fill" src="/figures/viz_p05_refused.svg">
-
-</div>
-
-<div class="note-text mt-sm">A push may only add commits on top of what GitHub has. First <code>git pull</code>, then push.</div>
+<PushOrder src="p5_push_order" class="fig-fill mt-sm" />
 
 <!--
-**Say:** Tomas pushed `983a52e` at 11:40; Smiltė committed `2e9914a` at 11:45, both on top of `2bf681e`. Nothing is broken and nothing is lost: her push would drop Tomas's commit, so Git refuses.
-(~3 min)
+**Ask:** both have committed on top of `2bf681e`, Tomas `983a52e` at 11:40, Smiltė `2e9914a` at 11:45; GitHub has `2bf681e`. Whose push will be refused?
+**Do:** "Tomas" (the order of the story): GitHub gains `983a52e`, `2bf681e..983a52e  main -> main`; Smiltė's push: `! [rejected]  main -> main (fetch first)`. Ask: and if Smiltė had pushed first? "Smiltė": `2bf681e..2e9914a  main -> main`, and Tomas is refused. Back to "Tomas": the story goes on from there.
+**Say:** nothing is broken and nothing is lost: the second push would drop the commit of the first, so Git refuses. The order decides, not the person.
+(~3.5 min)
 -->
 
 ---
@@ -1330,7 +1288,7 @@ class: demo
 <CommitGraph stage="together" scene="fork" src="p5_root_pr_graph" class="fig-fill mt-sm" />
 
 <!--
-**Do:** four presses: "commit" (three dots, 11 December), "pull request" (the arrow "#24588"), "commit" (four more, 14 December), "squash merge": one dot `cc20cb7` on `master` after `25e9e46`, "1 parent", "7 commits → 1 commit"; "54 other commits entered `master` meanwhile".
+**Do:** four presses: "commit" (three dots, 11 December), "pull request" (the arrow "#24588", opened 11 December, 21:22 UTC), "commit" (four more, 14 December), "squash merge": one dot `cc20cb7` on `master` after `25e9e46`, "1 parent", "7 commits → 1 commit", merged 15 December, 10:12 UTC; "54 other commits entered `master` meanwhile" (the dashed stretch of 53, and `25e9e46`).
 **Say:** the merge `027d3e9` of Smiltė and Tomas has two parents, hers and his; the squash merge has one.
 **If asked:** the last dot of the branch has two lines into it: "spline long line" was corrected to "split long line" after it had been pushed, and the two copies were joined by a merge; all three commits hold the same files.
 (~4 min)
@@ -1736,7 +1694,7 @@ class: demo
 <CommitGraph stage="alone" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "commit" three times (`f89c96f`, `2e63716`, `ad42fb5`), then "revert": `007e2ba`, drawn as a new dot with an arrow back to the commit it undoes. The log text beside the dots grows by one line each press.
+**Do:** "commit" three times (`f89c96f`, `2e63716`, `ad42fb5`), then "revert": `007e2ba`, drawn as a new dot with an arrow back to the commit it undoes. Under the dots the text of `git log --oneline` grows by one line each press, five at the end.
 -->
 
 ---
@@ -1749,7 +1707,7 @@ class: demo
 <CommitGraph stage="together" scene="shared" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "commit" (Tomas, `983a52e`), "commit" (Smiltė, `2e9914a`): two dots from `2bf681e`; "merge": `027d3e9`, "2 parents". Beside it the text of `git log --oneline --graph`.
+**Do:** "commit" (Tomas, `983a52e`, 11:40), "commit" (Smiltė, `2e9914a`, 11:45): two dots from `2bf681e`; "merge": `027d3e9`, "2 parents". Under it the first six lines of `git log --oneline --graph`.
 -->
 
 ---
@@ -1762,7 +1720,7 @@ class: demo
 <GitPlaces stage="github" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "push": the three commits appear in the GitHub column, "Your branch is up to date with 'origin/main'.", visible to "everyone with the address". The recall slide for a block that starts with working together.
+**Do:** "push": the three commits appear in the GitHub column, `* [new branch]      main -> main`, "Your branch is up to date with 'origin/main'.", seen by "everyone with the address". The recall slide for a block that starts with working together.
 -->
 
 ---
@@ -1911,8 +1869,8 @@ hideInToc: true
 ## 💻 **zsh · Git Bash**
 
 ```text
-$ git cat-file -t 6c0d1c0
-blob
+$ git hash-object data/raw/co2_2024.csv
+6c0d1c063f734e0814164f4f620c219269867ec5
 $ git cat-file -s 6c0d1c0
 194
 $ printf 'blob 194\0' | cat - data/raw/co2_2024.csv | sha1sum

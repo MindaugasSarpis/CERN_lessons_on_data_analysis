@@ -33,7 +33,8 @@ agent's diff.
 2. **Keeping a history** (slides 6–23): the practice repository and its
    three files; versions kept as copies; a file as a sequence of changes;
    a diff (demo); a diff of ROOT; the four places of a change; `git init`,
-   `git status`; `add` and `commit` (live); what a commit keeps; `git diff`;
+   `git status`; `add` and `commit` (live); what a commit keeps, and its
+   id recomputed for another June, name or message (demo); `git diff`;
    where the README is after each command (demo); `git log` on both
    histories; a remote; `push` (live).
 3. **Undoing** (slides 24–30): `restore`; `revert`; the machine check: an
@@ -41,9 +42,9 @@ agent's diff.
    check under `data/raw`.
 4. **Working together** (slides 31–44): two ways to work together; two
    edits of one printed page merged by hand (with the room); clone, push,
-   pull; the refused push; a merge conflict; fork and branch; pull request
-   #24588 of ROOT opened, reviewed, merged and drawn as a graph (demo);
-   merge requests of LHCb and ATLAS.
+   pull; the refused push, in both orders (demo); a merge conflict; fork
+   and branch; pull request #24588 of ROOT opened, reviewed, merged and
+   drawn as a graph (demo); merge requests of LHCb and ATLAS.
 5. **Questions a history answers** (slides 45–50): who changed line 7 of
    the raw table; a key that is still in the history; `.gitignore`; the
    answer; the recap.
@@ -113,7 +114,7 @@ splits each line at `;`, turns `426,91` into 426.91 with `.replace` and
 without its trailing zero. The README (8 lines) says what the files are
 and where the data come from.
 
-Two copies of a table that differ in one digit, `426,91` and `429,61` in
+Two copies of a table that differ in one number, `426,91` and `429,61` in
 June, have the same size and different means (424.60 and 424.83 ppm); the
 files themselves say nothing about who changed what, when or why. A
 version control system records every change with its author, date and
@@ -140,8 +141,11 @@ A commit keeps a snapshot of every file as staged (the second commit,
 `f89c96f`, holds all three files, 30 lines, though it added two), the id
 of the commit before it, who and when, and why. Its id is a checksum: the
 SHA-1 of its content, 40 hexadecimal digits. The table's own checksum is
-`6c0d1c06…` with June at `426,91` and `28bc8988…` with `429,61`: one digit
-changed, all 40 digits differ. The same commit has the same id on every
+`6c0d1c06…` with June at `426,91`, `55d0bb81…` with `426,90` (one digit
+changed) and `28bc8988…` with `429,61`: 39 of its 40 digits differ. The
+commit's id follows: `f89c96fc…` becomes `d5e09d09…` with `426,90`, 36 of
+40 digits other, and `64fb60e3…` with Tomas at 10:11 in place of Smiltė at
+10:10, 38 of 40. The same commit has the same id on every
 copy of the repository. `git log --oneline` prints one line per commit,
 newest first; `HEAD -> main` marks the commit the working folder is at.
 
@@ -463,7 +467,7 @@ answers none of these questions.
 
     **Live slides:** 15 (`init`, `status`, `add`: 3 min), 16 (two commits:
     3 min), 23 (`remote add`, `push`, the page reloaded: 4 min). Each
-    carries the recorded lines; if the network is down, slide 57 (For the
+    carries the recorded lines; if the network is down, slide 58 (For the
     Curious) plays the push.
 
     **Props for slide 33:** two rounds of three A4 sheets with the same
@@ -503,7 +507,7 @@ answers none of these questions.
     **Two parts.** Alone is slides 1–30 (69 min) and stands by itself.
     Together (slides 31–50, 49 min) uses add, commit and push and the
     practice repository; a block that starts there opens with slide 8 and
-    slide 57 (For the Curious) as a recall of about 5 min.
+    slide 58 (For the Curious) as a recall of about 5 min.
 
 ## Check yourself
 

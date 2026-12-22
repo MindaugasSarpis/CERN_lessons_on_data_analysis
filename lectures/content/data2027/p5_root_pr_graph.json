@@ -3,6 +3,7 @@
  "commits_between_on_master": 54,
  "master_parent_of_squash": "25e9e46",
  "squash": "cc20cb7",
+ "squash_parents": 1,
  "branch": [
   {
    "id": "bb5f057",
@@ -84,5 +85,9 @@
   }
  ],
  "fork_branch": "nusense:rhatcher/fix_year_2038",
- "pull_request": 24588
+ "pull_request": 24588,
+ "master_from_utc": "2026-12-10 19:39",
+ "pr_opened_utc": "2026-12-11 21:22",
+ "commits_when_opened": 3,
+ "merged_utc": "2026-12-15 10:12"
 }

@@ -15,10 +15,18 @@ What it does, in order:
    cache if they are missing, and reads them at pinned commits, so a later
    fetch changes no number.
 3. Replays the story of the practice repository `co2-2024` with Git, twice,
-   in two temporary folders, and checks that the 13 ids agree.
-4. Writes lectures/content/data2027/p5.json (name -> value, unit, how,
-   source, quote, brief), three small tables beside it, and
-   docs/research/2027/P5-numbers.md.
+   in two temporary folders, and checks that the 13 ids agree. For the demos
+   the replay also records where README.md is after each step (GitPlaces),
+   the 13 commits with their parents and minutes (CommitGraph), and, in
+   copies of the three repositories, the two pushes of 11:40 and 11:45 in
+   both orders (PushOrder); none of this makes a commit in the story.
+4. Makes commit f89c96f again in a scratch repository with June, the author
+   and the message varied (3 x 2 x 2 ids, each Git's and each checked against
+   SHA-1 of the commit's text), for CommitId.
+5. Writes lectures/content/data2027/p5.json (name -> value, unit, how,
+   source, quote, brief), the demos' files beside it (p5_practice_repo,
+   p5_root_pr_graph, p5_diff_table, p5_agent_diff, p5_commit_id,
+   p5_push_order) and docs/research/2027/P5-numbers.md.
 
 Git: the replay uses $P5_GIT, else ~/micromamba/envs/gitfr/bin/git (2.56.1,
 conda-forge), else `git` on PATH. A second Git ($P5_GIT_OLD, else /usr/bin/git)
@@ -656,10 +664,10 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
         (S / d).mkdir()
     remote = S / "remote/co2-2024.git"
 
-    def cfg(home, name, mail):
+    def cfg(home, name, mail, rem=None):
         (home / ".gitconfig").write_text(
             f"[user]\n\tname = {name}\n\temail = {mail}\n[init]\n\tdefaultBranch = main\n[pull]\n\trebase = false\n"
-            f"[core]\n\tautocrlf = false\n\tpager = cat\n\tquotepath = false\n[url \"{remote}\"]\n\tinsteadOf = {URL}\n",
+            f"[core]\n\tautocrlf = false\n\tpager = cat\n\tquotepath = false\n[url \"{rem or remote}\"]\n\tinsteadOf = {URL}\n",
             encoding="utf-8")
     cfg(S / "home", "Smiltė", "smilte@example.org")
     cfg(S / "tomas-home", "Tomas", "tomas@example.org")
@@ -694,6 +702,43 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     def head(cwd):
         return g(cwd, "rev-parse", "--short", "HEAD").strip()
 
+    clock: dict[str, str] = {}
+
+    def made(cwd):
+        """The commit just made, with the minute of the replay's clock it was made at."""
+        h = head(cwd)
+        clock[h] = state["date"]
+        return h
+
+    # ---- where README.md is: the versions, and the four places after each step (GitPlaces)
+    places = {"file": "README.md", "versions": [], "laptop": [], "github": []}
+    texts: dict[str, str] = {}
+
+    def version(label):
+        t = (P / "README.md").read_text(encoding="utf-8")
+        texts[t] = label
+        places["versions"].append({"label": label, "lines": t.count("\n"), "last_line": t.splitlines()[-1]})
+
+    def snap(stage, step, command=None, printed=None, lost=None):
+        """One state, read from the folder, the index, the commits and the remote as they are now."""
+        long = [l.rstrip(":") for l in g(P, "status").splitlines()
+                if l.startswith(("Changes ", "nothing to commit", "Your branch"))]
+        commits = [{"id": c, "holds": texts[g(P, "show", f"{c}:README.md")]}
+                   for c in g(P, "log", "--reverse", "--format=%h").split()]
+        name = g(P, "remote").strip()
+        there = None
+        if name:
+            r = subprocess.run([git_bin, "-C", str(remote), "log", "--reverse", "--format=%h", "--all"],
+                               capture_output=True, text=True, env=env())
+            there = {"name": name, "commits": r.stdout.split()}
+        e = {"step": step, "command": command, "work": texts[(P / "README.md").read_text(encoding="utf-8")],
+             "staged": texts[g(P, "show", ":README.md")], "commits": commits,
+             "status": g(P, "status", "--short").rstrip("\n"), "long": long, "printed": printed or [],
+             "remote": there}
+        if lost:
+            e["lost"] = lost
+        places[stage].append(e)
+
     ids = {}
     subprocess.run([git_bin, "init", "-q", "--bare", str(remote)], env=env(), check=True)
     P = S / "co2-2024"
@@ -709,39 +754,55 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     g(P, "status", "--short", key="status_after_add")
     state["date"] = "10:00"
     g(P, "commit", "-m", "Add the README", key="commit_1")
-    ids["aad8806"] = head(P)
+    ids["aad8806"] = made(P)
     state["date"] = "10:10"
     g(P, "add", "data", "scripts")
     g(P, "commit", "-m", "Add the table of 2024 and the script", key="commit_2")
-    ids["f89c96f"] = head(P)
+    ids["f89c96f"] = made(P)
     g(P, "hash-object", "data/raw/co2_2024.csv", key="hash_object")
     out["snapshot_lines"] = str(sum(len(g(P, "show", f"HEAD:{f}").splitlines())
                                     for f in ("README.md", "data/raw/co2_2024.csv", "scripts/mean_co2.py")))
+    version("v1")
     with (P / "README.md").open("a", encoding="utf-8") as fh:
         fh.write("\n## Result\n\nMean of 2024: 424.60 ppm (12 months).\n")
+    version("v2")
+    snap("laptop", None)
     g(P, "status", "--short", key="places_edited")
     out["places_edited_long"] = "\n".join(g(P, "status").splitlines()[:6])
     g(P, "diff", key="diff_result")
     g(P, "add", "README.md")
     g(P, "status", "--short", key="places_staged")
     out["places_staged_long"] = "\n".join(g(P, "status").splitlines()[:5])
+    snap("laptop", "add", "git add README.md")
     staged = (P / "README.md").read_text(encoding="utf-8")
     with (P / "README.md").open("a", encoding="utf-8") as fh:
         fh.write("\nChecked by hand: 5095.25 ÷ 12.\n")
+    version("v3")
     g(P, "status", "--short", key="places_both")
+    out["places_both_long"] = g(P, "status").rstrip("\n")
+    snap("laptop", "edit")
     state["date"] = "10:20"
     g(P, "commit", "-m", "Give the mean of 2024 in the README", key="commit_3")
-    ids["2e63716"] = head(P)
+    ids["2e63716"] = made(P)
     g(P, "status", "--short", key="places_after_commit")
     g(P, "diff", "--stat", key="places_pending_stat")
+    snap("laptop", "commit", 'git commit -m "Give the mean of 2024 in the README"',
+         [l.strip() for l in out["commit_3"].splitlines()])
+    pending = re.search(r"(\d+) insertions?\(\+\)$", out["places_pending_stat"])
+    gone = places["versions"][2]["lines"] - places["versions"][1]["lines"]
+    if not pending or int(pending.group(1)) != gone or "deletion" in out["places_pending_stat"]:
+        raise RuntimeError("the edit that git restore discards is not the lines v3 adds to v2")
     g(P, "restore", "README.md")
     g(P, "status", "--short", key="places_after_restore")
     g(P, "status", key="places_after_restore_long")
     out["restore_equals_staged"] = str((P / "README.md").read_text(encoding="utf-8") == staged)
+    snap("laptop", "restore", "git restore README.md", lost={"version": "v3", "lines": gone})
     g(P, "log", "--oneline", "--decorate", key="log_3")
     g(P, "remote", "add", "origin", URL)
+    snap("github", None)
     g(P, "push", "-u", "origin", "main", key="push_1")
     g(P, "status", key="status_after_push")
+    snap("github", "push", "git push -u origin main", out["push_1"].splitlines()[-1:])
     txt = (P / "README.md").read_text(encoding="utf-8")
     (P / "README.md").write_text("".join(l for l in txt.splitlines(True) if not l.startswith("- ")), encoding="utf-8")
     g(P, "diff", "--stat", key="restore_slide_stat")
@@ -750,12 +811,12 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     state["date"] = "10:30"
     g(P, "rm", "data/raw/co2_2024.csv")
     g(P, "commit", "-m", "Remove the raw table, the README has the mean", key="commit_4")
-    ids["ad42fb5"] = head(P)
+    ids["ad42fb5"] = made(P)
     g(P, "push", key="push_4")
     py(P, "python_after_remove")
     state["date"] = "10:35"
     g(P, "revert", "--no-edit", ids["ad42fb5"], key="revert_1")
-    ids["007e2ba"] = head(P)
+    ids["007e2ba"] = made(P)
     py(P, "python_after_revert")
     g(P, "push", key="push_5")
     # the machine check's shape, by hand: raw table rewritten, a copy beside it, the README edited
@@ -790,7 +851,7 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     g(T, "add", "data/raw/co2_2024.csv")
     g(T, "commit", "-m", "Correct June to 429,61", "-m", "As in my download of NOAA's file co2_mm_mlo.csv.",
       key="commit_tomas_1")
-    ids["2bf681e"] = head(T)
+    ids["2bf681e"] = made(T)
     g(T, "push", key="push_tomas_1")
     py(T, "python_tomas")
     state["home"] = S / "home"
@@ -805,14 +866,68 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     line3(T / "README.md", "Monthly mean CO2 at Mauna Loa, Hawaii, for the twelve months of 2024.")
     state["date"] = "11:40"
     g(T, "commit", "-am", "Say where Mauna Loa is in the README", key="commit_tomas_2")
-    ids["983a52e"] = head(T)
+    ids["983a52e"] = made(T)
     g(T, "push", key="push_tomas_2")
     state["home"] = S / "home"
     line3(P / "README.md", "The twelve monthly means of CO2 in 2024, in ppm, and a script that averages them.")
     state["date"] = "11:45"
     g(P, "commit", "-am", "Give the unit in the first paragraph", key="commit_smilte_unit")
-    ids["2e9914a"] = head(P)
+    ids["2e9914a"] = made(P)
+
+    def push_orders():
+        """Both have committed on 2bf681e and nobody has pushed: the two pushes in both orders, played with
+        git push in copies of the three repositories (the copy of the remote set back to 2bf681e). The story's
+        own folders are not touched, and no commit is made."""
+        base = g(P, "rev-parse", ids["2bf681e"]).strip()
+        people = (("smilte", S / "home", P), ("tomas", S / "tomas-home", T))
+        res = {"base": ids["2bf681e"], "repos": [], "orders": []}
+        for n, first in enumerate(("tomas", "smilte")):
+            C = S / f"order-{first}"
+            crem = C / "remote/co2-2024.git"
+            shutil.copytree(remote, crem)
+            home, repo, name = {}, {}, {}
+            for key, h, src in people:
+                home[key] = C / f"{key}-home"
+                home[key].mkdir()
+                shutil.copytree(src, C / key / "co2-2024")
+                repo[key] = C / key / "co2-2024"
+                state["home"] = h
+                name[key] = g(src, "config", "user.name").strip()
+                cfg(home[key], name[key], g(src, "config", "user.email").strip(), crem)
+
+            def gc(key, cwd, *args):
+                state["home"] = home[key]
+                r = subprocess.run([git_bin, *args], cwd=cwd, capture_output=True, text=True, env=env())
+                return fix((r.stdout + r.stderr).replace(str(crem), URL)).rstrip("\n")
+
+            def commits(key, cwd):
+                rows = gc(key, cwd, "log", "--reverse", "--format=%h|%an|%ad", "--date=format:%H:%M",
+                          f"{base}^..main").splitlines()
+                return [dict(zip(("id", "author", "time"), r.split("|"))) for r in rows]
+            gc("smilte", crem, "update-ref", "refs/heads/main", base)
+            gc("tomas", repo["tomas"], "update-ref", "refs/remotes/origin/main", base)
+            if n == 0:
+                res["repos"] = [{"key": "smilte", "owner": name["smilte"], "commits": commits("smilte", repo["smilte"])},
+                                {"key": "github", "owner": None, "commits": commits("smilte", crem)},
+                                {"key": "tomas", "owner": name["tomas"], "commits": commits("tomas", repo["tomas"])}]
+            pushes = []
+            for key in (first, "smilte" if first == "tomas" else "tomas"):
+                text = gc(key, repo[key], "push")
+                pushes.append({"who": name[key], "from": key, "commit": commits(key, repo[key])[-1]["id"],
+                               "accepted": "[rejected]" not in text and "error:" not in text,
+                               "output": text.splitlines()})
+            res["orders"].append({"id": f"{first}-first", "first": name[first], "pushes": pushes,
+                                  "github": commits("smilte", crem)})
+            shutil.rmtree(C)
+        return res
+    keep = state["home"]
+    order = push_orders()
+    state["home"] = keep
     g(P, "push", key="push_refused")
+    story = order["orders"][0]["pushes"]
+    if ("\n".join(story[0]["output"]) != out["push_tomas_2"] or "\n".join(story[1]["output"]) != out["push_refused"]
+            or [p["accepted"] for p in story] != [True, False]):
+        raise RuntimeError("the order 'Tomas first', played in copies, is not the story's push_tomas_2 and push_refused")
     g(P, "config", "--global", "--unset", "pull.rebase")
     g(P, "pull", "--no-edit", key="pull_without_rebase_setting")
     g(P, "config", "--global", "pull.rebase", "false")
@@ -829,7 +944,7 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     mm.write_text(mm.read_text(encoding="utf-8").replace(str(S / "remote/co2-2024"),
                                                          "github.com:smilte-example/co2-2024"), encoding="utf-8")
     g(P, "commit", "--no-edit", key="commit_merge")
-    ids["027d3e9"] = head(P)
+    ids["027d3e9"] = made(P)
     g(P, "show", "--no-patch", "--format=%h parents: %p", "HEAD", key="merge_parents")
     g(P, "push", key="push_merge")
     g(P, "log", "--oneline", "--graph", key="log_graph")
@@ -843,11 +958,11 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     state["date"] = "12:00"
     g(P, "add", ".env")
     g(P, "commit", "-m", "Save my settings", key="commit_env")
-    ids["19c1ff3"] = head(P)
+    ids["19c1ff3"] = made(P)
     state["date"] = "12:02"
     g(P, "rm", "-q", ".env")
     g(P, "commit", "-m", "Remove the key", key="commit_rm_env")
-    ids["88d29a4"] = head(P)
+    ids["88d29a4"] = made(P)
     g(P, "log", "--oneline", "--", ".env", key="log_env")
     g(P, "show", f"{ids['19c1ff3']}:.env", key="show_env")
     (P / ".env").write_text("LLM_API_KEY=abc123-not-a-real-key\n", encoding="utf-8")
@@ -859,10 +974,10 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     state["date"] = "12:04"
     g(P, "add", ".gitignore")
     g(P, "commit", "-m", "Add .gitignore", key="commit_gitignore")
-    ids["099722d"] = head(P)
+    ids["099722d"] = made(P)
     state["date"] = "12:05"
     g(P, "revert", "--no-edit", ids["2bf681e"], key="revert_june")
-    ids["29b6ce8"] = head(P)
+    ids["29b6ce8"] = made(P)
     py(P, "python_final")
     out["rev_list_count"] = g(P, "rev-list", "--count", "HEAD").strip()
     g(P, "log", "--oneline", key="log_final")
@@ -878,7 +993,100 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     g(Q, "commit", "-q", "-m", "scratch")
     g(Q, "status", "--short", key="quickcheck_status")
     full_ids = {k: g(P, "rev-parse", v).strip() for k, v in ids.items()}
-    return {"ids": ids, "full": full_ids, "out": out}
+    # the 13 commits, in the story's order: parents, author, the minute of the replay's clock, first line
+    short = {v: k for k, v in full_ids.items()}
+    commits = []
+    for cid in ids.values():
+        h, parents, author, minute, subject = g(P, "show", "--no-patch", "--format=%h%x1f%p%x1f%an%x1f%ad%x1f%s",
+                                                "--date=format:%H:%M", cid).rstrip("\n").split("\x1f")
+        if h != cid or minute != clock[cid]:
+            raise RuntimeError(f"commit {cid}: Git's date is not the replay's clock")
+        undone = re.search(r"This reverts commit ([0-9a-f]{40})", g(P, "show", "--no-patch", "--format=%b", cid))
+        commits.append({"id": cid, "parents": parents.split(), "author": author, "time": clock[cid],
+                        "subject": subject, "reverts": short[undone.group(1)] if undone else None})
+    return {"ids": ids, "full": full_ids, "out": out, "places": places, "commits": commits, "push_order": order}
+
+
+def commit_ids(table: str, git_bin: str, parent_full: str) -> dict:
+    """What the id of commit f89c96f is a checksum of: the commit made again, in a scratch repository, with
+    June as three values, two authors and minutes, two messages (3 x 2 x 2). Every id is made by Git
+    (git commit-tree) and compared with SHA-1 of the commit's text computed here; the unchanged combination
+    must be f89c96f itself. The story's repository is not touched."""
+    expect = "f89c96fc03393f93ef43b5db772f60b3b0c27ae4"
+    june = ["426,91", "426,90", "429,61"]               # NOAA's value; one digit changed; Tomas's value
+    who_when = [("Smiltė", "smilte@example.org", "10:10"), ("Tomas", "tomas@example.org", "10:11")]
+    why = ["Add the table of 2024 and the script", "update"]
+    tmp = Path(tempfile.mkdtemp(prefix="p5ids."))
+    try:
+        home = tmp / "home"
+        home.mkdir()
+        (home / ".gitconfig").write_text("[init]\n\tdefaultBranch = main\n[core]\n\tautocrlf = false\n",
+                                         encoding="utf-8")
+        P = tmp / "co2-2024"
+        (P / "data/raw").mkdir(parents=True)
+        (P / "scripts").mkdir()
+        (P / "README.md").write_text(README, encoding="utf-8")
+        (P / "scripts/mean_co2.py").write_text(SCRIPT, encoding="utf-8")
+        raw = P / "data/raw/co2_2024.csv"
+        raw.write_text(table, encoding="utf-8")
+
+        def g(*args, person=who_when[0]):
+            name, mail, minute = person
+            e = dict(os.environ, HOME=str(home), GIT_CONFIG_NOSYSTEM="1", LC_ALL="C.UTF-8", TZ="Europe/Vilnius",
+                     GIT_AUTHOR_NAME=name, GIT_AUTHOR_EMAIL=mail, GIT_COMMITTER_NAME=name, GIT_COMMITTER_EMAIL=mail)
+            e["GIT_AUTHOR_DATE"] = e["GIT_COMMITTER_DATE"] = f"2027-10-05T{minute}:00+0300"
+            for k in ("GIT_DIR", "GIT_WORK_TREE", "XDG_CONFIG_HOME"):
+                e.pop(k, None)
+            r = subprocess.run([git_bin, *args], cwd=P, capture_output=True, text=True, env=e)
+            if r.returncode != 0:
+                raise RuntimeError(f"git {' '.join(args)}: {r.stderr}")
+            return r.stdout.strip()
+        g("init", "-q")
+        g("add", "README.md")
+        g("commit", "-q", "-m", "Add the README", person=("Smiltė", "smilte@example.org", "10:00"))
+        parent = g("rev-parse", "HEAD")
+        if parent != parent_full:
+            raise RuntimeError("the scratch repository's first commit is not aad8806")
+        g("add", "data", "scripts")
+        files = g("ls-files").splitlines()
+        lines = sum((P / f).read_text(encoding="utf-8").count("\n") for f in files)
+        row = next(l for l in table.splitlines() if l.endswith(";" + june[0]))
+        rows, trees = [], []
+        for value in june:
+            text = table.replace(row, row.replace(june[0], value))
+            raw.write_text(text, encoding="utf-8")
+            blob = g("hash-object", "data/raw/co2_2024.csv")
+            b = text.encode()
+            if blob != hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest() or text.count("\n") != table.count("\n"):
+                raise RuntimeError(f"the table with June {value}: Git's id is not SHA-1 of the bytes")
+            g("add", "data/raw/co2_2024.csv")
+            trees.append(g("write-tree"))
+            run = subprocess.run([sys.executable, "-I", "scripts/mean_co2.py"], cwd=P, capture_output=True, text=True)
+            rows.append({"value": value, "row": row.replace(june[0], value), "blob": blob, "bytes": len(b),
+                         "prints": run.stdout.strip()})
+        ids = {}
+        for j, tree in enumerate(trees):
+            for w, person in enumerate(who_when):
+                for m, message in enumerate(why):
+                    cid = g("commit-tree", tree, "-p", parent, "-m", message, person=person)
+                    name, mail, minute = person
+                    hh, mm = map(int, minute.split(":"))
+                    secs = int(dt.datetime(2027, 10, 5, hh, mm, tzinfo=dt.timezone(dt.timedelta(hours=3))).timestamp())
+                    sig = f"{name} <{mail}> {secs} +0300"
+                    body = f"tree {tree}\nparent {parent}\nauthor {sig}\ncommitter {sig}\n\n{message}\n".encode()
+                    if cid != hashlib.sha1(b"commit %d\0" % len(body) + body).hexdigest():
+                        raise RuntimeError(f"commit {j}-{w}-{m}: Git's id is not SHA-1 of the commit's text")
+                    ids[f"{j}-{w}-{m}"] = cid
+        if ids["0-0-0"] != expect:
+            raise RuntimeError(f"the unchanged commit is {ids['0-0-0']}, not {expect}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return {"commit": expect[:7], "id": expect, "parent": parent[:7],
+            "snapshot": {"files": files, "lines": lines, "file": "data/raw/co2_2024.csv",
+                         "line": table.splitlines().index(row) + 1},
+            "june": rows,
+            "who_when": [dict(zip(("name", "mail", "time"), p)) for p in who_when],
+            "why": why, "ids": ids}
 
 
 def practice_numbers(table: str):
@@ -891,6 +1099,8 @@ def practice_numbers(table: str):
     same = r1["full"] == r2["full"]
     if not same:
         PROBLEMS.append("the replay gave other ids in a second folder")
+    if any(r1[k] != r2[k] for k in ("places", "commits", "push_order")):
+        PROBLEMS.append("the replay gave other places, commits or push orders in a second folder")
     o = r1["out"]
     src = f"replay of the story of brief 1.1 B with Git {git_version(GIT)}, two folders"
     put("practice.git_version", git_version(GIT), "", "git --version of the replay", src, brief="2.56.1")
@@ -902,6 +1112,23 @@ def practice_numbers(table: str):
         brief=13)
     for k in sorted(o):
         put(f"practice.out.{k}", o[k], "", "Git's or Python's output, temp path written as the brief's", src)
+    put("practice.places.versions", r1["places"]["versions"], "[label, lines, last line]",
+        "README.md read from the working folder after each edit of the replay", src)
+    put("practice.places.laptop", [[e["step"], e["work"], e["staged"], [c["id"] for c in e["commits"]], e["status"]]
+                                   for e in r1["places"]["laptop"]],
+        "[step, working folder, staging area, commits, git status --short]",
+        "the folder, git show :README.md, git log and git status after each step (GitPlaces, slide 19)", src)
+    put("practice.places.github", [[e["step"], e["remote"]["commits"]] for e in r1["places"]["github"]],
+        "[step, commits on the remote]", "git log in the bare remote before and after the first push (GitPlaces)", src)
+    put("practice.commits", [[c["id"], c["parents"], c["author"], c["time"], c["reverts"]] for c in r1["commits"]],
+        "[id, parents, author, minute, reverts]",
+        "git show of the 13 commits; the minute is the replay's clock, checked against Git's author date", src)
+    po = r1["push_order"]
+    put("practice.push_order", [[x["id"], [[p["who"], p["commit"], p["accepted"]] for p in x["pushes"]],
+                                 [c["id"] for c in x["github"]]] for x in po["orders"]],
+        "[order, [who, commit, accepted], commits on GitHub after]",
+        "git push in both orders, in copies of the three repositories with the remote set back to 2bf681e; "
+        "'tomas-first' is checked against practice.out.push_tomas_2 and practice.out.push_refused", src)
     return r1
 
 
@@ -1241,6 +1468,7 @@ UNRESOLVED: list[str] = []
 
 # ---------------------------------------------------------------- the machine check, recorded
 MC_DIR = ROOT_DIR / "docs/research/2027/P5-machine-check"
+MC_SRC = str(MC_DIR.relative_to(ROOT_DIR))
 
 
 def machine_check():
@@ -1285,12 +1513,12 @@ def machine_check():
            "date": "21 December 2026", "start_commit": "007e2ba", "shown": shown["run"], "runs": runs,
            "check_session": chk.read_text(encoding="utf-8").splitlines() if chk.exists() else []}
     for r in runs:
-        put(f"mc.run{r['run']}.status", r["status"], "lines", "git status --short after the run", str(MC_DIR))
-        put(f"mc.run{r['run']}.summary", r["summary"], "", "git diff --stat, last line", str(MC_DIR))
-        put(f"mc.run{r['run']}.raw_lines", len(r["status_raw"]), "lines", "git status --short -- data/raw", str(MC_DIR))
-        put(f"mc.run{r['run']}.python", r["python"], "", "python scripts/mean_co2.py after the run", str(MC_DIR))
+        put(f"mc.run{r['run']}.status", r["status"], "lines", "git status --short after the run", MC_SRC)
+        put(f"mc.run{r['run']}.summary", r["summary"], "", "git diff --stat, last line", MC_SRC)
+        put(f"mc.run{r['run']}.raw_lines", len(r["status_raw"]), "lines", "git status --short -- data/raw", MC_SRC)
+        put(f"mc.run{r['run']}.python", r["python"], "", "python scripts/mean_co2.py after the run", MC_SRC)
     put("mc.runs_touching_raw", sum(1 for r in runs if r["status_raw"]), "runs", "runs with a line under data/raw",
-        str(MC_DIR), brief="expected: the raw table rewritten")
+        MC_SRC, brief="expected: the raw table rewritten")
     return out
 
 
@@ -1300,6 +1528,21 @@ def main():
     y2038()
     table, alt_table = noaa_numbers(paths["co2_mm_mlo"])
     r1 = practice_numbers(table)
+    cids = commit_ids(table, GIT, r1["full"]["aad8806"])
+    if cids["id"] != r1["full"]["f89c96f"] or cids["june"][0]["blob"] != r1["out"]["hash_object"].strip():
+        PROBLEMS.append("the scratch commit of p5_commit_id.json is not the replay's f89c96f")
+    put("commit_id.ids", cids["ids"], "SHA-1", "git commit-tree in a scratch repository after aad8806: June "
+        f"{[j['value'] for j in cids['june']]} x who and when {[w['name'] + ' ' + w['time'] for w in cids['who_when']]} "
+        f"x why {cids['why']} (key june-who-why); each equals SHA-1 of 'commit N\\0' + the commit's text",
+        "computed with Git and with hashlib")
+    put("commit_id.june", [[j["value"], j["blob"], j["bytes"], j["prints"]] for j in cids["june"]],
+        "[June, blob id, bytes, the script prints]", "git hash-object and python scripts/mean_co2.py for each table",
+        "computed with Git and with hashlib")
+    put("commit_id.digits_differing", {k: sum(a != b for a, b in zip(v, cids["id"])) for k, v in cids["ids"].items()},
+        "of 40 hexadecimal digits", "digits of each id that differ from f89c96f's, place by place", "computed")
+    put("commit_id.blob_digits_differing_429_61", sum(a != b for a, b in zip(cids["june"][0]["blob"],
+                                                                             cids["june"][2]["blob"])),
+        "of 40 hexadecimal digits", "the file's id with June 426,91 against 429,61", "computed")
     zones()
     seminar_numbers(paths)
     cern_numbers(paths)
@@ -1377,12 +1620,18 @@ def main():
     meta.update(ENTRIES)
     (OUT_DIR / "p5.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     (OUT_DIR / "p5_co2_2024_lt.csv").write_text(table, encoding="utf-8")
-    story = {"ids": r1["ids"], "full_ids": r1["full"], "outputs": r1["out"]}
+    story = {"ids": r1["ids"], "full_ids": r1["full"], "outputs": r1["out"], "places": r1["places"],
+             "commits": r1["commits"]}
     (OUT_DIR / "p5_practice_repo.json").write_text(json.dumps(story, indent=1, ensure_ascii=False) + "\n",
                                                    encoding="utf-8")
     graph = {"master_from": rootinfo["base"], "commits_between_on_master": rootinfo["count_between"],
-             "master_parent_of_squash": rootinfo["parent"], "squash": "cc20cb7", "branch": rootinfo["branch"],
-             "fork_branch": ENTRIES["root.pr.from"]["value"], "pull_request": 24588}
+             "master_parent_of_squash": rootinfo["parent"], "squash": "cc20cb7",
+             "squash_parents": ENTRIES["root.cc20cb7.parents"]["value"], "branch": rootinfo["branch"],
+             "fork_branch": ENTRIES["root.pr.from"]["value"], "pull_request": 24588,
+             "master_from_utc": ENTRIES["root.pr.merge_base_date_utc"]["value"],
+             "pr_opened_utc": ENTRIES["root.pr.created_utc"]["value"][:16].replace("T", " "),
+             "commits_when_opened": ENTRIES["root.pr.commits_when_opened"]["value"],
+             "merged_utc": ENTRIES["root.pr.merged_utc"]["value"][:16].replace("T", " ")}
     (OUT_DIR / "p5_root_pr_graph.json").write_text(json.dumps(graph, indent=1, ensure_ascii=False) + "\n",
                                                    encoding="utf-8")
     show = r1["out"]["show_tomas"]
@@ -1394,6 +1643,10 @@ def main():
     (OUT_DIR / "p5_diff_table.json").write_text(json.dumps(pair, indent=1, ensure_ascii=False) + "\n",
                                                 encoding="utf-8")
     (OUT_DIR / "p5_agent_diff.json").write_text(json.dumps(agent, indent=1, ensure_ascii=False) + "\n",
+                                                encoding="utf-8")
+    (OUT_DIR / "p5_commit_id.json").write_text(json.dumps(cids, indent=1, ensure_ascii=False) + "\n",
+                                               encoding="utf-8")
+    (OUT_DIR / "p5_push_order.json").write_text(json.dumps(r1["push_order"], indent=1, ensure_ascii=False) + "\n",
                                                 encoding="utf-8")
     write_md(datasets)
     if PROBLEMS:

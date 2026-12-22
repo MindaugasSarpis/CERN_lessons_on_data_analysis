@@ -1575,6 +1575,13 @@
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
   "status": "computed"
  },
+ "practice.out.places_both_long": {
+  "value": "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   README.md\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   README.md",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
  "practice.out.places_edited": {
   "value": " M README.md",
   "unit": "",
@@ -1853,6 +1860,352 @@
   "unit": "",
   "how": "Git's or Python's output, temp path written as the brief's",
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.places.versions": {
+  "value": [
+   {
+    "label": "v1",
+    "lines": 8,
+    "last_line": "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`."
+   },
+   {
+    "label": "v2",
+    "lines": 12,
+    "last_line": "Mean of 2024: 424.60 ppm (12 months)."
+   },
+   {
+    "label": "v3",
+    "lines": 14,
+    "last_line": "Checked by hand: 5095.25 ÷ 12."
+   }
+  ],
+  "unit": "[label, lines, last line]",
+  "how": "README.md read from the working folder after each edit of the replay",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.places.laptop": {
+  "value": [
+   [
+    null,
+    "v2",
+    "v1",
+    [
+     "aad8806",
+     "f89c96f"
+    ],
+    " M README.md"
+   ],
+   [
+    "add",
+    "v2",
+    "v2",
+    [
+     "aad8806",
+     "f89c96f"
+    ],
+    "M  README.md"
+   ],
+   [
+    "edit",
+    "v3",
+    "v2",
+    [
+     "aad8806",
+     "f89c96f"
+    ],
+    "MM README.md"
+   ],
+   [
+    "commit",
+    "v3",
+    "v2",
+    [
+     "aad8806",
+     "f89c96f",
+     "2e63716"
+    ],
+    " M README.md"
+   ],
+   [
+    "restore",
+    "v2",
+    "v2",
+    [
+     "aad8806",
+     "f89c96f",
+     "2e63716"
+    ],
+    ""
+   ]
+  ],
+  "unit": "[step, working folder, staging area, commits, git status --short]",
+  "how": "the folder, git show :README.md, git log and git status after each step (GitPlaces, slide 19)",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.places.github": {
+  "value": [
+   [
+    null,
+    []
+   ],
+   [
+    "push",
+    [
+     "aad8806",
+     "f89c96f",
+     "2e63716"
+    ]
+   ]
+  ],
+  "unit": "[step, commits on the remote]",
+  "how": "git log in the bare remote before and after the first push (GitPlaces)",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.commits": {
+  "value": [
+   [
+    "aad8806",
+    [],
+    "Smiltė",
+    "10:00",
+    null
+   ],
+   [
+    "f89c96f",
+    [
+     "aad8806"
+    ],
+    "Smiltė",
+    "10:10",
+    null
+   ],
+   [
+    "2e63716",
+    [
+     "f89c96f"
+    ],
+    "Smiltė",
+    "10:20",
+    null
+   ],
+   [
+    "ad42fb5",
+    [
+     "2e63716"
+    ],
+    "Smiltė",
+    "10:30",
+    null
+   ],
+   [
+    "007e2ba",
+    [
+     "ad42fb5"
+    ],
+    "Smiltė",
+    "10:35",
+    "ad42fb5"
+   ],
+   [
+    "2bf681e",
+    [
+     "007e2ba"
+    ],
+    "Tomas",
+    "11:30",
+    null
+   ],
+   [
+    "983a52e",
+    [
+     "2bf681e"
+    ],
+    "Tomas",
+    "11:40",
+    null
+   ],
+   [
+    "2e9914a",
+    [
+     "2bf681e"
+    ],
+    "Smiltė",
+    "11:45",
+    null
+   ],
+   [
+    "027d3e9",
+    [
+     "2e9914a",
+     "983a52e"
+    ],
+    "Smiltė",
+    "11:55",
+    null
+   ],
+   [
+    "19c1ff3",
+    [
+     "027d3e9"
+    ],
+    "Smiltė",
+    "12:00",
+    null
+   ],
+   [
+    "88d29a4",
+    [
+     "19c1ff3"
+    ],
+    "Smiltė",
+    "12:02",
+    null
+   ],
+   [
+    "099722d",
+    [
+     "88d29a4"
+    ],
+    "Smiltė",
+    "12:04",
+    null
+   ],
+   [
+    "29b6ce8",
+    [
+     "099722d"
+    ],
+    "Smiltė",
+    "12:05",
+    "2bf681e"
+   ]
+  ],
+  "unit": "[id, parents, author, minute, reverts]",
+  "how": "git show of the 13 commits; the minute is the replay's clock, checked against Git's author date",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.push_order": {
+  "value": [
+   [
+    "tomas-first",
+    [
+     [
+      "Tomas",
+      "983a52e",
+      true
+     ],
+     [
+      "Smiltė",
+      "2e9914a",
+      false
+     ]
+    ],
+    [
+     "2bf681e",
+     "983a52e"
+    ]
+   ],
+   [
+    "smilte-first",
+    [
+     [
+      "Smiltė",
+      "2e9914a",
+      true
+     ],
+     [
+      "Tomas",
+      "983a52e",
+      false
+     ]
+    ],
+    [
+     "2bf681e",
+     "2e9914a"
+    ]
+   ]
+  ],
+  "unit": "[order, [who, commit, accepted], commits on GitHub after]",
+  "how": "git push in both orders, in copies of the three repositories with the remote set back to 2bf681e; 'tomas-first' is checked against practice.out.push_tomas_2 and practice.out.push_refused",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "commit_id.ids": {
+  "value": {
+   "0-0-0": "f89c96fc03393f93ef43b5db772f60b3b0c27ae4",
+   "0-0-1": "5bc6eec20a281a11f82c4086111e3d13c0d282b5",
+   "0-1-0": "64fb60e33d53d4d1a9de34424aef11fb8f49cf04",
+   "0-1-1": "3c2b5f11911e3371ea68334621bfeef243036e02",
+   "1-0-0": "d5e09d096e4980b202f8d10b5ef7a59ebffd8f2b",
+   "1-0-1": "d8ea6a78600750559ea26bb6fe4ee453c8571432",
+   "1-1-0": "6118e366d292ba4bad541abc6a0049288cf4918f",
+   "1-1-1": "f8c7f14b34a9948434dee1d95b7c201c7be88c4f",
+   "2-0-0": "6c27d4f3af6be4f27a95224f6e2d87c897fcf945",
+   "2-0-1": "4962e2e464069dad5051d82bea3409b9bc56c3fb",
+   "2-1-0": "2747214c231cf374e4a7f28c2a98aec5785066fc",
+   "2-1-1": "a66149b19f20be4b3ce6f4cfaff7670acecfb0b9"
+  },
+  "unit": "SHA-1",
+  "how": "git commit-tree in a scratch repository after aad8806: June ['426,91', '426,90', '429,61'] x who and when ['Smiltė 10:10', 'Tomas 10:11'] x why ['Add the table of 2024 and the script', 'update'] (key june-who-why); each equals SHA-1 of 'commit N\\0' + the commit's text",
+  "source": "computed with Git and with hashlib",
+  "status": "computed"
+ },
+ "commit_id.june": {
+  "value": [
+   [
+    "426,91",
+    "6c0d1c063f734e0814164f4f620c219269867ec5",
+    194,
+    "12 424.6"
+   ],
+   [
+    "426,90",
+    "55d0bb81c5f52213f761f45ccc2e44b680c9c973",
+    194,
+    "12 424.6"
+   ],
+   [
+    "429,61",
+    "28bc89882b2cb6f4d36df41d411ad0f673566814",
+    194,
+    "12 424.83"
+   ]
+  ],
+  "unit": "[June, blob id, bytes, the script prints]",
+  "how": "git hash-object and python scripts/mean_co2.py for each table",
+  "source": "computed with Git and with hashlib",
+  "status": "computed"
+ },
+ "commit_id.digits_differing": {
+  "value": {
+   "0-0-0": 0,
+   "0-0-1": 36,
+   "0-1-0": 38,
+   "0-1-1": 37,
+   "1-0-0": 36,
+   "1-0-1": 38,
+   "1-1-0": 40,
+   "1-1-1": 35,
+   "2-0-0": 38,
+   "2-0-1": 37,
+   "2-1-0": 37,
+   "2-1-1": 38
+  },
+  "unit": "of 40 hexadecimal digits",
+  "how": "digits of each id that differ from f89c96f's, place by place",
+  "source": "computed",
+  "status": "computed"
+ },
+ "commit_id.blob_digits_differing_429_61": {
+  "value": 39,
+  "unit": "of 40 hexadecimal digits",
+  "how": "the file's id with June 426,91 against 429,61",
+  "source": "computed",
   "status": "computed"
  },
  "tz.vilnius_2027-10-05": {
@@ -2191,28 +2544,28 @@
   "value": [],
   "unit": "lines",
   "how": "git status --short after the run",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run1.summary": {
   "value": "",
   "unit": "",
   "how": "git diff --stat, last line",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run1.raw_lines": {
   "value": 0,
   "unit": "lines",
   "how": "git status --short -- data/raw",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run1.python": {
   "value": "12 424.6",
   "unit": "",
   "how": "python scripts/mean_co2.py after the run",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run2.status": {
@@ -2223,28 +2576,28 @@
   ],
   "unit": "lines",
   "how": "git status --short after the run",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run2.summary": {
   "value": "1 file changed, 9 insertions(+), 1 deletion(-)",
   "unit": "",
   "how": "git diff --stat, last line",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run2.raw_lines": {
   "value": 0,
   "unit": "lines",
   "how": "git status --short -- data/raw",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run2.python": {
   "value": "12 424.6",
   "unit": "",
   "how": "python scripts/mean_co2.py after the run",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run3.status": {
@@ -2256,35 +2609,35 @@
   ],
   "unit": "lines",
   "how": "git status --short after the run",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run3.summary": {
   "value": "2 files changed, 23 insertions(+), 9 deletions(-)",
   "unit": "",
   "how": "git diff --stat, last line",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run3.raw_lines": {
   "value": 0,
   "unit": "lines",
   "how": "git status --short -- data/raw",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.run3.python": {
   "value": "12 424.60",
   "unit": "",
   "how": "python scripts/mean_co2.py after the run",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed"
  },
  "mc.runs_touching_raw": {
   "value": 0,
   "unit": "runs",
   "how": "runs with a line under data/raw",
-  "source": "/home/mindaugas_wsl/claude_sessions/CERN_lessons_on_data_analysis/.claude/worktrees/ff2027-p5/docs/research/2027/P5-machine-check",
+  "source": "docs/research/2027/P5-machine-check",
   "status": "computed",
   "brief": "expected: the raw table rewritten"
  },

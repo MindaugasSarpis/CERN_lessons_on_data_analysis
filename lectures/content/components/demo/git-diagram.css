@@ -1,0 +1,166 @@
+/*
+ * git-diagram.css — the parts the diagram demos of week 5 share (DiffHunks,
+ * GitPlaces, CommitGraph, CommitId, PushOrder): a commit dot, a lane, a box
+ * for a place, a file card, and a strip of the lines Git printed, at the
+ * slides' code size. New class names only (gd-…); demo.css is not changed.
+ *
+ * The colours keep the roles of the week's static figures
+ * (figures/src/p05_figures.py): a file and its state in --c3, a commit in
+ * --c1, what a second person or a branch adds in --c2, the remote (GitHub) in
+ * --c4; --warn an edit that is discarded or a push that is refused, --ok a
+ * check that passes.
+ *
+ * Sizes: the slides' code size (--slidev-code-font-size, 14 px) for what Git
+ * or a file prints; in an SVG the sizes of figure-look.css for labels
+ * (13.75 px) and titles (15.625 px); in HTML the kit's 0.85rem for labels.
+ *
+ * Layout: the plot slot of a DemoFrame holds one .gd-stack, a column of a
+ * drawing (a DemoPlot or a .gd-pane, which takes the height left) and the
+ * strips under it. A .gd-fit must hold its content at every state.
+ */
+.gd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 0;
+}
+.gd-stack > .demo-plot,
+.gd-stack > .gd-pane { flex: 1 1 0; min-height: 0; min-width: 0; }
+.gd-pane { position: relative; overflow: hidden; }
+.gd-fit { overflow: hidden; }
+
+/* ---- what Git or a file prints ---- */
+.gd-mono {
+  font-family: var(--font-mono);
+  font-size: var(--slidev-code-font-size, 14px);
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+}
+.gd-strip {
+  flex: 0 0 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: calc(var(--gd-rows, 1) * 1.2rem + 0.5rem + 2px);
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  background: var(--slidev-code-background, rgba(255, 255, 255, 0.025));
+  overflow: hidden;
+}
+.gd-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  height: 1.2rem;
+  line-height: 1.2rem;
+  min-width: 0;
+}
+.gd-row-label {
+  flex: 0 0 auto;
+  min-width: var(--gd-gutter, 0);
+  color: var(--dim);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.gd-row-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--slidev-code-font-size, 14px);
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gd-row-text.gd-quiet { color: var(--dim); font-family: var(--font-sans); font-size: 0.85rem; }
+.gd-row-text.gd-warn { color: var(--warn); }
+.gd-row-text.gd-second { color: var(--fg-2); }
+
+/* ---- lines of a file or of a diff: a sign or a number in its own cell ---- */
+.gd-lines { display: flex; flex-direction: column; min-width: 0; }
+.gd-l {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  height: var(--gd-lh, 1.2rem);
+  line-height: var(--gd-lh, 1.2rem);
+  padding: 0 0.4rem;
+  border-radius: 3px;
+  min-width: 0;
+  color: var(--fg);
+}
+.gd-l-sign {
+  flex: 0 0 auto;
+  width: var(--gd-sign, 1ch);
+  text-align: right;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: var(--slidev-code-font-size, 14px);
+}
+.gd-l-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--slidev-code-font-size, 14px);
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gd-l-tag { flex: 0 0 auto; margin-left: auto; color: var(--dim); font-size: 0.85rem; white-space: nowrap; }
+/* the line that changed, or came: the file's colour */
+.gd-l-lit { color: var(--c3); background: color-mix(in srgb, var(--c3) 13%, transparent); }
+.gd-l-lit .gd-l-sign { color: var(--c3); }
+/* the line that went */
+.gd-l-gone { color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--hair-strong); }
+.gd-l-gone .gd-l-sign { color: var(--fg-2); }
+.gd-head { color: var(--dim); font-size: 0.85rem; line-height: 1.2rem; white-space: nowrap; }
+
+/* ---- the marks of a diagram (inside an svg.demo-svg) ---- */
+.gd text { font-family: var(--font-sans); font-size: var(--fig-tick-label); fill: var(--fg); letter-spacing: 0; }
+.gd text.gd-code { font-family: var(--font-mono); font-size: var(--slidev-code-font-size, 14px); }
+.gd text.gd-title { font-size: var(--fig-axis-label); font-weight: 700; }
+.gd text.gd-strong { font-weight: 700; }
+.gd text.gd-t2 { fill: var(--fg-2); }
+.gd text.gd-tdim { fill: var(--dim); }
+.gd text.gd-tc1 { fill: var(--c1); }
+.gd text.gd-tc2 { fill: var(--c2); }
+.gd text.gd-tc3 { fill: var(--c3); }
+.gd text.gd-tc4 { fill: var(--c4); }
+.gd text.gd-twarn { fill: var(--warn); }
+
+.gd-box { fill: var(--panel); stroke: var(--hair-strong); stroke-width: 1; }
+.gd-box-remote { stroke: var(--c4); stroke-width: 1.5; fill: color-mix(in srgb, var(--c4) 7%, transparent); }
+.gd-box-dashed { fill: none; stroke: var(--dim); stroke-width: 1; stroke-dasharray: 4 3; }
+.gd-box-off { opacity: 0.45; }
+.gd-card { fill: var(--panel); stroke: var(--hair-strong); stroke-width: 1; }
+.gd-card-new { fill: color-mix(in srgb, var(--c3) 16%, transparent); stroke: var(--c3); stroke-width: 1.5; }
+.gd-card-lost { fill: none; stroke: var(--warn); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.gd-cross { fill: none; stroke: var(--warn); stroke-width: 2; stroke-linecap: round; }
+
+.gd-lane { fill: none; stroke: var(--fg-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gd-lane-dashed { stroke-dasharray: 5 4; }
+.gd-lane-c2 { stroke: var(--c2); }
+.gd-lane-warn { stroke: var(--warn); stroke-dasharray: 5 4; }
+.gd-lane-c1 { stroke: var(--c1); }
+.gd-dot { fill: var(--bg); stroke: var(--c1); stroke-width: 2.2; }
+.gd-dot-c2 { stroke: var(--c2); }
+.gd-dot-solid { fill: var(--c1); }
+.gd-dot-solid.gd-dot-c2 { fill: var(--c2); }
+.gd-dot-ghost { stroke: var(--dim); stroke-width: 1.5; }
+.gd-arrow { fill: none; stroke: var(--fg-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gd-arrow-c1 { stroke: var(--c1); }
+.gd-arrow-c2 { stroke: var(--c2); }
+.gd-arrow-c3 { stroke: var(--c3); }
+.gd-arrow-warn { stroke: var(--warn); stroke-dasharray: 5 4; }
+.gd-arrow-head { stroke-dasharray: none; }
+
+/* ---- a row of the side readout whose text Git or a file wrote ---- */
+.demo-row-value.gd-mono { font-family: var(--font-mono); font-size: var(--slidev-code-font-size, 14px); white-space: pre; }
+.gd-c1 { color: var(--c1); }
+.gd-c2 { color: var(--c2); }
+.gd-c3 { color: var(--c3); }
