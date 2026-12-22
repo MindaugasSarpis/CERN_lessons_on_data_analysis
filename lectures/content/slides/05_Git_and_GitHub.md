@@ -598,7 +598,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p05_branch.svg">
 
-<div class="note-text mt-sm">A line joins a commit to its parent. <strong>branch</strong>: a named line of commits. The name stands on the newest and moves with each commit.</div>
+<div class="note-text mt-sm">Each stroke joins a commit to its parent. <strong>branch</strong>: a name on the newest commit; it moves with each new commit.</div>
 
 <!--
 **Say:** one repository, three moments: 10:00, 10:10, 10:20. `git commit` adds one commit whose parent is the commit `main` stood on, and moves `main` to it. The dots already there keep their ids.
@@ -638,7 +638,7 @@ $ git log --reverse --format="%h %ad %an: %s" --date=short | head -1
 
 </div>
 
-<div class="note-text mt-sm">Newest first. <code>HEAD</code>: where the working folder is, here on <code>main</code>. ROOT's branch is <code>master</code>: 26 years, about 10 commits a day.</div>
+<div class="note-text mt-sm">Newest first. <code>HEAD</code>: the commit the working folder is at, here the newest of <code>main</code>. ROOT's branch: <code>master</code>, 26 years, about 10 commits a day.</div>
 
 <!--
 **Say:** one line per commit: this is where the first line of the message is read. `(HEAD -> main)` stands on the newest commit, as the name in the figure. Clicks 1 and 2 are on a clone of ROOT. The oldest commit of ROOT names no author: what was not recorded in 2000 cannot be read from the history now.
@@ -780,20 +780,30 @@ ad42fb5 (HEAD -> main, origin/main) Remove the raw table, the README has the mea
 f89c96f Add the table of 2024 and the script
 ```
 ```text
+$ git log --oneline -3
+ad42fb5 (HEAD -> main, origin/main) Remove the raw table, the README has the mean
+2e63716 Give the mean of 2024 in the README
+f89c96f Add the table of 2024 and the script
 $ git show --stat ad42fb5
 ...
-    Remove the raw table, the README has the mean
-
  data/raw/co2_2024.csv | 13 -------------
  1 file changed, 13 deletions(-)
 ```
 ```text
+$ git log --oneline -3
+ad42fb5 (HEAD -> main, origin/main) Remove the raw table, the README has the mean
+2e63716 Give the mean of 2024 in the README
+f89c96f Add the table of 2024 and the script
 $ git revert --no-edit ad42fb5
 [main 007e2ba] Revert "Remove the raw table, the README has the mean"
  1 file changed, 13 insertions(+)
  create mode 100644 data/raw/co2_2024.csv
 ```
 ```text
+$ git revert --no-edit ad42fb5
+[main 007e2ba] Revert "Remove the raw table, the README has the mean"
+ 1 file changed, 13 insertions(+)
+ create mode 100644 data/raw/co2_2024.csv
 $ python scripts/mean_co2.py
 12 424.6
 $ git push
@@ -1027,7 +1037,7 @@ Cloning into 'co2-2024'...
 ```
 ```text
 $ git add data/raw/co2_2024.csv
-$ git commit -m "Correct June to 429,61" -m "As in my download of NOAA's file co2_mm_mlo.csv."
+$ git commit -m "Correct June to 429,61" -m "As in my download of NOAA's file …"
 [main 2bf681e] Correct June to 429,61
  1 file changed, 1 insertion(+), 1 deletion(-)
 $ git push
@@ -1048,7 +1058,7 @@ Fast-forward
 
 <!--
 **Say:** clicks 1 and 2 are Tomas's laptop, click 3 Smiltė's. Three copies, the same ids in each. Tomas's commit is the change of the two copies: line 7, one `-`, one `+`. "Fast-forward": her copy had nothing new of its own. Her script now prints `12 424.83`.
-**If asked:** Tomas may push because Smiltė named him a collaborator in the repository's settings; anyone else takes the way of a fork. The second `-m` puts the reason under the first line.
+**If asked:** Tomas may push because Smiltė named him a collaborator in the repository's settings; anyone else takes the way of a fork. The second `-m` puts the reason under the first line; the file it names, cut here, is `co2_mm_mlo.csv`.
 (~3 min)
 -->
 
@@ -1101,7 +1111,9 @@ $ git push
 
 </div>
 
-<div v-click="1" v-click.hide="2" class="card card-primary pad-compact table-compact mt-sm">
+<div class="note-text mt-sm">Both changed line 3: a <strong>conflict</strong>. Git keeps both texts; a person writes the line that stays.</div>
+
+<div v-click="[1, 2]" class="card card-primary pad-compact table-compact mt-sm">
 
 | `README.md`, lines 3–7 |
 |--|
@@ -1112,8 +1124,6 @@ $ git push
 | `>>>>>>> 983a52ecd6c7c7e7661f32342bb7228138aa5bcb` |
 
 </div>
-
-<div class="note-text mt-sm">Both changed line 3: a <strong>conflict</strong>. Git keeps both texts; a person writes the line that stays.</div>
 
 <!--
 **Say:** above `=======` her line, below his, named by his commit's id; a conflict is no error. The five lines are replaced by the one line that stays. `git add` tells Git the conflict is settled, the commit closes the merge.
@@ -1541,7 +1551,7 @@ hideInToc: true
 
 ```text
 $ git blame -L 55,55 core/base/inc/TTimeStamp.h
-cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec;    // seconds since EPOCH …
+cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec; …
 ```
 
 </div>
@@ -1662,7 +1672,7 @@ Bisecting: 49991 revisions left to test after this (roughly 16 steps)
 
 <!--
 **Say:** the 16 commits are a drawing, not the practice repository: the result is right before commit 11 and wrong from it on. Test 8 (right), 12 (wrong), 10 (right), 11 (wrong). Git counts the first test apart: 1 + 16 = 17.
-**If asked:** why 49991 and not half of 99 889 (all but the commit known to be right)? Git takes the first commit it finds within about 0.1% of the half. The one it tests has 49 897 commits up to it: 49 991 are left if it is right, 49 896 if it is wrong. A commit at the half exists; with this many commits Git does not look for it.
+**If asked:** why 49991 and not half of 99 889 (all but the commit known to be right)? Git takes the first commit it finds within about 0.1% of the half. The one it tests has 49 897 commits up to it. If it is right, 99 889 − 49 897 = 49 992 remain; the newest is already known to be wrong, so 49 991 are left to test. If it is wrong, 49 897 − 1 = 49 896 are left. A commit at the half exists; with this many commits Git does not look for it.
 **If asked:** `git bisect good` and `git bisect bad` answer each test; `git bisect reset` ends it.
 -->
 

@@ -71,10 +71,11 @@ For the Curious adds two: where a 32-bit count of seconds ends
 (17 tests for 99 890 commits). On the halving slide (54) Git leaves 49 991
 commits after its first test, not half of 99 889 (all but the one known to
 be right). It takes the first commit it finds within about 0.1% of the
-half: the one it tests, `cf454c2`, has 49 897 commits up to it, so 49 991
-are left if it is right and 49 896 if it is wrong, and Git prints the
-larger number. A commit with 49 945 up to it exists; with this many commits
-Git does not look for it.
+half: the one it tests, `cf454c2`, has 49 897 commits up to it. If it is
+right, 99 889 − 49 897 = 49 992 commits remain; the newest is already known
+to be wrong, so 49 991 are left to test, the number Git prints. If it is
+wrong, 49 897 − 1 = 49 896 are left. A commit with 49 945 up to it exists;
+with this many commits Git does not look for it.
 
 ## Lecture notes
 
@@ -159,15 +160,16 @@ copy of the repository.
 
 Each commit names its parent, so the commits form a line: `aad8806`, the
 first (Git prints `root-commit`), has no parent; the parent of `f89c96f` is
-`aad8806`, that of `2e63716` is `f89c96f`. A branch is a named line of
-commits. The name stands on the newest commit; `git commit` makes a commit
-whose parent is the one the name stood on, then moves the name to it. In a
+`aad8806`, that of `2e63716` is `f89c96f`. A branch is a name on
+the newest commit of such a line, and it moves with each new commit: `git
+commit` makes a commit whose parent is the one the name stood on, then
+moves the name to it. In a
 new repository the first branch is called `main` here, after a setting
 (`init.defaultBranch`) made in the seminar; ROOT's is called `master`. The
 commits already made do not change. `git log --oneline` prints one line per
-commit, newest first. `HEAD` says where the working folder is: `(HEAD ->
-main)` beside `2e63716` means that it is on the branch `main`, whose newest
-commit this is.
+commit, newest first. `HEAD` is the commit the working folder is at:
+`(HEAD -> main)` beside `2e63716` means that it is at this commit, the
+newest of the branch `main`.
 
 A remote is the same repository on another computer, with the same
 commits under the same ids; `origin` is the usual name of the first.
@@ -539,9 +541,10 @@ answers none of these questions.
     caption is then said on slide 11), 12 (2 min). The machine check, the live slides and the CERN slide stay.
 
     **Two parts.** Alone is slides 1–31 (72 min) and stands by itself.
-    Together (slides 32–51, 47.5 min) uses add, commit and push and the
-    practice repository; a block that starts there opens with slide 8 and
-    slide 59 (For the Curious) as a recall of about 5 min.
+    Together (slides 32–51, 47.5 min) uses add, commit and push, parent and
+    branch, and the practice repository; a block that starts there opens
+    with slides 8, 21 and 59 (For the Curious) as a recall of about 7 min.
+    Say on slide 21 that a parent is the commit before a commit.
 
 ## Check yourself
 
