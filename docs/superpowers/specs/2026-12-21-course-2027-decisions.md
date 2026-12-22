@@ -224,3 +224,13 @@ change. Newest at the bottom.
   optional.
   (3) The workbook's glossary links 2027 weeks only; a 2026 lecture is named "(2026)"
   without a link, because the lecture pages are those of 2027.
+- **Week 14 and the thread of verification and validation: the plans** (22 December 2026; the
+  owner's answers 2 and 3 above). `2026-12-22-course-2027-week-14-plan.md` (one row and one
+  sentence followed from a threshold to a chat assistant's reply, 119.0 min) and
+  `2026-12-22-course-2027-verification-validation-plan.md` (two labelled lines on the check
+  slide of every lecture, one table at the end of Lecture 14, one workbook page, one form in
+  the seminars). Every default in their lists of open points is taken. The ones the owner may
+  want to turn round: the cheapest cut for two costs goes to For the Curious; the word of the
+  attention slides is "potassium"; one line of the machine's own code stands on slide 53; an
+  entry of `AI_USE.md` has four lines (Tool, Predicted, Verified, Validated); the two words are
+  in Lecture 1's Recap; `code point` and `licence` leave Lecture 1's glossary for them.

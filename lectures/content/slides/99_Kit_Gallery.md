@@ -390,7 +390,9 @@ hideInToc: true
 ---
 # The Check: the Slope, Its Start Year, Its **±**
 
-<MachineCheck part="check" check="The same years by hand: the same slope? Its start year: named? Its ±: given, and from what?">
+<MachineCheck part="check"
+  verify="the same years by hand: +0.054 °C per decade again"
+  validate="the start year; a ± of one standard error or two; a straight line, with 12 years in a row above it">
 
 | Start | Years | By hand (°C per decade) | The machine |
 |--|--|--|--|
