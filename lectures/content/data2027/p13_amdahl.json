@@ -56,5 +56,35 @@
    "speedup_predicted": 6.16,
    "speedup_measured": 5.92
   }
+ ],
+ "points": [
+  {
+   "processes": 2,
+   "speedup_measured": 1.92,
+   "speedup_curve": 1.92,
+   "used_for_f": true
+  },
+  {
+   "processes": 4,
+   "speedup_measured": 3.56,
+   "speedup_curve": 3.54,
+   "used_for_f": false
+  },
+  {
+   "processes": 8,
+   "speedup_measured": 5.92,
+   "speedup_curve": 6.15,
+   "used_for_f": false
+  }
+ ],
+ "marks": [
+  {
+   "cores": 12,
+   "label": "a laptop"
+  },
+  {
+   "cores": 16384,
+   "label": "a graphics card"
+  }
  ]
 }

@@ -134,7 +134,7 @@ class: demo
 <RateFunnel src="p13_trigger_rates" experiment="atlas" class="fig-fill mt-sm" />
 
 <!--
-**Do:** start on ATLAS: 40 MHz, 100 kHz, 3 kHz; "1 in 400", "1 in 33", "1 in 13 333". Drag the first level to 1 in 40: 1 MHz go on, and the next level must keep 1 in 333. Press LHCb: 30 MHz in, 1 in 30: 1 MHz and 167 GB a second go on; a 1 TB disk is full after 6 s; storage takes 10 GB a second.
+**Do:** start on ATLAS: 40 MHz, 100 kHz, 3 kHz; "1 in 400", "1 in 33", "1 in 13 333". Drag the first level to 1 in 40: 1 MHz go on, and the next level must keep 1 in 333. Press LHCb: 30 MHz in, 1 in 30: 1 MHz and 167 GB a second go on; a 1 TB disk is full after 6 s; storage takes about 10 GB a second.
 **Say:** on a linear axis the last two bars could not be seen. The looser the first level, the more the next one must take.
 (~3 min)
 -->
@@ -660,7 +660,7 @@ class: demo
 
 <div class="note-text">The same 32 numbers as the cards. A machine's round lasts one addition.</div>
 
-<PairSum :n="32" class="fig-fill mt-sm" />
+<PairSum src="p13_cards" :n="32" class="fig-fill mt-sm" />
 
 <!--
 **Do:** press "all rounds": 5 rounds, 155, the room's sum.
@@ -815,7 +815,7 @@ class: demo
 <ProcessOverhead src="p13_overhead" class="fig-fill mt-sm" />
 
 <!--
-**Do:** slider at "once over the rows": four processes 14.4 ms against 0.63 ms. Move to 10, 100, 1000 passes: the bars cross between 30 and 100 passes; four processes are faster from 100 passes, 9 158 300 additions; at 1000 the readout shows 637 ms against 178 ms, 3.58 times, not 4.
+**Do:** slider at 1 pass over the rows: four processes 14.4 ms against 0.63 ms for the loop, 23 times the loop. Move to 10, 30, 100, 1000 passes: the bars cross between 30 and 100 passes; four processes are faster from 100 passes, 9 158 300 additions; at 1000 the bars read 637 ms and 178 ms, the loop 3.58 times the four processes, not 4.
 **Say:** the price is fixed and the work grows. Four processes still do not give four times.
 (~3 min)
 -->
@@ -958,7 +958,7 @@ class: demo
 <AmdahlLaw :f="0.95" :cores="12" measured-src="p13_amdahl" class="fig-fill mt-sm" />
 
 <!--
-**Do:** f = 95%, 12 cores: 7.74. Press 16 384: 19.98, under the ceiling of 20. Press "measured": f = 95.7% from one and two processes, 8.15 on 12 cores, ceiling 23.3; the timed points lie at 1.92 on 2, 3.56 on 4 (the law: 3.55) and 5.92 on 8 (the law: 6.16), a little under the curve because the run was a little longer. Press 99%: 10.81 on 12 cores, ceiling 100. Press 50%: at most 2.
+**Do:** f = 95%, 12 cores: 7.74. Press 16 384: 19.98, under the ceiling of 20. Press "measured": f = 95.7% from one and two processes, 8.15 on 12 cores, ceiling 23.3; the timed points lie at 1.92 on 2 (hollow: it gave f), 3.56 on 4 (the curve: 3.54) and 5.92 on 8 (the curve: 6.15); the point at 8 lies a little under the curve because that run was 4% longer than predicted. Press 99%: 10.81 on 12 cores, ceiling 100. Press 50%: at most 2.
 **Say:** the dotted line is all of the work splitting; every real program bends away from it.
 (~4 min)
 -->
@@ -1142,7 +1142,7 @@ class: demo
 
 <div class="note-text">Packet: a piece of about 1500 bytes, sent on its own; 3.9 MB is 2618 packets.</div>
 
-<PacketRoute :size-bytes="3926142" :rtt-ms="42" :mbit="100" class="fig-fill mt-sm" />
+<PacketRoute src="p13_route" :size-bytes="3926142" :rtt-ms="42" :mbit="100" class="fig-fill mt-sm" />
 
 <!--
 **Do:** opens on 3.9 MB at 100 Mbit/s and 42 ms: 0.042 + 0.314 = 0.36 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.042 + 0.031 = 0.07 s, "waiting is the larger part". Press "one request per row": 64 min for the 3.9 MB, the quick check's number, and the faster link does not shorten it.
@@ -1336,7 +1336,11 @@ class: demo
 
 # One Access, from a Register to **CERN**
 
-<MemoryScale view="human" extras class="fig-fill mt-sm" />
+<MemoryScale src="p13_memory" view="human" extras class="fig-fill mt-sm" />
+
+<!--
+**Do:** opens in human time, the hard disk and the other computer added: a register 1 second, RAM 5.6 minutes, a hard disk 1.1 years; Vilnius to CERN and back, 42 ms, 4.4 years.
+-->
 
 ---
 hideInToc: true

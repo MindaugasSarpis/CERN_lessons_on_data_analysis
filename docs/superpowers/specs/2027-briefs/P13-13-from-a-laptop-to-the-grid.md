@@ -1226,3 +1226,19 @@ says something else, this section holds. Slide numbers are the deck's own
    `p13_d0_trigger.json` carries z, `err_sig`, `err_sig_pct` for each cut
    and the three `marks`; `p13_overhead.json` carries `processes_1000`.
 7. **Minutes.** 123.5 to the Recap (116.5 before).
+8. **The demos as built.** Every demo reads a data file of this week, all
+   written by `figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py`:
+   `RateFunnel` `p13_trigger_rates` (with `slider_stops`, `axis_hz` and
+   LHCb's disk of 1 TB and its stored bytes); `TriggerCut` `p13_d0_trigger`
+   (with `pt_hist` and the mass histogram of each cut, `mass_hist.by_cut`);
+   `PairSum` `p13_cards` (the 32 numbers); `ProcessOverhead`
+   `p13_overhead`; `AmdahlLaw` `p13_amdahl` (with `points` and `marks`);
+   `PacketRoute` `p13_route`; `MemoryScale` `p13_memory` (the levels of
+   week 2 and this week's round trip of 42 ms). `TriggerCut`, `AmdahlLaw`
+   and `PairSum` keep their 2026 form under `components/edition2026/` and
+   show the 2027 one when `src` (or `measured-src`, `f`) is set.
+   `AmdahlLaw` draws its curve with f = 0.957 as slide 41 prints it: 3.54
+   on four and 6.15 on eight, where the predicted times give 3.55 and
+   6.16. `TriggerCut` draws its 2 × 2 table itself, in the layout of
+   `ThresholdCounts`: no shared table component exists that a demo can
+   hold. `VideoPlayer` has the prop `credit`.

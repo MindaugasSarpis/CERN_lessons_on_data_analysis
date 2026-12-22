@@ -2201,6 +2201,21 @@
    "unit": "",
    "how": "one ÷ two processes, measured"
   },
+  "law_curve_2": {
+   "value": 1.92,
+   "unit": "",
+   "how": "1 ÷ ((1 − f) + f ÷ 2), from the rounded f"
+  },
+  "law_curve_4": {
+   "value": 3.54,
+   "unit": "",
+   "how": "1 ÷ ((1 − f) + f ÷ 4), from the rounded f"
+  },
+  "law_curve_8": {
+   "value": 6.15,
+   "unit": "",
+   "how": "1 ÷ ((1 − f) + f ÷ 8), from the rounded f"
+  },
   "four_faster_from_passes": {
    "value": 100,
    "unit": "passes",

@@ -30,7 +30,9 @@ Reads
 Writes (lectures/content/data2027/)
   p13.json               name -> {value, unit, how[, brief, agrees, source, quote]}
   p13_d0_trigger.json    TriggerCut: per cut the rows kept and the rows in the
-                         window and in each sideband; the mass histogram
+                         window and in each sideband; the mass histogram of
+                         the rows each cut keeps; the PT histogram up to
+                         15 000 MeV/c
   p13_trigger_rates.json RateFunnel: the stages of ATLAS, CMS and LHCb, each
                          number with its source and quoted line
   p13_pt.json            the PT histograms of the figures (bins of 250 MeV/c)
@@ -38,7 +40,13 @@ Writes (lectures/content/data2027/)
                          slides on the sum of PT
   p13_amdahl.json        AmdahlLaw's "measured" and the two slides before it:
                          f from the times on one and two processes, the times
-                         predicted and measured on four and eight
+                         predicted and measured on four and eight; the two
+                         chips marked on the plot
+  p13_cards.json         PairSum: the 32 numbers of the room's cards
+  p13_route.json         PacketRoute: the route Vilnius - CERN, the two files,
+                         the stops of the two sliders
+  p13_memory.json        MemoryScale: the levels of p02_memory.json with this
+                         week's measured round trip to CERN as the row apart
 and docs/research/2027/P13-numbers.md (every number, the sources, what
 differs from the brief).
 
@@ -59,6 +67,7 @@ import sys
 import time
 import urllib.request
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from multiprocessing import Pool, get_start_method
 from pathlib import Path
 
@@ -498,6 +507,9 @@ def lecture(m, pt_list, tau, first):
     return cuts, c0
 
 
+PT_SHOWN = 15000        # TriggerCut draws PT up to here; the rows above are counted
+
+
 def histograms(m, pt_list):
     pt = np.array(pt_list)
     edges = np.arange(MASS_LO, MASS_HI + 0.5 * MASS_BW, MASS_BW)
@@ -506,8 +518,14 @@ def histograms(m, pt_list):
     add("mass_bins", len(edges) - 1, "bins", "bins of 2 MeV/c² from 1816 to 1914", brief="49")
     pedges = np.arange(0, 65001, 250)
     hp, _ = np.histogram(pt, pedges)
-    return ({"edges": edges.tolist(), "all": h_all.tolist(), "pt_gt_6000": h_cut.tolist()},
-            {"edges": pedges.tolist(), "counts": hp.tolist()})
+    # TriggerCut: the mass histogram of the rows each cut keeps (PT > cut), cuts in steps of 250
+    by_cut = [np.histogram(m[pt > cut], edges)[0].tolist() for cut in range(0, 10001, 250)]
+    assert by_cut[0] == h_all.tolist() and by_cut[24] == h_cut.tolist()
+    shown = PT_SHOWN // 250
+    return ({"edges": edges.tolist(), "all": h_all.tolist(), "pt_gt_6000": h_cut.tolist(), "by_cut": by_cut},
+            {"edges": pedges.tolist(), "counts": hp.tolist()},
+            {"edges": pedges[:shown + 1].tolist(), "counts": hp[:shown].tolist(),
+             "above": int((pt >= PT_SHOWN).sum()), "bin": 250})
 
 
 # ---------------------------------------------------------------- the sources
@@ -639,12 +657,17 @@ def trigger_rates():
              "first_level_time_us": None, "first_level_time_text": "graphics cards, every crossing",
              "stored_hz": None, "keep_first": 30, "keep_first_range": [20, 60],
              "bytes_in_per_s": 5e12, "bytes_in_text": "40 Tbit/s = 5 TB a second",
-             "bytes_stored_per_s": 10e9, "gpus": 500,
+             "bytes_stored_per_s": 10e9, "bytes_stored_source": "LHCb, arXiv:2502.09557",
+             "disk_bytes": 1e12, "gpus": 500,
              "sources": [src("lhcb_readout"), src("lhcb_hlt1"), src("lhcb_hlt1_tunings"), src("lhcb_gpus"),
                          src("lhcb_storage")]},
         ],
         "slider_marks": [{"value": 30, "label": "LHCb"}, {"value": 364, "label": "CMS"},
                          {"value": 400, "label": "ATLAS"}],
+        # RateFunnel's slider "the first level keeps 1 in ...": 1, 2, 5 times a power of ten, the three
+        # real values, and 40 and 60 (the looser ATLAS and LHCb of the slide's note)
+        "slider_stops": [10, 20, 30, 40, 50, 60, 100, 200, 364, 400, 500, 1000, 2000, 5000, 10000],
+        "axis_hz": [1, 100_000_000],
     }
 
 
@@ -852,10 +875,17 @@ def law_1000(times):
                      "longer_pct": r(longer, 1), "speedup_predicted": r(t[1] / pred, 2),
                      "speedup_measured": r(t[1] / t[n], 2)})
     add("law_speedup_2", t[1] / t[2], "", "one ÷ two processes, measured")
+    # AmdahlLaw draws the curve of the rounded f (the f of the slide); its value at the timed points
+    points = []
+    for n in (2, 4, 8):
+        curve = add(f"law_curve_{n}", r(1 / ((1 - f) + f / n), 2), "", f"1 ÷ ((1 − f) + f ÷ {n}), from the rounded f")
+        points.append({"processes": n, "speedup_measured": r(t[1] / t[n], 2), "speedup_curve": curve,
+                       "used_for_f": n == 2})
     LAW.update({"passes": 1000, "times_ms": [{"processes": n, "ms": t[n]} for n in sorted(t)],
                 "used_for_f": [1, 2], "split_ms": split, "rest_ms": rest, "f": f,
                 "ceiling": r(1 / (1 - f), 1), "speedup_12": r(1 / ((1 - f) + f / 12), 2),
-                "speedup_2": r(t[1] / t[2], 2), "tests": rows})
+                "speedup_2": r(t[1] / t[2], 2), "tests": rows, "points": points,
+                "marks": [{"cores": 12, "label": "a laptop"}, {"cores": 16384, "label": "a graphics card"}]})
 
 
 def overhead_numbers(ov):
@@ -898,6 +928,53 @@ def overhead_numbers(ov):
             "91 583 × ping")
     add("brief_46ms_per_row_s", round(91583 * 0.046), "s", "91 583 × 46 ms", brief="4213")
     add("brief_46ms_per_row_min", r(91583 * 0.046 / 60, 0), "min", "4213 s ÷ 60", brief="70")
+
+
+# ---------------------------------------------------------------- the route and the memory levels
+
+def ping_ms(ov):
+    pings = [float(x) for x in re.findall(r"time=([\d.]+) ms", "\n".join((ov or {}).get("ping", [])))]
+    return round(statistics.fmean(pings)) if pings else None
+
+
+def route(ov):
+    """PacketRoute: what the drawing and the two sliders need. The model: one
+    wait of a round trip, then the bytes at the link's full rate."""
+    stops = [k * 10 ** e for e in range(1, 6) for k in (1, 2, 5) if k * 10 ** e <= 100_000]
+    return {
+        "model": "time = round trip + size × 8 ÷ bandwidth: one wait, then the bytes at the full rate; "
+                 "no slow start, no lost packets",
+        "near": "Vilnius", "far": "CERN", "km": NUM["vilnius_cern_km"]["value"], "routers": 3,
+        "far_label": "info.cern.ch · the address of the first website, CERN, 1991",
+        "far_label_sources": [NUM["web_info_cern"]["source"]],
+        # 16.45 ms, written 16.5 on the slides (half away from zero, on the decimal number)
+        "light_round_trip_ms": float(Decimal(str(NUM["light_round_trip_ms"]["value"])).quantize(
+            Decimal("0.1"), rounding=ROUND_HALF_UP)),
+        "round_trip_measured_ms": ping_ms(ov),
+        "round_trip_max_ms": 300, "round_trip_step_ms": 0.5,
+        "packet_bytes": 1500,
+        "files": [{"id": "file", "label": "3.9 MB", "bytes": CSV_BYTES, "rows": NUM["rows"]["value"]},
+                  {"id": "tb", "label": "1 TB", "bytes": 10 ** 12}],
+        "mbit_stops": stops,
+    }
+
+
+def memory_levels(ov):
+    """MemoryScale on this week's slide: the levels of week 2's file, and as the
+    row apart the round trip to CERN measured for this week (p13_overhead.json)."""
+    src = OUT / "p02_memory.json"
+    ms = ping_ms(ov)
+    if not src.exists() or ms is None:
+        return None
+    week2 = json.loads(src.read_text())
+    return {
+        "levels": [{k: v for k, v in level.items() if k != "note"} for level in week2["levels"]],
+        "apart": {"name": "Another computer", "sub": "Vilnius–CERN and back", "seconds": ms / 1000,
+                  "size_text": "holds nothing: a link",
+                  "source": f"`ping cern.ch`, the mean of four answers, {ov['ping_date']} (p13_overhead.json)"},
+        "note": "levels: lectures/content/data2027/p02_memory.json (figures/src/data2027/"
+                "p2_02_inside_a_computer.py)",
+    }
 
 
 # ---------------------------------------------------------------- output
@@ -965,7 +1042,7 @@ def main():
         measure(pt_list, json.loads(ov_path.read_text()) if ov_path.exists() else {})
     ov = json.loads(ov_path.read_text()) if ov_path.exists() else None
     cuts, c0 = lecture(m, pt_list, tau, first)
-    mass_hist, pt_hist = histograms(m, pt_list)
+    mass_hist, pt_hist, pt_shown = histograms(m, pt_list)
     sources()
     rates_numbers()
     overhead_numbers(ov)
@@ -975,18 +1052,26 @@ def main():
         "rule": "N_bkg = sidebands × 48 ÷ 40 rounded to whole candidates; every ratio from the rounded counts",
         "z_rule": "z = N_sig ÷ √(N_bkg + (1.2 × √sidebands)²); err_sig = √(window + (1.2 × √sidebands)²)",
         "marks": [{"cut": NUM[f"mark_{k}"]["value"], "label": label} for k, label in
-                  (("smallest_err", "smallest ± of the yield"), ("largest_z", "largest z"),
+                  (("smallest_err", "smallest ±"), ("largest_z", "largest z"),
                    ("purest", "purest"))],
         "rows": 91583, "n_sig_all": c0["n_sig"], "n_bkg_all": c0["n_bkg"],
         "cuts": [{"cut": c, **{k: (round(v, 6) if isinstance(v, float) else v) for k, v in cuts[c].items()}}
                  for c in sorted(cuts)],
         "mass_hist": mass_hist,
+        "pt_hist": pt_shown,
     }
     write_json(OUT / "p13_d0_trigger.json", trigger)
     write_json(OUT / "p13_trigger_rates.json", trigger_rates())
     write_json(OUT / "p13_pt.json", pt_hist)
     if LAW:
         write_json(OUT / "p13_amdahl.json", {"machine": ov["machine"], **LAW})
+    write_json(OUT / "p13_cards.json", {
+        "what": "the first 32 digits of π, one per card of the room",
+        "cards": NUM["cards_32"]["value"], "sum": NUM["cards_sum_32"]["value"]})
+    write_json(OUT / "p13_route.json", route(ov))
+    memory = memory_levels(ov)
+    if memory:
+        write_json(OUT / "p13_memory.json", memory)
     meta = {"week": "P13 · From a Laptop to the Grid",
             "script": "figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py", "opened": OPENED}
     write_json(OUT / "p13.json", {"meta": meta, "datasets": DATASETS, "numbers": NUM})

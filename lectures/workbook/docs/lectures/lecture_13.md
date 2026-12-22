@@ -240,8 +240,11 @@ A law is checked on times it was not fitted to (slide 42):
 | 8 | 27 + 606 ÷ 8 = 102.8 ms | 107 ms, 4% longer |
 
 A longer time lies above the predicted one on a plot of run time and under
-the curve on a plot of speed-up (3.56 and 5.92, where the law gives 3.55
-and 6.16). The law has no term that grows with the number of processes;
+the curve on a plot of speed-up: 5.92 on eight processes, where the
+predicted time gives 633 ÷ 102.8 = 6.16. On four the measured 3.56 lies
+just above the predicted 633 ÷ 178.5 = 3.55. The demo of slide 43 draws
+the curve with f rounded to 0.957, as slide 41 prints it, and reads 3.54
+and 6.15 there. The law has no term that grows with the number of processes;
 starting eight costs more than starting two, and the machine has 8 cores
 that share one memory.
 

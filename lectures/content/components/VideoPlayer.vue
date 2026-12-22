@@ -49,6 +49,9 @@ const props = defineProps({
   // Playback volume, 0-1. Applied on every activation (the native bar can
   // still change it for the current clip).
   volume:   { type: Number, default: 0.2 },
+  // Who made the clip, as one small line at the lower left of the picture
+  // (the maker, the title, the year, the address). Empty = no line.
+  credit:   { type: String, default: '' },
 })
 
 const base = import.meta.env.BASE_URL || '/'
@@ -294,6 +297,7 @@ onUnmounted(() => {
       >
         <source ref="sourceRef" :src="hasBeenActive ? currentSrc : ''" :type="mimeType" />
       </video>
+      <div v-if="credit" v-show="!controlsVisible" class="video-credit">{{ credit }}</div>
       <Transition name="volume-badge">
         <div v-if="volumeBadge !== null" class="volume-badge" aria-live="polite">
           <span class="volume-badge-label">{{ volumeBadge === 0 ? 'Muted' : 'Volume' }}</span>
@@ -368,6 +372,22 @@ onUnmounted(() => {
   background: rgba(5, 5, 7, 0.78);
   color: var(--fg);
   font-family: var(--font-sans);
+  pointer-events: none;
+}
+.video-credit {
+  /* Lower left: the lower right corner holds the slide's corner tag. Hidden
+     while the native control bar is shown, which takes the same strip. */
+  position: absolute;
+  left: 1rem;
+  bottom: 0.7rem;
+  max-width: 75%;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(5, 5, 7, 0.62);
+  color: var(--fg-2);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.3;
   pointer-events: none;
 }
 .volume-badge-label {

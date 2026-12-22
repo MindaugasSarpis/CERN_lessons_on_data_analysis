@@ -277,6 +277,9 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `law_speedup_8` | 5.91589 |  | one ÷ 8 processes, measured |  |
 | `law_speedup_pred_8` | 6.16058 |  | one ÷ 8 processes, predicted |  |
 | `law_speedup_2` | 1.91818 |  | one ÷ two processes, measured |  |
+| `law_curve_2` | 1.92 |  | 1 ÷ ((1 − f) + f ÷ 2), from the rounded f |  |
+| `law_curve_4` | 3.54 |  | 1 ÷ ((1 − f) + f ÷ 4), from the rounded f |  |
+| `law_curve_8` | 6.15 |  | 1 ÷ ((1 − f) + f ÷ 8), from the rounded f |  |
 | `four_faster_from_passes` | 100 | passes | the first measured point where four processes beat the loop |  |
 | `four_faster_from_additions` | 9158300 | additions | passes × 91 583 |  |
 | `ping_cern_ms` | 42 | ms | mean of four ping times to cern.ch | 46 |
