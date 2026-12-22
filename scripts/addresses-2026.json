@@ -1,0 +1,3489 @@
+{
+ "site": "https://mindaugassarpis.github.io/CERN_lessons_on_data_analysis",
+ "collected": "2026-12-22",
+ "count": 570,
+ "addresses": [
+  {
+   "path": "/",
+   "kind": "site",
+   "sha256": "99cef3ebfdbe2b287b1bb1384cd6ebedbe1a35b8092407482d6a400a81971806",
+   "title": "Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/01-orientation/",
+   "kind": "site",
+   "sha256": "d514a9c45292dd76512b4ee18aa9f5bdc92eb903e6b5f641270f810aa88f51b0",
+   "title": "Orientation &amp; Motivation · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/01-orientation/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/01-orientation/assets/index-C7mDChTG.js",
+   "kind": "site",
+   "sha256": "e96432c15652bc997a0c866e275cf72bb752eec0f2f761239460bdf2b89abb31"
+  },
+  {
+   "path": "/01-orientation/assets/index-Dz4y3hQv.css",
+   "kind": "site",
+   "sha256": "ff41a1c0ceada6320d168c6a15db985d8f4ec7dbad7f852cac2272845642aa13"
+  },
+  {
+   "path": "/01-orientation/assets/modules/unplugin-icons-CDqr0oU9.js",
+   "kind": "site",
+   "sha256": "abada838956aa262f83517909855728024361275969a6f698a613825f16f06a6"
+  },
+  {
+   "path": "/01-orientation/assets/modules/vue-CG4s_PdT.js",
+   "kind": "site",
+   "sha256": "e8505a53225d99ae8ce50472d4f802c4ec2394f378cf0a4660b83a34e9940fb4"
+  },
+  {
+   "path": "/01-orientation/assets/preload-helper-hR6T8cGS.js",
+   "kind": "site",
+   "sha256": "34cfad7ea5bac299bd06a3a8c0fe6a3e365bca2e5440a701a127738fab612b60"
+  },
+  {
+   "path": "/01-orientation/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/01-orientation/assets/slidev/utils-Gb1AuXad.js",
+   "kind": "site",
+   "sha256": "8899597f9705bce969c7564797e02825dcdecadf95c2cea488b4f75bd69b3294"
+  },
+  {
+   "path": "/01-orientation/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/01-orientation/figures/logo_CERN_white.svg",
+   "kind": "site",
+   "sha256": "1fdae59ba872c29ab40c7e29f5381c7e78e3364e3fddd12c64c7d42140d67ca7"
+  },
+  {
+   "path": "/02-intro-to-data/",
+   "kind": "site",
+   "sha256": "29c2d258c229df75281492149759c96b2af2f236f73f7deb841094ebb3391bd0",
+   "title": "Introduction to Data · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/02-intro-to-data/assets/index-Cqup4Btc.css",
+   "kind": "site",
+   "sha256": "3b4567a7fba9491d80b00526c4ba8843127f40fa64af0f65af54978c705a66f5"
+  },
+  {
+   "path": "/02-intro-to-data/assets/index-DfYBqIbE.js",
+   "kind": "site",
+   "sha256": "979f9ced45e0bf67bb60eb0acb223aa1a7276dd8e54e10f1b6a3f98ffe27ff57"
+  },
+  {
+   "path": "/02-intro-to-data/assets/modules/unplugin-icons-DNOu_18f.js",
+   "kind": "site",
+   "sha256": "7d890e60d2bf6559730c704998ef93d342ae24afab12d2dcb57fe2286e731e4f"
+  },
+  {
+   "path": "/02-intro-to-data/assets/modules/vue-BJnXrKP4.js",
+   "kind": "site",
+   "sha256": "82f0c4ebbf786e21c0118cd929fc1d5868f5cfab93a10abe8e1b3ff861e031ff"
+  },
+  {
+   "path": "/02-intro-to-data/assets/rolldown-runtime-hePW80VL.js",
+   "kind": "site",
+   "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
+  },
+  {
+   "path": "/02-intro-to-data/assets/slidev/utils-CKHkMAZH.js",
+   "kind": "site",
+   "sha256": "53a070b1b5a19deeb9c72d6b33f9e5e346d5285477068f0f53282d89c5ecd8f7"
+  },
+  {
+   "path": "/02-intro-to-data/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/02-intro-to-data/figures/viz_lifecycle_rdm.svg",
+   "kind": "site",
+   "sha256": "65b7987645a369068d5cb764d8f7c119adfad1177da8179b42b935254e21e86d"
+  },
+  {
+   "path": "/03-how-computers-work/",
+   "kind": "site",
+   "sha256": "257ff6b058b9e06ae3edeba439f0e5c8393bf5bc8de7a367758ed93deaabfa6f",
+   "title": "How Computers Work · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/03-how-computers-work/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/03-how-computers-work/assets/dist-B_twwc-2.js",
+   "kind": "site",
+   "sha256": "7fd9d6e88aeaaaaa639fa8037581577c92df6d9a3f3392f94664b3f04a8876ed"
+  },
+  {
+   "path": "/03-how-computers-work/assets/index-B75MC-8j.css",
+   "kind": "site",
+   "sha256": "7fde78b333b5c83fcacf4401c1d38a9200f892bc1a6164af758f73942a1941a7"
+  },
+  {
+   "path": "/03-how-computers-work/assets/index-D73Ojc1e.js",
+   "kind": "site",
+   "sha256": "8f938c3e559414e9a47cffeb185aedc82ffe9ada568fa3c2589bd264c161c2f6"
+  },
+  {
+   "path": "/03-how-computers-work/assets/modules/unplugin-icons-Dteg9yrq.js",
+   "kind": "site",
+   "sha256": "4d5a18c4edbdf1aa3554ac62bfe2ecf78bc92868af98dd069d2fdda181355d79"
+  },
+  {
+   "path": "/03-how-computers-work/assets/modules/vue-DVVaFgjU.js",
+   "kind": "site",
+   "sha256": "501ce2fc4a680b0c9871f24a21f5d2a8e9d704bc6b9466a33bb1cdda364c5df3"
+  },
+  {
+   "path": "/03-how-computers-work/assets/preload-helper-BpgxY8kc.js",
+   "kind": "site",
+   "sha256": "bca6532eb142c8e2c3b5d2c976391846be8189d28375fea360c4f4732435111a"
+  },
+  {
+   "path": "/03-how-computers-work/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/03-how-computers-work/assets/slidev/env-BYRi4TI8.js",
+   "kind": "site",
+   "sha256": "44c27589a1ed76077546ed1ba6ea846608ed8163c5e3ec99798586ec330714f9"
+  },
+  {
+   "path": "/03-how-computers-work/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/03-how-computers-work/figures/first_transistor.jpg",
+   "kind": "site",
+   "sha256": "ed8c7bf509c9c3aecf9755475fce10953036a724c91ada06d0f6726f0fe2ad11"
+  },
+  {
+   "path": "/03-how-computers-work/figures/light_bulb_off.png",
+   "kind": "site",
+   "sha256": "e440ea0c68e8ec6b86bdbb6caca0819e02164b84da0ae6a6bcd0306c30ecceab"
+  },
+  {
+   "path": "/03-how-computers-work/figures/light_bulb_on.png",
+   "kind": "site",
+   "sha256": "05c2118ad8927417b7cccef1ab3fe3a8467cf9badacf938370b0459543dc5b87"
+  },
+  {
+   "path": "/04-command-line-and-files/",
+   "kind": "site",
+   "sha256": "da70062c2312ec79ca806c11f50fde63b9d8d226841c128e4c4d25e1833e1eb5",
+   "title": "Command Line &amp; File Handling · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/04-command-line-and-files/assets/index-BgfOtYRe.js",
+   "kind": "site",
+   "sha256": "4a18d8b46fedfe67be4017c738bce6b1f17957d7049a8399a4deb9b36eccb803"
+  },
+  {
+   "path": "/04-command-line-and-files/assets/index-Cjxld6-R.css",
+   "kind": "site",
+   "sha256": "78f009471d5fef98afa89c83d7ca2e69ce25560b6f2ad6f35d6938a17907de37"
+  },
+  {
+   "path": "/04-command-line-and-files/assets/modules/unplugin-icons-CmF1Z-RV.js",
+   "kind": "site",
+   "sha256": "b2205eee6d882253885e17697ed1312d3e44aa8ac34c8336cce925a94ab36c82"
+  },
+  {
+   "path": "/04-command-line-and-files/assets/modules/vue-BNkW7FZR.js",
+   "kind": "site",
+   "sha256": "d01303cca012a93715aa16f1bf502ad3b2070560e4f291c9fe4fa455dbf7a91a"
+  },
+  {
+   "path": "/04-command-line-and-files/assets/rolldown-runtime-hePW80VL.js",
+   "kind": "site",
+   "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
+  },
+  {
+   "path": "/04-command-line-and-files/assets/slidev/utils-CDXm5JEU.js",
+   "kind": "site",
+   "sha256": "078324b94b9dd3392a82e6aefdec0258490d8821b2f5ae9205871e7d50c9048a"
+  },
+  {
+   "path": "/04-command-line-and-files/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/05-python-foundations/",
+   "kind": "site",
+   "sha256": "82fac30255883fccbfad43366c97dc0a45d9d235b37c98be9e41c2c0d7e3487a",
+   "title": "Python Foundations · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/05-python-foundations/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/05-python-foundations/assets/dist-Dh2FfemE.js",
+   "kind": "site",
+   "sha256": "852730384ff1c6e774c334578e4bc7310359f69e4a913204f5953483ff3906c6"
+  },
+  {
+   "path": "/05-python-foundations/assets/index-BDpI816b.css",
+   "kind": "site",
+   "sha256": "1969a5bbdf60e8d0e69e046aac214f49a77d2487afe8c7020e817fa5f9eed657"
+  },
+  {
+   "path": "/05-python-foundations/assets/index-Drrcezvc.js",
+   "kind": "site",
+   "sha256": "e27ad28bad8790da9b6008ada607f77a5145eb6e61eff16c4ce9ee3653deead1"
+  },
+  {
+   "path": "/05-python-foundations/assets/modules/unplugin-icons-DVnywZLP.js",
+   "kind": "site",
+   "sha256": "a0274a60531abf97276107a7408403b21e03933c49f685de4134315d91a9f962"
+  },
+  {
+   "path": "/05-python-foundations/assets/modules/vue-44apCoBM.js",
+   "kind": "site",
+   "sha256": "a1ad7b890b954f938f6e2664f5a848c54e9ba977092715dc17aa12fe6c277138"
+  },
+  {
+   "path": "/05-python-foundations/assets/preload-helper-DAKxCnwq.js",
+   "kind": "site",
+   "sha256": "36f607d27f78dbb509c67426f527fb2bc9fadfcf0d1466adae216922f9a2b8af"
+  },
+  {
+   "path": "/05-python-foundations/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/05-python-foundations/assets/slidev/env-x28jJVUO.js",
+   "kind": "site",
+   "sha256": "6723556ed329474edfe2e13e6dff663b8b436f4814608fa30e8fb57c5d0afc2d"
+  },
+  {
+   "path": "/05-python-foundations/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/06-version-control/",
+   "kind": "site",
+   "sha256": "a686d47742718410e6219d40a8894dbe7011e8a12bcd9e3d526e15e468fcadc1",
+   "title": "Version Control with Git · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/06-version-control/assets/index-BQ12ZAqH.css",
+   "kind": "site",
+   "sha256": "c11203b616e48f3728792994836d70adfb8758ee14f8340e6f3021cf4b000d34"
+  },
+  {
+   "path": "/06-version-control/assets/index-DKusBKXw.js",
+   "kind": "site",
+   "sha256": "4ad34ace7b885118f0091298e06c7aca8544250e753088d9ad23494181f00ba9"
+  },
+  {
+   "path": "/06-version-control/assets/modules/unplugin-icons-DNOu_18f.js",
+   "kind": "site",
+   "sha256": "7d890e60d2bf6559730c704998ef93d342ae24afab12d2dcb57fe2286e731e4f"
+  },
+  {
+   "path": "/06-version-control/assets/modules/vue-BJnXrKP4.js",
+   "kind": "site",
+   "sha256": "82f0c4ebbf786e21c0118cd929fc1d5868f5cfab93a10abe8e1b3ff861e031ff"
+  },
+  {
+   "path": "/06-version-control/assets/rolldown-runtime-hePW80VL.js",
+   "kind": "site",
+   "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
+  },
+  {
+   "path": "/06-version-control/assets/slidev/utils-vKrdLK8x.js",
+   "kind": "site",
+   "sha256": "96cafc19b74f16aaf0f14c1020fef2b59e3f15206a7649a9d0b22428a34eb4b6"
+  },
+  {
+   "path": "/06-version-control/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/06-version-control/figures/git_add.svg",
+   "kind": "site",
+   "sha256": "646d55e9c5c9088a13c506559ceee2904168e4d4cc875ee2be626c29a82a4466"
+  },
+  {
+   "path": "/06-version-control/figures/git_branch_a.svg",
+   "kind": "site",
+   "sha256": "52d9659da314eabc3653fc807b8b5c8262781d53beea8e3d1aadc14ed607512a"
+  },
+  {
+   "path": "/06-version-control/figures/git_branch_b.svg",
+   "kind": "site",
+   "sha256": "949e03b7089c4196e1cd7b253755c6c0b21b442176dd409dc1f78c0fc27945cd"
+  },
+  {
+   "path": "/06-version-control/figures/git_changes.svg",
+   "kind": "site",
+   "sha256": "abc3e70973acec778aa904070256e73d9c67b3bb8c32d4229c29d652833e6556"
+  },
+  {
+   "path": "/06-version-control/figures/git_commit_rest.svg",
+   "kind": "site",
+   "sha256": "1ed3352b3a09cd2f54060c3b928f4662d95337a0c6a39ff835a1d3e398a9b7e3"
+  },
+  {
+   "path": "/06-version-control/figures/git_commit_tree.svg",
+   "kind": "site",
+   "sha256": "f29a9f5084dd4c51773241df5f5ee722caca1b3c803a04ab7ff9c96f1abaeab2"
+  },
+  {
+   "path": "/06-version-control/figures/git_commit.svg",
+   "kind": "site",
+   "sha256": "850ff4b4a062cbf8905b4d859edc5ca1f4f7265e75bd87199b75552a25217288"
+  },
+  {
+   "path": "/06-version-control/figures/git_flow.svg",
+   "kind": "site",
+   "sha256": "f1a9db34c821339dc9b4bb148894d01f616284acc79092811ef99f5d908ffc3e"
+  },
+  {
+   "path": "/06-version-control/figures/git_history.svg",
+   "kind": "site",
+   "sha256": "82251bf93be0944755a8545c1fc3207c20a266e8c4baeede15d2fc377d84b3c0"
+  },
+  {
+   "path": "/06-version-control/figures/git_merge.svg",
+   "kind": "site",
+   "sha256": "a576f639279e02b0c1e28aa870749a34d676b78e9a3ccb29cb47499447a27a0a"
+  },
+  {
+   "path": "/06-version-control/figures/git_merged.svg",
+   "kind": "site",
+   "sha256": "884524d882dcc36331bfc33d3b9eb5b8a3111c41198a1e6830cce65f835daaca"
+  },
+  {
+   "path": "/06-version-control/figures/git_places.svg",
+   "kind": "site",
+   "sha256": "35fb6a1a5f6f5f8cbc76a8bfedfc327fed016527a6e67752d15f0ff1fb6e3c7a"
+  },
+  {
+   "path": "/06-version-control/figures/git_pr_merged.svg",
+   "kind": "site",
+   "sha256": "d254729ea5480471f817ae2bd81b7accfbd164ec3f119505e7e75a628d99a41d"
+  },
+  {
+   "path": "/06-version-control/figures/git_pull.svg",
+   "kind": "site",
+   "sha256": "8e2f8fb5a113d33bd8858b29a8797d31e3c5473f4a573e2903b89c83e7ef69e5"
+  },
+  {
+   "path": "/06-version-control/figures/git_push.svg",
+   "kind": "site",
+   "sha256": "36c92de987bfe11cad9fc1638288ad035cb8142b445045e2eb2911387b032d7a"
+  },
+  {
+   "path": "/06-version-control/figures/git_refused.svg",
+   "kind": "site",
+   "sha256": "e94ccd0c2ee5be8a46b4b642a3886d6f9d7a0f1bfa9c97a03f6d4555f2b3b6c4"
+  },
+  {
+   "path": "/06-version-control/figures/git_remote_clone.svg",
+   "kind": "site",
+   "sha256": "4bc10d30ac6dd73451b9b5d5aa8315ba6bce243ba7845b0f4a8a0f70c3fccbe4"
+  },
+  {
+   "path": "/06-version-control/figures/git_remote_empty.svg",
+   "kind": "site",
+   "sha256": "4444764b1358357b5aead910b780f3bb506f9b6bcc88939eb410e7f6ffddeb27"
+  },
+  {
+   "path": "/06-version-control/figures/git_remote_pushed.svg",
+   "kind": "site",
+   "sha256": "d7c50ec4755958c6c61bd176892de05059f292855a245e4fd028d56545922e43"
+  },
+  {
+   "path": "/06-version-control/figures/git_restore.svg",
+   "kind": "site",
+   "sha256": "c6718544557e1eef2615de122df850fcf4709e780cc380a1ded9be7a18bddfdc"
+  },
+  {
+   "path": "/06-version-control/figures/git_versions.svg",
+   "kind": "site",
+   "sha256": "0a7eff6adb10d8c98118f5eaf609d1664306bbd325fb358ec14446009e0498bd"
+  },
+  {
+   "path": "/06-version-control/figures/git_ways_fork.svg",
+   "kind": "site",
+   "sha256": "9cc4af67d9bbf34001fcaa0be6ce32df9053f975042db2613ddf331696aebc88"
+  },
+  {
+   "path": "/06-version-control/figures/git_ways_shared.svg",
+   "kind": "site",
+   "sha256": "6ba5f35745cc714ce6e03c7c4900ee41fbad29d9ffa828e23d64248e555bec2d"
+  },
+  {
+   "path": "/07-data-visualisation/",
+   "kind": "site",
+   "sha256": "2270ba9503333fd398a1424edb585d5909cfabdcbd76d46f56ecdbb3258591b6",
+   "title": "Data Visualisation · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/07-data-visualisation/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/07-data-visualisation/assets/dist-Dh2FfemE.js",
+   "kind": "site",
+   "sha256": "852730384ff1c6e774c334578e4bc7310359f69e4a913204f5953483ff3906c6"
+  },
+  {
+   "path": "/07-data-visualisation/assets/index-Cut6GxQZ.css",
+   "kind": "site",
+   "sha256": "b627f8d5c0ee437c244bea9425a5c9a7d1cf31e3b81b593d32c21cdc0e230e50"
+  },
+  {
+   "path": "/07-data-visualisation/assets/index-DF9TPFln.js",
+   "kind": "site",
+   "sha256": "93fe328f7e6d20838df6e44bcc9ad520ab450bb6c73e4c57b239745441f00e14"
+  },
+  {
+   "path": "/07-data-visualisation/assets/modules/unplugin-icons-Dteg9yrq.js",
+   "kind": "site",
+   "sha256": "4d5a18c4edbdf1aa3554ac62bfe2ecf78bc92868af98dd069d2fdda181355d79"
+  },
+  {
+   "path": "/07-data-visualisation/assets/modules/vue-DVVaFgjU.js",
+   "kind": "site",
+   "sha256": "501ce2fc4a680b0c9871f24a21f5d2a8e9d704bc6b9466a33bb1cdda364c5df3"
+  },
+  {
+   "path": "/07-data-visualisation/assets/preload-helper-DL2csp4s.js",
+   "kind": "site",
+   "sha256": "85d79ab1ee43acfa50aa539cb5b7a36c7521c31cd624ec5ef83132aee561b64d"
+  },
+  {
+   "path": "/07-data-visualisation/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/07-data-visualisation/assets/slidev/env-C7_2DA0G.js",
+   "kind": "site",
+   "sha256": "505243f522d9d01d67c5b61fbd567ce6d306c70909331b080e88cfe4d8a49601"
+  },
+  {
+   "path": "/07-data-visualisation/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_advanced_contours.svg",
+   "kind": "site",
+   "sha256": "a2445833da62cd83bb4000cd26f90b6d714b84b9af8f4847254574d2aa14a050"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_advanced_corner.svg",
+   "kind": "site",
+   "sha256": "0ded39ccfcb0ff847e2e94651d6b2ff3d54104f2837cac3d3248f99e8810c744"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_advanced_multiples.svg",
+   "kind": "site",
+   "sha256": "5c43d5455489ba59354d24e4ea57ebd412bcafad323685df71ccd0578f718a11"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_advanced_parallel.svg",
+   "kind": "site",
+   "sha256": "a74b4acd7921bf15eeb3906d75946060eca11a3633b76c205469369e9564af75"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_advanced_slices.svg",
+   "kind": "site",
+   "sha256": "60f16ac82906cb7a5329b432bdb7ce9b847e0da536a35ebc989abf49dcd3c776"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_aesthetic_mapping_common_aesthetics.svg",
+   "kind": "site",
+   "sha256": "d4dcb139c1dac161047f437753bd3d40db6001dd8800a9828fd5052d1cff83e2"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_amounts_boxoffice_horizontal.svg",
+   "kind": "site",
+   "sha256": "3558c9266dd93c3334eb2d56e276d470485456ad1db503404fc5d2c32914677d"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_amounts_boxoffice_rotated_bad.svg",
+   "kind": "site",
+   "sha256": "4e85baf49ef14b23fd6ec6f3099fde33a895841f7c8c7e99542e360d387243ab"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_amounts_boxoffice_wide.svg",
+   "kind": "site",
+   "sha256": "94a670ba837a36646fb4278f1484a8e3739cde68bc18d34d44cf7cbd29531f8e"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_amounts_income_by_age_good.svg",
+   "kind": "site",
+   "sha256": "1fe8bbd1b144378d1ed26b416c13b8ea0af71977f92e6bb683708a5ce8fcb0bb"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_amounts_income_by_value_bad.svg",
+   "kind": "site",
+   "sha256": "50ac1543e1f7958123ec2337bb368a1acf4f8ef261c9db426d773ea327b9c25c"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_amounts_lifeexp_alpha_order_bad.svg",
+   "kind": "site",
+   "sha256": "aae280270755378d4342c94967160a02f37d2b2a91a5f3b9a20bbe37a4ac3718"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_amounts_lifeexp_bars_bad.svg",
+   "kind": "site",
+   "sha256": "b06dd544eb87509ed3408e93af28ba5f693fb00c7f3ee0471257accb7f76c807"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_amounts_lifeexp_dot_plot.svg",
+   "kind": "site",
+   "sha256": "511325dd82061f293ff54710be9795667a3d067d857915ea47160e7b6df560cf"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_amounts_students_stacked_bars.svg",
+   "kind": "site",
+   "sha256": "43a7c5fb229c5084a8b9d55edac4ec4c211c3ae30a600ac97d68ebc9f5711b6b"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_anatomy_stage1.svg",
+   "kind": "site",
+   "sha256": "3cad3d18f2df4287bc516ee2c5b602ba7fbee88c2c417fde64fa8e142ebe7305"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_anatomy_stage2.svg",
+   "kind": "site",
+   "sha256": "3aa4bdf91026855776bea3e068a0562458018ae8ea01adde59533a7cadbfb780"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_anatomy_stage3.svg",
+   "kind": "site",
+   "sha256": "15341d1854165cc945bca3253f3e2476675a2e74d0d50b702b00f5eb835bd633"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_anatomy_stage4.svg",
+   "kind": "site",
+   "sha256": "f11921281f4ecc44f6d313c6d09a297f22a8cdb604a67756358a3b5e689d119d"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_anatomy_stage5.svg",
+   "kind": "site",
+   "sha256": "3f3961922bf1d901b8721c64532d0b5ab0ccd7260fc7816f7f63978bd84cac90"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_anatomy_stage6.svg",
+   "kind": "site",
+   "sha256": "59e7508b0f87a2d42afd4714c483eb711445ff3dee0b89d6ff15ef195dd0efaa"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_anatomy_stage7.svg",
+   "kind": "site",
+   "sha256": "eda2bc7e0df8c2aa01ca1eef8957e8d13c832cfa42e9bc56bb4975e7262d2ae8"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_associations_blue_jays_bubble.svg",
+   "kind": "site",
+   "sha256": "98da7c275f5b77183a4e01f50f446717b01df91c564bf5fa007ba11c5fffb556"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_associations_blue_jays_scatter.svg",
+   "kind": "site",
+   "sha256": "5fe16ca3a2e934d65419c15b3775a114dffd7d8b4704062e8e6f4dc2a61e0126"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_associations_co2_slopegraph.svg",
+   "kind": "site",
+   "sha256": "30e5cd02f1d4774d80cb99a3585504cc1730b2150cc9bc9d761c9ff803322c07"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_associations_mtcars_corr_heatmap.svg",
+   "kind": "site",
+   "sha256": "51144dae8dcb36933750360a1973b8e2a2107b2abc5318331590d0854d7dc7be"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_avoid_line_drawings_iris_densities_filled.svg",
+   "kind": "site",
+   "sha256": "791851081183cf9427fb1e29ef593cd7b4306e89b1434147f036ab45b16e3ba6"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_avoid_line_drawings_iris_densities_lines.svg",
+   "kind": "site",
+   "sha256": "c0eb5dd8be13a9d804296d65d1dc5447c71c9eb711648da1b441d04ec50be92b"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_balance_data_context_gene_expression_bad.svg",
+   "kind": "site",
+   "sha256": "f7110ca85c8034de2c7c7a847990b747aac887079f1a06d1904121653d1d7621"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_balance_data_context_gene_expression_good.svg",
+   "kind": "site",
+   "sha256": "5042f39fb9a39108ae564c19e59ffc33759e3d16536ee0e7fc1045c37636a4a3"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_balance_data_context_grid_vs_no_grid.svg",
+   "kind": "site",
+   "sha256": "a6b800d854b41ecb2e4a139dd9c3c928247c5d3ae7ddfff1111a4deb23206997"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_balance_data_context_titanic_survival_bad.svg",
+   "kind": "site",
+   "sha256": "81fe670b40ee320b7b14c6801f3509becae61382dd249c2d7992eedf798abc5f"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_balance_data_context_titanic_survival_good.svg",
+   "kind": "site",
+   "sha256": "7a6c6d755764cd5c95a385ebe3adf4e57ad3b36959e093ce2401c38cd3a7c501"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_beyond_d0_hist2d.svg",
+   "kind": "site",
+   "sha256": "6134e3093789f12488abb0d6405c703ca02def0e4a89ae3470abe38a29f71a6c"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_beyond_heatmap.svg",
+   "kind": "site",
+   "sha256": "1dbd39aa29bd236f1c75cd0d4c4c47f0124866263d70b986321adf22203fdbb8"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_beyond_scatter4d.svg",
+   "kind": "site",
+   "sha256": "0a37a898e9af22f66ede62562189c4eba737fb08096b6907e99fcadd449008a8"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_beyond_surface.svg",
+   "kind": "site",
+   "sha256": "bfa72a83efbc52065bc1f6af6dc2626ab13dddd1e914e4485236eebf69a35d63"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_color_palette_diverging.svg",
+   "kind": "site",
+   "sha256": "fb3c1a90b98ff360a20419e1713e278ea32666c32865a9952ece57b3709c28dc"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_color_palette_qualitative.svg",
+   "kind": "site",
+   "sha256": "44ab4669e9fdb6f03e8ded6cc64c37ecf910c0b1582277a76c1dfb52dcc90f27"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_color_palette_sequential.svg",
+   "kind": "site",
+   "sha256": "0531d54cc3e33f0aa668c5cdbedcd6ab62cdfb31499c3eb462159395874a8dc9"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_color_popgrowth_us_highlight.svg",
+   "kind": "site",
+   "sha256": "e39dc3b3eff194065dcd1a44b46c555011e9dae72e2b2db8ef516db85eaaac33"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_coordinates_axes_axes_labels_bad_good.svg",
+   "kind": "site",
+   "sha256": "c96962abca9ccbbe4b04c1dbfca5eef6c62e34b4cda893f6fc3286dc2925e7ab"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_coordinates_axes_houston_temps_aspect_ratios.svg",
+   "kind": "site",
+   "sha256": "812ffa3290f45b3005ee4da7324a4f0d85748a1713e68f8a830c2445517c7327"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_coordinates_axes_polar_vs_cartesian.svg",
+   "kind": "site",
+   "sha256": "9a50f8dbaa3a3225ae7f48c60c0c4d7ebae690a2f787d251f8536cbbc3ec0f7d"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_coordinates_axes_sqrt_scale.svg",
+   "kind": "site",
+   "sha256": "712bc0bff8e50a3813b4a814d01ac2629194143ce0ff9e3e92725d30d227eb50"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_distributions_i_anscombes_quartet.svg",
+   "kind": "site",
+   "sha256": "ddc942259e2431f70dbaef35aed18f373afefc38d52c5b72ba9d26704a604ff6"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_distributions_i_titanic_density.svg",
+   "kind": "site",
+   "sha256": "1b0338d08fb4feec1a2f6df3da4babec291913f9d077d577a9189d484077cf28"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_distributions_i_titanic_ecdf.svg",
+   "kind": "site",
+   "sha256": "22cb723190bf05fa52334dc76314ac62eb4b08f6e62b3e88847ab026765e73d6"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_distributions_i_titanic_hist_binwidth.svg",
+   "kind": "site",
+   "sha256": "74a3d0f67f067babcf54a34cccbe848ca1383ecc2747ac96d2a3a1c247e8725d"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_distributions_ii_weather_boxplot.svg",
+   "kind": "site",
+   "sha256": "55d32a28d3a9b55814dcccae67911c15d3c7a59e3b071e29d76df67c21316239"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_distributions_ii_weather_strip.svg",
+   "kind": "site",
+   "sha256": "f2f0e2bf2737c96d05bc2d86f9468e5d7b0fee455cd9f7d690d34241a6a4d313"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_distributions_ii_weather_violin.svg",
+   "kind": "site",
+   "sha256": "972c62fd950b7fab3b75ea76470af4e2127d6715b087e4d752b2e24534c2709c"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_gallery_cern.svg",
+   "kind": "site",
+   "sha256": "42b76a4eee4c0711b09849d14d855a31d39e6f2b82cecd9b184cdd3e56994df9"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_gallery_minard.svg",
+   "kind": "site",
+   "sha256": "2072aafee592b4afabb4a0111c3e91f8152ccd886378136bd18c9c4956589919"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_gallery_nightingale.svg",
+   "kind": "site",
+   "sha256": "10620f73bb2cfb1b6a20626cbe45d3238512a4a1a6e90cb08fabc56b79077dcb"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_goodbad_gap_bad.svg",
+   "kind": "site",
+   "sha256": "e491080fb524eea119683c30b158d0b4d36d9780367e244e66733dc159ad20aa"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_goodbad_gap_good.svg",
+   "kind": "site",
+   "sha256": "4212a0f7c212d60610208835cad9b54127acffe64f6ce3f86a1c8836ee5f5693"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_goodbad_highlight_good.svg",
+   "kind": "site",
+   "sha256": "155db42ba8e36f36272705621a8c180ff651da86bc703c0780232b4f73b6a538"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_goodbad_spaghetti_bad.svg",
+   "kind": "site",
+   "sha256": "b09ff53e4e7ca6359ecc8fad5e8d1d9513bf10e3e9636ae2aeee8d724940cba3"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_goodbad_two_axes_bad.svg",
+   "kind": "site",
+   "sha256": "03138dbef1644b69535c03524a4093449b3f72e23c86c055c5725e025742e0bd"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_goodbad_two_axes_good.svg",
+   "kind": "site",
+   "sha256": "b7aa5cea96135e104c5ff640d134a9e79edd908d68cce5828b731e67fd15f13a"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_goodbad_window_bad.svg",
+   "kind": "site",
+   "sha256": "016c790e7baf1f275d28652c84d549e57158a05d2cb0b9d81e2e5af8ef0ae758"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_goodbad_window_good.svg",
+   "kind": "site",
+   "sha256": "f02cd2c7fdcdcd00b5c7573c8c8220edcc538398b410fddda8ccc33b4c9e5772"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_figure_axes.svg",
+   "kind": "site",
+   "sha256": "9bd8192b3238ae5f73885e03be799646b75959b8e10da156a8cd0de24eb38a9a"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_frost_bars.svg",
+   "kind": "site",
+   "sha256": "3733f465d68059b0b590357f8afcd2701190098bca7c3398e08fc5f7552f05bc"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_hours_dates.svg",
+   "kind": "site",
+   "sha256": "b1b5fe26a42af91e689bc648ca69f77d71172adb539257507d16f6e8a43d9aed"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_hours_default.svg",
+   "kind": "site",
+   "sha256": "1c7d7cd1e8a222149df0ce01e4103d618821faf261fb6f48fb1d89f60f85c893"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_hours_view.svg",
+   "kind": "site",
+   "sha256": "976c14077f23229b1ce55051531fbe4577ff511678cc8bf5ba4a41b93d565c67"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_month_annotated.svg",
+   "kind": "site",
+   "sha256": "49405c3993c136adb3ea9e525fcca9067b063843ff64aee023f9fa7602a5055c"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_temp_binwidths.svg",
+   "kind": "site",
+   "sha256": "c9c806374ae23bb331dc84c90e34a94696581123686c2c1616c14e28e490f3ca"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_temp_default.svg",
+   "kind": "site",
+   "sha256": "bb7bad061add07ebb22a1684b7ef1f1d0beca79b60dc753279e9b958859303f0"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_temp_hist.svg",
+   "kind": "site",
+   "sha256": "6132606028f0100216b35111c566a2ff0b92647ab9036fad0cf3f0b378ef62dc"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_temp_view.svg",
+   "kind": "site",
+   "sha256": "dfd5cd44cf405c65598d0b6824c25478fcff82ecc21f7830133ddef7d1b98bb9"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_handson_year_means.svg",
+   "kind": "site",
+   "sha256": "04afd9234f7ae70318c894e3762b42f6d02fbd2958ac76d889c5ea78c4678f33"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_legend_samples_bad.svg",
+   "kind": "site",
+   "sha256": "e31db1d4ac8806986b0b9fe0246cde1f95186ff25609a872f536bf5731b1962f"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_legend_samples_good.svg",
+   "kind": "site",
+   "sha256": "e2128948256d6271c796fa152f89c40374c8d900fd4d177b53074d0a01c6c96e"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_multi_panel_correlogram.svg",
+   "kind": "site",
+   "sha256": "23275a7d3be979b5082fb3da591f8cc25f12114e7d811983112d4cbc06ce5cb7"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_multi_panel_small_multiples_gapminder.svg",
+   "kind": "site",
+   "sha256": "72d9a15e0ac55635bb5031459b79cdcba1b0cedac7b26fbf681dfd18fd533dde"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_no_3d_jitter_bar_2d_fixed.svg",
+   "kind": "site",
+   "sha256": "2784f7206e00de8aa334144d8b814f3423b5ce1c5f54a0951641c5b4dfc1a5d0"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_no_3d_jitter_bar_3d_bad.svg",
+   "kind": "site",
+   "sha256": "00665f6d9b648ce3ae5a57b405b0a0276e9ccd9c6d5d366147c87271913e793d"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_no_3d_jitter_overplot_jitter_alpha.svg",
+   "kind": "site",
+   "sha256": "7f5bddf65d544bf767c965c8bbd57025ed0927b330764f8953b07a897e9b14ee"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_overlapping_points_nycflights_hex_bins.svg",
+   "kind": "site",
+   "sha256": "dbf0e2362b77d9f2518a8c601958b9521a9d66a222e980e01604953d748cc25c"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_overlapping_points_nycflights_points.svg",
+   "kind": "site",
+   "sha256": "995eb49372b1d4c2f4f3e788c752dd4d17c5795930f85b5c8396cb502ed97d9c"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_pitfalls_of_color_use_red_green_cvd_sim.svg",
+   "kind": "site",
+   "sha256": "d69ec7e59d9ca1f6aedd0b8be04a8df4e298930602766711892363e181dd5776"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_proportional_ink_log_scale.svg",
+   "kind": "site",
+   "sha256": "718fd8d04cd031e0deda51732f4cd517faeeb76314c1a45a0078f6fb9c92c9e6"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_proportional_ink_truncated_bar_bad.svg",
+   "kind": "site",
+   "sha256": "ae8ff7d278e1155dc76572f76a5f4769fdd2107e4a5acebe1d841b72013a63e6"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_proportions_bundestag_pie_good.svg",
+   "kind": "site",
+   "sha256": "3f411da5dfb3f8a44a27ce2e76fb7b707c96e60d2818887d0edc079b694cc1b3"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_proportions_marketshare_pies_bad.svg",
+   "kind": "site",
+   "sha256": "259556a80908be3f732aa30247ee1af68e97ec7e7bbdb5efb94da815a5b9c471"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_proportions_pie_bad.svg",
+   "kind": "site",
+   "sha256": "5089e4ed6f137b4a6b9451af83833188b44ddefddceafbb06cf07bf6678cb6f3"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_proportions_proportions_side_by_side_bars.svg",
+   "kind": "site",
+   "sha256": "cb36ce5e369438825edce90fda88a043a4ab8931406eca521378bb1a17335977"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_proportions_proportions_stacked_bar.svg",
+   "kind": "site",
+   "sha256": "bb5674d91f3bd7df43b1ac8aea84e924cc055ba0c9c55b8f1c41db2efbfb42ac"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_bands_bars.svg",
+   "kind": "site",
+   "sha256": "bbc8d2fc0d9a7d3c319bf379560653ba5222b506432064285ee24b059940e880"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_chi2.svg",
+   "kind": "site",
+   "sha256": "35b51a51c777b1a942b6dc534473be51e54d5a2c25e5e4bdb7d914b2db5c5825"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_circles_bad.svg",
+   "kind": "site",
+   "sha256": "85371fe57e389faf1f88905f607a5bc24b22820123bd6a3baa9678c5a66df804"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_co2_steps_bad.svg",
+   "kind": "site",
+   "sha256": "ac89073db81b86bed44e3638d961c3b632e152491148f05c13e540e1b480629b"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_co2_years.svg",
+   "kind": "site",
+   "sha256": "f7f082a4276a0090f0ca586bcc5a24b453e92f1c8cb99fa15fe0866e0869c130"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_frost_bars.svg",
+   "kind": "site",
+   "sha256": "65955fef2044f2f9dd48c2d1b42bd4c096422e21b2c459a6730beb3a9e07b657"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_ink.svg",
+   "kind": "site",
+   "sha256": "46342452d8096749241c92535926aea87666136cc878df634830e8da681f8484"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_pie3d_bad.svg",
+   "kind": "site",
+   "sha256": "8fc92d6058793afc7ec3cf61b7de8504e3a12737b76700cda8967b87733d6ef6"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_pulls.svg",
+   "kind": "site",
+   "sha256": "d721428a7492b2ee7a07b8d20f24f3afea8070be0c14ebb96ebb44d5c344176c"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_repeats.svg",
+   "kind": "site",
+   "sha256": "53bafb8479317a706e9b04f324ce522f2c0acdd30c5013e0e1d78a9d7040fb17"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_running_total_bad.svg",
+   "kind": "site",
+   "sha256": "26e8668ef22236e8457cf12aa95c17f35dab6248d4b87d8478d5b138cb155a82"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_reading_warm_hours.svg",
+   "kind": "site",
+   "sha256": "2cdbc5819d9764959d62ea0b7fda12826ac16d30e229175befe248def6852033"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_redundant_coding_tech_stocks_bad_legend.svg",
+   "kind": "site",
+   "sha256": "abd6e020322a79a09846b62d6949f8eea2fe50843f9bca09a91bf25e739a7dc8"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_redundant_coding_tech_stocks_good_no_legend.svg",
+   "kind": "site",
+   "sha256": "32b495cba94a1fa491c2f7be1b5ca3415994eceac3135c4b381e4b77908766e1"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_small_axis_labels_aus_athletes_balanced.svg",
+   "kind": "site",
+   "sha256": "71ef9191734df3576d537a26e1d4ac4bfd04b8cb30bbe1aef83b744b7d5f100d"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_small_axis_labels_aus_athletes_too_small.svg",
+   "kind": "site",
+   "sha256": "30967bd645c59a02bb50437979cba6b76aa105bb85985af57e55342e7e491273"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_telling_a_story_annotated_vs_plain.svg",
+   "kind": "site",
+   "sha256": "7111bee6cb2c38cf479b7ea4495d8ca3ad38ee9b9b2d77c52fa39ec3a5b8b066"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_telling_a_story_story_titles_captions.svg",
+   "kind": "site",
+   "sha256": "19071da0ff84ca6ccbcf1674be6e073187a3de49c2cfd49c1c00881761c50eb6"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_telling_a_story_title_as_finding.svg",
+   "kind": "site",
+   "sha256": "8e5a6f443609d627f903a2496235f2c9c4c4a4edf7a8ff9c89e4142a8b33b58c"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_uncertainty_ci_band.svg",
+   "kind": "site",
+   "sha256": "a3b1c95bf33e5887d67c1cd82f6aae2c099ee0a41f96a602a08c8ebb17fedcde"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_uncertainty_error_bars.svg",
+   "kind": "site",
+   "sha256": "00b406a19acd5331d0aa36b15367bfe3281eee95f26de6cb93c5a3241f8de10f"
+  },
+  {
+   "path": "/07-data-visualisation/figures/viz_uncertainty_hop_demo.svg",
+   "kind": "site",
+   "sha256": "bda5f09b6e9a4426bd22a84a640ed6dc3f66a3303a25260589ff637b08fddabf"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/",
+   "kind": "site",
+   "sha256": "a87439d1d40d4a64690c428c0cd513b8126244fe10fa2e9e780bae823312b8be",
+   "title": "Data Quality and Uncertainty · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/assets/dist-DAeQiKD7.js",
+   "kind": "site",
+   "sha256": "91873bc9e1a73232bc31feb367b45475a2d0c8a6686a8c033d53a39581e9c653"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/assets/index-CqtK3Oca.css",
+   "kind": "site",
+   "sha256": "67545ad3fcf5fdc6393ca85b39d9898249d40257a1eea1a88de0161434abeef4"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/assets/index-D-nksOx9.js",
+   "kind": "site",
+   "sha256": "5f483e2a62f0e3bc53ab0d81cf78d034ad49025b103ec22c51fbde97e7afd167"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/assets/modules/unplugin-icons-Dteg9yrq.js",
+   "kind": "site",
+   "sha256": "4d5a18c4edbdf1aa3554ac62bfe2ecf78bc92868af98dd069d2fdda181355d79"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/assets/modules/vue-DVVaFgjU.js",
+   "kind": "site",
+   "sha256": "501ce2fc4a680b0c9871f24a21f5d2a8e9d704bc6b9466a33bb1cdda364c5df3"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/assets/preload-helper-F-a53GRy.js",
+   "kind": "site",
+   "sha256": "8edfb98d6f68167ca21968be0f27ca8624466c0db3b59b37afd96c46ee89ed1d"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/assets/slidev/env-CVwYStCg.js",
+   "kind": "site",
+   "sha256": "57d3e3043475a4f726aab7a19f778f20326f4a18da23f651ab3a9dc90fc52acb"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_binomial.svg",
+   "kind": "site",
+   "sha256": "546e22db7232b06cc428b6334c0e42f325f17e74d4730990c1afbb05b441a106"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_day_of_year.svg",
+   "kind": "site",
+   "sha256": "671c10528731855394b1e60aee6b57f09e35aee32537d4967f9ccd392d55cde0"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_error_bar.svg",
+   "kind": "site",
+   "sha256": "a26e9ae7a8a33246ca4a1e41d70d5cd2f2b67d97d8ab85c9c8a2fa3aadbf52db"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_every_row.svg",
+   "kind": "site",
+   "sha256": "4b6751c624fa5d42bf53d3e51655bb23d4121bef90eed4a9226a02883eda974c"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_frost_march.svg",
+   "kind": "site",
+   "sha256": "0ea44760509c8474b41135d8b22075f40f34fa71f71c5788a76230cc29c205ec"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_frost_months.svg",
+   "kind": "site",
+   "sha256": "c42a7c16dbf113c2fb3ca4f4a98784e00557dd51797d93461a27c9dc1e64fccf"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_gaussian.svg",
+   "kind": "site",
+   "sha256": "72b2a186eeed23805d7fd7c2f4c9ce8d50fcb4e8c620fedc52d7058b50d57f37"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_hist_mean.svg",
+   "kind": "site",
+   "sha256": "1a79eda9d1708b14a70d0c3965fc3b95bef2d970c7dc1cf9c818120089f58227"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_hist_sd.svg",
+   "kind": "site",
+   "sha256": "a1d5f33f3b5f35f91ef805b676ccc4dce73bb89dee4a3f1ed6b6e73786d8d359"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_hours_gauss.svg",
+   "kind": "site",
+   "sha256": "558c7b973e86b7f9020501a2a134f2a7c4609677bee51cb77bc4cf996d851d3e"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_intervals.svg",
+   "kind": "site",
+   "sha256": "53c6edd150d0acc1c2ae135ab266714596b25619684b97830f420bb642d06380"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_lag.svg",
+   "kind": "site",
+   "sha256": "9f22e44e9a7a3e4656889b516f89c10e358071330d0d8a62ae549d3a059e0c8f"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_means_random.svg",
+   "kind": "site",
+   "sha256": "4ac67b5922d2795fa60d4698bba0d52f12b4f41fef93429fe8460ca4ba0c3e97"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_pairs.svg",
+   "kind": "site",
+   "sha256": "9acc38610163756c17536139b5f673c065ec7a7a23df2eac33514f64d60c3e5e"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_poisson.svg",
+   "kind": "site",
+   "sha256": "25fc0c5ffa364f453b088868004ad658f1035820b1effcbc4cf25a2a34af191a"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_random_vs_row.svg",
+   "kind": "site",
+   "sha256": "693c13c3138b1e7e9c62ecc4f3251fe653d16da2f9e2090bf88b2dfde6ff5839"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_running_share.svg",
+   "kind": "site",
+   "sha256": "a89528bacd9d9e1f14aca8afbc8984235d4796b374e491a64c05ff44fea3b125"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_temp_humidity.svg",
+   "kind": "site",
+   "sha256": "4e4c17d3ec9b5962b049394f1d46ead69c522333b4f3ca184e33dde1152374f2"
+  },
+  {
+   "path": "/08-data-quality-and-uncertainty/figures/viz_probability_year_means.svg",
+   "kind": "site",
+   "sha256": "b7907975d9af882c432edac56d134e7933179057b2ebc447990f36b41f9c9a5e"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/",
+   "kind": "site",
+   "sha256": "f296783a1c809f644dccd7f4933ebf0d6d960002c4f11ef54dbd3d1f6030222a",
+   "title": "Hardware, Fitting, Reproducibility · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/assets/index-8KIj7JVY.js",
+   "kind": "site",
+   "sha256": "fe99f96781440bb5e77310e9d851881cbda74d0786ba4a48cd2985779398befd"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/assets/index-LX5l1N5R.css",
+   "kind": "site",
+   "sha256": "cab5c57eb9439c44c3ce025b0d7d62d211273154318b92b1b3c8a2a590a1fc66"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/assets/modules/unplugin-icons-ByfTUZIX.js",
+   "kind": "site",
+   "sha256": "06a45c2ea75ddf10d952e03053d1241c9b619e2b4ab3e1db25d1ca7a8dec7ec5"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/assets/modules/vue-CPdIZCKP.js",
+   "kind": "site",
+   "sha256": "52dff2c74b6f1ca0294a2db987fcf0350584baa533dd6276b32f98e3b6456352"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/assets/preload-helper-ssH4Wzq6.js",
+   "kind": "site",
+   "sha256": "362e18e4bc65774d8f5e128e7958e43175cb3f5f98c01f7157c9b62e8add2ea4"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/assets/slidev/env-Cjt8tCIj.js",
+   "kind": "site",
+   "sha256": "6fd50f02eb92de79dd1bb949c462b42d849e597ffeb9d33e9bfb353dba08ae3f"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/assets/utils-hLcminpN.js",
+   "kind": "site",
+   "sha256": "477961745465103f26122a64d2359108e519ba1a2685b39c5f9d17f6094981e3"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/gpu1.webp",
+   "kind": "site",
+   "sha256": "7bc8d96680d2cdae4f730feaf4e838a7dddc0271ea4fff578c6fc06b54a517af"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_fitting_bell.svg",
+   "kind": "site",
+   "sha256": "42658f40ca82fa3c8716ad67df292795277a2e977c0c797a2f9d7c2c980f1034"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_fitting_best_line.svg",
+   "kind": "site",
+   "sha256": "9b607f77b3d1534404275e0b26e29f9345c62362c073836b93a20206cfe71ae8"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_fitting_d0_data.svg",
+   "kind": "site",
+   "sha256": "2b184aad08f49bb9491a31fb595c6a1015303272d77b064f61473bdf3a3ac1ce"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_fitting_error_bars.svg",
+   "kind": "site",
+   "sha256": "e92f18e50faae9fcb055b3516f62fbcf5ea4918865db1d312e56e2f84175b38b"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_fitting_guesses.svg",
+   "kind": "site",
+   "sha256": "97f9199362c8b82199f937275468f806c78d2a44bf3cdebc7fe6828e3493f82a"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_fitting_line_resid.svg",
+   "kind": "site",
+   "sha256": "9ab6388c3731e3dd029c58fea5115f36ea4c7844d7d9e929b811edf3d9ed4a15"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_fitting_slope_gauss.svg",
+   "kind": "site",
+   "sha256": "89bf8002d8be05da4cc8a8baaa701f7b7ea5e6ff578aba2ad7f0bccd71e1c76d"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_fitting_two_models.svg",
+   "kind": "site",
+   "sha256": "f0bdc6f382690ae9e7e800632fb43e9ec47f17baf7263f8dccbd1e8ee967223e"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_fitting_year_means.svg",
+   "kind": "site",
+   "sha256": "80021d0647741ed2759f021b31970acbae730d27e4d413bc4092487cdd30cb56"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_hardware_collision_path.svg",
+   "kind": "site",
+   "sha256": "d04c6e816dea058e061386d0370b31210887f9e343d6d0191b47a363c32d2961"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_hardware_fpga.svg",
+   "kind": "site",
+   "sha256": "cfa29adee24b84bc5fd279720f738e23fe3cc59d7127acfc61546aa6c09c4b84"
+  },
+  {
+   "path": "/09-hardware-fitting-reproducibility/figures/viz_hardware_transistors.svg",
+   "kind": "site",
+   "sha256": "9b3acd5d8b0b273303189d991797f58a9e2b573b72df4634add79663395625e0"
+  },
+  {
+   "path": "/404.html",
+   "kind": "site",
+   "sha256": "599f57b15942b71c13d00e3572a6a9c6029cbfb7e0f574ffc9acdfdd8011e8c4",
+   "title": "Page not found — Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/all/",
+   "kind": "site",
+   "sha256": "c84b6fc3ce576da02a98e4d6a2dff26d1fd48e5cdb7f9d358fb9fc3b2d5f0898",
+   "title": "All lectures · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/",
+   "kind": "site",
+   "sha256": "3164ada0162dc9d3240a206138f993467f1d51faec4a09a9b6bf09fc5b14fe16",
+   "title": "Classification and the Perceptron · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/dist-Dh2FfemE.js",
+   "kind": "site",
+   "sha256": "852730384ff1c6e774c334578e4bc7310359f69e4a913204f5953483ff3906c6"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/index-DhD_93Px.css",
+   "kind": "site",
+   "sha256": "8545781af93c1b620c9583612597397eaeb1e50d2577f20314441c4741464f6e"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/index-UTrDwq12.js",
+   "kind": "site",
+   "sha256": "9b0ff9160a4e80a6e99232066dd2a313aa9eba59d84db824a4c9fd6b8bf9f5e3"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/modules/unplugin-icons-BhG6df_j.js",
+   "kind": "site",
+   "sha256": "4f1fba70ee883f7a5cc67463399aa3b1dfc5ee2668ad6fc834fd279fb9f91670"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/modules/vue-BuikV61_.js",
+   "kind": "site",
+   "sha256": "4ceecfb76894221ed04328134e6052901d7af28229e12323b47662a882cdfbca"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/preload-helper-D5CA743R.js",
+   "kind": "site",
+   "sha256": "817f65b0f4a844867472fdd2e56f500d680bff847921a1b63841842daa8847aa"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/slidev/env-Dp1CzUiq.js",
+   "kind": "site",
+   "sha256": "e5fc233065525374465223e35ff195281509070b0f34778fd436575e228bd150"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/slidev/useClicks-Qh4V1uJ1.js",
+   "kind": "site",
+   "sha256": "16a6a7356e9b8c322aa837a74c9a10a04c2b1c8dbafd3d8cf154fae90fcdee44"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/assets/slidev/utils-DgIHFF2d.js",
+   "kind": "site",
+   "sha256": "927f9282b4d4f34802aa5b365ea69b3883a399421fc6fff2bd3fbdbc4b3adae4"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_and_run.svg",
+   "kind": "site",
+   "sha256": "d2d7193641a4e23d18298655f5b877392f366b4443b7950add34e527572f4922"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_bowl.svg",
+   "kind": "site",
+   "sha256": "d67cb1cd0f97c6526cb96f1710cbf9dcb78ef0cc09ee6f7a50604c17df21aa7e"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_cross_entropy.svg",
+   "kind": "site",
+   "sha256": "7f7c575d58cf205e42c065c4b1a946a0ee666f1f3710c5f9d9d503c7124c3e1f"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_error_bars.svg",
+   "kind": "site",
+   "sha256": "84afe42258861573fd36a3a3efc8be0673711e0029e99de1c977c58dfc346d8b"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_evenings.svg",
+   "kind": "site",
+   "sha256": "847412930314aa1044f96a1260bbbaa26b8bbbf80c383a605bacc53d8bf25424"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_gates.svg",
+   "kind": "site",
+   "sha256": "7dd647d95e310650036e1004da857e4a49e0ab9ff0eefd4485c9c988cc3bd150"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_line.svg",
+   "kind": "site",
+   "sha256": "66d196d3f559c9e62819c3924529a5da70f22f19c9d49e93eb582f1618a3c34e"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_percent.svg",
+   "kind": "site",
+   "sha256": "a4b9c2f9c37486fdb680a3cc2980c7fd6f43a93e9d97569f36615cc7a7d76fed"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_posterior.svg",
+   "kind": "site",
+   "sha256": "82ec4fdb44d586d11b1c4861aa5ceccf7922b120c46d915673841644be061ef4"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_probability.svg",
+   "kind": "site",
+   "sha256": "4ffec82361e09fa576c5e850ab050558e088db53e0b64ab304fd290e4b230c71"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_proof.svg",
+   "kind": "site",
+   "sha256": "0a072a5a9582fcff02e776118141f296da09a478fe8f20c0fa0e6fa22c14eae9"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_rule_evenings.svg",
+   "kind": "site",
+   "sha256": "0bbf53819f6a2dc5281a437df11ae1a7a3758b550f73a32c6939dc4a74951323"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_sigmoid_slope.svg",
+   "kind": "site",
+   "sha256": "cfe31eb9b0ff4a6e35a6f327babe3c7d8e57d350f9019817f1e5800cbab40da2"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_sigmoid.svg",
+   "kind": "site",
+   "sha256": "23ce21e4d97f8ec59f4dc5ffe9877c1fab67285acf7fb2f9d329419979e9fc3c"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_step_loss.svg",
+   "kind": "site",
+   "sha256": "22f8f6d7052d8c29e7c68a1c83e13a4fa1f28a9f2ee4469e3c32288c9c37e65b"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_test.svg",
+   "kind": "site",
+   "sha256": "340b21d64bfdfad7ea409937db9697caa24047e958a399cd9b802f9636a08efc"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_threshold.svg",
+   "kind": "site",
+   "sha256": "b130fd2b0d49acf1cd4b53b52992926c06aabd2567d81be5407556dd2a7dda0b"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_training.svg",
+   "kind": "site",
+   "sha256": "2bdd6d72e628b33a39e742fdebe54cbba0347226a991e9e718e09878b374c56e"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_unit.svg",
+   "kind": "site",
+   "sha256": "3b29a89979a7eb0c063d0cd73f7bb0a6cb1c6e91ed171d4de6c137aefb45dc2d"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_wb.svg",
+   "kind": "site",
+   "sha256": "1c17fe263b6eebeedaf5caafa0fe6e948b6437f740e1425688689383938b8b1c"
+  },
+  {
+   "path": "/all/10-classification-and-the-perceptron/figures/viz_perceptron_xor_lines.svg",
+   "kind": "site",
+   "sha256": "9704039b2e3a749bf3867c29cbb126dbfea6a323219fb6ce9c2f0249ac9aeda4"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/",
+   "kind": "site",
+   "sha256": "a0909b06291a2fbe9eed7f3030c468378663737be35125100dd282e1b7b02189",
+   "title": "From Neurons to Language Models · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/dist-DAeQiKD7.js",
+   "kind": "site",
+   "sha256": "91873bc9e1a73232bc31feb367b45475a2d0c8a6686a8c033d53a39581e9c653"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/index-BQyrhG_P.css",
+   "kind": "site",
+   "sha256": "3e13c7b11e3b997ca10b4cfa1257879189e02f1b995ae14b4e8fb1aef791a6de"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/index-CC0ck4UQ.js",
+   "kind": "site",
+   "sha256": "84ca6d1e21f67872640eda49f1b2d36b243f43f7d317171be27e38fa80512404"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/modules/unplugin-icons-BhG6df_j.js",
+   "kind": "site",
+   "sha256": "4f1fba70ee883f7a5cc67463399aa3b1dfc5ee2668ad6fc834fd279fb9f91670"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/modules/vue-BuikV61_.js",
+   "kind": "site",
+   "sha256": "4ceecfb76894221ed04328134e6052901d7af28229e12323b47662a882cdfbca"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/preload-helper-giD06o7I.js",
+   "kind": "site",
+   "sha256": "1aacbb894a5db6d48df73e65f74eb7c91e062e0367a8fd2fbc7b1d8c79625787"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/slidev/env-B5dJBVqy.js",
+   "kind": "site",
+   "sha256": "7665854971e41fb2de80ecbfcf13108b7595b05854e34a08a164862a7ae5997b"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/slidev/useClicks-DBxMPKEx.js",
+   "kind": "site",
+   "sha256": "120f677282e3b664f606cae680eb832a01184682e02a43d357cae0ad92bd6e1b"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/assets/slidev/utils-DhsykFgx.js",
+   "kind": "site",
+   "sha256": "d801d343d3fbb35797ba469842162a660fd8d6231fa0f74c827057b431a7176a"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_attention.svg",
+   "kind": "site",
+   "sha256": "4bfa39b88aff0be631212ddce1cc59bccc9285c03b9bafd9a8b0a6d17f2325ae"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_llm.svg",
+   "kind": "site",
+   "sha256": "b773f19b0fc6c80a7281ee1e3d92862b28e743a76ba6d516fc6d2297f7829979"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_month_vectors.svg",
+   "kind": "site",
+   "sha256": "538db4ed5e9249c59a74f13453df346530a82d7157f7cf70adc1e94532d0ebc1"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_next_word.svg",
+   "kind": "site",
+   "sha256": "cc525852219d6b7b66439fbeb27f885c7958b0c33c1783954af09387837bb835"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_nudge.svg",
+   "kind": "site",
+   "sha256": "f9dfe7b61c0b0010312b469c1cd0a1a6dffd6ddccef2c2c03425e99065322748"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_qk.svg",
+   "kind": "site",
+   "sha256": "222952358d6c70a1d42ac27c869c2081623553561d04b6eb123a2f364635556d"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_similarity.svg",
+   "kind": "site",
+   "sha256": "63576950f58d8f56f1a67a28b3f7e10c3988cdda40c2cabe5d50d40c4ae5592d"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_sizes.svg",
+   "kind": "site",
+   "sha256": "f82415c498e1224844346824e4ca7cc947ca7a0b40db2df549e72dcb78e7b81f"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_tiny_backward.svg",
+   "kind": "site",
+   "sha256": "6c19f485c79a291ff5ed9ab5f2b2e7f978f7352f83e9ca65e7e2ab8322a42158"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_tiny_forward.svg",
+   "kind": "site",
+   "sha256": "778a168aaa6e357cee7cfeddbc56bf32862d8a1386bb5d61ee35b0f331658223"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_tree.svg",
+   "kind": "site",
+   "sha256": "3c3a5ee898345a2511db27e616d008b4f861552cb4201c0971409c629f6f11e1"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_true_by_month.svg",
+   "kind": "site",
+   "sha256": "30f4659a7c7774427609c7d577550a9c8a1a4eabe1cd8de06168ad00ff95717c"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_xor_hidden.svg",
+   "kind": "site",
+   "sha256": "0d12e8713714e0436e58bf0e4ac4f3b8e458bb8d4cfc643a8e99190c8c22bc87"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_xor_network.svg",
+   "kind": "site",
+   "sha256": "1c72fe46ae2dcd84a5611c46b182e6862493c71f3c5faeab9b08eee13eb6b927"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_xor_starts.svg",
+   "kind": "site",
+   "sha256": "ed45e3bf19f7fa38b07eb23742d681d677788adfb634be88c42a95f47949f6c5"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_xor_strip.svg",
+   "kind": "site",
+   "sha256": "ffed752725fbafd1af5a72c4e1f0e79c217b76d5cacd88b554553b43f1c80977"
+  },
+  {
+   "path": "/all/11-neurons-to-language-models/figures/viz_language_xor_training.svg",
+   "kind": "site",
+   "sha256": "ba1e8828aa01cebd4746d2bfd7a333b556766644a6ce342dbd202f84f7b81325"
+  },
+  {
+   "path": "/all/12-code-that-lasts/",
+   "kind": "site",
+   "sha256": "e4a584fc74f95cfbf2f2af5ae4ee039af1f0d7247601b3df35db0a5f99b6ba38",
+   "title": "Code That Lasts · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/all/12-code-that-lasts/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/all/12-code-that-lasts/assets/dist-Dh2FfemE.js",
+   "kind": "site",
+   "sha256": "852730384ff1c6e774c334578e4bc7310359f69e4a913204f5953483ff3906c6"
+  },
+  {
+   "path": "/all/12-code-that-lasts/assets/index-Ca_Hl-1w.css",
+   "kind": "site",
+   "sha256": "5421f9d9ce815dbaab15464ea138cb754d85c8f7373c3d50ff29afd22e8c7b37"
+  },
+  {
+   "path": "/all/12-code-that-lasts/assets/index-VEMXI8yt.js",
+   "kind": "site",
+   "sha256": "1bc878fecc765e96e982759868e407845d9cf1d472d9920c9ca258ceb86c79c8"
+  },
+  {
+   "path": "/all/12-code-that-lasts/assets/modules/unplugin-icons-DVnywZLP.js",
+   "kind": "site",
+   "sha256": "a0274a60531abf97276107a7408403b21e03933c49f685de4134315d91a9f962"
+  },
+  {
+   "path": "/all/12-code-that-lasts/assets/modules/vue-44apCoBM.js",
+   "kind": "site",
+   "sha256": "a1ad7b890b954f938f6e2664f5a848c54e9ba977092715dc17aa12fe6c277138"
+  },
+  {
+   "path": "/all/12-code-that-lasts/assets/preload-helper-D5gKCeKx.js",
+   "kind": "site",
+   "sha256": "a8729b8393fa8921a036510217eb505a3f286797fe6bfc091b413451fa3bbdf2"
+  },
+  {
+   "path": "/all/12-code-that-lasts/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/all/12-code-that-lasts/assets/slidev/env-JC95Dhhs.js",
+   "kind": "site",
+   "sha256": "4bdac84ab64eae489382bd73c9d95eca4d7cbd2cf9e5cbdba57ccfd9b571ffb6"
+  },
+  {
+   "path": "/all/12-code-that-lasts/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/all/12-code-that-lasts/figures/viz_lasting_env.svg",
+   "kind": "site",
+   "sha256": "2df187ee1951d026e209a8aa1642c20c0cc78bd38dc04f33889c23d593c785f1"
+  },
+  {
+   "path": "/all/12-code-that-lasts/figures/viz_lasting_numpy_ranges.svg",
+   "kind": "site",
+   "sha256": "704fbc39d09043c99670f6d34e0eac46905e3ad01f3d32cc718dc638b51efecb"
+  },
+  {
+   "path": "/all/12-code-that-lasts/figures/viz_lasting_pandas_versions.svg",
+   "kind": "site",
+   "sha256": "44e94cea3ec53d75973556de1884ccc984b2cef17b09f1469327141944bff387"
+  },
+  {
+   "path": "/all/12-code-that-lasts/figures/viz_lasting_project.svg",
+   "kind": "site",
+   "sha256": "ea67225b4f174f4551b1528dbcdeda4560ceafdfd3cd9326c2308e18b8e36cbc"
+  },
+  {
+   "path": "/all/12-code-that-lasts/figures/viz_lasting_tree_pandas.svg",
+   "kind": "site",
+   "sha256": "929c827b8aa4539af54ea1c91a8f39764a04e5b55add2eb32faf32d7bf21b0cb"
+  },
+  {
+   "path": "/all/12-code-that-lasts/figures/viz_lasting_two_means.svg",
+   "kind": "site",
+   "sha256": "4f42362e5c6f5e54f3eb21033fc51254e01e43ee910bc1461b4acbcdcfb0dc04"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/",
+   "kind": "site",
+   "sha256": "8eaf6fdc46958f72afd26de2b56c04ebe4fe979a940da0f2b4b242f7f5ce0540",
+   "title": "Reproducible Workflows &amp; Automation · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/assets/index-B6AZ6MJQ.css",
+   "kind": "site",
+   "sha256": "c246887741a0f90f57f2116475dae6533bf8b59d7e6431295ffe28d1720dc0d3"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/assets/index-BJCNcCDJ.js",
+   "kind": "site",
+   "sha256": "6d3b15ed9376b7277fe3dd63b27f3ca48737505264996a36b421973a800566e3"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/assets/modules/unplugin-icons-CDqr0oU9.js",
+   "kind": "site",
+   "sha256": "abada838956aa262f83517909855728024361275969a6f698a613825f16f06a6"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/assets/modules/vue-CG4s_PdT.js",
+   "kind": "site",
+   "sha256": "e8505a53225d99ae8ce50472d4f802c4ec2394f378cf0a4660b83a34e9940fb4"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/assets/preload-helper-CeipGU3-.js",
+   "kind": "site",
+   "sha256": "211e75147d547724c811db827403526b06524d15ae5022aa1d8d3af45635c423"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/assets/slidev/utils-CVuyGrb1.js",
+   "kind": "site",
+   "sha256": "cea3450af99325a48505df67899794e0760f3ef12ec21da1718fc508e3c2e9d9"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/figures/viz_workflows_pendulum_plot_decimal_comma.svg",
+   "kind": "site",
+   "sha256": "e4c127c4b21a84c996792709736c29f4ac61bca31800484f3617065067714de4"
+  },
+  {
+   "path": "/all/13-reproducible-workflows/figures/viz_workflows_pendulum_plot.svg",
+   "kind": "site",
+   "sha256": "4a9750eaef9157245dfca3abb23dae5278601340f995c967713136b9c177e347"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/",
+   "kind": "site",
+   "sha256": "3ae5ed566e0b51fc099c61b1b809ff208fcbd26a02da2e71e9f7b1b1025c555f",
+   "title": "Concepts of Data Analysis · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/assets/index-Cr_FzmIE.css",
+   "kind": "site",
+   "sha256": "d5b01e4826764fd72917229ef4c5b7a152c1954c424c4eceaed41628cf7619d2"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/assets/index-JfNCDS8q.js",
+   "kind": "site",
+   "sha256": "09c8b96b05e9b389430593ee6da7c0b008787d79ae452e6bb6db12e661adf754"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/assets/modules/unplugin-icons-CDqr0oU9.js",
+   "kind": "site",
+   "sha256": "abada838956aa262f83517909855728024361275969a6f698a613825f16f06a6"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/assets/modules/vue-CG4s_PdT.js",
+   "kind": "site",
+   "sha256": "e8505a53225d99ae8ce50472d4f802c4ec2394f378cf0a4660b83a34e9940fb4"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/assets/preload-helper-BbyK6ZC2.js",
+   "kind": "site",
+   "sha256": "fbaa7a96a3a4d46bf092caf42cae7450261437eec17ff8e1ad4cbe77ea41fc01"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/assets/slidev/env-D44lgZ1P.js",
+   "kind": "site",
+   "sha256": "6fe7128e218ca200050300381933fb741df811b711d5cbca89e36b78669da0fe"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/assets/utils-hLcminpN.js",
+   "kind": "site",
+   "sha256": "477961745465103f26122a64d2359108e519ba1a2685b39c5f9d17f6094981e3"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_checks.svg",
+   "kind": "site",
+   "sha256": "b97c766980186b29bda4234ce040039ae1ab34124f375a2619966764a9d3e084"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_drop_two.svg",
+   "kind": "site",
+   "sha256": "4eb10bb0f15a603572096ceec56935a69f5424059bd70a544a077769965d5cbd"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_looks.svg",
+   "kind": "site",
+   "sha256": "d435c5e8074ad3a424c1749e4ae4dc3cf9ad58e7386f48ae5ae24f2d373880f9"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_selections.svg",
+   "kind": "site",
+   "sha256": "989b53a98d6691c620ec6fc46f55834d5fe0ae290da0fa3a9708bd4b5ffc5bb6"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_stat_syst.svg",
+   "kind": "site",
+   "sha256": "11818139b0dec2e9845ea400d96994d95d6b3ea29a8deadc72d4a78137426513"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_stopping.svg",
+   "kind": "site",
+   "sha256": "4079f799fa014701e8a05c87dcb7d7b77fb6a586fe82cf8a2def36e128c77f5c"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_tau_ipchi2.svg",
+   "kind": "site",
+   "sha256": "6783d7cdfa538df7ba35b521a6b7bdfdc4cdfd7a2a152fd5d12504ba509f51f2"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_twenty_groups.svg",
+   "kind": "site",
+   "sha256": "467ea1b6a85748b29b5d8f8c8d590102914bd5e9ec47ceda9258406f99c9f0a1"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_two_cases.svg",
+   "kind": "site",
+   "sha256": "71b32417cb6347b95f7a23be8c27d93a40692b5006f47d05670415dbe567a41f"
+  },
+  {
+   "path": "/all/14-concepts-of-data-analysis/figures/viz_concepts_uncertainty.svg",
+   "kind": "site",
+   "sha256": "9fe3ae83126e127fbce7839bb73b78574b149f7d30b23fa20870db703653089f"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/",
+   "kind": "site",
+   "sha256": "307f458317c57e577e0bd806c1ee30951febf8bfb41a22c2b087d0ea1aee0536",
+   "title": "Computing Infrastructure &amp; HPC · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/assets/index-DEK-rkD5.css",
+   "kind": "site",
+   "sha256": "2de8e8e2652bdd7917294658e5525faba9f99fd3ae13309a09ddbbc88c95aab1"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/assets/index-rj-P3tKD.js",
+   "kind": "site",
+   "sha256": "cdd8c5907a69d7b12c3f703a0e3484e5076066ca9c98143f7535b98f0ad6c587"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/assets/modules/unplugin-icons-CDqr0oU9.js",
+   "kind": "site",
+   "sha256": "abada838956aa262f83517909855728024361275969a6f698a613825f16f06a6"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/assets/modules/vue-CG4s_PdT.js",
+   "kind": "site",
+   "sha256": "e8505a53225d99ae8ce50472d4f802c4ec2394f378cf0a4660b83a34e9940fb4"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/assets/preload-helper-B0V5lf7P.js",
+   "kind": "site",
+   "sha256": "df10ac00e404a83bc8ca65c6d5e2667e81bca9e07e9d0e8f052f99e4071b5082"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/assets/slidev/env-InkRHpEz.js",
+   "kind": "site",
+   "sha256": "7cb5ada99b03dfc00ca0afb77afe9b484b8cfb71dafb03054670df62a0eed408"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/assets/utils-hLcminpN.js",
+   "kind": "site",
+   "sha256": "477961745465103f26122a64d2359108e519ba1a2685b39c5f9d17f6094981e3"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/figures/gpu1.webp",
+   "kind": "site",
+   "sha256": "7bc8d96680d2cdae4f730feaf4e838a7dddc0271ea4fff578c6fc06b54a517af"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/figures/viz_computing_amdahl.svg",
+   "kind": "site",
+   "sha256": "6b43f2160d48231f165722db5f64cc4ab59c6eedcfe65e3881d2d04df7bfcf47"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/figures/viz_computing_backfill.svg",
+   "kind": "site",
+   "sha256": "63cb2d0224420086d287e48e32d069c1459b8756f6603c337a8dbd901e18ee4b"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/figures/viz_computing_move_1tb.svg",
+   "kind": "site",
+   "sha256": "9427ed31afad7d219845fc7e62de3ffcc00d18fc58ae8260d9cfe24f85fbd369"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/figures/viz_computing_scaling.svg",
+   "kind": "site",
+   "sha256": "3157e46b57fb6149505d3a8a71805ea8932c8f06318e8c4dafa0eccdc7dd2048"
+  },
+  {
+   "path": "/all/15-computing-infrastructure/figures/viz_computing_three_ways.svg",
+   "kind": "site",
+   "sha256": "9b6d35b0999b8256df7e10fefcc14abf0f9081dd345f0195e89f68bb49a3d65c"
+  },
+  {
+   "path": "/all/16-machine-learning/",
+   "kind": "site",
+   "sha256": "eec1b3d9e90e2dc983e120b80009e606ac10123777384cdd6c55a4107d593b36",
+   "title": "Machine Learning &amp; AI · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/all/16-machine-learning/assets/_plugin-vue_export-helper-BDNMzG2s.js",
+   "kind": "site",
+   "sha256": "27e87fe62aa760227b7529576953d8314891fd2aec28e0a3f03aece406f2d7d7"
+  },
+  {
+   "path": "/all/16-machine-learning/assets/dist-DAeQiKD7.js",
+   "kind": "site",
+   "sha256": "91873bc9e1a73232bc31feb367b45475a2d0c8a6686a8c033d53a39581e9c653"
+  },
+  {
+   "path": "/all/16-machine-learning/assets/index-Cy9h5ewt.css",
+   "kind": "site",
+   "sha256": "8bfd21b8c093e6cf9da474343dabc3f0997b674dd8dfb209c2392121f628988b"
+  },
+  {
+   "path": "/all/16-machine-learning/assets/index-D0qohbMG.js",
+   "kind": "site",
+   "sha256": "7a32930a5b96f2f49f7b5363b886de9bec4b68319220808dd146c13e009de0c1"
+  },
+  {
+   "path": "/all/16-machine-learning/assets/modules/unplugin-icons-CDqr0oU9.js",
+   "kind": "site",
+   "sha256": "abada838956aa262f83517909855728024361275969a6f698a613825f16f06a6"
+  },
+  {
+   "path": "/all/16-machine-learning/assets/modules/vue-CYmpTSli.js",
+   "kind": "site",
+   "sha256": "fd89ebaf3a95c212c333e8fc66f811e721c63426af568c828513af94e525e357"
+  },
+  {
+   "path": "/all/16-machine-learning/assets/preload-helper-CSRqPUIA.js",
+   "kind": "site",
+   "sha256": "bd37692eb28ccb07efc295bb410b2dac79463abc85bb83ca34e2b89059532eea"
+  },
+  {
+   "path": "/all/16-machine-learning/assets/rolldown-runtime-Dd_uD5pT.js",
+   "kind": "site",
+   "sha256": "c5f0356f5d0918a3137e4e811fd18950efe8ac8f6bf84d1d4da7811c477a24d8"
+  },
+  {
+   "path": "/all/16-machine-learning/assets/slidev/env-Z9-_K8Xg.js",
+   "kind": "site",
+   "sha256": "c728333862b9443f8b844960fa62d4878bc44fa83f20cba75484473c379c96f6"
+  },
+  {
+   "path": "/all/16-machine-learning/favicon.svg",
+   "kind": "site",
+   "sha256": "7a41e8962ad3b48e2b585ebb100119f8e7bfe5f1eed3314263f1a34e41773a3e"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_backprop_step1.svg",
+   "kind": "site",
+   "sha256": "ea9d8313aecf1cdf306c93388c49f707d7a10a260c1a021c19827eb1e617e712"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_backprop_step2.svg",
+   "kind": "site",
+   "sha256": "28d9793a3cb306b6200ed151a789745f73088c66a8728c191bc61d457d18d30f"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_backprop_step3.svg",
+   "kind": "site",
+   "sha256": "1543b2785fce1dacc97002e819dd67cee200df6cc9394314fa3ee9010ca563d2"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_backprop_step4.svg",
+   "kind": "site",
+   "sha256": "450c806d8b246b8ea178805178c46884ea193be6db4746f8cdc6bb4b938fcca0"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_backprop.svg",
+   "kind": "site",
+   "sha256": "dc4aa2d2e89c61bb88b3e45dd84d949fcd2476d6c8db355a6c9626d0ebc871b2"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_cross_validation.svg",
+   "kind": "site",
+   "sha256": "e7cf54d5048c31d2bc6989c07d3175e49e2291ced4b0f43b052c0cb604346521"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_hidden_units.svg",
+   "kind": "site",
+   "sha256": "f739c514b04425a70cdc42900bdb0f56fd067809086de59ac4b702e624dc2ee6"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_kmeans_by_hand.svg",
+   "kind": "site",
+   "sha256": "00052f1105268f283e9798bcfb910c07ae3179f3c4327a9eff22d2770bf179ab"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_kmeans.svg",
+   "kind": "site",
+   "sha256": "22f3619bb8687c00b526272c22c1343d386215bd00b52c1f4b6b745be47a9a38"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_network.svg",
+   "kind": "site",
+   "sha256": "89b4ffe2ac4e8b3538d7cb543998d2eeb1d0895ad48e7cc60b64ef276902f6f8"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_overfit_network.svg",
+   "kind": "site",
+   "sha256": "b7033b3de99dc18f544fd78fa611191e47ae83d8e6406d96a100f08f33355104"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_roc_by_hand.svg",
+   "kind": "site",
+   "sha256": "fbb0097eabef979965a8c0a94d6ad58be431a3c362519d2bd4e170346abb00ed"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_roc_curve.svg",
+   "kind": "site",
+   "sha256": "f45e9a01234d548e39b4aac7e195acd4c4727c9f11e9b67ff559c717cd7f57f0"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_two_class.svg",
+   "kind": "site",
+   "sha256": "5409becaeeb707af7b102d7b666162a0e979a8781cde2e5da8283bb10b798a69"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_xor_learned.svg",
+   "kind": "site",
+   "sha256": "9636e9b7231f617a8736b12abb117b0a29cec68b71c2da0ed434c51cf1ea18d3"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_xor_seeds.svg",
+   "kind": "site",
+   "sha256": "ade0a74e8a0d20799e52aaa6674bec5437e657c2ed38cb663c2bba253d8d6310"
+  },
+  {
+   "path": "/all/16-machine-learning/figures/viz_ml_xor_training.svg",
+   "kind": "site",
+   "sha256": "b0104de7ec6f9b2d10b85cd5e220fdb57c4e5a757c812a3373f44ee10a17c269"
+  },
+  {
+   "path": "/assets/landing.css",
+   "kind": "site",
+   "sha256": "8e7fdd48a81fee72112fa35983aa8e03b4543f62295218f1dcf35aa55d7325c6"
+  },
+  {
+   "path": "/assets/landing.js",
+   "kind": "site",
+   "sha256": "5287cfab66378f2deddff1da3d7ec43504cbd810a12d01d60826252b4c20d8ef"
+  },
+  {
+   "path": "/ataskaita/",
+   "kind": "site",
+   "sha256": "771834a7a16eaae7165cbad030c389fb8ce9aba7106ef5e5fb8461cc0439b31e",
+   "title": "Parengta medžiaga"
+  },
+  {
+   "path": "/ff2026/",
+   "kind": "ff2026",
+   "sha256": "ff418d8dac71411c35550b50e289770ab0d0a48d09fd0816e809eb92744e7ed9",
+   "title": "Student projects, autumn 2026 · Best Research and Data Analysis Practices from CERN"
+  },
+  {
+   "path": "/ff2026/adomas-ramanauskas/",
+   "kind": "ff2026",
+   "sha256": "132af6b0e781aa74e83723a4d0657b92c956346413760c1bf53f0ca2f642903b",
+   "title": "Leader fates in Archigos · Adomas Ramanauskas · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/aidas-krisciunas/",
+   "kind": "ff2026",
+   "sha256": "374e98388d316322b594de75e6b1c35c0ee697c210a2e577cce8524305cedf2a",
+   "title": "Heterogeneity in hours worked (Structure of Earnings Survey 2018, Lithuania) · Aidas Kriščiūnas · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/aiste-jonaityte/",
+   "kind": "ff2026",
+   "sha256": "b82b1ffcf04095941f5f5499d38081a87614babe6a303212fa1a5a5cff17e3c4",
+   "title": "SEC EDGAR financial data pipeline · Aiste Jonaityte · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/algirdas-karnilavicius/",
+   "kind": "ff2026",
+   "sha256": "9cf649e000324938ed8ab88dc8894cb5ea75e4858a618ff5fc02a203b54ebe0c",
+   "title": "When are road crashes in France most likely and most deadly? · Algirdas Karnilavičius · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/aneta-soltanaite/",
+   "kind": "ff2026",
+   "sha256": "700042116e01a7d319a275d6ad37e404dbc4b0c9143cb7a1bca31198818652f0",
+   "title": "Movie Map · Aneta Soltanaitė · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/ausrine-zvirblyte/",
+   "kind": "ff2026",
+   "sha256": "30aec6db56a0ab4ab6f6158de724c02d0d39c19cc7ce77c08bff8af768042804",
+   "title": "Phylogenetic QC pipeline for protein sequences and their AlphaFold3 structures · Ausrine Zvirblyte · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/deividas-norvaisa/",
+   "kind": "ff2026",
+   "sha256": "a7db0d970816ea223f051948f8ea42357951a90e1605f7886dda65c90db25599",
+   "title": "Does the Prime Minister answer the question? · Deividas Norvaiša · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/denis-goldobin/",
+   "kind": "ff2026",
+   "sha256": "4f5db135fbfb2e518d6029f2e2993b53f8ba08324cecde82546774a60f2a7245",
+   "title": "Desk air monitor (ESP32) and what its data shows · Denis Goldobin · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/domas-sakalauskas/",
+   "kind": "ff2026",
+   "sha256": "22a960609d1d9f052390244a835d215352688a086685476c0d487f16b8f44381",
+   "title": "Football Analysis Hub · Domas Sakalauskas · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/egle-indicianskyte/",
+   "kind": "ff2026",
+   "sha256": "4f2d2c20a7254b866a3aa2baef5b219ee4f05a2cbcf5b4b900f59a466bc89cfe",
+   "title": "Most Challenging Sightseeing Walks in Vilnius · Eglė Indičianskytė · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/eimantas-siaulys/",
+   "kind": "ff2026",
+   "sha256": "324d55e869b4c0842e6fa43e2d3d655c346fd3bcc2c066b0272ef39bb5d7df30",
+   "title": "To VU Saulėtekis by public transport · Eimantas Šiaulys · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/ervinas-trusilo/",
+   "kind": "ff2026",
+   "sha256": "5fbfa9f6b02bfade5b85f88e2895bb762af302b8ccac7ff46d84050dd93a1d2d",
+   "title": "Zero, Protein, Light: do food labels keep their promise? · Ervinas Trusilo · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/evelina-koval/",
+   "kind": "ff2026",
+   "sha256": "0e935e3c48f83f8b3cccea07acb329ab74e1f4bc3dbcf659f668289f92056249",
+   "title": "Primate COX1 DNA sequence analysis · Evelina Koval · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/ferdinand-frey/",
+   "kind": "ff2026",
+   "sha256": "2f572f080f9ced3ecd2966a804dbfef2ad00a3566ca8b8f5fd8affe1b57a79c6",
+   "title": "Same train, different price · Ferdinand Frey · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/ff.css",
+   "kind": "ff2026",
+   "sha256": "7da9de8ba1863cc6c5f7c26bdf4de49755c7388bcc8e7d2d8598e65ceec88e26"
+  },
+  {
+   "path": "/ff2026/gytis-alcauskas/",
+   "kind": "ff2026",
+   "sha256": "a8a0474b9fd9d0910fcb0f64b82b90273613a9c204df6ffcb84c64c7ae84a760",
+   "title": "Planet Sim · Gytis Alcauskas · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/ignas-derzanauskas/",
+   "kind": "ff2026",
+   "sha256": "18629d6a8fe856e40c5f6b62329724030029888ced095b865a36091dbb8d6f6e",
+   "title": "Numerical and Experimental Investigation of Airbus A321 Fuel Efficiency · Ignas Tumas Derzanauskas · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/img/Aidas_Krisciunas.jpg",
+   "kind": "ff2026",
+   "sha256": "56a78f9da1910224464233757a1a4e2c2cad87a26999fad60720ea6248c22d67"
+  },
+  {
+   "path": "/ff2026/img/Algirdas_Karnilavicius.jpg",
+   "kind": "ff2026",
+   "sha256": "82f4de70b3cb31685f304855acad5d81eaa20ca8985a77f2eef2ad8a49ad616c"
+  },
+  {
+   "path": "/ff2026/img/Aneta_Soltanaite.jpg",
+   "kind": "ff2026",
+   "sha256": "658de6e0eb8fe3df6351116d6f96a62d9aa7209d229f41d1e38ef2ac9ab03390"
+  },
+  {
+   "path": "/ff2026/img/Ausrine_Zvirblyte.jpg",
+   "kind": "ff2026",
+   "sha256": "fe063427cfc29d49c782df815001e964539e6eacf44a04d03dd7de3a2fc2b48c"
+  },
+  {
+   "path": "/ff2026/img/Deividas_Norvaisa.jpg",
+   "kind": "ff2026",
+   "sha256": "e4c39980d39ff524e34dea4fd43227b56c203dcba1c01e2ba7efd3ab5a0a3db9"
+  },
+  {
+   "path": "/ff2026/img/Denis_Goldobin.jpg",
+   "kind": "ff2026",
+   "sha256": "9620f146d740ed44ca6ed066b616018075b7b9a9472608ee42eb7fa25a57ec06"
+  },
+  {
+   "path": "/ff2026/img/Domas_Sakalauskas.jpg",
+   "kind": "ff2026",
+   "sha256": "1bb225793e6eff4389b0bf177f749c034318a256f455255282df8476a4c679ad"
+  },
+  {
+   "path": "/ff2026/img/Egle_Indicianskyte.jpg",
+   "kind": "ff2026",
+   "sha256": "be87c6e42f29cf0fbb1c48988ecf6f90fad72c25b2900f59e7a3b85298abb75d"
+  },
+  {
+   "path": "/ff2026/img/Eimantas_Siaulys.jpg",
+   "kind": "ff2026",
+   "sha256": "3e7afd7e0c422a755250b81c700ee5e9f17f087ec33686e41ee0de8107597675"
+  },
+  {
+   "path": "/ff2026/img/Ervinas_Trusilo.jpg",
+   "kind": "ff2026",
+   "sha256": "0ddf7af8bc150846eef4857daf72d8aeb162f971b09437c4f8a702a642046e1c"
+  },
+  {
+   "path": "/ff2026/img/Evelina_Koval.jpg",
+   "kind": "ff2026",
+   "sha256": "66deb698833e971b1099e48764334ea940f0d115f6d740b1ec83c580d870270b"
+  },
+  {
+   "path": "/ff2026/img/Ferdinand_Frey.jpg",
+   "kind": "ff2026",
+   "sha256": "3ab1eeb6bb085fbc51a24f878ff2d9e5fd44982bea73dcd7db5761a215d86fe8"
+  },
+  {
+   "path": "/ff2026/img/Gytis_Alcauskas.jpg",
+   "kind": "ff2026",
+   "sha256": "77dc09d522776eebd3de26fad99a9e35bbee3701a861ab28d21112c81f6b8d09"
+  },
+  {
+   "path": "/ff2026/img/Ignas_Derzanauskas.jpg",
+   "kind": "ff2026",
+   "sha256": "91341ee5b9529ccb648a3219a3e633dd83d5100b81709bb361195e03bf1ba29d"
+  },
+  {
+   "path": "/ff2026/img/Jokubas_Jurgaitis.jpg",
+   "kind": "ff2026",
+   "sha256": "fcff24647cf722bde214d6e8071f1d9aa5ed5618ce049580c8bbe717ebcbdaff"
+  },
+  {
+   "path": "/ff2026/img/Jokubas_Kristapavicius.jpg",
+   "kind": "ff2026",
+   "sha256": "bad216fe2fa2ea400a929adb343b597a479fa3eb32d66276630121b9e94ff455"
+  },
+  {
+   "path": "/ff2026/img/Jokubas_Zelenkaitis.jpg",
+   "kind": "ff2026",
+   "sha256": "876cc048254d46a1d729676ce8672a0059ea12cf43907a045759083b55d73e0d"
+  },
+  {
+   "path": "/ff2026/img/Martynas_Aleksiejunas.jpg",
+   "kind": "ff2026",
+   "sha256": "b00a2e4ee05a3618400aa3ac795466e1cd915bab682f12b33441672f3579d012"
+  },
+  {
+   "path": "/ff2026/img/Migle_Bondarevaite.jpg",
+   "kind": "ff2026",
+   "sha256": "9613ba114be086ecc56e7d7a7975ae288418e5a6ed195377e6cd391b5aae9083"
+  },
+  {
+   "path": "/ff2026/img/Morta_Beniulyte.jpg",
+   "kind": "ff2026",
+   "sha256": "dcf104033b47c05fbe6b5053b059fe0dca9ee861f4b16aa03ca2f95f81c03553"
+  },
+  {
+   "path": "/ff2026/img/Oskaras_Rodionov.jpg",
+   "kind": "ff2026",
+   "sha256": "f02033d5f409a077302a6bb291cf1f809c715ef82f78f4c45dae56c42df4a94b"
+  },
+  {
+   "path": "/ff2026/img/Pauli_Ahmetzeki.jpg",
+   "kind": "ff2026",
+   "sha256": "4c19b2774a6a8ba1799038e3ee2c5b3f0eaad1ff7307d07917e418cd09a16b0a"
+  },
+  {
+   "path": "/ff2026/img/Povilas_Slizius.jpg",
+   "kind": "ff2026",
+   "sha256": "44db6461f162678cd13f5a259bd70f5337ac5604fe55713eaaeaf0d2bf0eb163"
+  },
+  {
+   "path": "/ff2026/img/Rusne_Staisiunaite.jpg",
+   "kind": "ff2026",
+   "sha256": "85967657f35b61011839013b5e646f26b9f2aaac87c24e9cb4d4970c6e49fd08"
+  },
+  {
+   "path": "/ff2026/img/Sarunas_Navickas.jpg",
+   "kind": "ff2026",
+   "sha256": "2133621ee2657931244c43f7118777c13bc3f40aa19d78418ea222745719333a"
+  },
+  {
+   "path": "/ff2026/img/Smilte_Tuskenaite.jpg",
+   "kind": "ff2026",
+   "sha256": "c1aad9b1b95b2ef2f23fe1c17abcb348527190f414b91bfd273f1ef4b0fc2358"
+  },
+  {
+   "path": "/ff2026/img/Tomas_Jakubauskas.jpg",
+   "kind": "ff2026",
+   "sha256": "2a01c9ed768321b00fa7f539c2da6fdedba54d780962735b5aed8ed39ea9608d"
+  },
+  {
+   "path": "/ff2026/img/Vejas_Urbonas.jpg",
+   "kind": "ff2026",
+   "sha256": "ff694dee2bbd94996731110755b1ce7e98e8a927054875fc5552f81861dd89ec"
+  },
+  {
+   "path": "/ff2026/jokubas-jurgaitis/",
+   "kind": "ff2026",
+   "sha256": "5851abccdc0cabf49fab1e59159c006120b2ebdccfc789c245e4c1b6f35a492a",
+   "title": "How Reliable Is Vilnius Public Transport? · Jokubas Jurgaitis · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/jokubas-kristapavicius/",
+   "kind": "ff2026",
+   "sha256": "d301b13dd2d7e40e578300b0cf6dc7d1c29e86132597912bc8febf091b1d6906",
+   "title": "Statistical comparison of mediums of visual art · Jokubas Kristapavicius · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/jokubas-zelenkaitis/",
+   "kind": "ff2026",
+   "sha256": "7dcdd223c2ee64f0f5a238b0ea8e77a263eacfa1c2e4ae2efe381f7d6bad61b0",
+   "title": "Can we see a U.S. recession coming? · Jokubas Zelenkaitis · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/lab/build/notebooks/bundle.js",
+   "kind": "ff2026",
+   "sha256": "07544b76b2641df1943c72488bba49f30a943a31b54b33bbb2aa5901103a36cf"
+  },
+  {
+   "path": "/ff2026/lab/manifest.webmanifest",
+   "kind": "ff2026",
+   "sha256": "914311af1964b53158390d84b5fb130814a8d6015d81d13169c07d78d979fe10"
+  },
+  {
+   "path": "/ff2026/lab/notebooks/index.html",
+   "kind": "ff2026",
+   "sha256": "f0e3037f05f7c625c7ac03e6737bd075a373b2023173b2db4667a396e72fb179",
+   "title": "Jupyter Notebook - Notebooks"
+  },
+  {
+   "path": "/ff2026/letizia-puddu/",
+   "kind": "ff2026",
+   "sha256": "8a41c9a144739b9face4e052c17d098f0c4e53357e6f8aa0f4e971ae7a7a4e4b",
+   "title": "Υ(nS) production in Pb–Pb collisions at √s_NN = 5.36 TeV with LHCb · Letizia Puddu · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/martynas-aleksiejunas/",
+   "kind": "ff2026",
+   "sha256": "39af3fc418644fa9ae512be2d2cc66c1f3428342d6bc8d6f5f09b49e158cd3b8",
+   "title": "Laboratory data analyzer · Martynas Aleksiejunas · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/meda-matekonyte/",
+   "kind": "ff2026",
+   "sha256": "f38bdcb857f596b717df0b8b1ee24cb1577234cfdefcbbce66c277672f34e4f0",
+   "title": "World Happiness Data Projects (2015–2019) · Meda Matekonyte · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/migle-bondarevaite/",
+   "kind": "ff2026",
+   "sha256": "0c8b027333f5db64269df757381bcc4893bf47f7f1eeb7b3295403a700e8937d",
+   "title": "Is your zodiac sign really your sign? · Miglė Bondarevaitė · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/morta-beniulyte/",
+   "kind": "ff2026",
+   "sha256": "19b5a1e464ec78832605f120059753d37658eba6baa7e63fc9b4d72c86a0187a",
+   "title": "Analysis of qPCR data · Morta Beniulyte · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/oskaras-rodionov/",
+   "kind": "ff2026",
+   "sha256": "736fe43deff0cf71d5562b9a94ed92911493e848b28b0f58801dbb54fcb87b5d",
+   "title": "Job Copilot: what does the Lithuanian job market look like, and can AI make job searching easier? · Oskaras Rodionov · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/pauli-ahmetzeki/",
+   "kind": "ff2026",
+   "sha256": "b703bd71728b5096c75625019b5282fff36e76ac32eb8cbb30c9a25722742db9",
+   "title": "Chlamydia notification rates and healthcare expenditure across EU/EEA countries · Pauli Ahmetzeki · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/povilas-slizius/",
+   "kind": "ff2026",
+   "sha256": "a5e7fc607bbaba9c83bac5636464449ea474dc266b3f3de595e4ed5ddbc4ed6e",
+   "title": "Does my training show up in my body? · Povilas Slizius · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/rusne-staisiunaite/",
+   "kind": "ff2026",
+   "sha256": "a5e7600bd3aa6a7716c3f35e6a3e116068a2804184b62b8eae79addef32b7b1d",
+   "title": "Exploring the Fermi Paradox with Python · Rusne Staisiunaite · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/sarunas-navickas/",
+   "kind": "ff2026",
+   "sha256": "801d4c803d5d522b80d8c2f6dee583709b997fd1979a5e9bcbc077ae88c71272",
+   "title": "Flight delays in Europe, 2016–2026 · Sarunas Navickas · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/smilte-tuskenaite/",
+   "kind": "ff2026",
+   "sha256": "92fbd43d0bd60b3ea962bebc02af5eb5c66b491a4909d76049bfaa047441ad7c",
+   "title": "Do smaller animals see &quot;faster&quot;? · Smilte Tuskenaite · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/tomas-jakubauskas/",
+   "kind": "ff2026",
+   "sha256": "b8cc04a1ffb233355f71e6fd30a7628000c0fe95c256a35c87677ad52e2ae301",
+   "title": "Solar System Impact Atlas · Tomas Jakubauskas · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/tsimafei-putsiata/",
+   "kind": "ff2026",
+   "sha256": "a516645114e5ad9dbf10fc3c2aed7733f047ec41ad26e05a7f8799435d29844d",
+   "title": "Wordle Lab · Tsimafei Putsiata · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/vejas-urbonas/",
+   "kind": "ff2026",
+   "sha256": "b5ccafd2bfc622173f6ab71fbc01b8f26cb0b4b6870f360c448de03285dc47db",
+   "title": "Aviation incidents and the weather, 1990–2020 · Vejas Urbonas · Student projects 2026"
+  },
+  {
+   "path": "/ff2026/web/Domas_Sakalauskas/index.html",
+   "kind": "ff2026",
+   "sha256": "4d150ace43b699e50928c31da836406c22fd91e0823d0a9411e83bb2e3039671",
+   "title": "Football Analysis Hub · Domas Sakalauskas"
+  },
+  {
+   "path": "/ff2026/web/Gytis_Alcauskas/index.html",
+   "kind": "ff2026",
+   "sha256": "0da9d1affde90598d18f93696751bdc323bac6e7fda3286cd4ec2a96b7bd5250",
+   "title": "Planet Sim"
+  },
+  {
+   "path": "/ff2026/web/Gytis_Alcauskas/physics.js",
+   "kind": "ff2026",
+   "sha256": "36392aa9bf6d2cd1493cccffcb52fab82e919b8c5ef1889e8183d871b07c2683"
+  },
+  {
+   "path": "/ff2026/web/Gytis_Alcauskas/results_charts.js",
+   "kind": "ff2026",
+   "sha256": "cd6023a90a87185394dcdc489a5a8622e513b92496491e1614637b4f07432363"
+  },
+  {
+   "path": "/ff2026/web/Gytis_Alcauskas/simulation_data.js",
+   "kind": "ff2026",
+   "sha256": "30ae0629b4da3b7c8c313765fdff45518391c59dde2c0b9b346085f049910f27"
+  },
+  {
+   "path": "/ff2026/web/Gytis_Alcauskas/simulator.js",
+   "kind": "ff2026",
+   "sha256": "f34c7dcd412e043bdba8f41917d50915fc27d6d6aed95fe104111d20de9ff05a"
+  },
+  {
+   "path": "/ff2026/web/Gytis_Alcauskas/style.css",
+   "kind": "ff2026",
+   "sha256": "d33245b9d6648116e69e34bee35b3642fc7fa23c6c00a38ad46bbde4dd2c2e94"
+  },
+  {
+   "path": "/ff2026/web/Jokubas_Jurgaitis/index.html",
+   "kind": "ff2026",
+   "sha256": "0b97c1a128a1824adeaaf7b6b4e118b85303445375ac90b5b1fbc81c7d38ef33",
+   "title": "How Reliable Is Vilnius Public Transport? · Jokubas Jurgaitis"
+  },
+  {
+   "path": "/ff2026/web/Jokubas_Zelenkaitis/index.html",
+   "kind": "ff2026",
+   "sha256": "82dbbac69518113b7ba69a3a8bb9c1afedcd328902e114de8d1f58dcaf44f171",
+   "title": "Can we see a U.S. recession coming? · Jokubas Zelenkaitis"
+  },
+  {
+   "path": "/ff2026/web/Martynas_Aleksiejunas/index.html",
+   "kind": "ff2026",
+   "sha256": "f33b5efa786b811d900da8a03b930b9f642b6af7578d4018b30397451fe567c2",
+   "title": "Laboratory data analyzer · Martynas Aleksiejunas"
+  },
+  {
+   "path": "/ff2026/web/Meda_Matekonyte/country_twins.html",
+   "kind": "ff2026",
+   "sha256": "22a4ec569749e4e2743f5015a9b12fb06817d6d24bea11c489749508d57a0edd",
+   "title": "Country Twin Passport"
+  },
+  {
+   "path": "/ff2026/web/Meda_Matekonyte/happiness_map.html",
+   "kind": "ff2026",
+   "sha256": "c46f58005561ac78cbb364c9f71717a7d3347688c97c600b95f8362fde7fabb2",
+   "title": null
+  },
+  {
+   "path": "/ff2026/web/Meda_Matekonyte/higher_or_lower.html",
+   "kind": "ff2026",
+   "sha256": "46b0605df656d8e973e06f063cbf5d941fbd2f8387a124a3ac7e58dd8de75190",
+   "title": "Higher or Lower?"
+  },
+  {
+   "path": "/ff2026/web/Meda_Matekonyte/trust_ranking.html",
+   "kind": "ff2026",
+   "sha256": "8b0eb1fb58c26f111ee8209609d4450bc6dd1ceefb9343550e159f4ddd4dad9c",
+   "title": "Trust in Government - Departures"
+  },
+  {
+   "path": "/ff2026/web/Meda_Matekonyte/usa_scoreboard.html",
+   "kind": "ff2026",
+   "sha256": "d643a298ed4dfb7e4284d59dc8c91590863f9cf4faf1999e13835a2ff1bd3078",
+   "title": "Where's the gold?"
+  },
+  {
+   "path": "/ff2026/web/Sarunas_Navickas/delay_map.html",
+   "kind": "ff2026",
+   "sha256": "7ace5a1af1d4e53940d3220e6d9c85dbc14c605161ec315cbe6cc13a4ee23b65",
+   "title": "European aviation delays - interactive map"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/app.js",
+   "kind": "ff2026",
+   "sha256": "0095f9820055b2ca1eb68ca59781440f64cbde973bcb8ce1ca7245eb4607941e"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/favicon.svg",
+   "kind": "ff2026",
+   "sha256": "21e196409dd417118bf932a8d00fe0c2e5be91c6a9a5aeec176d632950d26606"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/fit_data.js",
+   "kind": "ff2026",
+   "sha256": "4607dd4222981687a9cb209ddca50fe6a327ee0ace342b6375243294e0f6f769"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/images/canis-lupus-familiaris.jpg",
+   "kind": "ff2026",
+   "sha256": "3f429f13282e5207eafb572e06c3efc9337f579dd7443781d0f01c22a00f11d4"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/images/columba-livia.jpg",
+   "kind": "ff2026",
+   "sha256": "49f66fec880bc0086e2611d125e7e203cbaa8ba71972d85ce25bc628c41af316"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/images/felis-catus.jpg",
+   "kind": "ff2026",
+   "sha256": "91ae4e16fe4c9723a576f8d504854384c8375aff4535a7c462c207d841bc7ebb"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/images/gallus-gallus-domesticus.jpg",
+   "kind": "ff2026",
+   "sha256": "0cc7056f362c96ac57915d6936f5f1304380c73bfbe10e0204a29862f3f83b15"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/images/gekko-gecko.jpg",
+   "kind": "ff2026",
+   "sha256": "2002653209e87ebb5622cbbf2c29d6b716dd7a570e98f6ec1ddc967c2df2e387"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/images/macaca-mulatta.jpg",
+   "kind": "ff2026",
+   "sha256": "9104e2273b556cca92fe5f97f8a48f5fc43182aa0baa2b3ea067d16e3b6c852a"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/images/pagophilus-groenlandicus.jpg",
+   "kind": "ff2026",
+   "sha256": "7bbc68c830a86313e9a01adf7f98d017877e9c862c2d49b9e7b20636dddac0d8"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/images/spermophilus-lateralis.jpg",
+   "kind": "ff2026",
+   "sha256": "e1d5ae411802a871a473ffbc381fc6441e40df1e14b755f9c5099ae23f3f3b25"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/index.html",
+   "kind": "ff2026",
+   "sha256": "8d5cc995c7651d1a0b9ca970f7df4239d5abebb2e461c4dfa83912a0238c27c0",
+   "title": "Flicker Fusion Atlas"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/species_data.js",
+   "kind": "ff2026",
+   "sha256": "5bba011d617ba6faa50da26a8345fd6800549ec62d8971be7e33b91eafcba6a9"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/style.css",
+   "kind": "ff2026",
+   "sha256": "667a138ea0f4568d2f0aadd013e2008be231abb95b0bf517da16fcba34eca2d5"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/vision/canis-lupus-familiaris.jpg",
+   "kind": "ff2026",
+   "sha256": "241b4b85a241a333f87d2b007618177cc1e7e381ec4080e9653c9fcb94e7fda0"
+  },
+  {
+   "path": "/ff2026/web/Smilte_Tuskenaite/vision/scene.jpg",
+   "kind": "ff2026",
+   "sha256": "761aed3ce052b770b6052b5a08802380147caa38dba1f065aff3fd1262dcdf51"
+  },
+  {
+   "path": "/ff2026/web/Tsimafei_Putsiata/index.html",
+   "kind": "ff2026",
+   "sha256": "c9643d8676ed536e602cae2d8b9842c58fb9b5b0e0cfe57a07b0c263fea0b294",
+   "title": "Wordle Lab"
+  },
+  {
+   "path": "/workbook/",
+   "kind": "workbook",
+   "sha256": "ae603dcb62ce6cff5cfee723d82adacf59fbf4fcb2f33ff7fd73c0e6cf6fc109",
+   "title": "Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "hands-on-seminars",
+    "lecture-notes",
+    "setup",
+    "this-week-15-december",
+    "workbook"
+   ]
+  },
+  {
+   "path": "/workbook/assets/images/favicon.png",
+   "kind": "workbook",
+   "sha256": "023854c43fc4b25b795ee4951c8019e3de0593ffeb6f918b5d1f2a9b47a57cfe"
+  },
+  {
+   "path": "/workbook/assets/javascripts/bundle.a5f9d56c.min.js",
+   "kind": "workbook",
+   "sha256": "b9a1ef14b5e91ad61fa8d7dd42e1f55e6af0ebd224bc8970dff0e7d7311b172f"
+  },
+  {
+   "path": "/workbook/assets/stylesheets/main.57a0d79d.min.css",
+   "kind": "workbook",
+   "sha256": "57a0d79d880c51fe0fa86e34640429eefc664e85f1906c885beed544fd00a9ed"
+  },
+  {
+   "path": "/workbook/assets/stylesheets/palette.fb2fffe2.min.css",
+   "kind": "workbook",
+   "sha256": "fb2fffe2c525a359e29ee030c77ffdead459d9d73888c34213d4773262a832ab"
+  },
+  {
+   "path": "/workbook/data/weather_daily_export.csv",
+   "kind": "workbook",
+   "sha256": "9d849815d88eceb18366ee66ac72f26b72e195bea8bb20aa9a1474372513bbdb"
+  },
+  {
+   "path": "/workbook/data/weather_project_git.zip",
+   "kind": "workbook",
+   "sha256": "ede9acf710e4c2ba36822c4bda4c7fe95058094b378af66aefd08873cb5f9689"
+  },
+  {
+   "path": "/workbook/data/weather_project.zip",
+   "kind": "workbook",
+   "sha256": "745d842adfa5ffee48af9fd3bbb6736457a6f754e0aa4ac141339304788455c0"
+  },
+  {
+   "path": "/workbook/data/weather.csv",
+   "kind": "workbook",
+   "sha256": "3f1ad06d3bb5773eac79dfc964cdf8af998689ef58aa8623f25d2050fbe00756"
+  },
+  {
+   "path": "/workbook/glossary/",
+   "kind": "workbook",
+   "sha256": "2d32d6bcb60d3b56bdcd61c775c4bbd41bd06ac0307330f76bdd7151f8338153",
+   "title": "Glossary - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "09-and-symbols",
+    "_1",
+    "_2",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "glossary",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "z"
+   ]
+  },
+  {
+   "path": "/workbook/javascripts/steps.js",
+   "kind": "workbook",
+   "sha256": "96431b67f38fc101cff365fc3e92489c9db6dd2efc032c0122d029d7101b2f76"
+  },
+  {
+   "path": "/workbook/lectures/lecture_1/",
+   "kind": "workbook",
+   "sha256": "3e2fd0c33bf5c6ca78cb223d26268f896168049985df5d097dfee94f5a264988",
+   "title": "01 Orientation & Motivation - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "1-orientation-motivation",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "before-the-first-seminar",
+    "check-yourself",
+    "paired-seminar",
+    "take-aways",
+    "the-lecture-part-by-part",
+    "what-the-lecture-covers"
+   ]
+  },
+  {
+   "path": "/workbook/lectures/lecture_2/",
+   "kind": "workbook",
+   "sha256": "b5e0af3ef7753ee79253afddfc9bee070937e8de74c1a74c30dedec2b16632f1",
+   "title": "02 Introduction to Data - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "2-introduction-to-data",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "check-yourself",
+    "paired-seminar",
+    "slides-that-left-the-deck",
+    "take-aways",
+    "the-definition-of-data",
+    "the-lecture-part-by-part",
+    "the-numbers-on-the-slides",
+    "what-the-lecture-covers"
+   ]
+  },
+  {
+   "path": "/workbook/lectures/lecture_3/",
+   "kind": "workbook",
+   "sha256": "e67b994fd998fed448e665ea5a83eea9a15b2215687489243625c723bbaf7e38",
+   "title": "03 How Computers Work - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "3-how-computers-work",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "a-csv-through-excel-what-a-spreadsheet-changes",
+    "a-file-named-unicode-slide",
+    "check-yourself",
+    "live-in-the-lecture",
+    "paired-seminar",
+    "slides-that-left-the-deck",
+    "take-aways",
+    "the-lecture-part-by-part",
+    "what-the-lecture-covers"
+   ]
+  },
+  {
+   "path": "/workbook/lectures/lecture_4/",
+   "kind": "workbook",
+   "sha256": "13ea9e7c1d26d89b7b32f4d85c6035a3ba57ce10fe23cf6283b954c470f250ef",
+   "title": "04 Command Line & File Handling - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "4-command-line-file-handling",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "check-yourself",
+    "live-in-the-lecture",
+    "paired-seminar",
+    "slides-that-left-the-deck",
+    "take-aways",
+    "the-lecture-part-by-part",
+    "the-project-folder",
+    "what-the-lecture-covers"
+   ]
+  },
+  {
+   "path": "/workbook/lectures/lecture_5/",
+   "kind": "workbook",
+   "sha256": "213cc1b6ddea38caa6f6ad1ac99f6570ad2ab7e112da434de7b8584e4fa3313a",
+   "title": "05 Python Foundations - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "5-python-foundations",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "check-yourself",
+    "paired-seminar",
+    "slides-that-left-the-deck",
+    "take-aways",
+    "the-lecture-part-by-part",
+    "what-the-lecture-covers",
+    "where-to-look-things-up"
+   ]
+  },
+  {
+   "path": "/workbook/lectures/lecture_6/",
+   "kind": "workbook",
+   "sha256": "94f3f7923ac77eedbd8722c31989972dfb50d2c9df7ab9e08a6391baabd1eed5",
+   "title": "06 Version Control with Git - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "6-version-control-with-git",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "check-yourself",
+    "live-in-the-lecture",
+    "paired-seminar",
+    "slides-that-left-the-deck",
+    "take-aways",
+    "the-lecture-part-by-part",
+    "the-outputs-on-the-slides",
+    "what-the-lecture-covers"
+   ]
+  },
+  {
+   "path": "/workbook/lectures/lecture_7/",
+   "kind": "workbook",
+   "sha256": "e230f77b7c7093cd8db84002111f746b10a0c7d61d69451e003ad65b7534a17d",
+   "title": "07 Data Visualisation - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "7-data-visualisation",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "check-yourself",
+    "further-reading",
+    "paired-seminar",
+    "slides-that-left-the-deck",
+    "statistics-used-before-lecture-8",
+    "take-aways",
+    "the-lecture-part-by-part",
+    "what-the-lecture-covers"
+   ]
+  },
+  {
+   "path": "/workbook/lectures/lecture_8/",
+   "kind": "workbook",
+   "sha256": "2e658018d9e79dca19a71d502f392f029986ea5bb56007fd7a1e6c4430fff5f5",
+   "title": "08 Data Quality and Uncertainty - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "8-data-quality-and-uncertainty",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "check-yourself",
+    "further-reading",
+    "paired-seminar",
+    "slides-that-left-the-deck",
+    "take-aways",
+    "the-lecture-part-by-part",
+    "what-the-lecture-covers"
+   ]
+  },
+  {
+   "path": "/workbook/lectures/lecture_9/",
+   "kind": "workbook",
+   "sha256": "4f81fbf83e72522691c46771cd4b09a36d02c20400bcaf953828b955a258fb8a",
+   "title": "09 Hardware, Fitting, Reproducibility - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "9-hardware-fitting-reproducibility",
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "automation-slides-7483",
+    "check-yourself",
+    "fitting-a-line-slides-4453",
+    "further-reading",
+    "gradient-descent-slides-3843",
+    "lecture-notes",
+    "mathematics-used-for-the-first-time",
+    "one-parameter-four-values-slides-3137",
+    "paired-seminar",
+    "part-1-hardware-slides-226",
+    "part-2-fitting-the-data-slides-2730",
+    "residuals-and-the-result-slides-6573",
+    "slides-that-left-the-deck",
+    "take-aways",
+    "the-lecture-part-by-part",
+    "the-uncertainty-of-the-slope-slides-5464",
+    "what-the-lecture-covers"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/img/s07/co2.svg",
+   "kind": "workbook",
+   "sha256": "bab9a4974d6bf73e9298d06d3a2daf4ca183971e5688a459071fbbfc86531adc"
+  },
+  {
+   "path": "/workbook/seminars/img/s07/countries.svg",
+   "kind": "workbook",
+   "sha256": "00151a68937a8a628f15590181df596be7fdad01bd462236d27574119d3c4707"
+  },
+  {
+   "path": "/workbook/seminars/img/s07/july.svg",
+   "kind": "workbook",
+   "sha256": "89a99c74c826d808cd5e074fa9c98b8578c362b83ac6a04bf73c65f6bc05eb52"
+  },
+  {
+   "path": "/workbook/seminars/img/s07/vilnius.svg",
+   "kind": "workbook",
+   "sha256": "6a02356b357227b64e8556175582816a26c3c3c161f1676d27690e9a62d3e116"
+  },
+  {
+   "path": "/workbook/seminars/img/s07/warming.svg",
+   "kind": "workbook",
+   "sha256": "0d6bb6c02cfa547a13348a43a0708a385c88b364b991f267fc43ad4d0674f361"
+  },
+  {
+   "path": "/workbook/seminars/img/s07/week.svg",
+   "kind": "workbook",
+   "sha256": "493b855a7bad537865c4d491b30ebfe2117fb96d9aa3f90c18d4855bdb1a2559"
+  },
+  {
+   "path": "/workbook/seminars/img/s08/days.svg",
+   "kind": "workbook",
+   "sha256": "236395a8f503fa556980fd1ef8fffdd563bc52ef943713e7229f2a2bb7bcbba2"
+  },
+  {
+   "path": "/workbook/seminars/img/s09/dag.svg",
+   "kind": "workbook",
+   "sha256": "afb2add64d833a2ff25642b277a83f74bc642f3a9af3db3db01cb0b95d6716e3"
+  },
+  {
+   "path": "/workbook/seminars/img/s09/stations_1961-1990.svg",
+   "kind": "workbook",
+   "sha256": "19c488c38c9d5ded1830e650d47fdb7b80e0d67203a5549e1ff4756aa80d6a18"
+  },
+  {
+   "path": "/workbook/seminars/img/s09/stations_reykjavik.svg",
+   "kind": "workbook",
+   "sha256": "c955ad7f014d2aa4cd12258ac8b01c21c58a2def48b7f5a5048fab86807abb39"
+  },
+  {
+   "path": "/workbook/seminars/img/s09/stations.svg",
+   "kind": "workbook",
+   "sha256": "e5540b56abd1c5ad0124a93ca9b3e86f8e74cc2b61f69b2f8fbcd0b07d429b9f"
+  },
+  {
+   "path": "/workbook/seminars/install_python_git/",
+   "kind": "workbook",
+   "sha256": "ba38cb7ce5a0332860b45785747de068558380046c09c73bdbbdc34859e52179",
+   "title": "04 · Install Python and Git (reference for Seminar 4) - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__tabbed_1_1",
+    "__tabbed_1_2",
+    "__tabbed_2_1",
+    "__tabbed_2_2",
+    "__tabbed_3_1",
+    "__tabbed_3_2",
+    "__toc",
+    "aims-practised",
+    "check",
+    "install",
+    "install-python-and-git",
+    "profile",
+    "troubleshooting"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/overview/",
+   "kind": "workbook",
+   "sha256": "5c5698b00393ff3181958149e7b85fbaf2b8224cc84b762de1e7019ec0bf10a1",
+   "title": "Overview - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "how-a-page-works",
+    "one-thread-one-question-per-week",
+    "seminars-and-your-project",
+    "the-folder-of-a-seminar",
+    "the-seminars-how-they-work"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/seminar_01/",
+   "kind": "workbook",
+   "sha256": "62d15a521f815ff10ffeadeee22c07c2f425a3b73e5fa12ebdfd0fab49b48357",
+   "title": "02 · Data (Seminar 1) - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__tabbed_1_1",
+    "__tabbed_1_2",
+    "__toc",
+    "aims-practised",
+    "card",
+    "discuss",
+    "folders",
+    "install",
+    "interface",
+    "markdown",
+    "mistakes",
+    "model-csv",
+    "notes",
+    "open-folder",
+    "optional",
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "problem",
+    "repair",
+    "seminar-1-data",
+    "sort",
+    "spreadsheet",
+    "station-json"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/seminar_03/",
+   "kind": "workbook",
+   "sha256": "c339bd1879c43a3bca2357c6676d4793fc06017aced274ec244760a9fa21214e",
+   "title": "03 · Computers (Seminar 3) - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "aims-practised",
+    "bytes",
+    "card",
+    "checksum",
+    "count",
+    "discuss",
+    "encoding",
+    "hex-editor",
+    "json",
+    "json-escape",
+    "magic",
+    "optional",
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "problem",
+    "seminar-3-computers",
+    "zip"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/seminar_04/",
+   "kind": "workbook",
+   "sha256": "bef995957a410af335e3740f42095e33ff205223f1958fbc1f8884b5f917cb0f",
+   "title": "04 · Command Line (Seminar 4) - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__tabbed_1_1",
+    "__tabbed_1_2",
+    "__tabbed_2_1",
+    "__tabbed_2_2",
+    "__tabbed_3_1",
+    "__tabbed_3_2",
+    "__tabbed_4_1",
+    "__tabbed_4_2",
+    "__tabbed_5_1",
+    "__tabbed_5_2",
+    "__tabbed_6_1",
+    "__tabbed_6_2",
+    "__toc",
+    "aims-practised",
+    "card",
+    "count",
+    "discuss",
+    "fetch",
+    "folder",
+    "installs",
+    "optional",
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "problem",
+    "script",
+    "seminar-4-command-line",
+    "shell",
+    "sort",
+    "tavg"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/seminar_05/",
+   "kind": "workbook",
+   "sha256": "7f83a8e62154396c5788154d5137bc0b80e1323326b7d00e482b03aeccdd8734",
+   "title": "05 · Python (Seminar 5) - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "aims-practised",
+    "card",
+    "csv",
+    "discuss",
+    "function",
+    "kaunas",
+    "now",
+    "optional",
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "problem",
+    "prompt",
+    "script",
+    "seminar-5-python",
+    "start",
+    "week"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/seminar_06/",
+   "kind": "workbook",
+   "sha256": "b0d77340f6cabcf604059d57e84fbcf22af38bc6e616db78db64131d5f231cae",
+   "title": "06 · Git (Seminar 6) - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__tabbed_1_1",
+    "__tabbed_1_2",
+    "__toc",
+    "account",
+    "aims-practised",
+    "bisect",
+    "blame",
+    "card",
+    "check",
+    "conflict",
+    "discuss",
+    "log",
+    "optional",
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "problem",
+    "revert",
+    "seminar-6-git",
+    "start"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/seminar_07/",
+   "kind": "workbook",
+   "sha256": "0b3982b5069cf4ab384cbbd3320c11d2e4d7a8a10d2baecd5d9fbdf2a09b20cf",
+   "title": "07 · Visualisation (Seminar 7) - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "aims-practised",
+    "band",
+    "card",
+    "discuss",
+    "error-bars",
+    "install",
+    "log-axis",
+    "optional",
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "problem",
+    "seminar-7-visualisation",
+    "start",
+    "two-panels",
+    "window"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/seminar_08/",
+   "kind": "workbook",
+   "sha256": "2a3c13187c52961b4f518018d56bd1105a9585c0843b1e12ae14dd3171b4c649",
+   "title": "08 · pandas (Seminar 8) - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__toc",
+    "aims-practised",
+    "card",
+    "discuss",
+    "histogram",
+    "how-sure",
+    "install",
+    "look",
+    "marks",
+    "months-2025",
+    "optional",
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "problem",
+    "seminar-8-pandas",
+    "start"
+   ]
+  },
+  {
+   "path": "/workbook/seminars/seminar_09/",
+   "kind": "workbook",
+   "sha256": "99766870af849148ea80c2c85246340d1a3938e26df91f05ccceb234b59fea1d",
+   "title": "09 · Snakemake (Seminar 9) - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__tabbed_1_1",
+    "__tabbed_1_2",
+    "__toc",
+    "aims-practised",
+    "card",
+    "change",
+    "discuss",
+    "download",
+    "fit",
+    "more-stations",
+    "optional",
+    "part-1",
+    "part-2",
+    "part-3",
+    "part-4",
+    "problem",
+    "seminar-9-snakemake",
+    "start",
+    "yearly"
+   ]
+  },
+  {
+   "path": "/workbook/setup/",
+   "kind": "workbook",
+   "sha256": "5cee07cc60226c5035712ec58eb23aa4c9750f0a40cf7461b8019c3c50507688",
+   "title": "Setup - Best Research and Data Analysis Practices from CERN",
+   "anchors": [
+    "__config",
+    "__drawer",
+    "__nav_4",
+    "__nav_4_label",
+    "__nav_5",
+    "__nav_5_label",
+    "__search",
+    "__tabbed_1_1",
+    "__tabbed_1_2",
+    "__tabbed_1_3",
+    "__tabbed_2_1",
+    "__tabbed_2_2",
+    "__tabbed_2_3",
+    "__tabbed_3_1",
+    "__tabbed_3_2",
+    "__tabbed_3_3",
+    "__tabbed_4_1",
+    "__tabbed_4_2",
+    "__tabbed_4_3",
+    "__toc",
+    "check",
+    "extensions",
+    "git-python",
+    "github",
+    "setup",
+    "shell",
+    "terminal",
+    "troubleshooting",
+    "vscode"
+   ]
+  },
+  {
+   "path": "/workbook/sitemap.xml",
+   "kind": "workbook",
+   "sha256": "89b94d5d76379d855f66ccb45147c226e99f728285be816f9735be6cd6a1e9d5"
+  },
+  {
+   "path": "/workbook/stylesheets/course.css",
+   "kind": "workbook",
+   "sha256": "a06d342bd77ca4038b1ebd2b7813153efc3583120683cf2a7eee178c09592601"
+  }
+ ]
+}
