@@ -279,10 +279,14 @@ def project_page(cfg: dict, p: dict, base_url: str) -> str:
   <p><a class="button" href="{href}">Open the notebook &#8594;</a> <span class="dim">{esc(p.get('load_note') or 'First load: Python and its packages, about 10–30 s.')}</span></p>
 </div>"""
     elif m == "web":
+        # web.pages: a project with several pages lists each (entry: the button's page)
+        pages = "".join(f'<li><a href="../web/{esc(p["folder"])}/{esc(pg["file"])}">{esc(pg["label"])}</a></li>'
+                        for pg in p["web"].get("pages", []))
+        pages = f'<ul class="pages">{pages}</ul>\n  ' if pages else ""
         run = f"""<div class="card card-primary pad-tight run">
   <h2>Open it</h2>
   <p>{esc(p['web'].get('note') or MODES['web'][1])}</p>
-  <p><a class="button" href="{href}">Open the page &#8594;</a></p>
+  {pages}<p><a class="button" href="{href}">Open the page &#8594;</a></p>
 </div>"""
     else:
         run = f"""<div class="card card-primary pad-tight run">

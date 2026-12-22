@@ -17,6 +17,7 @@
 #                          code in the browser (JupyterLite, Pyodide)
 #                 web      the project is a web page, hosted from web.path (or stlite)
 #                          web.entry: its page (default index.html; another name gets an index.html that opens it)
+#                          web.pages: [{file, label}] a project with several pages: each listed under the note
 #                 results  figures and results only; `reason` says why
 #                 pr       not on main: listed with its pull request only
 #                 progress on main, but no project in the folder yet: listed by name
@@ -24,8 +25,8 @@
 #   also_web      (any) a web page the project also ships
 #   pr, pr_title  an open pull request (status on `as_of`)
 repo: MindaugasSarpis/2026_FF_Student_Projects
-commit: 48d22cba11b3a8f244bf8893e04abb76b8f5a608
-as_of: 21 December 2026
+commit: cfdb1aed22aab1368a238d288510156e7f0c4dce
+as_of: 22 December 2026
 
 projects:
 
@@ -95,6 +96,24 @@ projects:
     figure: results/success_rate_by_level.png
     run: results
     reason: The movie data comes from the TMDB API with a personal key, and TMDB's terms do not allow republishing it, so neither the map nor the notebook can run here.
+
+  - folder: Deividas_Norvaisa
+    name: Deividas Norvaiša
+    title: Does the Prime Minister answer the question?
+    question: What share of the UK Prime Minister's answers at Prime Minister's Questions are not direct answers, and which Prime Minister answers least directly?
+    data: Prime Minister's Questions from 22 May 1979 to 14 December 2016 (Hansard, in Cornell ConvoKit's parliament-corpus, a 370 MB download), each answer rated by a RoBERTa model fine-tuned on the QEvasion data set (edizfer/clarity_v2 on Hugging Face); the corpus and the model are downloaded by his scripts, his result tables are committed
+    data_licence: Hansard, UK Parliament, Open Parliament Licence v3.0; QEvasion CC BY-NC-ND 4.0
+    result: Of 20 111 rated answers in 1 605 sittings, 90 % of Brown's were not direct, 87 % of May's (11 sittings in 2016), 85 % of Cameron's, 79 % of Thatcher's, 78 % of Blair's and 76 % of Major's; the opposition got fewer direct answers than the Prime Minister's own party (87 % against 76 %, odds ratio 2.3) under all six. On 107 answers rated by 7 people, the model agreed with a person (Cohen's κ 0.37) at least as well as two people agreed with each other (0.26).
+    tags:
+    - RoBERTa
+    - text classification
+    - Hugging Face
+    - pre-registration
+    - bootstrap intervals
+    figure: results/pmqs.png
+    figure_caption: 'Share of answers rated not direct (NUSISNEKA, %) for each Prime Minister, for questions from the opposition and from the Prime Minister''s own party, and by year.'
+    run: results
+    reason: The analysis needs his 500 MB language model and the ConvoKit corpus, 3.1 GB unpacked, which is more than a browser can download and run; his result tables and figures are in his folder (file names and labels in Lithuanian; the README is in Lithuanian and English).
 
   - folder: Denis_Goldobin
     name: Denis Goldobin
@@ -212,6 +231,23 @@ projects:
     - processed
     pr: 81
     pr_title: 'Ervinas Trusilo: project video and small fixes'
+
+  - folder: Evelina_Koval
+    name: Evelina Koval
+    title: Primate COX1 DNA sequence analysis
+    question: Can the evolutionary relationships of eight primate species be read from the DNA sequence of one mitochondrial gene, COX1?
+    data: One COX1 sequence for each of eight primate species from NCBI GenBank (accessions in her README), committed as FASTA files with their alignment, made on the MAFFT online server
+    data_licence: NCBI places no restrictions on the use or distribution of GenBank data
+    result: The two chimpanzees are closest (p-distance 0.0389, 3.9 % of the sites differ) and the ring-tailed lemur and the hamadryas baboon farthest apart (0.2263); her UPGMA tree joins the chimpanzees, then human, gorilla and orangutan, puts the macaque and the baboon together and the lemur farthest out, broadly as established primate systematics does.
+    tags:
+    - GenBank
+    - sequence alignment
+    - Kimura 2-parameter distance
+    - UPGMA tree
+    - SciPy
+    figure: results/figures/upgma_tree.png
+    run: live
+    params: the species left out of the distances and the tree
 
   - folder: Ferdinand_Frey
     name: Ferdinand Frey
@@ -350,6 +386,31 @@ projects:
       - matplotlib
       - openpyxl
       note: His Streamlit app, running in this browser (stlite, Pyodide); the first load takes about half a minute. To try it, download his sample spreadsheet assets/sample_data.xlsx from his folder, upload it, pick the worksheet Measurements and plot Current (mA) against Voltage (V).
+
+  - folder: Meda_Matekonyte
+    name: Meda Matekonyte
+    title: World Happiness Data Projects (2015–2019)
+    question: Where do countries stand on the seven measures of the World Happiness Report in 2015–2019, how does the USA place on each, and which country on each other continent is most like a given one?
+    data: World Happiness Report 2015–2019, five yearly CSV files of about 155–158 countries each, from Kaggle (unsdsn/world-happiness, published by UNSDSN, based on the Gallup World Poll), committed in the folder
+    data_licence: CC0 1.0 (public domain), as Kaggle lists it
+    result: The USA was first in none of its 35 category-years (best finish 9th, GDP per capita 2015–2017), and its average rank over the seven measures went from 27.6 in 2015 to 33.7 in 2019; Lithuania ranked 150th–154th in trust in government in 2015–2018 and 120th in 2019.
+    tags:
+    - pandas
+    - Plotly
+    - pycountry
+    - self-contained HTML
+    figure: null
+    run: web
+    web:
+      path: .
+      entry: happiness_map.html
+      pages:
+      - {file: happiness_map.html, label: 'World map: the happiness score of each year'}
+      - {file: trust_ranking.html, label: 'Trust in government: the five most and least trusted, Lithuania and Latvia'}
+      - {file: country_twins.html, label: 'Country Twin Passport: the most similar country on each other continent'}
+      - {file: usa_scoreboard.html, label: "Where's the gold? The USA's rank on each measure and year"}
+      - {file: higher_or_lower.html, label: 'Higher or Lower: a card game on the numbers'}
+      note: 'Five pages, each written by one of her Python scripts from the CSV files, hosted as committed. The map loads Plotly from cdn.plot.ly; the other pages load their fonts from Google Fonts.'
 
   - folder: Migle_Bondarevaite
     name: Miglė Bondarevaitė
@@ -530,13 +591,10 @@ projects:
   # ---- not on main: an open pull request (name as in the pull request's title or its folder)
   - {folder: Aidas_Krisciunas, name: Aidas Krisciunas, run: pr, pr: 66, pr_title: 'Add Aidas Krisciunas project: hours heterogeneity in the 2018 SES'}
   - {folder: Ausrine_Zvirblyte, name: Ausrine Zvirblyte, run: pr, pr: 93, pr_title: final version}
-  - {folder: Deividas_Norvaisa, name: Deividas Norvaisa, run: pr, pr: 87, pr_title: 'Deividas Norvaisa: nusisnekejimo matavimas PMQs 1979-2016'}
-  - {folder: Evelina_Koval, name: Evelina Koval, run: pr, pr: 95, pr_title: Add Evelina Koval – Statistical Analysis of Primate DNA}
   - {folder: Gustavas_Mikalauskas, name: Gustavas Mikalauskas, run: pr, pr: 94, pr_title: Merge to main branch}
   - {folder: Gytis_Alcauskas, name: Gytis Alcauskas, run: pr, pr: 90, pr_title: Final work}
   - {folder: Jokubas_Kristapavicius, name: Jokubas Kristapavicius, run: pr, pr: 52, pr_title: My final version (allegedly)}
   - {folder: Karolis_Boguska, name: Karolis Boguska, run: pr, pr: 89, pr_title: Karolis_Boguska}
-  - {folder: Meda_Matekonyte, name: Meda Matekonyte, run: pr, pr: 79, pr_title: FINAL WORK}
   - {folder: Vejas_Urbonas, name: Vejas Urbonas, run: pr, pr: 82, pr_title: Making a pull request for my whole project}
 
   # ---- on main, no project yet (name from the folder)

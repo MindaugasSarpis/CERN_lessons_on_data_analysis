@@ -48,7 +48,12 @@ const pages = ['/ff2026/'];
 for (const d of await readdir(SITE, { withFileTypes: true })) {
   if (d.isDirectory() && existsSync(join(SITE, d.name, 'index.html')) && !['lab', 'web', 'img', 'fonts'].includes(d.name)) pages.push(`/ff2026/${d.name}/`);
 }
-const webs = existsSync(join(SITE, 'web')) ? (await readdir(join(SITE, 'web'))).map((w) => `/ff2026/web/${w}/`) : [];
+// each web project's folder, and every other page at its top level (a project with several pages)
+const webs = [];
+for (const w of existsSync(join(SITE, 'web')) ? await readdir(join(SITE, 'web')) : []) {
+  webs.push(`/ff2026/web/${w}/`);
+  for (const f of await readdir(join(SITE, 'web', w))) if (f.endsWith('.html') && f !== 'index.html') webs.push(`/ff2026/web/${w}/${f}`);
+}
 const hasLab = existsSync(join(SITE, 'lab', 'index.html'));
 
 // projects.yml: figure: null must publish no figure (a line-based read; the build validated the file)
@@ -124,7 +129,7 @@ for (const url of webs) {
     console.log(`  ${url}: app ${ok ? `ready in ${((Date.now() - t0) / 1000).toFixed(1)} s` : 'not ready'}`);
   }
   for (const e of errs) fail.push(`${url}: script error ${e}`);
-  if (SHOTS) await page.screenshot({ path: join(SHOTS, `web-${url.split('/')[3]}.png`) });
+  if (SHOTS) await page.screenshot({ path: join(SHOTS, `web-${url.split('/').slice(3).filter(Boolean).join('_').replace(/\.html$/, '')}.png`) });
   await page.close();
 }
 // lab/: with the Pyodide CDN blocked, a notebook page must say that Python could not be loaded
