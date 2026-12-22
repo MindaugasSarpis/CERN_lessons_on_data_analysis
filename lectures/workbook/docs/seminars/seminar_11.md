@@ -258,10 +258,10 @@ m = np.loadtxt("D0_KPi.csv", delimiter=",", skiprows=1, usecols=0)
 
 
 def count(m):
-    """Rows in the window, and the background the sidebands predict there."""
+    """Rows in the window, the background the sidebands predict there, its ±."""
     window = np.sum((m >= 1841) & (m < 1889))
     sides = np.sum((m >= 1816) & (m < 1836)) + np.sum((m >= 1894) & (m < 1914))
-    return window, 1.2 * sides
+    return window, 1.2 * sides, 1.2 * np.sqrt(sides)
 
 
 seen = count(m)[0]
@@ -269,9 +269,9 @@ pred, pred_err = 33359, 200                     # printed by sidebands.py
 print(f"seen {seen}, predicted {pred} ± {pred_err}")
 print(f"yield {seen - pred} ± {np.sqrt(seen + pred_err ** 2):.0f}")
 print(f"tail area beyond 3: {norm.sf(3):.5f}; beyond 5: {norm.sf(5):.2e}")
-seen, bkg = count(m[:100])                      # the first 100 rows
-z = (seen - bkg) / np.sqrt(bkg)
-print(f"first 100 rows: seen {seen}, expected {bkg:.1f}, z = {z:.1f}, tail area {norm.sf(z):.4f}")
+seen, bkg, bkg_err = count(m[:100])             # the first 100 rows
+z = (seen - bkg) / np.sqrt(bkg + bkg_err ** 2)
+print(f"first 100 rows: seen {seen}, expected {bkg:.1f} ± {bkg_err:.1f}, z = {z:.1f}, tail area {norm.sf(z):.3f}")
 ```
 
 ```text
@@ -279,19 +279,20 @@ $ python open.py
 seen 55112, predicted 33359 ± 200
 yield 21753 ± 308
 tail area beyond 3: 0.00135; beyond 5: 2.87e-07
-first 100 rows: seen 57, expected 40.8, z = 2.5, tail area 0.0056
+first 100 rows: seen 57, expected 40.8 ± 7.0, z = 1.7, tail area 0.044
 ```
 
-The ± of the yield: √55 112 from the count in the window and 200 from the line, added in squares, √(55 112 + 200²) = 308. `1.2 * sides`: the window is 48 MeV/c² wide, the two sidebands 40 together.
+The ± of the yield: √55 112 from the count in the window and 200 from the line, added in squares, √(55 112 + 200²) = 308. `1.2 * sides`: the window is 48 MeV/c² wide, the two sidebands 40 together; the factor scales the ± too, 1.2 × √34 = 7.0.
 
-**Notice:** the yield's ± (308) and the significance (z, the excess over √ of the background) are two different numbers. 21 753 here and 21 735 in the lecture differ by the background's estimate, the line or the count: 18, a seventeenth of the ±.
+**Notice:** the yield's ± (308) and the significance are two different numbers. z divides the excess by what it scatters by with background alone: √40.8 in the window and 7.0 in the expectation, in squares 9.5. 21 753 here and 21 735 in the lecture differ by the background's estimate, the line or the count: 18, a seventeenth of the ±.
 
-**Ask the room:** which of them grows when the sidebands are made narrower?
+**Ask the room:** what happens to both when the sidebands are made half as wide?
 
 ??? note "Answer"
-    The ± of the yield: fewer sideband rows predict the background less
-    well, so its 200 grows. z = N<sub>sig</sub> ÷ √N<sub>bkg</sub> leaves
-    out the background's own ±; it hardly moves.
+    Fewer sideband rows predict the background less well, so its ± grows:
+    the ± of the yield grows with it and z falls. In the first 100 rows,
+    17 sideband rows instead of 34 would give 2.4 × 17 = 40.8 again, but
+    ± 2.4 × √17 = 9.9 in place of 7.0, and z = 16.2 ÷ √(40.8 + 9.9²) = 1.4.
 
 ---
 
@@ -437,7 +438,9 @@ The planted line is the one `fit.py` found (slope −1.508, level 1414.1 at 1865
     That the procedure finds about 1000 too few even when the model is
     right: the 20 993 would be low by about as much, and the procedure is
     mended before any result is quoted. A closure test does not show
-    that the model fits the data; χ² and the pulls do that.
+    that the model fits the data; χ² and the pulls do that. With a peak
+    of two widths planted, as the file's peak has, the lecture's test finds
+    19 442 on average: 2.8% too few.
 
 ---
 

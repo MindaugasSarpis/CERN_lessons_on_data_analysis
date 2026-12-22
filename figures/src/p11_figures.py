@@ -22,9 +22,9 @@ C4; the one bin, miss or group a slide reads out in C3; the world average in
 C6; sidebands, bands of ± and reference lines in the dim grey.
 
 The slide of each figure: opening 4, candidate 6, range 7, sqrtn 8, regions
-10, bkg_only 16, tail 19, components_1..3 24, miss_pull 27, valley 29,
-selections 42, halves_1..2 47, corrected 49; For the Curious: two_gauss,
-groups20, stopping.
+10, bkg_only 16, empty_window 19, tail 21, components_1..3 26, miss_pull 29,
+valley 31, selections 43, halves_1..2 47, pt_quarters 48, corrected 50; For
+the Curious: two_gauss, groups20, stopping.
 """
 import functools
 import importlib.util
@@ -152,7 +152,6 @@ def _opening():
     m = masses()
     c100, call = d.count(m[:100]), d.count(m)
     _same(c100["nw"], "first100.window"), _same(c100["nb"], "first100.N_bkg")
-    z100, zall = _same(c100["z"], "first100.z"), _same(call["z"], "all.z")
     _same(call["nw"], "all.window"), _same(call["nb"], "all.N_bkg")
     fig, (left, right) = plt.subplots(1, 2, figsize=ex.WIDE)
     e8 = np.arange(1808, 1920.001, 8)
@@ -167,8 +166,8 @@ def _opening():
         ax.set(xlim=(1808, 1920), ylim=(0, top), xlabel=M_LABEL, ylabel=per(width))
         _bands(ax, (0.975 * top, 0.975 * top))
         ax.yaxis.set_major_formatter(style.ThousandsFormatter())
-    style.panel_label(left, "first 100 candidates:  excess ÷ $\\sqrt{\\mathrm{expected}}$ = " f"{z100:.1f}")
-    style.panel_label(right, f"all {style.thousands(len(m))}:  " "excess ÷ $\\sqrt{\\mathrm{expected}}$ = " f"{zall:.0f}")
+    style.panel_label(left, "first 100 candidates")
+    style.panel_label(right, f"all {style.thousands(len(m))}")
     style.save(fig, "viz_p11_opening")
 
 
@@ -392,26 +391,75 @@ def _bkg_only():
 
 # ---- slide 19 ---------------------------------------------------------------------
 
+def _empty_window():
+    """z of a window with no D⁰, 1899-1909 MeV/c² with the sidebands
+    1894-1899 and 1909-1914, in the file's 305 blocks of 300 rows: divided
+    by √N_bkg alone, and with the ± of N_bkg in the squares. The Gaussian of
+    centre 0 and width 1 in both; the blocks above 3 in the marked colour."""
+    d = script()
+    m = masses()
+    rows = []
+    for i in range(len(m) // 300):
+        q = m[i * 300:(i + 1) * 300]
+        seen = int(d.inside(q, 1899, 1909).sum())
+        side = int(d.inside(q, 1894, 1899).sum() + d.inside(q, 1909, 1914).sum())
+        rows.append(((seen - side) / math.sqrt(side), (seen - side) / math.sqrt(2 * side)))
+    rows = np.array(rows)
+    _same(len(rows), "empty.blocks")
+    width = 0.5
+    edges = np.arange(-4, 5.51, width)
+    fig, axes = plt.subplots(1, 2, figsize=ex.WIDE, sharey=True)
+    t = np.linspace(-4, 5.5, 500)
+    curve = len(rows) * width * np.exp(-0.5 * t ** 2) / math.sqrt(2 * math.pi)
+    for ax, z, tag, name in ((axes[0], rows[:, 0], "exact", "divided by $\\sqrt{N_{\\mathrm{bkg}}}$"),
+                             (axes[1], rows[:, 1], "z",
+                              "divided by $\\sqrt{N_{\\mathrm{bkg}} + (\\mathrm{its\\ }±)^2}$")):
+        scatter = _same(float(z.std(ddof=1)), f"empty.{tag}_scatter")
+        above = _same(int((z > 3).sum()), f"empty.{tag}_above3")
+        counts, _ = np.histogram(z, edges)
+        assert counts.sum() == len(z)
+        ax.stairs(counts, edges, fill=True, color=style.FG, alpha=0.14, lw=0, zorder=2)
+        ax.stairs(counts, edges, color=style.FG, lw=1.3, zorder=3,
+                  label=f"{len(z)} blocks of 300 rows")
+        far, _ = np.histogram(z[z > 3], edges)
+        ax.stairs(far, edges, fill=True, color=MARK, alpha=0.75, lw=0, zorder=4)
+        ax.plot(t, curve, color=BKG, lw=2, zorder=5, label="Gaussian of width 1")
+        ax.axvline(3, color=style.DIM, lw=1.1, ls="--", zorder=1)
+        ax.text(3.12, 27, f"above 3:\n{above} of {len(z)}", color=MARK, fontsize=ex.TEXT_PT,
+                ha="left", va="top", linespacing=1.3)
+        ax.text(0.035, 0.94, f"scatter {scatter:.2f}", color=style.FG, fontsize=ex.TEXT_PT + 1,
+                transform=ax.transAxes, ha="left", va="top")
+        style.panel_label(ax, name)
+        ax.set(xlabel="$z$ of a window with background alone", xlim=(-4, 5.5), ylim=(0, 84))
+        ax.set_xticks(range(-4, 6), [style.thousands(k) for k in range(-4, 6)])
+    axes[0].set_ylabel(f"blocks per {width:g} in $z$")
+    axes[1].legend(loc="upper right", fontsize=11, handlelength=1.5)
+    style.save(fig, "viz_p11_empty_window")
+
+
+# ---- slide 21 ---------------------------------------------------------------------
+
 def _tail():
-    """The Gaussian of a window that holds background alone, centre 40.8 and
-    width √40.8 = 6.4, with the area from the count 57 upward filled."""
+    """The Gaussian of a window that holds background alone: centre 40.8,
+    width √(40.8 + 7.0²) = 9.5 (the window's own scatter and the ± of the 40.8
+    in squares), with the area from the count 57 upward filled."""
     d = script()
     c100 = d.count(masses()[:100])
     mu = _same(c100["nb"], "first100.N_bkg")
-    sigma = _same(math.sqrt(mu), "first100.sqrt_N_bkg")
+    sigma = _same(math.hypot(math.sqrt(mu), c100["nb_err"]), "first100.sqrt_bkg_plus_err")
     z = _same(c100["z"], "first100.z")
-    assert c100["nw"] == 57 and f"{mu:.1f} {sigma:.1f} {z:.1f}" == "40.8 6.4 2.5"
+    assert c100["nw"] == 57 and f"{mu:.1f} {sigma:.1f} {z:.1f}" == "40.8 9.5 1.7"
     fig = ex.tail_area(mu, sigma, c100["nw"],
                        xlabel="count in the window, background alone (candidates)",
                        ylabel="density (per candidate)",
-                       zlabel=r"$z$ = (count − 40.8) ÷ 6.4",
+                       zlabel=r"$z$ = (count − 40.8) ÷ 9.5",
                        observed_label=f"counted: {c100['nw']}\n$z$ = {z:.1f}",
                        centre_label=rf"$\mu$ = {mu:.1f}, $\sigma$ = {sigma:.1f}",
                        inset=[0.735, 0.34, 0.245, 0.56], size=ex.WIDE)
     style.save(fig, "viz_p11_tail")
 
 
-# ---- slide 24 ---------------------------------------------------------------------
+# ---- slide 26 ---------------------------------------------------------------------
 
 FIT_YLIM = (0, 4300)
 
@@ -426,7 +474,7 @@ def _components(layers):
     style.save(fig, f"viz_p11_components_{layers + 1}")
 
 
-# ---- slide 27 ---------------------------------------------------------------------
+# ---- slide 29 ---------------------------------------------------------------------
 
 def _miss_pull():
     """The fit with its parts, the bin 1862-1864 read out (the background's
@@ -450,7 +498,7 @@ def _miss_pull():
     style.save(fig, "viz_p11_miss_pull")
 
 
-# ---- slide 29 ---------------------------------------------------------------------
+# ---- slide 31 ---------------------------------------------------------------------
 
 def _valley():
     """χ² over μ and σ (the top of the peak and the line held at their
@@ -511,7 +559,7 @@ def _valley():
     style.save(fig, "viz_p11_valley")
 
 
-# ---- slide 42 ---------------------------------------------------------------------
+# ---- slide 43 ---------------------------------------------------------------------
 
 PT_CUTS = [0, 2800, 3000, 3200, 3500, 4000]
 IP_CUTS = [np.inf, 50, 20, 10, 5]
@@ -607,7 +655,47 @@ def _halves(state):
     style.save(fig, f"viz_p11_halves_{state}")
 
 
-# ---- slide 49 ---------------------------------------------------------------------
+# ---- slide 48 ---------------------------------------------------------------------
+
+def _pt_quarters():
+    """The mass fitted in each quarter of PT, against the momentum itself:
+    the bar is the ±, the mark sits at the quarter's middle value. The fit of
+    all rows and the world average as lines."""
+    d = script()
+    m, pt = table()[:2]
+    cuts = np.quantile(pt, [0.25, 0.5, 0.75])
+    _same(cuts, "ptq.edges"), _same(float(np.median(pt)), "pt.median")
+    quarter = np.digitize(pt, cuts)
+    mu_all = best()[2]["p"][1]
+    fig, ax = plt.subplots(figsize=(9.4, 2.9))
+    lo, hi = 0.45, 4.95
+    wa, err = _same(d.PDG_D0_MASS, "pub.pdg_d0_mass"), d.PDG_D0_MASS_ERR
+    ax.fill_between([lo, hi], wa - err, wa + err, color=WORLD, alpha=0.30, lw=0, zorder=1)
+    ax.plot([lo, hi], [wa, wa], color=WORLD, lw=1.6, zorder=2)
+    ax.text(hi - 0.03, wa + 1.6 * err, f"world average: {wa:.2f} ± {err:.2f}", color=WORLD,
+            fontsize=ex.TEXT_PT, ha="right", va="bottom")
+    ax.plot([lo, hi], [mu_all, mu_all], color=style.FG2, lw=1.2, ls="--", zorder=2)
+    ax.text(lo + 0.03, mu_all - 0.03, f"all rows: {mu_all:.2f}", color=style.FG2,
+            fontsize=ex.TEXT_PT, ha="left", va="top")
+    for k in range(4):
+        f = d.fit_peak(*d.hist(m[quarter == k]))
+        mu, e = _same(f["p"][1], f"ptq{k + 1}.mu"), _same(f["e"][1], f"ptq{k + 1}.mu_err")
+        colour = MARK if k == 3 else style.FG
+        ax.errorbar(k + 1, mu, yerr=e, fmt="o", color=colour, ms=6, capsize=4, elinewidth=1.6,
+                    capthick=1.6, zorder=5)
+        ax.text(k + 1.07, mu, f"{mu:.2f} ± {e:.2f}", color=colour, fontsize=ex.TEXT_PT, ha="left",
+                va="center" if k != 2 else "bottom")
+    edge = [f"{v:.0f}" for v in cuts]
+    ax.set_xticks(range(1, 5), [f"below {edge[0]}", f"{edge[0]}–{edge[1]}", f"{edge[1]}–{edge[2]}",
+                                f"above {edge[2]}"])
+    ax.tick_params(axis="x", which="both", top=False, length=0)
+    ax.minorticks_off()
+    ax.set(xlabel="PT, the pair's momentum across the beam (MeV/$c$): a quarter of the rows each",
+           ylabel=rf"fitted mass $\mu$ ({UNIT})", xlim=(lo, hi), ylim=(1864.0, 1865.3))
+    style.save(fig, "viz_p11_pt_quarters")
+
+
+# ---- slide 50 ---------------------------------------------------------------------
 
 def _corrected():
     """Two results as first published and as corrected: LHCb's R_K against
@@ -618,10 +706,12 @@ def _corrected():
            _same(0.041, "pub.rk2021_err_down")),
           ("2022", _same(0.949, "pub.rk2022"), _same(0.048, "pub.rk2022_err_up"),
            _same(0.047, "pub.rk2022_err_down"))]
-    # OPERA (slide 49): 60.7 ± 6.9 (stat) ± 7.4 (sys) ns; 6.5 ± 7.4 (stat) +8.3 −8.0 (sys) ns
-    first, final = _same(60.7, "pub.opera_early_ns"), _same(6.5, "pub.opera_final_ns")
-    e1 = math.hypot(6.9, 7.4)
-    up, down = math.hypot(7.4, 8.3), math.hypot(7.4, 8.0)
+    # OPERA: 60.7 ± 6.9 (stat) ± 7.4 (sys) ns; 6.5 ± 7.4 (stat) +8.3 −8.0 (sys) ns
+    first, final = num("pub.opera_early_ns"), num("pub.opera_final_ns")
+    e1 = math.hypot(num("pub.opera_early_stat"), num("pub.opera_early_sys"))
+    stat = num("pub.opera_final_stat")
+    up = math.hypot(stat, num("pub.opera_final_sys_up"))
+    down = math.hypot(stat, num("pub.opera_final_sys_down"))
     assert f"{e1:.1f} {up:.1f} {down:.1f}" == "10.1 11.1 10.9"
     opera = [("2011", first, e1, e1), ("2012", final, up, down)]
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 2.25))
@@ -749,7 +839,7 @@ def _stopping():
     ks = np.arange(20, 301, 10)
     z = np.array([d.count(m[:k])["z"] for k in ks])
     _same(np.column_stack([ks, z]), "stopping.path")
-    _same(int(ks[np.argmax(z >= 5)]), "stopping.first_ge5")
+    _same(int(ks[np.argmax(z >= 3)]), "stopping.first_ge3")
     fig, ax = plt.subplots(figsize=ex.WIDE)
     for level, name in ((3, "3: evidence"), (5, "5: observation")):
         ax.axhline(level, color=style.DIM, lw=1.1, ls="--", zorder=1)
@@ -757,14 +847,14 @@ def _stopping():
                 va="bottom")
     ax.plot(ks, z, "-", color=style.FG, lw=1.3, zorder=3)
     ax.plot(ks, z, "o", color=style.FG, ms=4.5, zorder=4)
-    for k, key, at in ((60, "first60.z", (-6, 9, "right")), (100, "first100.z", (4, -11, "left")),
+    for k, key, at in ((50, "first50.z", (-6, 9, "right")), (100, "first100.z", (4, -11, "left")),
                        (200, "first200.z", (-4, 10, "right"))):
         zk = _same(d.count(m[:k])["z"], key)
         ax.plot(k, zk, "o", ms=8, mfc=style.BG, mec=MARK, mew=1.8, zorder=5)
         ax.annotate(f"{k} rows: {zk:.1f}", xy=(k, zk), xytext=at[:2], textcoords="offset points",
                     color=MARK, fontsize=ex.TEXT_PT, ha=at[2], va="bottom" if at[1] > 0 else "top")
     ax.set(xlabel="rows read from the start of the file",
-           ylabel="significance $z$", xlim=(10, 306), ylim=(0, 8.2))
+           ylabel="significance $z$", xlim=(10, 306), ylim=(0, 5.9))
     ax.set_xticks(range(20, 301, 40))
     style.save(fig, "viz_p11_stopping")
 
@@ -776,6 +866,7 @@ FIGURES = {
     "viz_p11_sqrtn": _sqrtn,
     "viz_p11_regions": _regions,
     "viz_p11_bkg_only": _bkg_only,
+    "viz_p11_empty_window": _empty_window,
     "viz_p11_tail": _tail,
     "viz_p11_components_1": lambda: _components(0),
     "viz_p11_components_2": lambda: _components(1),
@@ -785,6 +876,7 @@ FIGURES = {
     "viz_p11_selections": _selections,
     "viz_p11_halves_1": lambda: _halves(1),
     "viz_p11_halves_2": lambda: _halves(2),
+    "viz_p11_pt_quarters": _pt_quarters,
     "viz_p11_corrected": _corrected,
     "viz_p11_two_gauss": _two_gauss,
     "viz_p11_groups20": _groups20,

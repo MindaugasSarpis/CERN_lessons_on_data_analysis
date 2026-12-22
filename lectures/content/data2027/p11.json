@@ -193,9 +193,16 @@
   "agrees": true
  },
  "first100.z": {
+  "value": 1.7099,
+  "unit": "",
+  "how": "N_sig / sqrt(N_bkg + its +- squared) = 16.2 / sqrt(40.8 + 7.0^2)",
+  "brief": "1.7",
+  "agrees": true
+ },
+ "first100.z_exact": {
   "value": 2.5362,
   "unit": "",
-  "how": "N_sig / sqrt(N_bkg)",
+  "how": "N_sig / sqrt(N_bkg), the background without a +-",
   "brief": "2.5",
   "agrees": true
  },
@@ -242,38 +249,52 @@
   "agrees": true
  },
  "first200.z": {
+  "value": 3.6879,
+  "unit": "",
+  "how": "46.8 / sqrt(73.2 + 9.4^2)",
+  "brief": "3.7",
+  "agrees": true
+ },
+ "first200.z_exact": {
   "value": 5.47,
   "unit": "",
-  "how": "",
+  "how": "46.8 / sqrt(73.2)",
   "brief": "5.5",
   "agrees": true
  },
  "first50.z": {
-  "value": 4.6586,
+  "value": 3.1408,
   "unit": "",
   "how": "z of the first 50 rows",
-  "brief": "4.7",
+  "brief": "3.1",
   "agrees": true
  },
  "first60.z": {
-  "value": 5.1854,
+  "value": 3.496,
   "unit": "",
   "how": "z of the first 60 rows",
-  "brief": "5.2",
+  "brief": "3.5",
   "agrees": true
  },
  "first70.z": {
-  "value": 3.2308,
+  "value": 2.1782,
   "unit": "",
   "how": "z of the first 70 rows",
-  "brief": "3.2",
+  "brief": "2.2",
   "agrees": true
  },
  "first150.z": {
-  "value": 5.0351,
+  "value": 3.3946,
   "unit": "",
   "how": "z of the first 150 rows",
-  "brief": "5.0",
+  "brief": "3.4",
+  "agrees": true
+ },
+ "first300.z": {
+  "value": 4.5943,
+  "unit": "",
+  "how": "z of the first 300 rows",
+  "brief": "4.6",
   "agrees": true
  },
  "first500.window": {
@@ -298,10 +319,10 @@
   "agrees": true
  },
  "first500.z": {
-  "value": 9.3455,
+  "value": 6.3007,
   "unit": "",
   "how": "",
-  "brief": "9.3",
+  "brief": "6.3",
   "agrees": true
  },
  "first1500.window": {
@@ -326,10 +347,10 @@
   "agrees": true
  },
  "first1500.z": {
-  "value": 14.8006,
+  "value": 9.9786,
   "unit": "",
   "how": "",
-  "brief": "14.8",
+  "brief": "10.0",
   "agrees": true
  },
  "all.window": {
@@ -368,6 +389,13 @@
   "agrees": true
  },
  "all.z": {
+  "value": 80.2103,
+  "unit": "",
+  "how": "21 735 / sqrt(33 377 + 200.1^2)",
+  "brief": "80",
+  "agrees": true
+ },
+ "all.z_exact": {
   "value": 118.971,
   "unit": "",
   "how": "21 735 / sqrt(33 376.8)",
@@ -416,11 +444,18 @@
   "brief": "10.3",
   "agrees": true
  },
- "first100.z_with_bkg_err": {
-  "value": 1.7099,
-  "unit": "",
-  "how": "16.2 / sqrt(40.8 + 7.0^2)",
-  "brief": "1.7",
+ "first100.sb_low_scaled": {
+  "value": 33.84,
+  "unit": "candidates",
+  "how": "1.2 x (34 - 5.8), as on the slide",
+  "brief": "33.8",
+  "agrees": true
+ },
+ "first100.sb_high_scaled": {
+  "value": 47.76,
+  "unit": "candidates",
+  "how": "1.2 x (34 + 5.8), as on the slide",
+  "brief": "47.8",
   "agrees": true
  },
  "first100.sqrt_bkg_plus_err": {
@@ -443,6 +478,16 @@
   "how": "norm.isf of that tail",
   "brief": "2.35",
   "agrees": true
+ },
+ "first100.binomial_tail": {
+  "value": 0.073529,
+  "unit": "",
+  "how": "P(57 or more of 91 | chance 48 / 88)"
+ },
+ "first100.binomial_z": {
+  "value": 1.45,
+  "unit": "",
+  "how": "norm.isf of that tail"
  },
  "first200.N_sig_err": {
   "value": 14.4167,
@@ -493,13 +538,6 @@
   "brief": "309",
   "agrees": false
  },
- "all.z_with_bkg_err": {
-  "value": 80.2103,
-  "unit": "",
-  "how": "21 735 / sqrt(33 377 + 200.1^2)",
-  "brief": "80",
-  "agrees": true
- },
  "D6.first100.window": {
   "value": 59,
   "unit": "rows",
@@ -515,10 +553,10 @@
   "agrees": true
  },
  "D6.first100.z": {
-  "value": 2.531,
+  "value": 1.6873,
   "unit": "",
   "how": "",
-  "brief": "2.5",
+  "brief": "1.7",
   "agrees": true
  },
  "D6.first200.window": {
@@ -536,10 +574,10 @@
   "agrees": true
  },
  "D6.first200.z": {
-  "value": 5.2393,
+  "value": 3.4928,
   "unit": "",
   "how": "",
-  "brief": "5.2",
+  "brief": "3.5",
   "agrees": true
  },
  "D6.first1500.window": {
@@ -557,10 +595,10 @@
   "agrees": true
  },
  "D6.first1500.z": {
-  "value": 14.466,
+  "value": 9.644,
   "unit": "",
   "how": "",
-  "brief": "14.5",
+  "brief": "9.6",
   "agrees": true
  },
  "D6.all.window": {
@@ -578,10 +616,10 @@
   "agrees": true
  },
  "D6.all.z": {
-  "value": 116.9658,
+  "value": 77.9772,
   "unit": "",
   "how": "",
-  "brief": "117",
+  "brief": "78",
   "agrees": true
  },
  "blocks100.n": {
@@ -592,38 +630,55 @@
   "agrees": true
  },
  "blocks100.z_median": {
-  "value": 3.9698,
+  "value": 2.6764,
   "unit": "",
   "how": "median z of the 915 blocks",
-  "brief": "4.0",
+  "brief": "2.7",
   "agrees": true
  },
  "blocks100.z_p16": {
-  "value": 2.0996,
+  "value": 1.4156,
   "unit": "",
   "how": "z: 16th percentile (the central 68%: two in three)",
-  "brief": "2.1",
+  "brief": "1.4",
   "agrees": true
  },
  "blocks100.z_p84": {
-  "value": 6.0512,
+  "value": 4.0797,
   "unit": "",
   "how": "z: 84th percentile",
-  "brief": "6.1",
+  "brief": "4.1",
   "agrees": true
  },
  "blocks100.z_ge3_pct": {
-  "value": 69.945,
+  "value": 38.579,
   "unit": "%",
   "how": "share of blocks with z >= 3",
-  "brief": "70",
+  "brief": "38.6",
   "agrees": true
  },
+ "blocks100.z_ge3": {
+  "value": 353,
+  "unit": "of 915",
+  "how": "blocks with z >= 3",
+  "brief": "353",
+  "agrees": true
+ },
+ "blocks100.z_min": {
+  "value": -0.8439,
+  "unit": "",
+  "how": ""
+ },
+ "blocks100.z_max": {
+  "value": 9.0579,
+  "unit": "",
+  "how": ""
+ },
  "blocks100.z_ge5_pct": {
-  "value": 31.475,
+  "value": 6.339,
   "unit": "%",
   "how": "share of blocks with z >= 5",
-  "brief": "31",
+  "brief": "6.3",
   "agrees": true
  },
  "blocks100.N_bkg_min": {
@@ -725,10 +780,10 @@
   "agrees": true
  },
  "block2.z": {
-  "value": 5.3759,
+  "value": 3.6244,
   "unit": "",
   "how": "",
-  "brief": "5.4",
+  "brief": "3.6",
   "agrees": true
  },
  "block3.window": {
@@ -753,10 +808,10 @@
   "agrees": true
  },
  "block3.z": {
-  "value": 4.0661,
+  "value": 2.7414,
   "unit": "",
   "how": "",
-  "brief": "4.1",
+  "brief": "2.7",
   "agrees": true
  },
  "block4.window": {
@@ -781,10 +836,10 @@
   "agrees": true
  },
  "block4.z": {
-  "value": 5.2445,
+  "value": 3.5358,
   "unit": "",
   "how": "",
-  "brief": "5.2",
+  "brief": "3.5",
   "agrees": true
  },
  "block5.window": {
@@ -809,10 +864,10 @@
   "agrees": true
  },
  "block5.z": {
-  "value": 3.9022,
+  "value": 2.6308,
   "unit": "",
   "how": "",
-  "brief": "3.9",
+  "brief": "2.6",
   "agrees": true
  },
  "block6.window": {
@@ -837,10 +892,10 @@
   "agrees": true
  },
  "block6.z": {
-  "value": 3.8333,
+  "value": 2.5844,
   "unit": "",
   "how": "",
-  "brief": "3.8",
+  "brief": "2.6",
   "agrees": true
  },
  "blocks100.sidebands_mean": {
@@ -879,14 +934,14 @@
   "agrees": true
  },
  "z_growth.product_rounded": {
-  "value": 115.44,
+  "value": 78.0,
   "unit": "",
-  "how": "14.8 x 7.8 as on the slide",
-  "brief": "116",
-  "agrees": false
+  "how": "10.0 x 7.8 as on the slide",
+  "brief": "78",
+  "agrees": true
  },
  "z_growth.product_exact": {
-  "value": 115.6489,
+  "value": 77.9705,
   "unit": "",
   "how": "z(1500) x sqrt(N/1500), unrounded"
  },
@@ -1036,6 +1091,193 @@
   "brief": "58",
   "agrees": true
  },
+ "empty.blocks": {
+  "value": 305,
+  "unit": "blocks",
+  "how": "rows // 300",
+  "brief": "305",
+  "agrees": true
+ },
+ "empty.window_mean": {
+  "value": 22.02,
+  "unit": "rows",
+  "how": "1899-1909 per block of 300"
+ },
+ "empty.sidebands_mean": {
+  "value": 21.597,
+  "unit": "rows",
+  "how": "1894-1899 and 1909-1914 per block"
+ },
+ "empty.exact_scatter": {
+  "value": 1.413,
+  "unit": "",
+  "how": "(n - N_bkg) / sqrt(N_bkg), ddof=1",
+  "brief": "1.41",
+  "agrees": true
+ },
+ "empty.exact_mean": {
+  "value": 0.199,
+  "unit": "",
+  "how": "(n - N_bkg) / sqrt(N_bkg)"
+ },
+ "empty.exact_above2": {
+  "value": 34,
+  "unit": "of 305",
+  "how": "(n - N_bkg) / sqrt(N_bkg)",
+  "brief": "34",
+  "agrees": true
+ },
+ "empty.exact_above3": {
+  "value": 10,
+  "unit": "of 305",
+  "how": "(n - N_bkg) / sqrt(N_bkg)",
+  "brief": "10",
+  "agrees": true
+ },
+ "empty.z_scatter": {
+  "value": 0.9991,
+  "unit": "",
+  "how": "(n - N_bkg) / sqrt(N_bkg + N_bkg), ddof=1",
+  "brief": "1.00",
+  "agrees": true
+ },
+ "empty.z_mean": {
+  "value": 0.1407,
+  "unit": "",
+  "how": "(n - N_bkg) / sqrt(N_bkg + N_bkg)"
+ },
+ "empty.z_above2": {
+  "value": 12,
+  "unit": "of 305",
+  "how": "(n - N_bkg) / sqrt(N_bkg + N_bkg)",
+  "brief": "12",
+  "agrees": true
+ },
+ "empty.z_above3": {
+  "value": 4,
+  "unit": "of 305",
+  "how": "(n - N_bkg) / sqrt(N_bkg + N_bkg)",
+  "brief": "4",
+  "agrees": true
+ },
+ "empty.z_ge3": {
+  "value": 4,
+  "unit": "of 305",
+  "how": "z >= 3",
+  "brief": "4",
+  "agrees": true
+ },
+ "empty.gauss_above2": {
+  "value": 6.939,
+  "unit": "of 305",
+  "how": "305 x norm.sf(2)",
+  "brief": "6.9",
+  "agrees": true
+ },
+ "empty.gauss_above3": {
+  "value": 0.412,
+  "unit": "of 305",
+  "how": "305 x norm.sf(3)",
+  "brief": "0.4",
+  "agrees": true
+ },
+ "empty.pass3_from_counts": {
+  "value": 0.00831,
+  "unit": "",
+  "how": "chance of z >= 3 with 22 expected and factor 1, from the counts' own distribution"
+ },
+ "empty.pass3_from_counts_of305": {
+  "value": 2.53,
+  "unit": "of 305",
+  "how": "305 x that chance"
+ },
+ "blocks100.pass3_from_counts": {
+  "value": 0.00649,
+  "unit": "",
+  "how": "the same with 36.4 expected and factor 1.2 (blocks of 100 rows)"
+ },
+ "swap.pass_bkg_measured": {
+  "value": 0.013115,
+  "unit": "",
+  "how": "4 of 305 windows with no D0",
+  "brief": "0.0131",
+  "agrees": true
+ },
+ "swap.pass_bkg_measured_err": {
+  "value": 0.00656,
+  "unit": "",
+  "how": "sqrt(4) / 305"
+ },
+ "swap.1in100.measured_bkg": {
+  "value": 1298.4,
+  "unit": "windows",
+  "how": "99000 x pass rate",
+  "brief": "1298",
+  "agrees": true
+ },
+ "swap.1in100.measured_share": {
+  "value": 0.7709,
+  "unit": "",
+  "how": "background only, of the windows with z >= 3",
+  "brief": "0.77",
+  "agrees": true
+ },
+ "swap.1in100.gauss_bkg": {
+  "value": 133.6,
+  "unit": "windows",
+  "how": "99000 x pass rate",
+  "brief": "134",
+  "agrees": true
+ },
+ "swap.1in100.gauss_share": {
+  "value": 0.2573,
+  "unit": "",
+  "how": "background only, of the windows with z >= 3",
+  "brief": "0.26",
+  "agrees": true
+ },
+ "swap.1in100.peaks": {
+  "value": 385.8,
+  "unit": "windows",
+  "how": "1000 x 353 / 915",
+  "brief": "386",
+  "agrees": true
+ },
+ "swap.1in1000.measured_bkg": {
+  "value": 1310.2,
+  "unit": "windows",
+  "how": "99900 x pass rate",
+  "brief": "1310",
+  "agrees": true
+ },
+ "swap.1in1000.measured_share": {
+  "value": 0.9714,
+  "unit": "",
+  "how": "background only, of the windows with z >= 3",
+  "brief": "0.97",
+  "agrees": true
+ },
+ "swap.1in1000.gauss_bkg": {
+  "value": 134.9,
+  "unit": "windows",
+  "how": "99900 x pass rate",
+  "brief": "135",
+  "agrees": true
+ },
+ "swap.1in1000.gauss_share": {
+  "value": 0.7776,
+  "unit": "",
+  "how": "background only, of the windows with z >= 3",
+  "brief": "0.78",
+  "agrees": true
+ },
+ "swap.1in1000.peaks": {
+  "value": 38.6,
+  "unit": "windows",
+  "how": "100 x 353 / 915",
+  "brief": "39",
+  "agrees": true
+ },
  "gauss.area_within_1": {
   "value": 0.68269,
   "unit": "",
@@ -1181,10 +1423,40 @@
   "brief": "161",
   "agrees": true
  },
- "tail.first100_exact_z": {
+ "tail.first100": {
+  "value": 0.04364,
+  "unit": "",
+  "how": "norm.sf(1.710), the unrounded z of the first 100 rows",
+  "brief": "0.044",
+  "agrees": true
+ },
+ "tail.first100_one_in": {
+  "value": 22.9,
+  "unit": "",
+  "how": "",
+  "brief": "23",
+  "agrees": true
+ },
+ "tail.first100_demo_z": {
+  "value": 1.7053,
+  "unit": "",
+  "how": "(57 - 40.8) / 9.5: GaussianAreas' mark",
+  "brief": "1.7",
+  "agrees": true
+ },
+ "tail.first100_demo": {
+  "value": 0.04407,
+  "unit": "",
+  "how": "its tail area",
+  "brief": "0.044",
+  "agrees": true
+ },
+ "tail.first100_bkg_exact": {
   "value": 0.005603,
   "unit": "",
-  "how": "norm.sf(2.536), the unrounded z of the first 100 rows"
+  "how": "norm.sf(2.536), the background without a +-",
+  "brief": "0.0056",
+  "agrees": true
  },
  "tail.ratio_3_to_5": {
   "value": 4709.2,
@@ -1207,11 +1479,11 @@
   "brief": "1.8e-9",
   "agrees": true
  },
- "quick23.z": {
-  "value": 3.0,
+ "quick.tail.z": {
+  "value": 2.0,
   "unit": "",
-  "how": "30 / sqrt(100)",
-  "brief": "3.0",
+  "how": "240 against 200 from sidebands of the same width: 40 / sqrt(200 + 200)",
+  "brief": "2.0",
   "agrees": true
  },
  "tail.z3.9_one_in": {
@@ -1227,6 +1499,46 @@
   "how": "1 / norm.sf(2.1)",
   "brief": "56",
   "agrees": true
+ },
+ "looks.atlas.local_one_in": {
+  "value": 20791.6,
+  "unit": "",
+  "how": "1 / norm.sf(3.9)"
+ },
+ "looks.atlas.global_one_in": {
+  "value": 55.98,
+  "unit": "",
+  "how": "1 / norm.sf(2.1)"
+ },
+ "looks.atlas.ratio": {
+  "value": 371.4,
+  "unit": "looks",
+  "how": "global tail / local tail"
+ },
+ "looks.atlas.exact": {
+  "value": 374.8,
+  "unit": "looks",
+  "how": "N in 1 - (1 - local)^N = global"
+ },
+ "looks.cms.local_one_in": {
+  "value": 2968.0,
+  "unit": "",
+  "how": "1 / norm.sf(3.4)"
+ },
+ "looks.cms.global_one_in": {
+  "value": 18.25,
+  "unit": "",
+  "how": "1 / norm.sf(1.6)"
+ },
+ "looks.cms.ratio": {
+  "value": 162.6,
+  "unit": "looks",
+  "how": "global tail / local tail"
+ },
+ "looks.cms.exact": {
+  "value": 167.2,
+  "unit": "looks",
+  "how": "N in 1 - (1 - local)^N = global"
  },
  "fit.bins": {
   "value": 45,
@@ -1780,18 +2092,23 @@
   "agrees": true
  },
  "scale.D": {
-  "value": 1723.704,
+  "value": 1596.96,
   "unit": "MeV",
-  "how": "(M^2 - m_K^2 - m_pi^2) / M, PDG 2026 masses",
-  "brief": "1724",
+  "how": "p*^2 (1/E_K + 1/E_pi), a D0 at rest: dm/de with the masses kept",
+  "brief": "1597",
   "agrees": true
  },
  "scale.pct": {
-  "value": 0.0213,
+  "value": 0.023,
   "unit": "%",
-  "how": "0.368 / 1724: momentum scale that moves the peak by 0.368",
-  "brief": "0.021",
+  "how": "0.368 / 1597: momentum scale that moves the peak by 0.368",
+  "brief": "0.023",
   "agrees": true
+ },
+ "scale.pct_in_flight": {
+  "value": 0.024,
+  "unit": "%",
+  "how": "the same for D0 of 50 GeV/c, averaged over the kaon's angle to the flight, |cos| <= 0.8"
  },
  "mc.bin_width_10": {
   "value": 68.7449,
@@ -2287,6 +2604,306 @@
   "brief": "218",
   "agrees": true
  },
+ "pt.median": {
+  "value": 3048.9258,
+  "unit": "MeV/c",
+  "how": "the middle value of PT",
+  "brief": "3048.9",
+  "agrees": true
+ },
+ "ptlow.rows": {
+  "value": 45791,
+  "unit": "rows",
+  "how": ""
+ },
+ "ptlow.N_sig": {
+  "value": 5699.2093,
+  "unit": "",
+  "how": "fit as fixed",
+  "brief": "5699",
+  "agrees": true
+ },
+ "ptlow.N_sig_err": {
+  "value": 186.3038,
+  "unit": "",
+  "how": "",
+  "brief": "186",
+  "agrees": true
+ },
+ "ptlow.mu": {
+  "value": 1864.8153,
+  "unit": "",
+  "how": "fit as fixed",
+  "brief": "1864.82",
+  "agrees": true
+ },
+ "ptlow.mu_err": {
+  "value": 0.2277,
+  "unit": "",
+  "how": "",
+  "brief": "0.23",
+  "agrees": true
+ },
+ "ptlow.sigma": {
+  "value": 7.4265,
+  "unit": "",
+  "how": "fit as fixed",
+  "brief": "7.43",
+  "agrees": true
+ },
+ "ptlow.sigma_err": {
+  "value": 0.2401,
+  "unit": "",
+  "how": "",
+  "brief": "0.24",
+  "agrees": true
+ },
+ "ptlow.chi2": {
+  "value": 46.146,
+  "unit": "",
+  "how": "for 40 degrees of freedom"
+ },
+ "ptlow.pulls_within2": {
+  "value": 43,
+  "unit": "of 45",
+  "how": "",
+  "brief": "43",
+  "agrees": true
+ },
+ "pthigh.rows": {
+  "value": 45792,
+  "unit": "rows",
+  "how": ""
+ },
+ "pthigh.N_sig": {
+  "value": 15327.2823,
+  "unit": "",
+  "how": "fit as fixed",
+  "brief": "15327",
+  "agrees": true
+ },
+ "pthigh.N_sig_err": {
+  "value": 200.3659,
+  "unit": "",
+  "how": "",
+  "brief": "200",
+  "agrees": true
+ },
+ "pthigh.mu": {
+  "value": 1864.3209,
+  "unit": "",
+  "how": "fit as fixed",
+  "brief": "1864.32",
+  "agrees": true
+ },
+ "pthigh.mu_err": {
+  "value": 0.0994,
+  "unit": "",
+  "how": "",
+  "brief": "0.10",
+  "agrees": true
+ },
+ "pthigh.sigma": {
+  "value": 7.7516,
+  "unit": "",
+  "how": "fit as fixed",
+  "brief": "7.75",
+  "agrees": true
+ },
+ "pthigh.sigma_err": {
+  "value": 0.0994,
+  "unit": "",
+  "how": "",
+  "brief": "0.10",
+  "agrees": true
+ },
+ "pthigh.chi2": {
+  "value": 52.654,
+  "unit": "",
+  "how": "for 40 degrees of freedom"
+ },
+ "pthigh.pulls_within2": {
+  "value": 43,
+  "unit": "of 45",
+  "how": "",
+  "brief": "43",
+  "agrees": true
+ },
+ "pthalves.dmu": {
+  "value": 0.4945,
+  "unit": "MeV/c^2",
+  "how": "low - high, unrounded fits"
+ },
+ "pthalves.dmu_err": {
+  "value": 0.2485,
+  "unit": "MeV/c^2",
+  "how": "the two +- in squares"
+ },
+ "pthalves.dmu_z": {
+  "value": 1.99,
+  "unit": "",
+  "how": "",
+  "brief": "2.0",
+  "agrees": true
+ },
+ "pthalves.dsigma": {
+  "value": -0.3251,
+  "unit": "MeV/c^2",
+  "how": "low - high, unrounded fits"
+ },
+ "pthalves.dsigma_err": {
+  "value": 0.2599,
+  "unit": "MeV/c^2",
+  "how": "the two +- in squares"
+ },
+ "pthalves.dsigma_z": {
+  "value": -1.251,
+  "unit": "",
+  "how": "",
+  "brief": "-1.3",
+  "agrees": true
+ },
+ "ptq.edges": {
+  "value": [
+   2723.3,
+   3048.9,
+   3676.5
+  ],
+  "unit": "MeV/c",
+  "how": "quarters of the 91 583 values of PT"
+ },
+ "ptq1.N_sig": {
+  "value": 2355.5,
+  "unit": "candidates",
+  "how": "fit as fixed"
+ },
+ "ptq1.rows": {
+  "value": 22896,
+  "unit": "rows",
+  "how": ""
+ },
+ "ptq1.mu": {
+  "value": 1864.6907,
+  "unit": "MeV/c^2",
+  "how": "fit as fixed",
+  "brief": "1864.69",
+  "agrees": true
+ },
+ "ptq1.mu_err": {
+  "value": 0.3613,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.36",
+  "agrees": true
+ },
+ "ptq2.N_sig": {
+  "value": 3333.1,
+  "unit": "candidates",
+  "how": "fit as fixed"
+ },
+ "ptq2.rows": {
+  "value": 22895,
+  "unit": "rows",
+  "how": ""
+ },
+ "ptq2.mu": {
+  "value": 1864.913,
+  "unit": "MeV/c^2",
+  "how": "fit as fixed",
+  "brief": "1864.91",
+  "agrees": true
+ },
+ "ptq2.mu_err": {
+  "value": 0.2877,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.29",
+  "agrees": true
+ },
+ "ptq3.N_sig": {
+  "value": 4868.8,
+  "unit": "candidates",
+  "how": "fit as fixed"
+ },
+ "ptq3.rows": {
+  "value": 22896,
+  "unit": "rows",
+  "how": ""
+ },
+ "ptq3.mu": {
+  "value": 1864.5886,
+  "unit": "MeV/c^2",
+  "how": "fit as fixed",
+  "brief": "1864.59",
+  "agrees": true
+ },
+ "ptq3.mu_err": {
+  "value": 0.1939,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.19",
+  "agrees": true
+ },
+ "ptq4.N_sig": {
+  "value": 10481.3,
+  "unit": "candidates",
+  "how": "fit as fixed"
+ },
+ "ptq4.rows": {
+  "value": 22896,
+  "unit": "rows",
+  "how": ""
+ },
+ "ptq4.mu": {
+  "value": 1864.2131,
+  "unit": "MeV/c^2",
+  "how": "fit as fixed",
+  "brief": "1864.21",
+  "agrees": true
+ },
+ "ptq4.mu_err": {
+  "value": 0.1111,
+  "unit": "MeV/c^2",
+  "how": "",
+  "brief": "0.11",
+  "agrees": true
+ },
+ "ptq4.below_wa": {
+  "value": 0.6269,
+  "unit": "MeV/c^2",
+  "how": "1864.84 - mu of the top quarter",
+  "brief": "0.63",
+  "agrees": true
+ },
+ "ptq4.z_wa": {
+  "value": 5.311,
+  "unit": "",
+  "how": "unrounded; 5.4 from 0.63, 0.11 and 0.04",
+  "brief": "5.3",
+  "agrees": true
+ },
+ "ptq.top_vs_rest_z": {
+  "value": 2.682,
+  "unit": "",
+  "how": "the top quarter against the other three",
+  "brief": "2.7",
+  "agrees": true
+ },
+ "ptq.mean": {
+  "value": 1864.3865,
+  "unit": "MeV/c^2",
+  "how": "weighted mean of the four masses"
+ },
+ "ptq.chi2": {
+  "value": 7.582,
+  "unit": "",
+  "how": "the four masses against that mean, 3 degrees of freedom"
+ },
+ "ptq.chi2_prob": {
+  "value": 0.0555,
+  "unit": "",
+  "how": "chi2.sf(that, 3)"
+ },
  "var.range_1830_1900.N_sig": {
   "value": 20653.16,
   "unit": "candidates",
@@ -2746,6 +3363,126 @@
   "brief": "70",
   "agrees": true
  },
+ "closure2w20000.sample1": {
+  "value": 19254.0,
+  "unit": "candidates",
+  "how": "two widths planted, sample 1, as fixed"
+ },
+ "closure2w20000.sample1_err": {
+  "value": 271.73,
+  "unit": "candidates",
+  "how": ""
+ },
+ "closure2w20000.sample2": {
+  "value": 19373.22,
+  "unit": "candidates",
+  "how": "two widths planted, sample 2, as fixed"
+ },
+ "closure2w20000.sample2_err": {
+  "value": 272.3,
+  "unit": "candidates",
+  "how": ""
+ },
+ "closure2w20000.sample3": {
+  "value": 19473.92,
+  "unit": "candidates",
+  "how": "two widths planted, sample 3, as fixed"
+ },
+ "closure2w20000.sample3_err": {
+  "value": 275.41,
+  "unit": "candidates",
+  "how": ""
+ },
+ "closure2w20000.mean200": {
+  "value": 19442.46,
+  "unit": "candidates",
+  "how": "mean of 200"
+ },
+ "closure2w20000.scatter200": {
+  "value": 275.55,
+  "unit": "candidates",
+  "how": "ddof=1"
+ },
+ "closure2w20000.mean200_err": {
+  "value": 19.48,
+  "unit": "candidates",
+  "how": "scatter / sqrt(200)"
+ },
+ "closure2w20000.within1": {
+  "value": 31,
+  "unit": "of 200",
+  "how": ""
+ },
+ "closure2w20000.within2": {
+  "value": 94,
+  "unit": "of 200",
+  "how": ""
+ },
+ "closure2w20000.kept": {
+  "value": 0.9721,
+  "unit": "",
+  "how": "mean found / planted"
+ },
+ "closure2w20000.low_pct": {
+  "value": 2.79,
+  "unit": "%",
+  "how": "too few",
+  "brief": "2.8",
+  "agrees": true
+ },
+ "closure2w20000.no_scatter": {
+  "value": 19448.02,
+  "unit": "candidates",
+  "how": "the fit of the expected counts themselves",
+  "brief": "19448",
+  "agrees": true
+ },
+ "closure2w20000.no_scatter_err": {
+  "value": 273.25,
+  "unit": "candidates",
+  "how": "",
+  "brief": "273",
+  "agrees": true
+ },
+ "closure2w20000.gaussonly.mean200": {
+  "value": 98834.8,
+  "unit": "candidates",
+  "how": "Gaussian only"
+ },
+ "closure2w20000.gaussonly.sample1": {
+  "value": 98472.9,
+  "unit": "candidates",
+  "how": "Gaussian only"
+ },
+ "corrected.N_sig": {
+  "value": 21594.8,
+  "unit": "candidates",
+  "how": "20 993 / (mean found / 20 000)"
+ },
+ "corrected.shift": {
+  "value": 602.0,
+  "unit": "candidates",
+  "how": "corrected - 20 993"
+ },
+ "corrected.left": {
+  "value": 140.4,
+  "unit": "candidates",
+  "how": "21 735 - corrected"
+ },
+ "corrected.no_scatter": {
+  "value": 21588.6,
+  "unit": "candidates",
+  "how": "the same with 19 448",
+  "brief": "21589",
+  "agrees": true
+ },
+ "count.kept_pct": {
+  "value": 99.37,
+  "unit": "%",
+  "how": "two widths: the share of the peak that count and subtract finds",
+  "brief": "99.4",
+  "agrees": true
+ },
  "pair.p_star": {
   "value": 861.059,
   "unit": "MeV/c",
@@ -2855,129 +3592,129 @@
   "value": [
    [
     20,
-    0.775
+    0.522
    ],
    [
     30,
-    2.021
+    1.362
    ],
    [
     40,
-    3.32
+    2.239
    ],
    [
     50,
-    4.659
+    3.141
    ],
    [
     60,
-    5.185
+    3.496
    ],
    [
     70,
-    3.231
+    2.178
    ],
    [
     80,
-    3.95
+    2.663
    ],
    [
     90,
-    3.795
+    2.558
    ],
    [
     100,
-    2.536
+    1.71
    ],
    [
     110,
-    2.941
+    1.983
    ],
    [
     120,
-    3.537
+    2.385
    ],
    [
     130,
-    4.474
+    3.017
    ],
    [
     140,
-    4.51
+    3.041
    ],
    [
     150,
-    5.035
+    3.395
    ],
    [
     160,
-    4.721
+    3.183
    ],
    [
     170,
-    4.249
+    2.864
    ],
    [
     180,
-    4.425
+    2.984
    ],
    [
     190,
-    5.015
+    3.381
    ],
    [
     200,
-    5.47
+    3.688
    ],
    [
     210,
-    5.146
+    3.47
    ],
    [
     220,
-    5.69
+    3.836
    ],
    [
     230,
-    6.396
+    4.312
    ],
    [
     240,
-    6.52
+    4.395
    ],
    [
     250,
-    6.2
+    4.18
    ],
    [
     260,
-    6.594
+    4.445
    ],
    [
     270,
-    6.714
+    4.527
    ],
    [
     280,
-    6.733
+    4.539
    ],
    [
     290,
-    6.201
+    4.181
    ],
    [
     300,
-    6.814
+    4.594
    ]
   ],
   "unit": "",
   "how": "z of the first k rows, k = 20, 30, ..., 300"
  },
- "stopping.first_ge5": {
-  "value": 60,
+ "stopping.first_ge3": {
+  "value": 50,
   "unit": "rows",
-  "how": "first k with z >= 5",
-  "brief": "60",
+  "how": "first k with z >= 3",
+  "brief": "50",
   "agrees": true
  },
  "sem.sb_bins": {
@@ -3464,12 +4201,61 @@
   "source": "https://arxiv.org/abs/2212.09153",
   "quote": "the statistical component of the difference ... a Gaussian distribution of width 0.033"
  },
+ "pub.opera_early_stat": {
+  "value": 6.9,
+  "unit": "ns",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/1109.4897v1",
+  "quote": "abstract of version 1 (22 Sep 2011): (60.7 \\pm 6.9 (stat.) \\pm 7.4 (sys.)) ns"
+ },
+ "pub.opera_early_sys": {
+  "value": 7.4,
+  "unit": "ns",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/1109.4897v1",
+  "quote": "same line"
+ },
  "pub.opera_final_ns": {
   "value": 6.5,
   "unit": "ns",
   "how": "published, opened 22 Dec 2026",
   "source": "https://arxiv.org/abs/1109.4897v4",
-  "quote": "(6.5 +/- 7.4(stat.)(+8.3 -8.0 sys.)) ns, JHEP10(2012)093"
+  "quote": "abstract of version 4 (12 Jul 2012): (6.5 +/- 7.4(stat.)((+8.3)(-8.0)sys.))ns; the version published as JHEP 10 (2012) 093"
+ },
+ "pub.opera_final_stat": {
+  "value": 7.4,
+  "unit": "ns",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/1109.4897v4",
+  "quote": "same line"
+ },
+ "pub.opera_final_sys_up": {
+  "value": 8.3,
+  "unit": "ns",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/1109.4897v4",
+  "quote": "same line"
+ },
+ "pub.opera_final_sys_down": {
+  "value": 8.0,
+  "unit": "ns",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/1109.4897v4",
+  "quote": "same line"
+ },
+ "pub.lhcb_scale_pct": {
+  "value": 0.03,
+  "unit": "%",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/1304.6865",
+  "quote": "The largest value of |alpha| found in these studies is 0.03% ... Conservatively, this is taken as the uncertainty on the calibrated momentum scale. JHEP 06 (2013) 065; the scale is calibrated with B+ -> J/psi K+ and J/psi -> mu+ mu-"
+ },
+ "pub.lhcb_d0_mass_2013": {
+  "value": 1864.75,
+  "unit": "MeV",
+  "how": "published, opened 22 Dec 2026",
+  "source": "https://arxiv.org/abs/1304.6865",
+  "quote": "M(D0) = 1864.75 +- 0.15 (stat) +- 0.11 (syst) MeV/c^2, from D0 -> K+ K- K- pi+"
  },
  "rk.diff": {
   "value": 0.103,
