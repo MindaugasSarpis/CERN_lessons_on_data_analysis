@@ -123,12 +123,13 @@ Details: `docs/authoring.md#slidev-gotchas`. Slidev's own docs: the skill `.agen
 
 ## Deployment
 
+- **Two editions since 23 Dec 2026** (`docs/site-editions.md`): 2026 (`/`, its decks, `/all/`, `/workbook/`, `/ataskaita/`) is the release asset `edition-2026.tar.gz` (tag `edition-2026`, SHA-256 in `scripts/archive-2026.sha256`), never rebuilt from the tree; 2027 is built under `/2027/` (all 14 decks live, `/2027/workbook/`); `/ff2026/` from its pin. The deploy build is `node scripts/build-site.mjs`; its checks (`scripts/check-site.mjs`): every 2026 address of `scripts/addresses-2026.json` with title and anchors, the archive's bytes, nothing new outside `/2027/` and `/ff2026/`, ≤ 0.9 GB unpacked. After a deploy: `node scripts/check-site.mjs <site-url>`. `build-all.mjs` deletes from each deck the figures it does not name (`scripts/prune-figures.mjs`).
 - `.github/workflows/qa.yml`: every push to `main` (and PRs) runs both gates; on `main`, a green run builds and deploys to GitHub Pages (~8 min); a red one deploys nothing. `git push origin main` is the deploy; `gh workflow run qa.yml --ref main` redeploys. Unfinished edits to a live deck go on a PR branch; drafts are safe to push. `ff2026`, `bs2026` are frozen.
 - **Drafts are gated too**: while a draft on `main` fails a gate, ship a finished deck from a worktree: `git worktree add <dir> -b deploy-x origin/main`, copy its files, commit, `git push origin deploy-x:main`, then rebase `main` on it.
 
 ## Releasing lectures during the semester
 
-`pnpm week <N> --dry-run`, then `pnpm week <N>` (runs `pnpm release <N>`: 01–N live, the rest draft; rewrites the workbook's "This week"), `pnpm qa --only <slug>`, commit on `main`, push, `pnpm week <N> --verify`: deployed = green run + 200 from the pages. Drafts stay gated in CI and `pnpm dev <NN>` serves them; `pnpm build --include-drafts` previews everything.
+2027: every lecture is live under `/2027/` from the start; `pnpm week` stops (it releases the archived 2026 weeks). In 2026: `pnpm week <N> --dry-run`, then `pnpm week <N>` (runs `pnpm release <N>`: 01–N live, the rest draft; rewrites the workbook's "This week"), `pnpm qa --only <slug>`, commit on `main`, push, `pnpm week <N> --verify`: deployed = green run + 200 from the pages. Drafts stay gated in CI and `pnpm dev <NN>` serves them; `pnpm build --include-drafts` previews everything.
 
 ## Adding / removing a lecture
 
