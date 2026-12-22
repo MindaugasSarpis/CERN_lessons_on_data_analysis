@@ -3787,6 +3787,62 @@
   "brief": "308",
   "agrees": true
  },
+ "machine.run1_rows": {
+  "value": 88854,
+  "unit": "candidates",
+  "how": "M from 1816 to 1912 MeV/c^2, the range of run 1",
+  "brief": "88854",
+  "agrees": true
+ },
+ "machine.run2_rows": {
+  "value": 89482,
+  "unit": "candidates",
+  "how": "M from 1815 to 1912 MeV/c^2, the range of run 2",
+  "brief": "89482",
+  "agrees": true
+ },
+ "machine.run3_rows": {
+  "value": 90748,
+  "unit": "candidates",
+  "how": "M from 1815 to 1914 MeV/c^2, the range of run 3",
+  "brief": "90748",
+  "agrees": true
+ },
+ "machine.run3_N_sig": {
+  "value": 21282.0,
+  "unit": "candidates",
+  "how": "run 3's range and shapes, least squares on 99 bins of 1 MeV/c^2; the brief value: the run's own",
+  "brief": "21282",
+  "agrees": true
+ },
+ "machine.run3_N_sig_err": {
+  "value": 269.0,
+  "unit": "candidates",
+  "how": "run 3's range and shapes, least squares on 99 bins of 1 MeV/c^2; the brief value: the run's own",
+  "brief": "269",
+  "agrees": true
+ },
+ "machine.run3_mu": {
+  "value": 1864.467,
+  "unit": "MeV/c^2",
+  "how": "run 3's range and shapes, least squares on 99 bins of 1 MeV/c^2; the brief value: the run's own",
+  "brief": "1864.47",
+  "agrees": true
+ },
+ "machine.run3_sigma": {
+  "value": 7.706,
+  "unit": "MeV/c^2",
+  "how": "run 3's range and shapes, least squares on 99 bins of 1 MeV/c^2; the brief value: the run's own",
+  "brief": "7.71",
+  "agrees": true
+ },
+ "machine.run3_chi2": {
+  "value": 136.59,
+  "unit": "",
+  "how": "run 3's range and shapes, least squares on 99 bins of 1 MeV/c^2; the brief value: the run's own; 94 degrees of freedom",
+  "brief": "136.6",
+  "agrees": true
+ },
  "jpsi.file_bytes": {
   "value": 13935840,
   "unit": "bytes",

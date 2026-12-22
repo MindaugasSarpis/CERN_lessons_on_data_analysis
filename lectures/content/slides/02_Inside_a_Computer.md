@@ -973,7 +973,9 @@ hideInToc: true
 
 # The Memory of the List, Added Up from Its **Parts**
 
-<MachineCheck part="check" check="The machine's number rebuilt from its parts: the same 2 998 976 bytes?">
+<MachineCheck part="check"
+  verify="2 998 976 bytes, added up again from their parts"
+  validate="list or array: 32.7 bytes a mass, or 8">
 
 <FormulaSteps steps="
   \text{addresses} = 91\,583 \times 8 = 732\,664 \; \text{bytes}
@@ -989,7 +991,7 @@ hideInToc: true
 
 <!--
 **Do:** after the first step: the hand's number, 732 664, is the addresses alone; the numbers themselves come on top.
-**Say:** the machine was right: the hand counted 8 bytes a mass, which is an array. In a list each mass costs 8 bytes of address and 24 of object, 32 bytes; the rest is spare room.
+**Say:** the machine was right: the hand counted 8 bytes a mass, which is an array. In a list each mass costs 8 bytes of address and 24 of object, 32 bytes; the rest is spare room. The hand's 732 664 passes verification, the product is right; it fails validation if the masses stand in a list, Python's ordinary container.
 **If asked:** the spare room is what the list measures, 800 984 bytes, minus its addresses; 56 bytes of it are the list's own header. A list built one item at a time keeps places for the next items.
 (~2.5 min)
 -->

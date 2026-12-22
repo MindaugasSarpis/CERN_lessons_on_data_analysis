@@ -54,6 +54,7 @@ nav:
   - Setup: setup.md
   - Glossary: glossary.md
   - Symbols: symbols.md
+  - Course map of the checks: checks.md
   - Lecture notes:
       - 01 Information and Data: lectures/lecture_1.md
       - 02 Inside a Computer: lectures/lecture_2.md

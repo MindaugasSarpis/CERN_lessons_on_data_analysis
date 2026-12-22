@@ -933,7 +933,9 @@ hideInToc: true
 
 # The Check: the Slope, Its Start Year, Its **±**
 
-<MachineCheck part="check" check="The same years by hand: the same slope? Its start year: named? Its ±: given, and from what? The misses: scattered, or many years in a row on one side?">
+<MachineCheck part="check"
+  verify="the same years by hand: +0.054 °C per decade again"
+  validate="the start year; a ± of one standard error or two; a straight line, with 12 years in a row above it">
 
 | Start | Years | By hand (°C per decade) | Most years in a row on one side | The machine |
 |--|--|--|--|--|
@@ -1377,7 +1379,7 @@ hideInToc: true
 
 # A Known **Answer**
 
-The same fit on data whose slope is known: 1.5.
+Verification: the same fit on data whose slope is known, 1.5.
 
 <!--
 (~0.5 min)

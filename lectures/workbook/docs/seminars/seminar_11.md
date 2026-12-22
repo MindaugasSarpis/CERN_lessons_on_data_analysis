@@ -161,7 +161,8 @@ Snakemake runs an analysis written as rules: each rule names its input files, it
 
 7. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**): the log of what a chat tool did for you and how you checked
-   it, three lines per check: the prediction, the check, its number.
+   it, one entry of four lines per result, which begin `- Tool:`,
+   `- Predicted:`, `- Verified:`, `- Validated:`.
 
 **Check:** `(analysis)` at the start of the prompt, `9.27.2` and `14.1.2` printed (the last numbers may be higher), and `- bioconda` in `environment.yml`.
 
@@ -776,19 +777,29 @@ prediction, the checks and the answer in your own words.
    `snakemake -c 4` writes a fit per station and per period, and a table
    of the two slopes of each station and their difference with its ±.
 3. **Check the machine's work** (12 min).
-    - By hand, for Vilnius: the difference of its two slopes and the ± of
-      the difference, from the two fit files.
-    - One test with a known answer for the new step, seen to fail once
-      (break the code, run, put it back).
-    - `rm -r results`, then `snakemake -c 4`: the same table?
-    - A `.gitignore` with `data/`, `results/`, `.snakemake/` and
-      `__pycache__/`; a commit; `git clone . ../check`; in it,
-      `snakemake -c 4`: the same number for Vilnius?
+    - **Verify**, the result against its specification:
+        - By hand, for Vilnius: the difference of its two slopes and the ±
+          of the difference, from the two fit files.
+        - One test with a known answer for the new step, seen to fail once
+          (break the code, run, put it back).
+        - `rm -r results`, then `snakemake -c 4`: the same table?
+        - A `.gitignore` with `data/`, `results/`, `.snakemake/` and
+          `__pycache__/`; a commit; `git clone . ../check`; in it,
+          `snakemake -c 4`: the same number for Vilnius?
+    - **Validate**, the specification against the question:
+      read off your table: does the difference have the sign you predicted,
+      for Vilnius and for the other five stations?
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in** (8 min): the `Snakefile` with `scripts/`, the pinned
    `environment.yml`, one result line (the Vilnius difference with its ±),
-   and three lines added to `AI_USE.md`: the prediction, the check (the
-   fresh clone rebuilt by `snakemake -c 4`), its number (the Vilnius
-   difference it printed, equal to the one by hand).
+   and the entry in `AI_USE.md`. Its line `Verified:` names the fresh clone
+   rebuilt by `snakemake -c 4` and the Vilnius difference it printed, equal
+   to the one by hand.
 
 ??? tip "Hint 1: the years as a wildcard"
     Write the period into the file name, `"results/{station}_{period}_fit.csv"`,

@@ -1162,13 +1162,15 @@ hideInToc: true
 
 # The Machine's ± Checked on the Five **Blocks**
 
-<MachineCheck part="check" check="The arithmetic agrees. Check what the blocks are, and that the reference is on the file's scale: in air, not in vacuum.">
+<MachineCheck part="check"
+  verify="299 852.4 ± 7.9 km/s again by hand"
+  validate="the runs as independent: 34.4 against 17.7; what a block is; the reference, in air">
 
 | | By hand | The machine, three chats |
 |--|--|--|
 | ± from the 100 runs | 7.9 km/s | 7.9 (8) |
 | the five block means | scatter 34.4 against 17.7; ± 15.4 | the same; ± 15.4 |
-| the blocks are | 20 runs in a row, drawn in 1977 | "5 experiments" |
+| the blocks are | 20 runs in a row, drawn in 1977 | “5 experiments” |
 | compared with | light in air: 299 700.5 to 299 734.5 | 299 792.458, in vacuum |
 | distance | 118 to 152 km/s: at least 14.9 or 7.7 standard errors | 60 km/s: 7.6 or about 4 |
 

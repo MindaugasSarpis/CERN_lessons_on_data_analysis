@@ -820,7 +820,9 @@ class: fill
 
 # What the Column `Weight` **Holds**
 
-<MachineCheck part="check" check="The baseline beside the number; the columns used; each left out in turn; the prompt asked five times.">
+<MachineCheck part="check"
+  verify="the prompt asked five times: 84.1 to 84.2% each time"
+  validate="the baseline on the same rows; only columns a recorded collision has; which rows chose the cut">
 
 <div class="table-compact">
 
@@ -1561,9 +1563,9 @@ class: fill
 
 | Check log | |
 |--|--|
-| prediction | without `Weight`, no single cut far above 70% |
-| check | each of the 31 columns left out in turn |
-| number | without `Weight`: 69.7%; without any other column: 100% |
+| predicted | without `Weight`, no single cut far above 70% |
+| verified | the cut on `Weight` counted again: 100 000 of 100 000 test rows |
+| validated | each of the 31 columns left out in turn: without `Weight` 69.7%; a recorded collision has no `Weight` |
 
 </div>
 
@@ -1571,7 +1573,7 @@ class: fill
 
 <!--
 **Say:** every bar is a rule built today, on the same 100 000 test rows: 66.0, 69.7, 72.3, 71.7, 75.1, 95.1, 100.0%. The rule at 100% is one cut, on `Weight`, a column no recorded collision has. How to tell: the baseline, each column left out in turn, the prompt asked five times.
-**Say:** in your talk, each number comes with the check you made on it; that is the three lines of this log.
+**Say:** in your talk, each number comes with an entry like this one: the tool, and the three lines of this log.
 (~2 min)
 -->
 

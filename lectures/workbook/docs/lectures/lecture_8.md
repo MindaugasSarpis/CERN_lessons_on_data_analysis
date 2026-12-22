@@ -313,6 +313,11 @@ this ratio written with χ², a sum that the lecture on fitting explains.
 
 ### The machine check (slides 37 and 45)
 
+By kind ([Course map of the checks](../checks.md)): verification, the
+mean and ± 7.9 km/s again by hand; validation, whether 100 runs count as
+100 independent values (the blocks say no: ± 15), what a block is, and a
+reference on the file's own scale, in air.
+
 The question as a student types it: "Here is `morley.csv`, Michelson's
 measurements of the speed of light. What is the speed of light from these
 100 measurements, with its uncertainty?", with `morley.csv` attached. Run

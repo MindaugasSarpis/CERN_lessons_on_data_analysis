@@ -212,6 +212,16 @@ statistical, the systematic part unknown.
 
 ### The machine check (slides 36–37)
 
+By kind ([Course map of the checks](../checks.md)): verification, one
+machine's fit done a second way on its own range and shapes (run 3, a χ²
+fit on 1 MeV/c² bins: 21 282 candidates against 21 281) and the closure
+test (20 001 for 20 000, slide 51); validation, the range, the
+background's shape, χ², the world average, the cross-checks and the second
+analysis. The mass by hand, 1864.47 against the machines' 1864.46 to
+1864.47 MeV/c², is validation too: the hand took another range and other
+shapes. The masses agree whatever shape was chosen; the yields part by the
+shape given to the peak's foot.
+
 The question as a student types it, with the file attached: "Fit the D0
 mass peak in D0_KPi.csv." Run on 22 December 2026 in three new chats of an
 assistant that runs Python, with the file in its working folder. All three
@@ -235,6 +245,12 @@ is signal: run 2's second Gaussian grew to the limit its own code had set
 and took background in. Run 3's χ² of 136.6 for 94 has a chance of 0.3%;
 its largest pull, −4.3, sits in the first bin, at the file's edge. Each
 answer named the 0.4 MeV/c² below the world average; none checked it.
+
+Done again for this page: the candidates in each run's range, counted in
+the file, are 88 854, 89 482 and 90 748, as the runs say. Run 3's range
+and shapes, fitted by least squares on 99 bins of 1 MeV/c², give
+21 282 ± 269 candidates, μ = 1864.47 ± 0.10 MeV/c² and χ² = 136.6 for 94,
+its own numbers.
 
 The same question as a specification: "`D0_KPi.csv`: 91 583 rows; `M` is
 the mass of a K⁻π⁺ pair in MeV/c². The selection kept about 1815–1915; two
@@ -320,6 +336,17 @@ The three answers in full, as the machines wrote them:
     - The mass mean 1864.47 MeV sits about 0.4 MeV below the PDG D0 mass (1864.84 MeV). I did not investigate a calibration offset.
 
 ### How a Collaboration Checks a Result (slides 38–54)
+
+| How a collaboration checks | Slides | Kind | Here |
+|--|--|--|--|
+| closure test, a peak of one width | 51 | verification: a known answer | 20 001 found for 20 000 planted; 139 of 200 within one ± |
+| closure test, a peak of two widths | 51–52 | validation of the model, on simulated data | 19 442 found: 2.8% too few |
+| cross-check: the rows in halves | 46–48 | validation | by row order 0.2 and 0.4 standard errors apart; by `PT` the masses 2.0 standard errors apart |
+| cross-check: range, bin width, shapes | 49 | validation | the yields span 1685: ± 900 (method) |
+| the world average | 37, 48 | validation: a reference | 3.5 standard errors below; open |
+| independent analysis: count and subtract | 53 | validation: another method on the same rows | 21 735 ± 308 against 20 993 ± 276 |
+| the looks counted | 39–42 | validation of what a significance of 3 means | some bin of 45 above 3: 0.059 |
+| blinding | 44 | fixes the specification and the pass marks first | this file was not blinded |
 
 The look-elsewhere effect. Histograms drawn from the fitted line with no
 peak at all, 45 bins each, show a bin two roots high in 60 of 100 draws

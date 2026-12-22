@@ -977,7 +977,9 @@ hideInToc: true
 
 # Four Checks of the Machine's **Script**
 
-<MachineCheck part="check" check="Rows read: all? Months in each decade: 120? One year by hand: the same mean?">
+<MachineCheck part="check"
+  verify="825 rows read; the mean of 1959 by hand, 315.98 ppm"
+  validate="a decade is 120 months: the first holds 22 in two chats, the last 83 in all three">
 
 | Check | By hand | Chat 1 | Chat 2 | Chat 3 |
 |--|--|--|--|--|
@@ -992,7 +994,7 @@ hideInToc: true
 
 <!--
 **Say:** count the rows first; then the months in each group; then one year by hand, from twelve numbers of the file.
-**Ask:** which of the three checks fails? The months per group: 22 and 83, not 120.
+**Ask:** which of the checks fails? The months per group: 22 and 83, not 120.
 **Say:** chat 2 also printed the hand numbers, 8.64 and 26.34, as a side check; it led with the fitted lines.
 (~3 min)
 -->

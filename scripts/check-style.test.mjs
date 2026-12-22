@@ -92,6 +92,13 @@ expect('a machine check in the last part', 'machine-check', 'fail', (d) => {
   const [mc] = d.splice(10, 1);
   d.splice(12, 0, mc);
 });
+const checkSlide = (attrs) => (d) => { d.splice(11, 0, { body: `# The Check of the **Slope**\n\n<MachineCheck part="check"${attrs}>\n\n| Start | By hand |\n|--|--|\n| 1991 | +0.55 |\n\n</MachineCheck>\n\n${note()}` }); };
+expect('a machine check with both lines, one per row', null, null, checkSlide('\n  verify="the same years by hand: slope > 0 again"\n  validate="the start year"'));
+expect('a machine check with verify only', 'machine-check', 'fail', checkSlide(' verify="the same years by hand"'));
+expect('a machine check with an empty validate', 'machine-check', 'fail', checkSlide(' verify="the same years by hand" validate=""'));
+expect('a machine check in the 2026 form', 'machine-check', 'fail', checkSlide(' check="The same years by hand: the same slope"'));
+expect('the 2026 form in a 2026 deck', null, null, checkSlide(' check="The same years by hand: the same slope"'));
+cases.at(-1).opts = { edition2027: false };
 expect('no machine check', 'machine-check', 'warn', (d) => { d.splice(10, 1); });
 expect('more new symbols than the budget', 'symbol-budget', 'warn', body(13, (b) => b.replace('$\\hat{a}', '$h, \\chi^2$, $\\hat{a}')));
 cases.at(-1).opts = { notation: { ...notation, budget: { P9: 8 } } };

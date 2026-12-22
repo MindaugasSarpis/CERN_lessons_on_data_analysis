@@ -1011,6 +1011,8 @@ def main():
     add("sem.yield_above_line_err", r(math.sqrt(allc["nw"] + pred_err ** 2), 2), "candidates",
         "sqrt(55 112 + 200^2)", "308")
 
+    machine_check(m)
+
     # Seminar problem: CMS dimuon events, record 545
     jpsi(datasets)
 
@@ -1097,6 +1099,26 @@ def _np(o):
     if isinstance(o, np.ndarray):
         return o.tolist()
     raise TypeError(type(o))
+
+
+def machine_check(m):
+    """The machine check done again from the file: the rows in each run's range,
+    and run 3's own range and shapes (one Gaussian on an exponential, 1815-1914)
+    fitted by least squares on 1 MeV/c^2 bins, as its answer says it did."""
+    for run, lo, hi, said in ((1, 1816, 1912, 88854), (2, 1815, 1912, 89482), (3, 1815, 1914, 90748)):
+        add(f"machine.run{run}_rows", int(inside(m, lo, hi).sum()), "candidates",
+            f"M from {lo} to {hi} MeV/c^2, the range of run {run}", str(said))
+    x, n = hist(m, 1815.0, 1914.0, 1.0)
+    f = lambda x, N, mu, s, b, k: gauss_line(x, N, mu, s, 0.0, 0.0, 1.0) + b * np.exp(k * (x - REF))
+    err = np.sqrt(n)
+    p, c = curve_fit(f, x, n, p0=[21000.0, REF, 7.7, 700.0, 0.0], sigma=err, absolute_sigma=True)
+    e = np.sqrt(np.diag(c))
+    how = "run 3's range and shapes, least squares on 99 bins of 1 MeV/c^2; the brief value: the run's own"
+    add("machine.run3_N_sig", r(p[0], 1), "candidates", how, "21282")
+    add("machine.run3_N_sig_err", r(e[0], 1), "candidates", how, "269")
+    add("machine.run3_mu", r(p[1], 3), "MeV/c^2", how, "1864.47")
+    add("machine.run3_sigma", r(p[2], 3), "MeV/c^2", how, "7.71")
+    add("machine.run3_chi2", r((((n - f(x, *p)) / err) ** 2).sum(), 2), "", f"{how}; {len(x) - 5} degrees of freedom", "136.6")
 
 
 def jpsi(datasets):

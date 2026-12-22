@@ -468,18 +468,27 @@ Work in pairs; any tools, an LLM too; the answer comes from the shell.
 2. **Solve.** The first and the last hour without a line; the two lines on
    either side of the silence; its length.
 3. **Check the machine's work.**
-    - By hand: 31 × 24 = 744 hours. How many rows does the tally by day
-      and hour have, and how many are missing?
-    - The two lines: print them by their line numbers and read their times.
-    - The counts of the tally added, against `wc -l`.
-    - After solving: the archive's page describes this silence in one
-      sentence. Compare.
+    - **Verify**, the result against its specification:
+        - By hand: 31 × 24 = 744 hours. How many rows does the tally by day
+          and hour have, and how many are missing?
+        - The two lines: print them by their line numbers and read their
+          times.
+        - The counts of the tally added, against `wc -l`.
+    - **Validate**, the specification against the question:
+      do hours without a line mean a silent server? After solving, compare
+      with the one sentence on the archive's page about this silence.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in**, in today's folder:
     - `rebuild.sh`, from the address to the answer, which it prints;
     - one result line, the two times and the number of hours without a
       line, on the board;
-    - in `AI_USE.md` (a new file, in the form of Seminar 1), the check log
-      in three lines: the prediction, the check, its number.
+    - `AI_USE.md`, a new file, with the entry of step 3: four lines, which
+      begin `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
     No `environment.yml`: nothing is installed today.
 

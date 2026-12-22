@@ -775,7 +775,7 @@ hideInToc: true
   date="22 December 2026"
   ran="yes, all three"
   hand="the loop: 0.63 ms for 91 583 additions"
-  machine="all three: the sum on a pool of processes takes longer than the loop, 22 to 100 ms where it was timed alone; 93–95% of the run is reading the file"
+  machine="all three: the sum on a pool of processes takes longer than the loop, 22 to 100 ms where it was timed alone; 93–96% of the run is reading the file"
 />
 
 <!--
@@ -791,7 +791,9 @@ class: fill
 
 # The Sum of PT Timed Four Ways on One **Machine**
 
-<MachineCheck part="check" check="One process and four, both timed on one machine, the smallest of five; the two sums compared.">
+<MachineCheck part="check"
+  verify="one process and four, timed on one machine, the smallest of five; the two sums agree to three decimals"
+  validate="whether the sum is the slow part: reading the file takes 93–96% of the run">
 
 <img class="fig fig-fill" src="/figures/viz_p13_three_ways.svg">
 

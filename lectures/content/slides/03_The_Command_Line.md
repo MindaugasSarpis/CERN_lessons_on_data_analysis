@@ -1375,21 +1375,23 @@ hideInToc: true
 
 # The Check: Rows, Lines Read, the **Clock**
 
-<MachineCheck part="check" check="The machine's line passes all four checks. Two of the five answers said every line has a time; tail -n 1 shows one that has none.">
+<MachineCheck part="check"
+  verify="663 rows in the tally; the counts add up to 1 891 715 lines; grep -c gives 14 926 again"
+  validate="which hour: one hour of the month, on the clock as written, or the hour of the day">
 
 | Check | By hand | The machine's line |
 |--|--|--|
 | Rows of the tally | 663: 662 hours and the piece | 663: 662 hours and one empty key |
 | Counts added | 1 891 715 lines read | 1 891 715 |
-| The clock | as written, `-0400` | as written; `-0400` named in 4 of 5 answers |
 | A second count | `grep -c`: 14 926 | 14 926 |
+| The clock | as written, `-0400` | as written; `-0400` named in 4 of 5 answers |
 
 </MachineCheck>
 
 <div class="note-text mt-sm">All five also named another reading, the hour of the day; four gave its count, 122 479 at 14:00.</div>
 
 <!--
-**Say:** the prompt did not say which hour was meant, on which clock, or what to do with a line that is no line. All five answered one hour of the month and named the other reading; the piece `alyssa.p` was named in two of five answers. `awk` finds no field 4 in the piece and prints an empty key, `cut` passes the piece on: one row in both. At CERN every selection is written in the analysis note: which lines were read, which were left out.
+**Say:** two of the five answers said every line has a time; `tail -n 1` shows one that has none. The prompt did not say which hour was meant, on which clock, or what to do with a line that is no line. All five answered one hour of the month and named the other reading; the piece `alyssa.p` was named in two of five answers. `awk` finds no field 4 in the piece and prints an empty key, `cut` passes the piece on: one row in both. At CERN every selection is written in the analysis note: which lines were read, which were left out.
 **Ask:** which question did the line answer, the hour of the day or one hour of the month?
 (~3 min)
 -->

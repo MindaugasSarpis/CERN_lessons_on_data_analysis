@@ -1364,3 +1364,36 @@ For the builder:
 11. Seminar 7's validate bullets are to be sorted when its page is edited;
     Seminars 5 and 11 have none today and read "not checked here" unless
     one is written.
+
+---
+
+## 11. Corrections after the build and its check (22 December 2026)
+
+The text above is kept as it was written. Where it differs from this list,
+the list holds.
+
+- **Lecture 10.** "The mass by a second fit, to 0.01" is validation by rule
+  2.3: the hand took another range and other shapes. The verification is run
+  3's own range and shapes fitted on bins of 1 MeV/c², 21 282 candidates
+  against 21 281.
+- **"5 of 16 runs" (sections 4, 5 and 7).** The sixteen are the runs of the
+  four lectures where something was found, a denominator chosen by the
+  outcome. Written instead: "in five runs", with the lectures and their
+  counts where the place allows, and no share. Section 5's table row reads
+  "one found wrong in 5 runs; the number stood"; its note "in five runs";
+  the paragraph for Lecture 14's page "In five runs a check found …".
+- **Section 6.** The paragraph "Each result goes into `AI_USE.md` …" is
+  indented by four spaces: Python-Markdown ends the list at three. The
+  set-up step of each page names the four labels as they are typed.
+- **Section 6.2.** The model entry's last line closes the check with its
+  number: "the 5 days not measured can move the mean to 23.5 or 25.3 °C".
+- **Section 2.2.** The one line of "validation" no longer says "the
+  reference and the model": in Lecture 1 the only model is the language
+  model. It reads "the rows, the definition and what the result is compared
+  with suit this use".
+- **Section 2.1.** Roache 1998 was read again in the paper: "Following Boehm
+  and Blottner, we adopt the succinct description of verification as
+  'solving the equations right' and of validation as 'solving the right
+  equations.'" The pages name all three.
+- **Lecture 13.** Reading the file is 93 to 96% of the run, not 93 to 95%:
+  run 3 gives about 95 of 99 ms.

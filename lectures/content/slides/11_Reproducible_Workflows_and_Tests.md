@@ -987,20 +987,22 @@ hideInToc: true
 
 # Three Checks of the Machine's 2024 **Difference**
 
-<MachineCheck part="check" check="Each number's reference period: named? Both on one period before the subtraction? A series against itself + 0.10: 0.00?">
+<MachineCheck part="check"
+  verify="a series against itself plus 0.10 must give 0.00 in every year; both on 1961–1990: 1.18 and 1.18 °C"
+  validate="the reference period of each number, named before the subtraction">
 
 | The check | Must give | The three chats |
 |--|--|--|
-| The reference period of each number | named | named, read off the data |
-| Both on 1961–1990: 0.100 and 0.008 subtracted | 1.18 and 1.18 °C | 1.18 and 1.18 in all three |
 | The same code on GISTEMP and on GISTEMP + 0.10 | 0.00 °C in every year | not asked, not run |
+| Both on 1961–1990: 0.100 and 0.008 subtracted | 1.18 and 1.18 °C | 1.18 and 1.18 in all three |
+| The reference period of each number | named | named, read off the data |
 
 </MachineCheck>
 
 <div class="note-text mt-sm">A plain subtraction gives 1.28 − 1.19 = 0.09 °C: the offset of the two baselines, not a disagreement.</div>
 
 <!--
-**Say:** the third check is a known answer again: a series compared with itself must differ by nothing, whatever baseline it is on; a method that reports 0.10 there has measured the baseline. The machines' "up to 0.03" is true: the difference in one year depends on the period both are moved to, because the two series do not drift by the same amount; on 1991–2020 it is 0.029.
+**Say:** the first check is a known answer again: a series compared with itself must differ by nothing, whatever baseline it is on; a method that reports 0.10 there has measured the baseline. The machines' "up to 0.03" is true: the difference in one year depends on the period both are moved to, because the two series do not drift by the same amount; on 1991–2020 it is 0.029.
 (~2.5 min)
 -->
 
@@ -1494,6 +1496,7 @@ class: fill
 
 <!--
 **Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild makes the number repeat; it does not decide what the number shows.
+**Say:** the clone and the seven tests are verification: the steps repeat and return their known answers. The second team, with its own data, is the one row that is validation.
 **Say:** five of the seven tests were seen to fail today. The two yearly tables do not depend on each other; steps like these can run at the same time. How long a step runs depends on how many rows it reads, and on how it searches and sorts them.
 (~2 min)
 -->

@@ -344,14 +344,24 @@ included):
    the spreadsheet program's memory in the process list with the file open
    and after closing it.
 3. **Check the machine's work.** Ask an LLM: "How big is a CSV file with
-   51 041 rows and 16 columns, and how much smaller is it zipped?" Compare
-   its numbers with your four measurements. Write what the tool would have
-   needed to know.
+   51 041 rows and 16 columns, and how much smaller is it zipped?"
+    - **Verify**, the result against its specification:
+      its numbers against your four measurements.
+    - **Validate**, the specification against the question:
+      what the tool would have needed to know, and the question did not say.
+      Write it down.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in.** In `README.md` of the folder: a table "predicted |
    measured" for the four numbers and one result line: the largest miss
-   and its reason. In `AI_USE.md`, the file begun in Seminar 1, the check
-   log in three lines: the prediction, the check, its number. No script and
-   no `environment.yml` this week.
+   and its reason. In `AI_USE.md`, a new file in today's folder, the entry of
+   step 3: four lines, which begin `- Tool:`, `- Predicted:`,
+   `- Verified:`, `- Validated:`. No script and no `environment.yml` this
+   week.
 
 ??? tip "Hint 1"
     Open the file in VS Code and go to its last lines (`Ctrl+End`, macOS

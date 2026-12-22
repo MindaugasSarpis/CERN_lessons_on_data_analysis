@@ -303,6 +303,27 @@ written into it: the unit, the mark, the place of the quality flag, what
 to leave out and what to report. A machine check sets the number by hand
 beside the machine's number and adds the check that tells them apart.
 
+The checks are of two kinds, named as engineering and computational
+science name them. **Verification** sets a result against its
+specification: were the steps done as written? On slide 44: the days used
+(26 of 31) and the quality flag read at its place (the second).
+**Validation** sets the specification against the question: do these
+rows, this definition and this reference answer what was asked about the
+world? On slide 44: a plausible range for a July afternoon in Vilnius (15
+to 35 °C), and 26 measured days standing for a month of 31, which slides
+51–53 turn into 23.5 to 25.3 °C. ISO 9000:2015 words the pair as
+confirmation "that specified requirements have been fulfilled" and "that
+the requirements for a specific intended use or application have been
+fulfilled" (quoted from NIST's glossary,
+<https://csrc.nist.gov/glossary/term/verification> and
+<https://csrc.nist.gov/glossary/term/validation>); P. J. Roache, following
+Boehm and Blottner, as "solving the equations right" and "solving the right
+equations" (AIAA Journal 36, 1998, 696–702,
+<https://doi.org/10.2514/2.457>). The chat
+that read the flag at the first place failed a verification that its
+number did not show. Every lecture's check by kind:
+[Course map of the checks](../checks.md).
+
 ### The machine check (slides 43–44)
 
 Run on 21 December 2026: a chat assistant that runs Python, the file
@@ -337,9 +358,10 @@ applies, and it found one error: run 3 read the quality flag from the
 first place. For `TMAX` in this file the first place is empty on every
 row, so the wrong rule gave the right "no flags"; on `TAVG`, whose first
 place holds `H` on 11 635 rows, the same code would have called all those means
-flagged. The three checks of slide 44 need no code: a
-plausible range (15 to 35 °C; the record's highest unflagged maximum is
-35.4 °C), the days used (26 of 31), the flags at their place (0 of 26).
+flagged. Three of the checks of slide 44 need no code: the
+days used (26 of 31), the flags at their place (0 of 26), a plausible range
+(15 to 35 °C; the record's highest unflagged maximum is 35.4 °C). The
+fourth, 26 days for a month of 31, is the arithmetic of slides 51–52.
 
 ??? note "Run 1, as asked: the answer and the code"
     The mean maximum temperature in July 2025 at the Vilnius station
@@ -450,11 +472,12 @@ plausible range (15 to 35 °C; the record's highest unflagged maximum is
 
 **The course's rules for LLMs, in full.** LLMs may be used in the seminars
 and in the project. Every use that produced a result is written in the
-project's file `AI_USE.md`: one entry per result, with the tool, the
-prediction made before asking, the check that was done and its number.
-The author answers for every number and every line of the project,
-whoever wrote it first; a result its author cannot explain does not
-count. The method lives in the project's scripts, never only in a chat.
+project's file `AI_USE.md`: one entry per result, in four lines: the tool,
+the prediction made before asking, what was verified and what was
+validated, each check with its number. A kind that was not checked is
+written "not checked". The author answers for every number and every line
+of the project, whoever wrote it first; a result its author cannot explain
+does not count. The method lives in the project's scripts, never only in a chat.
 Personal data, grades, passwords and keys are never pasted into a chat or
 committed. Free tools are enough. `AI_USE.md` is read for its checks, not
 for how little a tool was used.

@@ -129,8 +129,8 @@ An environment is a folder with its own Python and its own packages; `analysis` 
 
 6. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**). It is the log of what a chat tool did for you and how you
-   checked it, three lines per check: the prediction, the check, its
-   number.
+   checked it, one entry of four lines per result, which begin
+   `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
 7. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
    `Python: Select Interpreter`, pick the entry with `envs/analysis` in its
@@ -252,13 +252,14 @@ A chat tool's fit is checked against a fit whose years and ± are known: section
     ```
 
 5. The same five items on the board. Then each pair writes its check log
-   into `AI_USE.md`, three lines for each prompt. For the first answer of
-   the reference below, run 2, the log reads:
+   into `AI_USE.md`, one entry of four lines for each prompt. For the first
+   prompt and run 2 of the reference below, the entry reads:
 
     ```text
-    Prediction: the machine fits every year of the file and gives no ±.
-    Check: section 2 from 1881, 134 years: +0.054 ± 0.020 °C per decade.
-    Number: the machine's +0.054 per decade, 134 years, ± 0.040 (a 95% interval).
+    - Tool: a chat assistant that runs Python, the file attached, 21 December 2026.
+    - Predicted: the machine fits every year of the file and gives no ±.
+    - Verified: section 2 from 1881, 134 years: +0.054 ± 0.020 °C per decade; the machine's +0.054, 134 years.
+    - Validated: the years were the machine's choice, from 1991 section 2 has +0.55 ± 0.11; its ± 0.040 is a 95% interval, not one standard error.
     ```
 
 The reference: the first prompt, run on 21 December 2026 in three new
@@ -580,17 +581,26 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
 2. **Solve** (15 min). A line on the logs with the ± of its slope, for
    all planets and for the planets of hosts between 0.9 and 1.1 solar
    masses; one figure with the pulls under it.
-3. **Check the machine's work** (10 min). Each check goes into
-   `AI_USE.md` as three lines: the prediction, the check, its number.
-    - The rows used: how many, and why the others were left out.
-    - One planet by hand: 51 Peg b, 0.052 au from a star of 1.07 solar
-      masses. Kepler's law in the Earth's units gives 365.256 × 0.052<sup>1.5</sup>
-      ÷ √1.07 days; set it against the table's period.
-    - The slope against 1.5, in standard errors.
-    - The largest pull: look the planet up at its source (its page on the
-      archive names the paper of each value). Do not delete it.
-    - The result against your prediction; where they differ, which was
-      wrong, and why.
+3. **Check the machine's work** (10 min).
+    - **Verify**, the result against its specification:
+        - The rows used: how many, and why the others were left out.
+        - One planet by hand: 51 Peg b, 0.052 au from a star of 1.07 solar
+          masses. Kepler's law in the Earth's units gives 365.256 ×
+          0.052<sup>1.5</sup> ÷ √1.07 days; set it against the table's
+          period.
+    - **Validate**, the specification against the question:
+        - The slope against Kepler's 1.5, in standard errors: do the
+          planets chosen and the model suit the law?
+        - The largest pull: look the planet up at its source (its page on
+          the archive names the paper of each value). Do not delete it.
+        - The result against your prediction; where they differ, which was
+          wrong, and why.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in** (5 min). The script (it fits both slopes and draws the
    figure with the pulls), `environment.yml`, one result line (both slopes
    with their ±), and the check log in `AI_USE.md`.

@@ -303,6 +303,10 @@ figure leaves the collaboration only after its internal review.
 
 ### The machine check (slides 34–35)
 
+By kind ([Course map of the checks](../checks.md)): verification, the
+range and the count of the values kept; validation, which rows (the 280
+flagged) and which bin width: three chats made three choices of rows.
+
 The question as a student types it: "Plot the distribution of the daily
 maximum temperature.", with `LH000026730.csv` attached. Run on 21
 December 2026 in three new chats of a chat assistant that runs Python.

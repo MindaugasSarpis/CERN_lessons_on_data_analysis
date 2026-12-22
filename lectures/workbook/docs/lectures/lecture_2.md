@@ -296,6 +296,11 @@ counts and times the hits of particles (`medipix.web.cern.ch/medipix4`).
 
 ### The machine check (slides 39 and 41)
 
+By kind ([Course map of the checks](../checks.md)): verification, the
+machine's 2 998 976 bytes added up again from their parts (slide 41);
+validation, which container is meant: the hand's 732 664 bytes are right
+for an array and four times too few for a list (slide 40).
+
 The question as a student types it, with `D0_KPi.csv` attached: "How much
 memory do 91 583 masses take in Python?" Run on 21 December 2026 in three
 new chats of a chat assistant that runs Python. All three ran code on the

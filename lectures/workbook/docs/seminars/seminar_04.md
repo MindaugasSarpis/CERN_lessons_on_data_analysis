@@ -149,8 +149,8 @@ An environment is a folder with its own Python and its own packages; `analysis` 
 
 6. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**). It is the log of what a chat tool did for you and how you
-   checked it, three lines per check: the prediction, the check, its
-   number.
+   checked it, one entry of four lines per result, which begin
+   `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
 7. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
    `Python: Select Interpreter`, pick the entry with `envs/analysis` in its
@@ -445,19 +445,27 @@ year, mo,source_dataset, region, extent,   area
 ```
 
 1. **Predict** (5 min). The sign and a size of the change per decade, with
-   one reason, before any code. Write it as the first line in `AI_USE.md`.
+   one reason, before any code. Write it into `AI_USE.md`,
+   after `Predicted:`.
 2. **Solve** (30 min). A script and a function in a module, run in
    `analysis`: the change of the December extent per decade, in million
    km² per decade.
 3. **Check the machine's work** (10 min).
-    - The rows read and the rows used: 48 and 47.
-    - The first ten Decembers by hand, from the file: their mean, and from
-      how many values.
-    - The unit and the sign of your answer.
-    - Two single years against two ten-year means: 1979 to 1989 and 2015
-      to 2025 as single years, per decade.
-   Add each check to `AI_USE.md` as three lines: the prediction, the
-   check, its number.
+    - **Verify**, the result against its specification:
+        - The rows read and the rows used: 48 and 47.
+        - The first ten Decembers by hand, from the file: their mean, and
+          from how many values.
+        - The unit and the sign of your answer.
+    - **Validate**, the specification against the question:
+      what "per decade" is taken to mean. Two single years against two
+      ten-year means: 1979 to 1989 and 2015 to 2025 as single years, per
+      decade.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in** (5 min). The script with its module, `environment.yml`, one
    result line (the change per decade with its unit), and `AI_USE.md`.
 
@@ -552,9 +560,10 @@ year, mo,source_dataset, region, extent,   area
     The check log in `AI_USE.md`:
 
     ```text
-    Predicted: down, about 0.5 million km2 per decade (thinner ice each year).
-    Checked: the first ten Decembers by hand: 13.35 from 9 values, the mark of 1987 left out.
-    Number: -0.42 million km2 per decade, from 47 of 48 rows.
+    - Tool: (its name, what it was given, the date).
+    - Predicted: down, about 0.5 million km2 per decade (thinner ice each year).
+    - Verified: 47 of 48 rows used; the first ten Decembers by hand, 13.35 from 9 values, the mark of 1987 left out. Answer -0.42 million km2 per decade.
+    - Validated: ten-year means, not single years: 1979 to 1989 gives +0.05, 2015 to 2025 gives -0.82.
     ```
 
 **With your own project data:** the same question on your file: the rows read, the marks it holds, and the change per unit of time of one column.
