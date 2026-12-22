@@ -516,7 +516,7 @@
   },
   {
    "term": "parent",
-   "meaning": "The commit before a commit.",
+   "meaning": "The commit before a commit; the first has none, a merge has two.",
    "week": 5,
    "source": "P5 brief, proposed"
   },

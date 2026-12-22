@@ -47,8 +47,6 @@ hideInToc: true
 
 # One Commit of ROOT: Who, When and **Why**
 
-<div class="grid-side gap-md mt-sm">
-
 ````md magic-move
 ```text
 $ git show --stat cc20cb7
@@ -78,16 +76,14 @@ $ git show --stat cc20cb7
 ```
 ````
 
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
 | | |
 |--|--|
 | Who | Robert Hatcher |
-| When | in `master` since 15 December 2026, 10:12 UTC; written 11–14 December |
+| When | in ROOT's history since 15 December 2026, 10:12 UTC; written 11–14 December |
 | Why | "Fix Y2038 overflow in TTimeStamp" |
 | Which lines | 4 files, +271 −35 |
-
-</div>
 
 </div>
 
@@ -168,7 +164,9 @@ hideInToc: true
 
 # The Three Files of the **Project**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-main gap-md mt-sm">
+
+<div>
 
 ```python
 total = 0.0
@@ -182,15 +180,6 @@ for line in open("data/raw/co2_2024.csv"):
 print(count, round(total / count, 2))
 ```
 
-<div>
-
-```text
-co2-2024/
-  README.md
-  data/raw/co2_2024.csv
-  scripts/mean_co2.py
-```
-
 <div class="card card-primary pad-compact mt-sm">
 
 ## 💻 **zsh · Git Bash**
@@ -201,6 +190,17 @@ $ python scripts/mean_co2.py
 ```
 
 </div>
+
+</div>
+
+<div>
+
+```text
+co2-2024/
+  README.md
+  data/raw/co2_2024.csv
+  scripts/mean_co2.py
+```
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
@@ -470,7 +470,7 @@ class: live
 
 # Store the Staged Files as a Commit: **commit**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
 <img class="fig fig-fill" src="/figures/viz_p05_commit.svg">
 
@@ -480,7 +480,7 @@ class: live
 
 ```text
 $ git commit -m "Add the README"
-[main (root-commit) aad8806] Add the README
+[main (root-commit) aad8806] Add the …
  1 file changed, 8 insertions(+)
  create mode 100644 README.md
 ```
@@ -489,11 +489,12 @@ $ git commit -m "Add the README"
 
 </div>
 
-<div class="note-text mt-sm">The message's first line says what the commit does, in about 50 characters.</div>
+<div class="note-text mt-sm"><code>main</code>: the name of this line of commits; <code>root-commit</code>: its first. The message says what the commit does, in about 50 characters.</div>
 
 <!--
 **Live:** the commit; then `git add data scripts` and `git commit -m "Add the table of 2024 and the script"` (2 files, 22 insertions).
 **Say:** the room's id differs from the slide's: another name and another minute. A message like "update" or "final version" tells a reader nothing a year later.
+**If asked:** the name `main` comes from Git's settings (`init.defaultBranch`, set in the seminar); ROOT's is `master`.
 (~3 min)
 -->
 
@@ -504,12 +505,13 @@ class: demo
 
 # What a Commit **Keeps**
 
-<div class="note-text"><strong>commit id</strong>: a checksum (a number computed from all the bytes), 40 hexadecimal digits, 0–9 and a–f.</div>
+<div class="note-text"><strong>commit id</strong>: a checksum (a number computed from all the bytes), 40 hexadecimal digits, 0–9 and a–f. <strong>parent</strong>: the commit before it.</div>
 
 <CommitId src="p5_commit_id" class="fig-fill mt-sm" />
 
 <!--
 **Do:** June `426,90`: the file's checksum `6c0d1c06…` becomes `55d0bb81…`, the commit id `d5e09d096e…`, 36 of 40 digits differ; the script still prints `12 424.6`, the table still has 194 bytes. Back to `426,91`: `f89c96fc03…` again, 0 of 40. "who, when" (Tomas, 10:11): `64fb60e3…`, 38 of 40; with "why" ("update"): `3c2b5f11…`, 37. June `429,61`, the value Tomas sent back: file `28bc8988…`, the script prints `12 424.83`. Then reset.
+**Say:** the second row is the parent, `aad8806`: a commit names the one it was made on, so the order of a history is in the commits themselves. The first commit has none.
 **Say:** one digit of one month, and the file's checksum and the commit's id are other numbers; the old value gives the old id back. The same commit has the same id on every copy of the repository; the room's ids on the slide before differ because the name and the minute differ.
 **If asked:** Git puts a short header before the bytes, `blob 194` and a zero byte; For the Curious hashes one by hand.
 (~3.5 min)
@@ -589,6 +591,24 @@ Both files edited; `git add README.md`; `git commit`. What does `git status --sh
 
 ---
 hideInToc: true
+class: fill
+---
+
+# The Branch `main` Moves with Each **Commit**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p05_branch.svg">
+
+<div class="note-text mt-sm">A line joins a commit to its parent. <strong>branch</strong>: a named line of commits. The name stands on the newest and moves with each commit.</div>
+
+<!--
+**Say:** one repository, three moments: 10:00, 10:10, 10:20. `git commit` adds one commit whose parent is the commit `main` stood on, and moves `main` to it. The dots already there keep their ids.
+**Ask:** the parent of `2e63716`? `f89c96f`; and of `aad8806`? None.
+**If asked:** the same, played step by step with a revert: "The History as a Line of Commits", For the Curious.
+(~2 min)
+-->
+
+---
+hideInToc: true
 ---
 
 # Reading the History: **log**
@@ -618,12 +638,12 @@ $ git log --reverse --format="%h %ad %an: %s" --date=short | head -1
 
 </div>
 
-<div class="note-text mt-sm">Newest first; <code>HEAD -> main</code> marks the commit the working folder is at. ROOT, on a clone: 26 years, about 10 commits a day.</div>
+<div class="note-text mt-sm">Newest first. <code>HEAD</code>: where the working folder is, here on <code>main</code>. ROOT's branch is <code>master</code>: 26 years, about 10 commits a day.</div>
 
 <!--
-**Say:** one line per commit: this is where the first line of the message is read. The oldest commit of ROOT names no author: what was not recorded in 2000 cannot be read from the history now.
+**Say:** one line per commit: this is where the first line of the message is read. `(HEAD -> main)` stands on the newest commit, as the name in the figure. Clicks 1 and 2 are on a clone of ROOT. The oldest commit of ROOT names no author: what was not recorded in 2000 cannot be read from the history now.
 **If asked:** cvs2svn: ROOT's history moved from CVS to Subversion to Git and kept every commit. 14 of the 99 890 commits changed `TTimeStamp.h` at its present path.
-(~3 min)
+(~2.5 min)
 -->
 
 ---
@@ -640,10 +660,11 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A <strong>remote</strong>: the same repository on another computer, the same commits under the same ids. <code>origin</code>: the usual name of the first.</div>
+<div class="note-text mt-sm">A <strong>remote</strong>: the same repository on another computer, the same commits under the same ids. <code>origin</code>: the usual name of the first; <code>origin/main</code>: its <code>main</code>.</div>
 
 <!--
 **Ask:** what is a second copy for? A lost laptop, a second computer, other people.
+**If asked:** `origin/main` is where this laptop last saw GitHub's `main`: a push or a pull brings it up to date.
 (~2 min)
 -->
 
@@ -654,11 +675,9 @@ class: live
 
 # Send the Commits to GitHub: **push**
 
-<div class="grid-side gap-md mt-sm">
+<img class="fig mt-sm" src="/figures/viz_p05_push.svg">
 
-<img class="fig fig-fill" src="/figures/viz_p05_push.svg">
-
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-sm">
 
 ## 💻 **zsh · Git Bash**
 
@@ -668,8 +687,6 @@ $ git push -u origin main
 ...
  * [new branch]      main -> main
 ```
-
-</div>
 
 </div>
 
@@ -757,6 +774,20 @@ $ python scripts/mean_co2.py
 FileNotFoundError: [Errno 2] No such file or directory: 'data/raw/co2_2024.csv'
 ```
 ```text
+$ git log --oneline -3
+ad42fb5 (HEAD -> main, origin/main) Remove the raw table, the README has the mean
+2e63716 Give the mean of 2024 in the README
+f89c96f Add the table of 2024 and the script
+```
+```text
+$ git show --stat ad42fb5
+...
+    Remove the raw table, the README has the mean
+
+ data/raw/co2_2024.csv | 13 -------------
+ 1 file changed, 13 deletions(-)
+```
+```text
 $ git revert --no-edit ad42fb5
 [main 007e2ba] Revert "Remove the raw table, the README has the mean"
  1 file changed, 13 insertions(+)
@@ -775,8 +806,10 @@ $ git push
 <div class="note-text mt-sm"><code>revert</code> adds a commit with the opposite change. Nothing leaves the history, so it is safe for commits already pushed.</div>
 
 <!--
-**Say:** the commit `ad42fb5`, "Remove the raw table, the README has the mean", was pushed at 10:30; the history keeps the mistake and its correction, each with its reason.
-(~3 min)
+**Ask:** a file is missing: which commit removed it, and where is that written?
+**Say:** the last three commits (`-3`): the newest message names the table. `git show --stat`, the command that read ROOT's commit, confirms it before anything is changed: one file, 13 lines gone. Then the revert puts the 13 lines back. `origin/main` stands on `ad42fb5` too: it was pushed at 10:30, so it is undone by a new commit. The history keeps the mistake and its correction, each with its reason.
+**If asked:** with a hundred commits, `git log --oneline -- data/raw/co2_2024.csv` keeps those that changed this file, a removed one too.
+(~4 min)
 -->
 
 ---
@@ -1083,38 +1116,42 @@ $ git push
 <div class="note-text mt-sm">Both changed line 3: a <strong>conflict</strong>. Git keeps both texts; a person writes the line that stays.</div>
 
 <!--
-**Say:** above `=======` her line, below his, named by his commit's id; a conflict is no error. The five lines are replaced by the one line that stays. `git add` tells Git the conflict is settled, the commit closes the merge: `027d3e9` has two commits before it, hers and his.
+**Say:** above `=======` her line, below his, named by his commit's id; a conflict is no error. The five lines are replaced by the one line that stays. `git add` tells Git the conflict is settled, the commit closes the merge.
 **If asked:** this laptop has `pull.rebase false`, set in the seminar; without it Git stops with "Need to specify how to reconcile divergent branches". `git merge --abort` puts everything back as it was before the pull.
-(~4 min)
+(~3 min)
 -->
 
 ---
 hideInToc: true
 ---
 
-# Whose Push Is **Refused**
+# A Merge Has Two **Parents**
 
-<QuickCheck>
-<template #task>
+<img class="fig mt-sm" src="/figures/viz_p05_merge.svg">
 
-| | Pull | Commit | Push |
-|--|--|--|--|
-| Tomas | 9:00 | 9:20 | 9:30 |
-| Smiltė | 9:10 | 9:25 | 9:40 |
+<div v-click class="card card-primary pad-compact mt-sm">
 
-Whose push is refused?
+## 💻 **zsh · Git Bash**
 
-</template>
-<template #answer>
+```text
+$ git log --oneline --graph -4
+*   027d3e9 (HEAD -> main, …) Merge branch 'main' of …
+|\
+| * 983a52e Say where Mauna Loa is in the README
+* | 2e9914a Give the unit in the first paragraph
+|/
+* 2bf681e Correct June to 429,61
+```
 
-Hers, `fetch first`: GitHub has Tomas's commit and she lacks it. Pull, then push.
+</div>
 
-</template>
-</QuickCheck>
+<div class="note-text mt-sm"><code>027d3e9</code> joins two lines of commits: hers and his both stay in the history.</div>
 
 <!--
-**Say:** after her pull, different lines are merged without a question; the same line is a conflict. Then she pushes.
-(~1 min)
+**Say:** every commit so far had one parent, the first none. Tomas's and Smiltė's commits have the same parent, `2bf681e`. The merge is a commit made on both: its parents are `2e9914a`, hers, first, and `983a52e`, his. `main` stands on it, and from it every older commit is reached.
+**Do:** click: Git draws the same four commits with characters, newest on top; `*` is a commit, the strokes are the lines to the parents.
+**If asked:** the first line also names `origin/main`, cut here; the four commits can be played step by step in "Two Pushes and a Merge on the Commit Graph", For the Curious.
+(~1.5 min)
 -->
 
 ---
@@ -1154,12 +1191,12 @@ hideInToc: true
 
 <img class="fig mt-sm" src="/figures/viz_p05_fork_branch.svg">
 
-<div class="note-text mt-sm">A <strong>fork</strong> is a clone that GitHub makes, on GitHub. A <strong>branch</strong> is a name for a line of commits; <code>master</code> is one.</div>
+<div class="note-text mt-sm">A <strong>fork</strong> is a clone that GitHub makes, on GitHub. Commits on the second branch do not move <code>master</code>.</div>
 
 <!--
-**Say:** Robert Hatcher pushed his branch to his fork `nusense/root`; ROOT itself did not change. Commits on the branch leave `master` as it was; the branch left it at `e9d8214`, 10 December.
+**Say:** Robert Hatcher pushed his branch to his fork `nusense/root`; ROOT itself did not change. A repository may hold many branches, each a name on its own newest commit; this one left `master` at `e9d8214`, 10 December.
 **If asked:** `git switch -c NAME` makes a branch and moves to it; the room types it in the seminar.
-(~3 min)
+(~2.5 min)
 -->
 
 ---
@@ -1283,7 +1320,7 @@ class: demo
 
 # Pull Request #24588 on the Commit **Graph**
 
-<div class="note-text">Each dot is a commit; a line joins it to its <strong>parent</strong>, the commit before it.</div>
+<div class="note-text"><code>master</code> of ROOT above, the branch of the fork below; a line joins each commit to its parent.</div>
 
 <CommitGraph stage="together" scene="fork" src="p5_root_pr_graph" class="fig-fill mt-sm" />
 
@@ -1291,7 +1328,7 @@ class: demo
 **Do:** four presses: "commit" (three dots, 11 December), "pull request" (the arrow "#24588", opened 11 December, 21:22 UTC), "commit" (four more, 14 December), "squash merge": one dot `cc20cb7` on `master` after `25e9e46`, "1 parent", "7 commits → 1 commit", merged 15 December, 10:12 UTC; "54 other commits entered master meanwhile: 53 on the dashed stretch, then `25e9e46`".
 **Say:** the merge `027d3e9` of Smiltė and Tomas has two parents, hers and his; the squash merge has one.
 **If asked:** the last dot of the branch has two lines into it: "spline long line" was corrected to "split long line" after it had been pushed, and the two copies were joined by a merge; all three commits hold the same files.
-(~4 min)
+(~3 min)
 -->
 
 ---
@@ -1626,7 +1663,9 @@ Bisecting: 49991 revisions left to test after this (roughly 16 steps)
 <div class="note-text mt-sm">16 commits: 16 → 8 → 4 → 2 → 1, 4 tests. ROOT: 99 890 → 49 945 → … → 2 → 1, 17 tests. 2¹⁶ = 65 536 is fewer than 99 890; 2¹⁷ = 131 072 is more.</div>
 
 <!--
-**Say:** the 16 commits are a drawing, not the practice repository: the result is right before commit 11 and wrong from it on. Test 8 (right), 12 (wrong), 10 (right), 11 (wrong). Git counts the first test apart: 1 + 16 = 17. `git bisect good` and `git bisect bad` answer each test; `git bisect reset` ends it.
+**Say:** the 16 commits are a drawing, not the practice repository: the result is right before commit 11 and wrong from it on. Test 8 (right), 12 (wrong), 10 (right), 11 (wrong). Git counts the first test apart: 1 + 16 = 17.
+**If asked:** why 49991 and not half of 99 889 (all but the commit known to be right)? Git takes the first commit it finds within about 0.1% of the half. The one it tests has 49 897 commits up to it: 49 991 are left if it is right, 49 896 if it is wrong. A commit at the half exists; with this many commits Git does not look for it.
+**If asked:** `git bisect good` and `git bisect bad` answer each test; `git bisect reset` ends it.
 -->
 
 ---
@@ -1694,7 +1733,7 @@ class: demo
 <CommitGraph stage="alone" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "commit" three times (`f89c96f`, `2e63716`, `ad42fb5`), then "revert": `007e2ba`, drawn as a new dot with an arrow back to the commit it undoes. Under the dots the text of `git log --oneline` grows by one line each press, five at the end.
+**Do:** "commit" three times (`f89c96f`, `2e63716`, `ad42fb5`), then "revert": `007e2ba`, drawn as a new dot with an arrow back to the commit it undoes. The name `main` moves to the new dot each time. Under the dots the text of `git log --oneline` grows by one line each press, five at the end.
 -->
 
 ---

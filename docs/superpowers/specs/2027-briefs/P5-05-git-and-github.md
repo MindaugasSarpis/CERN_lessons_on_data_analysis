@@ -26,6 +26,16 @@ then it was run with the script of 1.1 B in two folders and gave the same
 run (computed). The build script fixes its own ids and every slide takes
 them from it.
 
+**Changed in the deck on 22 December 2026**, after the course review
+(`2026-12-22-course-2027-review.md`, items 5.1 to 5.3); the slide list
+below keeps its first numbering. "Parent" is defined on slide 17, "branch"
+on `main` on a new slide before the log (figure `viz_p05_branch`); the
+merge conflict is followed by a new slide, "A Merge Has Two Parents"
+(`viz_p05_merge`); slide 26 finds the commit to revert with `git log
+--oneline -3` and `git show --stat`; the quick check of slide 37 is cut,
+since the demo before it asks the same. From slide 21 on the deck's
+numbers are one higher than here. 119.5 minutes.
+
 ## 1. Header
 
 | | |
@@ -557,8 +567,8 @@ this brief.
   computed; the second from the copy of slide 9).
 - Caption, 17 words: "**commit id**: a checksum (a number computed from all
   the bytes), 40 hexadecimal digits, 0–9 and a–f." Words: 17.
-- Source: L06, same title; the checksum example NEW. Note: **Say:** one
-  digit of one month changed, and all 40 digits differ. Git computes the
+- Source: L06, same title; the checksum example NEW. Note: **Say:** two
+  characters of one month changed, and 39 of the 40 digits differ. Git computes the
   commit's id the same way from the four rows on the left: `f89c96f…`. The
   same commit has the same id on every copy of the repository. **If
   asked:** Git puts a short header before the bytes; For the Curious hashes

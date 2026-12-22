@@ -20,22 +20,23 @@ finds the result wrong; OK a test that finds it right.
 
 One layout (Places) serves the figures of the four places: the working
 folder, the staging area and the repository in a frame "this laptop", GitHub
-beside it, the command of the step on an arrow above; the columns keep
-their order and their shares of the width, the rows their heights, so that
-places, add, commit, remote_empty, remote_pushed, push and restore read as
-one picture changing. One commit dot (_node) serves the commit graphs:
-remote_clone, fork_branch, halving_16. (The refused push of "Both Commit, the
+beside it, the command of the step on an arrow above; the columns keep their
+order and their shares of the width, the rows their heights, so that places,
+add, commit, remote_empty, remote_pushed and restore read as one picture
+changing. push is a strip, over a command too long to stand beside it. One
+commit dot (_node) serves the commit graphs: branch, push, remote_clone,
+merge, fork_branch, halving_16. (The refused push of "Both Commit, the
 Second Push Is Refused" is the demo PushOrder, not a figure.)
 
 The slide of each figure: changes "A File as a Sequence of Changes"; places
 "Where a Change Goes: add, commit, push"; add "Choose What Goes into the
-Next Commit: add"; commit "Store the Staged Files as a Commit: commit";
-remote_empty, remote_pushed "A Remote Is a Second Copy"; push "Send the
-Commits to GitHub: push"; restore "Undo an Edit: restore"; ways_shared,
-ways_fork "Two Ways to Work Together"; remote_clone "Tomas Clones and
-Pushes, Smiltė Pulls";
-fork_branch "Fork: a Copy on GitHub Under Your Own Name"; halving_16,
-halving_bar "Find the Commit That Broke a Result by Halving".
+Next Commit: add"; branch "The Branch main Moves with Each Commit"; commit
+"Store the Staged Files as a Commit: commit"; remote_empty, remote_pushed "A
+Remote Is a Second Copy"; push "Send the Commits to GitHub: push"; restore
+"Undo an Edit: restore"; ways_shared, ways_fork "Two Ways to Work Together";
+remote_clone "Tomas Clones and Pushes, Smiltė Pulls"; merge "A Merge Has Two
+Parents"; fork_branch "Fork: a Copy on GitHub Under Your Own Name";
+halving_16, halving_bar "Find the Commit That Broke a Result by Halving".
 """
 import json
 import math
@@ -99,6 +100,7 @@ C_TABLE = _recorded("commit_2", "f89c96f", "Add the table of 2024 and the script
 C_MEAN = _recorded("commit_3", "2e63716", "Give the mean of 2024 in the README", "4 insertions(+)")
 C_JUNE = _recorded("commit_tomas_1", "2bf681e", "Correct June to 429,61")
 C_WHERE = _recorded("commit_tomas_2", "983a52e", "Say where Mauna Loa is in the README")
+C_MERGE = _recorded("commit_merge", "027d3e9", "Merge branch 'main' of github.com:smilte-example/co2-2024")
 C_UNIT = _recorded("commit_smilte_unit", "2e9914a", "Give the unit in the first paragraph",
                    "1 insertion(+), 1 deletion(-)")
 # The clock of the replay (see the module's docstring).
@@ -304,7 +306,7 @@ def _add():
 def _commit():
     """git commit: what was staged is the commit aad8806."""
     cid, message = C_README
-    p = Places(SIDE_W, 290)
+    p = Places(HALF_W, 290)
     p.chips(0, PROJECT)
     p.chips(1, [("empty", f"as in|{cid}")])
     p.chips(2, [("commit", cid, message)], tone=COMMIT)
@@ -326,6 +328,25 @@ def _remote(name, width, *, pushed, label=True):
     else:
         p.chips(3, [("empty", "no commits")])
     p.save(name)
+
+
+def _push():
+    """The first push, as a strip over the commands: the three commits on the
+    laptop, and the same three on GitHub."""
+    fig, ax = style.diagram(FULL_W, 104)
+    bw = 340
+    ids = PUSHED_3[::-1]
+    for x, title in ((0, "this laptop"), (FULL_W - bw, "GitHub")):
+        remote = title == "GitHub"
+        style.dbox(ax, x + 1, 1, bw - 2, 102, tone=REMOTE if remote else None)
+        style.dtext(ax, x + 14, 24, title, size=15, kind="bold", color=REMOTE if remote else FG)
+        xs = [x + 60 + 110 * j for j in range(3)]
+        _line(ax, [(xs[0], 52), (xs[-1], 52)])
+        for cx, cid in zip(xs, ids):
+            _node(ax, cx, 52, COMMIT, solid=cid == ids[-1])
+            style.dcode(ax, cx, 80, cid, ha="center", bold=cid == ids[-1], color=FG if cid == ids[-1] else FG2)
+    _arrow_label(ax, (bw + 14, 56), (FULL_W - bw - 14, 56), "git push", COMMIT)
+    style.save(fig, "viz_p05_push")
 
 
 def _restore():
@@ -424,6 +445,82 @@ def _ways_fork():
 
 def _author(cid):
     return OTHER if WHEN.get(cid, ("Smiltė",))[0] == "Tomas" else COMMIT
+
+
+def _name_tag(ax, x, y, name, color=COMMIT):
+    """The name of a branch in a small box over the commit at (x, y), with a
+    short arrow to it."""
+    w = _tw(name, T, "monobold") + 16
+    style.dbox(ax, x - w / 2, y - 48, w, 24, tone=color, r=5)
+    style.dcode(ax, x, y - 31, name, bold=True, color=color, ha="center")
+    style.darrow(ax, (x, y - 23), (x, y - 10), tone=color)
+
+
+def _branch():
+    """The practice repository after each of its first three commits, one row
+    each: every commit joined to its parent, the name main over the newest."""
+    three = [C_README, C_TABLE, C_MEAN]
+    made = {c["id"]: c for c in REPO["commits"]}
+    _need([made[c]["parents"] for c, _ in three] == [[], [three[0][0]], [three[1][0]]],
+          "the parents of the first three commits")
+    _need(OUTS["log_3"].startswith(f"{three[2][0]} (HEAD -> main)"), "main on the third commit")
+    rowh = 96
+    fig, ax = style.diagram(FULL_W, 3 * rowh)
+    xs = [250, 370, 490]
+    for k in range(3):
+        y = rowh * k + 60
+        cid, message = three[k]
+        style.dtext(ax, 0, y - 4, _commit_count(k + 1), size=16, kind="bold")
+        style.dtext(ax, 0, y + 17, f"{made[cid]['author']}, {made[cid]['time']}", size=T, color=FG2)
+        if k:
+            _line(ax, [(xs[0], y), (xs[k], y)])
+        for j in range(k + 1):
+            _node(ax, xs[j], y, COMMIT, solid=j == k)
+            style.dcode(ax, xs[j], y + 26, three[j][0], ha="center", bold=j == k, color=FG if j == k else FG2)
+        _name_tag(ax, xs[k], y, "main")
+        style.dtext(ax, xs[k] + 46, y + 5, f"“{message}”", size=15)
+    style.save(fig, "viz_p05_branch")
+
+
+def _commit_count(k):
+    return f"{k} commit" + ("" if k == 1 else "s")
+
+
+def _merge():
+    """The merge 027d3e9: from 2bf681e Tomas's 983a52e and Smiltė's 2e9914a,
+    then one commit with both as its parents, and main on it."""
+    made = {c["id"]: c for c in REPO["commits"]}
+    base, his, hers, merge = (made[c[0]] for c in (C_JUNE, C_WHERE, C_UNIT, C_MERGE))
+    _need(his["parents"] == hers["parents"] == [base["id"]] and merge["parents"] == [hers["id"], his["id"]]
+          and OUTS["merge_parents"] == f"{merge['id']} parents: {hers['id']} {his['id']}",
+          "the two parents of the merge")
+    _need([c["author"] for c in (base, his, hers, merge)] == ["Tomas", "Tomas", "Smiltė", "Smiltė"],
+          "the authors of the four commits")
+    fig, ax = style.diagram(FULL_W, 156)
+    y, up = 80, 36
+    at = {base["id"]: (150, y), his["id"]: (345, y - up), hers["id"]: (345, y + up), merge["id"]: (540, y)}
+    _line(ax, [(84, y), (112, y)], dashed=True)
+    _line(ax, [(112, y), at[base["id"]]])
+    for c, color in ((his, OTHER), (hers, COMMIT)):
+        x1, y1 = at[c["id"]]
+        _line(ax, [at[base["id"]], (150 + 60, y1), (x1, y1)], color=color)
+        _line(ax, [(x1, y1), (540 - 60, y1), at[merge["id"]]], color=color, lw=2.6)
+    for c in (base, his, hers, merge):
+        _node(ax, *at[c["id"]], OTHER if c["author"] == "Tomas" else COMMIT, solid=c is merge)
+
+    def words(x, yy, c, ha, *, bold=False):
+        style.dcode(ax, x, yy, c["id"], ha=ha, bold=bold)
+        style.dtext(ax, x, yy + 19, f"{c['author']}, {c['time']}", size=T, color=FG2, ha=ha)
+    words(152, y + 27, base, "right")
+    for c, yy in ((his, y - up - 17), (hers, y + up + 27)):
+        style.dcode(ax, 338, yy, c["id"], ha="right")
+        style.dtext(ax, 350, yy, f"{c['author']}, {c['time']}", size=T, color=FG2)
+    words(558, y + 5, merge, "left", bold=True)
+    _name_tag(ax, 540, y, "main")
+    style.dtext(ax, 666, y + 5, "2 parents:", size=15, kind="bold")
+    style.dcode(ax, 746, y - 6, hers["id"], color=COMMIT)
+    style.dcode(ax, 746, y + 16, his["id"], color=OTHER)
+    style.save(fig, "viz_p05_merge")
 
 
 def _remote_clone():
@@ -575,9 +672,11 @@ FIGURES = {
     "viz_p05_places": _places,
     "viz_p05_add": _add,
     "viz_p05_commit": _commit,
+    "viz_p05_branch": _branch,
+    "viz_p05_merge": _merge,
     "viz_p05_remote_empty": lambda: _remote("viz_p05_remote_empty", HALF_W, pushed=False),
     "viz_p05_remote_pushed": lambda: _remote("viz_p05_remote_pushed", HALF_W, pushed=True),
-    "viz_p05_push": lambda: _remote("viz_p05_push", SIDE_W, pushed=True),
+    "viz_p05_push": _push,
     "viz_p05_restore": _restore,
     "viz_p05_ways_shared": _ways_shared,
     "viz_p05_ways_fork": _ways_fork,
