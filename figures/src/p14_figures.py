@@ -362,7 +362,7 @@ def _ln():
                 color=style.FG, fontsize=TXT, ha="right", va="bottom")
     v01 = _same(math.log(0.01), "fn_ln", pick=lambda d: d["0.01"])
     ax.plot(v01, 0.01, "o", ms=6, color=style.FG, zorder=5)
-    ex.halo(ax.text(v01 + 0.15, 0.058, f"ln 0.01 = {style.thousands(v01, 3)}", color=style.FG,
+    ex.halo(ax.text(v01 - 0.4, 0.062, f"ln 0.01 = {style.thousands(v01, 3)}", color=style.FG,
                     fontsize=TXT, ha="left", va="center", zorder=6))
     assert fn["1"] == 0.0
     ax.set(xlabel="power $u$ = ln $p$", ylabel="$p$ = $e^u$", xlim=(lo, 0.4), ylim=(-0.05, 1.25))

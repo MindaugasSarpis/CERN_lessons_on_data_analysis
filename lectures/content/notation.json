@@ -372,7 +372,7 @@
     "b"
    ],
    "read": "f of x",
-   "meaning": "a the slope (unit of y per unit of x), b the constant term; the same b is the bias in P14",
+   "meaning": "a the slope (unit of y per unit of x), b the constant term; the same b is the bias in Lecture 14",
    "first": "P4 a rate in words, P10",
    "week": 10,
    "rule": "axes named in words where a letter would clash (P10's planets)"

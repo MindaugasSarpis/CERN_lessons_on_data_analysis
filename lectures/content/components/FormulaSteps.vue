@@ -104,7 +104,10 @@ function tex(src, st = { prev: 'start' }) {
         out += `<span class="fs-bar${lo}">${tex(arg)}</span>`
         st.prev = 'atom'
       } else if (name === 'hat') {
-        out += `<span class="fs-hat">${tex(readArg())}</span>`
+        const arg = readArg()
+        // a letter without an ascender (y, a, μ) carries its hat lower than d or b
+        const lo = /^([acegm-suv-zαγεμνπρσω]|\\(alpha|gamma|epsilon|mu|nu|pi|rho|sigma|omega))$/.test(arg.trim()) ? ' fs-hat-lo' : ''
+        out += `<span class="fs-hat${lo}">${tex(arg)}</span>`
         st.prev = 'atom'
       } else if (name === 'text' || name === 'mathrm' || name === 'textrm' || name === 'operatorname') {
         out += `<span class="fs-up">${esc(readArg())}</span>`
@@ -396,6 +399,7 @@ function beforeLeave(el) {
   font-family: KaTeX_Main, 'Times New Roman', serif;
   font-style: normal;
 }
+.fs :deep(.fs-hat-lo)::before { top: -0.27em; }
 .fs :deep(.fs-hl) { color: var(--accent); }
 
 /* ---- stack: one step per line, the first relation in one column ---- */

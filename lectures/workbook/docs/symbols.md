@@ -33,7 +33,7 @@ Every symbol the lectures write, how it is read aloud and what it means, in the 
 | $z,\ z_i$ | z | a distance counted in uncertainties, (value − reference) / uncertainty; "pull" for a point against a fit, "significance" for a yield, spoken "five sigma" | P9, P10, P11 | keeps its sign; never the neuron's sum; one letter in all three weeks; a peak's own (m − μ) ÷ σ is not called z |
 | $c$ | c | speed of light | P9 | never a threshold: a threshold is "the cut" |
 | $h$ | h | a small nudge of an input | P9 For the Curious, P10 | first on a main path in P10 |
-| $f(x) = a x + b$ | f of x | a the slope (unit of y per unit of x), b the constant term; the same b is the bias in P14 | P4 a rate in words, P10 | axes named in words where a letter would clash (P10's planets) |
+| $f(x) = a x + b$ | f of x | a the slope (unit of y per unit of x), b the constant term; the same b is the bias in Lecture 14 | P4 a rate in words, P10 | axes named in words where a letter would clash (P10's planets) |
 | $\hat{\mu},\ \hat{a},\ \hat{y}$ | mu hat | computed from the fit or the model, not measured | P10, P14 | – |
 | $d_i$ | d i | the miss, yᵢ − f(xᵢ): data minus model | P10 | one sign everywhere |
 | $S$ | S | the sum of the squared misses, Σ dᵢ² | P10 | never a speed-up or a signal |

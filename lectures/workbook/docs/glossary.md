@@ -198,7 +198,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | hash table | Buckets in an array, filled by the hash of each key. | Week 6 (2027), slide 26 |
 | heatmap | Two positions and a colour: a grid of cells, each coloured by its value. | [Lecture 7, slide 90](lectures/lecture_7.md) |
 | hexadecimal | Base 16, digits 0 to 9 and A to F: one digit for four bits, two for a byte. | [Lecture 3, slide 18](lectures/lecture_3.md); also Week 1 (2027), slide 16 |
-| hidden layer | Neurons between the inputs and the output. | Week 14 (2027), slide 51 |
+| hidden layer | Neurons between the inputs and the output. | Week 14 (2027), slide 52 |
 | histogram | Values counted in bins of equal width, one bar per bin. | [Lecture 7, slide 84](lectures/lecture_7.md); also [Lecture 8, slide 14](lectures/lecture_8.md), Week 7 (2027), slide 7, Week 8 (2027), slide 4 |
 | history | The commits of a repository, each pointing to its parent. | Week 5 (2027), slide 10 |
 
@@ -215,7 +215,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | independent measurements | Measurements whose errors do not depend on one another. | Week 9 (2027), slide 33 |
 | information | What the symbols say once their kind, source, row and unit are known. | [Lecture 2, slide 7](lectures/lecture_2.md) |
 | instruction | One step a CPU can do: load, add, compare, jump. | Week 2 (2027), slide 34 |
-| instruction tuning | Training a pretrained model further on questions and the answers people want. | Week 14 (2027), slide 52 |
+| instruction tuning | Training a pretrained model further on questions and the answers people want. | Week 14 (2027), slide 53 |
 | integer of fixed width | A whole number in a set number of bits: 8 bits hold −128 to 127. | Week 2 (2027), slide 16 |
 | intercept | The value of the line at x = 0: b̂ = 7.41 °C, the line in 2016. | [Lecture 9, slide 45](lectures/lecture_9.md) |
 | interpreter | The program `python`, which carries out the lines one by one from the top. | [Lecture 5, slide 6](lectures/lecture_5.md) |
@@ -242,7 +242,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | label | The answer a row is known to have: signal or background. | Week 14 (2027), slide 6 |
 | latency | The time from asking for a byte to having it: 1 ns from a cache, 100 ns from memory, 10 ms from a disk. | Week 2 (2027), slide 52 |
-| leakage | An input that exists only because the label is known. | Week 14 (2027), slide 30 |
+| leakage | An input that exists only because the label is known. | Week 14 (2027), slide 31 |
 | least squares | Choosing the parameters with the smallest sum of squared misses, S. | [Lecture 9, slide 42](lectures/lecture_9.md); also Week 10 (2027), slide 34 |
 | legend | The list of each colour or shape with a sample of it. | Week 7 (2027), slide 18 |
 | LF, CRLF | Line breaks: `0A` (LF) on macOS and Linux, `0D 0A` (CRLF) on Windows. | [Lecture 3, slide 42](lectures/lecture_3.md) |
@@ -259,7 +259,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | long-run mean | What very many years of the same climate would average to. | [Lecture 8, slide 3](lectures/lecture_8.md) |
 | look-elsewhere effect | Looking in many places raises the chance that one shows a large excess by chance. | Week 11 (2027), slide 40 |
 | loop | A block run once for each item: for value in values. | Week 4 (2027), slide 18; also Week 6 (2027), slide 9 |
-| loss | How wrong the outputs are, as one number a training step makes smaller. | Week 14 (2027), slide 23 |
+| loss | How wrong the outputs are, as one number a training step makes smaller. | Week 14 (2027), slide 22 |
 | `ls` | Lists what is in the working directory, or in a named folder: `ls backup`. | [Lecture 3, slide 54](lectures/lecture_3.md) |
 
 ## M
@@ -293,7 +293,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | name | A word that refers to a value: total = 0 puts the name total on 0. | Week 4 (2027), slide 12 |
 | neuron | A weighted sum of inputs plus a bias, passed through a sigmoid. | Week 14 (2027), slide 14 |
-| next-word counts | How often each word follows a given word in a text. | Week 14 (2027), slide 37 |
+| next-word counts | How often each word follows a given word in a text. | Week 14 (2027), slide 38 |
 | nominal | Categories with no order, such as cities or postcodes: counted, not averaged. | [Lecture 2, slide 22](lectures/lecture_2.md) |
 
 ## O
@@ -336,7 +336,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Poisson scatter | The scatter of a count about its expected value: ± √n. | Week 9 (2027), slide 13 |
 | polynomial | A sum of powers of x, each with its own number: a + b x + c x². | Week 10 (2027), slide 55 |
 | power law | y = c × x^k: a straight line on log–log axes, with slope k. | Week 10 (2027), slide 60 |
-| pretraining | Training a language model to predict the next token of a very large text. | Week 14 (2027), slide 50 |
+| pretraining | Training a language model to predict the next token of a very large text. | Week 14 (2027), slide 51 |
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Lecture 8, slide 26](lectures/lecture_8.md); also Week 8 (2027), slide 36 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | [Lecture 9, slide 57](lectures/lecture_9.md) |
 | process | A program while it runs, with its own memory and a number. | Week 2 (2027), slide 59; also Week 3 (2027), slide 11 |
@@ -411,7 +411,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | shell | The program that reads a typed line and starts the program it names: zsh or Git Bash. | [Lecture 3, slide 52](lectures/lecture_3.md); also [Lecture 4, slide 6](lectures/lecture_4.md), Week 3 (2027), slide 10 |
 | shell variable | A name the shell keeps a value under: `name=value` sets it, `$name` reads it. | [Lecture 4, slide 14](lectures/lecture_4.md) |
 | sideband | A range of mass beside the window, with background only, used to predict the background inside it. | Week 11 (2027), slide 10; also Week 13 (2027), slide 17 |
-| sigmoid | The curve that turns a score into a number between 0 and 1. | Week 14 (2027), slide 20 |
+| sigmoid | The curve that turns a score into a number between 0 and 1. | Week 14 (2027), slide 19 |
 | signal | The candidates from the decay looked for. | Week 11 (2027), slide 6; also Week 13 (2027), slide 17 |
 | signal window | The range of mass where the signal lies. | Week 11 (2027), slide 10 |
 | significance | How many uncertainties the signal stands above zero: z for a yield. | Week 11 (2027), slide 18 |
@@ -462,7 +462,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | tidy table | One observation per row, one variable per column and one value per cell. | [Lecture 2, slide 23](lectures/lecture_2.md) |
 | tier | A level of the grid: CERN's Tier 0, national Tier 1 centres, university Tier 2s. | Week 13 (2027), slide 53 |
 | time series | Each value at its date, a line between neighbours, so a change reads as a slope. | Week 7 (2027), slide 53 |
-| token | A piece of text a language model reads and writes: a word or part of one. | Week 14 (2027), slide 36 |
+| token | A piece of text a language model reads and writes: a word or part of one. | Week 14 (2027), slide 37 |
 | tolerance | How far two numbers may differ and still count as equal. | Week 12 (2027), slide 26 |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | Week 10 (2027), slide 38 |
