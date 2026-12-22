@@ -1538,6 +1538,11 @@
    "week": 14
   },
   {
+   "term": "language model",
+   "meaning": "Text in, a share for each possible next word out.",
+   "week": 14
+  },
+  {
    "term": "token",
    "meaning": "A piece of text a language model reads and writes: a word or part of one.",
    "week": 14
@@ -1545,6 +1550,11 @@
   {
    "term": "next-word counts",
    "meaning": "How often each word follows a given word in a text.",
+   "week": 14
+  },
+  {
+   "term": "context",
+   "meaning": "The words or tokens a model reads before the next one; a model has a largest number of them.",
    "week": 14
   },
   {
@@ -1559,7 +1569,7 @@
   },
   {
    "term": "attention",
-   "meaning": "A weighted mean of the other words, with weights from how well each matches the current word.",
+   "meaning": "A weighted mean over the words so far, with weights from how well each matches the current word.",
    "week": 14
   },
   {
@@ -1570,6 +1580,11 @@
   {
    "term": "instruction tuning",
    "meaning": "Training a pretrained model further on questions and the answers people want.",
+   "week": 14
+  },
+  {
+   "term": "tool call",
+   "meaning": "Text written by the model that the chat tool carries out, here a program that it runs; the result is appended to the text.",
    "week": 14
   }
  ]

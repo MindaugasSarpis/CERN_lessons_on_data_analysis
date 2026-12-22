@@ -288,7 +288,12 @@ The lecture's prompt, typed into a chat tool, then checked against what a column
 2. On the board: the machine's accuracy, the columns it used, the rows it
    trained and tested on, and whether it gave a baseline.
 
-3. A second new chat, the same file, the prompt as a specification:
+3. In the reply, mark three things: the lines the model wrote as a
+   program, the lines the tool printed, and the number of the last
+   sentence. On the board: the printed line the accuracy was copied from,
+   and one sentence of the reply that has no printed line behind it.
+
+4. A second new chat, the same file, the prompt as a specification:
 
     ```text
     The file has 818238 rows. Label is s or b. Use only the 30 columns whose
@@ -298,7 +303,7 @@ The lecture's prompt, typed into a chat tool, then checked against what a column
     same rows, the four counts, and the code.
     ```
 
-4. Then the check the machine was not asked for: the same model with
+5. Then the check the machine was not asked for: the same model with
    `Weight`, one cut on `Weight` alone, and one cut on all 31 columns with
    each left out in turn.
 
@@ -347,7 +352,7 @@ both sides stay mostly background, and 0.6597 is the score of "always
 background". The lecture's cut on the transverse mass, chosen by rows
 right, scores 0.6973.
 
-**Notice:** with `Weight` the trees reach 1.0, and one cut on `Weight` alone at 0.0126 does too; without it, 0.8394. When the first prompt was run in five new chats on 22 December 2026, every reply left `Weight` out and said why, gave the baseline, and reported 84.1 to 84.2% on test rows it chose itself (`b` and `v`, or `v` only). Today's replies may differ: the loop above is the check either way.
+**Notice:** with `Weight` the trees reach 1.0, and one cut on `Weight` alone at 0.0126 does too; without it, 0.8394. When the first prompt was run in five new chats on 22 December 2026, every reply left `Weight` out (three said why: the weights follow from the label), gave the baseline, and reported 84.1 to 84.2% on test rows it chose itself (`b` and `v` together, `b` and `v` apart, or `v` only). Today's replies may differ: the loop above is the check either way.
 
 **Ask the room:** which of the two results do you trust, and what would you check first?
 
@@ -673,12 +678,13 @@ Two or three pairs show their two numbers, the LLM's and the one-line rule's.
     the one-line rule (a maximum below the day's mean). Counted against a
     reference, a false alarm may be a value the reference missed.
 
-**Ask the room:** what would a run at temperature 0 change in the spread of the five?
+**Ask the room:** what would change in the spread of the five if every token were the first choice and not a draw?
 
 ??? note "Answer"
-    Five draws at temperature 0 give the same reply each time: the spread
-    goes to 0, the efficiency does not get better. The ± of one share,
-    0.05 here, stays: it comes from the 118 days, not from the tool.
+    The five replies would be one reply: the spread goes to 0, the
+    efficiency does not get better. The ± of one share, 0.05 here, stays:
+    it comes from the 118 days, not from the tool. In the lecture, twenty
+    draws after "of" at T = 0.1 were twenty times "the".
 
 An LLM is measured like any classifier: with counts against a reference, more than once.
 
@@ -712,6 +718,73 @@ environment from its `environment.yml` under another name (`conda env
 create -f environment.yml -n classmate --yes`), run its one command, and
 open one issue as a referee: what ran, what did not, and the first line of the
 error.
+
+---
+
+### 12. The next word in Faraday's lectures, counted and drawn { #candle }
+
+<!-- 10 min -->
+
+The language model of the lecture's first counts, with Python's standard library alone. Predict first, on paper: twelve words after "because", each the most frequent follower of the word before it.
+
+The text is Project Gutenberg eBook 14474, Michael Faraday's *The Chemical
+History of a Candle* (public domain in the USA, Project Gutenberg licence),
+read by the script from its public address (0.2 MB). The words are cut by
+the rule of the [lecture page](../lectures/lecture_14.md): the six candle
+lectures, without the text in square brackets, in lower case; a word is a
+run of letters with one inner apostrophe allowed.
+
+```python title="candle.py"
+import random
+import re
+import urllib.request
+from collections import Counter, defaultdict
+
+URL = "https://www.gutenberg.org/cache/epub/14474/pg14474.txt"
+text = urllib.request.urlopen(URL).read().decode("utf-8")
+text = text.split("\nLECTURE I.")[2].split("\nLECTURE ON PLATINUM")[0]  # [1] is the contents
+text = re.sub(r"\[[^\]]*\]", " ", "Lecture I. " + text)      # figure labels, note numbers
+text = text.replace("’", "'").replace("_", " ").lower()
+words = re.findall(r"[a-zæ]+(?:'[a-zæ]+)?", text)
+
+after = defaultdict(Counter)                                 # word -> counts of the next word
+for word, following in zip(words, words[1:]):
+    after[word][following] += 1
+print(len(words), "words,", len(set(words)), "different")
+for word in ["piece", "of"]:
+    print(word, after[word].total(), after[word].most_common(3))
+
+first, drawn = ["because"], ["because"]
+random.seed(14)
+for _ in range(12):
+    first.append(after[first[-1]].most_common(1)[0][0])
+    row = after[drawn[-1]]
+    drawn += random.choices(list(row), weights=row.values())
+print("first choices:", " ".join(first))
+print("drawn:        ", " ".join(drawn))
+```
+
+```text
+$ python candle.py
+33236 words, 2450 different
+piece 57 [('of', 51), ('and', 3), ('on', 1)]
+of 1156 [('the', 330), ('a', 63), ('this', 58)]
+first choices: because the air and the air and the air and the air and
+drawn:         because it we can close the mere burning there is burnt in there
+```
+
+`Counter` counts the values it is given; `defaultdict(Counter)` makes an
+empty one for every new word. `random.choices(..., weights=...)` draws one
+follower with its count as the weight, and `random.seed(14)` makes the
+draws the same on every laptop with this version of Python.
+
+**Notice:** the first choices run in a circle: "the" is followed most often by "air", "air" by "and", "and" by "the". In the drawn line every pair of neighbouring words stands in the text; the line does not.
+
+**Ask the room:** change the seed to 15. What stays the same?
+
+??? note "Answer"
+    The counts and the line of first choices. The drawn line changes: the
+    same shares, another draw.
 
 ---
 

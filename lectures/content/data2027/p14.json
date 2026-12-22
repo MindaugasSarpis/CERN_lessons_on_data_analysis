@@ -258,6 +258,11 @@
   "unit": "collisions",
   "value": 691.98861
  },
+ "baseline_v_share": {
+  "how": "always background on the rows of KaggleSet v",
+  "unit": "share",
+  "value": 0.65848222
+ },
  "best_single_cut_30_column": {
   "how": "column of the best single cut over the 30 columns",
   "unit": "",
@@ -501,6 +506,29 @@
    "words": 6023
   }
  },
+ "candle_VI_new_words": {
+  "how": "words of Lecture VI that Lectures I-V never hold",
+  "unit": "words",
+  "value": {
+   "different": 238,
+   "most_frequent": [
+    [
+     "respiration",
+     17
+    ],
+    [
+     "food",
+     5
+    ],
+    [
+     "start",
+     5
+    ]
+   ],
+   "of": 6023,
+   "words": 331
+  }
+ },
  "candle_after_piece_of": {
   "how": "words after 'piece of'",
   "unit": "",
@@ -535,10 +563,202 @@
    ]
   }
  },
- "candle_at_rest": {
-  "how": "after 'at', beyond the three most frequent followers",
-  "unit": "occurrences",
-  "value": 49
+ "candle_answer": {
+  "how": "the sentence that follows the question in the text, each word given the one before (the first after 'water'): count of the pair / pairs the given word starts, -ln of the share, the counted model's first choice; places where that is the text's word; the product of the seven shares",
+  "unit": "",
+  "value": {
+   "counts": [
+    69,
+    930,
+    1,
+    122,
+    645,
+    2271,
+    295
+   ],
+   "first_choice_is_the_text": 2,
+   "ids": [
+    577,
+    45,
+    1964,
+    1302,
+    12,
+    4,
+    309
+   ],
+   "lecture": [
+    4
+   ],
+   "mean_loss": 2.9250155,
+   "one_in": 780236930.0,
+   "places": 7,
+   "product": 1.281662e-09,
+   "steps": [
+    {
+     "count": 3,
+     "first_choice": "and",
+     "given": "water",
+     "minus_ln": 4.5883631,
+     "of": 295,
+     "share": 0.010169492,
+     "top3": [
+      [
+       "and",
+       48
+      ],
+      [
+       "in",
+       13
+      ],
+      [
+       "i",
+       12
+      ]
+     ],
+     "word": "because"
+    },
+    {
+     "count": 15,
+     "first_choice": "the",
+     "given": "because",
+     "minus_ln": 1.5260563,
+     "of": 69,
+     "share": 0.2173913,
+     "top3": [
+      [
+       "the",
+       16
+      ],
+      [
+       "it",
+       15
+      ],
+      [
+       "we",
+       10
+      ]
+     ],
+     "word": "it"
+    },
+    {
+     "count": 1,
+     "first_choice": "is",
+     "given": "it",
+     "minus_ln": 6.8351846,
+     "of": 930,
+     "share": 0.0010752688,
+     "top3": [
+      [
+       "is",
+       190
+      ],
+      [
+       "and",
+       47
+      ],
+      [
+       "will",
+       42
+      ]
+     ],
+     "word": "finds"
+    },
+    {
+     "count": 1,
+     "first_choice": "oxygen",
+     "given": "finds",
+     "minus_ln": 0.0,
+     "of": 1,
+     "share": 1.0,
+     "top3": [
+      [
+       "oxygen",
+       1
+      ]
+     ],
+     "word": "oxygen"
+    },
+    {
+     "count": 5,
+     "first_choice": "and",
+     "given": "oxygen",
+     "minus_ln": 3.1945831,
+     "of": 122,
+     "share": 0.040983607,
+     "top3": [
+      [
+       "and",
+       26
+      ],
+      [
+       "which",
+       7
+      ],
+      [
+       "from",
+       6
+      ]
+     ],
+     "word": "in"
+    },
+    {
+     "count": 205,
+     "first_choice": "the",
+     "given": "in",
+     "minus_ln": 1.1462403,
+     "of": 645,
+     "share": 0.31782946,
+     "top3": [
+      [
+       "the",
+       205
+      ],
+      [
+       "this",
+       52
+      ],
+      [
+       "a",
+       48
+      ]
+     ],
+     "word": "the"
+    },
+    {
+     "count": 94,
+     "first_choice": "air",
+     "given": "the",
+     "minus_ln": 3.1846808,
+     "of": 2271,
+     "share": 0.041391458,
+     "top3": [
+      [
+       "air",
+       137
+      ],
+      [
+       "candle",
+       115
+      ],
+      [
+       "water",
+       94
+      ]
+     ],
+     "word": "water"
+    }
+   ],
+   "text": "Because it finds oxygen in the water.",
+   "words": [
+    "because",
+    "it",
+    "finds",
+    "oxygen",
+    "in",
+    "the",
+    "water"
+   ]
+  }
  },
  "candle_attention": {
   "how": "counts at distance 3, 2, 1 before the gap, as shares of five words; scores = ask x hold, added; softmax; weighted mean of the three rows",
@@ -818,21 +1038,23 @@
    "loss_table": {
     "attention": {
      "carbonic": 0.07085483,
-     "piece": 1.0873654
+     "piece": 1.2322207
     },
     "last": {
      "carbonic": 0.07085483,
-     "piece": 3.1985299
+     "piece": 3.3260368
     },
     "two_back": {
      "carbonic": 0.8840694,
-     "piece": 1.0873654
+     "piece": 1.2322207
     }
    },
+   "loss_table_score": 3,
    "loss_table_words": {
     "carbonic": "acid",
-    "piece": "wood"
+    "piece": "potassium"
    },
+   "potassium_share_weight_on_last": 0.035935243,
    "score_grid": [
     0.0,
     0.5,
@@ -864,27 +1086,6 @@
   "unit": "items",
   "value": 123
  },
- "candle_card_sentence_ids": {
-  "how": "ids of the card's sentence",
-  "unit": "",
-  "value": [
-   159,
-   60,
-   309,
-   274,
-   228,
-   19,
-   4,
-   3
-  ]
- },
- "candle_card_sentence_lecture": {
-  "how": "lectures holding the sentence",
-  "unit": "lecture",
-  "value": [
-   3
-  ]
- },
  "candle_contexts": {
   "how": "possible contexts of 1, 2, 3 words",
   "unit": "rows",
@@ -909,46 +1110,124 @@
   "unit": "triples",
   "value": 27102
  },
- "candle_followers": {
-  "how": "followers of chosen words (count, pairs it starts, distinct followers, top 8)",
+ "candle_excerpts": {
+  "how": "NextWordCounts: the sentences shown for the words the opening passage does not hold; each stands in the text as written and holds its word, none holds the question or its answer",
   "unit": "",
   "value": {
-   "at": {
-    "as_first_of_pair": 118,
-    "count": 118,
-    "different": 28,
+   "because": {
+    "lecture": "III",
+    "text": "Why does the ice float?—think of that, and philosophise. Because the ice is larger than the quantity of water which can produce it; and therefore the ice weighs the lighter, and the water is the heavier."
+   },
+   "carbonic": {
+    "lecture": "V",
+    "text": "There, you see, we have this bladder floating on the carbonic acid; and if I evolve some more of the carbonic acid, the bladder will be lifted up higher."
+   },
+   "piece": {
+    "lecture": "VI",
+    "text": "Here is the jar of oxygen, and here is the piece of charcoal, to which I have fastened a little piece of wood, which I can set fire to, and so commence the combustion, which I could not conveniently do without."
+   },
+   "water": {
+    "lecture": "III",
+    "text": "Why does the ice float?—think of that, and philosophise. Because the ice is larger than the quantity of water which can produce it; and therefore the ice weighs the lighter, and the water is the heavier."
+   }
+  }
+ },
+ "candle_false_sentence": {
+  "how": "count of each pair / pairs its first word starts, the product, and whether the words stand in the text in this order",
+  "unit": "",
+  "value": {
+   "nitrogen does not support combustion": {
+    "every_pair_occurs": true,
+    "factors": [
+     [
+      1,
+      19
+     ],
+     [
+      29,
+      59
+     ],
+     [
+      1,
+      230
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "product": 7.4984809e-05,
+    "sentence_occurs": true
+   },
+   "oxygen does not support combustion": {
+    "every_pair_occurs": true,
+    "factors": [
+     [
+      1,
+      122
+     ],
+     [
+      29,
+      59
+     ],
+     [
+      1,
+      230
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "product": 1.1677962e-05,
+    "sentence_occurs": false
+   },
+   "the_text_holds": {
+    "the nitrogen does not support combustion": true,
+    "this oxygen supports the combustion": true
+   }
+  }
+ },
+ "candle_followers_question": {
+  "how": "followers of words of the question, of its answer and of the demo's buttons (count, pairs it starts, distinct followers, top 8)",
+  "unit": "",
+  "value": {
+   "because": {
+    "as_first_of_pair": 69,
+    "count": 69,
+    "different": 15,
     "top": [
      [
       "the",
-      45
-     ],
-     [
-      "once",
-      18
-     ],
-     [
-      "home",
-      6
-     ],
-     [
-      "a",
-      5
+      16
      ],
      [
       "it",
+      15
+     ],
+     [
+      "we",
+      10
+     ],
+     [
+      "you",
       5
      ],
      [
-      "one",
+      "of",
       5
      ],
      [
-      "last",
+      "there",
       4
      ],
      [
-      "all",
+      "i",
       3
+     ],
+     [
+      "that",
+      2
      ]
     ]
    },
@@ -967,80 +1246,24 @@
      ]
     ]
    },
-   "it": {
-    "as_first_of_pair": 930,
-    "count": 930,
-    "different": 227,
-    "top": [
-     [
-      "is",
-      190
-     ],
-     [
-      "and",
-      47
-     ],
-     [
-      "will",
-      42
-     ],
-     [
-      "does",
-      24
-     ],
-     [
-      "burns",
-      24
-     ],
-     [
-      "in",
-      22
-     ],
-     [
-      "has",
-      18
-     ],
-     [
-      "to",
-      16
-     ]
-    ]
-   },
-   "lime": {
-    "as_first_of_pair": 43,
-    "count": 43,
-    "different": 10,
+   "decompose": {
+    "as_first_of_pair": 1,
+    "count": 1,
+    "different": 1,
     "top": [
      [
       "water",
-      31
-     ],
-     [
-      "and",
-      3
-     ],
-     [
-      "which",
-      2
-     ],
-     [
-      "a",
       1
-     ],
+     ]
+    ]
+   },
+   "finds": {
+    "as_first_of_pair": 1,
+    "count": 1,
+    "different": 1,
+    "top": [
      [
-      "in",
-      1
-     ],
-     [
-      "if",
-      1
-     ],
-     [
-      "light",
-      1
-     ],
-     [
-      "produced",
+      "oxygen",
       1
      ]
     ]
@@ -1084,42 +1307,30 @@
      ]
     ]
    },
-   "see": {
-    "as_first_of_pair": 263,
-    "count": 263,
-    "different": 58,
+   "piece": {
+    "as_first_of_pair": 57,
+    "count": 57,
+    "different": 5,
     "top": [
      [
-      "the",
-      33
+      "of",
+      51
      ],
      [
-      "what",
-      33
+      "and",
+      3
      ],
      [
-      "how",
-      32
+      "on",
+      1
      ],
      [
-      "that",
-      27
+      "which",
+      1
      ],
      [
-      "it",
-      13
-     ],
-     [
-      "by",
-      10
-     ],
-     [
-      "whether",
-      9
-     ],
-     [
-      "here",
-      7
+      "started",
+      1
      ]
     ]
    },
@@ -1162,85 +1373,68 @@
      ]
     ]
    },
-   "you": {
-    "as_first_of_pair": 665,
-    "count": 665,
-    "different": 105,
+   "water": {
+    "as_first_of_pair": 295,
+    "count": 295,
+    "different": 93,
     "top": [
      [
-      "see",
-      112
+      "and",
+      48
      ],
      [
-      "will",
-      94
+      "in",
+      13
      ],
      [
-      "have",
-      42
+      "i",
+      12
      ],
      [
-      "may",
-      38
+      "is",
+      10
      ],
      [
-      "can",
-      32
+      "which",
+      10
      ],
      [
-      "know",
-      25
+      "into",
+      10
      ],
      [
-      "that",
-      21
+      "we",
+      10
      ],
      [
-      "to",
-      19
+      "the",
+      8
      ]
     ]
    }
   }
  },
- "candle_generate_drawn": {
-  "how": "mulberry32(3) of components/demo/rng.js; followers ordered by count, then id; the first whose running count passes r x the word's count; 12 words after 'the'",
-  "unit": "",
-  "value": "the acid and by the bladder will do not merely let us and"
- },
- "candle_generate_drawn_in_text": {
-  "how": "the drawn line from 'the': every neighbouring pair occurs in the text; the line as a whole does not",
+ "candle_generate_because": {
+  "how": "NextWordCounts from 'because': 12 words by the most frequent follower; the first three drawn lines (mulberry32 with seeds 3, 4, 5); whether every pair of a drawn line, and the line itself, stands in the text",
   "unit": "",
   "value": {
-   "every_pair_occurs": true,
-   "line_occurs": false
-  }
- },
- "candle_generate_drawn_more": {
-  "how": "the first three drawn lines from each word (seeds 3, 4, 5)",
-  "unit": "",
-  "value": {
-   "at": [
-    "at last time that the bladder will do not merely let us and",
-    "at different kinds of the other thing to recognise hydrogen this very same",
-    "at one burning in our purpose i place when our experiment from what"
+   "drawn": [
+    "because of the light the bladder will do not merely let us and",
+    "because when i am about to do not sour it still higher you",
+    "because of sugar or chalk to understand thoroughly these pieces of being changed"
    ],
-   "the": [
-    "the acid and by the bladder will do not merely let us and",
-    "the darkest part of the other thing to recognise hydrogen this very same",
-    "the temperature which we get the steam into it why it for years"
+   "every_pair_occurs": [
+    true,
+    true,
+    true
    ],
-   "you": [
-    "you i have this is bad burning so that is left behind me",
-    "you ought to shew you will have here crushing itself burning like that",
-    "you how moulds are most intense fire the heat them a telegram if"
-   ]
+   "line_occurs": [
+    false,
+    false,
+    false
+   ],
+   "top": "because the air and the air and the air and the air and"
   }
- },
- "candle_generate_greedy": {
-  "how": "most frequent follower, 12 words after 'the'",
-  "unit": "",
-  "value": "the air and the air and the air and the air and the"
  },
  "candle_id_last": {
   "how": "the last id",
@@ -1298,14 +1492,6 @@
   "unit": "",
   "value": 7.7016524
  },
- "candle_minus_ln_the_after_of": {
-  "how": "-ln of the unrounded and of the rounded share",
-  "unit": "",
-  "value": [
-   1.2536284,
-   1.2552661
-  ]
- },
  "candle_once": {
   "how": "words that occur once",
   "unit": "words",
@@ -1320,16 +1506,16 @@
   "how": "whether the passage holds the words the slides name; NextWordCounts offers all six as buttons",
   "unit": "",
   "value": {
-   "at": false,
+   "because": false,
    "carbonic": false,
-   "lime": false,
    "of": true,
+   "piece": false,
    "the": true,
-   "you": true
+   "water": false
   }
  },
- "candle_passage_holds_room_sentence": {
-  "how": "must be false",
+ "candle_passage_holds_answer": {
+  "how": "whether the passage holds the question or its answer: must be false",
   "unit": "",
   "value": false
  },
@@ -1338,196 +1524,516 @@
   "unit": "words",
   "value": 88
  },
- "candle_room_hits": {
-  "how": "places where the most frequent follower is the text's word",
-  "unit": "places of 7",
-  "value": 5
- },
- "candle_room_losses": {
-  "how": "-ln of each of the seven shares, and their mean",
+ "candle_pieces": {
+  "how": "the different characters of the 2450 words; the merges (left piece, right piece, how often the pair stands); the question cut into pieces after 0, 2 and 300 merges, with the tokens of the whole text, under both ways of breaking a tie",
   "unit": "",
   "value": {
-   "mean": 2.1604387,
-   "minus_ln": [
-    1.7812882,
-    2.1064181,
-    1.8893979,
-    3.6571308,
-    1.7346011,
-    1.1462403,
-    2.8079946
-   ]
-  }
- },
- "candle_room_product": {
-  "how": "product of the seven shares",
-  "unit": "",
-  "value": 2.704791e-07
- },
- "candle_room_sentence_lecture": {
-  "how": "lectures holding the sentence",
-  "unit": "lecture",
-  "value": [
-   4
-  ]
- },
- "candle_room_steps": {
-  "how": "the room's sentence, each word given the one before",
-  "unit": "",
-  "value": [
-   {
-    "count": 112,
-    "given": "you",
-    "of": 665,
-    "share": 0.16842105,
-    "top3": [
+   "letters": 28,
+   "letters_in_the_text": 134964,
+   "letters_listed": "'abcdefghijklmnopqrstuvwxyzæ",
+   "rule": "pairs inside a word, each word counted as often as it stands; a tie goes to the pair first in the alphabet",
+   "tie_first_in_alphabet": {
+    "after": {
+     "0": {
+      "pieces": "w·h·y d·o·e·s a p·i·e·c·e o·f p·o·t·a·s·s·i·u·m d·e·c·o·m·p·o·s·e w·a·t·e·r",
+      "pieces_in_use": 28,
+      "tokens": 38,
+      "tokens_of_the_text": 134964,
+      "words_that_are_one_piece": 11
+     },
+     "2": {
+      "pieces": "w·h·y d·o·e·s a p·i·e·c·e o·f p·o·t·a·s·s·i·u·m d·e·c·o·m·p·o·s·e w·a·t·e·r",
+      "pieces_in_use": 30,
+      "tokens": 38,
+      "tokens_of_the_text": 126970,
+      "words_that_are_one_piece": 12
+     },
+     "300": {
+      "pieces": "wh·y does a piece of po·t·ass·i·um de·com·pose water",
+      "pieces_in_use": 319,
+      "tokens": 15,
+      "tokens_of_the_text": 54225,
+      "words_that_are_one_piece": 142
+     }
+    },
+    "first_tie_at_merge": 42,
+    "merges_1_to_12": [
      [
-      "see",
-      112
+      "t",
+      "h",
+      4871
      ],
      [
-      "will",
-      94
+      "th",
+      "e",
+      3123
      ],
      [
-      "have",
-      42
-     ]
-    ],
-    "word": "see"
-   },
-   {
-    "count": 32,
-    "given": "see",
-    "of": 263,
-    "share": 0.121673,
-    "top3": [
-     [
-      "the",
-      33
-     ],
-     [
-      "what",
-      33
-     ],
-     [
-      "how",
-      32
-     ]
-    ],
-    "word": "how"
-   },
-   {
-    "count": 13,
-    "given": "how",
-    "of": 86,
-    "share": 0.15116279,
-    "top3": [
-     [
-      "it",
-      13
-     ],
-     [
-      "is",
-      7
-     ],
-     [
-      "beautifully",
-      7
-     ]
-    ],
-    "word": "it"
-   },
-   {
-    "count": 24,
-    "given": "it",
-    "of": 930,
-    "share": 0.025806452,
-    "top3": [
-     [
-      "is",
-      190
-     ],
-     [
-      "and",
-      47
-     ],
-     [
-      "will",
-      42
-     ]
-    ],
-    "word": "burns"
-   },
-   {
-    "count": 9,
-    "given": "burns",
-    "of": 51,
-    "share": 0.17647059,
-    "top3": [
-     [
-      "in",
-      9
-     ],
-     [
-      "with",
-      6
-     ],
-     [
-      "it",
-      5
-     ]
-    ],
-    "word": "in"
-   },
-   {
-    "count": 205,
-    "given": "in",
-    "of": 645,
-    "share": 0.31782946,
-    "top3": [
-     [
-      "the",
-      205
-     ],
-     [
-      "this",
-      52
+      "i",
+      "n",
+      2327
      ],
      [
       "a",
-      48
+      "n",
+      2312
+     ],
+     [
+      "e",
+      "r",
+      1850
+     ],
+     [
+      "a",
+      "t",
+      1714
+     ],
+     [
+      "o",
+      "u",
+      1525
+     ],
+     [
+      "o",
+      "n",
+      1474
+     ],
+     [
+      "an",
+      "d",
+      1421
+     ],
+     [
+      "i",
+      "t",
+      1412
+     ],
+     [
+      "i",
+      "s",
+      1397
+     ],
+     [
+      "r",
+      "e",
+      1335
      ]
     ],
-    "word": "the"
+    "merges_with_a_tie": 116
    },
-   {
-    "count": 137,
-    "given": "the",
-    "of": 2271,
-    "share": 0.060325848,
-    "top3": [
+   "tie_last_in_alphabet": {
+    "after": {
+     "0": {
+      "pieces": "w·h·y d·o·e·s a p·i·e·c·e o·f p·o·t·a·s·s·i·u·m d·e·c·o·m·p·o·s·e w·a·t·e·r",
+      "pieces_in_use": 28,
+      "tokens": 38,
+      "tokens_of_the_text": 134964,
+      "words_that_are_one_piece": 11
+     },
+     "2": {
+      "pieces": "w·h·y d·o·e·s a p·i·e·c·e o·f p·o·t·a·s·s·i·u·m d·e·c·o·m·p·o·s·e w·a·t·e·r",
+      "pieces_in_use": 30,
+      "tokens": 38,
+      "tokens_of_the_text": 126970,
+      "words_that_are_one_piece": 12
+     },
+     "300": {
+      "pieces": "wh·y does a piece of po·t·ass·i·um de·com·pose water",
+      "pieces_in_use": 319,
+      "tokens": 15,
+      "tokens_of_the_text": 54212,
+      "words_that_are_one_piece": 143
+     }
+    },
+    "first_tie_at_merge": 42,
+    "merges_1_to_12": [
      [
-      "air",
-      137
+      "t",
+      "h",
+      4871
+     ],
+     [
+      "th",
+      "e",
+      3123
+     ],
+     [
+      "i",
+      "n",
+      2327
+     ],
+     [
+      "a",
+      "n",
+      2312
+     ],
+     [
+      "e",
+      "r",
+      1850
+     ],
+     [
+      "a",
+      "t",
+      1714
+     ],
+     [
+      "o",
+      "u",
+      1525
+     ],
+     [
+      "o",
+      "n",
+      1474
+     ],
+     [
+      "an",
+      "d",
+      1421
+     ],
+     [
+      "i",
+      "t",
+      1412
+     ],
+     [
+      "i",
+      "s",
+      1397
+     ],
+     [
+      "r",
+      "e",
+      1335
+     ]
+    ],
+    "merges_with_a_tie": 115
+   }
+  }
+ },
+ "candle_position": {
+  "how": "the words one, two and three places after 'piece'; 'of the' against 'the of'; what follows 'a piece of'",
+  "unit": "",
+  "value": {
+   "a_piece_of": {
+    "count": 28,
+    "next": [
+     [
+      "potassium",
+      4
+     ],
+     [
+      "paper",
+      3
      ],
      [
       "candle",
-      115
+      2
      ],
      [
-      "water",
-      94
+      "iron",
+      2
+     ],
+     [
+      "phosphorus",
+      2
+     ],
+     [
+      "this",
+      1
      ]
+    ]
+   },
+   "of_piece": 0,
+   "of_the": 330,
+   "piece_of": 51,
+   "piece_plus_1": [
+    [
+     "of",
+     51
     ],
-    "word": "air"
-   }
-  ]
+    [
+     "and",
+     3
+    ],
+    [
+     "on",
+     1
+    ],
+    [
+     "started",
+     1
+    ],
+    [
+     "which",
+     1
+    ]
+   ],
+   "piece_plus_2": [
+    [
+     "wood",
+     7
+    ],
+    [
+     "potassium",
+     6
+    ],
+    [
+     "paper",
+     5
+    ],
+    [
+     "cane",
+     4
+    ],
+    [
+     "charcoal",
+     3
+    ]
+   ],
+   "piece_plus_3": [
+    [
+     "and",
+     6
+    ],
+    [
+     "in",
+     4
+    ],
+    [
+     "which",
+     4
+    ],
+    [
+     "there",
+     3
+    ],
+    [
+     "a",
+     3
+    ]
+   ],
+   "the_of": 0
+  }
  },
- "candle_share_acid_after_carbonic": {
-  "how": "63 / 64",
-  "unit": "share",
-  "value": 0.984375
+ "candle_question": {
+  "how": "the question as the text holds it: ids, counts, and each word given the one before (counted pairs)",
+  "unit": "",
+  "value": {
+   "counts": [
+    39,
+    59,
+    849,
+    57,
+    1156,
+    20,
+    1,
+    295
+   ],
+   "first_choice_is_the_text": 2,
+   "ids": [
+    420,
+    80,
+    2,
+    177,
+    31,
+    1428,
+    1963,
+    309
+   ],
+   "lecture": [
+    4
+   ],
+   "lecture_with_answer": [
+    4
+   ],
+   "mean_loss": 2.4327209,
+   "one_in": 24866850.0,
+   "places": 7,
+   "product": 4.021418e-08,
+   "steps": [
+    {
+     "count": 5,
+     "first_choice": "i",
+     "given": "why",
+     "minus_ln": 2.0541237,
+     "of": 39,
+     "share": 0.12820513,
+     "top3": [
+      [
+       "i",
+       6
+      ],
+      [
+       "it",
+       6
+      ],
+      [
+       "is",
+       5
+      ]
+     ],
+     "word": "does"
+    },
+    {
+     "count": 2,
+     "first_choice": "not",
+     "given": "does",
+     "minus_ln": 3.3843903,
+     "of": 59,
+     "share": 0.033898305,
+     "top3": [
+      [
+       "not",
+       29
+      ],
+      [
+       "it",
+       10
+      ],
+      [
+       "the",
+       3
+      ]
+     ],
+     "word": "a"
+    },
+    {
+     "count": 29,
+     "first_choice": "candle",
+     "given": "a",
+     "minus_ln": 3.3767634,
+     "of": 849,
+     "share": 0.034157833,
+     "top3": [
+      [
+       "candle",
+       83
+      ],
+      [
+       "little",
+       78
+      ],
+      [
+       "very",
+       36
+      ]
+     ],
+     "word": "piece"
+    },
+    {
+     "count": 51,
+     "first_choice": "of",
+     "given": "piece",
+     "minus_ln": 0.11122564,
+     "of": 57,
+     "share": 0.89473684,
+     "top3": [
+      [
+       "of",
+       51
+      ],
+      [
+       "and",
+       3
+      ],
+      [
+       "on",
+       1
+      ]
+     ],
+     "word": "of"
+    },
+    {
+     "count": 7,
+     "first_choice": "the",
+     "given": "of",
+     "minus_ln": 5.1068109,
+     "of": 1156,
+     "share": 0.0060553633,
+     "top3": [
+      [
+       "the",
+       330
+      ],
+      [
+       "a",
+       63
+      ],
+      [
+       "this",
+       58
+      ]
+     ],
+     "word": "potassium"
+    },
+    {
+     "count": 1,
+     "first_choice": "on",
+     "given": "potassium",
+     "minus_ln": 2.9957323,
+     "of": 20,
+     "share": 0.05,
+     "top3": [
+      [
+       "on",
+       3
+      ],
+      [
+       "i",
+       2
+      ],
+      [
+       "in",
+       2
+      ]
+     ],
+     "word": "decompose"
+    },
+    {
+     "count": 1,
+     "first_choice": "water",
+     "given": "decompose",
+     "minus_ln": 0.0,
+     "of": 1,
+     "share": 1.0,
+     "top3": [
+      [
+       "water",
+       1
+      ]
+     ],
+     "word": "water"
+    }
+   ],
+   "text": "Why does a piece of potassium decompose water?",
+   "words": [
+    "why",
+    "does",
+    "a",
+    "piece",
+    "of",
+    "potassium",
+    "decompose",
+    "water"
+   ]
+  }
+ },
+ "candle_question_marks": {
+  "how": "question marks between the heading of Lecture I and the Lecture on Platinum",
+  "unit": "characters",
+  "value": {
+   "per_lecture": [
+    16,
+    14,
+    8,
+    19,
+    20,
+    11
+   ],
+   "six_lectures": 88
+  }
  },
  "candle_share_the_after_of": {
   "how": "",
@@ -1573,14 +2079,6 @@
   "how": "whole text on its own counts",
   "unit": "",
   "value": 3.1618054
- },
- "candle_wood_of_alone": {
-  "how": "'wood' from the row of 'of' alone: 9 / 352, and its loss",
-  "unit": "",
-  "value": [
-   0.025568182,
-   3.6664066
-  ]
  },
  "candle_words": {
   "how": "words of the six lectures",
@@ -1794,6 +2292,47 @@
     "signal_kept": 80584,
     "signal_lost": 5083
    }
+  }
+ },
+ "cut_three_rows": {
+  "how": "rows 100000, 100001, 100007 through u = -0.03 x1 + 0.9 (the cut at 30 GeV as a score): yhat, the probability p given to the true label, -ln p; the product of the three p and its -ln; the same from the numbers as shown (three decimals)",
+  "unit": "",
+  "value": {
+   "loss_sum": 1.7837349,
+   "minus_ln_of_shown_product": 1.7837913,
+   "minus_ln_product": 1.7837349,
+   "product": 0.16800947,
+   "product_of_shown": 0.16805834,
+   "rows": {
+    "100000": {
+     "label": 1,
+     "loss": 1.0698254,
+     "p": 0.34306841,
+     "u": -0.64965,
+     "x1": 51.655,
+     "x2": 32.638,
+     "yhat": 0.34306841
+    },
+    "100001": {
+     "label": 0,
+     "loss": 0.2719601,
+     "p": 0.76188466,
+     "u": -1.16304,
+     "x1": 68.768,
+     "x2": 42.014,
+     "yhat": 0.23811534
+    },
+    "100007": {
+     "label": 1,
+     "loss": 0.44194943,
+     "p": 0.64278214,
+     "u": 0.58746,
+     "x1": 10.418,
+     "x2": 78.8,
+     "yhat": 0.64278214
+    }
+   },
+   "sum_of_shown_losses": 1.784
   }
  },
  "cutscore_mean_loss": {
@@ -2044,12 +2583,21 @@
   "unit": "",
   "value": {
    "-0.5": 0.60653066,
-   "-1.939": 0.14384773,
+   "-0.65": 0.52204578,
    "-2": 0.13533528,
    "0": 1.0,
-   "1.939": 6.9517957,
+   "0.65": 1.9155408,
    "2": 7.3890561
   }
+ },
+ "fn_exp_chain_0p65": {
+  "how": "e^0.650; 1 / (e^0.650 at three decimals); e^-0.650",
+  "unit": "",
+  "value": [
+   1.9155408,
+   0.52192067,
+   0.52204578
+  ]
  },
  "fn_ln": {
   "how": "natural log",
@@ -2076,6 +2624,7 @@
   "how": "sigmoid",
   "unit": "",
   "value": {
+   "-0.65": 0.34298954,
    "-1.5": 0.18242552,
    "-2": 0.11920292,
    "0": 0.5,
@@ -2083,119 +2632,14 @@
    "2": 0.88079708
   }
  },
- "fn_sigmoid_chain_1p939": {
-  "how": "1 + e^-1.939 and its inverse",
+ "fn_sigmoid_chain_m0p65": {
+  "how": "u = -0.650: e^0.650; 1 + its three decimals; the inverse of that; the sigmoid unrounded",
   "unit": "",
   "value": [
-   1.1438477,
-   0.87424224
-  ]
- },
- "fn_softmax_at": {
-  "how": "softmax of the scores / T",
-  "unit": "",
-  "value": {
-   "0.1": {
-    "e": [
-     3.4050629e+16,
-     3570467200000.0,
-     60466176.0
-    ],
-    "shares": [
-     0.99989515,
-     0.00010484661,
-     1.7755865e-09
-    ],
-    "total": 3.4054199e+16
-   },
-   "0.5": {
-    "e": [
-     2025.0,
-     324.0,
-     36.0
-    ],
-    "shares": [
-     0.8490566,
-     0.13584906,
-     0.01509434
-    ],
-    "total": 2385.0
-   },
-   "1": {
-    "e": [
-     45.0,
-     18.0,
-     6.0
-    ],
-    "shares": [
-     0.65217391,
-     0.26086957,
-     0.086956522
-    ],
-    "total": 69.0
-   },
-   "2": {
-    "e": [
-     6.7082039,
-     4.2426407,
-     2.4494897
-    ],
-    "shares": [
-     0.50059974,
-     0.31660708,
-     0.18279318
-    ],
-    "total": 13.400334
-   },
-   "3": {
-    "e": [
-     3.5568933,
-     2.6207414,
-     1.8171206
-    ],
-    "shares": [
-     0.44490334,
-     0.32780758,
-     0.22728908
-    ],
-    "total": 7.9947553
-   }
-  }
- },
- "fn_softmax_at_2dec": {
-  "how": "shares from the scores rounded to 2 decimals",
-  "unit": "",
-  "value": [
-   0.65309342,
-   0.26027016,
-   0.086636412
-  ]
- },
- "fn_softmax_at_3dec": {
-  "how": "shares from the scores rounded to 3 decimals",
-  "unit": "",
-  "value": [
-   0.65230006,
-   0.26073503,
-   0.086964908
-  ]
- },
- "fn_softmax_at_scores": {
-  "how": "ln 45, ln 18, ln 6",
-  "unit": "",
-  "value": [
-   3.8066625,
-   2.8903718,
-   1.7917595
-  ]
- },
- "fn_softmax_at_scores_div_0p1": {
-  "how": "scores at T = 0.1",
-  "unit": "",
-  "value": [
-   38.066625,
-   28.903718,
-   17.917595
+   1.9155408,
+   2.916,
+   0.34293553,
+   0.34298954
   ]
  },
  "fn_softmax_textbook": {
@@ -2230,10 +2674,15 @@
    }
   }
  },
- "fn_softmax_two_classes": {
-  "how": "scores (2, 0)",
+ "fn_softmax_two_scores_m0p65": {
+  "how": "scores (-0.650, 0): e^-0.650; the total of the shown numbers; 0.522 / 1.522; the share unrounded (the sigmoid of -0.650)",
   "unit": "",
-  "value": 0.88079708
+  "value": [
+   0.52204578,
+   1.522,
+   0.34296978,
+   0.34298954
+  ]
  },
  "hand_calibration": {
   "how": "the same for w1 = -0.03, w2 = 0.04, b = -0.9",
@@ -2326,74 +2775,10 @@
   "unit": "",
   "value": 0.56677664
  },
- "hand_row100007_doubled_u": {
-  "how": "u with w1, w2, b doubled",
-  "unit": "",
-  "value": 3.87892
- },
  "hand_share_train": {
   "how": "",
   "unit": "share",
   "value": 0.721612
- },
- "hand_three_loss_sum": {
-  "how": "sum of the three losses",
-  "unit": "",
-  "value": 1.7997519
- },
- "hand_three_minus_ln_product": {
-  "how": "-ln of the product",
-  "unit": "",
-  "value": 1.7997519
- },
- "hand_three_product": {
-  "how": "product of the three p, unrounded",
-  "unit": "",
-  "value": 0.16533991
- },
- "hand_three_product_rounded": {
-  "how": "product of the three shown numbers",
-  "unit": "",
-  "value": 0.16561076
- },
- "hand_three_rows": {
-  "how": "three rows through the hand-set neuron",
-  "unit": "",
-  "value": {
-   "100000": {
-    "label": 1,
-    "loss": 1.4206254,
-    "p": 0.2415629,
-    "u": -1.14413,
-    "w1x1": -1.54965,
-    "w2x2": 1.30552,
-    "x1": 51.655,
-    "x2": 32.638,
-    "yhat": 0.2415629
-   },
-   "100001": {
-    "label": 0,
-    "loss": 0.24478654,
-    "p": 0.78287163,
-    "u": -1.28248,
-    "w1x1": -2.06304,
-    "w2x2": 1.68056,
-    "x1": 68.768,
-    "x2": 42.014,
-    "yhat": 0.21712837
-   },
-   "100007": {
-    "label": 1,
-    "loss": 0.13433994,
-    "p": 0.87429281,
-    "u": 1.93946,
-    "w1x1": -0.31254,
-    "w2x2": 3.152,
-    "x1": 10.418,
-    "x2": 78.8,
-    "yhat": 0.87429281
-   }
-  }
  },
  "hand_u_above_1_loss": {
   "how": "mean loss of the rows with hand-set u > 1 under both sets of weights, and the change of the summed loss there and over all rows",
@@ -3259,15 +3644,15 @@
    }
   ]
  },
- "playground_row100007_u": {
-  "how": "u of row 100007 at each preset, exact",
+ "playground_row100000_u": {
+  "how": "u of row 100000 at each preset, exact",
   "unit": "",
   "value": {
    "background": -1.0,
-   "cut": 0.58746,
-   "doubled": 3.87892,
-   "hand": 1.93946,
-   "trained": 1.0001374
+   "cut": -0.64965,
+   "doubled": -2.28826,
+   "hand": -1.14413,
+   "trained": -0.9875097
   }
  },
  "pm_share_0p75_of_100000": {
@@ -3365,12 +3750,43 @@
   "unit": "parameters",
   "value": 1500000000.0
  },
- "pub_gpt3_parameters": {
-  "how": "published; opened 17 Dec 2026",
-  "quote": "175 billion parameters, 10x more than any previous non-sparse language model",
-  "source": "https://arxiv.org/abs/2005.14165 (Brown et al., 'Language Models are Few-Shot Learners', 28 May 2020)",
-  "unit": "parameters",
-  "value": 175000000000.0
+ "pub_gpt2_sizes": {
+  "how": "published; opened 22 Dec 2026",
+  "quote": "The vocabulary is expanded to 50,257. We also increase the context size from 512 to 1024 tokens | table 2: 1542M 48 1600 (parameters, layers, d_model) | for a total of 40 GB of text | Byte Pair Encoding (BPE) (Sennrich et al., 2015)",
+  "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf (Radford et al., 2019)",
+  "unit": "",
+  "value": {
+   "context_tokens": 1024,
+   "layers": 48,
+   "list_length": 1600,
+   "parameters_millions": 1542,
+   "pieces": 50257,
+   "text_GB": 40
+  }
+ },
+ "pub_gpt2_smallest": {
+  "how": "published; opened 22 Dec 2026",
+  "quote": "Table 2. Architecture hyperparameters for the 4 model sizes: 117M 12 768; 345M 24 1024; 762M 36 1280; 1542M 48 1600",
+  "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf (Radford et al., 2019)",
+  "unit": "",
+  "value": {
+   "layers": 12,
+   "list_length": 768,
+   "models": 4,
+   "parameters_millions": 117
+  }
+ },
+ "pub_gpt3_sizes": {
+  "how": "published; opened 22 Dec 2026",
+  "quote": "table 2.1: GPT-3 175B or “GPT-3”: n_params 175.0B, n_layers 96, d_model 12288 | All models use a context window of n_ctx = 2048 tokens",
+  "source": "https://arxiv.org/abs/2005.14165 (Brown et al., 2020; read at https://ar5iv.labs.arxiv.org/html/2005.14165)",
+  "unit": "",
+  "value": {
+   "context_tokens": 2048,
+   "layers": 96,
+   "list_length": 12288,
+   "parameters_billions": 175.0
+  }
  },
  "pub_hls4ml": {
   "how": "published; opened 17 Dec 2026",
@@ -3445,6 +3861,236 @@
   "unit": "",
   "value": 0.62245933
  },
+ "row100000_by_rule": {
+  "how": "u, yhat = sigmoid(u) and what the rule says for row 100000: the cut at 30 GeV as a score; the neuron by hand; the neuron trained on two columns (weights rounded as the slides print them, and unrounded); one neuron on 30 rescaled columns; the same with Weight as a 31st column (its rescaled value, its weight, their product); the best single cut on Weight",
+  "unit": "",
+  "value": {
+   "cut": {
+    "b": 0.9,
+    "says": "background",
+    "u": -0.64965,
+    "w1": -0.03,
+    "w2": 0.0,
+    "yhat": 0.34306841
+   },
+   "cut_on_Weight": {
+    "Weight": 0.0008144804,
+    "below_0p01": true,
+    "direction": "below",
+    "says": "signal",
+    "threshold": 0.012626722
+   },
+   "hand": {
+    "b": -0.9,
+    "says": "background",
+    "u": -1.14413,
+    "w1": -0.03,
+    "w2": 0.04,
+    "yhat": 0.2415629
+   },
+   "n30": {
+    "says": "background",
+    "u": -0.41917298,
+    "yhat": 0.39671467
+   },
+   "n31": {
+    "Weight_rescaled": -0.87682051,
+    "b": -7.5454725,
+    "product_Weight": 9.7678736,
+    "says": "signal",
+    "sum_other_30_products": -0.9197957,
+    "test_right": 95091,
+    "u": 1.3026055,
+    "weight_on_Weight": -11.140106,
+    "yhat": 0.78627315
+   },
+   "row": {
+    "EventId": 100000,
+    "Weight": 0.0008144804,
+    "label": "s",
+    "x1": 51.655,
+    "x2": 32.638
+   },
+   "trained2": {
+    "b": -0.316,
+    "says": "background",
+    "u": -0.9875097,
+    "u_unrounded_weights": -0.98429804,
+    "w1": -0.0257,
+    "w2": 0.0201,
+    "yhat": 0.27140424,
+    "yhat_unrounded_weights": 0.27203979
+   }
+  }
+ },
+ "scores_descent_of": {
+  "how": "the four scores after 'of' from 0, each step: score + eta x (share in the text - share of the model), eta = 1; the mean loss over the 352 places is -sum of share in the text x ln share of the model; the nudge: the score of 'the' raised by 0.01",
+  "unit": "",
+  "value": {
+   "after_1000": {
+    "ln_330_minus_ln_6": 4.0073332,
+    "score_the_minus_score_paper": 4.0073332
+   },
+   "counts": [
+    330,
+    9,
+    7,
+    6
+   ],
+   "eta": 1.0,
+   "ln_4": 1.3862944,
+   "lowest_possible": 0.30156434,
+   "nudge": {
+    "h": 0.01,
+    "loss": 1.3862944,
+    "loss_nudged": 1.3794288,
+    "minus_miss": -0.6875,
+    "slope": -0.68656094,
+    "slope_from_shown": -0.69
+   },
+   "places": 352,
+   "share_in_text": [
+    0.9375,
+    0.025568182,
+    0.019886364,
+    0.017045455
+   ],
+   "steps": {
+    "0": {
+     "mean_loss": 1.3862944,
+     "miss": [
+      0.6875,
+      -0.22443182,
+      -0.23011364,
+      -0.23295455
+     ],
+     "scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "shares": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    "1": {
+     "mean_loss": 0.84550975,
+     "miss": [
+      0.48286289,
+      -0.15708108,
+      -0.16172806,
+      -0.16405375
+     ],
+     "scores": [
+      0.6875,
+      -0.22443182,
+      -0.23011364,
+      -0.23295455
+     ],
+     "shares": [
+      0.45463711,
+      0.18264926,
+      0.18161442,
+      0.18109921
+     ]
+    },
+    "10": {
+     "mean_loss": 0.31842035,
+     "miss": [
+      0.05310816,
+      -0.014381245,
+      -0.018357576,
+      -0.020369338
+     ],
+     "scores": [
+      2.3502588,
+      -0.74702714,
+      -0.79065634,
+      -0.81257529
+     ],
+     "shares": [
+      0.88439184,
+      0.039949427,
+      0.03824394,
+      0.037414793
+     ]
+    },
+    "100": {
+     "mean_loss": 0.30158021,
+     "miss": [
+      8.3284007e-05,
+      0.00056423825,
+      -7.514543e-05,
+      -0.00057237683
+     ],
+     "scores": [
+      2.8619082,
+      -0.76218617,
+      -0.98741385,
+      -1.1123082
+     ],
+     "shares": [
+      0.93741672,
+      0.025003944,
+      0.019961509,
+      0.017617831
+     ]
+    },
+    "1000": {
+     "mean_loss": 0.30156434,
+     "miss": [
+      1.8971491e-12,
+      6.6967508e-12,
+      2.0021561e-11,
+      -2.8615485e-11
+     ],
+     "scores": [
+      2.8655959,
+      -0.73627214,
+      -0.98758656,
+      -1.1417372
+     ],
+     "shares": [
+      0.9375,
+      0.025568182,
+      0.019886364,
+      0.017045455
+     ]
+    },
+    "2": {
+     "mean_loss": 0.58611315,
+     "miss": [
+      0.32404685,
+      -0.104392,
+      -0.10873839,
+      -0.11091646
+     ],
+     "scores": [
+      1.1703629,
+      -0.3815129,
+      -0.3918417,
+      -0.3970083
+     ],
+     "shares": [
+      0.61345315,
+      0.12996018,
+      0.12862476,
+      0.12796192
+     ]
+    }
+   },
+   "words": [
+    "the",
+    "wood",
+    "potassium",
+    "paper"
+   ]
+  }
+ },
  "second_best_single_cut_30": {
   "how": "the next column and its training accuracy",
   "unit": "share",
@@ -3452,6 +4098,35 @@
    "DER_deltaeta_jet_jet",
    0.692324
   ]
+ },
+ "sizes_counted": {
+  "how": "2450 x (2 + 2 + 1); 2450 x 2450; 48 x 12 x 1600^2 and + 50 257 x 1600; 1024^2; 33 236 - 1024; 96 x 12 x 12 288^2; the six lectures as UTF-8 bytes (from the heading of Lecture I to the Lecture on Platinum), and 40 x 10^9 bytes divided by them",
+  "unit": "",
+  "value": {
+   "gpt2": {
+    "context_squared": 1048576,
+    "layers_x_tables_x_list_squared": 1474560000,
+    "pieces_x_list": 80411200,
+    "sum": 1554971200,
+    "tables_per_layer": 12,
+    "words_of_the_text_beyond_the_context": 32212
+   },
+   "gpt3": {
+    "layers_x_tables_x_list_squared": 173946175488
+   },
+   "six_lectures": {
+    "bytes": 179088,
+    "characters": 178414,
+    "forty_GB_over_bytes": 223353.88
+   },
+   "this_lecture": {
+    "cells_of_a_table": 6002500,
+    "numbers_per_word": 2,
+    "pairs_in_the_text": 15303,
+    "trained_numbers": 12250,
+    "words": 2450
+   }
+  }
  },
  "sk_deeptree_test_score": {
   "how": "the same, test rows",
@@ -3668,20 +4343,22 @@
   "unit": "",
   "value": "1.9.1"
  },
- "softmax_draws": {
-  "how": "SoftmaxTemperature: scores = ln of the counts after 'at' (printed to three decimals, used with every digit); twenty draws at each temperature with mulberry32(14) (first press of 'draw') and mulberry32(15) (second)",
+ "softmax_draws_of": {
+  "how": "SoftmaxTemperature: scores = ln of the counts of four words after 'of'; twenty draws at each temperature with mulberry32(14) (first press of 'draw') and mulberry32(15) (second); the tally in the order of the words",
   "unit": "",
   "value": {
    "counts": [
-    45,
-    18,
+    330,
+    9,
+    7,
     6
    ],
    "draws": 20,
-   "prompt": "at",
+   "prompt": "of",
    "scores": [
-    3.807,
-    2.89,
+    5.799,
+    2.197,
+    1.946,
     1.792
    ],
    "seed": 14,
@@ -3690,59 +4367,69 @@
      [
       20,
       0,
+      0,
       0
      ],
      [
       20,
+      0,
       0,
       0
      ]
     ],
     "0.5": [
      [
-      17,
-      3,
+      20,
+      0,
+      0,
       0
      ],
      [
-      16,
-      4,
+      20,
+      0,
+      0,
       0
      ]
     ],
     "1": [
      [
-      15,
-      3,
-      2
+      20,
+      0,
+      0,
+      0
      ],
      [
-      14,
+      17,
       3,
-      3
+      0,
+      0
      ]
     ],
     "2": [
      [
-      13,
-      4,
-      3
+      16,
+      1,
+      1,
+      2
      ],
      [
-      14,
-      2,
-      4
+      15,
+      1,
+      1,
+      3
      ]
     ],
     "3": [
      [
-      12,
-      5,
+      14,
+      2,
+      1,
       3
      ],
      [
-      13,
-      3,
+      14,
+      1,
+      1,
       4
      ]
     ]
@@ -3756,8 +4443,129 @@
    ],
    "words": [
     "the",
-    "once",
-    "home"
+    "wood",
+    "potassium",
+    "paper"
+   ]
+  }
+ },
+ "softmax_of": {
+  "how": "four words after 'of' (counts in the text); scores = ln of the counts; e^(score / T), their total, the shares and the probability that two draws give the same word (the sum of the squared shares) at five temperatures",
+  "unit": "",
+  "value": {
+   "all_followers_two_draws_agree": 0.093476491,
+   "by_temperature": {
+    "0.1": {
+     "e": [
+      1.531579e+25,
+      3486784400.0,
+      282475250.0,
+      60466176.0
+     ],
+     "shares": [
+      1.0,
+      2.2765946e-16,
+      1.8443401e-17,
+      3.9479633e-18
+     ],
+     "total": 1.531579e+25,
+     "two_draws_agree": 1.0
+    },
+    "0.5": {
+     "e": [
+      108900.0,
+      81.0,
+      49.0,
+      36.0
+     ],
+     "shares": [
+      0.99847799,
+      0.00074266958,
+      0.00044926925,
+      0.00033007537
+     ],
+     "total": 109066.0,
+     "two_draws_agree": 0.99695915
+    },
+    "1": {
+     "e": [
+      330.0,
+      9.0,
+      7.0,
+      6.0
+     ],
+     "shares": [
+      0.9375,
+      0.025568182,
+      0.019886364,
+      0.017045455
+     ],
+     "total": 352.0,
+     "two_draws_agree": 0.880246
+    },
+    "2": {
+     "e": [
+      18.165902,
+      3.0,
+      2.6457513,
+      2.4494897
+     ],
+     "shares": [
+      0.69174072,
+      0.11423722,
+      0.10074776,
+      0.0932743
+     ],
+     "total": 26.261143,
+     "two_draws_agree": 0.51040557
+    },
+    "3": {
+     "e": [
+      6.9104232,
+      2.0800838,
+      1.9129312,
+      1.8171206
+     ],
+     "shares": [
+      0.5432484,
+      0.16352142,
+      0.15038106,
+      0.14284912
+     ],
+     "total": 12.720559,
+     "two_draws_agree": 0.36487841
+    }
+   },
+   "counts": [
+    330,
+    9,
+    7,
+    6
+   ],
+   "different_followers": 228,
+   "loss_of_potassium": 3.917721,
+   "loss_of_potassium_from_shown_share": 3.912023,
+   "loss_of_the": 0.064538521,
+   "pairs_of_starts": 1156,
+   "prompt": "of",
+   "scores": [
+    5.7990927,
+    2.1972246,
+    1.9459101,
+    1.7917595
+   ],
+   "scores_3dec": [
+    5.799,
+    2.197,
+    1.946,
+    1.792
+   ],
+   "total": 352,
+   "words": [
+    "the",
+    "wood",
+    "potassium",
+    "paper"
    ]
   }
  },
@@ -4441,6 +5249,1310 @@
   "how": "(gap between the classes) / s of Weight on the training rows",
   "unit": "",
   "value": 0.024158289
+ },
+ "wordlists": {
+  "how": "one word of context: every word holds two numbers x1, x2; every next word a neuron w1, w2, b; u = w1 x1 + w2 x2 + b, softmax over the 2450 words. Start: random numbers of spread 0.1 (numpy default_rng(2027)), b = 0. One pass: the mean step over the 33235 pairs of the text for x, w and b at once, eta = 20; 3000 passes. Stored in thousandths, as whole numbers. near: the six nearest among the 300 most frequent words; after: the rows of the demo, [word, share by the two numbers, counted share]; draw: mulberry32(seed + line - 1), a word is the first, by falling score, whose running e^u passes r x the total",
+  "unit": "",
+  "value": {
+   "cells_of_a_table": 6002500,
+   "chips": {
+    "because": {
+     "after": [
+      [
+       "the",
+       0.15011136,
+       0.23188406
+      ],
+      [
+       "to",
+       0.10860597,
+       0.0
+      ],
+      [
+       "you",
+       0.094438458,
+       0.072463768
+      ],
+      [
+       "it",
+       0.089408825,
+       0.2173913
+      ],
+      [
+       "i",
+       0.06392627,
+       0.043478261
+      ],
+      [
+       "that",
+       0.046068775,
+       0.028985507
+      ]
+     ],
+     "count": 69,
+     "counted": [
+      [
+       "the",
+       0.23188406
+      ],
+      [
+       "it",
+       0.2173913
+      ],
+      [
+       "we",
+       0.14492754
+      ],
+      [
+       "you",
+       0.072463768
+      ]
+     ],
+     "id": 577,
+     "near": {
+      "0": [
+       "experiment",
+       "nothing",
+       "let",
+       "hot",
+       "same",
+       "condition"
+      ],
+      "10": [
+       "experiment",
+       "same",
+       "let",
+       "nothing",
+       "hot",
+       "condition"
+      ],
+      "100": [
+       "shew",
+       "when",
+       "where",
+       "before",
+       "hold",
+       "whether"
+      ],
+      "1000": [
+       "suppose",
+       "whether",
+       "when",
+       "want",
+       "think",
+       "hold"
+      ],
+      "3000": [
+       "if",
+       "about",
+       "whether",
+       "when",
+       "before",
+       "blow"
+      ]
+     },
+     "x": [
+      0.93,
+      -0.201
+     ]
+    },
+    "carbonic": {
+     "after": [
+      [
+       "acid",
+       0.95696869,
+       0.984375
+      ],
+      [
+       "candle",
+       0.014359312,
+       0.0
+      ],
+      [
+       "little",
+       0.0094800792,
+       0.0
+      ],
+      [
+       "cubic",
+       0.0057026083,
+       0.0
+      ],
+      [
+       "few",
+       0.0023227311,
+       0.0
+      ],
+      [
+       "anderson",
+       0.0019399936,
+       0.0
+      ]
+     ],
+     "count": 64,
+     "counted": [
+      [
+       "acid",
+       0.984375
+      ],
+      [
+       "oxide",
+       0.015625
+      ]
+     ],
+     "id": 1981,
+     "near": {
+      "0": [
+       "there",
+       "beautiful",
+       "potassium",
+       "but",
+       "as",
+       "large"
+      ],
+      "10": [
+       "means",
+       "thus",
+       "oxygen",
+       "therefore",
+       "charcoal",
+       "wick"
+      ],
+      "100": [
+       "one",
+       "carbon",
+       "produced",
+       "ice",
+       "more",
+       "something"
+      ],
+      "1000": [
+       "a",
+       "very",
+       "most",
+       "solid",
+       "our",
+       "an"
+      ],
+      "3000": [
+       "mr",
+       "a",
+       "most",
+       "general",
+       "our",
+       "the"
+      ]
+     },
+     "x": [
+      -7.275,
+      7.297
+     ]
+    },
+    "decompose": {
+     "after": [
+      [
+       "water",
+       0.037948394,
+       1.0
+      ],
+      [
+       "will",
+       0.035671113,
+       0.0
+      ],
+      [
+       "air",
+       0.032844858,
+       0.0
+      ],
+      [
+       "are",
+       0.01995479,
+       0.0
+      ],
+      [
+       "oxygen",
+       0.017176896,
+       0.0
+      ],
+      [
+       "now",
+       0.015891275,
+       0.0
+      ]
+     ],
+     "count": 1,
+     "counted": [
+      [
+       "water",
+       1.0
+      ]
+     ],
+     "id": 1963,
+     "near": {
+      "0": [
+       "which",
+       "done",
+       "contains",
+       "able",
+       "put",
+       "yet"
+      ],
+      "10": [
+       "yet",
+       "contains",
+       "done",
+       "get",
+       "quite",
+       "change"
+      ],
+      "100": [
+       "filings",
+       "becomes",
+       "wonderful",
+       "substance",
+       "nothing",
+       "test"
+      ],
+      "1000": [
+       "weighs",
+       "been",
+       "lime",
+       "takes",
+       "or",
+       "far"
+      ],
+      "3000": [
+       "own",
+       "lime",
+       "no",
+       "am",
+       "been",
+       "common"
+      ]
+     },
+     "x": [
+      -1.309,
+      -0.23
+     ]
+    },
+    "of": {
+     "after": [
+      [
+       "the",
+       0.27345735,
+       0.28546713
+      ],
+      [
+       "a",
+       0.061603068,
+       0.05449827
+      ],
+      [
+       "it",
+       0.050008034,
+       0.025086505
+      ],
+      [
+       "that",
+       0.035020748,
+       0.021626298
+      ],
+      [
+       "this",
+       0.032592483,
+       0.05017301
+      ],
+      [
+       "you",
+       0.023995917,
+       0.0025951557
+      ]
+     ],
+     "count": 1156,
+     "counted": [
+      [
+       "the",
+       0.28546713
+      ],
+      [
+       "a",
+       0.05449827
+      ],
+      [
+       "this",
+       0.05017301
+      ],
+      [
+       "water",
+       0.033737024
+      ]
+     ],
+     "id": 31,
+     "near": {
+      "0": [
+       "become",
+       "to",
+       "takes",
+       "particles",
+       "our",
+       "bottle"
+      ],
+      "10": [
+       "in",
+       "from",
+       "to",
+       "body",
+       "air",
+       "any"
+      ],
+      "100": [
+       "in",
+       "with",
+       "by",
+       "to",
+       "take",
+       "at"
+      ],
+      "1000": [
+       "take",
+       "by",
+       "into",
+       "with",
+       "under",
+       "in"
+      ],
+      "3000": [
+       "take",
+       "with",
+       "into",
+       "under",
+       "by",
+       "like"
+      ]
+     },
+     "x": [
+      0.227,
+      -0.776
+     ]
+    },
+    "piece": {
+     "after": [
+      [
+       "of",
+       0.88567106,
+       0.89473684
+      ],
+      [
+       "and",
+       0.034319772,
+       0.052631579
+      ],
+      [
+       "or",
+       0.015541092,
+       0.0
+      ],
+      [
+       "from",
+       0.0068417574,
+       0.0
+      ],
+      [
+       "on",
+       0.00555519,
+       0.01754386
+      ],
+      [
+       "than",
+       0.0046154881,
+       0.0
+      ]
+     ],
+     "count": 57,
+     "counted": [
+      [
+       "of",
+       0.89473684
+      ],
+      [
+       "and",
+       0.052631579
+      ],
+      [
+       "on",
+       0.01754386
+      ],
+      [
+       "which",
+       0.01754386
+      ]
+     ],
+     "id": 177,
+     "near": {
+      "0": [
+       "common",
+       "if",
+       "kind",
+       "than",
+       "lead",
+       "they"
+      ],
+      "10": [
+       "put",
+       "them",
+       "lime",
+       "give",
+       "say",
+       "beautifully"
+      ],
+      "100": [
+       "combustion",
+       "kind",
+       "quantity",
+       "part",
+       "which",
+       "weight"
+      ],
+      "1000": [
+       "quantity",
+       "full",
+       "form",
+       "nature",
+       "part",
+       "bulk"
+      ],
+      "3000": [
+       "quantity",
+       "full",
+       "nature",
+       "form",
+       "part",
+       "bulk"
+      ]
+     },
+     "x": [
+      0.394,
+      1.629
+     ]
+    },
+    "the": {
+     "after": [
+      [
+       "candle",
+       0.10924077,
+       0.050638485
+      ],
+      [
+       "air",
+       0.079538912,
+       0.060325848
+      ],
+      [
+       "same",
+       0.024695434,
+       0.032584764
+      ],
+      [
+       "flame",
+       0.023953498,
+       0.034346103
+      ],
+      [
+       "water",
+       0.021243572,
+       0.041391458
+      ],
+      [
+       "other",
+       0.017531765,
+       0.022897402
+      ]
+     ],
+     "count": 2271,
+     "counted": [
+      [
+       "air",
+       0.060325848
+      ],
+      [
+       "candle",
+       0.050638485
+      ],
+      [
+       "water",
+       0.041391458
+      ],
+      [
+       "flame",
+       0.034346103
+      ]
+     ],
+     "id": 4,
+     "near": {
+      "0": [
+       "suppose",
+       "those",
+       "here",
+       "heat",
+       "hot",
+       "candles"
+      ],
+      "10": [
+       "weight",
+       "power",
+       "understand",
+       "had",
+       "will",
+       "side"
+      ],
+      "100": [
+       "a",
+       "we",
+       "this",
+       "i",
+       "its",
+       "our"
+      ],
+      "1000": [
+       "my",
+       "its",
+       "our",
+       "their",
+       "general",
+       "a"
+      ],
+      "3000": [
+       "our",
+       "general",
+       "its",
+       "your",
+       "their",
+       "certain"
+      ]
+     },
+     "x": [
+      -5.548,
+      0.544
+     ]
+    },
+    "will": {
+     "after": [
+      [
+       "the",
+       0.081439442,
+       0.0
+      ],
+      [
+       "see",
+       0.072519225,
+       0.1160221
+      ],
+      [
+       "be",
+       0.046152573,
+       0.069060773
+      ],
+      [
+       "will",
+       0.036016843,
+       0.0
+      ],
+      [
+       "make",
+       0.029742729,
+       0.027624309
+      ],
+      [
+       "have",
+       0.025818795,
+       0.019337017
+      ]
+     ],
+     "count": 362,
+     "counted": [
+      [
+       "see",
+       0.1160221
+      ],
+      [
+       "be",
+       0.069060773
+      ],
+      [
+       "take",
+       0.05801105
+      ],
+      [
+       "not",
+       0.052486188
+      ]
+     ],
+     "id": 49,
+     "near": {
+      "0": [
+       "weight",
+       "and",
+       "me",
+       "power",
+       "larger",
+       "cotton"
+      ],
+      "10": [
+       "had",
+       "the",
+       "weight",
+       "way",
+       "test",
+       "power"
+      ],
+      "100": [
+       "you",
+       "shall",
+       "can",
+       "not",
+       "may",
+       "to"
+      ],
+      "1000": [
+       "may",
+       "would",
+       "must",
+       "should",
+       "cannot",
+       "shall"
+      ],
+      "3000": [
+       "may",
+       "would",
+       "must",
+       "cannot",
+       "should",
+       "can"
+      ]
+     },
+     "x": [
+      -0.715,
+      -2.286
+     ]
+    }
+   },
+   "decompose_water": {
+    "counted": 1.0,
+    "place": 1,
+    "two_numbers": 0.037948394
+   },
+   "draw": {
+    "lines": [
+     "because i must shall the same curious hot and search when to the",
+     "because to a taper you see as passing with the purpose and i",
+     "because in the common particles to the space substance i collect it and"
+    ],
+    "seed": 14,
+    "start": "because",
+    "steps": [
+     [
+      {
+       "after": "because",
+       "place": 5,
+       "r": 0.44795814,
+       "share": 0.06392627,
+       "word": "i"
+      },
+      {
+       "after": "i",
+       "place": 8,
+       "r": 0.42580966,
+       "share": 0.026265372,
+       "word": "must"
+      },
+      {
+       "after": "must",
+       "place": 21,
+       "r": 0.5107,
+       "share": 0.0096607795,
+       "word": "shall"
+      },
+      {
+       "after": "shall",
+       "place": 9,
+       "r": 0.35384935,
+       "share": 0.03035011,
+       "word": "the"
+      },
+      {
+       "after": "the",
+       "place": 3,
+       "r": 0.19429797,
+       "share": 0.024695434,
+       "word": "same"
+      },
+      {
+       "after": "same",
+       "place": 57,
+       "r": 0.42553472,
+       "share": 0.0035863938,
+       "word": "curious"
+      },
+      {
+       "after": "curious",
+       "place": 160,
+       "r": 0.67220589,
+       "share": 0.0011601144,
+       "word": "hot"
+      },
+      {
+       "after": "hot",
+       "place": 1,
+       "r": 0.010706712,
+       "share": 0.056951518,
+       "word": "and"
+      },
+      {
+       "after": "and",
+       "place": 668,
+       "r": 0.93519063,
+       "share": 9.8242549e-05,
+       "word": "search"
+      },
+      {
+       "after": "search",
+       "place": 27,
+       "r": 0.87582298,
+       "share": 0.0073644494,
+       "word": "when"
+      },
+      {
+       "after": "when",
+       "place": 4,
+       "r": 0.36120877,
+       "share": 0.072506885,
+       "word": "to"
+      },
+      {
+       "after": "to",
+       "place": 1,
+       "r": 0.062555258,
+       "share": 0.35106189,
+       "word": "the"
+      }
+     ],
+     [
+      {
+       "after": "because",
+       "place": 2,
+       "r": 0.23784003,
+       "share": 0.10860597,
+       "word": "to"
+      },
+      {
+       "after": "to",
+       "place": 3,
+       "r": 0.40412472,
+       "share": 0.039480249,
+       "word": "a"
+      },
+      {
+       "after": "a",
+       "place": 18,
+       "r": 0.40279513,
+       "share": 0.0079893222,
+       "word": "taper"
+      },
+      {
+       "after": "taper",
+       "place": 14,
+       "r": 0.44616809,
+       "share": 0.016961384,
+       "word": "you"
+      },
+      {
+       "after": "you",
+       "place": 3,
+       "r": 0.2227504,
+       "share": 0.03887187,
+       "word": "see"
+      },
+      {
+       "after": "see",
+       "place": 15,
+       "r": 0.66106052,
+       "share": 0.0099399958,
+       "word": "as"
+      },
+      {
+       "after": "as",
+       "place": 334,
+       "r": 0.93947294,
+       "share": 0.00012735684,
+       "word": "passing"
+      },
+      {
+       "after": "passing",
+       "place": 2,
+       "r": 0.30553155,
+       "share": 0.13261686,
+       "word": "with"
+      },
+      {
+       "after": "with",
+       "place": 1,
+       "r": 0.065563382,
+       "share": 0.24086623,
+       "word": "the"
+      },
+      {
+       "after": "the",
+       "place": 16,
+       "r": 0.37991577,
+       "share": 0.0082703627,
+       "word": "purpose"
+      },
+      {
+       "after": "purpose",
+       "place": 2,
+       "r": 0.36271351,
+       "share": 0.084709857,
+       "word": "and"
+      },
+      {
+       "after": "and",
+       "place": 5,
+       "r": 0.31143404,
+       "share": 0.03058061,
+       "word": "i"
+      }
+     ],
+     [
+      {
+       "after": "because",
+       "place": 9,
+       "r": 0.63139521,
+       "share": 0.024575804,
+       "word": "in"
+      },
+      {
+       "after": "in",
+       "place": 1,
+       "r": 0.14432189,
+       "share": 0.33413429,
+       "word": "the"
+      },
+      {
+       "after": "the",
+       "place": 145,
+       "r": 0.7523378,
+       "share": 0.0012672211,
+       "word": "common"
+      },
+      {
+       "after": "common",
+       "place": 48,
+       "r": 0.38827338,
+       "share": 0.0036761162,
+       "word": "particles"
+      },
+      {
+       "after": "particles",
+       "place": 6,
+       "r": 0.33968471,
+       "share": 0.031972365,
+       "word": "to"
+      },
+      {
+       "after": "to",
+       "place": 1,
+       "r": 0.019686341,
+       "share": 0.35106189,
+       "word": "the"
+      },
+      {
+       "after": "the",
+       "place": 480,
+       "r": 0.93794209,
+       "share": 0.00031262164,
+       "word": "space"
+      },
+      {
+       "after": "space",
+       "place": 38,
+       "r": 0.51336403,
+       "share": 0.0041252002,
+       "word": "substance"
+      },
+      {
+       "after": "substance",
+       "place": 5,
+       "r": 0.1876149,
+       "share": 0.029306708,
+       "word": "i"
+      },
+      {
+       "after": "i",
+       "place": 213,
+       "r": 0.93352832,
+       "share": 0.00049276219,
+       "word": "collect"
+      },
+      {
+       "after": "collect",
+       "place": 2,
+       "r": 0.4546965,
+       "share": 0.087323525,
+       "word": "it"
+      },
+      {
+       "after": "it",
+       "place": 1,
+       "r": 0.0059340911,
+       "share": 0.065223985,
+       "word": "and"
+      }
+     ]
+    ],
+    "words": 12
+   },
+   "eta": 20.0,
+   "listed_words": 301,
+   "mean_loss_by_pass": {
+    "0": 7.8040556,
+    "1": 7.5506588,
+    "10": 6.3581975,
+    "100": 5.2953623,
+    "1000": 4.9418817,
+    "300": 5.0480121,
+    "3000": 4.8586825
+   },
+   "mean_loss_last_as_stored": 4.8586634,
+   "numbers": 12250,
+   "pairs": 33235,
+   "pairs_in_the_text": 15303,
+   "passes": 3000,
+   "pool": 300,
+   "range": {
+    "all": {
+     "x1": [
+      -11.0,
+      3.0
+     ],
+     "x2": [
+      -3.5,
+      8.0
+     ]
+    },
+    "centre": {
+     "x1": [
+      -3.0,
+      3.0
+     ],
+     "x2": [
+      -3.0,
+      3.0
+     ]
+    }
+   },
+   "reference": {
+    "counted_pairs": 3.1618054,
+    "equal_shares": 7.8038433
+   },
+   "score_the_after_of": {
+    "b_the": 6.666,
+    "counted": 0.28546713,
+    "e_u": 7249.8641,
+    "products": [
+     0.68781,
+     1.534928
+    ],
+    "share": 0.27345735,
+    "total_e_u": 26511.864,
+    "u": 8.888738,
+    "w_the": [
+     3.03,
+     -1.978
+    ],
+    "x_of": [
+     0.227,
+     -0.776
+    ]
+   },
+   "seed": 2027
+  }
+ },
+ "wordlists_I_V": {
+  "how": "the same model with 2 and 8 numbers per word (all 2450 words keep their neurons), trained on the pairs of Lectures I-V; mean loss on those pairs and on the pairs of Lecture VI after 0, 300, 1000 and 3000 passes",
+  "unit": "",
+  "value": {
+   "counted_pairs": {
+    "VI_never_seen": 2412,
+    "VI_pairs": 6022,
+    "numbers": 13097,
+    "on_I_V": 3.0855102
+   },
+   "equal_shares": 7.8038433,
+   "per_word": {
+    "2": {
+     "numbers": 12250,
+     "on_I_V": {
+      "0": 7.804078,
+      "1000": 4.8831325,
+      "300": 5.013133,
+      "3000": 4.8056458
+     },
+     "on_VI": {
+      "0": 7.8039525,
+      "1000": 5.4847083,
+      "300": 5.4318538,
+      "3000": 5.6026669
+     }
+    },
+    "8": {
+     "numbers": 41650,
+     "on_I_V": {
+      "0": 7.8036661,
+      "1000": 4.1279892,
+      "300": 4.5114505,
+      "3000": 3.9000027
+     },
+     "on_VI": {
+      "0": 7.8034025,
+      "1000": 5.3585958,
+      "300": 5.1648917,
+      "3000": 5.7729668
+     }
+    }
+   }
+  }
+ },
+ "wordlists_seeds": {
+  "how": "the run of the word lists from three starts (default_rng(2027), (1), (2)): mean loss after 3000 passes, the six nearest words of each chip, the share of 'the' after 'of'; in_all_three: the nearest words every run gives",
+  "unit": "",
+  "value": {
+   "in_all_three": {
+    "because": [
+     "whether",
+     "before"
+    ],
+    "carbonic": [
+     "mr",
+     "a",
+     "most"
+    ],
+    "decompose": [
+     "lime",
+     "common"
+    ],
+    "of": [
+     "with",
+     "by"
+    ],
+    "piece": [
+     "quantity",
+     "nature",
+     "form"
+    ],
+    "the": [
+     "our",
+     "general",
+     "its",
+     "their"
+    ],
+    "will": [
+     "may",
+     "must",
+     "should",
+     "can"
+    ]
+   },
+   "runs": {
+    "1": {
+     "mean_loss": 4.8227776,
+     "near": {
+      "because": [
+       "hold",
+       "away",
+       "whether",
+       "before",
+       "where",
+       "up"
+      ],
+      "carbonic": [
+       "mr",
+       "my",
+       "most",
+       "your",
+       "very",
+       "a"
+      ],
+      "decompose": [
+       "common",
+       "of",
+       "containing",
+       "contains",
+       "lime",
+       "chemical"
+      ],
+      "of": [
+       "containing",
+       "without",
+       "in",
+       "by",
+       "with",
+       "from"
+      ],
+      "piece": [
+       "quantity",
+       "kind",
+       "parts",
+       "weight",
+       "nature",
+       "form"
+      ],
+      "the": [
+       "its",
+       "their",
+       "general",
+       "our",
+       "no",
+       "an"
+      ],
+      "will": [
+       "may",
+       "must",
+       "can",
+       "should",
+       "they",
+       "shall"
+      ]
+     },
+     "the_after_of": 0.12657332
+    },
+    "2": {
+     "mean_loss": 4.8228406,
+     "near": {
+      "because": [
+       "hold",
+       "away",
+       "whether",
+       "before",
+       "fire",
+       "where"
+      ],
+      "carbonic": [
+       "mr",
+       "my",
+       "most",
+       "your",
+       "very",
+       "a"
+      ],
+      "decompose": [
+       "of",
+       "common",
+       "containing",
+       "lime",
+       "contains",
+       "without"
+      ],
+      "of": [
+       "containing",
+       "without",
+       "in",
+       "by",
+       "from",
+       "with"
+      ],
+      "piece": [
+       "quantity",
+       "kind",
+       "parts",
+       "nature",
+       "weight",
+       "form"
+      ],
+      "the": [
+       "its",
+       "their",
+       "general",
+       "our",
+       "common",
+       "certain"
+      ],
+      "will": [
+       "may",
+       "must",
+       "can",
+       "should",
+       "they",
+       "shall"
+      ]
+     },
+     "the_after_of": 0.12576383
+    },
+    "2027": {
+     "mean_loss": 4.8586825,
+     "near": {
+      "because": [
+       "if",
+       "about",
+       "whether",
+       "when",
+       "before",
+       "blow"
+      ],
+      "carbonic": [
+       "mr",
+       "a",
+       "most",
+       "general",
+       "our",
+       "the"
+      ],
+      "decompose": [
+       "own",
+       "lime",
+       "no",
+       "am",
+       "been",
+       "common"
+      ],
+      "of": [
+       "take",
+       "with",
+       "into",
+       "under",
+       "by",
+       "like"
+      ],
+      "piece": [
+       "quantity",
+       "full",
+       "nature",
+       "form",
+       "part",
+       "bulk"
+      ],
+      "the": [
+       "our",
+       "general",
+       "its",
+       "your",
+       "their",
+       "certain"
+      ],
+      "will": [
+       "may",
+       "would",
+       "must",
+       "cannot",
+       "should",
+       "can"
+      ]
+     },
+     "the_after_of": 0.27345735
+    }
+   },
+   "the_after_of_counted": 0.28546713
+  }
  },
  "x1_bin_rows": {
   "how": "rows per bin",

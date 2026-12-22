@@ -25,7 +25,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | ASCII | The 7-bit table of 128 characters: the numbers 0 to 127. | [Week 1, slide 17](lectures/lecture_1.md); also Lecture 3 (2026), slide 37 |
 | ASIC | A chip made for one computation only. | [Week 13, slide 13](lectures/lecture_13.md) |
 | at random | Drawn so that every row has the same chance. | [Week 7, slide 37](lectures/lecture_7.md) |
-| attention | A weighted mean of the other words, with weights from how well each matches the current word. | [Week 14, slide 48](lectures/lecture_14.md) |
+| attention | A weighted mean over the words so far, with weights from how well each matches the current word. | [Week 14, slide 45](lectures/lecture_14.md) |
 | automation | Every step written as a program, not done by hand, so it repeats exactly. | Lecture 1 (2026), slide 8 |
 | `awk` | Runs a small program on every line; prints the lines where a condition is true. | Lecture 4 (2026), slide 28 |
 | Axes | One plot on a Figure, with two axes; calls on `ax` draw into it. | Lecture 7 (2026), slide 82 |
@@ -42,7 +42,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | baseline (reference period) | The mean over a reference period, from which anomalies are counted. | [Week 11, slide 13](lectures/lecture_11.md) |
 | batch system | A queue that runs jobs on many computers as they become free. | [Week 13, slide 52](lectures/lecture_13.md) |
 | Bayes' rule | Turns a conditional probability around: $P(B \mid A) = P(A \mid B)\,P(B)/P(A)$. | Lecture 8 (2026), slide 74 |
-| bias | The constant term of a neuron's sum, b, as of a line. | [Week 14, slide 14](lectures/lecture_14.md) |
+| bias | The constant term of a neuron's sum, b, as of a line. | [Week 14, slide 13](lectures/lecture_14.md) |
 | bin | An interval of values; a value on an edge goes to the bin on its right. | [Week 6, slide 7](lectures/lecture_6.md); also [Week 7, slide 4](lectures/lecture_7.md) |
 | bin width | The width of each bin: too wide hides the shape, too narrow shows the noise. | [Week 6, slide 13](lectures/lecture_6.md); also Lecture 7 (2026), slide 34 |
 | binary format | A file whose bytes are numbers of fixed size, read only by a program told their types and order. | [Week 2, slide 26](lectures/lecture_2.md); also Lecture 2 (2026), slide 27 |
@@ -90,6 +90,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | conflict | Two changes to the same line: Git shows both, and a person decides. | [Week 5, slide 37](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
 | confounder | A third column that goes with both columns compared. | [Week 7, slide 57](lectures/lecture_7.md) |
 | confusion matrix | The 2×2 table of a classifier: the true label in the rows, its decision in the columns. | [Week 14, slide 9](lectures/lecture_14.md) |
+| context | The words or tokens a model reads before the next one; a model has a largest number of them. | [Week 14, slide 39](lectures/lecture_14.md) |
 | continuous | Measured quantities that can take any value in a range: −4.4 °C, 2.5 m/s. | Lecture 2 (2026), slide 22 |
 | contour | A line joining the points where S has the same value. | [Week 9, slide 30](lectures/lecture_9.md) |
 | core | One part of a CPU that runs its own chain of instructions. | [Week 2, slide 36](lectures/lecture_2.md) |
@@ -199,7 +200,6 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | hash table | Buckets in an array, filled by the hash of each key. | [Week 12, slide 26](lectures/lecture_12.md) |
 | heatmap | Two positions and a colour: a grid of cells, each coloured by its value. | Lecture 7 (2026), slide 90 |
 | hexadecimal | Base 16, digits 0 to 9 and A to F: one digit for four bits, two for a byte. | [Week 1, slide 16](lectures/lecture_1.md); also Lecture 3 (2026), slide 18 |
-| hidden layer | Neurons between the inputs and the output. | [Week 14, slide 52](lectures/lecture_14.md) |
 | histogram | Values counted in bins of equal width, one bar per bin. | [Week 6, slide 7](lectures/lecture_6.md); also [Week 7, slide 4](lectures/lecture_7.md), Lecture 7 (2026), slide 84, Lecture 8 (2026), slide 14 |
 | history | The commits of a repository, each pointing to its parent. | [Week 5, slide 10](lectures/lecture_5.md) |
 
@@ -216,7 +216,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | independent measurements | Measurements whose errors do not depend on one another. | [Week 8, slide 33](lectures/lecture_8.md) |
 | information | What the symbols say once their kind, source, row and unit are known. | Lecture 2 (2026), slide 7 |
 | instruction | One step a CPU can do: load, add, compare, jump. | [Week 2, slide 34](lectures/lecture_2.md) |
-| instruction tuning | Training a pretrained model further on questions and the answers people want. | [Week 14, slide 53](lectures/lecture_14.md) |
+| instruction tuning | Training a pretrained model further on questions and the answers people want. | [Week 14, slide 51](lectures/lecture_14.md) |
 | integer of fixed width | A whole number in a set number of bits: 8 bits hold −128 to 127. | [Week 2, slide 16](lectures/lecture_2.md) |
 | intercept | The value of the line at x = 0: b̂ = 7.41 °C, the line in 2016. | Lecture 9 (2026), slide 45 |
 | interpreter | The program `python`, which carries out the lines one by one from the top. | Lecture 5 (2026), slide 6 |
@@ -243,7 +243,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | --- | --- | --- |
 | label | The answer a row is known to have: signal or background. | [Week 14, slide 6](lectures/lecture_14.md) |
 | latency | The time from asking for a byte to having it: 1 ns from a cache, 100 ns from memory, 10 ms from a disk. | [Week 2, slide 52](lectures/lecture_2.md) |
-| leakage | An input that exists only because the label is known. | [Week 14, slide 31](lectures/lecture_14.md) |
+| leakage | An input that exists only because the label is known. | [Week 14, slide 30](lectures/lecture_14.md) |
 | least squares | Choosing the parameters with the smallest sum of squared misses, S. | [Week 9, slide 34](lectures/lecture_9.md); also Lecture 9 (2026), slide 42 |
 | legend | The list of each colour or shape with a sample of it. | [Week 6, slide 18](lectures/lecture_6.md) |
 | LF, CRLF | Line breaks: `0A` (LF) on macOS and Linux, `0D 0A` (CRLF) on Windows. | Lecture 3 (2026), slide 42 |
@@ -259,7 +259,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | long-run mean | What very many years of the same climate would average to. | Lecture 8 (2026), slide 3 |
 | look-elsewhere effect | Looking in many places raises the chance that one shows a large excess by chance. | [Week 10, slide 40](lectures/lecture_10.md) |
 | loop | A block run once for each item: for value in values. | [Week 4, slide 18](lectures/lecture_4.md); also [Week 12, slide 9](lectures/lecture_12.md) |
-| loss | How wrong the outputs are, as one number a training step makes smaller. | [Week 14, slide 22](lectures/lecture_14.md) |
+| loss | How wrong the outputs are, as one number a training step makes smaller. | [Week 14, slide 21](lectures/lecture_14.md) |
 | `ls` | Lists what is in the working directory, or in a named folder: `ls backup`. | Lecture 3 (2026), slide 54 |
 
 ## M
@@ -292,8 +292,8 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | Term | Meaning | First on |
 | --- | --- | --- |
 | name | A word that refers to a value: total = 0 puts the name total on 0. | [Week 4, slide 12](lectures/lecture_4.md) |
-| neuron | A weighted sum of inputs plus a bias, passed through a sigmoid. | [Week 14, slide 14](lectures/lecture_14.md) |
-| next-word counts | How often each word follows a given word in a text. | [Week 14, slide 38](lectures/lecture_14.md) |
+| neuron | A weighted sum of inputs plus a bias, passed through a sigmoid. | [Week 14, slide 13](lectures/lecture_14.md) |
+| next-word counts | How often each word follows a given word in a text. | [Week 14, slide 36](lectures/lecture_14.md) |
 | nominal | Categories with no order, such as cities or postcodes: counted, not averaged. | Lecture 2 (2026), slide 22 |
 
 ## O
@@ -336,7 +336,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | Poisson scatter | The scatter of a count about its expected value: ± √n. | [Week 8, slide 13](lectures/lecture_8.md) |
 | polynomial | A sum of powers of x, each with its own number: a + b x + c x². | [Week 9, slide 55](lectures/lecture_9.md) |
 | power law | y = c × x^k: a straight line on log–log axes, with slope k. | [Week 9, slide 60](lectures/lecture_9.md) |
-| pretraining | Training a language model to predict the next token of a very large text. | [Week 14, slide 51](lectures/lecture_14.md) |
+| pretraining | Training a language model to predict the next token of a very large text. | [Week 14, slide 42](lectures/lecture_14.md) |
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Week 7, slide 36](lectures/lecture_7.md); also Lecture 8 (2026), slide 26 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | Lecture 9 (2026), slide 57 |
 | process | A program while it runs, with its own memory and a number. | [Week 2, slide 59](lectures/lecture_2.md); also [Week 3, slide 11](lectures/lecture_3.md) |
@@ -396,7 +396,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | scan | Reading from the top until the item is found. | [Week 12, slide 10](lectures/lecture_12.md) |
 | scatter | The spread of repeats about what is expected: of a count, of a point about a model. | [Week 8, slide 13](lectures/lecture_8.md) |
 | scatter plot | Two columns as the two positions of one dot per row. | [Week 6, slide 51](lectures/lecture_6.md) |
-| score | The neuron's sum u = w₁x₁ + w₂x₂ + b before the sigmoid. | [Week 14, slide 14](lectures/lecture_14.md) |
+| score | The neuron's sum u = w₁x₁ + w₂x₂ + b before the sigmoid. | [Week 14, slide 13](lectures/lecture_14.md) |
 | script | A file of commands, run from the top with one command. | [Week 3, slide 51](lectures/lecture_3.md); also Lecture 1 (2026), slide 11, Lecture 5 (2026), slide 6 |
 | secant | A line through two points of a curve: its slope is the rise ÷ the run. | [Week 9, slide 12](lectures/lecture_9.md) |
 | secret | A password, key or token: never committed, since a commit is kept for good. | [Week 5, slide 48](lectures/lecture_5.md) |
@@ -412,7 +412,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | shell | The program that reads a typed line and starts the program it names: zsh or Git Bash. | [Week 3, slide 10](lectures/lecture_3.md); also Lecture 3 (2026), slide 52, Lecture 4 (2026), slide 6 |
 | shell variable | A name the shell keeps a value under: `name=value` sets it, `$name` reads it. | Lecture 4 (2026), slide 14 |
 | sideband | A range of mass beside the window, with background only, used to predict the background inside it. | [Week 10, slide 10](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
-| sigmoid | The curve that turns a score into a number between 0 and 1. | [Week 14, slide 19](lectures/lecture_14.md) |
+| sigmoid | The curve that turns a score into a number between 0 and 1. | [Week 14, slide 18](lectures/lecture_14.md) |
 | signal | The candidates from the decay looked for. | [Week 10, slide 6](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
 | signal window | The range of mass where the signal lies. | [Week 10, slide 10](lectures/lecture_10.md) |
 | significance | How many uncertainties the signal stands above zero: z for a yield. | [Week 10, slide 18](lectures/lecture_10.md) |
@@ -421,7 +421,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | simulation | Drawing random numbers by a stated rule many times, to see what the rule gives. | [Week 8, slide 14](lectures/lecture_8.md) |
 | single quotes | Every sign between them reaches the program unchanged: the shell replaces nothing. | Lecture 4 (2026), slide 37 |
 | small multiples | One panel per group, every panel with the same axes. | Lecture 7 (2026), slide 62 |
-| softmax | Turns scores into shares that add to 1, a larger score a larger share. | [Week 14, slide 43](lectures/lecture_14.md) |
+| softmax | Turns scores into shares that add to 1, a larger score a larger share. | [Week 14, slide 41](lectures/lecture_14.md) |
 | sort | Putting values in order. | [Week 12, slide 38](lectures/lecture_12.md) |
 | specification | The question with the rule of the file written into it. | [Week 1, slide 42](lectures/lecture_1.md) |
 | speed-up | The time on one core ÷ the time on many. | [Week 13, slide 38](lectures/lecture_13.md) |
@@ -452,10 +452,10 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | tally | Each key once, with the number of lines that carry it. | [Week 3, slide 36](lectures/lecture_3.md); also [Week 6, slide 8](lectures/lecture_6.md), [Week 12, slide 31](lectures/lecture_12.md) |
 | tangent | The line that touches a curve at one point, with the curve's slope there. | [Week 9, slide 12](lectures/lecture_9.md) |
 | target | The file a rule makes. | [Week 11, slide 22](lectures/lecture_11.md) |
-| temperature | T in softmax: low picks the top word, high spreads the choice. | [Week 14, slide 45](lectures/lecture_14.md) |
+| temperature | T in softmax: low picks the top word, high spreads the choice. | [Week 14, slide 49](lectures/lecture_14.md) |
 | terminal | The window that shows text and passes what is typed to the shell. | [Week 3, slide 9](lectures/lecture_3.md); also Lecture 3 (2026), slide 52 |
 | test | A small program that runs a function on a known input and compares the result with the known answer. | [Week 11, slide 26](lectures/lecture_11.md) |
-| test set | The rows kept apart to measure a classifier once it is trained. | [Week 14, slide 27](lectures/lecture_14.md) |
+| test set | The rows kept apart to measure a classifier once it is trained. | [Week 14, slide 26](lectures/lecture_14.md) |
 | text editor | A program that shows a file's characters and writes them back, nothing added. | Lecture 2 (2026), slide 43 |
 | text format | A file whose bytes are characters: readable by eye, larger, slower to read. | [Week 2, slide 26](lectures/lecture_2.md) |
 | threshold | The cut on a score: above it, signal. | [Week 14, slide 11](lectures/lecture_14.md) |
@@ -463,12 +463,13 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | tidy table | One observation per row, one variable per column and one value per cell. | Lecture 2 (2026), slide 23 |
 | tier | A level of the grid: CERN's Tier 0, national Tier 1 centres, university Tier 2s. | [Week 13, slide 53](lectures/lecture_13.md) |
 | time series | Each value at its date, a line between neighbours, so a change reads as a slope. | [Week 6, slide 53](lectures/lecture_6.md) |
-| token | A piece of text a language model reads and writes: a word or part of one. | [Week 14, slide 37](lectures/lecture_14.md) |
+| token | A piece of text a language model reads and writes: a word or part of one. | [Week 14, slide 35](lectures/lecture_14.md) |
 | tolerance | How far two numbers may differ and still count as equal. | [Week 11, slide 27](lectures/lecture_11.md) |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | Lecture 1 (2026), slide 8 |
+| tool call | Text written by the model that the chat tool carries out, here a program that it runs; the result is appended to the text. | [Week 14, slide 53](lectures/lecture_14.md) |
 | toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | [Week 9, slide 38](lectures/lecture_9.md) |
 | traceback | Python's report of an error: the lines it was running, the last one first to read at the bottom. | [Week 4, slide 26](lectures/lecture_4.md) |
-| training set | The rows a classifier learns from. | [Week 14, slide 27](lectures/lecture_14.md) |
+| training set | The rows a classifier learns from. | [Week 14, slide 26](lectures/lecture_14.md) |
 | transistor | A switch with no moving parts, turned on and off by a voltage. | [Week 2, slide 30](lectures/lecture_2.md) |
 | trigger | The decision, crossing by crossing, which to keep. | [Week 13, slide 8](lectures/lecture_13.md); also Lecture 2 (2026), slide 11, Lecture 9 (2026), slide 19 |
 | truth table | Every combination of a gate's inputs with its output. | [Week 2, slide 12](lectures/lecture_2.md) |
@@ -503,7 +504,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| weight | A neuron's number that multiplies one input; the file's column is `Weight`, a different thing. | [Week 14, slide 14](lectures/lecture_14.md) |
+| weight | A neuron's number that multiplies one input; the file's column is `Weight`, a different thing. | [Week 14, slide 13](lectures/lecture_14.md) |
 | weighted mean | Each value counted as often as its weight says: the group means, each times its rows, ÷ all rows. | [Week 7, slide 55](lectures/lecture_7.md); also [Week 8, slide 52](lectures/lecture_8.md) |
 | width | σ of a curve. | [Week 8, slide 25](lectures/lecture_8.md) |
 | workflow | A chain of files, each made from the ones before by one step. | [Week 11, slide 8](lectures/lecture_11.md) |

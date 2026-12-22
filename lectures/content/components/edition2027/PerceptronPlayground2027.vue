@@ -3,7 +3,7 @@
   the line where its score is zero, the rows right on each side of it, and
   one row pushed through the score.
 
-    <PerceptronPlayground src="p14_points" :w1="-0.03" :w2="0" :b="0.9" row="100007" class="fig-fill mt-sm" />
+    <PerceptronPlayground src="p14_points" :w1="-0.03" :w2="0" :b="0.9" row="100000" class="fig-fill mt-sm" />
 
   Props
     src      the data file: rows, signal, background, classes; x1, x2 { axis,
@@ -35,14 +35,16 @@
   out --c3.
 
   Numbers checked (data2027/p14_points.json; p14.json playground_presets,
-  playground_row100007_u, hand_three_rows)
-    cut at 30 GeV (−0.03, 0, 0.9): 174 402 right, 69.8%; row 100007: u = 0.587
-    by hand (−0.03, 0.04, −0.9): 180 403, 72.2%; row 100007: −0.313 + 3.152
-      − 0.9 = 1.939
-    doubled (−0.06, 0.08, −1.8): 180 403, the same line; u = 3.879
-    trained (−0.0257, 0.0201, −0.316): 178 914, 71.6%; u = 1.000
-    always background (0, 0, −1): 164 333, 65.7%
-    row 100007: x₁ = 10.418, x₂ = 78.800 GeV, signal
+  playground_row100000_u, row100000_by_rule)
+    cut at 30 GeV (−0.03, 0, 0.9): 174 402 right, 69.8%; row 100000:
+      −1.550 + 0.000 + 0.900 = −0.650
+    by hand (−0.03, 0.04, −0.9): 180 403, 72.2%; row 100000: −1.550 + 1.306
+      − 0.900 = −1.144
+    doubled (−0.06, 0.08, −1.8): 180 403, the same line; u = −2.288
+    trained (−0.0257, 0.0201, −0.316): 178 914, 71.6%; u = −0.988
+    always background (0, 0, −1): 164 333, 65.7%; u = −1.000
+    row 100000: x₁ = 51.655, x₂ = 32.638 GeV, signal; every preset says
+      background for it
 -->
 <script>
 // Module scope: a file is unpacked once, whatever number of windows and slides show it.
@@ -246,7 +248,7 @@ const readout = computed(() => {
     rows.push({ wide: `*w*_1 *x*_1 = ${fmt(state.w1)} × ${three(r.x1)} = ${three(r.p1)}` })
     rows.push({ wide: `*w*_2 *x*_2 = ${fmt(state.w2)} × ${three(r.x2)} = ${three(r.p2)}` })
     rows.push({ wide: `*u* = ${three(r.p1)} ${signed(r.p2)} ${signed(state.b)} = ${three(r.u)}`, tone: 'read' })
-    rows.push({ wide: `${r.u > 0 ? '*u* > 0' : '*u* not above 0'}: the neuron says ${d.classes[r.says]}`, tone: 'dim' })
+    rows.push({ wide: `${r.u > 0 ? '*u* > 0' : '*u* ≤ 0'}: the neuron says ${d.classes[r.says]}`, tone: 'dim' })
   }
   return rows
 })
