@@ -43,19 +43,21 @@ Learning (next-word counts).
    what a sum misses (`TextBytes`, demo), SHA-256, the check against the
    source; one hour counted with `grep`; the machine's answer; patterns
    on twelve lines (`GrepLines`, demo).
-4. **A tally by key** (slides 34–45): three rows of the room count 24 slips
-   (with the room); a tally; requests per hour of the day, one stage at a
-   time (live); lines in and out of each stage (`PipeStages`, demo); the
-   counts add up to the lines read; day and hour; the clock of the log and
-   UTC (`PipeStages`, demo); the machine check; `awk`; the share of requests
-   with an unknown size.
-5. **Repeatable** (slides 46–53): `rebuild.sh` line by line (live); the exit
-   status; `set -e`; a batch job at CERN; requests per hour drawn
-   (`TallyChart`, demo); the answer.
-6. **Recap** (54), **For the Curious** (55–63), **Check Yourself**
-   (64–70), Glossary.
+4. **A tally by key** (slides 34–49): three rows of the room count 24 slips
+   (with the room); a tally; the order of `sort` under `LC_ALL=C`; requests
+   per hour of the day, one stage at a time (live); lines in and out of each
+   stage (`PipeStages`, demo); the counts add up to the lines read; day and
+   hour; the clock of the log and UTC (`PipeStages`, demo); `awk`, a field
+   at a time; the machine's line read stage by stage, and its check; lines
+   kept by a field; the share of requests with an unknown size, and which
+   requests they are.
+5. **Repeatable** (slides 50–59): `rebuild.sh` line by line (live); the
+   checksum of the result after a second run; the exit status; `set -e`; the checksum line and a wrong file; a batch job at
+   CERN; requests per hour drawn (`TallyChart`, demo); the answer.
+6. **Recap** (60), **For the Curious** (61–69), **Check Yourself**
+   (70–76), Glossary.
 
-Four **Quick Check** slides (13, 33, 42, 49) state a task; the answer
+Four **Quick Check** slides (13, 33, 43, 54) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
@@ -66,12 +68,12 @@ words and numbers.
 
 | Notion | Slides | The number |
 |--|--|--|
-| a tally by key | 35–40 | 8 + 9 + 7 = 24 slips; 62 450 + … + 69 362 = 1 891 714 requests, and the piece: 1 891 715 lines read |
+| a tally by key | 35–41 | 8 + 9 + 7 = 24 slips; 62 450 + … + 69 362 = 1 891 714 requests, and the piece: 1 891 715 lines read |
 | a checksum as a sum of bytes | 24, 26–27 | `200 6245`: 387; line 1: 5330 |
 | the remainder | 25–26 | 387 = 1 × 256 + 131; 5330 = 20 × 256 + 210 |
-| hours in a span | 40 | 27 × 24 + 14 = 662 |
-| a clock 4 hours behind UTC | 41–42 | 09:41:55 + 4 h = 13:41:55 UTC |
-| the share a filter keeps | 45 | 19 726 ÷ 1 891 714 = 0.0104 = 1.04% |
+| hours in a span | 41 | 27 × 24 + 14 = 662 |
+| a clock 4 hours behind UTC | 42–43 | 09:41:55 + 4 h = 13:41:55 UTC |
+| the share a filter keeps | 48–49 | 19 726 ÷ 1 891 714 = 0.0104 = 1.04% |
 
 ## Lecture notes
 
@@ -199,7 +201,7 @@ spaces around the status) and the rest hold `404` inside a size or a path.
 another `grep`, counts 4068 on the same file; the numbers on the slides are
 GNU `grep`'s, as in Git Bash.
 
-### A tally by key (slides 34–45)
+### A tally by key (slides 34–49)
 
 A tally is each key once, with the number of lines that carry it; the key
 is the part of a line that is counted by. The pipeline
@@ -225,30 +227,66 @@ month the busiest hour of the day is 14:00–15:00, with 122 479 requests in
 to 28 July 13:00 (27 × 24 + 14) and the piece, now `lyssa.p`. Its largest
 row equals `grep -c`: 14 926.
 
-`export LC_ALL=C` makes every program compare bytes: `sort` gives the same
-order on every system and is about three times faster (0.37 s against
-1.1 s for the tally by day and hour on Linux; 8 lines of the file hold
-bytes above 127). The zone `-0400` says the server's clock is 4 hours
+`sort` puts lines in the order of a language, and the computer's setting
+says which. Four letters, `b A a B`, sorted on Linux: set to US English the
+order is `a A b B`, as in a dictionary; after `export LC_ALL=C` it is
+`A B a b`, the order of the bytes, 65, 66, 97, 98. `LC_ALL` is the setting
+every program started from this shell reads, and `C` stands for no
+language: compare the bytes. In a list of the log's pages
+`/images/ksclogosmall.gif` comes before `/images/KSC-logosmall.gif` in US
+English and after it in `C`. The tally of the hours is the same in both,
+since its keys are digits and month names; with `C` it is about three times
+faster (0.37 s against 1.1 s for the tally by day and hour on Linux), and
+the 8 lines of the file that hold bytes above 127 are sorted like any
+other. One setting on every computer gives one order on every computer.
+
+The zone `-0400` says the server's clock is 4 hours
 behind UTC, the clock all zones are counted from: 09:41:55 as written is
 13:41:55 UTC, the busiest hour is 13:00 UTC, the busiest hour of the day 18
 UTC, and 13 July has 134 203 requests as written and 137 071 by the UTC
 day. The pipeline does not do this arithmetic; `PipeStages` shows it
 computed by a program.
 
-`awk` runs a small test on every line and passes on the lines for which it
-holds. It splits a line at runs of spaces into fields `$1`, `$2`, …; `NF`
-is their number (8 to 56 on a request, because the request may hold
-spaces), `$NF` the last field, `$(NF-1)` the one before. `$NF == "-"` keeps
-19 726 lines, `$(NF-1) == 404` keeps 10 845, as `grep -c '" 404 '`. The
+`awk` splits every line at its spaces into fields and does, on every line,
+what stands between `{ }`. On line 1: `{print $1}` prints field 1,
+`199.72.81.55`; `{print NF}` the number of fields, `10`; `{print $NF}` the
+field of that number, the last, `6245`; `{print $(NF-1)}` the field before
+it, `200`. A request may hold more or fewer spaces than line 1 has (8 to 56
+fields in the file), so the status is not always field 9. On line 1 421 675
+the request is `"1/history/apollo/images/"`, with no `GET` and no
+`HTTP/1.0`: the line has 8 fields, `cut -d' ' -f9` prints an empty line, and
+`$(NF-1)` still prints the status, `400`.
+
+A test before the braces, or alone, picks the lines: `awk` runs it on every
+line and passes on those for which it holds. `$(NF-1) == 404` keeps 10 845
+lines, as `grep -c '" 404 '` counts; `$NF == "-"` keeps 19 726. The
 share of requests with an unknown size is 19 726 ÷ 1 891 714 = 0.0104,
 1.04%; on the twelve lines of `GrepLines`, 2 of 11 requests, 0.18. Kept and
 dropped add up: 19 726 + 1 871 988 = 1 891 714 (`$NF != "-"` prints
-1 871 989 lines, the piece among them). A sum of the sizes counts `-` as 0:
-38 695 973 491 bytes, 20 456 a request over all requests, 20 671 over those
-with a size. Counting and filtering is what these programs do well;
-arithmetic over a column wants a programming language.
+1 871 989 lines, the piece among them).
 
-### The machine check (slides 31 and 43)
+The tally of their statuses says which requests these are:
+
+| Status | No size | All requests |
+|--|--|--|
+| 404, no such page | 10 844 | 10 845 |
+| 302, sent elsewhere | 8726 | 46 573 |
+| 200, sent | 83 | 1 701 534 |
+| 403, 501, 400: refused, not possible, not understood | 54, 14, 5 | 54, 14, 5 |
+
+The six counts add up to 19 726, and 19 570 of them, 99.2%, are replies 404
+or 302: the page asked for was not sent. The unknown sizes are not a random
+1% of the log but, almost all, replies that sent no page, and a mean depends
+on what is done with them. The sizes add up to 38 695 973 491 bytes, `-` counted as
+0: 20 456 a request over all requests, 20 671 over those with a size. The
+first is bytes sent per request, if a page not sent is 0 bytes; the second
+is the mean size of a reply that has one. The file writes "nothing sent" in
+two ways: the 132 627 replies 304 (not changed) carry the size 0. Over the
+1 701 451 replies 200 with a size the mean is 22 741. Counting and filtering
+is what these programs do well; arithmetic over a column wants a
+programming language.
+
+### The machine check (slides 31, 45 and 46)
 
 Run on 21 December 2026: a chat assistant that runs Python, the packed
 log `NASA_access_log_Jul95.gz` (20 676 672 bytes) attached, in six new
@@ -276,10 +314,10 @@ Which hour had the most requests? Give me one command for the terminal.
 The failure the lecture prepared for, a line that answers the hour of the
 day (`122479 14`) as if it were the busiest hour, did not happen: all five
 answered one hour of the month first and named the other reading. The
-check of slide 43 still applies, and it finds one false sentence: runs 1
+check of slide 46 still applies, and it finds one false sentence: runs 1
 and 2 say every line has a timestamp, and `tail -n 1` shows the line that
 has none. Every one-liner of the five was run again on the unpacked file
-with `LC_ALL=C`, and each prints what its answer says. The line on slide 31
+with `LC_ALL=C`, and each prints what its answer says. The line on slide 45
 is run 4's: `awk '{print substr($4,2,14)}'` keeps characters 2 to 15 of
 field 4, as `cut -c2-15` does; its tally has 663 rows (662 hours and one
 empty key, from the piece) and its counts add up to 1 891 715. Three of the
@@ -452,13 +490,15 @@ checks, so the answer brings them.
     - **Leftover file:** the script leaves `counts.tmp` in the current folder, and you can delete it.
     - **Setting `LC_ALL=C`:** this keeps `sort` and `awk` byte-based, so any non-ASCII bytes in the log cannot change the result.
 
-### Repeatable (slides 46–53)
+### Repeatable (slides 50–59)
 
 A script is a file of commands, run from the top with one command:
 `bash rebuild.sh`. Its first line, `#!/usr/bin/env bash`, names the
 program that runs it; the rest are the lines of the lecture, pasted, from
 the archive's address to the count: `curl -fsS -o` fetches the `.gz`
-(`-f` fails on an error page, `-sS` prints only errors), `gzip -dc` unpacks
+(`-f` fails on an error page, `-sS` prints only errors),
+`shasum -a 256 -c jul95.sha256` compares it with the checksum kept from the
+first download and prints `data/raw/jul95.log.gz: OK`, `gzip -dc` unpacks
 it, the tally by day and hour goes into `results/per_hour.txt` and its last
 line is printed. After `rm -r data results` one command makes everything
 again; two runs give the same 15 242 bytes and the same SHA-256
@@ -471,12 +511,22 @@ success, another number for "no" or a failure; `$?` holds the last one.
 `grep -c` prints `0` and ends with 1 when it found no line, as for
 `31/Jul/1995`. Without `set -e` a script runs every line and reports the
 status of its last one: with the address wrong (`Jul96`), `curl` reports
-error 22 (the server answered 404), the old file is unpacked and counted,
-and the script ends with 0, a result that looks right and was not made by
+error 22 (the server answered 404), the old file passes the checksum line
+(it is the July file of the run before), is unpacked and counted, and the script ends with 0, a result that looks right and was not made by
 this run. With `set -e` as line 2 the script stops at `curl` and ends with
 22. The exit status of a pipe is that of its last program, so `set -e`
 does not see a failure in the middle of one; `set -o pipefail` makes the
 pipe's status that of the last stage that failed.
+
+`set -e` stops at a program that says it failed. A download of the wrong
+file is no failure: with `Aug95` in the address, `set -e` as line 2 and no
+`shasum` line, every program ends with 0, and the script prints
+`6321 31/Aug/1995:11`, the busiest hour of August, from a file named
+`jul95.log`. With the `shasum` line it prints
+`data/raw/jul95.log.gz: FAILED` and
+`shasum: WARNING: 1 computed checksum did NOT match`, ends with 1, and no
+count is printed. The two lines need each other: without `set -e` the same
+script prints FAILED and then the August count, and ends with 0.
 
 At CERN a batch job is a shell script. The quick start of CERN's batch
 service (`batchdocs.web.cern.ch/local/quick.html`, open without sign-in on
@@ -489,7 +539,7 @@ its standard output and standard error into two files; `$(ClusterId)` and
 The job runs on a computer nobody sits at: its exit status and its two
 streams are all that comes back.
 
-`TallyChart` on slide 52 draws the 662 hour rows of the tally by day and
+`TallyChart` on slide 58 draws the 662 hour rows of the tally by day and
 hour, one row at a time under the cursor, and the same file counted by day
 (28 days) and by hour of the day (24 hours); each tally has one row more,
 the piece, and its counts add up to 1 891 715. By day and hour:
@@ -505,12 +555,12 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     **Before the lecture:** the terminal in `nasa-log`, with `README.md`,
     `jul95.sha256` and `data/raw/jul95.log.gz` and `jul95.log` in place
     (`results` empty). Run `bash rebuild.sh` once in the room to try the
-    network: slide 47 downloads 20.7 MB twice. If the network fails, read
-    slide 47 from its recorded output and run the script with the `curl`
+    network: slides 51 and 52 download 20.7 MB each. If the network fails,
+    read both from their recorded output and run the script with the `curl`
     line commented out. Run the student's prompt on the room's own chat
-    tools and replace the machine's rows of slides 31 and 43 if the answers
+    tools and replace the machine's rows of slides 31, 45 and 46 if the answers
     differ. Open `batchdocs.web.cern.ch/local/quick.html` and copy the
-    three lines of slide 51 from it.
+    three lines of slide 57 from it.
 
     **Props for slide 35:** the 24 slips, every 1529th line of the 36 707
     requests of 13 July 08:00–10:59 from the 765th (lines 915 229, 916 758,
@@ -522,11 +572,13 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     08: 8, 09: 9, 10: 7.
 
     **The machine check:** both prompts and all six answers are above, under
-    slides 31 and 43; say so if a student asks for the specification.
+    slides 31 and 46; say so if a student asks for the specification.
 
-    **Skip list, in this order:** the last click of slide 47 (the second
-    run and the two checksums); the "UTC" button of slide 41 (read its
-    caption only); the button `-v GET` of `GrepLines` (slide 32).
+    **Skip list, in this order:** slide 52 (the second run and the two
+    checksums); slide 37 (type `export LC_ALL=C` and go on);
+    the two commands under the table of slide 45; the "UTC" button of
+    slide 42 (read its caption only); the button `-v GET` of `GrepLines`
+    (slide 32).
 
     **Reserve, for an early finish,** shown before the answer slide: For
     the Curious 7 (a tally by status), 3 (the tally in one pass), 2 (the
@@ -534,14 +586,18 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
 
     **A Business School block** can take slides 3–6 and 30–31 (the log,
     the count of one hour, the machine's answer) and the part "A Tally by
-    Key" (34–45); slides 23–29 alone are a checksum.
+    Key" (34–49); slides 23–29 alone are a checksum.
 
     **Recorded on Linux, to record on both systems before the lecture:**
     the outputs on the slides are GNU coreutils 9.5, GNU grep 3.11 and
     gawk 5.3.0 under `LC_ALL=C`, the programs Git Bash also ships; the
     prompts (slide 9), the macOS error messages (slide 17) and the folder
     `/Users/you` follow the form recorded on a Mac for the 2026 lecture.
-    To record in zsh on macOS and in Git Bash: the padding of `wc` and
+    To record in zsh on macOS and in Git Bash: the order of the four
+    letters of slide 37 before and after `export LC_ALL=C` (the slide's
+    output is GNU `sort` on Linux and says so; macOS may give the byte
+    order in both cases, *to check*); the runs of slides 55 and 56
+    with their messages (`shasum`'s warning line); the padding of `wc` and
     `uniq -c`; the line of `gzip -tv`; `xxd`'s offset column; whether a
     plain `sort` of the tally gives the same three lines; whether macOS
     `cut` ends the piece with a line end (`cut … | wc -l` = 1 891 715);
@@ -550,7 +606,7 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     `shasum -a 256` in Git Bash (Git for Windows 2.56.1 ships
     `usr/bin/core_perl/shasum`, `perl.exe` and `etc/profile.d/perlbin.sh`,
     which puts that folder on `PATH`; not yet run on Windows); the seconds
-    of the pipelines of slides 37, 40 and 47 (0.37 s on Linux, 16 cores,
+    of the pipelines of slides 38, 41 and 51 (0.37 s on Linux, 16 cores,
     with `LC_ALL=C`; 1.1 s without).
 
 ## Check yourself

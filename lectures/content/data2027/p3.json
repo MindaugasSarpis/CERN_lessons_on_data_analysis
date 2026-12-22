@@ -67,6 +67,24 @@
   "unit": "bytes",
   "value": 167813770
  },
+ "aug_day_hour_sortn_tail3": {
+  "how": "cut -d' ' -f4 | cut -c2-15 | sort | uniq -c | sort -n | tail -n 3 on the August file",
+  "unit": "[count, key]",
+  "value": [
+   [
+    5948,
+    "31/Aug/1995:13"
+   ],
+   [
+    6283,
+    "31/Aug/1995:10"
+   ],
+   [
+    6321,
+    "31/Aug/1995:11"
+   ]
+  ]
+ },
  "aug_days_missing": {
   "how": "days without a line",
   "unit": "day of August",
@@ -165,6 +183,58 @@
   "unit": "rows",
   "value": 30
  },
+ "awk_line1": {
+  "how": "head -n 1 | tail -n 1 | awk '{print ...}'; the last entry is cut -d' ' -f9",
+  "unit": "text",
+  "value": {
+   "$(NF-1)": "200",
+   "$1": "199.72.81.55",
+   "$4": "[01/Jul/1995:00:00:01",
+   "$NF": "6245",
+   "NF": 10,
+   "cut -d' ' -f9": "200",
+   "fields": [
+    "199.72.81.55",
+    "-",
+    "-",
+    "[01/Jul/1995:00:00:01",
+    "-0400]",
+    "\"GET",
+    "/history/apollo/",
+    "HTTP/1.0\"",
+    "200",
+    "6245"
+   ],
+   "n": 1,
+   "substr($4,2,14)": "01/Jul/1995:00",
+   "text": "199.72.81.55 - - [01/Jul/1995:00:00:01 -0400] \"GET /history/apollo/ HTTP/1.0\" 200 6245"
+  }
+ },
+ "awk_line1421675": {
+  "how": "head -n 1421675 | tail -n 1 | awk '{print ...}'; the last entry is cut -d' ' -f9",
+  "unit": "text",
+  "value": {
+   "$(NF-1)": "400",
+   "$1": "firewall.dfw.ibm.com",
+   "$4": "[20/Jul/1995:07:34:34",
+   "$NF": "-",
+   "NF": 8,
+   "cut -d' ' -f9": "",
+   "fields": [
+    "firewall.dfw.ibm.com",
+    "-",
+    "-",
+    "[20/Jul/1995:07:34:34",
+    "-0400]",
+    "\"1/history/apollo/images/\"",
+    "400",
+    "-"
+   ],
+   "n": 1421675,
+   "substr($4,2,14)": "20/Jul/1995:07",
+   "text": "firewall.dfw.ibm.com - - [20/Jul/1995:07:34:34 -0400] \"1/history/apollo/images/\" 400 -"
+  }
+ },
  "awk_nf_min_max": {
   "how": "NF as awk splits (runs of spaces and tabs) over the requests",
   "unit": "fields",
@@ -207,6 +277,15 @@
   "how": "file bytes / requests",
   "unit": "bytes",
   "value": 108.5
+ },
+ "bytes_sent_mean_200": {
+  "how": "requests with status 200 and a size",
+  "unit": "[bytes, requests, mean]",
+  "value": [
+   38692291442,
+   1701451,
+   22741
+  ]
  },
  "bytes_sent_mean_all": {
   "how": "sum / 1 891 714 requests",
@@ -790,6 +869,72 @@
    "ugrep 7.8.4": 4068
   }
  },
+ "obs_rebuild_runs": {
+  "command": "bash rebuild.sh; echo $?  (the name of the file in the address changed as in the key)",
+  "how": "observed on 22 Dec 2026 on this workstation (Linux, WSL2; GNU bash 5.2.26, GNU coreutils 9.5, Perl shasum), recorded; the counts are computed here",
+  "unit": "",
+  "value": {
+   "Aug95, set -e": {
+    "exit": 1,
+    "prints": [
+     "data/raw/jul95.log.gz: FAILED",
+     "shasum: WARNING: 1 computed checksum did NOT match"
+    ]
+   },
+   "Aug95, set -e, no shasum line": {
+    "exit": 0,
+    "prints": [
+     "   6321 31/Aug/1995:11"
+    ]
+   },
+   "Jul95": {
+    "exit": 0,
+    "prints": [
+     "data/raw/jul95.log.gz: OK",
+     "  14926 13/Jul/1995:09"
+    ]
+   },
+   "Jul96, no set -e": {
+    "exit": 0,
+    "prints": [
+     "curl: (22) The requested URL returned error: 404",
+     "data/raw/jul95.log.gz: OK",
+     "  14926 13/Jul/1995:09"
+    ]
+   },
+   "Jul96, set -e": {
+    "exit": 22,
+    "prints": [
+     "curl: (22) The requested URL returned error: 404"
+    ]
+   }
+  }
+ },
+ "obs_sort_four_letters": {
+  "command": "printf 'b\\nA\\na\\nB\\n' | sort",
+  "how": "observed on 22 Dec 2026 with GNU sort 9.5 on Linux; this script runs it again for each locale installed and stops if an order differs. macOS and Git Bash: to record",
+  "unit": "",
+  "value": {
+   "C": [
+    "A",
+    "B",
+    "a",
+    "b"
+   ],
+   "en_US.UTF-8": [
+    "a",
+    "A",
+    "b",
+    "B"
+   ],
+   "numbers": {
+    "A": 65,
+    "B": 66,
+    "a": 97,
+    "b": 98
+   }
+  }
+ },
  "obs_tally_seconds": {
   "command": "cut -d' ' -f4 jul95.log | cut -c2-15 | sort | uniq -c | sort -n  (GNU coreutils 9.5, 16 cores; outputs identical under both locales)",
   "how": "observed on 17 Dec 2026 on this workstation (Linux, WSL2), recorded, not recomputed by this script",
@@ -1042,6 +1187,15 @@
    ]
   ]
  },
+ "size_dash_404_302": {
+  "how": "requests with no size whose status is 404 or 302",
+  "unit": "[part, whole, %]",
+  "value": [
+   19570,
+   19726,
+   99.2
+  ]
+ },
  "size_dash_by_status": {
   "how": "status of those requests",
   "unit": "requests",
@@ -1052,6 +1206,66 @@
    "403": 54,
    "404": 10844,
    "501": 14
+  }
+ },
+ "size_dash_by_status_sortn": {
+  "how": "awk '$NF == \"-\" {print $(NF-1)}' | sort | uniq -c | sort -n",
+  "unit": "[count, key]",
+  "value": [
+   [
+    5,
+    "400"
+   ],
+   [
+    14,
+    "501"
+   ],
+   [
+    54,
+    "403"
+   ],
+   [
+    83,
+    "200"
+   ],
+   [
+    8726,
+    "302"
+   ],
+   [
+    10844,
+    "404"
+   ]
+  ]
+ },
+ "size_dash_of_status": {
+  "how": "for each status, the requests whose last field is - and all its requests",
+  "unit": "[no size, requests]",
+  "value": {
+   "200": [
+    83,
+    1701534
+   ],
+   "302": [
+    8726,
+    46573
+   ],
+   "400": [
+    5,
+    5
+   ],
+   "403": [
+    54,
+    54
+   ],
+   "404": [
+    10844,
+    10845
+   ],
+   "501": [
+    14,
+    14
+   ]
   }
  },
  "size_dash_pct": {
@@ -1068,6 +1282,17 @@
   "how": "19 726 / 1 891 714",
   "unit": "",
   "value": 0.0104
+ },
+ "size_zero_by_status": {
+  "how": "requests whose last field is 0, by status",
+  "unit": "requests",
+  "value": {
+   "200": 6902,
+   "302": 25,
+   "304": 132627,
+   "404": 1,
+   "500": 62
+  }
  },
  "slip_pool": {
   "how": "requests of 13 July 08:00-10:59",

@@ -1765,3 +1765,31 @@ Old slide numbers (the critics' revision) → present ones: 1–13 → 1–13 ·
 · 39 → an `**Ask:**` on 38 · 40 → 39 · 41 → the last step of 37 · 42–44
 → 40–42 · 46 → 43 · 47 → 44 · 48 → For the Curious 8 · 49 → 45 · 50–58
 → 46–54.
+
+## 11. Changes after the course review, 22 Dec 2026
+
+The deck now differs from section 2 in these places (review items 3.1 to
+3.4 and error 24 of `2026-12-22-course-2027-review.md`). Slide numbers are
+the deck's present ones; the main path has 60 slides, 125 min.
+
+- **31** shows the answers only (14 926 in all five); the machine's command
+  line and 122 479 wait for 45 and 46, when every program in them is known.
+- **37, new:** `` `LC_ALL=C`: `sort` by the Number of Each **Byte** ``. Four
+  letters: `a A b B` under US English, `A B a b` under `C` (GNU `sort` on
+  Linux; macOS and Git Bash to record). `export LC_ALL=C` is typed here
+  and no longer opens the live slide (decision 12: still typed once).
+- **44, new:** `awk`'s `$1`, `NF`, `$NF`, `$(NF-1)`, one a click, on line 1
+  and on line 1 421 675 (8 fields), with the figure `viz_p03_awk_fields`.
+- **45, new:** the machine's line stage by stage, beside the hand's.
+- **46:** the check, after `awk` (was 43, before it).
+- **47:** the two tests only; **48:** the share only.
+- **49, new:** which requests have no size, by status, and the two means.
+- **51:** `shasum -a 256 -c jul95.sha256` after the `curl` line; the outputs
+  of 51, 55 and 59 carry its OK line. **52** is the second click of 51 on
+  its own slide: with the whole script shown, the three cards left the frame.
+  The tally's line, 95 characters, is broken after a `|`.
+- **56, new:** `Aug95` in the address: without the checksum line August's
+  busiest hour, 6321 on 31 August at 11:00, exit status 0; with it, FAILED
+  and 1.
+- Seminar 3 keeps the checksum in `jul95.sha256` (its section 6) and checks
+  it in `rebuild.sh` (its section 9).

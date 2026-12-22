@@ -32,7 +32,7 @@ line is what comes back; `...` stands for lines left out.
       and status only, never by host. Collected by Jim Dumoulin (Kennedy
       Space Center), contributed by Martin Arlitt and Carey Williamson
       (University of Saskatchewan).
-    - **The numbers** come from runs on 21 December 2026 with the GNU tools
+    - **The numbers** come from runs on 21 and 22 December 2026 with the GNU tools
       (coreutils 9.5, grep 3.11, gawk 5.3) under `LC_ALL=C`, the tools Git
       Bash has. The tools of macOS pad the numbers of `wc` and `uniq -c` with
       other numbers of spaces. The archive's files have not changed since
@@ -225,6 +225,15 @@ Before any result: the file's checksum, its size, its two ends and its number of
     199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488  data/raw/jul95.log.gz
     ```
 
+    The same digits: keep them in a file, which `-c` compares with the
+    `.gz` from now on.
+
+    ```text
+    $ shasum -a 256 data/raw/jul95.log.gz > jul95.sha256
+    $ shasum -a 256 -c jul95.sha256
+    data/raw/jul95.log.gz: OK
+    ```
+
 2. Unpack it beside the `.gz`, which stays as it arrived.
 
     ```text
@@ -363,6 +372,7 @@ The lines of sections 6 to 8 in one file; a run that fails must say so.
     export LC_ALL=C
     mkdir -p data/raw results
     curl -fsS -o data/raw/jul95.log.gz https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz
+    shasum -a 256 -c jul95.sha256
     gzip -dc data/raw/jul95.log.gz > data/raw/jul95.log
     cut -d' ' -f4 data/raw/jul95.log | cut -c2-18 | sort | uniq -c | sort -n > results/per_minute.txt
     grep '" 404 ' data/raw/jul95.log | cut -d' ' -f4 | cut -c2-3 | sort | uniq -c | sort -n > results/404_per_day.txt
@@ -375,6 +385,7 @@ The lines of sections 6 to 8 in one file; a run that fails must say so.
 
     ```text
     $ bash rebuild.sh
+    data/raw/jul95.log.gz: OK
         405 13/Jul/1995:09:49
         640 06
     $ echo $?
@@ -389,12 +400,13 @@ The lines of sections 6 to 8 in one file; a run that fails must say so.
 
 **Notice:** the script downloads the file again; the numbers and the 64 digits do not change. On a Mac the digits differ from these (`uniq -c` pads with fewer spaces) and stay the same from run to run.
 
-**Ask the room:** delete `set -e`, change `Jul95` in the address to `Jul96`, run. What is printed, and what is `$?`?
+**Ask the room:** delete `set -e`, change `Jul95` in the address to `Jul96`, run. What is printed, and what is `$?`? Then with `set -e` back and `Aug95` in the address?
 
 ??? note "Answer"
     ```text
     $ bash rebuild.sh
     curl: (22) The requested URL returned error: 404
+    data/raw/jul95.log.gz: OK
         405 13/Jul/1995:09:49
         640 06
     $ echo $?
@@ -402,8 +414,18 @@ The lines of sections 6 to 8 in one file; a run that fails must say so.
     ```
 
     The download failed, and the script counted the old file and said 0.
-    With `set -e` it stops at `curl` and `echo $?` prints `22`. Put the
-    line and the address back.
+    With `set -e` it stops at `curl` and `echo $?` prints `22`. With
+    `Aug95` the download succeeds, and the checksum line stops the script:
+
+    ```text
+    $ bash rebuild.sh
+    data/raw/jul95.log.gz: FAILED
+    shasum: WARNING: 1 computed checksum did NOT match
+    $ echo $?
+    1
+    ```
+
+    Put the address back and run once more: `jul95.log.gz` now holds August.
 
 ### 10. Library card { #card }
 
@@ -416,7 +438,7 @@ The lines of sections 6 to 8 in one file; a run that fails must say so.
 | `export LC_ALL=C` | compare bytes, the same on every system, until the terminal closes |
 | `curl -fsS -o FILE ADDRESS` | download; quiet but for errors; fail on a missing file |
 | `gzip -tv FILE.gz`, `gzip -dc FILE.gz > FILE` | test a packed file; unpack it, keeping the `.gz` |
-| `shasum -a 256 FILE` | the file's 64-digit checksum |
+| `shasum -a 256 FILE`, `shasum -a 256 -c FILE.sha256` | the file's 64-digit checksum; compare files with the checksums kept in `FILE.sha256` |
 | `head -n 3`, `tail -n 2`, `tail -c 12` | the first lines, the last lines, the last bytes |
 | `wc -l`, `wc -c` | count the line ends; count the bytes |
 | `xxd` | the bytes, two hexadecimal digits each |
