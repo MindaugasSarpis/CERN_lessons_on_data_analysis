@@ -593,7 +593,7 @@ hideInToc: true
 <FormulaSteps class="mt-md" steps="
   76 + 72 + 48 + 48 + 48 + 48 + 50 + 54 + 55 + 51 + 48 = 598
   598 = 37 \times 16 + 6
-  \text{remainder} \; 6 : \; \text{bucket} \; 6
+  \text{remainder} = 6 : \; \text{bucket} \; 6
 " />
 
 <div class="note-text mt-sm">A <strong>hash</strong>: arithmetic on the key's codes. The remainder after dividing by 16 is one of 0 … 15.</div>

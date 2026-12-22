@@ -188,8 +188,8 @@ show on a few tries.
 Slide 22 checks the order: one pass over the list, each id compared with
 the one before it, counts the places where an id is smaller. For the whole
 file that is 133 040 comparisons and 8 breaks, against 2 096 728
-comparisons to merge sort the ids when shuffled; no break means that halving can be
-trusted. On the three lines 129 751 to 129 753 (`USS0010K02S`,
+comparisons to merge sort the ids when shuffled; no break means that
+halving can be trusted. On the three lines 129 751 to 129 753 (`USS0010K02S`,
 `USS0010k05s`, `USS0010K06S`) it counts 1, on the 22 LH ids 0.
 
 ### A dict (slides 23–34)
@@ -244,7 +244,7 @@ as keys are added.
 Slide 28 derives the "about one" of a dict. A lookup in a bucket is a
 short scan: in bucket 7, with four ids, 1, 2, 3 and 4 comparisons, on
 average 2.5. That is one comparison for the id itself plus half of the
-three others. If the hash spreads the ids evenly, an id shares its bucket
+three others, since on average half of them stand before it. If the hash spreads the ids evenly, an id shares its bucket
 with (N − 1) ÷ buckets others on average, so a lookup takes
 1 + (N − 1) ÷ buckets ÷ 2 comparisons:
 
@@ -468,8 +468,8 @@ comparisons are a staircase; two staircases make an 8 × 7 rectangle of 56,
 so one is 28, the number of pairs among eight. For N values the count is
 (N − 1) + (N − 2) + … + 1 = N (N − 1) ÷ 2: 496 for 32, 8 849 887 320 for
 133 041, about half of N². The loop in Python is the first slide of For
-the Curious (slide 61), and Seminar 6 types it. In the demo, four times the bars
-(32 against 8) gives 496 ÷ 28 = 17.7 times the comparisons, close to
+the Curious (slide 61), and Seminar 6 types it. In the demo, four times
+the bars (32 against 8) gives 496 ÷ 28 = 17.7 times the comparisons, close to
 4² = 16.
 
 Merging two sorted lists compares their fronts and takes the smaller:
