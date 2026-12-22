@@ -13,7 +13,7 @@ from the rounded counts.
 
 ## The machine of the times
 
-AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsoft-standard-WSL2 (WSL2), Python 3.14.4, start method `forkserver`, NumPy 2.5.0, measured 2026-12-22; load average 1.8 before and 2.1 after (other sessions were running). Each time is the smallest of five. These stand in for the lecturer's laptop until `--measure` is run there.
+AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsoft-standard-WSL2 (WSL2), Python 3.14.4, start method `forkserver`, NumPy 2.5.0, measured 2026-12-22; other programs used at most 0.98 of the cores while a time was taken. Each time is the smallest of five. These stand in for the lecturer's laptop until `--measure` is run there.
 
 ## Numbers that differ from the brief
 
@@ -24,24 +24,17 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `atlas_loose_next` | 330 | 333 | 1 MHz ÷ 3 kHz |
 | `lhcb_bytes_per_crossing` | 170 | 167 | 5 TB ÷ 30 million |
 | `lhcb_after_hlt1_gb` | 170 | 167 | 5 TB ÷ 30 |
-| `t_loop_ms` | 0.62 | 0.6 | the loop, one pass, smallest of five |
-| `t_array_ms` | 0.014 | 0.011 | numpy sum, smallest of five |
-| `t_four_started_ms` | 16.6 | 13.7 | Pool(4) started each time, one pass |
-| `t_four_running_ms` | 3.2 | 2.94 | Pool(4) already running, one pass |
+| `t_loop_ms` | 0.62 | 0.63 | the loop, one pass, smallest of five |
+| `t_array_ms` | 0.014 | 0.0111 | numpy sum, smallest of five |
+| `t_four_started_ms` | 16.6 | 14.4 | Pool(4) started each time, one pass |
+| `t_four_running_ms` | 3.2 | 2.87 | Pool(4) already running, one pass |
 | `ratio_four_over_loop` | 27 | 23 | four started ÷ loop |
-| `ratio_loop_over_array` | 44 | 55 | loop ÷ array |
-| `t1000_one_ms` | 623 | 620 | 1000 passes, one process |
-| `t1000_four_ms` | 200 | 175 | 1000 passes, four processes |
-| `amdahl_diff_ms` | 423 | 445 | one − four |
-| `amdahl_split_ms` | 564 | 593 | difference ÷ 0.75 |
-| `amdahl_rest_ms` | 59 | 27 | one − split |
-| `amdahl_f` | 0.905 | 0.956 | split ÷ one |
-| `amdahl_f_4` | 3.1 | 3.53357 | law on 4 cores |
-| `ratio_1000` | 3.1 | 3.54286 | one ÷ four, measured |
-| `amdahl_f_12` | 5.87 | 8.08625 | law on 12 cores |
-| `amdahl_f_ceiling` | 10.5 | 22.7273 | 1 ÷ (1 − f) |
-| `amdahl_pred_two_ms` | 341 | 323.5 | rest + split ÷ 2 |
+| `ratio_loop_over_array` | 44 | 57 | loop ÷ array |
+| `t1000_loop_ms` | 623 | 637 | 1000 passes, the loop, no process started |
+| `t1000_four_ms` | 200 | 178 | 1000 passes, four processes |
+| `ratio_1000` | 3.1 | 3.57865 | loop ÷ four processes, measured |
 | `ping_cern_ms` | 46 | 42 | mean of four ping times to cern.ch |
+| `one_request_1gbit_s` | 0.08 | 0.073 | ping + 3 926 142 bytes ÷ 125 MB/s |
 
 ## Every number
 
@@ -138,6 +131,41 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `cut10000_false_alarm` | 0.308596 | % | N_bkg ÷ 33 377 | 0.31 |
 | `cut10000_purity` | 73.107 | % | N_sig ÷ window | 73.1 |
 | `cut10000_s_over_b` | 2.71845 |  | N_sig ÷ N_bkg | 2.72 |
+| `cut0_z` | 80.2 |  | N_sig ÷ √(N_bkg + (1.2 × √sidebands)²) |  |
+| `cut0_z_known_bkg` | 119 |  | N_sig ÷ √N_bkg: holds only for a background known without a ± |  |
+| `cut0_err_sig` | 308.5 | rows | √(window + (1.2 × √sidebands)²) |  |
+| `cut0_err_sig_pct` | 1.42 | % | ± of N_sig ÷ N_sig |  |
+| `cut3000_z` | 88 |  | N_sig ÷ √(N_bkg + (1.2 × √sidebands)²) |  |
+| `cut3000_z_known_bkg` | 130.5 |  | N_sig ÷ √N_bkg: holds only for a background known without a ± |  |
+| `cut3000_err_sig` | 224 | rows | √(window + (1.2 × √sidebands)²) |  |
+| `cut3000_err_sig_pct` | 1.38 | % | ± of N_sig ÷ N_sig |  |
+| `cut4000_z` | 95.4 |  | N_sig ÷ √(N_bkg + (1.2 × √sidebands)²) |  |
+| `cut4000_z_known_bkg` | 141.5 |  | N_sig ÷ √N_bkg: holds only for a background known without a ± |  |
+| `cut4000_err_sig` | 131 | rows | √(window + (1.2 × √sidebands)²) |  |
+| `cut4000_err_sig_pct` | 1.5 | % | ± of N_sig ÷ N_sig |  |
+| `cut6000_z` | 68.2 |  | N_sig ÷ √(N_bkg + (1.2 × √sidebands)²) |  |
+| `cut6000_z_known_bkg` | 101.1 |  | N_sig ÷ √N_bkg: holds only for a background known without a ± |  |
+| `cut6000_err_sig` | 60.7 | rows | √(window + (1.2 × √sidebands)²) |  |
+| `cut6000_err_sig_pct` | 2.51 | % | ± of N_sig ÷ N_sig |  |
+| `cut7000_z` | 53.1 |  | N_sig ÷ √(N_bkg + (1.2 × √sidebands)²) |  |
+| `cut7000_z_known_bkg` | 78.7 |  | N_sig ÷ √N_bkg: holds only for a background known without a ± |  |
+| `cut7000_err_sig` | 45.7 | rows | √(window + (1.2 × √sidebands)²) |  |
+| `cut7000_err_sig_pct` | 3.27 | % | ± of N_sig ÷ N_sig |  |
+| `cut10000_z` | 18.6 |  | N_sig ÷ √(N_bkg + (1.2 × √sidebands)²) |  |
+| `cut10000_z_known_bkg` | 27.6 |  | N_sig ÷ √N_bkg: holds only for a background known without a ± |  |
+| `cut10000_err_sig` | 22.5 | rows | √(window + (1.2 × √sidebands)²) |  |
+| `cut10000_err_sig_pct` | 8.04 | % | ± of N_sig ÷ N_sig |  |
+| `cut6000_err_no_d0` | 35.5 | rows | √(24.0² + 26.2²) |  |
+| `cut6000_sqrt_n_bkg` | 24 | rows | √574 |  |
+| `cut0_err_no_d0` | 271 | rows | √(33 377 + (1.2 × √27 814)²) |  |
+| `yield_err_ratio_6000` | 1.8 |  | ± of the yield in % at 6000 ÷ without a cut |  |
+| `file_ratio_6000` | 25 |  | 91 583 ÷ 3649 |  |
+| `mark_purest` | 7000 | MeV/c | among the cuts in steps of 250 |  |
+| `mark_purest_values` | [81.6, 53.1, 3.27] | %, z, % | purity, z, ± of N_sig |  |
+| `mark_largest_z` | 3750 | MeV/c | among the cuts in steps of 250 |  |
+| `mark_largest_z_values` | [66.2, 95.7, 1.44] | %, z, % | purity, z, ± of N_sig |  |
+| `mark_smallest_err` | 3000 | MeV/c | among the cuts in steps of 250 |  |
+| `mark_smallest_err_values` | [51.2, 88, 1.38] | %, z, % | purity, z, ± of N_sig |  |
 | `cut6500_s_over_b` | 4.277 |  | N_sig ÷ N_bkg | 4.28 |
 | `cut7250_s_over_b` | 4.4059 |  | N_sig ÷ N_bkg | 4.41 |
 | `cut7500_s_over_b` | 4.18623 |  | N_sig ÷ N_bkg | 4.19 |
@@ -187,6 +215,10 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `amdahl50_10` | 1.81818 |  | f = 0.5, 10 cores | 1.82 |
 | `amdahl90_12` | 5.71429 |  | f = 0.9, 12 cores | 5.71 |
 | `amdahl90_9` | 5 |  | f = 0.9, 9 cores | 5 |
+| `grid95_speedup` | 20 |  | 1 ÷ (0.05 + 0.95 ÷ 1 400 000) |  |
+| `grid_half_rest` | 7.14286e-07 |  | 1 ÷ 1 400 000: the share that may not split for half the cores' speed-up |  |
+| `grid_half_speedup` | 700000 |  | the law with that share |  |
+| `grid_jobs_per_s` | 23 | jobs/s | 2 million a day ÷ 86 400 s |  |
 | `link_100mbit_MBps` | 12.5 | MB/s | 100 Mbit/s ÷ 8 | 12.5 |
 | `file_time_100mbit` | 0.31 | s | 3 926 142 bytes ÷ 12.5 MB/s | 0.31 |
 | `tb_time_100mbit_s` | 80000 | s | 10¹² ÷ 12.5 × 10⁶ | 80000 |
@@ -196,7 +228,7 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `packets_1500` | 2618 | packets | 3 926 142 ÷ 1500, rounded up | 2618 |
 | `vilnius_cern_km` | 1645 | km | great circle, mean Earth radius 6371 km | 1645 |
 | `light_glass_kms_index` | 207111 | km/s | c ÷ 1.4475 (core index, rp-photonics) |  |
-| `light_one_way_ms` | 8.22 | ms | 1645 km ÷ 200 000 km/s | 8.2 |
+| `light_one_way_ms` | 8.225 | ms | 1645 km ÷ 200 000 km/s | 8.2 |
 | `light_round_trip_ms` | 16.45 | ms | twice | 16.5 |
 | `mass_bins` | 49 | bins | bins of 2 MeV/c² from 1816 to 1914 | 49 |
 | `crossing_rate` | 40000000 | Hz | 1 s ÷ 25 ns | 40000000 |
@@ -216,30 +248,41 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `laptop_disk_full_s` | 0.2 | s | 1 TB ÷ 5 TB a second | 0.2 |
 | `lhcb_bytes_kept` | 500 |  | 5 TB ÷ 10 GB | 500 |
 | `measured_machine` | AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsoft-standard-WSL2 (WSL2), Python 3.14.4, start method forkserver, 2026-12-22 |  | p13_overhead.json |  |
-| `t_loop_ms` | 0.6 | ms | the loop, one pass, smallest of five | 0.62 |
-| `t_array_ms` | 0.011 | ms | numpy sum, smallest of five | 0.014 |
-| `t_four_started_ms` | 13.7 | ms | Pool(4) started each time, one pass | 16.6 |
-| `t_four_running_ms` | 2.94 | ms | Pool(4) already running, one pass | 3.2 |
-| `t_loop_per_row_ns` | 6.6 | ns | loop ÷ 91 583 |  |
+| `t_loop_ms` | 0.63 | ms | the loop, one pass, smallest of five | 0.62 |
+| `t_array_ms` | 0.0111 | ms | numpy sum, smallest of five | 0.014 |
+| `t_four_started_ms` | 14.4 | ms | Pool(4) started each time, one pass | 16.6 |
+| `t_four_running_ms` | 2.87 | ms | Pool(4) already running, one pass | 3.2 |
+| `t_loop_per_row_ns` | 6.9 | ns | loop ÷ 91 583 |  |
 | `ratio_four_over_loop` | 23 |  | four started ÷ loop | 27 |
-| `ratio_loop_over_array` | 55 |  | loop ÷ array | 44 |
-| `t1000_one_ms` | 620 | ms | 1000 passes, one process | 623 |
-| `t1000_four_ms` | 175 | ms | 1000 passes, four processes | 200 |
-| `amdahl_diff_ms` | 445 | ms | one − four | 423 |
-| `amdahl_split_ms` | 593 | ms | difference ÷ 0.75 | 564 |
-| `amdahl_rest_ms` | 27 | ms | one − split | 59 |
-| `amdahl_f` | 0.956 |  | split ÷ one | 0.905 |
-| `amdahl_f_4` | 3.53357 |  | law on 4 cores | 3.1 |
-| `ratio_1000` | 3.54286 |  | one ÷ four, measured | 3.1 |
-| `amdahl_f_12` | 8.08625 |  | law on 12 cores | 5.87 |
-| `amdahl_f_ceiling` | 22.7273 |  | 1 ÷ (1 − f) | 10.5 |
-| `amdahl_pred_two_ms` | 323.5 | ms | rest + split ÷ 2 | 341 |
-| `t1000_two_ms` | 333 | ms | 1000 passes, two processes, measured |  |
+| `ratio_loop_over_array` | 57 |  | loop ÷ array | 44 |
+| `t1000_loop_ms` | 637 | ms | 1000 passes, the loop, no process started | 623 |
+| `t1000_four_ms` | 178 | ms | 1000 passes, four processes | 200 |
+| `ratio_1000` | 3.57865 |  | loop ÷ four processes, measured | 3.1 |
+| `law_t1_ms` | 633 | ms | 1000 passes, the program with one process |  |
+| `law_t2_ms` | 330 | ms | 1000 passes, two processes |  |
+| `law_diff_ms` | 303 | ms | one − two: half of the part that splits |  |
+| `law_split_ms` | 606 | ms | 2 × the difference |  |
+| `law_rest_ms` | 27 | ms | one − split |  |
+| `law_f` | 0.957 |  | split ÷ one |  |
+| `law_12` | 8.14664 |  | law on 12 cores, from the rounded f |  |
+| `law_ceiling` | 23.2558 |  | 1 ÷ (1 − f), from the rounded f |  |
+| `law_pred_4_ms` | 178.5 | ms | rest + split ÷ 4 |  |
+| `law_t4_ms` | 178 | ms | 1000 passes, 4 processes, measured |  |
+| `law_4_longer_pct` | -0.280112 | % | measured ÷ predicted − 1 |  |
+| `law_speedup_4` | 3.55618 |  | one ÷ 4 processes, measured |  |
+| `law_speedup_pred_4` | 3.54622 |  | one ÷ 4 processes, predicted |  |
+| `law_pred_8_ms` | 102.75 | ms | rest + split ÷ 8 |  |
+| `law_t8_ms` | 107 | ms | 1000 passes, 8 processes, measured |  |
+| `law_8_longer_pct` | 4.13625 | % | measured ÷ predicted − 1 |  |
+| `law_speedup_8` | 5.91589 |  | one ÷ 8 processes, measured |  |
+| `law_speedup_pred_8` | 6.16058 |  | one ÷ 8 processes, predicted |  |
+| `law_speedup_2` | 1.91818 |  | one ÷ two processes, measured |  |
 | `four_faster_from_passes` | 100 | passes | the first measured point where four processes beat the loop |  |
 | `four_faster_from_additions` | 9158300 | additions | passes × 91 583 |  |
 | `ping_cern_ms` | 42 | ms | mean of four ping times to cern.ch | 46 |
 | `ping_over_memory` | 419750 |  | ping ÷ 100 ns |  |
-| `one_request_all_rows_s` | 0.35 | s | ping + 0.31 s |  |
+| `one_request_all_rows_s` | 0.356 | s | ping + 3 926 142 bytes ÷ 12.5 MB/s | 0.36 |
+| `one_request_1gbit_s` | 0.073 | s | ping + 3 926 142 bytes ÷ 125 MB/s | 0.08 |
 | `one_request_per_row_min` | 64 | min | 91 583 × ping |  |
 | `brief_46ms_per_row_s` | 4213 | s | 91 583 × 46 ms | 4213 |
 | `brief_46ms_per_row_min` | 70 | min | 4213 s ÷ 60 | 70 |

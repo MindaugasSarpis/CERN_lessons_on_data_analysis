@@ -939,6 +939,193 @@
    "brief": "2.72",
    "agrees": true
   },
+  "cut0_z": {
+   "value": 80.2,
+   "unit": "",
+   "how": "N_sig ÷ √(N_bkg + (1.2 × √sidebands)²)"
+  },
+  "cut0_z_known_bkg": {
+   "value": 119.0,
+   "unit": "",
+   "how": "N_sig ÷ √N_bkg: holds only for a background known without a ±"
+  },
+  "cut0_err_sig": {
+   "value": 308.5,
+   "unit": "rows",
+   "how": "√(window + (1.2 × √sidebands)²)"
+  },
+  "cut0_err_sig_pct": {
+   "value": 1.42,
+   "unit": "%",
+   "how": "± of N_sig ÷ N_sig"
+  },
+  "cut3000_z": {
+   "value": 88.0,
+   "unit": "",
+   "how": "N_sig ÷ √(N_bkg + (1.2 × √sidebands)²)"
+  },
+  "cut3000_z_known_bkg": {
+   "value": 130.5,
+   "unit": "",
+   "how": "N_sig ÷ √N_bkg: holds only for a background known without a ±"
+  },
+  "cut3000_err_sig": {
+   "value": 224.0,
+   "unit": "rows",
+   "how": "√(window + (1.2 × √sidebands)²)"
+  },
+  "cut3000_err_sig_pct": {
+   "value": 1.38,
+   "unit": "%",
+   "how": "± of N_sig ÷ N_sig"
+  },
+  "cut4000_z": {
+   "value": 95.4,
+   "unit": "",
+   "how": "N_sig ÷ √(N_bkg + (1.2 × √sidebands)²)"
+  },
+  "cut4000_z_known_bkg": {
+   "value": 141.5,
+   "unit": "",
+   "how": "N_sig ÷ √N_bkg: holds only for a background known without a ±"
+  },
+  "cut4000_err_sig": {
+   "value": 131.0,
+   "unit": "rows",
+   "how": "√(window + (1.2 × √sidebands)²)"
+  },
+  "cut4000_err_sig_pct": {
+   "value": 1.5,
+   "unit": "%",
+   "how": "± of N_sig ÷ N_sig"
+  },
+  "cut6000_z": {
+   "value": 68.2,
+   "unit": "",
+   "how": "N_sig ÷ √(N_bkg + (1.2 × √sidebands)²)"
+  },
+  "cut6000_z_known_bkg": {
+   "value": 101.1,
+   "unit": "",
+   "how": "N_sig ÷ √N_bkg: holds only for a background known without a ±"
+  },
+  "cut6000_err_sig": {
+   "value": 60.7,
+   "unit": "rows",
+   "how": "√(window + (1.2 × √sidebands)²)"
+  },
+  "cut6000_err_sig_pct": {
+   "value": 2.51,
+   "unit": "%",
+   "how": "± of N_sig ÷ N_sig"
+  },
+  "cut7000_z": {
+   "value": 53.1,
+   "unit": "",
+   "how": "N_sig ÷ √(N_bkg + (1.2 × √sidebands)²)"
+  },
+  "cut7000_z_known_bkg": {
+   "value": 78.7,
+   "unit": "",
+   "how": "N_sig ÷ √N_bkg: holds only for a background known without a ±"
+  },
+  "cut7000_err_sig": {
+   "value": 45.7,
+   "unit": "rows",
+   "how": "√(window + (1.2 × √sidebands)²)"
+  },
+  "cut7000_err_sig_pct": {
+   "value": 3.27,
+   "unit": "%",
+   "how": "± of N_sig ÷ N_sig"
+  },
+  "cut10000_z": {
+   "value": 18.6,
+   "unit": "",
+   "how": "N_sig ÷ √(N_bkg + (1.2 × √sidebands)²)"
+  },
+  "cut10000_z_known_bkg": {
+   "value": 27.6,
+   "unit": "",
+   "how": "N_sig ÷ √N_bkg: holds only for a background known without a ±"
+  },
+  "cut10000_err_sig": {
+   "value": 22.5,
+   "unit": "rows",
+   "how": "√(window + (1.2 × √sidebands)²)"
+  },
+  "cut10000_err_sig_pct": {
+   "value": 8.04,
+   "unit": "%",
+   "how": "± of N_sig ÷ N_sig"
+  },
+  "cut6000_err_no_d0": {
+   "value": 35.5,
+   "unit": "rows",
+   "how": "√(24.0² + 26.2²)"
+  },
+  "cut6000_sqrt_n_bkg": {
+   "value": 24.0,
+   "unit": "rows",
+   "how": "√574"
+  },
+  "cut0_err_no_d0": {
+   "value": 271.0,
+   "unit": "rows",
+   "how": "√(33 377 + (1.2 × √27 814)²)"
+  },
+  "yield_err_ratio_6000": {
+   "value": 1.8,
+   "unit": "",
+   "how": "± of the yield in % at 6000 ÷ without a cut"
+  },
+  "file_ratio_6000": {
+   "value": 25.0,
+   "unit": "",
+   "how": "91 583 ÷ 3649"
+  },
+  "mark_purest": {
+   "value": 7000,
+   "unit": "MeV/c",
+   "how": "among the cuts in steps of 250"
+  },
+  "mark_purest_values": {
+   "value": [
+    81.6,
+    53.1,
+    3.27
+   ],
+   "unit": "%, z, %",
+   "how": "purity, z, ± of N_sig"
+  },
+  "mark_largest_z": {
+   "value": 3750,
+   "unit": "MeV/c",
+   "how": "among the cuts in steps of 250"
+  },
+  "mark_largest_z_values": {
+   "value": [
+    66.2,
+    95.7,
+    1.44
+   ],
+   "unit": "%, z, %",
+   "how": "purity, z, ± of N_sig"
+  },
+  "mark_smallest_err": {
+   "value": 3000,
+   "unit": "MeV/c",
+   "how": "among the cuts in steps of 250"
+  },
+  "mark_smallest_err_values": {
+   "value": [
+    51.2,
+    88.0,
+    1.38
+   ],
+   "unit": "%, z, %",
+   "how": "purity, z, ± of N_sig"
+  },
   "cut6500_s_over_b": {
    "value": 4.276995305164319,
    "unit": "",
@@ -1291,6 +1478,26 @@
    "brief": "5",
    "agrees": true
   },
+  "grid95_speedup": {
+   "value": 20.0,
+   "unit": "",
+   "how": "1 ÷ (0.05 + 0.95 ÷ 1 400 000)"
+  },
+  "grid_half_rest": {
+   "value": 7.142857142857143e-07,
+   "unit": "",
+   "how": "1 ÷ 1 400 000: the share that may not split for half the cores' speed-up"
+  },
+  "grid_half_speedup": {
+   "value": 700000.0,
+   "unit": "",
+   "how": "the law with that share"
+  },
+  "grid_jobs_per_s": {
+   "value": 23.0,
+   "unit": "jobs/s",
+   "how": "2 million a day ÷ 86 400 s"
+  },
   "link_100mbit_MBps": {
    "value": 12.5,
    "unit": "MB/s",
@@ -1353,7 +1560,7 @@
    "how": "c ÷ 1.4475 (core index, rp-photonics)"
   },
   "light_one_way_ms": {
-   "value": 8.22,
+   "value": 8.225,
    "unit": "ms",
    "how": "1645 km ÷ 200 000 km/s",
    "brief": "8.2",
@@ -1832,35 +2039,35 @@
    "how": "p13_overhead.json"
   },
   "t_loop_ms": {
-   "value": 0.6,
+   "value": 0.63,
    "unit": "ms",
    "how": "the loop, one pass, smallest of five",
    "brief": "0.62",
    "agrees": false
   },
   "t_array_ms": {
-   "value": 0.011,
+   "value": 0.0111,
    "unit": "ms",
    "how": "numpy sum, smallest of five",
    "brief": "0.014",
    "agrees": false
   },
   "t_four_started_ms": {
-   "value": 13.7,
+   "value": 14.4,
    "unit": "ms",
    "how": "Pool(4) started each time, one pass",
    "brief": "16.6",
    "agrees": false
   },
   "t_four_running_ms": {
-   "value": 2.94,
+   "value": 2.87,
    "unit": "ms",
    "how": "Pool(4) already running, one pass",
    "brief": "3.2",
    "agrees": false
   },
   "t_loop_per_row_ns": {
-   "value": 6.6,
+   "value": 6.9,
    "unit": "ns",
    "how": "loop ÷ 91 583"
   },
@@ -1872,93 +2079,127 @@
    "agrees": false
   },
   "ratio_loop_over_array": {
-   "value": 55.0,
+   "value": 57.0,
    "unit": "",
    "how": "loop ÷ array",
    "brief": "44",
    "agrees": false
   },
-  "t1000_one_ms": {
-   "value": 620.0,
+  "t1000_loop_ms": {
+   "value": 637.0,
    "unit": "ms",
-   "how": "1000 passes, one process",
+   "how": "1000 passes, the loop, no process started",
    "brief": "623",
    "agrees": false
   },
   "t1000_four_ms": {
-   "value": 175.0,
+   "value": 178.0,
    "unit": "ms",
    "how": "1000 passes, four processes",
    "brief": "200",
    "agrees": false
   },
-  "amdahl_diff_ms": {
-   "value": 445,
-   "unit": "ms",
-   "how": "one − four",
-   "brief": "423",
+  "ratio_1000": {
+   "value": 3.5786516853932584,
+   "unit": "",
+   "how": "loop ÷ four processes, measured",
+   "brief": "3.1",
    "agrees": false
   },
-  "amdahl_split_ms": {
-   "value": 593,
+  "law_t1_ms": {
+   "value": 633,
    "unit": "ms",
-   "how": "difference ÷ 0.75",
-   "brief": "564",
-   "agrees": false
+   "how": "1000 passes, the program with one process"
   },
-  "amdahl_rest_ms": {
+  "law_t2_ms": {
+   "value": 330,
+   "unit": "ms",
+   "how": "1000 passes, two processes"
+  },
+  "law_diff_ms": {
+   "value": 303,
+   "unit": "ms",
+   "how": "one − two: half of the part that splits"
+  },
+  "law_split_ms": {
+   "value": 606,
+   "unit": "ms",
+   "how": "2 × the difference"
+  },
+  "law_rest_ms": {
    "value": 27,
    "unit": "ms",
-   "how": "one − split",
-   "brief": "59",
-   "agrees": false
+   "how": "one − split"
   },
-  "amdahl_f": {
-   "value": 0.956,
+  "law_f": {
+   "value": 0.957,
    "unit": "",
-   "how": "split ÷ one",
-   "brief": "0.905",
-   "agrees": false
+   "how": "split ÷ one"
   },
-  "amdahl_f_4": {
-   "value": 3.5335689045936394,
+  "law_12": {
+   "value": 8.146639511201627,
    "unit": "",
-   "how": "law on 4 cores",
-   "brief": "3.1",
-   "agrees": false
+   "how": "law on 12 cores, from the rounded f"
   },
-  "ratio_1000": {
-   "value": 3.5428571428571427,
+  "law_ceiling": {
+   "value": 23.255813953488353,
    "unit": "",
-   "how": "one ÷ four, measured",
-   "brief": "3.1",
-   "agrees": false
+   "how": "1 ÷ (1 − f), from the rounded f"
   },
-  "amdahl_f_12": {
-   "value": 8.086253369272235,
-   "unit": "",
-   "how": "law on 12 cores",
-   "brief": "5.87",
-   "agrees": false
-  },
-  "amdahl_f_ceiling": {
-   "value": 22.72727272727271,
-   "unit": "",
-   "how": "1 ÷ (1 − f)",
-   "brief": "10.5",
-   "agrees": false
-  },
-  "amdahl_pred_two_ms": {
-   "value": 323.5,
+  "law_pred_4_ms": {
+   "value": 178.5,
    "unit": "ms",
-   "how": "rest + split ÷ 2",
-   "brief": "341",
-   "agrees": false
+   "how": "rest + split ÷ 4"
   },
-  "t1000_two_ms": {
-   "value": 333.0,
+  "law_t4_ms": {
+   "value": 178,
    "unit": "ms",
-   "how": "1000 passes, two processes, measured"
+   "how": "1000 passes, 4 processes, measured"
+  },
+  "law_4_longer_pct": {
+   "value": -0.2801120448179262,
+   "unit": "%",
+   "how": "measured ÷ predicted − 1"
+  },
+  "law_speedup_4": {
+   "value": 3.556179775280899,
+   "unit": "",
+   "how": "one ÷ 4 processes, measured"
+  },
+  "law_speedup_pred_4": {
+   "value": 3.546218487394958,
+   "unit": "",
+   "how": "one ÷ 4 processes, predicted"
+  },
+  "law_pred_8_ms": {
+   "value": 102.75,
+   "unit": "ms",
+   "how": "rest + split ÷ 8"
+  },
+  "law_t8_ms": {
+   "value": 107,
+   "unit": "ms",
+   "how": "1000 passes, 8 processes, measured"
+  },
+  "law_8_longer_pct": {
+   "value": 4.1362530413625365,
+   "unit": "%",
+   "how": "measured ÷ predicted − 1"
+  },
+  "law_speedup_8": {
+   "value": 5.91588785046729,
+   "unit": "",
+   "how": "one ÷ 8 processes, measured"
+  },
+  "law_speedup_pred_8": {
+   "value": 6.160583941605839,
+   "unit": "",
+   "how": "one ÷ 8 processes, predicted"
+  },
+  "law_speedup_2": {
+   "value": 1.9181818181818182,
+   "unit": "",
+   "how": "one ÷ two processes, measured"
   },
   "four_faster_from_passes": {
    "value": 100,
@@ -1983,9 +2224,18 @@
    "how": "ping ÷ 100 ns"
   },
   "one_request_all_rows_s": {
-   "value": 0.35,
+   "value": 0.356,
    "unit": "s",
-   "how": "ping + 0.31 s"
+   "how": "ping + 3 926 142 bytes ÷ 12.5 MB/s",
+   "brief": "0.36",
+   "agrees": true
+  },
+  "one_request_1gbit_s": {
+   "value": 0.073,
+   "unit": "s",
+   "how": "ping + 3 926 142 bytes ÷ 125 MB/s",
+   "brief": "0.08",
+   "agrees": false
   },
   "one_request_per_row_min": {
    "value": 64.0,
