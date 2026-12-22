@@ -549,7 +549,7 @@ hideInToc: true
 
 <div class="note-text">Line 1: 86 characters and the byte <code>0A</code>, 87 bytes.</div>
 
-<div v-click class="card card-primary pad-compact mt-sm">
+<div v-click="1" class="card card-primary pad-compact mt-sm">
 
 ## 💻 **zsh · Git Bash**
 
@@ -562,14 +562,14 @@ $ wc -c data/raw/jul95.log
 
 </div>
 
-<div v-click class="card card-primary pad-compact mt-sm">
+<div v-click="2" class="card card-primary pad-compact mt-sm">
 
 ```text
 $ wc -l data/raw/jul95.log
 1891714 data/raw/jul95.log
 ```
 
-<FormulaSteps steps="
+<FormulaSteps at="3" steps="
   \frac{205\,242\,368 \; \text{bytes}}{1\,891\,714 \; \text{lines}}
   = 108.5 \; \text{bytes a line}
 " />
@@ -577,8 +577,8 @@ $ wc -l data/raw/jul95.log
 </div>
 
 <!--
-**Ask:** how many lines, before the second click?
-**Say:** fewer than predicted, so a line is longer than line 1 on average: 108.5 bytes.
+**Ask:** how many lines, before the second click? Before the third: how many bytes a line, more than 87 or fewer?
+**Say:** fewer lines than predicted, so a line is longer than line 1 on average: 108.5 bytes.
 **If asked:** macOS pads the number with spaces.
 (~3 min)
 -->
@@ -1061,7 +1061,7 @@ B
 
 </div>
 
-<div v-click class="card card-primary pad-compact">
+<div v-click="2" class="card card-primary pad-compact">
 
 ## **The same, set to `C`**
 
@@ -1078,7 +1078,7 @@ b
 
 </div>
 
-<div v-click class="card card-primary pad-compact table-compact mt-md">
+<div v-click="1" class="card card-primary pad-compact table-compact mt-md">
 
 | Character | `A` | `B` | `a` | `b` |
 |--|--|--|--|--|
@@ -1090,7 +1090,7 @@ b
 
 <!--
 **Do:** type `export LC_ALL=C` in the terminal now: it holds until the window is closed.
-**Ask:** before the click: four letters sorted by their numbers, in which order?
+**Ask:** with the table on the screen, before the second click: the four letters sorted by their numbers, in which order?
 **Say:** `printf` prints the text, `\n` is a line end. A dictionary puts `a` beside `A`; the numbers put every capital letter first. The same command on two computers can give two orders; with `C` it gives one. In the log's list of pages `/images/ksclogosmall.gif` comes before `/images/KSC-logosmall.gif` in US English and after it in `C`.
 **If asked:** both orders were recorded on Linux. The tally of the hours is the same in both; `C` makes it about three times faster. 8 lines of the log hold bytes above 127; under `C` they too are sorted by their numbers.
 (~1.5 min)
@@ -1445,7 +1445,7 @@ hideInToc: true
 
 # The Share of Requests with an Unknown **Size**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm" style="grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr)">
 
 <FormulaSteps steps="
   \text{share} = \frac{\text{part}}{\text{whole}}
@@ -1526,13 +1526,13 @@ $ awk '$NF == "-" {print $(NF-1)}' data/raw/jul95.log | sort | uniq -c | sort -n
 
 </div>
 
-<div v-click class="note-text mt-md">404 or 302: 99.2% of them. The page asked for was not sent.</div>
+<div v-click class="note-text mt-md">404 and 302: 99.2% of the 19 726 with no size.</div>
 
-<div v-click class="note-text mt-sm">Mean size: 20 456 bytes with <code>-</code> as 0; 20 671 without.</div>
+<div v-click class="note-text mt-sm">Bytes per request, <code>-</code> as 0: 20 456; per reply with a size: 20 671.</div>
 
 <!--
 **Ask:** before the tally: which status will have the most?
-**Say:** a test and a print together: for the lines that pass, print the status. The six counts add up to 19 726. The unknown sizes are not spread evenly: nearly every 404 has none, and 83 of 1.7 million pages sent. So leaving them out leaves out one kind of request. Two means from one column: 20 456 is bytes per request, if a page not sent is 0 bytes; 20 671 is the size of a reply that has one. Say which. Arithmetic over a column wants a programming language.
+**Say:** a test and a print together: for the lines that pass, print the status. The six counts add up to 19 726. 19 570 of them are 404 or 302: the page asked for was not sent. The unknown sizes are not spread evenly: leaving them out leaves out nearly every 404 and a fifth of the 302s, and only 83 of the 1.7 million pages sent. Two means from one column: the first counts a page not sent as 0 bytes, the second is the size of a reply that has one. Say which. Arithmetic over a column wants a programming language.
 **If asked:** the sum is 38 695 973 491 bytes; the `awk` line that adds it is in For the Curious. The 132 627 replies 304 are written with size 0, not `-`; over the replies 200 with a size the mean is 22 741.
 (~2 min)
 -->
@@ -1576,6 +1576,13 @@ mkdir -p data/raw results
 export LC_ALL=C
 mkdir -p data/raw results
 curl -fsS -o data/raw/jul95.log.gz https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz
+```
+```bash
+#!/usr/bin/env bash
+export LC_ALL=C
+mkdir -p data/raw results
+curl -fsS -o data/raw/jul95.log.gz https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz
+shasum -a 256 -c jul95.sha256
 ```
 ```bash
 #!/usr/bin/env bash
@@ -1648,9 +1655,11 @@ $ shasum -a 256 results/per_hour.txt
 
 </div>
 
+<div v-click="1" class="note-text mt-md">The same digits: the second run wrote the same 15 242 bytes.</div>
+
 <!--
 **Ask:** before the click: the checksum of the new file, the same digits?
-**Say:** two runs from the address give the same number and the same 15 242 bytes in `results/per_hour.txt`: one line of the tally changed would give other digits.
+**Say:** two runs from the address give the same number and the same file: one line of the tally changed would give other digits.
 **If asked:** macOS pads the counts of `uniq -c` with fewer spaces, so across systems compare the line, not the checksum.
 (~1 min)
 -->
@@ -1754,13 +1763,13 @@ hideInToc: true
 
 ````md magic-move
 ```text
-$ bash rebuild.sh            # the address with Aug95, no shasum line
+$ bash rebuild.sh            # set -e, Aug95, no shasum line
    6321 31/Aug/1995:11
 $ echo $?
 0
 ```
 ```text
-$ bash rebuild.sh            # the address with Aug95
+$ bash rebuild.sh            # set -e, Aug95, with the shasum line
 data/raw/jul95.log.gz: FAILED
 shasum: WARNING: 1 computed checksum did NOT match
 $ echo $?
@@ -1871,8 +1880,8 @@ hideInToc: true
 |--|--|
 | Shell | say what the shell does with a typed line, and name a file by an absolute or a relative path |
 | Filter | read a file's two ends, count its lines and bytes, check a copy by its checksum, count the lines that hold a text |
-| Tally | count the lines of a file by a key, one stage at a time, and check that the counts add up to the lines read |
-| Repeatable | write the steps as a script, read its exit status, and make the count again with one command |
+| Tally | count the lines of a file by a key, check that the counts add up to the lines read, and keep the lines whose field has a given value |
+| Repeatable | write the steps as a script that stops at a failure or a wrong file, read its exit status, and make the count again with one command |
 
 </div>
 

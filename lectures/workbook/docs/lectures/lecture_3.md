@@ -52,8 +52,9 @@ Learning (next-word counts).
    kept by a field; the share of requests with an unknown size, and which
    requests they are.
 5. **Repeatable** (slides 50–59): `rebuild.sh` line by line (live); the
-   checksum of the result after a second run; the exit status; `set -e`; the checksum line and a wrong file; a batch job at
-   CERN; requests per hour drawn (`TallyChart`, demo); the answer.
+   checksum of the result after a second run; the exit status; `set -e`; the
+   checksum line and a wrong file; a batch job at CERN; requests per hour
+   drawn (`TallyChart`, demo); the answer.
 6. **Recap** (60), **For the Curious** (61–69), **Check Yourself**
    (70–76), Glossary.
 
@@ -276,12 +277,14 @@ The tally of their statuses says which requests these are:
 
 The six counts add up to 19 726, and 19 570 of them, 99.2%, are replies 404
 or 302: the page asked for was not sent. The unknown sizes are not a random
-1% of the log but, almost all, replies that sent no page, and a mean depends
-on what is done with them. The sizes add up to 38 695 973 491 bytes, `-` counted as
-0: 20 456 a request over all requests, 20 671 over those with a size. The
-first is bytes sent per request, if a page not sent is 0 bytes; the second
-is the mean size of a reply that has one. The file writes "nothing sent" in
-two ways: the 132 627 replies 304 (not changed) carry the size 0. Over the
+1% of the log but, almost all, replies that sent no page, and a mean
+depends on what is done with them: leaving them out leaves out nearly every
+404 and a fifth of the 302s (8726 of 46 573), and only 83 of the pages
+sent. The sizes add up to 38 695 973 491 bytes, `-` counted as 0: 20 456 a
+request over all requests, 20 671 over those with a size. The first is
+bytes sent per request, if a page not sent is 0 bytes; the second is the
+mean size of a reply that has one. The file writes "nothing sent" in two
+ways: the 132 627 replies 304 (not changed) carry the size 0. Over the
 1 701 451 replies 200 with a size the mean is 22 741. Counting and filtering
 is what these programs do well; arithmetic over a column wants a
 programming language.
@@ -512,11 +515,12 @@ success, another number for "no" or a failure; `$?` holds the last one.
 `31/Jul/1995`. Without `set -e` a script runs every line and reports the
 status of its last one: with the address wrong (`Jul96`), `curl` reports
 error 22 (the server answered 404), the old file passes the checksum line
-(it is the July file of the run before), is unpacked and counted, and the script ends with 0, a result that looks right and was not made by
-this run. With `set -e` as line 2 the script stops at `curl` and ends with
-22. The exit status of a pipe is that of its last program, so `set -e`
-does not see a failure in the middle of one; `set -o pipefail` makes the
-pipe's status that of the last stage that failed.
+(it is the July file of the run before), is unpacked and counted, and the
+script ends with 0, a result that looks right and was not made by this run.
+With `set -e` as line 2 the script stops at `curl` and ends with 22. The
+exit status of a pipe is that of its last program, so `set -e` does not see
+a failure in the middle of one; `set -o pipefail` makes the pipe's status
+that of the last stage that failed.
 
 `set -e` stops at a program that says it failed. A download of the wrong
 file is no failure: with `Aug95` in the address, `set -e` as line 2 and no

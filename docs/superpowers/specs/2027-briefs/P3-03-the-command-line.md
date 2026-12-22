@@ -179,7 +179,7 @@ Every number the slides, demos and notes show:
 | Status | 200: 1 701 534 · 304: 132 627 · 302: 46 573 · 404: 10 845 · 500: 62 · 403: 54 · 501: 14 · 400: 5; sum 1 891 714 | (c) |
 | `-` for the bytes | 19 726 requests (404: 10 844 · 302: 8726 · 200: 83 · 403: 54 · 501: 14 · 400: 5); 19 726 ÷ 1 891 714 = 0.0104 = 1.04%; among the twelve lines of `GrepLines`: 2 of 11 requests, 0.18 | (c) |
 | `awk '$NF != "-"' \| wc -l` | 1 871 989 (1 871 988 requests with a size, and the piece); 19 726 + 1 871 988 = 1 891 714 | (c) |
-| Sum of the last field (`awk`) | 38 695 973 491 bytes; ÷ 1 891 714 = 20 455; ÷ 1 871 988 = 20 671 | (c) |
+| Sum of the last field (`awk`) | 38 695 973 491 bytes; ÷ 1 891 714 = 20 456; ÷ 1 871 988 = 20 671 | (c) |
 | The last field, sorted | as text, `sort \| tail -n 3`: `999424`, `99981`, `alyssa.p`; as numbers, `sort -n \| tail -n 1`: `6823936` (6 823 936 bytes, the largest reply); `sort -n \| head -n 1`: `-` | (c), GNU `sort`; macOS and Git Bash *at build* |
 | `grep -c` | `13/Jul/1995:09` 14 926 · `404` 16 045 · `" 404 ` 10 845 · `-v GET` 4069 (HEAD 3952, POST 111, 5 with no method, the piece) · `31/Jul/1995` 0, exit status 1 | (c) |
 | Lines with a byte above 127; requests with no method (all status 400) | 8; 5 | (c) |
@@ -802,7 +802,7 @@ a Condition: awk", adapted · 2 min
   `1871989`, with the comment `# 1 871 988 requests and the piece`;
   `FormulaSteps`: `19\,726 + 1\,871\,988` → `= 1\,891\,714`.
 - `note-text`: "A sum of the sizes counts each `-` as 0: mean reply
-  20 455 bytes; over the requests with a size, 20 671."
+  20 456 bytes; over the requests with a size, 20 671."
 - Note: **Say:** share = part ÷ whole, written with the bar. A filter's
   share is written beside its result; kept and dropped together are the
   requests, and the piece is in neither. Two means from one column, by what was done with the mark. Counting and
@@ -1176,7 +1176,7 @@ Opened by `layout: section`, `# For the **Curious**`.
    from the main path of the first draft. `awk '{s += $NF} END {print s}'
    data/raw/jul95.log` → `38695973491` (how macOS's `awk` prints it, *at
    build*). Table: bytes sent 38 695 973 491 · ÷ 1 891 714 requests =
-   20 455 · ÷ 1 871 988 requests with a size = 20 671 **(c)**. `note-text`:
+   20 456 · ÷ 1 871 988 requests with a size = 20 671 **(c)**. `note-text`:
    "`s += $NF` adds the last field to `s` on every line; `END` runs once,
    after the last line. Text that is no number is added as 0."
 3. `` # The Tally in One **Pass**: `awk` with a Table of Counts `` · NEW.
