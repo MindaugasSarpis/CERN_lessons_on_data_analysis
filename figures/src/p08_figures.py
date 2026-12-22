@@ -687,7 +687,7 @@ def _one_bird(shown):
 
     fig, axes = plt.subplots(1, 3, figsize=FILL_IN, sharey=True, gridspec_kw=dict(wspace=0.09))
     for j, (ax, m, h) in enumerate(zip(axes, ob["at"], hits)):
-        ax.set(xlim=(0, m * 1.04), ylim=(0, 1.0), xlabel="birds drawn")
+        ax.set(xlim=(0, m * 1.08), ylim=(0, 1.05), xlabel="birds drawn")
         ax.xaxis.set_major_locator(mticker.MultipleLocator(m / 5))
         ax.xaxis.set_minor_locator(mticker.MultipleLocator(m / 10))
         ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: n(v)))
@@ -764,15 +764,29 @@ def _by_side(ax, x, y, sides, color=ALL, **kw):
             **{**dot, "mfc": "none", "mew": 0.9, "alpha": 0.75, "ms": dot["ms"] - 0.6})
 
 
-def _two_means(ax, x, y, color=MEAN, own=False, lw=1.6):
-    """The two mean lines, across the whole plot or, `own`, as far as the points reach."""
+def _dashes(lo, hi, shift):
+    """[lo, hi] cut into dashes of 0.5 with gaps of 0.5, on one grid for every
+    line; `shift` 0.5 puts the dashes in the gaps of a line with `shift` 0."""
+    out = []
+    for a in np.arange(np.floor(lo) - 1, hi + 1) + shift:
+        if min(a + 0.5, hi) > max(a, lo):
+            out += [max(a, lo), min(a + 0.5, hi), np.nan]
+    return np.array(out[:-1])
+
+
+def _two_means(ax, x, y, color=MEAN, own=False, lw=1.6, shift=0.0):
+    """The two mean lines, across the whole plot or, `own`, as far as the points
+    reach, dashed: Adelie's and Chinstrap's mean depths, 18.35 and 18.42 mm, all
+    but coincide, and with Chinstrap's dashes in Adelie's gaps both lines show."""
     mx, my = x.mean(), y.mean()
     if not own:
         ax.axvline(mx, color=color, lw=lw, zorder=4)
         ax.axhline(my, color=color, lw=lw, zorder=4)
     else:
-        ax.plot([mx, mx], [y.min() - 0.4, y.max() + 0.4], color=color, lw=lw, zorder=4)
-        ax.plot([x.min() - 0.8, x.max() + 0.8], [my, my], color=color, lw=lw, zorder=4)
+        v, h = _dashes(y.min() - 0.4, y.max() + 0.4, shift), _dashes(x.min() - 0.8, x.max() + 0.8, shift)
+        cut = dict(color=color, lw=lw + 0.3, zorder=4, solid_capstyle="butt")
+        ax.plot(np.full(len(v), mx), v, **cut)
+        ax.plot(h, np.full(len(h), my), **cut)
 
 
 def _side_key(ax, sides, r):
@@ -841,7 +855,7 @@ def _depth_length_fig(state):
         tx, ty, ha = NAME_AT[s]
         if state == "species":
             _by_side(ax, x, y, side, COLOUR[s], marker=SHAPE[s])
-            _two_means(ax, x, y, color=COLOUR[s], own=True)
+            _two_means(ax, x, y, color=COLOUR[s], own=True, shift=0.5 * (s == "Chinstrap"))
             same, opposite, _ = _count(side)
             lines = (f"{s}: $r$ = {style.signed(r)}", f"{same} same side, {opposite} opposite")
         else:

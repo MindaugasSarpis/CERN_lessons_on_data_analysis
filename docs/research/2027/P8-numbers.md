@@ -155,7 +155,7 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `mcq4_p_chinstrap_given_dream` | 0.55 |  | 68 / 124 | 0.55 | yes |
 | `one_bird_adelie` | [4, 45, 438] | birds | Adelie among the first 10, 100, 1000 birds drawn one at a time from the 344 rows, with replacement; mulberry32(8), the row at index floor(u x 344) | – | – |
 | `one_bird_share` | ["0.400", "0.450", "0.438"] |  | the same / 10, / 100, / 1000; the table: 152 / 344 = 0.442 | – | – |
-| `product_adelie_biscoe` | ["0.128", "0.262", "0.488", "0.128"] |  | 44 / 344; 44 / 168; 168 / 344; the product of the last two | – | – |
+| `product_adelie_biscoe` | ["0.128", "0.262", "0.488", "0.128", "0.216"] |  | 44 / 344; P(Adelie \| Biscoe) = 44 / 168; P(Biscoe) = 168 / 344; their product; P(Adelie) x P(Biscoe), with P(Adelie) = 152 / 344 | – | – |
 | `product_gentoo_biscoe` | ["0.360", "0.738", "0.488", "0.360", "0.176"] |  | 124 / 344; P(Gentoo \| Biscoe); P(Biscoe); their product; P(Gentoo) x P(Biscoe) | – | – |
 | `sex_known` | 333 | birds | rows with sex male or female | 333 | yes |
 | `female_by_species` | [73, 34, 58] | birds | females per species | [73, 34, 58] | yes |

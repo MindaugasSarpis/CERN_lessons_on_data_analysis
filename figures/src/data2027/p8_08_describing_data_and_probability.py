@@ -669,8 +669,9 @@ def penguins():
 
     # slide 42: the product rule on one cell; slide 46: its two checks
     a_, b_, c_ = tab[("Adelie", "Biscoe")], icount["Biscoe"], len(rows)
-    put("product_adelie_biscoe", [a_ / c_, a_ / b_, b_ / c_, (a_ / b_) * (b_ / c_)], "",
-        "44 / 344; 44 / 168; 168 / 344; the product of the last two", digits=3)
+    put("product_adelie_biscoe", [a_ / c_, a_ / b_, b_ / c_, (a_ / b_) * (b_ / c_), 152 / c_ * b_ / c_], "",
+        "44 / 344; P(Adelie | Biscoe) = 44 / 168; P(Biscoe) = 168 / 344; their product; P(Adelie) x P(Biscoe), "
+        "with P(Adelie) = 152 / 344", digits=3)
     put("product_gentoo_biscoe", [124 / c_, 124 / b_, b_ / c_, (124 / b_) * (b_ / c_), 124 / c_ * b_ / c_], "",
         "124 / 344; P(Gentoo | Biscoe); P(Biscoe); their product; P(Gentoo) x P(Biscoe)", digits=3)
 

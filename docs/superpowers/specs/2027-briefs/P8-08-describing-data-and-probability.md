@@ -19,7 +19,12 @@ counts the purity too; slide 46 derives P(A) × P(B) from the product rule,
 and the coin's four outcomes moved to slide 48; the two panels of *r* show
 the sides of the two means (297 and 45; 107 and 235); the islands demo names
 the confounder, and Simpson's paradox comes after it, slide 58, with the
-count per species (244 and 98). 76 slides, 123 min.
+count per species (244 and 98). 76 slides, 123 min by the notes: inside the
+band 105–145, 5 min over the aim of 110–118, for the draw of one bird, the
+product rule and the counts behind *r*. The first three items of the skip
+list on the lecture page (5 min) bring it to 118 min when the room needs the
+time. The second check on slide 46 is the cell of slide 42, Adelie on Biscoe
+(0.216 against 0.128 counted).
 
 Marks on numbers: **(c)** = computed on 17 Dec 2026 from the file downloaded
 that day (plain Python, the scripts are not kept; the week's data script must

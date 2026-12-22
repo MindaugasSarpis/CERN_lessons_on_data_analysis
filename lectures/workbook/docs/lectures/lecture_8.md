@@ -80,7 +80,7 @@ answer appears on a click.
 | P(A and B) = P(A \| B) × P(B), the product rule | 42 | 0.262 × 0.488 = 44 ÷ 344 = 0.128 |
 | P(A) × P(B) for independent events | 45–49 | 0.495 × 0.438 = 0.217 against 73 ÷ 333 = 0.219; (31 ÷ 32)³⁰ = 0.39 |
 | *p*, the probability of one look; (1 − *p*)<sup>k</sup> | 50–51 | 1 − 0.95²⁰ = 0.64 |
-| the sign of *r* from the sides of the two means | 54, 58 | 107 on the same side, 235 opposite: −0.24 |
+| the sides of the two means and the sign of *r* | 54, 58 | 107 on the same side, 235 opposite: −0.24 |
 | a weighted mean | 55–57 | (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm |
 
 ## Lecture notes
@@ -453,7 +453,8 @@ gives the same 40%. It is counted on slide 43 as the other two are, after
 the room has guessed it; the demo of slide 44 then moves the share
 infected. The base rate is the share with the condition before
 any test, here 0.5%: 0.4% of 99 500 people is more people than 53% of 500.
-At 5% infected: 2650 true and 380 false positives, purity 0.87; at 0.1%:
+Of the positive, those infected are the true positives, those not infected
+the false positives. At 5% infected: 2650 true and 380 false positives, purity 0.87; at 0.1%:
 53 and 400, 0.12; at 10%: 5300 and 360, 0.94. The first slider of the
 demo has eight stops; the other four: 0.2%, 106 and 399, 0.21; 1%, 530
 and 396, 0.57; 2%, 1060 and 392, 0.73; 20%, 10 600 and 320, 0.97. Counts
@@ -464,8 +465,7 @@ Independent events: B says nothing about A, P(A | B) = P(A). Among the
 (0.50), 34 of 68 Chinstrap (0.50), 58 of 119 Gentoo (0.49). Knowing the
 species does not help guess the sex. If the two were exactly independent,
 165 ÷ 333 × 119 = 59.0 of the Gentoo would be female; 58 are. Counts
-scatter, so a counted share is
-never exactly equal to another; "close to" is as much as a table can
+scatter, so a counted share is never exactly equal to another; "close to" is as much as a table can
 show. The equal sexes are how the birds were chosen, both adults of each
 nest, a male and a female (172 nests of two birds in the raw table; in the
 163 nests where both are sexed, one male and one female), not a fact
@@ -478,22 +478,23 @@ when that may be written:
 
 | A, B | counted | P(A \| B) × P(B) | P(A) × P(B) |
 |--|--|--|--|
-| female, Adelie | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
-| Gentoo, Biscoe | 124 ÷ 344 = 0.360 | 0.738 × 0.488 = 0.360 | 0.360 × 0.488 = 0.176 |
+| female, Adelie (of 333) | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
+| Adelie, Biscoe (of 344) | 44 ÷ 344 = 0.128 | 0.262 × 0.488 = 0.128 | 0.442 × 0.488 = 0.216 |
 
 The third column gives the count in both rows, as the product rule always
 does. In the last column P(A) stands in place of P(A | B): 0.495 for 0.500
-in the first row, a gap of 0.002 in the product; 0.360 for 0.738 in the
-second, and the product is half the count, because the species depends on
-the island.
+in the first row, a gap of 0.002 in the product; 0.442 for 0.262 in the
+second, and the product is 0.216 where 0.128 is counted, because the
+species depends on the island: 44 of the 168 birds on Biscoe are Adelie,
+152 of all 344. The first row is of the 333 birds with a known sex, so its
+P(Adelie) is 146 ÷ 333 = 0.438, not 152 ÷ 344 = 0.442.
 
 Two coin tosses have four outcomes, HH, HT, TH, TT, and heads twice is one
 of the four: one toss does not change the next, and 1 ÷ 2 × 1 ÷ 2 = 0.25
 (slide 48, after the room has tossed).
 
-Five tosses give five heads with probability 1 ÷ 4 × 1 ÷ 4 × 1 ÷ 2 =
-(1 ÷ 2)⁵ = 1 ÷ 32 = 0.031,
-and anything else with 31 ÷ 32 = 0.96875. People toss independently, so
+Five tosses give five heads with probability 1 ÷ 2 × 1 ÷ 2 × 1 ÷ 2 ×
+1 ÷ 2 × 1 ÷ 2 = (1 ÷ 2)⁵ = 1 ÷ 32 = 0.031, and anything else with 31 ÷ 32 = 0.96875. People toss independently, so
 each further person multiplies the chance that nobody has five heads by
 31 ÷ 32: 0.969, 0.938, 0.909, 0.881, 0.853 for one to five people, 0.728
 for 10, 0.530 for 20, 0.386 for 30. A power counts the factors:
@@ -516,16 +517,17 @@ generator, mulberry32 with seed 8, a fresh generator for each *k*) count
 ### A Table Split into Groups (slides 53–61)
 
 *r* says how closely two columns follow a line: +1 on a rising line, −1
-on a falling one, near 0 with no line. Its sign can be counted (slide 54).
-Draw the mean of each column as a line; a bird is on the same side of both
+on a falling one, near 0 with no line. On these plots its sign can be read
+from a count (slide 54). Draw the mean of each column as a line; a bird is on the same side of both
 if both its values lie above their means, or both below, and on opposite
 sides if one is above and the other below. Body mass and flipper length:
 297 of the 342 birds on the same side, 45 on opposite sides, *r* = +0.87.
 Bill depth and bill length: 107 and 235, *r* = −0.24. No bird lies exactly
 on a mean. The two deviations multiplied are positive on the same side and
 negative on opposite sides, and *r* adds these products; so a bird far
-from both means counts more in *r* than a bird near them, and the count
-gives the sign and roughly the size, not *r* itself.
+from both means counts more in *r* than a bird near them. In every plot of
+this lecture the larger count has the sign of *r*; it does not have to: one
+bird far enough from both means can outweigh several near them.
 
 A weighted mean counts each group as often as it has rows. The mean bill
 length by species: Adelie 38.79 mm (151 birds), Chinstrap 48.83 mm (68),

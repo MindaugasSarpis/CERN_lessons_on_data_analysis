@@ -902,13 +902,14 @@ hideInToc: true
 <FormulaSteps steps="
   P(\text{Adelie and Biscoe}) = \frac{44}{344} = 0.128
   = \frac{44}{168} \times \frac{168}{344} = 0.262 \times 0.488 = 0.128
+  = P(\text{Adelie} | \text{Biscoe}) \times P(\text{Biscoe})
   P(A \; \text{and} \; B) = P(A | B) \times P(B)
 " />
 
 <div class="note-text mt-md">The product rule. The 168 cancel, so it holds for any two statements about the rows.</div>
 
 <!--
-**Say:** the share of Adelie on the island, 44 of 168, times the share of the island among all birds, 168 of 344: the 168 is divided out and multiplied back in. Nothing about penguins was used, only that both fractions count rows.
+**Say:** the share of Adelie on the island, 44 of 168, times the share of the island among all birds, 168 of 344: the 168 is divided out and multiplied back in. The first fraction is P(Adelie | Biscoe), the second P(Biscoe). Nothing about penguins was used, only that both fractions count rows.
 **Ask:** the same for the Gentoo on Biscoe? 124 ÷ 168 × 168 ÷ 344 = 0.738 × 0.488 = 0.360 = 124 ÷ 344. And P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo lives on Biscoe, not every bird on Biscoe is a Gentoo.
 (~2.5 min)
 -->
@@ -952,12 +953,12 @@ class: demo
 
 # The 663 People Who Test **Positive**
 
-<div class="note-text">398 false positives against 265 true. Base rate: the share infected before the test.</div>
+<div class="note-text">Of the 663 positive, 398 are not infected, 265 are. Base rate: the share infected before the test.</div>
 
 <NaturalFrequencies src="p8_tables" field="rapid_test" instruction="Move the share infected and watch the positives." class="fig-fill mt-sm" />
 
 <!--
-**Do:** the opening state: 265 true and 398 false positives; purity = P(infected | positive) = 265 ÷ 663 = 0.40. Share infected to 5%: 2650 true, 380 false, 0.87; to 0.1%: 53 true, 400 false, 0.12; back to 0.5%.
+**Do:** the opening state: of the positive, 265 infected and 398 not; purity = P(infected | positive) = 265 ÷ 663 = 0.40. Share infected to 5%: 2650 infected, 380 not, 0.87; to 0.1%: 53 and 400, 0.12; back to 0.5%.
 **Say:** 0.4% of the 99 500 not infected is more people than 53% of the 500 infected. P(positive | infected) = 0.53 and P(infected | positive) = 0.40 are different counts: the first is read along the infected row, the second down the positive column.
 (~3 min)
 -->
@@ -992,7 +993,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Independent: B says nothing about A, P(A | B) = P(A). Then 0.495 × 119 = 59.0 Gentoo females are expected; counted: 58.</div>
+<div class="note-text mt-md">Independent: B says nothing about A, P(A | B) = P(A). Then 165 ÷ 333 × 119 = 59.0 Gentoo females are expected; counted: 58.</div>
 
 <!--
 **Say:** knowing the species does not help guess the sex; knowing the island does help guess the species. Counts give independence only approximately: 58 females against 59.0.
@@ -1016,16 +1017,16 @@ hideInToc: true
 
 | A, B | counted | P(A \| B) × P(B) | P(A) × P(B) |
 |--|--|--|--|
-| female, Adelie | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
-| Gentoo, Biscoe | 124 ÷ 344 = 0.360 | 0.738 × 0.488 = 0.360 | 0.360 × 0.488 = 0.176 |
+| female, Adelie (of 333) | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
+| Adelie, Biscoe (of 344) | 44 ÷ 344 = 0.128 | 0.262 × 0.488 = 0.128 | 0.442 × 0.488 = 0.216 |
 
 </div>
 
-<div class="note-text mt-md">Sex and species: close to the count. Species and island: half of it, since they are not independent.</div>
+<div class="note-text mt-md">Sex and species: 0.217 against 0.219. Species and island: 0.216 against 0.128, since they are not independent.</div>
 
 <!--
-**Say:** the product rule holds always; for independent events P(A) may stand in place of P(A | B). First row: 0.495 for 0.500, a gap of 0.002. Second row: 0.360 for 0.738, and the product is half the count.
-**If asked:** the first row is of the 333 birds with a known sex: 73 of 146 Adelie are female, 146 of 333 are Adelie, 165 of 333 are female.
+**Say:** the product rule holds always; for independent events P(A) may stand in place of P(A | B). First row: 0.495 for 0.500, a gap of 0.002. Second row: 0.442 for 0.262: fewer of the birds on Biscoe are Adelie than of all birds, so the product is too large, 0.216 for 0.128.
+**If asked:** the first row is of the 333 birds with a known sex: 73 of 146 Adelie are female, 146 of 333 are Adelie (0.438; of all 344 birds 152, 0.442), 165 of 333 are female.
 (~2 min)
 -->
 
@@ -1082,20 +1083,29 @@ hideInToc: true
 
 <img class="fig" src="/figures/viz_p08_coin_outcomes.svg">
 
+<div>
+
 <FormulaSteps steps="
   \text{two heads} : \; \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}
-  \text{five heads} : \; \frac{1}{4} \times \frac{1}{4} \times \frac{1}{2} = \frac{1}{32}
-  = 0.031
-  \text{not five} : \; 1 − \frac{1}{32} = \frac{31}{32}
-  = 0.969
+" />
+
+<div class="note-text mt-md">One toss does not change the next: independent, so the halves multiply.</div>
+
+</div>
+
+</div>
+
+<div v-click="1" class="mt-md">
+
+<FormulaSteps at="2" steps="
+  \text{five heads} : \; \frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{32} = 0.031
+  \text{not five} : \; 1 − \frac{1}{32} = \frac{31}{32} = 0.969
 " />
 
 </div>
 
-<div class="note-text mt-sm">One toss does not change the next: independent, so the halves multiply.</div>
-
 <!--
-**Say:** two tosses have four outcomes, one of them HH: a half of a half. Five heads: five factors of one half, written here as two pairs and one; the 32 outcomes are the four of two tosses, doubled three more times.
+**Say:** two tosses have four outcomes, one of them HH: a half of a half. Five heads: five tosses, five factors of one half; the 32 outcomes are the four of two tosses, doubled three more times.
 (~2 min)
 -->
 
@@ -1242,11 +1252,11 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_r_two.svg">
 
-<div class="note-text mt-sm"><em>r</em>, from −1 to +1. The sign: more birds on the same side of both means, or opposite. The size: how close to a line.</div>
+<div class="note-text mt-sm"><em>r</em>, from −1 to +1. Its sign here: the larger count, same side of both means or opposite. Its size: how close to a line.</div>
 
 <!--
-**Say:** the two lines are the two means. A filled point is on the same side of both: a long flipper and a heavy bird, or a short one and a light bird. An open point is on opposite sides. Flipper and mass: 297 of 342 on the same side, 45 opposite, r = +0.87. Bill length and depth: 107 and 235, r = −0.24.
-**If asked:** r adds the products of the two deviations, so a bird far from both means counts more than one near them; the formula is in For the Curious. The count gives the sign here and roughly the size, not r itself.
+**Say:** the two lines are the two means. A filled point is on the same side of both: a long flipper and a heavy bird, or a short one and a light bird. An open point is on opposite sides. Flipper and mass: 297 of 342 on the same side, 45 opposite, r = +0.87. Bill length and depth: 107 and 235, r = −0.24. r adds the products of the two deviations, so a bird far from both means counts more than one near them; the count agrees with the sign here, it does not have to.
+**If asked:** the formula is in For the Curious.
 (~2.5 min)
 -->
 
@@ -1439,14 +1449,14 @@ hideInToc: true
 
 <FormulaSteps steps="
   \sum (x_i − 43.92)^2 = \sum (x_i − \bar{x})^2 + 4 \, (\bar{x} − 43.92)^2
-  \text{first draw} : \; 183.8 = 173.6 + 10.2
-  \text{mean of 100 000 draws} : \; 118.86 = 89.12 + 29.74
-  \frac{118.86}{4} = 29.7 , \quad \frac{89.12}{3} = 29.7
+  \text{first draw} : \; 183.8 = 173.6 + 10.2 \, \text{mm}^2
+  \text{mean of 100 000 draws} : \; 118.86 = 89.12 + 29.74 \, \text{mm}^2
+  \frac{118.86}{4} = 29.7 , \quad \frac{89.12}{3} = 29.7 \, \text{mm}^2
 " />
 
 <div class="note-text mt-md">
 
-Four bills drawn from the 342, whose mean is 43.92 mm. Squares from $\bar{x}$ lack the last part, on average one quarter of the whole.
+Four bills drawn from the 342, whose mean is 43.92 mm and Σ ÷ 342 is 29.72 mm². The deviations from $\bar{x}$ add to 0, so no cross term. Squares from $\bar{x}$ lack the last part, on average one quarter of the left side.
 
 </div>
 
