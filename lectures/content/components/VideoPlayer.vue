@@ -26,7 +26,10 @@ function setSessionVolume(v) {
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
 
-const REMOTE_BASE = 'https://github.com/MindaugasSarpis/CERN_lessons_on_data_analysis/releases/download/videos'
+// The one address of the videos, set at build time: `VITE_VIDEO_BASE=<url> pnpm build`
+// (no trailing slash). Default: the GitHub release `videos`. The 2026 archive keeps the
+// default in its built files; scripts/archive-2026.mjs pack --video-base repoints it.
+const REMOTE_BASE = (import.meta.env.VITE_VIDEO_BASE || 'https://github.com/MindaugasSarpis/CERN_lessons_on_data_analysis/releases/download/videos').replace(/\/$/, '')
 
 const props = defineProps({
   src:      { type: String, required: true },
