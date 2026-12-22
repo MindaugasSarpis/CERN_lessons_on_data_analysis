@@ -32,7 +32,8 @@ Writes (deterministic, sorted keys):
   lectures/content/data2027/p8_penguins.json   the demo data (body masses,
       species x island, mass by island and species, the scatter points,
       the histograms, the four bills)
-  lectures/content/data2027/p8_tables.json     rapid test, Berkeley, Israel
+  lectures/content/data2027/p8_tables.json     rapid test, Berkeley, Israel,
+      the parameters of TwentyLooks, the planted states of FiveChecks
   docs/research/2027/P8-numbers.md             the numbers file
 """
 from __future__ import annotations
@@ -43,7 +44,6 @@ import io
 import json
 import math
 import os
-import random
 import sys
 import urllib.request
 from collections import Counter, defaultdict
@@ -215,6 +215,25 @@ def hist(xs, start, width, nbins):
 
 def num(s):
     return None if s in ("NA", "") else float(s)
+
+
+def people(x: float) -> int:
+    """Whole people, rounded half away from zero on the number as it prints
+    with 12 significant digits: the kit's round() (demo/fmt.js), so a demo
+    and this script give the same count at a tie (2487.5 -> 2488)."""
+    return int(rnd(float(f"{x:.12g}"), 0))
+
+
+def shown_share(v):
+    """A share as the slides print it: 0 and 1 bare, otherwise two decimals."""
+    if isinstance(v, (list, tuple)):
+        return [shown_share(x) for x in v]
+    return "0" if v == 0 else "1" if v == 1 else fmtd(v, 2)
+
+
+def typ(x) -> str:
+    """A number as a slide prints it: a real minus sign, no trailing .0."""
+    return f"{x:g}".replace("-", "\u2212")
 
 
 class Mulberry32:
@@ -392,6 +411,8 @@ def penguins():
     put("check_units_found_ranges", found, "mm, mm, mm, g", "min and max of bill length, bill depth, flipper, mass",
         brief=[[32.1, 59.6], [13.1, 21.5], [172, 231], [2700, 6300]])
 
+    five_checks(hdr, rows)
+
     # ---- slide 11
     dropped_bills = sum(1 for i in na_rows if bl[i - 1] is not None)
     put("quick11_rows_left", len(rows) - len(na_rows), "rows", "344 - 11", brief=333)
@@ -444,16 +465,34 @@ def penguins():
     put("bills_sd", sd(b), "mm", "s", brief=5.46, digits=2)
 
     # ---- slide 26: 100 000 draws
-    rngp = random.Random(8)
+    # the demo's generator and order (FourDraws.vue): mulberry32(8); draw j takes four uniforms,
+    # each the bill at index floor(u x 342) of the list in file order
+    FD = {"size": 4, "seed": 8, "batches": [1000, 100_000]}
+    g = Mulberry32(FD["seed"])
     t4 = t3 = 0.0
-    R = 100_000
-    for _ in range(R):
-        d = [rngp.choice(b) for _ in range(4)]
+    R = FD["batches"][-1]
+    fd_first, fd_after = [], {}
+    for j in range(1, R + 1):
+        d = [b[int(g() * len(b))] for _ in range(FD["size"])]
         q = ss(d)
         t4 += q / 4
         t3 += q / 3
-    how = ("random.Random(8); 100 000 times: four rng.choice(bills) (with replacement); "
-           "mean of SS/4 and of SS/3 over the draws")
+        if j <= 2:
+            fd_first.append({"draw": j, "values": d, "mean": mean(d), "ss": q, "over_4": q / 4, "over_3": q / 3,
+                             "mean_over_4_so_far": t4 / j, "mean_over_3_so_far": t3 / j})
+        if j in FD["batches"]:
+            fd_after[str(j)] = [t4 / j, t3 / j]
+    how = ("mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the "
+           "list in file order (with replacement); mean of SS/4 and of SS/3 over the draws")
+    put("fourdraws_seeded", {"first": fd_first, "after": fd_after}, "mm, mm²",
+        "slide 26's demo: the first two draws (values, their mean, sum of squares, / 4, / 3, the means so far) and the "
+        "means of SS/4 and SS/3 after 1000 and after 100 000 draws; " + how,
+        brief={"draw 1": [34.5, 45.7, 37.8, 51.3], "draw 2": [45.2, 48.7, 46.1, 36.7], "after 1000": [22.1, 29.5],
+               "after 100000": [22.3, 29.7]}, **FD)
+    N["fourdraws_seeded"]["agrees"] = (
+        [x["values"] for x in fd_first] == [[34.5, 45.7, 37.8, 51.3], [45.2, 48.7, 46.1, 36.7]]
+        and [fmtd(x, 1) for x in fd_after["1000"]] == ["22.1", "29.5"]
+        and [fmtd(x, 1) for x in fd_after["100000"]] == ["22.3", "29.7"])
     put("draws_mean_ss_over_4", t4 / R, "mm²", how, brief=22.3, digits=1)
     put("draws_mean_ss_over_3", t3 / R, "mm²", how, brief=29.7, digits=1)
     put("draws_ratio_over4_to_pop", (t4 / R) / (ss(b) / len(b)), "", "mean SS/4 over the draws / 29.72", brief=0.75, digits=2)
@@ -512,6 +551,27 @@ def penguins():
     put("mass_whiskers", [min(inside_w), max(inside_w)], "g", "most extreme masses inside the fences", brief=[2700, 6300],
         digits=0)
     put("mass_beyond_fences", len(w) - len(inside_w), "birds", "masses outside the fences", brief=0)
+
+    def box_of(xs):
+        a, m_, c = (pct_course(xs, q)[0] for q in (0.25, 0.50, 0.75))
+        f = [a - 1.5 * (c - a), c + 1.5 * (c - a)]
+        ins = [x for x in xs if f[0] <= x <= f[1]]
+        return {"quartiles": [a, m_, c], "fences": f, "whiskers": [min(ins), max(ins)], "beyond": len(xs) - len(ins)}
+
+    put("mass_bands_one_s", {"opening": [mean(w) - sd(w), mean(w) + sd(w)],
+                             "add_minus999": [mean(w_add) - sd(w_add), mean(w_add) + sd(w_add)],
+                             "63000_for_6300": [mean(w_big) - sd(w_big), mean(w_big) + sd(w_big)]}, "g",
+        "slide 29's demo: mean - s to mean + s in the opening state and after each mistake",
+        brief={"opening": [3400, 5004], "add_minus999": [3338, 5035], "63000_for_6300": [1090, 7645]}, digits=None)
+    N["mass_bands_one_s"]["agrees"] = all(
+        [fmtd(x, 0) for x in N["mass_bands_one_s"]["value"][k]] == [str(x) for x in v]
+        for k, v in N["mass_bands_one_s"]["brief"].items())
+    for name, xs, br in (("mass_box_add_minus999", w_add, [3550, 4050, 4750, 2700, 6300, 1]),
+                         ("mass_box_63000_for_6300", w_big, [3550, 4050, 4750, 2700, 6050, 1])):
+        bx = box_of(xs)
+        put(name, bx["quartiles"] + bx["whiskers"] + [bx["beyond"]], "g, g, g, g, g, values",
+            "slide 29's demo, quartile mode after the mistake: Q1, median, Q3 (the course's rule), the whisker ends, "
+            "values beyond the fences", brief=br, fences=bx["fences"])
     w270 = list(w)
     w270[w270.index(min(w270))] = 270.0
     put("quick31_mean", [mean(w), mean(w270)], "g", "mean before and after 2700 -> 270", brief=[4202, 4195], digits=0)
@@ -563,6 +623,18 @@ def penguins():
     put("cond_given_adelie", cond_adelie, "", "P(island | Adelie) = count / 152", brief=[0.29, 0.37, 0.34], digits=2)
     cond_biscoe = [tab[(s_, "Biscoe")] / icount["Biscoe"] for s_ in species]
     put("cond_given_biscoe", cond_biscoe, "", "P(species | Biscoe) = count / 168", brief=[0.26, 0, 0.74], digits=2)
+    for k in ("cond_given_dream", "cond_given_adelie", "cond_given_biscoe"):
+        N[k]["shown"] = shown_share(N[k]["value"])
+    # CountsTable: the three conditions the brief does not list, and "no condition"
+    for s_ in ("Chinstrap", "Gentoo"):
+        v = [tab[(s_, i_)] / sc[s_] for i_ in islands]
+        put(f"cond_given_{s_.lower()}", v, "", f"P(island | {s_}) = count / {sc[s_]}", shown=shown_share(v))
+    v = [tab[(s_, "Torgersen")] / icount["Torgersen"] for s_ in species]
+    put("cond_given_torgersen", v, "", f"P(species | Torgersen) = count / {icount['Torgersen']}", brief=[1, 0, 0],
+        shown=shown_share(v))
+    v = [[tab[(s_, i_)] / len(rows) for i_ in islands] for s_ in species]
+    put("shares_of_344", v, "", "CountsTable, \"no condition\": each cell / 344 (rows Adelie, Chinstrap, Gentoo; columns "
+        "Biscoe, Dream, Torgersen)", shown=shown_share(v))
     put("p_gentoo_given_biscoe", 124 / icount["Biscoe"], "", "124 / 168", brief=0.74, digits=2)
     put("p_biscoe_given_gentoo", tab[("Gentoo", "Biscoe")] / sc["Gentoo"], "", "124 / 124", brief=1, digits=0)
     put("p_gentoo", sc["Gentoo"] / 344, "", "124 / 344", brief=0.36, digits=2)
@@ -633,7 +705,8 @@ def penguins():
             if xs:
                 cells[(s_, i_)] = (len(xs), mean(xs))
     P["mass_by_island_species"] = {
-        "groups": islands, "strata": species, "unit": "g",
+        "groups": islands, "strata": species, "unit": "g", "digits": 0, "ylabel": "mean body mass (g)", "counted": "birds",
+        "summary": {"kind": "range", "stratum": "Adelie", "text": "Adelie on the three islands"},
         "overall": {i_: {"n": mi[i_][0], "mean": mi[i_][1]} for i_ in islands},
         "cells": [{"group": i_, "stratum": s_, "n": cells[(s_, i_)][0], "mean": cells[(s_, i_)][1]}
                   for i_ in islands for s_ in species if (s_, i_) in cells]}
@@ -676,6 +749,125 @@ def penguins():
         "values 2, 4, 4, 6: s with N, s with N - 1 (the answer), a distractor, s² with N - 1",
         brief=[1.41, 1.63, 2.00, 2.67], digits=2)
     put("mcq1_na_as_0", mean(zero), "mm", "15 021.3 / 344", brief=43.67, digits=2)
+
+
+CHECK_RULES = [
+    {"id": "completeness", "check": "Completeness", "rule": "a value in every cell"},
+    {"id": "validity", "check": "Validity",
+     "rule": "three species, three islands; sex male or female; year 2007, 2008 or 2009"},
+    {"id": "uniqueness", "check": "Uniqueness", "rule": "no row twice"},
+    {"id": "consistency", "check": "Consistency", "rule": "all four measurements or none; bill longer than deep"},
+    {"id": "units", "check": "Units",
+     "rule": "bill length 25\u201370 mm, depth 10\u201325 mm, flipper 150\u2013250 mm, mass 2000\u20137000 g"},
+]
+UNIT_LIMITS = [("bill_length_mm", "mm", 25, 70), ("bill_depth_mm", "mm", 10, 25),
+               ("flipper_length_mm", "mm", 150, 250), ("body_mass_g", "g", 2000, 7000)]
+
+
+def run_checks(hdr, rows):
+    """The five rules of slide 10 on a table of text cells (NA = not known):
+    the rows that break each rule, and what was found."""
+    col = {h: j for j, h in enumerate(hdr)}
+    meas = [col[c] for c, _, _, _ in UNIT_LIMITS]
+    na_rows = sum("NA" in r for r in rows)
+    na_cells = sum(c == "NA" for r in rows for c in r)
+    ok_names = {"species": {"Adelie", "Chinstrap", "Gentoo"}, "island": {"Biscoe", "Dream", "Torgersen"},
+                "sex": {"male", "female", "NA"}, "year": {"2007", "2008", "2009"}}
+    validity = sum(any(r[col[c]] not in names for c, names in ok_names.items()) for r in rows)
+    seen, twice = set(), 0
+    for r in rows:
+        t = tuple(r)
+        twice += t in seen
+        seen.add(t)
+    consistency, none_measured, diffs = 0, 0, []
+    for r in rows:
+        v = [num(r[j]) for j in meas]
+        known = sum(x is not None for x in v)
+        none_measured += known == 0
+        bad = known not in (0, 4)
+        if v[0] is not None and v[1] is not None:
+            diffs.append(v[0] - v[1])
+            bad = bad or v[0] <= v[1]
+        consistency += bad
+    units, ranges = 0, []
+    for r in rows:
+        units += any(num(r[col[c]]) is not None and not lo <= num(r[col[c]]) <= hi for c, _, lo, hi in UNIT_LIMITS)
+    for c, unit, lo, hi in UNIT_LIMITS:
+        v = [num(r[col[c]]) for r in rows if num(r[col[c]]) is not None]
+        ranges.append({"column": c, "unit": unit, "min": min(v), "max": max(v)})
+    return {"rows": len(rows),
+            "counts": {"completeness_rows": na_rows, "completeness_cells": na_cells, "validity": validity,
+                       "uniqueness": twice, "consistency": consistency, "units": units},
+            "found": {"ranges": ranges, "none_measured": none_measured,
+                      "min_length_minus_depth": float(fmtd(min(diffs), 1))}}
+
+
+def five_checks(hdr, rows):
+    """Slide 10's demo: the same five rules run on the table with one mistake
+    planted, once per state, so the component shows counts and holds no rule."""
+    col = {h: j for j, h in enumerate(hdr)}
+    meas = [c for c, _, _, _ in UNIT_LIMITS]
+
+    def planted(edit):
+        t = [list(r) for r in rows]
+        edit(t)
+        return t
+
+    def kg(t):
+        t[0][col["body_mass_g"]] = typ(float(t[0][col["body_mass_g"]]) / 1000).replace("\u2212", "-")
+
+    def twice(t):
+        t.insert(1, list(t[0]))
+
+    def minus999(t):
+        for r in t:
+            for c in meas:
+                if r[col[c]] == "NA":
+                    r[col[c]] = "-999"
+
+    def depth_na(t):
+        t[0][col["bill_depth_mm"]] = "NA"
+
+    def lower(t):
+        t[0][col["species"]] = t[0][col["species"]].lower()
+
+    r1 = rows[0]
+    na_meas_rows = [i for i, r in enumerate(rows, 1) if r[col["bill_length_mm"]] == "NA"]
+    na_meas_cells = sum(r[col[c]] == "NA" for r in rows for c in meas)
+    states = [
+        ("opening", "", f"no mistake planted: the file as published, {len(rows)} rows", None),
+        ("kg", "mass in kg",
+         f"row 1: body_mass_g {r1[col['body_mass_g']]} \u2192 {typ(float(r1[col['body_mass_g']]) / 1000)}", kg),
+        ("twice", "row 1 twice", f"row 1 written twice: {len(rows) + 1} rows", twice),
+        ("minus999", "NA as \u2212999",
+         f"rows {' and '.join(map(str, na_meas_rows))}: the {na_meas_cells} NA measurements written {typ(-999)}", minus999),
+        ("depth_na", "a depth erased", f"row 1: bill_depth_mm {r1[col['bill_depth_mm']]} \u2192 NA", depth_na),
+        ("lower", "adelie", f"row 1: species {r1[col['species']]} \u2192 {r1[col['species']].lower()}", lower),
+    ]
+    out = []
+    for sid, label, edit_text, edit in states:
+        res = run_checks(hdr, planted(edit) if edit else rows)
+        out.append({"id": sid, "label": label, "edit": edit_text, **res})
+    o = out[0]
+    want = {"completeness_rows": N["na_rows"]["value"], "completeness_cells": N["na_cells"]["value"],
+            "validity": N["check_validity_breaks"]["value"], "uniqueness": N["check_duplicate_rows"]["value"],
+            "consistency": N["check_bill_longer_than_deep_breaks"]["value"], "units": N["check_units_breaks"]["value"]}
+    if o["counts"] != want or [[r["min"], r["max"]] for r in o["found"]["ranges"]] != N["check_units_found_ranges"]["value"] \
+            or o["found"]["min_length_minus_depth"] != float(N["check_bill_minus_depth_min"]["shown"]) \
+            or o["found"]["none_measured"] != len(N["rows_without_measurements"]["value"]):
+        raise SystemExit("FiveChecks: the opening state is not slide 10's table")
+    T["five_checks"] = {"rules": CHECK_RULES, "states": out,
+                        "limits": [{"column": c, "unit": u, "min": lo, "max": hi} for c, u, lo, hi in UNIT_LIMITS]}
+    brief = {"kg": [11, 19, 0, 0, 0, 1], "twice": [11, 19, 0, 1, 0, 0], "minus999": [11, 11, 0, 0, 2, 2],
+             "depth_na": [12, 20, 0, 0, 1, 0], "lower": [11, 19, 1, 0, 0, 0]}
+    for st in out[1:]:
+        c = st["counts"]
+        put(f"fivechecks_{st['id']}", [c["completeness_rows"], c["completeness_cells"], c["validity"], c["uniqueness"],
+                                       c["consistency"], c["units"]], "rows, cells, rows, rows, rows, rows",
+            f"slide 10's demo, \"{st['label']}\" ({st['edit']}): Completeness rows and cells, Validity, Uniqueness, "
+            "Consistency, Units", brief=brief[st["id"]], rows=st["rows"],
+            found_ranges=[[r["min"], r["max"]] for r in st["found"]["ranges"]],
+            min_length_minus_depth=st["found"]["min_length_minus_depth"], none_measured=st["found"]["none_measured"])
 
 
 def raw_bytes(key):
@@ -771,7 +963,10 @@ def berkeley():
             brief=0.51 if g == "Male" else 0.07, digits=2)
     women_higher = [d for d in depts if adm[("Female", d)] / app[("Female", d)] > adm[("Male", d)] / app[("Male", d)]]
     put("ucb_women_higher_in", women_higher, "", "departments where women's rate is higher", brief=["A", "B", "D", "F"])
-    T["berkeley"] = {"groups": ["men", "women"], "strata": depts, "unit": "%",
+    T["berkeley"] = {"groups": ["men", "women"], "strata": depts, "unit": "%", "per": 100, "digits": 1,
+                     "ylabel": "admitted (%)", "counted": "applicants", "cases": "admitted",
+                     "summary": {"kind": "higher", "group": "women", "text": "women admitted more often in",
+                                 "of": "departments"},
                      "cells": [{"group": lab, "stratum": d, "n": app[(g, d)], "cases": adm[(g, d)]}
                                for g, lab in (("Male", "men"), ("Female", "women")) for d in depts],
                      "source": SOURCES["ucb"]["url"]}
@@ -798,16 +993,22 @@ def rapid_test():
     published("rapid_review_version", "CD013705.pub4, published 28 Nov 2025", "", COCHRANE, q, brief="2025 update")
     N["rapid_review_version"]["agrees"] = True
     sens, spec = 0.530, 0.996
-    T["rapid_test"] = {"population": 100000, "prevalence": 0.005, "efficiency": sens, "false_alarm_rate": 1 - spec,
+    far = rnd(1 - spec, 3)
+    STOPS = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.10, 0.20]
+    T["rapid_test"] = {"population": 100000, "prevalence": 0.005, "efficiency": sens, "false_alarm_rate": far,
+                       "prevalence_stops": STOPS,
+                       "efficiency_range": {"min": 0.30, "max": 1.0, "step": 0.01},
+                       "false_alarm_range": {"min": 0.0, "max": 0.05, "step": 0.001},
                        "source": "Rapid antigen tests, people without symptoms: Cochrane review CD013705 (2025 update, "
                                  "doi:10.1002/14651858.CD013705.pub4)"}
-    res = {}
-    for prev in (0.005, 0.05, 0.001, 0.10):
-        inf = round(100000 * prev)
+    def counts(prev, eff=sens, fa=far):
+        inf = people(100000 * prev)
         notinf = 100000 - inf
-        tp = int(rnd(inf * sens, 0))
-        fp = int(rnd(notinf * (1 - spec), 0))
-        res[prev] = (inf, tp, inf - tp, fp, notinf - fp, tp + fp, tp / (tp + fp))
+        tp = people(inf * eff)
+        fp = people(notinf * fa)
+        return (inf, tp, inf - tp, fp, notinf - fp, tp + fp, tp / (tp + fp))
+
+    res = {prev: counts(prev) for prev in STOPS}
     inf, tp, fn, fp, tn, pos, pur = res[0.005]
     put("rapid_table_0.5pct", [inf, tp, fn, fp, tn, pos, 100000 - pos], "people",
         "100 000 x 0.5%; x 0.53; x 0.004, rounded to whole people: infected, TP, FN, FP, TN, positives, negatives",
@@ -820,6 +1021,30 @@ def rapid_test():
         put(f"rapid_at_{prev * 100:g}pct", [tp_, fp_, pur_], "people, people, purity", "true and false positives, purity",
             brief=br)
         N[f"rapid_at_{prev * 100:g}pct"]["agrees"] = [tp_, fp_, fmtd(pur_, 2)] == [br[0], br[1], fmtd(br[2], 2)]
+    for prev, br in ((0.002, [106, 399, 0.21]), (0.01, [530, 396, 0.57]), (0.02, [1060, 392, 0.73]),
+                     (0.20, [10600, 320, 0.97])):
+        _, tp_, _, fp_, _, _, pur_ = res[prev]
+        put(f"rapid_at_{prev * 100:g}pct", [tp_, fp_, pur_], "people, people, purity",
+            "NaturalFrequencies: true and false positives, purity", brief=br)
+        N[f"rapid_at_{prev * 100:g}pct"]["agrees"] = [tp_, fp_, fmtd(pur_, 2)] == [br[0], br[1], fmtd(br[2], 2)]
+    # the states scripts/check-demos.mjs visits: each slider at its minimum, middle and maximum
+    er, fr = T["rapid_test"]["efficiency_range"], T["rapid_test"]["false_alarm_range"]
+    mid = lambda r: float(f"{r['min'] + round((r['max'] - r['min']) / 2 / r['step']) * r['step']:.12g}")
+    chk = {}
+    for name, prev in (("share infected min", STOPS[0]), ("share infected mid", STOPS[round((len(STOPS) - 1) / 2 + 1e-9)]),
+                       ("share infected max", STOPS[-1])):
+        c = counts(prev)
+        chk[f"{name} ({prev * 100:g}%)"] = [c[1], c[3], c[5], c[6]]
+    for name, e in (("efficiency min", er["min"]), ("efficiency mid", mid(er)), ("efficiency max", er["max"])):
+        c = counts(0.005, eff=e)
+        chk[f"{name} ({e * 100:g}%)"] = [c[1], c[3], c[5], c[6]]
+    for name, f_ in (("false-alarm rate min", fr["min"]), ("false-alarm rate mid", mid(fr)), ("false-alarm rate max", fr["max"])):
+        c = counts(0.005, fa=f_)
+        chk[f"{name} ({f_ * 100:g}%)"] = [c[1], c[3], c[5], c[6]]
+    put("rapid_checker_states", chk, "people, people, people, purity",
+        "NaturalFrequencies with one slider moved from the opening state (0.5%, 53%, 0.4%): true positives, false "
+        "positives, positives, purity; counts rounded half away from zero as the kit's round()",
+        shown={k: [v[0], v[1], v[2], shown_share(v[3])] for k, v in chk.items()})
     put("bayes_purity", 0.53 * 0.005 / 0.00663, "", "0.53 x 0.005 / 0.00663", brief=0.40, digits=2)
 
 
@@ -861,6 +1086,9 @@ def israel():
     put("israel_vax_total_with_corrected_pop", 3501118 + 2170563, "people",
         "3 501 118 + 2 170 563: does not add to the printed 5 634 634")
     T["israel"] = {"groups": ["vaccinated", "not vaccinated"], "strata": ["under 50", "50 and over"], "unit": "per 100 000",
+                   "per": 100000, "digits": 1, "ylabel": "severe cases per 100\u2009000", "counted": "people", "cases": "severe",
+                   "summary": {"kind": "lower", "group": "vaccinated", "text": "vaccinated: the lower rate in",
+                               "of": "age groups"},
                    "cells": [{"group": "vaccinated", "stratum": "under 50", "n": 3501118, "cases": 11},
                              {"group": "vaccinated", "stratum": "50 and over", "n": 2133516, "cases": 290},
                              {"group": "not vaccinated", "stratum": "under 50", "n": 1116834, "cases": 43},
@@ -896,21 +1124,31 @@ def rooms_and_looks():
     first = next(k for k in range(1, 100) if 1 - 0.95 ** k > 0.5)
     put("looks_first_k_more_likely_than_not", first, "looks", "smallest k with 1 - 0.95^k > 0.5", brief=14)
     # TwentyLooks seeded runs: mulberry32(seed 8), one draw per box, a box lights if u < p
-    shares = {}
-    for k in (1, 14, 20):
-        g = Mulberry32(8)
+    TL = {"k": 20, "p": 0.05, "seed": 8, "runs": 1000, "k_min": 1, "k_max": 50}
+    T["twenty_looks"] = TL
+    shares, first_runs = {}, {}
+    k_mid = TL["k_min"] + round((TL["k_max"] - TL["k_min"]) / 2 + 1e-9)        # the checker's middle of the slider
+    for k in (1, 14, TL["k"], k_mid, TL["k_max"]):
+        g = Mulberry32(TL["seed"])
         hits = 0
-        for _ in range(1000):
-            lit = False
-            for _ in range(k):
-                if g() < 0.05:
-                    lit = True
-            hits += lit
-        shares[k] = hits / 1000
+        first_runs[k] = []
+        for j in range(TL["runs"]):
+            boxes = [i + 1 for i in range(k) if g() < TL["p"]]
+            if j < 2:
+                first_runs[k].append(boxes)
+            hits += bool(boxes)
+        shares[k] = hits / TL["runs"]
+    put("twentylooks_first_runs", first_runs, "box numbers", "the lit boxes (1-based) of the first two runs for k = "
+        + ", ".join(map(str, first_runs)) + "; the same generator", brief={"14": [[], [6, 11]], "20": [[20], None]})
+    N["twentylooks_first_runs"]["agrees"] = first_runs[14] == [[], [6, 11]] and first_runs[20][0] == [20]
+    put("twentylooks_computed", {k: [(1 - TL["p"]) ** k, 1 - (1 - TL["p"]) ** k] for k in shares}, "",
+        "0.95^k and 1 - 0.95^k for the same k", shown={k: [fmtd((1 - TL["p"]) ** k, 2), fmtd(1 - (1 - TL["p"]) ** k, 2)]
+                                                       for k in shares})
     put("twentylooks_seeded_share", shares, "", "share of 1000 runs with at least one lit box; mulberry32(8), a fresh "
-        "generator per k, k draws per run, a box lights when u < 0.05", brief="about 0.05, 0.51, 0.64 (to compute)",
+        "generator per k, k draws per run, a box lights when u < 0.05", brief={"1": 0.049, "14": 0.487, "20": 0.616,
+                                                                             "26": 0.729, "50": 0.912},
         generator="mulberry32, seed 8 (the component must use the same generator and order to show these)")
-    N["twentylooks_seeded_share"]["agrees"] = None
+    N["twentylooks_seeded_share"]["agrees"] = {str(k): v for k, v in shares.items()} == N["twentylooks_seeded_share"]["brief"]
 
 
 # ---------------------------------------------------------------- airquality
@@ -1163,8 +1401,16 @@ EXTRA_NOTES = [
     "The brief names the data script `figures/src/p08_data.py` writing `public/data/p08_*.json`; this task's script is "
     "`figures/src/data2027/p8_08_describing_data_and_probability.py` writing `lectures/content/data2027/p8*.json`. "
     "The demo data keys follow the brief: `body_mass_g`, `species_by_island`, `mass_by_island_species`.",
-    "Slide 26: the brief's seed 8 with \"Python's generator\" is implemented as `random.Random(8)` and four "
-    "`rng.choice` per draw; another order of calls gives other third digits.",
+    "Slide 26: the draws use the demo's generator, mulberry32 with seed 8 (four uniforms per draw, each the bill at "
+    "index floor(u × 342) of the list in file order), so the slide's demo (FourDraws) shows these numbers: 22.280 and "
+    "29.707 mm² after 100 000 draws. Until 22 Dec 2026 they came from Python's `random.Random(8)` (22.296 and 29.728); "
+    "the printed 22.3, 29.7 and 0.75 are the same.",
+    "Slide 10's demo (FiveChecks): the five rules are run by this script on the table with one mistake planted, once "
+    "per state (`p8_tables.json`, key `five_checks`); Units and Consistency count rows, so the eight cells written "
+    "−999 in rows 4 and 272 count 2.",
+    "Slide 43's demo (NaturalFrequencies): `false_alarm_rate` is written 0.004 (1 − 0.996 in binary is "
+    "0.0040000000000000036); every count is rounded half away from zero on the number's 12 significant digits, as "
+    "the kit's round() does.",
     "Slide 45: P(female) × P(Adelie) with the shown factors 0.495 × 0.438 = 0.2168, which shows as 0.217; unrounded "
     "it is 0.2172.",
     "Slide 57's note, 'within 22 g': the rounded Adelie means 3688 and 3710 g differ by 22 g; unrounded the "

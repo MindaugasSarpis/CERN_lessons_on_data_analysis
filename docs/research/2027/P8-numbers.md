@@ -58,6 +58,11 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `check_bill_longer_than_deep_breaks` | 0 | rows | rows with length <= depth | 0 | yes |
 | `check_units_breaks` | 0 | values | values outside 25-70 mm, 10-25 mm, 150-250 mm, 2000-7000 g | 0 | yes |
 | `check_units_found_ranges` | [[32.1, 59.6], [13.1, 21.5], [172.0, 231.0], [2700.0, 6300.0]] | mm, mm, mm, g | min and max of bill length, bill depth, flipper, mass | [[32.1, 59.6], [13.1, 21.5], [172, 231], [2700, 6300]] | yes |
+| `fivechecks_kg` | [11, 19, 0, 0, 0, 1] | rows, cells, rows, rows, rows, rows | slide 10's demo, "mass in kg" (row 1: body_mass_g 3750 → 3.75): Completeness rows and cells, Validity, Uniqueness, Consistency, Units | [11, 19, 0, 0, 0, 1] | yes |
+| `fivechecks_twice` | [11, 19, 0, 1, 0, 0] | rows, cells, rows, rows, rows, rows | slide 10's demo, "row 1 twice" (row 1 written twice: 345 rows): Completeness rows and cells, Validity, Uniqueness, Consistency, Units | [11, 19, 0, 1, 0, 0] | yes |
+| `fivechecks_minus999` | [11, 11, 0, 0, 2, 2] | rows, cells, rows, rows, rows, rows | slide 10's demo, "NA as −999" (rows 4 and 272: the 8 NA measurements written −999): Completeness rows and cells, Validity, Uniqueness, Consistency, Units | [11, 11, 0, 0, 2, 2] | yes |
+| `fivechecks_depth_na` | [12, 20, 0, 0, 1, 0] | rows, cells, rows, rows, rows, rows | slide 10's demo, "a depth erased" (row 1: bill_depth_mm 18.7 → NA): Completeness rows and cells, Validity, Uniqueness, Consistency, Units | [12, 20, 0, 0, 1, 0] | yes |
+| `fivechecks_lower` | [11, 19, 1, 0, 0, 0] | rows, cells, rows, rows, rows, rows | slide 10's demo, "adelie" (row 1: species Adelie → adelie): Completeness rows and cells, Validity, Uniqueness, Consistency, Units | [11, 19, 1, 0, 0, 0] | yes |
 | `quick11_rows_left` | 333 | rows | 344 - 11 | 333 | yes |
 | `quick11_measured_bills_dropped` | 9 | bills | rows with an NA whose bill length is known | 9 | yes |
 | `four_bills` | [39.1, 39.5, 40.3, 36.7] | mm | the first four non-NA bill lengths (rows 1, 2, 3, 5) | [39.1, 39.5, 40.3, 36.7] | yes |
@@ -88,8 +93,9 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `bills_ss_over_N` | 29.72 | mm² | divided by N = 342 | 29.72 | yes |
 | `bills_var` | 29.81 | mm² | divided by N - 1 | 29.81 | yes |
 | `bills_sd` | 5.46 | mm | s | 5.46 | yes |
-| `draws_mean_ss_over_4` | 22.3 | mm² | random.Random(8); 100 000 times: four rng.choice(bills) (with replacement); mean of SS/4 and of SS/3 over the draws | 22.3 | yes |
-| `draws_mean_ss_over_3` | 29.7 | mm² | random.Random(8); 100 000 times: four rng.choice(bills) (with replacement); mean of SS/4 and of SS/3 over the draws | 29.7 | yes |
+| `fourdraws_seeded` | {"first": [{"draw": 1, "values": [34.5, 45.7, 37.8, 51.3], "mean": 42.325, "ss": 173.64749999999998, "over_4": 43.411874999999995, "over_3": 57.88249999999999, "mean_over_4_so_far": 43.411874999999995, "mean_over_3_so_far": 57.88249999999999}, {"draw": 2, "values": [45.2, 48.7, 46.1, 36.7], "mean": 44.175000000000004, "ss": 81.10749999999999, "over_4": 20.276874999999997, "over_3": 27.035833333... | mm, mm² | slide 26's demo: the first two draws (values, their mean, sum of squares, / 4, / 3, the means so far) and the means of SS/4 and SS/3 after 1000 and after 100 000 draws; mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws | {"draw 1": [34.5, 45.7, 37.8, 51.3], "draw 2": [45.2, 48.7, 46.1, 36.7], "after 1000": [22.1, 29.5], "after 100000": [22.3, 29.7]} | yes |
+| `draws_mean_ss_over_4` | 22.3 | mm² | mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws | 22.3 | yes |
+| `draws_mean_ss_over_3` | 29.7 | mm² | mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws | 29.7 | yes |
 | `draws_ratio_over4_to_pop` | 0.75 |  | mean SS/4 over the draws / 29.72 | 0.75 | yes |
 | `draws_theory_ss_over_4` | 22.29 | mm² | (N-1)/N = 3/4 of 29.72, what the draws approach | – | – |
 | `bill_bins_counts` | [3, 19, 40, 38, 36, 31, 37, 44, 37, 39, 11, 5, 0, 2] | bills | 342 bill lengths in 14 bins of 2 mm from 32 mm | [3, 19, 40, 38, 36, 31, 37, 44, 37, 39, 11, 5, 0, 2] | yes |
@@ -115,6 +121,9 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `mass_fences` | ["1750", "6550"] | g | Q1 - 1.5 box, Q3 + 1.5 box | [1750, 6550] | yes |
 | `mass_whiskers` | ["2700", "6300"] | g | most extreme masses inside the fences | [2700, 6300] | yes |
 | `mass_beyond_fences` | 0 | birds | masses outside the fences | 0 | yes |
+| `mass_bands_one_s` | {"opening": [3399.799850266817, 5003.7089216630075], "add_minus999": [3338.0004913203575, 5035.1831821490305], "63000_for_6300": [1090.1716526645887, 7644.9160666336575]} | g | slide 29's demo: mean - s to mean + s in the opening state and after each mistake | {"opening": [3400, 5004], "add_minus999": [3338, 5035], "63000_for_6300": [1090, 7645]} | yes |
+| `mass_box_add_minus999` | [3550.0, 4050.0, 4750.0, 2700.0, 6300.0, 1] | g, g, g, g, g, values | slide 29's demo, quartile mode after the mistake: Q1, median, Q3 (the course's rule), the whisker ends, values beyond the fences | [3550, 4050, 4750, 2700, 6300, 1] | yes |
+| `mass_box_63000_for_6300` | [3550.0, 4050.0, 4750.0, 2700.0, 6050.0, 1] | g, g, g, g, g, values | slide 29's demo, quartile mode after the mistake: Q1, median, Q3 (the course's rule), the whisker ends, values beyond the fences | [3550, 4050, 4750, 2700, 6050, 1] | yes |
 | `quick31_mean` | ["4202", "4195"] | g | mean before and after 2700 -> 270 | [4202, 4195] | yes |
 | `quick31_sd` | ["802", "826"] | g | s before and after | [802, 826] | yes |
 | `quick31_median_quartiles_after` | ["4050", "3550", "4750"] | g | median, Q1, Q3 after the typo | [4050, 3550, 4750] | yes |
@@ -129,9 +138,13 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `island_counts` | [168, 124, 52] | birds | birds per island | [168, 124, 52] | yes |
 | `p_adelie_and_dream` | 0.16 |  | 56 / 344 | 0.16 | yes |
 | `p_adelie_or_dream` | 0.64 |  | Adelie or Dream: (152 + 124 - 56) / 344 | 0.64 | yes |
-| `cond_given_dream` | ["0.45", "0.55", "0.00"] |  | P(species \| Dream) = count / 124 | [0.45, 0.55, 0] | yes |
+| `cond_given_dream` | ["0.45", "0.55", "0"] |  | P(species \| Dream) = count / 124 | [0.45, 0.55, 0] | yes |
 | `cond_given_adelie` | ["0.29", "0.37", "0.34"] |  | P(island \| Adelie) = count / 152 | [0.29, 0.37, 0.34] | yes |
-| `cond_given_biscoe` | ["0.26", "0.00", "0.74"] |  | P(species \| Biscoe) = count / 168 | [0.26, 0, 0.74] | yes |
+| `cond_given_biscoe` | ["0.26", "0", "0.74"] |  | P(species \| Biscoe) = count / 168 | [0.26, 0, 0.74] | yes |
+| `cond_given_chinstrap` | ["0", "1", "0"] |  | P(island \| Chinstrap) = count / 68 | – | – |
+| `cond_given_gentoo` | ["1", "0", "0"] |  | P(island \| Gentoo) = count / 124 | – | – |
+| `cond_given_torgersen` | ["1", "0", "0"] |  | P(species \| Torgersen) = count / 52 | [1, 0, 0] | yes |
+| `shares_of_344` | [["0.13", "0.16", "0.15"], ["0", "0.20", "0"], ["0.36", "0", "0"]] |  | CountsTable, "no condition": each cell / 344 (rows Adelie, Chinstrap, Gentoo; columns Biscoe, Dream, Torgersen) | – | – |
 | `p_gentoo_given_biscoe` | 0.74 |  | 124 / 168 | 0.74 | yes |
 | `p_biscoe_given_gentoo` | 1 |  | 124 / 124 | 1 | yes |
 | `p_gentoo` | 0.36 |  | 124 / 344 | 0.36 | yes |
@@ -205,6 +218,11 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `rapid_at_5pct` | [2650, 380, 0.8745874587458746] | people, people, purity | true and false positives, purity | [2650, 380, 0.87] | yes |
 | `rapid_at_0.1pct` | [53, 400, 0.11699779249448124] | people, people, purity | true and false positives, purity | [53, 400, 0.12] | yes |
 | `rapid_at_10pct` | [5300, 360, 0.9363957597173145] | people, people, purity | true and false positives, purity | [5300, 360, 0.94] | yes |
+| `rapid_at_0.2pct` | [106, 399, 0.2099009900990099] | people, people, purity | NaturalFrequencies: true and false positives, purity | [106, 399, 0.21] | yes |
+| `rapid_at_1pct` | [530, 396, 0.572354211663067] | people, people, purity | NaturalFrequencies: true and false positives, purity | [530, 396, 0.57] | yes |
+| `rapid_at_2pct` | [1060, 392, 0.7300275482093664] | people, people, purity | NaturalFrequencies: true and false positives, purity | [1060, 392, 0.73] | yes |
+| `rapid_at_20pct` | [10600, 320, 0.9706959706959707] | people, people, purity | NaturalFrequencies: true and false positives, purity | [10600, 320, 0.97] | yes |
+| `rapid_checker_states` | {"share infected min (0.1%)": [53, 400, 453, "0.12"], "share infected mid (2%)": [1060, 392, 1452, "0.73"], "share infected max (20%)": [10600, 320, 10920, "0.97"], "efficiency min (30%)": [150, 398, 548, "0.27"], "efficiency mid (65%)": [325, 398, 723, "0.45"], "efficiency max (100%)": [500, 398, 898, "0.56"], "false-alarm rate min (0%)": [265, 0, 265, "1"], "false-alarm rate mid (2.5%)": [265... | people, people, people, purity | NaturalFrequencies with one slider moved from the opening state (0.5%, 53%, 0.4%): true positives, false positives, positives, purity; counts rounded half away from zero as the kit's round() | – | – |
 | `bayes_purity` | 0.40 |  | 0.53 x 0.005 / 0.00663 | 0.4 | yes |
 | `israel_sums_hold_as_printed` | [5634634, 301, 1302912, 214] | people, cases | vaccinated populations, vaccinated cases, unvaccinated populations, unvaccinated cases summed over ages | [5634634, 301, 1302912, 214] | yes |
 | `israel_rates_per_100k` | {"all": [16.424747028195306, 5.34196187365497], "under 50": [3.850169317911167, 0.31418535450676044], "50 and over": [91.89694644181472, 13.592586134812207]} | per 100 000 | severe / population x 100 000, counts as printed | {"all": [16.4, 5.3], "under 50": [3.9, 0.3], "50 and over": [91.9, 13.6]} | yes |
@@ -224,7 +242,9 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `looks_k10` | ["0.60", "0.40"] |  | 0.95^10; 1 - 0.95^10 | [0.6, 0.4] | yes |
 | `looks_k5_mcq5` | 0.23 |  | 1 - 0.95^5 | 0.23 | yes |
 | `looks_first_k_more_likely_than_not` | 14 | looks | smallest k with 1 - 0.95^k > 0.5 | 14 | yes |
-| `twentylooks_seeded_share` | {"1": 0.049, "14": 0.487, "20": 0.616} |  | share of 1000 runs with at least one lit box; mulberry32(8), a fresh generator per k, k draws per run, a box lights when u < 0.05 | about 0.05, 0.51, 0.64 (to compute) | – |
+| `twentylooks_first_runs` | {"1": [[], []], "14": [[], [6, 11]], "20": [[20], [5]], "26": [[20, 25], [21]], "50": [[20, 25, 47], [13, 19, 23]]} | box numbers | the lit boxes (1-based) of the first two runs for k = 1, 14, 20, 26, 50; the same generator | {"14": [[], [6, 11]], "20": [[20], null]} | yes |
+| `twentylooks_computed` | {"1": ["0.95", "0.05"], "14": ["0.49", "0.51"], "20": ["0.36", "0.64"], "26": ["0.26", "0.74"], "50": ["0.08", "0.92"]} |  | 0.95^k and 1 - 0.95^k for the same k | – | – |
+| `twentylooks_seeded_share` | {"1": 0.049, "14": 0.487, "20": 0.616, "26": 0.729, "50": 0.912} |  | share of 1000 runs with at least one lit box; mulberry32(8), a fresh generator per k, k draws per run, a box lights when u < 0.05 | {"1": 0.049, "14": 0.487, "20": 0.616, "26": 0.729, "50": 0.912} | yes |
 | `aq_rows_columns` | [153, 7] | rows, columns | airquality.csv | [153, 7] | yes |
 | `aq_header` | ["rownames", "Ozone", "Solar.R", "Wind", "Temp", "Month", "Day"] |  | the header | ["rownames", "Ozone", "Solar.R", "Wind", "Temp", "Month", "Day"] | yes |
 | `aq_missing_mark` | {"": 37} | cells | the text of a missing Ozone cell | empty cell | yes |
@@ -283,7 +303,6 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 
 ## Unverified or open
 
-- `twentylooks_seeded_share`: {"1": 0.049, "14": 0.487, "20": 0.616}; share of 1000 runs with at least one lit box; mulberry32(8), a fresh generator per k, k draws per run, a box lights when u < 0.05. The share depends on the generator: the component must implement mulberry32 with seed 8, a fresh generator per k, k uniform draws per run, lit when u < 0.05.
 - `cms_validated_runs_record`: UNVERIFIED; opendata.cern.ch API search for CMS validated runs: HTTP 502, 504, 504, 504 on four tries, 17 Dec 2026 00:13-00:15 UTC (and 504 on the brief's own try). The CERN Open Data portal returned 502/504 on every try on 17 Dec 2026.
 - `bickel_departments`: [101, 85]; published value, not computed. The paper: 101 departments (and interdepartmental majors), 85 analysed after removing 16.
 - `units_rule_limits_source`: UNVERIFIED; no published source for the four limits (bill length 25-70 mm, depth 10-25 mm, flipper 150-250 mm, mass 2000-7000 g) was opened; they are a rule chosen before the count, to be sourced in the lecture notes. The limits are a rule, not a measurement; the brief asks for a source in the lecture notes (7.5 item 7). Not found today.
@@ -291,7 +310,9 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 ## Notes
 
 - The brief names the data script `figures/src/p08_data.py` writing `public/data/p08_*.json`; this task's script is `figures/src/data2027/p8_08_describing_data_and_probability.py` writing `lectures/content/data2027/p8*.json`. The demo data keys follow the brief: `body_mass_g`, `species_by_island`, `mass_by_island_species`.
-- Slide 26: the brief's seed 8 with "Python's generator" is implemented as `random.Random(8)` and four `rng.choice` per draw; another order of calls gives other third digits.
+- Slide 26: the draws use the demo's generator, mulberry32 with seed 8 (four uniforms per draw, each the bill at index floor(u × 342) of the list in file order), so the slide's demo (FourDraws) shows these numbers: 22.280 and 29.707 mm² after 100 000 draws. Until 22 Dec 2026 they came from Python's `random.Random(8)` (22.296 and 29.728); the printed 22.3, 29.7 and 0.75 are the same.
+- Slide 10's demo (FiveChecks): the five rules are run by this script on the table with one mistake planted, once per state (`p8_tables.json`, key `five_checks`); Units and Consistency count rows, so the eight cells written −999 in rows 4 and 272 count 2.
+- Slide 43's demo (NaturalFrequencies): `false_alarm_rate` is written 0.004 (1 − 0.996 in binary is 0.0040000000000000036); every count is rounded half away from zero on the number's 12 significant digits, as the kit's round() does.
 - Slide 45: P(female) × P(Adelie) with the shown factors 0.495 × 0.438 = 0.2168, which shows as 0.217; unrounded it is 0.2172.
 - Slide 57's note, 'within 22 g': the rounded Adelie means 3688 and 3710 g differ by 22 g; unrounded the difference is 21.3 g.
 - Slide 50, TwentyLooks: 1000 seeded runs (mulberry32, seed 8) give shares 0.049, 0.487 and 0.616 at k = 1, 14, 20 against 0.05, 0.51 and 0.64 computed; 'about 0.64' in the brief is 0.616 with this seed.
