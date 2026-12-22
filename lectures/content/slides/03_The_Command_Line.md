@@ -351,11 +351,11 @@ class: demo
 
 <div class="note-text">Absolute: from the root <code>/</code>. Relative: from the working directory; <code>pwd</code> prints it. <code>..</code> the folder above, <code>~</code> the home folder.</div>
 
-<PathWalk :files="['nasa-log/README.md', 'nasa-log/jul95.sha256', 'nasa-log/rebuild.sh', 'nasa-log/data/raw/jul95.log.gz', 'nasa-log/data/raw/jul95.log', 'nasa-log/results/per_hour.txt']" start="nasa-log" class="fig-fill mt-sm" />
+<PathWalk src="p3_paths" :files="['nasa-log/README.md', 'nasa-log/jul95.sha256', 'nasa-log/data/raw/jul95.log.gz', 'nasa-log/data/raw/jul95.log', 'nasa-log/results/']" start="nasa-log" class="fig-fill mt-sm" />
 
 <!--
-**Do:** three presses. `cd data/raw`: `pwd` prints `/Users/you/nasa-log/data/raw`. Type `../../results`: the absolute path is `/Users/you/nasa-log/results`. Type `data/row`: the shell's message, in the warning colour.
-**Ask:** before each press, what will `pwd` print?
+**Do:** opening: `pwd` prints `/Users/you/nasa-log`. Three steps. 1. Type `data/row` (or press the button that fills the field), Enter: it names `/Users/you/nasa-log/data/row`; the shell prints `cd: no such file or directory: data/row`, in the warning colour, and the marker stays. 2. Press `cd data/raw`: `pwd` prints `/Users/you/nasa-log/data/raw`. 3. Type `../../results`, Enter: `/Users/you/nasa-log/results`, the empty folder.
+**Ask:** before each Enter or press, what will `pwd` print?
 **Say:** a relative path is the same on every laptop; an absolute one names one user on one computer. `jul95.log.gz` is the file as the archive sends it, packed.
 **If asked:** Git Bash writes the disk C: as `/c/`: the home folder is `/c/Users/you`.
 (~3 min)
@@ -916,15 +916,16 @@ hideInToc: true
 class: demo
 ---
 
-# Three Patterns on Twelve Lines of the **Log**
+# Four Patterns on Twelve Lines of the **Log**
 
 <div class="note-text">A pattern is text. It matches wherever that text stands on the line.</div>
 
 <GrepLines src="p3_grep" class="fig-fill mt-sm" />
 
 <!--
-**Do:** three presses. `404`: 2 lines light, one of them a reply of 4045 bytes with status 200. `" 404 `: 1 line. `-v GET`: 3 lines, a `HEAD` request, a request with no method and the piece `alyssa.p`.
-**Say:** on the whole file the three counts are 16 045, 10 845 and 4069.
+**Do:** three of the four buttons; the room counts the lit lines before the number is read. `404`: 2 of 12 lit, lines 51 (status 404) and 281 (status 200, size 4045); the command prints `16045`. `" 404 `: 1 of 12, line 51; `10845`. `-v GET`: 3 of 12, lines 1079 (a `HEAD` request), 1 421 675 (no method, status 400) and 1 891 715 (the piece `alyssa.p`); `4069`.
+**Say:** each request is cut in the middle to fit the row; host, time, status and size are whole. On the whole file the three counts are 16 045, 10 845 and 4069.
+**If asked:** the button not pressed, `13/Jul/1995:09`: 3 of 12, `14926` on the file.
 (~3 min)
 -->
 
@@ -1120,7 +1121,7 @@ class: demo
 <PipeStages src="p3_pipe" keyname="hour_of_day" stage="uniq -c" class="fig-fill mt-sm" />
 
 <!--
-**Do:** read the counts between the boxes left to right, with no press: 1 891 714 requests and a piece in; 1 891 715 lines after each `cut` and after `sort`; 25 after `uniq -c`; 25 after `sort -n`; 1 after `tail -n 1`. Then three presses: the stage `sort`, its first lines out; the switch `sort` off, 663 rows, the first of them `3565 00`; the switch on again.
+**Do:** read the counts under the boxes left to right, with no press: 1 891 714 requests and a piece of 8 bytes in the file; 1 891 715 lines out of the file, of each `cut` and of `sort`; 25 out of `uniq -c`; 25 out of `sort -n`; 1 out of `tail -n 1`, `122479 14`. Then three presses: the stage `sort`, `00` in and `00` out; "without sort": 663 rows, the first `3565 00`, the last row after `sort -n` `14926 09`; "with sort" again, 25 rows.
 **Ask:** a day has 24 hours and the tally has 25 rows: name the 25th. (`1 alyssa.p`: the piece has no space, and `cut` passes such a line on whole.)
 **Say:** only one stage makes the file small; the others change each line or the order. `uniq -c` counts equal lines that are neighbours, and the log is in time order: every hour of every day is a run of its own, 662 of them and the piece.
 (~3 min)
@@ -1203,36 +1204,13 @@ class: demo
 
 # The Clock of the Log: `-0400` and **UTC**
 
-<div class="grid-side gap-md mt-sm">
+<div class="note-text"><code>-0400</code>: the server's clock is 4 hours behind UTC: 09:41:55 + 4 h = 13:41:55 UTC.</div>
 
-<PipeStages src="p3_pipe" keyname="day_hour" stage="sort -n" zone-switch class="fig-fill" />
-
-<div>
-
-<div class="card card-primary pad-compact table-compact">
-
-| | As written | UTC |
-|--|--|--|
-| The hour | 13 July 09:00 | 13 July 13:00 |
-| Hour of the day | 14 | 18 |
-| Requests of 13 July | 134 203 | 137 071 |
-
-</div>
-
-<FormulaSteps class="mt-sm" steps="
-  \text{09:41:55} + 4 \text{ h}
-  = \text{13:41:55 UTC}
-" />
-
-</div>
-
-</div>
-
-<div class="note-text mt-sm"><code>-0400</code>: the server's clock is 4 hours behind UTC, the clock all zones are counted from.</div>
+<PipeStages src="p3_pipe" keyname="day_hour" stage="sort -n" zone-switch class="fig-fill mt-sm" />
 
 <!--
-**Do:** three presses. Flip the zone switch: the keys move by 4 hours, the count of the hour stays. Switch the key to "day": 13 July has 137 071 in UTC. Flip back: 134 203 as written.
-**Say:** step 7 of the eight. The switch is computed by a program, not by the pipeline: adding 4 hours across midnight is arithmetic the filters do not do.
+**Do:** opening, as written: 663 rows, the last row after `sort -n` `14926 13/Jul/1995:09`. Three presses. "UTC": a dashed box "+4 h" appears, 1 891 714 lines leave it, 662 rows, the last row `14926 13/Jul/1995:13`: the key moved by 4 hours, the count stayed. "day": 28 rows, `137071 13`. "as written": 29 rows, `134203 13`.
+**Say:** step 7 of the eight. UTC is the clock all zones are counted from. The "+4 h" box is a program, not a filter: adding 4 hours across midnight is arithmetic the filters do not do, and the piece, with no time, does not pass it. The hour of the day: 14 as written, 18 in UTC, 122 479 requests in both.
 (~3 min)
 -->
 
@@ -1563,18 +1541,21 @@ class: cern
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # Requests per Hour, 1–28 July **1995**
 
-<div class="note-text">Each step is one row of the tally. Space Shuttle Discovery lifted off from Kennedy Space Center on 13 July at 09:41:55 (NASA).</div>
+<div class="note-text">Each step or bar is one row of the tally. Space Shuttle Discovery lifted off from Kennedy Space Center on 13 July at 09:41:55 (NASA).</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p03_requests_per_hour.svg">
+<TallyChart src="p3_pipe" keyname="day_hour" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the tally by day and hour, drawn: day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July lowest, 35 267 to 47 854 requests a day; and one Thursday morning 5.2 times a mean hour.
-(~2 min)
+**Do:** opening: the cursor on row 298, `13/Jul/1995:09`, 14 926 requests, 5.2 times the mean hour of 2858; 663 rows, counts added 1 891 715. Three presses. "smallest": row 413, `18/Jul/1995:04`, 316. "day": 29 rows, the cursor on `13`, 134 203; drag to the shaded bars. "hour of the day": 25 rows, `14`, 122 479.
+**Ask:** before the third press: which bar will be the tallest?
+**Say:** the same 1 891 714 requests counted by three keys; the counts add up to 1 891 715 each time. Day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July are the six lowest whole days, 35 267 to 47 854 requests; one Thursday morning is 5.2 times a mean hour.
+**If asked:** 1 and 2 July, also a Saturday and a Sunday, have 64 714 and 60 265, more than some weekdays; the log does not say why. 28 July is low because the file ends at 13:32.
+(~3 min)
 -->
 
 ---

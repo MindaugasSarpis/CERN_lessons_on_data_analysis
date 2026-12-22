@@ -75,6 +75,7 @@
  ],
  "presets": [
   {
+   "command": "grep -c 404 data/raw/jul95.log",
    "count_file": 16045,
    "count_twelve": 2,
    "invert": false,
@@ -83,9 +84,11 @@
     51,
     281
    ],
-   "pattern": "404"
+   "pattern": "404",
+   "prints": "16045"
   },
   {
+   "command": "grep -c '\" 404 ' data/raw/jul95.log",
    "count_file": 10845,
    "count_twelve": 1,
    "invert": false,
@@ -93,9 +96,11 @@
    "lit": [
     51
    ],
-   "pattern": "\" 404 "
+   "pattern": "\" 404 ",
+   "prints": "10845"
   },
   {
+   "command": "grep -c '13/Jul/1995:09' data/raw/jul95.log",
    "count_file": 14926,
    "count_twelve": 3,
    "invert": false,
@@ -105,9 +110,11 @@
     936360,
     939693
    ],
-   "pattern": "13/Jul/1995:09"
+   "pattern": "13/Jul/1995:09",
+   "prints": "14926"
   },
   {
+   "command": "grep -c -v GET data/raw/jul95.log",
    "count_file": 4069,
    "count_twelve": 3,
    "invert": true,
@@ -117,7 +124,8 @@
     1421675,
     1891715
    ],
-   "pattern": "GET"
+   "pattern": "GET",
+   "prints": "4069"
   }
  ],
  "source": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz"

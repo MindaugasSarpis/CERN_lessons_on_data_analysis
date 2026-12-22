@@ -17,7 +17,11 @@
  *   - overflow: the slide's layout scrolls, or a part of the demo is wider or
  *     taller than its box, or the instruction line is cut or over 60 characters
  *   - "NaN" or "Infinity" in the visible text
- *   - a hyphen before a digit (a minus is U+2212), or "−0" as a number
+ *   - a hyphen before a digit (a minus is U+2212), or "−0" as a number. Text
+ *     shown as it is typed or stored (`-0400`, `-n 1`) is left out of this one
+ *     check: in a demo, only an element of class `data-verbatim`; in the
+ *     slide's own markdown (its title and caption, outside the demo's frame),
+ *     also a code span or block, as check-style.mjs reads them
  *   - an audience window that differs from the presenter's (text, slider
  *     values, chosen buttons, and the marks of the 2D plots)
  *   - "reset" not giving the opening state back
@@ -121,7 +125,16 @@ function readState({ scope, tol }) {
   if (!frames.length) problems.push('no demo (a .demo-frame) on a `class: demo` slide');
   if (/NaN/.test(text)) problems.push('"NaN" in the visible text');
   if (/Infinity/.test(text)) problems.push('"Infinity" in the visible text');
-  const hyphen = text.match(/(^|[^\w\d])-\d[\d.,]*/);
+  // Bytes of a file and typed commands keep their hyphens. Their elements are taken out of a copy
+  // of the slide, so the same characters anywhere else on the slide are still checked: in a demo
+  // only class data-verbatim; outside the demo's frame also the markdown's code spans and blocks.
+  const copy = layout.cloneNode(true);
+  for (const el of copy.querySelectorAll('.data-verbatim, code, pre')) if (el.matches('.data-verbatim') || !el.closest('.demo-frame')) el.remove();
+  copy.style.position = 'absolute';
+  layout.after(copy);              // in the page for this one read: innerText and the styles need the layout
+  const plain = `${copy.innerText}\n${[...copy.querySelectorAll('svg text')].filter(shown).map((t) => t.textContent.trim()).filter(Boolean).join('\n')}`;
+  copy.remove();
+  const hyphen = plain.match(/(^|[^\w\d])-\d[\d.,]*/);
   if (hyphen) problems.push(`a hyphen before a digit: "${hyphen[0].trim()}" (a minus is U+2212)`);
   const minusZero = text.match(/\u22120(?:[.,]0+)?(?![\d.,])/);
   if (minusZero) problems.push(`"${minusZero[0]}" in the visible text`);

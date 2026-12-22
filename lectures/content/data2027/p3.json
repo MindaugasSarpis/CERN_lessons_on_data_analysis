@@ -755,6 +755,23 @@
    "400"
   ]
  },
+ "obs_cd_messages": {
+  "command": "cd data/row; cd README.md (in nasa-log); cd data/raw, cd .., cd -; typed into an interactive shell fed on stdin: zsh -f -i; bash --norc --noprofile -i. Git Bash is bash; a non-interactive run (zsh -c, bash -c) prints another form, with the shell's name and a line number",
+  "how": "observed on 22 Dec 2026 on this workstation (Linux, WSL2; zsh 5.9, GNU bash 5.2.26), recorded; this script runs the cases again in each of the two shells it finds and stops if a message differs",
+  "unit": "text, {path} = the path as typed; dash = what `cd -` prints: {dir} the folder in full, {tilde} with the home folder as ~",
+  "value": {
+   "gitbash": {
+    "dash": "{dir}",
+    "no_such_file": "bash: cd: {path}: No such file or directory",
+    "not_a_directory": "bash: cd: {path}: Not a directory"
+   },
+   "zsh": {
+    "dash": "{tilde}",
+    "no_such_file": "cd: no such file or directory: {path}",
+    "not_a_directory": "cd: not a directory: {path}"
+   }
+  }
+ },
  "obs_curl_404": {
   "command": "curl -fsS -o /dev/null https://ita.ee.lbl.gov/traces/NASA_access_log_Jul96.gz; echo $?",
   "how": "observed on 17 Dec 2026 on this workstation (Linux, WSL2), recorded, not recomputed by this script",
@@ -786,6 +803,14 @@
     1.1,
     1.14
    ]
+  }
+ },
+ "path_homes": {
+  "how": "the home folder the slides write: macOS; Git Bash, where the disk C: is /c",
+  "unit": "path",
+  "value": {
+   "gitbash": "/c/Users/you",
+   "zsh": "/Users/you"
   }
  },
  "piece_rows": {
