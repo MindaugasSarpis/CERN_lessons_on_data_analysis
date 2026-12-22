@@ -16,10 +16,12 @@ against the SHA-256 recorded below before any number is computed):
 Outputs (lectures/content/data2027/):
 
   p14.json             name -> {value, unit, how[, source, quote]}
-  p14_scores.json      cumulative counts for ThresholdCounts (sets mt, neuron30, neuron30_weight)
+  p14_scores.json      cumulative counts for ThresholdCounts (sets mt, neuron30, neuron30_weight);
+                       neuron30 also in recorded collisions (KaggleWeight)
   p14_points.csv       2000 training rows for the PerceptronPlayground drawing (MeV integers)
   p14_text.json        the NextWordCounts passage, the vocabulary and every counted pair
-  p14_attention.json   the three rows of "a piece of ___" and their weighted mean
+  p14_attention.json   the contexts "a piece of ___" and "of the carbonic ___": rows, lists, weights,
+                       weighted means, and the mean loss against the score
 
 Deterministic: fixed seeds, sorted keys, floats rounded to 8 significant digits.
 """
@@ -262,6 +264,11 @@ def part_atlas():
     put("atlas_signal_share_of_rows", y_all.mean(), "share", "signal's share of the rows")
     put("atlas_weight_below_0p01", {"signal": int((w[y_all] < 0.01).sum()), "background": int((w[~y_all] < 0.01).sum())},
         "rows", "rows with Weight < 0.01, by label (all 818 238 rows)")
+    def tenth_decades(v):
+        k, c = np.unique(np.floor(np.log10(v) * 10 + 1e-12).astype(int), return_counts=True)
+        return {str(int(a)): int(b) for a, b in zip(k, c)}
+    put("weight_bins", {"signal": tenth_decades(w[y_all]), "background": tenth_decades(w[~y_all])}, "rows",
+        "rows per tenth of a decade of Weight, all rows: bin k holds 10^(k/10) <= Weight < 10^((k+1)/10); empty bins left out")
 
     # ---------------------------------------------------- training rows
     tr = df[ks == "t"].reset_index(drop=True)
@@ -446,6 +453,19 @@ def part_atlas():
     put("first8_min_loss", ls.min(), "", "that lowest mean loss")
     put("first8_strip", [[float(a), "s" if t else "b"] for a, t in sorted(zip(x8, y8))], "GeV", "x1 and label, sorted by x1")
 
+    # the mean step over the eight rows, from the cut at 30 GeV
+    miss8 = y8 - sigmoid(-0.03 * x8 + 0.9)
+    x28 = x2[:8]
+    put("mean_step_first8", {
+        "rows": [{"EventId": int(e), "label": "s" if t else "b", "x1": a, "x2": c, "yhat": t - m, "miss": m,
+                  "miss_x1": m * a, "miss_x2": m * c}
+                 for e, t, a, c, m in zip(tr["EventId"][:8], y8, x8, x28, miss8)],
+        "mean_miss_x1": (miss8 * x8).mean(), "mean_miss_x2": (miss8 * x28).mean(), "mean_miss": miss8.mean(),
+        "sum_miss_x1": (miss8 * x8).sum(), "eta": 1e-4,
+        "w1_new": -0.03 + 1e-4 * (miss8 * x8).mean(), "w2_new": 1e-4 * (miss8 * x28).mean(),
+        "b_new": 0.9 + 1e-4 * miss8.mean()}, "",
+        "miss y - yhat and miss x input on the first eight rows at w1 = -0.03, w2 = 0, b = 0.9; the mean step with eta = 0.0001")
+
     # the cut as a score
     put("cutscore_right_exact", int((((-30 * x1m + 900000) > 0) == (y == 1)).sum()), "rows", "u = -0.03 x1 + 0.9 > 0, exact")
     put("cutscore_right_float", int((((-0.03 * x1 + 0.9) > 0) == (y == 1)).sum()), "rows", "the same in float64")
@@ -456,6 +476,7 @@ def part_atlas():
     ch = counts(hand, y == 1)
     put("hand_counts_train", ch, "rows", "w1 = -0.03, w2 = 0.04, b = -0.9, signal if u > 0, exact")
     put("hand_share_train", ch["right"] / len(y), "share", "")
+    put("hand_counts_test", counts((-30 * x1tm + 40 * x2tm - 900000) > 0, yt == 1), "rows", "the same on the test rows, exact")
     put("hand_mean_loss", mean_loss(sigmoid(-0.03 * x1 + 0.04 * x2 - 0.9), y), "", "mean loss, training rows")
     ids = tr["EventId"].to_numpy()
     rows3 = {}
@@ -503,8 +524,11 @@ def part_atlas():
     put("line_update_row100000", {"miss": 0.5, "miss_sq": m0, "miss_sq_a_nudged": m1, "slope_nudge": (m1 - m0) / 1e-4,
                                   "minus_2_miss_x1": -2 * 0.5 * xa}, "", "a line a x1 + b at a = 0, b = 0.5 on row 100000")
 
-    # train one neuron on two columns: /100, eta = 1, the mean step over all rows
-    X2 = np.column_stack([x1 / 100, x2 / 100])
+    # train one neuron on two columns, each rescaled to mean 0 and spread 1 (training mean and s, ddof 1),
+    # eta = 0.5, the mean step over all rows: the same recipe as the 30 columns below
+    X2g = np.column_stack([x1, x2])
+    mu2, sd2 = X2g.mean(0), X2g.std(0, ddof=1)
+    X2 = (X2g - mu2) / sd2
     def train(X, yy, eta, passes, record, w0=None, b0=0.0):
         w = np.zeros(X.shape[1]) if w0 is None else np.array(w0, float)
         b = float(b0)
@@ -516,7 +540,7 @@ def part_atlas():
             l_ = mean_loss(yh, yy)
             if p_ in record:
                 hist_[p_] = l_
-            if prev is not None and l_ > prev + 1e-15:
+            if prev is not None and l_ > prev + 1e-12:
                 rising.append(p_)
             prev = l_
             if p_ == passes:
@@ -525,13 +549,19 @@ def part_atlas():
             w = w + eta * (X.T @ g) / len(yy)
             b = b + eta * g.mean()
         return w, b, hist_, rising
-    w2c, b2c, h2c, r2c = train(X2, y, 1.0, 3000, {0, 1, 2, 10, 100, 1000, 3000})
-    put("train2_loss_by_pass", {str(k): v for k, v in h2c.items()}, "", "mean loss after k passes (x/100, eta 1, full batch)")
-    put("train2_loss_rises_at", r2c[:5], "passes", "passes where the loss rose (empty = falls every pass)")
-    w1k, b1k, _, _ = train(X2, y, 1.0, 1000, set())
-    put("train2_weights_per_gev_1000", [w1k[0] / 100, w1k[1] / 100, b1k], "1/GeV, 1/GeV, 1", "after 1000 passes")
-    put("train2_weights_per_gev_3000", [w2c[0] / 100, w2c[1] / 100, b2c], "1/GeV, 1/GeV, 1", "after 3000 passes")
-    rw = [round(w2c[0] / 100, 4), round(w2c[1] / 100, 4), round(b2c, 3)]
+    w2c, b2c, h2c, r2c = train(X2, y, 0.5, 3000, {0, 1, 2, 5, 10, 20, 50, 100, 1000, 3000})
+    put("train2_loss_by_pass", {str(k): v for k, v in h2c.items()}, "",
+        "mean loss after k passes (columns rescaled to mean 0 and spread 1, eta 0.5, full batch)")
+    put("train2_loss_rises_at", r2c[:5], "passes", "passes where the loss rose by more than 1e-12 (empty = never)")
+    def per_gev(w_, b_):
+        return [w_[0] / sd2[0], w_[1] / sd2[1], b_ - float((w_ * mu2 / sd2).sum())]
+    w1k, b1k, _, _ = train(X2, y, 0.5, 1000, set())
+    put("train2_weights_rescaled", [w2c[0], w2c[1], b2c], "per s, per s, 1", "after 3000 passes, on the rescaled columns")
+    put("train2_weights_per_gev_1000", per_gev(w1k, b1k), "1/GeV, 1/GeV, 1", "after 1000 passes")
+    w2g = per_gev(w2c, b2c)
+    put("train2_weights_per_gev_3000", w2g, "1/GeV, 1/GeV, 1", "after 3000 passes: w / s, and b - sum of w x mean / s")
+    put("train2_row100000_rescaled", X2[0].tolist(), "", "(51.655 - mean) / s and (32.638 - mean) / s")
+    rw = [round(w2g[0], 4), round(w2g[1], 4), round(w2g[2], 3)]
     put("train2_weights_rounded", rw, "", "w1, w2 to 4 decimals, b to 3")
     num = (int(round(rw[0] * 1e7)), int(round(rw[1] * 1e7)), int(round(rw[2] * 1e7)))
     pred_tr2 = (num[0] * x1m + num[1] * x2m + num[2] * 1000) > 0  # numerator in units of 1e-10
@@ -546,24 +576,41 @@ def part_atlas():
     Xg = np.column_stack([x1, x2])
     _, _, hg, _ = train(Xg, y, 1e-4, 20000, {0, 20000}, w0=[-0.03, 0.0], b0=0.9)
     put("train_gev_loss", {str(k): v for k, v in hg.items()}, "", "in GeV, eta 0.0001, from -0.03, 0, 0.9: mean loss at pass 0 and 20 000")
-    # calibration of the trained u (rounded weights)
+    # calibration of the trained u (rounded weights): counted share of signal beside the rows' mean yhat
     ut = rw[0] * x1 + rw[1] * x2 + rw[2]
-    cal = []
-    for lo, hi in [(-np.inf, -3), (-3, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, np.inf)]:
-        m = (ut >= lo) & (ut < hi)
-        n_ = int(m.sum())
-        if n_ == 0:
-            continue
-        sh = float(y[m].mean())
-        mid = (lo + hi) / 2 if math.isfinite(lo) and math.isfinite(hi) else None
-        cal.append({"from": lo if math.isfinite(lo) else None, "to": hi if math.isfinite(hi) else None, "rows": n_,
-                    "share": sh, "pm": math.sqrt(y[m].sum()) / n_ * math.sqrt(1 - sh),
-                    "sigmoid_mid": float(sigmoid(mid)) if mid is not None else None})
-    put("train2_calibration", cal, "", "share of signal per unit of the trained u (rounded weights), beside sigmoid at the bin's middle")
+    uh = -0.03 * x1 + 0.04 * x2 - 0.9
+    def bin_of(u_, m):
+        n_ = int(m.sum()); sh = float(y[m].mean())
+        return {"rows": n_, "share": sh, "pm": math.sqrt(y[m].sum()) / n_ * math.sqrt(1 - sh),
+                "mean_yhat": float(sigmoid(u_[m]).mean())}
+    def calibrate(u_):
+        return [{"from": lo if math.isfinite(lo) else None, "to": hi if math.isfinite(hi) else None,
+                 **bin_of(u_, (u_ >= lo) & (u_ < hi))}
+                for lo, hi in [(-np.inf, -3), (-3, -2), (-2, -1), (-1, 0), (0, 1), (1, 2), (2, np.inf)]]
+    cal = calibrate(ut)
+    put("train2_calibration", cal, "", "share of signal per unit of the trained u (rounded weights), beside the mean yhat of the same rows")
+    put("hand_calibration", calibrate(uh), "", "the same for w1 = -0.03, w2 = 0.04, b = -0.9")
+    put("u_above_1", {"hand": bin_of(uh, uh > 1), "trained": bin_of(ut, ut > 1)}, "",
+        "training rows with u > 1: how many, their share of signal, their mean yhat")
+    hi = uh > 1
+    lh, lt = (-np.log(np.where(y == 1, sigmoid(v), 1 - sigmoid(v))) for v in (uh, ut))
+    put("hand_u_above_1_loss", {"hand": float(lh[hi].mean()), "trained": float(lt[hi].mean()),
+                                "sum_change_there": float((lt - lh)[hi].sum()), "sum_change_all": float((lt - lh).sum())}, "",
+        "mean loss of the rows with hand-set u > 1 under both sets of weights, and the change of the summed loss there and over all rows")
     inside = [c for c in cal if c["from"] is not None and c["to"] is not None and c["from"] >= -3 and c["to"] <= 1]
     put("train2_calibration_rows_m3_to_1", sum(c["rows"] for c in inside), "rows", "rows with -3 <= u < 1")
-    put("train2_calibration_maxdiff_m3_to_1", max(abs(c["share"] - c["sigmoid_mid"]) for c in inside), "share",
-        "largest |counted share - sigmoid(middle)| for -3 <= u < 1")
+    put("train2_calibration_maxdiff_m3_to_1", max(abs(c["share"] - c["mean_yhat"]) for c in inside), "share",
+        "largest |counted share - mean yhat| for -3 <= u < 1")
+    def by_range(col, bounds):
+        out_ = []
+        for lo, hi in bounds:
+            m = (col >= lo) & ((col < hi) if hi is not None else True)
+            out_.append({"from": lo, "to": hi, **bin_of(ut, m)})
+        return out_
+    put("train2_share_by_x2", by_range(x2, [(20, 30), (30, 40), (40, 50), (50, 60), (60, 80), (80, 100), (100, 150), (150, None)]),
+        "share", "tau momentum (GeV): counted share of signal and the trained neuron's mean yhat, training rows")
+    put("train2_share_by_x1", by_range(x1, [(10 * k, 10 * k + 10) for k in range(15)] + [(150, 200), (200, None)]),
+        "share", "transverse mass (GeV): the same")
     # 45 pairs of the ten unmarked columns
     unmarked = [c for c in feats if c not in marked]
     put("unmarked_columns", unmarked, "", "columns with a value on every row")
@@ -615,6 +662,43 @@ def part_atlas():
     put("n30_kept_by_kaggleweight", {"signal": kwte[keep & (yt == 1)].sum(), "background": kwte[keep & (yt == 0)].sum(),
                                      "purity": kwte[keep & (yt == 1)].sum() / kwte[keep].sum()},
         "collisions", "the same summed by KaggleWeight")
+    # the kept rows as recorded collisions (KaggleWeight: Weight scaled so that the 100 000 test rows alone
+    # stand for all 692 and 411 000), and N_sig / sqrt(N_bkg)
+    put("test_kaggleweight_over_weight", {"signal": float(np.median((kwte / wte)[yt == 1])),
+                                          "background": float(np.median((kwte / wte)[yt == 0]))}, "",
+        "KaggleWeight / Weight on the test rows, one constant per label")
+    def collisions(keep_):
+        s_, b_ = kwte[keep_ & (yt == 1)].sum(), kwte[keep_ & (yt == 0)].sum()
+        return {"rows": int(keep_.sum()), "signal_share_of_rows": float(yt[keep_].mean()), "n_sig": s_, "n_bkg": b_,
+                "signal_share": s_ / (s_ + b_), "sqrt_n_bkg": math.sqrt(b_), "ratio": s_ / math.sqrt(b_),
+                "n_bkg_simulation_pm": math.sqrt((kwte[keep_ & (yt == 0)] ** 2).sum())}
+    put("kept_as_collisions", {"all": collisions(np.ones(len(yt), bool)), "cut30": collisions(x1tm < 30000),
+                               "neuron30": collisions(keep)}, "collisions",
+        "test rows kept by three rules, summed by KaggleWeight; ratio = N_sig / sqrt(N_bkg); n_bkg_simulation_pm = "
+        "sqrt(sum of the squared weights), the scatter of the simulated background sum itself")
+    best_r = max(((collisions(yh30 > c)["ratio"], -c) for c in np.round(np.arange(0, 96) / 100, 2)))
+    cb = float(-best_r[1])
+    put("n30_best_ratio_cut", {"cut": cb, "ratio": best_r[0], "right": counts(yh30 > cb, yt == 1)["right"]}, "",
+        "the cut on yhat (0.01 steps) with the largest N_sig / sqrt(N_bkg), and the test rows right there",
+        shares=_clean(shares(counts(yh30 > cb, yt == 1))))
+
+    # -999.0 taken as a number, replaced by the column mean, and with columns that say "marked"
+    mk, mkt = Xtr == -999.0, Xte == -999.0
+    means = np.array([Xtr[~mk[:, j], j].mean() for j in range(30)])
+    kinds = [feats.index(c) for c in ("DER_mass_MMC", "PRI_jet_leading_pt", "DER_mass_jet_jet")]
+    ok_num = (yh30 > 0.5) == (yt == 1)
+    def marked_fit(A, At):
+        m_, s_ = A.mean(0), A.std(0, ddof=1)
+        w_, b_, _, _ = train((A - m_) / s_, y, 0.5, 3000, set())
+        ok = (((At - m_) / s_ @ w_ + b_) > 0) == (yt == 1)
+        return {"test_right": int(ok.sum()), "won": int((ok & ~ok_num).sum()), "lost": int((~ok & ok_num).sum())}
+    fill, fillt = np.where(mk, means, Xtr), np.where(mkt, means, Xte)
+    put("n30_marks", {"number": int(ok_num.sum()), "mean": marked_fit(fill, fillt),
+                      "mean_and_marked": marked_fit(np.hstack([fill, mk[:, kinds]]), np.hstack([fillt, mkt[:, kinds]]))}, "rows",
+        "test rows right (3000 passes, eta 0.5): -999.0 as a number; replaced by the column's training mean; the same with "
+        "three added 0/1 columns (no DER_mass_MMC, no leading jet, no second jet); won, lost = rows that change side")
+    put("n30_test_right_pm", math.sqrt(75058) * math.sqrt(1 - 0.75058), "rows", "sqrt(n) x sqrt(1 - share) for 75 058 of 100 000")
+
     # with Weight as a 31st column
     Xtr31 = tr[cols31].to_numpy(float); Xte31 = te[cols31].to_numpy(float)
     mu31, sd31 = Xtr31.mean(0), Xtr31.std(0, ddof=1)
@@ -639,6 +723,10 @@ def part_atlas():
                       "rows": len(yt), "signal": int(yt.sum()), "background": int((yt == 0).sum()),
                       "signal_kept": [int(((yh_ > c) & (yt == 1)).sum()) for c in edges01],
                       "background_kept": [int(((yh_ > c) & (yt == 0)).sum()) for c in edges01]}
+    # for neuron30 only: a recorded collision has no Weight, so the other set has no such count
+    scores["neuron30"]["signal_collisions"] = [round(float(kwte[(yh30 > c) & (yt == 1)].sum()), 3) for c in edges01]
+    scores["neuron30"]["background_collisions"] = [round(float(kwte[(yh30 > c) & (yt == 0)].sum()), 3) for c in edges01]
+    scores["neuron30"]["collisions_rule"] = "sums of KaggleWeight over the kept test rows; N_sig / sqrt(N_bkg)"
 
     # DER_mass_MMC: shares per bin on training rows with a value; one cut; the window
     m_tr = tr["DER_mass_MMC"].to_numpy(); mm = np.rint(m_tr * 1000).astype(np.int64)
@@ -829,6 +917,8 @@ def part_candle():
     put("candle_room_steps", steps, "", "the room's sentence, each word given the one before")
     put("candle_room_hits", hits, "places of 7", "places where the most frequent follower is the text's word")
     put("candle_room_product", prod, "", "product of the seven shares")
+    put("candle_room_losses", {"minus_ln": [-math.log(t["share"]) for t in steps],
+                               "mean": -math.log(prod) / len(steps)}, "", "-ln of each of the seven shares, and their mean")
     # generation
     g = ["the"]
     for _ in range(12):
@@ -857,19 +947,49 @@ def part_candle():
     put("candle_ln_distinct_I_V", math.log(len(set(A))), "", "ln of I-V's different words: equal shares")
     put("candle_whole_self_loss", float(np.mean([-math.log(fol[a][b] / first[a]) for a, b in zip(W, W[1:])])), "",
         "whole text on its own counts")
-    # attention on "a piece of ___"
-    cands = ["the", "wood", "potassium", "paper"]
+    # attention on two contexts, "a piece of ___" and "of the carbonic ___", one vocabulary of five words
+    cands = ["the", "wood", "potassium", "paper", "acid"]
     def at_dist(key, d):
         return [sum(1 for k in range(len(W) - d) if W[k] == key and W[k + d] == c) for c in cands]
-    rows = {"a": at_dist("a", 3), "piece": at_dist("piece", 2), "of": at_dist("of", 1)}
-    sh = {k: [c / sum(v) for c in v] for k, v in rows.items()}
-    e3 = math.exp(3)
-    wts = [1 / (2 + e3), e3 / (2 + e3), 1 / (2 + e3)]  # a, piece, of
-    mean = [wts[0] * sh["a"][j] + wts[1] * sh["piece"][j] + wts[2] * sh["of"][j] for j in range(4)]
-    att = {"words": cands, "counts": rows, "shares": sh, "scores": {"a": 0, "piece": 3, "of": 0},
-           "e3": e3, "total": 2 + e3, "weights": dict(zip(["a", "piece", "of"], wts)), "weighted_mean": mean,
-           "loss_wood_of_alone": -math.log(sh["of"][1]), "loss_wood_weighted": -math.log(mean[1])}
-    put("candle_attention", att, "", "counts at distance 3, 2, 1 before the gap; softmax of scores 0, 3, 0; weighted mean")
+    def soft_(sc):
+        ex = [math.exp(v) for v in sc]
+        return [v / sum(ex) for v in ex]
+    def context(text, ask, hold):
+        """text: the three words; ask: the last word's two numbers; hold: two numbers per word."""
+        cts = [at_dist(w_, 3 - k) for k, w_ in enumerate(text)]
+        sh_ = [[c / sum(v) for c in v] for v in cts]
+        sc = [ask[0] * h[0] + ask[1] * h[1] for h in hold]
+        nxt = collections.Counter(W[k + 3] for k in range(len(W) - 3) if W[k:k + 3] == text)
+        return {"text": text, "back": [3, 2, 1], "counts": cts, "shares": sh_, "ask": ask, "hold": hold, "scores": sc,
+                "weights": soft_(sc), "weighted_mean": mix(sh_, soft_(sc)), "occurs": sum(nxt.values()),
+                "next": [[w_, c] for w_, c in sorted(nxt.items(), key=lambda t: (-t[1], ids[t[0]]))[:6]],
+                "next_in_words": {c: nxt.get(c, 0) for c in cands}}
+    def mix(sh_, wt_):
+        return [sum(wt_[i] * sh_[i][j] for i in range(3)) for j in range(len(cands))]
+    ctxs = {"piece": context(["a", "piece", "of"], [3, 0], [[0, 0], [1, 0], [0, 0]]),
+            "carbonic": context(["of", "the", "carbonic"], [0, 3], [[0, 0], [0, 0], [0, 1]])}
+    # the losses of "wood" and "acid" with the weight 0.909 always at one place, and with attention
+    truth = {"piece": "wood", "carbonic": "acid"}
+    def loss_of(key, wt_):
+        return -math.log(mix(ctxs[key]["shares"], wt_)[cands.index(truth[key])])
+    fixed = {"two_back": {k: loss_of(k, soft_([0, 3, 0])) for k in ctxs}, "last": {k: loss_of(k, soft_([0, 0, 3])) for k in ctxs},
+             "attention": {k: loss_of(k, ctxs[k]["weights"]) for k in ctxs}}
+    # mean loss over the places of the text where one of the five words follows the context, against the score
+    grid_s = [round(0.5 * k, 1) for k in range(0, 13)]
+    for k, c_ in ctxs.items():
+        at_ = c_["scores"].index(3)
+        def mean_loss_at(wt_, c_=c_):
+            m_ = mix(c_["shares"], wt_); n_ = c_["next_in_words"]
+            return sum(n_[w_] * -math.log(m_[j]) for j, w_ in enumerate(cands) if n_[w_]) / sum(n_.values())
+        c_["places"] = sum(c_["next_in_words"].values())
+        c_["mean_loss_by_score"] = [mean_loss_at(soft_([v if i == at_ else 0 for i in range(3)])) for v in grid_s]
+        c_["mean_loss_limit"] = mean_loss_at([1.0 if i == at_ else 0.0 for i in range(3)])
+    att = {"words": cands, "contexts": ctxs, "score_grid": grid_s, "loss_table": fixed, "loss_table_words": truth,
+           "e3": math.exp(3), "total": 2 + math.exp(3), "vocabulary": len(cnt)}
+    put("candle_attention", att, "", "counts at distance 3, 2, 1 before the gap, as shares of five words; scores = ask x hold, "
+        "added; softmax; weighted mean of the three rows")
+    p_of = ctxs["piece"]["shares"][2][1]
+    put("candle_wood_of_alone", [p_of, -math.log(p_of)], "", "'wood' from the row of 'of' alone: 9 / 352, and its loss")
     # passage for NextWordCounts: the opening paragraph of Lecture I
     paras = re.split(r"\n\s*\n", six)
     para = next(p for p in paras if p.strip().startswith("I purpose"))

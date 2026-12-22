@@ -1876,3 +1876,53 @@ concern other briefs only are listed as "nothing here".
    notion in brackets; the two `**Say:**` lines already name no week.
 10. **Python on a slide.** None in this deck except the one line of the
     LLM's code on the machine-check slide; stated in section 2.
+
+## 10. Corrections after the course review (22 December 2026)
+
+From `2026-12-22-course-2027-review.md`, items 14.1 to 14.5 and its errors
+21 and 22, every number computed again by the week's data script. The deck
+and its lecture page follow this section where it differs from the ones
+above. The main path has 57 slides; numbers in brackets are the new slides.
+
+- **Slides that left the main path or moved.** The quick checks "The Line
+  with w₁, w₂ and b Doubled" (now a line in the note of 16) and "The Word
+  after 'piece of'" (its numbers stand on the slide before it) are gone.
+  "The Kept Rows as Recorded Collisions" (32) stands before the demo with
+  and without `Weight` (33) and is the CERN slide; the cards on the
+  challenge and hls4ml are in For the Curious (66).
+- **New slides.** "The Mean Step over Eight Rows" (26), "Mean Loss and Rows
+  Right, by Hand and Trained" (28), "Fixed Weights and Attention in a
+  Second Context" (49). In For the Curious "The Shares One Line Cannot
+  Follow" (69) replaces the calibration slide.
+- **Training on two columns** uses the rescaling and the step of the 30
+  columns: mean 0, spread 1, η = 0.5 (it was ÷ 100, η = 1). Mean loss
+  0.6931, 0.6628 (pass 1), 0.6401 (2), 0.5718 (10), 0.5527 (100 and 1000).
+  The trained numbers per GeV, 178 914 and 71 727 are unchanged. The 0.656,
+  0.638, 0.607 and 0.556 of section 1.3 belong to the old recipe.
+- **By hand beside trained:** test rows right 72 302 and 71 727; rows with
+  u > 1 21 353 and 6949, mean ŷ 0.85 and 0.82, counted share 0.66 and 0.63.
+  Decision 4's "probabilities that match the counted shares" does not hold
+  at the ends: below u = −3 mean ŷ 0.027 and share 0.193, above 2 0.933 and
+  0.578. The counted share of a bin is compared with the mean ŷ of its rows
+  (0.583 for u from 0 to 1), not with sigmoid at the bin's middle (0.622).
+- **Kept rows as collisions** (For the Curious 9's *to compute*), test rows,
+  `KaggleWeight`: keep all 692 and 411 000, ratio 1.08; x₁ < 30 GeV 397 and
+  51 366, 1.75; the 30-column neuron at 0.5 342 and 28 889, 1.2%, 2.01;
+  largest at ŷ > 0.41, 2.05. N_sig ÷ √N_bkg holds with N_bkg from the
+  simulation, taken as known. The simulated sum itself scatters by 404.
+- **The marks:** −999.0 as a number 75 058; the column's mean 75 096; with
+  three columns that say "marked" 75 202 (+144 ± 48, from the rows that
+  change side).
+- **Attention** uses one vocabulary of five words (the, wood, potassium,
+  paper, acid) and two contexts. "piece" holds (1, 0), "carbonic" (0, 1),
+  the other words (0, 0); "of" asks (3, 0), "carbonic" (0, 3). Losses with
+  the weight 0.909 always two back 1.09 and 0.88, always one back 3.20 and
+  0.07, by attention 1.09 and 0.07. The mean loss over the 8 places where
+  one of the five words follows "a piece of": 2.03 at score 0, 1.28 at 3,
+  1.21 at 6, limit 1.20.
+- **`AttentionLines` (50)**: contexts "a piece of" and "of the carbonic", a
+  slider for the score (0 to 6), the weights, the weighted mean and the mean
+  loss; the N × N grid of 3.5 becomes a caption. **`ThresholdCounts`** prints
+  N_sig ÷ √N_bkg beside the accuracy for the set `neuron30`.
+- **Runs 2, 4 and 5** of the machine check chose a cut on the rows they
+  scored: three of five, not two.

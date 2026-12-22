@@ -345,31 +345,8 @@ class: demo
 <!--
 **Do:** it opens on the cut at 30 GeV, 69.8%. w₂ to 0.04, b to −0.9: 72.2%. Tap row 100007: u = 1.939.
 **Ask:** can any line put the two colours on two sides?
-**If asked:** the preset "always background" gives 164 333, 65.7%.
+**If asked:** w₁, w₂ and b all doubled (−0.06, 0.08, −1.8): the same line, the same rows right; u of row 100007 doubles to 3.878. The preset "always background" gives 164 333, 65.7%.
 (~3 min)
--->
-
----
-hideInToc: true
----
-
-# The Line with w₁, w₂ and b **Doubled**
-
-<QuickCheck>
-<template #task>
-
-w₁ = −0.06, w₂ = 0.08, b = −1.8. State where the line lies and u for row `100007`.
-
-</template>
-<template #answer>
-
-The same line; u = 3.878, twice 1.939.
-
-</template>
-</QuickCheck>
-
-<!--
-(~1 min)
 -->
 
 ---
@@ -658,6 +635,51 @@ hideInToc: true
 
 ---
 hideInToc: true
+---
+
+# The Mean Step over Eight **Rows**
+
+<div class="grid-2 gap-md mt-sm">
+
+<div class="card card-primary pad-compact table-compact">
+
+| Row | Label | x₁ | y − ŷ | (y − ŷ) x₁ |
+|--|--|--|--|--|
+| `100000` | s | 51.655 | 0.657 | 33.9 |
+| `100001` | b | 68.768 | −0.238 | −16.4 |
+| `100002` | b | 162.172 | −0.019 | −3.0 |
+| `100003` | b | 81.417 | −0.176 | −14.3 |
+| `100004` | b | 16.915 | −0.597 | −10.1 |
+| `100005` | b | 13.550 | −0.621 | −8.4 |
+| `100006` | s | 28.862 | 0.491 | 14.2 |
+| `100007` | s | 10.418 | 0.357 | 3.7 |
+
+</div>
+
+<div>
+
+<FormulaSteps steps="
+  \text{sum} = 33.9 − 16.4 − \ldots + 3.7 = −0.4
+  \text{mean} = \frac{−0.4}{8} = −0.05
+  w_1 \leftarrow −0.03 + 0.0001 \times (−0.05)
+  = −0.030005
+" />
+
+<div class="note-text mt-md">Signal rows pull w₁ up, background rows down. All 250 000 rows, η = 0.0001: mean loss 0.5759 → 0.5701 after 20 000 passes.</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** the slide before moved the weights for one row. Here the first eight rows start from the same numbers, the cut at 30 GeV (w₁ = −0.03, w₂ = 0, b = 0.9), and each asks for its own step. The mean of the eight is small, because a gain for one row is a loss for another.
+**Say:** the same mean for w₂ is −0.12 and for b −0.018. The slope of a mean loss is the mean of the slopes, so this mean step is downhill for all eight rows together.
+**Ask:** why is the walk in GeV so slow? The input multiplies the step: x₁ reaches 969 and the input of b is 1, so one η cannot suit both.
+(~2 min)
+-->
+
+---
+hideInToc: true
 class: fill
 ---
 
@@ -667,17 +689,24 @@ class: fill
 
 <img class="fig fig-fill" src="/figures/viz_p14_training.svg">
 
-<div class="card card-primary pad-compact table-compact">
+<div>
 
-| Trained | |
-|--|--|
-| w₁ | −0.0257 per GeV |
-| w₂ | 0.0201 per GeV |
-| b | −0.316 |
-| training rows right | 178 914 of 250 000 |
-| test rows right | 71 727 of 100 000 |
-| u from 0 to 1 | 54 806 rows, 0.617 signal |
-| sigmoid(0.5) | 0.622 |
+<FormulaSteps steps="
+  \text{rescaled } x_1 = \frac{51.655 − 49.240}{35.345} = 0.068
+  w_1 = \frac{−0.907}{35.345} = −0.0257
+" />
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Trained | rescaled | per GeV |
+|--|--|--|
+| w₁ | −0.907 | −0.0257 |
+| w₂ | 0.451 | 0.0201 |
+| b | −0.800 | −0.316 |
+
+</div>
+
+<div class="note-text mt-sm">Rescaled: minus the mean, divided by s.</div>
 
 </div>
 
@@ -686,10 +715,46 @@ class: fill
 <div class="note-text mt-sm">One pass: the mean step over the 250 000 training rows. Test rows: never used for a step.</div>
 
 <!--
-**Say:** the rows the steps use are the training set; the rows kept apart to measure the result are the test set. The start, 0.693, is −ln 0.5: with all three numbers 0 every row gets ŷ = 0.5. Then 0.656, 0.638, 0.607 after 10 passes, 0.556 after 100; 0.553 after 1000.
-**If asked:** the numbers set by hand (w₁ = −0.03, w₂ = 0.04, b = −0.9) are right on more training rows, 180 403 against 178 914, with a higher mean loss, 0.567 against 0.553: the loss asks for probabilities that match the counted shares, not for the most rows right at u = 0.
-**If asked:** the script trains on the two columns divided by 100 with η = 1 and converts back to per GeV; in GeV with η = 0.0001 the same walk goes from 0.5759 to 0.5701 in 20 000 passes.
-(~3 min)
+**Say:** after rescaling both columns have mean 0 and spread 1, so one step size suits all three numbers: η = 0.5. The weights are divided by s to read per GeV again.
+**Say:** the rows the steps use are the training set; the rows kept apart to measure the result are the test set. The start, 0.693, is −ln 0.5: with all three numbers 0 every row gets ŷ = 0.5. Then 0.663, 0.640, 0.572 after 10 passes, 0.5527 after 100, the same after 1000.
+**If asked:** b per GeV: −0.800 + 0.907 × 49.240 ÷ 35.345 − 0.451 × 38.707 ÷ 22.412 = −0.316.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Mean Loss and Rows Right, by Hand and **Trained**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p14_calibration.svg">
+
+<div class="card card-primary pad-compact table-compact">
+
+| | By hand | Trained |
+|--|--|--|
+| mean loss | 0.567 | 0.553 |
+| training rows right | 180 403 | 178 914 |
+| test rows right | 72 302 | 71 727 |
+| rows with u > 1 | 21 353 | 6949 |
+| their mean ŷ | 0.85 | 0.82 |
+| their share of signal | 0.66 | 0.63 |
+
+</div>
+
+</div>
+
+<div class="note-text mt-sm">The downhill step lowers the loss, not the count of wrong rows.</div>
+
+<!--
+**Say:** by hand: w₁ = −0.03, w₂ = 0.04, b = −0.9. A row counts as right on its side of the line, whether ŷ is 0.51 or 0.99; the loss charges for the number ŷ. The trained neuron gives up 1489 right rows and has the lower loss.
+**Say:** the figure: the rows sorted by u into seven groups; across, what the neuron says (the mean ŷ of the group); up, what the rows say (the counted share of signal). On the dashed line the two agree.
+**Say:** by hand, 21 353 rows get ŷ of 0.85 on average, and 0.66 of them are signal: too sure. Training lowers the summed loss of these rows by 4775 (mean loss 0.92 → 0.70); on all the others it rises by 1265, so in total it falls by 3510.
+**Say:** the trained neuron agrees within 0.05 from u = −3 to 1 (239 159 rows). At the ends it does not: below −3 it says 0.03 and 0.19 are signal; above 2 it says 0.93 and 0.58 are. One line cannot bend (For the Curious).
+(~2 min)
 -->
 
 ---
@@ -714,19 +779,20 @@ class: fill
 |--|--|
 | always background | 65 975 |
 | one cut | 69 732 |
-| two columns | 71 727 |
-| 30 columns | 75 058 |
+| two columns, by hand | 72 302 |
+| two columns, trained | 71 727 |
+| 30 columns, trained | 75 058 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">Each column rescaled to mean 0 and spread 1 before the step. Eleven columns hold −999.0; the sum takes it as a number.</div>
+<div class="note-text mt-sm">Eleven columns hold −999.0. Taken as a number: 75 058. Replaced by the column's mean: 75 096. With three columns that say "marked": 75 202.</div>
 
 <!--
-**Say:** 31 numbers, one update for each; the same step, η = 0.5, 3000 passes. Row 100000: the 30 products add to 0.492, the largest +1.599 (`DER_mass_jet_jet`) and +0.911 (`DER_deltar_tau_lep`); b = −0.911; u = −0.419; ŷ = 0.397: a signal row called background.
-**Say:** rescaled: x₁ of row 100000 is (51.655 − 49.240) ÷ 35.345 = 0.068.
-**If asked:** why rescale: a column in GeV runs to 1000, an angle to 3; the update multiplies by the input, so one step size cannot suit both.
+**Say:** 31 numbers, one update for each; the same rescaling and the same step, η = 0.5, 3000 passes. Row 100000: the 30 products add to 0.492, the largest +1.599 (`DER_mass_jet_jet`) and +0.911 (`DER_deltar_tau_lep`); b = −0.911; u = −0.419; ŷ = 0.397: a signal row called background.
+**Say:** the ± of 75 058 rows right is √75 058 × √(1 − 0.751) = 137 rows, so the mean in place of the mark changes nothing that can be seen.
+**If asked:** the three added columns (no `DER_mass_MMC`, no leading jet, no second jet; 1 or 0): 1216 rows become right and 1072 wrong. Only these rows scatter: +144 ± √2288 = +144 ± 48.
 (~2 min)
 -->
 
@@ -747,7 +813,7 @@ hideInToc: true
 
 <!--
 **Say:** five new chats on 22 December 2026, the file attached. Each ran code: boosted trees (many small cuts added up) on the 30 columns, `Weight` and `KaggleWeight` left out "because they would leak the answer", `-999.0` as missing, the baseline given.
-**Say:** what to check is still there: each chose its own test rows (`b` and `v`, or `v` only), so 84.2% and our 75.1% are not on the same rows; two picked a cut on the test rows and reported a score from it.
+**Say:** what to check is still there: each chose its own test rows (`b` and `v`, or `v` only), so 84.2% and our 75.1% are not on the same rows; three picked a cut on the test rows and reported a score from it.
 (~3 min)
 -->
 
@@ -775,8 +841,42 @@ class: fill
 <!--
 **Say:** leakage: an input that exists only because the label is known. A recorded collision has no `Weight`. One cut, `Weight` below 0.01, labels all 818 238 rows right: signal is 34.2% of the rows and 0.17% of the collisions they stand for. Nothing lies between 0.0057 and 0.0195.
 **Say:** this is the first logarithmic axis of the deck; its reading is in the caption.
-**Say:** all five replies of 22 December 2026 left `Weight` out; the check is what shows whether a reply did. One added column takes the neuron from 75 058 to 95 091 right (next slide).
-(~3 min)
+**Say:** all five replies of 22 December 2026 left `Weight` out; the check is what shows whether a reply did. One added column takes the neuron from 75 058 to 95 091 right (the slide "The Scores with and without Weight").
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: cern
+---
+
+# The Kept Rows as Recorded **Collisions**
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| Rule, on the test rows | Signal among kept rows | N<sub>sig</sub> | N<sub>bkg</sub> | Signal among collisions | N<sub>sig</sub> ÷ √N<sub>bkg</sub> |
+|--|--|--|--|--|--|
+| keep all | 0.340 | 692 | 411 000 | 0.17% | 1.08 |
+| x₁ < 30 GeV | 0.553 | 397 | 51 366 | 0.77% | 1.75 |
+| 30 columns, ŷ > 0.5 | 0.666 | 342 | 28 889 | 1.2% | 2.01 |
+
+</div>
+
+<FormulaSteps class="mt-md" steps="
+  \sqrt{28\,889} = 170
+  \frac{N_\text{sig}}{\sqrt{N_\text{bkg}}} = \frac{342}{170} = 2.01
+" />
+
+<div class="note-text mt-md">N: recorded collisions, by `Weight`. √N<sub>bkg</sub>: the scatter of the background count. N<sub>bkg</sub> comes from simulation, taken as known: no sideband ±.</div>
+
+<div class="note-text mt-sm">opendata.cern.ch/record/328</div>
+
+<!--
+**Say:** three rows right in four, and 1 kept collision in 85 is a Higgs boson: the rows of the file are not in the proportion of recorded collisions. `Weight` is how a result is counted; it is never what a rule may read.
+**Say:** the background count scatters by its root, 170; the 342 signal collisions are 2.0 times that. No sideband is measured here: the background comes from the simulation and is taken as exact. With a background read off sidebands the root would hold their ± too.
+**If asked:** the test rows' `Weight` is multiplied by one number per label (8.21 signal, 8.14 background), so that these 100 000 rows stand for all 692 and 411 000; the file has it as `KaggleWeight`.
+**If asked:** how exact is it? The 9140 background rows that make 28 889 scatter by √(sum of the squared weights) = 404: these test rows alone do not know the background to 170. A result needs many more simulated rows.
+(~2.5 min)
 -->
 
 ---
@@ -791,44 +891,10 @@ class: demo
 <ThresholdCounts src="p14_scores" set="neuron30" alt="neuron30_weight" :cut="0.5" class="fig-fill mt-sm" />
 
 <!--
-**Do:** tick "add `Weight`": the two histograms part; signal lost 646, false alarms 4263. Untick; cut to 0.3: efficiency 0.828, false-alarm rate 0.342.
+**Do:** cut to 0.41: N_sig ÷ √N_bkg is largest, 2.05, with 74 688 rows right against 75 058 at 0.5: the most rows right is not the best search. Back to 0.5; tick "add `Weight`": the two histograms part; signal lost 646, false alarms 4263. Then N_sig ÷ √N_bkg has no value: a recorded collision has no `Weight` to read.
+**If asked:** cut 0.3: efficiency 0.828, false-alarm rate 0.342, ratio 1.93.
 **Say:** more passes raise 95 091 further (94 150 after 1000 passes); the test rows hold `Weight` too, so they cannot show the leak.
 (~3 min)
--->
-
----
-hideInToc: true
-class: cern
----
-
-# Classifiers in the ATLAS Challenge and in FPGA **Triggers**
-
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
-
-## **The challenge**
-
-This file; May to September 2014; 1785 teams.
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **hls4ml**
-
-A trained network turned into a circuit on an FPGA.
-
-</div>
-
-</div>
-
-<div class="note-text mt-md">opendata.cern.ch/record/328 · fastmachinelearning.org/hls4ml</div>
-
-<!--
-**Say:** network: neurons whose outputs are the inputs of other neurons. hls4ml is "a Python package for machine learning inference in FPGAs" (its page, version 1.3.1). FPGA: a chip whose circuit is loaded from a file. A trigger has to label each collision before the next ones arrive.
-**Say:** CERN Open Data's page on the challenge writes "almost 1,785 teams".
-(~1.5 min)
 -->
 
 ---
@@ -1082,40 +1148,13 @@ hideInToc: true
 -->
 
 ---
-hideInToc: true
----
-
-# The Word after "piece **of**"
-
-<QuickCheck>
-<template #task>
-
-Two words of context, "piece of": the most frequent next word and its share.
-
-</template>
-<template #answer>
-
-| After | Next word | Share |
-|--|--|--|
-| piece of | wood | 7 ÷ 51 = 0.14 |
-| piece of | the | 0 ÷ 51 = 0 |
-| of | the | 330 ÷ 1156 = 0.29 |
-
-</template>
-</QuickCheck>
-
-<!--
-(~1 min)
--->
-
----
 layout: section
 hideInToc: true
 ---
 
 # A Language **Model**
 
-The same next-word shares, computed by a network.
+The same next-word shares, computed by a network: neurons that feed other neurons.
 
 <!--
 (~0.5 min)
@@ -1167,9 +1206,9 @@ class: demo
 <SoftmaxTemperature src="p14_text" prompt="at" :words="['the', 'once', 'home']" :scores="[3.807, 2.890, 1.792]" :t="1" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on 0.652, 0.261, 0.087. Chip 0.5: the 0.849. "draw" (one press draws twenty words). Chip 2: the 0.501, home 0.183. "draw" again.
-**If asked:** chip 3: 0.445, 0.328, 0.227.
-(~4 min)
+**Do:** it opens on 0.652, 0.261, 0.087. Chip 0.5: the 0.849. "draw" (one press draws twenty words). Chip 2: the 0.501, home 0.183.
+**If asked:** "draw" again at 2; chip 3: 0.445, 0.328, 0.227.
+(~3 min)
 -->
 
 ---
@@ -1232,18 +1271,19 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| a piece of ___ | the | wood | potassium | paper |
-|--|--|--|--|--|
-| a (three back) | 0.82 | 0.02 | 0.08 | 0.08 |
-| piece (two back) | 0.05 | 0.37 | 0.32 | 0.26 |
-| of (one back) | 0.94 | 0.03 | 0.02 | 0.02 |
+| a piece of ___ | the | wood | potassium | paper | acid |
+|--|--|--|--|--|--|
+| a (three back) | 0.80 | 0.02 | 0.08 | 0.08 | 0.02 |
+| piece (two back) | 0.05 | 0.37 | 0.32 | 0.26 | 0 |
+| of (one back) | 0.94 | 0.03 | 0.02 | 0.02 | 0 |
 
 </div>
 
-<div class="note-text mt-md">Each row: counts at that distance in the text, as shares of the four.</div>
+<div class="note-text mt-md">Each row: counts at that distance in the text, as shares of five words. A model gives all 2458 a share.</div>
 
 <!--
-**Say:** "of" alone votes for "the"; "piece" votes for wood, potassium and paper. The counts: after "of" one back 330, 9, 7, 6; "piece" two back 1, 7, 6, 5; "a" three back 41, 1, 4, 4.
+**Say:** "of" alone votes for "the"; "piece" votes for wood, potassium and paper. The counts: after "of" one back 330, 9, 7, 6, 0; "piece" two back 1, 7, 6, 5, 0; "a" three back 41, 1, 4, 4, 1.
+**If asked:** the text holds "a piece of" 28 times: potassium 4, paper 3, wood 1; the 7 of 51 belongs to "piece of".
 (~1.5 min)
 -->
 
@@ -1262,7 +1302,7 @@ class: fill
 
 <FormulaSteps steps="
   \text{piece} : \; 3 \times 1 + 0 \times 0 = 3
-  \text{a} : \; 3 \times 0 + 0 \times 1 = 0
+  \text{a} : \; 3 \times 0 + 0 \times 0 = 0
   e^{0}, e^{3}, e^{0} = 1, 20.09, 1 : \quad \frac{20.09}{22.09} = 0.909
   \text{wood} : \; 0.045 \times 0.02 + 0.909 \times 0.368 + 0.045 \times 0.026 = 0.337
 " />
@@ -1274,9 +1314,56 @@ class: fill
 </div>
 
 <!--
-**Say:** "of" asks with the numbers (3, 0); "piece" holds (1, 0), "a" holds (0, 1), "of" itself (0, 1). The multiply-and-add is the neuron's score: weight × input, added. Softmax of 0, 3, 0 gives weights 0.045, 0.909, 0.045; they add to 1, so the weighted sum is already the mean. The row of results: the 0.13, wood 0.34, potassium 0.29, paper 0.24.
-**Say:** the number lists are set by hand here; in a model they are trained by the downhill step.
+**Say:** the last word asks, every word answers. "of" asks with the numbers (3, 0); "piece" holds (1, 0); "a" and "of" itself hold (0, 0). The multiply-and-add is the neuron's score: weight × input, added. Softmax of 0, 3, 0 gives weights 0.045, 0.909, 0.045; they add to 1, so the weighted sum is already the mean. The row of results: the 0.13, wood 0.34, potassium 0.29, paper 0.24, acid 0.00.
+**Say:** the number lists are set by hand here.
 (~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Fixed Weights and Attention in a Second **Context**
+
+<div class="grid-2 gap-md mt-sm">
+
+<div class="card card-primary pad-compact table-compact">
+
+## **of the carbonic ___**
+
+| | the | acid |
+|--|--|--|
+| of (three back) | 0.91 | 0.09 |
+| the (two back) | 0.60 | 0.40 |
+| carbonic (one back) | 0 | 1 |
+
+</div>
+
+<div class="card card-primary pad-compact table-compact">
+
+## **−ln p of the text's word**
+
+| 0.909 goes to | wood | acid |
+|--|--|--|
+| always two back | 1.09 | 0.88 |
+| always one back | 3.20 | 0.07 |
+| the word that matches | 1.09 | 0.07 |
+
+</div>
+
+</div>
+
+<FormulaSteps class="mt-md" steps="
+  \text{acid, two back} : \; 0.045 \times 0.09 + 0.909 \times 0.40 + 0.045 \times 1 = 0.413
+  −\ln 0.413 = 0.88
+" />
+
+<div class="note-text mt-md">"carbonic" holds (0, 1) and asks (0, 3): its score with itself is 3, with "of" and "the" 0.</div>
+
+<!--
+**Say:** loss of a word: −ln p, for the word the text holds. "of the carbonic" stands five times in the text, each time before "acid"; here the last word decides, in "a piece of" the word before it. The shares of wood, potassium and paper are 0 in all three rows.
+**Say:** a fixed weight is right in one of the two contexts. With attention the weights are computed from the words, so the same number lists serve both.
+(~2 min)
 -->
 
 ---
@@ -1284,15 +1371,16 @@ hideInToc: true
 class: demo
 ---
 
-# The Scores of N Words: N × **N**
+# The Mean Loss against the Score of a **Pair**
 
-<div class="note-text">8 words: 64 scores. 1000 words: 1 000 000. If the whole text were one context: 33 250² = 1.1 × 10⁹.</div>
+<div class="note-text">The mean loss falls as the score grows: training raises it. Every word scores every word: 1000 words, 1 000 000 scores.</div>
 
-<AttentionLines src="p14_attention" class="fig-fill mt-sm" />
+<AttentionLines src="p14_attention" context="piece" :score="3" class="fig-fill mt-sm" />
 
 <!--
-**Do:** click "piece": weights 0.909, 0.045, 0.045; mean 0.13, 0.34, 0.29, 0.24. Click "of": "the" back on top. Move N to 1000: 1 000 000 scores.
-**Say:** every word scores every word: N words, N × N pairs. A model does this in every layer, within its context, a fixed number of tokens; the arrangement is called a transformer (Vaswani et al., 2017).
+**Do:** it opens on "a piece of", score 3: weights 0.045, 0.909, 0.045, mean loss 1.28 over the 8 places of the text (potassium 4, paper 3, wood 1). Score to 0: three equal weights, 2.03. Score to 6: 1.21; it cannot go below 1.20. Switch to "of the carbonic": 0.70 at 0, 0.07 at 3.
+**Say:** the 3 was set by hand. The loss has a slope in it, so the downhill step can set it, and every other number of the lists.
+**Say:** N words give N × N scores; the whole text as one context would need 33 250² = 1.1 × 10⁹. A model does this in every layer, within its context, a fixed number of tokens; the arrangement is called a transformer (Vaswani et al., 2017).
 (~3 min)
 -->
 
@@ -1302,39 +1390,29 @@ hideInToc: true
 
 # Pretraining: the Loss −ln p at Every **Word**
 
-<div class="note-text">Loss of a word: −ln p, for the word the text holds.</div>
+<div class="card card-primary pad-compact table-compact mt-sm">
 
-<div class="grid-2 gap-md mt-sm">
-
-<div class="card card-primary pad-compact table-compact">
-
-## **"wood" after "a piece of"**
-
-| From | p | −ln p |
-|--|--|--|
-| "of" alone | 0.0256 | 3.67 |
-| attention | 0.337 | 1.09 |
+| You … | see | how | it | burns | in | the | air | mean |
+|--|--|--|--|--|--|--|--|--|
+| p, from the counts | 0.168 | 0.122 | 0.151 | 0.026 | 0.176 | 0.318 | 0.060 | |
+| −ln p | 1.78 | 2.11 | 1.89 | 3.66 | 1.73 | 1.15 | 2.81 | 2.16 |
 
 </div>
 
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 ## **Counts of I–V tried on VI**
 
-| Pairs of VI | Mean loss |
-|--|--|
-| 3610 seen in I–V | 3.20 |
-| 2412 never seen | p = 0: none |
-| I–V on themselves | 3.08 |
-| equal shares, 2220 words | 7.71 |
+| Pairs of VI seen in I–V | Pairs of VI never seen | I–V on themselves | Equal shares, 2220 words |
+|--|--|--|--|
+| 3610: mean loss 3.20 | 2412: p = 0, no loss | 3.08 | 7.71 |
 
 </div>
 
-</div>
-
-<div class="note-text mt-sm">Pretraining: downhill on the mean of −ln p over a very large text.</div>
+<div class="note-text mt-md">Loss of a word: −ln p, for the word the text holds. Pretraining: downhill on its mean over a very large text.</div>
 
 <!--
+**Say:** the room's sentence again: each word's share, each word's loss, their mean 2.16. "burns" costs most.
 **Say:** the counts of Lectures I–V of the book are tried on Lecture VI, which they were not made from, as the neuron was tried on test rows. 2412 of its 6022 pairs, 40%, never occur in I–V: a counted table gives them p = 0, and −ln 0 has no finite value. Softmax never gives 0, so a network has a finite loss on every word.
 (~2.5 min)
 -->
@@ -1424,7 +1502,7 @@ Train a classifier for signal against background and report the accuracy
 **Say:** the same method five times, so the accuracies agree to 0.001; what changed is the test rows chosen and what else came with the number. A reply is drawn word by word, as on the slide "The Shares at Five Temperatures", so ask more than once.
 **Say:** ± = √n ÷ N × √(1 − share) = √378 900 ÷ 450 000 × √0.158 = 0.0014 × 0.40 = 0.0005.
 **If asked:** AMS is the challenge's own score, a significance from the weighted signal and background kept; a cut chosen on the rows it is scored on gives an optimistic value.
-(~2 min)
+(~1.5 min)
 -->
 
 ---
@@ -1440,12 +1518,13 @@ hideInToc: true
 | a database | a reference with a DOI | open it |
 | a calculator | 33 236² = 1 104 631 696 | compute it |
 | a reader of your file | "the file has 818 238 rows" | count the rows |
-| the same twice | five runs, five accuracies | ask five times |
+| an analyst | three of five runs chose a cut on the test rows | ask which rows chose it |
+| the same twice | five runs, three sets of test rows | ask five times |
 
 </div>
 
 <!--
-**Say:** a reference is a likely continuation of text, not a lookup: open it. Digits are tokens: a chat without code gave 33 236² right on 22 December 2026, and still the check is to compute it. It sees only what is in the prompt: count the rows yourself. The reply is drawn: ask five times.
+**Say:** a reference is a likely continuation of text, not a lookup: open it. Digits are tokens: a chat without code gave 33 236² right on 22 December 2026, and still the check is to compute it. It sees only what is in the prompt: count the rows yourself. A choice comes with every answer: the rows, the columns, the cut; the reply may not say why. The reply is drawn: ask five times.
 (~2 min)
 -->
 
@@ -1473,7 +1552,7 @@ class: fill
 </div>
 
 <!--
-**Say:** every bar is a rule built today, on the same 100 000 test rows: 66.0, 69.7, 71.7, 75.1, 95.1, 100.0%. The rule at 100% is one cut, on `Weight`, a column no recorded collision has. How to tell: the baseline, each column left out in turn, the prompt asked five times.
+**Say:** every bar is a rule built today, on the same 100 000 test rows: 66.0, 69.7, 72.3, 71.7, 75.1, 95.1, 100.0%. The rule at 100% is one cut, on `Weight`, a column no recorded collision has. How to tell: the baseline, each column left out in turn, the prompt asked five times.
 **Say:** in your talk, each number comes with the check you made on it; that is the three lines of this log.
 (~2 min)
 -->
@@ -1489,9 +1568,9 @@ hideInToc: true
 | Part | You can now |
 |--|--|
 | Cut | count the four cells of a cut, compare an accuracy with the baseline, choose a cut from the cost of each error |
-| Neuron | push a row through u and the sigmoid, compute its loss, make one update, find a column that leaks the label |
+| Neuron | push a row through u and the sigmoid, compute its loss, make one update, count what is kept in recorded collisions, find a column that leaks the label |
 | Counts | count which word follows which, turn the counts into shares, generate text from them |
-| Model | compute softmax at a temperature and a weighted mean of rows, name the check for each kind of reply |
+| Model | compute softmax at a temperature, a weighted mean of rows and the loss of a word, name the check for each kind of reply |
 
 </div>
 
@@ -1610,18 +1689,29 @@ class: demo
 hideInToc: true
 ---
 
-# The Kept Rows as Recorded **Collisions**
+# Classifiers in the ATLAS Challenge and in FPGA **Triggers**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="grid-2 gap-md mt-md">
 
-| The 30-column neuron at 0.5, test rows | Signal | Background | Purity |
-|--|--|--|--|
-| counted in rows | 18 223 | 9140 | 0.666 |
-| added by `Weight` | 41.6 | 3547.1 | 0.012 |
+<div class="card card-primary pad-compact">
+
+## **The challenge**
+
+This file; May to September 2014; 1785 teams.
 
 </div>
 
-<div class="note-text mt-md">Simulated rows are not in the proportion of recorded collisions: signal is 34.2% of the rows and 0.17% of the collisions.</div>
+<div class="card card-primary pad-compact">
+
+## **hls4ml**
+
+A trained network turned into a circuit on an FPGA.
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">opendata.cern.ch/record/328 · fastmachinelearning.org/hls4ml</div>
 
 ---
 hideInToc: true
@@ -1658,11 +1748,11 @@ hideInToc: true
 class: fill
 ---
 
-# The Counted Share of Signal per Unit of **u**
+# The Shares One Line Cannot **Follow**
 
-<div class="note-text">Trained neuron, two columns. Between u = −3 and 1 (239 159 rows) the counted shares and the sigmoid differ by at most 0.05; above 1 the neuron is too sure.</div>
+<div class="note-text">Above 50 GeV of tau momentum the share stays near 0.55 while ŷ rises. From 110 GeV of transverse mass the share rises while ŷ falls.</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p14_calibration.svg">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p14_bend.svg">
 
 ---
 hideInToc: true
