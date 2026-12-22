@@ -24,7 +24,9 @@
   Draws. Key mode, in the slides' sans: left the rows read (line, id, name),
   the newest on top with its key in C1; right the tally in the order the keys
   were first seen (key, country, count, a bar), the pinned key last; after
-  "all rows" the largest keys, the number of keys left out, the pinned key.
+  "all rows" the largest keys, the number of keys left out, the pinned key,
+  and on the left one line, "all N rows read", in place of the rows read
+  one by one.
   Bins mode: left the rows (an empty value is an empty cell), right an axis
   with one box per value on its bin and the count over each stack. A bin is
   floor(value ÷ width) × width, on whole tenths. The key (or the value) of the
@@ -166,9 +168,9 @@ const lay = computed(() => {
 })
 const cols = computed(() => (bins.value ? { a: 4, b: lay.value.lw - 34 } : { a: 54, b: 62, c: 158 }))
 const list = computed(() => {
-  const out = seen.value.slice().reverse().slice(0, lay.value.rows - (state.all && !bins.value ? 1 : 0))
-  const off = state.all && !bins.value ? 1 : 0
-  return out.map((r, k) => ({ ...r, y: 22 + (k + off) * ROW + 16, now: !!newest.value && r.i === newest.value.i }))
+  if (state.all && !bins.value) return []                 // key mode after "all rows": the whole file, not the rows walked before
+  const out = seen.value.slice().reverse().slice(0, lay.value.rows)
+  return out.map((r, k) => ({ ...r, y: 22 + k * ROW + 16, now: !!newest.value && r.i === newest.value.i }))
 })
 // key mode: the tally's rows
 const TROW = 24

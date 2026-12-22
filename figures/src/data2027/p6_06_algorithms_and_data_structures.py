@@ -1029,8 +1029,12 @@ def compute():
                  "counts": {"8": {"selection": [c8, w8], "insertion": [ci8, mi8], "merge": cm8},
                             "16": {"selection": res[16][:2], "insertion": res[16][2:4], "merge": res[16][4]},
                             "32": {"selection": res[32][:2], "insertion": res[32][2:4], "merge": res[32][4]}},
+                 # what the 16 and the 32 bars are, for the plot's heading (the eight carry their names)
+                 "sets": {"16": f"the file's first 16 LG stations ({countries['LG']})",
+                          "32": f"the file's {len(lg)} LG stations ({countries['LG']})"},
                  "note": "selection: [comparisons, swaps]; insertion: [comparisons, moves]; merge: comparisons; "
-                         "16 = the first 16 of the 32 LG stations, file order"}
+                         "16 = the first 16 of the 32 LG stations, file order; sets: the heading SortSteps "
+                         "gives the bars of a size"}
     rng = random.Random(SEED)
     walk = rng.sample(range(N), 30)
     tally_json = {"rows": N, "keys": len(tally), "pin": "LH",

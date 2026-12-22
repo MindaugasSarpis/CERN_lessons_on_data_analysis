@@ -10,7 +10,9 @@
     src        the data file: eight [{ name, elev }] (the 8 bars), lg32
                [{ id, name, elev }] (the 32; the first 16 for the middle
                size), counts { size: { selection [comparisons, swaps],
-               insertion [comparisons, moves], merge comparisons } }
+               insertion [comparisons, moves], merge comparisons } },
+               sets { size: what the bars of that size are } (the heading
+               of the 16 and the 32 bars, which carry no names)
     algorithm  "selection", "merge" or "insertion": one per slide
     size       the bars shown first: 8 (default), 16 or 32
     syncId     a suffix for a second copy on one slide
@@ -25,10 +27,12 @@
   with the comparison that causes it, without a further press.
 
   Draws. Selection and insertion: the bars (names under and values over them
-  at 8, values at 16, neither at 32), the two bars compared in C1, the sorted
-  part in --fg, the rest in --dim; beside them one dot per comparison at
-  (pass, place compared), in C6 once made: selection fills the triangle,
-  insertion only the comparisons it needs, the other places staying open.
+  at 8, values at 16, neither at 32; at 16 and 32 the file's heading for the
+  set under the bars, and over the first row in merge), the two bars
+  compared in C1, the sorted part in --fg, the rest in --dim; beside them one
+  dot per comparison at (pass, place compared), in C6 once made: selection
+  fills the triangle, insertion only the comparisons it needs, the other
+  places staying open.
   Merge: one row of bars a level, a merged run under its two halves, the two
   fronts compared in C1, each level's comparisons at the row's end in C3.
   After the last comparison no bar is marked as compared.
@@ -69,6 +73,7 @@ const n = computed(() => state.size)
 const itemsOf = (d, size) => (size === d.eight.length ? d.eight : d.lg32.slice(0, size))
 const items = computed(() => itemsOf(data.value, n.value))
 const sizes = computed(() => Object.keys(data.value.counts).map(Number).sort((a, b) => a - b))
+const setLabel = computed(() => data.value.sets?.[n.value] ?? '')       // what the bars are, where they carry no names
 
 // ---- the sorts: one frame after every comparison -------------------------------------------------
 // A bar is known by its place in the file's order; `order` lists the bars by their place now.
@@ -249,7 +254,7 @@ const bars = computed(() => {
   const values = n.value <= 16
   const pad = names ? 16 : 4                                 // half of the longest name beside the first bar
   const slot = (w - 2 * pad) / n.value
-  const foot = names ? 40 : 8
+  const foot = names ? 40 : setLabel.value ? 26 : 8
   const head = 26 + (values ? 18 : 0)
   const H = Math.max(10, h - foot - head)
   const f = frame.value
@@ -309,7 +314,7 @@ const mergeRows = computed(() => {
   const L = sorted.value.levels
   const withNames = n.value <= 8
   const values = n.value <= 8
-  const headRoom = withNames ? 36 : 0
+  const headRoom = withNames ? 36 : setLabel.value ? 20 : 0
   const rh = (h - headRoom - 4) / (L + 1)
   const slot = (w - 44) / n.value
   const barMax = Math.max(6, rh - (values ? 18 : 4) - 12)
@@ -352,6 +357,7 @@ const label = computed(() => (ready.value ? `${props.algorithm} sort on ${fmt(n.
       <DemoPlot v-if="isMerge" :box="box" plain :label="label">
         <g v-if="box.w > 0">
           <text v-for="t in mergeRows.names" :key="t.id" class="ss-name" :x="t.x" :y="t.y" text-anchor="middle">{{ t.name }}</text>
+          <text v-if="!mergeRows.names.length && setLabel" class="ss-set" x="4" y="13">{{ setLabel }}: elevation (m)</text>
           <g v-for="row in mergeRows.rows" :key="row.l">
             <g v-for="c in row.cells" :key="c.key" class="ss-bar" :class="{ cmp: c.cmp, sorted: c.taken || (!c.gone && !c.cmp), gone: c.gone }">
               <rect :x="c.x" :y="c.y" :width="c.w" :height="c.h" />
@@ -373,6 +379,7 @@ const label = computed(() => (ready.value ? `${props.algorithm} sort on ${fmt(n.
               <text v-if="bars.names" class="ss-name" :x="b.cx" :y="bars.baseline + (b.low ? 33 : 17)" text-anchor="middle">{{ b.name }}</text>
             </g>
             <path class="ss-base" :d="`M4 ${bars.baseline + 0.5}H${box.w - 4}`" />
+            <text v-if="!bars.names && setLabel" class="ss-set" :x="box.w / 2" :y="bars.baseline + 18" text-anchor="middle">{{ setLabel }}</text>
           </g>
         </DemoPlot>
         <DemoPlot :box="boxDots" plain :label="`the comparisons made: ${fmt(done)}`">
@@ -407,6 +414,7 @@ const label = computed(() => (ready.value ? `${props.algorithm} sort on ${fmt(n.
 .ss-bar.cmp text { fill: var(--demo-c1); }
 .ss-bar text.ss-name { fill: var(--fg-2); }
 .ss-name { fill: var(--fg-2); }
+.ss-set { fill: var(--dim); }
 .ss-move { transition: transform 0.22s ease; }
 .ss-base { stroke: var(--dim); stroke-width: 1; fill: none; }
 .ss-run { stroke: var(--dim); stroke-width: 1.5; fill: none; }

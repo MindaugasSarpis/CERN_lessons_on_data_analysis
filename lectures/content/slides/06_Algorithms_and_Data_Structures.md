@@ -480,7 +480,7 @@ class: demo
 
 # Where the File Is Out of **Order**
 
-<div class="note-text">8 places out of order: line 129 752 has a small k. Halving answers "not there" for 1192 of the 133 041 ids.</div>
+<div class="note-text">The file as it comes: 8 places out of order. On line 129 752 the id has a small k.</div>
 
 <HalvingSearch src="p6_halving_file" instruction="Press all steps, then sorted first. Compare the verdicts." class="fig-fill mt-sm" />
 
@@ -603,7 +603,7 @@ class: demo
 
 <!--
 **Do:** "drop next id" three times: PALANGA 595 = 37 × 16 + 3, bucket 3; VEJAYCHAY 600, bucket 8; KLAIPEDA 602, bucket 10. "drop all": the 22 ids fall into 11 of the 16 buckets. Look up VILNIUS: 598, bucket 6, 1 comparison (a scan: 21). VARENA: 605, bucket 13, 3 (a scan: 22). "not a station", `LH000026731`: 599, bucket 7, 4 comparisons, then "not there" (a scan: 22). Buckets to 8, then 4: the average rises from 1.8 to 2.4 to 3.4. Buckets to 32: still 1.8.
-**Ask:** before four presses, a prediction each: VILNIUS's comparisons; "not a station"; the average at 8 buckets; the average at 32.
+**Ask:** before three presses, a prediction each: the comparisons for "not a station"; the average at 8 buckets; the average at 32.
 **Say:** fewer buckets, fuller buckets. More buckets help only while the hash spreads the keys: the 22 sums lie between 594 and 605, so at 32 no bucket splits. Python's hash spreads its keys, and its table grows with them. The scan's 11.5 is (1 + 22) ÷ 2.
 (~4 min)
 -->
@@ -860,13 +860,13 @@ class: demo
 
 # Selection Sort on the Eight **Elevations**
 
-<div class="note-text">28 comparisons, 3 swaps. On 32 bars: 496 comparisons.</div>
+<div class="note-text">28 comparisons and 3 swaps sort the 8 elevations.</div>
 
 <SortSteps src="p6_sort" algorithm="selection" class="fig-fill mt-sm" />
 
 <!--
 **Ask:** before the presses: which bar goes to the front first?
-**Do:** "compare" seven times: NIDA (3 m) is the smallest of the pass and swaps with PALANGA (15 m); the first row of dots holds 7. "run": the counter stops at 28 comparisons, 3 swaps; the rows of dots hold 7, 6, 5, 4, 3, 2, 1. Then "32", "run": 496 comparisons, 27 swaps.
+**Do:** "compare" seven times: NIDA (3 m) is the smallest of the pass and swaps with PALANGA (15 m); the first row of dots holds 7. "run": the counter stops at 28 comparisons, 3 swaps; the rows of dots hold 7, 6, 5, 4, 3, 2, 1. Then "32": the 32 stations of Latvia (code LG) in the order of the file, as the line under the bars says; "16" is the first 16 of them. "run": 496 comparisons, 27 swaps.
 **Ask:** before "run" on 32: how many comparisons?
 **Say:** four times the bars: 496 ÷ 28 = 17.7 times the comparisons, close to 4² = 16. A value already at the front stays: 7 passes, 3 swaps.
 (~3 min)
@@ -984,7 +984,7 @@ class: demo
 
 # Merge Sort on the Eight **Elevations**
 
-<div class="note-text">15 comparisons against 28. On 32 bars: 116 against 496.</div>
+<div class="note-text">Selection sort: 28 comparisons on these 8 bars, 496 on 32.</div>
 
 <SortSteps src="p6_sort" algorithm="merge" class="fig-fill mt-sm" />
 
@@ -1105,13 +1105,13 @@ class: demo
 
 # The Median and the Mean of All **Elevations**
 
-<div class="note-text">A quarter of the way along: 106.4 m, the 25th <strong>percentile</strong>. The 4737 marks move the mean by 53 m, the median by 11 m.</div>
+<div class="note-text">A quarter of the way along: the 25th <strong>percentile</strong>. The 4737 marks move the mean by 53 m, the median by 11 m.</div>
 
 <SortedShare src="p6_sorted_elev" class="fig-fill mt-sm" />
 
 <!--
 **Ask:** before the slider moves: what stands a quarter of the way along? And the mean, 496.2 m: how far along is it?
-**Do:** the opening, 50%: 0.5 × 128 304 = 64 152 places, 269.4 m, the median; mean 496.2 m. Slider to 25: 32 076 places, 106.4 m. To 75: 96 228 places, 607.0 m. To 90: 115 473.6 places, the 115 474th value, 1461.0 m. To 70, then 71: 485.9 m, 503.2 m; 70.5% of the values lie below the mean. "with the marks": 133 041 values, the first 4737 flat at −999.9 m; at 50% the 66 521st, 258.2 m; mean 443.0 m. Slider to 3: −999.9 m; to 4: 0.0 m.
+**Do:** the opening, 50%: 0.5 × 128 304 = 64 152 places, 269.4 m, the median; mean 496.2 m; "values below the mean" stays empty until the slider moves. Slider to 25: 32 076 places, 106.4 m. To 75: 96 228 places, 607.0 m. To 90: 115 473.6 places, the 115 474th value, 1461.0 m. To 70, then 71: 485.9 m, 503.2 m; 70.5% of the values lie below the mean. "with the marks": 133 041 values, the first 4737 flat at −999.9 m; at 50% the 66 521st, 258.2 m; mean 443.0 m. Slider to 3: −999.9 m; to 4: 0.0 m.
 **Say:** a percentile is read off the sorted list: the share times the count, then count along. The marks move the mean by 53 m and the median by 11 m.
 **If asked:** of the 128 304 real values the 64 152nd and 64 153rd are both 269.4 m, the 32 076th and 32 077th both 106.4 m.
 (~3 min)
@@ -1155,7 +1155,7 @@ class: demo
 
 # Steps for *N*, *N* log₂ *N* and All **Pairs**
 
-<div class="note-text">The <strong>cost</strong>: how the steps grow with <em>N</em>. From 1000 to 2000: 2, 2.2 and 4 times.</div>
+<div class="note-text">The <strong>cost</strong>: how the steps grow with <em>N</em>. At 1000: 1000, 9966 and 499 500 steps.</div>
 
 <CostCurves src="p6_cost" :n-min="8" :n-max="133041" class="fig-fill mt-sm" />
 

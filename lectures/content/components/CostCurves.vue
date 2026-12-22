@@ -15,6 +15,9 @@
     n        the N shown first (default: nMin)
     syncId   a suffix for a second copy on one slide
 
+  Both axes run a little past nMin, nMax and the largest count, so that the
+  marks at the ends stand clear of the frame.
+
   The slider moves in whole steps of a logarithmic travel and N follows from
   it; a preset sets N exactly. The curves come from the three expressions; at
   every preset the values computed here are compared with the file's rows (an
@@ -110,19 +113,22 @@ const table = computed(() => CURVES.map((c) => ({
 
 // ---- the plot ----------------------------------------------------------------------------------
 const box = usePlotBox()
-const top = computed(() => 10 ** Math.ceil(Math.log10((hi.value * (hi.value - 1)) / 2)))
+const most = computed(() => (hi.value * (hi.value - 1)) / 2)           // the largest count: all pairs at nMax
+const ROOM = 1.5                                                        // the logarithmic N axis runs this factor past nMin and nMax
 const ax = useAxis(() => {
   if (!ready.value) return { x: { min: 0, max: 1 }, y: { min: 0, max: 1 } }
   if (state.linear) {
-    const unit = top.value / 10
+    const unit = 10 ** Math.floor(Math.log10(most.value))
+    const step = 10 ** Math.floor(Math.log10(hi.value)) / 2
+    const part = step / 5                                               // the N axis ends on the first minor mark past nMax
     return {
-      x: { min: 0, max: hi.value, step: 10 ** Math.floor(Math.log10(hi.value)) / 2, label: '*N*' },
-      y: { min: 0, max: Math.ceil((hi.value * (hi.value - 1)) / 2 / unit) * unit, step: 2 * unit, minor: 2, format: (v) => fmt(v / unit), label: `steps (${pow10(Math.round(Math.log10(unit)))})` },
+      x: { min: 0, max: (Math.floor(hi.value / part) + 1) * part, step, minor: 5, label: '*N*' },
+      y: { min: 0, max: Math.ceil((1.05 * most.value) / unit) * unit, step: 2 * unit, minor: 2, format: (v) => fmt(v / unit), label: `steps (${pow10(Math.round(Math.log10(unit)))})` },
     }
   }
   return {
-    x: { min: lo.value, max: hi.value, log: true, label: '*N*' },
-    y: { min: 1, max: top.value, log: true, every: 2, label: 'steps' },
+    x: { min: lo.value / ROOM, max: hi.value * ROOM, log: true, label: '*N*' },
+    y: { min: 1, max: 10 ** Math.ceil(Math.log10(2 * most.value)), log: true, every: 2, label: 'steps' },
   }
 }, box)
 const paths = computed(() => {

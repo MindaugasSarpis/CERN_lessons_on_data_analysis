@@ -13,8 +13,9 @@
                  trace [{ left, middle_place | middle_line, middle_id, name,
                  verdict }] } }. A file with sorted: false and `sorted_first`
                  (the same searches on the sorted list, with `missed`) gets
-                 the switch "as it comes" / "sorted first" and the row
-                 "not found: 1192 of the N ids"
+                 the switch "as it comes" / "sorted first" and, once a
+                 search has ended, the row "not found: 1192 of the N ids"
+                 (empty before: the slide asks first)
     preset       the search shown first (default: the first of preset_order)
     instruction  the line at the foot
     syncId       a suffix for a second copy on one slide
@@ -147,9 +148,9 @@ const readout = computed(() => {
     { label: 'a scan', value: fmt(rec.value.scan) },
     { label: 'log_2 *N*', value: fmt(data.value.log2_N, { digits: 2 }) },
   ]
-  if (hasSwitch.value) {
+  if (hasSwitch.value) {                                 // how many ids the loop misses: only after a search has ended
     const missed = onSorted.value ? data.value.sorted_first.missed : data.value.missed
-    rows.push({ wide: `not found: ${fmt(missed)} of the ${fmt(N.value)} ids`, tone: missed > 0 ? 'warn' : undefined })
+    rows.push(ended.value ? { wide: `not found: ${fmt(missed)} of the ${fmt(N.value)} ids`, tone: missed > 0 ? 'warn' : undefined } : { wide: '\u00a0' })
   }
   return rows
 })
@@ -284,7 +285,7 @@ const label = computed(() => (ready.value ? `halving for ${rec.value.wanted}: st
           <text class="hs-label" :x="ends.xb" :y="lay.y2 + 68" text-anchor="end">{{ ends.b }}</text>
 
           <!-- 3: a scan from the top -->
-          <text class="hs-label" :x="lay.x0" :y="lay.y3 + 13">a scan from the top: {{ fmt(rec.scan) }} ids read</text>
+          <text class="hs-label" :x="lay.x0" :y="lay.y3 + 13">a scan from the top: {{ fmt(rec.scan) }} {{ rec.scan === 1 ? 'id' : 'ids' }} read</text>
           <rect class="hs-all" :x="lay.x0" :y="lay.y3 + 22" :width="lay.W" height="10" />
           <rect class="hs-scan" :x="lay.x0" :y="lay.y3 + 22" :width="scan.w" height="10" />
 
