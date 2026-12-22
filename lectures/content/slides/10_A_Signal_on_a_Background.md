@@ -486,7 +486,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">≥ reads "at least", ≤ "at most".</div>
+<div class="note-text mt-sm">≥ reads “at least”, ≤ “at most”.</div>
 
 <div class="card card-primary pad-compact table-compact mt-md">
 

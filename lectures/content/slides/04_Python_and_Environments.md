@@ -580,7 +580,7 @@ co2_mm_mlo.csv, lines 34–35:
 
 </div>
 
-<div class="note-text mt-sm"><code>==</code> asks "equal?". <code>continue</code>: skip the rest of the block, take the next item.</div>
+<div class="note-text mt-sm"><code>==</code> asks “equal?”. <code>continue</code>: skip the rest of the block, take the next item.</div>
 
 <!--
 **Say:** the rule for the mark comes from the file's own header, not from a guess. SIO is Scripps. Negative `sdev`: no information (Scripps, to April 1974) or an interpolated month (NOAA).

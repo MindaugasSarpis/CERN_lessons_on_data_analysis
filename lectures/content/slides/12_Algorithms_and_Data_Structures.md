@@ -24,7 +24,7 @@ hideInToc: true
 
 # An algorithm must be seen to be **believed**.
 
-Donald E. Knuth, *The Art of Computer Programming*, Volume 1, section 1.1, "Algorithms"
+Donald E. Knuth, *The Art of Computer Programming*, Volume 1, section 1.1, “Algorithms”
 
 <!--
 **Say:** every algorithm today is run step by step, on a slide or by people in the room. Knuth's sentence goes on: "and the best way to learn what an algorithm is all about is to try it."
@@ -408,7 +408,7 @@ hideInToc: true
 
 # log₂ *N*: the Number of **Halvings**
 
-<div class="note-text">log₂ N, read "log two of N": how many halvings bring N down to 1.</div>
+<div class="note-text">log₂ N, read “log two of N”: how many halvings bring N down to 1.</div>
 
 <FormulaSteps class="mt-md" steps="
   \log_2 8 = 3 \quad (8 , \; 4 , \; 2 , \; 1)
@@ -1056,7 +1056,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">≤ reads "at most". A sort keeps every value; a search drops the middle id at each step.</div>
+<div class="note-text mt-sm">≤ reads “at most”. A sort keeps every value; a search drops the middle id at each step.</div>
 
 <!--
 **Say:** halve until every piece is one value. 133 041 splits into 66 520 and 66 521; the larger half sets the number of levels: 18. A search is left with 1 after 17 halvings, since it drops the id it has read.

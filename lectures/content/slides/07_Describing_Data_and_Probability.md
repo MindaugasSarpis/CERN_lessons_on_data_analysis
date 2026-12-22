@@ -146,9 +146,9 @@ hideInToc: true
 
 | Reason written by the field team | Rows | Missing |
 |--|--|--|
-| "Adult not sampled." | 4, 272 | four measurements and sex |
-| "No blood sample obtained." | 9, 10, 11, 12 | sex |
-| "Sexing primers did not amplify." | 48, 179, 219, 257, 269 | sex |
+| “Adult not sampled.” | 4, 272 | four measurements and sex |
+| “No blood sample obtained.” | 9, 10, 11, 12 | sex |
+| “Sexing primers did not amplify.” | 48, 179, 219, 257, 269 | sex |
 
 </div>
 
@@ -267,7 +267,7 @@ hideInToc: true
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_four_bills.svg">
 
-<div class="note-text mt-sm">x<sub>i</sub>, read "x i": the value of row i. x<sub>4</sub> = 36.7 mm.</div>
+<div class="note-text mt-sm">x<sub>i</sub>, read “x i”: the value of row i. x<sub>4</sub> = 36.7 mm.</div>
 
 <!--
 **Say:** x is the column, the small number says which bird. Read x₁ aloud as "x one".
@@ -318,7 +318,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-Σ, read "sum": add x<sub>i</sub> once for each *i* from 1 to N.
+Σ, read “sum”: add x<sub>i</sub> once for each *i* from 1 to N.
 
 </div>
 
@@ -343,7 +343,7 @@ hideInToc: true
 
 <div class="note-text mt-sm">
 
-$\bar{x}$, read "x bar". The mean: the sum divided by the count.
+$\bar{x}$, read “x bar”. The mean: the sum divided by the count.
 
 </div>
 
@@ -454,7 +454,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-√, read "root": the side of a square with that area.
+√, read “root”: the side of a square with that area.
 
 </div>
 
@@ -746,7 +746,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-P(A), read "P of A". A is a statement that is true or false for each row.
+P(A), read “P of A”. A is a statement that is true or false for each row.
 
 </div>
 
@@ -800,7 +800,7 @@ hideInToc: true
   = 0.16
 " />
 
-<div class="note-text mt-sm">"And": both true in the same row, one cell of the table.</div>
+<div class="note-text mt-sm">“And”: both true in the same row, one cell of the table.</div>
 
 <!--
 **Say:** "and" is one cell.
@@ -839,7 +839,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-The bar reads "given": only the rows where B is true are counted.
+The bar reads “given”: only the rows where B is true are counted.
 
 </div>
 
@@ -1366,7 +1366,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Before "A causes B", rule out | In this lecture |
+| Before “A causes B”, rule out | In this lecture |
 |--|--|
 | chance | twenty looks: a false find with probability 0.64 |
 | a confounder: a third column that goes with both | species: it goes with the island and with body mass; with bill length and with bill depth |

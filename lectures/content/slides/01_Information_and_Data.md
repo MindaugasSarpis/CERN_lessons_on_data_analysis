@@ -161,7 +161,7 @@ hideInToc: true
   2^{k} \; \text{patterns}
 " />
 
-<div class="note-text mt-md">2<sup>k</sup>, read "two to the k": k bits have 2<sup>k</sup> patterns.</div>
+<div class="note-text mt-md">2<sup>k</sup>, read “two to the k”: k bits have 2<sup>k</sup> patterns.</div>
 
 <!--
 **Say:** the small raised number counts the twos that are multiplied. k is how many bits.
@@ -644,7 +644,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-| File | "Unknown" is written |
+| File | “Unknown” is written |
 |--|--|
 | This file | an empty field |
 | NOAA's fixed-width form | `-9999` |
@@ -652,7 +652,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">The row of 3 July 2025: TMAX empty. No maximum on 3, 9, 10, 14 and 30 July. A mark: how a file writes "unknown".</div>
+<div class="note-text mt-sm">The row of 3 July 2025: TMAX empty. No maximum on 3, 9, 10, 14 and 30 July. A mark: how a file writes “unknown”.</div>
 
 <!--
 **Say:** between two commas there is nothing: that is the mark. Every file has one; it is the first thing to look for.
@@ -678,7 +678,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A share: the part divided by the whole. 26 over 31 is 26 ÷ 31. ≈ is read "is about": 0.8387… rounded.</div>
+<div class="note-text mt-sm">A share: the part divided by the whole. 26 over 31 is 26 ÷ 31. ≈ is read “is about”: 0.8387… rounded.</div>
 
 <!--
 **Say:** the bar is ÷ with the two numbers where its dots were: the part on top, the whole underneath; read "26 over 31". A share always lies between 0 and 1; 84% is 84 of every 100.

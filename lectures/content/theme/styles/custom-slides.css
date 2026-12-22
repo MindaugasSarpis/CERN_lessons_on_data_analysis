@@ -887,6 +887,13 @@
   background: none;
 }
 .slidev-layout tr:last-child td { border-bottom-color: var(--hair-strong); }
+/* A row that waits for its click takes its line with it: collapsed borders are
+   painted by the table, so the row's own opacity 0 leaves them standing. */
+/* The same for a row whose cells wait one by one: it counts as hidden while its
+   first cell with content is. */
+.course-2027 .slidev-layout tr.slidev-vclick-hidden > td,
+.course-2027 .slidev-layout tr:has(> td:first-child > .slidev-vclick-hidden) > td,
+.course-2027 .slidev-layout tr:has(> td:first-child:empty + td > .slidev-vclick-hidden) > td { border-bottom-color: transparent; }
 .slidev-layout td, .slidev-layout th {
   font-variant-numeric: tabular-nums;
   /* Grotesk sets wider than the old serif, so cells wrap more; tighter rows

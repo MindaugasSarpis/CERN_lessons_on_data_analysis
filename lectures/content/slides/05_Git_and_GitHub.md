@@ -150,7 +150,7 @@ hideInToc: true
 
 <DataCard id="co2-mlo" deck="p5" />
 
-<div class="note-text">Twelve of NOAA's 825 monthly rows, each from 18 to 29 measured days. None carries a <strong>mark</strong> for "not known".</div>
+<div class="note-text">Twelve of NOAA's 825 monthly rows, each from 18 to 29 measured days. None carries a <strong>mark</strong> for “not known”.</div>
 
 <!--
 **Say:** the project is a folder of text files, a table and a script; today every change to them gets an author, a date and a reason.
@@ -1190,7 +1190,7 @@ hideInToc: true
 
 | | |
 |--|--|
-| Made | "forked from root-project/root" |
+| Made | “forked from root-project/root” |
 | Commits | the same, under the same ids |
 | Who may push | its owner |
 | Branch | `rhatcher/fix_year_2038`: 3 commits on 11 December |
@@ -1223,7 +1223,7 @@ hideInToc: true
 
 | | |
 |--|--|
-| Title | "[core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow" |
+| Title | “[core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow” |
 | Into | `root-project:master` |
 | From | `nusense:rhatcher/fix_year_2038` |
 | Opened | 11 December 2026, 21:22 UTC |
@@ -1264,10 +1264,10 @@ hideInToc: true
 
 | When (UTC) | Who | What |
 |--|--|--|
-| 12 Dec, 12:08 | reviewer | "Yes, please add the unit test to the PR." |
-| 14 Dec, 15:07 | reviewer, on one line of `TTimeStamp.h` | "Split in multiple lines." |
-| 14 Dec, 15:16 | reviewer | "LGTM, waiting for the unit tests before approval." |
-| 14 Dec, 15:51–16:28 | author | four commits, among them "add unit tests": 2 files, 205 lines, 203 the new test file |
+| 12 Dec, 12:08 | reviewer | “Yes, please add the unit test to the PR.” |
+| 14 Dec, 15:07 | reviewer, on one line of `TTimeStamp.h` | “Split in multiple lines.” |
+| 14 Dec, 15:16 | reviewer | “LGTM, waiting for the unit tests before approval.” |
+| 14 Dec, 15:51–16:28 | author | four commits, among them “add unit tests”: 2 files, 205 lines, 203 the new test file |
 | 14 Dec | checks | 3869 tests, 0 failed |
 | 14 Dec, 19:06 | reviewer | approved |
 
@@ -1353,7 +1353,7 @@ class: cern
 | Repository | What it is | Count on 21 December 2026 |
 |--|--|--|
 | `lhcb/Moore` | LHCb's High Level Trigger application | 5742 merge requests merged since May 2015 |
-| `atlas/athena` | "The ATLAS Experiment's main offline software repository" | 3009 forks |
+| `atlas/athena` | “The ATLAS Experiment's main offline software repository” | 3009 forks |
 
 </div>
 
@@ -1843,7 +1843,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Pro Git, "A Short History of Git"; GitHub's copy of Git's own history.</div>
+<div class="note-text mt-sm">Pro Git, “A Short History of Git”; GitHub's copy of Git's own history.</div>
 
 ---
 hideInToc: true
@@ -1912,7 +1912,7 @@ $ printf 'blob 194\0' | cat - data/raw/co2_2024.csv | sha1sum
 
 </div>
 
-<div class="note-text mt-sm">Git hashes "blob", the size, a zero byte, then the bytes. Same bytes, same id, on every laptop.</div>
+<div class="note-text mt-sm">Git hashes “blob”, the size, a zero byte, then the bytes. Same bytes, same id, on every laptop.</div>
 
 ---
 hideInToc: true

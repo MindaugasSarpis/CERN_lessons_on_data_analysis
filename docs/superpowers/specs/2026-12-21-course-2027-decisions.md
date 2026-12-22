@@ -234,3 +234,8 @@ change. Newest at the bottom.
   attention slides is "potassium"; one line of the machine's own code stands on slide 53; an
   entry of `AI_USE.md` has four lines (Tool, Predicted, Verified, Validated); the two words are
   in Lecture 1's Recap; `code point` and `licence` leave Lecture 1's glossary for them.
+- **Week 14 and the thread are in** (22 December 2026): both plans above are built and
+  checked by a second reader, whose corrections are applied. Lecture 14 is 119 minutes.
+  Decided on the way: a table row that waits for its click hides its ruled line too, in
+  the decks of 2027 only (`.course-2027`, set by `global-top.vue` when the deck has a
+  `courseWeek`); visible text has curly quotes, code keeps straight ones.

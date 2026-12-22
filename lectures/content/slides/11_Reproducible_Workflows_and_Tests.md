@@ -713,7 +713,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The bar over x, read "x bar": the mean of the values.</div>
+<div class="note-text mt-md">The bar over x, read “x bar”: the mean of the values.</div>
 
 <!--
 **Say:** a pencil gives 1.0475, and so does any calculator. Nothing of the chain is needed for it. That is what makes it usable as a test: the number comes from outside the code.
@@ -1576,7 +1576,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">"sum() now uses Neumaier summation to improve accuracy and commutativity when summing floats": What's New in Python 3.12.</div>
+<div class="note-text mt-md">“sum() now uses Neumaier summation to improve accuracy and commutativity when summing floats”: What's New in Python 3.12.</div>
 
 ---
 hideInToc: true

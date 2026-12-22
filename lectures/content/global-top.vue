@@ -9,6 +9,12 @@
 -->
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useSlideContext } from '@slidev/client'
+
+// A deck of the 2027 edition has a `courseWeek` in its headmatter; styles meant
+// for these decks only start with `.course-2027`.
+const { $slidev } = useSlideContext()
+if ($slidev?.configs?.courseWeek != null) document.documentElement.classList.add('course-2027')
 
 const base = import.meta.env.BASE_URL || '/'
 // The landing lives one path segment above the deck base: /repo/<slug>/ -> /repo/

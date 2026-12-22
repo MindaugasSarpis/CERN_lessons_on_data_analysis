@@ -792,7 +792,7 @@ hideInToc: true
 
 # The Adder of Eight Columns, Counted in **Transistors**
 
-<div class="note-text">On a chip NOT takes 2 transistors, AND 6, OR 6 (Wikipedia, "Transistor count", read 22 December 2026).</div>
+<div class="note-text">On a chip NOT takes 2 transistors, AND 6, OR 6 (Wikipedia, “Transistor count”, read 22 December 2026).</div>
 
 <FormulaSteps class="mt-sm" steps="
   \text{XOR} = \text{OR} + \text{AND} + \text{NOT} + \text{AND} = 6 + 6 + 2 + 6 = 20
@@ -1292,7 +1292,7 @@ class: cern
 
 </div>
 
-<div class="note-text mt-md">home.cern, "CERN hits one exabyte of stored experimental data from the LHC", 17 December 2025 · cta.web.cern.ch</div>
+<div class="note-text mt-md">home.cern, “CERN hits one exabyte of stored experimental data from the LHC”, 17 December 2025 · cta.web.cern.ch</div>
 
 <!--
 **Say:** a robot fetches the cartridge and a drive winds to the file: a few minutes before the first byte. Data read rarely is kept where a byte costs least. At an exabyte the size of a format is a number of tapes: a format three times smaller needs a third of the tapes.
@@ -1573,7 +1573,7 @@ hideInToc: true
 | Power of 1880.649 | 10 |
 | Stored | 10 + 127 = 137 = `10001001` |
 | Eight bits | 1 to 254 stored, powers −126 to 127 |
-| `00000000` and `11111111` | kept for zero, tiny numbers, infinity and "not a number" |
+| `00000000` and `11111111` | kept for zero, tiny numbers, infinity and “not a number” |
 
 </div>
 

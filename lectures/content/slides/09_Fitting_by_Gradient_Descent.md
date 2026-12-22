@@ -201,7 +201,7 @@ hideInToc: true
   = 3.059 °C^2
 " />
 
-<div class="note-text mt-md">Σ, "sum": adds over the four years.</div>
+<div class="note-text mt-md">Σ, “sum”: adds over the four years.</div>
 
 <!--
 **Say:** S is in degrees squared. The best guess is the one that makes S smallest.
@@ -322,7 +322,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Read "d S by d mu". The slope of a sum: the sum of the slopes of its terms.</div>
+<div class="note-text mt-md">Read “d S by d mu”. The slope of a sum: the sum of the slopes of its terms.</div>
 
 <!--
 **Say:** four terms, one per year, each −2 times its miss. Their sum, −0.76, is what the nudges were closing in on. Negative: S falls as μ grows.
@@ -348,7 +348,7 @@ For any N: μ̂ = Σ y<sub>i</sub> ÷ N, the mean. Ten years: 80.326 ÷ 10 = 8.0
 
 </div>
 
-<div class="note-text mt-sm">μ̂, "mu hat": the value the data choose.</div>
+<div class="note-text mt-sm">μ̂, “mu hat”: the value the data choose.</div>
 
 <!--
 **Say:** at the lowest point the slope is 0. Setting it to 0 and solving gives the mean: the mean is the number with the smallest sum of squared misses, for any data.
@@ -467,7 +467,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">←, "becomes": the new value replaces the old. Negative slope: μ moves up. The steps shorten as the slope flattens.</div>
+<div class="note-text mt-md">←, “becomes”: the new value replaces the old. Negative slope: μ moves up. The steps shorten as the slope flattens.</div>
 
 <!--
 **Say:** the slope at 5 is −2 × (32.38 − 4 × 5) = −24.76. Step against the slope, by a tenth of it. Three steps reach 8.070; the mean is 8.095.
@@ -487,7 +487,7 @@ hideInToc: true
   5 − 0.1 \times (−24.76) = 7.476
 " />
 
-<div class="note-text mt-md">η, "eta": the step size, chosen by hand. The gradient is the slope of S; stepping against it until it is 0: gradient descent.</div>
+<div class="note-text mt-md">η, “eta”: the step size, chosen by hand. The gradient is the slope of S; stepping against it until it is 0: gradient descent.</div>
 
 <!--
 **Say:** the rope in one line: the slope says which way, η says how far.
@@ -735,7 +735,7 @@ hideInToc: true
   \frac{\partial S}{\partial b} = −2 \sum d_i = −2 \times 0.326 = −0.65
 " />
 
-<div class="note-text mt-md">∂, "partial": how fast S changes as one parameter moves, the other held. The two together: the gradient of S.</div>
+<div class="note-text mt-md">∂, “partial”: how fast S changes as one parameter moves, the other held. The two together: the gradient of S.</div>
 
 <!--
 **Say:** the misses are those of the flat line at 8. 2024 alone gives 11.907 of the 10.149; the other nine together give −1.758. The nudges were closing in on −20.30.
@@ -1112,7 +1112,7 @@ class: demo
 
 # One Standard Error of the Mean Raises χ² by **1**
 
-<div class="note-text">0, 1, 2 standard errors (0.24 °C each) from 8.03 °C: χ² = 9.00, 10.00, 13.00. Δ, "delta": change in. Δχ² = 1, then 4.</div>
+<div class="note-text">0, 1, 2 standard errors (0.24 °C each) from 8.03 °C: χ² = 9.00, 10.00, 13.00. Δ, “delta”: change in. Δχ² = 1, then 4.</div>
 
 <SlopeChi2 src="p10_yearly_means" param="mean" :sigma-i="0.7530" class="fig-fill mt-sm" />
 

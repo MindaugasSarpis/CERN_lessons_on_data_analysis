@@ -898,7 +898,7 @@ hideInToc: true
   \text{ever more cores:} \; \frac{1}{1 − f} = 20
 " />
 
-<div class="note-text mt-md">f: the share of the work that splits, read "f". Gene Amdahl, 1967.</div>
+<div class="note-text mt-md">f: the share of the work that splits, read “f”. Gene Amdahl, 1967.</div>
 
 <!--
 **Say:** line by line: f, the share that splits, and 1 − f, the share that does not; the run on several cores as a share of the one-core time; the speed-up is one over it; the round run's numbers through it; and with ever more cores the second term vanishes.
