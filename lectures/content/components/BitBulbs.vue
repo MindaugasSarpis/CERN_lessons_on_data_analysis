@@ -1,6 +1,8 @@
 <!--
   BitBulbs — one byte as eight bulbs, each worth its place value; a click
-  switches a bulb and the number follows. With 16 or 32 bits the row grows by
+  switches a bulb and the number follows; "+1" counts on by one, so the bulbs
+  that are on go out and the next place opens (7 = 0111, 8 = 1000). It is off
+  when every bulb is on. With 16 or 32 bits the row grows by
   whole bytes; a bracket from each byte to the right end of the row carries
   the bits it spans and the count of their patterns.
 
@@ -35,6 +37,7 @@
   Numbers checked (brief P1, 3.2; data2027/p1.json bits.*, text.A, text.a):
     5 = 00000101      65 = 01000001 = hex 41 = A (64 + 1)
     97 = 01100001 = hex 61 = a (64 + 32 + 1)       50 = 00110010 = hex 32 = 2
+    7 + 1 = 8 = 00001000      31 = 00011111 (16 + 8 + 4 + 2 + 1), + 1 = 32 = 00100000
     49 = 00110001 (32 + 16 + 1)    215 = 11010111 = hex D7    255 = 11111111 = hex FF
     0 = NUL, 10 = LF, 32 = SP, 127 = DEL (p01_ascii.json)
     patterns: 2⁸ = 256, 2¹⁶ = 65 536, 2²⁴ = 16 777 216, 2³² = 4 294 967 296
@@ -67,6 +70,10 @@ const isStatic = props.static
 const n = computed(() => state.bits)
 const isOn = (i) => Math.floor(state.value / 2 ** i) % 2 === 1
 function toggle(i) { state.value += isOn(i) ? -(2 ** i) : 2 ** i }
+function pressButton(id) {
+  if (id !== 'plus1') setBits(id)
+  else if (state.value < 2 ** state.bits - 1) state.value += 1
+}
 function setBits(k) {
   state.bits = k
   state.value %= 2 ** k                              // the bulbs that leave are switched off
@@ -151,7 +158,7 @@ function press(pt) {
 // One template for both forms: the demo's frame, or the bulbs and the readout side by side.
 const Shell = (p, { slots }) => (p.static
   ? h('div', { class: 'bb-static' }, [slots.plot?.(), slots.readout?.()])
-  : h(DemoFrame, { class: 'bb', instruction: 'Click a bulb to switch it.' }, slots))
+  : h(DemoFrame, { class: 'bb', instruction: 'Click a bulb to switch it; +1 counts on by one.' }, slots))
 Shell.props = ['static']
 </script>
 
@@ -177,10 +184,10 @@ Shell.props = ['static']
     </template>
     <template #controls>
       <DemoButtons
-        :buttons="[{ id: 8, label: '8 bits' }, { id: 16, label: '16 bits' }, { id: 32, label: '32 bits' }]"
+        :buttons="[{ id: 8, label: '8 bits' }, { id: 16, label: '16 bits' }, { id: 32, label: '32 bits' }, { id: 'plus1', label: '+1', title: 'the next number', disabled: state.value >= 2 ** state.bits - 1 }]"
         :active="state.bits"
         reset
-        @press="setBits"
+        @press="pressButton"
         @reset="state.$reset()"
       />
     </template>

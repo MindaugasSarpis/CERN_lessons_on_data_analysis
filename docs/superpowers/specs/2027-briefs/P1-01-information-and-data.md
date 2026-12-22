@@ -58,6 +58,27 @@ and its lecture page (`lectures/workbook/docs/lectures/lecture_1.md`) hold.
   `viz_p01_doublings_51041.svg` are no longer on a slide; the files and
   their code in `figures/src/p01_figures.py` are kept.
 
+### After the review of the same day
+
+- **Slide numbers.** One slide is new (11), two left the main path and one
+  moved, so the numbers of the list above are again out of date. The main
+  path has 57 slides and 115.0 min: demos 9, 14, 20, 22, 32, 35, 52; Quick
+  checks 15, 18, 36, 50; the machine check 43–44, still from minute 80.0;
+  the answer 55; the recap 56.
+- **Place values are derived** (slide 11, "A New Place When the Patterns Run
+  Out"): counting by tens and by bulbs, a new place opens when the patterns
+  have run out and is worth their number. Slide 12 then writes 31 and 26 by
+  twos. `BitBulbs` has a button "+1" (7 to 8, 31 to 32).
+- **"What an LLM Is Not"** (slide 41) follows "How an Answer About a File Is
+  Made" and names a recorded run in each row. "Not a database" is cut: no
+  run shows it.
+- **ATLAS and CMS** (slide 54) follow "What Goes with the Number 24.7 °C":
+  each number with the two parts of its uncertainty side by side, not
+  joined; the joining rule belongs to P9.
+- **Off the main path:** "`A` and `a` Differ in One Bit" is in For the
+  Curious; the Quick check on the share of calendar days with a row is cut
+  (its numbers are on the lecture page).
+
 ## 1. Header
 
 | | |

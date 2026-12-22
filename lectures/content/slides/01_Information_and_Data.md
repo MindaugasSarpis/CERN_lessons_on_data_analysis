@@ -166,6 +166,30 @@ hideInToc: true
 <!--
 **Say:** the small raised number counts the twos that are multiplied. k is how many bits.
 **If asked:** 2⁰ = 1: no switch, one pattern.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# A New Place When the Patterns Run **Out**
+
+<div class="grid-2 gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p01_new_place_decimal.svg">
+
+<img v-click class="fig fig-fill" src="/figures/viz_p01_new_place_binary.svg">
+
+</div>
+
+<div class="note-text mt-sm">A new place is worth the number of patterns the places before it have.</div>
+
+<!--
+**Say:** left, counting as we always do: one place writes ten numbers, 0 to 9; the next number, 10, needs a second place, and a 1 there is worth ten. Two places write a hundred, 0 to 99; the third is worth a hundred.
+**Ask:** three bulbs write 0 to 7; what does 8 need?
+**Do:** one click: the same with bulbs, the patterns of one, two and three bulbs in counting order. 8 needs a fourth bulb: 1000. It is worth 8 = 2³, the patterns of the three to its right.
 (~2.5 min)
 -->
 
@@ -180,20 +204,21 @@ class: fill
 
 <img class="fig fig-fill" src="/figures/viz_p01_place_values.svg">
 
-<div class="card card-primary pad-compact">
-
-`00000101` = 4 + 1 = 5
-
-`01000001` = 64 + 1 = 65
-
-</div>
+<FormulaSteps steps="
+  31 = 3 \times 10 + 1 \times 1
+  31 = 16 + 8 + 4 + 2 + 1
+  \to 00011111
+  26 = 16 + 8 + 2
+  \to 00011010
+" />
 
 </div>
 
 <div class="note-text mt-sm">A byte: 8 bits, 2⁸ = 256 patterns, the numbers 0 to 255.</div>
 
 <!--
-**Say:** each place is worth twice the place to its right. Add the places whose bulb is on.
+**Say:** eight places, each worth twice the place to its right, up to 2⁷ = 128. To read a byte, add the places whose bulb is on: 4 + 1 = 5, 64 + 1 = 65.
+**Do:** four clicks, the other way round: the 31 days of July by tens and by twos, then the 26 days with a maximum. Take the largest place that fits: 26 − 16 = 10, 10 − 8 = 2, 2 − 2 = 0.
 **Say:** a file's size is counted in bytes: the Vilnius file has 6 119 696. The 16 bits that number its 51 041 rows are two bytes.
 (~2 min)
 -->
@@ -254,8 +279,8 @@ class: demo
 <BitBulbs readouts="binary,decimal" class="fig-fill mt-sm" />
 
 <!--
-**Do:** three presses, each predicted by the room first: click the bulbs 64 and 1 for 65, the room's byte; press "16 bits": 65 536 patterns; press "32 bits": 4 294 967 296. Reset.
-**Say:** sixteen more doublings between the last two counts.
+**Do:** the room predicts each press. Click the bulbs 4, 2 and 1: 7. Press "+1": 8, `00001000`, three bulbs out and the next one on. Click 16, 4, 2 and 1: 31, the days of July, `00011111`. Press "+1": 32, `00100000`. Press "16 bits": 65 536 patterns; press "32 bits": 4 294 967 296. Reset.
+**Say:** a new bulb each time all those to its right are on. Sixteen more doublings between the last two counts.
 (~3 min)
 -->
 
@@ -351,24 +376,6 @@ hideInToc: true
 **Say:** a table agreed in 1963 turns numbers into characters. The character `2` is the number 50, not the number 2.
 **Ask:** which character is the 65 on the board? A.
 (~2 min)
--->
-
----
-hideInToc: true
----
-
-# `A` and `a` Differ in One **Bit**
-
-<BitBulbs static :start="65" readouts="binary,decimal,hex,character" class="mt-md" />
-
-<BitBulbs static :start="97" :accent="32" readouts="binary,decimal,hex,character" class="mt-md" />
-
-<div class="note-text mt-md">The room's byte, read as a character; one more bulb, 32, makes the small letter.</div>
-
-<!--
-**Say:** capital and small letters differ in one bit, the one worth 32: 65 is `A`, 97 is `a`.
-**If asked:** the character `2` is the number 50.
-(~1 min)
 -->
 
 ---
@@ -683,29 +690,6 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Share of Calendar Days That Have a **Row**
-
-<QuickCheck>
-<template #task>
-
-52 831 days, 1881 to 24 August 2025; 51 041 rows. Give the share with a row.
-
-</template>
-<template #answer>
-
-51 041 ÷ 52 831 ≈ 0.97, 97%.
-
-</template>
-</QuickCheck>
-
-<!--
-(~1 min)
--->
-
----
-hideInToc: true
----
-
 # The Mean of Four Days, by **Hand**
 
 <div class="grid-side gap-md mt-sm">
@@ -967,68 +951,45 @@ class: fill
 hideInToc: true
 ---
 
-# What an LLM Is **Not**
+# How an Answer About a File Is **Made**
 
-<div class="grid-2 gap-md mt-md">
+<div class="card card-primary pad-compact table-compact mt-md">
 
-<div class="card card-primary pad-compact">
-
-## **Not a database**
-
-A fact comes out as likely text.
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Not a calculator**
-
-Digits are predicted like words.
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Not reading your file**
-
-Unless the file is given.
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Not the same twice**
-
-Asked again, it may differ.
-
-</div>
+| The tool | It used | Seen in | Ask for |
+|--|--|--|--|
+| answered from memory | none of the file | 1 chat, no file attached | – |
+| read pasted lines | those lines only | not tried | the rows read |
+| ran code | the whole file | 6 chats, the file attached | the code |
 
 </div>
 
 <!--
-**Say:** a wrong answer comes in the same fluent style as a right one; the style says nothing about the truth.
-(~2 min)
+**Say:** which of the three happened is the first thing to find out. On 21 December 2026 a chat assistant was tried in six new chats, this file attached: all six ran code on the whole file. On 22 December one chat was asked about two other temperature records with no file: it answered from memory. Pasted lines were not tried.
+(~1.5 min)
 -->
 
 ---
 hideInToc: true
 ---
 
-# How an Answer About a File Is **Made**
+# What an LLM Is **Not**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| The tool | It used | Ask for |
-|--|--|--|
-| answered from memory | none of the file | – |
-| read pasted lines | those lines only | the rows read |
-| ran code | the whole file | the code |
+| It is not | What a run showed |
+|--|--|
+| a reader of your file | no file attached: an answer from memory, no code |
+| a calculator | Python computed the mean, in six chats of six |
+| the same twice | one question, three chats: 42 439, 42 661 and 42 717 maxima used |
+| its own check | “none of the recorded values carries a quality flag”, read from the wrong place |
 
 </div>
 
 <!--
-**Say:** the same chat window can do any of the three. On 21 December 2026 one chat assistant was tried in six new chats, the file attached: all six ran code on the whole file. Which of the three happened is the first thing to find out.
-(~1.5 min)
+**Say:** each row is a run of 21 or 22 December 2026, not a rule about every model. First: asked how much two published temperature records differ in 2024, with no file attached, one chat gave numbers from memory, ran no code and said so. Second: the six chats with this file attached; the arithmetic was Python's.
+**Say:** third: "Plot the distribution of the daily maximum temperature", this file, three new chats: one left out every flagged value, one used rules of its own, one left out only the two values with an X. Fourth: one chat read the first flag, which is empty for every maximum, instead of the second.
+**Say:** a wrong answer comes in the same fluent style as a right one.
+(~2 min)
 -->
 
 ---
@@ -1138,40 +1099,6 @@ hideInToc: true
 
 <!--
 **Say:** `AI_USE.md` is read for its checks, not for how little the tool was used. A result its author cannot explain does not count. Free tools are enough; a key or a password is never committed.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# ATLAS and CMS Measure One Mass **Independently**
-
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-balanced">
-
-## **ATLAS, July 2012**
-
-126.0 GeV
-
-</div>
-
-<div class="card card-primary pad-balanced">
-
-## **CMS, July 2012**
-
-125.3 GeV
-
-</div>
-
-</div>
-
-<div class="note-text mt-md">Two detectors, two teams, two sets of code, one collider: the mass of the Higgs boson.</div>
-
-<!--
-**Say:** the machine check at the scale of two collaborations of about 2900 authors each: a second answer, made without looking at the first. Both papers were submitted on 31 July 2012.
-**If asked:** the papers give 126.0 ± 0.4 ± 0.4 GeV (ATLAS, Phys. Lett. B 716 (2012) 1–29) and 125.3 ± 0.4 ± 0.5 GeV (CMS, Phys. Lett. B 716 (2012) 30–61). GeV is the unit of mass used for particles.
 (~2 min)
 -->
 
@@ -1404,6 +1331,25 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: fill
+---
+
+# ATLAS and CMS Measure One Mass **Independently**
+
+<img class="fig fig-fill" src="/figures/viz_p01_two_masses.svg">
+
+<div class="note-text">July 2012. A bar: the mass minus and plus that part. GeV: the unit of mass used for particles.</div>
+
+<!--
+**Say:** two results, each a number and how far off it could be. Two detectors, two teams of about 2900 authors each, two sets of code at one collider: a second answer, made without looking at the first.
+**Say:** each paper names two parts. One comes from how many collisions were counted, and more data make it smaller; the other from the method, such as the detector's energy scale. They stand side by side, as printed: nothing is added up.
+**Ask:** 0.7 GeV apart: do the two disagree? The gap is about the size of the parts, so these numbers do not show a disagreement. A bar is not a wall: the true mass may lie outside it.
+**If asked:** ATLAS 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV, Phys. Lett. B 716 (2012) 1–29; CMS 125.3 ± 0.4 (stat.) ± 0.5 (syst.) GeV, Phys. Lett. B 716 (2012) 30–61; both submitted on 31 July 2012. In 2015 the two together gave 125.09 ± 0.21 ± 0.11 GeV (Phys. Rev. Lett. 114, 191803), 0.9 below the ATLAS number of 2012: outside both of its bars.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
 ---
 
 # July 2025: 24.7 °C from 26 Days, and How It Was **Made**
@@ -1468,6 +1414,18 @@ hideInToc: true
 # For the **Curious**
 
 Derivations and second examples, for after the lecture.
+
+---
+hideInToc: true
+---
+
+# `A` and `a` Differ in One **Bit**
+
+<BitBulbs static :start="65" readouts="binary,decimal,hex,character" class="mt-md" />
+
+<BitBulbs static :start="97" :accent="32" readouts="binary,decimal,hex,character" class="mt-md" />
+
+<div class="note-text mt-md">The room's byte, read as a character; one more bulb, 32, makes the small letter.</div>
 
 ---
 hideInToc: true
