@@ -5,7 +5,7 @@ Reads ff2026/projects.yml (the curated text of every project, its figure and
 its run mode) and the student repository at the commit pinned there, and
 writes, under --out (default dist/ff2026):
 
-  index.html                 every project, by run mode; open pull requests last
+  index.html                 every project, by run mode; folders without a project last
   <slug>/index.html          one page per project (slug = folder, lower case, '-')
   img/<Folder>.jpg           its figure, from the pinned commit
   web/<Folder>/              a project that is a web page: its files, as committed
@@ -16,7 +16,8 @@ writes, under --out (default dist/ff2026):
 
 Rules the build enforces (the owner, 15 Dec 2026):
   - only the pinned commit is read, and it must be on the student repo's main:
-    nothing from an unmerged pull request is published;
+    nothing from an unmerged pull request is published (the course finished on
+    22 Dec 2026 with no pull request open: the page shows its final state);
   - a project marked `figure: null` publishes no figure (Letizia Puddu's, until
     the owner decides);
   - a project's files in lab/ and web/ stay under 20 MB.
@@ -56,10 +57,9 @@ MODES = {
     "live": ("Runs in the browser", "The analysis runs in this browser (Pyodide); nothing is installed."),
     "web": ("Web page", "The project is a web page; it is hosted here as committed."),
     "results": ("Results", "Figures and results only."),
-    "pr": ("Pull request open", "Not merged yet; nothing from it is published here."),
-    "progress": ("In progress", "The folder on main holds no project yet."),
+    "listed": ("Listed", "A folder in the repository without a project to show here."),
 }
-ORDER = ["live", "web", "results", "pr", "progress"]
+ORDER = ["live", "web", "results", "listed"]
 STLITE = "1.14.0"   # @stlite/browser on jsDelivr (0.86 fails on newer Streamlit calls, e.g. plotly_chart(width=...))
 
 
@@ -178,8 +178,8 @@ def foot(cfg: dict, base_url: str, depth: int) -> str:
     return f"""<footer class="foot">
   <p>Code, data and figures: the students' repository
   <a href="https://github.com/{esc(cfg['repo'])}/tree/{c}">{esc(cfg['repo'])}</a> at commit
-  <a href="https://github.com/{esc(cfg['repo'])}/commit/{c}"><code>{c[:7]}</code></a> ({esc(cfg['as_of'])}).
-  Pull requests open on that day are listed, not published.</p>
+  <a href="https://github.com/{esc(cfg['repo'])}/commit/{c}"><code>{c[:7]}</code></a> ({esc(cfg['as_of'])}),
+  the final state of the autumn 2026 course.</p>
   <p><a href="{base_url}/">Course page</a> · <a href="{'../' * depth}">All projects</a></p>
 </footer>
 </main>
@@ -204,18 +204,11 @@ def run_href(p: dict, depth: int) -> str | None:
 def card(p: dict, cfg: dict, has_img: bool) -> str:
     m = mode_of(p)
     label = MODES[m][0]
-    if m == "pr":
-        pr = p["pr"]
-        return f"""<a class="card card-primary pad-tight pcard" href="https://github.com/{esc(cfg['repo'])}/pull/{pr}">
-  <p class="kicker">{esc(p['name'])}</p>
-  <h3>Pull request #{pr}</h3>
-  <p class="meta"><span class="badge pr">Open, not merged</span></p>
-</a>"""
-    if m == "progress":
+    if m == "listed":
         return f"""<a class="card card-primary pad-tight pcard" href="https://github.com/{esc(cfg['repo'])}/tree/{cfg['commit']}/{esc(p['folder'])}">
   <p class="kicker">{esc(p['name'])}</p>
   <h3><code>{esc(p['folder'])}/</code></h3>
-  <p class="meta"><span class="badge">In progress</span></p>
+  <p class="q">{esc(p['note'])}</p>
 </a>"""
     img = (f'<img src="img/{esc(p["folder"])}.jpg" alt="" loading="lazy" width="{p["_img"][0]}" height="{p["_img"][1]}">'
            if has_img else '<div class="noimg" aria-hidden="true"></div>')
@@ -236,10 +229,9 @@ def index_page(cfg: dict, projects: list[dict], base_url: str) -> str:
         "live": ("Runs in the browser", "Each notebook calls the student's own code on their committed data, or on open data fetched from its public address, inside this browser (Pyodide). A first run loads Python and the packages it needs."),
         "web": ("Web pages", "Projects whose result is a web page or app, hosted as committed."),
         "results": ("Results", "Projects that cannot run in a browser (each page says why): their figures and results."),
-        "pr": ("Pull requests not merged yet", "Listed with a link to the pull request; nothing from them is published here until they are merged."),
-        "progress": ("In progress", "Folders on the main branch with no project in them yet."),
+        "listed": ("Other folders", "Folders in the repository without a project to show here; each card says what the folder holds."),
     }
-    n_main = sum(1 for p in projects if mode_of(p) not in ("pr", "progress"))
+    n_main = sum(1 for p in projects if mode_of(p) != "listed")
     sections = []
     for m in ORDER:
         if not by[m]:
@@ -256,8 +248,9 @@ def index_page(cfg: dict, projects: list[dict], base_url: str) -> str:
     return head("Student projects, autumn 2026 · Best Research and Data Analysis Practices from CERN", 0, base_url) + f"""<header class="hero">
   <p class="kicker">Best Research and Data Analysis Practices from CERN · Autumn 2026</p>
   <h1 class="title">Student projects</h1>
-  <p class="sub">{n_main} projects on the repository's main branch, {len(by['pr'])} more in open pull requests, {len(by['progress'])} in progress.
-  Commit <a href="https://github.com/{esc(cfg['repo'])}/commit/{cfg['commit']}"><code>{cfg['commit'][:7]}</code></a>, {esc(cfg['as_of'])}.</p>
+  <p class="sub">The autumn 2026 course is finished. {n_main} projects: {len(by['live'])} run in the browser, {len(by['web'])} are web pages,
+  {len(by['results'])} show their results only; {len(by['listed'])} more folders are listed by name.
+  The students' repository at commit <a href="https://github.com/{esc(cfg['repo'])}/commit/{cfg['commit']}"><code>{cfg['commit'][:7]}</code></a>, {esc(cfg['as_of'])}.</p>
 </header>
 {''.join(sections)}
 """ + foot(cfg, base_url, 0)
@@ -279,10 +272,14 @@ def project_page(cfg: dict, p: dict, base_url: str) -> str:
   <p><a class="button" href="{href}">Open the notebook &#8594;</a> <span class="dim">{esc(p.get('load_note') or 'First load: Python and its packages, about 10–30 s.')}</span></p>
 </div>"""
     elif m == "web":
+        # web.pages: a project with several pages lists each (entry: the button's page)
+        pages = "".join(f'<li><a href="../web/{esc(p["folder"])}/{esc(pg["file"])}">{esc(pg["label"])}</a></li>'
+                        for pg in p["web"].get("pages", []))
+        pages = f'<ul class="pages">{pages}</ul>\n  ' if pages else ""
         run = f"""<div class="card card-primary pad-tight run">
   <h2>Open it</h2>
   <p>{esc(p['web'].get('note') or MODES['web'][1])}</p>
-  <p><a class="button" href="{href}">Open the page &#8594;</a></p>
+  {pages}<p><a class="button" href="{href}">Open the page &#8594;</a></p>
 </div>"""
     else:
         run = f"""<div class="card card-primary pad-tight run">
@@ -293,10 +290,6 @@ def project_page(cfg: dict, p: dict, base_url: str) -> str:
     if p.get("also_web"):
         w = p["also_web"]
         extra = f'<p><a href="../web/{esc(p["folder"])}/{esc(w.get("entry", "index.html"))}">{esc(w.get("label", "The project's web page"))} &#8594;</a></p>'
-    pr_note = ""
-    if p.get("pr"):
-        pr_note = (f'<p class="dim">Pull request <a href="https://github.com/{esc(repo)}/pull/{p["pr"]}">#{p["pr"]}</a> '
-                   f'({esc(p.get("pr_title") or "")}) was open on {esc(cfg["as_of"])}; this page shows the main branch only.</p>')
     tags = "".join(f"<li>{esc(t)}</li>" for t in p.get("tags", []))
     licence = f" Licence: {esc(p['data_licence'])}." if p.get("data_licence") else ""
     return head(f"{p['title']} · {p['name']} · Student projects 2026", 1, base_url) + f"""<header class="phead">
@@ -324,7 +317,6 @@ def project_page(cfg: dict, p: dict, base_url: str) -> str:
   <p>Project, code and figure: <strong>{esc(p['name'])}</strong>. Folder at the pinned commit:
   <a href="{folder_url}"><code>{esc(p['folder'])}/</code></a>.</p>
   {extra}
-  {pr_note}
 </section>
 """ + foot(cfg, base_url, 1)
 
@@ -403,6 +395,12 @@ def build_web(p: dict, src: Path, out: Path) -> int:
     else:
         shutil.copytree(src / w["path"], dst, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns(*w.get("skip", ["*.mp4", "*.mov", "*.pdf"])))
+        entry = w.get("entry", "index.html")
+        if entry != "index.html" and not (dst / "index.html").exists():
+            # the folder's own address opens the entry page too
+            (dst / "index.html").write_text(
+                f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={esc(entry)}">'
+                f'<link rel="canonical" href="{esc(entry)}"><a href="{esc(entry)}">{esc(entry)}</a>\n', encoding="utf-8")
     return tree_bytes(dst)
 
 
@@ -417,6 +415,7 @@ def build_lab(cfg: dict, projects: list[dict], students: Path, out: Path, sizes:
             if not nb.exists():
                 sys.exit(f"build-ff2026: {p['folder']} is `live` but {nb.relative_to(ROOT)} is missing")
             subs = {"commit": cfg["commit"][:7], "folder_url": f"https://github.com/{cfg['repo']}/tree/{cfg['commit']}/{p['folder']}",
+                    "raw_url": f"https://raw.githubusercontent.com/{cfg['repo']}/{cfg['commit']}/{p['folder']}",
                     "page": f"../../{slug(p['folder'])}/"}
             (content / f"{p['folder']}.ipynb").write_text(percent_to_ipynb(nb.read_text(encoding="utf-8"), subs), encoding="utf-8")
             copy_filtered(students / p["folder"], content / p["folder"], LAB_SKIP + p.get("lab_skip", []), p.get("lab_keep", []))
@@ -506,16 +505,12 @@ def main() -> None:
         if m not in MODES:
             sys.exit(f"build-ff2026: {f}: run mode {m!r} is not one of {list(MODES)}")
         on_main = (students / f).is_dir()
-        if m == "pr":
-            if not p.get("pr"):
-                sys.exit(f"build-ff2026: {f}: run: pr needs a pr number")
-            continue
-        if m == "progress":
-            if not on_main:
-                sys.exit(f"build-ff2026: {f}: run: progress, but the folder is not on main")
-            continue
         if not on_main:
-            sys.exit(f"build-ff2026: {f} is not on main at {cfg['commit'][:7]}; mark it `run: pr` with its pull request")
+            sys.exit(f"build-ff2026: {f} is not on main at {cfg['commit'][:7]}")
+        if m == "listed":
+            if not p.get("note"):
+                sys.exit(f"build-ff2026: {f}: run: listed needs a `note` (what the folder holds)")
+            continue
         for k in ("name", "title", "question", "result", "data"):
             if not p.get(k):
                 sys.exit(f"build-ff2026: {f}: `{k}` is empty")
@@ -538,6 +533,11 @@ def main() -> None:
         d.mkdir()
         (d / "index.html").write_text(project_page(cfg, p, base_url), encoding="utf-8")
 
+    if not a.only:
+        # every student folder at the pinned commit is on the page (the final state lists them all)
+        missing = sorted(d.name for d in students.iterdir() if d.is_dir() and not d.name.startswith(".") and d.name not in seen)
+        if missing:
+            sys.exit(f"build-ff2026: folders on main at {cfg['commit'][:7]} with no entry in projects.yml: {', '.join(missing)}")
     (out / "index.html").write_text(index_page(cfg, projects, base_url), encoding="utf-8")
     if not a.no_lab:
         build_lab(cfg, projects, students, out, sizes)

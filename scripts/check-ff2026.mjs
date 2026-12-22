@@ -36,7 +36,8 @@ const server = createServer(async (req, res) => {
   if (!p.startsWith('/ff2026/')) { res.writeHead(404); return res.end(); }
   let f = join(SITE, p.slice(8));
   try { if ((await stat(f)).isDirectory()) f = join(f, 'index.html');
-    res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' }); res.end(await readFile(f)); }
+    const body = await readFile(f);   // read first: a missing file must give a 404, not a second writeHead
+    res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' }); res.end(body); }
   catch { res.writeHead(404); res.end(); }
 });
 await new Promise((r) => server.listen(0, r));
@@ -47,7 +48,12 @@ const pages = ['/ff2026/'];
 for (const d of await readdir(SITE, { withFileTypes: true })) {
   if (d.isDirectory() && existsSync(join(SITE, d.name, 'index.html')) && !['lab', 'web', 'img', 'fonts'].includes(d.name)) pages.push(`/ff2026/${d.name}/`);
 }
-const webs = existsSync(join(SITE, 'web')) ? (await readdir(join(SITE, 'web'))).map((w) => `/ff2026/web/${w}/`) : [];
+// each web project's folder, and every other page at its top level (a project with several pages)
+const webs = [];
+for (const w of existsSync(join(SITE, 'web')) ? await readdir(join(SITE, 'web')) : []) {
+  webs.push(`/ff2026/web/${w}/`);
+  for (const f of await readdir(join(SITE, 'web', w))) if (f.endsWith('.html') && f !== 'index.html') webs.push(`/ff2026/web/${w}/${f}`);
+}
 const hasLab = existsSync(join(SITE, 'lab', 'index.html'));
 
 // projects.yml: figure: null must publish no figure (a line-based read; the build validated the file)
@@ -111,7 +117,10 @@ for (const url of webs) {
   if (APPS && await page.$('#root')) {
     const t0 = Date.now();
     const ok = await page.waitForFunction(() => document.querySelector('[data-testid="stAppViewContainer"], [data-testid="stApp"]')
-      && !document.querySelector('[data-testid="stStatusWidget"], .stSpinner') && document.body.innerText.length > 200, null, { timeout: 180000, polling: 1000 })
+      && !document.querySelector('[data-testid="stStatusWidget"], .stSpinner')
+      // stlite's loading skeleton gone, Streamlit's menu drawn (a page text-length test failed apps whose
+      // start page is short, e.g. a title and an upload box)
+      && !document.querySelector('[data-testid="stAppSkeleton"]') && document.querySelector('[data-testid="stMainMenu"]'), null, { timeout: 180000, polling: 1000 })
       .then(() => true).catch(() => false);
     await page.waitForTimeout(3000);
     const exc = await page.$$eval('[data-testid="stException"]', (els) => els.map((e) => e.innerText.split('\n')[0]));
@@ -120,7 +129,7 @@ for (const url of webs) {
     console.log(`  ${url}: app ${ok ? `ready in ${((Date.now() - t0) / 1000).toFixed(1)} s` : 'not ready'}`);
   }
   for (const e of errs) fail.push(`${url}: script error ${e}`);
-  if (SHOTS) await page.screenshot({ path: join(SHOTS, `web-${url.split('/')[3]}.png`) });
+  if (SHOTS) await page.screenshot({ path: join(SHOTS, `web-${url.split('/').slice(3).filter(Boolean).join('_').replace(/\.html$/, '')}.png`) });
   await page.close();
 }
 // lab/: with the Pyodide CDN blocked, a notebook page must say that Python could not be loaded

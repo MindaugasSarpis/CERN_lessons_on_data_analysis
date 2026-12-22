@@ -16,15 +16,18 @@
 #   run           live     a notebook (ff2026/notebooks/<folder>.py) runs the student's
 #                          code in the browser (JupyterLite, Pyodide)
 #                 web      the project is a web page, hosted from web.path (or stlite)
+#                          web.entry: its page (default index.html; another name gets an index.html that opens it)
+#                          web.pages: [{file, label}] a project with several pages: each listed under the note
 #                 results  figures and results only; `reason` says why
-#                 pr       not on main: listed with its pull request only
-#                 progress on main, but no project in the folder yet: listed by name
+#                 listed   a folder without a project to show: its name and `note`, one neutral line on what the folder holds
 #   params        (live) what the notebook lets you change
 #   also_web      (any) a web page the project also ships
-#   pr, pr_title  an open pull request (status on `as_of`)
+#
+# The course finished on 22 December 2026 with every pull request merged or closed;
+# the decisions on the open items of 15 December are in ff2026/README.md.
 repo: MindaugasSarpis/2026_FF_Student_Projects
-commit: 3f650d3300cd6116ff3fac1e6c5dd51de98f6fb7
-as_of: 15 December 2026
+commit: 9f30f0fd4722ca3894eec2e3bfea7844905ac088
+as_of: 22 December 2026  # the course's last day: the final state of the page
 
 projects:
 
@@ -41,8 +44,25 @@ projects:
     - binomial standard errors
     - sensitivity analysis
     figure: null
-    run: live
-    params: whether foreign imposition and foreign removal count as irregular
+    run: results
+    reason: 'His code runs on Archigos 4.1, which states no licence, so the data set is not copied onto this site; its own site, ksgleditsch.com, serves it over plain http, which a page here cannot read. His results and figures are in his folder.'
+
+  - folder: Aidas_Krisciunas
+    name: Aidas Kriščiūnas
+    title: Heterogeneity in hours worked (Structure of Earnings Survey 2018, Lithuania)
+    question: Beyond wages, is there heterogeneity in the hours Lithuanian employees work, between people and between workplaces?
+    data: 2018 Structure of Earnings Survey (SES) microdata for Lithuania, collected by Statistics Lithuania (43 164 employees in 4 446 local units); the extract is course material, not published and not in the repository; the folder holds the variable dictionary and his results
+    data_licence: not published; the extract is course material with no public download link (the student's README)
+    result: Weighted, mean paid hours were 38.3 a week, 39 % of employees worked exactly 183 hours in October and 16.6 % worked part-time; women worked 2.03 hours a week fewer than men (3.9 at the 25th percentile, none at the median), and part-time work accounts for 1.93 of those 2.03 hours; about 45 % of the variance in hours lies between local units, and hours are hardly correlated with hourly wages (−0.01 overall, −0.10 within local units).
+    tags:
+    - Polars
+    - regression with fixed effects
+    - Oaxaca decomposition
+    - survey weights
+    - Typst
+    figure: results/figures/hours_distribution.png
+    run: results
+    reason: The survey microdata are course material with no public download and are not in the repository, so his pipeline cannot run without them; his results, figures, report and slides are in his folder.
 
   - folder: Aiste_Jonaityte
     name: Aiste Jonaityte
@@ -94,6 +114,42 @@ projects:
     figure: results/success_rate_by_level.png
     run: results
     reason: The movie data comes from the TMDB API with a personal key, and TMDB's terms do not allow republishing it, so neither the map nor the notebook can run here.
+
+  - folder: Ausrine_Zvirblyte
+    name: Ausrine Zvirblyte
+    title: Phylogenetic QC pipeline for protein sequences and their AlphaFold3 structures
+    question: How can protein sequences and their predicted structures be aligned, turned into phylogenetic trees and quality-checked in one Snakemake pipeline?
+    data: Nine haemagglutinin proteins (HA and HEF) of influenza A, B, C and D viruses from NCBI (accessions in the file names), 44 related sequences for the AlphaFold3 alignment, some assembled by her, and the AlphaFold3 structures she predicted on AlphaFold Server, committed as data/structures.zip
+    data_licence: NCBI sequences, no licence statement found (the student's README); the AlphaFold3 structures and the pLDDT values above are subject to the AlphaFold Server Output Terms of Use (alphafoldserver.com/output-terms), non-commercial use only
+    result: The nine sequences align to 725 columns with 28.46 % pairwise identity and 4.28 % identical sites; the best AlphaFold3 model of each protein has a mean Cα pLDDT between 78.02 (influenza C HEF) and 87.08 (influenza A H9N2), none below 70.
+    tags:
+    - Snakemake
+    - AlphaFold3
+    - MAFFT
+    - IQ-TREE
+    - FoldMason
+    figure: examples/aa_tree.png
+    figure_caption: 'Her tree of the nine amino acid sequences (NCBI).'
+    run: results
+    reason: The pipeline runs MAFFT, IQ-TREE and FoldMason, native programs that Snakemake installs with conda and that do not run in a browser, and its structures come from AlphaFold Server, where each prediction is submitted by hand.
+
+  - folder: Deividas_Norvaisa
+    name: Deividas Norvaiša
+    title: Does the Prime Minister answer the question?
+    question: What share of the UK Prime Minister's answers at Prime Minister's Questions are not direct answers, and which Prime Minister answers least directly?
+    data: Prime Minister's Questions from 22 May 1979 to 14 December 2016 (Hansard, in Cornell ConvoKit's parliament-corpus, a 370 MB download), each answer rated by a RoBERTa model fine-tuned on the QEvasion data set (edizfer/clarity_v2 on Hugging Face); the corpus and the model are downloaded by his scripts, his result tables are committed
+    data_licence: Hansard, UK Parliament, Open Parliament Licence v3.0; QEvasion CC BY-NC-ND 4.0
+    result: Of 20 111 rated answers in 1 605 sittings, 90 % of Brown's were not direct, 87 % of May's (11 sittings in 2016), 85 % of Cameron's, 79 % of Thatcher's, 78 % of Blair's and 76 % of Major's; the opposition got fewer direct answers than the Prime Minister's own party (87 % against 76 %, odds ratio 2.3) under all six. On 107 answers rated by 7 people, the model agreed with a person (Cohen's κ 0.37) at least as well as two people agreed with each other (0.26).
+    tags:
+    - RoBERTa
+    - text classification
+    - Hugging Face
+    - pre-registration
+    - bootstrap intervals
+    figure: results/pmqs.png
+    figure_caption: 'Share of answers rated not direct (NUSISNEKA, %) for each Prime Minister, for questions from the opposition and from the Prime Minister''s own party, and by year.'
+    run: results
+    reason: The analysis needs his 500 MB language model and the ConvoKit corpus, 3.1 GB unpacked, which is more than a browser can download and run; his result tables and figures are in his folder (file names and labels in Lithuanian; the README is in Lithuanian and English).
 
   - folder: Denis_Goldobin
     name: Denis Goldobin
@@ -158,7 +214,7 @@ projects:
     name: Eglė Indičianskytė
     title: Most Challenging Sightseeing Walks in Vilnius
     question: How physically demanding is a sightseeing walk in Vilnius, and which route between the well-known sights is the hardest?
-    data: Ten walking routes drawn with the student's own Streamlit route tool and exported as GeoJSON, with elevation profiles from the Open-Meteo Elevation API (fallback OpenTopoData SRTM 30 m)
+    data: Ten walking routes drawn with the student's own Streamlit route tool (the tool is not hosted here) and exported as GeoJSON, with elevation profiles from the Open-Meteo Elevation API (fallback OpenTopoData SRTM 30 m)
     data_licence: own routes, committed in the folder (no licence stated)
     result: Vingis Park Loop ranks hardest (challenge score 68.9, 5.3 km with 96 m of climb), just ahead of Hill to Hill (66.6); the score follows total climb closely (Spearman ρ = 0.98) and distance hardly at all (ρ = 0.14).
     tags:
@@ -170,6 +226,26 @@ projects:
     figure: results/top_routes.png
     run: live
     params: the weight of descent and the routes left out
+
+  - folder: Eimantas_Siaulys
+    name: Eimantas Šiaulys
+    title: To VU Saulėtekis by public transport
+    question: How many minutes does it take by bus and trolleybus to reach the VU Faculty of Physics for a 9:00 lecture, from anywhere in Vilnius and from the VU dormitories, and when must one leave?
+    data: The Vilnius public transport timetable in GTFS format (stops.lt), downloaded 6 December 2026 and committed in the folder with its SHA-256, week of 7–11 December 2026; publisher JUDU (SĮ „Susisiekimo paslaugos“), judu.lt
+    data_licence: JUDU's own terms of use (Duomenų naudojimo sąlygos, 2017); publishing and processing allowed with the source named
+    result: The median stop in the city needs 51 min to reach the faculty by 9:00 and 12 % of stops are within 30 min; from the dormitories one must leave between 08:14 (M. K. Čiurlionio g. 1) and 08:52 (Saulėtekio al. 4), and the 9:00 commute is the same Monday to Friday.
+    tags:
+    - GTFS
+    - Connection Scan Algorithm
+    - pandas
+    - sensitivity analysis
+    - pytest
+    figure: results/figures/fig1_map_travel_time.png
+    run: live
+    params: the lecture start, the walking speed and the minimum time to change vehicles
+    lab_keep:
+    - data/raw/gtfs_vilnius_live.zip
+    load_note: 'First load: Python and its packages, about 10–30 s; the run then takes about half a minute.'
 
   - folder: Ervinas_Trusilo
     name: Ervinas Trusilo
@@ -189,29 +265,65 @@ projects:
     lab_skip:
     - '*.svg'
     - processed
-    pr: 81
-    pr_title: 'Ervinas Trusilo: project video and small fixes'
+
+  - folder: Evelina_Koval
+    name: Evelina Koval
+    title: Primate COX1 DNA sequence analysis
+    question: Can the evolutionary relationships of eight primate species be read from the DNA sequence of one mitochondrial gene, COX1?
+    data: One COX1 sequence for each of eight primate species from NCBI GenBank (accessions in her README), committed as FASTA files with their alignment, made on the MAFFT online server
+    data_licence: NCBI places no restrictions on the use or distribution of GenBank data
+    result: The two chimpanzees are closest (p-distance 0.0389, 3.9 % of the sites differ) and the ring-tailed lemur and the hamadryas baboon farthest apart (0.2263); her UPGMA tree joins the chimpanzees, then human, gorilla and orangutan, puts the macaque and the baboon together and the lemur farthest out, broadly as established primate systematics does.
+    tags:
+    - GenBank
+    - sequence alignment
+    - Kimura 2-parameter distance
+    - UPGMA tree
+    - SciPy
+    figure: results/figures/upgma_tree.png
+    run: live
+    params: the species left out of the distances and the tree
 
   - folder: Ferdinand_Frey
     name: Ferdinand Frey
     title: Same train, different price
     question: If you buy a ticket for the same European train from different sellers, how much does the price differ, which seller is usually the cheapest, and does that depend on how early you book?
-    data: 42 463 prices from 10 737 searches of 99 routes on 17 booking websites, 13 October – 1 November 2026, collected daily by his Selenium scripts from the sellers' public search pages (2nd class, one adult), with ECB euro reference rates
+    data: 181 030 prices from 36 365 searches of 304 routes on up to 24 booking websites, 13 October – 6 December 2026, collected daily by his Selenium scripts from the sellers' public search pages (2nd class, one adult), with ECB euro reference rates
     data_licence: CC BY 4.0 (the full dataset on Zenodo, 10.5281/zenodo.23669337)
-    result: Of 6 086 trains offered by at least two websites, 90 % had different prices (median gap €14.00, largest €243); the railway of the start or destination country was the cheapest or tied for 68 % of its prices, the reseller Omio for 5 %.
+    result: Of 26 202 trains offered by at least two websites, 94 % had different prices (median gap €10.98, largest €289); the railways of the start or destination country were the cheapest or tied for 74 % of their offers, other railways for 56–61 % and the reseller Omio for 3 %.
     tags:
     - web scraping
     - Selenium
     - price comparison
     - matplotlib
     figure: grafiken/gleicher_zug_anderer_preis.png
+    figure_caption: 'His summary figure leaves out the prices his checks flag as suspect and counts a difference from 0.5 %: 24 159 trains, 93 % of them priced differently.'
     run: live
     params: the matching tolerance for trains that share a number and the factor from which a price pair is flagged
     lab_skip:
     - vergleich.csv
     - billigste_fahrt.csv
-    pr: 88
-    pr_title: 'Ferdinand_Frey: data up to 6 December 2026, current scrapers, figures updated'
+    - preise.csv
+    load_note: 'First load: Python and its packages, about 10–30 s; the notebook then downloads his 24 MB price file from GitHub and matches the trains.'
+
+  - folder: Gytis_Alcauskas
+    name: Gytis Alcauskas
+    title: Planet Sim
+    question: How accurately can a simulation of the Sun and eight planets with Newton's law of gravity alone reproduce the Solar System, and which numerical method can be trusted?
+    data: JPL's approximate Keplerian elements of the planets (Standish, valid 1800–2050) at 1 January 2026, with JPL's DE405 masses and NASA fact-sheet periods, committed in the folder
+    data_licence: published by NASA/JPL; no licence statement in the student's folder
+    result: With Yoshida's fourth-order integrator and half-day steps, the periods of Mercury to Mars match NASA's within 0.003 % and Kepler's third law comes out as P ∝ a^1.4992 (R² = 0.99999994); over 100 years the energy error stays below 5.7 × 10⁻⁷, against 2.7 × 10⁻⁵ for RK4 and 19 % for Euler.
+    tags:
+    - N-body simulation
+    - symplectic integrators
+    - NumPy
+    - pytest
+    - JavaScript
+    figure: results/figures/report_figure.png
+    run: web
+    web:
+      path: website
+      entry: index.html
+      note: 'His web page, hosted as committed: the planets move under gravity integrated live in this browser (the integrator, the time step and Jupiter''s mass can be changed), beside the charts of his pipeline''s results (website/simulation_data.js). It loads its fonts from Google Fonts. The Python pipeline itself (python run_all.py: five steps and 31 tests) runs on a computer and is not run here.'
 
   - folder: Ignas_Derzanauskas
     name: Ignas Tumas Derzanauskas
@@ -259,7 +371,52 @@ projects:
       - results/*.json
       requirements:
       - plotly
-      note: 'His Streamlit dashboard, running in this browser (stlite, Pyodide) on the result tables in his folder: punctuality, bunching, speed and the data''s quality. The first load takes about half a minute. Its tab Live now cannot work here: stops.lt does not let a web page from another site read its feed, so the tab shows an error; his hosted dashboard, vilnius-transport.streamlit.app, has it.'
+      note: 'His Streamlit dashboard, running in this browser (stlite, Pyodide) on the result tables in his folder: punctuality, bunching, speed and the data''s quality. The first load takes about half a minute. Its tab Live now works only when the dashboard runs on a computer: stops.lt does not let a web page from another site read its feed, so here the tab shows an error.'
+
+  - folder: Jokubas_Kristapavicius
+    name: Jokubas Kristapavicius
+    title: Statistical comparison of mediums of visual art
+    question: Are the colours of his digital photographs, film photographs and collages made close in time more alike than they would be in a random order?
+    data: His own digital photographs, film photographs and collages; the originals are not published (privacy), the folder holds a processed table of each image's EXIF data and three dominant colours (Data/Processed/processed_image_data.pkl) and three example images
+    data_licence: his own work; no licence statement found (the student's README)
+    result: Matching each film photograph with the digital photographs of the 10 days before it, the mean colour distance ΔE was 23.38 ± 0.48 against 27.0 ± 2.1 for 1 000 shuffled orders, and the palette spread difference 4.55 ± 0.17 against 5.4 ± 0.6; he reads this as a time relationship between film and digital photographs, and finds none for the colour distance of collages (collage against film 20.35 ± 0.75, shuffled 23.5 ± 3.4).
+    tags:
+    - k-means dominant colours
+    - CIELAB ΔE
+    - Monte Carlo shuffling
+    - pandas merge_asof
+    - t-SNE
+    figure: Results/Plots/Monte_Carlo_Film_vs_Digital_tolerance_10_days.png
+    run: results
+    reason: The colour extraction needs his photographs, which are private and not in the repository; the comparison reads a pandas pickle, which runs code when it is opened, so this page does not load it.
+
+  - folder: Jokubas_Zelenkaitis
+    name: Jokubas Zelenkaitis
+    title: Can we see a U.S. recession coming?
+    question: What do the latest U.S. releases on growth, jobs, inflation and interest rates, and the published recession-risk models, say about a U.S. recession in the next 12 months?
+    data: Official U.S. releases up to 14 December 2026 (BEA, BLS, U.S. Treasury, Federal Reserve, Census Bureau, the Cleveland and New York Fed models), long-run FRED series and the Statsmodels U.S. macro sample 1959–2009, all committed in the folder with their sources in data/SOURCES.md
+    data_licence: public statistics of U.S. government agencies and the Federal Reserve, downloaded without an API key; FRED's terms of use apply to its downloads
+    result: A recession is not the base case for the next 12 months; the Cleveland Fed model gives 13.2 % and the New York Fed model 15.7 %, with GDP growing 4.3 % (annualised) in 2026 Q3 and unemployment at 4.0 %; a logistic regression on 1959–2009 data reached ROC AUC 0.855 on its held-out period.
+    tags:
+    - FRED
+    - logistic regression
+    - scikit-learn
+    - Streamlit
+    - Plotly
+    figure: results/01_gdp_growth_and_recessions.png
+    run: web
+    web:
+      stlite: app.py
+      files:
+      - app.py
+      - src/dashboard_data.py
+      - data/*
+      - results/*.csv
+      - results/*.json
+      - results/*.md
+      requirements:
+      - plotly
+      note: 'His Streamlit dashboard, running in this browser (stlite, Pyodide) on the data and results committed in his folder: the current indicators, the long-run FRED history, the published recession outlook and his historical model. The first load takes about half a minute. The sidebar button Refresh FRED history works only when the dashboard runs on a computer (his README, How to run); here it shows an error.'
 
   - folder: Letizia_Puddu
     name: Letizia Puddu
@@ -301,6 +458,31 @@ projects:
       - matplotlib
       - openpyxl
       note: His Streamlit app, running in this browser (stlite, Pyodide); the first load takes about half a minute. To try it, download his sample spreadsheet assets/sample_data.xlsx from his folder, upload it, pick the worksheet Measurements and plot Current (mA) against Voltage (V).
+
+  - folder: Meda_Matekonyte
+    name: Meda Matekonyte
+    title: World Happiness Data Projects (2015–2019)
+    question: Where do countries stand on the seven measures of the World Happiness Report in 2015–2019, how does the USA place on each, and which country on each other continent is most like a given one?
+    data: World Happiness Report 2015–2019, five yearly CSV files of about 155–158 countries each, from Kaggle (unsdsn/world-happiness, published by UNSDSN, based on the Gallup World Poll), committed in the folder
+    data_licence: CC0 1.0 (public domain), as Kaggle lists it
+    result: The USA was first in none of its 35 category-years (best finish 9th, GDP per capita 2015–2017), and its average rank over the seven measures went from 27.6 in 2015 to 33.7 in 2019; Lithuania ranked 150th–154th in trust in government in 2015–2018 and 120th in 2019.
+    tags:
+    - pandas
+    - Plotly
+    - pycountry
+    - self-contained HTML
+    figure: null
+    run: web
+    web:
+      path: .
+      entry: happiness_map.html
+      pages:
+      - {file: happiness_map.html, label: 'World map: the happiness score of each year'}
+      - {file: trust_ranking.html, label: 'Trust in government: the five most and least trusted, Lithuania and Latvia'}
+      - {file: country_twins.html, label: 'Country Twin Passport: the most similar country on each other continent'}
+      - {file: usa_scoreboard.html, label: "Where's the gold? The USA's rank on each measure and year"}
+      - {file: higher_or_lower.html, label: 'Higher or Lower: a card game on the numbers'}
+      note: 'Five pages, each written by one of her Python scripts from the CSV files, hosted as committed. The map loads Plotly from cdn.plot.ly; the other pages load their fonts from Google Fonts.'
 
   - folder: Migle_Bondarevaite
     name: Miglė Bondarevaitė
@@ -403,6 +585,26 @@ projects:
     run: live
     params: the largest distance from Earth
 
+  - folder: Sarunas_Navickas
+    name: Sarunas Navickas
+    title: Flight delays in Europe, 2016–2026
+    question: How have flight delays in Europe changed since 2016, when and where do they occur most, what causes them, and how does the season affect them?
+    data: EUROCONTROL's Aviation Intelligence Portal (ansperformance.eu/csv), daily airport traffic, arrival and en-route ATFM delays and pre-departure delays 2016–2026, about 300 MB downloaded by his script (not committed); country borders from Natural Earth
+    data_licence: EUROCONTROL's copyright notice (ansperformance.eu/about/disclaimer); copying allowed with EUROCONTROL named as the source, not for commercial use. Natural Earth is in the public domain
+    result: In 2016–2025 France had 1.38 min of en-route ATFM delay per flight against 0.26 in Belgium, and the Netherlands 2.7 min of arrival delay per flight against 0.16 in Sweden; delays peak every summer, and weather and capacity or staffing are the main causes.
+    tags:
+    - pandas
+    - weighted averages
+    - Matplotlib
+    - Plotly
+    - interactive map
+    figure: results/figures/fig3_countries_by_cause_2016-2025.png
+    run: web
+    web:
+      path: results
+      entry: delay_map.html
+      note: 'His interactive map, the HTML page his make_map.py wrote on 18 December 2026: choose an indicator, a period and a season, click a country for its statistics and its airports. The page loads Plotly from cdn.plot.ly.'
+
   - folder: Smilte_Tuskenaite
     name: Smilte Tuskenaite
     title: Do smaller animals see "faster"?
@@ -458,22 +660,26 @@ projects:
       entry: index.html
       note: 'Wordle Lab is one HTML page the project''s scripts generate: the strategies compared, the letter statistics, and a rating of your own opening word.'
 
-  # ---- not on main: an open pull request (name as in the pull request's title or its folder)
-  - {folder: Aidas_Krisciunas, name: Aidas Krisciunas, run: pr, pr: 66, pr_title: 'Add Aidas Krisciunas project: hours heterogeneity in the 2018 SES'}
-  - {folder: Ausrine_Zvirblyte, name: Ausrine Zvirblyte, run: pr, pr: 93, pr_title: final version}
-  - {folder: Deividas_Norvaisa, name: Deividas Norvaisa, run: pr, pr: 87, pr_title: 'Deividas Norvaisa: nusisnekejimo matavimas PMQs 1979-2016'}
-  - {folder: Eimantas_Siaulys, name: Eimantas Siaulys, run: pr, pr: 48, pr_title: 'Eimantas_Siaulys: Vilnius commute project (in progress)'}
-  - {folder: Evelina_Koval, name: Evelina Koval, run: pr, pr: 95, pr_title: Add Evelina Koval – Statistical Analysis of Primate DNA}
-  - {folder: Gustavas_Mikalauskas, name: Gustavas Mikalauskas, run: pr, pr: 94, pr_title: Merge to main branch}
-  - {folder: Gytis_Alcauskas, name: Gytis Alcauskas, run: pr, pr: 90, pr_title: Final work}
-  - {folder: Jokubas_Kristapavicius, name: Jokubas Kristapavicius, run: pr, pr: 52, pr_title: My final version (allegedly)}
-  - {folder: Jokubas_Zelenkaitis, name: Jokubas Zelenkaitis, run: pr, pr: 83, pr_title: Project}
-  - {folder: Karolis_Boguska, name: Karolis Boguska, run: pr, pr: 89, pr_title: Karolis_Boguska}
-  - {folder: Meda_Matekonyte, name: Meda Matekonyte, run: pr, pr: 79, pr_title: FINAL WORK}
-  - {folder: Sarunas_Navickas, name: Sarunas Navickas, run: pr, pr: 67, pr_title: Finished (hopefully) project}
-  - {folder: Vejas_Urbonas, name: Vejas Urbonas, run: pr, pr: 82, pr_title: Making a pull request for my whole project}
+  - folder: Vejas_Urbonas
+    name: Vejas Urbonas
+    title: Aviation incidents and the weather, 1990–2020
+    question: Do aviation incidents happen more often in storms, rain, snow or strong wind than the time those conditions last would lead one to expect?
+    data: Aviation Safety Network (ASN) incident lists 1990–2020 (9 137 records, 8 249 located), read from aviation-safety.net by his script; daily weather from NASA POWER for each 0.5° grid cell of an incident (3 330 cells, 37 705 590 location-days); places geocoded with Nominatim (OpenStreetMap); US domestic flights 1990–2009 from a Kaggle data set (260 MB, not committed) for his US risk explorer; ASN's pages and records are not in the repository, and the incident tables in his folder hold toy records with the same columns (his README)
+    data_licence: ASN data © Flight Safety Foundation; NASA POWER, the airport list and the Kaggle flights, no licence statement found (the student's README)
+    result: Of 8 249 incidents matched to the weather, 5.40 % happened on storm or rain days, which make up 2.49 % of the location-days (0.4692 incidents per 1 000 weather-days, 2.17 times the share of time), snow or icing 4.57 % against 3.34 % (1.37 times) and high wind 1.83 % against 1.30 % (1.41 times), while clear or mild days had 88.20 % of the incidents and 92.87 % of the time (0.95 times).
+    tags:
+    - web scraping
+    - NASA POWER API
+    - geocoding
+    - exposure-normalised rates
+    - globe.gl
+    figure: figures/weather_rate_per_1000_days.png
+    run: results
+    reason: The pipeline reads the Aviation Safety Network's pages (© Flight Safety Foundation) and downloads the weather for 3 330 places one request at a time, which a web page cannot do; his interactive globes and risk explorer in the repository now show toy records, so they are not hosted here.
 
-  # ---- on main, no project yet (name from the folder)
-  - {folder: Adrija_Eismanaviciute, name: Adrija Eismanaviciute, run: progress}
-  - {folder: Laura_Collaku, name: Laura Collaku, run: progress}
-  - {folder: Laura_Filonenkaite, name: Laura Filonenkaite, run: progress}
+  # ---- folders without a project to show (one neutral line each on what the folder holds)
+  - {folder: Adrija_Eismanaviciute, name: Adrija Eismanaviciute, run: listed, note: 'A README only; no code, data or results.'}
+  - {folder: Gustavas_Mikalauskas, name: Gustavas Mikalauskas, run: listed, note: 'Code that counts amino acid substitutions and their binding affinity changes in the SKEMPI 2.0 database, which the user downloads, and three PDB structure files; code only, no results committed.'}
+  - {folder: Karolis_Boguska, name: Karolis Boguska, run: listed, note: 'A README with a link to the project in a folder on the university''s OneDrive; no code, data or results in the repository.'}
+  - {folder: Laura_Collaku, name: Laura Collaku, run: listed, note: 'Notes on a planned astronomy card game built on archive data, and a Python module that creates an SQLite table of astronomical objects; no data or results.'}
+  - {folder: Laura_Filonenkaite, name: Laura Filonenkaite, run: listed, note: 'One Python script (raw/trial.py); no data files or results.'}

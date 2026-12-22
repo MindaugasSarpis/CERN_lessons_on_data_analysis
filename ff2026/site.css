@@ -4,12 +4,12 @@
 :root { color-scheme: dark; --card-padding: 1.1rem; --card-padding-lg: 1.5rem; --gap-md: 1.1rem; --gap-lg: 1.4rem; }
 * { box-sizing: border-box; }
 html { background: var(--backdrop); color: var(--fg); min-height: 100%; }
-body { margin: 0; font-family: var(--font-sans); line-height: 1.55; }
+body { margin: 0; font-family: var(--font-sans); line-height: 1.55; overflow-wrap: anywhere; }
 .grain { position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0.05; background-image: var(--grain); }
 .wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem) 5rem; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-code { font-family: var(--font-mono); font-size: 0.9em; }
+code { font-family: var(--font-mono); font-size: 0.9em; overflow-wrap: anywhere; }
 .dim { color: var(--dim); font-size: 0.9rem; }
 
 .kicker, .block-head, .badge, .tags li, .foot { text-transform: uppercase; letter-spacing: 0.12em; font-family: var(--font-mono); }
