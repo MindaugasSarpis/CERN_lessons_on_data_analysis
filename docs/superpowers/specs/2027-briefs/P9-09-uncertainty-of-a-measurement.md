@@ -908,8 +908,9 @@ Port to the kit (`DemoFrame`, `useDemoSync`, `fmt.js`). Changes: data by
 it reads counts per 0.1 °C); props for the unit ("km/s"), the axis (600 to
 1100), the noun ("measurements") and the chips (1, 4, 16, 20, 100); draws
 **with replacement**. Readout: "spread of the means" beside "s ÷ √N =
-79.0 ÷ √N". Header numbers to check (computed with a Python seed; the
-component's generator prints its own): random 79.5, 39.5, 19.6, 18.0,
+79.0 ÷ √N". Header numbers to check (computed with a Python seed; since
+the build the demo replays the stored draws of the data script, 80.6, 38.9,
+19.1, 17.1, 7.90): random 79.5, 39.5, 19.6, 18.0,
 7.9 against 79.0, 39.5, 19.8, 17.7, 7.9. Instruction line: "Pick how
 many measurements go into each mean."
 
@@ -1545,3 +1546,41 @@ are the review's findings. Only what touches P9 is listed.
     uncertainty, scatter, width and deviation.
 13. **Python on slides.** None, except what the machine check shows
     (section 2's preamble).
+
+## 14. Changes after the review of 22 December 2026
+
+From `2026-12-22-course-2027-review.md` (items 9.1 to 9.4 and 9.6, errors 5
+to 8). The deck, its data script and the lecture page hold; where a section
+above gives another number or slide, this one is newer. The deck has 77
+slides and 122.5 min; the slide numbers above are the brief's own.
+
+1. **Reference** (slides 4, 42, 45, 49, 56, 67). Three values for light in
+   air: 299 734.5 (the R packages), 299 712 (*c* ÷ 1.00027, air at 24.7 °C;
+   *c* − 80, Michelson's own step, gives 712.5), 299 700.5 km/s (*c* − 80 − 12:
+   his + 12 is for the expansion of his screw, scale and tape, not for the
+   air, and the file's values lack it). The mean lies 117.9, 140.4 and 151.9 km/s above them, 59.9 above *c* in vacuum. z is
+   computed with the first, which gives the smallest distance.
+2. **The root rule derived** (slides 38, 39, after s ÷ √N and the machine
+   check, which so ends before minute 80): one roll is worth 1 or 0, mean
+   of the squares 1/6 × 5/6 = 0.139, ten rolls 1.39, root 1.18; 100 000
+   moments × 0.0000387 = 3.87, root 1.97. Slide 13's second row is the
+   counts of 30 students (mean 1.67, s expected 1.18, √mean 1.29) in place of
+   the room's total and √50.
+3. **The squares rule on the file** (slides 34, 65): 50 sums of two runs
+   scatter by 111.7 km/s in a shuffled order (1000 orders: 85.5 to 131.6),
+   137.0 as measured. By day
+   (slide 43): 4 of 18 days beyond |z| = 3.
+4. **Two numbers compared** (slides 47, 48) on the parts of the 1910 tape,
+   which are separate counts: 3.972 ± 0.053 against 3.757 ± 0.055, z = +2.8,
+   0.5%. The first 20 runs against the other 80 (z = 2.9) are a quick check
+   (slide 53), because their ± take the runs as independent; the two are
+   compared, not combined: the result stays the plain mean, ± 15.
+5. **Two numbers combined** (slides 51, 52): the Higgs boson mass of 2012,
+   126.0 ± 0.4 ± 0.4 and 125.3 ± 0.4 ± 0.5 GeV, z = 0.8, weights 1 ÷ σ²,
+   125.69 ± 0.42 GeV. The listing of the Particle Data Group (2015) stays in
+   the quick check of slide 54 and in the notes.
+6. **Error bars** (slide 16): the figure gives each count's distance from the
+   line in its own ±; at 8 particles −3.4.
+7. **Cut to pay for it:** the quick check "The Runs Needed for a Smaller ±"
+   (now a question of Check Yourself), the second presses of the demos on
+   slides 20 and 32.

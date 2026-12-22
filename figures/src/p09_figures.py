@@ -15,12 +15,13 @@ data script's own: numpy.random.default_rng(2027), the same call.
 The slide of each figure: opening 4, four_runs 5, michelson_hist 6,
 rutherford_bars 10, rutherford_errorbars 16, propagate 20 (the figure that
 stands in for the PropagateBand demo), gauss_1 22, gauss_2 23, gauss_3 24,
-gauss_3_curve 25, gauss_4 26, intervals 39, five_blocks 42.
+gauss_3_curve 25, gauss_4 26; intervals and five_blocks, on no slide, stand in
+for the demos of slides 41 and 43.
 
 The colours by role, the same in all thirteen: the data in the text colour;
 the mean of the data and its ± in C4 (as in P8); s, the spread of one value,
 and an input's ± in C2; a curve or an expected line in C1; the reference
-value 734.5 in the dim grey; an interval that misses in --warn.
+values in the dim grey; an interval that misses in --warn.
 
 gauss_1 ... gauss_4 are one drawing in five states: one canvas (not cropped),
 one axes, one scale; a state adds or dims marks and moves nothing. Slides 24
@@ -92,6 +93,8 @@ REF = MICHELSON["reference"]
 _same(299_000 + REF, "ref.file_scale")
 _same(XBAR - REF, "open.mean_minus_ref")
 assert (n(XBAR), n(S), n(SE), n(REF)) == ("852.4", "79.0", "7.9", "734.5")
+AIR = _same(MICHELSON["references_air"], "ref4.values", tol=6e-4, pick=lambda v: v[:3])   # three values for light in air
+_same([XBAR - v for v in AIR], "ref4.offsets", tol=6e-4, pick=lambda v: v[:3])
 
 BIN_START, BIN_WIDTH = 600, 50
 BINS = np.histogram(SPEED, bins=BIN_START + BIN_WIDTH * np.arange(11))[0]
@@ -156,26 +159,30 @@ def _text(ax, x, y, s, color=FG, halo=True, **kw):
 
 def _opening():
     """The 100 speeds as a strip of dots (runs of one value stacked), the
-    band 852.4 ± 7.9 of their mean, and the reference 734.5 as a dim line."""
+    band 852.4 ± 7.9 of their mean, and three values for the speed of light in
+    air on the file's scale (700.5, 711.9, 734.5, three routes) as dim lines, with the
+    distances of the nearest and the farthest, 118 and 152 km/s."""
     fig, ax = plt.subplots(figsize=FILL_IN)
     values, counts = np.unique(SPEED, return_counts=True)
     top = int(counts.max())
     for v, c in zip(values, counts):
         ax.plot(np.full(c, v), np.arange(1, c + 1), "o", color=FG, ms=6.8, mew=0, zorder=4)
-    height = top + 3.2
+    height = top + 4.0
     ax.axvspan(XBAR - SE, XBAR + SE, color=MEAN, alpha=0.45, lw=0, zorder=2)
     ax.plot([XBAR, XBAR], [0, height], color=MEAN, lw=1.4, zorder=3)
-    _text(ax, XBAR + SE + 6, top + 2.0, f"mean of the 100:  {style.pm(XBAR, SE)}", MEAN,
+    _text(ax, XBAR + SE + 6, top + 2.4, f"mean of the 100:  {style.pm(XBAR, SE)}", MEAN,
           ha="left", va="center")
-    ax.plot([REF, REF], [0, height], color=DIM, lw=1.6, ls="--", zorder=3)
-    _text(ax, REF - 6, top + 2.0, f"reference  {n(REF)}", FG2, ha="right", va="center")
-    # the distance between the two, as the slide's title has it
-    y = top + 0.75
-    ax.annotate("", xy=(REF, y), xytext=(XBAR - SE, y), zorder=6,
-                arrowprops=dict(arrowstyle="<->", color=FG2, lw=1.0, shrinkA=0, shrinkB=0,
-                                mutation_scale=9))
-    _text(ax, (REF + XBAR) / 2, y + 0.25, f"{n(XBAR - REF)} km/s", FG2, ha="center", va="bottom",
-          fontsize=11.5)
+    for v in AIR:
+        ax.plot([v, v], [0, height], color=DIM, lw=1.6, ls="--", zorder=3)
+    near, far = max(AIR), min(AIR)
+    _text(ax, far - 7, top + 2.1, "light in air,\nthree values", FG2, ha="right", va="center",
+          linespacing=1.3)
+    for v, y, whole in ((far, top + 2.55, "152"), (near, top + 0.75, "118")):
+        assert n(XBAR - v, 0) == whole
+        ax.annotate("", xy=(v, y), xytext=(XBAR - SE, y), zorder=6,
+                    arrowprops=dict(arrowstyle="<->", color=FG2, lw=1.0, shrinkA=0, shrinkB=0,
+                                    mutation_scale=9))
+        _text(ax, (near + XBAR) / 2, y + 0.22, f"{whole} km/s", FG2, ha="center", va="bottom")
     _speed_axis(ax, 590, 1100)
     ax.set(ylim=(0, height), ylabel="runs with that value")
     ax.yaxis.set_major_locator(mticker.MultipleLocator(2))
@@ -255,7 +262,10 @@ def _rutherford_errorbars():
     """Each count with its bar ± √n and the expected bars as a stepped line
     (the average of 100 000 simulated sets). Of the 12 bars from 0 to 11,
     those that do not reach the line are in the second colour. The bar at 4
-    is read out: 532 ± 23."""
+    is read out: 532 ± 23. Below, on the same axis: how many of its own bars
+    each count from 0 to 11 lies from the line, (count − expected) ÷ √count;
+    the band is ± 1. The counts at 12 to 14 (0, 1, 1) have no such number: the
+    bar of a count of 0 has no length."""
     root = np.sqrt(INTERVALS)
     first = PARTICLES <= 11
     reach = np.abs(INTERVALS - EXPECTED) <= root
@@ -264,7 +274,10 @@ def _rutherford_errorbars():
     _same(root[4], "rg.bar4", pick=lambda v: v[1])
     assert style.pm(INTERVALS[4], root[4]) == "532 ± 23"
 
-    fig, ax = plt.subplots(figsize=FILL_IN)
+    dist = _same((INTERVALS - EXPECTED)[first] / root[first], "rg.dev_in_own_root", tol=6e-4)
+    assert [style.signed(v, 1) for v in dist[[4, 8]]] == ["+1.0", "−3.4"]
+
+    fig, (ax, low) = plt.subplots(2, 1, figsize=FILL_IN, height_ratios=(2.0, 1), sharex=True)
     ax.stairs(EXPECTED, np.arange(-0.5, 15), color=CURVE, lw=2, zorder=3, baseline=None,
               label="expected: the average of 100 000 simulated sets")
     bar = dict(fmt="o", ms=6, capsize=4, elinewidth=1.6, capthick=1.6, zorder=5)
@@ -273,13 +286,29 @@ def _rutherford_errorbars():
             (~reach & first, SPREAD, f"bar does not: {12 - hit} of 12"),
             (~first, FG2, None)):
         ax.errorbar(PARTICLES[sel], INTERVALS[sel], yerr=root[sel], color=colour, label=label, **bar)
-    ax.annotate(style.pm(INTERVALS[4], root[4]), xy=(4, INTERVALS[4] + root[4]), xytext=(0, 6),
+    ax.annotate(style.pm(INTERVALS[4], root[4]), xy=(4, INTERVALS[4] + root[4]), xytext=(0, 5),
                 textcoords="offset points", color=SPREAD, fontsize=TEXT_PT, ha="center",
                 va="bottom", zorder=9)
     ax.legend(loc="upper right", fontsize=11.5, handletextpad=0.5)
-    ax.set(xlim=(-0.7, 14.7), ylim=(0, 640), xlabel=RG_X, ylabel="intervals")
-    ax.set_xticks(PARTICLES)
-    ax.xaxis.set_minor_locator(mticker.NullLocator())
+    ax.set(xlim=(-0.7, 14.7), ylim=(0, 660), ylabel="intervals")
+    # the same distances in units of each count's own bar
+    low.axhspan(-1, 1, color=CURVE, alpha=0.22, lw=0, zorder=1)
+    low.plot([-0.7, 14.7], [0, 0], color=CURVE, lw=2, zorder=2)
+    for k, v in enumerate(dist):
+        colour = FG if abs(v) <= 1 else SPREAD
+        low.plot(k, v, "o", color=colour, ms=6, mew=0, zorder=5)
+        text = style.signed(v, 2 if 1 <= abs(v) < 1.05 else 1) if abs(v) >= 0.05 else "0.0"
+        if v < -2:                                   # room beside the dot, none below it
+            _text(low, k + 0.2, v, text, colour, ha="left", va="center")
+            continue
+        up = v > -0.05                               # away from the zero line
+        low.annotate(text, xy=(k, v), xytext=(0, 5 if up else -5), textcoords="offset points",
+                     color=colour, fontsize=TEXT_PT, ha="center", va="bottom" if up else "top", zorder=6)
+    low.set(ylim=(-4.3, 3.4), xlabel=RG_X, ylabel="in its own ±")
+    low.yaxis.set_major_locator(mticker.MultipleLocator(2))
+    low.set_xticks(PARTICLES)
+    low.xaxis.set_minor_locator(mticker.NullLocator())
+    fig.align_ylabels()
     style.save(fig, "viz_p09_rutherford_errorbars")
 
 
@@ -438,7 +467,7 @@ def _gauss(state, name):
     style.save(fig, name, tight=False)
 
 
-# ---- slide 39 ---------------------------------------------------------------------------
+# ---- slide 41 ---------------------------------------------------------------------------
 
 def _intervals():
     """50 means of 20 random draws from the 100 runs, each ± s ÷ √20 = 17.7,
@@ -470,7 +499,7 @@ def _intervals():
     style.save(fig, "viz_p09_intervals")
 
 
-# ---- slide 42 ---------------------------------------------------------------------------
+# ---- slide 43 ---------------------------------------------------------------------------
 
 def _five_blocks():
     """The 100 runs in the order they were made, the mean of each block of 20

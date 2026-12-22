@@ -2,6 +2,11 @@
  "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/morley.csv",
  "unit": "km/s − 299 000",
  "reference": 734.5,
+ "references_air": [
+  734.5,
+  711.888,
+  700.458
+ ],
  "speed": [
   850,
   740,

@@ -468,7 +468,7 @@
    "size": "`Expt` 1–5 (five blocks of 20 runs in a row), `Run` 1–20, `Speed` in km/s minus 299 000; 100 rows in time order",
    "mark": "no mark: every row has a value. The file does not say that the speeds are in air, nor which corrections were applied",
    "checked": "2026-12-17",
-   "notes": "Address returned 200 on 17 Dec 2026. `Speed` + 299 000 equals the column \"Velocity of light in air\" of Michelson's table (Project Gutenberg #11753), row by row. Each row is one set of ten readings; mirrors 1986.23 ft = 605.4 m apart. The blocks are Stigler's division (HistData help page), not Michelson's experiments; two block boundaries fall inside a day. Reference on the file's scale 299 734.5 km/s (MASS `michelson`, HistData `Michelson` help pages: c adjusted for air); decisions log of 21 Dec 2026. The printed volume's year (1880 or 1882) is not settled. Data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py."
+   "notes": "Address returned 200 on 17 Dec 2026. `Speed` + 299 000 equals the column \"Velocity of light in air\" of Michelson's table (Project Gutenberg #11753), row by row. Each row is one set of ten readings; mirrors 1986.23 ft = 605.4 m apart. The blocks are Stigler's division (HistData help page), not Michelson's experiments; two block boundaries fall inside a day. Three values for light in air on the file's scale, 299 700.5 to 299 734.5 km/s (the highest from the MASS `michelson` and HistData `Michelson` help pages); derivations in lectures/workbook/docs/lectures/lecture_9.md. The printed volume's year (1880 or 1882) is not settled. Data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py."
   },
   "decks": {
    "p9": {
