@@ -298,7 +298,7 @@ def _map_of_s():
 def _map_of_s_step():
     """Slide 30: the same map, small, with the first step of eta = 0.003
     drawn from (0, 8) to (0.0609, 8.0020)."""
-    f, start, s0, step, s1, kw = _map(ex.SIDE, MAP_LEVELS, label_levels=[4.6, 6, 8, 12, 20, 35])
+    f, start, s0, step, s1, kw = _map((4.6, 3.8), MAP_LEVELS, label_levels=[6, 12, 20, 35])   # half a slide wide
     fig = ex.surface_two_parameters(
         start=(*start, f"(0, 8)\n$S$ = {s0:.2f}"), start_at=(-8, 5, "right", "bottom"),
         steps=[step], lowest=(f["a"], f["b"]), **kw)

@@ -75,7 +75,7 @@ hideInToc: true
 
 <FormulaSteps steps="
   \text{mean} = \frac{\text{sum}}{\text{days}}
-  = \frac{33\,095}{355} = 93.23 \text{ tenths}
+  = \frac{33\,095}{355} = 93.23 \; \text{tenths}
   = 9.32 °C
 " />
 
