@@ -242,7 +242,11 @@ const rocDot = computed(() => {
   const far = c.value.bk / s.background
   const eff = c.value.sk / s.signal
   const A = rocAx.value
-  return { x: A.x(far), y: A.y(eff), text: `(${fmt(far, { digits: 3 })}, ${fmt(eff, { digits: 3 })})`, left: far > 0.55 }
+  // right of the point below the curve; left and above it from 0.4; under the curve once the frame is too near
+  const at = eff > 0.88 ? { tx: A.x(0.98), ty: A.y(eff) + 52, anchor: 'end' }
+    : far > 0.4 ? { tx: A.x(far) - 10, ty: A.y(eff) - 8, anchor: 'end' }
+      : { tx: A.x(far) + 10, ty: A.y(eff) + 16, anchor: 'start' }
+  return { x: A.x(far), y: A.y(eff), text: `(${fmt(far, { digits: 3 })}, ${fmt(eff, { digits: 3 })})`, ...at }
 })
 
 // ---- controls -------------------------------------------------------------------------------------
@@ -319,7 +323,7 @@ const label = computed(() => (ready.value ? `signal and background ${S.value.row
         <DemoAxes :axis="rocAx" :clip="id" />
         <template v-if="rocAx.ready && ready">
           <circle class="thc-dot" :cx="rocDot.x" :cy="rocDot.y" r="5.5" />
-          <text class="thc-read dm-halo" :x="rocDot.x + (rocDot.left ? -10 : 10)" :y="rocDot.y + 16" :text-anchor="rocDot.left ? 'end' : 'start'">{{ rocDot.text }}</text>
+          <text class="thc-read dm-halo" :x="rocDot.tx" :y="rocDot.ty" :text-anchor="rocDot.anchor">{{ rocDot.text }}</text>
         </template>
       </DemoPlot>
     </template>

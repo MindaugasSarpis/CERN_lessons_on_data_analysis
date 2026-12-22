@@ -275,7 +275,9 @@ const parsed = computed(() => {
 const n = computed(() => parsed.value.length)
 
 // ---- clicks: the same registration as Slidev's own v-switch ---------------------------
-const { $clicksContext: clicks } = useSlideContext()
+const { $clicksContext: clicks, $slidev } = useSlideContext()
+// the 2027 decks (their entry has a courseWeek) set the hat of a low letter close to it; the 2026 decks stay as they were
+const is2027 = computed(() => $slidev?.configs?.courseWeek != null)
 const offset = ref(0)
 const id = `formula-steps-${++uid}`
 onMounted(() => {
@@ -304,7 +306,7 @@ function beforeLeave(el) {
 </script>
 
 <template>
-  <section class="fs" :class="[`fs-${mode === 'morph' ? 'morph' : 'stack'}`, { 'fs-still': reduceMotion }]" role="math" :aria-label="list[step]">
+  <section class="fs" :class="[`fs-${mode === 'morph' ? 'morph' : 'stack'}`, { 'fs-still': reduceMotion, 'fs-2027': is2027 }]" role="math" :aria-label="list[step]">
     <span v-if="mode !== 'morph'" class="fs-grid">
       <template v-for="(p, k) in parsed" :key="k">
         <span class="fs-lhs" :class="{ 'fs-past': k < step, 'fs-future': k > step, 'fs-now': k === step }" :aria-hidden="k > step">
@@ -403,6 +405,7 @@ function beforeLeave(el) {
   font-style: normal;
 }
 .fs :deep(.fs-hat-lo)::before { top: -0.27em; }
+.fs-2027 :deep(.fs-hat-lo)::before { top: -0.1em; }
 .fs :deep(.fs-hl) { color: var(--accent); }
 
 /* ---- stack: one step per line, the first relation in one column ---- */

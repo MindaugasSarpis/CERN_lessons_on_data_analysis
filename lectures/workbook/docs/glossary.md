@@ -466,7 +466,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | token | A piece of text a language model reads and writes: a word or part of one. | [Week 14, slide 35](lectures/lecture_14.md) |
 | tolerance | How far two numbers may differ and still count as equal. | [Week 11, slide 27](lectures/lecture_11.md) |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | Lecture 1 (2026), slide 8 |
-| tool call | Text written by the model that a tool runs as a program; what the program prints is appended to the text. | [Week 14, slide 53](lectures/lecture_14.md) |
+| tool call | Text written by the model that the chat tool carries out, here a program that it runs; the result is appended to the text. | [Week 14, slide 53](lectures/lecture_14.md) |
 | toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | [Week 9, slide 38](lectures/lecture_9.md) |
 | traceback | Python's report of an error: the lines it was running, the last one first to read at the bottom. | [Week 4, slide 26](lectures/lecture_4.md) |
 | training set | The rows a classifier learns from. | [Week 14, slide 26](lectures/lecture_14.md) |

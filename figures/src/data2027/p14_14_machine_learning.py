@@ -24,7 +24,7 @@ Outputs (lectures/content/data2027/):
   p14_points.csv       2000 training rows for the static figure of the points (MeV integers)
   p14_points.json      PerceptronPlayground: the same 2000 rows to draw, all 250 000 training rows
                        packed for the exact count, the sliders' ranges and the presets
-  p14_text.json        the NextWordCounts passage, the vocabulary and every counted pair; the
+  p14_text.json        the NextWordCounts passage and its other sentences, the vocabulary and every counted pair; the
                        generated lines and the twenty-word draws of SoftmaxTemperature
   p14_attention.json   the contexts "a piece of ___" and "of the carbonic ___": rows, lists, weights,
                        weighted means, the mean loss against the score, and the loss of the text's
@@ -257,6 +257,7 @@ def part_atlas():
         tab[ks] = {"rows": int(m.sum()), "background": int((m & ~y_all).sum()), "signal": int((m & y_all).sum())}
     tab["all"] = {"rows": len(df), "background": int((~y_all).sum()), "signal": int(y_all.sum())}
     put("atlas_kaggleset_table", tab, "rows", "rows by KaggleSet and Label")
+    put("baseline_v_share", tab["v"]["background"] / tab["v"]["rows"], "share", "always background on the rows of KaggleSet v")
     ks = df["KaggleSet"].to_numpy()
     t_idx = np.flatnonzero(ks == "t"); b_idx = np.flatnonzero(ks == "b")
     put("atlas_train_rows_are_first_block", bool(t_idx[0] == 0 and t_idx[-1] == len(t_idx) - 1), "",
@@ -1517,6 +1518,24 @@ def part_candle():
     put("candle_passage_holds_answer", (" " + " ".join(a_words) + " ") in joined or (" " + " ".join(q_words) + " ") in joined, "",
         "whether the passage holds the question or its answer: must be false")
     assert not NUM["candle_passage_holds_answer"]["value"]
+    # the sentences the demo shows for a word the opening does not hold, each unbroken in the text
+    six_line = re.sub(r"\s+", " ", six)
+    ice = ("III", "Why does the ice float?—think of that, and philosophise. Because the ice is larger than the quantity of "
+                  "water which can produce it; and therefore the ice weighs the lighter, and the water is the heavier.")
+    excerpts = {"piece": ("VI", "Here is the jar of oxygen, and here is the piece of charcoal, to which I have fastened a little "
+                                "piece of wood, which I can set fire to, and so commence the combustion, which I could not "
+                                "conveniently do without."),
+                "because": ice, "water": ice,
+                "carbonic": ("V", "There, you see, we have this bladder floating on the carbonic acid; and if I evolve some more "
+                                  "of the carbonic acid, the bladder will be lifted up higher.")}
+    for w, (_, t_) in excerpts.items():
+        ew = " " + " ".join(word_re.findall(t_.replace("’", "'").lower())) + " "
+        assert t_ in six_line and f" {w} " in ew, w
+        assert (" " + " ".join(a_words) + " ") not in ew and (" " + " ".join(q_words) + " ") not in ew, w
+    assert set(excerpts) == {w for w in chips if w not in pw}
+    excerpts = {w: {"lecture": n_, "text": t_} for w, (n_, t_) in excerpts.items()}
+    put("candle_excerpts", excerpts, "", "NextWordCounts: the sentences shown for the words the opening passage does not hold; "
+        "each stands in the text as written and holds its word, none holds the question or its answer")
     # the text JSON for the component: vocabulary, counts, pairs grouped by first word
     grouped = {}
     for (a, b), c in sorted(pairs.items(), key=lambda t: (ids[t[0][0]], -t[1], ids[t[0][1]])):
@@ -1542,7 +1561,7 @@ def part_candle():
         "draws at each temperature with mulberry32(14) (first press of 'draw') and mulberry32(15) (second); the tally in "
         "the order of the words")
     text_json = {"source": "Project Gutenberg eBook 14474, Lectures I-VI; rule in figures/src/data2027/p14_14_machine_learning.py",
-                 "passage": passage, "vocab": inv, "count": [cnt[w] for w in inv],
+                 "passage": passage, "excerpts": excerpts, "vocab": inv, "count": [cnt[w] for w in inv],
                  "words": len(W), "pairs_different": len(pairs),
                  "checked_words": chips,
                  "generate": {"seed": GEN_SEED, "words": GEN_WORDS, "start": GEN_START, "top": " ".join(g_top),
@@ -1655,6 +1674,9 @@ def part_published():
          "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf (Radford et al., 2019)",
          "The vocabulary is expanded to 50,257. We also increase the context size from 512 to 1024 tokens | table 2: "
          "1542M 48 1600 (parameters, layers, d_model) | for a total of 40 GB of text | Byte Pair Encoding (BPE) (Sennrich et al., 2015)"),
+        ("pub_gpt2_smallest", {"layers": 12, "list_length": 768, "parameters_millions": 117, "models": 4}, "",
+         "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf (Radford et al., 2019)",
+         "Table 2. Architecture hyperparameters for the 4 model sizes: 117M 12 768; 345M 24 1024; 762M 36 1280; 1542M 48 1600"),
         ("pub_gpt3_sizes", {"layers": 96, "list_length": 12288, "context_tokens": 2048, "parameters_billions": 175.0}, "",
          "https://arxiv.org/abs/2005.14165 (Brown et al., 2020; read at https://ar5iv.labs.arxiv.org/html/2005.14165)",
          "table 2.1: GPT-3 175B or “GPT-3”: n_params 175.0B, n_layers 96, d_model 12288 | All models use a context window of "
@@ -1673,7 +1695,7 @@ def part_published():
          "NOAA National Climatic Data Center. http://doi.org/10.7289/V5D21VHZ [access date]. (no licence is named in the readme)"),
     ]
     for name, v, unit, src, quote in P:
-        opened = "22 Dec 2026" if name in ("pub_gpt2_sizes", "pub_gpt3_sizes") else "17 Dec 2026"
+        opened = "22 Dec 2026" if name in ("pub_gpt2_sizes", "pub_gpt2_smallest", "pub_gpt3_sizes") else "17 Dec 2026"
         put(name, v, unit, f"published; opened {opened}", source=src, quote=quote)
 
 

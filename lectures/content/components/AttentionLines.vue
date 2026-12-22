@@ -180,7 +180,7 @@ const pic = computed(() => {
     const wt = weights.value[k]
     const width = 1.2 + 7 * wt
     // an arc from the last word to word k; for the last word itself a loop
-    const lift = 14 + 13 * (2 - k)
+    const lift = 12 + 10 * (2 - k)
     const d = k === 2
       ? `M${from + 4} ${base}a9 9 0 1 1 10 0`
       : `M${from - 4} ${base}C${from - 4} ${base - lift * 1.5} ${cx(k)} ${base - lift * 1.5} ${cx(k)} ${base}`

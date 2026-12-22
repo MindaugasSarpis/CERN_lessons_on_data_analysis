@@ -1584,7 +1584,7 @@
   },
   {
    "term": "tool call",
-   "meaning": "Text written by the model that a tool runs as a program; what the program prints is appended to the text.",
+   "meaning": "Text written by the model that the chat tool carries out, here a program that it runs; the result is appended to the text.",
    "week": 14
   }
  ]

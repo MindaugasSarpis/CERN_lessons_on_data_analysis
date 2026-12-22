@@ -43,9 +43,9 @@ hideInToc: true
 class: fill
 ---
 
-# The Accuracy of a Classifier and of "Always **Background**"
+# The Accuracy of Two Rules on 100 000 **Rows**
 
-<div class="note-text">Accuracy: the share of rows a rule labels right. These 100 000 rows were not used to build either rule.</div>
+<div class="note-text">Accuracy: the share of rows a rule labels right. No rule was built on these rows.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p14_opening.svg">
 
@@ -148,7 +148,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Signal if the transverse mass is below 30 GeV: 174 402 rows right, 69.8%. Row <code>100000</code>, 51.655 GeV: signal, removed.</div>
+<div class="note-text mt-sm">Signal if below 30 GeV: 174 402 rows right, 69.8%. Row <code>100000</code>, at 51.655 GeV: signal, removed.</div>
 
 <!--
 **Do:** name the four cells: signal kept, signal lost, false alarms, background rejected.
@@ -167,9 +167,10 @@ hideInToc: true
   \text{efficiency} = \frac{\text{signal kept}}{\text{all signal}} = \frac{49\,488}{85\,667} = 0.578
   \text{false-alarm rate} = \frac{\text{false alarms}}{\text{all background}} = \frac{39\,419}{164\,333} = 0.240
   \text{purity} = \frac{\text{signal kept}}{\text{all rows kept}} = \frac{49\,488}{88\,907} = 0.557
+  \pm \text{ of a share} = \frac{\sqrt{n}}{N} \times \sqrt{1 − \text{share}} = 0.0026 \times 0.650 = 0.0017
 " />
 
-<div class="note-text mt-md">The ± of a share: √n ÷ N × √(1 − share) = 0.0026 × 0.650. Efficiency: 0.5777 ± 0.0017.</div>
+<div class="note-text mt-md">n: the rows counted, N: all rows of the share. Efficiency: 0.5777 ± 0.0017.</div>
 
 <!--
 **Say:** efficiency, also called sensitivity or recall: the share of true signal kept. The table of four counts is also called a confusion matrix. Efficiency and false-alarm rate are read along a row, purity down a column.
@@ -251,14 +252,14 @@ class: fill
 <div>
 
 <FormulaSteps steps="
-  x_1 = 51.655
+  x_1 = 51.655, \quad x_2 = 32.638
   w_1 x_1 = −0.03 \times 51.655 = −1.550
   w_2 x_2 = 0 \times 32.638 = 0
   b = 0.9
   u = −1.550 + 0 + 0.9 = −0.650
 " />
 
-<div class="note-text mt-md">The ringed row, <code>100000</code>: x₁ = 51.655, x₂ = 32.638. Signal if u > 0: the cut at 30 GeV. The subscript counts columns, not rows.</div>
+<div class="note-text mt-md">The ringed row, <code>100000</code>. Signal if u > 0: the cut at 30 GeV. The subscript counts columns, not rows.</div>
 
 </div>
 
@@ -286,7 +287,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-w₂ = 0: the line stands upright at 30 GeV. w₂ = 0.04, b = −0.9: it tilts. Row `100000` lies on the background side of both.
+w₂ = 0: upright at 30 GeV. w₂ = 0.04, b = −0.9: tilted. Row `100000`: on the background side of both.
 
 </div>
 
@@ -334,7 +335,7 @@ class: fill
 | 20–30 | 24 478 | 12 670 | 0.52 |
 | 30–40 | 22 227 | 10 043 | 0.45 |
 | 40–50 | 21 143 | 7 814 | 0.37 |
-| 50–60 | 21 929 | 6 100 | 0.28 |
+| **50–60** | **21 929** | **6 100** | **0.28** |
 | 60–70 | 24 013 | 4 353 | 0.18 |
 | 70–80 | 25 106 | 2 786 | 0.11 |
 | 80–90 | 19 301 | 1 754 | 0.09 |
@@ -508,9 +509,9 @@ class: fill
 
 </div>
 
-<FormulaSteps class="mt-sm" steps="0.343 \times 0.762 \times 0.643 = 0.168" />
-
-<FormulaSteps steps="
+<FormulaSteps class="mt-sm" steps="
+  \text{product} = 0.343 \times 0.762 \times 0.643
+  = 0.168
   −\ln \, 0.168 = 1.78
   = 1.070 + 0.272 + 0.442
 " />
@@ -592,7 +593,7 @@ hideInToc: true
   w_2 \leftarrow 0 + 0.0001 \times 0.657 \times 32.638 = 0.0021
 " />
 
-<div class="note-text mt-sm">After the step: ŷ = 0.400, loss 0.916.</div>
+<div v-click="5" class="note-text mt-sm">After the step: ŷ = 0.400, loss 0.916.</div>
 
 <!--
 **Ask:** row 100000 is signal with ŷ = 0.343: which way must w₁ move?
@@ -755,7 +756,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Eleven columns hold −999.0. Taken as a number: 75 058. Replaced by the column's mean: 75 096. With three columns that say "marked": 75 202.</div>
+<div class="note-text mt-sm">Eleven columns hold −999.0. Taken as a number: 75 058. Replaced by the column's mean: 75 096. With three columns that say “marked”: 75 202.</div>
 
 <!--
 **Say:** 31 numbers, one update for each; the same rescaling and the same step, η = 0.5, 3000 passes. Row 100000: the 30 products add to 0.492, the largest +1.599 (`DER_mass_jet_jet`) and +0.911 (`DER_deltar_tau_lep`); b = −0.911; u = −0.419; ŷ = 0.397: a signal row called background.
@@ -776,12 +777,12 @@ hideInToc: true
   date="22 December 2026"
   ran="yes, in all five"
   hand="75.1% of the test rows (one neuron, 30 columns); always background 66.0%"
-  machine="84.2% of 450 000 or 550 000 test rows (boosted trees, 30 columns, Weight left out as a leak); always background 65.8–65.9%"
+  machine="84.1 to 84.2% of 100 000, 450 000 or 550 000 test rows (boosted trees, 30 columns, Weight left out); always background 65.8 to 66.0%"
 />
 
 <!--
-**Say:** five new chats on 22 December 2026, the file attached. Each ran code: boosted trees (many small cuts added up) on the 30 columns, `Weight` and `KaggleWeight` left out "because they would leak the answer", `-999.0` as missing, the baseline given.
-**Say:** what to check is still there: each chose its own test rows (`b` and `v`, or `v` only), so 84.2% and our 75.1% are not on the same rows; three picked a cut on the test rows and reported a score from it.
+**Say:** five new chats on 22 December 2026, the file attached. Each ran code: boosted trees (many small cuts added up) on the 30 columns, `Weight` and `KaggleWeight` left out, `-999.0` as missing, the baseline given. Three of the five said why the weights stay out; run 2: "The weights are derived from the label, so using them would leak the answer."
+**Say:** what to check is still there: each chose its own test rows (`b` and `v` together, `b` and `v` apart, or `v` only). Only run 3 gave a number for our 100 000 test rows: 84.1%, beside our 75.1%. Three picked a cut on the test rows and reported a score from it.
 (~3 min)
 -->
 
@@ -801,9 +802,8 @@ class: fill
 | `Weight` | signal | background |
 |--|--|--|
 | rows | 279 560 | 538 678 |
-| below 0.01 | all | none |
+| < 0.01 | all | none |
 | sum | 692 | 411 000 |
-| row `100000` | 0.00081 | |
 
 </div>
 
@@ -831,7 +831,7 @@ class: cern
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-| Rule, on the test rows | Signal among kept rows | N<sub>sig</sub> | N<sub>bkg</sub> | Signal among collisions | N<sub>sig</sub> ÷ √N<sub>bkg</sub> |
+| Rule, on the test rows | Signal among kept rows | N<sub>sig</sub> | N<sub>bkg</sub> | Signal among collisions | N<sub>sig</sub> ÷ √ N<sub>bkg</sub> |
 |--|--|--|--|--|--|
 | keep all | 0.340 | 692 | 411 000 | 0.17% | 1.08 |
 | x₁ < 30 GeV | 0.553 | 397 | 51 366 | 0.77% | 1.75 |
@@ -844,7 +844,7 @@ class: cern
   \frac{N_{\text{sig}}}{\sqrt{N_{\text{bkg}}}} = \frac{342}{170} = 2.01
 " />
 
-<div class="note-text mt-md">N: sums of <code>KaggleWeight</code>: <code>Weight</code> scaled so these rows stand for all collisions. √N<sub>bkg</sub>: scatter of the background count (simulated, taken as known).</div>
+<div class="note-text mt-md">N: sums of <code>KaggleWeight</code>: <code>Weight</code> scaled so these rows stand for all collisions. √ N<sub>bkg</sub>: scatter of the background count (simulated, taken as known).</div>
 
 <div class="note-text mt-sm">opendata.cern.ch/record/328</div>
 
@@ -861,14 +861,14 @@ hideInToc: true
 class: demo
 ---
 
-# The Scores with and without `Weight`
+# The **Scores** with and without `Weight`
 
 <div class="note-text">30 columns: 75 058 of 100 000 right. With <code>Weight</code>: 95 091; its weight is −11.1, the next largest 0.76.</div>
 
 <ThresholdCounts src="p14_scores" set="neuron30" alt="neuron30_weight" :cut="0.5" class="fig-fill mt-sm" />
 
 <!--
-**Do:** cut to 0.41: N_sig ÷ √N_bkg is largest, 2.05, with 74 688 rows right against 75 058 at 0.5: the most rows right is not the best search. Back to 0.5; tick "add `Weight`": the two histograms part; signal lost 646, false alarms 4263. Then N_sig ÷ √N_bkg has no value: a recorded collision has no `Weight` to read.
+**Do:** cut to 0.41: N_sig ÷ √N_bkg is largest, 2.05, with 74 688 rows right against 75 058 at 0.5: the most rows right is not the best search. Back to 0.5; press "add Weight": the two histograms part; signal lost 646, false alarms 4263. Then N_sig ÷ √N_bkg has no value: a recorded collision has no `Weight` to read.
 **Say:** more passes raise 95 091 further (94 150 after 1000 passes); the test rows hold `Weight` too, so they cannot show the leak.
 (~2.5 min)
 -->
@@ -919,7 +919,7 @@ hideInToc: true
 
 | Made by | Pieces | The question | Tokens |
 |--|--|--|--|
-| the letters | 28 | w·h·y d·o·e·s a p·i·e·c·e o·f … | 38 |
+| the characters | 28 | w·h·y d·o·e·s a p·i·e·c·e o·f … | 38 |
 | t·h → th (4871 times), th·e → the (3123) | 28 + 2 | the same | 38 |
 | 300 such merges | 28 + 300 | wh·y does a piece of po·t·ass·i·um de·com·pose water | 15 |
 
@@ -929,8 +929,8 @@ hideInToc: true
 
 <!--
 **Say:** 2450 different words, so 2450 ids, in order of first appearance: lecture 0, i 1, a 2, … duty 2449. A model reads ids, not letters.
-**Say:** a list of whole words has no id for a word it never met: Lecture VI holds 331 words, 238 different ones, that Lectures I–V never do. Pieces answer that. Start from the 28 letters; inside the words, join the pair of neighbours that stands most often into a new piece; count again; repeat. "t h" stands 4871 times, then "th e" 3123 times: two merges make "the". After 300 merges the question is 15 tokens.
-**If asked:** GPT-2 reads 50 257 pieces, made this way from bytes (byte pair encoding). In this lecture a token is a whole word from here on, so that every count can be read.
+**Say:** a list of whole words has no id for a word it never met: Lecture VI holds 331 words, 238 different ones, that Lectures I–V never do. Pieces answer that. Start from the 28 characters of the words: 26 letters, the apostrophe and æ; inside the words, join the pair of neighbours that stands most often into a new piece; count again; repeat. "t h" stands 4871 times, then "th e" 3123 times: two merges make "the". After 300 merges the question is 15 tokens.
+**If asked:** GPT-2, a language model of 2019, reads 50 257 pieces, made this way from bytes (byte pair encoding). In this lecture a token is a whole word from here on, so that every count can be read.
 (~2 min)
 -->
 
@@ -953,7 +953,7 @@ hideInToc: true
 <FormulaSteps class="mt-md" steps="
   \text{share of “of” after “piece”} = \frac{\text{count of “piece of”}}{\text{count of “piece”}}
   = \frac{51}{57}
-  = 0.89
+  = 0.895
 " />
 
 <div class="note-text mt-md">Next-word counts: a tally with the word before as the key. 15 303 different pairs.</div>
@@ -976,7 +976,7 @@ class: demo
 <NextWordCounts src="p14_text" word="of" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on "of": the 330, a 63, this 58, and 220 more.
+**Do:** it opens on "of": the 330, a 63, this 58, and 220 more. Button "piece": of 51 of 57, one long bar; every bar is a share on the same scale from 0 to 1. The text at the left shows sentences with the word, the word after it underlined.
 **Ask:** before "generate" on "most frequent": what will it write after "because"?
 **Do:** press the button "because", then "generate" on "most frequent": "because the air and the air and the air …". Switch to "drawn": "because of the light the bladder will do not merely let us and". "generate" again: "because when i am about to do not sour it still higher you".
 **Say:** in the drawn line every pair of neighbouring words stands in the text; the line as a whole does not.
@@ -1020,26 +1020,22 @@ Text against model.
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-<v-clicks>
-
 | Why does a piece of potassium decompose water? | Text | Counted model | Share of the text's word |
 |--|--|--|--|
-| ___ | because | and | 3 ÷ 295 = 0.010 |
-| Because ___ | it | the | 15 ÷ 69 = 0.217 |
-| … it ___ | finds | is | 1 ÷ 930 = 0.001 |
-| … finds ___ | oxygen | oxygen | 1 ÷ 1 = 1.000 |
-| … oxygen ___ | in | and | 5 ÷ 122 = 0.041 |
-| … in ___ | the | the | 205 ÷ 645 = 0.318 |
-| … the ___ | water | air | 94 ÷ 2271 = 0.041 |
-
-</v-clicks>
+| ___ | <span v-click="1">because</span> | <span v-click="1">and</span> | <span v-click="1">3 ÷ 295 = 0.010</span> |
+| <span v-click="1">Because ___</span> | <span v-click="2">it</span> | <span v-click="2">the</span> | <span v-click="2">15 ÷ 69 = 0.217</span> |
+| <span v-click="2">Because it ___</span> | <span v-click="3">finds</span> | <span v-click="3">is</span> | <span v-click="3">1 ÷ 930 = 0.001</span> |
+| <span v-click="3">Because it finds ___</span> | <span v-click="4">oxygen</span> | <span v-click="4">oxygen</span> | <span v-click="4">1 ÷ 1 = 1.000</span> |
+| <span v-click="4">Because it finds oxygen ___</span> | <span v-click="5">in</span> | <span v-click="5">and</span> | <span v-click="5">5 ÷ 122 = 0.041</span> |
+| <span v-click="5">Because it finds oxygen in ___</span> | <span v-click="6">the</span> | <span v-click="6">the</span> | <span v-click="6">205 ÷ 645 = 0.318</span> |
+| <span v-click="6">Because it finds oxygen in the ___</span> | <span v-click="7">water</span> | <span v-click="7">air</span> | <span v-click="7">94 ÷ 2271 = 0.041</span> |
 
 </div>
 
 <div v-click="7" class="note-text mt-sm">Counted model: the text's word at 2 of 7 places.</div>
 
 <!--
-**Do:** one click per word. Before each click, one row of seats agrees on the next word of the answer and says it aloud; then the text's word and the counted model's appear. Two scores on the board: the room's places right of 7, and the counted model's 2.
+**Do:** one click per word. The blank stands on the slide first: one row of seats agrees on the next word of the answer and says it aloud; the click shows the text's word, the counted model's and the next blank. Two scores on the board: the room's places right of 7, and the counted model's 2.
 **Ask:** at "in the ___": which words did the room use that the counted model cannot see?
 **Say:** the counted model reads one word: after "water" it says "and", after "the" it says "air". "finds" stands once in the text, before "oxygen": the counted model is sure, from one place.
 (~5 min)
@@ -1047,28 +1043,20 @@ Text against model.
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # One Word of Context Is Not **Enough**
 
-<div class="grid-2 gap-md mt-md">
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p14_two_contexts.svg">
 
 <div class="card card-primary pad-compact table-compact">
 
-## **a piece of ___**
+## **Rows of a table of next-word counts**
 
-| After | Count | the | wood | potassium | paper |
-|--|--|--|--|--|--|
-| of | 1156 | 330 | 9 | 7 | 6 |
-| piece of | 51 | 0 | 7 | 6 | 5 |
-
-</div>
-
-<div class="card card-primary pad-compact table-compact">
-
-## **Rows of the table**
-
-| Context | Possible | Seen in the text |
+| Context | Possible | In the text |
 |--|--|--|
 | 1 word | 2450 | 2450 |
 | 2 words | 6.0 × 10⁶ | 15 303 |
@@ -1078,10 +1066,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Context: the words a model reads before the next one. The text has 33 236.</div>
+<div class="note-text mt-sm">Context: the words a model reads before the next one. The text has 33 236.</div>
 
 <!--
-**Say:** with "of" alone the model says "the"; with "piece of" it says wood, potassium or paper. The question goes on with potassium. A table of every context cannot be filled: 2450 × 2450 × 2450 rows from 33 236 words. The shares have to be computed from weights instead of looked up.
+**Say:** with "of" alone the model says "the", 330 of 1156; after "piece of" the text never holds "the": wood 7, potassium 6, paper 5 of 51 (the number on each bar is its count). The question goes on with potassium. A table of every context cannot be filled: 2450 × 2450 × 2450 rows from 33 236 words. The shares have to be computed from weights instead of looked up.
 (~2 min)
 -->
 
@@ -1109,7 +1097,7 @@ hideInToc: true
 
 ## **2450 classes**
 
-| After "of" | count |
+| After “of” | count |
 |--|--|
 | the | 330 |
 | potassium | 7 |
@@ -1141,9 +1129,9 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-<v-clicks>
+<v-clicks at="+0">
 
-| After "of" | the | wood | potassium | paper | total |
+| After “of”, four of its 228 followers | the | wood | potassium | paper | total |
 |--|--|--|--|--|--|
 | count | 330 | 9 | 7 | 6 | 352 |
 | score = ln count | 5.799 | 2.197 | 1.946 | 1.792 | |
@@ -1154,9 +1142,9 @@ hideInToc: true
 
 </div>
 
-<div v-click>
+<div v-click="4">
 
-<FormulaSteps class="mt-md" steps="\text{the text's word after “a piece of”: potassium} : \quad −\ln \, 0.020 = 3.92" />
+<FormulaSteps class="mt-md" steps="\text{the text's word after “a piece of”: potassium} : \quad −\ln \, (7 \div 352) = 3.92" />
 
 </div>
 
@@ -1164,7 +1152,7 @@ hideInToc: true
 
 <!--
 **Say:** scores equal to ln of the counts give the counted shares back: softmax and ln undo each other. ln 330 = 5.799 is the power of e that gives 330. e to any power is positive; the division makes the shares add to 1, and no share is ever 0. Four of the 228 words that follow "of" are enough to follow by hand; a model scores all 2450.
-**Say:** the loss of a row was −ln of the probability given to its true label. For a text the label is the next word: potassium, share 0.020, loss 3.92. Had the text gone on with "the": −ln 0.938 = 0.06.
+**Say:** the loss of a row was −ln of the probability given to its true label. For a text the label is the next word: potassium, share 7 ÷ 352 = 0.020, loss 3.92. Had the text gone on with "the": −ln 0.938 = 0.06.
 (~2.5 min)
 -->
 
@@ -1176,9 +1164,9 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-<v-clicks>
+<v-clicks at="+0">
 
-| After "of", 352 places | the | wood | potassium | paper | mean loss |
+| After “of”, 352 places | the | wood | potassium | paper | mean loss |
 |--|--|--|--|--|--|
 | share in the text | 0.938 | 0.026 | 0.020 | 0.017 | |
 | all scores 0: share | 0.250 | 0.250 | 0.250 | 0.250 | 1.386 |
@@ -1191,18 +1179,22 @@ hideInToc: true
 
 </div>
 
-<FormulaSteps at="4" class="mt-sm" steps="
+<div v-click="2">
+
+<FormulaSteps at="3" class="mt-sm" steps="
   \text{score} \leftarrow \text{score} + \eta \times \text{miss}
   \text{“the”} \leftarrow 0 + 1 \times (0.938 − 0.250) = 0.688
   \text{slope} = (1.3794 − 1.3863) \div 0.01 = −0.69
 " />
+
+</div>
 
 <div class="note-text mt-sm">Pretraining: this step on the mean of −ln p of the text's word, over a very large text.</div>
 
 <!--
 **Say:** the update of the neuron, the miss times the input, for four neurons at once. At a place where the text goes on with "the", y is 1 for "the" and 0 for the three others. The miss of "the" there is 1 − 0.250 = 0.750; at the 22 other places it is 0 − 0.250. The mean over the 352 places: (330 × 0.750 − 22 × 0.250) ÷ 352 = 0.688, the share in the text minus the share of the model. The input is 1, "the last word is of", so the step is η times the miss; η = 1.
 **Say:** the check is the nudge again: raise the score of "the" by 0.01 and the mean loss falls from 1.3863 to 1.3794, a slope of −0.69, which is minus the miss.
-**Say:** the mean loss: ln 4 = 1.386 with equal shares, 0.846 after one step, 0.302 after 1000, and no lower: the shares are then the text's. No step took a ln, and still the scores arrive at the ln of the counts, up to one constant: 2.866 − (−1.142) = 4.007 = ln 330 − ln 6.
+**Say:** the mean loss: ln 4 = 1.386 with equal shares, 0.846 after one step, 0.302 after 1000, and no lower: the shares are then the text's. No step took a ln, and still the scores arrive at the ln of the counts, up to one constant: 2.8656 − (−1.1417) = 4.007 = ln 330 − ln 6.
 **If asked:** a word that never follows "of" has a miss below 0 at every step: its score keeps falling and its share never reaches 0.
 (~2.5 min)
 -->
@@ -1219,7 +1211,7 @@ class: demo
 <WordLists src="p14_wordlists" word="will" :pass="3000" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens after 3000 passes, mean loss 4.86, on "will": its nearest words are may, would, must, cannot, should, can. Pass 0: one clump, loss 7.80, and the nearest are weight, and, me, power. Pass 100: 5.30. Back to 3000. Chip "piece": quantity, full, nature, form, part, bulk.
+**Do:** it opens after 3000 passes, mean loss 4.86, on "will": its nearest words are may, would, must, cannot, should, can. Pass 0: one clump, loss 7.80, and the nearest are weight, and, me, power. Pass 100: 5.30. Back to 3000; press "centre", where the seven names stand apart, then "all". Chip "piece": quantity, full, nature, form, part, bulk.
 **Do:** chip "of", then "next word": the two numbers of "of" (0.227, −0.776); the score of "the" written out, 3.030 × 0.227 + (−1.978) × (−0.776) + 6.666 = 8.889; the bars of the shares, the counted shares beside them. Chip "because", then "draw" three times: "i", "must", "shall". Each press draws one word from the bars and appends it, and that word's two numbers are the next input.
 **Say:** the neuron of the collisions, 2450 times: one for each next word. Its two inputs are no longer measured; they are two numbers of the word before, and they are trained too. Raise x₁ of "of" by 0.01 and u of "the" rises by 3.030 × 0.01 = 0.030; raise w₁ by 0.01 and it rises by 0.227 × 0.01 = 0.002. The loss has a slope in both, so the step moves both.
 **Say:** words that are followed by the same words end up near each other. The model was given the order of the words and no list of verbs.
@@ -1230,25 +1222,18 @@ class: demo
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # What Each Earlier Word Says about the Next **Word**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p14_three_rows.svg">
 
-| a piece of ___ | the | wood | potassium | paper | acid |
-|--|--|--|--|--|--|
-| a (three back) | 0.80 | 0.02 | 0.08 | 0.08 | 0.02 |
-| piece (two back) | 0.05 | 0.37 | 0.32 | 0.26 | 0 |
-| of (one back) | 0.94 | 0.03 | 0.02 | 0.02 | 0 |
-
-</div>
-
-<div class="note-text mt-md">Counts at each distance, as shares of five words. "piece" one back says "of", 51 of 57; two back: wood 7, potassium 6, paper 5.</div>
+<div class="note-text mt-sm">“a piece of ___”: counts at each distance. “piece” one back: “of”, 51 of 57; two back: wood 7, potassium 6, paper 5.</div>
 
 <!--
 **Say:** "of" alone votes for "the"; "piece" votes for wood, potassium and paper. The counts: after "of" one back 330, 9, 7, 6, 0; "piece" two back 1, 7, 6, 5, 0; "a" three back 41, 1, 4, 4, 1.
-**Say:** the place is part of the input: one place back "piece" says "of"; two places back it says what the piece is made of. "of the" stands 330 times, "the of" never. The transformer of 2017 adds a list of numbers for the place to the list of the word.
+**Say:** the place is part of the input: one place back "piece" says "of"; two places back it says what the piece is made of. "of the" stands 330 times, "the of" never. The transformer, the kind of model published in 2017 that GPT-2 and the chat assistants are, adds a list of numbers for the place to the list of the word.
 **If asked:** the text holds "a piece of" 28 times: potassium 4, paper 3, wood 1; the 7 of 51 for wood belongs to "piece of".
 (~1.5 min)
 -->
@@ -1273,7 +1258,7 @@ class: fill
   \frac{e^{0}}{22.09} = \frac{1}{22.09} = 0.045
 " />
 
-<div class="note-text mt-md">Scores by multiply-and-add, weights by softmax, then a weighted mean. "the" falls from 0.94 to 0.13; potassium rises from 0.02 to 0.29.</div>
+<div class="note-text mt-md">Scores by multiply-and-add, weights by softmax, then a weighted mean. <span v-click="4">“the” falls from 0.94 to 0.13; potassium rises from 0.02 to 0.29.</span></div>
 
 </div>
 
@@ -1288,7 +1273,7 @@ class: fill
 <!--
 **Ask:** in "a piece of ___", which of the three words tells you the next one?
 **Say:** the last word asks, every word answers. "of" asks with the two numbers (3, 0); "piece" holds (1, 0); "a" and "of" itself hold (0, 0): lists of the kind every word has, set by hand here. The multiply-and-add is the neuron's score. Softmax of 0, 3, 0 gives the weights 0.045, 0.909, 0.045; they add to 1, so the weighted sum is already the mean. The row of results: the 0.13, wood 0.34, potassium 0.29, paper 0.24, acid 0.00.
-**Say:** the first choice is now wood; the text holds potassium, with 0.29. Its loss falls from −ln 0.020 = 3.92 to −ln 0.292 = 1.23.
+**Say:** the first choice is now wood; the text holds potassium, with 0.29. Its loss falls from −ln (7 ÷ 352) = 3.92 to −ln 0.292 = 1.23.
 **Say:** here each word answers with a counted row, so that every number can be checked. In a trained model it answers with a list of numbers, and the scores of the next word are computed from the mixed list, as in the demo of two numbers.
 (~3 min)
 -->
@@ -1300,7 +1285,7 @@ class: demo
 
 # The Mean Loss against the Score of a **Pair**
 
-<div class="note-text">The mean loss falls as the score rises: the downhill step raises it. A weight fixed at one place is wrong in one context.</div>
+<div class="note-text">The mean loss falls as the score rises. A weight fixed at one place fails in one context.</div>
 
 <AttentionLines src="p14_attention" context="piece" :score="3" :rules="true" class="fig-fill mt-sm" />
 
@@ -1308,7 +1293,7 @@ class: demo
 **Do:** it opens on "a piece of", score 3: weights 0.045, 0.909, 0.045, mean loss 1.28 over the 8 places of the text (potassium 4, paper 3, wood 1). Score to 3.5: 1.25. To 0: three equal weights, 2.03. To 6: 1.21; it cannot go below 1.20. Back to 3.
 **Ask:** before the switch: in "of the carbonic ___", which word should get the weight?
 **Do:** switch to "of the carbonic": the 0.909 moves to the last word, acid 0.93, mean loss 0.07; at 0 it is 0.70. The lines "at the score 3" read, for potassium: 1.23 by the lists, 1.23 with the weight always two back, 3.33 always one back; for acid: 0.07, 0.88, 0.07.
-**Say:** the 3 was set by hand. From 3 to 3.5 the mean loss falls from 1.28 to 1.25: the loss has a slope in the score, and the step that moved the four scores moves the lists that make it.
+**Say:** the 3 was set by hand; the downhill step would raise it. From 3 to 3.5 the mean loss falls from 1.28 to 1.25: the loss has a slope in the score, and the step that moved the four scores moves the lists that make it.
 **Say:** a fixed place is right in one of the two contexts. Weights computed from the lists are right in both: "carbonic" holds (0, 1) and asks (0, 3).
 (~3 min)
 -->
@@ -1321,7 +1306,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-| | Built in this lecture | GPT-2, 2019 |
+| | Built in this lecture | GPT-2, the largest of four, 2019 |
 |--|--|--|
 | tokens | 2450 words | 50 257 pieces |
 | numbers a token holds | 2 | 1600 |
@@ -1340,8 +1325,10 @@ hideInToc: true
 <div class="note-text mt-sm">Parameter: a number the model leaves open, set by training. Layer: one round of attention, then neurons; its lists go into the next round.</div>
 
 <!--
-**Say:** the same parts, more of each. A layer is one round: every token's list is mixed by attention with the lists before it, then passed through neurons; the lists that come out are the input of the next round. A round holds about 12 tables of 1600 × 1600 numbers: four for attention, eight for its neurons. 48 rounds: 1.47 × 10⁹. With the lists of the 50 257 pieces: 1.55 × 10⁹; the paper's table says 1542 million.
-**Say:** the context is what the model reads at once: 1024 tokens. Every pair of them can have a score: 1024 × 1024 = 1 048 576 cells in a round, half of them unused, because a token does not look ahead. Faraday's six lectures are 33 236 words: at the last word, 32 212 are out of reach. GPT-2 was trained on 40 GB of text, about 220 000 times the six lectures.
+**Say:** GPT-2: a language model OpenAI published in 2019 together with its trained numbers, so its parts can be counted. The paper has four sizes, 12 to 48 layers; these are the numbers of the largest.
+**Say:** the same parts, more of each. A layer is one round: every token's list is mixed by attention with the lists before it, then passed through neurons; the lists that come out are the input of the next round. A round holds about 12 tables of 1600 × 1600 numbers: four for attention, eight for its neurons. 48 rounds: 1.47 × 10⁹. With the lists of the 50 257 pieces: 1.55 × 10⁹; the paper's table says 1542 million. The weights of the 50 257 sums are these same lists, used a second time, so they are counted once; the lecture's own model keeps two sets.
+**Say:** the context is what the model reads at once: 1024 tokens. Every pair of them can have a score: 1024 × 1024 = 1 048 576 cells, half of them unused, because a token does not look ahead; and a round asks with several lists side by side (heads), each with such a table of its own. Faraday's six lectures are 33 236 words: at the last word, 32 212 are out of reach. GPT-2 was trained on 40 GB of text, about 220 000 times the six lectures.
+**If asked:** 1024 tokens is the context of 2019; later models read more at once, and the documentation of the tool in use gives its number.
 **If asked:** GPT-3, 2020: 96 layers, lists of 12 288 numbers, a context of 2048 tokens; 12 × 12 288² × 96 = 1.74 × 10¹¹, and the paper says 175.0 billion. Each parameter is about one multiply-add per token: the work a graphics card does side by side.
 (~2 min)
 -->
@@ -1366,26 +1353,25 @@ hideInToc: true
 # The Scores Divided by a Temperature **T**
 
 <FormulaSteps steps="
-  \frac{\text{score}}{T}
-  \frac{5.799}{2} = 2.900
+  \text{score} \div T = 5.799 \div 2 = 2.900
   e^{2.900} = \sqrt{330} = 18.17
 " />
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| T | e<sup>score ÷ T</sup> | shares: the, wood, potassium, paper | two draws agree |
-|--|--|--|--|
-| 0.5 | 108 900, 81, 49, 36 | 0.998, 0.001, 0.000, 0.000 | 0.997 |
-| 1 | 330, 9, 7, 6 | 0.938, 0.026, 0.020, 0.017 | 0.880 |
-| 2 | 18.17, 3, 2.65, 2.45 | 0.692, 0.114, 0.101, 0.093 | 0.510 |
+| T | the | wood | potassium | paper | two draws agree |
+|--|--|--|--|--|--|
+| 0.5 | 0.998 | 0.001 | 0.000 | 0.000 | 0.997 |
+| 1 | 0.938 | 0.026 | 0.020 | 0.017 | 0.880 |
+| 2 | 0.692 | 0.114 | 0.101 | 0.093 | 0.510 |
 
 </div>
 
-<div class="note-text mt-md">T, the temperature, divides every score before softmax. T = 2 takes the square roots of 330, 9, 7, 6; T = 0.5 squares them.</div>
+<div class="note-text mt-md">T divides every score before softmax. T = 2: the square roots of 330, 9, 7, 6; T = 0.5: their squares.</div>
 
 <!--
-**Say:** the model does not write its first choice; it draws from the shares, as the counted model did. Before the draw every score is divided by T. Half a power is a square root: 18.17 × 18.17 = 330, so e to half of 5.799 is 18.17. A low T sharpens the shares toward the first choice; a high T flattens them.
-**Say:** two draws give the same word with probability 0.938² + 0.026² + 0.020² + 0.017² = 0.880 at T = 1 and 0.510 at T = 2. Over a reply of many words two draws part: the same question, two answers.
+**Say:** the model does not write its first choice; it draws from the shares, as the counted model did. Before the draw every score is divided by T, the temperature. Half a power is a square root: 18.17 × 18.17 = 330, so e to half of 5.799 is 18.17. A low T sharpens the shares toward the first choice; a high T flattens them.
+**Say:** two draws give the same word with probability 0.9375² + 0.0256² + 0.0199² + 0.0170² = 0.880 at T = 1 and 0.510 at T = 2. Over a reply of many words two draws part: the same question, two answers.
 (~1.5 min)
 -->
 
@@ -1396,13 +1382,13 @@ class: demo
 
 # The Shares at Five **Temperatures**
 
-<div class="note-text">Each chip divides every score by one number before softmax. "draw" writes twenty next words.</div>
+<div class="note-text">Each chip divides every score by one number before softmax. “draw” writes twenty next words.</div>
 
 <SoftmaxTemperature src="p14_text" prompt="of" :words="['the', 'wood', 'potassium', 'paper']" :scores="[5.799, 2.197, 1.946, 1.792]" :t="1" class="fig-fill mt-sm" />
 
 <!--
 **Ask:** before the chip 0.1: what does the model write after "of", every time?
-**Do:** it opens on 0.938, 0.026, 0.020, 0.017. Chip 0.1: the share of "the" is 1.000; "draw": twenty times "the". Chip 2: the 0.692, potassium 0.101; "draw": the 16, wood 1, potassium 1, paper 2; "draw" again: 15, 1, 1, 3.
+**Do:** it opens on 0.938, 0.026, 0.020, 0.017; two draws agree with probability 0.880. Chip 0.1: the share of "the" is 1.000; "draw": twenty times "the". Chip 2: the 0.692, potassium 0.101; "draw": the 16, wood 1, potassium 1, paper 2; "draw" again: 15, 1, 1, 3.
 **Say:** the same shares, two presses, two tallies: a reply is drawn. No temperature makes potassium the first choice: the order of the scores stays.
 **If asked:** chip 3: 0.543, 0.164, 0.150, 0.143. Chip 0.5: the 0.998. At 1, two presses: 20, 0, 0, 0 and 17, 3, 0, 0.
 (~3 min)
@@ -1410,30 +1396,28 @@ class: demo
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # A Question Continued by Its **Answer**
 
-```text
-Why does a piece of potassium decompose water?
-Because it finds oxygen in the water.
-```
+<img class="fig fig-fill mt-sm" src="/figures/viz_p14_chat_line.svg">
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
-| Training | What the model does after it |
+| Training | What the model does after a question |
 |--|--|
-| Pretraining, on any text | continues any text |
-| Instruction tuning: more training, on instructions followed by good answers | continues a question with an answer |
+| Pretraining, on any text | continues it as any text |
+| Instruction tuning: more training, on instructions and good answers | continues it with an answer |
 
 </div>
 
-<div class="note-text mt-md">Lecture IV, as printed: one of 88 question marks in the six lectures. A chat is one text; the reply is drawn token by token.</div>
+<div class="note-text mt-sm">Lecture IV, as printed: one of 88 question marks in the six lectures. A chat is one text.</div>
 
 <!--
 **Say:** the text itself continues a question with its answer. A pretrained model continues any text; more training on instructions paired with good answers makes it continue a question with an answer. The chat tool writes the question into one text; the model gives the shares of the next token, one is drawn and appended, and so on, until the token that means "end of text" is drawn.
 **Say:** under the counted pairs the seven words of this answer have the shares 0.010, 0.217, 0.001, 1.000, 0.041, 0.318, 0.041: product 1.3 × 10⁻⁹, once in 780 million draws.
-**If asked:** the answers used in instruction tuning are written by people; in a second step people rank the model's own answers and the model is trained on the ranking (Ouyang et al., 2022).
+**If asked:** the answers used in instruction tuning are written by people; in a second step people rank the model's own answers, a second model is trained to predict the ranking, and the first is trained to raise that score (Ouyang et al., 2022).
 (~1.5 min)
 -->
 
@@ -1450,14 +1434,14 @@ hideInToc: true
 |--|--|--|--|
 | 1 of 122 | 29 of 59 | 1 of 230 | 2 of 3 |
 
-The share of "oxygen does not support combustion" after "oxygen", and whether the text holds the sentence.
+The share of “oxygen does not support combustion” after “oxygen”, and whether the text holds the sentence.
 
 </template>
 <template #answer>
 
 | Share | The text holds |
 |--|--|
-| 1 ÷ 122 × 29 ÷ 59 × 1 ÷ 230 × 2 ÷ 3 = 1.2 × 10⁻⁵ | "the nitrogen does not support combustion"; "this oxygen supports the combustion" |
+| 1 ÷ 122 × 29 ÷ 59 × 1 ÷ 230 × 2 ÷ 3 = 1.2 × 10⁻⁵ | “the nitrogen does not support combustion”; “this oxygen supports the combustion” |
 
 </template>
 </QuickCheck>
@@ -1475,21 +1459,21 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-<v-clicks>
+<v-clicks at="+0">
 
-| Written by | Text |
+| Written by | Text (runs 1 and 2 of five, 22 December 2026) |
 |--|--|
 | the student | `Train a classifier for signal against background and report the accuracy`, the file attached |
 | the model, token by token | a program of 18 lines; near its end: `print('acc',accuracy_score(yt,pred),'auc',roc_auc_score(yt,p))` |
 | the tool that ran the program | `acc 0.8415854545454545 auc 0.9100056899365148` |
 | the model, token by token | 84.2% |
-| the model, in run 2 | "300 iterations at most"; its program sets `max_iter=500` |
+| the model, in run 2 | “300 iterations at most”; its program sets `max_iter=500` |
 
 </v-clicks>
 
 </div>
 
-<div class="note-text mt-md">Runs 1 and 2 of five, 22 December 2026. Tool call: the model writes a program; a tool runs it and appends what it prints.</div>
+<div class="note-text mt-md">Tool call: the model writes a request, here a program; the chat tool carries it out and appends the result.</div>
 
 <!--
 **Say:** unpacked, the file is 195.5 MB of text. The program read it, all of it; the model read what the program printed. The model writes text that is a program. The chat tool, not the model, runs the program on the file and appends what it printed to the chat's text. The model then continues that text: "84.2%" is 0.8415… read off the appended line.
@@ -1508,7 +1492,7 @@ hideInToc: true
 
 | The model | Seen in this lecture | Check |
 |--|--|--|
-| gives shares to words, no number for "true" | "oxygen does not support combustion": 1.2 × 10⁻⁵ | verify: open the source |
+| gives shares to words, no number for “true” | “oxygen does not support combustion”: 1.2 × 10⁻⁵ | verify: open the source |
 | draws every token | two draws agree: 0.880; five runs, three sets of test rows | verify: ask five times |
 | reads only its context | a file of 195.5 MB; the model read the printed lines | verify: count the rows yourself |
 | writes digits as tokens, unless a tool computes | 0.8415854545454545, printed by Python, copied as 84.2% | verify: find the printed line |
@@ -1561,7 +1545,7 @@ class: fill
 
 # What the Classifier at 100% **Learned**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_answer.svg">
 
@@ -1571,9 +1555,9 @@ class: fill
 
 | Check log | |
 |--|--|
-| predicted | without `Weight`, no single cut far above 70% |
-| verified | the cut on `Weight` counted again: 100 000 of 100 000 test rows |
-| validated | each of the 31 columns left out in turn: without `Weight` 69.7%; a recorded collision has no `Weight` |
+| predicted | no single cut far above 70% |
+| verified | 100 000 of 100 000 test rows, counted again |
+| validated | each column left out in turn: without `Weight` 69.7%; no recorded collision has it |
 
 </div>
 
@@ -1585,6 +1569,7 @@ class: fill
 
 <!--
 **Say:** every bar is a rule built today, on the same 100 000 test rows: 66.0, 69.7, 72.3, 71.7, 75.1, 95.1, 100.0%. The rule at 100% is one cut, on `Weight`, a column no recorded collision has.
+**Say:** the check log: the prediction is for a cut without `Weight`; the count and the 31 columns left out in turn are for the one cut at 100%.
 **Say:** the row of slide 6: the cut, the neuron by hand, the trained neuron and the 30 columns all call it background (ŷ = 0.34, 0.24, 0.27, 0.40). With `Weight` its product alone is −11.14 × (−0.877) = +9.77, and ŷ is 0.79; the cut on `Weight` calls it signal, 0.00081 < 0.01. That is what the rule at 100% learned.
 (~1.5 min)
 -->
@@ -1699,7 +1684,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Three neurons: "above 110", "above 155", "the first and not the second". −999.0 lies below both cuts.</div>
+<div class="note-text mt-sm">Three neurons: “above 110”, “above 155”, “the first and not the second”. −999.0 lies below both cuts.</div>
 
 ---
 hideInToc: true
@@ -1760,7 +1745,7 @@ class: demo
 hideInToc: true
 ---
 
-# Classifiers in the ATLAS Challenge and in FPGA **Triggers**
+# Classifiers in the Challenge and in **Triggers**
 
 <div class="grid-2 gap-md mt-md">
 
@@ -1823,12 +1808,12 @@ hideInToc: true
 | Efficiency of the cut at 30 GeV, blocks of 5000 rows | |
 |--|--|
 | 50 shuffled blocks: their scatter s | 0.0115 |
-| √n ÷ N for one block | 0.0184 |
-| √n ÷ N × √(1 − 0.5777) | 0.0119 |
+| √ n ÷ N for one block | 0.0184 |
+| √ n ÷ N × √ (1 − 0.5777) | 0.0119 |
 
 </div>
 
-<div class="note-text mt-md">n cannot exceed N: a large share scatters less than √n ÷ N says. Blocks in file order scatter more: 0.0140.</div>
+<div class="note-text mt-md">n cannot exceed N: a large share scatters less than √ n ÷ N says. Blocks in file order scatter more: 0.0140.</div>
 
 ---
 hideInToc: true
@@ -1886,7 +1871,7 @@ hideInToc: true
   −\ln \, 0.413 = 0.88
 " />
 
-<div class="note-text mt-md">"carbonic" holds (0, 1) and asks (0, 3): its score with itself is 3, with "of" and "the" 0.</div>
+<div class="note-text mt-md">“carbonic” holds (0, 1) and asks (0, 3): its score with itself is 3, with “of” and “the” 0.</div>
 
 <!--
 **Say:** loss of a word: −ln p, for the word the text holds. "of the carbonic" stands five times in the text, each time before "acid"; here the last word decides, in "a piece of" the word before it. The shares of wood, potassium and paper are 0 in all three rows.
@@ -1898,7 +1883,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Two and Eight Numbers per Word, on a Lecture Not Trained **On**
+# Two and Eight Numbers per Word, on Lecture **VI**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1913,7 +1898,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">More numbers and more passes fit Lectures I–V better. On Lecture VI the loss is lower after 300 passes than after 3000.</div>
+<div class="note-text mt-md">More numbers and passes fit Lectures I–V better. On Lecture VI the loss is lower after 300 passes than after 3000.</div>
 
 <!--
 **Say:** after 1000 passes on Lecture VI: 5.48 with two numbers per word, 5.36 with eight, both between the two rows of the table. A model is judged on text no step has seen, as the neuron is on the test rows.
@@ -1936,7 +1921,7 @@ Train a classifier for signal against background and report the accuracy
 |--|--|--|--|--|
 | 1 | 84.2% | `b` + `v`, 550 000 | 65.9% | ROC area 0.910 |
 | 2 | 84.2% | `b` + `v`, 550 000 | 65.9% | AMS 4.99, cut picked on the test rows |
-| 3 | 84.1%, 84.2% | `b`, then `v` | 66.0%, 65.9% | ROC area 0.909, 0.911 |
+| 3 | 84.1%, 84.2% | `b`, then `v` | 66.0%, 65.8% | ROC area 0.909, 0.911 |
 | 4 | 84.2% | `v`, 450 000 | 65.8% | AMS 3.56, cut picked on the test rows |
 | 5 | 84.2% | `v`, 450 000 | 65.8% | AMS 3.56, cut picked on the test rows |
 
@@ -1946,6 +1931,7 @@ Train a classifier for signal against background and report the accuracy
 
 <!--
 **Say:** the same method five times, so the accuracies agree to 0.001; what changed is the test rows chosen and what else came with the number. A reply is drawn word by word, as on the slide "The Shares at Five Temperatures", so ask more than once.
+**If asked:** run 3 wrote 0.659 for "always background" on the `v` rows; its program printed 0.6585, the count is 296 317 ÷ 450 000 = 0.65848, so 65.8%: 0.659 is a number rounded twice.
 **Say:** ± = √n ÷ N × √(1 − share) = √378 900 ÷ 450 000 × √0.158 = 0.0014 × 0.40 = 0.0005.
 **If asked:** AMS is the challenge's own score, a significance from the weighted signal and background kept; a cut chosen on the rows it is scored on gives an optimistic value.
 (~0 min)

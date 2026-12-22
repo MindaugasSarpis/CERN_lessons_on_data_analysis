@@ -130,7 +130,7 @@ const props = defineProps({
   pass: { type: Number, default: -1 },
   near: { type: Number, default: 6 },
   view: { type: String, default: 'map' },
-  instruction: { type: String, default: 'Click a word or a chip. Step the passes. Then “draw”.' },
+  instruction: { type: String, default: 'Click a word. Step the passes. Then “next word”, “draw”.' },
   syncId: { type: String, default: '' },
 })
 

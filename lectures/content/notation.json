@@ -368,7 +368,7 @@
     "b"
    ],
    "read": "f of x",
-   "meaning": "a the slope (unit of y per unit of x), b the constant term; the same b is the bias in Lecture 14",
+   "meaning": "slope a (unit of y per unit of x), constant term b; in a neuron b is the bias",
    "first": "week 4 as a rate in words, week 9",
    "week": 9,
    "rule": "axes named in words where a letter would clash (week 9's planets)"

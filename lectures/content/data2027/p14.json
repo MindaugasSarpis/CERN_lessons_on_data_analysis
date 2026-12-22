@@ -258,6 +258,11 @@
   "unit": "collisions",
   "value": 691.98861
  },
+ "baseline_v_share": {
+  "how": "always background on the rows of KaggleSet v",
+  "unit": "share",
+  "value": 0.65848222
+ },
  "best_single_cut_30_column": {
   "how": "column of the best single cut over the 30 columns",
   "unit": "",
@@ -1104,6 +1109,28 @@
   "how": "different triples",
   "unit": "triples",
   "value": 27102
+ },
+ "candle_excerpts": {
+  "how": "NextWordCounts: the sentences shown for the words the opening passage does not hold; each stands in the text as written and holds its word, none holds the question or its answer",
+  "unit": "",
+  "value": {
+   "because": {
+    "lecture": "III",
+    "text": "Why does the ice float?—think of that, and philosophise. Because the ice is larger than the quantity of water which can produce it; and therefore the ice weighs the lighter, and the water is the heavier."
+   },
+   "carbonic": {
+    "lecture": "V",
+    "text": "There, you see, we have this bladder floating on the carbonic acid; and if I evolve some more of the carbonic acid, the bladder will be lifted up higher."
+   },
+   "piece": {
+    "lecture": "VI",
+    "text": "Here is the jar of oxygen, and here is the piece of charcoal, to which I have fastened a little piece of wood, which I can set fire to, and so commence the combustion, which I could not conveniently do without."
+   },
+   "water": {
+    "lecture": "III",
+    "text": "Why does the ice float?—think of that, and philosophise. Because the ice is larger than the quantity of water which can produce it; and therefore the ice weighs the lighter, and the water is the heavier."
+   }
+  }
  },
  "candle_false_sentence": {
   "how": "count of each pair / pairs its first word starts, the product, and whether the words stand in the text in this order",
@@ -3735,6 +3762,18 @@
    "parameters_millions": 1542,
    "pieces": 50257,
    "text_GB": 40
+  }
+ },
+ "pub_gpt2_smallest": {
+  "how": "published; opened 22 Dec 2026",
+  "quote": "Table 2. Architecture hyperparameters for the 4 model sizes: 117M 12 768; 345M 24 1024; 762M 36 1280; 1542M 48 1600",
+  "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf (Radford et al., 2019)",
+  "unit": "",
+  "value": {
+   "layers": 12,
+   "list_length": 768,
+   "models": 4,
+   "parameters_millions": 117
   }
  },
  "pub_gpt3_sizes": {

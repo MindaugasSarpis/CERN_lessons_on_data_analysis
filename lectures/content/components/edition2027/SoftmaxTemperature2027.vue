@@ -20,7 +20,8 @@
   it is printed to three decimals (the slide's `scores`) and used with every
   digit, so e^score is the count itself (330, not 329.97). "draw" draws `draws` words with the shares of
   the temperature shown; pressing it again draws another twenty; a change of
-  temperature empties the tally.
+  temperature empties the tally. Beside it: the temperature and how likely two
+  draws give the same word, the sum of the squared shares.
 
   The draws use the kit's generator, mulberry32(seed + n − 1) for the n-th
   press: a word is the first whose running share passes r × the total. The
@@ -42,6 +43,8 @@
       0.093; drawn 16, 1, 1, 2 then 15, 1, 1, 3
     T = 3: 0.543, 0.164, 0.150, 0.143; drawn 14, 2, 1, 3 then 14, 1, 1, 4
     T = 0.1: shares 1.000, 0.000, 0.000, 0.000; drawn 20, 0, 0, 0 twice
+    two draws agree (p14.json softmax_of): T = 0.1 1.000 · 0.5 0.997 · 1 0.880 ·
+      2 0.510 · 3 0.365
 -->
 <script setup>
 import { computed, watchEffect } from 'vue'
@@ -124,8 +127,9 @@ watchEffect(() => {
 // ---- how the numbers are written ----------------------------------------------------------------------
 // a share below 0.0000005 prints as 0.000 (fmt cannot round a number JavaScript writes with an exponent)
 const three = (v) => fmt(Math.abs(v) < 5e-7 ? 0 : v, { digits: 3 })
+// e to a power: whole when it is a whole number (a count, its square), else four digits; a power of ten from 10⁶
 function big(v) {
-  if (v < 1e5) return v >= 99.95 ? fmt(v, { digits: 0 }) : fmt(v, { sig: 3 })
+  if (v < 1e6) return Math.abs(v - Math.round(v)) < 1e-6 * v ? fmt(Math.round(v)) : fmt(v, { sig: 4 })
   const k = Math.floor(Math.log10(v))
   return `${fmt(v / 10 ** k, { digits: 1 })} × ${pow10(k)}`
 }
@@ -138,9 +142,9 @@ const pic = computed(() => {
   if (!w || !h || !ready.value) return null
   const n = words.value.length
   const l = 16
-  const cScore = l + Math.max(118, w * 0.22)
-  const cOver = cScore + Math.max(82, w * 0.13)
-  const cExp = cOver + Math.max(104, w * 0.17)
+  const cScore = l + Math.max(118, w * 0.21)
+  const cOver = cScore + Math.max(82, w * 0.125)
+  const cExp = cOver + Math.max(96, w * 0.15)
   const barX = cExp + 22
   const cDrawn = w - 16
   const barMax = Math.max(40, cDrawn - 52 - barX - 52)
@@ -151,7 +155,7 @@ const pic = computed(() => {
     const y = head + 14 + k * pitch
     return {
       word, mid: y + pitch / 2,
-      score: three(scores.value[k]), over: fmt(now.value.z[k], { sig: 4 }), e: big(now.value.e[k]),
+      score: three(scores.value[k]), over: three(now.value.z[k]), e: big(now.value.e[k]),
       bw: Math.max(1, barMax * now.value.share[k]), share: three(now.value.share[k]),
       drawn: tally.value ? fmt(tally.value[k]) : '',
     }
@@ -173,17 +177,15 @@ function press(id) {
   if (id === 'draw') state.press += 1
   else if (id !== state.T) { state.T = id; state.press = 0 }
 }
-const readout = computed(() => {
-  const rows = [{ label: '*T*', value: fmt(state.T) }]
-  words.value.forEach((word, k) => rows.push({ label: `share of “${word}”`, value: three(now.value.share[k]), tone: k === 0 ? 'own' : null }))
-  rows.push({ label: 'drawn', value: tally.value ? tally.value.map((v) => fmt(v)).join(', ') : '–', tone: 'read' })
-  return rows
-})
+const readout = computed(() => [
+  { label: '*T*', value: fmt(state.T) },
+  { label: 'two draws agree', value: three(now.value.share.reduce((sum, v) => sum + v * v, 0)), tone: 'own' },
+])
 const label = computed(() => (ready.value ? `the scores of ${words.value.join(', ')} after “${prompt.value}” at temperature ${fmt(state.T)}: shares ${now.value.share.map(three).join(', ')}` : ''))
 </script>
 
 <template>
-  <DemoFrame class="smt" :ready="ready" side="13.5rem" :instruction="instruction">
+  <DemoFrame class="smt" :ready="ready" side="12.5rem" :instruction="instruction">
     <template #plot>
       <DemoPlot :box="box" :label="label">
         <template v-if="pic">
@@ -227,7 +229,11 @@ const label = computed(() => (ready.value ? `the scores of ${words.value.join(',
 
 <style scoped>
 .smt text { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: var(--fig-tick-label); }
-.smt text.smt-word { fill: var(--fg); font-size: var(--fig-axis-label); }
+.smt text.smt-word,
+.smt text.smt-fg,
+.smt text.smt-own,
+.smt text.smt-read { font-size: var(--fig-axis-label); }
+.smt-word { fill: var(--fg); }
 .smt-dim { fill: var(--dim); }
 .smt-fg { fill: var(--fg); }
 .smt-own { fill: var(--demo-c4); }
@@ -235,5 +241,4 @@ const label = computed(() => (ready.value ? `the scores of ${words.value.join(',
 .smt-bar { fill: var(--demo-c4); stroke: none; }
 .smt-rule { stroke: var(--hair-strong); stroke-width: 1; }
 .smt :deep(.demo-tone-own) { color: var(--demo-c4); }
-.smt :deep(.demo-tone-read) { color: var(--demo-c3); }
 </style>

@@ -14,7 +14,8 @@ p14.json; a difference stops the build (_same).
 The slide of each figure (deck 14_Machine_Learning.md): opening 4,
 collision 6, cut 8, points 13, share 16, exp 17, sigmoid 18, ln 20, loss 21,
 step_loss 23, training 26, calibration 27, products 28, weight 30,
-pair_score 45, answer 56; For the Curious: window 62, bend 69.
+two_contexts 39, three_rows 44, pair_score 45, chat_line 51, answer 56; For
+the Curious: window 62, bend 69.
 One row is followed from the score to the loss, row 100000 at the weights of
 the cut (w1 = -0.03, w2 = 0, b = 0.9): ringed in points, its u = -0.650 in exp
 and sigmoid, its loss in loss.
@@ -257,23 +258,24 @@ def _points():
     ax.text(31.5, ylim[1] - 3, "cut at 30 GeV", color=style.FG, fontsize=TXT, ha="left",
             va="top")
     ax.plot(x1[k], x2[k], "o", ms=13, mfc="none", mec=style.FG, mew=1.6, zorder=5)
+    ground = dict(boxstyle="square,pad=0.2", fc=style.BG, ec="none")   # no point shines through a label
     ax.annotate(f"row 100000\n({row['x1']:.3f}, {row['x2']:.3f})", xy=(x1[k], x2[k]),
                 xytext=(72, 118), textcoords="data", color=style.FG, fontsize=TXT,
-                ha="left", va="center", linespacing=1.3,
+                ha="left", va="center", linespacing=1.3, bbox=ground, zorder=6,
                 arrowprops=dict(arrowstyle="-", color=style.FG, lw=0.9, shrinkA=2, shrinkB=8))
     handles = [Line2D([], [], ls="", marker="o", ms=6, color=c, label=f"{n} ({style.thousands(m)})")
                for c, n, m in ((SIG, "signal", int(y.sum())), (BKG, "background", int((1 - y).sum())))]
     ax.legend(handles=handles, loc="upper right", fontsize=11.5, handletextpad=0.3)
     ax.text(0.975, 0.80, f"{beyond} of 2000 rows lie\nbeyond the frame", transform=ax.transAxes,
-            color=style.FG2, fontsize=11, ha="right", va="top", linespacing=1.2)
+            color=style.FG2, fontsize=11, ha="right", va="top", linespacing=1.2, bbox=ground, zorder=6)
     ax.set(xlabel=X1, ylabel=X2, xlim=xlim, ylim=ylim)
     style.save(fig, "viz_p14_points")
 
 
 def _share():
     """The share of signal per 10 GeV of x1 with its ± (√n ÷ N × √(1 −
-    share)), the bin 30-40 GeV read out, and what the cut at 30 GeV says:
-    1 below, 0 above."""
+    share)), the bin of row 100000 (50-60 GeV) read out, and what the cut at
+    30 GeV says: 1 below, 0 above."""
     s, b = x1_hists()
     n = s + b
     share = _same(s / n, "x1_share_signal_per_bin")
@@ -285,10 +287,13 @@ def _share():
             ha="left", va="top", linespacing=1.3)
     ax.errorbar(mid, share[:15], yerr=pm[:15], xerr=5, fmt="o", ms=5, color=style.FG,
                 elinewidth=1.0, capsize=0, zorder=4)
-    ax.plot(mid[3], share[3], "o", ms=8, color=READ, zorder=5)
-    ax.annotate(f"30–40 GeV: {share[3]:.2f}", xy=(mid[3], share[3]), xytext=(14, 4),
-                textcoords="offset points", color=READ, fontsize=TXT, ha="left", va="bottom")
-    ax.text(148, 0.30, f"± of each share: {pm[:15].min():.3f} to {pm[:15].max():.3f}",
+    k = int(num("cut_three_rows")["rows"]["100000"]["x1"] // 10)
+    assert k == 5 and round(share[k], 2) == 0.28
+    ax.plot(mid[k], share[k], "o", ms=8, color=READ, zorder=5)
+    ax.annotate(f"50–60 GeV: {share[k]:.2f},\nthe bin of row 100000", xy=(mid[k], share[k]), xytext=(12, 6),
+                textcoords="offset points", color=READ, fontsize=TXT, ha="left", va="bottom",
+                linespacing=1.25)
+    ax.text(148, 0.24, f"± of each share: {pm[:15].min():.3f} to {pm[:15].max():.3f}",
             color=style.FG2, fontsize=11, ha="right", va="bottom")
     ax.set(xlabel=X1, ylabel="share of signal", xlim=(0, 150), ylim=(-0.04, 1.08))
     style.save(fig, "viz_p14_share")
@@ -591,7 +596,7 @@ def _products():
 def _weight():
     """`Weight` of all 818 238 rows on a logarithmic axis, the rows of each
     label per tenth of a decade; nothing between 0.0057 and 0.0195, the cut
-    at 0.01 in the gap."""
+    at 0.01 in the gap; the value of row 100000 marked."""
     table = num("atlas_kaggleset_table")["all"]
     s, b = ({int(k): n for k, n in num("weight_bins")[lab].items()} for lab in ("signal", "background"))
     assert sum(s.values()) == table["signal"] and sum(b.values()) == table["background"]
@@ -603,8 +608,8 @@ def _weight():
     assert hi == num("atlas_weight_background_min")
     assert math.floor(math.log10(num("atlas_weight_background_max")) * 10) == max(b)
     assert num("atlas_weight_below_0p01") == {"background": 0, "signal": table["signal"]}
-    fig, ax = plt.subplots(figsize=(6.2, 3.2))
-    for bins, c, name, at in ((s, SIG, "signal", (1.7e-3, 1.0e5)), (b, BKG, "background", (0.1, 0.8e5))):
+    fig, ax = plt.subplots(figsize=(6.2, 2.75))
+    for bins, c, name, at in ((s, SIG, "signal", (1.7e-3, 1.25e5)), (b, BKG, "background", (0.1, 0.8e5))):
         ks = np.arange(min(bins), max(bins) + 1)
         counts = np.array([bins.get(int(k), 0) for k in ks])
         edges = 10.0 ** (np.append(ks, ks[-1] + 1) / 10)
@@ -616,6 +621,11 @@ def _weight():
     ax.text(0.0094, 1.5e5, "0.01", color=style.FG, fontsize=TXT, ha="right", va="top")
     ax.text(0.0265, 1.5e5, f"nothing between\n{lo:.4f} and {hi:.4f}",
             color=style.FG2, fontsize=11.5, ha="left", va="top", linespacing=1.2)
+    w0 = float(first_row()["Weight"])
+    assert f"{w0:.5f}" == "0.00081"
+    ax.annotate(f"row 100000:\n{w0:.5f}", xy=(w0, s[math.floor(math.log10(w0) * 10)] + 2e3), xytext=(1.55e-3, 7.2e4),
+                textcoords="data", color=READ, fontsize=11.5, ha="center", va="center", linespacing=1.2,
+                arrowprops=dict(arrowstyle="-|>", color=READ, lw=1.1, shrinkA=1, shrinkB=0, mutation_scale=9))
     ax.set_xscale("log")
     ax.yaxis.set_major_formatter(style.ThousandsFormatter())
     ax.set_yticks([0, 50000, 100000, 150000])
@@ -646,40 +656,115 @@ def _pair_score():
     mean = sum(weights[w] * shares[w] for w in text)
     assert np.allclose(mean, ctx["weighted_mean"], atol=1e-7)
 
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=SIDE, gridspec_kw=dict(height_ratios=[1.0, 1.05]))
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(4.9, 4.0), gridspec_kw=dict(height_ratios=[0.62, 1.4]))
     arrow = dict(arrowstyle="-|>", shrinkA=0, shrinkB=0, mutation_scale=14)
     a1.annotate("", xy=asks, xytext=(0, 0), arrowprops=dict(color=FUNC, lw=5.0, alpha=0.55, **arrow))
     a1.annotate("", xy=hold["piece"], xytext=(0, 0), arrowprops=dict(color=READ, lw=2.0, **arrow))
     a1.plot(*hold["a"], "o", ms=8, color=style.FG2, zorder=5)
-    a1.text(3.0, 0.16, "“of” asks:\n(3, 0)", color=FUNC, fontsize=TXT, ha="center",
-            va="bottom", linespacing=1.25)
-    a1.text(1.0, 0.16, f"“piece” holds (1, 0):\n3 × 1 + 0 × 0 = {scores['piece']}", color=READ,
-            fontsize=TXT, ha="center", va="bottom", linespacing=1.25)
-    a1.annotate(f"“a”, “of” hold (0, 0):  3 × 0 + 0 × 0 = {scores['a']}", xy=(0, 0), xytext=(0.12, 1.0),
-                textcoords="data", color=style.FG2, fontsize=TXT, ha="left", va="center",
-                arrowprops=dict(arrowstyle="-", color=style.FG2, lw=0.8, shrinkA=2, shrinkB=6,
-                                relpos=(0.0, 0.0)))
-    a1.set(xlim=(-0.15, 3.55), ylim=(-0.12, 1.25))
+    a1.text(3.0, 0.24, "“of” asks: (3, 0)", color=FUNC, fontsize=TXT, ha="center", va="bottom")
+    a1.text(1.0, 0.24, "“piece”: (1, 0)", color=READ, fontsize=TXT, ha="center", va="bottom")
+    a1.text(-0.06, 0.92, "“a”, “of”: (0, 0)", color=style.FG2, fontsize=TXT, ha="left", va="center")
+    a1.plot([0, 0], [0.14, 0.72], color=style.FG2, lw=0.8, zorder=2)
+    a1.set(xlim=(-0.2, 3.9), ylim=(-0.2, 1.25), xlabel="first number", ylabel="second")
     a1.set_xticks([0, 1, 2, 3])
     a1.set_yticks([0, 1])
-    style.panel_label(a1, "score of a pair: multiply and add")
     x = np.arange(len(words))
-    w = 0.38
+    w = 0.40
     a2.bar(x - w / 2, shares["of"], width=w, color=style.DIM, lw=0, zorder=2, label="“of” alone")
-    a2.bar(x + w / 2, mean, width=w, color=FUNC, lw=0, zorder=2,
-           label=f"weighted mean, weights {weights['a']:.3f}, {weights['piece']:.3f}, {weights['of']:.3f}")
-    for xi, v in zip(x, shares["of"]):
-        a2.text(xi - w / 2, v + 0.03, f"{v:.2f}", color=style.FG2, fontsize=11, ha="center",
-                va="bottom")
-    for xi, v in zip(x, mean):
-        a2.text(xi + w / 2, v + 0.03, f"{v:.2f}", color=FUNC, fontsize=11, ha="center",
-                va="bottom")
-    a2.set_xticks(x, words)
-    a2.legend(loc="upper right", fontsize=11, handlelength=1.2)
-    a2.set(ylabel="share", ylim=(0, 1.28), xlim=(-0.6, 4.6))
+    a2.bar(x + w / 2, mean, width=w, color=FUNC, lw=0, zorder=2, label="weighted mean of the rows")
+    for at, values, c in ((-w / 2, shares["of"], style.FG2), (w / 2, mean, FUNC)):
+        for xi, v in zip(x, values):
+            a2.text(xi + at, v + 0.02, f"{v:.2f}", color=c, fontsize=11.5, ha="center", va="bottom")
+    a2.set_xticks(x, words, fontsize=TXT)
+    a2.tick_params(axis="x", which="both", bottom=False, top=False)
+    a2.legend(loc="upper right", fontsize=TXT, handlelength=1.2)
+    a2.set(ylabel="share after “a piece of”", ylim=(0, 1.12), xlim=(-0.6, 4.6))
     a2.set_yticks([0, 0.5, 1])
-    style.panel_label(a2, "next word after “a piece of”")
     style.save(fig, "viz_p14_pair_score")
+
+
+# ---- slides 39, 44 and 51: one word of context, three words, a chat ------------------------------
+
+def _two_contexts():
+    """The share of four next words after "of" (1156 places) and after "piece
+    of" (51 places), each bar with its count: with one word of context "the"
+    leads, with two it never follows."""
+    of = num("softmax_of")
+    after = num("candle_after_piece_of")
+    top = dict(map(tuple, after["top"]))
+    words = of["words"]
+    assert words == ["the", "wood", "potassium", "paper"] and after["the"] == 0
+    panels = (("after “of”", of["counts"], num("candle_followers_question")["of"]["count"]),
+              ("after “piece of”", [after["the"]] + [top[w] for w in words[1:]], after["count"]))
+    fig, axes = plt.subplots(1, 2, figsize=(6.2, 3.7), sharey=True)
+    x = np.arange(len(words))
+    for ax, (name, counts, total) in zip(axes, panels):
+        share = np.array(counts, float) / total
+        ax.bar(x, share, width=0.6, color=FUNC, lw=0, zorder=2)
+        for xi, v, n in zip(x, share, counts):
+            ax.text(xi, v + 0.006, style.thousands(n), color=style.FG, fontsize=TXT, ha="center", va="bottom")
+        ax.set_xticks(x, words, fontsize=11.5)
+        ax.tick_params(axis="x", which="both", bottom=False, top=False)
+        ax.set(xlim=(-0.6, 3.6), ylim=(0, 0.33))
+        style.panel_label(ax, f"{name}: {style.thousands(total)} places")
+    axes[0].set_ylabel("share of the next word")
+    style.save(fig, "viz_p14_two_contexts")
+
+
+def _three_rows():
+    """What each earlier word of "a piece of ___" says about the next word:
+    the shares of five words, counted at the word's distance."""
+    ctx = ATT["contexts"]["piece"]
+    words = ATT["words"]
+    where = ("three back", "two back", "one back")
+    fig, axes = plt.subplots(1, 3, figsize=(9.4, 3.6), sharey=True)
+    x = np.arange(len(words))
+    for ax, word, counts, stored, back in zip(axes, ctx["text"], ctx["counts"], ctx["shares"], where):
+        share = np.array(counts, float) / sum(counts)
+        assert np.allclose(share, stored, atol=1e-7)
+        ax.bar(x, share, width=0.62, color=FUNC, lw=0, zorder=2)
+        for xi, v in zip(x, share):
+            ax.text(xi, v + 0.015, f"{v:.3f}" if v else "0", color=style.FG, fontsize=TXT, ha="center",
+                    va="bottom")
+        ax.set_xticks(x, words, fontsize=11.5)
+        ax.tick_params(axis="x", which="both", bottom=False, top=False)
+        ax.set(xlim=(-0.6, 4.6), ylim=(0, 1.08))
+        style.panel_label(ax, f"“{word}”, {back}")
+    axes[0].set_ylabel("share among the five words")
+    axes[0].set_yticks([0, 0.5, 1])
+    style.save(fig, "viz_p14_three_rows")
+
+
+def _chat_line():
+    """One chat as one line of tokens: the question, then the reply, each of
+    its tokens with the share the counted pairs give it; last the token that
+    ends a text."""
+    answer = num("candle_answer")
+    steps = answer["steps"]
+    question = "why does a piece of potassium decompose water".split()
+    assert [st["word"] for st in steps] == "because it finds oxygen in the water".split()
+    assert steps[0]["given"] == question[-1]
+    assert math.isclose(math.prod(st["share"] for st in steps), answer["product"], rel_tol=1e-6)
+    fig, ax = style.diagram(846, 210)
+
+    def row(y, items, tone, x=12, gap=8, h=36, foot=None):
+        for i, word in enumerate(items):
+            w = 24 + 9.4 * len(word)
+            style.dbox(ax, x, y, w, h, word, tone=tone if word != "end of text" else None, size=16,
+                       dashed=word == "end of text")
+            if foot and i < len(foot):
+                style.dtext(ax, x + w / 2, y + h + 21, foot[i], size=14, color=style.FG2, ha="center")
+            x += w + gap
+        return x
+    style.dtext(ax, 12, 20, "the question, written into the text", size=14, color=style.FG2)
+    end = row(30, question, None)
+    style.dtext(ax, 12, 104, "the reply, one token drawn at a time", size=14, color=style.ACCENT)
+    last = row(114, [st["word"] for st in steps] + ["end of text"], style.ACCENT,
+               foot=[f"{st['share']:.3f}" for st in steps])
+    style.dtext(ax, last + 6, 171, "share under", size=14, color=style.FG2)
+    style.dtext(ax, last + 6, 189, "the counted pairs", size=14, color=style.FG2)
+    assert max(end, last) < 846
+    style.save(fig, "viz_p14_chat_line")
 
 
 # ---- slide 56: the answer ------------------------------------------------------------------------
@@ -699,7 +784,7 @@ def _answer():
              ("one cut on Weight", num("best_single_cut_31_test_right"), style.WARN)]
     assert [r[1] for r in rules] == [65975, 69732, 72302, 71727, 75058, 95091, 100000]
     assert num("leave_one_out_best_single_cut")["Weight"]["test_right"] == 69733
-    fig, ax = plt.subplots(figsize=SIDE)
+    fig, ax = plt.subplots(figsize=(5.2, 4.4))
     _rows_bars(ax, [r[0] for r in rules], [r[1] for r in rules], [r[2] for r in rules],
                rows=rows, xlabel="test rows labelled right (%)",
                value_fmt=lambda v: pct(v, rows), baseline=rules[0][1], height=0.66)
@@ -790,7 +875,10 @@ FIGURES = {
     "viz_p14_calibration": _calibration,
     "viz_p14_products": _products,
     "viz_p14_weight": _weight,
+    "viz_p14_two_contexts": _two_contexts,
+    "viz_p14_three_rows": _three_rows,
     "viz_p14_pair_score": _pair_score,
+    "viz_p14_chat_line": _chat_line,
     "viz_p14_answer": _answer,
     "viz_p14_window": _window,
     "viz_p14_bend": _bend,

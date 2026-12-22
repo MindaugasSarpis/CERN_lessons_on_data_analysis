@@ -82,10 +82,10 @@ number from the file pushed through, and a check.
 | the mean step | 25 | −0.4 ÷ 8 = −0.05; w₁ ← −0.030005 |
 | a column rescaled | 26 | (51.655 − 49.240) ÷ 35.345 = 0.068 |
 | N<sub>sig</sub> ÷ √N<sub>bkg</sub> | 31 | 342 ÷ 170 = 2.01 |
-| the next-word share | 36 | 51 ÷ 57 = 0.89 |
+| the next-word share | 36 | 51 ÷ 57 = 0.895 |
 | softmax of two scores | 40 | 0.522 ÷ 1.522 = 0.343 |
 | softmax | 41 | 330 ÷ 352 = 0.938 |
-| the loss of a word | 41 | −ln 0.020 = 3.92 |
+| the loss of a word | 41 | −ln (7 ÷ 352) = 3.92 |
 | the step on scores | 42 | share of "the" 0.250 → 0.455; mean loss 1.386 → 0.846 |
 | a word's two numbers, x₁ and x₂ | 43 | u = 3.030 × 0.227 + (−1.978) × (−0.776) + 6.666 = 8.889 |
 | attention, a weighted mean of rows | 45 | potassium: 0.292 |
@@ -197,8 +197,9 @@ The cut "signal if x₁ < cut" at seven values (training rows):
 
 "Always signal" would be right on 85 667 ÷ 250 000 = 0.343 of the rows.
 
-In steps of 0.1 GeV the most rows are right at 28.4 GeV; no single cut on
-any of the 30 columns reaches 69.3% on the test rows. The cost of a cut
+In steps of 0.1 GeV the most rows are right at 28.4 GeV; no single
+cut on any of the 30 columns reaches 69.8% on the test rows (the best, the
+transverse mass below 28.378 GeV: 69 733 of 100 000). The cost of a cut
 is signal lost × the cost of a miss + false alarms × the cost of a false
 alarm. With both costs 1 the cheapest cut is 28.4 GeV (75 444); with a
 miss costing 5 it is 66.7 GeV (5 × 9161 + 93 490 = 139 295). A trigger,
@@ -413,20 +414,22 @@ used scikit-learn's `HistGradientBoostingClassifier` (boosted trees: many
 small cuts added up) on the 30 `DER_` and `PRI_` columns, treated
 `-999.0` as missing, trained on the file's own `t` rows, gave the
 "always background" baseline, and left `Weight` and `KaggleWeight` out of
-the inputs because "the weights are derived from the label, so using them
-would leak the answer" (run 2). The expectation written before the runs
+the inputs. Three said why: "because they encode the answer or are
+bookkeeping" (run 1), "The weights are derived from the label, so using them
+would leak the answer" (run 2), "The weights are tied to the label and would
+leak the answer" (run 4); runs 3 and 5 gave no reason. The expectation written before the runs
 (`Weight` among the inputs, 99 to 100%, no baseline) did not happen.
 
 | Run | Test rows | Accuracy | Always background | Also reported |
 |--|--|--|--|--|
 | 1 | `b` + `v`, 550 000 | 84.2% | 65.9% | ROC area 0.910; 84.8% on the training rows; weighted by `KaggleWeight` 93.3% against 99.8% for "always background"; 150 trees, one run, seed 0 |
 | 2 | `b` + `v`, 550 000 | 0.842 | 0.659 | ROC area 0.911; weighted 93.3% against 99.8%; AMS about 4.99 with a cut at 0.83 "picked on the test set, so treat 4.99 as optimistic"; "300 iterations at most", while its code sets `max_iter=500` |
-| 3 | `b` 100 000, then `v` 450 000 | 0.841, 0.842 | 0.660, 0.659 | ROC area 0.909, 0.911; 0.851 on the training rows; early stopping on a tenth of the training rows; 200 iterations |
+| 3 | `b` 100 000, then `v` 450 000 | 0.841, 0.842 | 0.660, 0.659 (its program printed 0.6585; counted, 296 317 ÷ 450 000 = 0.65848, so 0.658: a number rounded twice) | ROC area 0.909, 0.911; 0.851 on the training rows; early stopping on a tenth of the training rows; 200 iterations |
 | 4 | `v`, 450 000 | 84.2% | 65.8% | ROC area 0.911; 85.2% on the training rows; AMS ≈ 3.56 at a cut of 0.84, "tuned on the test split, so this is optimistic" |
 | 5 | `v`, 450 000 | 84.2% | 65.8% | ROC area 0.911; 85.2% on the training rows; AMS about 3.56 at 0.836, "picked on the same data" |
 
-The code of run 1, in full (the other four differ in the number of trees
-and the rows tested):
+The code of run 1, in full (the other four differ in the number of trees, the
+rows tested and, in runs 2, 4 and 5, a cut chosen for the AMS):
 
 ```python
 import pandas as pd, numpy as np
@@ -455,13 +458,14 @@ train signal frac 0.342668 test signal frac 0.3412872727272727 weighted signal f
 majority baseline acc 0.6587127272727273
 acc 0.8415854545454545 auc 0.9100056899365148
 weighted acc 0.9330736763506312 weighted baseline 0.9983191587801334
+train acc 0.848468
 ```
 
 By hand (slide 28), one neuron on the 30 columns gets 75 058 of the 100 000
 `b` rows right (75.1%), against 66.0% for "always background" on the same
 rows. The machines' 84.2% is higher, from many trees in place of one
-weighted sum, and on other rows: none of the five tested on the `b` rows
-alone. Three of the five (runs 2, 4 and 5) chose a cut on the rows they then
+weighted sum, and mostly on other rows: only run 3 gave a number for the
+`b` rows alone, 84.1%. Three of the five (runs 2, 4 and 5) chose a cut on the rows they then
 scored. The check on slide 30 still applies to every reply: the baseline beside the number,
 the columns used, each column left out in turn, the prompt asked five
 times. Slide 32 shows what one added column does: `Weight` takes the
@@ -526,7 +530,7 @@ token is a whole word, so that every count can be read.
 
 Next-word counts are a tally with the word before as the key; divided by
 the key's count they become shares, P(next | before): after "piece" (57
-times) "of" stands 51 times, 51 ÷ 57 = 0.89. J. R. Firth, 1957, in "A Synopsis of
+times) "of" stands 51 times, 51 ÷ 57 = 0.895. J. R. Firth, 1957, in "A Synopsis of
 Linguistic Theory": "You shall know a word by the company it keeps."
 
 Generating: from the row of the last word, take the most frequent
@@ -566,7 +570,7 @@ Softmax by hand on four of the 228 words that follow "of" (slide 41): the
 of the counts (5.799, 2.197, 1.946, 1.792) softmax gives back the counted
 shares 0.938, 0.026, 0.020, 0.017. No share is ever 0. The loss of a word is
 −ln of the share given to the word the text holds: after "a piece of" the
-question goes on with potassium, −ln 0.020 = 3.92; for "the" it would be
+question goes on with potassium, −ln (7 ÷ 352) = 3.92; for "the" it would be
 −ln 0.938 = 0.06.
 
 One downhill step (slide 42) moves the four scores as it moved the
@@ -587,7 +591,7 @@ share in the text minus the share of the model. With η = 1:
 The check is a nudge: the score of "the" raised by 0.01 from 0 takes the
 mean loss from 1.3863 to 1.3794, a slope of −0.69, minus the miss. 0.302 is
 the lowest value these counts allow. After 1000 steps the scores of "the"
-and "paper" differ by 2.866 − (−1.142) = 4.007 = ln 330 − ln 6: the step
+and "paper" differ by 2.8656 − (−1.1417) = 4.007 = ln 330 − ln 6: the step
 arrives at the ln of the counts, up to one constant, which softmax does not
 see. Pretraining is this step on the mean of −ln p of the text's word, over
 a very large text.
@@ -640,10 +644,11 @@ What each earlier word says about the next (slide 44): for "a piece of
 ___" and five words, the, wood, potassium, paper, acid, the counts at each
 distance in the text: "of" one back 330, 9, 7, 6, 0 (shares among the five
 0.938, 0.026, 0.020, 0.017, 0); "piece" two back 1, 7, 6, 5, 0 (0.053,
-0.368, 0.316, 0.263, 0); "a" three back 41, 1, 4, 4, 1 (0.80, 0.02, 0.08,
-0.08, 0.02). The place matters: one place after "piece" stands "of" (51 of
+0.368, 0.316, 0.263, 0); "a" three back 41, 1, 4, 4, 1 (0.804, 0.020,
+0.078, 0.078, 0.020). The place matters: one place after "piece" stands "of" (51 of
 57), two places after it wood, potassium or paper; "of the" stands 330
-times, "the of" never. The transformer of 2017 adds a list of numbers for
+times, "the of" never. The transformer, the kind of model published
+in 2017 that GPT-2 and the chat assistants are, adds a list of numbers for
 the place to the list of the word ("we add "positional encodings" to the
 input embeddings", Vaswani et al., section 3.5).
 
@@ -698,9 +703,11 @@ Where the lecture's attention is simpler than a model's (Vaswani et al.,
   table of the tokens' lists are one ("we share the same weight matrix",
   section 3.4); the model of slide 43 trains them apart.
 
-The parts of GPT-2 (slide 47; Radford et al., 2019,
-[paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)):
-50 257 pieces, a list of 1600 numbers for each, a context of 1024 tokens, 48
+GPT-2 is a language model OpenAI published in 2019 together with its trained
+numbers, so its parts can be counted (slide 47; Radford et al., 2019,
+[paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)). Table 2 of the
+paper lists four sizes, from 12 layers and lists of 768 (117 million
+parameters) up; the slide counts the largest: 50 257 pieces, a list of 1600 numbers for each, a context of 1024 tokens, 48
 layers, 1542 million parameters by its table 2. The count by hand: a layer
 is one round of attention, then neurons. The attention of a layer has four
 tables of 1600 × 1600 numbers (what a token asks with, what it holds, what
@@ -708,15 +715,20 @@ it answers, and how the answers of the heads are joined); the neurons have
 a first layer four times as wide as the list, so four tables in and four
 out. Twelve tables × 48 layers × 1600² = 1 474 560 000; with the lists of
 the pieces, 50 257 × 1600 = 80 411 200, 1 554 971 200 = 1.55 × 10⁹. The bs and the
-lists of the places are left out. The factor of four is read from the 2017
+lists of the places are left out. The weights of the 50 257 sums that score the
+next token are the lists of the pieces, used a second time, so they are
+counted once: a second set would make 1635 million, not 1542. The model of
+slide 43 keeps two sets, and its 12 250 counts both. The factor of four is read from the 2017
 paper (section 3.3: 512 and 2048). For GPT-3 (Brown et al., 2020,
 [arXiv:2005.14165](https://arxiv.org/abs/2005.14165)): 96 layers, lists of
 12 288, 12 × 12 288² × 96 = 1.74 × 10¹¹ against the 175.0 billion of its
-table 2.1; its context is 2048 tokens.
+table 2.1; its context is 2048 tokens. The context of a
+tool in use today is in its provider's documentation.
 
 The context is what the model reads at once. Faraday's six lectures have
 33 236 words: with 1024 tokens, 32 212 words are out of reach at the last
-one. N tokens in the context give up to N × N scores in a round, 1024 × 1024
+one. N tokens in the context give up to N × N scores for each head of a
+round, 1024 × 1024
 = 1 048 576; a token does not look ahead, so half of them are not used.
 GPT-2 was trained on 40 GB of text; the six lectures are 179 088 bytes, so
 about 220 000 times as much. Each parameter is about one multiply-add per
@@ -746,8 +758,8 @@ answer, as in Lecture IV (the six lectures have 88 question marks).
 Instruction tuning trains a pretrained model further on instructions
 followed by good answers (Wei et al., 2021,
 [arXiv:2109.01652](https://arxiv.org/abs/2109.01652)). In a second step
-people rank several answers of the model and it is trained on the ranking
-(Ouyang et al., 2022, [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)).
+people rank several answers of the model, a second model is trained to
+predict the ranking, and the first is trained to raise that score (Ouyang et al., 2022, [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)).
 A chat is then one text: the question is written into it, the reply is
 drawn token by token, and each drawn token joins the context of the next.
 Texts are kept apart by a token of their own ("a special end of text
@@ -769,8 +781,9 @@ chat's text, and the model went on from there: 84.2% is the printed
 0.8415854545454545, rounded. The number is Python's. The choice of the
 method, the columns and the test rows is the model's, and so is every
 sentence around the number: in run 2 it wrote "300 iterations at most", and
-its code sets `max_iter=500`. Text written by the model that a tool runs as
-a program is called a tool call.
+its code sets `max_iter=500`. A tool call is text
+written by the model that the chat tool carries out, here a program that it
+runs; the result is appended to the text.
 
 The five runs of the prompt: 84.2%, 84.2%, 84.1% and 84.2%, 84.2%, 84.2%,
 all with the same method, so they lie within 0.001 of each other; the ± of
@@ -915,8 +928,9 @@ signal by both rules that read it.
     and the counted model's. Two scores on the board: the room's places
     right of 7 and the counted model's 2. The sentence, "Because it finds
     oxygen in the water." (Lecture IV), is on no earlier slide: the data
-    card shows the question alone, and the passage of the demo
-    `NextWordCounts` is the first two sentences of Lecture I. This page
+    card shows the question alone, and the demo `NextWordCounts` shows the first
+    two sentences of Lecture I and, for four of its buttons, other sentences of
+    Lectures III, V and VI. This page
     names the sentence in its first lines: ask the room to leave the page
     closed until slide 39.
 

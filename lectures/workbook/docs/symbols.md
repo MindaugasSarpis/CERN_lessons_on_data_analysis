@@ -30,7 +30,7 @@ Every symbol the lectures write, how it is read aloud and what it means, in the 
 | $z,\ z_i$ | z | a distance counted in uncertainties, (value − reference) / uncertainty; "pull" for a point against a fit, "significance" for a yield, spoken "five sigma" | weeks 8, 9 and 10 | keeps its sign; never the neuron's sum; one letter in all three weeks; a peak's own (m − μ) ÷ σ is not called z |
 | $c$ | c | speed of light | week 8 | never a threshold: a threshold is "the cut" |
 | $h$ | h | a small nudge of an input | week 8, For the Curious; week 9 | – |
-| $f(x) = a x + b$ | f of x | a the slope (unit of y per unit of x), b the constant term; the same b is the bias in Lecture 14 | week 4 as a rate in words, week 9 | axes named in words where a letter would clash (week 9's planets) |
+| $f(x) = a x + b$ | f of x | slope a (unit of y per unit of x), constant term b; in a neuron b is the bias | week 4 as a rate in words, week 9 | axes named in words where a letter would clash (week 9's planets) |
 | $\hat{\mu},\ \hat{a},\ \hat{y}$ | mu hat | computed from the fit or the model, not measured | weeks 9 and 14 | – |
 | $d_i$ | d i | the miss, yᵢ − f(xᵢ): data minus model | week 9 | one sign everywhere |
 | $S$ | S | the sum of the squared misses, Σ dᵢ² | week 9 | never a speed-up or a signal |
