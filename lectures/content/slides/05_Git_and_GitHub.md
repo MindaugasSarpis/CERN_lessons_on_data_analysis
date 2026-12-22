@@ -1612,38 +1612,22 @@ hideInToc: true
 
 # The Year 2038: Where a 32-Bit Count of Seconds **Ends**
 
-<div class="grid-side gap-md mt-sm">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
-<div>
+| Bits | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+|--|--|--|--|--|--|--|--|--|
+| Number | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 
-<FormulaSteps mode="stack" steps="
-  2^3 - 1 = 7
-  ;; 2^{31} - 1 = 2\,147\,483\,647 \text{ s}
-  ;; 2\,147\,483\,647 \div 86\,400 = 24\,855 \text{ days, remainder } 11\,647 \text{ s}
-  ;; 11\,647 \text{ s} = 3 \text{ h } 14 \text{ min } 7 \text{ s}
-  ;; \text{1 January 1970} + 24\,855 \text{ days } 3 \text{ h } 14 \text{ min } 7 \text{ s} = \text{19 January 2038, 03:14:07 UTC}
+</div>
+
+<FormulaSteps class="mt-sm" steps="
+  2^3 − 1 = 7
+  2^{31} − 1 = 2\,147\,483\,647
+  2\,147\,483\,647 \text{ s} \div 86\,400 = 24\,855 \text{ days, remainder } 11\,647 \text{ s}
+  11\,647 \text{ s} = \text{3 h 14 min 7 s}
 " />
 
-</div>
-
-<div class="card card-primary pad-compact table-compact">
-
-| Bits | Number |
-|--|--|
-| 000 | 0 |
-| 001 | 1 |
-| 010 | 2 |
-| 011 | 3 |
-| 100 | 4 |
-| 101 | 5 |
-| 110 | 6 |
-| 111 | 7 |
-
-</div>
-
-</div>
-
-<div class="note-text mt-sm">3 bits: 8 patterns, the first is 0, so the largest is 7. One bit of the 32 is the sign. One second later: −2 147 483 648 s, 13 December 1901, 20:45:52 UTC.</div>
+<div class="note-text mt-sm">The first of 8 patterns is 0, so the largest is 7; of 32 bits one is the sign. Counted from 1 January 1970, 00:00 UTC, the last second is 19 January 2038, 03:14:07. One second later: −2 147 483 648 s, 13 December 1901, 20:45:52 UTC.</div>
 
 ---
 hideInToc: true

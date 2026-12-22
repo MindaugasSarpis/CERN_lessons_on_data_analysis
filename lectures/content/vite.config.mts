@@ -29,6 +29,7 @@
 // `/figures/viz_x.svg`; dev (`pnpm dev`) is left as it is.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
@@ -74,7 +75,15 @@ function figureHash(): Plugin {
   }
 }
 
+// KaTeX's stylesheet (and its fonts), for <FormulaSteps>. Slidev loads it only
+// in a deck that has a formula between dollar signs; a deck whose formulas are
+// all <FormulaSteps> was drawn in the fallback serif. KaTeX is a dependency of
+// Slidev, not of this repository, so it is resolved from there: the same file.
+const slidevCli = createRequire(import.meta.url).resolve('@slidev/cli/package.json')
+const KATEX_CSS = createRequire(slidevCli).resolve('katex/dist/katex.min.css')
+
 export default defineConfig({
+  resolve: { alias: { 'katex-css': KATEX_CSS } },
   plugins: [figureHash()],
   build: {
     rollupOptions: {

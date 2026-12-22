@@ -692,13 +692,18 @@ A test compares one number of the analysis with the same number found another wa
     t = pd.read_csv("data/raw/morley.csv")
     # wc -l: 101 lines, one of them the header
     assert len(t) == 100, len(t)
-    # by hand: (850 + 740 + 900 + 1070 + 930) / 5 = 898
     mean = t["Speed"].head(5).mean()
-    assert mean == 898, mean
+    by_hand = (850 + 740 + 900 + 1070 + 930) / 5
+    assert abs(mean - by_hand) <= 1e-9, mean
     print("2 tests passed")
     ```
 
+    The count is compared exactly, the mean within a tolerance, as in
+    Lecture 11: 4.19 ÷ 4 came out as 1.0474999999999999.
+
 3. Make `python test_known.py` the last line of `rebuild.sh` and run it.
+   `ModuleNotFoundError: No module named 'pandas'`: add `- pandas=3.1` to
+   `environment.yml`, then `conda env update -n project -f environment.yml`.
    Then type a wrong number into the test and run again: the run stops
    with an `AssertionError` that shows the value found. Put the number back.
 

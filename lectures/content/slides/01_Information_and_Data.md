@@ -697,7 +697,9 @@ hideInToc: true
 <img class="fig fig-fill" src="/figures/viz_p01_mean_four.svg">
 
 <FormulaSteps steps="
-  218 + 273 + 229 + 219 = 939
+  218 + 273 = 491
+  491 + 229 = 720
+  720 + 219 = 939
   \frac{939}{4} = 234.75
   \frac{234.75}{10} \approx 23.5 \text{ °C}
 " />
@@ -1249,22 +1251,20 @@ hideInToc: true
 <div class="grid-side gap-md mt-sm">
 
 <div>
-<img v-if="$clicks < 3" class="fig fig-fill" src="/figures/viz_p01_blank_days_170.svg">
+<img v-if="$clicks < 2" class="fig fig-fill" src="/figures/viz_p01_blank_days_170.svg">
 <img v-else class="fig fig-fill" src="/figures/viz_p01_blank_days_282.svg">
 </div>
 
 <FormulaSteps steps="
-  6428 + 5 \times 170 = 7278
-  \frac{7278}{31} \approx 234.8
+  \frac{6428 + 850}{31} \approx 234.8
   \frac{234.8}{10} \approx 23.5 \text{ °C}
-  6428 + 5 \times 282 = 7838
-  \frac{7838}{31} \approx 252.8
+  \frac{6428 + 1410}{31} \approx 252.8
   \frac{252.8}{10} \approx 25.3 \text{ °C}
 " />
 
 </div>
 
-<div class="note-text mt-sm">If each blank day lay between 17.0 and 28.2 °C, the month's lowest and highest maximum.</div>
+<div class="note-text mt-sm">Five days at 17.0 °C, the month's lowest maximum: 5 × 170 = 850. At 28.2 °C, its highest: 5 × 282 = 1410.</div>
 
 <!--
 **Say:** nobody knows the five maxima. Suppose none was colder than the coldest measured day or warmer than the warmest: then the mean of all 31 days lies between these two numbers.

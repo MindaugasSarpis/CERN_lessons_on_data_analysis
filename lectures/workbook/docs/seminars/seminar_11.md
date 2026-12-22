@@ -1087,8 +1087,9 @@ pair runs `snakemake -n` in its fresh clone on the projector.
 
 One command runs every step the project has so far, in the project's own environment.
 
-1. In the project's folder, write `rebuild.sh`: `set -e` on its first
-   line, `mkdir -p data/raw results` (Git keeps no empty folders), the line
+1. In the project's folder, write `rebuild.sh`, or open the one from
+   Seminar 3 and keep its lines (the fetch, the bytes, the lines, the
+   SHA-256): `set -e` on its first line, `mkdir -p data/raw results` (Git keeps no empty folders), the line
    that fetches the data, then the scripts of the weeks before, one after
    the other. No script yet: it ends after the data. A `Snakefile` does the
    same.

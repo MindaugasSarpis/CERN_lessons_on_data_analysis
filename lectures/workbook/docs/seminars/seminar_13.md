@@ -748,10 +748,12 @@ $ time bash rebuild.sh
 
 `time` prints how long the command took: `real` in Git Bash, `total` in
 zsh. A run that stops at a missing file names what to commit, or what
-`rebuild.sh` has to fetch. No `rebuild.sh` yet: time the script that makes
-your main number.
+`rebuild.sh` has to fetch: commit it in the project's folder, delete the
+clone (`rm -rf ../project-check`) and clone again. No `rebuild.sh` yet: time
+the script that makes your main number.
 
-Then three lines in the project's `README.md`, committed:
+Go back to the project's folder (`cd -`) and write three lines in its
+`README.md`, committed:
 
 1. The one command that rebuilds the analysis, and its time in the clone.
 2. Its slowest step, timed with `time.perf_counter()`, the smallest of five.

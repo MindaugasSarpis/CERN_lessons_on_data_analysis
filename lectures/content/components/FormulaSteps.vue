@@ -233,6 +233,7 @@ let uid = 0
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watchEffect } from 'vue'
 import { useSlideContext } from '@slidev/client'
+import 'katex-css' // the fonts KaTeX_Main and KaTeX_Math: see vite.config.mts
 
 const props = defineProps({
   // One step per line (a string) or one per item (an array).

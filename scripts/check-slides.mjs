@@ -20,6 +20,9 @@
  * each to load and draw, and fails a slide whose explainer is not drawn live
  * as SVG (still loading after 8 s, or fallen back to its still picture).
  *
+ * Formula steps (`<FormulaSteps>`): every step is shown for the measurement,
+ * and a step that leaves its column or lies on a figure, table or card fails.
+ *
  * Flake guard: offenders and unrendered slides are re-measured once on a
  * fresh page before the gate fails — near-tolerance one-offs under parallel
  * load (the ~10px flake) clear themselves; only reproducible overflow fails.
@@ -92,7 +95,8 @@ const NEUTRALIZE = `
     transform: none !important; filter: none !important;
     visibility: visible !important; opacity: 1 !important;
   }
-  .anim-ex.slidev-vclick-hidden { max-height: none !important; }`;
+  .anim-ex.slidev-vclick-hidden { max-height: none !important; }
+  .fs-future { visibility: visible !important; opacity: 1 !important; transform: none !important; }`;
 
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
 const browser = await chromium.launch();
@@ -183,6 +187,9 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
       // until then; check-demos.mjs fails one that never becomes ready.
       const demos = () => [...pg.querySelectorAll('.demo-frame')].every((d) => d.dataset.ready === 'yes');
       for (let t = 0; t < 80 && !demos(); t++) await new Promise((r) => setTimeout(r, 100));
+      // The first formula of a page is laid out in the fallback serif, which is
+      // wider, until KaTeX's font has arrived.
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]);
     }, n).catch(() => {});
     const m = await page.evaluate((n) => {
       const pg = document.querySelector(`.slidev-page[data-slidev-no="${n}"]`);
@@ -205,7 +212,31 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
       // fallen back to their still picture (the scene failed to load or draw).
       const x3d = [...el.querySelectorAll('section.x3d')].filter((x) => x.dataset.state !== 'live'
         || x.querySelectorAll('g.x3d-items path').length <= 10 || x.querySelector('canvas, image')).length;
-      return { oy: el.scrollHeight - el.clientHeight, ox: el.scrollWidth - el.clientWidth, cx, x3d,
+      // FormulaSteps: a step wider than its column runs over the figure or the
+      // table beside it but stays inside the frame, so ox is 0. fx is the worst
+      // excess, or the width by which a step lies on a neighbour, in slide px.
+      let fx = 0;
+      const zoom = el.getBoundingClientRect().width / el.offsetWidth || 1;
+      const near = [...el.querySelectorAll('img, table, pre, .card, .demo-frame')]
+        .filter((x) => x.getClientRects().length && !x.querySelector('.fs') && !x.closest('.fs'));
+      for (const f of el.querySelectorAll('.fs')) {
+        const par = f.parentElement.getBoundingClientRect();
+        if (/;;/.test(f.innerText)) fx = Math.max(fx, 999);
+        if (![...document.fonts].some((x) => x.family.includes('KaTeX_Main'))) fx = Math.max(fx, 9999);
+        for (const line of f.querySelectorAll('.fs-lhs, .fs-rhs, .fs-tok')) {
+          const r = line.getBoundingClientRect();
+          if (!r.width) continue;
+          let d = Math.max(par.left - r.left, r.right - par.right);
+          for (const x of near) {
+            const c = x.getBoundingClientRect();
+            const w = Math.min(r.right, c.right) - Math.max(r.left, c.left);
+            const h = Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top);
+            if (w > 0 && h > 4) d = Math.max(d, w);
+          }
+          fx = Math.max(fx, Math.round(d / zoom));
+        }
+      }
+      return { oy: el.scrollHeight - el.clientHeight, ox: el.scrollWidth - el.clientWidth, cx, x3d, fx,
                title: (h ? h.textContent : '').trim().slice(0, 60) };
     }, n);
     if (shots) {
@@ -232,11 +263,12 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
     // the offender list, never hide real overflow.
     if (!m) { collect.skipped.push(n); continue; } // slide never settled — do NOT count as "fits"
     measured++;
-    if (m.oy > TOL || m.ox > TOL || m.cx > 0 || m.x3d > 0) {
+    if (m.oy > TOL || m.ox > TOL || m.cx > 0 || m.x3d > 0 || m.fx > TOL) {
       collect.offenders.push({ n, ...m });
       const code = m.cx > 0 ? `, runner code ${m.cx}px wider than its editor` : '';
+      const steps = m.fx === 9999 ? ', a formula without the KaTeX font' : m.fx === 999 ? ', a formula step with a stray ;;' : m.fx > TOL ? `, a formula step ${m.fx}px outside its column` : '';
       const x3d = m.x3d > 0 ? `, ${m.x3d} 3D explainer(s) not drawn live` : '';
-      console.log(`  ✗ slide ${n}: overflow y=${m.oy}px x=${m.ox}px${code}${x3d}  — "${m.title}"`);
+      console.log(`  ✗ slide ${n}: overflow y=${m.oy}px x=${m.ox}px${code}${x3d}${steps}  — "${m.title}"`);
     }
   }
   await page.close();

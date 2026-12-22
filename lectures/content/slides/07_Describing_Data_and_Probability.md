@@ -448,7 +448,8 @@ hideInToc: true
 
 <FormulaSteps steps="
   \sqrt{2.40} = 1.55
-  1.55^2 = 2.4025 \approx 2.40
+  1.55^2 = 2.4025
+  \approx 2.40
 " />
 
 <div class="card card-primary pad-compact mt-md">
