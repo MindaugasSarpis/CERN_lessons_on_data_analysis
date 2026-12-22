@@ -1,1 +1,1 @@
-{"label":"candidates in the window","mu":40.8,"sigma":9.474175,"mark":57,"how":"first 100 rows: mu = N_bkg = 1.2 x 34; sigma = sqrt(N_bkg + (1.2 sqrt 34)^2); mark = n"}
+{"label":"seen − expected, background alone (candidates)","mu":0,"sigma":9.474175,"mark":16.2,"seen":57,"expected":40.8,"how":"first 100 rows: the difference n - N_bkg with background alone: centre 0; sigma = sqrt(N_bkg + (1.2 sqrt 34)^2); mark = n - N_bkg = seen - expected"}

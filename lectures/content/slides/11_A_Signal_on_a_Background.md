@@ -32,9 +32,9 @@ hideInToc: true
 <DataCard id="lhcb-d0-401" deck="p11" />
 
 <!--
-**Say:** LHCb is one of the four large detectors of the LHC. Each row is a kaon and a pion found together in one collision; `M` is the mass of the pair, computed from their momenta. Today `M` is used, and `PT` later to split the rows.
+**Say:** LHCb is one of the four large detectors of the LHC. Each row is a kaon and a pion found together in one collision; `M` is the mass of the pair, computed from their momenta. `M` is used throughout; `PT`, `TAU` and `IPCHI2` for the 120 selections, and `PT` to split the rows.
 **Say:** a count with its √n, the Gaussian, χ² and the walk downhill are each worked again today, on this file; new are the background under a peak and the checks that come before a claim.
-**If asked:** `-100.0` in `TAU` marks 49 rows without a valid decay time; `IPCHI2` says how well the pair points back to the collision.
+**If asked:** `-100.0` in `TAU` marks 49 rows without a valid decay time; a small `IPCHI2` is a pair that points back to the collision.
 (~3 min)
 -->
 
@@ -134,9 +134,11 @@ class: fill
 
 | Bin 1860–1862 MeV/c² | |
 |--|--|
-| first 1500 rows | *n* = 64, √64 = 8.0 |
-| 61 blocks of 1500 rows | mean 56.1, √56.1 = 7.5 |
-| within 56.1 ± 7.5 | 40 of 61 |
+| first 1500 rows, *n* | 64 |
+| √64 | 8.0 |
+| 61 blocks, mean | 56.1 |
+| √56.1 | 7.5 |
+| blocks within ± 7.5 | 40 |
 
 </div>
 
@@ -375,7 +377,7 @@ hideInToc: true
   = \frac{16.2}{9.5} = 1.7
 " />
 
-<div class="note-text mt-sm">z: (value − reference) ÷ uncertainty; for a yield, its significance.</div>
+<div class="note-text mt-sm">Independent uncertainties add in squares. z: (value − reference) ÷ uncertainty; for a yield, its significance.</div>
 
 <!--
 **Say:** with no D⁰ in the window, the difference between seen and expected is still not zero: the window's count scatters by √40.8 = 6.4, and the expectation by 7.0. The two come from different rows, so they are independent and add in squares: 40.8 + 49.0 = 89.8, whose root is 9.5. The excess of 16.2 is 1.7 of those. Spoken: 1.7 sigma.
@@ -425,10 +427,10 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_tail.svg">
 
-<div class="note-text mt-sm">Tail area: the share of background-only counts at z or beyond; also called the p-value, written <em>p</em>.</div>
+<div class="note-text mt-sm">Tail area: with background alone, the share of differences at z or beyond; the p-value, <em>p</em>.</div>
 
 <!--
-**Say:** the question behind every significance: if only background were there, how often would the count be this high or higher? Here the Gaussian of a window with background alone, μ = 40.8, σ = 9.5, the 7.0 of the expectation included, shaded from 57 upward: 0.044, 1 in 23.
+**Say:** the question behind every significance: if only background were there, how often would seen minus expected be this large or larger? With background alone the difference *n* − N_bkg scatters about 0 by 9.5, the scatter of the significance slide. The Gaussian of centre 0 and width 9.5, shaded from 57 − 40.8 = 16.2 upward: 0.044, 1 in 23.
 (~1 min)
 -->
 
@@ -460,10 +462,10 @@ class: demo
 
 <div class="note-text">Logarithmic axis: each mark ten times the one below.</div>
 
-<GaussianAreas src="p11_tail" mode="tail" :mu="40.8" :sigma="9.5" :mark="57" class="fig-fill mt-sm" />
+<GaussianAreas src="p11_tail" mode="tail" :mu="0" :sigma="9.5" :mark="16.2" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state μ = 40.8, σ = 9.5, z = 1.71 (the count 57): p = 0.044, 1 in 23. Buttons z = 1, 2, 3: 0.16, 0.023, 0.0013 (1 in 741). Press "logarithmic axis", then z = 5: 2.9 × 10⁻⁷, 1 in 3.5 million.
+**Do:** opening state: seen − expected with background alone, centre 0, width 9.5; z = 1.71 (the excess 57 − 40.8 = 16.2): p = 0.044, 1 in 23. Buttons z = 1, 2, 3: 0.16, 0.023, 0.0013 (1 in 741). Press "logarithmic axis", then z = 5: 2.9 × 10⁻⁷, 1 in 3.5 million.
 **Say:** from 3 to 5 the tail falls by a factor of about 4700.
 **If asked:** z = 1 and 2 give 0.16 (1 in 6) and 0.023 (1 in 44).
 (~2.5 min)
@@ -603,7 +605,7 @@ hideInToc: true
 | counted | 3746 |
 | miss *d<sub>i</sub>* | +178.2 |
 | σ<sub>i</sub> | 61.2 |
-| pull *z<sub>i</sub>* | +178.2 ÷ 61.2 = +2.91 |
+| pull *z<sub>i</sub>* = *d<sub>i</sub>* ÷ σ<sub>i</sub> | +2.91 |
 
 </div>
 
@@ -769,8 +771,8 @@ hideInToc: true
   tool="a chat assistant that runs Python, the file attached; three new chats"
   date="22 December 2026"
   ran="yes"
-  hand="N_sig = 20 993 ± 276; μ = 1864.472 ± 0.096 MeV/c²; σ = 7.645 ± 0.099 MeV/c² (45 bins, 1820–1910)"
-  machine="μ = 1864.46 ± 0.10 MeV/c² in all three; N_sig = 21 281 ± 275, 21 900 ± 460, 26 740 ± 980 (unbinned fits, about 1815–1914)"
+  hand="yield 20 993 ± 276; μ = 1864.472 ± 0.096 MeV/c²; σ = 7.645 ± 0.099 MeV/c² (45 bins, 1820–1910)"
+  machine="μ = 1864.46 ± 0.10 MeV/c² in all three; yields 21 281 ± 275, 21 900 ± 460, 26 740 ± 980 (unbinned fits, about 1815–1914)"
 />
 
 <!--
@@ -945,22 +947,18 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # The Review Chain of an LHC **Result**
 
-```mermaid
-flowchart LR
-  A[analysis note] --> B[working group]
-  B --> C[reviewers from outside the analysis]
-  C --> D[whole collaboration]
-  D --> E[journal referees]
-```
+<img class="fig fig-fill" src="/figures/viz_p11_review_chain.svg">
 
-<div class="note-text mt-md">Analysis note: every selection, fit, check and number, with the code · the window is opened after the method is reviewed.</div>
+<div class="note-text">Analysis note: every selection, fit, check and number of a result, with its code.</div>
 
 <!--
-**Say:** the reviewers are a few members who did not do the analysis. Then every member may comment; the journal's referees come last. From the first note to the paper: many months, often more than a year. The boxes are descriptions, not any collaboration's own names for its stages.
+**Say:** read from the top. The reviewers are a few members who did not do the analysis. Once the method is accepted the window is opened; then every member may comment, and the journal's referees come last. From the first note to the paper: many months, often more than a year.
+**If asked:** the rows are descriptions, not any collaboration's own names for its stages, and who allows the window to be opened differs between collaborations.
 (~1.5 min)
 -->
 
@@ -1124,7 +1122,7 @@ class: demo
 
 # Closure Test: a Generated Peak of Known **Yield**
 
-<div class="note-text">200 samples, 20 000 planted · a peak of one width: mean 20 001, 139 within one ± · of two widths: 19 442, 31.</div>
+<div class="note-text">Planted: 20 000 in each of 200 samples. Within one ± of it: 139 (one width), 31 (two widths).</div>
 
 <ClosureTest src="p11_closure" :planted="20000" peak="one" class="fig-fill mt-sm" />
 
@@ -1467,7 +1465,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A window holds 400 candidates; sidebands of the same total width hold 300. N_bkg and N_sig?"
+  question="A window holds 400 candidates; sidebands of the same total width hold 300. The background expected in the window and the yield?"
   :options="['360 and 40', '300 and 100', '300 and 700', '150 and 250']"
   :correct="1"
   explanation="Sidebands of the same width predict 300 in the window; 400 − 300 = 100."

@@ -4,7 +4,7 @@
 
     <GaussianAreas src="p9_michelson" mode="central" :mu="852.4" :sigma="79.0" :z="1"
                    x-label="speed − 299 000 (km/s)" histogram class="fig-fill mt-sm" />
-    <GaussianAreas src="p11_tail" mode="tail" :mu="40.8" :sigma="9.5" :mark="57" class="fig-fill mt-sm" />
+    <GaussianAreas src="p11_tail" mode="tail" :mu="0" :sigma="9.5" :mark="16.2" class="fig-fill mt-sm" />
 
   Props
     src, field    the data file and the key of its values ("speed"); its `bins`
@@ -57,7 +57,7 @@ const props = defineProps({
   mode: { type: String, default: 'central' },
   mu: { type: Number, required: true },
   sigma: { type: Number, required: true },
-  mark: { type: Number, default: null },        // tail mode: the count marked
+  mark: { type: Number, default: null },        // tail mode: the value marked
   z: { type: Number, default: null },           // central mode opens at 1, tail mode at its mark
   zMax: { type: Number, default: null },        // central mode 4, tail mode 6
   zStops: { type: Array, default: () => [1, 2, 3] },

@@ -218,7 +218,6 @@ const readout = computed(() => {
     { label: 'yield, *N*_{sig}', value: fmt(c.ns, { digits: 1 }) + (state.pm ? ` ± ${fmt(c.nsErr, { digits: 1 })}` : ''), tone: props.showZ ? null : 'accent' },
   ]
   if (props.showZ) out.push({ label: '*z*', value: zText(c.z), tone: 'accent' })
-  out.push({ wide: 'counted from the rows', tone: 'dim' })
   if (state.strip) {
     const s = strip.value
     if (props.showZ) {

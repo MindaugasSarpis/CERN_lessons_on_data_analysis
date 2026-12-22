@@ -90,7 +90,8 @@ collision of 2012. Four columns are filled: `M`, the mass of the pair in
 MeV/c², computed from the two measured momenta; `PT`, its momentum
 transverse to the beam; `TAU`, its decay time (49 rows carry `-100.0`, no
 valid time); and `IPCHI2`, how well the pair points back to the collision.
-`M` is used throughout, `PT` once to split the rows. The question of the
+`M` is used throughout; `PT`, `TAU` and `IPCHI2` for the 120 selections,
+and `PT` to split the rows. The question of the
 opening slide, when a bump is a signal, is left open until slide 55, which answers it with the numbers
 of the whole lecture.
 
@@ -151,8 +152,13 @@ blocks of 100 rows, two in three give a z between 1.4 and 4.1; the median
 is 2.7, and 353 of them reach 3.
 
 The tail area answers the question behind every significance: if only
-background were there, how often would the count be this high or higher?
-It is the Gaussian's share beyond z on one side, half of what lies outside
+background were there, how often would the count stand this far above the
+expectation, or further? With background alone the difference, seen −
+expected, scatters about 0 with the width of slide 18: 9.5 for the first
+100 rows, where the excess is 57 − 40.8 = 16.2, z = 1.7. The figure of
+slide 21 and the demo of slide 23 draw that Gaussian, centre 0 and width
+9.5, shaded from 16.2 upward.
+The tail area is the Gaussian's share beyond z on one side, half of what lies outside
 ± z: 0.16, 0.023 and 0.0013 for z = 1, 2 and 3; 2.9 × 10⁻⁷ for z = 5. From
 3 to 5 the tail falls by a factor of about 4700. Particle physics calls
 z ≥ 3 evidence and z ≥ 5 observation: conventions, set high because many
@@ -350,8 +356,16 @@ does the same when a trial is registered before its first patient. Today's
 file was not blinded: its peak was on slide 4. The review chain: an
 analysis note with every selection, fit, check and number, and the code;
 the working group; reviewers from outside the analysis; the whole
-collaboration; the journal's referees. The boxes on slide 45 are
-descriptions, not any collaboration's own names for its stages.
+collaboration; the journal's referees. Slide 45 lists the five with who
+reads and what is read or checked: the analysts write the note; colleagues
+on the same topic follow the method in talks, step by step; a few members
+outside the analysis go through the note line by line and ask for more
+checks; every member may comment on the result and the text of the paper;
+physicists chosen by the journal read the paper before it is published.
+The window is opened once the method is accepted, between the reviewers
+and the whole collaboration. The rows are
+descriptions, not any collaboration's own names for its stages, and who
+allows the window to be opened differs between collaborations.
 
 The two halves (with the room). Rows 1–45 791 and 45 792–91 583 are fitted
 separately after the room has fixed three pass marks: the suggested ones

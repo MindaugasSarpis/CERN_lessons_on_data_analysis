@@ -1,9 +1,11 @@
 <!--
   PeakValley (2027) — χ²(μ, σ) of the D⁰ peak, a Gaussian on a straight line
   fitted to the 45 bins, as a surface over the peak's centre μ and width σ
-  that turns in 3D, with the path of gradient descent on it recomputed from
-  the step size η, the number of steps and the start; beside it the 45 bins
-  with the curve of the (μ, σ) the walk stands at.
+  in 3D, with the path of gradient descent on it recomputed from the step
+  size η, the number of steps and the start; beside it the 45 bins with the
+  curve of the (μ, σ) the walk stands at. It opens standing still, seen from
+  the front right (azimuth −68°, 52° above); a drag turns it, "turn" lets it
+  turn by itself, "reset" and a double-click bring the opening view back.
 
     <PeakValley src="p11_peak" class="fig-fill mt-sm" />
 
@@ -74,11 +76,14 @@ const L10 = (v) => Math.log10(v)
 // a slope at the bottom is 1e-9: zero at the decimals shown
 const tidy = (v) => (Math.abs(v) < 1e-6 ? 0 : v)
 
+// the opening view: from the front right and above, where the three axes, the starts and the walk
+// into the pit are drawn clear of one another; it stands still until "turn" is pressed
+const VIEW = { azim: -68, elev: 52 }
 const state = useDemoSync(`PeakValley${props.syncId}`, {
   eta: props.eta,
   n: Math.max(0, Math.min(MAX, Math.round(props.steps))),
   start: props.starts[props.start] ? props.start : 0,
-  view: null,
+  view: { az: VIEW.azim, el: VIEW.elev, spin: false, view: null, state: null },
 })
 
 // ---- the model and χ² ---------------------------------------------------------------------------
@@ -191,7 +196,7 @@ const spec = computed(() => {
     name: 'peak-valley',
     label: 'chi-squared of the peak as a surface over its centre and its width, on a logarithmic scale: a narrow pit at the best fit, a flat plateau where the Gaussian misses the histogram',
     axes: axes.value,
-    view: { azim: -70, elev: 50, dist: 5, turn: 60 },
+    view: { ...VIEW, dist: 5, turn: 60 },
     views: [
       { id: 'front', label: 'front', azim: -90, elev: 6 },
       { id: 'side', label: 'side', azim: 0, elev: 6 },
@@ -199,7 +204,7 @@ const spec = computed(() => {
     ],
     layers: [
       { type: 'surface', grid: { nx: GRID, ny: GRID }, z: 'data:Z', palette: 'viridis', range: [2.5, 4.7] },
-      { type: 'marker', at: [round(f.mu, 3), round(f.sigma, 3), round(L10(bottom.value.chi2), 4)], label: `(${fmt(f.mu, { digits: 2 })}, ${fmt(f.sigma, { digits: 2 })})`, color: 'c2', lift: 0.1, dx: 10, dy: 14 },
+      { type: 'marker', at: [round(f.mu, 3), round(f.sigma, 3), round(L10(bottom.value.chi2), 4)], label: `(${fmt(f.mu, { digits: 2 })}, ${fmt(f.sigma, { digits: 2 })})`, color: 'c2', lift: 0.1, dx: 10, dy: 6 },
     ],
   }
 })

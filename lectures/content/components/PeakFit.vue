@@ -28,7 +28,7 @@
 
   Numbers checked (data2027/p11_peak.json; p11.json fit.*, gaussonly.*)
     best fit: N_sig 20 993 ± 276, μ 1864.472 ± 0.096, σ 7.645 ± 0.099, b 1414, a −1.51;
-      χ² 53.4 for 40; pulls within ± 1: 25, within ± 2: 42 of 45; from −1.93 to +2.91 (at 1863)
+      χ² 53.4, 40 degrees of freedom; pulls within ± 1: 25, within ± 2: 42 of 45; from −1.93 to +2.91 (at 1863)
     μ = 1869.5, the rest at the best fit: χ² 2775; within ± 2: 23; pulls −17.6 to +14.3
     Gaussian only: N 97 599 ± 533, μ 1863.55 ± 0.17, σ 33.32 ± 0.26; χ² 4368 for 42;
       within ± 2: 5 of 45; pulls −12.0 to +23.0; the 45 bins hold 84 680 candidates
@@ -120,10 +120,21 @@ const legend = computed(() => {
 
 // ---- the pulls ----------------------------------------------------------------------------------
 const box2 = usePlotBox()
+// The range of the pulls' axis: 1.8 times the largest pull at least, which leaves room past the
+// longest stem for its number; ± 5.5 with marks every 2 while that is enough, then the smallest
+// of 1.5, 2 or 2.5 steps of 1, 2 or 5 times a power of ten (at most two marks each side of 0).
+function pullRange(reach) {
+  const need = 1.8 * reach
+  if (!(need > 5.5) || !Number.isFinite(need)) return { top: 5.5, step: 2 }
+  for (let p = 1; ; p *= 10) {
+    for (const m of [1, 2, 5]) {
+      const step = m * p
+      for (const k of [1.5, 2, 2.5]) if (k * step >= need) return { top: k * step, step }
+    }
+  }
+}
 const ax2 = useAxis(() => {
-  const reach = Math.max(Math.abs(stats.value.lo), Math.abs(stats.value.hi))
-  const step = reach <= 3.6 ? 2 : niceStep(2.2 * reach, 4)
-  const top = reach <= 3.6 ? 4 : Math.ceil((reach * 1.1) / step) * step
+  const { top, step } = pullRange(Math.max(Math.abs(stats.value.lo), Math.abs(stats.value.hi)))
   return {
     x: { min: bins.value.lo, max: bins.value.hi, step: 20, minor: 2, label: '*m*(K^−π^+) (MeV/*c*^2)' },
     y: { min: -top, max: top, step, minor: 2, label: 'pull' },
@@ -132,11 +143,17 @@ const ax2 = useAxis(() => {
 }, box2)
 const stems = computed(() => bins.value.centres.map((m, i) => ({ i, x: ax2.value.x(m), y: ax2.value.y(pulls.value[i]), top: i === stats.value.top })))
 const guide = (v) => ax2.value.y(v)
+// the largest pull's number: past the end of its stem (above a positive one, below a negative
+// one), clear of the other stems and of the lines at ± 2; printed as in the readout; kept
+// inside the frame at the first and the last bins
+const pullText = (v, sign = false) => fmt(v, { digits: Math.abs(v) < 10 ? 2 : 1, sign })
 const topStem = computed(() => {
   const s = stems.value[stats.value.top]
-  const up = pulls.value[stats.value.top] > 0
-  const right = s.x < ax2.value.box.l + ax2.value.box.w * 0.8
-  return { x: s.x + (right ? 8 : -8), y: s.y + (up ? 4 : 1), anchor: right ? 'start' : 'end', text: fmt(pulls.value[stats.value.top], { digits: 2, sign: true }) }
+  const v = pulls.value[stats.value.top]
+  const text = pullText(v, true)
+  const half = text.length * 3.6 + 2
+  const b = ax2.value.box
+  return { x: Math.min(b.r - half, Math.max(b.l + half, s.x)), y: s.y + (v > 0 ? -11 : 11), text }
 })
 
 // ---- controls -----------------------------------------------------------------------------------
@@ -149,9 +166,10 @@ const readout = computed(() => {
   const s = stats.value
   const n = pulls.value.length
   const out = [
-    { label: `*χ*^2, for ${fmt(best.value.ndf)} degrees of freedom`, value: fmt(chi2.value, { digits: chi2.value < 1000 ? 1 : 0 }), tone: 'accent' },
-    { label: 'pulls within ± 1, within ± 2', value: `${fmt(s.in1)}, ${fmt(s.in2)} of ${fmt(n)}` },
-    { label: 'pulls from, to', value: `${fmt(s.lo, { digits: s.lo > -10 ? 2 : 1 })}, ${fmt(s.hi, { digits: s.hi < 10 ? 2 : 1, sign: true })}` },
+    // short labels: the label column leaves the values their width (the mass with its ± is the longest)
+    { label: '*χ*^2, degrees of freedom', value: `${fmt(chi2.value, { digits: chi2.value < 1000 ? 1 : 0 })}, ${fmt(best.value.ndf)}`, tone: 'accent' },
+    { label: 'pulls within ± 1, ± 2', value: `${fmt(s.in1)}, ${fmt(s.in2)} of ${fmt(n)}` },
+    { label: 'pulls from, to', value: `${pullText(s.lo)}, ${pullText(s.hi, true)}` },
   ]
   if (atBest.value) {
     const e = best.value.errors
@@ -197,7 +215,7 @@ const label = computed(() => (ready.value ? `the 45 bins with the model at N_sig
                 <line :x1="s.x" :x2="s.x" :y1="guide(0)" :y2="s.y" />
                 <circle :cx="s.x" :cy="s.y" r="2.6" />
               </g>
-              <text class="pkf-top-text dm-halo" :x="topStem.x" :y="topStem.y" :text-anchor="topStem.anchor" dy="0.33em">{{ topStem.text }}</text>
+              <text class="pkf-top-text dm-halo" :x="topStem.x" :y="topStem.y" text-anchor="middle" dy="0.33em">{{ topStem.text }}</text>
             </g>
           </template>
           <DemoAxes :axis="ax2" :clip="id" />

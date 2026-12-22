@@ -165,7 +165,7 @@ them as written; this deck adds the per-deck fields `columns_used` and
 | Who made it (common) | the LHCb collaboration, for the International Masterclasses; record title "LHCb event file for real measurement" (opened) |
 | Address (common) | `https://opendata.cern.ch/record/401`, file `MasterclassData.root`, 1 289 541 bytes; DOI 10.7483/OPENDATA.LHCb.E7EJ.JUWR (opened; the file fetched, its sha256 equal to the one in `root_to_csv.py`) |
 | Licence (common) | CC0 1.0: the record page carries the mark "Creative Commons Zero v1.0 Universal" (opened); the `license` field of the record's metadata is empty. The shared entry takes this row as written |
-| Columns | `M` mass of the pair, MeV/c²; `PT` momentum across the beam, MeV/c; `TAU` decay time, ns; `IPCHI2`, no unit; `columns_used` here: `M` |
+| Columns | `M` mass of the pair, MeV/c²; `PT` momentum across the beam, MeV/c; `TAU` decay time, ns; `IPCHI2`, no unit; `columns_used` here: `M`, `PT`, `TAU`, `IPCHI2` (`M` throughout; the other three for the 120 selections, `PT` also to split the rows) |
 | Size (common) | 91 583 rows, 3 926 142 bytes as CSV, four columns; written from the ROOT file by `lectures/workbook/docs/data/root_to_csv.py`. No count of the ROOT file's columns or branches on any card until ROOT's own count is read (P2 D2) |
 | How it marks "unknown" (common) | `-100.0` in `TAU`, 49 rows; no mark in `M`; no `NaN`. What the selection removed is not in the file |
 | One row (`row_verbatim`) | `1880.649,3000.9534,0.00041271152,1299.1675` |
@@ -455,12 +455,15 @@ default · NEW · (~2.5 min)
 
 **19.** `# The Tail Area Beyond **z**` · `class: fill` · explainer drawing "a
 tail area" (`viz_signal_tail.svg`) · NEW · (~1 min)
-- The Gaussian of a window with background alone (μ = 40.8, σ = 9.5) with
-  the area from 57 upward shaded; a second axis in z.
-- `note-text`: tail area: the share of background-only counts at z or
-  beyond; also called the p-value, written *p*.
+- The Gaussian of the difference seen − expected with background alone
+  (centre 0, width 9.5, the scatter of n − N_bkg of the slide on z) with
+  the area from 57 − 40.8 = 16.2 upward shaded; a second axis in
+  z = (n − N_bkg) ÷ 9.5.
+- `note-text`: tail area: with background alone, the share of differences
+  at z or beyond; the p-value, *p*.
 - Note: **Say:** the question behind every significance: if only
-  background were there, how often would the count be this high or higher?
+  background were there, how often would the count stand this far above
+  the expectation, or further?
 
 **20.** `# Tail Areas from the Areas Within **± z**` · default · NEW ·
 (~2 min)
@@ -472,8 +475,8 @@ tail area" (`viz_signal_tail.svg`) · NEW · (~1 min)
 
 **21.** `# Tail Areas for z from 1 to **5**` · `class: demo` · `GaussianAreas`
 (`mode="tail"`, the component of P9) · (~3 min: three presses)
-- Opening state: μ = 40.8, σ = 9.5, z = 1.7 (the count 57): *p* = 0.044,
-  1 in 23.
+- Opening state: seen − expected with background alone, centre 0, width
+  9.5, z = 1.7 (the excess 57 − 40.8 = 16.2): *p* = 0.044, 1 in 23.
 - Recall line: "logarithmic axis: each mark ten times the one below."
 - Note: **Do:** z = 3: 0.0013 (1 in 741), slide 20's value. Press
   "logarithmic axis", then z = 5: 2.9 × 10⁻⁷, 1 in 3.5 million. **Say:**
@@ -742,10 +745,18 @@ L14 "Decide Before You Look" · (~2 min)
 
 **45.** `# The Review Chain of an LHC **Result**` · default · adapt L14 "A
 Result at an LHC Experiment" · (~2 min)
-- Mermaid, left to right: analysis note → working group → reviewers from
-  outside the analysis → whole collaboration → journal referees.
-- `note-text`: analysis note: every selection, fit, check and number, with
-  the code · the window is opened after the method is reviewed.
+- `class: fill`, a scripted diagram at the card's text size
+  (`viz_p11_review_chain.svg`), five rows from the top, each with who and
+  what is read or checked: analysis note (written by the analysts; every
+  selection, fit, check and number; the code) → working group (colleagues
+  on the same topic; the method, in talks, step by step) → reviewers
+  (members outside the analysis; the note, line by line; more checks asked
+  for) → whole collaboration (every member may comment; the result and the
+  text of the paper) → journal referees (physicists chosen by the journal;
+  the paper, before it is published). A dashed line after the reviewers:
+  the window is opened once the method is accepted.
+- `note-text`: analysis note: every selection, fit, check and number of a
+  result, with its code.
 - Note: **Say:** the reviewers are a few members who did not do the
   analysis. Then every member may comment; the journal's referees come
   last. From the first note to the paper: many months, often more than a
@@ -946,16 +957,21 @@ draws); data by `src`, no constants in a component; symbol labels from
 ### `GaussianAreas`, tail mode (slide 21; the component is P9's)
 
 - Added by this week: `mode="tail"`: the area from z upward shaded; axis
-  "candidates in the window" with a second axis in z; props `mu`, `sigma`,
-  `mark` (here 40.8, 9.5, 57).
+  "seen − expected, background alone (candidates)" with a second axis in
+  z; props `mu`, `sigma`, `mark` (here 0, 9.5, 16.2: the difference
+  n − N_bkg, whose scatter the 9.5 is, not the count).
 - Controls: slider z (0 to 6, step 0.01); buttons 1, 2, 3, 5; "logarithmic axis"
   (the vertical axis, so the tail stays visible to z = 6); reset.
 - Printed: *p* and "1 in …": 0.159 (6.3), 0.0228 (44), 0.00135 (741),
   2.87 × 10⁻⁷ (3.5 million); at the mark, z = 1.7: 0.044 (23).
 - Instruction: "Set z and read the tail."
-- As built: `src="p11_tail"` (centre 40.8, width 9.474, mark 57, written by
-  the data script; the three props are checked against the file at the
-  slide's decimals). The tail mode is `GaussianTail.vue`, which
+- As built: `src="p11_tail"` (centre 0, width 9.474, mark 16.2, with the
+  count 57 and the expectation 40.8 it comes from, written by the data
+  script; the three props are checked against the file at the slide's
+  decimals). The mark's line is labelled "57 − 40.8 = 16.2"; the readout
+  row is "excess at z". The label of the tail's edge moves to the left of
+  its line near the right edge, the mark's label to the top when the edge
+  is left of it; the logarithmic axis reaches 30 at its top, above z = 1. The tail mode is `GaussianTail.vue`, which
   `GaussianAreas` renders for `mode="tail"`; the central mode and Lecture 9
   are unchanged. The readout opens at z = 1.71.
 
@@ -980,7 +996,7 @@ draws); data by `src`, no constants in a component; symbol labels from
   33.8, 12 below zero; z: median 2.7, two in three between 1.4 and 4.1.
   With the switch "±": 40.8 ± 7.0, 16.2 ± 10.3 (100) · 73.2 ± 9.4,
   46.8 ± 14.4 (200) · 548.4 ± 25.7, 346.6 ± 39.4 (1500) · 33 376.8 ± 200.1,
-  21 735 ± 309 (all). One line under the readout: "counted from the rows".
+  21 735 ± 309 (all).
 - Data: `p11_candidates.json`: per stop, the counts in 112 bins of 1
   MeV/c² from 1808 (bars and regions are sums of them, so every number
   shown is the number used); for each block of 100, its three counts.
@@ -1010,7 +1026,11 @@ draws); data by `src`, no constants in a component; symbol labels from
 - Instruction: "Move a slider and watch the pulls."
 - As built: in "Gaussian only" the sliders for *a* and *b* are hidden, N_sig
   runs to 120 000 and σ to 45; the readout adds "candidates in the 45
-  bins: 84 680". The largest pull is marked in the pull panel.
+  bins: 84 680". The readout's rows: "χ², degrees of freedom" (53.4, 40),
+  "pulls within ± 1, ± 2", "pulls from, to" (two decimals below 10, one
+  from 10). The largest pull is marked in the pull panel, its number past
+  the end of its stem with the readout's decimals; the pulls' axis reaches
+  1.8 times the largest pull at least.
 
 ### NEW: `BumpHunt` (slide 38; priority 1)
 
@@ -1082,7 +1102,11 @@ As built: `edition2027/PeakValley2027.vue` on `DemoScene3D`, with
 is the switch, and without `src` the 2026 component
 (`edition2026/PeakValley2026.vue`) renders as before. The height is
 log₁₀ χ², its axis labelled so with ticks 2, 3, 4; beside the surface the
-45 bins with the curve of the step shown.
+45 bins with the curve of the step shown. It opens standing still, seen
+from the front right (azimuth −68°, 52° above), where the three axes, the
+starts and the walk into the pit are drawn clear of one another; "turn"
+starts the turning, "reset" and a double-click bring the opening view
+back.
 
 ## 5. The machine check and the CERN link
 
@@ -1787,7 +1811,9 @@ version 1); 2012, 6.5 ± 7.4 (+8.3, −8.0) ns (version 4, published as JHEP 10
 0.038 · OPERA: a fibre connector of the master clock. On the main path by
 the owner's decision.
 
-**Demos.** `GaussianAreas` mode "tail" with `sigma` 9.5. `CandidateCount`
+**Demos.** `GaussianAreas` mode "tail" with `sigma` 9.5 (since the check
+of the same day on the difference n − N_bkg: `mu` 0, `mark` 16.2;
+section 15). `CandidateCount`
 with `show-z` prints N_bkg with its ± and z = N_sig ÷ √(N_bkg + (1.2² ×
 sideband rows)). `ClosureTest` gains `peak="one" | "two"` and the switch
 "planted peak: one width / two widths", read from `two_widths` in
@@ -1795,3 +1821,31 @@ sideband rows)). `ClosureTest` gains `peak="one" | "two"` and the switch
 
 Minutes: 121 by the notes for 56 main-path slides, six of them demos, as
 before.
+
+## 15. After the check of 22 December 2026
+
+The independent check of the corrected deck listed 13 findings (1 major).
+What changed; no slide was added, removed or renamed, and no number of the
+week changed:
+
+| Slide | Change | Source |
+|---|---|---|
+| 21, 23 | the tail is the tail of the difference seen − expected with background alone: centre 0, width 9.5 (the scatter of n − N_bkg of slide 18, not of the count), shaded from 57 − 40.8 = 16.2; the top axis is z = (n − N_bkg) ÷ 9.5; figure, demo, `p11_tail.json`, notes and the lecture page | `first100.*`, `tail.first100` |
+| 18 | caption: independent uncertainties add in squares; z is (value − reference) ÷ uncertainty, for a yield its significance | – |
+| 32 | `PeakFit`: the readout fits its column ("χ², degrees of freedom": 53.4, 40); the largest pull's number stands past its stem, clear of the other stems and of the lines at ± 2 | `fit.*`, `gaussonly.*` |
+| 23 | `GaussianTail`: the labels stay inside the frame at z = 6 and clear of the dashed line at z = 1 | – |
+| 62 | `PeakValley`: a fixed opening view, no turning until "turn" is pressed | – |
+| 36, 69 | "yield" and "the background expected in the window" in words where N_sig and N_bkg were printed without subscripts | – |
+| 8, 29 | tables with one number in each row | `sqrtn.*`, `fit.pull_max` |
+| 45 | the review chain as a scripted figure with who reads and what is checked at each of the five stages, and where the window is opened | – |
+| 51 | the line above `ClosureTest`: planted 20 000 in each of 200 samples; within one ± of it 139 (one width), 31 (two widths) | `closure20000.*`, `closure2w20000.*` |
+| 15, 20 | `CandidateCount`: the readout row "counted from the rows" is gone | – |
+| 3 | the columns used: `M` throughout; `PT`, `TAU` and `IPCHI2` for the 120 selections, `PT` to split the rows (`datasets.json`, note, lecture page) | – |
+
+Left for the kit (`DemoScene3D` and the engine under it, which this lecture
+does not edit): beside an upright axis in a narrow scene the axis name is
+pushed back into the picture, onto the tick labels and the surface (the
+"above" view of slide 62: "σ (MeV/c²)" on the tick 10); a marker's label
+keeps one side at every angle, so it cannot move to the left of its point
+near the right edge after a drag; markers and lines are drawn through the
+surface, so the minimum's dot shows below the pit's front edge.

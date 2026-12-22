@@ -23,8 +23,8 @@ C6; sidebands, bands of ± and reference lines in the dim grey.
 
 The slide of each figure: opening 4, candidate 6, range 7, sqrtn 8, regions
 10, bkg_only 16, empty_window 19, tail 21, components_1..3 26, miss_pull 29,
-valley 31, selections 43, halves_1..2 47, pt_quarters 48, corrected 50; For
-the Curious: two_gauss, groups20, stopping.
+valley 31, selections 43, review_chain 45, halves_1..2 47, pt_quarters 48,
+corrected 50; For the Curious: two_gauss, groups20, stopping.
 """
 import functools
 import importlib.util
@@ -70,7 +70,6 @@ def _same(computed, key, tol=None):
     return computed
 
 
-@functools.cache
 def _box_of_first(fig, first):
     """The states of a figure shown by clicks share one box on the slide:
     scripts/measure-figures.mjs measures the first state only (sizes.json),
@@ -79,6 +78,7 @@ def _box_of_first(fig, first):
         fig.set_size_inches(*style.SIZES[first])
 
 
+@functools.cache
 def script():
     """The week's data script as a module: its count(), hist() and fit_peak()
     are the procedure of the slides, used here unchanged."""
@@ -450,23 +450,82 @@ def _empty_window():
 # ---- slide 21 ---------------------------------------------------------------------
 
 def _tail():
-    """The Gaussian of a window that holds background alone: centre 40.8,
-    width √(40.8 + 7.0²) = 9.5 (the window's own scatter and the ± of the 40.8
-    in squares), with the area from the count 57 upward filled."""
+    """What seen − expected does for a window that holds background alone:
+    a Gaussian of centre 0 and width √(40.8 + 7.0²) = 9.5 (the window's own
+    scatter and the ± of the 40.8 in squares: the scatter of the difference
+    n − N_bkg), with the area from the first 100 rows' excess, 57 − 40.8 =
+    16.2, upward filled."""
     d = script()
     c100 = d.count(masses()[:100])
-    mu = _same(c100["nb"], "first100.N_bkg")
-    sigma = _same(math.hypot(math.sqrt(mu), c100["nb_err"]), "first100.sqrt_bkg_plus_err")
+    nb = _same(c100["nb"], "first100.N_bkg")
+    excess = _same(c100["ns"], "first100.N_sig")
+    sigma = _same(math.hypot(math.sqrt(nb), c100["nb_err"]), "first100.sqrt_bkg_plus_err")
     z = _same(c100["z"], "first100.z")
-    assert c100["nw"] == 57 and f"{mu:.1f} {sigma:.1f} {z:.1f}" == "40.8 9.5 1.7"
-    fig = ex.tail_area(mu, sigma, c100["nw"],
-                       xlabel="count in the window, background alone (candidates)",
+    assert c100["nw"] == 57 and f"{nb:.1f} {excess:.1f} {sigma:.1f} {z:.1f}" == "40.8 16.2 9.5 1.7"
+    fig = ex.tail_area(0.0, sigma, excess,
+                       xlabel="seen − expected, background alone (candidates)",
                        ylabel="density (per candidate)",
-                       zlabel=r"$z$ = (count − 40.8) ÷ 9.5",
-                       observed_label=f"counted: {c100['nw']}, $z$ = {z:.1f}",
-                       centre_label=rf"$\mu$ = {mu:.1f}, $\sigma$ = {sigma:.1f}",
+                       zlabel=rf"$z$ = ($n$ − $N_{{\mathrm{{bkg}}}}$) ÷ {sigma:.1f}",
+                       observed_label=(f"{c100['nw']} − {nb:.1f} = {excess:.1f},"
+                                       f" $z$ = {z:.1f}"),
+                       centre_label=rf"centre 0, $\sigma$ = {sigma:.1f}",
                        inset=[0.735, 0.34, 0.245, 0.56], size=ex.WIDE)
     style.save(fig, "viz_p11_tail")
+
+
+# ---- slide 45 ---------------------------------------------------------------------
+
+REVIEW = (
+    ("analysis note", "written by the analysts",
+     "every selection, fit, check and number; the code"),
+    ("working group", "colleagues on the same topic",
+     "the method, in talks, step by step"),
+    ("reviewers", "members outside the analysis",
+     "the note, line by line; more checks asked for"),
+    ("whole collaboration", "every member may comment",
+     "the result and the text of the paper"),
+    ("journal referees", "physicists chosen by the journal",
+     "the paper, before it is published"),
+)
+OPENED_AFTER = 3     # the window is opened once the reviewers accept the method
+
+
+def _review_chain():
+    """The review of a result as a chain read from the top: five stages, who
+    reads at each, what is read or checked; a line where the signal window
+    is opened. Text at the slide's card size (16 px)."""
+    W, H = 846, 336
+    fig, ax = style.diagram(W, H)
+    box_w, row, gap, extra, top = 174, 44, 16, 22, 28
+    x_who, x_what = box_w + 18, 462
+    for x, head in ((1, "stage"), (x_who, "who"), (x_what, "what is read or checked")):
+        style.dtext(ax, x + (box_w / 2 if x == 1 else 0), 15, head, size=14, color=style.DIM,
+                    ha="center" if x == 1 else "left")
+    y = top
+    r = fig.canvas.get_renderer()
+
+    def right(t):
+        return t.get_window_extent(r).x1 / fig.dpi / style.PX
+
+    for k, (stage, who, what) in enumerate(REVIEW, start=1):
+        style.dbox(ax, 1, y, box_w, row, stage, size=16)
+        a = style.dtext(ax, x_who, y + row / 2, who, size=16, va="center")
+        b = style.dtext(ax, x_what, y + row / 2, what, size=16, va="center")
+        assert right(a) <= x_what - 12 and right(b) <= W - 2, f"review_chain: row {k} is too long"
+        below = y + row
+        if k < len(REVIEW):
+            y += row + gap + (extra if k == OPENED_AFTER else 0)
+            style.darrow(ax, (1 + box_w / 2, below + 2), (1 + box_w / 2, y - 2), head=7)
+            if k == OPENED_AFTER:
+                mid = (below + y) / 2
+                ax.plot([box_w / 2 + 16, x_who - 8], [mid, mid], color=style.ACCENT,
+                        lw=1.2 * style.PX_PT, ls=(0, (4, 3)))
+                t = style.dtext(ax, x_who, mid, "the window is opened once the method is accepted",
+                                size=16, color=style.ACCENT, va="center")
+                ax.plot([right(t) + 8, W - 1], [mid, mid], color=style.ACCENT,
+                        lw=1.2 * style.PX_PT, ls=(0, (4, 3)))
+    assert y + row <= H - 1, f"review_chain: {y + row} px of {H}"
+    style.save(fig, "viz_p11_review_chain")
 
 
 # ---- slide 26 ---------------------------------------------------------------------
@@ -886,6 +945,7 @@ FIGURES = {
     "viz_p11_miss_pull": _miss_pull,
     "viz_p11_valley": _valley,
     "viz_p11_selections": _selections,
+    "viz_p11_review_chain": _review_chain,
     "viz_p11_halves_1": lambda: _halves(1),
     "viz_p11_halves_2": lambda: _halves(2),
     "viz_p11_pt_quarters": _pt_quarters,

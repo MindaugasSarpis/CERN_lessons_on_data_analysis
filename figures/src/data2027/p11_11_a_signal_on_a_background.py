@@ -31,8 +31,9 @@ Writes (lectures/content/data2027/)
                        both procedures' fits (as fixed: with the fitted line's
                        a and b, so the demo draws the fit it reports);
                        two_widths: the same with a peak of two widths planted
-  p11_tail.json        GaussianAreas, tail mode: centre, width and the count
-                       marked, from the first 100 rows
+  p11_tail.json        GaussianAreas, tail mode: seen − expected with background
+                       alone (centre 0, its width) and the excess marked, from
+                       the first 100 rows
 
 Deterministic: fixed seeds, no clock, no network unless a cache file is missing.
 """
@@ -1062,13 +1063,16 @@ def main():
                                  "counts": samples2.tolist(),
                                  "as_fixed": [fix_row(row) for row in two_fix],
                                  "gauss_only": [[r(v, 2) for v in row] for row in two_go]}}})
-    # GaussianAreas, tail mode (slide "Tail Areas for z from 1 to 5"): the Gaussian of a window
-    # with background alone, from the first 100 rows
+    # GaussianAreas, tail mode (slide "Tail Areas for z from 1 to 5"): what seen − expected does for
+    # a window with background alone, from the first 100 rows: centre 0; the width is the scatter of
+    # the difference n − N_bkg, sqrt(N_bkg + (± of N_bkg)²); the mark is the excess, with the two
+    # counts it comes from
     write("p11_tail.json", {
-        "label": "candidates in the window",
-        "mu": r(c100["nb"], 4), "sigma": r(math.sqrt(c100["nb"] + c100["nb_err"] ** 2), 6),
-        "mark": c100["nw"],
-        "how": "first 100 rows: mu = N_bkg = 1.2 x 34; sigma = sqrt(N_bkg + (1.2 sqrt 34)^2); mark = n"})
+        "label": "seen − expected, background alone (candidates)",
+        "mu": 0, "sigma": r(math.sqrt(c100["nb"] + c100["nb_err"] ** 2), 6),
+        "mark": r(c100["ns"], 4), "seen": c100["nw"], "expected": r(c100["nb"], 4),
+        "how": "first 100 rows: the difference n - N_bkg with background alone: centre 0; "
+               "sigma = sqrt(N_bkg + (1.2 sqrt 34)^2); mark = n - N_bkg = seen - expected"})
     bad = [k for k, v in NUM.items() if isinstance(v, dict) and v.get("agrees") is False]
     print(f"{len(NUM)} numbers; {len(bad)} differ from the brief:")
     for k in bad:
