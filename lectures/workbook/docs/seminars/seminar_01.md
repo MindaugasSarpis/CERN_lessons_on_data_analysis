@@ -224,7 +224,9 @@ A file is bytes plus a rule kept elsewhere; a chat's answer is checked against b
 
 6. Make `AI_USE.md` in the folder (Side Bar, **New File**) and type its
    first entry. Every later seminar and the project keep this file, one
-   entry per result.
+   entry of four lines per result. Verified: the result was checked against
+   its specification. Validated: the specification was checked against the
+   question.
 
     ```text
     # AI use
@@ -233,7 +235,8 @@ A file is bytes plus a rule kept elsewhere; a chat's answer is checked against b
 
     - Tool: a chat assistant that runs Python, the file attached, 21 December 2026.
     - Predicted: 20 to 30 °C; the five blank days left out.
-    - Checked: the days used, 26 of 31; the quality flags at the second place, 0 of 26. Answer 24.7 °C.
+    - Verified: the days used, 26 of 31; the quality flags at the second place, 0 of 26. Answer 24.7 °C.
+    - Validated: 24.7 °C lies in the predicted range; the 5 days not measured can move the mean to 23.5 or 25.3 °C.
     ```
 
 **Notice:** the specification's answer names its days and its flags; the plain question's answers had to be read for them.
@@ -423,18 +426,26 @@ reasoning and the checks.
    lines found by a search for `"2021-07-`, with the quote mark, for 2021),
    a spreadsheet, or by hand.
 3. **Check the machine's work.**
-    - the days used: how many, and how many the month has;
-    - the unit: `TAVG` is in tenths of °C;
-    - the column: `TAVG`, not `TMAX`;
-    - the quality flag, read as the second place between the commas: in
-      `H,,S` it is empty, `H` is the measurement flag;
-    - the first five days added by hand, against the machine's sum;
-    - the answer against your prediction.
+    - **Verify**, the result against its specification:
+        - the days used: how many, and how many the month has;
+        - the unit: `TAVG` is in tenths of °C;
+        - the column: `TAVG`, not `TMAX`;
+        - the quality flag, read as the second place between the commas: in
+          `H,,S` it is empty, `H` is the measurement flag;
+        - the first five days added by hand, against the machine's sum.
+    - **Validate**, the specification against the question:
+      NOAA's value against the agency's, and their difference against the
+      one you predicted.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in.** In `README.md`, under a heading `## Result`: the two values,
    their difference and how each was obtained. The one result line also on
    the board, for example `2021: agency 22.4 °C, NOAA 22.2 °C, 31 days,
-   difference 0.2 °C`. In `AI_USE.md`, an entry of three lines: the
-   prediction, the check, its number.
+   difference 0.2 °C`. In `AI_USE.md`, the entry of step 3.
 
 ??? info "The agency's mean July temperature in Vilnius (°C), from indicator S2R003"
     | Year | July | Year | July | Year | July |
@@ -537,8 +548,9 @@ command rebuilds them); data and files well organised and documented.
    the question.
 2. Its **Data** section: the source with its address, licence or terms,
    date fetched, unit, how "unknown" is written.
-3. Its own `AI_USE.md`, the first entry in the three-line form of section 3:
-   the tool, the prediction, the check and its number.
+3. Its own `AI_USE.md`, the first entry in the four-line form of section 3:
+   the tool, the prediction, what was verified, what was validated, each
+   check with its number.
 
 ---
 

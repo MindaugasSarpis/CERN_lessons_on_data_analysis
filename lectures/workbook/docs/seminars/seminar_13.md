@@ -158,7 +158,8 @@ An environment is a folder with its own Python and its own packages; `analysis` 
 
 7. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**): the log of what a chat tool did for you and how you checked
-   it, three lines per check: the prediction, the check, its number.
+   it, one entry of four lines per result, which begin `- Tool:`,
+   `- Predicted:`, `- Verified:`, `- Validated:`.
 
 8. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
    `Python: Select Interpreter`, the entry with `envs/analysis` in its
@@ -266,8 +267,10 @@ The lecture asked a chat tool to make this sum faster with processes. Here the r
     and say from how much work four processes win.
     ```
 
-4. Save, run, the same two numbers on the board. Each pair writes its check
-   into `AI_USE.md`, three lines.
+4. Save, run, the same two numbers on the board. Each pair writes its entry
+   into `AI_USE.md`, four lines: the tool, the prediction, what was verified
+   (the two times and the two sums), what was validated (is the sum the slow
+   part of the run?), or "not checked".
 
 One version of what the machines write, the sum split into four chunks,
 timed on the same laptop:
@@ -570,20 +573,28 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
    of 0 or above 100 miles (the file has no mark for a doubtful value).
    The twelve months with one process and with four, each timed, the
    smallest of three. A table: month, rows, mean distance.
-3. **Check the machine's work** (10 min). Each check goes into
-   `AI_USE.md` as three lines: the prediction, the check, its number.
-    - The LLM's parallel version timed against the plain one.
-    - The twelve counts added, against the number of rows of all twelve
-      files read together.
-    - The year's mean from the sums and counts, against the mean of the
-      twelve monthly means. They differ: say why (section 2).
-    - f from the times on one process and on four, by the lecture's steps
-      (there two processes removed half of the part that splits; four
-      remove three quarters): the part that splits =
-      (time on 1 − time on 4) ÷ 0.75; f = that
-      part ÷ the time on 1. The largest speed-up it allows: 1 ÷ (1 − f).
-    - The result against your prediction; where they differ, which was
-      wrong, and why.
+3. **Check the machine's work** (10 min).
+    - **Verify**, the result against its specification:
+        - The LLM's parallel version timed against the plain one.
+        - The twelve counts added, against the number of rows of all twelve
+          files read together.
+        - f from the times on one process and on four, by the lecture's
+          steps (there two processes removed half of the part that splits;
+          four remove three quarters): the part that splits =
+          (time on 1 − time on 4) ÷ 0.75; f = that part ÷ the time on 1.
+          The largest speed-up it allows: 1 ÷ (1 − f).
+    - **Validate**, the specification against the question:
+        - Which mean is meant: the year's mean from the sums and counts,
+          against the mean of the twelve monthly means. They differ: say
+          why (section 2).
+        - The result against your prediction; where they differ, which was
+          wrong, and why.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in** (5 min). The script (it prints the table, the two times, f
    and the estimate for all months), `environment.yml`, one result line
    (the month of the longest mean trip, the year's mean, the time for all

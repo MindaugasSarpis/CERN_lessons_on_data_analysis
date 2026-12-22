@@ -787,9 +787,11 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Four Checks of the Machine's **Fit**
+# The Checks of the Machine's **Fit**
 
-<MachineCheck part="check" check="The range it used, the background it subtracted, its χ² for the degrees of freedom, its mass against 1864.84 ± 0.04 MeV/c².">
+<MachineCheck part="check"
+  verify="run 3's range and shapes fitted a second way, on 1 MeV/c² bins: 21 282 candidates against 21 281"
+  validate="the range; the background's shape; χ² for the degrees of freedom; the mass against 1864.84 ± 0.04">
 
 | Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
@@ -803,6 +805,7 @@ hideInToc: true
 
 <!--
 **Say:** each check is one number that was on a slide today. χ² is near the degrees of freedom in three; run 3's 136.6 for 94 has a chance of 0.3%. The four agree on the mass, all about 3.5 standard errors below the world average: run 1 calls that agreement, runs 2 and 3 a possible calibration they did not check. The yield is where they part: it depends on the shape given to the peak's foot, which the cross-check of the second part measures. The same prompt written as a specification (range, bins, model, what to report) is on the lecture page; the seminar runs both.
+**Say:** by kind: run 3 fitted its own range and shapes twice, 21 281 ± 275 without bins and 21 282 ± 269 on bins of 1 MeV/c²: the fit was done as written. The four masses agree to 0.01 although range and shapes differ; that tests the choices, so it is validation.
 (~2.5 min)
 -->
 
@@ -1241,6 +1244,7 @@ hideInToc: true
 <!--
 **Say:** the opening's two numbers, with what the lecture added: a tail area, the looks counted (here one), a procedure and its pass marks fixed first, a known answer returned or missed by a measured amount, a second method.
 **Say:** a test with a known answer and a second analysis are what a project needs built in, and one command can rebuild a result and run its tests.
+**Say:** by kind: the closure test with one width verifies the fit, a known answer returned; with two widths it measures what the model leaves out, which is validation, as are the cross-checks, the second method and the world average. The rows, the model and the pass marks are fixed before either kind is run.
 (~2.5 min)
 -->
 

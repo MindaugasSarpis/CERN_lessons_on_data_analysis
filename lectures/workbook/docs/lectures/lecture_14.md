@@ -361,6 +361,12 @@ test rows alone do not carry a claim; more simulated rows do.
 
 ### The machine check (slides 30, 31 and 33)
 
+By kind ([Course map of the checks](../checks.md)): verification, the
+prompt asked five times (84.1 to 84.2%) and one sentence set against its
+code ("300 iterations at most" over `max_iter=500`, run 2); validation,
+the baseline on the same rows, the columns a recorded collision has, and
+which rows chose the cut (the test rows, in three of five runs).
+
 The question as a student types it: "Train a classifier for signal
 against background and report the accuracy", with
 `atlas-higgs-challenge-2014-v2.csv.gz` attached. Run on 22 December 2026
@@ -589,11 +595,13 @@ times.
 The bars, all on the same 100 000 test rows: always background 66.0%;
 one cut on the transverse mass 69.7%; one neuron, two columns, set by hand 72.3%
 and trained 71.7%; one neuron, 30 columns 75.1%; the same with `Weight` 95.1%; one cut on
-`Weight` 100.0%. The check log of three lines: the prediction, "without
-`Weight`, no single cut is far above 70%"; the check, each of the 31
-columns left out in turn; the number, without `Weight` the best single cut
-gives 69.7%, without any other column 100%. The same three lines are what
-each number of a project talk carries.
+`Weight` 100.0%. The check log has the lines of an entry of `AI_USE.md`:
+predicted, "without `Weight`, no single cut far above 70%"; verified, the
+cut on `Weight` counted again, 100 000 of 100 000 test rows; validated,
+each of the 31 columns left out in turn: without `Weight` the best single
+cut gives 69.7%, without any other column 100%, and a recorded collision
+has no `Weight`. With the tool named first, these four lines are what each
+number of a project talk carries.
 
 ### For the Curious (slides 58–71)
 

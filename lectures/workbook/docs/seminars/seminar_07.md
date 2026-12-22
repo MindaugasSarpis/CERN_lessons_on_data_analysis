@@ -93,8 +93,8 @@ Today's library is pandas: tables of rows and named columns, read from a file in
     ```
 
 4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
-   and how you checked it, three lines per check: the prediction, the
-   check, its number.
+   and how you checked it, one entry of four lines per result, which
+   begin `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
 **Check:** `python -c "import pandas; print(pandas.__version__)"` prints a version (3.1.1 or later).
 
@@ -449,16 +449,26 @@ r: 0.7 so heat drives ozone
 
 1. **Predict** (5 min). On paper, before any code: is the ozone higher or
    lower on hot days, and by what factor? How many of the 153 days have
-   an ozone value? Write both as the first lines of `AI_USE.md`.
+   an ozone value? Write both into `AI_USE.md`, after
+   `Predicted:`.
 2. **Solve** (25 min). Find the six mistakes, with any tools; correct the
    script so that it prints the mean ozone on hot days and on the other
    days, each with its count of days, and the two conditional
    probabilities with their counts.
 3. **Check the machine's work** (10 min). For each mistake: the check that
-   exposes it and its number. A count (how many days went into each
-   mean), five rows by hand (`df.head()`, the hot days among them), a unit
-   (what 30 means in this column). Add each check to `AI_USE.md` as three
-   lines: the prediction, the check, its number.
+   exposes it and its number.
+    - **Verify**, the result against its specification:
+      a count (how many days went into each mean), five rows by hand
+      (`df.head()`, the hot days among them), a unit (what 30 means in this
+      column), each printed label against the line that computes it.
+    - **Validate**, the specification against the question:
+      which mean the question asks for, and what *r* alone can show.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in** (10 min). The corrected script, `environment.yml`,
    `AI_USE.md`, and one result line: the two means with their counts.
 
@@ -503,6 +513,10 @@ r: 0.7 so heat drives ozone
     | the mean of the five monthly means given as the mean per day | 40.7 ppb | 42.1 ppb (June has 9 measured days of 30) |
     | P(hot \| high ozone) printed as P(high ozone \| hot) | 30 ÷ 31 = 0.97 (once the hot days are right) | 30 ÷ 57 = 0.53 |
     | "heat drives ozone" from *r* = 0.70 alone | – | sunlight and wind go with both: *r* of ozone with wind −0.60 |
+
+    By kind: the first, second, third and fifth fail a verification (two
+    counts, a unit, a label that its code does not compute); the fourth and
+    the sixth fail a validation (which mean is meant, what *r* can show).
 
     What the assistant wrote before the mistakes were planted, apart from
     them: it dropped the days without ozone and said so (116 days), and
@@ -565,9 +579,10 @@ r: 0.7 so heat drives ozone
     The check log in `AI_USE.md`:
 
     ```text
-    Predicted: higher on hot days, about twice; about 120 days with ozone.
-    Checked: d["Ozone"].notna().sum() and the counts in the groupby table.
-    Number: 116 days with ozone; 57 hot, 59 not; 62.4 and 22.6 ppb.
+    - Tool: ozone_hot.py, written by a chat assistant that runs Python, six mistakes planted by hand.
+    - Predicted: higher on hot days, about twice; about 120 days with ozone.
+    - Verified: d["Ozone"].notna().sum(), 116 days with ozone; the counts in the groupby table, 57 hot, 59 not. Answer 62.4 and 22.6 ppb.
+    - Validated: the mean over days, 42.1 ppb, not over months, 40.7; r with wind -0.60, so heat is not shown to be the cause.
     ```
 
 **With your own project data:** the five checks of section 4 on your own table, each with its count, and the mark your file uses for a missing value, named and counted.

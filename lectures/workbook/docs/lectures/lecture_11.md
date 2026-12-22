@@ -239,6 +239,12 @@ it, because `baseline.py` keeps only the years in both tables.
 
 ### The machine check (slides 34–35)
 
+By kind ([Course map of the checks](../checks.md)): verification, a known
+answer (a series against itself plus 0.10 gives 0.00) and the same
+subtraction by hand (1.18 and 1.18); validation, the reference period of
+each number. A test (slides 23–33) is a verification kept in the
+repository and run on every rebuild.
+
 The question as a student types it: "By how much do GISTEMP and HadCRUT5
 differ in 2024?", with the two files of 17 December 2026 attached. Run on
 22 December 2026 in three new chats of an assistant that runs Python, and

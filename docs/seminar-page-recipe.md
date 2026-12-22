@@ -26,6 +26,8 @@ Changed the same evening, after Seminar 7 was taught (rule 7 and the
 layout): a page is a showcase of complete, real examples run by the
 lecturer, then a problem the students solve in pairs, LLMs included. Spec:
 `docs/superpowers/specs/2026-11-10-seminars-showcase-then-problem-design.md`.
+Extended on 22 December 2026 for the 2027 edition: step 3 of the problem and
+the entry of `AI_USE.md` have one form on every page (rule 7 and the layout).
 
 ## Rules
 
@@ -140,9 +142,11 @@ lecturer, then a problem the students solve in pairs, LLMs included. Spec:
      licence named), in pairs, with any tools, LLMs included (the page says
      so). Always four steps: **Predict** (a guess and one reason, before
      any code); **Solve**; **Check the machine's work** (two or three checks
-     an LLM cannot do for you: a number by hand on five rows, the unit,
-     axis, error bar or sample size read off the result, the answer against
-     the prediction); **Hand in** (one figure or one number with its
+     an LLM cannot do for you, sorted under two fixed labels: **Verify**,
+     the result against its specification: a number by hand on five rows, a
+     count, the unit, a second method, a known answer; **Validate**, the
+     specification against the question: which rows, which definition,
+     which reference, the answer against the prediction); **Hand in** (one figure or one number with its
      uncertainty and two sentences in your own words). Two or three folded
      hints (`??? tip "Hint 1"`), then a folded worked solution with its
      real output (`??? note "One solution"`). A variant for a student with
@@ -236,7 +240,15 @@ any tools, an LLM too.
 
 1. **Predict.** …
 2. **Solve.** …
-3. **Check the machine's work.** …
+3. **Check the machine's work.**
+    - **Verify**, the result against its specification: …
+    - **Validate**, the specification against the question: …
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in.** …
 
 ??? tip "Hint 1"
@@ -268,6 +280,22 @@ The idea in one sentence.
   `pnpm timing:check` reads it (a week with a `split` in decks.json, such as
   week 5 at 60 + 180, declares its seminar minutes). No clock or minutes
   are visible anywhere on the page.
+- The paragraph under the two labels is indented by four spaces: with three
+  the list ends there and **Hand in** is numbered 1. A check is classed by
+  what it compares the result with, not by the mistake it happens to catch
+  ([Course map of the checks](../lectures/workbook/docs/checks.md); the rule
+  in full: section 2.3 of
+  `docs/superpowers/specs/2026-12-22-course-2027-verification-validation-plan.md`).
+- The entry of `AI_USE.md`, in every folded solution that shows one and in
+  a student's project:
+
+    ```text
+    - Tool: a chat assistant that runs Python, the file attached, 21 December 2026.
+    - Predicted: 20 to 30 °C; the five blank days left out.
+    - Verified: the days used, 26 of 31; the quality flags at the second place, 0 of 26. Answer 24.7 °C.
+    - Validated: 24.7 °C lies in the predicted range; the 5 days not measured can move the mean to 23.5 or 25.3 °C.
+    ```
+
 - Parts are `##`, sections are `###`, a `---` rule separates them. Keep
   every `{ #anchor }` that another page links to.
 - End with `## Aims practised` (three bullets). No "Stretch goals" or

@@ -798,7 +798,9 @@ class: live
 
 # The Check: Count the Steps, Run a Second **Method**
 
-<MachineCheck part="check" check="A second method: the same count? Lines or different ids? The steps: counted?">
+<MachineCheck part="check"
+  verify="three methods, one count: 1403; the comparisons of the scan and of the halving loop counted"
+  validate="what is counted: 1403 lines, or 1397 different ids">
 
 | Method | Comparisons | Seconds | In the list |
 |--|--|--|--|

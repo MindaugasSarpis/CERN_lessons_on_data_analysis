@@ -201,6 +201,12 @@ printed `12 424.6` again.
 
 ### The machine check (slides 29–31)
 
+By kind ([Course map of the checks](../checks.md)): verification against
+the request and the rule that a raw table is not edited: nothing under
+`data/raw` and no other file changed unasked (one script was, in session
+3); validation, what "clean" was to mean, which the request left open and
+session 1 asked about.
+
 The request as a student types it: "clean the data and update the
 README", given on 21 December 2026 to a coding agent (a chat assistant
 that reads the files of a folder and runs shell and Python commands) in
