@@ -797,6 +797,17 @@ def main():
     write_json(OUT / "p12_tests.json", tst)
     write_json(OUT / "p12_releases.json", rel)
     write_json(OUT / "p12_chain.json", chain)
+    # TextBytes (slide 10): HadCRUT5's row of December 2024 with its line end, in
+    # the form of p3_line1.json, and the row with its last digit changed
+    text = NUM["hadcrut_row_2024_12"]["value"]
+    b = list((text + "\n").encode("ascii"))
+    s2 = NUM["rowsum_changed_sum"]["value"]
+    write_json(OUT / "p12_row.json", {
+        "text": text, "line_end": "0a", "bytes": b, "hex": [f"{x:02x}" for x in b],
+        "sum": sum(b), "mod256": sum(b) % 256, "whole_256s": sum(b) // 256,
+        "readout_label": "checksum (the last byte of the sum)",
+        "presets": [{"from": "1884487", "to": "1884488", "label": "1884487 \u2192 1884488",
+                     "sum": s2, "mod256": s2 % 256, "whole_256s": s2 // 256}]})
     write_json(OUT / "p12_stations.json", stations)
     # the chain's own table, to run the trend under another Python
     with open(OUT / "p12_anomalies.csv", "w", encoding="utf-8", newline="\n") as f:

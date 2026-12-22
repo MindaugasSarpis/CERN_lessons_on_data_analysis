@@ -1,0 +1,1479 @@
+---
+layout: cover
+title: "From a Laptop to the Grid"
+aims: [automation, data-and-files]
+---
+
+<!--
+**Ask:** how many cores has your laptop, and how fast is the Wi-Fi in this room? The smallest and the largest go on the board.
+(~1 min)
+-->
+
+---
+layout: quote
+hideInToc: true
+---
+
+# Vague but **exciting**…
+
+Mike Sendall, on the cover of Tim Berners-Lee's proposal *Information Management: a Proposal*, CERN, March 1989
+
+<!--
+**Say:** the proposal was a way for physicists at different institutes to read one another's documents. Sendall led the group and wrote this on his copy.
+**If asked:** the annotated copy is in CERN's archive; the line is quoted on the W3C's web history pages.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Data: K⁻π⁺ Candidates from **LHCb**
+
+<DataCard id="lhcb-d0-401" deck="p13" />
+
+<!--
+**Say:** each row is a kaon and a pion found together; pairs from a D⁰ have a mass near 1865 MeV/c², random pairs any mass.
+**Say:** school students use this file in LHCb's masterclass to measure the D⁰ lifetime; today the column is `PT`.
+**If asked:** the record holds a ROOT file; the CSV is its four filled columns in the same row order.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# A Cut on PT Keeps 3649 of 91 583 **Candidates**
+
+<div class="note-text">PT &gt; 6000 MeV/c: 4% of the candidates kept, 89% of the D⁰ lost.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p13_cut_before_after.svg">
+
+<!--
+**Ask:** the cut throws away 89% of the D⁰ the detector was built to record. Who would choose it, and why?
+**Say:** the lecture follows one collision from the detector to this plot.
+(~2 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# The **Trigger**
+
+40 million bunch crossings a second; a small share is stored.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Bunches Cross Every 25 **ns**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p13_bunch_crossings.svg">
+
+<div>
+
+<FormulaSteps steps="
+  \text{rate} = \frac{1}{\text{time between crossings}}
+  = \frac{1 \text{ s}}{25 \text{ ns}}
+  = 40\,000\,000 \text{ a second}
+  = 40 \text{ MHz}
+" />
+
+<div class="note-text mt-md">Bunch crossing: two bunches of protons meet. Rate: how many times a second.</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** each crossing is one picture taken by the detector; a nanosecond is a billionth of a second, so 25 ns is 0.000 000 025 s.
+**If asked:** at LHCb about 30 million of the 40 million slots a second hold colliding bunches.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# One Second of LHCb Collisions in **Bytes**
+
+<FormulaSteps steps="
+  \text{this file: } 91\,583 \text{ rows} \times 43 \text{ bytes} = 3.9 \text{ MB}
+  \text{LHCb, one second: } 30\,000\,000 \times 170 \text{ kB} = 5 \text{ TB}
+  \text{a 1 TB laptop disk: full after } 0.2 \text{ s}
+  \text{written to storage: } 10 \text{ GB a second, 1 byte in } 500
+" />
+
+<div class="note-text mt-md">Bandwidth: the bytes a link or a disk takes per second.</div>
+
+<!--
+**Say:** rows times bytes per row, as for any file. LHCb reads out every crossing with collisions: 40 Tbit/s, 5 TB a second. Nothing stores that for years, so the choice is made while the data flows.
+**If asked:** LHCb's papers: 40 Tbit/s at 30 MHz (the Allen paper, 2020); about 10 GB/s written to storage (2025).
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# The Rate After Each Trigger **Level**
+
+<div class="note-text">Trigger: decides, crossing by crossing, what is stored. On this axis each mark is ten times the one below.</div>
+
+<RateFunnel src="p13_trigger_rates" experiment="atlas" class="fig-fill mt-sm" />
+
+<!--
+**Do:** start on ATLAS: 40 MHz, 100 kHz, 3 kHz; "1 in 400", "1 in 33", "1 in 13 333". Drag the first level to 1 in 40: 1 MHz go on, and the next level must keep 1 in 333. Press LHCb: 30 MHz in, 1 in 30: 1 MHz and 167 GB a second go on; a 1 TB disk is full after 6 s; storage takes 10 GB a second.
+**Say:** on a linear axis the last two bars could not be seen. The looser the first level, the more the next one must take.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Share of Crossings CMS Keeps at Its First **Level**
+
+<QuickCheck>
+<template #task>
+
+CMS's first level keeps 110 000 of 40 million crossings a second: one in how many?
+
+</template>
+<template #answer>
+
+40 million ÷ 110 000 = 364: about 1 in 360.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Laptop CPU and a Graphics **Card**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact table-compact">
+
+| | Laptop CPU | Graphics card |
+|--|--|--|
+| Model | Apple M2 Pro | Nvidia RTX 4090 |
+| Cores | 12 | 16 384 |
+| A core | fast, any program | simple: multiply, add |
+| Good at | different steps | one step on many numbers |
+| Memory | 16 GB, shared | 24 GB of its own |
+
+</div>
+
+<img class="fig fig-fill" src="/figures/gpu1.webp">
+
+</div>
+
+<div class="note-text mt-md">Core: the part of a chip that runs one step at a time. 91 583 rows on 16 384 cores: six passes.</div>
+
+<!--
+**Say:** a graphics card does not run Python; a program hands it an array and one operation, and the data is copied to the card first. 91 583 ÷ 16 384 = 5.6, so six passes of one comparison.
+**Ask:** which of the two would you give a sum over a million numbers?
+**If asked:** the makers' pages: 12-core CPU (Apple); 16 384 CUDA cores, 24 GB (Nvidia).
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="CPU_vs_GPU_Demo.mp4" credit="NVIDIA, Mythbusters Demo GPU versus CPU (2009), youtube.com/watch?v=1vXFxEzozcE, excerpt" autoplay />
+
+<!--
+**Say:** a CPU paints one dot after another; a graphics card fires all the dots at once.
+**Ask:** the first level of ATLAS has 2.5 µs for each decision, the same delay every time: could either of these two chips promise that?
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The **FPGA**: Logic Wired for One Computation
+
+<div class="note-text">FPGA: field-programmable gate array. The same delay every time; a new file rewires it.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_hardware_fpga.svg">
+
+<!--
+**Say:** an FPGA has no program that runs step by step. Loading a file connects its logic blocks into one circuit: here four energies added and the sum compared with a threshold. Every block works at every tick of the clock, so the answer comes after the same few ticks, every time.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Four Kinds of **Chips**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Chip | Built for | At the LHC |
+|--|--|--|
+| CPU | a few long chains of different steps | a software trigger |
+| GPU, the chip of a graphics card | one step on millions of numbers | LHCb's first trigger level |
+| FPGA | one fixed computation, rewirable, a fixed delay | the first level of ATLAS and CMS |
+| ASIC | one computation, wired for good | a detector's readout chips |
+
+</div>
+
+<div class="note-text mt-md">GPU: graphics processing unit. ASIC: application-specific integrated circuit.</div>
+
+<!--
+**Say:** which chip suits the work depends on how many numbers there are, how independent they are, and how soon the answer is due.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Which Chip for Which **Work**
+
+<QuickCheck>
+<template #task>
+
+A line through ten points; one comparison on 30 million crossings a second; a decision within 2.5 µs, always.
+
+</template>
+<template #answer>
+
+A CPU; graphics cards; an FPGA.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Trigger Chains of ATLAS, CMS and **LHCb**
+
+<div class="note-text">ATLAS and CMS: FPGAs first, then a farm of CPUs. LHCb: graphics cards first, on every crossing with collisions.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p13_collision_path.svg">
+
+<!--
+**Say:** the levels of the rate demo, each with the chip that decides. ATLAS: FPGAs within 2.5 µs keep 1 crossing in 400, a farm of CPUs keeps about 3000 a second. CMS: FPGAs within about 4 µs keep 110 000 a second, the CPUs about 5000. LHCb: about 500 graphics cards see all 30 million crossings with collisions and keep about 1 MHz; CPUs then write about 10 GB a second.
+**If asked:** sources in the lecture notes: the ATLAS Run 3 trigger paper (2024), the CMS Run 3 detector paper (2023), LHCb's Allen paper (2020) and its 2025 trigger paper.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Transverse Momentum: the Column **PT**
+
+<div class="grid-side gap-md mt-sm">
+
+<div>
+
+<img class="fig" src="/figures/viz_p13_pt.svg">
+
+<img class="fig mt-sm" src="/figures/viz_p13_pt_hist.svg">
+
+</div>
+
+<div class="card card-primary pad-compact table-compact">
+
+| PT (MeV/c) | |
+|--|--|
+| first row | 3000.95 |
+| median | 3049 |
+| mean | 3449 |
+| largest | 64 510 |
+
+</div>
+
+</div>
+
+<div class="note-text mt-sm">PT: the part of the momentum across the beam, in MeV/c. The count axis is logarithmic.</div>
+
+<!--
+**Say:** the beams carry no momentum across their own line, so all of it comes from the collision; the decay of a heavy particle gives its products more. On the count axis each mark is ten times the one below: 233 candidates lie above 12 000 MeV/c.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The D⁰ Peak on a Background of Random **Pairs**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p13_d0_window.svg">
+
+<div>
+
+<FormulaSteps steps="
+  \text{seen in the window: } 55\,112
+  \text{sidebands: } 14\,496 + 13\,318 = 27\,814
+  N_\text{bkg} = 27\,814 \times \frac{48}{40} = 33\,377
+  N_\text{sig} = 55\,112 − 33\,377 = 21\,735
+  \text{signal to background: } 21\,735 \div 33\,377 = 0.65
+" />
+
+<div class="note-text mt-md">Error bar: √n of the count in the bin.</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** no row says "D⁰"; the yield is a count minus an expected count. The window is 1841–1889 MeV/c², 48 wide; the sidebands, 1816–1836 and 1894–1914, hold only random pairs, 40 MeV/c² together. With the same number of them per MeV/c² under the peak, the window holds 48 ÷ 40 of their count.
+**Say:** in the term list's words: a candidate is a pair that may come from the decay; signal the candidates from the D⁰, background the rest; the signal window, the sidebands, and the yield N_sig.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# A Cut on PT, Moved from 0 to 10 000 **MeV/c**
+
+<div class="note-text">Cut: a candidate is kept only if its PT is above a chosen value.</div>
+
+<TriggerCut src="p13_d0_trigger" :cut="0" class="fig-fill mt-sm" />
+
+<!--
+**Do:** start at "none": 91 583 kept, signal to background 0.65. Press 3000, 4000, 6000: 53.1%, 18.3%, 3.98% kept; 1.05, 2.29, 4.22. Point at "11.1% of the D⁰". Drag to 7000 (4.44) and on to 10 000: 2.72, and 280 D⁰ left.
+**Say:** D⁰ decays carry more PT than random pairs, 4155 against 3226 MeV/c on average, so the cut removes more background than signal, and still most of the signal. A trigger makes the same kind of choice, earlier, on every crossing; this cut is made on a file that was already triggered and selected.
+(~5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Cut at 6000 MeV/c as Four **Counts**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| In the window | kept, PT &gt; 6000 | removed | all |
+|--|--|--|--|
+| D⁰ (N<sub>sig</sub>) | 2423 | 19 312 | 21 735 |
+| random pairs (N<sub>bkg</sub>) | 574 | 32 803 | 33 377 |
+| seen | 2997 | 52 115 | 55 112 |
+
+</div>
+
+<div v-click class="note-text mt-md">After the cut: sidebands 256 + 222 = 478; 478 × 48 ÷ 40 = 574.</div>
+
+<div class="note-text mt-sm">Truth in the rows, the cut's decision in the columns.</div>
+
+<!--
+**Do:** read the column "all" first, the counts of the peak slide; click: the sidebands after the cut give 574 random pairs among the 2997 seen, so 2423 D⁰; then "removed" is all minus kept.
+**Say:** four counts describe any cut: what it kept and what it removed, of what was wanted and of what was not.
+**Ask:** which of the four would the experiment like to be zero?
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Efficiency: the Share of the D⁰ That Is **Kept**
+
+<FormulaSteps steps="
+  \text{of all D}^0\text{, the share that passed}
+  \text{efficiency} = \frac{\text{kept D}^0}{\text{all D}^0}
+  = \frac{2423}{21\,735} = 0.111 = 11.1\%
+  \text{lost: } 19\,312 \div 21\,735 = 88.9\%
+  \text{the cut demo at 6000: } 11.1\%
+" />
+
+<div class="note-text mt-md">Efficiency, also called sensitivity or recall.</div>
+
+<!--
+**Say:** the D⁰ row of the four counts: 2423 kept of 21 735. The demo showed the same 11.1%.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# False-Alarm Rate and **Purity**
+
+<FormulaSteps steps="
+  \text{false-alarm rate} = \frac{\text{kept random pairs}}{\text{all random pairs}}
+  = \frac{574}{33\,377} = 1.7\%
+  \text{purity} = \frac{\text{kept D}^0}{\text{all kept}}
+  = \frac{2423}{2997} = 81\%
+  \text{before the cut: } 21\,735 \div 55\,112 = 39\%
+" />
+
+<div class="note-text mt-md">In a detector the false-alarm rate is called the fake rate.</div>
+
+<!--
+**Say:** efficiency and false-alarm rate are read along a row, purity down a column.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The ± of a Kept **Share**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p13_error_bar.svg">
+
+<div>
+
+<FormulaSteps steps="
+  \text{the share inherits the count's } \pm
+  \frac{n}{N} \pm \frac{\sqrt{n}}{N}
+  \frac{3649}{91\,583} = 0.03984
+  \sqrt{3649} = 60.4 , \quad \frac{60.4}{91\,583} = 0.00066
+  \text{kept share: } 3.984 \pm 0.066\%
+" />
+
+<div class="note-text mt-md">n: the rows that pass. N: all rows. A count n has the ± √n: 3649 ± 60.</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** every rung is on the slide: a count, its root, both divided by all rows. Read "n over N, plus or minus root n over N".
+**If asked:** times √(1 − share): 0.98 here, so 3.984 ± 0.065%; for a small share the factor is close to 1.
+**If asked:** the efficiency's ± needs the ± of a difference, which is in For the Curious.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Kept Share, Efficiency and Purity at Five **Cuts**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Cut (MeV/c) | Kept share | Efficiency | Purity | Signal to background |
+|--|--|--|--|--|
+| 3 000 | 53.1% | 74.6% | 51.2% | 1.05 |
+| 4 000 | 18.3% | 40.2% | 69.6% | 2.29 |
+| **6 000** | **3.98%** | **11.1%** | **80.8%** | **4.22** |
+| 7 000 | 2.26% | 6.4% | 81.6% | 4.44 |
+| 10 000 | 0.55% | 1.29% | 73.1% | 2.72 |
+
+</div>
+
+<!--
+**Say:** no row is best in every column. The kept share is what the disk must take, the efficiency what is lost, the purity how the plot looks: the cut is a choice.
+**Ask:** which cut for a disk that holds 20% of the candidates?
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Efficiency of a Cut at 4000 **MeV/c**
+
+<QuickCheck>
+<template #task>
+
+At 4000 MeV/c, 8746 of the 21 735 D⁰ are kept. The efficiency?
+
+</template>
+<template #answer>
+
+8746 ÷ 21 735 = 40.2%.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# 69 of 91 583 Candidates Lie Below 2500 **MeV/c**
+
+<div class="note-text">A file holds only what was selected into it: every share here is a share of those candidates.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p13_pt_low.svg">
+
+<!--
+**Say:** 68 candidates between 2250 and 2500 MeV/c, 25 184 between 2500 and 2750, one at 755. The portal's page says the candidates were "pre-selected using loose criteria" and names no requirement on PT; the step in the counts is what the file shows. What a selection removed is absent and leaves no mark. The same holds for the trigger: no analysis sees what the trigger dropped.
+(~1.5 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# Many **Cores**
+
+Work shared between cores.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Parallel and Sequential **Work**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Work | Each step needs | On many cores |
+|--|--|--|
+| is PT above 6000, for 91 583 rows | only its own row | all at once: parallel |
+| 1% interest for 12 months | last month's balance | one after another: sequential |
+
+</div>
+
+<div v-click class="card card-primary pad-compact table-compact mt-sm">
+
+| Work | Each step needs | On many cores |
+|--|--|--|
+| the sum of 91 583 values of PT | the total so far | parallel, when added in pairs |
+
+</div>
+
+<div class="note-text mt-md">100 € → 101.00 → 102.01 → … → 112.68 € after 12 months.</div>
+
+<!--
+**Ask:** before the click: which kind is a sum? It looks like the account.
+**Say:** parallel: done at the same time on several cores; sequential: one step after another, each waiting for the one before.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: room
+---
+
+# 32 Numbers Added in **Pairs**
+
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **1. One adder**
+
+32 numbers: 31 additions.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **2. The room**
+
+One card each; neighbours add, one sits: 16, 8, 4, 2, 1.
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **3. Both timed**
+
+5 rounds against 31 additions.
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Expected sum: 155.</div>
+
+<!--
+**Do:** the 32 cards are on the seats before the lecture; the lone adder has the sheet. Start both at once; a phone as a stopwatch; write the two times on the board. Standing up and pairing 2 min; the rounds 3 min; the times and the question 3 min.
+**Ask:** what did the room wait for between two rounds?
+**Say:** the room wins only if a round takes under a fifth of the lone adder's time.
+(~8 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# A Sum in Rounds of **Pairs**
+
+<div class="note-text">The same 32 numbers as the cards. A machine's round lasts one addition.</div>
+
+<PairSum :n="32" class="fig-fill mt-sm" />
+
+<!--
+**Do:** press "all rounds": 5 rounds, 155, the room's sum.
+**Say:** the same 32 numbers; on a machine each round is as long as one addition, and every core waits for the others before the next round.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Rounds Needed for N Numbers: log₂ **N**
+
+<FormulaSteps steps="
+  32 \to 16 \to 8 \to 4 \to 2 \to 1
+  \text{rounds} = \log_2 N \text{, rounded up}
+  \log_2 32 = 5 \text{, because } 2^5 = 32
+" />
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| N | 8 | 32 | 91 583 | 1 000 000 |
+|--|--|--|--|--|
+| rounds | 3 | 5 | 17 | 20 |
+| additions in a row | 7 | 31 | 91 582 | 999 999 |
+
+</div>
+
+<div class="note-text mt-sm">log₂ N: the halvings until one is left. 2¹⁶ = 65 536 &lt; 91 583 ≤ 2¹⁷ = 131 072.</div>
+
+<!--
+**Say:** each round halves how many numbers are left. The caption read aloud: "65 536 is less than 91 583, which is at most 131 072"; log₂ 91 583 = 16.48, so 17 rounds.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Rounds for a Billion **Numbers**
+
+<QuickCheck>
+<template #task>
+
+A billion numbers are added in pairs. How many rounds?
+
+</template>
+<template #answer>
+
+30: 2³⁰ = 1 073 741 824.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Sum of the PT Column as a **Loop**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+```python
+total = 0.0
+for v in pt:
+    total += v
+print(total)
+```
+
+```text
+315862089.718998
+```
+
+</div>
+
+<div class="card card-primary pad-compact table-compact">
+
+| | |
+|--|--|
+| additions | 91 582, one after another |
+| time | 0.60 ms |
+| per row | 6.6 ns |
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Process: a running program with its own memory; four can run on four cores. Ryzen 7 9800X3D, 16 logical cores, 22 December 2026.</div>
+
+<!--
+**Say:** this loop is one process on one core, one addition after another. A time without its machine is not a measurement: here the smallest of five runs on the machine named under the table.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Same Sum on Four **Processes**
+
+<MachineCheck
+  asked="The loop pasted, then: Make this sum faster with multiprocessing."
+  tool="a chat assistant that runs Python, the file attached; three new chats"
+  date="22 December 2026"
+  ran="yes, all three"
+  hand="the loop: 0.60 ms for 91 582 additions"
+  machine="all three: p.map(chunk_sum, chunks) is slower than the loop, 22 to 134 ms; 93–95% of the run is reading the file"
+/>
+
+<!--
+**Say:** the question as a student types it, with the file, in three new chats. All three ran code, timed a pool of processes on the sum, found it slower than the loop, and moved to reading the file, which takes about 95% of the run.
+**Ask:** by what factor will four processes be faster?
+(~4 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Sum of PT Timed Four Ways on One **Machine**
+
+<MachineCheck part="check" check="One process and four, both timed on one machine, the smallest of five; the two sums compared.">
+
+<img class="fig fig-fill" src="/figures/viz_p13_three_ways.svg">
+
+</MachineCheck>
+
+<div class="note-text mt-sm">Overhead: the fixed price of splitting: starting the processes, sending the numbers, collecting the results.</div>
+
+<!--
+**Say:** the check is a stopwatch: the loop 0.60 ms; four processes started each time 13.7 ms, 23 times the loop; four processes already running 2.94 ms; one array operation 0.011 ms. The sums: 315 863 189.718998 and, in four parts, 315 863 189.7190018. The machines were right.
+**Say:** at CERN a trigger algorithm is timed on the trigger's own hardware before it may run.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# Where Four Processes Become **Faster**
+
+<div class="note-text">The sum repeated over the rows: the price of splitting is fixed, the work grows.</div>
+
+<ProcessOverhead src="p13_overhead" class="fig-fill mt-sm" />
+
+<!--
+**Do:** slider at "once over the rows": four processes 13.7 ms against 0.60 ms. Move to 10, 100, 1000 passes: the bars cross between 30 and 100 passes; four processes are faster from 100 passes, 9 158 300 additions; at 1000 the readout shows 620 ms against 175 ms, 3.54 times, not 4.
+**Say:** the price is fixed and the work grows. Four processes still do not give four times.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# A Run of 100 s, of Which 95 s **Split**
+
+<img class="fig fig-fill mt-md" src="/figures/viz_p13_amdahl_bar.svg">
+
+<!--
+**Say:** a picture of where the time goes, with round numbers so that the arithmetic can be done aloud: the work on the rows, 95 s, splits; reading the file and collecting the results, 5 s, does not.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Same Run on 12 **Cores**
+
+<img class="fig mt-sm" src="/figures/viz_p13_amdahl_bar_12.svg">
+
+<FormulaSteps class="mt-md" steps="
+  95 \text{ s} \div 12 = 7.92 \text{ s}
+  5 \text{ s} + 7.92 \text{ s} = 12.9 \text{ s}
+  \text{speed-up} = \frac{\text{time on one core}}{\text{time on 12 cores}}
+  = \frac{100}{12.9} = 7.74
+" />
+
+<!--
+**Say:** the 95 s cut into 12 pieces side by side; the 5 s stay. Speed-up: the time on one core divided by the time on many.
+**Ask:** twelve cores, 7.74 times: where did the rest go?
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Run Time on More **Cores**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Cores | The 95 s become | Whole run | Speed-up |
+|--|--|--|--|
+| 1 | 95 s | 100 s | 1 |
+| 12 | 7.92 s | 12.9 s | 7.74 |
+| 100 | 0.95 s | 5.95 s | 16.8 |
+| 16 384 | 0.006 s | 5.006 s | 19.98 |
+| any number | more than 0 | more than 5 s | under 20 |
+
+</div>
+
+<div class="note-text mt-md">100 s ÷ 5 s = 20.</div>
+
+<!--
+**Say:** from 12 to 16 384 cores, 1365 times the cores, the speed-up grows 2.6 times.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Amdahl's **Law**
+
+<FormulaSteps steps="
+  f = \frac{95}{100} = 0.95
+  1 − f = 0.05
+  (1 − f) + \frac{f}{\text{cores}}
+  \text{speed-up} = \frac{1}{(1 − f) + \frac{f}{\text{cores}}}
+  = \frac{1}{0.05 + \frac{0.95}{12}} = \frac{1}{0.1292} = 7.74
+  \text{ever more cores: } \frac{1}{1 − f} = 20
+" />
+
+<div class="note-text mt-md">f: the share of the work that splits, read "f". Gene Amdahl, 1967.</div>
+
+<!--
+**Say:** line by line: f, the share that splits; 1 − f, the share that does not; the run on several cores as a share of the one-core time; the speed-up is one over it; the round run's numbers through it; and with ever more cores the second term vanishes.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# f of the Sum of PT, from Two Measured **Times**
+
+<FormulaSteps steps="
+  \text{1000 passes: one process } 620 \text{ ms, four } 175 \text{ ms}
+  \text{four processes remove three quarters of the part that splits}
+  620 − 175 = 445 \text{ ms}, \quad 445 \div 0.75 = 593 \text{ ms}
+  \text{the rest: } 620 − 593 = 27 \text{ ms}
+  f = \frac{593}{620} = 0.956
+  \text{12 cores: } \frac{1}{0.044 + \frac{0.956}{12}} = 8.09 , \quad \text{ever more: } \frac{1}{0.044} = 22.7
+" />
+
+<div class="note-text mt-md">Timed on a Ryzen 7 9800X3D with 16 logical cores, 22 December 2026.</div>
+
+<!--
+**Say:** the law on this deck's own sum and this machine's own times: f is measured, not chosen. The 27 ms are the overhead of the timing slide and the parts that run one after another.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# Speed-Up Against the Number of **Cores**
+
+<div class="note-text">Both axes are logarithmic: each mark is ten times the one below.</div>
+
+<AmdahlLaw :f="0.95" :cores="12" measured-src="p13_overhead" class="fig-fill mt-sm" />
+
+<!--
+**Do:** f = 95%, 12 cores: 7.74. Press 16 384: 19.98, under the ceiling of 20. Press "measured": f = 95.6%: 3.54 on 4 cores, as timed; 8.09 on 12; ceiling 22.7. Press 99%: 10.81 on 12 cores, ceiling 100. Press 50%: at most 2.
+**Say:** the dotted line is all of the work splitting; every real program bends away from it.
+(~4 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Speed-Up When Half of the Work **Splits**
+
+<QuickCheck>
+<template #task>
+
+Half of a run splits, over 10 cores. The speed-up?
+
+</template>
+<template #answer>
+
+1 ÷ (0.5 + 0.05) = 1.82; at most 2.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# Many **Machines**
+
+Data too large to move is computed where it is stored.
+
+<!--
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Time to Move a File: Size ÷ **Bandwidth**
+
+<FormulaSteps steps="
+  100 \text{ Mbit/s} \div 8 = 12.5 \text{ MB/s}
+  \text{time} = \frac{\text{size}}{\text{bandwidth}}
+  = \frac{3.9 \text{ MB}}{12.5 \text{ MB/s}} = 0.31 \text{ s}
+" />
+
+<div class="note-text mt-md">A link of 100 Mbit/s: 8 bits to the byte.</div>
+
+<!--
+**Say:** bandwidth again, as for the disk at the detector: bytes per second. 3 926 142 bytes ÷ 12 500 000 bytes a second = 0.31 s.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Time to Move One **Terabyte**
+
+<div class="note-text">10¹² bytes ÷ 12.5 MB/s = 80 000 s = 22 hours. The axis is logarithmic.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p13_move_1tb.svg">
+
+<!--
+**Say:** 100 Mbit/s: 22 hours; 1 Gbit/s: 2.2 hours; 100 Gbit/s: 80 s. A petabyte, a thousand terabytes, on a link of 100 Gbit/s: 22 hours again.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Limit Set by **Light**
+
+<div class="grid-side gap-md mt-sm">
+
+<div>
+
+<FormulaSteps steps="
+  \text{time} = \frac{\text{distance}}{\text{speed}}
+  = \frac{1645 \text{ km}}{200\,000 \text{ km/s}} = 8.2 \text{ ms}
+  \text{there and back: } 16.5 \text{ ms}
+" />
+
+<div class="note-text mt-md">Round trip: a request there and its answer back. Light in glass fibre: about 200 000 km/s.</div>
+
+</div>
+
+<img class="fig fig-fill" src="/figures/viz_p13_light.svg">
+
+</div>
+
+<!--
+**Say:** Vilnius to CERN is 1645 km along the surface. No link answers from CERN in less than 16.5 ms, whatever its bandwidth.
+**If asked:** glass slows light by its refractive index, about 1.45: 299 792 km/s ÷ 1.45 = 207 000 km/s.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: live
+---
+
+# The Round Trip to CERN, **Measured**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## 🍎 **macOS · zsh**
+
+```text
+$ ping -c 4 cern.ch
+64 bytes from 188.184.77.250: icmp_seq=0 time=41.9 ms
+round-trip min/avg/max = 41.9/42.0/42.1 ms
+```
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## 🪟 **Windows · Git Bash**
+
+```text
+$ ping cern.ch
+Reply from 188.184.77.250: bytes=32 time=42ms
+Minimum = 42ms, Maximum = 42ms, Average = 42ms
+```
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Measured 42 ms; the limit is 16.5 ms. A read from memory takes about 100 ns: 420 000 times less.</div>
+
+<!--
+**Live:** run the command of the lecturer's system and compare with 16.5 ms.
+**Say:** the cable does not run straight and every router adds a little; a faster link does not shorten this wait.
+**If asked:** on macOS `ping` runs until Ctrl-C without `-c 4`; on Windows it stops after four answers. The times shown are one run on the course's workstation on 22 December 2026 (four answers, 41.9 to 42.1 ms), written in each system's format; rerecord on both systems before the lecture.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# One Request per Row of the **File**
+
+<QuickCheck>
+<template #task>
+
+91 583 requests to CERN, one per row, 42 ms each: how long?
+
+</template>
+<template #answer>
+
+91 583 × 0.042 s = 3846 s: 64 min. One request: 0.35 s.
+
+</template>
+</QuickCheck>
+
+<!--
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# A File in Packets from Vilnius to **CERN**
+
+<div class="note-text">Packet: a piece of about 1500 bytes, sent on its own; 3.9 MB is 2618 packets.</div>
+
+<PacketRoute :size-bytes="3926142" :rtt-ms="42" :mbit="100" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opens on 3.9 MB at 100 Mbit/s and 42 ms: 0.042 + 0.31 = 0.35 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.042 + 0.031 = 0.07 s, "waiting is the larger part". Press "one request per row": 64 min for the 3.9 MB, the quick check's number, and the faster link does not shorten it.
+**Say:** two numbers describe a link: how much it carries a second, and how long one answer takes. The web was written at CERN to move documents between institutes: the proposal of the quote.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# What a Batch System **Does**
+
+<div class="note-text">Job: a program with its request, run with nobody watching. Jobs that need nothing from each other run at the same time.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p13_batch.svg">
+
+<!--
+**Say:** hundreds of users share thousands of cores; a program, the batch system, decides who runs where: a job script asks for commands, cores, memory and time, waits in the queue, starts on a free node, and writes its output to a log file. A job that passes its time or memory limit is stopped. Slurm is the batch system at many universities, HTCondor at CERN.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: "fill cern"
+---
+
+# The Worldwide LHC Computing **Grid**
+
+<div class="note-text">About 1.4 million cores and 1.5 exabytes at over 170 sites in 42 countries · home.cern/science/computing/grid</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p13_tiers.svg">
+
+<!--
+**Say:** a grid: computing centres in many countries joined to run jobs and store data as one. A tier is a role, not a size: Tier 0 is the CERN Data Centre, 10 000 servers and 450 000 cores, with all raw data on tape and the first reconstruction; fifteen Tier 1 centres keep second copies and reprocess; about 170 Tier 2 sites, mostly universities, simulate and analyse. Every site runs a batch system of its own.
+**If asked:** over 2 million tasks a day for more than 12 000 physicists; CERN gives about 20% of the resources.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Job Goes to the **Data**
+
+<div class="note-text">A catalogue says which site holds which file; each job is sent to a site that has its input.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p13_job_to_data.svg">
+
+<!--
+**Say:** a job script of a few kilobytes travels in under a second; a petabyte at 100 Gbit/s takes 22 hours. Split by files, compute where the data is, merge the outputs: the room's pairs again. Among thousands of jobs some fail and are sent again, so a job must be safe to run twice.
+**If asked:** LHCb's system is called DIRAC.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="WLCG_Grid_Live.mp4" credit="CERN, OPEN-VIDEO-2018-041-001" autoplay />
+
+<!--
+**Say:** transfers between the sites in August 2017; the counters at the lower left show about 365 000 running jobs.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# One LHCb Collision, from the Detector to a **Plot**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p13_collision_to_plot.svg">
+
+<!--
+**Say:** the answer to the opening question: the cut is the price of a disk of fixed size and of a clean peak. 30 MHz of crossings, about 500 graphics cards keep 1 in 30, the second level, about 10 GB a second to storage, Tier 0, the grid, a file of 91 583 rows and 3.9 MB, a laptop: 0.35 s to fetch, a millisecond to sum; then four counts and the ± of the kept share.
+**Say:** the cut at 5930 was chosen by hand, by reading four counts.
+**If asked:** the chain shows LHCb's trigger since 2022; the masterclass file holds collisions of 2011 (the portal's masterclass page; LHCb's masterclass proceedings say 2012), when the first level was hardware: below 1.1 MHz, then software that stored about 3 kHz.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# **Recap**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Part | You can now |
+|--|--|
+| Trigger | say why a trigger exists and which chip decides at each level; give a cut's four counts, its efficiency and the ± of its kept share |
+| Cores | tell parallel from sequential work, time a loop on one process and on four, and compute a speed-up and its ceiling from f |
+| Machines | estimate a transfer time from size, bandwidth and round trip, and say why a job is sent to the data |
+
+</div>
+
+<!--
+(~1 min)
+-->
+
+---
+layout: section
+hideInToc: true
+---
+
+# For the **Curious**
+
+Derivations and second examples, for after the lecture.
+
+---
+hideInToc: true
+---
+
+# The Two Times Predict a **Third**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| 1000 passes | Predicted | Measured |
+|--|--|--|
+| one process | – | 620 ms |
+| two processes | 27 + 593 ÷ 2 = 324 ms | 333 ms |
+| four processes | – | 175 ms |
+
+</div>
+
+<div class="note-text mt-md">27 ms that do not split and 593 ms that do, from the times on one and four processes.</div>
+
+---
+hideInToc: true
+---
+
+# A Mean of Means Is Not the **Mean**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Rows | Count | Sum of PT (MeV/c) | Mean (MeV/c) |
+|--|--|--|--|
+| first 10 000 | 10 000 | 34 748 053 | 3474.8 |
+| the other 81 583 | 81 583 | 281 115 136 | 3445.8 |
+| all | 91 583 | 315 863 189 | 3448.9 |
+
+</div>
+
+<div class="note-text mt-md">The mean of the two means: 3460.3. Sums and counts merge from parts; a median does not.</div>
+
+---
+hideInToc: true
+---
+
+# The Sum Changes in the Last **Digits**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Added | Sum of PT (MeV/c) |
+|--|--|
+| row by row, one loop | 315 863 189.718998 |
+| four quarters, then the four parts | 315 863 189.7190018 |
+| exactly, rounded once | 315 863 189.719 |
+
+</div>
+
+<div class="note-text mt-md">A float keeps about 16 digits; a different order of additions rounds differently.</div>
+
+---
+hideInToc: true
+---
+
+# The ± of a Yield After a Sideband **Subtraction**
+
+<FormulaSteps steps="
+  \text{seen: } 2997 \pm \sqrt{2997} = 2997 \pm 54.7
+  \text{sidebands: } 478 \pm 21.9 , \quad \times \frac{48}{40} : 573.6 \pm 26.2
+  \sqrt{54.7^2 + 26.2^2} = 60.7
+  N_\text{sig} = 2423 \pm 61
+  2423 \div 21\,735 = 11.15 \pm 0.28\%
+" />
+
+<div class="note-text mt-md">Independent uncertainties add in squares. 21 735 has a ± of its own, and the 2423 are among them: the full ± is larger work.</div>
+
+---
+hideInToc: true
+class: demo
+---
+
+# One Access, from a Register to **CERN**
+
+<MemoryScale view="human" extras class="fig-fill mt-sm" />
+
+---
+hideInToc: true
+---
+
+# The High-Luminosity LHC: 200 Collisions per **Crossing**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| | Today | High-Luminosity LHC, from June 2030 |
+|--|--|--|
+| ATLAS, first level | 100 kHz within 2.5 µs | 1 MHz within 10 µs |
+| CMS, first level | 110 kHz within about 4 µs | 750 kHz within 12.5 µs |
+
+</div>
+
+<div class="note-text mt-md">More collisions per crossing: the first levels get more time and new FPGAs.</div>
+
+---
+hideInToc: true
+---
+
+# Clocks That Agree Within a Nanosecond: White **Rabbit**
+
+<div class="card card-primary pad-compact mt-md">
+
+Developed at CERN to give the accelerators one clock over ordinary network fibre, to within a nanosecond; its designs are open hardware.
+
+</div>
+
+<div class="note-text mt-md">ohwr.org/project/white-rabbit</div>
+
+---
+hideInToc: true
+---
+
+# The CERN Open Hardware **Licence**
+
+<div class="card card-primary pad-compact mt-md">
+
+A licence for circuit designs, as open-source licences are for code: anyone may study, change, make and sell the design, and changes are shared.
+
+</div>
+
+<div class="note-text mt-md">ohwr.org/cernohl</div>
+
+---
+hideInToc: true
+---
+
+# One Software Folder for Every Site: **CVMFS**
+
+<div class="card card-primary pad-compact mt-md">
+
+`/cvmfs` is a read-only folder seen by every grid site, holding numbered software releases; a job names its release and finds the same files everywhere.
+
+</div>
+
+<div class="note-text mt-md">cernvm.cern.ch/fs</div>
+
+---
+hideInToc: true
+---
+
+# Simulated Collisions: **Geant4**
+
+<div class="card card-primary pad-compact mt-md">
+
+A toolkit written at CERN with partners that follows particles through matter, step by step; the experiments simulate their detectors with it on the grid's Tier 2 sites.
+
+</div>
+
+<div class="note-text mt-md">geant4.web.cern.ch</div>
+
+---
+hideInToc: true
+---
+
+# Quantum **Chips**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| What | Example |
+|--|--|
+| a quantum chip | Google Willow: 105 qubits, December 2024 |
+| at CERN | the CERN Quantum Technology Initiative, quantum.cern |
+
+</div>
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="Willow_Quantum_Chip.mp4" credit="Google Quantum AI, Meet Willow, our state-of-the-art quantum chip (2024), two excerpts" autoplay />
+
+---
+hideInToc: true
+class: fill
+---
+
+# The First Website: **info.cern.ch**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p13_first_website.svg">
+
+<div class="card card-primary pad-compact table-compact">
+
+| When | What |
+|--|--|
+| March 1989 | Tim Berners-Lee's proposal at CERN |
+| end of 1990 | the first web server and browser running at CERN |
+| 30 April 1993 | the software put in the public domain |
+| 2013 | the first website restored at info.cern.ch |
+
+</div>
+
+</div>
+
+---
+layout: section
+hideInToc: true
+---
+
+# Check **Yourself**
+
+Questions on this lecture, for after it.
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="A trigger keeps 100 000 of 40 million crossings a second. The share kept?"
+  :options="['1 in 40', '1 in 400', '1 in 4000', '1 in 2.5']"
+  :correct="1"
+  explanation="40 000 000 ÷ 100 000 = 400: one crossing in 400."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="Which chip gives the same delay for every decision?"
+  :options="['A CPU', 'A graphics card', 'An FPGA', 'An SSD']"
+  :correct="2"
+  explanation="An FPGA is wired into one circuit: every block works at every tick of the clock, so the answer comes after the same number of ticks every time."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="A cut keeps 8746 of 21 735 D⁰. Its efficiency?"
+  :options="['18%', '40%', '60%', '2.5']"
+  :correct="1"
+  explanation="Efficiency: kept D⁰ ÷ all D⁰ = 8746 ÷ 21 735 = 40.2%."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="90 s of a 100 s run split over 9 cores. The speed-up?"
+  :options="['9', '4.5', '10', '5']"
+  :correct="3"
+  explanation="The 90 s become 10 s, the 10 s stay: 20 s in all. 100 ÷ 20 = 5; the ceiling is 1 ÷ 0.1 = 10."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="1024 numbers are added in pairs. How many rounds?"
+  :options="['512', '1023', '10', '32']"
+  :correct="2"
+  explanation="Each round halves the numbers left: 2¹⁰ = 1024, so 10 rounds."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="1 GB over a link of 100 Mbit/s takes about how long?"
+  :options="['8 s', '10 s', '22 h', '80 s']"
+  :correct="3"
+  explanation="100 Mbit/s ÷ 8 = 12.5 MB/s; 1000 MB ÷ 12.5 MB/s = 80 s."
+/>

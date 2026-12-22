@@ -69,3 +69,21 @@ change. Newest at the bottom.
   move it (at least three distinct interactive components a lecture). Each
   pass is planned, criticised, built on the demo kit, rendered and checked
   by an independent reviewer before it merges.
+- **P9's sections and machine check** (22 Dec 2026): four sections, not
+  the brief's three: a section "An **Offset**" opens after the machine
+  check (slide 45), because the style gate allows no machine check in the
+  last part; the Recap gains the row Offset. The machine check was run in
+  three new chats with the student's prompt: all three gave 299 852 ± 8
+  and ± 15 from the five blocks, called the blocks "5 experiments" and
+  compared the mean with *c* in vacuum (60 km/s, 7.6 and about 4 standard
+  errors); the check slide shows that, against the reference on the file's
+  scale. Seeded numbers in the notes are the data script's (seed 2027);
+  the demos print their own and the notes follow them when built.
+- **The binary lecture as the model** (owner, 22 Dec 2026: "I like the
+  lecture about binary system"): Lecture 2, Inside a Computer, builds the
+  machine from its smallest part (a bit, the four cases of adding two
+  bits, the half adder, the full adder, eight in a chain, overflow, floats)
+  on one real number from the LHCb data, with the room acting out the
+  carry. Proposal, not yet decided: an LLM lecture built the same way
+  (word-pair counts, probabilities, softmax and temperature, attention,
+  the stack), and verification and validation as the course frame.

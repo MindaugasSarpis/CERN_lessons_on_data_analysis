@@ -1,0 +1,792 @@
+"""Static figures of P11, "A Signal on a Background, and How a Collaboration
+Checks It" (course 2027).
+
+Family p11: public/figures/viz_p11_*.svg, built with
+
+    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p11
+
+Every number is counted or fitted here from the 91 583 masses of
+lectures/workbook/docs/data/D0_KPi.csv (LHCb, CERN Open Data record 401; its
+SHA-256 is checked) with the counting and fitting functions of the week's
+data script, figures/src/data2027/p11_11_a_signal_on_a_background.py
+(count, hist, fit_peak: SciPy's curve_fit), and compared with what that
+script wrote to lectures/content/data2027/p11.json; a difference stops the
+build (_same). The published numbers of slide "Two Results Corrected After
+Publication" are those of p11.json (pub.*) and of the slide.
+
+Colours, the same in every figure of the week (and to be used by the week's
+demos): the counts in the text colour; the signal (the peak, the signal
+window) in C1; the background (the line under the peak, a count of
+background alone and its Gaussian) in C2; the model, background + peak, in
+C4; the one bin, miss or group a slide reads out in C3; the world average in
+C6; sidebands, bands of ± and reference lines in the dim grey.
+
+The slide of each figure: opening 4, candidate 6, range 7, sqrtn 8, regions
+10, bkg_only 16, tail 19, components_1..3 24, miss_pull 27, valley 29,
+selections 42, halves_1..2 47, corrected 49; For the Curious: two_gauss,
+groups20, stopping.
+"""
+import functools
+import importlib.util
+import itertools
+import json
+import math
+
+import matplotlib.patches as mpatches
+import matplotlib.pyplot as plt
+import numpy as np
+
+import explainers as ex
+import style
+
+EDITION = 2027
+DATA = style.ROOT / "lectures" / "content" / "data2027"
+NUM = {k: v for k, v in json.loads((DATA / "p11.json").read_text()).items()
+       if not k.startswith("_")}
+
+SIG, BKG, SUM, MARK = ex.SIGNAL, ex.BACKGROUND, ex.SUM, ex.MARKED
+WORLD = style.C6
+M_LABEL = r"$m(K^{-}\pi^{+})$ (MeV/$c^{2}$)"
+UNIT = "MeV/$c^{2}$"
+
+
+def per(width):
+    return f"candidates per {width:g} {UNIT}"
+
+
+def num(key):
+    return NUM[key]["value"]
+
+
+def _same(computed, key, tol=None):
+    """Stop if a number drawn here is not the number of p11.json."""
+    stored = num(key)
+    c, s = np.asarray(computed, float), np.asarray(stored, float)
+    if tol is None:      # as many decimals as the stored value prints
+        digits = max((len(str(v).partition(".")[2]) for v in np.ravel(s).tolist()), default=0)
+        tol = 0.5001 * 10 ** -digits
+    if c.shape != s.shape or not np.all(np.abs(c - s) <= tol):
+        raise AssertionError(f"p11_figures: {key} is {stored} in p11.json, computed {computed}")
+    return computed
+
+
+@functools.cache
+def script():
+    """The week's data script as a module: its count(), hist() and fit_peak()
+    are the procedure of the slides, used here unchanged."""
+    path = style.ROOT / "figures" / "src" / "data2027" / "p11_11_a_signal_on_a_background.py"
+    spec = importlib.util.spec_from_file_location("p11_data_script", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@functools.cache
+def table():
+    """The four columns of the file: M, PT, TAU, IPCHI2."""
+    d = script()
+    if d.sha256(d.CSV) != d.CSV_SHA:
+        raise AssertionError(f"p11_figures: {d.CSV} is not the file of record 401")
+    tab = np.loadtxt(d.CSV, delimiter=",", skiprows=1)
+    _same(len(tab), "file.rows")
+    return tab.T
+
+
+def masses():
+    return table()[0]
+
+
+@functools.cache
+def best():
+    """The fit as fixed: 45 bins of 2 MeV/c² from 1820 to 1910, a Gaussian
+    on a line."""
+    d = script()
+    x, n = d.hist(masses())
+    f = d.fit_peak(x, n)
+    for value, key in zip(f["p"], ("fit.N_sig", "fit.mu", "fit.sigma", "fit.a", "fit.b")):
+        _same(value, key)
+    _same(f["chi2"], "fit.chi2"), _same(len(x), "fit.bins")
+    return x, n, f
+
+
+def edges_of(x):
+    step = x[1] - x[0]
+    return np.append(x - step / 2, x[-1] + step / 2)
+
+
+def parts(p, width=2.0):
+    """The two parts of the fitted model as functions of the mass."""
+    d = script()
+    n_sig, mu, sigma, a, b = p[:5]
+    return [("background, a line", lambda v: a * (np.asarray(v, float) - d.REF) + b, "background"),
+            ("peak, a Gaussian", lambda v: d.gauss_line(np.asarray(v, float), n_sig, mu, sigma,
+                                                         0.0, 0.0, width), "signal")]
+
+
+def _bands(ax, top, *, names=True, widths=False):
+    """The signal window and the two sidebands as bands; their names at
+    the height `top`."""
+    d = script()
+    ax.axvspan(*d.WINDOW, color=SIG, alpha=0.16, lw=0, zorder=0)
+    for sb in (d.SB_LO, d.SB_HI):
+        ax.axvspan(*sb, color=style.DIM, alpha=0.30, lw=0, zorder=0)
+    if not names:
+        return
+
+    def name(span, text, colour, y):
+        extra = f"\n{span[0]:.0f}–{span[1]:.0f}" if widths else ""
+        ax.text(sum(span) / 2, y, text + extra, color=colour, fontsize=ex.TEXT_PT, ha="center",
+                va="top", linespacing=1.25)
+
+    name(d.WINDOW, "signal window", SIG, top[0])
+    name(d.SB_LO, "sideband", style.FG2, top[1])
+    name(d.SB_HI, "sideband", style.FG2, top[1])
+
+
+# ---- slide 4 ----------------------------------------------------------------------
+
+def _opening():
+    """The first 100 rows in 14 bins of 8 MeV/c² and all rows in bins of
+    2 MeV/c², each count ± √n, with the window and the sidebands."""
+    d = script()
+    m = masses()
+    c100, call = d.count(m[:100]), d.count(m)
+    _same(c100["nw"], "first100.window"), _same(c100["nb"], "first100.N_bkg")
+    z100, zall = _same(c100["z"], "first100.z"), _same(call["z"], "all.z")
+    _same(call["nw"], "all.window"), _same(call["nb"], "all.N_bkg")
+    fig, (left, right) = plt.subplots(1, 2, figsize=ex.WIDE)
+    e8 = np.arange(1808, 1920.001, 8)
+    h8, _ = np.histogram(m[:100], e8)
+    _same(h8, "first100.hist8")
+    assert h8.tolist() == [1, 4, 9, 6, 4, 9, 16, 10, 12, 5, 10, 5, 7, 2]
+    ex.count_points(left, 0.5 * (e8[:-1] + e8[1:]), h8, ms=5)
+    e2 = np.arange(1808, 1920.001, 2)
+    h2, _ = np.histogram(m, e2)
+    ex.count_points(right, 0.5 * (e2[:-1] + e2[1:]), h2, ms=3.2)
+    for ax, top, width in ((left, 25.5, 8), (right, 4900, 2)):
+        ax.set(xlim=(1808, 1920), ylim=(0, top), xlabel=M_LABEL, ylabel=per(width))
+        _bands(ax, (0.975 * top, 0.975 * top))
+        ax.yaxis.set_major_formatter(style.ThousandsFormatter())
+    style.panel_label(left, "first 100 candidates:  excess ÷ $\\sqrt{\\mathrm{expected}}$ = " f"{z100:.1f}")
+    style.panel_label(right, f"all {style.thousands(len(m))}:  " "excess ÷ $\\sqrt{\\mathrm{expected}}$ = " f"{zall:.0f}")
+    style.save(fig, "viz_p11_opening")
+
+
+# ---- slide 6 ----------------------------------------------------------------------
+
+def _particle(ax, x, y, base, sup, *, colour, size=17):
+    """A particle's name with its charge raised (Space Grotesk has no
+    superscript signs): the charge starts where the letter ends."""
+    t = style.dtext(ax, x, y, base, size=size, color=colour, kind="bold")
+    box = t.get_window_extent(ax.figure.canvas.get_renderer())
+    right = ax.transData.inverted().transform((box.x1, box.y0))[0]
+    style.dtext(ax, right + 0.06 * size, y - 0.40 * size, sup, size=0.72 * size, color=colour,
+                kind="bold")
+
+
+def _candidate():
+    """Two candidates: a K⁻π⁺ pair from the decay of a D⁰ that flew a few
+    millimetres from the collision, and a pair of tracks from the collision
+    itself. The mass of the pair is computed the same way for both."""
+    fig, ax = style.diagram(554, 383)
+    others = (76, 104, 128, 152, 171, 189, 207, 229, 256, 284)     # degrees, the other tracks
+
+    def collision(x, y, lengths):
+        ax.plot([x - 150, x + 394], [y, y], color=style.HAIR, lw=1.0 * style.PX_PT, zorder=1)
+        for ang, r in zip(others, lengths):
+            t = math.radians(ang)
+            ax.plot([x, x + r * math.cos(t)], [y, y - r * math.sin(t)], color=style.DIM,
+                    lw=1.0 * style.PX_PT, alpha=0.7, zorder=1)
+        ax.plot(x, y, "o", ms=7 * style.PX_PT, color=style.FG, zorder=6)
+        style.dtext(ax, x + 10, y + 21, "collision", size=13, color=style.FG2)
+
+    def track(a, ang, length, colour):
+        t = math.radians(ang)
+        b = (a[0] + length * math.cos(t), a[1] - length * math.sin(t))
+        ax.plot([a[0], b[0]], [a[1], b[1]], color=colour, lw=2.4 * style.PX_PT, zorder=5,
+                solid_capstyle="round")
+        return b
+
+    # signal: the D⁰ flies from the collision to where it decays
+    x0, y0 = 160, 118
+    collision(x0, y0, (46, 52, 58, 70, 96, 84, 66, 60, 44, 40))
+    style.dtext(ax, 14, 26, "signal", size=17, color=SIG, kind="bold")
+    style.dtext(ax, 14, 47, "the pair comes from a D⁰", size=14, color=style.FG2)
+    decay = (x0 + 96, y0 - 17)
+    ax.plot([x0, decay[0]], [y0, decay[1]], color=SIG, lw=2.0 * style.PX_PT, ls=(0, (3, 3)),
+            zorder=5)
+    ax.plot(*decay, "o", ms=6 * style.PX_PT, mfc=style.BG, mec=SIG, mew=1.6 * style.PX_PT,
+            zorder=7)
+    style.dtext(ax, x0 + 20, y0 - 24, "D⁰, a few mm", size=13, color=SIG)
+    k = track(decay, 21, 196, SIG)
+    p = track(decay, -13, 196, SIG)
+    _particle(ax, k[0] + 9, k[1] + 6, "K", "−", colour=SIG)
+    _particle(ax, p[0] + 9, p[1] + 6, "π", "+", colour=SIG)
+    # background: two tracks of the collision itself
+    x1, y1 = 160, 286
+    collision(x1, y1, (40, 44, 60, 84, 74, 96, 70, 58, 46, 40))
+    style.dtext(ax, 14, 196, "background", size=17, color=BKG, kind="bold")
+    style.dtext(ax, 14, 217, "two tracks of the collision itself", size=14, color=style.FG2)
+    k = track((x1, y1), 16, 292, BKG)
+    p = track((x1, y1), -10, 292, BKG)
+    _particle(ax, k[0] + 9, k[1] + 6, "K", "−", colour=BKG)
+    _particle(ax, p[0] + 9, p[1] + 6, "π", "+", colour=BKG)
+    style.dtext(ax, 540, 373, "m of each pair: from its two momenta", size=14, color=style.FG,
+                ha="right")
+    style.save(fig, "viz_p11_candidate")
+
+
+# ---- slide 7 ----------------------------------------------------------------------
+
+def _range():
+    """All masses in bins of 1 MeV/c² from 1800 to 1930; under it the file's
+    whole range, 1760 to 2460, with the two far rows."""
+    m = masses()
+    lo, hi = _same(float(m.min()), "m.min"), _same(float(m.max()), "m.max")
+    inside = int(((m >= 1815) & (m < 1915)).sum())
+    _same(inside, "m.n_1815_1915"), _same(len(m) - inside, "m.n_outside_1815_1915")
+    edges = np.arange(1800, 1930.001, 1)
+    h, _ = np.histogram(m, edges)
+    assert h.sum() == len(m) - 2            # all rows but the two far ones
+    fig, (ax, strip) = plt.subplots(2, 1, figsize=ex.WIDE, height_ratios=(3.9, 1))
+    ex.count_points(ax, 0.5 * (edges[:-1] + edges[1:]), h, ms=2.6)
+    top = 2750
+    for v in (1815, 1915):
+        ax.plot([v, v], [0, 0.86 * top], color=style.DIM, lw=1.1, ls="--", zorder=1)
+        ax.text(v, 0.88 * top, f"{v}", color=style.FG2, fontsize=ex.TEXT_PT, ha="center",
+                va="bottom")
+    ax.annotate("", xy=(1915, 0.80 * top), xytext=(1815, 0.80 * top),
+                arrowprops=dict(arrowstyle="<->", color=style.FG2, lw=1.0, shrinkA=0, shrinkB=0,
+                                mutation_scale=10))
+    ax.text(1865, 0.815 * top, f"{style.thousands(inside)} rows", color=style.FG2,
+            fontsize=ex.TEXT_PT, ha="center", va="bottom")
+    ax.set(xlim=(1800, 1930), ylim=(0, top), ylabel=per(1))
+    ax.yaxis.set_major_formatter(style.ThousandsFormatter())
+    # the strip: the whole range of the file
+    strip.set(xlim=(1760, 2460), ylim=(0, 1), xlabel=M_LABEL)
+    strip.set_yticks([])
+    for side in ("left", "right", "top"):
+        strip.spines[side].set_visible(False)
+    strip.add_patch(plt.Rectangle((1800, 0.06), 130, 0.42, fc=style._tint(style.FG, 0.35),
+                                  ec=style.FG, lw=0.8, zorder=3))
+    strip.text(1942, 0.27, f"1800–1930, drawn above: {style.thousands(len(m) - 2)} rows",
+               color=style.FG2, fontsize=11.5, ha="left", va="center")
+    strip.plot(lo, 0.27, "o", ms=6, mfc=style.BG, mec=MARK, mew=1.6, zorder=4, clip_on=False)
+    strip.text(1760, 0.62, f"one row at {lo:.1f}", color=MARK, fontsize=11.5, ha="left",
+               va="bottom")
+    strip.plot(hi, 0.27, "o", ms=6, mfc=style.BG, mec=MARK, mew=1.6, zorder=4, clip_on=False)
+    strip.annotate(f"one row at {hi:.1f}", xy=(hi, 0.27), xytext=(-9, 0),
+                   textcoords="offset points", color=MARK, fontsize=11.5, ha="right", va="center")
+    style.save(fig, "viz_p11_range")
+
+
+# ---- slide 8 ----------------------------------------------------------------------
+
+def _sqrtn():
+    """The count of bin 1860-1862 in each of the file's 61 blocks of 1500
+    rows, the band mean ± √mean, and the first block's 64 ± 8."""
+    m = masses()
+    k = np.array([int(((b >= 1860) & (b < 1862)).sum())
+                  for b in (m[i * 1500:(i + 1) * 1500] for i in range(len(m) // 1500))])
+    _same(len(k), "sqrtn.blocks"), _same(k[0], "sqrtn.first_block")
+    _same(k.min(), "sqrtn.min"), _same(k.max(), "sqrtn.max")
+    mean = _same(float(k.mean()), "sqrtn.mean")
+    root = _same(math.sqrt(mean), "sqrtn.sqrt_mean")
+    within = np.abs(k - mean) <= root
+    _same(int(within.sum()), "sqrtn.within")
+    block = np.arange(1, len(k) + 1)
+    fig, ax = plt.subplots(figsize=ex.SIDE)
+    ax.axhspan(mean - root, mean + root, color=style.DIM, alpha=0.28, lw=0, zorder=0)
+    ax.axhline(mean, color=style.FG2, lw=1.1, zorder=1)
+    rest = np.arange(len(k)) > 0
+    ax.plot(block[rest & within], k[rest & within], "o", color=style.FG, ms=5.5, zorder=4,
+            label=f"inside the band: {int(within.sum())} of {len(k)}")
+    ax.plot(block[rest & ~within], k[rest & ~within], "o", mfc=style.BG, mec=style.FG, mew=1.3,
+            ms=5.5, zorder=4, label=f"outside: {int((~within).sum())} of {len(k)}")
+    ax.errorbar(block[0], k[0], yerr=math.sqrt(k[0]), fmt="o", mfc=style.BG, mec=SIG, ecolor=SIG,
+                ms=6.5, mew=1.6, elinewidth=1.6, capsize=4, capthick=1.6, zorder=5)
+    ax.annotate(f"first block: {k[0]} ± {math.sqrt(k[0]):.1f}",
+                xy=(block[0], k[0] + math.sqrt(k[0])), xytext=(8, 0), textcoords="offset points",
+                color=SIG, fontsize=ex.TEXT_PT, ha="left", va="center")
+    ax.text(61.6, mean - root - 0.9, f"{mean:.1f} ± {root:.1f}", color=style.FG2,
+            fontsize=ex.TEXT_PT, ha="right", va="top")
+    ax.legend(loc="lower left", fontsize=11, handletextpad=0.2, ncols=2, columnspacing=1.2)
+    ax.set(xlabel="block of 1500 rows", ylabel=f"candidates in 1860–1862 {UNIT}",
+           xlim=(-0.5, 62.5), ylim=(28, 80))
+    ax.set_xticks([1, 10, 20, 30, 40, 50, 61])
+    style.save(fig, "viz_p11_sqrtn")
+
+
+# ---- slide 10 ---------------------------------------------------------------------
+
+def _regions():
+    """All rows in bins of 2 MeV/c², with the signal window 1841-1889 and
+    the sidebands 1816-1836 and 1894-1914; the gaps are left unshaded."""
+    d = script()
+    m = masses()
+    assert (d.WINDOW, d.SB_LO, d.SB_HI) == ((1841.0, 1889.0), (1816.0, 1836.0), (1894.0, 1914.0))
+    call = d.count(m)
+    _same(call["nw"], "all.window"), _same(call["nl"] + call["nu"], "all.sidebands")
+    e2 = np.arange(1808, 1920.001, 2)
+    h2, _ = np.histogram(m, e2)
+    fig, ax = plt.subplots(figsize=ex.WIDE)
+    top = 5600
+    ex.count_points(ax, 0.5 * (e2[:-1] + e2[1:]), h2, ms=3.6)
+    _bands(ax, (0, 0), names=False)
+    for span, text, colour, y in ((d.WINDOW, "signal window", SIG, 0.965 * top),
+                                  (d.SB_LO, "lower sideband", style.FG2, 0.56 * top),
+                                  (d.SB_HI, "upper sideband", style.FG2, 0.56 * top)):
+        ax.text(sum(span) / 2, y, f"{text}\n{span[0]:.0f}–{span[1]:.0f}\n"
+                f"{span[1] - span[0]:.0f} wide", color=colour, fontsize=ex.TEXT_PT, ha="center",
+                va="top", linespacing=1.3)
+    ax.set(xlim=(1808, 1920), ylim=(0, top), xlabel=M_LABEL, ylabel=per(2))
+    ax.yaxis.set_major_formatter(style.ThousandsFormatter())
+    style.save(fig, "viz_p11_regions")
+
+
+# ---- slide 16 ---------------------------------------------------------------------
+
+def _bkg_only():
+    """The count in the upper sideband in each of the file's 305 blocks of
+    300 rows, as a histogram, and the Gaussian of centre 43.6 and width
+    √43.6 = 6.6."""
+    d = script()
+    m = masses()
+    k = np.array([int(d.inside(m[i * 300:(i + 1) * 300], *d.SB_HI).sum())
+                  for i in range(len(m) // 300)])
+    _same(len(k), "bkgonly.blocks"), _same(k.min(), "bkgonly.min"), _same(k.max(), "bkgonly.max")
+    mu = _same(float(k.mean()), "bkgonly.mean")
+    sigma = _same(math.sqrt(mu), "bkgonly.sqrt_mean")
+    within = _same(int((np.abs(k - mu) <= sigma).sum()), "bkgonly.within")
+    width = 2
+    edges = np.arange(21.5, 61.6, width)
+    counts, _ = np.histogram(k, edges)
+    assert counts.sum() == len(k)
+    fig, ax = plt.subplots(figsize=ex.SIDE)
+    ax.stairs(counts, edges, fill=True, color=style.FG, alpha=0.14, lw=0, zorder=2)
+    ax.stairs(counts, edges, color=style.FG, lw=1.3, zorder=3,
+              label=f"{len(k)} blocks of 300 rows")
+    t = np.linspace(edges[0], edges[-1], 400)
+
+    def gauss(v):
+        return len(k) * width * np.exp(-(v - mu) ** 2 / (2 * sigma ** 2)) / (
+            sigma * math.sqrt(2 * math.pi))
+
+    one = np.abs(t - mu) <= sigma
+    ax.fill_between(t[one], gauss(t[one]), color=BKG, alpha=0.22, lw=0, zorder=1)
+    ax.plot(t, gauss(t), color=BKG, lw=2, zorder=4,
+            label=f"Gaussian: $\\mu$ = {mu:.1f}, $\\sigma$ = {sigma:.1f}")
+    top = 1.42 * max(counts.max(), gauss(mu))
+    y = 0.24 * gauss(mu)
+    ax.annotate("", xy=(mu + sigma, y), xytext=(mu - sigma, y),
+                arrowprops=dict(arrowstyle="<->", color=style.FG, lw=1.1, shrinkA=0, shrinkB=0,
+                                mutation_scale=10), zorder=6)
+    ex.halo(ax.text(mu, y + 0.035 * gauss(mu), f"{mu:.1f} ± {sigma:.1f}:\n{within} of {len(k)}",
+                    color=style.FG, fontsize=ex.TEXT_PT, ha="center", va="bottom",
+                    linespacing=1.25, zorder=7), 2.5)
+    ax.legend(loc="upper left", fontsize=11, handlelength=1.5)
+    ax.set(xlabel=f"candidates in 1894–1914 {UNIT}, per block",
+           ylabel=f"blocks per {width} candidates", xlim=(edges[0], edges[-1]), ylim=(0, top))
+    style.save(fig, "viz_p11_bkg_only")
+
+
+# ---- slide 19 ---------------------------------------------------------------------
+
+def _tail():
+    """The Gaussian of a window that holds background alone, centre 40.8 and
+    width √40.8 = 6.4, with the area from the count 57 upward filled."""
+    d = script()
+    c100 = d.count(masses()[:100])
+    mu = _same(c100["nb"], "first100.N_bkg")
+    sigma = _same(math.sqrt(mu), "first100.sqrt_N_bkg")
+    z = _same(c100["z"], "first100.z")
+    assert c100["nw"] == 57 and f"{mu:.1f} {sigma:.1f} {z:.1f}" == "40.8 6.4 2.5"
+    fig = ex.tail_area(mu, sigma, c100["nw"],
+                       xlabel="count in the window, background alone (candidates)",
+                       ylabel="density (per candidate)",
+                       zlabel=r"$z$ = (count − 40.8) ÷ 6.4",
+                       observed_label=f"counted: {c100['nw']}\n$z$ = {z:.1f}",
+                       centre_label=rf"$\mu$ = {mu:.1f}, $\sigma$ = {sigma:.1f}",
+                       inset=[0.735, 0.34, 0.245, 0.56], size=ex.WIDE)
+    style.save(fig, "viz_p11_tail")
+
+
+# ---- slide 24 ---------------------------------------------------------------------
+
+FIT_YLIM = (0, 4300)
+
+
+def _components(layers):
+    """The 45 counts with ± √n; then the background line; then the Gaussian
+    on it and the sum. One canvas: nothing moves between the states."""
+    x, n, f = best()
+    assert [f"{v:.3f}" for v in f["p"]] == ["20992.801", "1864.472", "7.645", "-1.508", "1414.085"]
+    fig = ex.fit_components_and_tail(edges_of(x), n, parts(f["p"]), layers=layers, pulls=False,
+                                     xlabel=M_LABEL, ylabel=per(2), ylim=FIT_YLIM)
+    style.save(fig, f"viz_p11_components_{layers + 1}")
+
+
+# ---- slide 27 ---------------------------------------------------------------------
+
+def _miss_pull():
+    """The fit with its parts, the bin 1862-1864 read out (the background's
+    and the peak's share, the count against the model enlarged), and the
+    pulls of the 45 bins under it."""
+    x, n, f = best()
+    k = int(np.argmax(np.abs(f["pulls"])))
+    assert x[k] == 1863.0 and n[k] == 3746
+    fig = ex.fit_components_and_tail(
+        edges_of(x), n, parts(f["p"]), xlabel=M_LABEL, ylabel=per(2), ylim=FIT_YLIM,
+        sum_label="model", size=ex.SIDE,
+        mark=dict(bin=k, zoom=(1860, 1866, 3330, 3900), inset=[0.665, 0.42, 0.315, 0.545]))
+    drawn = fig._course_fit
+    bkg = float(parts(f["p"])[0][1](x[k]))
+    _same(bkg, "bin1863.background"), _same(drawn["model"][k] - bkg, "bin1863.peak")
+    _same(drawn["model"][k], "bin1863.model"), _same(n[k] - drawn["model"][k], "bin1863.miss")
+    _same(drawn["pulls"][k], "bin1863.pull"), _same(drawn["pulls"][k], "fit.pull_max")
+    assert f"{drawn['pulls'][k]:+.2f}" == "+2.91"
+    _same(int((np.abs(drawn["pulls"]) <= 1).sum()), "fit.pulls_within1")
+    _same(int((np.abs(drawn["pulls"]) <= 2).sum()), "fit.pulls_within2")
+    style.save(fig, "viz_p11_miss_pull")
+
+
+# ---- slide 29 ---------------------------------------------------------------------
+
+def _valley():
+    """χ² over μ and σ (the top of the peak and the line held at their
+    fitted values) as contours at 100, 1000 and 10 000: the start at
+    (1855, 12), three steps of η = 0.001, the bottom."""
+    d = script()
+    x, n, f = best()
+    n_sig, mu, sigma, a, b = f["p"]
+    top = _same(n_sig * 2 / (sigma * math.sqrt(2 * math.pi)), "fit.top")
+    line = a * (x - d.REF) + b
+    nn = n.astype(float)
+
+    def chi2(m_, s_):
+        m_, s_ = np.asarray(m_, float), np.asarray(s_, float)
+        return sum((ni - top * np.exp(-0.5 * ((xi - m_) / s_) ** 2) - li) ** 2 / ni
+                   for xi, ni, li in zip(x, nn, line))
+
+    def slopes(m_, s_):
+        g = top * np.exp(-0.5 * ((x - m_) / s_) ** 2)
+        w = -2 * (nn - g - line) / nn
+        return float((w * g * (x - m_) / s_ ** 2).sum()), float((w * g * (x - m_) ** 2 / s_ ** 3).sum())
+
+    path = [(1855.0, 12.0)]
+    for _ in range(3):
+        gm, gs = slopes(*path[-1])
+        if len(path) == 1:
+            _same(gm, "valley.slope_mu"), _same(gs, "valley.slope_sigma")
+        path.append((path[-1][0] - 0.001 * gm, path[-1][1] - 0.001 * gs))
+    _same(float(chi2(*path[0])), "valley.chi2_start")
+    _same(path[1][0], "valley.step1_mu"), _same(path[1][1], "valley.step1_sigma")
+    for i in (1, 2, 3):
+        _same(float(chi2(*path[i])), f"valley.chi2_step{i}")
+    _same(float(chi2(mu, sigma)), "valley.best_chi2")
+    spaced = type("Spaced", (), {"format": staticmethod(lambda v: style.thousands(v))})
+    fig = ex.surface_two_parameters(
+        chi2, (1850, 1877), (4.2, 13.6), [100, 1000, 10000], fmt=spaced, label_levels=[1000, 10000],
+        xlabel=rf"centre $\mu$ ({UNIT})", ylabel=rf"width $\sigma$ ({UNIT})",
+        start=(*path[0], "start (1855, 12)"), start_at=(-14, 8, "left", "bottom"),
+        steps=path[1:], lowest=(mu, sigma), size=(4.6, 3.9))
+    ax = fig.axes[0]
+    ex.halo(ax.annotate(f"({path[1][0]:.1f}, {path[1][1]:.1f})", xy=path[1], xytext=(7, 6),
+                        textcoords="offset points", color=style.C1, fontsize=ex.TEXT_PT,
+                        ha="left", va="bottom", zorder=9))
+    lo_t, hi_t = 0.0, 3.0          # the contour of 100 is too small to carry its number
+    for _ in range(50):
+        mid = (lo_t + hi_t) / 2
+        lo_t, hi_t = (mid, hi_t) if float(chi2(mu - mid, sigma + mid / 3)) < 100 else (lo_t, mid)
+    ex.halo(ax.annotate("100", xy=(mu - hi_t, sigma + hi_t / 3), xytext=(-15, 15),
+                        textcoords="offset points", color=style.FG, fontsize=11, ha="right",
+                        va="bottom", zorder=9,
+                        arrowprops=dict(arrowstyle="-", color=style.FG2, lw=0.8, shrinkA=1,
+                                        shrinkB=0)))
+    ex.halo(ax.annotate(f"({mu:.2f}, {sigma:.2f})", xy=(mu, sigma), xytext=(1866.0, 5.0),
+                        color=style.C1, fontsize=ex.TEXT_PT, ha="left", va="center", zorder=9,
+                        arrowprops=dict(arrowstyle="-", color=style.C1, lw=0.9, shrinkA=2,
+                                        shrinkB=7)))
+    ax.set_xticks([1850, 1855, 1860, 1865, 1870, 1875])
+    style.save(fig, "viz_p11_valley")
+
+
+# ---- slide 42 ---------------------------------------------------------------------
+
+PT_CUTS = [0, 2800, 3000, 3200, 3500, 4000]
+IP_CUTS = [np.inf, 50, 20, 10, 5]
+TAU_CUTS = [-np.inf, 0.0002, 0.0003, 0.0005]
+
+
+def _world(ax, lo, hi, *, label_x):
+    """The world average of the D⁰ mass with its ± as a band; its text at
+    label_x above the band, or in the legend when label_x is None."""
+    wa, err = _same(script().PDG_D0_MASS, "pub.pdg_d0_mass"), _same(script().PDG_D0_MASS_ERR,
+                                                                  "pub.pdg_d0_mass_err")
+    text = f"world average: {wa:.2f} ± {err:.2f}"
+    ax.fill_between([lo, hi], wa - err, wa + err, color=WORLD, alpha=0.30, lw=0, zorder=1)
+    ax.plot([lo, hi], [wa, wa], color=WORLD, lw=1.6, zorder=2,
+            label=text if label_x is None else None)
+    if label_x is not None:
+        ax.text(label_x, wa + 1.5 * err, text, color=WORLD, fontsize=ex.TEXT_PT, ha="left",
+                va="bottom")
+    return wa, err
+
+
+def _selections():
+    """The mass fitted under each of 6 x 5 x 4 = 120 selections of rows,
+    sorted, each with its own ±; the mass with no cut; the world average."""
+    d = script()
+    m, pt, tau, ip = table()
+    keep = tau != -100
+    _same(int(keep.sum()), "sel.rows_nocut")
+    f0 = d.fit_peak(*d.hist(m[keep]))
+    mu0 = _same(f0["p"][1], "sel.mu_nocut")
+    _same(f0["e"][1], "sel.mu_nocut_err")
+    sel = []
+    for cpt, cip, ctau in itertools.product(PT_CUTS, IP_CUTS, TAU_CUTS):
+        fs = d.fit_peak(*d.hist(m[keep & (pt > cpt) & (ip < cip) & (tau > ctau)]))
+        sel.append((fs["p"][1], fs["e"][1]))
+    sel = np.array(sorted(sel))
+    _same(len(sel), "sel.n"), _same(sel[0, 0], "sel.mu_min"), _same(sel[-1, 0], "sel.mu_max")
+    _same(sel[:, 1].min(), "sel.err_min"), _same(sel[:, 1].max(), "sel.err_max")
+    dist = np.abs(sel[:, 0] - mu0) / sel[:, 1]
+    _same(int((dist <= 1).sum()), "sel.within1"), _same(int((dist <= 2).sum()), "sel.within2")
+    fig, ax = plt.subplots(figsize=ex.WIDE)
+    rank = np.arange(1, len(sel) + 1)
+    lo, hi = -1.5, 122.5
+    _world(ax, lo, hi, label_x=1.0)
+    ax.plot([lo, hi], [mu0, mu0], color=style.FG2, lw=1.2, ls="--", zorder=2)
+    ax.text(1.0, mu0 + 0.012, f"no cut: {mu0:.3f}", color=style.FG2, fontsize=ex.TEXT_PT,
+            ha="left", va="bottom")
+    ax.errorbar(rank, sel[:, 0], yerr=sel[:, 1], fmt="o", color=style.FG, ms=3.2, elinewidth=1.0,
+                capsize=0, zorder=4)
+    ax.set(xlabel="selection, sorted by its fitted mass", ylabel=rf"fitted mass $\mu$ ({UNIT})",
+           xlim=(lo, hi), ylim=(1864.02, 1864.98))
+    ax.set_xticks([1, 20, 40, 60, 80, 100, 120])
+    ax.yaxis.set_major_formatter(plt.FormatStrFormatter("%.1f"))
+    style.save(fig, "viz_p11_selections")
+
+
+# ---- slide 47 ---------------------------------------------------------------------
+
+def _halves(state):
+    """The two halves of the file, 45 bins each with ± √n. State 1: no
+    curve, the results empty. State 2: both fits with their parts, their
+    pulls and their numbers."""
+    d = script()
+    m = masses()
+    half = len(m) // 2
+    fig, axes = plt.subplots(2, 2, figsize=ex.WIDE, height_ratios=(3.0, 1), sharex="col",
+                             sharey="row")
+    for col, (tag, rows, name) in enumerate((("half1", m[:half], "rows 1–45 791"),
+                                             ("half2", m[half:], "rows 45 792–91 583"))):
+        x, n = d.hist(rows)
+        _same(len(rows), f"{tag}.rows")
+        f = d.fit_peak(x, n)
+        within2 = d.pull_counts(f["pulls"])[1]
+        _same(f["p"][0], f"{tag}.N_sig"), _same(f["e"][0], f"{tag}.N_sig_err")
+        _same(f["p"][1], f"{tag}.mu"), _same(f["e"][1], f"{tag}.mu_err")
+        _same(within2, f"{tag}.pulls_within2")
+        top, low = axes[0, col], axes[1, col]
+        ex.fit_components_and_tail(edges_of(x), n, parts(f["p"]), layers=2 if state == 2 else 0,
+                                   xlabel=M_LABEL, ylabel=per(2), ylim=(0, 2400), legend=False,
+                                   axes=(top, low), ms=3.2)
+        style.panel_label(top, name)
+        show = state == 2
+        left = [("$N_{\\mathrm{sig}}$ = ", style.pm(f["p"][0], f["e"][0], sig=3)),
+                ("$\\mu$ = ", style.pm(f["p"][1], f["e"][1]))]
+        right = [("pulls within ± 2:", ""), ("", f"{within2} of 45")]
+        for at, ha, lines in ((0.035, "left", left), (0.965, "right", right)):
+            for i, (what, value) in enumerate(lines):
+                top.text(at, 0.94 - 0.125 * i, what + (value if show else ""), color=style.FG,
+                         fontsize=11.5, transform=top.transAxes, ha=ha, va="top")
+        if col:
+            top.set_ylabel(""), low.set_ylabel("")
+    fig.align_ylabels(axes[:, 0])
+    style.save(fig, f"viz_p11_halves_{state}")
+
+
+# ---- slide 49 ---------------------------------------------------------------------
+
+def _corrected():
+    """Two results as first published and as corrected: LHCb's R_K against
+    1, OPERA's early arrival of neutrinos against 0. Asymmetric uncertainties
+    are drawn asymmetric; OPERA's statistical and systematic parts are added
+    in squares."""
+    rk = [("2021", _same(0.846, "pub.rk2021"), _same(0.044, "pub.rk2021_err_up"),
+           _same(0.041, "pub.rk2021_err_down")),
+          ("2022", _same(0.949, "pub.rk2022"), _same(0.048, "pub.rk2022_err_up"),
+           _same(0.047, "pub.rk2022_err_down"))]
+    # OPERA (slide 49): 60.7 ± 6.9 (stat) ± 7.4 (sys) ns; 6.5 ± 7.4 (stat) +8.3 −8.0 (sys) ns
+    first, final = _same(60.7, "pub.opera_early_ns"), _same(6.5, "pub.opera_final_ns")
+    e1 = math.hypot(6.9, 7.4)
+    up, down = math.hypot(7.4, 8.3), math.hypot(7.4, 8.0)
+    assert f"{e1:.1f} {up:.1f} {down:.1f}" == "10.1 11.1 10.9"
+    opera = [("2011", first, e1, e1), ("2012", final, up, down)]
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 2.25))
+    bar = dict(fmt="o", ms=6.5, capsize=4, elinewidth=1.6, capthick=1.6, zorder=5)
+    for ax, rows, ref, ref_text, decimals, unit, side in (
+            (left, rk, 1.0, "Standard Model: 1", 3, "", "left"),
+            (right, opera, 0.0, "arrival at the speed of light: 0", 1, " ns", "right")):
+        ax.axvline(ref, color=style.FG2, lw=1.2, ls="--", zorder=1)
+        for row, (year, value, plus, minus) in zip((1, 0), rows):
+            earlier = row == 1
+            ax.errorbar(value, row, xerr=[[minus], [plus]], color=style.FG,
+                        mfc=style.BG if earlier else style.FG, mew=1.4, **bar)
+            pm = (f"± {plus:.{decimals}f}" if f"{plus:.{decimals}f}" == f"{minus:.{decimals}f}"
+                  else f"(+{plus:.{decimals}f}, −{minus:.{decimals}f})")
+            text = f"{year}:  {style.thousands(value, decimals)} {pm}{unit}"
+            ax.annotate(text, xy=(value - minus if side == "left" else value + plus, row),
+                        xytext=(-9 if side == "left" else 9, 0), textcoords="offset points",
+                        color=style.FG, fontsize=ex.TEXT_PT, ha="right" if side == "left" else "left",
+                        va="center")
+        ax.set_ylim(-0.95, 1.6)
+        ax.set_yticks([])
+        ax.tick_params(axis="y", which="both", left=False, right=False)
+        ax.annotate(ref_text, xy=(ref, -0.62), xytext=(-7 if side == "left" else 7, 0),
+                    textcoords="offset points", color=style.FG2, fontsize=11.5,
+                    ha="right" if side == "left" else "left", va="center")
+    left.set(xlim=(0.545, 1.075), xlabel="$R_K$")
+    right.set(xlim=(-24, 124), xlabel="early arrival of the neutrinos (ns)")
+    style.panel_label(left, "LHCb")
+    style.panel_label(right, "OPERA")
+    style.save(fig, "viz_p11_corrected")
+
+
+# ---- For the Curious --------------------------------------------------------------
+
+def _two_gauss():
+    """The pulls of the 45 bins under the fit with one Gaussian and under
+    the fit with two (one centre, two widths)."""
+    d = script()
+    x, n, one = best()
+    two = d.fit_peak(x, n, model="two_gauss")
+    _same(two["chi2"], "var.two_gauss.chi2"), _same(two["ndf"], "var.two_gauss.ndf")
+    _same(two["p"][0], "var.two_gauss.N_sig")
+    s1, s2, frac = abs(two["p"][2]), abs(two["p"][3]), two["p"][4]
+    if s1 > s2:
+        s1, s2, frac = s2, s1, 1 - frac
+    _same(s1, "var.two_gauss.width_narrow"), _same(s2, "var.two_gauss.width_wide")
+    _same(100 * frac, "var.two_gauss.frac_narrow_pct")
+    n_sig, mu, _, _, _, a, b = two["p"]
+
+    def gauss(width, share):
+        return lambda v: share * d.gauss_line(np.asarray(v, float), n_sig, mu, width, 0.0, 0.0)
+
+    line = lambda v: a * (np.asarray(v, float) - d.REF) + b
+    fig, axes = plt.subplots(3, 1, figsize=ex.SIDE, sharex=True, height_ratios=(2.5, 1, 1))
+    top = axes[0]
+    ex.fit_components_and_tail(
+        edges_of(x), n, [("background, a line", line, "background"),
+                         ("peak, two Gaussians", lambda v: gauss(s1, frac)(v) + gauss(s2, 1 - frac)(v),
+                          "signal")],
+        xlabel=M_LABEL, ylabel=per(2), ylim=FIT_YLIM, legend=False, axes=(top, None), ms=3.2)
+    xs = np.linspace(1820, 1910, 400)
+    for width, share, dashes, side, at in ((s1, frac, (0, (1, 1.5)), -1, (1849, 2550)),
+                                           (s2, 1 - frac, (0, (4, 1.5)), 1, (1879, 3100))):
+        part = lambda v, w=width, sh=share: line(v) + gauss(w, sh)(v)
+        top.plot(xs, part(xs), color=SIG, lw=1.5, ls=dashes, zorder=4)
+        foot = mu + side * 0.8 * width
+        top.annotate(f"width {width:.1f} ({100 * share:.0f}%)", xy=(foot, float(part(foot))),
+                     xytext=at, color=SIG, fontsize=11.5, ha="right" if side < 0 else "left",
+                     va="center", arrowprops=dict(arrowstyle="-", color=SIG, lw=0.9, shrinkA=2,
+                                                  shrinkB=1))
+    top.tick_params(axis="x", labelbottom=False)
+    top.set_xlabel("")
+    for ax, f, name in ((axes[1], one, "one Gaussian"), (axes[2], two, "two Gaussians")):
+        ex.pull_panel(ax, x, f["pulls"], reach=3.6)
+        style.panel_label(ax, f"pulls, {name}:  $\\chi^2$ = {f['chi2']:.1f} for {f['ndf']} "
+                              "degrees of freedom", size=11.5)
+    axes[2].set_xlabel(M_LABEL)
+    axes[0].set_xlim(1820, 1910)
+    fig.align_ylabels(axes)
+    style.save(fig, "viz_p11_two_gauss")
+
+
+def _groups20():
+    """The file split by lot into 20 groups that share no rows, the peak
+    fitted in each: 20 masses with their ±, against the fit of all rows."""
+    d = script()
+    m = masses()
+    x, n, f = best()
+    mu = f["p"][1]
+    group = np.random.default_rng(14).integers(0, 20, len(m))
+    g = np.array([(lambda r: (r["p"][1], r["e"][1]))(d.fit_peak(*d.hist(m[group == k])))
+                  for k in range(20)])
+    _same(g[:, 0].min(), "groups20.mu_min"), _same(g[:, 0].max(), "groups20.mu_max")
+    _same(g[:, 1].min(), "groups20.err_min"), _same(g[:, 1].max(), "groups20.err_max")
+    z = (g[:, 0] - mu) / g[:, 1]
+    _same(z.min(), "groups20.z_min")
+    far = np.abs(z) > 1.96
+    _same(int(far.sum()), "groups20.beyond_1.96")
+    fig, ax = plt.subplots(figsize=ex.WIDE)
+    lo, hi = 0.3, 20.7
+    wa, err = _world(ax, lo, hi, label_x=None)
+    ax.plot([lo, hi], [mu, mu], color=style.FG2, lw=1.2, ls="--", zorder=2,
+            label=f"fit of all rows: {mu:.3f}")
+    number = np.arange(1, 21)
+    bar = dict(fmt="o", ms=5.5, capsize=3, elinewidth=1.4, capthick=1.4, zorder=4)
+    ax.errorbar(number[~far], g[~far, 0], yerr=g[~far, 1], color=style.FG, **bar)
+    ax.errorbar(number[far], g[far, 0], yerr=g[far, 1], color=MARK,
+                label=f"more than 1.96 of its ± from {mu:.3f}: {int(far.sum())} of 20", **bar)
+    k = int(np.argmin(z))
+    ax.annotate(f"{style.thousands(z[k], 1)} of its ±", xy=(number[k], g[k, 0]), xytext=(8, 0),
+                textcoords="offset points", color=MARK, fontsize=ex.TEXT_PT, ha="left",
+                va="center")
+    ax.legend(loc="lower right", fontsize=11, handletextpad=0.5, labelspacing=0.3)
+    ax.set(xlabel="group", ylabel=rf"fitted mass $\mu$ ({UNIT})", xlim=(lo, hi),
+           ylim=(1862.15, 1866.15))
+    ax.set_xticks(number)
+    style.save(fig, "viz_p11_groups20")
+
+
+def _stopping():
+    """The significance of the first k rows, k = 20, 30, ..., 300, with the
+    lines at 3 and 5 and three stopping points read out."""
+    d = script()
+    m = masses()
+    ks = np.arange(20, 301, 10)
+    z = np.array([d.count(m[:k])["z"] for k in ks])
+    _same(np.column_stack([ks, z]), "stopping.path")
+    _same(int(ks[np.argmax(z >= 5)]), "stopping.first_ge5")
+    fig, ax = plt.subplots(figsize=ex.WIDE)
+    for level, name in ((3, "3: evidence"), (5, "5: observation")):
+        ax.axhline(level, color=style.DIM, lw=1.1, ls="--", zorder=1)
+        ax.text(304, level + 0.12, name, color=style.FG2, fontsize=ex.TEXT_PT, ha="right",
+                va="bottom")
+    ax.plot(ks, z, "-", color=style.FG, lw=1.3, zorder=3)
+    ax.plot(ks, z, "o", color=style.FG, ms=4.5, zorder=4)
+    for k, key, at in ((60, "first60.z", (-6, 9, "right")), (100, "first100.z", (4, -11, "left")),
+                       (200, "first200.z", (-4, 10, "right"))):
+        zk = _same(d.count(m[:k])["z"], key)
+        ax.plot(k, zk, "o", ms=8, mfc=style.BG, mec=MARK, mew=1.8, zorder=5)
+        ax.annotate(f"{k} rows: {zk:.1f}", xy=(k, zk), xytext=at[:2], textcoords="offset points",
+                    color=MARK, fontsize=ex.TEXT_PT, ha=at[2], va="bottom" if at[1] > 0 else "top")
+    ax.set(xlabel="rows read from the start of the file",
+           ylabel="significance $z$", xlim=(10, 306), ylim=(0, 8.2))
+    ax.set_xticks(range(20, 301, 40))
+    style.save(fig, "viz_p11_stopping")
+
+
+FIGURES = {
+    "viz_p11_opening": _opening,
+    "viz_p11_candidate": _candidate,
+    "viz_p11_range": _range,
+    "viz_p11_sqrtn": _sqrtn,
+    "viz_p11_regions": _regions,
+    "viz_p11_bkg_only": _bkg_only,
+    "viz_p11_tail": _tail,
+    "viz_p11_components_1": lambda: _components(0),
+    "viz_p11_components_2": lambda: _components(1),
+    "viz_p11_components_3": lambda: _components(2),
+    "viz_p11_miss_pull": _miss_pull,
+    "viz_p11_valley": _valley,
+    "viz_p11_selections": _selections,
+    "viz_p11_halves_1": lambda: _halves(1),
+    "viz_p11_halves_2": lambda: _halves(2),
+    "viz_p11_corrected": _corrected,
+    "viz_p11_two_gauss": _two_gauss,
+    "viz_p11_groups20": _groups20,
+    "viz_p11_stopping": _stopping,
+}
