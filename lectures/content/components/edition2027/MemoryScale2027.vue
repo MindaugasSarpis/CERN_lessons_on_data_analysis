@@ -27,7 +27,9 @@
 
   The readout's fastest and slowest are levels: the row apart is a link, not a
   level, and the readout says so in a line of its own while that row is shown
-  ("another computer" 46 ms is a longer bar than "hard disk" 10 ms).
+  ("another computer" 46 ms is a longer bar than "hard disk" 10 ms). When the
+  file gives the row apart a least time (at_least_seconds, at_least_how), a
+  second line prints it: "at least 16 ms: light in 3290 km of glass".
 
   Numbers checked (data2027/p02_memory.json; p2.json human_*):
     time     Registers 0.3 ns · Cache 3 ns · RAM 100 ns · SSD 100 µs ·
@@ -35,7 +37,8 @@
              (`ping cern.ch` from Vilnius, 2026: the file's `source`)
     human    × 3.33 billion: 1 second · 10 seconds · 5.6 minutes (333 s) ·
              3.9 days · 1.1 years (1.06) · about 13 000 years (12 675) ·
-             another computer about 4.9 years (4.86); a year of 365.25 days
+             another computer about 4.9 years (4.86), at least 1.7 years (1.74);
+             a year of 365.25 days
     size     500 B · 30 MB · 16 GB · 1 TB · 10 TB · 1 EB (CERN archive);
              another computer: holds nothing
     slowest ÷ fastest, time: 330 000 (SSD) · 33 million (hard disk) ·
@@ -275,6 +278,13 @@ const linkLine = computed(() => {
   return link && state.view !== 'size' ? `${link.name.replace(/^./, (c) => c.toLowerCase())}: a link, not a level` : ''
 })
 
+const leastLine = computed(() => {
+  const link = levels.value.find((l) => l.apart && isShown(l))
+  if (!link?.at_least_seconds || state.view === 'size') return ''
+  const t = link.at_least_seconds
+  return `at least ${state.view === 'human' ? humanText(t * K.value) : timeText(t)}${link.at_least_how ? `: ${link.at_least_how}` : ''}`
+})
+
 const viewButtons = [{ id: 'time', label: 'time' }, { id: 'human', label: 'in human time' }, { id: 'size', label: 'size' }]
 const extraNames = computed(() => levels.value.filter((l) => l.when === 'extras').map((l) => l.name.replace(/^./, (c) => c.toLowerCase())).join(', '))
 const tapeName = computed(() => levels.value.find((l) => l.when === 'tape')?.name.toLowerCase() ?? '')
@@ -324,6 +334,7 @@ const label = computed(() => `Memory levels, ${state.view === 'size' ? 'size' : 
     <template #readout>
       <DemoReadout :rows="readout">
         <div v-if="linkLine" class="demo-row-note msc7-link">{{ linkLine }}</div>
+        <div v-if="leastLine" class="demo-row-note">{{ leastLine }}</div>
       </DemoReadout>
     </template>
   </DemoFrame>

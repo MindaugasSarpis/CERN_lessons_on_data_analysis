@@ -275,6 +275,14 @@ pred_text = n_rows * row_bytes[0]
 put("predicted_text_bytes", pred_text, "bytes", "rows x 43 (the first row)")
 put("measured_vs_predicted_pct", r(100 * (len(csv) - pred_text) / pred_text, 2), "%",
     "(measured - predicted) / predicted")
+# A second estimate from the first eight rows, and what no row can pass.
+put("mean_of_first8", sum(eight) / 8, "bytes", "340 / 8")
+pred8 = n_rows * sum(eight) / 8
+put("predicted_text_first8", round(pred8 + 1e-9), "bytes", "rows x 42.5 = 3 892 277.5")
+put("predicted_first8_vs_measured_pct", r(100 * (pred8 - len(csv)) / len(csv), 2), "%", "(predicted - measured) / measured")
+put("predicted_first_vs_measured_pct", r(100 * (pred_text - len(csv)) / len(csv), 2), "%", "the same with 43")
+put("predicted_text_bounds", [n_rows * min(row_bytes), n_rows * max(row_bytes)], "bytes", "rows x 32 and x 48")
+assert n_rows * min(row_bytes) < len(csv) < n_rows * max(row_bytes)
 pred_f32 = n_rows * 4 * 4
 put("predicted_float32_bytes", pred_f32, "bytes", "rows x 4 values x 4 bytes")
 gz = gzip.compress(csv, compresslevel=6, mtime=0)
@@ -400,9 +408,51 @@ assert Fraction(13421772, 2 ** 27) == Fraction(float(trunc))
 put("mass0_above", f"{float(nxt):.13f}".rstrip("0"), "", "the float32 just above the stored mass, exact decimal")
 assert Fraction(float(nxt)) == Fraction("1880.649169921875")
 put("f32_0p1_power", -4, "", "0.1 = 1.6 x 2^-4")
-put("binary_0p1_running_sums", [1 / 16, 1 / 16 + 1 / 32, 1 / 16 + 1 / 32 + 1 / 256,
-                                1 / 16 + 1 / 32 + 1 / 256 + 1 / 512], "",
-    "the 1-digits of 0.000110011: 1/16, 1/32, 1/256, 1/512, summed")
+# The places right of the point, and the digits found by doubling (slides "Binary Places, Each
+# Half of the One Before", "0.1 Has No End in Binary").
+put("binary_places", {f"2^-{k}": 2.0 ** -k for k in range(1, 5)}, "", "1/2, 1/4, 1/8, 1/16")
+put("binary_0p101", 1 / 2 + 1 / 8, "", "0.101 in binary = 1/2 + 1/8")
+put("binary_0p11", 1 / 2 + 1 / 4, "", "0.11 in binary = 1/2 + 1/4")
+put("mass0_first5_digits", "1." + frac_bits[:4], "", "the first five binary digits of 1880.649 / 1024")
+put("mass0_first5_value", 1 + sum(int(b) / 2 ** (i + 1) for i, b in enumerate(frac_bits[:4])), "",
+    "1 + 1/2 + 1/4 + 1/16")
+
+
+def doubling(num, den, limit):
+    """Digits after the binary point of num/den by doubling: rows (kept, doubled, digit,
+    kept next) until nothing is left or a kept value comes back; and the index of the row
+    that starts with that value (None when the digits end)."""
+    x, rows, seen = Fraction(num, den), [], {}
+    while x and x not in seen and len(rows) < limit:
+        seen[x] = len(rows)
+        d = int(2 * x)
+        rows.append([float(x), float(2 * x), d, float(2 * x - d)])
+        x = 2 * x - d
+    return rows, seen.get(x)
+
+
+ends, ends_back = doubling(5, 8, 30)
+tenth, tenth_back = doubling(1, 10, 30)
+assert ends_back is None and [t[2] for t in ends] == [1, 0, 1]
+assert tenth_back == 1 and [t[2] for t in tenth] == [0, 0, 0, 1, 1]
+put("doubling_0p625", ends, "", "rows: kept, doubled, digit, kept next; 0.625 = 0.101 in binary")
+put("doubling_0p1", tenth, "", "rows: kept, doubled, digit, kept next; the fifth row keeps 0.2, "
+    "which is the second row's: rows 2 to 5 (0011) repeat")
+back = "0." + "0" + "0011" * 6
+assert abs(sum(int(b) / 2 ** (i + 1) for i, b in enumerate(back[2:])) - 0.1) < 2 ** -24
+# A float32 from 1024 to 2048 is a whole number of 8192ths.
+put("mass0_whole_binary", f"{1880:b}", "", "1880 in binary")
+put("mass0_places_before_point", len(f"{1880:b}"), "digits", "binary digits of 1880")
+put("mass0_places_after_point", 24 - len(f"{1880:b}"), "digits", "24 - 11")
+put("two_pow_13", 2 ** 13, "", "")
+put("mass0_in_8192ths", str(Fraction("1880.649") * 8192), "", "1880.649 x 8192, as a fraction")
+put("mass0_in_8192ths_decimal", float(Fraction("1880.649") * 8192), "", "the same")
+put("mass0_in_8192ths_rounded", round(Fraction("1880.649") * 8192), "", "to the nearest whole number")
+assert N["mass0_in_8192ths_rounded"]["value"] == (u & 0x7FFFFF) | 0x800000
+assert Fraction(N["mass0_in_8192ths_rounded"]["value"], 8192) == Fraction(float(m0))
+put("mass0_stored_minus_typed", r(float(Fraction(float(m0)) - Fraction("1880.649")), 7), "", "stored - 1880.649")
+put("f32_step_above_2048", f32_step(2048.0), "", "1 / 4096: twelve places after the point")
+put("tenth_in_2p27ths", float(Fraction(1, 10) * 2 ** 27), "", "0.1 x 2^27; the nearest whole number is 13 421 773")
 put("f32_m100_hex", f32_hex(-100.0), "", "struct.pack('>f', -100.0)")
 put("f32_m100_exact", float(f32(-100.0)) == -100.0, "", "stored exactly; 100 = 1.5625 x 2^6")
 put("f32_16777217_stored", int(f32(16777217)), "", "float32(16777217)")
@@ -500,6 +550,10 @@ put("py_list_bytes", sys.getsizeof(masses), "bytes", "sys.getsizeof of the list 
 put("py_float_bytes", sys.getsizeof(masses[0]), "bytes", "sys.getsizeof of one float")
 total = sys.getsizeof(masses) + n_rows * sys.getsizeof(masses[0])
 put("py_list_total", total, "bytes", "sys.getsizeof(masses) + 91583 * sys.getsizeof(masses[0])")
+put("py_list_beyond_addresses", sys.getsizeof(masses) - n_rows * 8, "bytes",
+    "the list measured minus 91 583 x 8: spare room for growth and the list's own header")
+put("py_list_header", sys.getsizeof([]), "bytes", "sys.getsizeof([])")
+put("py_addresses_plus_items", n_rows * 8 + n_rows * sys.getsizeof(masses[0]), "bytes", "732 664 + 2 197 992")
 put("py_items_bytes", n_rows * sys.getsizeof(masses[0]), "bytes", "91 583 x 24")
 put("py_bytes_per_mass", r(total / n_rows, 2), "bytes", "total / rows")
 put("py_list_copy_bytes", sys.getsizeof(list(masses)), "bytes", "list(masses)")
@@ -558,6 +612,49 @@ put("tr_points_below_1pct_of_axis", sum(c[2] < 0.01 * 220e9 for c in CHIPS), "po
     "counts under 2.2 billion on an axis to 220 billion")
 put("tr_b200_per_die", b_[2] // 2, "", "208e9 / 2")
 
+# "2.0 to 2.2 years, whichever of the last three chips ends the line": whole doublings k
+# with 2300 x 2^k at or under the count and 2300 x 2^(k + 1) over it.
+ends_ = {}
+for name, year, count in (("Apple M2 Pro", 2023, 40e9), ("Nvidia H100", 2022, 80e9),
+                          ("one Nvidia B200 die", 2024, b_[2] / 2), ("Nvidia B200 (two dies)", 2024, b_[2])):
+    f = count / a[2]
+    k = math.floor(math.log2(f))
+    ends_[name] = {"factor": r(f, 0), "doublings_from": k, "doublings": r(math.log2(f), 1), "years": year - 1971,
+                   "years_per_doubling": [r((year - 1971) / (k + 1), 2), r((year - 1971) / k, 2)],
+                   "years_per_doubling_exact": r((year - 1971) / math.log2(f), 2)}
+put("tr_doublings_by_last_chip", ends_, "", "from the 4004, 2300 transistors in 1971")
+put("tr_factor_in_millions", r(ratio / 1e6, 1), "million", "between 2^6 = 64 and 2^7 = 128")
+put("two_pow_20", 2 ** 20, "", "10^3 x 10^3 is about 2^10 x 2^10")
+
+
+def between(v):
+    """Where v lies between two marks a factor of ten apart, in % of the distance."""
+    lo = 10 ** math.floor(math.log10(v))
+    return {"log": r(100 * math.log10(v / lo), 0), "linear": r(100 * (v - lo) / (9 * lo), 0)}
+
+
+put("tr_2300_between_marks_pct", between(2300), "%", "from 10^3 to 10^4")
+put("tr_pentium_between_marks_pct", between(3_100_000), "%", "from 10^6 to 10^7")
+put("half_a_tenfold_step", r(math.sqrt(10), 2), "", "3.16 x 3.16 = 9.99, about 10")
+put("tr_steps_4004_to_pentium", {"factor": r(3.1e6 / 2300, 0), "tenfold": r(math.log10(3.1e6 / 2300), 1),
+                                 "doublings": r(math.log2(3.1e6 / 2300), 1)}, "", "LogAxes, two points")
+put("tr_steps_8086_to_pentium4", {"factor": r(42e6 / 29000, 0), "tenfold": r(math.log10(42e6 / 29000), 1),
+                                  "doublings": r(math.log2(42e6 / 29000), 1)}, "", "LogAxes, two points")
+put("tr_steps_80386_to_core2", {"factor": r(291e6 / 275000, 0), "tenfold": r(math.log10(291e6 / 275000), 1),
+                                "doublings": r(math.log2(291e6 / 275000), 1)}, "", "LogAxes, two points")
+
+# The adder of the slides in transistors: XOR = (A OR B) AND NOT (A AND B), a half adder =
+# XOR + AND, a full adder = two half adders + OR. The counts of the three gates are published.
+T_NOT, T_AND, T_OR = 2, 6, 6
+t_xor = T_OR + T_AND + T_NOT + T_AND
+t_half = t_xor + T_AND
+t_full = 2 * t_half + T_OR
+t_chain = 8 * t_full
+put("adder_transistors", {"XOR": t_xor, "half_adder": t_half, "full_adder": t_full, "chain_of_8": t_chain}, "transistors",
+    "6 + 6 + 2 + 6; 20 + 6; 2 x 26 + 6; 8 x 58")
+put("adders_in_the_4004", r(2300 / t_chain, 2), "", "2300 / 464: about 5")
+put("adders_in_the_m2_pro", r(40e9 / t_chain / 1e6, 1), "million", "40e9 / 464")
+
 # ---------------------------------------------------------------- memory levels, tape
 
 LEVELS = [  # name, seconds, size in bytes, the size's text
@@ -610,6 +707,7 @@ put("network_great_circle_km", r(NET_KM, 0), "km",
 put("network_floor_ms", r(NET_FLOOR_MS, 1), "ms",
     "there and back along the great circle at 200 000 km/s (light in glass)")
 put("human_network_years", r(NET_S * K / YEAR, 2), "years", "46 ms x K")
+put("human_network_floor_years", r(NET_FLOOR_MS / 1e3 * K / YEAR, 2), "years", "at least: the floor x K")
 put("human_tape_120s_years", r(120 * K / YEAR, 0), "years", "120 s x K (the brief's 2 min)")
 put("human_tape_120s_seconds", f"{120 * K:.2e}", "s", "")
 put("tape_avg_tb", r(1e18 / 60_000 / 1e12, 2), "TB", "1 EB / 60 000 tapes")
@@ -771,6 +869,11 @@ PUB = [
      "Disk seek 10,000,000 ns 10,000 us 10 ms"),
     ("and_gate_transistors", 6, "transistors", "videos/manifest.toml (Laptop_CPU_Teardown.mp4)",
      "6 transistors wired into an AND gate, 650 of 16 billion"),
+    ("gate_transistors", {"NOT": 2, "NAND": 4, "AND": 6, "OR": 6, "1-bit full adder": 24}, "transistors",
+     "https://en.wikipedia.org/wiki/Transistor_count#Logic_functions",
+     "Transistor count for generic logic functions is based on static CMOS implementation. NOT 2; "
+     "NAND 2-input 4; AND 2-input 6; OR 2-input 6; 1-bit full adder 24 (read 22 December 2026; the "
+     "article cites J. M. Rabaey, Digital Integrated Circuits, course notes, chapter 6)"),
     ("circuitverse_licence", "MIT", "", "https://github.com/CircuitVerse/CircuitVerse",
      "This project is licensed under the MIT License."),
     ("falstad_licence", "GPL-2.0", "", "https://github.com/sharpie7/circuitjs1",
@@ -789,6 +892,7 @@ PUB = [
      "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html",
      "Fees In most cases, electronic downloads of the data are free."),
 ]
+assert (T_NOT, T_AND, T_OR) == tuple(next(p[1] for p in PUB if p[0] == "gate_transistors")[k] for k in ("NOT", "AND", "OR"))
 for name, value, unit, src, quote in PUB:
     put(name, value, unit, "published", source=src, quote=quote, read=READ)
 for name, year, count, src, quote in CHIPS:
@@ -896,6 +1000,8 @@ dump("p02_memory.json", {"levels": [
      "note": "time to first byte: 'a few minutes' (CTA talk, 2022); 120 s is the brief's value"}],
     "apart": {"name": "Another computer", "sub": "Vilnius–CERN and back", "seconds": NET_S,
               "size_text": "holds nothing: a link", "about": True,
+              # the least time, from the distance: light in glass there and back
+              "at_least_seconds": r(NET_FLOOR_MS / 1e3, 5), "at_least_how": f"light in {round(2 * NET_KM, -1):.0f} km of glass",
               "source": NET_SOURCE,
               "note": f"a link, not a level. Checks of the 46 ms: {NET_PUBLIC_URL} (30 pings "
                       f"an hour, 8 to 22 Dec 2026) has a median of {NET_PUBLIC_MS:.1f} ms; "

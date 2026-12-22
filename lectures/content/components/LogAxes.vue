@@ -26,6 +26,11 @@
     eta        the step size of "descend" (0.1)
     doubling   N: the button "doubling every N <x unit>" shows a dashed
                reference line through the first point, y₁ × 2^((x − x₁) ÷ N)
+    ruler      two clicked points are measured against each other: a bracket
+               between their heights, and in the readout the factor, how many
+               tenfold steps and how many doublings it is; a third click
+               starts the next pair, and the bracket before it stays in grey;
+               the brackets are left out behind the names
     syncId     a suffix for a second copy on one slide
 
   Click a point: its two numbers in the readout. A label that would cover
@@ -41,7 +46,9 @@
       at 1: −3.44; "descend" with η = 0.1 from 1: 1.344, 1.451, 1.484, 1.494,
       1.498, 1.499; with η = 0.15: 1.515, 1.498; settled: 1.49902 ± 0.00060
     data2027/p02_transistors.json (nine chips): 2300 in 1971 to 208 000 000 000
-      in 2024; doubling every 2 years from 1971 gives 2.18 × 10¹¹ in 2024
+      in 2024; doubling every 2 years from 1971 gives 2.18 × 10¹¹ in 2024.
+      ruler: 4004 to Pentium ×1348 = 3.1 tenfold steps = 10.4 doublings;
+      8086 to Pentium 4 ×1448 = 3.2 = 10.5; 4004 to B200 ×90 million = 8.0 = 26.4
 -->
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -73,6 +80,7 @@ const props = defineProps({
   descend: { type: Boolean, default: false },
   eta: { type: Number, default: 0.1 },
   doubling: { type: Number, default: null },
+  ruler: { type: Boolean, default: false },
   syncId: { type: String, default: '' },
 })
 
@@ -99,6 +107,8 @@ const state = useDemoSync(`LogAxes${props.syncId}`, {
   n: 0,                 // steps of "descend" taken
   dbl: false,           // the doubling line
   pick: null,           // the point whose numbers are shown
+  from: null,           // ruler: the point clicked before it
+  prev: null,           // ruler: the pair measured before, [from, pick], drawn in grey
 })
 const bothLin = computed(() => !state.xLog && !state.yLog)
 const bothLog = computed(() => state.xLog && state.yLog)
@@ -253,6 +263,19 @@ const dblPath = computed(() => {
   return d
 })
 
+// ---- the ruler: two clicked points, the lower one first ---------------------------------------------
+function bracket(i, j) {
+  if (!props.ruler || i == null || j == null) return null
+  const two = [i, j].map((k) => marks.value.find((q) => q.i === k))
+  if (two.some((q) => !q || q.y <= 0)) return null
+  const [a, b] = two[0].y <= two[1].y ? two : [two[1], two[0]]
+  const f = b.y / a.y
+  return { a, b, f, tens: Math.log10(f), twos: Math.log2(f) }
+}
+const pair = computed(() => bracket(state.from, state.pick))
+const before = computed(() => (state.prev ? bracket(...state.prev) : null))
+const inWords = (v, sig) => (v >= 1e9 ? `${fmt(Number((v / 1e9).toPrecision(sig)))} billion` : v >= 1e6 ? `${fmt(Number((v / 1e6).toPrecision(sig)))} million` : fmt(v, { digits: v < 10 ? 1 : 0 }))
+
 // ---- pointer ---------------------------------------------------------------------------------------
 let grab = null
 function onPress(p) {
@@ -262,6 +285,14 @@ function onPress(p) {
     const [e0, e1] = linLine.value.ends
     if (d(e0) < 14) { grab = { end: 0, other: linLine.value.f(xEnds.value[1]) }; return }
     if (d(e1) < 14) { grab = { end: 1, other: linLine.value.f(xEnds.value[0]) }; return }
+  }
+  if (hit && props.ruler) {
+    grab = null
+    if (state.pick === hit.i) { state.pick = null; state.from = null; state.prev = null; return }
+    if (state.from != null) state.prev = [state.from, state.pick]
+    state.from = state.from == null ? state.pick : null
+    state.pick = hit.i
+    return
   }
   if (hit) { state.pick = state.pick === hit.i ? null : hit.i; grab = null; return }
   if (linLine.value) {
@@ -345,7 +376,16 @@ const readout = computed(() => {
     out.push({ label: `doubling line, ${fmt(last.x)}`, value: fmt(doubleAt(last.x), { sig: 3 }) })
   }
   const p = state.pick == null ? null : pts.value.find((q) => q.i === state.pick)
-  if (p) {
+  if (pair.value) {
+    const q = pair.value
+    out.push(
+      { label: q.a.name, value: inWords(q.a.y, 3) },
+      { label: q.b.name, value: inWords(q.b.y, 3) },
+      { label: 'factor', value: `× ${inWords(q.f, 2)}`, tone: 'accent' },
+      { label: 'tenfold steps', value: fmt(q.tens, { digits: 1 }) },
+      { label: 'doublings', value: fmt(q.twos, { digits: 1 }) },
+    )
+  } else if (p) {
     const ux = unitOf(props.xLabel)
     const uy = unitOf(props.yLabel)
     out.push(
@@ -353,10 +393,10 @@ const readout = computed(() => {
       { wide: `${withUnit(p.x, ux)}; ${withUnit(p.y, uy)}` },
     )
   }
-  else if (!out.length) out.push({ wide: 'click a point: its two numbers', tone: 'dim' })
+  if (!p && !out.length) out.push({ wide: props.ruler ? 'click two points: the factor' : 'click a point: its two numbers', tone: 'dim' })
   return out
 })
-const instruction = computed(() => (props.descend ? 'Switch the axes. Press descend.' : props.doubling ? 'Switch the axis. Press the doubling line.' : 'Switch the axes.'))
+const instruction = computed(() => (props.ruler ? 'Switch the axis. Click two points. Press the doubling line.' : props.descend ? 'Switch the axes. Press descend.' : props.doubling ? 'Switch the axis. Press the doubling line.' : 'Switch the axes.'))
 </script>
 
 <template>
@@ -376,6 +416,21 @@ const instruction = computed(() => (props.descend ? 'Switch the axes. Press desc
         </g>
         <DemoAxes :axis="ax" :clip="id" />
         <g v-if="ax.ready">
+          <mask v-if="pair || before" :id="`${id}-names`" maskUnits="userSpaceOnUse" :x="0" :y="0" :width="ax.box.r + 40" :height="ax.box.b + 40">
+            <rect x="0" y="0" :width="ax.box.r + 40" :height="ax.box.b + 40" fill="#fff" />
+            <template v-for="p in marks" :key="'m' + p.i">
+              <rect v-if="p.label" :x="p.label.x - (p.label.anchor === 'end' ? p.name.length * 5.9 + 3 : 3)" :y="p.label.y - 9" :width="p.name.length * 5.9 + 6" height="18" fill="#000" />
+            </template>
+          </mask>
+          <g v-if="before" class="lga-before" :mask="`url(#${id}-names)`">
+            <path class="lga-ruler-foot" :d="`M${before.a.px} ${before.a.py}H${before.b.px}`" />
+            <path class="lga-ruler" :d="`M${before.b.px - 5} ${before.a.py}h10M${before.b.px} ${before.a.py}V${before.b.py}`" />
+          </g>
+          <g v-if="pair" :mask="`url(#${id}-names)`">
+            <path class="lga-ruler-foot" :d="`M${pair.a.px} ${pair.a.py}H${pair.b.px}`" />
+            <path class="lga-ruler" :d="`M${pair.b.px - 5} ${pair.a.py}h10M${pair.b.px} ${pair.a.py}V${pair.b.py}`" />
+          </g>
+          <circle v-if="pair" class="lga-ring" :cx="marks[state.from].px" :cy="marks[state.from].py" r="9" />
           <circle v-if="state.pick != null && marks[state.pick]" class="lga-ring" :cx="marks[state.pick].px" :cy="marks[state.pick].py" r="9" />
           <circle v-for="p in marks" :key="'p' + p.i" class="dm-point" :cx="p.px" :cy="p.py" r="4.5" />
           <template v-for="p in marks" :key="'l' + p.i">
@@ -400,4 +455,7 @@ const instruction = computed(() => (props.descend ? 'Switch the axes. Press desc
 .lga-dbl { fill: none; stroke: var(--demo-c2); stroke-width: 1.6; stroke-dasharray: 6 4; }
 .lga-pivot { fill: none; stroke: var(--demo-c2); stroke-width: 1.6; }
 .lga-ring { fill: none; stroke: var(--demo-c1); stroke-width: 1.8; }
+.lga-ruler { fill: none; stroke: var(--demo-c1); stroke-width: 2.4; }
+.lga-ruler-foot { fill: none; stroke: var(--demo-c1); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.lga-before .lga-ruler, .lga-before .lga-ruler-foot { stroke: var(--dim); }
 </style>
