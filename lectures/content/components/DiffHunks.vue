@@ -16,8 +16,12 @@
   mode="stat"  the entries of a recorded `git status --short` with the bars
                and counts of `git diff --stat`, each tagged against the files
                that were asked for; a click on a file opens its changed lines
-               (no context lines, at most `maxLines`, then "… N more changed
-               lines"); the new files open as a list with their line counts.
+               (no context lines), each whole: a line longer than `cols`
+               characters goes on in a second row, indented, so the end of a
+               line, where an edit often is, is on screen. As many lines as
+               fit in `maxRows` rows are shown, counted in the heading ("the
+               first 4 of 13"); the new files open as a list with their line
+               counts.
 
   Props
     mode      pair (default) or stat
@@ -29,7 +33,9 @@
     guard     stat: a path prefix; entries under it are drawn in --warn, and
               the readout "under <guard>" is in --ok while there are none
     run       stat: the session shown first (default: the file's `shown`)
-    maxLines  stat: changed lines shown of an opened file (default 6)
+    maxRows   stat: rows an opened file's changed lines may take (default 8)
+    cols      stat: characters in one such row (default 62: the pane of a
+              `class: demo` slide holds 63 at the slides' code size)
     syncId    a suffix for a second copy on one slide
 
   The component counts lines and bytes from the texts, the unchanged lines
@@ -44,12 +50,14 @@
     stat, session 3: " M README.md" +11 −2 (asked for), " M scripts/mean_co2.py"
       +12 −7 (not asked for), "?? data/clean/", "?? scripts/clean_co2.py";
       "2 files changed, 23 insertions(+), 9 deletions(-)"; changed, not asked
-      for 1; new 2; under data/raw 0; README.md opened: 6 lines, "… 7 more";
-      scripts/mean_co2.py: 6 lines, "… 13 more"; the script prints "12 424.60";
+      for 1; new 2; under data/raw 0; README.md opened: "the first 4 of 13"
+      in 7 rows, the third ending "(as received, not edited)";
+      scripts/mean_co2.py: "the first 8 of 19"; the script prints "12 424.60";
       new files: data/clean/co2_2024.csv 13 lines, scripts/clean_co2.py 37 lines
     session 2: " M README.md" +9 −1, the two new entries (clean_co2.py 19 lines);
       "1 file changed, 9 insertions(+), 1 deletion(-)"; 0 and 2; README.md
-      opened: "… 4 more"; the script prints "12 424.6"
+      opened: "the first 4 of 10" in 8 rows, the fourth ending "(reads the
+      raw file)"; the script prints "12 424.6"
     session 1: no entry; 0 and 0; "12 424.6"
 -->
 <script setup>
@@ -60,7 +68,7 @@ import DemoReadout from './demo/DemoReadout.vue'
 import { useData } from './demo/useData.js'
 import { useDemoSync } from './demo/useDemoSync.js'
 import { fmt } from './demo/fmt.js'
-import { fileLines, plural } from './demo/gitDiagram.js'
+import { fileLines, plural, wrapRows } from './demo/gitDiagram.js'
 import './demo/git-diagram.css'
 
 const props = defineProps({
@@ -69,7 +77,8 @@ const props = defineProps({
   labels: { type: Array, default: () => ['before', 'after'] },
   guard: { type: String, default: '' },
   run: { type: Number, default: null },
-  maxLines: { type: Number, default: 6 },
+  maxRows: { type: Number, default: 8 },
+  cols: { type: Number, default: 62 },
   syncId: { type: String, default: '' },
 })
 
@@ -142,8 +151,16 @@ const opened = computed(() => {
   const f = cur.value.files.find((x) => x.path === o)
   if (!f) return null
   const changed = f.lines.filter((l) => l[0] === '+' || l[0] === '-')
-  const shown = changed.slice(0, props.maxLines)
-  return { kind: 'file', path: f.path, rows: shown.map((l) => ({ sign: l[0], text: l.slice(1) })), more: changed.length - shown.length }
+  // whole lines, in the file's order, while their rows fit; the first is shown in any case
+  const lines = []
+  let used = 0
+  for (const l of changed) {
+    const rows = wrapRows(l.slice(1), props.cols)
+    if (lines.length && used + rows.length > props.maxRows) break
+    lines.push({ sign: l[0], rows: rows.slice(0, props.maxRows) })
+    used += rows.length
+  }
+  return { kind: 'file', path: f.path, lines, of: changed.length }
 })
 function toggle(what) { state.open = state.open === what ? null : what }
 function setRun(n) { state.run = n === (props.run ?? data.value?.shown) ? null : n; state.open = null }
@@ -250,13 +267,15 @@ const instruction = isStat
             </div>
           </div>
           <div v-if="opened?.kind === 'file'" class="dh-open">
-            <div class="gd-head">changed lines of <span class="gd-mono">{{ opened.path }}</span></div>
+            <div class="gd-head">
+              changed lines of <span class="gd-mono">{{ opened.path }}</span><template v-if="opened.lines.length < opened.of">: the first {{ fmt(opened.lines.length) }} of {{ fmt(opened.of) }}</template>
+            </div>
             <div class="gd-lines data-verbatim">
-              <div v-for="(r, i) in opened.rows" :key="i" class="gd-l" :class="{ 'gd-l-lit': r.sign === '+', 'gd-l-gone': r.sign === '-' }">
-                <span class="gd-l-sign">{{ r.sign }}</span><span class="gd-l-text">{{ r.text }}</span>
+              <div v-for="(l, i) in opened.lines" :key="i" class="gd-l dh-l" :class="{ 'gd-l-lit': l.sign === '+', 'gd-l-gone': l.sign === '-' }">
+                <span class="gd-l-sign">{{ l.sign }}</span>
+                <span class="dh-rows"><span v-for="(t, j) in l.rows" :key="j" class="dh-row" :class="{ 'dh-row-on': j > 0 }">{{ t }}</span></span>
               </div>
             </div>
-            <div v-if="opened.more > 0" class="gd-head dh-more">… {{ fmt(opened.more) }} more changed {{ opened.more === 1 ? 'line' : 'lines' }}</div>
           </div>
           <div v-else-if="opened?.kind === 'new'" class="dh-open">
             <div class="gd-head">new files: Git has no earlier version of them</div>
@@ -339,6 +358,20 @@ const instruction = isStat
 .dh-summary { --gd-rows: 1; }
 .dh-open { min-width: 0; }
 .dh-open .gd-lines { --gd-lh: 1.15rem; }
+/* a changed line in as many rows as it needs: nothing of it is cut */
+.dh-l { height: auto; align-items: flex-start; }
+.dh-rows {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: var(--slidev-code-font-size, 14px);
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+}
+.dh-row { display: block; height: var(--gd-lh); white-space: pre; overflow: hidden; }
+.dh-row-on { padding-left: 2ch; }
 .dh-more { padding-left: 0.4rem; }
 .dh-lines { color: var(--fg-2); }
 @media (prefers-reduced-motion: reduce) {

@@ -109,6 +109,10 @@ Agrees: yes = the brief's value; NO = differs (see below); – = the brief gives
 | `root.pr.title` | [core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow |  | https://api.github.com/repos/root-project/root/pulls/24588 | pulls/24588, title | [core] Widen TTimeStamp::fSec to Long64_t to fix the year-2038 overflow | yes |
 | `root.pr.from` | nusense:rhatcher/fix_year_2038 |  | https://api.github.com/repos/root-project/root/pulls/24588 | head.label | nusense:rhatcher/fix_year_2038 | yes |
 | `root.pr.into` | root-project:master |  | https://api.github.com/repos/root-project/root/pulls/24588 | base | root-project:master | yes |
+| `root.pr.into_repo` | root-project/root |  | https://api.github.com/repos/root-project/root/pulls/24588 | base.repo.full_name |  | – |
+| `root.pr.into_branch` | master |  | https://api.github.com/repos/root-project/root/pulls/24588 | base.ref |  | – |
+| `root.pr.from_repo` | nusense/root |  | https://api.github.com/repos/root-project/root/pulls/24588 | head.repo.full_name |  | – |
+| `root.pr.from_branch` | rhatcher/fix_year_2038 |  | https://api.github.com/repos/root-project/root/pulls/24588 | head.ref |  | – |
 | `root.pr.opened_by` | nusense |  | https://api.github.com/repos/root-project/root/pulls/24588 | user.login |  | – |
 | `root.pr.created_utc` | 2026-12-11T21:22:40Z | UTC | https://api.github.com/repos/root-project/root/pulls/24588 | created_at | 2026-12-11 21:22 | yes |
 | `root.pr.merged_utc` | 2026-12-15T10:12:28Z | UTC | https://api.github.com/repos/root-project/root/pulls/24588 | merged_at | 2026-12-15 10:12 | yes |

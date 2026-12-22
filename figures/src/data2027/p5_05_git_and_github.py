@@ -472,6 +472,11 @@ def root_numbers(paths):
     put("root.pr.from", pr["head"]["label"], "", "head.label", U, brief="nusense:rhatcher/fix_year_2038")
     put("root.pr.into", f"{pr['base']['repo']['owner']['login']}:{pr['base']['ref']}", "", "base", U,
         brief="root-project:master")
+    # the two repositories and the two branches, each by its own name (CommitGraph prints them)
+    put("root.pr.into_repo", pr["base"]["repo"]["full_name"], "", "base.repo.full_name", U)
+    put("root.pr.into_branch", pr["base"]["ref"], "", "base.ref", U)
+    put("root.pr.from_repo", pr["head"]["repo"]["full_name"], "", "head.repo.full_name", U)
+    put("root.pr.from_branch", pr["head"]["ref"], "", "head.ref", U)
     put("root.pr.opened_by", pr["user"]["login"], "", "user.login", U)
     put("root.pr.created_utc", pr["created_at"], "UTC", "created_at", U, brief="2026-12-11 21:22")
     put("root.pr.merged_utc", pr["merged_at"], "UTC", "merged_at", U, brief="2026-12-15 10:12")
@@ -1628,6 +1633,10 @@ def main():
              "master_parent_of_squash": rootinfo["parent"], "squash": "cc20cb7",
              "squash_parents": ENTRIES["root.cc20cb7.parents"]["value"], "branch": rootinfo["branch"],
              "fork_branch": ENTRIES["root.pr.from"]["value"], "pull_request": 24588,
+             "upstream_repo": ENTRIES["root.pr.into_repo"]["value"],
+             "base_branch": ENTRIES["root.pr.into_branch"]["value"],
+             "fork_repo": ENTRIES["root.pr.from_repo"]["value"],
+             "head_branch": ENTRIES["root.pr.from_branch"]["value"],
              "master_from_utc": ENTRIES["root.pr.merge_base_date_utc"]["value"],
              "pr_opened_utc": ENTRIES["root.pr.created_utc"]["value"][:16].replace("T", " "),
              "commits_when_opened": ENTRIES["root.pr.commits_when_opened"]["value"],

@@ -624,6 +624,34 @@
   "status": "computed",
   "brief": "root-project:master"
  },
+ "root.pr.into_repo": {
+  "value": "root-project/root",
+  "unit": "",
+  "how": "base.repo.full_name",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed"
+ },
+ "root.pr.into_branch": {
+  "value": "master",
+  "unit": "",
+  "how": "base.ref",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed"
+ },
+ "root.pr.from_repo": {
+  "value": "nusense/root",
+  "unit": "",
+  "how": "head.repo.full_name",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed"
+ },
+ "root.pr.from_branch": {
+  "value": "rhatcher/fix_year_2038",
+  "unit": "",
+  "how": "head.ref",
+  "source": "https://api.github.com/repos/root-project/root/pulls/24588",
+  "status": "computed"
+ },
  "root.pr.opened_by": {
   "value": "nusense",
   "unit": "",

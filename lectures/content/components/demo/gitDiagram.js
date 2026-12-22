@@ -6,6 +6,8 @@
  *   utcWords('2026-12-11 21:22')     { day: '11 December', time: '21:22' }
  *   fileLines('a\nb\n')              ['a', 'b']  (the lines of a file that ends with a line end)
  *   plural(3, 'commit')              '3 commits'   (the count printed by fmt.js)
+ *   wrapRows('a long line', 62)      the line as rows of at most 62 characters, broken at spaces;
+ *                                    a row after the first is `hang` (2) characters shorter, for its indent
  */
 import { fmt } from './fmt.js'
 
@@ -30,4 +32,20 @@ export function fileLines(text) {
 
 export function plural(n, word, many = `${word}s`) {
   return `${fmt(n)} ${n === 1 ? word : many}`
+}
+
+// A line in rows, so that no part of it is cut: the leading spaces of the line
+// stay on its first row, a space at a break is dropped, and a word longer than
+// a row is broken where the row ends.
+export function wrapRows(text, cols, hang = 2) {
+  const rows = []
+  let row = ''
+  let width = Math.max(1, cols)
+  const next = () => { rows.push(row); width = Math.max(1, cols - hang) }
+  for (const word of String(text ?? '').match(/\s*\S+|\s+$/g) ?? ['']) {
+    if (row && row.length + word.length > width) { next(); row = word.trimStart() } else row += word
+    while (row.length > width) { const rest = row.slice(width); row = row.slice(0, width); next(); row = rest }
+  }
+  rows.push(row)
+  return rows
 }

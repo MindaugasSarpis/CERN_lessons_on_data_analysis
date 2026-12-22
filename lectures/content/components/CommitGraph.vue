@@ -13,8 +13,9 @@
     scene   with stage "together": fork or shared
     src     the data file. fork: { master_from, master_from_utc,
             commits_between_on_master, master_parent_of_squash, squash,
-            squash_parents, branch: [{ id, parents, committer_utc }], fork_branch,
-            pull_request, pr_opened_utc, commits_when_opened, merged_utc }.
+            squash_parents, branch: [{ id, parents, committer_utc }],
+            upstream_repo, base_branch, fork_repo, head_branch, pull_request,
+            pr_opened_utc, commits_when_opened, merged_utc }.
             alone, shared: { commits: [{ id, parents, author, time, reverts }],
             outputs: { log_final, log_graph } }
     syncId  a suffix for a second copy on one slide
@@ -33,10 +34,14 @@
     fork    the lane of master from the commit the branch left it at, over a
             dashed stretch with its count, to the commit master ended on; the
             fork's branch below, its line drawn from its first commit on
-            (no commit, no line). commit: the commits made before the pull
-            request was opened; pull request: its arrow; commit: the rest (a
-            commit with two parents has two lines into it); squash merge: one
-            new dot on master, with no line from the branch.
+            (no commit, no line). The branch is laid out from `parents`: a
+            commit one column right of its parent, commits that share a
+            column spread up and down. commit: the first `commits_when_opened`
+            commits; pull request: its arrow, right of their last column;
+            commit: the rest (a commit with two parents has two lines into
+            it); squash merge: one new dot on master, with no line from the
+            branch. The names of the two repositories and branches are the
+            file's.
   A dot takes the colour of who made it: --c1 the repository's owner or
   master, --c2 a second person or the fork's branch. The newest dot is filled.
   No date with a UTC offset is drawn: days and minutes in words.
@@ -47,7 +52,8 @@
       11 December, 3 commits; #24588 opened 11 December, 21:22 UTC; 138c42e,
       0769ce4 and f8dd03b from 138c42e, 2e0f1ad with two parents, 14 December,
       7 commits; cc20cb7 after 25e9e46, 1 parent, 7 commits → 1 commit,
-      merged 15 December, 10:12 UTC; 54 other commits entered master meanwhile
+      merged 15 December, 10:12 UTC; "54 other commits entered master
+      meanwhile: 53 on the dashed stretch, then 25e9e46"
     alone: aad8806 10:00, f89c96f 10:10, 2e63716 10:20, ad42fb5 10:30,
       007e2ba 10:35 reverts ad42fb5; 5 log lines at the end
     shared: 2bf681e (Tomas, 11:30), 983a52e (Tomas, 11:40), 2e9914a (Smiltė,
@@ -190,14 +196,12 @@ const pic = computed(() => {
 
   // fork: master above, the fork's branch below
   const f = w / 644
+  const lane = 'gd-lane gd-lane-c2'
   const ym = Math.round(h * 0.27)
   const yb = Math.round(h * 0.67)
   const xBase = 50
   const xParent = w - 150
   const xSquash = w - 58
-  const [owner, branch] = d.fork_branch.split(':')
-  out.texts.push({ x: 0, y: ym - 46, anchor: 'start', cls: 'gd-code', parts: [{ t: 'root-project/root ' }, { t: 'master', cls: 'gd-tc1 gd-strong' }] })
-  out.texts.push({ x: 0, y: yb + 84, anchor: 'start', cls: 'gd-code', parts: [{ t: `${owner}/root ` }, { t: branch, cls: 'gd-tc2 gd-strong' }] })
   line([xBase - 34, ym], [xBase - 12, ym], 'gd-lane gd-lane-dashed')
   line([xBase - 12, ym], [xBase + 26, ym], 'gd-lane')
   line([xBase + 26, ym], [xParent - 26, ym], 'gd-lane gd-lane-dashed')
@@ -205,32 +209,52 @@ const pic = computed(() => {
   dot(xBase, ym, d.master_from)
   text(xBase, ym - 16, d.master_from, 'gd-code gd-strong')
   text(xBase + 38, ym - 16, utcWords(d.master_from_utc).day, 'gd-t2', 'start')
+  // the dashed stretch: the commits between the two dots of master, neither of them counted
   text((xBase + xParent) / 2 + 12, ym - 16, plural(d.commits_between_on_master - 1, 'commit'), 'gd-t2')
   dot(xParent, ym, d.master_parent_of_squash)
   text(xParent, ym - 16, d.master_parent_of_squash, 'gd-code')
-  // the branch leaves master at the base
-  const bx = [118, 186, 254, 330, 398, 398, 466].map((v) => v * f)
-  const by = [0, 0, 0, 0, -22, 22, 0].map((v) => yb + v)
-  const pos = Object.fromEntries(d.branch.map((c, i) => [c.id, [bx[i], by[i]]]))
+  // The branch, from its parents: a commit sits one column right of its parent
+  // on the branch (in column 0 when its parent is on master); commits that
+  // share a column are spread up and down, in the order of the file.
+  const on = Object.fromEntries(d.branch.map((c) => [c.id, c]))
+  const colOf = {}
+  const column = (c) => (colOf[c.id] ??= 1 + Math.max(-1, ...c.parents.filter((p) => on[p]).map((p) => column(on[p]))))
+  d.branch.forEach(column)
+  const cols = 1 + Math.max(0, ...Object.values(colOf))
+  // the last column made before the pull request was opened: its arrow stands right of it
+  const colPR = Math.max(0, ...d.branch.filter((c, i) => s.at[i] === 1).map(column))
+  const x0 = 118 * f
+  const gap = 8 * f
+  const dx = Math.min(68 * f, (w - 40 - x0 - gap) / Math.max(1, cols - 1))
+  const SPREAD = 44
+  const pos = Object.fromEntries(d.branch.map((c) => {
+    const n = colOf[c.id]
+    const sharing = d.branch.filter((o) => colOf[o.id] === n)
+    return [c.id, [x0 + n * dx + (n > colPR ? gap : 0), yb + (sharing.indexOf(c) - (sharing.length - 1) / 2) * SPREAD]]
+  }))
+  const low = Math.max(...Object.values(pos).map((p) => p[1]))
+  out.texts.push({ x: 0, y: ym - 46, anchor: 'start', cls: 'gd-code', parts: [{ t: `${d.upstream_repo} ` }, { t: d.base_branch, cls: 'gd-tc1 gd-strong' }] })
+  out.texts.push({ x: 0, y: low + 62, anchor: 'start', cls: 'gd-code', parts: [{ t: `${d.fork_repo} ` }, { t: d.head_branch, cls: 'gd-tc2 gd-strong' }] })
   const shown = d.branch.filter((c, i) => s.at[i] <= k.value)
-  if (shown.length) {                                  // no commit on the branch yet: no line to draw
-    line([xBase, ym], [xBase + 38 * f, yb], 'gd-lane gd-lane-c2')
-    line([xBase + 38 * f, yb], pos[shown[0].id], 'gd-lane gd-lane-c2')
-  }
-  for (const c of shown) for (const p of c.parents) if (pos[p]) line(pos[p], pos[c.id], 'gd-lane gd-lane-c2')
+  // the branch leaves master at the base: no commit on it yet, no line to draw
+  const first = shown.filter((c) => !c.parents.some((p) => on[p]))
+  if (first.length) line([xBase, ym], [xBase + 38 * f, yb], lane)
+  for (const c of first) line([xBase + 38 * f, yb], pos[c.id], lane)
+  for (const c of shown) for (const p of c.parents) if (pos[p]) line(pos[p], pos[c.id], lane)
   shown.forEach((c, i) => {
     const [x, y] = pos[c.id]
     dot(x, y, c.id, { c2: true, solid: i === shown.length - 1 && k.value < 4 })
     text(x, y < yb ? y - 16 : y + 26, c.id, 'gd-code gd-t2')
   })
   const groups = [d.branch.filter((c, i) => s.at[i] === 1), d.branch.filter((c, i) => s.at[i] === 3)]
-  groups.forEach((g, n) => {
+  groups.forEach((g) => {
     if (!g.length || !shown.includes(g[0])) return
     const xs = g.map((c) => pos[c.id][0])
-    text((Math.min(...xs) + Math.max(...xs)) / 2, yb + (n ? 66 : 46), utcWords(g[0].committer_utc).day, 'gd-t2')
+    const under = Math.max(...g.map((c) => pos[c.id][1]))
+    text((Math.min(...xs) + Math.max(...xs)) / 2, under + 46, utcWords(g[0].committer_utc).day, 'gd-t2')
   })
   if (k.value >= 2) {                                  // the pull request: from the branch into master
-    const x = 292 * f
+    const x = x0 + (colPR + 0.5) * dx + gap / 2
     out.lines.push({ x1: x, y1: yb - 10, x2: x, y2: ym + 12, cls: 'gd-arrow' })
     out.paths.push({ d: arrowHead(x, yb - 10, x, ym + 12), cls: 'gd-arrow gd-arrow-head' })
     const mid = (ym + yb) / 2
@@ -275,7 +299,8 @@ const rows = computed(() => {
     if (k.value >= 4) {
       out.push({ stacked: 'squash merge', value: `${plural(n, 'commit')} → ${plural(1, 'commit')}` })
       out.push({ label: `parents of ${d.squash}`, value: fmt(d.squash_parents) })
-      out.push({ note: `${plural(d.commits_between_on_master, 'other commit')} entered master meanwhile` })
+      // the same count as the graph: its dashed stretch, and the dot the squash merge follows
+      out.push({ note: `${plural(d.commits_between_on_master, 'other commit')} entered ${d.base_branch} meanwhile: ${fmt(d.commits_between_on_master - 1)} on the dashed stretch, then ${d.master_parent_of_squash}` })
     }
     return out
   }

@@ -510,7 +510,7 @@ class: demo
 
 <!--
 **Do:** June `426,90`: the file's checksum `6c0d1c06…` becomes `55d0bb81…`, the commit id `d5e09d096e…`, 36 of 40 digits differ; the script still prints `12 424.6`, the table still has 194 bytes. Back to `426,91`: `f89c96fc03…` again, 0 of 40. "who, when" (Tomas, 10:11): `64fb60e3…`, 38 of 40; with "why" ("update"): `3c2b5f11…`, 37. June `429,61`, the value Tomas sent back: file `28bc8988…`, the script prints `12 424.83`. Then reset.
-**Say:** one digit of one month, and the file's checksum and the commit's id are other numbers; the old value gives the old id back. The same commit has the same id on every copy of the repository; the room's ids on the last slide differ because the name and the minute differ.
+**Say:** one digit of one month, and the file's checksum and the commit's id are other numbers; the old value gives the old id back. The same commit has the same id on every copy of the repository; the room's ids on the slide before differ because the name and the minute differ.
 **If asked:** Git puts a short header before the bytes, `blob 194` and a zero byte; For the Curious hashes one by hand.
 (~3.5 min)
 -->
@@ -836,7 +836,7 @@ class: demo
 <DiffHunks mode="stat" src="p5_agent_diff" guard="data/raw" class="fig-fill mt-sm" />
 
 <!--
-**Do:** open `README.md` (asked for, +11 −2: six changed lines, 7 more), then `scripts/mean_co2.py` (not asked for, +12 −7: it now reads `data/clean`; 13 more), then "new files": `data/clean/co2_2024.csv`, 13 lines, and `scripts/clean_co2.py`, 37 lines. Git's summary: `2 files changed, 23 insertions(+), 9 deletions(-)`; the status lists four entries. Readout: changed, not asked for 1; new 2; under `data/raw` 0. Sessions 1 and 2 only if asked.
+**Do:** open `README.md` (asked for, +11 −2: the first 4 of its 13 changed lines, each whole; the line of the raw file came back with "(as received, not edited)" at its end), then `scripts/mean_co2.py` (not asked for, +12 −7: the first 8 of 19; it now reads `data/clean`), then "new files": `data/clean/co2_2024.csv`, 13 lines, and `scripts/clean_co2.py`, 37 lines. Git's summary: `2 files changed, 23 insertions(+), 9 deletions(-)`; the status lists four entries. Readout: changed, not asked for 1; new 2; under `data/raw` 0. Sessions 1 and 2 only if asked.
 **Say:** `git status --short` is the complete list; `git diff --stat` counts lines only in files Git already has. Nothing under `data/raw`: in all three sessions the raw table stayed as it was.
 (~3 min)
 -->
@@ -1288,7 +1288,7 @@ class: demo
 <CommitGraph stage="together" scene="fork" src="p5_root_pr_graph" class="fig-fill mt-sm" />
 
 <!--
-**Do:** four presses: "commit" (three dots, 11 December), "pull request" (the arrow "#24588", opened 11 December, 21:22 UTC), "commit" (four more, 14 December), "squash merge": one dot `cc20cb7` on `master` after `25e9e46`, "1 parent", "7 commits → 1 commit", merged 15 December, 10:12 UTC; "54 other commits entered `master` meanwhile" (the dashed stretch of 53, and `25e9e46`).
+**Do:** four presses: "commit" (three dots, 11 December), "pull request" (the arrow "#24588", opened 11 December, 21:22 UTC), "commit" (four more, 14 December), "squash merge": one dot `cc20cb7` on `master` after `25e9e46`, "1 parent", "7 commits → 1 commit", merged 15 December, 10:12 UTC; "54 other commits entered master meanwhile: 53 on the dashed stretch, then `25e9e46`".
 **Say:** the merge `027d3e9` of Smiltė and Tomas has two parents, hers and his; the squash merge has one.
 **If asked:** the last dot of the branch has two lines into it: "spline long line" was corrected to "split long line" after it had been pushed, and the two copies were joined by a merge; all three commits hold the same files.
 (~4 min)
