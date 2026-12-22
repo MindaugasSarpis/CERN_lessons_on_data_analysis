@@ -547,13 +547,9 @@ hideInToc: true
 
 # Count the Lines and **Bytes**: `wc`
 
-<div class="card card-primary pad-compact mt-sm">
+<div class="note-text">Line 1: 86 characters and the byte <code>0A</code>, 87 bytes.</div>
 
-Line 1: 86 characters and the byte `0A`, 87 bytes.
-
-</div>
-
-<div v-click class="card card-primary pad-compact mt-sm">
+<div v-click="1" class="card card-primary pad-compact mt-sm">
 
 ## 💻 **zsh · Git Bash**
 
@@ -566,23 +562,23 @@ $ wc -c data/raw/jul95.log
 
 </div>
 
-<div v-click class="card card-primary pad-compact mt-sm">
+<div v-click="2" class="card card-primary pad-compact mt-sm">
 
 ```text
 $ wc -l data/raw/jul95.log
 1891714 data/raw/jul95.log
 ```
 
-<FormulaSteps steps="
-  \frac{205\,242\,368 \text{ bytes}}{1\,891\,714 \text{ lines}}
-  = 108.5 \text{ bytes a line}
+<FormulaSteps at="3" steps="
+  \frac{205\,242\,368 \; \text{bytes}}{1\,891\,714 \; \text{lines}}
+  = 108.5 \; \text{bytes a line}
 " />
 
 </div>
 
 <!--
-**Ask:** how many lines, before the second click?
-**Say:** fewer than predicted, so a line is longer than line 1 on average: 108.5 bytes.
+**Ask:** how many lines, before the second click? Before the third: how many bytes a line, more than 87 or fewer?
+**Say:** fewer lines than predicted, so a line is longer than line 1 on average: 108.5 bytes.
 **If asked:** macOS pads the number with spaces.
 (~3 min)
 -->
@@ -811,8 +807,8 @@ $ shasum -a 256 data/raw/jul95.log
 </div>
 
 <FormulaSteps class="mt-md" steps="
-  64 \text{ digits} \times 4 \text{ bits}
-  = 256 \text{ bits}
+  64 \; \text{digits} \times 4 \; \text{bits}
+  = 256 \; \text{bits}
 " />
 
 <div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes; one byte changed, or two swapped, gives other digits.</div>
@@ -889,7 +885,7 @@ $ grep -c '13/Jul/1995:09' data/raw/jul95.log
 hideInToc: true
 ---
 
-# The Machine's One-Liner beside the Count by **Hand**
+# The Machine's Answer beside the Count by **Hand**
 
 <MachineCheck
   asked="Which hour had the most requests? Give me one command for the terminal. (Lines 1 and 2 of the log in the prompt.)"
@@ -897,18 +893,13 @@ hideInToc: true
   date="21 December 2026"
   ran="yes, in all five"
   hand="13/Jul/1995:09, one hour of one day, as written: 14 926, with grep -c"
-  machine="13 July, 09:00–10:00: 14 926, in all five; all five named the other reading, four with hour 14 of every day: 122 479"
+  machine="13 July, 09:00–10:00: 14 926, in all five"
 />
 
-```text
-$ awk '{print substr($4,2,14)}' NASA_access_log_Jul95 | sort | uniq -c | sort -rn | head -1
-  14926 13/Jul/1995:09
-```
-
 <!--
-**Say:** the question as a student types it, with two lines of the log and the packed file, in five new chats. All five ran code and gave the same hour as the hand count; all five also named the other reading, the hour of the day summed over the month, and four gave its count. The line shown is one of the five.
-**Ask:** which hour does each number name?
-(~3 min)
+**Say:** the question as a student types it, with two lines of the log and the packed file, in five new chats. All five ran code and gave the same hour as the hand count. `grep -c` counted the one hour it was told; the machine compared every hour.
+**Ask:** what must be counted by hand to say that no other hour had more?
+(~2 min)
 -->
 
 ---
@@ -1036,7 +1027,7 @@ hideInToc: true
 
 <FormulaSteps steps="
   8 + 9 + 7
-  = 24 \text{ slips read}
+  = 24 \; \text{slips read}
 " />
 
 </div>
@@ -1046,6 +1037,63 @@ hideInToc: true
 <!--
 **Say:** the counts add up to the slips read. That sum is the check of a tally.
 (~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# `LC_ALL=C`: `sort` by the Number of Each **Byte**
+
+<div class="grid-2 gap-md mt-sm">
+
+<div class="card card-primary pad-compact">
+
+## **Linux, set to US English**
+
+```text
+$ printf 'b\nA\na\nB\n' | sort
+a
+A
+b
+B
+```
+
+</div>
+
+<div v-click="2" class="card card-primary pad-compact">
+
+## **The same, set to `C`**
+
+```text
+$ export LC_ALL=C
+$ printf 'b\nA\na\nB\n' | sort
+A
+B
+a
+b
+```
+
+</div>
+
+</div>
+
+<div v-click="1" class="card card-primary pad-compact table-compact mt-md">
+
+| Character | `A` | `B` | `a` | `b` |
+|--|--|--|--|--|
+| Number of its byte | 65 | 66 | 97 | 98 |
+
+</div>
+
+<div class="note-text mt-md"><code>LC_ALL</code> names the language whose order <code>sort</code> follows; <code>C</code>: no language, the bytes by their numbers.</div>
+
+<!--
+**Do:** type `export LC_ALL=C` in the terminal now: it holds until the window is closed.
+**Ask:** with the table on the screen, before the second click: the four letters sorted by their numbers, in which order?
+**Say:** `printf` prints the text, `\n` is a line end. A dictionary puts `a` beside `A`; the numbers put every capital letter first. The same command on two computers can give two orders; with `C` it gives one. In the log's list of pages `/images/ksclogosmall.gif` comes before `/images/KSC-logosmall.gif` in US English and after it in `C`.
+**If asked:** both orders were recorded on Linux. The tally of the hours is the same in both; `C` makes it about three times faster. 8 lines of the log hold bytes above 127; under `C` they too are sorted by their numbers.
+(~1.5 min)
 -->
 
 ---
@@ -1060,9 +1108,6 @@ class: live
 ## 💻 **zsh · Git Bash**
 
 ````md magic-move
-```text
-$ export LC_ALL=C      # compare bytes, the same on every system
-```
 ```text
 $ cut -d' ' -f4 data/raw/jul95.log | head -n 2
 [01/Jul/1995:00:00:01
@@ -1103,10 +1148,10 @@ $ cut -d' ' -f4 data/raw/jul95.log | cut -d: -f2 | sort | uniq -c | sort -n | ta
 <!--
 **Live:** `↑` and one stage more each time.
 **Do:** on the figure, count the colons to field 2.
-**Ask:** before the fifth step: how many rows?
+**Ask:** before the fourth step: how many rows?
 **Say:** the sort pushed the odd line to the end; a sorted column shows its ends first, and a wrong value usually sits at an end. Over the month the busiest hour of the day is 14:00–15:00, 122 479 requests in 28 days: not yet one hour of one day. A plain `sort` compares text, character by character: as text, `99981` comes after `999424`.
 **If asked:** `cut -d: -f2` on the whole line gives 29 rows: 40 lines, from 4 hosts, have a colon in the host name. A plain `sort` gives the same three lines here, because `uniq -c` pads its counts to one width.
-(~5 min)
+(~4.5 min)
 -->
 
 ---
@@ -1135,8 +1180,8 @@ hideInToc: true
 
 <FormulaSteps class="mt-md" steps="
   62\,450 + 53\,066 + \text{…} + 69\,362
-  = 1\,891\,714 \text{ requests}
-  1\,891\,714 + 1 \text{ piece} = 1\,891\,715 \text{ lines read}
+  = 1\,891\,714 \; \text{requests}
+  1\,891\,714 + 1 \; \text{piece} = 1\,891\,715 \; \text{lines read}
 " />
 
 <div class="card card-primary pad-compact mt-md">
@@ -1172,7 +1217,7 @@ hideInToc: true
 ## 💻 **zsh · Git Bash**
 
 ```text
-$ cut -d' ' -f4 data/raw/jul95.log | cut -c2-15 | sort | uniq -c | wc -l
+$ ... | cut -c2-15 | sort | uniq -c | wc -l
 663
 $ ... | uniq -c | sort -n | tail -n 3
   10214 13/Jul/1995:10
@@ -1184,7 +1229,7 @@ $ ... | uniq -c | sort -n | tail -n 3
 
 <FormulaSteps steps="
   27 \times 24 + 14
-  = 662 \text{ hours}
+  = 662 \; \text{hours}
 " />
 
 </div>
@@ -1241,6 +1286,93 @@ hideInToc: true
 hideInToc: true
 ---
 
+# `awk`: the Fields of a Line, Counted from Both **Ends**
+
+<div class="card card-primary pad-compact mt-sm">
+
+## 💻 **zsh · Git Bash**
+
+````md magic-move
+```text
+$ head -n 1 data/raw/jul95.log | awk '{print $1}'         # for each line, print field 1
+199.72.81.55
+```
+```text
+$ head -n 1 data/raw/jul95.log | awk '{print NF}'         # print the number of fields
+10
+```
+```text
+$ head -n 1 data/raw/jul95.log | awk '{print $NF}'        # print the last field
+6245
+```
+```text
+$ head -n 1 data/raw/jul95.log | awk '{print $(NF-1)}'    # print the field before the last
+200
+```
+```text
+$ head -n 1421675 data/raw/jul95.log | tail -n 1 | awk '{print $(NF-1)}'
+400
+$ head -n 1421675 data/raw/jul95.log | tail -n 1 | cut -d' ' -f9   # prints an empty line
+
+```
+````
+
+</div>
+
+<img class="fig mt-sm" src="/figures/viz_p03_awk_fields.svg">
+
+<div class="note-text mt-sm"><code>awk</code> splits every line at its spaces and does what stands between <code>{ }</code>.</div>
+
+<!--
+**Ask:** before each click, read the answer off the figure: `NF`? `$NF`? `$(NF-1)`?
+**Say:** `NF` is a number, 10; `$NF` is then `$10`, the text of field 10; `$(NF-1)` is `$9`. Last click, line 1 421 675: the request has no `GET` and no `HTTP/1.0`, so the status is field 7 and field 9 does not exist. Counted from the end, it is `$(NF-1)` on both.
+**If asked:** a request has 8 to 56 fields, because a path may hold spaces.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Machine's Line, Stage by **Stage**
+
+```text
+$ awk '{print substr($4,2,14)}' NASA_access_log_Jul95 | sort | uniq -c | sort -rn | head -1
+  14926 13/Jul/1995:09
+```
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| The machine | What it does | By hand |
+|--|--|--|
+| `awk '{print substr($4,2,14)}'` | 14 characters of field 4, from the 2nd | `cut -d' ' -f4`, `cut -c2-15` |
+| `sort`, `uniq -c` | the tally | `sort`, `uniq -c` |
+| `sort -rn` | by the count, the largest first | `sort -n` |
+| `head -1` | the first line | `tail -n 1` |
+
+</div>
+
+<div v-click class="card card-primary pad-compact mt-md">
+
+```text
+$ head -n 1 data/raw/jul95.log | awk '{print substr($4,2,14)}'
+01/Jul/1995:00
+$ head -n 1 data/raw/jul95.log | cut -d' ' -f4 | cut -c2-15
+01/Jul/1995:00
+```
+
+</div>
+
+<!--
+**Say:** the line of one of the five answers. `$4` is `[01/Jul/1995:00:00:01`; `substr` takes a piece of a text: from character 2, 14 characters. `-r` turns the order round.
+**Ask:** before the click: characters 2 to 15 are how many?
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
 # The Check: Rows, Lines Read, the **Clock**
 
 <MachineCheck part="check" check="The machine's line passes all four checks. Two of the five answers said every line has a time; tail -n 1 shows one that has none.">
@@ -1254,13 +1386,12 @@ hideInToc: true
 
 </MachineCheck>
 
-<div class="note-text mt-sm">At CERN every selection is written in the analysis note: which lines were read, which were left out.</div>
+<div class="note-text mt-sm">All five also named another reading, the hour of the day; four gave its count, 122 479 at 14:00.</div>
 
 <!--
-**Do:** read the machine's line stage by stage with the room: `awk` keeps characters 2 to 15 of field 4, as `cut -c2-15` does; then `sort`, `uniq -c`, `sort -rn`, `head -1`.
-**Say:** the prompt did not say which hour was meant, on which clock, or what to do with a line that is no line. All five answered one hour of the month and named the other reading; the piece `alyssa.p` was named in two of five answers.
+**Say:** the prompt did not say which hour was meant, on which clock, or what to do with a line that is no line. All five answered one hour of the month and named the other reading; the piece `alyssa.p` was named in two of five answers. `awk` finds no field 4 in the piece and prints an empty key, `cut` passes the piece on: one row in both. At CERN every selection is written in the analysis note: which lines were read, which were left out.
 **Ask:** which question did the line answer, the hour of the day or one hour of the month?
-(~4 min)
+(~3 min)
 -->
 
 ---
@@ -1273,29 +1404,39 @@ hideInToc: true
 
 ## 💻 **zsh · Git Bash**
 
+````md magic-move
 ```text
-$ awk '$NF == "-"' data/raw/jul95.log | wc -l
-19726
 $ awk '$(NF-1) == 404' data/raw/jul95.log | wc -l
 10845
+$ grep -c '" 404 ' data/raw/jul95.log
+10845
 ```
+```text
+$ awk '$(NF-1) == 404' data/raw/jul95.log | wc -l
+10845
+$ grep -c '" 404 ' data/raw/jul95.log
+10845
+$ awk '$NF == "-"' data/raw/jul95.log | wc -l
+19726
+```
+````
 
 </div>
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| `$1` | `NF` | `$NF` | `==` | `{print $NF}` |
-|--|--|--|--|--|
-| field 1 | the number of fields | the last field | equal | print that field, not the line |
+| Test | Keeps the lines |
+|--|--|
+| `$(NF-1) == 404` | whose status is 404 |
+| `$NF == "-"` | whose size is `-`: not known |
 
 </div>
 
-<div class="note-text mt-md">A request may hold spaces, so the status and the size are counted from the end of the line.</div>
+<div class="note-text mt-md"><code>==</code>: is equal to. A test with no <code>{ }</code> after it passes the whole line on.</div>
 
 <!--
-**Say:** `awk` runs a small test on every line and passes on the lines for which it holds. 10 845 agrees with `grep -c '" 404 '`.
-**If asked:** `awk` finds 8 to 56 fields on a request.
-(~2 min)
+**Say:** `awk` runs the test on every line and passes on the lines for which it holds. Two ways of counting the status 404 agree: 10 845. Text in a test stands in double quotes, a number without.
+(~1.5 min)
 -->
 
 ---
@@ -1304,7 +1445,7 @@ hideInToc: true
 
 # The Share of Requests with an Unknown **Size**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-sm mt-sm" style="grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr)">
 
 <FormulaSteps steps="
   \text{share} = \frac{\text{part}}{\text{whole}}
@@ -1322,7 +1463,7 @@ hideInToc: true
 
 ```text
 $ awk '$NF != "-"' data/raw/jul95.log | wc -l
-1871989          # 1 871 988 requests and the piece
+1871989    # the piece is one of them
 ```
 
 </div>
@@ -1336,11 +1477,63 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
 
 </div>
 
-<div class="note-text mt-sm">A sum of the sizes counts each <code>-</code> as 0: mean reply 20 456 bytes; over the requests with a size, 20 671.</div>
+<div class="note-text mt-sm"><code>!=</code>: is not equal to. The requests kept and the requests dropped add up to all of them.</div>
 
 <!--
-**Say:** share = part ÷ whole, written with the bar; 2 of 11 is the twelve lines of the demo. Kept and dropped together are the requests, and the piece is in neither. Two means from one column, by what was done with the mark. Counting and filtering is what these programs are for; arithmetic over a column wants a programming language.
-**If asked:** the sum is 38 695 973 491 bytes; the `awk` line that adds it is in For the Curious.
+**Say:** share = part ÷ whole, written with the bar; 2 of 11 is the twelve lines of the demo. Kept and dropped together are the requests, and the piece is in neither.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Which Requests Have No **Size**
+
+<div class="card card-primary pad-compact mt-sm">
+
+```text
+$ awk '$NF == "-" {print $(NF-1)}' data/raw/jul95.log | sort | uniq -c | sort -n
+```
+
+</div>
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+```text
+      5 400
+     14 501
+     54 403
+     83 200
+   8726 302
+  10844 404
+```
+
+</div>
+
+<div v-click class="card card-primary pad-compact table-compact">
+
+| Status | No size | All requests |
+|--|--|--|
+| 400, 501, 403 | 73 | 73 |
+| 200 sent | 83 | 1 701 534 |
+| 302 sent elsewhere | 8726 | 46 573 |
+| 404 no such page | 10 844 | 10 845 |
+
+</div>
+
+</div>
+
+<div v-click class="note-text mt-md">404 and 302: 99.2% of the 19 726 with no size.</div>
+
+<div v-click class="note-text mt-sm">Bytes per request, <code>-</code> as 0: 20 456; per reply with a size: 20 671.</div>
+
+<!--
+**Ask:** before the tally: which status will have the most?
+**Say:** a test and a print together: for the lines that pass, print the status. The six counts add up to 19 726. 19 570 of them are 404 or 302: the page asked for was not sent. The unknown sizes are not spread evenly: leaving them out leaves out nearly every 404 and a fifth of the 302s, and only 83 of the 1.7 million pages sent. Two means from one column: the first counts a page not sent as 0 bytes, the second is the size of a reply that has one. Say which. Arithmetic over a column wants a programming language.
+**If asked:** the sum is 38 695 973 491 bytes; the `awk` line that adds it is in For the Curious. The 132 627 replies 304 are written with size 0, not `-`; over the replies 200 with a size the mean is 22 741.
 (~2 min)
 -->
 
@@ -1383,6 +1576,20 @@ mkdir -p data/raw results
 export LC_ALL=C
 mkdir -p data/raw results
 curl -fsS -o data/raw/jul95.log.gz https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz
+```
+```bash
+#!/usr/bin/env bash
+export LC_ALL=C
+mkdir -p data/raw results
+curl -fsS -o data/raw/jul95.log.gz https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz
+shasum -a 256 -c jul95.sha256
+```
+```bash
+#!/usr/bin/env bash
+export LC_ALL=C
+mkdir -p data/raw results
+curl -fsS -o data/raw/jul95.log.gz https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz
+shasum -a 256 -c jul95.sha256
 gzip -dc data/raw/jul95.log.gz > data/raw/jul95.log
 ```
 ```bash
@@ -1390,8 +1597,10 @@ gzip -dc data/raw/jul95.log.gz > data/raw/jul95.log
 export LC_ALL=C
 mkdir -p data/raw results
 curl -fsS -o data/raw/jul95.log.gz https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz
+shasum -a 256 -c jul95.sha256
 gzip -dc data/raw/jul95.log.gz > data/raw/jul95.log
-cut -d' ' -f4 data/raw/jul95.log | cut -c2-15 | sort | uniq -c | sort -n > results/per_hour.txt
+cut -d' ' -f4 data/raw/jul95.log | cut -c2-15 | sort | uniq -c |
+  sort -n > results/per_hour.txt
 tail -n 1 results/per_hour.txt
 ```
 ````
@@ -1403,20 +1612,8 @@ tail -n 1 results/per_hour.txt
 ```text
 $ rm -r data results
 $ bash rebuild.sh
+data/raw/jul95.log.gz: OK
   14926 13/Jul/1995:09
-```
-
-</div>
-
-<div v-click class="card card-primary pad-compact mt-sm">
-
-```text
-$ shasum -a 256 results/per_hour.txt
-11f0a718…22a00b1e  results/per_hour.txt
-$ bash rebuild.sh
-  14926 13/Jul/1995:09
-$ shasum -a 256 results/per_hour.txt
-11f0a718…22a00b1e  results/per_hour.txt
 ```
 
 </div>
@@ -1424,9 +1621,47 @@ $ shasum -a 256 results/per_hour.txt
 <!--
 **Live:** the script in the editor, then the lines in the terminal.
 **Ask:** after `rm -r`, what will the last line print?
-**Say:** line 1 names the program that runs the file. The rest are the lines of today, in order, pasted and not retyped: from the address to the number. Two runs from the address: the same number, and the same checksum of `results/per_hour.txt`. Step 8 of the eight.
-**If asked:** `chmod +x rebuild.sh` lets it run as `./rebuild.sh`; macOS pads the counts of `uniq -c` with fewer spaces, so across systems compare the line, not the checksum.
-(~4.5 min)
+**Say:** line 1 names the program that runs the file. The rest are the lines of today, in order, pasted and not retyped: from the address to the number. The `shasum` line compares the file that came with the checksum kept from the first download, before anything is counted. A line that ends in `|` goes on in the next one. Step 8 of the eight.
+**If asked:** `chmod +x rebuild.sh` lets it run as `./rebuild.sh`.
+(~3.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Checksum of the Result after a Second **Run**
+
+<div class="card card-primary pad-compact mt-sm">
+
+## 💻 **zsh · Git Bash**
+
+````md magic-move
+```text
+$ shasum -a 256 results/per_hour.txt
+11f0a718…22a00b1e  results/per_hour.txt
+$ bash rebuild.sh | tail -n 1
+  14926 13/Jul/1995:09
+```
+```text
+$ shasum -a 256 results/per_hour.txt
+11f0a718…22a00b1e  results/per_hour.txt
+$ bash rebuild.sh | tail -n 1
+  14926 13/Jul/1995:09
+$ shasum -a 256 results/per_hour.txt
+11f0a718…22a00b1e  results/per_hour.txt
+```
+````
+
+</div>
+
+<div v-click="1" class="note-text mt-md">The same digits: the second run wrote the same 15 242 bytes.</div>
+
+<!--
+**Ask:** before the click: the checksum of the new file, the same digits?
+**Say:** two runs from the address give the same number and the same file: one line of the tally changed would give other digits.
+**If asked:** macOS pads the counts of `uniq -c` with fewer spaces, so across systems compare the line, not the checksum.
+(~1 min)
 -->
 
 ---
@@ -1492,6 +1727,7 @@ hideInToc: true
 ```text
 $ bash rebuild.sh            # the address with Jul96
 curl: (22) The requested URL returned error: 404
+data/raw/jul95.log.gz: OK
   14926 13/Jul/1995:09
 $ echo $?
 0
@@ -1510,9 +1746,46 @@ $ echo $?
 
 <!--
 **Ask:** before step 1: `curl` fails; what will the script print?
-**Say:** the count came from the old file: a result that looks right and was not made by this run.
+**Say:** the count came from the old file: a result that looks right and was not made by this run. The checksum line says OK, because the old file is the July file.
 **If asked:** the exit status of a pipe is that of its last program, so `set -e` does not see a failure in the middle of one; `set -o pipefail` makes the pipe's status that of the last stage that failed.
 (~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Checksum Line Stops at the Wrong **File**
+
+<div class="card card-primary pad-compact mt-sm">
+
+## 💻 **zsh · Git Bash**
+
+````md magic-move
+```text
+$ bash rebuild.sh            # set -e, Aug95, no shasum line
+   6321 31/Aug/1995:11
+$ echo $?
+0
+```
+```text
+$ bash rebuild.sh            # set -e, Aug95, with the shasum line
+data/raw/jul95.log.gz: FAILED
+shasum: WARNING: 1 computed checksum did NOT match
+$ echo $?
+1
+```
+````
+
+</div>
+
+<div class="note-text mt-md"><code>set -e</code> stops at a program that failed. <code>shasum -c</code> fails when the file is whole but not the one meant.</div>
+
+<!--
+**Ask:** before step 1: `set -e` is in the script and August's log is at that address; what will it print?
+**Say:** without the checksum line every program succeeds, the exit status is 0, and the number is the busiest hour of another month, in a file named `jul95`. The checksum line turns a wrong file into a failure, and `set -e` stops there: no count is printed.
+**If asked:** after such a run `data/raw/jul95.log.gz` holds August's log; with the address put right, one more run brings July back.
+(~1.5 min)
 -->
 
 ---
@@ -1578,6 +1851,7 @@ hideInToc: true
 
 ```text
 $ bash rebuild.sh
+data/raw/jul95.log.gz: OK
   14926 13/Jul/1995:09
 $ tail -n 3 results/per_hour.txt
   10214 13/Jul/1995:10
@@ -1606,8 +1880,8 @@ hideInToc: true
 |--|--|
 | Shell | say what the shell does with a typed line, and name a file by an absolute or a relative path |
 | Filter | read a file's two ends, count its lines and bytes, check a copy by its checksum, count the lines that hold a text |
-| Tally | count the lines of a file by a key, one stage at a time, and check that the counts add up to the lines read |
-| Repeatable | write the steps as a script, read its exit status, and make the count again with one command |
+| Tally | count the lines of a file by a key, check that the counts add up to the lines read, and keep the lines whose field has a given value |
+| Repeatable | write the steps as a script that stops at a failure or a wrong file, read its exit status, and make the count again with one command |
 
 </div>
 

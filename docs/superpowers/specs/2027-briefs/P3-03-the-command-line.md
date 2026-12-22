@@ -179,7 +179,7 @@ Every number the slides, demos and notes show:
 | Status | 200: 1 701 534 · 304: 132 627 · 302: 46 573 · 404: 10 845 · 500: 62 · 403: 54 · 501: 14 · 400: 5; sum 1 891 714 | (c) |
 | `-` for the bytes | 19 726 requests (404: 10 844 · 302: 8726 · 200: 83 · 403: 54 · 501: 14 · 400: 5); 19 726 ÷ 1 891 714 = 0.0104 = 1.04%; among the twelve lines of `GrepLines`: 2 of 11 requests, 0.18 | (c) |
 | `awk '$NF != "-"' \| wc -l` | 1 871 989 (1 871 988 requests with a size, and the piece); 19 726 + 1 871 988 = 1 891 714 | (c) |
-| Sum of the last field (`awk`) | 38 695 973 491 bytes; ÷ 1 891 714 = 20 455; ÷ 1 871 988 = 20 671 | (c) |
+| Sum of the last field (`awk`) | 38 695 973 491 bytes; ÷ 1 891 714 = 20 456; ÷ 1 871 988 = 20 671 | (c) |
 | The last field, sorted | as text, `sort \| tail -n 3`: `999424`, `99981`, `alyssa.p`; as numbers, `sort -n \| tail -n 1`: `6823936` (6 823 936 bytes, the largest reply); `sort -n \| head -n 1`: `-` | (c), GNU `sort`; macOS and Git Bash *at build* |
 | `grep -c` | `13/Jul/1995:09` 14 926 · `404` 16 045 · `" 404 ` 10 845 · `-v GET` 4069 (HEAD 3952, POST 111, 5 with no method, the piece) · `31/Jul/1995` 0, exit status 1 | (c) |
 | Lines with a byte above 127; requests with no method (all status 400) | 8; 5 | (c) |
@@ -802,7 +802,7 @@ a Condition: awk", adapted · 2 min
   `1871989`, with the comment `# 1 871 988 requests and the piece`;
   `FormulaSteps`: `19\,726 + 1\,871\,988` → `= 1\,891\,714`.
 - `note-text`: "A sum of the sizes counts each `-` as 0: mean reply
-  20 455 bytes; over the requests with a size, 20 671."
+  20 456 bytes; over the requests with a size, 20 671."
 - Note: **Say:** share = part ÷ whole, written with the bar. A filter's
   share is written beside its result; kept and dropped together are the
   requests, and the piece is in neither. Two means from one column, by what was done with the mark. Counting and
@@ -1176,7 +1176,7 @@ Opened by `layout: section`, `# For the **Curious**`.
    from the main path of the first draft. `awk '{s += $NF} END {print s}'
    data/raw/jul95.log` → `38695973491` (how macOS's `awk` prints it, *at
    build*). Table: bytes sent 38 695 973 491 · ÷ 1 891 714 requests =
-   20 455 · ÷ 1 871 988 requests with a size = 20 671 **(c)**. `note-text`:
+   20 456 · ÷ 1 871 988 requests with a size = 20 671 **(c)**. `note-text`:
    "`s += $NF` adds the last field to `s` on every line; `END` runs once,
    after the last line. Text that is no number is added as 0."
 3. `` # The Tally in One **Pass**: `awk` with a Table of Counts `` · NEW.
@@ -1765,3 +1765,31 @@ Old slide numbers (the critics' revision) → present ones: 1–13 → 1–13 ·
 · 39 → an `**Ask:**` on 38 · 40 → 39 · 41 → the last step of 37 · 42–44
 → 40–42 · 46 → 43 · 47 → 44 · 48 → For the Curious 8 · 49 → 45 · 50–58
 → 46–54.
+
+## 11. Changes after the course review, 22 Dec 2026
+
+The deck now differs from section 2 in these places (review items 3.1 to
+3.4 and error 24 of `2026-12-22-course-2027-review.md`). Slide numbers are
+the deck's present ones; the main path has 60 slides, 125 min.
+
+- **31** shows the answers only (14 926 in all five); the machine's command
+  line and 122 479 wait for 45 and 46, when every program in them is known.
+- **37, new:** `` `LC_ALL=C`: `sort` by the Number of Each **Byte** ``. Four
+  letters: `a A b B` under US English, `A B a b` under `C` (GNU `sort` on
+  Linux; macOS and Git Bash to record). `export LC_ALL=C` is typed here
+  and no longer opens the live slide (decision 12: still typed once).
+- **44, new:** `awk`'s `$1`, `NF`, `$NF`, `$(NF-1)`, one a click, on line 1
+  and on line 1 421 675 (8 fields), with the figure `viz_p03_awk_fields`.
+- **45, new:** the machine's line stage by stage, beside the hand's.
+- **46:** the check, after `awk` (was 43, before it).
+- **47:** the two tests only; **48:** the share only.
+- **49, new:** which requests have no size, by status, and the two means.
+- **51:** `shasum -a 256 -c jul95.sha256` after the `curl` line; the outputs
+  of 51, 55 and 59 carry its OK line. **52** is the second click of 51 on
+  its own slide: with the whole script shown, the three cards left the frame.
+  The tally's line, 95 characters, is broken after a `|`.
+- **56, new:** `Aug95` in the address: without the checksum line August's
+  busiest hour, 6321 on 31 August at 11:00, exit status 0; with it, FAILED
+  and 1.
+- Seminar 3 keeps the checksum in `jul95.sha256` (its section 6) and checks
+  it in `rebuild.sh` (its section 9).

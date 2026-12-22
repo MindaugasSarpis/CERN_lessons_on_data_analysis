@@ -230,6 +230,24 @@ def check_cd_messages() -> dict:
     return ran
 
 
+# ---------------------------------------------------------------- the order of sort under two languages
+SORT_ORDERS = {"en_US.UTF-8": ["a", "A", "b", "B"], "C": ["A", "B", "a", "b"]}
+
+
+def check_sort_orders() -> list[str]:
+    """Sort four letters under each locale that is installed; an order that differs from the record stops the script."""
+    have = subprocess.run(["locale", "-a"], capture_output=True, text=True).stdout.lower().replace("utf-8", "utf8").split()
+    ran = []
+    for loc, want in SORT_ORDERS.items():
+        if loc.lower().replace("utf-8", "utf8") not in have:
+            continue
+        got = subprocess.run(["sort"], input="b\nA\na\nB\n", capture_output=True, text=True, env={"PATH": os.environ.get("PATH", ""), "LC_ALL": loc}).stdout.split()
+        if got != want:
+            raise SystemExit(f"sort under {loc}: {got}, recorded {want}")
+        ran.append(loc)
+    return ran
+
+
 # ---------------------------------------------------------------- main
 def main() -> int:
     gz = fetch("jul")
@@ -300,6 +318,13 @@ def main() -> int:
     nfs = [len(awk_fields(l)) for l in reqs]
     put("awk_nf_min_max", [min(nfs), max(nfs)], "fields", "NF as awk splits (runs of spaces and tabs) over the requests")
     put("awk_nf_piece", len(awk_fields(piece)), "fields", "NF of the piece")
+    # the two lines of the slide on awk's fields: 10 fields, and 8 (a request with no method and no version)
+    for name, i in (("line1", 1), ("line1421675", 1421675)):
+        f = awk_fields(reqs[i - 1])
+        put(f"awk_{name}", {"n": i, "text": s(reqs[i - 1]), "fields": [s(x) for x in f], "NF": len(f), "$1": s(f[0]), "$4": s(f[3]),
+                            "$NF": s(f[-1]), "$(NF-1)": s(f[-2]), "substr($4,2,14)": s(cut_c(f[3], 2, 15)),
+                            "cut -d' ' -f9": s(cut_f(reqs[i - 1], b" ", 9))},
+            "text", f"head -n {i} | tail -n 1 | awk '{{print ...}}'; the last entry is cut -d' ' -f9")
     put("space_fields_max", max(l.count(b" ") + 1 for l in reqs), "fields", "fields when every single space separates (cut -d' ')")
     tf = b"[13/Jul/1995:09:41:55"
     put("timefield_example", {"text": s(tf), "chars": len(tf),
@@ -423,6 +448,15 @@ def main() -> int:
     dash = [i for i, x in enumerate(last) if x == b"-"]
     put("size_dash_requests", len(dash), "requests", "awk '$NF == \"-\"' | wc -l")
     put("size_dash_by_status", {s(k): n for k, n in sorted(Counter(status[i] for i in dash).items())}, "requests", "status of those requests")
+    by_status = Counter(status[:len(reqs)])
+    put("size_dash_of_status", {s(k): [n, by_status[k]] for k, n in sorted(Counter(status[i] for i in dash).items())}, "[no size, requests]",
+        "for each status, the requests whose last field is - and all its requests")
+    put("size_dash_by_status_sortn", [[n, s(k)] for n, k in sort_n_tally(tally_sorted([status[i] for i in dash]))], "[count, key]",
+        "awk '$NF == \"-\" {print $(NF-1)}' | sort | uniq -c | sort -n")
+    dash_page = sum(1 for i in dash if status[i] in (b"404", b"302"))
+    put("size_dash_404_302", [dash_page, len(dash), r(100 * dash_page / len(dash), 1)], "[part, whole, %]", "requests with no size whose status is 404 or 302")
+    zero = Counter(status[i] for i in range(len(reqs)) if last[i] == b"0")
+    put("size_zero_by_status", {s(k): n for k, n in sorted(zero.items())}, "requests", "requests whose last field is 0, by status")
     put("size_dash_share", r(len(dash) / nl, 4), "", "19 726 / 1 891 714")
     put("size_dash_pct", r(100 * len(dash) / nl, 2), "%", "the same in percent")
     put("awk_not_dash_lines", sum(1 for x in last if x != b"-"), "lines", "awk '$NF != \"-\"' | wc -l (the piece included)")
@@ -440,6 +474,8 @@ def main() -> int:
     put("bytes_sent_sum", total, "bytes", "awk '{s += $NF} END {print s}' (- and the piece add 0)")
     put("bytes_sent_mean_all", round(total / nl), "bytes", "sum / 1 891 714 requests")
     put("bytes_sent_mean_with_size", round(total / with_size), "bytes", "sum / requests with a size")
+    sent = [int(last[i]) for i in range(len(reqs)) if status[i] == b"200" and last[i] != b"-"]
+    put("bytes_sent_mean_200", [sum(sent), len(sent), round(sum(sent) / len(sent))], "[bytes, requests, mean]", "requests with status 200 and a size")
     put("last_field_sort_tail3", [s(x) for x in sorted(last)[-3:]], "text", "awk '{print $NF}' | sort | tail -n 3")
     srt = sort_n(last)
     put("last_field_sortn_tail1", s(srt[-1]), "text", "... | sort -n | tail -n 1")
@@ -546,6 +582,8 @@ def main() -> int:
     hrs_per_day = Counter(k[:2] for k in a_dhs)
     put("aug_hours_per_day_not24", {s(d): n for d, n in sorted(hrs_per_day.items()) if n != 24}, "hours",
         "days with fewer than 24 hours with a line")
+    put("aug_day_hour_sortn_tail3", [[n, s(k)] for n, k in sort_n_tally(tally_sorted(a_dh))[-3:]], "[count, key]",
+        "cut -d' ' -f4 | cut -c2-15 | sort | uniq -c | sort -n | tail -n 3 on the August file")
     runs_dh = [k for _, k in runs(a_dh)]
     runs_day = runs([k[:2] for k in runs_dh])
     put("aug_uniq_pipeline_not24", {s(k): n for n, k in runs_day if n != 24}, "hours",
@@ -621,6 +659,24 @@ def main() -> int:
                 "zsh -f -i; bash --norc --noprofile -i. Git Bash is bash; a non-interactive run (zsh -c, bash -c) "
                 "prints another form, with the shell's name and a line number")
     print("cd messages run again in:", ", ".join(k for k, v in cd_ran.items() if v) or "no shell found")
+    # the scripts of the slides "rebuild.sh, Line by Line", "A Script Without set -e ..." and "The Checksum Line ...":
+    # each run once from the archive's address in a folder with jul95.sha256
+    ok, count = "data/raw/jul95.log.gz: OK", uniq_line(*snd[-1]).decode()
+    a_top = uniq_line(*sort_n_tally(tally_sorted(a_dh))[-1]).decode()
+    curl22 = "curl: (22) The requested URL returned error: 404"
+    put("obs_rebuild_runs", {
+        "Jul95": {"prints": [ok, count], "exit": 0},
+        "Jul96, no set -e": {"prints": [curl22, ok, count], "exit": 0},
+        "Jul96, set -e": {"prints": [curl22], "exit": 22},
+        "Aug95, set -e, no shasum line": {"prints": [a_top], "exit": 0},
+        "Aug95, set -e": {"prints": ["data/raw/jul95.log.gz: FAILED", "shasum: WARNING: 1 computed checksum did NOT match"], "exit": 1}},
+        "", "observed on 22 Dec 2026 on this workstation (Linux, WSL2; GNU bash 5.2.26, GNU coreutils 9.5, Perl shasum), recorded; the counts are computed here",
+        command="bash rebuild.sh; echo $?  (the name of the file in the address changed as in the key)")
+    sorts = check_sort_orders()
+    put("obs_sort_four_letters", {"numbers": {c: ord(c) for c in "ABab"}, **SORT_ORDERS}, "", "observed on 22 Dec 2026 with GNU sort 9.5 on Linux; this script runs it again "
+        "for each locale installed and stops if an order differs. macOS and Git Bash: to record",
+        command=r"printf 'b\nA\na\nB\n' | sort")
+    print("sort orders run again under:", ", ".join(sorts) or "no locale found")
     put("path_homes", {"zsh": "/Users/you", "gitbash": "/c/Users/you"}, "path",
         "the home folder the slides write: macOS; Git Bash, where the disk C: is /c")
 

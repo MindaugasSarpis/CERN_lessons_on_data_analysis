@@ -21,6 +21,7 @@ Input: < and the Pipe"; remainder_387 "The Sum, Kept in One Byte: the
 Remainder"; remainder_5330 "The Checksum of Line 1, by Hand";
 time_ruler_hour "Requests per Hour of the Day, One Stage at a Time";
 time_ruler_day_hour "Count by Day and Hour: cut -c2-15";
+awk_fields "awk: the Fields of a Line, Counted from Both Ends";
 requests_per_hour "Requests per Hour, 1-28 July 1995".
 """
 import csv
@@ -290,6 +291,40 @@ def _time_ruler_day_hour():
     style.save(fig, "viz_p03_time_ruler_day_hour")
 
 
+# ---- the fields of two lines, as awk counts them ---------------------------------------
+
+def _awk_fields():
+    """Two requests of the log, a bracket under each field with its number;
+    the last two fields, counted from the end, in C1. The second request has
+    no method and no version, so its status is field 7 and not field 9."""
+    fig, ax = style.diagram(FULL_W, 186)
+    size, cw = 15.2, 9.12            # Space Mono is 0.6 em wide
+    x0 = 8
+    for key, y in (("awk_line1", 34), ("awk_line1421675", 128)):
+        line = num(key)
+        text, fields = line["text"], line["fields"]
+        assert text.split() == fields and len(fields) == line["NF"]
+        assert fields[-1] == line["$NF"] and fields[-2] == line["$(NF-1)"]
+        assert x0 + len(text) * cw < FULL_W - 4, "the line leaves the figure"
+        style.dtext(ax, x0, y - 22, f"line {n(line['n'])}", size=13, color=FG2, va="center")
+        at = 0
+        for number, part in enumerate(fields, start=1):
+            at = text.index(part, at)
+            last = number > len(fields) - 2
+            colour = PICK if last else FG
+            xa, xb = x0 + at * cw, x0 + (at + len(part)) * cw
+            for k, char in enumerate(part):
+                style.dcode(ax, xa + (k + 0.5) * cw, y, char, size=size, bold=last, color=colour, ha="center", va="center")
+            _bracket(ax, xa + 1, xb - 1, y + 17, color=PICK if last else FG2, tick=4)
+            style.dcode(ax, (xa + xb) / 2, y + 30, str(number), size=14, bold=last, color=PICK if last else FG2, ha="center", va="center")
+            if last:
+                name = "$NF" if number == len(fields) else "$(NF-1)"
+                dx = 16 if number == len(fields) else -14
+                style.dcode(ax, (xa + xb) / 2 + dx, y - 22, name, size=14, bold=True, color=PICK, ha="center", va="center")
+            at += len(part)
+    style.save(fig, "viz_p03_awk_fields")
+
+
 # ---- the tally by day and hour, drawn --------------------------------------------------
 
 def _requests_per_hour():
@@ -358,5 +393,6 @@ FIGURES = {
     "viz_p03_remainder_5330": _remainder_5330,
     "viz_p03_time_ruler_hour": _time_ruler_hour,
     "viz_p03_time_ruler_day_hour": _time_ruler_day_hour,
+    "viz_p03_awk_fields": _awk_fields,
     "viz_p03_requests_per_hour": _requests_per_hour,
 }
