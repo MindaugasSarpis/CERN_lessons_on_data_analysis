@@ -212,7 +212,7 @@ const buttons = computed(() => props.presets.map((y) => ({ id: y, label: String(
 </script>
 
 <template>
-  <DemoFrame class="sty" :class="{ 'sty-long': long }" :ready="ready" :cols="pulls ? '1.9fr 1fr' : '1.45fr 1fr'" :side="pulls ? '19.5rem' : '16.5rem'" instruction="Drag the first year. Click a point to leave it out.">
+  <DemoFrame class="sty" :class="{ 'sty-long': long }" :ready="ready" :cols="pulls ? '1.35fr 1fr' : '1.45fr 1fr'" :side="pulls ? '18.5rem' : '16.5rem'" instruction="Drag the first year. Click a point to leave it out.">
     <template #plot>
       <div class="sty-left" :class="{ 'sty-two': pulls }">
         <DemoPlot v-slot="{ id }" :box="boxL" interactive :label="fit ? `the yearly means and the line fitted from ${state.start}: ${pm(fit.a, fit.se, { sign: true })} degrees per decade` : ''" @press="onPress" @drag="onDrag" @release="dragging = false">

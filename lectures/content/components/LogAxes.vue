@@ -26,7 +26,8 @@
     eta        the step size of "descend" (0.1)
     misses     true: once the line on log–log axes has settled, a strip under the
                plot with the miss of each point from the fitted line, in %:
-               100 × (y ÷ the line's value − 1)
+               100 × (y ÷ the line's value − 1); the large ones with their
+               name and number
     doubling   N: the button "doubling every N <x unit>" shows a dashed
                reference line through the first point, y₁ × 2^((x − x₁) ÷ N)
     syncId     a suffix for a second copy on one slide
@@ -185,17 +186,27 @@ const marks = computed(() => {
   const b = ax.value.box
   const placed = []
   const out = pts.value.map((p) => ({ ...p, px: px(p.x), py: py(p.y), label: null }))
-  for (const p of [...out].sort((a, c) => c.px - a.px)) {       // from the right: the far points keep their labels
+  // from the right: the far points keep their labels; with the strip, the largest miss comes first
+  const largest = strip.value ? missPercent.value.map(Math.abs).reduce((a, m, i, all) => (m > all[a] ? i : a), 0) : -1
+  for (const p of [...out].sort((a, c) => (c.i === largest) - (a.i === largest) || c.px - a.px)) {
     if (!p.name) continue
     const w = p.name.length * 6.6 + 4
     const fits = (left) => {
       const x0 = left ? p.px - 9 - w : p.px + 9
       if (x0 < b.l + 2 || x0 + w > b.r - 2) return null
       const rect = { x0, x1: x0 + w, y0: p.py - 7, y1: p.py + 7 }
+      if (strip.value && out.some((q) => q !== p && q.px > x0 - 5 && q.px < x0 + w + 5 && Math.abs(q.py - p.py) < 11)) return null   // no label on another point
       return placed.some((r) => rect.x0 < r.x1 && rect.x1 > r.x0 && rect.y0 < r.y1 && rect.y1 > r.y0) ? null : rect
     }
     const right = fits(false)
     const rect = right || fits(true)
+    if (!rect && strip.value) {                                  // the shorter plot: under the point, if that is free
+      const r = { x0: p.px - w / 2, x1: p.px + w / 2, y0: p.py + 7, y1: p.py + 21 }
+      if (r.x1 > b.r - 2 || r.y1 > b.b - 2 || placed.some((q) => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) continue
+      placed.push(r)
+      p.label = { x: p.px, y: p.py + 14, anchor: 'middle' }
+      continue
+    }
     if (!rect) continue
     placed.push(rect)
     p.label = { x: right ? p.px + 9 : p.px - 9, y: Math.min(p.py, b.b - 9), anchor: right ? 'start' : 'end' }
@@ -256,10 +267,26 @@ const axM = useAxis(() => ({
   y: { min: -missTop.value, max: missTop.value, step: niceStep(missTop.value, 2), minor: 0, label: 'miss (%)' },
   margin,
 }), boxM)
-const missMarks = computed(() => (strip.value && axM.value.ready ? pts.value.map((p, i) => {
+const missMarks = computed(() => placeMisses(strip.value && axM.value.ready ? pts.value.map((p, i) => {
   const m = missPercent.value[i]
-  return { i, x: axM.value.x(p.x), y0: axM.value.y(0), y: axM.value.y(m), text: Math.abs(m) > 0.4 * Math.max(...missPercent.value.map(Math.abs)) ? fmt(m, { digits: 2, sign: true }) : '', up: m > 0 }
+  return { i, x: axM.value.x(p.x), y0: axM.value.y(0), y: axM.value.y(m), tx: axM.value.x(p.x) - 8, ty: axM.value.y(m), text: Math.abs(m) > 0.4 * Math.max(...missPercent.value.map(Math.abs)) ? `${p.name} ${fmt(m, { digits: 2, sign: true })}`.trim() : '', up: m > 0 }
 }) : []))
+// name and number to the left of the point; where they would cover another point or label, beyond the end of its stick
+function placeMisses(list) {
+  const b = axM.value.box
+  const width = (m) => m.text.length * 6.6 + 4
+  const near = (y, v) => Math.abs(y - v) < 12
+  const done = []
+  for (const m of list.filter((q) => q.text)) {
+    const x0 = m.tx - width(m)
+    if (list.some((q) => q !== m && q.x > x0 - 5 && q.x < m.tx + 3 && near(q.y, m.ty)) || done.some((q) => q.tx > x0 && q.tx - width(q) < m.tx && near(q.ty, m.ty))) {
+      m.tx = Math.min(b.r - 5, m.x + width(m) / 2)
+      m.ty = Math.max(b.t + 9, Math.min(b.b - 9, m.y + (m.up ? -15 : 15)))
+    }
+    done.push(m)
+  }
+  return list
+}
 
 // ---- the doubling line ---------------------------------------------------------------------------
 const first = computed(() => pts.value.reduce((a, p) => (p.x < a.x ? p : a), pts.value[0]))
@@ -360,7 +387,7 @@ const readout = computed(() => {
     )
     if (props.descend) out.push(
       { label: '*η*, steps taken', value: `${fmt(props.eta)}, ${state.n}` },
-      { wide: 'slope ← slope − *η* × [d*S*|d slope]', tone: 'dim' },
+      { wide: 'slope ← slope − *η* × [*dS*|*d* slope]', tone: 'dim' },
     )
     if (atBest.value) out.push({ wide: `settled: ${pm(logs.value.best, logs.value.se)}`, tone: 'accent' })
   }
@@ -414,7 +441,7 @@ const instruction = computed(() => (props.descend ? 'Switch the axes. Press desc
             <template v-for="m in missMarks" :key="m.i">
               <line class="lga-miss" :x1="m.x" :x2="m.x" :y1="m.y0" :y2="m.y" />
               <circle class="dm-point" :cx="m.x" :cy="m.y" r="4" />
-              <text v-if="m.text" class="dm-text dm-halo" :x="m.x - 8" :y="m.y" text-anchor="end" dy="0.33em">{{ m.text }}</text>
+              <text v-if="m.text" class="dm-text dm-halo" :x="m.tx" :y="m.ty" text-anchor="end" dy="0.33em">{{ m.text }}</text>
             </template>
           </g>
           <DemoAxes :axis="axM" :clip="id" />
@@ -436,7 +463,7 @@ const instruction = computed(() => (props.descend ? 'Switch the axes. Press desc
 <style scoped>
 .lga-dbl { fill: none; stroke: var(--demo-c2); stroke-width: 1.6; stroke-dasharray: 6 4; }
 .lga-stack { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 0.35rem; min-width: 0; min-height: 0; }
-.lga-two { grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
+.lga-two { grid-template-rows: minmax(0, 1.35fr) minmax(0, 1fr); }
 .lga-miss { stroke: var(--demo-c2); stroke-width: 2; }
 .lga-pivot { fill: none; stroke: var(--demo-c2); stroke-width: 1.6; }
 .lga-ring { fill: none; stroke: var(--demo-c1); stroke-width: 1.8; }

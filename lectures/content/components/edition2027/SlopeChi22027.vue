@@ -165,7 +165,11 @@ const table = computed(() => [0, 1, 2].map((k) => ({
   chi: fmt(chiMin.value + k * k, { digits: 2 }),
 })))
 // χ² as the slide's formula writes it: the lowest value plus the distance in standard errors, squared
-const chiText = computed(() => `${fmt(chiMin.value, { digits: 2 })} + ${fmt(Math.abs(z.value), { digits: 2 })}² = ${fmt(chi(v.value), { digits: 2 })}`)
+// (the sum is taken from the two numbers as printed, so that it adds up off the buttons too)
+const chiText = computed(() => {
+  const [low, away] = [chiMin.value, Math.abs(z.value)].map((n) => Math.round(n * 100) / 100)
+  return `${fmt(low, { digits: 2 })} + ${fmt(away, { digits: 2 })}² = ${fmt(low + away ** 2, { digits: 2 })}`
+})
 const readout = computed(() => {
   if (!fit.value) return []
   const sigmaRow = { wide: `*σ*_i = ${fmt(sigma.value, { digits: 3 })} °C`, tone: 'dim' }

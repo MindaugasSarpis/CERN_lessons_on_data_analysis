@@ -298,14 +298,16 @@ def _map_of_s():
 def _map_of_s_step():
     """Slide 30: the same map, small, with the first step of eta = 0.003
     drawn from (0, 8) to (0.0609, 8.0020)."""
-    f, start, s0, step, s1, kw = _map((4.6, 3.8), MAP_LEVELS, label_levels=[6, 12, 20, 35])   # half a slide wide
+    f, start, _, step, _, kw = _map((4.6, 3.8), MAP_LEVELS, label_levels=[6, 12, 20, 35])   # half a slide wide
     fig = ex.surface_two_parameters(
-        start=(*start, f"(0, 8)\n$S$ = {s0:.2f}"), start_at=(-8, 5, "right", "bottom"),
-        steps=[step], lowest=(f["a"], f["b"]), **kw)
+        start=start, steps=[step], lowest=(f["a"], f["b"]), **kw)
     ax = fig.axes[0]
-    ex.halo(ax.annotate(f"({step[0]:.4f}, {step[1]:.4f})\n$S$ = {s1:.2f}", xy=step, xytext=(-2, 10),
-                        textcoords="offset points", color=style.C1, fontsize=ex.TEXT_PT,
-                        ha="left", va="bottom", linespacing=1.3, zorder=9))
+    # the two labels in a cleared patch, as the contours' own numbers stand
+    clear = dict(boxstyle="square,pad=0.05", fc=style.BG, ec="none")
+    for (a, b), text, at, ha, colour in ((start, "(0, 8)", (-9, 0), "right", ex.DATA),
+                                         (step, f"({step[0]:.4f}, {step[1]:.4f})", (2, 9), "left", style.C1)):
+        ax.annotate(text, xy=(a, b), xytext=at, textcoords="offset points", color=colour, fontsize=ex.TEXT_PT,
+                    ha=ha, va="bottom" if ha == "left" else "center", linespacing=1.3, zorder=5, bbox=clear)
     style.save(fig, "viz_p10_map_of_s_step")
 
 
@@ -459,6 +461,35 @@ def _misses_134():
     style.save(fig, "viz_p10_misses_134")
 
 
+def _line_and_bend():
+    """The four windows of the table, each with its least-squares line and
+    with a term c x² added: the fall of chi-squared from one to the other."""
+    checks = num("line_checks")
+    t = np.array(MEANS["all_counted"]["years"], float)
+    y = np.array(MEANS["all_counted"]["means"], float)
+    fig, axes = plt.subplots(1, 4, figsize=(9.4, 2.0), sharey=True)
+    for ax, start, ticks in zip(axes, (2015, 1991, 1961, 1881),
+                                ((2015, 2019, 2023), (1995, 2005, 2015), (1970, 1990, 2010), (1900, 1940, 1980, 2020))):
+        sel = t >= start
+        x, v = t[sel] - X0, y[sel]
+        f = fit_line(x, v)
+        bend = np.polynomial.Polynomial.fit(x, v, 2)
+        fall = (f["S"] - float(((v - bend(x)) ** 2).sum())) / f["sigma_i"] ** 2
+        assert abs(fall - checks[str(start)]["fall"]) < 0.0051, (start, fall)
+        pad = 0.04 * (x[-1] - x[0])
+        xx = np.linspace(x[0] - pad, x[-1] + pad, 200)
+        ax.plot(t[sel], v, "o", color=style.FG, ms=2.6 if start < 1991 else 4, zorder=2)
+        ax.plot(xx + X0, f["b"] + f["a"] * xx, color=style.C1, lw=2, zorder=3)
+        ax.plot(xx + X0, bend(xx), color=style.C2, lw=2, ls=(0, (4, 2)), zorder=4)
+        ax.set_xticks(ticks, [str(k) for k in ticks])
+        ax.minorticks_off()
+        ax.set(xlim=(xx[0] + X0, xx[-1] + X0), ylim=(4, 10.4), xlabel="year")
+    axes[0].set_ylabel("yearly mean (°C)")
+    axes[1].text(0.05, 0.93, "line", color=style.C1, fontsize=ex.TEXT_PT, ha="left", va="top", transform=axes[1].transAxes)
+    axes[1].text(0.25, 0.93, "with the bend", color=style.C2, fontsize=ex.TEXT_PT, ha="left", va="top", transform=axes[1].transAxes)
+    style.save(fig, "viz_p10_line_and_bend")
+
+
 def _answer():
     """Chi-squared over the slope for 1991-2024, the intercept following the
     slope: the fitted number, its ± where chi-squared has risen by 1, and
@@ -565,6 +596,7 @@ FIGURES = {
     "viz_p10_pulls": _pulls,
     "viz_p10_slope_interval": _slope_interval,
     "viz_p10_misses_134": _misses_134,
+    "viz_p10_line_and_bend": _line_and_bend,
     "viz_p10_answer": _answer,
     "viz_p10_toys": _toys,
 }

@@ -2263,6 +2263,120 @@
    "unit": "",
    "how": "largest share of the days of a year 2010-2024 that have both TMAX and TMIN"
   },
+  "bend_checks": {
+   "value": {
+    "1881": {
+     "limit_1_in_20": 3.91,
+     "neighbours_alike": {
+      "slope": [
+       3.9,
+       4.1
+      ],
+      "bend": [
+       13.1,
+       14.4
+      ]
+     },
+     "step_removed_neighbours_alike": {
+      "slope": [
+       1.9,
+       2.1
+      ],
+      "bend": [
+       11.2,
+       12.3
+      ]
+     },
+     "slope_of_the_bend_at_ends": [
+      -0.33,
+      0.43
+     ]
+    },
+    "1961": {
+     "limit_1_in_20": 4.0,
+     "neighbours_alike": {
+      "slope": [
+       28.7,
+       29.4
+      ],
+      "bend": [
+       3.2,
+       4.2
+      ]
+     },
+     "step_removed_neighbours_alike": {
+      "slope": [
+       20.4,
+       20.9
+      ],
+      "bend": [
+       3.0,
+       4.1
+      ]
+     },
+     "slope_of_the_bend_at_ends": [
+      -0.11,
+      0.89
+     ]
+    },
+    "1991": {
+     "limit_1_in_20": 4.15,
+     "neighbours_alike": {
+      "slope": [
+       16.1,
+       17.4
+      ],
+      "bend": [
+       2.2,
+       2.8
+      ]
+     },
+     "step_removed_neighbours_alike": {
+      "slope": [
+       12.6,
+       13.8
+      ],
+      "bend": [
+       2.8,
+       3.6
+      ]
+     },
+     "slope_of_the_bend_at_ends": [
+      -0.22,
+      1.31
+     ]
+    },
+    "2015": {
+     "limit_1_in_20": 5.32,
+     "neighbours_alike": {
+      "slope": [
+       1.4,
+       1.5
+      ],
+      "bend": [
+       0.7,
+       1.0
+      ]
+     },
+     "step_removed_neighbours_alike": {
+      "slope": [
+       1.4,
+       1.5
+      ],
+      "bend": [
+       0.7,
+       1.0
+      ]
+     },
+     "slope_of_the_bend_at_ends": [
+      -1.59,
+      3.7
+     ]
+    }
+   },
+   "unit": "",
+   "how": "from each start year to 2024: the fall of χ² exceeded in 1 case of 20 by an unneeded term when σ_i comes from the same years, t² (0.975, N − 2); the falls for the slope and for c x² with neighbouring years alike, r from the line's misses: divided by (1 + r) ÷ (1 − r), and from least squares with the correlation r^|t − t'|; the same with the 1994 step taken off; the slope of a x + b + c x² in the first and the last year, °C per decade"
+  },
   "line_checks": {
    "value": {
     "1881": {

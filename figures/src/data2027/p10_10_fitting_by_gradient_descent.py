@@ -502,11 +502,34 @@ def run_at_least(k, n):
     return done
 
 
+def falls(x, y):
+    """The fall of χ² when the slope, then a term c x², is added, each year
+    independent; then with neighbouring years alike: divided by (1 + r) ÷ (1 − r),
+    and from least squares with the correlation r^|t − t'| written in (r and σ_i
+    from the line's misses)."""
+    n = len(x)
+    u = (x - x.mean()) / (x.max() - x.min())
+    F = fit_line(x, y)
+    rho = float((F["d"][:-1] * F["d"][1:]).sum() / (F["d"] ** 2).sum())
+    out = []
+    for corr in (np.eye(n), rho ** np.abs(x[:, None] - x[None, :])):
+        W = np.linalg.inv(corr)
+        S = []
+        for deg in (0, 1, 2):
+            X = np.vander(u, deg + 1, increasing=True)
+            e = y - X @ np.linalg.solve(X.T @ W @ X, X.T @ W @ y)
+            S.append(float(e @ W @ e))
+        s2 = S[1] / (n - 2)
+        out.append([(S[0] - S[1]) / s2, (S[1] - S[2]) / s2])
+    k = (1 + rho) / (1 - rho)
+    return dict(r=rho, plain=out[0], divided=[v / k for v in out[0]], fitted=out[1])
+
+
 def line_checks(means3, counted, Fall, step):
     """Does a straight line describe each window? Pulls inside ± 1, the longest
     run on one side, the fall of χ² when a term c x² is added."""
     corr = {t: (v - step if t >= 1994 else v) for t, v in means3.items()}
-    table = {}
+    table, bend = {}, {}
     for st in (1881, 1961, 1991, 2015):
         ty = [t for t in counted if t >= st]
         x = np.array(ty, float) - 2015
@@ -525,6 +548,17 @@ def line_checks(means3, counted, Fall, step):
             "fall_slope": r(((y - y.mean()) ** 2).sum() / F["sig_i"] ** 2 - F["S"] / F["sig_i"] ** 2, 2),
             "chi2_line": r(F["S"] / F["sig_i"] ** 2, 2), "chi2_with_x2": r(S2 / F["sig_i"] ** 2, 2),
             "fall": r((F["S"] - S2) / F["sig_i"] ** 2, 2), "fall_step_removed": r((Fc["S"] - S2c) / Fc["sig_i"] ** 2, 2)}
+        a, b = falls(x, y), falls(x, yc)
+        assert abs(a["plain"][1] - table[str(st)]["fall"]) < 0.006 and abs(b["plain"][1] - table[str(st)]["fall_step_removed"]) < 0.006
+        bend[str(st)] = {
+            "limit_1_in_20": r(stats.t.ppf(0.975, len(ty) - 2) ** 2, 2),
+            "neighbours_alike": {"slope": [r(a["divided"][0], 1), r(a["fitted"][0], 1)], "bend": [r(a["divided"][1], 1), r(a["fitted"][1], 1)]},
+            "step_removed_neighbours_alike": {"slope": [r(b["divided"][0], 1), r(b["fitted"][0], 1)], "bend": [r(b["divided"][1], 1), r(b["fitted"][1], 1)]},
+            "slope_of_the_bend_at_ends": [r(10 * float(q.deriv()(v)), 2) for v in (x[0], x[-1])]}
+    put("bend_checks", bend, "", "from each start year to 2024: the fall of χ² exceeded in 1 case of 20 by an unneeded term when σ_i comes from the same "
+        "years, t² (0.975, N − 2); the falls for the slope and for c x² with neighbouring years alike, r from the line's misses: divided by "
+        "(1 + r) ÷ (1 − r), and from least squares with the correlation r^|t − t'|; the same with the 1994 step taken off; the slope of "
+        "a x + b + c x² in the first and the last year, °C per decade")
     put("line_checks", table, "", "from each start year to 2024: years; pulls inside ± 1; the longest run of misses on one side "
         "(years, first, last); the run that half of all fair tosses of N reach, and the share (%) that reach the run seen; the fall of χ² when the slope is "
         "added to a flat line; χ² of the line (σ_i of the line), with a term c x² added, its fall; the fall with the 1994 step taken off")

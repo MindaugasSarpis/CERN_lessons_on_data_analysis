@@ -70,7 +70,7 @@ number from the record pushed through, and a check.
 | the partial derivatives ∂S/∂a, ∂S/∂b | 27–29 | −20.30 and −0.65 |
 | σ<sub>i</sub>, the pull z<sub>i</sub> | 41, 42 | z = 1.71 for 2024 |
 | χ² and Δχ² = 1 | 43–45 | 9.00, 10.00, 13.00 |
-| σ<sub>a</sub>, the slope's ± | 48–50 | 0.724 ÷ √82.5 = 0.0797 °C per year |
+| σ<sub>a</sub>, the slope's ± | 48–50 | 0.724 ÷ √82.5 = 0.0797 °C per year, 0.80 per decade |
 | the fall of χ² when a term is added | 53 | 1.32² = 1.74 |
 | a power law on logarithmic axes | 59, 60 | × 10 in distance → × 31.6 in period |
 
@@ -214,8 +214,16 @@ mean. So χ²(μ) = 9.00 + ((μ − 8.033) ÷ 0.238)²: the rise is the distance
 from the mean, counted in standard errors, squared. One away adds 1, k
 away adds k².
 
-The slope goes the same way (slide 48). With b following a, S(a) = 4.189 +
-82.5 (a − 0.1052)², where 82.5 = Σ (x<sub>i</sub> − 4.5)². Dividing by
+The slope goes the same way (slide 48). For every slope a the best b is the
+one whose misses add to 0, b = 8.033 − 4.5 a, so the line always passes the
+mean point (4.5, 8.033) and turns about it. The miss of year i is then the
+best line's miss minus (a − 0.1052)(x<sub>i</sub> − 4.5). Squared and
+added over the ten years: the squares of the best line's misses give 4.189,
+the squares of the second part give (a − 0.1052)² Σ (x<sub>i</sub> − 4.5)² =
+82.5 (a − 0.1052)², and the doubled products add to 0, because both partial
+derivatives are 0 at the best line (slide 68). So S(a) = 4.189 +
+82.5 (a − 0.1052)². At a = 0 this is 4.189 + 82.5 × 0.10524² = 5.103, the
+flat line's S. Dividing by
 0.724² gives χ²(a) = 8.00 + ((a − 0.1052) ÷ 0.0797)² with σ<sub>a</sub> =
 0.724 ÷ √82.5 = 0.0797 °C per year: the slope is better known when the
 years lie far from their middle. A flat line, a = 0, is 1.32 standard
@@ -238,12 +246,17 @@ Does a straight line describe the years? The ± does not say (slides
 51–53). From 1881 the slope has the smallest ± of all, +0.054 ± 0.020, and
 z = 2.6, but its misses run: 22 of the 32 years to 1920 lie above, 24 of
 the 30 years 1961–1990 below (mean −0.68 °C), all of the last ten above
-(mean +1.17 °C). Ten fair coin tosses fall all on one side in 2 × 0.5¹⁰ =
-0.2% of cases.
+(mean +1.17 °C), the last twelve in a row. A run of twelve or more somewhere
+in 134 fair coin tosses comes in 3% of cases. (Ten years named beforehand
+fall all on one side in 2 × 0.5¹⁰ = 0.2%; these were picked after looking.)
 
 The same question in χ² (slide 53): add a term and see how far χ² falls.
 The fall is the square of the added number ÷ its ±, so a term that is not
 needed takes off 1 on average, and more than 3.84 = 1.96² in 1 case of 20.
+With σ<sub>i</sub> taken from the same few points the limit is a little
+higher, Student's t squared: 5.3 for ten years, 4.15 for 34, 4.0 for 64. No
+row of the table changes its answer. The rule: a term stays if χ² falls by
+more than the limit.
 
 | Years | χ², flat line | χ², line | χ², line with c x² | fall for the slope | fall for c x² |
 |--|--|--|--|--|--|
@@ -253,11 +266,28 @@ needed takes off 1 on average, and more than 3.84 = 1.96² in 1 case of 20.
 | 1881–2024 | 138.87 | 132.00 | 108.78 | 6.87 | 23.2 |
 
 Each row uses the σ<sub>i</sub> of its own line. Ten years need neither the
-slope nor the bend. From 1991 the slope is needed and the bend is not: a
-line is enough. From 1961 the bend is borderline. From 1881 a straight line
-does not describe the years. With the change of source of 1994 taken out
-(the 0.25 °C of slide 54) the bends give 18.4 from 1881, 5.0 from 1961 and
-4.4 from 1991, so the last two both lie just above 3.84.
+slope nor the bend. From 1991 the slope stays and the bend does not: a line
+is enough. From 1961 the bend stays as well: the curve's slope runs from
+−0.1 °C per decade in 1961 to +0.9 in 2024, and the line's +0.39 is the
+average over the 64 years. From 1881 the bend takes off three times as much
+as the slope: a straight line does not describe the years.
+
+Two of the effects of slide 54 move the bends' falls: the 1994 change of
+source (its 0.25 °C taken out), and neighbouring years alike. The second is
+estimated in two ways: the fall divided by (1 + r) ÷ (1 − r), and a fit in
+which a year and the one k years later are correlated by r<sup>k</sup>.
+
+| Years | fall for c x² | 1994 step out | neighbours alike | both |
+|--|--|--|--|--|
+| 1991–2024 | 3.29 | 4.39 | 2.2 to 2.8 | 2.8 to 3.6 |
+| 1961–2024 | 5.21 | 5.00 | 3.2 to 4.2 | 3.0 to 4.1 |
+| 1881–2024 | 23.2 | 18.4 | 13 to 14 | 11 to 12 |
+
+From 1991, with both, the bend stays below the limit, and the slope's fall,
+23.9, is still 12.6 to 13.8. From 1961 the bend lies on either side of the
+limit: the record does not settle it. That is why the answer is the slope from
+1991, and why the slope from 1961 stands on slide 61 as an average with a
+bend beside it.
 
 What the ± leaves out (slide 54): the start year, the change of source in
 1994 and the missing days are not scatter; they shift every later year or
@@ -304,7 +334,8 @@ sloped one, the same answer as the 95% range and the fall of 1.74 gave: ten
 years do not establish the trend. The largest fall, 3.74 at degree 4, is
 below 3.84, and the largest of nine falls is that large by chance in 39% of
 cases. On more years the line wins: 0.67 against 0.85 °C from 1991, 0.86
-against 1.12 °C from 1961.
+against 1.12 °C from 1961. A bend gives 0.65 and 0.84 °C, 0.02 °C better than
+the line in both: for predicting one year it hardly matters.
 
 ### A known answer (slides 56–60)
 

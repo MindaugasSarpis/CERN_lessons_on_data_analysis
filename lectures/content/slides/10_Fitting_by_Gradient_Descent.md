@@ -973,8 +973,8 @@ hideInToc: true
 # The Ten Yearly Means: Mean, Spread, Standard **Error**
 
 <FormulaSteps steps="
-  s = \sqrt{\frac{\sum (y_i − 8.033)^2}{N − 1}}
-  = \sqrt{\frac{5.103}{9}} = 0.753 °C
+  s^2 = \frac{\sum (y_i − 8.033)^2}{N − 1} = \frac{5.103}{9} = 0.567
+  s = \sqrt{0.567} = 0.753 °C
   \frac{s}{\sqrt{N}} = \frac{0.753}{\sqrt{10}} = 0.238 °C
   \text{mean} : \; 8.03 ± 0.24 °C
 " />
@@ -1157,8 +1157,9 @@ class: fill
 <div>
 
 <FormulaSteps steps="
-  \sigma_i = \sqrt{\frac{S}{N − 2}}
-  = \sqrt{\frac{4.189}{8}}
+  \sigma_i^2 = S / (N − 2)
+  = 4.189 / 8 = 0.524
+  \sigma_i = \sqrt{0.524}
   = 0.724 °C
 " />
 
@@ -1189,16 +1190,20 @@ hideInToc: true
 # The ± of the Slope from the Rise of **χ²**
 
 <FormulaSteps steps="
+  d_i = \text{best line’s} \; d_i − (a − 0.1052)(x_i − 4.5)
   S(a) = 4.189 + 82.5 (a − 0.1052)^2
   \chi^2(a) = \frac{S(a)}{0.724^2} = 8.00 + \frac{(a − 0.1052)^2}{0.0797^2}
   \sigma_a = \frac{0.724}{\sqrt{82.5}} = 0.0797 °C \; \text{per year}
   a = 0 : \quad 8.00 + 1.32^2 = 9.74
 " />
 
-<div class="note-text mt-md">82.5 = Σ (x<sub>i</sub> − 4.5)²: the years' distances from their middle, squared and added. b follows a.</div>
+<div class="note-text mt-md">The line turns about the mean point (4.5, 8.033). 82.5 = Σ (x<sub>i</sub> − 4.5)². σ<sub>a</sub>, the slope's standard error: 0.80 °C per decade.</div>
 
 <!--
-**Say:** the same form as for the mean, with 82.5 where 10 stood. σ_a, the standard error of the slope, is the distance at which χ² has risen by 1. The flat line lies 0.1052 ÷ 0.0797 = 1.32 of them away.
+**Say:** for every slope the best b is the one whose misses add to 0, so the line always passes the mean point. A slope larger by one unit lowers the miss of a year by that year's distance from the middle, x − 4.5. Squared and added, the squares give 4.189 and 82.5 (a − 0.1052)²; the doubled products add to 0, as they did for the mean.
+**Say:** check at a = 0, the flat line: 4.189 + 82.5 × 0.10524² = 5.103, the S of the slide before.
+**Say:** the same form as for the mean, with 82.5 where 10 stood. σ_a is the distance at which χ² has risen by 1. The flat line lies 0.1052 ÷ 0.0797 = 1.32 of them away.
+**If asked:** why the products add to 0: both partial derivatives are 0 at the best line; the algebra is in "For the Curious".
 **Say:** years far from the middle hold the line best: more years, a larger sum, a smaller ±.
 (~2.5 min)
 -->
@@ -1283,39 +1288,42 @@ class: fill
 
 # The Misses of the 1881–2024 **Line**, in Order
 
-<div class="note-text">2015–2024: ten of ten above, on average by 1.17 °C. Ten coin tosses all on one side: 2 × 0.5¹⁰ = 0.2%.</div>
+<div class="note-text">2013–2024: twelve of twelve above. A run of 12 somewhere in 134 fair coin tosses: 3% of cases.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p10_misses_134.svg">
 
 <!--
 **Ask:** if a straight line described these years, how would its misses look in order?
-**Say:** scattered about zero all along. Here they are above, below, then above again: 24 of the 30 years 1961–1990 lie below, all of the last ten above. One line does not describe these 134 years, however small its ±.
+**Say:** scattered about zero all along. Here they are above, below, then above again: 24 of the 30 years 1961–1990 lie below, all of the last ten above, on average by 1.17 °C. One line does not describe these 134 years, however small its ±.
+**If asked:** ten years named before looking fall all on one side in 2 × 0.5¹⁰ = 0.2% of cases; these were picked after looking, so the whole record counts: 3%.
 (~2 min)
 -->
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # The Fall of χ² When a Term Is **Added**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
-| Years | the slope, a x, added to b | a bend, c x², added to a x + b |
-|--|--|--|
-| 2015–2024 | 1.74 | 0.87 |
-| 1991–2024 | 23.9 | 3.29 |
-| 1961–2024 | 47.1 | 5.21 |
-| 1881–2024 | 6.87 | 23.2 |
+| χ² falls by | 2015–2024 | 1991–2024 | 1961–2024 | 1881–2024 |
+|--|--|--|--|--|
+| the slope, a x, added to b | 1.74 | 23.9 | 47.1 | 6.87 |
+| a bend, c x², added to a x + b | 0.87 | 3.29 | 5.21 | 23.2 |
+| stays | neither | the slope | both | both |
 
 </div>
 
-<div class="note-text mt-md">The fall: the added number ÷ its ±, squared (1.32² = 1.74). An unneeded term gives 1 on average, more than 3.84 = 1.96² in 1 case of 20.</div>
+<div class="note-text mt-sm">The fall is (number ÷ its ±)²: 1.32² = 1.74. Above 3.84 = 1.96² the term stays; 1 unneeded in 20 passes.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p10_line_and_bend.svg">
 
 <!--
-**Say:** one rule for both columns: a term stays if χ² falls by more than 3.84. Ten years: neither the slope nor the bend; they do not establish the trend. From 1991: the slope, no bend: a line is enough. From 1881 the bend takes 23 off: not a straight line.
-**Say:** from 1961 the bend is borderline, 5.21.
-**If asked:** with the 1994 change of source taken out the bends give 18.4, 5.0 and 4.4 from 1881, 1961 and 1991: the last two both just above 3.84.
+**Say:** one rule for both rows: a term stays if χ² falls by more than 3.84; an unneeded one takes off 1 on average. Ten years: neither; they do not establish the trend. From 1991: the slope, no bend: a line is enough. From 1961 the bend stays too, 5.21: its slope runs from −0.1 °C per decade in 1961 to +0.9 in 2024, and the line's +0.39 is the average. From 1881 the bend takes off 23: not a straight line.
+**If asked:** with σ_i from the same ten points the 1-in-20 fall is 2.31² = 5.3; 3.84 is its value for many points (4.15 for 34 years, 4.0 for 64). Every row keeps its answer.
+**If asked:** the 1994 change of source taken out, the bend from 1991 gives 4.4; neighbouring years alike (the next slide) bring that to 2.8 to 3.6, below the limit. From 1961 the same allowance turns 5.2 into 3.2 to 4.2: the record does not settle that bend, and the answer from 1991 does not use it.
 (~2.5 min)
 -->
 
@@ -1331,7 +1339,7 @@ hideInToc: true
 |--|--|
 | The start year | +0.393 from 1961, +1.30 from 2010 |
 | How the daily mean is made: source `r` to 1993, `S` from 1994 | a step of 0.25 °C; taken out, +0.55 → +0.51 from 1991, +0.393 → +0.336 from 1961 |
-| Neighbouring years alike: r = 0.24 between a year's miss and the next | the ± from 1961 up to 1.3 times larger: 0.057 → 0.073, z 6.9 → 5.4 |
+| Neighbouring years alike: correlation r = 0.24 (0 unrelated, 1 the same) of a year's miss and the next | the ± from 1961 up to 1.3 times larger: 0.057 → 0.073, z 6.9 → 5.4 |
 | Missing days: 2024 has 355 of 366 | filled with their 1991–2020 means, 9.32 → 9.16 °C; ten years +1.05 → +0.97 |
 
 </div>
@@ -1350,7 +1358,7 @@ class: demo
 
 # **Overfitting**: a Polynomial Through Every Point
 
-<div class="note-text">Polynomial: a sum of powers of x up to its degree. Typical miss of a year left out: line: 0.82 °C, degree 8: 38.7 °C.</div>
+<div class="note-text">Polynomial: powers of x, added. Typical miss of a left-out year: 0.79 °C (flat line), 0.82 (line), 38.7 (degree 8).</div>
 
 <PolyDegree src="p10_yearly_means" :degree="1" :check="2014" leave-out class="fig-fill mt-sm" />
 
@@ -1358,7 +1366,7 @@ class: demo
 **Do:** degree 1: χ² = 8.00, 2014 missed by +0.25 °C (measured 7.70). Degree 9: χ² = 0, 2014 missed by +124 °C. Then "one left out", degree 1 and degree 8: 2024 missed by +1.25 and +86.
 **Say:** ten parameters for ten points pass through every year and say nothing about a year outside. χ² falls with every degree; the miss of a year left out does not.
 **Say:** the typical miss, the root of the mean squared miss of the ten years, each left out once, is 0.79 °C for a flat line and 0.82 for a sloped one: ten years do not establish the trend, the same answer as before.
-**If asked:** the largest fall, 3.74 at degree 4, is below 3.84, and one of nine falls that large comes in 39% of cases by chance. From 1991 the line wins over the flat one, 0.67 against 0.85; from 1961, 0.86 against 1.12.
+**If asked:** the largest fall, 3.74 at degree 4, is below 3.84, and one of nine falls that large comes in 39% of cases by chance. From 1991 the line wins over the flat one, 0.67 against 0.85 °C; from 1961, 0.86 against 1.12. A bend gives 0.65 and 0.84: 0.02 °C better than the line in both.
 (~3.5 min)
 -->
 
@@ -1483,24 +1491,26 @@ class: fill
 
 <div class="card card-primary pad-compact table-compact">
 
-| Years | °C per decade | z |
+| From | °C per decade | z |
 |--|--|--|
-| 2015–2024 | +1.05 ± 0.80 | 1.3 |
-| 1991–2024 | +0.55 ± 0.11 | 4.9 |
-| 1961–2024 | +0.393 ± 0.057 | 6.9 |
-| 1881–2024 (machine) | +0.054 ± 0.020 | 2.6 |
+| 2015 | +1.05 ± 0.80 | 1.3 |
+| 1991 | +0.55 ± 0.11 | 4.9 |
+| 1961, bend | +0.393 ± 0.057 | 6.9 |
+| 1881, bend | +0.054 ± 0.020 | 2.6 |
 
 </div>
 
-<div class="note-text mt-sm">1881–2024: no straight line. Not in the ±: the start year (+0.393 to +1.30); the 1994 change of source (−0.058 from 1961); 2024's missing days (−0.09).</div>
+<div class="note-text mt-sm">To 2024; bend: not straight. Not in the ±: start year (+0.393 to +1.30); 1994 source change (−0.04 from 1991, −0.06 from 1961); missing days (−0.01).</div>
 
 </div>
 
 </div>
 
 <!--
-**Say:** yes, Vilnius has warmed: +0.55 ± 0.11 °C per decade since 1991, five standard errors from zero, and a line is enough for these years; with its start year and what the ± leaves out written beside it.
+**Say:** yes, Vilnius has warmed: +0.55 ± 0.11 °C per decade since 1991, five standard errors from zero, and a line is enough for these years (the bend's fall of 3.29 is below 3.84); with its start year and what the ± leaves out written beside it.
+**Say:** the machine fitted a line from 1881. From 1961 and from 1881 a bend stays: there the slope is the average over the years, not the pace of any one of them.
 **Say:** the same valley and the same step fit a peak on a background, where the error bars come from counting, and train a classifier.
+**If asked:** 2024's missing days filled in: −0.09 on the ten years' slope, −0.01 on the one from 1991.
 (~2 min)
 -->
 
@@ -1593,7 +1603,15 @@ hideInToc: true
   \sum (y_i − \hat{\mu}) = 0 : \quad S(\mu) = S(\hat{\mu}) + N (\mu − \hat{\mu})^2
 " />
 
-<div class="note-text mt-md">The misses from the mean add to 0, so the middle term is gone. The line, b following a: S(a) = S(â) + (a − â)² Σ (x<sub>i</sub> − 4.5)².</div>
+<div class="note-text mt-sm">The misses from the mean add to 0. For the slope, with d̂<sub>i</sub> the misses of the best line:</div>
+
+<FormulaSteps class="mt-sm" steps="
+  d_i = \hat{d}_i − (a − \hat{a}) (x_i − 4.5)
+  \sum d_i^2 = \sum \hat{d}_i^2 − 2 (a − \hat{a}) \sum \hat{d}_i (x_i − 4.5) + (a − \hat{a})^2 \sum (x_i − 4.5)^2
+  \sum \hat{d}_i (x_i − 4.5) = 0 : \quad S(a) = S(\hat{a}) + (a − \hat{a})^2 \sum (x_i − 4.5)^2
+" />
+
+<div class="note-text mt-sm">Both partial derivatives are 0 at the best line: Σ d̂<sub>i</sub> x<sub>i</sub> = 0 and Σ d̂<sub>i</sub> = 0, so Σ d̂<sub>i</sub> (x<sub>i</sub> − 4.5) = 0.</div>
 
 ---
 hideInToc: true
@@ -1610,7 +1628,7 @@ class: fill
 
 Ten values drawn about 7.559 + 0.1052 x with a scatter of 0.724 °C, fitted, 1000 times.
 
-Mean slope +1.04, scatter 0.81 per decade. Within ± 1 of their own standard errors of 1.05: 629 of 1000; within ± 2.31: 950.
+Mean slope +1.04, scatter 0.81 °C per decade. The true slope, +1.05, lies within one of a decade's own standard errors in 629 of 1000, within 2.31 in 950.
 
 </div>
 
@@ -1674,7 +1692,7 @@ hideInToc: true
 <FormulaSteps steps="
   p(y_i) = c \, e^{−z_i^2 / 2}
   p(y_1) \times p(y_2) \times \ldots \times p(y_{10}) = c^{10} \, e^{−\chi^2 / 2}
-  −2 \ln (\text{product}) = \chi^2 − 20 \ln c
+  −2 \ln (\text{product}) = \chi^2 − 20 \, \ln \, c
 " />
 
 <div class="note-text mt-md">If each year scatters as a Gaussian about the line, the product of the ten probabilities, the likelihood, is largest where χ² is smallest.</div>

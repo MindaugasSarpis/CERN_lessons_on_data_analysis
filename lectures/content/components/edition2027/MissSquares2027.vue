@@ -200,7 +200,7 @@ const readout = computed(() => {
   ]
   if (bySize.value) out.push({ wide: `sizes: ${rows.value.map((r) => fmt(Math.abs(r.d), diffFormat.value)).join(' + ')} = ${fmt(sizeSum.value, { digits: 3, trim: 2 })} ${props.unit}`, tone: 'accent' })
   else if (stage.value >= 1) out.push({ wide: `*S* = ${rows.value.map((r) => r.square).join(' + ')} ${approx.value} ${fmt(S.value, { digits: 2 })} ${props.unit}²`, tone: 'accent' })
-  if (stage.value >= 2 && props.tangent) out.push({ label: 'slope of *S*, [d*S*|d*μ*]', value: fmt(slope.value, { digits: 2, sign: true }), unit: props.unit })
+  if (stage.value >= 2 && props.tangent) out.push({ label: 'slope of *S*, [*dS*|*dμ*]', value: fmt(slope.value, { digits: 2, sign: true }), unit: props.unit })
   return out
 })
 

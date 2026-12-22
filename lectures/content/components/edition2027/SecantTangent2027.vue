@@ -119,7 +119,7 @@ const readout = computed(() => [
   { label: '*S*(*μ*)', value: fmt(S0.value, { digits: 6, trim: 3 }), unit: `${props.unit}²` },
   { label: '*S*(*μ* + *h*)', value: fmt(S1.value, { digits: 6, trim: 3 }), unit: `${props.unit}²` },
   { label: 'secant: [*S*(*μ* + *h*) − *S*(*μ*)|*h*]', value: fmt(secant.value, { digits: 3, trim: 2, sign: true }), unit: props.unit, tone: 'warn' },
-  { label: 'tangent: [d*S*|d*μ*]', value: fmt(tangent.value, { digits: 3, trim: 2, sign: true }), unit: props.unit },
+  { label: 'tangent: [*dS*|*dμ*]', value: fmt(tangent.value, { digits: 3, trim: 2, sign: true }), unit: props.unit },
   { label: 'secant − tangent', value: fmt(secant.value - tangent.value, { digits: 3, trim: 2 }), unit: props.unit, tone: 'dim' },
 ])
 const hButtons = computed(() => props.steps.map((v) => ({ id: v, label: fmt(v) })))

@@ -1716,8 +1716,8 @@ the deck and `lecture_10.md` carry the present ones. Every new number is in
 | 50 | 65% and 95% from Student's t; ten years do not establish the trend |
 | 51 | `StartYear` from 1881, with the pulls and the longest run |
 | 52 (new) | the misses of the 1881–2024 line, in order |
-| 53 (new) | the fall of χ² when a slope or c x² is added: more than 3.84 to keep a term; replaces "χ² With and Without the Slope" |
+| 53 (new) | the fall of χ² when a slope or c x² is added: more than 3.84 to keep a term; replaces "χ² With and Without the Slope". By this rule the bend stays from 1961 (5.21) and from 1881 (23.2), not from 1991 (3.29) |
 | 54 | neighbouring years alike: ± from 1961 up to 1.3 times larger |
 | 55 | `PolyDegree` compares with 2014, a measured year outside the fit, and with each year left out |
 | 59, 60 | the planets' misses in % under the settled fit |
-| 61 | z of 1881–2024 is 2.6 (0.0536 ÷ 0.0205), not 2.7; no straight line |
+| 61 | z of 1881–2024 is 2.6 (0.0536 ÷ 0.0205), not 2.7; the windows from 1961 and from 1881 are marked: a bend stays |

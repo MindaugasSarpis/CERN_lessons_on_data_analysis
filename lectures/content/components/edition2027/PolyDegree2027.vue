@@ -26,7 +26,8 @@
   The ten yearly means with ± σ_i; the polynomial of degree d (d + 1
   parameters) with the smallest S, drawn to the forecast year and cut at the
   plot's edges; its value there as a dot with its number or, off the plot, an
-  arrow at the edge with its number; the straight line (degree 1) dashed
+  arrow at the edge with its number (with `check` the number stands at the
+  top of the plot, clear of the points); the straight line (degree 1) dashed
   behind it. The slider, the buttons or a row of the table pick the degree;
   the table shows the rows from degree 0 up to the highest degree chosen.
 
@@ -167,10 +168,13 @@ const mark = computed(() => {
   const v = fit.value.at
   const x = A.x(xc.value)
   const text = `${fmt(v, { digits: 2 })} °C`
-  const right = x < A.box.l + A.box.w / 2                  // the text goes to the side with room
+  // compared with a measured year: the number stands at the top of the plot, over the
+  // middle years, where neither the points nor the curves come; beside an arrow that is there
+  const mid = A.box.l + A.box.w / 2
+  const top = { mid: true, tx: v > props.yRange[1] && Math.abs(x - mid) < 110 ? mid + (x > mid ? -115 : 115) : mid, ty: A.box.t + 20 }
   if (inY(v)) {
     const y = A.y(v)
-    if (props.check != null) return { off: false, x, y, right, tx: right ? x + 11 : x - 11, ty: y > (oneOut.value ? pts.value[outIndex.value].y : open.value?.y ?? y) ? y + 17 : y - 9, text }
+    if (props.check != null) return { off: false, x, y, ...top, text }
     return { off: false, x, y, tx: x + 8, ty: y > A.box.b - 34 ? y - 14 : y + 24, text }
   }
   const up = v > props.yRange[1]
@@ -180,10 +184,10 @@ const mark = computed(() => {
     off: true,
     shaft: `M${x} ${tip + s * 30}V${tip + s * 8}`,
     head: `M${x} ${tip}l-5 ${s * 10}h10z`,
-    right: props.check != null && right,
-    tx: props.check != null && right ? x + 10 : x - 10,
+    tx: x - 10,
     ty: tip + s * 20 + 5,
     text,
+    ...(props.check != null ? top : {}),
   }
 })
 
@@ -241,7 +245,7 @@ const label = computed(() => {
               <path class="pdg-head" :d="mark.head" />
             </template>
             <circle v-else :cx="mark.x" :cy="mark.y" r="6" />
-            <text class="pdg-marktext dm-halo" :x="mark.tx" :y="mark.ty" :text-anchor="mark.right ? 'start' : 'end'">{{ oneOut ? sel.years[outIndex] : atYear }}: {{ mark.text }}</text>
+            <text class="pdg-marktext dm-halo" :x="mark.tx" :y="mark.ty" :text-anchor="mark.mid ? 'middle' : 'end'">{{ oneOut ? sel.years[outIndex] : atYear }}{{ mark.mid ? ' on the curve' : '' }}: {{ mark.text }}</text>
           </g>
           <g v-if="d !== 1">
             <path class="pdg-line" :d="`M${legendX} ${ax.box.b - 38}h28`" />
