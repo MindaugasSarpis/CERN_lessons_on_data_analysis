@@ -230,5 +230,9 @@
    "name": "DAGDA"
   }
  ],
- "note": "selection: [comparisons, swaps]; insertion: [comparisons, moves]; merge: comparisons; 16 = the first 16 of the 32 LG stations, file order"
+ "note": "selection: [comparisons, swaps]; insertion: [comparisons, moves]; merge: comparisons; 16 = the first 16 of the 32 LG stations, file order; sets: the heading SortSteps gives the bars of a size",
+ "sets": {
+  "16": "the file's first 16 LG stations (Latvia)",
+  "32": "the file's 32 LG stations (Latvia)"
+ }
 }

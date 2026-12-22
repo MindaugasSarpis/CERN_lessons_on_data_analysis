@@ -1,639 +1,938 @@
 {
  "N": 133041,
  "log2_N": 17.02,
+ "preset_order": [
+  "Vilnius",
+  "Kaunas",
+  "first id",
+  "last id",
+  "not in the list"
+ ],
  "presets": {
   "Kaunas": {
    "found": true,
+   "in_list_place": 41651,
    "line": 41651,
    "scan": 41651,
    "steps": 15,
+   "tail": [
+    {
+     "id": "LH000026518",
+     "place": 41640
+    },
+    {
+     "id": "LH000026524",
+     "place": 41641
+    },
+    {
+     "id": "LH000026529",
+     "place": 41642
+    },
+    {
+     "id": "LH000026531",
+     "place": 41643
+    },
+    {
+     "id": "LH000026547",
+     "place": 41644
+    },
+    {
+     "id": "LH000026600",
+     "place": 41645
+    },
+    {
+     "id": "LH000026603",
+     "place": 41646
+    },
+    {
+     "id": "LH000026614",
+     "place": 41647
+    },
+    {
+     "id": "LH000026615",
+     "place": 41648
+    },
+    {
+     "id": "LH000026620",
+     "place": 41649
+    },
+    {
+     "id": "LH000026621",
+     "place": 41650
+    },
+    {
+     "id": "LH000026629",
+     "place": 41651
+    },
+    {
+     "id": "LH000026633",
+     "place": 41652
+    },
+    {
+     "id": "LH000026634",
+     "place": 41653
+    },
+    {
+     "id": "LH000026713",
+     "place": 41654
+    }
+   ],
    "trace": [
     {
      "left": 133041,
      "middle_id": "US1GAMT0005",
-     "middle_line": 66521,
+     "middle_place": 66521,
      "name": "CAMILLA 6.4 NE",
      "verdict": "larger"
     },
     {
      "left": 66520,
      "middle_id": "CAN08205900",
-     "middle_line": 33260,
+     "middle_place": 33260,
      "name": "TRAFALGAR",
      "verdict": "smaller"
     },
     {
      "left": 33260,
      "middle_id": "SF000298630",
-     "middle_line": 49890,
+     "middle_place": 49890,
      "name": "MILLWOOD (BOS)",
      "verdict": "larger"
     },
     {
      "left": 16629,
      "middle_id": "KZ000038444",
-     "middle_line": 41575,
+     "middle_place": 41575,
      "name": "UROCICE-BUZAY",
      "verdict": "smaller"
     },
     {
      "left": 8314,
      "middle_id": "MXN00024141",
-     "middle_line": 45732,
+     "middle_place": 45732,
      "name": "E.T.A. 214 SAN VICENTE TANCUA",
      "verdict": "larger"
     },
     {
      "left": 4156,
      "middle_id": "MXN00012201",
-     "middle_line": 43653,
+     "middle_place": 43653,
      "name": "COSTA AZUL",
      "verdict": "larger"
     },
     {
      "left": 2077,
      "middle_id": "MXN00007021",
-     "middle_line": 42614,
+     "middle_place": 42614,
      "name": "CATARINITAS",
      "verdict": "larger"
     },
     {
      "left": 1038,
      "middle_id": "MXN00002020",
-     "middle_line": 42094,
+     "middle_place": 42094,
      "name": "EL MAYOR",
      "verdict": "larger"
     },
     {
      "left": 518,
      "middle_id": "ML000061270",
-     "middle_line": 41834,
+     "middle_place": 41834,
      "name": "KITA",
      "verdict": "larger"
     },
     {
      "left": 258,
      "middle_id": "LYM00062120",
-     "middle_line": 41704,
+     "middle_place": 41704,
      "name": "GARIAT EL-SHARGHIA",
      "verdict": "larger"
     },
     {
      "left": 128,
      "middle_id": "LH000026515",
-     "middle_line": 41639,
+     "middle_place": 41639,
      "name": "TELCHAJ",
      "verdict": "smaller"
     },
     {
      "left": 64,
      "middle_id": "LT002970830",
-     "middle_line": 41671,
+     "middle_place": 41671,
      "name": "LERIBE",
      "verdict": "larger"
     },
     {
      "left": 31,
      "middle_id": "LH000026728",
-     "middle_line": 41655,
+     "middle_place": 41655,
      "name": "LAZDIJAI",
      "verdict": "larger"
     },
     {
      "left": 15,
      "middle_id": "LH000026614",
-     "middle_line": 41647,
+     "middle_place": 41647,
      "name": "SOVETSK",
      "verdict": "smaller"
     },
     {
      "left": 7,
      "middle_id": "LH000026629",
-     "middle_line": 41651,
+     "middle_place": 41651,
      "name": "KAUNAS",
      "verdict": "found"
     }
    ],
-   "wanted": "LH000026629"
+   "wanted": "LH000026629",
+   "wanted_name": "KAUNAS"
   },
   "Vilnius": {
    "found": true,
+   "in_list_place": 41656,
    "line": 41656,
    "scan": 41656,
    "steps": 17,
+   "tail": [
+    {
+     "id": "LH000026730",
+     "place": 41656
+    },
+    {
+     "id": "LH000026737",
+     "place": 41657
+    },
+    {
+     "id": "LIM00065660",
+     "place": 41658
+    },
+    {
+     "id": "LO000011934",
+     "place": 41659
+    },
+    {
+     "id": "LOE00105562",
+     "place": 41660
+    },
+    {
+     "id": "LOE00116344",
+     "place": 41661
+    },
+    {
+     "id": "LOE00116364",
+     "place": 41662
+    },
+    {
+     "id": "LOM00011826",
+     "place": 41663
+    },
+    {
+     "id": "LOM00011903",
+     "place": 41664
+    },
+    {
+     "id": "LQC00914701",
+     "place": 41665
+    },
+    {
+     "id": "LQW00020603",
+     "place": 41666
+    },
+    {
+     "id": "LQW00020604",
+     "place": 41667
+    },
+    {
+     "id": "LT002073370",
+     "place": 41668
+    },
+    {
+     "id": "LT002334390",
+     "place": 41669
+    },
+    {
+     "id": "LT002638590",
+     "place": 41670
+    }
+   ],
    "trace": [
     {
      "left": 133041,
      "middle_id": "US1GAMT0005",
-     "middle_line": 66521,
+     "middle_place": 66521,
      "name": "CAMILLA 6.4 NE",
      "verdict": "larger"
     },
     {
      "left": 66520,
      "middle_id": "CAN08205900",
-     "middle_line": 33260,
+     "middle_place": 33260,
      "name": "TRAFALGAR",
      "verdict": "smaller"
     },
     {
      "left": 33260,
      "middle_id": "SF000298630",
-     "middle_line": 49890,
+     "middle_place": 49890,
      "name": "MILLWOOD (BOS)",
      "verdict": "larger"
     },
     {
      "left": 16629,
      "middle_id": "KZ000038444",
-     "middle_line": 41575,
+     "middle_place": 41575,
      "name": "UROCICE-BUZAY",
      "verdict": "smaller"
     },
     {
      "left": 8314,
      "middle_id": "MXN00024141",
-     "middle_line": 45732,
+     "middle_place": 45732,
      "name": "E.T.A. 214 SAN VICENTE TANCUA",
      "verdict": "larger"
     },
     {
      "left": 4156,
      "middle_id": "MXN00012201",
-     "middle_line": 43653,
+     "middle_place": 43653,
      "name": "COSTA AZUL",
      "verdict": "larger"
     },
     {
      "left": 2077,
      "middle_id": "MXN00007021",
-     "middle_line": 42614,
+     "middle_place": 42614,
      "name": "CATARINITAS",
      "verdict": "larger"
     },
     {
      "left": 1038,
      "middle_id": "MXN00002020",
-     "middle_line": 42094,
+     "middle_place": 42094,
      "name": "EL MAYOR",
      "verdict": "larger"
     },
     {
      "left": 518,
      "middle_id": "ML000061270",
-     "middle_line": 41834,
+     "middle_place": 41834,
      "name": "KITA",
      "verdict": "larger"
     },
     {
      "left": 258,
      "middle_id": "LYM00062120",
-     "middle_line": 41704,
+     "middle_place": 41704,
      "name": "GARIAT EL-SHARGHIA",
      "verdict": "larger"
     },
     {
      "left": 128,
      "middle_id": "LH000026515",
-     "middle_line": 41639,
+     "middle_place": 41639,
      "name": "TELCHAJ",
      "verdict": "smaller"
     },
     {
      "left": 64,
      "middle_id": "LT002970830",
-     "middle_line": 41671,
+     "middle_place": 41671,
      "name": "LERIBE",
      "verdict": "larger"
     },
     {
      "left": 31,
      "middle_id": "LH000026728",
-     "middle_line": 41655,
+     "middle_place": 41655,
      "name": "LAZDIJAI",
      "verdict": "smaller"
     },
     {
      "left": 15,
      "middle_id": "LOM00011826",
-     "middle_line": 41663,
+     "middle_place": 41663,
      "name": "PIESTANY",
      "verdict": "larger"
     },
     {
      "left": 7,
      "middle_id": "LO000011934",
-     "middle_line": 41659,
+     "middle_place": 41659,
      "name": "POPRAD/TATRY",
      "verdict": "larger"
     },
     {
      "left": 3,
      "middle_id": "LH000026737",
-     "middle_line": 41657,
+     "middle_place": 41657,
      "name": "VARENA",
      "verdict": "larger"
     },
     {
      "left": 1,
      "middle_id": "LH000026730",
-     "middle_line": 41656,
+     "middle_place": 41656,
      "name": "VILNIUS",
      "verdict": "found"
     }
    ],
-   "wanted": "LH000026730"
+   "wanted": "LH000026730",
+   "wanted_name": "VILNIUS"
   },
   "first id": {
    "found": true,
+   "in_list_place": 1,
    "line": 1,
    "scan": 1,
    "steps": 17,
+   "tail": [
+    {
+     "id": "ACW00011604",
+     "place": 1
+    },
+    {
+     "id": "ACW00011647",
+     "place": 2
+    },
+    {
+     "id": "AE000041196",
+     "place": 3
+    },
+    {
+     "id": "AEM00041194",
+     "place": 4
+    },
+    {
+     "id": "AEM00041217",
+     "place": 5
+    },
+    {
+     "id": "AEM00041218",
+     "place": 6
+    },
+    {
+     "id": "AF000040930",
+     "place": 7
+    },
+    {
+     "id": "AFM00040938",
+     "place": 8
+    },
+    {
+     "id": "AFM00040948",
+     "place": 9
+    },
+    {
+     "id": "AFM00040990",
+     "place": 10
+    },
+    {
+     "id": "AG000060390",
+     "place": 11
+    },
+    {
+     "id": "AG000060590",
+     "place": 12
+    },
+    {
+     "id": "AG000060611",
+     "place": 13
+    },
+    {
+     "id": "AG000060680",
+     "place": 14
+    },
+    {
+     "id": "AGE00135039",
+     "place": 15
+    }
+   ],
    "trace": [
     {
      "left": 133041,
      "middle_id": "US1GAMT0005",
-     "middle_line": 66521,
+     "middle_place": 66521,
      "name": "CAMILLA 6.4 NE",
      "verdict": "larger"
     },
     {
      "left": 66520,
      "middle_id": "CAN08205900",
-     "middle_line": 33260,
+     "middle_place": 33260,
      "name": "TRAFALGAR",
      "verdict": "larger"
     },
     {
      "left": 33259,
      "middle_id": "ASN00091223",
-     "middle_line": 16630,
+     "middle_place": 16630,
      "name": "MARRAWAH",
      "verdict": "larger"
     },
     {
      "left": 16629,
      "middle_id": "ASN00041057",
-     "middle_line": 8315,
+     "middle_place": 8315,
      "name": "KILLARNEY POLICE STATION",
      "verdict": "larger"
     },
     {
      "left": 8314,
      "middle_id": "ASN00018128",
-     "middle_line": 4157,
+     "middle_place": 4157,
      "name": "KARCULTABY",
      "verdict": "larger"
     },
     {
      "left": 4156,
      "middle_id": "ASN00010032",
-     "middle_line": 2078,
+     "middle_place": 2078,
      "name": "COWCOWING",
      "verdict": "larger"
     },
     {
      "left": 2077,
      "middle_id": "ASN00007201",
-     "middle_line": 1039,
+     "middle_place": 1039,
      "name": "WALDBURG",
      "verdict": "larger"
     },
     {
      "left": 1038,
      "middle_id": "ASN00003065",
-     "middle_line": 519,
+     "middle_place": 519,
      "name": "KALYEEDA",
      "verdict": "larger"
     },
     {
      "left": 518,
      "middle_id": "AR000000013",
-     "middle_line": 259,
+     "middle_place": 259,
      "name": "PUJOL",
      "verdict": "larger"
     },
     {
      "left": 258,
      "middle_id": "AJ000037849",
-     "middle_line": 129,
+     "middle_place": 129,
      "name": "GAZIMAMMAD AERODROM",
      "verdict": "larger"
     },
     {
      "left": 128,
      "middle_id": "AGM00060490",
-     "middle_line": 64,
+     "middle_place": 64,
      "name": "ES SENIA",
      "verdict": "larger"
     },
     {
      "left": 63,
      "middle_id": "AGE00147720",
-     "middle_line": 32,
+     "middle_place": 32,
      "name": "GERYVILLE (EL-BAYADH)",
      "verdict": "larger"
     },
     {
      "left": 31,
      "middle_id": "AGE00147704",
-     "middle_line": 16,
+     "middle_place": 16,
      "name": "ANNABA-CAP DE GARDE",
      "verdict": "larger"
     },
     {
      "left": 15,
      "middle_id": "AFM00040938",
-     "middle_line": 8,
+     "middle_place": 8,
      "name": "HERAT",
      "verdict": "larger"
     },
     {
      "left": 7,
      "middle_id": "AEM00041194",
-     "middle_line": 4,
+     "middle_place": 4,
      "name": "DUBAI INTL",
      "verdict": "larger"
     },
     {
      "left": 3,
      "middle_id": "ACW00011647",
-     "middle_line": 2,
+     "middle_place": 2,
      "name": "ST JOHNS",
      "verdict": "larger"
     },
     {
      "left": 1,
      "middle_id": "ACW00011604",
-     "middle_line": 1,
+     "middle_place": 1,
      "name": "ST JOHNS COOLIDGE FLD",
      "verdict": "found"
     }
    ],
-   "wanted": "ACW00011604"
+   "wanted": "ACW00011604",
+   "wanted_name": "ST JOHNS COOLIDGE FLD"
   },
   "last id": {
    "found": true,
+   "in_list_place": 133041,
    "line": 133041,
    "scan": 133041,
    "steps": 18,
+   "tail": [
+    {
+     "id": "ZI000067889",
+     "place": 133034
+    },
+    {
+     "id": "ZI000067964",
+     "place": 133035
+    },
+    {
+     "id": "ZI000067965",
+     "place": 133036
+    },
+    {
+     "id": "ZI000067969",
+     "place": 133037
+    },
+    {
+     "id": "ZI000067975",
+     "place": 133038
+    },
+    {
+     "id": "ZI000067977",
+     "place": 133039
+    },
+    {
+     "id": "ZI000067983",
+     "place": 133040
+    },
+    {
+     "id": "ZI000067991",
+     "place": 133041
+    }
+   ],
    "trace": [
     {
      "left": 133041,
      "middle_id": "US1GAMT0005",
-     "middle_line": 66521,
+     "middle_place": 66521,
      "name": "CAMILLA 6.4 NE",
      "verdict": "smaller"
     },
     {
      "left": 66520,
      "middle_id": "US1TXWA0037",
-     "middle_line": 99781,
+     "middle_place": 99781,
      "name": "BRENHAM 1.5 NW",
      "verdict": "smaller"
     },
     {
      "left": 33260,
      "middle_id": "USC00273850",
-     "middle_line": 116411,
+     "middle_place": 116411,
      "name": "HANOVER",
      "verdict": "smaller"
     },
     {
      "left": 16630,
      "middle_id": "USC00444414",
-     "middle_line": 124726,
+     "middle_place": 124726,
      "name": "JOHN H KERR DAM",
      "verdict": "smaller"
     },
     {
      "left": 8315,
      "middle_id": "USR0000MHCK",
-     "middle_line": 128884,
+     "middle_place": 128884,
      "name": "HANCOCK MISSISSIPPI",
      "verdict": "smaller"
     },
     {
      "left": 4157,
      "middle_id": "USW00014741",
-     "middle_line": 130963,
+     "middle_place": 130963,
      "name": "BROOKVILLE FAA AP",
      "verdict": "smaller"
     },
     {
      "left": 2078,
      "middle_id": "USW00093903",
-     "middle_line": 132002,
+     "middle_place": 132002,
      "name": "FT WORTH EAGLE MT LK",
      "verdict": "smaller"
     },
     {
      "left": 1039,
      "middle_id": "VE000005484",
-     "middle_line": 132522,
+     "middle_place": 132522,
      "name": "PUERTO CARRENO/A.GU",
      "verdict": "smaller"
     },
     {
      "left": 519,
      "middle_id": "WA005706370",
-     "middle_line": 132782,
+     "middle_place": 132782,
      "name": "DUINEVELD",
      "verdict": "smaller"
     },
     {
      "left": 259,
      "middle_id": "WA008746490",
-     "middle_line": 132912,
+     "middle_place": 132912,
      "name": "OMANTUMBA",
      "verdict": "smaller"
     },
     {
      "left": 129,
      "middle_id": "WA011037970",
-     "middle_line": 132977,
+     "middle_place": 132977,
      "name": "TSINTSABIS",
      "verdict": "smaller"
     },
     {
      "left": 64,
      "middle_id": "ZA000067551",
-     "middle_line": 133009,
+     "middle_place": 133009,
      "name": "SOLWEZI",
      "verdict": "smaller"
     },
     {
      "left": 32,
      "middle_id": "ZI000067775",
-     "middle_line": 133025,
+     "middle_place": 133025,
      "name": "HARARE (KUTSAGA)",
      "verdict": "smaller"
     },
     {
      "left": 16,
      "middle_id": "ZI000067867",
-     "middle_line": 133033,
+     "middle_place": 133033,
      "name": "GWERU",
      "verdict": "smaller"
     },
     {
      "left": 8,
      "middle_id": "ZI000067969",
-     "middle_line": 133037,
+     "middle_place": 133037,
      "name": "WEST NICHOLSON",
      "verdict": "smaller"
     },
     {
      "left": 4,
      "middle_id": "ZI000067977",
-     "middle_line": 133039,
+     "middle_place": 133039,
      "name": "BUFFALO RANGE",
      "verdict": "smaller"
     },
     {
      "left": 2,
      "middle_id": "ZI000067983",
-     "middle_line": 133040,
+     "middle_place": 133040,
      "name": "CHIPINGE",
      "verdict": "smaller"
     },
     {
      "left": 1,
      "middle_id": "ZI000067991",
-     "middle_line": 133041,
+     "middle_place": 133041,
      "name": "BEITBRIDGE",
      "verdict": "found"
     }
    ],
-   "wanted": "ZI000067991"
+   "wanted": "ZI000067991",
+   "wanted_name": "BEITBRIDGE"
   },
   "not in the list": {
    "found": false,
+   "in_list_place": null,
    "line": null,
    "scan": 133041,
    "steps": 17,
+   "tail": [
+    {
+     "id": "LH000026730",
+     "place": 41656
+    },
+    {
+     "id": "LH000026737",
+     "place": 41657
+    },
+    {
+     "id": "LIM00065660",
+     "place": 41658
+    },
+    {
+     "id": "LO000011934",
+     "place": 41659
+    },
+    {
+     "id": "LOE00105562",
+     "place": 41660
+    },
+    {
+     "id": "LOE00116344",
+     "place": 41661
+    },
+    {
+     "id": "LOE00116364",
+     "place": 41662
+    },
+    {
+     "id": "LOM00011826",
+     "place": 41663
+    },
+    {
+     "id": "LOM00011903",
+     "place": 41664
+    },
+    {
+     "id": "LQC00914701",
+     "place": 41665
+    },
+    {
+     "id": "LQW00020603",
+     "place": 41666
+    },
+    {
+     "id": "LQW00020604",
+     "place": 41667
+    },
+    {
+     "id": "LT002073370",
+     "place": 41668
+    },
+    {
+     "id": "LT002334390",
+     "place": 41669
+    },
+    {
+     "id": "LT002638590",
+     "place": 41670
+    }
+   ],
    "trace": [
     {
      "left": 133041,
      "middle_id": "US1GAMT0005",
-     "middle_line": 66521,
+     "middle_place": 66521,
      "name": "CAMILLA 6.4 NE",
      "verdict": "larger"
     },
     {
      "left": 66520,
      "middle_id": "CAN08205900",
-     "middle_line": 33260,
+     "middle_place": 33260,
      "name": "TRAFALGAR",
      "verdict": "smaller"
     },
     {
      "left": 33260,
      "middle_id": "SF000298630",
-     "middle_line": 49890,
+     "middle_place": 49890,
      "name": "MILLWOOD (BOS)",
      "verdict": "larger"
     },
     {
      "left": 16629,
      "middle_id": "KZ000038444",
-     "middle_line": 41575,
+     "middle_place": 41575,
      "name": "UROCICE-BUZAY",
      "verdict": "smaller"
     },
     {
      "left": 8314,
      "middle_id": "MXN00024141",
-     "middle_line": 45732,
+     "middle_place": 45732,
      "name": "E.T.A. 214 SAN VICENTE TANCUA",
      "verdict": "larger"
     },
     {
      "left": 4156,
      "middle_id": "MXN00012201",
-     "middle_line": 43653,
+     "middle_place": 43653,
      "name": "COSTA AZUL",
      "verdict": "larger"
     },
     {
      "left": 2077,
      "middle_id": "MXN00007021",
-     "middle_line": 42614,
+     "middle_place": 42614,
      "name": "CATARINITAS",
      "verdict": "larger"
     },
     {
      "left": 1038,
      "middle_id": "MXN00002020",
-     "middle_line": 42094,
+     "middle_place": 42094,
      "name": "EL MAYOR",
      "verdict": "larger"
     },
     {
      "left": 518,
      "middle_id": "ML000061270",
-     "middle_line": 41834,
+     "middle_place": 41834,
      "name": "KITA",
      "verdict": "larger"
     },
     {
      "left": 258,
      "middle_id": "LYM00062120",
-     "middle_line": 41704,
+     "middle_place": 41704,
      "name": "GARIAT EL-SHARGHIA",
      "verdict": "larger"
     },
     {
      "left": 128,
      "middle_id": "LH000026515",
-     "middle_line": 41639,
+     "middle_place": 41639,
      "name": "TELCHAJ",
      "verdict": "smaller"
     },
     {
      "left": 64,
      "middle_id": "LT002970830",
-     "middle_line": 41671,
+     "middle_place": 41671,
      "name": "LERIBE",
      "verdict": "larger"
     },
     {
      "left": 31,
      "middle_id": "LH000026728",
-     "middle_line": 41655,
+     "middle_place": 41655,
      "name": "LAZDIJAI",
      "verdict": "smaller"
     },
     {
      "left": 15,
      "middle_id": "LOM00011826",
-     "middle_line": 41663,
+     "middle_place": 41663,
      "name": "PIESTANY",
      "verdict": "larger"
     },
     {
      "left": 7,
      "middle_id": "LO000011934",
-     "middle_line": 41659,
+     "middle_place": 41659,
      "name": "POPRAD/TATRY",
      "verdict": "larger"
     },
     {
      "left": 3,
      "middle_id": "LH000026737",
-     "middle_line": 41657,
+     "middle_place": 41657,
      "name": "VARENA",
      "verdict": "larger"
     },
     {
      "left": 1,
      "middle_id": "LH000026730",
-     "middle_line": 41656,
+     "middle_place": 41656,
      "name": "VILNIUS",
      "verdict": "smaller"
     }
    ],
-   "wanted": "LH000026731"
+   "wanted": "LH000026731",
+   "wanted_name": null
   }
  },
  "sorted": true

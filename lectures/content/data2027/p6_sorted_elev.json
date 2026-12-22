@@ -1,5 +1,16 @@
 {
+ "below_mean_all": {
+  "percent": 68.8,
+  "values": 91495
+ },
+ "below_mean_real": {
+  "percent": 70.5,
+  "values": 90483
+ },
+ "mark": -999.9,
  "marks": 4737,
+ "mean_all": 443.0,
+ "mean_real": 496.2,
  "median": 269.4,
  "median_places": [
   64152,
@@ -14,6 +25,1399 @@
  "p75_places": [
   96228,
   96229
+ ],
+ "percent_all": [
+  {
+   "places": [
+    1331
+   ],
+   "share": 1,
+   "value": -999.9
+  },
+  {
+   "places": [
+    2661
+   ],
+   "share": 2,
+   "value": -999.9
+  },
+  {
+   "places": [
+    3992
+   ],
+   "share": 3,
+   "value": -999.9
+  },
+  {
+   "places": [
+    5322
+   ],
+   "share": 4,
+   "value": 0.0
+  },
+  {
+   "places": [
+    6653
+   ],
+   "share": 5,
+   "value": 1.8
+  },
+  {
+   "places": [
+    7983
+   ],
+   "share": 6,
+   "value": 3.0
+  },
+  {
+   "places": [
+    9313
+   ],
+   "share": 7,
+   "value": 4.9
+  },
+  {
+   "places": [
+    10644
+   ],
+   "share": 8,
+   "value": 6.1
+  },
+  {
+   "places": [
+    11974
+   ],
+   "share": 9,
+   "value": 8.0
+  },
+  {
+   "places": [
+    13305
+   ],
+   "share": 10,
+   "value": 10.0
+  },
+  {
+   "places": [
+    14635
+   ],
+   "share": 11,
+   "value": 13.0
+  },
+  {
+   "places": [
+    15965
+   ],
+   "share": 12,
+   "value": 15.2
+  },
+  {
+   "places": [
+    17296
+   ],
+   "share": 13,
+   "value": 19.5
+  },
+  {
+   "places": [
+    18626
+   ],
+   "share": 14,
+   "value": 22.9
+  },
+  {
+   "places": [
+    19957
+   ],
+   "share": 15,
+   "value": 27.0
+  },
+  {
+   "places": [
+    21287
+   ],
+   "share": 16,
+   "value": 31.0
+  },
+  {
+   "places": [
+    22617
+   ],
+   "share": 17,
+   "value": 36.6
+  },
+  {
+   "places": [
+    23948
+   ],
+   "share": 18,
+   "value": 41.8
+  },
+  {
+   "places": [
+    25278
+   ],
+   "share": 19,
+   "value": 47.5
+  },
+  {
+   "places": [
+    26609
+   ],
+   "share": 20,
+   "value": 53.9
+  },
+  {
+   "places": [
+    27939
+   ],
+   "share": 21,
+   "value": 60.0
+  },
+  {
+   "places": [
+    29270
+   ],
+   "share": 22,
+   "value": 66.4
+  },
+  {
+   "places": [
+    30600
+   ],
+   "share": 23,
+   "value": 74.0
+  },
+  {
+   "places": [
+    31930
+   ],
+   "share": 24,
+   "value": 80.0
+  },
+  {
+   "places": [
+    33261
+   ],
+   "share": 25,
+   "value": 87.2
+  },
+  {
+   "places": [
+    34591
+   ],
+   "share": 26,
+   "value": 93.9
+  },
+  {
+   "places": [
+    35922
+   ],
+   "share": 27,
+   "value": 100.6
+  },
+  {
+   "places": [
+    37252
+   ],
+   "share": 28,
+   "value": 108.8
+  },
+  {
+   "places": [
+    38582
+   ],
+   "share": 29,
+   "value": 116.1
+  },
+  {
+   "places": [
+    39913
+   ],
+   "share": 30,
+   "value": 123.7
+  },
+  {
+   "places": [
+    41243
+   ],
+   "share": 31,
+   "value": 131.1
+  },
+  {
+   "places": [
+    42574
+   ],
+   "share": 32,
+   "value": 139.9
+  },
+  {
+   "places": [
+    43904
+   ],
+   "share": 33,
+   "value": 147.8
+  },
+  {
+   "places": [
+    45234
+   ],
+   "share": 34,
+   "value": 154.5
+  },
+  {
+   "places": [
+    46565
+   ],
+   "share": 35,
+   "value": 162.0
+  },
+  {
+   "places": [
+    47895
+   ],
+   "share": 36,
+   "value": 170.0
+  },
+  {
+   "places": [
+    49226
+   ],
+   "share": 37,
+   "value": 178.0
+  },
+  {
+   "places": [
+    50556
+   ],
+   "share": 38,
+   "value": 182.9
+  },
+  {
+   "places": [
+    51886
+   ],
+   "share": 39,
+   "value": 189.1
+  },
+  {
+   "places": [
+    53217
+   ],
+   "share": 40,
+   "value": 195.1
+  },
+  {
+   "places": [
+    54547
+   ],
+   "share": 41,
+   "value": 200.9
+  },
+  {
+   "places": [
+    55878
+   ],
+   "share": 42,
+   "value": 207.6
+  },
+  {
+   "places": [
+    57208
+   ],
+   "share": 43,
+   "value": 214.0
+  },
+  {
+   "places": [
+    58539
+   ],
+   "share": 44,
+   "value": 220.1
+  },
+  {
+   "places": [
+    59869
+   ],
+   "share": 45,
+   "value": 226.5
+  },
+  {
+   "places": [
+    61199
+   ],
+   "share": 46,
+   "value": 232.6
+  },
+  {
+   "places": [
+    62530
+   ],
+   "share": 47,
+   "value": 239.3
+  },
+  {
+   "places": [
+    63860
+   ],
+   "share": 48,
+   "value": 245.1
+  },
+  {
+   "places": [
+    65191
+   ],
+   "share": 49,
+   "value": 251.2
+  },
+  {
+   "places": [
+    66521
+   ],
+   "share": 50,
+   "value": 258.2
+  },
+  {
+   "places": [
+    67851
+   ],
+   "share": 51,
+   "value": 264.0
+  },
+  {
+   "places": [
+    69182
+   ],
+   "share": 52,
+   "value": 270.7
+  },
+  {
+   "places": [
+    70512
+   ],
+   "share": 53,
+   "value": 276.8
+  },
+  {
+   "places": [
+    71843
+   ],
+   "share": 54,
+   "value": 283.8
+  },
+  {
+   "places": [
+    73173
+   ],
+   "share": 55,
+   "value": 290.2
+  },
+  {
+   "places": [
+    74503
+   ],
+   "share": 56,
+   "value": 298.7
+  },
+  {
+   "places": [
+    75834
+   ],
+   "share": 57,
+   "value": 305.0
+  },
+  {
+   "places": [
+    77164
+   ],
+   "share": 58,
+   "value": 313.0
+  },
+  {
+   "places": [
+    78495
+   ],
+   "share": 59,
+   "value": 321.6
+  },
+  {
+   "places": [
+    79825
+   ],
+   "share": 60,
+   "value": 331.9
+  },
+  {
+   "places": [
+    81156
+   ],
+   "share": 61,
+   "value": 341.4
+  },
+  {
+   "places": [
+    82486
+   ],
+   "share": 62,
+   "value": 351.7
+  },
+  {
+   "places": [
+    83816
+   ],
+   "share": 63,
+   "value": 363.0
+  },
+  {
+   "places": [
+    85147
+   ],
+   "share": 64,
+   "value": 374.9
+  },
+  {
+   "places": [
+    86477
+   ],
+   "share": 65,
+   "value": 387.1
+  },
+  {
+   "places": [
+    87808
+   ],
+   "share": 66,
+   "value": 400.0
+  },
+  {
+   "places": [
+    89138
+   ],
+   "share": 67,
+   "value": 414.5
+  },
+  {
+   "places": [
+    90468
+   ],
+   "share": 68,
+   "value": 430.0
+  },
+  {
+   "places": [
+    91799
+   ],
+   "share": 69,
+   "value": 447.8
+  },
+  {
+   "places": [
+    93129
+   ],
+   "share": 70,
+   "value": 463.6
+  },
+  {
+   "places": [
+    94460
+   ],
+   "share": 71,
+   "value": 484.6
+  },
+  {
+   "places": [
+    95790
+   ],
+   "share": 72,
+   "value": 502.9
+  },
+  {
+   "places": [
+    97120
+   ],
+   "share": 73,
+   "value": 527.9
+  },
+  {
+   "places": [
+    98451
+   ],
+   "share": 74,
+   "value": 553.8
+  },
+  {
+   "places": [
+    99781
+   ],
+   "share": 75,
+   "value": 580.0
+  },
+  {
+   "places": [
+    101112
+   ],
+   "share": 76,
+   "value": 609.6
+  },
+  {
+   "places": [
+    102442
+   ],
+   "share": 77,
+   "value": 640.7
+  },
+  {
+   "places": [
+    103772
+   ],
+   "share": 78,
+   "value": 675.0
+  },
+  {
+   "places": [
+    105103
+   ],
+   "share": 79,
+   "value": 709.9
+  },
+  {
+   "places": [
+    106433
+   ],
+   "share": 80,
+   "value": 751.3
+  },
+  {
+   "places": [
+    107764
+   ],
+   "share": 81,
+   "value": 794.9
+  },
+  {
+   "places": [
+    109094
+   ],
+   "share": 82,
+   "value": 848.0
+  },
+  {
+   "places": [
+    110425
+   ],
+   "share": 83,
+   "value": 906.8
+  },
+  {
+   "places": [
+    111755
+   ],
+   "share": 84,
+   "value": 969.0
+  },
+  {
+   "places": [
+    113085
+   ],
+   "share": 85,
+   "value": 1036.3
+  },
+  {
+   "places": [
+    114416
+   ],
+   "share": 86,
+   "value": 1117.7
+  },
+  {
+   "places": [
+    115746
+   ],
+   "share": 87,
+   "value": 1202.4
+  },
+  {
+   "places": [
+    117077
+   ],
+   "share": 88,
+   "value": 1280.0
+  },
+  {
+   "places": [
+    118407
+   ],
+   "share": 89,
+   "value": 1349.0
+  },
+  {
+   "places": [
+    119737
+   ],
+   "share": 90,
+   "value": 1432.0
+  },
+  {
+   "places": [
+    121068
+   ],
+   "share": 91,
+   "value": 1510.3
+  },
+  {
+   "places": [
+    122398
+   ],
+   "share": 92,
+   "value": 1568.5
+  },
+  {
+   "places": [
+    123729
+   ],
+   "share": 93,
+   "value": 1644.1
+  },
+  {
+   "places": [
+    125059
+   ],
+   "share": 94,
+   "value": 1731.9
+  },
+  {
+   "places": [
+    126389
+   ],
+   "share": 95,
+   "value": 1847.4
+  },
+  {
+   "places": [
+    127720
+   ],
+   "share": 96,
+   "value": 1973.9
+  },
+  {
+   "places": [
+    129050
+   ],
+   "share": 97,
+   "value": 2105.6
+  },
+  {
+   "places": [
+    130381
+   ],
+   "share": 98,
+   "value": 2271.1
+  },
+  {
+   "places": [
+    131711
+   ],
+   "share": 99,
+   "value": 2548.1
+  }
+ ],
+ "percent_real": [
+  {
+   "places": [
+    1284
+   ],
+   "share": 1,
+   "value": 0.6
+  },
+  {
+   "places": [
+    2567
+   ],
+   "share": 2,
+   "value": 2.7
+  },
+  {
+   "places": [
+    3850
+   ],
+   "share": 3,
+   "value": 4.0
+  },
+  {
+   "places": [
+    5133
+   ],
+   "share": 4,
+   "value": 5.5
+  },
+  {
+   "places": [
+    6416
+   ],
+   "share": 5,
+   "value": 7.0
+  },
+  {
+   "places": [
+    7699
+   ],
+   "share": 6,
+   "value": 9.1
+  },
+  {
+   "places": [
+    8982
+   ],
+   "share": 7,
+   "value": 11.0
+  },
+  {
+   "places": [
+    10265
+   ],
+   "share": 8,
+   "value": 13.7
+  },
+  {
+   "places": [
+    11548
+   ],
+   "share": 9,
+   "value": 16.2
+  },
+  {
+   "places": [
+    12831
+   ],
+   "share": 10,
+   "value": 20.0
+  },
+  {
+   "places": [
+    14114
+   ],
+   "share": 11,
+   "value": 23.5
+  },
+  {
+   "places": [
+    15397
+   ],
+   "share": 12,
+   "value": 27.4
+  },
+  {
+   "places": [
+    16680
+   ],
+   "share": 13,
+   "value": 31.4
+  },
+  {
+   "places": [
+    17963
+   ],
+   "share": 14,
+   "value": 36.9
+  },
+  {
+   "places": [
+    19246
+   ],
+   "share": 15,
+   "value": 42.0
+  },
+  {
+   "places": [
+    20529
+   ],
+   "share": 16,
+   "value": 47.5
+  },
+  {
+   "places": [
+    21812
+   ],
+   "share": 17,
+   "value": 53.3
+  },
+  {
+   "places": [
+    23095
+   ],
+   "share": 18,
+   "value": 60.0
+  },
+  {
+   "places": [
+    24378
+   ],
+   "share": 19,
+   "value": 65.5
+  },
+  {
+   "places": [
+    25661
+   ],
+   "share": 20,
+   "value": 72.8
+  },
+  {
+   "places": [
+    26944
+   ],
+   "share": 21,
+   "value": 79.2
+  },
+  {
+   "places": [
+    28227
+   ],
+   "share": 22,
+   "value": 85.3
+  },
+  {
+   "places": [
+    29510
+   ],
+   "share": 23,
+   "value": 91.7
+  },
+  {
+   "places": [
+    30793
+   ],
+   "share": 24,
+   "value": 99.7
+  },
+  {
+   "places": [
+    32076,
+    32077
+   ],
+   "share": 25,
+   "value": 106.4
+  },
+  {
+   "places": [
+    33360
+   ],
+   "share": 26,
+   "value": 114.0
+  },
+  {
+   "places": [
+    34643
+   ],
+   "share": 27,
+   "value": 120.7
+  },
+  {
+   "places": [
+    35926
+   ],
+   "share": 28,
+   "value": 128.0
+  },
+  {
+   "places": [
+    37209
+   ],
+   "share": 29,
+   "value": 135.9
+  },
+  {
+   "places": [
+    38492
+   ],
+   "share": 30,
+   "value": 143.3
+  },
+  {
+   "places": [
+    39775
+   ],
+   "share": 31,
+   "value": 150.9
+  },
+  {
+   "places": [
+    41058
+   ],
+   "share": 32,
+   "value": 158.0
+  },
+  {
+   "places": [
+    42341
+   ],
+   "share": 33,
+   "value": 165.2
+  },
+  {
+   "places": [
+    43624
+   ],
+   "share": 34,
+   "value": 173.1
+  },
+  {
+   "places": [
+    44907
+   ],
+   "share": 35,
+   "value": 180.0
+  },
+  {
+   "places": [
+    46190
+   ],
+   "share": 36,
+   "value": 184.7
+  },
+  {
+   "places": [
+    47473
+   ],
+   "share": 37,
+   "value": 190.5
+  },
+  {
+   "places": [
+    48756
+   ],
+   "share": 38,
+   "value": 196.9
+  },
+  {
+   "places": [
+    50039
+   ],
+   "share": 39,
+   "value": 201.8
+  },
+  {
+   "places": [
+    51322
+   ],
+   "share": 40,
+   "value": 208.8
+  },
+  {
+   "places": [
+    52605
+   ],
+   "share": 41,
+   "value": 214.3
+  },
+  {
+   "places": [
+    53888
+   ],
+   "share": 42,
+   "value": 220.1
+  },
+  {
+   "places": [
+    55171
+   ],
+   "share": 43,
+   "value": 226.8
+  },
+  {
+   "places": [
+    56454
+   ],
+   "share": 44,
+   "value": 232.3
+  },
+  {
+   "places": [
+    57737
+   ],
+   "share": 45,
+   "value": 239.0
+  },
+  {
+   "places": [
+    59020
+   ],
+   "share": 46,
+   "value": 244.4
+  },
+  {
+   "places": [
+    60303
+   ],
+   "share": 47,
+   "value": 250.2
+  },
+  {
+   "places": [
+    61586
+   ],
+   "share": 48,
+   "value": 256.9
+  },
+  {
+   "places": [
+    62869
+   ],
+   "share": 49,
+   "value": 262.4
+  },
+  {
+   "places": [
+    64152,
+    64153
+   ],
+   "share": 50,
+   "value": 269.4
+  },
+  {
+   "places": [
+    65436
+   ],
+   "share": 51,
+   "value": 274.9
+  },
+  {
+   "places": [
+    66719
+   ],
+   "share": 52,
+   "value": 281.3
+  },
+  {
+   "places": [
+    68002
+   ],
+   "share": 53,
+   "value": 289.0
+  },
+  {
+   "places": [
+    69285
+   ],
+   "share": 54,
+   "value": 295.7
+  },
+  {
+   "places": [
+    70568
+   ],
+   "share": 55,
+   "value": 302.1
+  },
+  {
+   "places": [
+    71851
+   ],
+   "share": 56,
+   "value": 310.0
+  },
+  {
+   "places": [
+    73134
+   ],
+   "share": 57,
+   "value": 318.0
+  },
+  {
+   "places": [
+    74417
+   ],
+   "share": 58,
+   "value": 326.4
+  },
+  {
+   "places": [
+    75700
+   ],
+   "share": 59,
+   "value": 336.0
+  },
+  {
+   "places": [
+    76983
+   ],
+   "share": 60,
+   "value": 346.6
+  },
+  {
+   "places": [
+    78266
+   ],
+   "share": 61,
+   "value": 356.3
+  },
+  {
+   "places": [
+    79549
+   ],
+   "share": 62,
+   "value": 366.1
+  },
+  {
+   "places": [
+    80832
+   ],
+   "share": 63,
+   "value": 378.9
+  },
+  {
+   "places": [
+    82115
+   ],
+   "share": 64,
+   "value": 390.4
+  },
+  {
+   "places": [
+    83398
+   ],
+   "share": 65,
+   "value": 402.3
+  },
+  {
+   "places": [
+    84681
+   ],
+   "share": 66,
+   "value": 418.0
+  },
+  {
+   "places": [
+    85964
+   ],
+   "share": 67,
+   "value": 433.0
+  },
+  {
+   "places": [
+    87247
+   ],
+   "share": 68,
+   "value": 450.0
+  },
+  {
+   "places": [
+    88530
+   ],
+   "share": 69,
+   "value": 465.1
+  },
+  {
+   "places": [
+    89813
+   ],
+   "share": 70,
+   "value": 485.9
+  },
+  {
+   "places": [
+    91096
+   ],
+   "share": 71,
+   "value": 503.2
+  },
+  {
+   "places": [
+    92379
+   ],
+   "share": 72,
+   "value": 527.9
+  },
+  {
+   "places": [
+    93662
+   ],
+   "share": 73,
+   "value": 552.0
+  },
+  {
+   "places": [
+    94945
+   ],
+   "share": 74,
+   "value": 580.0
+  },
+  {
+   "places": [
+    96228,
+    96229
+   ],
+   "share": 75,
+   "value": 607.0
+  },
+  {
+   "places": [
+    97512
+   ],
+   "share": 76,
+   "value": 637.9
+  },
+  {
+   "places": [
+    98795
+   ],
+   "share": 77,
+   "value": 670.0
+  },
+  {
+   "places": [
+    100078
+   ],
+   "share": 78,
+   "value": 701.0
+  },
+  {
+   "places": [
+    101361
+   ],
+   "share": 79,
+   "value": 740.1
+  },
+  {
+   "places": [
+    102644
+   ],
+   "share": 80,
+   "value": 783.0
+  },
+  {
+   "places": [
+    103927
+   ],
+   "share": 81,
+   "value": 830.0
+  },
+  {
+   "places": [
+    105210
+   ],
+   "share": 82,
+   "value": 885.0
+  },
+  {
+   "places": [
+    106493
+   ],
+   "share": 83,
+   "value": 943.0
+  },
+  {
+   "places": [
+    107776
+   ],
+   "share": 84,
+   "value": 1005.8
+  },
+  {
+   "places": [
+    109059
+   ],
+   "share": 85,
+   "value": 1079.0
+  },
+  {
+   "places": [
+    110342
+   ],
+   "share": 86,
+   "value": 1160.7
+  },
+  {
+   "places": [
+    111625
+   ],
+   "share": 87,
+   "value": 1238.1
+  },
+  {
+   "places": [
+    112908
+   ],
+   "share": 88,
+   "value": 1307.9
+  },
+  {
+   "places": [
+    114191
+   ],
+   "share": 89,
+   "value": 1381.0
+  },
+  {
+   "places": [
+    115474
+   ],
+   "share": 90,
+   "value": 1461.0
+  },
+  {
+   "places": [
+    116757
+   ],
+   "share": 91,
+   "value": 1529.5
+  },
+  {
+   "places": [
+    118040
+   ],
+   "share": 92,
+   "value": 1591.1
+  },
+  {
+   "places": [
+    119323
+   ],
+   "share": 93,
+   "value": 1662.1
+  },
+  {
+   "places": [
+    120606
+   ],
+   "share": 94,
+   "value": 1754.0
+  },
+  {
+   "places": [
+    121889
+   ],
+   "share": 95,
+   "value": 1866.9
+  },
+  {
+   "places": [
+    123172
+   ],
+   "share": 96,
+   "value": 1990.3
+  },
+  {
+   "places": [
+    124455
+   ],
+   "share": 97,
+   "value": 2121.1
+  },
+  {
+   "places": [
+    125738
+   ],
+   "share": 98,
+   "value": 2285.4
+  },
+  {
+   "places": [
+    127021
+   ],
+   "share": 99,
+   "value": 2560.3
+  }
  ],
  "points": [
   [
@@ -7918,5 +9322,9 @@
   ]
  ],
  "thinned_every": 65,
- "values": 128304
+ "values": 128304,
+ "y_range": [
+  -1500,
+  5500
+ ]
 }

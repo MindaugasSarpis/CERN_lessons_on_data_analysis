@@ -27,11 +27,14 @@ writes, all deterministic, sorted keys:
 
   lectures/content/data2027/p6.json            name -> {value, unit, how[, brief, agrees, source, quote]}
   lectures/content/data2027/p6_halving.json    HalvingSearch: five presets, their traces
+  lectures/content/data2027/p6_halving_file.json  HalvingSearch on the file as it comes, and sorted first
+  lectures/content/data2027/p6_cost.json       CostCurves: the range of N, the presets, the counted points
   lectures/content/data2027/p6_hash.json       HashBuckets: the 22 LH ids, 4/8/16/32 buckets
   lectures/content/data2027/p6_sort.json       SortSteps: the eight, the 32 LG stations, counts
   lectures/content/data2027/p6_tally.json      TallyByKey: 30 rows (seed 2027) and the full tally
   lectures/content/data2027/p6_lh22.json       the 22 LH stations (figures: halving, buckets, pairs)
-  lectures/content/data2027/p6_sorted_elev.json  the sorted real elevations, thinned (figure)
+  lectures/content/data2027/p6_sorted_elev.json  the sorted real elevations, thinned (figure), and
+                                                 SortedShare: the value at each share from 1 to 99%
   lectures/content/data2027/p6_ids2000.json    the machine check's 2000 ids
 
 With --measure it also times the runs the brief marks *measure* and writes
@@ -771,6 +774,34 @@ def compute():
     qi = statistics.quantiles(real, n=10, method="inclusive")[8]
     put("elev_p90", [p90, list(pl90), round(qx, 2), round(qi, 2)], "m",
         "course rule; statistics.quantiles exclusive; inclusive", brief=[1461.0, [115474], 1461.0, 1460.97])
+    # SortedShare (slide 48): the value at every share from 1 to 99% by the course's rule
+    # (the rule has no value at 0 and at 100%), without the marks and with them
+    def by_share(values):
+        out = []
+        for pct in range(1, 100):
+            v, pl = course_percentile(values, Fraction(pct, 100))
+            out.append({"share": pct, "value": v, "places": list(pl)})
+        return out
+    percent_real, percent_all = by_share(real), by_share(allv)
+    pr = {d_["share"]: d_ for d_ in percent_real}
+    pa = {d_["share"]: d_ for d_ in percent_all}
+    put("elev_share_real", {str(k): [pr[k]["value"], pr[k]["places"]] for k in (1, 10, 25, 50, 70, 71, 75, 90, 99)},
+        "[m, places]", "the course's rule on the 128 304 real values, share in % (SortedShare, slide 48)",
+        brief={"1": [0.6, [1284]], "10": [20.0, [12831]], "25": [106.4, [32076, 32077]],
+               "50": [269.4, [64152, 64153]], "70": [485.9, [89813]], "71": [503.2, [91096]],
+               "75": [607.0, [96228, 96229]], "90": [1461.0, [115474]], "99": [2560.3, [127021]]})
+    put("elev_share_all", {str(k): [pa[k]["value"], pa[k]["places"]] for k in (1, 3, 4, 25, 50, 75, 90, 99)},
+        "[m, places]", "the same rule on all 133 041 values, the 4737 marks included",
+        brief={"1": [-999.9, [1331]], "3": [-999.9, [3992]], "4": [0.0, [5322]], "25": [87.2, [33261]],
+               "50": [258.2, [66521]], "75": [580.0, [99781]], "90": [1432.0, [119737]],
+               "99": [2548.1, [131711]]})
+    mean_real, mean_all = sum(real) / len(real), sum(elev) / N
+    below_real = sum(1 for e in real if e < mean_real)
+    below_all = sum(1 for e in allv if e < mean_all)
+    put("elev_below_mean_real", [below_real, round(100 * below_real / len(real), 1)], "[values, %]",
+        "real values below their mean, 496.2 m", brief=[90483, 70.5])
+    put("elev_below_mean_all", [below_all, round(100 * below_all / N, 1)], "[values, %]",
+        "of all 133 041 values, the marks included, below their mean, 443.0 m")
     thin = max(1, math.ceil(len(real) / 2000))
     pts = [[k + 1, real[k]] for k in range(0, len(real), thin)]
     if pts[-1][0] != len(real):
@@ -906,17 +937,83 @@ def compute():
     put("km_per_degree_latitude", round(2 * math.pi * R_EARTH_KM / 360), "km", "2 π R / 360", brief=111)
 
     # ---- derived tables for the demos
-    def trace_rows(lst, wanted_):
+    def trace_rows(lst, wanted_, where):
+        """One search, for HalvingSearch. where: "place" on a sorted list, "line" on the file as it
+        comes. tail: what is in play at the first step with at most 15 ids left."""
         f_, tr_ = halving(lst, wanted_)
-        return {"wanted": wanted_, "found": f_ is not None, "steps": len(tr_),
-                "line": (f_ + 1) if f_ is not None else None,
-                "scan": (f_ + 1) if f_ is not None else len(lst),
-                "trace": [{"left": t[0], "middle_line": t[1] + 1, "middle_id": lst[t[1]],
+        in_list = line_of.get(wanted_) if where == "line" else sline.get(wanted_)
+        low, high, tail = 0, len(lst) - 1, []
+        for left, middle, verdict in tr_:
+            if left <= 15:
+                tail = [{where: k + 1, "id": lst[k]} for k in range(low, high + 1)]
+                break
+            if verdict == "smaller":
+                low = middle + 1
+            else:
+                high = middle - 1
+        return {"wanted": wanted_, "wanted_name": names_by_id.get(wanted_), "found": f_ is not None,
+                "steps": len(tr_), "line": (f_ + 1) if f_ is not None else None,
+                f"in_list_{where}": in_list,
+                "scan": in_list if in_list is not None else len(lst),
+                "tail": tail,
+                "trace": [{"left": t[0], f"middle_{where}": t[1] + 1, "middle_id": lst[t[1]],
                            "name": names_by_id[lst[t[1]]], "verdict": t[2]} for t in tr_]}
     halving_json = {"N": N, "log2_N": round(math.log2(N), 2), "sorted": True,
-                    "presets": {"Vilnius": trace_rows(srt, VIL), "Kaunas": trace_rows(srt, KAU),
-                                "first id": trace_rows(srt, srt[0]), "last id": trace_rows(srt, srt[-1]),
-                                "not in the list": trace_rows(srt, ABSENT)}}
+                    "preset_order": ["Vilnius", "Kaunas", "first id", "last id", "not in the list"],
+                    "presets": {"Vilnius": trace_rows(srt, VIL, "place"), "Kaunas": trace_rows(srt, KAU, "place"),
+                                "first id": trace_rows(srt, srt[0], "place"),
+                                "last id": trace_rows(srt, srt[-1], "place"),
+                                "not in the list": trace_rows(srt, ABSENT, "place")}}
+    tv = halving_json["presets"]["Vilnius"]["tail"]
+    put("halving_vilnius_tail", [tv[0]["place"], tv[-1]["place"], len(tv)], "[first place, last place, ids]",
+        "what is in play at the first step with at most 15 ids left (HalvingSearch, slide 16)",
+        brief=[41656, 41670, 15])
+    # the same loop on the file as it comes (slide 21): one id it throws away, one it finds
+    K06 = "USS0010K06S"
+    file_k, file_v = trace_rows(ids, K06, "line"), trace_rows(ids, VIL, "line")
+    sort_k, sort_v = trace_rows(srt, K06, "place"), trace_rows(srt, VIL, "place")
+    halving_file_json = {"N": N, "log2_N": round(math.log2(N), 2), "sorted": False,
+                         "breaks": len(breaks), "missed": miss_loop, "found": N - miss_loop,
+                         "preset_order": [K06, "Vilnius"],
+                         "presets": {K06: file_k, "Vilnius": file_v},
+                         "sorted_first": {"missed": NUM["missed_halving_sorted"]["value"],
+                                          "presets": {K06: sort_k, "Vilnius": sort_v}}}
+    put("halving_file_k06", {"line": line_of[K06], "name": names_by_id[K06], "found": file_k["found"],
+                             "steps": file_k["steps"],
+                             "middle_lines": [t["middle_line"] for t in file_k["trace"]],
+                             "left": [t["left"] for t in file_k["trace"]],
+                             "step14_middle": file_k["trace"][13]["middle_id"],
+                             "step14_verdict": file_k["trace"][13]["verdict"],
+                             "tail_lines": [file_k["tail"][0]["line"], file_k["tail"][-1]["line"]],
+                             "tail_last4": [c["id"][-4:] for c in file_k["tail"]]},
+        "", "USS0010K06S by the loop of slide 15 on the file as it comes (HalvingSearch, slide 21)",
+        brief={"line": 129753, "name": "Timberline", "found": False, "steps": 17,
+               "middle_lines": [66521, 99781, 116411, 124726, 128884, 130963, 129923, 129403, 129663,
+                                129793, 129728, 129760, 129744, 129752, 129748, 129750, 129751],
+               "left": [133041, 66520, 33260, 16630, 8315, 4157, 2078, 1038, 519, 259, 129, 64, 31, 15, 7, 3, 1],
+               "step14_middle": "USS0010k05s", "step14_verdict": "larger",
+               "tail_lines": [129745, 129759],
+               "tail_last4": ["J35S", "J43S", "J44S", "J52S", "J55S", "K01S", "K02S", "k05s", "K06S",
+                              "M01S", "R04S", "S01S", "C01S", "C02S", "C04S"]})
+    put("halving_file_k06_sorted", [sort_k["found"], sort_k["steps"], sort_k["line"], sline["USS0010k05s"]],
+        "[found, steps, place, place of USS0010k05s]", "the same id after sorting", brief=[True, 14, 129752, 129756])
+    put("halving_file_vilnius", [file_v["found"], file_v["steps"], file_v["line"]], "[found, steps, line]",
+        "Vilnius by the same loop on the file as it comes", brief=[True, 17, 41656])
+    put("halving_file_found", N - miss_loop, "ids", "ids the loop finds on the file as it comes: N - 1192",
+        brief=131849)
+    missed_lines = [i + 1 for i, s_ in enumerate(ids) if halving(ids, s_)[0] is None]
+    put("halving_file_missed_block", [sum(1 for k in missed_lines if 23768 <= k <= 24944),
+                                      min(missed_lines), max(missed_lines)],
+        "[missed in lines 23 768-24 944, first missed line, last missed line]", "where the 1192 stand",
+        brief=[1177, 23768, max(missed_lines)])
+    NUM["halving_file_missed_block"]["agrees"] = NUM["halving_file_missed_block"]["value"][:2] == [1177, 23768]
+    cost_json = {"n_min": 8, "n_max": N, "presets": [8, 1000, 2000, 10000, N],
+                 "rows": presets,
+                 "counted": {"merge": [[8, cm8], [16, res[16][4]], [32, res[32][4]], [N, merge_count(sh)]],
+                             "selection": [[8, c8], [16, res[16][0]], [32, res[32][0]]]},
+                 "note": "rows: N -> [N, N log2 N rounded, N (N - 1) / 2, N^2]; counted: [N, comparisons] of the "
+                         "merge sort and the selection sort of the slides (8: the eight elevations; 16, 32: the "
+                         "LG stations; N: the ids shuffled with seed 2027)"}
     lh22 = [{"place": k + 1, "line": i + 1, "id": ids[i], "name": name[i], "lat": lat[i], "lon": lon[i],
              "elev": elev[i], "codes": [ord(c) for c in ids[i]], "sum": code_sum(ids[i])}
             for k, i in enumerate(lh)]
@@ -932,8 +1029,12 @@ def compute():
                  "counts": {"8": {"selection": [c8, w8], "insertion": [ci8, mi8], "merge": cm8},
                             "16": {"selection": res[16][:2], "insertion": res[16][2:4], "merge": res[16][4]},
                             "32": {"selection": res[32][:2], "insertion": res[32][2:4], "merge": res[32][4]}},
+                 # what the 16 and the 32 bars are, for the plot's heading (the eight carry their names)
+                 "sets": {"16": f"the file's first 16 LG stations ({countries['LG']})",
+                          "32": f"the file's {len(lg)} LG stations ({countries['LG']})"},
                  "note": "selection: [comparisons, swaps]; insertion: [comparisons, moves]; merge: comparisons; "
-                         "16 = the first 16 of the 32 LG stations, file order"}
+                         "16 = the first 16 of the 32 LG stations, file order; sets: the heading SortSteps "
+                         "gives the bars of a size"}
     rng = random.Random(SEED)
     walk = rng.sample(range(N), 30)
     tally_json = {"rows": N, "keys": len(tally), "pin": "LH",
@@ -941,11 +1042,18 @@ def compute():
                   "tally": [{"key": k, "count": v, "country": countries.get(k, "")} for k, v in top]}
     elev_json = {"values": len(real), "marks": marks, "thinned_every": thin, "points": pts,
                  "median_places": [64152, 64153], "median": real[64151],
-                 "p25_places": list(pl25), "p25": p25, "p75_places": list(pl75), "p75": p75}
+                 "p25_places": list(pl25), "p25": p25, "p75_places": list(pl75), "p75": p75,
+                 "mark": -999.9, "percent_real": percent_real, "percent_all": percent_all,
+                 "mean_real": r1(mean_real), "mean_all": r1(mean_all),
+                 "below_mean_real": {"values": below_real, "percent": round(100 * below_real / len(real), 1)},
+                 "below_mean_all": {"values": below_all, "percent": round(100 * below_all / N, 1)},
+                 # the axis of SortedShare: 500 m clear of the lowest and the highest value
+                 "y_range": [math.floor((allv[0] - 100) / 500) * 500, math.ceil((allv[-1] + 100) / 500) * 500]}
     ids2000_json = {"recipe": "random.Random(2027); rng.sample(ids, 1000) kept; rng.sample(ids, 1000) with the "
                               "last character replaced by the next one ('9' -> '0', 'Z' -> 'A'); kept + changed, "
                               "rng.shuffle", "in_list": len(found), "ids": wanted}
-    derived = {"p6_halving.json": halving_json, "p6_hash.json": hash_json, "p6_sort.json": sort_json,
+    derived = {"p6_halving.json": halving_json, "p6_halving_file.json": halving_file_json,
+               "p6_cost.json": cost_json, "p6_hash.json": hash_json, "p6_sort.json": sort_json,
                "p6_tally.json": tally_json, "p6_lh22.json": {"stations": lh22},
                "p6_sorted_elev.json": elev_json, "p6_ids2000.json": ids2000_json}
     ctx = dict(ids=ids, srt=srt, idset=idset, wanted=wanted, lines=lines, elev=elev, de=de, N=N, VIL=VIL,
