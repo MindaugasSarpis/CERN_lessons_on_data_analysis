@@ -35,12 +35,12 @@ weighted mean).
    344 birds measured, three species; what was measured on each bird.
 2. **Checking a Table** (slides 6–12): how files mark a missing value; the
    NA cells of each column; why 11 rows have an NA; five checks, each with
-   a count; ATLAS data certified for physics (CERN).
+   a count (demo); ATLAS data certified for physics (CERN).
 3. **Centre and Spread** (slides 13–33): *i* and *x<sub>i</sub>*; the
    running total and Σ; the mean; deviations; each deviation as a square
    (demo); the variance, the root and the standard deviation; the same
-   steps on all 342 bills; the variance of four bills drawn 100 000 times;
-   the bills within one s; the median; the mean and the median when one
+   steps on all 342 bills; the variance of four bills drawn 100 000 times
+   (demo); the bills within one s; the median; the mean and the median when one
    value is wrong (demo); percentiles, quartiles and the box plot; the
    machine check.
 4. **Counting a Probability** (slides 34–51): species as shares; P(A); two
@@ -162,6 +162,22 @@ centimetres (18.1). The table has no bird id, so Uniqueness here means
 that no two rows are equal in every column; the raw table has an id per
 bird.
 
+Slide 10 is a demo: the table of the five checks, and five buttons that
+each plant one mistake in a copy of the file and count the five rules
+again. Row 1's mass written in kilograms (3750 → 3.75): Units counts 1,
+and the masses found run from 3.75 to 6300 g. Row 1 written twice (345
+rows): Uniqueness 1. The eight `NA` measurements of rows 4 and 272
+written −999: Completeness still 11 rows, now 11 cells (the `NA` of
+`sex`); Units 2, with −999 the smallest value of all four columns;
+Consistency 2, since −999 − (−999) = 0 is not a bill longer than deep,
+and no bird is left with no measurement. Row 1's bill depth erased:
+Completeness 12 rows (20 cells), Consistency 1 (three measurements of
+four). `Adelie` typed `adelie` in row 1: Validity 1. The kilograms, the
+double row and the lower-case name are each counted by one check; the
+erased depth and the −999 by two. With the −999 Completeness counts
+fewer cells than in the published file: a mark that is a number passes
+the rule "a value in every cell".
+
 The CERN link: ATLAS certifies its data before any analysis uses them.
 Each part of the detector flags each luminosity block, a stretch of
 data-taking of about one minute ("In general one LB corresponds to a time
@@ -213,10 +229,17 @@ of squared deviations 10 164.2 mm², divided by N 29.72 mm², by N − 1
 digit, for 342 the third. s is larger than for the four because the four
 are Adelie of one island and the 342 are three species.
 
-The check of N − 1 by drawing: four bills drawn at random from the 342,
-with replacement (`random.Random(8)`, four `choice` per draw), the sum of
-their squared deviations from their own mean divided by 4 and by 3,
-100 000 times. The means over the draws: 22.3 mm² and 29.7 mm². Here the
+The check of N − 1 by drawing (slide 26, a demo): four bills drawn at
+random from the 342, with replacement, the sum of their squared
+deviations from their own mean divided by 4 and by 3, 100 000 times. The
+demo's generator is mulberry32 with seed 8; each bill is the value at
+place ⌊u × 342⌋ of the column, counted from 0, for the next number *u*
+between 0 and 1. The first draw is 34.5, 45.7, 37.8 and 51.3 mm: mean
+42.3 mm, sum of squares 173.6 mm², 43.4 mm² divided by 4 and 57.9 mm² by
+3. The second, 45.2, 48.7, 46.1 and 36.7 mm, gives 20.3 and 27.0 mm²;
+over the two draws the means are 31.8 and 42.5 mm². One draw says
+little. After 1000 draws: 22.1 and 29.5 mm². After 100 000: 22.3 mm² and
+29.7 mm². Here the
 342 are all there is to draw from, so their own spread is the plain mean
 of their squares, 29.72 mm². Divided by 3 the four-bill variance agrees
 with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it, the
@@ -236,7 +259,12 @@ The body masses (all multiples of 25 g): N = 342, mean 4202 g, median
 4050 g, s = 802 g. An outlier is a value far from the rest. One added
 value of −999, a mark read as a number, gives 343 values, mean 4187 g,
 median 4050 g, s 849 g. The heaviest bird, 6300 g, typed as 63 000 g
-gives mean 4368 g, median 4050 g, s 3277 g. The median does not move: it
+gives mean 4368 g, median 4050 g, s 3277 g. The band from mean − s to
+mean + s is 3400–5004 g for the 342, 3338–5035 g with the −999 and
+1090–7645 g with the 63 000: with the typing mistake it holds every
+other bird. In the demo's quartile mode the box stays 3550–4750 g in
+both cases; the whiskers are 2700 and 6300 g with the −999 and 2700 and
+6050 g with the 63 000, and the wrong value is the one point beyond them. The median does not move: it
 reads a place in the sorted list. Whether an outlier is a mistake is found
 in the source, not in the plot. The lightest bird typed as 270 g in place
 of 2700 g: mean 4195 g, s 826 g; median and quartiles unchanged.
@@ -392,8 +420,10 @@ positive column: P(infected | positive) = 265 ÷ 663 = 0.40; the review
 gives the same 40%. The base rate is the share with the condition before
 any test, here 0.5%: 0.4% of 99 500 people is more people than 53% of 500.
 At 5% infected: 2650 true and 380 false positives, purity 0.87; at 0.1%:
-53 and 400, 0.12; at 10%: 5300 and 360, 0.94. Counts are rounded to whole
-people.
+53 and 400, 0.12; at 10%: 5300 and 360, 0.94. The first slider of the
+demo has eight stops; the other four: 0.2%, 106 and 399, 0.21; 1%, 530
+and 396, 0.57; 2%, 1060 and 392, 0.73; 20%, 10 600 and 320, 0.97. Counts
+are rounded to whole people.
 
 Independent events: B says nothing about A, P(A | B) = P(A). Among the
 333 birds with a known sex, 165 are female (0.50): 73 of 146 Adelie
@@ -430,7 +460,8 @@ looks, 0.488 for 14, 0.358 for 20; at least one false find: 0.05, 0.10,
 for 50 looks, 0.92; for 10, 1 − 0.60 = 0.40. The demo's 1000 runs (its
 generator, mulberry32 with seed 8, a fresh generator for each *k*) count
 616 runs with a find at *k* = 20, 487 at *k* = 14 and 49 at *k* = 1:
-0.62, 0.49 and 0.05 against the computed 0.64, 0.51 and 0.05.
+0.62, 0.49 and 0.05 against the computed 0.64, 0.51 and 0.05. At
+*k* = 20 the first run has its find in look 20, the second in look 5.
 
 ### A Table Split into Groups (slides 52–60)
 
@@ -575,7 +606,7 @@ common; within each age group the vaccinated rate is the lower one.
     in place of slide 57, show slides 65, 66 and 67 (the Berkeley card 2
     min, the split 3 min, the weighted mean of six rates 2.5 min): 7.5
     min in place of 3, paid by the first three items of the skip list:
-    116.5 min. *The vaccine table in place of the islands*: in place of
+    118 min. *The vaccine table in place of the islands*: in place of
     slide 57, show slide 68 (3 min, the same as slide 57). On slide 58
     the confounder then reads the department, or age.
 
@@ -590,10 +621,15 @@ common; within each age group the vaccinated rate is the lower one.
     opened for them. Name a field guide's ranges here if the room asks
     where they come from.
 
-    **Figures and demos:** the static figures (`viz_p08_*`) and the
-    components `MeanMedianDrag`, `CountsTable`, `NaturalFrequencies`,
-    `TwentyLooks`, `SimpsonSplit` and the 2027 `MissSquares` are drawn on
-    their own branches; until they arrive the deck cannot be rendered.
+    **Demos:** eight on the main path (slides 10, 20, 26, 29, 38, 43,
+    50 and 57) and two in For the Curious (66 and 68). Each has a reset
+    button; the presenter's window and the room's show the same state.
+    On slide 29 a value is dragged with the mouse; every other demo is
+    worked with buttons and sliders. The components: `FiveChecks`,
+    `MissSquares` (2027), `FourDraws`, `MeanMedianDrag`, `CountsTable`,
+    `NaturalFrequencies`, `TwentyLooks` and `SimpsonSplit`; their numbers
+    are read from `data2027/p8*.json`, written by
+    `figures/src/data2027/p8_08_describing_data_and_probability.py`.
 
 ## Check yourself
 

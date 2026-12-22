@@ -787,7 +787,7 @@
   "how": "P(species | Biscoe) = count / 168",
   "shown": [
    "0.26",
-   "0.00",
+   "0",
    "0.74"
   ],
   "unit": "",
@@ -795,6 +795,20 @@
    0.2619047619047619,
    0.0,
    0.7380952380952381
+  ]
+ },
+ "cond_given_chinstrap": {
+  "how": "P(island | Chinstrap) = count / 68",
+  "shown": [
+   "0",
+   "1",
+   "0"
+  ],
+  "unit": "",
+  "value": [
+   0.0,
+   1.0,
+   0.0
   ]
  },
  "cond_given_dream": {
@@ -808,7 +822,7 @@
   "shown": [
    "0.45",
    "0.55",
-   "0.00"
+   "0"
   ],
   "unit": "",
   "value": [
@@ -817,21 +831,55 @@
    0.0
   ]
  },
+ "cond_given_gentoo": {
+  "how": "P(island | Gentoo) = count / 124",
+  "shown": [
+   "1",
+   "0",
+   "0"
+  ],
+  "unit": "",
+  "value": [
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ "cond_given_torgersen": {
+  "agrees": true,
+  "brief": [
+   1,
+   0,
+   0
+  ],
+  "how": "P(species | Torgersen) = count / 52",
+  "shown": [
+   "1",
+   "0",
+   "0"
+  ],
+  "unit": "",
+  "value": [
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
  "draws_mean_ss_over_3": {
   "agrees": true,
   "brief": 29.7,
-  "how": "random.Random(8); 100 000 times: four rng.choice(bills) (with replacement); mean of SS/4 and of SS/3 over the draws",
+  "how": "mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws",
   "shown": "29.7",
   "unit": "mm²",
-  "value": 29.728055158333095
+  "value": 29.706816358332947
  },
  "draws_mean_ss_over_4": {
   "agrees": true,
   "brief": 22.3,
-  "how": "random.Random(8); 100 000 times: four rng.choice(bills) (with replacement); mean of SS/4 and of SS/3 over the draws",
+  "how": "mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws",
   "shown": "22.3",
   "unit": "mm²",
-  "value": 22.296041368750227
+  "value": 22.280112268750067
  },
  "draws_ratio_over4_to_pop": {
   "agrees": true,
@@ -839,7 +887,7 @@
   "how": "mean SS/4 over the draws / 29.72",
   "shown": "0.75",
   "unit": "",
-  "value": 0.7502058206487777
+  "value": 0.7496698464217758
  },
  "draws_theory_ss_over_4": {
   "how": "(N-1)/N = 3/4 of 29.72, what the draws approach",
@@ -992,6 +1040,216 @@
   "shown": "0.031",
   "unit": "",
   "value": 0.03125
+ },
+ "fivechecks_depth_na": {
+  "agrees": true,
+  "brief": [
+   12,
+   20,
+   0,
+   0,
+   1,
+   0
+  ],
+  "found_ranges": [
+   [
+    32.1,
+    59.6
+   ],
+   [
+    13.1,
+    21.5
+   ],
+   [
+    172.0,
+    231.0
+   ],
+   [
+    2700.0,
+    6300.0
+   ]
+  ],
+  "how": "slide 10's demo, \"a depth erased\" (row 1: bill_depth_mm 18.7 → NA): Completeness rows and cells, Validity, Uniqueness, Consistency, Units",
+  "min_length_minus_depth": 13.5,
+  "none_measured": 2,
+  "rows": 344,
+  "unit": "rows, cells, rows, rows, rows, rows",
+  "value": [
+   12,
+   20,
+   0,
+   0,
+   1,
+   0
+  ]
+ },
+ "fivechecks_kg": {
+  "agrees": true,
+  "brief": [
+   11,
+   19,
+   0,
+   0,
+   0,
+   1
+  ],
+  "found_ranges": [
+   [
+    32.1,
+    59.6
+   ],
+   [
+    13.1,
+    21.5
+   ],
+   [
+    172.0,
+    231.0
+   ],
+   [
+    3.75,
+    6300.0
+   ]
+  ],
+  "how": "slide 10's demo, \"mass in kg\" (row 1: body_mass_g 3750 → 3.75): Completeness rows and cells, Validity, Uniqueness, Consistency, Units",
+  "min_length_minus_depth": 13.5,
+  "none_measured": 2,
+  "rows": 344,
+  "unit": "rows, cells, rows, rows, rows, rows",
+  "value": [
+   11,
+   19,
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "fivechecks_lower": {
+  "agrees": true,
+  "brief": [
+   11,
+   19,
+   1,
+   0,
+   0,
+   0
+  ],
+  "found_ranges": [
+   [
+    32.1,
+    59.6
+   ],
+   [
+    13.1,
+    21.5
+   ],
+   [
+    172.0,
+    231.0
+   ],
+   [
+    2700.0,
+    6300.0
+   ]
+  ],
+  "how": "slide 10's demo, \"adelie\" (row 1: species Adelie → adelie): Completeness rows and cells, Validity, Uniqueness, Consistency, Units",
+  "min_length_minus_depth": 13.5,
+  "none_measured": 2,
+  "rows": 344,
+  "unit": "rows, cells, rows, rows, rows, rows",
+  "value": [
+   11,
+   19,
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ "fivechecks_minus999": {
+  "agrees": true,
+  "brief": [
+   11,
+   11,
+   0,
+   0,
+   2,
+   2
+  ],
+  "found_ranges": [
+   [
+    -999.0,
+    59.6
+   ],
+   [
+    -999.0,
+    21.5
+   ],
+   [
+    -999.0,
+    231.0
+   ],
+   [
+    -999.0,
+    6300.0
+   ]
+  ],
+  "how": "slide 10's demo, \"NA as −999\" (rows 4 and 272: the 8 NA measurements written −999): Completeness rows and cells, Validity, Uniqueness, Consistency, Units",
+  "min_length_minus_depth": 0.0,
+  "none_measured": 0,
+  "rows": 344,
+  "unit": "rows, cells, rows, rows, rows, rows",
+  "value": [
+   11,
+   11,
+   0,
+   0,
+   2,
+   2
+  ]
+ },
+ "fivechecks_twice": {
+  "agrees": true,
+  "brief": [
+   11,
+   19,
+   0,
+   1,
+   0,
+   0
+  ],
+  "found_ranges": [
+   [
+    32.1,
+    59.6
+   ],
+   [
+    13.1,
+    21.5
+   ],
+   [
+    172.0,
+    231.0
+   ],
+   [
+    2700.0,
+    6300.0
+   ]
+  ],
+  "how": "slide 10's demo, \"row 1 twice\" (row 1 written twice: 345 rows): Completeness rows and cells, Validity, Uniqueness, Consistency, Units",
+  "min_length_minus_depth": 13.5,
+  "none_measured": 2,
+  "rows": 345,
+  "unit": "rows, cells, rows, rows, rows, rows",
+  "value": [
+   11,
+   19,
+   0,
+   1,
+   0,
+   0
+  ]
  },
  "flipper_band": {
   "agrees": true,
@@ -1360,6 +1618,83 @@
   "unit": "mm²",
   "value": 2.3999999999999932
  },
+ "fourdraws_seeded": {
+  "agrees": true,
+  "batches": [
+   1000,
+   100000
+  ],
+  "brief": {
+   "after 1000": [
+    22.1,
+    29.5
+   ],
+   "after 100000": [
+    22.3,
+    29.7
+   ],
+   "draw 1": [
+    34.5,
+    45.7,
+    37.8,
+    51.3
+   ],
+   "draw 2": [
+    45.2,
+    48.7,
+    46.1,
+    36.7
+   ]
+  },
+  "how": "slide 26's demo: the first two draws (values, their mean, sum of squares, / 4, / 3, the means so far) and the means of SS/4 and SS/3 after 1000 and after 100 000 draws; mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws",
+  "seed": 8,
+  "size": 4,
+  "unit": "mm, mm²",
+  "value": {
+   "after": {
+    "1000": [
+     22.09957437499998,
+     29.46609916666666
+    ],
+    "100000": [
+     22.280112268750067,
+     29.706816358332947
+    ]
+   },
+   "first": [
+    {
+     "draw": 1,
+     "mean": 42.325,
+     "mean_over_3_so_far": 57.88249999999999,
+     "mean_over_4_so_far": 43.411874999999995,
+     "over_3": 57.88249999999999,
+     "over_4": 43.411874999999995,
+     "ss": 173.64749999999998,
+     "values": [
+      34.5,
+      45.7,
+      37.8,
+      51.3
+     ]
+    },
+    {
+     "draw": 2,
+     "mean": 44.175000000000004,
+     "mean_over_3_so_far": 42.45916666666666,
+     "mean_over_4_so_far": 31.844374999999996,
+     "over_3": 27.03583333333333,
+     "over_4": 20.276874999999997,
+     "ss": 81.10749999999999,
+     "values": [
+      45.2,
+      48.7,
+      46.1,
+      36.7
+     ]
+    }
+   ]
+  }
+ },
  "gorman_sampling": {
   "agrees": true,
   "brief": "blood sample; both adults of each nest; egg stage",
@@ -1691,6 +2026,39 @@
   "unit": "",
   "value": true
  },
+ "mass_bands_one_s": {
+  "agrees": true,
+  "brief": {
+   "63000_for_6300": [
+    1090,
+    7645
+   ],
+   "add_minus999": [
+    3338,
+    5035
+   ],
+   "opening": [
+    3400,
+    5004
+   ]
+  },
+  "how": "slide 29's demo: mean - s to mean + s in the opening state and after each mistake",
+  "unit": "g",
+  "value": {
+   "63000_for_6300": [
+    1090.1716526645887,
+    7644.9160666336575
+   ],
+   "add_minus999": [
+    3338.0004913203575,
+    5035.1831821490305
+   ],
+   "opening": [
+    3399.799850266817,
+    5003.7089216630075
+   ]
+  }
+ },
  "mass_beyond_fences": {
   "agrees": true,
   "brief": 0,
@@ -1716,6 +2084,56 @@
    3550.0,
    4050.0,
    4750.0
+  ]
+ },
+ "mass_box_63000_for_6300": {
+  "agrees": true,
+  "brief": [
+   3550,
+   4050,
+   4750,
+   2700,
+   6050,
+   1
+  ],
+  "fences": [
+   1750.0,
+   6550.0
+  ],
+  "how": "slide 29's demo, quartile mode after the mistake: Q1, median, Q3 (the course's rule), the whisker ends, values beyond the fences",
+  "unit": "g, g, g, g, g, values",
+  "value": [
+   3550.0,
+   4050.0,
+   4750.0,
+   2700.0,
+   6050.0,
+   1
+  ]
+ },
+ "mass_box_add_minus999": {
+  "agrees": true,
+  "brief": [
+   3550,
+   4050,
+   4750,
+   2700,
+   6300,
+   1
+  ],
+  "fences": [
+   1750.0,
+   6550.0
+  ],
+  "how": "slide 29's demo, quartile mode after the mistake: Q1, median, Q3 (the course's rule), the whisker ends, values beyond the fences",
+  "unit": "g, g, g, g, g, values",
+  "value": [
+   3550.0,
+   4050.0,
+   4750.0,
+   2700.0,
+   6300.0,
+   1
   ]
  },
  "mass_box_width": {
@@ -2640,6 +3058,21 @@
    0.11699779249448124
   ]
  },
+ "rapid_at_0.2pct": {
+  "agrees": true,
+  "brief": [
+   106,
+   399,
+   0.21
+  ],
+  "how": "NaturalFrequencies: true and false positives, purity",
+  "unit": "people, people, purity",
+  "value": [
+   106,
+   399,
+   0.2099009900990099
+  ]
+ },
  "rapid_at_10pct": {
   "agrees": true,
   "brief": [
@@ -2653,6 +3086,51 @@
    5300,
    360,
    0.9363957597173145
+  ]
+ },
+ "rapid_at_1pct": {
+  "agrees": true,
+  "brief": [
+   530,
+   396,
+   0.57
+  ],
+  "how": "NaturalFrequencies: true and false positives, purity",
+  "unit": "people, people, purity",
+  "value": [
+   530,
+   396,
+   0.572354211663067
+  ]
+ },
+ "rapid_at_20pct": {
+  "agrees": true,
+  "brief": [
+   10600,
+   320,
+   0.97
+  ],
+  "how": "NaturalFrequencies: true and false positives, purity",
+  "unit": "people, people, purity",
+  "value": [
+   10600,
+   320,
+   0.9706959706959707
+  ]
+ },
+ "rapid_at_2pct": {
+  "agrees": true,
+  "brief": [
+   1060,
+   392,
+   0.73
+  ],
+  "how": "NaturalFrequencies: true and false positives, purity",
+  "unit": "people, people, purity",
+  "value": [
+   1060,
+   392,
+   0.7300275482093664
   ]
  },
  "rapid_at_5pct": {
@@ -2669,6 +3147,122 @@
    380,
    0.8745874587458746
   ]
+ },
+ "rapid_checker_states": {
+  "how": "NaturalFrequencies with one slider moved from the opening state (0.5%, 53%, 0.4%): true positives, false positives, positives, purity; counts rounded half away from zero as the kit's round()",
+  "shown": {
+   "efficiency max (100%)": [
+    500,
+    398,
+    898,
+    "0.56"
+   ],
+   "efficiency mid (65%)": [
+    325,
+    398,
+    723,
+    "0.45"
+   ],
+   "efficiency min (30%)": [
+    150,
+    398,
+    548,
+    "0.27"
+   ],
+   "false-alarm rate max (5%)": [
+    265,
+    4975,
+    5240,
+    "0.05"
+   ],
+   "false-alarm rate mid (2.5%)": [
+    265,
+    2488,
+    2753,
+    "0.10"
+   ],
+   "false-alarm rate min (0%)": [
+    265,
+    0,
+    265,
+    "1"
+   ],
+   "share infected max (20%)": [
+    10600,
+    320,
+    10920,
+    "0.97"
+   ],
+   "share infected mid (2%)": [
+    1060,
+    392,
+    1452,
+    "0.73"
+   ],
+   "share infected min (0.1%)": [
+    53,
+    400,
+    453,
+    "0.12"
+   ]
+  },
+  "unit": "people, people, people, purity",
+  "value": {
+   "efficiency max (100%)": [
+    500,
+    398,
+    898,
+    0.5567928730512249
+   ],
+   "efficiency mid (65%)": [
+    325,
+    398,
+    723,
+    0.44951590594744123
+   ],
+   "efficiency min (30%)": [
+    150,
+    398,
+    548,
+    0.2737226277372263
+   ],
+   "false-alarm rate max (5%)": [
+    265,
+    4975,
+    5240,
+    0.05057251908396947
+   ],
+   "false-alarm rate mid (2.5%)": [
+    265,
+    2488,
+    2753,
+    0.09625862695241555
+   ],
+   "false-alarm rate min (0%)": [
+    265,
+    0,
+    265,
+    1.0
+   ],
+   "share infected max (20%)": [
+    10600,
+    320,
+    10920,
+    0.9706959706959707
+   ],
+   "share infected mid (2%)": [
+    1060,
+    392,
+    1452,
+    0.7300275482093664
+   ],
+   "share infected min (0.1%)": [
+    53,
+    400,
+    453,
+    0.11699779249448124
+   ]
+  }
  },
  "rapid_efficiency": {
   "agrees": true,
@@ -2953,6 +3547,44 @@
    119
   ]
  },
+ "shares_of_344": {
+  "how": "CountsTable, \"no condition\": each cell / 344 (rows Adelie, Chinstrap, Gentoo; columns Biscoe, Dream, Torgersen)",
+  "shown": [
+   [
+    "0.13",
+    "0.16",
+    "0.15"
+   ],
+   [
+    "0",
+    "0.20",
+    "0"
+   ],
+   [
+    "0.36",
+    "0",
+    "0"
+   ]
+  ],
+  "unit": "",
+  "value": [
+   [
+    0.12790697674418605,
+    0.16279069767441862,
+    0.1511627906976744
+   ],
+   [
+    0.0,
+    0.19767441860465115,
+    0.0
+   ],
+   [
+    0.36046511627906974,
+    0.0,
+    0.0
+   ]
+  ]
+ },
  "somebody_five_heads": {
   "agrees": true,
   "brief": [
@@ -3073,16 +3705,134 @@
    "Adult, 1 Egg Stage": 344
   }
  },
+ "twentylooks_computed": {
+  "how": "0.95^k and 1 - 0.95^k for the same k",
+  "shown": {
+   "1": [
+    "0.95",
+    "0.05"
+   ],
+   "14": [
+    "0.49",
+    "0.51"
+   ],
+   "20": [
+    "0.36",
+    "0.64"
+   ],
+   "26": [
+    "0.26",
+    "0.74"
+   ],
+   "50": [
+    "0.08",
+    "0.92"
+   ]
+  },
+  "unit": "",
+  "value": {
+   "1": [
+    0.95,
+    0.050000000000000044
+   ],
+   "14": [
+    0.48767497911552954,
+    0.5123250208844705
+   ],
+   "20": [
+    0.3584859224085419,
+    0.6415140775914581
+   ],
+   "26": [
+    0.26352009446574204,
+    0.7364799055342579
+   ],
+   "50": [
+    0.07694497527671315,
+    0.9230550247232868
+   ]
+  }
+ },
+ "twentylooks_first_runs": {
+  "agrees": true,
+  "brief": {
+   "14": [
+    [],
+    [
+     6,
+     11
+    ]
+   ],
+   "20": [
+    [
+     20
+    ],
+    null
+   ]
+  },
+  "how": "the lit boxes (1-based) of the first two runs for k = 1, 14, 20, 26, 50; the same generator",
+  "unit": "box numbers",
+  "value": {
+   "1": [
+    [],
+    []
+   ],
+   "14": [
+    [],
+    [
+     6,
+     11
+    ]
+   ],
+   "20": [
+    [
+     20
+    ],
+    [
+     5
+    ]
+   ],
+   "26": [
+    [
+     20,
+     25
+    ],
+    [
+     21
+    ]
+   ],
+   "50": [
+    [
+     20,
+     25,
+     47
+    ],
+    [
+     13,
+     19,
+     23
+    ]
+   ]
+  }
+ },
  "twentylooks_seeded_share": {
-  "agrees": null,
-  "brief": "about 0.05, 0.51, 0.64 (to compute)",
+  "agrees": true,
+  "brief": {
+   "1": 0.049,
+   "14": 0.487,
+   "20": 0.616,
+   "26": 0.729,
+   "50": 0.912
+  },
   "generator": "mulberry32, seed 8 (the component must use the same generator and order to show these)",
   "how": "share of 1000 runs with at least one lit box; mulberry32(8), a fresh generator per k, k draws per run, a box lights when u < 0.05",
   "unit": "",
   "value": {
    "1": 0.049,
    "14": 0.487,
-   "20": 0.616
+   "20": 0.616,
+   "26": 0.729,
+   "50": 0.912
   }
  },
  "ucb_applicants": {

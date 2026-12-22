@@ -1,5 +1,6 @@
 {
  "berkeley": {
+  "cases": "admitted",
   "cells": [
    {
     "cases": 512,
@@ -74,10 +75,13 @@
     "stratum": "F"
    }
   ],
+  "counted": "applicants",
+  "digits": 1,
   "groups": [
    "men",
    "women"
   ],
+  "per": 100,
   "source": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv",
   "strata": [
    "A",
@@ -87,10 +91,339 @@
    "E",
    "F"
   ],
-  "unit": "%"
+  "summary": {
+   "group": "women",
+   "kind": "higher",
+   "of": "departments",
+   "text": "women admitted more often in"
+  },
+  "unit": "%",
+  "ylabel": "admitted (%)"
+ },
+ "five_checks": {
+  "limits": [
+   {
+    "column": "bill_length_mm",
+    "max": 70,
+    "min": 25,
+    "unit": "mm"
+   },
+   {
+    "column": "bill_depth_mm",
+    "max": 25,
+    "min": 10,
+    "unit": "mm"
+   },
+   {
+    "column": "flipper_length_mm",
+    "max": 250,
+    "min": 150,
+    "unit": "mm"
+   },
+   {
+    "column": "body_mass_g",
+    "max": 7000,
+    "min": 2000,
+    "unit": "g"
+   }
+  ],
+  "rules": [
+   {
+    "check": "Completeness",
+    "id": "completeness",
+    "rule": "a value in every cell"
+   },
+   {
+    "check": "Validity",
+    "id": "validity",
+    "rule": "three species, three islands; sex male or female; year 2007, 2008 or 2009"
+   },
+   {
+    "check": "Uniqueness",
+    "id": "uniqueness",
+    "rule": "no row twice"
+   },
+   {
+    "check": "Consistency",
+    "id": "consistency",
+    "rule": "all four measurements or none; bill longer than deep"
+   },
+   {
+    "check": "Units",
+    "id": "units",
+    "rule": "bill length 25–70 mm, depth 10–25 mm, flipper 150–250 mm, mass 2000–7000 g"
+   }
+  ],
+  "states": [
+   {
+    "counts": {
+     "completeness_cells": 19,
+     "completeness_rows": 11,
+     "consistency": 0,
+     "uniqueness": 0,
+     "units": 0,
+     "validity": 0
+    },
+    "edit": "no mistake planted: the file as published, 344 rows",
+    "found": {
+     "min_length_minus_depth": 13.5,
+     "none_measured": 2,
+     "ranges": [
+      {
+       "column": "bill_length_mm",
+       "max": 59.6,
+       "min": 32.1,
+       "unit": "mm"
+      },
+      {
+       "column": "bill_depth_mm",
+       "max": 21.5,
+       "min": 13.1,
+       "unit": "mm"
+      },
+      {
+       "column": "flipper_length_mm",
+       "max": 231.0,
+       "min": 172.0,
+       "unit": "mm"
+      },
+      {
+       "column": "body_mass_g",
+       "max": 6300.0,
+       "min": 2700.0,
+       "unit": "g"
+      }
+     ]
+    },
+    "id": "opening",
+    "label": "",
+    "rows": 344
+   },
+   {
+    "counts": {
+     "completeness_cells": 19,
+     "completeness_rows": 11,
+     "consistency": 0,
+     "uniqueness": 0,
+     "units": 1,
+     "validity": 0
+    },
+    "edit": "row 1: body_mass_g 3750 → 3.75",
+    "found": {
+     "min_length_minus_depth": 13.5,
+     "none_measured": 2,
+     "ranges": [
+      {
+       "column": "bill_length_mm",
+       "max": 59.6,
+       "min": 32.1,
+       "unit": "mm"
+      },
+      {
+       "column": "bill_depth_mm",
+       "max": 21.5,
+       "min": 13.1,
+       "unit": "mm"
+      },
+      {
+       "column": "flipper_length_mm",
+       "max": 231.0,
+       "min": 172.0,
+       "unit": "mm"
+      },
+      {
+       "column": "body_mass_g",
+       "max": 6300.0,
+       "min": 3.75,
+       "unit": "g"
+      }
+     ]
+    },
+    "id": "kg",
+    "label": "mass in kg",
+    "rows": 344
+   },
+   {
+    "counts": {
+     "completeness_cells": 19,
+     "completeness_rows": 11,
+     "consistency": 0,
+     "uniqueness": 1,
+     "units": 0,
+     "validity": 0
+    },
+    "edit": "row 1 written twice: 345 rows",
+    "found": {
+     "min_length_minus_depth": 13.5,
+     "none_measured": 2,
+     "ranges": [
+      {
+       "column": "bill_length_mm",
+       "max": 59.6,
+       "min": 32.1,
+       "unit": "mm"
+      },
+      {
+       "column": "bill_depth_mm",
+       "max": 21.5,
+       "min": 13.1,
+       "unit": "mm"
+      },
+      {
+       "column": "flipper_length_mm",
+       "max": 231.0,
+       "min": 172.0,
+       "unit": "mm"
+      },
+      {
+       "column": "body_mass_g",
+       "max": 6300.0,
+       "min": 2700.0,
+       "unit": "g"
+      }
+     ]
+    },
+    "id": "twice",
+    "label": "row 1 twice",
+    "rows": 345
+   },
+   {
+    "counts": {
+     "completeness_cells": 11,
+     "completeness_rows": 11,
+     "consistency": 2,
+     "uniqueness": 0,
+     "units": 2,
+     "validity": 0
+    },
+    "edit": "rows 4 and 272: the 8 NA measurements written −999",
+    "found": {
+     "min_length_minus_depth": 0.0,
+     "none_measured": 0,
+     "ranges": [
+      {
+       "column": "bill_length_mm",
+       "max": 59.6,
+       "min": -999.0,
+       "unit": "mm"
+      },
+      {
+       "column": "bill_depth_mm",
+       "max": 21.5,
+       "min": -999.0,
+       "unit": "mm"
+      },
+      {
+       "column": "flipper_length_mm",
+       "max": 231.0,
+       "min": -999.0,
+       "unit": "mm"
+      },
+      {
+       "column": "body_mass_g",
+       "max": 6300.0,
+       "min": -999.0,
+       "unit": "g"
+      }
+     ]
+    },
+    "id": "minus999",
+    "label": "NA as −999",
+    "rows": 344
+   },
+   {
+    "counts": {
+     "completeness_cells": 20,
+     "completeness_rows": 12,
+     "consistency": 1,
+     "uniqueness": 0,
+     "units": 0,
+     "validity": 0
+    },
+    "edit": "row 1: bill_depth_mm 18.7 → NA",
+    "found": {
+     "min_length_minus_depth": 13.5,
+     "none_measured": 2,
+     "ranges": [
+      {
+       "column": "bill_length_mm",
+       "max": 59.6,
+       "min": 32.1,
+       "unit": "mm"
+      },
+      {
+       "column": "bill_depth_mm",
+       "max": 21.5,
+       "min": 13.1,
+       "unit": "mm"
+      },
+      {
+       "column": "flipper_length_mm",
+       "max": 231.0,
+       "min": 172.0,
+       "unit": "mm"
+      },
+      {
+       "column": "body_mass_g",
+       "max": 6300.0,
+       "min": 2700.0,
+       "unit": "g"
+      }
+     ]
+    },
+    "id": "depth_na",
+    "label": "a depth erased",
+    "rows": 344
+   },
+   {
+    "counts": {
+     "completeness_cells": 19,
+     "completeness_rows": 11,
+     "consistency": 0,
+     "uniqueness": 0,
+     "units": 0,
+     "validity": 1
+    },
+    "edit": "row 1: species Adelie → adelie",
+    "found": {
+     "min_length_minus_depth": 13.5,
+     "none_measured": 2,
+     "ranges": [
+      {
+       "column": "bill_length_mm",
+       "max": 59.6,
+       "min": 32.1,
+       "unit": "mm"
+      },
+      {
+       "column": "bill_depth_mm",
+       "max": 21.5,
+       "min": 13.1,
+       "unit": "mm"
+      },
+      {
+       "column": "flipper_length_mm",
+       "max": 231.0,
+       "min": 172.0,
+       "unit": "mm"
+      },
+      {
+       "column": "body_mass_g",
+       "max": 6300.0,
+       "min": 2700.0,
+       "unit": "g"
+      }
+     ]
+    },
+    "id": "lower",
+    "label": "adelie",
+    "rows": 344
+   }
+  ]
  },
  "israel": {
   "address": "https://www.covid-datascience.com/post/israeli-data-how-can-efficacy-vs-severe-disease-be-strong-when-60-of-hospitalized-are-vaccinated",
+  "cases": "severe",
   "cells": [
    {
     "cases": 11,
@@ -117,22 +450,60 @@
     "stratum": "50 and over"
    }
   ],
+  "counted": "people",
+  "digits": 1,
   "groups": [
    "vaccinated",
    "not vaccinated"
   ],
+  "per": 100000,
   "source": "Severe COVID patients in hospital, 15 August 2021, Israeli Ministry of Health; table by J. Morris, 17 August 2021, counts as printed",
   "strata": [
    "under 50",
    "50 and over"
   ],
-  "unit": "per 100 000"
+  "summary": {
+   "group": "vaccinated",
+   "kind": "lower",
+   "of": "age groups",
+   "text": "vaccinated: the lower rate in"
+  },
+  "unit": "per 100 000",
+  "ylabel": "severe cases per 100 000"
  },
  "rapid_test": {
   "efficiency": 0.53,
-  "false_alarm_rate": 0.0040000000000000036,
+  "efficiency_range": {
+   "max": 1.0,
+   "min": 0.3,
+   "step": 0.01
+  },
+  "false_alarm_range": {
+   "max": 0.05,
+   "min": 0.0,
+   "step": 0.001
+  },
+  "false_alarm_rate": 0.004,
   "population": 100000,
   "prevalence": 0.005,
+  "prevalence_stops": [
+   0.001,
+   0.002,
+   0.005,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ],
   "source": "Rapid antigen tests, people without symptoms: Cochrane review CD013705 (2025 update, doi:10.1002/14651858.CD013705.pub4)"
+ },
+ "twenty_looks": {
+  "k": 20,
+  "k_max": 50,
+  "k_min": 1,
+  "p": 0.05,
+  "runs": 1000,
+  "seed": 8
  }
 }

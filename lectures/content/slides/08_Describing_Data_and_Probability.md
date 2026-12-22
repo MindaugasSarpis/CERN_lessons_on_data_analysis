@@ -162,28 +162,20 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # Five Checks, Each with a **Count**
 
-<div class="card card-primary pad-compact table-compact mt-sm">
+<div class="note-text">Each rule is written before the count; the zeros are written down too.</div>
 
-| Check | The rule, written before the count | Rows that break it |
-|--|--|--|
-| Completeness | a value in every cell | 11 (19 cells) |
-| Validity | three species, three islands; sex `male` or `female`; year 2007, 2008 or 2009 | 0, the `NA` aside |
-| Uniqueness | no row twice | 0 |
-| Consistency | all four measurements or none; bill longer than deep | 0 (2 birds have none; smallest length − depth: 13.5 mm) |
-| Units | bill length 25–70 mm, depth 10–25 mm, flipper 150–250 mm, mass 2000–7000 g | 0 (found: 32.1–59.6, 13.1–21.5, 172–231 mm, 2700–6300 g) |
-
-</div>
-
-<div class="note-text mt-sm">Each rule is written before the count; the zeros are written down too.</div>
+<FiveChecks src="p8_tables" field="five_checks" instruction="Plant a mistake and read which check counts it." class="fig-fill mt-sm" />
 
 <!--
-**Say:** a rule comes from what a column means, not from the values found in it. A mass typed in kilograms, 3.75, or a flipper in centimetres, 18.1, breaks the Units rule.
-**If asked:** this table has no bird id; the raw table has one, so Uniqueness here means no two rows equal in every column.
-(~2.5 min)
+**Do:** the opening state: Completeness 11 rows (19 cells); Validity, Uniqueness, Consistency and Units 0. Press "mass in kg" (row 1: 3750 → 3.75): Units 1, found 3.75–6300 g. Press "row 1 twice": 345 rows, Uniqueness 1. Press "NA as −999" (rows 4 and 272): Completeness still 11 rows, 11 cells; Units 2; Consistency 2. Optional: "a depth erased": Completeness 12, Consistency 1; "adelie": Validity 1.
+**Say:** a rule comes from what a column means, not from the values found in it; a zero counts only because the rule can catch a mistake. −999 passes Completeness; Units catches it, and Consistency too: −999 is not longer than −999.
+**If asked:** this table has no bird id; the raw table has one, so Uniqueness here means no two rows equal in every column. A flipper typed in centimetres, 18.1, breaks Units as well.
+(~3 min)
 -->
 
 ---
@@ -321,7 +313,7 @@ hideInToc: true
   \sum_{i=1}^{N} x_i
   = x_1 + x_2 + x_3 + x_4
   = 39.1 + 39.5 + 40.3 + 36.7
-  = 155.6 \text{ mm}
+  = 155.6 \, \text{mm}
 " />
 
 <div class="card card-primary pad-compact mt-md">
@@ -339,17 +331,21 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Mean: **x̄**
+# The Mean: **$\bar{x}$**
 
 <img class="fig mt-sm" src="/figures/viz_p08_four_bills_mean.svg">
 
 <FormulaSteps steps="
   \bar{x} = \frac{1}{N} \sum x_i
   = \frac{155.6}{4}
-  = 38.9 \text{ mm}
+  = 38.9 \, \text{mm}
 " />
 
-<div class="note-text mt-sm">x̄, read "x bar". The mean: the sum divided by the count.</div>
+<div class="note-text mt-sm">
+
+$\bar{x}$, read "x bar". The mean: the sum divided by the count.
+
+</div>
 
 <!--
 **Say:** add, then divide by how many were added. The mark at 38.9 mm sits among the four dots.
@@ -364,10 +360,10 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| *i* | 1 | 2 | 3 | 4 | Σ |
+| $i$ | 1 | 2 | 3 | 4 | Σ |
 |--|--|--|--|--|--|
-| *x<sub>i</sub>* (mm) | 39.1 | 39.5 | 40.3 | 36.7 | 155.6 |
-| *x<sub>i</sub>* − *x̄* (mm) | +0.2 | +0.6 | +1.4 | −2.2 | 0 |
+| $x_i$ (mm) | 39.1 | 39.5 | 40.3 | 36.7 | 155.6 |
+| $x_i − \bar{x}$ (mm) | +0.2 | +0.6 | +1.4 | −2.2 | 0 |
 
 </div>
 
@@ -387,7 +383,7 @@ class: demo
 
 <div class="note-text">A square is never negative, so nothing cancels: 7.20 mm².</div>
 
-<MissSquares src="p8_penguins" field="four_bills" unit="mm" x-label="bird i" y-label="bill length (mm)" line-label="line at" mean-label="x̄" value-symbol="xᵢ" diff-label="xᵢ − line" diff-label-mean="xᵢ − x̄ (deviation)" sum-label="sum of the squares" :presets="[39.5, 38, 'the mean']" :mu="38.9" :min="37.5" :max="40.5" :step="0.1" stage="squares" instruction="Move the line: the squares grow away from the mean." class="fig-fill mt-sm" />
+<MissSquares src="p8_penguins" field="four_bills" unit="mm" x-label="bird i" y-label="bill length (mm)" line-label="line at" mean-label="x̄" sum-label="sum of the squares" :presets="[39.5, 38, 'the mean']" :mu="38.9" :min="37.5" :max="40.5" :step="0.1" stage="squares" instruction="Move the line: the squares grow away from the mean." class="fig-fill mt-sm" />
 
 <!--
 **Do:** the opening state: the line on the mean, 38.9 mm; squares 0.04, 0.36, 1.96, 4.84; sum 7.20 mm². Press "39.5": the sum is 8.64; "38": 10.44; "the mean": 7.20, the smallest.
@@ -402,13 +398,17 @@ hideInToc: true
 # Variance: **s²**
 
 <FormulaSteps steps="
-  \sum (x_i − \bar{x})^2 = 0.04 + 0.36 + 1.96 + 4.84 = 7.20 \text{ mm}^2
-  \text{divided by } N : \frac{7.20}{4} = 1.80 \text{ mm}^2
+  \sum (x_i − \bar{x})^2 = 0.04 + 0.36 + 1.96 + 4.84 = 7.20 \, \text{mm}^2
+  \text{divided by} \; N : \frac{7.20}{4} = 1.80 \, \text{mm}^2
   s^2 = \frac{\sum (x_i − \bar{x})^2}{N − 1}
-  = \frac{7.20}{4 − 1} = 2.40 \text{ mm}^2
+  = \frac{7.20}{4 − 1} = 2.40 \, \text{mm}^2
 " />
 
-<div class="note-text mt-md">The variance: the squared deviations added and divided by N − 1. Not by N: x̄ came from the same values. Unit: mm².</div>
+<div class="note-text mt-md">
+
+The variance: the squared deviations added and divided by N − 1. Not by N: $\bar{x}$ came from the same values. Unit: mm².
+
+</div>
 
 <!--
 **Say:** the four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it. The check with numbers comes once the whole column is done.
@@ -458,17 +458,17 @@ hideInToc: true
 
 <FormulaSteps steps="
   s = \sqrt{s^2}
-  = \sqrt{2.40 \text{ mm}^2}
-  = 1.55 \text{ mm}
+  = \sqrt{2.40 \, \text{mm}^2}
+  = 1.55 \, \text{mm}
 " />
 
 <div class="card card-primary pad-compact table-compact">
 
 | Step | Unit |
 |--|--|
-| *x<sub>i</sub>*, *x<sub>i</sub>* − *x̄* | mm |
-| squares, *s²* | mm² |
-| *s* | mm |
+| $x_i$, $x_i − \bar{x}$ | mm |
+| squares, $s^2$ | mm² |
+| $s$ | mm |
 
 </div>
 
@@ -516,12 +516,12 @@ hideInToc: true
 | | four birds | 342 birds |
 |--|--|--|
 | N | 4 | 342 |
-| Σ *x<sub>i</sub>* | 155.6 mm | 15 021.3 mm |
-| *x̄* | 38.9 mm | 43.92 mm |
-| Σ (*x<sub>i</sub>* − *x̄*)² | 7.20 mm² | 10 164.2 mm² |
+| $\sum x_i$ | 155.6 mm | 15 021.3 mm |
+| $\bar{x}$ | 38.9 mm | 43.92 mm |
+| $\sum (x_i − \bar{x})^2$ | 7.20 mm² | 10 164.2 mm² |
 | the same divided by N | 1.80 mm² | 29.72 mm² |
-| *s²*, divided by N − 1 | 2.40 mm² | 29.81 mm² |
-| *s* | 1.55 mm | 5.46 mm |
+| $s^2$, divided by N − 1 | 2.40 mm² | 29.81 mm² |
+| $s$ | 1.55 mm | 5.46 mm |
 
 </div>
 
@@ -533,27 +533,20 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # The Variance of Four Bills, Drawn 100 000 **Times**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="note-text">Four values lie closer to their own mean than to the column's: divided by 4, the result is a quarter too small.</div>
 
-| Four bills drawn from the 342, with replacement, 100 000 times | Mean over the draws |
-|--|--|
-| Σ (*x<sub>i</sub>* − *x̄*)² ÷ 4 | 22.3 mm² |
-| Σ (*x<sub>i</sub>* − *x̄*)² ÷ 3 | 29.7 mm² |
-| all 342 bills, divided by N = 342 | 29.72 mm² |
-
-</div>
-
-<div class="note-text mt-sm">Four values lie closer to their own mean than to the column's: divided by 4, the result is a quarter too small.</div>
+<FourDraws src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm" x-label="bill length (mm)" count-label="bills" :size="4" :seed="8" :batches="[1000, 100000]" instruction="Draw four bills, then many: compare ÷ 4 with ÷ 3." class="fig-fill mt-sm" />
 
 <!--
-**Say:** four bills are drawn at random from the 342, a bill can be drawn twice; the sum of their squared deviations from their own mean is divided by 4 and by 3. Repeated 100 000 times with a fixed seed, so these numbers repeat.
-**Say:** here the 342 bills are everything there is to draw from, so their own spread is the plain mean of the squares, 29.72 mm². Divided by 3 the four-bill variance agrees with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it.
+**Do:** the opening state: all 342 bills, Σ ÷ 342 = 29.72 mm²; no draw. Press "draw four": 34.5, 45.7, 37.8, 51.3 mm, their mean 42.3 mm, Σ = 173.6 mm²; ÷ 4 = 43.4, ÷ 3 = 57.9. Again: 45.2, 48.7, 46.1, 36.7 mm; 20.3 and 27.0; the means over two draws 31.8 and 42.5. Press "1000 draws": 22.1 and 29.5 mm². Press "100 000 draws": 22.3 and 29.7 mm².
+**Say:** four bills are drawn at random from the 342, a bill can be drawn twice; the draws are seeded, so these numbers repeat. One draw lands far from 29.72 on either side. Here the 342 bills are everything there is to draw from, so their own spread is the plain mean of the squares, 29.72 mm². Divided by 3 the four-bill variance agrees with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it.
 **If asked:** For the Curious has the reason in three lines.
-(~2 min)
+(~3 min)
 -->
 
 ---
@@ -603,10 +596,10 @@ class: demo
 
 <div class="note-text">342 body masses: mean, median and s as one value is added or changed. Outlier: a value far from the rest.</div>
 
-<MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" :typo-from="6300" :typo-to="63000" :add-value="-999" instruction="Drag a dot, or press a button, and read the three numbers." class="fig-fill mt-sm" />
+<MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" instruction="Drag a value, or press a button, and read the three numbers." class="fig-fill mt-sm" />
 
 <!--
-**Do:** the opening state: N 342, mean 4202 g, median 4050 g, s 802 g. Press "add a −999": 343 values, mean 4187 g, median 4050 g, s 849 g. Press "63 000 for 6300" (it starts from the opening state): mean 4368 g, median 4050 g, s 3277 g. Drag the heaviest dot back.
+**Do:** the opening state: N 342, mean 4202 g, median 4050 g, s 802 g. Press "add a −999": 343 values, mean 4187 g, median 4050 g, s 849 g; the axis now starts at −2000 g. Press "63 000 for 6300" (it starts from the opening state): mean 4368 g, median 4050 g, s 3277 g; the axis reaches 70 000 g. Press "zoom to the birds": the wrong value is an arrow at the right edge. Drag it back to about 6300 g.
 **Say:** this file writes NA; a file that wrote −999 would do this to every mean. Whether an outlier is a mistake is found in the source, not in the plot.
 (~3 min)
 -->
@@ -742,7 +735,7 @@ hideInToc: true
 # The Probability of A: **P(A)**
 
 <FormulaSteps steps="
-  P(A) = \frac{\text{rows where } A \text{ is true}}{N}
+  P(A) = \frac{\text{rows where} \; A \; \text{is true}}{N}
   P(\text{Adelie}) = \frac{152}{344}
   = 0.44
   P(\text{not Adelie}) = 1 − 0.44 = 0.56
@@ -813,7 +806,7 @@ hideInToc: true
 # Conditional Probability: **P(A | B)**
 
 <FormulaSteps steps="
-  P(A | B) = \frac{\text{rows where } A \text{ and } B \text{ are true}}{\text{rows where } B \text{ is true}}
+  P(A | B) = \frac{\text{rows where} \; A \; \text{and} \; B \; \text{are true}}{\text{rows where} \; B \; \text{is true}}
   P(\text{Adelie} | \text{Dream}) = \frac{56}{124}
   = 0.45
 " />
@@ -911,7 +904,7 @@ hideInToc: true
 </div>
 
 <FormulaSteps steps="
-  \text{efficiency (also called sensitivity)} = P(\text{positive} | \text{infected}) = \frac{265}{500} = 0.53
+  \text{efficiency (sensitivity)} = P(\text{positive} | \text{infected}) = \frac{265}{500} = 0.53
   \text{false-alarm rate} = P(\text{positive} | \text{not infected}) = \frac{398}{99\,500} = 0.004
 " />
 
@@ -946,7 +939,7 @@ hideInToc: true
 
 # Independent Events: Sex and **Species**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
 <div class="card card-primary pad-compact table-compact">
 
@@ -970,7 +963,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">A and B are independent when B says nothing about A: $P(A \mid B) = P(A)$. Counts give it only approximately: 0.49 against 0.50.</div>
+<div class="note-text mt-md">A and B are independent when B says nothing about A: P(A | B) = P(A). Counts give it only approximately: 0.49 against 0.50.</div>
 
 <!--
 **Say:** knowing the species does not help guess the sex; knowing the island does help guess the species.
@@ -989,15 +982,13 @@ hideInToc: true
 <img class="fig fig-fill" src="/figures/viz_p08_coin_outcomes.svg">
 
 <FormulaSteps steps="
-  P(\text{heads and heads}) = \frac{1}{4}
-  = \frac{1}{2} \times \frac{1}{2} = 0.25
-  P(\text{female and Adelie}) = \frac{73}{333} = 0.219
-  P(\text{female}) \times P(\text{Adelie}) = 0.495 \times 0.438 = 0.217
+  P(\text{HH}) = \frac{1}{2} \times \frac{1}{2}
+  = \frac{1}{4} = 0.25
 " />
 
 </div>
 
-<div class="note-text mt-sm">Only for independent events. Gentoo and Biscoe: 124 ÷ 344 = 0.36, not 0.36 × 0.49 = 0.18.</div>
+<div class="note-text mt-sm">Female and Adelie: 73 ÷ 333 = 0.219; the product, 0.495 × 0.438 = 0.217. Only for independent events: Gentoo and Biscoe, 124 ÷ 344 = 0.36, not 0.36 × 0.49 = 0.18.</div>
 
 <!--
 **Say:** one toss does not change the next: one outcome of four, a half of a half. Sex and species are close to independent, so the product is close to the count. The island does change which species is likely, so the product fails there.
@@ -1071,7 +1062,7 @@ hideInToc: true
 
 # Nobody with Five Heads Among 1, 2, 3 … 30 **People**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-main gap-md mt-sm">
 
 <div class="card card-primary pad-compact table-compact">
 
@@ -1116,13 +1107,13 @@ hideInToc: true
 
 # Twenty Looks, Each with a 5% Chance of a False **Find**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-main gap-md mt-sm">
 
 <FormulaSteps steps="
-  P(\text{no false find in } k \text{ looks}) = (1 − p)^k
-  p = 0.05, \; k = 20 : (1 − 0.05)^{20} = 0.95^{20}
-  = 0.36
-  \text{at least one} : 1 − 0.36 = 0.64
+  P(\text{no false find in} \; k \; \text{looks}) = (1 − p)^k
+  = (1 − 0.05)^{20}
+  = 0.95^{20} = 0.36
+  P(\text{at least one}) = 1 − 0.36 = 0.64
 " />
 
 <div class="card card-primary pad-compact table-compact">
@@ -1155,10 +1146,10 @@ class: demo
 
 <div class="note-text">Each box is a look at noise; a box lights with probability 0.05.</div>
 
-<TwentyLooks :k="20" :p="0.05" :seed="8" :runs="1000" instruction="Nothing is there. Press run and count the false finds." class="fig-fill mt-sm" />
+<TwentyLooks src="p8_tables" field="twenty_looks" instruction="Nothing is there. Press run and count the false finds." class="fig-fill mt-sm" />
 
 <!--
-**Do:** the opening state: k = 20, 1 − 0.95²⁰ = 0.64. Press "run once"; then "run 1000": 616 of the 1000 runs have a find, 0.62. Then k = 14: 0.51 computed, 0.49 counted; k = 1: 0.05 computed, 0.05 counted (the last two presses are on the skip list).
+**Do:** the opening state: k = 20, 0.95²⁰ = 0.36, at least one 1 − 0.36 = 0.64. Press "run once": box 20 lights, 1 of 1 runs has a find. Press "run 1000": 616 of the 1000 runs have a find, 0.62. Then k to 14 and "run 1000": 0.51 computed, 487 of 1000 counted, 0.49; k to 1 and "run 1000": 0.05 computed, 49 of 1000 counted, 0.05 (the last two are on the skip list).
 **Say:** nothing is there in any box. The computed share and the counted share agree.
 (~4 min)
 -->
@@ -1239,16 +1230,7 @@ hideInToc: true
 
 # The Mean of All Birds from Three Species **Means**
 
-<div class="grid-side gap-md mt-sm">
-
-<FormulaSteps steps="
-  \text{plain} : \frac{38.79 + 48.83 + 47.50}{3} = 45.04 \text{ mm}
-  \text{weighted} : \frac{151 \times 38.79 + 68 \times 48.83 + 123 \times 47.50}{342}
-  = 43.92 \text{ mm}
-  \text{all 342 bills} : \frac{15\,021.3}{342} = 43.92 \text{ mm}
-" />
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
 | Species | Birds | Mean bill length |
 |--|--|--|
@@ -1258,7 +1240,11 @@ hideInToc: true
 
 </div>
 
-</div>
+<FormulaSteps steps="
+  \text{plain} : \frac{38.79 + 48.83 + 47.50}{3} = 45.04 \, \text{mm}
+  \text{weighted} : \frac{151 \times 38.79 + 68 \times 48.83 + 123 \times 47.50}{342} = 43.92 \, \text{mm}
+  \text{all 342 bills} : \frac{15\,021.3}{342} = 43.92 \, \text{mm}
+" />
 
 <div class="note-text mt-md">A weighted mean: each group counts as often as it has rows.</div>
 
@@ -1300,7 +1286,7 @@ class: demo
 
 <div class="note-text">Mean body mass on three islands. Bar width: the birds measured there.</div>
 
-<SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" instruction="Split the islands by species; watch the widths." class="fig-fill mt-sm" />
+<SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" color-by="stratum" instruction="Split the islands by species; watch the widths." class="fig-fill mt-sm" />
 
 <!--
 **Ask:** does living on Biscoe make a penguin 1000 g heavier?
@@ -1340,7 +1326,7 @@ class: fill
 
 # Flipper Length: 200.9 mm, s = 14.1 mm, 342 of 344 **Birds**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side fig-fill gap-md mt-sm">
 
 <img class="fig fig-fill" src="/figures/viz_p08_flipper_species.svg">
 
@@ -1348,16 +1334,16 @@ class: fill
 
 | | birds | mean | s |
 |--|--|--|--|
-| all | 342 | 200.9 mm | 14.1 mm |
-| Adelie | 151 | 190.0 mm | 6.5 mm |
-| Chinstrap | 68 | 195.8 mm | 7.1 mm |
-| Gentoo | 123 | 217.2 mm | 6.5 mm |
+| all | 342 | 200.9 | 14.1 |
+| Adelie | 151 | 190.0 | 6.5 |
+| Chinstrap | 68 | 195.8 | 7.1 |
+| Gentoo | 123 | 217.2 | 6.5 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">One number leaves out the 2 birds not measured, the spread and the species.</div>
+<div class="note-text mt-sm">Mean and s in mm. One number leaves out the 2 birds not measured, the spread and the species.</div>
 
 <!--
 **Say:** the two peaks of the first picture are two groups of species; the mean of all lies between them because it is their weighted mean. The band, mean − s to mean + s, 186.9–215.0 mm, holds 215 of 342 birds, 63%.
@@ -1402,12 +1388,16 @@ hideInToc: true
 # Why the Divisor Is **N − 1**
 
 <FormulaSteps steps="
-  \text{on average} : \frac{1}{N} \sum (x_i − \bar{x})^2 = \frac{N − 1}{N} \times \text{the column's mean square}
-  N = 4 : \frac{3}{4} = 0.75 , \quad 22.3 \div 29.72 = 0.75
-  \frac{1}{N − 1} \sum (x_i − \bar{x})^2 \text{ makes up for it}
+  \text{on average} : \; \frac{1}{N} \sum (x_i − \bar{x})^2 = \frac{N − 1}{N} \times \text{the column's mean square}
+  N = 4 : \; \frac{3}{4} = 0.75 , \quad 22.3 \div 29.72 = 0.75
+  \frac{1}{N − 1} \sum (x_i − \bar{x})^2 \; \text{makes up for it}
 " />
 
-<div class="note-text mt-md">x̄ makes the sum of squares of its own four values smallest, so squares taken from x̄ are smaller than squares taken from the column's mean.</div>
+<div class="note-text mt-md">
+
+$\bar{x}$ makes the sum of squares of its own four values smallest, so squares taken from $\bar{x}$ are smaller than squares taken from the column's mean.
+
+</div>
 
 ---
 hideInToc: true
@@ -1430,19 +1420,15 @@ hideInToc: true
 
 # Bayes' **Rule**
 
-<div class="grid-side gap-md mt-md">
-
 <FormulaSteps steps="
   P(\text{infected} | \text{positive}) = \frac{P(\text{positive} | \text{infected}) \times P(\text{infected})}{P(\text{positive})}
   = \frac{0.53 \times 0.005}{0.00663}
   = 0.40
 " />
 
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-sm">
 
 Counted: 265 ÷ 663 = 0.40.
-
-</div>
 
 </div>
 
@@ -1503,12 +1489,12 @@ hideInToc: true
 </div>
 
 <FormulaSteps steps="
-  \text{women} : \frac{108 \times 82.4\% + 25 \times 68.0\% + 593 \times 34.1\% + 375 \times 34.9\% + 393 \times 23.9\% + 341 \times 7.0\%}{1835}
-  = \frac{89 + 17 + 202 + 131 + 94 + 24}{1835} = \frac{557}{1835} = 30.4\%
-  \text{men} : \frac{512 + 353 + 120 + 138 + 53 + 22}{2691} = \frac{1198}{2691} = 44.5\%
+  \text{women} = (108 \times 82.4\% + \ldots + 341 \times 7.0\%) \div 1835
+  = (89 + 17 + 202 + 131 + 94 + 24) \div 1835 = 30.4\%
+  \text{men} = (512 + 353 + 120 + 138 + 53 + 22) \div 2691 = 44.5\%
 " />
 
-<div class="note-text mt-sm">Simpson's paradox. The confounder: the department each applicant chose.</div>
+<div class="note-text mt-sm">Admitted: 557 women, 1198 men. Simpson's paradox. The confounder: the department each applicant chose.</div>
 
 <!--
 **Say:** each product, rounded to whole people, is that department's admitted count. 51% of the men and 7% of the women applied to A and B, the two departments that admit most. The plain means of the six rates: 38.1% for men, 41.7% for women.

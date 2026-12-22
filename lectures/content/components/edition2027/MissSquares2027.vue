@@ -20,6 +20,26 @@
     xLabel, yLabel, unit   the axes' words ("year", "temperature (°C)", "°C")
     syncId    a suffix for a second copy on one slide
 
+  Week 8 (the four bill lengths), every prop below active only with `field`:
+    field     the key of a plain list of values in the file; x is i = 1 … N
+    min, max, step   the slider (in place of muMin, muMax, muStep)
+    lineLabel, meanLabel   the words on the line: "line at 39.5 mm" off the
+              mean, "x̄ = 38.9 mm" on it; the slider is "line (mm)"
+    valueSymbol, diffLabel, diffLabelMean   the table's heads, in the kit's
+              symbol markup: "*x_i*", "*x_i* − line", and on the mean
+              "*x_i* − *x̄* (deviation)"
+    diffSumLabel, sumLabel   the two readouts ("sum of the differences",
+              "sum of the squares")
+    instruction   the line at the foot
+    presets   a text among them ("the mean") is the mean's button
+  With `field` no μ, y, S, d or "miss" is written anywhere (the labels and
+  both aria-labels use the words above): μ is week 9's, y, S and the miss
+  are week 10's. Values and differences print with the data's decimals,
+  squares with two. The species own --c1 to --c3 in week 8, so the line is
+  --fg off the mean and --c4 on it (the mean's colour in the week's figures)
+  and the sticks and squares take the line's colour. The y-range reaches
+  from the smallest of (values, min) to the largest of (values, max).
+
   Draws. Left: the values against their year, the line μ, a stick from the
   line to each point with its miss d_i = y_i − μ, signed (all in one colour, --c2,
   as the static figure of the misses), from stage 1 each miss as a square on its stick; both
@@ -35,6 +55,15 @@
     μ = 8.5    misses −1.45, −0.95, −0.04, +0.82, sum −1.62; S ≈ 3.68 (3.679); slope +3.24
     the mean   8.095: misses −1.045, −0.545, +0.365, +1.225, sum 0; S ≈ 3.02 (3.0229); slope 0
     slider     7 to 9.5 in steps of 0.005; buttons "8", "8.5", "the mean"
+
+  Numbers checked, week 8 (data2027/p8_penguins.json, key "four_bills": 39.1,
+  39.5, 40.3, 36.7 mm; p8.json misssquares_sum_at_*; brief P8, section 3.1):
+    the mean   38.9: differences +0.2, +0.6, +1.4, −2.2, sum 0;
+               squares 0.04, 0.36, 1.96, 4.84, sum 7.20 mm²
+    39.5       −0.4, 0.0, +0.8, −2.8; 0.16, 0.00, 0.64, 7.84 = 8.64
+    38         +1.1, +1.5, +2.3, −1.3; 1.21, 2.25, 5.29, 1.69 = 10.44
+    37.5       2.56, 4.00, 7.84, 0.64 = 15.04 · 39.0: 7.24 · 40.5: 17.44
+    slider     37.5 to 40.5 in steps of 0.1; buttons "39.5", "38", "the mean"
 -->
 <script setup>
 import { computed } from 'vue'
@@ -44,6 +73,7 @@ import DemoAxes from '../demo/DemoAxes.vue'
 import DemoSlider from '../demo/DemoSlider.vue'
 import DemoButtons from '../demo/DemoButtons.vue'
 import DemoReadout from '../demo/DemoReadout.vue'
+import DemoSym from '../demo/DemoSym.vue'
 import { useData } from '../demo/useData.js'
 import { useDemoSync } from '../demo/useDemoSync.js'
 import { useAxis, usePlotBox, pathOf, niceStep } from '../demo/useAxis.js'
@@ -64,11 +94,25 @@ const props = defineProps({
   yLabel: { type: String, default: 'temperature (°C)' },
   unit: { type: String, default: '°C' },
   syncId: { type: String, default: '' },
+  // week 8: a plain list of values and every word a prop (header)
+  field: { type: String, default: '' },
+  min: { type: Number, default: null },
+  max: { type: Number, default: null },
+  step: { type: Number, default: null },
+  lineLabel: { type: String, default: 'line at' },
+  meanLabel: { type: String, default: 'x̄' },
+  valueSymbol: { type: String, default: '*x_i*' },
+  diffLabel: { type: String, default: '*x_i* − line' },
+  diffLabelMean: { type: String, default: '*x_i* − *x̄* (deviation)' },
+  diffSumLabel: { type: String, default: 'sum of the differences' },
+  sumLabel: { type: String, default: 'sum of the squares' },
+  instruction: { type: String, default: '' },
 })
 
 const data = useData(() => props.src)
-const xs = computed(() => data.value?.[props.series]?.years ?? [])
-const ys = computed(() => data.value?.[props.series]?.means ?? [])
+const byField = computed(() => props.field !== '')
+const ys = computed(() => (byField.value ? data.value?.[props.field] : data.value?.[props.series]?.means) ?? [])
+const xs = computed(() => (byField.value ? ys.value.map((_, k) => k + 1) : data.value?.[props.series]?.years ?? []))
 const ready = computed(() => ys.value.length > 0)
 const stage = computed(() => {
   const named = { misses: 0, squares: 1, curve: 2 }[props.stage]
@@ -76,24 +120,33 @@ const stage = computed(() => {
 })
 
 const best = computed(() => (ready.value ? Number(mean(ys.value).toPrecision(12)) : 0))
-const lo = computed(() => props.muMin ?? Math.floor(Math.min(...ys.value)))
-const hi = computed(() => props.muMax ?? Math.ceil(Math.max(...ys.value) * 2) / 2)
+const lo = computed(() => (byField.value ? props.min : null) ?? props.muMin ?? Math.floor(Math.min(...ys.value)))
+const hi = computed(() => (byField.value ? props.max : null) ?? props.muMax ?? Math.ceil(Math.max(...ys.value) * 2) / 2)
+const step = computed(() => (byField.value ? props.step : null) ?? props.muStep)
 const state = useDemoSync(`MissSquares${props.syncId}`, { mu: props.mu })
 // μ: the opening value until the data says otherwise; "the mean" is not on the slider's grid
 const mu = computed({
   get: () => state.mu ?? Math.round(best.value * 2) / 2,
   set: (v) => { state.mu = Number(Math.min(hi.value, Math.max(lo.value, v)).toPrecision(12)) },
 })
-const snap = (v) => lo.value + Math.round((v - lo.value) / props.muStep) * props.muStep
+const snap = (v) => lo.value + Math.round((v - lo.value) / step.value) * step.value
 const presets = computed(() => {
   const list = props.presets ?? [Math.floor(best.value * 2) / 2, Math.floor(best.value * 2) / 2 + 0.5]
-  return [...list.map((v) => ({ id: v, label: fmt(v) })), { id: 'mean', label: 'the mean' }]
+  // a text among the presets is the mean's button, with that text; otherwise "the mean" follows the numbers
+  const named = list.find((v) => typeof v === 'string')
+  return [...list.filter((v) => typeof v === 'number').map((v) => ({ id: v, label: fmt(v) })), { id: 'mean', label: named ?? 'the mean' }]
 })
+const onMean = computed(() => Math.abs(mu.value - best.value) < 1e-9)
 const activePreset = computed(() => (Math.abs(mu.value - best.value) < 1e-9 ? 'mean' : presets.value.find((p) => typeof p.id === 'number' && Math.abs(p.id - mu.value) < 1e-9)?.id ?? null))
 function pick(id) { mu.value = id === 'mean' ? best.value : id }
 
 // ---- the numbers ----------------------------------------------------------------------------
 const clean = (v) => Number(v.toPrecision(12))
+// week 8: the decimals the data and the slider's step are written with (39.1 and 0.1: one)
+const decimalsOf = (v) => (String(clean(v)).split('.')[1] ?? '').length
+const dec = computed(() => Math.max(decimalsOf(step.value), ...ys.value.map(decimalsOf)))
+const diffFormat = computed(() => (byField.value ? { digits: dec.value + 2, trim: dec.value } : { digits: 3, trim: 2 }))
+const valueText = (y) => fmt(y, { digits: byField.value ? dec.value : 2 })
 const rows = computed(() => ys.value.map((y, i) => {
   const d = clean(y - mu.value)
   const sq = clean(d * d)
@@ -103,7 +156,7 @@ const rows = computed(() => ys.value.map((y, i) => {
     y,
     d,
     sq,
-    miss: fmt(d, { digits: 3, trim: 2, sign: true }),
+    miss: fmt(d, { ...diffFormat.value, sign: true }),
     square: fmt(sq, { digits: 2 }),
     exact: Math.abs(sq * 100 - Math.round(sq * 100)) < 1e-7,
     side: d > 0 ? 'up' : d < 0 ? 'down' : 'zero',
@@ -113,12 +166,25 @@ const S = computed(() => clean(sum(rows.value.map((r) => r.sq))))
 const missTotal = computed(() => clean(sum(ys.value) - ys.value.length * mu.value))
 const slope = computed(() => clean(-2 * missTotal.value))
 const missSum = computed(() => rows.value.map((r, j) => {
-  const m = fmt(Math.abs(r.d), { digits: 3, trim: 2 })
+  const m = fmt(Math.abs(r.d), diffFormat.value)
   if (j === 0) return r.d < 0 ? `−${m}` : m
   return `${r.d < 0 ? '−' : '+'} ${m}`
 }).join(' '))
 const approx = computed(() => (rows.value.every((r) => r.exact) ? '=' : '≈'))
+const lineText = computed(() => `${muText.value} ${props.unit}`)
+const totalText = computed(() => (missTotal.value === 0 ? '0' : fmt(missTotal.value, { ...diffFormat.value, sign: true })))
 const readout = computed(() => {
+  if (byField.value) {
+    const out = [
+      { wide: props.diffSumLabel, tone: 'dim' },
+      { wide: `${missSum.value} = ${totalText.value} ${props.unit}` },
+    ]
+    if (stage.value >= 1) {
+      out.push({ wide: props.sumLabel, tone: 'dim' })
+      out.push({ wide: `${rows.value.map((r) => r.square).join(' + ')} ${approx.value} ${fmt(S.value, { digits: 2 })} ${props.unit}²`, tone: onMean.value ? 'mean' : null })
+    }
+    return out
+  }
   const out = [
     { wide: `Σ *d_i* = ${missSum.value} = ${fmt(missTotal.value, { digits: 3, trim: 2, sign: true })} ${props.unit}` },
   ]
@@ -130,6 +196,9 @@ const readout = computed(() => {
 // ---- left: the values, the line μ, the misses ----------------------------------------------------
 const left = usePlotBox()
 const reach = computed(() => Math.max(Math.max(...ys.value) - lo.value, hi.value - Math.min(...ys.value)))   // the largest miss the slider allows
+// week 8: a value may lie outside the slider's range (36.7 under 37.5), so the y-range takes the values too
+const yLo = computed(() => (byField.value ? Math.min(lo.value, ...ys.value) : lo.value))
+const yHi = computed(() => (byField.value ? Math.max(hi.value, ...ys.value) : hi.value))
 const COL = 0.8
 const lgeo = computed(() => {
   // x in "columns": point k at k; one column is 0.8 of `reach` in units of y, so a square meets the
@@ -140,9 +209,9 @@ const lgeo = computed(() => {
   const n = ys.value.length
   const colw = COL * reach.value                                // one column, in units of y
   const needX = (n - 1) * colw + (0.3 + 1.06) * reach.value     // a margin, the columns, the last square
-  const needY = hi.value - lo.value + 0.9
+  const needY = yHi.value - yLo.value + 0.9
   const ppu = Math.min(pw / needX, ph / needY)                 // px per unit, both axes
-  const yc = (lo.value + hi.value) / 2
+  const yc = (yLo.value + yHi.value) / 2
   const half = ph / ppu / 2
   const x0 = (-0.3 * reach.value - (pw / ppu - needX) / 2) / colw
   return { ppu, x0, y0: yc - half, y1: yc + half, xmax: x0 + pw / ppu / colw }
@@ -191,16 +260,19 @@ const tangentLine = computed(() => {
 function setFromLeft(p) { mu.value = snap(lax.value.yInv(p.y)) }
 function setFromRight(p) { mu.value = snap(rax.value.xInv(p.x)) }
 const muText = computed(() => fmt(mu.value, { digits: 3, trim: 1 }))
+const leftLabel = computed(() => (byField.value
+  ? `The values and the ${onMean.value ? `mean ${lineText.value}` : `${props.lineLabel} ${lineText.value}`}; differences ${rows.value.map((r) => r.miss).join(', ')}`
+  : `The values and the line mu = ${muText.value}; misses ${rows.value.map((r) => r.miss).join(', ')}`))
 </script>
 
 <template>
-  <DemoFrame class="mss" :ready="ready" side="20.5rem" instruction="Move μ: the slider, or drag the line.">
+  <DemoFrame class="mss" :class="{ 'mss-field': byField, 'mss-mean': byField && onMean }" :ready="ready" side="20.5rem" :instruction="instruction || 'Move μ: the slider, or drag the line.'">
     <template #plot>
       <DemoPlot
         v-slot="{ id }"
         :box="left"
         interactive
-        :label="`The values and the line mu = ${muText}; misses ${rows.map((r) => r.miss).join(', ')}`"
+        :label="leftLabel"
         @press="setFromLeft"
         @drag="setFromLeft"
       >
@@ -212,14 +284,15 @@ const muText = computed(() => fmt(mu.value, { digits: 3, trim: 1 }))
           <line v-for="s in sticks" :key="'s' + s.i" class="mss-stick" :class="`mss-${s.side}`" :x1="s.px" :x2="s.px" :y1="s.yl" :y2="s.yp" />
           <circle v-for="s in sticks" :key="'p' + s.i" class="dm-point" :cx="s.px" :cy="s.yp" r="4.5" />
           <text v-for="s in sticks" :key="'l' + s.i" class="mss-lab dm-halo ixf-text" :class="`mss-${s.side}`" :x="s.lab.x" :y="s.lab.y">{{ s.miss }}</text>
-          <text class="dm-text-accent dm-halo" :x="lax.box.r - 8" :y="lax.y(mu) - 7" text-anchor="end"><tspan class="ixf-it">μ</tspan> = {{ muText }}</text>
+          <text v-if="byField" class="mss-line-text dm-halo" :x="lax.box.r - 8" :y="lax.y(mu) - 7" text-anchor="end"><template v-if="onMean"><tspan class="ixf-it">{{ meanLabel }}</tspan> = {{ lineText }}</template><template v-else>{{ lineLabel }} {{ lineText }}</template></text>
+          <text v-else class="dm-text-accent dm-halo" :x="lax.box.r - 8" :y="lax.y(mu) - 7" text-anchor="end"><tspan class="ixf-it">μ</tspan> = {{ muText }}</text>
         </g>
         <DemoAxes :axis="lax" :clip="id" />
       </DemoPlot>
     </template>
 
     <template #controls>
-      <DemoSlider v-model="mu" label="the guess *μ*" :min="lo" :max="hi" :step="muStep" :text="`${muText} ${unit}`" />
+      <DemoSlider v-model="mu" :label="byField ? `line (${unit})` : 'the guess *μ*'" :min="lo" :max="hi" :step="step" :text="`${muText} ${unit}`" />
       <DemoButtons :buttons="presets" :active="activePreset" reset @press="pick" @reset="state.$reset()" />
     </template>
 
@@ -248,7 +321,13 @@ const muText = computed(() => fmt(mu.value, { digits: 3, trim: 1 }))
       </DemoPlot>
       <table v-else class="demo-table mss-table">
         <thead>
-          <tr>
+          <tr v-if="byField">
+            <th>{{ xLabel }}</th>
+            <th><DemoSym :text="valueSymbol" /></th>
+            <th><DemoSym :text="onMean ? diffLabelMean : diffLabel" /></th>
+            <th :class="{ 'mss-off': stage < 1 }">squared</th>
+          </tr>
+          <tr v-else>
             <th>{{ xLabel }}</th>
             <th><i class="dm-i">y<sub>i</sub></i></th>
             <th>miss <i class="dm-i">d<sub>i</sub></i></th>
@@ -258,7 +337,7 @@ const muText = computed(() => fmt(mu.value, { digits: 3, trim: 1 }))
         <tbody>
           <tr v-for="r in rows" :key="r.i">
             <td>{{ r.x }}</td>
-            <td>{{ fmt(r.y, { digits: 2 }) }}</td>
+            <td>{{ valueText(r.y) }}</td>
             <td :class="`mss-t-${r.side}`">{{ r.miss }}</td>
             <td :class="{ 'mss-off': stage < 1 }">{{ r.square }}</td>
           </tr>
@@ -284,4 +363,20 @@ const muText = computed(() => fmt(mu.value, { digits: 3, trim: 1 }))
 .mss-off { visibility: hidden; }
 .mss-t-up { color: var(--demo-c2) !important; }
 .mss-t-down { color: var(--demo-c2) !important; }
+/* week 8: the line, the sticks and the squares in one colour, --fg off the mean and --c4 on it */
+.mss-field { --mss-line: var(--fg); }
+.mss-field.mss-mean { --mss-line: var(--demo-c4); }
+.mss-field .dm-line { stroke: var(--mss-line); }
+.mss-field .mss-line-text { fill: var(--mss-line); font-size: var(--fig-tick-label); }
+.mss-field .mss-stick.mss-up,
+.mss-field .mss-stick.mss-down { stroke: var(--mss-line); }
+.mss-field .mss-square.mss-up,
+.mss-field .mss-square.mss-down { fill: color-mix(in srgb, var(--mss-line) 16%, transparent); stroke: var(--mss-line); }
+.mss-field .mss-lab.mss-up,
+.mss-field .mss-lab.mss-down { fill: var(--mss-line); }
+.mss-field .mss-t-up,
+.mss-field .mss-t-down { color: var(--fg-2) !important; }
+.mss-field.mss-mean .mss-t-up,
+.mss-field.mss-mean .mss-t-down { color: var(--demo-c4) !important; }
+.mss-field :deep(.demo-tone-mean) { color: var(--demo-c4); }
 </style>

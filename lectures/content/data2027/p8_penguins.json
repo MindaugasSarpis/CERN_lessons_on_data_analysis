@@ -839,6 +839,8 @@
     "stratum": "Adelie"
    }
   ],
+  "counted": "birds",
+  "digits": 0,
   "groups": [
    "Biscoe",
    "Dream",
@@ -863,7 +865,13 @@
    "Chinstrap",
    "Gentoo"
   ],
-  "unit": "g"
+  "summary": {
+   "kind": "range",
+   "stratum": "Adelie",
+   "text": "Adelie on the three islands"
+  },
+  "unit": "g",
+  "ylabel": "mean body mass (g)"
  },
  "scatter": {
   "flipper_mass": [
