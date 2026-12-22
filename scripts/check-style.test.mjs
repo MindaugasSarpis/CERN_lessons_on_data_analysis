@@ -62,6 +62,8 @@ expect('a token before its week (m, P11, in P10)', 'notation-early', 'fail', bod
 expect('a token before its week off the main path', 'notation-early', 'warn', body(18, (b) => b.replace('$\\lambda^k$', '$\\lambda^k + u$')));
 expect('a temperature unit in a formula is not a symbol', null, null, body(6, (b) => b.replace('S = \\sum d_i^2', 'S = \\sum d_i^2 = 9.32 °C = 9.32^\\circ C')));
 expect('an unknown token', 'notation-unknown', 'warn', body(6, (b) => b.replace('S = \\sum d_i^2', 'S = \\sum d_i^2 + g')));
+expect('a command FormulaSteps does not draw', 'formula-command', 'fail', body(6, (b) => b.replace('= 14\n', '= 14 \\boxed\n')));
+expect('commands FormulaSteps draws (÷, ←)', null, null, body(6, (b) => b.replace('= 14\n', '= 14 \\div 1 \\leftarrow 14\n')));
 expect('a $$ block without FormulaSteps', 'formula-steps', 'fail', body(6, (b) => b.replace(/<FormulaSteps[\s\S]*?\/>/, '')));
 expect('FormulaSteps on the next slide is enough', null, null, (d) => {
   const fs = d[6].body.match(/<FormulaSteps[\s\S]*?\/>/)[0];

@@ -249,7 +249,7 @@ class: demo
 
 # Switch the Bits of One Byte and Read the **Number**
 
-<div class="note-text">8 bits: 256 patterns. 16 bits: 65 536. 32 bits: 4 294 967 296.</div>
+<div class="note-text">8, 16 and 32 bits: how many patterns each?</div>
 
 <BitBulbs readouts="binary,decimal" class="fig-fill mt-sm" />
 

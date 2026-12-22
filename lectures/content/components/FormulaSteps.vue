@@ -26,7 +26,7 @@
     :hl="false"   no accent on what changed
 
   LaTeX subset: \frac{}{} \sqrt{} \bar{} \hat{} \text{} \hl{} (accent), _ ^ { },
-  Greek letters, \sum \prod \cdot \times \pm \approx \le \ge \ne \to \infty
+  Greek letters, \sum \prod \cdot \times \div \pm \approx \le \ge \ne \to \leftarrow \infty
   \ldots \exp \ln \log, and \, \; \quad for space. A single letter is set in
   italic, a word upright. Tokens are separated by spaces outside braces.
 -->
@@ -39,13 +39,13 @@ const GREEK = {
   Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
 }
 const BIG = { sum: 'Σ', prod: 'Π', int: '∫' }
-const REL = { approx: '≈', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', to: '→', rightarrow: '→', propto: '∝', sim: '∼', in: '∈' }
-const BIN = { cdot: '·', times: '×', pm: '±', mp: '∓' }
+const REL = { approx: '≈', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', to: '→', rightarrow: '→', leftarrow: '←', gets: '←', propto: '∝', sim: '∼', in: '∈' }
+const BIN = { cdot: '·', times: '×', div: '÷', pm: '±', mp: '∓' }
 const ORD = { infty: '∞', ldots: '…', dots: '…', cdots: '⋯', partial: '∂', nabla: '∇', circ: '∘', degree: '°', '%': '%', '{': '{', '}': '}', '_': '_', '#': '#', '&': '&amp;' }
 const SPACE = { ',': '<span class="fs-sp1"></span>', ':': '<span class="fs-sp1"></span>', ';': '<span class="fs-sp2"></span>', quad: '<span class="fs-sp3"></span>', qquad: '<span class="fs-sp3"></span><span class="fs-sp3"></span>' }
 const UPRIGHT = new Set(['exp', 'ln', 'log', 'sin', 'cos', 'tan', 'min', 'max', 'arg', 'det'])
-const RELCH = new Set(['=', '<', '>', '≈', '≤', '≥', '≠', '→'])
-const BINCH = new Set(['+', '−', '·', '×', '±'])
+const RELCH = new Set(['=', '<', '>', '≈', '≤', '≥', '≠', '→', '←'])
+const BINCH = new Set(['+', '−', '·', '×', '÷', '±'])
 
 const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 

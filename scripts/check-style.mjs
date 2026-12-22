@@ -43,6 +43,8 @@
  *   symbol-budget    warn: more new symbols on the main path than the budget [10]
  *   formula-steps    a $$ block on the main path with no FormulaSteps after
  *                    it on its slide or the next                             [10]
+ *   formula-command  a LaTeX command in <FormulaSteps> that the component does
+ *                    not draw: it would show its name as text                [10]
  *   demos            fewer than 3 `class: demo` slides (warn: more than 6 on
  *                    the main path; P7 7, P10 9)                              [2]
  *   room             no `class: room` slide                                  [2]
@@ -58,6 +60,7 @@
  * Tests: node scripts/check-style.test.mjs
  */
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { splitSlides } from './timing-model.mjs';
@@ -70,6 +73,15 @@ const opt = (n) => { const i = argv.indexOf(n); return i > -1 ? argv[i + 1] : nu
 const ONLY = opt('--only') ? opt('--only').split(',') : null;
 const QUIET = argv.includes('--quiet');
 const MAX_WORDS = 25;
+
+/** The LaTeX commands FormulaSteps.vue draws, read from its tables and branches. */
+const FORMULA_COMMANDS = (() => {
+  const vue = readFileSync(join(CONTENT, 'components', 'FormulaSteps.vue'), 'utf8');
+  const known = new Set([...vue.matchAll(/name === '([A-Za-z]+)'/g)].map((m) => m[1]));
+  for (const t of vue.matchAll(/const (?:GREEK|BIG|REL|BIN|ORD|SPACE) = \{([\s\S]*?)\n?\}\n/g)) for (const k of t[1].matchAll(/(?:^|[\s,{])([A-Za-z]+):\s*'/g)) known.add(k[1]);
+  for (const m of (vue.match(/const UPRIGHT = new Set\(\[([^\]]*)\]/) || [, ''])[1].matchAll(/'([a-z]+)'/g)) known.add(m[1]);
+  return known;
+})();
 
 /** Words of prose a room reads on one slide (the same count as slide-words.mjs). */
 export function proseWords(content) {
@@ -215,6 +227,9 @@ export function checkDeck(slides, opts = {}) {
           else if (!offPath) for (const e of entries) if (e.week === week) newOnMain.add(e.id);
         }
       }
+    }
+    for (const m of c.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<FormulaSteps\b[\s\S]*?\/>/g)) {
+      for (const k of m[0].matchAll(/\\+([A-Za-z]+)/g)) if (!FORMULA_COMMANDS.has(k[1])) add(n, 'formula-command', `\\${k[1]}`);
     }
     if (!offPath && /\$\$/.test(c.replace(/<!--[\s\S]*?-->/g, ''))) {
       const body = c.replace(/<!--[\s\S]*?-->/g, '');
