@@ -11,6 +11,11 @@ allowBuilds:
 # countdown past its end, "-2:05" instead of "-1:-3:-5" (same code in Slidev
 # 53.1.0; after a Slidev upgrade pnpm stops on the unused patch: move its key
 # to the new version, or drop it once Slidev formats the overtime itself).
+# The 3D engine (slidev-addon-explain3d, engine/axes.js): an axis name keeps
+# clear of the tick labels at every view; a floor axis's name is set along its
+# edge (name.rotate). Drop the patch when a toolkit release does this itself;
+# after a pin bump pnpm stops on the unused patch.
 patchedDependencies:
   '@slidev/client@53.0.0': patches/@slidev__client@53.0.0.patch
+  slidev-addon-explain3d@0.1.1: patches/slidev-addon-explain3d@0.1.1.patch
   slidev-addon-python-runner@0.1.3: patches/slidev-addon-python-runner@0.1.3.patch

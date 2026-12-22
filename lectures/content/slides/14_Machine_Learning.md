@@ -1048,7 +1048,7 @@ class: fill
 
 # One Word of Context Is Not **Enough**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-sm mt-sm">
 
 <img class="fig fig-fill" src="/figures/viz_p14_two_contexts.svg">
 

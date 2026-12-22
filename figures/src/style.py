@@ -7,9 +7,11 @@ slide theme, drawn as a physics paper or a good scientific talk draws them:
 - Type: STIX General, the Times-like face of the journals, bundled with
   Matplotlib (regular, italic, bold, bold italic), and maths in STIX too
   (mathtext "stix"), so a label and its formula are one type. STIX has no
-  thin space and no subscript digits: use() registers a copy that adds them
-  (U+2009, U+202F, U+2080-2089, made from its own space and digits), so
-  87 552 and d₀ come out in STIX. There is no fallback face: a glyph STIX
+  thin space, no subscript digits and of the superscripts only ¹ ² ³: use()
+  registers a copy that adds them (U+2009, U+202F, U+2080-2089, U+2070,
+  U+2074-2079, ⁺ and ⁻, made from its own space, digits and signs), so
+  87 552, d₀ and 10⁴ come out in STIX, the 4 of 10⁴ as large and as heavy as
+  the 2 of 10². There is no fallback face: a glyph STIX
   lacks makes Matplotlib warn "Glyph ... missing", a bug to fix in the
   module. Space Mono stays for code-like labels (family=MONO), the slides'
   code face.
@@ -165,16 +167,26 @@ def _save_font(font, out: Path) -> Path:
     return out
 
 
-def _stix_completed(src: Path, upright: Path | None = None) -> Path:
-    """A copy of the STIX face src with the thin spaces of SPACES and the
-    subscript digits U+2080-2089 (its own digits at 0.6, dropped 0.14 em),
-    cached in the temp dir. An italic face also takes every symbol it lacks
-    (the italics have no arrows, no ≈ ≤ ≥ √) from its upright face, upright
-    as a typesetter sets them. Same family and PostScript names: the glyphs
-    it shares with the bundled file are the same outlines."""
-    data = src.read_bytes() + (upright.read_bytes() if upright else b"")
+def _bounds(glyphs, name: str):
+    """(xMin, yMin, xMax, yMax) of a glyph's outline."""
+    from fontTools.pens.boundsPen import BoundsPen
+    pen = BoundsPen(glyphs)
+    glyphs[name].draw(pen)
+    return pen.bounds
+
+
+def _stix_completed(src: Path, upright: Path | None = None, heavy: Path | None = None) -> Path:
+    """A copy of the STIX face src with the thin spaces of SPACES, the
+    subscript digits U+2080-2089 (its own digits at 0.6, dropped 0.14 em)
+    and the superscripts it lacks (⁰, ⁴ ... ⁹, ⁺, ⁻, at the size of its ²:
+    see below), cached in the temp dir. An italic face also takes every
+    symbol it lacks (the italics have no arrows, no ≈ ≤ ≥ √) from its
+    upright face, upright as a typesetter sets them. Same family and
+    PostScript names: the glyphs it shares with the bundled file are the
+    same outlines."""
+    data = src.read_bytes() + b"".join(p.read_bytes() for p in (upright, heavy) if p)
     key = hashlib.sha1(data).hexdigest()[:10]
-    out = Path(tempfile.gettempdir()) / "cern-course-fonts" / f"{src.stem}-{key}-v2.ttf"
+    out = Path(tempfile.gettempdir()) / "cern-course-fonts" / f"{src.stem}-{key}-v3.ttf"
     if out.exists():
         return out
     from fontTools.pens.recordingPen import DecomposingRecordingPen
@@ -188,21 +200,28 @@ def _stix_completed(src: Path, upright: Path | None = None) -> Path:
     glyf, hmtx = font["glyf"], font["hmtx"]
     order = list(font.getGlyphOrder())
     added = {}
+
+    def copied(name: str, source: str, k: float = 1, dx: float = 0, dy: float = 0,
+               width: float | None = None, of=None) -> None:
+        """A new glyph `name`: the outline of `source` (of this face, or of
+        the glyph set `of`) at the scale k, moved by (dx, dy)."""
+        of = of or glyphs
+        rec = DecomposingRecordingPen(of)
+        of[source].draw(rec)
+        pen = TTGlyphPen(None)
+        rec.replay(TransformPen(pen, (k, 0, 0, k, dx, dy)))
+        glyf[name] = glyph = pen.glyph()
+        glyph.recalcBounds(glyf)
+        hmtx[name] = (round(of[source].width * k if width is None else width), getattr(glyph, "xMin", 0))
+
     if upright:
         donor = TTFont(upright)
         dglyphs = donor.getGlyphSet()
         for cp, dname in donor.getBestCmap().items():
             if cp in cmap or not 0x2000 <= cp <= 0xFFFF:
                 continue
-            rec = DecomposingRecordingPen(dglyphs)
-            dglyphs[dname].draw(rec)
-            pen = TTGlyphPen(None)
-            rec.replay(pen)
-            name = f"up{cp:04X}"
-            glyf[name] = glyph = pen.glyph()
-            glyph.recalcBounds(glyf)
-            hmtx[name] = (dglyphs[dname].width, getattr(glyph, "xMin", 0))
-            added[cp] = name
+            copied(f"up{cp:04X}", dname, of=dglyphs)
+            added[cp] = f"up{cp:04X}"
         cmap = {**cmap, **added}
     for cp, em in SPACES.items():
         if cp not in cmap:
@@ -210,21 +229,36 @@ def _stix_completed(src: Path, upright: Path | None = None) -> Path:
             glyf[name] = Glyph()
             hmtx[name] = (round(em * upm), 0)
             added[cp] = name
-    k, drop = 0.6, -0.14 * upm
     for i in range(10):
         cp = 0x2080 + i
         if cp in cmap or ord(str(i)) not in cmap:
             continue
-        name = f"sub{i}"
-        digit = cmap[ord(str(i))]
-        rec = DecomposingRecordingPen(glyphs)
-        glyphs[digit].draw(rec)
-        pen = TTGlyphPen(None)
-        rec.replay(TransformPen(pen, (k, 0, 0, k, 0, drop)))
-        glyf[name] = glyph = pen.glyph()
-        glyph.recalcBounds(glyf)
-        hmtx[name] = (round(glyphs[digit].width * k), getattr(glyph, "xMin", 0))
-        added[cp] = name
+        copied(f"sub{i}", cmap[ord(str(i))], 0.6, dy=-0.14 * upm)
+        added[cp] = f"sub{i}"
+    # The superscripts STIX lacks. It has ¹ ² ³ and no ⁰, ⁴ ... ⁹, ⁺ or ⁻: a
+    # 10⁴ beside a 10² took its 4 from another face, in another size. The
+    # missing ones are digits and signs at the height, width and place of
+    # the face's own ². STIX draws its ¹ ² ³ as heavy as its bold digits
+    # scaled down, so a regular face takes them from its bold face (heavy);
+    # a bold face from itself.
+    if {0xB2, ord("2"), 0x2212} <= cmap.keys():
+        hfont = TTFont(heavy) if heavy else font
+        hglyphs, hcmap = hfont.getGlyphSet(), hfont.getBestCmap()
+        _, lo, _, hi = _bounds(glyphs, cmap[0xB2])
+        _, lo2, _, hi2 = _bounds(hglyphs, hcmap[ord("2")])
+        k = (hi - lo) / (hi2 - lo2)
+        width = glyphs[cmap[0xB2]].width
+        _, mlo, _, mhi = _bounds(hglyphs, hcmap[0x2212])
+        mid = (lo + hi) / 2 - k * (mlo + mhi) / 2           # a sign at mid-height of the raised digits
+        for cp, ch in [(0x2070, "0"), *((0x2070 + i, str(i)) for i in range(4, 10)), (0x207A, "+"), (0x207B, chr(0x2212))]:
+            if cp in cmap or ord(ch) not in hcmap:
+                continue
+            source = hcmap[ord(ch)]
+            if ch.isdigit():                                 # in the room of the ², centred
+                copied(f"sup{cp:04X}", source, k, dx=(width - k * hglyphs[source].width) / 2, dy=lo - k * lo2, width=width, of=hglyphs)
+            else:
+                copied(f"sup{cp:04X}", source, k, dy=mid, of=hglyphs)
+            added[cp] = f"sup{cp:04X}"
     order.extend(added.values())
     font.setGlyphOrder(order)
     for table in font["cmap"].tables:
@@ -256,8 +290,9 @@ def _register_fonts() -> None:
     if _registered:
         return
     regular, italic, bold, bolditalic = (STIX / name for name in STIX_FILES)
-    for src, upright in ((regular, None), (italic, regular), (bold, None), (bolditalic, bold)):
-        path = str(_stix_completed(src, upright))
+    for src, upright, heavy in ((regular, None, bold), (italic, regular, bolditalic),
+                                (bold, None, None), (bolditalic, bold, None)):
+        path = str(_stix_completed(src, upright, heavy))
         fm.fontManager.addfont(path)
         entry = next(e for e in fm.fontManager.ttflist if e.fname == path)
         fm.fontManager.ttflist.remove(entry)
