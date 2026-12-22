@@ -170,3 +170,11 @@ change. Newest at the bottom.
   of the entry before this one stand (likelihood in For the Curious,
   Lecture 9's four references, Lecture 11's ± of the method kept, Lecture 5
   within 120 minutes, theme tokens c3 and c5 unchanged).
+- **"I want the course to be really impressive"** (owner, 22 Dec 2026).
+  Read as a quality goal for the content and its staging, not as wording:
+  no slogans follow from it. Proposal, after the corrections, the move of
+  Algorithms, week 14 and the verification thread: (1) one main moment per
+  lecture, in which the room does or sees the lecture's result happen on
+  the real data; (2) a visual pass that uses the whole slide and larger
+  type; (3) Lecture 11 as the trial, shown to the owner before the other
+  thirteen follow.
