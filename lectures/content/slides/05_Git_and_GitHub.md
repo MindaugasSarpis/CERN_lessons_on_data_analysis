@@ -1129,9 +1129,9 @@ hideInToc: true
 
 <img class="fig mt-sm" src="/figures/viz_p05_merge.svg">
 
-<div v-click class="card card-primary pad-compact mt-sm">
+<div class="note-text mt-sm"><code>027d3e9</code> joins two lines of commits: hers and his both stay in the history.</div>
 
-## 💻 **zsh · Git Bash**
+<div v-click class="card card-primary pad-compact mt-sm">
 
 ```text
 $ git log --oneline --graph -4
@@ -1144,8 +1144,6 @@ $ git log --oneline --graph -4
 ```
 
 </div>
-
-<div class="note-text mt-sm"><code>027d3e9</code> joins two lines of commits: hers and his both stay in the history.</div>
 
 <!--
 **Say:** every commit so far had one parent, the first none. Tomas's and Smiltė's commits have the same parent, `2bf681e`. The merge is a commit made on both: its parents are `2e9914a`, hers, first, and `983a52e`, his. `main` stands on it, and from it every older commit is reached.
