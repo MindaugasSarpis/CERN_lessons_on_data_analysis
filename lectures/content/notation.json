@@ -61,7 +61,7 @@
    "first": "P6 (\"<\" in P4 as code)",
    "week": 6,
    "rule": "one reading line at its first use",
-   "source": "P6 brief, slide 18"
+   "source": "P6 brief, slide 45"
   },
   {
    "id": "log2",
@@ -71,7 +71,7 @@
     "\\log_2"
    ],
    "read": "log two of N",
-   "meaning": "halvings until one is left",
+   "meaning": "how many halvings bring N down to 1",
    "first": "P6",
    "week": 6,
    "rule": "the base is always written"

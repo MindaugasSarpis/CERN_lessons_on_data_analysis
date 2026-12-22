@@ -460,7 +460,7 @@ def compute():
     put("trace_four", [by_name[n] for n in ("KAUNAS", "KLAIPEDA", "VILNIUS", "SIAULIAI")], "m",
         "elevations of Kaunas, Klaipeda, Vilnius, Siauliai (slide 7)", brief=[77.0, 6.0, 156.0, 106.0])
     tally6 = ["LH000026730", "EN000026027", "LG000026218", "LH000026629", "EN000026029", "LG000026227"]
-    put("tally_six_in_file", all(s in line_of for s in tally6), "", "the six ids of slide 29 are in the file",
+    put("tally_six_in_file", all(s in line_of for s in tally6), "", "the six ids of slide 31 are in the file",
         brief=True)
 
     # ---- scanning
@@ -518,7 +518,29 @@ def compute():
         "most middles the loop reads for N = 22, 1000, N, 2N, 10^6, 2×10^6 (floor(log2 N) + 1)",
         brief=[5, 10, 18, 19, 20, 21])
     put("two_N", 2 * N, "ids", "", brief=266082)
-    put("pow2_16", 2 ** 16, "", "commits found by 16 tests (For the Curious 4)", brief=65536)
+    put("pow2_16", 2 ** 16, "", "", brief=65536)
+    # one rule: a step leaves at most half of what was left, rounded down, so k steps are enough once 2^k > N
+    def enough(n):
+        k = 0
+        while 2 ** k <= n:
+            k += 1
+        return k
+    ns = (8, 22, 1000, 1024, 2 ** 17, N, 2 * N, 10 ** 6, 2 * 10 ** 6)
+    put("halving_enough", {str(n): [enough(n), 2 ** enough(n)] for n in ns}, "[steps, 2^steps]",
+        "the first k with 2^k > N (slide 19)",
+        brief={"8": [4, 16], "22": [5, 32], "1000": [10, 1024], "1024": [11, 2048], "131072": [18, 262144],
+               str(N): [18, 262144], str(2 * N): [19, 524288], "1000000": [20, 1048576], "2000000": [21, 2097152]})
+    longest = {}
+    for n in ns[:-3]:
+        places = range(n)
+        longest[str(n)] = max(len(halving(places, w)[1]) for w in places)
+    put("halving_longest_counted", longest, "steps", "the loop of slide 15 run for every value of a sorted list of N",
+        brief={str(n): enough(n) for n in ns[:-3]})
+    put("log2_12", round(math.log2(12), 2), "", "between log2 8 = 3 and log2 16 = 4 (slide 18)", brief=3.58)
+    put("N_over_2_17_pct", round(100 * (N / 2 ** 17 - 1), 1), "%", "133 041 above 131 072 (slide 18)", brief=1.5)
+    L4 = NUM["halving_last_left"]["value"][2]
+    put("halving_step3_sides", [L4, (L4 - 1) // 2 + 1, (L4 - 1) // 2, L4 - 1 - (L4 - 1) // 2],
+        "[ids left, the middle one, ids before it, ids after it]", "slide 17", brief=[33260, 16630, 16629, 16630])
 
     # halving among the 22
     _, t22 = halving(lh_ids, VIL)
@@ -566,6 +588,12 @@ def compute():
     scan_cmp = sum(line_of[s] if s in idset else N for s in wanted)
     put("ids2000_scan_comparisons", scan_cmp, "comparisons", "`in` on the list in file order: line or N per id",
         brief=169004756)
+    in_order_checks = N - 1
+    put("order_check", [in_order_checks, NUM["order_breaks"]["value"]], "[comparisons, breaks]",
+        "each id against the one before, one pass (slide 22)", brief=[133040, 8])
+    three = [x[1] for x in NUM["uss_three_lines"]["value"]]
+    put("order_check_three", sum(1 for a_, b_ in zip(three, three[1:]) if b_ < a_), "breaks",
+        "the same pass over lines 129 751 to 129 753 (slide 22)", brief=1)
     put("ids2000_scan_bound", 2000 * N, "comparisons", "2000 × N", brief=266082000)
     hs = [halving(srt, s) for s in wanted]
     put("ids2000_halving_sorted", [sum(1 for f_, _ in hs if f_ is not None), sum(len(t) for _, t in hs)],
@@ -658,6 +686,22 @@ def compute():
     put("hash_262144_sum", [uS, fS, round(float(mS))], "[used, fullest, mean comparisons]", "", brief=[305, 2200, 601])
     put("hash_262144_poly31", [uP, fP, round(float(mP), 2)], "[used, fullest, mean comparisons]",
         "h = h × 31 + code, remainder after dividing by 262 144", brief=[104750, 7, 1.25])
+    # a lookup in a bucket is a short scan (slide 28): one comparison for the id itself, plus half of the others
+    b7 = hash_tables[16]["buckets"]["7"]
+    put("hash_bucket7", [list(range(1, len(b7) + 1)), (1 + len(b7)) / 2, 1 + (len(b7) - 1) / 2],
+        "[comparisons, mean, 1 + others / 2]", "bucket 7 of 16: " + ", ".join(b7), brief=[[1, 2, 3, 4], 2.5, 2.5])
+    rule = {}
+    for m in (4, 8, 16):
+        counted = bucket_lookup_mean(lh_ids, m, code_sum)[1]
+        rule[f"22 in {m}"] = [round(1 + 21 / m / 2, 1), round(float(counted), 1)]
+    rule["N in 262144"] = [round(1 + (N - 1) / 2 ** 18 / 2, 2), round(float(mP), 2)]
+    put("hash_rule_counted", rule, "[rule, counted]",
+        "1 + (N - 1) / buckets / 2 for ids spread evenly, against the count (the 22: sum of codes; all: x 31)",
+        brief={"22 in 4": [3.6, 3.4], "22 in 8": [2.3, 2.4], "22 in 16": [1.7, 1.8], "N in 262144": [1.25, 1.25]})
+    put("hash_others_16_262144", [round(21 / 16, 1), round((N - 1) / 2 ** 18, 1)], "ids",
+        "other ids in an id's bucket, on average, if spread evenly", brief=[1.3, 0.5])
+    put("set_cells", (sys.getsizeof(set(ids)) - sys.getsizeof(set())) // 16, "cells",
+        "cells of 16 bytes in Python's set of the 133 041 ids", brief=2 ** 18)
     mem = {"list": sys.getsizeof([ln[:11] for ln in lines]),
            "dict": sys.getsizeof({ln[:11]: ln for ln in lines}),
            "set": sys.getsizeof(set(ids))}
@@ -689,7 +733,7 @@ def compute():
     eight = [by_name[n] for n in eight_names]
     put("eight_elev", eight, "m", "file order", brief=[15.0, 6.0, 106.0, 58.0, 60.0, 3.0, 77.0, 156.0])
     s8, c8, w8, p8 = selection_sort(eight)
-    put("eight_selection", [c8, w8], "[comparisons, swaps]", "the loop of slide 38", brief=[28, 3])
+    put("eight_selection", [c8, w8], "[comparisons, swaps]", "the loop of selection sort in Python (For the Curious)", brief=[28, 3])
     put("eight_selection_pairs", [len(p8), sum(1 for v in p8.values() if v == 2)],
         "[pairs compared, pairs compared twice]", "unordered pairs of values compared", brief=[22, 6])
     _, cm8, lv8 = merge_sort(eight)
@@ -701,7 +745,7 @@ def compute():
         brief=[12, 17])
     _, ci8, mi8 = insertion_sort(eight)
     put("eight_insertion", [ci8, mi8], "[comparisons, moves]", "", brief=[14, 9])
-    put("eight_merge_two", [[6, 15, 58, 106], [3, 60, 77, 156]], "", "the two sorted halves of slide 41")
+    put("eight_merge_two", [[6, 15, 58, 106], [3, 60, 77, 156]], "", "the two sorted halves of slide 42")
     lg = [i for i, s in enumerate(ids) if s.startswith("LG")]
     lg_elev = [elev[i] for i in lg]
     put("lg_count", len(lg), "stations", "ids beginning with LG", brief=32)
@@ -742,7 +786,7 @@ def compute():
     real = sorted(e for e in elev if e != -999.9)
     put("elev_real_count", len(real), "values", "", brief=128304)
     put("elev_lowest_real_place", order.index(lo) + 1, "place", "GHOR SAFI's place when all 133 041 are sorted "
-        "(slide 46)", brief=4738)
+        "(slide 48)", brief=4738)
     put("elev_median_all", [allv[(N + 1) // 2 - 1], (N + 1) // 2], "[m, place]", "the middle of the 133 041",
         brief=[258.2, 66521])
     put("elev_median_real", [real[64151], real[64152], statistics.median(real)], "m",
@@ -774,7 +818,7 @@ def compute():
     qi = statistics.quantiles(real, n=10, method="inclusive")[8]
     put("elev_p90", [p90, list(pl90), round(qx, 2), round(qi, 2)], "m",
         "course rule; statistics.quantiles exclusive; inclusive", brief=[1461.0, [115474], 1461.0, 1460.97])
-    # SortedShare (slide 48): the value at every share from 1 to 99% by the course's rule
+    # SortedShare (slide 50): the value at every share from 1 to 99% by the course's rule
     # (the rule has no value at 0 and at 100%), without the marks and with them
     def by_share(values):
         out = []
@@ -786,7 +830,7 @@ def compute():
     pr = {d_["share"]: d_ for d_ in percent_real}
     pa = {d_["share"]: d_ for d_ in percent_all}
     put("elev_share_real", {str(k): [pr[k]["value"], pr[k]["places"]] for k in (1, 10, 25, 50, 70, 71, 75, 90, 99)},
-        "[m, places]", "the course's rule on the 128 304 real values, share in % (SortedShare, slide 48)",
+        "[m, places]", "the course's rule on the 128 304 real values, share in % (SortedShare, slide 50)",
         brief={"1": [0.6, [1284]], "10": [20.0, [12831]], "25": [106.4, [32076, 32077]],
                "50": [269.4, [64152, 64153]], "70": [485.9, [89813]], "71": [503.2, [91096]],
                "75": [607.0, [96228, 96229]], "90": [1461.0, [115474]], "99": [2560.3, [127021]]})
@@ -818,11 +862,30 @@ def compute():
     random.Random(SEED).shuffle(sh)
     put("merge_all_ids_counted", merge_count(sh), "comparisons",
         "the merge sort above on the ids shuffled with random.Random(2027).shuffle", brief=2096728)
+    counted_all, larger, chain = merge_count(sh), N, [N]
+    while larger > 1:
+        larger = (larger + 1) // 2
+        chain.append(larger)
+    put("merge_larger_halves", [chain, len(chain) - 1], "[values, halvings]",
+        "the larger half each time: a sort keeps every value (slide 45)",
+        brief=[[133041, 66521, 33261, 16631, 8316, 4158, 2079, 1040, 520, 260, 130, 65, 33, 17, 9, 5, 3, 2, 1], 18])
+    put("merge_levels_counted", len(merge_sort(sh)[2]), "levels", "levels with a merge, counted in the run", brief=18)
+    scan_mean, most = (1 + N) // 2, 18
+    put("lookups_scan_sort", {str(q): [q * scan_mean, counted_all + q * most] for q in (1, 10, 31, 32, 2000)},
+        "[q scans, one sort + q halvings]",
+        "q lookups: q x 66 521 (a scan, on average) against 2 096 728 + q x 18 (slide 47)",
+        brief={"1": [66521, 2096746], "10": [665210, 2096908], "31": [2062151, 2097286], "32": [2128672, 2097304],
+               "2000": [133042000, 2132728]})
+    put("lookups_crossing", round(counted_all / (scan_mean - most), 1), "lookups",
+        "2 096 728 / (66 521 - 18): sorting first is cheaper from the next whole number on", brief=31.5)
+    with_sort = counted_all + NUM["ids2000_halving_sorted"]["value"][1]
+    put("ids2000_sort_and_halving", [with_sort, round(NUM["ids2000_scan_comparisons"]["value"] / with_sort)],
+        "[comparisons, the scan's over it]", "the sort counted with the 2000 lookups", brief=[2129395, 79])
     mos = round((N * (N - 1) // 2) / merge_count(sh))
     put("merge_over_selection", [mos, round(mos, -3)], "[ratio, to the nearest thousand]",
         "N (N - 1) / 2 / 2 096 728; the brief writes 'about 4000 times fewer'", brief=[mos, 4000])
     NUM["merge_over_selection"]["agrees"] = round(mos, -3) == 4000
-    put("merge8_bound", 3 * 8, "comparisons", "3 levels × 8 (slide 42)", brief=24)
+    put("merge8_bound", 3 * 8, "comparisons", "3 levels × 8 (slide 43)", brief=24)
     put("merge_all_counted_millions", round(merge_count(sh) / 1e6, 1), "million", "", brief=2.1)
     put("nlogn_N_millions", round(nl(N) / 1e6, 2), "million", "", brief=2.26)
     put("pairs_N_sci", f"{N * (N - 1) // 2:.2e}", "", "", brief="8.85e+09")
@@ -841,9 +904,9 @@ def compute():
     put("quick_check_16", [16 * 15 // 2, 16 * 4], "[selection, merge at most]", "", brief=[120, 64])
     put("quick_check_scan_1e6", [10 ** 6, (1 + 10 ** 6) / 2], "steps", "at most N; on average (1 + N) / 2 "
         "(slide 12)", brief=[1000000, 500000.5])
-    put("quick_check_pairs_twice", 10 * 4, "s", "every pair of rows, twice the rows: 4 × 10 s (slide 52)", brief=40)
+    put("quick_check_pairs_twice", 10 * 4, "s", "every pair of rows, twice the rows: 4 × 10 s (slide 55)", brief=40)
     put("dictionary_openings", [10, 2 ** 10], "[openings, pages]", "2^10 = 1024 (slide 6)", brief=[10, 1024])
-    put("lh_pairs", 22 * 21 // 2, "pairs", "22 × 21 / 2 (slide 53)", brief=231)
+    put("lh_pairs", 22 * 21 // 2, "pairs", "22 × 21 / 2 (slide 56)", brief=231)
 
     # ---- nearest pairs
     best = None
@@ -1233,6 +1296,32 @@ def measure(ctx):
             "times": out}
 
 
+# ---------------------------------------------------------------- from stored files
+def stored():
+    """Numbers read from other stored files: ROOT's history (Lecture 5's data), the run times (--measure)."""
+    p5 = json.loads((OUT / "p5.json").read_text(encoding="utf-8"))
+    n = p5["root.commits_master"]["value"]
+    left = [n]
+    while left[-1] > 1:
+        left.append((left[-1] + 1) // 2)
+    put("root_history_halving", {"commits": n, "tests": len(left) - 1, "left": left, "powers": [2 ** 16, 2 ** 17]},
+        "", "ROOT's master on 21 Dec 2026 (p5.json root.commits_master); the larger half each time "
+        "(For the Curious)", source=p5["root.commits_master"]["source"],
+        brief={"commits": 99890, "tests": 17, "left": p5["root.halving_chain"]["value"], "powers": [65536, 131072]})
+    times = json.loads((OUT / "p6_measured.json").read_text(encoding="utf-8"))["times"]
+    n_all = NUM["lines_N"]["value"]
+    s4 = round(times["selection_ids_4000_s"], 2)
+    scale = round(n_all / 4000, 2)
+    seconds = s4 * round(scale ** 2)
+    put("predict_selection", {"pairs_4000": 4000 * 3999 // 2, "s_4000": s4, "s_8000_predicted": round(4 * s4, 2),
+                              "s_8000_measured": round(times["selection_ids_8000_s"], 2), "scale": scale,
+                              "scale_squared": round(scale ** 2), "s_all": round(seconds),
+                              "min_all": round(seconds / 60, 1)},
+        "", "selection sort of all ids from the run on 4000 (slide 54)",
+        brief={"pairs_4000": 7998000, "s_4000": 0.14, "s_8000_predicted": 0.56, "s_8000_measured": 0.63,
+               "scale": 33.26, "scale_squared": 1106, "s_all": 155, "min_all": 2.6})
+
+
 # ---------------------------------------------------------------- main
 def dump(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -1245,6 +1334,9 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     derived, ctx = compute()
     published()
+    if args.measure:
+        dump(OUT / "p6_measured.json", measure(ctx))
+    stored()
     NUM["_about"] = {
         "script": "figures/src/data2027/p6_06_algorithms_and_data_structures.py",
         "brief": "docs/superpowers/specs/2027-briefs/P6-06-algorithms-and-data-structures.md",
@@ -1257,8 +1349,6 @@ def main() -> int:
     dump(OUT / "p6.json", NUM)
     for fname, obj in derived.items():
         dump(OUT / fname, obj)
-    if args.measure:
-        dump(OUT / "p6_measured.json", measure(ctx))
     bad = [k for k, v in NUM.items() if isinstance(v, dict) and v.get("agrees") is False]
     print(f"{len(NUM) - 1} numbers; {len(bad)} differ from the brief: {', '.join(bad) or '-'}")
     for k in bad:

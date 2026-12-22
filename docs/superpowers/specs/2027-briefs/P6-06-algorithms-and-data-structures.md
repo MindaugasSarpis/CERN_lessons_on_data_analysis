@@ -8,7 +8,9 @@ Written from
 `docs/superpowers/specs/2026-12-17-course-2027-build-design.md` ("the
 design"); where this brief decides something the design left open, or
 departs from it, it says so under "Decisions". Planning only: this file
-changes no deck, page, component or script.
+changes no deck, page, component or script. **Corrected on 22 December
+2026** (section 10): the numbers marked "corrected" below, and the slide
+numbers of the built deck.
 
 Marks on numbers: **(checked)** = computed in this session, 17 Dec 2026,
 from the file downloaded that day (sha256 begins `c0269123866a9363`; the
@@ -529,6 +531,8 @@ slide where it first appears, in the caption or in a comment on its line
   (4 words; 18 on the slide.) This is the first ≤ of the course.
 - Source: NEW. The ladder of log₂ N: demo (16), table (17), words and
   symbol (18), number (18), check (19, 20).
+- **Corrected 22 Dec 2026** (section 10): the last step, with ≤, is gone;
+  rounding up is wrong at a power of 2 (8 ids take 4 steps, 1024 take 11).
 - Note: `**Say:**` 17.02 is not a whole number: 17 halvings leave one id
   or two. The 2 is always written. The last line, read aloud: "2 to the
   17 is less than 133 041, which is at most 2 to the 18."
@@ -546,8 +550,9 @@ slide where it first appears, in the caption or in a comment on its line
   | 1 000 000 | 1 000 000 | 20 |
 - Caption: "From 133 041 to 266 082 ids: a scan takes at most 266 082
   steps, halving 19." 17 words.
-- Source: NEW. Note: `**Say:**` the halving column is log₂ N rounded
-  down, plus one last look. (~1.5 min)
+- **Replaced 22 Dec 2026** (section 10) by the one rule: k steps are enough
+  once N < 2^k.
+- Source: NEW. (~1.5 min)
 
 **20 · Halving 2 000 000 **Ids**** (`QuickCheck`)
 - Task: "1 000 000 ids take at most 20 steps by halving. 2 000 000 ids
@@ -857,8 +862,9 @@ slide where it first appears, in the caption or in a comment on its line
   `N = 8: 3 \times 8 = 24 \quad (\text{counted: } 15)` →
   `N = 133\,041: 18 \text{ levels} \quad (\log_2 133\,041 = 17.02, \text{ rounded up})` →
   `18 \times 133\,041 = 2\,394\,738 \text{ at most} \quad (\text{counted: } 2\,096\,728)`.
-- Caption: "18 levels: 133 041 halves 18 times before one is left."
-  11 words.
+- **Corrected 22 Dec 2026** (section 10): the 18 is the chain of larger
+  halves (133 041, 66 521, 33 261 … 2, 1), since a sort keeps every value;
+  the search reaches 1 after 17.
 - Source: NEW. Levels are a whole number: the bound is 18 × N, not
   17.02 × N.
 - Note: `**Say:**` 2.1 million comparisons against selection sort's
@@ -1257,8 +1263,9 @@ Slide 56, as listed.
 3. **The Nearest Pair with a Sort **First****: Finland's 922 stations:
    424 581 distances for all pairs; sorted by latitude and compared only
    within 0.1°: 11 909 distances, the same pair, 24 m apart (checked).
-4. **Halving a History of 60 000 **Commits****: 16 tests find the commit
-   that broke a result, since 2¹⁶ = 65 536.
+4. **Halving ROOT's History of 99 890 **Commits**** (corrected 22 Dec
+   2026; 60 000 was invented): 17 tests, since 2¹⁶ = 65 536 < 99 890 <
+   2¹⁷ = 131 072; the count is Lecture 5's (`p5.json`).
 5. **How Textbooks Write a **Cost****: O(N), O(N log N), O(N²): the
    growth without the factor.
 6. **A List That Is Almost **Sorted****: Python's `sorted` on the file's
@@ -1787,3 +1794,37 @@ What each of the nine fixes changed in this brief; everything else stands.
 9. **Python on slides.** This deck is one whose object is code, so its
    five runner blocks stand; every derived number goes through
    `FormulaSteps` (head of section 2).
+
+## 10. Corrections of 22 December 2026
+
+After the review of the whole course
+(`docs/superpowers/specs/2026-12-22-course-2027-review.md`, items 6.1 to
+6.5, errors 3, 4 and 13). Where this section and sections 2 to 7 differ,
+this one holds. New numbers are in `p6.json` (keys in brackets).
+
+1. **One rule for the most steps of halving.** After k steps at most
+   N ÷ 2^k ids are left; k steps are enough once N < 2^k: 8 ids 4, 22 ids
+   5, 1000 ids 10, 1024 ids 11, 131 072 ids 18, 133 041 ids 18, 266 082
+   ids 19 (`halving_enough`; the loop run for every id gives the same,
+   `halving_longest_counted`). The slide "The Most Steps Halving Needs"
+   replaces the table of slide 19; the quick check asks for 1024 ids. The
+   log₂ slide keeps the number of halvings alone, with log₂ 12 = 3.58 as
+   the step to 17.02.
+2. **≤ moves to the merge sort slide**, its first use now.
+3. **The dict's "about 1" derived:** a new slide, 1 + (others in the
+   bucket) ÷ 2, against the counts (`hash_rule_counted`).
+4. **The sort counted with the lookups:** a new slide; the sort pays from
+   the 32nd lookup on, 2 096 728 ÷ (66 521 − 18) = 31.5
+   (`lookups_scan_sort`, `lookups_crossing`). It stands after merge sort's
+   count, not on the machine check: the 2 096 728 is derived only there.
+   The check's row 3 says "the sort not counted".
+5. **The order check and the run-time prediction**, which the Recap
+   claims, have a slide each (`order_check`, `predict_selection`).
+6. **Selection sort in Python moves to For the Curious**, to pay for part
+   of the minutes; the seminar types the same loop.
+
+The built deck: 59 slides on the main path, 123 min (opening 6.5,
+Searching 36.5, A Dict 21, the machine check 7.5, Sorting 36, Cost 12.5,
+answer and recap 3). New slide numbers: the order check 22, a bucket's
+comparisons 28, many lookups 47, the prediction 54; For the Curious from
+60. The skip list is on the lecture page.
