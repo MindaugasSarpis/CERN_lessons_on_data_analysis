@@ -179,6 +179,10 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
       const drawn = () => [...pg.querySelectorAll('section.x3d')].every((x) => x.dataset.state === 'fallback'
         || (x.dataset.state === 'live' && x.querySelectorAll('g.x3d-items path').length > 10));
       for (let t = 0; t < 80 && !drawn(); t++) await new Promise((r) => setTimeout(r, 100));
+      // A demo (DemoFrame) reads its data after it mounts and is an empty frame
+      // until then; check-demos.mjs fails one that never becomes ready.
+      const demos = () => [...pg.querySelectorAll('.demo-frame')].every((d) => d.dataset.ready === 'yes');
+      for (let t = 0; t < 80 && !demos(); t++) await new Promise((r) => setTimeout(r, 100));
     }, n).catch(() => {});
     const m = await page.evaluate((n) => {
       const pg = document.querySelector(`.slidev-page[data-slidev-no="${n}"]`);
