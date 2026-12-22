@@ -22,6 +22,10 @@ Writes, into lectures/content/data2027/:
   p01_cp1257.json      the upper half of Windows-1257 (TextBytes' second table)
                        and the words the demo offers, in both tables
   p01_ascii.json       the names of the ASCII control codes (BitBulbs, TextBytes)
+  p01_bits.json        the patterns of 1 to 16 bits and the two counts they number:
+                       31 days, 51 041 rows (Doublings)
+  p01_flagged_months.json  July 1904 and August 1911, the months of the two maxima
+                       that failed the bounds check (TwoAnswers, view "flags")
   p01_julys_tavg.csv   the 30 Julys of the seminar: NOAA against the State Data Agency
 
 Deterministic: no clock, no randomness; JSON with sorted keys. Standard library only.
@@ -29,6 +33,7 @@ Deterministic: no clock, no randomness; JSON with sorted keys. Standard library 
 
 from __future__ import annotations
 
+import calendar
 import csv
 import curses.ascii
 import datetime as dt
@@ -40,6 +45,7 @@ import json
 import os
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import urllib.request
@@ -481,6 +487,73 @@ def vilnius() -> dict:
 
     put("vilnius.bits_unused_16", 2 ** 16 - len(data), "patterns", f"65 536 − {len(data)}", src)
 
+    # The months of the two maxima whose quality flag is X (TwoAnswers, view "flags"):
+    # the month's mean with the flagged value left in, and with it left out.
+    MONTHS = {7: "July", 8: "August"}
+
+    def month_stats(vals: list[tuple[int, int]]) -> dict:
+        tot, k = sum(v for _, v in vals), len(vals)
+        top = max(v for _, v in vals)
+        return {"n": k, "sum": tot, "mean_degC": rnd(Fraction(tot, 10 * k), 1), "mean_degC_2dp": rnd(Fraction(tot, 10 * k), 2),
+                "max": top, "max_degC": top / 10, "max_days": [d for d, v in vals if v == top]}
+
+    def flagged_month(ym: str) -> dict:
+        y, m = int(ym[:4]), int(ym[5:])
+        by_day = {int(r[1][8:]): r for r in data if r[1].startswith(ym + "-")}
+        entries = []
+        for day in range(1, calendar.monthrange(y, m)[1] + 1):
+            r = by_day.get(day)
+            tm = ival(r, "TMAX") if r else None
+            entries.append({"day": day, "tmax": tm,
+                            "tmax_attributes": r[col["TMAX_ATTRIBUTES"]] if tm is not None else None,
+                            "tmin": ival(r, "TMIN") if r else None})
+        have = [(e["day"], e["tmax"]) for e in entries if e["tmax"] is not None]
+        flagged_days = [e["day"] for e in entries if e["tmax"] is not None and e["tmax_attributes"].split(",")[1] != ""]
+        return {"id": ym, "label": f"{MONTHS[m]} {y}", "month": MONTHS[m], "year": y, "days": len(entries),
+                "rows": len(by_day), "entries": entries,
+                "attributes": sorted({e["tmax_attributes"] for e in entries if e["tmax"] is not None}),
+                "flagged": [{"day": e["day"], "tmax": e["tmax"], "tmax_degC": e["tmax"] / 10, "tmax_attributes": e["tmax_attributes"],
+                             "tmin": e["tmin"], "tmin_degC": e["tmin"] / 10} for e in entries if e["day"] in flagged_days],
+                "blank_days": [e["day"] for e in entries if e["tmax"] is None],
+                "with_flagged": month_stats(have),
+                "without_flagged": month_stats([(d, v) for d, v in have if d not in flagged_days])}
+
+    fm = [flagged_month(x["date"][:7]) for x in xrows]
+    assert [m["id"] for m in fm] == ["1904-07", "1911-08"] and all(len(m["flagged"]) == 1 for m in fm)
+    for m, tag in zip(fm, ("july1904", "august1911")):
+        f = m["flagged"][0]
+        assert f["tmax_attributes"].split(",")[1] == "X"
+        put(f"vilnius.{tag}.days_with_tmax", m["with_flagged"]["n"], "days", f"days of {m['label']} with TMAX", src)
+        put(f"vilnius.{tag}.blank_days", m["blank_days"], "day of the month", "days without TMAX", src)
+        put(f"vilnius.{tag}.tmax_attributes", m["attributes"], "", "distinct TMAX_ATTRIBUTES of the month", src)
+        put(f"vilnius.{tag}.flagged", f, "tenths of °C", "the one maximum of the month with a quality flag, and TMIN of that day", src)
+        for key, what in (("with_flagged", "every value in"), ("without_flagged", "the flagged value left out")):
+            st = m[key]
+            put(f"vilnius.{tag}.{key}", st, "tenths of °C / °C", f"{what}: {st['sum']} ÷ {st['n']} ÷ 10, and the highest value with its days", src)
+    # The numbers the deck prints (the slide of the two flagged maxima and its note)
+    a, b = fm
+    assert (a["with_flagged"]["sum"], a["with_flagged"]["n"], a["with_flagged"]["mean_degC"]) == (7420, 31, 23.9)
+    assert (a["without_flagged"]["sum"], a["without_flagged"]["n"], a["without_flagged"]["mean_degC"]) == (5740, 30, 19.1)
+    assert (a["without_flagged"]["max"], a["without_flagged"]["max_days"]) == (322, [17])
+    assert (b["with_flagged"]["sum"], b["with_flagged"]["n"], b["with_flagged"]["mean_degC"]) == (8652, 30, 28.8)
+    assert (b["without_flagged"]["sum"], b["without_flagged"]["n"], b["without_flagged"]["mean_degC"]) == (6672, 29, 23.0)
+    assert (b["without_flagged"]["max"], b["without_flagged"]["max_days"], b["blank_days"]) == (290, [7, 13, 14], [6])
+
+    # How ordinary 19.1 °C is: the mean July maximum of every year, flagged values left out
+    july_means = {}
+    for yy in range(dates[0].year, dates[-1].year + 1):
+        vv = [v for d, v, a_ in tmax if d.year == yy and d.month == 7 and a_[1] == ""]
+        if len(vv) >= 25:
+            july_means[yy] = Fraction(sum(vv), 10 * len(vv))
+    ranked = sorted(july_means, key=lambda yy: (july_means[yy], yy))
+    near = {yy: rnd(july_means[yy], 1) for yy in range(1900, 1914) if yy in july_means}
+    put("vilnius.julys_unflagged.count", len(july_means), "Julys", "Julys with at least 25 unflagged maxima", src)
+    put("vilnius.julys_unflagged.median_degC", rnd(statistics.median(july_means.values()), 1), "°C", "median of their mean maxima", src)
+    put("vilnius.julys_unflagged.1900_1913_degC", {str(k): v for k, v in near.items()}, "°C", "mean July maximum, flagged values left out, 1900 to 1913", src)
+    put("vilnius.julys_unflagged.1900_1913_min", {"year": min(near, key=near.get), "degC": min(near.values())}, "°C", "the coldest of them", src)
+    put("vilnius.julys_unflagged.1900_1913_max", {"year": max(near, key=near.get), "degC": max(near.values())}, "°C", "the warmest of them", src)
+    put("vilnius.july1904.rank_coldest", ranked.index(1904) + 1, "", "place of July 1904 (flagged value left out) among those Julys, coldest first", src)
+
     # the 30 Julys of the seminar (TAVG)
     julys = {}
     for y in [1990] + list(range(1995, 2024)):
@@ -501,7 +574,7 @@ def vilnius() -> dict:
     put("vilnius.dly.july2025_matches_csv", dvals == [(-9999 if d["tmax"] is None else d["tmax"]) for d in days], "",
         "the 31 values of the .dly line (VALUE at 22-26 + 8·(day−1)) equal the CSV's, −9999 for a blank", "ghcn-vilnius-dly")
     put("vilnius.dly.minus9999_in_july2025_tmax", dvals.count(-9999), "days", "−9999 in that line", "ghcn-vilnius-dly")
-    return {"days": days, "S": S, "n": n, "N": N, "julys": julys, "l1915": l1915, "l2025": l2025, "rows": len(data)}
+    return {"days": days, "S": S, "n": n, "N": N, "julys": julys, "l1915": l1915, "l2025": l2025, "rows": len(data), "flagged_months": fm}
 
 
 # --------------------------------------------------------------------------
@@ -855,6 +928,7 @@ def main() -> None:
 
     july = {"source": SOURCES["ghcn-vilnius"]["url"], "fetched": OPENED, "sha256": SOURCES["ghcn-vilnius"]["sha256"],
             "unit": "tenths of °C", "column": "TMAX", "sum": v["S"], "days_measured": v["n"], "days": v["N"],
+            "label": "July 2025", "month": "July", "year": 2025,
             "entries": [{"day": d["day"], "tmax": d["tmax"], "tmax_attributes": d["tmax_attributes"],
                          "tavg": d["tavg"], "tavg_attributes": d["tavg_attributes"]} for d in v["days"]]}
     (OUT / "p01_july2025.json").write_text(json.dumps(july, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -889,6 +963,29 @@ def main() -> None:
     (OUT / "p01_cp1257.json").write_text(json.dumps({"codec": "Python cp1257", "name": "Windows-1257", "upper_half": cp,
                                                      "words": [word(t) for t in ("Vilnius", "Šiauliai", "°C")]},
                                                     indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    # The months of the two flagged maxima (TwoAnswers, view "flags").
+    keep = ("id", "label", "month", "year", "days", "entries", "flagged", "blank_days", "with_flagged", "without_flagged")
+    (OUT / "p01_flagged_months.json").write_text(json.dumps(
+        {"source": SOURCES["ghcn-vilnius"]["url"], "fetched": OPENED, "sha256": SOURCES["ghcn-vilnius"]["sha256"],
+         "unit": "tenths of °C", "column": "TMAX", "quality_flag": "the second place of TMAX_ATTRIBUTES",
+         "months": [{k: m[k] for k in keep} for m in v["flagged_months"]]},
+        indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    # The patterns of 1 to 16 bits, and the counts they are asked to number (Doublings).
+    max_bits = 16
+    patterns = [2 ** k for k in range(1, max_bits + 1)]
+    n = lambda key: NUM[key]["value"]
+    assert patterns[:5] == n("bits.powers_1_to_5") and patterns[7:] == n("bits.powers_8_to_16")
+    targets = []
+    for tid, label, one, key in (("days", "days", "day", "bits.needed_31"), ("rows", "rows", "row", "bits.needed_51041")):
+        need = n(key)
+        assert patterns[need["bits"] - 1] == need["enough"] and patterns[need["bits"] - 2] == need["too_few"] < need["count"] <= need["enough"]
+        targets.append({"id": tid, "label": label, "one": one, "count": need["count"], "bits": need["bits"],
+                        "too_few": need["too_few"], "enough": need["enough"], "unused": need["enough"] - need["count"]})
+    assert targets[0]["count"] == n("vilnius.july2025.rows") and targets[1]["count"] == n("vilnius.rows") <= patterns[-1]
+    assert targets[1]["unused"] == n("vilnius.bits_unused_16")
+    (OUT / "p01_bits.json").write_text(json.dumps({"how": "2^k for k = 1 to 16; the fewest bits whose patterns reach each count",
+                                                   "max_bits": max_bits, "patterns": patterns, "targets": targets},
+                                                  indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     # ASCII: the names of the codes that draw nothing (0-31, the space, 127).
     names = {str(i): n for i, n in enumerate(curses.ascii.controlnames)} | {"127": "DEL"}
     (OUT / "p01_ascii.json").write_text(json.dumps({"source": "Python curses.ascii.controlnames, and DEL for 127", "names": names},

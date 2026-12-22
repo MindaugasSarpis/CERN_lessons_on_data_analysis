@@ -1,0 +1,470 @@
+{
+ "column": "TMAX",
+ "fetched": "2026-12-17",
+ "months": [
+  {
+   "blank_days": [],
+   "days": 31,
+   "entries": [
+    {
+     "day": 1,
+     "tmax": 164,
+     "tmax_attributes": ",,E",
+     "tmin": 100
+    },
+    {
+     "day": 2,
+     "tmax": 182,
+     "tmax_attributes": ",,E",
+     "tmin": 104
+    },
+    {
+     "day": 3,
+     "tmax": 200,
+     "tmax_attributes": ",,E",
+     "tmin": 110
+    },
+    {
+     "day": 4,
+     "tmax": 198,
+     "tmax_attributes": ",,E",
+     "tmin": 110
+    },
+    {
+     "day": 5,
+     "tmax": 160,
+     "tmax_attributes": ",,E",
+     "tmin": 100
+    },
+    {
+     "day": 6,
+     "tmax": 198,
+     "tmax_attributes": ",,E",
+     "tmin": 80
+    },
+    {
+     "day": 7,
+     "tmax": 216,
+     "tmax_attributes": ",,E",
+     "tmin": 134
+    },
+    {
+     "day": 8,
+     "tmax": 238,
+     "tmax_attributes": ",,E",
+     "tmin": 135
+    },
+    {
+     "day": 9,
+     "tmax": 182,
+     "tmax_attributes": ",,E",
+     "tmin": 106
+    },
+    {
+     "day": 10,
+     "tmax": 1680,
+     "tmax_attributes": ",X,E",
+     "tmin": 110
+    },
+    {
+     "day": 11,
+     "tmax": 148,
+     "tmax_attributes": ",,E",
+     "tmin": 75
+    },
+    {
+     "day": 12,
+     "tmax": 112,
+     "tmax_attributes": ",,E",
+     "tmin": 80
+    },
+    {
+     "day": 13,
+     "tmax": 164,
+     "tmax_attributes": ",,E",
+     "tmin": 100
+    },
+    {
+     "day": 14,
+     "tmax": 210,
+     "tmax_attributes": ",,E",
+     "tmin": 77
+    },
+    {
+     "day": 15,
+     "tmax": 260,
+     "tmax_attributes": ",,E",
+     "tmin": 120
+    },
+    {
+     "day": 16,
+     "tmax": 302,
+     "tmax_attributes": ",,E",
+     "tmin": 124
+    },
+    {
+     "day": 17,
+     "tmax": 322,
+     "tmax_attributes": ",,E",
+     "tmin": 174
+    },
+    {
+     "day": 18,
+     "tmax": 208,
+     "tmax_attributes": ",,E",
+     "tmin": 120
+    },
+    {
+     "day": 19,
+     "tmax": 150,
+     "tmax_attributes": ",,E",
+     "tmin": 86
+    },
+    {
+     "day": 20,
+     "tmax": 130,
+     "tmax_attributes": ",,E",
+     "tmin": 70
+    },
+    {
+     "day": 21,
+     "tmax": 142,
+     "tmax_attributes": ",,E",
+     "tmin": 80
+    },
+    {
+     "day": 22,
+     "tmax": 152,
+     "tmax_attributes": ",,E",
+     "tmin": 80
+    },
+    {
+     "day": 23,
+     "tmax": 212,
+     "tmax_attributes": ",,E",
+     "tmin": 84
+    },
+    {
+     "day": 24,
+     "tmax": 186,
+     "tmax_attributes": ",,E",
+     "tmin": 95
+    },
+    {
+     "day": 25,
+     "tmax": 202,
+     "tmax_attributes": ",,E",
+     "tmin": 108
+    },
+    {
+     "day": 26,
+     "tmax": 162,
+     "tmax_attributes": ",,E",
+     "tmin": 110
+    },
+    {
+     "day": 27,
+     "tmax": 178,
+     "tmax_attributes": ",,E",
+     "tmin": 80
+    },
+    {
+     "day": 28,
+     "tmax": 176,
+     "tmax_attributes": ",,E",
+     "tmin": 96
+    },
+    {
+     "day": 29,
+     "tmax": 190,
+     "tmax_attributes": ",,E",
+     "tmin": 90
+    },
+    {
+     "day": 30,
+     "tmax": 206,
+     "tmax_attributes": ",,E",
+     "tmin": 106
+    },
+    {
+     "day": 31,
+     "tmax": 190,
+     "tmax_attributes": ",,E",
+     "tmin": 88
+    }
+   ],
+   "flagged": [
+    {
+     "day": 10,
+     "tmax": 1680,
+     "tmax_attributes": ",X,E",
+     "tmax_degC": 168.0,
+     "tmin": 110,
+     "tmin_degC": 11.0
+    }
+   ],
+   "id": "1904-07",
+   "label": "July 1904",
+   "month": "July",
+   "with_flagged": {
+    "max": 1680,
+    "max_days": [
+     10
+    ],
+    "max_degC": 168.0,
+    "mean_degC": 23.9,
+    "mean_degC_2dp": 23.94,
+    "n": 31,
+    "sum": 7420
+   },
+   "without_flagged": {
+    "max": 322,
+    "max_days": [
+     17
+    ],
+    "max_degC": 32.2,
+    "mean_degC": 19.1,
+    "mean_degC_2dp": 19.13,
+    "n": 30,
+    "sum": 5740
+   },
+   "year": 1904
+  },
+  {
+   "blank_days": [
+    6
+   ],
+   "days": 31,
+   "entries": [
+    {
+     "day": 1,
+     "tmax": 246,
+     "tmax_attributes": ",,E",
+     "tmin": 130
+    },
+    {
+     "day": 2,
+     "tmax": 278,
+     "tmax_attributes": ",,E",
+     "tmin": 160
+    },
+    {
+     "day": 3,
+     "tmax": 272,
+     "tmax_attributes": ",,E",
+     "tmin": 145
+    },
+    {
+     "day": 4,
+     "tmax": 278,
+     "tmax_attributes": ",,E",
+     "tmin": 160
+    },
+    {
+     "day": 5,
+     "tmax": 278,
+     "tmax_attributes": ",,E",
+     "tmin": 155
+    },
+    {
+     "day": 6,
+     "tmax": null,
+     "tmax_attributes": null,
+     "tmin": 160
+    },
+    {
+     "day": 7,
+     "tmax": 290,
+     "tmax_attributes": ",,E",
+     "tmin": 160
+    },
+    {
+     "day": 8,
+     "tmax": 252,
+     "tmax_attributes": ",,E",
+     "tmin": 175
+    },
+    {
+     "day": 9,
+     "tmax": 252,
+     "tmax_attributes": ",,E",
+     "tmin": 160
+    },
+    {
+     "day": 10,
+     "tmax": 272,
+     "tmax_attributes": ",,E",
+     "tmin": 150
+    },
+    {
+     "day": 11,
+     "tmax": 266,
+     "tmax_attributes": ",,E",
+     "tmin": 155
+    },
+    {
+     "day": 12,
+     "tmax": 288,
+     "tmax_attributes": ",,E",
+     "tmin": 150
+    },
+    {
+     "day": 13,
+     "tmax": 290,
+     "tmax_attributes": ",,E",
+     "tmin": 160
+    },
+    {
+     "day": 14,
+     "tmax": 290,
+     "tmax_attributes": ",,E",
+     "tmin": 170
+    },
+    {
+     "day": 15,
+     "tmax": 212,
+     "tmax_attributes": ",,E",
+     "tmin": 155
+    },
+    {
+     "day": 16,
+     "tmax": 162,
+     "tmax_attributes": ",,E",
+     "tmin": 110
+    },
+    {
+     "day": 17,
+     "tmax": 160,
+     "tmax_attributes": ",,E",
+     "tmin": 85
+    },
+    {
+     "day": 18,
+     "tmax": 124,
+     "tmax_attributes": ",,E",
+     "tmin": 85
+    },
+    {
+     "day": 19,
+     "tmax": 158,
+     "tmax_attributes": ",,E",
+     "tmin": 65
+    },
+    {
+     "day": 20,
+     "tmax": 164,
+     "tmax_attributes": ",,E",
+     "tmin": 90
+    },
+    {
+     "day": 21,
+     "tmax": 190,
+     "tmax_attributes": ",,E",
+     "tmin": 70
+    },
+    {
+     "day": 22,
+     "tmax": 222,
+     "tmax_attributes": ",,E",
+     "tmin": 80
+    },
+    {
+     "day": 23,
+     "tmax": 192,
+     "tmax_attributes": ",,E",
+     "tmin": 130
+    },
+    {
+     "day": 24,
+     "tmax": 158,
+     "tmax_attributes": ",,E",
+     "tmin": 138
+    },
+    {
+     "day": 25,
+     "tmax": 198,
+     "tmax_attributes": ",,E",
+     "tmin": 100
+    },
+    {
+     "day": 26,
+     "tmax": 210,
+     "tmax_attributes": ",,E",
+     "tmin": 90
+    },
+    {
+     "day": 27,
+     "tmax": 1980,
+     "tmax_attributes": ",X,E",
+     "tmin": 155
+    },
+    {
+     "day": 28,
+     "tmax": 240,
+     "tmax_attributes": ",,E",
+     "tmin": 95
+    },
+    {
+     "day": 29,
+     "tmax": 288,
+     "tmax_attributes": ",,E",
+     "tmin": 145
+    },
+    {
+     "day": 30,
+     "tmax": 266,
+     "tmax_attributes": ",,E",
+     "tmin": 160
+    },
+    {
+     "day": 31,
+     "tmax": 176,
+     "tmax_attributes": ",,E",
+     "tmin": 115
+    }
+   ],
+   "flagged": [
+    {
+     "day": 27,
+     "tmax": 1980,
+     "tmax_attributes": ",X,E",
+     "tmax_degC": 198.0,
+     "tmin": 155,
+     "tmin_degC": 15.5
+    }
+   ],
+   "id": "1911-08",
+   "label": "August 1911",
+   "month": "August",
+   "with_flagged": {
+    "max": 1980,
+    "max_days": [
+     27
+    ],
+    "max_degC": 198.0,
+    "mean_degC": 28.8,
+    "mean_degC_2dp": 28.84,
+    "n": 30,
+    "sum": 8652
+   },
+   "without_flagged": {
+    "max": 290,
+    "max_days": [
+     7,
+     13,
+     14
+    ],
+    "max_degC": 29.0,
+    "mean_degC": 23.0,
+    "mean_degC_2dp": 23.01,
+    "n": 29,
+    "sum": 6672
+   },
+   "year": 1911
+  }
+ ],
+ "quality_flag": "the second place of TMAX_ATTRIBUTES",
+ "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071",
+ "source": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv",
+ "unit": "tenths of °C"
+}

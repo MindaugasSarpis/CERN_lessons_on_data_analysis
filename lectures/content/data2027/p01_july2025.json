@@ -222,8 +222,11 @@
   }
  ],
  "fetched": "2026-12-17",
+ "label": "July 2025",
+ "month": "July",
  "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071",
  "source": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv",
  "sum": 6428,
- "unit": "tenths of °C"
+ "unit": "tenths of °C",
+ "year": 2025
 }

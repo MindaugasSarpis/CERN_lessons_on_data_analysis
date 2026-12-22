@@ -1,0 +1,44 @@
+{
+ "how": "2^k for k = 1 to 16; the fewest bits whose patterns reach each count",
+ "max_bits": 16,
+ "patterns": [
+  2,
+  4,
+  8,
+  16,
+  32,
+  64,
+  128,
+  256,
+  512,
+  1024,
+  2048,
+  4096,
+  8192,
+  16384,
+  32768,
+  65536
+ ],
+ "targets": [
+  {
+   "bits": 5,
+   "count": 31,
+   "enough": 32,
+   "id": "days",
+   "label": "days",
+   "one": "day",
+   "too_few": 16,
+   "unused": 1
+  },
+  {
+   "bits": 16,
+   "count": 51041,
+   "enough": 65536,
+   "id": "rows",
+   "label": "rows",
+   "one": "row",
+   "too_few": 32768,
+   "unused": 14495
+  }
+ ]
+}

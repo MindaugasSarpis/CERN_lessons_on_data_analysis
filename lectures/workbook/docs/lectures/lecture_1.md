@@ -31,28 +31,30 @@ language model works; record 328).
 1. **The data and the number** (slides 1–5): the Vilnius station's daily
    record; its mean daily maximum in July 2025, 24.7 °C from 26 of 31
    days; the course plan.
-2. **Information in bits** (slides 6–25): a switch, the patterns of one,
-   two and three bulbs; 2<sup>k</sup>; a byte and its place values; eight
-   volunteers as one byte (with the room); `BitBulbs` (demo); the bits
-   that number 31 days and 51 041 rows; hexadecimal; ASCII; `A` and `a`;
-   Unicode and UTF-8; Vilnius and Šiauliai as bytes (demo); bytes read by
-   the wrong table; one line of the file byte by byte, with its checksum
-   (demo); Mariner 4.
-3. **Reading a file by its rule** (slides 26–48): one row, field by field;
+2. **Information in bits** (slides 6–24): a switch, the patterns of one,
+   two and three bulbs; each added bit doubles the patterns, up to the
+   bits that number 31 days and 51 041 rows (demo); 2<sup>k</sup>; a byte
+   and its place values; eight volunteers as one byte (with the room);
+   `BitBulbs` (demo); hexadecimal; ASCII; `A` and `a`; Unicode and UTF-8;
+   Vilnius and Šiauliai as bytes (demo); bytes read by the wrong table;
+   one line of the file byte by byte, with its checksum (demo); Mariner 4.
+3. **Reading a file by its rule** (slides 25–47): one row, field by field;
    the unit; the blank; a share; the mean of four days by hand, then of the
    month; the mean with each step left out (demo); the three flags after
-   each value; two maxima that failed the bounds check; kinds of
-   variables; decimal point and comma; what a language model is and is
-   not; how an answer about a file is made; a specification; the machine
-   check; the course's rules for LLMs; ATLAS and CMS.
-4. **The parts of a result** (slides 49–57): CERN Open Data record 328;
+   each value; two maxima that failed the bounds check, left in a month's
+   mean and left out (demo); kinds of variables; decimal point and comma;
+   what a language model is and is not; how an answer about a file is
+   made; a specification; the machine check; the course's rules for LLMs;
+   ATLAS and CMS.
+4. **The parts of a result** (slides 48–56): CERN Open Data record 328;
    licences; −999.0 in record 328; how far five blank days can move the
    mean, then the slider (demo); what goes with the number; the answer.
-5. **Recap** (58), the closing clip (59), **For the Curious** (60–65),
-   **Check Yourself** (66–71), Glossary.
+5. **Recap** (57), the closing clip (58), **For the Curious** (59–64),
+   **Check Yourself** (65–70), Glossary.
 
-Five **Quick Check** slides (15, 19, 31, 38, 53) state a task; the answer
-appears on a click.
+Five **Quick Check** slides (14, 18, 30, 37, 52) state a task; the answer
+appears on a click. Seven **demo** slides (9, 13, 20, 22, 33, 36, 54) are
+worked by the lecturer; the room says each number before the press.
 
 ## Mathematics used for the first time
 
@@ -62,11 +64,11 @@ number from the file pushed through, and a check.
 | Notion | Slides | The number |
 |--|--|--|
 | a power of two, 2<sup>k</sup> | 7–13 | 2<sup>8</sup> = 256; 16 bits: 65 536 |
-| the bits needed to number things | 14, 15 | 31 days: 5 bits; 51 041 rows: 16 bits; 366 days: 9 bits |
-| a share, the fraction bar, ≈ | 30, 31, 38 | 26 ÷ 31 ≈ 0.84 |
-| a mean, in words | 4, 32–35 | 6428 ÷ 26 ÷ 10 ≈ 24.7 °C |
-| a checksum (named, not derived) | 23 | 124 bytes add to 5847, hex 16 D7; last byte D7 = 215 |
-| the range the blank days allow | 54, 55 | 23.5 to 25.3 °C |
+| the bits needed to number things | 9, 14 | 31 days: 5 bits; 51 041 rows: 16 bits; 366 days: 9 bits |
+| a share, the fraction bar, ≈ | 29, 30, 37 | 26 ÷ 31 ≈ 0.84 |
+| a mean, in words | 4, 31–34, 36 | 6428 ÷ 26 ÷ 10 ≈ 24.7 °C |
+| a checksum (named, not derived) | 22 | 124 bytes add to 5847, hex 16 D7; last byte D7 = 215 |
+| the range the blank days allow | 53, 54 | 23.5 to 25.3 °C |
 
 ## Lecture notes
 
@@ -92,7 +94,7 @@ The opening number: in July 2025 `TMAX` is filled on 26 of the 31 days;
 the 26 values add to 6428 tenths of a degree, so the mean daily maximum is
 6428 ÷ 26 ÷ 10 ≈ 24.7 °C. The question kept in the notes: what must be
 known so that two people get the same number from one file? The room's
-answers go on the board; slide 57 answers it: the unit, the mark, the
+answers go on the board; slide 56 answers it: the unit, the mark, the
 flags, the file and its date.
 
 **The course.** Fourteen weeks of a lecture and its seminar on Tuesday,
@@ -116,21 +118,23 @@ There is no homework and no test. **For the seminar** bring a laptop on
 which programs may be installed (on a university or work laptop, check
 this before the day); the seminar installs VS Code and its Hex Editor.
 
-### Information in bits (slides 6–25)
+### Information in bits (slides 6–24)
 
 A bit (a binary digit) is one switch: 0 or 1. One bulb has 2 patterns,
 two have 4, three 8: each added bit keeps every old pattern once with the
-new bit off and once with it on, so the count doubles. k bits have
-2<sup>k</sup> patterns, read "two to the k"; 2<sup>8</sup> = 256. A byte
-is 8 bits, with the place values 128, 64, 32, 16, 8, 4, 2, 1: `00000101` is
-4 + 1 = 5 and `01000001` is 64 + 1 = 65. 16 bits give 65 536 patterns, 32
-bits 4 294 967 296.
+new bit off and once with it on, so the count doubles.
 
 To give each of N things its own pattern, double until the count is
-reached; the number of doublings is the number of bits. 31 days need 5
-bits (16 is too few, 32 enough); the 51 041 rows of the file need 16 bits
-(32 768 too few, 65 536 enough), and leave 14 495 patterns unused; a leap
-year's 366 days need 9 (256 too few, 512 enough).
+reached; the number of doublings is the number of bits. The demo of slide
+9 starts at 3 bits, 2 × 2 × 2 = 8 patterns: 31 days need 5 bits (16 is too
+few, 32 enough, 1 pattern unused); the 51 041 rows of the file need 16
+bits (32 768 too few, 65 536 enough), and leave 14 495 patterns unused; a
+leap year's 366 days need 9 (256 too few, 512 enough).
+
+k bits have 2<sup>k</sup> patterns, read "two to the k"; 2<sup>8</sup> =
+256. A byte is 8 bits, with the place values 128, 64, 32, 16, 8, 4, 2, 1:
+`00000101` is 4 + 1 = 5 and `01000001` is 64 + 1 = 65. 16 bits, two bytes,
+give 65 536 patterns, 32 bits 4 294 967 296.
 
 Hexadecimal writes four bits as one digit, 0 to 9 and A to F, so a byte is
 two hex digits: `0100 0001` is `41`, 4 × 16 + 1 = 65. ASCII (1963) is a
@@ -167,7 +171,7 @@ Mariner 4 and its television experiment; Scientific American, "First View
 of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by
 Hand".
 
-### Reading a file by its rule (slides 26–48)
+### Reading a file by its rule (slides 25–47)
 
 **CSV** (comma-separated values) is a text file with one row per line and
 the fields of a row separated by commas; line 1 names the columns. Line
@@ -219,10 +223,28 @@ Research Institute of Hydrometeorological Information) on 26 989, `E`
 Summary of the Day) on 4055. No maximum has a measurement flag; 11 635
 daily means have `H`, the average of hourly values. The two `X` values,
 ` 1680` on 10 July 1904 and ` 1980` on 27 August 1911, would be 168.0 and
-198.0 °C, on days whose minima were 11.0 and 15.5 °C. They stay in the
-file, marked; a mean or a plot that ignores the flag takes them in. The
-highest maximum without a flag is 35.4 °C (13 July 1959), the lowest
-−27.0 °C (31 January 1956).
+198.0 °C, on days whose minima were 11.0 and 15.5 °C. NOAA does not
+delete a doubtful value: it stays in the file, marked, and a mean or a
+plot that ignores the flag takes it in. The highest maximum without a
+flag is 35.4 °C (13 July 1959), the lowest −27.0 °C (31 January 1956).
+
+What one flagged value does to a month's mean (the demo of slide 36):
+
+| Month | Flagged value | Days used | Sum | Mean | Highest |
+|--|--|--|--|--|--|
+| July 1904 | left in | 31 | 7420 | 23.9 °C | 168.0 °C (10 July) |
+| July 1904 | left out | 30 | 5740 | 19.1 °C | 32.2 °C (17 July) |
+| August 1911 | left in | 30 | 8652 | 28.8 °C | 198.0 °C (27 August) |
+| August 1911 | left out | 29 | 6672 | 23.0 °C | 29.0 °C (7, 13, 14 August) |
+
+One day in 31 moves the mean of July 1904 from 19.1 to 23.9 °C, and 23.9
+looks like a July (July 2025 gave 24.7): nothing in the number says that
+it is wrong, only the `X` in the second place. 19.1 °C is ordinary for
+those years: with flagged values left out, the mean July maximum of 1900
+to 1913 runs from 18.5 °C (1902) to 24.3 °C (1901), and July 1904 is the
+fifth coldest of the record's 116 Julys with at least 25 unflagged maxima
+(their median is 22.7 °C). August 1911 has one blank day as well, 6
+August, so its mean is over 30 or 29 days.
 
 **Kinds of variables.** A variable is what one column records. `TMAX` is
 continuous; the number of days measured is discrete, a count; `STATION`
@@ -245,7 +267,7 @@ written into it: the unit, the mark, the place of the quality flag, what
 to leave out and what to report. A machine check sets the number by hand
 beside the machine's number and adds the check that tells them apart.
 
-### The machine check (slides 44–46)
+### The machine check (slides 43–45)
 
 Run on 21 December 2026: a chat assistant that runs Python, the file
 `LH000026730.csv` (the copy of 17 December 2026) attached, each prompt in
@@ -279,7 +301,7 @@ applies, and it found one error: run 3 read the quality flag from the
 first place. For `TMAX` in this file the first place is empty on every
 row, so the wrong rule gave the right "no flags"; on `TAVG`, whose first
 place holds `H` on 11 635 rows, the same code would have called all those means
-flagged. The three checks of slide 46 need no code: a
+flagged. The three checks of slide 45 need no code: a
 plausible range (15 to 35 °C; the record's highest unflagged maximum is
 35.4 °C), the days used (26 of 31), the flags at their place (0 of 26).
 
@@ -408,7 +430,7 @@ Phys. Lett. B 716 (2012) 1–29, 2932 authors; CMS 125.3 ± 0.4 (stat.) ±
 detectors, two teams, two sets of code at one collider: a second answer,
 made without looking at the first.
 
-### The parts of a result (slides 49–57)
+### The parts of a result (slides 48–56)
 
 **Record 328** of CERN Open Data
 (<https://opendata.cern.ch/record/328>), "Dataset from the ATLAS Higgs
@@ -466,19 +488,28 @@ characters again: `24.7` is the bytes `32 34 2E 37`.
     in large digits. Fewer than eight volunteers: four, cards 8 … 1, count
     0 to 5, then 9. Nothing has to be bought.
 
-    **Skip list, in this order:** slide 59 (the closing clip, 2.5 min);
-    slide 25 (the Mariner 4 clip); slide 18 (`A` and `a`); slide 31 (a
-    quick check); slides 52–53 (record 328's −999.0).
+    **Skip list, in this order:** slide 58 (the closing clip, 2.5 min);
+    slide 24 (the Mariner 4 clip); slide 17 (`A` and `a`); slide 30 (a
+    quick check); slides 51–52 (record 328's −999.0).
 
-    **The machine check** must start by minute 80 (slide 45). A minute added
-    before it is taken out before it; the first cut on hand is slide 31.
+    **The machine check** must start by minute 80 (slide 44). A minute added
+    before it is taken out before it; the first cut on hand is slide 30.
 
-    **A Business School block** takes Part 2 with slides 3–4 (it needs only
-    "tenths"), and of Part 3 slides 50–51; slides 54–57 need Part 2. The
-    physics-specific slides are 48 (ATLAS and CMS) and 52–53.
+    **The demos** (slides 9, 13, 20, 22, 33, 36, 54): each note's **Do:**
+    line gives the presses and the numbers they show. Slide 20 offers
+    `Vilnius`, `Šiauliai` and `°C` as buttons, slide 22 the change `204 →
+    205`; both also take typed text. While the text field has the keyboard
+    the arrow keys do not turn the slides: Enter or Esc gives it back. On
+    slide 54 the numbers under the slider are presses too. Every demo shows the same state in the presenter's window
+    and on the screen, and "reset" gives the opening state back.
+
+    **A Business School block** takes "Reading a file by its rule" (slides
+    25–47) with slides 3–4 (it needs only "tenths"), and of "The parts of a
+    result" slides 49–50; slides 53–56 need "Reading a file by its rule".
+    The physics-specific slides are 47 (ATLAS and CMS) and 51–52.
 
     **Before the lecture:** run the student's prompt on the room's own chat
-    tools and replace the machine's row of slide 45 if the answer differs;
+    tools and replace the machine's row of slide 44 if the answer differs;
     check that NOAA's file still has the SHA-256 above (the data script
     `figures/src/data2027/p1_01_information_and_data.py` stops if not).
 

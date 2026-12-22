@@ -19,7 +19,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Anscombe's quartet | Four tables with the same means and line, told apart only by a plot. | [Lecture 7, slide 6](lectures/lecture_7.md) |
 | argument | What a program works on, such as a path; written after the options. | [Lecture 4, slide 13](lectures/lecture_4.md); also Week 3 (2027), slide 12 |
 | array | Values in numbered cells, side by side in memory. | Week 6 (2027), slide 8 |
-| ASCII | The 7-bit table of 128 characters: the numbers 0 to 127. | [Lecture 3, slide 37](lectures/lecture_3.md); also Week 1 (2027), slide 17 |
+| ASCII | The 7-bit table of 128 characters: the numbers 0 to 127. | [Lecture 3, slide 37](lectures/lecture_3.md); also Week 1 (2027), slide 16 |
 | ASIC | A chip made for one computation only. | Week 13 (2027), slide 13 |
 | attention | A weighted mean of the other words, with weights from how well each matches the current word. | Week 14 (2027), slide 48 |
 | automation | Every step written as a program, not done by hand, so it repeats exactly. | [Lecture 1, slide 8](lectures/lecture_1.md) |
@@ -66,15 +66,15 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | central limit theorem | Means of many independent values come out Gaussian, whatever the values look like. | [Lecture 8, slide 44](lectures/lecture_8.md) |
 | CERN | The European Organization for Nuclear Research, near Geneva; it studies what matter is made of. | [Lecture 1, slide 55](lectures/lecture_1.md) |
 | channel | Position, length, colour, shape or size, each showing one variable; position is read most exactly. | Week 7 (2027), slide 35 |
-| character encoding | The table from characters to bytes. | Week 1 (2027), slide 20 |
-| checksum | One number computed from all the bytes of a file: the same bytes give the same number. | [Lecture 4, slide 55](lectures/lecture_4.md); also Week 1 (2027), slide 23, Week 3 (2027), slide 24, Week 12 (2027), slide 4 |
+| character encoding | The table from characters to bytes. | Week 1 (2027), slide 19 |
+| checksum | One number computed from all the bytes of a file: the same bytes give the same number. | [Lecture 4, slide 55](lectures/lecture_4.md); also Week 1 (2027), slide 22, Week 3 (2027), slide 24, Week 12 (2027), slide 4 |
 | classifier | A rule that gives each row a label from its features. | Week 14 (2027), slide 6 |
 | clock | The pulse that sets a CPU's pace: 3 GHz is 3 billion ticks a second. | Week 2 (2027), slide 32 |
 | clone | A copy of a remote repository with every commit. | Week 5 (2027), slide 34 |
 | closure test | Running the analysis on a sample with a known answer and getting that answer back. | Week 11 (2027), slide 48 |
-| code point | The number a character has in Unicode, written U+0160 for Š. | Week 1 (2027), slide 20 |
+| code point | The number a character has in Unicode, written U+0160 for Š. | Week 1 (2027), slide 19 |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | [Lecture 7, slide 54](lectures/lecture_7.md) |
-| column | What one field of every row records, with its name and its unit. | Week 1 (2027), slide 27 |
+| column | What one field of every row records, with its name and its unit. | Week 1 (2027), slide 26 |
 | command | A typed line: the program's name, then its options and arguments. | Week 3 (2027), slide 12 |
 | commit | A recorded version: every staged file, the commit before it, who, when and why. | [Lecture 6, slide 12](lectures/lecture_6.md); also Week 5 (2027), slide 13 |
 | commit id | A commit's name: a checksum of all it holds, 40 hexadecimal digits. | Week 5 (2027), slide 17 |
@@ -97,7 +97,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | `cp` | Copies a file into a folder, replacing one of the same name without asking. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | CPU | The processor: it fetches instructions from memory and carries them out, one after another. | [Lecture 9, slide 11](lectures/lecture_9.md); also Week 2 (2027), slide 25 |
 | cross-check | The same quantity found a second way, to see whether the two agree. | Week 11 (2027), slide 44 |
-| CSV | A text table: one row per line, a column the same field of every row, named on line 1. | [Lecture 1, slide 9](lectures/lecture_1.md); also [Lecture 2, slide 27](lectures/lecture_2.md), Week 1 (2027), slide 27 |
+| CSV | A text table: one row per line, a column the same field of every row, named on line 1. | [Lecture 1, slide 9](lectures/lecture_1.md); also [Lecture 2, slide 27](lectures/lecture_2.md), Week 1 (2027), slide 26 |
 | cut | A selection threshold: rows on one side are kept. | Week 11 (2027), slide 41 |
 
 ## D
@@ -125,7 +125,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | diff | What a change removes and adds, line by line: − for removed, + for added. | [Lecture 6, slide 25](lectures/lecture_6.md); also Week 5 (2027), slide 11 |
 | discrete | Counts in whole numbers, such as visitors or goals; they can be averaged. | [Lecture 2, slide 22](lectures/lecture_2.md) |
 | diverging palette | Two hues for values below and above a midpoint, such as 0 °C. | [Lecture 7, slide 56](lectures/lecture_7.md) |
-| DOI | A digital object identifier: an address that stays valid when the site moves. | [Lecture 2, slide 33](lectures/lecture_2.md); also Week 1 (2027), slide 50 |
+| DOI | A digital object identifier: an address that stays valid when the site moves. | [Lecture 2, slide 33](lectures/lecture_2.md); also Week 1 (2027), slide 49 |
 | drawing with replacement | Picking rows at random, each pick from all the rows, so a row may come twice. | Week 9 (2027), slide 38 |
 
 ## E
@@ -149,7 +149,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | false-alarm rate | The share of non-cases kept. | Week 8 (2027), slide 42 |
 | feature | A column a classifier reads. | Week 14 (2027), slide 6 |
 | Figure | The whole picture in Matplotlib; `fig, ax = plt.subplots()` makes it and one Axes. | [Lecture 7, slide 82](lectures/lecture_7.md) |
-| file | Bytes stored under a name; what they mean is a rule kept elsewhere. | Week 1 (2027), slide 23; also Week 3 (2027), slide 11 |
+| file | Bytes stored under a name; what they mean is a rule kept elsewhere. | Week 1 (2027), slide 22; also Week 3 (2027), slide 11 |
 | filter | A program that reads lines and passes on some of them, or part of each. | [Lecture 4, slide 25](lectures/lecture_4.md); also Week 3 (2027), slide 22 |
 | fitting | Finding the parameter values with the smallest miss between the model and the data. | [Lecture 9, slide 45](lectures/lecture_9.md) |
 | float | Scientific notation in base 2, in a fixed number of bits; some decimals are rounded. | [Lecture 3, slide 30](lectures/lecture_3.md); also [Lecture 5, slide 9](lectures/lecture_5.md) |
@@ -194,7 +194,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | hash | A number computed from a key, which says which bucket the key goes in. | Week 6 (2027), slide 24 |
 | hash table | Buckets in an array, filled by the hash of each key. | Week 6 (2027), slide 25 |
 | heatmap | Two positions and a colour: a grid of cells, each coloured by its value. | [Lecture 7, slide 90](lectures/lecture_7.md) |
-| hexadecimal | Base 16, digits 0 to 9 and A to F: one digit for four bits, two for a byte. | [Lecture 3, slide 18](lectures/lecture_3.md); also Week 1 (2027), slide 16 |
+| hexadecimal | Base 16, digits 0 to 9 and A to F: one digit for four bits, two for a byte. | [Lecture 3, slide 18](lectures/lecture_3.md); also Week 1 (2027), slide 15 |
 | hidden layer | Neurons between the inputs and the output. | Week 14 (2027), slide 51 |
 | histogram | Values counted in bins of equal width, one bar per bin. | [Lecture 7, slide 84](lectures/lecture_7.md); also [Lecture 8, slide 14](lectures/lecture_8.md), Week 7 (2027), slide 7, Week 8 (2027), slide 4 |
 | history | The commits of a repository, each pointing to its parent. | Week 5 (2027), slide 10 |
@@ -245,10 +245,10 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | LF, CRLF | Line breaks: `0A` (LF) on macOS and Linux, `0D 0A` (CRLF) on Windows. | [Lecture 3, slide 42](lectures/lecture_3.md) |
 | LHC | The Large Hadron Collider: CERN's 27 km ring, 100 m underground, where protons collide. | [Lecture 1, slide 56](lectures/lecture_1.md) |
 | library | Modules someone else wrote and tested, such as `statistics` and `math`, used with `import`. | [Lecture 5, slide 42](lectures/lecture_5.md) |
-| licence | What may be done with a file, by whom, on what conditions. | Week 1 (2027), slide 51 |
+| licence | What may be done with a file, by whom, on what conditions. | Week 1 (2027), slide 50 |
 | lie factor | The change the eye sees divided by the change in the numbers. | [Lecture 7, slide 26](lectures/lecture_7.md); also Week 7 (2027), slide 55 |
 | list | Values in order, in square brackets; each has a position, counted from 0. | [Lecture 5, slide 13](lectures/lecture_5.md); also Week 4 (2027), slide 13, Week 6 (2027), slide 8 |
-| LLM | A large language model: a program that predicts the next piece of text, learned from a very large text. | Week 1 (2027), slide 41 |
+| LLM | A large language model: a program that predicts the next piece of text, learned from a very large text. | Week 1 (2027), slide 40 |
 | log₂ | log₂ N: how many halvings until one is left; log₂ 133 041 = 17.02. | Week 6 (2027), slide 18 |
 | logarithmic axis | An axis on which each mark is ten times the one below. | [Lecture 8, slide 27](lectures/lecture_8.md); also Week 2 (2027), slide 41, Week 6 (2027), slide 50, Week 7 (2027), slide 29 |
 | logarithmic scale | An axis with 1, 10, 100, 1000 equally far apart; it has no zero. | [Lecture 7, slide 60](lectures/lecture_7.md) |
@@ -263,10 +263,10 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| machine check | The number by hand, the machine's number, and the check that tells them apart. | Week 1 (2027), slide 46; also Week 7 (2027), slide 32, Week 8 (2027), slide 32 |
+| machine check | The number by hand, the machine's number, and the check that tells them apart. | Week 1 (2027), slide 45; also Week 7 (2027), slide 32, Week 8 (2027), slide 32 |
 | magic number | The first bytes of a file, saying what it is: `%PDF` for a PDF. | [Lecture 3, slide 47](lectures/lecture_3.md) |
 | mark | How a file writes "unknown": an empty field, NA, −9.99, −999.0. | [Lecture 4, slide 27](lectures/lecture_4.md); also Week 3 (2027), slide 3, Week 6 (2027), slide 46, Week 7 (2027), slide 3, Week 8 (2027), slide 7 |
-| mark (missing-value mark) | How a file writes "unknown": an empty field, NA, −9.99, −999.0. | Week 1 (2027), slide 29 |
+| mark (missing-value mark) | How a file writes "unknown": an empty field, NA, −9.99, −999.0. | Week 1 (2027), slide 28 |
 | Markdown | Plain text with a few signs for structure: `#` for headings, `-` for lists. | [Lecture 2, slide 48](lectures/lecture_2.md) |
 | mean | The values added, divided by how many there are. | [Lecture 8, slide 17](lectures/lecture_8.md); also Week 1 (2027), slide 4, Week 6 (2027), slide 47, Week 7 (2027), slide 4, Week 8 (2027), slide 18 |
 | median | The middle of the sorted values: as many below it as above. | [Lecture 7, slide 36](lectures/lecture_7.md); also [Lecture 8, slide 22](lectures/lecture_8.md), Week 6 (2027), slide 47, Week 7 (2027), slide 47, Week 8 (2027), slide 28 |
@@ -337,11 +337,11 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Lecture 8, slide 26](lectures/lecture_8.md); also Week 8 (2027), slide 36 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | [Lecture 9, slide 57](lectures/lecture_9.md) |
 | process | A program while it runs, with its own memory and a number. | Week 2 (2027), slide 55; also Week 3 (2027), slide 11 |
-| prompt | The text an LLM is given. | Week 1 (2027), slide 41 |
+| prompt | The text an LLM is given. | Week 1 (2027), slide 40 |
 | prompt (shell) | The text the shell prints when it waits for a line; it ends in $ or %. | Week 3 (2027), slide 9 |
 | propagation | Carrying a ± through a calculation: a nudge of the input, and how far the output moves. | Week 9 (2027), slide 20 |
 | proportional ink | A shaded area grows in proportion to its value: a circle's area, not its radius. | [Lecture 7, slide 72](lectures/lecture_7.md) |
-| provenance | Where a file came from: who made it, from what, when. | [Lecture 2, slide 35](lectures/lecture_2.md); also Week 1 (2027), slide 50 |
+| provenance | Where a file came from: who made it, from what, when. | [Lecture 2, slide 35](lectures/lecture_2.md); also Week 1 (2027), slide 49 |
 | pseudonymised | Names replaced by codes, with the key to them kept apart. | Week 12 (2027), slide 48 |
 | pull | A miss in units of its uncertainty: (yᵢ − f(xᵢ)) ÷ σᵢ. | [Lecture 7, slide 13](lectures/lecture_7.md); also [Lecture 9, slide 58](lectures/lecture_9.md), Week 7 (2027), slide 24, Week 10 (2027), slide 40 |
 | pull (Git) | Fetches the remote's new commits and merges them into the working folder. | Week 5 (2027), slide 34 |
@@ -354,7 +354,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | Term | Meaning | First on |
 | --- | --- | --- |
 | qualitative palette | Distinct colours for categories without an order, such as Okabe–Ito. | [Lecture 7, slide 56](lectures/lecture_7.md) |
-| quality flag | A letter beside a value that failed a check; empty when the value passed. | Week 1 (2027), slide 36; also Week 7 (2027), slide 3 |
+| quality flag | A letter beside a value that failed a check; empty when the value passed. | Week 1 (2027), slide 35; also Week 7 (2027), slide 3 |
 | quartile | The 25th and 75th percentiles. | Week 7 (2027), slide 47; also Week 8 (2027), slide 30 |
 
 ## R
@@ -376,7 +376,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | reproducible | The same data and the same code give the same result. | Week 12 (2027), slide 50 |
 | residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | [Lecture 9, slide 66](lectures/lecture_9.md) |
 | resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | Week 11 (2027), slide 62 |
-| result | A number with its ± and how it was made. | Week 1 (2027), slide 56 |
+| result | A number with its ± and how it was made. | Week 1 (2027), slide 55 |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | [Lecture 1, slide 27](lectures/lecture_1.md) |
 | review | Reading a pull request's diff and saying what must change before it is merged. | Week 5 (2027), slide 40 |
 | `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | [Lecture 3, slide 55](lectures/lecture_3.md) |
@@ -403,7 +403,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | sequential palette | Colours ordered by lightness, for values from low to high, such as `viridis`. | [Lecture 7, slide 56](lectures/lecture_7.md) |
 | set | A dict with keys only: each key once. | Week 6 (2027), slide 28 |
 | `set -e` | As line 2 of a script, stops it at the first line that fails. | [Lecture 4, slide 63](lectures/lecture_4.md) |
-| share | The part divided by the whole: 26 ÷ 31 = 0.84, 84%. | Week 1 (2027), slide 30; also Week 3 (2027), slide 45 |
+| share | The part divided by the whole: 26 ÷ 31 = 0.84, 84%. | Week 1 (2027), slide 29; also Week 3 (2027), slide 45 |
 | shell | The program that reads a typed line and starts the program it names: zsh or Git Bash. | [Lecture 3, slide 52](lectures/lecture_3.md); also [Lecture 4, slide 6](lectures/lecture_4.md), Week 3 (2027), slide 10 |
 | shell variable | A name the shell keeps a value under: `name=value` sets it, `$name` reads it. | [Lecture 4, slide 14](lectures/lecture_4.md) |
 | sideband | A range of mass beside the window, with background only, used to predict the background inside it. | Week 11 (2027), slide 10; also Week 13 (2027), slide 17 |
@@ -418,7 +418,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | small multiples | One panel per group, every panel with the same axes. | [Lecture 7, slide 62](lectures/lecture_7.md) |
 | softmax | Turns scores into shares that add to 1, a larger score a larger share. | Week 14 (2027), slide 43 |
 | sort | Putting values in order. | Week 6 (2027), slide 36 |
-| specification | The question with the rule of the file written into it. | Week 1 (2027), slide 44 |
+| specification | The question with the rule of the file written into it. | Week 1 (2027), slide 43 |
 | speed-up | The time on one core ÷ the time on many. | Week 13 (2027), slide 37 |
 | spread | How far data lie from their mean, measured by s. | Week 8 (2027), slide 23 |
 | squash merge | A merge that turns a branch's commits into one commit with one parent. | Week 5 (2027), slide 41 |
@@ -476,17 +476,17 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | --- | --- | --- |
 | uncertainty | The ± of a result. | Week 9 (2027), slide 15 |
 | Unicode | The table that gives every character of every script a number: its code point. | [Lecture 3, slide 38](lectures/lecture_3.md) |
-| unit | What a number counts in: °C, tenths of °C, ppm, bytes. | Week 1 (2027), slide 28 |
+| unit | What a number counts in: °C, tenths of °C, ppm, bytes. | Week 1 (2027), slide 27 |
 | untracked | A file Git sees and has no version of. | Week 5 (2027), slide 14 |
 | UTC offset | How far a clock is from UTC, the clock all zones are counted from: −0400 is 4 hours behind. | Week 3 (2027), slide 41 |
-| UTF-8 | The encoding of every Unicode character in 1 to 4 bytes; ASCII text stays as it is. | [Lecture 3, slide 38](lectures/lecture_3.md); also Week 1 (2027), slide 20 |
+| UTF-8 | The encoding of every Unicode character in 1 to 4 bytes; ASCII text stays as it is. | [Lecture 3, slide 38](lectures/lecture_3.md); also Week 1 (2027), slide 19 |
 
 ## V
 
 | Term | Meaning | First on |
 | --- | --- | --- |
 | value | One piece of data in a program: 315.71, "Vilnius", True. | Week 4 (2027), slide 12 |
-| variable | What one field of every row records, with its name and its unit. | [Lecture 5, slide 7](lectures/lecture_5.md); also Week 1 (2027), slide 39 |
+| variable | What one field of every row records, with its name and its unit. | [Lecture 5, slide 7](lectures/lecture_5.md); also Week 1 (2027), slide 38 |
 | variance | The squared deviations added and divided by N − 1. | [Lecture 8, slide 19](lectures/lecture_8.md); also Week 8 (2027), slide 21 |
 | vector | A picture stored as shapes (`.svg`, `.pdf`), sharp at any size; a raster (`.png`) stores pixels. | [Lecture 7, slide 88](lectures/lecture_7.md) |
 | version control | Keeping every state a project went through, with who changed what, when and why. | [Lecture 6, slide 2](lectures/lecture_6.md) |

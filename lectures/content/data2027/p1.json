@@ -1245,6 +1245,76 @@
    "unit": "fields",
    "value": 185061
   },
+  "vilnius.august1911.blank_days": {
+   "from": "ghcn-vilnius",
+   "how": "days without TMAX",
+   "unit": "day of the month",
+   "value": [
+    6
+   ]
+  },
+  "vilnius.august1911.days_with_tmax": {
+   "from": "ghcn-vilnius",
+   "how": "days of August 1911 with TMAX",
+   "unit": "days",
+   "value": 30
+  },
+  "vilnius.august1911.flagged": {
+   "from": "ghcn-vilnius",
+   "how": "the one maximum of the month with a quality flag, and TMIN of that day",
+   "unit": "tenths of °C",
+   "value": {
+    "day": 27,
+    "tmax": 1980,
+    "tmax_attributes": ",X,E",
+    "tmax_degC": 198.0,
+    "tmin": 155,
+    "tmin_degC": 15.5
+   }
+  },
+  "vilnius.august1911.tmax_attributes": {
+   "from": "ghcn-vilnius",
+   "how": "distinct TMAX_ATTRIBUTES of the month",
+   "unit": "",
+   "value": [
+    ",,E",
+    ",X,E"
+   ]
+  },
+  "vilnius.august1911.with_flagged": {
+   "from": "ghcn-vilnius",
+   "how": "every value in: 8652 ÷ 30 ÷ 10, and the highest value with its days",
+   "unit": "tenths of °C / °C",
+   "value": {
+    "max": 1980,
+    "max_days": [
+     27
+    ],
+    "max_degC": 198.0,
+    "mean_degC": 28.8,
+    "mean_degC_2dp": 28.84,
+    "n": 30,
+    "sum": 8652
+   }
+  },
+  "vilnius.august1911.without_flagged": {
+   "from": "ghcn-vilnius",
+   "how": "the flagged value left out: 6672 ÷ 29 ÷ 10, and the highest value with its days",
+   "unit": "tenths of °C / °C",
+   "value": {
+    "max": 290,
+    "max_days": [
+     7,
+     13,
+     14
+    ],
+    "max_degC": 29.0,
+    "mean_degC": 23.0,
+    "mean_degC_2dp": 23.01,
+    "n": 29,
+    "sum": 6672
+   }
+  },
   "vilnius.bits_unused_16": {
    "from": "ghcn-vilnius",
    "how": "65 536 − 51041",
@@ -1456,6 +1526,78 @@
    "how": "STATION, LATITUDE, LONGITUDE, ELEVATION, NAME equal on every row",
    "unit": "",
    "value": true
+  },
+  "vilnius.july1904.blank_days": {
+   "from": "ghcn-vilnius",
+   "how": "days without TMAX",
+   "unit": "day of the month",
+   "value": []
+  },
+  "vilnius.july1904.days_with_tmax": {
+   "from": "ghcn-vilnius",
+   "how": "days of July 1904 with TMAX",
+   "unit": "days",
+   "value": 31
+  },
+  "vilnius.july1904.flagged": {
+   "from": "ghcn-vilnius",
+   "how": "the one maximum of the month with a quality flag, and TMIN of that day",
+   "unit": "tenths of °C",
+   "value": {
+    "day": 10,
+    "tmax": 1680,
+    "tmax_attributes": ",X,E",
+    "tmax_degC": 168.0,
+    "tmin": 110,
+    "tmin_degC": 11.0
+   }
+  },
+  "vilnius.july1904.rank_coldest": {
+   "from": "ghcn-vilnius",
+   "how": "place of July 1904 (flagged value left out) among those Julys, coldest first",
+   "unit": "",
+   "value": 5
+  },
+  "vilnius.july1904.tmax_attributes": {
+   "from": "ghcn-vilnius",
+   "how": "distinct TMAX_ATTRIBUTES of the month",
+   "unit": "",
+   "value": [
+    ",,E",
+    ",X,E"
+   ]
+  },
+  "vilnius.july1904.with_flagged": {
+   "from": "ghcn-vilnius",
+   "how": "every value in: 7420 ÷ 31 ÷ 10, and the highest value with its days",
+   "unit": "tenths of °C / °C",
+   "value": {
+    "max": 1680,
+    "max_days": [
+     10
+    ],
+    "max_degC": 168.0,
+    "mean_degC": 23.9,
+    "mean_degC_2dp": 23.94,
+    "n": 31,
+    "sum": 7420
+   }
+  },
+  "vilnius.july1904.without_flagged": {
+   "from": "ghcn-vilnius",
+   "how": "the flagged value left out: 5740 ÷ 30 ÷ 10, and the highest value with its days",
+   "unit": "tenths of °C / °C",
+   "value": {
+    "max": 322,
+    "max_days": [
+     17
+    ],
+    "max_degC": 32.2,
+    "mean_degC": 19.1,
+    "mean_degC_2dp": 19.13,
+    "n": 30,
+    "sum": 5740
+   }
   },
   "vilnius.july2025.blank_days": {
    "from": "ghcn-vilnius",
@@ -1832,6 +1974,57 @@
    "how": "sum of the 26 values",
    "unit": "tenths of °C",
    "value": 6428
+  },
+  "vilnius.julys_unflagged.1900_1913_degC": {
+   "from": "ghcn-vilnius",
+   "how": "mean July maximum, flagged values left out, 1900 to 1913",
+   "unit": "°C",
+   "value": {
+    "1900": 22.1,
+    "1901": 24.3,
+    "1902": 18.5,
+    "1903": 20.2,
+    "1904": 19.1,
+    "1905": 20.4,
+    "1906": 22.1,
+    "1907": 21.1,
+    "1908": 21.8,
+    "1909": 19.0,
+    "1910": 20.9,
+    "1911": 20.7,
+    "1912": 22.0,
+    "1913": 21.0
+   }
+  },
+  "vilnius.julys_unflagged.1900_1913_max": {
+   "from": "ghcn-vilnius",
+   "how": "the warmest of them",
+   "unit": "°C",
+   "value": {
+    "degC": 24.3,
+    "year": 1901
+   }
+  },
+  "vilnius.julys_unflagged.1900_1913_min": {
+   "from": "ghcn-vilnius",
+   "how": "the coldest of them",
+   "unit": "°C",
+   "value": {
+    "degC": 18.5,
+    "year": 1902
+   }
+  },
+  "vilnius.julys_unflagged.count": {
+   "from": "ghcn-vilnius",
+   "how": "Julys with at least 25 unflagged maxima",
+   "unit": "Julys",
+   "value": 116
+  },
+  "vilnius.julys_unflagged.median_degC": {
+   "from": "ghcn-vilnius",
+   "how": "median of their mean maxima",
+   "unit": "°C",
+   "value": 22.7
   },
   "vilnius.last_date": {
    "from": "ghcn-vilnius",
