@@ -82,10 +82,10 @@ hideInToc: true
 <div>
 
 <FormulaSteps steps="
-  \text{rate} = \frac{1}{\text{time between crossings}}
-  = \frac{1 \text{ s}}{25 \text{ ns}}
-  = 40\,000\,000 \text{ a second}
-  = 40 \text{ MHz}
+  \text{rate} = \frac{1}{\text{time apart}}
+  = \frac{1 \; \text{s}}{25 \; \text{ns}}
+  = 40\,000\,000
+  = 40 \; \text{MHz}
 " />
 
 <div class="note-text mt-md">Bunch crossing: two bunches of protons meet. Rate: how many times a second.</div>
@@ -107,10 +107,11 @@ hideInToc: true
 # One Second of LHCb Collisions in **Bytes**
 
 <FormulaSteps steps="
-  \text{this file: } 91\,583 \text{ rows} \times 43 \text{ bytes} = 3.9 \text{ MB}
-  \text{LHCb, one second: } 30\,000\,000 \times 170 \text{ kB} = 5 \text{ TB}
-  \text{a 1 TB laptop disk: full after } 0.2 \text{ s}
-  \text{written to storage: } 10 \text{ GB a second, 1 byte in } 500
+  \text{this file:} \; 91\,583 \times 43 \; \text{bytes} = 3.9 \; \text{MB}
+  \text{LHCb, one second:} \; 30\,000\,000 \times 170 \; \text{kB} = 5 \; \text{TB}
+  \text{to fill a disk of 1 TB:} \; 1 \div 5 = 0.2 \; \text{s}
+  \text{written to storage in one second} = 10 \; \text{GB}
+  5 \; \text{TB} \div 10 \; \text{GB} = 500
 " />
 
 <div class="note-text mt-md">Bandwidth: the bytes a link or a disk takes per second.</div>
@@ -329,21 +330,22 @@ class: fill
 
 # The D⁰ Peak on a Background of Random **Pairs**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
 <img class="fig fig-fill" src="/figures/viz_p13_d0_window.svg">
 
 <div>
 
 <FormulaSteps steps="
-  \text{seen in the window: } 55\,112
-  \text{sidebands: } 14\,496 + 13\,318 = 27\,814
+  \text{seen} = 55\,112
+  \text{sidebands} = 14\,496 + 13\,318
+  = 27\,814
   N_\text{bkg} = 27\,814 \times \frac{48}{40} = 33\,377
   N_\text{sig} = 55\,112 − 33\,377 = 21\,735
-  \text{signal to background: } 21\,735 \div 33\,377 = 0.65
+  \frac{N_\text{sig}}{N_\text{bkg}} = 0.65
 " />
 
-<div class="note-text mt-md">Error bar: √n of the count in the bin.</div>
+<div class="note-text mt-md">Error bar: √n of the count in the bin. Signal to background: N<sub>sig</sub> ÷ N<sub>bkg</sub>.</div>
 
 </div>
 
@@ -406,17 +408,16 @@ hideInToc: true
 # Efficiency: the Share of the D⁰ That Is **Kept**
 
 <FormulaSteps steps="
-  \text{of all D}^0\text{, the share that passed}
   \text{efficiency} = \frac{\text{kept D}^0}{\text{all D}^0}
   = \frac{2423}{21\,735} = 0.111 = 11.1\%
-  \text{lost: } 19\,312 \div 21\,735 = 88.9\%
-  \text{the cut demo at 6000: } 11.1\%
+  \text{lost} = \frac{19\,312}{21\,735} = 88.9\%
+  \text{the cut demo at 6000} = 11.1\%
 " />
 
 <div class="note-text mt-md">Efficiency, also called sensitivity or recall.</div>
 
 <!--
-**Say:** the D⁰ row of the four counts: 2423 kept of 21 735. The demo showed the same 11.1%.
+**Say:** of all the D⁰, the share that passed: the D⁰ row of the four counts, 2423 of 21 735. The demo showed the same 11.1%.
 (~2 min)
 -->
 
@@ -431,7 +432,7 @@ hideInToc: true
   = \frac{574}{33\,377} = 1.7\%
   \text{purity} = \frac{\text{kept D}^0}{\text{all kept}}
   = \frac{2423}{2997} = 81\%
-  \text{before the cut: } 21\,735 \div 55\,112 = 39\%
+  \text{purity before the cut} = \frac{21\,735}{55\,112} = 39\%
 " />
 
 <div class="note-text mt-md">In a detector the false-alarm rate is called the fake rate.</div>
@@ -454,14 +455,14 @@ hideInToc: true
 <div>
 
 <FormulaSteps steps="
-  \text{the share inherits the count's } \pm
   \frac{n}{N} \pm \frac{\sqrt{n}}{N}
   \frac{3649}{91\,583} = 0.03984
-  \sqrt{3649} = 60.4 , \quad \frac{60.4}{91\,583} = 0.00066
-  \text{kept share: } 3.984 \pm 0.066\%
+  \sqrt{3649} = 60.4
+  \frac{60.4}{91\,583} = 0.00066
+  3.984 \pm 0.066\%
 " />
 
-<div class="note-text mt-md">n: the rows that pass. N: all rows. A count n has the ± √n: 3649 ± 60.</div>
+<div class="note-text mt-md">n: the rows that pass, N: all rows. The share inherits the ± √n of the count.</div>
 
 </div>
 
@@ -480,14 +481,15 @@ hideInToc: true
 # The ± of the Yield After the **Cut**
 
 <FormulaSteps steps="
-  \text{seen: } 2997 \pm \sqrt{2997} = 2997 \pm 54.7
-  \text{sidebands: } 478 \pm \sqrt{478} = 478 \pm 21.9
-  478 \times \frac{48}{40} = 573.6 , \quad 21.9 \times \frac{48}{40} = 26.2
+  \text{seen} = 2997 \pm \sqrt{2997} = 2997 \pm 54.7
+  \text{sidebands} = 478 \pm \sqrt{478} = 478 \pm 21.9
+  N_\text{bkg} = (478 \pm 21.9) \times \frac{48}{40} = 573.6 \pm 26.2
   \sqrt{54.7^2 + 26.2^2} = 60.7
-  N_\text{sig} = 2423 \pm 61 , \quad 61 \div 2423 = 2.5\%
+  N_\text{sig} = 2423 \pm 61
+  61 \div 2423 = 2.5\%
 " />
 
-<div class="note-text mt-md">A factor scales the ± with the value; independent uncertainties add in squares. Without the cut: 21 735 ± 308, 1.4%.</div>
+<div class="note-text mt-md">A factor scales the ±; independent ± add in squares. Without the cut: 21 735 ± 308, 1.4%.</div>
 
 <!--
 **Say:** the yield is a count minus an expected count, and both were counted. The expected 574 comes from 478 candidates, so it carries their ±, scaled by the same 48 ÷ 40.
@@ -503,11 +505,11 @@ hideInToc: true
 # The Significance z of the D⁰ **Peak**
 
 <FormulaSteps steps="
-  \text{no D}^0\text{ in the window: } 574 \pm \sqrt{574} = 574 \pm 24.0
-  \text{the 574 itself, from the sidebands: } \pm 26.2
+  \text{scatter of the random pairs} = \sqrt{574} = 24.0
+  \text{± of the expected 574} = 26.2
   \sqrt{24.0^2 + 26.2^2} = 35.5
   z = \frac{N_\text{sig}}{35.5} = \frac{2423}{35.5} = 68
-  \text{without the cut: } z = \frac{21\,735}{271} = 80
+  \text{without the cut:} \; z = \frac{21\,735}{271} = 80
 " />
 
 <div class="note-text mt-md">z: the yield counted in the scatter of a window that holds no D⁰.</div>
@@ -675,7 +677,7 @@ hideInToc: true
 <FormulaSteps steps="
   32 \to 16 \to 8 \to 4 \to 2 \to 1
   \text{rounds} = \log_2 N \text{, rounded up}
-  \log_2 32 = 5 \text{, because } 2^5 = 32
+  \log_2 32 = 5 \quad \text{because} \; 2^5 = 32
 " />
 
 <div class="card card-primary pad-compact table-compact mt-md">
@@ -841,8 +843,7 @@ hideInToc: true
 <img class="fig mt-sm" src="/figures/viz_p13_amdahl_bar_12.svg">
 
 <FormulaSteps class="mt-md" steps="
-  95 \text{ s} \div 12 = 7.92 \text{ s}
-  5 \text{ s} + 7.92 \text{ s} = 12.92 \text{ s}
+  5 \; \text{s} + \frac{95 \; \text{s}}{12} = 12.92 \; \text{s}
   \text{speed-up} = \frac{\text{time on one core}}{\text{time on 12 cores}}
   = \frac{100}{12.92} = 7.74
 " />
@@ -885,18 +886,17 @@ hideInToc: true
 # Amdahl's **Law**
 
 <FormulaSteps steps="
-  f = \frac{95}{100} = 0.95
-  1 − f = 0.05
-  (1 − f) + \frac{f}{\text{cores}}
-  \text{speed-up} = \frac{1}{(1 − f) + \frac{f}{\text{cores}}}
-  = \frac{1}{0.05 + \frac{0.95}{12}} = \frac{1}{0.1292} = 7.74
-  \text{ever more cores: } \frac{1}{1 − f} = 20
+  f = \frac{95}{100} = 0.95 , \quad 1 − f = 0.05
+  \text{share of the one-core time} = (1 − f) + f \div \text{cores}
+  \text{speed-up} = \frac{1}{(1 − f) + f \div \text{cores}}
+  = \frac{1}{0.05 + 0.95 \div 12} = \frac{1}{0.1292} = 7.74
+  \text{ever more cores:} \; \frac{1}{1 − f} = 20
 " />
 
 <div class="note-text mt-md">f: the share of the work that splits, read "f". Gene Amdahl, 1967.</div>
 
 <!--
-**Say:** line by line: f, the share that splits; 1 − f, the share that does not; the run on several cores as a share of the one-core time; the speed-up is one over it; the round run's numbers through it; and with ever more cores the second term vanishes.
+**Say:** line by line: f, the share that splits, and 1 − f, the share that does not; the run on several cores as a share of the one-core time; the speed-up is one over it; the round run's numbers through it; and with ever more cores the second term vanishes.
 (~3 min)
 -->
 
@@ -907,15 +907,15 @@ hideInToc: true
 # f of the Sum of PT, from One and Two **Processes**
 
 <FormulaSteps steps="
-  \text{1000 passes: one process } 633 \text{ ms, two } 330 \text{ ms}
-  \text{two processes remove half of the part that splits}
-  633 − 330 = 303 \text{ ms}, \quad 2 \times 303 = 606 \text{ ms}
-  \text{the rest: } 633 − 606 = 27 \text{ ms}
+  \text{1 process} = 633 \; \text{ms}, \quad \text{2 processes} = 330 \; \text{ms}
+  \text{half of the part that splits} = 633 − 330 = 303 \; \text{ms}
+  \text{the part that splits} = 2 \times 303 = 606 \; \text{ms}
+  \text{the rest} = 633 − 606 = 27 \; \text{ms}
   f = \frac{606}{633} = 0.957
-  \text{12 cores: } \frac{1}{0.043 + \frac{0.957}{12}} = 8.15 , \quad \text{ever more: } \frac{1}{0.043} = 23.3
+  \text{12 cores:} \; \frac{1}{0.043 + 0.957 \div 12} = 8.15 , \quad \text{at most} \; \frac{1}{0.043} = 23.3
 " />
 
-<div class="note-text mt-md">Timed on a Ryzen 7 9800X3D with 16 logical cores, 22 December 2026.</div>
+<div class="note-text mt-md">The sum repeated 1000 times, on a Ryzen 7 9800X3D with 16 logical cores, 22 December 2026.</div>
 
 <!--
 **Say:** the law on this deck's own sum and this machine's own times: f is measured, not chosen. The same program ran twice, once with one process and once with two; both times include starting the processes. The 27 ms are that overhead and the parts that run one after another.
@@ -1006,9 +1006,9 @@ hideInToc: true
 # Time to Move a File: Size ÷ **Bandwidth**
 
 <FormulaSteps steps="
-  100 \text{ Mbit/s} \div 8 = 12.5 \text{ MB/s}
+  100 \; \text{Mbit/s} \div 8 = 12.5 \; \text{MB/s}
   \text{time} = \frac{\text{size}}{\text{bandwidth}}
-  = \frac{3.9 \text{ MB}}{12.5 \text{ MB/s}} = 0.31 \text{ s}
+  = \frac{3.9 \; \text{MB}}{12.5 \; \text{MB/s}} = 0.31 \; \text{s}
 " />
 
 <div class="note-text mt-md">A link of 100 Mbit/s: 8 bits to the byte.</div>
@@ -1046,8 +1046,9 @@ hideInToc: true
 
 <FormulaSteps steps="
   \text{time} = \frac{\text{distance}}{\text{speed}}
-  = \frac{1645 \text{ km}}{200\,000 \text{ km/s}} = 8.23 \text{ ms}
-  \text{there and back: } 16.5 \text{ ms}
+  = \frac{1645 \; \text{km}}{200\,000 \; \text{km/s}}
+  = 8.23 \; \text{ms}
+  2 \times 8.23 = 16.5 \; \text{ms}
 " />
 
 <div class="note-text mt-md">Round trip: a request there and its answer back. Light in glass fibre: about 200 000 km/s.</div>
@@ -1079,7 +1080,7 @@ class: live
 
 ```text
 $ ping -c 4 cern.ch
-64 bytes from 188.184.77.250: icmp_seq=0 time=41.9 ms
+64 bytes from ...: icmp_seq=0 time=41.9 ms
 round-trip min/avg/max = 41.9/42.0/42.1 ms
 ```
 
@@ -1091,8 +1092,8 @@ round-trip min/avg/max = 41.9/42.0/42.1 ms
 
 ```text
 $ ping cern.ch
-Reply from 188.184.77.250: bytes=32 time=42ms
-Minimum = 42ms, Maximum = 42ms, Average = 42ms
+Reply from ...: bytes=32 time=42ms
+Minimum = 42ms, ... Average = 42ms
 ```
 
 </div>
@@ -1189,12 +1190,12 @@ hideInToc: true
 # Amdahl's Law on 1.4 Million **Cores**
 
 <FormulaSteps steps="
-  \text{one job, } f = 0.95 \text{: } \frac{1}{0.05 + \frac{0.95}{1\,400\,000}} = 20.0
-  \text{half the cores' worth: } 1 − f = \frac{1}{1\,400\,000} = 0.000\,000\,7
-  \text{jobs: } \frac{2\,000\,000 \text{ a day}}{86\,400 \text{ s}} = 23 \text{ finished a second}
+  \text{one job:} \; \frac{1}{0.05 + 0.95 \div 1\,400\,000} = 20.0
+  \text{700 000 times faster needs} \; 1 − f = \frac{1}{1\,400\,000} = 0.000\,000\,7
+  \text{jobs:} \; \frac{2\,000\,000 \; \text{a day}}{86\,400 \; \text{s}} = 23 \; \text{finished a second}
 " />
 
-<div class="note-text mt-md">The law bounds one job. Jobs that need nothing from each other share the day's work.</div>
+<div class="note-text mt-md">With f = 0.95 the law bounds one job. Jobs that need nothing from each other share the day's work.</div>
 
 <!--
 **Say:** one run with 5% that does not split ends 20 times sooner on the whole grid, as on 16 384 cores. To be 700 000 times faster, the part that does not split must be as small as f ÷ cores: 0.7 s of a run of a million seconds.
