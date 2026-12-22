@@ -464,12 +464,13 @@ def penguins():
     put("bills_var", ss(b) / (len(b) - 1), "mm²", "divided by N - 1", brief=29.81, digits=2)
     put("bills_sd", sd(b), "mm", "s", brief=5.46, digits=2)
 
-    # ---- slide 26: 100 000 draws
+    # ---- slide 22: 100 000 draws
     # the demo's generator and order (FourDraws.vue): mulberry32(8); draw j takes four uniforms,
     # each the bill at index floor(u x 342) of the list in file order
     FD = {"size": 4, "seed": 8, "batches": [1000, 100_000]}
     g = Mulberry32(FD["seed"])
     t4 = t3 = 0.0
+    own = col = gap = 0.0      # the squares from the draw's own mean, from the column's, and the difference
     R = FD["batches"][-1]
     fd_first, fd_after = [], {}
     for j in range(1, R + 1):
@@ -477,15 +478,19 @@ def penguins():
         q = ss(d)
         t4 += q / 4
         t3 += q / 3
+        c = sum((x - mb) ** 2 for x in d)
+        own, col, gap = own + q, col + c, gap + FD["size"] * (mean(d) - mb) ** 2
         if j <= 2:
             fd_first.append({"draw": j, "values": d, "mean": mean(d), "ss": q, "over_4": q / 4, "over_3": q / 3,
+                             "ss_from_column_mean": c, "four_gaps_of_the_means": FD["size"] * (mean(d) - mb) ** 2,
                              "mean_over_4_so_far": t4 / j, "mean_over_3_so_far": t3 / j})
         if j in FD["batches"]:
             fd_after[str(j)] = [t4 / j, t3 / j]
     how = ("mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the "
            "list in file order (with replacement); mean of SS/4 and of SS/3 over the draws")
     put("fourdraws_seeded", {"first": fd_first, "after": fd_after}, "mm, mm²",
-        "slide 26's demo: the first two draws (values, their mean, sum of squares, / 4, / 3, the means so far) and the "
+        "slide 22's demo: the first two draws (values, their mean, sum of squares, / 4, / 3, the "
+        "sum of squares from the column's mean, the means so far) and the "
         "means of SS/4 and SS/3 after 1000 and after 100 000 draws; " + how,
         brief={"draw 1": [34.5, 45.7, 37.8, 51.3], "draw 2": [45.2, 48.7, 46.1, 36.7], "after 1000": [22.1, 29.5],
                "after 100000": [22.3, 29.7]}, **FD)
@@ -497,6 +502,12 @@ def penguins():
     put("draws_mean_ss_over_3", t3 / R, "mm²", how, brief=29.7, digits=1)
     put("draws_ratio_over4_to_pop", (t4 / R) / (ss(b) / len(b)), "", "mean SS/4 over the draws / 29.72", brief=0.75, digits=2)
     put("draws_theory_ss_over_4", 0.75 * ss(b) / len(b), "mm²", "(N-1)/N = 3/4 of 29.72, what the draws approach", digits=2)
+
+    put("draws_mean_sums", [col / R, own / R, gap / R], "mm²", "mean over the draws of the sum of squares from the column's "
+        "mean, of the sum from the draw's own mean, and of 4 x (own mean - column's mean) squared; the first is the sum of "
+        "the other two in every draw; " + how, digits=2)
+    if abs(col - own - gap) > 1e-6 * col:
+        raise SystemExit("the two sums of squares do not differ by 4 x (mean - mean)²")
 
     # ---- slide 27
     bh = hist(b, 32, 2, 14)
@@ -599,7 +610,7 @@ def penguins():
     N["na_filled_species_mean"]["agrees"] = fmtd(mean(filled), 2) == "43.92" and sd(filled) < sd(b)
     N["na_filled_species_mean"]["species_of_rows"] = [sp[3], sp[271]]
 
-    # ---- slides 35-44: counts
+    # ---- slides 35-46: counts
     put("p_adelie", sc["Adelie"] / 344, "", "152 / 344", brief=0.44, digits=2)
     put("p_not_adelie", [344 - sc["Adelie"], 1 - sc["Adelie"] / 344], "birds, share", "344 - 152; 1 - 0.44",
         brief=[192, 0.56])
@@ -644,6 +655,25 @@ def penguins():
     put("p_gentoo_and_biscoe", tab[("Gentoo", "Biscoe")] / 344, "", "124 / 344", brief=0.36, digits=2)
     put("mcq4_p_chinstrap_given_dream", 68 / 124, "", "68 / 124", brief=0.55, digits=2)
 
+    # slide 37: one bird drawn at random, again and again, with the generator and the seed of the demos;
+    # draw j is the row at index floor(u x 344) of the table in file order
+    OB = {"seed": 8, "at": [10, 100, 1000]}
+    g = Mulberry32(OB["seed"])
+    drawn = [sp[int(g() * len(rows))] for _ in range(OB["at"][-1])]
+    hits = [sum(x == "Adelie" for x in drawn[:k]) for k in OB["at"]]
+    P["one_bird"] = {**OB, "order": species, "letters": "ACG", "draws": "".join(x[0] for x in drawn), "adelie": hits}
+    put("one_bird_adelie", hits, "birds", "Adelie among the first 10, 100, 1000 birds drawn one at a time from the 344 rows, "
+        "with replacement; mulberry32(8), the row at index floor(u x 344)", **OB)
+    put("one_bird_share", [h / k for h, k in zip(hits, OB["at"])], "", "the same / 10, / 100, / 1000; the table: 152 / 344 = 0.442",
+        digits=3)
+
+    # slide 42: the product rule on one cell; slide 46: its two checks
+    a_, b_, c_ = tab[("Adelie", "Biscoe")], icount["Biscoe"], len(rows)
+    put("product_adelie_biscoe", [a_ / c_, a_ / b_, b_ / c_, (a_ / b_) * (b_ / c_)], "",
+        "44 / 344; 44 / 168; 168 / 344; the product of the last two", digits=3)
+    put("product_gentoo_biscoe", [124 / c_, 124 / b_, b_ / c_, (124 / b_) * (b_ / c_), 124 / c_ * b_ / c_], "",
+        "124 / 344; P(Gentoo | Biscoe); P(Biscoe); their product; P(Gentoo) x P(Biscoe)", digits=3)
+
     # sex x species
     known = [(sp[i], sex[i]) for i in range(len(rows)) if sex[i] != "NA"]
     put("sex_known", len(known), "birds", "rows with sex male or female", brief=333)
@@ -662,7 +692,13 @@ def penguins():
     put("p_female_times_p_adelie", (nf / len(known)) * (tot["Adelie"] / len(known)), "",
         "unrounded product; with the shown factors 0.495 x 0.438 = 0.21681", brief=0.217, digits=3)
 
-    # ---- slides 53-55: r and weighted mean
+    pf, pa, pfa = nf / len(known), tot["Adelie"] / len(known), fem["Adelie"] / tot["Adelie"]
+    put("product_female_adelie", [fem["Adelie"] / len(known), pfa, pa, pfa * pa, pf * pa], "",
+        "73 / 333; P(female | Adelie) = 73 / 146; P(Adelie) = 146 / 333; their product; P(female) x P(Adelie)", digits=3)
+    put("gentoo_females_if_independent", pf * tot["Gentoo"], "birds", "165 / 333 x 119: the Gentoo females if sex and species "
+        "were independent (58 counted)", digits=1)
+
+    # ---- slides 54-58: r and weighted mean
     pairs_mf = [(fl[i], bm[i]) for i in range(len(rows)) if fl[i] is not None]
     pairs_ld = [(bl[i], bd[i], sp[i]) for i in range(len(rows)) if bl[i] is not None]
     put("r_mass_flipper", corr([p[0] for p in pairs_mf], [p[1] for p in pairs_mf]), "", "r over 342 birds", brief=0.87, digits=2)
@@ -674,6 +710,22 @@ def penguins():
         rs.append(corr(xs, ys))
     put("r_depth_length_by_species", rs, "", "r within Adelie (151), Chinstrap (68), Gentoo (123)",
         brief=[0.39, 0.65, 0.64], digits=2)
+    def sides(pairs):
+        """Points on the same side of both means, on opposite sides, on a mean line; the two means."""
+        mx, my = mean([p[0] for p in pairs]), mean([p[1] for p in pairs])
+        t = [(p[0] - mx) * (p[1] - my) for p in pairs]
+        return [sum(x > 0 for x in t), sum(x < 0 for x in t), sum(x == 0 for x in t)], [mx, my]
+    put("sides_mass_flipper", sides(pairs_mf)[0], "birds", "slide 54: birds on the same side of both means (both columns above, "
+        "or both below), on opposite sides, on a mean line; flipper length and body mass")
+    put("sides_depth_length", sides(pairs_ld)[0], "birds", "slides 54 and 58: the same for bill length and bill depth, all 342")
+    by_ = [sides([p for p in pairs_ld if p[2] == s_]) for s_ in species]
+    put("sides_depth_length_by_species", [x[0] for x in by_], "birds", "slide 58: each species about its own two means")
+    put("sides_within_species", [sum(x[0][j] for x in by_) for j in range(3)], "birds", "slide 58: the three added")
+    put("depth_length_means", sides(pairs_ld)[1], "mm", "mean bill length and depth of the 342", digits=2)
+    put("depth_length_means_by_species", [x[1] for x in by_], "mm", "slide 58: mean bill length and depth of each species",
+        shown=[shown(x[1], 2) for x in by_])
+    put("gentoo_minus_adelie", [by_[2][1][j] - by_[0][1][j] for j in range(2)], "mm", "slide 58: Gentoo's means minus Adelie's, "
+        "length and depth", digits=1)
     P["scatter"] = {"flipper_mass": [[p[0], p[1]] for p in pairs_mf],
                     "length_depth_species": [[p[0], p[1], p[2]] for p in pairs_ld]}
     bm_sp = {s_: [bl[i] for i in range(len(rows)) if bl[i] is not None and sp[i] == s_] for s_ in species}
@@ -1314,7 +1366,7 @@ def write():
            "flipper_hist": {"start": 170, "width": 5, "counts": N["flipper_bins_counts"]["value"],
                             "by_species": {"order": ["Adelie", "Chinstrap", "Gentoo"], "counts": P["flipper_stacked"]}},
            "bill_hist": {"start": 32, "width": 2, "counts": N["bill_bins_counts"]["value"]},
-           "scatter": P["scatter"]}
+           "one_bird": P["one_bird"], "scatter": P["scatter"]}
     (OUT / "p8_penguins.json").write_text(dumps(pen), encoding="utf-8")
     (OUT / "p8_tables.json").write_text(dumps(T), encoding="utf-8")
     for f in ("p8.json", "p8_penguins.json", "p8_tables.json"):
@@ -1401,23 +1453,25 @@ EXTRA_NOTES = [
     "The brief names the data script `figures/src/p08_data.py` writing `public/data/p08_*.json`; this task's script is "
     "`figures/src/data2027/p8_08_describing_data_and_probability.py` writing `lectures/content/data2027/p8*.json`. "
     "The demo data keys follow the brief: `body_mass_g`, `species_by_island`, `mass_by_island_species`.",
-    "Slide 26: the draws use the demo's generator, mulberry32 with seed 8 (four uniforms per draw, each the bill at "
+    "Slide 22: the draws use the demo's generator, mulberry32 with seed 8 (four uniforms per draw, each the bill at "
     "index floor(u × 342) of the list in file order), so the slide's demo (FourDraws) shows these numbers: 22.280 and "
     "29.707 mm² after 100 000 draws. Until 22 Dec 2026 they came from Python's `random.Random(8)` (22.296 and 29.728); "
     "the printed 22.3, 29.7 and 0.75 are the same.",
     "Slide 10's demo (FiveChecks): the five rules are run by this script on the table with one mistake planted, once "
     "per state (`p8_tables.json`, key `five_checks`); Units and Consistency count rows, so the eight cells written "
     "−999 in rows 4 and 272 count 2.",
-    "Slide 43's demo (NaturalFrequencies): `false_alarm_rate` is written 0.004 (1 − 0.996 in binary is "
+    "Slide 44's demo (NaturalFrequencies): `false_alarm_rate` is written 0.004 (1 − 0.996 in binary is "
     "0.0040000000000000036); every count is rounded half away from zero on the number's 12 significant digits, as "
     "the kit's round() does.",
-    "Slide 45: P(female) × P(Adelie) with the shown factors 0.495 × 0.438 = 0.2168, which shows as 0.217; unrounded "
+    "Slide 46: P(female) × P(Adelie) with the shown factors 0.495 × 0.438 = 0.2168, which shows as 0.217; unrounded "
     "it is 0.2172.",
     "Slide 57's note, 'within 22 g': the rounded Adelie means 3688 and 3710 g differ by 22 g; unrounded the "
     "difference is 21.3 g.",
-    "Slide 50, TwentyLooks: 1000 seeded runs (mulberry32, seed 8) give shares 0.049, 0.487 and 0.616 at k = 1, 14, 20 "
+    "Slide 51, TwentyLooks: 1000 seeded runs (mulberry32, seed 8) give shares 0.049, 0.487 and 0.616 at k = 1, 14, 20 "
     "against 0.05, 0.51 and 0.64 computed; 'about 0.64' in the brief is 0.616 with this seed.",
     "Slide 55: the weighted sum with rounded means is 15 020.2 mm against 15 021.3; both give 43.92.",
+    "The slide numbers are those of the deck since the review of 22 December 2026 (the draws of four bills on slide 22, "
+    "one bird drawn at random on 37, the product rule on 42, the split by species on 58).",
     "Israel (For the Curious 7): the counts as printed add to the table's totals and give Morris's printed rates "
     "(91.9 and 13.6 per 100 000 for 50 and over). His 'corrected' 2 170 563 would give 13.4 per 100 000 and a total of "
     "5 671 681, not 5 634 634; so the slide should show the counts as printed and say so in its source line.",

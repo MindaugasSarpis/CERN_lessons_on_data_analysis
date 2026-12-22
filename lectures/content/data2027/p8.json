@@ -865,6 +865,50 @@
    0.0
   ]
  },
+ "depth_length_means": {
+  "how": "mean bill length and depth of the 342",
+  "shown": [
+   "43.92",
+   "17.15"
+  ],
+  "unit": "mm",
+  "value": [
+   43.9219298245614,
+   17.151169590643274
+  ]
+ },
+ "depth_length_means_by_species": {
+  "how": "slide 58: mean bill length and depth of each species",
+  "shown": [
+   [
+    "38.79",
+    "18.35"
+   ],
+   [
+    "48.83",
+    "18.42"
+   ],
+   [
+    "47.50",
+    "14.98"
+   ]
+  ],
+  "unit": "mm",
+  "value": [
+   [
+    38.79139072847682,
+    18.346357615894043
+   ],
+   [
+    48.83382352941176,
+    18.420588235294115
+   ],
+   [
+    47.50487804878049,
+    14.982113821138212
+   ]
+  ]
+ },
  "draws_mean_ss_over_3": {
   "agrees": true,
   "brief": 29.7,
@@ -880,6 +924,20 @@
   "shown": "22.3",
   "unit": "mm²",
   "value": 22.280112268750067
+ },
+ "draws_mean_sums": {
+  "how": "mean over the draws of the sum of squares from the column's mean, of the sum from the draw's own mean, and of 4 x (own mean - column's mean) squared; the first is the sum of the other two in every draw; mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws",
+  "shown": [
+   "118.86",
+   "89.12",
+   "29.74"
+  ],
+  "unit": "mm²",
+  "value": [
+   118.8631755249625,
+   89.12044907500027,
+   29.742726449957416
+  ]
  },
  "draws_ratio_over4_to_pop": {
   "agrees": true,
@@ -1646,7 +1704,7 @@
     36.7
    ]
   },
-  "how": "slide 26's demo: the first two draws (values, their mean, sum of squares, / 4, / 3, the means so far) and the means of SS/4 and SS/3 after 1000 and after 100 000 draws; mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws",
+  "how": "slide 22's demo: the first two draws (values, their mean, sum of squares, / 4, / 3, the sum of squares from the column's mean, the means so far) and the means of SS/4 and SS/3 after 1000 and after 100 000 draws; mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws",
   "seed": 8,
   "size": 4,
   "unit": "mm, mm²",
@@ -1664,12 +1722,14 @@
    "first": [
     {
      "draw": 1,
+     "four_gaps_of_the_means": 10.200739458294814,
      "mean": 42.325,
      "mean_over_3_so_far": 57.88249999999999,
      "mean_over_4_so_far": 43.411874999999995,
      "over_3": 57.88249999999999,
      "over_4": 43.411874999999995,
      "ss": 173.64749999999998,
+     "ss_from_column_mean": 183.84823945829484,
      "values": [
       34.5,
       45.7,
@@ -1679,12 +1739,14 @@
     },
     {
      "draw": 2,
+     "four_gaps_of_the_means": 0.2561780547860983,
      "mean": 44.175000000000004,
      "mean_over_3_so_far": 42.45916666666666,
      "mean_over_4_so_far": 31.844374999999996,
      "over_3": 27.03583333333333,
      "over_4": 20.276874999999997,
      "ss": 81.10749999999999,
+     "ss_from_column_mean": 81.36367805478609,
      "values": [
       45.2,
       48.7,
@@ -1694,6 +1756,24 @@
     }
    ]
   }
+ },
+ "gentoo_females_if_independent": {
+  "how": "165 / 333 x 119: the Gentoo females if sex and species were independent (58 counted)",
+  "shown": "59.0",
+  "unit": "birds",
+  "value": 58.96396396396396
+ },
+ "gentoo_minus_adelie": {
+  "how": "slide 58: Gentoo's means minus Adelie's, length and depth",
+  "shown": [
+   "8.7",
+   "-3.4"
+  ],
+  "unit": "mm",
+  "value": [
+   8.71348732030367,
+   -3.364243794755831
+  ]
  },
  "gorman_sampling": {
   "agrees": true,
@@ -2729,6 +2809,35 @@
   "unit": "",
   "value": 0.96875
  },
+ "one_bird_adelie": {
+  "at": [
+   10,
+   100,
+   1000
+  ],
+  "how": "Adelie among the first 10, 100, 1000 birds drawn one at a time from the 344 rows, with replacement; mulberry32(8), the row at index floor(u x 344)",
+  "seed": 8,
+  "unit": "birds",
+  "value": [
+   4,
+   45,
+   438
+  ]
+ },
+ "one_bird_share": {
+  "how": "the same / 10, / 100, / 1000; the table: 152 / 344 = 0.442",
+  "shown": [
+   "0.400",
+   "0.450",
+   "0.438"
+  ],
+  "unit": "",
+  "value": [
+   0.4,
+   0.45,
+   0.438
+  ]
+ },
  "p_adelie": {
   "agrees": true,
   "brief": 0.44,
@@ -2898,6 +3007,58 @@
   "how": "data rows of penguins.csv (header excluded)",
   "unit": "rows",
   "value": 344
+ },
+ "product_adelie_biscoe": {
+  "how": "44 / 344; 44 / 168; 168 / 344; the product of the last two",
+  "shown": [
+   "0.128",
+   "0.262",
+   "0.488",
+   "0.128"
+  ],
+  "unit": "",
+  "value": [
+   0.12790697674418605,
+   0.2619047619047619,
+   0.4883720930232558,
+   0.12790697674418605
+  ]
+ },
+ "product_female_adelie": {
+  "how": "73 / 333; P(female | Adelie) = 73 / 146; P(Adelie) = 146 / 333; their product; P(female) x P(Adelie)",
+  "shown": [
+   "0.219",
+   "0.500",
+   "0.438",
+   "0.219",
+   "0.217"
+  ],
+  "unit": "",
+  "value": [
+   0.21921921921921922,
+   0.5,
+   0.43843843843843844,
+   0.21921921921921922,
+   0.21724427129832535
+  ]
+ },
+ "product_gentoo_biscoe": {
+  "how": "124 / 344; P(Gentoo | Biscoe); P(Biscoe); their product; P(Gentoo) x P(Biscoe)",
+  "shown": [
+   "0.360",
+   "0.738",
+   "0.488",
+   "0.360",
+   "0.176"
+  ],
+  "unit": "",
+  "value": [
+   0.36046511627906974,
+   0.7380952380952381,
+   0.4883720930232558,
+   0.3604651162790698,
+   0.17604110329908057
+  ]
  },
  "quick11_measured_bills_dropped": {
   "agrees": true,
@@ -3583,6 +3744,54 @@
     0.0,
     0.0
    ]
+  ]
+ },
+ "sides_depth_length": {
+  "how": "slides 54 and 58: the same for bill length and bill depth, all 342",
+  "unit": "birds",
+  "value": [
+   107,
+   235,
+   0
+  ]
+ },
+ "sides_depth_length_by_species": {
+  "how": "slide 58: each species about its own two means",
+  "unit": "birds",
+  "value": [
+   [
+    93,
+    58,
+    0
+   ],
+   [
+    55,
+    13,
+    0
+   ],
+   [
+    96,
+    27,
+    0
+   ]
+  ]
+ },
+ "sides_mass_flipper": {
+  "how": "slide 54: birds on the same side of both means (both columns above, or both below), on opposite sides, on a mean line; flipper length and body mass",
+  "unit": "birds",
+  "value": [
+   297,
+   45,
+   0
+  ]
+ },
+ "sides_within_species": {
+  "how": "slide 58: the three added",
+  "unit": "birds",
+  "value": [
+   244,
+   98,
+   0
   ]
  },
  "somebody_five_heads": {

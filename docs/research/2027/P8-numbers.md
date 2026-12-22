@@ -93,11 +93,12 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `bills_ss_over_N` | 29.72 | mm² | divided by N = 342 | 29.72 | yes |
 | `bills_var` | 29.81 | mm² | divided by N - 1 | 29.81 | yes |
 | `bills_sd` | 5.46 | mm | s | 5.46 | yes |
-| `fourdraws_seeded` | {"first": [{"draw": 1, "values": [34.5, 45.7, 37.8, 51.3], "mean": 42.325, "ss": 173.64749999999998, "over_4": 43.411874999999995, "over_3": 57.88249999999999, "mean_over_4_so_far": 43.411874999999995, "mean_over_3_so_far": 57.88249999999999}, {"draw": 2, "values": [45.2, 48.7, 46.1, 36.7], "mean": 44.175000000000004, "ss": 81.10749999999999, "over_4": 20.276874999999997, "over_3": 27.035833333... | mm, mm² | slide 26's demo: the first two draws (values, their mean, sum of squares, / 4, / 3, the means so far) and the means of SS/4 and SS/3 after 1000 and after 100 000 draws; mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws | {"draw 1": [34.5, 45.7, 37.8, 51.3], "draw 2": [45.2, 48.7, 46.1, 36.7], "after 1000": [22.1, 29.5], "after 100000": [22.3, 29.7]} | yes |
+| `fourdraws_seeded` | {"first": [{"draw": 1, "values": [34.5, 45.7, 37.8, 51.3], "mean": 42.325, "ss": 173.64749999999998, "over_4": 43.411874999999995, "over_3": 57.88249999999999, "ss_from_column_mean": 183.84823945829484, "four_gaps_of_the_means": 10.200739458294814, "mean_over_4_so_far": 43.411874999999995, "mean_over_3_so_far": 57.88249999999999}, {"draw": 2, "values": [45.2, 48.7, 46.1, 36.7], "mean": 44.17500... | mm, mm² | slide 22's demo: the first two draws (values, their mean, sum of squares, / 4, / 3, the sum of squares from the column's mean, the means so far) and the means of SS/4 and SS/3 after 1000 and after 100 000 draws; mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws | {"draw 1": [34.5, 45.7, 37.8, 51.3], "draw 2": [45.2, 48.7, 46.1, 36.7], "after 1000": [22.1, 29.5], "after 100000": [22.3, 29.7]} | yes |
 | `draws_mean_ss_over_4` | 22.3 | mm² | mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws | 22.3 | yes |
 | `draws_mean_ss_over_3` | 29.7 | mm² | mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws | 29.7 | yes |
 | `draws_ratio_over4_to_pop` | 0.75 |  | mean SS/4 over the draws / 29.72 | 0.75 | yes |
 | `draws_theory_ss_over_4` | 22.29 | mm² | (N-1)/N = 3/4 of 29.72, what the draws approach | – | – |
+| `draws_mean_sums` | ["118.86", "89.12", "29.74"] | mm² | mean over the draws of the sum of squares from the column's mean, of the sum from the draw's own mean, and of 4 x (own mean - column's mean) squared; the first is the sum of the other two in every draw; mulberry32(8), the generator of the slide's demo; 100 000 times: four bills at index floor(u x 342) of the list in file order (with replacement); mean of SS/4 and of SS/3 over the draws | – | – |
 | `bill_bins_counts` | [3, 19, 40, 38, 36, 31, 37, 44, 37, 39, 11, 5, 0, 2] | bills | 342 bill lengths in 14 bins of 2 mm from 32 mm | [3, 19, 40, 38, 36, 31, 37, 44, 37, 39, 11, 5, 0, 2] | yes |
 | `bill_band_one_s` | ["38.46", "49.38"] | mm | mean - s to mean + s | [38.46, 49.38] | yes |
 | `bills_within_one_s` | [204, 0.5964912280701754] | bills, share | count within one s; / 342 | [204, 0.6] | yes |
@@ -152,6 +153,10 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `p_gentoo_times_p_biscoe` | 0.18 |  | 0.36 x 0.49 (unrounded) | 0.18 | yes |
 | `p_gentoo_and_biscoe` | 0.36 |  | 124 / 344 | 0.36 | yes |
 | `mcq4_p_chinstrap_given_dream` | 0.55 |  | 68 / 124 | 0.55 | yes |
+| `one_bird_adelie` | [4, 45, 438] | birds | Adelie among the first 10, 100, 1000 birds drawn one at a time from the 344 rows, with replacement; mulberry32(8), the row at index floor(u x 344) | – | – |
+| `one_bird_share` | ["0.400", "0.450", "0.438"] |  | the same / 10, / 100, / 1000; the table: 152 / 344 = 0.442 | – | – |
+| `product_adelie_biscoe` | ["0.128", "0.262", "0.488", "0.128"] |  | 44 / 344; 44 / 168; 168 / 344; the product of the last two | – | – |
+| `product_gentoo_biscoe` | ["0.360", "0.738", "0.488", "0.360", "0.176"] |  | 124 / 344; P(Gentoo \| Biscoe); P(Biscoe); their product; P(Gentoo) x P(Biscoe) | – | – |
 | `sex_known` | 333 | birds | rows with sex male or female | 333 | yes |
 | `female_by_species` | [73, 34, 58] | birds | females per species | [73, 34, 58] | yes |
 | `sexed_by_species` | [146, 68, 119] | birds | sexed birds per species | [146, 68, 119] | yes |
@@ -161,9 +166,18 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 | `p_female` | 0.495 |  | 165 / 333 | 0.495 | yes |
 | `p_adelie_sexed` | 0.438 |  | 146 / 333 | 0.438 | yes |
 | `p_female_times_p_adelie` | 0.217 |  | unrounded product; with the shown factors 0.495 x 0.438 = 0.21681 | 0.217 | yes |
+| `product_female_adelie` | ["0.219", "0.500", "0.438", "0.219", "0.217"] |  | 73 / 333; P(female \| Adelie) = 73 / 146; P(Adelie) = 146 / 333; their product; P(female) x P(Adelie) | – | – |
+| `gentoo_females_if_independent` | 59.0 | birds | 165 / 333 x 119: the Gentoo females if sex and species were independent (58 counted) | – | – |
 | `r_mass_flipper` | 0.87 |  | r over 342 birds | 0.87 | yes |
 | `r_depth_length` | -0.24 |  | r over 342 birds | -0.24 | yes |
 | `r_depth_length_by_species` | ["0.39", "0.65", "0.64"] |  | r within Adelie (151), Chinstrap (68), Gentoo (123) | [0.39, 0.65, 0.64] | yes |
+| `sides_mass_flipper` | [297, 45, 0] | birds | slide 54: birds on the same side of both means (both columns above, or both below), on opposite sides, on a mean line; flipper length and body mass | – | – |
+| `sides_depth_length` | [107, 235, 0] | birds | slides 54 and 58: the same for bill length and bill depth, all 342 | – | – |
+| `sides_depth_length_by_species` | [[93, 58, 0], [55, 13, 0], [96, 27, 0]] | birds | slide 58: each species about its own two means | – | – |
+| `sides_within_species` | [244, 98, 0] | birds | slide 58: the three added | – | – |
+| `depth_length_means` | ["43.92", "17.15"] | mm | mean bill length and depth of the 342 | – | – |
+| `depth_length_means_by_species` | [["38.79", "18.35"], ["48.83", "18.42"], ["47.50", "14.98"]] | mm | slide 58: mean bill length and depth of each species | – | – |
+| `gentoo_minus_adelie` | ["8.7", "-3.4"] | mm | slide 58: Gentoo's means minus Adelie's, length and depth | – | – |
 | `bill_mean_by_species` | ["38.79", "48.83", "47.50"] | mm | mean bill length per species | [38.79, 48.83, 47.5] | yes |
 | `bill_plain_mean_of_three` | 45.04 | mm | (38.79 + 48.83 + 47.50) / 3 with the rounded means | 45.04 | yes |
 | `bill_weighted_sum_rounded` | 15020.2 | mm | 151 x 38.79 + 68 x 48.83 + 123 x 47.50 | 15020.2 | yes |
@@ -310,13 +324,14 @@ Cache: `~/claude_sessions/data-cache/course2027/p8/` (outside the repository).
 ## Notes
 
 - The brief names the data script `figures/src/p08_data.py` writing `public/data/p08_*.json`; this task's script is `figures/src/data2027/p8_08_describing_data_and_probability.py` writing `lectures/content/data2027/p8*.json`. The demo data keys follow the brief: `body_mass_g`, `species_by_island`, `mass_by_island_species`.
-- Slide 26: the draws use the demo's generator, mulberry32 with seed 8 (four uniforms per draw, each the bill at index floor(u × 342) of the list in file order), so the slide's demo (FourDraws) shows these numbers: 22.280 and 29.707 mm² after 100 000 draws. Until 22 Dec 2026 they came from Python's `random.Random(8)` (22.296 and 29.728); the printed 22.3, 29.7 and 0.75 are the same.
+- Slide 22: the draws use the demo's generator, mulberry32 with seed 8 (four uniforms per draw, each the bill at index floor(u × 342) of the list in file order), so the slide's demo (FourDraws) shows these numbers: 22.280 and 29.707 mm² after 100 000 draws. Until 22 Dec 2026 they came from Python's `random.Random(8)` (22.296 and 29.728); the printed 22.3, 29.7 and 0.75 are the same.
 - Slide 10's demo (FiveChecks): the five rules are run by this script on the table with one mistake planted, once per state (`p8_tables.json`, key `five_checks`); Units and Consistency count rows, so the eight cells written −999 in rows 4 and 272 count 2.
-- Slide 43's demo (NaturalFrequencies): `false_alarm_rate` is written 0.004 (1 − 0.996 in binary is 0.0040000000000000036); every count is rounded half away from zero on the number's 12 significant digits, as the kit's round() does.
-- Slide 45: P(female) × P(Adelie) with the shown factors 0.495 × 0.438 = 0.2168, which shows as 0.217; unrounded it is 0.2172.
+- Slide 44's demo (NaturalFrequencies): `false_alarm_rate` is written 0.004 (1 − 0.996 in binary is 0.0040000000000000036); every count is rounded half away from zero on the number's 12 significant digits, as the kit's round() does.
+- Slide 46: P(female) × P(Adelie) with the shown factors 0.495 × 0.438 = 0.2168, which shows as 0.217; unrounded it is 0.2172.
 - Slide 57's note, 'within 22 g': the rounded Adelie means 3688 and 3710 g differ by 22 g; unrounded the difference is 21.3 g.
-- Slide 50, TwentyLooks: 1000 seeded runs (mulberry32, seed 8) give shares 0.049, 0.487 and 0.616 at k = 1, 14, 20 against 0.05, 0.51 and 0.64 computed; 'about 0.64' in the brief is 0.616 with this seed.
+- Slide 51, TwentyLooks: 1000 seeded runs (mulberry32, seed 8) give shares 0.049, 0.487 and 0.616 at k = 1, 14, 20 against 0.05, 0.51 and 0.64 computed; 'about 0.64' in the brief is 0.616 with this seed.
 - Slide 55: the weighted sum with rounded means is 15 020.2 mm against 15 021.3; both give 43.92.
+- The slide numbers are those of the deck since the review of 22 December 2026 (the draws of four bills on slide 22, one bird drawn at random on 37, the product rule on 42, the split by species on 58).
 - Israel (For the Curious 7): the counts as printed add to the table's totals and give Morris's printed rates (91.9 and 13.6 per 100 000 for 50 and over). His 'corrected' 2 170 563 would give 13.4 per 100 000 and a total of 5 671 681, not 5 634 634; so the slide should show the counts as printed and say so in its source line.
 - Berkeley: Rdatasets' copy of R's documentation gives the pages as 398–403; Crossref gives 398–404 (the brief's).
 - Rapid test: the 53.0% sensitivity is the subgroup 'testing widely available to anyone on presentation'; the review's overall average is 55.0% (specificity 99.5%). The review itself gives PPV 40% at 0.5% prevalence for this subgroup.

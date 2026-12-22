@@ -9,6 +9,18 @@ only: this file changes no deck, page, component or script. Written from
 design; its section numbers are cited as "design 6.1") and
 `docs/style-guide.md`.
 
+**Changed in the deck on 22 Dec 2026** (the course review,
+`2026-12-22-course-2027-review.md`, items 7.4 and 8.1 to 8.5, error 23; the
+slide numbers in this brief are the old ones): the draws of four bills stand
+right after the variance (slide 22); slide 37 is new, one bird drawn at
+random 10, 100 and 1000 times (4, 45 and 438 Adelie, seed 8); the quick
+check on Gentoo and Biscoe gave way to the product rule, slide 42; slide 43
+counts the purity too; slide 46 derives P(A) × P(B) from the product rule,
+and the coin's four outcomes moved to slide 48; the two panels of *r* show
+the sides of the two means (297 and 45; 107 and 235); the islands demo names
+the confounder, and Simpson's paradox comes after it, slide 58, with the
+count per species (244 and 98). 76 slides, 123 min.
+
 Marks on numbers: **(c)** = computed on 17 Dec 2026 from the file downloaded
 that day (plain Python, the scripts are not kept; the week's data script must
 print each number again); *verify* = from a published value, the 2026 deck or

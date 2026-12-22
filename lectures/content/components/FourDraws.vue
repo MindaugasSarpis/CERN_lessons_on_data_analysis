@@ -2,7 +2,8 @@
   FourDraws — a few values drawn at random from a column, again and again:
   the sum of their squared deviations from their own mean, divided by their
   number and by one less, averaged over the draws and set against the
-  column's own mean square.
+  column's own mean square. The last draw's squares taken from the column's
+  mean stand under those from its own mean, which are always the smaller.
 
     <FourDraws src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm"
                x-label="bill length (mm)" count-label="bills" :size="4" :seed="8"
@@ -37,7 +38,8 @@
   Numbers checked (data2027/p8_penguins.json, keys bill_length_mm and
   bill_hist; p8.json fourdraws_seeded, draws_*, bills_*; seed 8)
     the column    342 bills, mean 43.92 mm, Σ ÷ 342 = 29.72 mm²
-    draw 1        34.5, 45.7, 37.8, 51.3 mm; mean 42.3 mm; Σ = 173.6 mm²; ÷ 4 = 43.4, ÷ 3 = 57.9
+    draw 1        34.5, 45.7, 37.8, 51.3 mm; mean 42.3 mm; Σ = 173.6 mm²; ÷ 4 = 43.4, ÷ 3 = 57.9;
+                  the same four from 43.92 mm: 183.8 mm²
     draw 2        45.2, 48.7, 46.1, 36.7 mm; mean 44.2 mm; 81.1 mm²; 20.3 and 27.0;
                   means over the two draws 31.8 and 42.5
     1000 draws    22.1 and 29.5 mm² · 100 000 draws: 22.3 and 29.7 mm² (22.280, 29.707)
@@ -88,6 +90,7 @@ const sim = computed(() => {
   if (!list.length || n < 1) return null
   const next = mulberry32(props.seed)
   const k = props.size
+  const m = mean(list)
   let a = 0
   let b = 0
   let last = null
@@ -97,7 +100,7 @@ const sim = computed(() => {
     const q = sumSquares(d)
     a += q / k
     b += q / (k - 1)
-    if (j === n - 1) last = { values: d, mean: mean(d), ss: q, overN: q / k, overN1: q / (k - 1) }
+    if (j === n - 1) last = { values: d, mean: mean(d), ss: q, ssColumn: d.reduce((t, v) => t + (v - m) ** 2, 0), overN: q / k, overN1: q / (k - 1) }
   }
   return { last, meanOverN: a / n, meanOverN1: b / n }
 })
@@ -114,6 +117,7 @@ const readout = computed(() => {
   out.push({ wide: s.last.values.map(one).join(', ') })
   out.push({ label: 'their mean *x̄*', value: one(s.last.mean), unit: props.unit })
   out.push({ label: 'Σ (*x_i* − *x̄*)²', value: one(s.last.ss), unit: u2.value })
+  out.push({ label: `Σ (*x_i* − ${two(c.mean)})²`, value: one(s.last.ssColumn), unit: u2.value, tone: 'dim' })
   out.push({ label: `÷ ${props.size}`, value: one(s.last.overN), unit: u2.value })
   out.push({ label: `÷ ${props.size - 1}`, value: one(s.last.overN1), unit: u2.value })
   out.push({ wide: `mean over ${state.n > 1 ? `the ${fmt(state.n)} draws` : 'one draw'}`, tone: 'dim' })

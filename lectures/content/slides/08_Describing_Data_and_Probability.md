@@ -411,9 +411,27 @@ The variance: the squared deviations added and divided by N − 1. Not by N: $\b
 </div>
 
 <!--
-**Say:** the four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it. The check with numbers comes once the whole column is done.
-**If asked:** the reason in three lines is in For the Curious.
+**Say:** the four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it.
+**If asked:** the reason, with the numbers of a draw, is in For the Curious.
 (~2.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# The Variance of Four Bills, Drawn 100 000 **Times**
+
+<div class="note-text">Four values lie closer to their own mean than to the mean of all 342: divided by 4, the result is a quarter too small.</div>
+
+<FourDraws src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm" x-label="bill length (mm)" count-label="bills" :size="4" :seed="8" :batches="[1000, 100000]" instruction="Draw four bills, then many: compare ÷ 4 with ÷ 3." class="fig-fill mt-sm" />
+
+<!--
+**Do:** the opening state: all 342 bills, their mean 43.92 mm, the mean of their 342 squares from it Σ ÷ 342 = 29.72 mm²; no draw. Press "draw four": 34.5, 45.7, 37.8, 51.3 mm, their mean 42.3 mm, Σ = 173.6 mm²; from 43.92 mm, the mean of all 342, the same four give 183.8 mm²; ÷ 4 = 43.4, ÷ 3 = 57.9. Again: 45.2, 48.7, 46.1, 36.7 mm; 20.3 and 27.0; the means over two draws 31.8 and 42.5. Press "1000 draws": 22.1 and 29.5 mm². Press "100 000 draws": 22.3 and 29.7 mm².
+**Say:** four bills should tell the spread of the column they come from. Four are drawn at random from the 342, a bill can be drawn twice; the draws are seeded, so these numbers repeat. One draw lands far from 29.72 on either side. Here the 342 bills are everything there is to draw from, so their own spread is the plain mean of the squares, 29.72 mm². Divided by 3 the four-bill variance agrees with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it.
+**If asked:** For the Curious splits 183.8 into 173.6 and 10.2.
+(~3 min)
 -->
 
 ---
@@ -529,24 +547,6 @@ hideInToc: true
 **Say:** for four values the divisor changes the first digit, for 342 the third.
 **Ask:** why is s larger for 342 birds than for four? The four are Adelie of one island; the 342 are three species.
 (~1.5 min)
--->
-
----
-hideInToc: true
-class: demo
----
-
-# The Variance of Four Bills, Drawn 100 000 **Times**
-
-<div class="note-text">Four values lie closer to their own mean than to the column's: divided by 4, the result is a quarter too small.</div>
-
-<FourDraws src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm" x-label="bill length (mm)" count-label="bills" :size="4" :seed="8" :batches="[1000, 100000]" instruction="Draw four bills, then many: compare ÷ 4 with ÷ 3." class="fig-fill mt-sm" />
-
-<!--
-**Do:** the opening state: all 342 bills, Σ ÷ 342 = 29.72 mm²; no draw. Press "draw four": 34.5, 45.7, 37.8, 51.3 mm, their mean 42.3 mm, Σ = 173.6 mm²; ÷ 4 = 43.4, ÷ 3 = 57.9. Again: 45.2, 48.7, 46.1, 36.7 mm; 20.3 and 27.0; the means over two draws 31.8 and 42.5. Press "1000 draws": 22.1 and 29.5 mm². Press "100 000 draws": 22.3 and 29.7 mm².
-**Say:** four bills are drawn at random from the 342, a bill can be drawn twice; the draws are seeded, so these numbers repeat. One draw lands far from 29.72 on either side. Here the 342 bills are everything there is to draw from, so their own spread is the plain mean of the squares, 29.72 mm². Divided by 3 the four-bill variance agrees with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it.
-**If asked:** For the Curious has the reason in three lines.
-(~3 min)
 -->
 
 ---
@@ -754,6 +754,29 @@ P(A), read "P of A". A is a statement that is true or false for each row.
 
 ---
 hideInToc: true
+class: fill
+clicks: 2
+---
+
+# One Bird Drawn at Random: Adelie in 0.44 of the **Draws**
+
+<img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_one_bird_1.svg">
+<img v-else-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p08_one_bird_2.svg">
+<img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_one_bird_3.svg">
+
+<div class="note-text mt-sm">At random: each of the 344 birds has the same chance at every draw. The share of Adelie approaches P(Adelie).</div>
+
+<!--
+**Say:** one bird is drawn, written down and put back; A Adelie, C Chinstrap, G Gentoo. The line is the share of Adelie among the birds drawn so far. The first ten: 4 Adelie, 0.40.
+**Ask:** where will the line be after 100 draws?
+**Do:** click: 45 of 100, 0.45. Click: 438 of 1000, 0.438; the table has 152 ÷ 344 = 0.442.
+**Say:** so a share of rows is also the chance for one row drawn at random. A coin is a table of two rows, heads and tails, drawn from again and again.
+**If asked:** the draws are seeded, so they repeat.
+(~2 min)
+-->
+
+---
+hideInToc: true
 ---
 
 # Two Columns Counted Together: Species and **Island**
@@ -865,24 +888,36 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Gentoo and Biscoe: Two Conditional **Probabilities**
+# The Adelie on Biscoe as a Product: **P(A | B) × P(B)**
 
-<QuickCheck>
-<template #task>
+<div class="grid-side gap-md mt-md">
 
-From the species and island table: P(Gentoo | Biscoe) and P(Biscoe | Gentoo).
+<FormulaSteps steps="
+  P(\text{Adelie and Biscoe}) = \frac{44}{344} = 0.128
+  = \frac{44}{168} \times \frac{168}{344}
+  = 0.262 \times 0.488 = 0.128
+  P(A \; \text{and} \; B) = P(A | B) \times P(B)
+" />
 
-</template>
-<template #answer>
+<div class="card card-primary pad-compact table-compact">
 
-124 ÷ 168 = 0.74; 124 ÷ 124 = 1.
+| | Biscoe | all |
+|--|--|--|
+| Adelie | **44** | 152 |
+| Chinstrap | 0 | 68 |
+| Gentoo | 124 | 124 |
+| all | **168** | **344** |
 
-</template>
-</QuickCheck>
+</div>
+
+</div>
+
+<div class="note-text mt-md">The product rule. The 168 cancel, so it holds for any two statements about the rows.</div>
 
 <!--
-**Say:** every Gentoo lives on Biscoe; not every bird on Biscoe is a Gentoo.
-(~1 min)
+**Say:** the share of Adelie on the island, 44 of 168, times the share of the island among all birds, 168 of 344: the 168 is divided out and multiplied back in. Nothing about penguins was used, only that both fractions count rows.
+**Ask:** the same for the Gentoo on Biscoe? 124 ÷ 168 × 168 ÷ 344 = 0.738 × 0.488 = 0.360 = 124 ÷ 344. And P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo lives on Biscoe, not every bird on Biscoe is a Gentoo.
+(~2.5 min)
 -->
 
 ---
@@ -906,14 +941,16 @@ hideInToc: true
 <FormulaSteps steps="
   \text{efficiency (sensitivity)} = P(\text{positive} | \text{infected}) = \frac{265}{500} = 0.53
   \text{false-alarm rate} = P(\text{positive} | \text{not infected}) = \frac{398}{99\,500} = 0.004
+  \text{purity} = P(\text{infected} | \text{positive}) = \frac{265}{663} = 0.40
 " />
 
 <div class="note-text mt-sm">A 2 × 2 table: truth in the rows, the test's decision in the columns.</div>
 
 <!--
-**Ask:** a person tests positive. How likely are they infected? Collect two or three guesses.
-**Say:** efficiency and false-alarm rate are read along a row, purity down a column. The review gives 53.0% for people tested where testing was open to anyone, and 99.6% of the not infected testing negative.
-(~2.5 min)
+**Do:** click once: the false-alarm rate.
+**Ask:** a person tests positive. How likely are they infected? Collect two or three guesses, then click: 0.40.
+**Say:** that person is one of the 663 in the positive column, drawn at random: 265 of them are infected. Efficiency and false-alarm rate are read along a row, purity down a column. The review gives 53.0% for people tested where testing was open to anyone, and 99.6% of the not infected testing negative.
+(~3 min)
 -->
 
 ---
@@ -923,13 +960,13 @@ class: demo
 
 # The 663 People Who Test **Positive**
 
-<div class="note-text">0.4% of the 99 500 not infected is more people than 53% of the 500 infected. Base rate: the share infected before the test.</div>
+<div class="note-text">398 false positives against 265 true. Base rate: the share infected before the test.</div>
 
 <NaturalFrequencies src="p8_tables" field="rapid_test" instruction="Move the share infected and watch the positives." class="fig-fill mt-sm" />
 
 <!--
 **Do:** the opening state: 265 true and 398 false positives; purity = P(infected | positive) = 265 ÷ 663 = 0.40. Share infected to 5%: 2650 true, 380 false, 0.87; to 0.1%: 53 true, 400 false, 0.12; back to 0.5%.
-**Say:** P(positive | infected) = 0.53 and P(infected | positive) = 0.40 are different counts: the first is read along the infected row, the second down the positive column.
+**Say:** 0.4% of the 99 500 not infected is more people than 53% of the 500 infected. P(positive | infected) = 0.53 and P(infected | positive) = 0.40 are different counts: the first is read along the infected row, the second down the positive column.
 (~3 min)
 -->
 
@@ -963,10 +1000,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">A and B are independent when B says nothing about A: P(A | B) = P(A). Counts give it only approximately: 0.49 against 0.50.</div>
+<div class="note-text mt-md">Independent: B says nothing about A, P(A | B) = P(A). Then 0.495 × 119 = 59.0 Gentoo females are expected; counted: 58.</div>
 
 <!--
-**Say:** knowing the species does not help guess the sex; knowing the island does help guess the species.
+**Say:** knowing the species does not help guess the sex; knowing the island does help guess the species. Counts give independence only approximately: 58 females against 59.0.
 **Say:** the study measured both adults of each nest, a male and a female: 172 nests of two birds. The equal sexes are how the birds were chosen, not a fact about penguins.
 (~2 min)
 -->
@@ -977,21 +1014,26 @@ hideInToc: true
 
 # Probabilities of Independent Events **Multiply**
 
-<div class="grid-side gap-md mt-sm">
-
-<img class="fig fig-fill" src="/figures/viz_p08_coin_outcomes.svg">
-
 <FormulaSteps steps="
-  P(\text{HH}) = \frac{1}{2} \times \frac{1}{2}
-  = \frac{1}{4} = 0.25
+  P(A \; \text{and} \; B) = P(A | B) \times P(B)
+  \text{independent} : \; P(A | B) = P(A)
+  P(A \; \text{and} \; B) = P(A) \times P(B)
 " />
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| A, B | counted | P(A \| B) × P(B) | P(A) × P(B) |
+|--|--|--|--|
+| female, Adelie | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
+| Gentoo, Biscoe | 124 ÷ 344 = 0.360 | 0.738 × 0.488 = 0.360 | 0.360 × 0.488 = 0.176 |
 
 </div>
 
-<div class="note-text mt-sm">Female and Adelie: 73 ÷ 333 = 0.219; the product, 0.495 × 0.438 = 0.217. Only for independent events: Gentoo and Biscoe, 124 ÷ 344 = 0.36, not 0.36 × 0.49 = 0.18.</div>
+<div class="note-text mt-md">Sex and species: close to the count. Species and island: half of it, since they are not independent.</div>
 
 <!--
-**Say:** one toss does not change the next: one outcome of four, a half of a half. Sex and species are close to independent, so the product is close to the count. The island does change which species is likely, so the product fails there.
+**Say:** the product rule holds always; for independent events P(A) may stand in place of P(A | B). First row: 0.495 for 0.500, a gap of 0.002. Second row: 0.360 for 0.738, and the product is half the count.
+**If asked:** the first row is of the 333 birds with a known sex: 73 of 146 Adelie are female, 146 of 333 are Adelie, 165 of 333 are female.
 (~2 min)
 -->
 
@@ -1044,15 +1086,24 @@ hideInToc: true
 
 # Five Heads for One Person: 1 in **32**
 
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/viz_p08_coin_outcomes.svg">
+
 <FormulaSteps steps="
-  \text{five heads} : \frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{32}
+  \text{two heads} : \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}
+  \text{five heads} : \frac{1}{4} \times \frac{1}{4} \times \frac{1}{2} = \frac{1}{32}
   = 0.031
-  \text{not five heads} : 1 − \frac{1}{32} = \frac{31}{32}
+  \text{not five} : 1 − \frac{1}{32} = \frac{31}{32}
   = 0.969
 " />
 
+</div>
+
+<div class="note-text mt-sm">One toss does not change the next: independent, so the halves multiply.</div>
+
 <!--
-**Say:** five independent tosses, five factors of one half. The 32 outcomes are the four of two tosses, doubled three more times.
+**Say:** two tosses have four outcomes, one of them HH: a half of a half. Five heads: five factors of one half, written here as two pairs and one; the 32 outcomes are the four of two tosses, doubled three more times.
 (~2 min)
 -->
 
@@ -1199,29 +1250,12 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_r_two.svg">
 
-<div class="note-text mt-sm"><em>r</em> lies between −1 and +1: the sign gives the direction, the size how close the points lie to a line.</div>
+<div class="note-text mt-sm"><em>r</em>, from −1 to +1. The sign: more birds on the same side of both means, or opposite. The size: how close to a line.</div>
 
 <!--
-**Say:** longer flippers go with heavier birds, closely: r = +0.87. Longer bills go with shallower bills, weakly: −0.24. All 342 birds, one colour.
-(~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# Bill Depth Against Bill Length, by **Species**
-
-<img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_depth_length_all.svg">
-<img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_depth_length_species.svg">
-
-<div v-click class="note-text mt-sm">Positive within each species, −0.24 over all 342 birds. Simpson's paradox: a relation that reverses when the table is split into groups.</div>
-
-<!--
-**Do:** click: the same points in three colours. Adelie +0.39 (151 birds), Chinstrap +0.65 (68), Gentoo +0.64 (123).
-**Say:** Gentoo have long, shallow bills; the three clouds lie side by side and the line through all of them tilts down.
-(~2 min)
+**Say:** the two lines are the two means. A filled point is on the same side of both: a long flipper and a heavy bird, or a short one and a light bird. An open point is on opposite sides. Flipper and mass: 297 of 342 on the same side, 45 opposite, r = +0.87. Bill length and depth: 107 and 235, r = −0.24.
+**If asked:** r adds the products of the two deviations, so a bird far from both means counts more than one near them; the formula is in For the Curious. The count gives the sign here and roughly the size, not r itself.
+(~2.5 min)
 -->
 
 ---
@@ -1284,14 +1318,38 @@ class: demo
 
 # Mean Body Mass on Three Islands, Split by **Species**
 
-<div class="note-text">Mean body mass on three islands. Bar width: the birds measured there.</div>
+<div class="note-text">Bar width: the birds measured. Species is a confounder: a third column that goes with both columns compared, island and mass.</div>
 
 <SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" color-by="stratum" instruction="Split the islands by species; watch the widths." class="fig-fill mt-sm" />
 
 <!--
 **Ask:** does living on Biscoe make a penguin 1000 g heavier?
 **Do:** the opening state: Biscoe 4716 g (167 birds), Dream 3713 g (124), Torgersen 3706 g (51). Press "split by species": Adelie 3710 g (44), 3688 g (56), 3706 g (51); Chinstrap on Dream 3733 g (68); Gentoo on Biscoe 5076 g (123). Press the Biscoe bar: (44 × 3710 + 123 × 5076) ÷ 167 = 4716 g. Press "merge".
-**Say:** an Adelie weighs the same on every island, within 22 g. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Watch the widths, not the heights.
+**Say:** an Adelie weighs the same on every island, within 22 g. The 1000 g between the islands is gone inside a species: nothing reverses, the difference vanishes. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder. Watch the widths, not the heights.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+clicks: 2
+---
+
+# Bill Depth Against Bill Length, by **Species**
+
+<img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_depth_length_all.svg">
+<img v-else-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p08_depth_length_species.svg">
+<img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_depth_length_means.svg">
+
+<div v-if="$clicks < 2" class="note-text mt-sm"
+     :class="{ 'opacity-0': $clicks < 1 }">Within the species, added: 244 birds on the same side, 98 opposite.</div>
+<div v-else class="note-text mt-sm">Simpson's paradox: a relation that reverses when the table is split into groups.</div>
+
+<!--
+**Say:** first all 342 birds, one colour: 107 on the same side, 235 opposite, r = −0.24: longer bills are shallower.
+**Do:** click: the same birds in three colours and shapes, each species with its own two mean lines. Adelie 93 and 58, r = +0.39; Chinstrap 55 and 13, +0.65; Gentoo 96 and 27, +0.64. Added: 244 and 98. In every species a longer bill goes with a deeper one.
+**Ask:** the same birds, and the sign turned. Where does the minus come from?
+**Do:** click: the means of the species. Gentoo, 8.7 mm longer and 3.4 mm shallower than Adelie: the minus over all birds is the step from one species to another. Species is the confounder again.
 (~3 min)
 -->
 
@@ -1363,7 +1421,7 @@ hideInToc: true
 |--|--|
 | Table | write five rules for a table and report the count each one fails by; name the mark for a missing value and count it |
 | Spread | compute Σ, the mean, the variance and s by hand, with units; say when the median is the safer number |
-| Probability | count P(A) and P(A \| B) from a table, tell P(A \| B) from P(B \| A), multiply for independent events |
+| Probability | count P(A) and P(A \| B) from a table, tell P(A \| B) from P(B \| A), write P(A and B) as a product; multiply P(A) and P(B) for independent events |
 | Groups | split a table by a third column before reading a mean or an r; name what must be ruled out before the word cause |
 
 </div>
@@ -1388,14 +1446,15 @@ hideInToc: true
 # Why the Divisor Is **N − 1**
 
 <FormulaSteps steps="
-  \text{on average} : \; \frac{1}{N} \sum (x_i − \bar{x})^2 = \frac{N − 1}{N} \times \text{the column's mean square}
-  N = 4 : \; \frac{3}{4} = 0.75 , \quad 22.3 \div 29.72 = 0.75
-  \frac{1}{N − 1} \sum (x_i − \bar{x})^2 \; \text{makes up for it}
+  \sum (x_i − 43.92)^2 = \sum (x_i − \bar{x})^2 + 4 \, (\bar{x} − 43.92)^2
+  \text{first draw} : \; 183.8 = 173.6 + 10.2
+  \text{mean of 100 000 draws} : \; 118.86 = 89.12 + 29.74
+  \frac{118.86}{4} = 29.7 , \quad \frac{89.12}{3} = 29.7
 " />
 
 <div class="note-text mt-md">
 
-$\bar{x}$ makes the sum of squares of its own four values smallest, so squares taken from $\bar{x}$ are smaller than squares taken from the column's mean.
+Four bills drawn from the 342, whose mean is 43.92 mm. Squares from $\bar{x}$ lack the last part, on average one quarter of the whole.
 
 </div>
 
@@ -1412,7 +1471,7 @@ hideInToc: true
   = −0.80
 " />
 
-<div class="note-text mt-md">The first four measured birds: lengths 39.1, 39.5, 40.3, 36.7 mm; depths 18.7, 17.4, 18.0, 19.3 mm; means 38.9 and 18.35 mm.</div>
+<div class="note-text mt-md">The first four measured birds: lengths 39.1, 39.5, 40.3, 36.7 mm; depths 18.7, 17.4, 18.0, 19.3 mm; means 38.9 and 18.35 mm. Four birds of one species: −0.80; all 151 Adelie: +0.39.</div>
 
 ---
 hideInToc: true

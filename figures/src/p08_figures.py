@@ -17,8 +17,10 @@ mean and the band from mean − s to mean + s in C4; what a diagram measures or
 picks out in C1; a flag that fails in --warn, the blocks that pass in --ok.
 
 A figure built by a click is one SVG per state on the same axes:
-flipper_hist and flipper_hist_species, depth_length_all and
-depth_length_species.
+flipper_hist and flipper_hist_species; one_bird_1, _2 and _3; depth_length_all,
+depth_length_species and depth_length_means. In the last three, and there only,
+a species has a shape as well as its colour (circle, triangle, square), and its
+name stands at its points.
 
 The slide of each figure: flipper_hist, flipper_hist_species "342 of 344
 Birds Measured; Three Species"; measures "What Was Measured on Each Bird";
@@ -26,9 +28,10 @@ dq_chain "ATLAS Data Certified for Physics, 2015–2018"; four_bills "The i-th
 Value: xᵢ"; four_bills_mean "The Mean: x̄"; mean_square "The Side of a Square
 of 2.40 mm²: √"; bill_hist_sd "The Bills Within One s of the Mean"; box_masses
 "Percentiles and Quartiles of the Body Masses"; species_bar "Three Species as
-Shares of 344 Birds"; coin_outcomes "Probabilities of Independent Events
-Multiply"; r_two "r Read on Two Scatter Plots"; depth_length_all,
-depth_length_species "Bill Depth Against Bill Length, by Species";
+Shares of 344 Birds"; one_bird_1 to _3 "One Bird Drawn at Random: Adelie in
+0.44 of the Draws"; coin_outcomes "Five Heads for One Person: 1 in 32"; r_two "r
+Read on Two Scatter Plots"; depth_length_all, depth_length_species,
+depth_length_means "Bill Depth Against Bill Length, by Species";
 flipper_species "Flipper Length: 200.9 mm, s = 14.1 mm, 342 of 344 Birds".
 """
 import json
@@ -36,6 +39,7 @@ import math
 from collections import Counter
 from fractions import Fraction
 
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import numpy as np
@@ -163,6 +167,29 @@ N_BY = [int((OF == s).sum()) for s in SPECIES]
 assert N_BY == [151, 68, 123]
 assert [style.signed(v) for v in (R_MASS, R_DEPTH, *R_BY)] == ["+0.87", "−0.24", "+0.39", "+0.65",
                                                                "+0.64"]
+
+# the sides of the two means a bird lies on: 1 the same (both columns above, or both
+# below), -1 opposite; no bird lies on a mean
+def _sides(x, y):
+    return np.sign((x - x.mean()) * (y - y.mean())).astype(int)
+
+
+def _count(sides):
+    return [int((sides == 1).sum()), int((sides == -1).sum()), int((sides == 0).sum())]
+
+
+SIDE_MASS, SIDE_DEPTH = _sides(FLIPPER, MASS_OF), _sides(LENGTH, DEPTH)
+SIDE_BY = [_sides(LENGTH[OF == s], DEPTH[OF == s]) for s in SPECIES]
+assert _same(_count(SIDE_MASS), "sides_mass_flipper") == [297, 45, 0]
+assert _same(_count(SIDE_DEPTH), "sides_depth_length") == [107, 235, 0]
+assert _same([_count(v) for v in SIDE_BY], "sides_depth_length_by_species") == [
+    [93, 58, 0], [55, 13, 0], [96, 27, 0]]
+assert _same(np.sum([_count(v) for v in SIDE_BY], axis=0), "sides_within_species").tolist() == [
+    244, 98, 0]
+MEANS_BY = _same([[LENGTH[OF == s].mean(), DEPTH[OF == s].mean()] for s in SPECIES],
+                 "depth_length_means_by_species")
+SHIFT = _same([MEANS_BY[2][k] - MEANS_BY[0][k] for k in (0, 1)], "gentoo_minus_adelie")
+assert (n(SHIFT[0], 1), n(-SHIFT[1], 1)) == ("8.7", "3.4")
 
 
 # ---- helpers -------------------------------------------------------------------------
@@ -642,7 +669,50 @@ def _species_bar():
     style.save(fig, "viz_p08_species_bar")
 
 
-# ---- slide 45: two tosses --------------------------------------------------------------
+# ---- slide 37: one bird at random ------------------------------------------------------
+
+def _one_bird(shown):
+    """Birds drawn one at a time from the 344 rows: the share of Adelie among
+    the first k, for k up to 10, 100 and 1000, one panel a click; the dashed
+    line is the share of Adelie in the table, 152 / 344 = 0.442. The first ten
+    birds are written under their dots by the first letter of the species."""
+    ob = PENGUINS["one_bird"]
+    adelie = np.array([c == "A" for c in ob["draws"]])
+    k = np.arange(1, len(adelie) + 1)
+    share = np.cumsum(adelie) / k
+    table = num("species_counts")[0] / ROWS
+    assert ob["at"] == [10, 100, 1000] and len(adelie) == 1000 and n(table, 3) == "0.442"
+    hits = _same([int(adelie[:m].sum()) for m in ob["at"]], "one_bird_adelie")
+    _same([h / m for h, m in zip(hits, ob["at"])], "one_bird_share")
+
+    fig, axes = plt.subplots(1, 3, figsize=FILL_IN, sharey=True, gridspec_kw=dict(wspace=0.09))
+    for j, (ax, m, h) in enumerate(zip(axes, ob["at"], hits)):
+        ax.set(xlim=(0, m * 1.04), ylim=(0, 1.0), xlabel="birds drawn")
+        ax.xaxis.set_major_locator(mticker.MultipleLocator(m / 5))
+        ax.xaxis.set_minor_locator(mticker.MultipleLocator(m / 10))
+        ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: n(v)))
+        ax.yaxis.set_major_locator(mticker.MultipleLocator(0.2))
+        ax.axhline(table, color=DIM, lw=1.4, ls=(0, (5, 4)), zorder=2)
+        if j == 0:
+            ax.set_ylabel("share of Adelie so far")
+        if j >= shown:
+            continue
+        ax.plot(k[:m], share[:m], color=COLOUR["Adelie"], lw=1.8, zorder=4,
+                **(dict(marker="o", ms=6, mew=0) if j == 0 else {}))
+        ax.plot([m], [share[m - 1]], "o", ms=7, mew=0, color=COLOUR["Adelie"], zorder=5,
+                clip_on=False)
+        ax.text(0.5, 1.03, f"{h} Adelie of {n(m)}: {n(h / m, 2 if j < 2 else 3)}",
+                transform=ax.transAxes, fontsize=13, ha="center", va="bottom")
+        if j == 0:
+            name = dict(zip(ob["letters"], ob["order"]))
+            for x, c in enumerate(ob["draws"][:m], start=1):
+                ax.text(x, 0.06, c, color=COLOUR[name[c]], fontsize=13, ha="center", va="center")
+    axes[0].text(10.2, table + 0.02, f"table: {n(table, 3)}", color=FG2, fontsize=TEXT_PT,
+                 ha="right", va="bottom")
+    style.save(fig, f"viz_p08_one_bird_{shown}")
+
+
+# ---- slide 48: two tosses --------------------------------------------------------------
 
 def _coin_outcomes():
     """The four outcomes of two tosses, HH, HT, TH, TT, as a square of four
@@ -673,16 +743,11 @@ def _coin_outcomes():
     style.save(fig, "viz_p08_coin_outcomes")
 
 
-# ---- slides 53 and 54: r ---------------------------------------------------------------
+# ---- slides 54 and 58: r ---------------------------------------------------------------
 
 DOT = dict(marker="o", ls="none", ms=4.2, mew=0, alpha=0.8, zorder=3)
 LD_LIM = dict(xlim=(30, 62), ylim=(12.4, 22.2))
-
-
-def _r_text(ax, x, y, r, what=None, **kw):
-    text = f"$r$ = {style.signed(r)}"
-    ax.text(x, y, f"{what}: {text}" if what else text, transform=ax.transAxes, fontsize=13,
-            **{"ha": "left", "va": "top", **kw})
+LD_WIDE = (11.6, 23.6)   # the same with room for the names over and under the points
 
 
 def _depth_length(ax):
@@ -691,40 +756,113 @@ def _depth_length(ax):
     ax.yaxis.set_major_locator(mticker.MultipleLocator(2))
 
 
+def _by_side(ax, x, y, sides, color=ALL, **kw):
+    """The points: filled on the same side of both means, open on opposite sides."""
+    dot = {**DOT, **kw}
+    ax.plot(x[sides == 1], y[sides == 1], color=color, **dot)
+    ax.plot(x[sides == -1], y[sides == -1], color=color,
+            **{**dot, "mfc": "none", "mew": 0.9, "alpha": 0.75, "ms": dot["ms"] - 0.6})
+
+
+def _two_means(ax, x, y, color=MEAN, own=False, lw=1.6):
+    """The two mean lines, across the whole plot or, `own`, as far as the points reach."""
+    mx, my = x.mean(), y.mean()
+    if not own:
+        ax.axvline(mx, color=color, lw=lw, zorder=4)
+        ax.axhline(my, color=color, lw=lw, zorder=4)
+    else:
+        ax.plot([mx, mx], [y.min() - 0.4, y.max() + 0.4], color=color, lw=lw, zorder=4)
+        ax.plot([x.min() - 0.8, x.max() + 0.8], [my, my], color=color, lw=lw, zorder=4)
+
+
+def _side_key(ax, sides, r):
+    """Over the plot: what a filled and an open point are, their counts, r."""
+    same, opposite, _ = _count(sides)
+    y = 1.05
+    for x, mfc, text in ((0.015, ALL, f"same side: {same}"),
+                         (0.36, "none", f"opposite: {opposite}")):
+        ax.plot([x], [y], transform=ax.transAxes, marker="o", ls="none", ms=6, mfc=mfc, mec=ALL,
+                mew=1, clip_on=False)
+        ax.text(x + 0.025, y, text, transform=ax.transAxes, fontsize=TEXT_PT, ha="left",
+                va="center_baseline")
+    ax.text(1.0, y, f"$r$ = {style.signed(r)}", transform=ax.transAxes, fontsize=13.5, ha="right",
+            va="center_baseline")
+
+
 def _r_two():
-    """All 342 birds in one colour: body mass against flipper length,
-    r = +0.87; bill depth against bill length, r = −0.24."""
+    """All 342 birds in one colour, the two mean lines drawn, a point filled on
+    the same side of both and open on opposite sides: body mass against flipper
+    length, 297 and 45, r = +0.87; bill depth against bill length, 107 and 235,
+    r = −0.24."""
     fig, (left, right) = plt.subplots(1, 2, figsize=FILL_IN)
-    left.plot(FLIPPER, MASS_OF, color=ALL, **DOT)
+    _by_side(left, FLIPPER, MASS_OF, SIDE_MASS)
+    _two_means(left, FLIPPER, MASS_OF)
     left.set(xlabel="flipper length (mm)", ylabel="body mass (g)", xlim=(168, 235),
              ylim=(2400, 6600))
     left.xaxis.set_major_locator(mticker.MultipleLocator(10))
-    _r_text(left, 0.05, 0.94, R_MASS)
-    right.plot(LENGTH, DEPTH, color=ALL, **DOT)
+    _side_key(left, SIDE_MASS, R_MASS)
+    _by_side(right, LENGTH, DEPTH, SIDE_DEPTH)
+    _two_means(right, LENGTH, DEPTH)
     _depth_length(right)
-    _r_text(right, 0.05, 0.08, R_DEPTH, va="bottom")
+    _side_key(right, SIDE_DEPTH, R_DEPTH)
     style.save(fig, "viz_p08_r_two")
 
 
-def _depth_length_fig(by_species):
-    """Bill depth against bill length: all 342 birds in one colour, r = −0.24;
-    after the click the same points by species, r of each in the legend."""
+SHAPE = dict(zip(SPECIES, ("o", "^", "s")))
+NAME_AT = {"Adelie": (30.6, 23.3, "left"), "Chinstrap": (61.4, 23.3, "right"),
+           "Gentoo": (61.4, 13.9, "right")}
+
+
+def _depth_length_fig(state):
+    """Bill depth against bill length in three states on the same axes. "all":
+    the 342 birds in one colour with their two mean lines, 107 on the same side
+    of both and 235 on opposite sides, r = −0.24. "species": each species in its
+    colour and shape about its own two means. "means": the three pairs of means,
+    and the step from Adelie to Gentoo, 8.7 mm longer and 3.4 mm shallower."""
     fig, ax = plt.subplots(figsize=FILL_2)
-    if by_species:
-        for s, r, count in zip(SPECIES, R_BY, N_BY):
-            sel = OF == s
-            ax.plot(LENGTH[sel], DEPTH[sel], color=COLOUR[s],
-                    label=f"{s}: $r$ = {style.signed(r)} ({count} birds)", **DOT)
-        ax.legend(loc="lower left", fontsize=12.5, handletextpad=0.2, labelspacing=0.35,
-                  borderaxespad=0.8, markerscale=1.5)
-    else:
-        ax.plot(LENGTH, DEPTH, color=ALL, **DOT)
-        _r_text(ax, 0.025, 0.07, R_DEPTH, f"all {N_BIRDS} birds", va="bottom")
     _depth_length(ax)
-    style.save(fig, "viz_p08_depth_length_species" if by_species else "viz_p08_depth_length_all")
+    ax.set_ylim(LD_WIDE)
+    if state == "all":
+        _by_side(ax, LENGTH, DEPTH, SIDE_DEPTH)
+        _two_means(ax, LENGTH, DEPTH)
+        same, opposite, _ = _count(SIDE_DEPTH)
+        for y, text in ((23.3, f"all {N_BIRDS} birds: $r$ = {style.signed(R_DEPTH)}"),
+                        (22.2, f"{same} same side, {opposite} opposite")):
+            ax.text(61.4, y, text, fontsize=13, ha="right", va="top")
+        ax.text(B_MEAN + 0.25, 11.75, f"mean {n(B_MEAN, 2)} mm", color=MEAN, fontsize=TEXT_PT,
+                ha="left", va="bottom")
+        ax.text(30.2, DEPTH.mean() + 0.1, f"mean {n(DEPTH.mean(), 2)} mm", color=MEAN,
+                fontsize=TEXT_PT, ha="left", va="bottom")
+        style.save(fig, "viz_p08_depth_length_all")
+        return
+    for s, r, side, mean in zip(SPECIES, R_BY, SIDE_BY, MEANS_BY):
+        sel = OF == s
+        x, y = LENGTH[sel], DEPTH[sel]
+        tx, ty, ha = NAME_AT[s]
+        if state == "species":
+            _by_side(ax, x, y, side, COLOUR[s], marker=SHAPE[s])
+            _two_means(ax, x, y, color=COLOUR[s], own=True)
+            same, opposite, _ = _count(side)
+            lines = (f"{s}: $r$ = {style.signed(r)}", f"{same} same side, {opposite} opposite")
+        else:
+            ax.plot(x, y, color=COLOUR[s], **{**DOT, "marker": SHAPE[s], "alpha": 0.28})
+            ax.plot(*mean, color=COLOUR[s], marker=SHAPE[s], ms=13, mec=FG, mew=1.6, zorder=7)
+            lines = (f"{s}: means", f"{n(mean[0], 2)} and {n(mean[1], 2)} mm")
+        ax.text(tx, ty, lines[0], color=COLOUR[s], fontsize=13.5, ha=ha, va="top")
+        ax.text(tx, ty - 1.1, lines[1], color=FG, fontsize=TEXT_PT, ha=ha, va="top")
+    if state == "means":
+        (xa, ya), (xg, yg) = MEANS_BY[0], MEANS_BY[2]
+        ax.plot([xa, xa, xg], [ya, yg, yg], color=FG, lw=1.4, ls=(0, (4, 3)), zorder=6)
+        halo = dict(fontsize=TEXT_PT, color=FG, zorder=8,
+                    path_effects=[pe.withStroke(linewidth=3, foreground=BG)])
+        ax.text(xa - 0.4, (ya + yg) / 2, f"{n(-SHIFT[1], 1)} mm\nshallower", ha="right",
+                va="center", linespacing=1.2, **halo)
+        ax.text((xa + xg) / 2 - 0.6, yg - 0.15, f"{n(SHIFT[0], 1)} mm longer", ha="center",
+                va="top", **halo)
+    style.save(fig, f"viz_p08_depth_length_{state}")
 
 
-# ---- slide 59: the answer --------------------------------------------------------------
+# ---- slide 60: the answer --------------------------------------------------------------
 
 def _flipper_species():
     """The stacked histogram of slide 4 with the band from mean − s to
@@ -750,9 +888,13 @@ FIGURES = {
     "viz_p08_bill_hist_sd": _bill_hist_sd,
     "viz_p08_box_masses": _box_masses,
     "viz_p08_species_bar": _species_bar,
+    "viz_p08_one_bird_1": lambda: _one_bird(1),
+    "viz_p08_one_bird_2": lambda: _one_bird(2),
+    "viz_p08_one_bird_3": lambda: _one_bird(3),
     "viz_p08_coin_outcomes": _coin_outcomes,
     "viz_p08_r_two": _r_two,
-    "viz_p08_depth_length_all": lambda: _depth_length_fig(False),
-    "viz_p08_depth_length_species": lambda: _depth_length_fig(True),
+    "viz_p08_depth_length_all": lambda: _depth_length_fig("all"),
+    "viz_p08_depth_length_species": lambda: _depth_length_fig("species"),
+    "viz_p08_depth_length_means": lambda: _depth_length_fig("means"),
     "viz_p08_flipper_species": _flipper_species,
 }
