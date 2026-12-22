@@ -257,7 +257,8 @@ hideInToc: true
 ## 💻 **zsh · Git Bash**
 
 ```text
-$ curl -L -o data/raw/gistemp.csv https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv
+$ curl -L -o data/raw/gistemp.csv \
+    https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv
 ```
 
 </div>
@@ -272,11 +273,12 @@ $ curl -L -o data/raw/gistemp.csv https://data.giss.nasa.gov/gistemp/tabledata_v
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # The Byte Sum of One Row, and the Row with One Digit **Changed**
 
-<TextBytes mode="sum" src="p12_row" checksum-label="checksum (the last byte of the sum)" class="fig-fill mt-sm" />
+<TextBytes mode="sum" src="p12_row" checksum-label="checksum: last byte of the sum" instruction="Change the last digit; read the sum and its last byte." class="fig-fill mt-sm" />
 
 <div class="note-text mt-sm">The last byte of the sum: what is left after every whole 256. sha256 does the same job with 64 hexadecimal digits: <code>0374543a368f896c…</code></div>
 
@@ -431,7 +433,7 @@ class: demo
 
 <div class="note-text">Mean difference over 146 years: 0.083 °C before, 0.009 °C after. The trends do not move.</div>
 
-<TwoTeams src="p12_two_teams" mode="series" sync-id="series" class="fig-fill mt-sm" />
+<TwoTeams src="p12_two_teams" mode="series" :year="2024" sync-id="series" class="fig-fill mt-sm" />
 
 <!--
 **Ask:** before the press: will the trend of GISTEMP change?
@@ -784,9 +786,9 @@ hideInToc: true
 
 # Compare Within a **Tolerance**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="note-text">| |: the size of a number, its sign dropped; <code>abs</code> in Python.</div>
 
-<FormulaSteps steps="
+<FormulaSteps class="mt-sm" steps="
   |\text{result} − \text{expected}| \le \text{tolerance}
   |1.0474999999999999 − 1.0475| \le 10^{−9}
   2.2 \times 10^{−16} \le 10^{−9} \quad \text{true}
@@ -797,13 +799,8 @@ hideInToc: true
 ```py {monaco-run} {autorun:false}
 four = [0.85, 0.89, 1.17, 1.28]
 size = abs(mean(four) - 1.0475)
-print(size)          # 2.2...e-16
-print(size <= 1e-9)  # True
+print(size, size <= 1e-9)  # 2.2...e-16 True
 ```
-
-</div>
-
-<div class="note-text mt-md">| |: the size of a number, its sign dropped; <code>abs</code> in Python.</div>
 
 <!--
 **Do:** click through, then ▶.
@@ -1075,7 +1072,7 @@ class: demo
 
 <!--
 **Ask:** before the last drag: which of the three lines gives the same program in a year?
-**Do:** opening state, 1 December 2025: all three lines install 3.10.8. Drag the date to 30 April 2026: the line with no version and `=3.10` now get 3.10.9; the pin stays at 3.10.8. Drag to 17 December 2026: no version gets 3.11.2, `=3.10` gets 3.10.9, the pin 3.10.8.
+**Do:** opening state, 1 December 2025: all three lines install 3.10.8. Drag the date to 30 April 2026 (or press that date's button): the line with no version and `=3.10` now get 3.10.9; the pin stays at 3.10.8. Drag to 17 December 2026: no version gets 3.11.2, `=3.10` gets 3.10.9, the pin 3.10.8.
 **Say:** a line without a version follows every release; a range follows the releases inside it; a pin names one version. `conda list` prints the exact versions to pin.
 **If asked:** 3.10.8 reads major 3, minor 10, patch 8. By the semantic-versioning convention a major release may break old code, a minor one adds, a patch fixes; Python and Matplotlib also change behaviour in minor releases, as `sum` did in 3.12.
 (~3 min)
@@ -1607,7 +1604,7 @@ hideInToc: true
 
 # The ± When Neighbouring Years Are **Alike**
 
-<div class="grid-main gap-md mt-md">
+<div class="grid-2 gap-md mt-md">
 
 <FormulaSteps steps="
   \text{factor} = 1 + 2 r + 2 r^2 + \ldots = \frac{1 + r}{1 − r}
@@ -1733,10 +1730,12 @@ years = list(range(1970, 2026))
 line = [0.02 * (y - 1970) for y in years]
 
 def test_line():
-    assert abs(trend(years, line) - 0.20) <= 1e-9
+    got = trend(years, line)
+    assert abs(got - 0.20) <= 1e-9
 
 def test_per_year():
-    assert abs(trend(years, line) / 10 - 0.20) <= 1e-9
+    got = trend(years, line) / 10
+    assert abs(got - 0.20) <= 1e-9
 ```
 
 <div class="card card-primary pad-compact">
@@ -1745,9 +1744,11 @@ def test_per_year():
 
 ```text
 $ pytest -q scripts/test_known.py
-..F
-E   assert 0.18000000000000002 <= 1e-09
-1 failed, 2 passed in 0.02s
+.F
+...
+E       assert 0.18000000000000002 <= 1e-09
+...
+1 failed, 1 passed in 0.02s
 ```
 
 </div>
@@ -1887,7 +1888,7 @@ hideInToc: true
 
 <MCQ
   question="Which line can fail?"
-  :options="['`assert mean(v) == mean(v)`', '`assert abs(mean(v) - 1.0475) <= 1e-9`', '`assert True`']"
+  :options="['assert mean(v) == mean(v)', 'assert abs(mean(v) - 1.0475) <= 1e-9', 'assert True']"
   :correct="1"
   explanation="The other two are true whatever mean does: they check nothing."
 />

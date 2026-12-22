@@ -1,9 +1,34 @@
 {
  "source": "GISTEMP v4 GLB.Ts+dSST.csv (J-D) and HadCRUT.5.2.0.0 global monthly (yearly mean of 12 months); limits from the HadCRUT.5.2.0.0 annual file",
+ "series": {
+  "gistemp": {
+   "name": "GISTEMP",
+   "own_period": [
+    1951,
+    1980
+   ]
+  },
+  "hadcrut5": {
+   "name": "HadCRUT5",
+   "own_period": [
+    1961,
+    1990
+   ]
+  }
+ },
+ "reference_period": [
+  1961,
+  1990
+ ],
  "reference_means": {
   "gistemp": 0.09966666666666667,
   "hadcrut5": 0.00799069362390278
  },
+ "trend_period": [
+  1970,
+  2025
+ ],
+ "near": 0.05,
  "difference": "HadCRUT5 minus GISTEMP; the line is fitted to it, and its slope and ± (°C per decade) are the same on either baseline",
  "difference_lines": [
   {

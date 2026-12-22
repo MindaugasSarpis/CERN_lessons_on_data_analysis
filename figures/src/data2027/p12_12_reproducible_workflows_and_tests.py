@@ -491,15 +491,36 @@ def lecture(table, jd, months, had, annual, mlo, mhi):
     # derived tables for the demos
     two = {"source": "GISTEMP v4 GLB.Ts+dSST.csv (J-D) and HadCRUT.5.2.0.0 global monthly "
                      "(yearly mean of 12 months); limits from the HadCRUT.5.2.0.0 annual file",
+           "series": {"gistemp": {"name": "GISTEMP", "own_period": [1951, 1980]},
+                      "hadcrut5": {"name": "HadCRUT5", "own_period": [1961, 1990]}},
+           "reference_period": [ref[0], ref[-1]],
            "reference_means": {"gistemp": g_off, "hadcrut5": h_off},
+           "trend_period": [ty[0], ty[-1]],
+           "near": 0.05,
            "difference": "HadCRUT5 minus GISTEMP; the line is fitted to it, and its slope and ± "
                          "(°C per decade) are the same on either baseline",
            "difference_lines": lines,
            "columns": ["year", "gistemp_own", "hadcrut5_own", "hadcrut5_lower", "hadcrut5_upper"],
            "rows": [[y, jd[y], round(had[y], 7), annual[y][1], annual[y][2]] for y in years]}
+    words = {"T1 line 0.02 per year": "a line: 0.02 °C more each year",
+             "T2 constant 0.5": "0.5 °C in every year",
+             "T3 line + 0.10": "the line, 0.10 °C higher",
+             "T4 line, 2000 missing": "the line without the year 2000"}
+    assert list(words) == list(tests)
+    # the same four lines of words, checked against the series they describe
+    assert tests["T1 line 0.02 per year"][1][1] - tests["T1 line 0.02 per year"][1][0] == 0.02
+    assert set(tests["T2 constant 0.5"][1]) == {0.5}
+    assert abs(tests["T3 line + 0.10"][1][0] - tests["T1 line 0.02 per year"][1][0] - 0.10) < 1e-12
+    assert set(ty) - set(tests["T4 line, 2000 missing"][0]) == {2000}
+    ids = {"no mistake": "none", "per year, not per decade": "per_year",
+           "no constant term": "no_constant", "position used as the year": "position",
+           "first and last year only (For the Curious)": "first_last"}
+    for row in rows:
+        row["id"] = ids[row["method"]]
     tst = {"years": ty, "tolerance": 1e-9,
-           "tests": {t: {"years": xs, "values": ys, "expected": e} for t, (xs, ys, e) in tests.items()},
-           "gistemp_1961_1990": gvals, "table": rows}
+           "tests": {t: {"years": xs, "values": ys, "expected": e, "words": words[t]}
+                     for t, (xs, ys, e) in tests.items()},
+           "gistemp_1961_1990": gvals, "gistemp_period": [ty[0], ty[-1]], "table": rows}
     return two, tst, G, H
 
 
@@ -920,7 +941,16 @@ def main():
         "start": {"scripts": 1, "data/raw/gistemp.csv": 5, "data/raw/hadcrut5.csv": 5,
                   "results/gistemp.csv": 6, "results/hadcrut5.csv": 6, "results/anomalies.csv": 7,
                   "results/trends.txt": 8, "results/two_teams.svg": 9},
+        # StaleChain: two columns (0 left, 1 right, 0.5 between them), rows from the top
+        "layout": {"data/raw/gistemp.csv": [0, 0], "data/raw/hadcrut5.csv": [1, 0],
+                   "scripts/yearly_gistemp.py": [0, 1], "scripts/yearly_hadcrut.py": [1, 1],
+                   "results/gistemp.csv": [0, 2], "results/hadcrut5.csv": [1, 2],
+                   "scripts/baseline.py": [0.5, 3], "results/anomalies.csv": [0.5, 4],
+                   "scripts/trend.py": [0, 5], "scripts/plot.py": [1, 5],
+                   "results/trends.txt": [0, 6], "results/two_teams.svg": [1, 6]},
         "note": "the chain of the brief, section 2; opening save times of section 4"}
+    assert sorted(chain["layout"]) == sorted(chain["files"] + [s["script"] for s in chain["steps"]])
+    assert len({tuple(v) for v in chain["layout"].values()}) == len(chain["layout"])
     # trends.txt as the chain would write it
     n = NUM
     trends_txt = (

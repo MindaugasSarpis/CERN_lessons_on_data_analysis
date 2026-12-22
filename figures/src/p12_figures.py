@@ -58,6 +58,12 @@ T = 14                 # the smallest type of a diagram, the slide's code size
 FULL_W = 830           # under a title, the whole width
 SIDE_W = 544           # the wide column of a grid-side
 CHAIN_H = 330
+# the plots, in inches (90 px of the slide each): the box the slide leaves each,
+# measured on the built deck, less the 10 px that save() adds around a plot
+BASELINE_IN = (9.28, 3.85)      # slide 13, 847 x 359 px
+TREND_IN = (6.05, 4.20)         # slide 16, 555 x 388 px, the figure column of a grid-side
+TOLERANCE_IN = (9.28, 3.22)     # slide 27, 847 x 303 px
+PACKAGES_H = 280                # slide 38, 847 x 280 px
 
 ANOMALY = "temperature anomaly (°C)"
 
@@ -220,7 +226,7 @@ def _baseline():
     m61 = _same(mean(1961, 1990), "gistemp_mean_1961_1990")
     _need(style.signed(m51) == "0.00" and style.signed(m61) == "+0.10", "the means 0.00 and +0.10")
 
-    fig, ax = plt.subplots(figsize=ex.WIDE)
+    fig, ax = plt.subplots(figsize=BASELINE_IN)
     lo, hi = -0.62, 1.42
     # each reference period: a band over half the height, so that the twenty
     # shared years show both tones
@@ -251,7 +257,7 @@ def _two_teams_trend():
     fitted = years >= 1970
     _need(fitted.sum() == num("trend_years") == 56, "the 56 years 1970-2025")
 
-    fig, ax = plt.subplots(figsize=ex.SIDE)
+    fig, ax = plt.subplots(figsize=TREND_IN)
     lines = {}
     for name, (y, colour, marker, key) in series.items():
         a, b, scatter = fit_line(years[fitted], y[fitted])
@@ -325,7 +331,7 @@ def _tolerance():
              (last_digit, "the last digit\nwritten of 1.0475", style.WARN),
              (mistake, "a mean divided\nby $N$ − 1", style.WARN)]
 
-    fig, ax = plt.subplots(figsize=ex.WIDE)
+    fig, ax = plt.subplots(figsize=TOLERANCE_IN)
     lo, hi = 10 ** -16.6, 10 ** 0.6
     ax.set_xscale("log")
     ax.set(xlim=(lo, hi), ylim=(0, 1))
@@ -375,7 +381,7 @@ def _packages():
     _need(max(c for _, c in systems) <= 2 * per_row, "two rows of squares per system")
     w = FULL_W
     x0 = (w - (per_row * pitch - (pitch - side))) / 2
-    fig, ax = style.diagram(w, 296)
+    fig, ax = style.diagram(w, PACKAGES_H)
     grey = style._tint(FG, 0.30)
 
     def square(x, y, on):
@@ -389,7 +395,7 @@ def _packages():
     square(xg, 3, False)
     style.dtext(ax, xg + side + 8, 16, "brought by them", size=T, color=FG2)
     for k, (name, count) in enumerate(systems):
-        top = 50 + 86 * k
+        top = 50 + 81 * k
         style.dtext(ax, x0, top + 14, name, size=16, kind="bold")
         style.dtext(ax, x0 + 92, top + 14, f"{count} packages: {len(asked)} asked for, "
                                           f"{count - len(asked)} brought", size=T, color=FG2)

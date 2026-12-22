@@ -1846,3 +1846,56 @@ year to 2025 over the bars; readout "line from 1970: +0.0046 ± 0.0016 °C per
 decade · scatter 0.020 °C". Slope and ± are the same on either baseline. The
 component may fit the line itself; `difference_lines` in
 `p12_two_teams.json` holds the values it must give.
+
+## 15. The demos as built (22 December 2026)
+
+Slide numbers are the deck's. Six slides carry `class: demo`: 10, 15, 20,
+31, 39, 51. Slide 10 held its demo before (`TextBytes`, with a `**Do:**`
+line) without the class; with the class `check-demos` presses it too. No
+demo was added to the main path.
+
+Where the build differs from section 4:
+
+- **Every demo reads its file by `src`** (`lectures/content/data2027/`), the
+  kit's rule; none takes its data as props. `StaleChain` therefore takes
+  `src="p12_chain"` and `rules`, not `files`, `steps` and `start` as props;
+  the place of each box is `layout` in `p12_chain.json` (`[column, row]`).
+  With no `src` the name draws the chain of 2026
+  (`components/edition2026/StaleChain2026.vue`), so Lecture 9 of 2026 is
+  unchanged.
+- **`TwoTeams`** (`src`, `mode` `series` or `difference`, `starts`, `year`,
+  `both`, `sync-id`): the difference is HadCRUT5 minus GISTEMP in both modes
+  (section 14). The component subtracts the reference means and fits the
+  lines itself from the rows; `series`, `reference_period`, `trend_period`
+  and `near` in `p12_two_teams.json` name what it reads. Series mode marks
+  one year (`:year="2024"`, a press in the plot moves it) and shows what is
+  subtracted from each series, the marked year and the trend. Difference
+  mode: the band is HadCRUT5's 95% interval around zero; a press on a bar
+  reads that year and the band's half-width there.
+- **`KnownAnswerTests`** (`src`, `mistake`, `sync-id`): the four inputs, their
+  known answers and the tolerance come from `p12_tests.json` (`tests[]` with
+  `words`, `gistemp_period`); each of the four versions of `trend` is run in
+  the browser on those inputs and on GISTEMP 1970–2025. The planted line is
+  shown as code beside what it does.
+- **`VersionOnDate`** (`src`, `lines`, `sync-id`): a slider of days from
+  1 December 2025 to 17 December 2026 and a button for each of the three
+  dates of `states` in `p12_releases.json`. The time axis starts at the day
+  of the release that is the newest on the opening date. The rule (newest
+  release on or before the date that the line allows) runs in the component;
+  the three `states` of the file are what it must give.
+- **`TextBytes`** (slide 10): unchanged, `mode="sum"` with `src="p12_row"`;
+  the readout label is "checksum: last byte of the sum" (the longer one left
+  its column).
+
+Static figures, after `measure-figures` on the built deck: the baseline
+(slide 13), the trend (16) and the tolerance (27) are drawn at the size of
+their boxes (`BASELINE_IN`, `TREND_IN`, `TOLERANCE_IN` in
+`figures/src/p12_figures.py`), the packages (38) 280 px high. The two chain
+diagrams already matched.
+
+Slides changed because of what the build showed: 9 (the `curl` command on
+two lines: one line ran past its card), 28 (the formula above the code: side
+by side the editor was 294 px wide and scrolled), 59 (`grid-2`: the formula
+was wider than its column), 63 (shorter test lines; the output as pytest
+9.2.0 prints it, cut with `...`: two tests, `.F`, `1 failed, 1 passed`), 72
+(the options without backticks, which an option shows as typed).

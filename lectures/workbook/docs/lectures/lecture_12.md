@@ -31,8 +31,8 @@ the presentations.
    results deleted and rebuilt by one command.
 2. **A Chain of Files** (slides 5–22): one mean by two written procedures
    (with the room); the procedure as a script; the five steps; the two
-   downloads and their checksums; a byte sum by hand; the rows each table
-   drops; the baseline of a reference period; both series moved to
+   downloads and their checksums; a byte sum by hand (demo); the rows each
+   table drops; the baseline of a reference period; both series moved to
    1961–1990 (demo); the trend and its line; `rebuild.sh`; results deleted
    and rebuilt (live); the seed of a step that draws at random; out-of-date
    steps (demo); the chain as rules.
