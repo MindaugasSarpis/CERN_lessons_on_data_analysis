@@ -90,7 +90,7 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
 
 
   // Social/SEO metadata — emitted only when the canonical site URL is known.
-  const descr = 'Lecture slides: nine lectures in three blocks.';
+  const descr = opts.edition ? `Lecture slides, edition ${opts.edition}: ${manifest.decks.length} lectures.` : 'Lecture slides: nine lectures in three blocks.';
   const siteUrl = manifest.site && manifest.site.url ? manifest.site.url.replace(/\/$/, '') : '';
   const metaTags = siteUrl ? `
 <meta name="description" content="${esc(descr)}">
@@ -119,7 +119,7 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
   <div class="grain" aria-hidden="true"></div>
   <main class="wrap">
     <header class="hero">
-      <div class="corner corner-tr" aria-hidden="true">${all ? 'All lectures' : 'Autumn 2026'}</div>
+      <div class="corner corner-tr" aria-hidden="true">${all ? 'All lectures' : opts.edition ? `Edition ${esc(opts.edition)}` : 'Autumn 2026'}</div>
       <div class="corner corner-br" aria-hidden="true">${manifest.decks.length} lectures</div>
       <p class="kicker">${esc(manifest.presenter)}</p>
       <h1 class="title">
@@ -139,7 +139,8 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
   const dir = all ? join(outDir, all) : outDir;
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, 'index.html'), html, 'utf8');
-  if (!all) await writeFile(join(outDir, '404.html'), gen404(fullManifest, base, opts.allDir || 'all'), 'utf8');
+  // one edition on its own (opts.edition, the preview) has no old addresses to send on
+  if (!all && !opts.edition) await writeFile(join(outDir, '404.html'), gen404(fullManifest, base, opts.allDir || 'all'), 'utf8');
   return join(dir, 'index.html');
 }
 

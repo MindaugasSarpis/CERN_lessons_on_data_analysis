@@ -17,6 +17,7 @@
  * Always: the student projects page ff2026/ (build-ff2026.py + check-ff2026.mjs).
  */
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -110,7 +111,9 @@ if (lc.status !== 0) { bad++; summary.push('✗ landing'); } else summary.push('
 //    failure fails QA; locally a Python without the build's packages skips it.
 {
   process.stdout.write('\n▶ ff2026 student projects …\n');
-  const py = process.env.FF2026_PYTHON || 'python3';
+  // $FF2026_PYTHON, else the micromamba environment `workbook` (ff2026/build-requirements.txt installed there), else python3
+  const wbPy = join(process.env.HOME || '', 'micromamba', 'envs', 'workbook', 'bin', 'python');
+  const py = process.env.FF2026_PYTHON || (existsSync(wbPy) ? wbPy : 'python3');
   const hasLite = spawnSync(py, ['-c', 'import jupyterlite_core, yaml, PIL'], { stdio: 'ignore' }).status === 0;
   const hasBase = hasLite || spawnSync(py, ['-c', 'import yaml, PIL'], { stdio: 'ignore' }).status === 0;
   if (!hasBase && !process.env.CI) summary.push(`– ff2026 skipped (${py} lacks PyYAML/Pillow; set $FF2026_PYTHON)`);

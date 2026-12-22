@@ -7,6 +7,7 @@
     "dev:combined": "slidev lectures/content/best_research_and_data_analysis_practices_from_CERN.md",
     "dev:staging": "slidev lectures/content/staging.md",
     "build": "node scripts/build-all.mjs",
+    "preview": "node scripts/preview.mjs",
     "build:landing": "node scripts/build-landing.mjs",
     "release": "node scripts/release.mjs",
     "week": "node scripts/week.mjs",

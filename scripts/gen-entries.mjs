@@ -179,7 +179,12 @@ function seminarOf(deck, n) {
   return null;
 }
 
-const lectureIndex = manifest.decks.map((d, i) => ({
+// $EDITION (build-all.mjs --edition 2027) lists the decks of that edition instead,
+// all linked, numbered by their slug.
+const EDITION = process.env.EDITION || '';
+const lectureIndex = EDITION ? manifest.decks.filter((d) => String(d.edition) === EDITION).map((d, i) => ({
+  n: i + 1, slug: d.slug, title: d.title, block: d.block, optional: false, draft: false, seminar: seminarOf(d, i + 1),
+})) : manifest.decks.map((d, i) => ({
   n: i + 1,
   slug: d.slug,
   title: d.title,

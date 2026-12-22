@@ -25,6 +25,7 @@ pnpm timing:check             # same, exit 1 if any week is UNDER the band
 python3 scripts/contact-sheets.py <slug> [--from N --to M]         # four screenshots per PNG (Pillow)
 python3 scripts/shots-diff.py <old_dir> <new_dir> [--threshold 0.001]   # changed slides, side by side
 pnpm build                    # all decks + landing (+ workbook if mkdocs is on PATH) → dist/; build:landing = landing
+pnpm preview 2027             # the 2027 edition on this machine, no deploy: http://localhost:4827/ (--build = build again)
 pnpm release 5                # lectures 01–05 live, the rest draft (`all` = all live; no arg = show)
 pnpm week 8 --dry-run         # release day: release 8 + the workbook's "This week"; --verify after the push
 ~/micromamba/envs/figures/bin/python figures/src/build.py --only <family>   # regenerate scripted figures
