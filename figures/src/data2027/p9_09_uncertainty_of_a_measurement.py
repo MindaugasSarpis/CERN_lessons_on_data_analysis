@@ -10,12 +10,20 @@ repository, checks each file's SHA-256 against the value recorded on
 17 Dec 2026, and writes
 
     lectures/content/data2027/p9.json            name -> value, unit, how
-    lectures/content/data2027/p9_michelson.json  the 100 runs (demo data)
-    lectures/content/data2027/p9_rutherford.json the 1910 table + expected bars
+    lectures/content/data2027/p9_michelson.json  the 100 runs and their bins (demo data)
+    lectures/content/data2027/p9_michelson_draws.json  the stored draws of the demos
+        MeanSpread, IntervalCoverage and BlockMeans: means of N runs drawn
+        with replacement, 2000 means of 20, three shuffled orders
+    lectures/content/data2027/p9_normal_draws.json     2 × 2000 standard normal
+        draws (the demo AddInSquares scales them)
+    lectures/content/data2027/p9_rutherford.json the 1910 table, the expected bars,
+        the rate and the simulated sets of the demo PoissonCounts (block `sim`)
     docs/research/2027/P9-numbers.md             the numbers table for review
 
 Every random number comes from numpy.random.default_rng with a fixed seed,
-so two runs give byte-identical files. Published numbers that are not
+so two runs give byte-identical files. The demos draw nothing at random in
+the browser: they replay the draws stored here, so a slide, its note and the
+demo show the same numbers. Published numbers that are not
 computed from a file carry their source address and the quoted line, as
 read on 17 Dec 2026.
 """
@@ -496,7 +504,10 @@ def binom_pmf(n, m):
 pb = np.array([binom_pmf(n, mean_rg) for n in k])
 pvals = np.append(pb, max(0.0, 1 - pb.sum()))
 rng = np.random.default_rng(SEED)
-avg100k = rng.multinomial(NI, pvals, size=100_000).mean(axis=0)[:15]
+sets100k = rng.multinomial(NI, pvals, size=100_000)
+avg100k = sets100k.mean(axis=0)[:15]
+spread100k = sets100k.std(axis=0, ddof=1)[:15]
+del sets100k
 put("rg.expected_sim_100k", list(avg100k), "intervals",
     "average bars of 100 000 simulated sets of 2608 intervals (each interval Binomial(100 000, 3.8715e-5); "
     "drawn as multinomial sets, the same distribution), seed 2027")
@@ -519,6 +530,92 @@ m100 = rng.binomial(MOM, 100 / MOM, NI)
 put("slide14.mean100_s", m100.std(ddof=1), "particles", "s of 2608 simulated counts at mean 100 (seed 2027)", brief="10", about=True)
 m16 = rng.binomial(MOM, 16 / MOM, NI)
 put("slide14.mean16_s", m16.std(ddof=1), "particles", "s of 2608 simulated counts at mean 16", brief="4", about=True)
+
+# ---- the stored sets of the demo PoissonCounts (slides 14 and 57). The demo draws
+# nothing itself: it replays these. Sets: the binomial stream above, in its order
+# (set1, set2, the 1000 sets, m100, m16), then, appended here and in this order only,
+# a second set at 100, a second set at 16, a first and a second set at mean 1.
+m100b = rng.binomial(MOM, 100 / MOM, NI)
+m16b = rng.binomial(MOM, 16 / MOM, NI)
+m1a = rng.binomial(MOM, 1 / MOM, NI)
+m1b = rng.binomial(MOM, 1 / MOM, NI)
+SIM_AVERAGED = 100_000
+
+
+def sim_average(m, top):
+    """Average and spread per bar of 100 000 multinomial sets of 2608 intervals at
+    mean m, a fresh default_rng(2027): the route of rg.expected_sim_100k. The pmf
+    is cut at `top` counts, the rest is one more cell; the cells are divided by
+    their sum, because rounding can leave it a hair above 1, which numpy refuses."""
+    pm_ = np.array([binom_pmf(n, m) for n in range(top + 1)])
+    pv = np.append(pm_, max(0.0, 1 - pm_.sum()))
+    pv = pv / pv.sum()
+    draws_ = np.random.default_rng(SEED).multinomial(NI, pv, size=SIM_AVERAGED)
+    return draws_.mean(axis=0)[:top + 1], draws_.std(axis=0, ddof=1)[:top + 1]
+
+
+SIM = {"seed": SEED, "moments": MOM, "intervals": NI, "averaged": SIM_AVERAGED,
+       "compare_from": 3, "means": [1, sig(mean_rg, 5), 16, 100], "at": []}
+for m, lo, hi, top, sim_sets in (
+        (1, 0, 8, 14, [m1a, m1b]),
+        (mean_rg, 0, 14, 14, [set1, set2, sets[0], sets[1], sets[2]]),
+        (16, 0, 34, 59, [m16, m16b]),
+        (100, 60, 140, 199, [m100, m100b])):
+    if m == mean_rg:
+        avg_m, spread_m = avg100k, spread100k          # the line of slide 16's figure
+    else:
+        avg_m, spread_m = sim_average(m, top)
+    bars_m = []
+    for st in sim_sets:
+        assert st.min() >= lo and st.max() <= hi, (m, st.min(), st.max())
+        bars_m.append([int(np.sum(st == n)) for n in range(lo, hi + 1)])
+        assert sum(bars_m[-1]) == NI
+    # the bars compared with the average under "± √n": those the average gives at least 3 intervals
+    big = [n for n in range(lo, hi + 1) if avg_m[n] >= SIM["compare_from"]]
+    assert big == list(range(big[0], big[-1] + 1))
+    SIM["at"].append({
+        "mean": sig(m, 5), "first": lo, "sets": bars_m,
+        "set_mean": [sig(st.mean(), 6) for st in sim_sets],
+        "set_s": [sig(st.std(ddof=1), 6) for st in sim_sets],
+        "avg": [sig(v, 6) for v in avg_m[lo:hi + 1]],
+        "spread": [sig(v, 5) for v in spread_m[lo:hi + 1]],
+        "compare": [big[0], big[-1]]})
+S387, S1, S16, S100 = SIM["at"][1], SIM["at"][0], SIM["at"][2], SIM["at"][3]
+assert S387["compare"] == [0, 11] and S387["sets"][0][4] == 537 and S387["sets"][1][4] == 512
+
+
+def reach(bars_, at):
+    lo_, (c0, c1) = at["first"], at["compare"]
+    return int(sum(abs(bars_[n - lo_] - at["avg"][n - lo_]) <= math.sqrt(bars_[n - lo_]) for n in range(c0, c1 + 1)))
+
+
+put("slide14.sets_bar4", [b[4] for b in S387["sets"]], "intervals",
+    "bar at 4 in the five stored sets at mean 3.8715: set1, set2 and rows 0 to 2 of the 1000 sets (seed 2027)")
+put("slide14.sets_s", S387["set_s"], "particles", "s of each of the five stored sets at mean 3.8715")
+put("slide14.avg100k_bar4", [avg100k[4], spread100k[4]], "intervals",
+    "bar at 4 over the 100 000 sets of rg.expected_sim_100k: average and spread between sets")
+put("slide14.root_reach", [reach(RG_SUM, S387)] + [reach(b, S387) for b in S387["sets"]], "of 12",
+    "bars 0…11 with |n − average of 100 000 sets| ≤ √n: the 1910 table, then the five stored sets")
+put("slide14.mean100", S100["set_s"] + S100["set_mean"] + [int(m100.min()), int(m100.max())] +
+    [S100["avg"][100 - 60], S100["spread"][100 - 60]], "particles; intervals",
+    "mean 100: s of the two stored sets (m100, then a second set drawn after m16); their means; smallest and "
+    "largest count of the first; average and spread of the bar at 100 over 100 000 multinomial sets (pmf 0…199)")
+put("slide14.mean16", S16["set_s"] + [S16["avg"][16], S16["spread"][16]], "particles; intervals",
+    "mean 16: s of the two stored sets (m16, then a second set); average and spread of the bar at 16 "
+    "over 100 000 multinomial sets (pmf 0…59, divided by its sum)")
+put("slide14.mean1", S1["set_s"] + [S1["avg"][1], S1["spread"][1]], "particles; intervals",
+    "mean 1: s of the two stored sets (drawn last in the binomial stream); average and spread of the bar at 1 "
+    "over 100 000 multinomial sets (pmf 0…14)")
+put("slide14.mean1_bars", [v for b in S1["sets"] for v in b], "intervals",
+    "mean 1: the bars 0…8 of the first stored set, then of the second")
+in_1sigma = int(np.sum((m100 >= 90) & (m100 <= 110)))
+put("ftc2.mean100_set", [in_1sigma, 100 * in_1sigma / NI], "of 2608, %",
+    "counts from 90 to 110 in the first stored set at mean 100 (the opening state of slide 57's demo)")
+in_set2 = int(sum(S100["sets"][1][n - S100["first"]] for n in range(90, 111)))
+in_avg = sum(S100["avg"][n - S100["first"]] for n in range(90, 111))
+put("ftc2.mean100_set2_avg", [in_set2, 100 * in_set2 / NI, 100 * in_avg / NI], "of 2608, %, %",
+    "counts from 90 to 110 in the second stored set at mean 100; the share of the same counts in the "
+    "average of the 100 000 sets (slide 57's demo after \"simulate\" and after \"average\")")
 
 # share, rate, propagation
 put("slide15.counts", [math.sqrt(NP), math.sqrt(532), math.sqrt(57)], "", "√10 097, √532, √57", brief="100, 23, 7.5")
@@ -575,15 +672,70 @@ put("slide13.sqrt50", math.sqrt(50), "", "√50", brief="7.1")
 rng = np.random.default_rng(SEED)
 sums = rng.normal(0, 3, 2000) + rng.normal(0, 4, 2000)
 put("slide32.sim_sum_spread", sums.std(ddof=1), "", "s of 2000 sums of N(0, 3) + N(0, 4), seed 2027", brief="4.93")
+# the same stream as standard normal draws, stored to four decimals for the demo
+# AddInSquares, which scales them: first = σ₁ z1, second = σ₂ z2
+rng = np.random.default_rng(SEED)
+z1 = rng.standard_normal(2000)
+z2 = rng.standard_normal(2000)
+assert np.allclose(3 * z1 + 4 * z2, sums)
+z1r, z2r = np.round(z1, 4), np.round(z2, 4)
+put("slide32.max_abs_z", float(max(np.abs(z1r).max(), np.abs(z2r).max())), "", "largest |z| of the 2 × 2000 stored draws")
+put("slide32.stored_spreads", [v for a, b in ((3, 4), (1, 1), (79, 79), (10, 1))
+                               for v in ((a * z1r).std(ddof=1), (b * z2r).std(ddof=1), (a * z1r + b * z2r).std(ddof=1))],
+    "", "from the stored four-decimal draws: s of the first, the second and their sum for (3, 4), (1, 1), (79, 79), (10, 1)")
+assert abs((3 * z1r + 4 * z2r).std(ddof=1) - sums.std(ddof=1)) < 5e-5
 rng = np.random.default_rng(SEED)
 spreads = [rng.choice(speed, size=(1000, n)).mean(axis=1).std(ddof=1) for n in (1, 4, 16, 20, 100)]
 put("slide38.spread_of_1000_means", spreads, "km/s",
     "1000 means of N draws with replacement, N = 1, 4, 16, 20, 100, seed 2027", brief="79.5, 39.5, 19.6, 18.0, 7.9")
+# the same draws, stored for the demo MeanSpread: rng.choice(speed, …) draws places
+# in the list, so the places are drawn here and the sums (÷ 10: every speed is a
+# multiple of 10) and the places of the first draw of each N are kept
+assert np.all(speed % 10 == 0)
 rng = np.random.default_rng(SEED)
-m20 = rng.choice(speed, size=(2000, 20)).mean(axis=1)
+MEANS = {}
+for n_, sp_ in zip((1, 4, 16, 20, 100), spreads):
+    idx = rng.choice(N, size=(1000, n_))
+    sums10 = (speed[idx].sum(axis=1) / 10).astype(int)
+    assert abs((sums10 * 10 / n_).std(ddof=1) - sp_) < 1e-9
+    MEANS[str(n_)] = {"first": [int(i) for i in idx[0]], "sums10": [int(v) for v in sums10]}
+put("slide38.first_draw_n4", [speed[i] for i in MEANS["4"]["first"]], "km/s − 299 000",
+    "the four values of the first draw at N = 4 (marked in the demo's upper panel)")
+put("slide38.means_range_n100", [min(MEANS["100"]["sums10"]) / 10, max(MEANS["100"]["sums10"]) / 10], "km/s − 299 000",
+    "smallest and largest of the 1000 means of 100 draws (the demo's zoomed axis is x̄ ± 5 × 7.9)")
+rng = np.random.default_rng(SEED)
+draws20 = rng.choice(speed, size=(2000, 20))
+m20 = draws20.mean(axis=1)
 hold = np.abs(m20 - xbar) <= s / math.sqrt(20)
 put("slide39.hold", [int(hold[:50].sum()), 100 * hold.mean()], "of 50, %",
     "means of 20 draws ± s ÷ √20 that hold x̄: first 50 of 2000, and share of 2000 (seed 2027)", brief="31, 68.6")
+# the demo IntervalCoverage replays these 2000 means, 50 at a time
+INTERVALS20 = [int(v) for v in draws20.sum(axis=1) / 10]
+assert np.allclose(np.array(INTERVALS20) * 10 / 20, m20)
+hold2 = np.abs(m20 - xbar) <= 2 * s / math.sqrt(20)
+per1, per2 = hold.reshape(40, 50).sum(axis=1), hold2.reshape(40, 50).sum(axis=1)
+put("slide39.per_set_1", [int(v) for v in per1], "of 50",
+    "intervals mean ± s ÷ √20 that hold x̄, in each of the 40 sets of 50 (the 2000 means in order)")
+put("slide39.per_set_2", [int(v) for v in per2], "of 50", "the same with ± 2 s ÷ √20")
+put("slide39.running_1", [int(hold[:k_].sum()) for k_ in (100, 500, 1000, 2000)], "intervals",
+    "± 1: intervals that hold x̄ among the first 100, 500, 1000, 2000")
+put("slide39.running_2", [int(hold2[:k_].sum()) for k_ in (50, 100, 2000)] + [100 * hold2.mean()], "intervals, %",
+    "± 2: intervals that hold x̄ among the first 50, 100, 2000; the share of 2000")
+put("slide39.set_ranges", [int(per1.min()), int(per1.max()), int(per2.min()), int(per2.max())], "of 50",
+    "fewest and most intervals that hold x̄ in a set of 50: ± 1, then ± 2")
+put("slide39.spread_of_2000_means", [m20.std(ddof=1), float(m20.min()), float(m20.max())], "km/s",
+    "s of the 2000 means of 20 draws; the smallest and the largest mean")
+put("slide39.gauss_expected", [50 * area(1), 50 * area(2)], "of 50", "50 × the Gaussian share within ± 1 and ± 2")
+# the demo BlockMeans: the 100 runs in a shuffled order, five blocks of 20
+rng = np.random.default_rng(SEED)
+orders = [rng.permutation(N) for _ in range(1000)]
+shuffled = np.array([speed[o].reshape(5, 20).mean(axis=1).std(ddof=1) for o in orders])
+put("slide42.shuffled_means", [v for o in orders[:3] for v in speed[o].reshape(5, 20).mean(axis=1)], "km/s − 299 000",
+    "the five block means of the first, second and third shuffled order (default_rng(2027).permutation(100))")
+put("slide42.shuffled_scatter", list(shuffled[:3]), "km/s", "s of the five block means in the first three shuffled orders")
+put("slide42.shuffled_1000", [float(np.sqrt(np.mean(shuffled ** 2))), int(np.sum(shuffled >= bs))], "km/s, of 1000",
+    "1000 shuffled orders: the root mean square of the scatter of the five block means; "
+    "how many reach the scatter in the order measured, 34.37")
 
 # ================================================================ seminar (NumPy, seed 2027)
 put("sem.ex1", [xbar, s, se, speed.std()], "km/s", "mean, std(ddof=1), ÷ √size, std()", brief="852.4, 79.01, 7.90, 78.61")
@@ -691,13 +843,43 @@ dump(OUT / "p9.json", {"week": "P9", "slug": "09-uncertainty-of-a-measurement", 
 dump(OUT / "p9_michelson.json", {
     "source": FILES["morley"]["url"], "unit": "km/s − 299 000", "reference": REF,
     "speed": [int(v) for v in speed], "expt": [int(v) for v in expt],
-    "date_1879": p_date, "temperature_F": [int(v) for v in p_temp_f]})
+    "date_1879": p_date, "temperature_F": [int(v) for v in p_temp_f],
+    "bins": {"start": int(edges[0]), "width": 50, "counts": [int(v) for v in hist]}})
+
+
+def dump_flat(path, obj):
+    """Long lists on one line each: the stored draws of the demos."""
+    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace('],"', '],\n"')
+                    .replace('},"', '},\n"') + "\n", encoding="utf-8")
+
+
+dump_flat(OUT / "p9_michelson_draws.json", {
+    "how": "figures/src/data2027/p9_09_uncertainty_of_a_measurement.py, numpy default_rng(2027); speeds as in "
+           "p9_michelson.json. means: for N = 1, 4, 16, 20, 100 the 1000 draws of N runs with replacement, one "
+           "stream, N in that order: sums10 = the sum of each draw ÷ 10, first = the places (0…99) of the first "
+           "draw. intervals20: a fresh stream, 2000 draws of 20 runs, the sum of each ÷ 10. blocks: a fresh stream, "
+           "1000 calls of permutation(100); orders = the first three, rms = the root mean square of the scatter "
+           "of the five block means of 20 over the 1000, reach = how many reach the scatter in the order measured.",
+    "seed": SEED, "draws": 1000,
+    "means": MEANS,
+    "intervals20": {"n": 20, "sums10": INTERVALS20},
+    "blocks": {"block": 20, "shuffles": 1000, "orders": [[int(i) for i in o] for o in orders[:3]],
+               "rms": sig(float(np.sqrt(np.mean(shuffled ** 2))), 6), "reach": int(np.sum(shuffled >= bs))}})
+dump_flat(OUT / "p9_normal_draws.json", {
+    "how": "figures/src/data2027/p9_09_uncertainty_of_a_measurement.py: rng = numpy default_rng(2027); "
+           "z1 = rng.standard_normal(2000); z2 = rng.standard_normal(2000), to four decimals. "
+           "rng.normal(0, 3, 2000) + rng.normal(0, 4, 2000) of the same seed equals 3 z1 + 4 z2.",
+    "seed": SEED, "draws": 2000,
+    "z1": [float(f"{v:.4f}") for v in z1r], "z2": [float(f"{v:.4f}") for v in z2r]})
 dump(OUT / "p9_rutherford.json", {
     "source": "Rutherford, Geiger, Bateman, Phil. Mag. 20 (1910) 698-707, p. 701; doi:10.1080/14786441008636955",
     "particles": list(range(15)), "intervals": RG_SUM, "parts": RG_PARTS,
     "theoretical_printed": RG_THEORETICAL_PRINTED, "interval_s": 7.5,
     "expected_poisson": [sig(v, 5) for v in exp_pois],
-    "expected_sim_100k": [sig(v, 6) for v in avg100k]})
+    "expected_sim_100k": [sig(v, 6) for v in avg100k],
+    "rate": {"value": round(rate, 4), "sigma": round(sig_rate, 4), "unit": "per s",
+             "how": "10 097 ÷ 19 560 and √10 097 ÷ 19 560, to the four decimals of the slide"},
+    "sim": SIM})
 
 
 def fmt(v):

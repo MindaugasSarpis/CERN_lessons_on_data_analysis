@@ -23,7 +23,11 @@ and an input's ± in C2; a curve or an expected line in C1; the reference
 value 734.5 in the dim grey; an interval that misses in --warn.
 
 gauss_1 ... gauss_4 are one drawing in five states: one canvas (not cropped),
-one axes, one scale; a state adds or dims marks and moves nothing.
+one axes, one scale; a state adds or dims marks and moves nothing. Slides 24
+and 26 carry a line of formula steps under the figure, so gauss_3 and gauss_4
+(and four_runs on slide 5) are drawn on the lower canvas SIDE_STEPS_IN: the
+same width, the same margins in inches and the same speed scale, a lower
+count axis.
 """
 import json
 import math
@@ -52,6 +56,7 @@ TEXT_PT = 12           # text inside a plot
 FILL_IN = (8.8, 3.57)  # a plot on a `class: fill` slide over a caption of one line
 FILL_0 = (8.8, 3.95)   # ... with no caption under it
 SIDE_IN = (6.0, 3.75)  # ... in the wide column of a grid-side
+SIDE_STEPS_IN = (6.0, 3.2)  # ... the same over one line of formula steps (554 × 292 to 299 px)
 
 SPEED_LABEL = "speed − 299 000 (km/s)"
 
@@ -187,7 +192,7 @@ def _four_runs():
     mean = _same(float(four.mean()), "slide5.first4_mean")
     dev = _same(four - mean, "slide5.first4_deviations")
     assert four.tolist() == [850, 740, 900, 1070] and n(mean) == "890.0"
-    fig, ax = plt.subplots(figsize=SIDE_IN)
+    fig, ax = plt.subplots(figsize=SIDE_STEPS_IN)
     ax.plot([mean, mean], [0.3, 4.62], color=MEAN, lw=2, zorder=3)
     _text(ax, mean + 8, 0.42, rf"$\bar{{x}}$ = {n(mean)}", MEAN, ha="left", va="center")
     for k, (v, d) in enumerate(zip(four, dev), start=1):
@@ -354,8 +359,12 @@ def _gauss(state, name):
     3: seven points at e^(−z²/2) of the top, read on the right-hand scale.
     3_curve: the curve through them, μ and μ ± σ marked. 4: the curve over
     the histogram, in values per bin."""
-    fig = plt.figure(figsize=SIDE_IN, layout="none")
-    ax = fig.add_axes((0.112, 0.158, 0.773, 0.690))      # the same box in every state
+    # the same box in every state; on the lower canvas of states 3 and 4 the same
+    # margins in inches (0.5925 below, 0.57 above), so only the count axis is lower
+    size = SIDE_STEPS_IN if state in (3, 4) else SIDE_IN
+    below, above = 0.158 * SIDE_IN[1], (1 - 0.158 - 0.690) * SIDE_IN[1]
+    fig = plt.figure(figsize=size, layout="none")
+    ax = fig.add_axes((0.112, below / size[1], 0.773, 1 - (below + above) / size[1]))
     data_marks = state in (1, 2)
     points = state in (3, "3_curve", 4)
     curve = state in ("3_curve", 4)

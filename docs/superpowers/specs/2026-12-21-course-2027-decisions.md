@@ -99,3 +99,30 @@ change. Newest at the bottom.
   with Lecture 2, which shows one byte only, and the kit gallery) the 16-
   and 32-bit rows have one bracket a byte, each from its byte to the right
   end of the row, so "16 bits 65 536" stands under the 16 bulbs it counts.
+- **P9's demos replay stored draws** (22 Dec 2026, replaces the last
+  sentence above): nothing is drawn at random in the browser. The week's
+  data script (`figures/src/data2027/p9_09_uncertainty_of_a_measurement.py`,
+  numpy `default_rng(2027)`) writes every simulated set into
+  `lectures/content/data2027/` (`p9_rutherford.json` `sim`,
+  `p9_michelson_draws.json`, `p9_normal_draws.json`), and the demos read
+  them, so the notes, the lecture page and the screen show the same
+  numbers at every showing and on both windows. The cost: the counts demo
+  offers four stored means (1, 3.87, 16, 100) as buttons, not a slider;
+  "simulate" shows two stored sets a mean, "shuffle" three stored orders,
+  and no demo has a "draw again". Slide 20's two changes are the
+  differences of the intervals as printed (−0.0189, +0.0194 s); the
+  static figure `viz_p09_propagate.svg`, not on a slide, keeps the
+  unrounded −0.0190 and +0.0193. The deck has 8 demo slides on the main
+  path; `scripts/check-style.mjs` warns above 6 for this week (its
+  `DEMO_MAX` was left as it is: the owner's call, through Home).
+- **P9: steps too wide for the narrow column go under the figure as one
+  line** (22 Dec 2026, after the review of the demos): slides 5, 24 and 26
+  keep the figure in the wide column of `grid-side` on a `class: fill`
+  slide, its caption or card beside it, and the steps are one
+  `FormulaSteps mode="morph"` line under both; a figure in half a `grid-2`
+  had tick labels of 5 to 7 px. `four_runs`, `gauss_3` and `gauss_4` are
+  drawn for that box (`SIDE_STEPS_IN`, 6.0 × 3.2 in; the other Gaussian
+  states stay 6.0 × 3.75 with the same speed scale). On the For the Curious
+  counts slide the Gaussian is in the third series colour, since the
+  average of the sets holds the first; a readout row that counts over one
+  series names it ("set 2: …", "table: …").

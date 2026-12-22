@@ -1291,6 +1291,123 @@
    "agrees": true,
    "brief_about": true
   },
+  "slide14.sets_bar4": {
+   "value": [
+    537,
+    512,
+    522,
+    522,
+    488
+   ],
+   "unit": "intervals",
+   "how": "bar at 4 in the five stored sets at mean 3.8715: set1, set2 and rows 0 to 2 of the 1000 sets (seed 2027)"
+  },
+  "slide14.sets_s": {
+   "value": [
+    1.92209,
+    1.93165,
+    1.98346,
+    1.97137,
+    1.97562
+   ],
+   "unit": "particles",
+   "how": "s of each of the five stored sets at mean 3.8715"
+  },
+  "slide14.avg100k_bar4": {
+   "value": [
+    508.37507,
+    20.3013791
+   ],
+   "unit": "intervals",
+   "how": "bar at 4 over the 100 000 sets of rg.expected_sim_100k: average and spread between sets"
+  },
+  "slide14.root_reach": {
+   "value": [
+    8,
+    7,
+    10,
+    8,
+    8,
+    8
+   ],
+   "unit": "of 12",
+   "how": "bars 0…11 with |n − average of 100 000 sets| ≤ √n: the 1910 table, then the five stored sets"
+  },
+  "slide14.mean100": {
+   "value": [
+    10.0455,
+    10.0339,
+    100.453,
+    100.075,
+    65,
+    137,
+    104.043,
+    10.046
+   ],
+   "unit": "particles; intervals",
+   "how": "mean 100: s of the two stored sets (m100, then a second set drawn after m16); their means; smallest and largest count of the first; average and spread of the bar at 100 over 100 000 multinomial sets (pmf 0…199)"
+  },
+  "slide14.mean16": {
+   "value": [
+    4.01182,
+    3.9988,
+    258.735,
+    15.253
+   ],
+   "unit": "particles; intervals",
+   "how": "mean 16: s of the two stored sets (m16, then a second set); average and spread of the bar at 16 over 100 000 multinomial sets (pmf 0…59, divided by its sum)"
+  },
+  "slide14.mean1": {
+   "value": [
+    0.997142,
+    1.00397,
+    959.424,
+    24.538
+   ],
+   "unit": "particles; intervals",
+   "how": "mean 1: s of the two stored sets (drawn last in the binomial stream); average and spread of the bar at 1 over 100 000 multinomial sets (pmf 0…14)"
+  },
+  "slide14.mean1_bars": {
+   "value": [
+    1004,
+    925,
+    485,
+    145,
+    37,
+    12,
+    0,
+    0,
+    0,
+    947,
+    971,
+    467,
+    172,
+    44,
+    5,
+    2,
+    0,
+    0
+   ],
+   "unit": "intervals",
+   "how": "mean 1: the bars 0…8 of the first stored set, then of the second"
+  },
+  "ftc2.mean100_set": {
+   "value": [
+    1822,
+    69.8619632
+   ],
+   "unit": "of 2608, %",
+   "how": "counts from 90 to 110 in the first stored set at mean 100 (the opening state of slide 57's demo)"
+  },
+  "ftc2.mean100_set2_avg": {
+   "value": [
+    1856,
+    71.1656442,
+    70.6734241
+   ],
+   "unit": "of 2608, %, %",
+   "how": "counts from 90 to 110 in the second stored set at mean 100; the share of the same counts in the average of the 100 000 sets (slide 57's demo after \"simulate\" and after \"average\")"
+  },
   "slide15.counts": {
    "value": [
     100.48383,
@@ -1556,6 +1673,29 @@
    "brief": "4.93",
    "agrees": false
   },
+  "slide32.max_abs_z": {
+   "value": 4.2274,
+   "unit": "",
+   "how": "largest |z| of the 2 × 2000 stored draws"
+  },
+  "slide32.stored_spreads": {
+   "value": [
+    3.0322813,
+    4.00315961,
+    5.02843007,
+    1.01076043,
+    1.0007899,
+    1.42430384,
+    79.8500742,
+    79.0624023,
+    112.520004,
+    10.1076043,
+    1.0007899,
+    10.1596993
+   ],
+   "unit": "",
+   "how": "from the stored four-decimal draws: s of the first, the second and their sum for (3, 4), (1, 1), (79, 79), (10, 1)"
+  },
   "slide38.spread_of_1000_means": {
    "value": [
     80.632882,
@@ -1569,6 +1709,24 @@
    "brief": "79.5, 39.5, 19.6, 18.0, 7.9",
    "agrees": false
   },
+  "slide38.first_draw_n4": {
+   "value": [
+    890.0,
+    810.0,
+    840.0,
+    890.0
+   ],
+   "unit": "km/s − 299 000",
+   "how": "the four values of the first draw at N = 4 (marked in the demo's upper panel)"
+  },
+  "slide38.means_range_n100": {
+   "value": [
+    829.5,
+    878.8
+   ],
+   "unit": "km/s − 299 000",
+   "how": "smallest and largest of the 1000 means of 100 draws (the demo's zoomed axis is x̄ ± 5 × 7.9)"
+  },
   "slide39.hold": {
    "value": [
     40,
@@ -1578,6 +1736,183 @@
    "how": "means of 20 draws ± s ÷ √20 that hold x̄: first 50 of 2000, and share of 2000 (seed 2027)",
    "brief": "31, 68.6",
    "agrees": false
+  },
+  "slide39.per_set_1": {
+   "value": [
+    40,
+    35,
+    35,
+    36,
+    33,
+    34,
+    30,
+    35,
+    32,
+    34,
+    34,
+    34,
+    34,
+    38,
+    35,
+    39,
+    37,
+    33,
+    33,
+    40,
+    35,
+    29,
+    34,
+    37,
+    29,
+    36,
+    33,
+    33,
+    40,
+    32,
+    42,
+    27,
+    30,
+    27,
+    32,
+    35,
+    40,
+    33,
+    31,
+    32
+   ],
+   "unit": "of 50",
+   "how": "intervals mean ± s ÷ √20 that hold x̄, in each of the 40 sets of 50 (the 2000 means in order)"
+  },
+  "slide39.per_set_2": {
+   "value": [
+    49,
+    48,
+    49,
+    49,
+    49,
+    47,
+    49,
+    45,
+    49,
+    47,
+    46,
+    49,
+    47,
+    48,
+    50,
+    48,
+    48,
+    47,
+    47,
+    48,
+    47,
+    49,
+    49,
+    49,
+    50,
+    49,
+    48,
+    48,
+    50,
+    49,
+    50,
+    45,
+    43,
+    48,
+    47,
+    50,
+    49,
+    49,
+    46,
+    49
+   ],
+   "unit": "of 50",
+   "how": "the same with ± 2 s ÷ √20"
+  },
+  "slide39.running_1": {
+   "value": [
+    75,
+    344,
+    701,
+    1368
+   ],
+   "unit": "intervals",
+   "how": "± 1: intervals that hold x̄ among the first 100, 500, 1000, 2000"
+  },
+  "slide39.running_2": {
+   "value": [
+    49,
+    97,
+    1923,
+    96.15
+   ],
+   "unit": "intervals, %",
+   "how": "± 2: intervals that hold x̄ among the first 50, 100, 2000; the share of 2000"
+  },
+  "slide39.set_ranges": {
+   "value": [
+    27,
+    42,
+    43,
+    50
+   ],
+   "unit": "of 50",
+   "how": "fewest and most intervals that hold x̄ in a set of 50: ± 1, then ± 2"
+  },
+  "slide39.spread_of_2000_means": {
+   "value": [
+    17.1762175,
+    794.0,
+    903.0
+   ],
+   "unit": "km/s",
+   "how": "s of the 2000 means of 20 draws; the smallest and the largest mean"
+  },
+  "slide39.gauss_expected": {
+   "value": [
+    34.1344746,
+    47.7249868
+   ],
+   "unit": "of 50",
+   "how": "50 × the Gaussian share within ± 1 and ± 2"
+  },
+  "slide42.shuffled_means": {
+   "value": [
+    865.5,
+    872.5,
+    843.0,
+    827.0,
+    854.0,
+    866.0,
+    840.0,
+    856.5,
+    837.0,
+    862.5,
+    860.0,
+    848.5,
+    864.5,
+    847.0,
+    842.0
+   ],
+   "unit": "km/s − 299 000",
+   "how": "the five block means of the first, second and third shuffled order (default_rng(2027).permutation(100))"
+  },
+  "slide42.shuffled_scatter": {
+   "value": [
+    18.1086996,
+    13.1785811,
+    9.44325156
+   ],
+   "unit": "km/s",
+   "how": "s of the five block means in the first three shuffled orders"
+  },
+  "slide42.shuffled_1000": {
+   "value": [
+    17.3996121,
+    1
+   ],
+   "unit": "km/s, of 1000",
+   "how": "1000 shuffled orders: the root mean square of the scatter of the five block means; how many reach the scatter in the order measured, 34.37"
   },
   "sem.ex1": {
    "value": [
