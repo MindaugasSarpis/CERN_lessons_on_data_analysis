@@ -628,12 +628,12 @@
    "address": "https://www.gutenberg.org/ebooks/14474",
    "address_text": "https://www.gutenberg.org/cache/epub/14474/pg14474.txt",
    "licence": "public domain in the USA, Project Gutenberg licence",
-   "size": "33 250 words, 2458 different ones, in the six lectures; file 246 936 bytes",
+   "size": "33 236 words, 2450 different ones, in the six lectures; file 246 936 bytes",
    "mark": "it has no mark: a pair of words the text never holds has the count 0",
    "checked": "2026-12-17",
    "sha256": "ee17c709443e87dd8d36e2f8d7065e54344bc5182e0dc856c08f058fbd9b013f",
    "verify": "Christmas 1860–61 (years of the lectures and of the first edition); the file's checksum on the build day (updated 20 October 2026, may change again)",
-   "notes": "Project Gutenberg eBook 14474; 'most recently updated: October 20, 2026'. Words by lecture 5772, 4763, 5605, 5057, 6030, 6023. Word rule (on the lecture page, applied by the script): text between *** START and *** END; from the second `LECTURE I.` to the second `LECTURE ON PLATINUM`; square-bracket text removed (123 items); ’ as ', _ as space, lower case; a word is a run of letters with one inner apostrophe allowed. Title page and file header checked."
+   "notes": "Project Gutenberg eBook 14474; 'most recently updated: October 20, 2026'. Words by lecture 5772, 4763, 5605, 5057, 6016, 6023. Word rule (on the lecture page, applied by the script): text between *** START and *** END; from the second `LECTURE I.` to the second `LECTURE ON PLATINUM`; square-bracket text removed (123 items); ’ as ', _ as space, lower case; a word is a run of letters with one inner apostrophe allowed. Title page and file header checked."
   },
   "decks": {
    "p14": {

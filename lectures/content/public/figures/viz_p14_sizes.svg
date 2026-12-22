@@ -1524,7 +1524,7 @@ L 205.779254 73.935237
    </g>
    <g id="line2d_29">
     <path d="M 146.932338 115.64476 
-L 312.073075 115.64476 
+L 312.057404 115.64476 
 " clip-path="url(#p17cada1652)" style="fill: none; stroke: #8b97a6; stroke-width: 1.2"/>
    </g>
    <g id="line2d_30">
@@ -1571,8 +1571,8 @@ L 678.71952 7.2
     </g>
    </g>
    <g id="text_22">
-    <!-- 15 317 -->
-    <g style="fill: #f2f5f9" transform="translate(323.072278 118.89476) scale(0.13 -0.13)">
+    <!-- 15 303 -->
+    <g style="fill: #f2f5f9" transform="translate(323.056607 118.89476) scale(0.13 -0.13)">
      <defs>
       <path id="STIXGeneral-Regular-cde" transform="scale(0.015625)"/>
      </defs>
@@ -1580,8 +1580,8 @@ L 678.71952 7.2
      <use xlink:href="#STIXGeneral-Regular-18" transform="translate(50 0)"/>
      <use xlink:href="#STIXGeneral-Regular-cde" transform="translate(100 0)"/>
      <use xlink:href="#STIXGeneral-Regular-16" transform="translate(116.703125 0)"/>
-     <use xlink:href="#STIXGeneral-Regular-14" transform="translate(166.703125 0)"/>
-     <use xlink:href="#STIXGeneral-Regular-1a" transform="translate(216.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-13" transform="translate(166.703125 0)"/>
+     <use xlink:href="#STIXGeneral-Regular-16" transform="translate(216.703125 0)"/>
     </g>
    </g>
    <g id="text_23">
@@ -1667,7 +1667,7 @@ z
    </g>
    <g id="line2d_34">
     <g clip-path="url(#p17cada1652)">
-     <use xlink:href="#m43218963c7" x="312.073075" y="115.64476" style="fill: #f2f5f9; stroke: #f2f5f9; stroke-width: 0.8"/>
+     <use xlink:href="#m43218963c7" x="312.057404" y="115.64476" style="fill: #f2f5f9; stroke: #f2f5f9; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="line2d_35">

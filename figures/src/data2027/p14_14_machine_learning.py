@@ -949,7 +949,13 @@ def part_candle():
     put("candle_bracket_items", nbr, "items", "text in square brackets removed")
     clean = re.sub(r"\[[^\]]*\]", " ", six)
     clean = clean.replace("’", "'").replace("_", " ").lower()
-    word_re = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)?")
+    # a word is a run of letters, with one apostrophe inside ("don't"). The class is spelled out:
+    # [^\W\d_] would also take the numeric characters of the book's fractions and indices
+    # ("1⅙ ounce", "10⁴⁄₁₀ grains"), which \w matches and \d does not
+    letter = "a-zà-öø-ÿœ"
+    word_re = re.compile(rf"[{letter}]+(?:'[{letter}]+)?")
+    assert all(ch.isalpha() or ch == "'" for ch in set("".join(word_re.findall(clean))))
+    assert not [ch for ch in set(clean) if ch.isalpha() and not re.match(f"[{letter}]", ch)], "a letter outside the class"
     heads = [m.start() for m in re.finditer(r"^lecture [ivx]+\.\s*$", clean, re.M)]
     lects = [clean[a:b] for a, b in zip(heads, heads[1:] + [len(clean)])]
     words_by = [word_re.findall(t) for t in lects]

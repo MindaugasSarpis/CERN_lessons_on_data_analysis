@@ -124,8 +124,8 @@ The lecture finds out why on slides 30–33 and answers on slide 56.
 The two columns of the lecture, both defined on every row: x₁ =
 `DER_mass_transverse_met_lep`, the transverse mass, a mass computed from
 the lepton and the missing momentum (0.0 to 968.7 GeV; on the training
-rows mean 49.240, s 35.345); x₂ = `PRI_tau_pt`, the tau momentum across
-the beam (20.0 to 764.4 GeV; mean 38.707, s 22.412). Of 45 pairs of ten
+rows mean 49.240, standard deviation s = 35.345); x₂ = `PRI_tau_pt`, the
+tau momentum across the beam (20.0 to 764.4 GeV; mean 38.707, s = 22.412). Of 45 pairs of ten
 columns without a mark, these two give one neuron the most rows right. A W
 boson decaying to a lepton and a neutrino gives a transverse mass up to
 about 80 GeV, which is why the background piles up there.
@@ -245,8 +245,8 @@ tens of GeV, the step for b by 1. With η = 0.0001 the mean loss over all
 250 000 rows goes from 0.5759 to 0.5701 in 20 000 passes.
 
 Training (slide 27): each column is first rescaled, minus its mean on the
-training rows and divided by its s there, so that both have mean 0 and
-spread 1: x₁ of row 100000 becomes (51.655 − 49.240) ÷ 35.345 = 0.068. One
+training rows and divided by its standard deviation s there, so that both
+have mean 0 and standard deviation 1: x₁ of row 100000 becomes (51.655 − 49.240) ÷ 35.345 = 0.068. One
 pass is the mean step over the 250 000 training rows, with η = 0.5. From
 all three numbers 0 the mean loss goes 0.693 (= −ln 0.5), 0.663 after one
 pass, 0.640 after two, 0.572 after 10, 0.557 after 20, 0.5527 after 100 and
@@ -446,13 +446,13 @@ USA). The rule that makes the words, applied by the data script:
 4. `’` read as `'`, `_` as a space, everything in lower case;
 5. a word is a run of letters, with one inner apostrophe allowed.
 
-That gives 33 250 words, 2458 different (1026 occur once), 15 317
-different pairs and 27 118 different triples; by lecture 5772, 4763, 5605,
-5057, 6030, 6023 words. The most frequent words: the 2271, of 1156, and
+That gives 33 236 words, 2450 different (1021 occur once), 15 303
+different pairs and 27 102 different triples; by lecture 5772, 4763, 5605,
+5057, 6016, 6023 words. The most frequent words: the 2271, of 1156, and
 1063, it 930, a 849, is 767.
 
 Ids are given in order of first appearance (lecture 0, i 1, a 2, candle 3,
-the 4, flame 5, …, duty 2457). An id tells words apart and nothing more.
+the 4, flame 5, …, duty 2449). An id tells words apart and nothing more.
 A token is what a model reads and writes: a word, or in large models
 often a piece of one. Next-word counts are a tally with the word before
 as the key; divided by the key's count they become shares, P(next |
@@ -477,8 +477,8 @@ is 2.7 × 10⁻⁷.
 One word of context is not enough: after "of" the text holds "the" 330
 times of 1156; after "piece of" (51 times) wood 7, potassium 6, paper 5,
 cane 4, charcoal 3, and never "the". A table for two words of context
-needs 2458² = 6.0 × 10⁶ rows, for three 2458³ = 1.5 × 10¹⁰, against a
-text of 33 250 words.
+needs 2450² = 6.0 × 10⁶ rows, for three 2450³ = 1.5 × 10¹⁰, against a
+text of 33 236 words.
 
 ### A language model (slides 42–55)
 
@@ -498,14 +498,15 @@ ___" and five words, the, wood, potassium, paper, acid, the counts at each
 distance in the text: "of" one back 330, 9, 7, 6, 0 (shares among the five
 0.938, 0.026, 0.020, 0.017, 0); "piece" two back 1, 7, 6, 5, 0 (0.053,
 0.368, 0.316, 0.263, 0); "a" three back 41, 1, 4, 4, 1 (0.80, 0.02, 0.08,
-0.08, 0.02). A model gives a share to every word it knows, here 2458; five
+0.08, 0.02). A model gives a share to every word it knows, here 2450; five
 are enough to follow by hand.
 
 Attention (slide 48) mixes these rows. The last word, "of", asks with the
 numbers (3, 0); each word holds two numbers, "piece" (1, 0), "a" and "of"
 itself (0, 0). The score of a pair is a multiply-and-add, the neuron's sum
 again: 3 for "piece", 0 for the others. Softmax of 0, 3, 0 gives the
-weights 0.045, 0.909, 0.045. The weighted mean of the three rows gives the
+weights 0.045, 0.909, 0.045 (e³ = 20.09, e⁰ = 1, their sum 22.09;
+20.09 ÷ 22.09 = 0.909 and 1 ÷ 22.09 = 0.045). The weighted mean of the three rows gives the
 five words the shares 0.127 (the), 0.337 (wood), 0.292 (potassium), 0.244
 (paper) and 0.001 (acid).
 
@@ -540,21 +541,21 @@ to "piece of"). The mean loss over these 8 places, against the score of
 The loss has a slope at every score, so the downhill step can set it, as it
 sets every number of the lists; a hand is not needed. Every word scores
 every word: N words give N × N scores (8 give 64, 1000 give 1 000 000, the
-whole text as one context 33 250² = 1.1 × 10⁹), in every layer, within the
+whole text as one context 33 236² = 1.1 × 10⁹), in every layer, within the
 model's context of a fixed number of tokens. The arrangement is called a
 transformer (Vaswani et al., "Attention Is All You Need", 2017).
 
 Pretraining (slide 51) is the downhill step on the mean of −ln p over a very
 large text. On the room's sentence the counted model's losses are see 1.78,
 how 2.11, it 1.89, burns 3.66, in 1.73, the 1.15, air 2.81: mean 2.16.
-Counts made on Lectures I–V (27 227 words, 2220 different, 13 111 different
+Counts made on Lectures I–V (27 213 words, 2212 different, 13 097 different
 pairs) and tried on Lecture VI (6023 words, 6022 pairs): 3610 pairs occur in
 I–V, with a mean loss of 3.20; 2412 pairs (40%) never occur there, p = 0,
 and −ln 0 has no finite value. The same counts on Lectures I–V themselves:
-3.08. Equal shares for the 2220 words: ln 2220 = 7.71.
+3.09. Equal shares for the 2212 words: ln 2212 = 7.70.
 
 A parameter is a trained number: 3 for one neuron on two columns, 31 on
-thirty, 15 317 counted pairs, 1.5 × 10⁹ for GPT-2 (2019), 1.75 × 10¹¹ for
+thirty, 15 303 counted pairs, 1.5 × 10⁹ for GPT-2 (2019), 1.75 × 10¹¹ for
 GPT-3 (2020). Large models stack many hidden layers: neurons between the
 inputs and the output. Each parameter is one multiply-add per token: the
 work a graphics card does side by side. Instruction tuning trains a

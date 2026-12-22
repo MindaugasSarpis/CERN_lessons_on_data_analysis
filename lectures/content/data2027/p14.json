@@ -479,15 +479,15 @@
   "how": "Lectures I-V as one stream",
   "unit": "",
   "value": {
-   "distinct": 2220,
-   "distinct_pairs": 13111,
-   "words": 27227
+   "distinct": 2212,
+   "distinct_pairs": 13097,
+   "words": 27213
   }
  },
  "candle_I_V_self_loss": {
   "how": "mean -ln p of I-V's pairs under I-V's counts",
   "unit": "",
-  "value": 3.0844036
+  "value": 3.0855102
  },
  "candle_VI": {
   "how": "Lecture VI scored by the counts of I-V",
@@ -849,7 +849,7 @@
     6.0
    ],
    "total": 22.085537,
-   "vocabulary": 2458,
+   "vocabulary": 2450,
    "words": [
     "the",
     "wood",
@@ -889,25 +889,25 @@
   "how": "possible contexts of 1, 2, 3 words",
   "unit": "rows",
   "value": [
-   2458,
-   6041764,
-   14850655912
+   2450,
+   6002500,
+   14706125000
   ]
  },
  "candle_distinct": {
   "how": "different words",
   "unit": "words",
-  "value": 2458
+  "value": 2450
  },
  "candle_distinct_pairs": {
   "how": "different neighbouring pairs (one stream)",
   "unit": "pairs",
-  "value": 15317
+  "value": 15303
  },
  "candle_distinct_triples": {
   "how": "different triples",
   "unit": "triples",
-  "value": 27118
+  "value": 27102
  },
  "candle_followers": {
   "how": "followers of chosen words (count, pairs it starts, distinct followers, top 8)",
@@ -1247,7 +1247,7 @@
   "unit": "",
   "value": [
    "duty",
-   2457
+   2449
   ]
  },
  "candle_ids_first6": {
@@ -1296,7 +1296,7 @@
  "candle_ln_distinct_I_V": {
   "how": "ln of I-V's different words: equal shares",
   "unit": "",
-  "value": 7.7052625
+  "value": 7.7016524
  },
  "candle_minus_ln_the_after_of": {
   "how": "-ln of the unrounded and of the rounded share",
@@ -1309,7 +1309,7 @@
  "candle_once": {
   "how": "words that occur once",
   "unit": "words",
-  "value": 1026
+  "value": 1021
  },
  "candle_paragraph_words": {
   "how": "the opening paragraph of Lecture I",
@@ -1572,7 +1572,7 @@
  "candle_whole_self_loss": {
   "how": "whole text on its own counts",
   "unit": "",
-  "value": 3.1608672
+  "value": 3.1618054
  },
  "candle_wood_of_alone": {
   "how": "'wood' from the row of 'of' alone: 9 / 352, and its loss",
@@ -1585,7 +1585,7 @@
  "candle_words": {
   "how": "words of the six lectures",
   "unit": "words",
-  "value": 33250
+  "value": 33236
  },
  "candle_words_by_lecture": {
   "how": "words per lecture, heading included",
@@ -1595,7 +1595,7 @@
    4763,
    5605,
    5057,
-   6030,
+   6016,
    6023
   ]
  },

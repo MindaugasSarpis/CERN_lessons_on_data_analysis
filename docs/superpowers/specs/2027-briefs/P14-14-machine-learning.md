@@ -1929,10 +1929,14 @@ above. The main path has 57 slides; numbers in brackets are the new slides.
   N_sig ÷ √N_bkg beside the accuracy for the set `neuron30`.
 - **Runs 2, 4 and 5** of the machine check chose a cut on the rows they
   scored: three of five, not two.
-- **The text's counts** in 1.3 (33 236 words, 2450 different, 1021 once,
-  15 303 pairs, 27 102 triples) came from an earlier count; the script on the
-  same file (same checksum) gives 33 250, 2458, 1026, 15 317 and 27 118, and
-  Lecture V has 6030 words. The data card says so too.
+- **The text's counts** in 1.3 hold (33 236 words, 2450 different, 1021 once,
+  15 303 pairs, 27 102 triples; Lecture V 6016 words): the script's pattern
+  is letters only, as the word rule says. For one day (22 December) its
+  pattern `[^\W\d_]+` also took the book's fraction and index characters
+  (⅕, ⅙, ⅓, ¾, ⁴, ⁷, ⁹, ₁₀: 14 tokens, 8 different, in "1⅙ ounce",
+  "10⁴⁄₁₀ grains") and gave 33 250, 2458, 1026, 15 317, 27 118 and 6030;
+  the deck, the lecture page and the data card carried those and are back
+  on the counts of 1.3.
 
 ### 10.1 The demos as built (22 December 2026)
 

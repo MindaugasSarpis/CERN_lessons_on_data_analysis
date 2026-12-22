@@ -320,12 +320,14 @@ def _sigmoid():
     ax.text(-5.8, 0.97, "step: 0 if $u$ < 0, 1 if $u$ > 0", color=style.FG2, fontsize=11.5,
             ha="left", va="top")
     ax.plot(u, sigmoid(u), color=FUNC, lw=2.2, zorder=3)
-    ax.text(3.0, 0.80, "sigmoid", color=FUNC, fontsize=13, ha="left", va="top")
-    for v, (dx, dy, ha, va) in ((-2, (8, 10, "left", "bottom")), (0, (-10, 4, "right", "bottom")),
-                                (2, (-8, 9, "right", "bottom"))):
+    ax.text(3.2, 0.70, "sigmoid", color=FUNC, fontsize=13, ha="left", va="top")
+    # each label clear of the curve and of the dashed step: left and above the curve
+    # below u = 0, right and below it above
+    for v, (dx, dy, ha, va) in ((-2, (-9, 5, "right", "bottom")), (0, (-10, 4, "right", "bottom")),
+                                (2, (9, -5, "left", "top"))):
         val = _same(float(sigmoid(v)), "fn_sigmoid", pick=lambda d, v=v: d[str(v)])
         ax.plot(v, val, "o", ms=7, color=style.FG, zorder=5)
-        ax.annotate(f"{style.thousands(v)}:  {val:.2f}", xy=(v, val), xytext=(dx, dy),
+        ax.annotate(f"$u$ = {style.thousands(v)}:  {val:.2f}", xy=(v, val), xytext=(dx, dy),
                     textcoords="offset points", color=style.FG, fontsize=TXT, ha=ha, va=va)
     ax.set(xlabel="score $u$", ylabel=r"$\hat{y}$", xlim=(-6, 6), ylim=(-0.06, 1.08))
     style.save(fig, "viz_p14_sigmoid")
@@ -633,7 +635,8 @@ def _pair_score():
             fontsize=TXT, ha="center", va="bottom", linespacing=1.25)
     a1.annotate(f"“a”, “of” hold (0, 0):  3 × 0 + 0 × 0 = {scores['a']}", xy=(0, 0), xytext=(0.12, 1.0),
                 textcoords="data", color=style.FG2, fontsize=TXT, ha="left", va="center",
-                arrowprops=dict(arrowstyle="-", color=style.FG2, lw=0.8, shrinkA=2, shrinkB=6))
+                arrowprops=dict(arrowstyle="-", color=style.FG2, lw=0.8, shrinkA=2, shrinkB=6,
+                                relpos=(0.0, 0.0)))
     a1.set(xlim=(-0.15, 3.55), ylim=(-0.12, 1.25))
     a1.set_xticks([0, 1, 2, 3])
     a1.set_yticks([0, 1])
@@ -661,13 +664,13 @@ def _pair_score():
 
 def _sizes():
     """The number of trained numbers on a logarithmic axis: one neuron on
-    two columns (3), on 30 columns (31), the counted word pairs (15 317),
+    two columns (3), on 30 columns (31), the counted word pairs (15 303),
     GPT-2 (1.5 × 10^9), GPT-3 (1.75 × 10^11)."""
     two = len(num("train2_weights_rounded"))
     thirty = len(num("n30_weights")) + 1
     pairs = num("candle_distinct_pairs")
     gpt2, gpt3 = num("pub_gpt2_parameters"), num("pub_gpt3_parameters")
-    assert (two, thirty, pairs, gpt2, gpt3) == (3, 31, 15317, 1.5e9, 1.75e11)
+    assert (two, thirty, pairs, gpt2, gpt3) == (3, 31, 15303, 1.5e9, 1.75e11)
     rows = [("one neuron, two columns", two, "3"), ("one neuron, 30 columns", thirty, "31"),
             ("counted word pairs", pairs, style.thousands(pairs)),
             ("GPT-2", gpt2, r"1.5 × $10^{9}$"), ("GPT-3", gpt3, r"1.75 × $10^{11}$")]

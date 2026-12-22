@@ -137,7 +137,7 @@ class: fill
 
 # The Four Counts of the Cut at 30 **GeV**
 
-<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
+<div class="fig-fill grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_cut.svg">
 
@@ -439,7 +439,8 @@ class: fill
 
 | u | −2 | 0 | 2 |
 |--|--|--|--|
-| sigmoid | 1 ÷ 8.39 = 0.12 | 1 ÷ 2 = 0.50 | 1 ÷ 1.135 = 0.88 |
+| 1 + e<sup>−u</sup> | 8.39 | 2 | 1.135 |
+| 1 ÷ (1 + e<sup>−u</sup>) | 0.12 | 0.50 | 0.88 |
 
 </div>
 
@@ -493,11 +494,11 @@ class: fill
 <div>
 
 <FormulaSteps steps="
-  e^{0} = 1 : \quad \ln 1 = 0
-  e^{−0.693} = 0.5 : \quad \ln 0.5 = −0.693
-  \ln 0.1 = −2.303
-  \ln 0.01 = −4.605
-  \ln 0.25 = \ln (0.5 \times 0.5)
+  e^{0} = 1 : \quad \ln \, 1 = 0
+  e^{−0.693} = 0.5 : \quad \ln \, 0.5 = −0.693
+  \ln \, 0.1 = −2.303
+  \ln \, 0.01 = −4.605
+  \ln \, 0.25 = \ln \, (0.5 \times 0.5)
   = −0.693 − 0.693 = −1.386
 " />
 
@@ -538,7 +539,7 @@ class: fill
 <FormulaSteps class="mt-sm" steps="0.874 \times 0.783 \times 0.242 = 0.166" />
 
 <FormulaSteps steps="
-  −\ln 0.166 = 1.80
+  −\ln \, 0.166 = 1.80
   = 0.134 + 0.245 + 1.421
 " />
 
@@ -611,14 +612,15 @@ hideInToc: true
 </div>
 
 <FormulaSteps class="mt-sm" steps="
-  \text{slope} = \frac{1.06644 − 1.06983}{0.0001} = −33.9
+  \text{slope} = (1.06644 − 1.06983) \div 0.0001 = −33.9
   (y − \hat{y}) x_1 = (1 − 0.343) \times 51.655 = 33.9
   (y − \hat{y}) x_2 = 0.657 \times 32.638 = 21.4
-  w_1 \leftarrow w_1 + \eta (y − \hat{y}) x_1 = −0.03 + 0.0001 \times 0.657 \times 51.655 = −0.0266
+  w_1 \leftarrow w_1 + \eta (y − \hat{y}) x_1
+  = −0.03 + 0.0001 \times 0.657 \times 51.655 = −0.0266
   w_2 \leftarrow 0 + 0.0001 \times 0.657 \times 32.638 = 0.0021
 " />
 
-<div class="note-text mt-md">After the step: ŷ = 0.400, loss 0.916.</div>
+<div class="note-text mt-sm">After the step: ŷ = 0.400, loss 0.916.</div>
 
 <!--
 **Say:** w₁ raised by 0.0001 takes the loss from 1.06983 to 1.06644: slope −33.9. The same number from the row: the miss y − ŷ, data minus model, times x₁. For w₂ the nudge gives −21.4, and 0.657 × 32.638 = 21.4. The slope of the loss in a weight is minus the miss times that weight's input; the step goes against it, with η = 0.0001. b moves by η (y − ŷ): 0.9001.
@@ -700,16 +702,16 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Rescaled (→): minus the mean, divided by s.</div>
+<div class="note-text mt-sm">Rescaled (→): minus the mean, divided by the standard deviation.</div>
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">One pass: the mean step over the 250 000 training rows. Test rows: never used for a step.</div>
+<div class="note-text mt-sm">One pass: the mean step over the 250 000 training rows. Test rows: in no step.</div>
 
 <!--
-**Say:** after rescaling both columns have mean 0 and spread 1, so one step size suits all three numbers: η = 0.5. The weights are divided by s to read per GeV again.
+**Say:** x₁ has mean 49.240 GeV and standard deviation 35.345 GeV over the training rows; x₂ 38.707 and 22.412. After rescaling both columns have mean 0 and standard deviation 1, so one step size suits all three numbers: η = 0.5. The weights are divided by the standard deviation to read per GeV again.
 **Say:** the rows the steps use are the training set; the rows kept apart to measure the result are the test set. The start, 0.693, is −ln 0.5: with all three numbers 0 every row gets ŷ = 0.5. Then 0.663, 0.640, 0.572 after 10 passes, 0.5527 after 100, the same after 1000.
 **If asked:** b per GeV: −0.800 + 0.907 × 49.240 ÷ 35.345 − 0.451 × 38.707 ÷ 22.412 = −0.316.
 (~2.5 min)
@@ -722,7 +724,7 @@ class: fill
 
 # Mean Loss and Rows Right, by Hand and **Trained**
 
-<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
+<div class="fig-fill grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
 
 <img class="fig fig-fill" src="/figures/viz_p14_calibration.svg">
 
@@ -862,17 +864,17 @@ class: cern
 
 <FormulaSteps class="mt-md" steps="
   \sqrt{28\,889} = 170
-  \frac{N_\text{sig}}{\sqrt{N_\text{bkg}}} = \frac{342}{170} = 2.01
+  \frac{N_{\text{sig}}}{\sqrt{N_{\text{bkg}}}} = \frac{342}{170} = 2.01
 " />
 
-<div class="note-text mt-md">N: recorded collisions, by <code>Weight</code>. √N<sub>bkg</sub>: the scatter of the background count. N<sub>bkg</sub> comes from simulation, taken as known: no sideband ±.</div>
+<div class="note-text mt-md">N: sums of <code>KaggleWeight</code>: <code>Weight</code> scaled so these rows stand for all collisions. √N<sub>bkg</sub>: scatter of the background count (simulated, taken as known).</div>
 
 <div class="note-text mt-sm">opendata.cern.ch/record/328</div>
 
 <!--
 **Say:** three rows right in four, and 1 kept collision in 85 is a Higgs boson: the rows of the file are not in the proportion of recorded collisions. `Weight` is how a result is counted; it is never what a rule may read.
 **Say:** the background count scatters by its root, 170; the 342 signal collisions are 2.0 times that. No sideband is measured here: the background comes from the simulation and is taken as exact. With a background read off sidebands the root would hold their ± too.
-**If asked:** the test rows' `Weight` is multiplied by one number per label (8.21 signal, 8.14 background), so that these 100 000 rows stand for all 692 and 411 000; the file has it as `KaggleWeight`.
+**Say:** N is a sum of the column `KaggleWeight`: the test rows' `Weight` multiplied by one number per label (8.21 signal, 8.14 background), so that these 100 000 rows stand for all 692 and 411 000 collisions. Summed by `Weight` itself, the kept rows give 41.6 and 3547.1.
 **If asked:** how exact is it? The 9140 background rows that make 28 889 scatter by √(sum of the squared weights) = 404: these test rows alone do not know the background to 170. A result needs many more simulated rows.
 (~2.5 min)
 -->
@@ -972,7 +974,7 @@ hideInToc: true
 
 | lecture | i | a | candle | the | flame | … | duty |
 |--|--|--|--|--|--|--|--|
-| 0 | 1 | 2 | 3 | 4 | 5 | … | 2457 |
+| 0 | 1 | 2 | 3 | 4 | 5 | … | 2449 |
 
 </div>
 
@@ -987,7 +989,7 @@ hideInToc: true
 <div class="note-text mt-md">Ids in order of first appearance; 309 − 4 says nothing. Token: a word or a piece of one.</div>
 
 <!--
-**Say:** 2458 different words, so 2458 ids. A model reads ids, not letters.
+**Say:** 2450 different words, so 2450 ids. A model reads ids, not letters.
 (~1 min)
 -->
 
@@ -1013,7 +1015,7 @@ hideInToc: true
   = 0.98
 " />
 
-<div class="note-text mt-md">Next-word counts: a tally with the word before as the key. 15 317 different pairs.</div>
+<div class="note-text mt-md">Next-word counts: a tally with the word before as the key. 15 303 different pairs.</div>
 
 <!--
 **Say:** P(acid | carbonic), by counting: count by key, then divide by the key's count.
@@ -1126,15 +1128,15 @@ hideInToc: true
 
 | Context | Possible | Seen in the text |
 |--|--|--|
-| 1 word | 2458 | 2458 |
-| 2 words | 6.0 × 10⁶ | 15 317 |
-| 3 words | 1.5 × 10¹⁰ | 27 118 |
+| 1 word | 2450 | 2450 |
+| 2 words | 6.0 × 10⁶ | 15 303 |
+| 3 words | 1.5 × 10¹⁰ | 27 102 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">Rows needed for three words of context: 1.5 × 10¹⁰. The text has 33 250 words.</div>
+<div class="note-text mt-md">Rows needed for three words of context: 1.5 × 10¹⁰. The text has 33 236 words.</div>
 
 <!--
 **Say:** with "of" alone the model says "the"; with "piece of" it says "wood". A table of every context cannot be filled; the next part computes the shares from weights instead of looking them up.
@@ -1273,7 +1275,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Each row: counts at that distance in the text, as shares of five words. A model gives all 2458 a share.</div>
+<div class="note-text mt-md">Each row: counts at that distance in the text, as shares of five words. A model gives all 2450 a share.</div>
 
 <!--
 **Say:** "of" alone votes for "the"; "piece" votes for wood, potassium and paper. The counts: after "of" one back 330, 9, 7, 6, 0; "piece" two back 1, 7, 6, 5, 0; "a" three back 41, 1, 4, 4, 1.
@@ -1298,6 +1300,7 @@ class: fill
   \text{piece} : \; 3 \times 1 + 0 \times 0 = 3
   \text{a} : \; 3 \times 0 + 0 \times 0 = 0
   \frac{e^{3}}{e^{0} + e^{3} + e^{0}} = \frac{20.09}{22.09} = 0.909
+  \frac{e^{0}}{22.09} = \frac{1}{22.09} = 0.045
 " />
 
 <div class="note-text mt-md">Scores by multiply-and-add, weights by softmax, then a weighted mean. "the" falls from 0.94 to 0.13.</div>
@@ -1306,7 +1309,11 @@ class: fill
 
 </div>
 
+<div v-click="4">
+
 <FormulaSteps class="mt-sm" steps="\text{wood} : \; 0.045 \times 0.02 + 0.909 \times 0.368 + 0.045 \times 0.026 = 0.337" />
+
+</div>
 
 <!--
 **Say:** the last word asks, every word answers. "of" asks with the numbers (3, 0); "piece" holds (1, 0); "a" and "of" itself hold (0, 0). The multiply-and-add is the neuron's score: weight × input, added. Softmax of 0, 3, 0 gives weights 0.045, 0.909, 0.045; they add to 1, so the weighted sum is already the mean. The row of results: the 0.13, wood 0.34, potassium 0.29, paper 0.24, acid 0.00.
@@ -1350,7 +1357,7 @@ hideInToc: true
 
 <FormulaSteps class="mt-md" steps="
   \text{acid, two back} : \; 0.045 \times 0.09 + 0.909 \times 0.40 + 0.045 \times 1 = 0.413
-  −\ln 0.413 = 0.88
+  −\ln \, 0.413 = 0.88
 " />
 
 <div class="note-text mt-md">"carbonic" holds (0, 1) and asks (0, 3): its score with itself is 3, with "of" and "the" 0.</div>
@@ -1375,7 +1382,7 @@ class: demo
 <!--
 **Do:** it opens on "a piece of", score 3: weights 0.045, 0.909, 0.045, mean loss 1.28 over the 8 places of the text (potassium 4, paper 3, wood 1). Score to 0: three equal weights, 2.03. Score to 6: 1.21; it cannot go below 1.20. Switch to "of the carbonic": 0.70 at 0, 0.07 at 3.
 **Say:** the 3 was set by hand. The loss has a slope in it, so the downhill step can set it, and every other number of the lists.
-**Say:** N words give N × N scores; the whole text as one context would need 33 250² = 1.1 × 10⁹. A model does this in every layer, within its context, a fixed number of tokens; the arrangement is called a transformer (Vaswani et al., 2017).
+**Say:** N words give N × N scores; the whole text as one context would need 33 236² = 1.1 × 10⁹. A model does this in every layer, within its context, a fixed number of tokens; the arrangement is called a transformer (Vaswani et al., 2017).
 (~3 min)
 -->
 
@@ -1398,9 +1405,9 @@ hideInToc: true
 
 ## **Counts of I–V tried on VI**
 
-| Pairs of VI seen in I–V | Pairs of VI never seen | I–V on themselves | Equal shares, 2220 words |
+| Pairs of VI seen in I–V | Pairs of VI never seen | I–V on themselves | Equal shares, 2212 words |
 |--|--|--|--|
-| 3610: mean loss 3.20 | 2412: p = 0, no loss | 3.08 | 7.71 |
+| 3610: mean loss 3.20 | 2412: p = 0, no loss | 3.09 | 7.70 |
 
 </div>
 
@@ -1426,7 +1433,7 @@ class: fill
 <div class="note-text mt-sm">Each parameter: one multiply-add per token, side by side on a graphics card.</div>
 
 <!--
-**Say:** 3 for one neuron on two columns, 31 on thirty, 15 317 counted pairs, 1.5 × 10⁹ for GPT-2 (2019), 1.75 × 10¹¹ for GPT-3 (2020). The large models stack many hidden layers. A hidden layer of two neurons on this file is in For the Curious.
+**Say:** 3 for one neuron on two columns, 31 on thirty, 15 303 counted pairs, 1.5 × 10⁹ for GPT-2 (2019), 1.75 × 10¹¹ for GPT-3 (2020). The large models stack many hidden layers. A hidden layer of two neurons on this file is in For the Curious.
 **Say:** each parameter is one multiply-add per token: the work a graphics card does side by side.
 (~1.5 min)
 -->
@@ -1785,14 +1792,16 @@ hideInToc: true
 
 # A Straight Line Has the Same **Update**
 
-<FormulaSteps steps="
+<div class="note-text">Row <code>100000</code>, y = 1, x₁ = 51.655 GeV.</div>
+
+<FormulaSteps class="mt-md" steps="
   \hat{y} = a x_1 + b, \; a = 0, \; b = 0.5 : \quad (y − \hat{y})^2 = 0.25
   a + 0.0001 : \quad (y − \hat{y})^2 = 0.24486, \; \text{slope} = −51.4
   −2 (y − \hat{y}) x_1 = −2 \times 0.5 \times 51.655 = −51.7
   a \leftarrow a + \eta \times 2 (y − \hat{y}) x_1
 " />
 
-<div class="note-text mt-md">Row 100000, y = 1. The 2 goes into η: the miss times the input, as for the neuron.</div>
+<div class="note-text mt-md">The 2 goes into η: the miss times the input, as for the neuron.</div>
 
 ---
 layout: section
