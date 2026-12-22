@@ -826,7 +826,7 @@ class: demo
 
 # A Ten-Year Step Along the Yearly **Means**
 
-<div class="note-text">67 yearly means, 1959–2025. The step: the mean ten years later minus the mean of the start year.</div>
+<div class="note-text">67 yearly means, 1959–2025. The step: the mean <em>n</em> years later minus the mean of the start year.</div>
 
 <RiseStep src="p4_co2" :from="1959" :years="10" unit="ppm" y-label="yearly mean CO₂ (ppm)" class="fig-fill mt-sm" />
 
@@ -1405,12 +1405,12 @@ class: demo
 
 # A Mean over 12 Months Removes the Yearly **Cycle**
 
-<div class="note-text">Each point: the mean of that month and the months before it. At 1 month the line falls in 306 of 824 months; at 12 in 8.</div>
+<div class="note-text">Window 12: the mean of a month and the 11 before it. Falls: 306 of 824 months at window 1, 8 of 813 at 12.</div>
 
 <SmoothingWindow src="p4_co2" unit="ppm" step="month" mode="trailing" :window="1" zoom-from="2016-01" y-label="CO₂ (ppm)" instruction="Slide to 12 months." class="fig-fill mt-sm" />
 
 <!--
-**Do:** "2016–2026", slide from 1 to 12: the zigzag goes (falls in 306 of 824 months at 1, in 8 of 813 at 12); "whole record": the rise stays. The 12-month line runs from 315.37 to 429.09 ppm.
+**Do:** whole record, 1 month: falls in 306 of 824 months. Press "2016–2026": the readout now covers the 131 months shown, falls in 47 of 130. Slide to 12: the zigzag goes, falls in 0 of 130, the line runs from 401.23 to 429.09 ppm. Press "whole record": the rise stays, 315.37 to 429.09 ppm, falls in 8 of 813 months.
 **Say:** the yearly cycle is 4.96 ppm in 1959 and 6.14 ppm in 2025.
 -->
 

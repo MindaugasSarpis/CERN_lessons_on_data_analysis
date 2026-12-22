@@ -1207,6 +1207,56 @@
   ],
   "agrees": false
  },
+ "co2.zoom2016.months": {
+  "value": [
+   131,
+   130
+  ],
+  "unit": "[months, steps]",
+  "how": "January 2016 to the last row",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.zoom2016.falls.1": {
+  "value": [
+   47,
+   130
+  ],
+  "unit": "[months falling, steps]",
+  "how": "trailing mean, window 1, from January 2016",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.zoom2016.min_max.1": {
+  "value": [
+   401.23,
+   432.34
+  ],
+  "unit": "ppm",
+  "how": "lowest and highest point of the 1-month line from January 2016, rounded half up",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.zoom2016.falls.12": {
+  "value": [
+   0,
+   130
+  ],
+  "unit": "[months falling, steps]",
+  "how": "trailing mean, window 12, from January 2016",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.zoom2016.min_max.12": {
+  "value": [
+   401.23,
+   429.09
+  ],
+  "unit": "ppm",
+  "how": "lowest and highest point of the 12-month line from January 2016, rounded half up",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
  "co2.divmod_12": {
   "value": [
    68,

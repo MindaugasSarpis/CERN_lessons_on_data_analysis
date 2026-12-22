@@ -30,6 +30,9 @@
   in trailing mode "falls in k of m months": the steps of the thick line that
   go down. A step goes down when the value that enters the window is below
   the one that leaves it, so the count compares values of the file and no sums.
+  All three cover the part of the record the plot shows: the whole record, or,
+  with the zoom button pressed, the points from `zoomFrom` on and the steps
+  between them.
 
   Numbers checked
     data2027/p07_daily.json (731 days of 2008 and 2009), centred:
@@ -38,6 +41,10 @@
     data2027/p4_co2.json (825 months), trailing; the falls equal falls_by_window of the file:
       1 month 312.42 to 432.34 ppm, falls in 306 of 824 · 6: 314.02 to 430.59, 369 of 819 ·
       12: 315.37 to 429.09, 8 of 813 · 13: 315.47 to 428.89, 118 of 812 · 24: 315.73 to 428.13, 1 of 801
+    the same file from 2016-01 on (131 months, 130 steps; p4.json co2.zoom2016.*):
+      1 month 401.23 to 432.34 ppm, falls in 47 of 130 · 6: 400.08 to 430.59, 54 of 130 ·
+      12: 401.23 to 429.09 (the lowest is 401.225 exactly; fmt.js rounds half up), 0 of 130 ·
+      24: 400.11 to 428.13, 0 of 130
 -->
 <script setup>
 import { computed } from 'vue'
@@ -133,15 +140,6 @@ const smooth = computed(() => {
   }
   return { i0: 0, v: out }
 })
-const lowest = computed(() => Math.min(...smooth.value.v))
-const highest = computed(() => Math.max(...smooth.value.v))
-const falls = computed(() => {
-  const t = values.value
-  const w = win.value
-  let k = 0
-  for (let i = w; i < t.length; i++) if (t[i] < t[i - w]) k += 1
-  return { k, m: t.length - w }
-})
 
 // ---- time: a month record is drawn against the year, a day record against the day number ----
 const xOf = (i) => (monthly ? startYear.value + (startMonth.value - 1 + i) / 12 : i)
@@ -153,6 +151,20 @@ const zoomIndex = computed(() => {
 const hasZoom = computed(() => zoomIndex.value > 0)
 const lastYear = computed(() => Math.floor(xOf(n.value - 1)))
 const shownFrom = computed(() => (state.zoom && hasZoom.value ? zoomIndex.value : 0))
+
+// ---- the readout covers the part of the record the plot shows ----
+const shownSmooth = computed(() => smooth.value.v.slice(Math.max(0, shownFrom.value - smooth.value.i0)))
+const lowest = computed(() => Math.min(...shownSmooth.value))
+const highest = computed(() => Math.max(...shownSmooth.value))
+const falls = computed(() => {
+  const t = values.value
+  const w = win.value
+  const first = Math.max(w, shownFrom.value + 1)     // the first step with both its ends on the plot
+  let k = 0
+  for (let i = first; i < t.length; i++) if (t[i] < t[i - w]) k += 1
+  return { k, m: t.length - first }
+})
+
 const dayOf = (iso) => Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.parse(`${start.value.slice(0, 10)}T00:00:00Z`)) / 86400000)
 const monthStarts = computed(() => {             // a day record: the first of each month, with its name on the quarters
   if (monthly || !ready.value) return []

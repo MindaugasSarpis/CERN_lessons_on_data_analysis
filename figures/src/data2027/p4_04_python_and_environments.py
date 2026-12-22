@@ -44,6 +44,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
@@ -589,6 +590,21 @@ def co2_numbers(path: Path):
         brief="428.87 (to October 2026)")
     put("co2.trail12.min_max", [r2(min(trail12)), r2(max(trail12))], "ppm", "lowest and highest point of the 12-month line",
         brief=[315.37, 428.87])
+    # the same line from January 2016 on (SmoothingWindow's button "2016–2026"): the points
+    # of those months and the steps between them. In decimal arithmetic and rounded half up,
+    # as the demo's fmt.js prints: the lowest 12-month mean is 401.225 exactly, shown as 401.23
+    # (round() on the binary float gives 401.22).
+    z0 = next(i for i, r in enumerate(rows) if (r["year"], r["month"]) == (2016, 1))
+    put("co2.zoom2016.months", [n - z0, n - 1 - z0], "[months, steps]", "January 2016 to the last row")
+    dav = [Decimal(f"{v:.2f}") for v in av]
+    for w in (1, 12):
+        tm = {i: sum(dav[i - w + 1:i + 1]) / w for i in range(max(w - 1, z0), n)}
+        steps = [tm[i] - tm[i - 1] for i in range(z0 + 1, n)]
+        put(f"co2.zoom2016.falls.{w}", [sum(1 for d in steps if d < 0), len(steps)], "[months falling, steps]",
+            f"trailing mean, window {w}, from January 2016")
+        put(f"co2.zoom2016.min_max.{w}",
+            [float(v.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)) for v in (min(tm.values()), max(tm.values()))],
+            "ppm", f"lowest and highest point of the {w}-month line from January 2016, rounded half up")
     # remainder
     put("co2.divmod_12", [n // 12, n % 12], "[rows of 12, left over]", f"{n} // 12, {n} % 12", brief=[68, 8])
     put("co2.divmod_check", (n // 12) * 12 + n % 12 == n, "bool", f"{n // 12} × 12 + {n % 12} = {n}")

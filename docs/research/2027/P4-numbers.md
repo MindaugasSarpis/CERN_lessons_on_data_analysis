@@ -122,6 +122,11 @@ Cache: `~/claude_sessions/data-cache/course2027/p4/2026-12-21/` (outside the rep
 | `co2.trail12.first` | 315.37 (to February 1959) | text | computed | `co2_mm_mlo.csv` | first 12-month trailing mean |
 | `co2.trail12.last` | 429.09 (to November 2026) | text | computed | `co2_mm_mlo.csv` | last 12-month trailing mean |
 | `co2.trail12.min_max` | [315.37, 429.09] | ppm | computed | `co2_mm_mlo.csv` | lowest and highest point of the 12-month line |
+| `co2.zoom2016.months` | [131, 130] | [months, steps] | computed | `co2_mm_mlo.csv` | January 2016 to the last row |
+| `co2.zoom2016.falls.1` | [47, 130] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 1, from January 2016 |
+| `co2.zoom2016.min_max.1` | [401.23, 432.34] | ppm | computed | `co2_mm_mlo.csv` | lowest and highest point of the 1-month line from January 2016, rounded half up |
+| `co2.zoom2016.falls.12` | [0, 130] | [months falling, steps] | computed | `co2_mm_mlo.csv` | trailing mean, window 12, from January 2016 |
+| `co2.zoom2016.min_max.12` | [401.23, 429.09] | ppm | computed | `co2_mm_mlo.csv` | lowest and highest point of the 12-month line from January 2016, rounded half up |
 | `co2.divmod_12` | [68, 9] | [rows of 12, left over] | computed | `co2_mm_mlo.csv` | 825 // 12, 825 % 12 |
 | `co2.divmod_check` | True | bool | computed | `co2_mm_mlo.csv` | 68 × 12 + 9 = 825 |
 | `co2.calendar` | 10 + 67 × 12 + 11 = 825 | text | computed | `co2_mm_mlo.csv` | months of 1958, full years, months of 2026 |
