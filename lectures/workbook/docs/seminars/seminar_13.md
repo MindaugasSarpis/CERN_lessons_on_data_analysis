@@ -216,7 +216,7 @@ mean of the two means: 3460.3
 
 The file is read once, outside the clock; only the loop is timed. The
 function `loop_sum` adds the values one after another, as the lecture's
-slide "The Sum as a Loop" does.
+slide "The Sum of the PT Column as a Loop" does.
 
 **Notice:** The five times lie between 0.574 and 0.627 ms; the smallest, 0.574 ms for 91 583 rows, is 6.3 ns a row. The two sums add up to the whole and the two counts to 91 583, so the mean of all rows, 3448.9, follows from the parts. The mean of the two means, 3460.3, does not: the first part has 10 000 rows, the second 81 583.
 
@@ -568,8 +568,10 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
       files read together.
     - The year's mean from the sums and counts, against the mean of the
       twelve monthly means. They differ: say why (section 2).
-    - f from the times on one process and on four, by the lecture's steps:
-      the part that splits = (time on 1 − time on 4) ÷ 0.75; f = that
+    - f from the times on one process and on four, by the lecture's steps
+      (there two processes removed half of the part that splits; four
+      remove three quarters): the part that splits =
+      (time on 1 − time on 4) ÷ 0.75; f = that
       part ÷ the time on 1. The largest speed-up it allows: 1 ÷ (1 − f).
     - The result against your prediction; where they differ, which was
       wrong, and why.

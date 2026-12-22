@@ -46,13 +46,13 @@ class: fill
 
 # A Cut on PT Keeps 3649 of 91 583 **Candidates**
 
-<div class="note-text">PT &gt; 6000 MeV/c: 4% of the candidates kept, 89% of the D⁰ lost.</div>
+<div class="note-text">PT &gt; 6000 MeV/c: 4% of the candidates kept, 89% of the D⁰ lost. On the plot PT is written <em>p</em><sub>T</sub>.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_cut_before_after.svg">
 
 <!--
 **Ask:** the cut throws away 89% of the D⁰ the detector was built to record. Who would choose it, and why?
-**Say:** the lecture follows one collision from the detector to this plot.
+**Say:** the lecture follows one collision from the detector to this plot. The p_T of the plot is the column PT of the file; what it measures comes with its own slide.
 (~2 min)
 -->
 
@@ -82,10 +82,10 @@ hideInToc: true
 <div>
 
 <FormulaSteps steps="
-  \text{rate} = \frac{1}{\text{time between crossings}}
-  = \frac{1 \text{ s}}{25 \text{ ns}}
-  = 40\,000\,000 \text{ a second}
-  = 40 \text{ MHz}
+  \text{rate} = \frac{1}{\text{time apart}}
+  = \frac{1 \; \text{s}}{25 \; \text{ns}}
+  = 40\,000\,000
+  = 40 \; \text{MHz}
 " />
 
 <div class="note-text mt-md">Bunch crossing: two bunches of protons meet. Rate: how many times a second.</div>
@@ -107,10 +107,11 @@ hideInToc: true
 # One Second of LHCb Collisions in **Bytes**
 
 <FormulaSteps steps="
-  \text{this file: } 91\,583 \text{ rows} \times 43 \text{ bytes} = 3.9 \text{ MB}
-  \text{LHCb, one second: } 30\,000\,000 \times 170 \text{ kB} = 5 \text{ TB}
-  \text{a 1 TB laptop disk: full after } 0.2 \text{ s}
-  \text{written to storage: } 10 \text{ GB a second, 1 byte in } 500
+  \text{this file:} \; 91\,583 \times 43 \; \text{bytes} = 3.9 \; \text{MB}
+  \text{LHCb, one second:} \; 30\,000\,000 \times 170 \; \text{kB} = 5 \; \text{TB}
+  \text{to fill a disk of 1 TB:} \; 1 \div 5 = 0.2 \; \text{s}
+  \text{written to storage in one second} = 10 \; \text{GB}
+  \text{stored: 1 byte in} \; 5 \; \text{TB} \div 10 \; \text{GB} = 500
 " />
 
 <div class="note-text mt-md">Bandwidth: the bytes a link or a disk takes per second.</div>
@@ -133,7 +134,7 @@ class: demo
 <RateFunnel src="p13_trigger_rates" experiment="atlas" class="fig-fill mt-sm" />
 
 <!--
-**Do:** start on ATLAS: 40 MHz, 100 kHz, 3 kHz; "1 in 400", "1 in 33", "1 in 13 333". Drag the first level to 1 in 40: 1 MHz go on, and the next level must keep 1 in 333. Press LHCb: 30 MHz in, 1 in 30: 1 MHz and 167 GB a second go on; a 1 TB disk is full after 6 s; storage takes 10 GB a second.
+**Do:** start on ATLAS: 40 MHz, 100 kHz, 3 kHz; "1 in 400", "1 in 33", "1 in 13 333". Drag the first level to 1 in 40: 1 MHz go on, and the next level must keep 1 in 333. Press LHCb: 30 MHz in, 1 in 30: 1 MHz and 167 GB a second go on; a 1 TB disk is full after 6 s; storage takes about 10 GB a second.
 **Say:** on a linear axis the last two bars could not be seen. The looser the first level, the more the next one must take.
 (~3 min)
 -->
@@ -315,7 +316,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">PT: the part of the momentum across the beam, in MeV/c. The count axis is logarithmic.</div>
+<div class="note-text mt-sm">PT, on the plots <em>p</em><sub>T</sub>: the part of the momentum across the beam, in MeV/c. The count axis is logarithmic.</div>
 
 <!--
 **Say:** the beams carry no momentum across their own line, so all of it comes from the collision; the decay of a heavy particle gives its products more. On the count axis each mark is ten times the one below: 233 candidates lie above 12 000 MeV/c.
@@ -329,21 +330,22 @@ class: fill
 
 # The D⁰ Peak on a Background of Random **Pairs**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
 <img class="fig fig-fill" src="/figures/viz_p13_d0_window.svg">
 
 <div>
 
 <FormulaSteps steps="
-  \text{seen in the window: } 55\,112
-  \text{sidebands: } 14\,496 + 13\,318 = 27\,814
-  N_\text{bkg} = 27\,814 \times \frac{48}{40} = 33\,377
-  N_\text{sig} = 55\,112 − 33\,377 = 21\,735
-  \text{signal to background: } 21\,735 \div 33\,377 = 0.65
+  \text{seen} = 55\,112
+  \text{sidebands} = 14\,496 + 13\,318
+  = 27\,814
+  N_{\text{bkg}} = 27\,814 \times \frac{48}{40} = 33\,377
+  N_{\text{sig}} = 55\,112 − 33\,377 = 21\,735
+  \frac{N_{\text{sig}}}{N_{\text{bkg}}} = 0.65
 " />
 
-<div class="note-text mt-md">Error bar: √n of the count in the bin.</div>
+<div class="note-text mt-md">Error bar: √n. Last line: signal to background.</div>
 
 </div>
 
@@ -406,17 +408,16 @@ hideInToc: true
 # Efficiency: the Share of the D⁰ That Is **Kept**
 
 <FormulaSteps steps="
-  \text{of all D}^0\text{, the share that passed}
   \text{efficiency} = \frac{\text{kept D}^0}{\text{all D}^0}
   = \frac{2423}{21\,735} = 0.111 = 11.1\%
-  \text{lost: } 19\,312 \div 21\,735 = 88.9\%
-  \text{the cut demo at 6000: } 11.1\%
+  \text{lost} = \frac{19\,312}{21\,735} = 88.9\%
+  \text{the cut demo at 6000} = 11.1\%
 " />
 
 <div class="note-text mt-md">Efficiency, also called sensitivity or recall.</div>
 
 <!--
-**Say:** the D⁰ row of the four counts: 2423 kept of 21 735. The demo showed the same 11.1%.
+**Say:** of all the D⁰, the share that passed: the D⁰ row of the four counts, 2423 of 21 735. The demo showed the same 11.1%.
 (~2 min)
 -->
 
@@ -431,7 +432,7 @@ hideInToc: true
   = \frac{574}{33\,377} = 1.7\%
   \text{purity} = \frac{\text{kept D}^0}{\text{all kept}}
   = \frac{2423}{2997} = 81\%
-  \text{before the cut: } 21\,735 \div 55\,112 = 39\%
+  \text{purity before the cut} = 21\,735 \div 55\,112 = 39\%
 " />
 
 <div class="note-text mt-md">In a detector the false-alarm rate is called the fake rate.</div>
@@ -454,23 +455,22 @@ hideInToc: true
 <div>
 
 <FormulaSteps steps="
-  \text{the share inherits the count's } \pm
   \frac{n}{N} \pm \frac{\sqrt{n}}{N}
   \frac{3649}{91\,583} = 0.03984
-  \sqrt{3649} = 60.4 , \quad \frac{60.4}{91\,583} = 0.00066
-  \text{kept share: } 3.984 \pm 0.066\%
+  \sqrt{3649} = 60.4
+  \frac{60.4}{91\,583} = 0.00066
+  3.984 \pm 0.066\%
 " />
 
-<div class="note-text mt-md">n: the rows that pass. N: all rows. A count n has the ± √n: 3649 ± 60.</div>
+<div class="note-text mt-md">n: the rows that pass. N: all rows.</div>
 
 </div>
 
 </div>
 
 <!--
-**Say:** every rung is on the slide: a count, its root, both divided by all rows. Read "n over N, plus or minus root n over N".
+**Say:** a count n has the ± √n, 3649 ± 60, and the share inherits it: both are divided by all rows. Read "n over N, plus or minus root n over N".
 **If asked:** times √(1 − share): 0.98 here, so 3.984 ± 0.065%; for a small share the factor is close to 1.
-**If asked:** the efficiency's ± needs the ± of a difference, which is in For the Curious.
 (~2 min)
 -->
 
@@ -478,47 +478,74 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Kept Share, Efficiency and Purity at Five **Cuts**
+# The ± of the Yield After the **Cut**
+
+<FormulaSteps steps="
+  \text{seen} = 2997 \pm \sqrt{2997} = 2997 \pm 54.7
+  \text{sidebands} = 478 \pm \sqrt{478} = 478 \pm 21.9
+  N_{\text{bkg}} = (478 \pm 21.9) \times \frac{48}{40} = 573.6 \pm 26.2
+  \sqrt{54.7^2 + 26.2^2} = 60.7
+  N_{\text{sig}} = 2423 \pm 61
+  61 \div 2423 = 2.5\%
+" />
+
+<div class="note-text mt-md">A factor scales the ±; independent ± add in squares. Without the cut: 21 735 ± 308, 1.4%.</div>
+
+<!--
+**Say:** the yield is a count minus an expected count, and both were counted. The expected 574 comes from 478 candidates, so it carries their ±, scaled by the same 48 ÷ 40.
+**Say:** the cut removes background, and still makes the yield less precise: 2.5% against 1.4%, because it leaves 2423 of the 21 735.
+**If asked:** the efficiency, 2423 ÷ 21 735 = 11.15%, gets ± 0.28% from the 60.7 alone; 21 735 has a ± of its own and contains the 2423, so the full ± is larger work.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Significance z of the D⁰ **Peak**
+
+<FormulaSteps steps="
+  \text{scatter of the random pairs} = \sqrt{574} = 24.0
+  \text{± of the expected 574} = 26.2
+  \sqrt{24.0^2 + 26.2^2} = 35.5
+  z = \frac{N_{\text{sig}}}{35.5} = \frac{2423}{35.5} = 68
+  \text{without the cut:} \; \sqrt{183^2 + 200^2} = 271
+  z = \frac{21\,735}{271} = 80
+" />
+
+<div class="note-text mt-md">z: how many times larger the yield is than the scatter of a window without D⁰.</div>
+
+<!--
+**Say:** the ± of the yield uses what was seen, 2997. z asks how large an excess chance would give with no D⁰ there: random pairs alone, expected 574, scatter by 24.0, and the 574 is known only to ± 26.2.
+**Say:** the same two parts without the cut: the 33 377 random pairs scatter by √33 377 = 183, and their 27 814 sideband candidates give 1.2 × √27 814 = ± 200. The cut lowers z from 80 to 68: a cleaner peak, fewer D⁰.
+**If asked:** N_sig ÷ √N_bkg, here 2423 ÷ 24.0 = 101, holds only for a background known without a ± of its own, as from a large simulation. With these sidebands it is too large by √2.2 = 1.48.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Kept Share, Efficiency, Purity and z at Five **Cuts**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Cut (MeV/c) | Kept share | Efficiency | Purity | Signal to background |
-|--|--|--|--|--|
-| 3 000 | 53.1% | 74.6% | 51.2% | 1.05 |
-| 4 000 | 18.3% | 40.2% | 69.6% | 2.29 |
-| **6 000** | **3.98%** | **11.1%** | **80.8%** | **4.22** |
-| 7 000 | 2.26% | 6.4% | 81.6% | 4.44 |
-| 10 000 | 0.55% | 1.29% | 73.1% | 2.72 |
+| Cut (MeV/c) | Kept share | Efficiency | Purity | z | ± of N<sub>sig</sub> |
+|--|--|--|--|--|--|
+| none | 100% | 100% | 39.4% | 80 | 1.4% |
+| 3 000 | 53.1% | 74.6% | 51.2% | 88 | 1.4% |
+| 4 000 | 18.3% | 40.2% | 69.6% | 95 | 1.5% |
+| **6 000** | **3.98%** | **11.1%** | **80.8%** | **68** | **2.5%** |
+| 7 000 | 2.26% | 6.4% | 81.6% | 53 | 3.3% |
+| 10 000 | 0.55% | 1.29% | 73.1% | 19 | 8.0% |
 
 </div>
 
 <!--
-**Say:** no row is best in every column. The kept share is what the disk must take, the efficiency what is lost, the purity how the plot looks: the cut is a choice.
+**Say:** every column has its best row at another cut: the purest at 7000, the largest z near 4000, the smallest ± near 3000. The kept share is what the disk must take, the efficiency what is lost. The cut is a choice, and it depends on what the file is for.
 **Ask:** which cut for a disk that holds 20% of the candidates?
+**If asked:** in steps of 250 MeV/c the largest z is 95.7 at 3750, the smallest ± 1.38% at 3000 (no cut: 1.42%). z and the ± include the sidebands' own ±.
 (~2 min)
--->
-
----
-hideInToc: true
----
-
-# The Efficiency of a Cut at 4000 **MeV/c**
-
-<QuickCheck>
-<template #task>
-
-At 4000 MeV/c, 8746 of the 21 735 D⁰ are kept. The efficiency?
-
-</template>
-<template #answer>
-
-8746 ÷ 21 735 = 40.2%.
-
-</template>
-</QuickCheck>
-
-<!--
-(~1 min)
 -->
 
 ---
@@ -634,7 +661,7 @@ class: demo
 
 <div class="note-text">The same 32 numbers as the cards. A machine's round lasts one addition.</div>
 
-<PairSum :n="32" class="fig-fill mt-sm" />
+<PairSum src="p13_cards" :n="32" class="fig-fill mt-sm" />
 
 <!--
 **Do:** press "all rounds": 5 rounds, 155, the room's sum.
@@ -650,8 +677,8 @@ hideInToc: true
 
 <FormulaSteps steps="
   32 \to 16 \to 8 \to 4 \to 2 \to 1
-  \text{rounds} = \log_2 N \text{, rounded up}
-  \log_2 32 = 5 \text{, because } 2^5 = 32
+  \text{rounds} = \log_2 \, N \text{, rounded up}
+  \log_2 \, 32 = 5 \quad \text{because} \; 2^5 = 32
 " />
 
 <div class="card card-primary pad-compact table-compact mt-md">
@@ -711,7 +738,7 @@ print(total)
 ```
 
 ```text
-315862089.718998
+315863189.718998
 ```
 
 </div>
@@ -720,9 +747,9 @@ print(total)
 
 | | |
 |--|--|
-| additions | 91 582, one after another |
-| time | 0.60 ms |
-| per row | 6.6 ns |
+| additions | 91 583, one after another |
+| time | 0.63 ms |
+| per row | 6.9 ns |
 
 </div>
 
@@ -732,6 +759,7 @@ print(total)
 
 <!--
 **Say:** this loop is one process on one core, one addition after another. A time without its machine is not a measurement: here the smallest of five runs on the machine named under the table.
+**If asked:** the loop starts from 0.0, so it makes one addition more than the 91 582 of the table of rounds.
 (~2 min)
 -->
 
@@ -746,8 +774,8 @@ hideInToc: true
   tool="a chat assistant that runs Python, the file attached; three new chats"
   date="22 December 2026"
   ran="yes, all three"
-  hand="the loop: 0.60 ms for 91 582 additions"
-  machine="all three: p.map(chunk_sum, chunks) is slower than the loop, 22 to 134 ms; 93–95% of the run is reading the file"
+  hand="the loop: 0.63 ms for 91 583 additions"
+  machine="all three: the sum on a pool of processes takes longer than the loop, 22 to 100 ms where it was timed alone; 93–95% of the run is reading the file"
 />
 
 <!--
@@ -772,7 +800,7 @@ class: fill
 <div class="note-text mt-sm">Overhead: the fixed price of splitting: starting the processes, sending the numbers, collecting the results.</div>
 
 <!--
-**Say:** the check is a stopwatch: the loop 0.60 ms; four processes started each time 13.7 ms, 23 times the loop; four processes already running 2.94 ms; one array operation 0.011 ms. The sums: 315 863 189.718998 and, in four parts, 315 863 189.7190018. The machines were right.
+**Say:** the check is a stopwatch: the loop 0.63 ms; four processes started each time 14.4 ms, 23 times the loop; four processes already running 2.87 ms; one array operation 0.011 ms. The sums: 315 863 189.718998 and, in four parts, 315 863 189.7190018. The machines were right.
 **Say:** at CERN a trigger algorithm is timed on the trigger's own hardware before it may run.
 (~2.5 min)
 -->
@@ -784,13 +812,14 @@ class: demo
 
 # Where Four Processes Become **Faster**
 
-<div class="note-text">The sum repeated over the rows: the price of splitting is fixed, the work grows.</div>
+<div class="note-text">The price of splitting is fixed, the work grows. Each mark is ten times the one before.</div>
 
 <ProcessOverhead src="p13_overhead" class="fig-fill mt-sm" />
 
 <!--
-**Do:** slider at "once over the rows": four processes 13.7 ms against 0.60 ms. Move to 10, 100, 1000 passes: the bars cross between 30 and 100 passes; four processes are faster from 100 passes, 9 158 300 additions; at 1000 the readout shows 620 ms against 175 ms, 3.54 times, not 4.
+**Do:** slider at 1 pass over the rows: four processes 14.4 ms against 0.63 ms for the loop, 23 times the loop. Move to 10, 30, 100, 1000 passes, the sum repeated over the rows: four processes become the shorter bar between 30 and 100 passes; they are faster from 100 passes, 9 158 300 additions; at 1000 the bars read 637 ms and 178 ms, the loop 3.58 times the four processes, not 4.
 **Say:** the price is fixed and the work grows. Four processes still do not give four times.
+**If asked:** the processes were started with Python's method "forkserver"; another method has another fixed price.
 (~3 min)
 -->
 
@@ -817,10 +846,9 @@ hideInToc: true
 <img class="fig mt-sm" src="/figures/viz_p13_amdahl_bar_12.svg">
 
 <FormulaSteps class="mt-md" steps="
-  95 \text{ s} \div 12 = 7.92 \text{ s}
-  5 \text{ s} + 7.92 \text{ s} = 12.9 \text{ s}
+  5 \; \text{s} + 95 \; \text{s} \div 12 = 12.92 \; \text{s}
   \text{speed-up} = \frac{\text{time on one core}}{\text{time on 12 cores}}
-  = \frac{100}{12.9} = 7.74
+  = \frac{100}{12.92} = 7.74
 " />
 
 <!--
@@ -840,7 +868,7 @@ hideInToc: true
 | Cores | The 95 s become | Whole run | Speed-up |
 |--|--|--|--|
 | 1 | 95 s | 100 s | 1 |
-| 12 | 7.92 s | 12.9 s | 7.74 |
+| 12 | 7.92 s | 12.92 s | 7.74 |
 | 100 | 0.95 s | 5.95 s | 16.8 |
 | 16 384 | 0.006 s | 5.006 s | 19.98 |
 | any number | more than 0 | more than 5 s | under 20 |
@@ -861,18 +889,17 @@ hideInToc: true
 # Amdahl's **Law**
 
 <FormulaSteps steps="
-  f = \frac{95}{100} = 0.95
-  1 − f = 0.05
-  (1 − f) + \frac{f}{\text{cores}}
-  \text{speed-up} = \frac{1}{(1 − f) + \frac{f}{\text{cores}}}
-  = \frac{1}{0.05 + \frac{0.95}{12}} = \frac{1}{0.1292} = 7.74
-  \text{ever more cores: } \frac{1}{1 − f} = 20
+  f = \frac{95}{100} = 0.95 , \quad 1 − f = 0.05
+  \text{share of the one-core time} = (1 − f) + f \div \text{cores}
+  \text{speed-up} = \frac{1}{(1 − f) + f \div \text{cores}}
+  = \frac{1}{0.05 + 0.95 \div 12} = \frac{1}{0.1292} = 7.74
+  \text{ever more cores:} \; \frac{1}{1 − f} = 20
 " />
 
 <div class="note-text mt-md">f: the share of the work that splits, read "f". Gene Amdahl, 1967.</div>
 
 <!--
-**Say:** line by line: f, the share that splits; 1 − f, the share that does not; the run on several cores as a share of the one-core time; the speed-up is one over it; the round run's numbers through it; and with ever more cores the second term vanishes.
+**Say:** line by line: f, the share that splits, and 1 − f, the share that does not; the run on several cores as a share of the one-core time; the speed-up is one over it; the round run's numbers through it; and with ever more cores the second term vanishes.
 (~3 min)
 -->
 
@@ -880,21 +907,51 @@ hideInToc: true
 hideInToc: true
 ---
 
-# f of the Sum of PT, from Two Measured **Times**
+# f of the Sum of PT, from One and Two **Processes**
 
 <FormulaSteps steps="
-  \text{1000 passes: one process } 620 \text{ ms, four } 175 \text{ ms}
-  \text{four processes remove three quarters of the part that splits}
-  620 − 175 = 445 \text{ ms}, \quad 445 \div 0.75 = 593 \text{ ms}
-  \text{the rest: } 620 − 593 = 27 \text{ ms}
-  f = \frac{593}{620} = 0.956
-  \text{12 cores: } \frac{1}{0.044 + \frac{0.956}{12}} = 8.09 , \quad \text{ever more: } \frac{1}{0.044} = 22.7
+  \text{1 process} = 633 \; \text{ms}, \quad \text{2 processes} = 330 \; \text{ms}
+  \text{half of the part that splits} = 633 − 330 = 303 \; \text{ms}
+  \text{the part that splits} = 2 \times 303 = 606 \; \text{ms}
+  \text{the rest} = 633 − 606 = 27 \; \text{ms}
+  f = \frac{606}{633} = 0.957
+  \text{12 cores:} \; \frac{1}{0.043 + 0.957 \div 12} = 8.15 , \quad \text{at most} \; \frac{1}{0.043} = 23.3
 " />
 
-<div class="note-text mt-md">Timed on a Ryzen 7 9800X3D with 16 logical cores, 22 December 2026.</div>
+<div class="note-text mt-md">The sum repeated 1000 times, on a Ryzen 7 9800X3D with 16 logical cores, 22 December 2026.</div>
 
 <!--
-**Say:** the law on this deck's own sum and this machine's own times: f is measured, not chosen. The 27 ms are the overhead of the timing slide and the parts that run one after another.
+**Say:** the law on this deck's own sum and this machine's own times: f is measured, not chosen. The same program ran twice, once with one process and once with two; both times include starting the processes. The 27 ms are that overhead and the parts that run one after another.
+**If asked:** the loop of the demo took 637 ms, this program with one process 633 ms: two timings of the same work differ by a few milliseconds. With 637 in place of 633, f would be 0.964 and the ceiling 28.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+clicks: 2
+---
+
+# The Law's Times for Four and Eight **Processes**
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| Processes | Predicted | Measured |
+|--|--|--|
+| 4 | 27 + 606 ÷ 4 = 178.5 ms | <span v-click="1">178 ms</span> |
+| 8 | 27 + 606 ÷ 8 = 102.8 ms | <span v-click="2">107 ms, 4% longer</span> |
+
+</div>
+
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p13_law_times_0.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p13_law_times_1.svg">
+<img v-if="$clicks >= 2" class="fig fig-fill mt-sm" src="/figures/viz_p13_law_times_2.svg">
+
+<!--
+**Ask:** before the clicks: will the measured time of eight processes lie above the predicted one, on it or under it?
+**Do:** click: 178 ms, on the curve, 0.5 ms under the predicted time. Click: 107 ms, 4.2 ms above it. The hollow points, one and two processes, gave the 27 and the 606, so they lie on the law by construction.
+**Say:** the check of a law is a time it was not fitted to. Eight take 4% longer than predicted: the law has no term that grows with the number of processes, and starting eight costs more than starting two.
+**If asked:** the machine has 8 cores that run 16 threads; with all eight busy the clock is lower and the memory is shared, so some of the 4% may come from there. The times are each the smallest of five. With the loop's 637 ms in place of 633, the predicted time is 99.8 ms and eight processes are 7% longer: longer in both cases.
 (~2 min)
 -->
 
@@ -907,10 +964,10 @@ class: demo
 
 <div class="note-text">Both axes are logarithmic: each mark is ten times the one below.</div>
 
-<AmdahlLaw :f="0.95" :cores="12" measured-src="p13_overhead" class="fig-fill mt-sm" />
+<AmdahlLaw :f="0.95" :cores="12" measured-src="p13_amdahl" class="fig-fill mt-sm" />
 
 <!--
-**Do:** f = 95%, 12 cores: 7.74. Press 16 384: 19.98, under the ceiling of 20. Press "measured": f = 95.6%: 3.54 on 4 cores, as timed; 8.09 on 12; ceiling 22.7. Press 99%: 10.81 on 12 cores, ceiling 100. Press 50%: at most 2.
+**Do:** f = 95%, 12 cores: 7.74. Press 16 384: 19.98, under the ceiling of 20. Press "measured": f = 95.7% from one and two processes, 8.15 on 12 cores, ceiling 23.3; the timed points lie at 1.92 on 2 (hollow: it gave f), 3.56 on 4 (the curve: 3.54) and 5.92 on 8 (the curve: 6.15). On these axes the point at 8 sits on the curve to the eye; the table beside the plot shows the difference, the 4% of the slide before. Press 99%: 10.81 on 12 cores, ceiling 100. Press 50%: at most 2.
 **Say:** the dotted line is all of the work splitting; every real program bends away from it.
 (~4 min)
 -->
@@ -958,9 +1015,9 @@ hideInToc: true
 # Time to Move a File: Size ÷ **Bandwidth**
 
 <FormulaSteps steps="
-  100 \text{ Mbit/s} \div 8 = 12.5 \text{ MB/s}
+  100 \; \text{Mbit/s} \div 8 = 12.5 \; \text{MB/s}
   \text{time} = \frac{\text{size}}{\text{bandwidth}}
-  = \frac{3.9 \text{ MB}}{12.5 \text{ MB/s}} = 0.31 \text{ s}
+  = \frac{3.9 \; \text{MB}}{12.5 \; \text{MB/s}} = 0.31 \; \text{s}
 " />
 
 <div class="note-text mt-md">A link of 100 Mbit/s: 8 bits to the byte.</div>
@@ -998,8 +1055,9 @@ hideInToc: true
 
 <FormulaSteps steps="
   \text{time} = \frac{\text{distance}}{\text{speed}}
-  = \frac{1645 \text{ km}}{200\,000 \text{ km/s}} = 8.2 \text{ ms}
-  \text{there and back: } 16.5 \text{ ms}
+  = \frac{1645 \; \text{km}}{200\,000 \; \text{km/s}}
+  = 8.23 \; \text{ms}
+  \times \, 2 = 16.5 \; \text{ms}
 " />
 
 <div class="note-text mt-md">Round trip: a request there and its answer back. Light in glass fibre: about 200 000 km/s.</div>
@@ -1031,7 +1089,7 @@ class: live
 
 ```text
 $ ping -c 4 cern.ch
-64 bytes from 188.184.77.250: icmp_seq=0 time=41.9 ms
+64 bytes from ...: icmp_seq=0 time=41.9 ms
 round-trip min/avg/max = 41.9/42.0/42.1 ms
 ```
 
@@ -1043,8 +1101,8 @@ round-trip min/avg/max = 41.9/42.0/42.1 ms
 
 ```text
 $ ping cern.ch
-Reply from 188.184.77.250: bytes=32 time=42ms
-Minimum = 42ms, Maximum = 42ms, Average = 42ms
+Reply from ...: bytes=32 time=42ms
+Minimum = 42ms, ... Average = 42ms
 ```
 
 </div>
@@ -1074,12 +1132,13 @@ hideInToc: true
 </template>
 <template #answer>
 
-91 583 × 0.042 s = 3846 s: 64 min. One request: 0.35 s.
+91 583 × 0.042 s = 3846 s: 64 min. One request: 0.36 s.
 
 </template>
 </QuickCheck>
 
 <!--
+**Say:** one request for the whole file waits once: 0.042 s, then 0.314 s of sending, 0.36 s.
 (~1 min)
 -->
 
@@ -1092,10 +1151,10 @@ class: demo
 
 <div class="note-text">Packet: a piece of about 1500 bytes, sent on its own; 3.9 MB is 2618 packets.</div>
 
-<PacketRoute :size-bytes="3926142" :rtt-ms="42" :mbit="100" class="fig-fill mt-sm" />
+<PacketRoute src="p13_route" :size-bytes="3926142" :rtt-ms="42" :mbit="100" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on 3.9 MB at 100 Mbit/s and 42 ms: 0.042 + 0.31 = 0.35 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.042 + 0.031 = 0.07 s, "waiting is the larger part". Press "one request per row": 64 min for the 3.9 MB, the quick check's number, and the faster link does not shorten it.
+**Do:** opens on 3.9 MB at 100 Mbit/s and 42 ms: 0.042 + 0.314 = 0.36 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.042 + 0.031 = 0.07 s, "waiting is the larger part". Press "one request per row": 91 583 requests, 91 583 packets of about 43 bytes of the file each, and 64 min for the 3.9 MB, the quick check's number; the faster link does not shorten it.
 **Say:** two numbers describe a link: how much it carries a second, and how long one answer takes. The web was written at CERN to move documents between institutes: the proposal of the quote.
 (~3 min)
 -->
@@ -1130,6 +1189,27 @@ class: "fill cern"
 <!--
 **Say:** a grid: computing centres in many countries joined to run jobs and store data as one. A tier is a role, not a size: Tier 0 is the CERN Data Centre, 10 000 servers and 450 000 cores, with all raw data on tape and the first reconstruction; fifteen Tier 1 centres keep second copies and reprocess; about 170 Tier 2 sites, mostly universities, simulate and analyse. Every site runs a batch system of its own.
 **If asked:** over 2 million tasks a day for more than 12 000 physicists; CERN gives about 20% of the resources.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Amdahl's Law on 1.4 Million **Cores**
+
+<FormulaSteps steps="
+  \text{one job,} \; f = 0.95 \text{:} \; \frac{1}{0.05 + 0.95 \div 1\,400\,000} = 20.0
+  \text{the two terms equal:} \; 1 − f = f \div \text{cores} \approx \frac{1}{1\,400\,000} = 0.000\,000\,7
+  \text{then speed-up} = \frac{1}{2 \div 1\,400\,000} = 700\,000
+  \text{jobs:} \; \frac{2\,000\,000 \; \text{a day}}{86\,400 \; \text{s}} = 23 \; \text{finished a second}
+" />
+
+<div class="note-text mt-md">The law bounds one job. Jobs that need nothing from each other run at the same time.</div>
+
+<!--
+**Say:** one run with 5% that does not split ends 20 times sooner on the whole grid, as on 16 384 cores. The law's denominator, (1 − f) + f ÷ cores, is a sum of two terms. When the part that does not split is as small as the share of one core, the terms are equal, the sum is twice one of them, and the speed-up is half the number of cores: 700 000. That needs 1 − f near 0.000 000 7: 0.7 s of a run of a million seconds.
+**Say:** the grid is not one fast computer. Its two million jobs a day each run on a few cores, and none waits for another's result, so the ceiling of 20 holds for each job and not for the day.
 (~2 min)
 -->
 
@@ -1171,8 +1251,9 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_collision_to_plot.svg">
 
 <!--
-**Say:** the answer to the opening question: the cut is the price of a disk of fixed size and of a clean peak. 30 MHz of crossings, about 500 graphics cards keep 1 in 30, the second level, about 10 GB a second to storage, Tier 0, the grid, a file of 91 583 rows and 3.9 MB, a laptop: 0.35 s to fetch, a millisecond to sum; then four counts and the ± of the kept share.
-**Say:** the cut at 5930 was chosen by hand, by reading four counts.
+**Say:** the answer to the opening question: the cut at 6000 buys a file 25 times smaller and a purer peak, 81% against 39%. It costs 89% of the D⁰, z falls from 80 to 68, and the ± of the yield grows from 1.4% to 2.5%.
+**Say:** the path: 30 MHz of crossings, about 500 graphics cards keep 1 in 30, the second level, about 10 GB a second to storage, Tier 0, the grid, a file of 91 583 rows and 3.9 MB, a laptop: 0.36 s to fetch, a millisecond to sum; then four counts and the ± of the kept share.
+**Say:** the cut at 6000 was chosen by hand, by reading four counts.
 **If asked:** the chain shows LHCb's trigger since 2022; the masterclass file holds collisions of 2011 (the portal's masterclass page; LHCb's masterclass proceedings say 2012), when the first level was hardware: below 1.1 MHz, then software that stored about 3 kHz.
 (~2 min)
 -->
@@ -1187,9 +1268,9 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Trigger | say why a trigger exists and which chip decides at each level; give a cut's four counts, its efficiency and the ± of its kept share |
-| Cores | tell parallel from sequential work, time a loop on one process and on four, and compute a speed-up and its ceiling from f |
-| Machines | estimate a transfer time from size, bandwidth and round trip, and say why a job is sent to the data |
+| Trigger | say why a trigger exists and which chip decides at each level; give a cut's four counts, its efficiency, and the z and the ± of the yield it leaves |
+| Cores | tell parallel from sequential work, time a loop on one process and on four, get f from two times and predict a third |
+| Machines | estimate a transfer time from size, bandwidth and round trip, and say why a job is sent to the data and what a million cores do for one job |
 
 </div>
 
@@ -1208,21 +1289,18 @@ Derivations and second examples, for after the lecture.
 
 ---
 hideInToc: true
+class: demo
 ---
 
-# The Two Times Predict a **Third**
+# The Cuts with the Largest z and the Smallest **±**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="note-text">z and the ± of the yield include the sidebands' own ±.</div>
 
-| 1000 passes | Predicted | Measured |
-|--|--|--|
-| one process | – | 620 ms |
-| two processes | 27 + 593 ÷ 2 = 324 ms | 333 ms |
-| four processes | – | 175 ms |
+<TriggerCut src="p13_d0_trigger" :cut="4000" view="z" sync-id="z" class="fig-fill mt-sm" />
 
-</div>
-
-<div class="note-text mt-md">27 ms that do not split and 593 ms that do, from the times on one and four processes.</div>
+<!--
+**Do:** opens at 4000: z = 95.4, ± 1.50%. Press "smallest ±": 3000, z = 88.0, ± 1.38%. Press "largest z": 3750, z = 95.7, ± 1.44%. Press "purest": 7000, purity 81.6%, z = 53.1, ± 3.27%.
+-->
 
 ---
 hideInToc: true
@@ -1262,28 +1340,16 @@ hideInToc: true
 
 ---
 hideInToc: true
----
-
-# The ± of a Yield After a Sideband **Subtraction**
-
-<FormulaSteps steps="
-  \text{seen: } 2997 \pm \sqrt{2997} = 2997 \pm 54.7
-  \text{sidebands: } 478 \pm 21.9 , \quad \times \frac{48}{40} : 573.6 \pm 26.2
-  \sqrt{54.7^2 + 26.2^2} = 60.7
-  N_\text{sig} = 2423 \pm 61
-  2423 \div 21\,735 = 11.15 \pm 0.28\%
-" />
-
-<div class="note-text mt-md">Independent uncertainties add in squares. 21 735 has a ± of its own, and the 2423 are among them: the full ± is larger work.</div>
-
----
-hideInToc: true
 class: demo
 ---
 
 # One Access, from a Register to **CERN**
 
-<MemoryScale view="human" extras class="fig-fill mt-sm" />
+<MemoryScale src="p13_memory" view="human" extras class="fig-fill mt-sm" />
+
+<!--
+**Do:** opens in human time, the hard disk and the other computer added: a register 1 second, RAM 5.6 minutes, a hard disk 1.1 years; Vilnius to CERN and back, 42 ms, 4.4 years.
+-->
 
 ---
 hideInToc: true

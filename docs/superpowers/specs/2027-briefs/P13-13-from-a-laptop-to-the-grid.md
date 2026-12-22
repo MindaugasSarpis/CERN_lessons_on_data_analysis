@@ -138,7 +138,7 @@ observed spread, uses the full expression.
 **The ± of the yield, For the Curious only (computed):** seen 2997 ± 54.7
 (√2997); expected 573.6 ± 26.2 (1.2 × √478); the yield 2423 ± 60.7
 (√(54.7² + 26.2²)), written 2423 ± 61. As a share of 21 735:
-11.15 ± 0.28%. The denominator is a yield too (21 735 ± 309, P11's
+11.15 ± 0.28%. The denominator is a yield too (21 735 ± 308, P11's
 number), and the 2423 are among the 21 735, so the two are not
 independent; the 0.28% leaves that out.
 
@@ -184,7 +184,7 @@ rounds (2²⁰ = 1 048 576); a billion 30 (2³⁰ = 1 073 741 824).
 | Cores | The 95 s become | Whole run | Speed-up |
 |--|--|--|--|
 | 1 | 95 s | 100 s | 1 |
-| 12 | 7.92 s | 12.9 s | 7.74 |
+| 12 | 7.92 s | 12.92 s | 7.74 |
 | 100 | 0.95 s | 5.95 s | 16.8 |
 | 16 384 | 0.006 s | 5.006 s | 19.98 |
 | any number | more than 0 | more than 5 s | under 20 |
@@ -223,7 +223,7 @@ the byte). 3 926 142 bytes ÷ 12.5 MB/s = 0.31 s. 1 TB = 10¹² bytes ÷
 petabyte at 100 Gbit/s: 80 000 s, 22 h. 3.9 MB in packets of 1500 bytes:
 2618 packets. Vilnius–CERN along the surface: 1645 km (great circle,
 54.69° N 25.28° E to 46.23° N 6.06° E); light in glass about
-200 000 km/s (*verify*); one way 8.2 ms, there and back 16.5 ms;
+200 000 km/s (*verify*); one way 8.23 ms, there and back 16.5 ms;
 `ping cern.ch` from Vilnius 46 ms (the 2026 measurement; *to measure*).
 91 583 requests × 46 ms = 4213 s = 70 min; one request: 0.046 + 0.31 =
 0.36 s; at 1 Gbit/s 0.046 + 0.031 = 0.08 s. 46 ms ÷ 100 ns = 460 000.
@@ -517,7 +517,7 @@ fraction bar was laddered in P1, so it needs no rung of its own here.
 - Note: **Say:** a picture of where the time goes, with round numbers so that the arithmetic can be done aloud.
 
 **37 · The Same Run on 12 **Cores**** · default, `FormulaSteps` · adapts L15 "Speeding Up One Part" (numbers before letters) · 2.5 min
-- The bar again, its 95 s cut into 12 pieces side by side. Steps: 95 s ÷ 12 = 7.92 s; 5 s + 7.92 s = 12.9 s; speed-up = `\frac{\text{time on one core}}{\text{time on 12 cores}}` = `\frac{100}{12.9}` = 7.74.
+- The bar again, its 95 s cut into 12 pieces side by side. Steps: 95 s ÷ 12 = 7.92 s; 5 s + 7.92 s = 12.92 s; speed-up = `\frac{\text{time on one core}}{\text{time on 12 cores}}` = `\frac{100}{12.92}` = 7.74.
 - Term defined here: speed-up.
 - Note: **Ask:** twelve cores, 7.74 times: where did the rest go?
 
@@ -560,7 +560,7 @@ fraction bar was laddered in P1, so it needs no rung of its own here.
 - Note: **Say:** a petabyte on a link of 100 Gbit/s: 22 hours again.
 
 **46 · The Limit Set by **Light**** · `grid-side`, `FormulaSteps` · L15 slide; NEW figure `viz_network_light.svg` (a map sketch, Vilnius to Geneva, 1645 km) · 2 min
-- Steps on the left, the map on the right: time = `\frac{\text{distance}}{\text{speed}}`; `\frac{1645 km}{200 000 km a second}` = 8.2 ms; there and back: 16.5 ms.
+- Steps on the left, the map on the right: time = `\frac{\text{distance}}{\text{speed}}`; `\frac{1645 km}{200 000 km a second}` = 8.23 ms; there and back: 16.5 ms.
 - Caption: "Round trip: a request there and its answer back. Light in glass fibre covers about 200 000 km a second."
 - Term defined here: round trip.
 - Note: **Say:** no link answers from CERN in less than 16.5 ms, whatever its bandwidth.
@@ -575,7 +575,7 @@ fraction bar was laddered in P1, so it needs no rung of its own here.
 
 **49 · A File in Packets from Vilnius to **CERN**** · `class: demo` · NEW `PacketRoute` · 3 min
 - Caption: "Packet: a piece of about 1500 bytes, sent on its own; 3.9 MB is 2618 packets."
-- The demo adds the two numbers the room already has: the round trip (slides 46–47) and size ÷ bandwidth (slides 44–45). The far end of the route is labelled "info.cern.ch · the address of the first website, CERN, 1991" (*verify*).
+- The demo adds the two numbers the room already has: the round trip (slides 46–47) and size ÷ bandwidth (slides 44–45). The far end of the route is labelled "info.cern.ch · the address of the first website", with no year: the source gives the address, the first server ran at CERN by the end of 1990, and 1991 is the year the software was released.
 - **Do:** opens on 3.9 MB at 100 Mbit/s and 46 ms: 0.046 + 0.31 = 0.36 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.08 s, "waiting is the larger part". Press "one request per row": 70 min for the 3.9 MB, the quick check's number, and the faster link does not shorten it. Two presses, 3 min; the terabyte stays on slide 45 (its button is in the component for questions).
 - **Say:** two numbers describe a link: how much it carries a second, and how long one answer takes. The web was written at CERN to move documents between institutes: the proposal of the quote slide.
 
@@ -614,14 +614,14 @@ fraction bar was laddered in P1, so it needs no rung of its own here.
 
 | Notion | Here | Rungs, as consecutive slides | Numbers |
 |--|--|--|--|
-| Speed-up and Amdahl's law | laddered | 36 the picture (the bar); 37 words and the first number (12 cores); 38 the small case repeated (a table of cores); 39 the symbols, f first, a line per click, the number pushed through; 40 the deck's own measured times through the same expression; 41 the check (`AmdahlLaw` shows 7.74, 19.98 and the measured 3.1); 42 a quick check | 100 s, 95 s, 12.9 s, 7.74, 19.98, 20; 623 ms, 200 ms, f = 0.905, 5.87, 10.5 |
+| Speed-up and Amdahl's law | laddered | 36 the picture (the bar); 37 words and the first number (12 cores); 38 the small case repeated (a table of cores); 39 the symbols, f first, a line per click, the number pushed through; 40 the deck's own measured times through the same expression; 41 the check (`AmdahlLaw` shows 7.74, 19.98 and the measured 3.1); 42 a quick check | 100 s, 95 s, 12.92 s, 7.74, 19.98, 20; 623 ms, 200 ms, f = 0.905, 5.87, 10.5 |
 | Window, sidebands, yield | recall slide 17 | the picture; seen; the two sideband counts added; × 48 ÷ 40; the difference; the ratio; the same steps after the cut on slide 19 | 55 112; 14 496 + 13 318 = 27 814; 33 377; 21 735; 0.65; 256 + 222 = 478; 574 |
 | Efficiency, false-alarm rate, purity | defined again | 18 the demo; 19 the four counts (truth in the rows); 20 and 21 the ratios with their numbers, efficiency and false-alarm rate along a row, purity down a column; 24 a quick check | 2423, 19 312, 574, 32 803; 11.1%, 1.7%, 81% |
 | The ± of a share, ± = √n ÷ N × √(1 − share) (small share: the last factor is 1) | recall slide 22, small-share form; the factor in the `**If asked:**` | the drawing, words, the symbols by clicks (stacked fractions), 3649 and 91 583 through | 3.984 ± 0.066%; with the factor 0.98: 3.984 ± 0.065% |
 | The ± of a yield | For the Curious 4 only | seen ± √seen; expected ± 1.2 × √478; added in squares; the remark on the denominator | 2423 ± 61; 11.15 ± 0.28% |
 | log₂ N as rounds | recall slide 30 | 28 the room; 29 the demo; 30 words, symbol, numbers; 31 a quick check | 5, 17, 20, 30 |
 | The logarithmic axis | recall lines on 8, 16, 41, 45 | "each mark ten times the one below" | – |
-| Rate; bytes a second; time = size ÷ bandwidth; time = distance ÷ speed; round trip + size ÷ bandwidth | arithmetic in `FormulaSteps` on 6, 7, 44, 46; the sum of the last two in `PacketRoute` on 49, after both | words, then the numbers | 40 MHz; 5 TB; 0.31 s; 22 h; 8.2 ms; 0.36 s |
+| Rate; bytes a second; time = size ÷ bandwidth; time = distance ÷ speed; round trip + size ÷ bandwidth | arithmetic in `FormulaSteps` on 6, 7, 44, 46; the sum of the last two in `PacketRoute` on 49, after both | words, then the numbers | 40 MHz; 5 TB; 0.31 s; 22 h; 8.23 ms; 0.36 s |
 
 Symbol budget: one new symbol, f, with the registry's symbol card on
 slide 39, "f: the share of the work that splits" (`notation.json`; in P10
@@ -683,22 +683,27 @@ ms: a Python loop, one array operation, four processes. Control: a slider
 times; "four processes ÷ loop"; the fixed price (the four-process time at
 one pass); "four processes are faster from … additions". The slider stops
 only at measured points, so every number shown was measured. Under the
-plot, small: the machine, the system, the Python version, the start
-method. Data: `p13_overhead.json`; its times at 1000 passes are the two
-times of slide 40. Instruction: "Give the processes more work; watch the
-bars cross." If it is not built in time, slide 34's figure and a table of
-the seven points stand in.
+plot, small, on one line: the machine, the system by its short name, the
+Python version and the date (the start method stays in the file and in the
+slide's note). Colours as in the figure of the four times: the loop C1,
+four processes C2, the array operation C3. Data: `p13_overhead.json`; its
+times at 1000 passes are the two times of slide 40. Instruction: "Give the
+processes more work; compare the two bars." (horizontal bars do not cross).
+If it is not built in time, slide 34's figure and a table of the seven
+points stand in.
 
 **NEW `PacketRoute`.** Shown after the round trip and size ÷ bandwidth
 have each had their slide. Draws a line from Vilnius to CERN (1645 km)
-with three routers, the far end labelled "info.cern.ch · the address of
-the first website, CERN, 1991", the file as a row of packets leaving one
+with routers on it (three diamonds, a drawing: no router was counted, so
+no number of routers is printed; the recorded ping came back with ttl=48,
+about 16 routers from a start of 64), the far end labelled
+"info.cern.ch · the address of the first website", the file as a row of packets leaving one
 after another, and a time bar in two parts, "waiting for the answer" and
 "sending the bytes". Controls: a slider for the bandwidth (10 Mbit/s to
 100 Gbit/s in steps of 1, 2, 5); a slider for the round trip (16.5 ms,
 the limit set by light, to 300 ms; opens at 46); buttons "3.9 MB" and
 "1 TB"; a switch "one request / one request per row"; `reset`. Printed:
-the packets (2618); the transfer time = round trip + size ÷ bandwidth with
+the packets (2618; with one request per row 91 583, one per answer); the transfer time = round trip + size ÷ bandwidth with
 both terms (0.046 + 0.31 = 0.36 s; 22 h for 1 TB); in words, which part is
 the larger. The model is stated in the header and the note: one wait, then
 the bytes at the full rate; no slow start, no lost packets. Instruction:
@@ -757,7 +762,7 @@ WLCG (51), with the corner tag, the address in its `note-text` and a label
 that places this lecture's file on the tiers. The lecture's line runs
 through the triggers (slides 8 and 15), the batch system and the grid
 (50–53) and the answer (54). The web is two dated lines: the quote of
-slide 2 (March 1989) and the label at the far end of `PacketRoute` (1991);
+slide 2 (March 1989) and the label at the far end of `PacketRoute` (the address, no year);
 the page itself is For the Curious 12. Addresses: `wlcg.web.cern.ch`
 (answered on 16 Dec 2026); `home.cern/science/computing/grid` and
 `home.cern/science/computing/data-centre` (numbers read);
@@ -1185,3 +1190,60 @@ shared briefs.
    assume the 2027 pages are numbered by week; the manifest decides on the
    build day.
 5. The name of the shared 2 × 2 component is for the components brief.
+
+## 10. Corrections after the review of the course (22 December 2026)
+
+The deck was corrected after a review of all lectures; where this brief
+says something else, this section holds. Slide numbers are the deck's own
+(78 slides, 58 to the Recap).
+
+1. **f from one and two processes (slides 41, 42).** f was computed from
+   one and four processes and then shown to give the time on four, which it
+   does by construction. Now the program runs with 1, 2, 4 and 8 processes
+   at 1000 passes, each time including the start of the processes: 633,
+   330, 178 and 107 ms (Ryzen 7 9800X3D, 16 logical cores, 22 December
+   2026; the smallest of five, the cases taking turns, other programs under
+   one core). From the first two: 2 × (633 − 330) = 606 ms split, 27 ms do
+   not, f = 0.957; 8.15 on 12 cores, ceiling 23.3. Predicted for four 178.5
+   ms, measured 178; for eight 102.8 ms, measured 107 (4% longer). The
+   first For the Curious item ("The Two Times Predict a Third") is dropped.
+2. **The ± of the yield and the significance z (slides 23–25).** The yield
+   slide moves from For the Curious to the main path. z = N_sig ÷ √(N_bkg +
+   (1.2 √sidebands)²) = 2423 ÷ 35.5 = 68 at 6000 MeV/c, 80 without the cut;
+   N_sig ÷ √N_bkg = 101 holds only for a background known without a ± of
+   its own. The table of cuts gets a row "none" and the columns z and ± of
+   N_sig in place of signal to background: z 80, 88, 95, 68, 53, 19; ± 1.4,
+   1.4, 1.5, 2.5, 3.3, 8.0%. In steps of 250 MeV/c the purest cut is 7000,
+   the largest z 3750 (95.7), the smallest ± 3000 (1.38%). The quick check
+   on the cut at 4000 is dropped: it repeated a question of Check Yourself.
+   A second `TriggerCut` with `view="z"` is in For the Curious (slide 60).
+3. **Amdahl's law on the grid (slide 54, new).** f = 0.95 on 1 400 000
+   cores gives 20.0; half the cores' worth needs 1 − f = 0.000 000 7; the
+   grid finishes 2 000 000 jobs a day, 23 a second, because they need
+   nothing from each other.
+4. **Numbers.** The sum printed by the loop is 315863189.718998; it makes
+   91 583 additions, starting from 0.0; 5 s + 7.92 s = 12.92 s; light 8.23
+   ms one way; one request 0.042 + 0.314 = 0.36 s.
+5. **Figures.** The static figures are the family `p13`
+   (`figures/src/p13_figures.py`, `viz_p13_*`), not the families named in
+   this brief.
+6. **Data for the demos.** `AmdahlLaw` reads `measured-src="p13_amdahl"`;
+   `p13_d0_trigger.json` carries z, `err_sig`, `err_sig_pct` for each cut
+   and the three `marks`; `p13_overhead.json` carries `processes_1000`.
+7. **Minutes.** 123.5 to the Recap (116.5 before).
+8. **The demos as built.** Every demo reads a data file of this week, all
+   written by `figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py`:
+   `RateFunnel` `p13_trigger_rates` (with `slider_stops`, `axis_hz` and
+   LHCb's disk of 1 TB and its stored bytes); `TriggerCut` `p13_d0_trigger`
+   (with `pt_hist` and the mass histogram of each cut, `mass_hist.by_cut`);
+   `PairSum` `p13_cards` (the 32 numbers); `ProcessOverhead`
+   `p13_overhead`; `AmdahlLaw` `p13_amdahl` (with `points` and `marks`);
+   `PacketRoute` `p13_route`; `MemoryScale` `p13_memory` (the levels of
+   week 2 and this week's round trip of 42 ms). `TriggerCut`, `AmdahlLaw`
+   and `PairSum` keep their 2026 form under `components/edition2026/` and
+   show the 2027 one when `src` (or `measured-src`, `f`) is set.
+   `AmdahlLaw` draws its curve with f = 0.957 as slide 41 prints it: 3.54
+   on four and 6.15 on eight, where the predicted times give 3.55 and
+   6.16. `TriggerCut` draws its 2 × 2 table itself, in the layout of
+   `ThresholdCounts`: no shared table component exists that a demo can
+   hold. `VideoPlayer` has the prop `credit`.

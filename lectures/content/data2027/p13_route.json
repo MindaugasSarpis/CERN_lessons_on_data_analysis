@@ -1,0 +1,45 @@
+{
+ "model": "time = round trip + size × 8 ÷ bandwidth: one wait, then the bytes at the full rate; no slow start, no lost packets",
+ "near": "Vilnius",
+ "far": "CERN",
+ "km": 1645.0,
+ "routers_drawn": 3,
+ "routers_note": "drawing only: how many diamonds stand on the line. No router was counted; the recorded ping (p13_overhead.json, ttl=48) does not give their number",
+ "far_label": "info.cern.ch · the address of the first website",
+ "far_label_sources": [
+  "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+ ],
+ "light_round_trip_ms": 16.5,
+ "round_trip_measured_ms": 42,
+ "round_trip_max_ms": 300,
+ "round_trip_step_ms": 0.5,
+ "packet_bytes": 1500,
+ "files": [
+  {
+   "id": "file",
+   "label": "3.9 MB",
+   "bytes": 3926142,
+   "rows": 91583
+  },
+  {
+   "id": "tb",
+   "label": "1 TB",
+   "bytes": 1000000000000
+  }
+ ],
+ "mbit_stops": [
+  10,
+  20,
+  50,
+  100,
+  200,
+  500,
+  1000,
+  2000,
+  5000,
+  10000,
+  20000,
+  50000,
+  100000
+ ]
+}

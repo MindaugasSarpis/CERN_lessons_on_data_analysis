@@ -10,10 +10,13 @@ Run with the canonical environment, from anywhere:
 
 A plain run reads every source, checks its SHA-256 and writes the numbers. It
 reads p13_overhead.json (the times) and never writes it. `--measure` times the
-sum of the column PT on this machine (each time the smallest of five runs),
-pings cern.ch, writes p13_overhead.json, then does the plain run. Run it once
-on the lecturer's laptop before the lecture; the committed file holds the
-times of the machine named inside it.
+sum of the column PT on this machine (each time the smallest of five runs) and
+writes p13_overhead.json, then does the plain run. It waits for a quiet
+machine and repeats a round during which other programs used more than one
+core, so the file says how busy the machine was. `--ping` (with `--measure`)
+also pings cern.ch; without it the recorded ping lines stay. Run it once on the
+lecturer's laptop before the lecture; the committed file holds the times of the
+machine named inside it.
 
 Reads
   * lectures/workbook/docs/data/D0_KPi.csv: the four filled columns of the LHCb
@@ -27,12 +30,24 @@ Reads
 Writes (lectures/content/data2027/)
   p13.json               name -> {value, unit, how[, brief, agrees, source, quote]}
   p13_d0_trigger.json    TriggerCut: per cut the rows kept and the rows in the
-                         window and in each sideband; the mass histogram
+                         window and in each sideband; the mass histogram of
+                         the rows each cut keeps; the PT histogram up to
+                         15 000 MeV/c
   p13_trigger_rates.json RateFunnel: the stages of ATLAS, CMS and LHCb, each
                          number with its source and quoted line
   p13_pt.json            the PT histograms of the figures (bins of 250 MeV/c)
-  p13_overhead.json      only with --measure: ProcessOverhead, AmdahlLaw's
-                         "measured", the times of slides 32-35 and 40
+  p13_overhead.json      only with --measure: ProcessOverhead, the times of the
+                         slides on the sum of PT
+  p13_amdahl.json        AmdahlLaw's "measured" and the two slides before it:
+                         f from the times on one and two processes, the times
+                         predicted and measured on four and eight; the two
+                         chips marked on the plot
+  p13_cards.json         PairSum: the 32 numbers of the room's cards
+  p13_route.json         PacketRoute: the route Vilnius - CERN (the routers on
+                         it are a drawing, not a count), the two files, the
+                         stops of the two sliders
+  p13_memory.json        MemoryScale: the levels of p02_memory.json with this
+                         week's measured round trip to CERN as the row apart
 and docs/research/2027/P13-numbers.md (every number, the sources, what
 differs from the brief).
 
@@ -53,6 +68,7 @@ import sys
 import time
 import urllib.request
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from multiprocessing import Pool, get_start_method
 from pathlib import Path
 
@@ -367,6 +383,13 @@ def lecture(m, pt_list, tau, first):
         c["false_alarm"] = c["n_bkg"] / c0["n_bkg"]
         c["purity"] = c["n_sig"] / c["window"] if c["window"] else None
         c["s_over_b"] = c["n_sig"] / c["n_bkg"] if c["n_bkg"] else None
+        # the ± of the expected background (the sidebands' √ × 48 ÷ 40), of the
+        # window without a D⁰, and of the yield
+        c["err_bkg"] = SCALE * math.sqrt(c["sidebands"])
+        c["err_no_d0"] = math.hypot(math.sqrt(c["n_bkg"]), c["err_bkg"])
+        c["z"] = c["n_sig"] / c["err_no_d0"]
+        c["err_sig"] = math.hypot(math.sqrt(c["window"]), c["err_bkg"])
+        c["err_sig_pct"] = 100 * c["err_sig"] / c["n_sig"]
         cuts[cut] = c
     briefs = {3000: ("48636", "53.1", "31657", "6646", "6223", "15443", "16214", "74.6", "46.3", "51.2", "1.05"),
               4000: ("16776", "18.3", "12568", "1645", "1540", "3822", "8746", "40.2", "11.5", "69.6", "2.29"),
@@ -386,6 +409,30 @@ def lecture(m, pt_list, tau, first):
         add(f"cut{cut}_false_alarm", 100 * c["false_alarm"], "%", "N_bkg ÷ 33 377", brief=bb[8])
         add(f"cut{cut}_purity", 100 * c["purity"], "%", "N_sig ÷ window", brief=bb[9])
         add(f"cut{cut}_s_over_b", c["s_over_b"], "", "N_sig ÷ N_bkg", brief=bb[10])
+    for cut in (0, *briefs):
+        c = cuts[cut]
+        add(f"cut{cut}_z", r(c["z"], 1), "", "N_sig ÷ √(N_bkg + (1.2 × √sidebands)²)")
+        add(f"cut{cut}_z_known_bkg", r(c["n_sig"] / math.sqrt(c["n_bkg"]), 1), "",
+            "N_sig ÷ √N_bkg: holds only for a background known without a ±")
+        add(f"cut{cut}_err_sig", r(c["err_sig"], 1), "rows", "√(window + (1.2 × √sidebands)²)")
+        add(f"cut{cut}_err_sig_pct", r(c["err_sig_pct"], 2), "%", "± of N_sig ÷ N_sig")
+    add("cut6000_err_no_d0", r(cuts[6000]["err_no_d0"], 1), "rows", "√(24.0² + 26.2²)")
+    add("cut6000_sqrt_n_bkg", r(math.sqrt(cuts[6000]["n_bkg"]), 1), "rows", "√574")
+    add("cut0_err_no_d0", r(cuts[0]["err_no_d0"], 0), "rows", "√(33 377 + (1.2 × √27 814)²)")
+    add("cut0_sqrt_n_bkg", r(math.sqrt(cuts[0]["n_bkg"]), 0), "rows", "√33 377")
+    add("cut0_err_bkg", r(cuts[0]["err_bkg"], 0), "rows", "1.2 × √27 814")
+    add("cut0_err_no_d0_rounded", r(math.hypot(r(math.sqrt(cuts[0]["n_bkg"]), 0), r(cuts[0]["err_bkg"], 0)), 0),
+        "rows", "√(183² + 200²), from the two rounded parts")
+    add("yield_err_ratio_6000", r(cuts[6000]["err_sig_pct"] / cuts[0]["err_sig_pct"], 1), "",
+        "± of the yield in % at 6000 ÷ without a cut")
+    add("file_ratio_6000", r(N / cuts[6000]["kept"], 0), "", "91 583 ÷ 3649")
+    marks = {"purest": max(cuts, key=lambda k: cuts[k]["purity"] or 0),
+             "largest_z": max(cuts, key=lambda k: cuts[k]["z"]),
+             "smallest_err": min(cuts, key=lambda k: cuts[k]["err_sig_pct"])}
+    for name, cut in marks.items():
+        add(f"mark_{name}", cut, "MeV/c", "among the cuts in steps of 250")
+        add(f"mark_{name}_values", [r(cuts[cut]["purity"] * 100, 1), r(cuts[cut]["z"], 1),
+                                    r(cuts[cut]["err_sig_pct"], 2)], "%, z, %", "purity, z, ± of N_sig")
     for cut, bb in {6500: "4.28", 7250: "4.41", 7500: "4.19", 8000: "4.03"}.items():
         add(f"cut{cut}_s_over_b", cuts[cut]["s_over_b"], "", "N_sig ÷ N_bkg", brief=bb)
     best = max((c for c in cuts if cuts[c]["s_over_b"]), key=lambda c: cuts[c]["s_over_b"])
@@ -439,6 +486,11 @@ def lecture(m, pt_list, tau, first):
     add("amdahl50_10", 1 / (0.5 + 0.5 / 10), "", "f = 0.5, 10 cores", brief="1.82")
     add("amdahl90_12", 1 / (0.1 + 0.9 / 12), "", "f = 0.9, 12 cores", brief="5.71")
     add("amdahl90_9", 1 / (0.1 + 0.9 / 9), "", "f = 0.9, 9 cores", brief="5")
+    grid = 1_400_000
+    add("grid95_speedup", r(1 / (0.05 + 0.95 / grid), 3), "", "1 ÷ (0.05 + 0.95 ÷ 1 400 000)")
+    add("grid_half_rest", 1 / grid, "", "1 ÷ 1 400 000: the share that may not split for half the cores' speed-up")
+    add("grid_half_speedup", r(1 / (1 / grid + (1 - 1 / grid) / grid), 0), "", "the law with that share")
+    add("grid_jobs_per_s", r(2e6 / 86400, 0), "jobs/s", "2 million a day ÷ 86 400 s")
     # network
     add("link_100mbit_MBps", 100 / 8, "MB/s", "100 Mbit/s ÷ 8", brief="12.5")
     t_file = CSV.stat().st_size / 12.5e6
@@ -455,9 +507,12 @@ def lecture(m, pt_list, tau, first):
     dist = 2 * 6371.0 * math.asin(math.sqrt(hav))
     add("vilnius_cern_km", r(dist, 0), "km", "great circle, mean Earth radius 6371 km", brief="1645")
     add("light_glass_kms_index", r(299792.458 / 1.4475, 0), "km/s", "c ÷ 1.4475 (core index, rp-photonics)")
-    add("light_one_way_ms", r(1645 / 200000 * 1000, 2), "ms", "1645 km ÷ 200 000 km/s", brief="8.2")
-    add("light_round_trip_ms", r(2 * 1645 / 200000 * 1000, 2), "ms", "twice", brief="16.5")
+    add("light_one_way_ms", 1645 / 200000 * 1000, "ms", "1645 km ÷ 200 000 km/s", brief="8.2")
+    add("light_round_trip_ms", 2 * 1645 / 200000 * 1000, "ms", "twice", brief="16.5")
     return cuts, c0
+
+
+PT_SHOWN = 15000        # TriggerCut draws PT up to here; the rows above are counted
 
 
 def histograms(m, pt_list):
@@ -468,8 +523,14 @@ def histograms(m, pt_list):
     add("mass_bins", len(edges) - 1, "bins", "bins of 2 MeV/c² from 1816 to 1914", brief="49")
     pedges = np.arange(0, 65001, 250)
     hp, _ = np.histogram(pt, pedges)
-    return ({"edges": edges.tolist(), "all": h_all.tolist(), "pt_gt_6000": h_cut.tolist()},
-            {"edges": pedges.tolist(), "counts": hp.tolist()})
+    # TriggerCut: the mass histogram of the rows each cut keeps (PT > cut), cuts in steps of 250
+    by_cut = [np.histogram(m[pt > cut], edges)[0].tolist() for cut in range(0, 10001, 250)]
+    assert by_cut[0] == h_all.tolist() and by_cut[24] == h_cut.tolist()
+    shown = PT_SHOWN // 250
+    return ({"edges": edges.tolist(), "all": h_all.tolist(), "pt_gt_6000": h_cut.tolist(), "by_cut": by_cut},
+            {"edges": pedges.tolist(), "counts": hp.tolist()},
+            {"edges": pedges[:shown + 1].tolist(), "counts": hp[:shown].tolist(),
+             "above": int((pt >= PT_SHOWN).sum()), "bin": 250})
 
 
 # ---------------------------------------------------------------- the sources
@@ -601,12 +662,17 @@ def trigger_rates():
              "first_level_time_us": None, "first_level_time_text": "graphics cards, every crossing",
              "stored_hz": None, "keep_first": 30, "keep_first_range": [20, 60],
              "bytes_in_per_s": 5e12, "bytes_in_text": "40 Tbit/s = 5 TB a second",
-             "bytes_stored_per_s": 10e9, "gpus": 500,
+             "bytes_stored_per_s": 10e9, "bytes_stored_source": "LHCb, arXiv:2502.09557",
+             "disk_bytes": 1e12, "gpus": 500,
              "sources": [src("lhcb_readout"), src("lhcb_hlt1"), src("lhcb_hlt1_tunings"), src("lhcb_gpus"),
                          src("lhcb_storage")]},
         ],
         "slider_marks": [{"value": 30, "label": "LHCb"}, {"value": 364, "label": "CMS"},
                          {"value": 400, "label": "ATLAS"}],
+        # RateFunnel's slider "the first level keeps 1 in ...": 1, 2, 5 times a power of ten, the three
+        # real values, and 40 and 60 (the looser ATLAS and LHCb of the slide's note)
+        "slider_stops": [10, 20, 30, 40, 50, 60, 100, 200, 364, 400, 500, 1000, 2000, 5000, 10000],
+        "axis_hz": [1, 100_000_000],
     }
 
 
@@ -641,6 +707,14 @@ def loop_part(args):
     return total
 
 
+def loop_part_cpu(args):
+    """loop_part in a worker process, with the CPU seconds the worker used."""
+    return loop_part(args), time.process_time()
+
+
+WORKERS = []        # the CPU seconds of every worker process so far
+
+
 def best(fn, k=5):
     ts = []
     for _ in range(k):
@@ -650,44 +724,115 @@ def best(fn, k=5):
     return min(ts) * 1000
 
 
+def cpu_ticks():
+    """(busy, all) clock ticks of the machine since it started; None where the
+    system has no /proc/stat (macOS, Windows)."""
+    try:
+        v = [int(x) for x in Path("/proc/stat").read_text().split("\n", 1)[0].split()[1:9]]
+    except OSError:
+        return None
+    return sum(v) - v[3] - v[4], sum(v)
+
+
+QUIET = 1.0         # cores that other programs may use while a time is taken
+
+
+def others(fn):
+    """fn() run once, and the cores that other programs used meanwhile."""
+    before, own = cpu_ticks(), time.process_time() + sum(WORKERS)
+    fn()
+    after, own2 = cpu_ticks(), time.process_time() + sum(WORKERS)
+    if before is None or after[1] - before[1] < 5 * os.cpu_count():
+        return None                       # shorter than the clock can tell
+    ticks = after[0] - before[0] - (own2 - own) * os.sysconf("SC_CLK_TCK")
+    return max(0.0, ticks / (after[1] - before[1]) * os.cpu_count())
+
+
+def wait_quiet(log, limit=600):
+    """Wait until other programs use less than QUIET cores for a second."""
+    t0 = time.time()
+    while cpu_ticks() is not None:
+        busy = others(lambda: time.sleep(1.0))
+        if busy < QUIET:
+            log.append(busy)
+            return
+        if time.time() - t0 > limit:
+            sys.exit(f"the machine stayed busy for {limit} s; nothing written")
+        time.sleep(4)
+
+
+def round_of(cases, log):
+    """The time of every case once, in turn, on a quiet machine; the round is
+    repeated when other programs used more than QUIET cores during a case."""
+    while True:
+        wait_quiet(log)
+        ts, busy = {}, []
+        for name, fn in cases.items():
+            t0 = time.perf_counter()
+            busy.append(others(fn) or 0.0)
+            ts[name] = (time.perf_counter() - t0) * 1000
+        if max(busy) < QUIET:
+            log.extend(b for b in busy if b)
+            return ts
+
+
+def rounds(cases, log, k=5):
+    """The smallest of k times of every case; the cases take turns, so a slow
+    minute of the machine meets all of them."""
+    got = [round_of(cases, log) for _ in range(k)]
+    return {name: min(g[name] for g in got) for name in cases}
+
+
 def chunks(values, n):
     q = math.ceil(len(values) / n)
     return [values[i * q:(i + 1) * q] for i in range(n)]
 
 
-def measure(pt_list):
+def measure(pt_list, old):
     arr = np.array(pt_list)
     four = chunks(pt_list, 4)
+    log = []
     out = {"machine": {"cpu": cpu_name(), "logical_cores": os.cpu_count(), "system": platform_text(),
                        "python": platform.python_version(), "start_method": get_start_method(),
                        "numpy": np.__version__, "date": date.today().isoformat(),
-                       "load_average_before": os.getloadavg()[0],
                        "rule": "each time the smallest of five runs, in ms; run under flock "
-                               "/tmp/slidev-stage-shots.lock"}}
-    out["loop_ms"] = best(lambda: loop_part((pt_list, 1)))
-    out["array_ms"] = best(lambda: arr.sum())
+                               "/tmp/slidev-stage-shots.lock, on a quiet machine: a round is repeated when "
+                               f"other programs used more than {QUIET:g} core during it"}}
 
     def started(n, passes):
         with Pool(n) as p:
-            return sum(p.map(loop_part, [(c, passes) for c in chunks(pt_list, n)]))
+            parts = p.map(loop_part_cpu, [(c, passes) for c in chunks(pt_list, n)])
+        WORKERS.extend(cpu for _, cpu in parts)
+        return sum(total for total, _ in parts)
+    wait_quiet(log)
+    out["loop_ms"] = best(lambda: loop_part((pt_list, 1)))
+    out["array_ms"] = best(lambda: arr.sum())
     out["four_started_ms"] = best(lambda: started(4, 1))
     with Pool(4) as p:
         p.map(loop_part, [(c, 1) for c in four])
         out["four_running_ms"] = best(lambda: p.map(loop_part, [(c, 1) for c in four]))
-    out["passes"] = []
-    for passes in (1, 3, 10, 30, 100, 300, 1000):
-        one = best(lambda: loop_part((pt_list, passes)))
-        f4 = best(lambda: started(4, passes))
-        out["passes"].append({"passes": passes, "additions": passes * len(pt_list), "loop_ms": one,
-                              "four_ms": f4, "array_ms": best(lambda: [arr.sum() for _ in range(passes)])})
-        print(f"  {passes:5d} passes: loop {one:9.2f} ms, four processes {f4:9.2f} ms", flush=True)
-    out["two_1000_ms"] = best(lambda: started(2, 1000))
-    out["load_average_after"] = os.getloadavg()[0]
-    try:
-        ping = subprocess.run(["ping", "-c", "4", "cern.ch"], capture_output=True, text=True, timeout=30).stdout
-    except (OSError, subprocess.TimeoutExpired) as e:
-        ping = f"ping failed: {e}"
-    out["ping"] = ping.strip().splitlines()
+    # once over the rows is the measurement above, not timed a second time
+    out["passes"] = [{"passes": 1, "additions": len(pt_list), "loop_ms": out["loop_ms"],
+                      "four_ms": out["four_started_ms"], "array_ms": out["array_ms"]}]
+    for passes in (3, 10, 30, 100, 300, 1000):
+        cases = {"loop": lambda: loop_part((pt_list, passes)), 4: lambda: started(4, passes),
+                 "array": lambda: [arr.sum() for _ in range(passes)]}
+        if passes == 1000:                # the same program on 1, 2, 4 and 8 processes
+            cases |= {n: (lambda n=n: started(n, passes)) for n in (1, 2, 8)}
+        t = rounds(cases, log)
+        out["passes"].append({"passes": passes, "additions": passes * len(pt_list), "loop_ms": t["loop"],
+                              "four_ms": t[4], "array_ms": t["array"]})
+        print(f"  {passes:5d} passes: loop {t['loop']:9.2f} ms, four processes {t[4]:9.2f} ms", flush=True)
+    out["processes_1000"] = [{"processes": n, "ms": t[n]} for n in (1, 2, 4, 8)]
+    out["machine"]["other_programs_cores_max"] = r(max(log, default=0), 2)
+    out["ping"], out["ping_date"] = old.get("ping", []), old.get("ping_date", old["machine"]["date"] if old else "")
+    if "--ping" in sys.argv or not out["ping"]:
+        try:
+            ping = subprocess.run(["ping", "-c", "4", "cern.ch"], capture_output=True, text=True,
+                                  timeout=30).stdout
+        except (OSError, subprocess.TimeoutExpired) as e:
+            ping = f"ping failed: {e}"
+        out["ping"], out["ping_date"] = ping.strip().splitlines(), date.today().isoformat()
     write_json(OUT / "p13_overhead.json", out)
     return out
 
@@ -705,6 +850,59 @@ def cpu_name():
 def platform_text():
     rel = platform.release()
     return f"{platform.system()} {rel}" + (" (WSL2)" if "microsoft" in rel.lower() else "")
+
+
+LAW = {}
+
+
+def law_1000(times, loop_ms):
+    """Amdahl's law on the same program run with 1, 2, 4 and 8 processes: f from
+    the times on one and two, the times on four and eight predicted, then
+    compared. Rounded ms first, as the slide shows them, then every step from
+    the rounded numbers. `loop_ms`: the same 1000 passes as a loop with no
+    process started (ProcessOverhead's last stop), a second timing of the work
+    of one process; the law_alt_* numbers say what f would be with it."""
+    t = {n: round(ms) for n, ms in times.items()}
+    add("law_t1_ms", t[1], "ms", "1000 passes, the program with one process")
+    add("law_t2_ms", t[2], "ms", "1000 passes, two processes")
+    diff = add("law_diff_ms", t[1] - t[2], "ms", "one − two: half of the part that splits")
+    split = add("law_split_ms", 2 * diff, "ms", "2 × the difference")
+    rest = add("law_rest_ms", t[1] - split, "ms", "one − split")
+    f = add("law_f", round(split / t[1], 3), "", "split ÷ one")
+    add("law_12", 1 / ((1 - f) + f / 12), "", "law on 12 cores, from the rounded f")
+    add("law_ceiling", 1 / (1 - f), "", "1 ÷ (1 − f), from the rounded f")
+    rows = []
+    for n in (4, 8):
+        pred = add(f"law_pred_{n}_ms", rest + split / n, "ms", f"rest + split ÷ {n}")
+        add(f"law_t{n}_ms", t[n], "ms", f"1000 passes, {n} processes, measured")
+        longer = add(f"law_{n}_longer_pct", 100 * (t[n] / pred - 1), "%", "measured ÷ predicted − 1")
+        add(f"law_speedup_{n}", t[1] / t[n], "", f"one ÷ {n} processes, measured")
+        add(f"law_speedup_pred_{n}", t[1] / pred, "", f"one ÷ {n} processes, predicted")
+        rows.append({"processes": n, "predicted_ms": r(pred, 1), "measured_ms": t[n],
+                     "longer_pct": r(longer, 1), "speedup_predicted": r(t[1] / pred, 2),
+                     "speedup_measured": r(t[1] / t[n], 2)})
+    add("law_speedup_2", t[1] / t[2], "", "one ÷ two processes, measured")
+    # the scatter of f: the loop of ProcessOverhead timed the same work without starting a process
+    alt = round(loop_ms)
+    add("law_alt_t1_ms", alt, "ms", "1000 passes as a loop, no process started (t1000_loop_ms)")
+    add("law_alt_minus_t1_ms", alt - t[1], "ms", "the loop − the program with one process")
+    a_split = add("law_alt_split_ms", 2 * (alt - t[2]), "ms", "2 × (loop − two processes)")
+    a_rest = add("law_alt_rest_ms", alt - a_split, "ms", "loop − split")
+    a_f = add("law_alt_f", round(a_split / alt, 3), "", "split ÷ loop")
+    add("law_alt_ceiling", 1 / (1 - a_f), "", "1 ÷ (1 − f), from the rounded f")
+    a_pred = add("law_alt_pred_8_ms", a_rest + a_split / 8, "ms", "rest + split ÷ 8")
+    add("law_alt_8_longer_pct", 100 * (t[8] / a_pred - 1), "%", "measured ÷ predicted − 1")
+    # AmdahlLaw draws the curve of the rounded f (the f of the slide); its value at the timed points
+    points = []
+    for n in (2, 4, 8):
+        curve = add(f"law_curve_{n}", r(1 / ((1 - f) + f / n), 2), "", f"1 ÷ ((1 − f) + f ÷ {n}), from the rounded f")
+        points.append({"processes": n, "speedup_measured": r(t[1] / t[n], 2), "speedup_curve": curve,
+                       "used_for_f": n == 2})
+    LAW.update({"passes": 1000, "times_ms": [{"processes": n, "ms": t[n]} for n in sorted(t)],
+                "used_for_f": [1, 2], "split_ms": split, "rest_ms": rest, "f": f,
+                "ceiling": r(1 / (1 - f), 1), "speedup_12": r(1 / ((1 - f) + f / 12), 2),
+                "speedup_2": r(t[1] / t[2], 2), "tests": rows, "points": points,
+                "marks": [{"cores": 12, "label": "a laptop"}, {"cores": 16384, "label": "a graphics card"}]})
 
 
 def overhead_numbers(ov):
@@ -726,24 +924,10 @@ def overhead_numbers(ov):
     add("ratio_loop_over_array", r(ov["loop_ms"] / ov["array_ms"], 0), "", "loop ÷ array", brief="44")
     p = {e["passes"]: e for e in ov["passes"]}
     t1, t4 = p[1000]["loop_ms"], p[1000]["four_ms"]
-    add("t1000_one_ms", r(t1, 0), "ms", "1000 passes, one process", brief="623")
+    add("t1000_loop_ms", r(t1, 0), "ms", "1000 passes, the loop, no process started", brief="623")
     add("t1000_four_ms", r(t4, 0), "ms", "1000 passes, four processes", brief="200")
-    # rounded ms first, as the slide shows them, then every step from the rounded numbers
-    a, b = round(t1), round(t4)
-    diff = a - b
-    split = round(diff / 0.75)
-    rest = a - split
-    f = round(split / a, 3)
-    add("amdahl_diff_ms", diff, "ms", "one − four", brief="423")
-    add("amdahl_split_ms", split, "ms", "difference ÷ 0.75", brief="564")
-    add("amdahl_rest_ms", rest, "ms", "one − split", brief="59")
-    add("amdahl_f", f, "", "split ÷ one", brief="0.905")
-    add("amdahl_f_4", 1 / ((1 - f) + f / 4), "", "law on 4 cores", brief="3.1")
-    add("ratio_1000", a / b, "", "one ÷ four, measured", brief="3.1")
-    add("amdahl_f_12", 1 / ((1 - f) + f / 12), "", "law on 12 cores", brief="5.87")
-    add("amdahl_f_ceiling", 1 / (1 - f), "", "1 ÷ (1 − f)", brief="10.5")
-    add("amdahl_pred_two_ms", rest + split / 2, "ms", "rest + split ÷ 2", brief="341")
-    add("t1000_two_ms", r(ov["two_1000_ms"], 0), "ms", "1000 passes, two processes, measured")
+    add("ratio_1000", round(t1) / round(t4), "", "loop ÷ four processes, measured", brief="3.1")
+    law_1000({e["processes"]: e["ms"] for e in ov["processes_1000"]}, t1)
     cross = next((e for e in ov["passes"] if e["four_ms"] < e["loop_ms"]), None)
     add("four_faster_from_passes", cross["passes"] if cross else None, "passes",
         "the first measured point where four processes beat the loop")
@@ -753,11 +937,64 @@ def overhead_numbers(ov):
         add("ping_cern_ms", r(statistics.fmean(pings), 1), "ms", "mean of four ping times to cern.ch",
             brief="46")
         add("ping_over_memory", round(statistics.fmean(pings) * 1e6 / 100), "", "ping ÷ 100 ns")
-        add("one_request_all_rows_s", r(statistics.fmean(pings) / 1000 + 0.31, 2), "s", "ping + 0.31 s")
+        add("one_request_all_rows_s", r(statistics.fmean(pings) / 1000 + CSV_BYTES / 12.5e6, 3), "s",
+            "ping + 3 926 142 bytes ÷ 12.5 MB/s", brief="0.36")
+        add("one_request_1gbit_s", r(statistics.fmean(pings) / 1000 + CSV_BYTES / 125e6, 3), "s",
+            "ping + 3 926 142 bytes ÷ 125 MB/s", brief="0.08")
         add("one_request_per_row_min", r(91583 * statistics.fmean(pings) / 1000 / 60, 0), "min",
             "91 583 × ping")
     add("brief_46ms_per_row_s", round(91583 * 0.046), "s", "91 583 × 46 ms", brief="4213")
     add("brief_46ms_per_row_min", r(91583 * 0.046 / 60, 0), "min", "4213 s ÷ 60", brief="70")
+
+
+# ---------------------------------------------------------------- the route and the memory levels
+
+def ping_ms(ov):
+    pings = [float(x) for x in re.findall(r"time=([\d.]+) ms", "\n".join((ov or {}).get("ping", [])))]
+    return round(statistics.fmean(pings)) if pings else None
+
+
+def route(ov):
+    """PacketRoute: what the drawing and the two sliders need. The model: one
+    wait of a round trip, then the bytes at the link's full rate."""
+    stops = [k * 10 ** e for e in range(1, 6) for k in (1, 2, 5) if k * 10 ** e <= 100_000]
+    return {
+        "model": "time = round trip + size × 8 ÷ bandwidth: one wait, then the bytes at the full rate; "
+                 "no slow start, no lost packets",
+        "near": "Vilnius", "far": "CERN", "km": NUM["vilnius_cern_km"]["value"],
+        "routers_drawn": 3,
+        "routers_note": "drawing only: how many diamonds stand on the line. No router was counted; the recorded "
+                        "ping (p13_overhead.json, ttl=48) does not give their number",
+        "far_label": "info.cern.ch · the address of the first website",
+        "far_label_sources": [NUM["web_info_cern"]["source"]],
+        # 16.45 ms, written 16.5 on the slides (half away from zero, on the decimal number)
+        "light_round_trip_ms": float(Decimal(str(NUM["light_round_trip_ms"]["value"])).quantize(
+            Decimal("0.1"), rounding=ROUND_HALF_UP)),
+        "round_trip_measured_ms": ping_ms(ov),
+        "round_trip_max_ms": 300, "round_trip_step_ms": 0.5,
+        "packet_bytes": 1500,
+        "files": [{"id": "file", "label": "3.9 MB", "bytes": CSV_BYTES, "rows": NUM["rows"]["value"]},
+                  {"id": "tb", "label": "1 TB", "bytes": 10 ** 12}],
+        "mbit_stops": stops,
+    }
+
+
+def memory_levels(ov):
+    """MemoryScale on this week's slide: the levels of week 2's file, and as the
+    row apart the round trip to CERN measured for this week (p13_overhead.json)."""
+    src = OUT / "p02_memory.json"
+    ms = ping_ms(ov)
+    if not src.exists() or ms is None:
+        return None
+    week2 = json.loads(src.read_text())
+    return {
+        "levels": [{k: v for k, v in level.items() if k != "note"} for level in week2["levels"]],
+        "apart": {"name": "Another computer", "sub": "Vilnius–CERN and back", "seconds": ms / 1000,
+                  "size_text": "holds nothing: a link",
+                  "source": f"`ping cern.ch`, the mean of four answers, {ov['ping_date']} (p13_overhead.json)"},
+        "note": "levels: lectures/content/data2027/p02_memory.json (figures/src/data2027/"
+                "p2_02_inside_a_computer.py)",
+    }
 
 
 # ---------------------------------------------------------------- output
@@ -791,10 +1028,10 @@ def write_doc(ov):
         m = ov["machine"]
         lines += ["## The machine of the times", "",
                   f"{m['cpu']}, {m['logical_cores']} logical cores, {m['system']}, Python {m['python']}, "
-                  f"start method `{m['start_method']}`, NumPy {m['numpy']}, measured {m['date']}; load average "
-                  f"{m['load_average_before']:.1f} before and {ov['load_average_after']:.1f} after (other "
-                  "sessions were running). Each time is the smallest of five. These stand in for the "
-                  "lecturer's laptop until `--measure` is run there.", ""]
+                  f"start method `{m['start_method']}`, NumPy {m['numpy']}, measured {m['date']}; other programs "
+                  f"used at most {m['other_programs_cores_max']} of the cores while a time was taken. Each time "
+                  "is the smallest of five. These stand in for the lecturer's laptop until `--measure` is run "
+                  "there.", ""]
     lines += ["## Numbers that differ from the brief", "", "| Name | Brief | Computed | How |", "|--|--|--|--|"]
     for k, e in NUM.items():
         if e.get("agrees") is False:
@@ -819,13 +1056,13 @@ def write_doc(ov):
 
 def main():
     m, pt_list, tau, first = read_csv()
+    ov_path = OUT / "p13_overhead.json"
     if "--measure" in sys.argv:
         print("measuring (each time the smallest of five) ...", flush=True)
-        measure(pt_list)
-    ov_path = OUT / "p13_overhead.json"
+        measure(pt_list, json.loads(ov_path.read_text()) if ov_path.exists() else {})
     ov = json.loads(ov_path.read_text()) if ov_path.exists() else None
     cuts, c0 = lecture(m, pt_list, tau, first)
-    mass_hist, pt_hist = histograms(m, pt_list)
+    mass_hist, pt_hist, pt_shown = histograms(m, pt_list)
     sources()
     rates_numbers()
     overhead_numbers(ov)
@@ -833,14 +1070,28 @@ def main():
     trigger = {
         "window": list(WINDOW), "sidebands": [list(SB_LO), list(SB_HI)], "scale": SCALE,
         "rule": "N_bkg = sidebands × 48 ÷ 40 rounded to whole candidates; every ratio from the rounded counts",
+        "z_rule": "z = N_sig ÷ √(N_bkg + (1.2 × √sidebands)²); err_sig = √(window + (1.2 × √sidebands)²)",
+        "marks": [{"cut": NUM[f"mark_{k}"]["value"], "label": label} for k, label in
+                  (("smallest_err", "smallest ±"), ("largest_z", "largest z"),
+                   ("purest", "purest"))],
         "rows": 91583, "n_sig_all": c0["n_sig"], "n_bkg_all": c0["n_bkg"],
         "cuts": [{"cut": c, **{k: (round(v, 6) if isinstance(v, float) else v) for k, v in cuts[c].items()}}
                  for c in sorted(cuts)],
         "mass_hist": mass_hist,
+        "pt_hist": pt_shown,
     }
     write_json(OUT / "p13_d0_trigger.json", trigger)
     write_json(OUT / "p13_trigger_rates.json", trigger_rates())
     write_json(OUT / "p13_pt.json", pt_hist)
+    if LAW:
+        write_json(OUT / "p13_amdahl.json", {"machine": ov["machine"], **LAW})
+    write_json(OUT / "p13_cards.json", {
+        "what": "the first 32 digits of π, one per card of the room",
+        "cards": NUM["cards_32"]["value"], "sum": NUM["cards_sum_32"]["value"]})
+    write_json(OUT / "p13_route.json", route(ov))
+    memory = memory_levels(ov)
+    if memory:
+        write_json(OUT / "p13_memory.json", memory)
     meta = {"week": "P13 · From a Laptop to the Grid",
             "script": "figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py", "opened": OPENED}
     write_json(OUT / "p13.json", {"meta": meta, "datasets": DATASETS, "numbers": NUM})

@@ -1,0 +1,90 @@
+{
+ "machine": {
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "logical_cores": 16,
+  "system": "Linux 6.18.58.1-microsoft-standard-WSL2 (WSL2)",
+  "python": "3.14.4",
+  "start_method": "forkserver",
+  "numpy": "2.5.0",
+  "date": "2026-12-22",
+  "rule": "each time the smallest of five runs, in ms; run under flock /tmp/slidev-stage-shots.lock, on a quiet machine: a round is repeated when other programs used more than 1 core during it",
+  "other_programs_cores_max": 0.98
+ },
+ "passes": 1000,
+ "times_ms": [
+  {
+   "processes": 1,
+   "ms": 633
+  },
+  {
+   "processes": 2,
+   "ms": 330
+  },
+  {
+   "processes": 4,
+   "ms": 178
+  },
+  {
+   "processes": 8,
+   "ms": 107
+  }
+ ],
+ "used_for_f": [
+  1,
+  2
+ ],
+ "split_ms": 606,
+ "rest_ms": 27,
+ "f": 0.957,
+ "ceiling": 23.3,
+ "speedup_12": 8.15,
+ "speedup_2": 1.92,
+ "tests": [
+  {
+   "processes": 4,
+   "predicted_ms": 178.5,
+   "measured_ms": 178,
+   "longer_pct": -0.3,
+   "speedup_predicted": 3.55,
+   "speedup_measured": 3.56
+  },
+  {
+   "processes": 8,
+   "predicted_ms": 102.8,
+   "measured_ms": 107,
+   "longer_pct": 4.1,
+   "speedup_predicted": 6.16,
+   "speedup_measured": 5.92
+  }
+ ],
+ "points": [
+  {
+   "processes": 2,
+   "speedup_measured": 1.92,
+   "speedup_curve": 1.92,
+   "used_for_f": true
+  },
+  {
+   "processes": 4,
+   "speedup_measured": 3.56,
+   "speedup_curve": 3.54,
+   "used_for_f": false
+  },
+  {
+   "processes": 8,
+   "speedup_measured": 5.92,
+   "speedup_curve": 6.15,
+   "used_for_f": false
+  }
+ ],
+ "marks": [
+  {
+   "cores": 12,
+   "label": "a laptop"
+  },
+  {
+   "cores": 16384,
+   "label": "a graphics card"
+  }
+ ]
+}

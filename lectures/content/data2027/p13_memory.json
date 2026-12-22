@@ -1,0 +1,49 @@
+{
+ "levels": [
+  {
+   "name": "Registers",
+   "seconds": 3e-10,
+   "bytes": 500,
+   "size_text": "500 B"
+  },
+  {
+   "name": "Cache",
+   "seconds": 3e-09,
+   "bytes": 30000000.0,
+   "size_text": "30 MB"
+  },
+  {
+   "name": "RAM",
+   "seconds": 1e-07,
+   "bytes": 16000000000.0,
+   "size_text": "16 GB"
+  },
+  {
+   "name": "SSD",
+   "seconds": 0.0001,
+   "bytes": 1000000000000.0,
+   "size_text": "1 TB"
+  },
+  {
+   "name": "Hard disk",
+   "seconds": 0.01,
+   "bytes": 10000000000000.0,
+   "size_text": "10 TB"
+  },
+  {
+   "name": "Tape",
+   "seconds": 120,
+   "bytes": 1e+18,
+   "size_text": "1 EB (CERN archive)",
+   "about": true
+  }
+ ],
+ "apart": {
+  "name": "Another computer",
+  "sub": "Vilnius–CERN and back",
+  "seconds": 0.042,
+  "size_text": "holds nothing: a link",
+  "source": "`ping cern.ch`, the mean of four answers, 2026-12-22 (p13_overhead.json)"
+ },
+ "note": "levels: lectures/content/data2027/p02_memory.json (figures/src/data2027/p2_02_inside_a_computer.py)"
+}

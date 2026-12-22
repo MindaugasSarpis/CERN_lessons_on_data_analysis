@@ -63,6 +63,8 @@
    "bytes_in_per_s": 5000000000000.0,
    "bytes_in_text": "40 Tbit/s = 5 TB a second",
    "bytes_stored_per_s": 10000000000.0,
+   "bytes_stored_source": "LHCb, arXiv:2502.09557",
+   "disk_bytes": 1000000000000.0,
    "gpus": 500,
    "sources": [
     {
@@ -101,5 +103,26 @@
    "value": 400,
    "label": "ATLAS"
   }
+ ],
+ "slider_stops": [
+  10,
+  20,
+  30,
+  40,
+  50,
+  60,
+  100,
+  200,
+  364,
+  400,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "axis_hz": [
+  1,
+  100000000
  ]
 }
