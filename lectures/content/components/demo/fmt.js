@@ -23,12 +23,18 @@
 export const MINUS = '\u2212'
 export const THIN = '\u2009'
 
+// x × 10^d on the printed digits; x itself may print with an exponent (1e-9).
+function shift(x, d) {
+  const [m, e = 0] = String(x).split('e')
+  return Number(`${m}e${Number(e) + d}`)
+}
+
 // Round half away from zero at d decimals, on the decimal the number prints as
 // (2.675 → 2.68, where toFixed gives 2.67).
 export function round(x, d = 0) {
   if (!Number.isFinite(x)) return x
   const clean = Number(x.toPrecision(12))
-  const r = Number(`${Math.round(Number(`${Math.abs(clean)}e${d}`))}e${-d}`)
+  const r = shift(Math.round(shift(Math.abs(clean), d)), -d)
   return clean < 0 ? -r : r
 }
 

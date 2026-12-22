@@ -183,3 +183,13 @@ change. Newest at the bottom.
   the aim of 110 to 118 and inside the band; accepted, nothing cut. If it
   runs over in the room: slides 9 and 27 (2 min each), then the slider
   presses of slide 44 (1 min).
+- **Lectures 2, 7, 10, 11 and 13 merged, 22 Dec 2026.** Minutes: Lecture 2
+  126, Lecture 10 132, Lecture 11 121, Lecture 13 124: inside the band,
+  above the aim of 110 to 118; nothing cut, each lecture page names what to
+  skip. Lecture 13's demo of the route draws routers without a number (no
+  traceroute was recorded) and its times are from the Ryzen workstation, to
+  be measured again on the lecture laptop.
+  Left for the kit: an axis name of the 3D scenes can touch a tick label at
+  some angles; FormulaSteps sets a hat rather high; `10²` and `10³` on a log
+  axis are drawn smaller than `10⁴`; the 2026 figure `viz_hardware_fpga` on
+  Lecture 13's slide 12 has small labels.

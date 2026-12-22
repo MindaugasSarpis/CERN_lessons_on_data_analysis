@@ -13,8 +13,8 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | adding in squares | Independent spreads add as the sides of a right angle: √(3² + 4²) = 5. | Week 9 (2027), slide 33 |
 | address | The number of a memory cell. | Week 2 (2027), slide 38 |
 | algorithm | A finite list of exact steps from an input to an output. | [Lecture 3, slide 6](lectures/lecture_3.md); also Week 6 (2027), slide 6 |
-| Amdahl's law | The speed-up when only the share f of the work splits: 1 ÷ ((1 − f) + f ÷ cores). | Week 13 (2027), slide 39 |
-| analysis note | The internal document that records every step and check of an analysis before it is published. | Week 11 (2027), slide 43 |
+| Amdahl's law | The speed-up when only the share f of the work splits: 1 ÷ ((1 − f) + f ÷ cores). | Week 13 (2027), slide 40 |
+| analysis note | The internal document that records every step and check of an analysis before it is published. | Week 11 (2027), slide 45 |
 | analysis preservation | Keeping the data, code and environment of an analysis so it can be run again years later. | Week 12 (2027), slide 44 |
 | anomaly | A temperature minus its baseline (reference period). | Week 12 (2027), slide 3 |
 | Anscombe's quartet | Four tables with the same means and line, told apart only by a plot. | [Lecture 7, slide 6](lectures/lecture_7.md) |
@@ -38,14 +38,14 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | base rate | The share with the condition before any test. | Week 8 (2027), slide 44 |
 | baseline (classifier) | The accuracy of a rule that ignores the features. | Week 14 (2027), slide 7 |
 | baseline (reference period) | The mean over a reference period, from which anomalies are counted. | Week 12 (2027), slide 13 |
-| batch system | A queue that runs jobs on many computers as they become free. | Week 13 (2027), slide 50 |
+| batch system | A queue that runs jobs on many computers as they become free. | Week 13 (2027), slide 52 |
 | Bayes' rule | Turns a conditional probability around: $P(B \mid A) = P(A \mid B)\,P(B)/P(A)$. | [Lecture 8, slide 74](lectures/lecture_8.md) |
 | bias | The constant term of a neuron's sum, b, as of a line. | Week 14 (2027), slide 14 |
 | bin | An interval of values; a value on an edge goes to the bin on its right. | Week 7 (2027), slide 7; also Week 8 (2027), slide 4 |
 | bin width | The width of each bin: too wide hides the shape, too narrow shows the noise. | [Lecture 7, slide 34](lectures/lecture_7.md); also Week 7 (2027), slide 13 |
 | binary format | A file whose bytes are numbers of fixed size, read only by a program told their types and order. | [Lecture 2, slide 27](lectures/lecture_2.md); also Week 2 (2027), slide 26 |
 | bit | One switch, 0 or 1: a binary digit. | [Lecture 3, slide 12](lectures/lecture_3.md); also Week 1 (2027), slide 7 |
-| blinding | Hiding the signal region until the selection and the checks are fixed. | Week 11 (2027), slide 42 |
+| blinding | Hiding the signal region until the selection and the checks are fixed. | Week 11 (2027), slide 44 |
 | block | The lines below a line ending in `:`, indented by 4 spaces. | [Lecture 5, slide 22](lectures/lecture_5.md) |
 | bootstrap | Drawing the measured values again with replacement and computing the number each time: its spread is its ±. | Week 9 (2027), slide 40 |
 | box plot | The quartiles as a box, the median as a line, whiskers within 1.5 box lengths. | Week 7 (2027), slide 49; also Week 8 (2027), slide 30 |
@@ -58,7 +58,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| calibration | Setting a detector's scale against something known, such as a known mass. | Week 11 (2027), slide 32 |
+| calibration | Setting a detector's scale against something known, such as a known mass. | Week 11 (2027), slide 34 |
 | candidate | A combination of particles that may come from the decay looked for. | Week 11 (2027), slide 6; also Week 13 (2027), slide 17 |
 | carry | The 1 passed to the next place when a column's sum is 2 or more. | Week 2 (2027), slide 8 |
 | cause | A change in one thing that brings a change in another; a table alone does not show it. | Week 8 (2027), slide 59 |
@@ -74,7 +74,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | classifier | A rule that gives each row a label from its features. | Week 14 (2027), slide 6 |
 | clock | The pulse that sets a CPU's pace: 3 GHz is 3 billion ticks a second. | Week 2 (2027), slide 36 |
 | clone | A copy of a remote repository with every commit. | Week 5 (2027), slide 35 |
-| closure test | Running the analysis on a sample with a known answer and getting that answer back. | Week 11 (2027), slide 48 |
+| closure test | Running the analysis on a sample with a known answer and getting that answer back. | Week 11 (2027), slide 51 |
 | code point | The number a character has in Unicode, written U+0160 for Š. | Week 1 (2027), slide 19 |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | [Lecture 7, slide 54](lectures/lecture_7.md) |
 | column | What one field of every row records, with its name and its unit. | Week 1 (2027), slide 26 |
@@ -99,9 +99,9 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | covariance | How two columns move together: $s_{xy} = \frac{1}{N-1} \sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y})$. | [Lecture 8, slide 48](lectures/lecture_8.md) |
 | `cp` | Copies a file into a folder, replacing one of the same name without asking. | [Lecture 3, slide 55](lectures/lecture_3.md) |
 | CPU | The processor: it fetches instructions from memory and carries them out, one after another. | [Lecture 9, slide 11](lectures/lecture_9.md); also Week 2 (2027), slide 28 |
-| cross-check | The same quantity found a second way, to see whether the two agree. | Week 11 (2027), slide 44 |
+| cross-check | The same quantity found a second way, to see whether the two agree. | Week 11 (2027), slide 46 |
 | CSV | A text table: one row per line, a column the same field of every row, named on line 1. | [Lecture 1, slide 9](lectures/lecture_1.md); also [Lecture 2, slide 27](lectures/lecture_2.md), Week 1 (2027), slide 26 |
-| cut | A selection threshold: rows on one side are kept. | Week 11 (2027), slide 41 |
+| cut | A selection threshold: rows on one side are kept. | Week 11 (2027), slide 43 |
 
 ## D
 
@@ -187,7 +187,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | gradient | For one parameter the slope of S; for two, the two partial derivatives together. | Week 10 (2027), slide 20 |
 | gradient descent | Stepping against the slope of S, again and again, until it is smallest. | [Lecture 9, slide 39](lectures/lecture_9.md); also Week 10 (2027), slide 20 |
 | `grep` | Keeps the lines that contain a text; `-c` counts them, `-v` keeps the others. | [Lecture 4, slide 29](lectures/lecture_4.md) |
-| grid | Computing centres in many countries joined to run jobs and store data as one. | Week 13 (2027), slide 51 |
+| grid | Computing centres in many countries joined to run jobs and store data as one. | Week 13 (2027), slide 53 |
 
 ## H
 
@@ -210,7 +210,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | `if` | Chooses a block: conditions are tried from the top; the first `True` one runs. | [Lecture 5, slide 25](lectures/lecture_5.md) |
 | `import` | Finds a module, runs it once and gives it a name. | [Lecture 5, slide 40](lectures/lecture_5.md) |
 | independent | When $B$ says nothing about $A$: $P(A \mid B) = P(A)$, so $P(A \text{ and } B) = P(A)\,P(B)$. | [Lecture 8, slide 32](lectures/lecture_8.md) |
-| independent analysis | A second team doing the analysis alone, compared only at the end. | Week 11 (2027), slide 50; also Week 12 (2027), slide 50 |
+| independent analysis | A second team doing the analysis alone, compared only at the end. | Week 11 (2027), slide 53; also Week 12 (2027), slide 50 |
 | independent events | B says nothing about A: P(A \| B) = P(A). | Week 8 (2027), slide 45 |
 | independent measurements | Measurements whose errors do not depend on one another. | Week 9 (2027), slide 33 |
 | information | What the symbols say once their kind, source, row and unit are known. | [Lecture 2, slide 7](lectures/lecture_2.md) |
@@ -225,7 +225,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| job | A program with its request for cores, memory and time, run with nobody watching. | Week 13 (2027), slide 50 |
+| job | A program with its request for cores, memory and time, run with nobody watching. | Week 13 (2027), slide 52 |
 | JSON | A way of writing numbers, texts, lists and dictionaries as text, sent between programs. | [Lecture 5, slide 45](lectures/lecture_5.md) |
 
 ## K
@@ -257,7 +257,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | logarithmic scale | An axis with 1, 10, 100, 1000 equally far apart; it has no zero. | [Lecture 7, slide 60](lectures/lecture_7.md) |
 | logic gate | A few transistors that give one output bit from one or two input bits: AND, OR, NOT, XOR. | Week 2 (2027), slide 12 |
 | long-run mean | What very many years of the same climate would average to. | [Lecture 8, slide 3](lectures/lecture_8.md) |
-| look-elsewhere effect | Looking in many places raises the chance that one shows a large excess by chance. | Week 11 (2027), slide 38 |
+| look-elsewhere effect | Looking in many places raises the chance that one shows a large excess by chance. | Week 11 (2027), slide 40 |
 | loop | A block run once for each item: for value in values. | Week 4 (2027), slide 18; also Week 6 (2027), slide 9 |
 | loss | How wrong the outputs are, as one number a training step makes smaller. | Week 14 (2027), slide 23 |
 | `ls` | Lists what is in the working directory, or in a named folder: `ls backup`. | [Lecture 3, slide 54](lectures/lecture_3.md) |
@@ -310,7 +310,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | outlier | A value far from the rest. | Week 8 (2027), slide 29 |
 | overfitting | Fitting the scatter: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 67](lectures/lecture_9.md); also Week 10 (2027), slide 55 |
 | overflow | A result too large for its bits: it wraps around with no error, 127 + 1 = −128 in 8 bits. | [Lecture 3, slide 29](lectures/lecture_3.md); also Week 2 (2027), slide 17 |
-| overhead | The time spent starting and joining the parts of the work, not doing it. | Week 13 (2027), slide 34 |
+| overhead | The time spent starting and joining the parts of the work, not doing it. | Week 13 (2027), slide 35 |
 
 ## P
 
@@ -319,9 +319,9 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | package | Modules with a name and a version, installed together by a package manager. | [Lecture 4, slide 46](lectures/lecture_4.md); also [Lecture 5, slide 49](lectures/lecture_5.md), Week 4 (2027), slide 45 |
 | package channel | Where conda fetches packages from: conda-forge. | Week 4 (2027), slide 45 |
 | package manager | A program that installs a package and its dependencies by name: `brew`, `winget`, `conda`. | [Lecture 4, slide 47](lectures/lecture_4.md) |
-| packet | A piece of a file sent on its own over a network, with its address. | Week 13 (2027), slide 49 |
+| packet | A piece of a file sent on its own over a network, with its address. | Week 13 (2027), slide 51 |
 | palette | The colours of the colour channel: one per name, a scale for an amount, or two hues about a midpoint. | Week 7 (2027), slide 41 |
-| parallel | Done at the same time on several cores. | Week 13 (2027), slide 27 |
+| parallel | Done at the same time on several cores. | Week 13 (2027), slide 28 |
 | parameter | A number a model leaves open, set by the data: μ, or a and b. | [Lecture 5, slide 33](lectures/lecture_5.md); also [Lecture 9, slide 45](lectures/lecture_9.md), Week 10 (2027), slide 7 |
 | parametrisation | Describing a thing by a set of numbers: a place by latitude and longitude. | [Lecture 2, slide 21](lectures/lecture_2.md) |
 | parent | The commit before a commit; the first has none, a merge has two. | Week 5 (2027), slide 17 |
@@ -379,7 +379,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | reproducibility | Anyone can rebuild the result from the file as received, the code and the versions. | [Lecture 1, slide 8](lectures/lecture_1.md) |
 | reproducible | The same data and the same code give the same result. | Week 12 (2027), slide 50 |
 | residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | [Lecture 9, slide 66](lectures/lecture_9.md) |
-| resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | Week 11 (2027), slide 62 |
+| resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | Week 11 (2027), slide 66 |
 | result | A number with its ± and how it was made. | Week 1 (2027), slide 53 |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | [Lecture 1, slide 27](lectures/lecture_1.md) |
 | review | Reading a pull request's diff and saying what must change before it is merged. | Week 5 (2027), slide 41 |
@@ -403,7 +403,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | selection sort | A sort that finds the smallest value left and moves it to the front, again and again. | Week 6 (2027), slide 38 |
 | semantic versioning | Version numbers as major.minor.patch: major may break old code, minor adds functions, patch only fixes. | [Lecture 5, slide 53](lectures/lecture_5.md) |
 | separator | The character between the values of a row, such as `,` or `;`. | [Lecture 1, slide 12](lectures/lecture_1.md) |
-| sequential | Done one step after another, each waiting for the one before. | Week 13 (2027), slide 27 |
+| sequential | Done one step after another, each waiting for the one before. | Week 13 (2027), slide 28 |
 | sequential palette | Colours ordered by lightness, for values from low to high, such as `viridis`. | [Lecture 7, slide 56](lectures/lecture_7.md) |
 | set | A dict with keys only: each key once. | Week 6 (2027), slide 30 |
 | `set -e` | As line 2 of a script, stops it at the first line that fails. | [Lecture 4, slide 63](lectures/lecture_4.md) |
@@ -414,7 +414,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | sigmoid | The curve that turns a score into a number between 0 and 1. | Week 14 (2027), slide 20 |
 | signal | The candidates from the decay looked for. | Week 11 (2027), slide 6; also Week 13 (2027), slide 17 |
 | signal window | The range of mass where the signal lies. | Week 11 (2027), slide 10 |
-| significance | How many uncertainties the signal stands above zero: z for a yield. | Week 11 (2027), slide 17 |
+| significance | How many uncertainties the signal stands above zero: z for a yield. | Week 11 (2027), slide 18 |
 | significant digits | The digits from the first non-zero one; a ± keeps two: 0.0299096 → 0.030. | [Lecture 8, slide 67](lectures/lecture_8.md) |
 | Simpson's paradox | A relation that reverses when the table is split into groups. | Week 8 (2027), slide 58 |
 | simulation | Drawing random numbers by a stated rule many times, to see what the rule gives. | Week 9 (2027), slide 14 |
@@ -423,7 +423,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | softmax | Turns scores into shares that add to 1, a larger score a larger share. | Week 14 (2027), slide 43 |
 | sort | Putting values in order. | Week 6 (2027), slide 38 |
 | specification | The question with the rule of the file written into it. | Week 1 (2027), slide 42 |
-| speed-up | The time on one core ÷ the time on many. | Week 13 (2027), slide 37 |
+| speed-up | The time on one core ÷ the time on many. | Week 13 (2027), slide 38 |
 | spread | How far data lie from their mean, measured by s. | Week 8 (2027), slide 24 |
 | squash merge | A merge that turns a branch's commits into one commit with one parent. | Week 5 (2027), slide 42 |
 | SSH key | A pair of files: the public one given to GitHub, the private one kept on the laptop, so a push needs no password. | Week 5 (2027), slide 24 |
@@ -447,7 +447,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| tail area (p-value) | The probability of a result at least this far out if there were no signal: the p-value. | Week 11 (2027), slide 19 |
+| tail area (p-value) | The probability of a result at least this far out if there were no signal: the p-value. | Week 11 (2027), slide 21 |
 | tally | Each key once, with the number of lines that carry it. | Week 3 (2027), slide 36; also Week 6 (2027), slide 31, Week 7 (2027), slide 8 |
 | tangent | The line that touches a curve at one point, with the curve's slope there. | Week 10 (2027), slide 12 |
 | target | The file a rule makes. | Week 12 (2027), slide 21 |
@@ -460,7 +460,7 @@ The words of the lectures, A–Z, each with the lecture and the slide where it f
 | threshold | The cut on a score: above it, signal. | Week 14 (2027), slide 11 |
 | tick | A mark on an axis with its value. | Week 7 (2027), slide 18 |
 | tidy table | One observation per row, one variable per column and one value per cell. | [Lecture 2, slide 23](lectures/lecture_2.md) |
-| tier | A level of the grid: CERN's Tier 0, national Tier 1 centres, university Tier 2s. | Week 13 (2027), slide 51 |
+| tier | A level of the grid: CERN's Tier 0, national Tier 1 centres, university Tier 2s. | Week 13 (2027), slide 53 |
 | time series | Each value at its date, a line between neighbours, so a change reads as a slope. | Week 7 (2027), slide 53 |
 | token | A piece of text a language model reads and writes: a word or part of one. | Week 14 (2027), slide 36 |
 | tolerance | How far two numbers may differ and still count as equal. | Week 12 (2027), slide 26 |
