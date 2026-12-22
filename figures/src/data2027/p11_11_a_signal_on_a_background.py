@@ -21,12 +21,18 @@ Reads
 Writes (lectures/content/data2027/)
   p11.json             name -> {value, unit, how[, brief, agrees, source, quote]}
   p11_candidates.json  CandidateCount: counts per 1 MeV/c^2 at each stop, the
-                       915 blocks of 100 rows
-  p11_peak.json        PeakFit: the 45 counts, both best fits with their +-
-  p11_bumps.json       BumpHunt: the line's 45 values, the seed, the first draws
+                       915 blocks of 100 rows (their three counts, and their
+                       counts in 14 bars of 8 MeV/c^2)
+  p11_peak.json        PeakFit and PeakValley: the 45 counts, both best fits
+                       with their +-
+  p11_bumps.json       BumpHunt: the line's 45 values, the seed, the first 100
+                       draws (their 45 counts and their largest z)
   p11_closure.json     ClosureTest: 200 seeded samples per planted yield and
-                       both procedures' fits; two_widths: the same with a peak
-                       of two widths planted
+                       both procedures' fits (as fixed: with the fitted line's
+                       a and b, so the demo draws the fit it reports);
+                       two_widths: the same with a peak of two widths planted
+  p11_tail.json        GaussianAreas, tail mode: centre, width and the count
+                       marked, from the first 100 rows
 
 Deterministic: fixed seeds, no clock, no network unless a cache file is missing.
 """
@@ -858,7 +864,7 @@ def main():
         for s in samples:
             ff = fit_peak(x, s, p0=[float(planted), REF, 8.0, 0.0, float(s[:5].mean())])
             rows_fix.append([float(ff["p"][0]), float(ff["e"][0]), float(ff["p"][1]), float(ff["p"][2]),
-                             float(ff["chi2"])])
+                             float(ff["chi2"]), float(ff["p"][3]), float(ff["p"][4])])
             fg = fit_peak(x, s, model="gauss_only")
             rows_go.append([float(fg["p"][0]), float(fg["e"][0]), float(fg["p"][1]), float(abs(fg["p"][2])),
                             float(fg["chi2"])])
@@ -899,7 +905,8 @@ def main():
     two_fix, two_go = [], []
     for s in samples2:
         ff = fit_peak(x, s, p0=[20000.0, REF, 8.0, 0.0, float(s[:5].mean())])
-        two_fix.append([float(ff["p"][0]), float(ff["e"][0]), float(ff["p"][1]), float(ff["p"][2]), float(ff["chi2"])])
+        two_fix.append([float(ff["p"][0]), float(ff["e"][0]), float(ff["p"][1]), float(ff["p"][2]), float(ff["chi2"]),
+                        float(ff["p"][3]), float(ff["p"][4])])
         fg = fit_peak(x, s, model="gauss_only")
         two_go.append([float(fg["p"][0]), float(fg["e"][0]), float(fg["p"][1]), float(abs(fg["p"][2])), float(fg["chi2"])])
     two_fix, two_go = np.array(two_fix), np.array(two_go)
@@ -1015,6 +1022,8 @@ def main():
     write("p11.json", {**meta, **NUM})
     write("p11_peak.json", {
         "bins": {"lo": LO, "hi": HI, "width": BW, "centres": x.tolist(), "counts": n.tolist()},
+        # the line is a (m - ref) + b; the Gaussian's top is N_sig x width / (sigma sqrt(2 pi))
+        "ref": REF,
         "best": {"N_sig": Ns, "mu": mu, "sigma": sg, "a": a, "b": b, "errors": best["e"].tolist(),
                  "chi2": best["chi2"], "ndf": best["ndf"], "pulls": [r(v, 4) for v in best["pulls"]]},
         "gauss_only": {"N": gN, "mu": gmu, "sigma": abs(gsg), "errors": go["e"].tolist(),
@@ -1022,28 +1031,44 @@ def main():
         "reference": {"mass": PDG_D0_MASS, "err": PDG_D0_MASS_ERR, "edition": "PDG 2026, OUR FIT"}})
     stops = [100, 200, 300, 500, 1000, 1500, 3000, 10000, 30000, N]
     e1 = np.arange(1808, 1920.001, 1.0)
+    e8 = np.arange(1808, 1920.001, 8.0)
     write("p11_candidates.json", {
         "edges_1mev": {"lo": 1808, "hi": 1920, "width": 1},
         "window": WINDOW, "sidebands": [SB_LO, SB_HI],
         "stops": {str(k): np.histogram(m[:k], e1)[0].tolist() for k in stops},
         "blocks100": {"columns": ["lower_sb", "window", "upper_sb"],
-                      "rows": [[b_["nl"], b_["nw"], b_["nu"]] for b_ in blocks]}})
+                      "rows": [[b_["nl"], b_["nw"], b_["nu"]] for b_ in blocks],
+                      # the same blocks in 14 bars of 8 MeV/c^2 from 1808, for the demo's histogram
+                      "bars8": {"lo": 1808, "width": 8,
+                                "rows": [np.histogram(m[i * 100:(i + 1) * 100], e8)[0].tolist()
+                                         for i in range(len(blocks))]}}})
     write("p11_bumps.json", {"centres": x.tolist(), "line": [r(v, 3) for v in line], "seed": 45,
                              "first_draws_zmax": [r(v, 3) for v in zmax[:100]],
+                             # draws 1 to 100 themselves: the demo draws nothing at random
+                             "draws": draws[:100].tolist(),
                              "file_counts": n.tolist()})
+    fix_row = lambda row: [r(v, 2) for v in row[:5]] + [r(row[5], 4), r(row[6], 2)]
     write("p11_closure.json", {
         "seed": 11, "centres": x.tolist(), "line": [r(v, 3) for v in line],
-        "mu": mu, "sigma": sg,
+        "mu": mu, "sigma": sg, "bin_width": BW, "ref": REF,
         "columns": ["found", "err", "mu", "sigma", "chi2"],
+        "columns_as_fixed": ["found", "err", "mu", "sigma", "chi2", "a", "b"],
         "planted": {str(p): {"counts": closure[p][0].tolist(),
-                             "as_fixed": [[r(v, 2) for v in row] for row in closure[p][1]],
+                             "as_fixed": [fix_row(row) for row in closure[p][1]],
                              "gauss_only": [[r(v, 2) for v in row] for row in closure[p][2]]}
                     for p in closure},
         # the same yield planted as a peak of two widths (one centre)
         "two_widths": {"20000": {"sigmas": [r(abs(s1), 3), r(abs(s2), 3)], "shares": [r(fr, 4), r(1 - fr, 4)],
                                  "counts": samples2.tolist(),
-                                 "as_fixed": [[r(v, 2) for v in row] for row in two_fix],
+                                 "as_fixed": [fix_row(row) for row in two_fix],
                                  "gauss_only": [[r(v, 2) for v in row] for row in two_go]}}})
+    # GaussianAreas, tail mode (slide "Tail Areas for z from 1 to 5"): the Gaussian of a window
+    # with background alone, from the first 100 rows
+    write("p11_tail.json", {
+        "label": "candidates in the window",
+        "mu": r(c100["nb"], 4), "sigma": r(math.sqrt(c100["nb"] + c100["nb_err"] ** 2), 6),
+        "mark": c100["nw"],
+        "how": "first 100 rows: mu = N_bkg = 1.2 x 34; sigma = sqrt(N_bkg + (1.2 sqrt 34)^2); mark = n"})
     bad = [k for k, v in NUM.items() if isinstance(v, dict) and v.get("agrees") is False]
     print(f"{len(NUM)} numbers; {len(bad)} differ from the brief:")
     for k in bad:

@@ -4,11 +4,16 @@
 
     <GaussianAreas src="p9_michelson" mode="central" :mu="852.4" :sigma="79.0" :z="1"
                    x-label="speed − 299 000 (km/s)" histogram class="fig-fill mt-sm" />
+    <GaussianAreas src="p11_tail" mode="tail" :mu="40.8" :sigma="9.5" :mark="57" class="fig-fill mt-sm" />
 
   Props
     src, field    the data file and the key of its values ("speed"); its `bins`
                   { start, width, counts } give the histogram
-    mode          "central": the area between μ − zσ and μ + zσ (the only mode built)
+    mode          "central": the area between μ − zσ and μ + zσ, described here.
+                  "tail": the area from z upward, with a logarithmic height axis
+                  on a button: GaussianTail.vue draws it (its header has the
+                  props it reads: src, mu, sigma, mark, z, zMax) and this file
+                  only hands them on
     mu, sigma     the centre (fixed) and the width shown first
     z             the z shown first
     zMax          the slider of z runs from 0 to this (4); zStops its stops ([1, 2, 3])
@@ -44,6 +49,7 @@ import { useDemoSync } from './demo/useDemoSync.js'
 import { useAxis, usePlotBox, pathOf } from './demo/useAxis.js'
 import { fmt } from './demo/fmt.js'
 import { gaussArea, gaussPdf } from './demo/stats.js'
+import GaussianTail from './GaussianTail.vue'
 
 const props = defineProps({
   src: { type: String, required: true },
@@ -51,8 +57,9 @@ const props = defineProps({
   mode: { type: String, default: 'central' },
   mu: { type: Number, required: true },
   sigma: { type: Number, required: true },
-  z: { type: Number, default: 1 },
-  zMax: { type: Number, default: 4 },
+  mark: { type: Number, default: null },        // tail mode: the count marked
+  z: { type: Number, default: null },           // central mode opens at 1, tail mode at its mark
+  zMax: { type: Number, default: null },        // central mode 4, tail mode 6
   zStops: { type: Array, default: () => [1, 2, 3] },
   sigmaMin: { type: Number, default: 50 },
   sigmaMax: { type: Number, default: 150 },
@@ -61,7 +68,7 @@ const props = defineProps({
   yMax: { type: Number, default: 42 },
   xLabel: { type: String, default: '' },
   histogram: { type: Boolean, default: false },
-  instruction: { type: String, default: 'Set z and read the shaded share.' },
+  instruction: { type: String, default: '' },
   syncId: { type: String, default: '' },
 })
 
@@ -71,7 +78,10 @@ const bins = computed(() => data.value?.bins ?? null)
 const ready = computed(() => values.value.length > 0 && !!bins.value)
 const unit = computed(() => /\(([^)]*)\)\s*$/.exec(props.xLabel)?.[1] ?? '')
 
-const state = useDemoSync(`GaussianAreas${props.syncId}`, { z: props.z, sigma: props.sigma, hist: props.histogram })
+const tail = computed(() => props.mode === 'tail')
+const z0 = computed(() => props.z)           // the prop as given (z below is the state's)
+const zTop = computed(() => props.zMax ?? 4)
+const state = useDemoSync(`GaussianAreas${props.syncId}`, { z: props.z ?? 1, sigma: props.sigma, hist: props.histogram })
 const z = computed({ get: () => state.z, set: (v) => { state.z = v } })
 const sigma = computed({ get: () => state.sigma, set: (v) => { state.sigma = v } })
 const lo = computed(() => props.mu - z.value * sigma.value)
@@ -134,7 +144,18 @@ const label = computed(() => (ready.value ? `the Gaussian with centre ${fmt(prop
 </script>
 
 <template>
-  <DemoFrame class="gar" :ready="ready && mode === 'central'" side="17.5rem" :instruction="instruction">
+  <GaussianTail
+    v-if="tail"
+    :src="src"
+    :mu="mu"
+    :sigma="sigma"
+    :mark="mark"
+    :z="z0"
+    :z-max="zMax ?? 6"
+    :instruction="instruction || 'Set z and read the tail.'"
+    :sync-id="syncId"
+  />
+  <DemoFrame v-else class="gar" :ready="ready && mode === 'central'" side="17.5rem" :instruction="instruction || 'Set z and read the shaded share.'">
     <template #plot>
       <DemoPlot v-slot="{ id }" :box="box" :label="label">
         <template v-if="ax.ready">
@@ -161,7 +182,7 @@ const label = computed(() => (ready.value ? `the Gaussian with centre ${fmt(prop
       </DemoPlot>
     </template>
     <template #controls>
-      <DemoSlider v-model="z" label="*z*" :min="0" :max="zMax" :step="0.01" :format="{ digits: 2 }" :stops="zStops" :stop-format="{}" />
+      <DemoSlider v-model="z" label="*z*" :min="0" :max="zTop" :step="0.01" :format="{ digits: 2 }" :stops="zStops" :stop-format="{}" />
       <DemoSlider v-model="sigma" label="width *σ*" :min="sigmaMin" :max="sigmaMax" :step="0.5" :format="{ digits: 1 }" :unit="unit" :stops="sStops" :stop-format="{ digits: 1, trim: 0 }" />
       <DemoButtons :buttons="[{ id: 'histogram', label: 'histogram' }]" :active="state.hist ? 'histogram' : null" reset @press="state.hist = !state.hist" @reset="state.$reset()" />
     </template>

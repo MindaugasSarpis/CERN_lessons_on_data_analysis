@@ -433,7 +433,7 @@ drawing "the Gaussian and its areas" (`viz_signal_bkg_only.svg`) · NEW
   mean 30.4, scatter 4.8, √30.4 = 5.5); the upper sideband holds 15% of
   the rows.
 
-**17.** `# Significance: the Excess in Units of the Background's **Scatter**` ·
+**17.** `# Significance: the Excess in Units of **Scatter**` ·
 default · NEW · (~2.5 min)
 - Recall line: "z: a distance counted in uncertainties, (value − reference)
   ÷ uncertainty."
@@ -953,6 +953,11 @@ draws); data by `src`, no constants in a component; symbol labels from
 - Printed: *p* and "1 in …": 0.159 (6.3), 0.0228 (44), 0.00135 (741),
   2.87 × 10⁻⁷ (3.5 million); at the mark, z = 1.7: 0.044 (23).
 - Instruction: "Set z and read the tail."
+- As built: `src="p11_tail"` (centre 40.8, width 9.474, mark 57, written by
+  the data script; the three props are checked against the file at the
+  slide's decimals). The tail mode is `GaussianTail.vue`, which
+  `GaussianAreas` renders for `mode="tail"`; the central mode and Lecture 9
+  are unchanged. The readout opens at z = 1.71.
 
 ### NEW: `CandidateCount` (slides 15, 18; priority 1)
 
@@ -980,6 +985,11 @@ draws); data by `src`, no constants in a component; symbol labels from
   MeV/c² from 1808 (bars and regions are sums of them, so every number
   shown is the number used); for each block of 100, its three counts.
 - Instruction: "Add candidates and read the yield."
+- As built: the slider moves over the ten stops; "all 915 blocks" draws,
+  under the first plot, a histogram of the 915 yields (or of z) with the
+  middle 68% as a band and the block shown as a line. The file also holds
+  each block's counts in 14 bars of 8 MeV/c² (`blocks100.bars8`), from
+  which a block of 100 is drawn. N_sig of all rows prints as 21 735.2.
 
 ### NEW: `PeakFit` (slide 30; priority 1)
 
@@ -998,6 +1008,9 @@ draws); data by `src`, no constants in a component; symbol labels from
 - Data: `p11_peak.json` (the 45 counts, both best fits with their ±, the
   reference mass and its edition).
 - Instruction: "Move a slider and watch the pulls."
+- As built: in "Gaussian only" the sliders for *a* and *b* are hidden, N_sig
+  runs to 120 000 and σ to 45; the readout adds "candidates in the 45
+  bins: 84 680". The largest pull is marked in the pull panel.
 
 ### NEW: `BumpHunt` (slide 38; priority 1)
 
@@ -1010,7 +1023,9 @@ draws); data by `src`, no constants in a component; symbol labels from
 - Printed: the largest local z of this draw; over the draws so far, in how
   many some bin was above 2 and above 3, beside the expected 0.64 and
   0.059; for "the file", 61.9 at 1863 MeV/c².
-- Data: `p11_bumps.json` (the line's 45 values; the seed).
+- Data: `p11_bumps.json` (the line's 45 values; the first 100 draws of
+  the script's 10 000 as stored counts, `draws`: the component draws
+  nothing itself). Draws 1 to 3: largest z 1.1, 1.7, 2.1.
 - Instruction: "Draw new data and find the tallest bin."
 
 ### NEW: `ClosureTest` (slide 49; priority 1)
@@ -1038,6 +1053,13 @@ draws); data by `src`, no constants in a component; symbol labels from
   with their ±. The component fits nothing itself, so the numbers on the
   slide, in the seminar's `closure.py` and in the demo are the same run.
 - Instruction: "Draw another sample and compare found with planted."
+- As built (after the review): the two buttons of the planted yield are
+  replaced by the switch planted peak "one width / two widths", both at
+  20 000 (prop `planted`); "planted 5000" is not a button. Two widths, as
+  fixed: sample 1 19 254 ± 272; 200: mean 19 442, scatter 276, 31 within
+  one ±. Two widths, Gaussian only: 98 473 ± 578; mean 98 835. The stored
+  fit rows carry the line's *a* and *b*, so the fit drawn is the stored
+  one.
 
 ### Not built: `BlindWindow`
 
@@ -1054,6 +1076,13 @@ As it is (design section 7): χ² over μ and σ for the 45 bins, *A*, *c0*,
 −1591 in μ, +996 in σ; step 1 at (1856.59, 11.00) with χ² = 8219). Port to
 the kit's chrome with the other descent demos; its axis letters stay μ and
 σ. Slide 29's figure and numbers come from the same model.
+
+As built: `edition2027/PeakValley2027.vue` on `DemoScene3D`, with
+`src="p11_peak"` (the bins and the best fit); `components/PeakValley.vue`
+is the switch, and without `src` the 2026 component
+(`edition2026/PeakValley2026.vue`) renders as before. The height is
+log₁₀ χ², its axis labelled so with ticks 2, 3, 4; beside the surface the
+45 bins with the curve of the step shown.
 
 ## 5. The machine check and the CERN link
 
@@ -1211,7 +1240,7 @@ First defined in this week (design section 8), with "First on":
 | candidate, signal, background, invariant mass | The Mass of a Kaon–Pion Pair |
 | signal window, sideband | The Signal Window and Two Sidebands |
 | yield | The Yield: Seen Minus Expected |
-| significance | Significance: the Excess in Units of the Background's Scatter |
+| significance | Significance: the Excess in Units of Scatter |
 | tail area (p-value) | The Tail Area Beyond z |
 | calibration | The Fitted Mass Against the World Average |
 | resolution | The Width of the Peak Is the Detector's Resolution (For the Curious 10) |

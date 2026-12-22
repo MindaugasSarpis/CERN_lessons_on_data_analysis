@@ -71,6 +71,14 @@ def _same(computed, key, tol=None):
 
 
 @functools.cache
+def _box_of_first(fig, first):
+    """The states of a figure shown by clicks share one box on the slide:
+    scripts/measure-figures.mjs measures the first state only (sizes.json),
+    so the later states are drawn at that size too and nothing moves."""
+    if first in style.SIZES:
+        fig.set_size_inches(*style.SIZES[first])
+
+
 def script():
     """The week's data script as a module: its count(), hist() and fit_peak()
     are the procedure of the slides, used here unchanged."""
@@ -473,6 +481,7 @@ def _components(layers):
     assert [f"{v:.3f}" for v in f["p"]] == ["20992.801", "1864.472", "7.645", "-1.508", "1414.085"]
     fig = ex.fit_components_and_tail(edges_of(x), n, parts(f["p"]), layers=layers, pulls=False,
                                      xlabel=M_LABEL, ylabel=per(2), ylim=FIT_YLIM)
+    _box_of_first(fig, "viz_p11_components_1")
     style.save(fig, f"viz_p11_components_{layers + 1}")
 
 
@@ -654,6 +663,7 @@ def _halves(state):
         if col:
             top.set_ylabel(""), low.set_ylabel("")
     fig.align_ylabels(axes[:, 0])
+    _box_of_first(fig, "viz_p11_halves_1")
     style.save(fig, f"viz_p11_halves_{state}")
 
 
@@ -674,10 +684,10 @@ def _pt_quarters():
     wa, err = _same(d.PDG_D0_MASS, "pub.pdg_d0_mass"), d.PDG_D0_MASS_ERR
     ax.fill_between([lo, hi], wa - err, wa + err, color=WORLD, alpha=0.30, lw=0, zorder=1)
     ax.plot([lo, hi], [wa, wa], color=WORLD, lw=1.6, zorder=2)
-    ax.text(hi - 0.03, wa + 1.6 * err, f"world average: {wa:.2f} ± {err:.2f}", color=WORLD,
+    ax.text(hi - 0.08, wa + 1.6 * err, f"world average: {wa:.2f} ± {err:.2f}", color=WORLD,
             fontsize=ex.TEXT_PT, ha="right", va="bottom")
     ax.plot([lo, hi], [mu_all, mu_all], color=style.FG2, lw=1.2, ls="--", zorder=2)
-    ax.text(hi - 0.03, mu_all - 0.03, f"all rows: {mu_all:.2f}", color=style.FG2,
+    ax.text(hi - 0.08, mu_all - 0.03, f"all rows: {mu_all:.2f}", color=style.FG2,
             fontsize=ex.TEXT_PT, ha="right", va="top")
     for k in range(4):
         f = d.fit_peak(*d.hist(m[quarter == k]))

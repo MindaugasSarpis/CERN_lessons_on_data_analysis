@@ -126,9 +126,9 @@ class: fill
 
 # A Count per Bin and Its **√n**
 
-<div class="grid-side gap-md mt-sm">
+<div class="fig-fill grid-side gap-md mt-sm">
 
-<img class="fig fig-fill" src="/figures/viz_p11_sqrtn.svg">
+<img class="fig" src="/figures/viz_p11_sqrtn.svg">
 
 <div class="card card-primary pad-compact table-compact">
 
@@ -289,7 +289,7 @@ class: demo
 <CandidateCount src="p11_candidates" :n="100" :show-z="false" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state N = 100: seen 57, expected 40.8, N_sig = 16.2. "another 100 rows" twice: seen 63, 62; expected 32.4, 37.2; N_sig = 30.6, 24.8. "all 915 blocks": the strip of 915 yields, from −9.4 to 58.8, two in three between 13.8 and 33.8. Then "all": 55 112 seen, 33 376.8 expected, N_sig = 21 735.
+**Do:** opening state N = 100: seen 57, expected 40.8, N_sig = 16.2. "another 100 rows" twice: seen 63, 62; expected 32.4, 37.2; N_sig = 30.6, 24.8. "all 915 blocks": under the plot, the histogram of the 915 yields, from −9.4 to 58.8, two in three between 13.8 and 33.8. Then "all": 55 112 seen, 33 376.8 expected, N_sig = 21 735.2.
 **Say:** the yield of 100 rows repeats within about ± 10, and so does the expected background, which rests on some 30 sideband rows; the first 100 rows are on the low side. With all rows the yield is 21 735, 23.7% of the file.
 **If asked:** 12 of the 915 blocks give a yield below zero; the ± of a yield from its counts is in For the Curious, and the switch "±" shows it here.
 (~4 min)
@@ -302,9 +302,9 @@ class: fill
 
 # Background Alone, Counted 305 **Times**
 
-<div class="grid-side gap-md mt-sm">
+<div class="fig-fill grid-side gap-md mt-sm">
 
-<img class="fig fig-fill" src="/figures/viz_p11_bkg_only.svg">
+<img class="fig" src="/figures/viz_p11_bkg_only.svg">
 
 <div>
 
@@ -357,7 +357,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Significance: the Excess in Units of the Background's **Scatter**
+# Significance: the Excess in Units of **Scatter**
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
@@ -372,8 +372,7 @@ hideInToc: true
 <FormulaSteps steps="
   z = \frac{n − N_{\text{bkg}}}{\sqrt{N_{\text{bkg}} + (\text{its ±})^2}}
   = \frac{57 − 40.8}{\sqrt{40.8 + 7.0^2}}
-  = \frac{16.2}{9.5}
-  = 1.7
+  = \frac{16.2}{9.5} = 1.7
 " />
 
 <div class="note-text mt-sm">z: (value − reference) ÷ uncertainty; for a yield, its significance.</div>
@@ -411,7 +410,7 @@ class: demo
 <CandidateCount src="p11_candidates" :n="100" :show-z="true" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state N = 100: 57, 40.8 ± 7.0, z = 1.7. Then 1500: 10.0. All: 80. "all 915 blocks": the strip of 915 values of z.
+**Do:** opening state N = 100: 57, 40.8 ± 7.0, z = 1.7. Then 1500: 10.0. All: 80. "all 915 blocks": under the plot, the histogram of the 915 values of z.
 **Say:** z grows about as √N: 10.0 × √(91 583 ÷ 1500) = 10.0 × 7.8 = 78, against 80. Of the file's 915 blocks of 100 rows, two in three give between 1.4 and 4.1; the median is 2.7. (200 rows give 3.7.)
 **If asked:** 353 of the 915 blocks reach 3, 58 reach 5.
 (~2.5 min)
@@ -440,9 +439,9 @@ hideInToc: true
 # Tail Areas from the Areas Within **± z**
 
 <FormulaSteps steps="
-  p = \frac{1 − 0.683}{2} = 0.16 \quad \text{for } z = 1
-  p = \frac{1 − 0.954}{2} = 0.023 \quad \text{for } z = 2
-  p = \frac{1 − 0.9973}{2} = 0.0013 \quad \text{for } z = 3
+  p = \frac{1 − 0.683}{2} = 0.16 \quad \text{for} \; z = 1
+  p = \frac{1 − 0.954}{2} = 0.023 \quad \text{for} \; z = 2
+  p = \frac{1 − 0.9973}{2} = 0.0013 \quad \text{for} \; z = 3
 " />
 
 <div class="note-text mt-md">68.3%, 95.4% and 99.73% of a Gaussian lie within one, two and three widths of its centre.</div>
@@ -461,10 +460,10 @@ class: demo
 
 <div class="note-text">Logarithmic axis: each mark ten times the one below.</div>
 
-<GaussianAreas mode="tail" :mu="40.8" :sigma="9.5" :mark="57" class="fig-fill mt-sm" />
+<GaussianAreas src="p11_tail" mode="tail" :mu="40.8" :sigma="9.5" :mark="57" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state μ = 40.8, σ = 9.5, z = 1.7 (the count 57): p = 0.044, 1 in 23. z = 3: 0.0013 (1 in 741). Press "logarithmic axis", then z = 5: 2.9 × 10⁻⁷, 1 in 3.5 million.
+**Do:** opening state μ = 40.8, σ = 9.5, z = 1.71 (the count 57): p = 0.044, 1 in 23. Buttons z = 1, 2, 3: 0.16, 0.023, 0.0013 (1 in 741). Press "logarithmic axis", then z = 5: 2.9 × 10⁻⁷, 1 in 3.5 million.
 **Say:** from 3 to 5 the tail falls by a factor of about 4700.
 **If asked:** z = 1 and 2 give 0.16 (1 in 6) and 0.023 (1 in 44).
 (~2.5 min)
@@ -655,11 +654,11 @@ hideInToc: true
 <div>
 
 <FormulaSteps steps="
-  \mu : 1855 − 0.001 \times (−1591)
+  \mu : \; 1855 − 0.001 \times (−1591)
   = 1856.6
-  \sigma : 12 − 0.001 \times 996
+  \sigma : \; 12 − 0.001 \times 996
   = 11.0
-  \chi^2 : 11\,589 \to 8219
+  \chi^2 : \; 11\,589 \to 8219
 " />
 
 <div class="note-text mt-md">η = 0.001, the step size; each number moves against its slope. After 2, 3, 10, 100 steps: χ² = 5502, 3498, 144, 53.4.</div>
@@ -684,7 +683,7 @@ class: demo
 <PeakFit src="p11_peak" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state, the best fit: N_sig = 20 993 ± 276, μ = 1864.472 ± 0.096, σ = 7.645 ± 0.099 MeV/c², χ² = 53.4 for 40 degrees of freedom; 25 of 45 pulls within ± 1, 42 within ± 2. Drag μ to 1869.5: the pulls run from −17.6 to +14.3, χ² = 2775. "best fit". Then "Gaussian only": σ = 33.3, χ² = 4368 for 42, pulls from −12.0 to +23.0, "yield" 97 600.
+**Do:** opening state, the best fit: N_sig = 20 993 ± 276, μ = 1864.472 ± 0.096, σ = 7.645 ± 0.099 MeV/c², χ² = 53.4 for 40 degrees of freedom; 25 of 45 pulls within ± 1, 42 within ± 2. Drag μ to 1869.5: the pulls run from −17.6 to +14.3, χ² = 2775. "best fit". Then "Gaussian only": σ = 33.3, χ² = 4368 for 42, pulls from −12.0 to +23.0, "yield" 97 599.
 **Say:** 45 bins minus 5 fitted numbers leave 40 degrees of freedom; a model that fits gives a χ² near that. Without a background the Gaussian widens to cover it and reports more signal than the range has rows: 84 680.
 **If asked:** 53.4 for 40 is on the high side (a chance of 8%); a peak with two widths fits better (For the Curious).
 (~3 min)
@@ -826,7 +825,7 @@ class: demo
 <BumpHunt src="p11_bumps" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state: one simulated histogram of 45 bins with no peak, from the fitted line (1480 candidates per bin at 1821, 1348 at 1909), the bin with the largest excess marked with its z. "new data" three times, reading the largest z aloud: 1.1, 1.7, 2.1. Then "100 draws": some bin above 2 in 60 of 100, above 3 in 5.
+**Do:** opening state: one simulated histogram of 45 bins with no peak, from the fitted line (1480 candidates per bin at 1821, 1348 at 1909), the bin with the largest excess marked with its z. Its largest z: 1.1. "new data" twice, reading the largest z aloud: 1.7, 2.1. Then "100 draws": some bin above 2 in 60 of 100, above 3 in 5.
 **Say:** there is no signal in any of these. With 45 bins to look at, a bin two roots high is the normal case. Over 10 000 draws: 65.8% and 6.8%.
 (~4 min)
 -->
@@ -1029,7 +1028,7 @@ clicks: 1
 <img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p11_halves_1.svg">
 <img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p11_halves_2.svg">
 
-<div v-if="$clicks === 1" class="note-text mt-sm">Yields 63 apart, ± 275: 0.2 standard errors · masses 0.08 apart, ± 0.19: 0.4.</div>
+<div v-click="1" class="note-text mt-sm">Yields 63 apart, ± 275: 0.2 standard errors · masses 0.08 apart, ± 0.19: 0.4.</div>
 
 <!--
 **Do:** the student opens the envelope and reads the first card; one click draws both fits. First half N_sig = 10 532 ± 194, μ = 1864.51 ± 0.14, 45 of 45 pulls within ± 2; second half 10 469 ± 195, 1864.43 ± 0.14, 43 of 45. Each mark is read against the board; with the suggested marks all three pass.
@@ -1130,7 +1129,7 @@ class: demo
 <ClosureTest src="p11_closure" :planted="20000" peak="one" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state, planted peak "one width": one simulated histogram, 20 000 signal candidates from a Gaussian at 1864.47, width 7.65, on the fitted line; its fit drawn; found 19 809 ± 273. "200 samples": mean 20 001, scatter 259, 139 of 200 within one ± of 20 000. Planted peak "two widths" (5.1 and 8.9, a quarter and three quarters of the yield): found 19 254 ± 272; "200 samples": mean 19 442, scatter 276, 31 of 200 within one ±. Back to "one width", procedure "Gaussian only": 97 772; "200 samples": mean 98 125, none within one ±.
+**Do:** opening state, planted peak "one width": one simulated histogram, 20 000 signal candidates from a Gaussian at 1864.47, width 7.65, on the fitted line; its fit drawn; found 19 809 ± 273. "200 samples": mean 20 001, scatter 259, 139 of 200 within one ± of 20 000. Planted peak "two widths" (5.1 and 8.9, a quarter and three quarters of the yield): found 19 254 ± 272; "200 samples": mean 19 442, scatter 276, 31 of 200 within one ±. Back to "one width", fit "Gaussian only": 97 772 ± 572; "200 samples": mean 98 125, none within one ±.
 **Say:** the same code on data where the answer is known. With a peak drawn from the fit's own model the planted yield comes back within its ± about two times in three, as a ± should: the code is right. The file's peak has a wider foot, which a Gaussian of two widths describes better. Planted so, the same fit returns 2.8% too few: it gives part of the foot to the line. That test fails, and it measures by how much.
 **Say:** without a background the procedure returns 98 000 where 20 000 were planted. The real file cannot show either mistake by itself, because its true yield is not known.
 **If asked:** 139 of 200 is 70%; 68% is expected. The first sample's −191 ÷ 273 = −0.7. A fit of the expected counts, with no scatter, finds 19 448.
@@ -1354,7 +1353,7 @@ hideInToc: true
 
 <FormulaSteps steps="
   \text{top} = \frac{N_{\text{sig}} \times \text{bin width}}{\sigma \times \sqrt{2 \pi}}
-  = \frac{20\,993 \times 2 \text{ MeV/c²}}{7.645 \text{ MeV/c²} \times 2.507}
+  = \frac{20\,993 \times 2 \, \text{MeV/c²}}{7.645 \, \text{MeV/c²} \times 2.507}
   = 2191 \quad \text{candidates per bin}
 " />
 
@@ -1367,10 +1366,10 @@ class: demo
 
 # Gradient Descent on the D⁰ **Peak**
 
-<PeakValley class="fig-fill mt-sm" />
+<PeakValley src="p11_peak" class="fig-fill mt-sm" />
 
 <!--
-**Do:** steps 0, 1, 2, 3, 10: χ² 11 589, 8219, 5502, 3498, 144, then 53.36. Start (1830, 12) and 500 steps: the Gaussian shrinks to a needle between the bins, χ² ends at 10 453, the line alone. The height is χ² on a logarithmic scale; the other three parameters are held at their best values.
+**Do:** opening state: the start (1855, 12), 0 steps, η = 0.001. Steps 0, 1, 2, 3, 10: χ² 11 589, 8219, 5502, 3498, 144; 100: 53.36. Start (1830, 12) and 500 steps: the Gaussian shrinks to a needle between the bins, χ² ends at 10 453, the line alone. The height is χ² on a logarithmic scale; the other three parameters are held at their best values.
 -->
 
 ---
@@ -1380,17 +1379,21 @@ class: fill
 
 # A Peak of Two **Gaussians**
 
-<div class="grid-side gap-md mt-sm">
+<div class="fig-fill grid-side gap-md mt-sm">
 
-<img class="fig fig-fill" src="/figures/viz_p11_two_gauss.svg">
+<img class="fig" src="/figures/viz_p11_two_gauss.svg">
 
 <div class="card card-primary pad-compact table-compact">
 
-| | One Gaussian | Two Gaussians |
-|--|--|--|
-| widths (MeV/c²) | 7.645 | 5.1 (24%) and 8.9 (76%) |
-| χ² | 53.4 for 40 | 37.4 for 38 |
-| N<sub>sig</sub> | 20 993 ± 276 | 21 583 ± 358 |
+| One Gaussian | |
+|--|--|
+| width | 7.645 MeV/c² |
+| χ² | 53.4 for 40 |
+| N<sub>sig</sub> | 20 993 ± 276 |
+| **Two Gaussians** | |
+| widths | 5.1 (24%), 8.9 (76%) |
+| χ² | 37.4 for 38 |
+| N<sub>sig</sub> | 21 583 ± 358 |
 
 </div>
 
@@ -1404,9 +1407,9 @@ hideInToc: true
 
 <FormulaSteps steps="
   m^2 = (E_K + E_\pi)^2 − (p_K + p_\pi)^2
-  \text{D⁰ at rest: the two momenta opposite, } 861.06 \text{ MeV/c each}
-  E_K = 992.54, \quad E_\pi = 872.30 \text{ MeV}
-  m = 992.54 + 872.30 = 1864.84 \text{ MeV/c²}
+  \text{D⁰ at rest: the two momenta opposite,} \; 861.06 \, \text{MeV/c each}
+  E_K = 992.54, \quad E_\pi = 872.30 \, \text{MeV}
+  m = 992.54 + 872.30 = 1864.84 \, \text{MeV/c²}
 " />
 
 <div class="note-text mt-md">A typed example: the file holds no momenta. Units with c = 1; each energy from its momentum and mass: K 493.677, π 139.570 MeV/c².</div>
