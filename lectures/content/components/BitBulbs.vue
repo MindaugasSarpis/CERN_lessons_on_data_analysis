@@ -70,10 +70,7 @@ const isStatic = props.static
 const n = computed(() => state.bits)
 const isOn = (i) => Math.floor(state.value / 2 ** i) % 2 === 1
 function toggle(i) { state.value += isOn(i) ? -(2 ** i) : 2 ** i }
-function pressButton(id) {
-  if (id !== 'plus1') setBits(id)
-  else if (state.value < 2 ** state.bits - 1) state.value += 1
-}
+function addOne() { if (state.value < 2 ** state.bits - 1) state.value += 1 }
 function setBits(k) {
   state.bits = k
   state.value %= 2 ** k                              // the bulbs that leave are switched off
@@ -184,10 +181,14 @@ Shell.props = ['static']
     </template>
     <template #controls>
       <DemoButtons
-        :buttons="[{ id: 8, label: '8 bits' }, { id: 16, label: '16 bits' }, { id: 32, label: '32 bits' }, { id: 'plus1', label: '+1', title: 'the next number', disabled: state.value >= 2 ** state.bits - 1 }]"
+        :buttons="[{ id: 8, label: '8 bits' }, { id: 16, label: '16 bits' }, { id: 32, label: '32 bits' }]"
         :active="state.bits"
+        @press="setBits"
+      />
+      <DemoButtons
+        :buttons="[{ id: 'plus1', label: '+1', title: 'the next number', disabled: state.value >= 2 ** state.bits - 1 }]"
         reset
-        @press="pressButton"
+        @press="addOne"
         @reset="state.$reset()"
       />
     </template>
