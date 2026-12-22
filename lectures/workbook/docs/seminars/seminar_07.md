@@ -259,7 +259,7 @@ $ python sample.py
 
 ![Two panels of the same 1500 days drawn from the 42 439: on the left a linear count axis from 0 to 80, on the right a logarithmic one from 0.5 to 150; each bin of 1 °C with days is a point at its count with an error bar of √n, the grey steps are the whole record scaled to 1500 days; the points scatter around the steps, the log axis shows the tails below −10 °C and above 30 °C, where bins hold 1 to 10 days](img/s07/sample.svg)
 
-**Notice:** the bin 1–2 °C holds 64 ± 8.0 days against 71.3 expected: 7.3 below, inside one bar. The log axis spreads the tails, where a bin holds 1 to 10 days.
+**Notice:** the bin 1–2 °C holds 64 ± 8.0 days against 71.3 expected: the bar, from 56 to 72, reaches the expected count. The log axis spreads the tails, where a bin holds 1 to 10 days.
 
 **Ask the room:** how many of the points should miss the grey steps by more than one bar?
 

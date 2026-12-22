@@ -12,6 +12,14 @@ names `public/data/` as their final place, which the build step copies them to).
 
 Brief: `docs/superpowers/specs/2027-briefs/P7-07-data-visualisation.md`.
 249 numbers, 227 of them quoted by the brief; 226 agree, 1 does not (below).
+On 22 December 2026 the script gained 19 numbers, 268 in all; none of the 249
+changed. New: the 200 counts of four bins against their expected counts and the
+bars that reach them (`spread4`, `draws_bar_reaches_running`,
+`bar_reaches_all_bins`), the bins beyond two bars (`pulls_all_draws`), draw 1 in
+six bin widths (`draw1_widths`), the points on the same and on opposite sides of
+the means (`same_opposite`, `anscombe_same_opposite`), the sorted July 2025 with
+its median, quartiles and box (`july2025_sorted` …); `p07_hist.json` also holds
+draw 1 at each tenth (`sample`).
 The script exits with 1 if one of the brief's section 7.2 checks fails; all pass.
 
 Definitions the script uses (each settled by matching the brief's checked numbers):

@@ -29,6 +29,25 @@ P7–P8 opening, Python on slides). What each changed here is listed in
 section 10; the slides, the seminar and the timing below already carry
 the changes.
 
+Changed on 22 December 2026 after the review of that day
+(`docs/superpowers/specs/2026-12-22-course-2027-review.md`, items
+7.1–7.6). Where the text below differs, the deck holds:
+
+- slides 20–26 are now: the expected count (20, before the demo, so that
+  71.3 is known); `CountAgain` (21); the spread of 200 counts in four bins
+  (22, new: the reason for the square root); an error bar on a count (23);
+  its Quick Check (24); three bin widths with their error bars (25, new);
+  a pull (26). The slides after them move by two, from 27 on;
+- an error bar is read as "the bar of a draw reaches the expected count"
+  (133 of 200 at 1–2 °C; 132 to 149 in four bins; 70% on average over 39
+  bins), no longer as "140 of the other 199 draws land inside the bar",
+  which holds for one bin only (39 of 199 at 20–21 °C);
+- the median and the quartiles of the 26 maxima of July 2025 (48, new)
+  come before the box plot of all days (49); the median income by age is
+  now For the Curious (70);
+- r (51) starts from the count of points on the same side of both means;
+- the main path is 121 minutes; 3.3 and 3.4 carry the new switches.
+
 ## 1. Header
 
 | | |
@@ -1209,33 +1228,51 @@ slide.
 - **Numbers of the `**Do:**` line (checked):** 10 °C: 13 574 at 0–10; 5 °C:
   8329, 5138, 6789; 1 °C: 2016 and 1490; 0.05 °C on 0–2 °C: 20 of 41 bins
   empty; density at 1 °C: 0.0475 per °C at 1–2 °C.
+- **Added 22 December 2026:** a switch "all days" / "a sample of 1500"
+  (`p07_hist.json` → `sample.counts`, 625 tenths from `k0`; draw 1 of the
+  200), off at the opening. With the sample each bar of the histogram
+  carries its error bar, ± the square root of its count (hidden at "all
+  days", because slide 12 comes before the error bar). Numbers: 0.5 °C:
+  97 bins with days, 38 ± 6.2 at 0.5–1.0; 1 °C: 52, 69 ± 8.3 at 1–2; 5 °C:
+  11, 288 ± 17.0 at 0–5; 10 °C: 6, 480 ± 21.9, 441 ± 21.0, 334.
 
-### 3.4 NEW `CountAgain` (slide 20; priority 1)
+### 3.4 NEW `CountAgain` (slide 21; priority 1; rewritten 22 December 2026)
 
+- **Call:** `<CountAgain src="p07_draws" :bins="[1, 20, 10, 31]" :bin="1"
+  :first="1" :bars="false" class="fig-fill mt-sm" />`.
 - **Draws:** top, the histogram of the current draw in bins of 1 °C as
-  bars, as on slide 19, the chosen bin in the accent colour; no error
-  bars, which are explained on the next slide. Bottom, a strip on the
-  count axis of that bin: every draw's count as a dot. With the band
-  switched on: the bar of draw 1 as a band, the dots inside it in the
-  accent colour, outside in `--dim`.
-- **Controls:** "draw again", "200 draws", "bar of draw 1" (a switch, off
-  at the opening), "reset". Props: `src`, `bin` (the left edge, default
-  1), `first` (the draw whose bar is the band, default 1), `band`
-  (default false).
-- **Readout (words, no symbols).** Band off: "draw 6 of 200 · 77 days ·
-  so far from 69 to 90". Band on: "draw 6 of 200 · 77 days · bar of
-  draw 1: 69 ± 8.3, from 60.7 to 77.3 · inside: 4 of 5".
-- **Numbers (checked, seed and recipe of 1.1):** 69, 69, 74, 69, 90, 77,
-  63, 55, 82, 76; all 200: 51 to 92, mean 70.6. Inside the bar of draw 1
-  after each draw: 1 of 1, 2 of 2, 3 of 3, 3 of 4 (90 is outside), 4 of 5
-  (77 ≤ 77.3), 5 of 6, 5 of 7, 5 of 8, 6 of 9; after all draws 140 of 199
-  (70%). With `:bin="20"`: 67 ± 8.2 and 39 of 199, the case of a first
-  draw far from typical; kept for a question, not shown by default.
-- **Data:** `p07_draws.json`: `record` (the 63 counts of all days) and
-  `draws` (200 × 63 counts). The draws are recorded, not made in the
-  browser, so the notes can quote them. The data script prints, for
-  draws 2 to 11, the count and the inside count, and stops with an error
-  if they differ from the list above.
+  bars, as on slide 19, the chosen bin in the accent colour, the expected
+  counts as a thin step line (explained on slide 20). Bottom, a strip on
+  one count axis, 0 to 100 days for every bin, so that the spreads can be
+  compared: every draw's count as a dot, the expected count as a stroke
+  in the accent colour; after 200 draws a bracket over the middle 136.
+  With "bars" on: the last ten draws' counts each with ± its square root,
+  the bars that do not reach the expected count in coral.
+- **Controls:** "draw again", "200 draws", four bin buttons ("1–2 °C",
+  "20–21 °C", "10–11 °C", "31–32 °C"), "bars" (a switch, off at the
+  opening), "reset" (draw 1, bin 1–2 °C, bars off). A change of bin keeps
+  the number of draws. Props: `src`, `bins`, `bin` (left edges), `first`
+  (the draw shown at the opening), `bars`.
+- **Readout.** Bars off: "draw 6 of 200 · 77 days · expected 71.3 · so far
+  69 to 90"; after 200: "200 draws · 51 to 92 · middle 136: 62 to 79, half
+  of it 8.5". Bars on: "root of 71.3: 8.4 · bars that reach 71.3: 5 of 6";
+  after 200: "133 of 200".
+- **Numbers (recomputed 22 December 2026; `spread4`,
+  `draws_bar_reaches_running` in `p7.json`).** The middle 136: the sorted
+  counts from the 33rd to the 168th. "Reaches": |count − expected| ≤ the
+  root of the count.
+
+| Bin | Expected (root) | Draws 1–6 | Reach after 6 | Reach after 200 | Middle 136, half | Lowest, highest |
+|--|--|--|--|--|--|--|
+| 1–2 °C | 71.3 (8.4) | 69, 69, 74, 69, 90, 77 | 5 | 133 | 62–79, 8.5 | 51, 92 |
+| 20–21 °C | 52.7 (7.3) | 67, 59, 67, 56, 45, 59 | 3 | 149 | 46–59, 6.5 | 33, 74 |
+| 10–11 °C | 35.2 (5.9) | 35, 38, 22, 35, 29, 24 | 3 | 136 | 29–40, 5.5 | 22, 51 |
+| 31–32 °C | 4.0 (2.0) | 7, 5, 6, 3, 5, 3 | 5 | 132 | 2–6, 2.0 | 0, 11 |
+
+- **Data:** `p07_draws.json`: `edges`, `record` (the 63 counts of all
+  days), `size`, `draws` (200 × 63 counts). Expected = record ÷ 42 439 ×
+  1500. The draws are recorded, not made in the browser, so the notes can
+  quote them.
 
 ### 3.5 `BubbleChart` (slide 38; existing, changed)
 

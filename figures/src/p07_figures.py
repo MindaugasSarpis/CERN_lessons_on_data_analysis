@@ -18,16 +18,18 @@ build (_same).
 
 The roles of the colours, the same in every figure of the week: the days
 counted, the whole record or a draw of 1500, in the text colour; what the
-slide points at (one bar, the expected count, the three bins read on the
-logarithmic axis) in the accent C1; a mark on one value (the mean, the bin
-20-21 °C, the counts outside the bar, the extremes) in coral C2; the bins of
-2 °C in mint C3; the names of the parts in violet C4; the two years of the
-legend pair in blue C5 and ochre C6.
+slide points at (one bar, the expected count and its root, the three bins
+read on the logarithmic axis) in the accent C1; a mark on one value or on
+the values read out (the mean, the bin 20-21 °C, the middle of the 200
+counts, the bars that do not reach the expected count, the extremes) in
+coral C2; the bins of 2 °C in mint C3; the names of the parts in violet C4;
+the two years of the legend pair in blue C5 and ochre C6.
 
 The slide of each figure (deck 07_Data_Visualisation_2027.md): hist_1c 4
-and 61, series 5, bin 7, one_bar 10, comb 13, bin2 15, density 17, sample
-19, repeats 21, expected 23, pull 24, anatomy_stage1-7 25, labels_* 26,
-legend_* 27, size_* 28, lhcb 29, log 30, machine 32.
+and 63, series 5, bin 7, one_bar 10, comb 13, bin2 15, density 17, sample
+19, expected 20, spread_counts and spread 22, repeats 23, widths 25, pull
+26, anatomy_stage1-7 27, labels_* 28, legend_* 29, size_* 30, log 31, lhcb
+33, machine 34.
 
 Two figures do not pass through style.save(), and say why where they are
 made: viz_p07_lhcb is a published figure placed unchanged, viz_p07_machine
@@ -324,49 +326,149 @@ def _sample():
     style.save(fig, "viz_p07_sample")
 
 
-# ---- slide 21 ------------------------------------------------------------------------
+# ---- the 200 draws against the expected count ---------------------------------------------
+
+STEPS = (9.4, 3.15)      # the full width over one line of steps and a caption
+PULL_SIZE = (9.4, 3.3)
+SPREAD_ORDER = (31, 10, 20, 1)     # by the days expected in 1500
+
+
+def _counts_of(left):
+    return np.array([d[bin_of(left)] for d in DRAWS["draws"]])
+
+
+def _spread(with_root=True):
+    """Four bins, the 200 counts of each as dots on one count axis (a dot a
+    draw, spread upwards by a fixed pattern), the expected count as a stroke
+    in the accent, the middle 136 of the 200 as a bracket under the dots;
+    beside each row its numbers. with_root: the last column, the square root
+    of the expected count (it comes when the slide has named the root)."""
+    fig = plt.figure(figsize=STEPS, layout="none")
+    fig._course_diagram = True
+    ax = fig.add_axes([0.095, 0.17, 0.475, 0.70])
+    rng = np.random.default_rng(3)
+    ax.set(xlim=(-2, 96), ylim=(3.55, -0.5), xlabel="days in the bin, in a draw of 1500 days")
+    ax.set_yticks([])
+    ax.xaxis.set_major_locator(mticker.MultipleLocator(20))
+    ax.xaxis.set_minor_locator(mticker.MultipleLocator(5))
+    cols = [(0.625, "expected"), (0.745, "middle 136"), (0.865, "half of it"), (0.96, "its root")]
+    trans = ax.get_yaxis_transform()
+
+    def at(x):                                     # figure fraction -> fraction of the axes' width
+        return (x - 0.095) / 0.475
+
+    if not with_root:
+        cols = cols[:-1]
+    for x, name in cols:
+        fig.text(x, 0.915, name, color=FG2, fontsize=ex.TEXT_PT, ha="center", va="center")
+    for row, left in enumerate(SPREAD_ORDER):
+        c, e, stored = np.sort(_counts_of(left)), EXPECTED[bin_of(left)], num("spread4")[str(left)]
+        lo, hi = int(c[32]), int(c[167])
+        assert [lo, hi] == stored["middle136"] and abs(e - stored["expected"]) < 1e-9
+        assert (hi - lo) / 2 == stored["half_width"] and abs(math.sqrt(e) - stored["root"]) < 1e-9
+        mid = (c >= lo) & (c <= hi)
+        y = row - 0.02 - 0.27 * rng.random(len(c)) * 1.25
+        x = c + 0.5 * (rng.random(len(c)) - 0.5)
+        ax.plot(x[mid], y[mid], "o", ms=3.0, color=FG, mew=0, alpha=0.85, zorder=3)
+        ax.plot(x[~mid], y[~mid], "o", ms=3.0, color=DIM, mew=0, alpha=0.85, zorder=3)
+        ax.plot([e, e], [row - 0.42, row + 0.12], color=PICK, lw=2.0, zorder=4)
+        ax.plot([lo, lo, hi, hi], [row + 0.13, row + 0.22, row + 0.22, row + 0.13], color=MARK, lw=1.6,
+                solid_joinstyle="miter", zorder=4)
+        ax.text(at(0.082), row, f"{left}–{left + 1} °C", transform=trans, color=FG, fontsize=12.5,
+                ha="right", va="center", clip_on=False)
+        for (xc, _), text, colour in zip(cols, (n(e, 1), f"{lo} to {hi}", n(stored["half_width"], 1),
+                                                n(math.sqrt(e), 1)), (PICK, MARK, MARK, PICK)):
+            ax.text(at(xc), row, text, transform=trans, color=colour, fontsize=13.5, ha="center", va="center",
+                    clip_on=False)
+    grow = num("spread4_growth")
+    assert n(grow[0], 0) == "18" and n(grow[1], 2) == "4.25" and abs(grow[1] ** 2 - grow[0]) < 0.1
+    style.save(fig, "viz_p07_spread" if with_root else "viz_p07_spread_counts")
+
+
+def _spread_counts():
+    _spread(with_root=False)
+
 
 def _repeats():
-    """The count of the bin 1-2 °C in each of the 200 draws, a dot per draw,
-    and the error bar of draw 1 as a band: 140 of the other 199 lie in it."""
-    k = bin_of(1)
-    counts = np.array([d[k] for d in DRAWS["draws"]])
+    """The bin 1-2 °C in the first ten draws: each count with its error bar,
+    count ± its root, against the expected count as a line; the bars that do
+    not reach the line in coral (the drawing of explainers.error_bar)."""
+    counts = _counts_of(1)
     _same(counts[:10], "draws_bin_1_2_first10")
     _same([counts.min(), counts.max()], "draws_bin_1_2_range")
     _same(counts.mean(), "draws_bin_1_2_mean")
+    level = EXPECTED[bin_of(1)]
+    _same(level, "expected_bin_1_2")
     c1 = int(counts[0])
-    bar = math.sqrt(c1)
-    _same([c1, bar, c1 - bar, c1 + bar], "draw1_bar_1_2")
-    inside = np.abs(counts - c1) <= bar
-    _same([int(inside[1:].sum()), len(counts) - 1, 100 * inside[1:].sum() / (len(counts) - 1)],
-          "draws_inside_bar1")
-    assert int(inside[1:].sum()) == 140
-    fig, ax = plt.subplots(figsize=ex.SIDE)
-    ax.axvspan(c1 - bar, c1 + bar, color=ex.REF, alpha=0.22, lw=0, zorder=1)
-    level = {}
-    for j, c in enumerate(counts):                # draw 1 is the lowest dot of its stack
-        level[c] = level.get(c, 0) + 1
-        colour = PICK if j == 0 else (FG if inside[j] else MARK)
-        ax.plot(c, level[c], "o", ms=5.2, color=colour, mew=0, zorder=3)
-    top = max(level.values())
-    y_bar = top + 3.3
-    ax.errorbar([c1], [y_bar], xerr=[bar], fmt="o", color=PICK, ms=6.5, capsize=4.5,
-                elinewidth=1.6, capthick=1.6, zorder=5)
-    ax.text(c1, y_bar + 0.9, f"error bar of draw 1: {c1} ± {n(bar, 1)}", color=PICK,
-            fontsize=ex.TEXT_PT, ha="center", va="bottom")
-    out = len(counts) - 1 - int(inside[1:].sum())
-    ax.text(c1 + bar + 1.0, top - 0.3, f"outside: {out}", color=MARK, fontsize=ex.TEXT_PT,
+    _same([c1, math.sqrt(c1), c1 - math.sqrt(c1), c1 + math.sqrt(c1)], "draw1_bar_1_2")
+    reach = np.abs(counts - level) <= np.sqrt(counts)
+    assert int(reach.sum()) == num("spread4")["1"]["bar_reaches_expected"] == 133
+    ten, yes = counts[:10], reach[:10]
+    assert yes.tolist() == num("draws_bar_reaches_first10") and int(yes.sum()) == 6
+    draws = np.arange(1, 11)
+    fig, ax = plt.subplots(figsize=STEPS)
+    ax.plot([0.35, 10.65], [level, level], color=PICK, lw=2.0, zorder=2)
+    ax.text(10.75, level, f"expected\n{n(level, 1)}", color=PICK, fontsize=ex.TEXT_PT, ha="left", va="center",
+            linespacing=1.15, clip_on=False)
+    bar = dict(fmt="o", ms=6.0, capsize=4.5, elinewidth=1.6, capthick=1.6, zorder=5)
+    for sel, colour in ((yes, FG), (~yes, MARK)):
+        ax.errorbar(draws[sel], ten[sel], yerr=np.sqrt(ten[sel]), color=colour, **bar)
+    for d, c, ok in zip(draws, ten, yes):
+        ax.text(d + 0.12, c - (1.2 if c < level else 0), f"{c}" if d > 1 else f"{c} ± {n(math.sqrt(c), 1)}",
+                color=FG if ok else MARK, fontsize=ex.TEXT_PT, ha="left", va="top" if c < level else "bottom")
+    ax.text(0.45, 102.5, f"the bar reaches {n(level, 1)}: {int(yes.sum())} of 10", color=FG, fontsize=ex.TEXT_PT,
             ha="left", va="center")
-    ax.text(c1, top + 1.5, f"inside: {int(inside[1:].sum())}", color=FG,
-            fontsize=ex.TEXT_PT, ha="center", va="center")
-    ax.set(xlabel="days at 1–2 °C in a draw of 1500 days", ylabel="draws", xlim=(47, 96),
-           ylim=(0, y_bar + 3.0))
-    ax.yaxis.set_major_locator(mticker.MultipleLocator(5))
-    ax.yaxis.set_minor_locator(mticker.MultipleLocator(1))
+    ax.text(4.0, 102.5, f"it does not: {10 - int(yes.sum())} of 10", color=MARK, fontsize=ex.TEXT_PT, ha="left",
+            va="center")
+    ax.set(xlabel="draw of 1500 days", ylabel="days at 1–2 °C", xlim=(0.3, 11.75), ylim=(42, 107))
+    ax.set_xticks(draws)
+    ax.xaxis.set_minor_locator(mticker.NullLocator())
+    ax.yaxis.set_major_locator(mticker.MultipleLocator(20))
+    ax.yaxis.set_minor_locator(mticker.MultipleLocator(5))
     style.save(fig, "viz_p07_repeats")
 
 
-# ---- slides 23 to 25: points, bars, the expected count, the pull ---------------------
+# where the numbers of _widths stand: the middle of the text (°C), its foot (days); peak, dip
+WIDTH_LABELS = {2: ((1.5, 30), (16, 22.5)), 10: ((1.5, 78.5), (12.5, 12.5)), 100: ((-6, 505), (5, 375))}
+
+
+def _widths():
+    """Draw 1 in bins of 0.2, 1 and 10 °C, each count with its error bar.
+    The two bins read out: the fullest of the cold peak and the one that
+    holds 11.0 °C, the dip of the record."""
+    sample = np.array(HIST["sample"]["counts"])
+    assert sample.sum() == SIZE == HIST["sample"]["days"]
+    stored = num("draw1_widths")
+    fig, axes = plt.subplots(1, 3, figsize=(9.4, 3.55))
+    for ax, w, ymax in zip(axes, (2, 10, 100), (36, 90, 560)):
+        first = int(math.floor(K0 / w)) * w
+        left = np.arange(first, 360, w)
+        c = np.array([sample[(TENTHS_AT >= a) & (TENTHS_AT < a + w)].sum() for a in left])
+        assert c.sum() == SIZE
+        s = stored[f"{w / 10:g}"]
+        on = c > 0
+        assert int(on.sum()) == s["bins"]
+        mid = (left + w / 2) / 10
+        thin = w == 2
+        ax.errorbar(mid[on], c[on], yerr=np.sqrt(c[on]), color=FG, fmt="o", ms=1.9 if thin else 4.0,
+                    capsize=0 if thin else 2.2, elinewidth=0.7 if thin else 1.1, zorder=3, alpha=0.75 if thin else 1)
+        for key, (tx, ty) in zip(("peak", "dip"), WIDTH_LABELS[w]):
+            a, count, root = s[key]
+            k = int(np.flatnonzero(left == round(a * 10))[0])
+            assert c[k] == count and abs(math.sqrt(count) - root) < 1e-9
+            ax.errorbar(mid[k:k + 1], c[k:k + 1], yerr=[root], color=MARK, fmt="o", ms=4.6, capsize=2.6,
+                        elinewidth=1.4, zorder=6)
+            if thin and key == "dip":              # its number stands above the crowd, joined by a thin line
+                ax.plot([mid[k], mid[k]], [count + root, ty - 0.3], color=MARK, lw=0.7, ls=(0, (2, 2)), zorder=6)
+            ax.text(tx, ty, f"{count} ± {n(root, 1)}", color=MARK, fontsize=ex.TEXT_PT, ha="center", va="bottom",
+                    zorder=7)
+        _t_axis(ax)
+        ax.set(ylabel=f"days per {w / 10:g} °C", ylim=(0, ymax))
+        style.panel_label(ax, f"bins of {w / 10:g} °C")
+    style.save(fig, "viz_p07_widths")
+
+
+# ---- points, bars, the expected count, the pull ------------------------------------------
 
 EXPECTED = RECORD / N * SIZE                       # what the whole record predicts for 1500 days
 MID = (EDGES[:-1] + EDGES[1:]) / 2
@@ -419,10 +521,15 @@ def _names(ax):
 
 
 def _expected():
-    fig, ax = plt.subplots(figsize=ex.SIDE)
+    """Draw 1 as points without their bars (the bar comes after it), the
+    expected counts as a step line; the bin 1-2 °C read out."""
+    fig, ax = plt.subplots(figsize=(9.4, 3.05))
     _step(ax)
-    _points(ax)
+    k = bin_of(1)
+    _points(ax, bars=False, marked=k)
     _names(ax)
+    ax.annotate(f"1–2 °C: {DRAW1[k]} counted, {n(EXPECTED[k], 1)} expected", xy=(MID[k], EXPECTED[k]),
+                xytext=(0, 6), textcoords="offset points", color=MARK, fontsize=ex.TEXT_PT, ha="center", va="bottom")
     _t_axis(ax)
     ax.set(ylabel=PER_1, ylim=(0, 88))
     style.save(fig, "viz_p07_expected")
@@ -445,9 +552,10 @@ def _pull_panel(low, *, marked=None, label=True):
 
 
 def _pull():
-    """The plot of slide 23 over the pull of each bin of 10 days or more;
-    the bin 20-21 °C, the farthest, in coral in both panels."""
-    fig, (top, low) = plt.subplots(2, 1, figsize=ex.SIDE, sharex=True, height_ratios=(2.15, 1))
+    """The counts of draw 1 with their bars and the expected counts, over the
+    pull of each bin of 10 days or more; the bin 20-21 °C, the farthest, in
+    coral in both panels."""
+    fig, (top, low) = plt.subplots(2, 1, figsize=PULL_SIZE, sharex=True, height_ratios=(1.75, 1))
     _step(top)
     _points(top, marked=B20)
     _names(top)
@@ -458,7 +566,7 @@ def _pull():
     style.save(fig, "viz_p07_pull")
 
 
-# ---- slide 25: the parts of a figure, seven states of one canvas ---------------------
+# ---- slide 27: the parts of a figure, seven states of one canvas ---------------------
 
 def _anatomy(stage):
     """1 the counts as points; 2 their error bars; 3 the expected count as a
@@ -517,7 +625,7 @@ def _anatomy(stage):
     style.save(fig, f"viz_p07_anatomy_stage{stage}")
 
 
-# ---- slide 26: axis labels -----------------------------------------------------------
+# ---- slide 28: axis labels -----------------------------------------------------------
 
 def _labels(after):
     """The same histogram with the names of the file on its axes, the values
@@ -534,7 +642,7 @@ def _labels(after):
     style.save(fig, "viz_p07_labels_after" if after else "viz_p07_labels_before")
 
 
-# ---- slide 27: a legend, a name at each line -----------------------------------------
+# ---- slide 29: a legend, a name at each line -----------------------------------------
 
 def _legend(after):
     """The monthly means of the daily maximum in 1956 and in 2008. Before: a
@@ -563,7 +671,7 @@ def _legend(after):
     style.save(fig, "viz_p07_legend_after" if after else "viz_p07_legend_before")
 
 
-# ---- slide 28: the size of the type --------------------------------------------------
+# ---- slide 30: the size of the type --------------------------------------------------
 
 def _size(room):
     """The histogram of slide 4 with its type sized for a printed page (half
@@ -580,7 +688,7 @@ def _size(room):
     style.save(fig, "viz_p07_size_room" if room else "viz_p07_size_small")
 
 
-# ---- slide 30: the logarithmic axis --------------------------------------------------
+# ---- slide 31: the logarithmic axis --------------------------------------------------
 
 def _log():
     """The counts of slide 4 as points, the count axis linear and
@@ -615,7 +723,7 @@ def _log():
     style.save(fig, "viz_p07_log")
 
 
-# ---- slide 29: a figure of LHCb, unchanged -------------------------------------------
+# ---- slide 33: a figure of LHCb, unchanged -------------------------------------------
 
 LHCB_W, LHCB_H = 360.0, 316.8      # the published figure's page, in points
 
@@ -692,7 +800,7 @@ def _lhcb():
     _write("viz_p07_lhcb", svg)
 
 
-# ---- slide 32: the machine's figure --------------------------------------------------
+# ---- slide 34: the machine's figure --------------------------------------------------
 
 def _machine():
     """The figure of the first chat of the machine check (21 December 2026),
@@ -749,8 +857,11 @@ FIGURES = {
     "viz_p07_bin2": _bin2,
     "viz_p07_density": _density,
     "viz_p07_sample": _sample,
-    "viz_p07_repeats": _repeats,
     "viz_p07_expected": _expected,
+    "viz_p07_spread_counts": _spread_counts,
+    "viz_p07_spread": _spread,
+    "viz_p07_repeats": _repeats,
+    "viz_p07_widths": _widths,
     "viz_p07_pull": _pull,
     **{f"viz_p07_anatomy_stage{k}": (lambda k=k: _anatomy(k)) for k in range(1, 8)},
     "viz_p07_labels_before": lambda: _labels(False),
