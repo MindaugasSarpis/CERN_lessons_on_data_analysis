@@ -213,9 +213,9 @@ hideInToc: true
 
 <FormulaSteps class="mt-md" steps="
   N = 133\,041
-  \text{at most } N \text{ steps} = 133\,041
-  4 \text{ ids, on average} : \; \frac{1 + 2 + 3 + 4}{4} = 2.5 = \frac{1 + 4}{2}
-  N \text{ ids, on average} : \; \frac{1 + N}{2} = 66\,521
+  \text{at most} \; N \; \text{steps} = 133\,041
+  4 \; \text{ids, on average} : \; \frac{1 + 2 + 3 + 4}{4} = 2.5 = \frac{1 + 4}{2}
+  N \; \text{ids, on average} : \; \frac{1 + N}{2} = 66\,521
 " />
 
 <!--
@@ -353,13 +353,13 @@ class: demo
 hideInToc: true
 ---
 
-# Ids Left After Each **Halving**
+# Ids Left at Each **Step**
 
 <div class="grid-2 gap-md mt-md">
 
 <div class="card card-primary pad-compact table-compact">
 
-## **Halved from 133 041**
+## **The longest search: the last id, `ZI000067991`**
 
 | Step | Ids left | Step | Ids left |
 |--|--|--|--|
@@ -377,7 +377,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact">
 
-## **Doubled from 1**
+## **Doubled k times from 1**
 
 | k | 2<sup>k</sup> |
 |--|--|
@@ -394,10 +394,11 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">2<sup>k</sup>: k doublings. Read backwards: k halvings.</div>
+<div class="note-text mt-sm">33 260 ids left: the middle is the 16 630th; 16 629 lie before it, 16 630 after.</div>
 
 <!--
-**Say:** the left table is the last id, `ZI000067991`, the longest search. 17 halvings bring 131 072 down to 1. 133 041 is a little more, so some ids need an 18th step: 1970 of them.
+**Say:** on the left, the ids left before each step. A step reads the middle id, drops it and one side: what stays is at most half, rounded down. 33 260 ids: 16 629, the middle one, 16 630.
+**Say:** the right table read backwards: 17 halvings bring 131 072 down to 1. 133 041 is a little more. 65 536 ids are found at step 17, 1970 at step 18.
 (~2 min)
 -->
 
@@ -407,21 +408,22 @@ hideInToc: true
 
 # log₂ *N*: the Number of **Halvings**
 
-<div class="note-text">log₂ N, read "log two of N": how many halvings until one is left.</div>
+<div class="note-text">log₂ N, read "log two of N": how many halvings bring N down to 1.</div>
 
 <FormulaSteps class="mt-md" steps="
-  \log_2 8 = 3 \quad (8 , 4 , 2 , 1)
-  \log_2 1024 = 10
+  \log_2 8 = 3 \quad (8 , \; 4 , \; 2 , \; 1)
+  \log_2 16 = 4 \quad (16 , \; 8 , \; 4 , \; 2 , \; 1)
+  8 < 12 < 16 : \; \log_2 12 = 3.58
   \log_2 131\,072 = 17
   \log_2 133\,041 = 17.02
-  2^{17} = 131\,072 < 133\,041 \le 2^{18} = 262\,144
 " />
 
-<div v-click="4" class="note-text mt-sm">≤ reads "at most".</div>
+<div v-click="4" class="note-text mt-sm">133 041 is 1.5% more than 131 072.</div>
 
 <!--
-**Say:** 17.02 is not a whole number: 17 halvings leave one id or two. The 2 is always written. The last line, read aloud: "2 to the 17 is less than 133 041, which is at most 2 to the 18."
-**If asked:** on a calculator: log 133 041 ÷ log 2.
+**Ask:** before the third line: log₂ 12 lies between which two whole numbers?
+**Say:** 12 lies between 8 and 16, so its log₂ lies between 3 and 4: 3.58. 133 041 is just above 131 072, so its log₂ is just above 17. The 2 is always written.
+**If asked:** on a calculator: log 12 ÷ log 2, log 133 041 ÷ log 2.
 (~3 min)
 -->
 
@@ -429,47 +431,49 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Steps of a Scan and of **Halving**
+# The Most Steps Halving **Needs**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="note-text">Each step leaves at most half of what was left.</div>
 
-| N | Scan, at most | Halving, at most |
-|--|--|--|
-| 22 | 22 | 5 |
-| 1 000 | 1 000 | 10 |
-| 133 041 | 133 041 | 18 |
-| 2 × 133 041 = 266 082 | 266 082 | 19 |
-| 1 000 000 | 1 000 000 | 20 |
+<FormulaSteps class="mt-md" steps="
+  \text{after} \; k \; \text{steps, at most} \; \frac{N}{2^k} \; \text{ids are left}
+  \frac{N}{2^k} < 1 : \; \text{none is left. So} \; k \; \text{steps are enough once} \; N < 2^k
+  8 < 2^4 = 16 : \; \text{at most} \; 4 \; \text{steps}
+  22 < 2^5 = 32 : \; \text{at most} \; 5
+  133\,041 < 2^{18} = 262\,144 : \; \text{at most} \; 18
+  266\,082 < 2^{19} = 524\,288 : \; \text{at most} \; 19
+" />
 
-</div>
-
-<div class="note-text mt-sm">From 133 041 to 266 082 ids: a scan takes at most 266 082 steps, halving 19.</div>
+<div v-click="5" class="note-text mt-sm">Twice the ids: one step more; for a scan, up to 133 041 more.</div>
 
 <!--
-**Say:** the halving column is log₂ N rounded down, plus one last look: 22 gives 4 + 1 = 5.
-(~1.5 min)
+**Say:** fewer than one id left means none left: the search has ended. So look for the first power of 2 above N; its k is the most steps.
+**Ask:** 8 is itself a power of 2: why 4 steps and not 3? 8, 4, 2, 1: the last id left has to be read too. 2³ = 8 is not above 8; 2⁴ = 16 is.
+**If asked:** the loop, run for every one of 8, 22 and 133 041 ids, takes at most 4, 5 and 18 steps. The dictionary's 1000 pages: 1000 < 2¹⁰ = 1024, at most 10.
+(~2.5 min)
 -->
 
 ---
 hideInToc: true
 ---
 
-# Halving 2 000 000 **Ids**
+# Halving 1024 **Ids**
 
 <QuickCheck>
 <template #task>
 
-1 000 000 ids take at most 20 steps by halving. 2 000 000 ids take at most …
+A sorted list of 1024 ids, and 2¹⁰ = 1024. Halving takes at most … steps.
 
 </template>
 <template #answer>
 
-21: one more halving.
+11: 1024 < 2¹¹ = 2048.
 
 </template>
 </QuickCheck>
 
 <!--
+**Say:** 10 steps are enough for 1023 ids. 1024 is not below 2¹⁰, so one id more needs one step more.
 (~1 min)
 -->
 
@@ -490,6 +494,31 @@ class: demo
 **Say:** a small "k" is 107 and sorts after "K", 75: the loop keeps the wrong half and reports no error. 131 849 ids are still found, so nothing looks wrong. Check the order once, or sort.
 **If asked:** the other breaks: a block `CA1…` after `CAN…` at line 24 520, one id `MQC00516271` among `USC…`, `USP00381549` after `USP00CA0003`, four more ids with small letters.
 (~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Order of a List, Checked in One **Pass**
+
+```py {monaco-run} {autorun:false}
+three = ["USS0010K02S", "USS0010k05s", "USS0010K06S"]
+breaks = 0
+before = three[0]
+for station in three[1:]:
+    if station < before:
+        breaks = breaks + 1
+    before = station
+print(breaks)                # 1
+```
+
+<div class="note-text mt-sm">Lines 129 751 to 129 753. The whole file: 133 040 comparisons, 8 breaks.</div>
+
+<!--
+**Say:** each id is compared with the one before it. In order, no id is smaller than the one before: 0 breaks, and halving can be trusted.
+**Do:** run it: 1, since "K" (75) comes before "k" (107). Then write `ids` for `three`, twice: 0, the 22 LH ids are in order.
+(~1.5 min)
 -->
 
 ---
@@ -564,7 +593,7 @@ hideInToc: true
 <FormulaSteps class="mt-md" steps="
   76 + 72 + 48 + 48 + 48 + 48 + 50 + 54 + 55 + 51 + 48 = 598
   598 = 37 \times 16 + 6
-  \text{remainder } 6 : \; \text{bucket } 6
+  \text{remainder} = 6 : \; \text{bucket} \; 6
 " />
 
 <div class="note-text mt-sm">A <strong>hash</strong>: arithmetic on the key's codes. The remainder after dividing by 16 is one of 0 … 15.</div>
@@ -602,10 +631,43 @@ class: demo
 <HashBuckets src="p6_hash" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "drop next id" three times: PALANGA 595 = 37 × 16 + 3, bucket 3; VEJAYCHAY 600, bucket 8; KLAIPEDA 602, bucket 10. "drop all": the 22 ids fall into 11 of the 16 buckets. Look up VILNIUS: 598, bucket 6, 1 comparison (a scan: 21). VARENA: 605, bucket 13, 3 (a scan: 22). "not a station", `LH000026731`: 599, bucket 7, 4 comparisons, then "not there" (a scan: 22). Buckets to 8, then 4: the average rises from 1.8 to 2.4 to 3.4. Buckets to 32: still 1.8.
-**Ask:** before three presses, a prediction each: the comparisons for "not a station"; the average at 8 buckets; the average at 32.
-**Say:** fewer buckets, fuller buckets. More buckets help only while the hash spreads the keys: the 22 sums lie between 594 and 605, so at 32 no bucket splits. Python's hash spreads its keys, and its table grows with them. The scan's 11.5 is (1 + 22) ÷ 2.
-(~4 min)
+**Do:** "drop next id" three times: PALANGA 595 = 37 × 16 + 3, bucket 3; VEJAYCHAY 600, bucket 8; KLAIPEDA 602, bucket 10. "drop all": the 22 ids fall into 11 of the 16 buckets. Look up VILNIUS: 598, bucket 6, 1 comparison (a scan: 21). VARENA: 605, bucket 13, 3 (a scan: 22). "not a station", `LH000026731`: 599, bucket 7, 4 comparisons, then "not there" (a scan: 22). Buckets to 8, then 4: the average rises from 1.8 to 2.4 to 3.4.
+**Ask:** before two presses, a prediction each: the comparisons for "not a station"; the average at 8 buckets.
+**Say:** fewer buckets, fuller buckets. The scan's 11.5 is (1 + 22) ÷ 2.
+(~3.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Comparisons in a Bucket: a Short **Scan**
+
+<div class="note-text">One comparison for the id itself, plus half of the others in its bucket. The hash must spread the ids.</div>
+
+<FormulaSteps class="mt-sm" steps="
+  \text{bucket} \; 7 : \; \frac{1 + 2 + 3 + 4}{4} = 2.5 = 1 + \frac{3}{2}
+  22 \; \text{ids,} \; 16 \; \text{buckets:} \; \frac{21}{16} = 1.3 \; \text{others} , \; 1 + \frac{1.3}{2} = 1.7
+  133\,041 \; \text{ids,} \; 262\,144 \; \text{buckets:} \; \frac{133\,040}{262\,144} = 0.5 , \; 1 + \frac{0.5}{2} = 1.25
+" />
+
+<div v-click="3" class="card card-primary pad-compact table-compact mt-sm">
+
+| Ids | Buckets | Hash | By the rule | Counted |
+|--|--|--|--|--|
+| 22 | 8 | sum of the codes | 2.3 | 2.4 |
+| 22 | 16 | sum of the codes | 1.7 | 1.8 |
+| 133 041 | 262 144 | × 31, then add each code | 1.25 | 1.25 |
+
+</div>
+
+<!--
+**Say:** bucket 7 holds TELCHAJ, SIAULIAI, SOVETSK and KYBARTAI: 1, 2, 3 and 4 comparisons. The mean is 2.5: the id itself, and half of the 3 others, since on average half of them stand before it.
+**Say:** the other ids spread over the buckets, so an id shares its bucket with 21 ÷ 16 of them on average. The count over the 22 is 39 comparisons, 39 ÷ 22 = 1.8.
+**Say:** the last row has another hash: multiply by 31 before adding each code. The sum of the codes gives the 133 041 ids only 305 different numbers; with it the same lookup would take 601 comparisons, not 1.25.
+**Say:** with more buckets than ids, and a hash that spreads them, most ids are alone: about 1 comparison, for 22 ids or for 133 041.
+**If asked:** 262 144 = 2¹⁸ is also the number of cells in Python's set of these ids.
+(~2.5 min)
 -->
 
 ---
@@ -642,8 +704,8 @@ hideInToc: true
 | Container | Finds an id by | Steps | Needs |
 |--|--|--|--|
 | list | a scan | at most 133 041 | nothing |
-| sorted list | halving | at most 18 | the list sorted once |
-| dict or set | a hash | about 1 (Python's dict) | memory for the buckets |
+| sorted list | halving | at most 18 | the list sorted first |
+| dict or set | a hash | about 1 | memory for more buckets than ids |
 
 </div>
 
@@ -651,8 +713,8 @@ hideInToc: true
 
 <!--
 **Say:** memory is traded for steps: for the 133 041 ids the dict's table takes 3.8 MB, the set 4.2 MB, the list 1.1 MB.
-**If asked:** "about 1" is Python's dict. The slide's hash, the sum of the codes, gives only 305 different sums for the 133 041 ids, so a bucket of 16 would hold about 8000 of them. A hash that multiplies by 31 before it adds each code spreads them: 1.25 comparisons a lookup in 262 144 buckets.
-(~2 min)
+**If asked:** "about 1" is Python's dict, whose table grows with its keys. In 16 buckets the 133 041 ids would lie about 8000 to a bucket.
+(~1.5 min)
 -->
 
 ---
@@ -741,7 +803,7 @@ class: live
 |--|--|--|--|
 | A scan per id (`in` on a list) | 169 004 756 | 0.65 | 1403 |
 | A set, one lookup per id | about 2 000 | 0.00003 | 1403 |
-| The halving loop, on the sorted list | 32 667 | 0.002 | 1403 |
+| The halving loop, on the sorted list (the sort not counted) | 32 667 | 0.002 | 1403 |
 | The same loop, on the file as it comes | 32 719 | – | 1392 |
 
 </MachineCheck>
@@ -874,33 +936,6 @@ class: demo
 
 ---
 hideInToc: true
----
-
-# Selection Sort in **Python**
-
-```py {monaco-run} {autorun:false}
-heights = [15, 6, 106, 58, 60, 3, 77, 156]
-comparisons = 0
-for start in range(len(heights) - 1):              # start: 0, 1, … 6
-    smallest = start
-    for later in range(start + 1, len(heights)):   # the places after start
-        comparisons = comparisons + 1
-        if heights[later] < heights[smallest]:
-            smallest = later
-    heights[start], heights[smallest] = heights[smallest], heights[start]  # swap two cells
-print(heights, comparisons)    # [3, 6, 15, 58, 60, 77, 106, 156] 28
-```
-
-<div class="note-text mt-sm">A loop inside a loop: for each place, a scan of the rest. <code>x, y = y, x</code>: swap two values.</div>
-
-<!--
-**Say:** the inner loop is the scan of the opening part, started one place later each time. `smallest` and `later` are places, not values.
-**If asked:** `range(7)` gives 0 to 6; `range(3, 8)` gives 3 to 7. Python reads both values on the right before it stores either.
-(~2.5 min)
--->
-
----
-hideInToc: true
 clicks: 1
 ---
 
@@ -932,7 +967,7 @@ hideInToc: true
 <div class="note-text mt-md">About half of <em>N</em>². The number of pairs among <em>N</em> things.</div>
 
 <!--
-**Say:** 8.85 × 10⁹ comparisons: about 2.6 min in plain Python, measured on 4000 ids and scaled by N².
+**Say:** each of the N values pairs with N − 1 others, and each pair is counted once: half of N (N − 1). For the whole list, 8.85 × 10⁹ comparisons.
 (~2 min)
 -->
 
@@ -1001,19 +1036,30 @@ hideInToc: true
 
 # Comparisons of Merge Sort for *N* **Values**
 
-<FormulaSteps class="mt-md" steps="
+<FormulaSteps class="mt-sm" steps="
   \text{comparisons} \le \text{levels} \times N
-  N = 8 : \; 3 \times 8 = 24 \quad (\text{counted: } 15)
-  N = 133\,041 : \; 18 \text{ levels} \quad (\log_2 133\,041 = 17.02 , \text{ rounded up})
-  18 \times 133\,041 = 2\,394\,738 \text{ at most} \quad (\text{counted: } 2\,096\,728)
+  8 , \; 4 , \; 2 , \; 1 : \; 3 \; \text{levels} , \; 3 \times 8 = 24 \; \text{at most} \quad (\text{counted:} \; 15)
+  133\,041 , \; 66\,521 , \; \ldots , \; 2 , \; 1 : \; 18 \; \text{levels}
+  18 \times 133\,041 = 2\,394\,738 \; \text{at most} \quad (\text{counted:} \; 2\,096\,728)
 " />
 
-<div class="note-text mt-md">18 levels: 133 041 halves 18 times before one is left.</div>
+<div v-click="2" class="card card-primary pad-compact table-compact mt-sm">
+
+| Halvings | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|--|--|--|--|--|--|--|--|--|--|--|
+| The larger half | 133 041 | 66 521 | 33 261 | 16 631 | 8 316 | 4 158 | 2 079 | 1 040 | 520 | 260 |
+| <span class="text-[var(--dim)] font-600">Halvings</span> | <span class="text-[var(--dim)] font-600">10</span> | <span class="text-[var(--dim)] font-600">11</span> | <span class="text-[var(--dim)] font-600">12</span> | <span class="text-[var(--dim)] font-600">13</span> | <span class="text-[var(--dim)] font-600">14</span> | <span class="text-[var(--dim)] font-600">15</span> | <span class="text-[var(--dim)] font-600">16</span> | <span class="text-[var(--dim)] font-600">17</span> | <span class="text-[var(--dim)] font-600">18</span> |  |
+| The larger half | 130 | 65 | 33 | 17 | 9 | 5 | 3 | 2 | 1 |  |
+
+</div>
+
+<div class="note-text mt-sm">≤ reads "at most". A sort keeps every value; a search drops the middle id at each step.</div>
 
 <!--
+**Say:** halve until every piece is one value. 133 041 splits into 66 520 and 66 521; the larger half sets the number of levels: 18. A search is left with 1 after 17 halvings, since it drops the id it has read.
 **Say:** 2.1 million comparisons against selection sort's 8.85 × 10⁹: about 4000 times fewer. Books write this growth N log₂ N: 17.02 × 133 041 = 2.26 million. It gives the size, not the exact count.
 **If asked:** counted on the ids in a shuffled order; 0.16 s in plain Python. Levels are a whole number, so the bound is 18 × N, not 17.02 × N.
-(~2.5 min)
+(~3 min)
 -->
 
 ---
@@ -1037,6 +1083,37 @@ hideInToc: true
 
 <!--
 (~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Many Lookups: a Scan Each, or a Sort **First**
+
+<div class="note-text">A scan: 66 521 comparisons on average. Halving: at most 18. Merge sort, once: 2 096 728.</div>
+
+<FormulaSteps class="mt-sm" steps="
+  66\,521 − 18 = 66\,503 \; \text{saved by each lookup}
+  \frac{2\,096\,728}{66\,503} = 31.5 : \; \text{cheaper from the 32nd lookup on}
+" />
+
+<div v-click="2" class="card card-primary pad-compact table-compact mt-md">
+
+| Lookups | A scan each (66 521 on average) | The sort, then at most 18 steps each |
+|--|--|--|
+| 1 | 66 521 | 2 096 746 |
+| 31 | 2 062 151 | 2 097 286 |
+| 32 | 2 128 672 | 2 097 304 |
+| 2 000 | 133 042 000 | 2 132 728 |
+
+</div>
+
+<!--
+**Ask:** one id to find in a list that is not sorted: sort it first? No: one scan reads 66 521 ids on average, the sort alone makes 2 096 728 comparisons.
+**Say:** for the 2000 ids of the machine check the scan made 169 004 756 comparisons, more than the 133 042 000 of the table: 597 of the 2000 are not in the list, and each of those reads all 133 041. The sort and the halving together make 2 096 728 + 32 667 = 2 129 395: 79 times fewer.
+**If asked:** the sort is counted on the ids shuffled. The file as it comes has only 8 breaks and sorts for less.
+(~2 min)
 -->
 
 ---
@@ -1170,6 +1247,29 @@ class: demo
 hideInToc: true
 ---
 
+# The Run Time for 133 041 Ids, from a Run on **4000**
+
+<div class="note-text">Selection sort in plain Python, timed on one laptop.</div>
+
+<FormulaSteps class="mt-md" steps="
+  4000 \; \text{ids:} \; \frac{4000 \times 3999}{2} = 7\,998\,000 \; \text{comparisons} , \; 0.14 \; \text{s}
+  8000 \; \text{ids:} \; 2^2 \times 0.14 \; \text{s} = 0.56 \; \text{s} \quad (\text{measured:} \; 0.63 \; \text{s})
+  \frac{133\,041}{4000} = 33.26
+  33.26^2 = 1106
+  1106 \times 0.14 \; \text{s} = 155 \; \text{s} = 2.6 \; \text{min}
+" />
+
+<!--
+**Ask:** before the second line: twice the ids, how many seconds?
+**Say:** the seconds follow the comparisons, and the comparisons grow as N²: 33.26 times the ids, 1106 times the comparisons.
+**Say:** the check on 8000 ids: predicted 0.56 s, measured 0.63 s, 12% more. The prediction gives the size: minutes, not seconds and not hours.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
 # A List Twice as **Long**
 
 <QuickCheck>
@@ -1187,23 +1287,6 @@ About 40 s.
 
 <!--
 (~1 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Nearest Pair of **Stations**
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_p06_pairs_lh.svg">
-
-<div class="note-text mt-sm">22 stations: 231 distances. 133 041 stations: 8.85 × 10⁹ distances, 38 min in plain Python.</div>
-
-<!--
-**Say:** every pair, once: the triangle again, 22 × 21 ÷ 2 = 231. The nearest: PALANGA and KLAIPEDA, 26.1 km. The 38 min come from 3.9 million distances a second, measured on Germany's 1 028 895 airport pairs.
-**If asked:** in the whole list the answer is 0 km: 1321 places carry two or more ids.
-(~2.5 min)
 -->
 
 ---
@@ -1235,7 +1318,7 @@ hideInToc: true
 | To find Vilnius | Steps | Needs |
 |--|--|--|
 | a scan | 41 656 | nothing |
-| halving | 17 (at most 18: log₂ 133 041 = 17.02) | a sorted list |
+| halving | 17 (at most 18: 133 041 < 2¹⁸) | a sorted list |
 | a dict | about 1 (Python's dict) | a hash and buckets |
 
 </div>
@@ -1260,7 +1343,7 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Searching | count the steps of a scan (N) and of halving (log₂ N); check that a list is sorted before halving it |
+| Searching | count the steps of a scan (at most N) and of halving (at most k, once N < 2<sup>k</sup>); check that a list is sorted before halving it |
 | Dict | compute a bucket from a key; count per key in one pass |
 | Sorting | sort by selection and by merging; read the median from the middle of a sorted list |
 | Cost | say how the steps grow (N, N log₂ N, N²) and predict a run time from a smaller run |
@@ -1278,7 +1361,33 @@ hideInToc: true
 
 # For the **Curious**
 
-Second examples, for after the lecture.
+Code and second examples, for after the lecture.
+
+---
+hideInToc: true
+---
+
+# Selection Sort in **Python**
+
+```py {monaco-run} {autorun:false}
+heights = [15, 6, 106, 58, 60, 3, 77, 156]
+comparisons = 0
+for start in range(len(heights) - 1):              # start: 0, 1, … 6
+    smallest = start
+    for later in range(start + 1, len(heights)):   # the places after start
+        comparisons = comparisons + 1
+        if heights[later] < heights[smallest]:
+            smallest = later
+    heights[start], heights[smallest] = heights[smallest], heights[start]  # swap two cells
+print(heights, comparisons)    # [3, 6, 15, 58, 60, 77, 106, 156] 28
+```
+
+<div class="note-text mt-sm">A loop inside a loop: for each place, a scan of the rest. <code>x, y = y, x</code>: swap two values.</div>
+
+<!--
+**Say:** the inner loop is a scan, started one place later each time. `smallest` and `later` are places, not values.
+**If asked:** `range(7)` gives 0 to 6; `range(3, 8)` gives 3 to 7. Python reads both values on the right before it stores either.
+-->
 
 ---
 hideInToc: true
@@ -1313,7 +1422,24 @@ hideInToc: true
 <div class="note-text mt-sm">The 133 041 ids have only 305 different sums. <code>LH000026730</code> and <code>LH000026703</code> share one, for any number of buckets.</div>
 
 <!--
+**Do:** in the demo "Lookups in 16 Buckets", set 32 buckets: the average stays 1.8. The sums of the 22 LH ids lie between 594 and 605, fewer than 16 different values, so no bucket splits.
 **Say:** Python's hash for text is SipHash (since Python 3.11 the variant siphash13): it mixes every character into every bit.
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Nearest Pair of **Stations**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p06_pairs_lh.svg">
+
+<div class="note-text mt-sm">22 stations: 231 distances. 133 041 stations: 8.85 × 10⁹ distances, 38 min in plain Python.</div>
+
+<!--
+**Say:** every pair, once: the triangle again, 22 × 21 ÷ 2 = 231. The nearest: PALANGA and KLAIPEDA, 26.1 km. The 38 min come from 3.9 million distances a second, measured on Germany's 1 028 895 airport pairs.
+**If asked:** in the whole list the answer is 0 km: 1321 places carry two or more ids.
 -->
 
 ---
@@ -1337,15 +1463,23 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Halving a History of 60 000 **Commits**
+# Halving ROOT's History of 99 890 **Commits**
 
-<div class="card card-primary pad-compact mt-md">
+<div class="note-text">ROOT: CERN's software for data analysis. Suppose one commit broke a result: test the middle one, keep the half where the result changed.</div>
 
-60 000 commits, one of them broke a result: 16 tests find it, since 2¹⁶ = 65 536.
+<FormulaSteps class="mt-md" steps="
+  99\,890 \; \text{commits:} \; 49\,945 , \; 24\,973 , \; \ldots , \; 2 , \; 1 \; \text{left} : \; 17 \; \text{tests}
+  131\,072 \; \text{commits:} \; 65\,536 , \; 32\,768 , \; \ldots , \; 2 , \; 1 \; \text{left} : \; 17 \; \text{tests}
+  131\,072 \; \text{ids:} \; 65\,536 , \; 32\,768 , \; \ldots , \; 2 , \; 1 , \; 0 \; \text{left} : \; 18 \; \text{steps}
+" />
 
-</div>
+<div class="note-text mt-md">The last commit left is the answer. The last id left still has to be read.</div>
 
-<div class="note-text mt-sm">Test the middle commit; keep the half where the result changed.</div>
+<!--
+**Say:** the commits left after each test, the larger half each time: 49 945, 24 973, 12 487, 6244, 3122, 1561, 781, 391, 196, 98, 49, 25, 13, 7, 4, 2, 1. The tested commit may be the one that broke the result, so it stays in its half; a search drops the id it has read.
+**Say:** one of the commits did break it, so the last one left needs no test. A wanted id may be missing from the list, so the last one left is read: one step more at a power of 2.
+**If asked:** 99 890 ids take at most 17 steps too: 99 890 < 2¹⁷ = 131 072. ROOT's history as of 21 December 2026.
+-->
 
 ---
 hideInToc: true
@@ -1410,7 +1544,7 @@ hideInToc: true
   question="Halving finds an id in a sorted list of 1 000 000 ids in at most:"
   :options="['20 steps', '1000 steps', '500 000 steps', '1 000 000 steps']"
   :correct="0"
-  explanation="2²⁰ = 1 048 576 is the first power of 2 at or above 1 000 000: 20 halvings."
+  explanation="1 000 000 < 2²⁰ = 1 048 576: at most 20 steps."
 />
 
 ---

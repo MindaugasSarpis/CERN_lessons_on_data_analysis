@@ -631,7 +631,7 @@
   },
   {
    "term": "log₂",
-   "meaning": "log₂ N: how many halvings until one is left; log₂ 133 041 = 17.02.",
+   "meaning": "log₂ N: how many halvings bring N down to 1; log₂ 133 041 = 17.02.",
    "week": 6,
    "other_names": [
     "log two"

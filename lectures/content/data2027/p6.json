@@ -6,6 +6,13 @@
   "unit": "",
   "value": 2264559
  },
+ "N_over_2_17_pct": {
+  "agrees": true,
+  "brief": 1.5,
+  "how": "133 041 above 131 072 (slide 18)",
+  "unit": "%",
+  "value": 1.5
+ },
  "N_squared": {
   "agrees": true,
   "brief": 17699907681,
@@ -478,7 +485,7 @@
   ]
  },
  "eight_merge_two": {
-  "how": "the two sorted halves of slide 41",
+  "how": "the two sorted halves of slide 42",
   "unit": "",
   "value": [
    [
@@ -532,7 +539,7 @@
    28,
    3
   ],
-  "how": "the loop of slide 38",
+  "how": "the loop of selection sort in Python (For the Curious)",
   "unit": "[comparisons, swaps]",
   "value": [
    28,
@@ -656,7 +663,7 @@
  "elev_lowest_real_place": {
   "agrees": true,
   "brief": 4738,
-  "how": "GHOR SAFI's place when all 133 041 are sorted (slide 46)",
+  "how": "GHOR SAFI's place when all 133 041 are sorted (slide 48)",
   "unit": "place",
   "value": 4738
  },
@@ -976,7 +983,7 @@
     ]
    ]
   },
-  "how": "the course's rule on the 128 304 real values, share in % (SortedShare, slide 48)",
+  "how": "the course's rule on the 128 304 real values, share in % (SortedShare, slide 50)",
   "unit": "[m, places]",
   "value": {
    "1": [
@@ -1122,6 +1129,87 @@
    20,
    21
   ]
+ },
+ "halving_enough": {
+  "agrees": true,
+  "brief": {
+   "1000": [
+    10,
+    1024
+   ],
+   "1000000": [
+    20,
+    1048576
+   ],
+   "1024": [
+    11,
+    2048
+   ],
+   "131072": [
+    18,
+    262144
+   ],
+   "133041": [
+    18,
+    262144
+   ],
+   "2000000": [
+    21,
+    2097152
+   ],
+   "22": [
+    5,
+    32
+   ],
+   "266082": [
+    19,
+    524288
+   ],
+   "8": [
+    4,
+    16
+   ]
+  },
+  "how": "the first k with 2^k > N (slide 19)",
+  "unit": "[steps, 2^steps]",
+  "value": {
+   "1000": [
+    10,
+    1024
+   ],
+   "1000000": [
+    20,
+    1048576
+   ],
+   "1024": [
+    11,
+    2048
+   ],
+   "131072": [
+    18,
+    262144
+   ],
+   "133041": [
+    18,
+    262144
+   ],
+   "2000000": [
+    21,
+    2097152
+   ],
+   "22": [
+    5,
+    32
+   ],
+   "266082": [
+    19,
+    524288
+   ],
+   "8": [
+    4,
+    16
+   ]
+  }
  },
  "halving_file_found": {
   "agrees": true,
@@ -1413,6 +1501,27 @@
    1
   ]
  },
+ "halving_longest_counted": {
+  "agrees": true,
+  "brief": {
+   "1000": 10,
+   "1024": 11,
+   "131072": 18,
+   "133041": 18,
+   "22": 5,
+   "8": 4
+  },
+  "how": "the loop of slide 15 run for every value of a sorted list of N",
+  "unit": "steps",
+  "value": {
+   "1000": 10,
+   "1024": 11,
+   "131072": 18,
+   "133041": 18,
+   "22": 5,
+   "8": 4
+  }
+ },
  "halving_max_steps": {
   "agrees": true,
   "brief": 18,
@@ -1426,6 +1535,23 @@
   "how": "mean over all ids",
   "unit": "steps",
   "value": 16.03
+ },
+ "halving_step3_sides": {
+  "agrees": true,
+  "brief": [
+   33260,
+   16630,
+   16629,
+   16630
+  ],
+  "how": "slide 17",
+  "unit": "[ids left, the middle one, ids before it, ids after it]",
+  "value": [
+   33260,
+   16630,
+   16629,
+   16630
+  ]
  },
  "halving_steps_histogram": {
   "how": "ids found in k steps, every id of the sorted list",
@@ -2042,6 +2168,31 @@
    7
   ]
  },
+ "hash_bucket7": {
+  "agrees": true,
+  "brief": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   2.5,
+   2.5
+  ],
+  "how": "bucket 7 of 16: TELCHAJ, SIAULIAI, SOVETSK, KYBARTAI",
+  "unit": "[comparisons, mean, 1 + others / 2]",
+  "value": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   2.5,
+   2.5
+  ]
+ },
  "hash_distinct_sums": {
   "agrees": true,
   "brief": 305,
@@ -2063,6 +2214,60 @@
    37,
    13
   ]
+ },
+ "hash_others_16_262144": {
+  "agrees": true,
+  "brief": [
+   1.3,
+   0.5
+  ],
+  "how": "other ids in an id's bucket, on average, if spread evenly",
+  "unit": "ids",
+  "value": [
+   1.3,
+   0.5
+  ]
+ },
+ "hash_rule_counted": {
+  "agrees": true,
+  "brief": {
+   "22 in 16": [
+    1.7,
+    1.8
+   ],
+   "22 in 4": [
+    3.6,
+    3.4
+   ],
+   "22 in 8": [
+    2.3,
+    2.4
+   ],
+   "N in 262144": [
+    1.25,
+    1.25
+   ]
+  },
+  "how": "1 + (N - 1) / buckets / 2 for ids spread evenly, against the count (the 22: sum of codes; all: x 31)",
+  "unit": "[rule, counted]",
+  "value": {
+   "22 in 16": [
+    1.7,
+    1.8
+   ],
+   "22 in 4": [
+    3.6,
+    3.4
+   ],
+   "22 in 8": [
+    2.3,
+    2.4
+   ],
+   "N in 262144": [
+    1.25,
+    1.25
+   ]
+  }
  },
  "hash_same_sum": {
   "agrees": true,
@@ -2194,6 +2399,21 @@
   "unit": "ids",
   "value": 1403
  },
+ "ids2000_scan_absent": {
+  "agrees": true,
+  "brief": [
+   597,
+   79425477,
+   63848
+  ],
+  "how": "an id not in the list is a full scan: why the count is above 2000 × 66 521 (slide 47)",
+  "unit": "[ids not in the list, their comparisons, mean of the others]",
+  "value": [
+   597,
+   79425477,
+   63848
+  ]
+ },
  "ids2000_scan_bound": {
   "agrees": true,
   "brief": 266082000,
@@ -2214,6 +2434,19 @@
   "how": "scan comparisons / halving steps",
   "unit": "",
   "value": 5174
+ },
+ "ids2000_sort_and_halving": {
+  "agrees": true,
+  "brief": [
+   2129395,
+   79
+  ],
+  "how": "the sort counted with the 2000 lookups",
+  "unit": "[comparisons, the scan's over it]",
+  "value": [
+   2129395,
+   79
+  ]
  },
  "ids_with_lowercase": {
   "agrees": true,
@@ -2591,7 +2824,7 @@
  "lh_pairs": {
   "agrees": true,
   "brief": 231,
-  "how": "22 × 21 / 2 (slide 53)",
+  "how": "22 × 21 / 2 (slide 63)",
   "unit": "pairs",
   "value": 231
  },
@@ -2641,12 +2874,75 @@
   "unit": "lines",
   "value": 133041
  },
+ "log2_12": {
+  "agrees": true,
+  "brief": 3.58,
+  "how": "between log2 8 = 3 and log2 16 = 4 (slide 18)",
+  "unit": "",
+  "value": 3.58
+ },
  "log2_N": {
   "agrees": true,
   "brief": 17.02,
   "how": "log2 133 041",
   "unit": "",
   "value": 17.02
+ },
+ "lookups_crossing": {
+  "agrees": true,
+  "brief": 31.5,
+  "how": "2 096 728 / (66 521 - 18): sorting first is cheaper from the next whole number on",
+  "unit": "lookups",
+  "value": 31.5
+ },
+ "lookups_scan_sort": {
+  "agrees": true,
+  "brief": {
+   "1": [
+    66521,
+    2096746
+   ],
+   "10": [
+    665210,
+    2096908
+   ],
+   "2000": [
+    133042000,
+    2132728
+   ],
+   "31": [
+    2062151,
+    2097286
+   ],
+   "32": [
+    2128672,
+    2097304
+   ]
+  },
+  "how": "q lookups: q x 66 521 (a scan, on average) against 2 096 728 + q x 18 (slide 47)",
+  "unit": "[q scans, one sort + q halvings]",
+  "value": {
+   "1": [
+    66521,
+    2096746
+   ],
+   "10": [
+    665210,
+    2096908
+   ],
+   "2000": [
+    133042000,
+    2132728
+   ],
+   "31": [
+    2062151,
+    2097286
+   ],
+   "32": [
+    2128672,
+    2097304
+   ]
+  }
  },
  "memory_containers": {
   "how": "sys.getsizeof of the container alone, CPython 3.14.4 (the seminar's ids = [line[:11] for line in lines], {line[:11]: line ...}, set(ids)); the same on every run of this Python build",
@@ -2677,7 +2973,7 @@
  "merge8_bound": {
   "agrees": true,
   "brief": 24,
-  "how": "3 levels × 8 (slide 42)",
+  "how": "3 levels × 8 (slide 43)",
   "unit": "comparisons",
   "value": 24
  },
@@ -2708,6 +3004,59 @@
   "unit": "comparisons",
   "value": 2096728
  },
+ "merge_larger_halves": {
+  "agrees": true,
+  "brief": [
+   [
+    133041,
+    66521,
+    33261,
+    16631,
+    8316,
+    4158,
+    2079,
+    1040,
+    520,
+    260,
+    130,
+    65,
+    33,
+    17,
+    9,
+    5,
+    3,
+    2,
+    1
+   ],
+   18
+  ],
+  "how": "the larger half each time: a sort keeps every value (slide 45)",
+  "unit": "[values, halvings]",
+  "value": [
+   [
+    133041,
+    66521,
+    33261,
+    16631,
+    8316,
+    4158,
+    2079,
+    1040,
+    520,
+    260,
+    130,
+    65,
+    33,
+    17,
+    9,
+    5,
+    3,
+    2,
+    1
+   ],
+   18
+  ]
+ },
  "merge_levels_bound": {
   "agrees": true,
   "brief": [
@@ -2720,6 +3069,13 @@
    18,
    2394738
   ]
+ },
+ "merge_levels_counted": {
+  "agrees": true,
+  "brief": 18,
+  "how": "levels with a merge, counted in the run",
+  "unit": "levels",
+  "value": 18
  },
  "merge_over_selection": {
   "agrees": true,
@@ -2886,6 +3242,26 @@
   "unit": "places",
   "value": 8
  },
+ "order_check": {
+  "agrees": true,
+  "brief": [
+   133040,
+   8
+  ],
+  "how": "each id against the one before, one pass (slide 22)",
+  "unit": "[comparisons, breaks]",
+  "value": [
+   133040,
+   8
+  ]
+ },
+ "order_check_three": {
+  "agrees": true,
+  "brief": 1,
+  "how": "the same pass over lines 129 751 to 129 753 (slide 22)",
+  "unit": "breaks",
+  "value": 1
+ },
  "ourairports_terms": {
   "how": "quoted from the source, opened on 2026-12-17",
   "quote": "All data is released to the Public Domain, and comes with no guarantee of accuracy or fitness for use.",
@@ -2910,7 +3286,7 @@
  "pow2_16": {
   "agrees": true,
   "brief": 65536,
-  "how": "commits found by 16 tests (For the Curious 4)",
+  "how": "",
   "unit": "",
   "value": 65536
  },
@@ -2926,6 +3302,31 @@
    131072,
    262144
   ]
+ },
+ "predict_selection": {
+  "agrees": true,
+  "brief": {
+   "min_all": 2.6,
+   "pairs_4000": 7998000,
+   "s_4000": 0.14,
+   "s_8000_measured": 0.63,
+   "s_8000_predicted": 0.56,
+   "s_all": 155,
+   "scale": 33.26,
+   "scale_squared": 1106
+  },
+  "how": "selection sort of all ids from the run on 4000 (slide 54)",
+  "unit": "",
+  "value": {
+   "min_all": 2.6,
+   "pairs_4000": 7998000,
+   "s_4000": 0.14,
+   "s_8000_measured": 0.63,
+   "s_8000_predicted": 0.56,
+   "s_all": 155,
+   "scale": 33.26,
+   "scale_squared": 1106
+  }
  },
  "python_hash_info": {
   "how": "sys.hash_info.algorithm on CPython 3.14.4",
@@ -2963,7 +3364,7 @@
  "quick_check_pairs_twice": {
   "agrees": true,
   "brief": 40,
-  "how": "every pair of rows, twice the rows: 4 × 10 s (slide 52)",
+  "how": "every pair of rows, twice the rows: 4 × 10 s (slide 55)",
   "unit": "s",
   "value": 40
  },
@@ -3007,6 +3408,76 @@
   "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
   "unit": "",
   "value": "Version 3.35"
+ },
+ "root_history_halving": {
+  "agrees": true,
+  "brief": {
+   "at_2_17": {
+    "commits_tests": 17,
+    "ids_steps": 18
+   },
+   "commits": 99890,
+   "left": [
+    99890,
+    49945,
+    24973,
+    12487,
+    6244,
+    3122,
+    1561,
+    781,
+    391,
+    196,
+    98,
+    49,
+    25,
+    13,
+    7,
+    4,
+    2,
+    1
+   ],
+   "powers": [
+    65536,
+    131072
+   ],
+   "tests": 17
+  },
+  "how": "ROOT's master on 21 Dec 2026 (p5.json root.commits_master); the larger half each time; the same for 2^17 commits, and the most steps for 2^17 ids (slide 65)",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
+  "unit": "",
+  "value": {
+   "at_2_17": {
+    "commits_tests": 17,
+    "ids_steps": 18
+   },
+   "commits": 99890,
+   "left": [
+    99890,
+    49945,
+    24973,
+    12487,
+    6244,
+    3122,
+    1561,
+    781,
+    391,
+    196,
+    98,
+    49,
+    25,
+    13,
+    7,
+    4,
+    2,
+    1
+   ],
+   "powers": [
+    65536,
+    131072
+   ],
+   "tests": 17
+  }
  },
  "row_verbatim": {
   "agrees": true,
@@ -3062,6 +3533,13 @@
   "how": "496 / 28",
   "unit": "",
   "value": 17.7
+ },
+ "set_cells": {
+  "agrees": true,
+  "brief": 262144,
+  "how": "cells of 16 bytes in Python's set of the 133 041 ids",
+  "unit": "cells",
+  "value": 262144
  },
  "shared_places": {
   "agrees": true,
@@ -3165,7 +3643,7 @@
  "tally_six_in_file": {
   "agrees": true,
   "brief": true,
-  "how": "the six ids of slide 29 are in the file",
+  "how": "the six ids of slide 31 are in the file",
   "unit": "",
   "value": true
  },

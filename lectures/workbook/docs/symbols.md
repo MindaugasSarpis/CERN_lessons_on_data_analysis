@@ -10,7 +10,7 @@ Every symbol the lectures write, how it is read aloud and what it means, in the 
 | $\approx$ | is about | equal after rounding | P1 | read aloud at its first use |
 | $N$ | N | how many values (rows, items) | P1 words, P6 symbol | never cores, never a count of events |
 | $\le$ | at most | the left side is smaller than or equal to the right | P6 ("<" in P4 as code) | one reading line at its first use |
-| $\log_2 N$ | log two of N | halvings until one is left | P6 | the base is always written |
+| $\log_2 N$ | log two of N | how many halvings bring N down to 1 | P6 | the base is always written |
 | $O(N)$ | order N | how a cost grows with N, constant factors dropped | P6 For the Curious | For the Curious only |
 | $\log_{10}$ | log ten | tenfold steps; the log axis | P2 picture, P7 restated, P10 used | the base is always written |
 | $r$ | r | correlation coefficient | P7 read, P8 read with its number; formula in P8 For the Curious | never a residual |
