@@ -648,24 +648,24 @@ def _labels(after):
 
 def _legend(after):
     """The monthly means of the daily maximum in 1956 and in 2008. Before: a
-    legend of two names without samples. After: a name at each line, at
-    February, where the two lines lie farthest apart."""
+    legend, each year beside a sample of its line (no frame, as every legend
+    of the course). After: a name at each line, at February, where the two
+    lines lie farthest apart. Nothing else differs."""
     m56, m08 = np.array(num("monthly_means_1956")), np.array(num("monthly_means_2008"))
     assert len(m56) == len(m08) == 12 and num("monthly_complete_1956") and num("monthly_complete_2008")
     assert n(m56[1], 1) == "−9.1" and n(m08[1], 1) == "3.2"
     assert int(np.argmax(np.abs(m08 - m56))) == 1
     months = np.arange(1, 13)
     fig, ax = plt.subplots(figsize=PAIR)
-    for y, colour in ((m56, Y1956), (m08, Y2008)):
-        ax.plot(months, y, "-o", color=colour, lw=1.8, ms=4.5)
+    for y, colour, year in ((m56, Y1956, "1956"), (m08, Y2008, "2008")):
+        ax.plot(months, y, "-o", color=colour, lw=1.8, ms=4.5, label=year)
     if after:
         ax.annotate("1956", xy=(2, m56[1]), xytext=(9, -3), textcoords="offset points",
                     color=Y1956, fontsize=13, ha="left", va="top")
         ax.annotate("2008", xy=(2, m08[1]), xytext=(-4, 8), textcoords="offset points",
                     color=Y2008, fontsize=13, ha="center", va="bottom")
     else:
-        ax.text(0.05, 0.93, "1956\n2008", transform=ax.transAxes, color=FG, fontsize=13,
-                ha="left", va="top", linespacing=1.35)
+        ax.legend(loc="upper left", fontsize=13, labelcolor=FG, borderaxespad=0.9)
     ax.set(xlabel="month", ylabel="mean daily maximum (°C)", xlim=(0.4, 12.6), ylim=(-13, 29))
     ax.set_xticks(months, list("JFMAMJJASOND"))
     ax.set_yticks(range(-10, 21, 10))

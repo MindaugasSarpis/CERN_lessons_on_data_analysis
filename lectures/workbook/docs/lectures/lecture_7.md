@@ -156,7 +156,11 @@ counts are 29, 774, 6269, 13 574, 11 927, 9470, 396, one hump. In bins of
 5 °C two peaks show: 8329 at 0–5 °C and 6789 at 15–20 °C, with 5138 at
 10–15 °C. Bins narrower than the file's step show the step: the file
 writes tenths, so between 0.0 and 2.0 °C there are 21 possible values, and
-bins of 0.05 °C leave 20 of 41 empty. A plotting library's default, ten
+bins of 0.05 °C leave 20 of 41 empty. Over the whole record, from −27.0 to
+35.4 °C, such bins number 1249, and 683 of them are empty; drawn on one
+axis from −30 to 40 °C they are too narrow to tell apart (1400 bin widths
+across the plot) and merge into one shape, so the demo's last press is the
+range 0 to 2 °C, where the comb shows. A plotting library's default, ten
 equal bins from the lowest to the highest value, gives (35.4 − (−27.0)) ÷
 10 = 6.24 °C, a width nobody chose; with the two `X` values in, 22.5 °C.
 
@@ -221,6 +225,9 @@ on average. The first draws at 1–2 °C, with the number of bars that reach
 |--|--|--|--|--|--|--|--|--|--|--|
 | Count | 69 | 69 | 74 | 69 | 90 | 77 | 63 | 55 | 82 | 76 |
 | Reached so far | 1 | 2 | 3 | 4 | 4 | 5 | 5 | 5 | 5 | 6 |
+
+Draw 7 misses narrowly: its bar ends at 63 + 7.9 = 70.9 days, under 71.3,
+though on the figure of slide 23 its cap seems to touch the line.
 
 The bar does not say where the next counts will land. Two of three counts
 of other draws lie inside the bar of draw 1 only if draw 1 happens to be
@@ -721,11 +728,11 @@ of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
     differ; the three checks of slide 35 stay. Press ▶ once on slide 9 so
     that the browser's Python is loaded.
 
-    **Time:** the main path is 121 minutes by the notes.
+    **Time:** the main path is 122 minutes by the notes.
 
     **Skip list, in this order:** slide 44 (Maunga Whau, 3 min), slide 30
     (label size, 1), slide 61 (the line through the gap, 1.5), slide 25
-    (three bin widths, 1.5): 114 min without them. Anscombe's tables
+    (three bin widths, 1.5): 115 min without them. Anscombe's tables
     (slide 52) stay: they are the check of r. Slide 48 stays: it defines
     the median and the quartiles.
 
@@ -744,7 +751,11 @@ of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
     - Slide 8: "next row", "all rows".
     - Slide 12: the bin widths 10 to 0.05 °C; "counts" / "density"; "all
       days" / "a sample of 1500"; "−30 to 40 °C" / "0 to 2 °C". A tap on a
-      bar reads its count.
+      bar reads its count. The sequence of the note: 5, 1, 0.05, then "0
+      to 2 °C"; at 0.05 °C on the whole range the bars merge, and the comb
+      shows only after the last press. The readout counts the bins from
+      the first one with a day to the last one and names that range: at
+      1 °C 63 bins from −27 to 36 °C, one empty.
     - Slide 21: "draw again", "200 draws"; the bins 1–2, 20–21, 10–11 and
       31–32 °C; "bars".
     - Slide 40: the year (1952 to 2007 in steps of 5), "play" (about

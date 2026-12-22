@@ -390,6 +390,10 @@ def main():
     h = Counter((10 * k) // 5 for k in vals if 0 <= k < 205)   # hundredths, bins of 0.05 degC
     put("bins005_0_205", [41, sum(1 for i in range(41) if not h[i])], "bins, empty bins",
         "41 bins of 0.05 degC from 0.00 to 2.05, how many hold no value", brief=[41, 20])
+    # the bins the bin-width demo counts at 0.05 degC: centred on the tenths, from the lowest value to the highest
+    n005 = 2 * (max(vals) - min(vals)) + 1
+    put("bins005_all", [n005, len(set(vals)), n005 - len(set(vals))], "bins, bins with days, empty bins",
+        "bins of 0.05 degC centred on the tenths from -27.0 to 35.4 degC: all, those that hold a value, those that hold none")
     even = lambda ks: sum(1 for k in ks if k % 2 == 0) / len(ks)
     put("even_tenth_share_all", 100 * even(vals), "%", "values ending in an even tenth", brief=58, nd=0)
     v1900_20 = [tmax[d] for d in tmax if 1900 <= d.year <= 1920]

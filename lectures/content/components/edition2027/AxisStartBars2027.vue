@@ -4,6 +4,7 @@
   times one is the other), then the numbers, then the axis dragged to zero.
 
     <AxisStartBars src="p07_warm_days" :start="88" :max="88" :top="100" :stage="$clicks + 1"
+                   question="How many times more warm days had 2006 than 2008?"
                    ylabel="days of 20 °C or more" source="NOAA NCEI, GHCN-Daily, Vilnius" class="fig-fill mt-sm" />
 
   Props
@@ -16,6 +17,11 @@
              (bind it to the slide's clicks: `:stage="$clicks + 1"`)
     compare  the labels of the two bars compared (default: the largest value
              and the smallest)
+    question the foot line of stage 1: what the room votes on, about the
+             quantities and in their words, at most 60 characters (default:
+             "How many times the value of <b> is that of <a>?"). It asks for
+             the values, not for the lengths of the bars: an answer read off
+             the lengths is the misreading the vote is there to show
     ylabel   the value axis
     source   the line under the plot
     instruction, syncId
@@ -50,6 +56,7 @@ const props = defineProps({
   top: { type: Number, default: null },
   stage: { type: Number, default: 3 },
   compare: { type: Array, default: null },
+  question: { type: String, default: '' },
   ylabel: { type: String, default: '' },
   source: { type: String, default: '' },
   instruction: { type: String, default: '' },
@@ -123,7 +130,7 @@ const footLine = computed(() => {
   if (!ready.value) return ''
   const a = labels.value[pair.value.a]
   const b = labels.value[pair.value.b]
-  if (props.stage <= 1) return `How many times as long is the bar of ${a} as that of ${b}?`
+  if (props.stage <= 1) return props.question || `How many times the value of ${b} is that of ${a}?`
   if (props.stage === 2) return 'The axis and the bars now carry their numbers.'
   return `Drag the start of the axis from ${fmt(props.max)} down to 0.`
 })

@@ -206,16 +206,15 @@ class: demo
 
 # The Bin Width from 10 °C Down to 0.05 **°C**
 
-<div class="note-text">10 °C: one hump · 5 °C: two · 1 °C: 2016 and 1490 days · 0.05 °C: a comb</div>
+<div class="note-text">10 °C: one hump · 5 °C: two · 1 °C: 2016 and 1490 days · 0.05 °C from 0 to 2 °C: a comb</div>
 
 <BinWidthExplorer :bin="10" src="p07_hist" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens at 10 °C: 13 574 days at 0–10, one hump. Three presses: 5 °C: 8329 at 0–5 and 6789 at 15–20, with 5138 between; 1 °C: 2016 and 1490; 0.05 °C: the comb, 835 of 1401 bins empty.
+**Do:** it opens at 10 °C: 13 574 days at 0–10, one hump. Four presses: 5 °C: 8329 at 0–5 and 6789 at 15–20, with 5138 between; 1 °C: 2016 and 1490, in 63 bins, one empty; 0.05 °C: 683 of 1249 bins empty, yet the bars merge into one shape, 1400 bin widths across the axis; "0 to 2 °C": the comb, 20 of 41 bins empty.
 **Ask:** at which width do two peaks first show? At 5 °C.
 **Say:** too wide hides the shape; too narrow shows the file's step.
-**If asked:** the zoom "0 to 2 °C" shows the comb up close: 20 of 41 bins empty.
-(~3 min)
+(~4 min)
 -->
 
 ---
@@ -402,16 +401,16 @@ class: fill
 # The Spread of 200 Counts in Four **Bins**
 
 <img v-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread_counts.svg">
-<img v-if="$clicks >= 2" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread.svg">
+<img v-if="2 <= $clicks" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread.svg">
 
 <FormulaSteps mode="morph" class="mt-sm" steps="
   \text{expected count}: \; 71.3 \div 4.0 \approx 18 \; \text{times}
-  \text{half of the middle}: \; 8.5 \div 2.0 = 4.25 \; \text{times}
+  \text{spread}: \; 8.5 \div 2.0 = 4.25 \; \text{times}
   4.25 \times 4.25 \approx 18 : \; \text{4.25 is the square root of 18}
   \text{spread} \approx \text{the square root of the expected count}
 " />
 
-<div class="note-text mt-sm">The middle 136 of 200: the 32 lowest and 32 highest left out.</div>
+<div class="note-text mt-sm">Spread: half the width of the middle 136 of 200 counts (32 lowest and 32 highest left out).</div>
 
 <!--
 **Say:** the bin with 18 times as many days has a spread only 4.25 times as wide. The square root of a number is the number that, times itself, gives it: 4.25 × 4.25 ≈ 18. The last column: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
@@ -440,7 +439,7 @@ class: fill
 <!--
 **Say:** a measurement has one draw and no expected count to take the root of. The root of the count itself stands in for it: 8.3 for 8.4. The bar runs from count − bar to count + bar. It says how far away the expected count may well be: about two bars in three reach it, one in three does not.
 **Do:** optional: back to the demo, "bars" on: draws 1 to 6, 5 of 6 bars reach 71.3; "200 draws": 133 of 200.
-**If asked:** over the 39 bins with an expected count of 10 or more, 60% to 79% of the bars reach it, 70% on average.
+**If asked:** draw 7 just misses: 63 + 7.9 = 70.9, under 71.3. Over the 39 bins with an expected count of 10 or more, 60% to 79% of the bars reach it, 70% on average.
 (~2.5 min)
 -->
 
@@ -1052,7 +1051,7 @@ class: fill
 
 <div>
 
-## Histogram in bins of 1 °C, with its mirror image
+## Mirrored histogram
 
 <img class="fig fig-fill" src="/figures/viz_p07_mirror.svg">
 
@@ -1060,13 +1059,15 @@ class: fill
 
 <div>
 
-## Strip: each day a point
+## Strip
 
 <img class="fig fig-fill" src="/figures/viz_p07_strip.svg">
 
 </div>
 
 </div>
+
+<div class="note-text mt-sm">Histogram: bins of 1 °C, drawn to both sides. Strip: 1500 drawn days, each a point.</div>
 
 <!--
 **Ask:** which of the three shows that the days are two seasons?
@@ -1186,7 +1187,7 @@ clicks: 2
 
 # Days of 20 °C or More on an Axis from 88, Then from **Zero**
 
-<AxisStartBars src="p07_warm_days" :start="88" :max="88" :top="100" :stage="$clicks + 1" ylabel="days of 20 °C or more" source="NOAA NCEI, GHCN-Daily, Vilnius" class="fig-fill mt-sm" />
+<AxisStartBars src="p07_warm_days" :start="88" :max="88" :top="100" :stage="$clicks + 1" question="How many times more warm days had 2006 than 2008?" ylabel="days of 20 °C or more" source="NOAA NCEI, GHCN-Daily, Vilnius" class="fig-fill mt-sm" />
 
 <div v-click class="note-text mt-sm">Bars of 2006 and 2008: 4.5 times apart at 88, 1.08 times at 0. The values: 1.08 times.</div>
 

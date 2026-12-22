@@ -30,13 +30,24 @@
   until then the readout names the fullest bin shown. With 14 bins or fewer
   each bar carries its count.
 
+  The readout counts the bins from the first one with a day to the last one
+  (of those shown) and names that range under the count; the empty bins
+  beyond the two ends, which only the axis has, are not counted. On the
+  whole range 1400 widths of 0.05 share the plot (about 0.36 px each on the
+  980 px slide) and the bars merge into one shape: the comb shows after
+  "0 to 2 °C", so the instruction line ends on that press.
+
   Numbers checked (data2027/p07_hist.json; p7.json)
-    all 42 439 days · 10 °C: 7 bins, 13 574 at 0–10 (11 927 at 10–20, 9470 at 20–30)
-      5 °C: 14 bins, 8329 at 0–5, 5138 at 10–15, 6789 at 15–20
-      1 °C: 62 of 70 bins with days, 2016 at 1–2, 1490 at 20–21; density at 1–2: 0.0475 per °C
-      0.05 °C on 0 to 2 °C: 41 bins, 20 empty
+    all 42 439 days · 10 °C: 7 bins (−30 to 40 °C), 13 574 at 0–10 (11 927 at 10–20, 9470 at 20–30)
+      5 °C: 14 bins, 8329 at 0–5, 5138 at 10–15, 6789 at 15–20 · 2 °C: 32 bins (−28 to 36 °C)
+      1 °C: 63 bins (−27 to 36 °C), 62 with days, 1 empty; 2016 at 1–2, 1490 at 20–21;
+        density at 1–2: 0.0475 per °C · 0.5 °C: 125 bins, 122 with days
+      0.1 °C: 625 bins (−27 to 35.4 °C), 566 with days, 59 empty
+      0.05 °C: 1249 bins, 566 with days, 683 empty (p7.json bins005_all);
+        on 0 to 2 °C: 41 bins, 20 empty
     the sample of 1500 · 10 °C: 6 bins with days, 480 ± 21.9 at 0–10, 441 ± 21.0, 334 ± 18.3
-      5 °C: 11, 288 ± 17.0 at 0–5 · 1 °C: 52, 69 ± 8.3 at 1–2 · 0.5 °C: 97, 38 ± 6.2 at 0.5–1.0
+      5 °C: 11, 288 ± 17.0 at 0–5 · 1 °C: 52 of 54 (−20 to 34 °C), 69 ± 8.3 at 1–2
+      0.5 °C: 97 of 107, 38 ± 6.2 at 0.5–1.0
 -->
 <script setup>
 import { computed } from 'vue'
@@ -59,7 +70,7 @@ const props = defineProps({
   density: { type: Boolean, default: false },
   sample: { type: Boolean, default: false },
   unit: { type: String, default: '°C' },
-  instruction: { type: String, default: 'Press 5, 1, then 0.05. Tap a bar to read its count.' },
+  instruction: { type: String, default: 'Press 5, 1, 0.05, then 0 to 2 °C. Tap a bar for its count.' },
   syncId: { type: String, default: '' },
 })
 
@@ -115,7 +126,22 @@ const shown = computed(() => bins.value.filter((b) => b.b > view.value[0] && b.a
 const fullest = computed(() => shown.value.reduce((best, b) => (b.count > best.count ? b : best), shown.value[0]))
 const picked = computed(() => (state.pick == null ? null : shown.value.find((b) => state.pick >= b.a && state.pick < b.b) ?? null))
 const focus = computed(() => picked.value ?? fullest.value)
-const withDays = computed(() => shown.value.filter((b) => b.count > 0).length)
+// the bins counted: from the first one with a day to the last one, of those shown
+const counted = computed(() => {
+  const v = shown.value
+  const first = v.findIndex((b) => b.count > 0)
+  if (first < 0) return []
+  let last = v.length - 1
+  while (v[last].count === 0) last--
+  return v.slice(first, last + 1)
+})
+const withDays = computed(() => counted.value.filter((b) => b.count > 0).length)
+// ... and their range: bin edges, or the first and last value where the bins are centred on the values
+const countedRange = computed(() => {
+  const v = counted.value
+  if (!v.length) return ''
+  return `${deg(v[0].a + off.value)} to ${deg(v[v.length - 1].b - off.value)} ${props.unit}`
+})
 const mean = computed(() => {
   const d = data.value
   let s = 0
@@ -224,15 +250,15 @@ const readout = computed(() => {
   if (!ready.value) return []
   const b = focus.value
   const rows = [
-    { label: 'bins', value: fmt(shown.value.length) },
-    { label: 'with days', value: fmt(withDays.value), note: withDays.value < shown.value.length ? `${fmt(shown.value.length - withDays.value)} empty` : 'none empty' },
+    { label: 'bins', value: fmt(counted.value.length), note: countedRange.value },
+    { label: 'with days', value: fmt(withDays.value), note: withDays.value < counted.value.length ? `${fmt(counted.value.length - withDays.value)} empty` : 'none empty' },
     { label: picked.value ? 'bin' : 'fullest bin', value: `${deg(b.a)} to ${deg(b.b)}`, unit: props.unit },
     { label: 'days in it', value: sampled.value ? `${fmt(b.count)} ± ${fmt(Math.sqrt(b.count), { digits: 1 })}` : fmt(b.count), tone: 'accent' },
   ]
   if (state.density) rows.push({ label: 'its density', value: fmt(height(b), { sig: 3 }), unit: `per ${props.unit}`, tone: 'accent' })
   return rows
 })
-const label = computed(() => (ready.value ? `histogram of ${fmt(source.value.days)} days in bins of ${fmt(width.value)} ${props.unit}: ${fmt(shown.value.length)} bins, the fullest ${deg(fullest.value.a)} to ${deg(fullest.value.b)} ${props.unit} with ${fmt(fullest.value.count)} days` : ''))
+const label = computed(() => (ready.value ? `histogram of ${fmt(source.value.days)} days in bins of ${fmt(width.value)} ${props.unit}: ${fmt(counted.value.length)} bins, the fullest ${deg(fullest.value.a)} to ${deg(fullest.value.b)} ${props.unit} with ${fmt(fullest.value.count)} days` : ''))
 </script>
 
 <template>
