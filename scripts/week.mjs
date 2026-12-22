@@ -35,6 +35,13 @@ const INDEX = join(DOCS, 'index.md');
 const TUESDAYS = ['8 September', '29 September', '6 October', '13 October', '20 October', '27 October',
   '10 November', '1 December', '8 December', '15 December', '22 December'];
 
+// Since the site holds two editions (docs/site-editions.md, 23 Dec 2026): 2026 is an
+// archive, and every 2027 lecture is live under /2027/ from the start. A weekly release of
+// 2027 (a Tuesday list, drafts under /2027/all/, the /2027/ addresses) is not written yet.
+console.error('week.mjs releases the 2026 weeks, which are archived now (docs/site-editions.md).\n' +
+  'The 2027 edition is published whole under /2027/ by scripts/build-site.mjs; nothing to release.');
+process.exit(2);
+
 const argv = process.argv.slice(2);
 const DRY = argv.includes('--dry-run');
 const VERIFY = argv.includes('--verify');

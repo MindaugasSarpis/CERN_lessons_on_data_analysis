@@ -99,8 +99,9 @@ async function collect(site) {
   if (bad.length) console.log(`not 200 (linked, left out):\n  ${bad.map((e) => `${e.status} ${e.path}`).join('\n  ')}`);
 }
 
-async function check({ dir, url, withSha }) {
-  const list = JSON.parse(await readFile(LIST, 'utf8')).addresses;
+/** The failures of the 2026 addresses in a built folder (dir) or on a site (url). */
+export async function checkAddresses({ dir, url, withSha = false, skip = [] }) {
+  const list = JSON.parse(await readFile(LIST, 'utf8')).addresses.filter((e) => !skip.includes(e.kind));
   const fails = [];
   const one = async (e) => {
     let buf;
@@ -126,14 +127,21 @@ async function check({ dir, url, withSha }) {
     if (withSha && e.kind !== 'ff2026' && sha(buf) !== e.sha256) fails.push(`bytes     ${e.path}`);
   };
   for (let i = 0; i < list.length; i += 16) await Promise.all(list.slice(i, i + 16).map(one));
+  return { fails: fails.sort(), count: list.length };
+}
+
+async function check({ dir, url, withSha }) {
+  const { fails, count } = await checkAddresses({ dir, url, withSha });
+  const list = { length: count };
   if (fails.length) {
-    console.error(`✗ ${fails.length} of ${list.length} 2026 addresses fail:\n  ${fails.sort().join('\n  ')}`);
+    console.error(`✗ ${fails.length} of ${list.length} 2026 addresses fail:\n  ${fails.join('\n  ')}`);
     process.exit(1);
   }
   console.log(`✓ all ${list.length} 2026 addresses stand${dir ? ` in ${dir}` : ` at ${url}`} (title, anchors${withSha ? ', bytes' : ''})`);
 }
 
-if (opt('--collect')) await collect(opt('--collect'));
+if (import.meta.url !== `file://${process.argv[1]}`) { /* imported: checkAddresses() only */ }
+else if (opt('--collect')) await collect(opt('--collect'));
 else if (opt('--check-dir')) await check({ dir: resolve(opt('--check-dir')), withSha: argv.includes('--sha') });
 else if (opt('--check-url')) await check({ url: opt('--check-url') });
 else { console.error('usage: --collect <url> | --check-dir <dist> [--sha] | --check-url <url>'); process.exit(2); }

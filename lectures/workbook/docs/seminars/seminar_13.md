@@ -118,7 +118,7 @@ An environment is a folder with its own Python and its own packages; `analysis` 
    under `Dload`, the bytes a second.
 
     ```text
-    $ curl -O https://mindaugassarpis.github.io/CERN_lessons_on_data_analysis/workbook/data/D0_KPi.csv
+    $ curl -O https://mindaugassarpis.github.io/CERN_lessons_on_data_analysis/2027/workbook/data/D0_KPi.csv
       % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                      Dload  Upload   Total   Spent    Left  Speed
     100 3834k  100 3834k    0     0  10.3M      0 --:--:-- --:--:-- --:--:-- 10.3M

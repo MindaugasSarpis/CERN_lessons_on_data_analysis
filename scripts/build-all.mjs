@@ -29,6 +29,8 @@
  *                     the pinned commit of the student repository, JupyterLite under
  *                     ff2026/lab/); Python from $FF2026_PYTHON (default python3) with
  *                     ff2026/build-requirements.txt; fatal in CI, a warning elsewhere
+ *     --no-prune      keep every figure in every deck (default: prune-figures.mjs leaves
+ *                     in each deck only the figures its built files name)
  *   Decks marked `draft: true` are skipped by default (not deployed, not linked;
  *   the landing lists them greyed as "coming soon"). `--flat-base` (QA) always
  *   builds them so parked lectures keep passing the overflow gate.
@@ -41,6 +43,7 @@ import { fileURLToPath } from 'node:url';
 import { buildLanding } from './build-landing.mjs';
 import { genLanding } from './gen-landing.mjs';
 import { genReview, REVIEW_DIR } from './gen-review.mjs';
+import { pruneDeck } from './prune-figures.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = join(ROOT, 'lectures', 'content');
@@ -51,6 +54,7 @@ const OUT = resolve(ROOT, opt('--out', 'dist'));
 const PREFIX = opt('--base', '').replace(/\/$/, ''); // no trailing slash
 const ONLY = argv.includes('--only') ? new Set(opt('--only').split(',')) : null;
 const KEEP_VIDEOS = argv.includes('--keep-videos');
+const PRUNE = !argv.includes('--no-prune');
 const INCLUDE_DRAFTS = argv.includes('--include-drafts');
 // --flat-base: build every deck at base '/' (each served standalone at root),
 // which is what the headless overflow checker needs. No landing page in this mode.
@@ -115,6 +119,11 @@ for (const { deck, base, outDir, review } of jobs) {
     if (!KEEP_VIDEOS) {
       await rm(join(outDir, 'videos'), { recursive: true, force: true });
       await rm(join(outDir, 'videos-hq'), { recursive: true, force: true });
+    }
+    // Slidev copies all of public/figures/ into every deck: keep the ones it names
+    if (PRUNE) {
+      const p = await pruneDeck(outDir);
+      console.log(`  figures: kept ${p.kept} (${(p.keptBytes / 1e6).toFixed(1)} MB), deleted ${p.removed} (${(p.bytes / 1e6).toFixed(1)} MB)`);
     }
     if (review) {
       // keep the unreleased copies out of search engines

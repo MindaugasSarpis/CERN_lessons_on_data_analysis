@@ -90,8 +90,9 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
 
 
   // Social/SEO metadata — emitted only when the canonical site URL is known.
-  const descr = opts.edition ? `Lecture slides, edition ${opts.edition}: ${manifest.decks.length} lectures.` : 'Lecture slides: nine lectures in three blocks.';
-  const siteUrl = manifest.site && manifest.site.url ? manifest.site.url.replace(/\/$/, '') : '';
+  const descr = opts.edition ? `Lecture slides, autumn ${opts.edition}: ${manifest.decks.length} lectures.` : 'Lecture slides: nine lectures in three blocks.';
+  // an edition's page stands in its own folder: <site>/<edition>/
+  const siteUrl = manifest.site && manifest.site.url ? manifest.site.url.replace(/\/$/, '') + (opts.edition ? `/${opts.edition}` : '') : '';
   const metaTags = siteUrl ? `
 <meta name="description" content="${esc(descr)}">
 <meta property="og:title" content="${esc(manifest.course)}">
@@ -119,13 +120,14 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
   <div class="grain" aria-hidden="true"></div>
   <main class="wrap">
     <header class="hero">
-      <div class="corner corner-tr" aria-hidden="true">${all ? 'All lectures' : opts.edition ? `Edition ${esc(opts.edition)}` : 'Autumn 2026'}</div>
+      <div class="corner corner-tr" aria-hidden="true">${all ? 'All lectures' : opts.edition ? `Autumn ${esc(opts.edition)}` : 'Autumn 2026'}</div>
       <div class="corner corner-br" aria-hidden="true">${manifest.decks.length} lectures</div>
       <p class="kicker">${esc(manifest.presenter)}</p>
       <h1 class="title">
         ${titleHtml}
       </h1>
-      <p class="sub">${manifest.decks.length} lectures in ${[...byBlock.values()].filter((d) => d.length).length} blocks.</p>
+      <p class="sub">${manifest.decks.length} lectures in ${[...byBlock.values()].filter((d) => d.length).length} blocks.</p>${opts.edition ? `
+      <p class="sub">The autumn ${esc(opts.edition)} edition: every lecture is open now and is still being improved.</p>` : ''}
       <div class="scroll-hint" aria-hidden="true"><span class="shline"></span><span class="shlabel">Scroll</span></div>
     </header>
     ${blockSections}

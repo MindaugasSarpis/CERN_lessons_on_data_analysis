@@ -130,13 +130,20 @@ jobs:
       - name: Install the ff2026 build's Python packages (student projects page)
         run: pip install -r ff2026/build-requirements.txt
 
-      - name: Build all decks + landing page + workbook
+      # The site of two editions (docs/site-editions.md):
+      #   /, /0N-…/, /all/, /workbook/, /ataskaita/: autumn 2026, unpacked from the release
+      #     asset edition-2026.tar.gz, its SHA-256 checked against scripts/archive-2026.sha256
+      #   /2027/: every 2027 deck, the list and the 2027 workbook, built from this tree
+      #   /ff2026/: the student projects of autumn 2026, from their pinned commit
+      # then the checks (scripts/check-site.mjs): every 2026 address of
+      # scripts/addresses-2026.json with its title and anchors, every archive file
+      # unchanged, nothing new outside /2027/ and /ff2026/, each 2027 deck and workbook
+      # page, at most 0.9 GB unpacked. One failure: nothing is uploaded or deployed.
+      - name: Build the site (2026 archive, 2027 under /2027/, ff2026) and check it
         env:
           NODE_OPTIONS: --max-old-space-size=4096
-        # --review: the unlisted page ataskaita/ listing every deck (drafts link to their all/ copies)
-        # --all all: the page all/ linking every deck, drafts built again under all/ (in sync with the course page)
-        # --ff2026: the student projects of autumn 2026 at ff2026/ (owner, 15 Dec 2026)
-        run: node scripts/build-all.mjs --out dist --base "/${{ github.event.repository.name }}" --review --all all --ff2026
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/build-site.mjs --out dist --base "/${{ github.event.repository.name }}"
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
