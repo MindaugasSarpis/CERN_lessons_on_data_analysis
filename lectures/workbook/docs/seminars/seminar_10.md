@@ -109,8 +109,8 @@ An environment is a folder with its own Python and its own packages; `analysis` 
 
 6. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**). It is the log of what a chat tool did for you and how you
-   checked it, three lines per check: the prediction, the check, its
-   number.
+   checked it, one entry of four lines per result: the tool, the
+   prediction, what was verified, what was validated.
 
 7. Fetch the LHCb file from its record, once, and write its four columns
    to a CSV file with `get_data.py`: the pair's mass `M` in MeV/c², its
@@ -576,11 +576,20 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
    under it.
 3. **Check the machine's work** (8 min). `jpsi_llm.py` below is an analysis
    of this file: a chat tool wrote it on 22 December 2026, and three lines
-   were then changed by hand. It has five mistakes. For each, the check
-   that exposes it and its number go into `AI_USE.md` as three lines: the
-   prediction, the check, its number. Checks to use: the pulls at both
-   ends of the range; the yield against the rows in the window; χ²
-   against the degrees of freedom; a closure test with a planted yield.
+   were then changed by hand. It has five mistakes. For each: the check
+   that exposes it and its number. Checks to use:
+    - **Verify**, the result against its specification:
+      the yield against the rows in the window; a closure test with a
+      planted yield.
+    - **Validate**, the specification against the question:
+      the pulls at both ends of the range; χ² against the degrees of
+      freedom.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in** (7 min). The script `jpsi.py`, `environment.yml`, one
    result line in `README.md` under the procedure written first,
    "N<sub>sig</sub> = … ± … (stat) ± … (method); m = … ± … MeV", and the
@@ -644,6 +653,10 @@ against 3096.9 MeV: -3.9 MeV, a calibration effect
     | no `sigma=`: every bin weighs the same | `sigma=np.sqrt(n), absolute_sigma=True` | with it, still without background: 7149, χ² 2509 | planted |
     | the range chosen after a failed fit, left in a comment | the README written first | none: a choice made after seeing the data | the chat tool |
     | "a calibration effect" from the statistical ± alone | χ² against the degrees of freedom, and the mass from another shape | the fixed fit: χ² 137.8 for 55; the chat tool's own first script, a shape with a tail: 3093.9 ± 0.5 MeV | the chat tool |
+
+    By kind: the count of rows and the closure test verify the procedure;
+    the pulls, χ² and the mass from another shape validate its model; the
+    README written first fixes the specification before the result is seen.
 
     A closure test shows the first mistake on its own: 6500 planted on
     the fitted line in 200 samples (seed 11), `jpsi_llm.py`'s procedure

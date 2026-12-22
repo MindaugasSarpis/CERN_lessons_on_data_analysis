@@ -557,7 +557,7 @@ branch 'main' set up to track 'origin/main'.
 1. **Predict** (2 min). Your partner will send you a pull request titled
    "Give the mean of 2024 in the README". Write down how many files and
    how many lines it should change, and the mean you expect, with one
-   reason. Write it as the first line in `AI_USE.md`.
+   reason. Write it into `AI_USE.md`, after `Predicted:`.
 
 2. **Solve** (25 min).
     - As the author: on your partner's repository page, **Fork**; clone
@@ -579,16 +579,26 @@ branch 'main' set up to track 'origin/main'.
       its revert as nothing, and the history would not show that the raw
       file was ever touched.
 
-3. **Check the machine's work** (6 min). (1) The counts of **Files
-   changed** beside your prediction. (2) `git log --oneline --full-history
-   -- data/raw` after the merge: three commits, the one that added the
-   file, the changed digit and its revert (one, if the request was
-   squashed). Without `--full-history`, Git leaves out a branch that
-   changed nothing in the end, and shows one. (3) The mean by hand from
-   the twelve values, against the script's line. (4) If an LLM wrote the
-   script or the description: each sentence of the description against a
-   line of the diff. Add each check to `AI_USE.md` as three lines: the
-   prediction, the check, its number.
+3. **Check the machine's work** (6 min).
+    - **Verify**, the result against its specification:
+        - The counts of **Files changed** beside your prediction.
+        - `git log --oneline --full-history -- data/raw` after the merge:
+          three commits, the one that added the file, the changed digit and
+          its revert (one, if the request was squashed). Without
+          `--full-history`, Git leaves out a branch that changed nothing in
+          the end, and shows one.
+        - The mean by hand from the twelve values, against the script's
+          line.
+        - If an LLM wrote the script or the description: each sentence of
+          the description against a line of the diff.
+    - **Validate**, the specification against the question:
+      the mean against the one you expected in step 1.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 
 4. **Hand in** (2 min). The script, at its address in your pull request;
    `environment.yml`, committed in `temp-2024`; one result line (the mean
@@ -725,9 +735,10 @@ branch 'main' set up to track 'origin/main'.
     The check log in `AI_USE.md`:
 
     ```text
-    predicted: 2 files, about 10 lines, a mean near 1.3 (2024 was the warmest year)
-    checked: Files changed, then 15.38 ÷ 12 by hand
-    found: 3 files, one under data/raw; after the revert 2, and 1.28
+    - Tool: (its name, what it was given, the date).
+    - Predicted: 2 files, about 10 lines, a mean near 1.3 (2024 was the warmest year).
+    - Verified: Files changed, 3 files, one under data/raw; after the revert 2. The mean by hand, 15.38 ÷ 12 = 1.28.
+    - Validated: 1.28 lies near the predicted 1.3; not checked further.
     ```
 
 **With your own project data:** the same on your project's repository: your partner proposes one change by pull request, and you review it before you merge.

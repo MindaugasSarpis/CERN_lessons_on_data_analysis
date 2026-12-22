@@ -85,8 +85,8 @@ Today's library is Python's standard library (`time`, `bisect`, `statistics`, `c
     ```
 
 4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
-   and how you checked it, three lines per check: the prediction, the
-   check, its number.
+   and how you checked it, one entry of four lines per result: the tool,
+   the prediction, what was verified, what was validated.
 
 5. The last step of today runs in your project's own environment. If
    `conda env list` does not show `project` ([Seminar 11, section
@@ -505,7 +505,7 @@ def distance_km(lat1, lon1, lat2, lon2):
 
 1. **Predict** (5 min). Germany has 1435 rows. Before any code: how many
    distances for all pairs, and how many seconds, from the rate of
-   `rate.py`? Write both as the first line in `AI_USE.md`.
+   `rate.py`? Write both into `AI_USE.md`, after `Predicted:`.
 
     ```python title="rate.py"
     import time
@@ -526,17 +526,21 @@ def distance_km(lat1, lon1, lat2, lon2):
 2. **Solve** (20 min). The nearest pair, with the count of distances
    printed beside the answer. All pairs first.
 3. **Check the machine's work** (5 min).
-    - The count of distances against the prediction.
-    - The same code on Lithuania's 77 rows (`LT`; this file uses ISO
-      codes, the station list FIPS) against a search by eye: 2926
-      distances, the nearest 0.92 km apart.
-    - Which rows it counted: the column `type` holds heliports and closed
+    - **Verify**, the result against its specification:
+        - The count of distances against the prediction.
+        - The same code on Lithuania's 77 rows (`LT`; this file uses ISO
+          codes, the station list FIPS) against a search by eye: 2926
+          distances, the nearest 0.92 km apart.
+        - Whether it imported a package that is not in `analysis`.
+    - **Validate**, the specification against the question:
+      which rows it counted. The column `type` holds heliports and closed
       airfields too. Count again with airports only (`small_airport`,
       `medium_airport`, `large_airport`).
-    - Whether it imported a package that is not in `analysis`.
 
-    Add each check to `AI_USE.md` as three lines: the prediction, the
-    check, its number.
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
 
 4. **Hand in** (5 min). The script, `environment.yml`, `AI_USE.md`, and one
    result line: the pair, the distance, the rows counted and why, the
@@ -632,9 +636,10 @@ def distance_km(lat1, lon1, lat2, lon2):
     The check log in `AI_USE.md`:
 
     ```text
-    Predicted: 1435 × 1434 ÷ 2 = 1 028 895 distances, about 0.35 s at 3 million a second.
-    Checked: the script counted 1 028 895; Lithuania 2926 and 0.92 km, as by eye.
-    Number: 81 m, two rows of one helipad; airports only: 0.50 km, 353 220 distances.
+    - Tool: (its name, what it was given, the date).
+    - Predicted: 1435 × 1434 ÷ 2 = 1 028 895 distances, about 0.35 s at 3 million a second.
+    - Verified: the script counted 1 028 895; Lithuania 2926 and 0.92 km, as by eye. Answer 81 m, all rows.
+    - Validated: the 81 m are two rows of one helipad; airports only: 0.50 km, 353 220 distances.
     ```
 
 **With your own project data:** the slowest step of your analysis, in the project's own environment: [section 13](#slowest).

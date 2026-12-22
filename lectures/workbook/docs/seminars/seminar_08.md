@@ -109,8 +109,8 @@ An environment is a folder with its own Python and its own packages; `analysis` 
 
 6. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**). It is the log of what a chat tool did for you and how you
-   checked it, three lines per check: the prediction, the check, its
-   number.
+   checked it, one entry of four lines per result: the tool, the
+   prediction, what was verified, what was validated.
 
 7. Fetch the two files, once, and count their lines: a header and 100
    rows, a header and 66 rows.
@@ -432,13 +432,20 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
    share of the spread of one measurement (√66 is about 8); agree with
    33.02 or not, and one reason.
 2. **Solve** (25 min). The mean, s, s ÷ √N and z against 33.02.
-3. **Check the machine's work** (10 min). Each check goes into
-   `AI_USE.md` as three lines: the prediction, the check, its number.
-    - The smallest and largest value by eye: two values lie far from the
-      other 64. Did the machine keep them, drop them, or not say?
-    - The result without them, and which way z moves.
-    - The ± of the mean by simulation against s ÷ √N; the first three
+3. **Check the machine's work** (10 min).
+    - **Verify**, the result against its specification:
+      the ± of the mean by simulation against s ÷ √N; the first three
       values' mean by hand.
+    - **Validate**, the specification against the question:
+        - The smallest and largest value by eye: two values lie far from the
+          other 64. Did the machine keep them, drop them, or not say?
+        - The result without them, and which way z moves.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in** (10 min). The script, `environment.yml`, one result line
    (value ± uncertainty, unit, how the ± was found, z; what the ± does not
    cover), and the check log in `AI_USE.md`.

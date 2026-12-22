@@ -98,8 +98,8 @@ Today's library is Matplotlib, which draws figures; `analysis` is the course's e
     ```
 
 4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
-   and how you checked it, three lines per check: the prediction, the
-   check, its number.
+   and how you checked it, one entry of four lines per result: the tool,
+   the prediction, what was verified, what was validated.
 
 **Check:** `(analysis)` at the start of the prompt, and a Matplotlib version printed (`3.11.2` or higher).
 
@@ -420,7 +420,7 @@ is a bin width and a chart, each with its reason.
 
 1. **Predict**, before any code: a sketch of the histogram of the 272
    waits, and the bin width at which you expect its shape to show. Write
-   both as the first line in `AI_USE.md`.
+   both into `AI_USE.md`, after `Predicted:`.
 2. **Solve.** One script, `faithful.py`, that fetches the file, prints the
    count, the lowest and highest wait and the file's step, and draws the
    waits at three widths: the file's step, the library's ten default bins,
@@ -429,15 +429,19 @@ is a bin width and a chart, each with its reason.
    histogram of `waiting`, or `waiting` against `eruptions`, the length of
    the eruption before it, whichever you can defend. Then the result
    line: the width, the chart and the wait it gives.
-3. **Check the machine's work**, each check with its number:
-    - the count, 272, and the bars added up: 272 again;
-    - the range: 43 to 96 min;
-    - the chosen width against the file's step and against the default:
+3. **Check the machine's work.**
+    - **Verify**, the result against its specification:
+        - the count, 272, and the bars added up: 272 again;
+        - the range: 43 to 96 min.
+    - **Validate**, the specification against the question:
+      the chosen width against the file's step and against the default:
       what a width below 1 min does to every other bin, how many eruptions
       a bin of 1 min holds, and where the ten default edges fall.
 
-    Add each check to `AI_USE.md` as three lines: the prediction, the
-    check, its number.
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
 
 4. **Hand in.** `faithful.py`, `environment.yml`, `AI_USE.md`, and the one
    result line. The figure is not handed in: the script makes it again.
@@ -521,9 +525,10 @@ is a bin width and a chart, each with its reason.
     The check log in `AI_USE.md`:
 
     ```text
-    Predicted: two peaks, near 50 and 80 min, seen at bins of about 5 min.
-    Checked: 272 eruptions, the bars add up to 272 at each width; waits 43 to 96 min, step 1 min.
-    Number: ten default bins are 5.3 min wide; at 1 min each bin holds 0 to 15 eruptions.
+    - Tool: (its name, what it was given, the date).
+    - Predicted: two peaks, near 50 and 80 min, seen at bins of about 5 min.
+    - Verified: 272 eruptions, the bars add up to 272 at each width; waits 43 to 96 min, step 1 min.
+    - Validated: bins of 5 min; at the file's step, 1 min, each bin holds 0 to 15 eruptions; the ten default bins are 5.3 min wide, their edges between whole minutes.
     ```
 
     The result line: "Bins of 5 min; after an eruption shorter than 3 min
