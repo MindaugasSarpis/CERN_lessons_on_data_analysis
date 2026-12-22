@@ -416,15 +416,17 @@ def _empty_window():
                               "divided by $\\sqrt{N_{\\mathrm{bkg}} + (\\mathrm{its\\ }±)^2}$")):
         scatter = _same(float(z.std(ddof=1)), f"empty.{tag}_scatter")
         above = _same(int((z > 3).sum()), f"empty.{tag}_above3")
-        counts, _ = np.histogram(z, edges)
+        # a z of exactly 3 belongs to the bin that ends at 3
+        counts = np.histogram(-z, -edges[::-1])[0][::-1]
         assert counts.sum() == len(z)
         ax.stairs(counts, edges, fill=True, color=style.FG, alpha=0.14, lw=0, zorder=2)
         ax.stairs(counts, edges, color=style.FG, lw=1.3, zorder=3,
                   label=f"{len(z)} blocks of 300 rows")
-        far, _ = np.histogram(z[z > 3], edges)
+        far = np.where(edges[:-1] >= 3, counts, 0)
+        assert far.sum() == above
         ax.stairs(far, edges, fill=True, color=MARK, alpha=0.75, lw=0, zorder=4)
         ax.plot(t, curve, color=BKG, lw=2, zorder=5, label="Gaussian of width 1")
-        ax.axvline(3, color=style.DIM, lw=1.1, ls="--", zorder=1)
+        ax.plot([3, 3], [0, 62], color=style.DIM, lw=1.1, ls="--", zorder=1)
         ax.text(3.12, 27, f"above 3:\n{above} of {len(z)}", color=MARK, fontsize=ex.TEXT_PT,
                 ha="left", va="top", linespacing=1.3)
         ax.text(0.035, 0.94, f"scatter {scatter:.2f}", color=style.FG, fontsize=ex.TEXT_PT + 1,
@@ -453,7 +455,7 @@ def _tail():
                        xlabel="count in the window, background alone (candidates)",
                        ylabel="density (per candidate)",
                        zlabel=r"$z$ = (count − 40.8) ÷ 9.5",
-                       observed_label=f"counted: {c100['nw']}\n$z$ = {z:.1f}",
+                       observed_label=f"counted: {c100['nw']}, $z$ = {z:.1f}",
                        centre_label=rf"$\mu$ = {mu:.1f}, $\sigma$ = {sigma:.1f}",
                        inset=[0.735, 0.34, 0.245, 0.56], size=ex.WIDE)
     style.save(fig, "viz_p11_tail")
@@ -675,8 +677,8 @@ def _pt_quarters():
     ax.text(hi - 0.03, wa + 1.6 * err, f"world average: {wa:.2f} ± {err:.2f}", color=WORLD,
             fontsize=ex.TEXT_PT, ha="right", va="bottom")
     ax.plot([lo, hi], [mu_all, mu_all], color=style.FG2, lw=1.2, ls="--", zorder=2)
-    ax.text(lo + 0.03, mu_all - 0.03, f"all rows: {mu_all:.2f}", color=style.FG2,
-            fontsize=ex.TEXT_PT, ha="left", va="top")
+    ax.text(hi - 0.03, mu_all - 0.03, f"all rows: {mu_all:.2f}", color=style.FG2,
+            fontsize=ex.TEXT_PT, ha="right", va="top")
     for k in range(4):
         f = d.fit_peak(*d.hist(m[quarter == k]))
         mu, e = _same(f["p"][1], f"ptq{k + 1}.mu"), _same(f["e"][1], f"ptq{k + 1}.mu_err")
