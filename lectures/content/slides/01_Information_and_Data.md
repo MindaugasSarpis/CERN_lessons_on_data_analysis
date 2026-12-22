@@ -132,26 +132,20 @@ class: fill
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # Each Added Bit Doubles the Number of **Patterns**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="note-text">31 days: 5 bits, 32 patterns. 51 041 rows: 16 bits, 65 536 patterns.</div>
 
-| Bits | Patterns | As a product |
-|--|--|--|
-| 1 | 2 | 2 |
-| 2 | 4 | 2 × 2 |
-| 3 | 8 | 2 × 2 × 2 |
-| 4 | 16 | 2 × 2 × 2 × 2 |
-| 8 | 256 | eight twos multiplied |
-
-</div>
+<Doublings src="p01_bits" :start="3" class="fig-fill mt-sm" />
 
 <!--
-**Do:** let the room say the fourth row before it shows.
-**Say:** one more bit: every old pattern with the new bit off, and again with it on. Twice as many.
-(~1.5 min)
+**Do:** opening state: 3 bits, 2 × 2 × 2 = 8 patterns, too few for the 31 days of a month. **Ask:** four bits? Drag to 4: 16, too few. Drag to 5: 32, enough, 1 pattern unused.
+**Do:** press "51 041 rows", the rows of the file, and drag on; the room says when to stop. 15 bits: 32 768, too few. 16 bits: 65 536, enough, 14 495 unused. Reset: 3 bits.
+**Say:** one more bit: every old pattern with the new bit off, and again with it on. To give each thing its own pattern, keep doubling until the count is reached.
+(~3 min)
 -->
 
 ---
@@ -200,7 +194,7 @@ class: fill
 
 <!--
 **Say:** each place is worth twice the place to its right. Add the places whose bulb is on.
-**Say:** a file's size is counted in bytes: the Vilnius file has 6 119 696.
+**Say:** a file's size is counted in bytes: the Vilnius file has 6 119 696. The 16 bits that number its 51 041 rows are two bytes.
 (~2 min)
 -->
 
@@ -263,24 +257,6 @@ class: demo
 **Do:** three presses, each predicted by the room first: click the bulbs 64 and 1 for 65, the room's byte; press "16 bits": 65 536 patterns; press "32 bits": 4 294 967 296. Reset.
 **Say:** sixteen more doublings between the last two counts.
 (~3 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Bits That Number 31 Days, Then 51 041 **Rows**
-
-<img class="fig fig-fill" src="/figures/viz_p01_doublings_31.svg">
-
-<img v-click class="fig fig-fill" src="/figures/viz_p01_doublings_51041.svg">
-
-<!--
-**Say:** to give each of 31 days its own pattern, keep doubling until the count is reached: 2, 4, 8, 16, 32. 16 is too few, 32 is enough: five doublings, 5 bits.
-**Do:** click: the same for the 51 041 rows of the file: 32 768 is too few, 65 536 is enough. 16 bits, two bytes.
-**If asked:** 16 bits leave 14 495 patterns unused.
-(~2.5 min)
 -->
 
 ---
@@ -471,7 +447,7 @@ class: demo
 <TextBytes text="Vilnius" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state `Vilnius`: `56 69 6C 6E 69 75 73`. Type `Šiauliai`: `C5 A0 69 61 75 6C 69 61 69`. Switch to "read as Windows-1257": the first two bytes show `Å` and a no-break space. Switch back.
+**Do:** opening state `Vilnius`: `56 69 6C 6E 69 75 73`, 7 characters, 7 bytes. Press "Šiauliai": `C5 A0 69 61 75 6C 69 61 69`, 8 characters, 9 bytes, `Š` over two byte cells. Press "Windows-1257": the first two bytes show `Å` and a no-break space, 9 characters. Press "UTF-8". Reset.
 **Say:** the bytes did not change, the table did.
 (~3 min)
 -->
@@ -531,7 +507,7 @@ class: demo
 <!--
 **Say:** 123 characters and the line end, 124 bytes; the `TMAX` field `"  204"` is `22 20 20 32 30 34 22`.
 **Say:** a checksum is one number computed from all the bytes of a file. Here the bytes are added, the line end too: 5847, hex `16 D7`. Its last byte is kept: `D7`, which is 13 × 16 + 7 = 215.
-**Do:** change `204` to `205`: the sum is 5848, hex `16 D8`, and the checksum goes from 215 to 216. Reset.
+**Do:** press "204 → 205": the sum is 5848, hex `16 D8`, and the checksum goes from 215 to 216. Reset.
 **Say:** a file is bytes, plus a rule kept somewhere else. The rest of today is that rule.
 **If asked:** the last cell, `0A`, is the line end: a byte of the file like any other, so it is in the sum.
 (~3 min)
@@ -784,7 +760,7 @@ class: demo
 <TwoAnswers src="p01_july2025" class="fig-fill mt-sm" />
 
 <!--
-**Do:** switch "divide by 10" off: 247.2. On again; switch "divide by the days measured" off: the five empty days count as 0 and the line drops to 20.7. Both off: 207.4. Reset: 24.7 °C.
+**Do:** opening state 24.7 °C; the room says each number before the press. "then by 10": press "no": 247.2. Press "yes". Press "all 31 days": the five blank days stand at 0 and the line drops to 20.7 °C. Press "no": 207.4. Reset: 24.7 °C.
 **Say:** four numbers from one file, and nothing in the file says which is right.
 (~3 min)
 -->
@@ -858,30 +834,27 @@ hideInToc: true
 
 <!--
 **Say:** three places, separated by commas, each may be empty. A flag is found by its place between the commas, never by counting characters: `,,S` has 3 characters, `H,,S` has 4.
-**Say:** NOAA does not delete a doubtful value; it marks it and leaves the choice to the reader.
 **If asked:** `I` failed the internal consistency check, `D` the duplicate check, `N` the naught check, `X` the bounds check; `r` is the All-Russian institute's archive, `E` the European Climate Assessment, `S` the Global Summary of the Day; `H` on a mean says it is the average of hourly values. No maximum in this file has a measurement flag; 11 635 daily means have `H`.
-(~2.5 min)
+(~2 min)
 -->
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # Two Maxima That Failed the Bounds **Check**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="note-text">10 July 1904: <code>TMAX</code> <code> 1680</code>, flags <code>,X,E</code>: 168.0 °C. 27 August 1911: <code> 1980</code>, <code>,X,E</code>.</div>
 
-| Date | TMAX | Flags | As °C | TMIN that day |
-|--|--|--|--|--|
-| 10 July 1904 | ` 1680` | `,X,E` | 168.0 | 11.0 °C |
-| 27 August 1911 | ` 1980` | `,X,E` | 198.0 | 15.5 °C |
-
-</div>
+<TwoAnswers src="p01_flagged_months" flags class="fig-fill mt-sm" />
 
 <!--
-**Say:** the values stay in the file, with an X in the second place. A mean, a maximum or a plot that ignores the quality flag takes them in.
-**If asked:** what was meant is not known; the slide does not guess. The highest maximum without a flag is 35.4 °C, 13 July 1959.
-(~1.5 min)
+**Say:** NOAA does not delete a doubtful value; it marks it, with an X in the second place, and leaves the choice to the reader.
+**Do:** opening state July 1904, every value in: 23.9 °C from 31 days. **Ask:** a believable July? July 2025 gave 24.7. Press "left out": 19.1 °C from 30 days. Press "August 1911": 23.0 °C from 29 days. Press "left in": 28.8 °C from 30. Reset.
+**Say:** one day in 31 moved the mean from 19.1 to 23.9 °C, and 23.9 looks like a July: only the X catches it.
+**If asked:** 19.1 °C is ordinary for those years: with flagged values left out, the July means of 1900 to 1913 run from 18.5 °C (1902) to 24.3 °C (1901). The minima of the two days were 11.0 and 15.5 °C. What was meant is not known. The highest maximum without a flag is 35.4 °C, 13 July 1959.
+(~3 min)
 -->
 
 ---
@@ -1382,7 +1355,7 @@ class: demo
 <TwoAnswers src="p01_july2025" blanks class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state 17.0 °C: 23.5 °C. Move the slider to 28.2: 25.3 °C. Move it to 24.7: the mean is 24.7 °C, the mean of the 26 measured days.
+**Do:** opening state 17.0 °C: 6428 + 5 × 170 = 7278, 23.5 °C. Press the stop 28.2 under the slider: 7838, 25.3 °C. Press the stop 24.7: 7663, 24.7 °C, the mean of the 26 measured days. Reset.
 **Say:** whatever the five days were, inside the month's own range, the mean stays between 23.5 and 25.3 °C.
 **If asked:** the range is not even on both sides of 24.7 (1.2 below, 0.6 above), because 17.0 is further from 24.7 than 28.2 is.
 (~3 min)

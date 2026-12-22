@@ -19,6 +19,43 @@ a temp folder outside the repository, nothing committed); *verify* = from the
 the deck is built. In the tables of this brief "→" means "rounded for the
 slide"; on a slide the sign is ≈ (section 2).
 
+## 0. After the interactive pass (22 December 2026)
+
+The deck as built differs from the sections below in these points; the deck
+and its lecture page (`lectures/workbook/docs/lectures/lecture_1.md`) hold.
+
+- **Slide numbers.** Slide 9 is now a demo, `Doublings`, and takes over
+  slide 14 ("The Bits That Number 31 Days, Then 51 041 Rows"), which left
+  the deck. Every slide from 15 on is one lower than written here: the
+  Quick checks are 14, 18, 30, 37, 52; the demos 9, 13, 20, 22, 33, 36, 54;
+  the machine check 43–45 (it starts at minute 80.0, as before); the
+  answer 56; the recap 57. The main path has 58 slides and 114.5 min.
+- **The ladder "bits needed to number things"** is now: picture, words and
+  number on slide 9 (the demo: 3 bits, 8 patterns, too few for 31 days; 5
+  bits, 32, enough; the 51 041 rows: 16 bits, 65 536, 14 495 unused); check
+  on slide 14 (366 days: 9 bits). "16 bits, two bytes" is said on slide 11.
+- **`Doublings`** (`components/Doublings.vue`, data `p01_bits.json`): a
+  slider "bits" (1 to 16), buttons "31 days" and "51 041 rows", reset; a
+  strip of boxes, eight to a row, the last "too few" and the first
+  "enough" marked.
+- **`TwoAnswers`** has three views. Steps (slide 33): two rows of buttons
+  in place of the two switches, "divide by" (26 days measured, all 31
+  days) and "then by 10" (yes, no); instruction "Change a step and read
+  the mean." Blanks (slide 54): as in 3.4, with the stops 17.0, 24.7 and
+  28.2 under the slider. Flags (slide 36, new; data
+  `p01_flagged_months.json`): July 1904 and August 1911 with the
+  `X`-flagged maximum left in or left out: 23.9 and 19.1 °C; 28.8 and
+  23.0 °C. The table of the two rows that stood on that slide is its
+  caption now.
+- **`BitBulbs` and `TextBytes`** are as their header comments say, not as
+  3.2 and 3.3: the bulbs stay clickable with 16 and 32 bits; the names of
+  the ASCII codes come from `p01_ascii.json`; `TextBytes` offers the words
+  `Vilnius`, `Šiauliai`, `°C` and the change `204 → 205` as buttons, from
+  its data files.
+- **Static figures.** `viz_p01_doublings_31.svg` and
+  `viz_p01_doublings_51041.svg` are no longer on a slide; the files and
+  their code in `figures/src/p01_figures.py` are kept.
+
 ## 1. Header
 
 | | |
