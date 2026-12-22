@@ -787,7 +787,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Four Checks of the Machine's **Fit**
+# The Checks of the Machine's **Fit**
 
 <MachineCheck part="check"
   verify="run 3's range and shapes fitted a second way, on 1 MeV/c² bins: 21 282 candidates against 21 281"

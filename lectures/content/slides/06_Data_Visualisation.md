@@ -699,7 +699,7 @@ clicks: 1
 hideInToc: true
 ---
 
-# Three Checks on the Machine's **Histograms**
+# The Checks on the Machine's **Histograms**
 
 <MachineCheck part="check"
   verify="the range of the values kept, −27.0 to 35.4 °C; how many were kept"
@@ -715,7 +715,7 @@ hideInToc: true
 </MachineCheck>
 
 <!--
-**Say:** none of the three checks needs the machine's code: a printed range, one more column, one division. Chat 1 dropped only the two values flagged `X`, 168.0 and 198.0 °C; chat 3 made its own rules (a maximum below the day's minimum, a range of −40 to 40 °C) and kept 233 flagged values. Only chat 2 used the file's own flags.
+**Say:** none of the checks needs the machine's code: a printed range, one more column, one division. Chat 1 dropped only the two values flagged `X`, 168.0 and 198.0 °C; chat 3 made its own rules (a maximum below the day's minimum, a range of −40 to 40 °C) and kept 233 flagged values. Only chat 2 used the file's own flags.
 **If asked:** chat 3 also found 40 days of 1999 with a maximum of exactly 0 °C; 23 of them carry a flag. The full answers and code are on the lecture page.
 (~4 min)
 -->

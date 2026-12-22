@@ -282,7 +282,7 @@ that share one memory.
 
 By kind ([Course map of the checks](../checks.md)): verification, a
 stopwatch on one machine and the two sums compared; validation, whether
-the sum was the part to make faster: reading the file takes 93 to 95% of
+the sum was the part to make faster: reading the file takes 93 to 96% of
 the run, which all three chats said unasked.
 
 The question as a student types it: the loop pasted with the line that

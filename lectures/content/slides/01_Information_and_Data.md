@@ -1079,7 +1079,9 @@ hideInToc: true
 <div class="note-text mt-sm">A machine check: the number by hand, the machine's number, and the check that tells them apart.</div>
 
 <!--
-**Say:** two kinds of check. Verification sets the result against its specification: were the steps done as written? The days were counted, 26; the flag has its place, the second. Validation sets the specification against the question: is 24.7 °C possible for July afternoons in Vilnius, and is the mean of 26 measured days the mean maximum of the month? The fourth row is open: nobody has said how far five blank days can move it.
+**Say:** two kinds of check. Verification sets the result against its specification: were the steps done as written? The specification is ours, the rule of the file from two slides back, whether or not the machine was given it. The days were counted, 26; the flag has its place, the second.
+**Say:** validation sets the specification against the question: is the mean of 26 measured days the mean maximum of the month, and is 24.7 °C possible for July afternoons in Vilnius? The fourth row is open: nobody has said how far five blank days can move it.
+**If asked:** why is the range validation, if it catches tenths read as degrees? The range is in no file: it is what is known of July here. A check is named by what the number is compared with, not by the mistake it catches.
 **Say:** here the tool was right, and the checks are how we know. One chat read the quality flag from the first place, which is empty for every maximum of this file: a step done wrong that the number did not show.
 **Say:** asked as a specification, all three reported 26 days used, 5 left out, 0 flagged, the flag read at the second place.
 (~4 min)
@@ -1096,14 +1098,14 @@ hideInToc: true
 | Rule | In practice |
 |--|--|
 | use them | seminars and project |
-| say where | `AI_USE.md`, with its check |
+| say where | `AI_USE.md`: predicted, verified, validated |
 | you answer for it | any number, any line |
 | the method | the script, never chat |
 | keep out | personal data, grades, keys |
 
 </div>
 
-<div class="note-text mt-md"><code>AI_USE.md</code>: a file of the project; one entry per result, with its check.</div>
+<div class="note-text mt-md"><code>AI_USE.md</code>: a file of the project; one entry per result, the tool named first.</div>
 
 <!--
 **Say:** `AI_USE.md` is read for its checks, not for how little the tool was used. A result its author cannot explain does not count. Free tools are enough; a key or a password is never committed.

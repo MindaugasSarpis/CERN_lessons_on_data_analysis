@@ -126,8 +126,8 @@ The download comes first, so that it runs while the environment is made.
 
 7. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**). It is the log of what a chat tool did for you and how you
-   checked it, three lines per check: the prediction, the check, its
-   number.
+   checked it, one entry of four lines per result, which begin
+   `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
 8. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
    `Python: Select Interpreter`, pick the entry with `envs/analysis` in its
@@ -523,16 +523,26 @@ Work in pairs, with any tools, an LLM too: the LLM is the instrument being measu
       line.` Save the five replies as `reply1.txt` … `reply5.txt`.
     - Count each reply against the flags with `confusion_matrix`: the four
       counts, efficiency, false-alarm rate, purity.
-3. **Check the machine's work** (10 min). Each check goes into `AI_USE.md`
-   as three lines: the prediction, the check, its number.
-    - "Flag nothing" is right on 946 of 1064 days, 88.9%: what does an
-      accuracy say here?
-    - A second instrument of one line, `TMAX < TMIN or TMAX < TAVG`: its
-      four counts beside the LLM's.
-    - Every date in a reply exists in the file.
-    - The spread of the five efficiencies beside the ± of one of them,
-      √n ÷ N × √(1 − share), the rule of section 6. A wider spread is the
-      LLM's own draw.
+3. **Check the machine's work** (10 min).
+    - **Verify**, the result against its specification:
+        - Every date in a reply exists in the file.
+        - Did the tool run code on `days.csv`? Ask it to show the code.
+          With code, the dates come from a rule: read the rule. Without,
+          the model read the 1064 rows as tokens.
+        - The spread of the five efficiencies beside the ± of one of them,
+          √n ÷ N × √(1 − share), the rule of section 6. A wider spread is
+          the LLM's own draw.
+    - **Validate**, the specification against the question:
+        - "Flag nothing" is right on 946 of 1064 days, 88.9%: what does an
+          accuracy say here?
+        - A second instrument of one line, `TMAX < TMIN or TMAX < TAVG`:
+          its four counts beside the LLM's.
+
+    Each result goes into `AI_USE.md` with four lines: the tool, the
+    prediction, what was verified, what was validated, each check with its
+    number. A kind that was not checked is written "not checked", never
+    left out.
+
 4. **Hand in** (10 min). The script, `environment.yml`, one result line
    (the LLM's efficiency and false-alarm rate, each with its ± and the
    spread of five runs, the one-line rule's beside them), and the check
@@ -681,8 +691,9 @@ An LLM is measured like any classifier: with counts against a reference, more th
 The project's `AI_USE.md` has one entry for each number, figure or script that a chat tool had a part in.
 
 1. Go through the results in the project's `README.md`. For each one where
-   a chat tool wrote code or a number, the log has three lines: the
-   prediction, the check, its number. Write the ones that are missing. No
+   a chat tool wrote code or a number, the log has four lines: the
+   tool, the prediction, what was verified, what was validated. Write the
+   ones that are missing. No
    `AI_USE.md` in the project yet: begin it with one result.
 2. A result without a check gets one now, or stands in the log as "not
    checked".

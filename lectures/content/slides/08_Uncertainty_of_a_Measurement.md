@@ -1170,7 +1170,7 @@ hideInToc: true
 |--|--|--|
 | ± from the 100 runs | 7.9 km/s | 7.9 (8) |
 | the five block means | scatter 34.4 against 17.7; ± 15.4 | the same; ± 15.4 |
-| the blocks are | 20 runs in a row, drawn in 1977 | "5 experiments" |
+| the blocks are | 20 runs in a row, drawn in 1977 | “5 experiments” |
 | compared with | light in air: 299 700.5 to 299 734.5 | 299 792.458, in vacuum |
 | distance | 118 to 152 km/s: at least 14.9 or 7.7 standard errors | 60 km/s: 7.6 or about 4 |
 

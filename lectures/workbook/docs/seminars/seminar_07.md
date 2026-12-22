@@ -93,8 +93,8 @@ Today's library is pandas: tables of rows and named columns, read from a file in
     ```
 
 4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
-   and how you checked it, one entry of four lines per result: the tool,
-   the prediction, what was verified, what was validated.
+   and how you checked it, one entry of four lines per result, which
+   begin `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
 **Check:** `python -c "import pandas; print(pandas.__version__)"` prints a version (3.1.1 or later).
 

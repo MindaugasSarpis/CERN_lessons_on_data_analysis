@@ -98,8 +98,8 @@ Today's library is Matplotlib, which draws figures; `analysis` is the course's e
     ```
 
 4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
-   and how you checked it, one entry of four lines per result: the tool,
-   the prediction, what was verified, what was validated.
+   and how you checked it, one entry of four lines per result, which
+   begin `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
 **Check:** `(analysis)` at the start of the prompt, and a Matplotlib version printed (`3.11.2` or higher).
 

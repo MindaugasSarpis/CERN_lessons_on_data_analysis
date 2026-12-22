@@ -487,8 +487,8 @@ Work in pairs; any tools, an LLM too; the answer comes from the shell.
     - `rebuild.sh`, from the address to the answer, which it prints;
     - one result line, the two times and the number of hours without a
       line, on the board;
-    - `AI_USE.md` (a new file, in the form of Seminar 1) with the entry of
-      step 3.
+    - `AI_USE.md`, a new file, with the entry of step 3: four lines, which
+      begin `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
     No `environment.yml`: nothing is installed today.
 

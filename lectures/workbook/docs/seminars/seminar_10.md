@@ -109,8 +109,8 @@ An environment is a folder with its own Python and its own packages; `analysis` 
 
 6. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**). It is the log of what a chat tool did for you and how you
-   checked it, one entry of four lines per result: the tool, the
-   prediction, what was verified, what was validated.
+   checked it, one entry of four lines per result, which begin
+   `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
 7. Fetch the LHCb file from its record, once, and write its four columns
    to a CSV file with `get_data.py`: the pair's mass `M` in MeV/c², its
@@ -576,8 +576,9 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
    under it.
 3. **Check the machine's work** (8 min). `jpsi_llm.py` below is an analysis
    of this file: a chat tool wrote it on 22 December 2026, and three lines
-   were then changed by hand. It has five mistakes. For each: the check
-   that exposes it and its number. Checks to use:
+   were then changed by hand. It has five mistakes. Find as many as the time
+   allows, at least one by a check of each kind; for each, the check that
+   exposes it and its number. Checks to use:
     - **Verify**, the result against its specification:
       the yield against the rows in the window; a closure test with a
       planted yield.

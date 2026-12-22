@@ -161,8 +161,8 @@ Snakemake runs an analysis written as rules: each rule names its input files, it
 
 7. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**): the log of what a chat tool did for you and how you checked
-   it, one entry of four lines per result: the tool, the prediction, what
-   was verified, what was validated.
+   it, one entry of four lines per result, which begin `- Tool:`,
+   `- Predicted:`, `- Verified:`, `- Validated:`.
 
 **Check:** `(analysis)` at the start of the prompt, `9.27.2` and `14.1.2` printed (the last numbers may be higher), and `- bioconda` in `environment.yml`.
 

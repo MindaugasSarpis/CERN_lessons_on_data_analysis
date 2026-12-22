@@ -554,12 +554,17 @@ To git@github.com:smilte-example/temp-2024.git
 branch 'main' set up to track 'origin/main'.
 ```
 
+After the push, make an empty file `AI_USE.md` in `temp-2024`: the log of
+what a chat tool did for you and how you checked it, one entry of four
+lines per result, which begin `- Tool:`, `- Predicted:`, `- Verified:`,
+`- Validated:`. It is committed with the hand-in.
+
 1. **Predict** (2 min). Your partner will send you a pull request titled
    "Give the mean of 2024 in the README". Write down how many files and
    how many lines it should change, and the mean you expect, with one
    reason. Write it into `AI_USE.md`, after `Predicted:`.
 
-2. **Solve** (25 min).
+2. **Solve** (23 min).
     - As the author: on your partner's repository page, **Fork**; clone
       your fork; `git switch -c mean`. Commit 1: a script
       `scripts/mean_2024.py` that reads `data/raw/monthly.csv`, keeps the
@@ -579,7 +584,7 @@ branch 'main' set up to track 'origin/main'.
       its revert as nothing, and the history would not show that the raw
       file was ever touched.
 
-3. **Check the machine's work** (6 min).
+3. **Check the machine's work** (8 min).
     - **Verify**, the result against its specification:
         - The counts of **Files changed** beside your prediction.
         - `git log --oneline --full-history -- data/raw` after the merge:
@@ -598,7 +603,6 @@ branch 'main' set up to track 'origin/main'.
     prediction, what was verified, what was validated, each check with its
     number. A kind that was not checked is written "not checked", never
     left out.
-
 
 4. **Hand in** (2 min). The script, at its address in your pull request;
    `environment.yml`, committed in `temp-2024`; one result line (the mean

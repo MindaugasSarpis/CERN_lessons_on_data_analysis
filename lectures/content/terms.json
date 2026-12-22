@@ -165,7 +165,7 @@
   },
   {
    "term": "validation",
-   "meaning": "A check of a specification against the question: the rows, the definition, the reference and the model suit this use.",
+   "meaning": "A check of a specification against the question: the rows, the definition and what the result is compared with suit this use.",
    "week": 1,
    "note": "Not the validation set of machine learning, and not the check named Validity in the week on describing data."
   },

@@ -975,7 +975,7 @@ hideInToc: true
 
 <MachineCheck part="check"
   verify="2 998 976 bytes, added up again from their parts"
-  validate="a list, 32.7 bytes a mass, or an array, 8">
+  validate="list or array: 32.7 bytes a mass, or 8">
 
 <FormulaSteps steps="
   \text{addresses} = 91\,583 \times 8 = 732\,664 \; \text{bytes}

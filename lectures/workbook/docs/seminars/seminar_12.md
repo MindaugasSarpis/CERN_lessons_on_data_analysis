@@ -85,8 +85,8 @@ Today's library is Python's standard library (`time`, `bisect`, `statistics`, `c
     ```
 
 4. Make an empty file `AI_USE.md`: the log of what a chat tool did for you
-   and how you checked it, one entry of four lines per result: the tool,
-   the prediction, what was verified, what was validated.
+   and how you checked it, one entry of four lines per result, which
+   begin `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
 5. The last step of today runs in your project's own environment. If
    `conda env list` does not show `project` ([Seminar 11, section
@@ -523,9 +523,9 @@ def distance_km(lat1, lon1, lat2, lon2):
     0.034 s for 100 000 distances: 2957745 a second
     ```
 
-2. **Solve** (20 min). The nearest pair, with the count of distances
+2. **Solve** (18 min). The nearest pair, with the count of distances
    printed beside the answer. All pairs first.
-3. **Check the machine's work** (5 min).
+3. **Check the machine's work** (7 min).
     - **Verify**, the result against its specification:
         - The count of distances against the prediction.
         - The same code on Lithuania's 77 rows (`LT`; this file uses ISO

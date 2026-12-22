@@ -149,8 +149,8 @@ An environment is a folder with its own Python and its own packages; `analysis` 
 
 6. Make an empty file `AI_USE.md` in the Explorer (right-click > **New
    File...**). It is the log of what a chat tool did for you and how you
-   checked it, one entry of four lines per result: the tool, the
-   prediction, what was verified, what was validated.
+   checked it, one entry of four lines per result, which begin
+   `- Tool:`, `- Predicted:`, `- Verified:`, `- Validated:`.
 
 7. Tell VS Code which Python to use: `Ctrl+Shift+P` (macOS `Cmd+Shift+P`),
    `Python: Select Interpreter`, pick the entry with `envs/analysis` in its

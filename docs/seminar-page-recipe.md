@@ -293,7 +293,7 @@ The idea in one sentence.
     - Tool: a chat assistant that runs Python, the file attached, 21 December 2026.
     - Predicted: 20 to 30 °C; the five blank days left out.
     - Verified: the days used, 26 of 31; the quality flags at the second place, 0 of 26. Answer 24.7 °C.
-    - Validated: 24.7 °C lies in the predicted range; 5 of 31 days were not measured, not checked further.
+    - Validated: 24.7 °C lies in the predicted range; the 5 days not measured can move the mean to 23.5 or 25.3 °C.
     ```
 
 - Parts are `##`, sections are `###`, a `---` rule separates them. Keep

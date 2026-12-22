@@ -315,9 +315,11 @@ to 35 °C), and 26 measured days standing for a month of 31, which slides
 confirmation "that specified requirements have been fulfilled" and "that
 the requirements for a specific intended use or application have been
 fulfilled" (quoted from NIST's glossary,
-<https://csrc.nist.gov/glossary/term/verification>); P. J. Roache as
-"solving the equations right" and "solving the right equations" (AIAA
-Journal 36, 1998, 696–702, <https://doi.org/10.2514/2.457>). The chat
+<https://csrc.nist.gov/glossary/term/verification> and
+<https://csrc.nist.gov/glossary/term/validation>); P. J. Roache, following
+Boehm and Blottner, as "solving the equations right" and "solving the right
+equations" (AIAA Journal 36, 1998, 696–702,
+<https://doi.org/10.2514/2.457>). The chat
 that read the flag at the first place failed a verification that its
 number did not show. Every lecture's check by kind:
 [Course map of the checks](../checks.md).
@@ -356,9 +358,10 @@ applies, and it found one error: run 3 read the quality flag from the
 first place. For `TMAX` in this file the first place is empty on every
 row, so the wrong rule gave the right "no flags"; on `TAVG`, whose first
 place holds `H` on 11 635 rows, the same code would have called all those means
-flagged. The three checks of slide 44 need no code: a
-plausible range (15 to 35 °C; the record's highest unflagged maximum is
-35.4 °C), the days used (26 of 31), the flags at their place (0 of 26).
+flagged. Three of the checks of slide 44 need no code: the
+days used (26 of 31), the flags at their place (0 of 26), a plausible range
+(15 to 35 °C; the record's highest unflagged maximum is 35.4 °C). The
+fourth, 26 days for a month of 31, is the arithmetic of slides 51–52.
 
 ??? note "Run 1, as asked: the answer and the code"
     The mean maximum temperature in July 2025 at the Vilnius station

@@ -490,7 +490,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| validation | A check of a specification against the question: the rows, the definition, the reference and the model suit this use. | [Week 1, slide 44](lectures/lecture_1.md) |
+| validation | A check of a specification against the question: the rows, the definition and what the result is compared with suit this use. | [Week 1, slide 44](lectures/lecture_1.md) |
 | value | One piece of data in a program: 315.71, "Vilnius", True. | [Week 4, slide 12](lectures/lecture_4.md) |
 | variable | What one field of every row records, with its name and its unit. | [Week 1, slide 37](lectures/lecture_1.md); also Lecture 5 (2026), slide 7 |
 | variance | The squared deviations added and divided by N − 1. | [Week 7, slide 21](lectures/lecture_7.md); also Lecture 8 (2026), slide 19 |

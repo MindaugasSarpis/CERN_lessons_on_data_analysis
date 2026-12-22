@@ -994,7 +994,7 @@ hideInToc: true
 
 <!--
 **Say:** count the rows first; then the months in each group; then one year by hand, from twelve numbers of the file.
-**Ask:** which of the three checks fails? The months per group: 22 and 83, not 120.
+**Ask:** which of the checks fails? The months per group: 22 and 83, not 120.
 **Say:** chat 2 also printed the hand numbers, 8.64 and 26.34, as a side check; it led with the fitted lines.
 (~3 min)
 -->

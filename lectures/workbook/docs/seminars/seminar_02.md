@@ -358,8 +358,10 @@ included):
 
 4. **Hand in.** In `README.md` of the folder: a table "predicted |
    measured" for the four numbers and one result line: the largest miss
-   and its reason. In `AI_USE.md`, the file begun in Seminar 1, the entry
-   of step 3. No script and no `environment.yml` this week.
+   and its reason. In `AI_USE.md`, a new file in today's folder, the entry of
+   step 3: four lines, which begin `- Tool:`, `- Predicted:`,
+   `- Verified:`, `- Validated:`. No script and no `environment.yml` this
+   week.
 
 ??? tip "Hint 1"
     Open the file in VS Code and go to its last lines (`Ctrl+End`, macOS
