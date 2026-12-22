@@ -61,5 +61,55 @@
   "results/trends.txt": 8,
   "results/two_teams.svg": 9
  },
+ "layout": {
+  "data/raw/gistemp.csv": [
+   0,
+   0
+  ],
+  "data/raw/hadcrut5.csv": [
+   1,
+   0
+  ],
+  "scripts/yearly_gistemp.py": [
+   0,
+   1
+  ],
+  "scripts/yearly_hadcrut.py": [
+   1,
+   1
+  ],
+  "results/gistemp.csv": [
+   0,
+   2
+  ],
+  "results/hadcrut5.csv": [
+   1,
+   2
+  ],
+  "scripts/baseline.py": [
+   0.5,
+   3
+  ],
+  "results/anomalies.csv": [
+   0.5,
+   4
+  ],
+  "scripts/trend.py": [
+   0,
+   5
+  ],
+  "scripts/plot.py": [
+   1,
+   5
+  ],
+  "results/trends.txt": [
+   0,
+   6
+  ],
+  "results/two_teams.svg": [
+   1,
+   6
+  ]
+ },
  "note": "the chain of the brief, section 2; opening save times of section 4"
 }

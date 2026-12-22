@@ -12,14 +12,17 @@ only. Writes, in lectures/content/data2027/:
 
     p12.json             every number: name -> value, unit, how (and the
                          published numbers with their source and quoted line)
-    p12_two_teams.json   TwoTeams: yearly values 1880-2025 and HadCRUT5's limits
+    p12_two_teams.json   TwoTeams: yearly values 1880-2025, HadCRUT5's limits, and
+                         the line through the yearly differences from four start years
     p12_tests.json       KnownAnswerTests: the four test series, the 56 GISTEMP
                          values, the table of the three planted mistakes
     p12_releases.json    VersionOnDate: conda-forge release dates
     p12_chain.json       StaleChain: the chain of the lecture as props
     p12_stations.json    the seminar: seven GHCN-Daily stations, fits and table
 
-Running it twice gives the same bytes (no clock, no randomness).
+Running it twice gives the same bytes: no clock, and every random draw has a
+seed. The two runs without a seed on the seed slide cannot be repeated; they
+are recorded in SEED_RUNS as they were printed.
 
 The data:
   GISTEMP v4 GLB.Ts+dSST.csv (NASA GISS). data.giss.nasa.gov refused every
@@ -36,10 +39,12 @@ The data:
 
 import csv
 import hashlib
+import importlib.util
 import io
 import json
 import math
 import os
+import random
 import sys
 import urllib.request
 from collections import defaultdict
@@ -336,6 +341,10 @@ def lecture(table, jd, months, had, annual, mlo, mhi):
             "mean of |GISTEMP - HadCRUT5| over 146 years")
         put(f"years_within_005_{tag}", sum(abs(v) <= 0.05 for v in d.values()), "years of 146",
             "years with |GISTEMP - HadCRUT5| <= 0.05 °C")
+        put(f"years_gistemp_above_{tag}", sum(v > 0 for v in d.values()), "years of 146",
+            "years with GISTEMP above HadCRUT5; below in "
+            + ", ".join(str(y) for y in years if d[y] <= 0) if tag == "own" else
+            "years with GISTEMP above HadCRUT5")
         ymax = max(years, key=lambda y: abs(d[y]))
         put(f"largest_diff_{tag}", {"year": ymax, "value": d[ymax]}, "°C",
             "the year of the largest |GISTEMP - HadCRUT5|, and the difference")
@@ -381,6 +390,8 @@ def lecture(table, jd, months, had, annual, mlo, mhi):
         "line fitted to HadCRUT5 - GISTEMP per year, 1970-2025")
     put("trend_of_yearly_difference_se", 10 * fd["se"], "°C per decade", "its standard error")
     put("trend_of_yearly_difference_scatter", fd["scatter"], "°C", "scatter of the difference about its line")
+    lines = difference_part(years, G, H, fits, fd)
+    seed_part(ty, [G[y] for y in ty])
 
     # first and last year only (For the Curious 3)
     for name, series in (("gistemp", G), ("hadcrut", H)):
@@ -480,13 +491,166 @@ def lecture(table, jd, months, had, annual, mlo, mhi):
     # derived tables for the demos
     two = {"source": "GISTEMP v4 GLB.Ts+dSST.csv (J-D) and HadCRUT.5.2.0.0 global monthly "
                      "(yearly mean of 12 months); limits from the HadCRUT.5.2.0.0 annual file",
+           "series": {"gistemp": {"name": "GISTEMP", "own_period": [1951, 1980]},
+                      "hadcrut5": {"name": "HadCRUT5", "own_period": [1961, 1990]}},
+           "reference_period": [ref[0], ref[-1]],
            "reference_means": {"gistemp": g_off, "hadcrut5": h_off},
+           "trend_period": [ty[0], ty[-1]],
+           "near": 0.05,
+           "difference": "HadCRUT5 minus GISTEMP; the line is fitted to it, and its slope and ± "
+                         "(°C per decade) are the same on either baseline",
+           "difference_lines": lines,
            "columns": ["year", "gistemp_own", "hadcrut5_own", "hadcrut5_lower", "hadcrut5_upper"],
            "rows": [[y, jd[y], round(had[y], 7), annual[y][1], annual[y][2]] for y in years]}
+    words = {"T1 line 0.02 per year": "a line: 0.02 °C more each year",
+             "T2 constant 0.5": "0.5 °C in every year",
+             "T3 line + 0.10": "the line, 0.10 °C higher",
+             "T4 line, 2000 missing": "the line without the year 2000"}
+    assert list(words) == list(tests)
+    # the same four lines of words, checked against the series they describe
+    assert tests["T1 line 0.02 per year"][1][1] - tests["T1 line 0.02 per year"][1][0] == 0.02
+    assert set(tests["T2 constant 0.5"][1]) == {0.5}
+    assert abs(tests["T3 line + 0.10"][1][0] - tests["T1 line 0.02 per year"][1][0] - 0.10) < 1e-12
+    assert set(ty) - set(tests["T4 line, 2000 missing"][0]) == {2000}
+    ids = {"no mistake": "none", "per year, not per decade": "per_year",
+           "no constant term": "no_constant", "position used as the year": "position",
+           "first and last year only (For the Curious)": "first_last"}
+    for row in rows:
+        row["id"] = ids[row["method"]]
     tst = {"years": ty, "tolerance": 1e-9,
-           "tests": {t: {"years": xs, "values": ys, "expected": e} for t, (xs, ys, e) in tests.items()},
-           "gistemp_1961_1990": gvals, "table": rows}
+           "tests": {t: {"years": xs, "values": ys, "expected": e, "words": words[t]}
+                     for t, (xs, ys, e) in tests.items()},
+           "gistemp_1961_1990": gvals, "gistemp_period": [ty[0], ty[-1]], "table": rows}
     return two, tst, G, H
+
+
+# ---------------------------------------------------------------- the ± of a difference, the seed
+
+STARTS = (1970, 1980, 1990, 2000)   # the first year of the line through the differences
+
+
+def neighbours(miss):
+    """r between a year's miss and the next year's."""
+    return pearson(miss[:-1], miss[1:])
+
+
+def widen(r1):
+    """The factor on a ± when neighbours are alike: sqrt((1 + r) / (1 - r))."""
+    return math.sqrt((1 + r1) / (1 - r1))
+
+
+def difference_part(years, G, H, fits, fd):
+    """The ± of HadCRUT5's trend minus GISTEMP's, three ways, and the line
+    through the yearly differences from four start years."""
+    dtr = NUM["trend_difference"]["value"]
+    sg, sh = 10 * fits["gistemp"]["se"], 10 * fits["hadcrut"]["se"]
+    ind = math.sqrt(sg ** 2 + sh ** 2)
+    put("trend_difference_se_independent", ind, "°C per decade",
+        "sqrt(trend_gistemp_se^2 + trend_hadcrut_se^2): the rule for two independent numbers")
+    put("trend_difference_ratio_independent", dtr / ind, "", "trend_difference / that")
+    se = 10 * fd["se"]
+    put("trend_difference_ratio_paired", dtr / se, "",
+        "trend_difference / trend_of_yearly_difference_se")
+    paired = sg * fd["scatter"] / fits["gistemp"]["scatter"]
+    assert abs(paired - se) < 1e-12, "the same years: the ± goes as the scatter"
+    put("trend_difference_se_from_scatter", paired, "°C per decade",
+        "trend_gistemp_se x (scatter of the differences / scatter of GISTEMP): the same 56 years")
+    r_two = pearson(fits["gistemp"]["miss"], fits["hadcrut"]["miss"])
+    put("misses_correlation", r_two, "", "r of the two series' misses, year by year, 1970-2025")
+    assert abs(math.sqrt(sg ** 2 + sh ** 2 - 2 * r_two * sg * sh) - se) < 1e-12
+    ty = list(range(1970, 2026))
+    put("misses_2024", {n: fits[n]["miss"][ty.index(2024)] for n in ("gistemp", "hadcrut")}, "°C",
+        "2024 minus each series' line")
+    root = math.sqrt(sum((y - sum(ty) / len(ty)) ** 2 for y in ty))
+    assert abs(10 * fits["gistemp"]["scatter"] / root - sg) < 1e-12
+    put("trend_years_root", root, "years",
+        "sqrt(sum (x - xbar)^2) over the years 1970-2025: the same for every line through them")
+
+    # neighbouring years alike
+    r1 = neighbours(fd["miss"])
+    r2 = pearson(fd["miss"][:-2], fd["miss"][2:])
+    put("difference_neighbours_r", r1, "", "r of a year's miss of the difference and the next year's")
+    put("difference_two_apart_r", r2, "", "the same two years apart")
+    put("difference_neighbours_factor", (1 + r1) / (1 - r1), "", "(1 + r) / (1 - r)")
+    put("difference_neighbours_series", 1 + 2 * sum(round(r1, 2) ** k for k in range(1, 200)), "",
+        "1 + 2 (r + r^2 + r^3 + ...) with r = 0.51")
+    put("difference_neighbours_years", len(ty) * (1 - r1) / (1 + r1), "years",
+        "56 / that factor: independent years with the same ±")
+    put("trend_difference_se_neighbours", se * widen(r1), "°C per decade", "± x sqrt(factor)")
+    put("trend_difference_ratio_neighbours", dtr / (se * widen(r1)), "", "trend_difference / that")
+    # the check: 4000 simulated sets of 56 misses, each year r x the year before + a new draw
+    rng = random.Random(2027)
+    slopes, ses = [], []
+    for _ in range(4000):
+        m, row = rng.gauss(0, 1), []
+        for _ in ty:
+            row.append(m)
+            m = r1 * m + math.sqrt(1 - r1 ** 2) * rng.gauss(0, 1)
+        f = fit(ty, row)
+        slopes.append(f["slope"])
+        ses.append(f["se"] ** 2)
+    spread = math.sqrt(sum(b * b for b in slopes) / len(slopes))   # the true slope is 0
+    put("neighbours_simulated_factor", spread / math.sqrt(sum(ses) / len(ses)), "",
+        "4000 simulated series of 56 years with r between neighbours and no trend (seed 2027): "
+        "scatter of the fitted slopes / the ± that takes the years as independent; compare sqrt(factor)")
+
+    out = []
+    for start in STARTS:
+        ys = [y for y in years if y >= start]
+        d, g = fit(ys, [H[y] - G[y] for y in ys]), fit(ys, [G[y] for y in ys])
+        h = fit(ys, [H[y] for y in ys])
+        r1 = neighbours(d["miss"])
+        out.append({"from": start, "to": ys[-1], "years": len(ys), "slope": 10 * d["slope"],
+                    "se": 10 * d["se"], "ratio": d["slope"] / d["se"], "scatter": d["scatter"],
+                    "neighbours_r": r1, "se_neighbours": 10 * d["se"] * widen(r1),
+                    "line_1961_1990": {"at_from": d["ybar"] + d["slope"] * (start - d["xbar"]),
+                                       "at_to": d["ybar"] + d["slope"] * (ys[-1] - d["xbar"])},
+                    "gistemp": [10 * g["slope"], 10 * g["se"]],
+                    "hadcrut5": [10 * h["slope"], 10 * h["se"]],
+                    "percent_of_gistemp": 100 * d["slope"] / g["slope"]})
+    put("trend_difference_by_start", {str(o["from"]): {k: o[k] for k in (
+        "years", "slope", "se", "ratio", "neighbours_r", "se_neighbours", "gistemp",
+        "percent_of_gistemp")} for o in out}, "°C per decade",
+        "line fitted to HadCRUT5 - GISTEMP from each start year to 2025; ± from the scatter about it")
+    return out
+
+
+# figures/data/p12/trend_resampled.py, run in the lecture's folder with Python 3.14.11 on
+# 22 Dec 2026, twice without a seed: what it printed and the checksum of the file it wrote
+SEED_RUNS = [
+    {"seed": None, "first": [1982, 1988, 2019, 2020, 1977], "error": "0.010280", "sha256_16": "76963e03f00bd845"},
+    {"seed": None, "first": [2005, 1999, 2014, 1987, 1982], "error": "0.009730", "sha256_16": "92a415d3e466eae8"},
+]
+
+
+def seed_part(ty, values):
+    """The ± of GISTEMP's trend from 1000 draws of its years, with and without
+    a seed, and a small rule that makes "random" numbers by hand."""
+    path = REPO / "figures" / "data" / "p12" / "trend_resampled.py"
+    spec = importlib.util.spec_from_file_location("trend_resampled", path)
+    step = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(step)
+    runs = list(SEED_RUNS)
+    for seed in (2027, 2027, 1):
+        error, first = step.resampled(ty, values, seed)
+        line = f"± {error:.6f} °C per decade from {step.DRAWS} draws\n"
+        runs.append({"seed": seed, "first": first, "error": f"{error:.6f}",
+                     "sha256_16": hashlib.sha256(line.encode("utf-8")).hexdigest()[:16]})
+    assert runs[2] == runs[3] and len({q["sha256_16"] for q in runs}) == 4
+    put("seed_runs", runs, "°C per decade",
+        "figures/data/p12/trend_resampled.py: 1000 draws of the 56 years, each put back; ± = the "
+        "scatter of the 1000 slopes; seed null = no seed (recorded 22 Dec 2026, not repeatable)")
+    # next = (5 x + 3) mod 16, from the seed 7
+    x, chain = 7, []
+    for _ in range(16):
+        nxt = (5 * x + 3) % 16
+        chain.append({"from": x, "times5plus3": 5 * x + 3, "next": nxt,
+                      "scaled": nxt / 16 * 56, "year": 1970 + int(nxt / 16 * 56)})
+        x = nxt
+    assert x == 7 and len({c["next"] for c in chain}) == 16
+    put("seed_rule", chain, "", "next = remainder of (5 x previous + 3) / 16, seed 7; scaled = "
+        "next / 16 x 56; the year = 1970 + the whole part of scaled; all 16 numbers come before "
+        "7 returns")
 
 
 # ---------------------------------------------------------------- conda
@@ -606,6 +770,32 @@ def seminar_part():
         ys = [y for y in range(1961, 2025) if y in yearly[a] and y in yearly[b]]
         corr[f"{a}-{b}"] = r(pearson([yearly[a][y] for y in ys], [yearly[b][y] for y in ys]), 2)
     put("seminar_correlations_1961_2024", corr, "", "Pearson r of the yearly means, years in both")
+    # section 4's question, Warsaw against Vilnius over the same 34 years: the two slopes as
+    # if independent, and the line through the difference of each year (the lecture's rule)
+    a, b = "Warsaw", "Vilnius"
+    ys = list(range(1991, 2025))
+    assert all(y in yearly[a] and y in yearly[b] for y in ys)
+    fa, fb = (fit(ys, [yearly[c][y] for y in ys]) for c in (a, b))
+    fd = fit(ys, [yearly[a][y] - yearly[b][y] for y in ys])
+    ra, rb = out["fits"][a]["1991-2024"], out["fits"][b]["1991-2024"]
+    ind = math.sqrt(ra["error"] ** 2 + rb["error"] ** 2)
+    r_two, r1 = pearson(fa["miss"], fb["miss"]), neighbours(fd["miss"])
+    sa, sb = 10 * fa["se"], 10 * fb["se"]
+    assert abs(math.sqrt(sa ** 2 + sb ** 2 - 2 * r_two * sa * sb) - 10 * fd["se"]) < 1e-12
+    out["same_years"] = {f"{a}-{b}": {
+        "years": len(ys),
+        "independent": {"difference": r(ra["slope"] - rb["slope"], 2), "error": r(ind, 2),
+                        "ratio": r(r(ra["slope"] - rb["slope"], 2) / r(ind, 2), 1)},
+        "misses_r": r(r_two, 2),
+        "difference_each_year": {"slope": r(10 * fd["slope"], 2), "error": r(10 * fd["se"], 2),
+                                 "ratio": r(fd["slope"] / fd["se"], 1),
+                                 "scatter": r(fd["scatter"], 2)},
+        "neighbours": {"r": r(r1, 2), "error": r(10 * fd["se"] * widen(r1), 2),
+                       "ratio": r(fd["slope"] / (fd["se"] * widen(r1)), 1)}}}
+    put("seminar_warsaw_minus_vilnius", out["same_years"][f"{a}-{b}"], "°C per decade",
+        "1991-2024, the same 34 years. independent: the two rounded slopes and sqrt(e1^2 + e2^2); "
+        "misses_r: r of the two stations' misses from their lines; difference_each_year: the line "
+        "through Warsaw - Vilnius per year; neighbours: its ± x sqrt((1 + r) / (1 - r))")
     put("seminar_test_known_answer", repr(trend(list(range(1991, 2025)),
                                                 [0.02 * (y - 1991) for y in range(1991, 2025)])),
         "°C per decade", "the fit on a series rising 0.20 °C per decade, 1991-2024")
@@ -670,6 +860,13 @@ PUBLISHED = {
         "source": "https://docs.python.org/3/whatsnew/3.12.html",
         "quote": "sum() now uses Neumaier summation to improve accuracy and commutativity when summing "
                  "floats or mixed ints and floats."},
+    "python_random": {
+        "value": "Mersenne Twister, period 2^19937 - 1; the same seed, the same sequence",
+        "source": "https://docs.python.org/3/library/random.html",
+        "quote": "Python uses the Mersenne Twister as the core generator. It produces 53-bit "
+                 "precision floats and has a period of 2**19937-1. ... By reusing a seed value, the "
+                 "same sequence should be reproducible from run to run as long as multiple threads "
+                 "are not running."},
     "pyodide_python": {
         "value": "Pyodide 0.26.x runs Python 3.12.1", "source": "https://pyodide.org/en/stable/project/changelog.html",
         "quote": "Version 0.26.0 # May 27, 2024 ... Upgraded Python to v3.12.1"},
@@ -775,7 +972,16 @@ def main():
         "start": {"scripts": 1, "data/raw/gistemp.csv": 5, "data/raw/hadcrut5.csv": 5,
                   "results/gistemp.csv": 6, "results/hadcrut5.csv": 6, "results/anomalies.csv": 7,
                   "results/trends.txt": 8, "results/two_teams.svg": 9},
+        # StaleChain: two columns (0 left, 1 right, 0.5 between them), rows from the top
+        "layout": {"data/raw/gistemp.csv": [0, 0], "data/raw/hadcrut5.csv": [1, 0],
+                   "scripts/yearly_gistemp.py": [0, 1], "scripts/yearly_hadcrut.py": [1, 1],
+                   "results/gistemp.csv": [0, 2], "results/hadcrut5.csv": [1, 2],
+                   "scripts/baseline.py": [0.5, 3], "results/anomalies.csv": [0.5, 4],
+                   "scripts/trend.py": [0, 5], "scripts/plot.py": [1, 5],
+                   "results/trends.txt": [0, 6], "results/two_teams.svg": [1, 6]},
         "note": "the chain of the brief, section 2; opening save times of section 4"}
+    assert sorted(chain["layout"]) == sorted(chain["files"] + [s["script"] for s in chain["steps"]])
+    assert len({tuple(v) for v in chain["layout"].values()}) == len(chain["layout"])
     # trends.txt as the chain would write it
     n = NUM
     trends_txt = (
@@ -792,7 +998,8 @@ def main():
             "downloaded": "2026-12-17", "python": "3.12 or later (sum with Neumaier summation)",
             "note": "values are full floats; the slides round them (see docs/research/2027/P12-numbers.md)"}
     write_json(OUT / "p12.json", {"meta": meta, "datasets": DATASETS, "numbers": NUM,
-                                  "published": {k: dict(v, opened="2026-12-17") for k, v in PUBLISHED.items()}})
+                                  "published": {k: dict(v, opened="2026-12-22" if k == "python_random" else "2026-12-17")
+                                                for k, v in PUBLISHED.items()}})
     write_json(OUT / "p12_two_teams.json", two)
     write_json(OUT / "p12_tests.json", tst)
     write_json(OUT / "p12_releases.json", rel)

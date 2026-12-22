@@ -531,11 +531,12 @@
   "name": "GISTEMP v4, global land-ocean temperature anomaly",
   "common": {
    "maker": "NASA Goddard Institute for Space Studies",
-   "address": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+   "address": "https://data.giss.nasa.gov/gistemp/",
+   "address_file": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
    "address_short": "data.giss.nasa.gov/…/GLB.Ts+dSST.csv",
-   "licence": "a US government work, free to use with the citation",
-   "size": "149 lines: one title line, the header, 147 rows 1880–2026; 12 890 bytes; 19 columns",
-   "mark": "`***` in 4 cells: `Dec` and `J-D` of 2026; `D-N` and `DJF` of 1880 (no December 1879)",
+   "licence": "no licence stated; asks to be cited",
+   "size": "147 rows, 1880–2026; 19 columns; 12 890 bytes",
+   "mark": "`***` in 4 cells: `Dec`, `J-D` of 2026; `D-N`, `DJF` of 1880",
    "checked": "2026-12-17",
    "sha256": "013cf13e48b738c7a15e702c780d85bcc35bb16903e3ad98e88c74850d739b6a",
    "cite_as": "GISTEMP Team, GISS Surface Temperature Analysis (GISTEMP), version 4, with the access date; Lenssen et al.",
@@ -546,10 +547,10 @@
   "decks": {
    "p12": {
     "what": "global mean surface temperature anomaly, °C, per month and per year",
-    "columns_used": "`Year`, `J-D` (January–December mean); 146 years 1880–2025 (2026 dropped, `***`)",
-    "row_verbatim": "2024,1.25,1.43,1.39,1.32,1.16,1.23,1.20,1.30,1.21,1.34,1.29,1.26,1.28,1.29,1.35,1.29,1.24,1.28",
+    "columns_used": "`Year`, `J-D`: the mean of January to December",
+    "row_verbatim": "2024,1.25,1.43, … ,1.29,1.26,1.28, …",
     "notes": "One card with two columns (GISTEMP and HadCRUT5). 'Anomaly' defined in one line on the data-set slide. The slide shows the short address; the full one is on the lecture page. The data-set slide is checked for overflow at CI font heights (the slide with the most text).",
-    "row_reading": "2024: January 1.25 °C above the 1951–1980 mean; the year 1.28 °C",
+    "row_reading": "2024: January 1.25, December 1.26, the year 1.28 °C",
     "use": "card"
    }
   }
@@ -579,12 +580,13 @@
  "hadcrut5-monthly": {
   "name": "HadCRUT5 5.2.0.0, global monthly summary series",
   "common": {
-   "maker": "Met Office Hadley Centre and the Climatic Research Unit, University of East Anglia",
-   "address": "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv",
+   "maker": "Met Office and the University of East Anglia",
+   "address": "https://www.metoffice.gov.uk/hadobs/hadcrut5/",
+   "address_file": "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv",
    "address_short": "metoffice.gov.uk/…/HadCRUT.5.2.0.0…monthly.csv",
    "licence": "Open Government Licence v3",
-   "size": "2122 lines: the header and 2121 months, January 1850 to September 2026; 89 673 bytes; 4 columns",
-   "mark": "no mark: 2026 has nine rows; its annual file gives 2026 a value, 1.13 °C, from those nine months",
+   "size": "2121 months, 1850-01 to 2026-09; 89 673 bytes",
+   "mark": "no mark: 2026 has nine rows",
    "checked": "2026-12-17",
    "sha256": "0374543a368f896c2d9da3ef03630aba1f3b7126fbe6d98f164128456e4ab922",
    "cite_as": "Morice et al. (2021), J. Geophys. Res. Atmos.",
@@ -595,9 +597,9 @@
   "decks": {
    "p12": {
     "what": "the same quantity, per month, with a 95% interval",
-    "columns_used": "`Time`, `Anomaly (deg C)`; the chain makes yearly means and keeps a year only with 12 months (176 years 1850–2025)",
+    "columns_used": "`Time`, `Anomaly (deg C)`, two limits",
     "row_verbatim": "2024-12,1.1313747,1.0743006,1.1884487",
-    "row_reading": "December 2024: 1.13 °C above the 1961–1990 mean, 95% between 1.07 and 1.19 °C",
+    "row_reading": "December 2024: 1.13 °C, 95% between 1.07 and 1.19",
     "use": "card"
    }
   }
