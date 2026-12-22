@@ -827,6 +827,16 @@
    "week": 8
   },
   {
+   "term": "at random",
+   "meaning": "Drawn so that every row has the same chance.",
+   "week": 8
+  },
+  {
+   "term": "product rule",
+   "meaning": "P(A and B) = P(A | B) × P(B); for independent events P(A) × P(B).",
+   "week": 8
+  },
+  {
    "term": "independent events",
    "meaning": "B says nothing about A: P(A | B) = P(A).",
    "week": 8

@@ -7,10 +7,11 @@ measured in 2007–2009. Their flipper lengths have two peaks and a mean of
 200.9 mm between them. The lecture first checks the table with five rules,
 each with a count; then builds the mean, the variance and the standard
 deviation by hand on four bill lengths and on all 342; then counts
-probabilities as shares of rows, conditional ones in a smaller table, and
-multiplies them for independent events; and ends by splitting the table
-into groups, where a mean of all birds turns out to be a weighted mean of
-the species.
+probabilities as shares of rows, draws birds at random to see a share
+become a chance, writes P(A and B) as a product, and multiplies P(A) and
+P(B) for independent events; and ends by splitting the table into groups,
+where a mean of all birds turns out to be a weighted mean of the species,
+and the sign of *r* turns.
 
 The slides are schematic: tables, figures, demos, a formula with its
 numbers. The section **Lecture notes** below says in full sentences what
@@ -38,26 +39,28 @@ weighted mean).
    a count (demo); ATLAS data certified for physics (CERN).
 3. **Centre and Spread** (slides 13–33): *i* and *x<sub>i</sub>*; the
    running total and Σ; the mean; deviations; each deviation as a square
-   (demo); the variance, the root and the standard deviation; the same
-   steps on all 342 bills; the variance of four bills drawn 100 000 times
-   (demo); the bills within one s; the median; the mean and the median when one
+   (demo); the variance; the variance of four bills drawn 100 000 times
+   (demo); the root and the standard deviation; the same steps on all 342
+   bills; the bills within one s; the median; the mean and the median when one
    value is wrong (demo); percentiles, quartiles and the box plot; the
    machine check.
-4. **Counting a Probability** (slides 34–51): species as shares; P(A); two
-   columns counted together; a condition makes the table smaller (demo);
-   P(A | B); swapping the condition; a rapid test on 100 000 people; the
-   663 who test positive (demo); independent events; probabilities
+4. **Counting a Probability** (slides 34–52): species as shares; P(A); one
+   bird drawn at random, 10, 100 and 1000 times; two columns counted
+   together; a condition makes the table smaller (demo);
+   P(A | B); swapping the condition; P(A and B) as a product; a rapid
+   test on 100 000 people; the 663 who test positive (demo); independent events; probabilities
    multiply; five coin tosses each (with the room); powers of 31 ÷ 32;
    twenty looks at noise; at least one false find in *k* looks (demo).
-5. **A Table Split into Groups** (slides 52–60): *r* on two scatter plots;
-   bill depth against bill length by species (Simpson's paradox); the mean
-   of all birds from three species means; mean body mass on three islands,
-   split by species (demo); what allows the word cause; the answer; the
+5. **A Table Split into Groups** (slides 53–61): *r* on two scatter plots,
+   the birds counted by the sides of the two means; the mean of all birds
+   from three species means; mean body mass on three islands, split by
+   species (demo; a confounder); bill depth against bill length by species
+   (Simpson's paradox); what allows the word cause; the answer; the
    recap.
-6. **For the Curious** (61–68), **Check Yourself** (69–75), Glossary and
+6. **For the Curious** (62–69), **Check Yourself** (70–76), Glossary and
    Symbols.
 
-Six **Quick Check** slides (11, 24, 31, 41, 51, 56) state a task; the
+Five **Quick Check** slides (11, 25, 31, 52, 56) state a task; the
 answer appears on a click.
 
 ## Mathematics used for the first time
@@ -68,13 +71,16 @@ answer appears on a click.
 | Σ, the sum | 16–17 | 39.1 + 39.5 + 40.3 + 36.7 = 155.6 mm |
 | *x̄*, the mean | 18 | 155.6 ÷ 4 = 38.9 mm; all 342: 15 021.3 ÷ 342 = 43.92 mm |
 | a deviation, *x<sub>i</sub>* − *x̄* | 19 | +0.2, +0.6, +1.4, −2.2 mm; they add to 0 |
-| *s²*, the variance | 20–21 | 7.20 ÷ (4 − 1) = 2.40 mm² (÷ 4: 1.80 mm²) |
-| √, the root | 22 | √2.40 = 1.55, since 1.55² = 2.4025 |
-| *s*, the standard deviation | 23 | 1.55 mm; all 342: 5.46 mm |
+| *s²*, the variance | 20–22 | 7.20 ÷ (4 − 1) = 2.40 mm² (÷ 4: 1.80 mm²) |
+| √, the root | 23 | √2.40 = 1.55, since 1.55² = 2.4025 |
+| *s*, the standard deviation | 24 | 1.55 mm; all 342: 5.46 mm |
 | P(A), a probability | 35–36 | P(Adelie) = 152 ÷ 344 = 0.44 |
-| P(A \| B), a conditional probability | 37–40 | P(Adelie \| Dream) = 56 ÷ 124 = 0.45; P(Dream \| Adelie) = 56 ÷ 152 = 0.37 |
-| the product for independent events | 44–48 | 0.495 × 0.438 = 0.217 against 73 ÷ 333 = 0.219; (31 ÷ 32)³⁰ = 0.39 |
-| *p*, the probability of one look; (1 − *p*)<sup>k</sup> | 49–50 | 1 − 0.95²⁰ = 0.64 |
+| a share as the chance of one draw | 37 | 438 Adelie in 1000 draws, 0.438; 152 ÷ 344 = 0.442 |
+| P(A \| B), a conditional probability | 38–41 | P(Adelie \| Dream) = 56 ÷ 124 = 0.45; P(Dream \| Adelie) = 56 ÷ 152 = 0.37 |
+| P(A and B) = P(A \| B) × P(B), the product rule | 42 | 0.262 × 0.488 = 44 ÷ 344 = 0.128 |
+| P(A) × P(B) for independent events | 45–49 | 0.495 × 0.438 = 0.217 against 73 ÷ 333 = 0.219; (31 ÷ 32)³⁰ = 0.39 |
+| *p*, the probability of one look; (1 − *p*)<sup>k</sup> | 50–51 | 1 − 0.95²⁰ = 0.64 |
+| the sides of the two means and the sign of *r* | 54, 58 | 107 on the same side, 235 opposite: −0.24 |
 | a weighted mean | 55–57 | (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm |
 
 ## Lecture notes
@@ -216,7 +222,27 @@ The variance *s²* is the squared deviations added and divided by N − 1:
 7.20 ÷ 3 = 2.40 mm². Divided by N it would be 1.80 mm². The four values
 lie closer to their own mean than to the mean of the whole column (the
 sum of squares is smallest at their own mean), so dividing by N gives too
-little on average; N − 1 makes up for it. The root, √, is the side of a
+little on average; N − 1 makes up for it.
+
+The check of N − 1 by drawing (slide 22, a demo): four bills drawn at
+random from the 342, with replacement, the sum of their squared
+deviations from their own mean divided by 4 and by 3, 100 000 times. The
+demo's generator is mulberry32 with seed 8; each bill is the value at
+place ⌊u × 342⌋ of the column, counted from 0, for the next number *u*
+between 0 and 1. The first draw is 34.5, 45.7, 37.8 and 51.3 mm: mean
+42.3 mm, sum of squares 173.6 mm², 43.4 mm² divided by 4 and 57.9 mm² by
+3. Taken from 43.92 mm, the mean of all 342 bills, the squares of the same
+four add to 183.8 mm², more than from their own mean; that holds in every
+draw. The second, 45.2, 48.7, 46.1 and 36.7 mm, gives 20.3 and 27.0 mm²;
+over the two draws the means are 31.8 and 42.5 mm². One draw says
+little. After 1000 draws: 22.1 and 29.5 mm². After 100 000: 22.3 mm² and
+29.7 mm². Here the
+342 bills are all there is to draw from, so their own spread is the plain mean
+of their squares from 43.92 mm, 29.72 mm². Divided by 3 the four-bill variance agrees
+with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it, the
+(N − 1) ÷ N = 3 ÷ 4 of For the Curious.
+
+The root, √, is the side of a
 square with that area: √2.40 = 1.55, since 1.55² = 2.4025. The standard
 deviation *s* is the root of the variance, in the unit of the values:
 1.55 mm. It measures the spread, how far data lie from their mean. In
@@ -228,22 +254,6 @@ of squared deviations 10 164.2 mm², divided by N 29.72 mm², by N − 1
 29.81 mm², s = 5.46 mm. For four values the divisor changes the first
 digit, for 342 the third. s is larger than for the four because the four
 are Adelie of one island and the 342 are three species.
-
-The check of N − 1 by drawing (slide 26, a demo): four bills drawn at
-random from the 342, with replacement, the sum of their squared
-deviations from their own mean divided by 4 and by 3, 100 000 times. The
-demo's generator is mulberry32 with seed 8; each bill is the value at
-place ⌊u × 342⌋ of the column, counted from 0, for the next number *u*
-between 0 and 1. The first draw is 34.5, 45.7, 37.8 and 51.3 mm: mean
-42.3 mm, sum of squares 173.6 mm², 43.4 mm² divided by 4 and 57.9 mm² by
-3. The second, 45.2, 48.7, 46.1 and 36.7 mm, gives 20.3 and 27.0 mm²;
-over the two draws the means are 31.8 and 42.5 mm². One draw says
-little. After 1000 draws: 22.1 and 29.5 mm². After 100 000: 22.3 mm² and
-29.7 mm². Here the
-342 are all there is to draw from, so their own spread is the plain mean
-of their squares, 29.72 mm². Divided by 3 the four-bill variance agrees
-with it on average; divided by 4 it is 22.3 ÷ 29.72 = 0.75 of it, the
-(N − 1) ÷ N = 3 ÷ 4 of For the Curious.
 
 The meaning of s, counted: 204 of the 342 bills (60%) lie within one s of
 the mean, between 38.46 and 49.38 mm; 336 (98%) within two s. The bills
@@ -371,13 +381,26 @@ third line without a word.
 
 The paths in the answers are shortened to the file names.
 
-### Counting a Probability (slides 34–51)
+### Counting a Probability (slides 34–52)
 
 A probability is the share of the rows where a statement is true:
 P(A) = rows where A is true ÷ N, read "P of A". Species and island are
 never `NA`, so N = 344: P(Adelie) = 152 ÷ 344 = 0.44, P(Chinstrap) = 0.20,
 P(Gentoo) = 0.36. A probability lies between 0 and 1, and A and not A add
 to 1: P(not Adelie) = 192 ÷ 344 = 0.56.
+
+A share of rows is also the chance of one draw (slide 37). At random means
+that each of the 344 birds has the same chance of being drawn; 152 of the
+344 are Adelie. One bird is drawn, written down and put back, again and
+again (mulberry32 with seed 8, each bird the row at place ⌊u × 344⌋ of the
+file, counted from 0). The first ten are Adelie, Gentoo, Adelie, Gentoo,
+Gentoo, Gentoo, Chinstrap, Adelie, Gentoo, Adelie: 4 of 10 Adelie, 0.40.
+After 100 draws 45, 0.45; after 1000, 438, 0.438, beside the table's
+0.442. The share of the first draws jumps, since one bird of two or three
+is a large part; the share of a thousand moves little. A coin is a table
+of two rows, heads and tails, drawn from again and again; the person who
+tests positive on slide 43 is one draw from the 663 of the positive
+column.
 
 Two columns counted together give a table of counts:
 
@@ -402,6 +425,15 @@ the line: P(Dream | Adelie) = 0.37, not 0.45. P(Gentoo | Biscoe) = 124 ÷
 168 = 0.74, but P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo of the
 table lives on Biscoe.
 
+The product rule (slide 42) puts "and" and "given" together. The cell
+Adelie and Biscoe holds 44 of the 344 birds, 0.128. Write the same
+fraction with the 168 birds of Biscoe between: 44 ÷ 168 × 168 ÷ 344, where
+the 168 is divided out and multiplied back in. The first factor is
+P(Adelie | Biscoe) = 0.262, the second P(Biscoe) = 0.488, and 0.262 ×
+0.488 = 0.128. No property of penguins was used, so for any two statements
+about the rows P(A and B) = P(A | B) × P(B). For the Gentoo on Biscoe:
+0.738 × 0.488 = 0.360 = 124 ÷ 344.
+
 The rapid test: the Cochrane review CD013705 of rapid antigen tests
 (Cochrane Database of Systematic Reviews, 28 November 2025,
 doi:10.1002/14651858.CD013705.pub4) gives, for people without symptoms
@@ -417,9 +449,12 @@ true cases kept, read along the infected row: P(positive | infected) =
 read along the other row: P(positive | not infected) = 398 ÷ 99 500 =
 0.004. Purity is the share of kept cases that are true, read down the
 positive column: P(infected | positive) = 265 ÷ 663 = 0.40; the review
-gives the same 40%. The base rate is the share with the condition before
+gives the same 40%. It is counted on slide 43 as the other two are, after
+the room has guessed it; the demo of slide 44 then moves the share
+infected. The base rate is the share with the condition before
 any test, here 0.5%: 0.4% of 99 500 people is more people than 53% of 500.
-At 5% infected: 2650 true and 380 false positives, purity 0.87; at 0.1%:
+Of the positive, those infected are the true positives, those not infected
+the false positives. At 5% infected: 2650 true and 380 false positives, purity 0.87; at 0.1%:
 53 and 400, 0.12; at 10%: 5300 and 360, 0.94. The first slider of the
 demo has eight stops; the other four: 0.2%, 106 and 399, 0.21; 1%, 530
 and 396, 0.57; 2%, 1060 and 392, 0.73; 20%, 10 600 and 320, 0.97. Counts
@@ -428,22 +463,38 @@ are rounded to whole people.
 Independent events: B says nothing about A, P(A | B) = P(A). Among the
 333 birds with a known sex, 165 are female (0.50): 73 of 146 Adelie
 (0.50), 34 of 68 Chinstrap (0.50), 58 of 119 Gentoo (0.49). Knowing the
-species does not help guess the sex. Counts scatter, so a counted share is
-never exactly equal to another; "close to" is as much as a table can
+species does not help guess the sex. If the two were exactly independent,
+165 ÷ 333 × 119 = 59.0 of the Gentoo would be female; 58 are. Counts
+scatter, so a counted share is never exactly equal to another; "close to" is as much as a table can
 show. The equal sexes are how the birds were chosen, both adults of each
 nest, a male and a female (172 nests of two birds in the raw table; in the
 163 nests where both are sexed, one male and one female), not a fact
 about penguins. Island and species are not independent: P(Gentoo) = 0.36,
 P(Gentoo | Biscoe) = 0.74.
 
-For independent events the probabilities multiply. Two coin tosses have
-four outcomes, HH, HT, TH, TT; heads twice is one of four, 1 ÷ 2 × 1 ÷ 2
-= 0.25. On the penguins: P(female and Adelie) = 73 ÷ 333 = 0.219, and
-P(female) × P(Adelie) = 0.495 × 0.438 = 0.217, close. Gentoo and Biscoe:
-124 ÷ 344 = 0.36, not 0.36 × 0.49 = 0.18.
+For independent events the product rule becomes shorter (slide 46): P(A | B)
+is P(A), so P(A and B) = P(A) × P(B). Two cells of the penguin table show
+when that may be written:
 
-Five tosses give five heads with probability (1 ÷ 2)⁵ = 1 ÷ 32 = 0.031,
-and anything else with 31 ÷ 32 = 0.96875. People toss independently, so
+| A, B | counted | P(A \| B) × P(B) | P(A) × P(B) |
+|--|--|--|--|
+| female, Adelie (of 333) | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
+| Adelie, Biscoe (of 344) | 44 ÷ 344 = 0.128 | 0.262 × 0.488 = 0.128 | 0.442 × 0.488 = 0.216 |
+
+The third column gives the count in both rows, as the product rule always
+does. In the last column P(A) stands in place of P(A | B): 0.495 for 0.500
+in the first row, a gap of 0.002 in the product; 0.442 for 0.262 in the
+second, and the product is 0.216 where 0.128 is counted, because the
+species depends on the island: 44 of the 168 birds on Biscoe are Adelie,
+152 of all 344. The first row is of the 333 birds with a known sex, so its
+P(Adelie) is 146 ÷ 333 = 0.438, not 152 ÷ 344 = 0.442.
+
+Two coin tosses have four outcomes, HH, HT, TH, TT, and heads twice is one
+of the four: one toss does not change the next, and 1 ÷ 2 × 1 ÷ 2 = 0.25
+(slide 48, after the room has tossed).
+
+Five tosses give five heads with probability 1 ÷ 2 × 1 ÷ 2 × 1 ÷ 2 ×
+1 ÷ 2 × 1 ÷ 2 = (1 ÷ 2)⁵ = 1 ÷ 32 = 0.031, and anything else with 31 ÷ 32 = 0.96875. People toss independently, so
 each further person multiplies the chance that nobody has five heads by
 31 ÷ 32: 0.969, 0.938, 0.909, 0.881, 0.853 for one to five people, 0.728
 for 10, 0.530 for 20, 0.386 for 30. A power counts the factors:
@@ -463,16 +514,20 @@ generator, mulberry32 with seed 8, a fresh generator for each *k*) count
 0.62, 0.49 and 0.05 against the computed 0.64, 0.51 and 0.05. At
 *k* = 20 the first run has its find in look 20, the second in look 5.
 
-### A Table Split into Groups (slides 52–60)
+### A Table Split into Groups (slides 53–61)
 
 *r* says how closely two columns follow a line: +1 on a rising line, −1
-on a falling one, near 0 with no line. Over the 342 birds, body mass
-against flipper length gives *r* = +0.87; bill depth against bill length
-−0.24. Split by species, bill depth against bill length is positive in
-each: Adelie +0.39 (151 birds), Chinstrap +0.65 (68), Gentoo +0.64 (123).
-Gentoo have long, shallow bills; the three clouds lie side by side and the
-line through all of them tilts down. Simpson's paradox is a relation that
-reverses when the table is split into groups.
+on a falling one, near 0 with no line. On these plots its sign can be read
+from a count (slide 54). Draw the mean of each column as a line; a bird is on the same side of both
+if both its values lie above their means, or both below, and on opposite
+sides if one is above and the other below. Body mass and flipper length:
+297 of the 342 birds on the same side, 45 on opposite sides, *r* = +0.87.
+Bill depth and bill length: 107 and 235, *r* = −0.24. No bird lies exactly
+on a mean. The two deviations multiplied are positive on the same side and
+negative on opposite sides, and *r* adds these products; so a bird far
+from both means counts more in *r* than a bird near them. In every plot of
+this lecture the larger count has the sign of *r*; it does not have to: one
+bird far enough from both means can outweigh several near them.
 
 A weighted mean counts each group as often as it has rows. The mean bill
 length by species: Adelie 38.79 mm (151 birds), Chinstrap 48.83 mm (68),
@@ -489,7 +544,28 @@ Biscoe (44), 3688 g on Dream (56) and 3706 g on Torgersen (51), within
 5076 g (123). Biscoe's mean is high because 123 of its 167 birds are
 Gentoo: (44 × 3710 + 123 × 5076) ÷ 167 = 4716 g, and Dream's (56 × 3688 +
 68 × 3733) ÷ 124 = 3713 g. An island's mean is the weighted mean of its
-species.
+species. The difference between the islands vanishes inside a species; it
+does not reverse. Species is a confounder here: a third column that goes
+with both columns compared, with the island and with the body mass.
+
+Bill depth against bill length again, now by species (slide 58). Over all
+342 birds, with means 43.92 and 17.15 mm, 107 are on the same side and 235
+opposite. Each species about its own two means:
+
+| Species | Birds | Mean length, depth | Same side | Opposite | *r* |
+|--|--|--|--|--|--|
+| Adelie | 151 | 38.79, 18.35 mm | 93 | 58 | +0.39 |
+| Chinstrap | 68 | 48.83, 18.42 mm | 55 | 13 | +0.65 |
+| Gentoo | 123 | 47.50, 14.98 mm | 96 | 27 | +0.64 |
+| added | 342 | | 244 | 98 | |
+
+The same birds, and the count turns from 107 against 235 to 244 against
+98: within every species a longer bill goes with a deeper one. The minus
+over all birds comes from the means of the species. A Gentoo's bill is on
+average 8.7 mm longer than an Adelie's and 3.4 mm shallower, so the step
+from one cloud of points to the other goes down while each cloud goes up.
+Simpson's paradox is a relation that reverses when the table is split into
+groups; the confounder is again the species.
 
 What allows the word cause, a change in one thing that brings a change in
 another: before "A causes B", rule out chance (twenty looks give a false
@@ -509,20 +585,27 @@ leaves out the 2 birds not measured, the spread and the species. The two
 peaks of the opening histogram are two groups of species, and the mean of
 all lies between them because it is their weighted mean.
 
-### For the Curious (slides 61–68)
+### For the Curious (slides 62–69)
 
-**Why N − 1.** The mean *x̄* of N values is the number that makes the sum
-of their squared deviations smallest, so squares taken from *x̄* are
-smaller than squares taken from the mean of the whole column. On average
-they are (N − 1) ÷ N of the column's mean square: 3 ÷ 4 for four values,
-which the 100 000 draws show as 22.3 ÷ 29.72 = 0.75. Dividing by N − 1 in
-place of N makes up for it.
+**Why N − 1.** For any draw of four bills the squares taken from the mean
+of all 342, 43.92 mm, are the squares taken from the draw's own mean *x̄*
+plus 4 × (*x̄* − 43.92)²: each deviation from 43.92 is the deviation from
+*x̄* plus the same step *x̄* − 43.92, and the cross terms cancel because
+the deviations from *x̄* add to 0. In the first draw of slide 22 that is
+183.8 = 173.6 + 4 × (42.325 − 43.92)² = 173.6 + 10.2 mm². Over the 100 000
+draws the means of the three parts are 118.86 = 89.12 + 29.74 mm². The
+first, divided by 4, is the column's own 29.7 mm². The last part, which
+squares from *x̄* lack, is one quarter of the first, 1 of N: what is left,
+89.12, is three quarters, N − 1 of N, and 89.12 ÷ 3 = 29.7 again. The
+quarter is counted here on the draws; that it is exactly 1 ÷ N on average
+follows from how much the mean of N values scatters.
 
 **The formula of *r*.** For the first four measured birds: lengths 39.1,
 39.5, 40.3, 36.7 mm, mean 38.9 mm; depths 18.7, 17.4, 18.0, 19.3 mm, mean
 18.35 mm. The products of the deviations: 0.07, −0.57, −0.49, −2.09 mm²,
 sum −3.08 mm². s of the lengths 1.549 mm, of the depths 0.827 mm.
-*r* = −3.08 ÷ (3 × 1.549 × 0.827) = −3.08 ÷ 3.843 = −0.80.
+*r* = −3.08 ÷ (3 × 1.549 × 0.827) = −3.08 ÷ 3.843 = −0.80. Four birds of
+one species; over all 151 Adelie *r* is +0.39. Four points say little.
 
 **Bayes' rule.** P(infected | positive) = P(positive | infected) ×
 P(infected) ÷ P(positive) = 0.53 × 0.005 ÷ 0.00663 = 0.40, the same as the
@@ -583,11 +666,11 @@ common; within each age group the vaccinated rate is the lower one.
 ??? info "For the lecturer"
 
     **Props:** a coin for each student (or a coin-toss page on a phone)
-    for slide 46. Expected by room size, someone with five heads: 20
+    for slide 47. Expected by room size, someone with five heads: 20
     people 0.47, 25: 0.55, 30: 0.61, 40: 0.72, 60: 0.85, 100: 0.96; on
     average 0.94 people with five heads in a room of 30. If nobody
-    stands: (31 ÷ 32)³⁰ = 0.39, said aloud, then built up on slides 47 and
-    48. No purchase is assumed; about 100 dice or a Geiger counter would
+    stands: (31 ÷ 32)³⁰ = 0.39, said aloud, then built up on slides 48 and
+    49. No purchase is assumed; about 100 dice or a Geiger counter would
     add nothing this lecture needs.
 
     **The machine check:** run the student's prompt on the room's own chat
@@ -597,32 +680,34 @@ common; within each age group the vaccinated rate is the lower one.
     answer.
 
     **Skip list, in this order, with the minutes each gives back:** the
-    slider presses of slide 43, keeping its opening state (1); slide 41
-    (1); slide 27 (2); slide 9 (2); slide 50's last two presses, *k* = 14
-    and *k* = 1 (1). Slide 30 is not on the list: slide 31 and the
+    slider presses of slide 44, keeping its opening state (1); slide 27
+    (2); slide 9 (2); slide 51's last two presses, *k* = 14 and *k* = 1
+    (1). Slide 30 is not on the list: slide 31 and the
     quartile mode of slide 29's demo use its numbers.
 
     **Swaps:** *the admissions in place of the islands*: after slide 56,
-    in place of slide 57, show slides 65, 66 and 67 (the Berkeley card 2
+    in place of slide 57, show slides 66, 67 and 68 (the Berkeley card 2
     min, the split 3 min, the weighted mean of six rates 2.5 min): 7.5
     min in place of 3, paid by the first three items of the skip list:
-    118 min. *The vaccine table in place of the islands*: in place of
-    slide 57, show slide 68 (3 min, the same as slide 57). On slide 58
-    the confounder then reads the department, or age.
+    122.5 min. *The vaccine table in place of the islands*: in place of
+    slide 57, show slide 69 (3 min, the same as slide 57). On slide 59
+    the confounder then reads the department, or age; slide 58 follows
+    either.
 
     **A later start:** a session that begins at slide 34 needs slides 3,
     4 and 8 (the table, the 344 rows, the 2 birds not measured); slides
-    52–60 and the answer also use the mean (slide 18) and s (slide 23).
+    53–61, the answer among them, also use the mean (slide 18) and s
+    (slide 24).
     Slide 55 states the mean of all 342 bills with its division, so it
-    does not lean on slide 25.
+    does not lean on slide 26.
 
     **The Units rule (slide 10):** its four limits are generous bounds
     chosen before the count; no published table of adult sizes was
     opened for them. Name a field guide's ranges here if the room asks
     where they come from.
 
-    **Demos:** eight on the main path (slides 10, 20, 26, 29, 38, 43,
-    50 and 57) and two in For the Curious (66 and 68). Each has a reset
+    **Demos:** eight on the main path (slides 10, 20, 22, 29, 39, 44,
+    51 and 57) and two in For the Curious (67 and 69). Each has a reset
     button; the presenter's window and the room's show the same state.
     On slide 29 a value is dragged with the mouse; every other demo is
     worked with buttons and sliders. The components: `FiveChecks`,
