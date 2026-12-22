@@ -1453,7 +1453,7 @@ Scatter: 0.0196 °C; GISTEMP's 0.1053.
 
 </div>
 
-<div class="note-text mt-sm">Both series miss their lines in the same years: 2024, +0.26 and +0.23 °C.</div>
+<div class="note-text mt-sm">Ratio: difference ÷ ±. Both series miss their lines alike: 2024, +0.26 and +0.23 °C.</div>
 
 <!--
 **Say:** left: σ₁ and σ₂ are the ± of the two trends; for two independent numbers the squares add, for a difference as for a sum. That says 0.4 of a ±: nothing to see. But a warm year is warm in both series, so the two misses are not independent: most of each cancels in the subtraction.
@@ -1583,7 +1583,7 @@ hideInToc: true
 
 <FormulaSteps steps="
   \text{slope} = \frac{1.090 − (−0.070)}{5.5 \text{ decades}}
-  = 0.2109 °C \text{ per decade}
+  = 0.2109 °C \; \text{per decade}
   \pm \frac{0.105 \times \sqrt{2}}{5.5} = \pm 0.027
 " />
 
