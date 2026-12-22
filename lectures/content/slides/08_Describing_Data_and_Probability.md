@@ -399,14 +399,14 @@ hideInToc: true
 
 <FormulaSteps steps="
   \sum (x_i − \bar{x})^2 = 0.04 + 0.36 + 1.96 + 4.84 = 7.20 \, \text{mm}^2
-  \text{divided by} \; N : \frac{7.20}{4} = 1.80 \, \text{mm}^2
+  \text{divided by} \; N : \; \frac{7.20}{4} = 1.80 \, \text{mm}^2
   s^2 = \frac{\sum (x_i − \bar{x})^2}{N − 1}
   = \frac{7.20}{4 − 1} = 2.40 \, \text{mm}^2
 " />
 
 <div class="note-text mt-md">
 
-The variance: the squared deviations added and divided by N − 1. Not by N: $\bar{x}$ came from the same values. Unit: mm².
+Variance: the squared deviations added and divided by N − 1. Not by N: $\bar{x}$ came from the same values. Unit: mm².
 
 </div>
 
@@ -758,7 +758,7 @@ class: fill
 clicks: 2
 ---
 
-# One Bird Drawn at Random: Adelie in 0.44 of the **Draws**
+# One Bird Drawn at Random, 1000 **Times**
 
 <img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_one_bird_1.svg">
 <img v-else-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p08_one_bird_2.svg">
@@ -890,27 +890,20 @@ hideInToc: true
 
 # The Adelie on Biscoe as a Product: **P(A | B) × P(B)**
 
-<div class="grid-side gap-md mt-md">
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| | on Biscoe | all islands |
+|--|--|--|
+| Adelie | **44** | 152 |
+| all birds | **168** | **344** |
+
+</div>
 
 <FormulaSteps steps="
   P(\text{Adelie and Biscoe}) = \frac{44}{344} = 0.128
-  = \frac{44}{168} \times \frac{168}{344}
-  = 0.262 \times 0.488 = 0.128
+  = \frac{44}{168} \times \frac{168}{344} = 0.262 \times 0.488 = 0.128
   P(A \; \text{and} \; B) = P(A | B) \times P(B)
 " />
-
-<div class="card card-primary pad-compact table-compact">
-
-| | Biscoe | all |
-|--|--|--|
-| Adelie | **44** | 152 |
-| Chinstrap | 0 | 68 |
-| Gentoo | 124 | 124 |
-| all | **168** | **344** |
-
-</div>
-
-</div>
 
 <div class="note-text mt-md">The product rule. The 168 cancel, so it holds for any two statements about the rows.</div>
 
@@ -925,8 +918,6 @@ hideInToc: true
 ---
 
 # A Rapid COVID Test on 100 000 **People**
-
-<div class="note-text">Rapid antigen tests, people without symptoms: Cochrane review CD013705, 2025.</div>
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
@@ -944,9 +935,10 @@ hideInToc: true
   \text{purity} = P(\text{infected} | \text{positive}) = \frac{265}{663} = 0.40
 " />
 
-<div class="note-text mt-sm">A 2 × 2 table: truth in the rows, the test's decision in the columns.</div>
+<div class="note-text mt-sm">A 2 × 2 table: truth in the rows, decision in the columns. People without symptoms: Cochrane CD013705, 2025.</div>
 
 <!--
+**Say:** a rapid antigen test on people without symptoms, from a Cochrane review: a new table, of people.
 **Do:** click once: the false-alarm rate.
 **Ask:** a person tests positive. How likely are they infected? Collect two or three guesses, then click: 0.40.
 **Say:** that person is one of the 663 in the positive column, drawn at random: 265 of them are infected. Efficiency and false-alarm rate are read along a row, purity down a column. The review gives 53.0% for people tested where testing was open to anyone, and 99.6% of the not infected testing negative.
@@ -1086,15 +1078,15 @@ hideInToc: true
 
 # Five Heads for One Person: 1 in **32**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm">
 
-<img class="fig fig-fill" src="/figures/viz_p08_coin_outcomes.svg">
+<img class="fig" src="/figures/viz_p08_coin_outcomes.svg">
 
 <FormulaSteps steps="
-  \text{two heads} : \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}
-  \text{five heads} : \frac{1}{4} \times \frac{1}{4} \times \frac{1}{2} = \frac{1}{32}
+  \text{two heads} : \; \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}
+  \text{five heads} : \; \frac{1}{4} \times \frac{1}{4} \times \frac{1}{2} = \frac{1}{32}
   = 0.031
-  \text{not five} : 1 − \frac{1}{32} = \frac{31}{32}
+  \text{not five} : \; 1 − \frac{1}{32} = \frac{31}{32}
   = 0.969
 " />
 
@@ -1275,9 +1267,9 @@ hideInToc: true
 </div>
 
 <FormulaSteps steps="
-  \text{plain} : \frac{38.79 + 48.83 + 47.50}{3} = 45.04 \, \text{mm}
-  \text{weighted} : \frac{151 \times 38.79 + 68 \times 48.83 + 123 \times 47.50}{342} = 43.92 \, \text{mm}
-  \text{all 342 bills} : \frac{15\,021.3}{342} = 43.92 \, \text{mm}
+  \text{plain} : \; \frac{38.79 + 48.83 + 47.50}{3} = 45.04 \, \text{mm}
+  \text{weighted} : \; \frac{151 \times 38.79 + 68 \times 48.83 + 123 \times 47.50}{342} = 43.92 \, \text{mm}
+  \text{all 342 bills} : \; \frac{15\,021.3}{342} = 43.92 \, \text{mm}
 " />
 
 <div class="note-text mt-md">A weighted mean: each group counts as often as it has rows.</div>
@@ -1318,7 +1310,7 @@ class: demo
 
 # Mean Body Mass on Three Islands, Split by **Species**
 
-<div class="note-text">Bar width: the birds measured. Species is a confounder: a third column that goes with both columns compared, island and mass.</div>
+<div class="note-text">Bar width: the birds measured. Confounder: a third column that goes with both columns compared, here species.</div>
 
 <SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" color-by="stratum" instruction="Split the islands by species; watch the widths." class="fig-fill mt-sm" />
 

@@ -28,9 +28,9 @@ dq_chain "ATLAS Data Certified for Physics, 2015–2018"; four_bills "The i-th
 Value: xᵢ"; four_bills_mean "The Mean: x̄"; mean_square "The Side of a Square
 of 2.40 mm²: √"; bill_hist_sd "The Bills Within One s of the Mean"; box_masses
 "Percentiles and Quartiles of the Body Masses"; species_bar "Three Species as
-Shares of 344 Birds"; one_bird_1 to _3 "One Bird Drawn at Random: Adelie in
-0.44 of the Draws"; coin_outcomes "Five Heads for One Person: 1 in 32"; r_two "r
-Read on Two Scatter Plots"; depth_length_all, depth_length_species,
+Shares of 344 Birds"; one_bird_1 to _3 "One Bird Drawn at Random, 1000
+Times"; coin_outcomes "Five Heads for One Person: 1 in 32"; r_two "r Read on Two
+Scatter Plots"; depth_length_all, depth_length_species,
 depth_length_means "Bill Depth Against Bill Length, by Species";
 flipper_species "Flipper Length: 200.9 mm, s = 14.1 mm, 342 of 344 Birds".
 """
@@ -831,7 +831,7 @@ def _depth_length_fig(state):
             ax.text(61.4, y, text, fontsize=13, ha="right", va="top")
         ax.text(B_MEAN + 0.25, 11.75, f"mean {n(B_MEAN, 2)} mm", color=MEAN, fontsize=TEXT_PT,
                 ha="left", va="bottom")
-        ax.text(30.2, DEPTH.mean() + 0.1, f"mean {n(DEPTH.mean(), 2)} mm", color=MEAN,
+        ax.text(52.7, DEPTH.mean() + 0.1, f"mean {n(DEPTH.mean(), 2)} mm", color=MEAN,
                 fontsize=TEXT_PT, ha="left", va="bottom")
         style.save(fig, "viz_p08_depth_length_all")
         return
