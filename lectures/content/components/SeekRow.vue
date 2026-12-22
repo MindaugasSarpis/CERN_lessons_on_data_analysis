@@ -14,8 +14,9 @@
              ({ n, bytes_before, line_ends, row_bytes, mass, address })
     syncId   a suffix for a second copy on one slide
 
-  Draws. "text file": the header and rows 1 to 8 as blocks of their real
-  lengths, each ending in its line end; past row 8, "…" and the row asked
+  Draws. "text file": the header (named above its block, too narrow for a
+  name inside) and rows 1 to 8 as blocks of their real lengths, each ending in
+  its line end; past row 8, "…" and the row asked
   for. What is passed before the row is shaded. "masses in memory": four
   cells of 4 bytes with the first four masses and their byte numbers; past
   them, "…" and the cell asked for. Under both, the bytes before the row on
@@ -142,6 +143,7 @@ const label = computed(() => (cur.value ? `Mass ${cur.value.n}: ${cur.value.byte
           <g v-for="b in geo.blocks" :key="`${b.kind}${b.n ?? ''}`" class="sk-block" :class="{ passed: b.passed, asked: b.asked }">
             <rect class="sk-box" :x="b.x + 1" :y="geo.b1" :width="b.w - 2" :height="geo.h1" rx="3" />
             <path class="sk-end" :d="`M${(b.x + b.w - geo.pb - 0.5).toFixed(1)} ${geo.b1 + 3}v${geo.h1 - 6}`" />
+            <text v-if="b.kind === 'header'" class="sk-bytes" :x="b.x + 1" :y="geo.b1 - 6" text-anchor="start">header</text>
             <text v-if="b.kind === 'row'" class="sk-rowname" :x="b.x + (b.w - geo.pb) / 2" :y="geo.b1 + geo.h1 / 2" text-anchor="middle" dominant-baseline="central">{{ b.n > 8 ? fmt(b.n) : `row ${b.n}` }}</text>
             <text class="sk-bytes" :x="b.x + b.w / 2" :y="geo.under1" text-anchor="middle">{{ b.bytes }}</text>
           </g>

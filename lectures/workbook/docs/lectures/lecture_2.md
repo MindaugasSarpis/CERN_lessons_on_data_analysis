@@ -198,8 +198,12 @@ The levels of memory trade speed for size: registers take about 0.3 ns
 tape a few minutes to the first byte (2 minutes in the demo). With a
 register read stretched to one second, RAM takes 5.6 minutes, the SSD 3.9
 days, the hard disk 1.1 years and the tape about 13 000 years; a round trip
-from Vilnius to CERN, 46 ms, would be 4.9 years. The latencies are orders
-of magnitude, not measurements of this laptop.
+from Vilnius to CERN, 46 ms, would be 4.9 years. Another computer is a link,
+not a level of memory: the demo draws it under a rule and leaves it out of
+"slowest level" and the ratio. The 46 ms was measured with `ping cern.ch`
+from Vilnius in 2026; light in glass needs at least 16.5 ms for the 1645 km
+there and back. The other latencies are orders of magnitude, not
+measurements of this laptop.
 
 CERN announced on 17 December 2025 that it stores one exabyte (10¹⁸ bytes)
 of LHC data, most of it on magnetic tape, on about 60 000 tapes: 17 TB a

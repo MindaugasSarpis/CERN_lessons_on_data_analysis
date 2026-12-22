@@ -958,6 +958,29 @@
   "unit": "years",
   "how": "Julian years"
  },
+ "network_ping_ms": {
+  "value": 46.0,
+  "unit": "ms",
+  "how": "measured: `ping cern.ch` from Vilnius, 2026, the best of the pings, the lecturer's connection (lectures/workbook/parked/lectures/lecture_15.md)"
+ },
+ "network_ping_public_ms": {
+  "value": 41.1,
+  "unit": "ms",
+  "how": "published",
+  "source": "https://wondernetwork.com/pings/Vilnius/Geneva",
+  "quote": "Table generated with the unix command line tool ping, executing 30 pings from Vilnius to Geneva (336 hourly runs, 8 to 22 Dec 2026: the median of the run averages 41.122 ms, least 41.050, greatest 49.209)",
+  "read": "2026-12-22"
+ },
+ "network_great_circle_km": {
+  "value": 1645.0,
+  "unit": "km",
+  "how": "Vilnius 54.69 N 25.28 E to CERN 46.23 N 6.06 E, a sphere of radius 6371 km"
+ },
+ "network_floor_ms": {
+  "value": 16.5,
+  "unit": "ms",
+  "how": "there and back along the great circle at 200 000 km/s (light in glass)"
+ },
  "human_network_years": {
   "value": 4.86,
   "unit": "years",

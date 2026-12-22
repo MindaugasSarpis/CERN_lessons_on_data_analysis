@@ -817,7 +817,7 @@ class: demo
 <SeekRow src="p02_seek" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on mass 1: 16 bytes of header before its row, 1 line end counted; its cell starts at byte 0. Press 8: 313 bytes, 8 line ends; cell 7 × 4 = 28. Press 1000: 42 858 bytes, 1000 line ends; cell 999 × 4 = 3996. Press 91 583: 3 926 099 bytes, all of the file but its last row; cell 91 582 × 4 = 366 328.
+**Do:** opens on mass 1: 16 bytes of header (the narrow first block) before its row, 1 line end counted; its cell starts at byte 0. Press 8: 313 bytes, 8 line ends; cell 7 × 4 = 28. Press 1000: 42 858 bytes, 1000 line ends; cell 999 × 4 = 3996. Press 91 583: 3 926 099 bytes, all of the file but its last row; cell 91 582 × 4 = 366 328.
 **Ask:** before 1000: about how many bytes come before row 1000 (1000 × 43 = 43 000), and where does its cell start? Before 91 583: the same two.
 **Say:** the number of a cell is its address. Equal sizes make any cell one multiplication away; a row of text has to be searched for. The toy CPU had 17 cells; this laptop's memory has 16 billion, one byte each.
 (~3 min)
@@ -1137,14 +1137,15 @@ class: demo
 
 # The Time of One Access, Level by **Level**
 
-<div class="note-text">Latency: the time of one access. Each mark on the axis is ten times the one before.</div>
+<div class="note-text">Latency: the time of one access. In the time and size views, each long mark is ten times the one before.</div>
 
 <MemoryScale src="p02_memory" view="time" class="fig-fill mt-sm" />
 
 <!--
 **Do:** opens on "time" with four levels: registers 0.3 ns, cache 3 ns, RAM 100 ns, SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days. "+ hard disk, another computer": hard disk 1.1 years; under the rule, apart from the levels, another computer, Vilnius–CERN and back: about 4.9 years. "+ tape": about 13 000 years (in "time": about 2 minutes to the first byte). "Size": 500 B to 1 EB, the slow levels are the large ones.
 **Ask:** before "in human time": RAM, how long? Before the hard disk and the other computer, and before the tape: how long?
-**Say:** a register read takes about one tick of the clock. No linear axis shows 0.3 ns and two minutes together.
+**Say:** a register read takes about one tick of the clock. No linear axis shows 0.3 ns and two minutes together. Another computer is a link, not a level: its grey bar is longer than the hard disk's, and "slowest level" and the ratio leave it out.
+**If asked:** the 46 ms: `ping cern.ch` from Vilnius, 2026; light in glass needs 16.5 ms for the 1645 km there and back. "In human time" the marks are 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years, 10 000 years, not ten times apart.
 (~3 min)
 -->
 

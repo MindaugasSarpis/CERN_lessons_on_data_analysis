@@ -223,7 +223,7 @@ const label = computed(() => (pattern.value == null ? `${askedText(asked.value.t
       <DemoReadout>
         <template v-for="r in rows" :key="r.label">
           <div v-if="r.stack" class="fb-cell">
-            <div class="fb-cell-label">{{ r.label }}</div>
+            <div class="demo-row-label fb-cell-label">{{ r.label }}</div>
             <div class="fb-cell-value" :class="r.tone ? `fb-tone-${r.tone}` : null">{{ r.value }}</div>
           </div>
           <template v-else>
@@ -258,7 +258,7 @@ const label = computed(() => (pattern.value == null ? `${askedText(asked.value.t
   flex: 1 1 0;
   min-width: 0;
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: inherit;                  /* the size of .demo-side */
   line-height: 1.25;
   color: var(--fg);
   background: none;
@@ -271,7 +271,7 @@ const label = computed(() => (pattern.value == null ? `${askedText(asked.value.t
 .fb-input:focus { outline: none; border-color: var(--accent); }
 .fb-field.bad .fb-input { border-color: var(--warn); color: var(--warn); }
 .fb-cell { display: flex; flex-direction: column; min-width: 0; }
-.fb-cell-label { color: var(--dim); font-size: 0.85rem; line-height: 1.2; }
+.fb-cell-label { line-height: 1.2; }   /* colour and size: the kit's demo-row-label */
 .fb-cell-value { color: var(--fg); white-space: nowrap; }
 .fb .fb-tone-warn { color: var(--warn); }
 .fb .fb-tone-changed { color: var(--c2); }

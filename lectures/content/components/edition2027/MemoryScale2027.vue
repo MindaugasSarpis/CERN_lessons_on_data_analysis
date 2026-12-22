@@ -20,11 +20,19 @@
   last level. Each press lengthens the axis, and the bars glide (0.65 s).
   "In human time" multiplies every time by 1 s ÷ the first level's time, which
   on a logarithmic axis moves nothing: the bars stay and the axis is
-  relabelled. A value marked `about` in the file is printed with "about".
+  relabelled, with marks at 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years and
+  10 000 years (not ten times apart, as the marks of the other two views are);
+  where two names would touch, the last mark on the axis keeps its name. A
+  value marked `about` in the file is printed with "about".
+
+  The readout's fastest and slowest are levels: the row apart is a link, not a
+  level, and the readout says so in a line of its own while that row is shown
+  ("another computer" 46 ms is a longer bar than "hard disk" 10 ms).
 
   Numbers checked (data2027/p02_memory.json; p2.json human_*):
     time     Registers 0.3 ns · Cache 3 ns · RAM 100 ns · SSD 100 µs ·
              Hard disk 10 ms · Tape about 2 min · another computer about 46 ms
+             (`ping cern.ch` from Vilnius, 2026: the file's `source`)
     human    × 3.33 billion: 1 second · 10 seconds · 5.6 minutes (333 s) ·
              3.9 days · 1.1 years (1.06) · about 13 000 years (12 675) ·
              another computer about 4.9 years (4.86); a year of 365.25 days
@@ -176,7 +184,7 @@ const rows = computed(() => {
 const rule = computed(() => rows.value.find((r) => r.l.apart))
 
 // ---- ticks and labels of the three axes ----
-function axis(kind, scale, majors, labels, minors) {
+function axis(kind, scale, majors, labels, minors, lastFirst = false) {
   const b = box.h - M.b
   const [lo, hi] = ends(kind)
   const at = (v) => {
@@ -194,16 +202,18 @@ function axis(kind, scale, majors, labels, minors) {
     const x = at(v)
     if (x !== null) minor += `M${x.toFixed(1)} ${b}v${-TICK.minor}M${x.toFixed(1)} ${M.t}v${TICK.minor}`
   }
-  const labs = []
-  let lastRight = -Infinity
+  // The names that fit in the box, from the left; one that would touch a name already placed is left out.
+  // lastFirst: the last mark is named before the others (the longest bar ends beside it).
+  const fit = []
   for (const [v, text] of labels) {
     const x = at(v)
     if (x === null) continue
     const half = (text.length * 7.3) / 2
-    if (x - half < 2 || x + half > box.w - 2 || x - half < lastRight + 8) continue
-    lastRight = x + half
-    labs.push({ x, text })
+    if (x - half >= 2 && x + half <= box.w - 2) fit.push({ x, text, half })
   }
+  const order = lastFirst && fit.length ? [fit[fit.length - 1], ...fit.slice(0, -1)] : fit
+  const labs = []
+  for (const c of order) if (labs.every((q) => Math.abs(q.x - c.x) >= q.half + c.half + 8)) labs.push(c)
   return { major, minor, labs }
 }
 const decades = (a, b) => Array.from({ length: b - a + 1 }, (_, j) => 10 ** (a + j))
@@ -214,7 +224,7 @@ const TIME_LABELS = [
 // On a long axis only the marks where the unit changes are named (1 ns, 1 µs, 1 ms, 1 s, 1000 s).
 const timeLabels = computed(() => (pw.value / (ends('time')[1] - ends('time')[0]) < 60 ? TIME_LABELS.filter((_, i) => i % 3 === 1) : TIME_LABELS))
 const HUMAN_TICKS = [
-  [1, '1 s'], [60, '1 min'], [3600, '1 hour'], [86400, '1 day'], [YEAR, '1 year'], [100 * YEAR, '100 years'], [10000 * YEAR, '10 000 years'],
+  [1, '1 s'], [60, '1 min'], [3600, '1 hour'], [86400, '1 day'], [YEAR, '1 year'], [100 * YEAR, '100 years'], [10000 * YEAR, `${fmt(10000)} years`],
 ]
 const SIZE_LABELS = [[1e3, '1 kB'], [1e6, '1 MB'], [1e9, '1 GB'], [1e12, '1 TB'], [1e15, '1 PB'], [1e18, '1 EB']]
 const axes = computed(() => {
@@ -226,7 +236,7 @@ const axes = computed(() => {
   for (let d = -10; d < 4; d++) for (let m = 2; m <= 9; m++) minorsT.push(m * 10 ** d)
   return [
     { key: 'time', op: fade((1 - s) * (1 - h)), ...axis('time', 1, decades(-10, 4), timeLabels.value, minorsT) },
-    { key: 'human', op: fade((1 - s) * h), ...axis('time', K.value, HUMAN_TICKS.map(([v]) => v), HUMAN_TICKS, []) },
+    { key: 'human', op: fade((1 - s) * h), ...axis('time', K.value, HUMAN_TICKS.map(([v]) => v), HUMAN_TICKS, [], true) },
     { key: 'size', op: fade(s), ...axis('size', 1, decades(2, 18), SIZE_LABELS, []) },
   ]
 })
@@ -250,13 +260,19 @@ const readout = computed(() => {
     return m ? { label, value: m[1], note: `${l.name} (${m[2]})` } : { label, value: valueText(l, state.view), note: l.name }
   }
   const out = [
-    row(size ? 'smallest' : 'fastest', lo),
-    row(size ? 'largest' : 'slowest', hi),
+    row(size ? 'smallest level' : 'fastest level', lo),
+    row(size ? 'largest level' : 'slowest level', hi),
     // a short label: the label column is as wide as its longest label, and "about 13 000 years" needs the rest
-    { label: 'ratio', value: ratioText(hi[key] / lo[key]), tone: 'accent', note: size ? 'largest ÷ smallest' : 'slowest ÷ fastest' },
+    { label: 'ratio', value: ratioText(hi[key] / lo[key]), tone: 'accent', note: size ? 'largest ÷ smallest level' : 'slowest ÷ fastest level' },
   ]
   if (state.view === 'human') out.push({ wide: `every time × ${ratioText(K.value)}`, tone: 'dim' })
   return out
+})
+
+// The row apart is left out of the readout's ends: while its bar is drawn, a line under the readout says what it is.
+const linkLine = computed(() => {
+  const link = levels.value.find((l) => l.apart && isShown(l))
+  return link && state.view !== 'size' ? `${link.name.replace(/^./, (c) => c.toLowerCase())}: a link, not a level` : ''
 })
 
 const viewButtons = [{ id: 'time', label: 'time' }, { id: 'human', label: 'in human time' }, { id: 'size', label: 'size' }]
@@ -306,7 +322,9 @@ const label = computed(() => `Memory levels, ${state.view === 'size' ? 'size' : 
     </template>
 
     <template #readout>
-      <DemoReadout :rows="readout" />
+      <DemoReadout :rows="readout">
+        <div v-if="linkLine" class="demo-row-note msc7-link">{{ linkLine }}</div>
+      </DemoReadout>
     </template>
   </DemoFrame>
 </template>
@@ -322,4 +340,5 @@ const label = computed(() => `Memory levels, ${state.view === 'size' ? 'size' : 
 .msc7-apart .msc7-name { fill: var(--fg-2); }
 .msc7-sub { fill: var(--dim); }
 .msc7-rule { stroke: var(--dim); stroke-width: 1; stroke-dasharray: 4 4; }
+.msc7 .msc7-link { margin-top: 0.4rem; }   /* a line of its own, not the note of the row above */
 </style>
