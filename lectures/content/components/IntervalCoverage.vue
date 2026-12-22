@@ -123,7 +123,7 @@ const countRange = computed(() => {
 })
 const axC = useAxis(() => ({
   x: { min: 0, max: 1, ticks: [], label: 'sets so far' },
-  y: { min: countRange.value.lo, max: countRange.value.hi + 1, step: 5, minor: 5, label: `intervals of ${props.perSet} that hold ${fmt(xbar.value, { digits: 1 })}` },
+  y: { min: countRange.value.lo, max: countRange.value.hi + 2, step: 5, minor: 5, label: `intervals of ${props.perSet} that hold ${fmt(xbar.value, { digits: 1 })}` },
   margin: { r: 10 },
 }), boxC)
 const dots = computed(() => {

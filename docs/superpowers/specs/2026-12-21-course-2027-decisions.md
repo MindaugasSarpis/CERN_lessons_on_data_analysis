@@ -95,3 +95,14 @@ change. Newest at the bottom.
   unrounded −0.0190 and +0.0193. The deck has 8 demo slides on the main
   path; `scripts/check-style.mjs` warns above 6 for this week (its
   `DEMO_MAX` was left as it is: the owner's call, through Home).
+- **P9: steps too wide for the narrow column go under the figure as one
+  line** (22 Dec 2026, after the review of the demos): slides 5, 24 and 26
+  keep the figure in the wide column of `grid-side` on a `class: fill`
+  slide, its caption or card beside it, and the steps are one
+  `FormulaSteps mode="morph"` line under both; a figure in half a `grid-2`
+  had tick labels of 5 to 7 px. `four_runs`, `gauss_3` and `gauss_4` are
+  drawn for that box (`SIDE_STEPS_IN`, 6.0 × 3.2 in; the other Gaussian
+  states stay 6.0 × 3.75 with the same speed scale). On the For the Curious
+  counts slide the Gaussian is in the third series colour, since the
+  average of the sets holds the first; a readout row that counts over one
+  series names it ("set 2: …", "table: …").

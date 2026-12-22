@@ -14,7 +14,8 @@
                  2027). They are compared with sim.intervals, sim.moments and
                  sim.seed: a mismatch is a console error and no simulated set
     gaussian     also the Gaussian with centre = mean and width = √mean, times
-                 the number of intervals (the For the Curious slide)
+                 the number of intervals (the For the Curious slide), in the
+                 third series colour: the average of the sets keeps the first
     bars         "± √n" on at the start
     instruction  the line at the foot
     syncId       a suffix for a second copy on one slide
@@ -29,15 +30,18 @@
   simulated set shown, narrower, in the sixth series colour; the average as a
   stepped line; with "± √n" a dot and a bar ± √n on each count shown, in the
   second colour where the bar does not reach the average (counted over the
-  bars the average gives at least 3 intervals: 0 to 11 at 3.87). A press on
-  a bar picks it for the readout.
+  bars the average gives at least 3 intervals: 0 to 11 at 3.87). The bars
+  ± √n are those of the counts shown, the set when one is shown and the
+  table otherwise, and the readout names which. A press on a bar picks it
+  for the readout.
 
   Numbers checked (data2027/p9_rutherford.json; p9.json slide14.*, ftc2.*)
     3.87, the 1910 table: √3.87 = 1.97, s = 1.92, bar at 4: 532
     set 1 to 5: bar at 4 537, 512, 522, 522, 488; s 1.92, 1.93, 1.98, 1.97, 1.98
     average at 4: 508.4, spread 20.3 · within ± √n: table 8 of 12, set 1: 7, set 2: 10
     mean 100: s 10.05 and 10.03, average at 100: 104.0, spread 10.0;
-      set 1 from 90 to 110: 1822 of 2608, 69.9%
+      from 90 to 110: set 1 1822 of 2608, 69.9%; set 2 1856, 71.2%;
+      the average of the sets 70.7% (Poisson 70.65%)
     mean 16: s 4.01 and 4.00, average at 16: 258.7, spread 15.3
     mean 1: s 1.00 and 1.00 (bars 1004, 925, 485, 145, 37, 12), average at 1: 959.4, spread 24.5
 -->
@@ -108,6 +112,8 @@ const set = computed(() => {
 const setBars = computed(() => (set.value ? at.value.sets[set.value - 1] : null))
 const shown = computed(() => setBars.value ?? tableBars.value ?? [])
 const shownStats = computed(() => tableStats(first.value, shown.value))
+// the counts the readout speaks of: the set shown, or the table
+const shownName = computed(() => (set.value ? `set ${set.value}` : 'table'))
 const avgOn = computed(() => state.avg && simOk.value)
 const pick = computed(() => {
   const p = state.pick ?? Math.round(at.value.mean)
@@ -222,13 +228,14 @@ const readout = computed(() => {
     rows.push({ label: `bar at ${pick.value}, average`, value: fmt(at.value.avg[k.value], { digits: 1 }), tone: 'accent' })
     rows.push({ label: 'its spread from set to set', value: fmt(at.value.spread[k.value], { digits: 1 }) })
   }
-  if (state.bars && avgOn.value) rows.push({ label: `bars ${reach.value.c0} to ${reach.value.c1} within ± √*n*`, value: `${reach.value.hit} of ${reach.value.of}` })
+  if (state.bars && avgOn.value) rows.push({ label: `${shownName.value}: bars within ± √*n*`, value: `${reach.value.hit} of ${reach.value.of}` })
   if (props.gaussian) {
     const lo = Math.ceil(at.value.mean - sigma.value - 1e-9)
     const hi = Math.floor(at.value.mean + sigma.value + 1e-9)
-    let inside = 0
-    shown.value.forEach((c, i) => { if (first.value + i >= lo && first.value + i <= hi) inside += c })
-    rows.push({ label: `counts from ${lo} to ${hi}`, value: `${fmt(inside)}, ${fmt((100 * inside) / shownStats.value.n, { digits: 1, unit: '%' })}` })
+    const within = (bars) => bars.reduce((a, c, i) => (first.value + i >= lo && first.value + i <= hi ? a + c : a), 0)
+    const inside = within(shown.value)
+    rows.push({ label: `${shownName.value}: counts ${lo} to ${hi}`, value: `${fmt(inside)}, ${fmt((100 * inside) / shownStats.value.n, { digits: 1, unit: '%' })}` })
+    if (avgOn.value) rows.push({ label: `average: counts ${lo} to ${hi}`, value: fmt((100 * within(at.value.avg)) / sim.value.intervals, { digits: 1, unit: '%' }), tone: 'accent' })
   }
   return rows
 })
@@ -245,7 +252,7 @@ const label = computed(() => (ready.value ? `intervals against particles per int
             <rect v-for="r in tableRects" :key="'t' + r.n" class="psc-table" :x="r.x" :y="r.y" :width="r.w" :height="r.h" />
             <rect v-for="r in setRects" :key="'s' + r.n" class="psc-set" :x="r.x" :y="r.y" :width="r.w" :height="r.h" />
             <path v-if="avgOn" class="psc-avg" :d="stairs" />
-            <path v-if="gaussian" class="dm-line" :d="bell" />
+            <path v-if="gaussian" class="psc-bell" :d="bell" />
             <template v-if="state.bars">
               <g v-for="r in roots" :key="'r' + r.n" :class="r.miss ? 'psc-miss' : 'psc-root'">
                 <line :x1="r.x" :x2="r.x" :y1="r.lo" :y2="r.hi" />
@@ -259,7 +266,7 @@ const label = computed(() => (ready.value ? `intervals against particles per int
             <rect v-if="e.kind === 'table'" class="psc-table" :x="ax.box.r - 30" :y="e.y - 6" width="18" height="11" />
             <rect v-else-if="e.kind === 'set'" class="psc-set" :x="ax.box.r - 30" :y="e.y - 6" width="18" height="11" />
             <path v-else-if="e.kind === 'avg'" class="psc-avg" :d="`M${ax.box.r - 32} ${e.y + 3}h8v-6h8v3h6`" />
-            <path v-else class="dm-line" :d="`M${ax.box.r - 32} ${e.y}h22`" />
+            <path v-else class="psc-bell" :d="`M${ax.box.r - 32} ${e.y}h22`" />
             <text class="dm-text dm-halo" :x="ax.box.r - 38" :y="e.y" dy="0.33em" text-anchor="end">{{ e.text }}</text>
           </g>
         </template>
@@ -281,6 +288,7 @@ const label = computed(() => (ready.value ? `intervals against particles per int
 .psc-table { fill: color-mix(in srgb, var(--fg) 30%, transparent); stroke: var(--fg); stroke-width: 1; }
 .psc-set { fill: color-mix(in srgb, var(--demo-c6) 55%, transparent); stroke: var(--demo-c6); stroke-width: 1; }
 .psc-avg { fill: none; stroke: var(--demo-c1); stroke-width: 1.8; stroke-linejoin: miter; }
+.psc-bell { fill: none; stroke: var(--demo-c3); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .psc-root line { stroke: var(--fg); stroke-width: 1.5; }
 .psc-root circle { fill: var(--fg); stroke: var(--bg); stroke-width: 1; }
 .psc-miss line { stroke: var(--demo-c2); stroke-width: 1.5; }

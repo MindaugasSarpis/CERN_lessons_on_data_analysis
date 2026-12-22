@@ -59,31 +59,28 @@ class: fill
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # The Mean and s of Four **Measurements**
 
-<div class="grid-2 gap-md mt-sm">
-
-<div>
+<div class="fig-fill grid-side mt-sm">
 
 <img class="fig" src="/figures/viz_p09_four_runs.svg">
 
-<div class="note-text mt-sm">x̄: add, divide by how many. s: the typical distance of one value from the mean; N − 1 below the line, here 3.</div>
+<div class="note-text">x̄: add, divide by how many. s: the typical distance of one value from the mean; N − 1 below the line, here 3.</div>
 
 </div>
 
-<div>
+<div class="mt-sm">
 
-<FormulaSteps steps="
+<FormulaSteps mode="morph" steps="
   \bar{x} = \frac{850 + 740 + 900 + 1070}{4}
-  = \frac{3560}{4} = 890.0
+  \bar{x} = \frac{850 + 740 + 900 + 1070}{4} = \frac{3560}{4} = 890.0
   s^2 = \frac{(−40)^2 + (−150)^2 + 10^2 + 180^2}{4 − 1}
-  = \frac{56\,600}{3} = 18\,866.7 \; \text{(km/s)}^2
-  s = 137.4 \; \text{km/s}
+  s^2 = \frac{(−40)^2 + (−150)^2 + 10^2 + 180^2}{4 − 1} = \frac{56\,600}{3} = 18\,866.7 \; \text{(km/s)}^2
+  s = \sqrt{18\,866.7} = 137.4 \; \text{km/s}
 " />
-
-</div>
 
 </div>
 
@@ -296,7 +293,7 @@ class: demo
 <!--
 **Do:** press "simulate 2608 intervals" twice and read the bar at 4 each time: 537, then 512, beside the table's 532; s 1.92 and 1.93 beside √3.87 = 1.97. Press "average of 100 000 simulations": the stepped line; at 4 it reads 508.4, spread 20.3. Press mean 100: s 10.05 beside √100 = 10.
 **Say:** the simulation is the dice experiment with many more rolls and a much smaller chance per roll. The bars move from set to set by about their own roots. With a mean of 3.87 the counts scatter by 1.97, with 100 by 10: the square root each time.
-**If asked:** mean 16 gives s 4.01, mean 1 gives 1.00. The sets are stored, so the same numbers come up every time; a press on a bar reads that bar.
+**If asked:** mean 16 gives s 4.01, mean 1 gives 1.00. The sets are stored, so the same numbers come up every time; a press on a bar reads that bar. "± √n" draws a bar on each count of the set shown; with the average on it counts the bars 0 to 11 that reach it: set 2, 10 of 12; the table alone, 8 of 12.
 (~4 min)
 -->
 
@@ -558,37 +555,42 @@ class: fill
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # The Heights as Powers of **e**
 
-<div class="card card-primary pad-compact mt-sm">
-
-e = 2.718…, a fixed number, as π = 3.14… is. At z = 1, 2, 3 the power z² ÷ 2 is 0.5, 2, 4.5.
-
-</div>
-
-<div class="grid-2 gap-md mt-sm">
+<div class="fig-fill grid-side mt-sm">
 
 <img class="fig" src="/figures/viz_p09_gauss_3.svg">
 
 <div>
 
+<div class="card card-primary pad-compact">
+
+e = 2.718…, a fixed number, as π = 3.14… is.
+
+</div>
+
+<div class="mt-md">
+
 <FormulaSteps steps="
   \frac{\text{height}}{\text{top}} = e^{−\frac{z^2}{2}}
 " />
 
+</div>
+
+</div>
+
+</div>
+
 <div v-click="1" class="mt-sm">
 
-<FormulaSteps at="2" steps="
-  e^{−0.5} = \frac{1}{\sqrt{2.718}} = \frac{1}{1.6487} = 0.607
-  e^{−2} = \frac{1}{2.718^2} = \frac{1}{7.39} = 0.135
-  e^{−4.5} = \frac{1}{e^{4.5}} = \frac{1}{90.0} = 0.011
+<FormulaSteps mode="morph" at="2" steps="
+  z = 1 : \; e^{−0.5} = \frac{1}{\sqrt{2.718}} = \frac{1}{1.6487} = 0.607
+  z = 2 : \; e^{−2} = \frac{1}{2.718^2} = \frac{1}{7.39} = 0.135
+  z = 3 : \; e^{−4.5} = \frac{1}{e^{4.5}} = \frac{1}{90.0} = 0.011
 " />
-
-</div>
-
-</div>
 
 </div>
 
@@ -629,51 +631,42 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # The Gaussian Curve and the Height of Its **Top**
 
-<div class="grid-2 gap-md mt-sm">
-
-<div>
+<div class="fig-fill grid-side mt-sm">
 
 <img class="fig" src="/figures/viz_p09_gauss_4.svg">
 
-$$
-\text{height} = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{z^2}{2}}, \quad z = \frac{x-\mu}{\sigma}
-$$
-
-</div>
-
 <div>
 
-<FormulaSteps at="1" steps="
-  \text{top} = \frac{1}{\sigma \sqrt{2 \pi}}
-  = \frac{1}{79.0 \times 2.507}
-  = 0.005049 \; \text{per km/s}
-" />
+$$
+\text{height} = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{z^2}{2}}
+$$
 
-<div v-click="3" class="mt-sm">
-
-<FormulaSteps steps="
-  \times \; 100 \; \text{values} \times 50 \; \text{km/s} = 25.2 \; \text{per bin}
-" />
-
-</div>
-
-<div v-click="4" class="mt-sm">
-
-<FormulaSteps steps="
-  \text{one width out:} \; 25.2 \times 0.607 = 15.3
-" />
-
-</div>
-
-</div>
-
-</div>
+$$
+z = \frac{x-\mu}{\sigma}
+$$
 
 <div class="note-text mt-sm">Curve: 25.2, 15.3, 3.4, 0.28 per bin at z = 0, 1, 2, 3 · file: 28; 12 and 10; 1 and 3; 1 and 1.</div>
+
+</div>
+
+</div>
+
+<div class="mt-sm">
+
+<FormulaSteps mode="morph" steps="
+  \text{top} = \frac{1}{\sigma \sqrt{2 \pi}}
+  \text{top} = \frac{1}{\sigma \sqrt{2 \pi}} = \frac{1}{79.0 \times 2.507}
+  \text{top} = \frac{1}{\sigma \sqrt{2 \pi}} = \frac{1}{79.0 \times 2.507} = 0.005049 \; \text{per km/s}
+  0.005049 \times 100 \; \text{values} \times 50 \; \text{km/s} = 25.2 \; \text{per bin}
+  \text{one width out:} \; 25.2 \times 0.607 = 15.3 \; \text{per bin}
+" />
+
+</div>
 
 <!--
 **Say:** the factor in front makes the whole area 1, so an area under the curve is a share of the values.
@@ -869,7 +862,7 @@ hideInToc: true
 
 # The Sum of N **Measurements**
 
-<div class="grid-side gap-md mt-md">
+<div class="grid-main gap-md mt-md">
 
 <FormulaSteps steps="
   \sigma_{\text{sum}}^2 = s^2 + s^2 + \ldots = N s^2
@@ -1396,9 +1389,16 @@ class: demo
 
 # A Count with a Large Mean Is Nearly **Gaussian**
 
-<div class="note-text">Mean 100: counts from 90 to 110 hold 70.65%; the Gaussian with μ = 100, σ = 10 from 89.5 to 110.5 holds 70.63%, from 90 to 110 68.3%.</div>
+<div class="note-text">Mean 100, counts from 90 to 110: expected 70.65% of the intervals; the Gaussian with μ = 100, σ = 10 holds 70.63% from 89.5 to 110.5, 68.3% from 90 to 110.</div>
 
 <PoissonCounts src="p9_rutherford" :mean="100" :intervals="2608" :moments="100000" :seed="2027" gaussian instruction="Choose a mean, then simulate 2608 intervals." class="fig-fill mt-sm" />
+
+<!--
+**Do:** the opening state: mean 100, set 1 under the Gaussian with centre 100 and width 10; s 10.05; set 1 holds 1822 of its 2608 intervals from 90 to 110, 69.9%. Press "simulate 2608 intervals": set 2, 1856, 71.2%. Press "average of 100 000 simulations": the stepped line lies on the curve; the average holds 70.7% from 90 to 110, the caption's 70.65% to one decimal.
+**Say:** one set scatters about the expected share, as its bars scatter about the curve. The Gaussian needs the half steps, 89.5 to 110.5, because a count is a whole number.
+**If asked:** press 3.87: the curve with centre 3.87 and width 1.97 does not stop at 0 particles, and the bars are not alike on both sides; from 2 to 5 the table holds 1848, 70.9%.
+(~0 min)
+-->
 
 ---
 hideInToc: true
@@ -1495,6 +1495,12 @@ class: demo
 <div class="note-text">Random: 17.1 against 17.7. In a row, the 81 windows of 20 neighbouring runs: 32.4.</div>
 
 <MeanSpread src="p9_michelson" field="speed" mode="random" order-switch :n="20" :chips="[1, 4, 16, 20, 100]" unit="km/s" x-label="speed − 299 000 (km/s)" :x-min="600" :x-max="1100" noun="measurements" instruction="Switch from random draws to runs in a row." class="fig-fill mt-sm" />
+
+<!--
+**Do:** the opening state: random draws, N = 20; the 1000 means spread by 17.1 km/s beside s ÷ √20 = 17.7. Press "runs in a row": the 81 means of 20 neighbouring runs spread by 32.4. Press 16: 85 means, 34.5 beside 19.8. Press 4: 97 means, 55.7 beside 39.5.
+**Say:** neighbouring runs share something, so their means scatter more than s ÷ √N at every N shown.
+(~0 min)
+-->
 
 ---
 hideInToc: true

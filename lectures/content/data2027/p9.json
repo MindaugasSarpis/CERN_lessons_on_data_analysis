@@ -1399,6 +1399,15 @@
    "unit": "of 2608, %",
    "how": "counts from 90 to 110 in the first stored set at mean 100 (the opening state of slide 57's demo)"
   },
+  "ftc2.mean100_set2_avg": {
+   "value": [
+    1856,
+    71.1656442,
+    70.6734241
+   ],
+   "unit": "of 2608, %, %",
+   "how": "counts from 90 to 110 in the second stored set at mean 100; the share of the same counts in the average of the 100 000 sets (slide 57's demo after \"simulate\" and after \"average\")"
+  },
   "slide15.counts": {
    "value": [
     100.48383,

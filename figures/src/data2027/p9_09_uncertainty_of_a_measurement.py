@@ -611,6 +611,11 @@ put("slide14.mean1_bars", [v for b in S1["sets"] for v in b], "intervals",
 in_1sigma = int(np.sum((m100 >= 90) & (m100 <= 110)))
 put("ftc2.mean100_set", [in_1sigma, 100 * in_1sigma / NI], "of 2608, %",
     "counts from 90 to 110 in the first stored set at mean 100 (the opening state of slide 57's demo)")
+in_set2 = int(sum(S100["sets"][1][n - S100["first"]] for n in range(90, 111)))
+in_avg = sum(S100["avg"][n - S100["first"]] for n in range(90, 111))
+put("ftc2.mean100_set2_avg", [in_set2, 100 * in_set2 / NI, 100 * in_avg / NI], "of 2608, %, %",
+    "counts from 90 to 110 in the second stored set at mean 100; the share of the same counts in the "
+    "average of the 100 000 sets (slide 57's demo after \"simulate\" and after \"average\")")
 
 # share, rate, propagation
 put("slide15.counts", [math.sqrt(NP), math.sqrt(532), math.sqrt(57)], "", "√10 097, √532, √57", brief="100, 23, 7.5")

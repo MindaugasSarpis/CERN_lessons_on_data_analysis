@@ -20,10 +20,13 @@
   default_rng(2027), four decimals; the largest |z| is 4.23).
 
   Left: the triangle with sides σ₁ and σ₂ (second colour) and its long side
-  (third colour), the same px per unit on both sides. Right: the histograms of
+  (third colour), the same px per unit on both sides, so with 100 and 1 it is
+  as flat as the numbers say; the long side's number stands off the line on
+  its outer side at every shape. Right: the histograms of
   the first deviation, the second deviation and their sum in three rows on one
   axis, ± 4.3 long sides wide, each row scaled to its own tallest bar; under
-  each, a bracket of ± its spread with the number.
+  each, a bracket of ± its spread with the number, clear of the ticks of the
+  axis below.
 
   Numbers checked (p9.json slide32.stored_spreads, slide32.presets, slide33.sqrt_3_4)
     3 and 4:   long side 5.00, sums 5.03, plain sum 7 (first 3.03, second 4.00)
@@ -84,7 +87,13 @@ const tri = computed(() => {
   const ox = m.l + (w - a) / 2
   const oy = m.t + h - (h - b) / 2
   const q = Math.min(9, a, b)
-  return { ox, oy, a, b, q, show: boxT.w > 0 && boxT.h > 0 }
+  // the long side's number: 12 px off its middle, on the side away from the right angle
+  const len = Math.hypot(a, b) || 1
+  const nx = b / len
+  const ny = a / len
+  const lx = ox + a / 2 + 12 * nx
+  const ly = oy - b / 2 - 12 * ny + 5 * (1 - ny)
+  return { ox, oy, a, b, q, lx, ly, show: boxT.w > 0 && boxT.h > 0 }
 })
 
 // ---- the three histograms
@@ -118,8 +127,8 @@ const rows = computed(() => {
   const rowH = A.box.h / 3
   return rowsData.value.map((r, i) => {
     const top = A.box.t + i * rowH
-    const base = top + rowH - 20
-    const tall = rowH - 20 - 8
+    const base = top + rowH - 26
+    const tall = rowH - 26 - 8
     const peak = Math.max(1, ...r.counts)
     let d = ''
     r.counts.forEach((c, k) => {
@@ -128,7 +137,7 @@ const rows = computed(() => {
       const x1 = A.x(-HALF * L + (k + 1) * r.width)
       d += `M${x0.toFixed(1)} ${base.toFixed(1)}V${(base - (tall * c) / peak).toFixed(1)}H${x1.toFixed(1)}V${base.toFixed(1)}`
     })
-    const y = base + 9
+    const y = base + 10
     const xa = A.x(-r.spread)
     const xb = A.x(r.spread)
     return {
@@ -165,7 +174,7 @@ const readout = computed(() => [
           <line class="ais-long" :x1="tri.ox" :y1="tri.oy - tri.b" :x2="tri.ox + tri.a" :y2="tri.oy" />
           <text class="ais-in ixf-text" :x="tri.ox + tri.a / 2" :y="tri.oy + 22" text-anchor="middle"><DemoSym svg :text="`*σ*_1 = ${fmt(state.s1)}`" /></text>
           <text class="ais-in ixf-text" :x="tri.ox - 9" :y="tri.oy - tri.b / 2 + 5" text-anchor="end"><DemoSym svg :text="`*σ*_2 = ${fmt(state.s2)}`" /></text>
-          <text class="ais-out ixf-text dm-halo" :x="tri.ox + tri.a / 2 + 9" :y="tri.oy - tri.b / 2 - 7">{{ num(long) }}</text>
+          <text class="ais-out ixf-text dm-halo" :x="tri.lx" :y="tri.ly">{{ num(long) }}</text>
         </g>
       </DemoPlot>
       <DemoPlot v-slot="{ id }" :box="boxH" :label="`histograms of the first deviation, the second deviation and their sum; the sums spread by ${num(sumSpread)}`">
