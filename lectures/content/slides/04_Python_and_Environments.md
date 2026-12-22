@@ -225,13 +225,17 @@ print(highest - first)      # 116.63
 
 <div class="card card-primary pad-compact mt-md">
 
-`=`: work out the right side, then put the name on it. `#`: the rest of the line is for the reader.
+| | |
+|--|--|
+| `=` | works out the right side, then puts the name on it |
+| `#` | the rest of the line is for the reader |
+| `print(…)` | a **function**: named steps, their input in brackets. `print` writes its input to the terminal |
 
 </div>
 
 <!--
 **Ask:** what does `print(first)` show, the word or the number?
-**Say:** the number, 315.71: a name stands for its value.
+**Say:** the number, 315.71: a name stands for its value. `print` is the first function: its name, then its input in brackets. The next one, `len`, also gives a result back.
 (~2 min)
 -->
 
@@ -262,10 +266,11 @@ print(len(year_1959))     # 12
 ```
 ````
 
-<div class="note-text mt-sm">Positions are counted from 0. <code>len</code> counts the items.</div>
+<div class="note-text mt-sm">Positions are counted from 0. <code>len(…)</code>: a function that counts the items and gives the number back.</div>
 
 <!--
 **Ask:** which month is position 4? May, the highest of the year.
+**Say:** `len(year_1959)` stands for the number it gives back, 12; `print` then shows it. The inner brackets are worked out first.
 (~2.5 min)
 -->
 
@@ -500,9 +505,11 @@ class: demo
 
 <TraceLoop src="p4_co2" values="year_1959" unit="ppm" class="fig-fill mt-sm" />
 
+<div class="note-text mt-sm"><code>round(x, 2)</code>: a function of two inputs, a number and how many decimals to keep.</div>
+
 <!--
 **Do:** "step" twice, the room says each total first (315.58, then 632.07); then "run": the other ten turns, total 3791.78, count 12, printed `12 315.98`.
-**Say:** the two sheets of the room are two names; the computer keeps the total. The lit lines are the ones this turn ran. `round(x, 2)` keeps two decimals.
+**Say:** the two sheets of the room are two names; the computer keeps the total. The lit lines are the ones this turn ran. `round` keeps two decimals of the mean.
 **If asked:** unrounded, the second total prints 632.0699999999999: a float is rounded.
 (~3 min)
 -->
@@ -513,11 +520,11 @@ hideInToc: true
 
 # The Mean of the Twelve **Months** of 1959
 
-<FormulaSteps steps="
+<FormulaSteps mode="morph" steps="
   \text{mean} = \frac{\text{total}}{\text{count}}
-  = \frac{315.58 + 316.49 + \ldots + 315.58}{12}
-  = \frac{3791.78}{12}
-  = 315.98 \,\text{ppm}
+  \text{mean} = \frac{315.58 + 316.49 + \ldots + 315.58}{12}
+  \text{mean} = \frac{3791.78}{12}
+  \text{mean} = \frac{3791.78}{12} = 315.98 \,\text{ppm}
 " />
 
 <div v-click class="mt-md">
@@ -525,15 +532,18 @@ hideInToc: true
 ```py {monaco-run} {autorun:false}
 year_1959 = [315.58, 316.49, 316.65, 317.72, 318.29, 318.15,
              316.54, 314.80, 313.84, 313.33, 314.81, 315.58]
-print(round(sum(year_1959) / len(year_1959), 2))   # 315.98
+total = sum(year_1959)      # about 3791.78
+count = len(year_1959)      # 12
+mean = total / count        # about 315.98
+print(round(mean, 2))       # 315.98
 ```
 
 </div>
 
 <!--
-**Say:** `sum` and `len` are built in; the loop is what they do. This is the 315.98 of the opening figure.
-**If asked:** unrounded, `sum` gives 315.9816666666666 and the loop 315.9816666666667: the last digit of a float.
-(~2.5 min)
+**Say:** `sum` and `len` come with Python; the loop is what they do. One function a line, each result with its name. This is the 315.98 of the opening figure.
+**If asked:** unrounded, `sum` gives 3791.7799999999997, and the mean is 315.9816666666666; the loop's mean is 315.9816666666667: the last digit of a float.
+(~3 min)
 -->
 
 ---
@@ -772,6 +782,33 @@ print(825 // 12, 825 % 12)   # 68 9
 hideInToc: true
 ---
 
+# Functions So Far: **Input** and Result
+
+<div class="card card-primary pad-compact mt-md">
+
+| Call | Input | Result |
+|--|--|--|
+| `len(year_1959)` | a list | <code v-click="1">12</code> |
+| `float("315.71")` | a text | <code v-click="1">315.71</code> |
+| `int("1958")` | a text | <code v-click="1">1958</code> |
+| `"1958,3".split(",")` | the text before the dot; where to cut | <code v-click="1">['1958', '3']</code> |
+| `round(315.9817, 2)` | a number; how many decimals | <code v-click="1">315.98</code> |
+| `yearly_mean(rows, 1959)` | the 825 rows; a year | <code v-click="2">315.9816666666667</code> |
+
+</div>
+
+<div v-click="2" class="note-text mt-sm">Python does not come with <code>yearly_mean</code>: we write it.</div>
+
+<!--
+**Ask:** what goes in and what comes out, line by line? The first click shows five results.
+**Say:** a function is known by its input and its result. The last row is the one this question needs: the rows and a year in, that year's mean out, on the second click.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
 # Write a Step **Once**: `def`
 
 ````md magic-move {lines: true}
@@ -954,10 +991,47 @@ hideInToc: true
 <div class="note-text mt-sm">Chats 1 and 2: <code>d["decade"] = (d["year"] // 10) * 10</code></div>
 
 <!--
-**Say:** count the rows first; then the months in each group; then one year by hand, from twelve numbers of the file. `// 10 * 10` cuts the record at 1960, 1970, …: the first "decade" holds 22 months, the last 83. Their change of the decade means reads 4.64 ppm for the 1960s.
-**Ask:** which of the three checks catches decades cut at 1960, 1970, …? The months per group.
+**Say:** count the rows first; then the months in each group; then one year by hand, from twelve numbers of the file.
+**Ask:** which of the three checks fails? The months per group: 22 and 83, not 120.
 **Say:** chat 2 also printed the hand numbers, 8.64 and 26.34, as a side check; it led with the fitted lines.
 (~3 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# Decades Cut at 1960, 1970, …: 22 and 83 **Months**
+
+<div class="grid-2 gap-md mt-sm">
+
+<FormulaSteps steps="
+  1958 \,\text{//}\, 10 = 195
+  195 \times 10 = 1950
+" />
+
+<div v-click="2">
+
+<FormulaSteps at="3" steps="
+  \text{1950s:} \; 10 + 12 = 22 \,\text{months}
+  \text{2020s:} \; 6 \times 12 + 11 = 83 \,\text{months}
+" />
+
+</div>
+
+</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p04_decades.svg">
+
+<div class="note-text mt-sm">Chats 1 and 2 printed this change too: 4.64 and 4.6 ppm. By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
+
+<!--
+**Say:** the machine's line, on one year: `1958 // 10` counts the whole tens, 195; times 10 it is 1950, the group's name. 2026 gives 2020.
+**Say:** then the months, a line a click: 10 of 1958 and 12 of 1959; six full years, 2020 to 2025, and 11 months of 2026.
+**Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months. Half of 22 is 11 months to the end of 1959, half of 120 is 60 months into the 1960s: 11 + 60 = 71 months, 5.9 years.
+**If asked:** 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months, near the 8.64 of 1959 to 1969.
+(~2 min)
 -->
 
 ---
@@ -1111,7 +1185,7 @@ hideInToc: true
 class: demo
 ---
 
-# A Traceback Through Two Files, Read from the Last Line **Up**
+# A Traceback Through Two Files, Read **Upward**
 
 <TracebackSteps src="p4_tracebacks" case="1" class="fig-fill mt-sm" />
 
@@ -1203,27 +1277,50 @@ class: live
 
 # Activation Puts the Environment **First** on `PATH`
 
-<div v-click class="card card-primary pad-compact mt-md">
+<div class="grid-2 gap-md mt-md">
 
-## 💻 **zsh · Git Bash**
+<div v-click class="card card-primary pad-compact">
+
+## 💻 **zsh (Linux)**
 
 ```text
+(base) $ echo $PATH | tr ':' '\n'
+…/bin
+…/condabin
+/usr/local/bin
+...
 (base) $ type python
-python is …/miniforge/base/bin/python
-(base) $ conda activate analysis
-(analysis) $ type python
-python is …/miniforge/base/envs/analysis/bin/python
+python is …/bin/python
 ```
 
 </div>
 
-<div class="note-text mt-sm">The shell takes the first folder of <code>PATH</code> that holds <code>python</code>.</div>
+<div v-click class="card card-primary pad-compact">
+
+## 💻 **zsh (Linux)**
+
+```text
+(analysis) $ echo $PATH | tr ':' '\n'
+…/envs/analysis/bin
+…/condabin
+/usr/local/bin
+...
+(analysis) $ type python
+python is …/envs/analysis/bin/python
+```
+
+</div>
+
+</div>
+
+<div class="note-text mt-sm"><code>PATH</code>: the folders the shell searches, the first one first. <code>…</code>: Miniforge's folder. In Git Bash: <code>…/envs/analysis</code>, without <code>bin</code>.</div>
 
 <!--
-**Live:** in a terminal, `type python`, `conda activate analysis`, `type python`: the prompt changes from `(base)` to `(analysis)`. The card on the click is the fallback.
-**Ask:** which `python` answers after activation?
-**Say:** nothing is copied; one list changes order. `…` is `/opt/homebrew/Caskroom` on a Mac with Homebrew; in Git Bash the path is `/c/Users/<you>/miniforge3/envs/analysis/python`.
-(~3 min)
+**Live:** in a terminal, `echo $PATH | tr ':' '\n'` and `type python`; then `conda activate analysis` and the same two lines: the prompt changes from `(base)` to `(analysis)`. The two cards on the clicks are the fallback.
+**Ask:** which line of the list changed? The first; so another `python` answers.
+**Say:** `PATH` is one text with a `:` between folders; `tr` puts each on a line of its own. Nothing is copied: the environment's `bin` takes the place of base's.
+**If asked:** the cards were recorded on Linux with zsh. `…` is `/opt/homebrew/Caskroom/miniforge/base` on a Mac with Homebrew; in Git Bash the path is `/c/Users/<you>/miniforge3/envs/analysis/python`, without `bin`.
+(~3.5 min)
 -->
 
 ---
@@ -1235,11 +1332,24 @@ class: demo
 
 <TracebackSteps src="p4_tracebacks" case="2" class="fig-fill mt-sm" />
 
+<div v-click class="card card-primary pad-compact mt-sm">
+
+## 💻 **zsh · Git Bash**
+
+```text
+(analysis) $ conda install numpy pandas matplotlib
+```
+
+Three packages asked for, 115 installed (Linux). Our `rise.py` imports none of them.
+
+</div>
+
 <!--
 **Do:** click the last line (what: `ModuleNotFoundError: No module named 'numpy'`), then the frame (where: `machine_rise.py`, line 2, the `import`).
 **Ask:** what has to change, the script or the environment?
 **Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy.
-(~3 min)
+**Say:** on the click: the environment changes. The script imports NumPy, pandas and Matplotlib; NumPy comes first, so the traceback names it alone.
+(~3.5 min)
 -->
 
 ---
@@ -1266,6 +1376,7 @@ $ conda env create -f environment.yml
 
 </div>
 
+````md magic-move
 ```yaml
 name: analysis
 channels:
@@ -1273,11 +1384,22 @@ channels:
 dependencies:
   - python=3.14
 ```
+```yaml
+name: analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - pandas
+  - numpy
+  - matplotlib
+```
+````
 
 </div>
 
 <!--
-**Say:** the environment as a text file, kept beside the script.
+**Say:** the environment as a text file, kept beside the script: first as `rise.py` needs it; on the click, after the install for the machine's script. Only what was asked for is listed, not the 115.
 **If asked:** delete the last line, `prefix:`, which names a folder on this laptop.
 (~2 min)
 -->

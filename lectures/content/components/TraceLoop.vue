@@ -1,7 +1,10 @@
 <!--
   TraceLoop — a loop that keeps a running total and a count, run one turn at
-  a time: the code with a pointer, the list with the item of this turn, and
-  a table that gains a row a turn.
+  a time: the list with the item of this turn, the code with a pointer and
+  the line it prints under it; at the right, under the buttons, a table that
+  starts with the values before the loop and gains a row a turn.
+  Code, list and table are in the larger step of the theme's scale
+  (--font-size-lg), to be read from the back of a room.
 
     <TraceLoop src="p4_co2" values="year_1959" unit="ppm" class="fig-fill mt-sm" />
     <TraceLoop src="p4_co2" values="sdev_1974" name="cells" unit="ppm" with-if class="fig-fill mt-sm" />
@@ -48,7 +51,6 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import DemoFrame from './demo/DemoFrame.vue'
 import DemoButtons from './demo/DemoButtons.vue'
-import DemoReadout from './demo/DemoReadout.vue'
 import CodeLines from './edition2027/CodeLines.vue'
 import { useData } from './demo/useData.js'
 import { useDemoSync } from './demo/useDemoSync.js'
@@ -178,9 +180,14 @@ const cells = computed(() => list.value.map((value, pos) => {
   const past = pos < turn.value
   return { pos, text: val(value), current: pos === turn.value - 1, past, skipped: past && t.skipped, mark: past && !t.skipped && value < 0 }
 }))
-const allRows = computed(() => trace.value.slice(0, turn.value).filter((t) => !t.skipped))
+// the first row is the two lines before the loop: total 0.0, count 0
+const allRows = computed(() => [
+  { pos: -1, value: null, total: 0.0, count: 0 },
+  ...trace.value.slice(0, turn.value).filter((t) => !t.skipped),
+])
 // The table shows as many turns as its box holds: the last ones, under a row "…".
-const ROW = 20
+const ROW = 23    // px, the row height set in the style below
+const HEAD = 25
 const tableBox = ref(null)
 const tableH = ref(0)
 let ro = null
@@ -190,22 +197,20 @@ onMounted(() => {
 })
 watch(tableBox, (el) => { if (el && ro) ro.observe(el) })
 onBeforeUnmount(() => ro?.disconnect())
-const maxRows = computed(() => (tableH.value ? Math.max(3, Math.floor((tableH.value - 24) / ROW)) : 12))
+const maxRows = computed(() => (tableH.value ? Math.max(3, Math.floor((tableH.value - HEAD) / ROW)) : 13))
 const rows = computed(() => (allRows.value.length <= maxRows.value ? allRows.value : allRows.value.slice(allRows.value.length - (maxRows.value - 1))))
 const cut = computed(() => allRows.value.length > maxRows.value)
 
-const readout = computed(() => [
-  // before the first item is added the total is the 0.0 of the first line
-  { label: 'total', value: now.value.count ? val(round(now.value.total, 2)) : '0.0', unit: props.unit, tone: 'accent' },
-  { label: 'count', value: fmt(now.value.count) },
-  { label: 'printed', value: printed.value, tone: done.value ? undefined : 'dim' },
+const buttons = computed(() => [
+  { id: 'step', label: 'step', disabled: done.value },
+  { id: 'run', label: playing.value ? 'stop' : 'run' },
+  ...(props.withIf ? [{ id: 'if', label: 'with the if' }] : []),
 ])
-const buttons = computed(() => [{ id: 'step', label: 'step', disabled: done.value }, { id: 'run', label: playing.value ? 'stop' : 'run' }])
 const label = computed(() => (ready.value ? `the loop over ${N.value} values after ${turn.value} turns: total ${val(round(now.value.total, 2))}, count ${now.value.count}` : ''))
 </script>
 
 <template>
-  <DemoFrame class="tl" :ready="ready" side="13.5rem" instruction="Step: say the next total before it appears.">
+  <DemoFrame class="tl" :ready="ready" side="19rem" instruction="Step: say the next total before it appears.">
     <template #plot>
       <figure class="demo-plot demo-plot-plain tl-plot" role="img" :aria-label="label">
         <div class="tl-list">
@@ -214,42 +219,41 @@ const label = computed(() => (ready.value ? `the loop over ${N.value} values aft
             <span class="tl-val">{{ c.text }}</span>
           </div>
         </div>
-        <div class="tl-main">
-          <CodeLines :blocks="blocks" />
-          <div ref="tableBox" class="tl-table">
-            <table class="demo-table">
-              <thead><tr><th>position</th><th>value</th><th>total</th><th>count</th></tr></thead>
-              <tbody>
-                <tr v-if="cut"><td>…</td><td /><td /><td /></tr>
-                <tr v-for="r in rows" :key="r.pos" :class="{ on: r.pos === turn - 1, 'tl-row-mark': r.value < 0 }">
-                  <td>{{ r.pos }}</td><td>{{ val(r.value) }}</td><td>{{ val(round(r.total, 2)) }}</td><td>{{ r.count }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <CodeLines :blocks="blocks" />
+        <div class="tl-out"><span class="tl-out-label">printed</span><span class="tl-out-text" :class="{ 'tl-out-none': !done }">{{ printed }}</span></div>
       </figure>
     </template>
     <template #controls>
-      <DemoButtons v-if="withIf" :buttons="buttons" @press="press" />
-      <DemoButtons v-if="withIf" :buttons="[{ id: 'if', label: 'with the if' }]" :active="state.useIf ? 'if' : null" reset @press="press" @reset="reset" />
-      <DemoButtons v-else :buttons="buttons" reset @press="press" @reset="reset" />
+      <DemoButtons :buttons="buttons" :active="state.useIf ? 'if' : null" reset @press="press" @reset="reset" />
     </template>
     <template #readout>
-      <DemoReadout :rows="readout" />
+      <div ref="tableBox" class="tl-table">
+        <table class="demo-table">
+          <thead><tr><th>position</th><th>value</th><th>total ({{ unit }})</th><th>count</th></tr></thead>
+          <tbody>
+            <tr v-if="cut"><td>…</td><td /><td /><td /></tr>
+            <tr v-for="r in rows" :key="r.pos" :class="{ on: r.pos === turn - 1, 'tl-row-mark': r.value !== null && r.value < 0 }">
+              <template v-if="r.pos < 0"><td>start</td><td /><td>0.0</td><td>0</td></template>
+              <template v-else><td>{{ r.pos }}</td><td>{{ val(r.value) }}</td><td>{{ val(round(r.total, 2)) }}</td><td>{{ r.count }}</td></template>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </template>
   </DemoFrame>
 </template>
 
 <style scoped>
-.tl-plot { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0.7rem; }
-.tl-list { display: flex; gap: 3px; min-width: 0; }
-.tl-cell { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0.1rem; }
-.tl-pos { text-align: center; font-size: 0.8rem; line-height: 1.05rem; color: var(--dim); }
+.tl { --tl-type: calc(var(--card-text) * 1.18); }            /* the theme's --font-size-lg, of 1rem */
+.tl-plot { display: flex; flex-direction: column; gap: 0.6rem; font-size: var(--card-text); }
+/* the list in two rows of six, so that its numbers are as large as the code */
+.tl-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem 0.4rem; min-width: 0; }
+.tl-cell { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.tl-pos { text-align: center; font-size: 0.92em; line-height: 1.05rem; color: var(--dim); }
 .tl-val {
   text-align: center;
-  font-size: 0.85rem;
-  line-height: 1.7rem;
+  font-size: var(--font-size-lg);
+  line-height: 1.65rem;
   white-space: nowrap;
   color: var(--fg);
   border: 1px solid var(--hair-strong);
@@ -263,11 +267,18 @@ const label = computed(() => (ready.value ? `the loop over ${N.value} values aft
 .tl-current.tl-mark .tl-val { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 13%, transparent); color: var(--warn); }
 .tl-current.tl-skipped .tl-val { border-color: var(--dim); background: none; color: var(--dim); }
 .tl-current .tl-pos { color: var(--fg); }
-.tl-main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; min-width: 0; min-height: 0; align-items: start; }
-/* no overflow: hidden here: a table wider than its place has to show in scripts/check-demos.mjs (the plot's box is checked) */
-.tl-table { align-self: stretch; min-width: 0; min-height: 0; }
-.tl-table :deep(tr) { height: 20px; }
-.tl-table :deep(th) { line-height: 1.2; }
-.tl-table :deep(td) { line-height: 1.2; }
-.tl :deep(.demo-table tr.tl-row-mark td) { color: var(--warn); }
+.tl :deep(.cl) { --slidev-code-font-size: var(--tl-type); --slidev-code-line-height: 26px; flex: 0 0 auto; }
+/* the printed line, in the code's column of text (the block's border and padding, the gutter) */
+.tl-out { display: flex; align-items: baseline; gap: 0.9rem; padding-left: calc(1.65rem + 3px); font-size: var(--tl-type); line-height: 1.5rem; }
+.tl-out-label { color: var(--dim); font-size: 0.86em; }
+.tl-out-text { font-family: var(--font-mono); letter-spacing: 0; white-space: pre; color: var(--fg); }
+.tl-out-text.tl-out-none { color: var(--dim); }
+.tl :deep(.demo-btn) { font-size: var(--card-text); }
+/* no overflow: hidden here: a table wider than its place has to show in scripts/check-demos.mjs */
+.tl-table { flex: 1 1 0; min-width: 0; min-height: 0; font-size: var(--card-text); }
+.tl-table .demo-table { font-size: var(--font-size-lg); }
+.tl-table tr { height: 23px; }
+.tl-table th { height: 25px; font-size: 0.8em; line-height: 1.2; }
+.tl-table td { line-height: 1.2; }
+.tl-table .demo-table tr.tl-row-mark td { color: var(--warn); }
 </style>

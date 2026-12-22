@@ -1543,6 +1543,41 @@
   "brief": 21.04,
   "agrees": false
  },
+ "co2.decade_means_1950s_1960s": {
+  "value": [
+   315.643,
+   320.287
+  ],
+  "unit": "ppm",
+  "how": "mean of the months of 1958 and 1959 in the file, and of the 120 months of the 1960s",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.decade_middles_1950s_1960s": {
+  "value": 71,
+  "unit": "months",
+  "how": "from the middle of the 1950s' months (1 February 1959) to the middle of the 1960s' (1 January 1965)",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.decade_rise_1950s_1960s_per_120": {
+  "value": 7.8,
+  "unit": "ppm per 120 months",
+  "how": "the change of the two means ÷ the months between their middles × 120",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
+ "co2.decade_group_of": {
+  "value": {
+   "1958 // 10": 195,
+   "1958 // 10 * 10": 1950,
+   "2026 // 10 * 10": 2020
+  },
+  "unit": "int",
+  "how": "the machine's line on the first and the last year",
+  "source": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+  "status": "computed"
+ },
  "co2.line_first_last_per_decade": {
   "value": 16.52,
   "unit": "ppm per decade",
@@ -1725,6 +1760,30 @@
   "brief": "315.98\n315.9816666666666",
   "agrees": true
  },
+ "py.s22_named": {
+  "value": [
+   "315.98",
+   "3791.7799999999997",
+   "12",
+   "315.9816666666666"
+  ],
+  "unit": "output lines",
+  "how": "slide 22, one function a line: printed, then total, count and mean unrounded",
+  "source": "local run",
+  "status": "computed"
+ },
+ "py.functions_so_far": {
+  "value": [
+   "315.71",
+   "1958",
+   "['1958', '3']",
+   "315.98"
+  ],
+  "unit": "output lines",
+  "how": "the slide 'Functions So Far' (its yearly_mean row: co2.mean_1959_loop_repr)",
+  "source": "local run",
+  "status": "computed"
+ },
  "py.s23_step1": {
   "value": [
    "True",
@@ -1776,13 +1835,13 @@
   "agrees": true
  },
  "py.s29": {
-  "value": "68 8",
+  "value": "68 9",
   "unit": "output",
-  "how": "slide 29",
+  "how": "slide 29: print(825 // 12, 825 % 12), the rows counted in the file; the same two numbers as co2.divmod_12",
   "source": "local run",
   "status": "computed",
   "brief": "68 8",
-  "agrees": true
+  "agrees": false
  },
  "py.mcq3": {
   "value": "2 0.68",
@@ -1836,7 +1895,7 @@
  "py.module_not_found_pandas": {
   "value": "ModuleNotFoundError: No module named 'pandas'",
   "unit": "error",
-  "how": "slide 46 expected case: `import pandas as pd` run with -I -S (no site-packages: an environment without the package)",
+  "how": "not on a slide: the brief of 17 December expected `import pandas` first; the recorded script imports NumPy first (py.module_not_found_numpy). Run with -I -S (no site-packages)",
   "source": "local run",
   "status": "computed",
   "brief": "ModuleNotFoundError: No module named 'pandas'",
@@ -1845,7 +1904,7 @@
  "py.module_not_found_numpy": {
   "value": "ModuleNotFoundError: No module named 'numpy'",
   "unit": "error",
-  "how": "slide 46: `import numpy as np` run with -I -S (no site-packages: an environment without the package)",
+  "how": "slide 46, the first import of the machine's script: `import numpy as np` run with -I -S (no site-packages: an environment without the package)",
   "source": "local run",
   "status": "computed"
  },
@@ -2661,6 +2720,62 @@
   "how": "the same dry run with uproot added, minus the Python-only list; sizes of the added packages summed",
   "source": "local run",
   "status": "computed"
+ },
+ "conda.path_base": {
+  "value": [
+   "…/bin",
+   "…/condabin",
+   "/usr/local/bin"
+  ],
+  "unit": "first lines",
+  "how": "echo $PATH | tr ':' '\\n' in (base)",
+  "source": "recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64)",
+  "status": "recorded"
+ },
+ "conda.path_analysis": {
+  "value": [
+   "…/envs/analysis/bin",
+   "…/condabin",
+   "/usr/local/bin"
+  ],
+  "unit": "first lines",
+  "how": "the same after conda activate analysis: base's bin is replaced, the rest stays",
+  "source": "recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64)",
+  "status": "recorded"
+ },
+ "conda.type_python": {
+  "value": [
+   "python is …/bin/python",
+   "python is …/envs/analysis/bin/python"
+  ],
+  "unit": "output",
+  "how": "type python in (base) and in (analysis)",
+  "source": "recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64)",
+  "status": "recorded"
+ },
+ "conda.machine_imports_adds": {
+  "value": 115,
+  "unit": "packages",
+  "how": "conda install numpy pandas matplotlib in an environment of Python 3.14 alone: 23 packages before, 138 after; numpy 2.5.5, pandas 3.1.2, matplotlib 3.11.2; the three imports then run",
+  "source": "recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64)",
+  "status": "recorded"
+ },
+ "conda.export_from_history": {
+  "value": {
+   "before": [
+    "python=3.14"
+   ],
+   "after": [
+    "python=3.14",
+    "pandas",
+    "numpy",
+    "matplotlib"
+   ]
+  },
+  "unit": "dependencies",
+  "how": "conda env export --from-history before and after that install, in the order printed",
+  "source": "recorded run, 22 December 2026 (conda 26.11.0, zsh 5.9, linux-64)",
+  "status": "recorded"
  },
  "cern.nanoaod_uproot": {
   "value": "uproot named",
