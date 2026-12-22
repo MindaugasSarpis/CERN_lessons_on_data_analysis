@@ -1828,6 +1828,13 @@ number, 52 is new, 52–53 are the deck's 53–54. 54 slides on the main path,
   neighbouring years alike (r = 0.51) ± 0.0028, ratio 1.6: on the answer
   slide as a number, derived in For the Curious (slide 59), checked with
   4000 simulated series (factor 1.75 against √3.04 = 1.74).
+- **Layout, from the first build of the deck** (22 December): slides 3, 11,
+  17 and 28 were wider or taller than the frame, and on 14 and 24 the formula
+  lay under the card beside it. The data cards are shorter and link each data
+  set's page (the files' addresses are on slide 9 and the lecture page); the
+  printed lines of slide 11 have a card of their own; 17's output is cut with
+  `...`; 14 and 24 use `grid-main`. GISTEMP's licence reads "no licence
+  stated", as on the FAIR slide.
 - **Paid with** the re-identification cases (this brief's slide 48, 2 min).
 
 `TwoTeams`, mode `difference`, as the deck uses it:

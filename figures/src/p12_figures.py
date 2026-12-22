@@ -22,7 +22,7 @@ baseline "The Baseline: the Mean of a Reference Period"; two_teams_trend
 "The Trend: the Slope of a Line Through 1970-2025"; tolerance "The Size of
 the Difference Between the Computed Mean and 1.0475"; packages "Two Packages
 Asked For, and the Packages They Bring"; chain_parallel "The Difference of
-the Two Trends, Rebuilt from a Fresh Clone". chain and chain_parallel are one
+the Trends from a Fresh Clone". chain and chain_parallel are one
 layout (_chain) on two widths: the second marks the two yearly steps, which
 no arrow joins.
 """

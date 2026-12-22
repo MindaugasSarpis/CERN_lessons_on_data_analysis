@@ -66,12 +66,12 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">An <strong>anomaly</strong>: a temperature minus its baseline, the mean of a reference period. GISTEMP: 1951–1980. HadCRUT5: 1961–1990.</div>
+<div class="note-text mt-sm">An <strong>anomaly</strong>: a temperature minus the mean of a reference period: 1951–1980 (GISTEMP), 1961–1990 (HadCRUT5).</div>
 
 <!--
 **Say:** two teams, each with its own method and code, answer one question: how much warmer the Earth's surface is than it was. Every hand-in so far was one script and an environment file; today several scripts are put in a chain that one command runs.
 **Do:** point at the two reference periods, and at `***` in GISTEMP's row of 2026.
-**If asked:** HadCRUT5 starts in 1850, GISTEMP in 1880. GISTEMP's page states no licence; it asks to be cited with the date of access, with Lenssen et al. (2024).
+**If asked:** HadCRUT5 starts in 1850, GISTEMP in 1880. The links open each data set's page; the files' own addresses are on the lecture page. GISTEMP's page states no licence; it asks to be cited with the date of access, with Lenssen et al. (2024).
 (~3 min)
 -->
 
@@ -304,10 +304,6 @@ hideInToc: true
 | Keeps | `Year`, `J-D` |
 | Drops | a row with `***` |
 
-```text
-147 rows read, 146 years kept, 1 dropped (2026: ***)
-```
-
 </div>
 
 <div class="card card-primary pad-compact table-compact">
@@ -320,11 +316,18 @@ hideInToc: true
 | Keeps | a year with 12 months |
 | Drops | a year with fewer |
 
-```text
-177 years read, 176 kept, 1 dropped (2026: 9 months)
-```
+</div>
 
 </div>
+
+<div class="card card-primary pad-compact mt-sm">
+
+## **What they print**
+
+```text
+147 rows read, 146 years kept, 1 dropped (2026: ***)
+177 years read, 176 kept, 1 dropped (2026: 9 months)
+```
 
 </div>
 
@@ -381,17 +384,17 @@ hideInToc: true
 
 # Moving a Series to the Baseline 1961–**1990**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-main gap-md mt-sm">
 
 <div class="card card-primary pad-compact">
 
 ## **GISTEMP**
 
 <FormulaSteps steps="
-  \text{baseline} = \frac{\text{sum of the 30 values, 1961–1990}}{30}
+  \text{baseline} = \frac{\text{sum of the 30 values}}{30}
   = \frac{2.99}{30}
   = 0.0997 °C
-  \text{2024 on 1961–1990} = 1.28 − 0.0997
+  \text{2024} = 1.28 − 0.0997
   = 1.18 °C
 " />
 
@@ -507,10 +510,9 @@ python scripts/test_trend.py
 
 ```text
 $ bash rebuild.sh
-147 rows read, 146 years kept, 1 dropped (2026: ***)
-177 years read, 176 kept, 1 dropped (2026: 9 months)
-baseline: 146 years on 1961-1990, 0.0997 and 0.0080 subtracted
-trend: +0.2021 and +0.2067 °C per decade, difference 0.0046
+...
+baseline: 146 years on 1961-1990, ...
+trend: +0.2021 and +0.2067 °C per decade, ...
 plot: results/two_teams.svg
 7 tests passed
 ```
@@ -687,7 +689,7 @@ hideInToc: true
 
 # The Mean of Four Years, by **Hand**
 
-<div class="grid-side gap-md mt-md">
+<div class="grid-main gap-md mt-md">
 
 <FormulaSteps steps="
   \bar{x} = \frac{0.85 + 0.89 + 1.17 + 1.28}{4}
@@ -708,7 +710,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">x̄, "x bar": the mean of the values.</div>
+<div class="note-text mt-md">Read "x bar": the mean of the values.</div>
 
 <!--
 **Say:** a pencil gives 1.0475, and so does any calculator. Nothing of the chain is needed for it. That is what makes it usable as a test: the number comes from outside the code.
@@ -795,7 +797,7 @@ hideInToc: true
 ```py {monaco-run} {autorun:false}
 four = [0.85, 0.89, 1.17, 1.28]
 size = abs(mean(four) - 1.0475)
-print(size)          # 2.220446049250313e-16
+print(size)          # 2.2...e-16
 print(size <= 1e-9)  # True
 ```
 
@@ -1400,7 +1402,7 @@ class: demo
 
 # The Yearly Difference Between the Two **Teams**
 
-<div class="note-text">HadCRUT5 minus GISTEMP, both on 1961–1990: 0.04 °C apart in a typical year. The line from 1970: +0.0046 ± 0.0016 °C per decade.</div>
+<div class="note-text">HadCRUT5 minus GISTEMP: 0.04 °C apart in a typical year. The line from 1970: +0.0046 ± 0.0016.</div>
 
 <TwoTeams src="p12_two_teams" mode="difference" :starts="[1970, 1980, 1990, 2000]" sync-id="difference" class="fig-fill mt-sm" />
 
@@ -1424,11 +1426,13 @@ hideInToc: true
 
 ## **From the two trends**
 
+σ₁, σ₂: their ±, if independent.
+
 <FormulaSteps steps="
   \sigma = \sqrt{\sigma_1^2 + \sigma_2^2}
   = \sqrt{0.0087^2 + 0.0086^2}
   = 0.0122
-  \frac{\text{difference}}{\sigma} = \frac{0.0046}{0.0122} = 0.4
+  \text{ratio} = \frac{0.0046}{0.0122} = 0.4
 " />
 
 </div>
@@ -1437,17 +1441,19 @@ hideInToc: true
 
 ## **From the difference in each year**
 
+Scatter: 0.0196 °C; GISTEMP's 0.1053.
+
 <FormulaSteps steps="
-  \text{its ±} = 0.0087 \times \frac{0.0196 °C}{0.1053 °C}
+  \text{±} = 0.0087 \times \frac{0.0196}{0.1053}
   = 0.0016
-  \frac{\text{difference}}{\text{its ±}} = \frac{0.0046}{0.0016} = 2.9
+  \text{ratio} = \frac{0.0046}{0.0016} = 2.9
 " />
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">σ₁, σ₂: the ± of the two trends, taken as independent. Both series miss their lines in the same years: 2024, +0.26 and +0.23 °C.</div>
+<div class="note-text mt-sm">Both series miss their lines in the same years: 2024, +0.26 and +0.23 °C.</div>
 
 <!--
 **Say:** left: σ₁ and σ₂ are the ± of the two trends; for two independent numbers the squares add, for a difference as for a sum. That says 0.4 of a ±: nothing to see. But a warm year is warm in both series, so the two misses are not independent: most of each cancels in the subtraction.
@@ -1462,7 +1468,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Difference of the Two Trends, Rebuilt from a Fresh **Clone**
+# The Difference of the Trends from a Fresh **Clone**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -1472,21 +1478,21 @@ class: fill
 
 | Checked by | Result |
 |--|--|
-| its ±, °C per decade | +0.0046 ± 0.0016; ± 0.0028 with neighbouring years alike |
-| another start year, 1990 | −0.0056 ± 0.0026 |
-| a fresh clone, one command | the same checksum |
-| seven tests, five seen to fail today | 7 of 7 pass |
-| a second team, its own method | 0.04 °C apart in a typical year |
+| from 1970, °C per decade | +0.0046 ± 0.0016 |
+| from 1990 | −0.0056 ± 0.0026 |
+| a fresh clone | the same checksum |
+| seven tests | 7 of 7 pass |
+| a second team | 0.04 °C apart in a typical year |
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">No arrow joins the two yearly steps: either may run first.</div>
+<div class="note-text mt-sm">With neighbouring years alike: ± 0.0028. No arrow joins the two yearly steps: either may run first.</div>
 
 <!--
 **Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild makes the number repeat; it does not decide what the number shows.
-**Say:** the two yearly tables do not depend on each other; steps like these can run at the same time.
+**Say:** five of the seven tests were seen to fail today. The two yearly tables do not depend on each other; steps like these can run at the same time.
 (~2 min)
 -->
 
@@ -1601,30 +1607,30 @@ hideInToc: true
 
 # The ± When Neighbouring Years Are **Alike**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-main gap-md mt-md">
 
 <FormulaSteps steps="
-  \text{factor on } \sigma^2 = 1 + 2 r + 2 r^2 + 2 r^3 + \ldots = \frac{1 + r}{1 − r}
-  1 + 2 \times (0.51 + 0.26 + 0.13 + \ldots) = 3.1
-  \frac{1 + 0.51}{1 − 0.51} = \frac{1.51}{0.49} = 3.1
+  \text{factor} = 1 + 2 r + 2 r^2 + \ldots = \frac{1 + r}{1 − r}
+  = 1 + 2 \times (0.51 + 0.26 + 0.13 + \ldots) = 3.1
+  = \frac{1 + 0.51}{1 − 0.51} = \frac{1.51}{0.49} = 3.1
   \text{±} = 0.0016 \times \sqrt{3.1} = 0.0028
-  \frac{0.0046}{0.0028} = 1.6
+  \text{ratio} = \frac{0.0046}{0.0028} = 1.6
 " />
 
 <div class="card card-primary pad-compact table-compact">
 
-| HadCRUT5 − GISTEMP, 1970–2025 | |
+| The yearly differences | |
 |--|--|
 | r, a year's miss and the next year's | 0.51 |
 | 56 years count as 56 ÷ 3.1 | 18 |
 | √3.1 | 1.8 |
-| the same factor in 4000 simulated series | 1.8 |
+| the same in 4000 simulated series | 1.8 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">Independent years: only each year with itself counts, 1. Alike: each neighbour adds r, before and after; two years apart r².</div>
+<div class="note-text mt-md">The factor is on σ². Each year counts once for itself, r for each neighbour, before and after, r² for each year two away.</div>
 
 ---
 hideInToc: true
@@ -1632,27 +1638,23 @@ hideInToc: true
 
 # Random Numbers from a Rule and a **Seed**
 
-<div class="grid-2 gap-md mt-sm">
-
 <FormulaSteps steps="
-  \text{next} = \text{remainder of } (5 \times \text{last} + 3) \div 16
-  \text{seed 7:} \quad 5 \times 7 + 3 = 38 = 2 \times 16 + 6 \to 6
+  \text{next} = \text{remainder of} \; (5 \times \text{last} + 3) \div 16
+  5 \times 7 + 3 = 38 = 2 \times 16 + 6 \to 6
   5 \times 6 + 3 = 33 = 2 \times 16 + 1 \to 1
-  \text{a year: } \frac{6}{16} \times 56 = 21 , \quad 1970 + 21 = 1991
+  \text{year} = 1970 + \frac{6}{16} \times 56 = 1991
 " />
 
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
-| Seed 7 | | | | | |
+| Seed 7 | 1st | 2nd | 3rd | 4th | 5th |
 |--|--|--|--|--|--|
 | number | 6 | 1 | 8 | 11 | 10 |
 | year drawn | 1991 | 1973 | 1998 | 2008 | 2005 |
 
 </div>
 
-</div>
-
-<div class="note-text mt-md">After 16 numbers 7 returns and the row repeats. Python's rule, the Mersenne Twister, repeats after 2<sup>19 937</sup> − 1 numbers.</div>
+<div class="note-text mt-md">After 16 numbers 7 returns and the row repeats. Python's rule, the Mersenne Twister, repeats after 2<sup>19 937</sup> − 1.</div>
 
 ---
 hideInToc: true
