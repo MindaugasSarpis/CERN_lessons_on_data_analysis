@@ -532,6 +532,26 @@ def root_numbers(paths):
     put("root.halving_chain", chain, "commits left", "ceil(k ÷ 2) from the count to 1", "computed",
         brief=[99811, 49906, 24953, 12477, 6239, 3120, 1560, 780, 390, 195, 98, 49, 25, 13, 7, 4, 2, 1])
     put("root.halvings", len(chain) - 1, "tests", "steps of the chain", "computed", brief=17)
+    # the first test of git bisect (For the Curious): why it leaves 49 991 commits and not half of them
+    known = f"^{first[-1]}"
+    bv = dict(l.split("=") for l in git(rb, "rev-list", "--bisect-vars", ROOT_TIP, known).replace("'", "").splitlines())
+    total = int(bv["bisect_all"])
+    reach = int(git(rb, "rev-list", "--count", bv["bisect_rev"], known).strip())
+    if total - reach - 1 != int(bv["bisect_good"]) or reach - 1 != int(bv["bisect_bad"]):
+        raise RuntimeError("git bisect's counts are not the commits up to the tested one and the rest")
+    put("root.bisect.candidates", total, "commits", "git rev-list --count <tip> ^16d6408: every commit but the one known "
+        "to be right", src_clone)
+    put("root.bisect.first_test", [bv["bisect_rev"][:10], reach, int(bv["bisect_good"]), int(bv["bisect_bad"]),
+                                   int(bv["bisect_steps"])],
+        "[commit, commits up to it, left if right, left if wrong, steps after it]",
+        "git rev-list --bisect-vars <tip> ^16d6408; Git prints the larger of the two counts, 'left to test after this'",
+        src_clone)
+    near = "9813ecf7dfbd9111db582cad03b8f5e0c3770170"
+    put("root.bisect.a_commit_at_the_half", [near[:10], int(git(rb, "rev-list", "--count", near, known).strip())],
+        "[commit, commits up to it]", "a commit at the half exists; Git takes the first it finds within 1 part in 1024 of "
+        "the half (function approx_halfway, bisect.c): |2 x commits up to it - all| < all / 1024", src_clone)
+    put("root.bisect.off_the_half", [abs(2 * reach - total), round(total / 1024, 1)], "[|2 x 49897 - 99889|, 99889 / 1024]",
+        "the first is smaller, so the commit is accepted", "computed")
     put("pow2.16_17", [2 ** 16, 2 ** 17], "", "2¹⁶, 2¹⁷", "computed", brief=[65536, 131072])
     c16, k = [16], 16
     while k > 1:
@@ -819,6 +839,9 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     ids["ad42fb5"] = made(P)
     g(P, "push", key="push_4")
     py(P, "python_after_remove")
+    # which commit to take back is read from the history: the last three, then what the newest changed
+    g(P, "log", "--oneline", "--decorate", "-3", key="log_before_revert")
+    g(P, "show", "--stat", "ad42fb5", key="show_removed")
     state["date"] = "10:35"
     g(P, "revert", "--no-edit", ids["ad42fb5"], key="revert_1")
     ids["007e2ba"] = made(P)
@@ -953,6 +976,7 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     g(P, "show", "--no-patch", "--format=%h parents: %p", "HEAD", key="merge_parents")
     g(P, "push", key="push_merge")
     g(P, "log", "--oneline", "--graph", key="log_graph")
+    g(P, "log", "--oneline", "--graph", "--decorate", "-4", key="log_graph_4")
     g(P, "log", "--oneline", "--", "data/raw", key="log_raw")
     out["blame_line7"] = g(P, "blame", "-L", "7,7", "data/raw/co2_2024.csv").rstrip("\n")
     if Path(GIT_OLD).exists():

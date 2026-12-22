@@ -890,6 +890,46 @@
   "status": "computed",
   "brief": 17
  },
+ "root.bisect.candidates": {
+  "value": 99889,
+  "unit": "commits",
+  "how": "git rev-list --count <tip> ^16d6408: every commit but the one known to be right",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
+  "status": "computed"
+ },
+ "root.bisect.first_test": {
+  "value": [
+   "cf454c266d",
+   49897,
+   49991,
+   49896,
+   16
+  ],
+  "unit": "[commit, commits up to it, left if right, left if wrong, steps after it]",
+  "how": "git rev-list --bisect-vars <tip> ^16d6408; Git prints the larger of the two counts, 'left to test after this'",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
+  "status": "computed"
+ },
+ "root.bisect.a_commit_at_the_half": {
+  "value": [
+   "9813ecf7df",
+   49945
+  ],
+  "unit": "[commit, commits up to it]",
+  "how": "a commit at the half exists; Git takes the first it finds within 1 part in 1024 of the half (function approx_halfway, bisect.c): |2 x commits up to it - all| < all / 1024",
+  "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
+  "status": "computed"
+ },
+ "root.bisect.off_the_half": {
+  "value": [
+   95,
+   97.5
+  ],
+  "unit": "[|2 x 49897 - 99889|, 99889 / 1024]",
+  "how": "the first is smaller, so the commit is accepted",
+  "source": "computed",
+  "status": "computed"
+ },
  "pow2.16_17": {
   "value": [
    65536,
@@ -1526,6 +1566,13 @@
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
   "status": "computed"
  },
+ "practice.out.log_before_revert": {
+  "value": "ad42fb5 (HEAD -> main, origin/main) Remove the raw table, the README has the mean\n2e63716 Give the mean of 2024 in the README\nf89c96f Add the table of 2024 and the script",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
  "practice.out.log_env": {
   "value": "88d29a4 Remove the key\n19c1ff3 Save my settings",
   "unit": "",
@@ -1542,6 +1589,13 @@
  },
  "practice.out.log_graph": {
   "value": "*   027d3e9 Merge branch 'main' of github.com:smilte-example/co2-2024\n|\\  \n| * 983a52e Say where Mauna Loa is in the README\n* | 2e9914a Give the unit in the first paragraph\n|/  \n* 2bf681e Correct June to 429,61\n* 007e2ba Revert \"Remove the raw table, the README has the mean\"\n* ad42fb5 Remove the raw table, the README has the mean\n* 2e63716 Give the mean of 2024 in the README\n* f89c96f Add the table of 2024 and the script\n* aad8806 Add the README",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.log_graph_4": {
+  "value": "*   027d3e9 (HEAD -> main, origin/main, origin/HEAD) Merge branch 'main' of github.com:smilte-example/co2-2024\n|\\  \n| * 983a52e Say where Mauna Loa is in the README\n* | 2e9914a Give the unit in the first paragraph\n|/  \n* 2bf681e Correct June to 429,61",
   "unit": "",
   "how": "Git's or Python's output, temp path written as the brief's",
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
@@ -1822,6 +1876,13 @@
  },
  "practice.out.show_env": {
   "value": "LLM_API_KEY=abc123-not-a-real-key",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.show_removed": {
+  "value": "commit ad42fb5caa3d80a4d70356ee240960f3e17b2035\nAuthor: Smiltė <smilte@example.org>\nDate:   Tue Oct 5 10:30:00 2027 +0300\n\n    Remove the raw table, the README has the mean\n\n data/raw/co2_2024.csv | 13 -------------\n 1 file changed, 13 deletions(-)",
   "unit": "",
   "how": "Git's or Python's output, temp path written as the brief's",
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",

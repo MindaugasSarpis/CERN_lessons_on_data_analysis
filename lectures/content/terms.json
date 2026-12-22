@@ -516,7 +516,7 @@
   },
   {
    "term": "parent",
-   "meaning": "The commit before a commit.",
+   "meaning": "The commit before a commit; the first has none, a merge has two.",
    "week": 5,
    "source": "P5 brief, proposed"
   },
@@ -559,7 +559,7 @@
   },
   {
    "term": "branch",
-   "meaning": "A named line of commits, such as main.",
+   "meaning": "A name on the newest commit of a line, such as main; it moves with each new commit.",
    "week": 5
   },
   {

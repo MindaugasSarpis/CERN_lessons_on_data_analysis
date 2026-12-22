@@ -1,6 +1,6 @@
 <!--
   CommitId — what a commit keeps, and its id as a checksum of all of it: the
-  four rows of one commit (the snapshot, the commit before it, who and when,
+  four rows of one commit (the snapshot, the parent, who and when,
   why) over the 40 digits of its id. Change one row and read the id again.
 
     <CommitId src="p5_commit_id" class="fig-fill mt-sm" />
@@ -85,8 +85,8 @@ const rows = computed(() => [
               </div>
               <div class="ci-file"><span class="ci-dim">the file’s checksum</span><span class="gd-mono">{{ short(june.blob) }}</span></div>
             </div>
-            <div class="ci-label">Before it</div>
-            <div class="ci-value"><span class="gd-mono">{{ data.parent }}</span></div>
+            <div class="ci-label">Parent</div>
+            <div class="ci-value ci-file"><span class="gd-mono">{{ data.parent }}</span><span class="ci-dim">the commit before it</span></div>
             <div class="ci-label">Who, when</div>
             <div class="ci-value" :class="{ 'ci-changed': state.who !== 0 }">{{ who.name }}, {{ who.time }}</div>
             <div class="ci-label">Why</div>

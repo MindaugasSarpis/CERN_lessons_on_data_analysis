@@ -23,7 +23,8 @@
   The three histories
     alone   the first commit, then each commit of the story up to the first
             revert; the revert is a new dot with an arrow back to the commit
-            it undoes. Under the graph the lines `git log --oneline` prints
+            it undoes. The name of the branch, main, stands on the newest dot
+            and moves with it. Under the graph the lines `git log --oneline` prints
             for the commits drawn (the recorded lines, newest first).
     shared  the story's first commit with two parents: its two parents from
             their common parent, by two authors on two lanes, then the merge.
@@ -55,7 +56,8 @@
       merged 15 December, 10:12 UTC; "54 other commits entered master
       meanwhile: 53 on the dashed stretch, then 25e9e46"
     alone: aad8806 10:00, f89c96f 10:10, 2e63716 10:20, ad42fb5 10:30,
-      007e2ba 10:35 reverts ad42fb5; 5 log lines at the end
+      007e2ba 10:35 reverts ad42fb5; 5 log lines at the end; main on
+      the newest at every step
     shared: 2bf681e (Tomas, 11:30), 983a52e (Tomas, 11:40), 2e9914a (Smiltė,
       11:45), 027d3e9 (Smiltė, 11:55), 2 parents; six lines of the log
 -->
@@ -127,6 +129,7 @@ const instruction = {
 // ---- the picture ----
 const box = usePlotBox()
 const R = 6.5
+const BRANCH = 'main'
 const pic = computed(() => {
   const d = data.value
   const s = story.value
@@ -148,6 +151,7 @@ const pic = computed(() => {
       dot(X(i), y, c.id, { solid: i === shown.length - 1 })
       text(X(i), y + 26, c.id, 'gd-code')
       text(X(i), y + 44, c.time, 'gd-t2')
+      if (i === shown.length - 1) text(X(i) + 8, y - 15, BRANCH, 'gd-code gd-strong gd-tc1', 'start')
       if (c.reverts) {
         const j = s.list.findIndex((p) => p.id === c.reverts)
         const [a, b] = [X(i) - 4, X(j) + 4]
@@ -307,6 +311,7 @@ const rows = computed(() => {
   const shown = s.list.slice(0, k.value + 1)
   const last = shown[shown.length - 1]
   const out = [{ label: 'commits', value: fmt(shown.length) }, { label: `parents of ${last.id}`, value: fmt(last.parents.length) }]
+  if (kind === 'alone') out.push({ label: `${BRANCH} is on`, value: last.id })
   if (last.reverts) out.push({ label: 'it undoes', value: last.reverts })
   return out
 })
