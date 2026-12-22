@@ -118,7 +118,9 @@ sources read for this lecture. (2) *c* divided by 1.00027, how many times
 slower light travels in air at 24.7 °C, the mean temperature of Michelson's
 table (76.4 °F; Ciddor's formula, green light), is 299 712 km/s. Michelson's
 own step between air and vacuum was 80 km/s, and *c* − 80 is 299 712.5: the
-two agree within 1 km/s. (3) Michelson's instruments were 13.1 °F warmer
+two agree within 1 km/s. (3) Michelson takes
+75.6 °F as the average temperature of his experiments (the mean of his
+table's column is 76.4 °F), so his instruments were 13.1 °F warmer
 than the temperature he corrects them to, 62.5 °F. For the expansion of his
 micrometer screw, brass scale and steel tape he multiplied the final result
 by 1.00004, + 12 km/s; the 100 values in the file lack this. On the file's

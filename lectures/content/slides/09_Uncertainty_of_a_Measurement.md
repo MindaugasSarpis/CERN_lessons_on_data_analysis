@@ -911,7 +911,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-σ<sub>x̄</sub>: the uncertainty of the mean, its standard error.
+$\sigma_{\bar{x}}$ is the uncertainty of the mean, its standard error.
 
 </div>
 

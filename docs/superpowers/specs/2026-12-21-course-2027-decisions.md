@@ -178,3 +178,8 @@ change. Newest at the bottom.
   the real data; (2) a visual pass that uses the whole slide and larger
   type; (3) Lecture 11 as the trial, shown to the owner before the other
   thirteen follow.
+- **Corrections merged, 22 Dec 2026** (Lectures 1, 3, 4, 5, 6, 8, 9; each
+  fixed after an independent check). Lecture 8 stands at 123 minutes, 5 over
+  the aim of 110 to 118 and inside the band; accepted, nothing cut. If it
+  runs over in the room: slides 9 and 27 (2 min each), then the slider
+  presses of slide 44 (1 min).
