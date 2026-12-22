@@ -137,7 +137,7 @@ class: demo
 
 # Each Added Bit Doubles the Number of **Patterns**
 
-<div class="note-text">31 days: 5 bits, 32 patterns. 51 041 rows: 16 bits, 65 536 patterns.</div>
+<div class="note-text">How many bits number 31 days? And 51 041 rows?</div>
 
 <Doublings src="p01_bits" :start="3" class="fig-fill mt-sm" />
 
@@ -158,7 +158,7 @@ hideInToc: true
   2 \times 2 \times 2 = 8
   2^{3} = 8
   2^{8} = 256
-  2^{k} \text{ patterns}
+  2^{k} \; \text{patterns}
 " />
 
 <div class="note-text mt-md">2<sup>k</sup>, read "two to the k": k bits have 2<sup>k</sup> patterns.</div>
@@ -1537,9 +1537,9 @@ hideInToc: true
 # The Bits of One Mariner 4 **Picture**
 
 <FormulaSteps steps="
-  2^{6} = 64 \text{ shades}
-  40\,000 \times 6 = 240\,000 \text{ bits}
-  \frac{240\,000 \times 3}{25} = 28\,800 \text{ s} = 8 \text{ h}
+  2^{6} = 64 \; \text{shades}
+  40\,000 \times 6 = 240\,000 \; \text{bits}
+  \frac{240\,000 \times 3}{25} = 28\,800 \; \text{s} = 8 \; \text{h}
 " />
 
 <div class="note-text mt-md">6 bits per value; sent at 8⅓ = 25 ÷ 3 bits per second (NASA NSSDC). Sources disagree on the hours per picture.</div>

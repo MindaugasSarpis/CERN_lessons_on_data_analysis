@@ -211,11 +211,11 @@ const rows = computed(() => {
   ]
 })
 
-const instruction = {
+const instruction = computed(() => ({
   steps: 'Change a step and read the mean.',
-  blanks: 'Move the slider and read the mean of 31 days.',
+  blanks: `Move the slider and read the mean of ${fmt(N.value)} days.`,
   flags: 'Leave the flagged value out and read the mean.',
-}[view]
+}[view]))
 </script>
 
 <template>

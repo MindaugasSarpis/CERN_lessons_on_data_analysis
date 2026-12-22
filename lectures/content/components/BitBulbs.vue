@@ -1,7 +1,8 @@
 <!--
   BitBulbs — one byte as eight bulbs, each worth its place value; a click
   switches a bulb and the number follows. With 16 or 32 bits the row grows by
-  whole bytes and each byte carries the count of patterns of the bulbs up to it.
+  whole bytes; a bracket from each byte to the right end of the row carries
+  the bits it spans and the count of their patterns.
 
     <BitBulbs readouts="binary,decimal" class="fig-fill mt-sm" />                  a demo slide
     <BitBulbs static :start="97" :accent="32" readouts="binary,decimal,hex,character" />
@@ -25,9 +26,11 @@
 
   Draws (SVG): a lit bulb in --fg with its digit 1, an unlit one outlined in
   --dim with 0; under one byte the place values 128 … 1 and the sum of the lit
-  ones ("64 + 1 = 65"); under 16 or 32 bulbs a bracket per byte with the bits
-  counted so far and their patterns. The character row: codes 33 to 126 as the
-  character, 0 to 32 and 127 by name in --dim, 128 to 255 "not ASCII".
+  ones ("64 + 1 = 65"); under 16 or 32 bulbs one bracket a byte, each a row
+  lower and a byte longer than the one before, from that byte to the right
+  end: under it, at its middle, the bits it spans and their patterns. The
+  character row: codes 33 to 126 as the character, 0 to 32 and 127 by name in
+  --dim, 128 to 255 "not ASCII".
 
   Numbers checked (brief P1, 3.2; data2027/p1.json bits.*, text.A, text.a):
     5 = 00000101      65 = 01000001 = hex 41 = A (64 + 1)
@@ -100,11 +103,12 @@ const rows = computed(() => {
 // ---- the drawing: bulbs from the highest place (left) to 1 (right), a gap between bytes ----
 const box = usePlotBox()
 const GAP = 14
+const LEVEL = 34                                      // a bracket and its line of text, px
 const geo = computed(() => {
   const { w, h } = box
   const k = n.value
   const groups = k / 8
-  const under = k === 8 ? (props.static ? 24 : 54) : 50   // place values (+ the sum line), or bracket and two lines
+  const under = k === 8 ? (props.static ? 24 : 54) : groups * LEVEL   // place values (+ the sum line), or a bracket a byte
   const p = Math.min(76, (w - 8 - (groups - 1) * GAP) / k)
   const r = Math.max(3, Math.min(0.36 * p, 28, (h - under - 6) / 2.8))
   const left = (w - (k * p + (groups - 1) * GAP)) / 2
@@ -123,10 +127,10 @@ const bulbs = computed(() => {
 })
 const byteGroups = computed(() => {
   const g = geo.value
+  const x1 = g.x(0) + g.p * 0.42                      // every bracket ends at the place 1
   return Array.from({ length: n.value / 8 }, (_, b) => {
     const x0 = g.x(8 * b + 7) - g.p * 0.42
-    const x1 = g.x(8 * b) + g.p * 0.42
-    return { b, x0, x1, mid: (x0 + x1) / 2, bits: 8 * (b + 1), patterns: fmt(2 ** (8 * (b + 1))) }
+    return { b, x0, x1, y: g.foot + 4 + b * LEVEL, mid: (x0 + x1) / 2, bits: 8 * (b + 1), patterns: fmt(2 ** (8 * (b + 1))) }
   })
 })
 const sumLine = computed(() => {
@@ -165,9 +169,8 @@ Shell.props = ['static']
         <text v-if="n === 8 && !isStatic && sumLine" class="bb-sum" :x="box.w / 2" :y="geo.foot + 47" text-anchor="middle">{{ sumLine }}</text>
         <template v-if="n > 8">
           <g v-for="g in byteGroups" :key="`g${g.b}`">
-            <path class="bb-bracket" :d="`M${g.x0} ${geo.foot + 4}v5H${g.x1}v-5`" />
-            <text class="bb-count-label" :x="g.mid" :y="geo.foot + 26" text-anchor="middle">{{ g.bits }} bits</text>
-            <text class="bb-count" :x="g.mid" :y="geo.foot + 44" text-anchor="middle">{{ g.patterns }}</text>
+            <path class="bb-bracket" :d="`M${g.x0} ${g.y}v5H${g.x1}v-5`" />
+            <text class="bb-count-label" :x="g.mid" :y="g.y + 22" text-anchor="middle">{{ g.bits }} bits<tspan class="bb-count" dx="8">{{ g.patterns }}</tspan></text>
           </g>
         </template>
       </DemoPlot>

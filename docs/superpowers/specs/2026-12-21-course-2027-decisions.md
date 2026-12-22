@@ -87,3 +87,15 @@ change. Newest at the bottom.
   carry. Proposal, not yet decided: an LLM lecture built the same way
   (word-pair counts, probabilities, softmax and temperature, attention,
   the stack), and verification and validation as the course frame.
+- **P1 after the interactive pass's review** (22 Dec 2026): the deck has 7
+  demo slides on the main path (9, 13, 20, 22, 33, 36, 54). The style
+  guide and `scripts/check-style.mjs` allow 6 for this week (`DEMO_MAX`,
+  default 6; P7: 7, P10: 9), so the gate passes with one warning on every
+  run; the brief of the interactive pass allowed up to 9. The warning is
+  accepted and `DEMO_MAX` left as it is: which limit holds is the owner's
+  call, through Home. Slide 9's demo writes the number of bits over each
+  box, not 2<sup>k</sup>: the power is introduced on slide 10. Its caption
+  asks the question; the demo gives the answers. In `BitBulbs` (shared
+  with Lecture 2, which shows one byte only, and the kit gallery) the 16-
+  and 32-bit rows have one bracket a byte, each from its byte to the right
+  end of the row, so "16 bits 65 536" stands under the 16 bulbs it counts.

@@ -37,7 +37,9 @@ and its lecture page (`lectures/workbook/docs/lectures/lecture_1.md`) hold.
 - **`Doublings`** (`components/Doublings.vue`, data `p01_bits.json`): a
   slider "bits" (1 to 16), buttons "31 days" and "51 041 rows", reset; a
   strip of boxes, eight to a row, the last "too few" and the first
-  "enough" marked.
+  "enough" marked. Over each box its number of bits ("3 bits"), not a
+  power of two: slide 10 introduces 2<sup>k</sup>. The slide's caption
+  asks "How many bits number 31 days? And 51 041 rows?".
 - **`TwoAnswers`** has three views. Steps (slide 33): two rows of buttons
   in place of the two switches, "divide by" (26 days measured, all 31
   days) and "then by 10" (yes, no); instruction "Change a step and read

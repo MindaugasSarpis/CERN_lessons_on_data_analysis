@@ -503,9 +503,10 @@ characters again: `24.7` is the bytes `32 34 2E 37`.
     slide 54 the numbers under the slider are presses too. Every demo shows the same state in the presenter's window
     and on the screen, and "reset" gives the opening state back.
 
-    **A Business School block** takes Part 2 with slides 3–4 (it needs only
-    "tenths"), and of Part 3 slides 49–50; slides 53–56 need Part 2. The
-    physics-specific slides are 47 (ATLAS and CMS) and 51–52.
+    **A Business School block** takes "Reading a file by its rule" (slides
+    25–47) with slides 3–4 (it needs only "tenths"), and of "The parts of a
+    result" slides 49–50; slides 53–56 need "Reading a file by its rule".
+    The physics-specific slides are 47 (ATLAS and CMS) and 51–52.
 
     **Before the lecture:** run the student's prompt on the room's own chat
     tools and replace the machine's row of slide 44 if the answer differs;

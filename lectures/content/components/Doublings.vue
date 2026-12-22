@@ -12,7 +12,8 @@
     target   the id of the count shown first (default: the file's first)
     syncId   a suffix for a second copy on one demo slide
 
-  Draws (SVG, eight boxes to a row): above each box its power of two; the
+  Draws (SVG, eight boxes to a row): above each box its number of bits (no
+  power of two: the slide after this one introduces that notation); the
   last box that is too few in --warn, the first that is enough in --ok, the
   count on a line between them in the accent. Until the count is reached
   the last box shown is the one marked "too few".
@@ -37,7 +38,6 @@ import DemoPlot from './demo/DemoPlot.vue'
 import DemoSlider from './demo/DemoSlider.vue'
 import DemoButtons from './demo/DemoButtons.vue'
 import DemoReadout from './demo/DemoReadout.vue'
-import DemoSym from './demo/DemoSym.vue'
 import { useData } from './demo/useData.js'
 import { useDemoSync } from './demo/useDemoSync.js'
 import { usePlotBox } from './demo/useAxis.js'
@@ -91,7 +91,7 @@ const boxes = computed(() => {
     const x = L.left + (j % PER_ROW) * L.pitch
     const y = L.top + Math.floor(j / PER_ROW) * L.rowH + 22
     const tone = k === few ? 'few' : reached.value && k === needed.value ? 'enough' : ''
-    return { k, p: fmt(p), x, y, cx: x + L.bw / 2, tone, word: tone === 'few' ? 'too few' : tone === 'enough' ? 'enough' : '', arrow: j % PER_ROW > 0 && !(reached.value && k === needed.value) }   // the count's line stands in that gap
+    return { k, bits: `${fmt(k)} ${k === 1 ? 'bit' : 'bits'}`, p: fmt(p), x, y, cx: x + L.bw / 2, tone, word: tone === 'few' ? 'too few' : tone === 'enough' ? 'enough' : '', arrow: j % PER_ROW > 0 && !(reached.value && k === needed.value) }   // the count's line stands in that gap
   })
 })
 const marker = computed(() => {
@@ -130,7 +130,7 @@ const instruction = computed(() => (target.value ? `Add a bit until every ${targ
       <DemoPlot :box="box" plain :label="label">
         <g v-for="b in boxes" :key="b.k" class="db-box" :class="b.tone ? `db-${b.tone}` : null">
           <path v-if="b.arrow" class="db-arrow" :d="`M${b.x - GAP / 2 - 2} ${b.y + lay.bh / 2 - 4}l4 4l-4 4`" />
-          <text class="db-pow" :x="b.cx" :y="b.y - 7" text-anchor="middle"><DemoSym svg :text="`2^{${b.k}}`" :size="15.625" /></text>
+          <text class="db-bits" :x="b.cx" :y="b.y - 7" text-anchor="middle">{{ b.bits }}</text>
           <rect class="db-rect" :x="b.x" :y="b.y" :width="lay.bw" :height="lay.bh" rx="4" />
           <text class="db-count" :x="b.cx" :y="b.y + lay.bh / 2" text-anchor="middle" dominant-baseline="central">{{ b.p }}</text>
           <text v-if="b.word" class="db-word" :x="b.cx" :y="b.y + lay.bh + 18" text-anchor="middle">{{ b.word }}</text>
@@ -156,7 +156,7 @@ const instruction = computed(() => (target.value ? `Add a bit until every ${targ
 .db-mark-text { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 .db-rect { fill: var(--panel); stroke: var(--hair-strong); stroke-width: 1.2; }
 .db-count { fill: var(--fg); font-size: var(--fig-axis-label); }
-.db-pow { fill: var(--dim); font-size: var(--fig-axis-label); }
+.db-bits { fill: var(--dim); font-size: var(--fig-tick-label); }
 .db-word { font-size: var(--fig-tick-label); }
 .db-arrow { fill: none; stroke: var(--dim); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .db-few .db-rect { stroke: var(--warn); }
