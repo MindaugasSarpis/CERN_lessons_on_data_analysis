@@ -26,7 +26,7 @@
 # The course finished on 22 December 2026 with every pull request merged or closed;
 # the decisions on the open items of 15 December are in ff2026/README.md.
 repo: MindaugasSarpis/2026_FF_Student_Projects
-commit: d40b7fac84db9a27d751b79c6076901727e0c1be
+commit: 9f30f0fd4722ca3894eec2e3bfea7844905ac088
 as_of: 22 December 2026  # the course's last day: the final state of the page
 
 projects:
@@ -664,7 +664,7 @@ projects:
     name: Vejas Urbonas
     title: Aviation incidents and the weather, 1990–2020
     question: Do aviation incidents happen more often in storms, rain, snow or strong wind than the time those conditions last would lead one to expect?
-    data: Aviation Safety Network (ASN) incident lists 1990–2020 (9 137 records, 8 249 located), read from aviation-safety.net by his script; daily weather from NASA POWER for each 0.5° grid cell of an incident (3 330 cells, 37 705 590 location-days); places geocoded with Nominatim (OpenStreetMap); US domestic flights 1990–2009 from a Kaggle data set (260 MB, not committed) for his US risk explorer; ASN's pages and his copy of the ASN table are not in the repository
+    data: Aviation Safety Network (ASN) incident lists 1990–2020 (9 137 records, 8 249 located), read from aviation-safety.net by his script; daily weather from NASA POWER for each 0.5° grid cell of an incident (3 330 cells, 37 705 590 location-days); places geocoded with Nominatim (OpenStreetMap); US domestic flights 1990–2009 from a Kaggle data set (260 MB, not committed) for his US risk explorer; ASN's pages and records are not in the repository, and the incident tables in his folder hold toy records with the same columns (his README)
     data_licence: ASN data © Flight Safety Foundation; NASA POWER, the airport list and the Kaggle flights, no licence statement found (the student's README)
     result: Of 8 249 incidents matched to the weather, 5.40 % happened on storm or rain days, which make up 2.49 % of the location-days (0.4692 incidents per 1 000 weather-days, 2.17 times the share of time), snow or icing 4.57 % against 3.34 % (1.37 times) and high wind 1.83 % against 1.30 % (1.41 times), while clear or mild days had 88.20 % of the incidents and 92.87 % of the time (0.95 times).
     tags:
@@ -675,7 +675,7 @@ projects:
     - globe.gl
     figure: figures/weather_rate_per_1000_days.png
     run: results
-    reason: The pipeline reads the Aviation Safety Network's pages (© Flight Safety Foundation) and downloads the weather for 3 330 places one request at a time, which a web page cannot do; his interactive globes and risk explorer carry the record of each incident from ASN, so they are not hosted here.
+    reason: The pipeline reads the Aviation Safety Network's pages (© Flight Safety Foundation) and downloads the weather for 3 330 places one request at a time, which a web page cannot do; his interactive globes and risk explorer in the repository now show toy records, so they are not hosted here.
 
   # ---- folders without a project to show (one neutral line each on what the folder holds)
   - {folder: Adrija_Eismanaviciute, name: Adrija Eismanaviciute, run: listed, note: 'A README only; no code, data or results.'}

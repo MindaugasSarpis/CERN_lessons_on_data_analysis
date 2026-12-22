@@ -48,7 +48,7 @@ Pyodide CDN and the data hosts, so it is a local check, like `pnpm qa:runners`.
 The course finished on 22 December 2026. Home merged or closed every student pull request
 that day (owner: "Ff 2026 course is done. Merge the pull requests if they don't push too
 much in size. Finalize the dashboard."), and the page was pinned to the students' `main` at
-`d40b7fa`. The address `<site>/ff2026/` stays as it is (the 2027 plan keeps it). A folder
+`d40b7fa`, then, after the toy-data pull request #96 (below), at `9f30f0f`. The address `<site>/ff2026/` stays as it is (the 2027 plan keeps it). A folder
 without a project to show is listed by name with one neutral line (`run: listed`).
 
 The open items of 15 December, settled with the conservative choice (Home, 22 Dec 2026):
@@ -76,9 +76,13 @@ The projects merged on 22 December:
   Aidas's survey microdata are not in the repository; Jokubas's photographs are private and his
   table is a pandas pickle, which the page does not open; Vejas's and Ausrine's pipelines run
   native programs or scrape sites.
-- **Vejas Urbonas's globes and risk explorer** are not hosted: each embeds the record of every
-  incident from the Aviation Safety Network (© Flight Safety Foundation). His figure is an
-  aggregate rate chart.
+- **Vejas Urbonas's incident records** (from the Aviation Safety Network, © Flight Safety
+  Foundation) were replaced in his folder by toy records with the same columns and counts
+  (owner: "If it's some proprietary data, just replace it with toy data and merge"; students'
+  PR #96, his `make_toy_data.py`); the old files remain in that repository's history. His globes
+  and risk explorer now show the toy records, so they are not hosted; his figure is an aggregate
+  rate chart of the real records.
+- **Ausrine Zvirblyte's README** gained the notice the AlphaFold Server Output Terms ask for (PR #96).
 - **Ausrine Zvirblyte's `report.html`** is not hosted, and her figure is the tree of the NCBI
   sequences, not an AlphaFold output; the licence line names the AlphaFold Server Output Terms
   (non-commercial) for the structures and the pLDDT values quoted.
