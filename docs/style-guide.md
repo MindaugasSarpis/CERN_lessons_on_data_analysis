@@ -283,7 +283,9 @@ parts, capital Z, ∩, ∪, ∇, bold vectors, a log without its base. Written a
 words: sigmoid, softmax, loss, speed-up, efficiency.
 
 **The ledger.** Each notion is laddered once, in the week of the design's
-ledger (section 5 there); a later deck recalls it with a recall slide or a
+ledger (section 5 there; it counts in the order before Algorithms moved to
+week 12, so its P6 is now week 12 and its P7 to P12 are weeks 6 to 11; table
+in the deck agent's brief); a later deck recalls it with a recall slide or a
 recall line, never by naming the week.
 
 **Python on a lecture slide** stands only on the machine-check slides: the

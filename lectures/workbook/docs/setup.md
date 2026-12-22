@@ -318,8 +318,8 @@ settings; set them in Ubuntu.
 **Extensions** (`Ctrl+Shift+X`, macOS `Cmd+Shift+X`). On WSL2, install them
 in the **WSL: Ubuntu** window.
 
-1. **Python** (by Microsoft): runs and checks Python files, from Seminar 5.
-2. **Hex Editor** (by Microsoft): shows a file as bytes, Seminar 3.
+1. **Python** (by Microsoft): runs and checks Python files, from Seminar 4.
+2. **Hex Editor** (by Microsoft): shows a file as bytes, Seminars 1 and 2.
 
 **Check:** both listed under **Installed**.
 

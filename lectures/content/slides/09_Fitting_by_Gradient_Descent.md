@@ -1695,7 +1695,7 @@ hideInToc: true
   −2 \ln (\text{product}) = \chi^2 − 20 \, \ln \, c
 " />
 
-<div class="note-text mt-md">If each year scatters as a Gaussian about the line, the product of the ten probabilities, the likelihood, is largest where χ² is smallest.</div>
+<div class="note-text mt-md">If each year scatters as a Gaussian about the line, the product of the ten probabilities, the likelihood, is largest where χ² is smallest. ln: the power of <em>e</em> that gives the number after it.</div>
 
 <div class="card card-primary pad-compact table-compact mt-md">
 

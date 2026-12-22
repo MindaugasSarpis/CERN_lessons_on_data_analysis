@@ -204,7 +204,23 @@ change. Newest at the bottom.
   Decided with it, open to the owner: (1) curriculum 4.3, fold 3 ("P6 is cut to its
   first half and joins P4") cannot be done any more, since week 4 has passed by then;
   if Tuesdays are lost, the first half of Algorithms (searching, a dict) joins week 13
-  as the cost of an analysis, and sorting is dropped; (2) Algorithms stands in block C
-  of the all-decks page, with weeks 13 and 14; (3) week 7 brings 9 new symbols, one
+  as the cost of an analysis, and sorting is dropped; (2) decided on 22 December 2026:
+  weeks 11 to 14 of 2027 all stand in block D, which is now named "Workflows, Scale and
+  Models" in `decks.json`, as on the course path of week 1, so the covers read A, B, C, D
+  in the order of the weeks (the 2026 decks of block D keep their place under the new
+  name); (3) week 7 brings 9 new symbols, one
   more than before, because N is its own now; (4) Seminar 8 has a timed project step,
   one mean with its ±, 7 minutes taken from its discussion (15 to 8).
+- **After the independent check of the move** (22 December 2026):
+  (1) A student's project gets an environment of its own, `project`, in Seminar 11,
+  made from the `environment.yml` in its repository; the 3 minutes come from the library
+  card, read during Part 3. Seminars 12 and 13 activate it. The project steps of Seminars
+  6 to 9 save their script in the project's folder and add their library to that file, so
+  that the one command of week 11 finds both.
+  (2) The rest of week 11's list has its places: the test and the exact versions in
+  Seminar 12 (8 minutes), the fresh clone and its time in Seminar 13 (7), the check log
+  in Seminar 14 (8). The minutes come from the discussions: Seminar 11 10 to 8, Seminar 12
+  15 to 10, Seminar 13 10 to 8, Seminar 14 15 to 10. The slowest step of Seminar 12 stays,
+  optional.
+  (3) The workbook's glossary links 2027 weeks only; a 2026 lecture is named "(2026)"
+  without a link, because the lecture pages are those of 2027.

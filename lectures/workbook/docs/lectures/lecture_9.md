@@ -19,8 +19,9 @@ per day), [Python and Environments](lecture_4.md) (a rate),
 [Uncertainty of a Measurement](lecture_8.md) (standard error, z; μ, the
 centre of a model).
 **Used later in:** A Signal on a Background (the valley, pulls, χ²),
-Reproducible Workflows and Tests (a known answer), Machine Learning (the
-downhill step).
+Reproducible Workflows and Tests (a known answer),
+[Algorithms and Data Structures](lecture_12.md) (a power as a slope on
+logarithmic axes), Machine Learning (the downhill step).
 
 ## What the lecture covers
 

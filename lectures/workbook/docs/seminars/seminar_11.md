@@ -21,7 +21,9 @@ most of it out.
       laptop (the [Setup](../setup.md) page), internet for conda and for
       the data. The environment of Part 1 downloads 166 MB, then 15 MB for
       Snakemake, on Linux; Windows and macOS download other builds of the
-      same versions.
+      same versions. The project's environment (section 9) takes its packages
+      from the ones already on the laptop and downloads the rest: 137 MB on
+      Linux if there is none.
     - **Snakemake comes from bioconda**, a conda channel for science tools
       built on conda-forge: the one package of the course not on
       conda-forge itself. Part 1 adds the channel to the environment
@@ -45,7 +47,7 @@ most of it out.
           6.1 MB each, about 27 MB: Helsinki-Vantaa `FIE00142080`, Tallinn
           `EN000026038`, Liepāja `LG000026406`, Kaunas `LH000026629`,
           Vilnius `LH000026730`, Warsaw-Okęcie `PLM00012375` (and, in
-          section 11, Reykjavík `IC000004030`). They are the stations of
+          section 12, Reykjavík `IC000004030`). They are the stations of
           the region whose daily mean temperature (`TAVG`) has every year
           from 1991 to 2024. A US government work, no licence named; cite
           Menne et al. 2012, [doi:10.7289/V5D21VHZ](https://doi.org/10.7289/V5D21VHZ),
@@ -69,7 +71,8 @@ most of it out.
       files of a folder (VS Code's chat in agent mode, or the one the room
       uses).
     - **Tested:** the whole page on Linux, from an empty folder, with an
-      environment made by Part 1's lines in conda 26.11.0. Not yet run on
+      environment made by Part 1's lines in conda 26.11.0; the lines of
+      sections 9 and 11 on a small project of four scripts. Not yet run on
       Windows or macOS: try sections 1 to 5 on a Windows laptop in Git Bash
       before the session, `-c 4` and `dot` included, and write the date
       here. If a rule fails on a student's Windows laptop, they pair with a
@@ -729,7 +732,7 @@ A machine's claim that something is reproducible is checked the way the lecture 
 
 ### 7. Library card { #card }
 
-<!-- 0:52 · 3 min -->
+<!-- 0:52 · read during Part 3 -->
 
 The parts of Snakemake and conda used above, one line each.
 
@@ -757,7 +760,7 @@ The parts of Snakemake and conda used above, one line each.
 
 ### 8. Did the warming speed up after 1990? { #problem }
 
-<!-- 0:55 · 45 min: predict 5, solve 20, check 12, hand in 8 -->
+<!-- 0:52 · 45 min: predict 5, solve 20, check 12, hand in 8 -->
 
 The data: the six station files of Part 2, already in `data/raw/`
 (GHCN-Daily; terms and citation under "Before the session"). The years:
@@ -997,9 +1000,43 @@ with `-c 4`.
 
 ## Part 4 · Show, discuss, and the project step { #part-4 }
 
-### 9. Two or three tables, and a fresh clone on the projector { #discuss }
+### 9. Your project's environment, made from its file { #project-env }
 
-<!-- 1:40 · 10 min -->
+<!-- 1:37 · 3 min -->
+
+`analysis` is replaced at almost every seminar; your project keeps an environment of its own, `project`, made from the file in its repository.
+
+1. In the terminal, `cd` into the project's folder and open its
+   `environment.yml`. Under `dependencies:` stands every package that the
+   project's scripts import. The file below lists those of Seminars 6 to 9;
+   no `environment.yml` in the project yet: type this one.
+
+    ```yaml title="environment.yml, in the project's folder"
+    name: project
+    channels:
+      - conda-forge
+    dependencies:
+      - python=3.14
+      - numpy=2.5
+      - pandas=3.1
+      - matplotlib-base=3.11
+      - scipy=1.18
+    ```
+
+    If the one command will be a `Snakefile`, two more lines: `- bioconda`
+    under `channels:`, after conda-forge, and `- snakemake-minimal=9` under
+    `dependencies:`.
+
+2. Make the environment, and leave it running during section 10.
+   `-n project` names it, whatever name the file gives.
+
+    ```text
+    $ conda env create -f environment.yml -n project --yes
+    ```
+
+### 10. Two or three tables, and a fresh clone on the projector { #discuss }
+
+<!-- 1:40 · 8 min -->
 
 Two or three pairs show their table and read their two sentences; one
 pair runs `snakemake -n` in its fresh clone on the projector.
@@ -1016,7 +1053,7 @@ pair runs `snakemake -n` in its fresh clone on the projector.
 ??? note "Answer"
     No. Neighbouring stations share their weather: a cold year is cold in
     all of them, so their slopes rise and fall together. The correlation
-    of the yearly means, 1961 to 2024 (Reykjavík from section 11):
+    of the yearly means, 1961 to 2024 (Reykjavík from section 12):
 
     ```pycon
     >>> import pandas as pd
@@ -1044,28 +1081,58 @@ pair runs `snakemake -n` in its fresh clone on the projector.
 
 ---
 
-### 10. Your project: its one command { #project }
+### 11. Your project: its one command { #project }
 
-<!-- 1:50 · 10 min -->
+<!-- 1:48 · 12 min -->
 
-Each student opens the project's own folder and writes its one command
-for the steps that exist so far: a `rebuild.sh` (the scripts one after the
-other, `set -e` on its first line) or a `Snakefile`. Run it once. Then,
-under "How to rebuild" in the project's README, write what is still
-missing from this list:
+One command runs every step the project has so far, in the project's own environment.
 
-- one test with a known answer;
-- the versions pinned in `environment.yml`;
-- a fresh clone rebuilt by the one command;
-- the check log in `AI_USE.md` brought up to date.
+1. In the project's folder, write `rebuild.sh`: `set -e` on its first
+   line, `mkdir -p data/raw results` (Git keeps no empty folders), the line
+   that fetches the data, then the scripts of the weeks before, one after
+   the other. No script yet: it ends after the data. A `Snakefile` does the
+   same.
 
-The list is finished in the project time of the weeks that follow, in class.
+2. Switch the environment on and run it.
+
+    ```text
+    $ conda activate project
+    $ bash rebuild.sh
+    ```
+
+    `ModuleNotFoundError: No module named 'scipy'` names a package that
+    `environment.yml` does not list: add its line, then
+
+    ```text
+    $ conda env update -n project -f environment.yml
+    $ bash rebuild.sh
+    ```
+
+3. In the project's `README.md`, under "How to rebuild", the three lines
+   another person types:
+
+    ```text
+    conda env create -f environment.yml -n project
+    conda activate project
+    bash rebuild.sh
+    ```
+
+4. Commit `rebuild.sh`, `environment.yml`, `README.md` and every script
+   that `rebuild.sh` runs: `git status` lists the ones still missing.
+
+**Check:** the run ends without an error, and `git status` shows nothing left to commit.
+
+Three things are still to come, each in the project step of a later
+seminar: a test with a known answer and the exact versions
+([Seminar 12](seminar_12.md#project)), the command run in a fresh clone
+([Seminar 13](seminar_13.md#project)), the check log brought up to date
+([Seminar 14](seminar_14.md#project)).
 
 ---
 
 ## Optional, if the room is fast { #optional }
 
-### 11. A seventh station: only its jobs run { #seventh }
+### 12. A seventh station: only its jobs run { #seventh }
 
 <!-- — · 8 min -->
 

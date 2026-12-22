@@ -15,8 +15,8 @@ line is what comes back; `...` stands for lines left out.
 **If time runs short:** leave out section 8 (the environment made again from its file); its commands are on the library card.
 
 ??? info "Before the session"
-    - **Room:** VS Code and Miniforge on every laptop (the
-      [Setup](../setup.md) page, steps 1–4); internet for conda (Python
+    - **Room:** VS Code with its Python extension and Miniforge on every
+      laptop (the [Setup](../setup.md) page, steps 1–4 and 7); internet for conda (Python
       alone: about 30 MB) and for the two data files. Each pair needs one
       chat tool for section 7 and Part 3, the one they use.
     - **No file is handed out.** The data come from two public addresses:
@@ -45,7 +45,8 @@ line is what comes back; `...` stands for lines left out.
       move in the second decimal. The sea-ice file gains the row of 2026 in
       January 2027.
     - **Missing a tool?** VS Code: [Setup, step 1](../setup.md#vscode);
-      Miniforge: [Setup, steps 2–4](../setup.md#git-python).
+      Miniforge: [Setup, steps 2–4](../setup.md#git-python); the Python
+      extension: [Setup, step 7](../setup.md#extensions).
     - **Keys** are written for Windows, macOS in brackets. Paths are shown
       for a Mac (`/Users/smilte/...`); Git Bash shows `/c/Users/smilte/...`.
 

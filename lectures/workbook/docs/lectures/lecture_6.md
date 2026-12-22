@@ -731,11 +731,11 @@ of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
     differ; the three checks of slide 35 stay. Press ▶ once on slide 9 so
     that the browser's Python is loaded.
 
-    **Time:** the main path is 122 minutes by the notes.
+    **Time:** the main path is 123 minutes by the notes.
 
     **Skip list, in this order:** slide 44 (Maunga Whau, 3 min), slide 30
     (label size, 1), slide 61 (the line through the gap, 1.5), slide 25
-    (three bin widths, 1.5): 115 min without them. Anscombe's tables
+    (three bin widths, 1.5): 116 min without them. Anscombe's tables
     (slide 52) stay: they are the check of r. Slide 48 stays: it defines
     the median and the quartiles.
 

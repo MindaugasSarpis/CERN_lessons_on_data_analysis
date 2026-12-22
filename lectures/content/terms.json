@@ -1085,8 +1085,8 @@
   },
   {
    "term": "pull",
-   "meaning": "A miss in units of its uncertainty: (yᵢ − f(xᵢ)) ÷ σᵢ.",
-   "week": 9
+   "meaning": "A distance from the expected value, counted in error bars; for a fit, the miss divided by its uncertainty.",
+   "week": 6
   },
   {
    "term": "χ²",

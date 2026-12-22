@@ -579,4 +579,5 @@ domain on 30 April 1993; the first website restored at info.cern.ch in
 the smallest of five; the lecture's prompt run live; one step vectorised;
 the ± of the kept share by resampling, split over processes; CSV against
 Parquet on a month of New York taxi trips; then a problem on twelve months
-of green-taxi trips.
+of green-taxi trips. It ends with each student's project run in a fresh
+clone, and timed.

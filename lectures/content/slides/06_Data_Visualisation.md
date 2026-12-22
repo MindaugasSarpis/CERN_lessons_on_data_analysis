@@ -97,7 +97,7 @@ class: fill
 <div class="note-text mt-sm">A bin: an interval of values, here 1 °C wide. A value on an edge goes to the bin on its right.</div>
 
 <!--
-**Say:** counting by key, with the bin as the key: the key of 21.8 is "21 to 22". The first three maxima of July 2025: 21.8, 27.3 and 22.9 °C.
+**Say:** each value goes into one bin, 21.8 into the bin "21 to 22"; the bar is as tall as the number of its values. The first three maxima of July 2025: 21.8, 27.3 and 22.9 °C.
 **If asked:** 22.0 goes to 22–23.
 (~2 min)
 -->
@@ -115,7 +115,7 @@ class: demo
 
 <!--
 **Do:** three presses: "next row" twice (27.3, then 3 July, which has no value and walks nowhere); "all rows": 17–18: 1, 20–21: 1, 21–22: 2, 22–23: 2, 23–24: 2, 24–25: 4, 25–26: 6, 26–27: 3, 27–28: 3, 28–29: 2.
-**Say:** each press reads one row, finds its key, the bin, and puts one more block on that bin's stack.
+**Say:** each press reads one row, finds its bin and puts one more block on that bin's stack.
 **Say:** the stacks are the histogram; the fullest bin, 25–26 °C, holds 6 days.
 **Ask:** which bins between 17 and 29 °C stay empty? 18–19 and 19–20.
 (~3 min)
@@ -145,7 +145,7 @@ print(sorted(counts.items()))
 **Say:** the same loop as the tally by hand. `{}` is an empty dict; `counts.get(left, 0)` reads the count under that key, 0 for a new bin; the line writes it back one higher.
 **Say:** in the last line `counts.items()` gives the pairs (key, count); `sorted` puts them in the order of the key.
 **If asked:** `//` rounds down, so −0.3 goes to the bin −1 to 0.
-(~2 min)
+(~3 min)
 -->
 
 ---

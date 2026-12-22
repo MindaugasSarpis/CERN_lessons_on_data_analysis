@@ -88,6 +88,15 @@ An environment is a folder with its own Python and its own packages; `analysis` 
         $ conda create -n analysis -c conda-forge python=3.14 pandas numpy pyarrow --yes
         ```
 
+    The last step of today runs in your project's own environment. If the
+    list does not show `project` ([Seminar 11, section
+    9](seminar_11.md#project-env) makes it), start this line now, in a
+    second terminal, in the project's folder; it runs during Part 2.
+
+    ```text
+    $ conda env create -f environment.yml -n project --yes
+    ```
+
     pyarrow is today's library: it reads and writes Parquet, a file format
     that stores a table column by column, compressed. pandas calls it.
     `multiprocessing` and `time` come with Python.
@@ -691,7 +700,7 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
 
 ### 9. Three questions about the pairs' times { #discuss }
 
-<!-- 1:45 · 10 min -->
+<!-- 1:45 · 8 min -->
 
 Two or three pairs show their table and their result line.
 
@@ -724,15 +733,27 @@ A time is reported with the machine, the date and how it was taken (the smallest
 
 ---
 
-### 10. Your project: one time { #project }
+### 10. Your project: a fresh clone, and one time { #project }
 
-<!-- 1:55 · 5 min -->
+<!-- 1:53 · 7 min -->
 
-In the project's own environment, not today's `analysis`: `conda activate
-project`; if there is none, first `conda env create -f environment.yml -n
-project --yes` in the project's folder. Then three lines in its `README.md`:
+A clone holds only what is committed: if the one command runs there, the repository is complete. In the project's folder, with everything committed:
 
-1. The one command that rebuilds the analysis, and its time.
+```text
+$ conda activate project
+$ git clone . ../project-check
+$ cd ../project-check
+$ time bash rebuild.sh
+```
+
+`time` prints how long the command took: `real` in Git Bash, `total` in
+zsh. A run that stops at a missing file names what to commit, or what
+`rebuild.sh` has to fetch. No `rebuild.sh` yet: time the script that makes
+your main number.
+
+Then three lines in the project's `README.md`, committed:
+
+1. The one command that rebuilds the analysis, and its time in the clone.
 2. Its slowest step, timed with `time.perf_counter()`, the smallest of five.
 3. The machine (cores, memory) and the date.
 

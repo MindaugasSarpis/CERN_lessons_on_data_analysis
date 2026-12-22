@@ -163,7 +163,8 @@ On 21 December 2026, in new chats of a chat assistant that runs Python
 with the file attached, every run divided by 10; one dropped only the two
 values flagged `X` and drew bins of 2 °C on 42 717 values; another dropped
 all 280 flagged values and drew bins of 1 °C on 42 439. Then the same by
-hand, every choice in the code:
+hand, every choice in the code. `[f(row) for row in rows if test]` builds a
+list in one line: the loop, the `if` and the append of a `for` loop.
 
 ```python title="hist.py"
 import matplotlib.pyplot as plt
@@ -384,6 +385,7 @@ A figure (`fig`) holds one or more panels; each panel is an Axes (`ax`), with it
 | Call | What it does |
 |--|--|
 | `urllib.request.urlretrieve(address, name)` | downloads the file at the address and saves it under the name |
+| `[int(row["TMAX"]) / 10 for row in measured]` | a list built in one line, one item per row; an `if` at its end keeps only some rows |
 | `fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")` | a figure of 8 × 4.5 inches with one Axes; the labels kept inside the figure |
 | `fig, axs = plt.subplots(2, 1, sharex=True)` | two Axes, one above the other, with one x-axis (`sharey=True`: one y-axis) |
 | `counts, edges, bars = ax.hist(values, bins=range(-27, 37))` | a histogram with these edges; it returns the counts and the edges |
@@ -621,7 +623,13 @@ From 88 the bars of 2006 and 2008 are 9 and 2 units long: (9 − 2) ÷ 2 =
 
 In your own repository: one figure of the project's main column, made by
 one script from the raw file, with units on both axes, the bin width
-stated, and the values left out counted and printed.
+stated, and the values left out counted and printed. The script stands in
+the project's folder and runs there, in today's `analysis`.
+
+Then one line, `- matplotlib-base`, under `dependencies:` in the project's
+`environment.yml`, and a commit of the script with that file. No
+`environment.yml` there yet: `cp ~/figures-s06/environment.yml .` in the
+project's folder.
 
 ---
 

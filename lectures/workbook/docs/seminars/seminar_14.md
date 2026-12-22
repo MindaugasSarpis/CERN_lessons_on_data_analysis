@@ -644,7 +644,7 @@ Work in pairs, with any tools, an LLM too: the LLM is the instrument being measu
 
 ### 9. Three questions about the pairs' counts { #discuss }
 
-<!-- 1:42 · 15 min -->
+<!-- 1:42 · 10 min -->
 
 Two or three pairs show their two numbers, the LLM's and the one-line rule's.
 
@@ -674,24 +674,33 @@ An LLM is measured like any classifier: with counts against a reference, more th
 
 ---
 
+### 10. Your project: the check log brought up to date { #project }
+
+<!-- 1:52 · 8 min -->
+
+The project's `AI_USE.md` has one entry for each number, figure or script that a chat tool had a part in.
+
+1. Go through the results in the project's `README.md`. For each one where
+   a chat tool wrote code or a number, the log has three lines: the
+   prediction, the check, its number. Write the ones that are missing. No
+   `AI_USE.md` in the project yet: begin it with one result.
+2. A result without a check gets one now, or stands in the log as "not
+   checked".
+3. Commit `AI_USE.md`. Nothing is due outside class.
+
+---
+
 ## Optional, if the room is fast { #optional }
 
-### 10. A classmate's repository, run from scratch { #classmate }
+### 11. A classmate's repository, run from scratch { #classmate }
 
 <!-- 15 min -->
 
-Clone a classmate's project repository, make its environment from its
-`environment.yml` in a new folder, run its one command, and open one
-issue as a referee: what ran, what did not, and the first line of the
+Clone a classmate's project repository into a new folder, make an
+environment from its `environment.yml` under another name (`conda env
+create -f environment.yml -n classmate --yes`), run its one command, and
+open one issue as a referee: what ran, what did not, and the first line of the
 error.
-
-### 11. Your project: one use of an LLM, logged { #project }
-
-<!-- 15 min -->
-
-One place in your project where a chat tool wrote code or a number: log
-it in its `AI_USE.md` in the same three lines, the prediction, the check,
-its number. Nothing is due outside class.
 
 ---
 

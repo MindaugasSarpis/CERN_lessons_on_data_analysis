@@ -1222,8 +1222,8 @@ clicks: 1
 
 <!--
 **Do:** first the linear axis: halving 18, a scan 133 041 and merge sort 2 096 728 all sit at zero beside selection sort's 8 849 887 320. Click: the same four counts on marks 1, 10, 100 … 10¹⁰.
-**Say:** equal distances are equal factors.
-(~1.5 min)
+**Say:** the logarithmic axis again, now for counts of steps: equal distances are equal factors, so 18 and 8 849 887 320 fit on one axis.
+(~1 min)
 -->
 
 ---

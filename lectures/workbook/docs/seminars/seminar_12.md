@@ -88,6 +88,15 @@ Today's library is Python's standard library (`time`, `bisect`, `statistics`, `c
    and how you checked it, three lines per check: the prediction, the
    check, its number.
 
+5. The last step of today runs in your project's own environment. If
+   `conda env list` does not show `project` ([Seminar 11, section
+   9](seminar_11.md#project-env) makes it), start this line now, in a second
+   terminal, in the project's folder; it runs during Part 2.
+
+    ```text
+    $ conda env create -f environment.yml -n project --yes
+    ```
+
 ### 2. The station list, fetched and read { #stations }
 
 <!-- 0:10 · 5 min -->
@@ -628,7 +637,7 @@ def distance_km(lat1, lon1, lat2, lon2):
     Number: 81 m, two rows of one helipad; airports only: 0.50 km, 353 220 distances.
     ```
 
-**With your own project data:** the slowest step of your analysis, in the project's own environment: [section 12](#project).
+**With your own project data:** the slowest step of your analysis, in the project's own environment: [section 13](#slowest).
 
 ---
 
@@ -636,7 +645,7 @@ def distance_km(lat1, lon1, lat2, lon2):
 
 ### 10. Three questions about the pairs' answers { #discuss }
 
-<!-- 1:42 · 15 min -->
+<!-- 1:42 · 10 min -->
 
 Two or three pairs show their pair, their count and their check log.
 
@@ -663,9 +672,61 @@ Count the steps before running a program: all pairs of N rows are N (N − 1) ÷
 
 ---
 
+### 11. Your project: a test with a known answer, and its versions { #project }
+
+<!-- 1:52 · 8 min -->
+
+A test compares one number of the analysis with the same number found another way, by hand or by another program.
+
+1. In the project's folder, `conda activate project`. No `rebuild.sh` there
+   yet: write one whose lines run the scripts you have ([Seminar 11,
+   section 11](seminar_11.md#project)).
+
+2. A script `test_known.py` with one number of your data that you know
+   without your program. This one is for Michelson's `morley.csv`; put your
+   file, your column and your two numbers in.
+
+    ```python title="test_known.py"
+    import pandas as pd
+
+    t = pd.read_csv("data/raw/morley.csv")
+    # wc -l: 101 lines, one of them the header
+    assert len(t) == 100, len(t)
+    # by hand: (850 + 740 + 900 + 1070 + 930) / 5 = 898
+    mean = t["Speed"].head(5).mean()
+    assert mean == 898, mean
+    print("2 tests passed")
+    ```
+
+3. Make `python test_known.py` the last line of `rebuild.sh` and run it.
+   Then type a wrong number into the test and run again: the run stops
+   with an `AssertionError` that shows the value found. Put the number back.
+
+    ```text
+    $ bash rebuild.sh
+    ...
+    2 tests passed
+    ```
+
+4. Read the exact versions of the packages you import, write them into
+   `environment.yml` (`- pandas=3.1.2`), and commit the test, `rebuild.sh`
+   and that file.
+
+    ```text
+    $ conda list "^(python|numpy|pandas|matplotlib-base|scipy)$"
+    ...
+    matplotlib-base            3.11.2           py314h9124352_2     conda-forge
+    numpy                      2.5.5            py314hd3a7d6b_1     conda-forge
+    pandas                     3.1.2            np2py314h9e1d7c2_1  conda-forge
+    python                     3.14.11          heae1dce_100_cp314  conda-forge
+    scipy                      1.18.1           py314hd3a7d6b_5     conda-forge
+    ```
+
+---
+
 ## Optional, if the room is fast { #optional }
 
-### 11. The nearest pair of weather stations in Finland { #finland }
+### 12. The nearest pair of weather stations in Finland { #finland }
 
 ```python title="finland.py"
 import stations
@@ -695,24 +756,13 @@ $ python finland.py
 the latitude band of Hint 2: 11 909 distances, the same pair. In the
 Netherlands one pair is 0 km apart: one place under two ids.
 
-### 12. Your project: the slowest step { #project }
+### 13. Your project: the slowest step { #slowest }
 
-Part 1 made `analysis` again with Python alone, so the project gets an
-environment of its own, made from its file. In the project's folder:
-
-```text
-$ conda env create -f environment.yml -n project --yes
-$ conda activate project
-```
-
-A `ModuleNotFoundError` in the run names a package that the file does not
-list: add it, then `conda env update -n project -f environment.yml`.
-
-On the analysis the one command runs: time each step
-(the rows read, the table cleaned, the fit, the figures, the tests) with
-`time.perf_counter`, once on all rows and once on half of them. One line of
-the README names the slowest step, its two times and how its cost grows with
-the number of rows: twice the rows take about twice as long for N, a little
+In the project's folder, with `project` switched on, time each step of the
+analysis that the one command runs (the rows read, the table cleaned, the
+fit, the figures, the tests) with `time.perf_counter`, once on all rows and
+once on half of them. One line of the README names the slowest step, its two
+times and how its cost grows with the number of rows: twice the rows take about twice as long for N, a little
 more than twice for N log₂ N, about four times for N².
 
 ---

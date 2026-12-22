@@ -23,7 +23,7 @@
  *     deck, after `# Check **Yourself**` (0 min: the timing model reads only
  *     the srcs).
  *   - lectures/workbook/docs/glossary.md (committed): every term A–Z with
- *     "Lecture N, slide M", linking the lecture page.
+ *     the lecture and the slide of its first use.
  *
  * The slide number is found at build time: the deck's srcs are split into
  * slides the way Slidev numbers them (@slidev/parser 53: `---` separators
@@ -48,8 +48,10 @@
  *     read and what it means. Like the Glossary, 0 min.
  *   - the slides use `card card-primary` (no card-glass, style guide 3).
  *   - on the workbook's A–Z page its terms join the 2026 ones: a term in both
- *     editions is one row with the 2027 meaning, its places listed as
- *     "Lecture N, slide M" (2026) and "Week N (2027), slide M".
+ *     editions is one row with the 2027 meaning, its places listed 2027 first,
+ *     as "Week N, slide M" with a link to lectures/lecture_N.md, then
+ *     "Lecture N (2026), slide M" without one: the lecture pages of the
+ *     workbook are those of 2027.
  *
  * Also writes lectures/workbook/docs/symbols.md (committed): notation.json as
  * a page, with the retired symbols and the budget per week.
@@ -359,8 +361,8 @@ function workbookPage(entries) {
     else merged.set(k, { ...e, places: [e] });
   }
   for (const e of merged.values()) {
-    // 2026 places first, then 2027; the words of the 2027 edition win
-    e.places.sort((a, b) => !!a.edition2027 - !!b.edition2027 || a.lecture - b.lecture || (a.slide ?? 0) - (b.slide ?? 0));
+    // 2027 places first, then 2026; the words of the 2027 edition win
+    e.places.sort((a, b) => !!b.edition2027 - !!a.edition2027 || a.lecture - b.lecture || (a.slide ?? 0) - (b.slide ?? 0));
     const words = e.places.find((p) => p.edition2027) ?? e.places[0];
     Object.assign(e, { term: words.term, meaning: words.meaning });
   }
@@ -372,8 +374,10 @@ function workbookPage(entries) {
   }
   const order = [...groups.keys()].sort((a, b) => (a.length > 1) - (b.length > 1) || a.localeCompare(b, 'en'));
   const where = (e) => {
-    if (e.edition2027) return `Week ${e.lecture} (2027)${e.slide ? `, slide ${e.slide}` : ''}`;
-    const text = `Lecture ${e.lecture}${e.slide ? `, slide ${e.slide}` : ''}`;
+    const slide = e.slide ? `, slide ${e.slide}` : '';
+    // the lecture pages are those of 2027: a 2026 lecture has another number there
+    if (!e.edition2027) return `Lecture ${e.lecture} (2026)${slide}`;
+    const text = `Week ${e.lecture}${slide}`;
     return existsSync(join(WORKBOOK_DOCS, 'lectures', `lecture_${e.lecture}.md`)) ? `[${text}](lectures/lecture_${e.lecture}.md)` : text;
   };
   const out = [
@@ -381,7 +385,9 @@ function workbookPage(entries) {
     '',
     '# Glossary',
     '',
-    'The words of the lectures, A–Z, each with the lecture and the slide where it first appears, and the later lectures that explain it again.',
+    'The words of the lectures, A–Z. The last column names the week and the slide where a word first appears, with a link to that week\'s lecture page, then the later weeks that explain it again.',
+    '',
+    '"(2026)" marks a lecture of autumn 2026, which had other numbers; its pages are not in this workbook.',
     '',
   ];
   if (!sorted.length) out.push('No lecture has a glossary yet.', '');
@@ -449,10 +455,15 @@ function symbolsPage(notation) {
   const sorted = [...notation.symbols].sort((a, b) => a.week - b.week);
   for (const e of sorted) out.push(`| $${e.tex}$ | ${cell(e.read)} | ${cell(e.meaning)} | ${cell(e.first)} | ${cell(e.rule || '–')} |`);
   out.push('', '## Written as words', '', `${notation.words.map((w) => w[0].toUpperCase() + w.slice(1)).join(', ')}: never a letter.`, '');
-  out.push('## Retired', '', 'Symbols no lecture writes, and why.', '', '| Symbol | Why |', '| --- | --- |');
-  for (const r of notation.retired) out.push(`| ${cell(r.symbol)}${r.where === 'main' ? ' (on a main path)' : ''} | ${cell(r.why)} |`);
-  out.push('', '## New symbols per week', '', 'The most a lecture introduces on its main path.', '', '| Week | New symbols, at most | Which |', '| --- | --- | --- |');
-  for (const [w, n] of Object.entries(notation.budget)) out.push(`| ${w} | ${n} | ${cell(notation.budget_notes?.[w] || (n ? '' : 'none'))} |`);
+  out.push('## Not used', '', 'Symbols the lectures do not write, and why.', '', '| Symbol | Why |', '| --- | --- |');
+  const shown = new Set(); // two tokens (\mathbf, \boldsymbol) can be one symbol to a reader
+  for (const r of notation.retired) {
+    if (shown.has(r.symbol)) continue;
+    shown.add(r.symbol);
+    out.push(`| ${cell(r.symbol)}${r.where === 'main' ? ' (outside For the Curious)' : ''} | ${cell(r.why)} |`);
+  }
+  out.push('', '## New symbols per week', '', 'The most a lecture introduces before its For the Curious slides.', '', '| Week | New symbols, at most | Which |', '| --- | --- | --- |');
+  for (const [w, n] of Object.entries(notation.budget)) out.push(`| ${w.replace(/^P/, '')} | ${n} | ${cell(notation.budget_notes?.[w] || (n ? '' : 'none'))} |`);
   out.push('');
   return out.join('\n');
 }

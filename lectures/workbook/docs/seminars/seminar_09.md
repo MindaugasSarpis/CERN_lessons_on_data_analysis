@@ -345,7 +345,9 @@ a = 0.1849, b = 7.559: chi2 = 11.45
 ```
 
 `cov` is a 2 × 2 table: its diagonal holds the squares of the two ±, the
-other two cells how a and b move together. A pull is a miss counted in
+other two cells how a and b move together. `lambda x, b: ...` is a function
+without a name, written in one line: here the line with its slope fixed at
+a + err_a, so that only b is fitted. A pull is a miss counted in
 error bars, (y − line) ÷ σ<sub>i</sub>; χ² is the sum of the squared pulls.
 
 The figure (`fit.svg`): the ten years with their error bars and the line
@@ -538,6 +540,7 @@ Every call of the examples and of the solution below, one line each.
 | `curve_fit(f, x, y, p0=(1, 1.5))` | the parameters of `f(x, ...)` with the least squared misses, searched from `p0` |
 | `curve_fit(f, x, y, sigma=s, absolute_sigma=True)` | the same, each point with its ± `s`; returns the parameters and their table `cov` |
 | `np.sqrt(np.diag(cov))` | the ± of each parameter |
+| `lambda x, b: line(x, a + err_a, b)` | a function without a name in one line: its arguments before the colon, its result after it |
 | `cov[0, 1] / (err_a * err_b)` | the correlation of the first two parameters, from −1 to +1 |
 | `best = minimize(S, [0.0, 8.0])` | the lowest point of `S` from a start: `best.x`, `best.fun`, `best.nit`, `best.nfev` |
 | `np.log10(x)`, `np.cbrt(x)` | the logarithm to base 10, the cube root, of every element |
@@ -734,8 +737,11 @@ A fitted number is reported with its ±, its selection and its model; the ± cov
 
 <!-- 1:50 · 10 min -->
 
-One fit on your own project data, begun now and committed. In the project's
-`README.md`, five lines:
+One fit on your own project data, begun now and committed. Its script stands
+in the project's folder and runs there, in today's `analysis`. Under
+`dependencies:` in the project's `environment.yml`, one line, `- scipy=1.18`
+(no such file yet: `cp ~/fit-seminar/environment.yml .` in the project's
+folder). In the project's `README.md`, five lines:
 
 1. The model: what is fitted to what (a line, a power law, a constant).
 2. σ<sub>i</sub>: the ± of one point, and where it comes from (the scatter
@@ -745,6 +751,9 @@ One fit on your own project data, begun now and committed. In the project's
 5. The selection: the first and last year, the rows left out, and why.
 
 Without data for a fit yet: the same five lines for the fit you plan.
+
+Commit the script, `environment.yml` and `README.md`; the figure is made
+again by the script.
 
 ---
 

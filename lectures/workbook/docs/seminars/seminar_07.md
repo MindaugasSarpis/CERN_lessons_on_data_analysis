@@ -623,7 +623,14 @@ A mean is reported with its count and its treatment of the empty cells.
 
 In your own repository: the five checks of section 4 on your project's
 table, each with its rule written first and its count after it, in the
-README; the table's mark for a missing value named and counted.
+README; the table's mark for a missing value named and counted. The script
+that prints the counts stands in the project's folder and runs there, in
+today's `analysis`.
+
+Then one line, `- pandas`, under `dependencies:` in the project's
+`environment.yml`, and a commit of the script, the README and that file. No
+`environment.yml` there yet: `cp ~/seminar-07/environment.yml .` in the
+project's folder.
 
 ---
 

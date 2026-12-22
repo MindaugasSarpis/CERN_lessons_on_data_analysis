@@ -21,7 +21,7 @@ checksum), [Python and Environments](lecture_4.md) (`environment.yml`),
 ±, and the ± of two independent numbers added or subtracted, restated on
 slide 52), [Fitting by Gradient Descent](lecture_9.md) (a slope), A Signal on a
 Background (a known answer, an independent analysis).
-**Used later in:** the Algorithms seminar (the steps of the chain timed),
+**Used later in:** the Algorithms seminar (a test with a known answer added to the project's chain),
 From a Laptop to the Grid (independent steps side by side), the Machine Learning seminar (a classmate's repository rebuilt),
 the presentations.
 
@@ -78,7 +78,8 @@ number from the files pushed through, and a check.
 ### The data and the question (slides 1–4)
 
 Two files, fetched on 17 December 2026 and committed with their checksums
-(the course's repository keeps them in `figures/data/p12/`):
+(the course's repository keeps them in `figures/data/p12/`; the number in a
+folder's name is the lecture's id, not its week):
 
 - **GISTEMP v4**, NASA Goddard Institute for Space Studies,
   `https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv`:
@@ -634,4 +635,5 @@ as rules with a wildcard; one rule downloads any station; six stations
 through the same rules, with the workflow drawn; a test as the last rule
 and the versions pinned; "Make this analysis reproducible" given to a
 coding agent and checked in a fresh clone; then a problem: did the warming
-around the Baltic Sea speed up after 1990?
+around the Baltic Sea speed up after 1990? It ends with each student's
+project: its environment made from its file, and its one command run once.

@@ -3,9 +3,11 @@
 How a seminar page in `lectures/workbook/docs/seminars/seminar_NN.md` is
 laid out. The page is read live, on a second screen, by the person at the
 front of the room, who has no time to read paragraphs between the steps.
-[Seminar 7](../lectures/workbook/docs/seminars/seminar_07.md) is the worked
-example (since 10 November 2026; Seminar 6, from 13 October, and Seminar 3
-were the earlier ones).
+The visualisation seminar,
+[seminar_06.md](../lectures/workbook/docs/seminars/seminar_06.md), is the
+worked example (it was Seminar 7 of autumn 2026, the model since 10 November
+2026; Seminars 6 and 3 of that autumn were the earlier ones). The seminar
+numbers below are those of autumn 2026.
 
 Written on 6 October 2026, after Seminar 3: the lecturer opened a page of
 500 lines, could not see at once what to do, and taught the terminal for
@@ -148,8 +150,9 @@ lecturer, then a problem the students solve in pairs, LLMs included. Spec:
    - **Part 4 · Show and discuss** (≈ 15 min): two or three pairs show their
      answer; two or three questions for the room with folded answers; the
      idea in one sentence.
-   [Seminar 7](../lectures/workbook/docs/seminars/seminar_07.md) is the
-   worked example (rebuilt 10–11 Nov 2026).
+   The visualisation seminar,
+   [seminar_06.md](../lectures/workbook/docs/seminars/seminar_06.md), is the
+   worked example (Seminar 7 of autumn 2026, rebuilt 10–11 Nov 2026).
 
 ## Layout
 

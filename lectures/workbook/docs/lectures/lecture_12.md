@@ -623,7 +623,8 @@ Every time on the slides and in the notes was taken by the
 data script `figures/src/data2027/p6_06_algorithms_and_data_structures.py
 --measure` on 21 December 2026, on a Linux laptop (WSL2, x86-64, 16
 cores) with CPython 3.14.4, the fastest of a few repeats
-(`lectures/content/data2027/p6_measured.json`):
+(`lectures/content/data2027/p6_measured.json`; `p6` in a file's name is the
+lecture's id, not its week):
 
 | Run | Seconds |
 |--|--|
@@ -683,5 +684,6 @@ fetched by a module; a scan timed; halving with `bisect` on the file as it
 comes and after sorting; the elevations sorted, their two ends, the median
 and a percentile; a dict keyed by id and a tally of country codes; the
 lecture's machine check run live; then a problem: which two airports of
-Germany are nearest to each other, and how many distances did it take?
+Germany are nearest to each other, and how many distances did it take? It
+ends with a test in each student's project, and the versions written down.
 

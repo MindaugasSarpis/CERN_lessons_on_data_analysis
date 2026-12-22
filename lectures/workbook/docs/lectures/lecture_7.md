@@ -24,7 +24,8 @@ histogram and its bins; the median, a percentile, quartiles and the box
 plot).
 **Used later in:** [Uncertainty of a Measurement](lecture_8.md) (the
 uncertainty of a mean; the product rule); A Signal on a Background, and
-How a Collaboration Checks It (twenty looks; the product rule); From a
+How a Collaboration Checks It (twenty looks; the product rule);
+[Algorithms and Data Structures](lecture_12.md) (*N*, how many values); From a
 Laptop to the Grid (signal and background counted in the 2 × 2 table);
 Machine Learning: from a Threshold to a Language Model (the 2 × 2 table; a
 weighted mean).
@@ -713,7 +714,8 @@ common; within each age group the vaccinated rate is the lower one.
     `MissSquares` (2027), `FourDraws`, `MeanMedianDrag`, `CountsTable`,
     `NaturalFrequencies`, `TwentyLooks` and `SimpsonSplit`; their numbers
     are read from `data2027/p8*.json`, written by
-    `figures/src/data2027/p8_08_describing_data_and_probability.py`.
+    `figures/src/data2027/p8_08_describing_data_and_probability.py` (`p8` is
+    the lecture's id, not its week).
 
 ## Check yourself
 

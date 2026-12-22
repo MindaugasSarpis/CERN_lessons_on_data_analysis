@@ -533,9 +533,10 @@ A ± from scatter is checked by simulation; an offset is found only against anot
 
 <!-- 1:53 · 7 min -->
 
-The project's main column, in today's environment `analysis`. Copy the
-project's file into `uncertainty-s08`, put its name and the column's into
-the two marked lines, and run it; as it stands, the script reads Michelson.
+The project's main column, in today's environment `analysis`, which works
+in any folder. Save the script in the project's own folder, put your file's
+name and the column's into the two marked lines, and run it there. As it
+stands, it reads Michelson's `morley.csv`.
 
 ```python title="project_mean.py"
 import numpy as np
@@ -559,7 +560,10 @@ N 100  mean 852.40  ± 7.90
 blocks: 34.37 / 17.67 = 1.95  ± 15.37
 ```
 
-Then three lines in the project's `README.md`, committed:
+Then one line, `- numpy=2.5`, under `dependencies:` in the project's
+`environment.yml` (no such file yet: `cp ~/uncertainty-s08/environment.yml .`
+in the project's folder), and three lines in the project's `README.md`. Commit the
+script and both files:
 
 1. The mean with its ±, the ± to two significant digits, and N.
 2. The ratio of the five blocks. Independent rows give between 0.4 and 1.5
