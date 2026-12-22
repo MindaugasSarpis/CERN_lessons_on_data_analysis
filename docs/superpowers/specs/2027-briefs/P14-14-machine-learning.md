@@ -300,9 +300,10 @@ for the 30-column neuron, whose purity in rows is 0.666 (*to compute*).
   the 7 places (not after "see": the 33, what 33, how 32; not after "it":
   is 190). Product of the seven shares: 2.7 × 10⁻⁷.
 - Always the most frequent follower, from "the": "the air and the air and
-  the air …". Drawn by the shares (Python `random.Random(3)`): "the cause
-  the first piece of air ah there is bad vapours to the houses". The script
-  fixes its own seed and prints its line.
+  the air …". Drawn by the shares with the demo kit's generator
+  (`mulberry32(3)`, the same in the script and in the browser): "the acid
+  and by the bladder will do not merely let us and". The script prints its
+  line; the demo draws the same one.
 - **Counts made on one part, tried on another.** Counts from Lectures I–V
   (27 213 words, 2212 different, 13 097 different pairs), tried on
   Lecture VI (6023 words, 6022 pairs): 3610 pairs occur in I–V, with a
@@ -686,7 +687,7 @@ existence**.** · `layout: quote` · 0.5 min
 
 **17. The Line with w₁, w₂ and b **Doubled**** · `<QuickCheck>` · 1 min
 - Task: "w₁ = −0.06, w₂ = 0.08, b = −1.8. State where the line lies and
-  what u is for row 100007." Answer: the same line; u = 3.878.
+  what u is for row 100007." Answer: the same line; u = 3.879 (2 × 1.93946).
 
 **18. The Share of Signal per 10 **GeV**** · `class: fill` · 2.5 min
 - Table (rows, signal, share) for nine bins from 0 to 90 GeV (1.3) beside
@@ -1264,7 +1265,9 @@ the design's 6.4.
 - **Data.** `data/p14_text.json`: the passage, and the 15 303 pairs with
   their counts (about 0.2 MB).
 - **Checked against the slides.** the, you, at, of, carbonic, lime (1.3);
-  the two generated lines. The script checks that the passage holds "the",
+  the two generated lines. The script records which of the six words the
+  passage holds (the, you and of; not at, carbonic, lime: all six are
+  buttons of the demo). It was planned to check that the passage holds "the",
   "you" and "at" and does not hold the room's sentence.
 
 ### 3.5 NEW · `AttentionLines` (slide 49; priority 2)
@@ -1930,3 +1933,36 @@ above. The main path has 57 slides; numbers in brackets are the new slides.
   15 303 pairs, 27 102 triples) came from an earlier count; the script on the
   same file (same checksum) gives 33 250, 2458, 1026, 15 317 and 27 118, and
   Lecture V has 6030 words. The data card says so too.
+
+### 10.1 The demos as built (22 December 2026)
+
+- **Row 100007 at the doubled weights**: u = 3.87892, printed 3.879 (the
+  note and the question of 3.2 said 3.878).
+- **`PerceptronPlayground`** reads `p14_points.json`: the 2000 drawn rows and
+  all 250 000 rows packed (x₁ sorted, its gaps as LEB128, x₂ as three bytes,
+  the labels as bits), so every count on the slide is counted in the browser
+  over all rows, in whole MeV and whole units of the weights. The sliders
+  step by 0.001 (w₁, w₂, range ±0.1) and 0.1 (b, range ±3); the presets hold
+  the finer values of "trained". Five presets: the cut at 30 GeV, by hand,
+  doubled, trained, always background.
+- **`ThresholdCounts`** reads `p14_scores.json`: the counts at every step of
+  the cut, the stops of the chips, and for the set `mt` the two costs (1 to
+  10) with the cheapest cut. At a cost of a miss of 10 the cheapest cut is
+  294.7 GeV, beyond the drawn axis (0 to 150 GeV): the mark stays at the
+  frame's edge and the readout gives the value.
+- **`NextWordCounts`**: the passage is the first two sentences of
+  Lecture I (88 words; the whole paragraph, 174 words, does not fit the
+  panel). It holds "the", "you" and "of", not "at", "carbonic" or "lime":
+  the six words of the slides are buttons, and every count is over the whole
+  text. The drawn lines use the kit's generator (`mulberry32`, seed 3, then
+  4, 5), ported to the data script, which records the same lines.
+- **`SoftmaxTemperature`**: the scores are the natural logarithms of the
+  counts 45, 18, 6, unrounded in the arithmetic and printed to three
+  decimals. "draw" draws twenty words (seed 14, then 15); the tallies are in
+  `p14_text.json`.
+- **`NudgeChain`** (For the Curious): row 100000 at the cut of 30 GeV, the
+  three rates and, for h = 0.01, 0.001 and 0.0001, the three ratios and the
+  change of the loss ÷ h (−30.79, −33.63, −33.90 against −33.93).
+- **The xor-ridge scene** is the addon's `Explain3D`, which has no frame of
+  the demo kit and no reset; its slide is `class: fill`, not `class: demo`.
+  The scene labels its two buttons h₁ and h₂; the caption says what they are.

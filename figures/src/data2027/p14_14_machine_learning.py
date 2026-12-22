@@ -17,9 +17,13 @@ Outputs (lectures/content/data2027/):
 
   p14.json             name -> {value, unit, how[, source, quote]}
   p14_scores.json      cumulative counts for ThresholdCounts (sets mt, neuron30, neuron30_weight);
-                       neuron30 also in recorded collisions (KaggleWeight)
-  p14_points.csv       2000 training rows for the PerceptronPlayground drawing (MeV integers)
-  p14_text.json        the NextWordCounts passage, the vocabulary and every counted pair
+                       neuron30 also in recorded collisions (KaggleWeight); per set the axis, the
+                       histogram's bin and the cuts of the slides
+  p14_points.csv       2000 training rows for the static figure of the points (MeV integers)
+  p14_points.json      PerceptronPlayground: the same 2000 rows to draw, all 250 000 training rows
+                       packed for the exact count, the sliders' ranges and the presets
+  p14_text.json        the NextWordCounts passage, the vocabulary and every counted pair; the
+                       generated lines and the twenty-word draws of SoftmaxTemperature
   p14_attention.json   the contexts "a piece of ___" and "of the carbonic ___": rows, lists, weights,
                        weighted means, and the mean loss against the score
 
@@ -27,6 +31,7 @@ Deterministic: fixed seeds, sorted keys, floats rounded to 8 significant digits.
 """
 from __future__ import annotations
 
+import base64
 import collections
 import gzip
 import hashlib
@@ -158,6 +163,33 @@ def put(name: str, value, unit: str, how: str, **extra):
 
 def sigmoid(u):
     return 1.0 / (1.0 + np.exp(-u))
+
+
+def mulberry32(seed: int):
+    """The generator of lectures/content/components/demo/rng.js, bit for bit: the demos draw with it,
+    so a line or a tally written here is the one the slide shows."""
+    M = 0xFFFFFFFF
+    a = seed & M
+    def imul(x, y_):
+        return (x * y_) & M
+    def nxt():
+        nonlocal a
+        a = (a + 0x6D2B79F5) & M
+        t = imul(a ^ (a >> 15), 1 | a)
+        t = ((t + imul(t ^ (t >> 7), 61 | t)) & M) ^ t
+        return ((t ^ (t >> 14)) & M) / 4294967296
+    return nxt
+
+
+def draw_index(weights, r):
+    """The first index whose running sum of the weights passes r x total (r in [0, 1)); as the demos draw."""
+    x = r * sum(weights)
+    run = 0
+    for k, w_ in enumerate(weights):
+        run += w_
+        if x < run:
+            return k
+    return len(weights) - 1
 
 
 def counts(pred, y):
@@ -355,7 +387,11 @@ def part_atlas():
     mt_steps = 3001
     scores = {"mt": {"unit": "GeV", "direction": "signal below", "step": 0.1, "start": 0.0,
                      "rule": "kept = x1 < cut", "rows": len(y), "signal": ns, "background": nb,
-                     "signal_kept": kept_s[:mt_steps].tolist(), "background_kept": kept_b[:mt_steps].tolist()}}
+                     "signal_kept": kept_s[:mt_steps].tolist(), "background_kept": kept_b[:mt_steps].tolist(),
+                     # what ThresholdCounts draws with: the axis (the kit's symbol markup), the part of it shown,
+                     # the histogram's bin and the pointer's step in steps of the cut, the cuts of the slides
+                     "axis": "transverse mass *x*_1 (GeV)", "rows_name": "training rows", "shown": [0.0, 150.0],
+                     "bin_steps": 50, "drag_steps": 10, "digits": 1, "stops": [20.0, 28.4, 30.0, 40.0, 60.0]}}
 
     # best single cut over every column (both directions), training rows
     def best_cut(col_tr, yy):
@@ -720,6 +756,8 @@ def part_atlas():
     edges01 = np.round(np.arange(0, 101) / 100, 2)
     for nm, yh_ in [("neuron30", yh30), ("neuron30_weight", yh31)]:
         scores[nm] = {"unit": "", "direction": "signal above", "step": 0.01, "start": 0.0, "rule": "kept = yhat > cut",
+                      "axis": "*y~* of the neuron", "rows_name": "test rows", "shown": [0.0, 1.0],
+                      "bin_steps": 5, "drag_steps": 1, "digits": 2, "stops": [0.3, 0.41, 0.5, 0.7],
                       "rows": len(yt), "signal": int(yt.sum()), "background": int((yt == 0).sum()),
                       "signal_kept": [int(((yh_ > c) & (yt == 1)).sum()) for c in edges01],
                       "background_kept": [int(((yh_ > c) & (yt == 0)).sum()) for c in edges01]}
@@ -764,8 +802,69 @@ def part_atlas():
     pick = np.sort(np.r_[np.random.default_rng(14).choice(others_idx, 1999, replace=False), 7])
     pts = pd.DataFrame({"EventId": ids[pick], "x1_MeV": x1m[pick], "x2_MeV": x2m[pick], "signal": y[pick]})
 
+    # PerceptronPlayground: every training row, for a count that is exact. Rows sorted by x1, then x2; x1 as the
+    # gap to the row before (LEB128: seven bits a byte, low bits first, the eighth bit says "more"), x2 as three
+    # bytes (low first), the labels as bits (low first); each base64.
+    order_ = np.lexsort((x2m, x1m))
+    gaps = np.diff(np.r_[0, x1m[order_]])
+    assert gaps.min() >= 0 and x2m.min() >= 0 and x2m.max() < 2 ** 24
+    vb = bytearray()
+    for g_ in gaps.tolist():
+        while g_ >= 0x80:
+            vb.append((g_ & 0x7F) | 0x80); g_ >>= 7
+        vb.append(g_)
+    x2b = x2m[order_].astype("<u4").tobytes()
+    x2b = bytes(b_ for k_, b_ in enumerate(x2b) if k_ % 4 != 3)
+    lab = np.packbits(y[order_].astype(np.uint8), bitorder="little").tobytes()
+    b64 = lambda raw_: base64.b64encode(bytes(raw_)).decode("ascii")
+    def rows_right(a_, b_, c_):
+        """w1, w2 in units of 0.0001 per GeV, b in units of 0.001: signal if u > 0, exact in integers."""
+        return int((((a_ * x1m + b_ * x2m + c_ * 10000) > 0) == (y == 1)).sum())
+    def preset(id_, label, w1_, w2_, b_):
+        return {"id": id_, "label": label, "w1": w1_ / 10000, "w2": w2_ / 10000, "b": b_ / 1000,
+                "right": rows_right(w1_, w2_, b_)}
+    presets = [preset("cut", "cut at 30 GeV", -300, 0, 900), preset("hand", "by hand", -300, 400, -900),
+               preset("doubled", "doubled", -600, 800, -1800),
+               preset("trained", "trained", int(round(rw[0] * 1e4)), int(round(rw[1] * 1e4)), int(round(rw[2] * 1e3))),
+               preset("background", "always background", 0, 0, -1000)]
+    assert presets[0]["right"] == NUM["cutscore_right_exact"]["value"] and presets[1]["right"] == ch["right"]
+    assert presets[2]["right"] == ch["right"] and presets[3]["right"] == ct2["right"] and presets[4]["right"] == nb
+    put("playground_presets", presets, "rows", "PerceptronPlayground: w1, w2 per GeV and b of each preset, and the "
+        "training rows right (signal if u > 0, exact in integers of MeV)")
+    k7 = int(np.flatnonzero(ids == 100007)[0])
+    put("playground_row100007_u", {p_["id"]: (round(p_["w1"] * 1e4) * int(x1m[k7]) + round(p_["w2"] * 1e4) * int(x2m[k7])
+                                               + round(p_["b"] * 1e3) * 10000) / 1e7 for p_ in presets}, "",
+        "u of row 100007 at each preset, exact")
+    points_json = {
+        "rule": "u = w1 x1 + w2 x2 + b with x in GeV; signal if u > 0. Counted over all training rows in whole numbers: "
+                "w1, w2 in units of 0.0001, b in units of 0.001, x in MeV",
+        "rows": len(y), "signal": ns, "background": nb, "classes": ["background", "signal"],
+        "x1": {"axis": "transverse mass *x*_1 (GeV)", "unit": "GeV", "column": "DER_mass_transverse_met_lep", "shown": [0, 200]},
+        "x2": {"axis": "tau momentum *x*_2 (GeV)", "unit": "GeV", "column": "PRI_tau_pt", "shown": [20, 160]},
+        "range": {"w1": [-0.1, 0.1, 0.001], "w2": [-0.1, 0.1, 0.001], "b": [-3.0, 3.0, 0.1]},
+        "range_note": "min, max and the sliders' step; a preset may hold w to 0.0001 and b to 0.001",
+        "presets": presets,
+        "drawn": {"EventId": ids[pick].tolist(), "x1_MeV": x1m[pick].tolist(), "x2_MeV": x2m[pick].tolist(),
+                  "signal": y[pick].astype(int).tolist()},
+        "all": {"order": "by x1, then x2", "x1_gaps_leb128": b64(vb), "x2_u24le": b64(x2b), "signal_bits": b64(lab)},
+    }
+
+    # NudgeChain: row 100000 at the cut of 30 GeV, w1 raised by h
+    def chain(h):
+        ln = L(-0.03 + h, 0, 0.9)
+        u_h = (-0.03 + h) * xa + 0.9; y_h = 1 / (1 + math.exp(-u_h))
+        return {"h": h, "u": u_h, "yhat": y_h, "loss": ln, "u_per_w1": (u_h - u0) / h, "yhat_per_u": (y_h - yh0) / (u_h - u0),
+                "loss_per_yhat": (ln - up["loss"]) / (y_h - yh0), "loss_per_w1": (ln - up["loss"]) / h}
+    put("nudge_chain", {"row": 100000, "label": 1, "x1": xa, "x2": xb, "w1": -0.03, "w2": 0.0, "b": 0.9,
+                        "u": u0, "yhat": yh0, "loss": up["loss"],
+                        "rates": {"u_per_w1": xa, "yhat_per_u": yh0 * (1 - yh0), "loss_per_yhat": -1 / yh0},
+                        "product": up["chain_product"], "minus_miss_x1": -(1 - yh0) * xa,
+                        "nudges": [chain(h) for h in (0.01, 0.001, 0.0001)]}, "",
+        "NudgeChain: w1 -> u -> yhat -> loss on row 100000 at w1 = -0.03, w2 = 0, b = 0.9; the three rates, their "
+        "product, and the same four numbers with w1 raised by h (each change divided by the change before it)")
+
     sk = {} if FAST else seminar_sklearn(df, tr, te, feats, y, yt)
-    return scores, pts, sk
+    return scores, pts, sk, points_json
 
 
 # ================================================================ seminar: scikit-learn
@@ -923,16 +1022,30 @@ def part_candle():
     g = ["the"]
     for _ in range(12):
         g.append(top(g[-1], 1)[0][0])
+    g_greedy = list(g)
     put("candle_generate_greedy", " ".join(g), "", "most frequent follower, 12 words after 'the'")
-    r = random.Random(3)
-    g = ["the"]
-    for _ in range(12):
-        items = sorted(fol[g[-1]].items(), key=lambda t: (-t[1], ids[t[0]]))
-        if not items:
-            break
-        g.append(r.choices([a for a, _ in items], weights=[c for _, c in items])[0])
-    put("candle_generate_drawn", " ".join(g), "",
-        "random.Random(3); followers ordered by count, then id; random.choices by counts; 12 words after 'the'")
+    GEN_SEED, GEN_WORDS = 3, 12
+    def drawn_line(start, n_):
+        """Draw number n_ (1, 2, ...) from `start`: mulberry32(seed + n_ - 1), as NextWordCounts draws."""
+        r = mulberry32(GEN_SEED + n_ - 1)
+        g_ = [start]
+        for _ in range(GEN_WORDS):
+            items = sorted(fol[g_[-1]].items(), key=lambda t: (-t[1], ids[t[0]]))
+            if not items:
+                break
+            g_.append(items[draw_index([c for _, c in items], r())][0])
+        return " ".join(g_)
+    put("candle_generate_drawn", drawn_line("the", 1), "",
+        "mulberry32(3) of components/demo/rng.js; followers ordered by count, then id; the first whose running "
+        "count passes r x the word's count; 12 words after 'the'")
+    put("candle_generate_drawn_more", {w_: [drawn_line(w_, n_) for n_ in (1, 2, 3)] for w_ in ["the", "you", "at"]}, "",
+        "the first three drawn lines from each word (seeds 3, 4, 5)")
+    def pairs_of_line_in_text(line):
+        ws = line.split()
+        return all(fol[a][b] > 0 for a, b in zip(ws, ws[1:]))
+    put("candle_generate_drawn_in_text", {"every_pair_occurs": pairs_of_line_in_text(drawn_line("the", 1)),
+                                          "line_occurs": (" " + drawn_line("the", 1) + " ") in (" " + " ".join(W) + " ")}, "",
+        "the drawn line from 'the': every neighbouring pair occurs in the text; the line as a whole does not")
     # counts on I-V, tried on VI
     A = [w for ws in words_by[:5] for w in ws]; B = words_by[5]
     fa = collections.Counter(A[:-1]); pa = collections.Counter(zip(A, A[1:]))
@@ -993,18 +1106,48 @@ def part_candle():
     # passage for NextWordCounts: the opening paragraph of Lecture I
     paras = re.split(r"\n\s*\n", six)
     para = next(p for p in paras if p.strip().startswith("I purpose"))
-    passage = re.sub(r"\s+", " ", para).strip()
+    paragraph = re.sub(r"\s+", " ", para).strip()
+    put("candle_paragraph_words", len(word_re.findall(paragraph.replace("’", "'").replace("_", " ").lower())), "words",
+        "the opening paragraph of Lecture I")
+    # the demo shows its first two sentences: the whole paragraph does not fit beside the bars
+    passage = " ".join(re.split(r"(?<=[.])\s+", paragraph)[:2])
     pw = word_re.findall(passage.replace("’", "'").replace("_", " ").lower())
-    put("candle_passage_words", len(pw), "words", "the opening paragraph of Lecture I")
-    put("candle_passage_holds", {w: w in pw for w in ["the", "you", "at"]}, "", "the passage holds these words")
+    put("candle_passage_words", len(pw), "words", "the first two sentences of the opening paragraph of Lecture I")
+    chips = ["the", "you", "at", "of", "carbonic", "lime"]
+    put("candle_passage_holds", {w: w in pw for w in chips}, "",
+        "whether the passage holds the words the slides name; NextWordCounts offers all six as buttons")
+    assert all(w in ids for w in chips) and "the" in pw and "you" in pw
     joined = " " + " ".join(pw) + " "
     put("candle_passage_holds_room_sentence", " you see how it burns in the air " in joined, "", "must be false")
     # the text JSON for the component: vocabulary, counts, pairs grouped by first word
     grouped = {}
     for (a, b), c in sorted(pairs.items(), key=lambda t: (ids[t[0][0]], -t[1], ids[t[0][1]])):
         grouped.setdefault(ids[a], []).extend([ids[b], c])
+    # SoftmaxTemperature: twenty words after "at" at each temperature, the first two presses of "draw"
+    SM_SEED, SM_N, SM_T = 14, 20, [0.1, 0.5, 1, 2, 3]
+    sm_words = [b for b, _ in top("at", 3)]; sm_counts = [c for _, c in top("at", 3)]
+    sm_scores = [round(math.log(c), 3) for c in sm_counts]      # as the slides print them
+    def sm_tally(T, press):
+        z = [math.log(c) / T for c in sm_counts]; zt = max(z)   # the arithmetic keeps every digit
+        sh_ = [math.exp(v - zt) for v in z]
+        r = mulberry32(SM_SEED + press - 1)
+        out_ = [0, 0, 0]
+        for _ in range(SM_N):
+            out_[draw_index(sh_, r())] += 1
+        return out_
+    softmax_json = {"prompt": "at", "words": sm_words, "counts": sm_counts, "scores": sm_scores, "seed": SM_SEED,
+                    "draws": SM_N, "temperatures": SM_T,
+                    "tally": {str(T): [sm_tally(T, 1), sm_tally(T, 2)] for T in SM_T}}
+    put("softmax_draws", softmax_json, "", "SoftmaxTemperature: scores = ln of the counts after 'at' (printed to three "
+        "decimals, used with every digit); twenty draws at each temperature with mulberry32(14) (first press of 'draw') "
+        "and mulberry32(15) (second)")
     text_json = {"source": "Project Gutenberg eBook 14474, Lectures I-VI; rule in figures/src/data2027/p14_14_machine_learning.py",
                  "passage": passage, "vocab": inv, "count": [cnt[w] for w in inv],
+                 "words": len(W), "pairs_different": len(pairs),
+                 "checked_words": chips,
+                 "generate": {"seed": GEN_SEED, "words": GEN_WORDS, "start": "the", "top": " ".join(g_greedy),
+                              "drawn": [drawn_line("the", n_) for n_ in (1, 2, 3)]},
+                 "softmax": softmax_json,
                  "pairs": {str(k): v for k, v in grouped.items()},
                  "pairs_note": "pairs[id of a word] = [id of follower, count, id, count, ...], most frequent first"}
     return text_json, att
@@ -1133,7 +1276,7 @@ def main():
     for k, spec in FILES.items():
         put(f"file_{k}", {"name": spec["name"], "address": spec["urls"][0], "bytes": spec["bytes"], "sha256": spec["sha256"]},
             "", "checked before use")
-    scores, pts, _ = part_atlas()
+    scores, pts, _, points_json = part_atlas()
     text_json, att = part_candle()
     part_vilnius()
     part_functions()
@@ -1151,6 +1294,9 @@ def main():
     print(f"p14_text.json: {len(s.encode())} bytes")
     pts.to_csv(OUT / "p14_points.csv", index=False, lineterminator="\n")
     print(f"p14_points.csv: {(OUT / 'p14_points.csv').stat().st_size} bytes")
+    s = json.dumps(_clean(points_json), separators=(",", ":"), sort_keys=True, ensure_ascii=False) + "\n"
+    (OUT / "p14_points.json").write_text(s, encoding="utf-8")
+    print(f"p14_points.json: {len(s.encode())} bytes")
 
 
 if __name__ == "__main__":

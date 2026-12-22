@@ -1,5 +1,6 @@
 {
  "mt": {
+  "axis": "transverse mass *x*_1 (GeV)",
   "background": 164333,
   "background_kept": [
    0,
@@ -3004,9 +3005,17 @@
    164258,
    164258
   ],
+  "bin_steps": 50,
+  "digits": 1,
   "direction": "signal below",
+  "drag_steps": 10,
   "rows": 250000,
+  "rows_name": "training rows",
   "rule": "kept = x1 < cut",
+  "shown": [
+   0.0,
+   150.0
+  ],
   "signal": 85667,
   "signal_kept": [
    0,
@@ -6013,9 +6022,17 @@
   ],
   "start": 0.0,
   "step": 0.1,
+  "stops": [
+   20.0,
+   28.4,
+   30.0,
+   40.0,
+   60.0
+  ],
   "unit": "GeV"
  },
  "neuron30": {
+  "axis": "*y~* of the neuron",
   "background": 65975,
   "background_collisions": [
    410999.85,
@@ -6223,10 +6240,18 @@
    31,
    0
   ],
+  "bin_steps": 5,
   "collisions_rule": "sums of KaggleWeight over the kept test rows; N_sig / sqrt(N_bkg)",
+  "digits": 2,
   "direction": "signal above",
+  "drag_steps": 1,
   "rows": 100000,
+  "rows_name": "test rows",
   "rule": "kept = yhat > cut",
+  "shown": [
+   0.0,
+   1.0
+  ],
   "signal": 34025,
   "signal_collisions": [
    691.989,
@@ -6436,9 +6461,16 @@
   ],
   "start": 0.0,
   "step": 0.01,
+  "stops": [
+   0.3,
+   0.41,
+   0.5,
+   0.7
+  ],
   "unit": ""
  },
  "neuron30_weight": {
+  "axis": "*y~* of the neuron",
   "background": 65975,
   "background_kept": [
    65975,
@@ -6543,9 +6575,17 @@
    6,
    0
   ],
+  "bin_steps": 5,
+  "digits": 2,
   "direction": "signal above",
+  "drag_steps": 1,
   "rows": 100000,
+  "rows_name": "test rows",
   "rule": "kept = yhat > cut",
+  "shown": [
+   0.0,
+   1.0
+  ],
   "signal": 34025,
   "signal_kept": [
    34025,
@@ -6652,6 +6692,12 @@
   ],
   "start": 0.0,
   "step": 0.01,
+  "stops": [
+   0.3,
+   0.41,
+   0.5,
+   0.7
+  ],
   "unit": ""
  }
 }

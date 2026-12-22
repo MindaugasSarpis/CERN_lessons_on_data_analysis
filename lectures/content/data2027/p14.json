@@ -1204,9 +1204,38 @@
   }
  },
  "candle_generate_drawn": {
-  "how": "random.Random(3); followers ordered by count, then id; random.choices by counts; 12 words after 'the'",
+  "how": "mulberry32(3) of components/demo/rng.js; followers ordered by count, then id; the first whose running count passes r x the word's count; 12 words after 'the'",
   "unit": "",
-  "value": "the other substances this instrument let us in many of the daily amount"
+  "value": "the acid and by the bladder will do not merely let us and"
+ },
+ "candle_generate_drawn_in_text": {
+  "how": "the drawn line from 'the': every neighbouring pair occurs in the text; the line as a whole does not",
+  "unit": "",
+  "value": {
+   "every_pair_occurs": true,
+   "line_occurs": false
+  }
+ },
+ "candle_generate_drawn_more": {
+  "how": "the first three drawn lines from each word (seeds 3, 4, 5)",
+  "unit": "",
+  "value": {
+   "at": [
+    "at last time that the bladder will do not merely let us and",
+    "at different kinds of the other thing to recognise hydrogen this very same",
+    "at one burning in our purpose i place when our experiment from what"
+   ],
+   "the": [
+    "the acid and by the bladder will do not merely let us and",
+    "the darkest part of the other thing to recognise hydrogen this very same",
+    "the temperature which we get the steam into it why it for years"
+   ],
+   "you": [
+    "you i have this is bad burning so that is left behind me",
+    "you ought to shew you will have here crushing itself burning like that",
+    "you how moulds are most intense fire the heat them a telegram if"
+   ]
+  }
  },
  "candle_generate_greedy": {
   "how": "most frequent follower, 12 words after 'the'",
@@ -1282,11 +1311,19 @@
   "unit": "words",
   "value": 1026
  },
+ "candle_paragraph_words": {
+  "how": "the opening paragraph of Lecture I",
+  "unit": "words",
+  "value": 174
+ },
  "candle_passage_holds": {
-  "how": "the passage holds these words",
+  "how": "whether the passage holds the words the slides name; NextWordCounts offers all six as buttons",
   "unit": "",
   "value": {
    "at": false,
+   "carbonic": false,
+   "lime": false,
+   "of": true,
    "the": true,
    "you": true
   }
@@ -1297,9 +1334,9 @@
   "value": false
  },
  "candle_passage_words": {
-  "how": "the opening paragraph of Lecture I",
+  "how": "the first two sentences of the opening paragraph of Lecture I",
   "unit": "words",
-  "value": 174
+  "value": 88
  },
  "candle_room_hits": {
   "how": "places where the most frequent follower is the text's word",
@@ -3095,6 +3132,61 @@
   "unit": "per s",
   "value": -11.140106
  },
+ "nudge_chain": {
+  "how": "NudgeChain: w1 -> u -> yhat -> loss on row 100000 at w1 = -0.03, w2 = 0, b = 0.9; the three rates, their product, and the same four numbers with w1 raised by h (each change divided by the change before it)",
+  "unit": "",
+  "value": {
+   "b": 0.9,
+   "label": 1,
+   "loss": 1.0698254,
+   "minus_miss_x1": -33.933801,
+   "nudges": [
+    {
+     "h": 0.01,
+     "loss": 0.76191,
+     "loss_per_w1": -30.79154,
+     "loss_per_yhat": -2.4890978,
+     "u": -0.1331,
+     "u_per_w1": 51.655,
+     "yhat": 0.46677404,
+     "yhat_per_u": 0.23948432
+    },
+    {
+     "h": 0.001,
+     "loss": 1.0361939,
+     "loss_per_w1": -33.631526,
+     "loss_per_yhat": -2.8661295,
+     "u": -0.597995,
+     "u_per_w1": 51.655,
+     "yhat": 0.35480254,
+     "yhat_per_u": 0.22716342
+    },
+    {
+     "h": 0.0001,
+     "loss": 1.066435,
+     "loss_per_w1": -33.903718,
+     "loss_per_yhat": -2.9099321,
+     "u": -0.6444845,
+     "u_per_w1": 51.655,
+     "yhat": 0.34423352,
+     "yhat_per_u": 0.22555482
+    }
+   ],
+   "product": -33.933801,
+   "rates": {
+    "loss_per_yhat": -2.9148705,
+    "u_per_w1": 51.655,
+    "yhat_per_u": 0.22537248
+   },
+   "row": 100000,
+   "u": -0.64965,
+   "w1": -0.03,
+   "w2": 0.0,
+   "x1": 51.655,
+   "x2": 32.638,
+   "yhat": 0.34306841
+  }
+ },
  "pairs_top3": {
   "how": "training rows right for the best pairs (each pair rescaled, eta 1, 300 passes; a screen, not the slide's fit)",
   "unit": "rows",
@@ -3120,6 +3212,63 @@
   "how": "pairs of the unmarked columns",
   "unit": "pairs",
   "value": 171
+ },
+ "playground_presets": {
+  "how": "PerceptronPlayground: w1, w2 per GeV and b of each preset, and the training rows right (signal if u > 0, exact in integers of MeV)",
+  "unit": "rows",
+  "value": [
+   {
+    "b": 0.9,
+    "id": "cut",
+    "label": "cut at 30 GeV",
+    "right": 174402,
+    "w1": -0.03,
+    "w2": 0.0
+   },
+   {
+    "b": -0.9,
+    "id": "hand",
+    "label": "by hand",
+    "right": 180403,
+    "w1": -0.03,
+    "w2": 0.04
+   },
+   {
+    "b": -1.8,
+    "id": "doubled",
+    "label": "doubled",
+    "right": 180403,
+    "w1": -0.06,
+    "w2": 0.08
+   },
+   {
+    "b": -0.316,
+    "id": "trained",
+    "label": "trained",
+    "right": 178914,
+    "w1": -0.0257,
+    "w2": 0.0201
+   },
+   {
+    "b": -1.0,
+    "id": "background",
+    "label": "always background",
+    "right": 164333,
+    "w1": 0.0,
+    "w2": 0.0
+   }
+  ]
+ },
+ "playground_row100007_u": {
+  "how": "u of row 100007 at each preset, exact",
+  "unit": "",
+  "value": {
+   "background": -1.0,
+   "cut": 0.58746,
+   "doubled": 3.87892,
+   "hand": 1.93946,
+   "trained": 1.0001374
+  }
  },
  "pm_share_0p75_of_100000": {
   "how": "sqrt(75 000)/100 000 x sqrt(0.25)",
@@ -3518,6 +3667,99 @@
   "how": "scikit-learn used for the seminar numbers",
   "unit": "",
   "value": "1.9.1"
+ },
+ "softmax_draws": {
+  "how": "SoftmaxTemperature: scores = ln of the counts after 'at' (printed to three decimals, used with every digit); twenty draws at each temperature with mulberry32(14) (first press of 'draw') and mulberry32(15) (second)",
+  "unit": "",
+  "value": {
+   "counts": [
+    45,
+    18,
+    6
+   ],
+   "draws": 20,
+   "prompt": "at",
+   "scores": [
+    3.807,
+    2.89,
+    1.792
+   ],
+   "seed": 14,
+   "tally": {
+    "0.1": [
+     [
+      20,
+      0,
+      0
+     ],
+     [
+      20,
+      0,
+      0
+     ]
+    ],
+    "0.5": [
+     [
+      17,
+      3,
+      0
+     ],
+     [
+      16,
+      4,
+      0
+     ]
+    ],
+    "1": [
+     [
+      15,
+      3,
+      2
+     ],
+     [
+      14,
+      3,
+      3
+     ]
+    ],
+    "2": [
+     [
+      13,
+      4,
+      3
+     ],
+     [
+      14,
+      2,
+      4
+     ]
+    ],
+    "3": [
+     [
+      12,
+      5,
+      3
+     ],
+     [
+      13,
+      3,
+      4
+     ]
+    ]
+   },
+   "temperatures": [
+    0.1,
+    0.5,
+    1,
+    2,
+    3
+   ],
+   "words": [
+    "the",
+    "once",
+    "home"
+   ]
+  }
  },
  "test_baseline_background_right": {
   "how": "always background, test rows",

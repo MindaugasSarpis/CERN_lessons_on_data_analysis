@@ -238,7 +238,7 @@ hideInToc: true
 | 30 | 36 179 | 39 419 | **75 598** | 220 314 |
 | 40 | 26 136 | 51 603 | 77 739 | 182 283 |
 | 60 | 12 222 | 80 761 | 92 983 | 141 871 |
-| 70 | 7 869 | 100 421 | 108 290 | **139 766** |
+| 70 | 7869 | 100 421 | 108 290 | **139 766** |
 
 </div>
 
@@ -335,9 +335,9 @@ class: demo
 <PerceptronPlayground src="p14_points" :w1="-0.03" :w2="0" :b="0.9" row="100007" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on the cut at 30 GeV, 69.8%. w₂ to 0.04, b to −0.9: 72.2%. Tap row 100007: u = 1.939.
+**Do:** it opens on the cut at 30 GeV, 174 402 right, 69.8%; row 100007 is ringed, u = 0.587. Press "by hand" (w₂ to 0.04, b to −0.9): 180 403, 72.2%, and u = −0.313 + 3.152 − 0.9 = 1.939. Click another row.
 **Ask:** can any line put the two colours on two sides?
-**If asked:** w₁, w₂ and b all doubled (−0.06, 0.08, −1.8): the same line, the same rows right; u of row 100007 doubles to 3.878. The preset "always background" gives 164 333, 65.7%.
+**If asked:** "doubled" (−0.06, 0.08, −1.8): the same line, the same rows right; u of row 100007 doubles to 3.879. "trained" (−0.0257, 0.0201, −0.316): 178 914, 71.6%. "always background": 164 333, 65.7%.
 (~3 min)
 -->
 
@@ -1033,7 +1033,7 @@ class: demo
 <NextWordCounts src="p14_text" class="fig-fill mt-sm" />
 
 <!--
-**Do:** click "the": air 137, candle 115, water 94. Press "generate" on "most frequent": "the air and the air and the air …". Switch to "drawn" (the switch draws the line again from the same word): "the other substances this instrument let us in many of the daily amount".
+**Do:** click "the": air 137, candle 115, water 94, and 516 more. Click the bar of "air": and 37. Press the button "the", then "generate" on "most frequent": "the air and the air and the air …". Switch to "drawn" (the switch draws the line again from the same word): "the acid and by the bladder will do not merely let us and".
 **Say:** in the drawn line every pair of neighbouring words occurs in the text; the line as a whole is not a sentence of the text.
 **If asked:** "you": see 112, will 94, have 42; "at": the 45, once 18, home 6.
 (~3 min)
@@ -1174,7 +1174,7 @@ e to the power of each score, divided by the total.
 |--|--|--|--|--|
 | count | 45 | 18 | 6 | 69 |
 | score = ln count | 3.807 | 2.890 | 1.792 | |
-| e<sup>score</sup> | 45.0 | 18.0 | 6.0 | 69.0 |
+| e<sup>score</sup> | 45.0 | 18.0 | 6.00 | 69.0 |
 | share | 0.652 | 0.261 | 0.087 | 1 |
 
 </v-clicks>
@@ -1200,8 +1200,8 @@ class: demo
 <SoftmaxTemperature src="p14_text" prompt="at" :words="['the', 'once', 'home']" :scores="[3.807, 2.890, 1.792]" :t="1" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on 0.652, 0.261, 0.087. Chip 0.5: the 0.849. "draw" (one press draws twenty words). Chip 2: the 0.501, home 0.183.
-**If asked:** "draw" again at 2; chip 3: 0.445, 0.328, 0.227.
+**Do:** it opens on 0.652, 0.261, 0.087. Chip 0.5: the 0.849. "draw" (one press draws twenty words): the 17, once 3, home 0. Chip 2: the 0.501, home 0.183.
+**If asked:** "draw" at 2: 13, 4, 3; chip 3: 0.445, 0.328, 0.227; chip 0.1: 1.000, and twenty times "the".
 (~3 min)
 -->
 
@@ -1593,6 +1593,12 @@ class: demo
 
 <NudgeChain src="p14" row="100000" class="fig-fill mt-sm" />
 
+<!--
+**Do:** it opens on h = 0.0001: the change of the loss ÷ h is −33.90. Press 0.001: −33.63. Press 0.01: −30.79, and the three ratios are 51.655, 0.2395, −2.489.
+**Say:** the rates are what the ratios approach as the nudge shrinks; their product is −33.93.
+(~0 min)
+-->
+
 ---
 hideInToc: true
 ---
@@ -1633,12 +1639,12 @@ class: fill
 
 ---
 hideInToc: true
-class: demo
+class: fill
 ---
 
 # The Output of Two Hidden Neurons over Two **Inputs**
 
-<div class="note-text">The four corner points (0, 0), (0, 1), (1, 0), (1, 1), not rows of record 328: signal where exactly one input is 1. Loss 0.696 → 0.003.</div>
+<div class="note-text">The four corner points (0, 0), (0, 1), (1, 0), (1, 1), not rows of record 328: signal where exactly one input is 1. Loss 0.696 → 0.003. The buttons' h₁, h₂: the outputs of the two hidden neurons.</div>
 
 <Explain3D name="xor-ridge" class="fig-fill mt-sm" />
 
@@ -1679,6 +1685,12 @@ class: demo
 <div class="note-text">Efficiency against false-alarm rate, one point per cut. At 30 GeV: (0.240, 0.578).</div>
 
 <ThresholdCounts src="p14_scores" set="mt" :cut="30" :roc="true" class="fig-fill mt-sm" />
+
+<!--
+**Do:** drag the cut to 20 GeV: the point moves to (0.168, 0.430); to 60 GeV: (0.491, 0.857).
+**Say:** a rule that ignores the features lies on the dashed diagonal.
+(~0 min)
+-->
 
 ---
 hideInToc: true

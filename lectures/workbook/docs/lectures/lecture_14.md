@@ -461,9 +461,10 @@ shall know a word by the company it keeps."
 
 Generating: from the row of the last word, take the most frequent
 follower ("the air and the air and the air …") or draw one by the shares
-(with Python's `random.Random(3)` from "the": "the other substances this
-instrument let us in many of the daily amount"). Every pair in the drawn
-line occurs in the text; the line as a whole does not.
+(the demo's seeded draw from "the": "the acid and by the bladder will do
+not merely let us and"; drawn again: "the darkest part of the other thing
+to recognise hydrogen this very same"). Every pair in the drawn line
+occurs in the text; the line as a whole does not.
 
 The room's sentence (slide 40), "You see how it burns in the air."
 (Lecture IV), each word given the one before: see 112 ÷ 665 = 0.168; how
@@ -618,7 +619,8 @@ each number of a project talk carries.
 - **Rosenblatt (64).** The perceptron of 1958 used the step as its output
   and the same update; a weight moves only on a row labelled wrong.
 - **The ROC curve (65).** Efficiency against false-alarm rate, one point
-  per cut; the demo's toggle draws it.
+  per cut; the demo draws the curve beside the two histograms and moves
+  the point with the cut.
 - **The ATLAS challenge and hls4ml (66).** The challenge ran on Kaggle from
   May to September 2014; CERN Open Data's page on it writes "almost 1,785
   teams". hls4ml is "a Python package for machine learning inference in
@@ -655,7 +657,7 @@ each number of a project talk carries.
     "You see how it burns in the air." (Lecture IV), is on no earlier
     slide: the data card shows "Now, that water was produced by the
     candle." (Lecture III), and the passage of the demo `NextWordCounts`
-    is the opening paragraph of Lecture I. The seven shares are in the
+    is the first two sentences of Lecture I. The seven shares are in the
     notes above. Expected: the room misses "how" and "burns" like the
     counted model and gets "air".
 
