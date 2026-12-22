@@ -331,7 +331,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Mean: **x̄**
+# The Mean: **$\bar{x}$**
 
 <img class="fig mt-sm" src="/figures/viz_p08_four_bills_mean.svg">
 
@@ -341,7 +341,11 @@ hideInToc: true
   = 38.9 \, \text{mm}
 " />
 
-<div class="note-text mt-sm">x̄, read "x bar". The mean: the sum divided by the count.</div>
+<div class="note-text mt-sm">
+
+$\bar{x}$, read "x bar". The mean: the sum divided by the count.
+
+</div>
 
 <!--
 **Say:** add, then divide by how many were added. The mark at 38.9 mm sits among the four dots.
@@ -356,10 +360,10 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| *i* | 1 | 2 | 3 | 4 | Σ |
+| $i$ | 1 | 2 | 3 | 4 | Σ |
 |--|--|--|--|--|--|
-| *x<sub>i</sub>* (mm) | 39.1 | 39.5 | 40.3 | 36.7 | 155.6 |
-| *x<sub>i</sub>* − *x̄* (mm) | +0.2 | +0.6 | +1.4 | −2.2 | 0 |
+| $x_i$ (mm) | 39.1 | 39.5 | 40.3 | 36.7 | 155.6 |
+| $x_i − \bar{x}$ (mm) | +0.2 | +0.6 | +1.4 | −2.2 | 0 |
 
 </div>
 
@@ -400,7 +404,11 @@ hideInToc: true
   = \frac{7.20}{4 − 1} = 2.40 \, \text{mm}^2
 " />
 
-<div class="note-text mt-md">The variance: the squared deviations added and divided by N − 1. Not by N: x̄ came from the same values. Unit: mm².</div>
+<div class="note-text mt-md">
+
+The variance: the squared deviations added and divided by N − 1. Not by N: $\bar{x}$ came from the same values. Unit: mm².
+
+</div>
 
 <!--
 **Say:** the four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it. The check with numbers comes once the whole column is done.
@@ -458,9 +466,9 @@ hideInToc: true
 
 | Step | Unit |
 |--|--|
-| *x<sub>i</sub>*, *x<sub>i</sub>* − *x̄* | mm |
-| squares, *s²* | mm² |
-| *s* | mm |
+| $x_i$, $x_i − \bar{x}$ | mm |
+| squares, $s^2$ | mm² |
+| $s$ | mm |
 
 </div>
 
@@ -508,12 +516,12 @@ hideInToc: true
 | | four birds | 342 birds |
 |--|--|--|
 | N | 4 | 342 |
-| Σ *x<sub>i</sub>* | 155.6 mm | 15 021.3 mm |
-| *x̄* | 38.9 mm | 43.92 mm |
-| Σ (*x<sub>i</sub>* − *x̄*)² | 7.20 mm² | 10 164.2 mm² |
+| $\sum x_i$ | 155.6 mm | 15 021.3 mm |
+| $\bar{x}$ | 38.9 mm | 43.92 mm |
+| $\sum (x_i − \bar{x})^2$ | 7.20 mm² | 10 164.2 mm² |
 | the same divided by N | 1.80 mm² | 29.72 mm² |
-| *s²*, divided by N − 1 | 2.40 mm² | 29.81 mm² |
-| *s* | 1.55 mm | 5.46 mm |
+| $s^2$, divided by N − 1 | 2.40 mm² | 29.81 mm² |
+| $s$ | 1.55 mm | 5.46 mm |
 
 </div>
 
@@ -588,7 +596,7 @@ class: demo
 
 <div class="note-text">342 body masses: mean, median and s as one value is added or changed. Outlier: a value far from the rest.</div>
 
-<MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" instruction="Drag a dot, or press a button, and read the three numbers." class="fig-fill mt-sm" />
+<MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" instruction="Drag a value, or press a button, and read the three numbers." class="fig-fill mt-sm" />
 
 <!--
 **Do:** the opening state: N 342, mean 4202 g, median 4050 g, s 802 g. Press "add a −999": 343 values, mean 4187 g, median 4050 g, s 849 g; the axis now starts at −2000 g. Press "63 000 for 6300" (it starts from the opening state): mean 4368 g, median 4050 g, s 3277 g; the axis reaches 70 000 g. Press "zoom to the birds": the wrong value is an arrow at the right edge. Drag it back to about 6300 g.
@@ -1326,16 +1334,16 @@ class: fill
 
 | | birds | mean | s |
 |--|--|--|--|
-| all | 342 | 200.9 mm | 14.1 mm |
-| Adelie | 151 | 190.0 mm | 6.5 mm |
-| Chinstrap | 68 | 195.8 mm | 7.1 mm |
-| Gentoo | 123 | 217.2 mm | 6.5 mm |
+| all | 342 | 200.9 | 14.1 |
+| Adelie | 151 | 190.0 | 6.5 |
+| Chinstrap | 68 | 195.8 | 7.1 |
+| Gentoo | 123 | 217.2 | 6.5 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">One number leaves out the 2 birds not measured, the spread and the species.</div>
+<div class="note-text mt-sm">Mean and s in mm. One number leaves out the 2 birds not measured, the spread and the species.</div>
 
 <!--
 **Say:** the two peaks of the first picture are two groups of species; the mean of all lies between them because it is their weighted mean. The band, mean − s to mean + s, 186.9–215.0 mm, holds 215 of 342 birds, 63%.
@@ -1385,7 +1393,11 @@ hideInToc: true
   \frac{1}{N − 1} \sum (x_i − \bar{x})^2 \; \text{makes up for it}
 " />
 
-<div class="note-text mt-md">x̄ makes the sum of squares of its own four values smallest, so squares taken from x̄ are smaller than squares taken from the column's mean.</div>
+<div class="note-text mt-md">
+
+$\bar{x}$ makes the sum of squares of its own four values smallest, so squares taken from $\bar{x}$ are smaller than squares taken from the column's mean.
+
+</div>
 
 ---
 hideInToc: true
@@ -1477,10 +1489,12 @@ hideInToc: true
 </div>
 
 <FormulaSteps steps="
-  \text{women} : \frac{108 \times 82.4\% + \ldots + 341 \times 7.0\%}{1835} = \frac{557}{1835} = 30.4\%
+  \text{women} = (108 \times 82.4\% + \ldots + 341 \times 7.0\%) \div 1835
+  = (89 + 17 + 202 + 131 + 94 + 24) \div 1835 = 30.4\%
+  \text{men} = (512 + 353 + 120 + 138 + 53 + 22) \div 2691 = 44.5\%
 " />
 
-<div class="note-text mt-sm">Men the same way: 1198 ÷ 2691 = 44.5%. Simpson's paradox. The confounder: the department each applicant chose.</div>
+<div class="note-text mt-sm">Admitted: 557 women, 1198 men. Simpson's paradox. The confounder: the department each applicant chose.</div>
 
 <!--
 **Say:** each product, rounded to whole people, is that department's admitted count. 51% of the men and 7% of the women applied to A and B, the two departments that admit most. The plain means of the six rates: 38.1% for men, 41.7% for women.

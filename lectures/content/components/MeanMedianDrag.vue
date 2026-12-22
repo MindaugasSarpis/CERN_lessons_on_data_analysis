@@ -5,7 +5,7 @@
 
     <MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)"
                     :typo-from="6300" :typo-to="63000" :add-value="-999"
-                    instruction="Drag a dot, or press a button, and read the three numbers."
+                    instruction="Drag a value, or press a button, and read the three numbers."
                     class="fig-fill mt-sm" />
 
   Props

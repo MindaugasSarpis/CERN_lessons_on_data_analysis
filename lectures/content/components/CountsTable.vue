@@ -226,20 +226,21 @@ const active = computed(() => (cond.value?.kind === 'none' ? 'none' : null))
   border-radius: 5px;
   padding: 0.42rem 0.5rem;
   text-align: right;
+  vertical-align: baseline;          /* a row's name on the line of its counts */
   font-weight: 400;
   color: var(--fg);
   background: none;
   transition: opacity 0.3s var(--ease), border-color 0.3s var(--ease);
 }
-.ctb-head { color: var(--fg-2); font-size: 0.95rem; white-space: nowrap; }
+.ctb-head { color: var(--fg-2); font-size: 0.82rem; line-height: 1.2; white-space: nowrap; }
 .ctb-rowhead { text-align: left !important; }
 .ctb-corner { width: 7.2rem; }
 .ctb-click { cursor: pointer; }
 .ctb-click:hover { border-color: var(--hair-strong); }
 .ctb-swatch { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 2px; margin-right: 0.45rem; }
 .ctb-cell { line-height: 1.2; }
-.ctb-n { display: block; font-size: 1rem; }
-.ctb-div { display: block; min-height: 1.05rem; font-size: 0.85rem; line-height: 1.05rem; color: var(--fg-2); white-space: nowrap; }
+.ctb-n { display: block; font-size: 0.9rem; }
+.ctb-div { display: block; min-height: 1.05rem; font-size: 0.82rem; line-height: 1.05rem; color: var(--fg-2); white-space: nowrap; }
 .ctb-margin { color: var(--dim) !important; }
 .ctb-margin .ctb-n { color: var(--dim); }
 .ctb-foot .ctb-cell,
