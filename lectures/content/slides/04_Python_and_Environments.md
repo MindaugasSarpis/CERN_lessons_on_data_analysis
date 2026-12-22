@@ -1405,7 +1405,7 @@ class: demo
 
 # A Mean over 12 Months Removes the Yearly **Cycle**
 
-<div class="note-text">Window 12: the mean of a month and the 11 before it. Falls: 306 of 824 months at window 1, 8 of 813 at 12.</div>
+<div class="note-text">Window 12: the mean of a month and the 11 before it. Whole record, falls: 306 of 824 months at window 1, 8 of 813 at 12.</div>
 
 <SmoothingWindow src="p4_co2" unit="ppm" step="month" mode="trailing" :window="1" zoom-from="2016-01" y-label="CO₂ (ppm)" instruction="Slide to 12 months." class="fig-fill mt-sm" />
 

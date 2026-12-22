@@ -687,7 +687,7 @@ class: demo
 
 # Stations per Country **Code**
 
-<div class="note-text">133 041 rows, one pass: 218 codes. US 78 570, AS 17 088, CA 9906 … LH 22.</div>
+<div class="note-text">133 041 rows, one pass: a count for each country code.</div>
 
 <TallyByKey src="p6_tally" mode="key" pin="LH" class="fig-fill mt-sm" />
 

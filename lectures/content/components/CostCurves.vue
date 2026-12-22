@@ -167,7 +167,6 @@ const label = computed(() => (ready.value ? `steps against N on ${state.linear ?
           <line v-if="paths.length" class="dm-ref" :x1="ax.x(N)" :x2="ax.x(N)" :y1="markTop" :y2="ax.box.b" />
           <path v-for="p in paths" :key="p.id" class="cc-line" :class="p.cls" :d="p.d" />
           <circle v-for="c in counted" :key="c.key" class="cc-open" :class="c.cls" :cx="c.cx" :cy="c.cy" r="4.5" />
-          <circle v-for="p in paths" :key="`d${p.id}`" class="cc-dot" :class="p.cls" :cx="p.cx" :cy="p.cy" r="5.5" />
         </g>
         <g v-if="ax.ready && ready">
           <g v-for="(c, i) in CURVES" :key="c.id">
@@ -178,6 +177,10 @@ const label = computed(() => (ready.value ? `steps against N on ${state.linear ?
           <text class="dm-text-dim" :x="legend.x + 30" :y="legend.y + 3 * 19">comparisons counted</text>
         </g>
         <DemoAxes :axis="ax" :clip="id" />
+        <!-- outside the clip: on linear axes two of the three stand on the floor line -->
+        <g v-if="ax.ready && ready">
+          <circle v-for="p in paths" :key="`d${p.id}`" class="cc-dot" :class="p.cls" :cx="p.cx" :cy="p.cy" r="5.5" />
+        </g>
       </DemoPlot>
     </template>
     <template #controls>
