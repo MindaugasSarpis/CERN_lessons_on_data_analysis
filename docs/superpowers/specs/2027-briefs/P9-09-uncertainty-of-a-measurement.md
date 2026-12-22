@@ -1545,3 +1545,37 @@ are the review's findings. Only what touches P9 is listed.
     uncertainty, scatter, width and deviation.
 13. **Python on slides.** None, except what the machine check shows
     (section 2's preamble).
+
+## 14. Changes after the review of 22 December 2026
+
+From `2026-12-22-course-2027-review.md` (items 9.1 to 9.4 and 9.6, errors 5
+to 8). The deck, its data script and the lecture page hold; where a section
+above gives another number or slide, this one is newer. The deck has 77
+slides and 120 min; the slide numbers above are the brief's own.
+
+1. **Reference** (slides 4, 42, 45, 49, 56, 67). Three values for light in
+   air: 299 734.5 (the R packages), 299 711.9 (*c* ÷ 1.000269, air at
+   24.7 °C), 299 700.5 km/s (Michelson's + 12 and + 80 undone). The mean lies
+   117.9, 140.5 and 151.9 km/s above them, 59.9 above *c* in vacuum. z is
+   computed with the first, which gives the smallest distance.
+2. **The root rule derived** (slides 36, 37): one roll is worth 1 or 0, mean
+   of the squares 1/6 × 5/6 = 0.139, ten rolls 1.39, root 1.18; 100 000
+   moments × 0.0000387 = 3.87, root 1.97. Slide 13's second row is the
+   counts of 30 students (mean 1.67, s expected 1.18, √mean 1.29) in place of
+   the room's total and √50.
+3. **The squares rule on the file** (slides 34, 66): 50 sums of two runs
+   scatter by 111.7 km/s in a shuffled order, 137.0 as measured. By day
+   (slide 43): 4 of 18 days beyond |z| = 3.
+4. **Two numbers compared** (slides 47, 48) on the parts of the 1910 tape,
+   which are separate counts: 3.972 ± 0.053 against 3.757 ± 0.055, z = +2.8,
+   0.5%. The first 20 runs against the other 80 (z = 2.9) are a quick check
+   (slide 53), because their ± take the runs as independent.
+5. **Two numbers combined** (slides 51, 52): the Higgs boson mass of 2012,
+   126.0 ± 0.4 ± 0.4 and 125.3 ± 0.4 ± 0.5 GeV, z = 0.8, weights 1 ÷ σ²,
+   125.69 ± 0.42 GeV. The listing of the Particle Data Group (2015) stays in
+   the quick check of slide 54 and in the notes.
+6. **Error bars** (slide 16): the figure gives each count's distance from the
+   line in its own ±; at 8 particles −3.4.
+7. **Cut to pay for it:** the quick check "The Runs Needed for a Smaller ±"
+   (now a question of Check Yourself), the second presses of the demos on
+   slides 20 and 32, and half a minute each on slides 6, 28, 35, 50 and 55.

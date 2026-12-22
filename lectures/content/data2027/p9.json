@@ -1247,7 +1247,7 @@
     512
    ],
    "unit": "intervals",
-   "how": "bar at 4 in two simulated sets of 2608 (seed 2027, Python reference; the component prints its own)"
+   "how": "bar at 4 in two simulated sets of 2608 (seed 2027; the demo replays these sets)"
   },
   "slide14.two_sets_s": {
    "value": [
@@ -1913,6 +1913,426 @@
    ],
    "unit": "km/s, of 1000",
    "how": "1000 shuffled orders: the root mean square of the scatter of the five block means; how many reach the scatter in the order measured, 34.37"
+  },
+  "ref4.refractive_index": {
+   "value": 1.00026882,
+   "unit": "",
+   "how": "Ciddor's standard air at 0.55 µm scaled to the table's mean temperature: how many times slower light is in that air than in vacuum"
+  },
+  "ref4.values": {
+   "value": [
+    734.5,
+    711.88811,
+    700.458,
+    792.458
+   ],
+   "unit": "km/s − 299 000",
+   "how": "734.5 (the R packages); c ÷ 1.000269; c − 12 − 80 (Michelson's own corrections undone); c in vacuum"
+  },
+  "ref4.offsets": {
+   "value": [
+    117.9,
+    140.51189,
+    151.942,
+    59.942
+   ],
+   "unit": "km/s",
+   "how": "x̄ minus each of the four"
+  },
+  "ref4.z_se": {
+   "value": [
+    14.9220583,
+    17.7839407,
+    19.230597,
+    7.586582
+   ],
+   "unit": "",
+   "how": "÷ (s ÷ √100) = 7.90"
+  },
+  "ref4.z_blocks": {
+   "value": [
+    7.67000645,
+    9.14102716,
+    9.88461509,
+    3.89953797
+   ],
+   "unit": "",
+   "how": "÷ 15.37, the ± from the block means"
+  },
+  "root.one_roll": {
+   "value": [
+    0.833333333,
+    -0.166666667,
+    0.115740741,
+    0.0231481481,
+    0.138888889,
+    0.138888889
+   ],
+   "unit": "doubles, doubles²",
+   "how": "one roll counted as 1 or 0: distance of a double and of no double from the mean 1/6; 1/6 × (5/6)²; 5/6 × (1/6)²; their sum, the mean of the squares; 1/6 × 5/6"
+  },
+  "root.ten_rolls": {
+   "value": [
+    1.38888889,
+    1.1785113,
+    1.29099445
+   ],
+   "unit": "doubles², doubles, doubles",
+   "how": "10 × 0.1389; its root; √(10 ÷ 6)"
+  },
+  "root.moment": {
+   "value": [
+    3.8715e-05,
+    0.999961285,
+    3.87135011e-05,
+    3.87135011,
+    1.96757468
+   ],
+   "unit": "",
+   "how": "one moment of 100 000: chance 3.8715 ÷ 100 000; 1 − chance; chance × (1 − chance); × 100 000; its root"
+  },
+  "root.room_s": {
+   "value": [
+    1.1785113,
+    0.154746115
+   ],
+   "unit": "doubles",
+   "how": "expected s of the counts of doubles of 30 students, and about how far it varies from room to room (÷ √(2 × 29))"
+  },
+  "pairs.neighbours": {
+   "value": [
+    12553.2245,
+    6215.10204,
+    18768.3265,
+    136.997542,
+    0.495399727
+   ],
+   "unit": "(km/s)², (km/s)², (km/s)², km/s, ",
+   "how": "the 50 pairs of runs 1+2, 3+4, …: first² + second², 2 × first × second and (first + second)² of their deviations, added over the pairs ÷ 49; the scatter of the 50 sums; r of first and second"
+  },
+  "pairs.shuffled": {
+   "value": [
+    12612.6531,
+    -138.204082,
+    12474.449,
+    111.689073,
+    -0.0109579479
+   ],
+   "unit": "(km/s)², (km/s)², (km/s)², km/s, ",
+   "how": "the same with the runs in the first stored shuffled order"
+  },
+  "pairs.shuffled_1000": {
+   "value": [
+    111.777804,
+    0
+   ],
+   "unit": "km/s, of 1000",
+   "how": "the 1000 shuffled orders: root mean square of the scatter of the 50 sums; how many reach the neighbours' 137.0"
+  },
+  "days.count": {
+   "value": [
+    18,
+    1,
+    10
+   ],
+   "unit": "days, runs, runs",
+   "how": "days of measuring; fewest and most runs in a day"
+  },
+  "days.within_s": {
+   "value": 62.4738157,
+   "unit": "km/s",
+   "how": "√(Σ (run − mean of its day)² ÷ (100 − 18)): the scatter within a day"
+  },
+  "days.names": {
+   "value": [
+    "June 5",
+    "June 7",
+    "June 9",
+    "June 10",
+    "June 12",
+    "June 13",
+    "June 14",
+    "June 17",
+    "June 18",
+    "June 20",
+    "June 21",
+    "June 23",
+    "June 24",
+    "June 26",
+    "June 27",
+    "June 30",
+    "July 1",
+    "July 2"
+   ],
+   "unit": "1879",
+   "how": "the days, in order"
+  },
+  "days.means": {
+   "value": [
+    850.0,
+    898.0,
+    958.0,
+    955.0,
+    740.0,
+    940.0,
+    849.0,
+    831.25,
+    806.666667,
+    856.0,
+    791.0,
+    892.0,
+    808.0,
+    865.0,
+    793.333333,
+    852.5,
+    825.0,
+    857.5
+   ],
+   "unit": "km/s − 299 000",
+   "how": "mean of each day"
+  },
+  "days.z": {
+   "value": [
+    -0.0384160944,
+    1.63211897,
+    3.77964393,
+    2.32254601,
+    -3.11622571,
+    4.43410604,
+    -0.172100006,
+    -0.9575409,
+    -1.79312452,
+    0.182223536,
+    -3.10792364,
+    1.41736648,
+    -1.58916847,
+    0.285224949,
+    -2.31590135,
+    0.0032013412,
+    -0.877167489,
+    0.163268401
+   ],
+   "unit": "",
+   "how": "(mean of the day − 852.4) ÷ (62.47 ÷ √runs)"
+  },
+  "days.beyond_3": {
+   "value": [
+    4,
+    10
+   ],
+   "unit": "of 18",
+   "how": "days with |z| > 3; with |z| > 1"
+  },
+  "parts.totals": {
+   "value": [
+    5513,
+    1388,
+    4584,
+    1220
+   ],
+   "unit": "particles, intervals",
+   "how": "parts I and II; parts III and IV",
+   "source": "https://zenodo.org/records/1430880/files/article.pdf (p. 702; p. 699 for the daily move)",
+   "quote": "For convenience the tape was measured up in four parts, the results of which are given separately in horizontal columns I. to IV. … During the time of counting (5 days), in order to correct for the decay, the polonium was moved daily closer to the screen in order that the average number of α particles impinging on the screen should be nearly constant."
+  },
+  "parts.per_interval": {
+   "value": [
+    3.97190202,
+    0.0534939331,
+    3.75737705,
+    0.0554961012
+   ],
+   "unit": "particles per interval",
+   "how": "particles ÷ intervals; √particles ÷ intervals"
+  },
+  "parts.diff": {
+   "value": [
+    0.214524968,
+    0.077080595,
+    2.78312548
+   ],
+   "unit": "",
+   "how": "difference; combined ±; z, unrounded"
+  },
+  "parts.slide_arith": {
+   "value": [
+    0.215,
+    0.0770876125,
+    2.78858625
+   ],
+   "unit": "",
+   "how": "the slide's rounded steps"
+  },
+  "parts.beyond": {
+   "value": [
+    0.538379796,
+    0.511026066
+   ],
+   "unit": "%",
+   "how": "Gaussian share beyond |z| = 2.78 (unrounded) and beyond 2.8"
+  },
+  "parts.other_pairings": {
+   "value": [
+    0.778392391,
+    0.942812117
+   ],
+   "unit": "",
+   "how": "z of the two other ways to pair the four parts"
+  },
+  "parts.each": {
+   "value": [
+    4.01388889,
+    0.0711901786,
+    3.91610738,
+    0.0810595458,
+    3.75474684,
+    0.0770782402,
+    3.76020408,
+    0.0799681493
+   ],
+   "unit": "particles per interval",
+   "how": "each part I to IV: its mean and √particles ÷ intervals"
+  },
+  "parts.weighted_back": {
+   "value": 3.87154908,
+   "unit": "particles per interval",
+   "how": "the two means, each times its intervals, ÷ 2608: the mean of the whole table"
+  },
+  "rg.dev_in_own_root": {
+   "value": [
+    0.353497818,
+    -0.516120135,
+    -1.22679595,
+    -0.0137883156,
+    1.02427062,
+    0.703809745,
+    1.15171955,
+    -0.131715259,
+    -3.42554583,
+    -0.427897379,
+    -0.413806168,
+    0.005295
+   ],
+   "unit": "",
+   "how": "(count − average of 100 000 sets) ÷ √count, 0 to 11 particles: how many of its own bars a count lies from the line"
+  },
+  "rg.dev_in_expected_root": {
+   "value": [
+    0.362075981,
+    -0.507018572,
+    -1.19006253,
+    -0.0137841688,
+    1.04780003,
+    0.716401469,
+    1.19408832,
+    -0.130985609,
+    -2.78706965,
+    -0.411297423,
+    -0.389128567,
+    0.0053020232,
+    -1.1312029,
+    0.994094807,
+    2.71395742
+   ],
+   "unit": "",
+   "how": "the same ÷ √(expected), 0 to 14 particles"
+  },
+  "rg.last_three": {
+   "value": [
+    2,
+    1.77471006,
+    0.276411322
+   ],
+   "unit": "intervals, intervals, ",
+   "how": "12 to 14 particles together: counted; expected (Poisson's expression); the chance of no interval with 12"
+  },
+  "slide26.file_against_curve": {
+   "value": [
+    3.91152144,
+    -0.843661488,
+    -1.35497148
+   ],
+   "unit": "",
+   "how": "√15.3; the bins one width out, 12 and 10, in roots of the 15.3 expected"
+  },
+  "blocks.factor": {
+   "value": [
+    1.94550792,
+    15.1400043,
+    15.405,
+    1.83050847
+   ],
+   "unit": "",
+   "how": "34.37 ÷ 17.67; χ² of the five block means about their mean (4 degrees of freedom), whose √(χ² ÷ 4) is the same number; 7.9 × 1.95; 32.4 ÷ 17.7",
+   "source": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-rpp-intro.pdf (section 5.2.2)",
+   "quote": "if χ²/(N − 1) is greater than 1, but not greatly so, we still average the data, but then also … We increase our quoted error … by a scale factor S defined as S = [χ²/(N − 1)]^1/2"
+  },
+  "compare.enlarged": {
+   "value": [
+    1.48155522,
+    1.47383782
+   ],
+   "unit": "",
+   "how": "z of the first 20 runs against the other 80 with both ± × 1.95: unrounded; from the slide's rounded numbers"
+  },
+  "compare.weighted": {
+   "value": [
+    844.358443,
+    6.89398487
+   ],
+   "unit": "km/s − 299 000, km/s",
+   "how": "the weighted mean of the two, weights 1 ÷ σ², if their ± are taken as they stand"
+  },
+  "higgs2012.values": {
+   "value": [
+    126.0,
+    0.4,
+    0.4,
+    125.3,
+    0.4,
+    0.5
+   ],
+   "unit": "GeV",
+   "how": "ATLAS: mass, statistical, systematic; CMS: the same",
+   "source": "https://arxiv.org/abs/1207.7214 (Phys. Lett. B 716 (2012) 1-29) ; https://arxiv.org/abs/1207.7235 (Phys. Lett. B 716 (2012) 30)",
+   "quote": "ATLAS: 'a measured mass of 126.0 +/- 0.4(stat) +/- 0.4(sys) GeV'; CMS: 'a fit to these signals gives a mass of 125.3 +/- 0.4 (stat.) +/- 0.5 (syst.) GeV'"
+  },
+  "higgs2012.totals": {
+   "value": [
+    0.565685425,
+    0.640312424
+   ],
+   "unit": "GeV",
+   "how": "√(0.4² + 0.4²); √(0.4² + 0.5²)"
+  },
+  "higgs2012.z": {
+   "value": [
+    0.81928803,
+    0.857029754,
+    0.813953488
+   ],
+   "unit": "",
+   "how": "0.7 ÷ √(σ₁² + σ₂²), unrounded; √(0.57² + 0.64²); 0.7 ÷ 0.86"
+  },
+  "higgs2012.weights": {
+   "value": [
+    3.125,
+    2.43902439,
+    56.1643836,
+    43.8356164
+   ],
+   "unit": "GeV⁻², %",
+   "how": "1 ÷ σ²; each ÷ their sum"
+  },
+  "higgs2012.combined": {
+   "value": [
+    699.359756,
+    5.56402439,
+    125.693151,
+    0.423941066
+   ],
+   "unit": ", , GeV, GeV",
+   "how": "Σ weight × mass; Σ weight; the weighted mean; 1 ÷ √(Σ weight)"
   },
   "sem.ex1": {
    "value": [

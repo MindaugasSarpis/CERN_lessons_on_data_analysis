@@ -18,9 +18,9 @@ published number its address and the quoted line),
 `MeanSpread`) and `p9_rutherford.json` (the 1910 table, its four parts, the
 expected bars by Poisson's expression and by 100 000 simulated sets). Two
 runs give byte-identical output (checked with `cmp` on 17 Dec 2026). Every
-random number is a NumPy `default_rng(2027)` draw: those are the Python
-reference values; the demo components print their own and the notes quote
-those. Only numpy is used (2.5.0 in `figures`); no package was added.
+random number is a NumPy `default_rng(2027)` draw, stored in the JSON files;
+the demo components replay the stored draws, so the notes, the page and the
+screen show one run. Only numpy is used (2.5.0 in `figures`); no package was added.
 
 Everything under "generated" below this file's marker is rewritten by the
 script on every run; the text above it is kept.
@@ -144,7 +144,7 @@ and of the column meanings):
    uncertain by about 1 ÷ √1998 = 2.2%, so both sets are consistent with
    79.0, 39.5, 19.8, 17.7, 7.9. Slide 39: 40 of the first 50 intervals hold
    852.4, and 68.4% of 2000 (brief 31 of 50, 68.6%). The figure script and
-   the components must print their own and the notes quote those.
+   the components now replay the script's stored draws, and the notes quote them.
 8. **Seminar example 5 depends on the order of draws.** The brief's 1.625
    and 2.403 s come out only when the σ = 0.1 draw uses the same generator
    after the σ = 0.0051 line (one script, one `rng`); a fresh
@@ -182,6 +182,31 @@ its 0.24 and 0.15, and every Check Yourself answer.
 Bateman's printed "Theoretical values" row ends "1 4 1" for 12, 13, 14
 particles, where the expression gives 1.3, 0.4, 0.1: the decimal points of
 the last two seem lost in print. Use the computed row, not the printed one.
+
+## Added after the review of 22 December 2026
+
+- **Four references** (`ref4.*`): the R packages' 734.5 is not derived in
+  any source opened, so it no longer stands alone. Offsets of the mean:
+  117.9 (734.5), 140.5 (*c* ÷ 1.000269, air at 24.7 °C, green light), 151.9
+  (Michelson's +12 and +80 undone), 59.9 km/s (*c* in vacuum, another scale).
+- **The four parts of the 1910 table** (`parts.*`): the paper, p. 702: "For
+  convenience the tape was measured up in four parts, the results of which are
+  given separately in horizontal columns I. to IV." They are separate
+  stretches of one tape, so separate counts; that I to IV follow the tape in
+  time is likely and not stated. P. 699: "in order to correct for the decay,
+  the polonium was moved daily closer to the screen". Parts I and II against
+  III and IV: 3.972 ± 0.053 and 3.757 ± 0.055 (the review writes 0.054;
+  √5513 ÷ 1388 = 0.0535 rounds to 0.053), z = 2.78, 0.54% of cases.
+- **Sums of neighbouring runs** (`pairs.*`): the review's middle term, +3341,
+  is the average over all 99 neighbouring pairs; over the 50 pairs whose sums
+  scatter by 137.0 it is 2 × 3108 = 6215 (÷ 49), r = 0.50, and 12 553 + 6215 =
+  18 768 = 137.0² exactly.
+- **The bars of 1910 in their own ±** (`rg.dev_in_own_root`): the bars drawn are
+  ± √count, so the count at 8 lies 3.4 of its bars from the line; in roots
+  of the expected 68.0 it is 2.8 (the review's number).
+- **PDG scale factor**: section 5.2.2 of the introduction to the Review of
+  Particle Physics, 2024, read; the quote is in `blocks.factor`.
+- **Higgs boson mass, 2012**: both abstracts read on arXiv, 22 December 2026.
 
 <!-- generated -->
 
@@ -324,7 +349,7 @@ the last two seem lost in print. Use the computed row, not the printed one.
 | `rg.expected_sim_100k` | 54.3312, 210.354, 407.009, 525.316, 508.375, 393.784, 253.97, 140.553, 67.9793, 29.2234, 11.3086, 3.98941, 1.27962, 0.38399, 0.10802 | intervals | average bars of 100 000 simulated sets of 2608 intervals (each interval Binomial(100 000, 3.8715e-5); drawn as multinomial sets, the same distribution), seed 2027 | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
 | `rg.expected_binomial_exact` | 54.3104, 210.273, 407.053, 525.319, 508.454, 393.7, 254.036, 140.499, 67.9913, 29.2467, 11.3224, 3.98479, 1.28552, 0.382811, 0.105853 | intervals | 2608 × Binomial(100 000, 3.8715e-5) pmf (the limit of the average) | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
 | `rg.bars_within_root_sim` | 8 | of 12 | bars 0…11 with |n − simulated average| ≤ √n | computed: 1910 table (rate 10 097 ÷ 19 560) | 8 | yes |
-| `slide14.two_sets_bar4` | 537, 512 | intervals | bar at 4 in two simulated sets of 2608 (seed 2027, Python reference; the component prints its own) | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `slide14.two_sets_bar4` | 537, 512 | intervals | bar at 4 in two simulated sets of 2608 (seed 2027; the demo replays these sets) | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
 | `slide14.two_sets_s` | 1.92209, 1.93165 | particles | s of each simulated set | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
 | `slide14.avg1000_bar4` | 508.748, 20.4087 | intervals | bar at 4 over 1000 simulated sets: average and spread (seed 2027) | computed: 1910 table (rate 10 097 ÷ 19 560) | 508, 20 | yes |
 | `slide14.avg1000_noise` | 0.645378 | intervals | spread ÷ √1000: the ± left on the average | computed: 1910 table (rate 10 097 ÷ 19 560) | 0.6 | yes |
@@ -380,6 +405,44 @@ the last two seem lost in print. Use the computed row, not the printed one.
 | `slide42.shuffled_means` | 865.5, 872.5, 843, 827, 854, 866, 840, 856.5, 837, 862.5, 860, 848.5, 864.5, 847, 842 | km/s − 299 000 | the five block means of the first, second and third shuffled order (default_rng(2027).permutation(100)) | computed: arithmetic on the brief's stated inputs |  |  |
 | `slide42.shuffled_scatter` | 18.1087, 13.1786, 9.44325 | km/s | s of the five block means in the first three shuffled orders | computed: arithmetic on the brief's stated inputs |  |  |
 | `slide42.shuffled_1000` | 17.3996, 1 | km/s, of 1000 | 1000 shuffled orders: the root mean square of the scatter of the five block means; how many reach the scatter in the order measured, 34.37 | computed: arithmetic on the brief's stated inputs |  |  |
+| `ref4.refractive_index` | 1.00027 |  | Ciddor's standard air at 0.55 µm scaled to the table's mean temperature: how many times slower light is in that air than in vacuum | computed: morley.csv |  |  |
+| `ref4.values` | 734.5, 711.888, 700.458, 792.458 | km/s − 299 000 | 734.5 (the R packages); c ÷ 1.000269; c − 12 − 80 (Michelson's own corrections undone); c in vacuum | computed: morley.csv |  |  |
+| `ref4.offsets` | 117.9, 140.512, 151.942, 59.942 | km/s | x̄ minus each of the four | computed: morley.csv |  |  |
+| `ref4.z_se` | 14.9221, 17.7839, 19.2306, 7.58658 |  | ÷ (s ÷ √100) = 7.90 | computed: morley.csv |  |  |
+| `ref4.z_blocks` | 7.67001, 9.14103, 9.88462, 3.89954 |  | ÷ 15.37, the ± from the block means | computed: morley.csv |  |  |
+| `root.one_roll` | 0.833333, -0.166667, 0.115741, 0.0231481, 0.138889, 0.138889 | doubles, doubles² | one roll counted as 1 or 0: distance of a double and of no double from the mean 1/6; 1/6 × (5/6)²; 5/6 × (1/6)²; their sum, the mean of the squares; 1/6 × 5/6 | computed: arithmetic on the brief's stated inputs |  |  |
+| `root.ten_rolls` | 1.38889, 1.17851, 1.29099 | doubles², doubles, doubles | 10 × 0.1389; its root; √(10 ÷ 6) | computed: arithmetic on the brief's stated inputs |  |  |
+| `root.moment` | 3.8715e-05, 0.999961, 3.87135e-05, 3.87135, 1.96757 |  | one moment of 100 000: chance 3.8715 ÷ 100 000; 1 − chance; chance × (1 − chance); × 100 000; its root | computed: arithmetic on the brief's stated inputs |  |  |
+| `root.room_s` | 1.17851, 0.154746 | doubles | expected s of the counts of doubles of 30 students, and about how far it varies from room to room (÷ √(2 × 29)) | computed: arithmetic on the brief's stated inputs |  |  |
+| `pairs.neighbours` | 12553.2, 6215.1, 18768.3, 136.998, 0.4954 | (km/s)², (km/s)², (km/s)², km/s,  | the 50 pairs of runs 1+2, 3+4, …: first² + second², 2 × first × second and (first + second)² of their deviations, added over the pairs ÷ 49; the scatter of the 50 sums; r of first and second | computed: morley.csv |  |  |
+| `pairs.shuffled` | 12612.7, -138.204, 12474.4, 111.689, -0.0109579 | (km/s)², (km/s)², (km/s)², km/s,  | the same with the runs in the first stored shuffled order | computed: morley.csv |  |  |
+| `pairs.shuffled_1000` | 111.778, 0 | km/s, of 1000 | the 1000 shuffled orders: root mean square of the scatter of the 50 sums; how many reach the neighbours' 137.0 | computed: morley.csv |  |  |
+| `days.count` | 18, 1, 10 | days, runs, runs | days of measuring; fewest and most runs in a day | computed: morley.csv |  |  |
+| `days.within_s` | 62.4738 | km/s | √(Σ (run − mean of its day)² ÷ (100 − 18)): the scatter within a day | computed: morley.csv |  |  |
+| `days.names` | June 5, June 7, June 9, June 10, June 12, June 13, June 14, June 17, June 18, June 20, June 21, June 23, June 24, June 26, June 27, June 30, July 1, July 2 | 1879 | the days, in order | computed: morley.csv |  |  |
+| `days.means` | 850, 898, 958, 955, 740, 940, 849, 831.25, 806.667, 856, 791, 892, 808, 865, 793.333, 852.5, 825, 857.5 | km/s − 299 000 | mean of each day | computed: morley.csv |  |  |
+| `days.z` | -0.0384161, 1.63212, 3.77964, 2.32255, -3.11623, 4.43411, -0.1721, -0.957541, -1.79312, 0.182224, -3.10792, 1.41737, -1.58917, 0.285225, -2.3159, 0.00320134, -0.877167, 0.163268 |  | (mean of the day − 852.4) ÷ (62.47 ÷ √runs) | computed: morley.csv |  |  |
+| `days.beyond_3` | 4, 10 | of 18 | days with |z| > 3; with |z| > 1 | computed: morley.csv |  |  |
+| `parts.totals` | 5513, 1388, 4584, 1220 | particles, intervals | parts I and II; parts III and IV | https://zenodo.org/records/1430880/files/article.pdf (p. 702; p. 699 for the daily move) |  |  |
+| `parts.per_interval` | 3.9719, 0.0534939, 3.75738, 0.0554961 | particles per interval | particles ÷ intervals; √particles ÷ intervals | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `parts.diff` | 0.214525, 0.0770806, 2.78313 |  | difference; combined ±; z, unrounded | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `parts.slide_arith` | 0.215, 0.0770876, 2.78859 |  | the slide's rounded steps | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `parts.beyond` | 0.53838, 0.511026 | % | Gaussian share beyond |z| = 2.78 (unrounded) and beyond 2.8 | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `parts.other_pairings` | 0.778392, 0.942812 |  | z of the two other ways to pair the four parts | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `parts.each` | 4.01389, 0.0711902, 3.91611, 0.0810595, 3.75475, 0.0770782, 3.7602, 0.0799681 | particles per interval | each part I to IV: its mean and √particles ÷ intervals | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `parts.weighted_back` | 3.87155 | particles per interval | the two means, each times its intervals, ÷ 2608: the mean of the whole table | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `rg.dev_in_own_root` | 0.353498, -0.51612, -1.2268, -0.0137883, 1.02427, 0.70381, 1.15172, -0.131715, -3.42555, -0.427897, -0.413806, 0.005295 |  | (count − average of 100 000 sets) ÷ √count, 0 to 11 particles: how many of its own bars a count lies from the line | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `rg.dev_in_expected_root` | 0.362076, -0.507019, -1.19006, -0.0137842, 1.0478, 0.716401, 1.19409, -0.130986, -2.78707, -0.411297, -0.389129, 0.00530202, -1.1312, 0.994095, 2.71396 |  | the same ÷ √(expected), 0 to 14 particles | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `rg.last_three` | 2, 1.77471, 0.276411 | intervals, intervals,  | 12 to 14 particles together: counted; expected (Poisson's expression); the chance of no interval with 12 | computed: 1910 table (rate 10 097 ÷ 19 560) |  |  |
+| `slide26.file_against_curve` | 3.91152, -0.843661, -1.35497 |  | √15.3; the bins one width out, 12 and 10, in roots of the 15.3 expected | computed: arithmetic on the brief's stated inputs |  |  |
+| `blocks.factor` | 1.94551, 15.14, 15.405, 1.83051 |  | 34.37 ÷ 17.67; χ² of the five block means about their mean (4 degrees of freedom), whose √(χ² ÷ 4) is the same number; 7.9 × 1.95; 32.4 ÷ 17.7 | https://pdg.lbl.gov/2024/reviews/rpp2024-rev-rpp-intro.pdf (section 5.2.2) |  |  |
+| `compare.enlarged` | 1.48156, 1.47384 |  | z of the first 20 runs against the other 80 with both ± × 1.95: unrounded; from the slide's rounded numbers | computed: morley.csv |  |  |
+| `compare.weighted` | 844.358, 6.89398 | km/s − 299 000, km/s | the weighted mean of the two, weights 1 ÷ σ², if their ± are taken as they stand | computed: morley.csv |  |  |
+| `higgs2012.values` | 126, 0.4, 0.4, 125.3, 0.4, 0.5 | GeV | ATLAS: mass, statistical, systematic; CMS: the same | https://arxiv.org/abs/1207.7214 (Phys. Lett. B 716 (2012) 1-29) ; https://arxiv.org/abs/1207.7235 (Phys. Lett. B 716 (2012) 30) |  |  |
+| `higgs2012.totals` | 0.565685, 0.640312 | GeV | √(0.4² + 0.4²); √(0.4² + 0.5²) | computed: arithmetic on the brief's stated inputs |  |  |
+| `higgs2012.z` | 0.819288, 0.85703, 0.813953 |  | 0.7 ÷ √(σ₁² + σ₂²), unrounded; √(0.57² + 0.64²); 0.7 ÷ 0.86 | computed: arithmetic on the brief's stated inputs |  |  |
+| `higgs2012.weights` | 3.125, 2.43902, 56.1644, 43.8356 | GeV⁻², % | 1 ÷ σ²; each ÷ their sum | computed: arithmetic on the brief's stated inputs |  |  |
+| `higgs2012.combined` | 699.36, 5.56402, 125.693, 0.423941 | , , GeV, GeV | Σ weight × mass; Σ weight; the weighted mean; 1 ÷ √(Σ weight) | computed: arithmetic on the brief's stated inputs |  |  |
 | `sem.ex1` | 852.4, 79.0105, 7.90105, 78.6145 | km/s | mean, std(ddof=1), ÷ √size, std() | computed: morley.csv | 852.4, 79.01, 7.90, 78.61 | yes |
 | `sem.ex2` | 909, 856, 845, 820.5, 831.5, 34.3719, 15.3716, 17.6673 | km/s | reshape(5, 20).mean(axis=1); std(ddof=1); ÷ √5; s ÷ √20 | computed: morley.csv | 909.0, 856.0, 845.0, 820.5, 831.5, 34.37, 15.37, 17.67 | yes |
 | `sem.ex3_means` | 7.83755 | km/s | rng = default_rng(2027); draws = rng.choice(speed, size=(10_000, 100)); draws.mean(axis=1).std(ddof=1) | computed: morley.csv | 7.9 | yes |

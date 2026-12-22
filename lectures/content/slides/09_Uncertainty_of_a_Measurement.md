@@ -44,16 +44,16 @@ hideInToc: true
 class: fill
 ---
 
-# The Mean of 100 Measurements Lies 118 km/s Above the Reference **Value**
+# The Mean of 100 Measurements Lies More Than 100 km/s Above the Speed of Light in **Air**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p09_opening.svg">
 
-<div class="note-text mt-sm">299 852.4 ± 7.9 km/s · reference on the file's scale: 299 734.5 km/s · 117.9 km/s apart.</div>
+<div class="note-text mt-sm">299 852.4 ± 7.9 km/s · light in air, by source: 299 734.5, 299 711.9, 299 700.5 km/s.</div>
 
 <!--
 **Ask:** what does the ± 7.9 say, and what can it not say? Leave it open.
-**Say:** the band is ten times narrower than the cloud of dots, and the line lies far outside it.
-**If asked:** the reference is the speed of light in vacuum adjusted for air, on the file's scale, as the R packages that carry the file give it (after Stigler, 1977).
+**Say:** the band is ten times narrower than the cloud of dots, and all three lines lie far outside it. The file holds speeds in air, so the reference is light in air; the sources differ on it by 34 km/s, less than any of the distances.
+**If asked:** 734.5 is the value the R packages give with the file (after Stigler, 1977); 711.9 is the speed in vacuum ÷ 1.000269, for air at 24.7 °C; 700.5 is the speed in vacuum with Michelson's own two corrections undone (the table is in For the Curious).
 (~2 min)
 -->
 
@@ -103,7 +103,7 @@ class: fill
 <!--
 **Say:** 79.0 describes one run; 7.9 describes the mean of a hundred. The long bar is s, the short one the ± of the mean.
 **Ask:** which of the two would shrink with 400 runs?
-(~2 min)
+(~1.5 min)
 -->
 
 ---
@@ -224,9 +224,9 @@ The doubles.
 </div>
 
 <!--
-**Do:** everyone rolls two dice ten times on a phone (any dice roller); with dice laid on the desks before the lecture, 8 min. Write the five tallies on the board, then the room's total of doubles: for 30 students about 50 in 300 rolls. Click: the expected tallies.
+**Do:** everyone rolls two dice ten times on a phone (any dice roller); with dice laid on the desks before the lecture, 8 min. Write the five tallies on the board. Click: the expected tallies.
 **Say:** everyone did the same experiment; the counts differ by about one.
-**If asked:** one student's count scatters by 1.18 = √(10 × (1 ÷ 6) × (5 ÷ 6)), a little under √1.67 = 1.29: the 5 ÷ 6 is the reason. The room's total scatters by 6.5, under √50 = 7.1, for the same reason. With a chance per roll much smaller than one in six the two agree.
+**If asked:** one student's count scatters by 1.18 = √(10 × (1 ÷ 6) × (5 ÷ 6)), a little under √1.67 = 1.29: the 5 ÷ 6 is the reason. With a chance per roll much smaller than one in six the two agree.
 (~6 min)
 -->
 
@@ -267,7 +267,7 @@ hideInToc: true
 | Counts | Mean | Scatter | √mean |
 |--|--|--|--|
 | 2608 intervals | 3.87 | s = 1.92 | 1.97 |
-| The room's doubles, 30 students | expected 50 | the board's total − 50 | 7.1 |
+| 30 students' counts of doubles | 1.67 | the board's s, expected 1.18 | 1.29 |
 
 </div>
 
@@ -275,7 +275,7 @@ hideInToc: true
 
 <!--
 **Say:** nothing was assumed about polonium or dice; only that the events come independently.
-**Do:** write the room's total beside 50 and its distance from 50 beside 7.1; point at the board's tallies beside the expected ones.
+**Do:** s of the board's tallies, by the steps of the 2608 counts (tally × (doubles − 1.67)², added, ÷ 29, root; "4 or more" taken as 4), written beside 1.18. A room of 30 gives 1.18 give or take 0.15.
 (~1.5 min)
 -->
 
@@ -345,11 +345,12 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p09_rutherford_errorbars.svg">
 
-<div class="note-text mt-sm">Dot: the count · bar: ± √n · 8 of the 12 bars from 0 to 11 reach the expected line.</div>
+<div class="note-text mt-sm">Bar: ± √n · below: the distance to the expected line ÷ the bar · at 8 particles: (45 − 68.0) ÷ 6.7 = −3.4.</div>
 
 <!--
-**Say:** a bar says how far the count could have come out otherwise. The stepped line is the average of 100 000 simulated sets. Eight of twelve bars reach it, two in three.
-(~2 min)
+**Say:** a bar says how far the count could have come out otherwise. The stepped line is the average of 100 000 simulated sets. Eight of twelve bars reach it, two in three. The count at 8 particles is the far one: 45 against 68.0.
+**If asked:** the counts at 12, 13 and 14 particles (0, 1, 1) have no number below: √0 = 0 is a bar of no length, and only 1.3, 0.4 and 0.1 intervals are expected there; together 2 counted against 1.8 expected. In roots of the expected 68.0 the count at 8 is 2.8 away.
+(~2.5 min)
 -->
 
 ---
@@ -464,9 +465,10 @@ class: demo
 <PropagateBand src="p9_rutherford" field="rate" fn="1 / x" :x-min="0.1" :x-max="1.0" x-label="rate (per s)" y-label="mean interval (s)" instruction="Nudge the rate by its ±; read the change of the interval." class="fig-fill mt-sm" />
 
 <!--
-**Do:** press "nudge +σ": rate 0.5213 → 1.9183 s, a change of −0.0189 s. Press "nudge −σ": rate 0.5111 → 1.9566 s, +0.0194 s; the result row: 1.937 ± 0.019 s. Press 0.05 under the σ slider: −0.171 and +0.208 s, no longer even. Press 0.0051 under the σ slider, then 0.2 under the rate slider: −0.124 and +0.131 s; the curve is steeper there.
+**Do:** press "nudge +σ": rate 0.5213 → 1.9183 s, a change of −0.0189 s. Press "nudge −σ": rate 0.5111 → 1.9566 s, +0.0194 s; the result row: 1.937 ± 0.019 s. Press 0.05 under the σ slider: −0.171 and +0.208 s, no longer even.
 **Say:** the band of the output is the band of the input, carried through the curve. It works for any expression that can be evaluated twice.
-(~4 min)
+**If asked:** press 0.0051 under the σ slider, then 0.2 under the rate slider: −0.124 and +0.131 s; the curve is steeper there.
+(~3 min)
 -->
 
 ---
@@ -650,7 +652,7 @@ $$
 z = \frac{x-\mu}{\sigma}
 $$
 
-<div class="note-text mt-sm">Curve: 25.2, 15.3, 3.4, 0.28 per bin at z = 0, 1, 2, 3 · file: 28; 12 and 10; 1 and 3; 1 and 1.</div>
+<div class="note-text mt-sm">One width out the file has 12 and 10, against 15.3 ± √15.3 = 15.3 ± 3.9: 0.8 and 1.4 roots away.</div>
 
 </div>
 
@@ -669,7 +671,8 @@ $$
 </div>
 
 <!--
-**Say:** the factor in front makes the whole area 1, so an area under the curve is a share of the values.
+**Say:** the factor in front makes the whole area 1, so an area under the curve is a share of the values. A bin's number is a count, so it scatters about the curve by its root.
+**If asked:** the other bins: 28 against 25.2 at the centre, 1 and 3 against 3.4 two widths out, 1 and 1 against 0.28 three out.
 **If asked:** √(2π) = 2.507; π as in a circle.
 (~2.5 min)
 -->
@@ -709,7 +712,7 @@ hideInToc: true
 <!--
 **Say:** counted, not assumed. The error bars of the counts did the same: 8 of 12 inside one root.
 **If asked:** not every file is Gaussian; a count with a small mean is lopsided, as the table of 2608 intervals is.
-(~2 min)
+(~1.5 min)
 -->
 
 ---
@@ -801,9 +804,10 @@ class: demo
 <AddInSquares src="p9_normal_draws" :sigma1="3" :sigma2="4" :presets="[[1, 1], [79, 79], [10, 1]]" :draws="2000" :seed="2027" instruction="Set two uncertainties; compare the long side with the sums." class="fig-fill mt-sm" />
 
 <!--
-**Do:** the opening state: sides 3 and 4, long side 5.00; the 2000 simulated sums spread by 5.03, not by 7. Press "1 and 1": 1.41, sums 1.42. "79 and 79": 111.7, sums 112.5. "10 and 1": 10.05, sums 10.16.
+**Do:** the opening state: sides 3 and 4, long side 5.00; the 2000 simulated sums spread by 5.03, not by 7. Press "10 and 1": 10.05, sums 10.16.
 **Say:** squares that add are the sides of a right-angled triangle; the drawing is a way to remember the rule, the simulated sums are its check. With 10 and 1 the sum's uncertainty is 10.05: the smaller one adds half a percent.
-(~3 min)
+**If asked:** "1 and 1": 1.41, sums 1.42; "79 and 79": 111.7, sums 112.5.
+(~2 min)
 -->
 
 ---
@@ -849,11 +853,19 @@ hideInToc: true
   = 111.7 \text{ km/s}
 " />
 
-<div class="note-text mt-md">Not 79.0 + 79.0 = 158.0.</div>
+<div v-click="3" class="card card-primary pad-compact table-compact mt-md">
+
+| 50 sums of two runs | Scatter (km/s) |
+|--|--|
+| paired in a shuffled order | 111.7 |
+| <span v-click="4">paired as measured: runs 1 and 2, 3 and 4, …</span> | <span v-click="4">137.0</span> |
+
+</div>
 
 <!--
-**Say:** each run scatters by s = 79.0 km/s; two runs added scatter by 79.0 × √2.
-(~2 min)
+**Say:** each run scatters by s = 79.0 km/s; two runs added scatter by 79.0 × √2, not by 158. The file as its own check: in a shuffled order the rule holds; runs measured one after the other give 137.0, because both tend to lie on the same side of the mean. They are not independent.
+**If asked:** over 1000 shuffled orders the scatter is typically 111.8, and none reaches 137.0. The middle term of the neighbours is in For the Curious.
+(~2.5 min)
 -->
 
 ---
@@ -882,7 +894,76 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** a hundred runs added scatter by ten times one run, not a hundred times.
+**Say:** a hundred independent runs added scatter by ten times one run, not a hundred times.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Scatter of the Doubles in Ten **Rolls**
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| One roll, counted as | Chance | Distance from the mean, 1 ÷ 6 |
+|--|--|--|
+| 1, a double | 1 in 6 | 1 − 0.167 = +0.833 |
+| 0, no double | 5 in 6 | 0 − 0.167 = −0.167 |
+
+</div>
+
+<div class="mt-md">
+
+<FormulaSteps steps="
+  \text{mean of the squares} = \frac{1}{6} \times 0.833^2 + \frac{5}{6} \times 0.167^2
+  = 0.116 + 0.023 = 0.139
+  = \frac{1}{6} \times \frac{5}{6}
+  \text{ten rolls:} \; \sigma^2 = 10 \times 0.139 = 1.39
+  \sigma = \sqrt{1.39} = 1.18 \text{ doubles}
+" />
+
+</div>
+
+<!--
+**Say:** a count of doubles is a sum of ten rolls, each worth 1 or 0, so the squares rule gives its scatter. One roll in six lies 0.833 above its mean, five in six lie 0.167 below: the mean of the squares is 0.139, which is the chance times one minus the chance. Ten independent rolls add ten of them; the root is the 1.18 of the board.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Root of the Mean for a Rare **Event**
+
+<div class="card card-primary pad-compact mt-sm">
+
+An interval: 100 000 moments, a particle in each with a chance of 0.0000387.
+
+</div>
+
+<div class="mt-md">
+
+<FormulaSteps steps="
+  \text{one moment:} \; \text{chance} \times (1 − \text{chance}) = 0.0000387 \times 0.99996 = 0.0000387
+  \text{100 000 moments:} \; \sigma^2 = 100\,000 \times 0.0000387 = 3.87
+  \sigma = \sqrt{3.87} = 1.97 \text{ particles}
+" />
+
+</div>
+
+<div v-click="3" class="card card-primary pad-compact table-compact mt-md">
+
+| Count | Mean | √(mean × (1 − chance)) | √mean |
+|--|--|--|--|
+| doubles in ten rolls | 1.67 | 1.18 | 1.29 |
+| particles in 7.5 s | 3.87 | 1.97 | 1.97 |
+
+</div>
+
+<!--
+**Say:** the same two steps for the α particles. The chance in one moment is tiny, so one minus the chance is 1 to four decimals: the mean of the squares is the chance itself, and 100 000 of them add to 3.87, the mean count. So σ² is the mean and σ its root. The table's s is 1.92. For the dice one minus the chance is 5 ÷ 6, and the root of the mean comes out a little too large.
+**If asked:** the number of moments does not matter: a million moments with a tenth of the chance add to 3.87 again.
 (~2 min)
 -->
 
@@ -954,13 +1035,13 @@ class: demo
 
 # 1000 Means of N Measurements Drawn at **Random**
 
-<div class="note-text">Each mean: N of the 100 values, each put back after drawing · s ÷ √N: 79.0, 39.5, 19.8, 7.9 km/s, N = 1, 4, 16, 100.</div>
+<div class="note-text">Bootstrap: draw N of the measured values, each put back; take the mean; repeat; read the spread. s ÷ √N: 79.0, 39.5, 19.8, 7.9 km/s.</div>
 
 <MeanSpread src="p9_michelson" field="speed" mode="random" :n="1" :chips="[1, 4, 16, 20, 100]" unit="km/s" x-label="speed − 299 000 (km/s)" :x-min="600" :x-max="1100" noun="measurements" instruction="Pick how many measurements go into each mean." class="fig-fill mt-sm" />
 
 <!--
 **Do:** from N = 1, press 4, 16, 100: the spread of the 1000 means beside s ÷ √N: 80.6, 38.9, 19.1, 7.90 against 79.0, 39.5, 19.8, 7.90. "Zoom in" at 100: a bell from 813 to 892.
-**Say:** putting each value back is called drawing with replacement; the rule holds at every N, and the means come out Gaussian.
+**Say:** putting each value back is called drawing with replacement; doing it to the measured values to find a ± is called the bootstrap. The rule holds at every N, and the means come out Gaussian. The bootstrap needs no formula, so it also gives the ± of a median.
 (~4 min)
 -->
 
@@ -986,29 +1067,6 @@ class: demo
 hideInToc: true
 ---
 
-# The Runs Needed for a Smaller **±**
-
-<QuickCheck>
-<template #task>
-
-100 runs give ± 7.9 km/s. Runs needed for ± 4.0 km/s, and for ± 0.79 km/s.
-
-</template>
-<template #answer>
-
-400 (100 × 2²); 10 000 (100 × 10²).
-
-</template>
-</QuickCheck>
-
-<!--
-(~1 min)
--->
-
----
-hideInToc: true
----
-
 # The Distance from the Reference Value in Standard **Errors**
 
 <div class="card card-primary pad-compact mt-sm">
@@ -1028,11 +1086,12 @@ c: the speed of light in vacuum, 299 792.458 km/s.
 
 </div>
 
-<div class="note-text mt-md">Reference: c adjusted for air, 299 734.5 km/s · beyond |z| = 3: 0.3% of cases.</div>
+<div class="note-text mt-md">Reference: the highest value for light in air · beyond |z| = 3: 0.3% of cases.</div>
 
 <!--
-**Say:** the same z as for one value against the centre: a distance counted in uncertainties, with its sign. Scatter alone does not give 14.9.
-**If asked:** c is exact, by the definition of the metre. The file's speeds are in air, so the reference is c adjusted for air on the file's scale, as the R packages give it; against c itself the distance would mix air and vacuum.
+**Say:** the same z as for one value against the centre: a distance counted in uncertainties, with its sign. The highest of the three values for light in air gives the smallest distance. Scatter alone does not give 14.9.
+The two lower values for light in air give 17.8 and 19.2.
+**If asked:** c is exact, by the definition of the metre. The file's speeds are in air, so the reference is light in air; against c itself, 59.9 km/s and 7.6, the distance would mix air and vacuum.
 (~2.5 min)
 -->
 
@@ -1041,18 +1100,18 @@ hideInToc: true
 class: demo
 ---
 
-# The 100 Runs in Order, in Five Blocks of **Twenty**
+# The 100 Runs in Order, in Blocks of Twenty and by **Day**
 
-<div class="note-text">Block means 909.0, 856.0, 845.0, 820.5, 831.5 · reference 734.5 (km/s − 299 000).</div>
+<div class="note-text">Block means 909.0, 856.0, 845.0, 820.5, 831.5 · by day: z = (mean of the day − 852.4) ÷ (62.5 ÷ √runs).</div>
 
-<BlockMeans src="p9_michelson" field="speed" draws="p9_michelson_draws" :block="20" :reference="734.5" unit="km/s" y-label="speed − 299 000 (km/s)" :y-min="590" :y-max="1160" instruction="Shuffle the order of the runs; compare the scatter." class="fig-fill mt-sm" />
+<BlockMeans src="p9_michelson" field="speed" draws="p9_michelson_draws" :block="20" days="date_1879" :reference="734.5" unit="km/s" y-label="speed − 299 000 (km/s)" :y-min="590" :y-max="1160" instruction="Shuffle the runs and compare the scatter; then by day." class="fig-fill mt-sm" />
 
 <!--
 **Ask:** do the five lines look like five draws from one cloud?
-**Do:** the opening state: the block means scatter by 34.4 km/s against 17.7 for independent runs. Press "shuffle": the same 100 values in another order, block means 865.5, 872.5, 843.0, 827.0, 854.0, scatter 18.1. Press it again: 13.2. Of 1000 shuffled orders one reaches 34.4. Press "as measured".
-**Say:** the first block sits high; all five sit above the reference. The values are the same in every order: the order measured carries the extra scatter.
-**If asked:** the blocks are the file's column `Expt`: 20 runs in a row each, drawn by Stigler in 1977, not Michelson's own experiments. Two block boundaries fall inside a day of measuring.
-(~3 min)
+**Do:** the opening state: the block means scatter by 34.4 km/s against 17.7 for independent runs. Press "shuffle": the same 100 values in another order, block means 865.5, 872.5, 843.0, 827.0, 854.0, scatter 18.1. Press it again: 13.2. Of 1000 shuffled orders one reaches 34.4. Press "by day": 18 days; runs of one day scatter by 62.5; 4 of the 18 days lie beyond |z| = 3: 9 June +3.8, 12 June −3.1, 13 June +4.4, 21 June −3.1.
+**Say:** the values are the same in every order: the order measured carries the extra scatter. A Gaussian puts 3 days in 1000 beyond 3, not 4 in 18: runs of one day share something, the setting of the mirrors, the air, the eye.
+**If asked:** the blocks are the file's column `Expt`: 20 runs in a row each, drawn by Stigler in 1977, not Michelson's own experiments. Two block boundaries fall inside a day of measuring; a day has 1 to 10 runs.
+(~3.5 min)
 -->
 
 ---
@@ -1063,11 +1122,11 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| | Scatter (km/s) |
-|--|--|
-| expected for 20 independent runs: s ÷ √20 | 17.7 |
-| <span v-click="1">the five block means</span> | <span v-click="1">34.4</span> |
-| <span v-click="2">81 means of 20 neighbouring runs</span> | <span v-click="2">32.4</span> |
+| | Scatter (km/s) | ÷ 17.7 |
+|--|--|--|
+| expected for 20 independent runs: s ÷ √20 | 17.7 | 1 |
+| <span v-click="1">the five block means</span> | <span v-click="1">34.4</span> | <span v-click="1">1.95</span> |
+| <span v-click="2">81 means of 20 neighbouring runs</span> | <span v-click="2">32.4</span> | <span v-click="2">1.83</span> |
 
 </div>
 
@@ -1088,6 +1147,7 @@ hideInToc: true
 
 <!--
 **Say:** twice the expected scatter, as the shuffle showed, with the file's blocks and with any 20 neighbours: runs close in time share something, so 20 of them are not 20 independent values. Taking the five block means as five values gives ± 15, not 7.9. The mean is still 7.7 of those from the reference.
+**If asked:** 15.4 is also 7.9 × 1.95. The Particle Data Group enlarges the ± of an average in this way when its inputs scatter more than their own ± allow, and calls the factor S.
 (~2.5 min)
 -->
 
@@ -1104,15 +1164,15 @@ hideInToc: true
 | ± from the 100 runs | 7.9 km/s | 7.9 (8) |
 | the five block means | scatter 34.4 against 17.7; ± 15.4 | the same; ± 15.4 |
 | the blocks are | 20 runs in a row, drawn in 1977 | "5 experiments" |
-| compared with | 299 734.5, in air | 299 792.458, in vacuum |
-| distance | 117.9 km/s: 14.9 or 7.7 standard errors | 60 km/s: 7.6 or about 4 |
+| compared with | light in air: 299 700.5 to 299 734.5 | 299 792.458, in vacuum |
+| distance | 118 to 152 km/s: at least 14.9 or 7.7 standard errors | 60 km/s: 7.6 or about 4 |
 
 </MachineCheck>
 
 <!--
 **Do:** read the machine's sentence about the ± aloud again.
 **Ask:** what would you check before quoting it?
-**Say:** the machine found the blocks' scatter itself. It called them experiments, which the file does not say, and measured the distance against light in vacuum while the file holds speeds in air: half the offset.
+**Say:** the machine found the blocks' scatter itself. It called them experiments, which the file does not say, and it mixed air and vacuum: 59.9 km/s, where the file's own scale gives 118 to 152.
 (~2.5 min)
 -->
 
@@ -1135,9 +1195,12 @@ hideInToc: true
 
 # The Difference of Two Measured Numbers in **Uncertainties**
 
-<div class="card card-primary pad-compact mt-sm">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
-The first 20 runs: x̄₁ = 909 ± 24 km/s · the other 80: x̄₂ = 838.3 ± 7.2 km/s.
+| The 1910 tape | Particles | Intervals | Per interval, ± √n ÷ N |
+|--|--|--|--|
+| parts I and II | 5513 | 1388 | x̄₁ = 3.972 ± 0.053 |
+| parts III and IV | 4584 | 1220 | x̄₂ = 3.757 ± 0.055 |
 
 </div>
 
@@ -1146,13 +1209,14 @@ z = \frac{\bar{x}_1-\bar{x}_2}{\sqrt{\sigma_1^2+\sigma_2^2}}
 $$
 
 <FormulaSteps steps="
-  z = \frac{909.0 − 838.3}{\sqrt{23.5^2 + 7.2^2}}
-  = \frac{70.7}{24.6}
-  = +2.9
+  z = \frac{3.972 − 3.757}{\sqrt{0.0535^2 + 0.0555^2}}
+  = \frac{0.215}{0.0771}
+  = +2.8
 " />
 
 <!--
-**Say:** read "x bar one", "x bar two": the two means compared; each ± is s ÷ √N of its own runs. A difference of two uncertain numbers has the squares rule's ±. With an exact reference, σ₂ = 0 and this is the z against the reference. The split, the first block against the rest, follows the order of the runs, not their values.
+**Say:** read "x bar one", "x bar two". Rutherford and Geiger measured up their tape in four parts and printed each: separate stretches, so separate counts, independent as the squares rule asks. The table has the first two together and the last two together, each with the root rule's ±. A difference of two uncertain numbers has the squares rule's ±. With an exact reference, σ₂ = 0 and this is the z against the reference.
+**If asked:** the four parts read 4.01, 3.92, 3.75 and 3.76 per interval. The paper: "in order to correct for the decay, the polonium was moved daily closer to the screen", so the average was kept nearly constant by hand. It does not say that the parts follow each other in time.
 (~2 min)
 -->
 
@@ -1164,7 +1228,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-The size of z, its sign dropped, written |z|: |−2.9| = 2.9.
+The size of z, its sign dropped, written |z|: |−2.8| = 2.8.
 
 </div>
 
@@ -1175,13 +1239,13 @@ The size of z, its sign dropped, written |z|: |−2.9| = 2.9.
 | 1 | 100 − 68.3 = 31.7% |
 | 2 | 100 − 95.4 = 4.6% |
 | 3 | 100 − 99.73 = 0.27% |
-| 2.9 | 0.4% |
+| 2.8 | 0.5% |
 
 </div>
 
 <!--
-**Say:** the areas under the Gaussian, read from the outside. The first 20 runs and the other 80 differ by 2.9 combined uncertainties: chance gives that in 4 cases of 1000.
-**If asked:** the highest block against the lowest (1 against 4) gives 3.3, but that pair is the largest of ten, picked after looking: about one chance in a hundred (10 × 0.0011), not one in a thousand.
+**Say:** the areas under the Gaussian, read from the outside. The two halves of the tape differ by 2.8 combined uncertainties: chance gives that in 5 cases of 1000.
+**If asked:** four parts can be paired in three ways; the other two give 0.8 and 0.9. Had we looked at all three and shown the largest, the chance would be up to three times 0.5%.
 (~1.5 min)
 -->
 
@@ -1202,7 +1266,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The offset found afterwards against the reference, 117.9 km/s: a systematic error.</div>
+<div class="note-text mt-md">The offset found afterwards against light in air, 118 to 152 km/s: a systematic error.</div>
 
 <!--
 **Say:** an uncertainty is stated before the true value is known; the offset is what turns out afterwards. Michelson's scatter could not show the offset; only later, different measurements did.
@@ -1224,7 +1288,7 @@ class: demo
 <!--
 **Do:** the opening state, N = 100: 299 852.4 ± 7.9 km/s, 117.9 km/s from the line, z = 14.9. N = 20: ± 18, z = 6.7. N = 400: ± 4.0, z = 29.8. N = 10 000: ± 0.79, z = 149.
 **Say:** the band narrows around 852.4; the distance to the reference stays 117.9 km/s, so z grows from 6.7 to 149.
-(~3 min)
+(~2.5 min)
 -->
 
 ---
@@ -1232,30 +1296,94 @@ hideInToc: true
 class: cern
 ---
 
-# The Higgs Boson Mass in the Particle Data Group's **Listings**
+# The Higgs Boson Mass Measured Twice in **2012**
 
-<div class="card card-primary pad-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
-125.09 ± 0.21 ± 0.11 GeV: ATLAS and CMS combined, 2015. First ±: statistical; second: systematic. pdgLive, 2026 release.
+| Experiment at CERN | Mass ± statistical ± systematic (GeV) | σ: both ±, added in squares |
+|--|--|--|
+| ATLAS | 126.0 ± 0.4 ± 0.4 | √(0.4² + 0.4²) = 0.57 |
+| CMS | 125.3 ± 0.4 ± 0.5 | √(0.4² + 0.5²) = 0.64 |
 
 </div>
 
 <div class="mt-md">
 
 <FormulaSteps steps="
-  \sqrt{0.21^2 + 0.11^2}
-  = \sqrt{0.0562}
-  = 0.24 \text{ GeV}
+  z = \frac{126.0 − 125.3}{\sqrt{0.57^2 + 0.64^2}}
+  = \frac{0.7}{0.86}
+  = +0.8
 " />
 
 </div>
 
-<div class="note-text mt-md">pdglive.lbl.gov · H · mass</div>
+<div class="note-text mt-md">arxiv.org/abs/1207.7214 · arxiv.org/abs/1207.7235 · both in Physics Letters B 716 (2012)</div>
 
 <!--
-**Say:** the Particle Data Group collects every published measurement of each particle; GeV is the unit of mass used for particles; the Higgs boson was found at CERN in 2012. Every measurement in the listings carries both parts, kept apart, because only one of them narrows with data.
-**If asked:** the listing's average of all measurements is 125.13 ± 0.11 GeV.
+**Say:** the two papers of the discovery. GeV is the unit of mass used for particles. Each paper keeps the two parts apart, because only the statistical one narrows with data; for a comparison they add in squares, since scatter and offset are independent. The two masses differ by 0.8 of their combined uncertainty: they agree.
 (~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Two Measurements of One Quantity, **Combined**
+
+<div class="card card-primary pad-compact mt-sm">
+
+σ = s ÷ √N, so N = s² ÷ σ²: a measurement counts as much as 1 ÷ σ², its weight.
+
+</div>
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| | Mass (GeV) | σ | Weight, 1 ÷ σ² | Share |
+|--|--|--|--|--|
+| ATLAS | 126.0 | 0.566 | 3.125 | 56% |
+| CMS | 125.3 | 0.640 | 2.439 | 44% |
+
+</div>
+
+<div class="mt-md">
+
+<FormulaSteps steps="
+  \text{weighted mean} = \frac{3.125 \times 126.0 + 2.439 \times 125.3}{3.125 + 2.439}
+  = \frac{699.4}{5.564} = 125.69 \text{ GeV}
+  \sigma = \frac{1}{\sqrt{3.125 + 2.439}} = 0.42 \text{ GeV}
+" />
+
+</div>
+
+<!--
+**Say:** the mean of N runs has σ = s ÷ √N; turned round, σ tells how many runs a measurement is worth, N = s² ÷ σ². The s is the same for both, so it drops out and 1 ÷ σ² is left as the weight. Joining two sets of runs adds their N, so the weights add, and σ of the result is 1 ÷ √(their sum): 125.69 ± 0.42 GeV, narrower than either.
+**Ask:** what does this give for two equal σ? Weights one half each, and σ ÷ √2: s ÷ √N with N = 2.
+**If asked:** it takes the two systematic parts as independent, as two different detectors nearly are. With all the data of 2011 and 2012 the experiments combined to 125.09 ± 0.21 ± 0.11 GeV in 2015 (Particle Data Group, pdglive.lbl.gov, H, mass).
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The First 20 Runs Combined with the Other **80**
+
+<QuickCheck>
+<template #task>
+
+First 20 runs: 909 ± 24 km/s. The rest: 838.3 ± 7.2. Combine them?
+
+</template>
+<template #answer>
+
+No: z = 70.7 ÷ 24.6 = 2.9. Both ± × 1.95, from the block means: z = 1.5.
+
+</template>
+</QuickCheck>
+
+<!--
+**Say:** each ± here is s ÷ √N, which takes the runs as independent; the block means scatter 1.95 times as far. The weighted mean with the small ± would be 844.4 ± 6.9 km/s, 8 below the plain mean, and its ± too small. With the ± enlarged first the two agree and can be combined: 844 ± 13.
+(~1 min)
 -->
 
 ---
@@ -1300,14 +1428,14 @@ hideInToc: true
 
 <!--
 **Say:** digits beyond the ± claim a precision nobody has. With the blocks' ±: 299 852 ± 15 km/s. The steps of a calculation keep one digit more than the result.
-(~2 min)
+(~1.5 min)
 -->
 
 ---
 hideInToc: true
 ---
 
-# The ± of Michelson's Mean and Its Distance from the Reference **Value**
+# The ± of Michelson's Mean and Its Distance from the Speed of Light in **Air**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1315,11 +1443,11 @@ hideInToc: true
 |--|--|
 | ± 7.9 km/s | s ÷ √100, if the 100 runs were independent |
 | ± 15 km/s | from the five block means |
-| 117.9 km/s above 299 734.5 km/s | an offset shared by all runs |
+| 118 to 152 km/s above light in air | an offset shared by all runs |
 
 </div>
 
-<div class="note-text mt-md">299 852 ± 15 km/s; 118 km/s, 7.7 standard errors, above the reference 299 734.5 km/s.</div>
+<div class="note-text mt-md">299 852 ± 15 km/s; at least 118 km/s, 7.7 standard errors, above the speed of light in air.</div>
 
 <!--
 **Say:** a ± says how far the number would move if the same experiment were repeated. It cannot say what all repetitions share.
@@ -1339,13 +1467,13 @@ hideInToc: true
 |--|--|
 | Counts | write a count as n ± √n and a share as n ÷ N ± √n ÷ N, and carry a ± through an expression by a nudge |
 | Gaussian | turn a distance into z and read 68.3, 95.4, 99.7% |
-| Mean | find s ÷ √N and test it on blocks of runs |
-| Offset | compare two numbers in uncertainties and tell a statistical uncertainty from an offset |
+| Mean | derive √n and s ÷ √N from the squares rule and test s ÷ √N on blocks of runs |
+| Offset | compare and combine two numbers and tell a statistical uncertainty from an offset |
 
 </div>
 
 <!--
-**Say:** one number per row: 532 ± 23 and 1.937 ± 0.019 s; 67 of 100 inside ± s; 7.9 against 15 km/s; z = +2.9 and 117.9 km/s.
+**Say:** one number per row: 532 ± 23 and 1.937 ± 0.019 s; 67 of 100 inside ± s; 7.9 against 15 km/s; z = +2.8, 125.69 ± 0.42 GeV and 118 to 152 km/s.
 (~1 min)
 -->
 
@@ -1480,10 +1608,12 @@ hideInToc: true
 | +3 | −4 | 25 | −24 | 1 |
 | −3 | +4 | 25 | −24 | 1 |
 | −3 | −4 | 25 | +24 | 49 |
+| 50 pairs of runs, shuffled: average | | 12 613 | −138 | 12 474 = 111.7² |
+| 50 pairs of neighbouring runs: average | | 12 553 | +6215 | 18 768 = 137.0² |
 
 </div>
 
-<div class="note-text mt-md">(first + second)² = first² + 2 × first × second + second²: the middle term averages 0, so the squares add.</div>
+<div class="note-text mt-md">(first + second)² = first² + 2 × first × second + second²: for independent deviations the middle term averages 0; neighbouring runs lie on the same side of the mean more often than not, and it stays.</div>
 
 ---
 hideInToc: true
@@ -1506,22 +1636,20 @@ class: demo
 hideInToc: true
 ---
 
-# Michelson's Corrections to Vacuum and His Own **±**
+# Michelson's Mean Against Four Reference **Values**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Step | km/s |
-|--|--|
-| mean of the table, in air | 299 852 |
-| + correction for temperature | + 12 |
-| speed in air | 299 864 |
-| + correction for vacuum | + 80 |
-| speed in vacuum | 299 944 ± 51 |
-| c | 299 792.458 |
+| Reference | km/s | 299 852.4 lies above it by | ÷ 7.9 | ÷ 15.4 |
+|--|--|--|--|--|
+| in air, given with the file in R (after Stigler, 1977) | 299 734.5 | 117.9 | 14.9 | 7.7 |
+| in air at 24.7 °C: c ÷ 1.000269 | 299 711.9 | 140.5 | 17.8 | 9.1 |
+| c without Michelson's own + 12 (temperature) and + 80 (vacuum) | 299 700.5 | 151.9 | 19.2 | 9.9 |
+| c, in vacuum: not the file's scale | 299 792.5 | 59.9 | 7.6 | 3.9 |
 
 </div>
 
-<div class="note-text mt-md">His value lies 151.5 km/s above c: 3.0 of his own ±. The ± 51 adds his limits for errors in one direction to his scatter.</div>
+<div class="note-text mt-md">Michelson's value in vacuum: 299 852 + 12 + 80 = 299 944 ± 51 km/s, 151.5 km/s above c: 3.0 of his own ±. The ± 51 adds his limits for errors in one direction to his scatter.</div>
 
 ---
 hideInToc: true
@@ -1629,4 +1757,15 @@ hideInToc: true
   :options="['4.00 ± 0.05 per s', '4.00 ± 0.20 per s', '4.00 ± 2.0 per s', '400 ± 20 per s']"
   :correct="1"
   explanation="400 ± √400 = 400 ± 20 events; divided by the 100 s: 4.00 ± 0.20 per s."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="100 independent runs give a mean with ± 7.9 km/s. How many runs give ± 4.0 km/s?"
+  :options="['200', '400', '1000', '10 000']"
+  :correct="1"
+  explanation="s ÷ √N halves when N grows four times: 100 × 2² = 400. For a tenth of the ±, 100 × 10² = 10 000 runs."
 />

@@ -255,11 +255,11 @@ expected for 20 independent runs: 17.67
     as five values: 34.37 ÷ √5 = 15.37. Neither ± covers what all runs
     share.
 
-### 4. A ± checked by simulation { #simulation }
+### 4. A ± checked by the bootstrap { #simulation }
 
 <!-- 0:32 · 8 min -->
 
-`rng.choice(speed, size=(10_000, 100))` draws 10 000 new sets of 100 from the 100 runs, each run put back after it is drawn; the spread of their means is the ± of the mean.
+`rng.choice(speed, size=(10_000, 100))` draws 10 000 new sets of 100 from the 100 runs, each run put back after it is drawn; the spread of their means is the ± of the mean. This is called the bootstrap: measured values drawn again with replacement, the number computed each time, its spread read off.
 
 ```python title="simulate.py"
 import numpy as np
@@ -407,7 +407,7 @@ Every call of the examples and of the solution below, one line each.
 | `np.repeat(values, times)` | each value repeated as often as `times` says |
 | `x[x > 0]` | the values that pass a test |
 | `rng = np.random.default_rng(2027)` | a random generator with a seed: the same draws on every run |
-| `rng.choice(x, size=(10_000, 100))` | 10 000 sets of 100 drawn from `x`, each value put back |
+| `rng.choice(x, size=(10_000, 100))` | the bootstrap's draws: 10 000 sets of 100 from `x`, each value put back |
 | `rng.normal(mean, sigma, n)`, `rng.poisson(mean, n)` | n draws from a Gaussian; n simulated counts |
 
 ---

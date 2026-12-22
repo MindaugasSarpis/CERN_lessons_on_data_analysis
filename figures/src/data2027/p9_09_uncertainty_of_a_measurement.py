@@ -518,7 +518,7 @@ rng = np.random.default_rng(SEED)
 set1 = rng.binomial(MOM, mean_rg / MOM, NI)
 set2 = rng.binomial(MOM, mean_rg / MOM, NI)
 put("slide14.two_sets_bar4", [int(np.sum(set1 == 4)), int(np.sum(set2 == 4))], "intervals",
-    "bar at 4 in two simulated sets of 2608 (seed 2027, Python reference; the component prints its own)")
+    "bar at 4 in two simulated sets of 2608 (seed 2027; the demo replays these sets)")
 put("slide14.two_sets_s", [set1.std(ddof=1), set2.std(ddof=1)], "particles", "s of each simulated set")
 sets = rng.binomial(MOM, mean_rg / MOM, (1000, NI))
 bar4 = (sets == 4).sum(axis=1)
@@ -737,6 +737,121 @@ put("slide42.shuffled_1000", [float(np.sqrt(np.mean(shuffled ** 2))), int(np.sum
     "1000 shuffled orders: the root mean square of the scatter of the five block means; "
     "how many reach the scatter in the order measured, 34.37")
 
+# ---- added after the review of 22 Dec 2026 (docs/superpowers/specs/2026-12-22-course-2027-review.md)
+# the reference: three values for light in air on the file's scale, and c itself
+N_AIR = 1 + n_t[1]                       # green light, 0.55 µm, the table's mean temperature
+AIR_REFS = [REF, C_KMS / N_AIR - 299000, C_KMS - 92 - 299000]
+put("ref4.refractive_index", N_AIR, "", "Ciddor's standard air at 0.55 µm scaled to the table's mean temperature: how many "
+    "times slower light is in that air than in vacuum")
+put("ref4.values", AIR_REFS + [C_KMS - 299000], "km/s − 299 000",
+    "734.5 (the R packages); c ÷ 1.000269; c − 12 − 80 (Michelson's own corrections undone); c in vacuum")
+put("ref4.offsets", [xbar - v for v in AIR_REFS] + [d_c], "km/s", "x̄ minus each of the four")
+put("ref4.z_se", [(xbar - v) / se for v in AIR_REFS] + [d_c / se], "", "÷ (s ÷ √100) = 7.90")
+put("ref4.z_blocks", [(xbar - v) / bse for v in AIR_REFS] + [d_c / bse], "", "÷ 15.37, the ± from the block means")
+
+# a count as a sum of yes-or-no tries: the root rule from the squares rule
+put("root.one_roll", [5 / 6, -1 / 6, (5 / 6) ** 2 / 6, 5 * (1 / 6) ** 2 / 6, (5 / 6) ** 2 / 6 + 5 * (1 / 6) ** 2 / 6, p6 * (1 - p6)],
+    "doubles, doubles²", "one roll counted as 1 or 0: distance of a double and of no double from the mean 1/6; "
+    "1/6 × (5/6)²; 5/6 × (1/6)²; their sum, the mean of the squares; 1/6 × 5/6")
+put("root.ten_rolls", [10 * p6 * (1 - p6), math.sqrt(10 * p6 * (1 - p6)), math.sqrt(10 * p6)], "doubles², doubles, doubles",
+    "10 × 0.1389; its root; √(10 ÷ 6)")
+ch = 3.8715 / MOM
+put("root.moment", [ch, 1 - ch, ch * (1 - ch), MOM * ch * (1 - ch), math.sqrt(MOM * ch * (1 - ch))], "",
+    "one moment of 100 000: chance 3.8715 ÷ 100 000; 1 − chance; chance × (1 − chance); × 100 000; its root")
+put("root.room_s", [math.sqrt(10 * p6 * (1 - p6)), math.sqrt(10 * p6 * (1 - p6)) / math.sqrt(2 * 29)], "doubles",
+    "expected s of the counts of doubles of 30 students, and about how far it varies from room to room (÷ √(2 × 29))")
+
+# sums of two runs: neighbours, and pairs in the first stored shuffled order (slide 42's first)
+def pair_numbers(v):
+    a, b = v[0::2] - v[0::2].mean(), v[1::2] - v[1::2].mean()
+    return [float((a @ a + b @ b) / 49), float(2 * (a @ b) / 49), float(((a + b) ** 2).sum() / 49),
+            float((a + b).std(ddof=1)), float((a @ b) / math.sqrt((a @ a) * (b @ b)))]
+put("pairs.neighbours", pair_numbers(speed), "(km/s)², (km/s)², (km/s)², km/s, ",
+    "the 50 pairs of runs 1+2, 3+4, …: first² + second², 2 × first × second and (first + second)² of their deviations, "
+    "added over the pairs ÷ 49; the scatter of the 50 sums; r of first and second")
+put("pairs.shuffled", pair_numbers(speed[orders[0]]), "(km/s)², (km/s)², (km/s)², km/s, ",
+    "the same with the runs in the first stored shuffled order")
+pair_sh = np.array([pair_numbers(speed[o])[3] for o in orders])
+put("pairs.shuffled_1000", [float(np.sqrt(np.mean(pair_sh ** 2))), int(np.sum(pair_sh >= speed.reshape(50, 2).sum(axis=1).std(ddof=1)))],
+    "km/s, of 1000", "the 1000 shuffled orders: root mean square of the scatter of the 50 sums; how many reach the neighbours' 137.0")
+
+# the runs by day (Michelson's table)
+day_names = list(dict.fromkeys(p_date))
+day_of = np.array([day_names.index(d) for d in p_date])
+assert np.all(np.diff(day_of) >= 0)       # the runs of a day are neighbours
+by_day = [speed[day_of == j] for j in range(len(day_names))]
+s_day = math.sqrt(sum(((v - v.mean()) ** 2).sum() for v in by_day) / (N - len(by_day)))
+z_day = [(v.mean() - xbar) / (s_day / math.sqrt(v.size)) for v in by_day]
+put("days.count", [len(by_day), min(v.size for v in by_day), max(v.size for v in by_day)], "days, runs, runs",
+    "days of measuring; fewest and most runs in a day")
+put("days.within_s", s_day, "km/s", "√(Σ (run − mean of its day)² ÷ (100 − 18)): the scatter within a day")
+put("days.names", day_names, "1879", "the days, in order")
+put("days.means", [float(v.mean()) for v in by_day], "km/s − 299 000", "mean of each day")
+put("days.z", z_day, "", "(mean of the day − 852.4) ÷ (62.47 ÷ √runs)")
+put("days.beyond_3", [int(sum(abs(v) > 3 for v in z_day)), int(sum(abs(v) > 1 for v in z_day))], "of 18", "days with |z| > 3; with |z| > 1")
+
+# two measured numbers compared: the four parts of the 1910 tape
+PA = [RG_PART_TOTALS[q][0] + RG_PART_TOTALS[r][0] for q, r in (("I", "II"), ("III", "IV"))]
+PI_ = [RG_PART_TOTALS[q][1] + RG_PART_TOTALS[r][1] for q, r in (("I", "II"), ("III", "IV"))]
+pm_ = [a / b for a, b in zip(PA, PI_)]
+ps_ = [math.sqrt(a) / b for a, b in zip(PA, PI_)]
+put("parts.totals", [PA[0], PI_[0], PA[1], PI_[1]], "particles, intervals", "parts I and II; parts III and IV",
+    source="https://zenodo.org/records/1430880/files/article.pdf (p. 702; p. 699 for the daily move)",
+    quote="For convenience the tape was measured up in four parts, the results of which are given separately in horizontal "
+          "columns I. to IV. … During the time of counting (5 days), in order to correct for the decay, the polonium was moved "
+          "daily closer to the screen in order that the average number of α particles impinging on the screen should be nearly constant.")
+put("parts.per_interval", [pm_[0], ps_[0], pm_[1], ps_[1]], "particles per interval", "particles ÷ intervals; √particles ÷ intervals")
+put("parts.diff", [pm_[0] - pm_[1], math.hypot(*ps_), (pm_[0] - pm_[1]) / math.hypot(*ps_)], "", "difference; combined ±; z, unrounded")
+put("parts.slide_arith", [3.972 - 3.757, math.hypot(0.0535, 0.0555), 0.215 / 0.0771], "", "the slide's rounded steps")
+put("parts.beyond", [100 * (1 - area((pm_[0] - pm_[1]) / math.hypot(*ps_))), 100 * (1 - area(2.8))], "%",
+    "Gaussian share beyond |z| = 2.78 (unrounded) and beyond 2.8")
+def pairing(q, r):
+    a, b = RG_PART_TOTALS[q][0] + RG_PART_TOTALS[r][0], RG_PART_TOTALS[q][1] + RG_PART_TOTALS[r][1]
+    return (a / b - (NP - a) / (NI - b)) / math.hypot(math.sqrt(a) / b, math.sqrt(NP - a) / (NI - b))
+put("parts.other_pairings", [pairing("I", "III"), pairing("I", "IV")], "", "z of the two other ways to pair the four parts")
+put("parts.each", [v for k_ in RG_PART_TOTALS for v in (RG_PART_TOTALS[k_][0] / RG_PART_TOTALS[k_][1],
+                                                     math.sqrt(RG_PART_TOTALS[k_][0]) / RG_PART_TOTALS[k_][1])],
+    "particles per interval", "each part I to IV: its mean and √particles ÷ intervals")
+put("parts.weighted_back", (pm_[0] * PI_[0] + pm_[1] * PI_[1]) / NI, "particles per interval",
+    "the two means, each times its intervals, ÷ 2608: the mean of the whole table")
+
+# the bars of the 1910 table in their own ±, and against the expected root
+dev = f - avg100k
+put("rg.dev_in_own_root", list(dev[:12] / np.sqrt(f[:12])), "", "(count − average of 100 000 sets) ÷ √count, 0 to 11 particles: "
+    "how many of its own bars a count lies from the line")
+put("rg.dev_in_expected_root", list(dev / np.sqrt(avg100k)), "", "the same ÷ √(expected), 0 to 14 particles")
+put("rg.last_three", [int(f[12:].sum()), float(np.sum(exp_pois[12:])), math.exp(-exp_pois[12])], "intervals, intervals, ",
+    "12 to 14 particles together: counted; expected (Poisson's expression); the chance of no interval with 12")
+put("slide26.file_against_curve", [math.sqrt(15.3), (12 - 15.3) / math.sqrt(15.3), (10 - 15.3) / math.sqrt(15.3)], "",
+    "√15.3; the bins one width out, 12 and 10, in roots of the 15.3 expected")
+
+# the blocks' factor, and the first 20 runs against the other 80 with it
+factor = bs / (s / math.sqrt(20))
+put("blocks.factor", [factor, 4 * factor ** 2, 7.9 * 1.95, 32.4 / 17.7], "", "34.37 ÷ 17.67; χ² of the five block means about their mean "
+    "(4 degrees of freedom), whose √(χ² ÷ 4) is the same number; 7.9 × 1.95; 32.4 ÷ 17.7",
+    source="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-rpp-intro.pdf (section 5.2.2)",
+    quote="if χ²/(N − 1) is greater than 1, but not greatly so, we still average the data, but then also … We increase our "
+          "quoted error … by a scale factor S defined as S = [χ²/(N − 1)]^1/2")
+put("compare.enlarged", [diff / (comb * factor), 70.7 / (24.6 * 1.95)], "", "z of the first 20 runs against the other 80 with both ± × 1.95: "
+    "unrounded; from the slide's rounded numbers")
+w1, w2 = 1 / se1 ** 2, 1 / se2 ** 2
+put("compare.weighted", [(first.mean() * w1 + rest.mean() * w2) / (w1 + w2), 1 / math.sqrt(w1 + w2)], "km/s − 299 000, km/s",
+    "the weighted mean of the two, weights 1 ÷ σ², if their ± are taken as they stand")
+
+# the Higgs boson mass, measured twice in 2012
+hm, hst, hsy = (126.0, 125.3), (0.4, 0.4), (0.4, 0.5)
+ht = [math.hypot(a, b) for a, b in zip(hst, hsy)]
+hw = [1 / v ** 2 for v in ht]
+put("higgs2012.values", [126.0, 0.4, 0.4, 125.3, 0.4, 0.5], "GeV", "ATLAS: mass, statistical, systematic; CMS: the same",
+    source="https://arxiv.org/abs/1207.7214 (Phys. Lett. B 716 (2012) 1-29) ; https://arxiv.org/abs/1207.7235 (Phys. Lett. B 716 (2012) 30)",
+    quote="ATLAS: 'a measured mass of 126.0 +/- 0.4(stat) +/- 0.4(sys) GeV'; CMS: 'a fit to these signals gives a mass of "
+          "125.3 +/- 0.4 (stat.) +/- 0.5 (syst.) GeV'")
+put("higgs2012.totals", ht, "GeV", "√(0.4² + 0.4²); √(0.4² + 0.5²)")
+put("higgs2012.z", [0.7 / math.hypot(*ht), math.hypot(0.57, 0.64), 0.7 / 0.86], "", "0.7 ÷ √(σ₁² + σ₂²), unrounded; √(0.57² + 0.64²); 0.7 ÷ 0.86")
+put("higgs2012.weights", hw + [100 * w / sum(hw) for w in hw], "GeV⁻², %", "1 ÷ σ²; each ÷ their sum")
+put("higgs2012.combined", [sum(w * m for w, m in zip(hw, hm)), sum(hw), sum(w * m for w, m in zip(hw, hm)) / sum(hw), 1 / math.sqrt(sum(hw))],
+    ", , GeV, GeV", "Σ weight × mass; Σ weight; the weighted mean; 1 ÷ √(Σ weight)")
+
 # ================================================================ seminar (NumPy, seed 2027)
 put("sem.ex1", [xbar, s, se, speed.std()], "km/s", "mean, std(ddof=1), ÷ √size, std()", brief="852.4, 79.01, 7.90, 78.61")
 put("sem.ex2", list(bmeans) + [bs, bse, s / math.sqrt(20)], "km/s", "reshape(5, 20).mean(axis=1); std(ddof=1); ÷ √5; s ÷ √20",
@@ -842,6 +957,7 @@ dump(OUT / "p9.json", {"week": "P9", "slug": "09-uncertainty-of-a-measurement", 
                        "seed": SEED, "datasets": datasets, "numbers": NUM})
 dump(OUT / "p9_michelson.json", {
     "source": FILES["morley"]["url"], "unit": "km/s − 299 000", "reference": REF,
+    "references_air": [sig(v, 6) for v in AIR_REFS],
     "speed": [int(v) for v in speed], "expt": [int(v) for v in expt],
     "date_1879": p_date, "temperature_F": [int(v) for v in p_temp_f],
     "bins": {"start": int(edges[0]), "width": 50, "counts": [int(v) for v in hist]}})
@@ -892,8 +1008,8 @@ def fmt(v):
 
 MORLEY = ("michelson.", "slide5.", "slide6.", "slide22.z_1070_unrounded", "slide23.", "slide27.ends", "slide28.",
           "slide29.outside", "slide38.s_over", "slide38.spread", "slide39.", "slide51.", "open.", "exit.", "blocks.",
-          "compare.", "rolling.", "sem.ex1", "sem.ex2", "sem.ex3")
-RG = ("rg.", "slide14.", "slide15.", "slide17.", "slide19.", "ftc1.", "ftc5.", "ftc6.", "sem.ex4", "sem.ex5")
+          "compare.", "rolling.", "ref4.", "pairs.", "days.", "sem.ex1", "sem.ex2", "sem.ex3")
+RG = ("parts.", "rg.", "slide14.", "slide15.", "slide17.", "slide19.", "ftc1.", "ftc5.", "ftc6.", "sem.ex4", "sem.ex5")
 PAPER = ("michelson.paper", "michelson.distance", "michelson.light_path", "michelson.temp", "air.n_minus_1_from_paper",
          "air.c_over_n_paper", "air.c_minus_michelson", "blocks.date_spans", "blocks.boundaries")
 

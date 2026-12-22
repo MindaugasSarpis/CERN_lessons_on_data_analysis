@@ -982,6 +982,12 @@
    "source": "P9 brief, proposed"
   },
   {
+   "term": "bootstrap",
+   "meaning": "Drawing the measured values again with replacement and computing the number each time: its spread is its ±.",
+   "week": 9,
+   "source": "review of 22 December 2026, item 9.6"
+  },
+  {
    "term": "model",
    "meaning": "A formula with numbers left open: f(x) = a x + b.",
    "week": 10
