@@ -211,7 +211,7 @@ class: demo
 <BinWidthExplorer :bin="10" src="p07_hist" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens at 10 °C: 13 574 days at 0–10, one hump. Three presses: 5 °C: 8329 at 0–5 and 6789 at 15–20, with 5138 between; 1 °C: 2016 and 1490; 0.05 °C: the comb.
+**Do:** it opens at 10 °C: 13 574 days at 0–10, one hump. Three presses: 5 °C: 8329 at 0–5 and 6789 at 15–20, with 5138 between; 1 °C: 2016 and 1490; 0.05 °C: the comb, 835 of 1401 bins empty.
 **Ask:** at which width do two peaks first show? At 5 °C.
 **Say:** too wide hides the shape; too narrow shows the file's step.
 **If asked:** the zoom "0 to 2 °C" shows the comb up close: 20 of 41 bins empty.
@@ -295,8 +295,8 @@ hideInToc: true
 
 <FormulaSteps steps="
   2016 \div 42\,439 = 0.0475 = 4.75\%
-  0.0475 \div 1\ °C = 0.0475 \text{ per °C}
-  3873 \div 42\,439 = 0.0913 ; \quad 0.0913 \div 2\ °C = 0.0456 \text{ per °C}
+  0.0475 \div 1\ °C = 0.0475 \; \text{per}\ °C
+  3873 \div 42\,439 = 0.0913 ; \quad 0.0913 \div 2\ °C = 0.0456 \; \text{per}\ °C
   \text{share} = \frac{\text{days in the bin}}{\text{all days}}
   \text{density} = \frac{\text{share}}{\text{bin width}}
 " />
@@ -803,14 +803,14 @@ class: demo
 
 # Five Columns of 142 Countries as a Bubble **Chart**
 
-<div class="note-text">x: income per person · y: life expectancy · area: population · colour: continent · motion: the year. Gapminder, CC BY 4.0</div>
+<div class="note-text">x: income · y: life expectancy · area: population · colour: continent · motion: year. Gapminder, CC BY 4.0</div>
 
-<BubbleChart scale="log" class="fig-fill mt-sm" />
+<BubbleChart scale="log" src="p07_gapminder" class="fig-fill mt-sm" />
 
 <!--
 **Do:** three presses: play from 1952 (about 20 s); "linear": most countries pile up at the left edge; "log": each mark ten times the one before.
 **Say:** two positions, an area, a colour and motion; the logarithmic axis again, now across.
-**If asked:** drag to 1992 and tap Rwanda: 23.6 years.
+**If asked:** slide to 1992 and tap Rwanda: 23.6 years, 737 US$, 7.3 million people.
 (~3 min)
 -->
 
@@ -869,7 +869,7 @@ class: demo
 **Do:** start on the rainbow; three presses: viridis, the diverging palette, greys.
 **Ask:** on the rainbow, where are the sharp edges? In the palette, not in the weeks.
 **Say:** in viridis and greys the lightness rises with the value; the diverging palette marks 0 °C.
-**If asked:** tap the week of 8 January 1987, −16.8 °C, and of 30 July 1963, 32.0 °C.
+**If asked:** "coldest": the week of 8 January 1987, −16.8 °C; "warmest": the week of 30 July 1963, 32.0 °C. A tap on any week reads its mean.
 (~3 min)
 -->
 
@@ -899,10 +899,10 @@ class: demo
 
 <div class="note-text">87 × 61 heights on a 10 m grid, 94 to 195 m. R's <code>volcano</code>, digitised by Ross Ihaka.</div>
 
-<TurningSurface class="fig-fill mt-sm" />
+<TurningSurface src="p07_volcano" class="fig-fill mt-sm" />
 
 <!--
-**Do:** drag to turn; press MAP: the same heights flat, lines every 10 m.
+**Do:** drag to turn; press "map": the same heights from above, a line every 10 m, 100 to 190 m. Drag the map: the lines lie on the hill.
 **Say:** height as a position in space shows the shape; height as colour and lines lets a value be read.
 (~3 min)
 -->
@@ -1180,13 +1180,13 @@ Figures whose marks do not follow the numbers.
 
 ---
 hideInToc: true
-class: room
+class: "fill room"
 clicks: 2
 ---
 
 # Days of 20 °C or More on an Axis from 88, Then from **Zero**
 
-<AxisStartBars :values="[96, 97, 96, 90, 93]" :labels="['2005', '2006', '2007', '2008', '2009']" :start="88" :max="88" :top="100" :stage="$clicks + 1" ylabel="days of 20 °C or more" source="NOAA NCEI, GHCN-Daily, Vilnius" class="fig-fill mt-sm" />
+<AxisStartBars src="p07_warm_days" :start="88" :max="88" :top="100" :stage="$clicks + 1" ylabel="days of 20 °C or more" source="NOAA NCEI, GHCN-Daily, Vilnius" class="fig-fill mt-sm" />
 
 <div v-click class="note-text mt-sm">Bars of 2006 and 2008: 4.5 times apart at 88, 1.08 times at 0. The values: 1.08 times.</div>
 
@@ -1466,6 +1466,11 @@ class: demo
 
 <MonthHistograms src="p07_month_hist" class="fig-fill mt-sm" />
 
+<!--
+**Do:** it opens on January: mean −2.8 °C, fullest bin 0 to 1 °C with 392 days. Press "play": the hump moves right to July, 22.9 °C, fullest bin 21 to 22 °C with 352 days, and back to December. Reset: January again.
+**Say:** the grey outline is all days ÷ 12; the two peaks of the year are the months that stay near 0 °C and those near 20 °C.
+-->
+
 ---
 hideInToc: true
 class: demo
@@ -1626,11 +1631,16 @@ hideInToc: true
 class: demo
 ---
 
-# Maximum, Minimum, Precipitation and Month of 1236 Days as a Turning **Scatter**
+# Four Columns of 1236 Days as a Turning **Scatter**
 
-<div class="note-text">Three columns as positions, one as colour. Minimum −31.7 to 19.6 °C; precipitation 0 on 655 days, at most 33.2 mm.</div>
+<div class="note-text">Maximum, minimum and precipitation as positions, the month as colour.</div>
 
 <TurningScatter src="p07_scatter4" class="fig-fill mt-sm" />
+
+<!--
+**Do:** drag to turn. "above": maximum against minimum, one band. "front": maximum against precipitation, 655 days at 0 mm on the floor, at most 33.2 mm. "Jun–Aug": 287 days in colour, 169 of them at 0 mm. Reset.
+**Say:** each flat view is a scatter of two columns; turning adds the third, the colour the fourth.
+-->
 
 ---
 hideInToc: true

@@ -711,8 +711,10 @@ of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
     four times or more." Count the hands aloud before step 2; ask one
     person who said "four times" what they looked at; then the numbers
     (97 and 90); then drag the axis from 88 to 0. `AxisStartBars` with
-    `:values="[96, 97, 96, 90, 93]"`, `:start="88"`, `:stage` bound to the
-    slide's clicks.
+    `src="p07_warm_days"` (2005–2009: 96, 97, 96, 90, 93 days),
+    `:start="88"`, `:stage` bound to the slide's clicks. From step 2 the
+    readout gives the ratio of the two bars (4.5 times at 88, 1.08 at 0)
+    beside the ratio of the two values (1.08).
 
     **Before the lecture:** run the student's prompt on the room's own
     chat tools and replace the machine row of slide 34 if the answers
@@ -735,11 +737,26 @@ of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
     and 33 (the expected count, the error bar, the pull, the LHCb figure)
     are the physics-specific run and fold together.
 
-    **Figures and demos:** the static figures (`viz_p07_*`) and the
-    components `TallyByKey`, `CountAgain`, `DataCard`, `QuickCheck`,
-    `MachineCheck` and the reworked `BinWidthExplorer`, `BubbleChart`,
-    `PaletteHeatmap`, `AxisStartBars` are drawn on their own branches;
-    until they arrive the deck cannot be rendered.
+    **The demos' controls** (each has "reset" and one line of
+    instruction at its foot; the audience's window follows the
+    presenter's):
+
+    - Slide 8: "next row", "all rows".
+    - Slide 12: the bin widths 10 to 0.05 °C; "counts" / "density"; "all
+      days" / "a sample of 1500"; "−30 to 40 °C" / "0 to 2 °C". A tap on a
+      bar reads its count.
+    - Slide 21: "draw again", "200 draws"; the bins 1–2, 20–21, 10–11 and
+      31–32 °C; "bars".
+    - Slide 40: the year (1952 to 2007 in steps of 5), "play" (about
+      20 s), "linear" / "log". A tap on a bubble names the country and
+      reads its three numbers; a tap on a continent's name dims the
+      others.
+    - Slide 42: "rainbow", "viridis", "diverging", "greys"; "coldest",
+      "warmest"; a tap on the grid reads any week.
+    - Slide 44: "surface", "map", "turn"; a drag turns it.
+    - For the Curious: slide 67, the month and "play"; slide 68, the
+      window in days; slide 79, the views "above", "front", "side", a
+      season under "months", "turn".
 
 ## Check yourself
 

@@ -153,6 +153,36 @@ def dump(name, obj):
     return len(text) + 1
 
 
+# PaletteHeatmap: the four palettes, sampled from Matplotlib.
+PALETTES = {"viridis": "viridis", "jet": "jet", "diverging": "RdBu_r", "greys": "gray"}
+
+
+def palette_hex(name):
+    import matplotlib as mpl
+    cmap = mpl.colormaps[name].resampled(256)
+    return "".join(mpl.colors.to_hex(cmap(i))[1:] for i in range(256))
+
+
+def volcano_contours(z, spacing):
+    """The lines of equal height every 10 m, each as two lists of metres:
+    x along the rows of z, y along its columns. Longest line of a level first."""
+    import contourpy
+    zz = np.array(z, dtype=float)
+    gen = contourpy.contour_generator(np.arange(zz.shape[0]) * spacing, np.arange(zz.shape[1]) * spacing, zz.T,
+                                      name="serial", line_type="Separate")
+    out = []
+    for level in range(int(math.ceil(zz.min() / 10)) * 10, int(zz.max()) + 1, 10):
+        lines = []
+        for seg in gen.lines(level):
+            pts = [[rnd(float(a), 1), rnd(float(b), 1)] for a, b in seg]
+            pts = [q for k, q in enumerate(pts) if k == 0 or q != pts[k - 1]]
+            if len(pts) > 1:
+                lines.append({"x": [q[0] for q in pts], "y": [q[1] for q in pts]})
+        lines.sort(key=lambda l: (-len(l["x"]), l["x"][0], l["y"][0]))
+        out.append({"level": level, "lines": lines})
+    return out
+
+
 def pct_rule(sorted_vals, share):
     """The course's one percentile rule (P6, 5.5): share x N places along the
     sorted values; a whole number: halfway between that value and the next;
@@ -475,6 +505,10 @@ def main():
         brief=[58, 56, 65, 64, 46, 28, 53])
     put("days_20_2003_2009", [count_year(y, lambda k: k >= 200) for y in y0309], "days", "maximum 20 degC or more",
         brief=[85, 77, 96, 97, 96, 90, 93])
+    dump("p07_warm_days.json", {"about": "Days of a year with a daily maximum of 20 degC or more, Vilnius, 2005-2009. "
+                                         "NOAA NCEI GHCN-Daily LH000026730.",
+                                "labels": [str(y) for y in range(2005, 2010)],
+                                "values": [count_year(y, lambda k: k >= 200) for y in range(2005, 2010)]})
     put("days_25_2003_2009", [count_year(y, lambda k: k >= 250) for y in y0309], "days", "maximum 25 degC or more",
         brief=[32, 20, 32, 36, 40, 24, 19])
     put("unflagged_2007", [len(per_year[2007]), sum(1 for d in flagged if d.year == 2007)], "days, flagged",
@@ -517,7 +551,7 @@ def main():
         return sum(v) / len(v) / 10, len(v)
     jm = [month_mean(y, 7) for y in range(2005, 2010)]
     put("july_means_2005_2009", [m for m, k in jm], "degC", "July mean of the daily maximum",
-        brief=[24.9, 27.1, 21.6, 22.8, 23.2], nd=1)
+        brief=[24.9, 27.1, 21.6, 22.7, 23.2], nd=1)
     put("july_days_2005_2009", [k for m, k in jm], "days", "July days measured", brief=[31] * 5)
     j06, j07 = jm[1][0], jm[2][0]
     put("july_2006_2007_kelvin", [j06 + 273.15, j07 + 273.15], "K", "degC + 273.15", brief=[300.2, 294.8], nd=1)
@@ -789,11 +823,14 @@ def main():
                                         "unflagged days) with maximum, minimum and precipitation. "
                                         "NOAA NCEI GHCN-Daily LH000026730.",
                                "columns": ["date", "tmax_degC", "tmin_degC", "prcp_mm", "month"],
+                               "labels": {"tmax_degC": "maximum (°C)", "tmin_degC": "minimum (°C)",
+                                          "prcp_mm": "precipitation (mm)", "month": "month"},
                                "rows": [[t[0].isoformat(), C(t[1]), C(t[2]), C(t[3]), t[0].month] for t in s4]})
     dump("p07_draws.json", {"about": "Bins of 1 degC from -27 to 36 (left edges), the whole record (42 439 "
                                      "unflagged daily maxima) and 200 draws of 1500 days: numpy "
                                      "default_rng(7), rng.choice(42439, 1500, replace=False) 200 times.",
-                            "edges": edges1 + [36], "record": counts1, "days": n, "size": 1500, "draws": draws})
+                            "edges": edges1 + [36], "record": counts1, "days": n, "size": 1500, "draws": draws,
+                            "middle": 136})
 
     # Python's own generator, as the seminar's sample.py does it
     random.seed(7)
@@ -838,7 +875,13 @@ def main():
                                         "1921-2009; null when fewer than 4 days are measured. Vilnius, "
                                         "NOAA NCEI GHCN-Daily LH000026730.",
                                "years": [1921, 2009], "weeks": 52, "min": rnd(cells[0][0], 1),
-                               "max": rnd(cells[-1][0], 1), "cells": grid})
+                               "max": rnd(cells[-1][0], 1), "cells": grid,
+                               # PaletteHeatmap: 256 colours of each palette (Matplotlib's viridis, jet, RdBu_r,
+                               # gray) as one hex string; the sequential range holds every cell on whole
+                               # steps of 5 degC, the diverging one is the same distance either side of 0
+                               "seq": [-20, 35], "div": [-35, 35],
+                               "palettes": {k: palette_hex(v) for k, v in PALETTES.items()}})
+    assert -20 <= cells[0][0] and cells[-1][0] <= 35
 
     # --- monthly histograms, two years of days, precipitation ------------------
     mh = {}
@@ -1076,6 +1119,10 @@ def gallery():
                  "(https://vincentarelbundock.github.io/Rdatasets/csv/gapminder/gapminder.csv). Written by "
                  "figures/src/data2027/p7_07_data_visualisation.py.",
         "years": years, "continents": conts, "name": countries,
+        # names too long for a label on the chart
+        "short": {"Korea, Rep.": "South Korea", "Korea, Dem. Rep.": "North Korea", "Congo, Dem. Rep.": "DR Congo",
+                  "Congo, Rep.": "Congo", "Yemen, Rep.": "Yemen", "Hong Kong, China": "Hong Kong",
+                  "Slovak Republic": "Slovakia"},
         "continent": [cont[c] for c in countries],
         "life": [[float(by[c][y]["lifeExp"]) for y in years] for c in countries],
         "pop": [[int(by[c][y]["pop"]) for y in years] for c in countries],
@@ -1088,8 +1135,12 @@ def gallery():
         "R volcano: grid size, lowest and highest height", brief=[87, 61, 94, 195])
     dump("p07_volcano.json", {"about": "Maunga Whau (Mt Eden), heights in m on a 10 m grid, 87 rows (east to west "
                                        "grid lines) x 61 columns (south to north). R datasets::volcano, digitized "
-                                       "from a topographic map by Ross Ihaka; CSV from Rdatasets.",
-                              "rows": len(z), "cols": len(z[0]), "z": z})
+                                       "from a topographic map by Ross Ihaka; CSV from Rdatasets. z[i][j]: "
+                                       "row i runs south to north, column j east to west (R's demo(persp)); "
+                                       "contours: the lines of equal height every 10 m (contourpy, the contouring "
+                                       "code of Matplotlib), x along the rows and y along the columns, in m.",
+                              "rows": len(z), "cols": len(z[0]), "z": z, "spacing": 10,
+                              "contours": volcano_contours(z, 10)})
 
     an = list(csv.DictReader(io.StringIO(fetch("anscombe").decode("utf-8"))))
     stats = []

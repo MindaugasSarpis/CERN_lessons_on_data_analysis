@@ -142,7 +142,7 @@ Numbers of the 42 439 unflagged daily maxima (all checked):
   and December measured. 2022: no value from 30 August to 4 October (36
   days); 29 August 28.1 °C, 5 October 14.2 °C;
 - July means of the daily maximum, the five complete Julys 2005–2009:
-  24.9, 27.1, 21.6, 22.8, 23.2 °C (27.08 °C = 300.2 K, 21.61 °C = 294.8 K,
+  24.9, 27.1, 21.6, 22.7, 23.2 °C (27.08 °C = 300.2 K, 21.61 °C = 294.8 K,
   ratio 1.02);
 - monthly means, January to December: −2.8, −1.6, 3.2, 11.0, 17.9, 21.2,
   22.9, 22.0, 17.1, 10.2, 3.4, −0.7 °C (days 3560, 3346, 3701, 3601, 3720,
@@ -950,7 +950,7 @@ Note: **Say:** what is compared decides the chart.
 **44. July Means 2005–2009 as Bars from 0 °C and as **Dots**** · `class:
 fill`, `grid-2`, "Before:" and "After:" on a click · NEW · (~1.5 min)
 Figures `viz_maxima_july_bars` (the July means of the daily maximum,
-2005–2009, as bars from 0 °C: 24.9, 27.1, 21.6, 22.8, 23.2) and
+2005–2009, as bars from 0 °C: 24.9, 27.1, 21.6, 22.7, 23.2) and
 `viz_maxima_july_dots` (the same as dots on an axis from 20 to 28 °C).
 Caption: "27.1 ÷ 21.6 = 1.25 · in kelvin (°C + 273.15): 300.2 ÷ 294.8 =
 1.02". Note: **Say:** the first row of the table: an amount as bars from
@@ -1198,6 +1198,17 @@ slide.
   step 2; ask one person who said "four times" what they looked at; then
   drag.
 
+- **As built (22 December 2026):** `<AxisStartBars src="p07_warm_days"
+  :start="88" :max="88" :top="100" :stage="$clicks + 1" …>` on a slide of
+  `class: "fill room"`. The labels and values come from
+  `p07_warm_days.json` (2005–2009: 96, 97, 96, 90, 93), no longer from the
+  slide. The two bars compared are the longest and the shortest (prop
+  `compare` names two others). From step 2 the readout gives "bars, 2006
+  ÷ 2008" (4.5 times at 88, 1.08 at 0) and "values, 2006 ÷ 2008" (1.08
+  times); the cut baseline and the handle take the warning colour from
+  step 2 while the axis starts above 0. The foot line changes with the
+  step.
+
 ### 3.2 NEW `TallyByKey`, `mode="bins"` (slide 8; shared with P6; priority 1)
 
 - **Draws:** left, the rows of July 2025 (date and value, an empty value
@@ -1235,6 +1246,15 @@ slide.
   days", because slide 12 comes before the error bar). Numbers: 0.5 °C:
   97 bins with days, 38 ± 6.2 at 0.5–1.0; 1 °C: 52, 69 ± 8.3 at 1–2; 5 °C:
   11, 288 ± 17.0 at 0–5; 10 °C: 6, 480 ± 21.9, 441 ± 21.0, 334.
+
+- **As built (22 December 2026):** buttons "10, 5, 2, 1, 0.5, 0.1, 0.05"
+  under "bin width, °C"; "counts" / "density"; "all days" / "a sample of
+  1500"; "−30 to 40 °C" / "0 to 2 °C"; "reset". A tap on a bar reads that
+  bin; without a tap the readout follows the fullest bin. Readout: bins,
+  bins with days (and how many are empty), the bin, the days in it (with
+  the sample: ± the root), with "density" its density. Bins of 0.1 °C
+  and narrower are centred on the tenths. Up to 14 bins carry their
+  count. The mean of the days shown is a dashed line.
 
 ### 3.4 NEW `CountAgain` (slide 21; priority 1; rewritten 22 December 2026)
 
@@ -1274,12 +1294,37 @@ slide.
   1500. The draws are recorded, not made in the browser, so the notes can
   quote them.
 
+- **As built (22 December 2026), where it differs from the above:** the
+  strip of dots stands at the right of the histogram and shares its axis
+  of days (0 to 110, the largest count, 92, plus its root), so a dot is at
+  the height of its bar; the chosen bin is filled in the text colour and
+  the expected counts are the line in the first series colour, as on the
+  static slides 19–22; the middle 136 are bracketed in the second series
+  colour and the other 64 dots are dimmed. The readout has one line per
+  quantity ("draw", "days at 1–2 °C", "expected", "so far", "middle 136",
+  "half of it"; with bars "root of 71.3", "bars that reach 71.3").
+  `p07_draws.json` also carries `days` and `middle` (136).
+
 ### 3.5 `BubbleChart` (slide 38; existing, changed)
 
 Palette to the tokens `--c1` … `--c6`; a new switch with the two buttons
 "linear" and "log" for the income axis (prop `scale`, default "log"; linear from 0 to 50 000
 US$); kit chrome. Data and the other props as in 2026
 (`l07_gapminder.json` copied to `p07_gapminder.json`).
+
+**As built (22 December 2026):** `<BubbleChart scale="log"
+src="p07_gapminder" …>`. A slider over the twelve years of the file
+(1952 to 2007), "play" (1.8 s a step, about 20 s in all; the window that
+pressed it keeps the clock), "linear" / "log", "reset". Only years of the
+file are shown; between two of them the bubbles glide. The log axis runs
+from 200 to 150 000 US$ (the file: 241 to 113 523); on the linear axis the
+readout counts the countries beyond 50 000 US$ (Kuwait until 1977). Five
+countries are named (prop `labels`), each where its name is clear of the
+others. A tap
+on a bubble names it, draws its path and reads life expectancy, income and
+population; a tap on a continent's name dims the others. Continents in
+the series colours 1, 3, 2, 6, 4. `p07_gapminder.json` also carries
+`short` (seven shorter country names).
 
 ### 3.6 `PaletteHeatmap` (slide 40; existing, changed)
 
@@ -1294,9 +1339,30 @@ US$); kit chrome. Data and the other props as in 2026
   February 1929, −16.4; warmest 30 July–5 August 1963, 32.0 °C; then the
   same week of 1994, 31.8.
 
+- **As built (22 December 2026):** buttons "rainbow", "viridis",
+  "diverging", "greys"; "coldest", "warmest" (they pick the week); a tap
+  or a drag on the grid picks any week; "reset". Readout: the palette, its
+  range (−20 to 35 °C; diverging −35 to 35 °C), "4582 of 4628" weeks with a
+  value, the week picked and its mean. The 256 colours of each palette
+  and the two ranges are in `p07_weekgrid.json` (`palettes`, `seq`,
+  `div`); a colour bar with the range stands at the right.
+
 ### 3.7 `TurningSurface` (slide 42)
 
 As it is, with the kit's chrome.
+
+**As built (22 December 2026):** `<TurningSurface src="p07_volcano" …>` on
+the kit's `DemoScene3D`. Buttons "surface", "map", "turn", "reset". The
+map is the same surface from straight above with the lines of equal
+height every 10 m (100 to 190 m, heavier at 100 and 150 m) lying on it;
+the lines are in `p07_volcano.json` (`contours`, computed by the data
+script with contourpy). South to north runs to the right, east to west
+upwards, as R draws the data; the axes are named "north (m)" and "west
+(m)". In the map the scene's frame is lower (1.95 times as wide as it is
+high), so that the name of the upright axis has room left of the map. The
+height is drawn at twice its true scale. The readout: 87 × 61 heights,
+lowest 94 m, highest 195 m; in the map also "a line every 10 m" and
+"lines 100 to 190 m".
 
 ### 3.8 For the Curious or the seminar
 
@@ -1314,6 +1380,21 @@ As it is, with the kit's chrome.
   (−31.7 to 19.6 °C), z the precipitation (0 on 655 days, at most
   33.2 mm), the colour the month. Three positions and a colour: four
   columns of each day.
+
+**As built (22 December 2026).** `MonthHistograms`: a slider of the month,
+"play" (1.2 s a month, January to December), "reset"; the month's
+histogram over the outline of all days ÷ 12; readout: the month, its mean,
+its days, its fullest bin (January 0 to 1 °C with 392 days, July 21 to
+22 °C with 352). `TurningScatter` on `DemoScene3D`: views "above"
+(maximum against minimum), "front" (maximum against precipitation),
+"side" (in a flat view the axis seen end-on is not drawn); "months" keeps
+one season in colour (Dec–Feb 291, Mar–May
+329, Jun–Aug 287, Sep–Nov 329 days); "turn", "reset"; a key of the twelve
+month colours; the axis labels come from `labels` in the data file.
+The readout: the days shown, the ranges of maximum and minimum, the
+largest precipitation and the days with 0 mm (655 of 1236; by season 124,
+176, 169, 186). The slide's title is now "Four Columns of 1236 Days as a
+Turning Scatter" and its caption one line, so that the demo has room.
 
 ### 3.9 Static figures (all vector, no title inside a plot)
 
