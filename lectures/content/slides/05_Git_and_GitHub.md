@@ -890,7 +890,9 @@ hideInToc: true
 
 # Check `data/raw`, Restore What Was Not **Asked**
 
-<MachineCheck part="check" check="git status --short -- data/raw prints nothing; every other changed file was asked for.">
+<MachineCheck part="check"
+  verify="git status --short -- data/raw prints nothing; one script changed unasked, in session 3"
+  validate="what “clean” was to mean: two sessions wrote a copy in another format, one asked">
 
 | Check | Expected | Session 1 | Session 2 | Session 3 |
 |--|--|--|--|--|

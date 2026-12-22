@@ -77,7 +77,6 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | clock | The pulse that sets a CPU's pace: 3 GHz is 3 billion ticks a second. | [Week 2, slide 36](lectures/lecture_2.md) |
 | clone | A copy of a remote repository with every commit. | [Week 5, slide 35](lectures/lecture_5.md) |
 | closure test | Running the analysis on a sample with a known answer and getting that answer back. | [Week 10, slide 51](lectures/lecture_10.md) |
-| code point | The number a character has in Unicode, written U+0160 for Š. | [Week 1, slide 19](lectures/lecture_1.md) |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | Lecture 7 (2026), slide 54 |
 | column | What one field of every row records, with its name and its unit. | [Week 1, slide 26](lectures/lecture_1.md) |
 | command | A typed line: the program's name, then its options and arguments. | [Week 3, slide 12](lectures/lecture_3.md) |
@@ -250,7 +249,6 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | LF, CRLF | Line breaks: `0A` (LF) on macOS and Linux, `0D 0A` (CRLF) on Windows. | Lecture 3 (2026), slide 42 |
 | LHC | The Large Hadron Collider: CERN's 27 km ring, 100 m underground, where protons collide. | Lecture 1 (2026), slide 56 |
 | library | Modules someone else wrote and tested, such as `statistics` and `math`, used with `import`. | Lecture 5 (2026), slide 42 |
-| licence | What may be done with a file, by whom, on what conditions. | [Week 1, slide 48](lectures/lecture_1.md) |
 | lie factor | The change the eye sees divided by the change in the numbers. | [Week 6, slide 57](lectures/lecture_6.md); also Lecture 7 (2026), slide 26 |
 | list | Values in order, in square brackets; each has a position, counted from 0. | [Week 4, slide 13](lectures/lecture_4.md); also [Week 12, slide 8](lectures/lecture_12.md), Lecture 5 (2026), slide 13 |
 | LLM | A large language model: a program that predicts the next piece of text, learned from a very large text. | [Week 1, slide 39](lectures/lecture_1.md) |
@@ -492,10 +490,12 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 
 | Term | Meaning | First on |
 | --- | --- | --- |
+| validation | A check of a specification against the question: the rows, the definition, the reference and the model suit this use. | [Week 1, slide 44](lectures/lecture_1.md) |
 | value | One piece of data in a program: 315.71, "Vilnius", True. | [Week 4, slide 12](lectures/lecture_4.md) |
 | variable | What one field of every row records, with its name and its unit. | [Week 1, slide 37](lectures/lecture_1.md); also Lecture 5 (2026), slide 7 |
 | variance | The squared deviations added and divided by N − 1. | [Week 7, slide 21](lectures/lecture_7.md); also Lecture 8 (2026), slide 19 |
 | vector | A picture stored as shapes (`.svg`, `.pdf`), sharp at any size; a raster (`.png`) stores pixels. | Lecture 7 (2026), slide 88 |
+| verification | A check of a result against its specification: the steps were done as written. | [Week 1, slide 44](lectures/lecture_1.md) |
 | version control | Keeping every state a project went through, with who changed what, when and why. | Lecture 6 (2026), slide 2 |
 | visual channel | Position, colour, shape or size showing one variable; position is read most exactly. | Lecture 7 (2026), slide 8 |
 

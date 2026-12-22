@@ -72,7 +72,7 @@ section 6.1; the components are those of the kit contract,
 | 7 | Demo | `class: demo`; a title naming what is shown; at most one `note-text` caption; the component with `fig-fill`; the note gives `**Do:**` (the presses and the numbers they give), `**Say:**`, `(~N min)`. At least 3 a deck; no upper limit as long as the lecture fits its time (owner, 22 Dec 2026): `timing-report.mjs --check` fails a 2027 deck over its band |
 | 8 | With the room | `class: room`: a three-step diagram with the expected number; the props in the lecture page's "For the lecturer" block; at least 1 a deck, 5 min |
 | 9 | Live | `class: live`: the lecturer types in a terminal; at most 3 a deck |
-| 10 | Machine check | `<MachineCheck>`: "By hand" and "The machine" (what was asked, the tool, the date, whether code ran), then `<MachineCheck part="check">` with the check in one line; right after the part whose number it checks, between minutes 50 and 80, never in the last part |
+| 10 | Machine check | `<MachineCheck>`: "By hand" and "The machine" (what was asked, the tool, the date, whether code ran), then `<MachineCheck part="check">` with two lines, `verify` (the result against its specification) and `validate` (the specification against the question); right after the part whose number it checks, between minutes 50 and 80, never in the last part |
 | 11 | CERN link | one slide, `class: cern`, the address in `note-text`; where possible the lecture's second example or its data set |
 | 12 | Answer | one slide: the opening number with what the lecture added; ends on the object the next deck opens with, without saying so |
 | 13 | Recap | one table `\| Part \| You can now \|`; its rows are the section keywords, in order |
@@ -249,7 +249,7 @@ showcase, a problem in pairs, show and discuss) is in
 | Timing band | `pnpm timing:check` | 2026 |
 | Words per slide | `node scripts/slide-words.mjs <slug> --max 25` | Dec 2026 |
 | Titles, emoji, card classes, layouts, inline styles, minus signs, %, thousands, deck order | `node scripts/check-style.mjs` (tests: `node scripts/check-style.test.mjs`) | Dec 2026: reports on every deck, fails a deck marked `"style": 2027` in `decks.json` |
-| The 2027 rules: `card-glass`; words naming another lecture; retired, early or unknown symbols (`notation.json`); a `$$` without `FormulaSteps`; demos (≥ 3), with the room (≥ 1), live (≤ 3), clips (≤ 3, each with `credit`); Recap rows = section keywords; a `DataCard` in the first four slides; 4–6 Quick checks; no machine check in the last part | `node scripts/check-style.mjs` | Dec 2026, decks with `"style": 2027` |
+| The 2027 rules: `card-glass`; words naming another lecture; retired, early or unknown symbols (`notation.json`); a `$$` without `FormulaSteps`; demos (≥ 3), with the room (≥ 1), live (≤ 3), clips (≤ 3, each with `credit`); Recap rows = section keywords; a `DataCard` in the first four slides; 4–6 Quick checks; no machine check in the last part, both lines on its check slide | `node scripts/check-style.mjs` | Dec 2026, decks with `"style": 2027` |
 | Titles by reading | the skill `writing-lecture-slides` | Oct 2026 |
 
 ## 10. Mathematics

@@ -54,7 +54,9 @@
  *   data-card        no <DataCard> among the first four slides               [2]
  *   quick-check      fewer than 4 or more than 6 <QuickCheck> on the main path [2]
  *   machine-check    a <MachineCheck> at or after the last section of the
- *                    main path (warn: none at all)                           [2]
+ *                    main path (warn: none at all); a
+ *                    <MachineCheck part="check"> without both lines, `verify`
+ *                    and `validate`                                          [2]
  *
  * A finding is `fail` or `warn`; a 2027 deck fails on a `fail` only.
  * Tests: node scripts/check-style.test.mjs
@@ -273,6 +275,13 @@ export function checkDeck(slides, opts = {}) {
   const lastSection = sections.length ? sections[sections.length - 1].n : 0;
   if (!machine.length) add(0, 'machine-check', 'no <MachineCheck>', 'warn');
   for (const { n } of machine) if (lastSection && n >= lastSection && n < mainEnd) add(n, 'machine-check', `a machine check in the last part (its section is slide ${lastSection})`);
+  for (const { s, n } of machine) {
+    for (const m of s.content.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<MachineCheck\b(?:"[^"]*"|[^">])*>/g)) {
+      if (!/\spart="check"/.test(m[0])) continue;
+      const missing = ['verify', 'validate'].filter((k) => !new RegExp(`\\s${k}="[^"]*\\S[^"]*"`).test(m[0]));
+      if (missing.length) add(n, 'machine-check', `<MachineCheck part="check"> without ${missing.join(' and ')}`);
+    }
+  }
   const budget = notation?.budget?.[`P${week}`];
   if (budget != null && newOnMain.size > budget)
     add(0, 'symbol-budget', `${newOnMain.size} new symbols on the main path (${[...newOnMain].join(', ')}), budget ${budget}`, 'warn');

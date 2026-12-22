@@ -1062,23 +1062,27 @@ hideInToc: true
 
 # The Checks of the Machine's **Number**
 
-<MachineCheck part="check" check="Each check needs the file's rule, not code: a range, a count, a flag at its place.">
+<MachineCheck part="check"
+  verify="the days used; the quality flag, second place"
+  validate="15–35 °C for July; 26 days for a month of 31">
 
-| Check | By hand | The machine |
-|--|--|--|
-| plausible range, 15–35 °C | 24.7 °C | 24.7 °C, three of three |
-| days used | 26 of 31 | 26 of 31, three |
-| quality flags | 0 of 26 | two unchecked, one misread |
-| as a specification | 24.7 °C | 24.72 °C, three of three |
+| Kind | Check | By hand | The machine |
+|--|--|--|--|
+| verification | days used | 26 of 31 | 26 of 31, three |
+| verification | quality flag, second place | 0 of 26 | 2 unchecked, 1 read the first place |
+| validation | July afternoon, 15–35 °C | 24.7 °C | 24.7 °C, three of three |
+| validation | 26 days for a month of 31 | 5 blank | 5 blank, named and left out, three |
+| | as a specification | 24.7 °C | 24.72 °C, three of three |
 
 </MachineCheck>
 
 <div class="note-text mt-sm">A machine check: the number by hand, the machine's number, and the check that tells them apart.</div>
 
 <!--
-**Say:** three checks that take a minute and need no code: a plausible range for a July afternoon in Vilnius, a count of days, a flag. Here the tool was right, and the checks are how we know; one chat read the quality flag from the first place, which is empty for every maximum of this file, so its error did not show in the number.
+**Say:** two kinds of check. Verification sets the result against its specification: were the steps done as written? The days were counted, 26; the flag has its place, the second. Validation sets the specification against the question: is 24.7 °C possible for July afternoons in Vilnius, and is the mean of 26 measured days the mean maximum of the month? The fourth row is open: nobody has said how far five blank days can move it.
+**Say:** here the tool was right, and the checks are how we know. One chat read the quality flag from the first place, which is empty for every maximum of this file: a step done wrong that the number did not show.
 **Say:** asked as a specification, all three reported 26 days used, 5 left out, 0 flagged, the flag read at the second place.
-(~3 min)
+(~4 min)
 -->
 
 ---
@@ -1328,6 +1332,7 @@ hideInToc: true
 
 <!--
 **Say:** the board's answers from the first minutes go into the third card. With the third card another person gets 24.7 again; with the second they know how far to trust it.
+**Say:** the second card closes the validation left open at the machine check: 26 measured days stand for the month to within 23.5 to 25.3 °C, if no blank day lay outside the month's own range.
 (~2.5 min)
 -->
 
@@ -1388,7 +1393,7 @@ hideInToc: true
 | Part | You can now |
 |--|--|
 | Bits | read a byte; count 2<sup>k</sup> patterns; read bytes as text |
-| Rule | find unit, mark, flags; take a mean, a share; check a machine's number |
+| Rule | find unit, mark, flags; take a mean, a share; verify and validate a machine's number |
 | Result | read a record; name a licence; say what goes with a number |
 
 </div>

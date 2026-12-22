@@ -294,6 +294,12 @@ lies beyond them.
 
 ### The machine check (slides 32–33)
 
+By kind ([Course map of the checks](../checks.md)): verification, the
+count behind the mean (342); validation, what the 2 `NA` are taken to be.
+The five checks of slide 10 set a table against rules written before
+the count, which is verification, although one of them is named Validity
+and such checks are often called data validation.
+
 Run on 21 December 2026: a chat assistant that runs Python, with
 `penguins.csv` attached, in three new chats. The question as a student
 types it:

@@ -206,6 +206,11 @@ the opening figure. 20.86 ÷ 20 = 1.04 ppm per year for the 20 years from
 
 ### The machine check (slides 36–38)
 
+By kind ([Course map of the checks](../checks.md)): verification, the 825
+rows and one year by hand (315.98 ppm); validation, what a decade is (120
+months, not 22 or 83) and what a rise is (the difference of two yearly
+means, 8.64 ppm, or a line fitted inside ten years, 8.1 ppm).
+
 The question as a student types it: "Python for the rise of CO2 per
 decade", with `co2_mm_mlo.csv` attached. Run on 21 December 2026 in three
 new chats of an assistant that runs Python. All three ran code and read

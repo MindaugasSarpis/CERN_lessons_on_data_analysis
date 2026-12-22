@@ -159,6 +159,17 @@
    "week": 1
   },
   {
+   "term": "verification",
+   "meaning": "A check of a result against its specification: the steps were done as written.",
+   "week": 1
+  },
+  {
+   "term": "validation",
+   "meaning": "A check of a specification against the question: the rows, the definition, the reference and the model suit this use.",
+   "week": 1,
+   "note": "Not the validation set of machine learning, and not the check named Validity in the week on describing data."
+  },
+  {
    "term": "transistor",
    "meaning": "A switch with no moving parts, turned on and off by a voltage.",
    "week": 2

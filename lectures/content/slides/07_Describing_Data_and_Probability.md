@@ -682,7 +682,9 @@ hideInToc: true
 
 # The Mean Bill Length for Each Treatment of **NA**
 
-<MachineCheck part="check" check="Ask how many values went into the mean: 342, 344 or 333.">
+<MachineCheck part="check"
+  verify="342 values behind the mean of 43.92 mm"
+  validate="what the 2 NA are taken to be: left out, set to 0, or their whole rows dropped">
 
 | The 2 `NA` are | Values in the mean | Mean |
 |--|--|--|

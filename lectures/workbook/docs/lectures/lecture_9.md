@@ -166,6 +166,11 @@ is used today as Minuit2 in ROOT and as iminuit from Python. SciPy's
 
 ### The machine check (slides 37–38)
 
+By kind ([Course map of the checks](../checks.md)): verification, the
+machine's years fitted again by hand (+0.054) and the fit tried on a known
+answer (1.49902 ± 0.00060 for 1.5, slides 56–60); validation, the start
+year, what the ± is, and whether a straight line suits 134 years.
+
 The question as a student types it: "Is Vilnius getting warmer? Fit the
 yearly means.", with `LH000026730.csv` attached. Run on 21 December 2026 in
 three new chats of an assistant that runs Python. All three answered "yes"

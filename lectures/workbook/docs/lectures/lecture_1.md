@@ -303,6 +303,25 @@ written into it: the unit, the mark, the place of the quality flag, what
 to leave out and what to report. A machine check sets the number by hand
 beside the machine's number and adds the check that tells them apart.
 
+The checks are of two kinds, named as engineering and computational
+science name them. **Verification** sets a result against its
+specification: were the steps done as written? On slide 44: the days used
+(26 of 31) and the quality flag read at its place (the second).
+**Validation** sets the specification against the question: do these
+rows, this definition and this reference answer what was asked about the
+world? On slide 44: a plausible range for a July afternoon in Vilnius (15
+to 35 °C), and 26 measured days standing for a month of 31, which slides
+51–53 turn into 23.5 to 25.3 °C. ISO 9000:2015 words the pair as
+confirmation "that specified requirements have been fulfilled" and "that
+the requirements for a specific intended use or application have been
+fulfilled" (quoted from NIST's glossary,
+<https://csrc.nist.gov/glossary/term/verification>); P. J. Roache as
+"solving the equations right" and "solving the right equations" (AIAA
+Journal 36, 1998, 696–702, <https://doi.org/10.2514/2.457>). The chat
+that read the flag at the first place failed a verification that its
+number did not show. Every lecture's check by kind:
+[Course map of the checks](../checks.md).
+
 ### The machine check (slides 43–44)
 
 Run on 21 December 2026: a chat assistant that runs Python, the file

@@ -791,7 +791,9 @@ class: fill
 
 # The Sum of PT Timed Four Ways on One **Machine**
 
-<MachineCheck part="check" check="One process and four, both timed on one machine, the smallest of five; the two sums compared.">
+<MachineCheck part="check"
+  verify="one process and four, timed on one machine, the smallest of five; the two sums compared"
+  validate="whether the sum is the slow part: reading the file takes 93–95% of the run">
 
 <img class="fig fig-fill" src="/figures/viz_p13_three_ways.svg">
 

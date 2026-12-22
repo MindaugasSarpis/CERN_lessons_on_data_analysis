@@ -291,6 +291,11 @@ programming language.
 
 ### The machine check (slides 31, 45 and 46)
 
+By kind ([Course map of the checks](../checks.md)): verification, the
+tally's 663 rows, its counts added to 1 891 715 and `grep -c` giving
+14 926 again, and the sentence "every line has a time", false in two of
+five answers; validation, which hour was meant and on which clock.
+
 Run on 21 December 2026: a chat assistant that runs Python, the packed
 log `NASA_access_log_Jul95.gz` (20 676 672 bytes) attached, in six new
 chats: five with the question as a student types it, one with the

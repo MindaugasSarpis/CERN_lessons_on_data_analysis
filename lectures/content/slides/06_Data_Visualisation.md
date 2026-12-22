@@ -701,14 +701,16 @@ hideInToc: true
 
 # Three Checks on the Machine's **Histograms**
 
-<MachineCheck part="check" check="The range printed, the flag column read, the bin width set against the file's step.">
+<MachineCheck part="check"
+  verify="the range of the values kept, −27.0 to 35.4 °C; how many were kept"
+  validate="which rows: the 280 flagged values; which bin: 1 °C for a file in steps of 0.1 °C">
 
 | Check | By hand | Chat 1 | Chat 2 | Chat 3 |
 |--|--|--|--|--|
 | Range of the values kept | −27.0 to 35.4 °C | the same | the same | the same |
+| Values kept | 42 439 | 42 717 | 42 439 | 42 661 |
 | The flag column: 280 letters | 280 left out | 2 left out | 280 left out | not read: 47 left out by its own rules, and 11 unflagged |
 | Bin width, the file's step 0.1 °C | 1 °C | 2 °C | 1 °C | 1 °C |
-| Values kept | 42 439 | 42 717 | 42 439 | 42 661 |
 
 </MachineCheck>
 

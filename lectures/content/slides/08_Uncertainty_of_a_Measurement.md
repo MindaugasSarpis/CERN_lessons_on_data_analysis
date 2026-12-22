@@ -1162,7 +1162,9 @@ hideInToc: true
 
 # The Machine's ± Checked on the Five **Blocks**
 
-<MachineCheck part="check" check="The arithmetic agrees. Check what the blocks are, and that the reference is on the file's scale: in air, not in vacuum.">
+<MachineCheck part="check"
+  verify="299 852.4 ± 7.9 km/s again by hand"
+  validate="the runs as independent: 34.4 against 17.7; what a block is; the reference, in air">
 
 | | By hand | The machine, three chats |
 |--|--|--|

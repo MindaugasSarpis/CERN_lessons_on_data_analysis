@@ -287,6 +287,12 @@ one station each. One scan of the file per code would take 218 × 133 041 =
 
 ### The machine check (slides 33–34)
 
+By kind ([Course map of the checks](../checks.md)): verification, three
+methods with one count (1403) and the comparisons of the scan and of the
+halving loop counted; a fourth, the halving loop on an unsorted file,
+misses 11 without an error. Validation, whether lines or different ids are
+counted (1403 or 1397).
+
 Run on 21 December 2026: a chat assistant that runs Python, with the 2000
 ids (`ids2000.txt`, one per line) and the station list attached, in three
 new chats. The question as a student types it:
