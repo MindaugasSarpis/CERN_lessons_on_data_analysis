@@ -3,7 +3,7 @@
 #
 # **Ferdinand Frey**, semester project, autumn 2026. Code and data: [`Ferdinand_Frey/`]({{folder_url}}) at commit `{{commit}}`.
 #
-# Data: the snapshot in his folder, `daten/preise.csv`: 42 463 prices from 10 737 searches of 99 routes on 17 booking websites, 13 October – 1 November 2026, collected by his Selenium scripts from the sellers' public search pages (2nd class, one adult, no rail card), with ECB euro reference rates in `daten/kurse.csv`. The full, updated dataset is on Zenodo ([10.5281/zenodo.23669337](https://doi.org/10.5281/zenodo.23669337)) under CC BY 4.0. The scrapers themselves need Chrome and are not run here.
+# Data: the snapshot in his folder, `daten/preise.csv`: 181 030 prices from 36 365 searches of 304 routes on up to 24 booking websites, 13 October – 6 December 2026, collected by his Selenium scripts from the sellers' public search pages (2nd class, one adult, no rail card), with ECB euro reference rates in `daten/kurse.csv`. `preise.csv` (24 MB) is downloaded from his folder at the pinned commit when the notebook runs; the rest of his folder is copied here. The full, updated dataset is on Zenodo ([10.5281/zenodo.23669337](https://doi.org/10.5281/zenodo.23669337)) under CC BY 4.0. The scrapers themselves need Chrome and are not run here.
 #
 # The cells below run the four steps of his `rebuild.py`, in order: `skripte/auswertung.py` matches the same train across sellers, `kennzahlen.py` computes the key figures, `grafik_reddit.py` and `grafik_interrail.py` draw the two figures. The next cell sets two of his matching rules; change them, then **Run → Run All Cells**.
 
@@ -20,7 +20,12 @@ logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # his fig
 from IPython.display import Markdown, display
 from ff2026_helper import workdir, run, fresh_import, show
 
-root = workdir("Ferdinand_Frey")   # a fresh copy of his folder
+root = workdir("Ferdinand_Frey")   # a fresh copy of his folder (without preise.csv, which is over this site's size limit)
+from pyodide.http import pyfetch
+r = await pyfetch("{{raw_url}}/daten/preise.csv")   # the same file, from GitHub at the pinned commit
+assert r.ok, f"preise.csv could not be downloaded (HTTP {r.status})"
+(root / "daten" / "preise.csv").write_bytes(await r.bytes())
+print(f"daten/preise.csv: {(root / 'daten' / 'preise.csv').stat().st_size / 1e6:.1f} MB")
 fresh_import("pfade", "kurse")      # his shared modules, read again from this copy
 script = root / "skripte" / "auswertung.py"
 text = script.read_text(encoding="utf-8")

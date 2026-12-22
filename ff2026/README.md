@@ -18,8 +18,7 @@ interactively"; "deploy on githubpages with ff2026 slug").
 ## Rules (owner, 15 Dec 2026)
 
 - Only the pinned commit is read, and the build refuses a commit that is not on the
-  students' `main`: nothing from an unmerged pull request is published or runs. Open
-  pull requests are listed with their number and link (`run: pr`).
+  students' `main`: nothing from an unmerged pull request is published or runs.
 - Letizia Puddu's figure stays out (`figure: null`: LHCb Unofficial, non-public data)
   until the owner decides.
 - No course roster or faculty data. A name is written as the student writes it in their
@@ -44,9 +43,52 @@ flock /tmp/slidev-stage-shots.lock node scripts/run-ff2026-notebooks.mjs       #
 the deploy build passes `build-all.mjs --ff2026`. Running the notebooks needs the
 Pyodide CDN and the data hosts, so it is a local check, like `pnpm qa:runners`.
 
+## Final state (22 December 2026)
+
+The course finished on 22 December 2026. Home merged or closed every student pull request
+that day (owner: "Ff 2026 course is done. Merge the pull requests if they don't push too
+much in size. Finalize the dashboard."), and the page was pinned to the students' `main` at
+`d40b7fa`. The address `<site>/ff2026/` stays as it is (the 2027 plan keeps it). A folder
+without a project to show is listed by name with one neutral line (`run: listed`).
+
+The open items of 15 December, settled with the conservative choice (Home, 22 Dec 2026):
+
+- **Letizia Puddu's figure** stays withheld (`figure: null`): LHCb Unofficial, non-public data.
+- **Archigos (Adomas Ramanauskas)**: the data set states no licence (ksgleditsch.com asks only
+  for a citation), so it is no longer copied onto the site; his project is results only. The
+  site serves it over plain http, which a page on github.io cannot read, so the notebook
+  cannot fetch it from there either. The notebook was removed (`git log` has it).
+- **Figures**: Adomas Ramanauskas, none; Ignas Derzanauskas keeps the plot taken from his
+  committed notebook (`Scripts/A321_Analysis.ipynb#11`), his own simulator data.
+- **Jokubas Jurgaitis's Live now tab** stays in his dashboard (his code is not changed); the
+  note says it works only when the dashboard runs on a computer (stops.lt sends no CORS headers).
+- **Eglė Indičianskytė's route tool** is not hosted: results only for the tool; her analysis
+  notebook runs on the ten routes she exported.
+- **Povilas Slizius's User-Agent**: his Oura download script is not run on the page; nothing
+  on the page sends a User-Agent of his.
+- **A link to `/ff2026/`** from the course landing page or the workbook: not added.
+- **Ferdinand Frey's `daten/preise.csv`** (24 MB) is over the 20 MB limit for `lab/`; his
+  notebook downloads it from raw.githubusercontent.com at the pinned commit (CORS allowed).
+
+The projects merged on 22 December:
+
+- **Aidas Kriščiūnas, Jokubas Kristapavicius, Vejas Urbonas, Ausrine Zvirblyte**: results only.
+  Aidas's survey microdata are not in the repository; Jokubas's photographs are private and his
+  table is a pandas pickle, which the page does not open; Vejas's and Ausrine's pipelines run
+  native programs or scrape sites.
+- **Vejas Urbonas's globes and risk explorer** are not hosted: each embeds the record of every
+  incident from the Aviation Safety Network (© Flight Safety Foundation). His figure is an
+  aggregate rate chart.
+- **Ausrine Zvirblyte's `report.html`** is not hosted, and her figure is the tree of the NCBI
+  sequences, not an AlphaFold output; the licence line names the AlphaFold Server Output Terms
+  (non-commercial) for the structures and the pLDDT values quoted.
+- **Gytis Alcauskas**: his `website/` is hosted as committed (web); his Python pipeline takes
+  33 s natively in its third step, too slow to run in the browser.
+- **Gustavas Mikalauskas, Karolis Boguska** and three other folders without a project: listed.
+
 ## Updating to a newer commit (a pull request merged)
 
 1. `commit:` and `as_of:` in `projects.yml` → the new commit of the students' `main`.
-2. The merged project: move its entry from `run: pr` to a full entry (text from its
-   README on main), pick its figure and run mode; for `live`, write its notebook.
+2. A newly merged project: a full entry (text from its README on main), its figure and
+   run mode; for `live`, its notebook.
 3. Build, `check-ff2026.mjs`, `run-ff2026-notebooks.mjs`; all green before the push.
