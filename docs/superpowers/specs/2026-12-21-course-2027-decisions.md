@@ -79,3 +79,19 @@ change. Newest at the bottom.
   errors); the check slide shows that, against the reference on the file's
   scale. Seeded numbers in the notes are the data script's (seed 2027);
   the demos print their own and the notes follow them when built.
+- **P9's demos replay stored draws** (22 Dec 2026, replaces the last
+  sentence above): nothing is drawn at random in the browser. The week's
+  data script (`figures/src/data2027/p9_09_uncertainty_of_a_measurement.py`,
+  numpy `default_rng(2027)`) writes every simulated set into
+  `lectures/content/data2027/` (`p9_rutherford.json` `sim`,
+  `p9_michelson_draws.json`, `p9_normal_draws.json`), and the demos read
+  them, so the notes, the lecture page and the screen show the same
+  numbers at every showing and on both windows. The cost: the counts demo
+  offers four stored means (1, 3.87, 16, 100) as buttons, not a slider;
+  "simulate" shows two stored sets a mean, "shuffle" three stored orders,
+  and no demo has a "draw again". Slide 20's two changes are the
+  differences of the intervals as printed (−0.0189, +0.0194 s); the
+  static figure `viz_p09_propagate.svg`, not on a slide, keeps the
+  unrounded −0.0190 and +0.0193. The deck has 8 demo slides on the main
+  path; `scripts/check-style.mjs` warns above 6 for this week (its
+  `DEMO_MAX` was left as it is: the owner's call, through Home).

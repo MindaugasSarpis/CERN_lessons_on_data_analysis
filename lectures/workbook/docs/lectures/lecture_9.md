@@ -43,9 +43,9 @@ a Threshold to a Language Model (the ± of a share).
    the uncertainty of a sum as the long side of a triangle (demo);
    independent uncertainties add in squares; two runs added; the sum of N;
    s ÷ √N; the machine check; 1000 means drawn at random (demo); what ±
-   one standard error means; the distance from the reference in standard
-   errors; five blocks of twenty runs and the scatter of their means; the
-   machine's ± checked.
+   one standard error means (demo); the distance from the reference in
+   standard errors; five blocks of twenty runs, as measured and shuffled
+   (demo), and the scatter of their means; the machine's ± checked.
 5. **An Offset** (slides 45–54): the difference of two measured numbers in
    uncertainties; the share of cases beyond |z|; statistical and
    systematic uncertainty; the ± and the offset as runs are added (demo);
@@ -159,6 +159,9 @@ average over many sets is the expected number of intervals with each
 count; Poisson's expression (For the Curious) gives the same numbers
 without simulating. Over 100 000 simulated sets the bar at 4 averages
 508.4; between sets it scatters by 20 (√(508.4 × (1 − 508.4 ÷ 2608))).
+The two sets the demo shows have 537 and 512 intervals at 4 particles,
+beside the 532 of the table, and s = 1.92 and 1.93. With a mean of 100 a
+set has s = 10.05, with 16 it has 4.01, with 1 it has 1.00.
 
 Why the root stands in for the scatter (slide 15): a single count is the
 only estimate of its own mean, and a count scatters by the root of its
@@ -171,10 +174,13 @@ the share n ÷ N carries √n ÷ N. The full rule has a further factor
 √(1 − share), which matters only for a large share. A rate (slide 19):
 10 097 ± 100 particles in 19 560 s, the time taken as exact: 0.5162 ±
 0.0051 per s, 1.0% either way. The mean interval between particles is
-1 ÷ rate (slide 20): moving the rate by its ± moves the interval by −0.0190
-and +0.0193 s (computed from the four-digit rate shown), 1.937 ± 0.019 s.
-With a ± ten times larger the two changes differ (−0.171, +0.208 s): the
-curve bends, and one ± no longer describes the result.
+1 ÷ rate (slide 20): moving the rate by its ± moves the interval from
+1.9372 s to 1.9183 and to 1.9566 s, by −0.0189 and +0.0194 s (the
+differences of the intervals as the demo prints them, to four decimals),
+1.937 ± 0.019 s. With a ± of 0.05 per s, ten times larger, the two changes
+differ (−0.171, +0.208 s): the curve bends, and one ± no longer describes
+the result. At a rate of 0.2 per s the same ± of 0.0051 moves the interval
+by −0.124 and +0.131 s: the curve is steeper there.
 
 ### The Gaussian (slides 21–29)
 
@@ -198,16 +204,26 @@ typical sum of 5, not 7. In general (first + second)² = first² + second² +
 depend on each other: independent uncertainties add in squares. Two runs
 added scatter by 79.0 × √2 = 111.7 km/s; N runs added by s √N; the mean,
 the sum divided by N, by s √N ÷ N = s ÷ √N: 7.9 km/s for 100 runs. That is
-the standard error of the mean: an interval of ± one standard error holds
-the long-run mean in about two repetitions of three. In the figure of
-slide 39, 40 of the 50 intervals hold it, more than the 34 expected; of
-2000, 68.4%.
+the standard error of the mean. Drawn at random from the 100 runs, 1000
+means of N = 1, 4, 16 and 100 scatter by 80.6, 38.9, 19.1 and 7.90 km/s,
+beside s ÷ √N = 79.0, 39.5, 19.8 and 7.90 (slide 38). An interval of ± one
+standard error holds the long-run mean in about two repetitions of three.
+In the demo of slide 39, 40 of the first 50 intervals hold it, more than
+the 34 expected, and 35 of the next 50; the 40 sets of 50 hold it between
+27 and 42 times, and all 2000 intervals 1368 times, 68.4%. With ± two
+standard errors 1923 of the 2000 hold it, 96.2% beside the Gaussian's
+95.4%: these 2000 means scatter by 17.2 km/s, a little less than the 17.7
+used for the ±.
 
 The z of the mean against the reference is 117.9 ÷ 7.9 = +14.9: far
 beyond anything scatter gives. The five blocks of 20 runs answer part of
 it: their means, 909.0, 856.0, 845.0, 820.5 and 831.5, scatter by
 34.4 km/s, twice the 17.7 expected for 20 independent runs; the 81 means of
-any 20 neighbouring runs scatter by 32.4. Runs close in time share
+any 20 neighbouring runs scatter by 32.4. The same 100 values in a
+shuffled order give block means that scatter by 18.1, 13.2 and 9.4 km/s
+(the three orders of slide 42's demo); over 1000 shuffled orders the
+scatter is typically 17.4 km/s, and one order of the 1000 reaches 34.4.
+Runs close in time share
 something (the setting of the apparatus, the air, the observer's eye), so
 the 100 runs are not 100 independent values. Taking the five block means
 as five values gives ± 15.4 km/s, and z = 7.7.
@@ -385,9 +401,16 @@ the same decimal place, its unit and how the ± was found: 299 852.4 ±
     the tally.
 
     **Skip list, in this order:** on slide 20 the two nudge buttons only,
-    no widening of σ and no move of the rate (−1 min); slide 23 (−1.5;
+    no widening of σ and no move of the rate (−1 min); on slide 42 one
+    shuffle, not two (−0.5); on slide 39 no "± 2" (−0.5); slide 23 (−1.5;
     slide 24's figure shows the points); slide 40 (−1). The CERN slide and
     the machine check stay.
+
+    **The demos replay stored draws** (made once by the week's data
+    script, seed 2027): the numbers in the notes are the numbers on the
+    screen, at every showing. The means of the counts demo are the four
+    stored ones (1, 3.87, 16, 100), and the block demo has three shuffled
+    orders.
 
     **A Business School block** takes Counts up to slide 18 (a share and
     its ±) and the ± of a Mean with An Offset (a mean and its ±, the
