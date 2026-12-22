@@ -187,8 +187,11 @@ the last two seem lost in print. Use the computed row, not the printed one.
 
 - **Four references** (`ref4.*`): the R packages' 734.5 is not derived in
   any source opened, so it no longer stands alone. Offsets of the mean:
-  117.9 (734.5), 140.5 (*c* ÷ 1.000269, air at 24.7 °C, green light), 151.9
-  (Michelson's +12 and +80 undone), 59.9 km/s (*c* in vacuum, another scale).
+  117.9 (734.5), 140.4 (*c* ÷ 1.00027 = 299 712, air at 24.7 °C, green
+  light), 151.9 (*c* − 80 − 12), 59.9 km/s (*c* in vacuum, another scale).
+  The + 12 is not about the air: Michelson's paper adds it for the thermal
+  expansion of the micrometer screw, brass scale and steel tape, and the
+  table's values lack it. *c* − 80 and *c* ÷ n agree to 0.6 km/s.
 - **The four parts of the 1910 table** (`parts.*`): the paper, p. 702: "For
   convenience the tape was measured up in four parts, the results of which are
   given separately in horizontal columns I. to IV." They are separate
@@ -406,7 +409,9 @@ the last two seem lost in print. Use the computed row, not the printed one.
 | `slide42.shuffled_scatter` | 18.1087, 13.1786, 9.44325 | km/s | s of the five block means in the first three shuffled orders | computed: arithmetic on the brief's stated inputs |  |  |
 | `slide42.shuffled_1000` | 17.3996, 1 | km/s, of 1000 | 1000 shuffled orders: the root mean square of the scatter of the five block means; how many reach the scatter in the order measured, 34.37 | computed: arithmetic on the brief's stated inputs |  |  |
 | `ref4.refractive_index` | 1.00027 |  | Ciddor's standard air at 0.55 µm scaled to the table's mean temperature: how many times slower light is in that air than in vacuum | computed: morley.csv |  |  |
-| `ref4.values` | 734.5, 711.888, 700.458, 792.458 | km/s − 299 000 | 734.5 (the R packages); c ÷ 1.000269; c − 12 − 80 (Michelson's own corrections undone); c in vacuum | computed: morley.csv |  |  |
+| `ref4.values` | 734.5, 711.888, 700.458, 792.458 | km/s − 299 000 | 734.5 (the R packages); c ÷ 1.00026882; c − 80 (Michelson's step between air and vacuum) − 12 (his correction for the expansion of screw, scale and tape, which the file's values lack); c in vacuum | computed: morley.csv |  |  |
+| `ref4.michelson_air` | 712.458, 0.56989 | km/s − 299 000, km/s | c − 80, Michelson's own step between air and vacuum; minus c ÷ 1.00026882 | https://www.gutenberg.org/cache/epub/11753/pg11753.txt |  |  |
+| `ref4.slide_air` | 1.00027, 299712, 140.4, 17.7722, 9.11688 | , km/s, km/s, ,  | the slide's rounding: c ÷ 1.00027 to whole km/s; x̄ minus it; ÷ 7.9; ÷ 15.4 | computed: morley.csv |  |  |
 | `ref4.offsets` | 117.9, 140.512, 151.942, 59.942 | km/s | x̄ minus each of the four | computed: morley.csv |  |  |
 | `ref4.z_se` | 14.9221, 17.7839, 19.2306, 7.58658 |  | ÷ (s ÷ √100) = 7.90 | computed: morley.csv |  |  |
 | `ref4.z_blocks` | 7.67001, 9.14103, 9.88462, 3.89954 |  | ÷ 15.37, the ± from the block means | computed: morley.csv |  |  |
@@ -417,6 +422,7 @@ the last two seem lost in print. Use the computed row, not the printed one.
 | `pairs.neighbours` | 12553.2, 6215.1, 18768.3, 136.998, 0.4954 | (km/s)², (km/s)², (km/s)², km/s,  | the 50 pairs of runs 1+2, 3+4, …: first² + second², 2 × first × second and (first + second)² of their deviations, added over the pairs ÷ 49; the scatter of the 50 sums; r of first and second | computed: morley.csv |  |  |
 | `pairs.shuffled` | 12612.7, -138.204, 12474.4, 111.689, -0.0109579 | (km/s)², (km/s)², (km/s)², km/s,  | the same with the runs in the first stored shuffled order | computed: morley.csv |  |  |
 | `pairs.shuffled_1000` | 111.778, 0 | km/s, of 1000 | the 1000 shuffled orders: root mean square of the scatter of the 50 sums; how many reach the neighbours' 137.0 | computed: morley.csv |  |  |
+| `pairs.shuffled_spread` | 8.05434, 85.5055, 131.618, 113.645, 119.459 | km/s | the same 1000 numbers: their s, the smallest, the largest; the second and the third order | computed: morley.csv |  |  |
 | `days.count` | 18, 1, 10 | days, runs, runs | days of measuring; fewest and most runs in a day | computed: morley.csv |  |  |
 | `days.within_s` | 62.4738 | km/s | √(Σ (run − mean of its day)² ÷ (100 − 18)): the scatter within a day | computed: morley.csv |  |  |
 | `days.names` | June 5, June 7, June 9, June 10, June 12, June 13, June 14, June 17, June 18, June 20, June 21, June 23, June 24, June 26, June 27, June 30, July 1, July 2 | 1879 | the days, in order | computed: morley.csv |  |  |

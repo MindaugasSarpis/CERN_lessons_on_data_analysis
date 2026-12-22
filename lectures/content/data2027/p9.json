@@ -1927,7 +1927,28 @@
     792.458
    ],
    "unit": "km/s − 299 000",
-   "how": "734.5 (the R packages); c ÷ 1.000269; c − 12 − 80 (Michelson's own corrections undone); c in vacuum"
+   "how": "734.5 (the R packages); c ÷ 1.00026882; c − 80 (Michelson's step between air and vacuum) − 12 (his correction for the expansion of screw, scale and tape, which the file's values lack); c in vacuum"
+  },
+  "ref4.michelson_air": {
+   "value": [
+    712.458,
+    0.569890022
+   ],
+   "unit": "km/s − 299 000, km/s",
+   "how": "c − 80, Michelson's own step between air and vacuum; minus c ÷ 1.00026882",
+   "source": "https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+   "quote": "Hence φ should be divided by 1.00004, or the final result should be multiplied by 1.00004. This would correspond to a correction of +12 kilometers. … This correction, in kilometers, is +80. … Velocity of light in air 299864"
+  },
+  "ref4.slide_air": {
+   "value": [
+    1.00027,
+    299712,
+    140.4,
+    17.7721519,
+    9.11688312
+   ],
+   "unit": ", km/s, km/s, , ",
+   "how": "the slide's rounding: c ÷ 1.00027 to whole km/s; x̄ minus it; ÷ 7.9; ÷ 15.4"
   },
   "ref4.offsets": {
    "value": [
@@ -2028,6 +2049,17 @@
    ],
    "unit": "km/s, of 1000",
    "how": "the 1000 shuffled orders: root mean square of the scatter of the 50 sums; how many reach the neighbours' 137.0"
+  },
+  "pairs.shuffled_spread": {
+   "value": [
+    8.05434122,
+    85.5054599,
+    131.618496,
+    113.645349,
+    119.458643
+   ],
+   "unit": "km/s",
+   "how": "the same 1000 numbers: their s, the smallest, the largest; the second and the third order"
   },
   "days.count": {
    "value": [

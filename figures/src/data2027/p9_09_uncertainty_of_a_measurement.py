@@ -744,7 +744,16 @@ AIR_REFS = [REF, C_KMS / N_AIR - 299000, C_KMS - 92 - 299000]
 put("ref4.refractive_index", N_AIR, "", "Ciddor's standard air at 0.55 µm scaled to the table's mean temperature: how many "
     "times slower light is in that air than in vacuum")
 put("ref4.values", AIR_REFS + [C_KMS - 299000], "km/s − 299 000",
-    "734.5 (the R packages); c ÷ 1.000269; c − 12 − 80 (Michelson's own corrections undone); c in vacuum")
+    "734.5 (the R packages); c ÷ 1.00026882; c − 80 (Michelson's step between air and vacuum) − 12 (his correction for the "
+    "expansion of screw, scale and tape, which the file's values lack); c in vacuum")
+put("ref4.michelson_air", [C_KMS - 80 - 299000, C_KMS - 80 - C_KMS / N_AIR], "km/s − 299 000, km/s",
+    "c − 80, Michelson's own step between air and vacuum; minus c ÷ 1.00026882",
+    source="https://www.gutenberg.org/cache/epub/11753/pg11753.txt",
+    quote="Hence φ should be divided by 1.00004, or the final result should be multiplied by 1.00004. This would correspond to a "
+          "correction of +12 kilometers. … This correction, in kilometers, is +80. … Velocity of light in air 299864")
+air_r = round(C_KMS / round(N_AIR, 5))
+put("ref4.slide_air", [round(N_AIR, 5), air_r, xbar + 299000 - air_r, (xbar + 299000 - air_r) / 7.9, (xbar + 299000 - air_r) / 15.4],
+    ", km/s, km/s, , ", "the slide's rounding: c ÷ 1.00027 to whole km/s; x̄ minus it; ÷ 7.9; ÷ 15.4")
 put("ref4.offsets", [xbar - v for v in AIR_REFS] + [d_c], "km/s", "x̄ minus each of the four")
 put("ref4.z_se", [(xbar - v) / se for v in AIR_REFS] + [d_c / se], "", "÷ (s ÷ √100) = 7.90")
 put("ref4.z_blocks", [(xbar - v) / bse for v in AIR_REFS] + [d_c / bse], "", "÷ 15.37, the ± from the block means")
@@ -774,6 +783,8 @@ put("pairs.shuffled", pair_numbers(speed[orders[0]]), "(km/s)², (km/s)², (km/s
 pair_sh = np.array([pair_numbers(speed[o])[3] for o in orders])
 put("pairs.shuffled_1000", [float(np.sqrt(np.mean(pair_sh ** 2))), int(np.sum(pair_sh >= speed.reshape(50, 2).sum(axis=1).std(ddof=1)))],
     "km/s, of 1000", "the 1000 shuffled orders: root mean square of the scatter of the 50 sums; how many reach the neighbours' 137.0")
+put("pairs.shuffled_spread", [float(pair_sh.std(ddof=1)), float(pair_sh.min()), float(pair_sh.max())] + [float(v) for v in pair_sh[1:3]],
+    "km/s", "the same 1000 numbers: their s, the smallest, the largest; the second and the third order")
 
 # the runs by day (Michelson's table)
 day_names = list(dict.fromkeys(p_date))

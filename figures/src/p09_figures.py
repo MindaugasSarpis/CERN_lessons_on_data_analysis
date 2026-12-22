@@ -160,7 +160,7 @@ def _text(ax, x, y, s, color=FG, halo=True, **kw):
 def _opening():
     """The 100 speeds as a strip of dots (runs of one value stacked), the
     band 852.4 ± 7.9 of their mean, and three values for the speed of light in
-    air on the file's scale (700.5, 711.9, 734.5) as dim lines, with the
+    air on the file's scale (700.5, 711.9, 734.5, three routes) as dim lines, with the
     distances of the nearest and the farthest, 118 and 152 km/s."""
     fig, ax = plt.subplots(figsize=FILL_IN)
     values, counts = np.unique(SPEED, return_counts=True)
@@ -277,7 +277,7 @@ def _rutherford_errorbars():
     dist = _same((INTERVALS - EXPECTED)[first] / root[first], "rg.dev_in_own_root", tol=6e-4)
     assert [style.signed(v, 1) for v in dist[[4, 8]]] == ["+1.0", "−3.4"]
 
-    fig, (ax, low) = plt.subplots(2, 1, figsize=FILL_IN, height_ratios=(2.55, 1), sharex=True)
+    fig, (ax, low) = plt.subplots(2, 1, figsize=FILL_IN, height_ratios=(2.0, 1), sharex=True)
     ax.stairs(EXPECTED, np.arange(-0.5, 15), color=CURVE, lw=2, zorder=3, baseline=None,
               label="expected: the average of 100 000 simulated sets")
     bar = dict(fmt="o", ms=6, capsize=4, elinewidth=1.6, capthick=1.6, zorder=5)
@@ -298,8 +298,13 @@ def _rutherford_errorbars():
         colour = FG if abs(v) <= 1 else SPREAD
         low.plot(k, v, "o", color=colour, ms=6, mew=0, zorder=5)
         text = style.signed(v, 2 if 1 <= abs(v) < 1.05 else 1) if abs(v) >= 0.05 else "0.0"
-        _text(low, k + 0.17, v, text, colour, ha="left", va="center")
-    low.set(ylim=(-4.4, 2.4), xlabel=RG_X, ylabel="in its own ±")
+        if v < -2:                                   # room beside the dot, none below it
+            _text(low, k + 0.2, v, text, colour, ha="left", va="center")
+            continue
+        up = v > -0.05                               # away from the zero line
+        low.annotate(text, xy=(k, v), xytext=(0, 5 if up else -5), textcoords="offset points",
+                     color=colour, fontsize=TEXT_PT, ha="center", va="bottom" if up else "top", zorder=6)
+    low.set(ylim=(-4.3, 3.4), xlabel=RG_X, ylabel="in its own ±")
     low.yaxis.set_major_locator(mticker.MultipleLocator(2))
     low.set_xticks(PARTICLES)
     low.xaxis.set_minor_locator(mticker.NullLocator())

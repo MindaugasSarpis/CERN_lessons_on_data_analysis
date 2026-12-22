@@ -3,14 +3,14 @@
 What does a ± say, and what can it not say? The lecture answers on two
 records. Michelson's 100 measurements of the speed of light, 1879, give a
 mean of 299 852.4 ± 7.9 km/s, which lies 118 to 152 km/s above the speed of
-light in air, depending on the source of that value. Rutherford and Geiger's counts of α particles,
-1910, show that a count scatters by about its square root. From the counts
-the lecture builds n ± √n, the ± of a share and of a rate, and the ± of a
-calculated number by a nudge; then the Gaussian and its areas; then the ±
-of a mean, s ÷ √N, from the rule that independent uncertainties add in
-squares, which also explains the root of a count; then two measured numbers
-compared and combined; and it ends on what no ± from scatter shows: an
-offset shared by every run.
+light in air, depending on the route to that value. Rutherford and Geiger's
+counts of α particles, 1910, show that a count scatters by about its square
+root. From the counts the lecture builds n ± √n, the ± of a share and of a
+rate, and the ± of a calculated number by a nudge; then the Gaussian and its
+areas; then the ± of a mean, s ÷ √N, from the rule that independent
+uncertainties add in squares, which also explains the root of a count; then
+two measured numbers compared and combined; and it ends on what no ± from
+scatter shows: an offset shared by every run.
 
 The slides are schematic: figures, demos, a formula with its numbers. The
 section **Lecture notes** below says in full sentences what the slides
@@ -43,9 +43,9 @@ a Threshold to a Language Model (the ± of a share).
 4. **The ± of a Mean** (slides 30–45): the four sums of two deviations;
    the uncertainty of a sum as the long side of a triangle (demo);
    independent uncertainties add in squares; two runs added, and the rule
-   checked on 50 pairs of the file; the sum of N; the scatter of the
-   doubles and the root of a count, both from the squares rule; s ÷ √N; the
-   machine check; 1000 means drawn at random (demo); what ±
+   checked on 50 pairs of the file; the sum of N; s ÷ √N; the machine
+   check; the scatter of the doubles and the root of a count, both from the
+   squares rule; 1000 means drawn at random (demo); what ±
    one standard error means (demo); the distance from the reference in
    standard errors; five blocks of twenty runs, as measured, shuffled
    and by day (demo), and the scatter of their means; the machine's ± checked.
@@ -77,10 +77,10 @@ number from the records pushed through, and a check.
 | μ, σ; the height of the top | 25, 26 | 25.2 values per bin |
 | the areas 68.3, 95.4, 99.7% | 27, 28 | 67, 97, 100 of the 100 runs |
 | σ₁, σ₂: adding in squares | 31–34 | √(3² + 4²) = 5; √(79.0² + 79.0²) = 111.7 km/s |
-| √n from the squares rule | 36, 37 | doubles: 1.18; particles: √3.87 = 1.97 |
-| σ<sub>x̄</sub> = s ÷ √N, the standard error | 35, 38 | 79.0 ÷ √100 = 7.9 km/s |
-| c, z against a reference | 42 | 117.9 ÷ 7.9 = +14.9 |
-| x̄₁, x̄₂: two means compared; \|z\| | 47, 48 | 0.215 ÷ 0.0771 = +2.8; 0.5% |
+| √n from the squares rule | 38, 39 | doubles: 1.18; particles: √3.87 = 1.97 |
+| σ<sub>x̄</sub> = s ÷ √N, the standard error | 35, 36 | 79.0 ÷ √100 = 7.9 km/s |
+| c, z against a reference; \|z\| | 42 | 117.9 ÷ 7.9 = +14.9 |
+| x̄₁, x̄₂: two means compared | 47, 48 | 0.215 ÷ 0.0771 = +2.8; 0.5% |
 | σ<sub>stat</sub>, σ<sub>syst</sub> | 49 | 7.9 (15) km/s; Michelson's ± 51 km/s |
 | the weighted mean, weights 1 ÷ σ² | 52 | 125.69 ± 0.42 GeV |
 
@@ -109,25 +109,31 @@ measurements, in time order, into five sets of 20 for a paper of 1977
 same day (13 and 17 June).
 
 The file holds speeds in air, so it is compared with the speed of light in
-air, and the sources do not agree on that value. (1) 299 734.5 km/s is what
-R's MASS and HistData packages give with the same data: "The currently
-accepted value, on this scale of measurement, is 734.5" (MASS); "arrived at
-by taking the 'true' speed of light in a vacuum to be 299,792.5 km/sec, and
-adjusting for the velocity in air" (HistData). How it was derived is in
-none of the sources read for this lecture. (2) *c* divided by 1.000269, how
-many times slower light travels in air at 24.7 °C, the mean temperature of
-Michelson's table (76.4 °F; Ciddor's formula, green light), is 299 711.9
-km/s. (3) *c* with Michelson's own two corrections undone (12 km/s for
-temperature and 80 km/s for vacuum) is 299 700.5 km/s. The mean of the file
-lies 117.9, 140.5 and 151.9 km/s above the three. The lecture computes z
-with the first, the highest, because it gives the smallest distance: 14.9
-standard errors of 7.9 km/s, or 7.7 of 15.4; the other two give 17.8 and
-19.2 (9.1 and 9.9). *c* in vacuum, 299 792.458 km/s, is not on the file's
-scale; the distance to it, 59.9 km/s or 7.6 standard errors (3.9), mixes
-air and vacuum. The conclusion is the same for each of the four: scatter
-alone does not explain the distance. Michelson's own value in vacuum was
-299 944 ± 51 km/s (299 852 + 12 + 80), 151.5 km/s above *c*, 3.0 of his own
-±.
+air, reached by three routes. (1) 299 734.5 km/s is what R's MASS and
+HistData packages give with the same data: "The currently accepted value, on
+this scale of measurement, is 734.5" (MASS); "arrived at by taking the
+'true' speed of light in a vacuum to be 299,792.5 km/sec, and adjusting for
+the velocity in air" (HistData). How it was derived is in none of the
+sources read for this lecture. (2) *c* divided by 1.00027, how many times
+slower light travels in air at 24.7 °C, the mean temperature of Michelson's
+table (76.4 °F; Ciddor's formula, green light), is 299 712 km/s. Michelson's
+own step between air and vacuum was 80 km/s, and *c* − 80 is 299 712.5: the
+two agree within 1 km/s. (3) Michelson's instruments were 13.1 °F warmer
+than the temperature he corrects them to, 62.5 °F. For the expansion of his
+micrometer screw, brass scale and steel tape he multiplied the final result
+by 1.00004, + 12 km/s; the 100 values in the file lack this. On the file's
+scale light in air is therefore 12 km/s lower still, 299 792.5 − 80 − 12 =
+299 700.5 km/s. Routes 2 and 3 are the same speed of light in air, without
+and with that correction; only the first differs from them for a reason not
+found. The mean of the file lies 117.9, 140.4 and 151.9 km/s above the
+three. The lecture computes z with the first, the highest, because it gives
+the smallest distance: 14.9 standard errors of 7.9 km/s, or 7.7 of 15.4; the
+other two give 17.8 and 19.2 (9.1 and 9.9). *c* in vacuum, 299 792.458 km/s,
+is not on the file's scale; the distance to it, 59.9 km/s or 7.6 standard
+errors (3.9), mixes air and vacuum. The conclusion is the same for each of
+the four: scatter alone does not explain the distance. Michelson's own value
+in vacuum was 299 944 ± 51 km/s (299 852 + 12 for his instruments + 80 for
+the air), 151.5 km/s above *c*, 3.0 of his own ±.
 
 The four runs of slide 5: 850, 740, 900, 1070; mean 890.0; deviations −40,
 −150, +10, +180; their squares add to 56 600 (km/s)²; divided by 3,
@@ -151,15 +157,15 @@ The open scan is on Zenodo (record 1430880, CC0). The paper notes that the
 bar at 4 particles is "nearly 5 per cent. larger than the theoretical":
 532 against 508.
 
-The dice (slide 11): a double has a chance of 1 in 6, so ten rolls give
-1.67 doubles on average. The shares of 0, 1, 2, 3 and 4 or more doubles
-are 16.2, 32.3, 29.1, 15.5 and 7.0%. One student's count scatters by
-√(10 × 1/6 × 5/6) = 1.18, a little under √1.67 = 1.29 (derived on slide
-36). On slide 13 the s of the room's own counts is worked out on the board
-by the steps of slide 12: with 30 students it comes out at 1.18 give or
-take 0.15. With a much smaller chance per try the factor √(1 − chance) goes
-to 1 and the scatter is the root of the count: polonium atoms are many, and
-each decays in a 7.5 s interval with a tiny chance.
+The dice (slide 11): a double has a chance of 1 in 6, so ten rolls give 1.67
+doubles on average. The shares of 0, 1, 2, 3 and 4 or more doubles are 16.2,
+32.3, 29.1, 15.5 and 7.0%. One student's count scatters by √(10 × 1/6 × 5/6)
+= 1.18, a little under √1.67 = 1.29 (derived on slide 38). On slide 13 the s
+of the room's own counts is worked out on the board by the steps of slide
+12: with 30 students, and "4 or more" taken as 4, it comes out at 1.15 give
+or take 0.15. With a much smaller chance per try the factor √(1 − chance)
+goes to 1 and the scatter is the root of the count: polonium atoms are many,
+and each decays in a 7.5 s interval with a tiny chance.
 
 s of the 2608 counts (slide 12): each row of the table stands for many
 equal intervals, so its squared distance from 3.8715 is counted that
@@ -184,14 +190,15 @@ three should.
 
 The lower part of slide 16's figure gives the distance of each count from
 the expected line in units of its own bar, (count − expected) ÷ √count:
-+0.4, −0.5, −1.2, 0.0, +1.02, +0.7, +1.2, −0.1, −3.4, −0.4, −0.4 and 0.0
-for 0 to 11 particles. The far one is at 8 particles: 45 intervals against
-68.0 expected. A bar of √45 = 6.7 is itself too short because the count
-came out low; in units of the root of the expected number, √68.0 = 8.2, the
-distance is −2.8. The counts at 12, 13 and 14 particles are 0, 1 and 1
-against 1.3, 0.4 and 0.1 expected, together 2 against 1.8. They have no
-number in the figure: the bar of a count of 0 has no length, and with less
-than about one interval expected ± √n describes nothing.
++0.4, −0.5, −1.2, 0.0, +1.0, +0.7, +1.2, −0.1, −3.4, −0.4, −0.4 and 0.0 for
+0 to 11 particles (at 4 particles 1.02, so the bar just misses the line).
+The far one is at 8 particles: 45 intervals against 68.0 expected. A bar of
+√45 = 6.7 is itself too short because the count came out low; in units of
+the root of the expected number, √68.0 = 8.2, the distance is −2.8. The
+counts at 12, 13 and 14 particles are 0, 1 and 1 against 1.3, 0.4 and 0.1
+expected, together 2 against 1.8. They have no number in the figure: the bar
+of a count of 0 has no length, and with less than about one interval
+expected ± √n describes nothing.
 
 A share (slide 17): with N fixed by the experiment, only n scatters, so
 the share n ÷ N carries √n ÷ N. The full rule has a further factor
@@ -231,44 +238,47 @@ depend on each other: independent uncertainties add in squares. Two runs
 added scatter by 79.0 × √2 = 111.7 km/s.
 
 Slide 34 tests that on the file. With the 100 runs in a shuffled order, 50
-sums of two scatter by 111.7 km/s (over 1000 shuffled orders typically by
-111.8). With the runs paired as they were measured, 1 and 2, 3 and 4, the
-50 sums scatter by 137.0, and none of the 1000 shuffled orders reaches
-that. The table "The Squares Rule Written Out" (For the Curious) shows
-where the difference sits: averaged over the 50 pairs (÷ 49), first² +
-second² is 12 553 (km/s)² for neighbours and 12 613 for the shuffled pairs,
-but 2 × first × second is +6215 for neighbours and −138 for the shuffled
-ones; 12 553 + 6215 = 18 768 = 137.0². Neighbouring runs tend to lie on the
-same side of the mean: they are not independent.
-
-A count is a sum too, so the same rule gives its root (slides 36 and 37).
-Count a roll of two dice as 1 for a double and 0 for none. Its mean is 1/6.
-One roll in six lies 5/6 above it, five in six lie 1/6 below; the mean of
-the squares is 1/6 × (5/6)² + 5/6 × (1/6)² = 5/36 = 0.139, which is chance
-× (1 − chance). Ten independent rolls add ten of these: 1.39, and the root
-is 1.18 doubles. For the α particles each interval is 100 000 moments, each
-with a particle by a chance of 3.8715 ÷ 100 000 = 0.0000387. One minus that
-chance is 0.99996, so the mean of the squares of one moment is the chance
-itself, and 100 000 of them add to 3.87: the mean count. The root of the
-mean count, 1.97, is therefore the scatter; the table has 1.92. This is why
-a count n carries ± √n, and why the rule needs events that are rare in each
-moment and independent.
+sums of two scatter by 111.7 km/s, the rule's number to the digit, which is
+luck: 50 sums give their scatter only roughly. Over 1000 shuffled orders it
+is 111.8 give or take 8, from 85.5 to 131.6. With the runs paired as they
+were measured, 1 and 2, 3 and 4, the 50 sums scatter by 137.0, more than in
+any of the 1000 shuffled orders. The table "The Squares Rule Written Out"
+(For the Curious) shows where the difference sits: averaged over the 50
+pairs (÷ 49) and rounded to tens, first² + second² is 12 550 (km/s)² for
+neighbours and 12 610 for the shuffled pairs, but 2 × first × second is
++6220 for neighbours and −140 for the shuffled ones; 12 550 + 6220 = 18 770
+= 137.0². Neighbouring runs tend to lie on the same side of the mean: they
+are not independent.
 
 N independent runs added scatter by s √N; the mean, the sum divided by N,
 by s √N ÷ N = s ÷ √N: 7.9 km/s for 100 runs. That is the standard error of
-the mean. Four times the runs halve it: 400 runs give ± 4.0 km/s. Drawn at random from the 100 runs, 1000
-means of N = 1, 4, 16 and 100 scatter by 80.6, 38.9, 19.1 and 7.90 km/s,
-beside s ÷ √N = 79.0, 39.5, 19.8 and 7.90 (slide 40). Drawing the measured
-values again with replacement and reading the spread of the recomputed
-number is called the bootstrap; it needs no formula, so it also gives the ±
-of a median. An interval of ± one
-standard error holds the long-run mean in about two repetitions of three.
-In the demo of slide 41, 40 of the first 50 intervals hold it, more than
-the 34 expected, and 35 of the next 50; the 40 sets of 50 hold it between
-27 and 42 times, and all 2000 intervals 1368 times, 68.4%. With ± two
-standard errors 1923 of the 2000 hold it, 96.2% beside the Gaussian's
-95.4%: these 2000 means scatter by 17.2 km/s, a little less than the 17.7
-used for the ±.
+the mean. Four times the runs halve it: 400 runs give ± 4.0 km/s.
+
+A count is a sum too, so the same rule gives its root (slides 38 and 39).
+Count a roll of two dice as 1 for a double and 0 for none. Its mean is 1/6.
+One roll in six lies 5/6 above it, five in six lie 1/6 below; the mean of
+the squares is 1/6 × (5/6)² + 5/6 × (1/6)². Both terms hold 1/6 × 5/6, and
+what is left of them, 5/6 + 1/6, is 1, so the mean of the squares is 1/6 ×
+5/6 = 0.139: chance × (1 − chance), whatever the chance. Ten independent
+rolls add ten of these: 1.39, and the root is 1.18 doubles. For the α
+particles each interval is 100 000 moments, each with a particle by a chance
+of 3.8715 ÷ 100 000 = 0.0000387. One minus that chance is 0.99996, so the
+mean of the squares of one moment is the chance itself, and 100 000 of them
+add to 3.87: the mean count. The root of the mean count, 1.97, is therefore
+the scatter; the table has 1.92. This is why a count n carries ± √n, and why
+the rule needs events that are rare in each moment and independent.
+
+Drawn at random from the 100 runs, 1000 means of N = 1, 4, 16 and 100
+scatter by 80.6, 38.9, 19.1 and 7.90 km/s, beside s ÷ √N = 79.0, 39.5, 19.8
+and 7.90 (slide 40). Drawing the measured values again with replacement and
+reading the spread of the recomputed number is called the bootstrap; it
+needs no formula, so it also gives the ± of a median. An interval of ± one
+standard error holds the long-run mean in about two repetitions of three. In
+the demo of slide 41, 40 of the first 50 intervals hold it, more than the 34
+expected, and 35 of the next 50; the 40 sets of 50 hold it between 27 and 42
+times, and all 2000 intervals 1368 times, 68.4%. With ± two standard errors
+1923 of the 2000 hold it, 96.2% beside the Gaussian's 95.4%: these 2000
+means scatter by 17.2 km/s, a little less than the 17.7 used for the ±.
 
 The z of the mean against the highest of the three values for light in air
 is 117.9 ÷ 7.9 = +14.9: far beyond anything scatter gives. The five blocks of 20 runs answer part of
@@ -299,7 +309,7 @@ their own ± allow: "We increase our quoted error … by a scale factor S"
 (Review of Particle Physics 2024, introduction, section 5.2.2), where S is
 this ratio written with χ², a sum that the lecture on fitting explains.
 
-### The machine check (slides 39 and 45)
+### The machine check (slides 37 and 45)
 
 The question as a student types it: "Here is `morley.csv`, Michelson's
 measurements of the speed of light. What is the speed of light from these
@@ -441,7 +451,7 @@ separate stretches of the tape, so separate counts. Parts I and II together
 hold 5513 particles in 1388 intervals, 3.972 ± 0.053 per interval (√5513 ÷
 1388 = 0.0535); parts III and IV hold 4584 in 1220, 3.757 ± 0.055 (0.0555).
 The difference, 0.215, over √(0.0535² + 0.0555²) = 0.0771 gives z = +2.8; a
-Gaussian puts 0.5% of cases beyond |z| = 2.8 on either side. Was the
+Gaussian puts 0.5% of cases beyond |z| = 2.8, both sides together. Was the
 average really constant? The counting took five days, and "in order to
 correct for the decay, the polonium was moved daily closer to the screen in
 order that the average number of α particles impinging on the screen should
@@ -497,8 +507,11 @@ Michelson's first 20 runs give 909.0 ± 23.5 km/s and the other 80 give
 with these ± they do not agree, and the weighted mean, 844.4 ± 6.9 km/s,
 would lie 8 km/s below the plain mean of the 100 runs. But s ÷ √N takes the
 runs as independent, and the block means showed that they scatter 1.95
-times as far. With both ± enlarged by 1.95, z = 1.5: the two agree, and
-combined they give 844 ± 13 km/s.
+times as far. With both ± enlarged by 1.95, z = 1.5: the two agree. The
+result of the lecture stays the plain mean of the 100 runs, 299 852 ± 15
+km/s: the weights would rest on the s of each part, 104.9 km/s for the first
+20 runs against 64.5 for the rest, and that s leaves out the shift that
+neighbouring runs share.
 
 A result is written with its ± to two significant digits, the value to
 the same decimal place, its unit and how the ± was found: 299 852.4 ±
@@ -515,7 +528,7 @@ the same decimal place, its unit and how the ± was found: 299 852.4 ±
     **Skip list, in this order:** on slide 20 the two nudge buttons only,
     no widening of σ (−0.5 min); on slide 43 one shuffle, not two (−0.5); on
     slide 41 no "± 2" (−0.5); slide 23 (−1.5; slide 24's figure shows the
-    points); slide 53 (−1). The CERN slide and the machine check stay.
+    points); slide 53 (−1.5). The CERN slide and the machine check stay.
 
     **Slide 13, the s of the room:** tally × (doubles − 1.67)² for the five
     tallies ("4 or more" taken as 4), added, divided by the number of
@@ -536,7 +549,7 @@ the same decimal place, its unit and how the ± was found: 299 852.4 ±
 
     **Before the lecture:** run the student's prompt on the room's own
     chat tools with `morley.csv` attached, and replace the machine rows of
-    slides 39 and 45 if the answer differs. Open pdgLive, H, mass, and
+    slides 37 and 45 if the answer differs. Open pdgLive, H, mass, and
     check that the 2015 entry (slide 54) is still listed with both parts.
 
 ## Check yourself

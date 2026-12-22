@@ -48,12 +48,12 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p09_opening.svg">
 
-<div class="note-text mt-sm">299 852.4 ± 7.9 km/s · light in air, by source: 299 734.5, 299 711.9, 299 700.5 km/s.</div>
+<div class="note-text mt-sm">299 852.4 ± 7.9 km/s · light in air on the file's scale, by three routes: 299 734.5, 299 712, 299 700.5.</div>
 
 <!--
 **Ask:** what does the ± 7.9 say, and what can it not say? Leave it open.
-**Say:** the band is ten times narrower than the cloud of dots, and all three lines lie far outside it. The file holds speeds in air, so the reference is light in air; the sources differ on it by 34 km/s, less than any of the distances.
-**If asked:** 734.5 is the value the R packages give with the file (after Stigler, 1977); 711.9 is the speed in vacuum ÷ 1.000269, for air at 24.7 °C; 700.5 is the speed in vacuum with Michelson's own two corrections undone (the table is in For the Curious).
+**Say:** the band is ten times narrower than the cloud of dots, and all three lines lie far outside it. The file holds speeds in air, so the reference is light in air. Three routes lead to it, and by each the mean lies at least 118 km/s too high.
+**If asked:** 734.5 is given with the file in R (after Stigler, 1977), without its derivation. 712 is the speed in vacuum ÷ 1.00027, for air at 24.7 °C; Michelson's own 80 km/s between air and vacuum gives 712.5. 700.5 is that 712.5 less the 12 km/s he added at the end for the warmth of his screw, scale and tape: the file's values lack it (the table is in For the Curious).
 (~2 min)
 -->
 
@@ -103,7 +103,7 @@ class: fill
 <!--
 **Say:** 79.0 describes one run; 7.9 describes the mean of a hundred. The long bar is s, the short one the ± of the mean.
 **Ask:** which of the two would shrink with 400 runs?
-(~1.5 min)
+(~2 min)
 -->
 
 ---
@@ -275,7 +275,7 @@ hideInToc: true
 
 <!--
 **Say:** nothing was assumed about polonium or dice; only that the events come independently.
-**Do:** s of the board's tallies, by the steps of the 2608 counts (tally × (doubles − 1.67)², added, ÷ 29, root; "4 or more" taken as 4), written beside 1.18. A room of 30 gives 1.18 give or take 0.15.
+**Do:** s of the board's tallies, by the steps of the 2608 counts (tally × (doubles − 1.67)², added, ÷ 29, root), written beside 1.18. With "4 or more" taken as 4 a room of 30 gives 1.15 give or take 0.15.
 (~1.5 min)
 -->
 
@@ -712,7 +712,7 @@ hideInToc: true
 <!--
 **Say:** counted, not assumed. The error bars of the counts did the same: 8 of 12 inside one root.
 **If asked:** not every file is Gaussian; a count with a small mean is lopsided, as the table of 2608 intervals is.
-(~1.5 min)
+(~2 min)
 -->
 
 ---
@@ -847,24 +847,29 @@ hideInToc: true
 
 # Two of Michelson's Measurements **Added**
 
+<div class="mt-md">
+
 <FormulaSteps steps="
   \sigma_{\text{sum}} = \sqrt{79.0^2 + 79.0^2}
   = \sqrt{12\,482}
   = 111.7 \; \text{km/s}
 " />
 
+</div>
+
 <div v-click="3" class="card card-primary pad-compact table-compact mt-md">
 
 | 50 sums of two runs | Scatter (km/s) |
 |--|--|
 | paired in a shuffled order | 111.7 |
+| 1000 shuffled orders, smallest to largest | 85.5 to 131.6 |
 | <span v-click="4">paired as measured: runs 1 and 2, 3 and 4, …</span> | <span v-click="4">137.0</span> |
 
 </div>
 
 <!--
-**Say:** each run scatters by s = 79.0 km/s; two runs added scatter by 79.0 × √2, not by 158. The file as its own check: in a shuffled order the rule holds; runs measured one after the other give 137.0, because both tend to lie on the same side of the mean. They are not independent.
-**If asked:** over 1000 shuffled orders the scatter is typically 111.8, and none reaches 137.0. The middle term of the neighbours is in For the Curious.
+**Say:** each run scatters by s = 79.0 km/s; two runs added scatter by 79.0 × √2, not by 158. The file as its own check: in a shuffled order the rule holds, within what one order varies: over 1000 orders 112 give or take 8. Runs measured one after the other give 137.0, more than any of the 1000, because both tend to lie on the same side of the mean. They are not independent.
+**If asked:** the first order's 111.7 equals the rule's to the digit by luck; the next two give 113.6 and 119.5. The middle term of the neighbours is in For the Curious.
 (~2.5 min)
 -->
 
@@ -895,75 +900,6 @@ hideInToc: true
 
 <!--
 **Say:** a hundred independent runs added scatter by ten times one run, not a hundred times.
-(~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# The Scatter of the Doubles in Ten **Rolls**
-
-<div class="card card-primary pad-compact table-compact mt-sm">
-
-| One roll, counted as | Chance | Distance from the mean, 1 ÷ 6 |
-|--|--|--|
-| 1, a double | 1 in 6 | 1 − 0.167 = +0.833 |
-| 0, no double | 5 in 6 | 0 − 0.167 = −0.167 |
-
-</div>
-
-<div class="mt-md">
-
-<FormulaSteps steps="
-  \text{mean of the squares} = \frac{1}{6} \times 0.833^2 + \frac{5}{6} \times 0.167^2
-  = 0.116 + 0.023 = 0.139
-  = \frac{1}{6} \times \frac{5}{6}
-  \text{ten rolls:} \; \sigma^2 = 10 \times 0.139 = 1.39
-  \sigma = \sqrt{1.39} = 1.18 \; \text{doubles}
-" />
-
-</div>
-
-<!--
-**Say:** a count of doubles is a sum of ten rolls, each worth 1 or 0, so the squares rule gives its scatter. One roll in six lies 0.833 above its mean, five in six lie 0.167 below: the mean of the squares is 0.139, which is the chance times one minus the chance. Ten independent rolls add ten of them; the root is the 1.18 of the board.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# The Root of the Mean for a Rare **Event**
-
-<div class="card card-primary pad-compact mt-sm">
-
-An interval: 100 000 moments, a particle in each with a chance of 0.0000387.
-
-</div>
-
-<div class="mt-md">
-
-<FormulaSteps steps="
-  \text{one moment:} \; \sigma^2 = 0.0000387 \times (1 − 0.0000387) = 0.0000387
-  \text{100 000 moments:} \; \sigma^2 = 100\,000 \times 0.0000387 = 3.87
-  \sigma = \sqrt{3.87} = 1.97 \; \text{particles}
-" />
-
-</div>
-
-<div v-click="3" class="card card-primary pad-compact table-compact mt-md">
-
-| Count | Mean | √(mean × (1 − chance)) | √mean |
-|--|--|--|--|
-| doubles in ten rolls | 1.67 | 1.18 | 1.29 |
-| particles in 7.5 s | 3.87 | 1.97 | 1.97 |
-
-</div>
-
-<!--
-**Say:** the same two steps for the α particles. The chance in one moment is tiny, so one minus the chance is 1 to four decimals: the mean of the squares is the chance itself, and 100 000 of them add to 3.87, the mean count. So σ² is the mean and σ its root. The table's s is 1.92. For the dice one minus the chance is 5 ÷ 6, and the root of the mean comes out a little too large.
-**If asked:** the number of moments does not matter: a million moments with a tenth of the chance add to 3.87 again.
 (~2 min)
 -->
 
@@ -1018,7 +954,7 @@ hideInToc: true
   date="22 December 2026"
   ran="yes, in all three"
   hand="852.4 ± 79.0 ÷ √100: 299 852.4 ± 7.9 km/s"
-  machine="299 852 ± 8 km/s in two chats, ± 15 in the third; all three: ± 8 too small, the five blocks of `Expt` disagree"
+  machine="299 852 ± 8 km/s in two chats, ± 15 in the third; all three: ± 8 too small, the five blocks of Expt disagree"
 />
 
 <!--
@@ -1026,6 +962,76 @@ hideInToc: true
 **Ask:** does its ± agree with the hand number? What did it compare the mean with?
 **Say:** the arithmetic agrees: 852.4, 79.0, 7.9. All three also took the five blocks of `Expt` as five experiments, and compared the mean with the speed of light in vacuum.
 (~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Scatter of the Doubles in Ten **Rolls**
+
+<div class="card card-primary pad-compact table-compact mt-sm">
+
+| One roll, counted as | Chance | Distance from the mean, 1 ÷ 6 |
+|--|--|--|
+| 1, a double | 1 in 6 | 1 − 0.167 = +0.833 |
+| 0, no double | 5 in 6 | 0 − 0.167 = −0.167 |
+
+</div>
+
+<div class="mt-md">
+
+<FormulaSteps steps="
+  \text{mean of the squares} = \frac{1}{6} \times 0.833^2 + \frac{5}{6} \times 0.167^2
+  = 0.116 + 0.023 = 0.139
+  = \frac{1}{6} \times \frac{5}{6} = \text{chance} \times (1 − \text{chance})
+  \text{ten rolls:} \; \sigma^2 = 10 \times 0.139 = 1.39
+  \sigma = \sqrt{1.39} = 1.18 \; \text{doubles}
+" />
+
+</div>
+
+<!--
+**Say:** a count of doubles is a sum of ten rolls, each worth 1 or 0, so the squares rule gives its scatter. One roll in six lies 0.833 above its mean, five in six lie 0.167 below: the mean of the squares is 0.139. Both terms hold 1/6 × 5/6, and what is left, 5/6 + 1/6, is 1: the chance times one minus the chance. Ten independent rolls add ten of them; the root is the 1.18 of the board.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Root of the Mean for a Rare **Event**
+
+<div class="card card-primary pad-compact mt-sm">
+
+An interval: 100 000 moments, a particle in each with a chance of 0.0000387.
+
+</div>
+
+<div class="mt-md">
+
+<FormulaSteps steps="
+  \text{one moment:} \; \sigma^2 = \text{chance} \times (1 − \text{chance})
+  = 0.0000387 \times 0.99996 = 0.0000387
+  \text{100 000 moments:} \; \sigma^2 = 100\,000 \times 0.0000387 = 3.87
+  \sigma = \sqrt{3.87} = 1.97 \; \text{particles}
+" />
+
+</div>
+
+<div v-click="4" class="card card-primary pad-compact table-compact mt-md">
+
+| Count | Mean | √(mean × (1 − chance)) | √mean |
+|--|--|--|--|
+| doubles in ten rolls | 1.67 | 1.18 | 1.29 |
+| particles in 7.5 s | 3.87 | 1.97 | 1.97 |
+
+</div>
+
+<!--
+**Say:** the same two steps for the α particles. The chance in one moment is tiny, so one minus the chance is 1 to four decimals: the mean of the squares is the chance itself, and 100 000 of them add to 3.87, the mean count. So σ² is the mean and σ its root. The table's s is 1.92. For the dice one minus the chance is 5 ÷ 6, and the root of the mean comes out a little too large.
+**If asked:** the number of moments does not matter: a million moments with a tenth of the chance add to 3.87 again.
+(~2 min)
 -->
 
 ---
@@ -1071,7 +1077,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-c: the speed of light in vacuum, 299 792.458 km/s.
+|z|: the size of z, its sign dropped. Not the reference: c, the speed of light in vacuum, 299 792.458 km/s.
 
 </div>
 
@@ -1086,11 +1092,10 @@ c: the speed of light in vacuum, 299 792.458 km/s.
 
 </div>
 
-<div class="note-text mt-md">Reference: the highest value for light in air · beyond |z| = 3: 0.3% of cases.</div>
+<div class="note-text mt-sm">Reference: the highest of the three values for light in air · beyond |z| = 3: 0.3% of cases.</div>
 
 <!--
-**Say:** the same z as for one value against the centre: a distance counted in uncertainties, with its sign. The highest of the three values for light in air gives the smallest distance. Scatter alone does not give 14.9.
-The two lower values for light in air give 17.8 and 19.2.
+**Say:** the same z as for one value against the centre: a distance counted in uncertainties, with its sign. The highest of the three values for light in air gives the smallest distance. Scatter alone does not give 14.9. The two lower values for light in air give 17.8 and 19.2.
 **If asked:** c is exact, by the definition of the metre. The file's speeds are in air, so the reference is light in air; against c itself, 59.9 km/s and 7.6, the distance would mix air and vacuum.
 (~2.5 min)
 -->
@@ -1227,7 +1232,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-The size of z, its sign dropped, written |z|: |−2.8| = 2.8.
+|z|, the size of z: |−2.8| = 2.8.
 
 </div>
 
@@ -1287,7 +1292,7 @@ class: demo
 <!--
 **Do:** the opening state, N = 100: 299 852.4 ± 7.9 km/s, 117.9 km/s from the line, z = 14.9. N = 20: ± 18, z = 6.7. N = 400: ± 4.0, z = 29.8. N = 10 000: ± 0.79, z = 149.
 **Say:** the band narrows around 852.4; the distance to the reference stays 117.9 km/s, so z grows from 6.7 to 149.
-(~2.5 min)
+(~3 min)
 -->
 
 ---
@@ -1365,24 +1370,25 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The First 20 Runs Combined with the Other **80**
+# The First 20 Runs Compared with the Other **80**
 
 <QuickCheck>
 <template #task>
 
-First 20 runs: 909 ± 24 km/s. The rest: 838.3 ± 7.2. Combine them?
+First 20 runs: 909.0 ± 23.5 km/s. The rest: 838.3 ± 7.2. Do they agree?
 
 </template>
 <template #answer>
 
-No: z = 70.7 ÷ 24.6 = 2.9. Both ± × 1.95, from the block means: z = 1.5.
+No: z = 70.7 ÷ 24.6 = 2.9. Both ± × 1.95 (block means): yes, z = 1.5.
 
 </template>
 </QuickCheck>
 
 <!--
-**Say:** each ± here is s ÷ √N, which takes the runs as independent; the block means scatter 1.95 times as far. The weighted mean with the small ± would be 844.4 ± 6.9 km/s, 8 below the plain mean, and its ± too small. With the ± enlarged first the two agree and can be combined: 844 ± 13.
-(~1 min)
+**Say:** the 24.6 is √(23.5² + 7.2²). Each ± is s ÷ √N, which takes the runs as independent; the block means scatter 1.95 times as far, so both ± are too small, and with them enlarged the two agree.
+**If asked:** the result stays the plain mean of the 100 runs, 852 ± 15, not a weighted mean of the two: the weights would rest on the s of each part, 104.9 against 64.5, which leaves out what neighbouring runs share, and pull the mean 8 km/s down, to 844.4.
+(~1.5 min)
 -->
 
 ---
@@ -1394,17 +1400,18 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-125.09 ± 0.21 (statistical) ± 0.11 (systematic) GeV. Each part with four times the data, and both together.
+Higgs boson mass, ATLAS and CMS: 125.09 ± 0.21 (statistical) ± 0.11 (systematic) GeV. With four times the data?
 
 </template>
 <template #answer>
 
-0.21 ÷ 2 = 0.105; 0.11 stays; together 0.24 → 0.15.
+0.21 ÷ 2 = 0.105; 0.11 stays. Together 0.24 → 0.15.
 
 </template>
 </QuickCheck>
 
 <!--
+**Say:** the two experiments' combined value of 2015, from all the data of 2011 and 2012. The two parts add in squares: √(0.21² + 0.11²) = 0.24; with four times the data √(0.105² + 0.11²) = 0.15.
 (~1 min)
 -->
 
@@ -1427,7 +1434,7 @@ hideInToc: true
 
 <!--
 **Say:** digits beyond the ± claim a precision nobody has. With the blocks' ±: 299 852 ± 15 km/s. The steps of a calculation keep one digit more than the result.
-(~1.5 min)
+(~2 min)
 -->
 
 ---
@@ -1607,8 +1614,8 @@ hideInToc: true
 | +3 | −4 | 25 | −24 | 1 |
 | −3 | +4 | 25 | −24 | 1 |
 | −3 | −4 | 25 | +24 | 49 |
-| 50 pairs of runs, shuffled: average | | 12 613 | −138 | 12 474 = 111.7² |
-| 50 pairs of neighbouring runs: average | | 12 553 | +6215 | 18 768 = 137.0² |
+| 50 pairs of runs, shuffled: average | | 12 610 | −140 | 12 470 = 111.7² |
+| 50 pairs of neighbouring runs: average | | 12 550 | +6220 | 18 770 = 137.0² |
 
 </div>
 
@@ -1642,8 +1649,8 @@ hideInToc: true
 | Reference | km/s | 299 852.4 lies above it by | ÷ 7.9 | ÷ 15.4 |
 |--|--|--|--|--|
 | in air, given with the file in R (after Stigler, 1977) | 299 734.5 | 117.9 | 14.9 | 7.7 |
-| in air at 24.7 °C: c ÷ 1.000269 | 299 711.9 | 140.5 | 17.8 | 9.1 |
-| c without Michelson's own + 12 (temperature) and + 80 (vacuum) | 299 700.5 | 151.9 | 19.2 | 9.9 |
+| in air at 24.7 °C: c ÷ 1.00027 | 299 712 | 140.4 | 17.8 | 9.1 |
+| c − 80 (vacuum to air) − 12 (Michelson's correction for his warm screw, scale and tape, not in the file) | 299 700.5 | 151.9 | 19.2 | 9.9 |
 | c, in vacuum: not the file's scale | 299 792.5 | 59.9 | 7.6 | 3.9 |
 
 </div>
@@ -1730,7 +1737,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="125.09 ± 0.21 (statistical) ± 0.11 (systematic) GeV. With four times the data, which part halves?"
+  question="The Higgs boson mass in 2015: 125.09 ± 0.21 (statistical) ± 0.11 (systematic) GeV. With four times the data, which part halves?"
   :options="['The statistical one', 'The systematic one', 'Both', 'Neither']"
   :correct="0"
   explanation="The statistical part narrows as 1 ÷ √N: 0.21 ÷ 2 = 0.105. The systematic part does not narrow with more data."
