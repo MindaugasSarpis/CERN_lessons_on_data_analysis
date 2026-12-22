@@ -32,14 +32,15 @@ words).
    step by step; a list as numbered cells; a loop with a counter; a scan
    and its steps for N ids; how two ids compare; halving on the 22 LH
    stations, in Python, and on the whole list (demo); log₂ N; the file out
-   of order.
+   of order (demo).
 3. **A dict** (slides 22–32): a `dict`; a hash as arithmetic on codes;
    sixteen buckets; lookups (demo); list, sorted list and dict compared; a
    tally per country code (demo); the machine check.
 4. **Sorting** (slides 33–48): eight stations; eight volunteers sorted by
    height (with the room); selection sort, its demo, its code and its
    triangle of comparisons; merging; merge sort, its demo and its count;
-   the two ends of the sorted elevations; the median and a percentile.
+   the two ends of the sorted elevations; the median and a percentile
+   (demo).
 5. **Cost** (slides 49–56): the logarithmic axis; N, N log₂ N and all
    pairs (demo); the nearest pair of stations; track finding at LHCb; the
    answer; the recap.
@@ -135,7 +136,7 @@ LAZDIJAI, the 21st VILNIUS; ids left 22, 11, 5, 2), Kaunas `LH000026629`
 5 (the 11th, 17th, 14th, 15th, 16th). In the sorted list of 133 041 ids
 Vilnius takes 17 steps (ids left 133 041, 66 520, 33 260, 16 629, 8314,
 4156, 2077, 1038, 518, 258, 128, 64, 31, 15, 7, 3, 1; the first middle is
-`US1GAMT0005`, line 66 521); the last id, `ZI000067991`, takes 18, the
+`US1GAMT0005`, place 66 521 of the sorted list); the last id, `ZI000067991`, takes 18, the
 most any id needs. 65 536 ids are found in 17 steps, 1970 in 18; the mean
 is 16.03.
 
@@ -152,6 +153,16 @@ five ids with small letters, the first `USS0010k05s` at line 129 752).
 Halving on the file as it comes misses 1192 of the 133 041 ids and reports
 each as not there; after sorting it misses none. Vilnius is line 41 656 in
 the file and in the sorted list alike.
+
+The demo of slide 21 runs the loop on the file as it comes. For
+`USS0010K06S`, line 129 753, it takes 17 steps; at step 14, with 15 ids
+left, the middle is `USS0010k05s` at line 129 752, which compares as
+larger, so the left half is kept and the wanted id is dropped; steps 15 to
+17 read lines 129 748, 129 750 and 129 751, and the answer is "not found".
+On the sorted list the same id is found in 14 steps at place 129 752. For
+Vilnius the file as it comes gives the right answer, 17 steps to line
+41 656: 131 849 of the 133 041 ids are still found, so the fault does not
+show on a few tries.
 
 ### A dict (slides 22–32)
 
@@ -448,6 +459,14 @@ real values the 64 152nd and the 64 153rd are both 269.4 m); the mean
 106.4 m (0.25 × 128 304 = 32 076: the 32 076th and 32 077th are both
 106.4 m), the 75th 607.0 m.
 
+The demo of slide 48 moves the share along the sorted values: 0.75 ×
+128 304 = 96 228 places, 607.0 m; 0.9 × 128 304 = 115 473.6, so the
+115 474th value, 1461.0 m. The mean, 496.2 m, lies between the values at
+70% (485.9 m) and 71% (503.2 m): 90 483 of the 128 304 values, 70.5%, are
+below it. With the 4737 marks put back the list has 133 041 values, the
+first 4737 of them −999.9 m: the value at 3% is −999.9 m, at 4% 0.0 m, and
+91 495 values, 68.8%, are below the mean of 443.0 m.
+
 ### Cost (slides 49–56)
 
 The cost of an algorithm is how its steps grow with N. On a logarithmic
@@ -531,16 +550,17 @@ cores) with CPython 3.14.4, the fastest of a few repeats
 
     **Skip list, in this order:** the 32-bar runs of slides 37 and 43;
     slide 38 (the seminar types the same sort); the bucket-count presses of
-    slide 26; slide 48's quarter places.
+    slide 26; the presses of slide 48 after "with the marks"; the second
+    id of slide 21.
 
     **A Business School block** can take slides 1–32 alone (Searching, A
     Dict and the machine check, 67 min); slide 54 is the physics-specific
     one.
 
-    **Figures and demos:** the static figures (`viz_p06_*`) and the
-    components `HalvingSearch`, `HashBuckets`, `TallyByKey`, `SortSteps`
-    and `CostCurves` are drawn on their own branches; until they arrive the
-    deck cannot be rendered.
+    **Demos:** eight slides of the main path carry one (16, 21, 26, 30,
+    37, 43, 48, 51) and slide 58 of For the Curious; each has a reset
+    button, and the presses are in the slide's note. A demo's state is the
+    same in the presenter window and on the projector.
 
 ## Check yourself
 

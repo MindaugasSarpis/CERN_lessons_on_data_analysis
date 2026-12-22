@@ -592,6 +592,27 @@
    59.0
   ]
  },
+ "elev_below_mean_all": {
+  "how": "of all 133 041 values, the marks included, below their mean, 443.0 m",
+  "unit": "[values, %]",
+  "value": [
+   91495,
+   68.8
+  ]
+ },
+ "elev_below_mean_real": {
+  "agrees": true,
+  "brief": [
+   90483,
+   70.5
+  ],
+  "how": "real values below their mean, 496.2 m",
+  "unit": "[values, %]",
+  "value": [
+   90483,
+   70.5
+  ]
+ },
  "elev_highest": {
   "agrees": true,
   "brief": [
@@ -789,6 +810,234 @@
   "unit": "values",
   "value": 128304
  },
+ "elev_share_all": {
+  "agrees": true,
+  "brief": {
+   "1": [
+    -999.9,
+    [
+     1331
+    ]
+   ],
+   "25": [
+    87.2,
+    [
+     33261
+    ]
+   ],
+   "3": [
+    -999.9,
+    [
+     3992
+    ]
+   ],
+   "4": [
+    0.0,
+    [
+     5322
+    ]
+   ],
+   "50": [
+    258.2,
+    [
+     66521
+    ]
+   ],
+   "75": [
+    580.0,
+    [
+     99781
+    ]
+   ],
+   "90": [
+    1432.0,
+    [
+     119737
+    ]
+   ],
+   "99": [
+    2548.1,
+    [
+     131711
+    ]
+   ]
+  },
+  "how": "the same rule on all 133 041 values, the 4737 marks included",
+  "unit": "[m, places]",
+  "value": {
+   "1": [
+    -999.9,
+    [
+     1331
+    ]
+   ],
+   "25": [
+    87.2,
+    [
+     33261
+    ]
+   ],
+   "3": [
+    -999.9,
+    [
+     3992
+    ]
+   ],
+   "4": [
+    0.0,
+    [
+     5322
+    ]
+   ],
+   "50": [
+    258.2,
+    [
+     66521
+    ]
+   ],
+   "75": [
+    580.0,
+    [
+     99781
+    ]
+   ],
+   "90": [
+    1432.0,
+    [
+     119737
+    ]
+   ],
+   "99": [
+    2548.1,
+    [
+     131711
+    ]
+   ]
+  }
+ },
+ "elev_share_real": {
+  "agrees": true,
+  "brief": {
+   "1": [
+    0.6,
+    [
+     1284
+    ]
+   ],
+   "10": [
+    20.0,
+    [
+     12831
+    ]
+   ],
+   "25": [
+    106.4,
+    [
+     32076,
+     32077
+    ]
+   ],
+   "50": [
+    269.4,
+    [
+     64152,
+     64153
+    ]
+   ],
+   "70": [
+    485.9,
+    [
+     89813
+    ]
+   ],
+   "71": [
+    503.2,
+    [
+     91096
+    ]
+   ],
+   "75": [
+    607.0,
+    [
+     96228,
+     96229
+    ]
+   ],
+   "90": [
+    1461.0,
+    [
+     115474
+    ]
+   ],
+   "99": [
+    2560.3,
+    [
+     127021
+    ]
+   ]
+  },
+  "how": "the course's rule on the 128 304 real values, share in % (SortedShare, slide 48)",
+  "unit": "[m, places]",
+  "value": {
+   "1": [
+    0.6,
+    [
+     1284
+    ]
+   ],
+   "10": [
+    20.0,
+    [
+     12831
+    ]
+   ],
+   "25": [
+    106.4,
+    [
+     32076,
+     32077
+    ]
+   ],
+   "50": [
+    269.4,
+    [
+     64152,
+     64153
+    ]
+   ],
+   "70": [
+    485.9,
+    [
+     89813
+    ]
+   ],
+   "71": [
+    503.2,
+    [
+     91096
+    ]
+   ],
+   "75": [
+    607.0,
+    [
+     96228,
+     96229
+    ]
+   ],
+   "90": [
+    1461.0,
+    [
+     115474
+    ]
+   ],
+   "99": [
+    2560.3,
+    [
+     127021
+    ]
+   ]
+  }
+ },
  "factor_scan_halving_vilnius": {
   "agrees": true,
   "brief": 2450,
@@ -872,6 +1121,199 @@
    19,
    20,
    21
+  ]
+ },
+ "halving_file_found": {
+  "agrees": true,
+  "brief": 131849,
+  "how": "ids the loop finds on the file as it comes: N - 1192",
+  "unit": "ids",
+  "value": 131849
+ },
+ "halving_file_k06": {
+  "agrees": true,
+  "brief": {
+   "found": false,
+   "left": [
+    133041,
+    66520,
+    33260,
+    16630,
+    8315,
+    4157,
+    2078,
+    1038,
+    519,
+    259,
+    129,
+    64,
+    31,
+    15,
+    7,
+    3,
+    1
+   ],
+   "line": 129753,
+   "middle_lines": [
+    66521,
+    99781,
+    116411,
+    124726,
+    128884,
+    130963,
+    129923,
+    129403,
+    129663,
+    129793,
+    129728,
+    129760,
+    129744,
+    129752,
+    129748,
+    129750,
+    129751
+   ],
+   "name": "Timberline",
+   "step14_middle": "USS0010k05s",
+   "step14_verdict": "larger",
+   "steps": 17,
+   "tail_last4": [
+    "J35S",
+    "J43S",
+    "J44S",
+    "J52S",
+    "J55S",
+    "K01S",
+    "K02S",
+    "k05s",
+    "K06S",
+    "M01S",
+    "R04S",
+    "S01S",
+    "C01S",
+    "C02S",
+    "C04S"
+   ],
+   "tail_lines": [
+    129745,
+    129759
+   ]
+  },
+  "how": "USS0010K06S by the loop of slide 15 on the file as it comes (HalvingSearch, slide 21)",
+  "unit": "",
+  "value": {
+   "found": false,
+   "left": [
+    133041,
+    66520,
+    33260,
+    16630,
+    8315,
+    4157,
+    2078,
+    1038,
+    519,
+    259,
+    129,
+    64,
+    31,
+    15,
+    7,
+    3,
+    1
+   ],
+   "line": 129753,
+   "middle_lines": [
+    66521,
+    99781,
+    116411,
+    124726,
+    128884,
+    130963,
+    129923,
+    129403,
+    129663,
+    129793,
+    129728,
+    129760,
+    129744,
+    129752,
+    129748,
+    129750,
+    129751
+   ],
+   "name": "Timberline",
+   "step14_middle": "USS0010k05s",
+   "step14_verdict": "larger",
+   "steps": 17,
+   "tail_last4": [
+    "J35S",
+    "J43S",
+    "J44S",
+    "J52S",
+    "J55S",
+    "K01S",
+    "K02S",
+    "k05s",
+    "K06S",
+    "M01S",
+    "R04S",
+    "S01S",
+    "C01S",
+    "C02S",
+    "C04S"
+   ],
+   "tail_lines": [
+    129745,
+    129759
+   ]
+  }
+ },
+ "halving_file_k06_sorted": {
+  "agrees": true,
+  "brief": [
+   true,
+   14,
+   129752,
+   129756
+  ],
+  "how": "the same id after sorting",
+  "unit": "[found, steps, place, place of USS0010k05s]",
+  "value": [
+   true,
+   14,
+   129752,
+   129756
+  ]
+ },
+ "halving_file_missed_block": {
+  "agrees": true,
+  "brief": [
+   1177,
+   23768,
+   130100
+  ],
+  "how": "where the 1192 stand",
+  "unit": "[missed in lines 23 768-24 944, first missed line, last missed line]",
+  "value": [
+   1177,
+   23768,
+   130100
+  ]
+ },
+ "halving_file_vilnius": {
+  "agrees": true,
+  "brief": [
+   true,
+   17,
+   41656
+  ],
+  "how": "Vilnius by the same loop on the file as it comes",
+  "unit": "[found, steps, line]",
+  "value": [
+   true,
+   17,
+   41656
   ]
  },
  "halving_first_id": {
@@ -1203,6 +1645,21 @@
   "how": "the loop of slide 15 on the sorted ids",
   "unit": "steps",
   "value": 17
+ },
+ "halving_vilnius_tail": {
+  "agrees": true,
+  "brief": [
+   41656,
+   41670,
+   15
+  ],
+  "how": "what is in play at the first step with at most 15 ids left (HalvingSearch, slide 16)",
+  "unit": "[first place, last place, ids]",
+  "value": [
+   41656,
+   41670,
+   15
+  ]
  },
  "hash16_buckets": {
   "agrees": true,

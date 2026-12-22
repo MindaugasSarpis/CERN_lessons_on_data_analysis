@@ -344,8 +344,8 @@ class: demo
 
 <!--
 **Ask:** before the first press: how many ids are left after one step?
-**Do:** press "step" 17 times; "ids left" reads 133 041, 66 520, 33 260, 16 629, 8314, 4156, 2077, 1038, 518, 258, 128, 64, 31, 15, 7, 3, 1. The first middle is `US1GAMT0005`, line 66 521. Then "last id": 18 steps. Then "not in the list", `LH000026731`: 17 steps, "not found", against a scan of 133 041.
-**Say:** the ids are sorted first; each step throws half of what is left away.
+**Do:** press "step" 17 times; "ids left" reads 133 041, 66 520, 33 260, 16 629, 8314, 4156, 2077, 1038, 518, 258, 128, 64, 31, 15, 7, 3, 1. The first middle is `US1GAMT0005`, place 66 521 of the sorted list: "larger: keep the left half". From 15 ids left each id is a cell with its last four characters; the 17th middle is place 41 656, VILNIUS, "found". Then "last id", "all steps": 18 steps, place 133 041. Then "not in the list", `LH000026731`, "all steps": 17 steps, "none left: not found", against a scan of 133 041.
+**Say:** the ids are sorted first; each step throws half of what is left away. A place is a position in the sorted list; Vilnius is place 41 656 there and line 41 656 of the file.
 (~3 min)
 -->
 
@@ -475,39 +475,21 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # Where the File Is Out of **Order**
 
-<div class="grid-2 gap-md mt-md">
+<div class="note-text">8 places out of order: line 129 752 has a small k. Halving answers "not there" for 1192 of the 133 041 ids.</div>
 
-<div class="card card-primary pad-compact">
-
-```text
-129 751  USS0010K02S
-129 752  USS0010k05s
-129 753  USS0010K06S
-```
-
-</div>
-
-<div class="card card-primary pad-compact table-compact">
-
-| Halving | Of 133 041 ids, not found |
-|--|--|
-| on the file as it comes | 1192 |
-| after sorting | 0 |
-
-</div>
-
-</div>
-
-<div class="note-text mt-sm">8 places out of order. Halving does not report it: it answers "not there".</div>
+<HalvingSearch src="p6_halving_file" instruction="Press all steps, then sorted first. Compare the verdicts." class="fig-fill mt-sm" />
 
 <!--
-**Say:** line 129 752 has a small "k": 107 sorts after 75. Halving trusts the order. Check the order once, or sort.
+**Ask:** `USS0010K06S` is line 129 753 of the file: will halving find it?
+**Do:** "all steps": 17 steps. At step 14, 15 ids are left and the cells read J35S … K02S, k05s, K06S, M01S …; the middle is `USS0010k05s`, line 129 752, "larger: keep the left half": K06S, the id wanted, is in the half that is dropped. Steps 15 to 17 read lines 129 748, 129 750, 129 751; then "not found: it is line 129 753"; of 133 041 ids, 1192 are not found. "sorted first", "all steps": found in 14 steps at place 129 752; not found: 0. "Vilnius", "as it comes", "all steps": found in 17 steps, line 41 656.
+**Say:** a small "k" is 107 and sorts after "K", 75: the loop keeps the wrong half and reports no error. 131 849 ids are still found, so nothing looks wrong. Check the order once, or sort.
 **If asked:** the other breaks: a block `CA1…` after `CAN…` at line 24 520, one id `MQC00516271` among `USC…`, `USP00381549` after `USP00CA0003`, four more ids with small letters.
-(~2.5 min)
+(~3 min)
 -->
 
 ---
@@ -620,7 +602,7 @@ class: demo
 <HashBuckets src="p6_hash" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "drop all": the 22 ids fall into 11 of the 16 buckets. Look up VILNIUS: 598, bucket 6, 1 comparison (a scan: 21). VARENA: 605, bucket 13, 3 (a scan: 22). "not a station", `LH000026731`: 599, bucket 7, 4 comparisons, then "not there" (a scan: 22). Buckets to 8, then 4: the average rises from 1.8 to 2.4 to 3.4. Buckets to 32: still 1.8.
+**Do:** "drop next id" three times: PALANGA 595 = 37 × 16 + 3, bucket 3; VEJAYCHAY 600, bucket 8; KLAIPEDA 602, bucket 10. "drop all": the 22 ids fall into 11 of the 16 buckets. Look up VILNIUS: 598, bucket 6, 1 comparison (a scan: 21). VARENA: 605, bucket 13, 3 (a scan: 22). "not a station", `LH000026731`: 599, bucket 7, 4 comparisons, then "not there" (a scan: 22). Buckets to 8, then 4: the average rises from 1.8 to 2.4 to 3.4. Buckets to 32: still 1.8.
 **Ask:** before four presses, a prediction each: VILNIUS's comparisons; "not a station"; the average at 8 buckets; the average at 32.
 **Say:** fewer buckets, fuller buckets. More buckets help only while the hash spreads the keys: the 22 sums lie between 594 and 605, so at 32 no bucket splits. Python's hash spreads its keys, and its table grows with them. The scan's 11.5 is (1 + 22) ÷ 2.
 (~4 min)
@@ -711,7 +693,7 @@ class: demo
 
 <!--
 **Ask:** before "all rows": which code is the largest, and how many keys?
-**Do:** "next row" six times: each row walks to its key and the count rises. "All rows": 218 keys; US 78 570 (59%), AS 17 088 (Australia), CA 9906, BR 5989, MX 5249, IN 3807; LH 22.
+**Do:** "next row" six times: line 28 399, THREE HILLS TOWN, walks to CA; then US, BR, AS, US, US: 6 rows read, 4 keys, US 3, LH 0. "all rows": 133 041 rows, 218 keys; US 78 570 (59%), AS 17 088 (Australia), CA 9906, BR 5989, MX 5249, IN 3807; 207 keys more; LH 22.
 **Say:** one scan per code would cost 218 × 133 041 = 29 million steps; the tally takes one pass.
 **If asked:** the codes are FIPS: AS is Australia, LT is Lesotho. 40 codes have one station each.
 (~3 min)
@@ -884,9 +866,9 @@ class: demo
 
 <!--
 **Ask:** before the presses: which bar goes to the front first?
-**Do:** "compare" seven times: NIDA (3 m) is found and swapped to the front. "Run": the counter stops at 28 comparisons, 3 swaps. Then "32", "run": 496.
+**Do:** "compare" seven times: NIDA (3 m) is the smallest of the pass and swaps with PALANGA (15 m); the first row of dots holds 7. "run": the counter stops at 28 comparisons, 3 swaps; the rows of dots hold 7, 6, 5, 4, 3, 2, 1. Then "32", "run": 496 comparisons, 27 swaps.
 **Ask:** before "run" on 32: how many comparisons?
-**Say:** four times the bars: 496 ÷ 28 = 17.7 times the comparisons, close to 4² = 16.
+**Say:** four times the bars: 496 ÷ 28 = 17.7 times the comparisons, close to 4² = 16. A value already at the front stays: 7 passes, 3 swaps.
 (~3 min)
 -->
 
@@ -1008,7 +990,7 @@ class: demo
 
 <!--
 **Ask:** before "run": how many comparisons on 8? And on 32?
-**Do:** "run" on 8: 15. "32", "run": 116.
+**Do:** "run" on 8: 15 = 4 + 4 + 7, a count at the end of each level's row; at most 3 × 8 = 24. "32", "run": 116 = 16 + 20 + 27 + 22 + 31; at most 5 × 32 = 160.
 **Say:** selection sort on the same 32 took 496. 28 ÷ 15 is about 2; 496 ÷ 116 is about 4: the gap widens as the list grows.
 (~3 min)
 -->
@@ -1118,32 +1100,21 @@ clicks: 3
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # The Median and the Mean of All **Elevations**
 
-<div class="grid-side gap-md mt-sm">
+<div class="note-text">A quarter of the way along: 106.4 m, the 25th <strong>percentile</strong>. The 4737 marks move the mean by 53 m, the median by 11 m.</div>
 
-<img class="fig fig-fill" src="/figures/viz_p06_sorted_elev.svg">
-
-<div class="card card-primary pad-compact table-compact">
-
-| | With the 4 737 marks | Without |
-|--|--|--|
-| Median | 258.2 m | 269.4 m |
-| Mean | 443.0 m | 496.2 m |
-
-</div>
-
-</div>
-
-<div class="note-text mt-sm">A quarter of the way along: 106.4 m, the 25th <strong>percentile</strong>. Three quarters: 607.0 m.</div>
+<SortedShare src="p6_sorted_elev" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the marks move the mean by 53 m and the median by 11 m.
-**If asked:** 128 304 real values: the 64 152nd and 64 153rd are both 269.4 m. A quarter of 128 304 is 32 076: the 32 076th and 32 077th are both 106.4 m.
-(~2 min)
+**Ask:** before the slider moves: what stands a quarter of the way along? And the mean, 496.2 m: how far along is it?
+**Do:** the opening, 50%: 0.5 × 128 304 = 64 152 places, 269.4 m, the median; mean 496.2 m. Slider to 25: 32 076 places, 106.4 m. To 75: 96 228 places, 607.0 m. To 90: 115 473.6 places, the 115 474th value, 1461.0 m. To 70, then 71: 485.9 m, 503.2 m; 70.5% of the values lie below the mean. "with the marks": 133 041 values, the first 4737 flat at −999.9 m; at 50% the 66 521st, 258.2 m; mean 443.0 m. Slider to 3: −999.9 m; to 4: 0.0 m.
+**Say:** a percentile is read off the sorted list: the share times the count, then count along. The marks move the mean by 53 m and the median by 11 m.
+**If asked:** of the 128 304 real values the 64 152nd and 64 153rd are both 269.4 m, the 32 076th and 32 077th both 106.4 m.
+(~3 min)
 -->
 
 ---
@@ -1186,12 +1157,12 @@ class: demo
 
 <div class="note-text">The <strong>cost</strong>: how the steps grow with <em>N</em>. From 1000 to 2000: 2, 2.2 and 4 times.</div>
 
-<CostCurves :n-min="8" :n-max="133041" class="fig-fill mt-sm" />
+<CostCurves src="p6_cost" :n-min="8" :n-max="133041" class="fig-fill mt-sm" />
 
 <!--
 **Ask:** before each press: the pairs from 1000 to 2000; how many marks each curve moves from 1000 to 10 000; what the linear axes show.
-**Do:** preset 8: 8, 24, 28. 1000: 1000, 9966, 499 500. 2000: 2000, 21 932, 1 999 000. 10 000: 10 000, 132 877, 49 995 000. To the end: 133 041; 2 264 559; 8 849 887 320 (the readout adds N² = 17 699 907 681: the pairs are half of it). Switch to linear axes: two curves lie on the floor.
-**Say:** twice the list, four times the pairs: that is "grows as N²". One tenfold step in N, from 1000 to 10 000: N moves up one mark, the pairs two marks, N log₂ N a little more than one. N log₂ N is the size of merge sort's count, not the count: 2.26 million lies between the 2 096 728 counted and the bound 2 394 738.
+**Do:** preset 8: 8, 24, 28. 1000: 1000, 9966, 499 500. 2000: 2000, 21 932, 1 999 000; the column "× from 1000" reads 2, 2.2, 4.0. 1000, then 10 000: 10 000, 132 877, 49 995 000; × 10, 13.3, 100. 133 041: 133 041; 2 264 559; 8 849 887 320; × from 10 000: 13.3, 17.0, 177 (the readout adds N² = 17 699 907 681: the pairs are half of it). "linear axes": two curves lie on the floor.
+**Say:** twice the list, four times the pairs: that is "grows as N²". One tenfold step in N, from 1000 to 10 000: N moves up one mark, the pairs two marks, N log₂ N a little more than one. The open dots are the comparisons counted on the slides before: selection sort's 28, 120, 496 lie on the pairs curve; merge sort's lie under N log₂ N, which is the size of its count, not the count: 2.26 million lies between the 2 096 728 counted and the bound 2 394 738.
 (~3 min)
 -->
 
@@ -1321,7 +1292,7 @@ class: demo
 <SortSteps src="p6_sort" algorithm="insertion" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "run" on 8: 14 comparisons, 9 moves. "32", "run": 181 comparisons, 151 moves.
+**Do:** "run" on 8: 14 comparisons, 9 moves; the dots fill 14 of the 28 places, a pass 1, 1, 2, 2, 5, 2, 1. "32", "run": 181 comparisons, 151 moves.
 -->
 
 ---

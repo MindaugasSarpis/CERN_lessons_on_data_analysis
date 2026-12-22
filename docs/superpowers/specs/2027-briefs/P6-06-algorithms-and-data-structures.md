@@ -491,7 +491,8 @@ slide where it first appears, in the caption or in a comment on its line
 - Caption: "Vilnius: 17 ids read. A scan: 41 656." 8 words.
 - Note: `**Do:**` press "step" 17 times; the readout "ids left" gives
   133 041, 66 520, 33 260, 16 629, 8314, 4156, 2077, 1038, 518, 258, 128,
-  64, 31, 15, 7, 3, 1; the first middle is `US1GAMT0005`, line 66 521.
+  64, 31, 15, 7, 3, 1; the first middle is `US1GAMT0005`, place 66 521 of the
+  sorted list.
   Then "last id": 18 steps. Then "not in the list": 17 steps, "not
   found", against a scan of 133 041. `**Say:**` the ids are sorted first;
   each step throws half away. (~3 min)
@@ -1087,7 +1088,7 @@ lecture's halving by hand.
 - **Readout:** step; ids left; the middle id; "smaller", "larger",
   "found" or "not found"; the scan's count; log₂ N = 17.02.
 - **Numbers (checked):** Vilnius 17 steps, line 41 656, ids left as in
-  1.2, middles `US1GAMT0005` (66 521), `CAN08205900` (33 260),
+  1.2, middles, each with its place in the sorted list, `US1GAMT0005` (66 521), `CAN08205900` (33 260),
   `SF000298630` (49 890), `KZ000038444` (41 575), `MXN00024141` (45 732),
   `MXN00012201` (43 653), `MXN00007021` (42 614), `MXN00002020` (42 094),
   `ML000061270` (41 834), `LYM00062120` (41 704), `LH000026515` (41 639),

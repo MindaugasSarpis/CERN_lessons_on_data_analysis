@@ -1,0 +1,766 @@
+{
+ "N": 133041,
+ "breaks": 8,
+ "found": 131849,
+ "log2_N": 17.02,
+ "missed": 1192,
+ "preset_order": [
+  "USS0010K06S",
+  "Vilnius"
+ ],
+ "presets": {
+  "USS0010K06S": {
+   "found": false,
+   "in_list_line": 129753,
+   "line": null,
+   "scan": 129753,
+   "steps": 17,
+   "tail": [
+    {
+     "id": "USS0010J35S",
+     "line": 129745
+    },
+    {
+     "id": "USS0010J43S",
+     "line": 129746
+    },
+    {
+     "id": "USS0010J44S",
+     "line": 129747
+    },
+    {
+     "id": "USS0010J52S",
+     "line": 129748
+    },
+    {
+     "id": "USS0010J55S",
+     "line": 129749
+    },
+    {
+     "id": "USS0010K01S",
+     "line": 129750
+    },
+    {
+     "id": "USS0010K02S",
+     "line": 129751
+    },
+    {
+     "id": "USS0010k05s",
+     "line": 129752
+    },
+    {
+     "id": "USS0010K06S",
+     "line": 129753
+    },
+    {
+     "id": "USS0010M01S",
+     "line": 129754
+    },
+    {
+     "id": "USS0010R04S",
+     "line": 129755
+    },
+    {
+     "id": "USS0010S01S",
+     "line": 129756
+    },
+    {
+     "id": "USS0011C01S",
+     "line": 129757
+    },
+    {
+     "id": "USS0011C02S",
+     "line": 129758
+    },
+    {
+     "id": "USS0011C04S",
+     "line": 129759
+    }
+   ],
+   "trace": [
+    {
+     "left": 133041,
+     "middle_id": "US1GAMT0007",
+     "middle_line": 66521,
+     "name": "CAMILLA 1.5 SSW",
+     "verdict": "smaller"
+    },
+    {
+     "left": 66520,
+     "middle_id": "US1TXWA0038",
+     "middle_line": 99781,
+     "name": "BRENHAM 3.8 NNW",
+     "verdict": "smaller"
+    },
+    {
+     "left": 33260,
+     "middle_id": "USC00273855",
+     "middle_line": 116411,
+     "name": "HANOVER 2",
+     "verdict": "smaller"
+    },
+    {
+     "left": 16630,
+     "middle_id": "USC00444446",
+     "middle_line": 124726,
+     "name": "JONESVILLE",
+     "verdict": "smaller"
+    },
+    {
+     "left": 8315,
+     "middle_id": "USR0000MHCK",
+     "middle_line": 128884,
+     "name": "HANCOCK MISSISSIPPI",
+     "verdict": "smaller"
+    },
+    {
+     "left": 4157,
+     "middle_id": "USW00014741",
+     "middle_line": 130963,
+     "name": "BROOKVILLE FAA AP",
+     "verdict": "larger"
+    },
+    {
+     "left": 2078,
+     "middle_id": "USS0013E06S",
+     "middle_line": 129923,
+     "name": "Moonshine",
+     "verdict": "larger"
+    },
+    {
+     "left": 1038,
+     "middle_id": "USR0000WABE",
+     "middle_line": 129403,
+     "name": "ABERNATHY MOUNTAIN WASHINGTON",
+     "verdict": "smaller"
+    },
+    {
+     "left": 519,
+     "middle_id": "USS0009F25S",
+     "middle_line": 129663,
+     "name": "Cold Springs",
+     "verdict": "smaller"
+    },
+    {
+     "left": 259,
+     "middle_id": "USS0011H36S",
+     "middle_line": 129793,
+     "name": "Tony Grove Lake",
+     "verdict": "larger"
+    },
+    {
+     "left": 129,
+     "middle_id": "USS0010G23S",
+     "middle_line": 129728,
+     "name": "Willow Creek",
+     "verdict": "smaller"
+    },
+    {
+     "left": 64,
+     "middle_id": "USS0011D08S",
+     "middle_line": 129760,
+     "name": "Clover Meadow",
+     "verdict": "larger"
+    },
+    {
+     "left": 31,
+     "middle_id": "USS0010J30S",
+     "middle_line": 129744,
+     "name": "Brown Duck",
+     "verdict": "smaller"
+    },
+    {
+     "left": 15,
+     "middle_id": "USS0010k05s",
+     "middle_line": 129752,
+     "name": "Corral",
+     "verdict": "larger"
+    },
+    {
+     "left": 7,
+     "middle_id": "USS0010J52S",
+     "middle_line": 129748,
+     "name": "Trial Lake",
+     "verdict": "smaller"
+    },
+    {
+     "left": 3,
+     "middle_id": "USS0010K01S",
+     "middle_line": 129750,
+     "name": "Indian Canyon",
+     "verdict": "smaller"
+    },
+    {
+     "left": 1,
+     "middle_id": "USS0010K02S",
+     "middle_line": 129751,
+     "name": "White River #1",
+     "verdict": "smaller"
+    }
+   ],
+   "wanted": "USS0010K06S",
+   "wanted_name": "Timberline"
+  },
+  "Vilnius": {
+   "found": true,
+   "in_list_line": 41656,
+   "line": 41656,
+   "scan": 41656,
+   "steps": 17,
+   "tail": [
+    {
+     "id": "LH000026730",
+     "line": 41656
+    },
+    {
+     "id": "LH000026737",
+     "line": 41657
+    },
+    {
+     "id": "LIM00065660",
+     "line": 41658
+    },
+    {
+     "id": "LO000011934",
+     "line": 41659
+    },
+    {
+     "id": "LOE00105562",
+     "line": 41660
+    },
+    {
+     "id": "LOE00116344",
+     "line": 41661
+    },
+    {
+     "id": "LOE00116364",
+     "line": 41662
+    },
+    {
+     "id": "LOM00011826",
+     "line": 41663
+    },
+    {
+     "id": "LOM00011903",
+     "line": 41664
+    },
+    {
+     "id": "LQC00914701",
+     "line": 41665
+    },
+    {
+     "id": "LQW00020603",
+     "line": 41666
+    },
+    {
+     "id": "LQW00020604",
+     "line": 41667
+    },
+    {
+     "id": "LT002073370",
+     "line": 41668
+    },
+    {
+     "id": "LT002334390",
+     "line": 41669
+    },
+    {
+     "id": "LT002638590",
+     "line": 41670
+    }
+   ],
+   "trace": [
+    {
+     "left": 133041,
+     "middle_id": "US1GAMT0007",
+     "middle_line": 66521,
+     "name": "CAMILLA 1.5 SSW",
+     "verdict": "larger"
+    },
+    {
+     "left": 66520,
+     "middle_id": "CAN08204577",
+     "middle_line": 33260,
+     "name": "RIVER JOHN",
+     "verdict": "smaller"
+    },
+    {
+     "left": 33260,
+     "middle_id": "SF000300880",
+     "middle_line": 49890,
+     "name": "GOUNA (BOS)",
+     "verdict": "larger"
+    },
+    {
+     "left": 16629,
+     "middle_id": "KZ000038444",
+     "middle_line": 41575,
+     "name": "UROCICE-BUZAY",
+     "verdict": "smaller"
+    },
+    {
+     "left": 8314,
+     "middle_id": "MXN00024142",
+     "middle_line": 45732,
+     "name": "LA PRESA",
+     "verdict": "larger"
+    },
+    {
+     "left": 4156,
+     "middle_id": "MXN00012202",
+     "middle_line": 43653,
+     "name": "LA GARITA",
+     "verdict": "larger"
+    },
+    {
+     "left": 2077,
+     "middle_id": "MXN00007022",
+     "middle_line": 42614,
+     "name": "PLAYAS DE CATAZAJA",
+     "verdict": "larger"
+    },
+    {
+     "left": 1038,
+     "middle_id": "MXN00002021",
+     "middle_line": 42094,
+     "name": "EL PINAL",
+     "verdict": "larger"
+    },
+    {
+     "left": 518,
+     "middle_id": "ML000061270",
+     "middle_line": 41834,
+     "name": "KITA",
+     "verdict": "larger"
+    },
+    {
+     "left": 258,
+     "middle_id": "LYM00062120",
+     "middle_line": 41704,
+     "name": "GARIAT EL-SHARGHIA",
+     "verdict": "larger"
+    },
+    {
+     "left": 128,
+     "middle_id": "LH000026515",
+     "middle_line": 41639,
+     "name": "TELCHAJ",
+     "verdict": "smaller"
+    },
+    {
+     "left": 64,
+     "middle_id": "LT002970830",
+     "middle_line": 41671,
+     "name": "LERIBE",
+     "verdict": "larger"
+    },
+    {
+     "left": 31,
+     "middle_id": "LH000026728",
+     "middle_line": 41655,
+     "name": "LAZDIJAI",
+     "verdict": "smaller"
+    },
+    {
+     "left": 15,
+     "middle_id": "LOM00011826",
+     "middle_line": 41663,
+     "name": "PIESTANY",
+     "verdict": "larger"
+    },
+    {
+     "left": 7,
+     "middle_id": "LO000011934",
+     "middle_line": 41659,
+     "name": "POPRAD/TATRY",
+     "verdict": "larger"
+    },
+    {
+     "left": 3,
+     "middle_id": "LH000026737",
+     "middle_line": 41657,
+     "name": "VARENA",
+     "verdict": "larger"
+    },
+    {
+     "left": 1,
+     "middle_id": "LH000026730",
+     "middle_line": 41656,
+     "name": "VILNIUS",
+     "verdict": "found"
+    }
+   ],
+   "wanted": "LH000026730",
+   "wanted_name": "VILNIUS"
+  }
+ },
+ "sorted": false,
+ "sorted_first": {
+  "missed": 0,
+  "presets": {
+   "USS0010K06S": {
+    "found": true,
+    "in_list_place": 129752,
+    "line": 129752,
+    "scan": 129752,
+    "steps": 14,
+    "tail": [
+     {
+      "id": "USS0010J35S",
+      "place": 129745
+     },
+     {
+      "id": "USS0010J43S",
+      "place": 129746
+     },
+     {
+      "id": "USS0010J44S",
+      "place": 129747
+     },
+     {
+      "id": "USS0010J52S",
+      "place": 129748
+     },
+     {
+      "id": "USS0010J55S",
+      "place": 129749
+     },
+     {
+      "id": "USS0010K01S",
+      "place": 129750
+     },
+     {
+      "id": "USS0010K02S",
+      "place": 129751
+     },
+     {
+      "id": "USS0010K06S",
+      "place": 129752
+     },
+     {
+      "id": "USS0010M01S",
+      "place": 129753
+     },
+     {
+      "id": "USS0010R04S",
+      "place": 129754
+     },
+     {
+      "id": "USS0010S01S",
+      "place": 129755
+     },
+     {
+      "id": "USS0010k05s",
+      "place": 129756
+     },
+     {
+      "id": "USS0011C01S",
+      "place": 129757
+     },
+     {
+      "id": "USS0011C02S",
+      "place": 129758
+     },
+     {
+      "id": "USS0011C04S",
+      "place": 129759
+     }
+    ],
+    "trace": [
+     {
+      "left": 133041,
+      "middle_id": "US1GAMT0005",
+      "middle_place": 66521,
+      "name": "CAMILLA 6.4 NE",
+      "verdict": "smaller"
+     },
+     {
+      "left": 66520,
+      "middle_id": "US1TXWA0037",
+      "middle_place": 99781,
+      "name": "BRENHAM 1.5 NW",
+      "verdict": "smaller"
+     },
+     {
+      "left": 33260,
+      "middle_id": "USC00273850",
+      "middle_place": 116411,
+      "name": "HANOVER",
+      "verdict": "smaller"
+     },
+     {
+      "left": 16630,
+      "middle_id": "USC00444414",
+      "middle_place": 124726,
+      "name": "JOHN H KERR DAM",
+      "verdict": "smaller"
+     },
+     {
+      "left": 8315,
+      "middle_id": "USR0000MHCK",
+      "middle_place": 128884,
+      "name": "HANCOCK MISSISSIPPI",
+      "verdict": "smaller"
+     },
+     {
+      "left": 4157,
+      "middle_id": "USW00014741",
+      "middle_place": 130963,
+      "name": "BROOKVILLE FAA AP",
+      "verdict": "larger"
+     },
+     {
+      "left": 2078,
+      "middle_id": "USS0013E06S",
+      "middle_place": 129923,
+      "name": "Moonshine",
+      "verdict": "larger"
+     },
+     {
+      "left": 1038,
+      "middle_id": "USR0000WABE",
+      "middle_place": 129403,
+      "name": "ABERNATHY MOUNTAIN WASHINGTON",
+      "verdict": "smaller"
+     },
+     {
+      "left": 519,
+      "middle_id": "USS0009F25S",
+      "middle_place": 129663,
+      "name": "Cold Springs",
+      "verdict": "smaller"
+     },
+     {
+      "left": 259,
+      "middle_id": "USS0011H36S",
+      "middle_place": 129793,
+      "name": "Tony Grove Lake",
+      "verdict": "larger"
+     },
+     {
+      "left": 129,
+      "middle_id": "USS0010G23S",
+      "middle_place": 129728,
+      "name": "Willow Creek",
+      "verdict": "smaller"
+     },
+     {
+      "left": 64,
+      "middle_id": "USS0011D08S",
+      "middle_place": 129760,
+      "name": "Clover Meadow",
+      "verdict": "larger"
+     },
+     {
+      "left": 31,
+      "middle_id": "USS0010J30S",
+      "middle_place": 129744,
+      "name": "Brown Duck",
+      "verdict": "smaller"
+     },
+     {
+      "left": 15,
+      "middle_id": "USS0010K06S",
+      "middle_place": 129752,
+      "name": "Timberline",
+      "verdict": "found"
+     }
+    ],
+    "wanted": "USS0010K06S",
+    "wanted_name": "Timberline"
+   },
+   "Vilnius": {
+    "found": true,
+    "in_list_place": 41656,
+    "line": 41656,
+    "scan": 41656,
+    "steps": 17,
+    "tail": [
+     {
+      "id": "LH000026730",
+      "place": 41656
+     },
+     {
+      "id": "LH000026737",
+      "place": 41657
+     },
+     {
+      "id": "LIM00065660",
+      "place": 41658
+     },
+     {
+      "id": "LO000011934",
+      "place": 41659
+     },
+     {
+      "id": "LOE00105562",
+      "place": 41660
+     },
+     {
+      "id": "LOE00116344",
+      "place": 41661
+     },
+     {
+      "id": "LOE00116364",
+      "place": 41662
+     },
+     {
+      "id": "LOM00011826",
+      "place": 41663
+     },
+     {
+      "id": "LOM00011903",
+      "place": 41664
+     },
+     {
+      "id": "LQC00914701",
+      "place": 41665
+     },
+     {
+      "id": "LQW00020603",
+      "place": 41666
+     },
+     {
+      "id": "LQW00020604",
+      "place": 41667
+     },
+     {
+      "id": "LT002073370",
+      "place": 41668
+     },
+     {
+      "id": "LT002334390",
+      "place": 41669
+     },
+     {
+      "id": "LT002638590",
+      "place": 41670
+     }
+    ],
+    "trace": [
+     {
+      "left": 133041,
+      "middle_id": "US1GAMT0005",
+      "middle_place": 66521,
+      "name": "CAMILLA 6.4 NE",
+      "verdict": "larger"
+     },
+     {
+      "left": 66520,
+      "middle_id": "CAN08205900",
+      "middle_place": 33260,
+      "name": "TRAFALGAR",
+      "verdict": "smaller"
+     },
+     {
+      "left": 33260,
+      "middle_id": "SF000298630",
+      "middle_place": 49890,
+      "name": "MILLWOOD (BOS)",
+      "verdict": "larger"
+     },
+     {
+      "left": 16629,
+      "middle_id": "KZ000038444",
+      "middle_place": 41575,
+      "name": "UROCICE-BUZAY",
+      "verdict": "smaller"
+     },
+     {
+      "left": 8314,
+      "middle_id": "MXN00024141",
+      "middle_place": 45732,
+      "name": "E.T.A. 214 SAN VICENTE TANCUA",
+      "verdict": "larger"
+     },
+     {
+      "left": 4156,
+      "middle_id": "MXN00012201",
+      "middle_place": 43653,
+      "name": "COSTA AZUL",
+      "verdict": "larger"
+     },
+     {
+      "left": 2077,
+      "middle_id": "MXN00007021",
+      "middle_place": 42614,
+      "name": "CATARINITAS",
+      "verdict": "larger"
+     },
+     {
+      "left": 1038,
+      "middle_id": "MXN00002020",
+      "middle_place": 42094,
+      "name": "EL MAYOR",
+      "verdict": "larger"
+     },
+     {
+      "left": 518,
+      "middle_id": "ML000061270",
+      "middle_place": 41834,
+      "name": "KITA",
+      "verdict": "larger"
+     },
+     {
+      "left": 258,
+      "middle_id": "LYM00062120",
+      "middle_place": 41704,
+      "name": "GARIAT EL-SHARGHIA",
+      "verdict": "larger"
+     },
+     {
+      "left": 128,
+      "middle_id": "LH000026515",
+      "middle_place": 41639,
+      "name": "TELCHAJ",
+      "verdict": "smaller"
+     },
+     {
+      "left": 64,
+      "middle_id": "LT002970830",
+      "middle_place": 41671,
+      "name": "LERIBE",
+      "verdict": "larger"
+     },
+     {
+      "left": 31,
+      "middle_id": "LH000026728",
+      "middle_place": 41655,
+      "name": "LAZDIJAI",
+      "verdict": "smaller"
+     },
+     {
+      "left": 15,
+      "middle_id": "LOM00011826",
+      "middle_place": 41663,
+      "name": "PIESTANY",
+      "verdict": "larger"
+     },
+     {
+      "left": 7,
+      "middle_id": "LO000011934",
+      "middle_place": 41659,
+      "name": "POPRAD/TATRY",
+      "verdict": "larger"
+     },
+     {
+      "left": 3,
+      "middle_id": "LH000026737",
+      "middle_place": 41657,
+      "name": "VARENA",
+      "verdict": "larger"
+     },
+     {
+      "left": 1,
+      "middle_id": "LH000026730",
+      "middle_place": 41656,
+      "name": "VILNIUS",
+      "verdict": "found"
+     }
+    ],
+    "wanted": "LH000026730",
+    "wanted_name": "VILNIUS"
+   }
+  }
+ }
+}

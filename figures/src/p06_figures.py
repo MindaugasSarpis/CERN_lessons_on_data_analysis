@@ -171,7 +171,7 @@ def _opening():
     down to line 41 656; halving reads 17 lines, drawn where they are."""
     line = _same(VILNIUS["line"], "scan_vilnius")
     trace = HALVING["presets"]["Vilnius"]["trace"]
-    middles = [t["middle_line"] for t in trace]
+    middles = [t["middle_place"] for t in trace]
     lo, hi, mine = 1, N, []
     while not mine or mine[-1] != line:           # the same halving, on line numbers
         mid = (lo + hi) // 2
@@ -225,12 +225,12 @@ def _cells():
     with their ids; an arrow to cell 66 520, one step as for cell 0."""
     first4_last = num("cells_first4_last")
     middle = HALVING["presets"]["Vilnius"]["trace"][0]     # the middle line of the file
-    assert middle["middle_line"] == (1 + N) // 2 == 66521
+    assert middle["middle_place"] == (1 + N) // 2 == 66521
     assert first4_last[-1] == num("halving_last_id")[0]
     assert first4_last[0] == num("halving_first_id")[0]
     cells = [(k, first4_last[k], None) for k in range(4)]
     cells += [(VILNIUS["line"] - 1, VILNIUS["id"], "VILNIUS"),
-              (middle["middle_line"] - 1, middle["middle_id"], None),
+              (middle["middle_place"] - 1, middle["middle_id"], None),
               (N - 1, first4_last[-1], None)]
     assert [c[0] for c in cells] == [0, 1, 2, 3, 41655, 66520, 133040]
 
