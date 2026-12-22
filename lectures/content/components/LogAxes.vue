@@ -29,7 +29,8 @@
     ruler      two clicked points are measured against each other: a bracket
                between their heights, and in the readout the factor, how many
                tenfold steps and how many doublings it is; a third click
-               starts again
+               starts the next pair, and the bracket before it stays in grey;
+               the brackets are left out behind the names
     syncId     a suffix for a second copy on one slide
 
   Click a point: its two numbers in the readout. A label that would cover
@@ -107,6 +108,7 @@ const state = useDemoSync(`LogAxes${props.syncId}`, {
   dbl: false,           // the doubling line
   pick: null,           // the point whose numbers are shown
   from: null,           // ruler: the point clicked before it
+  prev: null,           // ruler: the pair measured before, [from, pick], drawn in grey
 })
 const bothLin = computed(() => !state.xLog && !state.yLog)
 const bothLog = computed(() => state.xLog && state.yLog)
@@ -262,14 +264,16 @@ const dblPath = computed(() => {
 })
 
 // ---- the ruler: two clicked points, the lower one first ---------------------------------------------
-const pair = computed(() => {
-  if (!props.ruler || state.from == null || state.pick == null) return null
-  const two = [state.from, state.pick].map((i) => marks.value.find((q) => q.i === i))
+function bracket(i, j) {
+  if (!props.ruler || i == null || j == null) return null
+  const two = [i, j].map((k) => marks.value.find((q) => q.i === k))
   if (two.some((q) => !q || q.y <= 0)) return null
   const [a, b] = two[0].y <= two[1].y ? two : [two[1], two[0]]
   const f = b.y / a.y
   return { a, b, f, tens: Math.log10(f), twos: Math.log2(f) }
-})
+}
+const pair = computed(() => bracket(state.from, state.pick))
+const before = computed(() => (state.prev ? bracket(...state.prev) : null))
 const inWords = (v, sig) => (v >= 1e9 ? `${fmt(Number((v / 1e9).toPrecision(sig)))} billion` : v >= 1e6 ? `${fmt(Number((v / 1e6).toPrecision(sig)))} million` : fmt(v, { digits: v < 10 ? 1 : 0 }))
 
 // ---- pointer ---------------------------------------------------------------------------------------
@@ -284,7 +288,10 @@ function onPress(p) {
   }
   if (hit && props.ruler) {
     grab = null
-    if (state.pick === hit.i) { state.pick = null; state.from = null } else { state.from = state.from == null ? state.pick : null; state.pick = hit.i }
+    if (state.pick === hit.i) { state.pick = null; state.from = null; state.prev = null; return }
+    if (state.from != null) state.prev = [state.from, state.pick]
+    state.from = state.from == null ? state.pick : null
+    state.pick = hit.i
     return
   }
   if (hit) { state.pick = state.pick === hit.i ? null : hit.i; grab = null; return }
@@ -409,11 +416,21 @@ const instruction = computed(() => (props.ruler ? 'Switch the axis. Click two po
         </g>
         <DemoAxes :axis="ax" :clip="id" />
         <g v-if="ax.ready">
-          <template v-if="pair">
+          <mask v-if="pair || before" :id="`${id}-names`" maskUnits="userSpaceOnUse" :x="0" :y="0" :width="ax.box.r + 40" :height="ax.box.b + 40">
+            <rect x="0" y="0" :width="ax.box.r + 40" :height="ax.box.b + 40" fill="#fff" />
+            <template v-for="p in marks" :key="'m' + p.i">
+              <rect v-if="p.label" :x="p.label.x - (p.label.anchor === 'end' ? p.name.length * 5.9 + 3 : 3)" :y="p.label.y - 9" :width="p.name.length * 5.9 + 6" height="18" fill="#000" />
+            </template>
+          </mask>
+          <g v-if="before" class="lga-before" :mask="`url(#${id}-names)`">
+            <path class="lga-ruler-foot" :d="`M${before.a.px} ${before.a.py}H${before.b.px}`" />
+            <path class="lga-ruler" :d="`M${before.b.px - 5} ${before.a.py}h10M${before.b.px} ${before.a.py}V${before.b.py}`" />
+          </g>
+          <g v-if="pair" :mask="`url(#${id}-names)`">
             <path class="lga-ruler-foot" :d="`M${pair.a.px} ${pair.a.py}H${pair.b.px}`" />
             <path class="lga-ruler" :d="`M${pair.b.px - 5} ${pair.a.py}h10M${pair.b.px} ${pair.a.py}V${pair.b.py}`" />
-            <circle class="lga-ring" :cx="marks[state.from].px" :cy="marks[state.from].py" r="9" />
-          </template>
+          </g>
+          <circle v-if="pair" class="lga-ring" :cx="marks[state.from].px" :cy="marks[state.from].py" r="9" />
           <circle v-if="state.pick != null && marks[state.pick]" class="lga-ring" :cx="marks[state.pick].px" :cy="marks[state.pick].py" r="9" />
           <circle v-for="p in marks" :key="'p' + p.i" class="dm-point" :cx="p.px" :cy="p.py" r="4.5" />
           <template v-for="p in marks" :key="'l' + p.i">
@@ -440,4 +457,5 @@ const instruction = computed(() => (props.ruler ? 'Switch the axis. Click two po
 .lga-ring { fill: none; stroke: var(--demo-c1); stroke-width: 1.8; }
 .lga-ruler { fill: none; stroke: var(--demo-c1); stroke-width: 2.4; }
 .lga-ruler-foot { fill: none; stroke: var(--demo-c1); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.lga-before .lga-ruler, .lga-before .lga-ruler-foot { stroke: var(--dim); }
 </style>

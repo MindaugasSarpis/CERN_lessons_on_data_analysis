@@ -408,8 +408,8 @@ assert Fraction(13421772, 2 ** 27) == Fraction(float(trunc))
 put("mass0_above", f"{float(nxt):.13f}".rstrip("0"), "", "the float32 just above the stored mass, exact decimal")
 assert Fraction(float(nxt)) == Fraction("1880.649169921875")
 put("f32_0p1_power", -4, "", "0.1 = 1.6 x 2^-4")
-# The places right of the point, and the digits found by doubling (slides "Places Right
-# of the Binary Point", "0.1 Has No End in Binary").
+# The places right of the point, and the digits found by doubling (slides "Binary Places, Each
+# Half of the One Before", "0.1 Has No End in Binary").
 put("binary_places", {f"2^-{k}": 2.0 ** -k for k in range(1, 5)}, "", "1/2, 1/4, 1/8, 1/16")
 put("binary_0p101", 1 / 2 + 1 / 8, "", "0.101 in binary = 1/2 + 1/8")
 put("binary_0p11", 1 / 2 + 1 / 4, "", "0.11 in binary = 1/2 + 1/4")
@@ -635,7 +635,7 @@ def between(v):
 
 put("tr_2300_between_marks_pct", between(2300), "%", "from 10^3 to 10^4")
 put("tr_pentium_between_marks_pct", between(3_100_000), "%", "from 10^6 to 10^7")
-put("half_a_tenfold_step", r(math.sqrt(10), 2), "", "3.16 x 3.16 = 10 (9.99)")
+put("half_a_tenfold_step", r(math.sqrt(10), 2), "", "3.16 x 3.16 = 9.99, about 10")
 put("tr_steps_4004_to_pentium", {"factor": r(3.1e6 / 2300, 0), "tenfold": r(math.log10(3.1e6 / 2300), 1),
                                  "doublings": r(math.log2(3.1e6 / 2300), 1)}, "", "LogAxes, two points")
 put("tr_steps_8086_to_pentium4", {"factor": r(42e6 / 29000, 0), "tenfold": r(math.log10(42e6 / 29000), 1),
@@ -652,7 +652,7 @@ t_full = 2 * t_half + T_OR
 t_chain = 8 * t_full
 put("adder_transistors", {"XOR": t_xor, "half_adder": t_half, "full_adder": t_full, "chain_of_8": t_chain}, "transistors",
     "6 + 6 + 2 + 6; 20 + 6; 2 x 26 + 6; 8 x 58")
-put("adders_in_the_4004", r(2300 / t_chain, 2), "", "2300 / 464")
+put("adders_in_the_4004", r(2300 / t_chain, 2), "", "2300 / 464: about 5")
 put("adders_in_the_m2_pro", r(40e9 / t_chain / 1e6, 1), "million", "40e9 / 464")
 
 # ---------------------------------------------------------------- memory levels, tape

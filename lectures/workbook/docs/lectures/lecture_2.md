@@ -178,7 +178,9 @@ is 0.000244. For 0.1 the last digit kept is worth 2⁻²⁷: 0.1 × 2²⁷ =
 13 421 772.8, rounded to 13 421 773, so 0.1 is stored as 0.100000001490116.
 The float just below is 0.0999999940395355. The step grows with the number:
 0.0000000075 near 0.1, 0.00012 near the mass, 2 from 16 777 216 on, where
-16 777 217 is stored as 16 777 216. In 64-bit floats, which keep 53
+16 777 217 is stored as 16 777 216: it lies exactly halfway between two
+floats, 16 777 216 and 16 777 218, and the rule for a tie takes the pattern
+whose last bit is 0. In 64-bit floats, which keep 53
 binary digits (about 16 decimal), 0.1 + 0.2 gives 0.30000000000000004.
 Measured numbers are therefore compared within a tolerance.
 
@@ -207,8 +209,9 @@ and OR 6 (Wikipedia, "Transistor count", section "Logic functions", read on
 22 December 2026). The lecture's adder can then be counted. XOR = (A OR B)
 AND NOT (A AND B) has four gates: 6 + 6 + 2 + 6 = 20. A half adder, XOR and
 AND, has 26; a full adder, two half adders and an OR, 2 × 26 + 6 = 58; eight
-in a chain 464. The Intel 4004 of 1971, with 2300 transistors, had as many as
-five such adders; the 40 billion of an M2 Pro would make 86 million.
+in a chain 464. The Intel 4004 of 1971, with 2300 transistors, had about as
+many transistors as five such adders (2300 ÷ 464 = 4.96); the 40 billion of an
+M2 Pro would make about 86 million.
 Designers draw a full adder directly, with 24 transistors (the same table),
 so a chip's own eight-column adder needs 192.
 
@@ -249,7 +252,7 @@ points lie on zero. On a logarithmic axis each mark is ten times the one
 below, so equal distances are equal factors and the counts fall on a
 straight line. A value between two marks is placed by factors too: half a
 step up is the factor that gives 10 when it is used twice, 3.16 (3.16 × 3.16
-= 10), so 3.1 million stands about halfway from 10⁶ to 10⁷, where a linear
+≈ 10), so 3.1 million stands about halfway from 10⁶ to 10⁷, where a linear
 scale between the same two marks would put it at 23%. 2300 stands 36% of the
 way from 10³ to 10⁴ (14% on a linear scale).
 
@@ -258,9 +261,12 @@ are 1024, about a thousand, so a million is about twenty doublings; 90 lies
 between 2⁶ = 64 and 2⁷ = 128, six to seven more. That is 26 to 27 doublings
 (26.4 with a calculator) in 53 years: 53 ÷ 27 = 1.96 to 53 ÷ 26 = 2.04 years
 each, Moore's observation. The B200's 208 billion are two dies in one
-package. With another last chip the time changes little: 2.2 years to the M2
-Pro (24 doublings in 52 years), 2.0 to the H100 (25 in 51), 2.0 to 2.1 to one
-die of the B200 (25 to 26 in 53). The ruler of the demo measures the factor
+package. With another last chip, counted the same way, the time changes little.
+To the M2 Pro the factor is 17 million, and 17 lies between 2⁴ and 2⁵: 24 to
+25 doublings in 52 years, 2.1 to 2.2 years each. To the H100 it is 35 million,
+between 2⁵ and 2⁶: 25 to 26 in 51 years, 2.0 each. To one die of the B200 it is
+45 million: 25 to 26 in 53 years, 2.0 to 2.1 each. (With a calculator: 24.1,
+25.1 and 25.4 doublings.) The ruler of the demo measures the factor
 between any two chips: from the 8086 to the Pentium 4 × 1448 in 22 years,
 from the 80386 to the Core 2 Duo × 1058 in 21, two brackets of nearly the same
 length. Sources: `docs/research/2026-12-week9-hardware-facts.md`.

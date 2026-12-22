@@ -429,23 +429,25 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: fill
+clicks: 7
 ---
 
 # Powers of Ten, Each a Tenth of the One **Before**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_0.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_1.svg">
+<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_2.svg">
+<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_3.svg">
+<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_4.svg">
+<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_5.svg">
+<img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_6.svg">
+<img v-if="$clicks === 7" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_7.svg">
 
-|  | 10³ | <span v-click="1">10²</span> | <span v-click="2">10¹</span> | <span v-click="3">10⁰</span> | <span v-click="4">10⁻¹</span> | <span v-click="5">10⁻²</span> | <span v-click="6">10⁻³</span> | <span v-click="7">10⁻⁴</span> |
-|--|--|--|--|--|--|--|--|--|
-| Value | 1000 | <span v-click="1">100</span> | <span v-click="2">10</span> | <span v-click="3">1</span> | <span v-click="4">0.1</span> | <span v-click="5">0.01</span> | <span v-click="6">0.001</span> | <span v-click="7">0.0001</span> |
-| Found by | 10 × 10 × 10 | <span v-click="1">1000 ÷ 10</span> | <span v-click="2">100 ÷ 10</span> | <span v-click="3">10 ÷ 10</span> | <span v-click="4">1 ÷ 10</span> | <span v-click="5">0.1 ÷ 10</span> | <span v-click="6">0.01 ÷ 10</span> | <span v-click="7">0.001 ÷ 10</span> |
-
-</div>
-
-<div v-click="7" class="note-text mt-md">10⁻⁴: four divisions by ten from 1, so 0.0001 = 1 ÷ 10 000.</div>
+<div v-click="7" class="note-text mt-sm">10⁻⁴: four divisions by ten from 1, so 0.0001 = 1 ÷ 10 000.</div>
 
 <!--
-**Do:** seven clicks, one column each; say the division aloud: 1000 ÷ 10 = 100, the power falls from 3 to 2.
+**Do:** seven clicks, one power each; say both arrows aloud: the value 1000 ÷ 10 = 100, the power 3 − 1 = 2.
 **Ask:** after 10¹: what must 10⁰ be? 10 ÷ 10 = 1.
 **Say:** one step to the right divides by ten and takes one off the power. The rule does not stop at 1: the minus counts the steps below it.
 (~1.5 min)
@@ -493,7 +495,7 @@ hideInToc: true
   1880.649 = 1.8365713 \times 2^{10}
 " />
 
-<div>
+<div v-click>
 
 <div class="card card-primary pad-compact table-compact">
 
@@ -524,22 +526,22 @@ float32 keeps 24 binary digits, about 7 decimal:
 
 ---
 hideInToc: true
+class: fill
+clicks: 7
 ---
 
-# Places Right of the Binary Point, Each a **Half**
+# Binary Places, Each Half of the One **Before**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_0.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_1.svg">
+<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_2.svg">
+<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_3.svg">
+<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_4.svg">
+<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_5.svg">
+<img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_6.svg">
+<img v-if="$clicks === 7" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_7.svg">
 
-| Binary | 2⁰ | <span v-click="1">2⁻¹</span> | <span v-click="2">2⁻²</span> | <span v-click="3">2⁻³</span> | <span v-click="4">2⁻⁴</span> | Value |
-|--|--|--|--|--|--|--|
-| Place | 1 | <span v-click="1">0.5</span> | <span v-click="2">0.25</span> | <span v-click="3">0.125</span> | <span v-click="4">0.0625</span> | |
-| <span v-click="5">`0.101`</span> | <span v-click="5">0</span> | <span v-click="5">1</span> | <span v-click="5">0</span> | <span v-click="5">1</span> | | <span v-click="5">0.5 + 0.125 = 0.625</span> |
-| <span v-click="6">`0.11`</span> | <span v-click="6">0</span> | <span v-click="6">1</span> | <span v-click="6">1</span> | | | <span v-click="6">0.5 + 0.25 = 0.75</span> |
-| <span v-click="7">`1.1101`</span> | <span v-click="7">1</span> | <span v-click="7">1</span> | <span v-click="7">1</span> | <span v-click="7">0</span> | <span v-click="7">1</span> | <span v-click="7">1 + 0.5 + 0.25 + 0.0625 = 1.8125</span> |
-
-</div>
-
-<div v-click="7" class="note-text mt-md">The mass's digits, 1.8365713, begin <code>1.1101</code> in binary; each further digit comes closer.</div>
+<div v-click="7" class="note-text mt-sm">The mass's digits, 1.8365713, begin <code>1.1101</code> in binary; each further digit comes closer.</div>
 
 <!--
 **Do:** four clicks for the places, a division by two each; then one number a click, its ones added up.
@@ -571,7 +573,7 @@ clicks: 8
 <div v-click="8" class="note-text mt-sm">Rounded to 24 binary digits: 0.100000001490116.</div>
 
 <!--
-**Do:** two clicks for the rest of 0.625 = `0.101`: when nothing is kept, the digits end. Then 0.1, a row a click: 0.2, 0.4 and 0.8 give 0; 1.6 gives 1 and keeps 0.6; 1.2 gives 1 and keeps 0.2. The last click draws the way back to the second row.
+**Do:** two clicks for the rest of 0.625 = `0.101`: when nothing is kept, the digits end. Then 0.1, a row a click: 0.2, 0.4 and 0.8 give 0; 1.6 gives 1 and keeps 0.6; 1.2 gives 1 and keeps 0.2. The last click draws the way back to the start of the second row.
 **Ask:** after the fifth row: what comes next?
 **Say:** 0.2 was there before, so the same four digits, 0011, come again and never stop; the zero of the first row stands alone. One third does it in decimal: 10 ÷ 3 = 3 and 1 is kept, always 1.
 **Say:** a computer keeps 24 digits, counted from the first 1. The 25th is a 1, so the last one is rounded up and the stored number lies above 0.1.
@@ -617,6 +619,7 @@ class: demo
 **Do:** opens on 1880.649; on the line under the bits "asked" stands between two floats, nearer to the one on its right, which is stored. Sign `0`, power `10001001` (read out as 10), digits `11010110001010011000101`; bytes `44 EB 14 C5`, the four bytes of the mass as a number; stored 1880.6490478515625, step to the next float 0.00012, 1 in 15 million. Press 0.1: `3D CC CC CD`, stored 0.100000001490116, step 0.0000000075. Next float "down": `3D CC CC CC`, 0.0999999940395355, the last square changed; "up" returns. Press −100.0: the sign square turns on, `C2 C8 00 00`, stored exactly, −1.5625 × 2⁶. Press 16 777 217: stored 16 777 216, step 2. The field takes the room's own numbers.
 **Ask:** before the three presses: 0.1, above or below? −100.0, exact? 16 777 217, what is stored?
 **Say:** the step grows with the number; its share of the number stays near one part in ten million. 0.1 lies between two patterns, and the float keeps the nearer one.
+**If asked:** 16 777 217 is exactly halfway between two floats; the rule then takes the pattern whose last bit is 0: 16 777 216.
 **If asked:** the eight power squares read 137 = 10 + 127; the power is stored plus 127, so that the stored pattern is never negative.
 (~3 min)
 -->
@@ -802,13 +805,13 @@ hideInToc: true
 
 | Chip | Transistors | Divided by 464 |
 |--|--|--|
-| Intel 4004, 1971 | 2300 | 5 adders |
-| Apple M2 Pro, 2023, this laptop | 40 billion | 86 million adders |
+| Intel 4004, 1971 | 2300 | about 5 adders |
+| Apple M2 Pro, 2023, this laptop | 40 billion | about 86 million adders |
 
 </div>
 
 <!--
-**Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates; a half adder is XOR and AND; a full adder two half adders and an OR. The first processor on one chip had the transistors of five such adders.
+**Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates; a half adder is XOR and AND; a full adder two half adders and an OR. The first processor on one chip had about as many transistors as five such adders (4.96).
 **Ask:** before the table: how many of these adders would the laptop's 40 billion transistors make?
 **If asked:** designers draw a full adder directly, with 24 transistors: 192 for eight columns.
 (~2 min)
@@ -1078,17 +1081,22 @@ hideInToc: true
 | Count | Between |
 |--|--|
 | <span v-click="1">2300</span> | <span v-click="1">10³ and 10⁴</span> |
-| <span v-click="2">208 billion</span> | <span v-click="2">10¹¹ and 10¹²</span> |
-| <span v-click="3">apart</span> | <span v-click="3">about 8 steps</span> |
+| <span v-click="2">208 billion</span> | <span v-click="2">10¹¹ and 10¹²</span> |
 | <span v-click="4">3.1 million</span> | <span v-click="4">10⁶ and 10⁷, halfway</span> |
 
 </div>
 
-<div v-click="4" class="card card-primary pad-compact mt-sm">
+<div v-click="3" class="card card-primary pad-compact mt-sm">
+
+About 8 steps apart.
+
+<div v-click="4">
 
 Half a step: × 3.16.
 
-3.16 × 3.16 = 10
+3.16 × 3.16 ≈ 10
+
+</div>
 
 </div>
 
@@ -1100,7 +1108,7 @@ Half a step: × 3.16.
 
 <!--
 **Say:** on a linear axis each mark adds the same amount; on this one each mark multiplies by the same amount. Zero is not on it.
-**Say:** the middle of a step is not 5. Two equal distances are two equal factors, and the factor that gives 10 when used twice is 3.16. On a linear scale from 1 to 10 million, 3.1 million would stand at 23% of the way.
+**Say:** the middle of a step is not 5. Two equal distances are two equal factors, and the factor that gives 10 when used twice is 3.16 (3.16 × 3.16 = 9.99). On a linear scale from 1 to 10 million, 3.1 million would stand at 23% of the way.
 **If asked:** 2300 stands 36% of the way up from 10³ to 10⁴, on a linear scale 14%. The small marks are 2 to 9 times the mark below.
 (~2.5 min)
 -->
@@ -1117,7 +1125,7 @@ class: demo
 <LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year" y-label="transistors per package" log-axes="y" :doubling="2" ruler class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens linear, the picture of the nine counts. Switch the vertical axis to logarithmic: the points glide onto a straight line. Click the 8086 and the Pentium 4: × 1448, 3.2 tenfold steps, 10.5 doublings. Click the 80386 and the Core 2 Duo: × 1058, 3.0 steps, 10.0 doublings, a bracket of nearly the same length. Click the 4004 and the B200: × 90 million, 8.0 steps, 26.4 doublings. Switch on "doubling every 2 years": the dashed line runs through the points.
+**Do:** opens linear, the picture of the nine counts. Switch the vertical axis to logarithmic: the points glide onto a straight line. Click the 8086 and the Pentium 4: × 1448, 3.2 tenfold steps, 10.5 doublings. Click the 80386 and the Core 2 Duo: × 1058, 3.0 steps, 10.0 doublings, a bracket of nearly the same length; the first one stays in grey beside it. Click the 4004 and the B200: × 90 million, 8.0 steps, 26.4 doublings. Switch on "doubling every 2 years": the dashed line runs through the points.
 **Ask:** before the switch to logarithmic: what shape? Before the doubling line: through the points?
 **Say:** the two short brackets are 22 and 21 years wide and about as high: the same factor in the same time. That is what a straight line on this axis means.
 (~3 min)
@@ -1141,15 +1149,15 @@ hideInToc: true
 
 | Line ends at | Factor | Doublings | Years | Years per doubling |
 |--|--|--|--|--|
-| Apple M2 Pro, 2023 | 17 million | 24 | 52 | 2.2 |
-| Nvidia H100, 2022 | 35 million | 25 | 51 | 2.0 |
+| Apple M2 Pro, 2023 | 17 million | 24 to 25 | 52 | 2.1 to 2.2 |
+| Nvidia H100, 2022 | 35 million | 25 to 26 | 51 | 2.0 |
 | One die of the B200, 2024 | 45 million | 25 to 26 | 53 | 2.0 to 2.1 |
 
 </div>
 
 <!--
 **Say:** ten doublings are about three tenfold steps, so a million is about twenty doublings; what is left, 90, is six to seven more. One doubling every two years for 53 years: Moore's observation.
-**Say:** the B200 is two dies in one package. Ending the line at another of the last three chips changes the answer little: 2.0 to 2.2 years.
+**Say:** the rows go the same way: 17 lies between 2⁴ and 2⁵, 35 and 45 between 2⁵ and 2⁶. The B200 is two dies in one package. Ending the line at another of the last three chips changes the answer little: 2.0 to 2.2 years.
 **If asked:** with a calculator the doublings are 26.4, and 24.1, 25.1 and 25.4 for the three rows. 2²⁶ = 67 108 864, 2²⁷ = 134 217 728.
 (~2.5 min)
 -->
@@ -1577,7 +1585,7 @@ hideInToc: true
   1024 \; \text{fits under} \; 1880.649, \; 2048 \; \text{does not} : \; \text{power} \; 10
   \frac{1880.649}{1024} = 1.8365713\ldots
   = 1.11010110001010011000101_2
-  \text{stored} : 1880.6490478515625
+  \text{stored:} \; 1880.6490478515625
 " />
 
 <div class="note-text mt-md">23 binary digits after the leading 1; the 24th was rounded.</div>

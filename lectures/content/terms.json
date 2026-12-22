@@ -266,6 +266,14 @@
    "week": 2
   },
   {
+   "term": "address",
+   "meaning": "The number of a memory cell.",
+   "week": 2,
+   "other_names": [
+    "memory address"
+   ]
+  },
+  {
    "term": "logarithmic axis",
    "meaning": "An axis on which each mark is ten times the one below.",
    "week": 2,

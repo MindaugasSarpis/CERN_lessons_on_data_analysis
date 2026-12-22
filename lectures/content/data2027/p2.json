@@ -1184,7 +1184,7 @@
  "half_a_tenfold_step": {
   "value": 3.16,
   "unit": "",
-  "how": "3.16 x 3.16 = 10 (9.99)"
+  "how": "3.16 x 3.16 = 9.99, about 10"
  },
  "tr_steps_4004_to_pentium": {
   "value": {
@@ -1226,7 +1226,7 @@
  "adders_in_the_4004": {
   "value": 4.96,
   "unit": "",
-  "how": "2300 / 464"
+  "how": "2300 / 464: about 5"
  },
  "adders_in_the_m2_pro": {
   "value": 86.2,
