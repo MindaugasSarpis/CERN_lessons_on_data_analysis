@@ -35,6 +35,7 @@
    "seconds": 120,
    "bytes": 1e+18,
    "size_text": "1 EB (CERN archive)",
+   "about": true,
    "note": "time to first byte: 'a few minutes' (CTA talk, 2022); 120 s is the brief's value"
   }
  ],
@@ -42,6 +43,8 @@
   "name": "Another computer",
   "sub": "Vilnius–CERN and back",
   "seconds": 0.046,
+  "size_text": "holds nothing: a link",
+  "about": true,
   "note": "46 ms: the value of MemoryScale.vue; no source found"
  }
 }

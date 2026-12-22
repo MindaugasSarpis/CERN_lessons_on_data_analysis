@@ -1,0 +1,33 @@
+{
+ "width": 8,
+ "presets": [
+  {
+   "a": 7,
+   "b": 1,
+   "expect": {
+    "bits": "00001000",
+    "carry_out": false,
+    "carries": 3
+   }
+  },
+  {
+   "a": 127,
+   "b": 1,
+   "expect": {
+    "bits": "10000000",
+    "carry_out": false,
+    "carries": 7
+   }
+  },
+  {
+   "a": 255,
+   "b": 1,
+   "expect": {
+    "bits": "00000000",
+    "carry_out": true,
+    "carries": 8
+   }
+  }
+ ],
+ "full_adder_1_1_1": "11"
+}

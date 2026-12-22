@@ -37,8 +37,8 @@ table); From a Laptop to the Grid (cores, sizes).
    four float32.
 3. **The machine** (slides 24–49): the parts of a computer; a transistor is
    a switch (two clips); switches make AND and OR; the CPU cycle; a toy CPU
-   adds eight row lengths (demo); clock and cores; memory as numbered cells;
-   the machine check; a list holds addresses, an array the values; the
+   adds eight row lengths (demo); clock and cores; memory as numbered cells
+   (demo); the machine check; a list holds addresses, an array the values; the
    transistor counts of nine chips on a linear axis, the logarithmic axis,
    both axes (demo), the doublings; the EUV clip; Timepix4; memory from
    registers to tape; the time of one access (demo); the CERN Tape Archive.
@@ -130,7 +130,11 @@ keeps it in 32 bits: 1 for the sign, 8 for the power (stored plus 127) and
 23 for the digits after the leading 1, which is always 1 and not stored. 24
 binary digits are about 7 decimal digits. One tenth has no end in binary,
 0.000110011001100…, as one third has none in decimal; rounded to 24 binary
-digits it is stored as 0.100000001490116. In 64-bit floats, which keep 53
+digits it is stored as 0.100000001490116. The float just below is
+0.0999999940395355: 0.1 lies between the two, and the nearer one is kept.
+The step from one float to the next grows with the number: 0.0000000075
+near 0.1, 0.00012 near the mass, 2 from 16 777 216 on, where 16 777 217 is
+stored as 16 777 216. In 64-bit floats, which keep 53
 binary digits (about 16 decimal), 0.1 + 0.2 gives 0.30000000000000004.
 Measured numbers are therefore compared within a tolerance.
 
@@ -165,9 +169,12 @@ is 0.33 ns, in which light travels 10 cm, and all 91 583 masses take
 Apple publishes no clock rate for the M2 Pro; 3 GHz is a round number.
 
 Memory is a row of numbered cells; the number of a cell is its address.
-With 4 bytes a mass, mass 1000 sits at byte 999 × 4 = 3996, one step away;
-in the text file, whose rows are 32 to 48 bytes long, row 1000 is found
-only by counting line ends from the start.
+With 4 bytes a mass, mass 1000 sits at byte 999 × 4 = 3996, one
+multiplication away; in the text file, whose rows are 32 to 48 bytes long,
+row 1000 is found only by counting line ends from the start: 1000 of them,
+with 42 858 bytes before the row. For the last mass, 91 583, the cell is at
+byte 91 582 × 4 = 366 328, and the text row starts after 3 926 099 of the
+file's 3 926 142 bytes.
 
 A Python list holds, for each item, the 8-byte address of an object; a
 Python float is an object of 24 bytes (8 of value, 16 of bookkeeping). The

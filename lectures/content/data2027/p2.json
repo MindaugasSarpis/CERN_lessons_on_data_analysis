@@ -431,6 +431,21 @@
   "unit": "",
   "how": "next float32 above minus stored"
  },
+ "f32_0p1_below": {
+  "value": "0.0999999940395355",
+  "unit": "",
+  "how": "the float32 just below 0.1, 15 digits"
+ },
+ "f32_0p1_below_exact": {
+  "value": "0.0999999940395355224609375",
+  "unit": "",
+  "how": "13421772 / 2^27, written out (checked below)"
+ },
+ "mass0_above": {
+  "value": "1880.649169921875",
+  "unit": "",
+  "how": "the float32 just above the stored mass, exact decimal"
+ },
  "f32_0p1_power": {
   "value": -4,
   "unit": "",
@@ -638,6 +653,25 @@
   "unit": "",
   "how": "297 - 256"
  },
+ "toy_cpu_8bit_running_sums": {
+  "value": [
+   43,
+   87,
+   130,
+   172,
+   212,
+   254,
+   41,
+   84
+  ],
+  "unit": "",
+  "how": "the running sums modulo 256: an 8-bit register"
+ },
+ "toy_cpu_8bit_final": {
+  "value": 84,
+  "unit": "",
+  "how": "340 - 256"
+ },
  "toy_cpu_instructions": {
   "value": 8,
   "unit": "",
@@ -707,6 +741,41 @@
   "value": 17,
   "unit": "cells",
   "how": "8 values, 8 ADD, 1 STOP"
+ },
+ "seek_bytes_before": {
+  "value": {
+   "1": 16,
+   "8": 313,
+   "1000": 42858,
+   "91583": 3926099
+  },
+  "unit": "bytes",
+  "how": "bytes of D0_KPi.csv before data row n (header and its line end included)"
+ },
+ "seek_line_ends": {
+  "value": {
+   "1": 1,
+   "8": 8,
+   "1000": 1000,
+   "91583": 91583
+  },
+  "unit": "LF",
+  "how": "line ends before data row n"
+ },
+ "seek_addresses": {
+  "value": {
+   "1": 0,
+   "8": 28,
+   "1000": 3996,
+   "91583": 366328
+  },
+  "unit": "byte",
+  "how": "(n - 1) x 4"
+ },
+ "seek_bytes_after_last_start": {
+  "value": 43,
+  "unit": "bytes",
+  "how": "the file's size minus the start of its last row = the last row"
  },
  "python_version": {
   "value": "3.14.4",

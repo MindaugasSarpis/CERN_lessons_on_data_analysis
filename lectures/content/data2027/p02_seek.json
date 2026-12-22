@@ -1,0 +1,57 @@
+{
+ "header_bytes": 16,
+ "first8_row_bytes": [
+  43,
+  44,
+  43,
+  42,
+  40,
+  42,
+  43,
+  43
+ ],
+ "csv_bytes": 3926142,
+ "rows": 91583,
+ "mass_bytes": 4,
+ "first_masses": [
+  "1880.649",
+  "1860.6599",
+  "1913.8755",
+  "1888.7571"
+ ],
+ "targets": [
+  {
+   "n": 1,
+   "bytes_before": 16,
+   "line_ends": 1,
+   "row_bytes": 43,
+   "mass": "1880.649",
+   "address": 0
+  },
+  {
+   "n": 8,
+   "bytes_before": 313,
+   "line_ends": 8,
+   "row_bytes": 43,
+   "mass": "1911.6691",
+   "address": 28
+  },
+  {
+   "n": 1000,
+   "bytes_before": 42858,
+   "line_ends": 1000,
+   "row_bytes": 44,
+   "mass": "1837.6652",
+   "address": 3996
+  },
+  {
+   "n": 91583,
+   "bytes_before": 3926099,
+   "line_ends": 91583,
+   "row_bytes": 43,
+   "mass": "1911.2631",
+   "address": 366328
+  }
+ ],
+ "source": "D0_KPi.csv: where data rows 1, 8, 1000 and 91 583 start"
+}

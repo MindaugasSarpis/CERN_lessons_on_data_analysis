@@ -19,6 +19,16 @@
   297,
   340
  ],
+ "running_sums_8bit": [
+  43,
+  87,
+  130,
+  172,
+  212,
+  254,
+  41,
+  84
+ ],
  "register_bits": 16,
  "source": "byte lengths of rows 1-8 of D0_KPi.csv, line end included"
 }

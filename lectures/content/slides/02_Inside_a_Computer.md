@@ -363,10 +363,10 @@ class: demo
 
 <div class="note-text">Full adder: two half adders and an OR take A, B and the carry from the right.</div>
 
-<GateAdder mode="full" :width="8" :presets="[[7, 1], [127, 1], [255, 1]]" class="fig-fill mt-sm" />
+<GateAdder src="p02_adder" mode="full" class="fig-fill mt-sm" />
 
 <!--
-**Do:** full adder: A = 1, B = 1, carry in 1 → sum 1, carry 1 (three ones, `11`). Press "chain". Preset "7 + 1": `00000111` + `00000001` = `00001000`, 8; press "step" three times to watch the carry move. Preset "127 + 1": `01111111` + `00000001` = `10000000`, the readout says 128. Preset "255 + 1": `00000000`, the carry out of the last block lit in the warning colour.
+**Do:** full adder: click A, B and the carry in: sum 1, carry 1 (three ones, `11`), the last row of the table lit. Press "chain". "7 + 1": `00000111` + `00000001` = `00001000`, 8. Press "step" three times: the carry moves one column a press and the sum row reads `00000100`, `00000000`, `00001000`. "127 + 1": `01111111` + `00000001` = `10000000`, the readout says 128, after 7 carry moves. "255 + 1": `00000000`, the carry out of the last block in the warning colour. "run" plays the carry moves again.
 **Ask:** before each of the four presses (1 + 1 + 1, 7 + 1, 127 + 1, 255 + 1): what will the readout show?
 **Say:** the table is the rule card of the four volunteers: count the ones, show the last bit, pass the carry. The chain has eight columns and no ninth: the volunteer with the card nobody took.
 (~4 min)
@@ -509,7 +509,7 @@ hideInToc: true
 
 # 0.1 Has No End in **Binary**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-sm">
 
 | | |
 |--|--|
@@ -518,14 +518,14 @@ hideInToc: true
 
 </div>
 
-<FormulaSteps class="mt-md" steps="
+<FormulaSteps class="mt-sm" steps="
   \frac{1}{16} = 0.0625
   + \frac{1}{32} = 0.09375
   + \frac{1}{256} = 0.09765625
   + \frac{1}{512} = 0.099609375
 " />
 
-<div class="note-text mt-md">Rounded to 24 binary digits: 0.100000001490116 (cut off: 0.099999994).</div>
+<div class="note-text mt-sm">Rounded to 24 binary digits: 0.100000001490116 (cut off: 0.099999994).</div>
 
 <!--
 **Do:** one click per binary digit that is 1; read the sum aloud each time.
@@ -542,12 +542,12 @@ class: demo
 
 <div class="note-text">Sign 1 bit, power 8 bits, digits 23 bits. The leading 1 is always 1, so it is not stored: 23 bits hold 24 digits.</div>
 
-<FloatBits :value="1880.649" class="fig-fill mt-sm" />
+<FloatBits src="p02_floats" :value="1880.649" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on 1880.649: sign `0`, power `10001001` (read out as 10), digits `11010110001010011000101`; bytes `44 EB 14 C5`, the four bytes of the mass as a number; stored 1880.6490478515625, step to the next float 0.000122. Pick 0.1: `3D CC CC CD`, stored 0.100000001490116, step 0.0000000075. Pick −100.0: the sign square turns on, `C2 C8 00 00`, stored exactly. Type 16777217: stored 16 777 216, step 2.
-**Ask:** before the three presses: 0.1, above or below? −100.0, exact? 16777217, what is stored?
-**Say:** the step grows with the number; its share of the number stays near one part in ten million.
+**Do:** opens on 1880.649: sign `0`, power `10001001` (read out as 10), digits `11010110001010011000101`; bytes `44 EB 14 C5`, the four bytes of the mass as a number; stored 1880.6490478515625, step to the next float 0.00012, 1 in 15 million. Press 0.1: `3D CC CC CD`, stored 0.100000001490116, step 0.0000000075. Next float "down": `3D CC CC CC`, 0.0999999940395355, the cut-off value of the slide before, the last square changed; "up" returns. Press −100.0: the sign square turns on, `C2 C8 00 00`, stored exactly, −1.5625 × 2⁶. Press 16 777 217: stored 16 777 216, step 2. The field takes the room's own numbers.
+**Ask:** before the three presses: 0.1, above or below? −100.0, exact? 16 777 217, what is stored?
+**Say:** the step grows with the number; its share of the number stays near one part in ten million. 0.1 lies between two patterns, and the float keeps the nearer one.
 **If asked:** the eight power squares read 137 = 10 + 127; the power is stored plus 127, so that the stored pattern is never negative.
 (~3 min)
 -->
@@ -754,8 +754,8 @@ class: demo
 <FetchExecute src="p02_row" :register-bits="16" class="fig-fill mt-sm" />
 
 <!--
-**Do:** press "step" through the first instruction: fetch, decode, execute; the register shows 43. Step on: 87, 130, 172, 212, 254, 297, 340. Eight instructions, 24 ticks. Clock buttons: 1 tick a second (24 s), 1000 (24 ms), 1 million (24 µs), 3 billion (8 ns).
-**Ask:** at 254, before the seventh instruction: what would an 8-bit register show next? 297 − 256 = 41, an overflow; this register has 16 bits. Before the first execute (43) and before the 3-billion button (8 ns).
+**Do:** press "step" three times: fetch (program counter 8, cell 8 lit, byte `0001 0000`), decode ("add the number in cell 0"), execute: the register shows 43. Step on, three presses an instruction: 87, 130, 172, 212, 254. At 254 press "8 bits" (254 still fits) and step three times: 41, the lost carry in the warning colour (297 − 256). Press "16 bits": 297. "run" to the end: 340, eight instructions, 24 ticks. Clock buttons: 1 tick a second 24 s, 1000: 24 ms, 1 million: 24 µs, 3 billion: 8 ns.
+**Ask:** before the first execute: what will the register show? At 254, before the seventh instruction: what would an 8-bit register show next? Before the 3-billion button: how long?
 **Say:** 340 bytes is the size of rows 1 to 8 of the file. A processor does only this, three billion times a second.
 (~3 min)
 -->
@@ -807,20 +807,20 @@ One instruction a mass, 3 ticks each, 3 GHz: ticks and time?
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # Memory Is a Row of Numbered **Cells**
 
-<div class="note-text">Text rows are 32 to 48 bytes: row 1000 is found by counting line ends.</div>
+<div class="note-text">Text rows: 32 to 48 bytes, found by counting line ends. Equal cells: mass n at byte (n − 1) × 4.</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p02_cells.svg">
-
-<div v-click class="note-text mt-sm">Numbered from 0: mass 1000 at byte 999 × 4 = 3996.</div>
+<SeekRow src="p02_seek" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the number of a cell is its address. Equal sizes make any cell one step away. The toy CPU had 17 cells; this laptop's memory has 16 billion, one byte each.
-(~2 min)
+**Do:** opens on mass 1: 16 bytes of header before its row, 1 line end counted; its cell starts at byte 0. Press 8: 313 bytes, 8 line ends; cell 7 × 4 = 28. Press 1000: 42 858 bytes, 1000 line ends; cell 999 × 4 = 3996. Press 91 583: 3 926 099 bytes, all of the file but its last row; cell 91 582 × 4 = 366 328.
+**Ask:** before 1000: about how many bytes come before row 1000 (1000 × 43 = 43 000), and where does its cell start? Before 91 583: the same two.
+**Say:** the number of a cell is its address. Equal sizes make any cell one multiplication away; a row of text has to be searched for. The toy CPU had 17 cells; this laptop's memory has 16 billion, one byte each.
+(~3 min)
 -->
 
 ---
@@ -1139,11 +1139,11 @@ class: demo
 
 <div class="note-text">Latency: the time of one access. Each mark on the axis is ten times the one before.</div>
 
-<MemoryScale src="p02_memory" view="time" extras tape class="fig-fill mt-sm" />
+<MemoryScale src="p02_memory" view="time" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "time": registers 0.3 ns to SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days, hard disk 1.1 years, tape about 13 000 years (2 minutes to the first byte); under the rule, apart from the levels, another computer, Vilnius–CERN and back: 4.9 years. "Size": the slow levels are the large ones.
-**Ask:** before "in human time", before the tape and before the other computer: how long?
+**Do:** opens on "time" with four levels: registers 0.3 ns, cache 3 ns, RAM 100 ns, SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days. "+ hard disk, another computer": hard disk 1.1 years; under the rule, apart from the levels, another computer, Vilnius–CERN and back: about 4.9 years. "+ tape": about 13 000 years (in "time": about 2 minutes to the first byte). "Size": 500 B to 1 EB, the slow levels are the large ones.
+**Ask:** before "in human time": RAM, how long? Before the hard disk and the other computer, and before the tape: how long?
 **Say:** a register read takes about one tick of the clock. No linear axis shows 0.3 ns and two minutes together.
 (~3 min)
 -->
@@ -1258,7 +1258,7 @@ class: demo
 <RowsTimesBytes src="p02_sizes" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on CSV: predicted 3 938 069, measured 3 926 142. Button "four float32": 91 583 × 16 = 1 465 328; the measured ROOT file, 1 289 541, is smaller. Button "CSV compressed": no prediction, measured 1 742 225. Move the rows to 1 billion: 43 GB as text, 16 GB as float32, the whole memory of this laptop.
+**Do:** opens on "CSV text": 91 583 × 43, predicted 3 938 069, measured 3 926 142. "four float32": 91 583 × 16 = 1 465 328; the measured ROOT file, 1 289 541, is smaller. "CSV compressed": no prediction, measured 1 742 225. "CSV text" again and the rows to 1 billion: 43 GB, past the memory line; "four float32": 16 GB, the whole memory of this laptop.
 **Ask:** before "four float32": larger or smaller than ROOT? Before "CSV compressed" and before 1 billion rows: how large?
 **Say:** ROOT compresses each column on its own: 1 273 130 bytes of numbers and 16 411 that describe the table. A compressed size is not found by multiplying; it is measured.
 (~3 min)
@@ -1471,7 +1471,7 @@ hideInToc: true
 |--|--|
 | 1 | 0.00000012 |
 | 0.1 | 0.0000000075 |
-| 1880.649 | 0.000122 |
+| 1880.649 | 0.00012 |
 | 16 777 216 | 2 |
 
 </div>
