@@ -11,7 +11,19 @@ and the demo tables `p07_hist.json`, `p07_july2025.json`, `p07_draws.json`,
 names `public/data/` as their final place, which the build step copies them to).
 
 Brief: `docs/superpowers/specs/2027-briefs/P7-07-data-visualisation.md`.
-249 numbers, 227 of them quoted by the brief; 226 agree, 1 does not (below).
+249 numbers, 227 of them quoted by the brief; all 227 agree. (On 17 December
+226 agreed and 1 did not, the July mean of 2008; the brief was corrected on
+22 December 2026, item 1 under "Disagrees with the brief".)
+On 22 December 2026 the script gained 19 numbers, 268 in all; none of the 249
+changed. New: the 200 counts of four bins against their expected counts and the
+bars that reach them (`spread4`, `draws_bar_reaches_running`,
+`bar_reaches_all_bins`), the bins beyond two bars (`pulls_all_draws`), draw 1 in
+six bin widths (`draw1_widths`), the points on the same and on opposite sides of
+the means (`same_opposite`, `anscombe_same_opposite`), the sorted July 2025 with
+its median, quartiles and box (`july2025_sorted` …); `p07_hist.json` also holds
+draw 1 at each tenth (`sample`). Later that day one more, 269 in all:
+`bins005_all`, the bins of 0.05 °C from −27.0 to 35.4 °C that the bin-width demo
+counts (1249, 566 with a value, 683 without).
 The script exits with 1 if one of the brief's section 7.2 checks fails; all pass.
 
 Definitions the script uses (each settled by matching the brief's checked numbers):
@@ -209,7 +221,7 @@ rounded, equals the brief's.
 | `july_2006_2007_kelvin` | [300.2, 294.8] | K | LH000026730.csv | degC + 273.15 | [300.2, 294.8] | yes |
 | `july_2006_2007_two_decimals` | [27.08, 21.61] | degC | LH000026730.csv | the two July means | [27.08, 21.61] | yes |
 | `july_days_2005_2009` | [31, 31, 31, 31, 31] | days | LH000026730.csv | July days measured | [31, 31, 31, 31, 31] | yes |
-| `july_means_2005_2009` | [24.9, 27.1, 21.6, 22.7, 23.2] | degC | LH000026730.csv | July mean of the daily maximum | [24.9, 27.1, 21.6, 22.8, 23.2] | **no** |
+| `july_means_2005_2009` | [24.9, 27.1, 21.6, 22.7, 23.2] | degC | LH000026730.csv | July mean of the daily maximum | [24.9, 27.1, 21.6, 22.7, 23.2] | yes |
 | `july_ratio_celsius` | 1.25 | ratio | LH000026730.csv | 27.1 / 21.6 | 1.25 | yes |
 | `july_ratio_kelvin` | 1.02 | ratio | LH000026730.csv | 300.2 / 294.8 | 1.02 | yes |
 | `just_outside_one_bar` | [[16, 1.001], [24, 1.018], [18, 1.027]] | left edge, |pull| | LH000026730.csv | bins just beyond one bar | [[16, 1.001], [24, 1.018], [18, 1.027]] | yes |
@@ -315,7 +327,8 @@ rounded, equals the brief's.
 
 ## Disagrees with the brief
 
-1. **The July mean of 2008 is 22.7 °C, not 22.8** (slide 44, decision 4,
+1. **Resolved on 22 December 2026: the brief now says 22.7.** As found on
+   17 December: **the July mean of 2008 is 22.7 °C, not 22.8** (slide 44, decision 4,
    `viz_maxima_july_bars`/`_dots`; and in the brief's 1.1 list "24.9, 27.1,
    21.6, 22.8, 23.2"). The exact mean is 7051 ÷ 310 = 22.745 °C (31 days), which
    rounds to 22.7. The brief's slide 27 writes it 22.75 and calls it "a

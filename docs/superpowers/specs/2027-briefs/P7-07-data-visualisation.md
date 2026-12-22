@@ -29,6 +29,46 @@ P7–P8 opening, Python on slides). What each changed here is listed in
 section 10; the slides, the seminar and the timing below already carry
 the changes.
 
+Changed on 22 December 2026 after the review of that day
+(`docs/superpowers/specs/2026-12-22-course-2027-review.md`, items
+7.1–7.6). Where the text below differs, the deck holds:
+
+- slides 20–26 are now: the expected count (20, before the demo, so that
+  71.3 is known); `CountAgain` (21); the spread of 200 counts in four bins
+  (22, new: the reason for the square root); an error bar on a count (23);
+  its Quick Check (24); three bin widths with their error bars (25, new);
+  a pull (26). The slides after them move by two, from 27 on;
+- an error bar is read as "the bar of a draw reaches the expected count"
+  (133 of 200 at 1–2 °C; 132 to 149 in four bins; 70% on average over 39
+  bins), no longer as "140 of the other 199 draws land inside the bar",
+  which holds for one bin only (39 of 199 at 20–21 °C);
+- the median and the quartiles of the 26 maxima of July 2025 (48, new)
+  come before the box plot of all days (49); the median income by age is
+  now For the Curious (70);
+- r (51) starts from the count of points on the same side of both means;
+- the main path is 121 minutes; 3.3 and 3.4 carry the new switches.
+
+Changed again on 22 December 2026 after the check of the built deck. Where
+the text below differs, the deck holds:
+
+- slide 12 has four planned presses (5, 1, 0.05, then "0 to 2 °C") and
+  4 minutes: on the whole range the bars of 0.05 °C merge into one shape,
+  and the comb shows only on 0 to 2 °C. Its readout counts the bins from
+  the first one with a day to the last one (at 1 °C: 63 from −27 to
+  36 °C, one empty, as slide 10 says; at 0.05 °C: 1249, 683 empty). The
+  main path is 122 minutes;
+- on slide 22 "spread" is defined in the caption (half the width of the
+  middle 136 of the 200 counts) and used in step 2;
+- slide 29's left figure has a legend with a sample of each line;
+- slide 50's three panels have headings of one line ("Box plot",
+  "Mirrored histogram", "Strip") and a caption with the bin width and the
+  1500 days, so that the three temperature axes stand at one height;
+- slide 56's foot line at step 1 is the question the room votes on, "How
+  many times more warm days had 2006 than 2008?" (prop `question`), no
+  longer a question about the lengths of the bars;
+- the passages of sections 1.2, 2 and 7 that still read the error bar as
+  "140 of the other 199 draws land inside" are marked where they stand.
+
 ## 1. Header
 
 | | |
@@ -123,7 +163,7 @@ Numbers of the 42 439 unflagged daily maxima (all checked):
   and December measured. 2022: no value from 30 August to 4 October (36
   days); 29 August 28.1 °C, 5 October 14.2 °C;
 - July means of the daily maximum, the five complete Julys 2005–2009:
-  24.9, 27.1, 21.6, 22.8, 23.2 °C (27.08 °C = 300.2 K, 21.61 °C = 294.8 K,
+  24.9, 27.1, 21.6, 22.7, 23.2 °C (27.08 °C = 300.2 K, 21.61 °C = 294.8 K,
   ratio 1.02);
 - monthly means, January to December: −2.8, −1.6, 3.2, 11.0, 17.9, 21.2,
   22.9, 22.0, 17.1, 10.2, 3.4, −0.7 °C (days 3560, 3346, 3701, 3601, 3720,
@@ -164,8 +204,12 @@ file order; all checked with this recipe):
   82, 76; in all 200: from 51 to 92, mean 70.6, standard deviation 8.1;
   the whole record predicts 2016 ÷ 42 439 × 1500 = 71.3;
 - the bar of draw 1: 69 ± 8.3, from 60.7 to 77.3 days; of the other 199
-  draws 140 land inside (70%). Inside after each draw, as the demo counts
-  it (draw: count, inside so far): 2: 69, 1 of 1; 3: 74, 2 of 2; 4: 69, 3
+  draws 140 land inside (70%). (Withdrawn as the reading of the bar on
+  22 December 2026: the deck counts the bars that reach the expected
+  count, 133 of 200 at 1–2 °C, slides 22 and 23; `spread4`,
+  `draws_bar_reaches_running` in `p7.json`. The numbers of this item stay
+  true.) Inside after each draw, as the demo counted it until then
+  (draw: count, inside so far): 2: 69, 1 of 1; 3: 74, 2 of 2; 4: 69, 3
   of 3; 5: 90, 3 of 4; 6: 77, 4 of 5 (77 ≤ 77.3); 7: 63, 5 of 6; 8: 55, 5
   of 7; 9: 82, 5 of 8; 10: 76, 6 of 9; 11: 73, 7 of 10;
 - the expected count at 20–21 °C: 1490 ÷ 42 439 = 0.0351 of the record,
@@ -441,7 +485,7 @@ slide text it is typed.
 | Bin | 7 (three values walk) | 7 | 8 (26 days), 9 (code), 10 (2016 days) | 11 |
 | Bin width | 12 (demo) | 13 | 13 (21 values, 41 bins, 20 empty) | 14 |
 | Density | 15 (two heights) | 16 | 16 (0.0475 and 0.0456 per °C) | 17, and the demo's density switch |
-| Error bar on a count | 20 (demo) | 21 | 21 (69 − 8.3 to 69 + 8.3) | 21 (140 of 199), 22 |
+| Error bar on a count (slide numbers of the deck since 22 December 2026) | 21 (demo), 22 (the spread of 200 counts in four bins) | 23 | 23 (69 − 8.3 to 69 + 8.3) | 23 (133 of 200 bars reach 71.3), 24 |
 | Quartile, box plot | 47 (the box built on the sorted values) | 47 (the `terms.json` sentences) | 47 (the 10 610th and 31 830th values: 1.7, 19.4 °C) | 48 |
 | An expected count and a pull | 23, 24 | 23, 24 | 23 (52.7 days), 24 (+1.7 bars) | 24 (26 of 37 within one bar); 25 names the parts |
 | Square root, in words | 21 | 21 | 21 (8.3 × 8.3 = 69), 37 (1.41 × 1.41 = 2.0) | 22, 56 |
@@ -559,13 +603,15 @@ had a maximum from 20 up to 22 °C?" Answer on the click: 1490 + 1462 =
 2952. Note: **Say:** bins add; that is what a wider bin does.
 
 **12. The Bin Width from 10 °C Down to 0.05 **°C**** · `class: demo` ·
-L07 "Drag the Bin Width from 10 °C to 0.05 °C" · (~3 min)
+L07 "Drag the Bin Width from 10 °C to 0.05 °C" · (~4 min: four presses,
+since 22 December 2026)
 `<BinWidthExplorer :bin="10" src="data/p07_hist.json" class="fig-fill"
 />`. Caption: "10 °C: one hump · 5 °C: two · 1 °C: 2016 and 1490 days ·
-0.05 °C: a comb". Note: **Do:** opening at 10 °C: 13 574 days at 0–10,
-one hump; then three presses: 5 °C: 8329 at 0–5 and 6789 at 15–20 with
-5138 between; 1 °C; 0.05 °C: the comb (slide 13 shows 0 to 2 °C at that
-width; the zoom "0 to 2 °C" is for an **If asked:**). **Ask:** at which
+0.05 °C from 0 to 2 °C: a comb". Note: **Do:** opening at 10 °C: 13 574 days at 0–10,
+one hump; then four presses: 5 °C: 8329 at 0–5 and 6789 at 15–20 with
+5138 between; 1 °C; 0.05 °C: 683 of 1249 bins empty, yet the bars merge
+on the whole range; "0 to 2 °C": the comb, 20 of 41 bins empty (slide 13
+explains it on a figure of the same range). **Ask:** at which
 width do two peaks first show? At 5 °C. **Say:** too wide hides the shape; too
 narrow shows the file's step.
 
@@ -665,13 +711,17 @@ subset):
 
 Right, figure `viz_maxima_repeats`: the 200 counts as dots on the count
 axis, the bar of draw 1 as a band with the label "error bar of draw 1".
-Caption: "Of the other 199 draws, 140 land inside the bar: 70%." Note:
-**Say:** the square root of 69 is the number that, times itself, gives 69.
-The bar is drawn from the one count we have; the other 199 draws show what
-it says: 140 of them landed inside it. Today the bar is read, not derived.
-**Do:** (optional) back to the demo, "bar of draw 1": the band, and
-"inside: 140 of 199". **If asked:** the 200 counts lie about 8 days either
-side of their mean, 70.6.
+(Superseded on 22 December 2026; the deck holds. This is now slide 23,
+after the new slide 22, which gives the reason for the square root. Its
+figure: the first ten draws, each count with its bar, against the
+expected 71.3. Caption: "Of all 200 draws, 133 bars reach 71.3. In four
+bins: 132 to 149 of 200, about two in three." Note: **Say:** the root of
+the count stands in for the root of the expected count, 8.3 for 8.4; the
+bar says how far away the expected count may well be: about two bars in
+three reach it. **Do:** (optional) back to the demo, "bars" on: 5 of the
+first 6 bars reach 71.3; "200 draws": 133 of 200. The earlier caption and
+note read the bar as "140 of the other 199 draws land inside it", which
+holds for this bin only: at 20–21 °C it is 39 of 199.)
 
 **22. The Bar of a Bin with 36 **Days**** · `<QuickCheck>` · NEW ·
 (~1 min)
@@ -931,7 +981,7 @@ Note: **Say:** what is compared decides the chart.
 **44. July Means 2005–2009 as Bars from 0 °C and as **Dots**** · `class:
 fill`, `grid-2`, "Before:" and "After:" on a click · NEW · (~1.5 min)
 Figures `viz_maxima_july_bars` (the July means of the daily maximum,
-2005–2009, as bars from 0 °C: 24.9, 27.1, 21.6, 22.8, 23.2) and
+2005–2009, as bars from 0 °C: 24.9, 27.1, 21.6, 22.7, 23.2) and
 `viz_maxima_july_dots` (the same as dots on an axis from 20 to 28 °C).
 Caption: "27.1 ÷ 21.6 = 1.25 · in kelvin (°C + 273.15): 300.2 ÷ 294.8 =
 1.02". Note: **Say:** the first row of the table: an amount as bars from
@@ -1159,8 +1209,8 @@ components in For the Curious. All on the kit of design 6.4 (`DemoFrame`,
 `useDemoSync`, `fmt.js`, a `src` prop, no data constants in a component).
 Each demo slide is timed by the course's one convention (7.1): 3 min, plus
 1 min per predicted press beyond three; the notes plan three presses on
-slides 8, 12, 38 and 40 (3 min each), four on slide 20 (4 min), two on
-slide 42 (3 min). Further presses are `**If asked:**` lines. Toggle labels
+slides 8, 38 and 40 (3 min each), four on slides 12 and 20 (4 min each;
+slide 12 since 22 December 2026), two on slide 42 (3 min). Further presses are `**If asked:**` lines. Toggle labels
 carry no slash (2, "Division").
 
 ### 3.1 With the room: `AxisStartBars` in three steps (slide 54; existing, changed)
@@ -1178,6 +1228,20 @@ slide.
 - **Lecture page, "For the lecturer":** count the hands aloud before
   step 2; ask one person who said "four times" what they looked at; then
   drag.
+
+- **As built (22 December 2026):** `<AxisStartBars src="p07_warm_days"
+  :start="88" :max="88" :top="100" :stage="$clicks + 1" …>` on a slide of
+  `class: "fill room"`. The labels and values come from
+  `p07_warm_days.json` (2005–2009: 96, 97, 96, 90, 93), no longer from the
+  slide. The two bars compared are the longest and the shortest (prop
+  `compare` names two others). From step 2 the readout gives "bars, 2006
+  ÷ 2008" (4.5 times at 88, 1.08 at 0) and "values, 2006 ÷ 2008" (1.08
+  times); the cut baseline and the handle take the warning colour from
+  step 2 while the axis starts above 0. The foot line changes with the
+  step; at step 1 it is the prop `question`, what the room votes on: "How
+  many times more warm days had 2006 than 2008?" (since the check of
+  22 December 2026; a question about the lengths of the bars has 4.5
+  times as its right answer and shows no misreading).
 
 ### 3.2 NEW `TallyByKey`, `mode="bins"` (slide 8; shared with P6; priority 1)
 
@@ -1202,40 +1266,87 @@ slide.
   `counts`: the days at each tenth from −27.0 to 35.4 °C (625 entries).
 - **Changes:** the range from the data (−30 to 40 °C; bins start at
   −30 °C, a multiple of every width); the y label "days per bin"; the
-  zoom button "0 to 2 °C" kept (used only for an `**If asked:**`); a new
+  zoom button "0 to 2 °C" kept (since 22 December 2026 the fourth planned
+  press: the comb shows only there); a new
   switch with the two buttons "counts" and "density" (density = count ÷
   days ÷ width, y label "density (per °C)"); the kit's chrome and sync.
 - **Opening state:** 10 °C, counts.
 - **Numbers of the `**Do:**` line (checked):** 10 °C: 13 574 at 0–10; 5 °C:
   8329, 5138, 6789; 1 °C: 2016 and 1490; 0.05 °C on 0–2 °C: 20 of 41 bins
   empty; density at 1 °C: 0.0475 per °C at 1–2 °C.
+- **Added 22 December 2026:** a switch "all days" / "a sample of 1500"
+  (`p07_hist.json` → `sample.counts`, 625 tenths from `k0`; draw 1 of the
+  200), off at the opening. With the sample each bar of the histogram
+  carries its error bar, ± the square root of its count (hidden at "all
+  days", because slide 12 comes before the error bar). Numbers: 0.5 °C:
+  97 bins with days, 38 ± 6.2 at 0.5–1.0; 1 °C: 52, 69 ± 8.3 at 1–2; 5 °C:
+  11, 288 ± 17.0 at 0–5; 10 °C: 6, 480 ± 21.9, 441 ± 21.0, 334.
 
-### 3.4 NEW `CountAgain` (slide 20; priority 1)
+- **As built (22 December 2026):** buttons "10, 5, 2, 1, 0.5, 0.1, 0.05"
+  under "bin width, °C"; "counts" / "density"; "all days" / "a sample of
+  1500"; "−30 to 40 °C" / "0 to 2 °C"; "reset". A tap on a bar reads that
+  bin; without a tap the readout follows the fullest bin. Readout: bins,
+  bins with days (and how many are empty), the bin, the days in it (with
+  the sample: ± the root), with "density" its density. Bins of 0.1 °C
+  and narrower are centred on the tenths. Up to 14 bins carry their
+  count. The mean of the days shown is a dashed line.
+- **Changed after the check of 22 December 2026:** the readout counts the
+  bins from the first one with a day to the last one, of those shown, and
+  names that range under the count (1 °C: 63, −27 to 36 °C, 62 with days,
+  1 empty; 0.05 °C: 1249, −27 to 35.4 °C, 566 with days, 683 empty,
+  `bins005_all` in `p7.json`; on 0 to 2 °C: 41, 20 empty); before, it
+  counted every bin of the axis from −30 to 40 °C (70 at 1 °C). The
+  instruction line: "Press 5, 1, 0.05, then 0 to 2 °C. Tap a bar for its
+  count."
 
+### 3.4 NEW `CountAgain` (slide 21; priority 1; rewritten 22 December 2026)
+
+- **Call:** `<CountAgain src="p07_draws" :bins="[1, 20, 10, 31]" :bin="1"
+  :first="1" :bars="false" class="fig-fill mt-sm" />`.
 - **Draws:** top, the histogram of the current draw in bins of 1 °C as
-  bars, as on slide 19, the chosen bin in the accent colour; no error
-  bars, which are explained on the next slide. Bottom, a strip on the
-  count axis of that bin: every draw's count as a dot. With the band
-  switched on: the bar of draw 1 as a band, the dots inside it in the
-  accent colour, outside in `--dim`.
-- **Controls:** "draw again", "200 draws", "bar of draw 1" (a switch, off
-  at the opening), "reset". Props: `src`, `bin` (the left edge, default
-  1), `first` (the draw whose bar is the band, default 1), `band`
-  (default false).
-- **Readout (words, no symbols).** Band off: "draw 6 of 200 · 77 days ·
-  so far from 69 to 90". Band on: "draw 6 of 200 · 77 days · bar of
-  draw 1: 69 ± 8.3, from 60.7 to 77.3 · inside: 4 of 5".
-- **Numbers (checked, seed and recipe of 1.1):** 69, 69, 74, 69, 90, 77,
-  63, 55, 82, 76; all 200: 51 to 92, mean 70.6. Inside the bar of draw 1
-  after each draw: 1 of 1, 2 of 2, 3 of 3, 3 of 4 (90 is outside), 4 of 5
-  (77 ≤ 77.3), 5 of 6, 5 of 7, 5 of 8, 6 of 9; after all draws 140 of 199
-  (70%). With `:bin="20"`: 67 ± 8.2 and 39 of 199, the case of a first
-  draw far from typical; kept for a question, not shown by default.
-- **Data:** `p07_draws.json`: `record` (the 63 counts of all days) and
-  `draws` (200 × 63 counts). The draws are recorded, not made in the
-  browser, so the notes can quote them. The data script prints, for
-  draws 2 to 11, the count and the inside count, and stops with an error
-  if they differ from the list above.
+  bars, as on slide 19, the chosen bin in the accent colour, the expected
+  counts as a thin step line (explained on slide 20). Bottom, a strip on
+  one count axis, 0 to 100 days for every bin, so that the spreads can be
+  compared: every draw's count as a dot, the expected count as a stroke
+  in the accent colour; after 200 draws a bracket over the middle 136.
+  With "bars" on: the last ten draws' counts each with ± its square root,
+  the bars that do not reach the expected count in coral.
+- **Controls:** "draw again", "200 draws", four bin buttons ("1–2 °C",
+  "20–21 °C", "10–11 °C", "31–32 °C"), "bars" (a switch, off at the
+  opening), "reset" (draw 1, bin 1–2 °C, bars off). A change of bin keeps
+  the number of draws. Props: `src`, `bins`, `bin` (left edges), `first`
+  (the draw shown at the opening), `bars`.
+- **Readout.** Bars off: "draw 6 of 200 · 77 days · expected 71.3 · so far
+  69 to 90"; after 200: "200 draws · 51 to 92 · middle 136: 62 to 79, half
+  of it 8.5". Bars on: "root of 71.3: 8.4 · bars that reach 71.3: 5 of 6";
+  after 200: "133 of 200".
+- **Numbers (recomputed 22 December 2026; `spread4`,
+  `draws_bar_reaches_running` in `p7.json`).** The middle 136: the sorted
+  counts from the 33rd to the 168th. "Reaches": |count − expected| ≤ the
+  root of the count.
+
+| Bin | Expected (root) | Draws 1–6 | Reach after 6 | Reach after 200 | Middle 136, half | Lowest, highest |
+|--|--|--|--|--|--|--|
+| 1–2 °C | 71.3 (8.4) | 69, 69, 74, 69, 90, 77 | 5 | 133 | 62–79, 8.5 | 51, 92 |
+| 20–21 °C | 52.7 (7.3) | 67, 59, 67, 56, 45, 59 | 3 | 149 | 46–59, 6.5 | 33, 74 |
+| 10–11 °C | 35.2 (5.9) | 35, 38, 22, 35, 29, 24 | 3 | 136 | 29–40, 5.5 | 22, 51 |
+| 31–32 °C | 4.0 (2.0) | 7, 5, 6, 3, 5, 3 | 5 | 132 | 2–6, 2.0 | 0, 11 |
+
+- **Data:** `p07_draws.json`: `edges`, `record` (the 63 counts of all
+  days), `size`, `draws` (200 × 63 counts). Expected = record ÷ 42 439 ×
+  1500. The draws are recorded, not made in the browser, so the notes can
+  quote them.
+
+- **As built (22 December 2026), where it differs from the above:** the
+  strip of dots stands at the right of the histogram and shares its axis
+  of days (0 to 110, the largest count, 92, plus its root), so a dot is at
+  the height of its bar; the chosen bin is filled in the text colour and
+  the expected counts are the line in the first series colour, as on the
+  static slides 19–22; the middle 136 are bracketed in the second series
+  colour and the other 64 dots are dimmed. The readout has one line per
+  quantity ("draw", "days at 1–2 °C", "expected", "so far", "middle 136",
+  "half of it"; with bars "root of 71.3", "bars that reach 71.3").
+  `p07_draws.json` also carries `days` and `middle` (136).
 
 ### 3.5 `BubbleChart` (slide 38; existing, changed)
 
@@ -1243,6 +1354,20 @@ Palette to the tokens `--c1` … `--c6`; a new switch with the two buttons
 "linear" and "log" for the income axis (prop `scale`, default "log"; linear from 0 to 50 000
 US$); kit chrome. Data and the other props as in 2026
 (`l07_gapminder.json` copied to `p07_gapminder.json`).
+
+**As built (22 December 2026):** `<BubbleChart scale="log"
+src="p07_gapminder" …>`. A slider over the twelve years of the file
+(1952 to 2007), "play" (1.8 s a step, about 20 s in all; the window that
+pressed it keeps the clock), "linear" / "log", "reset". Only years of the
+file are shown; between two of them the bubbles glide. The log axis runs
+from 200 to 150 000 US$ (the file: 241 to 113 523); on the linear axis the
+readout counts the countries beyond 50 000 US$ (Kuwait until 1977). Five
+countries are named (prop `labels`), each where its name is clear of the
+others. A tap
+on a bubble names it, draws its path and reads life expectancy, income and
+population; a tap on a continent's name dims the others. Continents in
+the series colours 1, 3, 2, 6, 4. `p07_gapminder.json` also carries
+`short` (seven shorter country names).
 
 ### 3.6 `PaletteHeatmap` (slide 40; existing, changed)
 
@@ -1257,9 +1382,30 @@ US$); kit chrome. Data and the other props as in 2026
   February 1929, −16.4; warmest 30 July–5 August 1963, 32.0 °C; then the
   same week of 1994, 31.8.
 
+- **As built (22 December 2026):** buttons "rainbow", "viridis",
+  "diverging", "greys"; "coldest", "warmest" (they pick the week); a tap
+  or a drag on the grid picks any week; "reset". Readout: the palette, its
+  range (−20 to 35 °C; diverging −35 to 35 °C), "4582 of 4628" weeks with a
+  value, the week picked and its mean. The 256 colours of each palette
+  and the two ranges are in `p07_weekgrid.json` (`palettes`, `seq`,
+  `div`); a colour bar with the range stands at the right.
+
 ### 3.7 `TurningSurface` (slide 42)
 
 As it is, with the kit's chrome.
+
+**As built (22 December 2026):** `<TurningSurface src="p07_volcano" …>` on
+the kit's `DemoScene3D`. Buttons "surface", "map", "turn", "reset". The
+map is the same surface from straight above with the lines of equal
+height every 10 m (100 to 190 m, heavier at 100 and 150 m) lying on it;
+the lines are in `p07_volcano.json` (`contours`, computed by the data
+script with contourpy). South to north runs to the right, east to west
+upwards, as R draws the data; the axes are named "north (m)" and "west
+(m)". In the map the scene's frame is lower (1.95 times as wide as it is
+high), so that the name of the upright axis has room left of the map. The
+height is drawn at twice its true scale. The readout: 87 × 61 heights,
+lowest 94 m, highest 195 m; in the map also "a line every 10 m" and
+"lines 100 to 190 m".
 
 ### 3.8 For the Curious or the seminar
 
@@ -1277,6 +1423,21 @@ As it is, with the kit's chrome.
   (−31.7 to 19.6 °C), z the precipitation (0 on 655 days, at most
   33.2 mm), the colour the month. Three positions and a colour: four
   columns of each day.
+
+**As built (22 December 2026).** `MonthHistograms`: a slider of the month,
+"play" (1.2 s a month, January to December), "reset"; the month's
+histogram over the outline of all days ÷ 12; readout: the month, its mean,
+its days, its fullest bin (January 0 to 1 °C with 392 days, July 21 to
+22 °C with 352). `TurningScatter` on `DemoScene3D`: views "above"
+(maximum against minimum), "front" (maximum against precipitation),
+"side" (in a flat view the axis seen end-on is not drawn); "months" keeps
+one season in colour (Dec–Feb 291, Mar–May
+329, Jun–Aug 287, Sep–Nov 329 days); "turn", "reset"; a key of the twelve
+month colours; the axis labels come from `labels` in the data file.
+The readout: the days shown, the ranges of maximum and minimum, the
+largest precipitation and the days with 0 mm (655 of 1236; by season 124,
+176, 169, 186). The slide's title is now "Four Columns of 1236 Days as a
+Turning Scatter" and its caption one line, so that the demo has room.
 
 ### 3.9 Static figures (all vector, no title inside a plot)
 
@@ -1686,7 +1847,8 @@ screenshots read as contact sheets, the pairs of section 4 and of slides
 The data script `p07_maxima.py` prints every number of 1.1 and 1.2 and
 stops with an error when a printed number differs from the one a slide,
 a note or a demo header quotes: the inside count after each of draws 2 to
-11, the 140 of 199, the 26 of 37 and 37 of 37, the monthly means of 1956
+11, the 133 of 200 bars that reach 71.3 (slides 22 and 23; until
+22 December 2026 "the 140 of 199"), the 26 of 37 and 37 of 37, the monthly means of 1956
 and 2008, the whiskers and the three values beyond them, the ice days of
 2003–2025, the 62 `D` flags of 1914, the 35 days at 10–11 °C in draw 1,
 the three densities, the 1236 days of the scatter.

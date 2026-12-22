@@ -31,7 +31,7 @@ Sizes: the boxes of the deck measured on the 980 px slide
 (scripts/measure-figures.mjs, 22 Dec 2026), at 90 px an inch: a figure under
 its title and a caption of one line 9.41 x 3.83 in (W1), of two lines 3.57
 (W2), without a caption 4.26 (W0); a column of a grid-2 is 402 px (PAIR), of
-a grid-3 257 px (THIRD); the figure column of a grid-side 554 px (SIDE).
+a grid-3 257 px (THIRD).
 
 The slide of each figure is named in the comment above its function.
 """
@@ -76,7 +76,6 @@ W2 = (9.41, 3.57)      # ... of two lines
 W0 = (9.41, 4.26)      # ... no caption
 PAIR = (4.47, 3.1)     # a column of a grid-2 (402 px), under its label, over the caption
 THIRD = (2.86, 3.0)    # a column of a grid-3 (257 px), under its label
-SIDE = (6.16, 4.2)     # the figure column of a grid-side
 
 T_MAX = "daily maximum (°C)"
 Y_MEAN = "yearly mean of the daily maxima (°C)"
@@ -163,38 +162,40 @@ def _years_axis(ax, years, every=1):
 
 # ---- "Circle Area and Radius: 1, 1.41, 2" -----------------------------------------------
 
+AREA = (9.41, 2.8)    # over the steps of its formula, one line at a time
+
+
 def _area():
     radii = [1, 1.41, 2]
     areas = [3.14 * r * r for r in radii]
     _same([rnd(areas[0], 2), rnd(areas[2], 2), rnd(areas[1], 2), rnd(1.41 * 1.41, 2)], "slide37_areas", "shown")
     times = ["", "2.0 times", "4 times"]
     assert rnd(areas[1] / areas[0], 1) == shown("slide37_ratio") == 2.0 and areas[2] / areas[0] == 4
-    fig = plt.figure(figsize=SIDE, layout="none")
+    fig = plt.figure(figsize=AREA, layout="none")
     ax = fig.add_axes([0, 0, 1, 1])
-    unit = 0.53                                   # inches a square
-    w, h = SIDE[0] / unit, SIDE[1] / unit
+    unit = 0.5                                    # inches a square
+    w, h = AREA[0] / unit, AREA[1] / unit
     ax.set(xlim=(0, w), ylim=(0, h))
     ax.set_aspect("equal")
     ax.axis("off")
-    x0, y0 = 0.31, 3.0                           # the squared paper: whole squares, 11 x 4
-    cols, rows = 11, 4
+    cols, rows = 18, 4                            # the squared paper: whole squares
+    x0, y0 = (w - cols) / 2, h - rows - 0.12
     for i in range(cols + 1):
         ax.plot([x0 + i, x0 + i], [y0, y0 + rows], color=GRID, lw=0.7, zorder=1)
     for j in range(rows + 1):
         ax.plot([x0, x0 + cols], [y0 + j, y0 + j], color=GRID, lw=0.7, zorder=1)
     cy = y0 + 2
-    centres = [x0 + 1, x0 + 4.6, x0 + 9]
+    centres = [x0 + 3, x0 + 8, x0 + 14]
     for cx, r, a, t in zip(centres, radii, areas, times):
         ax.add_patch(Circle((cx, cy), r, fc=to_rgba(MAIN, 0.22), ec=MAIN, lw=1.6, zorder=2))
         ax.plot([cx, cx + r], [cy, cy], color=FG, lw=1.3, zorder=3)
         ax.plot(cx, cy, "o", ms=3.5, color=FG, zorder=4)
-        ax.text(cx + r / 2, cy + 0.12, f"{r:g}", color=FG, fontsize=12.5, ha="center", va="bottom", zorder=4)
-        ax.text(cx, y0 - 0.35, f"radius {r:g}", color=FG, fontsize=12.5, ha="center", va="top")
-        ax.text(cx, y0 - 0.95, f"{a:.2f} squares", color=MAIN, fontsize=12.5, ha="center", va="top")
-        if t:
-            ax.text(cx, y0 - 1.55, t, color=MAIN, fontsize=12.5, ha="center", va="top")
+        ax.text(cx + r / 2, cy + 0.1, f"{r:g}", color=FG, fontsize=13, ha="center", va="bottom", zorder=4)
+        ax.text(cx, y0 - 0.25, f"radius {r:g}", color=FG, fontsize=13, ha="center", va="top")
+        ax.text(cx, y0 - 0.85, f"{a:.2f} squares" + (f", {t}" if t else ""), color=MAIN, fontsize=13, ha="center",
+                va="top")
     ax.plot([x0, x0 + 1, x0 + 1, x0, x0], [y0, y0, y0 + 1, y0 + 1, y0], color=FG, lw=1.2, zorder=3)
-    ax.text(x0 + 1.12, y0 + 0.5, "1 square", color=FG, fontsize=11, ha="left", va="center")
+    ax.text(x0 + 0.5, y0 - 0.25, "1 square", color=FG, fontsize=11.5, ha="center", va="top")
     style.save(fig, "viz_p07_area", tight=False)
 
 
@@ -246,8 +247,8 @@ def _americas():
     return rows
 
 
-LIFE = (4.47, 2.5)   # under a title of two lines and a label of two lines
-ROW_PT = 8.8         # 25 names: in two blocks of 13 and 12, so that a name is not under 8.8 pt
+LIFE = (9.41, 3.3)   # the whole width, one figure a click, under a title and a label
+ROW_PT = 11          # 25 names in two blocks of 13 and 12: 11 pt is 13.75 px on the slide
 LIFE_X = "life expectancy in 2007 (years)"
 
 
@@ -261,8 +262,7 @@ def _two_blocks(rows, xlim, ticks):
         ax.set(ylim=(12.6, -0.6), xlim=xlim)
         ax.set_xticks(ticks)
         ax.tick_params(axis="y", which="both", length=0, pad=3)
-        ax.tick_params(axis="x", labelsize=10)
-    fig.supxlabel(LIFE_X, fontsize=12.5, x=0.55)
+        ax.set_xlabel(LIFE_X)
     return fig, axes
 
 
@@ -282,8 +282,8 @@ def _lifeexp_dots():
         ys = np.arange(len(part))
         for y in ys:
             ax.plot([59, 82], [y, y], color=GRID, lw=0.6, zorder=1)
-        ax.plot([v for _, v in part], ys, "o", ms=4.8, color=MAIN, zorder=3)
-        ax.xaxis.set_minor_locator(mticker.MultipleLocator(5))
+        ax.plot([v for _, v in part], ys, "o", ms=6, color=MAIN, zorder=3)
+        ax.xaxis.set_minor_locator(mticker.MultipleLocator(1))
     style.save(fig, "viz_p07_lifeexp_dots")
 
 
@@ -325,6 +325,82 @@ def _box_numbers(b):
     _same(list(b["whiskers"]), "box_whiskers")
     _same(b["beyond"], "box_beyond_lower")
     assert num("box_beyond_upper") == []
+
+
+JULY_BOX = (9.41, 3.3)   # over the step of the formula and a caption of one line
+
+
+def _july_box(step):
+    """The 26 maxima of July 2025, sorted: the list with its places, and
+    under it the same values on the temperature axis with the parts of the
+    box found so far. step 0: the median; 1: the lower quartile; 2: the
+    upper one and the box; 3: the whiskers and the value beyond them."""
+    v = sorted(t for t in num("july2025_values"))
+    _same(v, "july2025_sorted")
+    half, quarter, three = (len(v) * f for f in (0.5, 0.25, 0.75))
+    _same([half, quarter, three], "july2025_places")
+    med = (v[12] + v[13]) / 2                      # a whole number of places: halfway to the next value
+    q1, q3 = v[math.ceil(quarter) - 1], v[math.ceil(three) - 1]
+    _near(med, "july2025_median"), _same([q1, q3], "july2025_quartiles")
+    _same([math.ceil(quarter), math.ceil(three)], "july2025_quartile_places")
+    box = num("july2025_box")
+    lo, hi = q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)
+    assert np.allclose([lo, hi], box["limits"])
+    inside = [t for t in v if lo <= t <= hi]
+    assert [inside[0], inside[-1]] == box["whiskers"] and [t for t in v if t < lo] == [box["beyond"][0][0]]
+
+    fig = plt.figure(figsize=JULY_BOX, layout="none")
+    fig._course_diagram = True
+    top = fig.add_axes([0.0, 0.76, 1.0, 0.24])
+    top.set(xlim=(0, 1), ylim=(0, 1))
+    top.axis("off")
+    used = [{13, 14}, {7}, {20}, {1, 2, 26}][step]
+    x0, dx = 0.085, 0.0352
+    top.text(0.006, 0.80, "place", color=FG2, fontsize=11, ha="left", va="center")
+    top.text(0.006, 0.36, "°C", color=FG2, fontsize=11, ha="left", va="center")
+    for k, t in enumerate(v, 1):
+        on = k in used
+        x = x0 + (k - 1) * dx
+        top.text(x, 0.80, str(k), color=SECOND if on else DIM, fontsize=10, ha="center", va="center")
+        top.text(x, 0.36, f"{t:.1f}", color=SECOND if on else FG, fontsize=11.5, ha="center", va="center")
+        if on:
+            top.plot([x - 0.4 * dx, x + 0.4 * dx], [0.08, 0.08], color=SECOND, lw=1.6)
+
+    ax = fig.add_axes([0.03, 0.19, 0.94, 0.55])
+    ax.set(xlim=(16, 33), ylim=(0, 1), xlabel="daily maximum, July 2025 (°C)")
+    ax.set_yticks([])
+    for side in ("left", "right", "top"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(top=False, which="both")
+    ax.xaxis.set_major_locator(mticker.MultipleLocator(2))
+    ax.xaxis.set_minor_locator(mticker.MultipleLocator(0.5))
+    seen = {}
+    for t in v:                                    # equal values side by side, upwards
+        seen[t] = seen.get(t, 0) + 1
+        ax.plot(t, 0.80 + 0.09 * (seen[t] - 1), "o", ms=5, color=FG, mew=0, zorder=3)
+    c, w = 0.42, 0.15
+    foot, head = c - w - 0.04, c + w + 0.03
+    ax.plot([med, med], [c - w, c + w], color=MAIN, lw=2.6, zorder=5)
+    ax.text(med, foot, f"median {med:.2f}", color=MAIN, fontsize=12, ha="center", va="top")
+    if step >= 1:
+        ax.plot([q1, q1], [c - w, c + w], color=MAIN, lw=1.6, zorder=4)
+        ax.text(q1, foot, f"quartile {q1:.1f}", color=MAIN, fontsize=12, ha="center", va="top")
+    if step >= 2:
+        ax.add_patch(Rectangle((q1, c - w), q3 - q1, 2 * w, fc=to_rgba(MAIN, 0.16), ec=MAIN, lw=1.6, zorder=3))
+        ax.text(q3, foot, f"quartile {q3:.1f}", color=MAIN, fontsize=12, ha="left", va="top")
+    if step >= 3:
+        for a, e in ((q1, inside[0]), (q3, inside[-1])):
+            ax.plot([a, e], [c, c], color=MAIN, lw=1.6, zorder=3)
+            ax.plot([e, e], [c - w / 2, c + w / 2], color=MAIN, lw=1.6, zorder=3)
+        ax.text(inside[0], foot, f"whisker to {inside[0]:.1f}", color=FG, fontsize=12, ha="center", va="top")
+        ax.text(inside[-1] + 0.15, c, f"whisker to {inside[-1]:.1f}", color=FG, fontsize=12, ha="left", va="center")
+        ax.plot(v[0], c, "o", ms=6, mfc="none", mec=MAIN, mew=1.4, zorder=4)
+        ax.text(v[0], foot, f"31 July: {v[0]:.1f}", color=FG, fontsize=12, ha="center", va="top")
+        for lim, side in ((lo, "left"), (hi, "right")):
+            ax.plot([lim, lim], [0.02, 0.98], color=REF, lw=1.0, ls=(0, (4, 3)), zorder=1)
+            ax.text(lim + (0.1 if side == "left" else -0.1), 0.98, f"limit {lim:.1f}", color=FG2, fontsize=11.5,
+                    ha=side, va="top")
+    style.save(fig, f"viz_p07_july_box_{step + 1}")
 
 
 def _box():
@@ -396,7 +472,18 @@ def _strip():
 
 # ---- "r: How Near the Points Lie to a Straight Line" -------------------------------------
 
-def _r_panels():
+def _sides(x, y):
+    """Masks: on the same side of both means, on opposite sides, on a mean
+    line. (The data script counts the same with exact fractions.)"""
+    p = (x - x.mean()) * (y - y.mean())
+    on = np.isclose(p, 0, atol=1e-9)
+    return (p > 0) & ~on, (p < 0) & ~on, on
+
+
+def _r_panels(with_r=True):
+    """Four pairs of columns, the mean of each drawn as a dashed line; the
+    points on the same side of both means in the accent, the others in
+    coral, counted over each panel. with_r: r over each count."""
     d = np.array([[np.nan if v is None else v for v in r[1:]] for r in DRAW1], float) / 10
     tmax, prev, tmin, prcp = d.T
     snow = np.asarray(SER["snow_djf"]["rows"], float)
@@ -413,29 +500,45 @@ def _r_panels():
     rs.append(r4)
     assert [rnd(r, 2) for r in rs] == shown("draw1_r") + [shown("r_snow_max_djf")[0]]
 
-    fig, axes = plt.subplots(1, 4, figsize=W1, gridspec_kw=dict(width_ratios=[1, 1, 1, 1.02]))
+    sides = [_sides(x, y) for x, y in panels]
+    assert [[int(m.sum()) for m in t] for t in sides] == num("same_opposite")
+    fig = plt.figure(figsize=W1, layout="none")
+    fig._course_diagram = True
+    left, wide = (0.068, 0.291, 0.514, 0.787), 0.2
+    axes = [fig.add_axes([a, 0.145, wide, 0.70]) for a in left]
     xlabels = ["maximum the day before (°C)", "minimum of the day (°C)", "precipitation (mm)", T_MAX]
-    for k, (ax, (x, y), r, xl) in enumerate(zip(axes, panels, rs, xlabels)):
-        ax.plot(x, y, "o", ms=2.1, color=MAIN, alpha=0.5, mew=0, zorder=2)
-        style.panel_label(ax, f"$r$ = {n(rnd(r, 2), 2)}")
-        ax.set_title(f"{n(len(x))} days", loc="right", fontsize=11, color=FG2, pad=6)
-        ax._right_title._course_panel_label = True
+    for k, (ax, (x, y), (same, opposite, _), r, xl) in enumerate(zip(axes, panels, sides, rs, xlabels)):
+        ax.plot(x[same], y[same], "o", ms=2.2, color=MAIN, alpha=0.6, mew=0, zorder=2)
+        ax.plot(x[opposite], y[opposite], "o", ms=2.2, color=SECOND, alpha=0.75, mew=0, zorder=2)
+        ax.axvline(x.mean(), color=FG, lw=1.0, ls=(0, (4, 3)), zorder=3)
+        ax.axhline(y.mean(), color=FG, lw=1.0, ls=(0, (4, 3)), zorder=3)
+        ax.text(0, 1.03, f"same {n(int(same.sum()))}", transform=ax.transAxes, color=MAIN, fontsize=12, ha="left",
+                va="bottom")
+        ax.text(1, 1.03, f"opposite {n(int(opposite.sum()))}", transform=ax.transAxes, color=SECOND, fontsize=12,
+                ha="right", va="bottom")
+        if with_r:
+            ax.text(0.5, 1.115, f"$r$ = {n(rnd(r, 2), 2)}", transform=ax.transAxes, color=FG, fontsize=15,
+                    ha="center", va="bottom")
         ax.set_xlabel(xl, fontsize=11.5)
         if k < 3:
             ax.set_ylim(-24, 37)
             ax.yaxis.set_major_locator(mticker.MultipleLocator(10))
             if k:
                 ax.tick_params(labelleft=False)
-    axes[0].set_ylabel(T_MAX)
+    axes[0].set_ylabel(T_MAX, labelpad=2)
     axes[0].set_xlim(-24, 37)
     axes[0].xaxis.set_major_locator(mticker.MultipleLocator(10))
     axes[1].xaxis.set_major_locator(mticker.MultipleLocator(10))
     axes[2].set_xlim(-1.5, 36)
-    axes[3].set_ylabel("snow depth (cm)")
+    axes[3].set_ylabel("snow depth (cm)", labelpad=2)
     axes[3].set_xlim(-24, 14)
     axes[3].set_ylim(-4, 106)
     axes[3].xaxis.set_major_locator(mticker.MultipleLocator(10))
-    style.save(fig, "viz_p07_r_panels")
+    style.save(fig, "viz_p07_r_panels" if with_r else "viz_p07_r_sides")
+
+
+def _r_sides():
+    _r_panels(with_r=False)
 
 
 # ---- "Anscombe's Four Tables with the Same r" (2026: viz_distributions_i_anscombes_quartet)
@@ -445,9 +548,19 @@ def _anscombe():
     stats = [[len(t), float(t[:, 0].mean()), float(t[:, 1].mean()), pearson(t[:, 0], t[:, 1])] for t in tables]
     _near(stats, "anscombe")
     assert [[s[0], rnd(s[1], 1), rnd(s[2], 1), rnd(s[3], 2)] for s in stats] == shown("anscombe")
+    counts = []
     fig, axes = plt.subplots(1, 4, figsize=(9.41, 3.99), sharex=True, sharey=True)
     for ax, t, s, name in zip(axes, tables, stats, ("1", "2", "3", "4")):
-        ax.plot(t[:, 0], t[:, 1], "o", ms=5.5, color=MAIN, zorder=3)
+        same, opposite, on = _sides(t[:, 0], t[:, 1])
+        counts.append([int(m.sum()) for m in (same, opposite, on)])
+        for m, colour in ((same, MAIN), (opposite, SECOND), (on, FG)):
+            ax.plot(t[m, 0], t[m, 1], "o", ms=5.5, color=colour, zorder=3)
+        ax.axvline(s[1], color=FG2, lw=0.9, ls=(0, (4, 3)), zorder=1)
+        ax.axhline(s[2], color=FG2, lw=0.9, ls=(0, (4, 3)), zorder=1)
+        ax.text(0.04, 0.965, f"same {counts[-1][0]}", transform=ax.transAxes, fontsize=TXT, color=MAIN, ha="left",
+                va="top")
+        ax.text(0.04, 0.885, f"opposite {counts[-1][1]}", transform=ax.transAxes, fontsize=TXT, color=SECOND,
+                ha="left", va="top")
         style.panel_label(ax, f"table {name}")
         ax.text(0.95, 0.06, f"$r$ = {s[3]:.2f}", transform=ax.transAxes, fontsize=TXT, color=FG,
                 ha="right", va="bottom")
@@ -456,6 +569,7 @@ def _anscombe():
         ax.yaxis.set_major_locator(mticker.MultipleLocator(2))
         ax.set_xlabel("$x$")
     axes[0].set_ylabel("$y$")
+    _same(counts, "anscombe_same_opposite")
     style.save(fig, "viz_p07_anscombe")
 
 
@@ -1338,10 +1452,15 @@ FIGURES = {
     "viz_p07_lifeexp_dots": _lifeexp_dots,
     "viz_p07_income_by_value": _income_by_value,
     "viz_p07_income_by_age": _income_by_age,
+    "viz_p07_july_box_1": lambda: _july_box(0),
+    "viz_p07_july_box_2": lambda: _july_box(1),
+    "viz_p07_july_box_3": lambda: _july_box(2),
+    "viz_p07_july_box_4": lambda: _july_box(3),
     "viz_p07_box": _box,
     "viz_p07_box_upright": _box_upright,
     "viz_p07_mirror": _mirror,
     "viz_p07_strip": _strip,
+    "viz_p07_r_sides": _r_sides,
     "viz_p07_r_panels": _r_panels,
     "viz_p07_anscombe": _anscombe,
     "viz_p07_yearly": _yearly,

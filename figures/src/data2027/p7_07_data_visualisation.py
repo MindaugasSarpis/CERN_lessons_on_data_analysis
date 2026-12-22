@@ -153,6 +153,36 @@ def dump(name, obj):
     return len(text) + 1
 
 
+# PaletteHeatmap: the four palettes, sampled from Matplotlib.
+PALETTES = {"viridis": "viridis", "jet": "jet", "diverging": "RdBu_r", "greys": "gray"}
+
+
+def palette_hex(name):
+    import matplotlib as mpl
+    cmap = mpl.colormaps[name].resampled(256)
+    return "".join(mpl.colors.to_hex(cmap(i))[1:] for i in range(256))
+
+
+def volcano_contours(z, spacing):
+    """The lines of equal height every 10 m, each as two lists of metres:
+    x along the rows of z, y along its columns. Longest line of a level first."""
+    import contourpy
+    zz = np.array(z, dtype=float)
+    gen = contourpy.contour_generator(np.arange(zz.shape[0]) * spacing, np.arange(zz.shape[1]) * spacing, zz.T,
+                                      name="serial", line_type="Separate")
+    out = []
+    for level in range(int(math.ceil(zz.min() / 10)) * 10, int(zz.max()) + 1, 10):
+        lines = []
+        for seg in gen.lines(level):
+            pts = [[rnd(float(a), 1), rnd(float(b), 1)] for a, b in seg]
+            pts = [q for k, q in enumerate(pts) if k == 0 or q != pts[k - 1]]
+            if len(pts) > 1:
+                lines.append({"x": [q[0] for q in pts], "y": [q[1] for q in pts]})
+        lines.sort(key=lambda l: (-len(l["x"]), l["x"][0], l["y"][0]))
+        out.append({"level": level, "lines": lines})
+    return out
+
+
 def pct_rule(sorted_vals, share):
     """The course's one percentile rule (P6, 5.5): share x N places along the
     sorted values; a whole number: halfway between that value and the next;
@@ -172,6 +202,15 @@ def pearson(xs, ys):
     x = x - x.mean()
     y = y - y.mean()
     return float((x @ y) / math.sqrt((x @ x) * (y @ y)))
+
+
+def same_side(xs, ys):
+    """Points on the same side of both means, on opposite sides, on a mean
+    line; exact (fractions), so a value equal to its mean is seen as such."""
+    x, y = [Fraction(str(v)) for v in xs], [Fraction(str(v)) for v in ys]
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    p = [(a - mx) * (b - my) for a, b in zip(x, y)]
+    return [sum(v > 0 for v in p), sum(v < 0 for v in p), sum(v == 0 for v in p)]
 
 
 def C(k):
@@ -351,6 +390,10 @@ def main():
     h = Counter((10 * k) // 5 for k in vals if 0 <= k < 205)   # hundredths, bins of 0.05 degC
     put("bins005_0_205", [41, sum(1 for i in range(41) if not h[i])], "bins, empty bins",
         "41 bins of 0.05 degC from 0.00 to 2.05, how many hold no value", brief=[41, 20])
+    # the bins the bin-width demo counts at 0.05 degC: centred on the tenths, from the lowest value to the highest
+    n005 = 2 * (max(vals) - min(vals)) + 1
+    put("bins005_all", [n005, len(set(vals)), n005 - len(set(vals))], "bins, bins with days, empty bins",
+        "bins of 0.05 degC centred on the tenths from -27.0 to 35.4 degC: all, those that hold a value, those that hold none")
     even = lambda ks: sum(1 for k in ks if k % 2 == 0) / len(ks)
     put("even_tenth_share_all", 100 * even(vals), "%", "values ending in an even tenth", brief=58, nd=0)
     v1900_20 = [tmax[d] for d in tmax if 1900 <= d.year <= 1920]
@@ -416,6 +459,24 @@ def main():
     t2 = Counter((v // 20) * 2 for v in jv if v is not None)
     put("july2025_tally_2c", [[k, t2[k]] for k in sorted(t2)], "left edge degC, days", "bins of 2 degC (slide 9 Do)",
         brief=[[16, 1], [20, 3], [22, 4], [24, 10], [26, 6], [28, 2]])
+    js = sorted(v for v in jv if v is not None)
+    jq = {k: pct_rule(js, Fraction(*f)) for k, f in (("median", (1, 2)), ("q1", (1, 4)), ("q3", (3, 4)))}
+    put("july2025_sorted", [C(v) for v in js], "degC", "the 26 values sorted")
+    put("july2025_mean", sum(js) / 260, "degC", "642.8 / 26", nd=1)
+    put("july2025_places", [26 / 2, 26 / 4, 26 * 3 / 4], "places", "0.5, 0.25 and 0.75 x 26")
+    put("july2025_median", float(jq["median"][0]) / 10, "degC", "13 places, a whole number: halfway between the "
+        "13th and the 14th value, (25.3 + 25.4) / 2", nd=2)
+    put("july2025_quartiles", [float(jq["q1"][0]) / 10, float(jq["q3"][0]) / 10], "degC",
+        "6.5 places: the 7th value; 19.5 places: the 20th", nd=1)
+    put("july2025_quartile_places", [jq["q1"][1], jq["q3"][1]], "place", "the places taken by the course rule")
+    jl = (jq["q3"][0] - jq["q1"][0]) / 10
+    jlim = [jq["q1"][0] / 10 - Fraction(3, 2) * jl, jq["q3"][0] / 10 + Fraction(3, 2) * jl]
+    jin = [v for v in js if jlim[0] <= Fraction(v, 10) <= jlim[1]]
+    put("july2025_box", {"length": float(jl), "reach": float(Fraction(3, 2) * jl), "limits": [float(v) for v in jlim],
+                         "whiskers": [C(jin[0]), C(jin[-1])],
+                         "beyond": [[C(v), d.isoformat()] for d, v in zip(july, jv)
+                                    if v is not None and v not in jin]}, "degC",
+        "box length Q3 - Q1; 1.5 box lengths; the limits; the last values inside them; the values beyond")
     put("july2025_empty_bins_17_29", [k for k in range(17, 29) if not t1[k]], "left edge degC",
         "empty bins between 17 and 29 degC", brief=[18, 19])
     put("july2025_first_three", jvals[:3], "degC", "first three values (slide 7)", brief=[21.8, 27.3, 22.9])
@@ -448,6 +509,10 @@ def main():
         brief=[58, 56, 65, 64, 46, 28, 53])
     put("days_20_2003_2009", [count_year(y, lambda k: k >= 200) for y in y0309], "days", "maximum 20 degC or more",
         brief=[85, 77, 96, 97, 96, 90, 93])
+    dump("p07_warm_days.json", {"about": "Days of a year with a daily maximum of 20 degC or more, Vilnius, 2005-2009. "
+                                         "NOAA NCEI GHCN-Daily LH000026730.",
+                                "labels": [str(y) for y in range(2005, 2010)],
+                                "values": [count_year(y, lambda k: k >= 200) for y in range(2005, 2010)]})
     put("days_25_2003_2009", [count_year(y, lambda k: k >= 250) for y in y0309], "days", "maximum 25 degC or more",
         brief=[32, 20, 32, 36, 40, 24, 19])
     put("unflagged_2007", [len(per_year[2007]), sum(1 for d in flagged if d.year == 2007)], "days, flagged",
@@ -490,7 +555,7 @@ def main():
         return sum(v) / len(v) / 10, len(v)
     jm = [month_mean(y, 7) for y in range(2005, 2010)]
     put("july_means_2005_2009", [m for m, k in jm], "degC", "July mean of the daily maximum",
-        brief=[24.9, 27.1, 21.6, 22.8, 23.2], nd=1)
+        brief=[24.9, 27.1, 21.6, 22.7, 23.2], nd=1)
     put("july_days_2005_2009", [k for m, k in jm], "days", "July days measured", brief=[31] * 5)
     j06, j07 = jm[1][0], jm[2][0]
     put("july_2006_2007_kelvin", [j06 + 273.15, j07 + 273.15], "K", "degC + 273.15", brief=[300.2, 294.8], nd=1)
@@ -653,6 +718,71 @@ def main():
     put("draws_inside_bar1_20_21", sum(1 for c in b20[1:] if abs(c - c20) <= math.sqrt(c20)), "draws",
         "other draws inside 67 +- 8.19", brief=39)
 
+    # --- what the bar says: the expected count, the spread of the 200 counts -----
+    dr = np.array(draws)
+    ex_ = np.array(counts1) / n * 1500                  # the expected count of each bin
+    keep = slice(32, 168)                               # the middle 136 of 200: 32 left out at each end
+    spread = {}
+    for left in (31, 10, 20, 1):
+        i = edges1.index(left)
+        c, e_, root = np.sort(dr[:, i]), float(ex_[i]), math.sqrt(ex_[i])
+        lo_, hi_ = int(c[keep][0]), int(c[keep][-1])
+        spread[str(left)] = {
+            "record": counts1[i], "expected": e_, "middle136": [lo_, hi_], "half_width": (hi_ - lo_) / 2,
+            "root": root, "range": [int(c[0]), int(c[-1])], "mean": float(c.mean()),
+            "bar_reaches_expected": int((np.abs(c - e_) <= np.sqrt(c)).sum()),
+            "within_10_percent": int((np.abs(c - e_) <= 0.1 * e_).sum()),
+            "within_8.4_days": int((np.abs(c - e_) <= 8.4).sum()),
+            "within_root": int((np.abs(c - e_) <= root).sum()),
+            "inside_bar_of_draw1": int((np.abs(c - dr[0, i]) <= math.sqrt(dr[0, i])).sum()) - 1}
+    put("spread4", spread, "days, draws", "the bins 31-32, 10-11, 20-21 and 1-2 degC over the 200 draws: days of the "
+        "record; expected count of 1500 days; the 33rd and the 168th of the sorted counts (the middle 136); half "
+        "their distance; root of the expected count; lowest and highest count; mean; draws whose bar (count +- its "
+        "root) reaches the expected count; draws within 10%, within 8.4 days and within the root of the expected "
+        "count; of the other 199 draws, those inside the bar of draw 1")
+    e1, e31, h1, h31 = (spread[a][k] for a, k in (("1", "expected"), ("31", "expected"), ("1", "half_width"),
+                                                  ("31", "half_width")))
+    put("spread4_growth", [e1 / e31, h1 / h31, math.sqrt(e1 / e31)], "times", "bin 1-2 against bin 31-32: expected "
+        "count, half-width, root of the first", nd=2)
+    put("draws_bar_reaches_first10", [bool(abs(c - e1) <= math.sqrt(c)) for c in b12[:10]], "bool",
+        "bin 1-2 degC, draws 1-10: does the bar reach the expected 71.3")
+    run_, k = [], 0
+    for j, c in enumerate(b12[:11], start=1):
+        k += abs(c - e1) <= math.sqrt(c)
+        run_.append([j, c, k])
+    put("draws_bar_reaches_running", run_, "draw, count, bars that reach", "bin 1-2 degC, after each of draws 1-11")
+    wide = [i for i in range(63) if ex_[i] >= 10]
+    reach = [float((np.abs(dr[:, i] - ex_[i]) <= np.sqrt(dr[:, i])).mean()) for i in wide]
+    in1 = [float((np.abs(dr[1:, i] - dr[0, i]) <= math.sqrt(dr[0, i])).mean()) for i in wide]
+    put("bar_reaches_all_bins", [len(wide), 100 * min(reach), 100 * max(reach), 100 * sum(reach) / len(reach)],
+        "bins, %, %, %", "bins with an expected count of 10 or more: share of the 200 draws whose bar reaches the "
+        "expected count, lowest, highest, mean", nd=0)
+    put("inside_bar1_all_bins", [100 * min(in1), 100 * max(in1), 100 * sum(in1) / len(in1)], "%, %, %",
+        "the same bins: share of the other 199 draws inside the bar of draw 1 (the reading the lecture does not use)",
+        nd=0)
+    tall = dr >= 10
+    allp = np.where(tall, (dr - ex_) / np.sqrt(np.where(dr > 0, dr, 1)), 0.0)
+    far = (np.abs(allp) > 2)
+    put("pulls_all_draws", [int(tall.sum()), int(far.sum()), int(far.any(axis=1).sum())], "bins, bins, draws",
+        "all 200 draws: bins of 10 days or more; those farther than two bars from the expected count; draws with "
+        "at least one such bin")
+    put("draw2_7_8", [int(dr[1, edges1.index(7)]), float(ex_[edges1.index(7)]),
+                      float(allp[1, edges1.index(7)])], "days, days, bars", "draw 2, bin 7-8 degC: count, expected, pull",
+        nd=1)
+    # draw 1 in bins of six widths: the fullest bin of the cold peak and the bin that holds 11.0 degC (the dip)
+    widths = {}
+    for w in (2, 5, 10, 20, 50, 100):
+        c = Counter(v // w for v in s1)
+        pk = max((q for q in c if 0 <= q * w < 100), key=lambda q: (c[q], -q))
+        dp = 110 // w
+        widths[f"{w / 10:g}"] = {"bins": len(c), "peak": [pk * w / 10, c[pk], math.sqrt(c[pk])],
+                                 "dip": [dp * w / 10, c[dp], math.sqrt(c[dp])],
+                                 "typical": float(statistics.median(c.values()))}
+    put("draw1_widths", widths, "bins, degC, days", "draw 1: bins with days; left edge, count and root of the fullest "
+        "bin from 0 to 10 degC, and of the bin that holds 11.0 degC; middle of the sorted counts")
+    c = Counter(v // 100 for v in s1)
+    put("draw1_bins10", [c[q] for q in range(-2, 4)], "days", "draw 1 in bins of 10 degC from -20 to 40")
+
     s1_dates = [vdates[i] for i in p1]
     pr_s = [(tmax[d], tmax.get(d - dt.timedelta(1))) for d in s1_dates]
     pr_s = [(a, b) for a, b in pr_s if b is not None]
@@ -662,6 +792,9 @@ def main():
     pp_s = [(a, b) for a, b in pp_s if b is not None]
     put("draw1_r", [pearson(*zip(*pr_s)), pearson(*zip(*mn_s)), pearson(*zip(*pp_s))], "r",
         "draw 1: max against max of the day before, the minimum, precipitation", brief=[0.96, 0.92, 0.09], nd=2)
+    put("same_opposite", [same_side(*zip(*p)) for p in (pr_s, mn_s, pp_s, sn)], "days, days, days",
+        "points on the same side of both means, on opposite sides, on a mean line: draw 1 against the day before, "
+        "the minimum, the precipitation; the 2399 winter days, snow depth against the maximum")
     put("draw1_r_days", [len(pr_s), len(mn_s), len(pp_s)], "days", "days with both values", brief=[1449, 1367, 1297])
     s4 = [(d, tmax[d], other(d, "TMIN"), other(d, "PRCP")) for d in sorted(s1_dates)]
     s4 = [t for t in s4 if t[2] is not None and t[3] is not None]
@@ -694,11 +827,14 @@ def main():
                                         "unflagged days) with maximum, minimum and precipitation. "
                                         "NOAA NCEI GHCN-Daily LH000026730.",
                                "columns": ["date", "tmax_degC", "tmin_degC", "prcp_mm", "month"],
+                               "labels": {"tmax_degC": "maximum (°C)", "tmin_degC": "minimum (°C)",
+                                          "prcp_mm": "precipitation (mm)", "month": "month"},
                                "rows": [[t[0].isoformat(), C(t[1]), C(t[2]), C(t[3]), t[0].month] for t in s4]})
     dump("p07_draws.json", {"about": "Bins of 1 degC from -27 to 36 (left edges), the whole record (42 439 "
                                      "unflagged daily maxima) and 200 draws of 1500 days: numpy "
                                      "default_rng(7), rng.choice(42439, 1500, replace=False) 200 times.",
-                            "edges": edges1 + [36], "record": counts1, "days": n, "size": 1500, "draws": draws})
+                            "edges": edges1 + [36], "record": counts1, "days": n, "size": 1500, "draws": draws,
+                            "middle": 136})
 
     # Python's own generator, as the seminar's sample.py does it
     random.seed(7)
@@ -743,7 +879,13 @@ def main():
                                         "1921-2009; null when fewer than 4 days are measured. Vilnius, "
                                         "NOAA NCEI GHCN-Daily LH000026730.",
                                "years": [1921, 2009], "weeks": 52, "min": rnd(cells[0][0], 1),
-                               "max": rnd(cells[-1][0], 1), "cells": grid})
+                               "max": rnd(cells[-1][0], 1), "cells": grid,
+                               # PaletteHeatmap: 256 colours of each palette (Matplotlib's viridis, jet, RdBu_r,
+                               # gray) as one hex string; the sequential range holds every cell on whole
+                               # steps of 5 degC, the diverging one is the same distance either side of 0
+                               "seq": [-20, 35], "div": [-35, 35],
+                               "palettes": {k: palette_hex(v) for k, v in PALETTES.items()}})
+    assert -20 <= cells[0][0] and cells[-1][0] <= 35
 
     # --- monthly histograms, two years of days, precipitation ------------------
     mh = {}
@@ -814,11 +956,13 @@ def main():
         "wedge; geometry of figures/src/reading.py pie3d (tilt 28 deg, distance 3.2, depth 0.32)", nd=3)
 
     # slide 8 row tally and hist json for BinWidthExplorer
-    hc = Counter(vals)
+    hc, sc = Counter(vals), Counter(s1)
     dump("p07_hist.json", {"about": "Unflagged daily maxima, Vilnius 1900-2025, days at each tenth of a degC "
                                     "from -27.0 to 35.4. NOAA NCEI GHCN-Daily LH000026730.",
                            "days": n, "mean": rnd(float(mean), 2), "k0": srt[0],
-                           "counts": [hc[k] for k in range(srt[0], srt[-1] + 1)]})
+                           "counts": [hc[k] for k in range(srt[0], srt[-1] + 1)],
+                           "sample": {"about": "draw 1: 1500 of these days (p07_draws.json), days at each tenth",
+                                      "days": 1500, "counts": [sc[k] for k in range(srt[0], srt[-1] + 1)]}})
     put("hist_json_entries", srt[-1] - srt[0] + 1, "entries", "tenths from -27.0 to 35.4", brief=625)
 
     arithmetic()
@@ -979,6 +1123,10 @@ def gallery():
                  "(https://vincentarelbundock.github.io/Rdatasets/csv/gapminder/gapminder.csv). Written by "
                  "figures/src/data2027/p7_07_data_visualisation.py.",
         "years": years, "continents": conts, "name": countries,
+        # names too long for a label on the chart
+        "short": {"Korea, Rep.": "South Korea", "Korea, Dem. Rep.": "North Korea", "Congo, Dem. Rep.": "DR Congo",
+                  "Congo, Rep.": "Congo", "Yemen, Rep.": "Yemen", "Hong Kong, China": "Hong Kong",
+                  "Slovak Republic": "Slovakia"},
         "continent": [cont[c] for c in countries],
         "life": [[float(by[c][y]["lifeExp"]) for y in years] for c in countries],
         "pop": [[int(by[c][y]["pop"]) for y in years] for c in countries],
@@ -991,8 +1139,12 @@ def gallery():
         "R volcano: grid size, lowest and highest height", brief=[87, 61, 94, 195])
     dump("p07_volcano.json", {"about": "Maunga Whau (Mt Eden), heights in m on a 10 m grid, 87 rows (east to west "
                                        "grid lines) x 61 columns (south to north). R datasets::volcano, digitized "
-                                       "from a topographic map by Ross Ihaka; CSV from Rdatasets.",
-                              "rows": len(z), "cols": len(z[0]), "z": z})
+                                       "from a topographic map by Ross Ihaka; CSV from Rdatasets. z[i][j]: "
+                                       "row i runs south to north, column j east to west (R's demo(persp)); "
+                                       "contours: the lines of equal height every 10 m (contourpy, the contouring "
+                                       "code of Matplotlib), x along the rows and y along the columns, in m.",
+                              "rows": len(z), "cols": len(z[0]), "z": z, "spacing": 10,
+                              "contours": volcano_contours(z, 10)})
 
     an = list(csv.DictReader(io.StringIO(fetch("anscombe").decode("utf-8"))))
     stats = []
@@ -1002,6 +1154,8 @@ def gallery():
         stats.append([len(x), sum(x) / len(x), sum(y) / len(y), pearson(x, y)])
     put("anscombe", stats, "points, mean x, mean y, r", "each of the four tables",
         brief=[[11, 9.0, 7.5, 0.82]] * 4, nd=2)
+    put("anscombe_same_opposite", [same_side([r[f"x{i}"] for r in an], [r[f"y{i}"] for r in an]) for i in range(1, 5)],
+        "points", "each table: same side of both means, opposite sides, on a mean line")
     e = NUMBERS["anscombe"]
     e["shown"] = [[a, rnd(b, 1), rnd(c, 1), rnd(d, 2)] for a, b, c, d in stats]
     e["agrees"] = e["shown"] == e["brief"]
