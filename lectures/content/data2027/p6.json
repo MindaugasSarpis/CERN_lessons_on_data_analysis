@@ -2399,6 +2399,21 @@
   "unit": "ids",
   "value": 1403
  },
+ "ids2000_scan_absent": {
+  "agrees": true,
+  "brief": [
+   597,
+   79425477,
+   63848
+  ],
+  "how": "an id not in the list is a full scan: why the count is above 2000 × 66 521 (slide 47)",
+  "unit": "[ids not in the list, their comparisons, mean of the others]",
+  "value": [
+   597,
+   79425477,
+   63848
+  ]
+ },
  "ids2000_scan_bound": {
   "agrees": true,
   "brief": 266082000,
@@ -2809,7 +2824,7 @@
  "lh_pairs": {
   "agrees": true,
   "brief": 231,
-  "how": "22 × 21 / 2 (slide 56)",
+  "how": "22 × 21 / 2 (slide 63)",
   "unit": "pairs",
   "value": 231
  },
@@ -3397,6 +3412,10 @@
  "root_history_halving": {
   "agrees": true,
   "brief": {
+   "at_2_17": {
+    "commits_tests": 17,
+    "ids_steps": 18
+   },
    "commits": 99890,
    "left": [
     99890,
@@ -3424,10 +3443,14 @@
    ],
    "tests": 17
   },
-  "how": "ROOT's master on 21 Dec 2026 (p5.json root.commits_master); the larger half each time (For the Curious)",
+  "how": "ROOT's master on 21 Dec 2026 (p5.json root.commits_master); the larger half each time; the same for 2^17 commits, and the most steps for 2^17 ids (slide 65)",
   "source": "blobless clone of https://github.com/root-project/root.git (master), read at eaa32b1fec",
   "unit": "",
   "value": {
+   "at_2_17": {
+    "commits_tests": 17,
+    "ids_steps": 18
+   },
    "commits": 99890,
    "left": [
     99890,

@@ -437,7 +437,7 @@ hideInToc: true
 
 <FormulaSteps class="mt-md" steps="
   \text{after} \; k \; \text{steps, at most} \; \frac{N}{2^k} \; \text{ids are left}
-  \frac{N}{2^k} < 1 : \; \text{none is left. Enough steps:} \; N < 2^k
+  \frac{N}{2^k} < 1 : \; \text{none is left. So} \; k \; \text{steps are enough once} \; N < 2^k
   8 < 2^4 = 16 : \; \text{at most} \; 4 \; \text{steps}
   22 < 2^5 = 32 : \; \text{at most} \; 5
   133\,041 < 2^{18} = 262\,144 : \; \text{at most} \; 18
@@ -643,7 +643,7 @@ hideInToc: true
 
 # Comparisons in a Bucket: a Short **Scan**
 
-<div class="note-text">One comparison for the id itself, plus half of the other ids in its bucket.</div>
+<div class="note-text">One comparison for the id itself, plus half of the others in its bucket. The hash must spread the ids.</div>
 
 <FormulaSteps class="mt-sm" steps="
   \text{bucket} \; 7 : \; \frac{1 + 2 + 3 + 4}{4} = 2.5 = 1 + \frac{3}{2}
@@ -653,19 +653,20 @@ hideInToc: true
 
 <div v-click="3" class="card card-primary pad-compact table-compact mt-sm">
 
-| Ids | 22 | 22 | 22 | 133 041 |
+| Ids | Buckets | Hash | By the rule | Counted |
 |--|--|--|--|--|
-| Buckets | 4 | 8 | 16 | 262 144 |
-| By the rule | 3.6 | 2.3 | 1.7 | 1.25 |
-| Counted | 3.4 | 2.4 | 1.8 | 1.25 |
+| 22 | 8 | sum of the codes | 2.3 | 2.4 |
+| 22 | 16 | sum of the codes | 1.7 | 1.8 |
+| 133 041 | 262 144 | × 31, then add each code | 1.25 | 1.25 |
 
 </div>
 
 <!--
 **Say:** bucket 7 holds TELCHAJ, SIAULIAI, SOVETSK and KYBARTAI: 1, 2, 3 and 4 comparisons. The mean is 2.5: the id itself, and half of the 3 others, since on average half of them stand before it.
 **Say:** the other ids spread over the buckets, so an id shares its bucket with 21 ÷ 16 of them on average. The count over the 22 is 39 comparisons, 39 ÷ 22 = 1.8.
-**Say:** with more buckets than ids most ids are alone: about 1 comparison, for 22 ids or for 133 041.
-**If asked:** the rule needs a hash that spreads the ids. The whole list is counted with a better one than the sum: multiply by 31 before adding each code. 262 144 = 2¹⁸ is also the number of cells in Python's set of these ids.
+**Say:** the last row has another hash: multiply by 31 before adding each code. The sum of the codes gives the 133 041 ids only 305 different numbers; with it the same lookup would take 601 comparisons, not 1.25.
+**Say:** with more buckets than ids, and a hash that spreads them, most ids are alone: about 1 comparison, for 22 ids or for 133 041.
+**If asked:** 262 144 = 2¹⁸ is also the number of cells in Python's set of these ids.
 (~2.5 min)
 -->
 
@@ -1047,8 +1048,8 @@ hideInToc: true
 | Halvings | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |--|--|--|--|--|--|--|--|--|--|--|
 | The larger half | 133 041 | 66 521 | 33 261 | 16 631 | 8 316 | 4 158 | 2 079 | 1 040 | 520 | 260 |
-| **Halvings** | **10** | **11** | **12** | **13** | **14** | **15** | **16** | **17** | **18** | |
-| The larger half | 130 | 65 | 33 | 17 | 9 | 5 | 3 | 2 | 1 | |
+| <span class="text-[var(--dim)] font-600">Halvings</span> | <span class="text-[var(--dim)] font-600">10</span> | <span class="text-[var(--dim)] font-600">11</span> | <span class="text-[var(--dim)] font-600">12</span> | <span class="text-[var(--dim)] font-600">13</span> | <span class="text-[var(--dim)] font-600">14</span> | <span class="text-[var(--dim)] font-600">15</span> | <span class="text-[var(--dim)] font-600">16</span> | <span class="text-[var(--dim)] font-600">17</span> | <span class="text-[var(--dim)] font-600">18</span> |  |
+| The larger half | 130 | 65 | 33 | 17 | 9 | 5 | 3 | 2 | 1 |  |
 
 </div>
 
@@ -1090,7 +1091,7 @@ hideInToc: true
 
 # Many Lookups: a Scan Each, or a Sort **First**
 
-<div class="note-text">Merge sort, once: 2 096 728 comparisons. Then halving.</div>
+<div class="note-text">A scan: 66 521 comparisons on average. Halving: at most 18. Merge sort, once: 2 096 728.</div>
 
 <FormulaSteps class="mt-sm" steps="
   66\,521 − 18 = 66\,503 \; \text{saved by each lookup}
@@ -1110,7 +1111,7 @@ hideInToc: true
 
 <!--
 **Ask:** one id to find in a list that is not sorted: sort it first? No: one scan reads 66 521 ids on average, the sort alone makes 2 096 728 comparisons.
-**Say:** for the 2000 ids of the machine check the scan made 169 004 756 comparisons. The sort and the halving together make 2 096 728 + 32 667 = 2 129 395: 79 times fewer.
+**Say:** for the 2000 ids of the machine check the scan made 169 004 756 comparisons, more than the 133 042 000 of the table: 597 of the 2000 are not in the list, and each of those reads all 133 041. The sort and the halving together make 2 096 728 + 32 667 = 2 129 395: 79 times fewer.
 **If asked:** the sort is counted on the ids shuffled. The file as it comes has only 8 breaks and sorts for less.
 (~2 min)
 -->
@@ -1290,23 +1291,6 @@ About 40 s.
 
 ---
 hideInToc: true
-class: fill
----
-
-# The Nearest Pair of **Stations**
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_p06_pairs_lh.svg">
-
-<div class="note-text mt-sm">22 stations: 231 distances. 133 041 stations: 8.85 × 10⁹ distances, 38 min in plain Python.</div>
-
-<!--
-**Say:** every pair, once: the triangle again, 22 × 21 ÷ 2 = 231. The nearest: PALANGA and KLAIPEDA, 26.1 km. The 38 min come from 3.9 million distances a second, measured on Germany's 1 028 895 airport pairs.
-**If asked:** in the whole list the answer is 0 km: 1321 places carry two or more ids.
-(~2.5 min)
--->
-
----
-hideInToc: true
 class: cern
 ---
 
@@ -1359,7 +1343,7 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Searching | count the steps of a scan (N) and of halving (log₂ N); check that a list is sorted before halving it |
+| Searching | count the steps of a scan (at most N) and of halving (at most k, once N < 2<sup>k</sup>); check that a list is sorted before halving it |
 | Dict | compute a bucket from a key; count per key in one pass |
 | Sorting | sort by selection and by merging; read the median from the middle of a sorted list |
 | Cost | say how the steps grow (N, N log₂ N, N²) and predict a run time from a smaller run |
@@ -1444,6 +1428,22 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: fill
+---
+
+# The Nearest Pair of **Stations**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p06_pairs_lh.svg">
+
+<div class="note-text mt-sm">22 stations: 231 distances. 133 041 stations: 8.85 × 10⁹ distances, 38 min in plain Python.</div>
+
+<!--
+**Say:** every pair, once: the triangle again, 22 × 21 ÷ 2 = 231. The nearest: PALANGA and KLAIPEDA, 26.1 km. The 38 min come from 3.9 million distances a second, measured on Germany's 1 028 895 airport pairs.
+**If asked:** in the whole list the answer is 0 km: 1321 places carry two or more ids.
+-->
+
+---
+hideInToc: true
 ---
 
 # The Nearest Pair with a Sort **First**
@@ -1465,17 +1465,20 @@ hideInToc: true
 
 # Halving ROOT's History of 99 890 **Commits**
 
-<div class="note-text">ROOT: CERN's software for data analysis. Suppose one commit broke a result.</div>
+<div class="note-text">ROOT: CERN's software for data analysis. Suppose one commit broke a result: test the middle one, keep the half where the result changed.</div>
 
 <FormulaSteps class="mt-md" steps="
-  99\,890 , \; 49\,945 , \; 24\,973 , \; \ldots , \; 4 , \; 2 , \; 1 : \; 17 \; \text{halvings,} \; 17 \; \text{tests}
-  2^{16} = 65\,536 < 99\,890 < 2^{17} = 131\,072
+  99\,890 \; \text{commits:} \; 49\,945 , \; 24\,973 , \; \ldots , \; 2 , \; 1 \; \text{left} : \; 17 \; \text{tests}
+  131\,072 \; \text{commits:} \; 65\,536 , \; 32\,768 , \; \ldots , \; 2 , \; 1 \; \text{left} : \; 17 \; \text{tests}
+  131\,072 \; \text{ids:} \; 65\,536 , \; 32\,768 , \; \ldots , \; 2 , \; 1 , \; 0 \; \text{left} : \; 18 \; \text{steps}
 " />
 
-<div class="note-text mt-md">Test the middle commit; keep the half where the result changed.</div>
+<div class="note-text mt-md">The last commit left is the answer. The last id left still has to be read.</div>
 
 <!--
-**Say:** the commits left, the larger half each time: 99 890, 49 945, 24 973, 12 487, 6244, 3122, 1561, 781, 391, 196, 98, 49, 25, 13, 7, 4, 2, 1. A test drops no commit but those of the other half, as in a sort. Counted on ROOT's history of 21 December 2026.
+**Say:** the commits left after each test, the larger half each time: 49 945, 24 973, 12 487, 6244, 3122, 1561, 781, 391, 196, 98, 49, 25, 13, 7, 4, 2, 1. The tested commit may be the one that broke the result, so it stays in its half; a search drops the id it has read.
+**Say:** one of the commits did break it, so the last one left needs no test. A wanted id may be missing from the list, so the last one left is read: one step more at a power of 2.
+**If asked:** 99 890 ids take at most 17 steps too: 99 890 < 2¹⁷ = 131 072. ROOT's history as of 21 December 2026.
 -->
 
 ---

@@ -594,6 +594,10 @@ def compute():
     three = [x[1] for x in NUM["uss_three_lines"]["value"]]
     put("order_check_three", sum(1 for a_, b_ in zip(three, three[1:]) if b_ < a_), "breaks",
         "the same pass over lines 129 751 to 129 753 (slide 22)", brief=1)
+    absent = len(wanted) - len(found)
+    put("ids2000_scan_absent", [absent, absent * N, round((scan_cmp - absent * N) / len(found))],
+        "[ids not in the list, their comparisons, mean of the others]", "an id not in the list is a full scan: why the "
+        "count is above 2000 × 66 521 (slide 47)", brief=[597, 597 * 133041, 63848])
     put("ids2000_scan_bound", 2000 * N, "comparisons", "2000 × N", brief=266082000)
     hs = [halving(srt, s) for s in wanted]
     put("ids2000_halving_sorted", [sum(1 for f_, _ in hs if f_ is not None), sum(len(t) for _, t in hs)],
@@ -906,7 +910,7 @@ def compute():
         "(slide 12)", brief=[1000000, 500000.5])
     put("quick_check_pairs_twice", 10 * 4, "s", "every pair of rows, twice the rows: 4 × 10 s (slide 55)", brief=40)
     put("dictionary_openings", [10, 2 ** 10], "[openings, pages]", "2^10 = 1024 (slide 6)", brief=[10, 1024])
-    put("lh_pairs", 22 * 21 // 2, "pairs", "22 × 21 / 2 (slide 56)", brief=231)
+    put("lh_pairs", 22 * 21 // 2, "pairs", "22 × 21 / 2 (slide 63)", brief=231)
 
     # ---- nearest pairs
     best = None
@@ -1304,10 +1308,19 @@ def stored():
     left = [n]
     while left[-1] > 1:
         left.append((left[-1] + 1) // 2)
-    put("root_history_halving", {"commits": n, "tests": len(left) - 1, "left": left, "powers": [2 ** 16, 2 ** 17]},
-        "", "ROOT's master on 21 Dec 2026 (p5.json root.commits_master); the larger half each time "
-        "(For the Curious)", source=p5["root.commits_master"]["source"],
-        brief={"commits": 99890, "tests": 17, "left": p5["root.halving_chain"]["value"], "powers": [65536, 131072]})
+    p17 = 2 ** 17                    # as many commits, as many ids: the tests against the steps
+    tests, m = 0, p17
+    while m > 1:                     # the tested commit stays in its half; the last one left needs no test
+        m, tests = (m + 1) // 2, tests + 1
+    steps, m = 0, p17
+    while m > 0:                     # the id read is dropped; the last one left is read too
+        m, steps = m // 2, steps + 1
+    put("root_history_halving", {"commits": n, "tests": len(left) - 1, "left": left, "powers": [2 ** 16, p17],
+                                 "at_2_17": {"commits_tests": tests, "ids_steps": steps}},
+        "", "ROOT's master on 21 Dec 2026 (p5.json root.commits_master); the larger half each time; the same for "
+        "2^17 commits, and the most steps for 2^17 ids (slide 65)", source=p5["root.commits_master"]["source"],
+        brief={"commits": 99890, "tests": 17, "left": p5["root.halving_chain"]["value"], "powers": [65536, 131072],
+               "at_2_17": {"commits_tests": 17, "ids_steps": NUM["halving_longest_counted"]["value"][str(p17)]}})
     times = json.loads((OUT / "p6_measured.json").read_text(encoding="utf-8"))["times"]
     n_all = NUM["lines_N"]["value"]
     s4 = round(times["selection_ids_4000_s"], 2)

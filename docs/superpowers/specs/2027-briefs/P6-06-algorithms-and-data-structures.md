@@ -1821,10 +1821,21 @@ this one holds. New numbers are in `p6.json` (keys in brackets).
 5. **The order check and the run-time prediction**, which the Recap
    claims, have a slide each (`order_check`, `predict_selection`).
 6. **Selection sort in Python moves to For the Curious**, to pay for part
-   of the minutes; the seminar types the same loop.
+   of the minutes; the seminar types the same loop, with a line that
+   explains it.
+7. **The whole list is counted with another hash** ("multiply by 31, then
+   add the code"), and the slide of item 3 says so in its table: with the
+   sum of the codes the count would be 601, not 1.25 (`hash_262144_sum`,
+   `hash_262144_poly31`).
+8. **The nearest pair of stations moves to For the Curious** (2.5 min),
+   before the version with a sort first; Seminar 6's problem is the same
+   search.
+9. **ROOT's history** (5.2, item 4) also shows where commits and ids
+   differ: 131 072 commits take 17 tests, as many ids up to 18 steps, since
+   the last id left still has to be read (`root_history_halving`).
 
-The built deck: 59 slides on the main path, 123 min (opening 6.5,
-Searching 36.5, A Dict 21, the machine check 7.5, Sorting 36, Cost 12.5,
+The built deck: 58 slides on the main path, 120.5 min (opening 6.5,
+Searching 36.5, A Dict 21, the machine check 7.5, Sorting 36, Cost 10,
 answer and recap 3). New slide numbers: the order check 22, a bucket's
 comparisons 28, many lookups 47, the prediction 54; For the Curious from
-60. The skip list is on the lecture page.
+59. The skip list is on the lecture page.

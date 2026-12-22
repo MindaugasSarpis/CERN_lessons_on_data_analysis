@@ -43,10 +43,11 @@ words).
    comparisons; merging; merge sort, its demo and its count; many lookups,
    with the sort counted; the two ends of the sorted elevations; the median and a percentile
    (demo).
-5. **Cost** (slides 51–59): the logarithmic axis; N, N log₂ N and all
-   pairs (demo); a run time predicted from a smaller run; the nearest pair of stations; track finding at LHCb; the
-   answer; the recap.
-6. **For the Curious** (60–68), **Check Yourself** (69–75), Glossary.
+5. **Cost** (slides 51–58): the logarithmic axis; N, N log₂ N and all
+   pairs (demo); a run time predicted from a smaller run; track finding at
+   LHCb; the answer; the recap.
+6. **For the Curious** (59–68), with the nearest pair of stations;
+   **Check Yourself** (69–75); Glossary.
 
 Five **Quick Check** slides (12, 20, 29, 46, 55) state a task; the answer
 appears on a click.
@@ -248,16 +249,19 @@ three others, since on average half of them stand before it. If the hash spreads
 with (N − 1) ÷ buckets others on average, so a lookup takes
 1 + (N − 1) ÷ buckets ÷ 2 comparisons:
 
-| Ids | Buckets | Others in the bucket | By the rule | Counted |
-|--|--|--|--|--|
-| 22 | 4 | 5.25 | 3.6 | 3.4 |
-| 22 | 8 | 2.6 | 2.3 | 2.4 |
-| 22 | 16 | 1.3 | 1.7 | 1.8 |
-| 133 041 | 262 144 | 0.5 | 1.25 | 1.25 |
+| Ids | Buckets | Hash | Others in the bucket | By the rule | Counted |
+|--|--|--|--|--|--|
+| 22 | 4 | sum of codes | 5.25 | 3.6 | 3.4 |
+| 22 | 8 | sum of codes | 2.6 | 2.3 | 2.4 |
+| 22 | 16 | sum of codes | 1.3 | 1.7 | 1.8 |
+| 133 041 | 262 144 | × 31, then add | 0.5 | 1.25 | 1.25 |
 
 The 22 are counted with the sum of the codes, the whole list with
-"multiply by 31, then add the code". With more buckets than ids the number
-stays near one however long the list is. 262 144 = 2¹⁸ is also the number
+"multiply by 31, then add the code". With the sum of the codes the
+whole list would take 601 comparisons in the same 262 144 buckets, not
+1.25: the rule holds only for a hash that spreads the ids. With such a
+hash and more buckets than ids the number stays near one however long the
+list is. 262 144 = 2¹⁸ is also the number
 of cells in the table of Python's set of these ids: (4 194 520 − 216) ÷ 16
 bytes. (Python looks for a free cell elsewhere in the table when a cell is
 taken, instead of keeping several keys in one bucket; the effect is the
@@ -468,7 +472,7 @@ comparisons are a staircase; two staircases make an 8 × 7 rectangle of 56,
 so one is 28, the number of pairs among eight. For N values the count is
 (N − 1) + (N − 2) + … + 1 = N (N − 1) ÷ 2: 496 for 32, 8 849 887 320 for
 133 041, about half of N². The loop in Python is the first slide of For
-the Curious (slide 61), and Seminar 6 types it. In the demo, four times
+the Curious (slide 60), and Seminar 6 types it. In the demo, four times
 the bars (32 against 8) gives 496 ÷ 28 = 17.7 times the comparisons, close to
 4² = 16.
 
@@ -507,7 +511,9 @@ less (slide 47).
 
 For the 2000 ids of the machine check, counted: the sort and the halving
 together make 2 096 728 + 32 667 = 2 129 395 comparisons, 79 times fewer
-than the scan's 169 004 756. The crossing at 32 is that of a shuffled
+than the scan's 169 004 756. That is more than the table's 133 042 000,
+because 597 of the 2000 ids are not in the list and each of those reads all
+133 041; the other 1403 read 63 848 on average. The crossing at 32 is that of a shuffled
 list; the file as it comes has only 8 breaks and sorts for less.
 
 Sorted by elevation, the list shows its marks and its doubtful values at
@@ -541,7 +547,7 @@ below it. With the 4737 marks put back the list has 133 041 values, the
 first 4737 of them −999.9 m: the value at 3% is −999.9 m, at 4% 0.0 m, and
 91 495 values, 68.8%, are below the mean of 443.0 m.
 
-### Cost (slides 51–59)
+### Cost (slides 51–58)
 
 The cost of an algorithm is how its steps grow with N. On a logarithmic
 axis each mark is ten times the one below, so the four counts for the
@@ -570,13 +576,6 @@ long, so it makes 33.26² = 1106 times the comparisons: 1106 × 0.14 s =
 155 s, 2.6 minutes. The prediction gives the size, not the exact time: the
 seconds of one comparison change a little with the length of the list.
 
-The nearest pair of the 22 LH stations takes 22 × 21 ÷ 2 = 231 distances:
-PALANGA and KLAIPEDA, 26.1 km. For the 133 041 stations all pairs are
-8.85 × 10⁹ distances, about 38 minutes in plain Python at 3.9 million
-distances a second (measured on the 1 028 895 pairs of Germany's airports,
-below). In the whole list the answer is 0 km: 1321 places carry two or
-more ids (2749 stations).
-
 The CERN link: Allen is the first level of the trigger of LHCb, the
 software that keeps or drops each collision as it happens; it runs on
 graphics cards at the full rate of 30 million collisions a second, on
@@ -595,7 +594,26 @@ halving reads 17 (at most 18, since 133 041 < 2¹⁸) and needs the list
 sorted; a dict reads about one and needs a hash and buckets. The exit object is the count per
 country code, a count per key.
 
-**Run times.** Every time on the slides and in the notes was taken by the
+### For the Curious (slides 59–68)
+
+The nearest pair of the 22 LH stations takes 22 × 21 ÷ 2 = 231 distances:
+PALANGA and KLAIPEDA, 26.1 km. For the 133 041 stations all pairs are
+8.85 × 10⁹ distances, about 38 minutes in plain Python at 3.9 million
+distances a second (measured on the 1 028 895 pairs of Germany's airports,
+below). In the whole list the answer is 0 km: 1321 places carry two or
+more ids (2749 stations).
+
+Slide 65 halves a history of commits. ROOT's has 99 890 (21 December 2026);
+if one of them broke a result, testing the middle one tells which half it
+is in. The tested commit may be the one, so it stays in its half: 99 890,
+49 945, 24 973 … 2, 1, 17 tests. The last commit left needs no test, since
+one of them did break the result. A wanted id may be missing from the
+list, so the last id left still has to be read. For 131 072 = 2¹⁷ commits
+that makes 17 tests, for as many ids up to 18 steps.
+
+### Run times
+
+Every time on the slides and in the notes was taken by the
 data script `figures/src/data2027/p6_06_algorithms_and_data_structures.py
 --measure` on 21 December 2026, on a Linux laptop (WSL2, x86-64, 16
 cores) with CPython 3.14.4, the fastest of a few repeats
@@ -631,16 +649,15 @@ cores) with CPython 3.14.4, the fastest of a few repeats
     and its caption reads it: for each wanted id, a scan of the list.
 
     **Skip list, in this order:** the 32-bar runs of slides 39 and 44; the
-    bucket-count presses of slide 27 (slide 28 has their numbers); slide 56
-    (the seminar's problem is the same search for the nearest pair); the
+    bucket-count presses of slide 27 (slide 28 has 8 and 16 buckets); the
     presses of slide 50 after "with the marks"; the second id of slide 21.
 
     **A Business School block** can take slides 1–34 alone (Searching, A
-    Dict and the machine check, 71.5 min); slide 57 is the physics-specific
+    Dict and the machine check, 71.5 min); slide 56 is the physics-specific
     one.
 
     **Demos:** eight slides of the main path carry one (16, 21, 27, 32,
-    39, 44, 50, 53) and slide 62 of For the Curious; each has a reset
+    39, 44, 50, 53) and slide 61 of For the Curious; each has a reset
     button, and the presses are in the slide's note. A demo's state is the
     same in the presenter window and on the projector.
 

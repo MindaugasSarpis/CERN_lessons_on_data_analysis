@@ -276,7 +276,9 @@ mean with the marks:    443.0
 ```
 
 The lecture's selection sort, typed, against Python's `sorted` on the same
-elevations:
+elevations. For each place `start`, the inner loop scans the places after it
+for the smallest value; `x, y = y, x` swaps two values (step by step: the
+slide "Selection Sort in Python", under "For the Curious" in the lecture):
 
 ```python title="sort_time.py"
 import random
@@ -315,11 +317,12 @@ $ python sort_time.py
 
 **Notice:** the mark `-999.9` comes first, 4737 times. The hand-written sort takes about four times as long for twice the values; `sorted` barely moves. The largest value, 5033.0 m at 42.7 N, 44.517 E, is the summit of Mount Kazbek, not a weather station: the station on the mountain stands at about 3650 m.
 
-**Ask the room:** how long would the hand-written sort take for all 133 041?
+**Ask the room:** from your own time for 4000 values: how long would the hand-written sort take for all 133 041?
 
 ??? note "Answer"
-    (133 041 ÷ 4000)² ≈ 1100 times the 4000 values: here about 150 s,
-    two and a half minutes. `sorted` takes about 0.02 s.
+    (133 041 ÷ 4000)² = 1106 times your time for 4000. Here 1106 × 0.137 s
+    = 152 s, two and a half minutes; the lecture, from 0.14 s on its
+    laptop: 155 s. `sorted` takes about 0.02 s.
 
 ### 6. A dict keyed by id, and a tally { #dict }
 
