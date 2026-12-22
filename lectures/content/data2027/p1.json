@@ -102,6 +102,34 @@
  },
  "deck": "01-information-and-data",
  "numbers": {
+  "bits.byte_26": {
+   "from": "computed",
+   "how": "26 as a sum of place values, largest first",
+   "unit": "",
+   "value": {
+    "bin": "00011010",
+    "parts": [
+     16,
+     8,
+     2
+    ]
+   }
+  },
+  "bits.byte_31": {
+   "from": "computed",
+   "how": "31 as a sum of place values, largest first",
+   "unit": "",
+   "value": {
+    "bin": "00011111",
+    "parts": [
+     16,
+     8,
+     4,
+     2,
+     1
+    ]
+   }
+  },
   "bits.byte_5": {
    "from": "computed",
    "how": "5 in 8 bits",
@@ -119,6 +147,22 @@
    "how": "largest number of 8 bits",
    "unit": "",
    "value": 255
+  },
+  "bits.count_0_to_8": {
+   "from": "computed",
+   "how": "0 to 8 in binary, without leading zeros",
+   "unit": "",
+   "value": [
+    "0",
+    "1",
+    "10",
+    "11",
+    "100",
+    "101",
+    "110",
+    "111",
+    "1000"
+   ]
   },
   "bits.hex_1100": {
    "from": "computed",
@@ -259,6 +303,22 @@
     "count": 51041,
     "enough": 65536,
     "too_few": 32768
+   }
+  },
+  "bits.new_place_at": {
+   "from": "computed",
+   "how": "the numbers that need one more place than the number before",
+   "unit": "",
+   "value": {
+    "binary": [
+     2,
+     4,
+     8
+    ],
+    "decimal": [
+     10,
+     100
+    ]
    }
   },
   "bits.place_values": {
@@ -578,6 +638,58 @@
    "how": "record 329 doi",
    "unit": "",
    "value": "10.7483/OPENDATA.ATLAS.MQ5J.GHXA"
+  },
+  "higgs.atlas": {
+   "from": "arxiv-atlas",
+   "how": "the mass of the paper; each part of its uncertainty taken from it and added to it",
+   "unit": "GeV",
+   "value": {
+    "mass": 126.0,
+    "stat": {
+     "each_way": 0.4,
+     "high": 126.4,
+     "low": 125.6
+    },
+    "syst": {
+     "each_way": 0.4,
+     "high": 126.4,
+     "low": 125.6
+    }
+   }
+  },
+  "higgs.cms": {
+   "from": "arxiv-cms",
+   "how": "the mass of the paper; each part of its uncertainty taken from it and added to it",
+   "unit": "GeV",
+   "value": {
+    "mass": 125.3,
+    "stat": {
+     "each_way": 0.4,
+     "high": 125.7,
+     "low": 124.9
+    },
+    "syst": {
+     "each_way": 0.5,
+     "high": 125.8,
+     "low": 124.8
+    }
+   }
+  },
+  "higgs.marks_apart": {
+   "from": "arxiv-atlas, arxiv-cms",
+   "how": "126.0 − 125.3",
+   "unit": "GeV",
+   "value": 0.7
+  },
+  "llm.three_chats_maxima_kept": {
+   "from": "ghcn-vilnius",
+   "how": "the values kept under each chat's rule, recounted here; the answers are on the workbook page of the histogram lecture",
+   "unit": "maxima",
+   "value": {
+    "below the day's minimum, or outside -40 to 40 °C, left out": 42661,
+    "every flagged value left out": 42439,
+    "the two values flagged X left out": 42717
+   }
   },
   "mariner4.bits_per_picture": {
    "from": "nssdc-mariner4-tv",
@@ -2379,6 +2491,13 @@
    "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-version.txt",
    "unit": "",
    "value": "3.35-upd-2026121518"
+  },
+  "higgs.combined_2015": {
+   "opened": "2026-12-22",
+   "quote": "125.09\\pm0.21\\,\\mathrm{(stat.)}\\pm0.11\\,\\mathrm{(syst.)}~\\mathrm{GeV}",
+   "source": "https://arxiv.org/abs/1503.07589",
+   "unit": "GeV",
+   "value": "125.09 ± 0.21 (stat.) ± 0.11 (syst.)"
   },
   "mariner4.bit_rate": {
    "opened": "2026-12-17",

@@ -10,11 +10,12 @@ July 2025 at the Vilnius station as the file holds them, in tenths of °C
 (p1.json). Each number drawn is computed here and compared with p1.json; a
 difference stops the build (_same).
 
-The slide of each figure (brief P1, section 3.6, numbered as the brief):
-course_path 5, switch 7, patterns_1 to patterns_3 8 (one per click),
-place_values 11, doublings_31 and doublings_51041 14 (the second on a
-click), share_days 30, mean_four 32, next_piece 41, blank_days_170 and
-blank_days_282 54 (two states of one slide).
+The slide of each figure (numbered as the deck): course_path 5, switch 7,
+patterns_1 to patterns_3 8 (one per click), new_place_decimal and
+new_place_binary 11 (the second on a click), place_values 12, share_days 29,
+mean_four 30, next_piece 39, blank_days_170 and blank_days_282 51 (two states
+of one slide), two_masses 54. doublings_31 and doublings_51041 are on no
+slide since the demo Doublings took their place.
 
 Colours, the same role in every figure of the week: a bulb that is on, a
 day with a value and a measured bar in the accent (C1); a mean as a line in
@@ -40,7 +41,7 @@ DAYS = [e["day"] for e in JULY["entries"]]
 BLANK = [d for d, v in zip(DAYS, TMAX) if v is None]
 MEASURED = [v for v in TMAX if v is not None]
 
-BESIDE = (6.2, 3.1)     # the wide column of a grid-side above a caption (slides 32, 54)
+BESIDE = (6.2, 3.1)     # the wide column of a grid-side above a caption (slides 30, 51)
 T_LABEL = "TMAX (tenths of °C)"
 PANEL = style._over("rgba(255, 255, 255, 0.03)", style.BG)
 
@@ -112,10 +113,10 @@ def _width(fig, ax, artist):
 def _course_path():
     """The fourteen weeks in three groups, the two weeks of presentations,
     and the project with the four aims it is judged on."""
-    for deck in DECKS:           # the 2027 decks of the manifest carry these titles
+    for deck in DECKS:           # the titles of the manifest begin with these short forms
         if deck.get("edition") == 2027:
             week = int(deck["slug"].split("-")[0])
-            assert WEEKS[week - 1] == deck["title"], f"decks.json: week {week} is {deck['title']}"
+            assert deck["title"].startswith(WEEKS[week - 1]), f"decks.json: week {week} is {deck['title']}"
     assert [w for _, weeks in GROUPS for w in weeks] == list(range(1, 15))
     W, H = 846, 318
     fig, ax = style.diagram(W, H)
@@ -212,6 +213,69 @@ def _patterns(n):
 
 # ---- slide 11 -------------------------------------------------------------------------
 
+def _new_place(name, heads, rows, digits_x, notes):
+    """Counting up in one number system, a number a row: heads are the worths
+    of the places (left to right), rows the digits (None: a gap of the list).
+    notes: {row: (first line, second line)} at the rows where the patterns have
+    run out and a new place opens; a rule is drawn above each such row."""
+    fig, ax = style.diagram(415, 338)
+    top, step = 44, 32
+    n, right = len(heads), digits_x + (len(heads) - 1) * 30
+    for j, value in enumerate(heads):
+        style.dtext(ax, digits_x + 30 * j, 17, str(value), size=14.5, ha="center", color=style.FG2)
+    ax.plot([digits_x - 18, right + 16], [25, 25], color=style.DIM, lw=1.0 * style.PX_PT)
+    for i, row in enumerate(rows):
+        y = top + i * step
+        if row is None:
+            for d in (-6, 0, 6):
+                ax.add_patch(Circle((right, y + d), 1.6, fc=style.FG2, ec="none"))
+            continue
+        new = i in notes
+        if new:
+            ax.plot([digits_x - 18, 400], [y - step / 2] * 2, color=style.DIM, lw=1.0 * style.PX_PT,
+                    ls=(0, (4, 3)))
+        for j, digit in enumerate(row):
+            x = right - 30 * (len(row) - 1 - j)
+            if name.endswith("binary"):
+                bulb(ax, x, y - 2, 11, digit == "1")
+            style.dcode(ax, x, y - 3 if name.endswith("binary") else y, digit, size=15,
+                        bold=new and j == 0, ha="center", va="center_baseline",
+                        color=(style.BG if digit == "1" else style.FG) if name.endswith("binary")
+                        else style.C1 if new and j == 0 else style.FG)
+        if new:
+            first, second = notes[i]
+            style.dtext(ax, right + 34, y + 5, first, size=15, color=style.FG2)
+            style.dtext(ax, right + 34, y + 25, second, size=15.5, kind="bold", color=style.C1)
+    return fig, ax, top, step
+
+
+def _new_place_decimal():
+    """0 to 9, then 10; 99, then 100: the new place is worth as many numbers
+    as the places to its right have written."""
+    assert num("bits.new_place_at")["decimal"] == [10, 100]
+    rows = [list("0"), list("1"), None, list("9"), list("10"), list("11"), None, list("99"), list("100")]
+    fig, *_ = _new_place("decimal", (100, 10, 1), rows, 66,
+                         {4: ("10 numbers written:", "a place worth 10"),
+                          8: ("100 numbers written:", "a place worth 100")})
+    style.save(fig, "viz_p01_new_place_decimal")
+
+
+def _new_place_binary():
+    """0 to 8 as bulbs: after 2, 4 and 8 patterns a new bulb, worth 2, 4, 8."""
+    patterns = _same([format(k, "b") for k in range(9)], "bits.count_0_to_8")
+    at = num("bits.new_place_at")["binary"]
+    assert at == [k for k in range(2, 9) if len(patterns[k]) > len(patterns[k - 1])]
+    fig, ax, top, step = _new_place(
+        "binary", (8, 4, 2, 1), [list(p) for p in patterns], 76,
+        {k: (f"{k} patterns used:", f"a bulb worth {k}") for k in at})
+    for k in range(9):
+        style.dcode(ax, 30, top + k * step - 2, str(k), size=15, ha="center", va="center_baseline",
+                    color=style.FG)
+    style.save(fig, "viz_p01_new_place_binary")
+
+
+# ---- slide 12 -------------------------------------------------------------------------
+
 def _place_values():
     """The eight places of a byte, 128 to 1, and two patterns read by them:
     00000101 = 4 + 1 = 5 and 01000001 = 64 + 1 = 65."""
@@ -237,7 +301,7 @@ def _place_values():
     style.save(fig, "viz_p01_place_values")
 
 
-# ---- slide 14 -------------------------------------------------------------------------
+# ---- on no slide ----------------------------------------------------------------------
 
 def _doublings(name, powers_key, needed_key, things, tail):
     """A strip of doublings with the count marked between the power that is
@@ -290,7 +354,7 @@ def _doublings_51041():
                ", two bytes")
 
 
-# ---- slide 30 -------------------------------------------------------------------------
+# ---- slide 29 -------------------------------------------------------------------------
 
 def _share_days():
     """The 31 days of July 2025 in order, seven to a row: 26 with a maximum
@@ -322,7 +386,7 @@ def _share_days():
     style.save(fig, "viz_p01_share_days")
 
 
-# ---- slides 32 and 54 -----------------------------------------------------------------
+# ---- slides 30 and 51 -----------------------------------------------------------------
 
 def _mean_four():
     """1 to 5 July 2025 as bars with the file's values, day 3 without a bar;
@@ -377,7 +441,7 @@ def _blank_days(key, name):
     style.save(fig, name)
 
 
-# ---- slide 41 -------------------------------------------------------------------------
+# ---- slide 39 -------------------------------------------------------------------------
 
 def _next_piece():
     """A language model continues a text: the prompt goes in, a likely next
@@ -416,12 +480,53 @@ def _next_piece():
     style.save(fig, "viz_p01_next_piece")
 
 
+# ---- slide 54 -------------------------------------------------------------------------
+
+def _two_masses():
+    """The Higgs boson's mass from ATLAS and from CMS, July 2012: each paper's
+    number as a mark, and the two parts of its uncertainty as two bars, side
+    by side; nothing is combined."""
+    rows = []
+    for exp, y in (("atlas", 3.0), ("cms", 1.0)):
+        m = num(f"higgs.{exp}")
+        for part, dy in (("stat", 0.30), ("syst", -0.30)):
+            d = m[part]
+            assert round(m["mass"] - d["each_way"], 1) == d["low"]
+            assert round(m["mass"] + d["each_way"], 1) == d["high"]
+        rows.append((exp.upper(), y, m))
+    apart = num("higgs.marks_apart")
+    assert round(rows[0][2]["mass"] - rows[1][2]["mass"], 1) == apart
+    fig, (ax, side) = plt.subplots(1, 2, figsize=(9.4, 3.75), sharey=True, width_ratios=(1.4, 1))
+    side.axis("off")
+    for name, y, m in rows:
+        for part, dy, colour, why in (("stat", 0.30, style.C1, "from the number of collisions"),
+                                      ("syst", -0.30, style.C4, "from the method")):
+            d = m[part]
+            ax.errorbar([m["mass"]], [y + dy], xerr=[[d["each_way"]]] * 2, fmt="o", color=colour,
+                        ms=7, lw=2.4, capsize=6, capthick=2.0, zorder=3)
+            side.text(0.0, y + dy, f"{d['each_way']} GeV each way, {why}", color=colour, fontsize=13,
+                      va="center", ha="left")
+        ax.text(m["mass"], y + 0.60, f"{m['mass']}", color=style.FG, fontsize=14, ha="center", va="bottom")
+    a, c = (m["mass"] for _, _, m in rows)
+    ax.plot([a, a], [1.92, 2.62], color=style.FG2, lw=1.0, ls=(0, (4, 3)), zorder=1)
+    ax.annotate("", (a, 2.02), (c, 2.02), arrowprops=dict(arrowstyle="<->", color=style.FG2, lw=1.2))
+    ax.text((a + c) / 2, 2.08, f"{apart} GeV", color=style.FG, fontsize=13, ha="center", va="bottom")
+    ax.set(xlim=(124.5, 126.8), ylim=(0.35, 4.05), xlabel="mass of the Higgs boson (GeV)")
+    ax.set_yticks([y for _, y, _ in rows], [name for name, _, _ in rows], fontsize=14)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xticks([124.5, 125, 125.5, 126, 126.5])
+    side.set_xlim(0, 1)
+    style.save(fig, "viz_p01_two_masses")
+
+
 FIGURES = {
     "viz_p01_course_path": _course_path,
     "viz_p01_switch": _switch,
     "viz_p01_patterns_1": lambda: _patterns(1),
     "viz_p01_patterns_2": lambda: _patterns(2),
     "viz_p01_patterns_3": lambda: _patterns(3),
+    "viz_p01_new_place_decimal": _new_place_decimal,
+    "viz_p01_new_place_binary": _new_place_binary,
     "viz_p01_place_values": _place_values,
     "viz_p01_doublings_31": _doublings_31,
     "viz_p01_doublings_51041": _doublings_51041,
@@ -432,4 +537,5 @@ FIGURES = {
                                                   "viz_p01_blank_days_170"),
     "viz_p01_blank_days_282": lambda: _blank_days("vilnius.july2025.blanks_at_max_282",
                                                   "viz_p01_blank_days_282"),
+    "viz_p01_two_masses": _two_masses,
 }

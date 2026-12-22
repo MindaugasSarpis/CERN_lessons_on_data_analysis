@@ -33,27 +33,30 @@ language model works; record 328).
    days; the course plan.
 2. **Information in bits** (slides 6–24): a switch, the patterns of one,
    two and three bulbs; each added bit doubles the patterns, up to the
-   bits that number 31 days and 51 041 rows (demo); 2<sup>k</sup>; a byte
-   and its place values; eight volunteers as one byte (with the room);
-   `BitBulbs` (demo); hexadecimal; ASCII; `A` and `a`; Unicode and UTF-8;
+   bits that number 31 days and 51 041 rows (demo); 2<sup>k</sup>; the
+   place values, from counting until the patterns run out; a byte; eight
+   volunteers as one byte (with the room); `BitBulbs`, which counts on by
+   one (demo); hexadecimal; ASCII; Unicode and UTF-8;
    Vilnius and Šiauliai as bytes (demo); bytes read by the wrong table;
    one line of the file byte by byte, with its checksum (demo); Mariner 4.
-3. **Reading a file by its rule** (slides 25–47): one row, field by field;
+3. **Reading a file by its rule** (slides 25–45): one row, field by field;
    the unit; the blank; a share; the mean of four days by hand, then of the
    month; the mean with each step left out (demo); the three flags after
    each value; two maxima that failed the bounds check, left in a month's
    mean and left out (demo); kinds of variables; decimal point and comma;
-   what a language model is and is not; how an answer about a file is
-   made; a specification; the machine check; the course's rules for LLMs;
-   ATLAS and CMS.
-4. **The parts of a result** (slides 48–56): CERN Open Data record 328;
+   what a language model is; how an answer about a file is made; what the
+   recorded runs show that it is not; a specification; the machine check;
+   the course's rules for LLMs.
+4. **The parts of a result** (slides 46–55): CERN Open Data record 328;
    licences; −999.0 in record 328; how far five blank days can move the
-   mean, then the slider (demo); what goes with the number; the answer.
-5. **Recap** (57), the closing clip (58), **For the Curious** (59–64),
+   mean, then the slider (demo); what goes with the number; the mass of the
+   Higgs boson from ATLAS and from CMS, each with the two parts of its
+   uncertainty; the answer.
+5. **Recap** (56), the closing clip (57), **For the Curious** (58–64),
    **Check Yourself** (65–70), Glossary.
 
-Five **Quick Check** slides (14, 18, 30, 37, 52) state a task; the answer
-appears on a click. Seven **demo** slides (9, 13, 20, 22, 33, 36, 54) are
+Four **Quick Check** slides (15, 18, 36, 50) state a task; the answer
+appears on a click. Seven **demo** slides (9, 14, 20, 22, 32, 35, 52) are
 worked by the lecturer; the room says each number before the press.
 
 ## Mathematics used for the first time
@@ -63,12 +66,13 @@ number from the file pushed through, and a check.
 
 | Notion | Slides | The number |
 |--|--|--|
-| a power of two, 2<sup>k</sup> | 7–13 | 2<sup>8</sup> = 256; 16 bits: 65 536 |
-| the bits needed to number things | 9, 14 | 31 days: 5 bits; 51 041 rows: 16 bits; 366 days: 9 bits |
-| a share, the fraction bar, ≈ | 29, 30, 37 | 26 ÷ 31 ≈ 0.84 |
-| a mean, in words | 4, 31–34, 36 | 6428 ÷ 26 ÷ 10 ≈ 24.7 °C |
+| a power of two, 2<sup>k</sup> | 7–10, 14 | 2<sup>8</sup> = 256; 16 bits: 65 536 |
+| a place value, from the count of patterns | 11–14 | 8 = `1000`; 31 = 16 + 8 + 4 + 2 + 1 = `11111` |
+| the bits needed to number things | 9, 15 | 31 days: 5 bits; 51 041 rows: 16 bits; 366 days: 9 bits |
+| a share, the fraction bar, ≈ | 29, 36 | 26 ÷ 31 ≈ 0.84 |
+| a mean, in words | 4, 30–33, 35 | 6428 ÷ 26 ÷ 10 ≈ 24.7 °C |
 | a checksum (named, not derived) | 22 | 124 bytes add to 5847, hex 16 D7; last byte D7 = 215 |
-| the range the blank days allow | 53, 54 | 23.5 to 25.3 °C |
+| the range the blank days allow | 51, 52 | 23.5 to 25.3 °C |
 
 ## Lecture notes
 
@@ -94,7 +98,7 @@ The opening number: in July 2025 `TMAX` is filled on 26 of the 31 days;
 the 26 values add to 6428 tenths of a degree, so the mean daily maximum is
 6428 ÷ 26 ÷ 10 ≈ 24.7 °C. The question kept in the notes: what must be
 known so that two people get the same number from one file? The room's
-answers go on the board; slide 56 answers it: the unit, the mark, the
+answers go on the board; slide 55 answers it: the unit, the mark, the
 flags, the file and its date.
 
 **The course.** Fourteen weeks of a lecture and its seminar on Tuesday,
@@ -132,8 +136,28 @@ bits (32 768 too few, 65 536 enough), and leave 14 495 patterns unused; a
 leap year's 366 days need 9 (256 too few, 512 enough).
 
 k bits have 2<sup>k</sup> patterns, read "two to the k"; 2<sup>8</sup> =
-256. A byte is 8 bits, with the place values 128, 64, 32, 16, 8, 4, 2, 1:
-`00000101` is 4 + 1 = 5 and `01000001` is 64 + 1 = 65. 16 bits, two bytes,
+256.
+
+**From patterns to numbers.** Count, and give each pattern the next number.
+In decimal one place writes ten numbers, 0 to 9; then the digits have run
+out, and 10 is written with a second place, worth ten. Two places write a
+hundred numbers, 0 to 99; the third is worth a hundred. With bulbs the same
+happens sooner: one bulb writes 0 and 1, so 2 needs a second bulb (`10`),
+worth 2; two bulbs write 0 to 3, so 4 needs a third (`100`), worth 4; three
+write 0 to 7, so 8 needs a fourth (`1000`), worth 8. A new place is worth
+the number of patterns of the places to its right: k bulbs have written the
+2<sup>k</sup> numbers 0 to 2<sup>k</sup> − 1, and the next number is
+2<sup>k</sup>.
+
+A byte is 8 bits, with the place values 128, 64, 32, 16, 8, 4, 2, 1:
+`00000101` is 4 + 1 = 5 and `01000001` is 64 + 1 = 65. The other way round,
+take the largest place that fits and go on with the rest; a place in the
+sum gets a 1, every other place a 0. The 26 days of July 2025 with a
+maximum: 26 = 2 × 10 + 6 × 1 by tens. By twos, 26 − 16 = 10, 10 − 8 = 2,
+2 − 2 = 0, so 26 = 16 + 8 + 2, and with every place written 0 × 128 +
+0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 + 0 × 4 + 1 × 2 + 0 × 1: `00011010`. The
+31 days of July: 16 + 8 + 4 + 2 + 1 = `00011111`, five bits. 31 + 1 = 32
+puts all five bulbs out and the next one on: `00100000`. 16 bits, two bytes,
 give 65 536 patterns, 32 bits 4 294 967 296.
 
 Hexadecimal writes four bits as one digit, 0 to 9 and A to F, so a byte is
@@ -171,7 +195,7 @@ Mariner 4 and its television experiment; Scientific American, "First View
 of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by
 Hand".
 
-### Reading a file by its rule (slides 25–47)
+### Reading a file by its rule (slides 25–45)
 
 **CSV** (comma-separated values) is a text file with one row per line and
 the fields of a row separated by commas; line 1 names the columns. Line
@@ -228,7 +252,7 @@ delete a doubtful value: it stays in the file, marked, and a mean or a
 plot that ignores the flag takes it in. The highest maximum without a
 flag is 35.4 °C (13 July 1959), the lowest −27.0 °C (31 January 1956).
 
-What one flagged value does to a month's mean (the demo of slide 36):
+What one flagged value does to a month's mean (the demo of slide 35):
 
 | Month | Flagged value | Days used | Sum | Mean | Highest |
 |--|--|--|--|--|--|
@@ -257,17 +281,30 @@ need neither sign.
 **Language models.** A large language model (LLM) produces text one piece
 at a time, each chosen as a likely continuation of everything before it,
 learned from a very large body of text; the prompt is the text it is
-given. It is not a database (a fact comes out as likely text), not a
-calculator (digits are predicted like words), does not read a file unless
-the file is given, and may answer differently when asked again. A chat
-tool asked about a file may answer from memory, read pasted lines, or run
-code on the whole file; which of the three happened is the first thing to
-find out. A specification is the question with the rule of the file
+given. A chat tool asked about a file may answer from memory, read pasted
+lines, or run code on the whole file; which of the three happened is the
+first thing to find out.
+
+What it is not, slide 41 says with recorded runs of 21 and 22 December
+2026: a chat assistant that runs Python, new chats. They show what happened in
+these runs, not what every model does:
+
+| It is not | The run |
+|--|--|
+| a reader of a file it was not given | asked by how much two published temperature records differ in 2024, with no file attached, one chat answered from memory and ran no code; it said so. With the files attached three chats read them. The answers in full: [Reproducible Workflows and Tests](lecture_12.md) |
+| the same twice | "Plot the distribution of the daily maximum temperature.", this file, three chats: 42 439 maxima used (every flagged value left out), 42 661 (its own rules: a maximum below the day's minimum, or outside −40 to 40 °C, left out) and 42 717 (the two values flagged `X` left out), of 42 719. The answers in full: [Data Visualisation](lecture_7.md) |
+| its own check | run 3 below: "none of the recorded values carries a quality flag". True, 0 of 26 are flagged, but read from the first place, the measurement flag, which is empty for all 42 719 maxima: it checked nothing |
+
+In all six chats of the check below Python computed the mean. No run of a
+mean predicted digit by digit is on record, so the table claims nothing
+about a model's own arithmetic.
+
+A specification is the question with the rule of the file
 written into it: the unit, the mark, the place of the quality flag, what
 to leave out and what to report. A machine check sets the number by hand
 beside the machine's number and adds the check that tells them apart.
 
-### The machine check (slides 43–45)
+### The machine check (slides 43–44)
 
 Run on 21 December 2026: a chat assistant that runs Python, the file
 `LH000026730.csv` (the copy of 17 December 2026) attached, each prompt in
@@ -301,7 +338,7 @@ applies, and it found one error: run 3 read the quality flag from the
 first place. For `TMAX` in this file the first place is empty on every
 row, so the wrong rule gave the right "no flags"; on `TAVG`, whose first
 place holds `H` on 11 635 rows, the same code would have called all those means
-flagged. The three checks of slide 45 need no code: a
+flagged. The three checks of slide 44 need no code: a
 plausible range (15 to 35 °C; the record's highest unflagged maximum is
 35.4 °C), the days used (26 of 31), the flags at their place (0 of 26).
 
@@ -423,14 +460,7 @@ Personal data, grades, passwords and keys are never pasted into a chat or
 committed. Free tools are enough. `AI_USE.md` is read for its checks, not
 for how little a tool was used.
 
-**ATLAS and CMS.** On 31 July 2012 both experiments submitted the papers of
-the Higgs boson's discovery: ATLAS 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV,
-Phys. Lett. B 716 (2012) 1–29, 2932 authors; CMS 125.3 ± 0.4 (stat.) ±
-0.5 (syst.) GeV, Phys. Lett. B 716 (2012) 30–61, 2900 authors. Two
-detectors, two teams, two sets of code at one collider: a second answer,
-made without looking at the first.
-
-### The parts of a result (slides 48–56)
+### The parts of a result (slides 46–55)
 
 **Record 328** of CERN Open Data
 (<https://opendata.cern.ch/record/328>), "Dataset from the ATLAS Higgs
@@ -482,34 +512,59 @@ blank days allow; `LH000026730.csv` fetched 17 December 2026, `TMAX ÷ 10`,
 26 of 31 days, none flagged. Written into a file, the result is
 characters again: `24.7` is the bytes `32 34 2E 37`.
 
+**ATLAS and CMS.** On 31 July 2012 both experiments submitted the papers of
+the Higgs boson's discovery: ATLAS 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV,
+Phys. Lett. B 716 (2012) 1–29, 2932 authors; CMS 125.3 ± 0.4 (stat.) ±
+0.5 (syst.) GeV, Phys. Lett. B 716 (2012) 30–61, 2900 authors. Two
+detectors, two teams, two sets of code at one collider: a second answer,
+made without looking at the first. Each paper says how far off its number
+could be in two parts, and slide 54 draws them side by side, each as a bar
+from the number minus the part to the number plus the part:
+
+| | From the number of collisions (statistical) | From the method (systematic) |
+|--|--|--|
+| ATLAS, 126.0 GeV | 0.4 GeV each way: 125.6 to 126.4 | 0.4 GeV each way: 125.6 to 126.4 |
+| CMS, 125.3 GeV | 0.4 GeV each way: 124.9 to 125.7 | 0.5 GeV each way: 124.8 to 125.8 |
+
+The first part gets smaller when more collisions are counted; the second,
+such as the energy scale of the detector, does not get smaller by counting
+alone. How two parts are joined into one is not used here: it is derived in
+[Uncertainty of a Measurement](lecture_9.md). The two numbers are 0.7 GeV
+apart, and the bars overlap: ATLAS's begin at 125.6, CMS's end at 125.7 and
+125.8. So they do not show a disagreement; the rule that decides it is
+derived in the same lecture. A bar is not a wall: in 2015 the two
+experiments together gave 125.09 ± 0.21 (stat.) ± 0.11 (syst.) GeV (Phys. Rev. Lett. 114, 191803,
+<https://arxiv.org/abs/1503.07589>), 0.9 GeV below the ATLAS number of 2012
+and outside both of its bars.
+
 ??? info "For the lecturer"
 
-    **Props for slide 12:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1
+    **Props for slide 13:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1
     in large digits. Fewer than eight volunteers: four, cards 8 … 1, count
     0 to 5, then 9. Nothing has to be bought.
 
-    **Skip list, in this order:** slide 58 (the closing clip, 2.5 min);
-    slide 24 (the Mariner 4 clip); slide 17 (`A` and `a`); slide 30 (a
-    quick check); slides 51–52 (record 328's −999.0).
+    **Skip list, in this order:** slide 57 (the closing clip, 2.5 min);
+    slide 24 (the Mariner 4 clip); slide 36 (a quick check); slides 49–50
+    (record 328's −999.0).
 
-    **The machine check** must start by minute 80 (slide 44). A minute added
-    before it is taken out before it; the first cut on hand is slide 30.
+    **The machine check** must start by minute 80 (slide 43). A minute added
+    before it is taken out before it; the first cut on hand is slide 36.
 
-    **The demos** (slides 9, 13, 20, 22, 33, 36, 54): each note's **Do:**
+    **The demos** (slides 9, 14, 20, 22, 32, 35, 52): each note's **Do:**
     line gives the presses and the numbers they show. Slide 20 offers
     `Vilnius`, `Šiauliai` and `°C` as buttons, slide 22 the change `204 →
     205`; both also take typed text. While the text field has the keyboard
     the arrow keys do not turn the slides: Enter or Esc gives it back. On
-    slide 54 the numbers under the slider are presses too. Every demo shows the same state in the presenter's window
+    slide 52 the numbers under the slider are presses too. Every demo shows the same state in the presenter's window
     and on the screen, and "reset" gives the opening state back.
 
     **A Business School block** takes "Reading a file by its rule" (slides
-    25–47) with slides 3–4 (it needs only "tenths"), and of "The parts of a
-    result" slides 49–50; slides 53–56 need "Reading a file by its rule".
-    The physics-specific slides are 47 (ATLAS and CMS) and 51–52.
+    25–45) with slides 3–4 (it needs only "tenths"), and of "The parts of a
+    result" slides 47–48; slides 51–53 and 55 need "Reading a file by its rule".
+    The physics-specific slides are 49–50 and 54 (ATLAS and CMS).
 
     **Before the lecture:** run the student's prompt on the room's own chat
-    tools and replace the machine's row of slide 44 if the answer differs;
+    tools and replace the machine's row of slide 43 if the answer differs;
     check that NOAA's file still has the SHA-256 above (the data script
     `figures/src/data2027/p1_01_information_and_data.py` stops if not).
 

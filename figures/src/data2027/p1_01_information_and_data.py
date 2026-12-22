@@ -149,6 +149,7 @@ PAGES = {
     "feynman": ("pages/feynman.htm", "https://calteches.library.caltech.edu/51/2/CargoCult.htm"),
     "arxiv-atlas": ("pages/arxiv_atlas.html", "https://arxiv.org/abs/1207.7214"),
     "arxiv-cms": ("pages/arxiv_cms.html", "https://arxiv.org/abs/1207.7235"),
+    "arxiv-higgs-2015": ("pages/arxiv_higgs_2015.html", "https://arxiv.org/abs/1503.07589"),
     "inspire-atlas": ("pages/inspire_atlas.json",
                       "https://inspirehep.net/api/literature?q=arxiv:1207.7214&fields=author_count,titles,publication_info,dois"),
     "inspire-cms": ("pages/inspire_cms.json",
@@ -367,6 +368,16 @@ def vilnius() -> dict:
                           "TMIN": r[col["TMIN"]], "TAVG": r[col["TAVG"]],
                           "TMAX_degC": int(r[col["TMAX"]]) / 10, "TMIN_degC": int(r[col["TMIN"]]) / 10, "TAVG_degC": int(r[col["TAVG"]]) / 10})
     put("vilnius.tmax.x_rows", xrows, "", "rows whose TMAX quality flag is X, fields verbatim", src)
+    # One question on this file in three chats of 21 December 2026 ("Plot the distribution of
+    # the daily maximum temperature."): the maxima each kept, by the rule each reported.
+    pairs = [(ival(r, "TMAX"), ival(r, "TMIN"), r[col["TMAX_ATTRIBUTES"]].split(",")[1]) for r in data if r[col["TMAX"]] != ""]
+    put("llm.three_chats_maxima_kept", {
+        "every flagged value left out": sum(1 for _, _, f in pairs if f == ""),
+        "below the day's minimum, or outside -40 to 40 °C, left out": sum(
+            1 for hi_, lo_, _ in pairs if -400 <= hi_ <= 400 and not (lo_ is not None and hi_ < lo_)),
+        "the two values flagged X left out": sum(1 for _, _, f in pairs if f != "X")},
+        "maxima", "the values kept under each chat's rule, recounted here; the answers are on the workbook page of the histogram lecture", src)
+    assert sorted(NUM["llm.three_chats_maxima_kept"]["value"].values()) == [42439, 42661, 42717]
 
     # TAVG over the record
     tavg_attr = Counter(r[col["TAVG_ATTRIBUTES"]] for r in data if r[col["TAVG"]] != "")
@@ -600,6 +611,17 @@ def bits_and_text() -> None:
     put("bits.place_values", [2 ** k for k in range(7, -1, -1)], "", "places of one byte", src)
     put("bits.byte_5", format(5, "08b"), "", "5 in 8 bits", src)
     put("bits.byte_65", format(65, "08b"), "", "65 in 8 bits (64 + 1)", src)
+    # A place is worth the number of patterns of the places to its right: counting up,
+    # the patterns run out at 2, 4 and 8, and the next number needs one more place.
+    assert all(len(format(2 ** k - 1, "b")) == k and len(format(2 ** k, "b")) == k + 1 for k in (1, 2, 3))
+    put("bits.count_0_to_8", [format(k, "b") for k in range(9)], "", "0 to 8 in binary, without leading zeros", src)
+    put("bits.new_place_at", {"binary": [2, 4, 8], "decimal": [10, 100]}, "", "the numbers that need one more place than the number before", src)
+    for key in ("vilnius.july2025.rows", "vilnius.july2025.tmax_days"):
+        v = NUM[key]["value"]
+        parts = [2 ** k for k in range(7, -1, -1) if v >> k & 1]
+        assert sum(parts) == v
+        put(f"bits.byte_{v}", {"bin": format(v, "08b"), "parts": parts}, "", f"{v} as a sum of place values, largest first", src)
+    assert (NUM["bits.byte_31"]["value"]["parts"], NUM["bits.byte_26"]["value"]["parts"]) == ([16, 8, 4, 2, 1], [16, 8, 2])
     put("bits.hex_table", [{"dec": i, "bin": format(i, "04b"), "hex": f"{i:X}"} for i in range(16)], "", "0-15", src)
     put("bits.hex_1100", {"hex": f"{0b1100:X}", "dec": 0b1100}, "", "1100 in hex and decimal", src)
     put("bits.hex_41", 4 * 16 + 1, "", "4 × 16 + 1", src)
@@ -879,6 +901,20 @@ def published() -> None:
         PUB[f"{exp}.author_count"] = {"value": h["author_count"], "unit": "authors", "source": PAGES[pg][1],
                                       "quote": f"\"author_count\": {h['author_count']}", "opened": OPENED,
                                       "pages": f"{h['publication_info'][0]['page_start']}-{h['publication_info'][0]['page_end']}"}
+    # The two parts of each uncertainty, as printed, and the range each spans (no combination)
+    masses = {}
+    for exp, stat, syst in (("atlas", "stat", "sys"), ("cms", "stat.", "syst.")):
+        m = re.fullmatch(rf"([\d.]+) \+/- ([\d.]+) ?\({re.escape(stat)}\) \+/- ([\d.]+) ?\({re.escape(syst)}\) GeV", PUB[f"{exp}.mass"]["quote"])
+        mass, *parts = (Decimal(x) for x in m.groups())
+        masses[exp] = mass
+        put(f"higgs.{exp}", {"mass": float(mass)} | {k: {"each_way": float(d), "low": float(mass - d), "high": float(mass + d)}
+                                                    for k, d in zip(("stat", "syst"), parts)},
+            "GeV", "the mass of the paper; each part of its uncertainty taken from it and added to it", f"arxiv-{exp}")
+    put("higgs.marks_apart", float(masses["atlas"] - masses["cms"]), "GeV", "126.0 − 125.3", "arxiv-atlas, arxiv-cms")
+    quote("higgs.combined_2015", "125.09 ± 0.21 (stat.) ± 0.11 (syst.)", "GeV", "arxiv-higgs-2015",
+          r"125.09\pm0.21\,\mathrm{(stat.)}\pm0.11\,\mathrm{(syst.)}~\mathrm{GeV}")
+    if "higgs.combined_2015" in PUB:
+        PUB["higgs.combined_2015"]["opened"] = "2026-12-22"
     quote("atlas.arxiv_submitted", "July 2012", "", "arxiv-atlas", "Submitted on 31 Jul 2012")
     quote("cms.arxiv_submitted", "July 2012", "", "arxiv-cms", "Submitted on 31 Jul 2012")
     quote("mariner4.flyby", "14-15 July 1965", "", "nssdc-mariner4", "the spacecraft flew by Mars on July 14 and 15, 1965")
