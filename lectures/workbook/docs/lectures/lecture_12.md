@@ -108,8 +108,9 @@ the copies are kept, never edited, with their date.
 The opening object (slide 4) is the end of the lecture shown first:
 `results/` deleted, `bash rebuild.sh`, and `trends.txt` back with the same
 checksum: +0.2021 ± 0.0087 and +0.2067 ± 0.0086 °C per decade, a difference
-of 0.0046, to which the file gives no ± (slide 52 does). The question, asked aloud and left open: what must another
-person have to get this line on their own laptop?
+of 0.0046, to which the file gives no ± (slide 52 does). The question,
+asked aloud and left open: what must another person have to get this line
+on their own laptop?
 
 ### A Chain of Files (slides 5–22)
 
@@ -168,18 +169,19 @@ A step that draws at random (slide 19) breaks "rebuild, the same checksum",
 unless it names its seed. The example is a second way to the ± of GISTEMP's
 trend: draw 56 of the 56 years at random, each put back, so that a year may
 come twice; fit the line to the drawn years; do it 1000 times. The scatter
-of the 1000 slopes is the ±. Two runs without a seed drew other years
-(1982, 1988, 2019, … and 2005, 1999, 2014, …), gave ± 0.0103 and ± 0.0097
-and wrote files with different checksums. With the seed 2027 both runs drew
-1976, 1995, 1970, …, gave ± 0.0094 and the same checksum
-(`ba818f81bce68d1b…`). A computer's random numbers come from a rule, each
-from the one before, and the seed is where the rule starts (slide 60 runs
-such a rule by hand: 7 → 6 → 1 → 8 → …). A seed makes the digits repeat; it
-does not make them truer: seed 1 gives 0.0098. A ± from 1000 draws is itself
+of the 1000 slopes is the ±. Two runs without a seed drew other years (1982,
+1988, 2019, … and 2005, 1999, 2014, …), gave ± 0.0103 and ± 0.0097 and wrote
+files with different checksums. With the seed 2027 both runs drew 1976,
+1995, 1970, …, gave ± 0.0094 and the same checksum (`ba818f81bce68d1b…`). A
+computer's random numbers come from a rule, each from the one before, and
+the seed is where the rule starts (slide 60 runs such a rule by hand: 7 → 6
+→ 1 → 8 → …; a number becomes a year by the whole part of number ÷ 16 × 56,
+so 1 gives 3.5, 3, and 1973). A seed makes the digits repeat; it does not
+make them truer: seed 1 gives 0.0098. A ± from 1000 draws is itself
 uncertain by about 1 ÷ √2000 = 2%, 0.0002, which is the size of these
 differences. All of them lie a little above the 0.0087 of slide 16, which
-takes the scatter as the same in every year; the last 14 years scatter
-more about the line, 0.12 °C against 0.09 to 0.10. The program is
+takes the scatter as the same in every year; the last 14 years scatter more
+about the line, 0.12 °C against 0.09 to 0.10. The program is
 `figures/data/p12/trend_resampled.py` in the course's repository.
 
 Out of date (slides 20, 21): a step
@@ -481,15 +483,15 @@ stranger asks of a data set. Both files could be fetched, read and reused
 on 17 December 2026. GISTEMP's table has an address but no permanent
 identifier, so "findable" is answered only in part.
 
-Personal data (slides 48–49): a row is personal as long as someone can
-link it back to a person, with a key or with another table. Removing
-names is not enough. Sweeney (2000): postcode, date of birth and sex
-together single out 87% of the US population (1990 census; 63% on the
-2000 census, Golle 2006). Netflix (2006) published 100 480 507 film
-ratings of 480 189 subscribers with the names removed; Narayanan and
-Shmatikov (2008) matched subscribers with their public reviews on another
-site. Pseudonymised data (names replaced by codes, the key kept apart) are
-still personal data under the GDPR; anonymous data are those no
+Personal data (slides 48–49): a row is personal as long as someone can link
+it back to a person, with a key or with another table. Removing names is not
+enough. Two cases (For the Curious, slide 67): Sweeney (2000): postcode,
+date of birth and sex together single out 87% of the US population (1990
+census; 63% on the 2000 census, Golle 2006). Netflix (2006) published
+100 480 507 film ratings of 480 189 subscribers with the names removed;
+Narayanan and Shmatikov (2008) matched subscribers with their public reviews
+on another site. Pseudonymised data (names replaced by codes, the key kept
+apart) are still personal data under the GDPR; anonymous data are those no
 reasonable means links to a person. The university's data protection officer
 answers questions on a real project; the slides are not legal advice.
 
@@ -520,8 +522,12 @@ years the two series' misses correlate with r = 0.983. Most of each miss
 cancels when one series is subtracted from the other. So subtract first,
 year by year, and fit the line to the differences. Its slope is the
 difference of the two slopes, 0.0046; its scatter is 0.0196 °C, not
-0.1053 °C, and because the years are the same 56, its ± is smaller by the
-same factor: 0.0087 × 0.0196 ÷ 0.1053 = 0.0016. The difference is 2.9 of
+0.1053 °C. The ± of a slope is the scatter about the line divided by
+√Σ(xᵢ − x̄)², the root of the summed squares of the years' distances from
+their mean: for the 56 years from 1970 to 2025 the root is 121 years, and
+GISTEMP's line has 0.1053 ÷ 121 = 0.00087 °C per year, 0.0087 per decade.
+Both fits use the same 56 years, so the root is the same and the ± goes as
+the scatter: 0.0087 × 0.0196 ÷ 0.1053 = 0.0016. The difference is 2.9 of
 its ±. The formula says the same when the shared part is kept: (d₁ − d₂)² =
 d₁² + d₂² − 2 d₁ d₂, and the last term averages to zero only for independent
 misses. Here σ² = σ₁² + σ₂² − 2 r σ₁ σ₂, with r = 0.983 again ± 0.0016.
@@ -529,8 +535,14 @@ misses. Here σ² = σ₁² + σ₂² − 2 r σ₁ σ₂, with r = 0.983 again 
 Neighbouring years are alike too (slide 59): a year's miss of the
 difference and the next year's correlate with r = 0.51, so 56 years carry
 the information of about 56 ÷ 3.1 = 18 independent ones, the ± becomes
-0.0028 and the ratio 1.6. The factor assumes r² = 0.26 two years apart; the
-data have 0.39, so ± 0.0028 is, if anything, too small.
+0.0028 and the difference 1.6 of it. The factor on σ² counts each year
+once for itself, r for each neighbour, before and after, r² for each year
+two away: 1 + 2 × (r + r² + r³ + …). The sum in the brackets: multiplied
+by r it is r² + r³ + …, the same terms without the first, so
+sum − r × sum = r and sum = r ÷ (1 − r) = 0.51 ÷ 0.49 = 1.04; the factor is
+1 + 2 × 1.04 = 3.1 and the ± grows by √3.1 = 1.8. The factor assumes
+r² = 0.26 two years apart; the data have 0.39, so ± 0.0028 is, if anything,
+too small.
 
 The start year (slides 51, 53) matters more than either ±. The last column
 takes neighbouring years as alike:

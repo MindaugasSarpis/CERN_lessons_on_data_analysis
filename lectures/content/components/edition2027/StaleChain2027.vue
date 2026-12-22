@@ -276,7 +276,7 @@ const label = computed(() => (ready.value
     </template>
     <template #readout>
       <DemoReadout>
-        <div v-if="state.edit" class="sc-said"><span class="sc-k">{{ state.edit.raw ? 'new file' : 'saved' }}</span> <code class="data-verbatim">{{ state.edit.raw ? state.edit.key : baseName(state.edit.key) }}</code>, at {{ fmt(state.edit.t) }}</div>
+        <div v-if="state.edit" class="sc-said"><span class="sc-k">{{ state.edit.raw ? 'new file' : 'saved' }}</span> <code class="data-verbatim">{{ state.edit.raw ? state.edit.key : baseName(state.edit.key) }}</code> <span class="sc-k">at</span> {{ fmt(state.edit.t) }}</div>
         <div class="sc-said" :class="{ 'sc-warn': stale.length }"><span class="sc-k">out of date</span> <code v-if="stale.length" class="data-verbatim">{{ names(stale) }}</code><template v-else>nothing</template></div>
         <div v-if="follow.length" class="sc-said"><span class="sc-k">will follow</span> <code class="data-verbatim">{{ names(follow) }}</code></div>
         <div v-if="state.ran.length" class="sc-said"><span class="sc-k">ran</span> <code class="data-verbatim">{{ names(state.ran) }}</code></div>

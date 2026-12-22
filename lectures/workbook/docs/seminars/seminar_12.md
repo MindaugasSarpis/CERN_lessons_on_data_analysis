@@ -519,11 +519,31 @@ Elapsed time: 0:00:10.405757
 **Ask the room:** Warsaw's point lies right of the others. Does Warsaw warm faster than Vilnius?
 
 ??? note "Answer"
-    Not shown: 0.81 − 0.55 = 0.26 °C per decade, with a ± of
-    √(0.12² + 0.11²) = 0.16, so 1.6 times its ±; a difference that size
-    turns up by chance about one time in nine. That every station warms is
-    shown: each slope is at least 3.8 times its ± from zero (Helsinki and
-    Liepāja, 0.46 ± 0.12).
+    Yes, from 1991 to 2024. As two independent slopes it would not show:
+    0.81 − 0.55 = 0.26 °C per decade with a ± of √(0.12² + 0.11²) = 0.16,
+    1.6 times its ±. But the two fits use the same 34 years, and a warm
+    year is warm in both cities (the distances of the two stations' years
+    from their own lines have r = 0.93), so the squares do not add.
+    Subtract year by year, then fit the line to the differences:
+
+    ```pycon
+    >>> import sys; sys.path.append("scripts")
+    >>> import pandas as pd
+    >>> from line import fit
+    >>> def yearly(station):
+    ...     return pd.read_csv(f"results/{station}_yearly.csv", index_col="year")["mean"].loc[1991:2024]
+    ...
+    >>> d = yearly("Warsaw") - yearly("Vilnius")
+    >>> slope, error = fit(d.index, d)
+    >>> print(f"{slope:+.2f} ± {error:.2f} °C per decade, {len(d)} years")
+    +0.26 ± 0.05 °C per decade, 34 years
+    ```
+
+    The same 0.26, now 5.6 times its ±. The fit shows that the difference
+    of the two records grows; it cannot say whether the cause is the
+    climate or a change at one station. That every station warms is shown
+    as well: each slope is at least 3.8 times its ± from zero (Helsinki
+    and Liepāja, 0.46 ± 0.12).
 
 ---
 
@@ -786,9 +806,10 @@ prediction, the checks and the answer in your own words.
     `expand("results/{station}_{{period}}_fit.csv", station=STATIONS)`.
 
 ??? tip "Hint 3: the ± of a difference, and a known answer for it"
-    Two independent slopes a₁ ± σ₁ and a₂ ± σ₂: their difference is
-    a₂ − a₁ ± √(σ₁² + σ₂²). With σ₁ = 0.3 and σ₂ = 0.4 the ± is 0.5 (a
-    3-4-5 triangle): a test whose answer is known without a computer.
+    Two independent slopes a₁ ± σ₁ and a₂ ± σ₂ (two periods share no year):
+    their difference is a₂ − a₁ ± √(σ₁² + σ₂²). With σ₁ = 0.3 and σ₂ = 0.4
+    the ± is 0.5 (a 3-4-5 triangle): a test whose answer is known without a
+    computer.
 
 ??? note "One solution"
     `Snakefile`: `FIRST, LAST` give way to `PERIODS`; `fit` and `summary`

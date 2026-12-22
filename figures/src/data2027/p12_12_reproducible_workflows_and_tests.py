@@ -561,6 +561,10 @@ def difference_part(years, G, H, fits, fd):
     ty = list(range(1970, 2026))
     put("misses_2024", {n: fits[n]["miss"][ty.index(2024)] for n in ("gistemp", "hadcrut")}, "°C",
         "2024 minus each series' line")
+    root = math.sqrt(sum((y - sum(ty) / len(ty)) ** 2 for y in ty))
+    assert abs(10 * fits["gistemp"]["scatter"] / root - sg) < 1e-12
+    put("trend_years_root", root, "years",
+        "sqrt(sum (x - xbar)^2) over the years 1970-2025: the same for every line through them")
 
     # neighbouring years alike
     r1 = neighbours(fd["miss"])
@@ -641,11 +645,12 @@ def seed_part(ty, values):
     for _ in range(16):
         nxt = (5 * x + 3) % 16
         chain.append({"from": x, "times5plus3": 5 * x + 3, "next": nxt,
-                      "year": 1970 + int(nxt / 16 * 56)})
+                      "scaled": nxt / 16 * 56, "year": 1970 + int(nxt / 16 * 56)})
         x = nxt
     assert x == 7 and len({c["next"] for c in chain}) == 16
-    put("seed_rule", chain, "", "next = remainder of (5 x previous + 3) / 16, seed 7; the year = "
-        "1970 + the whole part of next / 16 x 56; all 16 numbers come before 7 returns")
+    put("seed_rule", chain, "", "next = remainder of (5 x previous + 3) / 16, seed 7; scaled = "
+        "next / 16 x 56; the year = 1970 + the whole part of scaled; all 16 numbers come before "
+        "7 returns")
 
 
 # ---------------------------------------------------------------- conda
@@ -765,6 +770,32 @@ def seminar_part():
         ys = [y for y in range(1961, 2025) if y in yearly[a] and y in yearly[b]]
         corr[f"{a}-{b}"] = r(pearson([yearly[a][y] for y in ys], [yearly[b][y] for y in ys]), 2)
     put("seminar_correlations_1961_2024", corr, "", "Pearson r of the yearly means, years in both")
+    # section 4's question, Warsaw against Vilnius over the same 34 years: the two slopes as
+    # if independent, and the line through the difference of each year (the lecture's rule)
+    a, b = "Warsaw", "Vilnius"
+    ys = list(range(1991, 2025))
+    assert all(y in yearly[a] and y in yearly[b] for y in ys)
+    fa, fb = (fit(ys, [yearly[c][y] for y in ys]) for c in (a, b))
+    fd = fit(ys, [yearly[a][y] - yearly[b][y] for y in ys])
+    ra, rb = out["fits"][a]["1991-2024"], out["fits"][b]["1991-2024"]
+    ind = math.sqrt(ra["error"] ** 2 + rb["error"] ** 2)
+    r_two, r1 = pearson(fa["miss"], fb["miss"]), neighbours(fd["miss"])
+    sa, sb = 10 * fa["se"], 10 * fb["se"]
+    assert abs(math.sqrt(sa ** 2 + sb ** 2 - 2 * r_two * sa * sb) - 10 * fd["se"]) < 1e-12
+    out["same_years"] = {f"{a}-{b}": {
+        "years": len(ys),
+        "independent": {"difference": r(ra["slope"] - rb["slope"], 2), "error": r(ind, 2),
+                        "ratio": r(r(ra["slope"] - rb["slope"], 2) / r(ind, 2), 1)},
+        "misses_r": r(r_two, 2),
+        "difference_each_year": {"slope": r(10 * fd["slope"], 2), "error": r(10 * fd["se"], 2),
+                                 "ratio": r(fd["slope"] / fd["se"], 1),
+                                 "scatter": r(fd["scatter"], 2)},
+        "neighbours": {"r": r(r1, 2), "error": r(10 * fd["se"] * widen(r1), 2),
+                       "ratio": r(fd["slope"] / (fd["se"] * widen(r1)), 1)}}}
+    put("seminar_warsaw_minus_vilnius", out["same_years"][f"{a}-{b}"], "°C per decade",
+        "1991-2024, the same 34 years. independent: the two rounded slopes and sqrt(e1^2 + e2^2); "
+        "misses_r: r of the two stations' misses from their lines; difference_each_year: the line "
+        "through Warsaw - Vilnius per year; neighbours: its ± x sqrt((1 + r) / (1 - r))")
     put("seminar_test_known_answer", repr(trend(list(range(1991, 2025)),
                                                 [0.02 * (y - 1991) for y in range(1991, 2025)])),
         "°C per decade", "the fit on a series rising 0.20 °C per decade, 1991-2024")

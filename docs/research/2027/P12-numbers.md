@@ -341,3 +341,20 @@ From the same script; every random draw has a seed, two runs byte-identical.
 The seeded runs give the same file on Python 3.11.18 and 3.14.11. From 1995
 the difference is −0.0114 ± 0.0028, the largest of the start years tried; it
 is on no slide.
+
+## After the check of 22 December 2026: numbers added
+
+| Name | Value | Unit | How |
+|--|--|--|--|
+| `trend_years_root` | 120.95 | years | √Σ(x − x̄)² over 1970–2025 (Σ = 14 630); 0.10534 ÷ 120.95 × 10 = 0.0087 |
+| `seminar_warsaw_minus_vilnius`, independent | 0.26 ± 0.16; 1.6 | °C per decade | the two rounded slopes of 1991–2024, √(0.12² + 0.11²) |
+| `seminar_warsaw_minus_vilnius`, misses_r | 0.93 | | r of the two stations' misses from their lines, the same 34 years |
+| `seminar_warsaw_minus_vilnius`, difference_each_year | +0.26 ± 0.05; 5.6 (0.2596 ± 0.0464) | °C per decade | the line through Warsaw − Vilnius per year; scatter 0.27 °C |
+| `seminar_warsaw_minus_vilnius`, neighbours | r 0.22; ± 0.06; 4.5 | °C per decade | ± × √((1 + r) ÷ (1 − r)); on no page |
+
+The seminar page's answer in section 4 prints `+0.26 ± 0.05 °C per decade,
+34 years`: the page's own `scripts/line.py` run on the yearly means of the
+two stations as `p12_stations.json` holds them (the values `yearly.py`
+writes, 3 decimals), Python 3.14.10, NumPy 2.5.4, pandas 3.1.1 on Linux.
+The scatter by block of 14 years about GISTEMP's line (slide 19's note):
+0.103, 0.095, 0.089 and, for 2012–2025, 0.124 °C.

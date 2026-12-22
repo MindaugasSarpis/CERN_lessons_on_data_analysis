@@ -31,7 +31,9 @@
   least-squares line over trend_period, times 10. The line of mode difference:
   least squares on the differences from the chosen year, slope ± its standard
   error (scatter about the line ÷ √Σ(x − x̄)²), in °C per decade. A press or a
-  drag in the plot marks a year.
+  drag in the plot marks a year. In mode difference the side column is 19.5rem,
+  so that "line from" and four start years share one row and "reset" stands
+  alone on the next.
 
   Numbers checked (data2027/p12_two_teams.json; figures/src/data2027/p12_*.py
   prints the same; brief P12, section 4):
@@ -246,7 +248,7 @@ const label = computed(() => {
 </script>
 
 <template>
-  <DemoFrame class="tt" :ready="ready" side="18rem" :instruction="isDiff ? 'Press a baseline, then a first year for the line.' : 'Press a baseline; read the mean difference.'">
+  <DemoFrame class="tt" :ready="ready" :side="isDiff ? '19.5rem' : '18rem'" :instruction="isDiff ? 'Press a baseline, then a first year for the line.' : 'Press a baseline; read the mean difference.'">
     <template #plot>
       <DemoPlot v-slot="{ id }" :box="box" interactive :label="label" @press="pick" @drag="pick">
         <g v-if="ax.ready" :clip-path="`url(#${id})`">

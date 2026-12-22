@@ -153,6 +153,28 @@
    "ratio": 1.94
   }
  },
+ "same_years": {
+  "Warsaw-Vilnius": {
+   "years": 34,
+   "independent": {
+    "difference": 0.26,
+    "error": 0.16,
+    "ratio": 1.6
+   },
+   "misses_r": 0.93,
+   "difference_each_year": {
+    "slope": 0.26,
+    "error": 0.05,
+    "ratio": 5.6,
+    "scatter": 0.27
+   },
+   "neighbours": {
+    "r": 0.22,
+    "error": 0.06,
+    "ratio": 4.5
+   }
+  }
+ },
  "yearly": {
   "Reykjavik": {
    "1975": 4.299,

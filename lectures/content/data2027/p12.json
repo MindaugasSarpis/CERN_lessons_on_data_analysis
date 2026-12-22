@@ -633,6 +633,11 @@
    "unit": "°C",
    "how": "2024 minus each series' line"
   },
+  "trend_years_root": {
+   "value": 120.95453691366852,
+   "unit": "years",
+   "how": "sqrt(sum (x - xbar)^2) over the years 1970-2025: the same for every line through them"
+  },
   "difference_neighbours_r": {
    "value": 0.5055309151541496,
    "unit": "",
@@ -803,101 +808,117 @@
      "from": 7,
      "times5plus3": 38,
      "next": 6,
+     "scaled": 21.0,
      "year": 1991
     },
     {
      "from": 6,
      "times5plus3": 33,
      "next": 1,
+     "scaled": 3.5,
      "year": 1973
     },
     {
      "from": 1,
      "times5plus3": 8,
      "next": 8,
+     "scaled": 28.0,
      "year": 1998
     },
     {
      "from": 8,
      "times5plus3": 43,
      "next": 11,
+     "scaled": 38.5,
      "year": 2008
     },
     {
      "from": 11,
      "times5plus3": 58,
      "next": 10,
+     "scaled": 35.0,
      "year": 2005
     },
     {
      "from": 10,
      "times5plus3": 53,
      "next": 5,
+     "scaled": 17.5,
      "year": 1987
     },
     {
      "from": 5,
      "times5plus3": 28,
      "next": 12,
+     "scaled": 42.0,
      "year": 2012
     },
     {
      "from": 12,
      "times5plus3": 63,
      "next": 15,
+     "scaled": 52.5,
      "year": 2022
     },
     {
      "from": 15,
      "times5plus3": 78,
      "next": 14,
+     "scaled": 49.0,
      "year": 2019
     },
     {
      "from": 14,
      "times5plus3": 73,
      "next": 9,
+     "scaled": 31.5,
      "year": 2001
     },
     {
      "from": 9,
      "times5plus3": 48,
      "next": 0,
+     "scaled": 0.0,
      "year": 1970
     },
     {
      "from": 0,
      "times5plus3": 3,
      "next": 3,
+     "scaled": 10.5,
      "year": 1980
     },
     {
      "from": 3,
      "times5plus3": 18,
      "next": 2,
+     "scaled": 7.0,
      "year": 1977
     },
     {
      "from": 2,
      "times5plus3": 13,
      "next": 13,
+     "scaled": 45.5,
      "year": 2015
     },
     {
      "from": 13,
      "times5plus3": 68,
      "next": 4,
+     "scaled": 14.0,
      "year": 1984
     },
     {
      "from": 4,
      "times5plus3": 23,
      "next": 7,
+     "scaled": 24.5,
      "year": 1994
     }
    ],
    "unit": "",
-   "how": "next = remainder of (5 x previous + 3) / 16, seed 7; the year = 1970 + the whole part of next / 16 x 56; all 16 numbers come before 7 returns"
+   "how": "next = remainder of (5 x previous + 3) / 16, seed 7; scaled = next / 16 x 56; the year = 1970 + the whole part of scaled; all 16 numbers come before 7 returns"
   },
   "first_last_gistemp": {
    "value": 0.21090909090909093,
@@ -1462,6 +1483,30 @@
    },
    "unit": "",
    "how": "Pearson r of the yearly means, years in both"
+  },
+  "seminar_warsaw_minus_vilnius": {
+   "value": {
+    "years": 34,
+    "independent": {
+     "difference": 0.26,
+     "error": 0.16,
+     "ratio": 1.6
+    },
+    "misses_r": 0.93,
+    "difference_each_year": {
+     "slope": 0.26,
+     "error": 0.05,
+     "ratio": 5.6,
+     "scatter": 0.27
+    },
+    "neighbours": {
+     "r": 0.22,
+     "error": 0.06,
+     "ratio": 4.5
+    }
+   },
+   "unit": "°C per decade",
+   "how": "1991-2024, the same 34 years. independent: the two rounded slopes and sqrt(e1^2 + e2^2); misses_r: r of the two stations' misses from their lines; difference_each_year: the line through Warsaw - Vilnius per year; neighbours: its ± x sqrt((1 + r) / (1 - r))"
   },
   "seminar_test_known_answer": {
    "value": "0.2",
