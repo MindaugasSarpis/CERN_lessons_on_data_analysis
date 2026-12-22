@@ -1201,7 +1201,7 @@ hideInToc: true
 
 | | |
 |--|--|
-| Pixels | 448 × 512 = 229 376 |
+| Pixels | 229 376 = 448 × 512 |
 | Pixel to pixel | 55 µm |
 | Area | about 7 cm² |
 | Made in | 65 nm CMOS |
@@ -1210,7 +1210,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Each pixel has its own circuit that counts and times a particle's hit. Photo: L. Scharenberg et al., arXiv:2412.16950, CC BY 4.0.</div>
+<div class="note-text mt-md">Each pixel counts and times a particle's hits. Photo: L. Scharenberg et al., arXiv:2412.16950, CC BY 4.0.</div>
 
 <!--
 **Say:** built for particle detectors by the Medipix4 collaboration at CERN; the same family of chips is used for X-ray imaging in medicine.
