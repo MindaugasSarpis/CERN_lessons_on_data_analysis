@@ -14,6 +14,8 @@
  *     --base <prefix> URL prefix; per-deck base is `<prefix>/<slug>/`
  *                     (default '' → '/<slug>/'; Pages uses '/<repo>')
  *     --only a,b      build only these slugs (landing still lists all)
+ *     --edition 2027  only the decks with that `edition` in decks.json, drafts or not,
+ *                     with a front page and a ☰ menu of these decks (scripts/preview.mjs)
  *     --include-drafts also build decks marked `draft: true` in decks.json
  *     --all <dir>     also the page <out>/<dir>/ that links every deck, drafts
  *                     built again into <out>/<dir>/<slug>/ (gen-landing.mjs, opts.all);
@@ -57,10 +59,16 @@ const REVIEW = argv.includes('--review') && !FLAT;
 const ALL = FLAT ? '' : opt('--all', '');
 const FF2026 = argv.includes('--ff2026') && !FLAT;
 
-const manifest = JSON.parse(await readFile(join(CONTENT, 'decks.json'), 'utf8'));
+let manifest = JSON.parse(await readFile(join(CONTENT, 'decks.json'), 'utf8'));
+const EDITION = opt('--edition', '');
+if (EDITION) {
+  const decks = manifest.decks.filter((d) => String(d.edition) === EDITION).map((d) => ({ ...d, draft: false, allOnly: false }));
+  if (!decks.length) { console.error(`no deck with "edition": ${EDITION} in decks.json`); process.exit(2); }
+  manifest = { ...manifest, decks };
+}
 
 // Always regenerate entries first so manifest edits propagate.
-const gen = spawnSync('node', [join(ROOT, 'scripts', 'gen-entries.mjs')], { stdio: 'inherit' });
+const gen = spawnSync('node', [join(ROOT, 'scripts', 'gen-entries.mjs')], { stdio: 'inherit', env: { ...process.env, EDITION } });
 if (gen.status !== 0) process.exit(gen.status ?? 1);
 
 await rm(OUT, { recursive: true, force: true });
@@ -70,6 +78,10 @@ await mkdir(OUT, { recursive: true });
 // pointed at OUT stays valid during rebuilds — otherwise a mid-build refresh
 // shows a bare directory listing. Skipped in flat-base/QA mode.
 if (!FLAT) await buildLanding(OUT, PREFIX);
+if (EDITION && !FLAT) {
+  await genLanding(manifest, OUT, PREFIX, { edition: EDITION });
+  await rm(join(OUT, '404.html'), { force: true }); // the public site's redirects
+}
 
 // Drafts: skipped in a deploy build, always built for QA (--flat-base), and
 // built when named explicitly via --only (explicit intent wins).
