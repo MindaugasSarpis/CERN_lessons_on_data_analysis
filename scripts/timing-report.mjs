@@ -10,7 +10,7 @@
 //
 // Usage:
 //   node scripts/timing-report.mjs            # report all weeks
-//   node scripts/timing-report.mjs --check    # exit 1 if any week is UNDER
+//   node scripts/timing-report.mjs --check    # exit 1 if any week is UNDER, or a 2027 deck HEAVY
 //   node scripts/timing-report.mjs --json     # machine-readable output
 //
 // Lecture model (minutes; the code is scripts/timing-model.mjs):
@@ -89,7 +89,7 @@ async function reportLectures() {
     for (const f of d.srcs) {
       const src = await readFile(join(SLIDES_DIR, f), 'utf8');
       const est = estimateDeck(src, { byNotes: d.timing === 'notes' });
-      rows.push({ file: f, ...est, band, flag: bandFlag(est.minutes, band) });
+      rows.push({ file: f, ...est, band, edition: d.edition, flag: bandFlag(est.minutes, band) });
     }
   }
   return rows;
@@ -147,6 +147,12 @@ if (AS_JSON) {
 }
 
 const under = [...lectures, ...seminars].filter((r) => r.flag === 'UNDER');
+// 2027: the number of demos has no limit, so the time is the limit (owner, 22 Dec 2026).
+const over = lectures.filter((r) => r.edition === 2027 && r.flag === 'HEAVY');
+if (CHECK && over.length > 0) {
+  console.error(`\n${over.length} lecture(s) of 2027 OVER the band: ${over.map((r) => `${r.file} (${r.minutes} min, at most ${r.band.max})`).join(', ')}`);
+  process.exitCode = 1;
+}
 if (CHECK && under.length > 0) {
   console.error(`\n${under.length} week(s) UNDER the band: ${under.map((r) => r.file).join(', ')}`);
   process.exit(1);

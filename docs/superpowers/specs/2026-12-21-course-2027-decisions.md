@@ -147,3 +147,26 @@ change. Newest at the bottom.
   (4.2), the report slides (12.3), new theme tokens, the demo-slide limit.
   Also left out: 7.7, 9.5, 10.5 as a new demo, and sections T1, T2, 4.1
   and 4.3 of the review.
+- **The owner's four answers** (22 Dec 2026, through Home, "All four"):
+  1. **Algorithms and Data Structures moves from week 6 to week 12**, and
+     the five weeks between move up by one (review, section 2.1). This
+     reverses the order of 14 December. New order: 6 Data Visualisation,
+     7 Describing Data and Probability, 8 Uncertainty of a Measurement,
+     9 Fitting by Gradient Descent, 10 A Signal on a Background,
+     11 Reproducible Workflows and Tests, 12 Algorithms and Data
+     Structures; 1 to 5, 13 and 14 stay. Done as one separate commit once
+     the 14 correction branches (`ff2027-rv-pN`), which use the old
+     numbers, are merged; an independent check looks for stale references.
+  2. **No separate LLM lecture.** Week 14 (Machine Learning) is
+     strengthened instead, from the threshold to how an LLM works, within
+     its time. This closes the proposal of the entry on the binary lecture.
+  3. **Verification and validation is the thread through the course**,
+     built on the machine check each lecture already has.
+  4. **More than 6 interactive slides a lecture are allowed** as long as
+     the lecture fits its time. Done the same day: the style gate has no
+     upper limit, and `timing-report.mjs --check` fails a 2027 deck over
+     its band (145 minutes, less with a `split`).
+  The review's other owner items were not part of the answer; the defaults
+  of the entry before this one stand (likelihood in For the Curious,
+  Lecture 9's four references, Lecture 11's ± of the method kept, Lecture 5
+  within 120 minutes, theme tokens c3 and c5 unchanged).

@@ -69,7 +69,7 @@ section 6.1; the components are those of the kit contract,
 | 4 | Opening statement | by slide 4: one real number of the file, as a statement; its question in the note as `**Ask:**` |
 | 5 | Parts | two to four, each opened by `layout: section`, `# Section **KeyWord**`, at most one statement line; no "Part N ·", no question; each part stands alone |
 | 6 | Quick check | `<QuickCheck>`: the task, the answer on a click, under a title naming its topic; 4–6 a deck, 1 min each |
-| 7 | Demo | `class: demo`; a title naming what is shown; at most one `note-text` caption; the component with `fig-fill`; the note gives `**Do:**` (the presses and the numbers they give), `**Say:**`, `(~N min)`. At least 3 a deck, at most 6 on the main path (P7: 7, P10: 9) |
+| 7 | Demo | `class: demo`; a title naming what is shown; at most one `note-text` caption; the component with `fig-fill`; the note gives `**Do:**` (the presses and the numbers they give), `**Say:**`, `(~N min)`. At least 3 a deck; no upper limit as long as the lecture fits its time (owner, 22 Dec 2026): `timing-report.mjs --check` fails a 2027 deck over its band |
 | 8 | With the room | `class: room`: a three-step diagram with the expected number; the props in the lecture page's "For the lecturer" block; at least 1 a deck, 5 min |
 | 9 | Live | `class: live`: the lecturer types in a terminal; at most 3 a deck |
 | 10 | Machine check | `<MachineCheck>`: "By hand" and "The machine" (what was asked, the tool, the date, whether code ran), then `<MachineCheck part="check">` with the check in one line; right after the part whose number it checks, between minutes 50 and 80, never in the last part |

@@ -45,8 +45,8 @@
  *                    it on its slide or the next                             [10]
  *   formula-command  a LaTeX command in <FormulaSteps> that the component does
  *                    not draw: it would show its name as text                [10]
- *   demos            fewer than 3 `class: demo` slides (warn: more than 6 on
- *                    the main path; P7 7, P10 9)                              [2]
+ *   demos            fewer than 3 `class: demo` slides; no upper limit, the
+ *                    lecture's minutes are (timing-report.mjs --check)        [2]
  *   room             no `class: room` slide                                  [2]
  *   live             more than 3 `class: live` slides                        [2]
  *   videos           more than 3 VideoPlayers, or one without `credit`       [4]
@@ -130,7 +130,6 @@ function proseForNumbers(text) {
 }
 
 const CROSS_LECTURE = /\b(?:(?:last|next|previous|earlier|coming)\s+(?:week|lecture|lesson|class)|lecture\s+\d+|as\s+we\s+saw|we\s+saw\s+(?:last|before))\b/gi;
-const DEMO_MAX = { 7: 7, 10: 9 };
 
 /** The bold keyword of a `# Section **KeyWord**` title. */
 const sectionKeyword = (c) => {
@@ -256,9 +255,6 @@ export function checkDeck(slides, opts = {}) {
   const withClass = (k, list = slides.map((s, i) => ({ s, n: i + 1 }))) => list.filter(({ s }) => classesOf(s).includes(k));
   const demos = withClass('demo');
   if (demos.length < 3) add(0, 'demos', `${demos.length} class: demo slide(s), at least 3`);
-  const demoMax = DEMO_MAX[week] ?? 6;
-  const mainDemos = withClass('demo', main).length;
-  if (mainDemos > demoMax) add(0, 'demos', `${mainDemos} demos on the main path, at most ${demoMax}`, 'warn');
   if (!withClass('room').length) add(0, 'room', 'no class: room slide');
   const lives = withClass('live');
   if (lives.length > 3) add(lives[3].n, 'live', `${lives.length} class: live slides, at most 3`);

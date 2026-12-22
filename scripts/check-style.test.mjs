@@ -71,7 +71,7 @@ expect('FormulaSteps on the next slide is enough', null, null, (d) => {
   d[7].body = `${fs}\n\n${d[7].body}`;
 });
 expect('two demos only', 'demos', 'fail', (d) => { d[14].fm = ''; });
-expect('ten demos on the main path of P10', 'demos', 'warn', (d) => {
+expect('ten demos on the main path are allowed', null, null, (d) => {
   for (let k = 0; k < 7; k++) d.splice(6, 0, { fm: 'class: demo', body: `# Demo ${k} **Here**\n\n${note(3)}` });
 });
 expect('no room slide', 'room', 'fail', (d) => { d[8].fm = ''; });
