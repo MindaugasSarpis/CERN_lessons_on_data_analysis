@@ -1,7 +1,9 @@
 <!--
   FloatBits — the 32 bits of a float32 and the value they store: one square a
   bit, in three groups (sign, power of two, digits), the four bytes in
-  hexadecimal under them, and the neighbouring floats one press away.
+  hexadecimal under them, and the neighbouring floats one press away. Under the
+  bits a piece of the number line: the float shown with its two neighbours, at
+  their true distances, and the number asked for where it lies between them.
 
     <FloatBits src="p02_floats" :value="1880.649" class="fig-fill mt-sm" />
 
@@ -19,13 +21,15 @@
   squares that differ from the nearest float are in --c2. The field takes any
   number: a hyphen is read as a minus; a number beyond the largest float32
   prints "too large for a float32"; a text that is no number leaves the
-  squares as they are and marks the field.
+  squares as they are and marks the field. The number line leaves the mark
+  "asked" out once the float shown is so far from it that it leaves the line.
 
   Numbers checked (data2027/p02_floats.json "expect", p2.json mass0_*, f32_*):
     1880.649     44 EB 14 C5 · 0 10001001 11010110001010011000101 ·
                  1.8365713 × 2¹⁰ · stored 1880.6490478515625 · step 0.00012
                  (0.0001220703125) · 1 in 15 million (15 406 277) ·
-                 down 1880.64892578125 · up 1880.649169921875
+                 down 1880.64892578125 · up 1880.649169921875 · asked
+                 0.39 of a step below the stored value
     0.1          3D CC CC CD · 1.6 × 2⁻⁴ (÷ 16) · stored 0.100000001490116 ·
                  step 0.0000000075 · 1 in 13 million (13 421 773) ·
                  down 3D CC CC CC = 0.0999999940395355 · up 0.100000008940697
@@ -43,7 +47,7 @@ import { useData } from './demo/useData.js'
 import { useDemoSync } from './demo/useDemoSync.js'
 import { usePlotBox } from './demo/useAxis.js'
 import { MINUS } from './demo/fmt.js'
-import { LARGEST, askedText, digitsOnly, digitsText, floatsApart, neighbour, parseAsked, parts, patternOf, shareText, stepText, storedText, sup } from './p02/float32.js'
+import { LARGEST, askedText, digitsOnly, digitsText, floatsApart, neighbour, parseAsked, parts, patternOf, shareText, stepText, storedText, sup, valueOf } from './p02/float32.js'
 
 const props = defineProps({
   src: { type: String, required: true },
@@ -119,11 +123,11 @@ const geo = computed(() => {
   const total = 32 * cw + gapSign + gapLead
   const left = (box.w - total) / 2
   const ch = Math.min(34, cw * 1.75)
-  const block = 22 + ch + 44 + 62                      // names, squares, bytes, readings
+  const block = 22 + ch + 44 + 40 + 92                 // names, squares, bytes, readings, the number line
   const top = Math.max(0, (box.h - block) / 2)
   const x = (j) => left + j * cw + (j >= 1 ? gapSign : 0) + (j >= 9 ? gapLead : 0)
   const yb = top + 22
-  return { cw, ch, x, yb, names: top + 12, bytes: yb + ch + 6, read: yb + ch + 44 + 26, leadX: x(9) - 4 }
+  return { cw, ch, x, yb, names: top + 12, bytes: yb + ch + 6, read: yb + ch + 44 + 26, leadX: x(9) - 4, line: yb + ch + 44 + 40 + 52, x0: left, x1: left + total }
 })
 const P = computed(() => (pattern.value == null ? null : parts(pattern.value)))
 const groups = computed(() => {
@@ -153,6 +157,24 @@ const readings = computed(() => {
     power: p.lead ? `${p.field} ${MINUS} 127 = ${String(p.power).replace('-', MINUS)}` : `${String(p.power).replace('-', MINUS)}`,
     digits: `with the ${p.lead} in front: ${digitsOnly(pattern.value)}`,
   }
+})
+
+// ---- the number line: the float shown in the middle, its neighbours, the number asked for ----
+const line = computed(() => {
+  const p = pattern.value
+  if (p == null) return null
+  const g = geo.value
+  const mid = (g.x0 + g.x1) / 2
+  const here = valueOf(p)
+  const near = [-1, 1].map((dir) => ({ dir, q: neighbour(p, dir) })).filter((t) => t.q !== p)
+  const wide = Math.max(...near.map((t) => Math.abs(valueOf(t.q) - here)))      // at a power of two the two steps differ
+  const at = (v) => mid + ((v - here) / wide) * (g.x1 - g.x0) * 0.34
+  const ticks = [{ id: 'here', x: mid, text: storedText(p), here: true }, ...near.map((t) => ({ id: t.dir < 0 ? 'down' : 'up', x: at(valueOf(t.q)), text: storedText(t.q) }))]
+  // a value beside one half a step away goes on a second line, so the two never touch
+  const crowded = ticks.some((t) => !t.here && Math.abs(t.x - mid) < (t.text.length + ticks[0].text.length) * 4 + 8)
+  const xa = at(asked.value.x)
+  const shown = xa > g.x0 + 4 && xa < g.x1 - 4
+  return { y: g.line, ticks: ticks.map((t) => ({ ...t, y: g.line + (t.here && crowded ? 38 : 22) })), asked: shown ? xa : null }
 })
 
 const rows = computed(() => {
@@ -194,6 +216,17 @@ const label = computed(() => (pattern.value == null ? `${askedText(asked.value.t
           <text class="fb-read" :x="groups[1].mid" :y="geo.read" text-anchor="middle">{{ readings.power }}</text>
           <text class="fb-read" :x="groups[2].mid" :y="geo.read" text-anchor="middle">{{ readings.digits }}</text>
         </template>
+        <g v-if="line">
+          <line class="fb-line" :x1="geo.x0" :x2="geo.x1" :y1="line.y" :y2="line.y" />
+          <g v-for="t in line.ticks" :key="t.id" :class="{ 'fb-here': t.here }">
+            <line class="fb-tick" :x1="t.x" :x2="t.x" :y1="line.y - 6" :y2="line.y + 6" />
+            <text class="fb-tick-text" :x="t.x" :y="t.y" text-anchor="middle">{{ t.text }}</text>
+          </g>
+          <template v-if="line.asked != null">
+            <path class="fb-asked" :d="`M${line.asked} ${line.y - 2}l-5 -10h10z`" />
+            <text class="fb-asked-text" :x="line.asked" :y="line.y - 17" text-anchor="middle">asked</text>
+          </template>
+        </g>
       </DemoPlot>
     </template>
 
@@ -252,6 +285,12 @@ const label = computed(() => (pattern.value == null ? `${askedText(asked.value.t
 .fb-bracket { fill: none; stroke: var(--dim); stroke-width: 1; }
 .fb-hex { fill: var(--fg); font-size: var(--fig-axis-label); font-family: var(--font-mono) !important; }
 .fb-read { fill: var(--fg-2); font-size: var(--fig-tick-label); }
+.fb-line, .fb-tick { stroke: var(--dim); stroke-width: 1.4; }
+.fb-tick-text { fill: var(--dim); font-size: var(--fig-tick-label); }
+.fb-here .fb-tick { stroke: var(--fg); stroke-width: 2.4; }
+.fb-here .fb-tick-text { fill: var(--fg); }
+.fb-asked { fill: var(--c1); }
+.fb-asked-text { fill: var(--c1); font-size: var(--fig-tick-label); }
 
 .fb-field { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; }
 .fb-input {

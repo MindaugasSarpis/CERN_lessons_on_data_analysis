@@ -385,7 +385,7 @@ hideInToc: true
 | 8 | 256 | 0 to 255 |
 | 16 | 65 536 | 0 to 65 535 |
 | 32 | 4 294 967 296 | 0 to 4 294 967 295 |
-| 64 | about 1.8 × 10¹⁹ | 0 to about 1.8 × 10¹⁹ |
+| 64 | 18 446 744 073 709 551 616 | 0 to 18 446 744 073 709 551 615 |
 
 </div>
 
@@ -431,21 +431,40 @@ hideInToc: true
 hideInToc: true
 ---
 
-# A Number with a Fraction: Sign, Digits, **Power**
+# Powers of Ten, Each a Tenth of the One **Before**
 
-<div class="grid-side gap-md mt-md">
+<div class="card card-primary pad-compact table-compact mt-md">
+
+|  | 10³ | <span v-click="1">10²</span> | <span v-click="2">10¹</span> | <span v-click="3">10⁰</span> | <span v-click="4">10⁻¹</span> | <span v-click="5">10⁻²</span> | <span v-click="6">10⁻³</span> | <span v-click="7">10⁻⁴</span> |
+|--|--|--|--|--|--|--|--|--|
+| Value | 1000 | <span v-click="1">100</span> | <span v-click="2">10</span> | <span v-click="3">1</span> | <span v-click="4">0.1</span> | <span v-click="5">0.01</span> | <span v-click="6">0.001</span> | <span v-click="7">0.0001</span> |
+| Found by | 10 × 10 × 10 | <span v-click="1">1000 ÷ 10</span> | <span v-click="2">100 ÷ 10</span> | <span v-click="3">10 ÷ 10</span> | <span v-click="4">1 ÷ 10</span> | <span v-click="5">0.1 ÷ 10</span> | <span v-click="6">0.01 ÷ 10</span> | <span v-click="7">0.001 ÷ 10</span> |
+
+</div>
+
+<div v-click="7" class="note-text mt-md">10⁻⁴: four divisions by ten from 1, so 0.0001 = 1 ÷ 10 000.</div>
+
+<!--
+**Do:** seven clicks, one column each; say the division aloud: 1000 ÷ 10 = 100, the power falls from 3 to 2.
+**Ask:** after 10¹: what must 10⁰ be? 10 ÷ 10 = 1.
+**Say:** one step to the right divides by ten and takes one off the power. The rule does not stop at 1: the minus counts the steps below it.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Number with a Fraction: Sign, Digits, **Power**
 
 <FormulaSteps steps="
   1880.649 = 1.880649 \times 1000
   = 1.880649 \times 10^3
-  0.0001 = 1 \div 10\,000
-  = \frac{1}{10\,000} = \frac{1}{10^4}
-  10^{−4} = \frac{1}{10^4}
   0.00041271152 = 4.1271152 \times 0.0001
   = 4.1271152 \times 10^{−4}
 " />
 
-<div class="card card-primary pad-compact table-compact">
+<div v-click class="card card-primary pad-compact table-compact mt-md">
 
 | | Sign | Digits | Power |
 |--|--|--|--|
@@ -454,11 +473,9 @@ hideInToc: true
 
 </div>
 
-</div>
-
 <!--
-**Say:** 10³ is three tenfold steps up; 10⁻⁴ is four down: the minus in a power means "divide by". Seven or eight digits and a power cover a mass of 1880 and a time of 0.0004 with the same care.
-(~2 min)
+**Say:** the digits are kept between 1 and 10; the power says how many tenfold steps the point has moved. Seven or eight digits and a power cover a mass of 1880 and a time of 0.0004 with the same care.
+(~1.5 min)
 -->
 
 ---
@@ -467,11 +484,11 @@ hideInToc: true
 
 # The Same Mass as Digits × a Power of **Two**
 
-<div class="grid-side gap-md mt-md">
+<div class="grid-main gap-md mt-md">
 
 <FormulaSteps steps="
-  2^{10} = 1024 \text{ fits under } 1880.649
-  2^{11} = 2048 \text{ does not}
+  2^{10} = 1024 \; \text{fits under} \; 1880.649
+  2^{11} = 2048 \; \text{does not}
   \text{digits} = \frac{1880.649}{2^{10}} = \frac{1880.649}{1024} = 1.8365713
   1880.649 = 1.8365713 \times 2^{10}
 " />
@@ -507,29 +524,79 @@ float32 keeps 24 binary digits, about 7 decimal: 2²⁴ = 16 777 216.
 hideInToc: true
 ---
 
-# 0.1 Has No End in **Binary**
+# Places Right of the Binary Point, Each a **Half**
 
-<div class="card card-primary pad-compact table-compact mt-sm">
+<div class="card card-primary pad-compact table-compact mt-md">
 
-| | |
-|--|--|
-| one third in decimal | 0.3333… |
-| one tenth in binary | 0.000110011001100… |
+| Binary | 2⁰ | <span v-click="1">2⁻¹</span> | <span v-click="2">2⁻²</span> | <span v-click="3">2⁻³</span> | <span v-click="4">2⁻⁴</span> | Value |
+|--|--|--|--|--|--|--|
+| Place | 1 | <span v-click="1">0.5</span> | <span v-click="2">0.25</span> | <span v-click="3">0.125</span> | <span v-click="4">0.0625</span> | |
+| <span v-click="5">`0.101`</span> | <span v-click="5">0</span> | <span v-click="5">1</span> | <span v-click="5">0</span> | <span v-click="5">1</span> | | <span v-click="5">0.5 + 0.125 = 0.625</span> |
+| <span v-click="6">`0.11`</span> | <span v-click="6">0</span> | <span v-click="6">1</span> | <span v-click="6">1</span> | | | <span v-click="6">0.5 + 0.25 = 0.75</span> |
+| <span v-click="7">`1.1101`</span> | <span v-click="7">1</span> | <span v-click="7">1</span> | <span v-click="7">1</span> | <span v-click="7">0</span> | <span v-click="7">1</span> | <span v-click="7">1 + 0.5 + 0.25 + 0.0625 = 1.8125</span> |
 
 </div>
 
-<FormulaSteps class="mt-sm" steps="
-  \frac{1}{16} = 0.0625
-  + \frac{1}{32} = 0.09375
-  + \frac{1}{256} = 0.09765625
-  + \frac{1}{512} = 0.099609375
-" />
-
-<div class="note-text mt-sm">Rounded to 24 binary digits: 0.100000001490116 (cut off: 0.099999994).</div>
+<div v-click="7" class="note-text mt-md">The mass's digits, 1.8365713, begin <code>1.1101</code> in binary; each further digit comes closer.</div>
 
 <!--
-**Do:** one click per binary digit that is 1; read the sum aloud each time.
-**Say:** tenths are to base 2 what thirds are to base 10. The 24 digits are counted from the first 1. The stored number is the nearest one that 24 binary digits can write; here the nearest lies above 0.1, because the 25th digit is 1.
+**Do:** four clicks for the places, a division by two each; then one number a click, its ones added up.
+**Ask:** before `0.11`: which places are added?
+**Say:** right of the point each place is half the one before, as in decimal it is a tenth. 1.8125 is 0.024 short of the mass's digits after four places; 23 places leave less than one ten-millionth.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+clicks: 8
+---
+
+# 0.1 Has No End in **Binary**
+
+<div class="note-text">Doubling moves every binary digit one place left: the digit that arrives before the point is the next one.</div>
+
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_0.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_1.svg">
+<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_2.svg">
+<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_3.svg">
+<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_4.svg">
+<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_5.svg">
+<img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_6.svg">
+<img v-if="$clicks === 7" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_7.svg">
+<img v-if="$clicks === 8" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_8.svg">
+
+<div v-click="8" class="note-text mt-sm">Rounded to 24 binary digits: 0.100000001490116.</div>
+
+<!--
+**Do:** two clicks for the rest of 0.625 = `0.101`: when nothing is kept, the digits end. Then 0.1, a row a click: 0.2, 0.4 and 0.8 give 0; 1.6 gives 1 and keeps 0.6; 1.2 gives 1 and keeps 0.2. The last click draws the way back to the second row.
+**Ask:** after the fifth row: what comes next?
+**Say:** 0.2 was there before, so the same four digits, 0011, come again and never stop; the zero of the first row stands alone. One third does it in decimal: 10 ÷ 3 = 3 and 1 is kept, always 1.
+**Say:** a computer keeps 24 digits, counted from the first 1. The 25th is a 1, so the last one is rounded up and the stored number lies above 0.1.
+**If asked:** cut off after 24 digits it would be 0.099999994.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A float32 Near 1880 Is a Whole Number of **8192ths**
+
+<FormulaSteps steps="
+  1880 = 11101011000 \; \text{in binary: 11 digits}
+  24 − 11 = 13 \; \text{digits after the point}
+  \text{step} = \frac{1}{2^{13}} = \frac{1}{8192} = 0.000122
+  1880.649 \times 8192 = 15\,406\,276.608 \to 15\,406\,277
+  \text{stored} = \frac{15\,406\,277}{8192} = 1880.6490478515625
+" />
+
+<div v-click class="note-text mt-md">0.00005 above the mass in the file. From 2048 on: 12 digits after the point, a step of 0.000244.</div>
+
+<!--
+**Say:** 24 digits are kept in all; the whole part of the mass takes 11 of them, so the last of the 13 places after the point is 2⁻¹³, one 8192th. Every float32 between 1024 and 2048 is a whole number of these steps; the mass falls between two and takes the nearer one.
+**Ask:** the step for a mass above 2048? One digit more before the point, one fewer after it: twice the step.
+**If asked:** the floats beside it are 1880.64892578125 and 1880.649169921875. For 0.1 the step is 2⁻²⁷: 0.1 × 2²⁷ = 13 421 772.8, rounded to 13 421 773.
 (~2.5 min)
 -->
 
@@ -545,7 +612,7 @@ class: demo
 <FloatBits src="p02_floats" :value="1880.649" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on 1880.649: sign `0`, power `10001001` (read out as 10), digits `11010110001010011000101`; bytes `44 EB 14 C5`, the four bytes of the mass as a number; stored 1880.6490478515625, step to the next float 0.00012, 1 in 15 million. Press 0.1: `3D CC CC CD`, stored 0.100000001490116, step 0.0000000075. Next float "down": `3D CC CC CC`, 0.0999999940395355, the cut-off value of the slide before, the last square changed; "up" returns. Press −100.0: the sign square turns on, `C2 C8 00 00`, stored exactly, −1.5625 × 2⁶. Press 16 777 217: stored 16 777 216, step 2. The field takes the room's own numbers.
+**Do:** opens on 1880.649; on the line under the bits "asked" stands between two floats, nearer to the one on its right, which is stored. Sign `0`, power `10001001` (read out as 10), digits `11010110001010011000101`; bytes `44 EB 14 C5`, the four bytes of the mass as a number; stored 1880.6490478515625, step to the next float 0.00012, 1 in 15 million. Press 0.1: `3D CC CC CD`, stored 0.100000001490116, step 0.0000000075. Next float "down": `3D CC CC CC`, 0.0999999940395355, the last square changed; "up" returns. Press −100.0: the sign square turns on, `C2 C8 00 00`, stored exactly, −1.5625 × 2⁶. Press 16 777 217: stored 16 777 216, step 2. The field takes the room's own numbers.
 **Ask:** before the three presses: 0.1, above or below? −100.0, exact? 16 777 217, what is stored?
 **Say:** the step grows with the number; its share of the number stays near one part in ten million. 0.1 lies between two patterns, and the float keeps the nearer one.
 **If asked:** the eight power squares read 137 = 10 + 127; the power is stored plus 127, so that the stored pattern is never negative.
@@ -709,9 +776,40 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_series_parallel.svg">
 
 <!--
-**Say:** two switches in a row pass current only when both are on: AND. Two side by side pass it when either is on: OR. The gates of the adder are made of these; the chain of eight adders is a few hundred transistors.
-**If asked:** four transistors make "not AND", two more turn it over.
+**Say:** two switches in a row pass current only when both are on: AND. Two side by side pass it when either is on: OR. The gates of the adder are made of these.
+**If asked:** why 6 and not 2: a chip joins the output to 1 V or to 0 V, never leaves it loose, which takes twice the switches: four for "not AND", two more to turn it over.
 (~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Adder of Eight Columns, Counted in **Transistors**
+
+<div class="note-text">On a chip NOT takes 2 transistors, AND 6, OR 6 (Wikipedia, "Transistor count", read 22 December 2026).</div>
+
+<FormulaSteps class="mt-sm" steps="
+  \text{XOR} = \text{OR} + \text{AND} + \text{NOT} + \text{AND} = 6 + 6 + 2 + 6 = 20
+  \text{half adder} = \text{XOR} + \text{AND} = 20 + 6 = 26
+  \text{full adder} = 2 \times 26 + 6 = 58
+  \text{eight in a chain} = 8 \times 58 = 464
+" />
+
+<div v-click class="card card-primary pad-compact table-compact mt-md">
+
+| Chip | Transistors | Divided by 464 |
+|--|--|--|
+| Intel 4004, 1971 | 2300 | 5 adders |
+| Apple M2 Pro, 2023, this laptop | 40 billion | 86 million adders |
+
+</div>
+
+<!--
+**Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates; a half adder is XOR and AND; a full adder two half adders and an OR. The first processor on one chip had the transistors of five such adders.
+**Ask:** before the table: how many of these adders would the laptop's 40 billion transistors make?
+**If asked:** designers draw a full adder directly, with 24 transistors: 192 for eight columns.
+(~2 min)
 -->
 
 ---
@@ -812,14 +910,14 @@ class: demo
 
 # Memory Is a Row of Numbered **Cells**
 
-<div class="note-text">Text rows: 32 to 48 bytes, found by counting line ends. Equal cells: mass n at byte (n − 1) × 4.</div>
+<div class="note-text">Address: the number of a memory cell. Mass n starts at byte (n − 1) × 4; a text row is found by counting line ends.</div>
 
 <SeekRow src="p02_seek" class="fig-fill mt-sm" />
 
 <!--
 **Do:** opens on mass 1: 16 bytes of header (the narrow first block) before its row, 1 line end counted; its cell starts at byte 0. Press 8: 313 bytes, 8 line ends; cell 7 × 4 = 28. Press 1000: 42 858 bytes, 1000 line ends; cell 999 × 4 = 3996. Press 91 583: 3 926 099 bytes, all of the file but its last row; cell 91 582 × 4 = 366 328.
 **Ask:** before 1000: about how many bytes come before row 1000 (1000 × 43 = 43 000), and where does its cell start? Before 91 583: the same two.
-**Say:** the number of a cell is its address. Equal sizes make any cell one multiplication away; a row of text has to be searched for. The toy CPU had 17 cells; this laptop's memory has 16 billion, one byte each.
+**Say:** the text rows are 32 to 48 bytes long. Equal sizes make any cell one multiplication away; a row of text has to be searched for. The toy CPU had 17 cells; this laptop's memory has 16 billion, one byte each.
 (~3 min)
 -->
 
@@ -849,33 +947,6 @@ hideInToc: true
 
 ---
 hideInToc: true
----
-
-# One Recorded Line Measures the **List**
-
-<MachineCheck part="check" check="The list and one item measured apart: 8 bytes of address in the list, 24 of object for each number.">
-
-| Check | By hand | The machine |
-|--|--|--|
-| Bytes a number | 8 | 32 (8 + 24) |
-| The list | 732 664 bytes | 2 998 976 bytes |
-
-</MachineCheck>
-
-```py
-sys.getsizeof(masses) + 91583 * sys.getsizeof(masses[0])
-2998976
-```
-
-<div class="note-text">Recorded on 64-bit CPython 3.14.</div>
-
-<!--
-**Say:** the line adds the size of the list itself, 800 984 bytes, and 91 583 times the size of one item, 24 bytes: 2 998 976, four times the hand's 732 664. The machine was right; the hand counted the values only, which is right for an array and not for a list.
-(~2 min)
--->
-
----
-hideInToc: true
 class: fill
 ---
 
@@ -887,7 +958,34 @@ class: fill
 
 <!--
 **Say:** a Python list can hold anything, so it holds addresses, the numbers of memory cells, and every number is an object with a label: 800 984 + 2 197 992 = 2 998 976 bytes. An array fixes the kind of number, as a binary file does: 732 744 bytes. Following 91 583 addresses is also 91 583 jumps through memory.
-**If asked:** 8 + 24 = 32 bytes a number; a list built one item at a time keeps spare room for growth, hence 32.7; a copy made with `list()` takes 732 728 for the list itself.
+**If asked:** a copy made with `list()` keeps almost no spare room: 732 728 bytes for the list itself.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Memory of the List, Added Up from Its **Parts**
+
+<MachineCheck part="check" check="The machine's number rebuilt from its parts: the same 2 998 976 bytes?">
+
+<FormulaSteps steps="
+  \text{addresses} = 91\,583 \times 8 = 732\,664 \; \text{bytes}
+  \text{numbers} = 91\,583 \times 24 = 2\,197\,992 \; \text{bytes}
+  \text{both} = 732\,664 + 2\,197\,992 = 2\,930\,656 \; \text{bytes}
+  \text{with spare room} = 2\,930\,656 + 68\,320 = 2\,998\,976 \; \text{bytes}
+  \text{a mass} = \frac{2\,998\,976}{91\,583} = 32.7 \; \text{bytes}
+" />
+
+</MachineCheck>
+
+<div class="note-text mt-md">24 bytes a number and 68 320 of spare room: measured on 64-bit CPython 3.14.</div>
+
+<!--
+**Do:** after the first step: the hand's number, 732 664, is the addresses alone; the numbers themselves come on top.
+**Say:** the machine was right: the hand counted 8 bytes a mass, which is an array. In a list each mass costs 8 bytes of address and 24 of object, 32 bytes; the rest is spare room.
+**If asked:** the spare room is what the list measures, 800 984 bytes, minus its addresses; 56 bytes of it are the list's own header. A list built one item at a time keeps places for the next items.
 (~2.5 min)
 -->
 
@@ -973,21 +1071,22 @@ hideInToc: true
 
 <div>
 
-<div v-click class="card card-primary pad-compact">
+<div class="card card-primary pad-compact table-compact">
 
-2300 lies between 10³ and 10⁴.
+| Count | Between |
+|--|--|
+| <span v-click="1">2300</span> | <span v-click="1">10³ and 10⁴</span> |
+| <span v-click="2">208 billion</span> | <span v-click="2">10¹¹ and 10¹²</span> |
+| <span v-click="3">apart</span> | <span v-click="3">about 8 steps</span> |
+| <span v-click="4">3.1 million</span> | <span v-click="4">10⁶ and 10⁷, halfway</span> |
 
 </div>
 
-<div v-click class="card card-primary pad-compact mt-sm">
+<div v-click="4" class="card card-primary pad-compact mt-sm">
 
-208 billion lies between 10¹¹ and 10¹².
+Half a step: × 3.16.
 
-</div>
-
-<div v-click class="card card-primary pad-compact mt-sm">
-
-About 8 tenfold steps apart.
+3.16 × 3.16 = 10
 
 </div>
 
@@ -999,7 +1098,9 @@ About 8 tenfold steps apart.
 
 <!--
 **Say:** on a linear axis each mark adds the same amount; on this one each mark multiplies by the same amount. Zero is not on it.
-(~2 min)
+**Say:** the middle of a step is not 5. Two equal distances are two equal factors, and the factor that gives 10 when used twice is 3.16. On a linear scale from 1 to 10 million, 3.1 million would stand at 23% of the way.
+**If asked:** 2300 stands 36% of the way up from 10³ to 10⁴, on a linear scale 14%. The small marks are 2 to 9 times the mark below.
+(~2.5 min)
 -->
 
 ---
@@ -1011,12 +1112,12 @@ class: demo
 
 <div class="note-text">On a logarithmic axis each mark is ten times the one below.</div>
 
-<LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year" y-label="transistors per package" log-axes="y" :doubling="2" class="fig-fill mt-sm" />
+<LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year" y-label="transistors per package" log-axes="y" :doubling="2" ruler class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens linear, the picture of the nine counts. Switch the vertical axis to logarithmic: the points glide onto a straight line. Click the first and the last point: 2300 (4004, 1971), 208 billion (B200, two dies, 2024). Switch on "doubling every 2 years": the dashed line runs through the points.
+**Do:** opens linear, the picture of the nine counts. Switch the vertical axis to logarithmic: the points glide onto a straight line. Click the 8086 and the Pentium 4: × 1448, 3.2 tenfold steps, 10.5 doublings. Click the 80386 and the Core 2 Duo: × 1058, 3.0 steps, 10.0 doublings, a bracket of nearly the same length. Click the 4004 and the B200: × 90 million, 8.0 steps, 26.4 doublings. Switch on "doubling every 2 years": the dashed line runs through the points.
 **Ask:** before the switch to logarithmic: what shape? Before the doubling line: through the points?
-**Say:** a straight line on this axis means the same factor every year.
+**Say:** the two short brackets are 22 and 21 years wide and about as high: the same factor in the same time. That is what a straight line on this axis means.
 (~3 min)
 -->
 
@@ -1027,16 +1128,28 @@ hideInToc: true
 # Doublings from the 4004 to the **B200**
 
 <FormulaSteps steps="
-  \text{factor} = \frac{208\,000\,000\,000}{2300} \approx 90\,000\,000
-  2^{10} = 1024 \approx 10^3
-  2^{26} = 67\,108\,864 \qquad 2^{27} = 134\,217\,728
-  2300 \times 2^{26} = 154 \text{ billion} \qquad 2300 \times 2^{27} = 309 \text{ billion}
-  \text{years per doubling} = \frac{53 \text{ years}}{26} = 2.0 \text{ years}
+  \text{factor} = 208\,000\,000\,000 \div 2300 \approx 90\,000\,000 = 90 \times 10^6
+  10^3 \approx 1024 = 2^{10} \text{, so} \; 10^6 \approx 2^{20}
+  2^6 = 64 \; \text{and} \; 2^7 = 128 \text{: 90 lies between}
+  \text{doublings} = 20 + 6 \; \text{to} \; 20 + 7 = 26 \; \text{to} \; 27
+  \text{years per doubling} = 53 \div 27 \; \text{to} \; 53 \div 26 = 1.96 \; \text{to} \; 2.04
 " />
 
+<div v-click class="card card-primary pad-compact table-compact mt-sm">
+
+| Line ends at | Factor | Doublings | Years | Years per doubling |
+|--|--|--|--|--|
+| Apple M2 Pro, 2023 | 17 million | 24 | 52 | 2.2 |
+| Nvidia H100, 2022 | 35 million | 25 | 51 | 2.0 |
+| One die of the B200, 2024 | 45 million | 25 to 26 | 53 | 2.0 to 2.1 |
+
+</div>
+
 <!--
-**Say:** ten doublings are about three tenfold steps. 208 billion lies between 26 and 27 doublings of 2300. One doubling every two years for 53 years: Moore's observation.
-(~2 min)
+**Say:** ten doublings are about three tenfold steps, so a million is about twenty doublings; what is left, 90, is six to seven more. One doubling every two years for 53 years: Moore's observation.
+**Say:** the B200 is two dies in one package. Ending the line at another of the last three chips changes the answer little: 2.0 to 2.2 years.
+**If asked:** with a calculator the doublings are 26.4, and 24.1, 25.1 and 25.4 for the three rows. 2²⁶ = 67 108 864, 2²⁷ = 134 217 728.
+(~2.5 min)
 -->
 
 ---
@@ -1145,7 +1258,7 @@ class: demo
 **Do:** opens on "time" with four levels: registers 0.3 ns, cache 3 ns, RAM 100 ns, SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days. "+ hard disk, another computer": hard disk 1.1 years; under the rule, apart from the levels, another computer, Vilnius–CERN and back: about 4.9 years. "+ tape": about 13 000 years (in "time": about 2 minutes to the first byte). "Size": 500 B to 1 EB, the slow levels are the large ones.
 **Ask:** before "in human time": RAM, how long? Before the hard disk and the other computer, and before the tape: how long?
 **Say:** a register read takes about one tick of the clock. No linear axis shows 0.3 ns and two minutes together. Another computer is a link, not a level: its grey bar is longer than the hard disk's, and "slowest level" and the ratio leave it out.
-**If asked:** the 46 ms: `ping cern.ch` from Vilnius, 2026; light in glass needs 16.5 ms for the 1645 km there and back. "In human time" the marks are 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years, 10 000 years, not ten times apart.
+**If asked:** the 46 ms: `ping cern.ch` from Vilnius, 2026; the demo prints beside it the least it can be: 1645 km there and as much back, 3290 km ÷ 200 000 km/s in glass = 16 ms, "in human time" 1.7 years. "In human time" the marks are 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years, 10 000 years, not ten times apart.
 (~3 min)
 -->
 
@@ -1220,20 +1333,26 @@ hideInToc: true
 
 # Predicted Size: Rows × Bytes per **Row**
 
-<div class="grid-side gap-md mt-md">
+<div class="grid-main gap-md mt-md">
 
 <FormulaSteps steps="
   10^4 \times 10^1 = 10^5
   9 \times 10^4 \times 4 \times 10^1 = 36 \times 10^4 \times 10^1 = 36 \times 10^5
   \text{predicted size} = \text{rows} \times \text{bytes per row}
   = 91\,583 \times 43
-  = 3\,938\,069 \text{ bytes}
-  = 3.9 \text{ MB}
+  = 3\,938\,069 \; \text{bytes}
+  = 3.9 \; \text{MB}
 " />
 
-<div v-click class="card card-primary pad-compact">
+<div class="card card-primary pad-compact table-compact">
 
-Measured: 3 926 142 bytes, 0.3% less.
+| Bytes per row | Predicted |
+|--|--|
+| 43, the first row | <span v-click>3 938 069</span> |
+| 42.5, rows 1–8 | <span v-click>3 892 278</span> |
+| 32, the shortest | <span v-click>2 930 656</span> |
+| 48, the longest | <span v-click>4 395 984</span> |
+| **Measured** | <span v-click>**3 926 142**</span> |
 
 </div>
 
@@ -1243,7 +1362,8 @@ Measured: 3 926 142 bytes, 0.3% less.
 
 <!--
 **Do:** the first two steps in the head with the room: 9 × 10⁴ rows, 4 × 10¹ bytes a row; multiply the 9 and the 4, add the tenfold steps. Then the exact steps.
-**Say:** 43 is the first row; the mean row is 42.87 bytes and the header adds 16. A prediction within a percent, made before the file was opened: when the measured size is far from it, something about the file is not understood.
+**Say:** the first row predicts 0.3% too much, the first eight, 340 ÷ 8 = 42.5 bytes a row, 0.9% too little. No row is shorter than 32 bytes or longer than 48, so the file must lie between 2.9 and 4.4 MB.
+**Say:** the mean row is 42.87 bytes and the header adds 16. A prediction within a percent, made before the file was opened: when the measured size is far from it, something about the file is not understood.
 (~3 min)
 -->
 
@@ -1452,7 +1572,7 @@ hideInToc: true
 # 1880.649, Bit by **Bit**
 
 <FormulaSteps steps="
-  1024 \text{ fits under } 1880.649, \; 2048 \text{ does not} : \; \text{power } 10
+  1024 \; \text{fits under} \; 1880.649, \; 2048 \; \text{does not} : \; \text{power} \; 10
   \frac{1880.649}{1024} = 1.8365713\ldots
   = 1.11010110001010011000101_2
   \text{stored} : 1880.6490478515625

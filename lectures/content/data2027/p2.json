@@ -196,6 +196,34 @@
   "unit": "%",
   "how": "(measured - predicted) / predicted"
  },
+ "mean_of_first8": {
+  "value": 42.5,
+  "unit": "bytes",
+  "how": "340 / 8"
+ },
+ "predicted_text_first8": {
+  "value": 3892278,
+  "unit": "bytes",
+  "how": "rows x 42.5 = 3 892 277.5"
+ },
+ "predicted_first8_vs_measured_pct": {
+  "value": -0.86,
+  "unit": "%",
+  "how": "(predicted - measured) / measured"
+ },
+ "predicted_first_vs_measured_pct": {
+  "value": 0.3,
+  "unit": "%",
+  "how": "the same with 43"
+ },
+ "predicted_text_bounds": {
+  "value": [
+   2930656,
+   4395984
+  ],
+  "unit": "bytes",
+  "how": "rows x 32 and x 48"
+ },
  "predicted_float32_bytes": {
   "value": 1465328,
   "unit": "bytes",
@@ -451,15 +479,145 @@
   "unit": "",
   "how": "0.1 = 1.6 x 2^-4"
  },
- "binary_0p1_running_sums": {
+ "binary_places": {
+  "value": {
+   "2^-1": 0.5,
+   "2^-2": 0.25,
+   "2^-3": 0.125,
+   "2^-4": 0.0625
+  },
+  "unit": "",
+  "how": "1/2, 1/4, 1/8, 1/16"
+ },
+ "binary_0p101": {
+  "value": 0.625,
+  "unit": "",
+  "how": "0.101 in binary = 1/2 + 1/8"
+ },
+ "binary_0p11": {
+  "value": 0.75,
+  "unit": "",
+  "how": "0.11 in binary = 1/2 + 1/4"
+ },
+ "mass0_first5_digits": {
+  "value": "1.1101",
+  "unit": "",
+  "how": "the first five binary digits of 1880.649 / 1024"
+ },
+ "mass0_first5_value": {
+  "value": 1.8125,
+  "unit": "",
+  "how": "1 + 1/2 + 1/4 + 1/16"
+ },
+ "doubling_0p625": {
   "value": [
-   0.0625,
-   0.09375,
-   0.09765625,
-   0.099609375
+   [
+    0.625,
+    1.25,
+    1,
+    0.25
+   ],
+   [
+    0.25,
+    0.5,
+    0,
+    0.5
+   ],
+   [
+    0.5,
+    1.0,
+    1,
+    0.0
+   ]
   ],
   "unit": "",
-  "how": "the 1-digits of 0.000110011: 1/16, 1/32, 1/256, 1/512, summed"
+  "how": "rows: kept, doubled, digit, kept next; 0.625 = 0.101 in binary"
+ },
+ "doubling_0p1": {
+  "value": [
+   [
+    0.1,
+    0.2,
+    0,
+    0.2
+   ],
+   [
+    0.2,
+    0.4,
+    0,
+    0.4
+   ],
+   [
+    0.4,
+    0.8,
+    0,
+    0.8
+   ],
+   [
+    0.8,
+    1.6,
+    1,
+    0.6
+   ],
+   [
+    0.6,
+    1.2,
+    1,
+    0.2
+   ]
+  ],
+  "unit": "",
+  "how": "rows: kept, doubled, digit, kept next; the fifth row keeps 0.2, which is the second row's: rows 2 to 5 (0011) repeat"
+ },
+ "mass0_whole_binary": {
+  "value": "11101011000",
+  "unit": "",
+  "how": "1880 in binary"
+ },
+ "mass0_places_before_point": {
+  "value": 11,
+  "unit": "digits",
+  "how": "binary digits of 1880"
+ },
+ "mass0_places_after_point": {
+  "value": 13,
+  "unit": "digits",
+  "how": "24 - 11"
+ },
+ "two_pow_13": {
+  "value": 8192,
+  "unit": "",
+  "how": ""
+ },
+ "mass0_in_8192ths": {
+  "value": "1925784576/125",
+  "unit": "",
+  "how": "1880.649 x 8192, as a fraction"
+ },
+ "mass0_in_8192ths_decimal": {
+  "value": 15406276.608,
+  "unit": "",
+  "how": "the same"
+ },
+ "mass0_in_8192ths_rounded": {
+  "value": 15406277,
+  "unit": "",
+  "how": "to the nearest whole number"
+ },
+ "mass0_stored_minus_typed": {
+  "value": 4.79e-05,
+  "unit": "",
+  "how": "stored - 1880.649"
+ },
+ "f32_step_above_2048": {
+  "value": 0.000244140625,
+  "unit": "",
+  "how": "1 / 4096: twelve places after the point"
+ },
+ "tenth_in_2p27ths": {
+  "value": 13421772.8,
+  "unit": "",
+  "how": "0.1 x 2^27; the nearest whole number is 13 421 773"
  },
  "f32_m100_hex": {
   "value": "C2 C8 00 00",
@@ -797,6 +955,21 @@
   "unit": "bytes",
   "how": "sys.getsizeof(masses) + 91583 * sys.getsizeof(masses[0])"
  },
+ "py_list_beyond_addresses": {
+  "value": 68320,
+  "unit": "bytes",
+  "how": "the list measured minus 91 583 x 8: spare room for growth and the list's own header"
+ },
+ "py_list_header": {
+  "value": 56,
+  "unit": "bytes",
+  "how": "sys.getsizeof([])"
+ },
+ "py_addresses_plus_items": {
+  "value": 2930656,
+  "unit": "bytes",
+  "how": "732 664 + 2 197 992"
+ },
  "py_items_bytes": {
   "value": 2197992,
   "unit": "bytes",
@@ -932,6 +1105,134 @@
   "unit": "",
   "how": "208e9 / 2"
  },
+ "tr_doublings_by_last_chip": {
+  "value": {
+   "Apple M2 Pro": {
+    "factor": 17391304.0,
+    "doublings_from": 24,
+    "doublings": 24.1,
+    "years": 52,
+    "years_per_doubling": [
+     2.08,
+     2.17
+    ],
+    "years_per_doubling_exact": 2.16
+   },
+   "Nvidia H100": {
+    "factor": 34782609.0,
+    "doublings_from": 25,
+    "doublings": 25.1,
+    "years": 51,
+    "years_per_doubling": [
+     1.96,
+     2.04
+    ],
+    "years_per_doubling_exact": 2.04
+   },
+   "one Nvidia B200 die": {
+    "factor": 45217391.0,
+    "doublings_from": 25,
+    "doublings": 25.4,
+    "years": 53,
+    "years_per_doubling": [
+     2.04,
+     2.12
+    ],
+    "years_per_doubling_exact": 2.08
+   },
+   "Nvidia B200 (two dies)": {
+    "factor": 90434783.0,
+    "doublings_from": 26,
+    "doublings": 26.4,
+    "years": 53,
+    "years_per_doubling": [
+     1.96,
+     2.04
+    ],
+    "years_per_doubling_exact": 2.01
+   }
+  },
+  "unit": "",
+  "how": "from the 4004, 2300 transistors in 1971"
+ },
+ "tr_factor_in_millions": {
+  "value": 90.4,
+  "unit": "million",
+  "how": "between 2^6 = 64 and 2^7 = 128"
+ },
+ "two_pow_20": {
+  "value": 1048576,
+  "unit": "",
+  "how": "10^3 x 10^3 is about 2^10 x 2^10"
+ },
+ "tr_2300_between_marks_pct": {
+  "value": {
+   "log": 36.0,
+   "linear": 14.0
+  },
+  "unit": "%",
+  "how": "from 10^3 to 10^4"
+ },
+ "tr_pentium_between_marks_pct": {
+  "value": {
+   "log": 49.0,
+   "linear": 23.0
+  },
+  "unit": "%",
+  "how": "from 10^6 to 10^7"
+ },
+ "half_a_tenfold_step": {
+  "value": 3.16,
+  "unit": "",
+  "how": "3.16 x 3.16 = 10 (9.99)"
+ },
+ "tr_steps_4004_to_pentium": {
+  "value": {
+   "factor": 1348.0,
+   "tenfold": 3.1,
+   "doublings": 10.4
+  },
+  "unit": "",
+  "how": "LogAxes, two points"
+ },
+ "tr_steps_8086_to_pentium4": {
+  "value": {
+   "factor": 1448.0,
+   "tenfold": 3.2,
+   "doublings": 10.5
+  },
+  "unit": "",
+  "how": "LogAxes, two points"
+ },
+ "tr_steps_80386_to_core2": {
+  "value": {
+   "factor": 1058.0,
+   "tenfold": 3.0,
+   "doublings": 10.0
+  },
+  "unit": "",
+  "how": "LogAxes, two points"
+ },
+ "adder_transistors": {
+  "value": {
+   "XOR": 20,
+   "half_adder": 26,
+   "full_adder": 58,
+   "chain_of_8": 464
+  },
+  "unit": "transistors",
+  "how": "6 + 6 + 2 + 6; 20 + 6; 2 x 26 + 6; 8 x 58"
+ },
+ "adders_in_the_4004": {
+  "value": 4.96,
+  "unit": "",
+  "how": "2300 / 464"
+ },
+ "adders_in_the_m2_pro": {
+  "value": 86.2,
+  "unit": "million",
+  "how": "40e9 / 464"
+ },
  "human_seconds": {
   "value": {
    "Registers": 1.0,
@@ -985,6 +1286,11 @@
   "value": 4.86,
   "unit": "years",
   "how": "46 ms x K"
+ },
+ "human_network_floor_years": {
+  "value": 1.74,
+  "unit": "years",
+  "how": "at least: the floor x K"
  },
  "human_tape_120s_years": {
   "value": 12675.0,
@@ -1373,6 +1679,20 @@
   "how": "published",
   "source": "videos/manifest.toml (Laptop_CPU_Teardown.mp4)",
   "quote": "6 transistors wired into an AND gate, 650 of 16 billion",
+  "read": "2026-12-17"
+ },
+ "gate_transistors": {
+  "value": {
+   "NOT": 2,
+   "NAND": 4,
+   "AND": 6,
+   "OR": 6,
+   "1-bit full adder": 24
+  },
+  "unit": "transistors",
+  "how": "published",
+  "source": "https://en.wikipedia.org/wiki/Transistor_count#Logic_functions",
+  "quote": "Transistor count for generic logic functions is based on static CMOS implementation. NOT 2; NAND 2-input 4; AND 2-input 6; OR 2-input 6; 1-bit full adder 24 (read 22 December 2026; the article cites J. M. Rabaey, Digital Integrated Circuits, course notes, chapter 6)",
   "read": "2026-12-17"
  },
  "circuitverse_licence": {

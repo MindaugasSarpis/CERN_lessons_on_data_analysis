@@ -28,27 +28,30 @@ table); From a Laptop to the Grid (cores, sizes).
 1. **The data and the question** (slides 1–4): the LHCb table of CERN Open
    Data record 401; its sizes as CSV, compressed, predicted as numbers of
    4 bytes, and as ROOT.
-2. **Numbers in bits** (slides 5–23): eight switches and 256 patterns; one
+2. **Numbers in bits** (slides 5–26): eight switches and 256 patterns; one
    mass as text and as bits; adding two bits; 7 + 1 in binary; four people
    add with a carry card (with the room); AND, OR, NOT; XOR; the half adder;
    a full adder and a chain of eight (demo); integers of fixed width;
-   overflow; a number as sign, digits and a power of ten, then of two; 0.1 in
-   binary; the 32 bits of a float32 (demo); the first row as text and as
-   four float32.
-3. **The machine** (slides 24–49): the parts of a computer; a transistor is
-   a switch (two clips); switches make AND and OR; the CPU cycle; a toy CPU
-   adds eight row lengths (demo); clock and cores; memory as numbered cells
-   (demo); the machine check; a list holds addresses, an array the values; the
+   overflow; the powers of ten from 10³ to 10⁻⁴; a number as sign, digits and
+   a power of ten, then of two; the places right of the binary point; 0.1 in
+   binary, found by doubling; the step of a float32 near the mass; the 32
+   bits of a float32 (demo); the first row as text and as four float32.
+3. **The machine** (slides 27–53): the parts of a computer; a transistor is
+   a switch (two clips); switches make AND and OR; the adder counted in
+   transistors; the CPU cycle; a toy CPU adds eight row lengths (demo); clock
+   and cores; memory as numbered cells (demo); the machine check, with a
+   list's addresses and an array's values between its two slides; the
    transistor counts of nine chips on a linear axis, the logarithmic axis,
    both axes (demo), the doublings; the EUV clip; Timepix4; memory from
    registers to tape; the time of one access (demo); the CERN Tape Archive.
-4. **Sizes and the operating system** (slides 50–57): prefixes; rows ×
-   bytes per row; the size for any number of rows (demo); the operating
-   system; a process; a file under a path.
-5. **The answer** (slide 58), **Recap** (59), **For the Curious** (60–66),
-   **Check Yourself** (67–73), Glossary.
+4. **Sizes and the operating system** (slides 54–61): prefixes; rows ×
+   bytes per row, from one row, from eight, and between two bounds; the size
+   for any number of rows (demo); the operating system; a process; a file
+   under a path.
+5. **The answer** (slide 62), **Recap** (63), **For the Curious** (64–70),
+   **Check Yourself** (71–77), Glossary.
 
-Six **Quick Check** slides (11, 22, 33, 38, 44, 56) state a task; the
+Six **Quick Check** slides (11, 25, 37, 42, 48, 60) state a task; the
 answer appears on a click.
 
 ## Mathematics used for the first time
@@ -61,10 +64,12 @@ table pushed through, and a check.
 | binary addition and the carry | 8–11 | `0111` + `0001` = `1000`, 7 + 1 = 8 |
 | truth tables, from gates to an adder | 12–15 | 1 + 1 + 1 = `11` |
 | integers of fixed width, overflow | 16, 17 | 127 + 1 = −128 in 8 signed bits |
-| a float: sign, digits, power | 18–22 | 1880.649 = 1.8365713 × 2¹⁰; 0.1 is stored as 0.100000001490116 |
-| the memory of a list | 34–38 | 91 583 × 8 = 732 664 bytes by hand; 2 998 976 measured |
-| the logarithmic axis | 39–44 | 2300 to 208 billion: 8 tenfold steps, 26 doublings |
-| orders of magnitude; rows × bytes per row | 51–53 | 91 583 × 43 = 3 938 069 bytes, measured 3 926 142 |
+| a negative power | 18, 19 | 0.00041271152 = 4.1271152 × 10⁻⁴ |
+| a float: sign, digits, power | 19, 20, 24, 25 | 1880.649 = 1.8365713 × 2¹⁰ |
+| a fraction in binary; rounding to 24 digits | 21–24 | `0.101` = 0.625; 0.1 is stored as 0.100000001490116; 1880.649 as 15 406 277 ÷ 8192 |
+| the memory of a list | 38–42 | 91 583 × 8 = 732 664 bytes by hand; + 91 583 × 24 + 68 320 = 2 998 976 |
+| the logarithmic axis | 43–48 | 2300 to 208 billion: 8 tenfold steps, 26 to 27 doublings |
+| orders of magnitude; rows × bytes per row | 55–57 | 91 583 × 43 = 3 938 069 bytes, measured 3 926 142 |
 
 ## Lecture notes
 
@@ -89,7 +94,7 @@ committed with it in the workbook's `data/` folder. Every one of the
 366 332 values of the CSV is the shortest decimal text of the 32-bit number
 in the ROOT file, in the same order: nothing is lost either way.
 
-### Numbers in bits (slides 5–23)
+### Numbers in bits (slides 5–26)
 
 Eight switches have 2⁸ = 256 patterns. The pattern `00110001` is 32 + 16 +
 1 = 49, and the text rule called ASCII says 49 is the character "1", the
@@ -121,20 +126,59 @@ pattern wraps round without an error: `01111111` + 1 = `10000000`, which is
 128 read as unsigned and 128 − 256 = −128 read as signed, where the
 patterns from `10000000` on stand for their value minus 256.
 
+Going down the powers of ten, each value is the one before divided by ten
+and each power is one less: 10³ = 1000, 10² = 100, 10¹ = 10. The rule does
+not stop there: 10⁰ = 1, 10⁻¹ = 0.1, 10⁻² = 0.01, 10⁻³ = 0.001, 10⁻⁴ =
+0.0001. The minus counts the divisions by ten below 1, so 10⁻⁴ = 1 ÷ 10⁴.
+
 A number with a fraction is kept as a sign, digits and a power: 1880.649 =
-1.880649 × 10³ and 0.00041271152 = 4.1271152 × 10⁻⁴, where 10⁻⁴ means
-1 ÷ 10⁴. A computer uses a power of two: the largest one below the number,
+1.880649 × 10³ and 0.00041271152 = 4.1271152 × 10⁻⁴. A computer uses a power
+of two: the largest one below the number,
 2¹⁰ = 1024 for the mass, so 1880.649 = 1.8365713 × 2¹⁰, with the digits
 then written in binary. This triple is a floating-point number; float32
 keeps it in 32 bits: 1 for the sign, 8 for the power (stored plus 127) and
 23 for the digits after the leading 1, which is always 1 and not stored. 24
-binary digits are about 7 decimal digits. One tenth has no end in binary,
-0.000110011001100…, as one third has none in decimal; rounded to 24 binary
-digits it is stored as 0.100000001490116. The float just below is
-0.0999999940395355: 0.1 lies between the two, and the nearer one is kept.
-The step from one float to the next grows with the number: 0.0000000075
-near 0.1, 0.00012 near the mass, 2 from 16 777 216 on, where 16 777 217 is
-stored as 16 777 216. In 64-bit floats, which keep 53
+binary digits are about 7 decimal digits.
+
+Right of the binary point the places are halves of the one before, as they
+are tenths in decimal: 2⁻¹ = 0.5, 2⁻² = 0.25, 2⁻³ = 0.125, 2⁻⁴ = 0.0625. So
+`0.101` is 0.5 + 0.125 = 0.625 and `0.11` is 0.75. The digits of the mass,
+1.8365713, begin `1.1101` = 1 + 0.5 + 0.25 + 0.0625 = 1.8125.
+
+To find the digits of a fraction, double it again and again. Doubling moves
+every binary digit one place to the left, as multiplying by ten does in
+decimal, so the digit that arrives before the point is the next digit; it is
+written down and taken off. 0.625 × 2 = 1.25: digit 1, keep 0.25; 0.25 × 2 =
+0.5: digit 0; 0.5 × 2 = 1.0: digit 1, nothing left. That is `0.101` again,
+and it ends.
+
+| Row | Kept × 2 | Digit | Keep |
+|--|--|--|--|
+| 1 | 0.1 × 2 = 0.2 | 0 | 0.2 |
+| 2 | 0.2 × 2 = 0.4 | 0 | 0.4 |
+| 3 | 0.4 × 2 = 0.8 | 0 | 0.8 |
+| 4 | 0.8 × 2 = 1.6 | 1 | 0.6 |
+| 5 | 0.6 × 2 = 1.2 | 1 | 0.2 |
+
+The fifth row keeps 0.2, the value the second row started from, so rows 2 to
+5 come again for ever: 0.1 = 0.0 0011 0011 0011… One tenth has no end in
+binary, as one third has none in decimal, where 10 ÷ 3 leaves 1 each time.
+
+A float32 therefore rounds. The whole part of the mass, 1880 =
+`11101011000`, takes 11 of the 24 digits; 13 are left after the point, and
+the last of them is worth 2⁻¹³ = 1 ÷ 8192 = 0.000122. Every float32 from
+1024 to 2048 is a whole number of these steps. 1880.649 × 8192 =
+15 406 276.608, which is not whole; the nearest is 15 406 277, and
+15 406 277 ÷ 8192 = 1880.6490478515625 is what is stored, 0.000048 above the
+number in the file. The next float below is 1880.64892578125. (The bytes
+`44 EB 14 C5` are not 15 406 277 in hexadecimal: the leading 1 is not
+stored, and `EB` is one bit of the power followed by seven bits of the
+digits.) Above 2048 the whole part needs 12 digits, 12 are left, and the step
+is 0.000244. For 0.1 the last digit kept is worth 2⁻²⁷: 0.1 × 2²⁷ =
+13 421 772.8, rounded to 13 421 773, so 0.1 is stored as 0.100000001490116.
+The float just below is 0.0999999940395355. The step grows with the number:
+0.0000000075 near 0.1, 0.00012 near the mass, 2 from 16 777 216 on, where
+16 777 217 is stored as 16 777 216. In 64-bit floats, which keep 53
 binary digits (about 16 decimal), 0.1 + 0.2 gives 0.30000000000000004.
 Measured numbers are therefore compared within a tolerance.
 
@@ -143,7 +187,7 @@ line end) and 16 bytes as four float32; text rows run from 32 to 48 bytes,
 binary rows are all 16. Neither form says what the numbers mean: that rule
 is kept elsewhere.
 
-### The machine (slides 24–49)
+### The machine (slides 27–53)
 
 The processor (CPU) runs instructions; memory (RAM) holds what is being
 worked on and loses it without power; storage (an SSD) keeps the files. The
@@ -154,12 +198,24 @@ A transistor is a switch worked by a voltage on its gate (the transistor's
 control input, not a logic gate): 1 V lets current through, 0 V stops it.
 Two in a row pass current only when both are on, an AND; two side by side
 when either is, an OR. In a chip an AND gate takes six transistors: four
-make "not AND" and two more turn it over, as the teardown clip shows.
+make "not AND" and two more turn it over, as the teardown clip shows. Two
+switches in a row are not enough there, because a chip joins the output of a
+gate to 1 V or to 0 V and never leaves it loose, which doubles the count.
+
+In the usual circuits of a chip (static CMOS) NOT takes 2 transistors, AND 6
+and OR 6 (Wikipedia, "Transistor count", section "Logic functions", read on
+22 December 2026). The lecture's adder can then be counted. XOR = (A OR B)
+AND NOT (A AND B) has four gates: 6 + 6 + 2 + 6 = 20. A half adder, XOR and
+AND, has 26; a full adder, two half adders and an OR, 2 × 26 + 6 = 58; eight
+in a chain 464. The Intel 4004 of 1971, with 2300 transistors, had as many as
+five such adders; the 40 billion of an M2 Pro would make 86 million.
+Designers draw a full adder directly, with 24 transistors (the same table),
+so a chip's own eight-column adder needs 192.
 
 The CPU repeats a cycle: fetch the next instruction from memory, decode
 which operation on which cell, execute it through the gates. An instruction
 is itself a number: in the toy byte `0001 0011`, `0001` means add and
-`0011` names cell 3. The toy CPU of slide 31 adds the lengths of the file's
+`0011` names cell 3. The toy CPU of slide 35 adds the lengths of the file's
 first eight rows (43, 44, 43, 42, 40, 42, 43, 43 bytes) into a register, a
 cell inside the processor: 43, 87, 130, 172, 212, 254, 297, 340, in eight
 instructions and 24 ticks of its clock. An 8-bit register would overflow at
@@ -177,11 +233,13 @@ byte 91 582 × 4 = 366 328, and the text row starts after 3 926 099 of the
 file's 3 926 142 bytes.
 
 A Python list holds, for each item, the 8-byte address of an object; a
-Python float is an object of 24 bytes (8 of value, 16 of bookkeeping). The
-list of the 91 583 masses, built with `[float(v) for v in column]`, takes
-800 984 bytes itself (it keeps spare room for growth; a copy made with
-`list()` takes 732 728) and its items 91 583 × 24 = 2 197 992: 2 998 976
-bytes in all, 32.7 a mass. An array fixes the kind of number, as a binary
+Python float is an object of 24 bytes (8 of value, 16 of bookkeeping). For
+the 91 583 masses the addresses are 91 583 × 8 = 732 664 bytes, which is the
+number found by hand; the objects are 91 583 × 24 = 2 197 992 bytes more,
+together 2 930 656, 32 bytes a mass. The list built with
+`[float(v) for v in column]` measures 800 984 bytes itself, 68 320 more than
+its addresses: spare room for growth, and 56 bytes of its own header (a copy
+made with `list()` takes 732 728). In all 2 998 976 bytes, 32.7 a mass. An array fixes the kind of number, as a binary
 file does: `array('d')` takes 732 744 bytes, `array('f')` 366 412.
 
 Nine chips, from the Intel 4004 (1971, 2300 transistors) to the Nvidia
@@ -189,9 +247,23 @@ B200 (2024, 208 billion in one package of two dies of about 104 billion),
 span a factor of 9.0 × 10⁷. On a linear axis to 220 billion six of the nine
 points lie on zero. On a logarithmic axis each mark is ten times the one
 below, so equal distances are equal factors and the counts fall on a
-straight line: 7.96 tenfold steps, 26.4 doublings in 53 years, one doubling
-every 2.0 years (Moore's observation). Sources:
-`docs/research/2026-12-week9-hardware-facts.md`.
+straight line. A value between two marks is placed by factors too: half a
+step up is the factor that gives 10 when it is used twice, 3.16 (3.16 × 3.16
+= 10), so 3.1 million stands about halfway from 10⁶ to 10⁷, where a linear
+scale between the same two marks would put it at 23%. 2300 stands 36% of the
+way from 10³ to 10⁴ (14% on a linear scale).
+
+From the 4004 to the B200 the factor is 90 million = 90 × 10⁶. Ten doublings
+are 1024, about a thousand, so a million is about twenty doublings; 90 lies
+between 2⁶ = 64 and 2⁷ = 128, six to seven more. That is 26 to 27 doublings
+(26.4 with a calculator) in 53 years: 53 ÷ 27 = 1.96 to 53 ÷ 26 = 2.04 years
+each, Moore's observation. The B200's 208 billion are two dies in one
+package. With another last chip the time changes little: 2.2 years to the M2
+Pro (24 doublings in 52 years), 2.0 to the H100 (25 in 51), 2.0 to 2.1 to one
+die of the B200 (25 to 26 in 53). The ruler of the demo measures the factor
+between any two chips: from the 8086 to the Pentium 4 × 1448 in 22 years,
+from the 80386 to the Core 2 Duo × 1058 in 21, two brackets of nearly the same
+length. Sources: `docs/research/2026-12-week9-hardware-facts.md`.
 
 The levels of memory trade speed for size: registers take about 0.3 ns
 (one tick), cache 3 ns, RAM 100 ns, an SSD 100 µs, a hard disk 10 ms, a
@@ -201,8 +273,11 @@ days, the hard disk 1.1 years and the tape about 13 000 years; a round trip
 from Vilnius to CERN, 46 ms, would be 4.9 years. Another computer is a link,
 not a level of memory: the demo draws it under a rule and leaves it out of
 "slowest level" and the ratio. The 46 ms was measured with `ping cern.ch`
-from Vilnius in 2026; light in glass needs at least 16.5 ms for the 1645 km
-there and back. The other latencies are orders of magnitude, not
+from Vilnius in 2026. The distance gives a lower bound: 1645 km there and as
+much back are 3290 km, and light in glass covers 200 000 km a second, so the
+round trip takes at least 16 ms (1.7 years in the stretched time). The rest
+of the 46 ms is cable that does not run straight, and the machines on the
+way. The other latencies are orders of magnitude, not
 measurements of this laptop.
 
 CERN announced on 17 December 2025 that it stores one exabyte (10¹⁸ bytes)
@@ -213,7 +288,7 @@ natively. Timepix4, designed by the Medipix4 collaboration at CERN, has
 448 × 512 pixels 55 µm apart on about 7 cm², made in 65 nm CMOS; each pixel
 counts and times the hits of particles (`medipix.web.cern.ch/medipix4`).
 
-### The machine check (slides 35–36)
+### The machine check (slides 39 and 41)
 
 The question as a student types it, with `D0_KPi.csv` attached: "How much
 memory do 91 583 masses take in Python?" Run on 21 December 2026 in three
@@ -291,8 +366,8 @@ The number by hand, 91 583 × 8 bytes = 732 664 bytes, counts the values
 only: right for an array, not for a list. The expected failure, a tool that
 gives 0.73 MB for a list, did not happen in these three runs: each counted
 8 bytes of address in the list and 24 bytes of object for each number. The
-check of slide 36 is one line run on 64-bit CPython 3.14.10, with its two
-parts:
+check of slide 41 rebuilds the 2 998 976 bytes from their parts. The parts
+were measured with these lines on 64-bit CPython 3.14.10:
 
 ```pycon
 >>> sys.getsizeof(masses)
@@ -308,18 +383,23 @@ header.) The same question as a specification: "A Python list holds 91 583
 floats, read from the column M of a CSV file with `[float(v) for v in
 column]` (CPython 3.14, 64-bit). How many bytes do the list and its items
 take together? Give code that measures it with `sys.getsizeof`, and say
-what the number includes." The slide shows the line as recorded, not as a
-runner block: the Python that runs in a browser is a 32-bit build, where an
-address takes 4 bytes, not 8, so it would print another number.
+what the number includes." (The Python that runs in a browser is a 32-bit
+build, where an address takes 4 bytes, not 8: the same lines print other
+numbers there.)
 
-### Sizes and the operating system (slides 50–58)
+### Sizes and the operating system (slides 54–62)
 
 Each prefix is three tenfold steps: kB 10³, MB 10⁶, GB 10⁹, TB 10¹², PB
 10¹⁵, EB 10¹⁸ bytes (file managers that print MiB use 2²⁰ = 1 048 576). An
 order of magnitude is the power of ten of a number. A size is predicted
 before it is measured: 9 × 10⁴ rows × 4 × 10¹ bytes = 36 × 10⁵, about
 4 MB; exactly, 91 583 × 43 = 3 938 069 bytes against 3 926 142 measured,
-0.3% less, because the mean row is 42.87 bytes and the header adds 16. A
+0.3% less, because the mean row is 42.87 bytes and the header adds 16. The
+first eight rows, 340 bytes together, give 42.5 a row and 3 892 278 bytes,
+0.9% under the measured size: a few rows more or fewer move the prediction by
+about a percent. The shortest and the longest row, 32 and 48 bytes, bound it:
+no file of 91 583 such rows is smaller than 2 930 656 or larger than
+4 395 984 bytes. A
 compressed size cannot be predicted by multiplying: gzip makes the CSV
 1 742 225 bytes, still larger than the four float32 columns uncompressed
 (1 465 328). ROOT compresses each column on its own: 1 273 130 bytes of
@@ -345,22 +425,23 @@ Bytes per value, for the 366 332 values: 10.7 as text, 4.8 as gzipped text,
     7 + 7 → `1110`; 15 + 1 → `0000` and one carry card left over. Optional,
     if bought: an LED or a lamp per volunteer instead of the answer cards.
 
-    **Skip list, in this order:** the FinFET clip (28; slide 27 draws the
-    same switch), Timepix4 (46), the Quick Check "Two Programs Open the Same
-    File" (56), the demo `RowsTimesBytes` (53; its sizes are on slides 52
-    and 58). The CERN slide and the machine check stay.
+    **Skip list, in this order:** the FinFET clip (31; slide 30 draws the
+    same switch), Timepix4 (50), the Quick Check "Two Programs Open the Same
+    File" (60), the demo `RowsTimesBytes` (57; its sizes are on slides 56
+    and 62). The CERN slide and the machine check stay.
 
-    **A Business School block** can take Part 2 (slides 24–49) and Part 3
-    (50–59) alone; from Part 1 it needs slides 6, 7 and 23.
+    **A Business School block** can take Part 2 (slides 27–53) and Part 3
+    (54–63) alone; from Part 1 it needs slides 6, 7 and 26, and for slide 33
+    the gates and the adder (12–15).
 
     **Before the lecture, to record on the lecture laptop** (cells marked
     *to record* on the slides): five rows of Activity Monitor or Task
     Manager (name, process id, CPU share, memory), among them a Python
     process holding the 91 583 masses as a list, and the number of
-    processes (slide 55); the memory of an editor, a spreadsheet and Python
-    with the table open (slide 58). Check that the three clips play from
+    processes (slide 59); the memory of an editor, a spreadsheet and Python
+    with the table open (slide 62). Check that the three clips play from
     the deck's video host. Run the student's prompt on the room's own chat
-    tools and replace the machine row of slide 35 if the answer differs.
+    tools and replace the machine row of slide 39 if the answer differs.
 
 ## Check yourself
 

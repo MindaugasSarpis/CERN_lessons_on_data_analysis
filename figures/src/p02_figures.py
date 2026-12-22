@@ -22,7 +22,8 @@ The slide of each figure: table_sizes "The Sizes of the Table as CSV,
 Compressed and ROOT"; bit_sums "Adding Two Bits: the Four Cases"; gate_and,
 gate_or, gate_not "Logical Operations: AND, OR, NOT"; gate_xor "Exactly One
 of Two Inputs: XOR"; half_adder "The Half Adder"; dial "Overflow: 127 + 1 in
-8 Bits"; transistor_switch "A Transistor Is a Switch"; series_parallel
+8 Bits"; doubling_0 … doubling_8, one a click, "0.1 Has No End in Binary";
+transistor_switch "A Transistor Is a Switch"; series_parallel
 "Switches in a Row Make AND, Side by Side OR"; cycle "The CPU Cycle"; cells
 "Memory Is a Row of Numbered Cells"; list_array "A List Holds Addresses, an
 Array Holds the Values"; transistors_linear "The Nine Counts on a Linear
@@ -360,6 +361,53 @@ def _dial():
 
 # ---- transistors -----------------------------------------------------------------------
 
+def _doubling(state):
+    """The digits after the binary point, found by doubling, one row a click:
+    0.625 ends after three; 0.1 keeps 0.2 in its fifth row, which is where its
+    second row began, so the digits 0011 repeat. A digit is in the colour of an
+    output, the value kept for the next row in the colour of a carry."""
+    left, right = num("doubling_0p625"), num("doubling_0p1")
+    assert [t[2] for t in left] == [1, 0, 1] and left[-1][3] == 0
+    assert [t[2] for t in right] == [0, 0, 0, 1, 1] and right[4][3] == right[1][0] == 0.2
+    fig, ax = _canvas(FILL_2, 292)
+    y0, dy = 66, 36
+
+    def column(x, start, rows, shown, back=False):
+        style.dtext(ax, x, 24, start, size=18, kind="bold", va="center")
+        if shown:
+            style.dtext(ax, x + 196, 24, "digit", size=14, color=FG2, ha="center", va="center")
+            style.dtext(ax, x + 250, 24, "keep", size=14, color=FG2, va="center")
+        for k, (kept, doubled, digit, rest) in enumerate(rows[:shown]):
+            y = y0 + k * dy
+            again = back and k == 1
+            style.dcode(ax, x + 50, y, f"{kept}", size=17, ha="right", va="center",
+                        color=CARRY if k or again else FG, bold=again)
+            style.dcode(ax, x + 58, y, f"× 2 = {doubled}", size=17, va="center")
+            style.dcode(ax, x + 196, y, str(digit), size=17, bold=True, color=OUT, ha="center",
+                        va="center")
+            style.dcode(ax, x + 250, y, f"{rest:g}", size=17, color=CARRY, va="center",
+                        bold=back and k == 4)
+        digits = "".join(str(t[2]) for t in rows[:shown])
+        return digits
+
+    d = column(20, "0.625", left, min(state + 1, 3))
+    style.dcode(ax, 20, 268, f"0.625 = 0.{d}" + ("" if len(d) == 3 else "…"), size=17, bold=True, va="center")
+    ax.plot([392, 392], [16, 280], color=style.HAIR, lw=1 * PT)
+    x = 430
+    shown = max(0, state - 2)
+    d = column(x, "0.1", right, min(shown, 5), back=state == 8)
+    if shown:
+        text = "0.0 0011 0011 0011 …" if state == 8 else f"0.{d[:1]} {d[1:]}…".replace(" …", "…")
+        style.dcode(ax, x, 268, f"0.1 = {text}", size=17, bold=True, va="center")
+    if state == 8:
+        y2, y5, xr = y0 + dy, y0 + 4 * dy, x + 312
+        _wire(ax, [(x + 290, y5), (xr, y5), (xr, y2)], color=CARRY)
+        style.darrow(ax, (xr, y2), (x + 288, y2), tone=CARRY, lw=1.8)
+        style.dtext(ax, xr + 12, (y2 + y5) / 2 - 10, "0.2 again:", size=15, color=CARRY, va="center")
+        style.dtext(ax, xr + 12, (y2 + y5) / 2 + 10, "rows 2–5", size=15, color=CARRY, va="center")
+    style.save(fig, f"viz_p02_doubling_{state}")
+
+
 def _transistor_switch():
     """A transistor off and on: source, gate, drain; 0 V on the gate, no
     current, a 0; 1 V, current from source to drain, a 1. Under each the
@@ -527,7 +575,10 @@ def _list_array():
         style.dtext(ax, xo + 100 + (ow - 100) / 2, oy + oh / 2, "label", size=14, color=FG2,
                     ha="center", va="center")
     style.dtext(ax, 176 + 4 * cw + 14, cy + ch / 2, "…", size=22, color=FG2, va="center")
-    style.dtext(ax, 500, cy + ch / 2, f"{n(rows)} addresses: {n(in_list)} bytes", size=15,
+    by_hand = _same(rows * 8, "by_hand_8")
+    style.dtext(ax, 500, cy + ch / 2 - 11, f"{n(rows)} addresses × 8 bytes = {n(by_hand)} bytes",
+                size=15, color=ADDRESS, va="center")
+    style.dtext(ax, 500, cy + ch / 2 + 11, f"with its spare room: {n(in_list)} bytes", size=15,
                 color=ADDRESS, va="center")
     style.dtext(ax, 176, oy + oh + 24,
                 f"{n(rows)} objects × {one} bytes (8 of value, 16 of label) = {n(items)} bytes",
@@ -593,8 +644,10 @@ def _log_axis():
     first, last = int(np.argmin(COUNTS)), int(np.argmax(COUNTS))
     assert COUNTS[first] == 2300 and COUNTS[last] == 208e9
     assert 1e3 < COUNTS[first] < 1e4 and 1e11 < COUNTS[last] < 1e12
+    pentium = CHIPS["names"].index("Intel Pentium")       # halfway from 10⁶ to 10⁷
+    assert num("tr_pentium_between_marks_pct")["log"] == 49 and COUNTS[pentium] == 3.1e6
     fig = ex.log_axis(
-        COUNTS, {first: n(COUNTS[first]), last: f"{COUNTS[last] / 1e9:.0f} billion"},
+        COUNTS, {first: n(COUNTS[first]), pentium: "3.1 million", last: f"{COUNTS[last] / 1e9:.0f} billion"},
         label=T_LABEL, lin_max=AXIS_TOP, lin_ticks=LIN_TICKS,
         lin_tick_labels=["0"] + [f"{t / 1e9:.0f} billion" for t in LIN_TICKS[1:]],
         decades=(3, 12), names={3: "thousand", 6: "million", 9: "billion"}, step=7,
@@ -637,6 +690,7 @@ FIGURES = {
     "viz_p02_gate_xor": _gate_xor,
     "viz_p02_half_adder": _half_adder,
     "viz_p02_dial": _dial,
+    **{f"viz_p02_doubling_{k}": (lambda k=k: _doubling(k)) for k in range(9)},
     "viz_p02_transistor_switch": _transistor_switch,
     "viz_p02_series_parallel": _series_parallel,
     "viz_p02_cycle": _cycle,
