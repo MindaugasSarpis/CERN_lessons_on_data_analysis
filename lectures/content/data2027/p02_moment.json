@@ -1,0 +1,247 @@
+{
+ "_about": "Lecture 2's main moment (MassIntoBits.vue): the first mass of D0_KPi.csv written into a float32 bit by bit and read back; one entry of steps a click after the first. Written by figures/src/data2027/p2_moment.py; checked against struct.pack('>f').",
+ "row": "1880.649,3000.9534,0.00041271152,1299.1675",
+ "typed": "1880.649",
+ "whole": 1880,
+ "after_point": "0.649",
+ "digits": 24,
+ "n_whole": 11,
+ "n_after": 13,
+ "places_whole": [
+  1024,
+  512,
+  256,
+  128,
+  64,
+  32,
+  16,
+  8,
+  4,
+  2,
+  1
+ ],
+ "steps": [
+  {
+   "kind": "take",
+   "place": 1024,
+   "rest_before": 1880,
+   "rest": 856,
+   "digit": 1
+  },
+  {
+   "kind": "take",
+   "place": 512,
+   "rest_before": 856,
+   "rest": 344,
+   "digit": 1
+  },
+  {
+   "kind": "take",
+   "place": 256,
+   "rest_before": 344,
+   "rest": 88,
+   "digit": 1
+  },
+  {
+   "kind": "skip",
+   "place": 128,
+   "rest_before": 88,
+   "rest": 88,
+   "digit": 0
+  },
+  {
+   "kind": "take",
+   "place": 64,
+   "rest_before": 88,
+   "rest": 24,
+   "digit": 1
+  },
+  {
+   "kind": "skip",
+   "place": 32,
+   "rest_before": 24,
+   "rest": 24,
+   "digit": 0
+  },
+  {
+   "kind": "take",
+   "place": 16,
+   "rest_before": 24,
+   "rest": 8,
+   "digit": 1
+  },
+  {
+   "kind": "take",
+   "place": 8,
+   "rest_before": 8,
+   "rest": 0,
+   "digit": 1
+  },
+  {
+   "kind": "zeros",
+   "places": [
+    4,
+    2,
+    1
+   ],
+   "digits": [
+    0,
+    0,
+    0
+   ],
+   "rest": 0
+  },
+  {
+   "kind": "double",
+   "before": "0.649",
+   "doubled": "1.298",
+   "digit": 1,
+   "keep": "0.298"
+  },
+  {
+   "kind": "double",
+   "before": "0.298",
+   "doubled": "0.596",
+   "digit": 0,
+   "keep": "0.596"
+  },
+  {
+   "kind": "double",
+   "before": "0.596",
+   "doubled": "1.192",
+   "digit": 1,
+   "keep": "0.192"
+  },
+  {
+   "kind": "double",
+   "before": "0.192",
+   "doubled": "0.384",
+   "digit": 0,
+   "keep": "0.384"
+  },
+  {
+   "kind": "double",
+   "before": "0.384",
+   "doubled": "0.768",
+   "digit": 0,
+   "keep": "0.768"
+  },
+  {
+   "kind": "double",
+   "before": "0.768",
+   "doubled": "1.536",
+   "digit": 1,
+   "keep": "0.536"
+  },
+  {
+   "kind": "double",
+   "before": "0.536",
+   "doubled": "1.072",
+   "digit": 1,
+   "keep": "0.072"
+  },
+  {
+   "kind": "double",
+   "before": "0.072",
+   "doubled": "0.144",
+   "digit": 0,
+   "keep": "0.144"
+  },
+  {
+   "kind": "double",
+   "before": "0.144",
+   "doubled": "0.288",
+   "digit": 0,
+   "keep": "0.288"
+  },
+  {
+   "kind": "double",
+   "before": "0.288",
+   "doubled": "0.576",
+   "digit": 0,
+   "keep": "0.576"
+  },
+  {
+   "kind": "double",
+   "before": "0.576",
+   "doubled": "1.152",
+   "digit": 1,
+   "keep": "0.152"
+  },
+  {
+   "kind": "double",
+   "before": "0.152",
+   "doubled": "0.304",
+   "digit": 0,
+   "keep": "0.304"
+  },
+  {
+   "kind": "double",
+   "before": "0.304",
+   "doubled": "0.608",
+   "digit": 0,
+   "keep": "0.608"
+  },
+  {
+   "kind": "decide",
+   "before": "0.608",
+   "doubled": "1.216",
+   "digit": 1,
+   "keep": "0.216"
+  },
+  {
+   "kind": "round",
+   "direction": "up",
+   "rest_after_25th": "0.216",
+   "cut": "111010110001010011000100",
+   "rounded": "111010110001010011000101",
+   "changed": [
+    23
+   ]
+  },
+  {
+   "kind": "pack",
+   "sign": "0",
+   "power": 10,
+   "stored_power": 137,
+   "power_bits": "10001001",
+   "lead": 1,
+   "fraction_bits": "11010110001010011000101",
+   "bits": "01000100111010110001010011000101"
+  },
+  {
+   "kind": "bytes",
+   "bytes": [
+    "01000100",
+    "11101011",
+    "00010100",
+    "11000101"
+   ],
+   "hex": [
+    "44",
+    "EB",
+    "14",
+    "C5"
+   ]
+  },
+  {
+   "kind": "back",
+   "whole_number": 15406277,
+   "per": 8192,
+   "stored": "1880.6490478515625",
+   "typed": "1880.649",
+   "difference": "0.0000478515625",
+   "step": "0.0001220703125",
+   "below": "1880.64892578125",
+   "above": "1880.649169921875"
+  }
+ ],
+ "result": {
+  "digits": "111010110001010011000101",
+  "bits": "01000100111010110001010011000101",
+  "hex": "44 EB 14 C5",
+  "stored": "1880.6490478515625",
+  "difference": "0.0000478515625",
+  "power": 10
+ }
+}
