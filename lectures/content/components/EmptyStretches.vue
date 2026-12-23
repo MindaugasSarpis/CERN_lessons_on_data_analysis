@@ -2,7 +2,11 @@
   EmptyStretches — how often a window with no D⁰ looks like a beginning
   signal: the file cut into 305 stretches of 300 rows, the z of the window
   1899–1909 MeV/c² (sidebands 1894–1899 and 1909–1914) read every 10 rows
-  from row 30 to row 300 of each stretch, 28 looks.
+  from row 30 to row 300 of each stretch, 28 looks. Here z is
+  (n − S) ÷ √(n + S), its ± from window and sidebands together: the deck's z,
+  with its ± from the sidebands alone, is too large at the first looks of a
+  stretch, where the sidebands hold about 2 rows (figures/src/data2027/
+  p11_moment.py; with it, 29 and 4 below would be the counts).
 
     ---
     class: demo
@@ -10,9 +14,9 @@
     ---
     <EmptyStretches src="p11_moment" class="fig-fill" />
 
-  Click 0: stretch 1 (rows 1–300). Click 1: stretch 33 (rows 9601–9900), the
-  first of the file whose z reaches 3 and falls back: 3.5 at row 100, 1.1 at
-  row 300. Click 2: all 305, those that reach 3 at some look in --warn.
+  Click 0: stretch 1 (rows 1–300). Click 1: stretch 92 (rows 27 301–27 600),
+  the first of the file whose z reaches 3 and falls back: 3.5 at row 70, 1.1
+  at row 300. Click 2: all 305, those that reach 2 at some look in --warn.
   Click 3: the same 305 stretches read in the D⁰ window (1841–1889 MeV/c²)
   added in the accent (the axis then reads "z": both windows are drawn). The
   state is Slidev's click; the buttons move it. The lines z = 2 and z = 3
@@ -20,10 +24,12 @@
   stand at the top of the column and the buttons at its foot, as in
   SignalGrows.
 
-  Numbers (figures/src/data2027/p11_moment.py, `check.stretches`):
-    no D⁰: z ≥ 2 at some look 80 of 305, z ≥ 3 at some look 29, z ≥ 3 at
-      row 300 4 (as on the slide of the 305 windows), z ≥ 2 at row 300 12
-    D⁰ window: z ≥ 3 at some look 289, at row 300 273; z ≥ 5 at row 300 113
+  Numbers (figures/src/data2027/p11_moment.py, `check.stretches`,
+  `check.one_look_expected`, `check.toys`):
+    no D⁰: z ≥ 2 at some look 34 of 305, at row 300 6; one look expects 6.9
+      (Gaussian). z ≥ 3 at some look 3, at row 300 0; one look expects 0.4.
+      2000 files of random rows with no signal: 34.3 and 6.8, 2.1 and 0.37.
+    D⁰ window: z ≥ 3 at row 300 251 of 305
 -->
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -46,7 +52,7 @@ const data = useData(() => props.src)
 const ready = computed(() => !!data.value?.stretches)
 const { $clicks, $nav, $page, $renderContext } = useSlideContext()
 const LAST = 3
-const PICK = 33          // the first stretch whose z reaches 3 and ends below 2
+const PICK = 92          // the first stretch whose z reaches 3 and ends below 2
 const step = computed(() => Math.max(0, Math.min(LAST, $clicks?.value ?? 0)))
 
 const S = computed(() => data.value.stretches)
@@ -106,7 +112,7 @@ const many = computed(() => {
   if (step.value < 2) return { quiet: [], loud: [], d0: [] }
   const quiet = []
   const loud = []
-  for (const t of S.value.empty) (maxOf(t) >= 3 ? loud : quiet).push(pathOf(t))
+  for (const t of S.value.empty) (maxOf(t) >= 2 ? loud : quiet).push(pathOf(t))
   return { quiet, loud, d0: step.value === 3 ? S.value.d0.map((t) => pathOf(t)) : [] }
 })
 const single = computed(() => (step.value < 2 ? pathOf(oneTrace.value, shownLooks.value) : ''))
@@ -133,17 +139,21 @@ const lines = computed(() => {
     ]
   }
   const E = S.value.empty
+  const X = data.value.check.one_look_expected
+  const ex = (v) => `${fmt(v, { digits: 1 })} of ${fmt(N.value)}`
   const out = [
     { head: `${fmt(N.value)} stretches, no D^0` },
-    { label: '*z* ≥ 2 at some look', value: of(reached(E, 2)) },
-    { label: '*z* ≥ 3 at some look', value: of(reached(E, 3)), tone: 'warn', big: true },
+    { label: '*z* ≥ 2 at some look', value: of(reached(E, 2)), tone: 'warn', big: true },
+    { label: '*z* ≥ 2 at row 300', value: of(ended(E, 2)) },
+    { label: 'one look, expected', value: ex(X.z2), dim: true },
+    { label: '*z* ≥ 3 at some look', value: of(reached(E, 3)), gap: true },
     { label: '*z* ≥ 3 at row 300', value: of(ended(E, 3)) },
+    { label: 'one look, expected', value: ex(X.z3), dim: true },
   ]
   if (step.value === 3) {
     const D = S.value.d0
     out.push({ head: 'the same stretches, D^0 window', accent: true })
     out.push({ label: '*z* ≥ 3 at row 300', value: of(ended(D, 3)), tone: 'accent', big: true })
-    out.push({ label: '*z* ≥ 5 at row 300', value: of(ended(D, 5)) })
   }
   return out
 })
@@ -183,9 +193,9 @@ const label = computed(() => (ready.value ? `z of the window with no D0 read eve
       <div class="est-readout">
         <template v-for="(l, i) in lines" :key="i">
           <div v-if="l.head" class="est-head" :class="{ 'est-head-accent': l.accent }"><DemoSym :text="l.head" /></div>
-          <div v-else class="est-line" :class="{ 'est-big': l.big }">
+          <div v-else class="est-line" :class="{ 'est-big': l.big, 'est-gap': l.gap }">
             <span class="est-label"><DemoSym :text="l.label" /></span>
-            <span class="est-value" :class="l.tone ? `demo-tone-${l.tone}` : null">{{ l.value }}</span>
+            <span class="est-value" :class="[l.tone ? `demo-tone-${l.tone}` : null, { 'est-dim': l.dim }]">{{ l.value }}</span>
           </div>
         </template>
       </div>
@@ -210,4 +220,6 @@ const label = computed(() => (ready.value ? `z of the window with no D0 read eve
 .est-label :deep(.dm-i) { color: var(--fg); }
 .est-value { font-size: 1.2rem; color: var(--fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .est-big .est-value { font-size: 1.7rem; }
+.est-gap { margin-top: 0.5rem; }
+.est-value.est-dim { color: var(--dim); }
 </style>

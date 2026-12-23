@@ -419,6 +419,7 @@ clicks: 11
 **Do:** press → for each stop. 20 rows: 12 seen, 9.6 ± 3.4 expected, z = 0.5. 50: 34 against 15.6 ± 4.3, z = 3.1. 70: 2.2. 100: 57 against 40.8 ± 7.0, 1.7. Then 200, 500, 1500: 3.7, 6.3, 10.0; 5000, 20 000: 19.8, 38.8. All: 55 112 against 33 376.8 ± 200.1, z = 80, and the dashed curve. The dashed level under the peak is the background expected from the sidebands. Then "window with no D⁰": all rows arrive again; z stays between −1.6 and +1.3 and ends at 1.1.
 **Ask:** at 50 rows, z = 3.1: would you have announced a peak?
 **Say:** by 100 rows it is back at 1.7: a doubt, not a peak. From 200 rows on it only climbs, as the root of the rows: 10.0 × √(91 583 ÷ 1500) = 78, against 80. Without a D⁰, 91 583 rows leave z where it started.
+**If asked:** at 50 rows the sidebands hold 13 rows, a low count: the deck's z takes its ± from them alone and gives 3.1. With the ± from window and sidebands together it is 2.45 (the exact binomial chance, as a z: 2.34), so about 0.7 of the 3.14 is the formula; at 100 rows 1.71 against 1.55. The doubt stays a doubt.
 **If asked:** of the file's 915 blocks of 100 rows, two in three give z between 1.4 and 4.1, median 2.7; 353 reach 3, 58 reach 5.
 (~3.5 min)
 -->
@@ -431,13 +432,15 @@ clicks: 3
 
 # A Window with No D⁰, Read Every 10 **Rows**
 
-<div class="note-text">305 stretches of 300 rows · window 1899–1909 MeV/c² · z read at rows 30, 40, … 300.</div>
+<div class="note-text">305 stretches of 300 rows · window 1899–1909 MeV/c² · <em>z</em> = (window − sidebands) ÷ √(window + sidebands), read every 10 rows.</div>
 
 <EmptyStretches src="p11_moment" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state: stretch 1, rows 1–300, z ends at −0.7. → stretch 33: z climbs to 3.5 at row 100, ends at 1.1. → all 305: 80 reach 2 and 29 reach 3 at some look, drawn in orange; at row 300, 4 are at 3 or more. → "D⁰ window": the same stretches, 273 of 305 at 3 or more at row 300.
-**Say:** watched after every 10 rows, one empty window in ten looks at some moment like the start of a peak. Read once, at a number of rows fixed in advance, 4 in 305 do. A real signal keeps climbing; a fluctuation falls back.
+**Do:** opening state: stretch 1, rows 1–300, z ends at −0.8. → stretch 92: z climbs to 3.5 at row 70, ends at 1.1. → all 305: 34 reach 2 at some look, drawn in orange; at row 300, 6 are at 2 or more, where one look expects 6.9. At 3: 3 at some look, 0 at row 300, where one look expects 0.4. → "D⁰ window": the same stretches, 251 of 305 at 3 or more at row 300.
+**Say:** watched after every 10 rows, one empty window in nine reaches 2 at some moment: five times as many as when it is read once, at a number of rows fixed in advance. A real signal keeps climbing; a fluctuation falls back.
+**Say:** this slide takes the ± of z from window and sidebands together. The deck's z takes it from the sidebands alone, and at row 30 they hold about 2 rows: a low count there makes z too large. With it, 29 of 305 reach 3 at some look and 4 end there.
+**If asked:** 2000 files of rows drawn at random, with no signal: this z gives 34.3 at some look and 6.8 at row 300 for z ≥ 2, 2.1 and 0.37 for z ≥ 3; the deck's z gives 27.2 and 2.5 for z ≥ 3. With all 91 583 rows the two agree: 1.15 and 1.14.
 (~2.5 min)
 -->
 
@@ -453,8 +456,8 @@ class: fill
 <div class="note-text mt-sm">Window 1899–1909 MeV/c², its sidebands 1894–1899 and 1909–1914. Gaussian of width 1: 0.4 of 305 above 3.</div>
 
 <!--
-**Say:** the same 305 stretches, read once, at row 300. A z that is a distance in uncertainties must scatter by 1. Divided by √N_bkg alone it scatters by 1.41, and 10 empty windows stand above 3. With the ± of N_bkg in the squares it scatters by 1.00, and 4 do.
-**If asked:** 12 blocks above 2, where the Gaussian gives 6.9. A count near 22 has a longer upper tail than the Gaussian: from the counts' own distribution about 2.5 of 305 are expected above 3. The sidebands are as wide as the window here, so the ± of N_bkg squared is N_bkg itself and the root is √(2 × N_bkg).
+**Say:** the same 305 stretches, read once, at row 300, with the deck's z. A z that is a distance in uncertainties must scatter by 1. Divided by √N_bkg alone it scatters by 1.41, and 10 empty windows stand above 3. With the ± of N_bkg in the squares it scatters by 1.00, and 4 do.
+**If asked:** 12 blocks above 2, where the Gaussian gives 6.9. A count near 22 has a longer upper tail than the Gaussian: from the counts' own distribution about 2.5 of 305 are expected above 3. The sidebands are as wide as the window here, so the ± of N_bkg squared is N_bkg itself and the root is √(2 × N_bkg). The form of the slide before, (window − sidebands) ÷ √(window + sidebands), puts 0 of 305 above 3 and 6 above 2.
 (~1 min)
 -->
 
