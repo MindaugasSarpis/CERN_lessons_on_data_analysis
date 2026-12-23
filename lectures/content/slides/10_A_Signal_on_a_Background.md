@@ -416,7 +416,7 @@ clicks: 11
 <SignalGrows src="p11_moment" class="fig-fill mt-sm" />
 
 <!--
-**Do:** press → for each stop. 20 rows: 12 seen, 9.6 ± 3.4 expected, z = 0.5. 50: 34 against 15.6 ± 4.3, z = 3.1. 70: 2.2. 100: 57 against 40.8 ± 7.0, 1.7. Then 200, 500, 1500: 3.7, 6.3, 10.0; 5000, 20 000: 19.8, 38.8. All: 55 112 against 33 376.8 ± 200.1, z = 80, and the dashed curve. Then "window with no D⁰": all rows arrive again; z stays between −1.6 and +1.3 and ends at 1.2.
+**Do:** press → for each stop. 20 rows: 12 seen, 9.6 ± 3.4 expected, z = 0.5. 50: 34 against 15.6 ± 4.3, z = 3.1. 70: 2.2. 100: 57 against 40.8 ± 7.0, 1.7. Then 200, 500, 1500: 3.7, 6.3, 10.0; 5000, 20 000: 19.8, 38.8. All: 55 112 against 33 376.8 ± 200.1, z = 80, and the dashed curve. The dashed level under the peak is the background expected from the sidebands. Then "window with no D⁰": all rows arrive again; z stays between −1.6 and +1.3 and ends at 1.1.
 **Ask:** at 50 rows, z = 3.1: would you have announced a peak?
 **Say:** by 100 rows it is back at 1.7: a doubt, not a peak. From 200 rows on it only climbs, as the root of the rows: 10.0 × √(91 583 ÷ 1500) = 78, against 80. Without a D⁰, 91 583 rows leave z where it started.
 **If asked:** of the file's 915 blocks of 100 rows, two in three give z between 1.4 and 4.1, median 2.7; 353 reach 3, 58 reach 5.

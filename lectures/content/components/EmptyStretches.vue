@@ -14,7 +14,11 @@
   first of the file whose z reaches 3 and falls back: 3.5 at row 100, 1.1 at
   row 300. Click 2: all 305, those that reach 3 at some look in --warn.
   Click 3: the same 305 stretches read in the D⁰ window (1841–1889 MeV/c²)
-  added in the accent. The state is Slidev's click; the buttons move it.
+  added in the accent (the axis then reads "z": both windows are drawn). The
+  state is Slidev's click; the buttons move it. The lines z = 2 and z = 3
+  are named at the right of the frame, clear of the 305 traces; the numbers
+  stand at the top of the column and the buttons at its foot, as in
+  SignalGrows.
 
   Numbers (figures/src/data2027/p11_moment.py, `check.stretches`):
     no D⁰: z ≥ 2 at some look 80 of 305, z ≥ 3 at some look 29, z ≥ 3 at
@@ -83,8 +87,8 @@ const oneTrace = computed(() => S.value.empty[one.value - 1])
 const box = usePlotBox()
 const ax = useAxis(() => ({
   x: { min: 0, max: 300, step: 50, minor: 5, label: 'rows read in the stretch' },
-  y: { min: -4, max: 10, step: 2, minor: 2, label: '*z*, window with no D^0' },
-  margin: { l: 66, b: 44 },
+  y: { min: -4, max: 10, step: 2, minor: 2, label: step.value === 3 ? '*z*' : '*z*, window with no D^0' },
+  margin: { l: 66, b: 44, r: 50 },
 }), box)
 function pathOf(t, upto = t.length) {
   const A = ax.value
@@ -165,9 +169,9 @@ const label = computed(() => (ready.value ? `z of the window with no D0 read eve
             <path v-for="(d, i) in many.d0" :key="'d' + i" class="est-d0" :d="d" />
             <path v-for="(d, i) in many.loud" :key="'l' + i" class="est-loud" :d="d" />
             <path v-if="single" class="dm-line" :d="single" />
-            <circle v-if="singleHead" class="dm-dot" :cx="singleHead.x" :cy="singleHead.y" r="4.5" />
           </g>
-          <text v-for="r in refLines" :key="'t' + r.z" class="dm-text-dim dm-halo" :x="ax.box.r - 8" :y="r.y - 5" text-anchor="end">z = {{ r.z }}</text>
+          <circle v-if="singleHead" class="dm-dot" :cx="singleHead.x" :cy="singleHead.y" r="5" />
+          <text v-for="r in refLines" :key="'t' + r.z" class="dm-text-dim" :x="ax.box.r + 9" :y="r.y + 4.5">z = {{ r.z }}</text>
         </template>
         <DemoAxes :axis="ax" :clip="id" />
       </DemoPlot>
@@ -193,8 +197,13 @@ const label = computed(() => (ready.value ? `z of the window with no D0 read eve
 .est-quiet { fill: none; stroke: var(--dim); stroke-width: 1; opacity: 0.32; }
 .est-loud { fill: none; stroke: var(--warn); stroke-width: 1.4; opacity: 0.85; }
 .est-d0 { fill: none; stroke: var(--demo-c1); stroke-width: 1; opacity: 0.3; }
-.est-readout { display: flex; flex-direction: column; gap: 0.35rem; padding-top: 0.5rem; border-top: 1px solid var(--hair-strong); }
-.est-head { color: var(--fg-2); font-size: 0.95rem; margin-top: 0.35rem; white-space: nowrap; }
+/* The column: the numbers first; the buttons at its foot. */
+.est :deep(.demo-side) { justify-content: space-between; }
+.est :deep(.demo-readouts) { order: 1; flex: 0 1 auto; }
+.est :deep(.demo-controls) { order: 2; }
+.est-readout { display: flex; flex-direction: column; gap: 0.35rem; }
+.est-head { color: var(--fg-2); font-size: 0.95rem; white-space: nowrap; }
+.est-head + .est-line ~ .est-head { margin-top: 0.5rem; padding-top: 0.55rem; border-top: 1px solid var(--hair); }
 .est-head-accent { color: var(--demo-c1); }
 .est-line { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
 .est-label { color: var(--dim); font-size: 0.95rem; white-space: nowrap; }

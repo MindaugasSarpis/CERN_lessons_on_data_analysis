@@ -225,7 +225,8 @@ def _candidate():
     fig, ax = style.diagram(W, H)
     others = (76, 104, 128, 152, 171, 189, 207, 229, 256, 284)     # degrees, the other tracks
     row = H / 2
-    x0 = max(290, 0.42 * W)                  # the collision; the names on its left
+    x_name = 18                              # the names start under the slide's title
+    x0 = max(340, 0.5 * W)                   # the collision; the names on its left
     reach = W - 40 - x0                      # room for the tracks on its right
 
     def collision(x, y, lengths):
@@ -248,14 +249,14 @@ def _candidate():
     # signal: the D⁰ flies from the collision to where it decays
     y0 = 0.60 * row
     collision(x0, y0, (46, 52, 58, 70, 96, 84, 66, 60, 44, 40))
-    style.dtext(ax, 2, y0 - 8, "signal", size=17, color=SIG, kind="bold")
-    style.dtext(ax, 2, y0 + 15, "the pair comes from a D⁰", size=14, color=style.FG2)
+    style.dtext(ax, x_name, y0 - 8, "signal", size=17, color=SIG, kind="bold")
+    style.dtext(ax, x_name, y0 + 15, "the pair comes from a D⁰", size=14, color=style.FG2)
     decay = (x0 + 0.25 * reach, y0 - 15)
     ax.plot([x0, decay[0]], [y0, decay[1]], color=SIG, lw=2.0 * style.PX_PT, ls=(0, (3, 3)),
             zorder=5)
     ax.plot(*decay, "o", ms=6 * style.PX_PT, mfc=style.BG, mec=SIG, mew=1.6 * style.PX_PT,
             zorder=7)
-    style.dtext(ax, x0 + 18, y0 - 24, "D⁰, a few mm", size=13, color=SIG)
+    style.dtext(ax, x0 + 16, y0 - 36, "D⁰, a few mm", size=13, color=SIG)
     length = 0.75 * reach
     ang_k = min(15.0, math.degrees(math.atan((y0 - 15 - 16) / length)))  # stays on the canvas
     k = track(decay, ang_k, length / math.cos(math.radians(ang_k)), SIG)
@@ -266,8 +267,11 @@ def _candidate():
     # background: two tracks of the collision itself
     y1 = row + 0.55 * row
     collision(x0, y1, (40, 44, 60, 84, 74, 96, 70, 58, 46, 40))
-    style.dtext(ax, 2, y1 - 8, "background", size=17, color=BKG, kind="bold")
-    style.dtext(ax, 2, y1 + 15, "two tracks of the collision itself", size=14, color=style.FG2)
+    style.dtext(ax, x_name, y1 - 8, "background", size=17, color=BKG, kind="bold")
+    t = style.dtext(ax, x_name, y1 + 15, "two tracks of the collision itself", size=14,
+                    color=style.FG2)
+    end = t.get_window_extent(fig.canvas.get_renderer()).x1 / fig.dpi / style.PX
+    assert end <= x0 - 66, "candidate: the name runs into the collision's tracks"
     k = track((x0, y1), 9, reach / math.cos(math.radians(9)), BKG)
     p = track((x0, y1), -8, reach / math.cos(math.radians(8)), BKG)
     assert k[1] - low >= 36, "candidate: the two pairs run into each other"
@@ -372,7 +376,7 @@ def _regions():
     e2 = np.arange(1808, 1920.001, 2)
     h2, _ = np.histogram(m, e2)
     fig, ax = plt.subplots(figsize=ex.WIDE)
-    top = 5600
+    top = 6400                               # three lines of names clear the peak's top
     ex.count_points(ax, 0.5 * (e2[:-1] + e2[1:]), h2, ms=3.6)
     _bands(ax, (0, 0), names=False)
     for span, text, colour, y in ((d.WINDOW, "signal window", SIG, 0.965 * top),
