@@ -966,3 +966,54 @@
   flex: 1 1 0;
   min-height: 0;
 }
+
+/* ============================================
+   STAGE — whole-slide figures and larger type, one deck at a time
+   A deck with `"stage": true` in decks.json gets the class `stage` on <html>
+   (scripts/gen-entries.mjs → global-top.vue); every rule here starts with
+   `.stage`, so no other deck changes. Same type scale, one step larger
+   (owner, 22 Dec 2026: "I want the course to be really impressive"; whole-
+   slide figures, larger type, one idea a slide; tried on Lecture 10 first):
+     card body (--card-text)    16 → 22 px   (its compact table 0.94: 20.7 px)
+     caption (.note-text)       ~16 → 19 px
+     a table on the slide       ~18 → 20 px
+     formulas (FormulaSteps)    1.6 → 1.9 em of the slide's text
+     demos                      the whole demo drawn 1.15 × (demo.css)
+     the data card (DataCard)   16 → 19 px: a reference form of fixed rows
+   Scripted figures lose their frame and take the slide's width; they are
+   drawn for their box at 120 px per inch instead of 90 (scripts/
+   measure-figures.mjs), so the same point sizes come out a third larger.
+   ============================================ */
+.stage {
+  --card-text: 1.375rem;
+}
+.stage .slidev-layout .note-text {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+.stage .slidev-layout .card .note-text { font-size: var(--card-text); }
+.stage .slidev-layout table:not(.table-compact table) { font-size: 1.25rem; }
+.stage .slidev-layout .fs { font-size: 1.9em; }
+.stage .slidev-layout .data-card { --card-text: 1.1875rem; }
+
+/* A figure beside its table: the table's column is wider, so the larger
+   type keeps its numbers on one line (the figure is drawn for its box). */
+.stage .grid-side:has(> img.fig:first-child),
+.stage .grid-side:has(> div:first-child > img.fig:first-child) {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+/* A scripted figure: no frame, the full width of the slide less a small
+   margin (the title's indent stays the text's; the plot's axis labels may
+   reach into the padding). */
+.stage .slidev-layout .fig:not(.fig-light) {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+.stage .slidev-layout.fill > img.fig.fig-fill:not(.fig-light) {
+  width: calc(100% + 3rem);
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+}

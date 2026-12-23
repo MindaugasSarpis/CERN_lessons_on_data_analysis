@@ -30,6 +30,12 @@
  * no slide's own frontmatter uses them (a headmatter key also lands on every
  * slide of the first src). The cover's `aims:` stay in the cover's own
  * frontmatter; an aim outside the course's four is a warning.
+ *
+ * A deck with `"stage": true` in decks.json gets `stage: true` in its
+ * headmatter: global-top.vue then adds the class `stage` to <html>, and the
+ * theme's `.stage` rules (whole-slide figures, larger type) apply to that deck
+ * only. Like `courseWeek`, the key also lands in every slide's frontmatter of
+ * the first src, where no layout, component or Slidev option reads it.
  */
 import { existsSync } from 'node:fs';
 import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
@@ -112,13 +118,18 @@ function edition2027Config(deck) {
   return [`courseTerm: ${JSON.stringify(term ?? '')}`, `courseWeek: ${week}`];
 }
 
+// The stage mode (see the header): off unless the deck asks for it.
+function stageConfig(deck) {
+  return deck.stage === true ? ['stage: true'] : [];
+}
+
 function entryContent(deck, minutes) {
   const [first, ...rest] = deck.srcs;
   const glossary = glossaries.get(deck.slug);
   const more = [...rest.map((s) => `./slides/${s}`), ...(glossary ? [`./${glossary}`] : [])]
     .map((p) => `\n---\nsrc: ${p}\n---\n`)
     .join('');
-  return `${headmatter(deck.title, first, minutes, edition2027Config(deck))}\n${more}`;
+  return `${headmatter(deck.title, first, minutes, [...edition2027Config(deck), ...stageConfig(deck)])}\n${more}`;
 }
 
 // Clean out stale generated entries (only deck.*.md — never the hand-authored ones).

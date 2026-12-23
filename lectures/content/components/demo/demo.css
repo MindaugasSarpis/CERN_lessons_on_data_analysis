@@ -269,3 +269,12 @@
 @media (prefers-reduced-motion: reduce) {
   .demo-btn { transition: none; }
 }
+
+/* ---- stage decks ----
+   A deck with `"stage": true` (theme/styles/custom-slides.css, STAGE) draws
+   the whole demo 1.15 × larger: plot text, tick labels, controls and readouts
+   keep their proportions to each other and to the plot's margins (useAxis.js
+   sets those in px), so it is one scale, as a static figure drawn for a
+   larger box. Pointer positions go through getScreenCTM (DemoPlot.vue), which
+   includes the zoom. */
+.stage .slidev-layout .demo-frame { zoom: 1.15; }
