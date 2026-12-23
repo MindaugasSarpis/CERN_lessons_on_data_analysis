@@ -100,8 +100,11 @@ async function collect(site) {
 }
 
 /** The failures of the 2026 addresses in a built folder (dir) or on a site (url). */
-export async function checkAddresses({ dir, url, withSha = false, skip = [] }) {
-  const list = JSON.parse(await readFile(LIST, 'utf8')).addresses.filter((e) => !skip.includes(e.kind));
+export async function checkAddresses({ dir, url, withSha = false, skip = [], moved = {} }) {
+  // moved: { '/': '/2026/' } after the switch of the front page: the page of that address
+  // is checked at its new address (same title), its old address by the caller
+  const list = JSON.parse(await readFile(LIST, 'utf8')).addresses.filter((e) => !skip.includes(e.kind))
+    .map((e) => (moved[e.path] ? { ...e, path: moved[e.path], sha256: null } : e));
   const fails = [];
   const one = async (e) => {
     let buf;
@@ -124,7 +127,7 @@ export async function checkAddresses({ dir, url, withSha = false, skip = [] }) {
         if (lost.length) fails.push(`anchors   ${e.path}: lost #${lost.slice(0, 5).join(' #')}${lost.length > 5 ? ` (+${lost.length - 5})` : ''}`);
       }
     }
-    if (withSha && e.kind !== 'ff2026' && sha(buf) !== e.sha256) fails.push(`bytes     ${e.path}`);
+    if (withSha && e.kind !== 'ff2026' && e.sha256 && sha(buf) !== e.sha256) fails.push(`bytes     ${e.path}`);
   };
   for (let i = 0; i < list.length; i += 16) await Promise.all(list.slice(i, i + 16).map(one));
   return { fails: fails.sort(), count: list.length };

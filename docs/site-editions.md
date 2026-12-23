@@ -6,14 +6,36 @@ Plan: `docs/superpowers/specs/2026-12-22-course-2027-site-switch-plan.md`, steps
 
 | Address | What | Made from |
 |--|--|--|
-| `/`, `/01-orientation/` … `/09-…/`, `/all/…`, `/workbook/…`, `/ataskaita/`, `/404.html`, `/assets/` | autumn 2026, as deployed from 81fee1b | the archive `edition-2026.tar.gz` |
+| `/` | the 2027 list (since the switch of 23 Dec 2026) | a copy of `/2027/index.html` |
+| `/2026/` | the 2026 front page, with the line naming the present course | the archive's `index.html` |
+| `/01-orientation/` … `/09-…/`, `/all/…`, `/workbook/…`, `/ataskaita/`, `/404.html`, `/assets/` | autumn 2026, as deployed from 81fee1b; `/all/` and the workbook pages with the line naming the present course | the archive `edition-2026.tar.gz` |
 | `/ff2026/…` | the student projects of 2026 | `scripts/build-ff2026.py`, their pinned commit, on every deploy |
 | `/2027/` | the 2027 list: every lecture open | this tree, `build-all.mjs --edition 2027` |
 | `/2027/<slug>/` | the 14 decks of 2027, none a draft | the same |
 | `/2027/workbook/…` | the 2027 workbook | `lectures/workbook/` |
 
-The front page `/` stays the 2026 page until the owner's day of step 5 (the switch).
-Nothing on the 2026 pages links to 2027 yet.
+## The switch of the front page (step 5)
+
+Owner, 23 December 2026: switch now, and a line on the 2026 pages naming the present
+course. The field `front` of `lectures/content/decks.json` names the edition of `/`
+(`2027`; `2026` or no field: no switch). `scripts/edition-switch.mjs` makes, at deploy
+time and from the archive's own files:
+
+- `/` = `/2027/index.html`, its assets read from `/2027/assets/`;
+- `/2026/` = the archive's front page, its assets read from `/assets/`;
+- under the first line of `/2026/` and `/all/`: "The autumn 2026 edition. The present
+  course: autumn 2027 →", linked to `/`; on top of each 2026 workbook page the same as an info box
+  of mkdocs-material;
+- `/2027/` and `/` name the 2026 edition: "The autumn 2026 edition, its lectures and
+  workbook: /2026/" (`build-all.mjs --previous`).
+
+The archive is not changed: `archive-2026.mjs verify` checks each of these files against
+the bytes `edition-switch.mjs` makes of the archive's, and every other file against the
+archive's own. The address check (`addresses-2026.json`) checks the old front page at
+`/2026/`; `check-site.mjs` checks that `/` is the 2027 list and links `/2026/`, and that
+every link of `/`, `/2026/`, `/2027/` and `/all/` into the site answers. The 2026 decks
+are as built: their ☰ "Course home" leads to `/`, the 2027 list, which links `/2026/`.
+Back: `front: 2026`, deploy.
 
 ## The build
 

@@ -21,7 +21,9 @@
  *   node scripts/archive-2026.mjs verify <site-dir> <archive-dir> [--own 2027,ff2026]
  *       every file of the archive stands in the built site with the same bytes, and no
  *       file of the site outside the archive lies outside the folders --own names
- *       (default 2027 and ff2026). Exit 1 on the first difference, listing them all.
+ *       (default 2027 and ff2026). After the switch of the front page (decks.json `front`,
+ *       edition-switch.mjs) the files it changes must have the bytes it gives them.
+ *       Exit 1 on the first difference, listing them all.
  */
 import { readFile, writeFile, readdir, stat } from 'node:fs/promises';
 import { existsSync, mkdirSync, createReadStream } from 'node:fs';
@@ -29,6 +31,7 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { expected2026, added2026, SWITCHED, FRONT } from './edition-switch.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SUMFILE = join(ROOT, 'scripts', 'archive-2026.sha256');
@@ -95,7 +98,7 @@ async function fetchArchive(dest, file) {
 
 async function verify(site, archive, own) {
   const fails = [];
-  let n = 0;
+  let n = 0, switched = 0;
   const inArchive = new Set();
   for await (const f of walk(archive)) {
     const rel = relative(archive, f);
@@ -103,13 +106,28 @@ async function verify(site, archive, own) {
     n++;
     const g = join(site, rel);
     if (!existsSync(g)) { fails.push(`missing  /${rel}`); continue; }
+    if (rel.endsWith('.html')) {
+      // an HTML page: the bytes of the archive, or what the switch of the front page makes of them
+      const orig = await readFile(f);
+      const want = expected2026(rel, orig, site);
+      if (want !== orig) switched++;
+      if (!want.equals(await readFile(g))) fails.push(`changed  /${rel}${want !== orig ? ' (not as the switch makes it)' : ''}`);
+      continue;
+    }
     const [a, b] = await Promise.all([stat(f), stat(g)]);
     if (a.size !== b.size || await fileSha(f) !== await fileSha(g)) fails.push(`changed  /${rel}`);
+  }
+  // the files the switch adds (the 2026 front page at /2026/), byte for byte
+  const added = added2026(archive);
+  for (const [rel, want] of Object.entries(added)) {
+    const g = join(site, rel);
+    if (!existsSync(g)) fails.push(`missing  /${rel}`);
+    else if (!want.equals(await readFile(g))) fails.push(`changed  /${rel} (not the 2026 front page as the switch makes it)`);
   }
   let extra = 0;
   for await (const f of walk(site)) {
     const rel = relative(site, f);
-    if (inArchive.has(rel)) continue;
+    if (inArchive.has(rel) || rel in added) continue;
     extra++;
     if (!own.includes(rel.split('/')[0])) fails.push(`outside  /${rel} (not in the archive, not under ${own.map((o) => `/${o}/`).join(' or ')})`);
   }
@@ -117,7 +135,7 @@ async function verify(site, archive, own) {
     console.error(`✗ ${fails.length} differences from the 2026 archive:\n  ${fails.slice(0, 200).join('\n  ')}${fails.length > 200 ? `\n  … ${fails.length - 200} more` : ''}`);
     process.exit(1);
   }
-  console.log(`✓ all ${n} files of the 2026 archive stand unchanged in ${site}; the ${extra} other files are under ${own.map((o) => `/${o}/`).join(', ')}`);
+  console.log(`✓ all ${n} files of the 2026 archive stand in ${site}: ${n - switched} unchanged${SWITCHED ? `, ${switched} as the switch of the front page to ${FRONT} makes them (/, /all/, the workbook's line), and /2026/ the 2026 front page` : ''}; the ${extra} other files are under ${own.map((o) => `/${o}/`).join(', ')}`);
 }
 
 const [cmd, a, b] = argv.filter((x, i) => !x.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--')));

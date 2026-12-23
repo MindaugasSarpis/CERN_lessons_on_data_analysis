@@ -127,7 +127,8 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
         ${titleHtml}
       </h1>
       <p class="sub">${manifest.decks.length} lectures in ${[...byBlock.values()].filter((d) => d.length).length} blocks.</p>${opts.edition ? `
-      <p class="sub">The autumn ${esc(opts.edition)} edition: every lecture is open now and is still being improved.</p>` : ''}
+      <p class="sub">The autumn ${esc(opts.edition)} edition: every lecture is open now and is still being improved.</p>` : ''}${opts.edition && opts.previous ? `
+      <p class="sub">The autumn ${Number(opts.edition) - 1} edition, its lectures and workbook: <a href="${esc(opts.previous)}">${esc(opts.previous.replace(/^.*?([^/]+\/)$/, '/$1'))}</a>.</p>` : ''}
       <div class="scroll-hint" aria-hidden="true"><span class="shline"></span><span class="shlabel">Scroll</span></div>
     </header>
     ${blockSections}

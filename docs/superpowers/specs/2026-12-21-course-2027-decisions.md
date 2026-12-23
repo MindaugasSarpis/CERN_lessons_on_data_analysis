@@ -249,3 +249,16 @@ change. Newest at the bottom.
 - **Installs on macOS** (22 December 2026): Git comes with Apple's developer tools, by
   `git --version` in Seminar 3; Miniforge by its own installer in Seminar 4; Homebrew is
   optional. No install is left for home.
+- **The owner's three answers on the site** (23 December 2026, "Yes, yes, binary", to the
+  three open points of the publishing report):
+  1. **The front page switches to 2027 now** (plan `2026-12-22-course-2027-site-switch-plan.md`,
+     step 5). `front: 2027` in `decks.json`: `/` is the 2027 list, the 2026 front page
+     stands at `/2026/`; every other 2026 address keeps its content. Undone by setting
+     `front` back to 2026 and deploying again.
+  2. **The 2026 pages name the present course**: one line under the first line of the 2026
+     front page (`/2026/`) and of `/all/`, and an info box on top of each 2026 workbook
+     page: "The autumn 2026 edition. The present course: autumn 2027", linked to the
+     site's front page (the workbook's box also writes the address). The 2026 decks are left as built: their ☰ "Course home" leads to `/`, which
+     now is the 2027 list, and that list links `/2026/`.
+  3. **The trial for "really impressive" is Lecture 2, Inside a Computer** (the binary
+     lecture), in place of the proposed Lecture 11; Home runs it as its own work.

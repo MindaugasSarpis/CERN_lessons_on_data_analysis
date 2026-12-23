@@ -14,6 +14,7 @@
  *     --base <prefix> URL prefix; per-deck base is `<prefix>/<slug>/`
  *                     (default '' → '/<slug>/'; Pages uses '/<repo>')
  *     --only a,b      build only these slugs (landing still lists all)
+ *     --previous <url>  with --edition: the list names the edition before it, at <url>
  *     --edition 2027  only the decks with that `edition` in decks.json, drafts or not,
  *                     with a front page and a ☰ menu of these decks (scripts/preview.mjs)
  *     --include-drafts also build decks marked `draft: true` in decks.json
@@ -83,7 +84,7 @@ await mkdir(OUT, { recursive: true });
 // shows a bare directory listing. Skipped in flat-base/QA mode.
 if (!FLAT) await buildLanding(OUT, PREFIX);
 if (EDITION && !FLAT) {
-  await genLanding(manifest, OUT, PREFIX, { edition: EDITION });
+  await genLanding(manifest, OUT, PREFIX, { edition: EDITION, previous: opt('--previous', '') });
   await rm(join(OUT, '404.html'), { force: true }); // the public site's redirects
 }
 
