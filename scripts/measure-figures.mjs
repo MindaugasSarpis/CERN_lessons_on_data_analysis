@@ -13,6 +13,10 @@
 // padding, and turned into inches at PX_PER_IN: at that scale a 10 pt tick
 // label reads about as large as a caption. A small box (a card of a three-
 // figure grid) is drawn larger in inches, so its text takes less of it.
+// A deck with `"stage": true` in decks.json (whole-slide figures, larger
+// type: theme/styles/custom-slides.css, STAGE) is measured at PX_PER_IN_STAGE
+// instead: its boxes come out fewer inches wide, so the same point sizes read
+// a third larger on the slide. Other decks keep 90.
 // Only SVGs of public/figures/viz_* are measured; other images keep theirs.
 // A built deck names them /figures/viz_x.svg?v=<content hash>
 // (lectures/content/vite.config.mts): the query is not part of the name.
@@ -30,6 +34,10 @@ const OUT = join(ROOT, 'figures', 'src', 'sizes.json');
 const PX_PER_IN = 90;
 const PX_PER_IN_SMALL = 75;   // boxes narrower than SMALL_W
 const SMALL_W = 420;
+const PX_PER_IN_STAGE = 120;
+const PX_PER_IN_STAGE_SMALL = 100;
+const STAGE = new Set(JSON.parse(await readFile(join(ROOT, 'lectures', 'content', 'decks.json'), 'utf8'))
+  .decks.filter((d) => d.stage === true).map((d) => d.slug));
 // Figures whose 3D axes are placed by hand for their own canvas (figures/src/
 // beyond.py, advanced.py): resized, they crop their axis labels. They keep their figsize
 // and sit centred in their box.
@@ -94,7 +102,9 @@ for (const slug of only) {
     for (const b of boxes) {
       const name = basename(b.src.split(/[?#]/)[0], '.svg'); // a build adds ?v=<content hash>
       if (KEEP_OWN_SIZE.has(name)) { delete sizes[name]; continue; }
-      const ppi = b.w < SMALL_W ? PX_PER_IN_SMALL : PX_PER_IN;
+      const ppi = STAGE.has(slug)
+        ? (b.w < SMALL_W ? PX_PER_IN_STAGE_SMALL : PX_PER_IN_STAGE)
+        : (b.w < SMALL_W ? PX_PER_IN_SMALL : PX_PER_IN);
       sizes[name] = [+(b.w / ppi).toFixed(2), +(b.h / ppi).toFixed(2)];
       console.log(`  slide ${n}: ${name} ${Math.round(b.w)}×${Math.round(b.h)} px → ${sizes[name].join(' × ')} in`);
       found++;

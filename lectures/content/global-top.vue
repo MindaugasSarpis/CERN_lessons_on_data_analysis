@@ -15,6 +15,9 @@ import { useSlideContext } from '@slidev/client'
 // for these decks only start with `.course-2027`.
 const { $slidev } = useSlideContext()
 if ($slidev?.configs?.courseWeek != null) document.documentElement.classList.add('course-2027')
+// A deck with `"stage": true` in decks.json (scripts/gen-entries.mjs): whole-slide
+// figures and larger type; its styles start with `.stage`.
+if ($slidev?.configs?.stage === true) document.documentElement.classList.add('stage')
 
 const base = import.meta.env.BASE_URL || '/'
 // The landing lives one path segment above the deck base: /repo/<slug>/ -> /repo/

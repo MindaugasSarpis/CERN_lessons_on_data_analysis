@@ -70,17 +70,28 @@ A peak is counted above what would be there without it.
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # The Mass of a Kaon–Pion **Pair**
 
-<div class="grid-side gap-md mt-sm">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p11_candidate.svg">
 
-<img class="fig fig-fill" src="/figures/viz_p11_candidate.svg">
+<div class="note-text mt-sm"><em>m</em>: the mass of the pair, computed from the two momenta.</div>
 
-<div>
+<!--
+**Say:** a D⁰ is a particle of a charm quark and an up antiquark; it lives 0.4 ps and is seen only through what it decays into. Its kaon and pion leave a few millimetres from the collision; a background pair comes from the collision itself.
+**If asked:** the expression with energies and momenta is in For the Curious; MeV/c² is the unit of mass, and 1865 MeV/c² is about twice a proton.
+(~1 min)
+-->
 
-<div class="card card-primary pad-compact table-compact">
+---
+hideInToc: true
+---
+
+# The Kinds of Pair in the **File**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Word | Means |
 |--|--|
@@ -90,16 +101,9 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm"><em>m</em>: the mass of the pair, computed from the two momenta.</div>
-
-</div>
-
-</div>
-
 <!--
-**Say:** a D⁰ is a particle of a charm quark and an up antiquark; it lives 0.4 ps and is seen only through what it decays into. From one row nobody can tell signal from background: only the counts can.
-**If asked:** the expression with energies and momenta is in For the Curious; MeV/c² is the unit of mass, and 1865 MeV/c² is about twice a proton.
-(~2 min)
+**Say:** from one row nobody can tell signal from background: only the counts can.
+(~1 min)
 -->
 
 ---
@@ -304,13 +308,21 @@ class: fill
 
 # Background Alone, Counted 305 **Times**
 
-<div class="fig-fill grid-side gap-md mt-sm">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p11_bkg_only.svg">
 
-<img class="fig" src="/figures/viz_p11_bkg_only.svg">
+<!--
+**Say:** a region with no D⁰, 1894–1914 MeV/c², counted 305 times. The counts scatter by about their root, and their histogram follows the Gaussian, with centre μ and width σ.
+**If asked:** why one sideband and blocks of 300: in blocks of a fixed number of rows, a region that holds a large share of them scatters by less than its root (both sidebands in blocks of 100: mean 30.4, scatter 4.8, √30.4 = 5.5); the upper sideband holds 15% of the rows.
+(~1 min)
+-->
 
-<div>
+---
+hideInToc: true
+---
 
-<div class="card card-primary pad-compact table-compact">
+# The 305 Counts Against a Gaussian of Width **√μ**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Upper sideband | |
 |--|--|
@@ -323,16 +335,11 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">(count − μ) ÷ σ: the distance from the centre in widths. The window, background alone: 40.8 expected, √40.8 = 6.4.</div>
-
-</div>
-
-</div>
+<div class="note-text mt-md">(count − μ) ÷ σ: the distance from the centre in widths. The window, background alone: 40.8 expected, √40.8 = 6.4.</div>
 
 <!--
-**Say:** a region with no D⁰, 1894–1914 MeV/c², counted 305 times. The counts scatter by about their root, and their histogram follows the Gaussian, with centre μ and width σ; here the value on the axis is a count, and (count − μ) ÷ σ is its distance from the centre in widths. The heights at one, two and three widths from the centre are 0.61, 0.14 and 0.011 of the top. A window holding only background would do the same about 40.8, with a width of 6.4.
-**If asked:** why one sideband and blocks of 300: in blocks of a fixed number of rows, a region that holds a large share of them scatters by less than its root (both sidebands in blocks of 100: mean 30.4, scatter 4.8, √30.4 = 5.5); the upper sideband holds 15% of the rows.
-(~2 min)
+**Say:** here the value on the axis is a count, and (count − μ) ÷ σ is its distance from the centre in widths. The heights at one, two and three widths from the centre are 0.61, 0.14 and 0.011 of the top. A window holding only background would do the same about 40.8, with a width of 6.4.
+(~1 min)
 -->
 
 ---
@@ -359,9 +366,9 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Significance: the Excess in Units of **Scatter**
+# The Scatter of Seen Minus Expected, Background **Alone**
 
-<div class="card card-primary pad-compact table-compact mt-sm">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | With background alone | Scatter |
 |--|--|
@@ -371,18 +378,67 @@ hideInToc: true
 
 </div>
 
+<div class="note-text mt-md">Independent uncertainties add in squares.</div>
+
+<!--
+**Say:** with no D⁰ in the window, the difference between seen and expected is still not zero: the window's count scatters by √40.8 = 6.4, and the expectation by 7.0. The two come from different rows, so they are independent and add in squares: 40.8 + 49.0 = 89.8, whose root is 9.5.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Significance: the Excess in Units of **Scatter**
+
 <FormulaSteps steps="
   z = \frac{n − N_{\text{bkg}}}{\sqrt{N_{\text{bkg}} + (\text{its ±})^2}}
   = \frac{57 − 40.8}{\sqrt{40.8 + 7.0^2}}
   = \frac{16.2}{9.5} = 1.7
 " />
 
-<div class="note-text mt-sm">Independent uncertainties add in squares. z: (value − reference) ÷ uncertainty; for a yield, its significance.</div>
+<div class="note-text mt-md">z: (value − reference) ÷ uncertainty; for a yield, its significance.</div>
 
 <!--
-**Say:** with no D⁰ in the window, the difference between seen and expected is still not zero: the window's count scatters by √40.8 = 6.4, and the expectation by 7.0. The two come from different rows, so they are independent and add in squares: 40.8 + 49.0 = 89.8, whose root is 9.5. The excess of 16.2 is 1.7 of those. Spoken: 1.7 sigma.
+**Say:** the excess of 16.2 is 1.7 of those 9.5. Spoken: 1.7 sigma.
 **If asked:** with the background known exactly, as from a large simulation, only √40.8 stays: 16.2 ÷ 6.39 = 2.5. For the Curious has both, and the chances from the counts themselves.
-(~2.5 min)
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+clicks: 11
+---
+
+# The D⁰ Peak as the Rows **Arrive**
+
+<SignalGrows src="p11_moment" class="fig-fill mt-sm" />
+
+<!--
+**Do:** press → for each stop. 20 rows: 12 seen, 9.6 ± 3.4 expected, z = 0.5. 50: 34 against 15.6 ± 4.3, z = 3.1. 70: 2.2. 100: 57 against 40.8 ± 7.0, 1.7. Then 200, 500, 1500: 3.7, 6.3, 10.0; 5000, 20 000: 19.8, 38.8. All: 55 112 against 33 376.8 ± 200.1, z = 80, and the dashed curve. Then "window with no D⁰": all rows arrive again; z stays between −1.6 and +1.3 and ends at 1.2.
+**Ask:** at 50 rows, z = 3.1: would you have announced a peak?
+**Say:** by 100 rows it is back at 1.7: a doubt, not a peak. From 200 rows on it only climbs, as the root of the rows: 10.0 × √(91 583 ÷ 1500) = 78, against 80. Without a D⁰, 91 583 rows leave z where it started.
+**If asked:** of the file's 915 blocks of 100 rows, two in three give z between 1.4 and 4.1, median 2.7; 353 reach 3, 58 reach 5.
+(~3.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+clicks: 3
+---
+
+# A Window with No D⁰, Read Every 10 **Rows**
+
+<div class="note-text">305 stretches of 300 rows · window 1899–1909 MeV/c² · z read at rows 30, 40, … 300.</div>
+
+<EmptyStretches src="p11_moment" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state: stretch 1, rows 1–300, z ends at −0.7. → stretch 33: z climbs to 3.5 at row 100, ends at 1.1. → all 305: 80 reach 2 and 29 reach 3 at some look, drawn in orange; at row 300, 4 are at 3 or more. → "D⁰ window": the same stretches, 273 of 305 at 3 or more at row 300.
+**Say:** watched after every 10 rows, one empty window in ten looks at some moment like the start of a peak. Read once, at a number of rows fixed in advance, 4 in 305 do. A real signal keeps climbing; a fluctuation falls back.
+(~3 min)
 -->
 
 ---
@@ -397,25 +453,9 @@ class: fill
 <div class="note-text mt-sm">Window 1899–1909 MeV/c², its sidebands 1894–1899 and 1909–1914. Gaussian of width 1: 0.4 of 305 above 3.</div>
 
 <!--
-**Say:** the check of the rule on rows without a signal. A window cut out of the upper sideband, with its own two sidebands, in 305 blocks of 300 rows. A z that is a distance in uncertainties must scatter by 1. Divided by √N_bkg alone it scatters by 1.41, and 10 empty windows stand above 3. With the ± of N_bkg in the squares it scatters by 1.00, and 4 do.
+**Say:** the same 305 stretches, read once, at row 300. A z that is a distance in uncertainties must scatter by 1. Divided by √N_bkg alone it scatters by 1.41, and 10 empty windows stand above 3. With the ± of N_bkg in the squares it scatters by 1.00, and 4 do.
 **If asked:** 12 blocks above 2, where the Gaussian gives 6.9. A count near 22 has a longer upper tail than the Gaussian: from the counts' own distribution about 2.5 of 305 are expected above 3. The sidebands are as wide as the window here, so the ± of N_bkg squared is N_bkg itself and the root is √(2 × N_bkg).
-(~2 min)
--->
-
----
-hideInToc: true
-class: demo
----
-
-# Significance as Candidates Are **Added**
-
-<CandidateCount src="p11_candidates" :n="100" :show-z="true" class="fig-fill mt-sm" />
-
-<!--
-**Do:** opening state N = 100: 57, 40.8 ± 7.0, z = 1.7. Then 1500: 10.0. All: 80. "all 915 blocks": under the plot, the histogram of the 915 values of z.
-**Say:** z grows about as √N: 10.0 × √(91 583 ÷ 1500) = 10.0 × 7.8 = 78, against 80. Of the file's 915 blocks of 100 rows, two in three give between 1.4 and 4.1; the median is 2.7. (200 rows give 3.7.)
-**If asked:** 353 of the 915 blocks reach 3, 58 reach 5.
-(~2.5 min)
+(~1.5 min)
 -->
 
 ---
@@ -787,11 +827,9 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Checks of the Machine's **Fit**
+# The Three Runs Against the Fit by **Hand**
 
-<MachineCheck part="check"
-  verify="run 3's range and shapes fitted a second way, on 1 MeV/c² bins: 21 282 candidates against 21 281"
-  validate="the range; the background's shape; χ² for the degrees of freedom; the mass against 1864.84 ± 0.04">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
@@ -801,12 +839,26 @@ hideInToc: true
 | mass against 1864.84 ± 0.04 | 3.5 below | 3.5 below | 3.6 below | 3.4 below |
 | N<sub>sig</sub> | 20 993 ± 276 | 21 900 ± 460 | 26 740 ± 980 | 21 281 ± 275 |
 
-</MachineCheck>
+</div>
 
 <!--
 **Say:** each check is one number that was on a slide today. χ² is near the degrees of freedom in three; run 3's 136.6 for 94 has a chance of 0.3%. The four agree on the mass, all about 3.5 standard errors below the world average: run 1 calls that agreement, runs 2 and 3 a possible calibration they did not check. The yield is where they part: it depends on the shape given to the peak's foot, which the cross-check of the second part measures. The same prompt written as a specification (range, bins, model, what to report) is on the lecture page; the seminar runs both.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Checks of the Machine's **Fit**
+
+<MachineCheck part="check"
+  verify="run 3's range and shapes fitted a second way, on 1 MeV/c² bins: 21 282 candidates against 21 281"
+  validate="the range; the background's shape; χ² for the degrees of freedom; the mass against 1864.84 ± 0.04" />
+
+<!--
 **Say:** by kind: run 3 fitted its own range and shapes twice, 21 281 ± 275 without bins and 21 282 ± 269 on bins of 1 MeV/c²: the fit was done as written. The four masses agree to 0.01 although range and shapes differ; that tests the choices, so it is validation.
-(~2.5 min)
+(~1 min)
 -->
 
 ---
@@ -1332,7 +1384,19 @@ hideInToc: true
   = 0.77
 " />
 
-<div class="card card-primary pad-compact table-compact mt-sm">
+<div class="note-text mt-sm">P(A | B): the share of A among the cases with B.</div>
+
+<!--
+**Say:** the tail area is the share of empty windows with z of 3 or more. The question asked of a result runs the other way: of the windows with z of 3 or more, how many are empty? That depends on how rare a peak is.
+-->
+
+---
+hideInToc: true
+---
+
+# Empty Windows at z ≥ 3: Measured and **Gaussian**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Empty windows with z ≥ 3 | 1 in 100 with a peak | 1 in 1000 |
 |--|--|--|
@@ -1341,10 +1405,9 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">P(A | B): the share of A among the cases with B. A peak as in this file: 353 of 915 blocks of 100 rows at 3 or more.</div>
+<div class="note-text mt-md">A peak as in this file: 353 of 915 blocks of 100 rows at 3 or more.</div>
 
 <!--
-**Say:** the tail area is the share of empty windows with z of 3 or more. The question asked of a result runs the other way: of the windows with z of 3 or more, how many are empty? That depends on how rare a peak is.
 **Say:** the tail area is itself a model. The 305 empty windows of this file measure it: 4 of 305, 1.3%, with ± 0.7% of its own, ten times the Gaussian's 0.135%.
 **If asked:** from the counts' own distribution the share is 0.8% at 22 expected and 0.6% at 36.
 -->
@@ -1383,23 +1446,21 @@ class: fill
 
 # A Peak of Two **Gaussians**
 
-<div class="fig-fill grid-side gap-md mt-sm">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p11_two_gauss.svg">
 
-<img class="fig" src="/figures/viz_p11_two_gauss.svg">
+---
+hideInToc: true
+---
 
-<div class="card card-primary pad-compact table-compact">
+# One Gaussian Against **Two**
 
-| One Gaussian | |
-|--|--|
-| width | 7.645 MeV/c² |
-| χ² | 53.4 for 40 |
-| N<sub>sig</sub> | 20 993 ± 276 |
-| **Two Gaussians** | |
-| widths | 5.1 (24%), 8.9 (76%) |
-| χ² | 37.4 for 38 |
-| N<sub>sig</sub> | 21 583 ± 358 |
+<div class="card card-primary pad-compact table-compact mt-md">
 
-</div>
+| | One Gaussian | Two Gaussians |
+|--|--|--|
+| width (MeV/c²) | 7.645 | 5.1 (24%), 8.9 (76%) |
+| χ² | 53.4 for 40 | 37.4 for 38 |
+| N<sub>sig</sub> | 20 993 ± 276 | 21 583 ± 358 |
 
 </div>
 

@@ -16,7 +16,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | address | The number of a memory cell. | [Week 2, slide 38](lectures/lecture_2.md) |
 | algorithm | A finite list of exact steps from an input to an output. | [Week 12, slide 6](lectures/lecture_12.md); also Lecture 3 (2026), slide 6 |
 | Amdahl's law | The speed-up when only the share f of the work splits: 1 ÷ ((1 − f) + f ÷ cores). | [Week 13, slide 40](lectures/lecture_13.md) |
-| analysis note | The internal document that records every step and check of an analysis before it is published. | [Week 10, slide 45](lectures/lecture_10.md) |
+| analysis note | The internal document that records every step and check of an analysis before it is published. | [Week 10, slide 50](lectures/lecture_10.md) |
 | analysis preservation | Keeping the data, code and environment of an analysis so it can be run again years later. | [Week 11, slide 45](lectures/lecture_11.md) |
 | anomaly | A temperature minus its baseline (reference period). | [Week 11, slide 3](lectures/lecture_11.md) |
 | Anscombe's quartet | Four tables with the same means and line, told apart only by a plot. | Lecture 7 (2026), slide 6 |
@@ -35,7 +35,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| background | The candidates from everything else. | [Week 10, slide 6](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
+| background | The candidates from everything else. | [Week 10, slide 7](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
 | bandwidth | How many bytes a link carries a second. | [Week 13, slide 7](lectures/lecture_13.md) |
 | base rate | The share with the condition before any test. | [Week 7, slide 44](lectures/lecture_7.md) |
 | baseline (classifier) | The accuracy of a rule that ignores the features. | [Week 14, slide 7](lectures/lecture_14.md) |
@@ -47,7 +47,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | bin width | The width of each bin: too wide hides the shape, too narrow shows the noise. | [Week 6, slide 13](lectures/lecture_6.md); also Lecture 7 (2026), slide 34 |
 | binary format | A file whose bytes are numbers of fixed size, read only by a program told their types and order. | [Week 2, slide 26](lectures/lecture_2.md); also Lecture 2 (2026), slide 27 |
 | bit | One switch, 0 or 1: a binary digit. | [Week 1, slide 7](lectures/lecture_1.md); also Lecture 3 (2026), slide 12 |
-| blinding | Hiding the signal region until the selection and the checks are fixed. | [Week 10, slide 44](lectures/lecture_10.md) |
+| blinding | Hiding the signal region until the selection and the checks are fixed. | [Week 10, slide 49](lectures/lecture_10.md) |
 | block | The lines below a line ending in `:`, indented by 4 spaces. | Lecture 5 (2026), slide 22 |
 | bootstrap | Drawing the measured values again with replacement and computing the number each time: its spread is its ±. | [Week 8, slide 40](lectures/lecture_8.md) |
 | box plot | The quartiles as a box, the median as a line, whiskers within 1.5 box lengths. | [Week 6, slide 49](lectures/lecture_6.md); also [Week 7, slide 30](lectures/lecture_7.md) |
@@ -60,8 +60,8 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| calibration | Setting a detector's scale against something known, such as a known mass. | [Week 10, slide 34](lectures/lecture_10.md) |
-| candidate | A combination of particles that may come from the decay looked for. | [Week 10, slide 6](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
+| calibration | Setting a detector's scale against something known, such as a known mass. | [Week 10, slide 38](lectures/lecture_10.md) |
+| candidate | A combination of particles that may come from the decay looked for. | [Week 10, slide 7](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
 | carry | The 1 passed to the next place when a column's sum is 2 or more. | [Week 2, slide 8](lectures/lecture_2.md) |
 | cause | A change in one thing that brings a change in another; a table alone does not show it. | [Week 7, slide 59](lectures/lecture_7.md) |
 | CC BY | A licence for any use, as long as the source is credited. | Lecture 2 (2026), slide 34 |
@@ -76,7 +76,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | classifier | A rule that gives each row a label from its features. | [Week 14, slide 6](lectures/lecture_14.md) |
 | clock | The pulse that sets a CPU's pace: 3 GHz is 3 billion ticks a second. | [Week 2, slide 36](lectures/lecture_2.md) |
 | clone | A copy of a remote repository with every commit. | [Week 5, slide 35](lectures/lecture_5.md) |
-| closure test | Running the analysis on a sample with a known answer and getting that answer back. | [Week 10, slide 51](lectures/lecture_10.md) |
+| closure test | Running the analysis on a sample with a known answer and getting that answer back. | [Week 10, slide 56](lectures/lecture_10.md) |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | Lecture 7 (2026), slide 54 |
 | column | What one field of every row records, with its name and its unit. | [Week 1, slide 26](lectures/lecture_1.md) |
 | command | A typed line: the program's name, then its options and arguments. | [Week 3, slide 12](lectures/lecture_3.md) |
@@ -101,9 +101,9 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | covariance | How two columns move together: $s_{xy} = \frac{1}{N-1} \sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y})$. | Lecture 8 (2026), slide 48 |
 | `cp` | Copies a file into a folder, replacing one of the same name without asking. | Lecture 3 (2026), slide 55 |
 | CPU | The processor: it fetches instructions from memory and carries them out, one after another. | [Week 2, slide 28](lectures/lecture_2.md); also Lecture 9 (2026), slide 11 |
-| cross-check | The same quantity found a second way, to see whether the two agree. | [Week 10, slide 46](lectures/lecture_10.md) |
+| cross-check | The same quantity found a second way, to see whether the two agree. | [Week 10, slide 51](lectures/lecture_10.md) |
 | CSV | A text table: one row per line, a column the same field of every row, named on line 1. | [Week 1, slide 26](lectures/lecture_1.md); also Lecture 1 (2026), slide 9, Lecture 2 (2026), slide 27 |
-| cut | A selection threshold: rows on one side are kept. | [Week 10, slide 43](lectures/lecture_10.md) |
+| cut | A selection threshold: rows on one side are kept. | [Week 10, slide 48](lectures/lecture_10.md) |
 
 ## D
 
@@ -211,7 +211,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | `if` | Chooses a block: conditions are tried from the top; the first `True` one runs. | Lecture 5 (2026), slide 25 |
 | `import` | Finds a module, runs it once and gives it a name. | Lecture 5 (2026), slide 40 |
 | independent | When $B$ says nothing about $A$: $P(A \mid B) = P(A)$, so $P(A \text{ and } B) = P(A)\,P(B)$. | Lecture 8 (2026), slide 32 |
-| independent analysis | A second team doing the analysis alone, compared only at the end. | [Week 10, slide 53](lectures/lecture_10.md); also [Week 11, slide 50](lectures/lecture_11.md) |
+| independent analysis | A second team doing the analysis alone, compared only at the end. | [Week 10, slide 58](lectures/lecture_10.md); also [Week 11, slide 50](lectures/lecture_11.md) |
 | independent events | B says nothing about A: P(A \| B) = P(A). | [Week 7, slide 45](lectures/lecture_7.md) |
 | independent measurements | Measurements whose errors do not depend on one another. | [Week 8, slide 33](lectures/lecture_8.md) |
 | information | What the symbols say once their kind, source, row and unit are known. | Lecture 2 (2026), slide 7 |
@@ -257,7 +257,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | logarithmic scale | An axis with 1, 10, 100, 1000 equally far apart; it has no zero. | Lecture 7 (2026), slide 60 |
 | logic gate | A few transistors that give one output bit from one or two input bits: AND, OR, NOT, XOR. | [Week 2, slide 12](lectures/lecture_2.md) |
 | long-run mean | What very many years of the same climate would average to. | Lecture 8 (2026), slide 3 |
-| look-elsewhere effect | Looking in many places raises the chance that one shows a large excess by chance. | [Week 10, slide 40](lectures/lecture_10.md) |
+| look-elsewhere effect | Looking in many places raises the chance that one shows a large excess by chance. | [Week 10, slide 45](lectures/lecture_10.md) |
 | loop | A block run once for each item: for value in values. | [Week 4, slide 18](lectures/lecture_4.md); also [Week 12, slide 9](lectures/lecture_12.md) |
 | loss | How wrong the outputs are, as one number a training step makes smaller. | [Week 14, slide 21](lectures/lecture_14.md) |
 | `ls` | Lists what is in the working directory, or in a named folder: `ls backup`. | Lecture 3 (2026), slide 54 |
@@ -379,7 +379,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | reproducibility | Anyone can rebuild the result from the file as received, the code and the versions. | Lecture 1 (2026), slide 8 |
 | reproducible | The same data and the same code give the same result. | [Week 11, slide 50](lectures/lecture_11.md) |
 | residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | Lecture 9 (2026), slide 66 |
-| resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | [Week 10, slide 66](lectures/lecture_10.md) |
+| resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | [Week 10, slide 73](lectures/lecture_10.md) |
 | result | A number with its ± and how it was made. | [Week 1, slide 53](lectures/lecture_1.md) |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | Lecture 1 (2026), slide 27 |
 | review | Reading a pull request's diff and saying what must change before it is merged. | [Week 5, slide 41](lectures/lecture_5.md) |
@@ -411,11 +411,11 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 | share | The part divided by the whole: 26 ÷ 31 = 0.84, 84%. | [Week 1, slide 29](lectures/lecture_1.md); also [Week 3, slide 48](lectures/lecture_3.md) |
 | shell | The program that reads a typed line and starts the program it names: zsh or Git Bash. | [Week 3, slide 10](lectures/lecture_3.md); also Lecture 3 (2026), slide 52, Lecture 4 (2026), slide 6 |
 | shell variable | A name the shell keeps a value under: `name=value` sets it, `$name` reads it. | Lecture 4 (2026), slide 14 |
-| sideband | A range of mass beside the window, with background only, used to predict the background inside it. | [Week 10, slide 10](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
+| sideband | A range of mass beside the window, with background only, used to predict the background inside it. | [Week 10, slide 11](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
 | sigmoid | The curve that turns a score into a number between 0 and 1. | [Week 14, slide 18](lectures/lecture_14.md) |
-| signal | The candidates from the decay looked for. | [Week 10, slide 6](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
-| signal window | The range of mass where the signal lies. | [Week 10, slide 10](lectures/lecture_10.md) |
-| significance | How many uncertainties the signal stands above zero: z for a yield. | [Week 10, slide 18](lectures/lecture_10.md) |
+| signal | The candidates from the decay looked for. | [Week 10, slide 7](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
+| signal window | The range of mass where the signal lies. | [Week 10, slide 11](lectures/lecture_10.md) |
+| significance | How many uncertainties the signal stands above zero: z for a yield. | [Week 10, slide 21](lectures/lecture_10.md) |
 | significant digits | The digits from the first non-zero one; a ± keeps two: 0.0299096 → 0.030. | Lecture 8 (2026), slide 67 |
 | Simpson's paradox | A relation that reverses when the table is split into groups. | [Week 7, slide 58](lectures/lecture_7.md) |
 | simulation | Drawing random numbers by a stated rule many times, to see what the rule gives. | [Week 8, slide 14](lectures/lecture_8.md) |
@@ -448,7 +448,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| tail area (p-value) | The probability of a result at least this far out if there were no signal: the p-value. | [Week 10, slide 21](lectures/lecture_10.md) |
+| tail area (p-value) | The probability of a result at least this far out if there were no signal: the p-value. | [Week 10, slide 25](lectures/lecture_10.md) |
 | tally | Each key once, with the number of lines that carry it. | [Week 3, slide 36](lectures/lecture_3.md); also [Week 6, slide 8](lectures/lecture_6.md), [Week 12, slide 31](lectures/lecture_12.md) |
 | tangent | The line that touches a curve at one point, with the curve's slope there. | [Week 9, slide 12](lectures/lecture_9.md) |
 | target | The file a rule makes. | [Week 11, slide 22](lectures/lecture_11.md) |
@@ -521,7 +521,7 @@ The words of the lectures, A–Z. The last column names the week and the slide w
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| yield | The number of signal candidates, N_sig, with its ±. | [Week 10, slide 13](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
+| yield | The number of signal candidates, N_sig, with its ±. | [Week 10, slide 14](lectures/lecture_10.md); also [Week 13, slide 17](lectures/lecture_13.md) |
 
 ## Z
 

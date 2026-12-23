@@ -191,21 +191,38 @@ def _particle(ax, x, y, base, sup, *, colour, size=17):
                 kind="bold")
 
 
+def _diagram_box(name, w, h):
+    """The canvas of a diagram in diagram units (style.PX, 90 to the inch):
+    the box the slide gives it (sizes.json) when measured, else w x h. A
+    stage deck measures its boxes at 120 px per inch (scripts/measure-
+    figures.mjs), so a box has fewer units than slide pixels and the text,
+    set in units, reads a third larger on the slide."""
+    if name in style.SIZES:
+        return tuple(round(v / style.PX) for v in style.SIZES[name])
+    return w, h
+
+
 def _candidate():
     """Two candidates: a K⁻π⁺ pair from the decay of a D⁰ that flew a few
     millimetres from the collision, and a pair of tracks from the collision
-    itself. The mass of the pair is computed the same way for both."""
-    fig, ax = style.diagram(554, 383)
+    itself; one above the other, each named on the left. The mass of the
+    pair is computed the same way for both (the slide's caption)."""
+    W, H = _diagram_box("viz_p11_candidate", 693, 300)
+    fig, ax = style.diagram(W, H)
     others = (76, 104, 128, 152, 171, 189, 207, 229, 256, 284)     # degrees, the other tracks
+    row = H / 2
+    x0 = max(290, 0.42 * W)                  # the collision; the names on its left
+    reach = W - 40 - x0                      # room for the tracks on its right
 
     def collision(x, y, lengths):
-        ax.plot([x - 150, x + 394], [y, y], color=style.HAIR, lw=1.0 * style.PX_PT, zorder=1)
+        ax.plot([x - 70, W - 4], [y, y], color=style.HAIR, lw=1.0 * style.PX_PT, zorder=1)
         for ang, r in zip(others, lengths):
             t = math.radians(ang)
+            r *= 0.62
             ax.plot([x, x + r * math.cos(t)], [y, y - r * math.sin(t)], color=style.DIM,
                     lw=1.0 * style.PX_PT, alpha=0.7, zorder=1)
         ax.plot(x, y, "o", ms=7 * style.PX_PT, color=style.FG, zorder=6)
-        style.dtext(ax, x + 10, y + 21, "collision", size=13, color=style.FG2)
+        style.dtext(ax, x + 10, y + 20, "collision", size=13, color=style.FG2)
 
     def track(a, ang, length, colour):
         t = math.radians(ang)
@@ -215,31 +232,32 @@ def _candidate():
         return b
 
     # signal: the D⁰ flies from the collision to where it decays
-    x0, y0 = 160, 118
+    y0 = 0.60 * row
     collision(x0, y0, (46, 52, 58, 70, 96, 84, 66, 60, 44, 40))
-    style.dtext(ax, 14, 26, "signal", size=17, color=SIG, kind="bold")
-    style.dtext(ax, 14, 47, "the pair comes from a D⁰", size=14, color=style.FG2)
-    decay = (x0 + 96, y0 - 17)
+    style.dtext(ax, 2, y0 - 8, "signal", size=17, color=SIG, kind="bold")
+    style.dtext(ax, 2, y0 + 15, "the pair comes from a D⁰", size=14, color=style.FG2)
+    decay = (x0 + 0.25 * reach, y0 - 15)
     ax.plot([x0, decay[0]], [y0, decay[1]], color=SIG, lw=2.0 * style.PX_PT, ls=(0, (3, 3)),
             zorder=5)
     ax.plot(*decay, "o", ms=6 * style.PX_PT, mfc=style.BG, mec=SIG, mew=1.6 * style.PX_PT,
             zorder=7)
-    style.dtext(ax, x0 + 20, y0 - 24, "D⁰, a few mm", size=13, color=SIG)
-    k = track(decay, 21, 196, SIG)
-    p = track(decay, -13, 196, SIG)
+    style.dtext(ax, x0 + 18, y0 - 24, "D⁰, a few mm", size=13, color=SIG)
+    length = 0.75 * reach
+    k = track(decay, 18, length / math.cos(math.radians(18)), SIG)
+    p = track(decay, -11, length / math.cos(math.radians(11)), SIG)
     _particle(ax, k[0] + 9, k[1] + 6, "K", "−", colour=SIG)
     _particle(ax, p[0] + 9, p[1] + 6, "π", "+", colour=SIG)
     # background: two tracks of the collision itself
-    x1, y1 = 160, 286
-    collision(x1, y1, (40, 44, 60, 84, 74, 96, 70, 58, 46, 40))
-    style.dtext(ax, 14, 196, "background", size=17, color=BKG, kind="bold")
-    style.dtext(ax, 14, 217, "two tracks of the collision itself", size=14, color=style.FG2)
-    k = track((x1, y1), 16, 292, BKG)
-    p = track((x1, y1), -10, 292, BKG)
+    y1 = row + 0.55 * row
+    collision(x0, y1, (40, 44, 60, 84, 74, 96, 70, 58, 46, 40))
+    style.dtext(ax, 2, y1 - 8, "background", size=17, color=BKG, kind="bold")
+    style.dtext(ax, 2, y1 + 15, "two tracks of the collision itself", size=14, color=style.FG2)
+    k = track((x0, y1), 14, reach / math.cos(math.radians(14)), BKG)
+    p = track((x0, y1), -9, reach / math.cos(math.radians(9)), BKG)
     _particle(ax, k[0] + 9, k[1] + 6, "K", "−", colour=BKG)
     _particle(ax, p[0] + 9, p[1] + 6, "π", "+", colour=BKG)
-    style.dtext(ax, 540, 373, "m of each pair: from its two momenta", size=14, color=style.FG,
-                ha="right")
+    assert y0 - 15 - length * math.tan(math.radians(18)) >= 4, "candidate: the K⁻ leaves the canvas"
+    assert y1 + reach * math.tan(math.radians(9)) <= H - 4, "candidate: the π⁺ leaves the canvas"
     style.save(fig, "viz_p11_candidate")
 
 
@@ -491,40 +509,42 @@ OPENED_AFTER = 3     # the window is opened once the reviewers accept the method
 
 
 def _review_chain():
-    """The review of a result as a chain read from the top: five stages, who
-    reads at each, what is read or checked; a line where the signal window
-    is opened. Text at the slide's card size (16 px)."""
-    W, H = 846, 336
+    """The review of a result as a chain read from the top: five stages, each
+    a box with who reads at that stage under its name, and what is read or
+    checked beside it; a line where the signal window is opened. Laid out in
+    the box the slide gives it (_diagram_box), text 16 units."""
+    W, H = _diagram_box("viz_p11_review_chain", 693, 300)
     fig, ax = style.diagram(W, H)
-    box_w, row, gap, extra, top = 174, 44, 16, 22, 28
-    x_who, x_what = box_w + 18, 462
-    for x, head in ((1, "stage"), (x_who, "who"), (x_what, "what is read or checked")):
-        style.dtext(ax, x + (box_w / 2 if x == 1 else 0), 15, head, size=14, color=style.DIM,
-                    ha="center" if x == 1 else "left")
-    y = top
+    head, extra, gap = 22, 24, 9
+    row = min(52, (H - head - extra - 4 * gap - 2) / len(REVIEW))
+    box_w = 250
+    x_what = box_w + 22
+    style.dtext(ax, 1 + box_w / 2, 13, "stage, who reads", size=14, color=style.DIM, ha="center")
+    style.dtext(ax, x_what, 13, "what is read or checked", size=14, color=style.DIM)
+    y = head
     r = fig.canvas.get_renderer()
 
     def right(t):
         return t.get_window_extent(r).x1 / fig.dpi / style.PX
 
     for k, (stage, who, what) in enumerate(REVIEW, start=1):
-        style.dbox(ax, 1, y, box_w, row, stage, size=16)
-        a = style.dtext(ax, x_who, y + row / 2, who, size=16, va="center")
+        style.dbox(ax, 1, y, box_w, row, stage, sub=who, size=16)
         b = style.dtext(ax, x_what, y + row / 2, what, size=16, va="center")
-        assert right(a) <= x_what - 12 and right(b) <= W - 2, f"review_chain: row {k} is too long"
+        assert right(b) <= W - 2, f"review_chain: row {k} is too long"
         below = y + row
         if k < len(REVIEW):
             y += row + gap + (extra if k == OPENED_AFTER else 0)
-            style.darrow(ax, (1 + box_w / 2, below + 2), (1 + box_w / 2, y - 2), head=7)
+            style.darrow(ax, (1 + box_w / 2, below + 1), (1 + box_w / 2, y - 1), head=6)
             if k == OPENED_AFTER:
                 mid = (below + y) / 2
-                ax.plot([box_w / 2 + 16, x_who - 8], [mid, mid], color=style.ACCENT,
-                        lw=1.2 * style.PX_PT, ls=(0, (4, 3)))
-                t = style.dtext(ax, x_who, mid, "the window is opened once the method is accepted",
+                t = style.dtext(ax, x_what, mid, "the window is opened once the method is accepted",
                                 size=16, color=style.ACCENT, va="center")
-                ax.plot([right(t) + 8, W - 1], [mid, mid], color=style.ACCENT,
+                ax.plot([box_w / 2 + 14, x_what - 8], [mid, mid], color=style.ACCENT,
                         lw=1.2 * style.PX_PT, ls=(0, (4, 3)))
-    assert y + row <= H - 1, f"review_chain: {y + row} px of {H}"
+                if right(t) + 8 < W - 1:
+                    ax.plot([right(t) + 8, W - 1], [mid, mid], color=style.ACCENT,
+                            lw=1.2 * style.PX_PT, ls=(0, (4, 3)))
+    assert y + row <= H - 1, f"review_chain: {y + row} of {H}"
     style.save(fig, "viz_p11_review_chain")
 
 
