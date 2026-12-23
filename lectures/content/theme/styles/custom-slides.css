@@ -979,7 +979,7 @@
      a table on the slide       ~18 → 20 px
      formulas (FormulaSteps)    1.6 → 1.9 em of the slide's text
      demos                      the whole demo drawn 1.15 × (demo.css)
-     the data card (DataCard)   16 → 19 px: a reference form of fixed rows
+     the data card (DataCard)   16 → 17 px: a reference form of fixed rows
    Scripted figures lose their frame and take the slide's width; they are
    drawn for their box at 120 px per inch instead of 90 (scripts/
    measure-figures.mjs), so the same point sizes come out a third larger.
@@ -994,7 +994,7 @@
 .stage .slidev-layout .card .note-text { font-size: var(--card-text); }
 .stage .slidev-layout table:not(.table-compact table) { font-size: 1.25rem; }
 .stage .slidev-layout .fs { font-size: 1.9em; }
-.stage .slidev-layout .data-card { --card-text: 1.1875rem; }
+.stage .slidev-layout .data-card { --card-text: 1.0625rem; }
 
 /* A figure beside its table: the table's column is wider, so the larger
    type keeps its numbers on one line (the figure is drawn for its box). */

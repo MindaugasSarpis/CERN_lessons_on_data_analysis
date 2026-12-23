@@ -151,6 +151,20 @@ def _bands(ax, top, *, names=True, widths=False):
     name(d.SB_HI, "sideband", style.FG2, top[1])
 
 
+def _short_box(fig, axes):
+    """A figure for a box under 200 px high (a table and a caption share its
+    slide): the pads of the layout, the ticks and the labels are cut, the
+    ticks are 3 pt long (a number stands in the lowest row) and none point in
+    from the top, where a line of text stands. The type keeps its sizes."""
+    fig.get_layout_engine().set(h_pad=1 / 72, w_pad=3 / 72, hspace=0, wspace=0.04)
+    for ax in axes:
+        ax.tick_params(axis="x", which="both", top=False, pad=3, length=3)
+        ax.tick_params(axis="y", which="both", left=False, right=False, pad=4)
+        ax.xaxis.set_minor_locator(plt.NullLocator())
+        ax.yaxis.set_minor_locator(plt.NullLocator())
+        ax.xaxis.labelpad = 1
+
+
 # ---- slide 4 ----------------------------------------------------------------------
 
 def _opening():
@@ -243,8 +257,10 @@ def _candidate():
             zorder=7)
     style.dtext(ax, x0 + 18, y0 - 24, "D⁰, a few mm", size=13, color=SIG)
     length = 0.75 * reach
-    k = track(decay, 18, length / math.cos(math.radians(18)), SIG)
-    p = track(decay, -11, length / math.cos(math.radians(11)), SIG)
+    ang_k = min(15.0, math.degrees(math.atan((y0 - 15 - 16) / length)))  # stays on the canvas
+    k = track(decay, ang_k, length / math.cos(math.radians(ang_k)), SIG)
+    p = track(decay, -8, length / math.cos(math.radians(8)), SIG)
+    low = p[1]
     _particle(ax, k[0] + 9, k[1] + 6, "K", "−", colour=SIG)
     _particle(ax, p[0] + 9, p[1] + 6, "π", "+", colour=SIG)
     # background: two tracks of the collision itself
@@ -252,12 +268,13 @@ def _candidate():
     collision(x0, y1, (40, 44, 60, 84, 74, 96, 70, 58, 46, 40))
     style.dtext(ax, 2, y1 - 8, "background", size=17, color=BKG, kind="bold")
     style.dtext(ax, 2, y1 + 15, "two tracks of the collision itself", size=14, color=style.FG2)
-    k = track((x0, y1), 14, reach / math.cos(math.radians(14)), BKG)
-    p = track((x0, y1), -9, reach / math.cos(math.radians(9)), BKG)
+    k = track((x0, y1), 9, reach / math.cos(math.radians(9)), BKG)
+    p = track((x0, y1), -8, reach / math.cos(math.radians(8)), BKG)
+    assert k[1] - low >= 36, "candidate: the two pairs run into each other"
     _particle(ax, k[0] + 9, k[1] + 6, "K", "−", colour=BKG)
     _particle(ax, p[0] + 9, p[1] + 6, "π", "+", colour=BKG)
-    assert y0 - 15 - length * math.tan(math.radians(18)) >= 4, "candidate: the K⁻ leaves the canvas"
-    assert y1 + reach * math.tan(math.radians(9)) <= H - 4, "candidate: the π⁺ leaves the canvas"
+    assert ang_k >= 10, "candidate: the K⁻ and π⁺ of the D⁰ too close together"
+    assert y1 + reach * math.tan(math.radians(8)) <= H - 4, "candidate: the π⁺ leaves the canvas"
     style.save(fig, "viz_p11_candidate")
 
 
@@ -333,8 +350,8 @@ def _sqrtn():
     ax.annotate(f"first block: {k[0]} ± {math.sqrt(k[0]):.1f}",
                 xy=(block[0], k[0] + math.sqrt(k[0])), xytext=(8, 0), textcoords="offset points",
                 color=SIG, fontsize=ex.TEXT_PT, ha="left", va="center")
-    ax.text(61.6, mean - root - 0.9, f"{mean:.1f} ± {root:.1f}", color=style.FG2,
-            fontsize=ex.TEXT_PT, ha="right", va="top")
+    ex.halo(ax.text(61.6, mean + root + 0.9, f"{mean:.1f} ± {root:.1f}", color=style.FG2,
+                    fontsize=ex.TEXT_PT, ha="right", va="bottom", zorder=7), 3)
     ax.legend(loc="lower left", fontsize=11, handletextpad=0.2, ncols=2, columnspacing=1.2)
     ax.set(xlabel="block of 1500 rows", ylabel=f"candidates in 1860–1862 {UNIT}",
            xlim=(-0.5, 62.5), ylim=(28, 80))
@@ -359,8 +376,8 @@ def _regions():
     ex.count_points(ax, 0.5 * (e2[:-1] + e2[1:]), h2, ms=3.6)
     _bands(ax, (0, 0), names=False)
     for span, text, colour, y in ((d.WINDOW, "signal window", SIG, 0.965 * top),
-                                  (d.SB_LO, "lower sideband", style.FG2, 0.56 * top),
-                                  (d.SB_HI, "upper sideband", style.FG2, 0.56 * top)):
+                                  (d.SB_LO, "lower sideband", style.FG2, 0.965 * top),
+                                  (d.SB_HI, "upper sideband", style.FG2, 0.965 * top)):
         ax.text(sum(span) / 2, y, f"{text}\n{span[0]:.0f}–{span[1]:.0f}\n"
                 f"{span[1] - span[0]:.0f} wide", color=colour, fontsize=ex.TEXT_PT, ha="center",
                 va="top", linespacing=1.3)
@@ -453,12 +470,12 @@ def _empty_window():
         ax.stairs(far, edges, fill=True, color=MARK, alpha=0.75, lw=0, zorder=4)
         ax.plot(t, curve, color=BKG, lw=2, zorder=5, label="Gaussian of width 1")
         ax.plot([3, 3], [0, 62], color=style.DIM, lw=1.1, ls="--", zorder=1)
-        ax.text(3.12, 27, f"above 3:\n{above} of {len(z)}", color=MARK, fontsize=ex.TEXT_PT,
+        ax.text(3.12, 36, f"above 3:\n{above} of {len(z)}", color=MARK, fontsize=ex.TEXT_PT,
                 ha="left", va="top", linespacing=1.3)
         ax.text(0.035, 0.94, f"scatter {scatter:.2f}", color=style.FG, fontsize=ex.TEXT_PT + 1,
                 transform=ax.transAxes, ha="left", va="top")
         style.panel_label(ax, name)
-        ax.set(xlabel="$z$ of a window with background alone", xlim=(-4, 5.5), ylim=(0, 84))
+        ax.set(xlabel="$z$ of a window with background alone", xlim=(-4, 5.5), ylim=(0, 98))
         ax.set_xticks(range(-4, 6), [style.thousands(k) for k in range(-4, 6)])
     axes[0].set_ylabel(f"blocks per {width:g} in $z$")
     axes[1].legend(loc="upper right", fontsize=11, handlelength=1.5)
@@ -509,42 +526,57 @@ OPENED_AFTER = 3     # the window is opened once the reviewers accept the method
 
 
 def _review_chain():
-    """The review of a result as a chain read from the top: five stages, each
-    a box with who reads at that stage under its name, and what is read or
-    checked beside it; a line where the signal window is opened. Laid out in
-    the box the slide gives it (_diagram_box), text 16 units."""
+    """The review of a result as a chain read from the top: five stages on
+    one rail, each a mark with its name and who reads at that stage, and what
+    is read or checked beside it; a line across the chain where the signal
+    window is opened. Laid out in the box the slide gives it (_diagram_box),
+    text 16 units; no boxes, so five two-line rows keep air between them in
+    a box some 290 units high."""
     W, H = _diagram_box("viz_p11_review_chain", 693, 300)
     fig, ax = style.diagram(W, H)
-    head, extra, gap = 22, 24, 9
-    row = min(52, (H - head - extra - 4 * gap - 2) / len(REVIEW))
-    box_w = 250
-    x_what = box_w + 22
-    style.dtext(ax, 1 + box_w / 2, 13, "stage, who reads", size=14, color=style.DIM, ha="center")
-    style.dtext(ax, x_what, 13, "what is read or checked", size=14, color=style.DIM)
-    y = head
+    top, head, extra, foot = 6, 24, 28, 6      # air above, the column heads, the opening, air below
+    row = min(58, (H - top - head - extra - foot) / len(REVIEW))
+    assert row >= 43, f"review_chain: rows of {row:.0f} units are too close"
     r = fig.canvas.get_renderer()
+    rail, x_name = 8, 28
 
     def right(t):
         return t.get_window_extent(r).x1 / fig.dpi / style.PX
 
+    def width(text, size, kind=None):
+        t = style.dtext(ax, 0, 0, text, size=size, **({"kind": kind} if kind else {}))
+        w = right(t)
+        t.remove()
+        return w
+
+    # the names as narrow as the widest name or reader, the rest for what is read
+    x_what = x_name + 22 + max(max(width(st, 16, "bold"), width(wh, 14)) for st, wh, _ in REVIEW)
+    style.dtext(ax, x_name, top + 10, "stage, who reads", size=14, color=style.DIM)
+    style.dtext(ax, x_what, top + 10, "what is read or checked", size=14, color=style.DIM)
+    y = top + head
+    centres = []
     for k, (stage, who, what) in enumerate(REVIEW, start=1):
-        style.dbox(ax, 1, y, box_w, row, stage, sub=who, size=16)
-        b = style.dtext(ax, x_what, y + row / 2, what, size=16, va="center")
+        mid = y + row / 2
+        centres.append(mid)
+        style.dtext(ax, x_name, mid - 9, stage, size=16, kind="bold", va="center")
+        style.dtext(ax, x_name, mid + 10, who, size=14, color=style.FG2, va="center")
+        b = style.dtext(ax, x_what, mid, what, size=16, va="center")
         assert right(b) <= W - 2, f"review_chain: row {k} is too long"
-        below = y + row
-        if k < len(REVIEW):
-            y += row + gap + (extra if k == OPENED_AFTER else 0)
-            style.darrow(ax, (1 + box_w / 2, below + 1), (1 + box_w / 2, y - 1), head=6)
-            if k == OPENED_AFTER:
-                mid = (below + y) / 2
-                t = style.dtext(ax, x_what, mid, "the window is opened once the method is accepted",
-                                size=16, color=style.ACCENT, va="center")
-                ax.plot([box_w / 2 + 14, x_what - 8], [mid, mid], color=style.ACCENT,
-                        lw=1.2 * style.PX_PT, ls=(0, (4, 3)))
-                if right(t) + 8 < W - 1:
-                    ax.plot([right(t) + 8, W - 1], [mid, mid], color=style.ACCENT,
-                            lw=1.2 * style.PX_PT, ls=(0, (4, 3)))
-    assert y + row <= H - 1, f"review_chain: {y + row} of {H}"
+        y += row
+        if k == OPENED_AFTER:
+            opened = y + extra / 2
+            t = style.dtext(ax, x_name, opened, "the window is opened once the method is accepted",
+                            size=16, color=style.ACCENT, va="center")
+            assert right(t) + 12 <= W - 40, "review_chain: the line of the opening is too long"
+            ax.plot([right(t) + 12, W - 2], [opened, opened], color=style.ACCENT,
+                    lw=1.2 * style.PX_PT, ls=(0, (4, 3)))
+            y += extra
+    assert y <= H - foot + 1, f"review_chain: {y:.0f} of {H}"
+    for a, b in zip(centres, centres[1:]):
+        style.darrow(ax, (rail, a + 9), (rail, b - 8), head=7)
+    for mid in centres:
+        ax.plot(rail, mid, "o", ms=9 * style.PX_PT, mfc=style.BG, mec=style.FG,
+                mew=1.6 * style.PX_PT, zorder=5)
     style.save(fig, "viz_p11_review_chain")
 
 
@@ -656,9 +688,10 @@ IP_CUTS = [np.inf, 50, 20, 10, 5]
 TAU_CUTS = [-np.inf, 0.0002, 0.0003, 0.0005]
 
 
-def _world(ax, lo, hi, *, label_x):
+def _world(ax, lo, hi, *, label_x, below=False):
     """The world average of the D⁰ mass with its ± as a band; its text at
-    label_x above the band, or in the legend when label_x is None."""
+    label_x above the band (under it with below), or in the legend when
+    label_x is None."""
     wa, err = _same(script().PDG_D0_MASS, "pub.pdg_d0_mass"), _same(script().PDG_D0_MASS_ERR,
                                                                   "pub.pdg_d0_mass_err")
     text = f"world average: {wa:.2f} ± {err:.2f}"
@@ -666,8 +699,8 @@ def _world(ax, lo, hi, *, label_x):
     ax.plot([lo, hi], [wa, wa], color=WORLD, lw=1.6, zorder=2,
             label=text if label_x is None else None)
     if label_x is not None:
-        ax.text(label_x, wa + 1.5 * err, text, color=WORLD, fontsize=ex.TEXT_PT, ha="left",
-                va="bottom")
+        ax.text(label_x, wa - 1.5 * err if below else wa + 1.5 * err, text, color=WORLD,
+                fontsize=ex.TEXT_PT, ha="left", va="top" if below else "bottom")
     return wa, err
 
 
@@ -693,7 +726,7 @@ def _selections():
     fig, ax = plt.subplots(figsize=ex.WIDE)
     rank = np.arange(1, len(sel) + 1)
     lo, hi = -1.5, 122.5
-    _world(ax, lo, hi, label_x=1.0)
+    _world(ax, lo, hi, label_x=1.0, below=True)
     ax.plot([lo, hi], [mu0, mu0], color=style.FG2, lw=1.2, ls="--", zorder=2)
     ax.text(1.0, mu0 + 0.012, f"no cut: {mu0:.3f}", color=style.FG2, fontsize=ex.TEXT_PT,
             ha="left", va="bottom")
@@ -749,9 +782,10 @@ def _halves(state):
 # ---- slide 48 ---------------------------------------------------------------------
 
 def _pt_quarters():
-    """The mass fitted in each quarter of PT, against the momentum itself:
-    the bar is the ±, the mark sits at the quarter's middle value. The fit of
-    all rows and the world average as lines."""
+    """The mass fitted in each quarter of PT, a row per quarter with the mass
+    along the long side (the slide leaves a box some 180 px high, so the ±
+    is drawn along its width): the bar is the ±, its number at the right. The
+    fit of all rows and the world average as lines."""
     d = script()
     m, pt = table()[:2]
     cuts = np.quantile(pt, [0.25, 0.5, 0.75])
@@ -759,30 +793,42 @@ def _pt_quarters():
     quarter = np.digitize(pt, cuts)
     mu_all = best()[2]["p"][1]
     fig, ax = plt.subplots(figsize=(9.4, 2.9))
-    lo, hi = 0.45, 4.95
+    lo, hi = -0.55, 3.55
     wa, err = _same(d.PDG_D0_MASS, "pub.pdg_d0_mass"), d.PDG_D0_MASS_ERR
-    ax.fill_between([lo, hi], wa - err, wa + err, color=WORLD, alpha=0.30, lw=0, zorder=1)
-    ax.plot([lo, hi], [wa, wa], color=WORLD, lw=1.6, zorder=2)
-    ax.text(hi - 0.08, wa + 1.6 * err, f"world average: {wa:.2f} ± {err:.2f}", color=WORLD,
-            fontsize=ex.TEXT_PT, ha="right", va="bottom")
-    ax.plot([lo, hi], [mu_all, mu_all], color=style.FG2, lw=1.2, ls="--", zorder=2)
-    ax.text(hi - 0.08, mu_all - 0.03, f"all rows: {mu_all:.2f}", color=style.FG2,
-            fontsize=ex.TEXT_PT, ha="right", va="top")
+    ax.fill_betweenx([lo, hi], wa - err, wa + err, color=WORLD, alpha=0.30, lw=0, zorder=1)
+    ax.plot([wa, wa], [lo, hi], color=WORLD, lw=1.6, zorder=2)
+    ax.plot([mu_all, mu_all], [lo, hi], color=style.FG2, lw=1.2, ls="--", zorder=2)
+    edge = [f"{v:.0f}" for v in cuts]
+    names = [f"below {edge[0]}", f"{edge[0]}–{edge[1]}", f"{edge[1]}–{edge[2]}", f"above {edge[2]}"]
+    x_text = 1865.33
     for k in range(4):
         f = d.fit_peak(*d.hist(m[quarter == k]))
         mu, e = _same(f["p"][1], f"ptq{k + 1}.mu"), _same(f["e"][1], f"ptq{k + 1}.mu_err")
         colour = MARK if k == 3 else style.FG
-        ax.errorbar(k + 1, mu, yerr=e, fmt="o", color=colour, ms=6, capsize=4, elinewidth=1.6,
+        assert mu + e < x_text - 0.05
+        ax.errorbar(mu, 3 - k, xerr=e, fmt="o", color=colour, ms=6, capsize=4, elinewidth=1.6,
                     capthick=1.6, zorder=5)
-        ax.text(k + 1.07, mu, f"{mu:.2f} ± {e:.2f}", color=colour, fontsize=ex.TEXT_PT, ha="left",
-                va="center" if k != 2 else "bottom")
-    edge = [f"{v:.0f}" for v in cuts]
-    ax.set_xticks(range(1, 5), [f"below {edge[0]}", f"{edge[0]}–{edge[1]}", f"{edge[1]}–{edge[2]}",
-                                f"above {edge[2]}"])
-    ax.tick_params(axis="x", which="both", top=False, length=0)
-    ax.minorticks_off()
-    ax.set(xlabel="PT, the pair's momentum across the beam (MeV/$c$): a quarter of the rows each",
-           ylabel=rf"fitted mass $\mu$ ({UNIT})", xlim=(lo, hi), ylim=(1864.0, 1865.3))
+        ax.text(x_text, 3 - k, f"{mu:.2f} ± {e:.2f}", color=colour, fontsize=ex.TEXT_PT,
+                ha="left", va="center")
+    # the two lines are named above the frame, each on its own side
+    name = dict(xycoords=("data", "axes fraction"), textcoords="offset points",
+                fontsize=ex.TEXT_PT, va="bottom")
+    ax.annotate(f"all rows: {mu_all:.2f}", xy=(mu_all, 1), xytext=(0, 5), color=style.FG2,
+                ha="right", **name)
+    ax.annotate(f"world average: {wa:.2f} ± {err:.2f}", xy=(wa, 1), xytext=(0, 5), color=WORLD,
+                ha="left", **name)
+    ax.set_yticks(range(3, -1, -1), names)
+    ax.set_xticks([1864.0, 1864.4, 1864.8, 1865.2])
+    ax.xaxis.set_major_formatter(plt.FormatStrFormatter("%.1f"))
+    ax.set(xlabel=rf"fitted mass $\mu$ ({UNIT})", ylabel="PT (MeV/$c$)",
+           xlim=(1863.98, 1865.92), ylim=(lo, hi))
+    _short_box(fig, [ax])
+    ax.xaxis.set_minor_locator(plt.MultipleLocator(0.1))
+    ax.tick_params(axis="x", which="minor", length=1.5)
+    # on the line of the axis label, under the four numbers
+    ax.annotate("a quarter of the rows each", xy=(1, 0), xycoords="axes fraction",
+                xytext=(0, -26.5), textcoords="offset points", color=style.FG2,
+                fontsize=ex.TEXT_PT, ha="right", va="baseline", annotation_clip=False)
     style.save(fig, "viz_p11_pt_quarters")
 
 
@@ -807,31 +853,34 @@ def _corrected():
     opera = [("2011", first, e1, e1), ("2012", final, up, down)]
     fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 2.25))
     bar = dict(fmt="o", ms=6.5, capsize=4, elinewidth=1.6, capthick=1.6, zorder=5)
-    for ax, rows, ref, ref_text, decimals, unit, side in (
-            (left, rk, 1.0, "Standard Model: 1", 3, "", "left"),
-            (right, opera, 0.0, "arrival at the speed of light: 0", 1, " ns", "right")):
+    # Each number stands inside the frame on the free side of its bar: the
+    # slide leaves a box some 135 px high, two rows and one line above them.
+    for ax, rows, ref, ref_text, decimals, unit, sides, ref_side in (
+            (left, rk, 1.0, "Standard Model: 1", 3, "", ("left", "left"), "right"),
+            (right, opera, 0.0, "arrival at the speed of light: 0", 1, " ns", ("left", "right"),
+             "left")):
         ax.axvline(ref, color=style.FG2, lw=1.2, ls="--", zorder=1)
-        for row, (year, value, plus, minus) in zip((1, 0), rows):
+        for row, side, (year, value, plus, minus) in zip((1, 0), sides, rows):
             earlier = row == 1
             ax.errorbar(value, row, xerr=[[minus], [plus]], color=style.FG,
                         mfc=style.BG if earlier else style.FG, mew=1.4, **bar)
             pm = (f"± {plus:.{decimals}f}" if f"{plus:.{decimals}f}" == f"{minus:.{decimals}f}"
                   else f"(+{plus:.{decimals}f}, −{minus:.{decimals}f})")
-            text = f"{year}:  {style.thousands(value, decimals)} {pm}{unit}"
-            ax.annotate(text, xy=(value - minus if side == "left" else value + plus, row),
+            ax.annotate(f"{style.thousands(value, decimals)} {pm}{unit}",
+                        xy=(value - minus if side == "left" else value + plus, row),
                         xytext=(-9 if side == "left" else 9, 0), textcoords="offset points",
                         color=style.FG, fontsize=ex.TEXT_PT, ha="right" if side == "left" else "left",
                         va="center")
-        ax.set_ylim(-0.95, 1.6)
-        ax.set_yticks([])
-        ax.tick_params(axis="y", which="both", left=False, right=False)
-        ax.annotate(ref_text, xy=(ref, -0.62), xytext=(-7 if side == "left" else 7, 0),
-                    textcoords="offset points", color=style.FG2, fontsize=11.5,
-                    ha="right" if side == "left" else "left", va="center")
-    left.set(xlim=(0.545, 1.075), xlabel="$R_K$")
-    right.set(xlim=(-24, 124), xlabel="early arrival of the neutrinos (ns)")
-    style.panel_label(left, "LHCb")
-    style.panel_label(right, "OPERA")
+        ax.set_ylim(-0.62, 1.5)
+        ax.set_yticks([1, 0], [r[0] for r in rows])
+        ax.annotate(ref_text, xy=(ref, 1), xycoords=("data", "axes fraction"), xytext=(0, 5),
+                    textcoords="offset points", color=style.FG2, fontsize=ex.TEXT_PT,
+                    ha=ref_side, va="bottom")
+    left.set(xlim=(0.44, 1.06), xlabel="LHCb, $R_K$")
+    left.set_xticks([0.8, 0.9, 1.0])
+    right.set(xlim=(-18, 88), xlabel="OPERA, early arrival of the neutrinos (ns)")
+    right.set_xticks([0, 20, 40, 60, 80])
+    _short_box(fig, [left, right])
     style.save(fig, "viz_p11_corrected")
 
 
@@ -915,9 +964,10 @@ def _groups20():
     ax.annotate(f"{style.thousands(z[k], 1)} of its ±", xy=(number[k], g[k, 0]), xytext=(8, 0),
                 textcoords="offset points", color=MARK, fontsize=ex.TEXT_PT, ha="left",
                 va="center")
-    ax.legend(loc="lower right", fontsize=11, handletextpad=0.5, labelspacing=0.3)
+    ax.legend(loc="lower right", fontsize=11, handletextpad=0.5, labelspacing=0.3, ncols=2,
+              columnspacing=1.6, borderaxespad=0.4)
     ax.set(xlabel="group", ylabel=rf"fitted mass $\mu$ ({UNIT})", xlim=(lo, hi),
-           ylim=(1862.15, 1866.15))
+           ylim=(1862.0, 1866.15))
     ax.set_xticks(number)
     style.save(fig, "viz_p11_groups20")
 
@@ -934,18 +984,18 @@ def _stopping():
     fig, ax = plt.subplots(figsize=ex.WIDE)
     for level, name in ((3, "3: evidence"), (5, "5: observation")):
         ax.axhline(level, color=style.DIM, lw=1.1, ls="--", zorder=1)
-        ax.text(304, level + 0.12, name, color=style.FG2, fontsize=ex.TEXT_PT, ha="right",
+        ax.text(302, level + 0.12, name, color=style.FG2, fontsize=ex.TEXT_PT, ha="right",
                 va="bottom")
     ax.plot(ks, z, "-", color=style.FG, lw=1.3, zorder=3)
     ax.plot(ks, z, "o", color=style.FG, ms=4.5, zorder=4)
-    for k, key, at in ((50, "first50.z", (-6, 9, "right")), (100, "first100.z", (4, -11, "left")),
+    for k, key, at in ((50, "first50.z", (-2, 10, "center")), (100, "first100.z", (4, -11, "left")),
                        (200, "first200.z", (-4, 10, "right"))):
         zk = _same(d.count(m[:k])["z"], key)
         ax.plot(k, zk, "o", ms=8, mfc=style.BG, mec=MARK, mew=1.8, zorder=5)
         ax.annotate(f"{k} rows: {zk:.1f}", xy=(k, zk), xytext=at[:2], textcoords="offset points",
                     color=MARK, fontsize=ex.TEXT_PT, ha=at[2], va="bottom" if at[1] > 0 else "top")
     ax.set(xlabel="rows read from the start of the file",
-           ylabel="significance $z$", xlim=(10, 306), ylim=(0, 5.9))
+           ylabel="significance $z$", xlim=(10, 306), ylim=(0, 6.2))
     ax.set_xticks(range(20, 301, 40))
     style.save(fig, "viz_p11_stopping")
 

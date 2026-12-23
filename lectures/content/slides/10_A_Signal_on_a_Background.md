@@ -438,7 +438,7 @@ clicks: 3
 <!--
 **Do:** opening state: stretch 1, rows 1–300, z ends at −0.7. → stretch 33: z climbs to 3.5 at row 100, ends at 1.1. → all 305: 80 reach 2 and 29 reach 3 at some look, drawn in orange; at row 300, 4 are at 3 or more. → "D⁰ window": the same stretches, 273 of 305 at 3 or more at row 300.
 **Say:** watched after every 10 rows, one empty window in ten looks at some moment like the start of a peak. Read once, at a number of rows fixed in advance, 4 in 305 do. A real signal keeps climbing; a fluctuation falls back.
-(~3 min)
+(~2.5 min)
 -->
 
 ---
@@ -455,7 +455,7 @@ class: fill
 <!--
 **Say:** the same 305 stretches, read once, at row 300. A z that is a distance in uncertainties must scatter by 1. Divided by √N_bkg alone it scatters by 1.41, and 10 empty windows stand above 3. With the ± of N_bkg in the squares it scatters by 1.00, and 4 do.
 **If asked:** 12 blocks above 2, where the Gaussian gives 6.9. A count near 22 has a longer upper tail than the Gaussian: from the counts' own distribution about 2.5 of 305 are expected above 3. The sidebands are as wide as the window here, so the ± of N_bkg squared is N_bkg itself and the root is √(2 × N_bkg).
-(~1.5 min)
+(~1 min)
 -->
 
 ---
