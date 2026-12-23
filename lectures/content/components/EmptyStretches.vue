@@ -18,7 +18,7 @@
   the first of the file whose z reaches 3 and falls back: 3.5 at row 70, 1.1
   at row 300. Click 2: all 305, those that reach 2 at some look in --warn.
   Click 3: the same 305 stretches read in the D⁰ window (1841–1889 MeV/c²)
-  added in the accent (the axis then reads "z": both windows are drawn). The
+  added in the accent, the readout keeping only its z ≥ 2 group (the axis then reads "z": both windows are drawn). The
   state is Slidev's click; the buttons move it. The lines z = 2 and z = 3
   are named at the right of the frame, clear of the 305 traces; the numbers
   stand at the top of the column and the buttons at its foot, as in
@@ -146,10 +146,13 @@ const lines = computed(() => {
     { label: '*z* ≥ 2 at some look', value: of(reached(E, 2)), tone: 'warn', big: true },
     { label: '*z* ≥ 2 at row 300', value: of(ended(E, 2)) },
     { label: 'one look, expected', value: ex(X.z2), dim: true },
+  ]
+  // click 3 keeps the z ≥ 2 group only, so the D⁰ window's line has room
+  if (step.value === 2) out.push(
     { label: '*z* ≥ 3 at some look', value: of(reached(E, 3)), gap: true },
     { label: '*z* ≥ 3 at row 300', value: of(ended(E, 3)) },
     { label: 'one look, expected', value: ex(X.z3), dim: true },
-  ]
+  )
   if (step.value === 3) {
     const D = S.value.d0
     out.push({ head: 'the same stretches, D^0 window', accent: true })

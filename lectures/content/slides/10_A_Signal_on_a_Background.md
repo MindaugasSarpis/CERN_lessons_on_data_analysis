@@ -432,7 +432,7 @@ clicks: 3
 
 # A Window with No D⁰, Read Every 10 **Rows**
 
-<div class="note-text">305 stretches of 300 rows · window 1899–1909 MeV/c² · <em>z</em> = (window − sidebands) ÷ √(window + sidebands), read every 10 rows.</div>
+<div class="note-text">Window 1899–1909 MeV/c² · <em>z</em> = (window − sidebands) ÷ √(window + sidebands)</div>
 
 <EmptyStretches src="p11_moment" class="fig-fill mt-sm" />
 
