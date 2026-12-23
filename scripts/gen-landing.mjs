@@ -106,7 +106,7 @@ export async function genLanding(manifest, outDir, prefix = '', opts = {}) {
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${all ? 'All lectures · ' : ''}${esc(manifest.course)}</title>${metaTags}
+<title>${all ? 'All lectures · ' : opts.edition ? `Autumn ${esc(opts.edition)} · ` : ''}${esc(manifest.course)}</title>${metaTags}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%237dd3fc'/%3E%3C/svg%3E">
 <style>
   /* Critical: correct first paint before landing.css arrives. */
