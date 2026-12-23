@@ -583,25 +583,20 @@ clicks: 8
 
 ---
 hideInToc: true
+class: demo
+clicks: 27
 ---
 
-# A float32 Near 1880 Is a Whole Number of **8192ths**
+# The First Mass, 1880.649, Written into a **float32**
 
-<FormulaSteps steps="
-  1880 = 11101011000 \; \text{in binary: 11 digits}
-  24 − 11 = 13 \; \text{digits after the point}
-  \text{step} = \frac{1}{2^{13}} = \frac{1}{8192} = 0.000122
-  1880.649 \times 8192 = 15\,406\,276.608 \to 15\,406\,277
-  \text{stored} = \frac{15\,406\,277}{8192} = 1880.6490478515625
-" />
-
-<div v-click class="note-text mt-md">0.00005 above the mass in the file. From 2048 on: 12 digits after the point, a step of 0.000244.</div>
+<MassIntoBits src="p02_moment" class="fig-fill mt-sm" />
 
 <!--
-**Say:** 24 digits are kept in all; the whole part of the mass takes 11 of them, so the last of the 13 places after the point is 2⁻¹³, one 8192th. Every float32 between 1024 and 2048 is a whole number of these steps; the mass falls between two and takes the nearer one.
-**Ask:** the step for a mass above 2048? One digit more before the point, one fewer after it: twice the step.
-**If asked:** the floats beside it are 1880.64892578125 and 1880.649169921875. For 0.1 the step is 2⁻²⁷: 0.1 × 2²⁷ = 13 421 772.8, rounded to 13 421 773.
-(~2.5 min)
+**Do:** one click a digit; before each, the room calls 1 or 0. Whole part, the largest place first: 1880 − 1024 = 856, 1; 856 − 512 = 344, 1; 344 − 256 = 88, 1; 88 < 128, 0; 88 − 64 = 24, 1; 24 < 32, 0; 24 − 16 = 8, 1; 8 − 8 = 0, 1; nothing left: 4, 2, 1 take 0. After the point, double and read the digit before the point: 0.649 → 1.298, 1; 0.596, 0; 1.192, 1; 0.384, 0; 0.768, 0; 1.536, 1; 1.072, 1; 0.144, 0; 0.288, 0; 0.576, 0; 1.152, 1; 0.304, 0; 0.608, 0. The 24 squares are full. One more doubling, 1.216: the 25th digit is 1 with 0.216 left, more than half a place, so the last digit goes up, `…100` to `…101`. Then the point moves 10 places left, × 2¹⁰: sign 0, power 10 + 127 = 137 = `10001001`; the leading 1 is always 1 and is not stored. Then the bytes: `44 EB 14 C5`. Last click: back.
+**Ask:** before each digit: 1 or 0? Before the 25th: up or down? Before the last click: above or below 1880.649?
+**Say:** at the end: with 13 places after the point, the 24 digits read as one whole number count steps of 1 ÷ 8192: 15 406 277 ÷ 8192 = 1880.6490478515625, 0.0000479 above the mass in the file. These four bytes are the mass as a number: 4 bytes, where the text took 8.
+**If asked:** the floats beside it are 1880.64892578125 and 1880.649169921875. Above 2048 one more digit stands before the point and one fewer after it: the step doubles to 0.000244. For 0.1 the step is 1 ÷ 2²⁷: 0.1 × 2²⁷ = 13 421 772.8, rounded to 13 421 773.
+(~4 min)
 -->
 
 ---
