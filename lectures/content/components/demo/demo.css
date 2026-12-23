@@ -278,3 +278,9 @@
    larger box. Pointer positions go through getScreenCTM (DemoPlot.vue), which
    includes the zoom. */
 .stage .slidev-layout .demo-frame { zoom: 1.15; }
+/* PeakFit (Lecture 10, "The Fitted Model and Its Pulls") has the deck's
+   densest side column: five sliders, four buttons and seven readout rows.
+   At 1.15 its last rows leave the frame (check-demos, 34 px), so it is
+   drawn 1.05 × : still larger than an ordinary deck, the whole demo at one
+   scale. */
+.stage .slidev-layout .demo-frame.pkf { zoom: 1.05; }
