@@ -249,3 +249,22 @@ change. Newest at the bottom.
 - **Installs on macOS** (22 December 2026): Git comes with Apple's developer tools, by
   `git --version` in Seminar 3; Miniforge by its own installer in Seminar 4; Homebrew is
   optional. No install is left for home.
+- **Lecture 2 trial: the main moment and the stage look** (23 Dec 2026,
+  branch `l2-trial`, for the owner to judge before the other lectures).
+  The moment writes the file's first mass, 1880.649, into a float32 one
+  digit a click (slide 29, `MassIntoBits.vue`, numbers from
+  `figures/src/data2027/p2_moment.py`, checked against Python's float32):
+  the whole part by the places of two, the part after the point by
+  doubling, the 25th digit and the rounding, sign, power + 127, the bytes
+  `44 EB 14 C5`, and back as 15 406 277 ÷ 8192 = 1880.6490478515625. Chosen
+  over an integer through the adder and over 0.1 in a sum because the
+  lecture opens on "1880.649: 8 bytes as text, 4 as a number" and asserted
+  those four bytes; the moment derives them and shows the rounding a fixed
+  width costs, each step by one rule the room can apply before the click.
+  (A float32 sum of all 91 583 masses misses the mean by only 0.0064 MeV,
+  too small to carry a moment.) The adder keeps its own moment (the room
+  with the carry card, the gate demo). It replaces the 8192ths slide;
+  FloatBits and Binary Places lose the walk through the mass: 126 min, as
+  before. The deck uses the stage kit of the Lecture 10 trial unchanged
+  (`"stage": true`) plus rules in the same STAGE blocks; 13 dense slides
+  split in place, 77 → 90 slides, same content and order.
