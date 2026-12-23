@@ -278,3 +278,16 @@
    larger box. Pointer positions go through getScreenCTM (DemoPlot.vue), which
    includes the zoom. */
 .stage .slidev-layout .demo-frame { zoom: 1.15; }
+/* Two demos of Lecture 2 whose drawing is a diagram with its own text (the
+   full adder's circuit, the rows and cells of SeekRow) need the plot's width
+   more than the side column does: at the stage scale the side is 12.5rem,
+   not 15.5 (the circuit is drawn at 0.72 of its units instead of 0.60, so the
+   labels of A and B clear each other; GateAdder sets a gate's name to its
+   gate below 0.82). */
+.stage .slidev-layout .demo-frame.ga,
+.stage .slidev-layout .demo-frame.sk { --demo-side: 12.5rem; }
+/* FloatBits (Lecture 2) has the tallest side column: three rows of controls
+   and a readout of nine lines. Under a caption of two lines it stood 13 px
+   below its frame at 1.15, so it is drawn 1.08 × (its 32 squares come out
+   wider than at 1.15, the plot being wider in its own units). */
+.stage .slidev-layout .demo-frame.fb { zoom: 1.08; }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="676.8pt" height="286.4pt" viewBox="0 0 676.8 286.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="520.56pt" height="216pt" viewBox="0 0 520.56 216" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,18 +20,18 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 286.4 
-L 676.8 286.4 
-L 676.8 0 
+   <path d="M 0 216 
+L 520.56 216 
+L 520.56 0 
 L 0 0 
-L 0 286.4 
+L 0 216 
 z
 " style="fill: none"/>
   </g>
   <g id="axes_1">
    <g id="text_1">
     <!-- 10 -->
-    <g style="fill: #f2f5f9" transform="translate(16.16 122.983529) scale(0.304 -0.304)">
+    <g style="fill: #f2f5f9" transform="translate(19.114205 100.8) scale(0.256 -0.256)">
      <defs>
       <path id="SpaceGroteskDiagram-700-39" d="M 1651 0 
 L 1651 3878 
@@ -76,7 +76,7 @@ z
    </g>
    <g id="text_2">
     <!-- 3 -->
-    <g style="fill: #f2f5f9" transform="translate(51.2 109.539576) scale(0.20672 -0.20672)">
+    <g style="fill: #f2f5f9" transform="translate(48.873467 90.048) scale(0.17408 -0.17408)">
      <defs>
       <path id="SpaceGroteskDiagram-700-3b" d="M 1946 -90 
 Q 1440 -90 1049 89 
@@ -119,7 +119,7 @@ z
    </g>
    <g id="text_3">
     <!-- 1000 -->
-    <g style="fill: #7dd3fc" transform="translate(23.264813 179.891106) scale(0.184 -0.184)">
+    <g style="fill: #7dd3fc" transform="translate(24.453842 136.736) scale(0.16 -0.16)">
      <defs>
       <path id="SpaceGroteskDiagram-400-39" d="M 1645 0 
 L 1645 4134 
@@ -166,7 +166,7 @@ z
    </g>
    <g id="text_4">
     <!-- 10 × 10 × 10 -->
-    <g style="fill: #f2f5f9" transform="translate(9.953 250.395859) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(8.333092 204.4288) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-400-3" transform="scale(0.015625)"/>
       <path id="SpaceGroteskDiagram-400-13f" d="M 1050 966 

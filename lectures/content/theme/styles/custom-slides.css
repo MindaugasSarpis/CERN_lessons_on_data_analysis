@@ -1017,3 +1017,17 @@
   margin-left: -1.5rem;
   margin-right: -1.5rem;
 }
+
+/* Added with the Lecture 2 trial (23 Dec 2026), same scale:
+     a code block in a card     14 → 19 px on 28 px lines (with the card text)
+     the static bulbs (BitBulbs static)   drawn 1.45 ×: its readout reads as
+                                card text (15.2 → 22 px), its place values
+                                as a caption (15.6 → 22.7 px is the plot's
+                                own label size; the bulbs grow with them) */
+.stage .slidev-layout .slidev-code-wrapper,
+.stage .slidev-layout pre.slidev-code,
+.stage .slidev-layout pre.shiki {
+  --slidev-code-font-size: 19px;
+  --slidev-code-line-height: 28px;
+}
+.stage .slidev-layout .bb-static { zoom: 1.45; }

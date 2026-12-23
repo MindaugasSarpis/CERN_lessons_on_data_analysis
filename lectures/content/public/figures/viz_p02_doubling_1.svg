@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="676.8pt" height="256pt" viewBox="0 0 676.8 256" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="520.8pt" height="183.2pt" viewBox="0 0 520.8 183.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,23 +20,23 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 256 
-L 676.8 256 
-L 676.8 0 
+   <path d="M 0 183.2 
+L 520.8 183.2 
+L 520.8 0 
 L 0 0 
-L 0 256 
+L 0 183.2 
 z
 " style="fill: none"/>
   </g>
   <g id="axes_1">
    <g id="line2d_1">
-    <path d="M 313.6 14.027397 
-L 313.6 245.479452 
-" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #33373d; stroke-width: 0.8"/>
+    <path d="M 209.6 7.6 
+L 209.6 174 
+" clip-path="url(#pe6f31cfd51)" style="fill: none; stroke: #33373d; stroke-width: 0.8"/>
    </g>
    <g id="text_1">
     <!-- 0.625 -->
-    <g style="fill: #f2f5f9" transform="translate(16 26.023496) scale(0.144 -0.144)">
+    <g style="fill: #f2f5f9" transform="translate(6.4 18.9824) scale(0.144 -0.144)">
      <defs>
       <path id="SpaceGroteskDiagram-700-38" d="M 2074 -90 
 Q 1280 -90 800 348 
@@ -200,7 +200,7 @@ z
    </g>
    <g id="text_2">
     <!-- digit -->
-    <g style="fill: #c3ccd8" transform="translate(160.277875 24.916296) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(131.477875 17.8752) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-21" d="M 1856 -90 
 Q 1453 -90 1113 102 
@@ -322,7 +322,7 @@ z
    </g>
    <g id="text_3">
     <!-- keep -->
-    <g style="fill: #c3ccd8" transform="translate(216 24.916296) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(168 17.8752) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-28" d="M 531 0 
 L 531 4480 
@@ -413,7 +413,7 @@ z
    </g>
    <g id="text_4">
     <!-- 0.625 -->
-    <g style="fill: #f2f5f9" transform="translate(14.381875 63.024214) scale(0.136 -0.136)">
+    <g style="fill: #f2f5f9" transform="translate(4.03 42.8576) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceMono-Regular-204" d="M 1958 -90 
 Q 1222 -90 803 380 
@@ -583,7 +583,7 @@ z
    </g>
    <g id="text_5">
     <!-- × 2 = 1.25 -->
-    <g style="fill: #f2f5f9" transform="translate(62.4 63.024214) scale(0.136 -0.136)">
+    <g style="fill: #f2f5f9" transform="translate(48 42.8576) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceMono-Regular-2b1" d="M 1018 973 
 L 691 1299 
@@ -645,7 +645,7 @@ z
    </g>
    <g id="text_6">
     <!-- 1 -->
-    <g style="fill: #7dd3fc" transform="translate(168.638188 63.024214) scale(0.136 -0.136)">
+    <g style="fill: #7dd3fc" transform="translate(140.083 42.8576) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceMono-Bold-205" d="M 422 0 
 L 422 806 
@@ -669,7 +669,7 @@ z
    </g>
    <g id="text_7">
     <!-- 0.25 -->
-    <g style="fill: #fb9584" transform="translate(216 63.024214) scale(0.136 -0.136)">
+    <g style="fill: #fb9584" transform="translate(168 42.8576) scale(0.128 -0.128)">
      <use xlink:href="#SpaceMono-Regular-204"/>
      <use xlink:href="#SpaceMono-Regular-24c" transform="translate(61.203125 0)"/>
      <use xlink:href="#SpaceMono-Regular-206" transform="translate(122.40625 0)"/>
@@ -678,7 +678,7 @@ z
    </g>
    <g id="text_8">
     <!-- 0.25 -->
-    <g style="fill: #fb9584" transform="translate(22.7055 94.585858) scale(0.136 -0.136)">
+    <g style="fill: #fb9584" transform="translate(11.864 65.2576) scale(0.128 -0.128)">
      <use xlink:href="#SpaceMono-Regular-204"/>
      <use xlink:href="#SpaceMono-Regular-24c" transform="translate(61.203125 0)"/>
      <use xlink:href="#SpaceMono-Regular-206" transform="translate(122.40625 0)"/>
@@ -687,7 +687,7 @@ z
    </g>
    <g id="text_9">
     <!-- × 2 = 0.5 -->
-    <g style="fill: #f2f5f9" transform="translate(62.4 94.585858) scale(0.136 -0.136)">
+    <g style="fill: #f2f5f9" transform="translate(48 65.2576) scale(0.128 -0.128)">
      <use xlink:href="#SpaceMono-Regular-2b1"/>
      <use xlink:href="#SpaceMono-Regular-24a" transform="translate(61.203125 0)"/>
      <use xlink:href="#SpaceMono-Regular-206" transform="translate(122.40625 0)"/>
@@ -701,7 +701,7 @@ z
    </g>
    <g id="text_10">
     <!-- 0 -->
-    <g style="fill: #7dd3fc" transform="translate(168.638188 94.585858) scale(0.136 -0.136)">
+    <g style="fill: #7dd3fc" transform="translate(140.083 65.2576) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceMono-Bold-204" d="M 1958 -90 
 Q 1190 -90 748 380 
@@ -746,7 +746,7 @@ z
    </g>
    <g id="text_11">
     <!-- 0.5 -->
-    <g style="fill: #fb9584" transform="translate(216 94.585858) scale(0.136 -0.136)">
+    <g style="fill: #fb9584" transform="translate(168 65.2576) scale(0.128 -0.128)">
      <use xlink:href="#SpaceMono-Regular-204"/>
      <use xlink:href="#SpaceMono-Regular-24c" transform="translate(61.203125 0)"/>
      <use xlink:href="#SpaceMono-Regular-209" transform="translate(122.40625 0)"/>
@@ -754,7 +754,7 @@ z
    </g>
    <g id="text_12">
     <!-- 0.625 in binary: 0.10… -->
-    <g style="fill: #f2f5f9" transform="translate(16 240.120104) scale(0.136 -0.136)">
+    <g style="fill: #f2f5f9" transform="translate(6.4 170.8576) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceMono-Bold-24c" d="M 1958 -90 
 Q 1709 -90 1529 86 
@@ -1117,7 +1117,7 @@ z
    </g>
    <g id="text_13">
     <!-- 0.1 -->
-    <g style="fill: #f2f5f9" transform="translate(344 26.023496) scale(0.144 -0.144)">
+    <g style="fill: #f2f5f9" transform="translate(236.8 18.9824) scale(0.144 -0.144)">
      <defs>
       <path id="SpaceGroteskDiagram-700-39" d="M 1651 0 
 L 1651 3878 
@@ -1139,8 +1139,8 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pc9710e68f2">
-   <rect x="0" y="0" width="676.8" height="256"/>
+  <clipPath id="pe6f31cfd51">
+   <rect x="0" y="0" width="520.8" height="183.2"/>
   </clipPath>
  </defs>
 </svg>

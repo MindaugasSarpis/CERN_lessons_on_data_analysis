@@ -78,8 +78,10 @@ const is2027 = (deck) => deck.edition === 2027;
 const ROWS_PER_SLIDE = 9;
 // A deck in stage mode ("stage": true in decks.json: larger type, see
 // theme/styles/custom-slides.css, STAGE) puts fewer rows on a slide; a
-// symbol's meaning wraps more than a term's.
-const STAGE_ROWS = { glossary: 6, symbols: 4 };
+// symbol's meaning wraps more than a term's. (5 terms, not 6, since the
+// Lecture 2 trial: six rows with one meaning of three lines stood 7 px over
+// the frame, "floating-point number" to "storage".)
+const STAGE_ROWS = { glossary: 5, symbols: 4 };
 
 // ---------- slides as Slidev numbers them ----------
 

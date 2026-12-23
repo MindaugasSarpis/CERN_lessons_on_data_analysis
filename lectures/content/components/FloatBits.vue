@@ -117,7 +117,7 @@ const bitList = computed(() => {
   })
 })
 const geo = computed(() => {
-  const gapSign = 16                                  // between the sign and the power
+  const gapSign = box.w < 660 ? 26 : 16               // between the sign and the power; wider in a narrow plot, for the names
   const gapLead = 30                                  // between the power and the digits: the leading "1."
   const cw = Math.max(8, Math.min(22, (box.w - 4 - gapSign - gapLead) / 32))
   const total = 32 * cw + gapSign + gapLead
@@ -135,7 +135,8 @@ const groups = computed(() => {
   const span = (a, b) => ({ x0: g.x(a), x1: g.x(b) + g.cw, mid: (g.x(a) + g.x(b) + g.cw) / 2 })
   return [
     { id: 'sign', name: 'sign', ...span(0, 0), anchor: 'start' },
-    { id: 'power', name: 'power of two, 8 bits', ...span(1, 8), anchor: 'middle' },
+    // in a narrow plot the name is wider than its eight squares: it starts with them, clear of "sign"
+    { id: 'power', name: 'power of two, 8 bits', ...span(1, 8), anchor: g.cw * 8 < 150 ? 'start' : 'middle' },
     { id: 'digits', name: 'digits, 23 bits', ...span(9, 31), anchor: 'middle' },
   ]
 })
