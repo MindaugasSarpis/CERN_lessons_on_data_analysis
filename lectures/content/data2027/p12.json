@@ -742,25 +742,73 @@
      "seed": null,
      "first": [
       1982,
-      1988,
-      2019,
-      2020,
-      1977
+      1972,
+      1974,
+      2012,
+      1981
      ],
-     "error": "0.010280",
-     "sha256_16": "76963e03f00bd845"
+     "error": "0.010073",
+     "sha256_16": "90069b4da9588751"
     },
     {
      "seed": null,
      "first": [
-      2005,
-      1999,
-      2014,
-      1987,
-      1982
+      2004,
+      2017,
+      1970,
+      1986,
+      1971
      ],
-     "error": "0.009730",
-     "sha256_16": "92a415d3e466eae8"
+     "error": "0.009861",
+     "sha256_16": "1e91914547c5e466"
+    },
+    {
+     "seed": null,
+     "first": [
+      1984,
+      1988,
+      1999,
+      1976,
+      1985
+     ],
+     "error": "0.009544",
+     "sha256_16": "3e9348f29afc7c09"
+    },
+    {
+     "seed": null,
+     "first": [
+      1992,
+      1977,
+      1995,
+      1978,
+      1996
+     ],
+     "error": "0.009867",
+     "sha256_16": "aad14026e97de8b4"
+    },
+    {
+     "seed": null,
+     "first": [
+      1978,
+      2016,
+      1980,
+      2005,
+      2000
+     ],
+     "error": "0.009912",
+     "sha256_16": "c883fd3fb6dbb4b2"
+    },
+    {
+     "seed": null,
+     "first": [
+      1997,
+      1976,
+      1996,
+      2011,
+      1981
+     ],
+     "error": "0.008975",
+     "sha256_16": "5d29b7f087a67c1c"
     },
     {
      "seed": 2027,
@@ -800,7 +848,15 @@
     }
    ],
    "unit": "°C per decade",
-   "how": "figures/data/p12/trend_resampled.py: 1000 draws of the 56 years, each put back; ± = the scatter of the 1000 slopes; seed null = no seed (recorded 22 Dec 2026, not repeatable)"
+   "how": "figures/data/p12/trend_resampled.py: 1000 draws of the 56 years, each put back; ± = the scatter of the 1000 slopes; seed null = no seed (recorded 2026-12-31 with Python 3.14.4, figures/data/p12/unseeded_runs.json, not repeatable)"
+  },
+  "seed_unseeded_error_range": {
+   "value": [
+    0.008975,
+    0.010073
+   ],
+   "unit": "°C per decade",
+   "how": "smallest and largest ± of the 6 recorded runs without a seed"
   },
   "seed_rule": {
    "value": [

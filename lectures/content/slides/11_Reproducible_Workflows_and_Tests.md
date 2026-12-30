@@ -276,7 +276,7 @@ hideInToc: true
 class: demo
 ---
 
-# The Byte Sum of One Row, and the Row with One Digit **Changed**
+# The Byte Sum Before and After One Digit **Changes**
 
 <TextBytes mode="sum" src="p12_row" checksum-label="checksum: last byte of the sum" instruction="Change the last digit; read the sum and its last byte." class="fig-fill mt-sm" />
 
@@ -577,31 +577,23 @@ b78354819c20b611…  results/anomalies.csv
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # The Seed of a Step That Draws at **Random**
 
-<div class="card card-primary pad-compact table-compact mt-sm">
+<div class="note-text">±: the scatter of 1000 slopes, each fitted to 56 years drawn from the 56, each put back. A <strong>seed</strong>: where the draws start.</div>
 
-| Run | First years drawn | ± of GISTEMP's trend, °C per decade | sha256 of the file |
-|--|--|--|--|
-| no seed, run 1 | 1982, 1988, 2019, … | 0.0103 | `76963e03f00bd845…` |
-| no seed, run 2 | 2005, 1999, 2014, … | 0.0097 | `92a415d3e466eae8…` |
-| seed 2027, run 1 | <span v-click="1">1976, 1995, 1970, …</span> | <span v-click="1">0.0094</span> | <span v-click="1"><code>ba818f81bce68d1b…</code></span> |
-| seed 2027, run 2 | <span v-click="2">1976, 1995, 1970, …</span> | <span v-click="2">0.0094</span> | <span v-click="2"><code>ba818f81bce68d1b…</code></span> |
-
-</div>
-
-<div class="note-text mt-md">±: the scatter of 1000 slopes, each of 56 years drawn from the 56, each put back. A <strong>seed</strong>: the number the draws start from.</div>
+<SeededDraws src="p12_seeds" class="fig-fill mt-sm" />
 
 <!--
-**Say:** another way to a ±, without a formula: draw 56 of the 56 years at random, a year may come twice; fit the line; do it 1000 times; the slopes scatter by about 0.010. The two runs without a seed answer alike, and no checksum can match.
-**Ask:** before the clicks: the program is started with the number 2027, twice. What happens?
-**Do:** click for run 1, click for run 2: the same years, the same ±, the same checksum.
-**Say:** a computer's random numbers come from a rule, each from the one before; the seed is where the rule starts. A seed makes the digits repeat; it does not make them truer: seed 1 gives 0.0098. So the script names its seed, and a second seed is tried once: here the ± stays at 0.009 to 0.010.
-**If asked:** these ± are a little above the 0.0087 of the trend's slide: the formula takes one scatter for all years, and the last 14 years scatter more about the line, 0.12 °C against 0.09 to 0.10.
-**If asked:** 1000 draws leave the ± itself uncertain by about 2%, 0.0002. Python keeps the sequence of `random()` for a seed from version to version; 3.11 and 3.14 give this checksum.
-(~2.5 min)
+**Say:** another way to a ±, without a formula: draw 56 of the 56 years at random, a year may come twice; fit the line; do it 1000 times; the slopes scatter by about 0.010.
+**Do:** "no seed", press "run" twice: other years, 0.0101 and then 0.0099, two checksums.
+**Ask:** before the next press: the program is started with the seed 2027, twice. What happens?
+**Do:** "seed 2027", "run" twice: 1976, 1995, 1970, … both times, 0.0094, `ba818f81bce68d1b` both times. "seed 1": 0.0098.
+**Say:** a computer's random numbers come from a rule, each from the one before; the seed is where the rule starts. A seed makes the digits repeat; it does not make them truer. So the script names its seed, and a second seed is tried once: here the ± stays at 0.009 to 0.010.
+**If asked:** these ± are a little above the 0.0087 of the trend's slide: the formula takes one scatter for all years, and the last 14 years scatter more about the line, 0.12 °C against 0.09 to 0.10. 1000 draws leave the ± itself uncertain by about 2%. Python keeps the sequence of `random()` for a seed from version to version; 3.11 and 3.14 give this checksum. The runs without a seed were recorded on 31 December 2026.
+(~3.5 min)
 -->
 
 ---
@@ -680,7 +672,7 @@ hideInToc: true
 
 # **Tests**
 
-A fact known without the code, checked by the code on every run.
+A test: an answer known in advance, checked on every run.
 
 <!--
 (~0.5 min)
@@ -766,19 +758,22 @@ assert mean(four) == 1.0475, mean(four)   # AssertionError
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # The Size of the Difference Between the Computed Mean and **1.0475**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p12_tolerance.svg">
+<div class="note-text">A test passes when the difference is at most the <strong>tolerance</strong>. 0.85 is stored as 0.84999999999999997780.</div>
 
-<div class="note-text mt-sm">Close enough: the two numbers differ by at most the <strong>tolerance</strong>. 0.85 is stored as 0.84999999999999997780.</div>
+<ToleranceWindow src="p12_tolerance" class="fig-fill mt-sm" />
 
 <!--
-**Say:** on a logarithmic axis each mark is ten times the one before. 0.85 has no exact form in bits; the computer keeps the nearest number it can, a hair below. Each of the four values is stored a hair off, and their sum is rounded once more. The code is right; `==` asks for more digits than a float can promise.
-**If asked:** on Python 3.11 the same line passes: its `sum` returns exactly 4.19 (checked on 3.11.18).
-(~2 min)
+**Say:** on a logarithmic axis each mark is ten times the one before. 0.85 has no exact form in bits; the computer keeps the nearest number it can, a hair below. Each of the four values is stored a hair off, and their sum is rounded once more: the right code misses 1.0475 by 2.2 × 10⁻¹⁶. A `mean` that divides by N − 1 misses it by 0.35.
+**Do:** opening state "==": tolerance 0, both tests fail. Hand the slider to the room.
+**Ask:** a tolerance that passes the right code and stops the wrong one?
+**Do:** drag through the room's answers; then press "10⁻⁹", the tolerance of the code on the next slide. Past 0.0001 °C, the last digit written of 1.0475, a test lets through a miss that the written number would show.
+**If asked:** on Python 3.11 the same line passes with `==`: its `sum` returns exactly 4.19 (checked on 3.11.18).
+(~3 min)
 -->
 
 ---
@@ -791,10 +786,6 @@ hideInToc: true
 
 <FormulaSteps class="mt-sm" steps="
   |\text{result} − \text{expected}| \le \text{tolerance}
-  |1.0474999999999999 − 1.0475| \le 10^{−9}
-  2.2 \times 10^{−16} \le 10^{−9} \quad \text{true}
-  |1.3967 − 1.0475| \le 10^{−9}
-  0.35 \le 10^{−9} \quad \text{false}
 " />
 
 ```py {monaco-run} {autorun:false}
@@ -804,16 +795,16 @@ print(size, size <= 1e-9)  # 2.2...e-16 True
 ```
 
 <!--
-**Do:** click through, then ▶.
-**Say:** the tolerance is chosen far above the rounding, 10⁻¹⁶, and far below the last digit written, 0.0001 °C. 1.3967 is what a `mean` gives that divides by N − 1.
-(~3 min)
+**Do:** ▶.
+**Say:** the tolerance is chosen far above the rounding, 10⁻¹⁶, and far below the last digit written, 0.0001 °C.
+(~2 min)
 -->
 
 ---
 hideInToc: true
 ---
 
-# A Test That Cannot Fail and a Test Seen to **Fail**
+# Which Test Stops the Mean **1.3967**
 
 <div class="grid-2 gap-md mt-md">
 
@@ -860,7 +851,7 @@ print(trend(years, line))   # 0.2
 assert abs(trend(years, line) - 0.20) <= 1e-9
 ```
 
-<div class="note-text mt-md">Made from the answer: 0.02 °C per year is 0.20 °C per decade. A method is tried first where the answer is known.</div>
+<div class="note-text mt-md">Made from the answer: 0.02 °C per year is 0.20 °C per decade.</div>
 
 <!--
 **Say:** nobody knows the true trend of the Earth, so the real series cannot test `trend`. A series made from a chosen slope can: put 0.20 in, get 0.20 out. `trend(years, values)` returns °C per decade; its body is not on the slide, and the test does not need it.
@@ -999,7 +990,7 @@ hideInToc: true
 
 </MachineCheck>
 
-<div class="note-text mt-sm">A plain subtraction gives 1.28 − 1.19 = 0.09 °C: the offset of the two baselines, not a disagreement.</div>
+<div class="note-text mt-sm">A plain subtraction gives 1.28 − 1.19 = 0.09 °C, the offset of the two baselines; on 1961–1990 both give 1.18.</div>
 
 <!--
 **Say:** the first check is a known answer again: a series compared with itself must differ by nothing, whatever baseline it is on; a method that reports 0.10 there has measured the baseline. The machines' "up to 0.03" is true: the difference in one year depends on the period both are moved to, because the two series do not drift by the same amount; on 1991–2020 it is 0.029.
@@ -1050,7 +1041,7 @@ hideInToc: true
 class: fill
 ---
 
-# Two Packages Asked For, and the Packages They **Bring**
+# 80 Packages Installed for the Two **Requested**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p12_packages.svg">
 
@@ -1216,7 +1207,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# A Result Tried in Another Folder, Laptop and **Year**
+# What Each Rebuild Finds **Missing**
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
@@ -1265,7 +1256,7 @@ layout: section
 hideInToc: true
 ---
 
-# Data for **Others**
+# Sharing Data with **Others**
 
 What a stranger needs in order to use a file, and what must not be published.
 
@@ -1404,14 +1395,14 @@ class: demo
 
 <div class="note-text">HadCRUT5 minus GISTEMP. Both on 1961–1990: 0.04 °C apart in a typical year.</div>
 
-<TwoTeams src="p12_two_teams" mode="difference" :starts="[1970, 1980, 1990, 2000]" sync-id="difference" class="fig-fill mt-sm" />
+<TwoTeams src="p12_two_teams" mode="difference" :starts="[1970, 1980, 1990, 2000]" both sync-id="difference" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state "own baselines": HadCRUT5 below GISTEMP in 137 of 146 years, mean −0.083 °C, 27 years within ± 0.05 °C, 50 inside the band. Press "both on 1961–1990": the bars scatter around zero, 104 of 146 within ± 0.05 °C, the largest +0.15 °C in 1937, inside the band in 128 of 146. Press "line from 1970": +0.0046 ± 0.0016 °C per decade; the differences scatter about it by 0.020 °C. Then 1980: +0.0009 ± 0.0020; 1990: −0.0056 ± 0.0026; 2000: −0.0097 ± 0.0036.
+**Do:** opening state "both on 1961–1990", as the series slide ended: the bars scatter around zero, 104 of 146 within ± 0.05 °C, the largest +0.15 °C in 1937, inside the band in 128 of 146. Press "line from 1970": +0.0046 ± 0.0016 °C per decade; the differences scatter about it by 0.020 °C. Then 1980: +0.0009 ± 0.0020; 1990: −0.0056 ± 0.0026; 2000: −0.0097 ± 0.0036.
 **Ask:** before 1990: will the sign stay?
 **Say:** the slope of this line is the difference of the two trends, and it has a ± of its own. From 1970 it is 2% of the trend, from 2000 4%, with the other sign: the differences do not follow one line, so no single number says how the two teams drift apart. The start year is named beside the slope.
-**If asked:** the band is HadCRUT5's own 95% interval for each year, from its annual file: 0.12 °C each way in 1880, 0.10 in 1950, 0.04 in 2024. The close agreement does not show that the thermometers are right: the teams use mostly the same ones (GHCN v4 and ERSST v5; CRUTEM5 and HadSST4), and a systematic error of theirs is in both series.
-(~4 min)
+**If asked:** the band is HadCRUT5's own 95% interval for each year, from its annual file: 0.12 °C each way in 1880, 0.10 in 1950, 0.04 in 2024. The close agreement does not show that the thermometers are right: the teams use mostly the same ones (GHCN v4 and ERSST v5; CRUTEM5 and HadSST4), and a systematic error of theirs is in both series. "own baselines" shows the offset again: below zero in 137 of 146 years, mean −0.083 °C.
+(~3 min)
 -->
 
 ---
@@ -1604,7 +1595,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Exact on any line, so it passes all four known-answer tests. What separates the two methods is the ±.</div>
+<div class="note-text mt-md">Exact on any line, so it passes all four known-answer tests. The two methods differ in the ±: 0.0087 against 0.027.</div>
 
 ---
 hideInToc: true
@@ -1792,7 +1783,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The System Too: **Containers**
+# What a Container Image Keeps Beyond **environment.yml**
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
