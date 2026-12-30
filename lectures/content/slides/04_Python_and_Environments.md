@@ -78,10 +78,10 @@ class: demo
 
 <div class="note-text"><code>sdev</code>: how much the days of one month differ, in ppm. Negative: no information (Scripps, to April 1974) or an interpolated month (NOAA).</div>
 
-<AverageWithMark src="p4_co2" class="fig-fill mt-sm" />
+<AverageWithMark src="p4_co2" :script="false" class="fig-fill mt-sm" />
 
 <!--
-**Do:** AVERAGE (12 cells lit, −3.11), AVERAGEIF (8 lit, 0.33), script (`8 0.33`), then the switch to "whole column": −1.99, 0.51, `629 0.51`.
+**Do:** AVERAGE (12 cells lit, −3.11), AVERAGEIF (8 lit, 0.33), then the switch to "whole column": −1.99 and 0.51.
 **Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. The sheet's rows 233 to 244 are the twelve months of 1974.
 **If asked:** some spreadsheets write `,` between arguments; a Lithuanian system may not read `315.71` as a number at all.
 (~4 min)
@@ -170,7 +170,7 @@ layout: section
 hideInToc: true
 ---
 
-# A Program, Grown in **Steps**
+# Steps of a **Program**
 
 From one value to the rise per decade.
 
@@ -320,7 +320,7 @@ print(parts[3] + "1")     # 315.711
 hideInToc: true
 ---
 
-# Text Is Not a **Number**: `float()`
+# Text to Number: `float()`
 
 ````md magic-move {lines: true}
 ```py
@@ -1465,7 +1465,7 @@ hideInToc: true
 
 | | |
 |--|--|
-| Rise per decade | 8.64 and 26.34 ppm: 0.86 and 2.63 ppm per year, 3.05 times |
+| Rise per decade | 8.64 and 26.34 ppm: 0.86 and 2.63 ppm per year; the last decade 3.05 times the first |
 | Mean of `sdev` | sheet −1.99; script 0.51 from 629 rows |
 
 </div>
