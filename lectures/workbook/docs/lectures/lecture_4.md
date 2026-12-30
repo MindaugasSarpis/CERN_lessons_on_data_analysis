@@ -33,7 +33,7 @@ and Data Structures (a loop with a step counter).
    without its marks (demo); the 65 536 rows of the old `.xls` format and
    the 15 841 cases left out of England's figures; spreadsheet errors in
    published research.
-3. **A program, grown in steps** (slides 10–38): a typed command starts
+3. **Steps of a program** (slides 10–38): a typed command starts
    Python; a name for a value; a list; a number read from a file is text;
    `float()`; `count = count + 1`; `for`; three students run the loop (with
    the room); the mean as total ÷ count; the loop turn by turn (demo); the
@@ -135,7 +135,7 @@ The quick check of slide 9 uses `ndays`: in 1974 four months hold −1 and
 eight add to 189 days; `AVERAGE` gives (189 − 4) ÷ 12 = 15.4 days, a
 number that does not look wrong. Without the marks: 189 ÷ 8 = 23.6 days.
 
-### A program, grown in steps (slides 10–38)
+### Steps of a program (slides 10–38)
 
 A typed command starts a program: `python rise.py` makes the shell start
 `python`, which reads the text file `rise.py` from the top and runs it
@@ -151,7 +151,13 @@ is text: `"315.71"` is six characters, stored as the bytes 33 31 35 2E 37
 31. `line.split(",")` is a method, a function that belongs to the text,
 and cuts the line into 8 texts. `"315.71" + "1"` joins texts into
 `315.711`; `float("315.71") + 1` is the number 316.71; `float("average")`
-stops with `ValueError`. A value has a type: `str`, `float`, `int`.
+stops with `ValueError`. With April 1958's value, `"315.71" + "317.45"`
+joins two texts into `'315.71317.45'`, and `float("315.71") +
+float("317.45")` adds two numbers, 633.16. A text and a number do not mix:
+`"315.71" + 1` stops with `TypeError: can only concatenate str (not "int")
+to str`, `float("315.71") + "317.45"` with `TypeError: unsupported operand
+type(s) for +: 'float' and 'str'`. A value has a type: `str`, `float`,
+`int`.
 
 `count = count + 1` is not an equation: the right side uses the value
 `count` has now, then the name goes on the new value. `for value in
@@ -298,7 +304,11 @@ standard library that comes with Python (`math`, `csv`), and the packages
 installed in the environment. A new environment made with
 `conda create -n analysis -c conda-forge python=3.14` holds 23 conda
 packages on Linux (21 December 2026, Python 3.14.11), and among the Python
-packages only pip. A package is files with a name, a version and a list of
+packages only pip. Miniforge's own environment, `base`, holds 114 (conda,
+mamba and pip among them; a dry run of the specs of Miniforge3 26.11.1-0 on
+Linux, 31 December 2026), and no NumPy either. `import co2` stops at the
+first place, `import math` at the second; `import numpy` searches all three
+and ends with `ModuleNotFoundError`. A package is files with a name, a version and a list of
 what it needs. uproot, a package of the Scikit-HEP project that reads and
 writes ROOT files without ROOT, is version 5.7.9 on conda-forge and needs
 `awkward`, `cramjam`, `numpy`, `fsspec`, `packaging`, `python-xxhash` and
@@ -320,10 +330,13 @@ In Git Bash the environment's folder is `…/envs/analysis`, without `bin`.
 
 The machine's first script, run in `analysis`, stops at its second line with
 `ModuleNotFoundError: No module named 'numpy'`: it ran in the
-Python that session was given, which had NumPy. The script stays, the environment changes: it
-imports NumPy, pandas and Matplotlib, and `conda install numpy pandas
-matplotlib` adds the three and what they need, 115 packages on Linux.
-`rise.py` imports only `co2.py`, from its own folder, and runs without them.
+Python that session was given, which had NumPy. There are two ways out,
+and both run. Change the script: rewritten with the standard library only,
+as `rise.py`, which imports only `co2.py` from its own folder, it prints
+`825 8.64 26.34`. Or change the environment: the script imports NumPy,
+pandas and Matplotlib, and `conda install numpy pandas matplotlib` adds the
+three and what they need, 115 packages on Linux; the machine's script then
+runs on to its fitted lines. A changed environment has to be written down.
 
 `conda env export --from-history > environment.yml` writes down what was
 asked for: `python=3.14` from conda-forge, and after that install also

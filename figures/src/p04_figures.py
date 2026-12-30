@@ -15,7 +15,9 @@ co2_record 4, command_starts 11, months_grid and months_grid_years 29 (two
 states of one slide), import_places 42, environments 44; decades, added on 22 December 2026, on the
 slide after the checks of the machine's script. co2_rate was slide
 31 until 22 December 2026, when the demo RiseStep took its place; its SVG
-stays as the static stand-in and is in no deck.
+stays as the static stand-in and is in no deck. import_places and
+environments are in no deck since 31 December 2026 either: the demo
+SearchOrder took their places, and the two SVGs stay as its stand-ins.
 
 Colours, the same role in every figure of the week: the record and what is
 counted in the accent (C1), a yearly mean as a point in the text colour, a
