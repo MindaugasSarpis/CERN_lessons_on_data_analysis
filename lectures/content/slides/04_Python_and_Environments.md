@@ -1204,11 +1204,11 @@ class: demo
 
 # Where `import` Looks: Three **Places**
 
-<SearchOrder src="p4_search" class="fig-fill mt-sm" />
+<SearchOrder src="p4_search" place="place" class="fig-fill mt-sm" />
 
 <!--
-**Do:** `import co2` (shelf 1 lit, `co2.py`), `import math` (shelf 1 passed, shelf 2 lit), `import numpy` (all three passed, `ModuleNotFoundError` in the box); then the switch "analysis + install": the same import runs again, shelf 3 lit, `numpy`.
-**Say:** searched in order: the script's own folder (`co2.py`), the standard library that comes with Python (`math`, `csv`), the installed packages. A name found in none ends the program with `ModuleNotFoundError`. In a new environment the third shelf holds one package, pip.
+**Do:** `import co2` (place 1 lit, `co2.py`), `import math` (place 1 passed, place 2 lit), `import numpy` (all three passed, `ModuleNotFoundError` in the box); then the switch "analysis + install": the same import runs again, place 3 lit, `numpy`.
+**Say:** searched in order: the script's own folder (`co2.py`), the standard library that comes with Python (`math`, `csv`), the installed packages. A name found in none ends the program with `ModuleNotFoundError`. In a new environment the third place holds one package, pip.
 (~2.5 min)
 -->
 
@@ -1256,11 +1256,11 @@ class: demo
 
 <div class="note-text"><code>conda create -n analysis python=3.14</code>: a new environment, a folder of its own.</div>
 
-<SearchOrder src="p4_search" mode="python" class="fig-fill mt-sm" />
+<SearchOrder src="p4_search" mode="python" place="place" class="fig-fill mt-sm" />
 
 <!--
-**Do:** in "base": `python` (folder 1 of `PATH` lit, `python is …/bin/python`), `import numpy` (three shelves passed, `ModuleNotFoundError`); the switch "analysis" (folder 1 is now `…/envs/analysis/bin`, the same error); "analysis + install" (shelf 3 lit, `numpy`).
-**Say:** a project gets its own folder of Python and packages; an upgrade for one project cannot break another. The shell takes the first folder of `PATH` that holds a `python`; that Python searches its own three shelves.
+**Do:** in "base": `python` (folder 1 of `PATH` lit, `python is …/bin/python`), `import numpy` (three places passed, `ModuleNotFoundError`); the switch "analysis" (folder 1 is now `…/envs/analysis/bin`, the same error); "analysis + install" (place 3 lit, `numpy`).
+**Say:** a project gets its own folder of Python and packages; an upgrade for one project cannot break another. The shell takes the first folder of `PATH` that holds a `python`; that Python searches its own three places.
 (~2.5 min)
 -->
 
@@ -1496,7 +1496,7 @@ hideInToc: true
 | Part | You can now |
 |--|--|
 | Script | say what `AVERAGE` does with a mark, and what a script records that a sheet does not |
-| Steps | read a loop value by value; keep a running total and a count; skip a mark with `if`; read a file line by line; work out a rate |
+| Program | read a loop value by value; keep a running total and a count; skip a mark with `if`; read a file line by line; work out a rate |
 | Environments | say where `import` looks; make an environment and write it down; read a traceback from the last line up |
 
 </div>
