@@ -14,25 +14,33 @@ output, a sum, a value and a switch that is on in C1, a carry in C2, the
 patterns read as negative in C3, an address in C4, what is off or unused in
 the dim grey; WARN marks the overflow only.
 
-One gate drawing (_gate) serves the five gate figures and the adder: the
-usual symbol with its name inside, inputs entering on the left, the output
-leaving on the right.
+One gate drawing (_gate) serves the gate figures and the adder: the usual
+symbol with its name inside, inputs entering on the left, the output leaving
+on the right.
+
+Lecture 2 is a stage deck (decks.json "stage": true; whole-slide figures,
+larger type): each diagram is laid out on the box its slide gives it at the
+stage scale, 651 units wide (_stage), and _save stops the build when two
+texts stand on each other or one leaves the canvas.
 
 The slide of each figure: table_sizes "The Sizes of the Table as CSV,
-Compressed and ROOT"; bit_sums "Adding Two Bits: the Four Cases"; gate_and,
-gate_or, gate_not "Logical Operations: AND, OR, NOT"; gate_xor "Exactly One
-of Two Inputs: XOR"; half_adder "The Half Adder"; dial "Overflow: 127 + 1 in
-8 Bits"; powers_0 … powers_7, one a click, "Powers of Ten, Each a Tenth of the
-One Before"; places_0 … places_7, one a click, "Binary Places, Each Half of
-the One Before"; doubling_0 … doubling_8, one a click, "0.1 Has No End in Binary";
-transistor_switch "A Transistor Is a Switch"; series_parallel
-"Switches in a Row Make AND, Side by Side OR"; cycle "The CPU Cycle"; cells
-"Memory Is a Row of Numbered Cells"; list_array "A List Holds Addresses, an
-Array Holds the Values"; transistors_linear "The Nine Counts on a Linear
-Axis"; log_axis "A Logarithmic Axis"; os "What the Operating System Does".
+Compressed and ROOT"; bit_sums "Adding Two Bits: the Four Cases"; gates
+"Logical Operations: AND, OR, NOT"; gate_xor "XOR Wired from OR, AND and NOT,
+and Its Own Symbol"; half_adder "The Half Adder: an XOR and an AND"; dial
+"The 256 Patterns of 8 Bits, Read Unsigned and Signed"; powers_0 … powers_7,
+one a click, "Powers of Ten, Each a Tenth of the One Before"; places_0 …
+places_7, one a click, "Binary Places, Each Half of the One Before";
+doubling_0 … doubling_8, one a click, "0.1 Has No End in Binary";
+transistor_switch "A Transistor Is a Switch"; series_parallel "Switches in a
+Row Make AND, Side by Side OR"; cycle "The CPU Cycle"; cells (on no slide
+since the demo SeekRow took "Memory Is a Row of Numbered Cells"); list_array
+"A List Holds Addresses, an Array Holds the Values"; transistors_linear "The
+Nine Counts on a Linear Axis"; log_axis "A Logarithmic Axis"; os "What the
+Operating System Does".
 """
 import json
 import math
+import os
 from fractions import Fraction
 
 import matplotlib.pyplot as plt
@@ -56,9 +64,7 @@ NEGATIVE = style.C3    # the patterns that read as negative numbers
 ADDRESS = style.C4
 PT = style.PX_PT       # one slide pixel in points
 
-FILL = (846, 358)      # the box of a `class: fill` slide with a caption over the figure
-FILL_2 = (846, 320)    # ... and a second caption under it
-SIDE_PX = (554, 383)   # the figure column of a grid-side
+FILL_2 = (846, 320)    # the box of cells, on no slide: a `class: fill` slide with two captions, not staged
 
 
 def num(key):
@@ -89,6 +95,61 @@ def _canvas(size, drawn_h):
     return fig, ax
 
 
+# ---- the canvas of a stage deck ----------------------------------------------------------
+# Lecture 2 is a stage deck ("stage": true in decks.json): its figure boxes are measured at
+# 120 px per inch (scripts/measure-figures.mjs), so a whole-slide box of 868 x 401 px is
+# 651 x 301 units here (one unit = 1/90 inch) and text set in units reads a third larger on
+# the slide. Every diagram below is laid out on such a box: 651 units wide, and 301 high
+# under a title alone, 281 with a caption of one line, 260 with one of two lines.
+
+def _diagram_box(name, w, h):
+    """The box the slide gives a diagram, in units: from sizes.json when the
+    figure is measured, else w x h (as in p11_figures.py of the Lecture 10
+    trial)."""
+    if name in style.SIZES:
+        return tuple(round(v / style.PX) for v in style.SIZES[name])
+    return w, h
+
+
+def _stage(name, w0, h0):
+    """A canvas the size of the box of the figure `name`, for a drawing laid
+    out on w0 x h0 units: the drawing is centred in the box and scaled by
+    one factor to fit it; text, line widths and markers keep their size.
+    (The states of one slide share the box of the first, the only one a
+    measurement sees: name it for all of them.)"""
+    W, H = _diagram_box(name, w0, h0)
+    fig, ax = style.diagram(W, H)
+    s = min(W / w0, H / h0)
+    ax.set(xlim=(w0 / 2 - W / (2 * s), w0 / 2 + W / (2 * s)),
+           ylim=(h0 / 2 + H / (2 * s), h0 / 2 - H / (2 * s)))
+    return fig, ax
+
+
+def _save(fig, name):
+    """style.save, after a check that no text leaves the canvas and no two
+    texts stand on each other (the type does not shrink with its box)."""
+    r = fig.canvas.get_renderer()
+    W, H = fig.bbox.width, fig.bbox.height
+    boxes = [(t.get_text(), t.get_window_extent(r)) for ax in fig.axes for t in ax.texts
+             if t.get_visible() and t.get_text().strip()]
+    bad = [f"{s!r} leaves the canvas" for s, b in boxes
+           if b.x0 < -0.5 or b.y0 < -0.5 or b.x1 > W + 0.5 or b.y1 > H + 0.5]
+    for k, (s, a) in enumerate(boxes):
+        for u, b in boxes[k + 1:]:
+            dx = min(a.x1, b.x1) - max(a.x0, b.x0)
+            dy = min(a.y1, b.y1) - max(a.y0, b.y0)
+            if dx > 1 and dy > 0.25 * min(a.height, b.height):
+                bad.append(f"{s!r} on {u!r}")
+    if bad:
+        message = f"p02_figures: {name}: " + "; ".join(bad)
+        if os.environ.get("P02_LOOSE"):
+            print("  ! " + message)
+        else:
+            plt.close(fig)
+            raise AssertionError(message)
+    style.save(fig, name)
+
+
 def _wire(ax, pts, color=FG, lw=1.8, dashed=False):
     xs, ys = zip(*pts)
     ax.plot(xs, ys, color=color, lw=lw * PT, ls=(0, (4, 3)) if dashed else "-",
@@ -108,9 +169,10 @@ K = 0.5523             # a quarter circle as one Bezier curve
 PINS = (0.27, 0.73)    # where the two inputs enter, as shares of the body's height
 
 
-def _gate(ax, kind, x, y, w=72, h=52):
+def _gate(ax, kind, x, y, w=72, h=52, *, size=14):
     """The symbol of a gate with its body's top-left corner at (x, y) and its
-    name inside. Returns (inputs, output): the points where wires meet it."""
+    name inside, size units high. Returns (inputs, output): the points where
+    wires meet it."""
     mid = y + h / 2
     body = dict(fc=style._tint(FG, 0.07), ec=FG, lw=1.6 * PT, joinstyle="round", zorder=4)
     M, L, C3, C4, Z = Path.MOVETO, Path.LINETO, Path.CURVE3, Path.CURVE4, Path.CLOSEPOLY
@@ -138,7 +200,7 @@ def _gate(ax, kind, x, y, w=72, h=52):
         ins = [(x + 2 * t * (1 - t) * c, y + t * h) for t in PINS]
         out, name_x = (x + w, mid), x0 + 0.50 * wb
     elif kind == "NOT":
-        r = 5
+        r = max(5, h / 9)                 # the bubble grows with a large gate
         ax.add_patch(PathPatch(Path([(x, y), (x + w - 2 * r, mid), (x, y + h), (x, y)],
                                     [M, L, L, Z]), **body))
         ax.add_patch(Circle((x + w - r, mid), r, fc=style.BG, ec=FG, lw=1.6 * PT, zorder=4))
@@ -146,7 +208,7 @@ def _gate(ax, kind, x, y, w=72, h=52):
         out, name_x = (x + w, mid), x + 0.31 * w
     else:
         raise ValueError(kind)
-    style.dtext(ax, name_x, mid, kind, size=14, kind="bold", ha="center", va="center", zorder=6)
+    style.dtext(ax, name_x, mid, kind, size=size, kind="bold", ha="center", va="center", zorder=6)
     return ins, out
 
 
@@ -161,14 +223,14 @@ def _switch(ax, x, y, w=56, *, closed=False, color=FG, label=None):
         style.dtext(ax, x + w / 2, y - 0.46 * w - 12, label, size=16, kind="bold", ha="center")
 
 
-def _truth_table(ax, x, y, heads, rows, *, out_color=OUT, dx=32, dy=26):
+def _truth_table(ax, x, y, heads, rows, *, out_color=OUT, dx=26, dy=26):
     """A truth table as text: heads over rows of bits, the last column the
     output, in its colour."""
     xs = [x + k * dx for k in range(len(heads) - 1)] + [x + (len(heads) - 1) * dx + 12]
     for k, head in enumerate(heads):
         style.dtext(ax, xs[k], y, head, size=14, kind="bold", ha="center",
                     color=out_color if k == len(heads) - 1 else FG)
-    ax.plot([xs[0] - 14, xs[-1] + 22], [y + 9, y + 9], color=style.HAIR, lw=1 * PT)
+    ax.plot([xs[0] - 14, xs[-1] + 16], [y + 9, y + 9], color=style.HAIR, lw=1 * PT)
     for r, row in enumerate(rows):
         for k, bit in enumerate(row):
             style.dcode(ax, xs[k], y + (r + 1) * dy + 4, str(bit), size=15, ha="center",
@@ -215,72 +277,75 @@ def _bit_sums():
     """The four cases of adding two bits, written as column additions: the
     sum bit and the carry bit of each."""
     _same(XOR, "xor_table")
-    fig, ax = _canvas(FILL, 315)
-    style.dtext(ax, 60, 92, "A", size=20, kind="bold", ha="center", va="center")
-    style.dtext(ax, 60, 150, "B", size=20, kind="bold", ha="center", va="center")
-    style.dtext(ax, 38, 150, "+", size=20, ha="center", va="center")
-    style.dtext(ax, 60, 224, "carry", size=16, kind="bold", color=CARRY, ha="center", va="center")
-    style.dtext(ax, 60, 246, "sum", size=16, kind="bold", color=OUT, ha="center", va="center")
+    fig, ax = _stage("viz_p02_bit_sums", 651, 281)
+    style.dtext(ax, 48, 84, "A", size=20, kind="bold", ha="center", va="center")
+    style.dtext(ax, 48, 140, "B", size=20, kind="bold", ha="center", va="center")
+    style.dtext(ax, 24, 140, "+", size=20, ha="center", va="center")
+    style.dtext(ax, 48, 213, "carry", size=16, kind="bold", color=CARRY, ha="center", va="center")
+    style.dtext(ax, 48, 235, "sum", size=16, kind="bold", color=OUT, ha="center", va="center")
     for k, (a, b) in enumerate(BITS):
-        cx = 205 + k * 180
+        cx = 164 + k * 137
         carry, total = AND[k], XOR[k]
         assert a + b == 2 * carry + total
-        style.dbox(ax, cx - 74, 44, 148, 232, tone=CARRY if carry else None)
-        style.dcode(ax, cx + 24, 92, str(a), size=40, bold=True, ha="center", va="center")
-        style.dcode(ax, cx + 24, 150, str(b), size=40, bold=True, ha="center", va="center")
-        ax.plot([cx - 50, cx + 50], [184, 184], color=FG, lw=1.6 * PT)
-        style.dcode(ax, cx - 24, 232, str(carry), size=40, bold=True, ha="center", va="center",
+        style.dbox(ax, cx - 59, 34, 118, 236, tone=CARRY if carry else None)
+        style.dcode(ax, cx + 22, 84, str(a), size=40, bold=True, ha="center", va="center")
+        style.dcode(ax, cx + 22, 140, str(b), size=40, bold=True, ha="center", va="center")
+        ax.plot([cx - 44, cx + 44], [176, 176], color=FG, lw=1.6 * PT)
+        style.dcode(ax, cx - 22, 224, str(carry), size=40, bold=True, ha="center", va="center",
                     color=CARRY if carry else DIM)
-        style.dcode(ax, cx + 24, 232, str(total), size=40, bold=True, ha="center", va="center",
+        style.dcode(ax, cx + 22, 224, str(total), size=40, bold=True, ha="center", va="center",
                     color=OUT)
-        style.dtext(ax, cx, 26, f"{a} + {b} = {a + b}", size=16, color=FG2, ha="center", va="center")
-    style.save(fig, "viz_p02_bit_sums")
+        style.dtext(ax, cx, 16, f"{a} + {b} = {a + b}", size=16, color=FG2, ha="center", va="center")
+    _save(fig, "viz_p02_bit_sums")
 
 
-def _one_gate(kind, name):
-    """One gate over its truth table in a card: inputs A (and B) on the left,
-    the output on the right in the output's colour."""
-    fig, ax = style.diagram(231, 100)
-    x, y = 84, 24
-    ins, out = _gate(ax, kind, x, y)
-    for (px, py), label in zip(ins, "AB"):
-        _wire(ax, [(38, py), (px, py)])
-        style.dtext(ax, 24, py, label, size=16, kind="bold", ha="center", va="center")
-    _wire(ax, [out, (out[0] + 46, out[1])], color=OUT)
-    style.save(fig, name)
+def _gates():
+    """The three gates side by side, each on a third of the slide: inputs A
+    (and B) on the left, the output on the right in the output's colour."""
+    fig, ax = _stage("viz_p02_gates", 651, 301)
+    w, h = 118, 86
+    y = 150 - h / 2
+    for k, kind in enumerate(("AND", "OR", "NOT")):
+        left = 5 + k * 217
+        ins, out = _gate(ax, kind, left + 56, y, w, h, size=22)
+        for (px, py), label in zip(ins, "AB"):
+            _wire(ax, [(left + 26, py), (px, py)], lw=2.2)
+            style.dtext(ax, left + 10, py, label, size=20, kind="bold", ha="center", va="center")
+        _wire(ax, [out, (out[0] + 28, out[1])], color=OUT, lw=2.2)
+    _save(fig, "viz_p02_gates")
 
 
 def _gate_xor():
-    """XOR built from OR, AND and NOT as the slide's table builds it, column
-    by column, and the symbol it gets."""
+    """XOR built from OR, AND and NOT as the table of the slide before builds
+    it, column by column, and the symbol it gets."""
     assert XOR == [o & (1 - a) for o, a in zip(OR, AND)]
     _same(XOR, "xor_table")
-    fig, ax = style.diagram(541, 200)
-    w, h = 62, 46
-    (o1, o2), o_out = _gate(ax, "OR", 110, 22, w, h)
-    (a1, a2), a_out = _gate(ax, "AND", 110, 122, w, h)
-    (n_in,), n_out = _gate(ax, "NOT", 200, 122, 50, h)
-    (f1, f2), f_out = _gate(ax, "AND", 290, 70, w, h)
+    fig, ax = _stage("viz_p02_gate_xor", 651, 249)
+    w, h = 80, 58
+    (o1, o2), o_out = _gate(ax, "OR", 128, 14, w, h, size=17)
+    (a1, a2), a_out = _gate(ax, "AND", 128, 170, w, h, size=17)
+    (n_in,), n_out = _gate(ax, "NOT", 232, 170, 62, h, size=17)
+    (f1, f2), f_out = _gate(ax, "AND", 340, 92, w, h, size=17)
     # A and B, each to the OR and to the AND
-    style.dtext(ax, 18, o1[1], "A", size=16, kind="bold", ha="center", va="center")
-    style.dtext(ax, 18, o2[1], "B", size=16, kind="bold", ha="center", va="center")
-    _wire(ax, [(32, o1[1]), o1])
-    _wire(ax, [(32, o2[1]), o2])
-    _wire(ax, [(84, o1[1]), (84, a1[1]), a1])
-    _wire(ax, [(58, o2[1]), (58, a2[1]), a2])
-    _dot(ax, (84, o1[1]))
-    _dot(ax, (58, o2[1]))
+    style.dtext(ax, 12, o1[1], "A", size=20, kind="bold", ha="center", va="center")
+    style.dtext(ax, 12, o2[1], "B", size=20, kind="bold", ha="center", va="center")
+    _wire(ax, [(28, o1[1]), o1])
+    _wire(ax, [(28, o2[1]), o2])
+    _wire(ax, [(100, o1[1]), (100, a1[1]), a1])
+    _wire(ax, [(64, o2[1]), (64, a2[1]), a2])
+    _dot(ax, (100, o1[1]))
+    _dot(ax, (64, o2[1]))
     _wire(ax, [a_out, n_in])
-    _wire(ax, [o_out, (262, o_out[1]), (262, f1[1]), f1])
-    _wire(ax, [n_out, (262, n_out[1]), (262, f2[1]), f2])
-    _wire(ax, [f_out, (f_out[0] + 26, f_out[1])], color=OUT)
-    style.dtext(ax, 398, f_out[1], "=", size=22, ha="center", va="center")
-    (x1, x2), x_out = _gate(ax, "XOR", 446, 67, 70, 52)
+    _wire(ax, [o_out, (316, o_out[1]), (316, f1[1]), f1])
+    _wire(ax, [n_out, (316, n_out[1]), (316, f2[1]), f2])
+    _wire(ax, [f_out, (f_out[0] + 22, f_out[1])], color=OUT)
+    style.dtext(ax, 466, f_out[1], "=", size=26, ha="center", va="center")
+    (x1, x2), x_out = _gate(ax, "XOR", 524, 88, 88, 66, size=17)
     for (px, py), label in zip((x1, x2), "AB"):
-        _wire(ax, [(428, py), (px, py)])
-        style.dtext(ax, 418, py, label, size=14, kind="bold", ha="center", va="center")
+        _wire(ax, [(506, py), (px, py)])
+        style.dtext(ax, 494, py, label, size=16, kind="bold", ha="center", va="center")
     _wire(ax, [x_out, (x_out[0] + 20, x_out[1])], color=OUT)
-    style.save(fig, "viz_p02_gate_xor")
+    _save(fig, "viz_p02_gate_xor")
 
 
 def _half_adder():
@@ -288,33 +353,34 @@ def _half_adder():
     output is the carry."""
     for (a, b), carry, total in zip(BITS, AND, XOR):
         assert a + b == 2 * carry + total
-    fig, ax = style.diagram(392, 230)
-    (x1, x2), x_out = _gate(ax, "XOR", 176, 30)
-    (a1, a2), a_out = _gate(ax, "AND", 176, 146)
-    style.dtext(ax, 22, x1[1], "A", size=16, kind="bold", ha="center", va="center")
-    style.dtext(ax, 22, x2[1], "B", size=16, kind="bold", ha="center", va="center")
-    _wire(ax, [(38, x1[1]), x1])
-    _wire(ax, [(38, x2[1]), x2])
-    _wire(ax, [(124, x1[1]), (124, a1[1]), a1])
-    _wire(ax, [(84, x2[1]), (84, a2[1]), a2])
-    _dot(ax, (124, x1[1]))
-    _dot(ax, (84, x2[1]))
-    _wire(ax, [x_out, (x_out[0] + 52, x_out[1])], color=OUT)
-    _wire(ax, [a_out, (a_out[0] + 52, a_out[1])], color=CARRY)
-    style.dtext(ax, x_out[0] + 62, x_out[1], "sum", size=16, kind="bold", color=OUT, va="center")
-    style.dtext(ax, a_out[0] + 62, a_out[1], "carry", size=16, kind="bold", color=CARRY,
+    fig, ax = _stage("viz_p02_half_adder", 651, 301)
+    w, h = 118, 86
+    (x1, x2), x_out = _gate(ax, "XOR", 296, 40, w, h, size=22)
+    (a1, a2), a_out = _gate(ax, "AND", 296, 176, w, h, size=22)
+    style.dtext(ax, 100, x1[1], "A", size=20, kind="bold", ha="center", va="center")
+    style.dtext(ax, 100, x2[1], "B", size=20, kind="bold", ha="center", va="center")
+    _wire(ax, [(118, x1[1]), x1], lw=2.2)
+    _wire(ax, [(118, x2[1]), x2], lw=2.2)
+    _wire(ax, [(240, x1[1]), (240, a1[1]), a1], lw=2.2)
+    _wire(ax, [(186, x2[1]), (186, a2[1]), a2], lw=2.2)
+    _dot(ax, (240, x1[1]), r=4.2)
+    _dot(ax, (186, x2[1]), r=4.2)
+    _wire(ax, [x_out, (x_out[0] + 62, x_out[1])], color=OUT, lw=2.2)
+    _wire(ax, [a_out, (a_out[0] + 62, a_out[1])], color=CARRY, lw=2.2)
+    style.dtext(ax, x_out[0] + 74, x_out[1], "sum", size=20, kind="bold", color=OUT, va="center")
+    style.dtext(ax, a_out[0] + 74, a_out[1], "carry", size=20, kind="bold", color=CARRY,
                 va="center")
-    style.save(fig, "viz_p02_half_adder")
+    _save(fig, "viz_p02_half_adder")
 
 
 def _dial():
     """The 256 patterns of 8 bits on a circle, read twice: outside as 0 to
     255, inside as 0 to 127 and then −128 to −1. The step from 127 to 128
-    is the overflow of the slide."""
+    is the overflow of the slide after it."""
     _same("10000000", "add_127_1_in_8bits", pick=lambda v: v["bits"])
     _same(128 - 256, "signed_127_plus_1")
-    fig, ax = style.diagram(*SIDE_PX)
-    cx, cy, r = 277, 196, 112
+    fig, ax = _stage("viz_p02_dial", 651, 301)
+    cx, cy, r = 325, 150, 94
 
     def at(k, radius):
         t = 2 * math.pi * k / 256
@@ -328,9 +394,9 @@ def _dial():
         long = k % 16 == 0
         ax.plot(*zip(at(k, r - ring - (7 if long else 3)), at(k, r - ring)),
                 color=FG if long else DIM, lw=(1.2 if long else 0.6) * PT)
-    marks = [  # k, outside: dx, dy, ha; inside: radius
-        (0, 12, -30, "left"), (64, 14, 0, "left"), (127, 22, 30, "left"),
-        (128, -22, 30, "right"), (192, -14, 0, "right"), (255, -10, -30, "right")]
+    marks = [  # k, outside: dx, dy, ha
+        (0, 12, -30, "left"), (64, 14, 0, "left"), (127, 24, 30, "left"),
+        (128, -24, 30, "right"), (192, -14, 0, "right"), (255, -10, -30, "right")]
     for k, dx, dy, ha in marks:
         x, y = at(k, r)
         signed = k if k < 128 else k - 256
@@ -341,15 +407,17 @@ def _dial():
         tx, ty = x + dx, y + dy
         style.dtext(ax, tx, ty - 9, str(k), size=16, kind="bold", ha=ha, va="center")
         style.dcode(ax, tx, ty + 9, f"{k:08b}", size=14, ha=ha, va="center", color=FG2)
-        ix, iy = at(k, r - ring - (26 if k in (0, 64, 192) else 30))
+        ix, iy = at(k, r - ring - (24 if k in (0, 64, 192) else 28))
         if k == 127:
-            ix, iy = ix + 14, iy - 8
+            ix, iy = ix + 16, iy - 6
         elif k == 128:
-            ix, iy = ix - 20, iy - 8
+            ix, iy = ix - 22, iy - 6
         elif k == 255:
-            ix, iy = ix - 14, iy + 4
+            ix, iy = ix - 16, iy + 4
         elif k == 0:
             ix, iy = ix + 14, iy + 4
+        elif k == 192:
+            ix = ix + 6
         style.dtext(ax, ix, iy, style.thousands(signed), size=15, kind="bold", color=colour,
                     ha="center", va="center")
     # the overflow: one step on, from 127 to 128
@@ -357,16 +425,17 @@ def _dial():
     style.darrow(ax, a, b, tone=style.WARN, rad=-0.35, head=8)
     style.dtext(ax, cx, cy + r + 38, "+ 1", size=16, kind="bold", color=style.WARN,
                 ha="center", va="center")
-    style.dtext(ax, cx, cy - 12, "outside: unsigned", size=14, ha="center", va="center")
-    style.dtext(ax, cx, cy + 10, "inside: signed", size=14, ha="center", va="center", color=FG2)
-    style.save(fig, "viz_p02_dial")
+    # what the two rings are, beside the dial
+    style.dtext(ax, 12, 20, "outside: unsigned", size=16, va="center")
+    style.dtext(ax, 12, 44, "inside: signed", size=16, va="center", color=FG2)
+    _save(fig, "viz_p02_dial")
 
 
-# ---- transistors -----------------------------------------------------------------------
+# ---- powers, binary places, doubling ---------------------------------------------------
 
 def _power(ax, x, y, base, k, size=38):
     """base with its exponent k as large text, the pair centred on x."""
-    left = x + (6 if base == "10" else -4)
+    left = x + (0.16 * size if base == "10" else -0.1 * size)
     style.dtext(ax, left, y, base, size=size, kind="bold", ha="right")
     style.dtext(ax, left + 2, y - 0.42 * size, f"{style.MINUS if k < 0 else ''}{abs(k)}",
                 size=0.68 * size, kind="bold")
@@ -379,48 +448,50 @@ def _steps(ax, x0, x1, y_top, y_bottom, by, last):
     mid, dx = (x0 + x1) / 2, 0.3 * (x1 - x0)
     for y, bend, text in ((y_top, 0.45, f"{style.MINUS} 1"), (y_bottom, -0.45, f"÷ {by}")):
         style.darrow(ax, (mid - dx, y), (mid + dx, y), tone=tone, lw=1.8, rad=-bend)
-        style.dtext(ax, mid, y - 25 if bend > 0 else y + 26, text, size=17, color=tone, ha="center",
+        style.dtext(ax, mid, y - 24 if bend > 0 else y + 25, text, size=17, color=tone, ha="center",
                     va="center")
 
 
 def _powers(state):
     """10³ to 10⁻⁴, one a click: the value divided by ten, 1 off the power."""
-    fig, ax = _canvas(FILL, 340)
-    value, xs = Fraction(1000), [56 + 105 * k for k in range(8)]
+    name = f"viz_p02_powers_{state}"
+    fig, ax = _stage("viz_p02_powers_0", 651, 270)
+    value, xs = Fraction(1000), [54 + 78 * k for k in range(8)]
     for k in range(state + 1):
         power = 3 - k
         assert value == Fraction(10) ** power
-        _power(ax, xs[k], 146, "10", power)
-        style.dtext(ax, xs[k], 206, f"{float(value):g}" if power else "1", size=23, color=OUT, ha="center",
+        _power(ax, xs[k], 126, "10", power, size=32)
+        style.dtext(ax, xs[k], 164, f"{float(value):g}" if power else "1", size=20, color=OUT, ha="center",
                     va="center")
         if k:
-            _steps(ax, xs[k - 1], xs[k], 92, 236, 10, k == state)
+            _steps(ax, xs[k - 1], xs[k], 66, 190, 10, k == state)
         value /= 10
-    style.dtext(ax, xs[0], 292, "10 × 10 × 10", size=16, ha="center", va="center")
-    style.save(fig, f"viz_p02_powers_{state}")
+    style.dtext(ax, xs[0], 250, "10 × 10 × 10", size=16, ha="center", va="center")
+    _save(fig, name)
 
 
 def _places(state):
     """The places of a binary number from 2⁰ to 2⁻⁴, one a click, each half of
     the one before; then three numbers, a click each, their ones added up."""
-    fig, ax = _canvas(FILL, 340)
+    name = f"viz_p02_places_{state}"
+    fig, ax = _stage("viz_p02_places_0", 651, 262)
     stored = num("binary_places")
-    xs = [128 + 92 * k for k in range(5)]
+    xs = [96 + 58 * k for k in range(5)]
     shown = min(state, 4)
     for k in range(shown + 1):
         value = Fraction(1, 2 ** k)
         assert k == 0 or stored[f"2^-{k}"] == float(value)
-        _power(ax, xs[k], 78, "2", -k, size=34)
-        style.dtext(ax, xs[k], 116, f"{float(value):g}", size=20, color=OUT, ha="center", va="center")
+        _power(ax, xs[k], 74, "2", -k, size=30)
+        style.dtext(ax, xs[k], 103, f"{float(value):g}", size=17, color=OUT, ha="center", va="center")
         if k:
-            _steps(ax, xs[k - 1], xs[k], 36, 134, 2, k == state)
+            _steps(ax, xs[k - 1], xs[k], 36, 124, 2, k == state)
     if state >= 5:
-        ax.plot([20, 826], [186, 186], color=style.HAIR, lw=1 * PT)
-        style.dtext(ax, 20, 214, "in binary", size=16, color=FG2, va="center")
+        ax.plot([8, 643], [164, 164], color=style.HAIR, lw=1 * PT)
+        style.dtext(ax, 8, 184, "in binary", size=16, color=FG2, va="center")
     rows = (("0.101", num("binary_0p101")), ("0.11", num("binary_0p11")),
             (num("mass0_first5_digits"), num("mass0_first5_value")))
     for r, (text, total) in enumerate(rows[:max(0, state - 4)]):
-        y = 214 + 46 * r
+        y = 184 + 28 * r
         whole, frac = text.split(".")
         parts = []
         for k, bit in enumerate(whole + frac):
@@ -430,9 +501,9 @@ def _places(state):
                 parts.append(Fraction(1, 2 ** k))
         style.dcode(ax, (xs[0] + xs[1]) / 2, y, ".", size=24, bold=True, ha="center", va="center")
         assert float(sum(parts)) == total
-        style.dtext(ax, 556, y, " + ".join(f"{float(p):g}" for p in parts), size=18, va="center")
-        style.dtext(ax, 760, y, f"= {total:g}", size=18, kind="bold", color=OUT, va="center")
-    style.save(fig, f"viz_p02_places_{state}")
+        style.dtext(ax, 360, y, " + ".join(f"{float(p):g}" for p in parts), size=17, va="center")
+        style.dtext(ax, 568, y, f"= {total:g}", size=17, kind="bold", color=OUT, va="center")
+    _save(fig, name)
 
 
 def _doubling(state):
@@ -443,149 +514,161 @@ def _doubling(state):
     left, right = num("doubling_0p625"), num("doubling_0p1")
     assert [t[2] for t in left] == [1, 0, 1] and left[-1][3] == 0
     assert [t[2] for t in right] == [0, 0, 0, 1, 1] and right[4][3] == right[1][0] == 0.2
-    fig, ax = _canvas(FILL_2, 292)
-    y0, dy = 66, 36
+    name = f"viz_p02_doubling_{state}"
+    fig, ax = _stage("viz_p02_doubling_0", 651, 222)
+    y0, dy = 44, 28
 
     def column(x, start, rows, shown, back=False):
-        style.dtext(ax, x, 24, start, size=18, kind="bold", va="center")
+        style.dtext(ax, x, 14, start, size=18, kind="bold", va="center")
         if shown:
-            style.dtext(ax, x + 196, 24, "digit", size=14, color=FG2, ha="center", va="center")
-            style.dtext(ax, x + 250, 24, "keep", size=14, color=FG2, va="center")
+            style.dtext(ax, x + 172, 14, "digit", size=14, color=FG2, ha="center", va="center")
+            style.dtext(ax, x + 202, 14, "keep", size=14, color=FG2, va="center")
         for k, (kept, doubled, digit, rest) in enumerate(rows[:shown]):
             y = y0 + k * dy
             again = back and k == 1
-            style.dcode(ax, x + 50, y, f"{kept}", size=17, ha="right", va="center",
+            style.dcode(ax, x + 46, y, f"{kept}", size=16, ha="right", va="center",
                         color=CARRY if k or again else FG, bold=again)
-            style.dcode(ax, x + 58, y, f"× 2 = {doubled}", size=17, va="center")
-            style.dcode(ax, x + 196, y, str(digit), size=17, bold=True, color=OUT, ha="center",
+            style.dcode(ax, x + 52, y, f"× 2 = {doubled}", size=16, va="center")
+            style.dcode(ax, x + 172, y, str(digit), size=16, bold=True, color=OUT, ha="center",
                         va="center")
-            style.dcode(ax, x + 250, y, f"{rest:g}", size=17, color=CARRY, va="center",
+            style.dcode(ax, x + 202, y, f"{rest:g}", size=16, color=CARRY, va="center",
                         bold=back and k == 4)
         digits = "".join(str(t[2]) for t in rows[:shown])
         return digits
 
-    d = column(20, "0.625", left, min(state + 1, 3))
-    style.dcode(ax, 20, 268, f"0.625 in binary: 0.{d}" + ("" if len(d) == 3 else "…"), size=17, bold=True, va="center")
-    ax.plot([392, 392], [16, 280], color=style.HAIR, lw=1 * PT)
-    x = 430
+    d = column(8, "0.625", left, min(state + 1, 3))
+    style.dcode(ax, 8, 204, f"0.625 in binary: 0.{d}" + ("" if len(d) == 3 else "…"), size=16, bold=True, va="center")
+    ax.plot([262, 262], [6, 214], color=style.HAIR, lw=1 * PT)
+    x = 296
     shown = max(0, state - 2)
     d = column(x, "0.1", right, min(shown, 5), back=state == 8)
     if shown:
         text = "0.0 0011 0011 0011 …" if state == 8 else f"0.{d[:1]} {d[1:]}…".replace(" …", "…")
-        style.dcode(ax, x, 268, f"0.1 in binary: {text}", size=17, bold=True, va="center")
+        style.dcode(ax, x, 204, f"0.1 in binary: {text}", size=16, bold=True, va="center")
     if state == 8:
         # from the 0.2 kept in row 5 back to the 0.2 that starts row 2
         y2, y5 = y0 + dy, y0 + 4 * dy
-        low, side = y5 + 24, x - 14
-        _wire(ax, [(x + 266, y5 + 13), (x + 266, low), (side, low), (side, y2), (side + 8, y2)],
+        low, side = y5 + 19, x - 16
+        _wire(ax, [(x + 216, y5 + 11), (x + 216, low), (side, low), (side, y2), (side + 8, y2)],
               color=CARRY)
-        style.darrow(ax, (side + 6, y2), (x + 14, y2), tone=CARRY, lw=1.8)
-        style.dtext(ax, x + 296, y5 - 10, "0.2 again:", size=15, color=CARRY, va="center")
-        style.dtext(ax, x + 296, y5 + 10, "rows 2–5", size=15, color=CARRY, va="center")
-    style.save(fig, f"viz_p02_doubling_{state}")
+        style.darrow(ax, (side + 6, y2), (x + 12, y2), tone=CARRY, lw=1.8)
+        style.dtext(ax, x + 252, y5 - 10, "0.2 again:", size=15, color=CARRY, va="center")
+        style.dtext(ax, x + 252, y5 + 10, "rows 2–5", size=15, color=CARRY, va="center")
+    _save(fig, name)
 
+
+# ---- transistors -----------------------------------------------------------------------
 
 def _transistor_switch():
     """A transistor off and on: source, gate, drain; 0 V on the gate, no
     current, a 0; 1 V, current from source to drain, a 1. Under each the
     switch it stands for."""
-    fig, ax = _canvas(FILL, 315)
-    for cx, on in ((212, False), (634, True)):
+    fig, ax = _stage("viz_p02_transistor_switch", 651, 262)
+    for cx, on in ((163, False), (488, True)):
         colour = OUT if on else DIM
         volts = "1 V" if on else "0 V"
         # the gate and its lead
-        _wire(ax, [(cx, 34), (cx, 62)], color=colour)
-        style.dtext(ax, cx + 12, 46, f"{volts} on the gate", size=16, kind="bold",
+        _wire(ax, [(cx, 10), (cx, 38)], color=colour)
+        style.dtext(ax, cx + 12, 20, f"{volts} on the gate", size=16, kind="bold",
                     color=OUT if on else FG, va="center")
-        style.dbox(ax, cx - 62, 62, 124, 40, "gate", tone=OUT if on else None, size=15, r=3)
-        _rect(ax, cx - 62, 104, 124, 7, fc=style._tint(FG, 0.22), ec="none")
+        style.dbox(ax, cx - 50, 38, 100, 36, "gate", tone=OUT if on else None, size=16, r=3)
+        _rect(ax, cx - 50, 76, 100, 6, fc=style._tint(FG, 0.22), ec="none")
         # the silicon: source, the channel under the gate, drain
-        _rect(ax, cx - 150, 111, 300, 74, fc=style._tint(FG, 0.04))
-        for x0, name in ((cx - 150, "source"), (cx + 62, "drain")):
-            _rect(ax, x0, 111, 88, 44, fc=style._tint(FG, 0.10))
-            style.dtext(ax, x0 + 44, 133, name, size=15, kind="bold", ha="center", va="center")
-        _rect(ax, cx - 62, 111, 124, 16, fc=style._tint(OUT, 0.5) if on else "none",
+        _rect(ax, cx - 126, 82, 252, 66, fc=style._tint(FG, 0.04))
+        for x0, name in ((cx - 126, "source"), (cx + 50, "drain")):
+            _rect(ax, x0, 82, 76, 40, fc=style._tint(FG, 0.10))
+            style.dtext(ax, x0 + 38, 102, name, size=16, kind="bold", ha="center", va="center")
+        _rect(ax, cx - 50, 82, 100, 15, fc=style._tint(OUT, 0.5) if on else "none",
               ec=OUT if on else DIM, lw=1.2, dashed=not on, zorder=3)
         # the leads and the current
         if on:
-            style.darrow(ax, (cx - 200, 133), (cx - 152, 133), tone=OUT, lw=2)
-            style.darrow(ax, (cx + 150, 133), (cx + 200, 133), tone=OUT, lw=2)
-            style.darrow(ax, (cx - 50, 119), (cx + 54, 119), tone=FG, lw=1.4, head=7)
+            style.darrow(ax, (cx - 154, 102), (cx - 128, 102), tone=OUT, lw=2)
+            style.darrow(ax, (cx + 126, 102), (cx + 154, 102), tone=OUT, lw=2)
+            style.darrow(ax, (cx - 40, 89.5), (cx + 44, 89.5), tone=FG, lw=1.4, head=7)
         else:
-            _wire(ax, [(cx - 200, 133), (cx - 150, 133)], color=DIM)
-            _wire(ax, [(cx + 150, 133), (cx + 200, 133)], color=DIM)
-        style.dtext(ax, cx, 208, "current flows from source to drain" if on else "no current",
+            _wire(ax, [(cx - 154, 102), (cx - 126, 102)], color=DIM)
+            _wire(ax, [(cx + 126, 102), (cx + 154, 102)], color=DIM)
+        style.dtext(ax, cx, 172, "current flows from source to drain" if on else "no current",
                     size=16, ha="center", va="center", color=FG)
         # the switch it stands for
-        _wire(ax, [(cx - 130, 268), (cx - 90, 268)], color=colour)
-        _switch(ax, cx - 90, 268, 50, closed=on, color=colour)
-        _wire(ax, [(cx - 40, 268), (cx, 268)], color=colour)
-        style.dtext(ax, cx + 22, 268, "switch on: a 1" if on else "switch off: a 0", size=16,
+        _wire(ax, [(cx - 140, 232), (cx - 104, 232)], color=colour)
+        _switch(ax, cx - 104, 232, 50, closed=on, color=colour)
+        _wire(ax, [(cx - 54, 232), (cx - 18, 232)], color=colour)
+        style.dtext(ax, cx, 232, "switch on: a 1" if on else "switch off: a 0", size=16,
                     kind="bold", color=OUT if on else FG, va="center")
-    ax.plot([423, 423], [24, 292], color=style.HAIR, lw=1 * PT)
-    style.save(fig, "viz_p02_transistor_switch")
+    ax.plot([325.5, 325.5], [6, 256], color=style.HAIR, lw=1 * PT)
+    _save(fig, "viz_p02_transistor_switch")
 
 
 def _series_parallel():
     """Two switches in a row pass current only when both are on (AND); two
     side by side when either is on (OR). Beside each its truth table."""
     assert AND == [0, 0, 0, 1] and OR == [0, 1, 1, 1]
-    fig, ax = _canvas(FILL, 300)
+    fig, ax = _stage("viz_p02_series_parallel", 651, 240)
+    w = 44                                # a switch
     # in a row
-    style.dtext(ax, 24, 34, "in a row: AND", size=18, kind="bold", va="center")
-    y = 150
-    style.dtext(ax, 24, y, "1 V", size=15, color=FG2, va="center")
-    _wire(ax, [(58, y), (84, y)])
-    _switch(ax, 84, y, label="A")
-    _wire(ax, [(140, y), (166, y)])
-    _switch(ax, 166, y, label="B")
-    _wire(ax, [(222, y), (238, y)])
-    style.darrow(ax, (238, y), (268, y), tone=OUT)
-    style.dtext(ax, 276, y, "out", size=16, kind="bold", color=OUT, va="center")
-    style.dtext(ax, 24, 256, "current only when both are on", size=15, color=FG2, va="center")
-    _truth_table(ax, 326, 96, ("A", "B", "out"), [(a, b, o) for (a, b), o in zip(BITS, AND)])
+    style.dtext(ax, 6, 16, "in a row: AND", size=18, kind="bold", va="center")
+    y = 128
+    style.dtext(ax, 6, y, "1 V", size=15, color=FG2, va="center")
+    _wire(ax, [(34, y), (46, y)])
+    _switch(ax, 46, y, w, label="A")
+    _wire(ax, [(90, y), (104, y)])
+    _switch(ax, 104, y, w, label="B")
+    _wire(ax, [(148, y), (158, y)])
+    style.darrow(ax, (158, y), (182, y), tone=OUT)
+    style.dtext(ax, 188, y, "out", size=16, kind="bold", color=OUT, va="center")
+    style.dtext(ax, 6, 224, "current only when both are on", size=15, color=FG2, va="center")
+    _truth_table(ax, 240, 74, ("A", "B", "out"), [(a, b, o) for (a, b), o in zip(BITS, AND)])
     # side by side
-    ox = 423
-    ax.plot([ox, ox], [24, 292], color=style.HAIR, lw=1 * PT)
-    style.dtext(ax, ox + 24, 34, "side by side: OR", size=18, kind="bold", va="center")
-    ya, yb = 118, 196
+    ox = 325.5
+    ax.plot([ox, ox], [6, 234], color=style.HAIR, lw=1 * PT)
+    style.dtext(ax, ox + 10, 16, "side by side: OR", size=18, kind="bold", va="center")
+    ya, yb = 98, 162
     mid = (ya + yb) / 2
-    style.dtext(ax, ox + 24, mid, "1 V", size=15, color=FG2, va="center")
-    _wire(ax, [(ox + 58, mid), (ox + 84, mid)])
+    style.dtext(ax, ox + 10, mid, "1 V", size=15, color=FG2, va="center")
+    _wire(ax, [(ox + 38, mid), (ox + 52, mid)])
     for yy, label in ((ya, "A"), (yb, "B")):
-        _wire(ax, [(ox + 84, mid), (ox + 84, yy), (ox + 118, yy)])
-        _switch(ax, ox + 118, yy, label=label)
-        _wire(ax, [(ox + 174, yy), (ox + 208, yy), (ox + 208, mid)])
-    _dot(ax, (ox + 84, mid))
-    _dot(ax, (ox + 208, mid))
-    _wire(ax, [(ox + 208, mid), (ox + 238, mid)])
-    style.darrow(ax, (ox + 238, mid), (ox + 268, mid), tone=OUT)
-    style.dtext(ax, ox + 276, mid, "out", size=16, kind="bold", color=OUT, va="center")
-    style.dtext(ax, ox + 24, 256, "current when either is on", size=15, color=FG2, va="center")
-    _truth_table(ax, ox + 326, 96, ("A", "B", "out"), [(a, b, o) for (a, b), o in zip(BITS, OR)])
-    style.save(fig, "viz_p02_series_parallel")
+        _wire(ax, [(ox + 52, mid), (ox + 52, yy), (ox + 72, yy)])
+        _switch(ax, ox + 72, yy, w, label=label)
+        _wire(ax, [(ox + 116, yy), (ox + 136, yy), (ox + 136, mid)])
+    _dot(ax, (ox + 52, mid))
+    _dot(ax, (ox + 136, mid))
+    _wire(ax, [(ox + 136, mid), (ox + 158, mid)])
+    style.darrow(ax, (ox + 158, mid), (ox + 182, mid), tone=OUT)
+    style.dtext(ax, ox + 188, mid, "out", size=16, kind="bold", color=OUT, va="center")
+    style.dtext(ax, ox + 10, 224, "current when either is on", size=15, color=FG2, va="center")
+    _truth_table(ax, ox + 240, 74, ("A", "B", "out"), [(a, b, o) for (a, b), o in zip(BITS, OR)])
+    _save(fig, "viz_p02_series_parallel")
 
 
 # ---- the processor and memory ----------------------------------------------------------
 
 def _cycle():
-    """Fetch, decode, execute: three boxes in a ring."""
-    fig, ax = style.diagram(*SIDE_PX)
-    w, h = 226, 96
-    boxes = {"Fetch": (277, 68, ("read the next instruction", "from memory")),
-             "Decode": (432, 300, ("which operation,", "on which cell")),
-             "Execute": (122, 300, ("run it", "through the gates"))}
-    for name, (cx, cy, lines) in boxes.items():
-        style.dbox(ax, cx - w / 2, cy - h / 2, w, h, tone=OUT)
-        style.dtext(ax, cx, cy - 24, name, size=18, kind="bold", ha="center", va="center")
+    """Fetch, decode, execute: three boxes in a row, and the way back from
+    the last to the first."""
+    fig, ax = _stage("viz_p02_cycle", 651, 270)
+    w, h, top = 194, 104, 34
+    boxes = (("Fetch", ("read the next", "instruction from memory")),
+             ("Decode", ("which operation,", "on which cell")),
+             ("Execute", ("run it", "through the gates")))
+    xs = [4 + k * (w + 30) for k in range(3)]
+    for x, (name, lines) in zip(xs, boxes):
+        style.dbox(ax, x, top, w, h, tone=OUT)
+        style.dtext(ax, x + w / 2, top + 26, name, size=20, kind="bold", ha="center", va="center")
         for k, line in enumerate(lines):
-            style.dtext(ax, cx, cy + 4 + 20 * k, line, size=15, color=FG2, ha="center", va="center")
-    style.darrow(ax, (360, 122), (432, 246), rad=-0.18, lw=2, head=11)
-    style.darrow(ax, (313, 300), (241, 300), lw=2, head=11)
-    style.darrow(ax, (122, 246), (194, 122), rad=-0.18, lw=2, head=11)
-    style.dtext(ax, 277, 214, "one instruction", size=15, color=FG2, ha="center", va="center")
-    style.dtext(ax, 277, 234, "each time round", size=15, color=FG2, ha="center", va="center")
-    style.save(fig, "viz_p02_cycle")
+            style.dtext(ax, x + w / 2, top + 58 + 21 * k, line, size=15, color=FG2, ha="center",
+                        va="center")
+    mid = top + h / 2
+    for x in xs[:2]:
+        style.darrow(ax, (x + w + 3, mid), (x + w + 27, mid), lw=2, head=10)
+    # back to the start: the cycle runs again
+    low = top + h + 58
+    a, b = xs[2] + w / 2, xs[0] + w / 2
+    _wire(ax, [(a, top + h + 3), (a, low), (b, low), (b, top + h + 14)], color=style.ACCENT, lw=2)
+    style.darrow(ax, (b, top + h + 16), (b, top + h + 3), lw=2, head=10)
+    style.dtext(ax, (a + b) / 2, low + 22, "one instruction each time round", size=16, color=FG2,
+                ha="center", va="center")
+    _save(fig, "viz_p02_cycle")
 
 
 def _cells():
@@ -632,47 +715,51 @@ def _list_array():
     total = _same(in_list + items, "py_list_total")
     array = num("py_array_d_bytes")
     assert round(total / rows, 2) == num("py_bytes_per_mass") and array // rows == 8
-    fig, ax = _canvas(FILL, 315)
+    fig, ax = _stage("viz_p02_list_array", 651, 262)
+    x0 = 128                              # where the strips start, right of the names
     # the list
-    style.dtext(ax, 20, 40, "list", size=18, kind="bold", va="center")
-    style.dtext(ax, 20, 64, f"{n(total)} bytes", size=15, color=FG2, va="center")
-    cw, ch, cy = 64, 36, 22
-    ow, oy, oh = 158, 112, 40
+    style.dtext(ax, 6, 22, "list", size=18, kind="bold", va="center")
+    style.dtext(ax, 6, 46, f"{n(total)} bytes", size=15, color=FG2, va="center")
+    cw, ch, cy = 40, 32, 12
+    ow, oy, oh, vw = 122, 92, 36, 84
     where = [2, 0, 3, 1]                  # the objects lie in no order
     for k in range(4):
-        x = 176 + k * cw
+        x = x0 + k * cw
         _rect(ax, x, cy, cw, ch, fc=style._tint(ADDRESS, 0.12), ec=ADDRESS, lw=1.6)
         _dot(ax, (x + cw / 2, cy + ch / 2), ADDRESS, r=4)
-        xo = 176 + where[k] * (ow + 10)
+        xo = x0 + where[k] * (ow + 7)
         style.darrow(ax, (x + cw / 2, cy + ch / 2), (xo + 0.3 * ow, oy - 2), tone=ADDRESS,
                      lw=1.4, head=8)
         _rect(ax, xo, oy, ow, oh, fc=style._tint(FG, 0.04))
-        _rect(ax, xo, oy, 100, oh, fc=style._tint(OUT, 0.10), ec=OUT, lw=1.6, zorder=3)
-        style.dcode(ax, xo + 50, oy + oh / 2 - 2, masses[k], size=15, ha="center", va="center")
-        style.dtext(ax, xo + 100 + (ow - 100) / 2, oy + oh / 2, "label", size=14, color=FG2,
+        _rect(ax, xo, oy, vw, oh, fc=style._tint(OUT, 0.10), ec=OUT, lw=1.6, zorder=3)
+        style.dcode(ax, xo + vw / 2, oy + oh / 2 - 2, masses[k], size=14, ha="center", va="center")
+        style.dtext(ax, xo + vw + (ow - vw) / 2, oy + oh / 2, "label", size=13, color=FG2,
                     ha="center", va="center")
-    style.dtext(ax, 176 + 4 * cw + 14, cy + ch / 2, "…", size=22, color=FG2, va="center")
+    style.dtext(ax, x0 + 4 * cw + 6, cy + ch / 2, "…", size=22, color=FG2, va="center")
     by_hand = _same(rows * 8, "by_hand_8")
-    style.dtext(ax, 500, cy + ch / 2 - 11, f"{n(rows)} addresses × 8 bytes = {n(by_hand)} bytes",
+    style.dtext(ax, x0 + 4 * cw + 26, cy + ch / 2 - 11,
+                f"{n(rows)} addresses × 8 bytes = {n(by_hand)} bytes", size=15, color=ADDRESS,
+                va="center")
+    style.dtext(ax, x0 + 4 * cw + 26, cy + ch / 2 + 11, f"with its spare room: {n(in_list)} bytes",
                 size=15, color=ADDRESS, va="center")
-    style.dtext(ax, 500, cy + ch / 2 + 11, f"with its spare room: {n(in_list)} bytes", size=15,
-                color=ADDRESS, va="center")
-    style.dtext(ax, 176, oy + oh + 24,
+    style.dtext(ax, x0, oy + oh + 22,
                 f"{n(rows)} objects × {one} bytes (8 of value, 16 of label) = {n(items)} bytes",
                 size=15, va="center")
-    ax.plot([20, 826], [212, 212], color=style.HAIR, lw=1 * PT)
+    ax.plot([6, 645], [178, 178], color=style.HAIR, lw=1 * PT)
     # the array
-    style.dtext(ax, 20, 252, "array", size=18, kind="bold", va="center")
-    style.dtext(ax, 20, 276, f"{n(array)} bytes", size=15, color=FG2, va="center")
-    aw = 100
+    style.dtext(ax, 6, 208, "array", size=18, kind="bold", va="center")
+    style.dtext(ax, 6, 232, f"{n(array)} bytes", size=15, color=FG2, va="center")
+    aw, ay = 84, 200
     for k in range(4):
-        x = 176 + k * aw
-        _rect(ax, x, 244, aw, ch + 4, fc=style._tint(OUT, 0.10), ec=OUT, lw=1.6)
-        style.dcode(ax, x + aw / 2, 244 + (ch + 4) / 2 - 2, masses[k], size=15, ha="center",
-                    va="center")
-    style.dtext(ax, 176 + 4 * aw + 14, 264, "…", size=22, color=FG2, va="center")
-    style.dtext(ax, 624, 264, f"{n(rows)} values, 8 bytes each", size=15, color=OUT, va="center")
-    style.save(fig, "viz_p02_list_array")
+        x = x0 + k * aw
+        _rect(ax, x, ay, aw, oh, fc=style._tint(OUT, 0.10), ec=OUT, lw=1.6)
+        style.dcode(ax, x + aw / 2, ay + oh / 2 - 2, masses[k], size=14, ha="center", va="center")
+    style.dtext(ax, x0 + 4 * aw + 8, ay + oh / 2, "…", size=22, color=FG2, va="center")
+    style.dtext(ax, x0 + 4 * aw + 36, ay + oh / 2 - 11, f"{n(rows)} values,", size=15, color=OUT,
+                va="center")
+    style.dtext(ax, x0 + 4 * aw + 36, ay + oh / 2 + 11, "8 bytes each", size=15, color=OUT,
+                va="center")
+    _save(fig, "viz_p02_list_array")
 
 
 # ---- transistor counts -----------------------------------------------------------------
@@ -728,7 +815,7 @@ def _log_axis():
         label=T_LABEL, lin_max=AXIS_TOP, lin_ticks=LIN_TICKS,
         lin_tick_labels=["0"] + [f"{t / 1e9:.0f} billion" for t in LIN_TICKS[1:]],
         decades=(3, 12), names={3: "thousand", 6: "million", 9: "billion"}, step=7,
-        size=(6.2, 3.6))                  # under a title of two lines
+        size=ex.WIDE)                     # the whole slide under its title (sizes.json)
     style.save(fig, "viz_p02_log_axis")
 
 
@@ -738,32 +825,30 @@ def _os():
     """Three layers: programs, the operating system with its four jobs, the
     hardware. A program asks the operating system; only it touches the
     hardware."""
-    fig, ax = _canvas(FILL, 315)
-    style.dtext(ax, 20, 44, "programs", size=16, kind="bold", va="center")
+    fig, ax = _stage("viz_p02_os", 651, 262)
+    style.dtext(ax, 4, 30, "programs", size=16, kind="bold", va="center")
     for k, name in enumerate(("an editor", "a browser", "Python")):
-        x = 196 + k * 206
-        style.dbox(ax, x, 18, 180, 52, name)
-        style.darrow(ax, (x + 90, 72), (x + 90, 112), lw=1.8)
-    style.dbox(ax, 20, 114, 806, 92, tone=OUT)
-    style.dtext(ax, 423, 142, "operating system: macOS, Windows, Linux", size=18, kind="bold",
+        x = 120 + k * 178
+        style.dbox(ax, x, 6, 160, 48, name)
+        style.darrow(ax, (x + 80, 56), (x + 80, 88), lw=1.8)
+    style.dbox(ax, 4, 90, 643, 84, tone=OUT)
+    style.dtext(ax, 325.5, 116, "operating system: macOS, Windows, Linux", size=18, kind="bold",
                 ha="center", va="center")
-    style.dtext(ax, 423, 178,
-                "shares the cores   ·   hands out memory   ·   keeps the files   ·   "
+    style.dtext(ax, 325.5, 148,
+                "shares the cores  ·  hands out memory  ·  keeps the files  ·  "
                 "guards who may do what", size=15, ha="center", va="center")
-    style.dtext(ax, 20, 271, "hardware", size=16, kind="bold", va="center")
+    style.dtext(ax, 4, 232, "hardware", size=16, kind="bold", va="center")
     for k, name in enumerate(("CPU", "memory", "storage", "network")):
-        x = 166 + k * 168
-        style.dbox(ax, x, 245, 156, 52, name)
-        style.darrow(ax, (x + 78, 208), (x + 78, 243), lw=1.8)
-    style.save(fig, "viz_p02_os")
+        x = 110 + k * 136
+        style.dbox(ax, x, 208, 124, 48, name)
+        style.darrow(ax, (x + 62, 176), (x + 62, 206), lw=1.8)
+    _save(fig, "viz_p02_os")
 
 
 FIGURES = {
     "viz_p02_table_sizes": _table_sizes,
     "viz_p02_bit_sums": _bit_sums,
-    "viz_p02_gate_and": lambda: _one_gate("AND", "viz_p02_gate_and"),
-    "viz_p02_gate_or": lambda: _one_gate("OR", "viz_p02_gate_or"),
-    "viz_p02_gate_not": lambda: _one_gate("NOT", "viz_p02_gate_not"),
+    "viz_p02_gates": _gates,
     "viz_p02_gate_xor": _gate_xor,
     "viz_p02_half_adder": _half_adder,
     "viz_p02_dial": _dial,

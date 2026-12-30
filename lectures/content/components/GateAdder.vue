@@ -175,6 +175,9 @@ function gate(kind, [x, mid]) {
   return { kind, d, back, nx: x0 + (kind === 'AND' ? 0.45 : kind === 'XOR' ? 0.57 : 0.5) * w, ny: m }
 }
 const gates = computed(() => [gate('XOR', C.x1), gate('AND', C.a1), gate('XOR', C.x2), gate('AND', C.a2), gate('OR', C.or)])
+// A gate's name follows its gate below the scale at which "XOR" fills its body (a narrow plot, as on a stage deck).
+const NAME_FITS = 0.82
+const nameSize = computed(() => (fgeo.value.s < NAME_FITS ? `calc(var(--fig-tick-label) * ${r1(fgeo.value.s / NAME_FITS * 100) / 100})` : null))
 
 // Wires: corner points in the circuit's units; `v` is the bit the wire carries.
 const pinIn = (g, up, curved) => [g[0] + (curved ? 4 : 0), g[1] + (up ? -PIN : PIN)]
@@ -206,7 +209,8 @@ const SW = 30
 const pads = computed(() => {
   const { s, X, Y } = fgeo.value
   const size = Math.max(22, SW * s)
-  const at = ([x, y], id, label, v, live) => ({ id, label, v, live, x: X(x) - size / 2, y: Y(y) - size / 2, cx: X(x), cy: Y(y), size })
+  // hw: the width of the pad with its name ("carry in" is wider than the square), for the rectangle that takes the click
+  const at = ([x, y], id, label, v, live) => ({ id, label, v, live, x: X(x) - size / 2, y: Y(y) - size / 2, cx: X(x), cy: Y(y), size, hw: Math.max(size, label.length * 7.5 + 2) })
   return [
     at(C.inA, 'a', 'A', state.a, true),
     at(C.inB, 'b', 'B', state.b, true),
@@ -269,7 +273,7 @@ const label = computed(() => (isChain.value
           <g v-for="(g, i) in gates" :key="`g${i}`">
             <path class="ga-gate" :d="g.d" />
             <path v-if="g.back" class="ga-gate-back" :d="g.back" />
-            <text class="ga-name" :x="g.nx" :y="g.ny" text-anchor="middle" dominant-baseline="central">{{ g.kind }}</text>
+            <text class="ga-name" :x="g.nx" :y="g.ny" :style="nameSize ? { fontSize: nameSize } : null" text-anchor="middle" dominant-baseline="central">{{ g.kind }}</text>
           </g>
           <g
             v-for="p in pads"
@@ -281,6 +285,8 @@ const label = computed(() => (isChain.value
             @mousedown.prevent
             @click="p.live && flip(p.id)"
           >
+            <!-- the whole pad takes the click, its name included: the middle of "carry in" over its square lies right of a small square -->
+            <rect v-if="p.live" class="ga-hit" :x="p.x - 2" :y="p.y - 18" :width="p.hw + 4" :height="p.size + 20" />
             <text class="ga-pad-label" :x="p.live ? p.x : p.x + p.size" :y="p.y - 7" :text-anchor="p.live ? 'start' : 'end'">{{ p.label }}</text>
             <rect class="ga-box" :x="p.x" :y="p.y" :width="p.size" :height="p.size" rx="4" />
             <text class="ga-digit" :x="p.cx" :y="p.cy" text-anchor="middle" dominant-baseline="central">{{ p.v }}</text>
@@ -406,6 +412,7 @@ const label = computed(() => (isChain.value
 .ga-box { fill: var(--bg); stroke: var(--dim); stroke-width: 1.5; }
 .ga-digit { fill: var(--dim); font-size: var(--fig-axis-label); pointer-events: none; }
 .ga-pad.live { cursor: pointer; }
+.ga-hit { fill: transparent; stroke: none; pointer-events: all; }
 .ga-pad.on .ga-box { stroke: var(--demo-c1); fill: color-mix(in srgb, var(--demo-c1) 18%, var(--bg)); }
 .ga-pad.on .ga-digit { fill: var(--demo-c1); font-weight: 700; }
 .ga-pad-label { fill: var(--dim); font-size: var(--fig-tick-label); }
