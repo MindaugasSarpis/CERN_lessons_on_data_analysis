@@ -4,8 +4,9 @@
   createPainter): the same axes, surface and views as the 3D explainers.
 
     <DemoScene3D ref="scene" v-model:view="state.view" :spec="spec" :data="{ S: heights }"
-                 :overlay="pathSpec" label="what the scene shows" />
+                 :overlay="pathSpec" label="what the scene shows" @tap="onTap" />
     scene.toView('above')   scene.toggleSpin()   scene.ui  → { spinning, view, canTurn }
+    scene.placer()  → (x, y, z) => { x, y, d }   where a point of the data is drawn now
 
   Props: spec (an explain3d scene: axes, view, views, key, layers; a new
   object rebuilds the scene), data (the arrays its layers name), overlay (a
@@ -13,6 +14,11 @@
   changes: a path, markers), view (the camera as the engine's snapshot
   { az, el, spin, view, state }, or null for the opening view; v-model it into
   a useDemoSync state and the audience's window follows a drag), label.
+  Event tap({ x, y }): a press let go without a drag, at this place of the
+  picture (px). placer() gives, for the view shown at that moment, the place
+  in px of a point given in the units of the axes, and its depth d towards
+  the eye (larger: nearer); a component that marks a place on a surface
+  looks for the grid point drawn nearest the press (TurningSurface).
 
   The engine sets the name of a floor axis along its edge, beyond the tick
   labels (name.rotate, in degrees; patches/slidev-addon-explain3d@0.1.1.patch,
@@ -29,7 +35,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
-import { prepareScene, drawFrame, createMotion, createPainter } from 'slidev-addon-explain3d'
+import { prepareScene, drawFrame, createMotion, createPainter, makeCamera, project } from 'slidev-addon-explain3d'
 import './demo.css'
 
 const props = defineProps({
@@ -39,7 +45,7 @@ const props = defineProps({
   view: { type: Object, default: null },
   label: { type: String, default: '' },
 })
-const emit = defineEmits(['update:view'])
+const emit = defineEmits(['update:view', 'tap'])
 
 const TICK_LEN = 6.25
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -185,8 +191,32 @@ function onMove(e) {
 }
 function onUp(e) {
   if (!dragging || e.pointerId !== dragging.id) return
+  const tap = !dragging.moved && e.type === 'pointerup'
   dragging = null
   kick()
+  if (tap) {
+    const r = plotRef.value.getBoundingClientRect()
+    if (r.width > 0 && r.height > 0) emit('tap', { x: ((e.clientX - r.left) / r.width) * W.value, y: ((e.clientY - r.top) / r.height) * H.value })
+  }
+}
+// Where the view shown draws a point of the data. The engine's scale is read from the box it
+// drew: the eight corners of the box, projected by the same camera, fill the same rectangle.
+function placer() {
+  const f = frame.value
+  if (!scene || !f || !f.edges?.length) return null
+  const cam = makeCamera(f.azim, f.elev, scene.view.dist)
+  let x0 = Infinity, x1 = -Infinity, y1 = -Infinity
+  for (const e of f.edges) { x0 = Math.min(x0, e.x1, e.x2); x1 = Math.max(x1, e.x1, e.x2); y1 = Math.max(y1, e.y1, e.y2) }
+  let u0 = Infinity, u1 = -Infinity, v0 = Infinity
+  for (const sx of [-0.5, 0.5]) for (const sy of [-0.5, 0.5]) for (const sz of [-0.5, 0.5]) {
+    const p = project(cam, sx * scene.lens[0], sy * scene.lens[1], sz * scene.lens[2])
+    u0 = Math.min(u0, p.x); u1 = Math.max(u1, p.x); v0 = Math.min(v0, p.y)
+  }
+  const S = (x1 - x0) / (u1 - u0)
+  const cx = x0 - S * u0
+  const cy = y1 + S * v0
+  const [mx, my, mz] = scene.maps
+  return (x, y, z) => { const p = project(cam, mx(x), my(y), mz(z)); return { x: cx + S * p.x, y: cy - S * p.y, d: p.d } }
 }
 function toView(id) { if (!ready.value) return; motion.toView(id, performance.now()); changed() }
 function toggleSpin() { if (!ready.value) return; rearm(); motion.toggleSpin(); changed() }
@@ -195,7 +225,7 @@ const ui = computed(() => {
   if (!motion) return { spinning: false, view: null, canTurn: false }
   return { spinning: motion.spinning, view: motion.view, canTurn: motion.canTurn }
 })
-defineExpose({ toView, toggleSpin, ui })
+defineExpose({ toView, toggleSpin, ui, placer })
 
 const gid = `ds3-key-${Math.random().toString(36).slice(2)}`
 const keyTicks = (k) => k.ticks.map((t) => `M${k.x + k.width} ${t.y}h-${TICK_LEN}`).join('')

@@ -33,24 +33,26 @@ Structures (a dict of counts; the median and a percentile).
 1. **The data and the question** (slides 1–5): the daily maxima of
    Vilnius, their histogram in bins of 1 °C, every value at its date.
 2. **A histogram** (slides 6–17): a bin; the 26 maxima of July 2025
-   walk into their bins (demo); the same tally in Python; reading one bar;
+   sorted into their bins (demo); the same tally in Python; reading one bar;
    the bin width from 10 °C to 0.05 °C (demo); the comb at the file's
    step; bins of 1 °C and of 2 °C; density.
 3. **The parts of a figure** (slides 18–35): 1500 days drawn at random;
    the expected count; the count of one bin in 200 draws (demo); the spread
    of the counts in four bins; an error bar on a count; three bin widths
-   with their error bars; a pull; the parts of a figure assembled; axis
-   labels; a name at each line; label size; the logarithmic axis; a figure
+   with their error bars; a pull against three predictions (demo); the parts of a figure assembled; axis
+   labels; a name at each line; label size; the logarithmic axis (demo); a figure
    of LHCb; the machine check.
 4. **Channels and charts** (slides 36–54): the visual channels and how
    exactly each is read; circle area and radius; a bubble chart of 142
    countries (demo); palettes; weekly means in four palettes (demo);
    red–green colour-vision deficiency; Maunga Whau as a surface and a map
    (demo); which chart for which comparison; bars or dots; sorted dots;
-   median and quartiles of 26 sorted values; the box plot; what it hides;
-   r, counted and then read from scatter plots; Anscombe's four tables; a
+   median and quartiles of 26 sorted values; the box plot; the box beside a
+   mirrored histogram and a strip;
+   r, counted and then read from scatter plots; Anscombe's four tables, a
+   point dragged (demo); a
    time series.
-5. **Misleading and honest** (slides 55–64): an axis from 88 and from zero
+5. **Misleading marks** (slides 55–64): an axis from 88 and from zero
    (with the room); the lie factor; circles sized by radius; a running
    total; a count from years with days missing; a line through a gap; the
    answer; the recap.
@@ -73,7 +75,7 @@ count, pull and lie factor are words; ± and r are read.
 | the expected count | 20 | 2016 ÷ 42 439 × 1500 = 71.3 days |
 | the square root in words: the spread of a count | 22 | 71.3 ÷ 4.0 ≈ 18; 8.5 ÷ 2.0 = 4.25; 4.25 × 4.25 ≈ 18 |
 | an error bar on a count | 23–25 | 69 ± 8.3 (8.3 × 8.3 ≈ 69); 133 of 200 bars reach 71.3 |
-| a pull | 26 | (67 − 52.7) ÷ 8.2 = +1.7 bars; 26 of 37 bins within one bar |
+| a pull | 26 | (67 − 52.66) ÷ 8.19 = +1.75 bars; 26 of 37 bins within one bar |
 | circle area, radius × radius | 39 | radius 1.41: 6.24 ≈ 2 × 3.14 |
 | median, percentile, quartiles | 48 | 26 values: 25.35 °C; the 7th and 20th: 23.0 and 26.4 °C |
 | the box plot | 48–49 | July 2025: whiskers 20.2 and 28.2 °C; all days: quartiles 1.7 and 19.4 °C |
@@ -154,7 +156,7 @@ and 30 July are empty) fall as 17–18: 1, 20–21: 1, 21–22: 2, 22–23: 2,
 23–24: 2, 24–25: 4, 25–26: 6, 26–27: 3, 27–28: 3, 28–29: 2.
 
 All 42 439 values in bins of 1 °C from −27 to 36 °C: 63 bins, one empty
-(−26 to −25 °C). Wide bins hide the shape: in bins of 10 °C from −30 the
+(−26 to −25 °C). Wide bins blur the shape: in bins of 10 °C from −30 the
 counts are 29, 774, 6269, 13 574, 11 927, 9470, 396, one hump. In bins of
 5 °C two peaks show: 8329 at 0–5 °C and 6789 at 15–20 °C, with 5138 at
 10–15 °C. Bins narrower than the file's step show the step: the file
@@ -259,10 +261,10 @@ and far apart in bars.
 
 A pull is the distance of a count from its expected count, counted in
 bars. At 20–21 °C: expected 1490 ÷ 42 439 × 1500 = 52.7, counted 67, its
-bar 8.2: (67 − 52.7) ÷ 8.2 = +1.7 (1.75 unrounded). It is the farthest of
+bar 8.2: (67 − 52.7) ÷ 8.2 = +1.7; unrounded, (67 − 52.66) ÷ 8.19 = +1.75, as the demo prints it. It is the farthest of
 the 37 bins that hold 10 days or more; the next is 13–14 °C, 49 days
 against 37.0, also +1.7. 26 of the 37, 70%, lie within one bar (the bins
-16–17, 24–25 and 18–19 °C just miss, at 1.00, 1.02 and 1.03 bars), all 37
+16–17, 24–25 and 18–19 °C just miss, at 1.001, 1.02 and 1.03 bars), all 37
 within two. A distance in days says little: 14 days is much for a bin of
 36 and little for a bin of 2016. Here the pull is measured against a
 prediction from the whole record; a fitted model is the usual prediction.
@@ -272,6 +274,15 @@ A bin farther than two bars is not yet a discovery. Draw 2 has 24 days at
 same record as the others. In the 200 draws 7701 bins hold 10 days or
 more; 309 of them, 1 in 25, are more than two bars from their expected
 count, and 157 of the 200 draws have at least one such bin.
+
+Against a wrong prediction the far bins come many at a time. The demo of
+slide 26 switches the prediction. Against the days of 1900–1915 alone
+(5304 days, mean 9.0 °C, the whole record 10.4 °C), draw 1 has 20 of its
+37 bins within one bar and 31 within two, the farthest 3.3 bars away;
+against the whole record made 1 °C warmer, 21 and 32, the farthest 2.8.
+Over the 200 draws 1454 and 966 bins lie beyond two bars, against 309
+for the right prediction, and 200 and 197 of the 200 draws have such a
+bin.
 
 The parts of a figure, each answering a reader's question: the points
 (what was measured), the error bars (how sure), the expected count (compared
@@ -287,7 +298,9 @@ On a logarithmic axis each mark is ten times the one below, so equal
 distances are equal factors: the counts 1 (35–36 °C), 14 (34–35 °C), 112
 (31–32 °C) and 2016 all read on one axis, where on a linear axis every
 bin beyond 32 °C lies on the floor. A logarithmic axis has no zero, so
-the counts are drawn as points.
+the counts are drawn as points. The demo opens on the linear axis; on
+the logarithmic one, the ruler reads 14 times from 35–36 to 34–35 °C and
+8 times from there to 31–32 °C.
 
 The CERN figure (slide 33) is Figure "final_0" of LHCb, "Measurement of
 prompt charged-particle production in pp collisions at √s = 13 TeV",
@@ -615,13 +628,18 @@ midpoint such as 0 °C. The weekly means of 1921–2009 (89 years × 52
 weeks, 4582 of 4628 cells with at least 4 measured days; coldest 8–14
 January 1987, −16.8 °C; warmest 30 July–5 August 1963, 32.0 °C) show that
 a rainbow puts sharp edges where the data have none: its lightness rises
-and falls along the scale. About 8% of men and 0.4% of women of European
+and falls along the scale. In the demo the room reads two weeks from
+the colour bar: under the rainbow the week of 19 November 1963, 5.6 °C,
+in the green band where the lightness hardly changes over many degrees;
+under viridis the week of 14 October 1960, 10.5 °C. About 8% of men and 0.4% of women of European
 descent have a red–green colour-vision deficiency (J. Birch, J. Opt. Soc.
 Am. A 29 (2012) 313); a second channel, a marker shape or a name at the
 line, still tells the groups apart. Maunga Whau's heights (R's `volcano`,
 87 × 61 on a 10 m grid, 94 to 195 m, digitised by Ross Ihaka, part of R,
 GPL 2 or later) show a shape as a surface and a readable value as a
-contour map.
+contour map. Before the map the room presses where it thinks the top is;
+the map then draws the 190 m line heaviest and says whether the mark lies
+inside it and how far it is from the highest point, 195 m.
 
 Amounts across categories go on bars from zero or on dots. A temperature
 in °C has no zero that means none: the July means of the daily maximum,
@@ -685,12 +703,15 @@ points each, mean of x 9.0, mean of y 7.5 and r = 0.82 in all four, with
 and one on a mean line in each of the first three. They look nothing
 alike: a line with scatter, a curve, a line with one point off it, and ten
 points at one x with one point that makes the
-slope. A time series puts each value at its date and joins neighbours:
+slope. In the demo a point can be dragged. The far point of table III
+moved down to the line of the other ten, (13, 8.5), gives r = 1.00; the
+far point of table IV moved down to 7.0 gives r = 0.00; one point of
+table I moved from (14, 9.96) to (14, 2.5) gives r = 0.23. A time series puts each value at its date and joins neighbours:
 86 years have 360 or more measured days (1918–2009), from 8.0 °C (1980)
 to 12.5 °C (1934), mean 10.3 °C. Whether they rise is a question for a
 fit with an uncertainty, not for the eye.
 
-### Misleading and honest (slides 55–64)
+### Misleading marks (slides 55–64)
 
 The days of 20 °C or more in 2005–2009 were 96, 97, 96, 90 and 93. On an
 axis from 88 the bars of 2006 and 2008 are 9 and 2 units long, 4.5 times

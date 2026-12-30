@@ -4,6 +4,7 @@
   the eye sees an edge.
 
     <PaletteHeatmap palette="jet" src="p07_weekgrid" class="fig-fill mt-sm" />
+    <PaletteHeatmap palette="jet" src="p07_weekgrid" question class="fig-fill mt-sm" />
 
   Props
     src       the data file: years [first, last], weeks (columns), cells (a
@@ -14,6 +15,9 @@
     palette   the palette shown first: "jet", "viridis", "diverging", "greys"
     palettes  the palettes offered, in the order of their buttons
     unit      "°C"
+    question  a question for the room, "what is the value of this week?": one
+              week is outlined, with its colour enlarged beside it, and its
+              value is hidden ("?") until "show the value" is pressed (below)
     instruction, syncId
 
   The colour of a value is palette[floor((value − lo) ÷ (hi − lo) × 256)],
@@ -28,11 +32,38 @@
   number of weeks with a value, and the picked week: the date of its first
   day and its value.
 
+  With `question`: while no week is picked, the week of the palette shown is
+  outlined: one week for the rainbow, another for viridis (none for the other
+  palettes); the outlined week's colour is drawn enlarged beside it (a cell
+  is 12 × 4 px, too small to read from a seat). The readout gives its date
+  and "?" for its value, and the colour bar carries no mark, until "show the
+  value" is pressed (a switch: a second press hides again); then the value is
+  printed and marked on the colour bar by a larger pointer and a line across
+  the bar. The same holds for a week picked by a press or by "coldest" and
+  "warmest". A palette press changes neither the picked week nor the switch.
+  The two weeks come from the data:
+    rainbow  the value around which the palette's lightness (CIE L*) changes
+             least within ± 5 °C, among the values the weeks take; of the
+             weeks drawn in that colour, the one of the year nearest the
+             middle of the record
+    viridis  the median of all weekly values; of the weeks with that value,
+             the one of the year nearest the middle of the record
+  Why lightness: with the colour bar beside it, a patch can be matched about
+  as closely in either palette (CIEDE2000 per °C: rainbow 2.8 at its week,
+  viridis 2.3 at its own). What the rainbow lacks there is an order: its
+  green band has one lightness, so nothing says which green is the warmer.
+
   Numbers checked (data2027/p07_weekgrid.json; p7.json weekgrid_*)
     89 years × 52 weeks = 4628 cells, 4582 with a value
     coldest: the week of 8 January 1987, −16.8 °C (then 5 February 1929, −16.4)
     warmest: the week of 30 July 1963, 32.0 °C (then 30 July 1994, 31.8)
     ranges: sequential −20 to 35 °C, diverging −35 to 35 °C
+    question, rainbow: the week of 19 November 1963, 5.6 °C (palette colour
+      119 of 0 to 255, 28 weeks drawn in it); L* changes by 2.1 within ± 5 °C,
+      and stays between 89.6 and 95.9 from 0.4 to 17.0 °C
+    question, viridis: the week of 14 October 1960, 10.5 °C (the median of the
+      4582 values; 8 weeks have it); L* changes by 13.4 within ± 5 °C, and
+      rises from 14.9 at −20 °C to 90.9 at 35 °C, 1.4 per °C
 -->
 <script setup>
 import { computed } from 'vue'
@@ -51,6 +82,7 @@ const props = defineProps({
   palette: { type: String, default: 'jet' },
   palettes: { type: Array, default: () => ['jet', 'viridis', 'diverging', 'greys'] },
   unit: { type: String, default: '°C' },
+  question: { type: Boolean, default: false },
   instruction: { type: String, default: 'Press a palette. Tap a week to read its mean.' },
   syncId: { type: String, default: '' },
 })
@@ -59,10 +91,14 @@ const NAMES = { jet: 'rainbow', viridis: 'viridis', diverging: 'diverging', grey
 const LONG = { jet: 'rainbow (jet)' }
 const N = 256
 const BAR = { gap: 14, w: 14 }
+const TAP = 'Press a palette. Tap a week to read its mean.'          // the instruction when none is given
+const ASK = 'Read the outlined week from its colour, then show the value.'
+const FLAT = 5             // question: the lightness is compared over ± this much of the value (°C)
+const LENS = { size: 38, gap: 16 }                                   // question: the enlarged colour of the outlined week
 
 const data = useData(() => props.src)
 const ready = computed(() => Array.isArray(data.value?.cells) && !!data.value.palettes)
-const state = useDemoSync(`PaletteHeatmap${props.syncId}`, { pal: props.palette, sel: null })
+const state = useDemoSync(`PaletteHeatmap${props.syncId}`, { pal: props.palette, sel: null, shown: false })
 const offered = computed(() => props.palettes.filter((k) => data.value.palettes[k]))
 const pal = computed(() => (offered.value.includes(state.pal) ? state.pal : offered.value[0]))
 
@@ -71,10 +107,8 @@ const ny = computed(() => cells.value.length)
 const nw = computed(() => data.value.weeks ?? cells.value[0].length)
 const y0 = computed(() => data.value.years[0])
 const range = computed(() => (pal.value === 'diverging' ? data.value.div : data.value.seq))
-const colours = computed(() => {
-  const hex = data.value.palettes[pal.value]
-  return Array.from({ length: N }, (_, i) => `#${hex.substr(i * 6, 6)}`)
-})
+const coloursOf = (k) => { const hex = data.value.palettes[k]; return Array.from({ length: N }, (_, i) => `#${hex.substr(i * 6, 6)}`) }
+const colours = computed(() => coloursOf(pal.value))
 function indexOf(v) {
   const [lo, hi] = range.value
   const i = Math.floor(((v - lo) / (hi - lo)) * N)
@@ -111,6 +145,52 @@ const extremes = computed(() => {
   return { lo, hi }
 })
 
+// ---- the question: a week for the rainbow and a week for viridis, chosen from the data ----
+// CIE L* (0 black to 100 white) of an sRGB colour "#rrggbb"
+function lightness(hex) {
+  const [r, g, b] = [1, 3, 5].map((k) => { const u = parseInt(hex.substr(k, 2), 16) / 255; return u <= 0.04045 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4 })
+  const Y = 0.2126729 * r + 0.7151522 * g + 0.072175 * b
+  return Y > 0.008856 ? 116 * Math.cbrt(Y) - 16 : 903.3 * Y
+}
+const ask = computed(() => {
+  const out = {}
+  if (!props.question || !ready.value) return out
+  const mid = (ny.value - 1) / 2
+  // of the weeks that pass the test, the one of the year nearest the middle of the record (the earlier of two as near)
+  const nearMiddle = (test) => {
+    let best = null
+    cells.value.forEach((row, r) => row.forEach((v, w) => {
+      if (v == null || !test(v)) return
+      const far = Math.abs(r - mid)
+      if (!best || far < best.far) best = { far, at: [r, w] }
+    }))
+    return best ? best.at : null
+  }
+  const [lo, hi] = data.value.seq
+  const at = (v) => Math.min(N - 1, Math.max(0, Math.floor(((v - lo) / (hi - lo)) * N)))
+  if (data.value.palettes.jet) {
+    const L = coloursOf('jet').map(lightness)
+    const k = Math.round((FLAT / (hi - lo)) * N)
+    const used = new Set()
+    for (const row of cells.value) for (const v of row) if (v != null) used.add(at(v))
+    let flattest = null
+    for (const i of [...used].sort((a, b) => a - b)) {
+      if (i - k < 0 || i + k > N - 1) continue
+      const part = L.slice(i - k, i + k + 1)
+      const change = Math.max(...part) - Math.min(...part)
+      if (!flattest || change < flattest.change) flattest = { i, change }
+    }
+    if (flattest) out.jet = nearMiddle((v) => at(v) === flattest.i)
+  }
+  if (data.value.palettes.viridis) {
+    const values = cells.value.flat().filter((v) => v != null).sort((a, b) => a - b)
+    const median = values[Math.floor((values.length - 1) / 2)]
+    out.viridis = nearMiddle((v) => v === median)
+  }
+  return out
+})
+const hidden = computed(() => props.question && !state.shown)
+
 // ---- the axes: weeks across (named by the months), years up ----
 const monthName = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
 const dayName = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -141,7 +221,7 @@ const bar = computed(() => {
   return { x, vy, ticks, marks }
 })
 const sel = computed(() => {
-  const s = state.sel
+  const s = state.sel ?? ask.value[pal.value] ?? null
   if (!s || s[0] < 0 || s[0] >= ny.value || s[1] < 0 || s[1] >= nw.value) return null
   const A = ax.value
   const v = cells.value[s[0]][s[1]]
@@ -155,6 +235,20 @@ const sel = computed(() => {
     by: v == null ? null : bar.value.vy(Math.min(range.value[1], Math.max(range.value[0], v))),
   }
 })
+// question: the colour of the outlined week, enlarged beside it, inside the plot
+const lens = computed(() => {
+  const s = sel.value
+  if (!props.question || !s || s.v == null) return null
+  const b = ax.value.box
+  const right = s.x + s.w + LENS.gap + LENS.size <= b.r - 4
+  const above = s.y - LENS.gap - LENS.size >= b.t + 4
+  const x = right ? s.x + s.w + LENS.gap : s.x - LENS.gap - LENS.size
+  const y = above ? s.y - LENS.gap - LENS.size : s.y + s.h + LENS.gap
+  return {
+    x, y, fill: colours.value[indexOf(s.v)],
+    line: `M${right ? s.x + s.w + 2.5 : s.x - 2.5} ${above ? s.y - 2.5 : s.y + s.h + 2.5}L${right ? x : x + LENS.size} ${above ? y + LENS.size : y}`,
+  }
+})
 
 function pick(p) {
   const A = ax.value
@@ -166,6 +260,7 @@ function pick(p) {
 function press(id) {
   if (id === 'coldest') state.sel = [extremes.value.lo.r, extremes.value.lo.w]
   else if (id === 'warmest') state.sel = [extremes.value.hi.r, extremes.value.hi.w]
+  else if (id === 'show') state.shown = !state.shown
   else state.pal = id
 }
 const paletteButtons = computed(() => offered.value.map((k) => ({ id: k, label: NAMES[k] ?? k })))
@@ -185,9 +280,12 @@ const readout = computed(() => {
     { label: 'weeks with a value', value: `${fmt(filled.value)} of ${fmt(ny.value * nw.value)}` },
   ]
   if (sel.value) {
-    rows.push({ label: 'the week of', value: sel.value.date })
+    // question: the date across both columns (beside the widest label, "19 November 1963" has no room)
+    rows.push(props.question ? { wide: `week of ${sel.value.date}` } : { label: 'the week of', value: sel.value.date })
     rows.push(sel.value.v == null
       ? { label: 'its mean maximum', value: 'no value', tone: 'dim' }
+      : hidden.value
+      ? { label: 'its mean maximum', value: '?', tone: 'accent' }
       : { label: 'its mean maximum', value: fmt(sel.value.v, { digits: 1 }), unit: props.unit, tone: 'accent' })
   }
   return rows
@@ -196,7 +294,7 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
 </script>
 
 <template>
-  <DemoFrame class="phm7" :ready="ready" :instruction="instruction">
+  <DemoFrame class="phm7" :ready="ready" :instruction="question && instruction === TAP ? ASK : instruction">
     <template #plot>
       <DemoPlot :box="box" interactive :label="label" @press="pick" @drag="pick">
         <template v-if="ax.ready">
@@ -214,14 +312,25 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
           <g v-if="sel" class="phm7-sel">
             <rect class="phm7-sel-back" :x="sel.x - 2.5" :y="sel.y - 2.5" :width="sel.w + 5" :height="sel.h + 5" />
             <rect class="phm7-sel-front" :x="sel.x - 2.5" :y="sel.y - 2.5" :width="sel.w + 5" :height="sel.h + 5" />
-            <path v-if="sel.by != null" class="phm7-mark" :d="`M${bar.x - 2} ${sel.by.toFixed(1)}l-7 -4.5v9z`" />
+            <template v-if="sel.by != null && !hidden">
+              <path v-if="question" class="phm7-sel-back" :d="`M${bar.x} ${sel.by.toFixed(1)}h${BAR.w}`" />
+              <path v-if="question" class="phm7-sel-front" :d="`M${bar.x} ${sel.by.toFixed(1)}h${BAR.w}`" />
+              <path class="phm7-mark" :d="question ? `M${bar.x - 2} ${sel.by.toFixed(1)}l-10 -6.5v13z` : `M${bar.x - 2} ${sel.by.toFixed(1)}l-7 -4.5v9z`" />
+            </template>
+          </g>
+          <g v-if="lens" class="phm7-lens">
+            <path class="phm7-sel-back" :d="lens.line" />
+            <path class="phm7-sel-front" :d="lens.line" />
+            <rect class="phm7-sel-back" :x="lens.x" :y="lens.y" :width="LENS.size" :height="LENS.size" />
+            <rect class="phm7-lens-colour" :x="lens.x" :y="lens.y" :width="LENS.size" :height="LENS.size" :fill="lens.fill" />
           </g>
         </template>
       </DemoPlot>
     </template>
     <template #controls>
       <DemoButtons label="palette" :buttons="paletteButtons" :active="pal" @press="press" />
-      <DemoButtons label="week" :buttons="[{ id: 'coldest', label: 'coldest' }, { id: 'warmest', label: 'warmest' }]" :active="picked" reset @press="press" @reset="state.$reset()" />
+      <DemoButtons label="week" :buttons="[{ id: 'coldest', label: 'coldest' }, { id: 'warmest', label: 'warmest' }]" :active="picked" :reset="!question" @press="press" @reset="state.$reset()" />
+      <DemoButtons v-if="question" :buttons="[{ id: 'show', label: 'show the value' }]" :active="state.shown ? 'show' : null" reset @press="press" @reset="state.$reset()" />
     </template>
     <template #readout>
       <DemoReadout :rows="readout" />
@@ -235,4 +344,5 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
 .phm7-sel-back { fill: none; stroke: var(--bg); stroke-width: 4; }
 .phm7-sel-front { fill: none; stroke: var(--fg); stroke-width: 1.6; }
 .phm7-mark { fill: var(--fg); stroke: var(--bg); stroke-width: 1; }
+.phm7-lens-colour { stroke: var(--fg); stroke-width: 1.6; }
 </style>

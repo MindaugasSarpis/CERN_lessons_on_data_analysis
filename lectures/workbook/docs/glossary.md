@@ -92,7 +92,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | confusion matrix | The 2×2 table of a classifier: the true label in the rows, its decision in the columns. | [Lecture 14, slide 9](lectures/lecture_14.md) |
 | context | The words or tokens a model reads before the next one; a model has a largest number of them. | [Lecture 14, slide 39](lectures/lecture_14.md) |
 | continuous | Measured quantities that can take any value in a range: −4.4 °C, 2.5 m/s. | Lecture 2 (2026), slide 22 |
-| contour | A line joining the points where S has the same value. | [Lecture 9, slide 30](lectures/lecture_9.md) |
+| contour | A line joining the points of a map where a quantity, such as a height, has the same value. | [Lecture 6, slide 44](lectures/lecture_6.md); also [Lecture 9, slide 30](lectures/lecture_9.md) |
 | core | One part of a CPU that runs its own chain of instructions. | [Lecture 2, slide 36](lectures/lecture_2.md) |
 | correlation | How closely two columns follow a line: r is +1 on a rising line, −1 on a falling one, near 0 with no line. | [Lecture 6, slide 51](lectures/lecture_6.md); also [Lecture 7, slide 54](lectures/lecture_7.md) |
 | correlation coefficient $r$ | How closely two columns follow a straight line, from −1 to +1: $r = s_{xy}/(s_x\, s_y)$. | Lecture 8 (2026), slide 49 |
@@ -425,7 +425,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | sort | Putting values in order. | [Lecture 12, slide 38](lectures/lecture_12.md) |
 | specification | The question with the rule of the file written into it. | [Lecture 1, slide 42](lectures/lecture_1.md) |
 | speed-up | The time on one core ÷ the time on many. | [Lecture 13, slide 38](lectures/lecture_13.md) |
-| spread | How far data lie from their mean, measured by s. | [Lecture 7, slide 24](lectures/lecture_7.md) |
+| spread | How far the values lie from their middle. | [Lecture 6, slide 22](lectures/lecture_6.md); also [Lecture 7, slide 24](lectures/lecture_7.md) |
 | squash merge | A merge that turns a branch's commits into one commit with one parent. | [Lecture 5, slide 42](lectures/lecture_5.md) |
 | SSH key | A pair of files: the public one given to GitHub, the private one kept on the laptop, so a push needs no password. | [Lecture 5, slide 24](lectures/lecture_5.md) |
 | staging area | What the next commit will hold, added file by file with git add. | [Lecture 5, slide 13](lectures/lecture_5.md); also Lecture 6 (2026), slide 12 |
