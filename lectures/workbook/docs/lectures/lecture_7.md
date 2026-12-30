@@ -37,30 +37,30 @@ weighted mean).
 2. **Checking a Table** (slides 6–12): how files mark a missing value; the
    NA cells of each column; why 11 rows have an NA; five checks, each with
    a count (demo); ATLAS data certified for physics (CERN).
-3. **Centre and Spread** (slides 13–33): *i* and *x<sub>i</sub>*; the
+3. **Centre and Spread** (slides 13–34): *i* and *x<sub>i</sub>*; the
    running total and Σ; the mean; deviations; each deviation as a square
    (demo); the variance; the variance of four bills drawn 100 000 times
    (demo); the root and the standard deviation; the same steps on all 342
-   bills; the bills within one s; the median; the mean and the median when one
-   value is wrong (demo); percentiles, quartiles and the box plot; the
+   bills; the bills within one s (demo); the median; the mean and the median when one
+   value is wrong (demo); percentiles and quartiles; the box plot (demo); the
    machine check.
-4. **Counting a Probability** (slides 34–52): species as shares; P(A); one
+4. **Counting a Probability** (slides 35–53): species as shares; P(A); one
    bird drawn at random, 10, 100 and 1000 times; two columns counted
    together; a condition makes the table smaller (demo);
    P(A | B); swapping the condition; P(A and B) as a product; a rapid
    test on 100 000 people; the 663 who test positive (demo); independent events; probabilities
    multiply; five coin tosses each (with the room); powers of 31 ÷ 32;
    twenty looks at noise; at least one false find in *k* looks (demo).
-5. **A Table Split into Groups** (slides 53–61): *r* on two scatter plots,
+5. **A Table Split into Groups** (slides 54–62): *r* on two scatter plots,
    the birds counted by the sides of the two means; the mean of all birds
    from three species means; mean body mass on three islands, split by
    species (demo; a confounder); bill depth against bill length by species
-   (Simpson's paradox); what allows the word cause; the answer; the
+   (Simpson's paradox; demo); what must be ruled out before "A causes B"; the answer; the
    recap.
-6. **For the Curious** (62–69), **Check Yourself** (70–76), Glossary and
+6. **For the Curious** (63–70), **Check Yourself** (71–77), Glossary and
    Symbols.
 
-Five **Quick Check** slides (11, 25, 31, 52, 56) state a task; the
+Five **Quick Check** slides (11, 25, 32, 53, 57) state a task; the
 answer appears on a click.
 
 ## Mathematics used for the first time
@@ -74,14 +74,14 @@ answer appears on a click.
 | *s²*, the variance | 20–22 | 7.20 ÷ (4 − 1) = 2.40 mm² (÷ 4: 1.80 mm²) |
 | √, the root | 23 | √2.40 = 1.55, since 1.55² = 2.4025 |
 | *s*, the standard deviation | 24 | 1.55 mm; all 342: 5.46 mm |
-| P(A), a probability | 35–36 | P(Adelie) = 152 ÷ 344 = 0.44 |
-| a share as the chance of one draw | 37 | 438 Adelie in 1000 draws, 0.438; 152 ÷ 344 = 0.442 |
+| P(A), a probability | 36–37 | P(Adelie) = 152 ÷ 344 = 0.44 |
+| a share as the chance of one draw | 38 | 438 Adelie in 1000 draws, 0.438; 152 ÷ 344 = 0.442 |
 | P(A \| B), a conditional probability | 38–41 | P(Adelie \| Dream) = 56 ÷ 124 = 0.45; P(Dream \| Adelie) = 56 ÷ 152 = 0.37 |
 | P(A and B) = P(A \| B) × P(B), the product rule | 42 | 0.262 × 0.488 = 44 ÷ 344 = 0.128 |
-| P(A) × P(B) for independent events | 45–49 | 0.495 × 0.438 = 0.217 against 73 ÷ 333 = 0.219; (31 ÷ 32)³⁰ = 0.39 |
-| *p*, the probability of one look; (1 − *p*)<sup>k</sup> | 50–51 | 1 − 0.95²⁰ = 0.64 |
-| the sides of the two means and the sign of *r* | 54, 58 | 107 on the same side, 235 opposite: −0.24 |
-| a weighted mean | 55–57 | (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm |
+| P(A) × P(B) for independent events | 46–50 | 0.495 × 0.438 = 0.217 against 73 ÷ 333 = 0.219; (31 ÷ 32)³⁰ = 0.39 |
+| *p*, the probability of one look; (1 − *p*)<sup>k</sup> | 51–52 | 1 − 0.95²⁰ = 0.64 |
+| the sides of the two means and the sign of *r* | 55, 59 | 107 on the same side, 235 opposite: −0.24 |
+| a weighted mean | 56–58 | (151 × 38.79 + 68 × 48.83 + 123 × 47.50) ÷ 342 = 43.92 mm |
 
 ## Lecture notes
 
@@ -197,7 +197,7 @@ Collaboration, "ATLAS data quality operations and performance for
 data, for example
 [opendata.cern.ch/record/14211](https://opendata.cern.ch/record/14211).
 
-### Centre and Spread (slides 13–33)
+### Centre and Spread (slides 13–34)
 
 *i* numbers the rows that have a value, from 1 to N: the first five rows
 of `bill_length_mm` are 39.1, 39.5, 40.3, `NA` and 36.7 mm, so row 5 of
@@ -272,7 +272,7 @@ median 4050 g, s 849 g. The heaviest bird, 6300 g, typed as 63 000 g
 gives mean 4368 g, median 4050 g, s 3277 g. The band from mean − s to
 mean + s is 3400–5004 g for the 342, 3338–5035 g with the −999 and
 1090–7645 g with the 63 000: with the typing mistake it holds every
-other bird. In the demo's quartile mode the box stays 3550–4750 g in
+other bird. On the box plot of slide 31 the box stays 3550–4750 g in
 both cases; the whiskers are 2700 and 6300 g with the −999 and 2700 and
 6050 g with the 63 000, and the wrong value is the one point beyond them. The median does not move: it
 reads a place in the sorted list. Whether an outlier is a mistake is found
@@ -292,7 +292,7 @@ the last values within 1.5 box lengths: the box is 3550–4750 g, 1200 g
 wide, the fences 1750 and 6550 g, the whiskers 2700 and 6300 g; no mass
 lies beyond them.
 
-### The machine check (slides 32–33)
+### The machine check (slides 33–34)
 
 By kind ([Course map of the checks](../checks.md)): verification, the
 count behind the mean (342); validation, what the 2 `NA` are taken to be.
@@ -388,7 +388,7 @@ third line without a word.
 
 The paths in the answers are shortened to the file names.
 
-### Counting a Probability (slides 34–52)
+### Counting a Probability (slides 35–53)
 
 A probability is the share of the rows where a statement is true:
 P(A) = rows where A is true ÷ N, read "P of A". Species and island are
@@ -396,7 +396,7 @@ never `NA`, so N = 344: P(Adelie) = 152 ÷ 344 = 0.44, P(Chinstrap) = 0.20,
 P(Gentoo) = 0.36. A probability lies between 0 and 1, and A and not A add
 to 1: P(not Adelie) = 192 ÷ 344 = 0.56.
 
-A share of rows is also the chance of one draw (slide 37). At random means
+A share of rows is also the chance of one draw (slide 38). At random means
 that each of the 344 birds has the same chance of being drawn; 152 of the
 344 are Adelie. One bird is drawn, written down and put back, again and
 again (mulberry32 with seed 8, each bird the row at place ⌊u × 344⌋ of the
@@ -406,7 +406,7 @@ After 100 draws 45, 0.45; after 1000, 438, 0.438, beside the table's
 0.442. The share of the first draws jumps, since one bird of two or three
 is a large part; the share of a thousand moves little. A coin is a table
 of two rows, heads and tails, drawn from again and again; the person who
-tests positive on slide 43 is one draw from the 663 of the positive
+tests positive on slide 44 is one draw from the 663 of the positive
 column.
 
 Two columns counted together give a table of counts:
@@ -432,7 +432,7 @@ the line: P(Dream | Adelie) = 0.37, not 0.45. P(Gentoo | Biscoe) = 124 ÷
 168 = 0.74, but P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo of the
 table lives on Biscoe.
 
-The product rule (slide 42) puts "and" and "given" together. The cell
+The product rule (slide 43) puts "and" and "given" together. The cell
 Adelie and Biscoe holds 44 of the 344 birds, 0.128. Write the same
 fraction with the 168 birds of Biscoe between: 44 ÷ 168 × 168 ÷ 344, where
 the 168 is divided out and multiplied back in. The first factor is
@@ -456,8 +456,8 @@ true cases kept, read along the infected row: P(positive | infected) =
 read along the other row: P(positive | not infected) = 398 ÷ 99 500 =
 0.004. Purity is the share of kept cases that are true, read down the
 positive column: P(infected | positive) = 265 ÷ 663 = 0.40; the review
-gives the same 40%. It is counted on slide 43 as the other two are, after
-the room has guessed it; the demo of slide 44 then moves the share
+gives the same 40%. It is counted on slide 44 as the other two are, after
+the room has guessed it; the demo of slide 45 then moves the share
 infected. The base rate is the share with the condition before
 any test, here 0.5%: 0.4% of 99 500 people is more people than 53% of 500.
 Of the positive, those infected are the true positives, those not infected
@@ -479,7 +479,7 @@ nest, a male and a female (172 nests of two birds in the raw table; in the
 about penguins. Island and species are not independent: P(Gentoo) = 0.36,
 P(Gentoo | Biscoe) = 0.74.
 
-For independent events the product rule becomes shorter (slide 46): P(A | B)
+For independent events the product rule becomes shorter (slide 47): P(A | B)
 is P(A), so P(A and B) = P(A) × P(B). Two cells of the penguin table show
 when that may be written:
 
@@ -498,7 +498,7 @@ P(Adelie) is 146 ÷ 333 = 0.438, not 152 ÷ 344 = 0.442.
 
 Two coin tosses have four outcomes, HH, HT, TH, TT, and heads twice is one
 of the four: one toss does not change the next, and 1 ÷ 2 × 1 ÷ 2 = 0.25
-(slide 48, after the room has tossed).
+(slide 49, after the room has tossed).
 
 Five tosses give five heads with probability 1 ÷ 2 × 1 ÷ 2 × 1 ÷ 2 ×
 1 ÷ 2 × 1 ÷ 2 = (1 ÷ 2)⁵ = 1 ÷ 32 = 0.031, and anything else with 31 ÷ 32 = 0.96875. People toss independently, so
@@ -521,11 +521,11 @@ generator, mulberry32 with seed 8, a fresh generator for each *k*) count
 0.62, 0.49 and 0.05 against the computed 0.64, 0.51 and 0.05. At
 *k* = 20 the first run has its find in look 20, the second in look 5.
 
-### A Table Split into Groups (slides 53–61)
+### A Table Split into Groups (slides 54–62)
 
 *r* says how closely two columns follow a line: +1 on a rising line, −1
 on a falling one, near 0 with no line. On these plots its sign can be read
-from a count (slide 54). Draw the mean of each column as a line; a bird is on the same side of both
+from a count (slide 55). Draw the mean of each column as a line; a bird is on the same side of both
 if both its values lie above their means, or both below, and on opposite
 sides if one is above and the other below. Body mass and flipper length:
 297 of the 342 birds on the same side, 45 on opposite sides, *r* = +0.87.
@@ -555,7 +555,7 @@ species. The difference between the islands vanishes inside a species; it
 does not reverse. Species is a confounder here: a third column that goes
 with both columns compared, with the island and with the body mass.
 
-Bill depth against bill length again, now by species (slide 58). Over all
+Bill depth against bill length again, now by species (slide 59). Over all
 342 birds, with means 43.92 and 17.15 mm, 107 are on the same side and 235
 opposite. Each species about its own two means:
 
@@ -574,8 +574,8 @@ from one cloud of points to the other goes down while each cloud goes up.
 Simpson's paradox is a relation that reverses when the table is split into
 groups; the confounder is again the species.
 
-What allows the word cause, a change in one thing that brings a change in
-another: before "A causes B", rule out chance (twenty looks give a false
+Cause means a change in one thing that brings a change in
+another. Before "A causes B", rule out chance (twenty looks give a false
 find with probability 0.64), a confounder (a third column that goes with
 both columns compared: species goes with the island and with body mass,
 and with bill length and with bill depth), and selection (which rows are
@@ -587,12 +587,12 @@ an island or a bill to a bird: the table is an observation.
 The answer: flipper length 200.9 mm, s = 14.1 mm, from 342 of 344 birds.
 By species: Adelie 190.0 mm (s 6.5 mm, 151 birds), Chinstrap 195.8 mm
 (s 7.1 mm, 68), Gentoo 217.2 mm (s 6.5 mm, 123). The band from mean − s to
-mean + s, 186.9–215.0 mm, holds 215 of the 342 birds, 63%. One number
-leaves out the 2 birds not measured, the spread and the species. The two
+mean + s, 186.9–215.0 mm, holds 215 of the 342 birds, 63%. Within a
+species s is 6.5 to 7.1 mm; over all 342 birds, 14.1 mm. The two
 peaks of the opening histogram are two groups of species, and the mean of
 all lies between them because it is their weighted mean.
 
-### For the Curious (slides 62–69)
+### For the Curious (slides 63–70)
 
 **Why N − 1.** For any draw of four bills the squares taken from the mean
 of all 342, 43.92 mm, are the squares taken from the draw's own mean *x̄*
@@ -673,40 +673,40 @@ common; within each age group the vaccinated rate is the lower one.
 ??? info "For the lecturer"
 
     **Props:** a coin for each student (or a coin-toss page on a phone)
-    for slide 47. Expected by room size, someone with five heads: 20
+    for slide 48. Expected by room size, someone with five heads: 20
     people 0.47, 25: 0.55, 30: 0.61, 40: 0.72, 60: 0.85, 100: 0.96; on
     average 0.94 people with five heads in a room of 30. If nobody
-    stands: (31 ÷ 32)³⁰ = 0.39, said aloud, then built up on slides 48 and
-    49. No purchase is assumed; about 100 dice or a Geiger counter would
+    stands: (31 ÷ 32)³⁰ = 0.39, said aloud, then built up on slides 49 and
+    50. No purchase is assumed; about 100 dice or a Geiger counter would
     add nothing this lecture needs.
 
     **The machine check:** run the student's prompt on the room's own chat
     tools before the lecture, with `penguins.csv` attached (the recorded runs used no chat
     product, and another tool may answer otherwise), and replace
-    the machine's line of slide 32 if the answer differs (a mean with no
-    count, or 43.99 mm from 333 rows). Slide 33 holds whatever the tools
+    the machine's line of slide 33 if the answer differs (a mean with no
+    count, or 43.99 mm from 333 rows). Slide 34 holds whatever the tools
     answer.
 
     **Skip list, in this order, with the minutes each gives back:** the
-    slider presses of slide 44, keeping its opening state (1); slide 27
-    (2); slide 9 (2); slide 51's last two presses, *k* = 14 and *k* = 1
-    (1). Slide 30 is not on the list: slide 31 and the
-    quartile mode of slide 29's demo use its numbers.
+    slider presses of slide 45, keeping its opening state (1); slide 27
+    (2.5); slide 9 (2); slide 52's last two presses, *k* = 14 and *k* = 1
+    (1). Slide 30 is not on the list: the box plot of slide 31 and the
+    quick check of slide 32 use its numbers.
 
-    **Swaps:** *the admissions in place of the islands*: after slide 56,
-    in place of slide 57, show slides 66, 67 and 68 (the Berkeley card 2
+    **Swaps:** *the admissions in place of the islands*: after slide 57,
+    in place of slide 58, show slides 67, 68 and 69 (the Berkeley card 2
     min, the split 3 min, the weighted mean of six rates 2.5 min): 7.5
     min in place of 3, paid by the first three items of the skip list:
     122.5 min. *The vaccine table in place of the islands*: in place of
-    slide 57, show slide 69 (3 min, the same as slide 57). On slide 59
-    the confounder then reads the department, or age; slide 58 follows
+    slide 58, show slide 70 (3 min, the same as slide 58). On slide 60
+    the confounder then reads the department, or age; slide 59 follows
     either.
 
-    **A later start:** a session that begins at slide 34 needs slides 3,
+    **A later start:** a session that begins at slide 35 needs slides 3,
     4 and 8 (the table, the 344 rows, the 2 birds not measured); slides
-    53–61, the answer among them, also use the mean (slide 18) and s
+    54–62, the answer among them, also use the mean (slide 18) and s
     (slide 24).
-    Slide 55 states the mean of all 342 bills with its division, so it
+    Slide 56 states the mean of all 342 bills with its division, so it
     does not lean on slide 26.
 
     **The Units rule (slide 10):** its four limits are generous bounds
@@ -714,13 +714,14 @@ common; within each age group the vaccinated rate is the lower one.
     opened for them. Name a field guide's ranges here if the room asks
     where they come from.
 
-    **Demos:** eight on the main path (slides 10, 20, 22, 29, 39, 44,
-    51 and 57) and two in For the Curious (67 and 69). Each has a reset
+    **Demos:** eleven on the main path (slides 10, 20, 22, 27, 29, 31,
+    40, 45, 52, 58 and 59) and two in For the Curious (68 and 70). Each has a reset
     button; the presenter's window and the room's show the same state.
-    On slide 29 a value is dragged with the mouse; every other demo is
+    On slides 29 and 31 a value is dragged with the mouse; every other demo is
     worked with buttons and sliders. The components: `FiveChecks`,
-    `MissSquares` (2027), `FourDraws`, `MeanMedianDrag`, `CountsTable`,
-    `NaturalFrequencies`, `TwentyLooks` and `SimpsonSplit`; their numbers
+    `MissSquares` (2027), `FourDraws`, `SpreadBand`, `MeanMedianDrag`
+    (slides 29 and 31), `CountsTable`, `NaturalFrequencies`, `TwentyLooks`,
+    `SimpsonSplit` and `SplitScatter`; their numbers
     are read from `data2027/p8*.json`, written by
     `figures/src/data2027/p8_08_describing_data_and_probability.py` (`p8` is
     the lecture's id, not its week).

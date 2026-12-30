@@ -16,6 +16,10 @@
                  value equal to typoFrom ("63 000 for 6300")
     instruction  the line at the foot
     syncId       a suffix for a second copy on one slide
+    mode         the opening mode: "mean" (default) or "quart"
+    modeButtons  false hides the two mode buttons (default true): the outlier
+                 slide shows mean and s only, the percentile slide opens on
+                 quartiles and whiskers
 
   Draws. Each value is a brick standing on a beam at its place on the axis
   (the values are multiples of 25 g, so equal values stack). Mode "mean and
@@ -66,6 +70,8 @@ const props = defineProps({
   typoTo: { type: Number, default: null },
   instruction: { type: String, default: '' },
   syncId: { type: String, default: '' },
+  mode: { type: String, default: 'mean' },
+  modeButtons: { type: Boolean, default: true },
 })
 
 const data = useData(() => props.src)
@@ -75,7 +81,7 @@ const N = computed(() => base.value.length)
 
 // extra: the added value, or null · moved: { i, v }, one value of the list changed · zoom: the data's own
 // range although a value lies outside it · mode: 'mean' | 'quart' · hold: the axis' range during a drag
-const state = useDemoSync(`MeanMedianDrag${props.syncId}`, { extra: null, moved: null, zoom: false, mode: 'mean', hold: null })
+const state = useDemoSync(`MeanMedianDrag${props.syncId}`, { extra: null, moved: null, zoom: false, mode: props.mode === 'quart' ? 'quart' : 'mean', hold: null })
 
 const values = computed(() => {
   const v = base.value.slice()
@@ -352,7 +358,7 @@ const plotLabel = computed(() => {
 
     <template #controls>
       <DemoButtons :buttons="mistakes" :active="activeMistake" @press="plant" />
-      <DemoButtons :buttons="modes" :active="state.mode" @press="(m) => (state.mode = m)" />
+      <DemoButtons v-if="modeButtons" :buttons="modes" :active="state.mode" @press="(m) => (state.mode = m)" />
       <DemoButtons :buttons="zoomButtons" :active="state.zoom ? 'zoom' : null" reset @press="state.zoom = !state.zoom" @reset="state.$reset()" />
     </template>
 
