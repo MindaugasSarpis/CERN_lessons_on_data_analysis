@@ -336,7 +336,7 @@ From the same script; every random draw has a seed, two runs byte-identical.
 | `neighbours_simulated_factor` | 1.751 | | 4000 simulated series, seed 2027; the formula gives 1.745 |
 | `trend_difference_by_start` | 1970 +0.0046 ± 0.0016 · 1980 +0.0009 ± 0.0020 · 1990 −0.0056 ± 0.0026 · 2000 −0.0097 ± 0.0036 | °C per decade | line through HadCRUT5 − GISTEMP |
 | `years_gistemp_above_own` | 137 of 146 | years | not in 1932–1940; the deck said every year |
-| `seed_runs` | no seed 0.010280, 0.009730; seed 2027 0.009363; seed 1 0.009827 | °C per decade | `figures/data/p12/trend_resampled.py`; the runs without a seed recorded on Python 3.14.11 |
+| `seed_runs` | no seed (six runs) 0.010073, 0.009861, 0.009544, 0.009867, 0.009912, 0.008975; seed 2027 0.009363; seed 1 0.009827 | °C per decade | `figures/data/p12/trend_resampled.py`; the runs without a seed recorded on 31 Dec 2026 with Python 3.14.4 (`record_unseeded.py` → `unseeded_runs.json`); the two runs of 22 Dec (0.010280, 0.009730, Python 3.14.11) kept only five years each |
 
 The seeded runs give the same file on Python 3.11.18 and 3.14.11. From 1995
 the difference is −0.0114 ± 0.0028, the largest of the start years tried; it
