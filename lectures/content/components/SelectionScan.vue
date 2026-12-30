@@ -102,7 +102,7 @@ function nameOf(cuts) {
     const v = c.values[cuts[k]]
     if (!isNone(v)) parts.push(`${c.name} ${c.op} ${fmt(v)}${c.unit ? ` ${c.unit}` : ''}`)
   })
-  return parts.length ? parts.join(', ') : 'no cut'
+  return parts.length ? parts.join(', ') : 'no cut (the 49 rows without TAU left out)'
 }
 
 // ---- the selections -----------------------------------------------------------------------------

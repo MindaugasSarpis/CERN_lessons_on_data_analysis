@@ -313,7 +313,7 @@ const cross = computed(() => {
   }
   const N = col(0)
   const mu = col(1)
-  const labels = [first.label, 'its ±', 'this fit', 'its ±', `moved, in ± of ${first.label}`, `span, ${fmt(state.seen.length)} of ${fmt(all.length)} pressed`, `in ± of ${first.label}`]
+  const labels = [first.label, 'its ±', 'this fit', 'its ±', `shift ÷ ± of ${first.label}`, `span, ${fmt(state.seen.length)} of ${fmt(all.length)} pressed`, `span ÷ ± of ${first.label}`]
   return labels.map((label, i) => ({ i, label, N: N[i], mu: mu[i], on: i === 4, sub: i === 1 || i === 3, rule: i === 2 || i === 4 || i === 5 }))
 })
 const label = computed(() => {

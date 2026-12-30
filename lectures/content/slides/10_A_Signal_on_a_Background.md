@@ -366,7 +366,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Scatter of Seen Minus Expected, Background **Alone**
+# The Scatter of Seen − Expected Without **Signal**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1038,7 +1038,7 @@ class: room
 
 ## **1. Pass marks written**
 
-Three checks.
+Three, set by the room.
 
 </div>
 
@@ -1046,7 +1046,7 @@ Three checks.
 
 ## **2. Both halves fitted**
 
-Rows 1–45 791; 45 792–91 583. Then low and high `PT`.
+Rows 1–45 791; 45 792–91 583. Then by `PT`.
 
 </div>
 
@@ -1068,7 +1068,7 @@ Envelope opened.
 
 </div>
 
-<div class="note-text mt-sm">Cross-check: one choice changed, the rows.</div>
+<div class="note-text mt-sm">Cross-check: one choice changed (here the rows).</div>
 
 <!--
 **Do:** hand the envelope, with its two cards, to a student before step 1. Suggested pass marks: the two yields within two standard errors of their difference; the two masses likewise; at least 40 of 45 pulls within ± 2 in each half. Write the room's choices as they say them; the envelope stays closed until all three are on the board. The same three are then written for halves split at the middle value of `PT`, the pair's momentum across the beam, 3048.9 MeV/c.
