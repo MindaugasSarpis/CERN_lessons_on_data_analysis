@@ -73,7 +73,7 @@ number from the file pushed through, and a check.
 | the background expected in the window, N<sub>bkg</sub> | 13 | (17 + 17) × 48 ÷ 40 = 40.8 |
 | the yield, N<sub>sig</sub> = n − N<sub>bkg</sub> | 14 | 57 − 40.8 = 16.2 |
 | the ± of the expected background | 19 | 1.2 × (34 ± 5.8) = 40.8 ± 7.0 |
-| the significance z = N<sub>sig</sub> ÷ √(N<sub>bkg</sub> + its ±²) | 21 | 16.2 ÷ √(40.8 + 7.0²) = 1.7 |
+| the significance z = N<sub>sig</sub> ÷ √(N<sub>bkg</sub> + σ<sub>bkg</sub>²), σ<sub>bkg</sub> the ± of N<sub>bkg</sub> | 21 | 16.2 ÷ √(40.8 + 7.0²) = 1.7 |
 | the tail area p; ≥, "at least", and ≤, "at most" (slide 28) | 25–28 | (1 − 0.9973) ÷ 2 = 0.0013 for z = 3; 0.044 for 1.7 |
 | the line a (m − 1865) + b | 31 | −1.51 × (−2) + 1414.1 = 1417.1 candidates |
 | the Gaussian e<sup>−½((m − μ) ÷ σ)²</sup> | 32 | 0.982 × 2191 = 2150.7 candidates |

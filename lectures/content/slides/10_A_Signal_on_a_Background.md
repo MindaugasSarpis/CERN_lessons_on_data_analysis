@@ -328,14 +328,14 @@ hideInToc: true
 |--|--|
 | blocks | 305 of 300 rows |
 | mean μ | 43.6 |
-| scatter | 6.4 |
+| scatter, measured | 6.4 |
 | σ = √43.6 | 6.6 |
 | within 43.6 ± 6.6 | 211 of 305; Gaussian 68.3% |
 | from, to | 24, 58 |
 
 </div>
 
-<div class="note-text mt-md">(count − μ) ÷ σ: the distance from the centre in widths. The window, background alone: 40.8 expected, √40.8 = 6.4.</div>
+<div class="note-text mt-md">(count − μ) ÷ σ: the distance from the centre in widths.</div>
 
 <!--
 **Say:** here the value on the axis is a count, and (count − μ) ÷ σ is its distance from the centre in widths. The heights at one, two and three widths from the centre are 0.61, 0.14 and 0.011 of the top. A window holding only background would do the same about 40.8, with a width of 6.4.
@@ -392,12 +392,12 @@ hideInToc: true
 # Significance: the Excess in Units of **Scatter**
 
 <FormulaSteps steps="
-  z = \frac{n − N_{\text{bkg}}}{\sqrt{N_{\text{bkg}} + (\text{its ±})^2}}
+  z = \frac{n − N_{\text{bkg}}}{\sqrt{N_{\text{bkg}} + \sigma_{\text{bkg}}^2}}
   = \frac{57 − 40.8}{\sqrt{40.8 + 7.0^2}}
   = \frac{16.2}{9.5} = 1.7
 " />
 
-<div class="note-text mt-md">z: (value − reference) ÷ uncertainty; for a yield, its significance.</div>
+<div class="note-text mt-md">σ<sub>bkg</sub> = 7.0: the ± of N<sub>bkg</sub> · z: (value − reference) ÷ uncertainty; for a yield, its significance.</div>
 
 <!--
 **Say:** the excess of 16.2 is 1.7 of those 9.5. Spoken: 1.7 sigma.
@@ -1398,10 +1398,10 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Empty windows with z ≥ 3 | 1 in 100 with a peak | 1 in 1000 |
+| P(background only, given z ≥ 3) | a peak in 1 of 100 windows | 1 of 1000 |
 |--|--|--|
-| measured: 4 of 305 | 0.77 | 0.97 |
-| Gaussian: 0.00135 | 0.26 | 0.78 |
+| empty windows at z ≥ 3 measured: 4 of 305 | 0.77 | 0.97 |
+| from the Gaussian: 0.00135 | 0.26 | 0.78 |
 
 </div>
 

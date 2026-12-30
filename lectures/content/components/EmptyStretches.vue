@@ -24,6 +24,9 @@
   stand at the top of the column and the buttons at its foot, as in
   SignalGrows.
 
+  The z axis runs from −4 to 4 (the empty window's traces lie between
+  −3.4 and 3.5), to 8 at click 3 (the D⁰ window's reach 6.9).
+
   Numbers (figures/src/data2027/p11_moment.py, `check.stretches`,
   `check.one_look_expected`, `check.toys`):
     no D⁰: z ≥ 2 at some look 34 of 305, at row 300 6; one look expects 6.9
@@ -93,7 +96,7 @@ const oneTrace = computed(() => S.value.empty[one.value - 1])
 const box = usePlotBox()
 const ax = useAxis(() => ({
   x: { min: 0, max: 300, step: 50, minor: 5, label: 'rows read in the stretch' },
-  y: { min: -4, max: 10, step: 2, minor: 2, label: step.value === 3 ? '*z*' : '*z*, window with no D^0' },
+  y: { min: -4, max: step.value === 3 ? 8 : 4, step: 2, minor: 2, label: step.value === 3 ? '*z*' : '*z*, window with no D^0' },
   margin: { l: 66, b: 44, r: 50 },
 }), box)
 function pathOf(t, upto = t.length) {
