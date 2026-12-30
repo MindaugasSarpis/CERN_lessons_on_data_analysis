@@ -140,7 +140,7 @@ class: demo
 
 # 30 Million Crossings a Second, and What LHCb **Keeps**
 
-<div class="note-text">Each mark of this axis is ten times the one below. MHz: a million a second.</div>
+<div class="note-text">Each step up the scale is ten times the one below. MHz: a million a second.</div>
 
 <RateFunnel src="p13_trigger_rates" experiment="lhcb" class="fig-fill mt-sm" />
 
@@ -178,7 +178,7 @@ ROOT files read in Python by Uproot
 
 ## ⚙️ **Automation**
 
-2 million Grid tasks a day
+2 million computing tasks a day
 
 </div>
 
@@ -782,7 +782,7 @@ class: demo
 
 # Mariner 4's Numbers, Coloured by a **Key**
 
-<div class="note-text">Numbers read from NASA's scan of the first picture (PIA14032): 25 × 25 cells, 0 to 63, dark high.</div>
+<div class="note-text">Numbers read from NASA's digital copy of the first picture (PIA14032): 25 × 25 cells, 0 to 63, dark high.</div>
 
 <MarinerKey src="p01_mariner4" class="fig-fill mt-sm" />
 
