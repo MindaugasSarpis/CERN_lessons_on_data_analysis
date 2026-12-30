@@ -702,24 +702,6 @@ hideInToc: true
 
 ---
 hideInToc: true
-class: demo
----
-
-# A Byte Sum Does Not See Two Bytes **Swapped**
-
-<div class="note-text">Line 1: 87 bytes, their sum 5330, kept as 210.</div>
-
-<TextBytes mode="sum" src="p3_line1" checksum-label="sum of the bytes mod 256" class="fig-fill mt-sm" />
-
-<!--
-**Do:** three presses. "6245 → 6246": the sum goes from 5330 to 5331, the readout from 210 to 211. Reset. "6245 → 6254": 5330 and 210 again.
-**Ask:** which other changes would the sum miss?
-**Say:** one byte has 256 values, so one changed file in 256 gets the old checksum by chance. Real checksums are longer and mix the order in.
-(~3 min)
--->
-
----
-hideInToc: true
 ---
 
 # The Checksum of the Whole File: **SHA-256**
@@ -753,17 +735,17 @@ hideInToc: true
 class: demo
 ---
 
-# SHA-256 of Line 1, Before and After the **Swap**
+# The Byte Sum and SHA-256 after Two Bytes Are **Swapped**
 
-<div class="note-text">Line 1, its 87 bytes through <code>shasum -a 256</code>, beside their sum mod 256.</div>
+<div class="note-text">Line 1: 87 bytes, their sum 5330, kept as 210, and their SHA-256.</div>
 
-<ShaDigits src="p3_sha" class="fig-fill mt-sm" />
+<TextBytes mode="sum" src="p3_line1" digest="sha256" checksum-label="sum of the bytes mod 256" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening: line 1, sum mod 256 210, SHA-256 `fbd3fe67…8b053600`. Two presses. "6245 → 6246": the sum 211, 61 of the 64 digits differ, 128 of the 256 bits. "6245 → 6254": the sum 210 again, 63 of 64 digits, 139 bits.
-**Ask:** before the second press: the sum stays 210; how many of the 64 digits change?
-**Say:** a digit left the same is chance, one in 16; about half the bits change. The sum missed this swap and SHA-256 shows it, so a file is checked by SHA-256.
-(~2.5 min)
+**Do:** opening: line 1, 210, SHA-256 `fbd3fe67…8b053600`. Three presses. "6245 → 6246": the sum 5331, the readout 211; 61 of the 64 SHA-256 digits changed. Reset. "6245 → 6254": 5330 and 210 again; 63 of 64 digits changed.
+**Ask:** before the third press: the sum will stay 210; how many of the 64 digits change? Then: which other changes would the sum miss?
+**Say:** one byte has 256 values, so one changed file in 256 gets the old sum by chance. SHA-256 mixes in the order: a digit keeps its value by chance, one time in 16, and about half of the 256 bits change (139 here).
+(~3.5 min)
 -->
 
 ---

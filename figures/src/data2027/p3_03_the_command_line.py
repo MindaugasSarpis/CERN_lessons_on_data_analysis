@@ -31,7 +31,6 @@ Writes (all small, deterministic, sorted keys):
   lectures/content/data2027/p3_slips.json         the 24 slips of the room
   lectures/content/data2027/p3_script.json        ScriptRun (each variant of rebuild.sh, recorded)
   lectures/content/data2027/p3_shell.json         ShellLine (seven typed lines, run in bash)
-  lectures/content/data2027/p3_sha.json           ShaDigits (SHA-256 of line 1 and two edits)
   lectures/content/data2027/p3_requests_per_hour.csv  662 hours, the figure
 
 Per the archive's terms ("Please do not however attempt any analysis
@@ -836,7 +835,7 @@ def main() -> int:
                                      "program": x["program"].get("path", x["program"]["kind"]), "status": x["status"]} for x in shell_lines},
         "", "typed into bash in nasa-log/: words split at spaces outside quotes; args after ~ and * are replaced; type -t / type -P; echo $?")
 
-    # ---- SHA-256 of line 1 beside its byte sum (ShaDigits)
+    # ---- SHA-256 of line 1 and two edits: the numbers of TextBytes digest="sha256" on the swap slide
     def sha_entry(b: bytes) -> dict:
         h = hashlib.sha256(b).hexdigest()
         base = hashlib.sha256(l1).hexdigest()
@@ -983,8 +982,7 @@ def main() -> int:
     sizes = {"p3.json": dump("p3.json", numbers), "p3_pipe.json": dump("p3_pipe.json", pipe, compact=True),
              "p3_grep.json": dump("p3_grep.json", grep_json), "p3_line1.json": dump("p3_line1.json", line1),
              "p3_slips.json": dump("p3_slips.json", slips_json), "p3_paths.json": dump("p3_paths.json", paths),
-             "p3_script.json": dump("p3_script.json", script_json), "p3_shell.json": dump("p3_shell.json", shell_json),
-             "p3_sha.json": dump("p3_sha.json", sha_json)}
+             "p3_script.json": dump("p3_script.json", script_json), "p3_shell.json": dump("p3_shell.json", shell_json)}
     (OUT / "p3_requests_per_hour.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     sizes["p3_requests_per_hour.csv"] = (OUT / "p3_requests_per_hour.csv").stat().st_size
 

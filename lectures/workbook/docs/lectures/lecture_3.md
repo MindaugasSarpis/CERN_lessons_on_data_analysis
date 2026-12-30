@@ -37,14 +37,14 @@ Data Structures](lecture_12.md) (a bucket by remainder); Machine Learning
    program started as a process; the parts of a command; absolute and
    relative paths (`PathWalk`, demo); `pwd`, `ls`, `cd` (live); an error
    message read.
-3. **One filter at a time** (slides 16–32): the two ends of the file; `wc`;
+3. **One filter at a time** (slides 16–31): the two ends of the file; `wc`;
    standard output and standard error; standard input and the pipe; the
    last twelve bytes; a checksum by hand, the remainder, line 1's checksum,
-   what a sum misses (`TextBytes`, demo), SHA-256 of the file, the same
-   swap under SHA-256 (`ShaDigits`, demo), the check against the source;
+   SHA-256 of the file, the byte sum and SHA-256 after a swap (`TextBytes`,
+   demo), the check against the source;
    one hour counted with `grep`; the machine's answer; patterns on twelve
    lines (`GrepLines`, demo).
-4. **A tally by key** (slides 33–48): three rows of the room count 24 slips
+4. **A tally by key** (slides 32–47): three rows of the room count 24 slips
    (with the room); a tally; the order of `sort` under `LC_ALL=C`; requests
    per hour of the day, one stage at a time (live); lines in and out of each
    stage (`PipeStages`, demo); the counts add up to the lines read; day and
@@ -52,15 +52,15 @@ Data Structures](lecture_12.md) (a bucket by remainder); Machine Learning
    at a time; the machine's line read stage by stage, and its check; lines
    kept by a field; the share of requests with an unknown size, and which
    requests they are.
-5. **Repeatable** (slides 49–57): `rebuild.sh` line by line (live); the
+5. **Repeatable** (slides 48–56): `rebuild.sh` line by line (live); the
    checksum of the result after a second run; the exit status; each line of
    `rebuild.sh` with its exit status, `set -e` and the checksum line against
    a wrong address and a wrong file (`ScriptRun`, demo); a batch job at
    CERN; requests per hour drawn (`TallyChart`, demo); the answer.
-6. **Recap** (58), **For the Curious** (59–67), **Check Yourself**
-   (68–74), Glossary.
+6. **Recap** (57), **For the Curious** (58–66), **Check Yourself**
+   (67–73), Glossary.
 
-Three **Quick Check** slides (32, 42, 53) state a task; the answer
+Three **Quick Check** slides (31, 41, 52) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
@@ -71,12 +71,12 @@ words and numbers.
 
 | Notion | Slides | The number |
 |--|--|--|
-| a tally by key | 34–40 | 8 + 9 + 7 = 24 slips; 62 450 + … + 69 362 = 1 891 714 requests, and the piece: 1 891 715 lines read |
-| a checksum as a sum of bytes | 22, 24–25 | `200 6245`: 387; line 1: 5330 |
+| a tally by key | 33–39 | 8 + 9 + 7 = 24 slips; 62 450 + … + 69 362 = 1 891 714 requests, and the piece: 1 891 715 lines read |
+| a checksum as a sum of bytes | 22, 24, 26 | `200 6245`: 387; line 1: 5330 |
 | the remainder | 23–24 | 387 = 1 × 256 + 131; 5330 = 20 × 256 + 210 |
-| hours in a span | 40 | 27 × 24 + 14 = 662 |
-| a clock 4 hours behind UTC | 41–42 | 09:41:55 + 4 h = 13:41:55 UTC |
-| the share a filter keeps | 47–48 | 19 726 ÷ 1 891 714 = 0.0104 = 1.04% |
+| hours in a span | 39 | 27 × 24 + 14 = 662 |
+| a clock 4 hours behind UTC | 40–41 | 09:41:55 + 4 h = 13:41:55 UTC |
+| the share a filter keeps | 46–47 | 19 726 ÷ 1 891 714 = 0.0104 = 1.04% |
 
 ## Lecture notes
 
@@ -158,7 +158,7 @@ An error message names who reports before its first colon: `zsh:` or
 `bash:` when the shell found no program, `head:` when the program found no
 file.
 
-### One filter at a time (slides 16–32)
+### One filter at a time (slides 16–31)
 
 `head -n 1` and `tail -n 2` show the two ends of the file. The last "line"
 is the piece `alyssa.p`: zsh marks the missing line end with an inverted
@@ -193,7 +193,7 @@ hexadecimal digits of 4 bits each. Line 1 with its line end gives
 `fbd3fe67…8b053600` (`head -n 1 data/raw/jul95.log | shasum -a 256`).
 With `6246` the sum is 211 and 61 of the 64 digits differ, 128 of the 256
 bits; with the swap `6254` the sum is 210 again, while 63 of the 64 digits
-and 139 of the bits differ (`ShaDigits`). A digit keeps its value by
+and 139 of the bits differ (`TextBytes` shows the digits). A digit keeps its value by
 chance, one time in 16, and about half of the bits change. The plain sum of all 205 242 368 bytes
 is 14 576 371 463, and mod 256 it is 7.
 
@@ -217,7 +217,7 @@ spaces around the status) and the rest hold `404` inside a size or a path.
 another `grep`, counts 4068 on the same file; the numbers on the slides are
 GNU `grep`'s, as in Git Bash.
 
-### A tally by key (slides 33–48)
+### A tally by key (slides 32–47)
 
 A tally is each key once, with the number of lines that carry it; the key
 is the part of a line that is counted by. The pipeline
@@ -304,7 +304,7 @@ ways: the 132 627 replies 304 (not changed) carry the size 0. Over the
 is what these programs do well; arithmetic over a column wants a
 programming language.
 
-### The machine check (slides 30, 44 and 45)
+### The machine check (slides 29, 43 and 44)
 
 By kind ([Course map of the checks](../checks.md)): verification, the
 tally's 663 rows, its counts added to 1 891 715 and `grep -c` giving
@@ -339,10 +339,10 @@ Which hour had the most requests? Give me one command for the terminal.
 The failure the lecture prepared for, a line that answers the hour of the
 day (`122479 14`) as if it were the busiest hour, did not happen: all five
 answered one hour of the month first and named the other reading. The
-check of slide 45 still applies, and it finds one false sentence: runs 1
+check of slide 44 still applies, and it finds one false sentence: runs 1
 and 2 say every line has a timestamp, and `tail -n 1` shows the line that
 has none. Every one-liner of the five was run again on the unpacked file
-with `LC_ALL=C`, and each prints what its answer says. The line on slide 44
+with `LC_ALL=C`, and each prints what its answer says. The line on slide 43
 is run 4's: `awk '{print substr($4,2,14)}'` keeps characters 2 to 15 of
 field 4, as `cut -c2-15` does; its tally has 663 rows (662 hours and one
 empty key, from the piece) and its counts add up to 1 891 715. Three of the
@@ -515,7 +515,7 @@ checks, so the answer brings them.
     - **Leftover file:** the script leaves `counts.tmp` in the current folder, and you can delete it.
     - **Setting `LC_ALL=C`:** this keeps `sort` and `awk` byte-based, so any non-ASCII bytes in the log cannot change the result.
 
-### Repeatable (slides 49–57)
+### Repeatable (slides 48–56)
 
 A script is a file of commands, run from the top with one command:
 `bash rebuild.sh`. Its first line, `#!/usr/bin/env bash`, names the
@@ -572,7 +572,7 @@ that runs the jobs on many computers as they become free.
 The job runs on a computer nobody sits at: its exit status and its two
 streams are all that comes back.
 
-`TallyChart` on slide 56 draws the 662 hour rows of the tally by day and
+`TallyChart` on slide 55 draws the 662 hour rows of the tally by day and
 hour, one row at a time under the cursor, and the same file counted by day
 (28 days) and by hour of the day (24 hours); each tally has one row more,
 the piece, and its counts add up to 1 891 715. By day and hour:
@@ -588,16 +588,16 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     **Before the lecture:** the terminal in `nasa-log`, with `README.md`,
     `jul95.sha256` and `data/raw/jul95.log.gz` and `jul95.log` in place
     (`results` empty). Run `bash rebuild.sh` once in the room to try the
-    network: slides 50 and 51 download 20.7 MB each. If the network fails,
+    network: slides 49 and 50 download 20.7 MB each. If the network fails,
     read both from their recorded output and run the script with the `curl`
     line commented out. Run the student's prompt on the room's own chat
     tools (the recorded runs used no chat
     product, and another tool may answer otherwise)
-    and replace the machine's rows of slides 30, 44 and 45 if the answers
+    and replace the machine's rows of slides 29, 43 and 44 if the answers
     differ. Open `batchdocs.web.cern.ch/local/quick.html` and copy the
-    three lines of slide 55 from it.
+    three lines of slide 54 from it.
 
-    **Props for slide 34:** the 24 slips, every 1529th line of the 36 707
+    **Props for slide 33:** the 24 slips, every 1529th line of the 36 707
     requests of 13 July 08:00–10:59 from the 765th (lines 915 229, 916 758,
     … 950 396 of the file; `lectures/content/data2027/p3_slips.json`),
     printed one whole line across each strip with the two digits of the
@@ -607,21 +607,21 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     08: 8, 09: 9, 10: 7.
 
     **The machine check:** both prompts and all six answers are above, under
-    slides 30 and 45; say so if a student asks for the specification.
+    slides 29 and 44; say so if a student asks for the specification.
 
-    **Skip list, in this order:** slide 51 (the second run and the two
-    checksums); slide 36 (type `export LC_ALL=C` and go on);
-    the two commands under the table of slide 44; the "UTC" button of
-    slide 41 (read its caption only); the button `-v GET` of `GrepLines`
-    (slide 31).
+    **Skip list, in this order:** slide 50 (the second run and the two
+    checksums); slide 35 (type `export LC_ALL=C` and go on);
+    the two commands under the table of slide 43; the "UTC" button of
+    slide 40 (read its caption only); the button `-v GET` of `GrepLines`
+    (slide 30).
 
     **Reserve, for an early finish,** shown before the answer slide: For
     the Curious 7 (a tally by status), 3 (the tally in one pass), 2 (the
     sum of a column).
 
-    **A Business School block** can take slides 3–6 and 29–30 (the log,
+    **A Business School block** can take slides 3–6 and 28–29 (the log,
     the count of one hour, the machine's answer) and the part "A Tally by
-    Key" (33–48); slides 21–28 alone are a checksum.
+    Key" (32–47); slides 21–27 alone are a checksum.
 
     **Recorded on Linux, to record on both systems before the lecture:**
     the outputs on the slides are GNU coreutils 9.5, GNU grep 3.11 and
@@ -629,9 +629,9 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     prompts (slide 9), the macOS error messages (slide 15) and the folder
     `/Users/you` follow the form recorded on a Mac for the 2026 lecture.
     To record in zsh on macOS and in Git Bash: the order of the four
-    letters of slide 36 before and after `export LC_ALL=C` (the slide's
+    letters of slide 35 before and after `export LC_ALL=C` (the slide's
     output is GNU `sort` on Linux and says so; macOS may give the byte
-    order in both cases, *to check*); the runs of slide 54
+    order in both cases, *to check*); the runs of slide 53
     with their messages (`shasum`'s warning line); the padding of `wc` and
     `uniq -c`; the line of `gzip -tv`; `xxd`'s offset column; whether a
     plain `sort` of the tally gives the same three lines; whether macOS
@@ -641,7 +641,7 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     `shasum -a 256` in Git Bash (Git for Windows 2.56.1 ships
     `usr/bin/core_perl/shasum`, `perl.exe` and `etc/profile.d/perlbin.sh`,
     which puts that folder on `PATH`; not yet run on Windows); the seconds
-    of the pipelines of slides 37, 40 and 50 (0.37 s on Linux, 16 cores,
+    of the pipelines of slides 36, 39 and 49 (0.37 s on Linux, 16 cores,
     with `LC_ALL=C`; 1.1 s without).
 
 ## Check yourself
