@@ -99,7 +99,7 @@
     "change": "the environment: (analysis) $ conda install numpy pandas matplotlib",
     "installed": "3 packages asked for, 115 installed (Linux)",
     "command": "(analysis) $ python machine_rise.py co2_mm_mlo.csv",
-    "output": "the three imports run; run 1 goes on to its fitted lines, 8.10 ppm per decade (1960s) to 26.15 (2020s)",
+    "output": "the imports run, then the machine's own method: lines fitted inside decades, 8.1 and 26.2 ppm per decade",
     "says": "the environment changed; environment.yml records it"
    }
   ]

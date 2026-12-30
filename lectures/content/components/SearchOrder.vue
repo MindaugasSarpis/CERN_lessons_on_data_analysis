@@ -18,7 +18,7 @@
     name     mode "python": the module of the second button (default: the
              last of the file's `imports`)
     place    the word for one place of `import` in the result line and the
-             readout: "found on shelf 2" (default "shelf")
+             readout: "found in shelf 2" (default "shelf")
     syncId   a suffix for a second copy on one slide
 
   A press sends a marker with the name along the row, a place every 0.36 s
@@ -301,7 +301,7 @@ const geo = computed(() => {
     if (!imported.value) return null
     if (at < 0) return { tone: 'warn', mono: true, t: data.value.error, size: fit(data.value.error, W - 30, [size, 'mid', 'small'], 'mono') }
     const s = shelves.value[at]
-    const t = `found on ${props.place} ${at + 1}, ${s.name}: ${s.shown[s.names.indexOf(imported.value)]}`
+    const t = `found in ${props.place} ${at + 1}, ${s.name}: ${s.shown[s.names.indexOf(imported.value)]}`
     return { tone: 'accent', t, size: fit(t, W - 30, [size, 'mid', 'small'], 'sans') }
   }
   if (!py) {
@@ -343,7 +343,7 @@ const importRow = (label) => {
 }
 const readout = computed(() => {
   if (!ready.value) return []
-  if (!py) return [{ label: 'statement', value: imported.value ? `import ${imported.value}` : '–', tone: imported.value ? undefined : 'dim' }, importRow('found on'), ...envRow.value]
+  if (!py) return [{ label: 'statement', value: imported.value ? `import ${imported.value}` : '–', tone: imported.value ? undefined : 'dim' }, importRow('found in'), ...envRow.value]
   const ran = Boolean(state.last)
   const first = !ran ? { label: program.value, value: '–', tone: 'dim' }
     : !done('path') ? { label: program.value, value: '…', tone: 'dim' }

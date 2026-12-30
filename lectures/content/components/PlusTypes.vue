@@ -310,7 +310,7 @@ const cross = (x, y, k = 5.5) => `M${x - k} ${y - k}l${2 * k} ${2 * k}M${x + k} 
       <DemoButtons class="pt-row-plus" :buttons="[{ id: plusId, label: '+', title: 'run the line' }]" :active="state.done ? plusId : null" reset @press="state.done = true" @reset="state.$reset()" />
       <DemoButtons label="left" :buttons="leftButtons" :active="`left-${state.left}`" @press="(id) => set('left', id.slice(5))" />
       <DemoButtons label="right" :buttons="kindButtons" :active="R.int ? null : `right-${state.rkind}`" @press="(id) => set('rkind', id.slice(6))" />
-      <DemoButtons label="right" :buttons="rightButtons" :active="R.id" @press="pressRight" />
+      <DemoButtons label="right value" :buttons="rightButtons" :active="R.id" @press="pressRight" />
     </template>
     <template #readout>
       <DemoReadout :rows="readout" />

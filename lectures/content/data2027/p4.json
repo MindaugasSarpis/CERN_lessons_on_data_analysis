@@ -2847,7 +2847,7 @@
    "env"
   ],
   "unit": "choices",
-  "how": "the two ways out of the ModuleNotFoundError: rise.py's output (run.rise_py); the install's count (conda.machine_imports_adds); run 1's fitted slopes, 8.10 and 26.15 ppm per decade, from the lecture page's record of run 1 (lectures/workbook/docs/lectures/lecture_4.md)",
+  "how": "the two ways out of the ModuleNotFoundError: rise.py's output (run.rise_py); the install's count (conda.machine_imports_adds); run 1's fitted slopes, 8.10 and 26.15 ppm per decade (8.1 and 26.2 on the deck's machine-check slide), from the lecture page's record of run 1 (lectures/workbook/docs/lectures/lecture_4.md)",
   "source": "local run + recorded run",
   "status": "computed"
  },

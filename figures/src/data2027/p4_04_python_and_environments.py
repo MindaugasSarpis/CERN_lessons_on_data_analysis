@@ -927,14 +927,14 @@ def traceback_fixes(case2: dict):
          "change": "the environment: (analysis) $ conda install numpy pandas matplotlib",
          "installed": f"3 packages asked for, {adds} installed (Linux)",
          "command": "(analysis) $ python machine_rise.py co2_mm_mlo.csv",
-         "output": "the three imports run; run 1 goes on to its fitted lines, 8.10 ppm per decade (1960s) "
-                   "to 26.15 (2020s)",
+         "output": "the imports run, then the machine's own method: lines fitted inside decades, "
+                   "8.1 and 26.2 ppm per decade",
          "says": "the environment changed; environment.yml records it"},
     ]
     put("run.traceback_case2_fixes", [f["id"] for f in case2["fixes"]], "choices",
         "the two ways out of the ModuleNotFoundError: rise.py's output (run.rise_py); the install's count "
-        "(conda.machine_imports_adds); run 1's fitted slopes, 8.10 and 26.15 ppm per decade, from the lecture page's "
-        "record of run 1 (lectures/workbook/docs/lectures/lecture_4.md)", source="local run + recorded run")
+        "(conda.machine_imports_adds); run 1's fitted slopes, 8.10 and 26.15 ppm per decade (8.1 and 26.2 on the deck's machine-check slide), from "
+        "the lecture page's record of run 1 (lectures/workbook/docs/lectures/lecture_4.md)", source="local run + recorded run")
 
 
 # ------------------------------------------------------------------ the demos SearchOrder and PlusTypes (31 Dec 2026)

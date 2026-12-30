@@ -1314,7 +1314,7 @@ class: demo
 <!--
 **Do:** click the last line (what: `ModuleNotFoundError: No module named 'numpy'`), then the frame (where: `machine_rise.py`, line 2, the `import`). The two buttons beside the traceback come on.
 **Ask:** what has to change, the script or the environment?
-**Do:** press the room's choice, then the other; the traceback dims and the panel under it shows the change and the run after it. "edit the script": rewritten with the standard library only, as `rise.py`; `python rise.py` prints `825 8.64 26.34`. "install into analysis": `conda install numpy pandas matplotlib`, 3 packages asked for, 115 installed (Linux); `python machine_rise.py co2_mm_mlo.csv` gets past its three imports and goes on to its fitted lines, 8.10 to 26.15 ppm per decade. The row "fixed by" says which of the two changed.
+**Do:** press the room's choice, then the other; the traceback dims and the panel under it shows the change and the run after it. "edit the script": rewritten with the standard library only, as `rise.py`; `python rise.py` prints `825 8.64 26.34`. "install into analysis": `conda install numpy pandas matplotlib`, 3 packages asked for, 115 installed (Linux); `python machine_rise.py co2_mm_mlo.csv` gets past its three imports and gives the machine's fitted lines, 8.1 and 26.2 ppm per decade (slide 36): another method, so other numbers. The row "fixed by" says which of the two changed.
 **Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy. The script imports NumPy, pandas and Matplotlib; NumPy comes first, so the traceback names it alone.
 **Say:** both ways work. `rise.py` imports none of the three packages, so the environment stays as it was; the install changes the environment, and a changed environment has to be written down: the next slide.
 (~3.5 min)
@@ -1425,18 +1425,18 @@ hideInToc: true
 
 # The Rise and the Mean of `sdev`, Rebuilt from a Folder of Text **Files**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | | |
 |--|--|
-| Rise per decade | 8.64 and 26.34 ppm: 0.86 and 2.63 ppm per year; the last decade 3.05 times the first |
+| Rise per decade | 8.64 and 26.34 ppm |
+| Rise per year | 0.86 and 2.63 ppm |
+| Last decade ÷ first | 3.05 |
 | Mean of `sdev` | sheet −1.99; script 0.51 from 629 rows |
 
 </div>
 
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-sm">
 
 ## 💻 **zsh · Git Bash**
 
@@ -1448,8 +1448,6 @@ $ python rise.py
 $ python sdev_mean.py
 629 0.51
 ```
-
-</div>
 
 </div>
 
