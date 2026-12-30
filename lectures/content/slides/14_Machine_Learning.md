@@ -467,7 +467,8 @@ class: demo
 <!--
 **Do:** it opens on the cut at 30 GeV as a step: ŷ = 1 below 30 GeV, 0 above; the bin of row 100000, 50 to 60 GeV, holds 0.28. Press "sigmoid" (the same w₁ = −0.03, b = 0.9): row 100000 at 51.655 GeV gets 0.343.
 **Ask:** where is ŷ = 0.5 for w₁ = −0.03, b = 0.9? (u = 0: x₁ = 0.9 ÷ 0.03 = 30 GeV.)
-**Do:** w₁ to −0.06: the curve steepens, still 0.5 at 15 GeV. Press "trained on x₁" (one neuron on x₁ alone, trained): w₁ = −0.0276, b = 0.559; ŷ = 0.5 at 20.3 GeV, row 100000 gets 0.296; mean loss 0.5696 against the cut's 0.5759.
+**Do:** w₁ to −0.06: the curve steepens; ŷ = 0.5 moves to 15 GeV (0.9 ÷ 0.06). A weight moved in the step view shows the sigmoid. Press "trained on x₁" (one neuron on x₁ alone, trained): w₁ = −0.0276, b = 0.559; ŷ = 0.5 at 20.3 GeV, row 100000 gets 0.296.
+**If asked:** its mean loss (the next slides) is 0.5696, against 0.5759 for the sigmoid with the cut's weights.
 **Say:** above 90 GeV the shares rise again; one sigmoid of x₁ cannot follow them (For the Curious).
 (~2.5 min)
 -->
@@ -674,13 +675,13 @@ class: demo
 
 # The Mean Loss, Pass by **Pass**
 
-<div class="note-text">One pass: the mean step over the 250 000 training rows. Rescaled, x₁ of row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068.</div>
+<div class="note-text">A pass: the mean step over 250 000 training rows. Rescaled x₁ of row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068.</div>
 
 <PerceptronPlayground src="p14_points" mode="train" run="rescaled" :pass="0" row="100000" class="fig-fill mt-sm" />
 
 <!--
 **Ask:** which reaches the lower loss first: rescaled, from 0, with η = 0.5, or in GeV, from the cut, with η = 0.0001?
-**Do:** it opens on "rescaled", pass 0: no line, loss 0.693 = −ln 0.5 (every row ŷ = 0.5), 164 333 right. Play: 0.663 after 1 pass, 0.572 after 10, 0.5527 after 100 and at 3000: w₁ = −0.0257, w₂ = 0.0201, b = −0.316 per GeV. Press "in GeV": 0.5759 at the cut, 0.5701 after 20 000 passes.
+**Do:** it opens on "rescaled", pass 0: no line, loss 0.693 = −ln 0.5 (every row ŷ = 0.5), 164 333 right. Play: 0.663 after 1 pass, 0.572 after 10, 0.5527 after 100 and at 3000: w₁ = −0.0257, w₂ = 0.0201, b = −0.316 per GeV. Press "in GeV": 0.5759 at the cut, 0.5701 after 20 000 passes. Rescaled, the loss is below 0.5759 after 9 passes and below 0.5701 after 11.
 **Say:** rescaled: x₁ minus its mean, 49.240 GeV, divided by its standard deviation, 35.345 GeV (x₂: 38.707 and 22.412); row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068. Then one η suits all three numbers. Trained on the rescaled columns: −0.907, 0.451, −0.800; divided by the standard deviations, per GeV.
 **Say:** rows right: 179 629 after one pass, 178 924 at the end (178 914 with the weights rounded as printed): the loss falls and the count falls with it. The rows the steps use are the training set; the rows kept apart to measure the result, in no step, are the test set.
 (~3 min)
@@ -699,7 +700,7 @@ class: fill
 
 <div class="card card-primary pad-compact table-compact">
 
-| | By hand | Trained |
+| | By hand | Trained, rounded |
 |--|--|--|
 | mean loss | 0.567 | 0.553 |
 | training rows right | 180 403 | 178 914 |
@@ -712,7 +713,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The downhill step lowers the loss; the count of wrong rows can rise.</div>
+<div class="note-text mt-sm">Trained against by hand: mean loss 0.014 lower, 1489 fewer training rows right.</div>
 
 <!--
 **Say:** by hand: w₁ = −0.03, w₂ = 0.04, b = −0.9. A row counts as right on its side of the line, whether ŷ is 0.51 or 0.99; the loss charges for the number ŷ. The trained neuron gives up 1489 right rows and has the lower loss.
@@ -1299,7 +1300,7 @@ class: demo
 
 # The Mean Loss against the Score of a **Pair**
 
-<div class="note-text">The mean loss falls as the score rises. “acid” after “of the carbonic”: −ln p 0.88 with the weight two back, 0.07 with attention.</div>
+<div class="note-text">The mean loss falls as the score rises. −ln p of “acid” after “of the carbonic”: 0.88 always two back, 0.07 by the lists.</div>
 
 <AttentionLines src="p14_attention" context="piece" :score="3" :rules="true" class="fig-fill mt-sm" />
 
@@ -1426,7 +1427,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Lecture IV, as printed: one of 88 question marks in the six lectures. Question and answer are one text, continued word by word.</div>
+<div class="note-text mt-sm">Lecture IV, as printed: one of 88 question marks in the six lectures. Question and answer are one text, continued token by token.</div>
 
 <!--
 **Say:** the text itself continues a question with its answer. A pretrained model continues any text; more training on instructions paired with good answers makes it continue a question with an answer. The chat tool writes the question into one text; the model gives the shares of the next token, one is drawn and appended, and so on, until the token that means "end of text" is drawn.
@@ -1500,7 +1501,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Five Things a Language Model Does, Each with Its **Check**
+# Five Things a Language Model Does, with **Checks**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 

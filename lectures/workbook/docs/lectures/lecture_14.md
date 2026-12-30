@@ -57,7 +57,7 @@ graphics card as many small multiply-adds).
 5. **A chat assistant** (slides 50–59): the temperature T, by hand, then
    the shares at five temperatures (demo); a question continued by its
    answer; a sentence built from pairs of the text; the parts of one reply;
-   five things a language model does, each with its check; the course's recorded checks, by
+   five things a language model does, with checks; the course's recorded checks, by
    kind; the answer (58) and the Recap (59).
 
 Then **For the Curious** (60–76), **Check Yourself** (77–85), Glossary and
@@ -821,7 +821,7 @@ model's, and may come from the model. Three picked a cut on the test rows and re
 challenge's score (AMS) from it. The table is in For the Curious (slide 76)
 and above.
 
-Five things a language model does, each with its check (slide 56). It gives shares to words and
+Five things a language model does, with checks (slide 56). It gives shares to words and
 no number for "true": open the source of a statement. It draws every token:
 ask more than once. It reads only its context: count the rows yourself. It
 writes digits as tokens, unless a tool computes: find the printed line. It

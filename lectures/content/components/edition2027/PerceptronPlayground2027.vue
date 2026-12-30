@@ -47,7 +47,7 @@
   Train mode shows, at the left, the same rows, tinted side and line, drawn
   from the weights of the recorded state as stored (floating point); at the
   right, the mean loss against the pass for every run of the file, the run
-  shown strong and the others faint, the state shown as a point. The pass is
+  shown strong in --c4, the other dashed in --c6, the state shown as a point. The pass is
   on a logarithmic axis; pass 0 has no logarithm and stands half a decade
   left of pass 1, past a break in the axis. Controls: the runs as buttons (a
   run opens at its pass 0), a slider over the recorded states (its line
@@ -557,8 +557,8 @@ const lossLabel = computed(() => (train && ready.value && cur.value ? `the mean 
 .ppg-line { fill: none; stroke: var(--demo-c4); stroke-width: 2.6; stroke-linecap: round; }
 .ppg-ring circle { fill: none; stroke: var(--demo-c3); stroke-width: 2; }
 .ppg-ring line { stroke: var(--demo-c3); stroke-width: 1; stroke-dasharray: 3 3; }
-.ppg-trace { fill: none; stroke: var(--demo-c4); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.45; }
-.ppg-trace.on { stroke-width: 2.6; opacity: 1; }
+.ppg-trace { fill: none; stroke: var(--demo-c6); stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.ppg-trace.on { stroke: var(--demo-c4); stroke-width: 2.6; stroke-dasharray: none; opacity: 1; }
 .ppg-now { fill: var(--demo-c3); stroke: var(--bg); stroke-width: 1.5; }
 .ppg-break line { stroke: var(--fg); stroke-width: 1; }
 .ppg-break .ppg-break-gap { stroke: var(--bg); stroke-width: 3; }
