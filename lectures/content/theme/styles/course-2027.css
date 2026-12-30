@@ -123,6 +123,9 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 .course-2027 .slidev-layout h1 code,
 .course-2027 .slidev-layout h2 code,
 .course-2027 .slidev-layout h3 code { font-size: 0.92em; }
+/* `wc -l` in a title or a quiz question is not broken at its hyphen */
+.course-2027 .slidev-layout h1 code,
+.course-2027 .slidev-layout .mcq-question code { white-space: nowrap; }
 
 .course-2027 .slidev-layout h2 { font-size: 1.5em; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
 .course-2027 .slidev-layout h3 { font-size: 1.25em; font-weight: 600; line-height: 1.25; }

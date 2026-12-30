@@ -11,6 +11,7 @@
  *   - no card, grid cell or code block is narrower or lower than what it holds,
  *   - no step of a stepped formula leaves its column or lies on its
  *     neighbour (the test of scripts/check-slides.mjs),
+ *   - no picture or demo is smaller than it is at factor 1,
  *
  * in steps of STEP, and at which a column of text keeps a measure of at
  * least MEASURE em (about eighteen characters a line: three cards side by side
@@ -51,6 +52,7 @@ let started = false
 
 const BOXES = '.card, [class*="grid-"] > *, .quick-check-card'
 const CODE_MIN = 0.62
+const CODE_NEAR = 0.75 // enlarged text is not set beside code reduced below this
 const SKIP = '.video-player, video, iframe'
 const MAX_QUIZ = 1.3
 const FIXED = '.demo-frame, section.x3d, .slidev-monaco-container, .mermaid'
@@ -166,6 +168,35 @@ function boxesFit(root: HTMLElement) {
   return true
 }
 
+/**
+ * Figures keep their size. In a grid a picture has no width of its own: when
+ * the table beside it is set larger, the picture's column gives way and the
+ * picture shrinks to a stamp. So the size each picture and demo has at factor
+ * 1 is noted, and a factor at which one of them is under KEEP of it does not
+ * fit.
+ */
+const KEEP = 0.95
+let figures = new Map<HTMLElement, { w: number, h: number }>()
+
+function noteFigures(layout: HTMLElement) {
+  figures = new Map()
+  const scale = frameOf(layout).scale
+  for (const el of layout.querySelectorAll<HTMLElement>('img, .demo-frame')) {
+    const r = el.getBoundingClientRect()
+    if (r.width > 0 && r.height > 0) figures.set(el, { w: r.width / scale, h: r.height / scale })
+  }
+}
+
+function figuresHold(layout: HTMLElement) {
+  if (!figures.size) return true
+  const scale = frameOf(layout).scale
+  for (const [el, at1] of figures) {
+    const r = el.getBoundingClientRect()
+    if (r.width / scale < at1.w * KEEP - 1 || r.height / scale < at1.h * KEEP - 1) return false
+  }
+  return true
+}
+
 interface Frame { scale: number, left: number, right: number, bottom: number }
 
 function frameOf(layout: HTMLElement): Frame {
@@ -209,6 +240,8 @@ function slideHolds(layout: HTMLElement) {
 
 function slideFits(layout: HTMLElement) {
   fitCode(layout)
+  // a slide is not enlarged for its two lines of text while its code is reduced to fit
+  if (Number(layout.style.getPropertyValue('--fit')) > 1 && Number(layout.style.getPropertyValue('--code-fit') || 1) < CODE_NEAR) return false
   const fr = frameOf(layout)
   const tol = TOL * fr.scale
   for (const c of layout.children) {
@@ -226,6 +259,7 @@ function slideFits(layout: HTMLElement) {
   }
   if (layout.scrollHeight > layout.clientHeight + 1) return false
   if (!ignored.has(layout) && layout.scrollWidth > layout.clientWidth + 1) return false
+  if (!figuresHold(layout)) return false
   return boxesFit(layout) && formulasFit(layout, layout, fr.scale)
 }
 
@@ -233,7 +267,7 @@ function cellFits(cell: HTMLElement, layout: HTMLElement) {
   if (cell.scrollHeight > cell.clientHeight + 2) return false
   if (!ignored.has(cell) && cell.scrollWidth > cell.clientWidth + 1) return false
   // a cell that grows with its text pushes the slide's foot down
-  if (!slideHolds(layout)) return false
+  if (!slideHolds(layout) || !figuresHold(layout)) return false
   const fr = frameOf(layout)
   return boxesFit(cell) && formulasFit(cell, layout, fr.scale)
 }
@@ -290,7 +324,6 @@ function search(set: (f: number) => void, fits: () => boolean, lo: number, hi: n
 function fitCell(cell: HTMLElement, layout: HTMLElement) {
   cell.dataset.fit = ''
   const set = (f: number) => cell.style.setProperty('--fit', f.toFixed(3))
-  set(1)
   search(set, () => cellFits(cell, layout), MIN, measureCap(cell, MAX_CELL), cell)
 }
 
@@ -305,7 +338,10 @@ function fitSlide(layout: HTMLElement) {
   if (mode === 'shrink') {
     // the figure keeps its height: the cells beside it first, then the slide's own text
     set(1)
-    for (const cell of sideCells(layout)) fitCell(cell, layout)
+    const cells = sideCells(layout)
+    for (const cell of cells) cell.style.setProperty('--fit', '1')
+    noteFigures(layout)
+    for (const cell of cells) fitCell(cell, layout)
     f = search(set, fits, MIN, 1, layout)
     fitted.set(layout, { f, mode })
     layout.dataset.fitted = f.toFixed(2)
@@ -314,6 +350,8 @@ function fitSlide(layout: HTMLElement) {
 
   if (mode === 'quiz') {
     // the question stays at the top of every quiz slide; only its size is fitted
+    set(1)
+    noteFigures(layout)
     f = search(set, fits, MIN, MAX_QUIZ, layout)
     fitted.set(layout, { f, mode })
     layout.dataset.fitted = f.toFixed(2)
@@ -322,6 +360,7 @@ function fitSlide(layout: HTMLElement) {
 
   layout.style.setProperty('--fit-lead', '0px')
   set(1)
+  noteFigures(layout)
   const hi = measureCap(layout, MAX)
   if (was && was.mode === mode) {
     // the factor of the last fit, unless it no longer holds or the next step now does

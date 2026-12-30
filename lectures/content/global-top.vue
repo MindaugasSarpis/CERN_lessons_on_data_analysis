@@ -40,6 +40,7 @@ const ownLayout = computed(() => {
   const layout = $slidev?.nav?.currentSlideRoute?.meta?.slide?.frontmatter?.layout
   return layout != null && layout !== 'default'
 })
+const onLight = computed(() => is2027 && $slidev?.nav?.currentSlideRoute?.meta?.slide?.frontmatter?.layout === 'section')
 const video = ref(false)
 const plainSlide = computed(() => !ownLayout.value && !video.value)
 function readSlide() {
@@ -103,7 +104,7 @@ const grouped = computed(() => {
     <path class="la-part" :d="`M${axis.from.toFixed(1)} ${AX.y}H${axis.now.toFixed(1)}`" />
     <circle class="la-now" :cx="axis.now" :cy="AX.y" r="3.6" />
   </svg>
-  <div class="deck-nav" :class="{ 'is-open': open }">
+  <div class="deck-nav" :class="{ 'is-open': open, 'on-light': onLight }">
     <a :href="home" class="deck-nav-btn" title="Course home" aria-label="Course home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 9.8V19h11V9.8" /></svg>
     </a>
@@ -179,6 +180,10 @@ const grouped = computed(() => {
   cursor: pointer;
   transition: opacity 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
+/* on the light ground of a 2027 section slide */
+.deck-nav.on-light:not(.is-open) .deck-nav-btn { color: #0a0c10; border-color: #0a0c10; opacity: 0.7; }
+.deck-nav.on-light:not(.is-open) .deck-nav-btn:hover,
+.deck-nav.on-light:not(.is-open) .deck-nav-btn:focus-visible { color: #0a0c10; border-color: #0a0c10; opacity: 1; }
 .deck-nav-btn svg {
   width: 1rem;
   height: 1rem;

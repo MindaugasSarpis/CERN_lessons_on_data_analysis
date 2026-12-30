@@ -20,7 +20,7 @@ classes a slide uses (`card`, `grid-2`, `note-text`, `table-compact`, `fig`,
 | `fit.ts` | the text size of each slide |
 | `axis.ts`, `../global-top.vue` | the lecture's axis at the foot of a slide |
 | `layouts/cover.vue`, `section.vue`, `quote.vue` | the 2027 branch of each layout |
-| `../components/demo/demo.css`, last section | the sliders, buttons and readouts of the demos |
+| `../components/demo/demo.css`, last section | the sliders, buttons and readouts of the demos: colours and lines only, the sizes are those of 2026 |
 | `styles/fonts-2027-faces.css`, `fonts-2027-signs.css`, `styles/fonts/` | the two typefaces |
 
 ### Sizes and the fit
@@ -29,8 +29,9 @@ The slide is 980 × 552 px. The title is 34 px on every slide. The text under
 it is 18 px times a factor, `--fit`, that `fit.ts` sets for each slide: the
 largest value from 0.85 to 1.6, in steps of 0.05, at which nothing passes the
 slide's padding, no card or grid cell is smaller than what it holds, no step
-of a stepped formula leaves its column, and a column of text is at least
-9.5 em wide. Cards, tables, captions, code and formulas are sized in em of
+of a stepped formula leaves its column, no picture or demo is smaller than
+at factor 1 (in a grid a picture gives way to the table beside it), and a
+column of text is at least 9.5 em wide. Cards, tables, captions, code and formulas are sized in em of
 that text, so a slide keeps its proportions at every factor. The height that
 is still free is shared out by `--fit-lead`: 42 % between the title and the
 content, the rest below.
@@ -43,7 +44,8 @@ content, the rest below.
 | cover, section, quote, video | not fitted |
 
 A code block whose longest line is wider than the block gets its own factor
-`--code-fit` (down to 0.62) before the slide's text is reduced. A box that is
+`--code-fit` (down to 0.62) before the slide's text is reduced; text is not
+enlarged beside code that is reduced below 0.75. A box that is
 too wide even at 0.85 (a row of a file shown as it is) is left cut at the
 slide's edge and does not hold the slide at 0.85.
 

@@ -287,7 +287,7 @@
 .course-2027 .demo-zoom .demo-frame,
 .course-2027 .demo-frame.demo-zoom {
   --demo-zoom: 1.1;
-  --demo-foot: calc(1.2rem * var(--demo-zoom));
+  --demo-foot: calc(1.1rem * var(--demo-zoom));
   container-type: size;
   display: block;
   position: relative;
@@ -307,23 +307,15 @@
   bottom: 0;
   min-height: var(--demo-foot);
   line-height: var(--demo-foot);
-  font-size: calc(0.94rem * var(--demo-zoom));
+  font-size: calc(0.85rem * var(--demo-zoom));
 }
 
-/* The type of the side column. In 2026 it ran from 12.8 px (the stops of a
-   slider) to 15.2 px; here nothing is under 15 px of the 980 px slide, and
-   the column is a tenth wider so that a row keeps its one line. */
-.course-2027 .demo-body { grid-template-columns: minmax(0, 1fr) calc(var(--demo-side) * 1.1); }
-.course-2027 .demo-side { font-size: 1.02rem; }
-.course-2027 .demo-label,
-.course-2027 .demo-row-label,
-.course-2027 .demo-row-note { font-size: 0.94rem; }
-.course-2027 .demo-btn { font-size: 0.97rem; }
-.course-2027 .demo-stops { height: 1.2rem; }
-.course-2027 .demo-stop { font-size: 0.94rem; line-height: 1.2rem; }
-.course-2027 .demo-frame .demo-table { font-size: 0.97rem; }
-.course-2027 .demo-frame .demo-table th { font-size: 0.94rem; }
-.course-2027 .demo-instruction { color: var(--fg-2); font-size: 0.94rem; min-height: 1.2rem; line-height: 1.2rem; }
+/* Sizes are those of the 2026 rules above: a demo's parts were laid out
+   against them, and a wider side column or larger side type puts single
+   demos out of their frames (tried on 31 Dec 2026 with 15 px as the least
+   size and the column a tenth wider: in Lecture 4 a plot came out 15 px
+   wider than its box and a table 6 px out of its frame). */
+.course-2027 .demo-instruction { color: var(--fg-2); }
 .course-2027 .demo-plot {
   border: 1px solid var(--hair);
   border-radius: 8px;
@@ -347,13 +339,12 @@
   color: var(--fg);
   background: var(--surface-2);
   border: 1px solid var(--hair-strong);
-  border-radius: 6px;
-  padding: 0.18rem 0.55rem;
+  border-radius: 5px;
   transition: none;
 }
 .course-2027 .demo-btn:hover,
 .course-2027 .demo-btn:focus-visible { color: var(--fg); border-color: var(--accent); }
-.course-2027 .demo-btn.on { color: var(--ink); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.course-2027 .demo-btn.on { color: var(--ink); background: var(--accent); border-color: var(--accent); }
 .course-2027 .demo-btn.on .dm-i { color: var(--ink); }
 .course-2027 .demo-btn-reset { color: var(--fg-2); background: none; }
 
@@ -361,7 +352,6 @@
 .course-2027 .demo-label,
 .course-2027 .demo-row-label,
 .course-2027 .demo-row-note { color: var(--fg-2); }
-.course-2027 .demo-row-value { font-weight: 500; }
 .course-2027 .demo-frame .demo-table th,
 .course-2027 .demo-frame .demo-table th:first-child,
 .course-2027 .demo-frame .demo-table td:first-child { color: var(--fg-2); }

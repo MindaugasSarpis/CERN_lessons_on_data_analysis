@@ -26,7 +26,15 @@ const here = computed(() => parts.value.find((s) => s.from === $page.value) ?? n
 const spans = computed(() => parts.value.map((s, i) => {
   const from = x(s.from)
   const to = i < parts.value.length - 1 ? x(parts.value[i + 1].from) : AX.x1
-  return { ...s, x: from, w: Math.max(0, to - from), now: s.from === $page.value, past: s.from < $page.value }
+  const w = Math.max(0, to - from)
+  // a name of 0.86rem type takes about 7.5 px a letter of the 876 px axis: one
+  // that is longer than its part is left out, unless it is the part shown
+  const fits = w >= String(s.name ?? '').length * 7.5 + 12
+  const now = s.from === $page.value
+  const style = fits || !now
+    ? { left: (from / 876 * 100) + '%', width: (w / 876 * 100) + '%' }
+    : from > 660 ? { right: '0', left: 'auto' } : { left: (from / 876 * 100) + '%' }
+  return { ...s, x: from, w, now, past: s.from < $page.value, fits, style }
 }))
 const deckTitle = computed(() => String($slidev?.configs?.title ?? ''))
 const lectureNo = computed(() => $slidev?.configs?.courseWeek)
@@ -56,8 +64,8 @@ onMounted(() => {
       </svg>
       <div class="s27-names">
         <span
-          v-for="s in spans" :key="s.no" class="s27-name" :class="{ now: s.now, past: s.past }"
-          :style="{ left: (s.x / 876 * 100) + '%', width: (s.w / 876 * 100) + '%' }"
+          v-for="s in spans" :key="s.no" class="s27-name" :class="{ now: s.now, past: s.past, out: !s.fits && !s.now, free: !s.fits && s.now }"
+          :style="s.style"
         >{{ s.name }}</span>
       </div>
     </div>
@@ -188,4 +196,6 @@ onMounted(() => {
   color: color-mix(in srgb, var(--ink) 72%, var(--accent));
 }
 .course-2027 .section-2027 .s27-name.now { color: var(--ink); font-weight: 700; }
+.course-2027 .section-2027 .s27-name.out { visibility: hidden; }
+.course-2027 .section-2027 .s27-name.free { overflow: visible; padding-right: 0; }
 </style>
