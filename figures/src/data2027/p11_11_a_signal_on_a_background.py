@@ -1036,7 +1036,7 @@ def main():
     # the three lists; TAU = -100 rows left out of all 120 (and of "no cut")
     write("p11_selections.json", {
         "bins": {"lo": LO, "hi": HI, "width": BW}, "ref": REF,
-        "cuts": {"PT": {"op": ">", "values": PT_CUTS, "unit": "MeV/c"},
+        "cuts": {"PT": {"op": ">", "values": [None if v == 0 else v for v in PT_CUTS], "unit": "MeV/c"},
                  "IPCHI2": {"op": "<", "values": [None if not np.isfinite(v) else v for v in IP_CUTS]},
                  "TAU": {"op": ">", "values": [None if not np.isfinite(v) else v for v in TAU_CUTS], "unit": "ns"}},
         "fit_columns": ["N_sig", "mu", "sigma", "a", "b"],

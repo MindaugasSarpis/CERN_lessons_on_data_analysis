@@ -976,7 +976,7 @@ class: demo
 
 <!--
 **Ask:** in pairs, choose a cut on each column and read the fitted mass and its distance from the world average. Find a selection that agrees with 1864.84 within 2 standard errors.
-**Do:** opening state, no cut: 1864.47 ± 0.10, 3.5 below. Take the pairs' choices; most land between 2 and 5.5 below. Only 6 of the 120 agree within 2, all with `TAU` > 0.0005 (`PT` > 4000, `IPCHI2` < 50, `TAU` > 0.0005: 1864.65 ± 0.15, 1.2 below). `PT` > 3500 alone: 1864.22 ± 0.11, 5.5 below. Then "all 120": masses 1864.22 to 1864.65, each ± 0.08 to 0.17.
+**Do:** opening state, no cut: 1864.47 ± 0.10, 3.5 below. Take the pairs' choices; most land between 2 and 5.5 below ("closest so far" keeps the best). Only 6 of the 120 agree within 2, all with `TAU` > 0.0005 (`PT` > 4000, `IPCHI2` < 50, `TAU` > 0.0005: 1864.65 ± 0.15, 1.2 below). `PT` > 3500 alone: 1864.22 ± 0.11, 5.5 below. Then "all 120": masses 1864.22 to 1864.65, each ± 0.08 to 0.17.
 **Say:** each cut can be defended afterwards. Read each mass with its own bar: 70 of the 120 lie within one of their own ± of the mass with no cut, 1864.47, and 116 within two. Against the world average the same 120 results stand between 5.5 and 1.2 standard errors below it. Who chooses the cuts after seeing this figure chooses which of the two is reported.
 **If asked:** the lowest and the highest are 0.44 apart, with ± 0.11 and ± 0.15; the selections share rows, so this figure cannot say whether a cut moves the mass. Twenty groups of rows drawn by lot, which share none, are in For the Curious. (The 49 rows with `-100.0` in `TAU` are left out of all 120; with no cut that leaves 91 534 rows and 1864.474 ± 0.096.)
 (~3.5 min)
