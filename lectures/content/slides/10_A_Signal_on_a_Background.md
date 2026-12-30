@@ -730,11 +730,12 @@ class: demo
 <PeakFit src="p11_peak" stages class="fig-fill mt-sm" />
 
 <!--
-**Ask:** opening state, the background line alone. Where will the pulls be largest once the Gaussian is added, and which sign?
+**Ask:** opening state, the background line alone. Before looking at the lower panel: where will the pulls be largest, and with which sign? And what will the Gaussian do to them?
+**Do:** the line alone (b = 1414, a = −1.51): χ² = 10 453; pulls from −1.47 to +38.1, the largest at 1863 MeV/c²; every bin from 1845 to 1885 above +2.
 **Do:** "add the Gaussian": the best fit: N_sig = 20 993 ± 276, μ = 1864.472 ± 0.096, σ = 7.645 ± 0.099 MeV/c², χ² = 53.4 for 40 degrees of freedom; 25 of 45 pulls within ± 1, 42 within ± 2. Drag μ to 1869.5: the pulls run from −17.6 to +14.3, χ² = 2775. "best fit". Then "Gaussian only": σ = 33.3, χ² = 4368 for 42, pulls from −12.0 to +23.0, "yield" 97 599.
 **Say:** 45 bins minus 5 fitted numbers leave 40 degrees of freedom; a model that fits gives a χ² near that. Without a background the Gaussian widens to cover it and reports more signal than the range has rows: 84 680.
 **If asked:** 53.4 for 40 is on the high side (a chance of 8%); a peak with two widths fits better (For the Curious).
-(~3 min)
+(~3.5 min)
 -->
 
 ---
@@ -1130,7 +1131,7 @@ class: demo
 clicks: 1
 ---
 
-# Cross-Check: Another Range, Bin Width and Background **Shape**
+# Cross-Check: Another Range, Bins or **Shape**
 
 <PeakFit src="p11_peak" variants class="fig-fill mt-sm" />
 
