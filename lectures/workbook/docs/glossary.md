@@ -87,7 +87,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | `conda activate` | Puts an environment's folder first on `PATH` and its name in the prompt. | Lecture 4 (2026), slide 49 |
 | condition | A test that is True or False; if runs its block only when it is True. | [Lecture 4, slide 23](lectures/lecture_4.md) |
 | conditional probability | The share among the rows where B is true: P(A \| B) = rows where A and B are true ÷ rows where B is true. | [Lecture 7, slide 40](lectures/lecture_7.md); also Lecture 8 (2026), slide 29 |
-| conflict | Two changes to the same line: Git shows both, and a person decides. | [Lecture 5, slide 37](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
+| conflict | Two changes to the same line or to neighbouring lines: Git shows both, and a person decides. | [Lecture 5, slide 37](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
 | confounder | A third column that goes with both columns compared. | [Lecture 7, slide 57](lectures/lecture_7.md) |
 | confusion matrix | The 2×2 table of a classifier: the true label in the rows, its decision in the columns. | [Lecture 14, slide 9](lectures/lecture_14.md) |
 | context | The words or tokens a model reads before the next one; a model has a largest number of them. | [Lecture 14, slide 39](lectures/lecture_14.md) |

@@ -594,7 +594,7 @@
   },
   {
    "term": "conflict",
-   "meaning": "Two changes to the same line: Git shows both, and a person decides.",
+   "meaning": "Two changes to the same line or to neighbouring lines: Git shows both, and a person decides.",
    "week": 5
   },
   {
