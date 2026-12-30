@@ -1595,9 +1595,9 @@ class: live
 
 | Process, table open | Its own copy in memory |
 |--|--|
-| An editor | the text: 3 926 142 bytes and more |
-| A spreadsheet | 91 583 rows of cells |
-| Python | the masses as a list: 2 998 976 bytes |
+| An editor | the text: 3 926 142 bytes and more |
+| A spreadsheet | 91 583 rows of cells |
+| Python | the masses as a list: 2 998 976 bytes |
 
 </div>
 
