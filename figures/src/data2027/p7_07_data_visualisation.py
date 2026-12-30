@@ -769,6 +769,30 @@ def main():
     put("draw2_7_8", [int(dr[1, edges1.index(7)]), float(ex_[edges1.index(7)]),
                       float(allp[1, edges1.index(7)])], "days, days, bars", "draw 2, bin 7-8 degC: count, expected, pull",
         nd=1)
+    # PullPanel (2027 rebuild): the same 200 draws against three predictions of the counts: the whole
+    # record (right), the days of 1900-1915 only, and the whole record 1 degC warmer (each day's bin
+    # moves one up). Bins of 10 days or more in the draw, as above.
+    early_c = Counter(tmax[d] // 10 for d in tmax if 1900 <= d.year <= 1915)
+    early1 = [early_c[e] for e in edges1]
+    n_early = sum(early1)
+    put("days_1900_1915", n_early, "days", "unflagged daily maxima of 1900-1915")
+    put("mean_1900_1915", sum(tmax[d] for d in tmax if 1900 <= d.year <= 1915) / n_early / 10, "degC",
+        "their mean", nd=1)
+    predictions = {"record": ex_,
+                   "early": np.array(early1) / n_early * 1500,
+                   "warmer": np.array([0] + counts1[:-1]) / n * 1500}
+    scen = {}
+    for key, ex_k in predictions.items():
+        pk = np.where(tall, (dr - ex_k) / np.sqrt(np.where(dr > 0, dr, 1)), 0.0)
+        a = np.abs(pk)
+        far_k = (a > 2) & tall
+        scen[key] = [int(tall[0].sum()), int(((a[0] <= 1) & tall[0]).sum()), int(((a[0] <= 2) & tall[0]).sum()),
+                     float(a[0].max()), int(far_k.sum()), int(tall.sum()), int(far_k.any(axis=1).sum()),
+                     float(np.median(far_k.sum(axis=1)))]
+    put("pull_predictions", scen, "bins, bins, bins, bars, bins, bins, draws, bins",
+        "PullPanel, each prediction (record; 1900-1915 only; 1 degC warmer): draw 1: bins of 10 days or more, "
+        "within one bar, within two bars, the largest |pull|; all 200 draws: bins farther than two bars, "
+        "bins of 10 days or more, draws with at least one such bin, median number of such bins per draw", nd=2)
     # draw 1 in bins of six widths: the fullest bin of the cold peak and the bin that holds 11.0 degC (the dip)
     widths = {}
     for w in (2, 5, 10, 20, 50, 100):
@@ -834,7 +858,14 @@ def main():
                                      "unflagged daily maxima) and 200 draws of 1500 days: numpy "
                                      "default_rng(7), rng.choice(42439, 1500, replace=False) 200 times.",
                             "edges": edges1 + [36], "record": counts1, "days": n, "size": 1500, "draws": draws,
-                            "middle": 136})
+                            "middle": 136, "record_1900_1915": early1, "days_1900_1915": n_early})
+    # LogAxes, line mode: the whole record's bins of 1 degC; a bin without a day is left out (no log of 0)
+    dump("p07_log.json", {"about": "Days in each bin of 1 degC of the whole record (42 439 unflagged daily "
+                                   "maxima, Vilnius 1900-2025; NOAA NCEI GHCN-Daily LH000026730), at the bin's "
+                                   "middle; the bin -26 to -25 degC holds no day and is left out.",
+                          "middle": [e + 0.5 for e, c in zip(edges1, counts1) if c],
+                          "days": [c for c in counts1 if c],
+                          "names": [f"{e}–{e + 1} °C".replace("-", "−") for e, c in zip(edges1, counts1) if c]})
 
     # Python's own generator, as the seminar's sample.py does it
     random.seed(7)
@@ -1156,6 +1187,10 @@ def gallery():
         brief=[[11, 9.0, 7.5, 0.82]] * 4, nd=2)
     put("anscombe_same_opposite", [same_side([r[f"x{i}"] for r in an], [r[f"y{i}"] for r in an]) for i in range(1, 5)],
         "points", "each table: same side of both means, opposite sides, on a mean line")
+    dump("p07_anscombe.json", {"about": "F. J. Anscombe, The American Statistician 27 (1973) 17: four tables of "
+                                        "11 points (R datasets::anscombe, via Rdatasets).",
+                               "tables": [{"x": [float(r[f"x{i}"]) for r in an], "y": [float(r[f"y{i}"]) for r in an]}
+                                          for i in range(1, 5)]})
     e = NUMBERS["anscombe"]
     e["shown"] = [[a, rnd(b, 1), rnd(c, 1), rnd(d, 2)] for a, b, c, d in stats]
     e["agrees"] = e["shown"] == e["brief"]

@@ -827,7 +827,7 @@
   },
   {
    "term": "spread",
-   "meaning": "How far data lie from their mean, measured by s.",
+   "meaning": "How far the values lie from their middle.",
    "week": 7
   },
   {
@@ -1090,7 +1090,7 @@
   },
   {
    "term": "contour",
-   "meaning": "A line joining the points where S has the same value.",
+   "meaning": "A line joining the points of a map where a quantity, such as a height, has the same value.",
    "week": 9,
    "source": "P10 brief, proposed"
   },

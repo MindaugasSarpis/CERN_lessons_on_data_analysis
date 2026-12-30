@@ -107,7 +107,7 @@ hideInToc: true
 class: demo
 ---
 
-# The 26 Maxima of July 2025 Walk into Their **Bins**
+# The 26 Maxima of July 2025, Sorted into **Bins**
 
 <div class="note-text">31 days, 26 values: 3, 9, 10, 14 and 30 July are empty fields.</div>
 
@@ -1041,7 +1041,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Box Hides the Two **Peaks**
+# Box Plot, Mirrored Histogram and Strip of 1500 **Days**
 
 <div class="grid-3 gap-md mt-sm">
 
@@ -1175,7 +1175,7 @@ layout: section
 hideInToc: true
 ---
 
-# Misleading and **Honest**
+# Misleading **Charts**
 
 Figures whose marks do not follow the numbers.
 
@@ -1264,7 +1264,7 @@ hideInToc: true
 class: fill
 ---
 
-# A Running Total Hides a **Fall**
+# Days of 25 °C or More: Running Total and Yearly **Counts**
 
 <div class="grid-2 gap-md mt-sm">
 
@@ -1392,7 +1392,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Histogram of the Start, with Its Choices **Stated**
+# The First Histogram and the Choices Behind **It**
 
 <div class="grid-side gap-md mt-sm">
 
