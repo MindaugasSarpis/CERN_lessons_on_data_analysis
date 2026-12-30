@@ -9,7 +9,8 @@
  * lectures/content/terms.json whose first lecture is M and that N's own glossary
  * (lectures/content/glossary/2027/NN.md) does not explain again. A term whose
  * first lecture is LATER than N is a forward use: the course would not be
- * self-consistent if it stopped after N. Symbols are checked by check-style.mjs
+ * self-consistent if it stopped after N. A term's first lecture is the earlier of
+ * terms.json's "week" and the first lecture whose glossary lists it. Symbols are checked by check-style.mjs
  * (notation-early); this script adds the terms and writes the map that
  * `course map check` and `course map route` (package presentation-course) read.
  *
@@ -53,10 +54,27 @@ function explained(nn) {
 const PLAIN = join(ROOT, 'docs/curriculum-2027/plain-words.txt');
 const plain = new Set(existsSync(PLAIN) ? readFileSync(PLAIN, 'utf8').split('\n').map((l) => l.replace(/\s+—.*$/, '').trim()).filter((l) => l && !l.startsWith('#')) : []);
 
+// A term's first lecture: the earlier of its "week" in terms.json and the first 2027
+// lecture whose glossary explains it (by term or other name), so a lecture that adds
+// a term to its glossary needs no edit of terms.json. A difference between the two
+// is reported: either terms.json or a glossary is behind.
+const glossaryOf = new Map(decks.map((d) => [weekOf(d), explained(weekOf(d))]));
+const firstLecture = (t) => {
+  const names = [t.term, ...(t.other_names || [])].map((s) => s.replace(/`/g, '').toLowerCase());
+  const ls = [...glossaryOf.entries()].filter(([, g]) => names.some((x) => g.has(x))).map(([n]) => n);
+  return ls.length ? Math.min(t.week, ...ls) : t.week;
+};
+const firstGlossary = (t) => {
+  const names = [t.term, ...(t.other_names || [])].map((s) => s.replace(/`/g, '').toLowerCase());
+  const ls = [...glossaryOf.entries()].filter(([, g]) => names.some((x) => g.has(x))).map(([n]) => n);
+  return ls.length ? Math.min(...ls) : null;
+};
+const drift = terms.filter((t) => firstGlossary(t) !== null && firstGlossary(t) !== t.week).map((t) => ({ term: t.term, registry: t.week, glossary: firstGlossary(t) }));
+
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const patterns = terms.map((t) => ({
   term: t.term,
-  week: t.week,
+  week: firstLecture(t),
   re: [t.term, ...(t.other_names || [])]
     .map((n) => n.replace(/\s*\([^)]*\)\s*$/, '').replace(/`/g, '').trim())
     .filter((n) => n.length > 2)
@@ -72,7 +90,7 @@ for (const d of decks) {
   const needs = new Map(); // lecture → terms
   for (const p of patterns) {
     if (p.week === n || !p.re.length) continue;
-    if (own.has(p.term.toLowerCase())) continue;
+    if (own.has(p.term.toLowerCase()) || (terms.find((x) => x.term === p.term).other_names || []).some((o) => own.has(o.replace(/`/g, '').toLowerCase()))) continue;
     if (!p.re.some((re) => re.test(text))) continue;
     if (p.week > n) {
       const line = text.split('\n').find((l) => p.re.some((re) => re.test(l))) || '';
@@ -113,6 +131,9 @@ for (const r of rows) {
 md.push('', '## Terms used before the lecture that explains them', '');
 if (!forward.length) md.push('None: the course can stop after any lecture.');
 else { md.push('| Lecture | Term | First explained in | Seen in |', '| --- | --- | --- | --- |'); for (const f of forward) md.push(`| ${f.lecture} | ${f.term} | ${f.first} | ${f.line.replace(/\|/g, '\\|')} |`); }
+md.push('', '## terms.json against the glossaries', '');
+if (!drift.length) md.push('Every term\'s "week" in terms.json is the first lecture whose glossary explains it.');
+else { md.push('The first lecture whose glossary explains the term differs from its "week" in terms.json; the map uses the earlier. Either terms.json or the earlier lecture\'s glossary is behind.', '', '| Term | terms.json | first glossary |', '| --- | --- | --- |'); for (const d of drift) md.push(`| ${d.term} | ${d.registry} | ${d.glossary} |`); }
 md.push('');
 
 if (!CHECK) {
@@ -124,4 +145,5 @@ if (!CHECK) {
 for (const r of rows) console.log(`L${String(r.n).padStart(2)} needs ${[...r.needs.keys()].sort((a, b) => a - b).map((m) => `L${m}(${r.needs.get(m).length})`).join(' ') || '–'}`);
 console.log(forward.length ? `\n${forward.length} forward use(s):` : '\nno forward uses');
 for (const f of forward) console.log(`  L${f.lecture}: "${f.term}" (first in L${f.first}) · ${f.line}`);
+if (drift.length) console.log(`\n${drift.length} term(s) whose terms.json week differs from the first glossary: ${drift.map((d) => `${d.term} ${d.registry}→${d.glossary}`).join(', ')}`);
 process.exit(CHECK && forward.length ? 1 : 0);

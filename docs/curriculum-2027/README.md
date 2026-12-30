@@ -63,7 +63,7 @@ Read across: the course is a chain, so it can stop after any lecture. Lectures 7
 | 8 | nudge (L9) | "The ± of the Mean Interval by a Nudge of the Rate" | explain the nudge on the slide, add "nudge" to glossary 08 |
 | 12 | trigger (L13) | "A trigger keeps or drops each collision" | explained on the slide: add "trigger" to glossary 12 |
 
-Adding a term to a lecture's glossary (`lectures/content/glossary/2027/NN.md`, its First-on slide title) makes it explained there; `terms.json` keeps the lecture that explains it first in the course.
+Adding a term to a lecture's glossary (`lectures/content/glossary/2027/NN.md`, its First-on slide title) makes it explained there; no edit of `terms.json` is needed. A term's first lecture is the earlier of its `week` in `terms.json` and the first lecture whose glossary lists it (`terms.json`'s `week` is read by this script only; `gen-glossary.mjs` takes only the meanings). Where the two differ, `needs.md` lists the term under "terms.json against the glossaries": on 31 Dec, `mark` (terms.json 1, first glossary 3: Lecture 1 explains it on a slide, its glossary does not list it) and `name` (terms.json 4, first glossary 1).
 
 ## Where the course can stop, and what the project then has
 
