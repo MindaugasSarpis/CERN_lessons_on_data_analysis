@@ -557,7 +557,7 @@ class: demo
 
 # The Bills Within One s of the **Mean**
 
-<div class="note-text">The band: from mean − <em>k</em> s to mean + <em>k</em> s, with 43.92 mm and <em>s</em> = 5.46 mm.</div>
+<div class="note-text">The band: from mean − <em>k</em> s to mean + <em>k</em> s, with mean 43.92 mm and <em>s</em> = 5.46 mm.</div>
 
 <SpreadBand src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm" x-label="bill length (mm)" instruction="Guess the share inside, then count; move k." class="fig-fill mt-sm" />
 
@@ -599,7 +599,7 @@ class: demo
 
 <div class="note-text">342 body masses: mean, median and s as one value is added or changed. Outlier: a value far from the rest.</div>
 
-<MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" :mode-buttons="false" instruction="Drag a value, or press a button, and read the three numbers." class="fig-fill mt-sm" />
+<MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" :mode-buttons="false" instruction="Drag a value or press a button: read mean, median, s." class="fig-fill mt-sm" />
 
 <!--
 **Do:** the opening state: N 342, mean 4202 g, median 4050 g, s 802 g. Press "add a −999": 343 values, mean 4187 g, median 4050 g, s 849 g; the axis now starts at −2000 g. Press "63 000 for 6300" (it starts from the opening state): mean 4368 g, median 4050 g, s 3277 g; the axis reaches 70 000 g. Press "zoom to the birds": the wrong value is an arrow at the right edge. Drag it back to about 6300 g.
@@ -637,12 +637,12 @@ class: demo
 
 # A Box Plot of the 342 Body **Masses**
 
-<div class="note-text">Box: the 25th to the 75th percentile. Whiskers: to the last values within 1.5 box lengths of it.</div>
+<div class="note-text">Box: the 25th to the 75th percentile. Whiskers: to the last values within 1.5 box lengths of the box.</div>
 
-<MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" mode="quart" instruction="Press a mistake and read the box and the whiskers." class="fig-fill mt-sm" />
+<MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" mode="quart" hold-axis keep-box instruction="Press a mistake and read the box and the whiskers." class="fig-fill mt-sm" />
 
 <!--
-**Do:** the opening state: quartiles 3550, 4050 and 4750 g; the box holds the middle half of the birds, 4750 − 3550 = 1200 g wide; whiskers 2700 and 6300 g; no mass lies beyond 1.5 box lengths (1750 and 6550 g). Press "add a −999": the box does not move, whiskers 2700 and 6300 g, 1 value beyond, drawn open. Press "63 000 for 6300": the upper whisker stops at 6050 g, 1 value beyond. Press "mean and s" to compare: the mean and s moved, the box did not.
+**Do:** the opening state: quartiles 3550, 4050 and 4750 g; the box holds the middle half of the birds, 4750 − 3550 = 1200 g wide; whiskers 2700 and 6300 g; no mass lies beyond 1.5 box lengths (1750 and 6550 g). Press "add a −999": the axis and the box do not move, whiskers 2700 and 6300 g, 1 value beyond, an arrow at the left edge marked −999 g. Press "63 000 for 6300": the upper whisker stops at 6050 g, 1 value beyond, an arrow at the right edge. Press "mean and s": mean 4368 g, s 3277 g, the band 1090–7645 g covers the whole axis; the box, dimmed, has not moved.
 **Say:** a value beyond the whiskers is a value to look up in the source, not one to delete.
 (~2 min)
 -->
@@ -1058,9 +1058,9 @@ class: room
 
 <div class="card card-primary pad-compact mt-md">
 
-1. Five tosses each.
+1. Toss a coin five times.
 2. Five heads: stand.
-3. Count who stands.
+3. Count them.
 
 </div>
 
@@ -1337,15 +1337,15 @@ class: demo
 
 # Bill Depth Against Bill Length, by **Species**
 
-<div class="note-text">Simpson's paradox: a relation that reverses when the table is split into groups.</div>
+<div v-click class="note-text">Simpson's paradox: a relation that reverses when the table is split into groups.</div>
 
 <SplitScatter src="p8_penguins" field="length_depth_species" unit="mm" x-label="bill length (mm)" y-label="bill depth (mm)" instruction="Guess the sign of r, then split by species." class="fig-fill mt-sm" />
 
 <!--
 **Ask:** before any press: the sign of r for these 342 birds?
-**Do:** the opening state: all 342 birds in one colour, the mean lines at 43.92 and 17.15 mm, r shown as "?". Press "show the sides": 107 on the same side, 235 opposite, r = −0.24: longer bills are shallower. Press "split by species": Adelie 151 birds, 93 and 58, r = +0.39; Chinstrap 68, 55 and 13, +0.65; Gentoo 123, 96 and 27, +0.64; added 244 and 98. In every species a longer bill goes with a deeper one. Optional: press "Gentoo": that species alone, its means 47.50 and 14.98 mm; press it again.
+**Do:** the opening state: all 342 birds in one colour, the mean lines at 43.92 and 17.15 mm, r shown as "?". Press "show the sides": 107 on the same side, 235 opposite, r = −0.24: longer bills are shallower. Press "split by species": Adelie 151 birds, 93 and 58, r = +0.39; Chinstrap 68, 55 and 13, +0.65; Gentoo 123, 96 and 27, +0.64; sum 244 and 98. In every species a longer bill goes with a deeper one. Optional: press "Gentoo": that species alone, its means 47.50 and 14.98 mm; press it again.
 **Ask:** the same birds, and the sign turned. Where does the minus come from?
-**Do:** press "species means": Adelie 38.79 and 18.35 mm, Chinstrap 48.83 and 18.42, Gentoo 47.50 and 14.98; from Adelie to Gentoo 8.7 mm longer and 3.4 mm shallower: the minus over all birds is the step from one species to another. Species is the confounder again.
+**Do:** press "species means": Adelie 38.79 and 18.35 mm, Chinstrap 48.83 and 18.42, Gentoo 47.50 and 14.98; from Adelie to Gentoo 8.7 mm longer and 3.4 mm shallower: the minus over all birds is the step from one species to another. Species is the confounder again. Click: the definition of Simpson's paradox.
 (~3.5 min)
 -->
 
@@ -1360,7 +1360,7 @@ hideInToc: true
 | Before “A causes B”, rule out | In this lecture |
 |--|--|
 | chance | twenty looks: a false find with probability 0.64 |
-| a confounder: a third column that goes with both | species: it goes with the island and with body mass; with bill length and with bill depth |
+| a confounder: a third column that goes with both | species: it goes with the island, body mass, bill length and bill depth |
 | selection: which rows are in the table | adults at study nests, in the egg stage; 2 of 344 not measured |
 
 </div>

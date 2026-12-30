@@ -36,18 +36,25 @@
                         mean lines of all rows (--c4); r and the counts are
                         not shown: the room predicts the sign
     "show the sides"    the same, filled or open by those two lines; the
-                        counts and r
+                        counts and r; a key of the two marks with their
+                        counts, bottom left
     "split by species"  each group in its colour and shape, filled or open by
-                        its own two means; its mean lines dashed and only as
-                        far as its points reach (the dashes of the second
-                        group fall in the gaps of the first: two mean depths
-                        all but coincide); r of each group at its name
-    a group's name      that group alone, the others faint, with its two mean
-                        lines across the plot and their values; a second
-                        press shows the three again
+                        its own two means; its mean lines as a cross through
+                        its pair of means, each arm from the group's 10th to
+                        its 90th percentile (two mean depths all but
+                        coincide: lines as long as the points reach would
+                        read as one); r of each group at its name; the key
+                        with the counts added
+    a group's name      (after a split) that group alone, the others faint,
+                        with its two mean lines across the plot and their
+                        values, the key with its counts; a second press shows
+                        the three again
     "species means"     the points faint, each group's pair of means as one
                         large mark, and the step from the first group's means
                         to the last's as a dashed path with its two lengths
+  A mean line's value stands at an end of the line, over or under it, where
+  the points leave the most room; the two lengths of the step likewise, on a
+  backing.
 
   Numbers checked (data2027/p8_penguins.json, key scatter.length_depth_species;
   p8.json r_depth_length, sides_depth_length, r_depth_length_by_species,
@@ -62,6 +69,9 @@
     added           244 same side, 98 opposite
     Adelie to Gentoo   8.7 mm longer (8.713), 3.4 mm shallower (−3.364)
     axes            32.1 to 59.6 mm and 13.1 to 21.5 mm, drawn 30 to 62 and 11.6 to 23.6
+    crosses         10th to 90th percentile (stats.js, the course's rule): Adelie 35.5 to
+                    42.1 and 17.0 to 20.0 mm, Chinstrap 45.2 to 52.2 and 16.7 to 19.9 mm,
+                    Gentoo 43.5 to 50.8 and 13.7 to 16.3 mm
 -->
 <script setup>
 import { computed } from 'vue'
@@ -74,7 +84,7 @@ import { useData } from './demo/useData.js'
 import { useDemoSync } from './demo/useDemoSync.js'
 import { useAxis, usePlotBox, niceStep } from './demo/useAxis.js'
 import { fmt, round } from './demo/fmt.js'
-import { mean, sd } from './demo/stats.js'
+import { mean, sd, percentile } from './demo/stats.js'
 
 const props = defineProps({
   src: { type: String, required: true },
@@ -138,6 +148,8 @@ function describe(list) {
     r: sxy / (n - 1) / (sd(xs) * sd(ys)),
     xr: [Math.min(...xs), Math.max(...xs)],
     yr: [Math.min(...ys), Math.max(...ys)],
+    xc: [percentile(xs, 0.1), percentile(xs, 0.9)],
+    yc: [percentile(ys, 0.1), percentile(ys, 0.9)],
   }
 }
 const all = computed(() => describe(pts.value))
@@ -180,7 +192,7 @@ const stepText = computed(() => {
 const readout = computed(() => {
   if (!ready.value) return []
   const a = all.value
-  if (state.stage === 'species') return [{ wide: 'each about its own two means', tone: 'dim' }]
+  if (state.stage === 'species') return [{ wide: 'sides of each species’ own means', tone: 'dim' }]
   if (state.stage === 'means') return []
   const shown = state.stage === 'sides'
   const out = [
@@ -220,23 +232,23 @@ const ax = useAxis(() => ({
 
 // ---- the marks --------------------------------------------------------------------------------------
 const R = 2.7                                    // px: a point's radius (the figures' 4.2 pt across)
-const DASH = 8                                   // px: a dash and a gap of a group's own mean lines
+const CLEAR = 14                                 // px: a text this far from every point is in the clear
 const r1 = (v) => Math.round(v * 10) / 10
 const textW = (s) => String(s).length * 6.6      // px a text of 13.75 px takes, about
 
-function mark(p, shape, open, a) {
-  const x = r1(a.x(p.x))
-  const y = r1(a.y(p.y))
+// a circle, a triangle or a square at a place in px, k times the size of a point
+function glyph(x, y, shape, open, k = 1) {
   if (shape === 1) {
-    const h = open ? 3.5 : 4
-    return { i: p.i, shape, open, d: `M${x} ${r1(y - h)}L${r1(x + 0.866 * h)} ${r1(y + h / 2)}H${r1(x - 0.866 * h)}Z` }
+    const h = (open ? 3.5 : 4) * k
+    return { shape, open, d: `M${x} ${r1(y - h)}L${r1(x + 0.866 * h)} ${r1(y + h / 2)}H${r1(x - 0.866 * h)}Z` }
   }
   if (shape === 2) {
-    const s = open ? 4.2 : 5
-    return { i: p.i, shape, open, x: r1(x - s / 2), y: r1(y - s / 2), s }
+    const s = r1((open ? 4.2 : 5) * k)
+    return { shape, open, x: r1(x - s / 2), y: r1(y - s / 2), s }
   }
-  return { i: p.i, shape, open, x, y, r: open ? R - 0.4 : R }
+  return { shape, open, x, y, r: r1((open ? R - 0.4 : R) * k) }
 }
+const mark = (p, shape, open, a) => ({ i: p.i, ...glyph(r1(a.x(p.x)), r1(a.y(p.y)), shape, open) })
 const groups = computed(() => {
   const a = ax.value
   if (!a.ready || !ready.value) return []
@@ -251,32 +263,28 @@ const groups = computed(() => {
   return out.sort((p, q) => Number(q.dim) - Number(p.dim))       // the group shown alone on top
 })
 
-// how many points a text would lie on
-function hits(x0, x1, y0, y1) {
+// how far, in px, the nearest point is from a text's box (0 or less: a point under the text)
+function clearance(x0, x1, y0, y1) {
   const a = ax.value
-  let n = 0
+  let best = Infinity
   for (const p of pts.value) {
     const x = a.x(p.x)
     const y = a.y(p.y)
-    if (x > x0 - R && x < x1 + R && y > y0 - R && y < y1 + R) n += 1
+    best = Math.min(best, Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1)) - R)
   }
-  return n
+  return best
 }
-// where along a level line its value is written: over the line, else under it, as far right as the
-// fewest points allow, and not across the upright line
-function along(y, w, upright) {
-  const a = ax.value
+// of the places a text may take, the first in the clear, else the one farthest from the points
+function clearest(places) {
   let best = null
-  for (const dy of [-6, 16]) {
-    for (let x1 = a.box.r - 8; x1 - w >= a.box.l + 8; x1 -= 12) {
-      if (upright > x1 - w - 5 && upright < x1 + 5) continue
-      const n = hits(x1 - w, x1, y + dy - 11, y + dy + 3)
-      if (!best || n < best.n) best = { n, x: x1, y: y + dy }
-    }
+  for (const c of places) {
+    const room = Math.min(CLEAR, clearance(c.x0, c.x0 + c.w, c.y - 10, c.y + 2))
+    if (!best || room > best.room) best = { ...c, room }
   }
-  return best ?? { x: a.box.r - 8, y: y - 6 }
+  return best
 }
-// the two mean lines across the plot, with their values where the fewest points are
+const anchored = (c) => ({ ...c, x: c.anchor === 'end' ? c.x0 + c.w : c.anchor === 'middle' ? c.x0 + c.w / 2 : c.x0 })
+// the two mean lines across the plot, each with its value at an end of the line
 function fullLines(g, colour, key) {
   const a = ax.value
   const x = r1(a.x(g.mx))
@@ -285,35 +293,45 @@ function fullLines(g, colour, key) {
   const ty = `mean ${meanUnit(g.my)}`
   const wx = textW(tx)
   const wy = textW(ty)
-  const beside = hits(x + 6, x + 6 + wx, a.box.b - 22, a.box.b - 4) <= hits(x - 6 - wx, x - 6, a.box.b - 22, a.box.b - 4) && x + 6 + wx < a.box.r
-  const level = along(y, wy, x)
+  // the upright line's value: at its foot, right of it or left
+  const foot = []
+  if (x + 6 + wx < a.box.r - 4) foot.push({ x0: x + 6, w: wx, y: a.box.b - 8, anchor: 'start' })
+  if (x - 6 - wx > a.box.l + 4) foot.push({ x0: x - 6 - wx, w: wx, y: a.box.b - 8, anchor: 'end' })
+  // the level line's value: at its right end or its left, over the line or under it
+  const ends = []
+  for (const right of [true, false]) {
+    for (const dy of [-6, 19]) {
+      const x0 = right ? a.box.r - 8 - wy : a.box.l + 8
+      if (x > x0 - 6 && x < x0 + wy + 6) continue
+      ends.push({ x0, w: wy, y: y + dy, anchor: right ? 'end' : 'start' })
+    }
+  }
+  const notes = []
+  const vx = clearest(foot)
+  const hy = clearest(ends)
+  if (vx) notes.push({ key: `${key}vx`, colour, text: tx, ...anchored(vx) })
+  if (hy) notes.push({ key: `${key}hy`, colour, text: ty, ...anchored(hy) })
   return {
     lines: [
       { key: `${key}v`, colour, x1: x, x2: x, y1: a.box.b, y2: a.box.t },
       { key: `${key}h`, colour, x1: a.box.l, x2: a.box.r, y1: y, y2: y },
     ],
-    notes: [
-      { key: `${key}vx`, colour, text: tx, x: beside ? x + 6 : x - 6, y: a.box.b - 8, anchor: beside ? 'start' : 'end' },
-      { key: `${key}hy`, colour, text: ty, x: level.x, y: level.y, anchor: 'end' },
-    ],
+    notes,
   }
 }
-// a group's own two mean lines, as far as its points reach, dashed on one grid for every line
+// a group's own two mean lines: a cross through its pair of means, each arm over the middle of its
+// points (10th to 90th percentile), so the crosses of two groups do not run into one line
 function ownLines(g) {
   const a = ax.value
-  const padX = 0.025 * (range.value.x[1] - range.value.x[0])
-  const padY = 0.033 * (range.value.y[1] - range.value.y[0])
   const x = r1(a.x(g.mx))
   const y = r1(a.y(g.my))
-  const x1 = r1(a.x(g.xr[0] - padX))
-  const x2 = r1(a.x(g.xr[1] + padX))
-  const y1 = r1(a.y(g.yr[0] - padY))
-  const y2 = r1(a.y(g.yr[1] + padY))
-  const shift = (g.k % 2) * DASH
-  const phase = (v) => r1((((v - shift) % (2 * DASH)) + 2 * DASH) % (2 * DASH))
+  const x1 = r1(a.x(Math.min(g.xc[0], g.mx)))
+  const x2 = r1(a.x(Math.max(g.xc[1], g.mx)))
+  const y1 = r1(a.y(Math.min(g.yc[0], g.my)))
+  const y2 = r1(a.y(Math.max(g.yc[1], g.my)))
   return [
-    { key: `${g.name}v`, colour: g.colour, own: true, x1: x, x2: x, y1, y2, offset: phase(a.box.b - y1) },
-    { key: `${g.name}h`, colour: g.colour, own: true, x1, x2, y1: y, y2: y, offset: phase(x1 - a.box.l) },
+    { key: `${g.name}v`, colour: g.colour, own: true, x1: x, x2: x, y1, y2 },
+    { key: `${g.name}h`, colour: g.colour, own: true, x1, x2, y1: y, y2: y },
   ]
 }
 const picked = computed(() => (state.stage === 'species' && state.pick != null ? by.value[state.pick] ?? null : null))
@@ -353,15 +371,23 @@ const labels = computed(() => {
     }
   })
 })
-// what a filled and an open point are, with their counts (as over the plots of the slide before)
+// What a filled and an open point are, with their counts (as over the plots of the slide before),
+// bottom left: of all rows about their two means; after the split, of the groups about their own,
+// added; of the one group shown alone, in its colour and shape.
 const sideKey = computed(() => {
   const a = ax.value
-  if (!a.ready || !ready.value || state.stage !== 'sides') return null
-  const c = corner(0)
-  return [
-    { open: false, x: c.x + 5, y: c.y - 4.5, tx: c.x + 15, ty: c.y, text: `same side: ${fmt(all.value.same)}` },
-    { open: true, x: c.x + 5, y: c.y2 - 4.5, tx: c.x + 15, ty: c.y2, text: `opposite: ${fmt(all.value.opposite)}` },
-  ]
+  if (!a.ready || !ready.value || (state.stage !== 'sides' && state.stage !== 'species')) return null
+  const one = picked.value
+  const g = state.stage === 'sides' ? all.value : one ?? added.value
+  const c = corner(3)
+  const shape = one ? one.k % 3 : 0
+  return {
+    colour: one ? one.colour : 'var(--fg)',
+    rows: [
+      { ...glyph(c.x + 5, c.y - 4.5, shape, false, 1.4), tx: c.x + 16, ty: c.y, text: `same side: ${fmt(g.same)}` },
+      { ...glyph(c.x + 5, c.y2 - 4.5, shape, true, 1.4), tx: c.x + 16, ty: c.y2, text: `opposite: ${fmt(g.opposite)}` },
+    ],
+  }
 })
 
 // the pairs of means as large marks, and the step from one group's to another's
@@ -386,19 +412,38 @@ const path = computed(() => {
   const ya = r1(a.y(s.a.my))
   const xb = r1(a.x(s.b.mx))
   const yb = r1(a.y(s.b.my))
-  const away = xb >= xa ? -1 : 1                 // the vertical part's words: on the side away from the corner
-  const under = yb >= ya
+  // the upright part's words: beside it, on the side away from the corner first, as far along it as
+  // the points leave room (and a little past the corner); clear of the large mark at its start
+  const vText = `${t.y} ${t.yWord}`
+  const vw = textW(vText)
+  const down = yb >= ya ? 1 : -1
+  const upright = []
+  for (const side of xb >= xa ? [-1, 1] : [1, -1]) {
+    for (let d = Math.abs(yb - ya) + 8; d >= 26; d -= 6) upright.push({ x0: side < 0 ? xa - 9 - vw : xa + 9, w: vw, y: r1(ya + down * d + 4), anchor: side < 0 ? 'end' : 'start' })
+  }
+  // the level part's words: under it or over it, the side away from the upright part first
+  const hText = `${t.x} ${t.xWord}`
+  const hw = textW(hText)
+  const lo = Math.min(xa, xb) + 6
+  const hi = Math.max(xa, xb) - 14 - hw
+  const level = []
+  for (const dy of yb >= ya ? [18, -8] : [-8, 18]) {
+    if (hi <= lo) level.push({ x0: (xa + xb - hw) / 2, w: hw, y: yb + dy, anchor: 'middle' })
+    else for (let x0 = (lo + hi) / 2, k = 0; x0 >= lo && x0 <= hi; k += 1, x0 = (lo + hi) / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 8) level.push({ x0, w: hw, y: yb + dy, anchor: 'middle' })
+  }
+  const words = [{ text: vText, ...anchored(clearest(upright) ?? { x0: xa - 9 - vw, w: vw, y: (ya + yb) / 2, anchor: 'end' }) }, { text: hText, ...anchored(clearest(level)) }]
   return {
     d: `M${xa} ${ya}V${yb}H${xb}`,
-    v: { x: xa + away * 8, y: (ya + yb) / 2, anchor: away < 0 ? 'end' : 'start', lines: [t.y, t.yWord] },
-    h: { x: (xa + xb) / 2, y: under ? yb + 17 : yb - 8, text: `${t.x} ${t.xWord}` },
+    words: words.map((w) => ({ ...w, x: r1(w.x), bx: r1(w.x0 - 5), by: r1(w.y - 13.5), bw: r1(w.w + 10) })),
   }
 })
 
 // ---- controls ---------------------------------------------------------------------------------------
 const stages = computed(() => [{ id: 'all', label: `all ${props.counted}` }, { id: 'sides', label: 'show the sides' }])
 const splits = computed(() => [{ id: 'species', label: props.splitLabel }, { id: 'means', label: props.meansLabel }])
-const ones = computed(() => by.value.map((g) => ({ id: `only-${g.k}`, label: g.name, title: `${g.name} alone` })))
+// one group alone: after a split (before it, a press would give the answer away)
+const split = computed(() => state.stage === 'species' || state.stage === 'means')
+const ones = computed(() => by.value.map((g) => ({ id: `only-${g.k}`, label: g.name, title: `${g.name} alone`, disabled: !split.value })))
 function go(stage) {
   state.stage = stage
   state.pick = null
@@ -433,23 +478,25 @@ const plotLabel = computed(() => {
                 <rect v-else :class="m.open ? 'ssc-open' : 'ssc-fill'" :x="m.x" :y="m.y" :width="m.s" :height="m.s" />
               </template>
             </g>
+            <template v-for="l in guides.lines" :key="l.key">
+              <line v-if="l.own" class="ssc-case" :x1="l.x1" :y1="l.y1" :x2="l.x2" :y2="l.y2" />
+            </template>
             <line
               v-for="l in guides.lines"
               :key="l.key"
               class="ssc-line"
               :class="{ 'ssc-own': l.own }"
               :style="{ '--k': l.colour }"
-              :stroke-dasharray="l.own ? `${DASH} ${DASH}` : null"
-              :stroke-dashoffset="l.own ? l.offset : null"
               :x1="l.x1" :y1="l.y1" :x2="l.x2" :y2="l.y2"
             />
           </g>
           <text v-for="n in guides.notes" :key="n.key" class="ssc-note dm-halo" :style="{ '--k': n.colour }" :x="n.x" :y="n.y" :text-anchor="n.anchor">{{ n.text }}</text>
           <template v-if="path">
             <path class="ssc-step" :d="path.d" />
-            <text class="dm-text dm-halo" :x="path.v.x" :y="path.v.y - 3" :text-anchor="path.v.anchor">{{ path.v.lines[0] }}</text>
-            <text class="dm-text dm-halo" :x="path.v.x" :y="path.v.y + 14" :text-anchor="path.v.anchor">{{ path.v.lines[1] }}</text>
-            <text class="dm-text dm-halo" :x="path.h.x" :y="path.h.y" text-anchor="middle">{{ path.h.text }}</text>
+            <template v-for="w in path.words" :key="w.text">
+              <rect class="ssc-back" :x="w.bx" :y="w.by" :width="w.bw" height="18" rx="3" />
+              <text class="dm-text dm-halo" :x="w.x" :y="w.y" :text-anchor="w.anchor">{{ w.text }}</text>
+            </template>
           </template>
           <template v-for="b in big" :key="b.key">
             <circle v-if="b.shape === 0" class="ssc-big" :style="{ '--k': b.colour }" :cx="b.x" :cy="b.y" :r="b.r" />
@@ -461,8 +508,10 @@ const plotLabel = computed(() => {
             <text v-if="l.second" class="dm-text dm-halo" :x="l.x" :y="l.y2" :text-anchor="l.anchor">{{ l.second }}</text>
           </template>
           <template v-if="sideKey">
-            <g v-for="k in sideKey" :key="k.text">
-              <circle :class="k.open ? 'ssc-open ssc-key' : 'ssc-fill ssc-key'" :cx="k.x" :cy="k.y" :r="k.open ? 3.4 : 3.9" />
+            <g v-for="k in sideKey.rows" :key="k.text" class="ssc-key" :style="{ '--k': sideKey.colour }">
+              <circle v-if="k.shape === 0" :class="k.open ? 'ssc-open' : 'ssc-fill'" :cx="k.x" :cy="k.y" :r="k.r" />
+              <path v-else-if="k.shape === 1" :class="k.open ? 'ssc-open' : 'ssc-fill'" :d="k.d" />
+              <rect v-else :class="k.open ? 'ssc-open' : 'ssc-fill'" :x="k.x" :y="k.y" :width="k.s" :height="k.s" />
               <text class="dm-text dm-halo" :x="k.tx" :y="k.ty">{{ k.text }}</text>
             </g>
           </template>
@@ -487,7 +536,7 @@ const plotLabel = computed(() => {
             <tr v-for="g in by" :key="g.name" :class="{ 'ssc-off': picked && picked.k !== g.k }">
               <td :style="{ color: g.colour }">{{ g.name }}</td><td>{{ fmt(g.n) }}</td><td>{{ fmt(g.same) }}</td><td>{{ fmt(g.opposite) }}</td><td>{{ rText(g.r) }}</td>
             </tr>
-            <tr><td>added</td><td>{{ fmt(added.n) }}</td><td>{{ fmt(added.same) }}</td><td>{{ fmt(added.opposite) }}</td><td /></tr>
+            <tr><td>sum</td><td>{{ fmt(added.n) }}</td><td>{{ fmt(added.same) }}</td><td>{{ fmt(added.opposite) }}</td><td /></tr>
             <tr><td>all {{ counted }}</td><td>{{ fmt(all.n) }}</td><td>{{ fmt(all.same) }}</td><td>{{ fmt(all.opposite) }}</td><td>{{ rText(all.r) }}</td></tr>
           </tbody>
         </table>
@@ -519,9 +568,12 @@ const plotLabel = computed(() => {
 .ssc-fill { fill: var(--k); stroke: none; opacity: 0.82; }
 .ssc-open { fill: none; stroke: var(--k); stroke-width: 1.1; opacity: 0.85; }
 .ssc-dim .ssc-fill { opacity: 0.26; }
-.ssc-key { --k: var(--fg); opacity: 1; }
+.ssc-key .ssc-fill,
+.ssc-key .ssc-open { opacity: 1; }
 .ssc-line { fill: none; stroke: var(--k); stroke-width: 2; }
-.ssc-line.ssc-own { stroke-width: 2.4; }
+.ssc-line.ssc-own { stroke-width: 2.6; stroke-linecap: round; }
+.ssc-case { fill: none; stroke: var(--bg); stroke-width: 5.6; stroke-linecap: round; opacity: 0.9; }
+.ssc-back { fill: var(--bg); stroke: none; opacity: 0.86; }
 .ssc-note { fill: var(--k); font-size: var(--fig-tick-label); }
 .ssc-name { fill: var(--k); font-size: var(--fig-axis-label); }
 .ssc-big { fill: var(--k); stroke: var(--fg); stroke-width: 2; }

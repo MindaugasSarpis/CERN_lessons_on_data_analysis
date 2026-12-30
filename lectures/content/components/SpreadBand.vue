@@ -12,8 +12,10 @@
   Props
     src, field   the data file and the key of its list of values
     hist         the key of the column's histogram { start, width, counts }:
-                 drawn as an outline behind the points, and the axis takes
-                 its range (left out: no outline, the range of the values)
+                 the axis takes its range (left out: the range of the
+                 values). The histogram itself is not drawn: the pile is
+                 the column's shape, and a second outline on another scale
+                 beside it read as a second distribution
     unit, xLabel the unit of the values; the axis' words
     k            the opening k (1)
     kMin, kMax, kStep   the slider (0.25 to 3 in steps of 0.25)
@@ -23,20 +25,21 @@
 
   Draws. Each value is a point standing on a beam, its centre at the value's
   place on the axis; a point that would touch another goes one row up, so the
-  pile has the column's shape and every value is one mark. Behind the pile
-  the histogram's outline in --dim, on a scale of its own (no count axis: the
-  count is of points, not of bars). A triangle under the beam and a thin line
-  at the mean (--c4, the mean's colour in the week's figures), the band from
+  pile has the column's shape and every value is one mark (no count axis:
+  the count is of points). A triangle under the beam and a thin line at the
+  mean (--c4, the mean's colour in the week's figures), the band from
   mean − k s to mean + k s shaded in --c4 as MeanMedianDrag shades it, its
-  two edges drawn and labelled with their values. An edge beyond the axis is
-  named at the frame with an arrow.
+  two edges drawn and labelled with their values under the frame's ticks. An
+  edge beyond the axis is named at the frame with an arrow.
 
-  Controls. Opening: k = 1, the band drawn, all points --fg, the count and the
-  share read "?". "count" shows them, colours the points inside the band --c4
-  and those outside --dim, and writes the three counts (below, inside, above)
-  over the plot; pressed again it hides them (for a second guess at another
-  k). The slider and the buttons "1 s", "2 s" move the band, counted or not.
-  "reset" gives the opening state back.
+  Controls. Opening: k = 1, the band drawn, all points --fg, the three counts
+  (below, inside, above) and the share read "?". "count" shows them in the
+  readout, where the three always add up to N, colours the points inside the
+  band --c4 and those outside --dim, and writes the counts over the plot
+  (the one inside always; one beside the band where there is room for it);
+  pressed again it hides them (for a second guess at another k). The slider
+  and the buttons "1 s", "2 s" move the band, counted or not. "reset" gives
+  the opening state back.
 
   A value is inside when mean − k s ≤ x ≤ mean + k s (both edges included, as
   figures/src/data2027/p8_08_describing_data_and_probability.py counts); s is
@@ -45,7 +48,7 @@
   Numbers checked (data2027/p8_penguins.json, key bill_length_mm; p8.json
   bills_mean, bills_sd, bill_band_one_s, bills_within_one_s, bills_within_two_s)
     the column     N 342, mean 43.92 mm, s 5.46 mm
-    opening        k 1.00, band 38.46–49.38 mm, inside "? of 342", share "?"
+    opening        k 1.00, band 38.46–49.38 mm, below "?", inside "? of 342", above "?", share "?"
     k 0.25         band 42.56–45.29 mm   (counted: 147 below, 39 inside, 156 above, 0.11)
     k 1.75         band 34.37–53.48 mm   (counted: 5, 329, 8, 0.96)
     k 3.00         band 27.54–60.30 mm, both edges beyond the axis (counted: 0, 342, 0, 1.00)
@@ -117,7 +120,9 @@ const readout = computed(() => {
     { label: 'mean', value: two(c.mean), unit: props.unit },
     { label: '*s*', value: two(c.s), unit: props.unit },
     { label: `mean ± ${fmt(state.k)} *s*`, value: span(b.lo, b.hi), unit: props.unit },
+    { label: 'below', value: state.counted ? fmt(b.below) : '?' },
     { label: 'inside', value: `${state.counted ? fmt(b.inside) : '?'} of ${fmt(c.n)}` },
+    { label: 'above', value: state.counted ? fmt(b.above) : '?' },
     { label: 'share', value: state.counted ? fmt(b.share, { digits: 2 }) : '?', tone: state.counted ? 'accent' : null },
   ]
 })
@@ -144,7 +149,7 @@ const ax = useAxis(() => {
   }
 }, plot)
 const beam = computed(() => ax.value.box.b - 44)
-const ROWS = { edge: 17, count: 37, clear: 52 }         // the two lines of text over the picture, and where the marks start
+const ROWS = { edge: 28, count: 48, clear: 62 }         // the two lines of text under the frame's ticks, and where the marks start
 
 // ---- the pile: one point per value, its centre at the value -------------------------------------------
 const sorted = computed(() => xs.value.slice().sort((a, b) => a - b))
@@ -153,7 +158,7 @@ const pile = computed(() => {
   if (!a.ready || !ready.value) return null
   const room = beam.value - (a.box.t + ROWS.clear) - 6
   // the largest point whose pile fits under the text: a point takes the lowest row in which it touches none
-  for (let i = 18; i >= 6; i--) {
+  for (let i = 23; i >= 6; i--) {
     const r = i / 5
     const pitch = 2 * r + 0.7
     const last = []
@@ -175,18 +180,6 @@ const tone = (v) => {
   if (!state.counted || !band.value) return null
   return v >= band.value.lo && v <= band.value.hi ? 'spb-in' : 'spb-out'
 }
-const outline = computed(() => {
-  const a = ax.value
-  const b = bins.value
-  if (!a.ready || !b) return ''
-  const most = Math.max(...b.counts, 1)
-  const top = a.box.t + ROWS.clear
-  const y = (c) => beam.value - ((beam.value - top) * c) / most
-  let d = `M${a.x(b.start).toFixed(1)} ${beam.value}`
-  b.counts.forEach((c, i) => { d += `V${y(c).toFixed(1)}H${a.x(b.start + b.width * (i + 1)).toFixed(1)}` })
-  return `${d}V${beam.value}`
-})
-
 // ---- mean, band, the texts ------------------------------------------------------------------------------
 const EDGE_TEXT = 66                                     // px a label "38.46 mm" takes
 const marks = computed(() => {
@@ -256,7 +249,6 @@ const plotLabel = computed(() => {
         <template v-if="ax.ready && marks && pile">
           <g :clip-path="`url(#${id})`">
             <rect class="spb-band" :x="marks.band.x" :y="marks.band.y" :width="marks.band.w" :height="marks.band.h" />
-            <path v-if="outline" class="spb-outline" :d="outline" />
             <line v-if="marks.lo.line != null" class="spb-edge" :x1="marks.lo.line" :x2="marks.lo.line" :y1="marks.band.y" :y2="beam" />
             <line v-if="marks.hi.line != null" class="spb-edge" :x1="marks.hi.line" :x2="marks.hi.line" :y1="marks.band.y" :y2="beam" />
             <line class="spb-mean-line" :x1="marks.mean.x" :x2="marks.mean.x" :y1="marks.mean.y1" :y2="beam" />
@@ -294,7 +286,6 @@ const plotLabel = computed(() => {
 .spb-point { fill: var(--fg); opacity: 0.85; stroke: none; }
 .spb-point.spb-in { fill: var(--demo-c4); opacity: 1; }
 .spb-point.spb-out { fill: var(--dim); opacity: 0.6; }
-.spb-outline { fill: color-mix(in srgb, var(--dim) 8%, transparent); stroke: var(--dim); stroke-width: 1; stroke-linejoin: miter; opacity: 0.7; }
 .spb-beam { stroke: var(--fg-2); stroke-width: 1.2; }
 .spb-band { fill: color-mix(in srgb, var(--demo-c4) 15%, transparent); stroke: none; }
 .spb-edge { stroke: var(--demo-c4); stroke-width: 1.2; }

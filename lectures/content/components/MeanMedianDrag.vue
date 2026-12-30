@@ -20,6 +20,14 @@
     modeButtons  false hides the two mode buttons (default true): the outlier
                  slide shows mean and s only, the percentile slide opens on
                  quartiles and whiskers
+    holdAxis     true keeps the axis at the data's own range in every state
+                 (default false: the axis grows to hold a planted value). A
+                 value outside is then always the marker at the frame's edge
+                 with its number, and "zoom to the birds" is not offered: a
+                 box that must be seen not to move needs an axis that does not
+    keepBox      true draws the box and whiskers, dimmed, in the mode "mean
+                 and s" too (default false), so the band and the box are seen
+                 together after a mistake
 
   Draws. Each value is a brick standing on a beam at its place on the axis
   (the values are multiples of 25 g, so equal values stack). Mode "mean and
@@ -28,7 +36,10 @@
   (--c1, as the box plot of the next slide draws it). Mode "quartiles and
   whiskers": the box from the 25th to the 75th percentile, the median in it,
   whiskers to the last values within 1.5 box lengths, the values beyond as
-  open points. A value that was added or changed is --warn.
+  open points. A value that was added or changed is --warn. The heaviest
+  value carries its number in the mode "mean and s" (in the other mode the
+  whisker names it); a number stands over every stack it covers, with a
+  leader down to its own.
 
   Controls. Press near a brick and drag it: the value follows in steps of the
   data's grid (25 g); the axis holds still during the drag and rescales once
@@ -46,6 +57,8 @@
                        quartiles unchanged, whiskers 2700 and 6300 g, 1 value beyond
     "63 000 for 6300"  342, 4368 g (4367.54), 4050 g, 3277 g, band 1090–7645 g; axis 0 to
                        70 000 g; whiskers 2700 and 6050 g, 1 value beyond
+    with hold-axis     the axis 2500 to 6500 g in all three states; −999 g an arrow at the
+                       left edge, 63 000 g one at the right edge; the numbers as above
 -->
 <script setup>
 import { computed } from 'vue'
@@ -72,6 +85,8 @@ const props = defineProps({
   syncId: { type: String, default: '' },
   mode: { type: String, default: 'mean' },
   modeButtons: { type: Boolean, default: true },
+  holdAxis: { type: Boolean, default: false },
+  keepBox: { type: Boolean, default: false },
 })
 
 const data = useData(() => props.src)
@@ -132,7 +147,7 @@ const home = computed(() => {
 const outside = computed(() => values.value.map((v, i) => ({ v, i })).filter((d) => d.v < home.value[0] || d.v > home.value[1]))
 const range = computed(() => {
   if (state.hold) return state.hold
-  if (state.zoom || !outside.value.length) return home.value
+  if (props.holdAxis || state.zoom || !outside.value.length) return home.value
   const lo = Math.min(home.value[0], ...values.value)
   const hi = Math.max(home.value[1], ...values.value)
   const st = niceStep(hi - lo, 8)
@@ -182,18 +197,43 @@ const bricks = computed(() => {
   }
   return out
 })
-const stackTop = (v) => {
-  const n = values.value.filter((u) => u === v).length
-  return beam.value - n * (BRICK.h + BRICK.gap)
-}
+const stacks = computed(() => {
+  const count = new Map()
+  for (const v of values.value) count.set(v, (count.get(v) || 0) + 1)
+  return count
+})
+// the tallest stack of the data as it came: the box stands clear of it, and does not move when a value is planted
+const tallest = computed(() => {
+  const count = new Map()
+  let most = 0
+  for (const v of base.value) { count.set(v, (count.get(v) || 0) + 1); most = Math.max(most, count.get(v)) }
+  return most
+})
+const stackTop = (v) => beam.value - (stacks.value.get(v) || 0) * (BRICK.h + BRICK.gap)
+// A value's number: over every stack its text covers; a leader joins it to its own stack when that lifts it.
+// In the mode "quartiles and whiskers" the heaviest value has none (the whisker's number is the same one).
+const CHAR = 7.2                                         // px a character of a number takes, about
 const labels = computed(() => {
   const a = ax.value
   if (!a.ready) return []
-  return marked.value.filter((m) => inFrame(m.v)).map((m) => {
+  return marked.value.filter((m) => inFrame(m.v) && (m.wrong || state.mode !== 'quart')).map((m) => {
     const x = a.x(m.v)
+    const text = withUnit(m.v)
+    const w = text.length * CHAR + 6
     const right = x > a.box.r - 70
     const left = x < a.box.l + 70
-    return { key: m.i, x: x + (right ? -4 : left ? 4 : 0), y: stackTop(m.v) - 7, anchor: right ? 'end' : left ? 'start' : 'middle', text: withUnit(m.v), wrong: m.wrong }
+    const tx = x + (right ? -4 : left ? 4 : 0)
+    const [x0, x1] = right ? [tx - w, tx] : left ? [tx, tx + w] : [tx - w / 2, tx + w / 2]
+    const own = stackTop(m.v)
+    let top = own
+    for (const v of stacks.value.keys()) {
+      const p = a.x(v)
+      if (p > x0 - 3 && p < x1 + 3) top = Math.min(top, stackTop(v))
+    }
+    return {
+      key: m.i, x: tx, y: top - 7, anchor: right ? 'end' : left ? 'start' : 'middle', text, wrong: m.wrong,
+      leader: own - top > 6 ? { x, y1: own - 2, y2: right || left ? top - 12 : top - 3 } : null,
+    }
   })
 })
 // a value outside the frame: a marker at the frame's edge, at the height of the first brick
@@ -229,7 +269,8 @@ const marks = computed(() => {
   const xm = a.x(t.mean)
   const xmed = a.x(t.median)
   const top = beam.value - 124
-  const by = beam.value - 158
+  // the box (26 px high): 28 px over the data's tallest stack, and with keepBox over the band's words too; the same place in both modes
+  const by = beam.value - Math.max(158, tallest.value * (BRICK.h + BRICK.gap) + 54, props.keepBox ? 180 : 0)
   const b = t.box
   const far = (p, q) => Math.abs(a.x(p) - a.x(q)) > 46
   return {
@@ -273,7 +314,7 @@ function plant(id) {
   }
 }
 const modes = [{ id: 'mean', label: 'mean and *s*' }, { id: 'quart', label: 'quartiles and whiskers' }]
-const zoomButtons = computed(() => (outside.value.length ? [{ id: 'zoom', label: 'zoom to the birds' }] : []))
+const zoomButtons = computed(() => (outside.value.length && !props.holdAxis ? [{ id: 'zoom', label: 'zoom to the birds' }] : []))
 
 // ---- dragging -----------------------------------------------------------------------------------------
 let grabbed = null
@@ -324,7 +365,7 @@ const plotLabel = computed(() => {
         <template v-if="ax.ready && marks">
           <g :clip-path="`url(#${id})`">
             <rect v-if="state.mode === 'mean'" class="mmd-band" :x="marks.band.x" :y="marks.band.y" :width="Math.max(0, marks.band.w)" :height="marks.band.h" />
-            <g v-else>
+            <g v-if="state.mode === 'quart' || keepBox" :class="{ 'mmd-dimmed': state.mode !== 'quart' }">
               <line class="mmd-whisker" :x1="marks.box.lo" :x2="marks.box.x" :y1="marks.box.mid" :y2="marks.box.mid" />
               <line class="mmd-whisker" :x1="marks.box.x + marks.box.w" :x2="marks.box.hi" :y1="marks.box.mid" :y2="marks.box.mid" />
               <line class="mmd-whisker" :x1="marks.box.lo" :x2="marks.box.lo" :y1="marks.box.mid - 7" :y2="marks.box.mid + 7" />
@@ -346,7 +387,10 @@ const plotLabel = computed(() => {
             <text v-for="(t, k) in marks.box.texts" :key="'q' + k" class="dm-text dm-halo" :x="t.x" :y="marks.box.y - 8" text-anchor="middle">{{ t.text }}</text>
           </template>
           <text class="mmd-median-text dm-halo" :x="marks.median.label.x" :y="marks.median.label.y" :text-anchor="marks.median.label.anchor">median {{ withUnit(stats.median) }}</text>
-          <text v-for="l in labels" :key="'l' + l.key" class="dm-halo" :class="l.wrong ? 'dm-text-warn' : 'dm-text-dim'" :x="l.x" :y="l.y" :text-anchor="l.anchor">{{ l.text }}</text>
+          <template v-for="l in labels" :key="'l' + l.key">
+            <line v-if="l.leader" class="mmd-leader" :class="{ 'mmd-leader-wrong': l.wrong }" :x1="l.leader.x" :x2="l.leader.x" :y1="l.leader.y1" :y2="l.leader.y2" />
+            <text class="dm-halo" :class="l.wrong ? 'dm-text-warn' : 'dm-text-dim'" :x="l.x" :y="l.y" :text-anchor="l.anchor">{{ l.text }}</text>
+          </template>
           <g v-for="e in edges" :key="'e' + e.i" class="dm-grab">
             <path class="mmd-edge" :d="e.arrow" />
             <text class="dm-text-warn dm-halo" :x="e.tx" :y="e.y + 5" :text-anchor="e.left ? 'start' : 'end'">{{ e.text }}</text>
@@ -381,4 +425,7 @@ const plotLabel = computed(() => {
 .mmd-box { fill: color-mix(in srgb, var(--demo-c1) 16%, transparent); stroke: var(--demo-c1); stroke-width: 1.5; }
 .mmd-whisker { stroke: var(--demo-c1); stroke-width: 1.5; }
 .mmd-edge { fill: var(--warn); stroke: none; }
+.mmd-dimmed { opacity: 0.4; }
+.mmd-leader { stroke: var(--dim); stroke-width: 1; }
+.mmd-leader.mmd-leader-wrong { stroke: var(--warn); }
 </style>
