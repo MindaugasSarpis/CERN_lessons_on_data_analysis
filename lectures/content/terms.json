@@ -419,7 +419,7 @@
   {
    "term": "name",
    "meaning": "A word that refers to a value: total = 0 puts the name total on 0.",
-   "week": 4,
+   "week": 1,
    "other_names": [
     "variable"
    ]
@@ -1540,7 +1540,7 @@
   {
    "term": "language model",
    "meaning": "Text in, a share for each possible next word out.",
-   "week": 14
+   "week": 1
   },
   {
    "term": "token",
