@@ -242,7 +242,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | Term | Meaning | First on |
 | --- | --- | --- |
 | label | The answer a row is known to have: signal or background. | [Lecture 14, slide 6](lectures/lecture_14.md) |
-| latency | The time from asking for a byte to having it: 1 ns from a cache, 100 ns from memory, 10 ms from a disk. | [Lecture 2, slide 52](lectures/lecture_2.md) |
+| latency | The time from asking for a byte to having it: 3 ns from a cache, 100 ns from memory, 10 ms from a disk. | [Lecture 2, slide 52](lectures/lecture_2.md) |
 | leakage | An input that exists only because the label is known. | [Lecture 14, slide 30](lectures/lecture_14.md) |
 | least squares | Choosing the parameters with the smallest sum of squared misses, S. | [Lecture 9, slide 34](lectures/lecture_9.md); also Lecture 9 (2026), slide 42 |
 | legend | The list of each colour or shape with a sample of it. | [Lecture 6, slide 18](lectures/lecture_6.md) |
