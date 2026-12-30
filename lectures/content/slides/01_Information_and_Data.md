@@ -64,25 +64,25 @@ class: fill
 
 <div class="card card-primary pad-compact">
 
-## **NUM1**
+## **26.7 km**
 
-TEXT1
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **NUM2**
-
-TEXT2
+LHC ring, 100 m down
 
 </div>
 
 <div class="card card-primary pad-compact">
 
-## **NUM3**
+## **12 639**
 
-TEXT3
+users in 2025
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **1 EB**
+
+of LHC data stored by 2025
 
 </div>
 
@@ -90,10 +90,11 @@ TEXT3
 
 </div>
 
-<div class="note-text">PHOTOCREDIT</div>
+<div class="note-text">Photo: M. Brice/CERN, CC BY-SA 4.0. EB: 10<sup>18</sup> bytes.</div>
 
 <!--
-**Say:** NOTE
+**Say:** CERN, founded in 1954, now 25 member states; Lithuania an associate member since January 2018. The yellow ring is the LHC, 26 659 m around. Users are scientists of other institutes who work with CERN, 34 of them Lithuanian. In December 2025 the stored LHC data passed one exabyte, on about 60 000 tapes.
+**If asked:** sources: home.cern (the LHC's facts and figures; "CERN hits one exabyte of stored experimental data", 17 December 2025); CERN Personnel Statistics 2025, table 1c (12 639 users on 31 December 2025).
 (~2 min)
 -->
 
@@ -159,40 +160,41 @@ hideInToc: true
 
 <div class="card card-primary pad-compact">
 
-## 🔧 **AIM1**
+## 🔧 **Tool-agnosticism**
 
-TXT1
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## ♻️ **AIM2**
-
-TXT2
+ROOT files read in Python by Uproot
 
 </div>
 
 <div class="card card-primary pad-compact">
 
-## ⚙️ **AIM3**
+## ♻️ **Reproducibility**
 
-TXT3
+5 PB of open data, opendata.cern.ch
 
 </div>
 
 <div class="card card-primary pad-compact">
 
-## 📁 **AIM4**
+## ⚙️ **Automation**
 
-TXT4
+2 million Grid tasks a day
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## 📁 **Data and files**
+
+7 billion files in EOS
 
 </div>
 
 </div>
 
 <!--
-**Say:** NOTEAIMS
+**Say:** the course is graded on these four aims. ROOT is CERN's own file format and program; Uproot reads its files without it, so an analysis is not tied to one tool. The open data portal keeps the files with their records, record 328 among them. The Worldwide LHC Computing Grid starts and checks its jobs without a person typing them. EOS, CERN's disk store, held more than seven billion files in June 2022.
+**If asked:** sources: github.com/scikit-hep/uproot5 ("Uproot does not depend on C++ ROOT"); opendata.cern.ch ("more than five petabytes"); home.cern/science/computing/grid (1.4 million cores, 170 sites in 42 countries, over 2 million tasks a day); home.cern/science/computing/storage.
 (~2 min)
 -->
 
@@ -211,12 +213,38 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Same Questions, Asked of One Weather **File**
+# Three Questions for Every File, Asked of One Weather **File**
 
-QUESTIONS
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **What are its bytes?**
+
+6 119 696 of them, as text
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **What is missing?**
+
+5 days of July 2025
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Is my copy the file?**
+
+no checksum given
+
+</div>
+
+</div>
 
 <!--
-**Say:** a 6 MB weather file asks the same questions as CERN's exabyte, at a size a room can check by hand. The rest of today is that file.
+**Say:** every file in that data centre is asked the same three things: what its bytes mean, what is missing from it, whether a copy is the file. A 6 MB weather file asks them at a size a room can check by hand. The rest of today is that file; record 328 of CERN's portal comes back at the end with a checksum.
 (~1 min)
 -->
 
@@ -239,7 +267,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Mean Daily Maximum in **July** 2025 Was 24.7 °C
+# The Mean Daily Maximum in **July** 2025
 
 <div class="card card-primary pad-balanced mt-lg">
 
@@ -371,7 +399,7 @@ hideInToc: true
 class: fill
 ---
 
-# A New Place When the Patterns Run **Out**
+# A New Binary Place After the Last **Pattern**
 
 <div class="grid-2 gap-md mt-sm">
 
@@ -1151,7 +1179,7 @@ hideInToc: true
 class: fill
 ---
 
-# A Language Model Continues a **Text**
+# An LLM Continues a **Text**
 
 <img class="fig fig-fill" src="/figures/viz_p01_next_piece.svg">
 
@@ -1187,15 +1215,15 @@ hideInToc: true
 hideInToc: true
 ---
 
-# What an LLM Is **Not**
+# What Three LLM **Runs** Did with This **File**
 
 <div class="card card-primary pad-compact mt-md">
 
-| It is not | Asked | What was seen |
+| Seen | Asked | Answer |
 |--|--|--|
-| a reader of a file it was not given | how much two published temperature records differ in 2024; no file given | numbers from memory, no code |
-| the same twice | “Plot the distribution of the daily maximum temperature”; this file, three runs | 42 439 maxima: none flagged<br>42 717, same model: `X` left out<br>42 661, smaller model: own rules |
-| its own check | the mean maximum of July 2025; this file | “none of the recorded values carries a quality flag”: true, but read from the wrong place |
+| no file given | how much two published temperature records differ in 2024; no file given | numbers from memory, no code |
+| three runs, three counts | “Plot the distribution of the daily maximum temperature”; this file, three runs | 42 439 maxima: none flagged<br>42 717, same model: `X` left out<br>42 661, smaller model: own rules |
+| a check read from the wrong place | the mean maximum of July 2025; this file | “none of the recorded values carries a quality flag”: true, but read from the wrong place |
 
 </div>
 
@@ -1205,7 +1233,6 @@ hideInToc: true
 **Say:** each row is what was seen on 21 or 22 December 2026, not a rule about every model. First: one session, no file given; it said itself that the numbers were from memory. With the two files given, three sessions read them.
 **Say:** second: one question, three new sessions, three rules for what to leave out. The first two are one model, and they already differ: every flagged value left out, or only the two marked `X`. The third is a smaller model; its rule: a maximum below the day's minimum, or outside −40 to 40 °C.
 **Say:** third: one run of three, the smaller model's. The sentence happens to be true, 0 of 26 are flagged, but it was read from the first place, which is empty for all 42 719 maxima, instead of the second. So it checked nothing.
-**Say:** a wrong answer comes in the same fluent style as a right one.
 (~2 min)
 -->
 
@@ -1313,7 +1340,7 @@ hideInToc: true
 | use them | seminars and project |
 | say where | `AI_USE.md`: predicted, verified, validated |
 | you answer for it | any number, any line |
-| the method | the script, never chat |
+| the method | the code, never chat |
 | keep out | personal data, grades, keys |
 
 </div>
@@ -1591,7 +1618,7 @@ class: fill
 hideInToc: true
 ---
 
-# July 2025: 24.7 °C from 26 Days, and How It Was **Made**
+# The Result for **July** 2025 and How It Was **Made**
 
 <div class="card card-primary pad-compact mt-sm">
 

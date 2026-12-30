@@ -54,6 +54,22 @@
    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
    "what": "NOAA GHCN-Daily station list"
   },
+  "nasa-pia14032": {
+   "bytes": 1549462,
+   "cache_file": "PIA14032.tif",
+   "fetched": "2026-12-17",
+   "sha256": "7841275bfabfa938fd84e29c03ae6ac4ec2601e9d88292c56f508c94ceb48994",
+   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia14/pia14032/PIA14032.tif",
+   "what": "NASA Photojournal PIA14032, 'First TV Image of Mars': an enhanced-contrast scan of Mariner 4's first picture (credit NASA/JPL-Caltech/Dan Goods)"
+  },
+  "nasa-pia14033-key": {
+   "bytes": 242972,
+   "cache_file": "PIA14033_fig1.jpg",
+   "fetched": "2026-12-17",
+   "sha256": "35840d996d77c0bdd9ec6b96dc3e0df7011b50e82f164cd5768c6051e1059be8",
+   "url": "https://science.nasa.gov/wp-content/uploads/2023/09/PIA14033_fig1.jpg",
+   "what": "NASA Photojournal PIA14033, figure 1: the colour key of the hand-coloured first picture, 15 July 1965 (credit NASA/JPL-Caltech/Dan Goods)"
+  },
   "ncei-C00861": {
    "bytes": null,
    "cache_file": "pages/ncei_C00861.xml",
@@ -796,11 +812,33 @@
    "unit": "bits",
    "value": 240000
   },
+  "mariner4.grid25_range": {
+   "from": "nasa-pia14032",
+   "how": "least and greatest of the 625 numbers, 0-63 dark high",
+   "unit": "",
+   "value": [
+    14,
+    63
+   ]
+  },
   "mariner4.hours_per_picture": {
    "from": "nssdc-mariner4",
    "how": "240 000 ÷ 8⅓ ÷ 3600",
    "unit": "h",
    "value": 8.0
+  },
+  "mariner4.key_colours": {
+   "from": "nasa-pia14033-key",
+   "how": "darkest tenth of each swatch, dark to light",
+   "unit": "",
+   "value": [
+    "#9d5f4d",
+    "#cf6450",
+    "#eea163",
+    "#f8eed2",
+    "#f4dba3",
+    "#f9e45b"
+   ]
   },
   "mariner4.shades_from_bits": {
    "from": "computed",
@@ -2527,6 +2565,174 @@
    "unit": "GeV",
    "value": "126.0 ± 0.4 (stat) ± 0.4 (sys)"
   },
+  "cern.eos_files": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "EOS instances at CERN exceed seven billion files (as of June 2022)",
+   "source": "https://home.cern/science/computing/storage",
+   "unit": "files",
+   "value": 7000000000
+  },
+  "cern.exabyte_stored": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "CERN has collected and stored one exabyte of experimental data",
+   "source": "https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/",
+   "unit": "EB",
+   "value": 1
+  },
+  "cern.exabyte_tapes": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "the exabyte of LHC data that currently takes up 60 thousand tapes",
+   "source": "https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/",
+   "unit": "tapes",
+   "value": 60000
+  },
+  "cern.grid_size": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "WLCG combines about 1.4 million computer cores and 1.5 exabytes of storage from over 170 sites in 42 countries.",
+   "source": "https://home.cern/science/computing/grid",
+   "unit": "cores",
+   "value": 1400000
+  },
+  "cern.grid_tasks": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "It runs over 2 million tasks per day",
+   "source": "https://home.cern/science/computing/grid",
+   "unit": "tasks a day",
+   "value": 2000000
+  },
+  "cern.lhc.circumference": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "Circumference 26 659 m",
+   "source": "https://home.cern/science/accelerators/large-hadron-collider",
+   "unit": "m",
+   "value": 26659
+  },
+  "cern.lhc.depth": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "The accelerator sits in a tunnel 100 metres underground",
+   "source": "https://home.cern/science/accelerators/large-hadron-collider",
+   "unit": "m",
+   "value": 100
+  },
+  "cern.lhc.energy": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "accelerated up to the record energy of 6.8 TeV per beam",
+   "source": "https://home.cern/science/accelerators/accelerator-complex",
+   "unit": "TeV",
+   "value": 6.8
+  },
+  "cern.lhc_last_beam": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "On 27 June 2026, proton beams circulated through the LHC for the final time",
+   "source": "https://cerncourier.com/a/the-lhc-completes-its-third-run/",
+   "unit": "",
+   "value": "2026-06-27"
+  },
+  "cern.linac4": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "Linac4 is 86 metres long and located 12 metres below ground.",
+   "source": "https://home.cern/science/accelerators/linear-accelerator-4",
+   "unit": "MeV",
+   "value": 160
+  },
+  "cern.lithuania_associate": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "Today, the Republic of Lithuania became an Associate Member State of CERN.",
+   "source": "https://home.cern/news/news/cern/lithuania-becomes-associate-member-state-cern",
+   "unit": "",
+   "value": "2018-01-08"
+  },
+  "cern.member_states": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "CERN is governed and primarily funded by its 25 Member States.",
+   "source": "https://home.cern/about/who-we-are/our-governance/member-states",
+   "unit": "states",
+   "value": 25
+  },
+  "cern.opendata_pb": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "Explore more than five petabytes of open data from particle physics!",
+   "source": "https://opendata.cern.ch/",
+   "unit": "PB",
+   "value": 5
+  },
+  "cern.ps": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "With a circumference of 628 metres ... The accelerator operates at up to 26 GeV.",
+   "source": "https://home.cern/science/accelerators/proton-synchrotron",
+   "unit": "GeV",
+   "value": 26
+  },
+  "cern.psb": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "accelerated to 2 GeV for injection into the Proton Synchrotron (PS)",
+   "source": "https://home.cern/science/accelerators/proton-synchrotron-booster",
+   "unit": "GeV",
+   "value": 2
+  },
+  "cern.psb.size": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "four superimposed rings with a circumference of ~157m each",
+   "source": "https://be-dep-op-psb.web.cern.ch/?p=29",
+   "unit": "m",
+   "value": 157
+  },
+  "cern.source": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "the low-energy part of Linac4 consists of a 45 keV H- ion source",
+   "source": "https://accelconf.web.cern.ch/linac2018/papers/tupo127.pdf",
+   "unit": "keV",
+   "value": 45
+  },
+  "cern.sps": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "Measuring nearly 7 kilometres in circumference ... The SPS operates at up to 450 GeV.",
+   "source": "https://home.cern/science/accelerators/super-proton-synchrotron",
+   "unit": "GeV",
+   "value": 450
+  },
+  "cern.uproot": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "Uproot does not depend on C++ ROOT.",
+   "source": "https://github.com/scikit-hep/uproot5",
+   "unit": "",
+   "value": null
+  },
+  "cern.users_2025": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "CERN Personnel Statistics 2025, table 1c, total row: USER 8,808 3,831 12,639",
+   "source": "https://repository.cern/records/skf9w-7d525",
+   "unit": "users",
+   "value": 12639
+  },
+  "cern.users_2025_lt": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "CERN Personnel Statistics 2025, table 30a, row LT: 34",
+   "source": "https://repository.cern/records/skf9w-7d525",
+   "unit": "users",
+   "value": 34
+  },
   "cern328.licence": {
    "opened": "2026-12-21",
    "quote": "These open data are released under the Creative Commons Zero v1.0 Universal license.",
@@ -2779,6 +2985,14 @@
    "source": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
    "unit": "",
    "value": null
+  },
+  "video.atlas_overview": {
+   "checked": "by hand",
+   "opened": "2026-12-31",
+   "quote": "Looping video introduction to the ATLAS Experiment, featured on ATLAS public website.",
+   "source": "https://cds.cern.ch/record/2759181",
+   "unit": "",
+   "value": "ATLAS-VIDEO-2021-001-001"
   }
  },
  "script": "figures/src/data2027/p1_01_information_and_data.py",
