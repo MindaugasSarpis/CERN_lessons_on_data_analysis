@@ -1358,7 +1358,7 @@ hideInToc: true
 class: demo
 ---
 
-# One Byte of Record 328 Changed, and Its **Checksums**
+# The Checksums of One Line of Record **328**
 
 <div class="note-text">Line 2 of the file, EventId 100000. The record's <code>adler32:e4717bbe</code> covers all 65 630 848 bytes.</div>
 
