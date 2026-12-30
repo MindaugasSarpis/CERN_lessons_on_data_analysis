@@ -138,7 +138,7 @@ class: demo
 
 # One Station Found by **Scanning**
 
-<div class="note-text">Among the 22: Vilnius in 21 steps. In the whole file: 41 656. An id not there: 133 041. <code>break</code>: leave the loop.</div>
+<div class="note-text">Vilnius: 21 steps among the 22, 41 656 in the file; an absent id, 133 041. <code>break</code>: leave the loop.</div>
 
 <TraceLoop mode="find" src="p6_lh22" values="stations" field="id" name="ids" targets="LH000026502 LH000026730 LH000026731" class="fig-fill mt-sm" />
 
@@ -399,7 +399,7 @@ hideInToc: true
   266\,082 < 2^{19} = 524\,288 : \; \text{at most} \; 19
 " />
 
-<div v-click="5" class="note-text mt-sm">Twice the ids, 266 082: at most 19 steps. A scan: up to 266 082.</div>
+<div v-click="5" class="note-text mt-sm">A scan of 266 082 ids: up to 266 082 steps.</div>
 
 <!--
 **Say:** fewer than one id left means none left: the search has ended. So look for the first power of 2 above N; its k is the most steps.

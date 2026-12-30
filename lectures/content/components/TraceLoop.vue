@@ -23,8 +23,7 @@
              starts again
     mode     "mean" (default), "max" or "find"
     field    (max, find) the list holds objects: the key of the value read
-             ("elev", "id"); an object's `name` is written under its cell
-             and in the table
+             ("elev", "id"); an object's `name` is written in the table
     targets  (find) the ids the buttons look for, separated by spaces; a
              button is labelled with the station's name, or "not in the
              list" for an id the list does not hold. The first is chosen at
@@ -90,6 +89,10 @@
       166 (4), 168 (8, DUKSTAS) and no change after; prints 168 21
     find: PALANGA LH000026502 prints 1; VILNIUS LH000026730 21; an id not
       in the list, LH000026731, 22 (every cell read)
+  Under the list, max writes nothing more than the values; after the last
+  turn the printed line is followed by the cell and the name of the largest
+  ("cell 8: DUKSTAS"). find writes each id's last three characters in its
+  cell (the 22 LH ids differ only there); the names are in the table.
 -->
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -163,6 +166,8 @@ const start = computed(() => (isMax ? { largest: list.value[0], best: 0, steps: 
 const now = computed(() => (turn.value ? trace.value[turn.value - 1] : start.value))
 const done = computed(() => turn.value === T.value && N.value > 0)
 const num = (v) => fmt(v, { digits: Number.isInteger(v) ? 0 : 1 })
+// max: where the largest value stands, once the loop has ended
+const printedNote = computed(() => (isMax && done.value ? `cell ${now.value.best}: ${names.value[now.value.best] || ''}`.replace(/: $/, '') : ''))
 const printed = computed(() => {
   if (!done.value) return '–'
   if (isMax) return `${num(now.value.largest)} ${fmt(now.value.steps)}`
@@ -294,14 +299,14 @@ function reset() { stopPlay(); stopWalk(); state.$reset() }
 onBeforeUnmount(() => { stopPlay(); stopWalk() })
 
 // ---- the list and the table ----
-const val = (v) => (isMean ? fmt(v, { digits: 2 }) : isFind ? `…${String(v).slice(-5)}` : num(v))
+const val = (v) => (isMean ? fmt(v, { digits: 2 }) : isFind ? `…${String(v).slice(-3)}` : num(v))
 // the cell of this turn: mean and find read cell k − 1 on turn k, max cell k
 const curPos = computed(() => (isMax ? (turn.value ? turn.value : -1) : turn.value - 1))
 const cells = computed(() => list.value.map((value, pos) => {
   if (!isMean) {
     const past = isMax ? pos <= turn.value : pos < turn.value
     const best = isMax ? pos === now.value.best : done.value && pos === foundAt.value
-    return { pos, text: val(value), name: names.value[pos], current: pos === curPos.value, past, best, skipped: false, mark: false }
+    return { pos, text: val(value), name: '', current: pos === curPos.value, past, best, skipped: false, mark: false }
   }
   const t = trace.value[pos]
   const past = pos < turn.value
@@ -359,7 +364,7 @@ const instruction = isMax ? 'Step: say whether the next value is larger.' : isFi
           </div>
         </div>
         <CodeLines :blocks="blocks" />
-        <div class="tl-out"><span class="tl-out-label">printed</span><span class="tl-out-text" :class="{ 'tl-out-none': !done }">{{ printed }}</span></div>
+        <div class="tl-out"><span class="tl-out-label">printed</span><span class="tl-out-text" :class="{ 'tl-out-none': !done }">{{ printed }}</span><span v-if="printedNote" class="tl-out-label">{{ printedNote }}</span></div>
       </figure>
     </template>
     <template #controls>
@@ -407,7 +412,9 @@ const instruction = isMax ? 'Step: say whether the next value is larger.' : isFi
 /* the list in two rows of six, so that its numbers are as large as the code */
 .tl-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem 0.4rem; min-width: 0; }
 /* max, find: 22 cells in two rows of eleven, a name under each */
-.tl-wide .tl-list { grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 0.2rem 0.3rem; }
+.tl-wide .tl-list { grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 0.2rem 0.25rem; }
+.tl-wide .tl-plot { gap: 0.45rem; }
+.tl-wide :deep(.cl) { --slidev-code-line-height: 23px; }
 .tl-cell { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
 .tl-pos { text-align: center; font-size: 0.92em; line-height: 1.05rem; color: var(--dim); }
 .tl-val {
@@ -421,7 +428,7 @@ const instruction = isMax ? 'Step: say whether the next value is larger.' : isFi
   background: var(--panel);
 }
 .tl-wide .tl-val { font-size: var(--card-text); }
-.tl-name { text-align: center; font-size: 0.7em; line-height: 1rem; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.tl-name { text-align: center; font-size: 0.56em; line-height: 0.95rem; letter-spacing: -0.02em; color: var(--fg-2); white-space: nowrap; }
 .tl-past .tl-val { color: var(--fg-2); }
 .tl-skipped .tl-val { color: var(--dim); }
 .tl-mark .tl-val { color: var(--warn); }

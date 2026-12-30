@@ -18,7 +18,9 @@
     lastMerge  (merge) only the last merge: the two sorted halves, already
                sorted, over the run they merge into; the comparisons count
                from 0 at the first comparison of that merge, and the readout
-               gives the most a merge of N values needs, N − 1
+               gives the most a merge of N values needs, N − 1; no count at
+               the row's end (the readout has it); at 8 bars a heading
+               "elevation (m)" in place of the names
     syncId     a suffix for a second copy on one slide
 
   The picture is a function of (algorithm, size, comparisons made): the sort
@@ -331,7 +333,7 @@ const mergeRows = computed(() => {
   const last = props.lastMerge
   const withNames = n.value <= 8 && !last
   const values = n.value <= 8
-  const headRoom = withNames ? 36 : setLabel.value ? 20 : 0
+  const headRoom = withNames ? 36 : setLabel.value || last ? 20 : 0
   const first = last ? L - 1 : 0                              // the first row drawn
   const rh = (h - headRoom - 4) / (L + 1 - first)
   const slot = (w - 44) / n.value
@@ -361,7 +363,7 @@ const mergeRows = computed(() => {
     const run = 2 ** l
     const runs = []
     for (let at = 0; at < n.value; at += run) if (l > 0 && row[at] != null) runs.push({ key: `${l}-${at}`, x1: 4 + at * slot + slot * 0.1, x2: 4 + (at + run) * slot - slot * 0.1, y: yBase + 4 })
-    return { l, cells, runs, yBase, count: l > 0 && f.counts[l] > 0 && !(last && l < L) ? fmt(f.counts[l]) : '', xCount: w - 4 }
+    return { l, cells, runs, yBase, count: l > 0 && f.counts[l] > 0 && !last ? fmt(f.counts[l]) : '', xCount: w - 4 }
   }).filter(Boolean)
   const names = withNames ? items.value.map((x, id) => ({ id, name: x.name, x: 4 + id * slot + slot / 2, y: id % 2 ? 30 : 14 })) : []
   return { rows, names }
@@ -377,6 +379,7 @@ const label = computed(() => (ready.value && props.lastMerge && isMerge.value ? 
         <g v-if="box.w > 0">
           <text v-for="t in mergeRows.names" :key="t.id" class="ss-name" :x="t.x" :y="t.y" text-anchor="middle">{{ t.name }}</text>
           <text v-if="!mergeRows.names.length && setLabel" class="ss-set" x="4" y="13">{{ setLabel }}: elevation (m)</text>
+          <text v-else-if="lastMerge && !setLabel" class="ss-set" x="4" y="13">elevation (m)</text>
           <g v-for="row in mergeRows.rows" :key="row.l">
             <g v-for="c in row.cells" :key="c.key" class="ss-bar" :class="{ cmp: c.cmp, sorted: c.taken || (!c.gone && !c.cmp), gone: c.gone }">
               <rect :x="c.x" :y="c.y" :width="c.w" :height="c.h" />
