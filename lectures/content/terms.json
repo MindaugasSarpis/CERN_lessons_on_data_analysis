@@ -419,10 +419,12 @@
   {
    "term": "name",
    "meaning": "A word that refers to a value: total = 0 puts the name total on 0.",
-   "week": 1,
-   "other_names": [
-    "variable"
-   ]
+   "week": 4
+  },
+  {
+   "term": "variable",
+   "meaning": "What one column of a table records, such as a temperature, a date or a station.",
+   "week": 1
   },
   {
    "term": "type",

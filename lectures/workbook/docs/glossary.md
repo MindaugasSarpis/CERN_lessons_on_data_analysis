@@ -493,7 +493,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | --- | --- | --- |
 | validation | A check of a specification against the question: the rows, the definition and what the result is compared with suit this use. | [Lecture 1, slide 44](lectures/lecture_1.md) |
 | value | One piece of data in a program: `315.71`, `"Vilnius"`, `True`. | [Lecture 4, slide 12](lectures/lecture_4.md) |
-| variable | What one field of every row records, with its name and its unit. | [Lecture 1, slide 37](lectures/lecture_1.md); also Lecture 5 (2026), slide 7 |
+| variable | What one column of a table records, such as a temperature, a date or a station. | [Lecture 1, slide 37](lectures/lecture_1.md); also Lecture 5 (2026), slide 7 |
 | variance | The squared deviations added and divided by N − 1. | [Lecture 7, slide 21](lectures/lecture_7.md); also Lecture 8 (2026), slide 19 |
 | vector | A picture stored as shapes (`.svg`, `.pdf`), sharp at any size; a raster (`.png`) stores pixels. | Lecture 7 (2026), slide 88 |
 | verification | A check of a result against its specification: the steps were done as written. | [Lecture 1, slide 44](lectures/lecture_1.md) |
