@@ -239,12 +239,12 @@ class: fill
 
 # The Shell Starts Each Program as a **Process**
 
-<div class="note-text">A line of text ends in one byte, <code>0a</code> (the number 10). <code>wc -l</code> counts those bytes: 1 891 714.</div>
+<div class="note-text">Two processes: the shell waits while <code>wc</code> reads the file, then gets its output and the number it ends with.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p03_process.svg">
 
 <!--
-**Say:** a program on the disk is a file; running, it is a process with its own memory. The shell is one, and each command is one more, alive for as long as it runs.
+**Say:** a program on the disk is a file; running, it is a process with its own memory. The shell is one, and each command is one more, alive for as long as it runs. A line of text ends in one byte, `0a` (the number 10); `wc -l` counts those bytes: 1 891 714.
 **If asked:** `ps` lists them.
 (~2 min)
 -->
@@ -1306,22 +1306,20 @@ hideInToc: true
 # The Check: Rows, Lines Read, the **Clock**
 
 <MachineCheck part="check"
-  verify="663 rows in the tally; the counts add up to 1 891 715 lines; grep -c gives 14 926 again"
-  validate="which hour: one hour of the month, on the clock as written, or the hour of the day">
+  verify="663 rows; the counts add up to 1 891 715; grep -c gives 14 926"
+  validate="which hour was asked, and on which clock">
 
-| Check | By hand | The machine's line |
+| Check | By hand | The machine's line, in 5 sessions |
 |--|--|--|
-| Rows of the tally | 663: 662 hours and the cut last line | 663: 662 hours and one empty key |
-| Counts added | 1 891 715 lines read | 1 891 715 |
-| A second count | `grep -c`: 14 926 | 14 926 |
-| The clock | as written, `-0400` | as written; `-0400` named in 4 of 5 answers |
+| Rows | 663 | 663 |
+| Counts added | 1 891 715 | 1 891 715 |
+| `grep -c` | 14 926 | 14 926 |
+| The clock | `-0400`, as written | as written; `-0400` named in 4 of 5 |
 
 </MachineCheck>
 
-<div class="note-text mt-sm">All five also named another reading, the hour of the day; four gave its count, 122 479 at 14:00.</div>
-
 <!--
-**Say:** two of the five answers said every line has a time; `tail -n 1` shows one that has none. The prompt did not say which hour was meant, on which clock, or what to do with a line that is no line. All five answered one hour of the month and named the other reading; the cut last line `alyssa.p` was named in two of five answers. `awk` finds no field 4 in the cut last line and prints an empty key, `cut` passes the cut last line on: one row in both. At CERN every selection is written in the analysis note: which lines were read, which were left out.
+**Say:** the five answers are the five new sessions of the machine-check slide; all five also named another reading, the hour of the day, and four gave its count, 122 479 at 14:00. In the tally, 663 rows are 662 hours and the cut last line (the machine's line: one empty key). Two of the five answers said every line has a time; `tail -n 1` shows one that has none. The prompt did not say which hour was meant, on which clock, or what to do with a line that is no line. All five answered one hour of the month and named the other reading; the cut last line `alyssa.p` was named in two of five answers. `awk` finds no field 4 in the cut last line and prints an empty key, `cut` passes the cut last line on: one row in both. At CERN every selection is written in the analysis note: which lines were read, which were left out.
 **Ask:** which question did the line answer, the hour of the day or one hour of the month?
 (~3 min)
 -->
@@ -1375,7 +1373,7 @@ $ awk '$NF == "-"' data/raw/jul95.log | wc -l
 hideInToc: true
 ---
 
-# The Share of Requests with an Unknown **Size**
+# The Share of Requests with No **Size**
 
 <div class="grid-2 gap-sm mt-sm" style="grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr)">
 
@@ -1401,6 +1399,7 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
 </div>
 
 <FormulaSteps class="mt-sm" steps="
+  1\,871\,989 - 1 = 1\,871\,988 \; \text{with a size}
   19\,726 + 1\,871\,988
   = 1\,891\,714
 " />
@@ -1409,10 +1408,10 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
 
 </div>
 
-<div class="note-text mt-sm"><code>!=</code>: is not equal to. The requests kept and the requests dropped add up to all of them.</div>
+<div class="note-text mt-sm">2/11: the 12 log lines of the demo hold 11 requests, 2 with no size; below it, the whole file. <code>!=</code>: is not equal to.</div>
 
 <!--
-**Say:** share = part ÷ whole, written with the bar; 2 of 11 is the twelve lines of the demo. Kept and dropped together are the requests, and the cut last line is in neither.
+**Say:** share = part ÷ whole, written with the bar; 2 of 11: the twelve lines of the demo hold 11 requests, 2 of them with no size. `awk` prints 1 871 989 lines: its last field is not `-` on the cut last line either, so 1 871 988 requests have a size. With a size and with no size together are the requests; the cut last line is in neither.
 (~1.5 min)
 -->
 
