@@ -1194,7 +1194,7 @@ hideInToc: true
 
 <FormulaSteps steps="
   \text{one job,} \; f = 0.95 \text{:} \; \frac{1}{0.05 + 0.95 \div 1\,400\,000} = 20.0
-  \text{the two terms equal:} \; 1 − f = f \div \text{cores} \approx \frac{1}{1\,400\,000} = 0.000\,000\,7
+  \text{the two terms equal if} \; 1 − f = f \div \text{cores} \approx \frac{1}{1\,400\,000} = 0.000\,000\,7
   \text{then speed-up} = \frac{1}{2 \div 1\,400\,000} = 700\,000
   \text{jobs:} \; \frac{2\,000\,000 \; \text{a day}}{86\,400 \; \text{s}} = 23 \; \text{finished a second}
 " />
@@ -1299,11 +1299,14 @@ hideInToc: true
 | 10 000 | 0.55% | 1.29% | 73.1% | 19 | 8.0% |
 
 </div>
+
+<div class="note-text mt-md">In bold: the cut of the opening slide.</div>
+
 ---
 hideInToc: true
 ---
 
-# The Mean of Two Parts' Means Against the Mean of All **PT**
+# Means of Two Parts Against the Mean of All **PT**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
