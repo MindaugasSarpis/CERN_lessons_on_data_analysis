@@ -39,15 +39,17 @@ graphics card as many small multiply-adds).
    cut and the cheapest cut for a cost of a miss (demo).
 3. **One neuron** (slides 12–32): the score u; where it is zero, a line;
    the boundary for any w₁, w₂ and b (demo); the share of signal per
-   10 GeV; e to a power; the sigmoid; ln; the loss −ln p; the slope of the
-   loss; the update; the mean step over eight rows; training pass by pass;
+   10 GeV; e to a power; the sigmoid, and the sigmoid against the shares
+   (demo); ln; the loss −ln p; the slope of the loss; the update; the mean
+   step over eight rows; training pass by pass (demo);
    the mean loss beside the rows right, by hand and trained; one neuron on
    30 columns; the machine check; what the column `Weight` holds; the kept
-   rows as recorded collisions (CERN Open Data); the scores with and
-   without `Weight` (demo).
+   rows as recorded collisions (CERN Open Data); rows right and
+   N<sub>sig</sub> ÷ √N<sub>bkg</sub> at each cut (demo); the scores with
+   and without `Weight` (demo).
 4. **A language model** (slides 33–47): the Faraday text; ids of words and
    of their pieces; which word follows which; the words that follow a
-   chosen word (demo); the room continues the question (with the room); one
+   chosen word (demo); the room continues an answer, one word each (with the room); one
    word of context is not enough; softmax as the sigmoid for many classes,
    and the loss of a word; one downhill step on four scores; two numbers for
    every word (demo); what each earlier word says; attention by hand, and in
@@ -55,7 +57,7 @@ graphics card as many small multiply-adds).
 5. **A chat assistant** (slides 48–57): the temperature T, by hand, then
    the shares at five temperatures (demo); a question continued by its
    answer; a sentence built from pairs of the text; the parts of one reply;
-   what the model does, and the check; the course's recorded checks, by
+   five things a language model does, each with its check; the course's recorded checks, by
    kind; the answer (56) and the Recap (57).
 
 Then **For the Curious** (58–74), **Check Yourself** (75–83), Glossary and
@@ -235,6 +237,16 @@ divided by the positive power, so e<sup>−u</sup> is never negative and
 1 + e<sup>−u</sup> never below 1. The function is written as a word
 because σ is the width of a Gaussian.
 
+The demo after the Quick Check (slide @@20@@) draws the shares of the 15 bins
+from 0 to 150 GeV with their ±, and over them either the cut as a step or
+ŷ = sigmoid(w₁ x₁ + b) with w₂ = 0. With the cut's numbers, w₁ = −0.03 and
+b = 0.9, ŷ is 0.5 where u = 0, at x₁ = 0.9 ÷ 0.03 = 30 GeV, and row 100000
+gets 0.343 where the step said 0. One neuron on x₁ alone, trained, has
+w₁ = −0.0276 and b = 0.559: ŷ = 0.5 at 20.3 GeV, 0.296 for row 100000,
+mean loss 0.5696 against 0.5759 for the cut. Above 90 GeV the shares rise
+again, from 0.09 to 0.20 at 140 to 150 GeV; a sigmoid of one column only
+falls or only rises, so it cannot follow them.
+
 ln p is the power of e that gives p: e<sup>−0.693</sup> = 0.5, so ln 0.5 =
 −0.693. The ln of a product is the sum of the ln's; each factor of 10 lost
 in p adds −2.30. The loss of a row is −ln p, where p is the probability
@@ -297,6 +309,15 @@ the same after 1000. The trained numbers on the rescaled columns are
 0.451 ÷ 22.412 = 0.0201, b = −0.800 + 0.907 × 49.240 ÷ 35.345 − 0.451 ×
 38.707 ÷ 22.412 = −0.316. The test rows are never used for a step: they
 measure the neuron afterwards.
+
+The demo of slide @@27@@ runs both trainings, rescaled from all three numbers
+0 with η = 0.5 and in GeV from the cut with η = 0.0001, and shows at each
+recorded pass the line, the mean loss against the pass and the rows right.
+In GeV the mean loss is 0.5722 after 100 passes and 0.5701 after 20 000;
+rescaled it is 0.5527 after 100. The rows right do not follow the loss:
+164 333 at the start (every row background), 179 629 after one pass,
+178 924 at the end (178 914 with the weights rounded as the slides print
+them).
 
 The trained neuron beside the one set by hand (slide 27), counted with the
 rounded numbers:
@@ -800,7 +821,7 @@ model's, and may come from the model. Three picked a cut on the test rows and re
 challenge's score (AMS) from it. The table is in For the Curious (slide 74)
 and above.
 
-What the model does, and the check (slide 54). It gives shares to words and
+Five things a language model does, each with its check (slide 54). It gives shares to words and
 no number for "true": open the source of a statement. It draws every token:
 ask more than once. It reads only its context: count the rows yourself. It
 writes digits as tokens, unless a tool computes: find the printed line. It
@@ -940,7 +961,7 @@ signal by both rules that read it.
     answers differ, slides 29, 30, 53, 54, 55 and 74 and the table above
     change together. Open the address of slide 31.
 
-    **The room, slide 38** ("The Room Continues the Question"): no props.
+    **The room, slide 38** ("The Room Continues an Answer, One Word Each"): no props.
     Rows of seats take turns; before each click one row agrees on the next
     word of the answer and says it aloud; the click shows the text's word
     and the counted model's. Two scores on the board: the room's places
