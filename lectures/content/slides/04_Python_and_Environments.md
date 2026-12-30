@@ -1189,10 +1189,10 @@ class: demo
 
 # Where `import` Looks: Three **Places**
 
-<SearchOrder src="p4_search" place="place" class="fig-fill mt-sm" />
+<SearchOrder src="p4_search" place="place" labels="analysis:new environment,installed:after the install" class="fig-fill mt-sm" />
 
 <!--
-**Do:** `import co2` (place 1 lit, `co2.py`), `import math` (place 1 passed, place 2 lit), `import numpy` (all three passed, `ModuleNotFoundError` in the box); then the switch "analysis + install": the same import runs again, place 3 lit, `numpy`.
+**Do:** `import co2` (place 1 lit, `co2.py`), `import math` (place 1 passed, place 2 lit), `import numpy` (all three passed, `ModuleNotFoundError` in the box); then the switch "after the install": the same import runs again, place 3 lit, `numpy`.
 **Say:** searched in order: the script's own folder (`co2.py`), the standard library that comes with Python (`math`, `csv`), the installed packages. A name found in none ends the program with `ModuleNotFoundError`. In a new environment the third place holds one package, pip.
 (~2.5 min)
 -->

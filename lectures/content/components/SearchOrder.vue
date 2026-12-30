@@ -19,6 +19,8 @@
              last of the file's `imports`)
     place    the word for one place of `import` in the result line and the
              readout: "found in shelf 2" (default "shelf")
+    labels   names shown for the environments instead of the file's labels,
+             "id:name" pairs (e.g. "analysis:new environment"); default none
     syncId   a suffix for a second copy on one slide
 
   A press sends a marker with the name along the row, a place every 0.36 s
@@ -72,6 +74,7 @@ const props = defineProps({
   envs: { type: String, default: '' },
   name: { type: String, default: '' },
   place: { type: String, default: 'shelf' },
+  labels: { type: String, default: '' },
   syncId: { type: String, default: '' },
 })
 
@@ -85,6 +88,8 @@ const envIds = computed(() => asked.filter((id) => data.value?.envs?.[id]))
 // last: the button pressed last (a module's name; in mode "python" also 'python'); n counts the presses
 const state = useDemoSync(`SearchOrder${props.syncId}`, { env: asked[0] ?? '', last: null, n: 0 })
 const envId = computed(() => (envIds.value.includes(state.env) ? state.env : envIds.value[0]))
+const relabel = Object.fromEntries(props.labels.split(',').map((p) => p.split(':').map((x) => x.trim())).filter((p) => p.length === 2 && p[0]))
+const envLabel = (id) => relabel[id] ?? data.value?.envs?.[id]?.label ?? ''
 const env = computed(() => data.value?.envs?.[envId.value] ?? null)
 
 // ---- the places ----
@@ -198,7 +203,7 @@ const GAP = 10
 const maxChips = computed(() => Math.max(1, ...shelves.value.filter((s) => s.own).map((s) => s.shown.length + (s.more ? 1 : 0)), ...envIds.value.map((id) => data.value.envs[id].packages.length)))
 const footOf = (s) => {
   if (s.own) return s.count ? [`${fmt(s.count)} module names`] : []
-  return env.value ? [env.value.label, `${fmt(env.value.count)} conda packages`] : []
+  return env.value ? [envLabel(envId.value), `${fmt(env.value.count)} conda packages`] : []
 }
 
 // a shelf of `import`, tall: its name, its folder, a chip a name, the count at the foot
@@ -326,12 +331,12 @@ const geo = computed(() => {
 const runButtons = computed(() => (py
   ? [{ id: program.value, label: program.value }, { id: modName.value, label: `import ${modName.value}` }]
   : (data.value?.imports ?? []).map((name) => ({ id: name, label: `import ${name}` }))))
-const envButtons = computed(() => envIds.value.map((id) => ({ id, label: data.value.envs[id].label })))
+const envButtons = computed(() => envIds.value.map((id) => ({ id, label: envLabel(id) })))
 const envRow = computed(() => {
   const e = env.value
   if (!e) return []
   const count = `${fmt(e.count)} conda packages`
-  return [{ label: 'environment', value: e.label, note: e.command ? `after ${e.command}: ${count}` : count }]
+  return [{ label: 'environment', value: envLabel(envId.value), note: e.command ? `after ${e.command}: ${count}` : count }]
 })
 const importRow = (label) => {
   const name = imported.value
@@ -353,7 +358,7 @@ const readout = computed(() => {
 })
 const label = computed(() => {
   if (!ready.value) return ''
-  const places = `${shelves.value.length} places searched in order for a module, environment ${env.value?.label}`
+  const places = `${shelves.value.length} places searched in order for a module, environment ${envLabel(envId.value)}`
   if (!imported.value) return py && state.last ? `${path.value?.python}; ${places}` : places
   const at = shelfOf(imported.value)
   return `${places}: import ${imported.value}, ${at < 0 ? data.value.error : `found in place ${at + 1}, ${shelves.value[at].name}`}`
