@@ -674,7 +674,7 @@ class: demo
 
 # The Mean Loss, Pass by **Pass**
 
-<div class="note-text">One pass: the mean step over the 250 000 training rows; the test rows take no part. Rescaled: minus the mean, ÷ the standard deviation.</div>
+<div class="note-text">One pass: the mean step over the 250 000 training rows. Rescaled, x₁ of row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068.</div>
 
 <PerceptronPlayground src="p14_points" mode="train" run="rescaled" :pass="0" row="100000" class="fig-fill mt-sm" />
 
@@ -682,7 +682,7 @@ class: demo
 **Ask:** which reaches the lower loss first: rescaled, from 0, with η = 0.5, or in GeV, from the cut, with η = 0.0001?
 **Do:** it opens on "rescaled", pass 0: no line, loss 0.693 = −ln 0.5 (every row ŷ = 0.5), 164 333 right. Play: 0.663 after 1 pass, 0.572 after 10, 0.5527 after 100 and at 3000: w₁ = −0.0257, w₂ = 0.0201, b = −0.316 per GeV. Press "in GeV": 0.5759 at the cut, 0.5701 after 20 000 passes.
 **Say:** rescaled: x₁ minus its mean, 49.240 GeV, divided by its standard deviation, 35.345 GeV (x₂: 38.707 and 22.412); row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068. Then one η suits all three numbers. Trained on the rescaled columns: −0.907, 0.451, −0.800; divided by the standard deviations, per GeV.
-**Say:** rows right: 179 629 after one pass, 178 924 at the end (178 914 with the weights rounded as printed): the loss falls and the count falls with it. The rows the steps use are the training set; the rows kept apart to measure the result are the test set.
+**Say:** rows right: 179 629 after one pass, 178 924 at the end (178 914 with the weights rounded as printed): the loss falls and the count falls with it. The rows the steps use are the training set; the rows kept apart to measure the result, in no step, are the test set.
 (~3 min)
 -->
 
