@@ -1,0 +1,34 @@
+{
+ "fetched": "2026-12-17",
+ "file_adler32": "e4717bbe",
+ "file_bytes": 65630848,
+ "file_sha256": "f370a6c17b2c8f552fb4620385cf8667f9943a5b1afb3f7c6ead84510d04a8dc",
+ "line2": {
+  "adler32": "1d042e11",
+  "bytes": 235,
+  "line_end_hex": "0A",
+  "line_number": 2,
+  "presets": [
+   {
+    "adler32": "1de32e12",
+    "bytes": 235,
+    "first_char": 8,
+    "from": "138.47",
+    "label": "138.47 → 138.48",
+    "last_char": 13,
+    "sha256": "c14e4c456e1e7c0a0977ea6097d40b4d50ea2cf7ee7786e3b661f32f88f66713",
+    "sha256_hex_digits_changed": 61,
+    "sum": 11793,
+    "sum_last_byte": 17,
+    "to": "138.48"
+   }
+  ],
+  "sha256": "db8238cb437850f0c0ef4b72b66ea2c17563ee06df68cfe6ef8649f30876d62a",
+  "sum": 11792,
+  "sum_last_byte": 16,
+  "text": "100000,138.47,51.655,97.827,27.98,0.91,124.711,2.666,3.064,41.928,197.76,1.582,1.396,0.2,32.638,1.017,0.381,51.626,2.273,-2.414,16.824,-0.277,258.733,2,67.435,2.15,0.444,46.062,1.24,-2.475,113.497,0.00081448039868,s,t,0.00265331133733"
+ },
+ "record": "https://opendata.cern.ch/record/328",
+ "rule": "the line end 0A is a cell and is in every checksum",
+ "source": "https://opendata.cern.ch/eos/opendata/atlas/higgs-challenge-2014/atlas-higgs-challenge-2014-v2.csv.gz"
+}

@@ -1,0 +1,102 @@
+{
+ "kinds": {
+  "stops": "all its energy, stopped",
+  "trace": "a little energy, passes",
+  "track": "a line of hits"
+ },
+ "layers": [
+  {
+   "id": "tracker",
+   "measures": "the path of a charged particle; its bend gives the momentum",
+   "name": "Tracker"
+  },
+  {
+   "id": "ecal",
+   "measures": "the energy of electrons and photons",
+   "name": "Electromagnetic calorimeter",
+   "short": "ECAL"
+  },
+  {
+   "id": "hcal",
+   "measures": "the energy of hadrons",
+   "name": "Hadron calorimeter",
+   "short": "HCAL"
+  },
+  {
+   "id": "magnet",
+   "measures": "nothing: it bends the paths of charged particles",
+   "name": "Solenoid magnet"
+  },
+  {
+   "id": "muon",
+   "measures": "the path of a muon, the one charged particle that gets this far",
+   "name": "Muon chambers"
+  }
+ ],
+ "order": "inside out, as CMS",
+ "particles": [
+  {
+   "charge": -1,
+   "id": "electron",
+   "name": "electron",
+   "records": {
+    "ecal": "stops",
+    "tracker": "track"
+   },
+   "symbol": "e⁻"
+  },
+  {
+   "charge": 0,
+   "id": "photon",
+   "name": "photon",
+   "records": {
+    "ecal": "stops"
+   },
+   "symbol": "γ"
+  },
+  {
+   "charge": -1,
+   "id": "muon",
+   "name": "muon",
+   "records": {
+    "ecal": "trace",
+    "hcal": "trace",
+    "muon": "track",
+    "tracker": "track"
+   },
+   "symbol": "μ⁻"
+  },
+  {
+   "charge": 1,
+   "example": "a pion, π⁺",
+   "id": "charged_hadron",
+   "name": "charged hadron",
+   "records": {
+    "ecal": "trace",
+    "hcal": "stops",
+    "tracker": "track"
+   },
+   "symbol": "π⁺"
+  },
+  {
+   "charge": 0,
+   "example": "a neutron, n",
+   "id": "neutral_hadron",
+   "name": "neutral hadron",
+   "records": {
+    "ecal": "trace",
+    "hcal": "stops"
+   },
+   "symbol": "n"
+  },
+  {
+   "charge": 0,
+   "id": "neutrino",
+   "name": "neutrino",
+   "records": {},
+   "seen_as": "missing momentum: what the other particles do not balance",
+   "symbol": "ν"
+  }
+ ],
+ "source": "https://cms.cern/detector/identifying-tracks"
+}

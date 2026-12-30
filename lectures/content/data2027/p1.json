@@ -382,6 +382,78 @@
     65536
    ]
   },
+  "cern.chain.lhc.beta": {
+   "from": "computed",
+   "how": "from 6.8 TeV kinetic, m = 938272088.16 eV",
+   "unit": "",
+   "value": 0.9999999904832221
+  },
+  "cern.chain.lhc.slower_by": {
+   "from": "computed",
+   "how": "(1 − β) × c",
+   "unit": "m/s",
+   "value": 2.8530582420069637
+  },
+  "cern.chain.linac4.beta": {
+   "from": "computed",
+   "how": "from 160 MeV kinetic, m = 939294071.70 eV",
+   "unit": "",
+   "value": 0.5195302651948716
+  },
+  "cern.chain.linac4.slower_by": {
+   "from": "computed",
+   "how": "(1 − β) × c",
+   "unit": "m/s",
+   "value": 144041202.79183763
+  },
+  "cern.chain.ps.beta": {
+   "from": "computed",
+   "how": "from 26 GeV kinetic, m = 938272088.16 eV",
+   "unit": "",
+   "value": 0.9993932358608418
+  },
+  "cern.chain.ps.slower_by": {
+   "from": "computed",
+   "how": "(1 − β) × c",
+   "unit": "m/s",
+   "value": 181903.3127044936
+  },
+  "cern.chain.psb.beta": {
+   "from": "computed",
+   "how": "from 2 GeV kinetic, m = 938272088.16 eV",
+   "unit": "",
+   "value": 0.9476443049283133
+  },
+  "cern.chain.psb.slower_by": {
+   "from": "computed",
+   "how": "(1 − β) × c",
+   "unit": "m/s",
+   "value": 15695842.515839431
+  },
+  "cern.chain.source.beta": {
+   "from": "computed",
+   "how": "from 45 keV kinetic, m = 939294071.70 eV",
+   "unit": "",
+   "value": 0.009788245643233816
+  },
+  "cern.chain.source.slower_by": {
+   "from": "computed",
+   "how": "(1 − β) × c",
+   "unit": "m/s",
+   "value": 296858015.77910715
+  },
+  "cern.chain.sps.beta": {
+   "from": "computed",
+   "how": "from 450 GeV kinetic, m = 938272088.16 eV",
+   "unit": "",
+   "value": 0.9999978353191468
+  },
+  "cern.chain.sps.slower_by": {
+   "from": "computed",
+   "how": "(1 − β) × c",
+   "unit": "m/s",
+   "value": 648.9549937822347
+  },
   "cern328.column_names": {
    "from": "atlas-higgs-328",
    "how": "header",
@@ -511,6 +583,33 @@
    "how": "the 'license' field of the source JSON (null: the portal shows its default)",
    "unit": "",
    "value": null
+  },
+  "cern328.line2": {
+   "from": "atlas-higgs-328",
+   "how": "line 2 of the .csv (EventId 100000) and its line end",
+   "unit": "",
+   "value": {
+    "adler32": "1d042e11",
+    "bytes": 235,
+    "sha256": "db8238cb437850f0c0ef4b72b66ea2c17563ee06df68cfe6ef8649f30876d62a",
+    "sum": 11792,
+    "sum_last_byte": 16,
+    "text": "100000,138.47,51.655,97.827,27.98,0.91,124.711,2.666,3.064,41.928,197.76,1.582,1.396,0.2,32.638,1.017,0.381,51.626,2.273,-2.414,16.824,-0.277,258.733,2,67.435,2.15,0.444,46.062,1.24,-2.475,113.497,0.00081448039868,s,t,0.00265331133733"
+   }
+  },
+  "cern328.line2_flip": {
+   "from": "atlas-higgs-328",
+   "how": "the same line, one byte changed",
+   "unit": "",
+   "value": {
+    "adler32": "1de32e12",
+    "bytes": 235,
+    "label": "138.47 → 138.48",
+    "sha256": "c14e4c456e1e7c0a0977ea6097d40b4d50ea2cf7ee7786e3b661f32f88f66713",
+    "sha256_hex_digits_changed": 61,
+    "sum": 11793,
+    "sum_last_byte": 17
+   }
   },
   "cern328.mass_mmc_minus999": {
    "from": "atlas-higgs-328",

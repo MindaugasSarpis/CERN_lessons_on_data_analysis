@@ -24,6 +24,203 @@ Richard P. Feynman, *Cargo Cult Science*, Caltech commencement address (1974)
 -->
 
 ---
+layout: section
+hideInToc: true
+---
+
+# CERN and Its **Data**
+
+A laboratory near Geneva: its accelerators, its detectors and the files they write.
+
+<!--
+**Say:** before the weather file, the place this course is named after: what it builds, what it measures, how much it stores.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="ATLAS-VIDEO-2021-001-001-1080p.mp4" credit="CERN / ATLAS" />
+
+<!--
+**Do:** let it run: the ATLAS detector, its cavern 100 m down, its control room (0:49).
+**Say:** ATLAS is one of four large experiments on the LHC. The next slides follow a proton from a bottle of hydrogen to a collision in such a detector.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# CERN in Three **Numbers**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/photo_p01_cern.jpg">
+
+<div class="stack-tight">
+
+<div class="card card-primary pad-compact">
+
+## **NUM1**
+
+TEXT1
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **NUM2**
+
+TEXT2
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **NUM3**
+
+TEXT3
+
+</div>
+
+</div>
+
+</div>
+
+<div class="note-text">PHOTOCREDIT</div>
+
+<!--
+**Say:** NOTE
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# A Proton's Way from a Hydrogen Bottle to the **LHC**
+
+<div class="note-text">Energy in eV: what one electron gains across 1 volt. c: the speed of light.</div>
+
+<AcceleratorChain src="p01_accelerators" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state: the bottle, 45 keV, 0.979 % of c. **Ask:** before each press, how close to c? Press "next" five times: Linac4 160 MeV, 52 %; PSB 2 GeV, 94.8 %; PS 26 GeV, 99.939 %; SPS 450 GeV, 99.99978 %; LHC 6.8 TeV, 99.99999905 %, 2.85 m/s slower than light. Reset.
+**Say:** from the PS on, the energy grows 17 times and then 15 times, the speed barely: near c, more energy makes a proton heavier to push, hardly faster.
+**If asked:** Linac4 accelerates H− ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# Which Layers of a Detector Record Each **Particle**
+
+<div class="note-text">Inside out: tracker, two calorimeters, magnet, muon chambers. Guess first, then show.</div>
+
+<DetectorLayers src="p01_detector" class="fig-fill mt-sm" />
+
+<!--
+**Do:** pick each particle; the room says which layers light up before "show". Electron: tracker and ECAL. Photon: ECAL only, no track. Muon: the tracker and the muon chambers, through everything. Charged hadron: tracker and HCAL. Neutral hadron: HCAL only. Neutrino: nothing. Reset.
+**Say:** a detector never sees a particle, only these signals; which layers answered is how a particle is named. A neutrino is found from what the others do not balance.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# 30 Million Crossings a Second, and What LHCb **Keeps**
+
+<div class="note-text">Each mark of this axis is ten times the one below. MHz: a million a second.</div>
+
+<RateFunnel src="p13_trigger_rates" experiment="lhcb" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state LHCb: 30 MHz of crossings, 5 TB a second read out, 1 in 30 kept by the first level: 1 MHz, 167 GB a second; a 1 TB disk is full after 6 s. Drag to 1 in 10 000: 3 kHz, 33 min. Press ATLAS: 40 MHz, 100 kHz, 3 kHz stored. Press CMS. Reset.
+**Say:** what is kept is written as bytes, about 10 GB a second at LHCb. What a byte is comes next.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Four Aims of This Course at **CERN**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## 🔧 **AIM1**
+
+TXT1
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## ♻️ **AIM2**
+
+TXT2
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## ⚙️ **AIM3**
+
+TXT3
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## 📁 **AIM4**
+
+TXT4
+
+</div>
+
+</div>
+
+<!--
+**Say:** NOTEAIMS
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="CERN_Data_Centre_Drone.mp4" credit="CERN" />
+
+<!--
+**Do:** let it run to about 1:00, then go on: a drone through the CERN Data Centre, its racks of servers and its tape store (CERN-VIDEO-2017-014-001).
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Same Questions, Asked of One Weather **File**
+
+QUESTIONS
+
+<!--
+**Say:** a 6 MB weather file asks the same questions as CERN's exabyte, at a size a room can check by hand. The rest of today is that file.
+(~1 min)
+-->
+
+---
 hideInToc: true
 ---
 
@@ -548,6 +745,22 @@ A key from each number to a pastel shade
 **Say:** Mariner 4 flew past Mars and sent 21 pictures and part of a 22nd as numbers. The numbers arrived before the computer could draw them; Richard Grumm's team at JPL printed them on strips and coloured them by the key. Anyone with the numbers and the key gets the same picture.
 **If asked:** sources: NASA's NSSDC page of Mariner 4; Scientific American, "First View of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by Hand".
 (~2 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# Mariner 4's Numbers, Coloured by a **Key**
+
+<div class="note-text">NOTEMK</div>
+
+<MarinerKey src="p01_mariner4" class="fig-fill mt-sm" />
+
+<!--
+**Do:** NOTES-MK
+(~3 min)
 -->
 
 ---
@@ -1151,6 +1364,23 @@ class: cern
 **Say:** read the record before the data. A DOI keeps working when the portal moves. The checksum is the number of the line read byte by byte, made by a better rule: it says whether my copy is the file the record means; the file downloaded on 17 December 2026 gives `e4717bbe`.
 **If Part 1 was not given:** a checksum is one number computed from all the bytes of a file.
 **If asked:** the record's full title is "Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014"; the Vilnius file's DOI names the whole data set, not this station.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# One Byte of Record 328 Changed, and Its **Checksums**
+
+<div class="note-text">Line 2 of the file, EventId 100000. The record's <code>adler32:e4717bbe</code> covers all 65 630 848 bytes.</div>
+
+<TextBytes mode="line" src="p01_record328" line="line2" digest="adler32,sha256" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state: 235 bytes, adler32 `1d042e11`. Press "138.47 → 138.48": one byte, `37` to `38`; adler32 `1de32e12`, and 61 of the 64 hex digits of SHA-256 change. Reset.
+**Say:** adler32 is quick and the record's own; SHA-256 is the one to trust when a copy must be the file. A copy that gives `e4717bbe` for the whole download is the file the record names.
 (~2.5 min)
 -->
 

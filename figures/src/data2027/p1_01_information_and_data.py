@@ -26,6 +26,9 @@ Writes, into lectures/content/data2027/:
                        31 days, 51 041 rows (Doublings)
   p01_flagged_months.json  July 1904 and August 1911, the months of the two maxima
                        that failed the bounds check (TwoAnswers, view "flags")
+  p01_accelerators.json  the stages of CERN's proton chain: energy, speed as a share of c (AcceleratorChain)
+  p01_detector.json    the layers of a detector and what each particle leaves in them (DetectorLayers)
+  p01_record328.json   line 2 of record 328 with its adler32 and SHA-256, and one byte changed (TextBytes)
   p01_julys_tavg.csv   the 30 Julys of the seminar: NOAA against the State Data Agency
 
 Deterministic: no clock, no randomness; JSON with sorted keys. Standard library only.
@@ -768,6 +771,146 @@ def record328() -> None:
                                          "\"license\": null, so the CC0 wording could not be read today")
 
 
+
+# --------------------------------------------------------------------------
+# 0. CERN and its data (Part 0): the accelerator chain, the layers of a
+#    detector, one line of record 328 with its checksums
+# --------------------------------------------------------------------------
+C_M_S = 299_792_458                    # the speed of light, m/s (exact by definition)
+M_PROTON_EV = Decimal("938272088.16")  # proton mass, eV (CODATA 2018)
+M_HMINUS_EV = M_PROTON_EV + 2 * Decimal("510998.95") - Decimal("14.36")  # H−: a proton, two electrons, bound
+
+# Each stage: what the beam has when it leaves it. Kinetic energies and sizes as
+# CERN's pages give them (checked in published(): CERN_PAGES).
+STAGES = [
+    {"id": "source", "name": "Hydrogen bottle", "short": "H₂", "kind": "source", "particle": "H− ion",
+     "kinetic_eV": Decimal("45e3"), "energy_text": "45 keV", "size_m": None, "size_text": "",
+     "what": "hydrogen gas; the source adds an electron to each atom: H− ions"},
+    {"id": "linac4", "name": "Linac4", "short": "Linac4", "kind": "linear", "particle": "H− ion",
+     "kinetic_eV": Decimal("160e6"), "energy_text": "160 MeV", "size_m": 86, "size_text": "86 m long",
+     "what": "a straight accelerator"},
+    {"id": "psb", "name": "Proton Synchrotron Booster", "short": "PSB", "kind": "ring", "particle": "proton",
+     "kinetic_eV": Decimal("2e9"), "energy_text": "2 GeV", "size_m": 157, "size_text": "157 m around",
+     "what": "four stacked rings; a foil strips the two electrons: protons"},
+    {"id": "ps", "name": "Proton Synchrotron", "short": "PS", "kind": "ring", "particle": "proton",
+     "kinetic_eV": Decimal("26e9"), "energy_text": "26 GeV", "size_m": 628, "size_text": "628 m around",
+     "what": "CERN's oldest working ring, 1959"},
+    {"id": "sps", "name": "Super Proton Synchrotron", "short": "SPS", "kind": "ring", "particle": "proton",
+     "kinetic_eV": Decimal("450e9"), "energy_text": "450 GeV", "size_m": 6900, "size_text": "6.9 km around",
+     "what": "the last ring before the LHC"},
+    {"id": "lhc", "name": "Large Hadron Collider", "short": "LHC", "kind": "ring", "particle": "proton",
+     "kinetic_eV": Decimal("6.8e12"), "energy_text": "6.8 TeV", "size_m": 26659, "size_text": "26.7 km around",
+     "what": "two beams in opposite directions, crossing at four experiments"},
+]
+
+
+def speed(kinetic_eV: Decimal, mass_eV: Decimal) -> dict:
+    """beta = v / c from the kinetic energy: gamma = 1 + T / mc^2, beta = sqrt(1 - 1/gamma^2)."""
+    from decimal import getcontext
+    getcontext().prec = 40
+    g = 1 + kinetic_eV / mass_eV
+    one_minus_beta = 1 - (1 - 1 / (g * g)).sqrt()
+    beta = 1 - one_minus_beta
+    return {"gamma": float(g), "beta": float(beta), "one_minus_beta": float(one_minus_beta),
+            "slower_by_m_s": float(one_minus_beta * C_M_S)}
+
+
+def pct_text(beta: float) -> str:
+    """The share of c as a percentage, with enough digits to show what differs from 100 %."""
+    if beta < 0.99:
+        return f"{beta * 100:.3g} %".replace("e", "E")
+    nines = 0
+    x = 1 - beta
+    while x < 0.1:
+        x *= 10
+        nines += 1
+    s = f"{beta * 100:.{nines}f}"
+    return f"{s} %"
+
+
+def cern_part0() -> None:
+    src = "computed"
+    stages = []
+    for st in STAGES:
+        m = M_HMINUS_EV if st["particle"] == "H− ion" else M_PROTON_EV
+        v = speed(st["kinetic_eV"], m)
+        e = {k: (float(x) if isinstance(x, Decimal) else x) for k, x in st.items()}
+        e.update(v)
+        e["beta_pct_text"] = pct_text(v["beta"])
+        stages.append(e)
+        put(f"cern.chain.{st['id']}.beta", v["beta"], "", f"from {st['energy_text']} kinetic, m = {m} eV", src)
+        put(f"cern.chain.{st['id']}.slower_by", v["slower_by_m_s"], "m/s", "(1 − β) × c", src)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "p01_accelerators.json").write_text(json.dumps(
+        {"how": "beta = sqrt(1 - 1/gamma^2), gamma = 1 + T/(m c^2); T the kinetic energy at the stage's exit; "
+                "m the proton mass (CODATA 2018), or the H− ion's for the source and Linac4",
+         "c_m_s": C_M_S, "stages": stages,
+         "sources": {"energies": "https://home.cern/science/accelerators/accelerator-complex",
+                     "linac4": "https://home.cern/science/accelerators/linear-accelerator-4",
+                     "psb": "https://home.cern/science/accelerators/proton-synchrotron-booster",
+                     "ps": "https://home.cern/science/accelerators/proton-synchrotron",
+                     "sps": "https://home.cern/science/accelerators/super-proton-synchrotron",
+                     "lhc": "https://home.cern/science/accelerators/large-hadron-collider"}},
+        indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # The layers of a general-purpose detector (CMS's order, inside out) and what each
+    # particle leaves in each: "track" a line of hits, "stops" all its energy, "trace" a little.
+    layers = [
+        {"id": "tracker", "name": "Tracker", "measures": "the path of a charged particle; its bend gives the momentum"},
+        {"id": "ecal", "name": "Electromagnetic calorimeter", "short": "ECAL", "measures": "the energy of electrons and photons"},
+        {"id": "hcal", "name": "Hadron calorimeter", "short": "HCAL", "measures": "the energy of hadrons"},
+        {"id": "magnet", "name": "Solenoid magnet", "measures": "nothing: it bends the paths of charged particles"},
+        {"id": "muon", "name": "Muon chambers", "measures": "the path of a muon, the one charged particle that gets this far"},
+    ]
+    particles = [
+        {"id": "electron", "name": "electron", "symbol": "e⁻", "charge": -1,
+         "records": {"tracker": "track", "ecal": "stops"}},
+        {"id": "photon", "name": "photon", "symbol": "γ", "charge": 0,
+         "records": {"ecal": "stops"}},
+        {"id": "muon", "name": "muon", "symbol": "μ⁻", "charge": -1,
+         "records": {"tracker": "track", "ecal": "trace", "hcal": "trace", "muon": "track"}},
+        {"id": "charged_hadron", "name": "charged hadron", "example": "a pion, π⁺", "symbol": "π⁺", "charge": 1,
+         "records": {"tracker": "track", "ecal": "trace", "hcal": "stops"}},
+        {"id": "neutral_hadron", "name": "neutral hadron", "example": "a neutron, n", "symbol": "n", "charge": 0,
+         "records": {"ecal": "trace", "hcal": "stops"}},
+        {"id": "neutrino", "name": "neutrino", "symbol": "ν", "charge": 0,
+         "records": {}, "seen_as": "missing momentum: what the other particles do not balance"},
+    ]
+    (OUT / "p01_detector.json").write_text(json.dumps(
+        {"source": "https://cms.cern/detector/identifying-tracks", "order": "inside out, as CMS",
+         "kinds": {"track": "a line of hits", "stops": "all its energy, stopped", "trace": "a little energy, passes"},
+         "layers": layers, "particles": particles},
+        indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # One line of record 328, verbatim, with the checksums the record's own rule gives.
+    p = get("atlas-higgs-328")
+    with gzip.open(p, "rb") as f:
+        f.readline()
+        b = f.readline()
+    text = b.rstrip(b"\n").decode("ascii")
+    assert b.endswith(b"\n") and not b.endswith(b"\r\n")
+    def digests(bb: bytes) -> dict:
+        return {"bytes": len(bb), "adler32": f"{zlib.adler32(bb):08x}", "sha256": hashlib.sha256(bb).hexdigest(),
+                "sum": sum(bb), "sum_last_byte": sum(bb) % 256}
+    d0 = digests(b)
+    at = text.index(",138.47,") + 1
+    flip = text[:at] + "138.48" + text[at + 6:]
+    d1 = digests(flip.encode("ascii") + b"\n")
+    diff = sum(1 for x, y in zip(d0["sha256"], d1["sha256"]) if x != y)
+    put("cern328.line2", {"text": text, **d0}, "", "line 2 of the .csv (EventId 100000) and its line end", "atlas-higgs-328")
+    put("cern328.line2_flip", {"label": "138.47 → 138.48", **d1, "sha256_hex_digits_changed": diff}, "",
+        "the same line, one byte changed", "atlas-higgs-328")
+    (OUT / "p01_record328.json").write_text(json.dumps(
+        {"source": SOURCES["atlas-higgs-328"]["url"], "fetched": OPENED, "record": "https://opendata.cern.ch/record/328",
+         "file_sha256": SOURCES["atlas-higgs-328"]["sha256"], "file_adler32": SOURCES["atlas-higgs-328"]["adler32"],
+         "file_bytes": p.stat().st_size,
+         "rule": "the line end 0A is a cell and is in every checksum",
+         "line2": {"text": text, "line_end_hex": "0A", "line_number": 2, **d0,
+                   "presets": [{"label": "138.47 → 138.48", "from": "138.47", "to": "138.48",
+                                "first_char": at + 1, "last_char": at + 6, **d1,
+                                "sha256_hex_digits_changed": diff}]}},
+        indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
 # --------------------------------------------------------------------------
 # 5. The State Data Agency's table and Open-Meteo
 # --------------------------------------------------------------------------
@@ -943,6 +1086,7 @@ def main() -> None:
     bits_and_text()
     stations()
     record328()
+    cern_part0()
     sda_and_openmeteo(v)
     published()
 
