@@ -248,7 +248,9 @@ function squares(x, y, n, rows, u) {
 }
 const GAP = 0.55                                    // between two gates, in squares
 const PART = 1.7                                    // between two parts
-const LINE = 0.8                                    // between two lines of parts
+const LINE = 0.5                                    // between two lines of parts
+const TOP = 4                                       // px kept free above the rows
+const FOOT = 22                                     // and under them: the instruction line is next, and CI fonts set it taller
 const NAMES = 128                                   // the column of the names
 const colsOf = (t) => Math.ceil(t / 2)
 const unitWidth = (un) => total(un.gates.map(colsOf)) + GAP * (un.gates.length - 1)
@@ -270,8 +272,8 @@ function stackAt(u, w, h) {
     }
   }
   const need = total(rows.map((r) => r.height))
-  const gap = (h - need - 8) / Math.max(1, rows.length - 1)
-  return { fits: fits && gap >= 11, rows, need, gap: Math.min(26, gap) }
+  const gap = (h - TOP - FOOT - need) / Math.max(1, rows.length - 1)
+  return { fits: fits && gap >= 9, rows, need, gap: Math.min(26, gap) }
 }
 
 const stack = computed(() => {
@@ -282,7 +284,7 @@ const stack = computed(() => {
   while (!lay.fits && u > 4) { u -= 0.5; lay = stackAt(u, w, h) }
   const gap = Math.max(6, lay.gap)
   const line = Math.max(1, Math.round(u * 0.2 * 2) / 2)          // the gap between two squares
-  let y = Math.max(4, (h - lay.need - gap * (lay.rows.length - 1)) / 2)
+  let y = TOP + Math.max(0, (h - TOP - FOOT - lay.need - gap * (lay.rows.length - 1)) / 2)
   const out = { u, line, side: u - line, gates: [], rows: [] }
   lay.rows.forEach((row, i) => {
     if (row.kind === 'gates') {

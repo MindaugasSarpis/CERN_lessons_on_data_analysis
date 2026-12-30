@@ -472,7 +472,7 @@ Bytes per value, for the 366 332 values: 10.7 as text, 4.8 as gzipped text,
 
 ## Check yourself
 
-1. `1001`.
+1. `1100`.
 2. −128.
 3. 0.100000001490116.
 4. 40 MB.

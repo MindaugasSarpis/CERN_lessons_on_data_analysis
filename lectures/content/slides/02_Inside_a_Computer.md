@@ -553,7 +553,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-float32 keeps 24 binary digits, about 7 decimal:
+About 7 decimal digits:
 
 2²⁴ = 16 777 216.
 
@@ -1014,13 +1014,13 @@ hideInToc: true
   \text{addresses} = 91\,583 \times 8 = 732\,664 \; \text{bytes}
   \text{numbers} = 91\,583 \times 24 = 2\,197\,992 \; \text{bytes}
   \text{both} = 732\,664 + 2\,197\,992 = 2\,930\,656 \; \text{bytes}
-  \text{with spare room} = 2\,930\,656 + 68\,320 = 2\,998\,976 \; \text{bytes}
+  \text{with header and spare room} = 2\,930\,656 + 68\,320 = 2\,998\,976 \; \text{bytes}
   \text{a mass} = \frac{2\,998\,976}{91\,583} = 32.7 \; \text{bytes}
 " />
 
 </MachineCheck>
 
-<div class="note-text mt-md">24 bytes a number and 68 320 of spare room: measured on 64-bit CPython 3.14.</div>
+<div class="note-text mt-md">24 bytes a number and 68 320 of header and spare room: measured on 64-bit CPython 3.14.</div>
 
 <!--
 **Do:** after the first step: the hand's number, 732 664, is the addresses alone; the numbers themselves come on top.
@@ -1471,8 +1471,6 @@ class: fill
 
 # What the Operating System **Does**
 
-<div class="note-text">It shares the cores, hands out memory, keeps the files and guards who may do what.</div>
-
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_os.svg">
 
 <!--
@@ -1758,10 +1756,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="What is `0110` + `0011` in binary?"
-  :options="['0101', '1001', '1111', '10001']"
+  question="What is `0101` + `0111` in binary?"
+  :options="['1010', '1100', '1110', '0010']"
   :correct="1"
-  explanation="6 + 3 = 9 = 1001: two carries, from the 2s column and from the 4s column."
+  explanation="5 + 7 = 12 = 1100: three carries, from the 1s, 2s and 4s columns."
 />
 
 ---

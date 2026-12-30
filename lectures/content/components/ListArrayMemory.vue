@@ -39,8 +39,9 @@
   (header, addresses, spare places, then the float objects: the parts before
   the value, and the values) and "as an array" (header, values), and under
   the list's bar a ruler in lengths of the array. The bar of the view chosen
-  is drawn in full, the other one faint.
-  The accent is the values themselves, in every view.
+  is drawn in full, the other one faint, but for its values.
+  The accent is the values themselves, in every view: the same fill in the
+  list's bar and in the array's, whichever is chosen.
 
   The component holds no number of its own: sizes are the file's, and what is
   derived is written as its sum. "Bytes a mass" is the total divided by n,
@@ -417,7 +418,8 @@ const label = computed(() => (cur.value ? `${cur.value.n} masses: ${cur.value.li
 .lam-seg-spare { fill: none; stroke: var(--dim); stroke-dasharray: 3 3; }
 .lam-rule { stroke: var(--dim); stroke-width: 1.2; }
 .lam-axis { stroke: var(--dim); stroke-width: 1.2; }
-.lam-off { opacity: 0.55; }
+/* the bar not chosen is faint, but for its values: they are the same bytes, in the same colour, in both bars */
+.lam-off .lam-t, .lam-off .lam-rule, .lam-off .lam-seg:not(.lam-seg-val) { opacity: 0.55; }
 
 .lam th.lam-pick, .lam td.lam-pick { color: var(--fg); }
 .lam-note { margin-top: 0.15rem; }
