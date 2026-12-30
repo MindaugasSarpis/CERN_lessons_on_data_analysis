@@ -17,7 +17,7 @@
    ],
    "read": "two to the k",
    "meaning": "k doublings, k tenfold steps; k also counts bits, halvings, rounds and looks (repeats)",
-   "first": "week 1",
+   "first": "Lecture 1",
    "week": 1,
    "rule": "k is never cores or a class"
   },
@@ -30,7 +30,7 @@
    ],
    "read": "is about",
    "meaning": "equal after rounding",
-   "first": "week 1",
+   "first": "Lecture 1",
    "week": 1,
    "source": "P1 brief, slide 30"
   },
@@ -43,7 +43,7 @@
    ],
    "read": "N",
    "meaning": "how many values (rows, items)",
-   "first": "week 1 in words, week 7 as a symbol",
+   "first": "Lecture 1 in words, Lecture 7 as a symbol",
    "week": 7,
    "rule": "never cores, never a count of events"
   },
@@ -57,7 +57,7 @@
    ],
    "read": "at most",
    "meaning": "the left side is smaller than or equal to the right",
-   "first": "week 10 (\"<\" in week 4, as code)",
+   "first": "Lecture 10 (\"<\" in Lecture 4, as code)",
    "week": 10,
    "source": "P6 brief, slide 45"
   },
@@ -70,7 +70,7 @@
    ],
    "read": "log two of N",
    "meaning": "how many halvings bring N down to 1",
-   "first": "week 12",
+   "first": "Lecture 12",
    "week": 12,
    "rule": "the base is always written"
   },
@@ -83,7 +83,7 @@
    ],
    "read": "order N",
    "meaning": "how a cost grows with N, constant factors dropped",
-   "first": "week 12, For the Curious",
+   "first": "Lecture 12, For the Curious",
    "week": 12,
    "rule": "For the Curious only",
    "source": "P6 brief, For the Curious 5"
@@ -97,7 +97,7 @@
    ],
    "read": "log ten",
    "meaning": "tenfold steps; the log axis",
-   "first": "week 2 as a picture, week 6 again, week 9 used",
+   "first": "Lecture 2 as a picture, Lecture 6 again, Lecture 9 used",
    "week": 6,
    "rule": "the base is always written"
   },
@@ -110,7 +110,7 @@
    ],
    "read": "r",
    "meaning": "correlation coefficient",
-   "first": "week 6 read, week 7 with its number; its formula in week 7, For the Curious",
+   "first": "Lecture 6 read, Lecture 7 with its number; its formula in Lecture 7, For the Curious",
    "week": 6,
    "rule": "never a residual"
   },
@@ -123,7 +123,7 @@
    ],
    "read": "i",
    "meaning": "which row, 1 … N",
-   "first": "week 7",
+   "first": "Lecture 7",
    "week": 7,
    "rule": "Python counts from 0"
   },
@@ -136,7 +136,7 @@
    ],
    "read": "x i",
    "meaning": "the i-th value",
-   "first": "week 7",
+   "first": "Lecture 7",
    "week": 7
   },
   {
@@ -149,7 +149,7 @@
    ],
    "read": "sum",
    "meaning": "add over all rows: add xᵢ once for each i from 1 to N",
-   "first": "week 4 as a loop, week 7 as a sign",
+   "first": "Lecture 4 as a loop, Lecture 7 as a sign",
    "week": 7
   },
   {
@@ -162,7 +162,7 @@
    ],
    "read": "x bar",
    "meaning": "the mean of the data: the sum divided by the count; x̄₁, x̄₂ two means compared",
-   "first": "week 1 in words, week 4 as code, week 7 as a symbol",
+   "first": "Lecture 1 in words, Lecture 4 as code, Lecture 7 as a symbol",
    "week": 7
   },
   {
@@ -174,7 +174,7 @@
    ],
    "read": "s squared, s",
    "meaning": "variance and standard deviation from data, with N − 1",
-   "first": "week 7",
+   "first": "Lecture 7",
    "week": 7,
    "rule": "units through every step"
   },
@@ -187,7 +187,7 @@
    ],
    "read": "root",
    "meaning": "the side of a square with that area",
-   "first": "week 6 in words, week 7 as a symbol",
+   "first": "Lecture 6 in words, Lecture 7 as a symbol",
    "week": 7
   },
   {
@@ -201,7 +201,7 @@
    ],
    "read": "P of A; P of A given B",
    "meaning": "probability; A is a statement true or false for each row; the bar reads “given”: only the rows where B is true are counted",
-   "first": "week 7",
+   "first": "Lecture 7",
    "week": 7,
    "rule": "\"and\", \"or\", \"not\" as words; no ∩, ∪"
   },
@@ -214,7 +214,7 @@
    ],
    "read": "p",
    "meaning": "one probability as a number (one look, a tail area: the p-value)",
-   "first": "weeks 7 and 10",
+   "first": "Lectures 7 and 10",
    "week": 7,
    "rule": "never a share of work"
   },
@@ -227,7 +227,7 @@
    ],
    "read": "n, n i",
    "meaning": "a counted number of events (in a bin, an interval, rows that pass)",
-   "first": "week 6 as a picture, week 8 as a symbol",
+   "first": "Lecture 6 as a picture, Lecture 8 as a symbol",
    "week": 8,
    "rule": "always n ± √n"
   },
@@ -240,7 +240,7 @@
    ],
    "read": "plus or minus",
    "meaning": "one standard error unless the slide says otherwise",
-   "first": "week 6 read, week 8 defined",
+   "first": "Lecture 6 read, Lecture 8 defined",
    "week": 8,
    "rule": "two significant digits"
   },
@@ -254,7 +254,7 @@
    ],
    "read": "mu, sigma",
    "meaning": "μ the centre of a model: the one number of a constant model, or a Gaussian's centre; σ the width of a Gaussian",
-   "first": "week 8",
+   "first": "Lecture 8",
    "week": 8,
    "rule": "Greek for the curve, Latin for the data; bare σ only as a Gaussian width"
   },
@@ -267,7 +267,7 @@
    ],
    "read": "sigma of …",
    "meaning": "the uncertainty of that thing: σ_x̄ = s/√N, σᵢ, σₐ; σ₁, σ₂ two independent uncertainties; σ_stat, σ_syst",
-   "first": "weeks 8 and 9",
+   "first": "Lectures 8 and 9",
    "week": 8
   },
   {
@@ -279,7 +279,7 @@
    ],
    "read": "e",
    "meaning": "2.718…",
-   "first": "week 8",
+   "first": "Lecture 8",
    "week": 8
   },
   {
@@ -291,7 +291,7 @@
    ],
    "read": "pi",
    "meaning": "3.14…, known from school; in the Gaussian's height",
-   "first": "week 8",
+   "first": "Lecture 8",
    "week": 8,
    "source": "P9 brief"
   },
@@ -302,7 +302,7 @@
    "tokens": [],
    "read": "the size of",
    "meaning": "the size of a number, its sign dropped",
-   "first": "week 8",
+   "first": "Lecture 8",
    "week": 8,
    "rule": "a and b stay the line's",
    "source": "P9 brief: replaces |a − b|"
@@ -316,9 +316,9 @@
    ],
    "read": "z",
    "meaning": "a distance counted in uncertainties, (value − reference) / uncertainty; “pull” for a point against a fit, “significance” for a yield, spoken “five sigma”",
-   "first": "weeks 8, 9 and 10",
+   "first": "Lectures 8, 9 and 10",
    "week": 8,
-   "rule": "keeps its sign; never the neuron's sum; one letter in all three weeks; a peak's own (m − μ) ÷ σ is not called z"
+   "rule": "keeps its sign; never the neuron's sum; one letter in all three lectures; a peak's own (m − μ) ÷ σ is not called z"
   },
   {
    "id": "c",
@@ -329,7 +329,7 @@
    ],
    "read": "c",
    "meaning": "speed of light",
-   "first": "week 8",
+   "first": "Lecture 8",
    "week": 8,
    "rule": "never a threshold: a threshold is \"the cut\""
   },
@@ -342,9 +342,9 @@
    ],
    "read": "y i",
    "meaning": "the measured value of the pair (xᵢ, yᵢ)",
-   "first": "weeks 7 and 9",
+   "first": "Lectures 7 and 9",
    "week": 7,
-   "rule": "used from week 9 on"
+   "rule": "used from Lecture 9 on"
   },
   {
    "id": "h",
@@ -355,7 +355,7 @@
    ],
    "read": "h",
    "meaning": "a small nudge of an input",
-   "first": "week 8, For the Curious; week 9",
+   "first": "Lecture 8, For the Curious; Lecture 9",
    "week": 9
   },
   {
@@ -369,9 +369,9 @@
    ],
    "read": "f of x",
    "meaning": "slope a (unit of y per unit of x), constant term b; in a neuron b is the bias",
-   "first": "week 4 as a rate in words, week 9",
+   "first": "Lecture 4 as a rate in words, Lecture 9",
    "week": 9,
-   "rule": "axes named in words where a letter would clash (week 9's planets)"
+   "rule": "axes named in words where a letter would clash (Lecture 9's planets)"
   },
   {
    "id": "hat",
@@ -382,7 +382,7 @@
    ],
    "read": "mu hat",
    "meaning": "computed from the fit or the model, not measured",
-   "first": "weeks 9 and 14",
+   "first": "Lectures 9 and 14",
    "week": 9
   },
   {
@@ -394,7 +394,7 @@
    ],
    "read": "d i",
    "meaning": "the miss, yᵢ − f(xᵢ): data minus model",
-   "first": "week 9",
+   "first": "Lecture 9",
    "week": 9,
    "rule": "one sign everywhere"
   },
@@ -407,7 +407,7 @@
    ],
    "read": "S",
    "meaning": "the sum of the squared misses, Σ dᵢ²",
-   "first": "week 9",
+   "first": "Lecture 9",
    "week": 9,
    "rule": "never a speed-up or a signal"
   },
@@ -420,7 +420,7 @@
    ],
    "read": "d S by d mu",
    "meaning": "the slope of S in μ: how fast S changes",
-   "first": "week 9",
+   "first": "Lecture 9",
    "week": 9,
    "rule": "written stacked"
   },
@@ -433,7 +433,7 @@
    ],
    "read": "partial S by partial a",
    "meaning": "the slope of S in a with the others held: the partial derivative",
-   "first": "week 9",
+   "first": "Lecture 9",
    "week": 9,
    "rule": "no ∇, no bold vectors"
   },
@@ -446,7 +446,7 @@
    ],
    "read": "eta",
    "meaning": "the step size",
-   "first": "weeks 9 and 14",
+   "first": "Lectures 9 and 14",
    "week": 9
   },
   {
@@ -459,7 +459,7 @@
    ],
    "read": "becomes",
    "meaning": "the update: the left side takes the value of the right",
-   "first": "weeks 9 and 14",
+   "first": "Lectures 9 and 14",
    "week": 9
   },
   {
@@ -472,7 +472,7 @@
    ],
    "read": "chi squared",
    "meaning": "the sum of the squared pulls, Σ zᵢ²",
-   "first": "week 9 (week 6 in words only)",
+   "first": "Lecture 9 (Lecture 6 in words only)",
    "week": 9
   },
   {
@@ -484,7 +484,7 @@
    ],
    "read": "change in",
    "meaning": "the change of what follows it; Δχ² = 1 marks the ± of a fitted parameter",
-   "first": "week 9",
+   "first": "Lecture 9",
    "week": 9
   },
   {
@@ -496,7 +496,7 @@
    ],
    "read": "m",
    "meaning": "invariant mass: the mass of the pair, computed from the two momenta",
-   "first": "week 10",
+   "first": "Lecture 10",
    "week": 10
   },
   {
@@ -509,7 +509,7 @@
    ],
    "read": "N sig, N background",
    "meaning": "yields of signal and background: the numbers of signal and of background candidates",
-   "first": "week 10",
+   "first": "Lecture 10",
    "week": 10,
    "rule": "not S and B"
   },
@@ -522,7 +522,7 @@
    ],
    "read": "f",
    "meaning": "the share of the work that splits",
-   "first": "week 13",
+   "first": "Lecture 13",
    "week": 13,
    "rule": "cores written as a word in the formula"
   },
@@ -535,9 +535,9 @@
    ],
    "read": "x one, x two; w one, w two",
    "meaning": "two inputs of a neuron and their weights: two columns of one row, or the two numbers of a word",
-   "first": "week 14",
+   "first": "Lecture 14",
    "week": 14,
-   "rule": "here the small number is the column; in xᵢ of week 7 it is the row"
+   "rule": "here the small number is the column; in xᵢ of Lecture 7 it is the row"
   },
   {
    "id": "j",
@@ -548,9 +548,9 @@
    ],
    "read": "j",
    "meaning": "which column, feature or parameter",
-   "first": "week 14",
+   "first": "Lecture 14",
    "week": 14,
-   "rule": "For the Curious only in week 14"
+   "rule": "For the Curious only in Lecture 14"
   },
   {
    "id": "u",
@@ -561,7 +561,7 @@
    ],
    "read": "u",
    "meaning": "the score, w₁x₁ + w₂x₂ + b",
-   "first": "week 14",
+   "first": "Lecture 14",
    "week": 14,
    "rule": "not z"
   },
@@ -574,7 +574,7 @@
    ],
    "read": "natural log",
    "meaning": "the power of e that gives the number after it",
-   "first": "week 9, For the Curious; week 14",
+   "first": "Lecture 9, For the Curious; Lecture 14",
    "week": 14
   },
   {
@@ -586,7 +586,7 @@
    ],
    "read": "T",
    "meaning": "softmax temperature",
-   "first": "week 14",
+   "first": "Lecture 14",
    "week": 14,
    "rule": "nothing else"
   }
@@ -703,7 +703,7 @@
  },
  "budget_notes": {
   "P1": "2^k and ≈; the fraction bar is explained here too",
-  "P7": "N, i, xᵢ, Σ, x̄, s² and s, √, P(A) and P(A | B), p; yᵢ is named here and used from week 9 on",
+  "P7": "N, i, xᵢ, Σ, x̄, s² and s, √, P(A) and P(A | B), p; yᵢ is named here and used from Lecture 9 on",
   "P8": "n, z, e, μ and σ, σ with a subscript, ±, c, | |; π is known from school",
   "P9": "dᵢ, S, h, dS/dμ, the hat, ←, η, f(x) = a x + b, ∂, χ², Δ",
   "P10": "m, N_bkg, N_sig, p as a tail area, ≤ (\"at most\", in a table)",

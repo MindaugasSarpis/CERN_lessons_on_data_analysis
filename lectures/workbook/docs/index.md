@@ -1,16 +1,17 @@
 # Workbook
 
 Notes for **Best Research and Data Analysis Practices from CERN**, autumn
-2027: fourteen weeks, each with a lecture and its seminar, then two weeks of
-project presentations. The lectures are Slidev decks; this workbook holds a
+2027: fourteen lectures, each followed by its seminar, then the project
+presentations. The Faculty of Physics gives one lecture and its seminar a
+week; the Business School gives them in blocks of several a day. The lectures are Slidev decks; this workbook holds a
 page of notes for each lecture and the page of each hands-on seminar.
 Seminar N goes with Lecture N.
 
-## This week: one lecture and its seminar
+## Today: a lecture and its seminar
 
 | | Page |
 |--|--|
-| Lecture | The page with the week's number, under [Lecture notes](#lecture-notes) |
+| Lecture | The page with the lecture's number, under [Lecture notes](#lecture-notes) |
 | Seminar | The page with the same number, in the table of the [Overview](seminars/overview.md#questions) |
 
 ## Setup
@@ -27,7 +28,7 @@ Each seminar has one question and works on open data in class: the
 daily record of the Vilnius weather station since 1881, a web server's log,
 CO₂ and sea ice, particle collisions recorded at CERN, and others. The data
 are typed from the page or fetched from a public address, in a new folder;
-no file is handed out. A student's semester project is separate, on a
+no file is handed out. A student's project is separate, on a
 question and data of their own choice. Start here:
 
 - **[Overview](seminars/overview.md)**: the fourteen questions, the conda
@@ -53,7 +54,7 @@ The seminar pages are in the **Seminars** section of the navigation.
 13. [From a Laptop to the Grid](lectures/lecture_13.md)
 14. [Machine Learning: from a Threshold to a Language Model](lectures/lecture_14.md)
 
-Weeks 15 and 16 are the project presentations; what is handed in and how it
+The project presentations follow the last lecture given; what is handed in and how it
 is graded is in the notes of [Lecture 1](lectures/lecture_1.md).
 
 Three pages cover all the lectures: the [Glossary](glossary.md) of their

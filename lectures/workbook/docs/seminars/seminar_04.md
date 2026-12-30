@@ -625,7 +625,7 @@ A script records the rule for the mark and which rows it read; `environment.yml`
 ### 12. Your project: an environment, a log and a first script { #project }
 
 In your project's folder: `environment.yml` (the same export line as
-section 2), `AI_USE.md` with this week's check log, and a first script
+section 2), `AI_USE.md` with today's check log, and a first script
 that prints the rows read from your data file and how many marks it found.
 Nothing in this seminar depends on it.
 

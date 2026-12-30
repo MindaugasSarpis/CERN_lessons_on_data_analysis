@@ -8,7 +8,7 @@ one. The seminars practise the course's four aims:
 🔧 tool-agnosticism, ♻️ reproducibility, ⚙️ automation, 📁 efficient work
 with data and files.
 
-## One question per week { #questions }
+## One question per seminar { #questions }
 
 The daily record of the Vilnius station since 1881 is used in Seminars 1, 2,
 6, 9, 11 and 14; the others use other open data.
@@ -123,12 +123,12 @@ folders, `data/raw` and `results`.
 
 | | **The seminars** | **Your project** |
 |--|--|--|
-| What | One hands-on session per week on open data | One project of your own, developed through the semester in a GitHub repository |
+| What | One hands-on session per lecture on open data | One project of your own, developed through the course in a GitHub repository |
 | Topic | Set by the page | **Your choice**: the question and the data |
-| Continuity | Each seminar starts from an empty folder | Developed through the semester, one step per project section |
-| Assessed | No | Yes, the whole grade: the repository, a one-page report, a short video, a presentation in week 15 or 16 (see [Lecture 1](../lectures/lecture_1.md)) |
+| Continuity | Each seminar starts from an empty folder | Developed through the course, one step per project section |
+| Assessed | No | Yes, the whole grade: the repository, a one-page report, a short video, a presentation after the last lecture (see [Lecture 1](../lectures/lecture_1.md)) |
 
-Every page has a line "With your own project data": the week's method,
+Every page has a line "With your own project data": the seminar's method,
 applied to your own project. Twelve pages also have a step for the project.
 
 **In the session:** one mean with its ± ([8](seminar_08.md#project)); one fit
@@ -148,5 +148,7 @@ checks, written before the result is looked at
 
 The project steps of Seminars 6 to 9 run in `analysis` and add their library
 to the project's `environment.yml`, from which Seminar 11 makes `project`.
+The project steps of a seminar not held are not expected: the project is
+graded on the four aims as far as the lectures given have taken them.
 Nothing is due outside class until the day of the presentation, when the
 repository, the report and the video are due.

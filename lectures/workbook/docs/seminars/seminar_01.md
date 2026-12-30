@@ -538,8 +538,8 @@ source agree with it.
 <!-- 2:00 · 15 min, beyond the session -->
 
 The whole grade is one individual project, on a question and data of your
-own, developed through the semester in a GitHub repository and presented
-in week 15 or 16. Handed in: the repository with the code and the data (or
+own, developed through the course in a GitHub repository and presented
+after the last lecture. Handed in: the repository with the code and the data (or
 a link to them), a one-page report in English, a short video (10–30 s)
 linked from the repository, and the presentation. It is graded on the four
 aims: a reasoned choice of tools that others can use too; reproducibility

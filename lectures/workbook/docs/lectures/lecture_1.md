@@ -100,13 +100,13 @@ known so that two people get the same number from one file? The room's
 answers go on the board; slide 55 answers it: the unit, the mark, the
 flags, the file and its date.
 
-**The course.** Fourteen weeks of a lecture and its seminar on Tuesday,
-then two weeks of project presentations. The whole grade is one
+**The course.** Fourteen lectures, each followed by its seminar, then the
+project presentations. The whole grade is one
 individual project, on a question and data of the student's choice,
-developed through the semester in a GitHub repository. Handed in: the
+developed through the course in a GitHub repository. Handed in: the
 repository with the code and the data (or a link to them); a one-page
 report in English in the repository; a short video (10–30 s) of the
-project linked from it; a presentation in week 15 or 16. The repository,
+project linked from it; a presentation after the last lecture. The repository,
 report and video are due on the day of the presentation. The project is
 graded on the four aims of the course:
 

@@ -377,7 +377,7 @@ function workbookPage(entries) {
     const slide = e.slide ? `, slide ${e.slide}` : '';
     // the lecture pages are those of 2027: a 2026 lecture has another number there
     if (!e.edition2027) return `Lecture ${e.lecture} (2026)${slide}`;
-    const text = `Week ${e.lecture}${slide}`;
+    const text = `Lecture ${e.lecture}${slide}`;
     return existsSync(join(WORKBOOK_DOCS, 'lectures', `lecture_${e.lecture}.md`)) ? `[${text}](lectures/lecture_${e.lecture}.md)` : text;
   };
   const out = [
@@ -385,7 +385,7 @@ function workbookPage(entries) {
     '',
     '# Glossary',
     '',
-    'The words of the lectures, A–Z. The last column names the week and the slide where a word first appears, with a link to that week\'s lecture page, then the later weeks that explain it again.',
+    'The words of the lectures, A–Z. The last column names the lecture and the slide where a word first appears, with a link to that lecture\'s page, then the later lectures that explain it again.',
     '',
     '"(2026)" marks a lecture of autumn 2026, which had other numbers; its pages are not in this workbook.',
     '',
@@ -447,9 +447,9 @@ function symbolsPage(notation) {
     '',
     '# Symbols',
     '',
-    'Every symbol the lectures write, how it is read aloud and what it means, in the order the weeks introduce them. A symbol stands on a slide from its first week on; before that week the idea is said in words. Each lecture ends with a slide of the symbols it uses, in these words.',
+    'Every symbol the lectures write, how it is read aloud and what it means, in the order the lectures introduce them. A symbol stands on a slide from its first lecture on; before that lecture the idea is said in words. Each lecture ends with a slide of the symbols it uses, in these words.',
     '',
-    '| Symbol | Read as | Meaning | First week | Rule |',
+    '| Symbol | Read as | Meaning | First lecture | Rule |',
     '| --- | --- | --- | --- | --- |',
   ];
   const sorted = [...notation.symbols].sort((a, b) => a.week - b.week);
@@ -462,7 +462,7 @@ function symbolsPage(notation) {
     shown.add(r.symbol);
     out.push(`| ${cell(r.symbol)}${r.where === 'main' ? ' (outside For the Curious)' : ''} | ${cell(r.why)} |`);
   }
-  out.push('', '## New symbols per week', '', 'The most a lecture introduces before its For the Curious slides.', '', '| Week | New symbols, at most | Which |', '| --- | --- | --- |');
+  out.push('', '## New symbols per lecture', '', 'The most a lecture introduces before its For the Curious slides.', '', '| Lecture | New symbols, at most | Which |', '| --- | --- | --- |');
   for (const [w, n] of Object.entries(notation.budget)) out.push(`| ${w.replace(/^P/, '')} | ${n} | ${cell(notation.budget_notes?.[w] || (n ? '' : 'none'))} |`);
   out.push('');
   return out.join('\n');

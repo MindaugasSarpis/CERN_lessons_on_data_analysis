@@ -2,55 +2,55 @@
 
 # Symbols
 
-Every symbol the lectures write, how it is read aloud and what it means, in the order the weeks introduce them. A symbol stands on a slide from its first week on; before that week the idea is said in words. Each lecture ends with a slide of the symbols it uses, in these words.
+Every symbol the lectures write, how it is read aloud and what it means, in the order the lectures introduce them. A symbol stands on a slide from its first lecture on; before that lecture the idea is said in words. Each lecture ends with a slide of the symbols it uses, in these words.
 
-| Symbol | Read as | Meaning | First week | Rule |
+| Symbol | Read as | Meaning | First lecture | Rule |
 | --- | --- | --- | --- | --- |
-| $2^k,\ 10^k$ | two to the k | k doublings, k tenfold steps; k also counts bits, halvings, rounds and looks (repeats) | week 1 | k is never cores or a class |
-| $\approx$ | is about | equal after rounding | week 1 | – |
-| $\log_{10}$ | log ten | tenfold steps; the log axis | week 2 as a picture, week 6 again, week 9 used | the base is always written |
-| $r$ | r | correlation coefficient | week 6 read, week 7 with its number; its formula in week 7, For the Curious | never a residual |
-| $N$ | N | how many values (rows, items) | week 1 in words, week 7 as a symbol | never cores, never a count of events |
-| $i$ | i | which row, 1 … N | week 7 | Python counts from 0 |
-| $x_i$ | x i | the i-th value | week 7 | – |
-| $\Sigma$ | sum | add over all rows: add xᵢ once for each i from 1 to N | week 4 as a loop, week 7 as a sign | – |
-| $\bar{x}$ | x bar | the mean of the data: the sum divided by the count; x̄₁, x̄₂ two means compared | week 1 in words, week 4 as code, week 7 as a symbol | – |
-| $s^2,\ s$ | s squared, s | variance and standard deviation from data, with N − 1 | week 7 | units through every step |
-| $\sqrt{\ }$ | root | the side of a square with that area | week 6 in words, week 7 as a symbol | – |
-| $P(A),\ P(A \mid B)$ | P of A; P of A given B | probability; A is a statement true or false for each row; the bar reads “given”: only the rows where B is true are counted | week 7 | "and", "or", "not" as words; no ∩, ∪ |
-| $p$ | p | one probability as a number (one look, a tail area: the p-value) | weeks 7 and 10 | never a share of work |
-| $y_i$ | y i | the measured value of the pair (xᵢ, yᵢ) | weeks 7 and 9 | used from week 9 on |
-| $n,\ n_i$ | n, n i | a counted number of events (in a bin, an interval, rows that pass) | week 6 as a picture, week 8 as a symbol | always n ± √n |
-| $\pm$ | plus or minus | one standard error unless the slide says otherwise | week 6 read, week 8 defined | two significant digits |
-| $\mu,\ \sigma$ | mu, sigma | μ the centre of a model: the one number of a constant model, or a Gaussian's centre; σ the width of a Gaussian | week 8 | Greek for the curve, Latin for the data; bare σ only as a Gaussian width |
-| $\sigma_{\bar{x}},\ \sigma_i,\ \sigma_1,\ \sigma_\text{stat}$ | sigma of … | the uncertainty of that thing: σ_x̄ = s/√N, σᵢ, σₐ; σ₁, σ₂ two independent uncertainties; σ_stat, σ_syst | weeks 8 and 9 | – |
-| $e$ | e | 2.718… | week 8 | – |
-| $\pi$ | pi | 3.14…, known from school; in the Gaussian's height | week 8 | – |
-| $\lvert z \rvert$ | the size of | the size of a number, its sign dropped | week 8 | a and b stay the line's |
-| $z,\ z_i$ | z | a distance counted in uncertainties, (value − reference) / uncertainty; “pull” for a point against a fit, “significance” for a yield, spoken “five sigma” | weeks 8, 9 and 10 | keeps its sign; never the neuron's sum; one letter in all three weeks; a peak's own (m − μ) ÷ σ is not called z |
-| $c$ | c | speed of light | week 8 | never a threshold: a threshold is "the cut" |
-| $h$ | h | a small nudge of an input | week 8, For the Curious; week 9 | – |
-| $f(x) = a x + b$ | f of x | slope a (unit of y per unit of x), constant term b; in a neuron b is the bias | week 4 as a rate in words, week 9 | axes named in words where a letter would clash (week 9's planets) |
-| $\hat{\mu},\ \hat{a},\ \hat{y}$ | mu hat | computed from the fit or the model, not measured | weeks 9 and 14 | – |
-| $d_i$ | d i | the miss, yᵢ − f(xᵢ): data minus model | week 9 | one sign everywhere |
-| $S$ | S | the sum of the squared misses, Σ dᵢ² | week 9 | never a speed-up or a signal |
-| $\frac{dS}{d\mu}$ | d S by d mu | the slope of S in μ: how fast S changes | week 9 | written stacked |
-| $\frac{\partial S}{\partial a}$ | partial S by partial a | the slope of S in a with the others held: the partial derivative | week 9 | no ∇, no bold vectors |
-| $\eta$ | eta | the step size | weeks 9 and 14 | – |
-| $\leftarrow$ | becomes | the update: the left side takes the value of the right | weeks 9 and 14 | – |
-| $\chi^2$ | chi squared | the sum of the squared pulls, Σ zᵢ² | week 9 (week 6 in words only) | – |
-| $\Delta$ | change in | the change of what follows it; Δχ² = 1 marks the ± of a fitted parameter | week 9 | – |
-| $\le$ | at most | the left side is smaller than or equal to the right | week 10 ("<" in week 4, as code) | – |
-| $m$ | m | invariant mass: the mass of the pair, computed from the two momenta | week 10 | – |
-| $N_\text{sig},\ N_\text{bkg}$ | N sig, N background | yields of signal and background: the numbers of signal and of background candidates | week 10 | not S and B |
-| $\log_2 N$ | log two of N | how many halvings bring N down to 1 | week 12 | the base is always written |
-| $O(N)$ | order N | how a cost grows with N, constant factors dropped | week 12, For the Curious | For the Curious only |
-| $f$ | f | the share of the work that splits | week 13 | cores written as a word in the formula |
-| $x_1,\ x_2;\ w_1,\ w_2$ | x one, x two; w one, w two | two inputs of a neuron and their weights: two columns of one row, or the two numbers of a word | week 14 | here the small number is the column; in xᵢ of week 7 it is the row |
-| $j$ | j | which column, feature or parameter | week 14 | For the Curious only in week 14 |
-| $u$ | u | the score, w₁x₁ + w₂x₂ + b | week 14 | not z |
-| $\ln$ | natural log | the power of e that gives the number after it | week 9, For the Curious; week 14 | – |
-| $T$ | T | softmax temperature | week 14 | nothing else |
+| $2^k,\ 10^k$ | two to the k | k doublings, k tenfold steps; k also counts bits, halvings, rounds and looks (repeats) | Lecture 1 | k is never cores or a class |
+| $\approx$ | is about | equal after rounding | Lecture 1 | – |
+| $\log_{10}$ | log ten | tenfold steps; the log axis | Lecture 2 as a picture, Lecture 6 again, Lecture 9 used | the base is always written |
+| $r$ | r | correlation coefficient | Lecture 6 read, Lecture 7 with its number; its formula in Lecture 7, For the Curious | never a residual |
+| $N$ | N | how many values (rows, items) | Lecture 1 in words, Lecture 7 as a symbol | never cores, never a count of events |
+| $i$ | i | which row, 1 … N | Lecture 7 | Python counts from 0 |
+| $x_i$ | x i | the i-th value | Lecture 7 | – |
+| $\Sigma$ | sum | add over all rows: add xᵢ once for each i from 1 to N | Lecture 4 as a loop, Lecture 7 as a sign | – |
+| $\bar{x}$ | x bar | the mean of the data: the sum divided by the count; x̄₁, x̄₂ two means compared | Lecture 1 in words, Lecture 4 as code, Lecture 7 as a symbol | – |
+| $s^2,\ s$ | s squared, s | variance and standard deviation from data, with N − 1 | Lecture 7 | units through every step |
+| $\sqrt{\ }$ | root | the side of a square with that area | Lecture 6 in words, Lecture 7 as a symbol | – |
+| $P(A),\ P(A \mid B)$ | P of A; P of A given B | probability; A is a statement true or false for each row; the bar reads “given”: only the rows where B is true are counted | Lecture 7 | "and", "or", "not" as words; no ∩, ∪ |
+| $p$ | p | one probability as a number (one look, a tail area: the p-value) | Lectures 7 and 10 | never a share of work |
+| $y_i$ | y i | the measured value of the pair (xᵢ, yᵢ) | Lectures 7 and 9 | used from Lecture 9 on |
+| $n,\ n_i$ | n, n i | a counted number of events (in a bin, an interval, rows that pass) | Lecture 6 as a picture, Lecture 8 as a symbol | always n ± √n |
+| $\pm$ | plus or minus | one standard error unless the slide says otherwise | Lecture 6 read, Lecture 8 defined | two significant digits |
+| $\mu,\ \sigma$ | mu, sigma | μ the centre of a model: the one number of a constant model, or a Gaussian's centre; σ the width of a Gaussian | Lecture 8 | Greek for the curve, Latin for the data; bare σ only as a Gaussian width |
+| $\sigma_{\bar{x}},\ \sigma_i,\ \sigma_1,\ \sigma_\text{stat}$ | sigma of … | the uncertainty of that thing: σ_x̄ = s/√N, σᵢ, σₐ; σ₁, σ₂ two independent uncertainties; σ_stat, σ_syst | Lectures 8 and 9 | – |
+| $e$ | e | 2.718… | Lecture 8 | – |
+| $\pi$ | pi | 3.14…, known from school; in the Gaussian's height | Lecture 8 | – |
+| $\lvert z \rvert$ | the size of | the size of a number, its sign dropped | Lecture 8 | a and b stay the line's |
+| $z,\ z_i$ | z | a distance counted in uncertainties, (value − reference) / uncertainty; “pull” for a point against a fit, “significance” for a yield, spoken “five sigma” | Lectures 8, 9 and 10 | keeps its sign; never the neuron's sum; one letter in all three lectures; a peak's own (m − μ) ÷ σ is not called z |
+| $c$ | c | speed of light | Lecture 8 | never a threshold: a threshold is "the cut" |
+| $h$ | h | a small nudge of an input | Lecture 8, For the Curious; Lecture 9 | – |
+| $f(x) = a x + b$ | f of x | slope a (unit of y per unit of x), constant term b; in a neuron b is the bias | Lecture 4 as a rate in words, Lecture 9 | axes named in words where a letter would clash (Lecture 9's planets) |
+| $\hat{\mu},\ \hat{a},\ \hat{y}$ | mu hat | computed from the fit or the model, not measured | Lectures 9 and 14 | – |
+| $d_i$ | d i | the miss, yᵢ − f(xᵢ): data minus model | Lecture 9 | one sign everywhere |
+| $S$ | S | the sum of the squared misses, Σ dᵢ² | Lecture 9 | never a speed-up or a signal |
+| $\frac{dS}{d\mu}$ | d S by d mu | the slope of S in μ: how fast S changes | Lecture 9 | written stacked |
+| $\frac{\partial S}{\partial a}$ | partial S by partial a | the slope of S in a with the others held: the partial derivative | Lecture 9 | no ∇, no bold vectors |
+| $\eta$ | eta | the step size | Lectures 9 and 14 | – |
+| $\leftarrow$ | becomes | the update: the left side takes the value of the right | Lectures 9 and 14 | – |
+| $\chi^2$ | chi squared | the sum of the squared pulls, Σ zᵢ² | Lecture 9 (Lecture 6 in words only) | – |
+| $\Delta$ | change in | the change of what follows it; Δχ² = 1 marks the ± of a fitted parameter | Lecture 9 | – |
+| $\le$ | at most | the left side is smaller than or equal to the right | Lecture 10 ("<" in Lecture 4, as code) | – |
+| $m$ | m | invariant mass: the mass of the pair, computed from the two momenta | Lecture 10 | – |
+| $N_\text{sig},\ N_\text{bkg}$ | N sig, N background | yields of signal and background: the numbers of signal and of background candidates | Lecture 10 | not S and B |
+| $\log_2 N$ | log two of N | how many halvings bring N down to 1 | Lecture 12 | the base is always written |
+| $O(N)$ | order N | how a cost grows with N, constant factors dropped | Lecture 12, For the Curious | For the Curious only |
+| $f$ | f | the share of the work that splits | Lecture 13 | cores written as a word in the formula |
+| $x_1,\ x_2;\ w_1,\ w_2$ | x one, x two; w one, w two | two inputs of a neuron and their weights: two columns of one row, or the two numbers of a word | Lecture 14 | here the small number is the column; in xᵢ of Lecture 7 it is the row |
+| $j$ | j | which column, feature or parameter | Lecture 14 | For the Curious only in Lecture 14 |
+| $u$ | u | the score, w₁x₁ + w₂x₂ + b | Lecture 14 | not z |
+| $\ln$ | natural log | the power of e that gives the number after it | Lecture 9, For the Curious; Lecture 14 | – |
+| $T$ | T | softmax temperature | Lecture 14 | nothing else |
 
 ## Written as words
 
@@ -80,11 +80,11 @@ Symbols the lectures do not write, and why.
 | p and s as shares of work | p is a probability, s a standard deviation; the share of work is f |
 | letters for a float's parts | sign × digits × 10^power in words |
 
-## New symbols per week
+## New symbols per lecture
 
 The most a lecture introduces before its For the Curious slides.
 
-| Week | New symbols, at most | Which |
+| Lecture | New symbols, at most | Which |
 | --- | --- | --- |
 | 1 | 2 | 2^k and ≈; the fraction bar is explained here too |
 | 2 | 0 | none |
@@ -92,7 +92,7 @@ The most a lecture introduces before its For the Curious slides.
 | 4 | 0 | none |
 | 5 | 0 | none |
 | 6 | 0 | none |
-| 7 | 9 | N, i, xᵢ, Σ, x̄, s² and s, √, P(A) and P(A \| B), p; yᵢ is named here and used from week 9 on |
+| 7 | 9 | N, i, xᵢ, Σ, x̄, s² and s, √, P(A) and P(A \| B), p; yᵢ is named here and used from Lecture 9 on |
 | 8 | 8 | n, z, e, μ and σ, σ with a subscript, ±, c, \| \|; π is known from school |
 | 9 | 11 | dᵢ, S, h, dS/dμ, the hat, ←, η, f(x) = a x + b, ∂, χ², Δ |
 | 10 | 5 | m, N_bkg, N_sig, p as a tail area, ≤ ("at most", in a table) |
