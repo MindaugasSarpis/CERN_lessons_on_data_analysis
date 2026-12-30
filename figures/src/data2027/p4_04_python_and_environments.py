@@ -929,7 +929,7 @@ def traceback_fixes(case2: dict):
          "command": "(analysis) $ python machine_rise.py co2_mm_mlo.csv",
          "output": "the three imports run; run 1 goes on to its fitted lines, 8.10 ppm per decade (1960s) "
                    "to 26.15 (2020s)",
-         "says": "the environment changed: write it down"},
+         "says": "the environment changed; environment.yml records it"},
     ]
     put("run.traceback_case2_fixes", [f["id"] for f in case2["fixes"]], "choices",
         "the two ways out of the ModuleNotFoundError: rise.py's output (run.rise_py); the install's count "

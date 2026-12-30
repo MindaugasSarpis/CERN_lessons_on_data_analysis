@@ -336,7 +336,8 @@ as `rise.py`, which imports only `co2.py` from its own folder, it prints
 `825 8.64 26.34`. Or change the environment: the script imports NumPy,
 pandas and Matplotlib, and `conda install numpy pandas matplotlib` adds the
 three and what they need, 115 packages on Linux; the machine's script then
-runs on to its fitted lines. A changed environment has to be written down.
+runs on to its fitted lines. The second way changes the environment, and
+`environment.yml` records it.
 
 `conda env export --from-history > environment.yml` writes down what was
 asked for: `python=3.14` from conda-forge, and after that install also
@@ -400,8 +401,8 @@ lines are read, the rule for the mark and the Python they ran on.
 
     **A Business School block:** the front, Part 1 and slides 10–24 stand
     alone as "a spreadsheet, a script, and reading code value by value"
-    (53.5 min); slides 44–50 stand alone after slide 11 as "packages and
-    environments" (15.5 min).
+    (54 min); slides 44–50 stand alone after slide 11 as "packages and
+    environments" (17 min).
 
 ## Check yourself
 
