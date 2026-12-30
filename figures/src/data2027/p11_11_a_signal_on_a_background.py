@@ -24,13 +24,16 @@ Writes (lectures/content/data2027/)
                        915 blocks of 100 rows (their three counts, and their
                        counts in 14 bars of 8 MeV/c^2)
   p11_peak.json        PeakFit and PeakValley: the 45 counts, both best fits
-                       with their +-
+                       with their +-; variants: the cross-check's five fits,
+                       each with its own bins
   p11_bumps.json       BumpHunt: the line's 45 values, the seed, the first 100
                        draws (their 45 counts and their largest z)
   p11_closure.json     ClosureTest: 200 seeded samples per planted yield and
                        both procedures' fits (as fixed: with the fitted line's
                        a and b, so the demo draws the fit it reports);
                        two_widths: the same with a peak of two widths planted
+  p11_selections.json  SelectionScan: the 120 selections of slide "The Fitted Mass
+                       Under 120 Selections of Rows", each its 45 counts and fit
   p11_tail.json        GaussianAreas, tail mode: seen − expected with background
                        alone (centre 0, its width) and the excess marked, from
                        the first 100 rows
@@ -714,11 +717,16 @@ def main():
     add("sel.mu_nocut", r(mu0, 6), "MeV/c^2", "", "1864.474")
     add("sel.mu_nocut_err", r(e0, 4), "MeV/c^2", "", "0.096")
     sel = []
-    for cpt, cip, ctau in itertools.product(PT_CUTS, IP_CUTS, TAU_CUTS):
+    sel_rows = []        # SelectionScan: each selection in the order of the three cuts
+    for (ipt, cpt), (iip, cip), (itau, ctau) in itertools.product(
+            enumerate(PT_CUTS), enumerate(IP_CUTS), enumerate(TAU_CUTS)):
         k = keep0 & (pt > cpt) & (ip < cip) & (tau > ctau)
         xs, ns_ = hist(m[k])
         fs = fit_peak(xs, ns_)
         sel.append((fs["p"][1], fs["e"][1]))
+        sel_rows.append({"cuts": [ipt, iip, itau], "rows": int(k.sum()), "counts": ns_.tolist(),
+                         "fit": [r(v, 6) for v in fs["p"]], "err": [r(v, 6) for v in fs["e"]],
+                         "chi2": r(fs["chi2"], 3)})
     sel = np.array(sorted(sel))
     add("sel.n", len(sel), "selections", "6 x 5 x 4", "120")
     add("sel.mu_min", r(sel[0, 0], 5), "MeV/c^2", "", "1864.22")
@@ -1023,6 +1031,35 @@ def main():
     meta = {"_about": "P11 numbers, written by figures/src/data2027/p11_11_a_signal_on_a_background.py",
             "_datasets": datasets}
     write("p11.json", {**meta, **NUM})
+    # SelectionScan (slide "The Fitted Mass Under 120 Selections of Rows"): the 120 fits as fixed
+    # (a Gaussian on a line, 45 bins of 2 MeV/c^2), each with its 45 counts; cuts as indices into
+    # the three lists; TAU = -100 rows left out of all 120 (and of "no cut")
+    write("p11_selections.json", {
+        "bins": {"lo": LO, "hi": HI, "width": BW}, "ref": REF,
+        "cuts": {"PT": {"op": ">", "values": PT_CUTS, "unit": "MeV/c"},
+                 "IPCHI2": {"op": "<", "values": [None if not np.isfinite(v) else v for v in IP_CUTS]},
+                 "TAU": {"op": ">", "values": [None if not np.isfinite(v) else v for v in TAU_CUTS], "unit": "ns"}},
+        "fit_columns": ["N_sig", "mu", "sigma", "a", "b"],
+        "nocut": {"rows": int(keep0.sum()), "mu": r(mu0, 6), "err": r(e0, 6)},
+        "reference": {"mass": PDG_D0_MASS, "err": PDG_D0_MASS_ERR, "edition": "PDG 2026, OUR FIT"},
+        "selections": sel_rows})
+    # PeakFit's variants (slide "Cross-Check: Another Range, Bin Width and Background Shape"):
+    # each fit with its own bins; the model by kind:
+    #   gauss_line     [N_sig, mu, sigma, a, b]
+    #   gauss_parabola [N_sig, mu, sigma, a, b, c]   + c (m - ref)^2
+    #   two_gauss      [N_sig, mu, s1, s2, frac, a, b]  N_sig (frac g(s1) + (1 - frac) g(s2))
+    def var_entry(label, kind, xs, ns_, fv, bw):
+        return {"label": label, "kind": kind,
+                "bins": {"lo": float(xs[0] - bw / 2), "hi": float(xs[-1] + bw / 2), "width": bw,
+                         "centres": xs.tolist(), "counts": ns_.tolist()},
+                "p": [r(v, 6) for v in fv["p"]], "errors": [r(v, 6) for v in fv["e"]],
+                "chi2": r(fv["chi2"], 3), "ndf": fv["ndf"], "pulls": [r(v, 4) for v in fv["pulls"]]}
+    peak_variants = [
+        var_entry("as fixed", "gauss_line", x, n, best, BW),
+        var_entry("range 1830–1900", "gauss_line", xr, nr, variants["range_1830_1900"], BW),
+        var_entry("bins of 3 MeV/c²", "gauss_line", x3, n3, variants["bins_3"], 3.0),
+        var_entry("background a parabola", "gauss_parabola", x, n, variants["parabola"], BW),
+        var_entry("peak of two Gaussians", "two_gauss", x, n, variants["two_gauss"], BW)]
     write("p11_peak.json", {
         "bins": {"lo": LO, "hi": HI, "width": BW, "centres": x.tolist(), "counts": n.tolist()},
         # the line is a (m - ref) + b; the Gaussian's top is N_sig x width / (sigma sqrt(2 pi))
@@ -1031,7 +1068,8 @@ def main():
                  "chi2": best["chi2"], "ndf": best["ndf"], "pulls": [r(v, 4) for v in best["pulls"]]},
         "gauss_only": {"N": gN, "mu": gmu, "sigma": abs(gsg), "errors": go["e"].tolist(),
                        "chi2": go["chi2"], "ndf": go["ndf"]},
-        "reference": {"mass": PDG_D0_MASS, "err": PDG_D0_MASS_ERR, "edition": "PDG 2026, OUR FIT"}})
+        "reference": {"mass": PDG_D0_MASS, "err": PDG_D0_MASS_ERR, "edition": "PDG 2026, OUR FIT"},
+        "variants": peak_variants})
     stops = [100, 200, 300, 500, 1000, 1500, 3000, 10000, 30000, N]
     e1 = np.arange(1808, 1920.001, 1.0)
     e8 = np.arange(1808, 1920.001, 8.0)
