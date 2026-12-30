@@ -361,6 +361,47 @@
    "unit": "values per bin",
    "how": "25.2 × 0.607; 25.25 × 0.6065"
   },
+  "height.mark_counts": {
+   "value": [
+    28,
+    12,
+    10,
+    1,
+    3,
+    1,
+    1
+   ],
+   "unit": "measurements",
+   "how": "the bins holding x̄ + k s, k = 0, −1, +1, −2, +2, −3, +3",
+   "brief": "28, 12, 10, 1, 3, 1, 1",
+   "agrees": true
+  },
+  "height.mark_roots": {
+   "value": [
+    5.29150262,
+    3.46410162,
+    3.16227766,
+    1.0,
+    1.73205081,
+    1.0,
+    1.0
+   ],
+   "unit": "measurements",
+   "how": "√n of each",
+   "brief": "5.3, 3.5, 3.2, 1.0, 1.7, 1.0, 1.0",
+   "agrees": true
+  },
+  "height.top_per_bin": {
+   "value": [
+    39.894228,
+    25.2495114,
+    13.298076
+   ],
+   "unit": "values per 50 km/s bin",
+   "how": "100 × 50 ÷ (σ √(2π)), σ = 50, 79.0, 150",
+   "brief": "39.9, 25.2, 13.3",
+   "agrees": true
+  },
   "slide27.areas_1_2_3": {
    "value": [
     68.2689492,
@@ -2366,6 +2407,38 @@
    "unit": ", , GeV, GeV",
    "how": "Σ weight × mass; Σ weight; the weighted mean; 1 ÷ √(Σ weight)"
   },
+  "combine.equal_sigma": {
+   "value": [
+    125.65,
+    0.4,
+    0.4
+   ],
+   "unit": "GeV",
+   "how": "CMS's σ set to ATLAS's 0.566: the weighted mean (the midpoint), its σ; 0.566 ÷ √2",
+   "brief": "125.65, 0.40, 0.40",
+   "agrees": true
+  },
+  "combine.cms_sigma_2": {
+   "value": [
+    125.948148,
+    0.544331054,
+    92.5925926
+   ],
+   "unit": "GeV, GeV, %",
+   "how": "CMS's σ set to 2.0: the weighted mean, its σ, ATLAS's share of the weight",
+   "brief": "125.95, 0.54, 93",
+   "agrees": true
+  },
+  "combine.cms_sigma_02": {
+   "value": [
+    125.377778,
+    0.188561808
+   ],
+   "unit": "GeV",
+   "how": "CMS's σ set to 0.2 (the slider's lower end): the weighted mean, its σ",
+   "brief": "125.38, 0.19",
+   "agrees": true
+  },
   "sem.ex1": {
    "value": [
     852.4,
@@ -2657,6 +2730,18 @@
    "unit": "",
    "how": "Check Yourself 1, 2, 3, 4, 6, 7 (rate, ±)",
    "brief": "30, 2, 10, −4, 95.4, 4.00, 0.20",
+   "agrees": true
+  },
+  "check.q5": {
+   "value": [
+    0.2,
+    0.632455532,
+    1.0,
+    0.35
+   ],
+   "unit": "mm",
+   "how": "Check Yourself 5: 50.0 ± 0.8 (stat) ± 0.6 (syst) mm, 16 times the data: 0.8 ÷ √16; √(0.2² + 0.6²) (the answer); the total now; (0.8 + 0.6) ÷ 4 (a wrong option)",
+   "brief": "0.20, 0.63, 1.0, 0.35",
    "agrees": true
   }
  }

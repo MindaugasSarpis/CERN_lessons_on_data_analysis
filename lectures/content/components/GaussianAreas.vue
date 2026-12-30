@@ -5,6 +5,8 @@
     <GaussianAreas src="p9_michelson" mode="central" :mu="852.4" :sigma="79.0" :z="1"
                    x-label="speed − 299 000 (km/s)" histogram class="fig-fill mt-sm" />
     <GaussianAreas src="p11_tail" mode="tail" :mu="0" :sigma="9.5" :mark="16.2" class="fig-fill mt-sm" />
+    <GaussianAreas src="p9_michelson" mode="height" :mu="852.4" :sigma="79.0" :mark="1070"
+                   x-label="speed − 299 000 (km/s)" class="fig-fill mt-sm" />
 
   Props
     src, field    the data file and the key of its values ("speed"); its `bins`
@@ -14,6 +16,13 @@
                   on a button: GaussianTail.vue draws it (its header has the
                   props it reads: src, mu, sigma, mark, z, zMax) and this file
                   only hands them on
+                  "height": the height of the curve one, two, three widths
+                  out, against the bins' n ± √n: GaussianHeight.vue draws it
+                  (its header has the props it reads: src, field, mu, sigma,
+                  mark, sigmaMin, sigmaMax, xMin, xMax, yMax, xLabel) and this
+                  file only hands them on; xMin, xMax and yMax left at the
+                  central mode's 400, 1300 and 42 give that mode's own axis
+                  (550 to 1150, top 46)
     mu, sigma     the centre (fixed) and the width shown first
     z             the z shown first
     zMax          the slider of z runs from 0 to this (4); zStops its stops ([1, 2, 3])
@@ -50,6 +59,7 @@ import { useAxis, usePlotBox, pathOf } from './demo/useAxis.js'
 import { fmt } from './demo/fmt.js'
 import { gaussArea, gaussPdf } from './demo/stats.js'
 import GaussianTail from './GaussianTail.vue'
+import GaussianHeight from './GaussianHeight.vue'
 
 const props = defineProps({
   src: { type: String, required: true },
@@ -153,6 +163,22 @@ const label = computed(() => (ready.value ? `the Gaussian with centre ${fmt(prop
     :z="z0"
     :z-max="zMax ?? 6"
     :instruction="instruction || 'Set z and read the tail.'"
+    :sync-id="syncId"
+  />
+  <GaussianHeight
+    v-else-if="mode === 'height'"
+    :src="src"
+    :field="field"
+    :mu="mu"
+    :sigma="sigma"
+    :mark="mark"
+    :sigma-min="sigmaMin"
+    :sigma-max="sigmaMax"
+    :x-min="xMin === 400 ? undefined : xMin"
+    :x-max="xMax === 1300 ? undefined : xMax"
+    :y-max="yMax === 42 ? undefined : yMax"
+    :x-label="xLabel"
+    :instruction="instruction || undefined"
     :sync-id="syncId"
   />
   <DemoFrame v-else class="gar" :ready="ready && mode === 'central'" side="17.5rem" :instruction="instruction || 'Set z and read the shaded share.'">

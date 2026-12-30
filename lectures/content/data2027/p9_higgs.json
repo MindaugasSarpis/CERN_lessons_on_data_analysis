@@ -1,0 +1,23 @@
+{
+ "source": "https://arxiv.org/abs/1207.7214 (Phys. Lett. B 716 (2012) 1-29) ; https://arxiv.org/abs/1207.7235 (Phys. Lett. B 716 (2012) 30)",
+ "quote": "ATLAS: 'a measured mass of 126.0 +/- 0.4(stat) +/- 0.4(sys) GeV'; CMS: 'a fit to these signals gives a mass of 125.3 +/- 0.4 (stat.) +/- 0.5 (syst.) GeV'",
+ "quantity": "mass",
+ "unit": "GeV",
+ "how": "σ = the statistical and the systematic ± added in squares; the demo CombineTwo weights each by 1 ÷ σ²",
+ "measurements": [
+  {
+   "name": "ATLAS",
+   "value": 126.0,
+   "stat": 0.4,
+   "syst": 0.4,
+   "sigma": 0.565685
+  },
+  {
+   "name": "CMS",
+   "value": 125.3,
+   "stat": 0.4,
+   "syst": 0.5,
+   "sigma": 0.640312
+  }
+ ]
+}

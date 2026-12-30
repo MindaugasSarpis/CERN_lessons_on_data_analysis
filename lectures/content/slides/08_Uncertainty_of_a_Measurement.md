@@ -460,11 +460,12 @@ class: demo
 
 # The ± of the Mean Interval by a Nudge of the **Rate**
 
-<div class="note-text">Propagation: push the rate by its ±, read how far the interval moves: 1.937 ± 0.019 s.</div>
+<div class="note-text">Nudge: a small push of the input. Propagation: the ± of the rate carried through 1 ÷ rate.</div>
 
-<PropagateBand src="p9_rutherford" field="rate" fn="1 / x" :x-min="0.1" :x-max="1.0" x-label="rate (per s)" y-label="mean interval (s)" instruction="Nudge the rate by its ±; read the change of the interval." class="fig-fill mt-sm" />
+<PropagateBand src="p9_rutherford" field="rate" fn="1 / x" :x-min="0.1" :x-max="1.0" x-label="rate (per s)" y-label="mean interval (s)" guess mark-label="1910" instruction="Nudge the rate by its ±; read the change of the interval." class="fig-fill mt-sm" />
 
 <!--
+**Ask:** the rate is known to 1.0%; the mean time between two particles, 1 ÷ rate = 1.937 s: to what ±? A guess in seconds, before the nudge.
 **Do:** press "nudge +σ": rate 0.5213 → 1.9183 s, a change of −0.0189 s. Press "nudge −σ": rate 0.5111 → 1.9566 s, +0.0194 s; the result row: 1.937 ± 0.019 s. Press 0.05 under the σ slider: −0.171 and +0.208 s, no longer even.
 **Say:** the band of the output is the band of the input, carried through the curve. It works for any expression that can be evaluated twice.
 **If asked:** press 0.0051 under the σ slider, then 0.2 under the rate slider: −0.124 and +0.131 s; the curve is steeper there.
@@ -526,109 +527,26 @@ z: how many widths a value lies from the centre.
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
-# The Histogram at the Centre and One, Two, Three Widths **Out**
+# The Height of the Curve One, Two, Three Widths **Out**
 
-<div class="grid-side gap-md mt-sm">
+<div class="note-text">
 
-<img class="fig fig-fill" src="/figures/viz_p09_gauss_2.svg">
-
-<div class="card card-primary pad-compact table-compact">
-
-| z | Values in the bin |
-|--|--|
-| 0 | 28 (27 beside it) |
-| −1, +1 | 12, 10 |
-| −2, +2 | 1, 3 |
-| −3, +3 | 1, 1 |
+Centre μ = $\bar{x}$ = 852.4, width σ = s = 79.0 km/s · height ÷ top = $e^{-z^2/2}$, e = 2.718…
 
 </div>
 
-</div>
-
-<div class="note-text mt-sm">Most values near the centre, fewer and fewer farther out, alike on both sides.</div>
+<GaussianAreas src="p9_michelson" mode="height" :mu="852.4" :sigma="79.0" :mark="1070" x-label="speed − 299 000 (km/s)" instruction="Move the value; then show the curve and its widths." class="fig-fill mt-sm" />
 
 <!--
-**Say:** one peak; one width out the bins hold less than half of the top; three widths out, one value each.
-(~1.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Heights as Powers of **e**
-
-<div class="fig-fill grid-side mt-sm">
-
-<img class="fig" src="/figures/viz_p09_gauss_3.svg">
-
-<div>
-
-<div class="card card-primary pad-compact">
-
-e = 2.718…, a fixed number, as π = 3.14… is.
-
-</div>
-
-<div class="mt-md">
-
-<FormulaSteps steps="
-  \frac{\text{height}}{\text{top}} = e^{−\frac{z^2}{2}}
-" />
-
-</div>
-
-</div>
-
-</div>
-
-<div v-click="1" class="mt-sm">
-
-<FormulaSteps mode="morph" at="2" steps="
-  z = 1 : \; e^{−0.5} = \frac{1}{\sqrt{2.718}} = \frac{1}{1.6487} = 0.607
-  z = 2 : \; e^{−2} = \frac{1}{2.718^2} = \frac{1}{7.39} = 0.135
-  z = 3 : \; e^{−4.5} = \frac{1}{e^{4.5}} = \frac{1}{90.0} = 0.011
-" />
-
-</div>
-
-<!--
-**Say:** the square makes left and right alike; the minus makes it fall; z² makes it fall faster and faster. One width out the curve is at six tenths of its top; two out, one seventh; three out, one hundredth.
+**Do:** the opening state: the value at 1070, z = +2.75, its bin 1050–1100 holds 1 ± 1.0. Press 620 under the value slider: z = −2.94. Press 852.4: z = 0, the bin holds 28 ± 5.3.
+**Ask:** the curve's top is the centre's bin; one width out, how high is it, as a share of the top?
+**Do:** press "curve", then "widths": one width out 0.607 of the top, two out 0.135, three out 0.011; per bin 25.2, 15.3, 3.4, 0.28 against 28; 12 and 10; 1 and 3; 1 and 1. Press 50, then 150 under the σ slider: the top 39.9, then 13.3 per bin.
+**Say:** read μ "mu" and σ "sigma": Greek for the curve, Latin for the data. The square makes left and right alike; the minus makes it fall, faster and faster. e is a fixed number, as π is.
 **If asked:** why e and not 10: with e the areas come out simplest; any base gives the same shape with another width.
-(~3 min)
--->
-
----
-hideInToc: true
----
-
-# The Centre μ and the Width σ of the **Curve**
-
-<div class="grid-side gap-md mt-sm">
-
-<img class="fig fig-fill" src="/figures/viz_p09_gauss_3_curve.svg">
-
-<div>
-
-<div class="card card-primary pad-compact">
-
-μ: the centre of the curve. σ: its width.
-
-</div>
-
-<div class="note-text mt-md">Greek for the curve, Latin for the data: μ = x̄ = 852.4, σ = s = 79.0 km/s.</div>
-
-</div>
-
-</div>
-
-<!--
-**Say:** read "mu" and "sigma". The curve is laid on the data by giving it the data's mean and standard deviation; one width out is 773.4 and 931.4, in km/s minus 299 000.
-(~1.5 min)
+(~4.5 min)
 -->
 
 ---
@@ -935,7 +853,7 @@ $\sigma_{\bar{x}}$ is the uncertainty of the mean, its standard error.
 
 </div>
 
-<div class="note-text mt-md">The mean of 100 runs wanders a tenth as far as one run.</div>
+<div class="note-text mt-md">The mean of 100 runs scatters a tenth as much as one run.</div>
 
 <!--
 **Say:** the mean is the sum divided by N, and a fixed divisor divides the uncertainty too, as for the share and the rate. This is the 7.9 of the opening. It holds for independent runs.
@@ -1332,40 +1250,21 @@ class: cern
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # Two Measurements of One Quantity, **Combined**
 
-<div class="card card-primary pad-compact mt-sm">
+<div class="note-text">σ = s ÷ √N, so N = s² ÷ σ²: weight 1 ÷ σ². Combined: the weighted mean, σ = 1 ÷ √(sum of the weights).</div>
 
-σ = s ÷ √N, so N = s² ÷ σ²: a measurement counts as much as 1 ÷ σ², its weight.
-
-</div>
-
-<div class="card card-primary pad-compact table-compact mt-sm">
-
-| | Mass (GeV) | σ | Weight, 1 ÷ σ² | Share |
-|--|--|--|--|--|
-| ATLAS | 126.0 | 0.566 | 3.125 | 56% |
-| CMS | 125.3 | 0.640 | 2.439 | 44% |
-
-</div>
-
-<div class="mt-md">
-
-<FormulaSteps steps="
-  \text{weighted mean} = \frac{3.125 \times 126.0 + 2.439 \times 125.3}{3.125 + 2.439}
-  = \frac{699.4}{5.564} = 125.69 \; \text{GeV}
-  \sigma = \frac{1}{\sqrt{3.125 + 2.439}} = 0.42 \; \text{GeV}
-" />
-
-</div>
+<CombineTwo src="p9_higgs" instruction="Predict the combined ±; then combine and move CMS." class="fig-fill mt-sm" />
 
 <!--
-**Say:** the mean of N runs has σ = s ÷ √N; turned round, σ tells how many runs a measurement is worth, N = s² ÷ σ². The s is the same for both, so it drops out and 1 ÷ σ² is left as the weight. Joining two sets of runs adds their N, so the weights add, and σ of the result is 1 ÷ √(their sum): 125.69 ± 0.42 GeV, narrower than either.
-**Ask:** what does this give for two equal σ? Weights one half each, and σ ÷ √2: s ÷ √N with N = 2.
+**Ask:** the combined mass: will its ± be narrower than both, between the two, or wider? Hands up for each.
+**Do:** press "combine": 125.69 ± 0.42 GeV, narrower than either; weights 3.125 and 2.439, shares 56% and 44%. Press 0.566 under CMS's σ, ATLAS's own σ: the two weigh the same, the result is the midpoint 125.65, ± 0.40 = 0.566 ÷ √2. Press 2.0: 125.95 ± 0.54, ATLAS has 93% of the weight. Drag CMS's mass: z, ATLAS − CMS, +0.8 at 125.3.
+**Say:** the mean of N runs has σ = s ÷ √N; turned round, σ tells how many runs a measurement is worth. The s is the same for both, so 1 ÷ σ² is left as the weight. Joining two sets of runs adds their N, so the weights add.
 **If asked:** it takes the two systematic parts as independent, as two different detectors nearly are. With all the data of 2011 and 2012 the experiments combined to 125.09 ± 0.21 ± 0.11 GeV in 2015 (Particle Data Group, pdglive.lbl.gov, H, mass).
-(~2.5 min)
+(~3.5 min)
 -->
 
 ---
@@ -1397,7 +1296,7 @@ No: z = 70.7 ÷ 24.6 = 2.9. Both ± × 1.95 (block means): yes, z = 1.5.
 hideInToc: true
 ---
 
-# Four Times the **Data**
+# Statistical and Systematic ± with Four Times the **Data**
 
 <QuickCheck>
 <template #task>
@@ -1551,7 +1450,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Relative uncertainty of a count: √n ÷ n = 1 ÷ √n. A hundred times the count, a tenth of the relative ±.</div>
+<div class="note-text mt-md">Relative uncertainty of a count: √n ÷ n = 1 ÷ √n. 100 times the count: relative ± 10 times smaller.</div>
 
 ---
 hideInToc: true
@@ -1739,10 +1638,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="The Higgs boson mass in 2015: 125.09 ± 0.21 (statistical) ± 0.11 (systematic) GeV. With four times the data, which part halves?"
-  :options="['The statistical one', 'The systematic one', 'Both', 'Neither']"
-  :correct="0"
-  explanation="The statistical part narrows as 1 ÷ √N: 0.21 ÷ 2 = 0.105. The systematic part does not narrow with more data."
+  question="A length: 50.0 ± 0.8 (statistical) ± 0.6 (systematic) mm. With 16 times the data, the total ±?"
+  :options="['0.25 mm', '0.35 mm', '0.63 mm', '1.0 mm']"
+  :correct="2"
+  explanation="Only the statistical part narrows: 0.8 ÷ √16 = 0.2. The two add in squares: √(0.2² + 0.6²) = 0.63 mm."
 />
 
 ---

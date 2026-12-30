@@ -13,6 +13,9 @@
     xLo, xHi      the slider of x (0.2 to 0.9); sigmaMin, sigmaMax the slider of σ (0.001 to 0.1)
     sigmaStops    the σ printed under its slider (the file's, half the largest, the largest)
     window        the half-width of the right plot in σ (2.6)
+    guess         the output's band and its two ticks stay hidden until the nudges
+                  are pressed, so the room can guess the ± first (off: shown at once)
+    markLabel     a short label at the point on the left plot ("1910"); it is not wrapped, so keep it to a few characters
     xLabel, yLabel   "quantity (unit)": the names and units of the readout come from them
     instruction, syncId
 
@@ -69,6 +72,8 @@ const props = defineProps({
   sigmaMax: { type: Number, default: 0.1 },
   sigmaStops: { type: Array, default: null },
   window: { type: Number, default: 2.6 },
+  guess: { type: Boolean, default: false },
+  markLabel: { type: String, default: '' },
   xLabel: { type: String, default: 'x' },
   yLabel: { type: String, default: 'y' },
   instruction: { type: String, default: 'Nudge the input by its ±; read the change of the output.' },
@@ -104,6 +109,10 @@ const yMinus = computed(() => f(x.value - sigma.value))
 const dPlus = computed(() => round(yPlus.value, D) - round(y0.value, D))
 const dMinus = computed(() => round(yMinus.value, D) - round(y0.value, D))
 const half = computed(() => Math.abs(yMinus.value - yPlus.value) / 2)
+// guess: the output's band once both nudges are pressed, each tick with its own nudge
+const showOut = computed(() => !props.guess || (state.plus && state.minus))
+const showPlus = computed(() => !props.guess || state.plus)
+const showMinus = computed(() => !props.guess || state.minus)
 
 // ---- the whole curve
 const boxA = usePlotBox()
@@ -133,7 +142,7 @@ const win = computed(() => {
 })
 const axB = useAxis(() => ({
   x: { min: win.value.a, max: win.value.b, ticks: [x.value - sigma.value, x.value, x.value + sigma.value], format: (v) => fmt(v, { digits: D }), label: props.xLabel },
-  y: { min: win.value.lo, max: win.value.hi, ticks: [yPlus.value, y0.value, yMinus.value], format: (v) => fmt(v, { digits: D }), label: false },
+  y: { min: win.value.lo, max: win.value.hi, ticks: [showPlus.value ? yPlus.value : null, y0.value, showMinus.value ? yMinus.value : null].filter((v) => v !== null), format: (v) => fmt(v, { digits: D }), label: false },
   margin: { l: 58 },
 }), boxB)
 const pathB = computed(() => pathOf(axB.value, f, win.value.a, win.value.b, 160))
@@ -183,7 +192,7 @@ const table = computed(() => {
   if (state.minus) rows.push({ id: 'minus', x: fmt(x.value - sigma.value, { digits: D }), y: fmt(yMinus.value, { digits: D }), d: fmt(dMinus.value, { digits: D, sign: true }) })
   return rows
 })
-const top = computed(() => [{ label: xp.value.name, value: `${fmt(x.value, { digits: D })} ± ${fmt(sigma.value, { digits: D })}`, unit: xp.value.unit }])
+const top = computed(() => [{ label: `${xp.value.name} ± *σ*`, value: `${fmt(x.value, { digits: D })} ± ${fmt(sigma.value, { digits: D })}`, unit: xp.value.unit }])
 const result = computed(() => (state.plus && state.minus ? [{ label: yp.value.name, value: pm(y0.value, half.value), unit: yp.value.unit, tone: 'out' }] : []))
 const label = computed(() => (ready.value ? `${yp.value.name} against ${xp.value.name}: ${fmt(x.value, { digits: D })} plus or minus ${fmt(sigma.value, { digits: D })} gives ${fmt(y0.value, { digits: D })}` : ''))
 </script>
@@ -194,10 +203,11 @@ const label = computed(() => (ready.value ? `${yp.value.name} against ${xp.value
       <DemoPlot v-slot="{ id }" :box="boxA" :label="label">
         <g v-if="axA.ready" :clip-path="`url(#${id})`">
           <path class="ppb-in" :d="mA.input" />
-          <path class="ppb-out" :d="mA.output" />
+          <path v-if="showOut" class="ppb-out" :d="mA.output" />
           <path class="dm-ref" :d="mA.guide" />
           <path class="dm-line" :d="pathA" />
           <circle class="dm-dot-fg" :cx="mA.px" :cy="mA.py" r="4.5" />
+          <text v-if="markLabel" class="dm-text dm-halo" :x="mA.px + 10" :y="mA.py - 12">{{ markLabel }}</text>
           <text class="dm-text dm-halo" :x="axA.box.r - 10" :y="axA.box.t + 18" text-anchor="end">{{ yp.name }} = {{ curve.text(xp.name) }}</text>
         </g>
         <DemoAxes :axis="axA" :clip="id" />
@@ -205,7 +215,7 @@ const label = computed(() => (ready.value ? `${yp.value.name} against ${xp.value
       <DemoPlot v-slot="{ id }" :box="boxB" :label="`the same curve from ${fmt(win.a, { digits: D })} to ${fmt(win.b, { digits: D })}`">
         <g v-if="axB.ready" :clip-path="`url(#${id})`">
           <path class="ppb-in" :d="mB.input" />
-          <path class="ppb-out" :d="mB.output" />
+          <path v-if="showOut" class="ppb-out" :d="mB.output" />
           <line class="ppb-tangent" :x1="mB.tangent.x1" :y1="mB.tangent.y1" :x2="mB.tangent.x2" :y2="mB.tangent.y2" />
           <path class="dm-ref" :d="mB.guide" />
           <path v-if="state.plus" class="ppb-guide" :d="mB.plus" />
