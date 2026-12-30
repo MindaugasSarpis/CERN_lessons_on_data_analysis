@@ -1266,7 +1266,7 @@ hideInToc: true
 class: fill
 ---
 
-# Days of 25 °C or More: Running Total and Yearly **Counts**
+# Days of 25 °C or More, Added Up and per **Year**
 
 <div class="grid-2 gap-md mt-sm">
 
