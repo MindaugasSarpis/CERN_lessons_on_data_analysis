@@ -17,7 +17,7 @@ sentences what the slides leave to the spoken word.
 the fraction bar); [Inside a Computer](lecture_2.md) (floating-point
 numbers); [The Command Line](lecture_3.md) (a typed command, `PATH`, a
 script; the remainder).
-**Used later in:** Git and GitHub, Alone and Together (the folder under
+**Used later in:** Git and GitHub (the folder under
 Git; a script built of this lecture's constructs); Data Visualisation (a
 loop that counts); Describing Data and Probability (the running total as
 Σ); [Fitting by Gradient Descent](lecture_9.md) (a rate as a slope);

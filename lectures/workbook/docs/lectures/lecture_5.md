@@ -1,4 +1,4 @@
-# 5: Git and GitHub, Alone and Together
+# 5: Git and GitHub
 
 Who changed one line of a file, and when? The lecture answers on two
 histories. The first is ROOT's, CERN's data-analysis framework: 99 890

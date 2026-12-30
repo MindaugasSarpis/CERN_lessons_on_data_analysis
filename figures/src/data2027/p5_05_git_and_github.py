@@ -1,4 +1,4 @@
-"""Numbers of week P5, "Git and GitHub, Alone and Together" (05-git-and-github).
+"""Numbers of week P5, "Git and GitHub" (05-git-and-github).
 
 Run with the canonical environment, isolated:
 

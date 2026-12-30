@@ -1,4 +1,4 @@
-# The Seminars: How They Work
+# How the Seminars Work
 
 Every lecture is paired with a **hands-on seminar** of the same number, from
 Seminar 1 with Lecture 1 to Seminar 14 with Lecture 14. A seminar takes

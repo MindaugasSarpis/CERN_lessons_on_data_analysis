@@ -1,6 +1,6 @@
 # Seminar 5 · Git and GitHub
 
-**Paired lecture:** 05 Git and GitHub, Alone and Together · **Format:** a showcase, then a problem, in class
+**Paired lecture:** 05 Git and GitHub · **Format:** a showcase, then a problem, in class
 
 <!-- ~120 min: the length pnpm timing:check reads -->
 

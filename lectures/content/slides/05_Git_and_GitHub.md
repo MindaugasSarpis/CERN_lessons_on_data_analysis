@@ -1,6 +1,6 @@
 ---
 layout: cover
-title: "Git and GitHub, Alone and Together"
+title: "Git and GitHub"
 aims: [reproducibility, data-and-files]
 ---
 

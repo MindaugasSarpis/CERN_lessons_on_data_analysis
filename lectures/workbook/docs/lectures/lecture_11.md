@@ -15,7 +15,7 @@ leave to the spoken word.
 
 **Uses:** [The Command Line](lecture_3.md) (a script, exit status,
 checksum), [Python and Environments](lecture_4.md) (`environment.yml`),
-[Git and GitHub, Alone and Together](lecture_5.md) (commit, clone),
+[Git and GitHub](lecture_5.md) (commit, clone),
 [Describing Data and Probability](lecture_7.md) (the mean),
 [Uncertainty of a Measurement](lecture_8.md) (| |, the size of a number;
 ±, and the ± of two independent numbers added or subtracted, restated on

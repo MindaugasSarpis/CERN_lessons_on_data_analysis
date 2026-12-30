@@ -1,4 +1,4 @@
-"""Static figures of P5, "Git and GitHub, Alone and Together" (course 2027).
+"""Static figures of P5, "Git and GitHub" (course 2027).
 
 Family p05: public/figures/viz_p05_*.svg, built with
 

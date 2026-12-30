@@ -60,7 +60,7 @@ nav:
       - 02 Inside a Computer: lectures/lecture_2.md
       - 03 The Command Line: lectures/lecture_3.md
       - 04 Python and Environments: lectures/lecture_4.md
-      - 05 Git and GitHub, Alone and Together: lectures/lecture_5.md
+      - 05 Git and GitHub: lectures/lecture_5.md
       - 06 Data Visualisation: lectures/lecture_6.md
       - 07 Describing Data and Probability: lectures/lecture_7.md
       - 08 Uncertainty of a Measurement: lectures/lecture_8.md

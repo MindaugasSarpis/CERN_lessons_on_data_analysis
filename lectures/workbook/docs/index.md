@@ -1,18 +1,13 @@
 # Workbook
 
-Notes for **Best Research and Data Analysis Practices from CERN**, autumn
-2027: fourteen lectures, each followed by its seminar, then the project
+Notes for **Best Research and Data Analysis Practices from CERN**, 2027:
+fourteen lectures, each followed by its seminar, then the project
 presentations. The Faculty of Physics gives one lecture and its seminar a
-week; the Business School gives them in blocks of several a day. The lectures are Slidev decks; this workbook holds a
-page of notes for each lecture and the page of each hands-on seminar.
-Seminar N goes with Lecture N.
-
-## Today: a lecture and its seminar
-
-| | Page |
-|--|--|
-| Lecture | The page with the lecture's number, under [Lecture notes](#lecture-notes) |
-| Seminar | The page with the same number, in the table of the [Overview](seminars/overview.md#questions) |
+week; the Business School gives them in blocks of several a day. The
+lectures are Slidev decks; this workbook holds a page of notes for each
+lecture and the page of each hands-on seminar. Seminar N goes with Lecture
+N: its page is under [Lecture notes](#lecture-notes), the seminar's in the
+table of the [Overview](seminars/overview.md#questions).
 
 ## Setup
 
@@ -43,7 +38,7 @@ The seminar pages are in the **Seminars** section of the navigation.
 2. [Inside a Computer](lectures/lecture_2.md)
 3. [The Command Line](lectures/lecture_3.md)
 4. [Python and Environments](lectures/lecture_4.md)
-5. [Git and GitHub, Alone and Together](lectures/lecture_5.md)
+5. [Git and GitHub](lectures/lecture_5.md)
 6. [Data Visualisation](lectures/lecture_6.md)
 7. [Describing Data and Probability](lectures/lecture_7.md)
 8. [Uncertainty of a Measurement](lectures/lecture_8.md)

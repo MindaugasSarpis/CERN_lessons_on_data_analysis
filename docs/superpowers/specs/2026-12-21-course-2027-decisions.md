@@ -262,3 +262,17 @@ change. Newest at the bottom.
      now is the 2027 list, and that list links `/2026/`.
   3. **The trial for "really impressive" is Lecture 2, Inside a Computer** (the binary
      lecture), in place of the proposed Lecture 11; Home runs it as its own work.
+
+## The rebuild of 31 December 2026 (plan: `2026-12-31-course-2027-rebuild-plan.md`)
+
+Taken on defaults after the owner's "go"; each is easy to change.
+
+- **D1** "16 lectures in February over 6 days" read as the Business School's 16 sessions; the course stays 14 lectures with their seminars. The block plan is in `docs/curriculum-2027/`.
+- **D2** Lecture 1 gets the run sheet of plan section 3 (a CERN opening, four new interactive parts), about 133 min, no cut.
+- **D3** A new look for all decks, designed on Fable (item S1); the stage kit of the Lecture 2 and 10 trials is an input to it, not the answer.
+- **D4** No GPU 3D: rule 5 (every figure vector) and the projector risk; the CERN visuals are SVG components.
+- **D5** explain3d stays at v0.12.1; the 2D demo engine is not built in this pass.
+- **D6** Lecture 9 goes from about 132 to about 122 min by the cuts of the survey.
+- **D7** "Git and GitHub, Alone and Together" is renamed "Git and GitHub" (unslop: a slogan pair); slug unchanged.
+- **D8** The content of the Lecture 2 and 10 trials is kept (MassIntoBits, SignalGrows) and rebased in their lecture items.
+- **Workbook front page**: the "Today" table removed (it repeated "Seminar N goes with Lecture N"); "autumn 2027" → "2027"; the overview is titled "How the Seminars Work".
