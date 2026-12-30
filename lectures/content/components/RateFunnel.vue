@@ -3,7 +3,8 @@
   logarithmic axis: the bunch crossings, what goes on after the first level,
   what is stored.
 
-    <RateFunnel src="p13_trigger_rates" experiment="atlas" class="fig-fill mt-sm" />
+    <RateFunnel src="p13_trigger_rates" class="fig-fill mt-sm" />
+    <RateFunnel src="p13_trigger_rates" experiment="lhcb" bytes class="fig-fill mt-sm" />
 
   Props
     src         the data file (data2027/<src>.json, written by
@@ -11,9 +12,18 @@
                 number there with its source and the quoted line): experiments
                 ({ id, name, in_hz, first_level_hz, keep_first,
                 first_level_time_us, first_level_time_text, stored_hz; for
-                LHCb bytes_in_per_s, bytes_stored_per_s, bytes_stored_source,
-                disk_bytes }), slider_stops, axis_hz
-    experiment  the experiment shown first (its id)
+                experiment with bytes: bytes_in_per_s, bytes_in_label,
+                bytes_stored_per_s, bytes_stored_source, disk_bytes }),
+                slider_stops, axis_hz
+    experiment  the experiment shown first (its id); unset: the first in the
+                file, LHCb since 31 Dec 2026 (it was ATLAS; experiment="atlas"
+                still opens on ATLAS). The buttons follow the file's order:
+                LHCb, ATLAS, CMS.
+    bytes       (added 31 Dec 2026, off by default) the bytes a second for
+                every experiment the file gives them for: under each bar, and
+                in the readout in place of "the next level keeps" and
+                "stored". Off: bytes only for an experiment without a stored
+                rate in crossings (LHCb), as before.
     syncId      a suffix for a second copy on one slide
 
   Controls. A button per experiment sets the slider to that experiment's own
@@ -27,7 +37,9 @@
   crossings a second is not published (LHCb) gets no third bar; its file
   gives bytes: read out, go on = read out ÷ the slider's number, the seconds
   that fill the file's disk, and the bytes stored a second with their source.
-  No chip is named here.
+  With `bytes`, ATLAS and CMS get the same bytes: all crossings at the
+  published event size, go on = that ÷ the slider's number, the disk, and
+  the bytes stored. No chip is named here.
 
   Numbers checked (data2027/p13_trigger_rates.json; p13.json atlas_*, cms_*,
   lhcb_*)
@@ -42,6 +54,10 @@
             a 1 TB disk full after 6 s; about 10 GB a second stored
             at 1 in 60: 500 kHz, 83 GB, 12 s · at 1 in 10: 3 MHz, 500 GB, 2 s ·
             at 1 in 10 000: 3 kHz, 500 MB, 33 min
+    bytes   ATLAS 120 TB a second (40 MHz × 3.0 MB), 300 GB go on, 1 TB disk
+            in 3.3 s, about 6 GB a second stored (ATLAS Run 3, Figure 1) ·
+            CMS 64 TB (40 MHz × 1.6 MB), 176 GB go on, 5.7 s, about 5.6 GB
+            stored (5 kHz × 1.6 MB × 0.70, its compression)
 -->
 <script setup>
 import { computed } from 'vue'
@@ -59,6 +75,7 @@ import { fmt } from './demo/fmt.js'
 const props = defineProps({
   src: { type: String, required: true },
   experiment: { type: String, default: '' },
+  bytes: { type: Boolean, default: false },
   syncId: { type: String, default: '' },
 })
 
@@ -87,7 +104,7 @@ const S = computed(() => {
     out.second = after / out.stored
     out.overall = e.in_hz / out.stored
   }
-  if (e.bytes_in_per_s != null) {
+  if (e.bytes_in_per_s != null && (props.bytes || e.stored_hz == null)) {
     out.bytesIn = e.bytes_in_per_s
     out.bytesOn = e.bytes_in_per_s / keep.value
     out.fill = e.disk_bytes / out.bytesOn
@@ -124,7 +141,7 @@ const rows = computed(() => {
       sub: s.bytesOn ? `${bytes(s.bytesOn)} a second` : e.first_level_time_us != null ? `each decision: ${e.first_level_time_text}` : '',
     },
     s.stored != null
-      ? { name: 'stored', hz: s.stored, text: `${rate(s.stored)} · ${s.all ? 'all of them' : oneIn(s.second)}`, sub: '' }
+      ? { name: 'stored', hz: s.stored, text: `${rate(s.stored)} · ${s.all ? 'all of them' : oneIn(s.second)}`, sub: s.bytesIn != null && e.bytes_stored_per_s ? `about ${bytes(e.bytes_stored_per_s)} a second` : '' }
       : { name: 'stored', hz: null, text: e.bytes_stored_per_s ? `about ${bytes(e.bytes_stored_per_s)} a second` : '', sub: '' },
   ]
   const band = A.box.h / list.length
@@ -145,13 +162,13 @@ const readout = computed(() => {
   const e = E.value
   const s = S.value
   const out = [{ label: 'crossings that go on', value: rate(s.after) }]
-  if (s.stored != null) {
+  if (s.stored != null && s.bytesIn == null) {
     out.push({ label: 'the next level keeps', value: s.all ? 'all of them' : oneIn(s.second) })
     out.push({ label: 'stored', value: rate(s.stored) })
-    out.push({ label: 'kept overall', value: oneIn(s.overall), tone: 'accent' })
   }
+  if (s.stored != null) out.push({ label: 'kept overall', value: oneIn(s.overall), tone: 'accent' })
   if (s.bytesIn != null) {
-    out.push({ label: 'read out a second', value: bytes(s.bytesIn) })
+    out.push({ label: e.bytes_in_label ?? 'read out a second', value: bytes(s.bytesIn) })
     out.push({ label: 'go on a second', value: bytes(s.bytesOn), tone: 'accent' })
     out.push({ label: `a ${bytes(e.disk_bytes)} disk is full in`, value: seconds(s.fill) })
     if (e.bytes_stored_per_s) out.push({ label: 'stored a second', value: `about ${bytes(e.bytes_stored_per_s)}`, note: e.bytes_stored_source })
