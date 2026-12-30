@@ -157,8 +157,8 @@ blocks of 100 rows, two in three give a z between 1.4 and 4.1; the median
 is 2.7, and 353 of them reach 3. A window with no D⁰, read after every 10
 rows of its 300, behaves otherwise: of the 305 such stretches, 34 reach 2
 at some look and 6 are at 2 or more at row 300, where one look at a fixed
-number of rows expects 6.9. Stopping when z looks large reaches 2 about
-five times as often as reading once at a number of rows fixed first.
+number of rows expects 6.9. Read after every 10 rows, about five times as
+many empty windows reach 2 as when each is read once, at row 300.
 
 The tail area answers the question behind every significance: if only
 background were there, how often would the count stand this far above the
