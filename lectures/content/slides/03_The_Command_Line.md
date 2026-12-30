@@ -735,7 +735,7 @@ hideInToc: true
 class: demo
 ---
 
-# The Byte Sum and SHA-256 after Two Bytes Are **Swapped**
+# The Byte Sum and SHA-256 after a **Swap**
 
 <div class="note-text">Line 1: 87 bytes, their sum 5330, kept as 210, and their SHA-256.</div>
 
