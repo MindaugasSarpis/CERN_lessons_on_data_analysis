@@ -142,8 +142,8 @@ const win = computed(() => {
 })
 const axB = useAxis(() => ({
   x: { min: win.value.a, max: win.value.b, ticks: [x.value - sigma.value, x.value, x.value + sigma.value], format: (v) => fmt(v, { digits: D }), label: props.xLabel },
-  y: { min: win.value.lo, max: win.value.hi, ticks: [showPlus.value ? yPlus.value : null, y0.value, showMinus.value ? yMinus.value : null].filter((v) => v !== null), format: (v) => fmt(v, { digits: D }), label: false },
-  margin: { l: 58 },
+  y: { min: win.value.lo, max: win.value.hi, ticks: [showPlus.value ? yPlus.value : null, y0.value, showMinus.value ? yMinus.value : null].filter((v) => v !== null), format: (v) => fmt(v, { digits: D }), label: props.yLabel },
+  margin: { l: 78 },
 }), boxB)
 const pathB = computed(() => pathOf(axB.value, f, win.value.a, win.value.b, 160))
 

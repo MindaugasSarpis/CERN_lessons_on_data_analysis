@@ -538,7 +538,7 @@ Centre μ = $\bar{x}$ = 852.4, width σ = s = 79.0 km/s · height ÷ top = $e^{-
 
 </div>
 
-<GaussianAreas src="p9_michelson" mode="height" :mu="852.4" :sigma="79.0" :mark="1070" x-label="speed − 299 000 (km/s)" instruction="Move the value; then show the curve and its widths." class="fig-fill mt-sm" />
+<GaussianAreas src="p9_michelson" mode="height" :mu="852.4" :sigma="79.0" :mark="1070" x-label="speed − 299 000 (km/s)" y-label="runs in a bin of 50 km/s" instruction="Move the value; then show the curve and its widths." class="fig-fill mt-sm" />
 
 <!--
 **Do:** the opening state: the value at 1070, z = +2.75, its bin 1050–1100 holds 1 ± 1.0. Press 620 under the value slider: z = −2.94. Press 852.4: z = 0, the bin holds 28 ± 5.3.

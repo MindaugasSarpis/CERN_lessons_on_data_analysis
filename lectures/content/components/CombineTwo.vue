@@ -182,7 +182,7 @@ const label = computed(() => {
 
 // ---- controls and readout
 const sStops = computed(() => [...new Set([round(first.value.sigma, S_DIGITS), round(second.value.sigma, S_DIGITS), props.sigmaMax])].filter((v) => v >= props.sigmaMin && v <= props.sigmaMax))
-// two stops too close for their numbers side by side: the first is set left of its place, the second right
+// two stops too close for their numbers side by side: the second goes on a line of its own under the first
 const near = computed(() => sStops.value.length > 1 && Math.abs(sStops.value[1] - sStops.value[0]) / (props.sigmaMax - props.sigmaMin) < 0.16)
 const vStops = computed(() => [second.value.value])
 function press(id) { if (id === 'combine') state.shown = !state.shown }
@@ -261,6 +261,6 @@ const rows = computed(() => {
 .cbt .demo-table td.cbt-key-first { color: var(--demo-c2); }
 .cbt .demo-table td.cbt-key-second { color: var(--demo-c1); }
 .cbt :deep(.demo-tone-out) { color: var(--demo-c3); }
-.cbt-near :deep(.demo-stop:nth-child(1)) { transform: translateX(-100%); }
-.cbt-near :deep(.demo-stop:nth-child(2)) { transform: translateX(0); }
+.cbt-near :deep(.demo-stops) { height: 2.1rem; }
+.cbt-near :deep(.demo-stop:nth-child(2)) { transform: translate(-50%, 1.05rem); }
 </style>

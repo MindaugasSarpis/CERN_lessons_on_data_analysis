@@ -19,7 +19,7 @@
                   "height": the height of the curve one, two, three widths
                   out, against the bins' n ± √n: GaussianHeight.vue draws it
                   (its header has the props it reads: src, field, mu, sigma,
-                  mark, sigmaMin, sigmaMax, xMin, xMax, yMax, xLabel) and this
+                  mark, sigmaMin, sigmaMax, xMin, xMax, yMax, xLabel, yLabel) and this
                   file only hands them on; xMin, xMax and yMax left at the
                   central mode's 400, 1300 and 42 give that mode's own axis
                   (550 to 1150, top 46)
@@ -29,6 +29,7 @@
     sigmaMin, sigmaMax   the slider of σ (50 to 150)
     xMin, xMax    the axis (400 to 1300); yMax the top of the count axis (42)
     xLabel        "quantity (unit)"
+    yLabel        height mode only: the count axis ("runs in a bin of 50 km/s"); unset, GaussianHeight's own
     histogram     the histogram on at the start
     instruction, syncId
 
@@ -77,6 +78,7 @@ const props = defineProps({
   xMax: { type: Number, default: 1300 },
   yMax: { type: Number, default: 42 },
   xLabel: { type: String, default: '' },
+  yLabel: { type: String, default: '' },
   histogram: { type: Boolean, default: false },
   instruction: { type: String, default: '' },
   syncId: { type: String, default: '' },
@@ -178,6 +180,7 @@ const label = computed(() => (ready.value ? `the Gaussian with centre ${fmt(prop
     :x-max="xMax === 1300 ? undefined : xMax"
     :y-max="yMax === 42 ? undefined : yMax"
     :x-label="xLabel"
+    :y-label="yLabel || undefined"
     :instruction="instruction || undefined"
     :sync-id="syncId"
   />

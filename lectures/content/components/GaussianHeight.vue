@@ -18,6 +18,7 @@
                   beyond the bins, inside the axis (575 to 1125)
     yMax          the top of the count axis (46)
     xLabel        "quantity (unit)"
+    yLabel        the count axis (unset: "values per <bin width> <unit>")
     instruction, syncId
 
   Opens with the histogram alone, z on the upper edge and a marker on one
@@ -77,6 +78,7 @@ const props = defineProps({
   xMax: { type: Number, default: 1150 },
   yMax: { type: Number, default: 46 },
   xLabel: { type: String, default: '' },
+  yLabel: { type: String, default: '' },
   instruction: { type: String, default: 'Move the value; then show the curve and its widths.' },
   syncId: { type: String, default: '' },
 })
@@ -121,7 +123,7 @@ const zText = computed(() => fmt(z.value, { digits: 2, sign: true }))
 const box = usePlotBox()
 const ax = useAxis(() => ({
   x: { min: props.xMin, max: props.xMax, step: 100, minor: 2, label: props.xLabel },
-  y: { min: 0, max: props.yMax, step: 10, minor: 2, label: `values per ${fmt(bins.value.width)} ${unit.value}` },
+  y: { min: 0, max: props.yMax, step: 10, minor: 2, label: props.yLabel || `values per ${fmt(bins.value.width)} ${unit.value}` },
   margin: { t: 54 },
 }), box)
 const bars = computed(() => bins.value.counts.map((c, i) => {
@@ -238,6 +240,7 @@ const label = computed(() => (ready.value
           <template v-if="state.widths">
             <circle v-for="p in points" :key="'p' + p.k" class="dm-dot-fg" :cx="p.x" :cy="p.y" r="4" />
             <text v-for="p in points" :key="'t' + p.k" class="dm-text dm-halo" :x="p.tx" :y="p.ty" :text-anchor="p.anchor">{{ p.text }}</text>
+            <text class="dm-text dm-halo" :x="ax.box.l + 10" :y="ax.box.t + 20">on the curve: height ÷ top</text>
           </template>
           <circle v-if="state.curve" class="dm-dot" :cx="marker.x" :cy="marker.y" r="4.5" />
           <g>
