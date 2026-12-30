@@ -51,7 +51,7 @@
   pull_draws_1_2, pull_within_all_draws, pull_running_draws, pull_bin_20_21,
   pull_beyond_five, within_one_bar, within_two_bars, bins_10_or_more,
   pull_20_21, draw2_7_8, farthest_two, pulls_all_draws)
-                      draw 1: bins of 10+, within one, within two, largest   draw 2          200 draws: bins of 10+, within one, within two, beyond two, draws with such a bin
+                      draw 1: bins of 10+, within one, within two, largest   draw 2          200 draws: bins of 10+, within one, within two, beyond two, draws with a bin beyond two
     whole record      37, 26, 37, 1.75 (20–21 °C)                             38, 29, 36      7701, 5442, 7392, 309, 157
     1900–1915 only    37, 20, 31, 3.31 (20–21 °C)                             38, 22, 32      7701, 3720, 6247, 1454, 200
     1 °C warmer       37, 21, 32, 2.84 (2–3 °C)                               38, 19, 32      7701, 4267, 6735, 966, 197
@@ -81,7 +81,7 @@ const props = defineProps({
   first: { type: Number, default: 1 },
   bin: { type: Number, default: 20 },
   least: { type: Number, default: 10 },
-  instruction: { type: String, default: 'Press draw again, then 1900–1915 only. Tap a bin.' },
+  instruction: { type: String, default: 'Draw again, 200 draws, then 1900–1915 only. Tap a bin.' },
   syncId: { type: String, default: '' },
 })
 
@@ -332,11 +332,11 @@ const readout = computed(() => {
       { label: 'within one bar', value: fmt(s.in1) },
       { label: 'within two bars', value: fmt(s.in2) },
       { label: 'beyond two bars', value: fmt(s.far), tone: s.far ? 'far' : null },
-      { label: 'draws with such a bin', value: `${fmt(withFar(table.value))} of ${fmt(total.value)}`, tone: s.far ? 'far' : null },
+      { label: 'draws with a bin beyond two', value: `${fmt(withFar(table.value))} of ${fmt(total.value)}`, tone: s.far ? 'far' : null },
       { label: `days at ${binName(i)}`, value: `${fmt(a.lo)} to ${fmt(a.hi)}` },
       { label: 'expected', value: fmt(e, { digits: 1 }), tone: 'accent' },
       a.tall
-        ? { label: 'draws beyond two bars', value: `${fmt(a.far)} of ${fmt(a.tall)}`, tone: a.far ? 'far' : null }
+        ? { label: `${binName(i)} beyond two`, value: `${fmt(a.far)} of ${fmt(a.tall)}`, tone: a.far ? 'far' : null }
         : { wide: `no draw reaches ${least} days: no pull`, tone: 'dim' },
     ]
   }
@@ -350,7 +350,7 @@ const readout = computed(() => {
     { label: 'within one bar', value: fmt(r.in1) },
     { label: 'within two bars', value: fmt(r.in2) },
     { label: 'beyond two bars', value: fmt(r.far), tone: r.far ? 'far' : null },
-    { label: 'draws with such a bin', value: `${fmt(withFar(table.value.slice(0, n.value)))} of ${fmt(n.value)}` },
+    { label: 'draws with a bin beyond two', value: `${fmt(withFar(table.value.slice(0, n.value)))} of ${fmt(n.value)}` },
     { label: `days at ${binName(i)}`, value: c > 0 ? `${fmt(c)} ± ${bar}` : fmt(c) },
     { label: 'expected', value: fmt(e, { digits: 1 }), tone: 'accent' },
     p == null

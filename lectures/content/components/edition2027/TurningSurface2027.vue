@@ -24,25 +24,38 @@
   by height (viridis, with its key), lit from the upper left. It turns by
   itself until the first drag or button; a drag turns and tilts it.
   Map: the same surface seen from straight above, with the lines of equal
-  height of the data file on it, each at its own height (heavier every
-  50 m), light on the dark heights and dark on the light ones. A drag in the
-  map tilts it: the lines are seen to lie on the hill.
+  height of the data file on it, each at its own height. Every line is drawn
+  the same way, light with a dark edge, so it shows on the dark heights and
+  on the light ones; the lines at every 50 m are heavier. A drag in the map
+  tilts it: the lines are seen to lie on the hill.
+  The map is drawn without perspective (the eye 1000 box lengths away, where
+  the surface has it at 6): with perspective the low ground, further from the
+  eye than the top of the box that carries the marks of the axes, was drawn
+  about 7% smaller than those marks say (the grid's 0 to 860 m from about 30
+  to 830 m).
+  Without it every height lies on the scale of the axes, the grid's edge is
+  the frame, and the name of the upright axis has room beside its numbers,
+  so the map fills the same frame as the surface. The surface keeps its
+  perspective; the two pictures change over at the press of the button.
   From above, south to north runs to the right and east to west upwards, as
   in R's own picture of the data ("Metres North", "Metres West"); the axes
   are named "north (m)" and "west (m)" (a longer name does not fit beside
-  the map's upright axis; for this name the map's frame is made lower).
+  the map's upright axis).
 
   With `question`: the point at the highest cell and its "195 m" are left
-  off the surface and drawn on the map only. A press on the hill that is let
-  go without a drag (a drag still turns it) leaves a mark at the grid point
-  drawn nearest the press, on the part of the surface in front there; a
-  second press moves it; the audience's window shows the same mark. The
-  readout of the surface says only that a mark is placed. On the map the
-  highest line (190 m) is drawn heaviest, the mark carries its height, a
-  dashed line joins it to the highest cell, and the readout says whether the
-  mark lies inside the 190 m line, on it or outside it (tested against the
-  line as it is drawn), its height, and its distance on the ground from the
-  highest cell. "reset" takes the mark away. A press on the map marks too.
+  off the surface and drawn on the map only; the line under the picture asks
+  for the press, and on the map names the heavier line. A press on the hill
+  that is let go without a drag (a drag still turns it) leaves a mark at the
+  grid point drawn nearest the press, on the part of the surface in front
+  there; a second press moves it; the audience's window shows the same mark. The
+  readout of the surface says only that a mark is placed. On the map only
+  the highest line (190 m) is heavier than the rest (no heavier line every
+  50 m: two weights, and one row of the readout names the heavier one), the
+  mark carries its height, a dashed line joins it to the highest cell, and
+  the readout says whether the mark lies inside the 190 m line, on it or
+  outside it (tested against the line as it is drawn), its height, and its
+  distance on the ground from the highest cell. "reset" takes the mark away.
+  A press on the map marks too.
   The press is found on the turned surface itself: DemoScene3D gives the
   place on the screen of every grid point in the view shown (placer()); of
   the grid cells whose drawn outline holds the press, the one nearest the
@@ -64,7 +77,6 @@
 -->
 <script setup>
 import { computed, ref } from 'vue'
-import { ramp } from 'slidev-addon-explain3d'
 import DemoFrame from '../demo/DemoFrame.vue'
 import DemoScene3D from '../demo/DemoScene3D.vue'
 import DemoButtons from '../demo/DemoButtons.vue'
@@ -87,9 +99,13 @@ const props = defineProps({
 
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 const HEAVY = 50           // a heavier line at every multiple of this height, m
+const NEAR = 6             // the eye's distance from the surface, in box lengths
+const FAR = 1000           // … and from the map: no perspective, every height on the scale of the axes
+const LINE = { thin: 1, heavy: 2, top: 2.8, edge: 1.6 }               // px: the lines of equal height, and their dark edge
 const X_LEN = 1.72         // the longer side of the map, in the engine's box units
 const TURN = 'Drag to turn it. Press map: a line every 10 m.'        // the instruction when none is given
 const ASK = 'Press the hill where its top is. Then press map.'
+const ASK_MAP = 'The heavier line is at 190 m. Drag the map to tilt it.'
 const MARK = 'var(--c2, #fb9584)'                                    // the room's mark: the second series colour
 
 const data = useData(() => props.src)
@@ -148,17 +164,14 @@ const spec = computed(() => {
   const z0 = Math.floor(I.lo / 10) * 10
   const z1 = Math.ceil(I.hi / 10) * 10
   const perMetre = X_LEN / I.w
-  const pal = ramp('viridis', 64)
-  const light = (level) => {                      // is the surface light at this height?
-    const t = Math.min(1, Math.max(0, (level - I.lo) / (I.hi - I.lo)))
-    const [r, g, b] = pal[Math.round(t * 63)]
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 120
-  }
+  // every line the same: light, on a dark edge drawn under it
   const lines = []
   for (const c of d.contours) {
+    const width = props.question ? (c.level === I.line ? LINE.top : LINE.thin) : c.level % HEAVY === 0 ? LINE.heavy : LINE.thin
     for (const l of c.lines) {
       if (l.x.length < 2) continue
-      lines.push({ type: 'line', in: ['map'], x: l.x, y: l.y, z: c.level, color: light(c.level) ? 'bg' : 'fg', width: props.question && c.level === I.line ? 3.2 : c.level % HEAVY === 0 ? 2 : 1, opacity: 0.9, lift: 0.1 })
+      lines.push({ type: 'line', in: ['map'], x: l.x, y: l.y, z: c.level, color: 'bg', width: width + LINE.edge, opacity: 0.8, lift: 0.1 })
+      lines.push({ type: 'line', in: ['map'], x: l.x, y: l.y, z: c.level, color: 'fg', width, lift: 0.11 })
     }
   }
   return {
@@ -170,7 +183,7 @@ const spec = computed(() => {
       { label: 'west (m)', lo: 0, hi: I.h, len: I.h * perMetre, ticks: ticksOf(0, I.h, 200), decimals: 0 },
       { label: 'height (m)', lo: z0, hi: z1, len: (z1 - z0) * perMetre * props.exaggeration, ticks: ticksOf(z0, z1, 50), decimals: 0 },
     ],
-    view: { azim: props.azim, elev: props.elev, dist: 6, turn: props.turnSeconds },
+    view: { azim: props.azim, elev: props.elev, dist: mode.value === 'map' ? FAR : NEAR, turn: props.turnSeconds },
     views: [{ id: 'above', label: 'from above', azim: -90, elev: 90 }],
     states: [{ id: 'surface', label: 'surface' }, { id: 'map', label: 'contour map' }],
     key: { label: 'height (m)', ticks: ticksOf(I.lo, I.hi, 20), decimals: 0 },
@@ -268,13 +281,12 @@ const readout = computed(() => {
   if (mode.value === 'map') {
     const levels = d.contours.map((c) => c.level)
     const heavy = levels.filter((l) => l % HEAVY === 0)
-    rows.push({ label: 'a line every', value: fmt(d.spacing), unit: 'm', note: `heavier at ${heavy.map((l) => fmt(l)).join(' and ')} m` })
+    rows.push({ label: 'a line every', value: fmt(d.spacing), unit: 'm', note: props.question ? `heavier at ${fmt(I.line)} m` : `heavier at ${heavy.map((l) => fmt(l)).join(' and ')} m` })
     rows.push({ label: 'lines', value: `${fmt(levels[0])} to ${fmt(levels[levels.length - 1])}`, unit: 'm' })
     if (props.question) {
       const m = mark.value
-      rows.push({ label: 'the heaviest line', value: fmt(I.line), unit: 'm' })
       if (m) {
-        rows.push({ label: 'the mark', value: `${m.where} it`, tone: m.where === 'outside' ? 'warn' : 'ok' })
+        rows.push({ label: 'the mark', value: m.where, tone: m.where === 'outside' ? 'warn' : 'ok', note: `the ${fmt(I.line)} m line` })
         rows.push({ label: 'its height', value: fmt(m.height), unit: 'm' })
         rows.push({ label: `to the ${fmt(I.hi)} m cell`, value: fmt(m.far, { digits: 0 }), unit: 'm' })
       } else rows.push({ label: 'the mark', value: 'none', tone: 'dim' })
@@ -289,9 +301,9 @@ const label = computed(() => (mode.value === 'map' ? 'Maunga Whau as a contour m
 </script>
 
 <template>
-  <DemoFrame class="tsf7" :ready="ready" :instruction="question && instruction === TURN ? ASK : instruction">
+  <DemoFrame class="tsf7" :ready="ready" :instruction="question && instruction === TURN ? (mode === 'map' ? ASK_MAP : ASK) : instruction">
     <template #plot>
-      <DemoScene3D ref="scene" v-model:view="state.view" :class="{ 'tsf7-flat': mode === 'map' }" :spec="spec" :data="sceneData" :overlay="overlay" :label="label" @tap="onTap" />
+      <DemoScene3D ref="scene" v-model:view="state.view" :spec="spec" :data="sceneData" :overlay="overlay" :label="label" @tap="onTap" />
     </template>
     <template #controls>
       <DemoButtons label="shown as" :buttons="[{ id: 'surface', label: 'surface' }, { id: 'map', label: 'map' }]" :active="mode" @press="press" />
@@ -302,10 +314,3 @@ const label = computed(() => (mode.value === 'map' ? 'Maunga Whau as a contour m
     </template>
   </DemoFrame>
 </template>
-
-<style scoped>
-/* From above the map is as tall as its frame, and the name of its upright axis
-   has no room left of the tick labels: a lower frame draws the map a little
-   smaller and frees the name. */
-.tsf7-flat { aspect-ratio: 1.95; max-height: 100%; align-self: center; }
-</style>

@@ -23,8 +23,11 @@
   The colour of a value is palette[floor((value − lo) ÷ (hi − lo) × 256)],
   clipped to the palette's ends, as Matplotlib does it; the colour bar is the
   same 256 colours. The diverging palette spans the same distance on both
-  sides of zero. A cell without a value is not drawn: the background shows.
-  The cells are vector (one path per colour, drawn with crisp edges).
+  sides of zero. A cell without a value is hatched in grey lines on the
+  background, a drawing no palette holds (in greys the coldest week is black,
+  as the background is), and the key "empty" under the colour bar shows the
+  same hatching. The cells are vector (one path per colour, drawn with crisp
+  edges).
 
   Controls: the four palettes; "coldest" and "warmest" pick the week with the
   lowest and the highest value; a press or a drag on the grid picks the week
@@ -33,14 +36,18 @@
   day and its value.
 
   With `question`: while no week is picked, the week of the palette shown is
-  outlined: one week for the rainbow, another for viridis (none for the other
-  palettes); the outlined week's colour is drawn enlarged beside it (a cell
-  is 12 × 4 px, too small to read from a seat). The readout gives its date
-  and "?" for its value, and the colour bar carries no mark, until "show the
-  value" is pressed (a switch: a second press hides again); then the value is
-  printed and marked on the colour bar by a larger pointer and a line across
-  the bar. The same holds for a week picked by a press or by "coldest" and
-  "warmest". A palette press changes neither the picked week nor the switch.
+  outlined: one week for the rainbow, another for viridis, and under the
+  other palettes the week of viridis stays; the outlined week's colour is
+  drawn enlarged beside it (a cell is about 9 × 3 px, too small to read from
+  a seat). The readout has the same rows under every palette (the range is
+  followed by the value at the palette's middle for all four, not for the
+  diverging palette alone), so nothing moves at a palette press. It gives
+  the week's date and "?" for its value, and the colour bar carries no mark,
+  until "show the value" is pressed (a switch: a second press hides again);
+  then the value is printed and marked on the colour bar by a larger pointer
+  and a line across the bar. The same holds for a week picked by a press or
+  by "coldest" and "warmest". A palette press changes neither the picked
+  week nor the switch.
   The two weeks come from the data:
     rainbow  the value around which the palette's lightness (CIE L*) changes
              least within ± 5 °C, among the values the weeks take; of the
@@ -54,7 +61,8 @@
   green band has one lightness, so nothing says which green is the warmer.
 
   Numbers checked (data2027/p07_weekgrid.json; p7.json weekgrid_*)
-    89 years × 52 weeks = 4628 cells, 4582 with a value
+    89 years × 52 weeks = 4628 cells, 4582 with a value; the 46 empty ones
+      lie in three years: 1941 (12 weeks), 1944 (30) and 2002 (the last 4)
     coldest: the week of 8 January 1987, −16.8 °C (then 5 February 1929, −16.4)
     warmest: the week of 30 July 1963, 32.0 °C (then 30 July 1994, 31.8)
     ranges: sequential −20 to 35 °C, diverging −35 to 35 °C
@@ -95,6 +103,8 @@ const TAP = 'Press a palette. Tap a week to read its mean.'          // the inst
 const ASK = 'Read the outlined week from its colour, then show the value.'
 const FLAT = 5             // question: the lightness is compared over ± this much of the value (°C)
 const LENS = { size: 38, gap: 16 }                                   // question: the enlarged colour of the outlined week
+const HATCH = 4            // px between the grey lines of a cell without a value
+const hatchId = `phm7-hatch-${Math.random().toString(36).slice(2)}`
 
 const data = useData(() => props.src)
 const ready = computed(() => Array.isArray(data.value?.cells) && !!data.value.palettes)
@@ -132,6 +142,27 @@ const paths = computed(() => {
     }
   }
   return [...out].map(([i, d]) => ({ i, d, fill: colours.value[i] }))
+})
+// The cells without a value, in px (the hatching must not stretch with the grid): one rectangle a run.
+const empty = computed(() => {
+  const A = ax.value
+  if (!A.ready) return ''
+  let d = ''
+  for (let r = 0; r < ny.value; r++) {
+    const row = cells.value[r]
+    const year = y0.value + r
+    const top = A.y(year + 0.5)
+    const h = A.y(year - 0.5) - top
+    let w = 0
+    while (w < nw.value) {
+      if (row[w] != null) { w++; continue }
+      let end = w + 1
+      while (end < nw.value && row[end] == null) end++
+      d += `M${A.x(w).toFixed(2)} ${top.toFixed(2)}h${(A.x(end) - A.x(w)).toFixed(2)}v${h.toFixed(2)}h${(A.x(w) - A.x(end)).toFixed(2)}z`
+      w = end
+    }
+  }
+  return d
 })
 const filled = computed(() => cells.value.reduce((s, row) => s + row.filter((v) => v != null).length, 0))
 const extremes = computed(() => {
@@ -221,7 +252,7 @@ const bar = computed(() => {
   return { x, vy, ticks, marks }
 })
 const sel = computed(() => {
-  const s = state.sel ?? ask.value[pal.value] ?? null
+  const s = state.sel ?? ask.value[pal.value] ?? ask.value.viridis ?? ask.value.jet ?? null
   if (!s || s[0] < 0 || s[0] >= ny.value || s[1] < 0 || s[1] >= nw.value) return null
   const A = ax.value
   const v = cells.value[s[0]][s[1]]
@@ -276,7 +307,8 @@ const readout = computed(() => {
   if (!ready.value) return []
   const rows = [
     { label: 'palette', value: LONG[pal.value] ?? NAMES[pal.value] ?? pal.value },
-    { label: 'its range', value: `${fmt(range.value[0])} to ${fmt(range.value[1])}`, unit: props.unit, note: pal.value === 'diverging' ? `its middle at ${fmt((range.value[0] + range.value[1]) / 2)} ${props.unit}` : '' },
+    // question: the same rows under every palette, so the note of the diverging palette is given for all
+    { label: 'its range', value: `${fmt(range.value[0])} to ${fmt(range.value[1])}`, unit: props.unit, note: props.question || pal.value === 'diverging' ? `its middle at ${fmt((range.value[0] + range.value[1]) / 2)} ${props.unit}` : '' },
     { label: 'weeks with a value', value: `${fmt(filled.value)} of ${fmt(ny.value * nw.value)}` },
   ]
   if (sel.value) {
@@ -298,9 +330,15 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
     <template #plot>
       <DemoPlot :box="box" interactive :label="label" @press="pick" @drag="pick">
         <template v-if="ax.ready">
+          <defs>
+            <pattern :id="hatchId" patternUnits="userSpaceOnUse" :width="HATCH" :height="HATCH" patternTransform="rotate(45)">
+              <path class="phm7-hatch" :d="`M${HATCH / 2} 0v${HATCH}`" />
+            </pattern>
+          </defs>
           <svg class="phm7-cells" :x="ax.box.l" :y="ax.box.t" :width="ax.box.w" :height="ax.box.h" :viewBox="`0 0 ${nw} ${ny}`" preserveAspectRatio="none">
             <path v-for="c in paths" :key="c.i" :d="c.d" :fill="c.fill" />
           </svg>
+          <path v-if="empty" class="phm7-empty" :d="empty" :fill="`url(#${hatchId})`" />
           <svg class="phm7-cells" :x="bar.x" :y="ax.box.t" :width="BAR.w" :height="ax.box.h" :viewBox="`0 0 1 ${N}`" preserveAspectRatio="none">
             <path v-for="(c, i) in colours" :key="i" :d="`M0 ${N - 1 - i}h1v1h-1z`" :fill="c" />
           </svg>
@@ -309,6 +347,10 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
           <path class="ixf-ticks" :d="bar.marks" />
           <text v-for="t in bar.ticks" :key="t.text" class="ixf-tl" :x="bar.x + BAR.w + 6" :y="t.y" dy="0.33em">{{ t.text }}</text>
           <text class="ixf-tl" :x="bar.x + BAR.w / 2" :y="ax.box.t - 8" text-anchor="middle">{{ unit }}</text>
+          <template v-if="empty">
+            <rect class="phm7-key" :x="bar.x" :y="ax.box.b + 11" :width="BAR.w" height="10" :fill="`url(#${hatchId})`" />
+            <text class="ixf-tl" :x="bar.x + BAR.w + 6" :y="ax.box.b + 16" dy="0.33em">empty</text>
+          </template>
           <g v-if="sel" class="phm7-sel">
             <rect class="phm7-sel-back" :x="sel.x - 2.5" :y="sel.y - 2.5" :width="sel.w + 5" :height="sel.h + 5" />
             <rect class="phm7-sel-front" :x="sel.x - 2.5" :y="sel.y - 2.5" :width="sel.w + 5" :height="sel.h + 5" />
@@ -341,6 +383,9 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
 <style scoped>
 .phm7-cells { shape-rendering: crispEdges; overflow: hidden; }
 .phm7-cells path { stroke: none; }
+.phm7-hatch { fill: none; stroke: var(--dim); stroke-width: 1.5; }
+.phm7-empty { stroke: none; }
+.phm7-key { stroke: var(--dim); stroke-width: 1; }
 .phm7-sel-back { fill: none; stroke: var(--bg); stroke-width: 4; }
 .phm7-sel-front { fill: none; stroke: var(--fg); stroke-width: 1.6; }
 .phm7-mark { fill: var(--fg); stroke: var(--bg); stroke-width: 1; }

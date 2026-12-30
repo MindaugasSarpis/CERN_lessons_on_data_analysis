@@ -609,12 +609,12 @@ class: demo
 
 # Counts from 1 to 2016 on a Logarithmic **Axis**
 
-<div class="note-text">Each mark ten times the one below: 1, 10, 100, 1000 days. 35–36 °C: 1 day · 34–35 °C: 14 · 31–32 °C: 112.</div>
+<div class="note-text">Each mark ten times the one below: 1, 10, 100, 1000 days.</div>
 
-<LogAxes src="p07_log" x="middle" y="days" labels="names" x-label="daily maximum (°C)" y-label="days" log-axes="y" mode="line" ruler class="fig-fill mt-sm" />
+<LogAxes src="p07_log" x="middle" y="days" labels="names" x-label="daily maximum (°C)" y-label="days" log-axes="y" mode="line" ruler bins="1–2 °C,31–32 °C,34–35 °C,35–36 °C" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on the linear axis, 0 to 2500 days: the 42 439 daily maxima in 62 bins of 1 °C.
+**Do:** it opens on the linear axis, 0 to 2500 days: the 42 439 daily maxima in 62 bins of 1 °C. The readout gives four of the counts: 2016 days in 1–2 °C, 112, 14 and 1 at the warm end.
 **Ask:** one day of the record reached 35.4 °C, alone in its bin: can it be seen on this axis? And the 14 days of 34–35 °C?
 **Do:** switch the y axis to "log". Press the dots of 35–36 °C and 34–35 °C: × 14, 1.1 tenfold steps. Then those of 31–32 °C and 34–35 °C: × 8.0, 0.9 steps; the first bracket stays in grey.
 **Say:** on the linear axis every bin beyond 32 °C lies on the floor; on the logarithmic axis the single day can be read. Equal distances are equal factors: the longer bracket is the larger factor.
@@ -860,7 +860,7 @@ hideInToc: true
 class: demo
 ---
 
-# Weekly Means 1921–2009 in Rainbow, Viridis, Diverging and **Grey**
+# Weekly Mean Maxima 1921–2009 in Four **Palettes**
 
 <div class="note-text">89 years × 52 weeks; a week with fewer than 4 measured days stays empty.</div>
 
@@ -869,9 +869,9 @@ class: demo
 <!--
 **Do:** it opens on the rainbow: one week outlined, its colour enlarged beside it, its value "?".
 **Ask:** what is this week's mean, read against the colour bar? Take three or four answers. Press "viridis": another week is outlined; ask again.
-**Do:** press "show the value": 10.5 °C, the week of 14 October 1960. Press "rainbow": 5.6 °C, the week of 19 November 1963. Then the diverging palette and greys.
+**Do:** press "show the value": 10.5 °C, the week of 14 October 1960. Press "rainbow": 5.6 °C, the week of 19 November 1963. Then the diverging palette and greys: the week of 14 October 1960 stays outlined.
 **Say:** from about 1 to 16 °C the rainbow keeps one lightness and changes only its hue: nothing in a green says which is the warmer, and its sharp edges are in the palette, not in the weeks. In viridis and greys the lighter colour is the warmer at every value; the diverging palette marks 0 °C.
-**If asked:** "coldest": the week of 8 January 1987, −16.8 °C; "warmest": the week of 30 July 1963, 32.0 °C. A tap picks any week; "show the value" reads it.
+**If asked:** "coldest": the week of 8 January 1987, −16.8 °C; "warmest": the week of 30 July 1963, 32.0 °C. A tap picks any week; "show the value" reads it. The hatched weeks are empty: 12 in 1941, 30 in 1944, the last 4 of 2002.
 (~3 min)
 -->
 
@@ -906,7 +906,7 @@ class: demo
 <!--
 **Do:** it turns by itself; a drag turns it by hand.
 **Ask:** the highest ground lies above 190 m: where on the rim is it? Press the hill where the room points: a mark stays there.
-**Do:** press "map": the same heights from above, a line every 10 m from 100 to 190 m, the 190 m line the heaviest. The readout says whether the mark lies inside that line and how far it is from the highest cell, 195 m. Drag the map: the lines lie on the hill.
+**Do:** press "map": the same heights from above, a line every 10 m from 100 to 190 m, the 190 m line heavier than the rest. The readout says whether the mark lies inside that line and how far it is from the highest cell, 195 m. Drag the map: the lines lie on the hill.
 **Say:** height as a position in space shows the shape; height as colour and lines lets a value be read. The 190 m line closes around a strip 45 m by 130 m on one side of the crater.
 **If asked:** the rim across the crater reaches about 180 m; a mark there lies about 170 m from the highest cell.
 (~3 min)
@@ -1407,7 +1407,7 @@ class: fill
 | Values | 42 439 of 42 719, the flagged left out |
 | Bins | 1 °C, ten steps of the file |
 | Axis | days per 1 °C, from zero |
-| Mean 10.4 °C | 997 days; peaks 2016 and 1490 |
+| Mean 10.4 °C | 997 days at 10–11 °C, between peaks of 2016 and 1490 |
 
 </div>
 

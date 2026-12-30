@@ -10,7 +10,8 @@
     <LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year"
              y-label="transistors per package" log-axes="y" :doubling="2" class="fig-fill mt-sm" />
     <LogAxes src="p07_log" x="middle" y="days" labels="names" x-label="daily maximum (°C)"
-             y-label="days" log-axes="y" mode="line" ruler class="fig-fill mt-sm" />
+             y-label="days" log-axes="y" mode="line" ruler
+             bins="1–2 °C,31–32 °C,34–35 °C,35–36 °C" class="fig-fill mt-sm" />
 
   Props
     src        the data file; x, y, labels: the names of its three arrays
@@ -21,6 +22,9 @@
     xLog, yLog the axes shown first (false: linear)
     mode       "points" (default): the scatter described here. "line": the
                counts of a histogram, one point a bin at its middle (below)
+    bins       mode="line" only: the names of the bins whose counts the readout
+               gives while no bin is pressed, in this order (a list, or one
+               text with commas between the names)
     line       a line that can be dragged: on linear axes with two ends; on
                log–log axes it turns about the mean point of the logs
     fit        the button "best line" on linear axes (least squares)
@@ -58,7 +62,9 @@
   A press on a dot picks its bin, a press elsewhere in the plot the bin
   nearest in x: the readout gives its name and its count; with `ruler`, two
   bins and the factor between their counts. The buttons are those of the
-  axes and "reset".
+  axes and "reset". While no bin is pressed the readout gives the counts of
+  the bins named in `bins`, read from the data by name, under the line
+  "<y name> in the bin"; without `bins`, one line that says what a press does.
 
   Numbers checked
     data2027/p10_planets.json (eight planets; brief P10, 1.3): linear best
@@ -78,6 +84,7 @@
       and is not in the file, so the line breaks between −26.5 and −24.5 °C;
       counts 1 (35–36 °C and −27–−26 °C) to 2016 (1–2 °C); 34–35 °C: 14,
       31–32 °C: 112. Linear axis 0 to 2500, logarithmic 0.5 to 4032.
+      bins="1–2 °C,31–32 °C,34–35 °C,35–36 °C": 2016, 112, 14, 1.
       ruler: 35–36 to 34–35 °C ×14 = 1.1 tenfold steps = 3.8 doublings;
       34–35 to 31–32 °C ×8.0 = 0.9 = 3.0; 35–36 to 1–2 °C ×2016 = 3.3 = 11.0
 -->
@@ -107,6 +114,7 @@ const props = defineProps({
   xLog: { type: Boolean, default: false },
   yLog: { type: Boolean, default: false },
   mode: { type: String, default: 'points' },
+  bins: { type: [String, Array], default: '' },
   line: { type: Boolean, default: false },
   fit: { type: Boolean, default: false },
   descend: { type: Boolean, default: false },
@@ -455,6 +463,10 @@ function act(id) {
 function setAxis(which, id) { state[which] = id.endsWith('log') }
 function reset() { state.$reset() }
 
+const named = computed(() => {
+  const want = Array.isArray(props.bins) ? props.bins : String(props.bins || '').split(',')
+  return want.map((n) => pts.value.find((p) => p.name === String(n).trim())).filter(Boolean)
+})
 const readout = computed(() => {
   if (!ready.value) return []
   const out = []
@@ -504,6 +516,11 @@ const readout = computed(() => {
       { wide: p.name || 'the point', tone: 'accent' },
       { wide: `${withUnit(p.x, ux)}; ${withUnit(p.y, uy)}` },
     )
+  }
+  // the line mode, nothing pressed: the counts of the bins the slide names
+  if (!p && !pair.value && joined.value && named.value.length) {
+    out.push({ wide: `${nameOf(props.yLabel) || 'count'} in the bin`, tone: 'dim' })
+    for (const b of named.value) out.push({ label: b.name, value: fmt(b.y, { trim: 0, digits: 3 }) })
   }
   if (!p && !out.length) out.push({ wide: joined.value ? (props.ruler ? 'press two bins: the factor' : 'press a bin: its count') : props.ruler ? 'click two points: the factor' : 'click a point: its two numbers', tone: 'dim' })
   return out
