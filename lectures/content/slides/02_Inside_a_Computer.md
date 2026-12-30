@@ -804,62 +804,40 @@ hideInToc: true
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # Switches in a Row Make AND, Side by Side **OR**
 
-<div class="note-text">In a chip an AND gate takes 6 transistors (Branch Education, ‘How do CPUs Work?’, 15 November 2025).</div>
+<div class="note-text">Press a switch to close it. The lamp lights when current can pass.</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p02_series_parallel.svg">
+<SwitchGates src="p02_switches" mode="switches" class="fig-fill mt-sm" />
 
 <!--
-**Say:** two switches in a row pass current only when both are on: AND. Two side by side pass it when either is on: OR. The gates of the adder are made of these.
+**Do:** opens in a row, both switches open, lamp dark. Close A: still dark. Close B too: lit, AND. Press "side by side", open both, close A alone: lit, OR.
+**Ask:** before closing B in a row: does the lamp light? Side by side with only A closed?
+**Say:** the gates of the adder are made of these. In a chip an AND gate takes 6 transistors (Branch Education, ‘How do CPUs Work?’, 15 November 2025).
 **If asked:** why 6 and not 2: a chip joins the output to 1 V or to 0 V, never leaves it loose, which takes twice the switches: four for "not AND", two more to turn it over.
-(~1.5 min)
+(~2 min)
 -->
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # The Adder of Eight Columns, Counted in **Transistors**
 
-<div class="note-text">On a chip NOT takes 2 transistors, AND 6, OR 6 (Wikipedia, “Transistor count”, read 22 December 2026).</div>
+<div class="note-text">NOT takes 2 transistors, AND 6, OR 6 (Wikipedia, “Transistor count”, read 22 December 2026).</div>
 
-<FormulaSteps class="mt-sm" steps="
-  \text{XOR} = \text{OR} + \text{AND} + \text{NOT} + \text{AND}
-  = 6 + 6 + 2 + 6 = 20
-  \text{half adder} = \text{XOR} + \text{AND} = 20 + 6 = 26
-  \text{full adder} = 2 \times 26 + 6 = 58
-  \text{eight in a chain} = 8 \times 58 = 464
-" />
+<SwitchGates src="p02_switches" mode="count" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates; a half adder is XOR and AND; a full adder two half adders and an OR.
-**Ask:** before the table: how many of these adders would the laptop's 40 billion transistors make?
+**Do:** press "build" four times: XOR 6 + 6 + 2 + 6 = 20; half adder 20 + 6 = 26; full adder 2 × 26 + 6 = 58; eight columns 8 × 58 = 464. Then "4004": 2300 / 464, about 5 adders. Then "M2 Pro": 40 billion / 464, about 86 million.
+**Ask:** before "M2 Pro": how many of these adders would this laptop's 40 billion transistors make?
+**Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates. The first processor on one chip had about as many transistors as five such adders (4.96).
 **If asked:** designers draw a full adder directly, with 24 transistors: 192 for eight columns.
-(~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# The 4004 and This Laptop's Chip, Counted in **Adders**
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| Chip | Transistors | Divided by 464 |
-|--|--|--|
-| Intel 4004, 1971 | 2300 | about 5 adders |
-| Apple M2 Pro, 2023, this laptop | 40 billion | about 86 million adders |
-
-</div>
-
-<!--
-**Say:** the first processor on one chip had about as many transistors as five such adders (4.96).
-(~0.5 min)
+(~2.5 min)
 -->
 
 ---
@@ -1005,19 +983,21 @@ hideInToc: true
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # A List Holds Addresses, an Array Holds the **Values**
 
-<div class="note-text">The same 91 583 numbers: 32.7 bytes each as a list, 8 as an array.</div>
+<div class="note-text">The same masses in Python: a list of addresses to float objects, or an array of 8-byte values.</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p02_list_array.svg">
+<ListArrayMemory src="p02_listarray" class="fig-fill mt-sm" />
 
 <!--
-**Say:** a Python list can hold anything, so it holds addresses, the numbers of memory cells, and every number is an object with a label: 800 984 + 2 197 992 = 2 998 976 bytes. An array fixes the kind of number, as a binary file does: 732 744 bytes. Following 91 583 addresses is also 91 583 jumps through memory.
-**If asked:** a copy made with `list()` keeps almost no spare room: 732 728 bytes for the list itself.
-(~2.5 min)
+**Do:** opens on 4 masses as a list: 4 addresses, each pointing to a 24-byte float object. Press "array": one block of four 8-byte values. Slide to 91 583: 2 998 976 bytes as a list, 732 744 as an array.
+**Ask:** before the last stop: how many times larger is the list (4.09)?
+**Say:** a Python list can hold anything, so it holds addresses, the numbers of memory cells, and every number is an object with a label: 800 984 + 2 197 992 = 2 998 976 bytes. An array fixes the kind of number, as a binary file does. Following 91 583 addresses is also 91 583 jumps through memory.
+**If asked:** a copy made with `list()` keeps almost no spare room: 732 728 bytes for the list itself.
+(~3 min)
 -->
 
 ---
@@ -1167,7 +1147,7 @@ Half a step: × 3.16.
 
 </div>
 
-<div class="note-text mt-md">Equal distances are equal factors.</div>
+<div class="note-text mt-md">Each mark: × 10.</div>
 
 <!--
 **Say:** the middle of a step is not 5. Two equal distances are two equal factors, and the factor that gives 10 when used twice is 3.16 (3.16 × 3.16 = 9.99). On a linear scale from 1 to 10 million, 3.1 million would stand at 23% of the way.
@@ -1182,7 +1162,7 @@ class: demo
 
 # Transistors per Package on a Linear and a Logarithmic **Axis**
 
-<div class="note-text">On a logarithmic axis each mark is ten times the one below.</div>
+<div class="note-text">The same nine counts. From the 4004 to the B200: 8 tenfold steps.</div>
 
 <LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year" y-label="transistors per package" log-axes="y" :doubling="2" ruler class="fig-fill mt-sm" />
 
@@ -1502,25 +1482,26 @@ class: fill
 
 ---
 hideInToc: true
+class: live
 ---
 
 # A Running Program Is a **Process**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Name | Process id | CPU | Memory |
-|--|--|--|--|
-| *to record* | | | |
-| *to record* | | | |
-| *to record* | | | |
-| Python, the 91 583 masses as a list | *to record* | | |
-| *to record* | | | |
+| Column | What it shows |
+|--|--|
+| Name | the program that runs |
+| PID | the process id: its number |
+| % CPU | its share of the cores now |
+| Memory | the bytes it holds in RAM |
 
 </div>
 
-<div class="note-text mt-md">Processes running: <em>to record</em>. Cores: 12.</div>
+<div class="note-text mt-md">Activity Monitor on macOS, Task Manager on Windows. Cores: 12.</div>
 
 <!--
+**Live:** open Activity Monitor (Task Manager on Windows), sort by Memory. Read the count of processes at the bottom and the five largest. Start `python` with the 91 583 masses as a list and find it in the list.
 **Say:** a program is a file; a process is that program running, with a number, its own memory and a share of the cores. Hundreds of processes take turns on twelve cores, a few milliseconds each.
 **Ask:** which process on your laptop holds the most memory now?
 (~2.5 min)
@@ -1605,21 +1586,25 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: live
 ---
 
 # The Memory of Three Processes with the Table **Open**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Process, table open | Memory |
+| Process, table open | Its own copy in memory |
 |--|--|
-| An editor | *to record* |
-| A spreadsheet | *to record* |
-| Python | *to record* |
+| An editor | the text: 3 926 142 bytes and more |
+| A spreadsheet | 91 583 rows of cells |
+| Python | the masses as a list: 2 998 976 bytes |
 
 </div>
 
+<div class="note-text mt-md">One file on disk, three copies in RAM.</div>
+
 <!--
+**Live:** open the table in an editor and a spreadsheet, load the masses in `python`; in Activity Monitor read each process's memory aloud. Each total is larger than its copy of the table: the program itself is in memory too.
 **Say:** every row of this list is a program someone started: a process, with its own memory. A program can also be started by typing its name.
 (~1.5 min)
 -->

@@ -18,9 +18,9 @@ One gate drawing (_gate) serves the gate figures and the adder: the usual
 symbol with its name inside, inputs entering on the left, the output leaving
 on the right.
 
-Lecture 2 is a stage deck (decks.json "stage": true; whole-slide figures,
-larger type): each diagram is laid out on the box its slide gives it at the
-stage scale, 651 units wide (_stage), and _save stops the build when two
+Each diagram is laid out on 651 units and drawn on the box its slide gives
+it (figures/src/sizes.json, measured by scripts/measure-figures.mjs; _stage),
+and _save stops the build when two
 texts stand on each other or one leaves the canvas.
 
 The slide of each figure: table_sizes "The Sizes of the Table as CSV,
@@ -31,10 +31,10 @@ and Its Own Symbol"; half_adder "The Half Adder: an XOR and an AND"; dial
 one a click, "Powers of Ten, Each a Tenth of the One Before"; places_0 …
 places_7, one a click, "Binary Places, Each Half of the One Before";
 doubling_0 … doubling_8, one a click, "0.1 Has No End in Binary";
-transistor_switch "A Transistor Is a Switch"; series_parallel "Switches in a
-Row Make AND, Side by Side OR"; cycle "The CPU Cycle"; cells (on no slide
-since the demo SeekRow took "Memory Is a Row of Numbered Cells"); list_array
-"A List Holds Addresses, an Array Holds the Values"; transistors_linear "The
+transistor_switch "A Transistor Is a Switch"; cycle "The CPU Cycle"; cells
+(on no slide since the demo SeekRow took "Memory Is a Row of Numbered
+Cells"; the demos SwitchGates and ListArrayMemory took series_parallel and
+list_array, 31 Dec 2026); transistors_linear "The
 Nine Counts on a Linear Axis"; log_axis "A Logarithmic Axis"; os "What the
 Operating System Does".
 """
@@ -95,12 +95,12 @@ def _canvas(size, drawn_h):
     return fig, ax
 
 
-# ---- the canvas of a stage deck ----------------------------------------------------------
-# Lecture 2 is a stage deck ("stage": true in decks.json): its figure boxes are measured at
-# 120 px per inch (scripts/measure-figures.mjs), so a whole-slide box of 868 x 401 px is
-# 651 x 301 units here (one unit = 1/90 inch) and text set in units reads a third larger on
-# the slide. Every diagram below is laid out on such a box: 651 units wide, and 301 high
-# under a title alone, 281 with a caption of one line, 260 with one of two lines.
+# ---- the canvas -----------------------------------------------------------------------
+# The diagrams were laid out for the Lecture 2 trial of 23 Dec 2026, a stage deck (boxes
+# measured at 120 px per inch: a whole-slide box of 868 x 401 px was 651 x 301 units, one
+# unit = 1/90 inch): 651 units wide, and 301 high under a title alone, 281 with a caption
+# of one line, 260 with one of two lines. Since 31 Dec 2026 the deck has no stage mode (the
+# 2027 look is item S1's); _stage scales each drawing to the box measured for it now.
 
 def _diagram_box(name, w, h):
     """The box the slide gives a diagram, in units: from sizes.json when the
@@ -600,47 +600,6 @@ def _transistor_switch():
     _save(fig, "viz_p02_transistor_switch")
 
 
-def _series_parallel():
-    """Two switches in a row pass current only when both are on (AND); two
-    side by side when either is on (OR). Beside each its truth table."""
-    assert AND == [0, 0, 0, 1] and OR == [0, 1, 1, 1]
-    fig, ax = _stage("viz_p02_series_parallel", 651, 240)
-    w = 44                                # a switch
-    # in a row
-    style.dtext(ax, 6, 16, "in a row: AND", size=18, kind="bold", va="center")
-    y = 128
-    style.dtext(ax, 6, y, "1 V", size=15, color=FG2, va="center")
-    _wire(ax, [(34, y), (46, y)])
-    _switch(ax, 46, y, w, label="A")
-    _wire(ax, [(90, y), (104, y)])
-    _switch(ax, 104, y, w, label="B")
-    _wire(ax, [(148, y), (158, y)])
-    style.darrow(ax, (158, y), (182, y), tone=OUT)
-    style.dtext(ax, 188, y, "out", size=16, kind="bold", color=OUT, va="center")
-    style.dtext(ax, 6, 224, "current only when both are on", size=15, color=FG2, va="center")
-    _truth_table(ax, 240, 74, ("A", "B", "out"), [(a, b, o) for (a, b), o in zip(BITS, AND)])
-    # side by side
-    ox = 325.5
-    ax.plot([ox, ox], [6, 234], color=style.HAIR, lw=1 * PT)
-    style.dtext(ax, ox + 10, 16, "side by side: OR", size=18, kind="bold", va="center")
-    ya, yb = 98, 162
-    mid = (ya + yb) / 2
-    style.dtext(ax, ox + 10, mid, "1 V", size=15, color=FG2, va="center")
-    _wire(ax, [(ox + 38, mid), (ox + 52, mid)])
-    for yy, label in ((ya, "A"), (yb, "B")):
-        _wire(ax, [(ox + 52, mid), (ox + 52, yy), (ox + 72, yy)])
-        _switch(ax, ox + 72, yy, w, label=label)
-        _wire(ax, [(ox + 116, yy), (ox + 136, yy), (ox + 136, mid)])
-    _dot(ax, (ox + 52, mid))
-    _dot(ax, (ox + 136, mid))
-    _wire(ax, [(ox + 136, mid), (ox + 158, mid)])
-    style.darrow(ax, (ox + 158, mid), (ox + 182, mid), tone=OUT)
-    style.dtext(ax, ox + 188, mid, "out", size=16, kind="bold", color=OUT, va="center")
-    style.dtext(ax, ox + 10, 224, "current when either is on", size=15, color=FG2, va="center")
-    _truth_table(ax, ox + 240, 74, ("A", "B", "out"), [(a, b, o) for (a, b), o in zip(BITS, OR)])
-    _save(fig, "viz_p02_series_parallel")
-
-
 # ---- the processor and memory ----------------------------------------------------------
 
 def _cycle():
@@ -703,63 +662,6 @@ def _cells():
     style.dtext(ax, 846 - 28, by + 16, f"{n(rows)} cells × 4 bytes = {n(total)} bytes", size=16,
                 ha="right", va="center")
     style.save(fig, "viz_p02_cells")
-
-
-def _list_array():
-    """A Python list: a strip of addresses, each leading to an object of 24
-    bytes somewhere in memory. An array: one strip of the values."""
-    rows = _same(SIZES["rows"], "rows")
-    masses = num("cells_first_masses")
-    in_list, one = num("py_list_bytes"), num("py_float_bytes")
-    items = _same(rows * one, "py_items_bytes")
-    total = _same(in_list + items, "py_list_total")
-    array = num("py_array_d_bytes")
-    assert round(total / rows, 2) == num("py_bytes_per_mass") and array // rows == 8
-    fig, ax = _stage("viz_p02_list_array", 651, 262)
-    x0 = 128                              # where the strips start, right of the names
-    # the list
-    style.dtext(ax, 6, 22, "list", size=18, kind="bold", va="center")
-    style.dtext(ax, 6, 46, f"{n(total)} bytes", size=15, color=FG2, va="center")
-    cw, ch, cy = 40, 32, 12
-    ow, oy, oh, vw = 122, 92, 36, 84
-    where = [2, 0, 3, 1]                  # the objects lie in no order
-    for k in range(4):
-        x = x0 + k * cw
-        _rect(ax, x, cy, cw, ch, fc=style._tint(ADDRESS, 0.12), ec=ADDRESS, lw=1.6)
-        _dot(ax, (x + cw / 2, cy + ch / 2), ADDRESS, r=4)
-        xo = x0 + where[k] * (ow + 7)
-        style.darrow(ax, (x + cw / 2, cy + ch / 2), (xo + 0.3 * ow, oy - 2), tone=ADDRESS,
-                     lw=1.4, head=8)
-        _rect(ax, xo, oy, ow, oh, fc=style._tint(FG, 0.04))
-        _rect(ax, xo, oy, vw, oh, fc=style._tint(OUT, 0.10), ec=OUT, lw=1.6, zorder=3)
-        style.dcode(ax, xo + vw / 2, oy + oh / 2 - 2, masses[k], size=14, ha="center", va="center")
-        style.dtext(ax, xo + vw + (ow - vw) / 2, oy + oh / 2, "label", size=13, color=FG2,
-                    ha="center", va="center")
-    style.dtext(ax, x0 + 4 * cw + 6, cy + ch / 2, "…", size=22, color=FG2, va="center")
-    by_hand = _same(rows * 8, "by_hand_8")
-    style.dtext(ax, x0 + 4 * cw + 26, cy + ch / 2 - 11,
-                f"{n(rows)} addresses × 8 bytes = {n(by_hand)} bytes", size=15, color=ADDRESS,
-                va="center")
-    style.dtext(ax, x0 + 4 * cw + 26, cy + ch / 2 + 11, f"with its spare room: {n(in_list)} bytes",
-                size=15, color=ADDRESS, va="center")
-    style.dtext(ax, x0, oy + oh + 22,
-                f"{n(rows)} objects × {one} bytes (8 of value, 16 of label) = {n(items)} bytes",
-                size=15, va="center")
-    ax.plot([6, 645], [178, 178], color=style.HAIR, lw=1 * PT)
-    # the array
-    style.dtext(ax, 6, 208, "array", size=18, kind="bold", va="center")
-    style.dtext(ax, 6, 232, f"{n(array)} bytes", size=15, color=FG2, va="center")
-    aw, ay = 84, 200
-    for k in range(4):
-        x = x0 + k * aw
-        _rect(ax, x, ay, aw, oh, fc=style._tint(OUT, 0.10), ec=OUT, lw=1.6)
-        style.dcode(ax, x + aw / 2, ay + oh / 2 - 2, masses[k], size=14, ha="center", va="center")
-    style.dtext(ax, x0 + 4 * aw + 8, ay + oh / 2, "…", size=22, color=FG2, va="center")
-    style.dtext(ax, x0 + 4 * aw + 36, ay + oh / 2 - 11, f"{n(rows)} values,", size=15, color=OUT,
-                va="center")
-    style.dtext(ax, x0 + 4 * aw + 36, ay + oh / 2 + 11, "8 bytes each", size=15, color=OUT,
-                va="center")
-    _save(fig, "viz_p02_list_array")
 
 
 # ---- transistor counts -----------------------------------------------------------------
@@ -856,10 +758,8 @@ FIGURES = {
     **{f"viz_p02_places_{k}": (lambda k=k: _places(k)) for k in range(8)},
     **{f"viz_p02_doubling_{k}": (lambda k=k: _doubling(k)) for k in range(9)},
     "viz_p02_transistor_switch": _transistor_switch,
-    "viz_p02_series_parallel": _series_parallel,
     "viz_p02_cycle": _cycle,
     "viz_p02_cells": _cells,
-    "viz_p02_list_array": _list_array,
     "viz_p02_transistors_linear": _transistors_linear,
     "viz_p02_log_axis": _log_axis,
     "viz_p02_os": _os,
