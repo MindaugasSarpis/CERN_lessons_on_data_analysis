@@ -727,10 +727,11 @@ class: demo
 
 # The Fitted Model and Its **Pulls**
 
-<PeakFit src="p11_peak" class="fig-fill mt-sm" />
+<PeakFit src="p11_peak" stages class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state, the best fit: N_sig = 20 993 ± 276, μ = 1864.472 ± 0.096, σ = 7.645 ± 0.099 MeV/c², χ² = 53.4 for 40 degrees of freedom; 25 of 45 pulls within ± 1, 42 within ± 2. Drag μ to 1869.5: the pulls run from −17.6 to +14.3, χ² = 2775. "best fit". Then "Gaussian only": σ = 33.3, χ² = 4368 for 42, pulls from −12.0 to +23.0, "yield" 97 599.
+**Ask:** opening state, the background line alone. Where will the pulls be largest once the Gaussian is added, and which sign?
+**Do:** "add the Gaussian": the best fit: N_sig = 20 993 ± 276, μ = 1864.472 ± 0.096, σ = 7.645 ± 0.099 MeV/c², χ² = 53.4 for 40 degrees of freedom; 25 of 45 pulls within ± 1, 42 within ± 2. Drag μ to 1869.5: the pulls run from −17.6 to +14.3, χ² = 2775. "best fit". Then "Gaussian only": σ = 33.3, χ² = 4368 for 42, pulls from −12.0 to +23.0, "yield" 97 599.
 **Say:** 45 bins minus 5 fitted numbers leave 40 degrees of freedom; a model that fits gives a χ² near that. Without a background the Gaussian widens to cover it and reports more signal than the range has rows: 84 680.
 **If asked:** 53.4 for 40 is on the high side (a chance of 8%); a peak with two widths fits better (For the Curious).
 (~3 min)
@@ -965,19 +966,20 @@ ATLAS, 2015: z = 3.9 local, 2.1 global. The tail areas, 1 in …; their ratio.
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # The Fitted Mass Under 120 Selections of **Rows**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p11_selections.svg">
+<SelectionScan src="p11_selections" class="fig-fill mt-sm" />
 
-<div class="note-text mt-sm">Cut: a threshold on a column · 6 on <code>PT</code> × 5 on <code>IPCHI2</code> × 4 on <code>TAU</code> = 120 · masses 1864.22 to 1864.65 MeV/c², each ± 0.08 to 0.17.</div>
 
 <!--
+**Ask:** in pairs, choose a cut on each column and read the fitted mass and its distance from the world average. Find a selection that agrees with 1864.84 within 2 standard errors.
+**Do:** opening state, no cut: 1864.47 ± 0.10, 3.5 below. Take the pairs' choices; most land between 2 and 5.5 below. Only 6 of the 120 agree within 2, all with `TAU` > 0.0005 (`PT` > 4000, `IPCHI2` < 50, `TAU` > 0.0005: 1864.65 ± 0.15, 1.2 below). `PT` > 3500 alone: 1864.22 ± 0.11, 5.5 below. Then "all 120": masses 1864.22 to 1864.65, each ± 0.08 to 0.17.
 **Say:** each cut can be defended afterwards. Read each mass with its own bar: 70 of the 120 lie within one of their own ± of the mass with no cut, 1864.47, and 116 within two. Against the world average the same 120 results stand between 5.5 and 1.2 standard errors below it. Who chooses the cuts after seeing this figure chooses which of the two is reported.
 **If asked:** the lowest and the highest are 0.44 apart, with ± 0.11 and ± 0.15; the selections share rows, so this figure cannot say whether a cut moves the mass. Twenty groups of rows drawn by lot, which share none, are in For the Curious. (The 49 rows with `-100.0` in `TAU` are left out of all 120; with no cut that leaves 91 534 rows and 1864.474 ± 0.096.)
-(~2.5 min)
+(~3.5 min)
 -->
 
 ---
@@ -1033,15 +1035,15 @@ class: room
 
 <div class="card card-primary pad-compact">
 
-## **1. Fix**
+## **1. Pass marks written**
 
-Three checks, pass marks.
+Three checks.
 
 </div>
 
 <div class="card card-primary pad-compact">
 
-## **2. Fit**
+## **2. Both halves fitted**
 
 Rows 1–45 791; 45 792–91 583. Then low and high `PT`.
 
@@ -1049,9 +1051,9 @@ Rows 1–45 791; 45 792–91 583. Then low and high `PT`.
 
 <div class="card card-primary pad-compact">
 
-## **3. Open**
+## **3. Results shown**
 
-Envelope; marks read.
+Envelope opened.
 
 </div>
 
@@ -1124,25 +1126,19 @@ class: fill
 
 ---
 hideInToc: true
+class: demo
+clicks: 1
 ---
 
 # Cross-Check: Another Range, Bin Width and Background **Shape**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<PeakFit src="p11_peak" variants class="fig-fill mt-sm" />
 
-| Variant | N<sub>sig</sub> | μ (MeV/c²) | χ² | Degrees of freedom |
-|--|--|--|--|--|
-| as fixed | 20 993 ± 276 | 1864.47 | 53.4 | 40 |
-| range 1830–1900 | 20 653 ± 304 | 1864.48 | 43.9 | 30 |
-| bins of 3 MeV/c² | 21 017 ± 277 | 1864.50 | 31.1 | 25 |
-| background a parabola | 19 898 ± 418 | 1864.46 | 43.3 | 39 |
-| peak of two Gaussians | 21 583 ± 358 | 1864.45 | 37.4 | 38 |
-
-</div>
-
-<div class="note-text mt-md">The yields span 1685, six times ± 276 · the mass moves by 0.05, half its ±.</div>
+<div v-click="1" class="note-text">The yields span 1685, six times ± 276 · the mass moves by 0.05, half its ±.</div>
 
 <!--
+**Ask:** before any press: which will move more against its own ±, the mass or the yield?
+**Do:** press the four variants in turn, then click for the caption. N_sig as fixed 20 993 ± 276; range 1830–1900: 20 653 ± 304, χ² 43.9 for 30; bins of 3 MeV/c²: 21 017 ± 277, 31.1 for 25; background a parabola: 19 898 ± 418, 43.3 for 39; peak of two Gaussians: 21 583 ± 358, 37.4 for 38. The mass: 1864.47, 1864.48, 1864.50, 1864.46, 1864.45.
 **Say:** degrees of freedom are bins minus fitted numbers; a model that fits gives a χ² near them. Here the choice changed is the range, the bin width or a shape. The mass moves by half its ±, the yield by six times its ±: how much of the peak's foot is called background depends on the shapes. That span is a systematic uncertainty of the method: 21 000 ± 280 (stat) ± 900 (method).
 **If asked:** ± 900 is about half the span from 19 898 to 21 735, the count's yield included.
 (~3.5 min)
