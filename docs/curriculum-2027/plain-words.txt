@@ -1,0 +1,79 @@
+# A later lecture's term seen earlier in its everyday sense, or in another sense, or as part of a name.
+# Reviewed 31 Dec 2026 against the line each one is seen in. Format: "L<lecture> <term> — reason".
+# scripts/curriculum-map.mjs skips these; anything else seen before its lecture is a forward use.
+L1 carry — "carry a quality flag": everyday verb
+L1 memory — "answered from memory": everyday
+L1 address — "commencement address" (Feynman): another word
+L1 prompt (shell) — the LLM prompt, which Lecture 1 explains; the shell prompt is Lecture 3's
+L1 option — everyday
+L1 value — everyday
+L1 name — everyday
+L1 list — "NOAA's station list": everyday
+L1 method — everyday
+L1 count — the room activity's step "Count": everyday
+L1 width — "fixed-width form": NOAA's file format, not a Gaussian width
+L1 model — part of "language model", which Lecture 1 explains (LLM)
+L1 rule — "Reading a File by Its Rule": everyday
+L1 personal data — the LLM rules: keep personal data out of a chat; plain sense, explained in Lecture 11
+L1 label — "nominal (a label)": everyday
+L1 temperature — the weather record, not a softmax temperature
+L2 value — everyday
+L2 name — a column of the process table
+L2 package — a chip package, not a software package
+L2 branch — "Branch Education", a source's name
+L2 axis — the log-axis demo explains the axis it draws; Lecture 6 explains axes in general
+L2 tick — a clock tick, not an axis tick
+L2 count — the room activity's step: everyday
+L2 width — "Integers of Fixed Width": bits, not a Gaussian width
+L2 toy — "a toy CPU", not a toy Monte Carlo
+L2 rule — everyday
+L2 network — a computer network, not a neural network
+L3 value — everyday
+L3 name — everyday
+L3 history — part of a URL in the NASA log
+L3 sort — the shell command sort, shown with its output; Lecture 12 explains sorting algorithms
+L3 set — "set to US English": everyday
+L3 bin — /usr/bin, a folder
+L3 count — everyday
+L3 standard error — the stream (standard error (stream)), which Lecture 3 explains
+L3 cut — the paper activity's step "Fold: cut": everyday
+L3 test — "Test: keeps the lines" (grep as a test on a line): everyday
+L4 bin — a folder (…/envs/analysis/bin)
+L4 channel — a conda channel, not a visual channel
+L4 count — a variable named count
+L4 cut — "where to cut" a string: everyday
+L5 set — "a file or set of files": everyday
+L5 efficiency — everyday
+L5 count — `git rev-list --count`: an option's name
+L5 pull — `git pull`, not a pull (z) of Lecture 6
+L5 test — part of a path, core/base/test/
+L5 trigger — "LHCb's High Level Trigger application": a program's name
+L6 comparison — "which chart for which comparison": everyday, not an algorithm's comparisons
+L6 at random — "1500 days drawn at random": everyday; Lecture 7 makes it a probability
+L6 count — everyday
+L6 width — bin width, which Lecture 6 explains; not a Gaussian width
+L6 scatter — "scatter plot", a chart type Lecture 6 explains
+L6 sequential — a sequential colour palette, not sequential computing
+L6 grid — a 10 m map grid, not the computing grid
+L6 label — everyday
+L6 temperature — the weather record
+L7 set — "set to 0": everyday
+L7 count — everyday
+L7 width — bar width: everyday
+L7 scatter — "scatter plots", a chart type of Lecture 6
+L7 rule — everyday
+L7 test — a rapid COVID test, a diagnostic test; Lecture 11's is a software test
+L7 threshold — "another threshold" in the list of looks: everyday
+L8 set — everyday
+L8 rule — "the squares rule": named on the slide
+L8 test — "36 of 1200 parts fail a test": everyday
+L8 weight — the weight of a measurement, 1 ÷ σ², defined on the slide; not a neuron's weight
+L9 rule — "the update rule", defined on the slide
+L9 test — "test a fit where the answer is known": everyday
+L9 FAIR — "fair coin": another word
+L10 test — "Closure Test", which Lecture 10 explains
+L10 threshold — "Cut: a threshold on a column": everyday
+L11 set — `set -e`, the shell command Lecture 11 explains
+L11 job — "does the same job": everyday
+L11 baseline (classifier) — a climate baseline, 1961–1990, not a classifier's baseline
+L11 temperature — the global temperature record

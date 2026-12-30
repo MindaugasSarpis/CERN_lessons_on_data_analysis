@@ -30,7 +30,9 @@
     "videos:encode-hq": "python3 scripts/videos.py encode-hq",
     "videos:publish": "python3 scripts/videos.py publish",
     "videos:check": "python3 scripts/videos.py check",
-    "style": "node scripts/check-style.mjs"
+    "style": "node scripts/check-style.mjs",
+    "curriculum": "node scripts/curriculum-map.mjs",
+    "curriculum:check": "node scripts/curriculum-map.mjs --check"
   },
   "dependencies": {
     "@slidev/cli": "^53.0.0",
