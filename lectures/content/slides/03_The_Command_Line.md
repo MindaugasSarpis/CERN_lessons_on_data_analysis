@@ -217,31 +217,19 @@ README.md  data/  jul95.sha256  results/
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # What the Shell Does with a **Line**
 
-```text
-$ wc -l data/raw/jul95.log
-```
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| | The shell | On this line |
-|--|--|--|
-| 1 | waits for `Enter` | the whole line |
-| 2 | splits it into words at the spaces | 3 words: `wc`, `-l`, the path |
-| 3 | replaces `~` and `*` | nothing here |
-| 4 | finds the program the first word names | the file `/usr/bin/wc` |
-| 5 | starts it with the other words, shows its output | `1891714 data/raw/jul95.log` |
-| 6 | keeps the number the program ends with, prints the prompt | `$` again |
-
-</div>
+<ShellLine src="p3_shell" class="fig-fill mt-sm" />
 
 <!--
-**Say:** every typed line takes these six steps.
-**If asked:** the list of folders searched in step 4 is called `PATH`; `cd` is done by the shell itself, not by a program.
-(~2 min)
+**Do:** opening: `wc -l data/raw/jul95.log` at step 1. Press "next step" five times: 3 words; nothing replaced; the program `/usr/bin/wc`; it prints `1891714 data/raw/jul95.log`; `$?` 0 and the prompt. Then three lines, each walked the same way: `echo data/raw/*`, the `*` becomes 2 words; `wc -l nasa log.txt`, 4 words, 2 files not found, `$?` 1; `hed -n 1 …`, no program, `$?` 127.
+**Ask:** before each step: how many words, and what reaches the program?
+**Say:** every typed line takes these six steps. `echo` and `cd` are done by the shell itself, with no program file. Quotes keep a space inside one word; the shell takes them off.
+**If asked:** the folders searched in step 4 are the list `PATH`, `echo $PATH`. macOS's `wc` words its messages differently and pads the count.
+(~5 min)
 -->
 
 ---
@@ -249,7 +237,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Shell Is a Process That Starts **Processes**
+# The Shell Starts Each Program as a **Process**
 
 <div class="note-text">A line of text ends in one byte, <code>0A</code> (the number 10). <code>wc -l</code> counts those bytes: 1 891 714.</div>
 
@@ -321,29 +309,6 @@ What to work on: the path.
 
 ---
 hideInToc: true
----
-
-# The **Words** of `wc -l nasa log.txt`
-
-<QuickCheck>
-<template #task>
-
-`wc -l nasa log.txt`: the number of files `wc` looks for.
-
-</template>
-<template #answer>
-
-Two: `nasa` and `log.txt`. Quoted, `"nasa log.txt"` is one argument.
-
-</template>
-</QuickCheck>
-
-<!--
-(~1 min)
--->
-
----
-hideInToc: true
 class: demo
 ---
 
@@ -399,42 +364,6 @@ $ pwd
 **Live:** the three steps, typed; leave the terminal in `nasa-log`.
 **Ask:** after `cd ../..`, where is the shell?
 (~3 min)
--->
-
----
-hideInToc: true
----
-
-# What the Shell **Replaces**
-
-<div class="card card-primary pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**
-
-````md magic-move
-```text
-$ echo ~
-/Users/you
-$ echo data/raw/*
-data/raw/jul95.log data/raw/jul95.log.gz
-```
-```text
-$ echo ~
-/Users/you
-$ echo data/raw/*
-data/raw/jul95.log data/raw/jul95.log.gz
-$ echo 'data/raw/*'
-data/raw/*
-```
-````
-
-</div>
-
-<div class="note-text mt-md">The shell replaces <code>~</code> and <code>*</code> before the program starts. Inside quotes nothing is replaced and a space stays.</div>
-
-<!--
-**Say:** `echo` only prints its arguments, so it shows what the program receives. The quotes are taken off by the shell; a space inside them reaches the program.
-(~2 min)
 -->
 
 ---
@@ -680,7 +609,7 @@ $ tail -c 12 data/raw/jul95.log | xxd
 
 </div>
 
-<div class="note-text mt-md">Two hexadecimal digits are one byte: <code>61</code> is <code>a</code>, <code>0a</code> the line end. After the last <code>0a</code>: 8 bytes <code>wc -l</code> does not count.</div>
+<div class="note-text mt-md">One byte, two hexadecimal digits: <code>61</code> is <code>a</code>, <code>0a</code> the line end. After the last <code>0a</code>: 8 bytes, a cut last line <code>wc -l</code> misses.</div>
 
 <!--
 **Say:** `xxd` shows each byte in hexadecimal and its characters on the right. Step 3 of the eight: 1 891 714 whole lines, each one request, and a piece, from 1 July to 28 July.
@@ -776,9 +705,9 @@ hideInToc: true
 class: demo
 ---
 
-# What a Sum of Bytes Misses: a **Swap**
+# A Byte Sum Does Not See Two Bytes **Swapped**
 
-<div class="note-text">A sum does not see the order of the bytes.</div>
+<div class="note-text">Line 1: 87 bytes, their sum 5330, kept as 210.</div>
 
 <TextBytes mode="sum" src="p3_line1" checksum-label="sum of the bytes mod 256" class="fig-fill mt-sm" />
 
@@ -811,12 +740,30 @@ $ shasum -a 256 data/raw/jul95.log
   = 256 \; \text{bits}
 " />
 
-<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes; one byte changed, or two swapped, gives other digits.</div>
+<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes.</div>
 
 <!--
 **Say:** the same 64 digits on every computer that holds these bytes.
 **If asked:** the plain sum of all the bytes mod 256 is 7.
-(~2 min)
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# SHA-256 of Line 1, Before and After the **Swap**
+
+<div class="note-text">Line 1, its 87 bytes through <code>shasum -a 256</code>, beside their sum mod 256.</div>
+
+<ShaDigits src="p3_sha" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening: line 1, sum mod 256 210, SHA-256 `fbd3fe67…8b053600`. Two presses. "6245 → 6246": the sum 211, 61 of the 64 digits differ, 128 of the 256 bits. "6245 → 6254": the sum 210 again, 63 of 64 digits, 139 bits.
+**Ask:** before the second press: the sum stays 210; how many of the 64 digits change?
+**Say:** a digit left the same is chance, one in 16; about half the bits change. A file is checked by SHA-256, not by a sum.
+(~2.5 min)
 -->
 
 ---
@@ -1181,7 +1128,7 @@ hideInToc: true
 <FormulaSteps class="mt-md" steps="
   62\,450 + 53\,066 + \text{…} + 69\,362
   = 1\,891\,714 \; \text{requests}
-  1\,891\,714 + 1 \; \text{piece} = 1\,891\,715 \; \text{lines read}
+  1\,891\,714 + 1 \; \text{cut last line} = 1\,891\,715 \; \text{lines read}
 " />
 
 <div class="card card-primary pad-compact mt-md">
@@ -1195,7 +1142,7 @@ $ cut -d' ' -f4 data/raw/jul95.log | wc -l
 
 </div>
 
-<div class="note-text mt-md">Every line read is in exactly one row: none dropped, none counted twice.</div>
+<div class="note-text mt-md">Every line read is in exactly one row.</div>
 
 <!--
 **Say:** `cut` ended the piece with a `0A` of its own, so the pipe carries one line more than `wc -l` found in the file: 1 891 714 requests, 1 891 715 lines read.
@@ -1234,7 +1181,7 @@ $ ... | uniq -c | sort -n | tail -n 3
 
 </div>
 
-<div class="note-text mt-sm">One stage changed: <code>-c2-15</code> keeps characters 2 to 15. 662 hours and the piece; the largest row equals <code>grep -c</code>: 14 926.</div>
+<div class="note-text mt-sm">One stage changed: <code>-c2-15</code> keeps characters 2 to 15. 662 hours and the cut last line; the largest row equals <code>grep -c</code>: 14 926.</div>
 
 <!--
 **Ask:** how many rows, before the first command?
@@ -1251,11 +1198,12 @@ class: demo
 
 <div class="note-text"><code>-0400</code>: the server's clock is 4 hours behind UTC: 09:41:55 + 4 h = 13:41:55 UTC.</div>
 
-<PipeStages src="p3_pipe" keyname="day_hour" stage="sort -n" zone-switch class="fig-fill mt-sm" />
+<PipeStages src="p3_pipe" keyname="day_hour" stage="$key" zone-switch zone-stage="+4 h" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening, as written: 663 rows, the last row after `sort -n` `14926 13/Jul/1995:09`. Three presses. "UTC": a dashed box "+4 h" appears, 1 891 714 lines leave it, 662 rows, the last row `14926 13/Jul/1995:13`: the key moved by 4 hours, the count stayed. "day": 28 rows, `137071 13`. "as written": 29 rows, `134203 13`.
-**Say:** step 7 of the eight. UTC is the clock all zones are counted from. The "+4 h" box is a program, not a filter: adding 4 hours across midnight is arithmetic the filters do not do, and the piece, with no time, does not pass it. The hour of the day: 14 as written, 18 in UTC, 122 479 requests in both.
+**Do:** opening, as written, on the stage `cut -c2-15`: 663 rows, the last row after `sort -n` `14926 13/Jul/1995:09`. Three presses. "UTC": a dashed box "+4 h" appears and is chosen, `[01/Jul/1995:00:00:01` in, `[01/Jul/1995:04:00:01` out; 1 891 714 lines leave it, 662 rows, the last row `14926 13/Jul/1995:13`: the key moved by 4 hours, the count stayed. "day": 28 rows, `137071 13`. "as written": 29 rows, `134203 13`.
+**Ask:** before "UTC": the busiest hour on the UTC clock, and its count?
+**Say:** step 7 of the eight. UTC is the clock all zones are counted from. The "+4 h" box is a program, not a filter: adding 4 hours across midnight is arithmetic the filters do not do, and the cut last line, with no time, does not pass it. The hour of the day: 14 as written, 18 in UTC, 122 479 requests in both.
 (~3 min)
 -->
 
@@ -1381,7 +1329,7 @@ hideInToc: true
 
 | Check | By hand | The machine's line |
 |--|--|--|
-| Rows of the tally | 663: 662 hours and the piece | 663: 662 hours and one empty key |
+| Rows of the tally | 663: 662 hours and the cut last line | 663: 662 hours and one empty key |
 | Counts added | 1 891 715 lines read | 1 891 715 |
 | A second count | `grep -c`: 14 926 | 14 926 |
 | The clock | as written, `-0400` | as written; `-0400` named in 4 of 5 answers |
@@ -1465,7 +1413,7 @@ hideInToc: true
 
 ```text
 $ awk '$NF != "-"' data/raw/jul95.log | wc -l
-1871989    # the piece is one of them
+1871989    # the cut last line is one of them
 ```
 
 </div>
@@ -1717,77 +1665,19 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: demo
 ---
 
-# A Script Without `set -e` Runs On After a **Failure**
+# Each Line of `rebuild.sh` and Its Exit **Status**
 
-<div class="card card-primary pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**
-
-````md magic-move
-```text
-$ bash rebuild.sh            # the address with Jul96
-curl: (22) The requested URL returned error: 404
-data/raw/jul95.log.gz: OK
-  14926 13/Jul/1995:09
-$ echo $?
-0
-```
-```text
-$ bash rebuild.sh            # with set -e as line 2
-curl: (22) The requested URL returned error: 404
-$ echo $?
-22
-```
-````
-
-</div>
-
-<div class="note-text mt-md">Without <code>set -e</code> a script runs every line and reports the last one's status. With it, the script stops at the first failure.</div>
+<ScriptRun src="p3_script" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before step 1: `curl` fails; what will the script print?
-**Say:** the count came from the old file: a result that looks right and was not made by this run. The checksum line says OK, because the old file is the July file.
-**If asked:** the exit status of a pipe is that of its last program, so `set -e` does not see a failure in the middle of one; `set -o pipefail` makes the pipe's status that of the last stage that failed.
-(~2.5 min)
--->
-
----
-hideInToc: true
----
-
-# The Checksum Line Stops at the Wrong **File**
-
-<div class="card card-primary pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**
-
-````md magic-move
-```text
-$ bash rebuild.sh            # set -e, Aug95, no shasum line
-   6321 31/Aug/1995:11
-$ echo $?
-0
-```
-```text
-$ bash rebuild.sh            # set -e, Aug95, with the shasum line
-data/raw/jul95.log.gz: FAILED
-shasum: WARNING: 1 computed checksum did NOT match
-$ echo $?
-1
-```
-````
-
-</div>
-
-<div class="note-text mt-md"><code>set -e</code> stops at a program that failed. <code>shasum -c</code> fails when the file is whole but not the one meant.</div>
-
-<!--
-**Ask:** before step 1: `set -e` is in the script and August's log is at that address; what will it print?
-**Say:** without the checksum line every program succeeds, the exit status is 0, and the number is the busiest hour of another month, in a file named `jul95`. The checksum line turns a wrong file into a failure, and `set -e` stops there: no count is printed.
-**If asked:** after such a run `data/raw/jul95.log.gz` holds August's log; with the address put right, one more run brings July back.
-(~1.5 min)
+**Do:** the folder holds July's file from an earlier run. Four runs, "run" pressed each time. 1. Jul96, no `set -e`: `curl` 22, then OK and `14926 13/Jul/1995:09`, `$?` 0. 2. `set -e` on: stops at `curl`, `$?` 22. 3. Aug95, `set -e`, the `shasum` line off: `6321 31/Aug/1995:11`, `$?` 0. 4. The `shasum` line on: FAILED, stops, `$?` 1.
+**Ask:** before each run: what will the last line print, and `$?`?
+**Say:** run 1: the count came from the old file, a result this run did not make. Run 3: every program succeeds and the number is August's, in a file named `jul95`. `set -e` stops at a program that failed; `shasum -c` fails when the file is whole but not the one meant.
+**If asked:** without `set -e`, Aug95 with the `shasum` line: FAILED, `$?` 1 on that line, the script goes on and ends 0 with August's count. The exit status of a pipe is that of its last program; `set -o pipefail` makes it that of the last stage that failed.
+(~5 min)
 -->
 
 ---
@@ -1804,10 +1694,13 @@ class: cern
 | `executable = hello_world.sh` | a script |
 | `output = output/hello.$(ClusterId).$(ProcId).out` | standard output into a file |
 | `error = error/hello.$(ClusterId).$(ProcId).err` | standard error into another |
+| `$(ClusterId)`, `$(ProcId)` | the numbers of the job, filled in by the batch system, not by the shell |
 
 </div>
 
-<div class="note-text mt-md">batchdocs.web.cern.ch/local/quick.html · <code>&#36;(ClusterId)</code> and <code>&#36;(ProcId)</code> are filled in by the batch system, not by the shell: the numbers of the job.</div>
+<div class="note-text mt-md">Job: a script run with nobody watching. Batch system: a queue that runs the jobs on many computers as they become free.</div>
+
+<div class="note-text mt-sm">batchdocs.web.cern.ch/local/quick.html</div>
 
 <!--
 **Say:** jobs are sent from lxplus.cern.ch, CERN's login computers, at a shell prompt. Thousands of computers run the script with nobody at the keyboard; its exit status and its two streams are all that comes back.
@@ -2009,7 +1902,7 @@ hideInToc: true
   205\,242\,368 = 50\,108 \times 4096
 " />
 
-<div class="note-text mt-md">A copy cut at the end of a block would stop in the middle of a line. The number fits that; it does not prove it.</div>
+<div class="note-text mt-md">A copy cut at the end of a block would stop in the middle of a line. Consistent with that; not a proof.</div>
 
 ---
 hideInToc: true
@@ -2057,7 +1950,7 @@ $ awk '{print $(NF-1)}' data/raw/jul95.log | sort | uniq -c | sort -n
 
 </div>
 
-<div class="note-text mt-md">The piece is the smallest row.</div>
+<div class="note-text mt-md">The cut last line is the smallest row.</div>
 
 ---
 hideInToc: true
@@ -2114,7 +2007,7 @@ hideInToc: true
   question="`cut -d' ' -f4 jul95.log | cut -d: -f2 | uniq -c | wc -l` prints 663; with `sort` before `uniq -c` it prints 25. Why?"
   :options="['sort removes repeated lines', 'uniq -c counts runs of equal neighbouring lines', 'uniq needs numbers', 'wc -l counts keys']"
   :correct="1"
-  explanation="The log is in time order, so each hour of each day is its own run: 662 runs and the piece. After sort, equal hours are neighbours: 24 rows and the piece."
+  explanation="The log is in time order, so each hour of each day is its own run: 662 runs and the cut last line. After sort, equal hours are neighbours: 24 rows and the cut last line."
 />
 
 ---

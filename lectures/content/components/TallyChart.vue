@@ -190,7 +190,7 @@ const readout = computed(() => {
     tone: 'accent',
     note: stepped.value ? `${fmt(cur.value.n / mean.value, { digits: 1 })} × the mean hour, ${fmt(mean.value, { digits: 0 })}` : '',
   }]
-  out.push({ label: 'rows', value: fmt(tally.value.length), note: `${fmt(bars.value.length)} ${words.value.unit} and the piece` })
+  out.push({ label: 'rows', value: fmt(tally.value.length), note: `${fmt(bars.value.length)} ${words.value.unit} and the cut last line` })
   out.push({ label: 'counts added', value: fmt(added.value) })
   return out
 })
