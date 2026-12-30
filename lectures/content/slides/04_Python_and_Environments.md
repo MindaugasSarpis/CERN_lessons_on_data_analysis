@@ -1199,17 +1199,17 @@ class: demo
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # Where `import` Looks: Three **Places**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p04_import_places.svg">
-
-<div class="note-text mt-sm">In a new environment the third place holds one package, pip.</div>
+<SearchOrder src="p4_search" class="fig-fill mt-sm" />
 
 <!--
-**Say:** searched in order: the script's own folder (`co2.py`), the standard library that comes with Python (`math`, `csv`), the installed packages. A name found in none ends the program with `ModuleNotFoundError`.
-(~1.5 min)
+**Do:** `import co2` (shelf 1 lit, `co2.py`), `import math` (shelf 1 passed, shelf 2 lit), `import numpy` (all three passed, `ModuleNotFoundError` in the box); then the switch "analysis + install": the same import runs again, shelf 3 lit, `numpy`.
+**Say:** searched in order: the script's own folder (`co2.py`), the standard library that comes with Python (`math`, `csv`), the installed packages. A name found in none ends the program with `ModuleNotFoundError`. In a new environment the third shelf holds one package, pip.
+(~2.5 min)
 -->
 
 ---
@@ -1249,27 +1249,19 @@ $ conda install uproot
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # An Environment: One Python and Its **Packages**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p04_environments.svg">
+<div class="note-text"><code>conda create -n analysis python=3.14</code>: a new environment, a folder of its own.</div>
 
-<div class="card card-primary pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**
-
-```text
-$ conda create -n analysis python=3.14
-```
-
-</div>
-
-<div class="note-text mt-sm"><code>conda create</code>: a new environment, a folder of its own.</div>
+<SearchOrder src="p4_search" mode="python" class="fig-fill mt-sm" />
 
 <!--
-**Say:** a project gets its own folder of Python and packages; an upgrade for one project cannot break another.
-(~2 min)
+**Do:** in "base": `python` (folder 1 of `PATH` lit, `python is …/bin/python`), `import numpy` (three shelves passed, `ModuleNotFoundError`); the switch "analysis" (folder 1 is now `…/envs/analysis/bin`, the same error); "analysis + install" (shelf 3 lit, `numpy`).
+**Say:** a project gets its own folder of Python and packages; an upgrade for one project cannot break another. The shell takes the first folder of `PATH` that holds a `python`; that Python searches its own three shelves.
+(~2.5 min)
 -->
 
 ---
