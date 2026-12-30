@@ -52,15 +52,16 @@ Data Structures](lecture_12.md) (a bucket by remainder); Machine Learning
    at a time; the machine's line read stage by stage, and its check; lines
    kept by a field; the share of requests with an unknown size, and which
    requests they are.
-5. **Repeatable** (slides 48–56): `rebuild.sh` line by line (live); the
+5. **Repeatable** (slides 48–57): `rebuild.sh` line by line (live); the
    checksum of the result after a second run; the exit status; each line of
    `rebuild.sh` with its exit status, `set -e` and the checksum line against
-   a wrong address and a wrong file (`ScriptRun`, demo); a batch job at
+   a wrong address and a wrong file (`ScriptRun`, demo); the checksum line
+   without `set -e`; a batch job at
    CERN; requests per hour drawn (`TallyChart`, demo); the answer.
-6. **Recap** (57), **For the Curious** (58–66), **Check Yourself**
-   (67–73), Glossary.
+6. **Recap** (58), **For the Curious** (59–67), **Check Yourself**
+   (68–74), Glossary.
 
-Three **Quick Check** slides (31, 41, 52) state a task; the answer
+Four **Quick Check** slides (31, 41, 52, 54) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
@@ -515,7 +516,7 @@ checks, so the answer brings them.
     - **Leftover file:** the script leaves `counts.tmp` in the current folder, and you can delete it.
     - **Setting `LC_ALL=C`:** this keeps `sort` and `awk` byte-based, so any non-ASCII bytes in the log cannot change the result.
 
-### Repeatable (slides 48–56)
+### Repeatable (slides 48–57)
 
 A script is a file of commands, run from the top with one command:
 `bash rebuild.sh`. Its first line, `#!/usr/bin/env bash`, names the
@@ -572,7 +573,7 @@ that runs the jobs on many computers as they become free.
 The job runs on a computer nobody sits at: its exit status and its two
 streams are all that comes back.
 
-`TallyChart` on slide 55 draws the 662 hour rows of the tally by day and
+`TallyChart` on slide 56 draws the 662 hour rows of the tally by day and
 hour, one row at a time under the cursor, and the same file counted by day
 (28 days) and by hour of the day (24 hours); each tally has one row more,
 the piece, and its counts add up to 1 891 715. By day and hour:
@@ -595,7 +596,7 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     product, and another tool may answer otherwise)
     and replace the machine's rows of slides 29, 43 and 44 if the answers
     differ. Open `batchdocs.web.cern.ch/local/quick.html` and copy the
-    three lines of slide 54 from it.
+    three lines of slide 55 from it.
 
     **Props for slide 33:** the 24 slips, every 1529th line of the 36 707
     requests of 13 July 08:00–10:59 from the 765th (lines 915 229, 916 758,

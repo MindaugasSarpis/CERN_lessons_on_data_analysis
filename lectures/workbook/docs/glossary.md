@@ -40,7 +40,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | base rate | The share with the condition before any test. | [Lecture 7, slide 44](lectures/lecture_7.md) |
 | baseline (classifier) | The accuracy of a rule that ignores the features. | [Lecture 14, slide 7](lectures/lecture_14.md) |
 | baseline (reference period) | The mean over a reference period, from which anomalies are counted. | [Lecture 11, slide 13](lectures/lecture_11.md) |
-| batch system | A queue that runs jobs on many computers as they become free. | [Lecture 3, slide 54](lectures/lecture_3.md); also [Lecture 13, slide 52](lectures/lecture_13.md) |
+| batch system | A queue that runs jobs on many computers as they become free. | [Lecture 3, slide 55](lectures/lecture_3.md); also [Lecture 13, slide 52](lectures/lecture_13.md) |
 | Bayes' rule | Turns a conditional probability around: $P(B \mid A) = P(A \mid B)\,P(B)/P(A)$. | Lecture 8 (2026), slide 74 |
 | bias | The constant term of a neuron's sum, b, as of a line. | [Lecture 14, slide 13](lectures/lecture_14.md) |
 | bin | An interval of values; a value on an edge goes to the bin on its right. | [Lecture 6, slide 7](lectures/lecture_6.md); also [Lecture 7, slide 4](lectures/lecture_7.md) |
@@ -226,7 +226,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| job | A program with its request for cores, memory and time, run with nobody watching. | [Lecture 3, slide 54](lectures/lecture_3.md); also [Lecture 13, slide 52](lectures/lecture_13.md) |
+| job | A program with its request for cores, memory and time, run with nobody watching. | [Lecture 3, slide 55](lectures/lecture_3.md); also [Lecture 13, slide 52](lectures/lecture_13.md) |
 | JSON | A way of writing numbers, texts, lists and dictionaries as text, sent between programs. | Lecture 5 (2026), slide 45 |
 
 ## K

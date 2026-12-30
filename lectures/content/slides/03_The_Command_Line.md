@@ -1658,8 +1658,32 @@ class: demo
 **Do:** the folder holds July's file from an earlier run. Four runs, "run" pressed each time. 1. Jul96, no `set -e`: `curl` 22, then OK and `14926 13/Jul/1995:09`, `$?` 0. 2. `set -e` on: stops at `curl`, `$?` 22. 3. Aug95, `set -e`, the `shasum` line off: `6321 31/Aug/1995:11`, `$?` 0. 4. The `shasum` line on: FAILED, stops, `$?` 1.
 **Ask:** before each run: what will the last line print, and `$?`?
 **Say:** run 1: the count came from the old file, a result this run did not make. Run 3: every program succeeds and the number is August's, in a file named `jul95`. `set -e` stops at a program that failed; `shasum -c` fails when the file is whole but not the one meant.
-**If asked:** without `set -e`, Aug95 with the `shasum` line: FAILED, `$?` 1 on that line, the script goes on and ends 0 with August's count. The exit status of a pipe is that of its last program; `set -o pipefail` makes it that of the last stage that failed.
+**If asked:** the exit status of a pipe is that of its last program; `set -o pipefail` makes it that of the last stage that failed.
 (~5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Checksum Line without `set -e`, on August's **File**
+
+<QuickCheck>
+<template #task>
+
+`Aug95` in the address, the `shasum` line in, no `set -e`: the last line printed, and `$?`.
+
+</template>
+<template #answer>
+
+`6321 31/Aug/1995:11` and 0. `shasum` prints FAILED and ends with 1; the script runs on.
+
+</template>
+</QuickCheck>
+
+<!--
+**Say:** the two lines need each other: the checksum line finds the wrong file, `set -e` stops there.
+(~1 min)
 -->
 
 ---
