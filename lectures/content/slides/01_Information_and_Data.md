@@ -82,7 +82,7 @@ users in 2025
 
 ## **1 EB**
 
-of LHC data stored by 2025
+of LHC data stored, December 2025
 
 </div>
 
@@ -112,7 +112,7 @@ class: demo
 <!--
 **Do:** opening state: the bottle, 45 keV, 0.979% of c. **Ask:** before each press, how close to c? Press "next" five times: Linac4 160 MeV, 52%; PSB 2 GeV, 94.8%; PS 26 GeV, 99.939%; SPS 450 GeV, 99.99978%; LHC 6.8 TeV, 99.99999905%, 2.85 m/s slower than light. Reset.
 **Say:** from the PS on, the energy grows 17 times and then 15 times while the speed changes in the fourth decimal and beyond: no energy brings a proton to c.
-**If asked:** Linac4 accelerates H− ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded.
+**If asked:** Linac4 accelerates H⁻ ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded.
 (~2 min)
 -->
 
@@ -138,14 +138,14 @@ hideInToc: true
 class: demo
 ---
 
-# 30 Million Crossings a Second, and What LHCb **Keeps**
+# What LHCb **Keeps** of 30 Million Crossings
 
 <div class="note-text">Each step up the scale is ten times the one below. MHz: a million a second.</div>
 
-<RateFunnel src="p13_trigger_rates" experiment="lhcb" class="fig-fill mt-sm" />
+<RateFunnel src="p13_trigger_rates" experiment="lhcb" bytes class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state LHCb: 30 MHz of crossings, 5 TB a second read out, 1 in 30 kept by the first level: 1 MHz, 167 GB a second; a 1 TB disk is full after 6 s. Drag to 1 in 10 000: 3 kHz, 33 min. Press ATLAS: 40 MHz, 100 kHz, 3 kHz stored. Press CMS. Reset.
+**Do:** opening state LHCb: 30 MHz of crossings, 5 TB a second read out, 1 in 30 kept by the first level, software on graphics cards (HLT1): 1 MHz, 167 GB a second; a 1 TB disk is full after 6 s. Drag to 1 in 10 000: 3 kHz, 33 min. Press ATLAS: 40 MHz × 3.0 MB = 120 TB a second, 100 kHz go on, about 6 GB a second stored. Press CMS: 64 TB a second. Reset.
 **Say:** what is kept is written as bytes, about 10 GB a second at LHCb. What a byte is comes next.
 (~3 min)
 -->
@@ -154,7 +154,7 @@ class: demo
 hideInToc: true
 ---
 
-# The Four Aims of This Course at **CERN**
+# The Course's Four Aims, Seen at **CERN**
 
 <div class="grid-2 gap-md mt-md">
 
@@ -184,9 +184,9 @@ ROOT files read in Python by Uproot
 
 <div class="card card-primary pad-compact">
 
-## **Data and files**
+## **Efficient work with data & files**
 
-7 billion files in EOS
+7 billion files in EOS (2022)
 
 </div>
 
@@ -219,9 +219,9 @@ hideInToc: true
 
 <div class="card card-primary pad-compact">
 
-## **What are its bytes?**
+## **How many bytes?**
 
-6 119 696 of them, as text
+6 119 696, as text
 
 </div>
 
@@ -235,7 +235,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact">
 
-## **Is my copy the file?**
+## **Is my copy the same?**
 
 no checksum given
 
@@ -244,7 +244,7 @@ no checksum given
 </div>
 
 <!--
-**Say:** every file in that data centre is asked the same three things: what its bytes mean, what is missing from it, whether a copy is the file. A 6 MB weather file asks them at a size a room can check by hand. The rest of today is that file; record 328 of CERN's portal comes back at the end with a checksum.
+**Say:** every file in that data centre is asked the same three things: how many bytes it has, what is missing from it, whether a copy is the same file. A 6 MB weather file asks them at a size a room can check by hand. The rest of today is that file; record 328 of CERN's portal comes back at the end with a checksum.
 (~1 min)
 -->
 
@@ -749,7 +749,7 @@ class: demo
 hideInToc: true
 ---
 
-# Mariner 4: a Picture Coloured by Hand from 40 000 **Numbers**
+# Mariner 4: Coloured by Hand from 40 000 **Numbers**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -787,9 +787,9 @@ class: demo
 <MarinerKey src="p01_mariner4" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state: 625 numbers, no key. **Ask:** what is in the picture? Press "1965 key": six crayons, 9 numbers each; the bright disc of Mars, dark space below. Press "wrong key": the same numbers, the crayons reversed, a negative. Drag the band width to 1: only 63 to 58 coloured. Press "50 × 50". Reset.
+**Do:** opening state: 625 numbers, no key. **Ask:** what is in the picture? Press "1965 key": six crayons, 9 numbers each, 0 to 9 left uncoloured; the bright edge of Mars and dark space. Press "wrong key": the same numbers, the crayons reversed, a negative. Drag the band width to 1: only 63 to 58 coloured. Press "50 × 50". Reset.
 **Say:** only the key was changed. It is not in the numbers: in 1965 it was a sheet of paper beside them.
-**If asked:** the camera's own numbers are archived at NASA, not handed out; these are read from NASA's digital copy, its greys written as 0 to 63. The 1965 key's bands were 50–45 to 25–20 on the camera's scale.
+**If asked:** the camera's own numbers are archived at NASA, not handed out; these are read from NASA's digital copy, its greys written as 0 to 63. The 1965 key listed its bands in the camera's own numbers, 50–45 down to 25–20.
 (~3 min)
 -->
 
@@ -1228,7 +1228,7 @@ Report the days used, the days left out, and the code.
 hideInToc: true
 ---
 
-# The Machine's Mean for July 2025, Beside the Mean by **Hand**
+# The Machine's Mean Beside the Hand **Mean**
 
 <MachineCheck
   asked="What was the mean maximum temperature in July 2025?"
@@ -1353,7 +1353,7 @@ class: demo
 
 <div class="note-text">Line 2 of the file, EventId 100000. The record's <code>adler32:e4717bbe</code> covers all 65 630 848 bytes.</div>
 
-<TextBytes mode="line" src="p01_record328" line="line2" digest="adler32,sha256" class="fig-fill mt-sm" />
+<TextBytes mode="line" src="p01_record328" line="line2" digest="adler32,sha256" checksum-label="its last byte, hex" class="fig-fill mt-sm" />
 
 <!--
 **Do:** opening state: 235 bytes, adler32 `1d042e11`. Press "138.47 → 138.48": one byte, `37` to `38`; adler32 `1de32e12`, and 61 of the 64 hex digits of SHA-256 change. Reset.

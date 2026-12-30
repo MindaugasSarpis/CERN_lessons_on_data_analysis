@@ -1,6 +1,6 @@
 {
  "c_m_s": 299792458,
- "how": "beta = sqrt(1 - 1/gamma^2), gamma = 1 + T/(m c^2); T the kinetic energy at the stage's exit; m the proton mass (CODATA 2018), or the H− ion's for the source and Linac4",
+ "how": "beta = sqrt(1 - 1/gamma^2), gamma = 1 + T/(m c^2); T the kinetic energy at the stage's exit; m the proton mass (CODATA 2018), or the H⁻ ion's for the source and Linac4",
  "sources": {
   "energies": "https://home.cern/science/accelerators/accelerator-complex",
   "lhc": "https://home.cern/science/accelerators/large-hadron-collider",
@@ -20,12 +20,12 @@
    "kinetic_eV": 45000.0,
    "name": "Hydrogen bottle",
    "one_minus_beta": 0.9902117543567662,
-   "particle": "H− ion",
+   "particle": "H⁻ ion",
    "short": "H₂",
    "size_m": null,
    "size_text": "",
    "slower_by_m_s": 296858015.77910715,
-   "what": "hydrogen gas; the source adds an electron to each atom: H− ions"
+   "what": "hydrogen gas; the source adds an electron to each atom: H⁻ ions"
   },
   {
    "beta": 0.5195302651948716,
@@ -37,7 +37,7 @@
    "kinetic_eV": 160000000.0,
    "name": "Linac4",
    "one_minus_beta": 0.4804697348051285,
-   "particle": "H− ion",
+   "particle": "H⁻ ion",
    "short": "Linac4",
    "size_m": 86,
    "size_text": "86 m long",

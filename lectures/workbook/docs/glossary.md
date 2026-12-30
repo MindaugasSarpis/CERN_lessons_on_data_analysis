@@ -78,7 +78,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | clone | A copy of a remote repository with every commit. | [Lecture 5, slide 35](lectures/lecture_5.md) |
 | closure test | Running the analysis on a sample with a known answer and getting that answer back. | [Lecture 10, slide 51](lectures/lecture_10.md) |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | Lecture 7 (2026), slide 54 |
-| column | What one field of every row records, with its name and its unit. | [Lecture 1, slide 36](lectures/lecture_1.md) |
+| column | What one field of every row records, with its name and its unit. | [Lecture 1, slide 35](lectures/lecture_1.md) |
 | command | A typed line: the program's name, then its options and arguments. | [Lecture 3, slide 12](lectures/lecture_3.md) |
 | commit | A recorded version: every staged file, the commit before it, who, when and why. | [Lecture 5, slide 13](lectures/lecture_5.md); also Lecture 6 (2026), slide 12 |
 | commit id | A commit's name: a checksum of all it holds, 40 hexadecimal digits. | [Lecture 5, slide 17](lectures/lecture_5.md) |
@@ -102,7 +102,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | `cp` | Copies a file into a folder, replacing one of the same name without asking. | Lecture 3 (2026), slide 55 |
 | CPU | The processor: it fetches instructions from memory and carries them out, one after another. | [Lecture 2, slide 28](lectures/lecture_2.md); also Lecture 9 (2026), slide 11 |
 | cross-check | The same quantity found a second way, to see whether the two agree. | [Lecture 10, slide 46](lectures/lecture_10.md) |
-| CSV | A text table: one row per line, a column the same field of every row, named on line 1. | [Lecture 1, slide 36](lectures/lecture_1.md); also Lecture 1 (2026), slide 9, Lecture 2 (2026), slide 27 |
+| CSV | A text table: one row per line, a column the same field of every row, named on line 1. | [Lecture 1, slide 35](lectures/lecture_1.md); also Lecture 1 (2026), slide 9, Lecture 2 (2026), slide 27 |
 | cut | A selection threshold: rows on one side are kept. | [Lecture 10, slide 43](lectures/lecture_10.md) |
 
 ## D
@@ -130,7 +130,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | diff | What a change removes and adds, line by line: − for removed, + for added. | [Lecture 5, slide 11](lectures/lecture_5.md); also Lecture 6 (2026), slide 25 |
 | discrete | Counts in whole numbers, such as visitors or goals; they can be averaged. | Lecture 2 (2026), slide 22 |
 | diverging palette | Two hues for values below and above a midpoint, such as 0 °C. | Lecture 7 (2026), slide 56 |
-| DOI | A digital object identifier: an address that stays valid when the site moves. | [Lecture 1, slide 57](lectures/lecture_1.md); also Lecture 2 (2026), slide 33 |
+| DOI | A digital object identifier: an address that stays valid when the site moves. | [Lecture 1, slide 55](lectures/lecture_1.md); also Lecture 2 (2026), slide 33 |
 | drawing with replacement | Picking rows at random, each pick from all the rows, so a row may come twice. | [Lecture 8, slide 40](lectures/lecture_8.md) |
 
 ## E
@@ -242,6 +242,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | Term | Meaning | First on |
 | --- | --- | --- |
 | label | The answer a row is known to have: signal or background. | [Lecture 14, slide 6](lectures/lecture_14.md) |
+| language model | Text in, a share for each possible next word out. | [Lecture 1, slide 47](lectures/lecture_1.md) |
 | latency | The time from asking for a byte to having it: 1 ns from a cache, 100 ns from memory, 10 ms from a disk. | [Lecture 2, slide 52](lectures/lecture_2.md) |
 | leakage | An input that exists only because the label is known. | [Lecture 14, slide 30](lectures/lecture_14.md) |
 | least squares | Choosing the parameters with the smallest sum of squared misses, S. | [Lecture 9, slide 34](lectures/lecture_9.md); also Lecture 9 (2026), slide 42 |
@@ -251,7 +252,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | library | Modules someone else wrote and tested, such as `statistics` and `math`, used with `import`. | Lecture 5 (2026), slide 42 |
 | lie factor | The change the eye sees divided by the change in the numbers. | [Lecture 6, slide 57](lectures/lecture_6.md); also Lecture 7 (2026), slide 26 |
 | list | Values in order, in square brackets; each has a position, counted from 0. | [Lecture 4, slide 13](lectures/lecture_4.md); also [Lecture 12, slide 8](lectures/lecture_12.md), Lecture 5 (2026), slide 13 |
-| LLM | A large language model: a program that predicts the next piece of text, learned from a very large text. | [Lecture 1, slide 49](lectures/lecture_1.md) |
+| LLM | A large language model: a program that predicts the next piece of text, learned from a very large text. | [Lecture 1, slide 47](lectures/lecture_1.md) |
 | log₂ | log₂ N: how many halvings bring N down to 1; log₂ 133 041 = 17.02. | [Lecture 12, slide 18](lectures/lecture_12.md) |
 | logarithmic axis | An axis on which each mark is ten times the one below. | [Lecture 2, slide 45](lectures/lecture_2.md); also [Lecture 6, slide 31](lectures/lecture_6.md), [Lecture 12, slide 52](lectures/lecture_12.md), Lecture 8 (2026), slide 27 |
 | logarithmic scale | An axis with 1, 10, 100, 1000 equally far apart; it has no zero. | Lecture 7 (2026), slide 60 |
@@ -266,10 +267,9 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| machine check | The number by hand, the machine's number, and the check that tells them apart. | [Lecture 1, slide 54](lectures/lecture_1.md); also [Lecture 6, slide 34](lectures/lecture_6.md), [Lecture 7, slide 32](lectures/lecture_7.md) |
+| machine check | The number by hand, the machine's number, and the check that tells them apart. | [Lecture 1, slide 52](lectures/lecture_1.md); also [Lecture 6, slide 34](lectures/lecture_6.md), [Lecture 7, slide 32](lectures/lecture_7.md) |
 | magic number | The first bytes of a file, saying what it is: `%PDF` for a PDF. | Lecture 3 (2026), slide 47 |
-| mark | How a file writes “unknown”: an empty field, NA, −9.99, −999.0. | [Lecture 3, slide 3](lectures/lecture_3.md); also [Lecture 6, slide 3](lectures/lecture_6.md), [Lecture 7, slide 7](lectures/lecture_7.md), [Lecture 12, slide 48](lectures/lecture_12.md), Lecture 4 (2026), slide 27 |
-| mark (missing-value mark) | How a file writes “unknown”: an empty field, NA, −9.99, −999.0. | [Lecture 1, slide 38](lectures/lecture_1.md) |
+| mark | How a file writes “unknown”: an empty field, NA, −9.99, −999.0. | [Lecture 1, slide 37](lectures/lecture_1.md); also [Lecture 3, slide 3](lectures/lecture_3.md), [Lecture 6, slide 3](lectures/lecture_6.md), [Lecture 7, slide 7](lectures/lecture_7.md), [Lecture 12, slide 48](lectures/lecture_12.md), Lecture 4 (2026), slide 27 |
 | Markdown | Plain text with a few signs for structure: `#` for headings, `-` for lists. | Lecture 2 (2026), slide 48 |
 | mean | The values added, divided by how many there are. | [Lecture 1, slide 13](lectures/lecture_1.md); also [Lecture 6, slide 4](lectures/lecture_6.md), [Lecture 7, slide 18](lectures/lecture_7.md), [Lecture 12, slide 49](lectures/lecture_12.md), Lecture 8 (2026), slide 17 |
 | median | The middle of the sorted values: as many below it as above. | [Lecture 6, slide 48](lectures/lecture_6.md); also [Lecture 7, slide 28](lectures/lecture_7.md), [Lecture 12, slide 49](lectures/lecture_12.md), Lecture 7 (2026), slide 36, Lecture 8 (2026), slide 22 |
@@ -341,11 +341,11 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | Lecture 9 (2026), slide 57 |
 | process | A program while it runs, with its own memory and a number. | [Lecture 2, slide 59](lectures/lecture_2.md); also [Lecture 3, slide 11](lectures/lecture_3.md) |
 | product rule | P(A and B) = P(A \| B) × P(B); for independent events P(A) × P(B). | [Lecture 7, slide 42](lectures/lecture_7.md) |
-| prompt | The text an LLM is given. | [Lecture 1, slide 49](lectures/lecture_1.md) |
+| prompt | The text an LLM is given. | [Lecture 1, slide 47](lectures/lecture_1.md) |
 | prompt (shell) | The text the shell prints when it waits for a line; it ends in $ or %. | [Lecture 3, slide 9](lectures/lecture_3.md) |
 | propagation | Carrying a ± through a calculation: a nudge of the input, and how far the output moves. | [Lecture 8, slide 20](lectures/lecture_8.md) |
 | proportional ink | A shaded area grows in proportion to its value: a circle's area, not its radius. | Lecture 7 (2026), slide 72 |
-| provenance | Where a file came from: who made it, from what, when. | [Lecture 1, slide 57](lectures/lecture_1.md); also Lecture 2 (2026), slide 35 |
+| provenance | Where a file came from: who made it, from what, when. | [Lecture 1, slide 55](lectures/lecture_1.md); also Lecture 2 (2026), slide 35 |
 | pseudonymised | Names replaced by codes, with the key to them kept apart. | [Lecture 11, slide 67](lectures/lecture_11.md) |
 | pull | A distance from the expected value, counted in error bars; for a fit, the miss divided by its uncertainty. | [Lecture 6, slide 26](lectures/lecture_6.md); also [Lecture 9, slide 42](lectures/lecture_9.md), Lecture 7 (2026), slide 13, Lecture 9 (2026), slide 58 |
 | pull (Git) | Fetches the remote's new commits and merges them into the working folder. | [Lecture 5, slide 35](lectures/lecture_5.md) |
@@ -358,7 +358,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | Term | Meaning | First on |
 | --- | --- | --- |
 | qualitative palette | Distinct colours for categories without an order, such as Okabe–Ito. | Lecture 7 (2026), slide 56 |
-| quality flag | A letter beside a value that failed a check; empty when the value passed. | [Lecture 1, slide 44](lectures/lecture_1.md); also [Lecture 6, slide 3](lectures/lecture_6.md) |
+| quality flag | A letter beside a value that failed a check; empty when the value passed. | [Lecture 1, slide 43](lectures/lecture_1.md); also [Lecture 6, slide 3](lectures/lecture_6.md) |
 | quartile | The 25th and 75th percentiles. | [Lecture 6, slide 48](lectures/lecture_6.md); also [Lecture 7, slide 30](lectures/lecture_7.md) |
 
 ## R
@@ -380,7 +380,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | reproducible | The same data and the same code give the same result. | [Lecture 11, slide 50](lectures/lecture_11.md) |
 | residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | Lecture 9 (2026), slide 66 |
 | resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | [Lecture 10, slide 66](lectures/lecture_10.md) |
-| result | A number with its ± and how it was made. | [Lecture 1, slide 64](lectures/lecture_1.md) |
+| result | A number with its ± and how it was made. | [Lecture 1, slide 62](lectures/lecture_1.md) |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | Lecture 1 (2026), slide 27 |
 | review | Reading a pull request's diff and saying what must change before it is merged. | [Lecture 5, slide 41](lectures/lecture_5.md) |
 | `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | Lecture 3 (2026), slide 55 |
@@ -408,7 +408,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | sequential palette | Colours ordered by lightness, for values from low to high, such as `viridis`. | Lecture 7 (2026), slide 56 |
 | set | A dict with keys only: each key once. | [Lecture 12, slide 30](lectures/lecture_12.md) |
 | `set -e` | As line 2 of a script, stops it at the first line that fails. | Lecture 4 (2026), slide 63 |
-| share | The part divided by the whole: 26 ÷ 31 = 0.84, 84%. | [Lecture 1, slide 39](lectures/lecture_1.md); also [Lecture 3, slide 48](lectures/lecture_3.md) |
+| share | The part divided by the whole: 26 ÷ 31 = 0.84, 84%. | [Lecture 1, slide 38](lectures/lecture_1.md); also [Lecture 3, slide 48](lectures/lecture_3.md) |
 | shell | The program that reads a typed line and starts the program it names: zsh or Git Bash. | [Lecture 3, slide 10](lectures/lecture_3.md); also Lecture 3 (2026), slide 52, Lecture 4 (2026), slide 6 |
 | shell variable | A name the shell keeps a value under: `name=value` sets it, `$name` reads it. | Lecture 4 (2026), slide 14 |
 | sideband | A range of mass beside the window, with background only, used to predict the background inside it. | [Lecture 10, slide 10](lectures/lecture_10.md); also [Lecture 13, slide 17](lectures/lecture_13.md) |
@@ -423,7 +423,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | small multiples | One panel per group, every panel with the same axes. | Lecture 7 (2026), slide 62 |
 | softmax | Turns scores into shares that add to 1, a larger score a larger share. | [Lecture 14, slide 41](lectures/lecture_14.md) |
 | sort | Putting values in order. | [Lecture 12, slide 38](lectures/lecture_12.md) |
-| specification | The question with the rule of the file written into it. | [Lecture 1, slide 52](lectures/lecture_1.md) |
+| specification | The question with the rule of the file written into it. | [Lecture 1, slide 50](lectures/lecture_1.md) |
 | speed-up | The time on one core ÷ the time on many. | [Lecture 13, slide 38](lectures/lecture_13.md) |
 | spread | How far data lie from their mean, measured by s. | [Lecture 7, slide 24](lectures/lecture_7.md) |
 | squash merge | A merge that turns a branch's commits into one commit with one parent. | [Lecture 5, slide 42](lectures/lecture_5.md) |
@@ -482,7 +482,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | --- | --- | --- |
 | uncertainty | The ± of a result. | [Lecture 8, slide 15](lectures/lecture_8.md) |
 | Unicode | The table that gives every character of every script a number: its code point. | Lecture 3 (2026), slide 38 |
-| unit | What a number counts in: °C, tenths of °C, ppm, bytes. | [Lecture 1, slide 37](lectures/lecture_1.md) |
+| unit | What a number counts in: °C, tenths of °C, ppm, bytes. | [Lecture 1, slide 36](lectures/lecture_1.md) |
 | untracked | A file Git sees and has no version of. | [Lecture 5, slide 14](lectures/lecture_5.md) |
 | UTC offset | How far a clock is from UTC, the clock all zones are counted from: −0400 is 4 hours behind. | [Lecture 3, slide 42](lectures/lecture_3.md) |
 | UTF-8 | The encoding of every Unicode character in 1 to 4 bytes; ASCII text stays as it is. | [Lecture 1, slide 28](lectures/lecture_1.md); also Lecture 3 (2026), slide 38 |
@@ -491,12 +491,12 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| validation | A check of a specification against the question: the rows, the definition and what the result is compared with suit this use. | [Lecture 1, slide 54](lectures/lecture_1.md) |
+| validation | A check of a specification against the question: the rows, the definition and what the result is compared with suit this use. | [Lecture 1, slide 52](lectures/lecture_1.md) |
 | value | One piece of data in a program: `315.71`, `"Vilnius"`, `True`. | [Lecture 4, slide 12](lectures/lecture_4.md) |
-| variable | What one field of every row records, with its name and its unit. | [Lecture 1, slide 47](lectures/lecture_1.md); also Lecture 5 (2026), slide 7 |
+| variable | What one field of every row records, with its name and its unit. | [Lecture 1, slide 46](lectures/lecture_1.md); also Lecture 5 (2026), slide 7 |
 | variance | The squared deviations added and divided by N − 1. | [Lecture 7, slide 21](lectures/lecture_7.md); also Lecture 8 (2026), slide 19 |
 | vector | A picture stored as shapes (`.svg`, `.pdf`), sharp at any size; a raster (`.png`) stores pixels. | Lecture 7 (2026), slide 88 |
-| verification | A check of a result against its specification: the steps were done as written. | [Lecture 1, slide 54](lectures/lecture_1.md) |
+| verification | A check of a result against its specification: the steps were done as written. | [Lecture 1, slide 52](lectures/lecture_1.md) |
 | version control | Keeping every state a project went through, with who changed what, when and why. | Lecture 6 (2026), slide 2 |
 | visual channel | Position, colour, shape or size showing one variable; position is read most exactly. | Lecture 7 (2026), slide 8 |
 

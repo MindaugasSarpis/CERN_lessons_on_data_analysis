@@ -101,7 +101,7 @@ ATLAS-VIDEO-2021-001-001.
 
 **The accelerator chain.** A proton reaches the LHC through five
 machines, each handing the beam to the next. Hydrogen gas from a bottle
-goes into a source that adds an electron to each atom: H− ions, at
+goes into a source that adds an electron to each atom: H⁻ ions, at
 45 keV. Linac4, 86 m long, takes them to 160 MeV; a foil at the entrance
 of the Proton Synchrotron Booster (four rings of 157 m) strips both
 electrons, and the protons leave it at 2 GeV; the Proton Synchrotron
@@ -139,7 +139,9 @@ layers that answered.
 experiment. LHCb reads out its whole detector at every crossing, about
 30 million of which have a collision it can see; 5 TB a second come out;
 the first level keeps 1 crossing in 30, and about 10 GB a second are
-stored. ATLAS keeps 100 kHz after its first level and stores 3 kHz. The
+stored. ATLAS keeps 100 kHz after its first level and stores 3 kHz; at
+3.0 MB an event, all its crossings would be 120 TB a second, and about
+6 GB a second are stored (ATLAS, arXiv:2401.06630, Figure 1). The
 demo is the one of the lecture on computing at scale; its numbers and
 sources are in `figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py`.
 

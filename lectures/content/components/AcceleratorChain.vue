@@ -45,8 +45,8 @@
   movement.
 
   Numbers checked (data2027/p01_accelerators.json; p1.json cern.chain.*)
-    Hydrogen bottle   45 keV    0.979%          297 000 km/s   H− ion
-    Linac4            160 MeV   52%             144 000 km/s   H− ion   86 m long
+    Hydrogen bottle   45 keV    0.979%          297 000 km/s   H⁻ ion
+    Linac4            160 MeV   52%             144 000 km/s   H⁻ ion   86 m long
     PSB               2 GeV     94.8%           15 700 km/s    proton   157 m around
     PS                26 GeV    99.939%         182 km/s       proton   628 m around
     SPS               450 GeV   99.99978%       649 m/s        proton   nearly 7 km around

@@ -798,10 +798,10 @@ M_HMINUS_EV = M_PROTON_EV + 2 * Decimal("510998.95") - Decimal("14.36")  # H−:
 # Each stage: what the beam has when it leaves it. Kinetic energies and sizes as
 # CERN's pages give them (checked in published(): CERN_PAGES).
 STAGES = [
-    {"id": "source", "name": "Hydrogen bottle", "short": "H₂", "kind": "source", "particle": "H− ion",
+    {"id": "source", "name": "Hydrogen bottle", "short": "H₂", "kind": "source", "particle": "H⁻ ion",
      "kinetic_eV": Decimal("45e3"), "energy_text": "45 keV", "size_m": None, "size_text": "",
-     "what": "hydrogen gas; the source adds an electron to each atom: H− ions"},
-    {"id": "linac4", "name": "Linac4", "short": "Linac4", "kind": "linear", "particle": "H− ion",
+     "what": "hydrogen gas; the source adds an electron to each atom: H⁻ ions"},
+    {"id": "linac4", "name": "Linac4", "short": "Linac4", "kind": "linear", "particle": "H⁻ ion",
      "kinetic_eV": Decimal("160e6"), "energy_text": "160 MeV", "size_m": 86, "size_text": "86 m long",
      "what": "a straight accelerator"},
     {"id": "psb", "name": "Proton Synchrotron Booster", "short": "PSB", "kind": "ring", "particle": "proton",
@@ -899,7 +899,7 @@ def cern_part0() -> None:
     src = "computed"
     stages = []
     for st in STAGES:
-        m = M_HMINUS_EV if st["particle"] == "H− ion" else M_PROTON_EV
+        m = M_HMINUS_EV if st["particle"] == "H⁻ ion" else M_PROTON_EV
         v = speed(st["kinetic_eV"], m)
         e = {k: (float(x) if isinstance(x, Decimal) else x) for k, x in st.items()}
         e.update(v)
@@ -910,7 +910,7 @@ def cern_part0() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "p01_accelerators.json").write_text(json.dumps(
         {"how": "beta = sqrt(1 - 1/gamma^2), gamma = 1 + T/(m c^2); T the kinetic energy at the stage's exit; "
-                "m the proton mass (CODATA 2018), or the H− ion's for the source and Linac4",
+                "m the proton mass (CODATA 2018), or the H⁻ ion's for the source and Linac4",
          "c_m_s": C_M_S, "stages": stages,
          "sources": {"energies": "https://home.cern/science/accelerators/accelerator-complex",
                      "linac4": "https://home.cern/science/accelerators/linear-accelerator-4",
