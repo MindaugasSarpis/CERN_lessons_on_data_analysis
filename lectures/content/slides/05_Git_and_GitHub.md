@@ -1317,7 +1317,7 @@ Author: Robert Hatcher <…>
 
 </div>
 
-<div class="note-text mt-sm">A <strong>squash merge</strong> writes a branch's commits as one. The author wrote the change; the reviewer read it and merged it.</div>
+<div class="note-text mt-sm">A <strong>squash merge</strong> writes a branch's commits as one. The author wrote the change; the reviewer read and merged it.</div>
 
 <!--
 **Say:** the squash merge writes the changes of the branch's seven commits as one new commit on `master`, with one parent, the commit `master` ended on, and the author's name; the seven stay readable on the request's page. The commit read at the start came through this page: written 11 to 14 December, in `master` on the 15th.

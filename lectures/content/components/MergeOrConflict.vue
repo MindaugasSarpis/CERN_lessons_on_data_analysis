@@ -26,7 +26,9 @@
   goes on in a second row, indented.
   After the pull: the same place holds the file as it is in Smiltė's folder,
   with its own line numbers: both edits in their colours, or the conflict
-  block (Git's three marker lines and the two sides) framed in --warn. When
+  block (Git's three marker lines and the two sides) framed in --warn; a
+  line of his side that he did not change (Git copies the common line 3
+  into the block when he added a line under it) dim, "as in 2bf681e". When
   the file does not fit above the box of printed lines, the unchanged lines
   farthest from an edit give way to a row that counts them ("… 6 more
   lines"); an edited line and a line of the block are always shown. Under it
@@ -120,13 +122,20 @@ function pulledLines(c) {
     const a = lines.findIndex((l) => l.startsWith('<<<<<<< '))
     const m = lines.findIndex((l, i) => i > a && l === '=======')
     const z = lines.findIndex((l, i) => i > m && l.startsWith('>>>>>>> '))
-    return lines.map((text, i) => ({
-      no: i + 1,
-      text,
-      who: i > a && i < m ? 'hers' : i > m && i < z ? 'his' : null,
-      mark: i === a || i === m || i === z,
-      block: i >= a && i <= z,
-    }))
+    // on his side, a line he did not change (the common file's, as Git copies it into the block): drawn dim
+    const his = new Set(hisOf(c).lines)
+    const common = new Set(data.value.before)
+    return lines.map((text, i) => {
+      const old = i > m && i < z && common.has(text) && !his.has(text)
+      return {
+        no: i + 1,
+        text,
+        who: i > a && i < m ? 'hers' : i > m && i < z && !old ? 'his' : null,
+        old,
+        mark: i === a || i === m || i === z,
+        block: i >= a && i <= z,
+      }
+    })
   }
   const span = edit(data.value.before, lines)
   const mine = new Set(hers.value.lines)
@@ -153,7 +162,7 @@ const box = usePlotBox()
 const cut = (text, cols) => (text.length > cols ? `${text.slice(0, cols - 1).trimEnd()}…` : text)
 // a line in rows: an edited line and a line of the conflict block whole, an unchanged line cut
 function rowsOf(l, cols) {
-  if (!l.who && !l.mark) return [{ ...l, text: cut(l.text, cols), first: true }]
+  if (!l.who && !l.mark && !l.old) return [{ ...l, text: cut(l.text, cols), first: true }]
   return wrapRows(l.text, cols).map((text, j) => ({ ...l, text, first: j === 0 }))
 }
 // The rows of a file that does not fit: the unchanged lines farthest from an edit (the last
@@ -224,6 +233,8 @@ const pic = computed(() => {
   for (const b of bands) {
     Object.assign(b, { y: top(b.from) + 1, h: (b.to - b.from) * rowH - 2, text: base(b.from), id: b.who === 'hers' ? d.smilte.commit : c.commit })
   }
+  // a line of his side that he did not change: as in the common commit
+  const olds = rows.filter((r) => r.old && r.first).map((r) => ({ y: r.y, words: `as in ${d.base}` }))
   // the conflict block, marker line to marker line
   const inBlock = rows.map((r, i) => (r.block ? i : -1)).filter((i) => i >= 0)
   const block = inBlock.length ? { y: top(inBlock[0]), h: (inBlock.length) * rowH, text: base(inBlock[0]) } : null
@@ -245,7 +256,7 @@ const pic = computed(() => {
   })) : null
   const fileEnd = TX + d.file.length * CHAR + 10
   return {
-    rows, bands, block, gap, printed, right, fileEnd,
+    rows, bands, block, gap, olds, printed, right, fileEnd,
     strip: { y: sy, h: stripH, w: w - 1, label: (c?.pull[0]?.length ?? 0) * CHAR + 150 < w },
   }
 })
@@ -302,6 +313,7 @@ const rows = computed(() => {
             <rect :class="`mc-bar-${b.who}`" x="3" :y="b.y" width="3.5" :height="b.h" />
             <text class="gd-strong" :class="b.who === 'hers' ? 'gd-tc1' : 'gd-tc2'" :x="pic.right + 12" :y="b.text">{{ NAMES[b.who] }} <tspan class="mc-id">{{ b.id }}</tspan></text>
           </template>
+          <text v-for="(o, i) in pic.olds" :key="`o${i}`" class="gd-tdim" :x="pic.right + 12" :y="o.y">{{ o.words }}</text>
           <!-- the lines -->
           <template v-for="(r, i) in pic.rows" :key="i">
             <text v-if="r.fold" class="gd-tdim" :x="TX" :y="r.y">{{ r.words }}</text>
