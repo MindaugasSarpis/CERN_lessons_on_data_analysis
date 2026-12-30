@@ -51,7 +51,8 @@
  *   live             more than 3 `class: live` slides                        [2]
  *   videos           more than 3 VideoPlayers, or one without `credit`       [4]
  *   recap            the Recap's rows differ from the section keywords       [2]
- *   data-card        no <DataCard> among the first four slides               [2]
+ *   data-card        no <DataCard> among the first four slides, nor after an
+ *                    opening part (a section third, the card before the next) [2]
  *   quick-check      fewer than 4 or more than 6 <QuickCheck> on the main path [2]
  *   machine-check    a <MachineCheck> at or after the last section of the
  *                    main path (warn: none at all); a
@@ -268,7 +269,13 @@ export function checkDeck(slides, opts = {}) {
     if (want.map(norm).join('|') !== got.map(norm).join('|'))
       add(recapAt, 'recap', `rows [${got.join(', ')}] ≠ section keywords [${want.join(', ')}]`);
   }
-  if (!slides.slice(0, 4).some((s) => /<DataCard\b/.test(s.content))) add(0, 'data-card', 'no <DataCard> among the first four slides');
+  // An opening part (a section slide third, right after the quote) may come before the data set:
+  // then the DataCard is the first slide of the deck's next stretch, before its second section
+  // (Lecture 1, 2027: the part "CERN and Its Data" of the run sheet of 31 Dec 2026).
+  const firstCard = slides.findIndex((s) => /<DataCard\b/.test(s.content));
+  const secondSection = sections.length > 1 ? sections[1].n - 1 : slides.length;
+  const openingPart = layoutOf(2) === 'section' && firstCard > 2 && firstCard < secondSection;
+  if (!(firstCard > -1 && firstCard < 4) && !openingPart) add(0, 'data-card', 'no <DataCard> among the first four slides, nor right after an opening part');
   const quick = main.reduce((k, { s }) => k + (s.content.match(/<QuickCheck\b/g) || []).length, 0);
   if (quick < 4 || quick > 6) add(0, 'quick-check', `${quick} Quick checks on the main path, 4 to 6`);
   const machine = slides.map((s, i) => ({ s, n: i + 1 })).filter(({ s }) => /<MachineCheck\b/.test(s.content));
