@@ -72,7 +72,7 @@ LHC ring, 100 m down
 
 <div class="card card-primary pad-compact">
 
-## **12 639**
+## **12 639**
 
 users in 2025
 
@@ -86,11 +86,11 @@ of LHC data stored by 2025
 
 </div>
 
-</div>
+<div class="note-text">EB: 10<sup>18</sup> bytes. Photo: M. Brice/CERN, CC BY-SA 4.0.</div>
 
 </div>
 
-<div class="note-text">Photo: M. Brice/CERN, CC BY-SA 4.0. EB: 10<sup>18</sup> bytes.</div>
+</div>
 
 <!--
 **Say:** CERN, founded in 1954, now 25 member states; Lithuania an associate member since January 2018. The yellow ring is the LHC, 26 659 m around. Users are scientists of other institutes who work with CERN, 34 of them Lithuanian. In December 2025 the stored LHC data passed one exabyte, on about 60 000 tapes.
@@ -111,7 +111,7 @@ class: demo
 
 <!--
 **Do:** opening state: the bottle, 45 keV, 0.979% of c. **Ask:** before each press, how close to c? Press "next" five times: Linac4 160 MeV, 52%; PSB 2 GeV, 94.8%; PS 26 GeV, 99.939%; SPS 450 GeV, 99.99978%; LHC 6.8 TeV, 99.99999905%, 2.85 m/s slower than light. Reset.
-**Say:** from the PS on, the energy grows 17 times and then 15 times, the speed barely: near c, more energy makes a proton heavier to push, hardly faster.
+**Say:** from the PS on, the energy grows 17 times and then 15 times while the speed changes in the fourth decimal and beyond: no energy brings a proton to c.
 **If asked:** Linac4 accelerates H− ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded.
 (~2 min)
 -->
@@ -129,7 +129,7 @@ class: demo
 
 <!--
 **Do:** pick each particle; the room says which layers light up before "show". Electron: tracker and ECAL. Photon: ECAL only, no track. Muon: the tracker and the muon chambers, through everything. Charged hadron: tracker and HCAL. Neutral hadron: HCAL only. Neutrino: nothing. Reset.
-**Say:** a detector never sees a particle, only these signals; which layers answered is how a particle is named. A neutrino is found from what the others do not balance.
+**Say:** the detector records signals in its layers, and the particle is named from the layers that answered. A neutrino is found from what the others do not balance.
 (~3 min)
 -->
 
@@ -160,7 +160,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact">
 
-## 🔧 **Tool-agnosticism**
+## **Tool-agnosticism**
 
 ROOT files read in Python by Uproot
 
@@ -168,7 +168,7 @@ ROOT files read in Python by Uproot
 
 <div class="card card-primary pad-compact">
 
-## ♻️ **Reproducibility**
+## **Reproducibility**
 
 5 PB of open data, opendata.cern.ch
 
@@ -176,7 +176,7 @@ ROOT files read in Python by Uproot
 
 <div class="card card-primary pad-compact">
 
-## ⚙️ **Automation**
+## **Automation**
 
 2 million computing tasks a day
 
@@ -184,7 +184,7 @@ ROOT files read in Python by Uproot
 
 <div class="card card-primary pad-compact">
 
-## 📁 **Data and files**
+## **Data and files**
 
 7 billion files in EOS
 
@@ -213,7 +213,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Three Questions for Every File, Asked of One Weather **File**
+# Three Questions, Asked of One Weather **File**
 
 <div class="grid-3 gap-md mt-md">
 
@@ -221,7 +221,7 @@ hideInToc: true
 
 ## **What are its bytes?**
 
-6 119 696 of them, as text
+6 119 696 of them, as text
 
 </div>
 
@@ -788,20 +788,9 @@ class: demo
 
 <!--
 **Do:** opening state: 625 numbers, no key. **Ask:** what is in the picture? Press "1965 key": six crayons, 9 numbers each; the bright disc of Mars, dark space below. Press "wrong key": the same numbers, the crayons reversed, a negative. Drag the band width to 1: only 63 to 58 coloured. Press "50 × 50". Reset.
-**Say:** the numbers did not change; the key did. The key is not in the numbers: it was a sheet of paper beside them.
+**Say:** only the key was changed. It is not in the numbers: in 1965 it was a sheet of paper beside them.
 **If asked:** the camera's own numbers are archived at NASA, not handed out; these are read from NASA's digital copy, its greys written as 0 to 63. The 1965 key's bands were 50–45 to 25–20 on the camera's scale.
 (~3 min)
--->
-
----
-hideInToc: true
----
-
-<VideoPlayer src="NASA_Mars_Mariner_4_Pan_Audio.mp4" credit="NASA/JPL-Caltech" />
-
-<!--
-**Do:** let it run: Mariner 4, 1965 (0:20).
-(~0.5 min)
 -->
 
 ---
@@ -1362,7 +1351,7 @@ class: demo
 
 # The Checksums of One Line of Record **328**
 
-<div class="note-text">Line 2 of the file, EventId 100000. The record's <code>adler32:e4717bbe</code> covers all 65 630 848 bytes.</div>
+<div class="note-text">Line 2 of the file, EventId 100000. The record's <code>adler32:e4717bbe</code> covers all 65 630 848 bytes.</div>
 
 <TextBytes mode="line" src="p01_record328" line="line2" digest="adler32,sha256" class="fig-fill mt-sm" />
 
@@ -1612,6 +1601,7 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
+| Data | follow a proton to a collision; say which layers see which particle and what is kept |
 | Bits | read a byte; count 2<sup>k</sup> patterns; read bytes as text |
 | Rule | find unit, mark, flags; take a mean, a share; verify and validate a machine's number |
 | Result | read a record; name a licence; say what goes with a number |
