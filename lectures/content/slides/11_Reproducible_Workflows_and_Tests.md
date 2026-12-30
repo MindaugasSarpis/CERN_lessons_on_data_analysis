@@ -562,7 +562,7 @@ class: demo
 
 # The Seed of a Step That Draws at **Random**
 
-<div class="note-text">±: the scatter of 1000 slopes, each fitted to 56 years drawn from the 56, each put back. A <strong>seed</strong>: where the draws start.</div>
+<div class="note-text">±: the scatter of 1000 slopes, each fitted to 56 years drawn from 56, each put back. A <strong>seed</strong>: where draws start.</div>
 
 <SeededDraws src="p12_seeds" class="fig-fill mt-sm" />
 
@@ -741,7 +741,7 @@ hideInToc: true
 class: demo
 ---
 
-# The Size of the Difference Between the Computed Mean and **1.0475**
+# How Far the Computed Mean Is from **1.0475**
 
 <div class="note-text">A test passes when the difference is at most the <strong>tolerance</strong>. 0.85 is stored as 0.84999999999999997780.</div>
 
