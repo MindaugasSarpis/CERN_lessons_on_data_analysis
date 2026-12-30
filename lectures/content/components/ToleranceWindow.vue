@@ -167,7 +167,12 @@ const g = computed(() => {
     axisPath: `M${zero - 12} ${b}H${zero + 12}M${l - 12} ${b}H${r + 16}`,
     breakPath: [15, 21].map((d) => `M${zero + d - 2} ${b + 5}l4 -10`).join(''),
     tolLabelX: Math.min(w - 76, Math.max(76, xT)),
-    codes: tests.value.map((t) => ({ ...t, x: at(t.log) })),
+    // a label near the tolerance line moves to the side away from it
+    codes: tests.value.map((t) => {
+      const x = at(t.log)
+      const near = Math.abs(x - xT) < 64
+      return { ...t, x, tx: near ? x + (xT >= x ? -8 : 8) : x, anchor: near ? (xT >= x ? 'end' : 'start') : 'middle' }
+    }),
     last: { x: at(Math.log10(f.last)), text: f.lastText },
   }
 })
@@ -220,8 +225,8 @@ const label = computed(() => (ready.value
             <template v-for="c in g.codes" :key="c.id">
               <line class="tw-stem" :class="c.pass ? 'tw-pass' : 'tw-fail'" :x1="c.x" :x2="c.x" :y1="g.top" :y2="g.b" />
               <circle class="tw-dot" :class="c.pass ? 'tw-pass' : 'tw-fail'" :cx="c.x" :cy="g.top" r="5.5" />
-              <text class="tw-text dm-halo" :x="c.x" :y="g.top - 30" text-anchor="middle">{{ c.label }}</text>
-              <text class="tw-text dm-halo" :x="c.x" :y="g.top - 12" text-anchor="middle">{{ c.size }}</text>
+              <text class="tw-text dm-halo" :x="c.tx" :y="g.top - 30" :text-anchor="c.anchor">{{ c.label }}</text>
+              <text class="tw-text dm-halo" :x="c.tx" :y="g.top - 12" :text-anchor="c.anchor">{{ c.size }}</text>
             </template>
 
             <text v-if="!state.eq" class="tw-word tw-word-pass dm-halo" :x="g.xT - 13" :y="g.knob" dy="0.34em" text-anchor="end">passes</text>

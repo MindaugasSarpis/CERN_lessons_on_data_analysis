@@ -252,7 +252,7 @@ const label = computed(() => {
       <DemoReadout>
         <table class="demo-table sd-table">
           <thead>
-            <tr><th>run</th><th>seed</th><th>draw 1 starts</th><th>±</th><th>sha256, first 16</th></tr>
+            <tr><th>run</th><th>seed</th><th>first years of draw 1</th><th>±</th><th>sha256, first 16</th></tr>
           </thead>
           <tbody>
             <tr v-for="q in rows" :key="q.n" :class="{ 'sd-same': q.same }">
@@ -295,6 +295,7 @@ const label = computed(() => {
 .sd :deep(.sd-table) tr:last-child td:first-child { color: var(--fg); }
 .sd :deep(.sd-table) tr:last-child td.sd-empty { color: var(--dim); }
 .sd :deep(.sd-table) tr.sd-same td:last-child { color: var(--ok); }
+.sd :deep(.sd-table) td:nth-child(2), .sd :deep(.sd-table) th:nth-child(2) { text-align: left; }
 .sd-status { color: var(--fg-2); font-size: 0.85rem; line-height: 1.25; margin-top: 0.3rem; }
 .sd-status.sd-ok { color: var(--ok); }
 .sd-file { margin-top: 0.4rem; line-height: 1.3; color: var(--fg); white-space: nowrap; }

@@ -774,6 +774,8 @@ size = abs(mean(four) - 1.0475)
 print(size, size <= 1e-9)  # 2.2...e-16 True
 ```
 
+<div class="note-text mt-sm">10⁻⁹: far above the rounding, 2.2 × 10⁻¹⁶; far below the last digit written, 0.0001.</div>
+
 <!--
 **Do:** ▶.
 **Say:** the tolerance is chosen far above the rounding, 10⁻¹⁶, and far below the last digit written, 0.0001 °C.
@@ -804,9 +806,10 @@ assert mean(four) == mean(four)
 
 ```python
 return sum(values) / (len(values) - 1)
+assert abs(mean(four) - 1.0475) <= 1e-9
 ```
 
-1.3967: the test stops it.
+In `mean`: 1.3967; the assert stops it.
 
 </div>
 
@@ -1021,11 +1024,11 @@ hideInToc: true
 class: fill
 ---
 
-# 80 Packages Installed for the Two **Requested**
+# 80 to 86 Packages Installed for the Two **Requested**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p12_packages.svg">
 
-<div class="note-text mt-sm">2 asked for; 80 installed on macOS and Windows, 86 on Linux. A <strong>dependency</strong>: what a step or a package needs before it can run.</div>
+<div class="note-text mt-sm">A <strong>dependency</strong>: what a step or a package needs before it can run.</div>
 
 <!--
 **Say:** a package names the packages it needs, each with a range of versions; they name theirs. The word is the one used for a step's input files: what must be there first. Nobody chose the grey squares.
@@ -1187,15 +1190,15 @@ hideInToc: true
 hideInToc: true
 ---
 
-# What Each Rebuild Finds **Missing**
+# Three Rebuilds and What Each **Showed**
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-| Another… | Tried with | Finds |
+| Rebuilt in another | Tried with | Shows |
 |--|--|--|
 | folder | a fresh clone | a file never committed |
 | laptop | an environment from `environment.yml` alone | a package never written down (Matplotlib) |
-| year | pinned versions | a release that changes a digit: 1.0475 → 1.0474999999999999 |
+| year | today's versions in place of the pinned ones | a release that changes a digit: 1.0475 → 1.0474999999999999 |
 
 </div>
 

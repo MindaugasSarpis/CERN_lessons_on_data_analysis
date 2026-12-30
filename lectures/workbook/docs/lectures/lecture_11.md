@@ -45,7 +45,7 @@ the presentations.
 4. **Environments** (slides 36–45): Python 3.12 changed the last digit of
    a mean; two packages asked for, 80 to 86 installed; the version one line
    installs, by date (demo); an environment made from the file alone; a
-   fresh clone (live); what goes into Git; what each rebuild finds missing;
+   fresh clone (live); what goes into Git; three rebuilds and what each showed;
    a preserved ATLAS search run again.
 5. **Sharing Data with Others** (slides 46–53): FAIR on the two files; what counts as
    personal data (with the room); reproducible, replicable, robust,
