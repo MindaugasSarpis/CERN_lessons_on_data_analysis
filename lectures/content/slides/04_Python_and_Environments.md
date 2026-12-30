@@ -318,35 +318,20 @@ print(parts[3] + "1")     # 315.711
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # Text to Number: `float()`
 
-````md magic-move {lines: true}
-```py
-text = "315.71"
-print(text + 1)
-# TypeError: can only concatenate str
-# (not "int") to str
-```
-```py
-text = "315.71"
-value = float(text)
-print(value + 1)          # 316.71
-print(int("1958") + 1)    # 1959
-```
-```py
-print(float("average"))
-# ValueError: could not convert string
-# to float: 'average'
-```
-````
+<div class="note-text"><code>str</code>: text. <code>float</code>: a number. <code>int</code>: a whole number, and <code>int("1958") + 1</code> gives <code>1959</code>.</div>
 
-<div class="note-text mt-sm">A value has a type: <code>"315.71"</code> is text (<code>str</code>), <code>315.71</code> a number (<code>float</code>), <code>1958</code> a whole number (<code>int</code>).</div>
+<PlusTypes src="p4_plustypes" class="fig-fill mt-sm" />
 
 <!--
-**Say:** Python does not guess. Where the sheet made `SEPT2` a date, `float` stops and names the text. `average` is the header's fourth part. `int()` does the same for a whole number such as the year.
-(~2.5 min)
+**Do:** "+" with both as read: `'315.71317.45'`, the two texts end to end. Left "float(…)", "+": TypeError, a number and a text. Right "float(…)", "+": 633.16. "1", "+": 316.71; left "as read", "+": TypeError again. "average", "+": ValueError, from `float()`; the `+` is not reached.
+**Say:** Python does not guess. Where the sheet made `SEPT2` a date, `float` stops and names the text. `average` is the header's fourth part.
+**If asked:** Python prints a text between single quotes; `'…'` and `"…"` write the same text.
+(~3 min)
 -->
 
 ---
