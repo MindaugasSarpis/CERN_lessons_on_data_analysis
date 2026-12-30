@@ -1,52 +1,8 @@
 {
  "bunch_crossings_hz": 40000000,
  "bunch_spacing_ns": 25,
- "note": "every number with its source and quoted line; LHCb's stored rate in crossings a second is not sourced and is null",
+ "note": "every number with its source and quoted line; LHCb's stored rate in crossings a second is not sourced and is null. LHCb first: RateFunnel opens on the first experiment. ATLAS and CMS bytes: crossings a second × the published event size; stored: ATLAS's published 6 GB/s, CMS's 5 kHz × 1.6 MB × 0.70 (its compression)",
  "experiments": [
-  {
-   "id": "atlas",
-   "name": "ATLAS",
-   "in_hz": 40000000,
-   "first_level_hz": 100000,
-   "first_level_time_us": 2.5,
-   "first_level_time_text": "below 2.5 µs",
-   "stored_hz": 3000,
-   "keep_first": 400,
-   "keep_second": 33.333333333333336,
-   "keep_all": 13333.333333333334,
-   "sources": [
-    {
-     "source": "https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 and trigger performance in 2022\", JINST 19 (2024) P06029)",
-     "quote": "accepted at a rate up to the maximum detector read-out rate of 100 kHz (down from the bunch crossing rate of about 40 MHz) at a fixed latency (detector read-out time window) below 2.5 µs."
-    },
-    {
-     "source": "https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 and trigger performance in 2022\", JINST 19 (2024) P06029)",
-     "quote": "The physics output rate of the HLT during an ATLAS data-taking run is expected to be 3 kHz on average"
-    }
-   ]
-  },
-  {
-   "id": "cms",
-   "name": "CMS",
-   "in_hz": 40000000,
-   "first_level_hz": 110000,
-   "first_level_time_us": 4,
-   "first_level_time_text": "about 4 µs",
-   "stored_hz": 5000,
-   "keep_first": 363.6363636363636,
-   "keep_second": 22.0,
-   "keep_all": 8000.0,
-   "sources": [
-    {
-     "source": "https://arxiv.org/abs/2309.05466 (CMS, \"Development of the CMS detector for the CERN LHC Run 3\", CERN-EP-2023-136)",
-     "quote": "select events at a rate of up to 110 kHz within a fixed latency of about 4 µs."
-    },
-    {
-     "source": "https://arxiv.org/abs/2309.05466 (CMS, \"Development of the CMS detector for the CERN LHC Run 3\", CERN-EP-2023-136)",
-     "quote": "During Run 3, the L1 trigger and HLT operate at typical output rates of 110 kHz and 5 kHz, respectively."
-    }
-   ]
-  },
   {
    "id": "lhcb",
    "name": "LHCb",
@@ -62,6 +18,7 @@
    ],
    "bytes_in_per_s": 5000000000000.0,
    "bytes_in_text": "40 Tbit/s = 5 TB a second",
+   "bytes_in_label": "read out a second",
    "bytes_stored_per_s": 10000000000.0,
    "bytes_stored_source": "LHCb, arXiv:2502.09557",
    "disk_bytes": 1000000000000.0,
@@ -86,6 +43,84 @@
     {
      "source": "https://arxiv.org/abs/2502.09557 (LHCb, \"An Automated Bandwidth Division for the LHCb Upgrade Trigger\", 2025)",
      "quote": "approximately 10 GB/s is written to permanent offline storage."
+    }
+   ]
+  },
+  {
+   "id": "atlas",
+   "name": "ATLAS",
+   "in_hz": 40000000,
+   "first_level_hz": 100000,
+   "first_level_time_us": 2.5,
+   "first_level_time_text": "below 2.5 µs",
+   "stored_hz": 3000,
+   "keep_first": 400,
+   "keep_second": 33.333333333333336,
+   "keep_all": 13333.333333333334,
+   "event_bytes": 3000000.0,
+   "bytes_in_per_s": 120000000000000.0,
+   "bytes_in_text": "40 MHz × 3.0 MB = 120 TB a second",
+   "bytes_in_label": "all crossings, a second",
+   "bytes_stored_per_s": 6000000000.0,
+   "bytes_stored_source": "ATLAS, arXiv:2401.06630, Figure 1",
+   "disk_bytes": 1000000000000.0,
+   "sources": [
+    {
+     "source": "https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 and trigger performance in 2022\", JINST 19 (2024) P06029)",
+     "quote": "accepted at a rate up to the maximum detector read-out rate of 100 kHz (down from the bunch crossing rate of about 40 MHz) at a fixed latency (detector read-out time window) below 2.5 µs."
+    },
+    {
+     "source": "https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 and trigger performance in 2022\", JINST 19 (2024) P06029)",
+     "quote": "The physics output rate of the HLT during an ATLAS data-taking run is expected to be 3 kHz on average"
+    },
+    {
+     "source": "https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 and trigger performance in 2022\", JINST 19 (2024) P06029)",
+     "quote": "LHC collision rate & event size 40 MHz 3.0 MB"
+    },
+    {
+     "source": "https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 and trigger performance in 2022\", JINST 19 (2024) P06029)",
+     "quote": "Data are compressed prior to processing from the original event size of about 3 MB to below 2 MB."
+    },
+    {
+     "source": "https://arxiv.org/abs/2401.06630 (ATLAS, \"The ATLAS trigger system for LHC Run 3 and trigger performance in 2022\", JINST 19 (2024) P06029)",
+     "quote": "High Level Trigger 3 kHz 6 GB/s"
+    }
+   ]
+  },
+  {
+   "id": "cms",
+   "name": "CMS",
+   "in_hz": 40000000,
+   "first_level_hz": 110000,
+   "first_level_time_us": 4,
+   "first_level_time_text": "about 4 µs",
+   "stored_hz": 5000,
+   "keep_first": 363.6363636363636,
+   "keep_second": 22.0,
+   "keep_all": 8000.0,
+   "event_bytes": 1600000.0,
+   "bytes_in_per_s": 64000000000000.0,
+   "bytes_in_text": "40 MHz × 1.6 MB = 64 TB a second",
+   "bytes_in_label": "all crossings, a second",
+   "bytes_stored_per_s": 5600000000.0,
+   "bytes_stored_source": "CMS, arXiv:2309.05466: 5 kHz × 1.6 MB × 0.70",
+   "disk_bytes": 1000000000000.0,
+   "sources": [
+    {
+     "source": "https://arxiv.org/abs/2309.05466 (CMS, \"Development of the CMS detector for the CERN LHC Run 3\", CERN-EP-2023-136)",
+     "quote": "select events at a rate of up to 110 kHz within a fixed latency of about 4 µs."
+    },
+    {
+     "source": "https://arxiv.org/abs/2309.05466 (CMS, \"Development of the CMS detector for the CERN LHC Run 3\", CERN-EP-2023-136)",
+     "quote": "During Run 3, the L1 trigger and HLT operate at typical output rates of 110 kHz and 5 kHz, respectively."
+    },
+    {
+     "source": "https://arxiv.org/abs/2309.05466 (CMS, \"Development of the CMS detector for the CERN LHC Run 3\", CERN-EP-2023-136)",
+     "quote": "The event size in Run 3 at the planned peak luminosity of L = 2 × 1034 cm−2 s−1 (⟨PU⟩ = 56) is 1.6 MB."
+    },
+    {
+     "source": "https://arxiv.org/abs/2309.05466 (CMS, \"Development of the CMS detector for the CERN LHC Run 3\", CERN-EP-2023-136)",
+     "quote": "reduces the total event size to about 70% of the input event size for proton runs"
     }
    ]
   }

@@ -250,6 +250,12 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `lhcb_disk_full_60_s` | 12 | s | 1 TB ÷ 83 GB/s | 12 |
 | `laptop_disk_full_s` | 0.2 | s | 1 TB ÷ 5 TB a second | 0.2 |
 | `lhcb_bytes_kept` | 500 |  | 5 TB ÷ 10 GB | 500 |
+| `atlas_bytes_all_tb` | 120 | TB/s | 40 MHz × 3.0 MB (every crossing, if read out) |  |
+| `atlas_bytes_after_l1_gb` | 300 | GB/s | 100 kHz × 3.0 MB |  |
+| `atlas_disk_full_s` | 3.3 | s | 1 TB ÷ 300 GB/s |  |
+| `cms_bytes_all_tb` | 64 | TB/s | 40 MHz × 1.6 MB (every crossing, if read out) |  |
+| `cms_bytes_after_l1_gb` | 176 | GB/s | 110 kHz × 1.6 MB |  |
+| `cms_bytes_stored_gb` | 5.6 | GB/s | 5 kHz × 1.6 MB × 0.70 (compressed) |  |
 | `measured_machine` | AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsoft-standard-WSL2 (WSL2), Python 3.14.4, start method forkserver, 2026-12-22 |  | p13_overhead.json |  |
 | `t_loop_ms` | 0.63 | ms | the loop, one pass, smallest of five | 0.62 |
 | `t_array_ms` | 0.0111 | ms | numpy sum, smallest of five | 0.014 |
@@ -307,6 +313,14 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `green_2024_01_rows` | 56551 | rows | Parquet footer | 56551 |
 | `green_2024_rows` | 660218 | rows | the twelve green files |  |
 | `green_2024_bytes` | 15920032 | bytes | the twelve green files |  |
+| `job_read_sum_ms` | 31.7 | ms | read D0_KPi.csv and sum PT, the smallest of five (AMD Ryzen 7 9800X3D 8-Core Processor, 2026-12-31; p13_read.json) |  |
+| `job_rate_mb_s` | 124 | MB/s | 3 926 142 bytes ÷ the time to read and sum |  |
+| `job_script_bytes` | 1769 | bytes | root_to_csv.py, the script that wrote the CSV |  |
+| `job_pb_one_s` | 8064702 | s | 1 PB ÷ the rate, one job |  |
+| `job_pb_one_days` | 93 | days | the same in days |  |
+| `job_pb_10000_min` | 13 | min | 1 PB ÷ 10 000 jobs ÷ the rate |  |
+| `job_pb_copy_100g_h` | 22.2 | h | 1 PB × 8 ÷ 100 Gbit/s |  |
+| `job_script_100m_ms` | 0.14 | ms | the script × 8 ÷ 100 Mbit/s |  |
 
 ## Published facts (quoted line on the cached source)
 
@@ -332,6 +346,11 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `atlas_hlt` | "The physics output rate of the HLT during an ATLAS data-taking run is expected to be 3 kHz on average" | https://arxiv.org/abs/2401.06630 (ATLAS, "The ATLAS trigger system for LHC Run 3 and trigger performance in 2022", JINST 19 (2024) P06029) |
 | `cms_l1` | "select events at a rate of up to 110 kHz within a fixed latency of about 4 µs." | https://arxiv.org/abs/2309.05466 (CMS, "Development of the CMS detector for the CERN LHC Run 3", CERN-EP-2023-136) |
 | `cms_hlt` | "During Run 3, the L1 trigger and HLT operate at typical output rates of 110 kHz and 5 kHz, respectively." | https://arxiv.org/abs/2309.05466 (CMS, "Development of the CMS detector for the CERN LHC Run 3", CERN-EP-2023-136) |
+| `atlas_event_size` | "LHC collision rate & event size 40 MHz 3.0 MB" | https://arxiv.org/abs/2401.06630 (ATLAS, "The ATLAS trigger system for LHC Run 3 and trigger performance in 2022", JINST 19 (2024) P06029) |
+| `atlas_compressed` | "Data are compressed prior to processing from the original event size of about 3 MB to below 2 MB." | https://arxiv.org/abs/2401.06630 (ATLAS, "The ATLAS trigger system for LHC Run 3 and trigger performance in 2022", JINST 19 (2024) P06029) |
+| `atlas_storage` | "High Level Trigger 3 kHz 6 GB/s" | https://arxiv.org/abs/2401.06630 (ATLAS, "The ATLAS trigger system for LHC Run 3 and trigger performance in 2022", JINST 19 (2024) P06029) |
+| `cms_event_size` | "The event size in Run 3 at the planned peak luminosity of L = 2 × 1034 cm−2 s−1 (⟨PU⟩ = 56) is 1.6 MB." | https://arxiv.org/abs/2309.05466 (CMS, "Development of the CMS detector for the CERN LHC Run 3", CERN-EP-2023-136) |
+| `cms_compression` | "reduces the total event size to about 70% of the input event size for proton runs" | https://arxiv.org/abs/2309.05466 (CMS, "Development of the CMS detector for the CERN LHC Run 3", CERN-EP-2023-136) |
 | `cms_ep_l1` | "In Run 3, the L1T outputs events at a peak rate of 100 – 110 kHz" | https://ep-news.web.cern.ch/cms-trigger-system-run-3/ |
 | `lhcb_readout` | "the full bunch crossing rate of 30 MHz, or a maximum data rate of 40 Tbit/s." | https://doi.org/10.1007/s41781-020-00039-7 (LHCb, "Allen: A high level trigger on GPUs for LHCb", Comput. Softw. Big Sci. 4 (2020) 7; arXiv:1912.09161) |
 | `lhcb_gpus_allen` | "500 GPUs are able to consume the" | https://doi.org/10.1007/s41781-020-00039-7 (LHCb, "Allen: A high level trigger on GPUs for LHCb", Comput. Softw. Big Sci. 4 (2020) 7; arXiv:1912.09161) |

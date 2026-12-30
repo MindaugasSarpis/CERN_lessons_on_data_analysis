@@ -7,7 +7,7 @@ a kaon and a pion, back along that path. It opens on a cut on the column
 builds the trigger that makes such choices 40 million times a second, the
 chips it runs on, and the four counts that describe any cut; then work
 shared between cores, timed, with Amdahl's law; then work shared between
-machines: bandwidth, the limit set by light, the batch system and the
+machines: bandwidth, the shortest possible round trip, the batch system and the
 Worldwide LHC Computing Grid.
 
 The slides are schematic: figures, demos, a formula with its numbers. The
@@ -35,8 +35,8 @@ Model](lecture_14.md) (a threshold as a choice; a graphics card as many small mu
    of ATLAS, CMS and LHCb; the column `PT`; the D⁰ peak with its window
    and sidebands; a cut moved from 0 to 10 000 MeV/c (demo); the cut at
    6000 as four counts; efficiency, false-alarm rate, purity; the ± of a
-   kept share, the ± of the yield and its significance z; five cuts side by
-   side; what a selection leaves no mark of.
+   kept share, the ± of the yield and its significance z; purity, z and
+   the ± at every cut (demo); what a selection leaves no mark of.
 3. **Many cores** (slides 27–44): parallel and sequential work; 32
    numbers added in pairs (with the room, then the demo); log₂ N rounds;
    the sum as a loop; the machine check; four ways to time it; where four
@@ -44,9 +44,10 @@ Model](lecture_14.md) (a threshold as a choice; a graphics card as many small mu
    law; f from the times of one and two processes, and the times it
    predicts for four and eight; speed-up against cores (demo).
 4. **Many machines** (slides 45–57): size ÷ bandwidth; one terabyte; the
-   limit set by light; the round trip to CERN, measured (live); a file in
+   shortest possible round trip to CERN; the round trip, measured (live); a file in
    packets (demo); the batch system; the WLCG (the CERN slide); Amdahl's law on
-   1.4 million cores; the job goes to the data; the grid at work (clip); the answer.
+   1.4 million cores; the time to copy the data and to send the job (demo);
+   the grid at work (clip); the answer.
 5. **Recap** (58), **For the Curious** (59–71), **Check Yourself**
    (72–78), Glossary and Symbols.
 
@@ -490,6 +491,20 @@ about 170 Tier 2 sites, mostly universities, simulate and analyse
 file, and each job is sent to a site that has its input: a job script of
 a few kilobytes moves in under a second, a petabyte in 22 hours.
 
+The demo of slide 55 sets the two ways side by side for one piece of
+work, reading every byte and summing a column, split into jobs that run
+at the same time. Copying the data first costs a round trip and
+size × 8 ÷ bandwidth; sending the job costs a round trip and the 1769 bytes
+of a job script (`root_to_csv.py`, the script that wrote the CSV), and a
+second round trip brings the answer back. Each job then reads its share
+at 124 MB/s, the rate of reading this file and summing `PT` in plain
+Python on one core (31.7 ms for 3 926 142 bytes, 31 December 2026). For
+1 PB at 100 Gbit/s one job reads for 93 days either way; 10 000 jobs read
+for 13 minutes each, so the job sent to the data is done in 13 minutes and
+the copied data in 22.4 hours, 22.2 of them the copy. For the 3.9 MB file
+both ways take under half a second. The model has no queue: a real site
+adds a wait that depends on how busy it is.
+
 What do 1.4 million cores do for one job (slide 54)? With f = 0.95 Amdahl's
 law gives 1 ÷ (0.05 + 0.95 ÷ 1 400 000) = 20.0, no more than 16 384 cores
 gave. The law's denominator is a sum of two terms, (1 − f) and f ÷ cores.
@@ -520,8 +535,8 @@ P04022).
 
 ### For the Curious (slides 59–71)
 
-Slide 60 is the cut demo again with z and the ± of the yield as its two
-read-outs and the three best cuts marked. The mean of the first 10 000 rows' `PT`
+Slide 60 is the table of the cuts 0, 3000, 4000, 6000, 7000 and 10 000
+side by side, the numbers of the demo on slide 25. The mean of the first 10 000 rows' `PT`
 (3474.8) and of the other 81 583 (3445.8) average 3460.3, not the mean of
 all rows, 3448.9: sums and counts merge from parts, means do not.
 The High-Luminosity LHC starts in June 2030 (CERN's schedule of 2025);
@@ -562,16 +577,16 @@ domain on 30 April 1993; the first website restored at info.cern.ch in
     **Skip list, in this order:** `PacketRoute` (slide 51, 3 min; its
     numbers are on 46, 47, 49 and 50); the clip of slide 11 (2 min; its Ask
     moves to slide 10); slide 54 (2 min); slide 15 (2 min); slide 25
-    (2 min).
+    (3 min; its numbers are in the table of slide 60).
 
-    **Minutes:** the notes of slides 1–58 add up to 123.5 min: inside the
+    **Minutes:** the notes of slides 1–58 add up to 126 min: inside the
     band of 105–145, above the 110–118 the plan aimed at. Without the first
-    two items of the skip list it is 118.5 min.
+    two items of the skip list it is 121 min.
 
     **A Business School block:** slide 3, read as "one column of 91 583
     numbers, 3.9 MB, from CERN Open Data record 401"; then slides 27–56;
     then the Recap's rows Cores and Machines. Slides 10–14 (the chips) can
-    open the block: 72.5 min without them, 82 with them.
+    open the block: 74 min without them, 83.5 with them.
 
 ## Check yourself
 

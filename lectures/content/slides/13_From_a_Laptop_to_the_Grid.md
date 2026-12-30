@@ -131,10 +131,10 @@ class: demo
 
 <div class="note-text">Trigger: decides, crossing by crossing, what is stored. On this axis each mark is ten times the one below.</div>
 
-<RateFunnel src="p13_trigger_rates" experiment="atlas" class="fig-fill mt-sm" />
+<RateFunnel src="p13_trigger_rates" experiment="lhcb" class="fig-fill mt-sm" />
 
 <!--
-**Do:** start on ATLAS: 40 MHz, 100 kHz, 3 kHz; "1 in 400", "1 in 33", "1 in 13 333". Drag the first level to 1 in 40: 1 MHz go on, and the next level must keep 1 in 333. Press LHCb: 30 MHz in, 1 in 30: 1 MHz and 167 GB a second go on; a 1 TB disk is full after 6 s; storage takes about 10 GB a second.
+**Do:** opens on LHCb: 30 MHz in, 1 in 30: 1 MHz and 167 GB a second go on; a 1 TB disk is full after 6 s; storage takes about 10 GB a second. Press ATLAS: 40 MHz, 100 kHz, 3 kHz; "1 in 400", "1 in 33", "1 in 13 333". Drag the first level to 1 in 40: 1 MHz go on, and the next level must keep 1 in 333.
 **Say:** on a linear axis the last two bars could not be seen. The looser the first level, the more the next one must take.
 (~3 min)
 -->
@@ -524,30 +524,22 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: demo
 ---
 
-# Kept Share, Efficiency, Purity and z at Five **Cuts**
+# Purity, z and the ± at Every **Cut**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div class="note-text">z and the ± of the yield include the sidebands' own ±.</div>
 
-| Cut (MeV/c) | Kept share | Efficiency | Purity | z | ± of N<sub>sig</sub> |
-|--|--|--|--|--|--|
-| none | 100% | 100% | 39.4% | 80 | 1.4% |
-| 3 000 | 53.1% | 74.6% | 51.2% | 88 | 1.4% |
-| 4 000 | 18.3% | 40.2% | 69.6% | 95 | 1.5% |
-| **6 000** | **3.98%** | **11.1%** | **80.8%** | **68** | **2.5%** |
-| 7 000 | 2.26% | 6.4% | 81.6% | 53 | 3.3% |
-| 10 000 | 0.55% | 1.29% | 73.1% | 19 | 8.0% |
-
-</div>
+<TriggerCut src="p13_d0_trigger" :cut="4000" view="z" sync-id="z" class="fig-fill mt-sm" />
 
 <!--
-**Say:** every column has its best row at another cut: the purest at 7000, the largest z near 4000, the smallest ± near 3000. The kept share is what the disk must take, the efficiency what is lost. The cut is a choice, and it depends on what the file is for.
-**Ask:** which cut for a disk that holds 20% of the candidates?
-**If asked:** in steps of 250 MeV/c the largest z is 95.7 at 3750, the smallest ± 1.38% at 3000 (no cut: 1.42%). z and the ± include the sidebands' own ±.
-(~2 min)
+**Ask:** before any press: which cut gives the largest z, which the purest peak, which the smallest ±?
+**Do:** opens at 4000: z = 95.4, ± 1.50%, 18.3% kept. Press "largest z": 3750, z = 95.7. Press "purest": 7000, purity 81.6%, z = 53.1, ± 3.27%. Press "smallest ±": 3000, z = 88.0, ± 1.38%. Drag to 6000: z = 68.2, ± 2.51%, the cut of the opening slide.
+**Say:** each of the three has its best value at another cut. The kept share is what the disk must take, the efficiency what is lost; the cut depends on what the file is for.
+**Ask:** which cut for a disk that holds 20% of the candidates? 4000: 18.3% kept, z within 0.3 of the largest.
+(~3 min)
 -->
-
 ---
 hideInToc: true
 class: fill
@@ -814,7 +806,7 @@ class: demo
 
 # Where Four Processes Become **Faster**
 
-<div class="note-text">The price of splitting is fixed, the work grows. Each mark is ten times the one before.</div>
+<div class="note-text">The overhead is the same at any number of passes; the work grows with them. Each mark is ten times the one before.</div>
 
 <ProcessOverhead src="p13_overhead" class="fig-fill mt-sm" />
 
@@ -1049,7 +1041,7 @@ class: fill
 hideInToc: true
 ---
 
-# The Limit Set by **Light**
+# The Shortest Possible Round Trip to **CERN**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -1207,7 +1199,7 @@ hideInToc: true
   \text{jobs:} \; \frac{2\,000\,000 \; \text{a day}}{86\,400 \; \text{s}} = 23 \; \text{finished a second}
 " />
 
-<div class="note-text mt-md">The law bounds one job. Jobs that need nothing from each other run at the same time.</div>
+<div class="note-text mt-md">The law bounds one job; 1.4 million cores run many such jobs side by side.</div>
 
 <!--
 **Say:** one run with 5% that does not split ends 20 times sooner on the whole grid, as on 16 384 cores. The law's denominator, (1 − f) + f ÷ cores, is a sum of two terms. When the part that does not split is as small as the share of one core, the terms are equal, the sum is twice one of them, and the speed-up is half the number of cores: 700 000. That needs 1 − f near 0.000 000 7: 0.7 s of a run of a million seconds.
@@ -1217,21 +1209,21 @@ hideInToc: true
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
-# The Job Goes to the **Data**
+# The Time to Copy the Data and to Send the **Job**
 
-<div class="note-text">A catalogue says which site holds which file; each job is sent to a site that has its input.</div>
+<div class="note-text">Each job runs at a site that holds its part of the data.</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p13_job_to_data.svg">
+<JobToData src="p13_jobs" size="pb" :mbit="100000" :jobs="1" class="fig-fill mt-sm" />
 
 <!--
-**Say:** a job script of a few kilobytes travels in under a second; a petabyte at 100 Gbit/s takes 22 hours. Split by files, compute where the data is, merge the outputs: the room's pairs again. Among thousands of jobs some fail and are sent again, so a job must be safe to run twice.
-**If asked:** LHCb's system is called DIRAC.
-(~2 min)
+**Do:** opens on 1 PB, 100 Gbit/s, one job: 94 days for the copy, 93 for the job, nearly all of it reading. Jobs to 10 000: the job sent to the data, 13 min; the data copied first, 22.4 h, of which 22.2 h is the copy. Press 3.9 MB: both under half a second, and at 100 Gbit/s the copy is the faster: one round trip fewer.
+**Say:** a catalogue says which site holds which file; each job is sent to a site that has its input. Split by files, compute where the data is, merge the outputs: the room's pairs again. Among thousands of jobs some fail and are sent again, so a job must be safe to run twice.
+**If asked:** the reading rate is this deck's file read and summed in plain Python on one core; the model has no queue. LHCb's system is called DIRAC.
+(~3.5 min)
 -->
-
 ---
 hideInToc: true
 ---
@@ -1291,24 +1283,27 @@ Derivations and second examples, for after the lecture.
 
 ---
 hideInToc: true
-class: demo
 ---
 
-# The Cuts with the Largest z and the Smallest **±**
+# Kept Share, Efficiency, Purity and z at Five **Cuts**
 
-<div class="note-text">z and the ± of the yield include the sidebands' own ±.</div>
+<div class="card card-primary pad-compact table-compact mt-md">
 
-<TriggerCut src="p13_d0_trigger" :cut="4000" view="z" sync-id="z" class="fig-fill mt-sm" />
+| Cut (MeV/c) | Kept share | Efficiency | Purity | z | ± of N<sub>sig</sub> |
+|--|--|--|--|--|--|
+| none | 100% | 100% | 39.4% | 80 | 1.4% |
+| 3 000 | 53.1% | 74.6% | 51.2% | 88 | 1.4% |
+| 4 000 | 18.3% | 40.2% | 69.6% | 95 | 1.5% |
+| **6 000** | **3.98%** | **11.1%** | **80.8%** | **68** | **2.5%** |
+| 7 000 | 2.26% | 6.4% | 81.6% | 53 | 3.3% |
+| 10 000 | 0.55% | 1.29% | 73.1% | 19 | 8.0% |
 
-<!--
-**Do:** opens at 4000: z = 95.4, ± 1.50%. Press "smallest ±": 3000, z = 88.0, ± 1.38%. Press "largest z": 3750, z = 95.7, ± 1.44%. Press "purest": 7000, purity 81.6%, z = 53.1, ± 3.27%.
--->
-
+</div>
 ---
 hideInToc: true
 ---
 
-# A Mean of Means Is Not the **Mean**
+# The Mean of Two Parts' Means Against the Mean of All **PT**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1345,7 +1340,7 @@ hideInToc: true
 class: demo
 ---
 
-# One Access, from a Register to **CERN**
+# Access Times from a Register to **CERN**
 
 <MemoryScale src="p13_memory" view="human" extras class="fig-fill mt-sm" />
 

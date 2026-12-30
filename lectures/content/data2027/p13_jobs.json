@@ -1,0 +1,45 @@
+{
+ "model": "data to the job: round trip + size × 8 ÷ bandwidth + (size ÷ jobs) ÷ rate; job to the data: round trip + script × 8 ÷ bandwidth + (size ÷ jobs) ÷ rate + round trip for the answer. The jobs run side by side; no queue, no lost packets, no slow start",
+ "round_trip_ms": 42,
+ "round_trip_source": "`ping cern.ch` from Vilnius, the mean of four answers, 2026-12-22 (p13_overhead.json)",
+ "script": {
+  "name": "root_to_csv.py",
+  "bytes": 1769,
+  "what": "the script that wrote D0_KPi.csv from the ROOT file"
+ },
+ "rate_bytes_per_s": 123997135.22277936,
+ "rate_source": "read lectures/workbook/docs/data/D0_KPi.csv with the csv module and sum the column PT (read_and_sum in this script): 3926142 bytes in 31.7 ms, AMD Ryzen 7 9800X3D 8-Core Processor, 2026-12-31 (p13_read.json)",
+ "sizes": [
+  {
+   "id": "file",
+   "label": "3.9 MB",
+   "bytes": 3926142
+  },
+  {
+   "id": "tb",
+   "label": "1 TB",
+   "bytes": 1000000000000
+  },
+  {
+   "id": "pb",
+   "label": "1 PB",
+   "bytes": 1000000000000000
+  }
+ ],
+ "mbit_stops": [
+  100,
+  1000,
+  10000,
+  100000
+ ],
+ "job_stops": [
+  1,
+  10,
+  100,
+  1000,
+  10000,
+  100000
+ ],
+ "grid_cores": 1400000,
+ "grid_cores_source": "https://home.cern/science/computing/grid/"
+}
