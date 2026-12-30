@@ -110,10 +110,10 @@ class: demo
 <AcceleratorChain src="p01_accelerators" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state: the bottle, 45 keV, 0.979 % of c. **Ask:** before each press, how close to c? Press "next" five times: Linac4 160 MeV, 52 %; PSB 2 GeV, 94.8 %; PS 26 GeV, 99.939 %; SPS 450 GeV, 99.99978 %; LHC 6.8 TeV, 99.99999905 %, 2.85 m/s slower than light. Reset.
+**Do:** opening state: the bottle, 45 keV, 0.979% of c. **Ask:** before each press, how close to c? Press "next" five times: Linac4 160 MeV, 52%; PSB 2 GeV, 94.8%; PS 26 GeV, 99.939%; SPS 450 GeV, 99.99978%; LHC 6.8 TeV, 99.99999905%, 2.85 m/s slower than light. Reset.
 **Say:** from the PS on, the energy grows 17 times and then 15 times, the speed barely: near c, more energy makes a proton heavier to push, hardly faster.
-**If asked:** Linac4 accelerates H− ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons.
-(~2.5 min)
+**If asked:** Linac4 accelerates H− ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded.
+(~2 min)
 -->
 
 ---
@@ -206,7 +206,7 @@ hideInToc: true
 
 <!--
 **Do:** let it run to about 1:00, then go on: a drone through the CERN Data Centre, its racks of servers and its tape store (CERN-VIDEO-2017-014-001).
-(~1.5 min)
+(~1 min)
 -->
 
 ---
@@ -770,9 +770,9 @@ A key from each number to a pastel shade
 <div class="note-text">Photo: NASA/JPL-Caltech/Dan Goods.</div>
 
 <!--
-**Say:** Mariner 4 flew past Mars and sent 21 pictures and part of a 22nd as numbers. The numbers arrived before the computer could draw them; Richard Grumm's team at JPL printed them on strips and coloured them by the key. Anyone with the numbers and the key gets the same picture.
+**Say:** Mariner 4 flew past Mars and sent 21 pictures and part of a 22nd as numbers. The numbers arrived before the computer could draw them; Richard Grumm's team at JPL printed them on strips and coloured them by the key.
 **If asked:** sources: NASA's NSSDC page of Mariner 4; Scientific American, "First View of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by Hand".
-(~2 min)
+(~1.5 min)
 -->
 
 ---
@@ -782,7 +782,7 @@ class: demo
 
 # Mariner 4's Numbers, Coloured by a **Key**
 
-<div class="note-text">NOTEMK</div>
+<div class="note-text">Numbers read from NASA's scan of the first picture (PIA14032): 25 × 25 cells, 0 to 63, dark high.</div>
 
 <MarinerKey src="p01_mariner4" class="fig-fill mt-sm" />
 
@@ -1135,47 +1135,6 @@ hideInToc: true
 
 ---
 hideInToc: true
----
-
-# Decimal Point and Decimal **Comma**
-
-<div class="grid-3 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
-
-## **English**
-
-`1915-07-31,20.4`
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Lithuanian**
-
-`1915-07-31;20,4`
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **This file**
-
-`"1915-07-31",…,"  204"`
-
-</div>
-
-</div>
-
-<div class="note-text mt-md">A file does not say which sign it uses.</div>
-
-<!--
-**Say:** with a decimal comma the comma cannot separate the fields, so `;` does. NOAA's tenths need neither sign. A spreadsheet decides from the computer's region settings.
-(~1.5 min)
--->
-
----
-hideInToc: true
 class: fill
 ---
 
@@ -1293,7 +1252,7 @@ hideInToc: true
 **Do:** read the machine's row aloud before the hand's.
 **Ask:** which of the numbers of the table of four readings is this? 24.7: the tenths and the blanks were both handled.
 **Say:** all three runs used code on the whole file, divided by 10 and left the five blank days out. Two, of one model, said nothing about quality flags; the third, a smaller model, checked them, at the wrong place. The full prompts, code and answers are written down with the date.
-(~5 min)
+(~3.5 min)
 -->
 
 ---
@@ -1753,6 +1712,46 @@ hideInToc: true
 </div>
 
 <div class="note-text mt-md">This file ends each of its 51 042 lines with <code>0A</code> and holds no <code>0D</code>.</div>
+
+---
+hideInToc: true
+---
+
+# Decimal Point and Decimal **Comma**
+
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **English**
+
+`1915-07-31,20.4`
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Lithuanian**
+
+`1915-07-31;20,4`
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **This file**
+
+`"1915-07-31",…,"  204"`
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">A file does not say which sign it uses.</div>
+
+<!--
+**Say:** with a decimal comma the comma cannot separate the fields, so `;` does. NOAA's tenths need neither sign. A spreadsheet decides from the computer's region settings.
+-->
 
 ---
 hideInToc: true

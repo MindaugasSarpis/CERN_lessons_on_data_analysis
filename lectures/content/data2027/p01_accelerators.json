@@ -12,7 +12,7 @@
  "stages": [
   {
    "beta": 0.009788245643233816,
-   "beta_pct_text": "0.979 %",
+   "beta_pct_text": "0.979%",
    "energy_text": "45 keV",
    "gamma": 1.0000479083189768,
    "id": "source",
@@ -29,7 +29,7 @@
   },
   {
    "beta": 0.5195302651948716,
-   "beta_pct_text": "52 %",
+   "beta_pct_text": "52%",
    "energy_text": "160 MeV",
    "gamma": 1.17034068969521,
    "id": "linac4",
@@ -46,7 +46,7 @@
   },
   {
    "beta": 0.9476443049283133,
-   "beta_pct_text": "94.8 %",
+   "beta_pct_text": "94.8%",
    "energy_text": "2 GeV",
    "gamma": 3.1315778495789033,
    "id": "psb",
@@ -63,7 +63,7 @@
   },
   {
    "beta": 0.9993932358608418,
-   "beta_pct_text": "99.939 %",
+   "beta_pct_text": "99.939%",
    "energy_text": "26 GeV",
    "gamma": 28.710512044525743,
    "id": "ps",
@@ -80,7 +80,7 @@
   },
   {
    "beta": 0.9999978353191468,
-   "beta_pct_text": "99.99978 %",
+   "beta_pct_text": "99.99978%",
    "energy_text": "450 GeV",
    "gamma": 480.6050161552532,
    "id": "sps",
@@ -97,7 +97,7 @@
   },
   {
    "beta": 0.9999999904832221,
-   "beta_pct_text": "99.99999905 %",
+   "beta_pct_text": "99.99999905%",
    "energy_text": "6.8 TeV",
    "gamma": 7248.364688568271,
    "id": "lhc",

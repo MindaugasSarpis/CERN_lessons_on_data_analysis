@@ -833,14 +833,14 @@ def speed(kinetic_eV: Decimal, mass_eV: Decimal) -> dict:
 def pct_text(beta: float) -> str:
     """The share of c as a percentage, with enough digits to show what differs from 100 %."""
     if beta < 0.99:
-        return f"{beta * 100:.3g} %".replace("e", "E")
+        return f"{beta * 100:.3g}%"
     nines = 0
     x = 1 - beta
     while x < 0.1:
         x *= 10
         nines += 1
     s = f"{beta * 100:.{nines}f}"
-    return f"{s} %"
+    return f"{s}%"
 
 
 

@@ -121,6 +121,80 @@ There is no homework and no test. **For the seminar** bring a laptop on
 which programs may be installed (on a university or work laptop, check
 this before the day); the seminar installs VS Code and its Hex Editor.
 
+### CERN and its data (slides P0A–P0B)
+
+CERN, the European laboratory for particle physics near Geneva, was
+founded in 1954; it has 25 member states, and Lithuania has been an
+associate member since 8 January 2018. At the end of 2025 it had 12 639
+users, scientists of other institutes who work with it (CERN Personnel
+Statistics 2025, table 1c); 34 of them were Lithuanian. The Large Hadron
+Collider (LHC) is a ring of 26 659 m in a tunnel about 100 m underground
+(home.cern, the LHC's key figures). In December 2025 the data the LHC's
+experiments had stored passed one exabyte, 10<sup>18</sup> bytes, on
+about 60 000 tapes (home.cern, "CERN hits one exabyte of stored
+experimental data", 17 December 2025). The photo is CERN-MI-0807031-01 by
+Maximilien Brice, CC BY-SA 4.0; the opening clip is "Overview of ATLAS",
+ATLAS-VIDEO-2021-001-001.
+
+**The accelerator chain.** A proton reaches the LHC through five
+machines, each handing the beam to the next. Hydrogen gas from a bottle
+goes into a source that adds an electron to each atom: H− ions, at
+45 keV. Linac4, 86 m long, takes them to 160 MeV; a foil at the entrance
+of the Proton Synchrotron Booster (four rings of 157 m) strips both
+electrons, and the protons leave it at 2 GeV; the Proton Synchrotron
+(628 m) takes them to 26 GeV, the Super Proton Synchrotron (nearly 7 km)
+to 450 GeV, and the LHC to 6.8 TeV per beam (Run 3, 2022–2026). An
+electronvolt (eV) is the energy one electron gains across one volt; keV,
+MeV, GeV and TeV are a thousand, a million, a thousand million and a
+million million of them. The speed follows from the energy: with
+γ = 1 + T ÷ (m c²), T the kinetic energy and m c² = 938.272 MeV for a
+proton, the speed is β = √(1 − 1/γ²) times c. That gives 0.979% of c
+after the source, 52% after Linac4, 94.8% after the Booster, 99.939%
+after the PS, 99.99978% after the SPS and 99.99999905% in the LHC,
+2.85 m/s slower than light. From the PS on, the energy grows 17 and then
+15 times while the speed hardly moves: near c, more energy makes the
+proton heavier to push, not faster. Sources: home.cern's pages of each
+machine; the 45 keV of the source from the Linac4 papers (LINAC2018,
+TUPO127). The numbers are computed in the data script.
+
+**The layers of a detector.** ATLAS and CMS are built in layers around
+the collision point; CMS, from the inside: the tracker, the
+electromagnetic calorimeter (ECAL), the hadron calorimeter (HCAL), the
+solenoid magnet and the muon chambers. The tracker records the path of a
+charged particle, bent by the magnetic field; the bend gives its
+momentum. The ECAL stops electrons and photons and measures their
+energy, the HCAL stops hadrons (particles made of quarks, as the pion
+and the neutron). A muon crosses everything and is the only charged
+particle the muon chambers see. So an electron leaves a track and stops
+in the ECAL; a photon stops in the ECAL with no track; a charged hadron
+leaves a track and stops in the HCAL; a neutral hadron stops in the HCAL
+with no track; a neutrino leaves nothing, and is found as the momentum
+that the other particles do not balance. A detector never sees a
+particle, only these signals.
+
+**What is kept.** The LHC's beams cross 40 million times a second at each
+experiment. LHCb reads out its whole detector at every crossing, about
+30 million of which have a collision it can see; 5 TB a second come out;
+the first level keeps 1 crossing in 30, and about 10 GB a second are
+stored. ATLAS keeps 100 kHz after its first level and stores 3 kHz. The
+demo is the one of the lecture on computing at scale; its numbers and
+sources are in `figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py`.
+
+**The four aims at CERN.** Tool-agnosticism: Uproot reads ROOT files,
+CERN's own format, in Python without ROOT itself
+(<https://github.com/scikit-hep/uproot5>: "Uproot does not depend on C++
+ROOT."). Reproducibility: the CERN Open Data portal keeps more than five
+petabytes of data with their records (<https://opendata.cern.ch/>).
+Automation: the Worldwide LHC Computing Grid, about 1.4 million cores at
+over 170 sites in 42 countries, runs over 2 million tasks a day
+(<https://home.cern/science/computing/grid>). Efficient work with data
+and files: CERN's disk store EOS held more than seven billion files in
+June 2022 (<https://home.cern/science/computing/storage>). The last clip
+is a drone flight through the CERN Data Centre (CERN-VIDEO-2017-014-001).
+Every file there is asked three things: what its bytes mean, what is
+missing from it, whether a copy is the file. The rest of the lecture asks
+them of one weather file.
+
 ### Information in bits (slides 6–24)
 
 A bit (a binary digit) is one switch: 0 or 1. One bulb has 2 patterns,
@@ -188,8 +262,15 @@ Mariner 4 flew past Mars on 14 and 15 July 1965 and took 21 pictures and
 21 lines of a 22nd. Each picture came back as 200 × 200 = 40 000 numbers,
 6 bits each (64 shades). Before a computer could draw them, Richard
 Grumm's team at JPL printed the numbers on paper strips and coloured them
-with pastels by a key from each number to a shade. Anyone with the numbers
-and the key gets the same picture. Sources: NASA's NSSDC pages of
+with pastels by a key from each number to a shade: NASA's scan of the key
+(PIA14033, figure 1) shows six crayons for bands of 5 numbers, from 50–45,
+dark brown, to 25–20, yellow; the higher the number, the darker. Anyone
+with the numbers and the key gets the same picture; with the key reversed,
+the same numbers give a negative. The camera's own numbers are kept by
+NASA's archive but not handed out, so the demo reads its numbers from
+NASA's scan of the first picture (PIA14032, "First TV Image of Mars"): the
+picture inside its frame cut into 25 × 25 cells, each cell's grey written
+from 0 to 63, dark high as on the key. Sources: NASA's NSSDC pages of
 Mariner 4 and its television experiment; Scientific American, "First View
 of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by
 Hand".
@@ -499,6 +580,16 @@ a file came from; a DOI is an identifier that stays valid when a portal
 moves. The Vilnius file's DOI, `10.7289/V5D21VHZ`, names the whole
 GHCN-Daily data set, not the station, and no checksum is given beside
 the file.
+
+**A checksum by a better rule.** The demo shows line 2 of the record's
+file (the collision with `EventId` 100000): 235 bytes with its line end.
+Adler-32, the rule of the record's checksum, gives `1d042e11`; SHA-256
+gives 64 hexadecimal digits, `db8238cb…0876d62a`. Changing one byte,
+`138.47` to `138.48`, gives Adler-32 `1de32e12`, and 61 of the 64 digits
+of SHA-256 change. A byte sum moves by one when one byte moves by one;
+Adler-32 changes 3 of its 8 digits here; SHA-256 changes nearly all of
+its digits, so two different files almost never share one. The record's `adler32:e4717bbe` is of all
+65 630 848 bytes of the download.
 
 **Licences.** CC0 puts a file in the public domain: no conditions (record
 328, which still asks that its DOI be cited). CC BY asks that the source
