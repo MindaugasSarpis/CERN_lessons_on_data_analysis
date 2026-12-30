@@ -62,6 +62,11 @@
   "unit": "requests",
   "value": 3461612
  },
+ "aug_busiest_hour_line": {
+  "how": "the last line of rebuild.sh on August's log: uniq -c | sort -n | tail -n 1",
+  "unit": "text",
+  "value": "   6321 31/Aug/1995:11"
+ },
  "aug_bytes": {
   "how": "wc -c unpacked",
   "unit": "bytes",
@@ -758,6 +763,31 @@
   "unit": "hex",
   "value": "d2"
  },
+ "line1_sha256": {
+  "how": "head -n 1 data/raw/jul95.log | shasum -a 256 (87 bytes, 0A included)",
+  "unit": "hex",
+  "value": "fbd3fe6712bb93a7e3a5150fbf88c9bf2aab88accef7422d33dc02928b053600"
+ },
+ "line1_sha256_6246": {
+  "how": "line 1 with 6245 -> 6246: SHA-256, sum mod 256, hex digits and bits that differ from line 1's",
+  "unit": "",
+  "value": {
+   "bits_changed": 128,
+   "digits_changed": 61,
+   "mod256": 211,
+   "sha256": "4e5d8f7d698e7999f49855d44ac9082c08c521d75c9f16305574a6987bc3793f"
+  }
+ },
+ "line1_sha256_6254": {
+  "how": "line 1 with 6245 -> 6254: SHA-256, sum mod 256, hex digits and bits that differ from line 1's",
+  "unit": "",
+  "value": {
+   "bits_changed": 139,
+   "digits_changed": 63,
+   "mod256": 210,
+   "sha256": "40e68562de1c278d9ef0b6a8267935fb60d49674df486d60ae2e53b86a40ac3f"
+  }
+ },
  "line1_sum": {
   "how": "sum of the 87 bytes, 0A included",
   "unit": "",
@@ -906,6 +936,141 @@
     "exit": 22,
     "prints": [
      "curl: (22) The requested URL returned error: 404"
+    ]
+   }
+  }
+ },
+ "obs_rebuild_variants": {
+  "command": "bash rebuild.sh, with `echo \"@@ $?\" >&2` after each command line",
+  "how": "observed on 31 Dec 2026 on this workstation (Linux, WSL2; GNU bash 5.2.26, Perl shasum, GNU coreutils 9.5): each variant run once from the archive's address in a folder left by one good run; the status of each command line in order",
+  "unit": "",
+  "value": {
+   "Aug95|no set -e|no shasum": {
+    "exit": 0,
+    "statuses": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "Aug95|no set -e|shasum": {
+    "exit": 0,
+    "statuses": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "Aug95|set -e|no shasum": {
+    "exit": 0,
+    "statuses": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "Aug95|set -e|shasum": {
+    "exit": 1,
+    "statuses": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "Jul95|no set -e|no shasum": {
+    "exit": 0,
+    "statuses": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "Jul95|no set -e|shasum": {
+    "exit": 0,
+    "statuses": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "Jul95|set -e|no shasum": {
+    "exit": 0,
+    "statuses": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "Jul95|set -e|shasum": {
+    "exit": 0,
+    "statuses": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "Jul96|no set -e|no shasum": {
+    "exit": 0,
+    "statuses": [
+     0,
+     0,
+     22,
+     0,
+     0,
+     0
+    ]
+   },
+   "Jul96|no set -e|shasum": {
+    "exit": 0,
+    "statuses": [
+     0,
+     0,
+     22,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "Jul96|set -e|no shasum": {
+    "exit": 22,
+    "statuses": [
+     0,
+     0,
+     22
+    ]
+   },
+   "Jul96|set -e|shasum": {
+    "exit": 22,
+    "statuses": [
+     0,
+     0,
+     22
     ]
    }
   }
@@ -1150,6 +1315,54 @@
   "how": "64 hexadecimal digits x 4 bits",
   "unit": "bits",
   "value": 256
+ },
+ "shell_lines": {
+  "how": "typed into bash in nasa-log/: words split at spaces outside quotes; args after ~ and * are replaced; type -t / type -P; echo $?",
+  "unit": "",
+  "value": {
+   "echo 'data/raw/*'": {
+    "args": 1,
+    "program": "builtin",
+    "status": 0,
+    "words": 2
+   },
+   "echo data/raw/*": {
+    "args": 2,
+    "program": "builtin",
+    "status": 0,
+    "words": 2
+   },
+   "echo ~": {
+    "args": 1,
+    "program": "builtin",
+    "status": 0,
+    "words": 2
+   },
+   "hed -n 1 data/raw/jul95.log": {
+    "args": 3,
+    "program": "none",
+    "status": 127,
+    "words": 4
+   },
+   "wc -l \"nasa log.txt\"": {
+    "args": 2,
+    "program": "/usr/bin/wc",
+    "status": 1,
+    "words": 3
+   },
+   "wc -l data/raw/jul95.log": {
+    "args": 2,
+    "program": "/usr/bin/wc",
+    "status": 0,
+    "words": 3
+   },
+   "wc -l nasa log.txt": {
+    "args": 3,
+    "program": "/usr/bin/wc",
+    "status": 1,
+    "words": 4
+   }
+  }
  },
  "six_lowest_whole_days": {
   "how": "six smallest of the whole days 1-27 July",
