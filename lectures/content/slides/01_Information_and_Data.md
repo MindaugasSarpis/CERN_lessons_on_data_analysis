@@ -782,12 +782,14 @@ class: demo
 
 # Mariner 4's Numbers, Coloured by a **Key**
 
-<div class="note-text">Numbers read from NASA's digital copy of the first picture (PIA14032): 25 × 25 cells, 0 to 63, dark high.</div>
+<div class="note-text">Numbers read from NASA's digital copy of the first picture (PIA14032): 0 to 63, dark high.</div>
 
 <MarinerKey src="p01_mariner4" class="fig-fill mt-sm" />
 
 <!--
-**Do:** NOTES-MK
+**Do:** opening state: 625 numbers, no key. **Ask:** what is in the picture? Press "1965 key": six crayons, 9 numbers each; the bright disc of Mars, dark space below. Press "wrong key": the same numbers, the crayons reversed, a negative. Drag the band width to 1: only 63 to 58 coloured. Press "50 × 50". Reset.
+**Say:** the numbers did not change; the key did. The key is not in the numbers: it was a sheet of paper beside them.
+**If asked:** the camera's own numbers are archived at NASA, not handed out; these are read from NASA's digital copy, its greys written as 0 to 63. The 1965 key's bands were 50–45 to 25–20 on the camera's scale.
 (~3 min)
 -->
 
