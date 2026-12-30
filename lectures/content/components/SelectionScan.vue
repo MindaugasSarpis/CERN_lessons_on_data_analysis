@@ -12,7 +12,7 @@
                cuts: { <column>: { op, values, unit } }, fit_columns,
                nocut: { rows, mu, err }, reference: { mass, err },
                selections: [{ cuts: [index per column], rows, counts, fit, err, chi2 }] }
-               A value of null (or 0, as PT has it) is "no cut on this column".
+               A value of null (0 is read the same) is "no cut on this column".
     all        open with all the selections drawn
     within     the standard errors inside which a mass "agrees" (2)
     instruction, syncId
