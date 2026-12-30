@@ -1671,12 +1671,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-`Aug95` in the address, the `shasum` line in, no `set -e`: the last line printed, and `$?`.
+`Aug95`, the `shasum` line, no `set -e`: the last line printed and `$?`.
 
 </template>
 <template #answer>
 
-`6321 31/Aug/1995:11` and 0. `shasum` prints FAILED and ends with 1; the script runs on.
+`6321 31/Aug/1995:11`, and 0. `shasum` fails with 1; the script runs on.
 
 </template>
 </QuickCheck>
