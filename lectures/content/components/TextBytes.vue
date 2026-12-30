@@ -48,7 +48,7 @@
     static          the cells alone: no controls, readout, instruction or state
     hex             "upper" or "lower" digits (default: as the record writes
                     its line end; upper for a word)
-    instruction     the line at the foot (a default for each mode)
+    instruction     the line at the foot (a default for each mode; in sum it counts the checksums too)
     syncId          a suffix for a second copy on one demo slide
 
   The text field holds the characters the presets change (else the marked
@@ -274,7 +274,8 @@ const lay = computed(() => {
   }
   const used = cells.length ? cells[cells.length - 1].row + 1 : 1
   const height = used * rowH + (used - 1) * S.gap
-  const top = props.static ? 1 : Math.max(1, (h - height) / 2)
+  // centred in the box; with checksums at its top, level with the controls (no empty band above)
+  const top = props.static || digests.length ? 1 : Math.max(1, (h - height) / 2)
   for (const cell of cells) cell.y = top + cell.row * (rowH + S.gap)
   return { cells, cw, S, big, height: height + 2, showCp: S.cp > 0 }
 })
@@ -341,7 +342,7 @@ const fieldMax = computed(() => (isWord ? 24 : span.value[1] - span.value[0] + 4
 const footLine = computed(() => props.instruction || {
   word: 'Type a word. Switch the table that reads its bytes.',
   line: digests.length ? 'Change one character of the line; watch the checksums.' : 'Change one character of the line; watch the checksum.',
-  sum: 'Change one digit, then swap two; watch the three numbers.',
+  sum: `Change one digit, then swap two; watch the ${['three', 'four', 'five'][digests.length]} numbers.`,
 }[mode])
 
 // One template for both forms: the demo's frame, or the cells alone.
