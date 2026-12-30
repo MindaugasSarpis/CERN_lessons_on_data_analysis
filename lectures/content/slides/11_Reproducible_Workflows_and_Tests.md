@@ -147,27 +147,7 @@ class: room
 
 # The Mean of July–December 2026 by Two Written **Procedures**
 
-<div class="grid-3 gap-md mt-sm">
-
-<div class="card card-primary pad-compact">
-
-## **1. Read**
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **2. Compute**
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **3. Call out**
-
-</div>
-
-</div>
+<div class="note-text mt-sm">Left half: procedure A; right half: B. Three minutes, then call out your mean.</div>
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1296,27 +1276,7 @@ class: room
 
 # What Counts as Personal **Data**
 
-<div class="grid-3 gap-md mt-sm">
-
-<div class="card card-primary pad-compact">
-
-## **1. Read the row**
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **2. Hands up: personal?**
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **3. The answer**
-
-</div>
-
-</div>
+<div class="note-text mt-sm">Each row: hands up if it is personal data, then the answer.</div>
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
