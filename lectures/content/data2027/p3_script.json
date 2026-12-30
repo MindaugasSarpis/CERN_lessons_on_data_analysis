@@ -21,7 +21,8 @@
    "what": "no such file: 404"
   }
  },
- "before": "the folder after one good run: July's .gz in data/raw/, jul95.sha256 beside it",
+ "before": "data/raw/ holds July's .gz from an earlier run; jul95.sha256 is in the top folder",
+ "file_before": "Jul95",
  "kept_sha256": "199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488",
  "lines": {
   "curl": "curl -fsS -o data/raw/jul95.log.gz {url}",

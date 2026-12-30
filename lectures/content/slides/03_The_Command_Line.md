@@ -239,7 +239,7 @@ class: fill
 
 # The Shell Starts Each Program as a **Process**
 
-<div class="note-text">A line of text ends in one byte, <code>0A</code> (the number 10). <code>wc -l</code> counts those bytes: 1 891 714.</div>
+<div class="note-text">A line of text ends in one byte, <code>0a</code> (the number 10). <code>wc -l</code> counts those bytes: 1 891 714.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p03_process.svg">
 
@@ -609,10 +609,10 @@ $ tail -c 12 data/raw/jul95.log | xxd
 
 </div>
 
-<div class="note-text mt-md">One byte, two hexadecimal digits: <code>61</code> is <code>a</code>, <code>0a</code> the line end. After the last <code>0a</code>: 8 bytes, a cut last line <code>wc -l</code> misses.</div>
+<div class="note-text mt-md">One byte, two hexadecimal digits; <code>0a</code> is the line end. After the last <code>0a</code>: 8 bytes, the cut last line, missed by <code>wc -l</code>.</div>
 
 <!--
-**Say:** `xxd` shows each byte in hexadecimal and its characters on the right. Step 3 of the eight: 1 891 714 whole lines, each one request, and a piece, from 1 July to 28 July.
+**Say:** `xxd` shows each byte in hexadecimal and its characters on the right. Step 3 of the eight: 1 891 714 whole lines, each one request, and a cut last line, from 1 July to 28 July.
 **Ask:** was this copy cut on the way here, or does the archive's file end like this?
 **If asked:** 205 242 368 is 50 108 blocks of 4096 bytes: the file seems to have been cut at the end of a block.
 (~1.5 min)
@@ -843,7 +843,7 @@ class: demo
 <GrepLines src="p3_grep" class="fig-fill mt-sm" />
 
 <!--
-**Do:** three of the four buttons; the room counts the lit lines before the number is read. `404`: 2 of 12 lit, lines 51 (status 404) and 281 (status 200, size 4045); the command prints `16045`. `" 404 `: 1 of 12, line 51; `10845`. `-v GET`: 3 of 12, lines 1079 (a `HEAD` request), 1 421 675 (no method, status 400) and 1 891 715 (the piece `alyssa.p`); `4069`.
+**Do:** three of the four buttons; the room counts the lit lines before the number is read. `404`: 2 of 12 lit, lines 51 (status 404) and 281 (status 200, size 4045); the command prints `16045`. `" 404 `: 1 of 12, line 51; `10845`. `-v GET`: 3 of 12, lines 1079 (a `HEAD` request), 1 421 675 (no method, status 400) and 1 891 715 (the cut last line `alyssa.p`); `4069`.
 **Say:** each request is cut in the middle to fit the row; host, time, status and size are whole. On the whole file the three counts are 16 045, 10 845 and 4069.
 **If asked:** the button not pressed, `13/Jul/1995:09`: 3 of 12, `14926` on the file.
 (~3 min)
@@ -1095,9 +1095,9 @@ class: demo
 <PipeStages src="p3_pipe" keyname="hour_of_day" stage="uniq -c" class="fig-fill mt-sm" />
 
 <!--
-**Do:** read the counts under the boxes left to right, with no press: 1 891 714 requests and a piece of 8 bytes in the file; 1 891 715 lines out of the file, of each `cut` and of `sort`; 25 out of `uniq -c`; 25 out of `sort -n`; 1 out of `tail -n 1`, `122479 14`. Then three presses: the stage `sort`, `00` in and `00` out; "without sort": 663 rows, the first `3565 00`, the last row after `sort -n` `14926 09`; "with sort" again, 25 rows.
-**Ask:** a day has 24 hours and the tally has 25 rows: name the 25th. (`1 alyssa.p`: the piece has no space, and `cut` passes such a line on whole.)
-**Say:** only one stage makes the file small; the others change each line or the order. `uniq -c` counts equal lines that are neighbours, and the log is in time order: every hour of every day is a run of its own, 662 of them and the piece.
+**Do:** read the counts under the boxes left to right, with no press: 1 891 714 requests and a cut last line of 8 bytes in the file; 1 891 715 lines out of the file, of each `cut` and of `sort`; 25 out of `uniq -c`; 25 out of `sort -n`; 1 out of `tail -n 1`, `122479 14`. Then three presses: the stage `sort`, `00` in and `00` out; "without sort": 663 rows, the first `3565 00`, the last row after `sort -n` `14926 09`; "with sort" again, 25 rows.
+**Ask:** a day has 24 hours and the tally has 25 rows: name the 25th. (`1 alyssa.p`: the cut last line has no space, and `cut` passes such a line on whole.)
+**Say:** only one stage makes the file small; the others change each line or the order. `uniq -c` counts equal lines that are neighbours, and the log is in time order: every hour of every day is a run of its own, 662 of them and the cut last line.
 (~3 min)
 -->
 
@@ -1127,7 +1127,7 @@ $ cut -d' ' -f4 data/raw/jul95.log | wc -l
 <div class="note-text mt-md">Every line read is in exactly one row.</div>
 
 <!--
-**Say:** `cut` ended the piece with a `0A` of its own, so the pipe carries one line more than `wc -l` found in the file: 1 891 714 requests, 1 891 715 lines read.
+**Say:** `cut` ended the cut last line with a `0A` of its own, so the pipe carries one line more than `wc -l` found in the file: 1 891 714 requests, 1 891 715 lines read.
 (~2 min)
 -->
 
@@ -1178,7 +1178,7 @@ class: demo
 
 # The Clock of the Log: `-0400` and **UTC**
 
-<div class="note-text"><code>-0400</code>: the server's clock is 4 hours behind UTC: 09:41:55 + 4 h = 13:41:55 UTC.</div>
+<div class="note-text"><code>-0400</code>: the server's clock is 4 hours behind UTC. Line 1: 00:00:01 + 4 h = 04:00:01 UTC.</div>
 
 <PipeStages src="p3_pipe" keyname="day_hour" stage="$key" zone-switch zone-stage="+4 h" class="fig-fill mt-sm" />
 
@@ -1321,7 +1321,7 @@ hideInToc: true
 <div class="note-text mt-sm">All five also named another reading, the hour of the day; four gave its count, 122 479 at 14:00.</div>
 
 <!--
-**Say:** two of the five answers said every line has a time; `tail -n 1` shows one that has none. The prompt did not say which hour was meant, on which clock, or what to do with a line that is no line. All five answered one hour of the month and named the other reading; the piece `alyssa.p` was named in two of five answers. `awk` finds no field 4 in the piece and prints an empty key, `cut` passes the piece on: one row in both. At CERN every selection is written in the analysis note: which lines were read, which were left out.
+**Say:** two of the five answers said every line has a time; `tail -n 1` shows one that has none. The prompt did not say which hour was meant, on which clock, or what to do with a line that is no line. All five answered one hour of the month and named the other reading; the cut last line `alyssa.p` was named in two of five answers. `awk` finds no field 4 in the cut last line and prints an empty key, `cut` passes the cut last line on: one row in both. At CERN every selection is written in the analysis note: which lines were read, which were left out.
 **Ask:** which question did the line answer, the hour of the day or one hour of the month?
 (~3 min)
 -->
@@ -1412,7 +1412,7 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
 <div class="note-text mt-sm"><code>!=</code>: is not equal to. The requests kept and the requests dropped add up to all of them.</div>
 
 <!--
-**Say:** share = part ÷ whole, written with the bar; 2 of 11 is the twelve lines of the demo. Kept and dropped together are the requests, and the piece is in neither.
+**Say:** share = part ÷ whole, written with the bar; 2 of 11 is the twelve lines of the demo. Kept and dropped together are the requests, and the cut last line is in neither.
 (~1.5 min)
 -->
 
@@ -1671,12 +1671,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-`Aug95`, the `shasum` line, no `set -e`: the last line printed and `$?`.
+`Aug95`, the `shasum` line on, `set -e` off: what is printed last, and `$?`?
 
 </template>
 <template #answer>
 
-`6321 31/Aug/1995:11`, and 0. `shasum` fails with 1; the script runs on.
+`6321 31/Aug/1995:11`, and 0: `shasum` fails, the script runs on.
 
 </template>
 </QuickCheck>
@@ -1695,7 +1695,7 @@ class: cern
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Line of the submit file | Today's word |
+| Line of the submit file | In this lecture |
 |--|--|
 | `executable = hello_world.sh` | a script |
 | `output = output/hello.$(ClusterId).$(ProcId).out` | standard output into a file |
@@ -1908,7 +1908,7 @@ hideInToc: true
   205\,242\,368 = 50\,108 \times 4096
 " />
 
-<div class="note-text mt-md">A copy cut at the end of a block would stop in the middle of a line. Consistent with that; not a proof.</div>
+<div class="note-text mt-md">A copy cut at the end of a block would stop inside a line, as this file does. Other causes are possible.</div>
 
 ---
 hideInToc: true
@@ -2010,7 +2010,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="`cut -d' ' -f4 jul95.log | cut -d: -f2 | uniq -c | wc -l` prints 663; with `sort` before `uniq -c` it prints 25. Why?"
+  question="`cut -d' ' -f4 data/raw/jul95.log | cut -d: -f2 | uniq -c | wc -l` prints 663; with `sort` before `uniq -c` it prints 25. Why?"
   :options="['sort removes repeated lines', 'uniq -c counts runs of equal neighbouring lines', 'uniq needs numbers', 'wc -l counts keys']"
   :correct="1"
   explanation="The log is in time order, so each hour of each day is its own run: 662 runs and the cut last line. After sort, equal hours are neighbours: 24 rows and the cut last line."

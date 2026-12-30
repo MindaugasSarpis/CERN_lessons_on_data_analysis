@@ -11,6 +11,7 @@
              the file; the one of `curl` carries {url}; one with "\n" is two
              lines of the file }, order [ids]; addresses.<key> { url, label,
              what }, address_order; before (the folder before each run);
+             file_before (the address key of the file it holds then);
              runs["<address>|<set -e or no set -e>|<shasum or no shasum>"]
              { steps [{ id, status, prints }], stopped (the id of the line
              where `set -e` stopped, or null), exit, file_after (the key of
@@ -218,7 +219,8 @@ const kept = computed(() => {
 const readout = computed(() => {
   const r = run.value
   const printed = steps.value.slice(0, done.value).flatMap((s) => s.prints)
-  const after = over.value ? data.value.addresses?.[r.file_after] : null
+  // before a run the folder holds the file of an earlier run (file_before); after it, the run's file_after
+  const after = data.value.addresses?.[over.value ? r.file_after : data.value.file_before] ?? null
   return {
     exit: over.value ? fmt(r.exit) : NONE,
     exitTone: !over.value ? 'dim' : r.exit === 0 ? 'ok' : 'warn',

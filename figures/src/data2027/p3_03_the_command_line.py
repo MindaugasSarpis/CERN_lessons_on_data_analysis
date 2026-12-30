@@ -817,7 +817,8 @@ def main() -> int:
         "order": ["shebang", "set_e", *REBUILD_IDS],
         "addresses": addr, "address_order": ["Jul95", "Jul96", "Aug95"],
         "kept_sha256": SOURCES["jul"]["sha256"],
-        "before": "the folder after one good run: July's .gz in data/raw/, jul95.sha256 beside it",
+        "before": "data/raw/ holds July's .gz from an earlier run; jul95.sha256 is in the top folder",
+        "file_before": "Jul95",
         "runs": script_runs,
         "observed": "31 Dec 2026, each variant run once (GNU bash 5.2.26, curl, Perl shasum, GNU coreutils 9.5)",
     }
@@ -902,7 +903,7 @@ def main() -> int:
     # UTC: computed by a program, not by a stage
     utc_t = {"hour_of_day": sorted(hod_utc.items()), "day_hour": sorted(dh_utc.items(),
              key=lambda kv: dt.datetime.strptime(s(kv[0]), "%d/%b/%Y:%H")), "day": sorted(day_utc.items())}
-    pipe["utc"] = {"caption": "+4 h is a program, not a filter; the cut last line has no time",
+    pipe["utc"] = {"caption": "+4 h adds 4 hours to each time; the cut last line has no time and is dropped",
                    **{k: {"rows": len(v), "tally": [[n, s(kk)] for kk, n in v],
                           "largest": [max(n for _, n in v), s(max(v, key=lambda kv: kv[1])[0])]} for k, v in utc_t.items()}}
 

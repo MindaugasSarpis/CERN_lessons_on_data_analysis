@@ -76,7 +76,7 @@ words and numbers.
 | a checksum as a sum of bytes | 22, 24, 26 | `200 6245`: 387; line 1: 5330 |
 | the remainder | 23–24 | 387 = 1 × 256 + 131; 5330 = 20 × 256 + 210 |
 | hours in a span | 39 | 27 × 24 + 14 = 662 |
-| a clock 4 hours behind UTC | 40–41 | 09:41:55 + 4 h = 13:41:55 UTC |
+| a clock 4 hours behind UTC | 40–41 | line 1: 00:00:01 + 4 h = 04:00:01 UTC |
 | the share a filter keeps | 46–47 | 19 726 ÷ 1 891 714 = 0.0104 = 1.04% |
 
 ## Lecture notes
