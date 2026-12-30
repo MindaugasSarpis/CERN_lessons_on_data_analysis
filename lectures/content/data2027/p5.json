@@ -2224,6 +2224,44 @@
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
   "status": "computed"
  },
+ "practice.merge_cases": {
+  "value": [
+   [
+    "line-1",
+    "3be0d86",
+    false,
+    [
+     "2e9914a",
+     "3be0d86"
+    ]
+   ],
+   [
+    "line-3",
+    "983a52e",
+    true,
+    null
+   ],
+   [
+    "new-line-4",
+    "8f65ba2",
+    true,
+    null
+   ],
+   [
+    "line-12",
+    "e238cb4",
+    false,
+    [
+     "2e9914a",
+     "e238cb4"
+    ]
+   ]
+  ],
+  "unit": "[case, Tomas's commit, conflict, parents of the merge commit]",
+  "how": "Tomas's 11:40 commit edits the README of 2bf681e in four places, Smiltė (2e9914a, line 3) pulls at 11:55; git pull in copies of the three repositories; 'line-3' is checked against 983a52e, practice.out.pull_conflict and practice.out.readme_conflict",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
  "commit_id.ids": {
   "value": {
    "0-0-0": "f89c96fc03393f93ef43b5db772f60b3b0c27ae4",

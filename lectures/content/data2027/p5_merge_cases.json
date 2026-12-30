@@ -1,0 +1,251 @@
+{
+ "file": "README.md",
+ "base": "2bf681e",
+ "before": [
+  "# CO2 at Mauna Loa, 2024",
+  "",
+  "The twelve monthly means of 2024 and a script that averages them.",
+  "",
+  "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+  "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+  "",
+  "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+  "",
+  "## Result",
+  "",
+  "Mean of 2024: 424.60 ppm (12 months)."
+ ],
+ "smilte": {
+  "commit": "2e9914a",
+  "line": 3,
+  "text": "The twelve monthly means of CO2 in 2024, in ppm, and a script that averages them.",
+  "after": [
+   "# CO2 at Mauna Loa, 2024",
+   "",
+   "The twelve monthly means of CO2 in 2024, in ppm, and a script that averages them.",
+   "",
+   "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+   "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+   "",
+   "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+   "",
+   "## Result",
+   "",
+   "Mean of 2024: 424.60 ppm (12 months)."
+  ]
+ },
+ "cases": [
+  {
+   "id": "line-1",
+   "how": "edit",
+   "line": 1,
+   "text": "# CO2 at Mauna Loa, Hawaii, 2024",
+   "message": "Say where Mauna Loa is in the title",
+   "commit": "3be0d86",
+   "commit_full": "3be0d8674d980718615e5f2e201b50b38eb8f5cf",
+   "push": [
+    "To git@github.com:smilte-example/co2-2024.git",
+    "   2bf681e..3be0d86  main -> main"
+   ],
+   "tomas_after": [
+    "# CO2 at Mauna Loa, Hawaii, 2024",
+    "",
+    "The twelve monthly means of 2024 and a script that averages them.",
+    "",
+    "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+    "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+    "",
+    "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+    "",
+    "## Result",
+    "",
+    "Mean of 2024: 424.60 ppm (12 months)."
+   ],
+   "pull": [
+    "Auto-merging README.md",
+    "Merge made by the 'ort' strategy.",
+    " README.md | 2 +-",
+    " 1 file changed, 1 insertion(+), 1 deletion(-)"
+   ],
+   "status": "",
+   "conflict": false,
+   "after": [
+    "# CO2 at Mauna Loa, Hawaii, 2024",
+    "",
+    "The twelve monthly means of CO2 in 2024, in ppm, and a script that averages them.",
+    "",
+    "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+    "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+    "",
+    "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+    "",
+    "## Result",
+    "",
+    "Mean of 2024: 424.60 ppm (12 months)."
+   ],
+   "merge_parents": [
+    "2e9914a",
+    "3be0d86"
+   ]
+  },
+  {
+   "id": "line-3",
+   "how": "edit",
+   "line": 3,
+   "text": "Monthly mean CO2 at Mauna Loa, Hawaii, for the twelve months of 2024.",
+   "message": "Say where Mauna Loa is in the README",
+   "commit": "983a52e",
+   "commit_full": "983a52ecd6c7c7e7661f32342bb7228138aa5bcb",
+   "push": [
+    "To git@github.com:smilte-example/co2-2024.git",
+    "   2bf681e..983a52e  main -> main"
+   ],
+   "tomas_after": [
+    "# CO2 at Mauna Loa, 2024",
+    "",
+    "Monthly mean CO2 at Mauna Loa, Hawaii, for the twelve months of 2024.",
+    "",
+    "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+    "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+    "",
+    "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+    "",
+    "## Result",
+    "",
+    "Mean of 2024: 424.60 ppm (12 months)."
+   ],
+   "pull": [
+    "Auto-merging README.md",
+    "CONFLICT (content): Merge conflict in README.md",
+    "Automatic merge failed; fix conflicts and then commit the result."
+   ],
+   "status": "UU README.md",
+   "conflict": true,
+   "after": [
+    "# CO2 at Mauna Loa, 2024",
+    "",
+    "<<<<<<< HEAD",
+    "The twelve monthly means of CO2 in 2024, in ppm, and a script that averages them.",
+    "=======",
+    "Monthly mean CO2 at Mauna Loa, Hawaii, for the twelve months of 2024.",
+    ">>>>>>> 983a52ecd6c7c7e7661f32342bb7228138aa5bcb",
+    "",
+    "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+    "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+    "",
+    "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+    "",
+    "## Result",
+    "",
+    "Mean of 2024: 424.60 ppm (12 months)."
+   ]
+  },
+  {
+   "id": "new-line-4",
+   "how": "insert",
+   "line": 4,
+   "text": "The table has one row per month.",
+   "message": "Say that the table has a row per month",
+   "commit": "8f65ba2",
+   "commit_full": "8f65ba22813bbe7a4fd50709bd6852980d5fc5a7",
+   "push": [
+    "To git@github.com:smilte-example/co2-2024.git",
+    "   2bf681e..8f65ba2  main -> main"
+   ],
+   "tomas_after": [
+    "# CO2 at Mauna Loa, 2024",
+    "",
+    "The twelve monthly means of 2024 and a script that averages them.",
+    "The table has one row per month.",
+    "",
+    "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+    "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+    "",
+    "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+    "",
+    "## Result",
+    "",
+    "Mean of 2024: 424.60 ppm (12 months)."
+   ],
+   "pull": [
+    "Auto-merging README.md",
+    "CONFLICT (content): Merge conflict in README.md",
+    "Automatic merge failed; fix conflicts and then commit the result."
+   ],
+   "status": "UU README.md",
+   "conflict": true,
+   "after": [
+    "# CO2 at Mauna Loa, 2024",
+    "",
+    "<<<<<<< HEAD",
+    "The twelve monthly means of CO2 in 2024, in ppm, and a script that averages them.",
+    "=======",
+    "The twelve monthly means of 2024 and a script that averages them.",
+    "The table has one row per month.",
+    ">>>>>>> 8f65ba22813bbe7a4fd50709bd6852980d5fc5a7",
+    "",
+    "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+    "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+    "",
+    "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+    "",
+    "## Result",
+    "",
+    "Mean of 2024: 424.60 ppm (12 months)."
+   ]
+  },
+  {
+   "id": "line-12",
+   "how": "edit",
+   "line": 12,
+   "text": "Mean of 2024: 424.83 ppm (12 months).",
+   "message": "Give the mean with June corrected",
+   "commit": "e238cb4",
+   "commit_full": "e238cb48bc4d89384d6c1a3e54558dfa7b223fde",
+   "push": [
+    "To git@github.com:smilte-example/co2-2024.git",
+    "   2bf681e..e238cb4  main -> main"
+   ],
+   "tomas_after": [
+    "# CO2 at Mauna Loa, 2024",
+    "",
+    "The twelve monthly means of 2024 and a script that averages them.",
+    "",
+    "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+    "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+    "",
+    "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+    "",
+    "## Result",
+    "",
+    "Mean of 2024: 424.83 ppm (12 months)."
+   ],
+   "pull": [
+    "Auto-merging README.md",
+    "Merge made by the 'ort' strategy.",
+    " README.md | 2 +-",
+    " 1 file changed, 1 insertion(+), 1 deletion(-)"
+   ],
+   "status": "",
+   "conflict": false,
+   "after": [
+    "# CO2 at Mauna Loa, 2024",
+    "",
+    "The twelve monthly means of CO2 in 2024, in ppm, and a script that averages them.",
+    "",
+    "- `data/raw/co2_2024.csv`: month; mean CO2 in ppm, with a decimal comma",
+    "- `scripts/mean_co2.py`: prints the mean of the twelve months",
+    "",
+    "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+    "",
+    "## Result",
+    "",
+    "Mean of 2024: 424.83 ppm (12 months)."
+   ],
+   "merge_parents": [
+    "2e9914a",
+    "e238cb4"
+   ]
+  }
+ ]
+}

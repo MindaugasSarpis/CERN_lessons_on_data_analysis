@@ -591,20 +591,21 @@ Both files edited; `git add README.md`; `git commit`. What does `git status --sh
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # The Branch `main` Moves with Each **Commit**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p05_branch.svg">
+<div class="note-text">Each stroke joins a commit to its parent. <strong>branch</strong>: a name on the newest commit; it moves with each new commit.</div>
 
-<div class="note-text mt-sm">Each stroke joins a commit to its parent. <strong>branch</strong>: a name on the newest commit; it moves with each new commit.</div>
+<CommitGraph stage="alone" upto="2e63716" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
 **Say:** one repository, three moments: 10:00, 10:10, 10:20. `git commit` adds one commit whose parent is the commit `main` stood on, and moves `main` to it. The dots already there keep their ids.
-**Ask:** the parent of `2e63716`? `f89c96f`; and of `aad8806`? None.
-**If asked:** the same, played step by step with a revert: "The History as a Line of Commits", For the Curious.
-(~2 min)
+**Ask:** before each press, the parent of the next commit? `f89c96f`'s is `aad8806`, `2e63716`'s is `f89c96f`; and of `aad8806`? None.
+**Do:** "commit" twice: `f89c96f`, then `2e63716`; `main` moves to the new dot, and `git log --oneline` under the dots grows by one line.
+**If asked:** the same with a revert: "The History as a Line of Commits", For the Curious.
+(~2.5 min)
 -->
 
 ---
@@ -648,24 +649,20 @@ $ git log --reverse --format="%h %ad %an: %s" --date=short | head -1
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # A Remote Is a Second **Copy**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="note-text">A <strong>remote</strong>: the same repository on another computer, the same commits under the same ids. <code>origin</code>: the usual name of the first; <code>origin/main</code>: its <code>main</code>.</div>
 
-<img class="fig fig-fill" src="/figures/viz_p05_remote_empty.svg">
-
-<img class="fig fig-fill" src="/figures/viz_p05_remote_pushed.svg">
-
-</div>
-
-<div class="note-text mt-sm">A <strong>remote</strong>: the same repository on another computer, the same commits under the same ids. <code>origin</code>: the usual name of the first; <code>origin/main</code>: its <code>main</code>.</div>
+<GitPlaces stage="github" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** what is a second copy for? A lost laptop, a second computer, other people.
+**Ask:** what is a second copy for? A lost laptop, a second computer, other people. Before the press: what will GitHub hold after the push? The three commits, under the same ids.
+**Do:** "push": `aad8806`, `f89c96f`, `2e63716` appear in the GitHub column; `* [new branch]      main -> main`; "Your branch is up to date with 'origin/main'."
 **If asked:** `origin/main` is where this laptop last saw GitHub's `main`: a push or a pull brings it up to date.
-(~2 min)
+(~2.5 min)
 -->
 
 ---
@@ -695,7 +692,7 @@ $ git push -u origin main
 <!--
 **Live:** `git remote add`, `git push -u origin main` to an empty repository made before the lecture; reload its page: the commits, under the same ids.
 **Say:** push sends the commits GitHub lacks; a staged edit is not a commit and stays behind.
-**If asked:** `-u` remembers `origin main`, so that a later `git push` or `git pull` needs no more words. If the network is down, the recorded lines are on the slide, and the For the Curious slide "Where the Change Is After Each Step" plays the push.
+**If asked:** `-u` remembers `origin main`, so that a later `git push` or `git pull` needs no more words. If the network is down, the recorded lines are on the slide, and the slide before, "A Remote Is a Second Copy", plays the push.
 (~4 min)
 -->
 
@@ -1084,6 +1081,24 @@ class: demo
 
 ---
 hideInToc: true
+class: demo
+---
+
+# Which Edit by Tomas Gives a **Conflict**
+
+<div class="note-text">Smiltė changed line 3 of the README (<code>2e9914a</code>). Tomas edits one place and pushes first; Smiltė pulls.</div>
+
+<MergeOrConflict src="p5_merge_cases" class="fig-fill mt-sm" />
+
+<!--
+**Ask:** for each place, before "pull": does Git merge the two edits by itself, or stop?
+**Do:** "line 1", "pull": merged, 2 parents. "line 12" (the mean with June corrected, 424.83): merged. "new line 4", a line added under hers: a conflict, though her line is untouched. Last "line 3", the story's commit `983a52e`: the conflict of the next slide.
+**Say:** in these four pulls, edits with an unchanged line between them merged; edits on the same line or on neighbouring lines stopped, for a person to decide.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
 ---
 
 # A Merge **Conflict**
@@ -1135,33 +1150,20 @@ $ git push
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # A Merge Has Two **Parents**
 
-<img class="fig mt-sm" src="/figures/viz_p05_merge.svg">
+<div class="note-text"><code>027d3e9</code> joins two lines of commits: hers and his both stay in the history.</div>
 
-<div class="note-text mt-sm"><code>027d3e9</code> joins two lines of commits: hers and his both stay in the history.</div>
-
-<div v-click class="card card-primary pad-compact mt-sm">
-
-```text
-$ git log --oneline --graph -4
-*   027d3e9 (HEAD -> main, …) Merge branch 'main' of …
-|\
-| * 983a52e Say where Mauna Loa is in the README
-* | 2e9914a Give the unit in the first paragraph
-|/
-* 2bf681e Correct June to 429,61
-```
-
-</div>
+<CommitGraph stage="together" scene="shared" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
+**Ask:** before "merge": how many parents will the merge commit have?
+**Do:** "commit" (Tomas, `983a52e`, 11:40), "commit" (Smiltė, `2e9914a`, 11:45): two dots from `2bf681e`; "merge": `027d3e9`, "2 parents". Under it Git draws the same commits with characters, newest on top: `*` is a commit, the strokes are the lines to the parents.
 **Say:** every commit so far had one parent, the first none. Tomas's and Smiltė's commits have the same parent, `2bf681e`. The merge is a commit made on both: its parents are `2e9914a`, hers, first, and `983a52e`, his. `main` stands on it, and from it every older commit is reached.
-**Do:** click: Git draws the same four commits with characters, newest on top; `*` is a commit, the strokes are the lines to the parents.
-**If asked:** the first line also names `origin/main`, cut here; the four commits can be played step by step in "Two Pushes and a Merge on the Commit Graph", For the Curious.
-(~1.5 min)
+(~2 min)
 -->
 
 ---
@@ -1315,7 +1317,7 @@ Author: Robert Hatcher <…>
 
 </div>
 
-<div class="note-text mt-sm">A <strong>squash merge</strong> writes a branch's commits as one. Its author wrote the change; the person who merged it had read it.</div>
+<div class="note-text mt-sm">A <strong>squash merge</strong> writes a branch's commits as one. The author wrote the change; the reviewer read it and merged it.</div>
 
 <!--
 **Say:** the squash merge writes the changes of the branch's seven commits as one new commit on `master`, with one parent, the commit `master` ended on, and the author's name; the seven stay readable on the request's page. The commit read at the start came through this page: written 11 to 14 December, in `master` on the 15th.
@@ -1732,32 +1734,6 @@ class: demo
 
 ---
 hideInToc: true
-class: demo
----
-
-# Two Pushes and a Merge on the Commit **Graph**
-
-<CommitGraph stage="together" scene="shared" src="p5_practice_repo" class="fig-fill mt-sm" />
-
-<!--
-**Do:** "commit" (Tomas, `983a52e`, 11:40), "commit" (Smiltė, `2e9914a`, 11:45): two dots from `2bf681e`; "merge": `027d3e9`, "2 parents". Under it the first six lines of `git log --oneline --graph`.
--->
-
----
-hideInToc: true
-class: demo
----
-
-# Where the Change Is After Each **Step**
-
-<GitPlaces stage="github" src="p5_practice_repo" class="fig-fill mt-sm" />
-
-<!--
-**Do:** "push": the three commits appear in the GitHub column, `* [new branch]      main -> main`, "Your branch is up to date with 'origin/main'.", seen by "everyone with the address". The recall slide for a block that starts with working together.
--->
-
----
-hideInToc: true
 ---
 
 # What `git status --short` Says in Each **State**
@@ -1912,7 +1888,7 @@ $ printf 'blob 194\0' | cat - data/raw/co2_2024.csv | sha1sum
 
 </div>
 
-<div class="note-text mt-sm">Git hashes “blob”, the size, a zero byte, then the bytes. Same bytes, same id, on every laptop.</div>
+<div class="note-text mt-sm">Git hashes “blob”, the size, a zero byte, then the bytes. Equal bytes give an equal id on any laptop.</div>
 
 ---
 hideInToc: true
@@ -2005,7 +1981,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Same Bytes on Every Laptop: **.gitattributes**
+# Line Ends Fixed to LF: **.gitattributes**
 
 <div class="grid-2 gap-md mt-md">
 
