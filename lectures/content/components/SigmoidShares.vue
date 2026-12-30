@@ -36,7 +36,9 @@
   (the share counted against the ŷ read out); where ŷ = 0.5
   (x₁ = −b ÷ w₁) a dashed mark down to the axis, when it lies in the frame;
   the row as a ring on the curve (or on the step) with a dashed drop line
-  and its label on the side the curve leaves free.
+  and its label at the first of eight places around the ring that meets
+  neither the curve, nor a share's bar, nor the picked bin's line (the
+  number alone where "row 100000" fits nowhere).
   When the file loads, each bin's share is compared with signal ÷ rows and
   its yhat_cut_mid with the sigmoid of the preset "cut" made here (an error
   in the console on a difference over 0.000001: the file holds eight
@@ -167,12 +169,50 @@ const ring = computed(() => {
   const r = chosen.value
   if (!r || !inX(r.x1)) return null
   const A = ax.value
+  const x = A.x(r.x1)
   const y = A.y(r.yhat)
-  // the label beside the ring, on the side the curve leaves free: above it where the curve falls or is flat
-  let up = isStep.value || state.w1 <= 0
-  if (up && y - 26 < A.box.t) up = false
-  if (!up && y + 24 > A.box.b) up = true
-  return { x: A.x(r.x1), y, ty: up ? y - 11 : y + 21 }
+  // the label beside the ring: the first of eight places (right or left of the ring, above or below it,
+  // near or farther) whose box (an estimate: 72 × 15, the label's size at the figure's tick font) meets
+  // neither the curve, nor a share's bar, nor the picked bin's line to the curve, and stays in the frame
+  const H = 15
+  const M = marks.value
+  const segs = M.dots.map((m) => [m.x0, m.x1, m.y]).concat(M.on ? [[M.on.x0, M.on.x1, M.on.y]] : [])
+  const inFrame = (l, t, W) => l >= A.box.l + 2 && l + W <= A.box.r - 2 && t >= A.box.t + 2 && t + H <= A.box.b - 2
+  const free = (l, t, W) => {
+    const rr = l + W
+    const bb = t + H
+    if (!inFrame(l, t, W)) return false
+    for (let k = 0; k <= 12; k++) {
+      const px = l + (k * W) / 12
+      const py = A.y(yhat(A.xInv(px)))
+      if (py >= t - 4 && py <= bb + 4) return false
+    }
+    if (isStep.value) {
+      const cx = A.x(cut.value)
+      if (cx >= l - 4 && cx <= rr + 4) return false
+    }
+    for (const [s0, s1, sy] of segs) if (s1 >= l - 3 && s0 <= rr + 3 && sy >= t - 5 && sy <= bb + 5) return false
+    if (M.on) {
+      const lo = Math.min(M.on.y, M.on.cy)
+      const hi = Math.max(M.on.y, M.on.cy)
+      if (M.on.x >= l - 10 && M.on.x <= rr + 10 && hi >= t - 3 && lo <= bb + 3) return false
+    }
+    return true
+  }
+  const placesOf = (W) => {
+    const out = []
+    for (const dy of [12, 34, 58]) {
+      out.push({ anchor: 'start', l: x + 11, t: y - dy - H }, { anchor: 'end', l: x - 11 - W, t: y + dy - 4 },
+        { anchor: 'end', l: x - 11 - W, t: y - dy - H }, { anchor: 'start', l: x + 11, t: y + dy - 4 })
+    }
+    return out.map((q) => ({ ...q, W }))
+  }
+  // "row 100000" (about 72 px at the figure's tick font) where it is free; else the number alone (about 46 px)
+  const full = placesOf(72).map((q) => ({ ...q, text: `row ${r.EventId}` }))
+  const short = placesOf(46).map((q) => ({ ...q, text: String(r.EventId) }))
+  const p = full.find((q) => free(q.l, q.t, q.W)) ?? short.find((q) => free(q.l, q.t, q.W))
+    ?? full.find((q) => inFrame(q.l, q.t, q.W)) ?? full[0]
+  return { x, y, tx: p.anchor === 'start' ? p.l : p.l + p.W, anchor: p.anchor, ty: p.t + H - 3, text: p.text }
 })
 
 function pick(p) {
@@ -267,7 +307,7 @@ const label = computed(() => {
         <g v-if="ax.ready && ready && ring" class="sgs-ring">
           <line v-if="ax.box.b - ring.y > 9" :x1="ring.x" :x2="ring.x" :y1="ring.y + 9" :y2="ax.box.b" />
           <circle :cx="ring.x" :cy="ring.y" r="8" />
-          <text class="dm-halo" :x="ring.x + 8" :y="ring.ty">row {{ chosen.EventId }}</text>
+          <text class="dm-halo" :x="ring.tx" :y="ring.ty" :text-anchor="ring.anchor">{{ ring.text }}</text>
         </g>
       </DemoPlot>
     </template>

@@ -84,12 +84,13 @@
   train2_loss_by_pass, train_gev_loss, train2_weights_per_gev_3000,
   playground_training_ends, _rescaled_pass1, _rescaled_pass100,
   _gev_pass100): w₁, w₂; b; mean loss; rows right; u of row 100000
-    rescaled (η = 0.5), pass 0 of 3000: 0, 0; 0.000; 0.6931; 164 333, 65.7%;
-      no line; u = 0.000
+    rescaled (η = 0.5), pass 0 of 3000: 0, 0; 0; 0.6931; 164 333, 65.7%;
+      no line; u = 0 (b and u print 0 as the weights do)
     pass 1: −0.002359, 0.002491; −0.059; 0.6628; 179 629, 71.9%; u = −0.099
     pass 100: −0.02558, 0.02016; −0.319; 0.5527; 178 946, 71.6%; u = −0.982
     pass 3000: −0.02566, 0.02014; −0.316; 0.5527; 178 924, 71.6%; u = −0.984
-      (the preset "trained" holds these weights rounded: 178 914, u = −0.988)
+      (the preset "trained" holds these weights rounded: 178 914, u = −0.988;
+      shown at the last pass: "rows right, unrounded" 178 924 and "as printed" 178 914)
     in GeV (η = 0.0001), pass 0 of 20 000: −0.03000, 0; 0.900; 0.5759;
       174 402, 69.8%; u = −0.650
     pass 1: −0.03015, −0.00001732; 0.900; 0.5757; 174 442, 69.8%; u = −0.658
@@ -447,21 +448,30 @@ const label = computed(() => (ready.value ? `${fmt(data.value.drawn.EventId.leng
 // of four significant digits ("−0.03015, −0.00001732"). The pass is printed at the slider (its three terms are not printed: rounded one by one to three
 // decimals they would not add up to the rounded score at most passes)
 const weight = (v) => (v === 0 ? '0' : fmt(v, { sig: 4 }))
+const weight3 = (v) => (v === 0 ? '0' : fmt(v, { digits: 3 }))   // b: three decimals, and 0 printed as the weights print it
 const trainReadout = computed(() => {
   const d = data.value
   const s = cur.value
   if (!s) return []
   const rows = [
     { label: '*w*_1, *w*_2', value: `${weight(s.w1)}, ${weight(s.w2)}` },
-    { label: '*b*', value: fmt(s.b, { digits: 3 }) },
+    { label: '*b*', value: weight3(s.b) },
     { label: 'mean loss', value: fmt(s.loss, { digits: 4 }) },
     { label: 'rows right', value: `${fmt(s.right)} · ${pct(s.right, d.rows)}`, tone: 'accent' },
   ]
-  if (!side.value.line) rows.push({ wide: s.w1 === 0 && s.w2 === 0 ? `no line: *u* = ${fmt(s.b, { digits: 3 })} on every row` : 'no line inside the frame', tone: 'dim' })
+  // the last state of a run that a preset prints rounded ("trained"): that preset's count beside it, so the two
+  // neighbouring numbers (178 924 unrounded, 178 914 as printed) are both on the slide
+  const last = run.value.states[run.value.states.length - 1]
+  const printed = s === last ? d.presets.find((p) => p.id === 'trained' && Math.abs(p.w1 - s.w1) < 5e-5 && Math.abs(p.w2 - s.w2) < 5e-5 && Math.abs(p.b - s.b) < 5e-4) : null
+  if (printed) {
+    rows[3].label = 'rows right, unrounded'
+    rows.splice(4, 0, { label: 'as printed', value: fmt(printed.right), tone: 'dim' })
+  }
+  if (!side.value.line) rows.push({ wide: s.w1 === 0 && s.w2 === 0 ? `no line: *u* = ${weight3(s.b)} on every row` : 'no line inside the frame', tone: 'dim' })
   const r = chosen.value
   if (r) {
     rows.push({ wide: `row ${r.id}, ${d.classes[r.label]}: ${three(r.x1)}, ${three(r.x2)}`, tone: 'dim' })
-    rows.push({ label: '*u*', value: three(r.u), tone: 'read' })
+    rows.push({ label: '*u*', value: weight3(r.u), tone: 'read' })
     rows.push({ wide: `${r.u > 0 ? '*u* > 0' : '*u* ≤ 0'}: the neuron says ${d.classes[r.says]}`, tone: 'dim' })
   }
   return rows
