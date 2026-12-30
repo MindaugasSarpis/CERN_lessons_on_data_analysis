@@ -2,6 +2,118 @@
 
 This directory contains the custom theme, styles, and configuration for the lecture slides.
 
+The decks of 2026 and of 2027 share this theme and its class names. The 2027
+look is described first; everything from "Directory Structure" down describes
+the 2026 decks and the parts both editions share.
+
+## The 2027 decks
+
+A deck of the 2027 edition has `courseWeek` in its generated headmatter, and
+`global-top.vue` then puts the class `course-2027` on `<html>`. Every rule of
+the 2027 look starts with that class, so a 2026 deck is drawn as before. The
+classes a slide uses (`card`, `grid-2`, `note-text`, `table-compact`, `fig`,
+`fig-fill`, …) are the same in both: a deck needs no edit to take the look.
+
+| File | What it holds |
+|---|---|
+| `styles/course-2027.css` | colours, slide padding, type, tables, cards, grids, figures, corner tags, quick check, machine check, data card, quiz |
+| `fit.ts` | the text size of each slide |
+| `axis.ts`, `../global-top.vue` | the lecture's axis at the foot of a slide |
+| `layouts/cover.vue`, `section.vue`, `quote.vue` | the 2027 branch of each layout |
+| `../components/demo/demo.css`, last section | the sliders, buttons and readouts of the demos |
+| `styles/fonts-2027-faces.css`, `fonts-2027-signs.css`, `styles/fonts/` | the two typefaces |
+
+### Sizes and the fit
+
+The slide is 980 × 552 px. The title is 34 px on every slide. The text under
+it is 18 px times a factor, `--fit`, that `fit.ts` sets for each slide: the
+largest value from 0.85 to 1.6, in steps of 0.05, at which nothing passes the
+slide's padding, no card or grid cell is smaller than what it holds, no step
+of a stepped formula leaves its column, and a column of text is at least
+9.5 em wide. Cards, tables, captions, code and formulas are sized in em of
+that text, so a slide keeps its proportions at every factor. The height that
+is still free is shared out by `--fit-lead`: 42 % between the title and the
+content, the rest below.
+
+| Slide | What the fit does |
+|---|---|
+| title with cards, a table, a formula or text | enlarges or reduces the text, 0.85 to 1.6 |
+| `class: fill`, `class: demo`, a runner, a Mermaid diagram | only reduces the text; the figure keeps its height. The text column beside the figure (a cell of a `fig-fill` grid) is fitted to its own cell, up to 1.4 |
+| quiz (`<MCQ>`) | 0.85 to 1.3; the question stays at the top |
+| cover, section, quote, video | not fitted |
+
+A code block whose longest line is wider than the block gets its own factor
+`--code-fit` (down to 0.62) before the slide's text is reduced. A box that is
+too wide even at 0.85 (a row of a file shown as it is) is left cut at the
+slide's edge and does not hold the slide at 0.85.
+
+The fit runs when a slide is put into the page, when a picture or a font
+arrives and when the content changes its size. `scripts/check-slides.mjs`
+measures the fitted slide. In the browser console,
+`__courseFit.why(12)` lists what stops slide 12 from being one step larger.
+There is no per-slide override. When a slide reads badly at its factor,
+change the slide: fewer rows, a shorter cell.
+
+### Typefaces
+
+Lecture Sans and Lecture Mono are IBM Plex Sans and IBM Plex Mono (SIL Open
+Font License 1.1, `styles/fonts/OFL-IBMPlex.txt`), cut to the characters the
+course uses and renamed, as the licence asks of a changed font.
+`styles/fonts/make-lecture-fonts.py` builds them from the packages
+`@ibm/plex-sans` 2.0.0 and `@ibm/plex-mono` 2.5.0 and writes
+`styles/fonts-2027-faces.css`. Plex has no superscript plus, minus or n; the
+script draws them from the plus, minus and n of the next heavier weight, at
+the size and height of Plex's own superscript zero. Greek and mathematical signs Plex lacks come from the two
+`signs-*.woff2` files (a cut of Noto Sans, `OFL-NotoSigns.txt`), declared
+under the same family name in `styles/fonts-2027-signs.css`. Figures and the
+plots of demos keep Figure Serif.
+
+### Colours
+
+| Token | Value | Used for | Contrast on the ground |
+|---|---|---|---|
+| `--bg` | `#0a0c10` | the slide | |
+| `--fg` | `#f6f8fa` | text | 18 : 1 |
+| `--fg-2` | `#d5dbe3` | captions, labels of demos | 14 : 1 |
+| `--dim` | `#9ca7b6` | table headings, axis labels | 8 : 1 |
+| `--accent` | `#7dd3fc` | the answer of a quick check, the chosen button, the axis, the section slide's ground | 11.7 : 1 |
+| `--hair`, `--hair-strong` | `#2b323e`, `#4c5666` | lines | |
+| `--surface`, `--surface-2` | `#141922`, `#1f2633` | cards and code; buttons and code chips | |
+
+On a card (`--surface`) the same texts have 16.5, 12.6, 7.2 and 10.6 : 1. The
+ink of a section slide on the accent has 11.7 : 1. Lines and surfaces are
+solid colours, since a projector in a lit room does not show white at 2 %
+opacity. The series colours `--c1` to `--c6`, `--warn` and
+`--ok` are those of `styles/tokens.css` and `figures/src/style.py`: the
+committed figures carry them.
+
+### The lecture's axis
+
+A thin axis at the foot of a content slide has one tick per slide and a
+longer one where a part begins (`layout: section`); the part being taught is
+drawn in the accent, up to the present slide. A section slide is the one
+light slide of a deck: the accent as its ground, the part's title, and the
+same axis with the names of the parts. The cover shows the 14 lectures on
+that axis.
+
+### presentation-style v0.1.3
+
+`presentation-style` (presentation_tools, tag `style-v0.1.3`) makes slide
+CSS, the figure look, matplotlib styles and a 3D palette from one tokens
+file. It was evaluated for these decks on 31 December 2026 and not adopted,
+for three reasons:
+
+1. Its `tokens.json` holds the values the course had before this look. A
+   changed colour there is a new major version of the package: a release and
+   a tag in another repository.
+2. Adopting it adds a dependency to `package.json` and `pnpm-lock.yaml`, and
+   its theme takes the cover from each deck's headmatter, where the course
+   takes it from `decks.json`.
+3. The figures' colours stay in `figures/src/style.py` either way.
+
+Taken from it: the two `signs-*.woff2` files and `color-scheme: dark`. The
+token names here are the package's, so a later move is a change of values.
+
 ## Directory Structure
 
 ```

@@ -1,7 +1,19 @@
-/* Colours, font, easing, backdrop and grain come from the tokens the decks
-   share (one design system: landing → deck must feel continuous). */
+/* Easing, the accent and the backdrop come from the tokens the decks share. */
 @import '../../lectures/content/theme/styles/tokens.css';
-:root { color-scheme: dark; }
+/* The faces and the colours of the 2027 decks (theme/styles/course-2027.css):
+   the list of lectures and a lecture's cover are set alike. */
+@import '../../lectures/content/theme/styles/fonts-2027-signs.css';
+@import '../../lectures/content/theme/styles/fonts-2027-faces.css';
+:root {
+  color-scheme: dark;
+  --bg: #0a0c10;
+  --fg: #f6f8fa;
+  --fg-2: #d5dbe3;
+  --dim: #9ca7b6;
+  --hair: #2b323e;
+  --hair-strong: #4c5666;
+  --font-sans: 'Lecture Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
 * { box-sizing: border-box; }
 html { background: var(--bg); color: var(--fg); scroll-behavior: smooth; }
 body {
@@ -14,7 +26,7 @@ body {
 }
 .static-bg body { background-attachment: fixed; }
 
-/* Layers: canvas 0 → content 1 → grain 10. */
+/* Layers: canvas 0 → content 1. */
 #field {
   position: fixed; inset: 0; width: 100%; height: 100%;
   z-index: 0; pointer-events: none;
@@ -22,10 +34,7 @@ body {
 }
 .field-on #field { opacity: 1; }
 .static-bg #field { display: none; }
-.grain {
-  position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0.05;
-  background-image: var(--grain);
-}
+.grain { display: none; }
 
 .wrap {
   position: relative; z-index: 1;
@@ -40,14 +49,12 @@ body {
   padding: clamp(2rem, 6vh, 5rem) 0 3rem;
   position: relative;
 }
-.kicker, .sub, .shlabel, .block-head, .tag, .foot {
-  text-transform: uppercase; letter-spacing: 0.12em;
-}
-.kicker { font-size: 0.78rem; color: var(--accent); margin: 0 0 1.6rem; font-weight: 500; }
+/* Labels are set in sentence case at a size a phone shows. */
+.kicker { font-size: 1rem; color: var(--accent); margin: 0 0 1.4rem; font-weight: 500; }
 .title {
-  margin: 0; font-weight: 700; text-transform: uppercase;
-  font-size: clamp(2.4rem, 7.5vw, 6.6rem);
-  line-height: 0.98; letter-spacing: -0.02em;
+  margin: 0; font-weight: 600;
+  font-size: clamp(2.4rem, 6.6vw, 5.8rem);
+  line-height: 1.02; letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .line-wrap { display: block; overflow: hidden; }
@@ -59,17 +66,17 @@ body {
 }
 @keyframes line-in { to { transform: translateY(0); } }
 .sub {
-  color: var(--dim); font-size: 0.82rem; letter-spacing: 0.1em;
-  max-width: 56ch; margin: 2rem 0 0; line-height: 1.9;
+  color: var(--fg-2); font-size: 1.05rem;
+  max-width: 56ch; margin: 1.6rem 0 0; line-height: 1.5;
 }
+.sub + .sub { margin-top: 0.5rem; }
 .scroll-hint {
   position: absolute; bottom: 2.2rem; left: 0;
   display: flex; align-items: center; gap: 0.8rem; color: var(--dim);
 }
 .corner {
   position: absolute; right: 0; color: var(--dim);
-  font-size: 0.65rem; font-weight: 500;
-  text-transform: uppercase; letter-spacing: 0.14em;
+  font-size: 0.9rem; font-weight: 500;
 }
 .corner-tr { top: 2.2rem; }
 .corner-br { bottom: 2.2rem; }
@@ -77,13 +84,13 @@ body {
 .js .shline { animation: sh 2.4s var(--ease) infinite; }
 @keyframes sh { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); transform-origin: top; }
   55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-.shlabel { font-size: 0.65rem; }
+.shlabel { font-size: 0.85rem; }
 
 /* ---------- blocks & rows ---------- */
 .block { margin: clamp(3.5rem, 9vh, 6.5rem) 0 0; }
 .block-head {
   display: flex; align-items: baseline; gap: 1.1rem; flex-wrap: wrap;
-  font-size: 0.78rem; font-weight: 500; color: var(--dim);
+  font-size: 1rem; font-weight: 500; color: var(--fg-2);
   margin: 0 0 0.4rem; padding-bottom: 0.9rem;
 }
 .block-key { color: var(--accent); }
@@ -92,7 +99,7 @@ body {
 .rows li > .row { flex: 1 1 auto; min-width: 0; }
 .rows li > .sem {
   flex: 0 0 auto; margin-left: clamp(0.6rem, 2vw, 1.4rem);
-  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: 0.85rem; font-weight: 500;
   color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent;
   transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
@@ -107,7 +114,7 @@ body {
 .num { font-variant-numeric: tabular-nums; color: var(--dim); font-size: 0.95rem; transition: color 0.35s var(--ease); }
 .rt {
   font-size: clamp(1.35rem, 2.6vw, 2.15rem); font-weight: 500; line-height: 1.15;
-  color: var(--fg); opacity: 0.86;
+  color: var(--fg); opacity: 1;
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), color 0.35s var(--ease);
 }
 .arrow {
@@ -122,8 +129,8 @@ a.row.opt .rt { opacity: 0.62; }
 .row.soon { cursor: default; }
 .row.soon .rt, .row.soon .num { opacity: 0.35; }
 .tag {
-  font-size: 0.6rem; font-weight: 700; color: var(--dim);
-  border: 1px solid var(--hair); border-radius: 999px; padding: 0.18rem 0.6rem;
+  font-size: 0.8rem; font-weight: 500; color: var(--dim);
+  border: 1px solid var(--hair-strong); border-radius: 4px; padding: 0.14rem 0.55rem;
   align-self: center; white-space: nowrap;
 }
 
@@ -143,8 +150,8 @@ a.row.opt .rt { opacity: 0.62; }
 
 /* ---------- footer ---------- */
 .foot { margin-top: 5rem; border-top: 1px solid var(--hair); padding-top: 1.4rem; }
-.foot p { color: var(--dim); font-size: 0.68rem; letter-spacing: 0.1em; line-height: 1.9; max-width: 72ch; }
-.foot a, .sub a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--hair); }
+.foot p { color: var(--fg-2); font-size: 0.95rem; line-height: 1.5; max-width: 72ch; }
+.foot a, .sub a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--hair-strong); }
 .foot a:hover, .foot a:focus-visible, .sub a:hover, .sub a:focus-visible { border-bottom-color: var(--accent); }
 
 /* ---------- reduced motion ---------- */
