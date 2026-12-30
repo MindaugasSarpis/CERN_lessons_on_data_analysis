@@ -1309,25 +1309,14 @@ class: demo
 
 # The Machine's **Script** in `analysis`: `ModuleNotFoundError`
 
-<TracebackSteps src="p4_tracebacks" case="2" class="fig-fill mt-sm" />
-
-<div v-click class="card card-primary pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**
-
-```text
-(analysis) $ conda install numpy pandas matplotlib
-```
-
-Three packages asked for, 115 installed (Linux). Our `rise.py` imports none of them.
-
-</div>
+<TracebackSteps src="p4_tracebacks" case="2" choose class="fig-fill mt-sm" />
 
 <!--
-**Do:** click the last line (what: `ModuleNotFoundError: No module named 'numpy'`), then the frame (where: `machine_rise.py`, line 2, the `import`).
+**Do:** click the last line (what: `ModuleNotFoundError: No module named 'numpy'`), then the frame (where: `machine_rise.py`, line 2, the `import`). The two buttons beside the traceback come on.
 **Ask:** what has to change, the script or the environment?
-**Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy.
-**Say:** on the click: the environment changes. The script imports NumPy, pandas and Matplotlib; NumPy comes first, so the traceback names it alone.
+**Do:** press the room's choice, then the other; the traceback dims and the panel under it shows the change and the run after it. "edit the script": rewritten with the standard library only, as `rise.py`; `python rise.py` prints `825 8.64 26.34`. "install into analysis": `conda install numpy pandas matplotlib`, 3 packages asked for, 115 installed (Linux); `python machine_rise.py co2_mm_mlo.csv` gets past its three imports and goes on to its fitted lines, 8.10 to 26.15 ppm per decade. The row "fixed by" says which of the two changed.
+**Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy. The script imports NumPy, pandas and Matplotlib; NumPy comes first, so the traceback names it alone.
+**Say:** both ways work. `rise.py` imports none of the three packages, so the environment stays as it was; the install changes the environment, and a changed environment has to be written down: the next slide.
 (~3.5 min)
 -->
 
