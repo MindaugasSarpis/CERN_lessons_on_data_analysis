@@ -313,7 +313,7 @@ measure the neuron afterwards.
 The demo of slide 27 runs both trainings, rescaled from all three numbers
 0 with η = 0.5 and in GeV from the cut with η = 0.0001, and shows at each
 recorded pass the line, the mean loss against the pass and the rows right.
-In GeV the mean loss is 0.5722 after 100 passes and 0.5701 after 20 000;
+In GeV the mean loss is 0.5721 after 100 passes and 0.5701 after 20 000;
 rescaled it is 0.5527 after 100. The rows right do not follow the loss:
 164 333 at the start (every row background), 179 629 after one pass,
 178 924 at the end (178 914 with the weights rounded as the slides print
