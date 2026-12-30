@@ -1272,7 +1272,7 @@ class: fill
 
 <div>
 
-## Misleading: days of 25 °C or more, added up since 2003
+## Misleading: added up since 2003
 
 <img class="fig fig-fill" src="/figures/viz_p07_running_total.svg">
 

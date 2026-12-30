@@ -828,7 +828,7 @@
   {
    "term": "spread",
    "meaning": "How far the values lie from their middle.",
-   "week": 7
+   "week": 6
   },
   {
    "term": "outlier",
@@ -1091,7 +1091,7 @@
   {
    "term": "contour",
    "meaning": "A line joining the points of a map where a quantity, such as a height, has the same value.",
-   "week": 9,
+   "week": 6,
    "source": "P10 brief, proposed"
   },
   {
