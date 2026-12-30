@@ -268,7 +268,7 @@
   },
   {
    "term": "latency",
-   "meaning": "The time from asking for a byte to having it: 1 ns from a cache, 100 ns from memory, 10 ms from a disk.",
+   "meaning": "The time from asking for a byte to having it: 3 ns from a cache, 100 ns from memory, 10 ms from a disk.",
    "week": 2
   },
   {
@@ -419,10 +419,12 @@
   {
    "term": "name",
    "meaning": "A word that refers to a value: total = 0 puts the name total on 0.",
-   "week": 4,
-   "other_names": [
-    "variable"
-   ]
+   "week": 4
+  },
+  {
+   "term": "variable",
+   "meaning": "What one column of a table records, such as a temperature, a date or a station.",
+   "week": 1
   },
   {
    "term": "type",
@@ -594,7 +596,7 @@
   },
   {
    "term": "conflict",
-   "meaning": "Two changes to the same line: Git shows both, and a person decides.",
+   "meaning": "Two changes to the same line or to neighbouring lines: Git shows both, and a person decides.",
    "week": 5
   },
   {
@@ -1540,7 +1542,7 @@
   {
    "term": "language model",
    "meaning": "Text in, a share for each possible next word out.",
-   "week": 14
+   "week": 1
   },
   {
    "term": "token",

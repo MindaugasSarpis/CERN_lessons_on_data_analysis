@@ -305,7 +305,7 @@ notes   = "L02, Data at the LHC (added 2026-09-29): CERN-VIDEO-2015-024-001, the
 [[videos]]
 name    = "Transistor_FinFET_Switch.mp4"
 profile = "web-h264"
-used_in = ["L09"]
+used_in = ["L09", "L02"]  # L09 of 2026, L02 of 2027
 notes   = "How one transistor switches, 2:18, narrated. Excerpt of Branch Education, 'How do Transistors Build into a CPU? How do Transistors Work?' (2025-06-21, 26:45), https://www.youtube.com/watch?v=_Pqfjer8-O4, cut 2:45.35-5:03.10 (from 'So, let's see how it works' to 'the circle on the gate indicates the inverted functionality'). Shows the gate, channel and dielectric of a FinFET; 1 V on the gate lets current through the N-type channel, 0 V stops it (water-tap analogy); the P-type does the opposite; the circuit symbols."
 
 [[videos]]
@@ -344,7 +344,7 @@ notes   = "Google's Willow quantum chip, 2:24, narrated by Julian Kelly (Directo
 [[videos]]
 name    = "Laptop_CPU_Teardown.mp4"
 profile = "web-h264"
-used_in = ["L09"]
+used_in = ["L09", "L02"]  # L09 of 2026, L02 of 2027
 notes   = "Inside a laptop down to the CPU die, 2:16, narrated. Excerpt of Branch Education, 'The Engineering that Runs the Digital World: How do CPUs Work?' (2025-11-15, 36:23), https://www.youtube.com/watch?v=16zrEPOsIcI, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), cut 3:27.15-5:42.90 (from 'Let's begin with a quick 3D animated teardown of this Macbook Pro' to '16 billion that make up the overall chip'). Shows the touchpad, battery, fan, SSD chips, DRAM and CPU on the board; the CPU package (cover, interposer, die); on the die 4 performance and 4 efficiency cores, graphics cores, cache; one core as an architecture diagram; 6 transistors wired into an AND gate, 650 of 16 billion."
 
 [[videos]]
@@ -404,5 +404,5 @@ notes   = "Gradient descent in one variable, 0:56, narrated by Grant Sanderson. 
 [[videos]]
 name    = "EUV_Machine_3D.mp4"
 profile = "web-h264"
-used_in = ["L09"]
+used_in = ["L09", "L02"]  # L09 of 2026, L02 of 2027
 notes   = "ASML's EUV lithography machine in 3D, 2:03, narrated. Excerpt of Branch Education, 'The $200M Machine that Prints Microchips: The EUV Photolithography System' (2025-08-30, 38:31; made with input from ASML, which sponsors a separate segment at 22:30-22:58, not in the excerpt), https://www.youtube.com/watch?v=B2482h_TNwg, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), cut 1:05.30-3:08.20 (from 'These are photolithography tools and they're the key to manufacturing microchips' to 'across the entire area of a 300 mm wafer'). Shows the machine from outside, then opened: a fab of lithography tools, the tools as nanoscale photocopiers of chip layers, the EUV system cut open, the photomask loaded, a 300 mm wafer placed on its carrier, EUV light carried by a chain of mirrors from the mask down to the wafer, the wafer stage stepping the design across the wafer at real-time speed (about 18 s for 100 copies). The tin-droplet light source is not in this part; the same video's 15:32-18:29 shows it (laser amplifiers, the tin droplets, the plasma, the collector mirror, the illuminator). Raw cut from the YouTube 1080p H.264 download (x264 CRF 16 + AAC 192k, 0.12 s fade in / 0.25 s fade out). Replaces EUV_Lithography_IBM.mp4 on slide 8 (lecturer, 8 Dec 2026: 'would like a better video showing in 3D the EUV machine')."

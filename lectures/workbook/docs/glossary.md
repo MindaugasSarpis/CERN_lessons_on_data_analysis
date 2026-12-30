@@ -87,7 +87,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | `conda activate` | Puts an environment's folder first on `PATH` and its name in the prompt. | Lecture 4 (2026), slide 49 |
 | condition | A test that is True or False; if runs its block only when it is True. | [Lecture 4, slide 23](lectures/lecture_4.md) |
 | conditional probability | The share among the rows where B is true: P(A \| B) = rows where A and B are true ÷ rows where B is true. | [Lecture 7, slide 40](lectures/lecture_7.md); also Lecture 8 (2026), slide 29 |
-| conflict | Two changes to the same line: Git shows both, and a person decides. | [Lecture 5, slide 37](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
+| conflict | Two changes to the same line or to neighbouring lines: Git shows both, and a person decides. | [Lecture 5, slide 37](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
 | confounder | A third column that goes with both columns compared. | [Lecture 7, slide 57](lectures/lecture_7.md) |
 | confusion matrix | The 2×2 table of a classifier: the true label in the rows, its decision in the columns. | [Lecture 14, slide 9](lectures/lecture_14.md) |
 | context | The words or tokens a model reads before the next one; a model has a largest number of them. | [Lecture 14, slide 39](lectures/lecture_14.md) |
@@ -243,7 +243,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | --- | --- | --- |
 | label | The answer a row is known to have: signal or background. | [Lecture 14, slide 6](lectures/lecture_14.md) |
 | language model | Text in, a share for each possible next word out. | [Lecture 1, slide 47](lectures/lecture_1.md) |
-| latency | The time from asking for a byte to having it: 1 ns from a cache, 100 ns from memory, 10 ms from a disk. | [Lecture 2, slide 52](lectures/lecture_2.md) |
+| latency | The time from asking for a byte to having it: 3 ns from a cache, 100 ns from memory, 10 ms from a disk. | [Lecture 2, slide 52](lectures/lecture_2.md) |
 | leakage | An input that exists only because the label is known. | [Lecture 14, slide 30](lectures/lecture_14.md) |
 | least squares | Choosing the parameters with the smallest sum of squared misses, S. | [Lecture 9, slide 34](lectures/lecture_9.md); also Lecture 9 (2026), slide 42 |
 | legend | The list of each colour or shape with a sample of it. | [Lecture 6, slide 18](lectures/lecture_6.md) |
@@ -493,7 +493,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | --- | --- | --- |
 | validation | A check of a specification against the question: the rows, the definition and what the result is compared with suit this use. | [Lecture 1, slide 52](lectures/lecture_1.md) |
 | value | One piece of data in a program: `315.71`, `"Vilnius"`, `True`. | [Lecture 4, slide 12](lectures/lecture_4.md) |
-| variable | What one field of every row records, with its name and its unit. | [Lecture 1, slide 46](lectures/lecture_1.md); also Lecture 5 (2026), slide 7 |
+| variable | What one column of a table records, such as a temperature, a date or a station. | [Lecture 1, slide 46](lectures/lecture_1.md); also Lecture 5 (2026), slide 7 |
 | variance | The squared deviations added and divided by N − 1. | [Lecture 7, slide 21](lectures/lecture_7.md); also Lecture 8 (2026), slide 19 |
 | vector | A picture stored as shapes (`.svg`, `.pdf`), sharp at any size; a raster (`.png`) stores pixels. | Lecture 7 (2026), slide 88 |
 | verification | A check of a result against its specification: the steps were done as written. | [Lecture 1, slide 52](lectures/lecture_1.md) |
