@@ -1,0 +1,99 @@
+{
+ "about": "The demo SearchOrder: where `import` looks (the script's folder, the standard library, the environment's packages) and where the shell looks for `python` (PATH, in order); written by figures/src/data2027/p4_04_python_and_environments.py",
+ "shelves": [
+  {
+   "id": "script",
+   "name": "the script's folder",
+   "folder": "the folder of rise.py",
+   "names": [
+    "co2",
+    "rise",
+    "sdev_mean"
+   ],
+   "files": [
+    "co2.py",
+    "rise.py",
+    "sdev_mean.py"
+   ]
+  },
+  {
+   "id": "stdlib",
+   "name": "the standard library",
+   "folder": "…/lib/python3.14",
+   "names": [
+    "math",
+    "csv",
+    "os"
+   ],
+   "count": 297
+  },
+  {
+   "id": "packages",
+   "name": "the environment's packages",
+   "folder": "…/lib/python3.14/site-packages"
+  }
+ ],
+ "envs": {
+  "base": {
+   "label": "base",
+   "prefix": "…",
+   "packages": [
+    "conda",
+    "mamba",
+    "pip"
+   ],
+   "count": 114,
+   "numpy": false
+  },
+  "analysis": {
+   "label": "analysis",
+   "prefix": "…/envs/analysis",
+   "packages": [
+    "pip"
+   ],
+   "count": 23,
+   "numpy": false
+  },
+  "installed": {
+   "label": "analysis + install",
+   "prefix": "…/envs/analysis",
+   "packages": [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "pip"
+   ],
+   "count": 138,
+   "numpy": true,
+   "command": "conda install numpy pandas matplotlib"
+  }
+ },
+ "imports": [
+  "co2",
+  "math",
+  "numpy"
+ ],
+ "error": "ModuleNotFoundError: No module named 'numpy'",
+ "path": {
+  "base": {
+   "folders": [
+    "…/bin",
+    "…/condabin",
+    "/usr/local/bin"
+   ],
+   "python": "python is …/bin/python"
+  },
+  "analysis": {
+   "folders": [
+    "…/envs/analysis/bin",
+    "…/condabin",
+    "/usr/local/bin"
+   ],
+   "python": "python is …/envs/analysis/bin/python"
+  }
+ },
+ "condabin": [
+  "conda",
+  "mamba"
+ ]
+}

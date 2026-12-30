@@ -37,6 +37,7 @@ byte-identical files.
 
 from __future__ import annotations
 
+import ast
 import csv
 import hashlib
 import io
@@ -911,6 +912,161 @@ def traceback_numbers(res: dict) -> dict:
             "1": case1, "2": case2}
 
 
+def traceback_fixes(case2: dict):
+    """The two ways out of case 2 (after published_numbers: it reads the install's count)."""
+    # the two ways out of case 2 (TracebackSteps `fixes`, added 31 Dec 2026): change the script, or change
+    # the environment. Each names what is run next and what it gives, from numbers recorded above.
+    adds = NUMBERS["conda.machine_imports_adds"]["value"]
+    case2["fixes"] = [
+        {"id": "script", "label": "edit the script",
+         "change": "the script: rewritten with the standard library only, as rise.py",
+         "command": "(analysis) $ python rise.py",
+         "output": NUMBERS["run.rise_py"]["value"],
+         "says": "the script changed; the environment did not"},
+        {"id": "env", "label": "install into analysis",
+         "change": "the environment: (analysis) $ conda install numpy pandas matplotlib",
+         "installed": f"3 packages asked for, {adds} installed (Linux)",
+         "command": "(analysis) $ python machine_rise.py co2_mm_mlo.csv",
+         "output": "the three imports run; run 1 goes on to its fitted lines, 8.10 ppm per decade (1960s) "
+                   "to 26.15 (2020s)",
+         "says": "the environment changed: write it down"},
+    ]
+    put("run.traceback_case2_fixes", [f["id"] for f in case2["fixes"]], "choices",
+        "the two ways out of the ModuleNotFoundError: rise.py's output (run.rise_py); the install's count "
+        "(conda.machine_imports_adds); run 1's fitted slopes, 8.10 and 26.15 ppm per decade, from the lecture page's "
+        "record of run 1 (lectures/workbook/docs/lectures/lecture_4.md)", source="local run + recorded run")
+
+
+# ------------------------------------------------------------------ the demos SearchOrder and PlusTypes (31 Dec 2026)
+SEARCH_OUT = OUT_DIR / "p4_search.json"
+PLUS_OUT = OUT_DIR / "p4_plustypes.json"
+DEMO_TABLES: dict[str, dict] = {}
+
+
+def _cut_prefix(path: str, prefix: str) -> str:
+    return "…" + path[len(prefix):] if path.startswith(prefix) else path
+
+
+def demo_numbers():
+    """SearchOrder: where `import` and the shell look, in order, run for real in a temporary folder that holds
+    co2.py; PlusTypes: `+` on two fields of the file's first two months, as text or as float, and on the
+    whole number 1 and the header's word, each expression run in a child Python."""
+    prefix = stdout_of("import sys; print(sys.prefix)")
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        (d / "co2.py").write_text(CO2_PY)
+        (d / "where.py").write_text(
+            "import sys\nprint(repr(sys.path))\n"
+            "import co2, math, csv\n"
+            "print(co2.__file__)\nprint(math.__name__ in sys.builtin_module_names or math.__file__)\n"
+            "print(csv.__file__)\n"
+            "import numpy\nprint(numpy.__file__)\n")
+        out, err, rc = run_file("where.py", td)
+        if rc != 0:
+            raise SystemExit(f"where.py failed: {err}")
+        lines = out.rstrip("\n").split("\n")
+        path = [p for p in ast.literal_eval(lines[0]) if p]
+        found = {"co2": lines[1], "math": lines[2], "csv": lines[3], "numpy": lines[4]}
+        # the same imports with no site-packages (-S): the environment without NumPy
+        proc = subprocess.run([sys.executable, "-S", "where.py"], cwd=td, capture_output=True, text=True,
+                              env={"PYTHONHASHSEED": "0", "LC_ALL": "C.UTF-8"})
+        no_site = last_line(proc.stderr) if proc.returncode else "no error"
+        tdir = str(d.resolve())
+    cut = [("…/the folder of the script" if p in (tdir, td) else _cut_prefix(p, prefix)) for p in path]
+    assert cut[0].startswith("…/") and Path(found["co2"]).parent.name == Path(td).name
+    lib = next(p for p in cut if re.fullmatch(r"…/lib/python3\.\d+", p))
+    site = next(p for p in cut if p.endswith("site-packages"))
+    assert _cut_prefix(found["csv"], prefix).startswith(lib + "/")
+    assert _cut_prefix(found["numpy"], prefix).startswith(site + "/")
+    assert no_site == NUMBERS["py.module_not_found_numpy"]["value"], no_site
+    stdlib = stdout_of("import sys; print(len(sys.stdlib_module_names))")
+    stdlib_has = stdout_of("import sys; n = sys.stdlib_module_names; print('math' in n, 'csv' in n, 'numpy' in n)")
+    assert stdlib_has == "True True False", stdlib_has
+    put("search.sys_path", cut, "folders", "sys.path of a script run from a folder holding co2.py, in the canonical "
+        "env; the temporary folder cut to …/its name, sys.prefix to …", source="local run")
+    put("search.stdlib_names", int(stdlib), "module names", "len(sys.stdlib_module_names) of this Python; math and "
+        "csv among them, numpy not", source="local run")
+    put("search.no_site_numpy", no_site, "error", "the same script run with -S (no site-packages): co2, math and "
+        "csv are found, numpy is not", source="local run")
+    # Miniforge's base environment, from its installer's specs (construct.yaml of conda-forge/miniforge, version
+    # 26.11.1-0: python 3.14.*, conda, mamba 2.10.0, conda-libmamba-solver 26.12.0, pip, certifi,
+    # ca-certificates), as a dry run on 31 December 2026 (micromamba 2.3.3, linux-64, conda-forge only)
+    put("conda.miniforge_base", "114 packages: python 3.14.11, conda, mamba and pip among them; no numpy", "text",
+        "micromamba create --dry-run -c conda-forge --override-channels python=3.14 conda=26.11 mamba=2.10.0 "
+        "conda-libmamba-solver pip (linux-64), the specs of Miniforge3 26.11.1-0",
+        source="https://raw.githubusercontent.com/conda-forge/miniforge/main/Miniforge3/construct.yaml + local run",
+        status="computed")
+    envs = {
+        "base": {"label": "base", "prefix": "…", "packages": ["conda", "mamba", "pip"], "count": 114,
+                 "numpy": False},
+        "analysis": {"label": "analysis", "prefix": "…/envs/analysis", "packages": ["pip"], "count": 23,
+                     "numpy": False},
+        "installed": {"label": "analysis + install", "prefix": "…/envs/analysis",
+                      "packages": ["numpy", "pandas", "matplotlib", "pip"],
+                      "count": 23 + NUMBERS["conda.machine_imports_adds"]["value"], "numpy": True,
+                      "command": "conda install numpy pandas matplotlib"},
+    }
+    assert "23 packages" in NUMBERS["conda.python_only_env"]["value"]
+    assert "138 after" in NUMBERS["conda.machine_imports_adds"]["how"]
+    ver = ".".join(NUMBERS["python.version"]["value"].split(".")[:2])
+    DEMO_TABLES["search"] = {
+        "about": "The demo SearchOrder: where `import` looks (the script's folder, the standard library, the "
+                 "environment's packages) and where the shell looks for `python` (PATH, in order); written by "
+                 "figures/src/data2027/p4_04_python_and_environments.py",
+        "shelves": [
+            {"id": "script", "name": "the script's folder", "folder": "the folder of rise.py",
+             "names": ["co2", "rise", "sdev_mean"], "files": ["co2.py", "rise.py", "sdev_mean.py"]},
+            {"id": "stdlib", "name": "the standard library", "folder": f"…/lib/python{ver}",
+             "names": ["math", "csv", "os"], "count": int(stdlib)},
+            {"id": "packages", "name": "the environment's packages", "folder": f"…/lib/python{ver}/site-packages"},
+        ],
+        "envs": envs,
+        "imports": ["co2", "math", "numpy"],
+        "error": NUMBERS["py.module_not_found_numpy"]["value"],
+        "path": {
+            "base": {"folders": NUMBERS["conda.path_base"]["value"], "python": NUMBERS["conda.type_python"]["value"][0]},
+            "analysis": {"folders": NUMBERS["conda.path_analysis"]["value"],
+                         "python": NUMBERS["conda.type_python"]["value"][1]},
+        },
+        "condabin": ["conda", "mamba"],
+    }
+    # PlusTypes: the `average` field of March and April 1958, the whole number 1 and the header's word
+    first, second = "315.71", "317.45"
+    header = NUMBERS.get("py.s15_step3", {}).get("value", "")
+    assert "'average'" in header
+    left = {"str": f'"{first}"', "float": f'float("{first}")'}
+    right = {"field": {"str": f'"{second}"', "float": f'float("{second}")'},
+             "one": {"int": "1"},
+             "header": {"str": '"average"', "float": 'float("average")'}}
+    results = {}
+    for lk, lx in left.items():
+        for rid, kinds in right.items():
+            for rk, rx in kinds.items():
+                expr = f"{lx} + {rx}"
+                o, e, rc = run_py(f"x = {expr}\nprint(repr(x))\nprint(type(x).__name__)")
+                if rc == 0:
+                    v, t = o.rstrip("\n").split("\n")
+                    results[f"{lk}|{rid}|{rk}"] = {"expr": expr, "value": v, "type": t}
+                else:
+                    results[f"{lk}|{rid}|{rk}"] = {"expr": expr, "error": last_line(e)}
+    assert results["str|field|str"]["value"] == "'315.71317.45'"
+    assert results["float|field|float"]["value"] == "633.16"
+    assert results["str|one|int"]["error"] == NUMBERS["py.s15_step1"]["value"]
+    assert results["float|one|int"]["value"] == "316.71"
+    put("plus.results", {k: v.get("value", v.get("error")) for k, v in results.items()}, "values or errors",
+        "`+` on the average of March 1958 (315.71) and of April 1958 (317.45), each as text or float, on 1 and on "
+        "the header's word; every expression run in a child Python", source="local run")
+    DEMO_TABLES["plus"] = {
+        "about": "The demo PlusTypes: `+` on two fields of NOAA's file as text or as numbers; every result run in "
+                 "Python; written by figures/src/data2027/p4_04_python_and_environments.py",
+        "left": {"text": first, "from": "average, March 1958"},
+        "right": [{"id": "field", "text": second, "from": "average, April 1958"},
+                  {"id": "one", "text": "1", "from": "a whole number", "int": True},
+                  {"id": "header", "text": "average", "from": "the header's fourth field"}],
+        "results": results,
+    }
+
+
 # ------------------------------------------------------------------ sea ice and CH4
 def seaice_numbers(path: Path):
     raw = path.read_bytes()
@@ -1274,6 +1430,8 @@ def main() -> int:
     seaice_numbers(paths["n_12_extent"])
     ch4_numbers(paths["ch4_mm_gl"])
     published_numbers()
+    traceback_fixes(tracebacks["2"])
+    demo_numbers()
     annotate()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     about = {"_about": {"deck": "04-python-and-environments", "checked_on": CHECKED_ON,
@@ -1285,12 +1443,14 @@ def main() -> int:
     JSON_OUT.write_text(json.dumps({**about, **NUMBERS}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     TABLE_OUT.write_text(json.dumps(table, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     TRACEBACKS_OUT.write_text(json.dumps(tracebacks, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    SEARCH_OUT.write_text(json.dumps(DEMO_TABLES["search"], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    PLUS_OUT.write_text(json.dumps(DEMO_TABLES["plus"], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     write_md()
     bad = [k for k, e in NUMBERS.items() if "brief" in e and not e["agrees"]]
     print(f"{len(NUMBERS)} numbers; {len(bad)} differ from the brief or are unverified:")
     for k in bad:
         print(f"  {k}: here {NUMBERS[k]['value']!r}, brief {NUMBERS[k]['brief']!r}")
-    for p in (JSON_OUT, TABLE_OUT, TRACEBACKS_OUT, MD_OUT):
+    for p in (JSON_OUT, TABLE_OUT, TRACEBACKS_OUT, SEARCH_OUT, PLUS_OUT, MD_OUT):
         print(f"{p.relative_to(ROOT_DIR)}: {p.stat().st_size} bytes")
     return 0
 

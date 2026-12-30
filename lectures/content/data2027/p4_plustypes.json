@@ -1,0 +1,71 @@
+{
+ "about": "The demo PlusTypes: `+` on two fields of NOAA's file as text or as numbers; every result run in Python; written by figures/src/data2027/p4_04_python_and_environments.py",
+ "left": {
+  "text": "315.71",
+  "from": "average, March 1958"
+ },
+ "right": [
+  {
+   "id": "field",
+   "text": "317.45",
+   "from": "average, April 1958"
+  },
+  {
+   "id": "one",
+   "text": "1",
+   "from": "a whole number",
+   "int": true
+  },
+  {
+   "id": "header",
+   "text": "average",
+   "from": "the header's fourth field"
+  }
+ ],
+ "results": {
+  "str|field|str": {
+   "expr": "\"315.71\" + \"317.45\"",
+   "value": "'315.71317.45'",
+   "type": "str"
+  },
+  "str|field|float": {
+   "expr": "\"315.71\" + float(\"317.45\")",
+   "error": "TypeError: can only concatenate str (not \"float\") to str"
+  },
+  "str|one|int": {
+   "expr": "\"315.71\" + 1",
+   "error": "TypeError: can only concatenate str (not \"int\") to str"
+  },
+  "str|header|str": {
+   "expr": "\"315.71\" + \"average\"",
+   "value": "'315.71average'",
+   "type": "str"
+  },
+  "str|header|float": {
+   "expr": "\"315.71\" + float(\"average\")",
+   "error": "ValueError: could not convert string to float: 'average'"
+  },
+  "float|field|str": {
+   "expr": "float(\"315.71\") + \"317.45\"",
+   "error": "TypeError: unsupported operand type(s) for +: 'float' and 'str'"
+  },
+  "float|field|float": {
+   "expr": "float(\"315.71\") + float(\"317.45\")",
+   "value": "633.16",
+   "type": "float"
+  },
+  "float|one|int": {
+   "expr": "float(\"315.71\") + 1",
+   "value": "316.71",
+   "type": "float"
+  },
+  "float|header|str": {
+   "expr": "float(\"315.71\") + \"average\"",
+   "error": "TypeError: unsupported operand type(s) for +: 'float' and 'str'"
+  },
+  "float|header|float": {
+   "expr": "float(\"315.71\") + float(\"average\")",
+   "error": "ValueError: could not convert string to float: 'average'"
+  }
+ }
+}
