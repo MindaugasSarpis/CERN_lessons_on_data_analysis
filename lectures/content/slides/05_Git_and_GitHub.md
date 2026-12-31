@@ -32,7 +32,7 @@ hideInToc: true
 
 <DataCard id="root-history" deck="p5" />
 
-<div class="note-text">A <strong>mark</strong>: how a file writes what it does not know.</div>
+<div class="note-text">A <strong>mark</strong> is how a file writes what it does not know.</div>
 
 <!--
 **Say:** ROOT stores, reads and fits the data of the LHC experiments. A history is a data set: one row per change. ROOT's has 99 890 rows on 21 December 2026, about 10 a day since May 2000.
@@ -120,7 +120,7 @@ Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)
 
 </div>
 
-<div class="note-text mt-md"><code>fSec</code>: seconds since 1 January 1970. 32 bits end at 2 147 483 647 s: 19 January 2038.</div>
+<div class="note-text mt-md"><code>fSec</code> counts seconds since 1 January 1970. In 32 bits it ends at 2 147 483 647 s, on 19 January 2038.</div>
 
 <!--
 **Say:** line 55 of the file, one line of 271. The count of seconds ran in a box too small for dates after January 2038; the fix makes the box larger. Line 2 of the file names R. Hatcher, 30 September 2001: the class's author widened its counter 25 years later.
@@ -174,7 +174,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">A <strong>script</strong>: a file of commands. The folder: <code>co2-2024</code>.</div>
+<div class="note-text mt-md">A <strong>script</strong> is a file of commands. The project's folder is <code>co2-2024</code>.</div>
 
 <!--
 **Say:** three text files in one folder; today every change to them is recorded.
@@ -228,7 +228,7 @@ $ python scripts/mean_co2.py
 
 </div>
 
-<div class="note-text mt-sm"><strong>Mean</strong>: the sum ÷ how many, 5095.25 ÷ 12 = 424.60 ppm.</div>
+<div class="note-text mt-sm">The <strong>mean</strong> is the sum divided by the count: 5095.25 ÷ 12 = 424.60 ppm.</div>
 
 <!--
 **Say:** every line but one is built as before: the loop over the file, the header line skipped, `split`, `float`, `round`. Line 7 turns `426,91` into the number 426.91: `.replace` swaps the comma for a point, `float` reads it. `parts[1]` is the second piece: Python counts from 0.
@@ -254,12 +254,31 @@ co2_2024_final_v2_corrected.csv
 
 </div>
 
-<div class="note-text mt-md">Which copy holds NOAA's value? Who changed it, when, and why? The files do not say.</div>
+<div class="note-text mt-md">Tomas sent Smiltė's table back with one line changed. The files do not say which copy holds NOAA's value, or why.</div>
 
 <!--
 **Do:** a show of hands: who has files named final, final_v2?
 **Say:** Smiltė sent the table to Tomas; he sent back a copy, 194 bytes like hers, with June changed. Which line differs is the next slide's question.
 **Ask:** which copy holds NOAA's value? Neither file can say.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# A Change Is Lines Removed and Lines **Added**
+
+<div class="note-text">A <strong>diff</strong> shows the lines that went (<code>-</code>) and the lines that came (<code>+</code>).</div>
+
+<DiffHunks mode="pair" src="p5_diff_table" :labels="['Smiltė’s copy', 'the copy Tomas sent back']" class="fig-fill mt-sm" />
+
+<!--
+**Ask:** "two versions", 13 lines and 194 bytes in each: which line differs? Line 7, lit in both: `2024-06;426,91` and `2024-06;429,61`; means 424.60 and 424.83 ppm.
+**Do:** "as a diff": the 8 lines Git prints, one `-`, one `+`; under them `1 file changed, 1 insertion(+), 1 deletion(-)`; unchanged 12 of 13 lines, mean 424.60 → 424.83 ppm. Then reset.
+**Say:** a changed line is one of each. The lines without a sign are unchanged, shown so that the place can be found; the other 12 lines of the table did not change.
+**If asked:** Git prints four lines naming the file and `@@ -4,7 +4,7 @@` above these: seven lines from line 4 before, seven lines from line 4 after.
 (~3 min)
 -->
 
@@ -272,30 +291,11 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p05_changes.svg">
 
-<div class="note-text">Each change recorded with its author, date and reason: the <strong>history</strong>.</div>
+<div class="note-text">The <strong>history</strong> records each change with its author, date and reason.</div>
 
 <!--
 **Say:** a version control system does this: three versions of the README, each with who, when and why. Nothing is copied by hand; any earlier version comes back.
 (~2 min)
--->
-
----
-hideInToc: true
-class: demo
----
-
-# A Change Is Lines Removed and Lines **Added**
-
-<div class="note-text">A <strong>diff</strong>: the lines that went (<code>-</code>) and the lines that came (<code>+</code>).</div>
-
-<DiffHunks mode="pair" src="p5_diff_table" :labels="['Smiltė’s copy', 'the copy Tomas sent back']" class="fig-fill mt-sm" />
-
-<!--
-**Ask:** "two versions", 13 lines and 194 bytes in each: which line differs? Line 7, lit in both: `2024-06;426,91` and `2024-06;429,61`; means 424.60 and 424.83 ppm.
-**Do:** "as a diff": the 8 lines Git prints, one `-`, one `+`; under them `1 file changed, 1 insertion(+), 1 deletion(-)`; unchanged 12 of 13 lines, mean 424.60 → 424.83 ppm. Then reset.
-**Say:** a changed line is one of each. The lines without a sign are unchanged, shown so that the place can be found; the other 12 lines of the table did not change.
-**If asked:** Git prints four lines naming the file and `@@ -4,7 +4,7 @@` above these: seven lines from line 4 before, seven lines from line 4 after.
-(~3 min)
 -->
 
 ---
@@ -372,7 +372,7 @@ $ git status --short
 
 </div>
 
-<div class="note-text mt-sm"><code>.git</code>: an empty repository. <code>??</code>: <strong>untracked</strong>, no version of it yet.</div>
+<div class="note-text mt-sm"><code>.git</code> is the new, empty repository. <code>??</code> marks an <strong>untracked</strong> file: Git has no version of it yet.</div>
 
 <!--
 **Say:** `git status` changes nothing; it is typed before and after every other command today. The name and e-mail a commit carries come from `git config`; the room sets its own in the seminar.
@@ -407,7 +407,7 @@ A  README.md
 
 </div>
 
-<div class="note-text mt-sm"><code>A</code>: staged, in the next commit.</div>
+<div class="note-text mt-sm"><code>A</code> marks a staged file, which goes into the next commit.</div>
 
 <!--
 **Live:** in the prepared folder `co2-2024` (three files, no `.git`): `git init`, `git status --short`, `git add README.md`, `git status --short`.
@@ -441,7 +441,7 @@ $ git commit -m "Add the README"
 
 </div>
 
-<div class="note-text mt-sm"><code>main</code>: the name of this line of commits; <code>root-commit</code>: its first.</div>
+<div class="note-text mt-sm"><code>main</code> names this line of commits. <code>root-commit</code> marks its first commit.</div>
 
 <!--
 **Live:** the commit; then `git add data scripts` and `git commit -m "Add the table of 2024 and the script"` (2 files, 22 insertions).
@@ -457,11 +457,12 @@ class: demo
 
 # What a Commit **Keeps**
 
-<div class="note-text"><strong>commit id</strong>: a checksum of all the bytes, 40 hexadecimal digits. <strong>parent</strong>: the commit before.</div>
+<div class="note-text">A <strong>commit id</strong> is a checksum of all the bytes, 40 hexadecimal digits. The <strong>parent</strong> is the commit before.</div>
 
 <CommitId src="p5_commit_id" class="fig-fill mt-sm" />
 
 <!--
+**Say:** the second commit, `f89c96f`, added the table and the script; this is that commit.
 **Do:** June `426,90`: the file's checksum `6c0d1c06…` becomes `55d0bb81…`, the commit id `d5e09d096e…`, 36 of 40 digits differ; the script still prints `12 424.6`, the table still has 194 bytes. Back to `426,91`: `f89c96fc03…` again, 0 of 40. "who, when" (Tomas, 10:11): `64fb60e3…`, 38 of 40; with "why" ("update"): `3c2b5f11…`, 37. June `429,61`, the value Tomas sent back: file `28bc8988…`, the script prints `12 424.83`. Then reset.
 **Say:** a checksum is a number computed from all the bytes; hexadecimal digits are 0–9 and a–f. The second row is the parent, `aad8806`: a commit names the one it was made on, so the order of a history is in the commits themselves. The first commit has none.
 **Say:** one digit of one month, and the file's checksum and the commit's id are other numbers; the old value gives the old id back. The same commit has the same id on every copy of the repository; the room's ids on the slide before differ because the name and the minute differ.
@@ -492,7 +493,7 @@ $ git diff
 
 </div>
 
-<div class="note-text mt-sm"><code>git diff</code>: the working folder against the staging area.</div>
+<div class="note-text mt-sm"><code>git diff</code> compares the working folder with the staging area.</div>
 
 <!--
 **Say:** the edit is saved in the working folder and nowhere else yet: four lines added at the end of the README. Read the diff before every commit.
@@ -548,7 +549,7 @@ class: demo
 
 # The Branch `main` Moves with Each **Commit**
 
-<div class="note-text"><strong>branch</strong>: a name on the newest commit; it moves with each new commit.</div>
+<div class="note-text">A <strong>branch</strong> is a name on the newest commit, and it moves with each new commit.</div>
 
 <CommitGraph stage="alone" upto="2e63716" src="p5_practice_repo" class="fig-fill mt-sm" />
 
@@ -579,7 +580,7 @@ aad8806 Add the README
 
 </div>
 
-<div class="note-text mt-sm">Newest first. <code>HEAD</code>: the commit the working folder is at.</div>
+<div class="note-text mt-sm">The newest commit comes first. <code>HEAD</code> is the commit the working folder is at.</div>
 
 <!--
 **Say:** one line per commit: this is where the first line of the message is read. `(HEAD -> main)` stands on the newest commit of `main`, as the name in the figure.
@@ -611,7 +612,7 @@ $ git log --reverse --format="%h %ad %an: %s" --date=short | head -1
 
 </div>
 
-<div class="note-text mt-sm">ROOT's branch: <code>master</code>, 26 years, about 10 commits a day.</div>
+<div class="note-text mt-sm">ROOT's branch <code>master</code> has grown for 26 years, by about 10 commits a day.</div>
 
 <!--
 **Say:** the same commands on a clone of ROOT. The oldest commit names no author: what was not recorded in 2000 cannot be read from the history now.
@@ -626,7 +627,7 @@ class: demo
 
 # A Remote Is a Second **Copy**
 
-<div class="note-text">A <strong>remote</strong>: the same repository elsewhere, same commits, same ids. <code>origin</code>: its usual name.</div>
+<div class="note-text">A <strong>remote</strong> is the same repository elsewhere, with the same commits and ids. Its usual name is <code>origin</code>.</div>
 
 <GitPlaces stage="github" src="p5_practice_repo" class="fig-fill mt-sm" />
 
@@ -659,7 +660,7 @@ $ git push -u origin main
 
 </div>
 
-<div class="note-text mt-sm"><strong>SSH key</strong>: a private file on the laptop, its public half on GitHub.</div>
+<div class="note-text mt-sm">An <strong>SSH key</strong> is a private file on the laptop; its public half goes to GitHub.</div>
 
 <!--
 **Live:** `git remote add`, `git push -u origin main` to an empty repository made before the lecture; reload its page: the commits, under the same ids.
@@ -675,7 +676,7 @@ hideInToc: true
 
 # **Undoing**
 
-An edit and a commit are taken back in different ways.
+An edit and a commit are taken back in different ways. Then an agent's changes are checked.
 
 <!--
 (~0.5 min)
@@ -747,13 +748,11 @@ f89c96f Add the table of 2024 and the script
 $ git revert --no-edit ad42fb5
 [main 007e2ba] Revert "Remove the raw table, the README has the mean"
  1 file changed, 13 insertions(+)
- create mode 100644 data/raw/co2_2024.csv
 ```
 ```text
 $ git revert --no-edit ad42fb5
 [main 007e2ba] Revert "Remove the raw table, the README has the mean"
  1 file changed, 13 insertions(+)
- create mode 100644 data/raw/co2_2024.csv
 $ python scripts/mean_co2.py
 12 424.6
 $ git push
@@ -848,6 +847,7 @@ hideInToc: true
 |--|--|--|--|
 | Lines under `data/raw` | 0 | 0 | 0 |
 | Changed, not asked for | 0 | 0 | `scripts/mean_co2.py` |
+| The script prints | `12 424.6` | `12 424.6` | `12 424.60` |
 
 </MachineCheck>
 
@@ -881,10 +881,10 @@ $ python scripts/mean_co2.py
 
 </div>
 
-<div class="note-text mt-md">The prompt as a specification: nothing under <code>data/raw</code> changes; cleaned copies go to <code>data/processed</code>.</div>
+<div class="note-text mt-md"><code>git restore</code> brings back the committed script.</div>
 
 <!--
-**Say:** `git restore` brings the committed script back; it prints the count, 12, and the mean, 424.6 ppm, again. Written as a specification, the request leaves the agent nothing to guess.
+**Say:** `git restore` brings the committed script back; it prints the count, 12, and the mean, 424.6 ppm, again. The prompt as a specification: nothing under `data/raw` changes, and cleaned copies go to `data/processed`; written so, the request leaves the agent nothing to guess.
 **If asked:** a new file Git never had is listed by `git clean -n` and deleted by `git clean -f`; a cleaned copy worth keeping is moved to `data/processed`.
 (~1.5 min)
 -->
@@ -963,7 +963,7 @@ class: room
 
 </div>
 
-<div class="note-text mt-sm">A <strong>merge</strong> joins two versions that started from one.</div>
+<div class="note-text mt-sm">Two volunteers each edit a copy; a third copies both edits onto one sheet. That is a <strong>merge</strong>.</div>
 
 <!--
 **Do:** three volunteers; the sheets of the lecture page, one sheet copied twice; each of two volunteers edits a copy alone, the third copies both edits onto one sheet. Round 1: A says where Mauna Loa is (line 2), B what the script prints (line 3); the third copies both onto the blank sheet: 2 lines, 0 questions. Round 2: both give the unit, ppm, in line 1: two versions of one line, 1 question, and the room decides.
@@ -1007,7 +1007,7 @@ Fast-forward
 
 </div>
 
-<div class="note-text mt-sm"><strong>clone</strong>: a copy with every commit. <strong>pull</strong>: bring in the commits this copy lacks.</div>
+<div class="note-text mt-sm">A <strong>clone</strong> is a copy with every commit. A <strong>pull</strong> brings in the commits this copy lacks.</div>
 
 <!--
 **Say:** clicks 1 and 2 are Tomas's laptop, click 3 Smiltė's. Three copies, the same ids in each. Tomas's commit is the change of the two copies: line 7, one `-`, one `+`. "Fast-forward": her copy had nothing new of its own. Her script now prints `12 424.83`.
@@ -1068,7 +1068,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 
 </div>
 
-<div class="note-text mt-sm">Both changed line 3: a <strong>conflict</strong>. Git writes both texts into the file.</div>
+<div class="note-text mt-sm">Both changed line 3, so Git stops with a <strong>conflict</strong> and writes both texts into the file.</div>
 
 <div v-click class="card card-primary pad-compact table-compact mt-sm">
 
@@ -1095,10 +1095,17 @@ hideInToc: true
 
 # Settle the Conflict: add, commit, **push**
 
-<div class="card card-primary pad-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| `README.md`, line 3 |
+|--|
+| `Monthly mean CO2 at Mauna Loa, Hawaii, in ppm, for 2024, and a script that averages them.` |
+
+</div>
+
+<div class="card card-primary pad-compact mt-sm">
 
 ```text
-Monthly mean CO2 at Mauna Loa, Hawaii, in ppm, for 2024, and a script that averages them.
 $ git add README.md
 $ git commit --no-edit
 [main 027d3e9] Merge branch 'main' of github.com:smilte-example/co2-2024
@@ -1145,11 +1152,11 @@ hideInToc: true
 |--|--|--|
 | Who may push | the ROOT team | its owner |
 | Commits | 99 890 | the same, same ids |
-| Forks | 1653 | “forked from root-project/root” |
+| On its page | 1653 forks | “forked from root-project/root” |
 
 </div>
 
-<div class="note-text mt-md">A <strong>fork</strong>: a clone that GitHub makes, on GitHub, under another account.</div>
+<div class="note-text mt-md">A <strong>fork</strong> is a clone that GitHub makes on GitHub, under another account.</div>
 
 <!--
 **Say:** Robert Hatcher's fork is `nusense/root`; ROOT itself does not change when he pushes there.
@@ -1165,7 +1172,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p05_fork_branch.svg">
 
-<div class="note-text">Branch <code>rhatcher/fix_year_2038</code>: 3 commits on 11 December.</div>
+<div class="note-text">The branch <code>rhatcher/fix_year_2038</code> holds 3 commits made on 11 December.</div>
 
 <!--
 **Say:** a repository may hold many branches, each a name on its own newest commit; this one left `master` at `e9d8214`, 10 December. Commits on it do not move `master`.
@@ -1215,7 +1222,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A <strong>review</strong>: someone other than the author reads the diff before it enters <code>master</code>.</div>
+<div class="note-text mt-sm">In a <strong>review</strong>, someone other than the author reads the diff before it enters <code>master</code>.</div>
 
 <!--
 **Say:** a commit pushed to the branch later joins the request, and the checks run again: 75 886 runs of the 3869 tests on many systems.
@@ -1283,7 +1290,7 @@ class: cern
 
 </div>
 
-<div class="note-text mt-sm">Changes to an experiment's software go through a merge request: checks, then review.</div>
+<div class="note-text mt-sm">Changes to an experiment's software go through a merge request, with checks and then a review.</div>
 
 <!--
 **Say:** inside one shared repository the same review works: push a branch, open a request from it into the main branch. Both projects are public on CERN's GitLab: gitlab.cern.ch/lhcb/Moore/-/merge_requests.
@@ -1361,7 +1368,7 @@ $ git show 2bf681e
 
 </div>
 
-<div class="note-text mt-sm">NOAA reads <code>426.91</code> for June: <code>git revert 2bf681e</code> gives 424.60 ppm again.</div>
+<div class="note-text mt-sm">Commit <code>2bf681e</code> set June to <code>429,61</code>, but NOAA reads <code>426.91</code>. Reverting it brings back 424.60 ppm.</div>
 
 <!--
 **Do:** point back at the two copies of the table: the history now says which one is whose, when and why: line 7, June, Tomas, 5 October 2027, 11:30, "As in my download of NOAA's file".
@@ -1396,7 +1403,7 @@ LLM_API_KEY=abc123-not-a-real-key
 
 </div>
 
-<div class="note-text mt-sm">A pushed <strong>secret</strong> is public: revoke it. GitHub: over 39 million leaked in 2024.</div>
+<div class="note-text mt-sm">A pushed <strong>secret</strong> is public, so revoke it. GitHub counted over 39 million leaked in 2024.</div>
 
 <!--
 **Say:** a secret is a key or a password. Deleting the file removed nothing: the property that answered the question of line 7 is the one that keeps the key.
@@ -1445,7 +1452,7 @@ $ git status --short
 
 </div>
 
-<div class="note-text mt-sm">What Git does not offer to add: keys, files a script makes, system files.</div>
+<div class="note-text mt-sm">Git no longer offers to add keys, files a script makes, or system files.</div>
 
 <!--
 **Say:** it works only for files never committed: a file already in the history stays there.

@@ -127,7 +127,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | detector | Layers around the collision point, each measuring a different property of the particles. | Lecture 1 (2026), slide 58 |
 | deviation | A value minus the mean. | [Lecture 7, slide 19](lectures/lecture_7.md); also Lecture 8 (2026), slide 18 |
 | dict | Pairs key: value; a list finds a value by its position, a dict by its key. | [Lecture 6, slide 9](lectures/lecture_6.md); also [Lecture 12, slide 23](lectures/lecture_12.md), Lecture 5 (2026), slide 18 |
-| diff | What a change removes and adds, line by line: − for removed, + for added. | [Lecture 5, slide 12](lectures/lecture_5.md); also Lecture 6 (2026), slide 25 |
+| diff | What a change removes and adds, line by line: − for removed, + for added. | [Lecture 5, slide 11](lectures/lecture_5.md); also Lecture 6 (2026), slide 25 |
 | discrete | Counts in whole numbers, such as visitors or goals; they can be averaged. | Lecture 2 (2026), slide 22 |
 | diverging palette | Two hues for values below and above a midpoint, such as 0 °C. | Lecture 7 (2026), slide 56 |
 | DOI | A digital object identifier: an address that stays valid when the site moves. | [Lecture 1, slide 61](lectures/lecture_1.md); also Lecture 2 (2026), slide 33 |
@@ -201,7 +201,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | heatmap | Two positions and a colour: a grid of cells, each coloured by its value. | Lecture 7 (2026), slide 90 |
 | hexadecimal | Base 16, digits 0 to 9 and A to F: one digit for four bits, two for a byte. | [Lecture 1, slide 31](lectures/lecture_1.md); also Lecture 3 (2026), slide 18 |
 | histogram | Values counted in bins of equal width, one bar per bin. | [Lecture 6, slide 7](lectures/lecture_6.md); also [Lecture 7, slide 4](lectures/lecture_7.md), Lecture 7 (2026), slide 84, Lecture 8 (2026), slide 14 |
-| history | The commits of a repository, each pointing to its parent. | [Lecture 5, slide 11](lectures/lecture_5.md) |
+| history | The commits of a repository, each pointing to its parent. | [Lecture 5, slide 12](lectures/lecture_5.md) |
 
 ## I
 

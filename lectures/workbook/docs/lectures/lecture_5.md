@@ -31,8 +31,8 @@ agent's diff.
    data set; commit `cc20cb7` read line by line; the line of `TTimeStamp.h`
    that changed from 32 to 64 bits.
 2. **Keeping a history** (slides 6–26): the practice repository and its
-   three files; what its script prints; versions kept as copies; a file as a sequence of changes;
-   a diff (demo); a diff of ROOT; the four places of a change; `git init`,
+   three files; what its script prints; versions kept as copies; a diff (demo); a file as a
+   sequence of changes; a diff of ROOT; the four places of a change; `git init`,
    `git status`; `add` and `commit` (live); what a commit keeps, and its
    id recomputed for another June, name or message (demo); `git diff`;
    where the README is after each command (demo); the branch `main`, which
@@ -127,13 +127,13 @@ and where the data come from.
 
 Two copies of a table that differ in one number, `426,91` and `429,61` in
 June, have the same size and different means (424.60 and 424.83 ppm); the
-files themselves say nothing about who changed what, when or why. A
-version control system records every change with its author, date and
-reason; the record is the history. A diff shows a change as the lines
-that went (`-`) and the lines that came (`+`); a changed line is one of
-each, and the unchanged lines around them, marked by a space, show where
-the change is. `@@ -4,7 +4,7 @@` means seven lines from line 4, before and
-after. A diff works on lines: in ROOT's block a line whose spaces moved
+files themselves say nothing about who changed what, when or why. A diff
+shows a change as the lines that went (`-`) and the lines that came
+(`+`); a changed line is one of each, and the unchanged lines around
+them, marked by a space, show where the change is. `@@ -4,7 +4,7 @@`
+means seven lines from line 4, before and after. A version control
+system records every change with its author, date and reason; the record
+is the history. A diff works on lines: in ROOT's block a line whose spaces moved
 counts as one removed and one added (slide 13).
 
 A change passes through four places. The working folder is the files as
@@ -552,8 +552,8 @@ answers none of these questions.
     two GitLab counts; the data script
     `figures/src/data2027/p5_05_git_and_github.py` prints them all.
 
-    **Skip list, in this order (5 min):** slide 51 (1 min), 11 (2 min; its
-    caption is then said on slide 12), 13 (2 min). The machine check, the live slides and the CERN slide stay.
+    **Skip list, in this order (5 min):** slide 51 (1 min), 12 (2 min; its
+    caption is then said on slide 14), 13 (2 min). The machine check, the live slides and the CERN slide stay.
 
     **Two parts.** Alone is slides 1–34 (74.5 min) and stands by itself.
     Together (slides 35–57, 51.5 min) uses add, commit and push, parent and
