@@ -159,8 +159,10 @@ for (const d of decks) {
       const m = (el.textContent || '').trim().match(/^(\d+)\s*\/\s*(\d+)$/);
       if (m) return Number(m[2]);
     }
-    return 1;
+    const bm = document.body.innerText.match(/\b\d+\s*\/\s*(\d+)\b/);
+    return bm ? Number(bm[1]) : (window.__slidev__?.nav?.total ?? 1);
   });
+  if (total < 2) fail(`${d.slug}: could not read the number of slides, so only slide 1 was looked at`);
   const sample = [...new Set([1, ...Array.from({ length: SLIDES }, (_, i) => Math.max(1, Math.round(((i + 1) * total) / (SLIDES + 1))))])];
   const hashNav = await page.evaluate(() => location.hash.startsWith('#/'));
   let texts = 0;
