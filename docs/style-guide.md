@@ -158,9 +158,10 @@ through four things (design, section 3.1):
   and `fig-fill` on the grid; `fig-fill` only on the block that holds the
   figure.
 - **One type scale**: sizes follow the markdown level; no one-off
-  `font-size`. In a 2027 deck the theme sets each slide's text between 0.85
-  and 1.6 of 18 px (a quick check up to 1.8, a machine check up to 1.5);
-  code is 0.8 of the slide's text and never under 13 px. A slide that reads
+  `font-size`. In a 2027 deck the theme sets each slide's text between 0.9
+  and 1.6 of 18 px (a quick check up to 1.8, a machine check up to 1.5,
+  quiz answers and a slide with a terminal or file up to 1.25, a glossary
+  page at 1); code is 0.8 of the slide's text, from 13 to 18 px. A slide that reads
   small is changed in its layout or content (fewer rows, a shorter cell),
   never by a size.
 
