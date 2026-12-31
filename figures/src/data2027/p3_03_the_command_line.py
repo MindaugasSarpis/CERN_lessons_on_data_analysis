@@ -903,7 +903,7 @@ def main() -> int:
     # UTC: computed by a program, not by a stage
     utc_t = {"hour_of_day": sorted(hod_utc.items()), "day_hour": sorted(dh_utc.items(),
              key=lambda kv: dt.datetime.strptime(s(kv[0]), "%d/%b/%Y:%H")), "day": sorted(day_utc.items())}
-    pipe["utc"] = {"caption": "+4 h adds 4 hours to each time; the cut last line has no time and is dropped",
+    pipe["utc"] = {"caption": "+4 h adds 4 hours to each time; the broken last line has no time and is dropped",
                    **{k: {"rows": len(v), "tally": [[n, s(kk)] for kk, n in v],
                           "largest": [max(n for _, n in v), s(max(v, key=lambda kv: kv[1])[0])]} for k, v in utc_t.items()}}
 

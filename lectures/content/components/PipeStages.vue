@@ -197,7 +197,7 @@ const readout = computed(() => {
   const last = r.last_after_sort_n
   const out = [
     { label: 'requests in the file', value: fmt(f.requests) },
-    { label: 'and a cut last line', value: fmt(f.piece_bytes), unit: 'bytes' },
+    { label: 'and a broken last line', value: fmt(f.piece_bytes), unit: 'bytes' },
     { label: 'rows of the tally', value: fmt(r.rows), tone: 'accent' },
   ]
   const note = !sorted.value ? 'uniq -c counts runs of equal neighbours' : utc.value ? data.value.utc?.caption ?? '' : ''

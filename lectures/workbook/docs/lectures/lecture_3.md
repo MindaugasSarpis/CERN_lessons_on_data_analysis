@@ -72,7 +72,7 @@ words and numbers.
 
 | Notion | Slides | The number |
 |--|--|--|
-| a tally by key | 33–39 | 8 + 9 + 7 = 24 slips; 62 450 + … + 69 362 = 1 891 714 requests, and the cut last line: 1 891 715 lines read |
+| a tally by key | 33–39 | 8 + 9 + 7 = 24 slips; 62 450 + … + 69 362 = 1 891 714 requests, and the broken last line: 1 891 715 lines read |
 | a checksum as a sum of bytes | 22, 24, 26 | `200 6245`: 387; line 1: 5330 |
 | the remainder | 23–24 | 387 = 1 × 256 + 131; 5330 = 20 × 256 + 210 |
 | hours in a span | 39 | 27 × 24 + 14 = 662 |
@@ -162,7 +162,7 @@ file.
 ### One filter at a time (slides 16–31)
 
 `head -n 1` and `tail -n 2` show the two ends of the file. The last "line"
-is the cut last line `alyssa.p`: zsh marks the missing line end with an inverted
+is the broken last line `alyssa.p`: zsh marks the missing line end with an inverted
 `%`. Line 1 is 86 characters and the line end, 87 bytes; if every line were
 that long, 205 242 368 bytes would hold 2 359 108 lines. `wc -l` finds
 1 891 714, so the mean line is 108.5 bytes (the shortest request 62 bytes,
@@ -214,7 +214,7 @@ matches wherever its text stands: `grep -c 404` counts 16 045 lines, of
 which 10 845 have the status 404 (`grep -c '" 404 '`, the quote and the
 spaces around the status) and the rest hold `404` inside a size or a path.
 `grep -c -v GET` counts the lines without `GET`: 4069 (3952 `HEAD`, 111
-`POST`, 5 requests with no method, all status 400, and the cut last line). Ugrep,
+`POST`, 5 requests with no method, all status 400, and the broken last line). Ugrep,
 another `grep`, counts 4068 on the same file; the numbers on the slides are
 GNU `grep`'s, as in Git Bash.
 
@@ -227,21 +227,21 @@ is the part of a line that is counted by. The pipeline
 colons: the hour), `sort` puts equal keys next to each other, `uniq -c`
 counts each run of equal neighbouring lines. Without `sort` it counts runs:
 the log is in time order, so each hour of each day is its own run, 662 of
-them and the cut last line. `sort -n` orders lines by the number they start with;
+them and the broken last line. `sort -n` orders lines by the number they start with;
 a plain `sort` compares text, character by character, so as text `99981`
 comes after `999424`. Here a plain `sort` happens to give the same order,
 because `uniq -c` pads its counts to one width (GNU, Git Bash: 7
 characters).
 
-The tally by hour of the day has 25 rows, not 24: the cut last line has no space
+The tally by hour of the day has 25 rows, not 24: the broken last line has no space
 and no colon, and `cut` passes such a line on whole, so `alyssa.p` becomes
-a row of its own. `cut` also ends the cut last line with a line end of its own, so
-the pipe carries 1 891 715 lines: 1 891 714 requests and the cut last line. The 24
+a row of its own. `cut` also ends the broken last line with a line end of its own, so
+the pipe carries 1 891 715 lines: 1 891 714 requests and the broken last line. The 24
 counts add up to 1 891 714; every line read is in exactly one row. Over the
 month the busiest hour of the day is 14:00–15:00, with 122 479 requests in
 28 days. With characters 2 to 15 of the time field as the key
 (`13/Jul/1995:09`) the tally has 663 rows: the 662 hours from 1 July 00:00
-to 28 July 13:00 (27 × 24 + 14) and the cut last line, now `lyssa.p`. Its largest
+to 28 July 13:00 (27 × 24 + 14) and the broken last line, now `lyssa.p`. Its largest
 row equals `grep -c`: 14 926.
 
 `sort` puts lines in the order of a language, and the computer's setting
@@ -280,7 +280,7 @@ lines, as `grep -c '" 404 '` counts; `$NF == "-"` keeps 19 726. The
 share of requests with no size is 19 726 ÷ 1 891 714 = 0.0104,
 1.04%; on the twelve lines of `GrepLines`, 2 of 11 requests, 0.18. Kept and
 dropped add up: 19 726 + 1 871 988 = 1 891 714 (`$NF != "-"` prints
-1 871 989 lines, the cut last line among them).
+1 871 989 lines, the broken last line among them).
 
 The tally of their statuses says which requests these are:
 
@@ -346,7 +346,7 @@ has none. Every one-liner of the five was run again on the unpacked file
 with `LC_ALL=C`, and each prints what its answer says. The line on slide 43
 is run 4's: `awk '{print substr($4,2,14)}'` keeps characters 2 to 15 of
 field 4, as `cut -c2-15` does; its tally has 663 rows (662 hours and one
-empty key, from the cut last line) and its counts add up to 1 891 715. Three of the
+empty key, from the broken last line) and its counts add up to 1 891 715. Three of the
 five lines start with `zcat`, which on macOS may look for a file ending in
 `.Z`; `gzip -dc` reads a `.gz` on both systems.
 
@@ -357,7 +357,7 @@ One request per line. Field 4 between spaces is the time, [DD/Mon/YYYY:HH:MM:SS;
 ```
 
 Run 6 answered it with 14 926 for `13/Jul/1995:09`, 1 891 715 lines read
-and one key that is not a day and an hour (an empty key, from the cut last line),
+and one key that is not a day and an hour (an empty key, from the broken last line),
 and said why `wc -l` prints one line fewer. The specification asks for the
 checks, so the answer brings them.
 
@@ -576,7 +576,7 @@ streams are all that comes back.
 `TallyChart` on slide 59 draws the 662 hour rows of the tally by day and
 hour, one row at a time under the cursor, and the same file counted by day
 (28 days) and by hour of the day (24 hours); each tally has one row more,
-the cut last line, and its counts add up to 1 891 715. By day and hour:
+the broken last line, and its counts add up to 1 891 715. By day and hour:
 day and night; the weekends of 8–9, 15–16 and 22–23 July lowest, 35 267 to
 47 854 requests a day; 13 July, a Thursday, the busiest day (134 203), its
 09:00 hour 5.2 times the mean hour. The answer: 14 926 of 1 891 714
@@ -588,8 +588,10 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
 
     **Before the lecture:** the terminal in `nasa-log`, with `README.md`,
     `jul95.sha256` and `data/raw/jul95.log.gz` and `jul95.log` in place
-    (`results` empty). Run `bash rebuild.sh` once in the room to try the
-    network: slides 52 and 53 download 20.7 MB each. If the network fails,
+    (`results` empty). The prepared `rebuild.sh` (with `set -e` as its second
+    line) waits in the home folder, outside `nasa-log`, because slides 9 and
+    14 list the folder without it; slide 51 copies it in. Run it once in an
+    empty scratch folder in the room to try the network: slides 52 and 53 download 20.7 MB each. If the network fails,
     read both from their recorded output and run the script with the `curl`
     line commented out. Run the student's prompt on the room's own chat
     tools (the recorded runs used no chat
@@ -610,7 +612,7 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     **The machine check:** both prompts and all six answers are above, under
     slides 29 and 44; say so if a student asks for the specification.
 
-    **Skip list, in this order:** slide 53 (the second run and the two
+    **Skip list, in this order** (also as **Skip if late:** in the notes): slide 53 (the second run and the two
     checksums); slide 35 (type `export LC_ALL=C` and go on);
     the "UTC" button of
     slide 40 (read its caption only); the button `-v GET` of `GrepLines`
@@ -636,7 +638,7 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     with their messages (`shasum`'s warning line); the padding of `wc` and
     `uniq -c`; the line of `gzip -tv`; `xxd`'s offset column; whether a
     plain `sort` of the tally gives the same three lines; whether macOS
-    `cut` ends the cut last line with a line end (`cut … | wc -l` = 1 891 715);
+    `cut` ends the broken last line with a line end (`cut … | wc -l` = 1 891 715);
     what `grep`, `cut`, `sort` and `awk` do on the 8 lines with bytes
     above 127 without `LC_ALL=C`; how macOS `awk` prints 38 695 973 491;
     `shasum -a 256` in Git Bash (Git for Windows 2.56.1 ships
