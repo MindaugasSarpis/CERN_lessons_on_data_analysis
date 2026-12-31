@@ -12,7 +12,11 @@
              transistors }) and chips ({ name, year, transistors, adders or
              adders_million })
     mode     "switches" (two switches and a lamp) or "count" (the build)
-    syncId   a suffix for a second copy on one slide
+    syncId   a suffix for a second copy on one slide (or a second slide:
+             Lecture 2's count slide uses "count")
+    start    mode "count": the steps built at the opening and after
+             "reset" (default 0; Lecture 2 opens on 2, XOR and the half
+             adder, review 3, 31 Dec 2026)
 
   mode="switches". A 1 V source, the switches A and B, a lamp. "in a row"
   puts both on one wire (AND), "side by side" puts B on a second wire around
@@ -22,7 +26,7 @@
   truth table of the gate is in the readout, the present row marked. Opens in
   a row, both switches open, lamp dark.
 
-  mode="count". Opens with the three gates. "build" adds the next step of the
+  mode="count". Opens with the three gates and the first `start` steps. "build" adds the next step of the
   file as a row of squares, two squares high, the gates apart and a bracket
   with its count under each part; the step just built is in --c1. A step that
   does not fit on one line (the eight full adders) is set as lines of whole
@@ -59,6 +63,8 @@ const props = defineProps({
   src: { type: String, required: true },
   mode: { type: String, default: 'switches' },
   syncId: { type: String, default: '' },
+  // mode "count": the build steps already done when the slide opens (and after "reset")
+  start: { type: Number, default: 0 },
 })
 
 const data = useData(() => props.src)
@@ -66,7 +72,7 @@ const ready = computed(() => !!data.value)
 const isCount = computed(() => props.mode === 'count')
 
 // side: B on its own wire around A; a, b: 1 = closed; step: build steps done; chip: the chip shown (−1: none)
-const state = useDemoSync(`SwitchGates${props.syncId}`, { side: false, a: 0, b: 0, step: 0, chip: -1 })
+const state = useDemoSync(`SwitchGates${props.syncId}`, { side: false, a: 0, b: 0, step: props.start, chip: -1 })
 
 const box = usePlotBox()
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
