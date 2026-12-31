@@ -55,7 +55,7 @@ L 112.4 141.922807
    <g id="line2d_4">
     <path d="M 22.4 73.65614 
 L 22.4 86.231579 
-" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #8a8cfe; stroke-width: 0.96"/>
+" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #62b4e4; stroke-width: 0.96"/>
    </g>
    <g id="patch_3">
     <path d="M 142.4 86.231579 
@@ -83,7 +83,7 @@ L 232.4 141.922807
    <g id="line2d_8">
     <path d="M 142.4 73.65614 
 L 142.4 86.231579 
-" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #8a8cfe; stroke-width: 0.96"/>
+" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #62b4e4; stroke-width: 0.96"/>
    </g>
    <g id="patch_4">
     <path d="M 262.4 86.231579 
@@ -111,7 +111,7 @@ L 352.4 141.922807
    <g id="line2d_12">
     <path d="M 262.4 73.65614 
 L 262.4 86.231579 
-" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #8a8cfe; stroke-width: 0.96"/>
+" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #62b4e4; stroke-width: 0.96"/>
    </g>
    <g id="patch_5">
     <path d="M 382.4 86.231579 
@@ -139,7 +139,7 @@ L 472.4 141.922807
    <g id="line2d_16">
     <path d="M 382.4 73.65614 
 L 382.4 86.231579 
-" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #8a8cfe; stroke-width: 0.96"/>
+" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #62b4e4; stroke-width: 0.96"/>
    </g>
    <g id="patch_6">
     <path d="M 534.4 86.231579 
@@ -167,7 +167,7 @@ L 624.4 141.922807
    <g id="line2d_20">
     <path d="M 534.4 73.65614 
 L 534.4 86.231579 
-" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #8a8cfe; stroke-width: 0.96"/>
+" clip-path="url(#pc9710e68f2)" style="fill: none; stroke: #62b4e4; stroke-width: 0.96"/>
    </g>
    <g id="line2d_21">
     <path d="M 22.4 177.852632 
@@ -178,7 +178,7 @@ L 142.4 177.852632
    </g>
    <g id="text_1">
     <!-- 0 -->
-    <g style="fill: #8a8cfe" transform="translate(22.4 66.470175) scale(0.12 -0.12)">
+    <g style="fill: #62b4e4" transform="translate(22.4 66.470175) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceMono-Bold-204" d="M 1958 -90 
 Q 1190 -90 748 380 
@@ -601,7 +601,7 @@ z
    </g>
    <g id="text_4">
     <!-- 4 -->
-    <g style="fill: #8a8cfe" transform="translate(138.727812 66.470175) scale(0.12 -0.12)">
+    <g style="fill: #62b4e4" transform="translate(138.727812 66.470175) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceMono-Bold-208" d="M 2240 0 
 L 2240 845 
@@ -732,7 +732,7 @@ z
    </g>
    <g id="text_7">
     <!-- 8 -->
-    <g style="fill: #8a8cfe" transform="translate(258.727813 66.470175) scale(0.12 -0.12)">
+    <g style="fill: #62b4e4" transform="translate(258.727813 66.470175) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceMono-Bold-20c" d="M 1958 -90 
 Q 1459 -83 1094 73 
@@ -907,7 +907,7 @@ z
    </g>
    <g id="text_10">
     <!-- 12 -->
-    <g style="fill: #8a8cfe" transform="translate(375.055625 66.470175) scale(0.12 -0.12)">
+    <g style="fill: #62b4e4" transform="translate(375.055625 66.470175) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceMono-Bold-205" d="M 422 0 
 L 422 806 
@@ -1013,7 +1013,7 @@ z
    </g>
    <g id="text_13">
     <!-- 366 328 -->
-    <g style="fill: #8a8cfe" transform="translate(511.166875 66.470175) scale(0.12 -0.12)">
+    <g style="fill: #62b4e4" transform="translate(511.166875 66.470175) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceMono-Bold-207" d="M 2022 -90 
 Q 1517 -90 1145 121 
@@ -1294,7 +1294,7 @@ z
    </g>
    <g id="text_16">
     <!-- byte number -->
-    <g style="fill: #8a8cfe" transform="translate(22.4 41.878316) scale(0.12 -0.12)">
+    <g style="fill: #62b4e4" transform="translate(22.4 41.878316) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceGroteskDiagram-700-1f" d="M 2355 -90 
 Q 1926 -90 1696 57 
