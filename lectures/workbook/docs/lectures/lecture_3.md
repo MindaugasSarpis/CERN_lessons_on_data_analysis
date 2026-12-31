@@ -238,8 +238,8 @@ and no colon, and `cut` passes such a line on whole, so `alyssa.p` becomes
 a row of its own. `cut` also ends the broken last line with a line end of its own, so
 the pipe carries 1 891 715 lines: 1 891 714 requests and the broken last line. The 24
 counts add up to 1 891 714; every line read is in exactly one row. Over the
-month the busiest hour of the day is 14:00–15:00, with 122 479 requests in
-28 days. With characters 2 to 15 of the time field as the key
+month the busiest hour of the day is 14:00–15:00, with 122 479 requests over
+the 27 days that reach 14:00. With characters 2 to 15 of the time field as the key
 (`13/Jul/1995:09`) the tally has 663 rows: the 662 hours from 1 July 00:00
 to 28 July 13:00 (27 × 24 + 14) and the broken last line, now `lyssa.p`. Its largest
 row equals `grep -c`: 14 926.
