@@ -6,6 +6,7 @@
 
     <CommitGraph stage="together" scene="fork" src="p5_root_pr_graph" class="fig-fill mt-sm" />
     <CommitGraph stage="alone" src="p5_practice_repo" class="fig-fill mt-sm" />
+    <CommitGraph stage="alone" upto="2e63716" src="p5_practice_repo" class="fig-fill mt-sm" />
     <CommitGraph stage="together" scene="shared" src="p5_practice_repo" class="fig-fill mt-sm" />
 
   Props
@@ -18,6 +19,8 @@
             pr_opened_utc, commits_when_opened, merged_utc }.
             alone, shared: { commits: [{ id, parents, author, time, reverts }],
             outputs: { log_final, log_graph } }
+    upto    with stage "alone": the id of the last commit played (default: up
+            to the first revert); "2e63716" stops before the revert is taught
     syncId  a suffix for a second copy on one slide
 
   The three histories
@@ -78,6 +81,7 @@ const props = defineProps({
   stage: { type: String, default: 'alone' },
   scene: { type: String, default: '' },
   src: { type: String, required: true },
+  upto: { type: String, default: '' },
   syncId: { type: String, default: '' },
 })
 
@@ -98,7 +102,8 @@ const story = computed(() => {
   if (!Array.isArray(d.commits)) return null
   const by = Object.fromEntries(d.commits.map((c) => [c.id, c]))
   if (kind === 'alone') {
-    const end = d.commits.findIndex((c) => c.reverts)
+    const end = props.upto ? d.commits.findIndex((c) => c.id === props.upto) : d.commits.findIndex((c) => c.reverts)
+    if (end < 0) return null
     const list = d.commits.slice(0, end + 1)
     return { list, verbs: list.slice(1).map((c) => (c.reverts ? 'revert' : 'commit')), by }
   }
@@ -120,11 +125,16 @@ const buttons = computed(() => {
   })
 })
 function press(id) { if (steps.value[k.value]?.id === id) state.k = k.value + 1 }
-const instruction = {
-  fork: 'Press the lit step. Count the lines into each new dot.',
-  alone: 'Press commit three times, then revert.',
-  shared: 'Press commit twice, then merge. Count the parents.',
-}[kind]
+const TIMES = ['', 'once', 'twice', 'three times', 'four times']
+const instruction = computed(() => {
+  if (kind !== 'alone') return {
+    fork: 'Press the lit step. Count the lines into each new dot.',
+    shared: 'Press commit twice, then merge. Count the parents.',
+  }[kind]
+  const verbs = story.value?.verbs ?? []
+  const n = verbs.filter((v) => v === 'commit').length
+  return `Press commit ${TIMES[n] ?? `${n} times`}${verbs.includes('revert') ? ', then revert' : ''}.`
+})
 
 // ---- the picture ----
 const box = usePlotBox()

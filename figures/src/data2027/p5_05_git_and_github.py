@@ -19,14 +19,16 @@ What it does, in order:
    the replay also records where README.md is after each step (GitPlaces),
    the 13 commits with their parents and minutes (CommitGraph), and, in
    copies of the three repositories, the two pushes of 11:40 and 11:45 in
-   both orders (PushOrder); none of this makes a commit in the story.
+   both orders (PushOrder), and Tomas's edit of 11:40 in four places of the
+   README with Smiltė's pull of 11:55 (MergeOrConflict); none of this makes a
+   commit in the story.
 4. Makes commit f89c96f again in a scratch repository with June, the author
    and the message varied (3 x 2 x 2 ids, each Git's and each checked against
    SHA-1 of the commit's text), for CommitId.
 5. Writes lectures/content/data2027/p5.json (name -> value, unit, how,
    source, quote, brief), the demos' files beside it (p5_practice_repo,
    p5_root_pr_graph, p5_diff_table, p5_agent_diff, p5_commit_id,
-   p5_push_order) and docs/research/2027/P5-numbers.md.
+   p5_push_order, p5_merge_cases) and docs/research/2027/P5-numbers.md.
 
 Git: the replay uses $P5_GIT, else ~/micromamba/envs/gitfr/bin/git (2.56.1,
 conda-forge), else `git` on PATH. A second Git ($P5_GIT_OLD, else /usr/bin/git)
@@ -951,6 +953,82 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     keep = state["home"]
     order = push_orders()
     state["home"] = keep
+
+    def merge_cases():
+        """Smiltė has committed line 3 (2e9914a) on 2bf681e. Where Tomas's commit of 11:40 changes the README
+        decides whether her pull merges by itself: four places for his edit, each played with git in copies of
+        the three repositories (his copy set back to 2bf681e, the edit committed at 11:40 and pushed; her copy
+        fetches, then `git pull --no-edit` at 11:55). Case "line-3" is the story's: it must give 983a52e,
+        practice.out.pull_conflict and practice.out.readme_conflict. The story's folders are not touched."""
+        base = ids["2bf681e"]
+        smilte_line = "The twelve monthly means of CO2 in 2024, in ppm, and a script that averages them."
+        before = g(P, "show", f"{base}:README.md")
+        cases = (  # id, what Tomas does to the README of 2bf681e, his message
+            ("line-1", ("edit", 1, "# CO2 at Mauna Loa, Hawaii, 2024"), "Say where Mauna Loa is in the title"),
+            ("line-3", ("edit", 3, "Monthly mean CO2 at Mauna Loa, Hawaii, for the twelve months of 2024."),
+             "Say where Mauna Loa is in the README"),
+            ("new-line-4", ("insert", 4, "The table has one row per month."), "Say that the table has a row per month"),
+            ("line-12", ("edit", 12, "Mean of 2024: 424.83 ppm (12 months)."), "Give the mean with June corrected"),
+        )
+        res = {"file": "README.md", "base": base, "before": before.splitlines(),
+               "smilte": {"commit": ids["2e9914a"], "line": 3, "text": smilte_line,
+                          "after": g(P, "show", f"{ids['2e9914a']}:README.md").splitlines()},
+               "cases": []}
+        if res["smilte"]["after"][2] != smilte_line or len(res["before"]) != 12:
+            raise RuntimeError("merge cases: the README of 2bf681e or Smiltė's line 3 is not the story's")
+        people = (("smilte", S / "home", P), ("tomas", S / "tomas-home", T))
+        for cid, (how, n, text), msg in cases:
+            C = S / f"merge-{cid}"
+            crem = C / "remote/co2-2024.git"
+            shutil.copytree(remote, crem)
+            home, repo = {}, {}
+            for key, h, src in people:
+                home[key] = C / f"{key}-home"
+                home[key].mkdir()
+                shutil.copytree(src, C / key / "co2-2024")
+                repo[key] = C / key / "co2-2024"
+                state["home"] = h
+                cfg(home[key], g(src, "config", "user.name").strip(), g(src, "config", "user.email").strip(), crem)
+
+            def gc(key, *args):
+                state["home"] = home[key]
+                r = subprocess.run([git_bin, *args], cwd=repo[key], capture_output=True, text=True, env=env())
+                return fix((r.stdout + r.stderr).replace(str(crem), URL)).rstrip("\n")
+            state["home"] = home["smilte"]
+            subprocess.run([git_bin, "-C", str(crem), "update-ref", "refs/heads/main", base], env=env(), check=True)
+            gc("tomas", "reset", "-q", "--hard", base)
+            gc("tomas", "update-ref", "refs/remotes/origin/main", base)
+            rd = repo["tomas"] / "README.md"
+            ls = rd.read_text(encoding="utf-8").splitlines(True)
+            if how == "edit":
+                ls[n - 1] = text + "\n"
+            else:
+                ls.insert(n - 1, text + "\n")
+            rd.write_text("".join(ls), encoding="utf-8")
+            state["date"] = "11:40"
+            gc("tomas", "commit", "-q", "-am", msg)
+            tomas = gc("tomas", "rev-parse", "--short", "HEAD")
+            tomas_full = gc("tomas", "rev-parse", "HEAD")
+            pushed = gc("tomas", "push")
+            gc("smilte", "fetch", "-q")
+            state["date"] = "11:55"
+            pull = gc("smilte", "pull", "--no-edit")
+            status = gc("smilte", "status", "--short")
+            after = (repo["smilte"] / "README.md").read_text(encoding="utf-8").splitlines()
+            conflict = status.startswith("UU")
+            e = {"id": cid, "how": how, "line": n, "text": text, "message": msg, "commit": tomas,
+                 "commit_full": tomas_full, "push": pushed.splitlines(),
+                 "tomas_after": rd.read_text(encoding="utf-8").splitlines(), "pull": pull.splitlines(),
+                 "status": status, "conflict": conflict, "after": after}
+            if not conflict:
+                # the merge commit's own id names the folder of the run in its message: only its parents are kept
+                e["merge_parents"] = gc("smilte", "show", "--no-patch", "--format=%p", "HEAD").split()
+            res["cases"].append(e)
+            shutil.rmtree(C)
+        return res
+    merges = merge_cases()
+    state["home"] = keep
+    state["date"] = "11:45"
     g(P, "push", key="push_refused")
     story = order["orders"][0]["pushes"]
     if ("\n".join(story[0]["output"]) != out["push_tomas_2"] or "\n".join(story[1]["output"]) != out["push_refused"]
@@ -963,6 +1041,10 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     g(P, "pull", "--no-edit", key="pull_conflict")
     g(P, "status", "--short", key="status_conflict")
     out["readme_conflict"] = "\n".join((P / "README.md").read_text(encoding="utf-8").splitlines()[:9])
+    story3 = next(c for c in merges["cases"] if c["id"] == "line-3")
+    if (story3["commit"] != ids["983a52e"] or "\n".join(story3["pull"]) != out["pull_conflict"]
+            or "\n".join(story3["after"][:9]) != out["readme_conflict"] or story3["status"] != out["status_conflict"]):
+        raise RuntimeError("merge case 'line-3', played in copies, is not the story's 983a52e and its conflict")
     ls = (P / "README.md").read_text(encoding="utf-8").splitlines(True)
     ls[2:7] = ["Monthly mean CO2 at Mauna Loa, Hawaii, in ppm, for 2024, and a script that averages them.\n"]
     (P / "README.md").write_text("".join(ls), encoding="utf-8")
@@ -1033,7 +1115,7 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
         undone = re.search(r"This reverts commit ([0-9a-f]{40})", g(P, "show", "--no-patch", "--format=%b", cid))
         commits.append({"id": cid, "parents": parents.split(), "author": author, "time": clock[cid],
                         "subject": subject, "reverts": short[undone.group(1)] if undone else None})
-    return {"ids": ids, "full": full_ids, "out": out, "places": places, "commits": commits, "push_order": order}
+    return {"ids": ids, "full": full_ids, "out": out, "places": places, "commits": commits, "push_order": order, "merges": merges}
 
 
 def commit_ids(table: str, git_bin: str, parent_full: str) -> dict:
@@ -1128,8 +1210,8 @@ def practice_numbers(table: str):
     same = r1["full"] == r2["full"]
     if not same:
         PROBLEMS.append("the replay gave other ids in a second folder")
-    if any(r1[k] != r2[k] for k in ("places", "commits", "push_order")):
-        PROBLEMS.append("the replay gave other places, commits or push orders in a second folder")
+    if any(r1[k] != r2[k] for k in ("places", "commits", "push_order", "merges")):
+        PROBLEMS.append("the replay gave other places, commits, push orders or merge cases in a second folder")
     o = r1["out"]
     src = f"replay of the story of brief 1.1 B with Git {git_version(GIT)}, two folders"
     put("practice.git_version", git_version(GIT), "", "git --version of the replay", src, brief="2.56.1")
@@ -1158,6 +1240,12 @@ def practice_numbers(table: str):
         "[order, [who, commit, accepted], commits on GitHub after]",
         "git push in both orders, in copies of the three repositories with the remote set back to 2bf681e; "
         "'tomas-first' is checked against practice.out.push_tomas_2 and practice.out.push_refused", src)
+    mc = r1["merges"]
+    put("practice.merge_cases", [[c["id"], c["commit"], c["conflict"], c.get("merge_parents")] for c in mc["cases"]],
+        "[case, Tomas's commit, conflict, parents of the merge commit]",
+        "Tomas's 11:40 commit edits the README of 2bf681e in four places, Smiltė (2e9914a, line 3) pulls at 11:55; "
+        "git pull in copies of the three repositories; 'line-3' is checked against 983a52e, "
+        "practice.out.pull_conflict and practice.out.readme_conflict", src)
     return r1
 
 
@@ -1681,6 +1769,8 @@ def main():
                                                encoding="utf-8")
     (OUT_DIR / "p5_push_order.json").write_text(json.dumps(r1["push_order"], indent=1, ensure_ascii=False) + "\n",
                                                 encoding="utf-8")
+    (OUT_DIR / "p5_merge_cases.json").write_text(json.dumps(r1["merges"], indent=1, ensure_ascii=False) + "\n",
+                                                 encoding="utf-8")
     write_md(datasets)
     if PROBLEMS:
         print("PROBLEMS:", *PROBLEMS, sep="\n  ")
