@@ -10,10 +10,11 @@ day and hour (p3_requests_per_hour.csv). A number drawn here is computed
 again and compared with p3.json; a difference stops the build (_same).
 
 The colours keep one role through the week: what a program prints (its
-standard output) and what a slide picks out of a line or a tally (the
-remainder, the characters a cut keeps, the busiest hour) in C1; standard
-error in C2; the number a program ends with in C3; everything else in the
-text colours.
+standard output) in C1; standard error in C2; the number a program ends
+with in C3. What a slide picks out of a line or a tally (the remainder,
+the characters a cut keeps, the last two fields, the busiest hour) is the
+mark, style.MARK (C3, mint), on slides that draw no stream; everything
+else in the text colours.
 
 The slide of each figure: process "The Shell Is a Process That Starts
 Processes"; streams "Output and Errors Are Two Streams"; pipe "Standard
@@ -44,7 +45,8 @@ with (DATA / "p3_requests_per_hour.csv").open(newline="") as f:
     HOURS = list(csv.DictReader(f))
 
 FG, FG2, DIM = style.FG, style.FG2, style.DIM
-PICK = style.C1        # standard output; what the slide picks out
+PICK = style.C1        # standard output
+MARK = style.MARK      # what the slide picks out of a line, a row or a tally (C3, mint)
 STDERR = style.C2
 STATUS = style.C3      # the number a program ends with
 PT = style.PX_PT       # one slide pixel in points
@@ -211,7 +213,7 @@ def _squares(ax, y, count, colour):
 
 def _remainder(total, name):
     """`total` small squares in rows of 256: the whole rows in the text
-    colour, what is left over in C1."""
+    colour, what is left over in the mark (C3)."""
     rows, left = divmod(total, ROW)
     top = 36
     y_left = top + rows * ROW_PITCH
@@ -222,9 +224,9 @@ def _remainder(total, name):
                 ha="right", va="center")
     for r in range(rows):
         _squares(ax, top + r * ROW_PITCH, ROW, FG)
-    _squares(ax, y_left, left, PICK)
-    _bracket(ax, ROW_X, ROW_X + left * PITCH - (PITCH - SQUARE), y_left + SQUARE + 8, color=PICK)
-    style.dtext(ax, ROW_X, y_left + 30, f"{left} left over", size=15, kind="bold", color=PICK,
+    _squares(ax, y_left, left, MARK)
+    _bracket(ax, ROW_X, ROW_X + left * PITCH - (PITCH - SQUARE), y_left + SQUARE + 8, color=MARK)
+    style.dtext(ax, ROW_X, y_left + 30, f"{left} left over", size=15, kind="bold", color=MARK,
                 va="center")
     assert rows * ROW + left == total and 0 <= left < ROW
     style.save(fig, name)
@@ -248,7 +250,7 @@ def _remainder_5330():
 def _time_ruler(first, last, name, field=None):
     """The 21 characters of the time field in numbered cells, the fields
     between its colons bracketed under them; characters first..last (counted
-    from 1, as cut -c does) in C1, and with them the bracket of `field`."""
+    from 1, as cut -c does) in the mark (C3), and with them the bracket of `field`."""
     example = num("timefield_example")
     text = example["text"]
     fields = text.split(":")
@@ -259,18 +261,18 @@ def _time_ruler(first, last, name, field=None):
     for k, char in enumerate(text, start=1):
         x = x0 + (k - 1) * cw
         on = first <= k <= last
-        ax.add_patch(Rectangle((x, y), cw, ch, fc=style._tint(PICK, 0.14) if on else "none",
-                               ec=PICK if on else style.HAIR, lw=(1.4 if on else 1.0) * PT,
+        ax.add_patch(Rectangle((x, y), cw, ch, fc=style._tint(MARK, 0.14) if on else "none",
+                               ec=MARK if on else style.HAIR, lw=(1.4 if on else 1.0) * PT,
                                zorder=3 if on else 2))
         style.dcode(ax, x + cw / 2, y + ch / 2 - 1, char, size=18, bold=on,
-                    color=PICK if on else (FG2 if char == ":" else FG), ha="center", va="center",
+                    color=MARK if on else (FG2 if char == ":" else FG), ha="center", va="center",
                     zorder=4)
         style.dcode(ax, x + cw / 2, y - 12, str(k), size=13, bold=on,
-                    color=PICK if on else FG2, ha="center", va="center")
+                    color=MARK if on else FG2, ha="center", va="center")
     start = 1
     for number, part in enumerate(fields, start=1):
         end = start + len(part) - 1
-        colour = PICK if number == field else FG2
+        colour = MARK if number == field else FG2
         _bracket(ax, x0 + (start - 1) * cw + 4, x0 + end * cw - 4, y + ch + 12, color=colour)
         style.dtext(ax, x0 + (start - 1 + end) * cw / 2, y + ch + 30, f"field {number}", size=15,
                     color=colour, kind="bold" if number == field else "sans",
@@ -295,7 +297,7 @@ def _time_ruler_day_hour():
 
 def _awk_fields():
     """Two requests of the log, a bracket under each field with its number;
-    the last two fields, counted from the end, in C1. The second request has
+    the last two fields, counted from the end, in the mark (C3). The second request has
     no method and no version, so its status is field 7 and not field 9."""
     fig, ax = style.diagram(FULL_W, 186)
     size, cw = 15.2, 9.12            # Space Mono is 0.6 em wide
@@ -311,16 +313,16 @@ def _awk_fields():
         for number, part in enumerate(fields, start=1):
             at = text.index(part, at)
             last = number > len(fields) - 2
-            colour = PICK if last else FG
+            colour = MARK if last else FG
             xa, xb = x0 + at * cw, x0 + (at + len(part)) * cw
             for k, char in enumerate(part):
                 style.dcode(ax, xa + (k + 0.5) * cw, y, char, size=size, bold=last, color=colour, ha="center", va="center")
-            _bracket(ax, xa + 1, xb - 1, y + 17, color=PICK if last else FG2, tick=4)
-            style.dcode(ax, (xa + xb) / 2, y + 30, str(number), size=14, bold=last, color=PICK if last else FG2, ha="center", va="center")
+            _bracket(ax, xa + 1, xb - 1, y + 17, color=MARK if last else FG2, tick=4)
+            style.dcode(ax, (xa + xb) / 2, y + 30, str(number), size=14, bold=last, color=MARK if last else FG2, ha="center", va="center")
             if last:
                 name = "$NF" if number == len(fields) else "$(NF-1)"
                 dx = 16 if number == len(fields) else -14
-                style.dcode(ax, (xa + xb) / 2 + dx, y - 22, name, size=14, bold=True, color=PICK, ha="center", va="center")
+                style.dcode(ax, (xa + xb) / 2 + dx, y - 22, name, size=14, bold=True, color=MARK, ha="center", va="center")
             at += len(part)
     style.save(fig, "viz_p03_awk_fields")
 
@@ -329,7 +331,7 @@ def _awk_fields():
 
 def _requests_per_hour():
     """The 662 hourly counts of 1-28 July 1995 as a step line; Saturdays and
-    Sundays shaded; the hour of 13 July, 09:00, in C1; the line stops where
+    Sundays shaded; the hour of 13 July, 09:00, in the mark (C3); the line stops where
     the file does, on 28 July at 13:32."""
     start = [datetime.fromisoformat(r["start_local"]) for r in HOURS]
     counts = np.array([int(r["requests"]) for r in HOURS])
@@ -365,10 +367,10 @@ def _requests_per_hour():
             ax.text(d + 0.5, y_top * 0.955, (t0 + timedelta(days=d)).strftime("%a"), color=FG2,
                     fontsize=10, ha="center", va="center")
     ax.stairs(counts, x, color=FG, lw=1.1, baseline=None, zorder=3)
-    ax.stairs(counts[top:top + 1], x[top:top + 2], color=PICK, lw=1.8, baseline=0, fill=True,
+    ax.stairs(counts[top:top + 1], x[top:top + 2], color=MARK, lw=1.8, baseline=0, fill=True,
               zorder=4)
     ax.annotate(f"13 July, 09:00–10:00\n{n(counts[top])} requests", xy=(x[top + 1], counts[top]),
-                xytext=(9, 0), textcoords="offset points", color=PICK, fontsize=ex.TEXT_PT,
+                xytext=(9, 0), textcoords="offset points", color=MARK, fontsize=ex.TEXT_PT,
                 ha="left", va="top", linespacing=1.25)
     ax.annotate("the file ends:\n28 July, 13:32", xy=(x[-1], counts[-1]), xytext=(x[-1], 8600),
                 color=FG, fontsize=11, ha="right", va="bottom", linespacing=1.25,
