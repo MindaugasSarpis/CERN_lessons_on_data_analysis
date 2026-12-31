@@ -5,6 +5,8 @@ aims: [automation, reproducibility]
 ---
 
 <!--
+**If late, skip in this order:** slide 9, slide 30, the demo on slide 44 (saves 7.5 min).
+**Before the lecture:** five cards and two sheets, `total` and `count`, with a marker (slide 20); a terminal in Miniforge's `base` with the `analysis` environment made (slide 48).
 **Say:** no Python is assumed. One file, one program grown line by line, then what the program needs around it.
 (~1 min)
 -->
@@ -51,8 +53,8 @@ class: fill
 <div class="note-text">8.6 ppm in the first ten years, 26.3 ppm in the last ten.</div>
 
 <!--
-**Ask:** why a script and not a spreadsheet?
-**Say:** the zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means, 315.98 ppm in 1959 and 427.35 ppm in 2025; the two brackets are the rises of the first and the last ten years.
+**Ask:** why a script and not a spreadsheet? Left open; the answer comes on slide 53: a script writes each step down.
+**Say:** the zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means, 315.98 ppm (1959) and 427.35 ppm (2025).
 (~3 min)
 -->
 
@@ -81,9 +83,11 @@ class: demo
 <AverageWithMark src="p4_co2" :script="false" class="fig-fill mt-sm" />
 
 <!--
-**Do:** AVERAGE (12 cells lit, −3.11), AVERAGEIF (8 lit, 0.33), then the switch to "whole column": −1.99 and 0.51.
-**Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. The sheet's rows 233 to 244 are the twelve months of 1974. Below 0 means no information (Scripps, to April 1974) or a month NOAA interpolated.
-**If asked:** some spreadsheets write `,` between arguments; a Lithuanian system may not read `315.71` as a number at all.
+**Do:** AVERAGE: −3.11.
+**Do:** AVERAGEIF: 0.33.
+**Do:** the switch "whole column": −1.99 and 0.51.
+**Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. Below 0 means no information (Scripps, to April 1974) or a month NOAA interpolated.
+**If asked:** rows 233 to 244 are the months of 1974. Some spreadsheets write `,` between arguments; a Lithuanian system may not read `315.71` as a number.
 (~4 min)
 -->
 
@@ -142,9 +146,9 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** each error was found years later, by people who had the file. Written steps can be read the same day.
-**Say:** the gene lists: Ziemann and others in *Genome Biology*; the renaming: the HUGO Gene Nomenclature Committee; the mean: Reinhart and Rogoff, found by Herndon, Ash and Pollin. Their growth above 90% debt was −0.1%; with the three errors corrected, 2.2%.
-**If asked:** Ziemann, Eren and El-Osta, Genome Biology 17 (2016) 177; the genes were renamed from April to October 2019 (dates in HGNC's database), the rule was published in August 2020 (Bruford and others, Nature Genetics 52, 754–758); Herndon, Ash and Pollin, PERI working paper 322 (2013).
+**Skip if late.**
+**Say:** each error was found years later, by people who had the file. Reinhart and Rogoff's growth above 90% debt was −0.1%; corrected, 2.2%.
+**If asked:** Ziemann, Eren and El-Osta, Genome Biology 17 (2016) 177; genes renamed April to October 2019, rule published August 2020 (Bruford and others, Nature Genetics 52, 754–758); Herndon, Ash and Pollin, PERI working paper 322 (2013).
 (~2.5 min)
 -->
 
@@ -325,9 +329,12 @@ class: demo
 <PlusTypes src="p4_plustypes" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "+" with both as read: `'315.71317.45'`, the two texts end to end. Left "float(…)", "+": TypeError, a number and a text. Right "float(…)", "+": 633.16. "1", "+": 316.71; left "as read", "+": TypeError again. "average", "+": ValueError, from `float()`; the `+` is not reached.
-**Say:** Python does not guess. Where the sheet made `SEPT2` a date, `float` stops and names the text. `average` is the header's fourth part.
-**If asked:** Python prints a text between single quotes; `'…'` and `"…"` write the same text.
+**Do:** "+" with both as read: `'315.71317.45'`, two texts end to end.
+**Do:** left "float(…)", "+": TypeError.
+**Do:** right "float(…)", "+": 633.16.
+**Do:** "1", "+": 316.71.
+**Say:** Python does not guess. Where the sheet made `SEPT2` a date, `float` stops and names the text.
+**If asked:** left "as read" with "1" gives TypeError again; "average" gives ValueError from `float()`. `'…'` and `"…"` write the same text.
 (~3 min)
 -->
 
@@ -412,6 +419,7 @@ for value in cells:
 <!--
 **Say:** five `sdev` values, May to September 1974.
 **Ask:** how many lines does it print? Five.
+**Do:** press ▶ after the room answers.
 (~2.5 min)
 -->
 
@@ -451,7 +459,9 @@ Adds one.
 </div>
 
 <!--
-**Do:** three volunteers. The reader holds five cards, 0.31, 0.37, 0.24, 0.31, 0.47; the two others hold sheets labelled `total` and `count`, both starting at 0, and write each new value with a marker. The room says each total before `total` does: 0.31, 0.68, 0.92, 1.23, 1.70; count 5.
+**Props:** five cards, 0.31, 0.37, 0.24, 0.31, 0.47; two sheets labelled `total` and `count`; a marker.
+**Do:** three volunteers: a reader with the cards, two who write each new value on their sheet, both starting at 0.
+**Do:** the room says each total first: 0.31, 0.68, 0.92, 1.23, 1.70; count 5.
 **Say:** a start value before the loop, an update inside it, the result after it.
 (~5 min)
 -->
@@ -488,8 +498,10 @@ class: demo
 <div class="note-text mt-sm"><code>round(x, 2)</code> keeps 2 decimals of the number.</div>
 
 <!--
-**Do:** "step" twice, the room says each total first (315.58, then 632.07); then "run": the other ten turns, total 3791.78, count 12, printed `12 315.98`.
-**Say:** the two sheets of the room are two names; the computer keeps the total. The lit lines are the ones this turn ran. `round` keeps two decimals of the mean.
+**Do:** "step": 315.58.
+**Do:** "step": 632.07; the room says it first.
+**Do:** "run": printed `12 315.98`.
+**Say:** the two sheets of the room are two names; the lit lines are the ones this turn ran.
 **If asked:** unrounded, the second total prints 632.0699999999999: a float is rounded.
 (~3 min)
 -->
@@ -521,6 +533,7 @@ print(round(mean, 2))       # 315.98
 </div>
 
 <!--
+**Do:** click to show the code, press ▶: `315.98`.
 **Say:** `sum` and `len` come with Python; the loop is what they do. One function a line, each result with its name. This is the 315.98 of the opening figure.
 **If asked:** unrounded, `sum` gives 3791.7799999999997, and the mean is 315.9816666666666; the loop's mean is 315.9816666666667: the last digit of a float.
 (~3 min)
@@ -551,7 +564,9 @@ for value in [-9.99, 0.31, 0.37]:
 ````
 
 ```text
-co2_mm_mlo.csv, lines 34–35:
+co2_mm_mlo.csv, lines 33–35:
+# Missing months have been interpolated,
+  for NOAA data indicated by negative stdev
 # and uncertainty. We have no information
   for SIO data about Ndays, stdv, unc
 # so that they are also indicated by
@@ -564,7 +579,6 @@ co2_mm_mlo.csv, lines 34–35:
 
 <!--
 **Say:** the rule for the mark comes from the file's own header, not from a guess. SIO is Scripps. Negative `sdev`: no information (Scripps, to April 1974) or an interpolated month (NOAA).
-**If asked:** line 33 says the same of the two months NOAA interpolated, December 1975 and April 1984.
 (~2.5 min)
 -->
 
@@ -578,8 +592,10 @@ class: demo
 <TraceLoop src="p4_co2" values="sdev_1974" name="cells" unit="ppm" with-if class="fig-fill mt-sm" />
 
 <!--
-**Do:** "run" with the switch off: total −37.32, printed `12 −3.11`. Press "with the if": two lines enter the loop and the trace starts again. "step" once: the first item is a mark, `continue` is lit, the two lines below it are dim and the table gains no row. "run": total 2.64, count 8, printed `8 0.33`.
-**Say:** the sheet's two formulas, with the rule visible. Python prints the minus as a hyphen, `12 -3.11`.
+**Do:** "run", switch off: `12 -3.11`.
+**Do:** "with the if", then "step": the first item is a mark, `continue` lit, no row added.
+**Do:** "run": `8 0.33`.
+**Say:** the sheet's two formulas, with the rule visible. Python prints the minus as a hyphen.
 (~3 min)
 -->
 
@@ -611,7 +627,7 @@ $ python count.py
 
 </div>
 
-<div class="note-text mt-sm">The first line, as <code>print(line)</code> shows it: <code>#</code> and 68 dashes.</div>
+<div class="note-text mt-sm">The file's first line is <code>#</code> and 68 dashes.</div>
 
 <!--
 **Say:** `open` hands the loop one line of text at a time. 867 lines: notes, the header, the months.
@@ -754,7 +770,9 @@ print(825 // 12, 825 % 12)   # 68 9
 </div>
 
 <!--
-**Say:** `%` gives the remainder, with the year's 12 in place of a byte's 256; `//` counts the whole rows. The record starts in March, so each row of twelve holds months of two years; a yearly mean needs the twelve months of one year. A script that cuts the list every twelve items gets this wrong.
+**Skip if late.**
+**Do:** second click: the same months coloured by calendar year.
+**Say:** `//` counts the whole rows, `%` gives the 9 left over. The record starts in March, so a row of twelve holds months of two years.
 (~2 min)
 -->
 
@@ -778,7 +796,7 @@ hideInToc: true
 <div v-click="2" class="note-text mt-sm">Python has no <code>yearly_mean</code>, so we write it.</div>
 
 <!--
-**Ask:** what goes in and what comes out, line by line? The first click shows five results.
+**Ask:** what goes in and what comes out, line by line? The first click shows three results.
 **Say:** a function is known by its input and its result. The last row is the one this question needs: the rows and a year in, that year's mean out, on the second click.
 (~1.5 min)
 -->
@@ -846,9 +864,11 @@ class: demo
 <RiseStep src="p4_co2" :from="1959" :years="10" unit="ppm" y-label="yearly mean CO₂ (ppm)" class="fig-fill mt-sm" />
 
 <!--
-**Do:** drag "from" 1959 → 1987 → 2015: +8.64, +14.57, +26.34 ppm; the first and the last are the smallest and the largest of the 57 start years. Press "1959", widen "years" from 10 to 20: +20.86 ppm.
-**Ask:** +20.86 ppm in 20 years from 1959, or +26.34 ppm in 10 years from 2015: which climbs faster?
-**Say:** the same width, three times the height: 8.64 against 26.34. A wider step rises more, so two steps are compared by the rise over the time it took.
+**Do:** drag "from" to 1987: +14.57 ppm.
+**Do:** drag on to 2015: +26.34 ppm, the largest of the 57 start years.
+**Do:** "1959", then "years" to 20: +20.86 ppm.
+**Ask:** +20.86 ppm in 20 years, or +26.34 ppm in 10: which climbs faster? The second: 2.63 ppm a year against 1.04.
+**Say:** a wider step rises more, so two steps are compared by rise over time.
 (~3 min)
 -->
 
@@ -939,12 +959,14 @@ hideInToc: true
   date="21 December 2026"
   ran="yes, in all three"
   hand="8.64 ppm (1959 to 1969) and 26.34 ppm (2015 to 2025), from 825 rows"
-  machine="8.1 and 26.2 ppm per decade (lines fitted inside 1960–1969 and 2020–2026); run 3: 17, one line through all months"
+  machine="Runs 1 and 2: 8.1 and 26.2 ppm per decade, lines fitted inside 1960–1969 and 2020–2026, and 4.64 ppm, the change of the decade means from the 1950s to the 1960s. Run 3: 17, one line through all months."
 />
 
+<div class="note-text mt-sm">A fitted line is the straight line closest to the monthly points.</div>
+
 <!--
-**Say:** the prompt is as a student writes it, with the file, in three new sessions. All three ran code. Two, of one model, fitted a line inside each calendar decade, from 1960–1969 to 2020–2026, the last of 83 months; the third, a smaller model, led with one line through all 825 months, 17 ppm per decade.
-**Ask:** which decades did it take, and from how many months each?
+**Say:** the prompt as a student writes it, with the file, in three new sessions; all three ran code. Two runs, of one model, fitted a line inside each calendar decade; the third, a smaller model, one line through all 825 months.
+**Ask:** which decades did it take, and from how many months each? Calendar decades: the 1960s from 120 months, the 2020s from 83.
 (~4 min)
 -->
 
@@ -961,16 +983,16 @@ hideInToc: true
 | Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
 | Rows read | 825 | 825 | 825 | 825 |
-| Months, first and last decade | 120, 120 | 22, 83 | 22, 83 | 120, 83 |
+| Months in the first and last calendar decade | 120, 120 | 22, 83 | 22, 83 | 120, 83 |
 | Mean of 1959 | 3791.78 ÷ 12 = 315.98 | – | 315.98 | 315.98 |
 
 </MachineCheck>
 
 
 <!--
-**Say:** count the rows first; then the months in each group; then one year by hand, from twelve numbers of the file.
 **Ask:** which of the checks fails? The months per group: 22 and 83, not 120.
-**Say:** run 2 also printed the hand numbers, 8.64 and 26.34, as a side check; it led with the fitted lines. The mean of 2025 agrees in all three, 5128.19 ÷ 12 = 427.35.
+**Say:** count the rows, then the months in each group, then one year by hand.
+**If asked:** runs 2 and 3 print the 2025 mean, 5128.19 ÷ 12 = 427.35; run 1's 26.34 from 2015 agrees.
 (~3 min)
 -->
 
@@ -1004,11 +1026,9 @@ class: fill
 <div class="note-text mt-sm">Runs 1 and 2 report 4.64 and 4.6 ppm. By hand, 1959 to 1969 gives 8.64 ppm.</div>
 
 <!--
-**Say:** runs 1 and 2 cut the decades with `d["decade"] = (d["year"] // 10) * 10`. The line, on one year: `1958 // 10` counts the whole tens, 195; times 10 it is 1950, the group's name. 2026 gives 2020.
-**Say:** then the months, a line a click: 10 of 1958 and 12 of 1959; six full years, 2020 to 2025, and 11 months of 2026.
-**Say:** the 4.64 and 4.6 ppm are the change of these means; the 8.64 by hand is 1959 to 1969, 120 months.
-**Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months. Half of 22 is 11 months to the end of 1959, half of 120 is 60 months into the 1960s: 11 + 60 = 71 months, 5.9 years.
-**If asked:** 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months, near the 8.64 of 1959 to 1969.
+**Say:** `1958 // 10` is 195; times 10, 1950, the group's name. The clicks: 10 + 12 = 22 months, and 6 × 12 + 11 = 83.
+**Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months, 11 + 60 = 71 months apart.
+**If asked:** 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months, near the 8.64 by hand. The machine's line: `d["decade"] = (d["year"] // 10) * 10`.
 (~2 min)
 -->
 
@@ -1166,8 +1186,10 @@ class: demo
 <TracebackSteps src="p4_tracebacks" case="1" start="what,where" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens read from the bottom: the last line (what: `ValueError` on `'year'`) and the frame above it (where: `co2.py`, line 9; lines 7 to 11 of the file, the line with `int` lit). Click the frame above that (called from: `rise.py`, line 3, in its lines 1 to 5); click the last line to go back.
-**Say:** the header test was taken out of `co2.py`. The error is in the module; the script that called it is named one frame up.
+**Skip if late.**
+**Do:** it opens on the last line: `ValueError` in `co2.py`, line 9.
+**Do:** click the frame above: called from `rise.py`, line 3.
+**Say:** the header test was taken out of `co2.py`; the script that called it is one frame up.
 (~3 min)
 -->
 
@@ -1178,11 +1200,16 @@ class: demo
 
 # Where `import` Looks: Three **Places**
 
+<div class="note-text">Place 3 holds installed packages, code added to Python. A new environment holds only pip there.</div>
+
 <SearchOrder src="p4_search" place="place" labels="analysis:new environment,installed:after the install" class="fig-fill mt-sm" />
 
 <!--
-**Do:** `import co2` (place 1 lit, `co2.py`), `import math` (place 1 passed, place 2 lit), `import numpy` (all three passed, `ModuleNotFoundError` in the box); then the switch "after the install": the same import runs again, place 3 lit, `numpy`.
-**Say:** searched in order: the script's own folder (`co2.py`), the standard library that comes with Python (`math`, `csv`), the installed packages. A name found in none ends the program with `ModuleNotFoundError`. In a new environment the third place holds one package, pip.
+**Do:** `import co2`: place 1, `co2.py`.
+**Do:** `import math`: place 2.
+**Do:** `import numpy`: all three passed, `ModuleNotFoundError`.
+**Do:** "after the install": place 3, `numpy`.
+**Say:** the script's folder, the standard library, the installed packages, in that order. pip is Python's own installer.
 (~2.5 min)
 -->
 
@@ -1227,13 +1254,16 @@ class: demo
 
 # An Environment: One Python and Its **Packages**
 
-<div class="note-text"><code>conda create -n analysis python=3.14</code> makes a new environment, a folder of its own.</div>
+<div class="note-text"><code>base</code> comes with Miniforge. <code>conda create -n analysis python=3.14</code> makes another, a folder of its own.</div>
 
 <SearchOrder src="p4_search" mode="python" place="place" class="fig-fill mt-sm" />
 
 <!--
-**Do:** in "base": `python` (folder 1 of `PATH` lit, `python is …/bin/python`), `import numpy` (three places passed, `ModuleNotFoundError`); the switch "analysis" (folder 1 is now `…/envs/analysis/bin`, the same error); "analysis + install" (place 3 lit, `numpy`).
-**Say:** a project gets its own folder of Python and packages; an upgrade for one project cannot break another. The shell takes the first folder of `PATH` that holds a `python`; that Python searches its own three places.
+**Do:** "base", `python`: folder 1 of `PATH`, `…/bin`.
+**Do:** `import numpy`: `ModuleNotFoundError`.
+**Do:** "analysis": folder 1 is `…/envs/analysis/bin`, the same error.
+**Do:** "analysis + install": place 3, `numpy`.
+**Say:** a project gets its own Python and packages, so an upgrade for one cannot break another.
 (~2.5 min)
 -->
 
@@ -1283,10 +1313,10 @@ python is …/envs/analysis/bin/python
 <div class="note-text mt-sm"><code>PATH</code> lists the folders the shell searches, first to last. <code>…</code> stands for Miniforge's folder.</div>
 
 <!--
-**Live:** in a terminal, `echo $PATH | tr ':' '\n'` and `type python`; then `conda activate analysis` and the same two lines: the prompt changes from `(base)` to `(analysis)`. The two cards on the clicks are the fallback.
+**Prepared:** a terminal in `base`, with `analysis` made.
+**Live:** `echo $PATH | tr ':' '\n'` and `type python`; then `conda activate analysis` and the same two lines. The cards on the clicks are the fallback.
 **Ask:** which line of the list changed? The first; so another `python` answers.
-**Say:** `PATH` is one text with a `:` between folders; `tr` puts each on a line of its own. Nothing is copied: the environment's `bin` takes the place of base's.
-**If asked:** the cards were recorded on Linux with zsh. `…` is `/Users/<you>/miniforge3` on a Mac (`/opt/homebrew/Caskroom/miniforge/base` where Homebrew installed it); in Git Bash the path is `/c/Users/<you>/miniforge3/envs/analysis/python`, without `bin`.
+**If asked:** the cards were recorded on Linux with zsh. On a Mac `…` is `/Users/<you>/miniforge3`; in Git Bash `/c/Users/<you>/miniforge3/envs/analysis/python`, without `bin`.
 (~3.5 min)
 -->
 
@@ -1300,11 +1330,11 @@ class: demo
 <TracebackSteps src="p4_tracebacks" case="2" choose start="what,where" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens read: what (`ModuleNotFoundError: No module named 'numpy'`), where (`machine_rise.py`, line 2, the `import`); the panel asks "the script, or the environment?", the two buttons on.
-**Ask:** what has to change, the script or the environment?
-**Do:** press the room's choice, then the other; the traceback dims and the panel under it shows the change and the run after it. "edit the script": rewritten with the standard library only, as `rise.py`; `python rise.py` prints `825 8.64 26.34`. "install into analysis": `conda install numpy pandas matplotlib`, 3 packages asked for, 115 installed (Linux); `python machine_rise.py co2_mm_mlo.csv` gets past its three imports and gives the machine's fitted lines, 8.1 and 26.2 ppm per decade (slide 37): another method, so other numbers. The row "fixed by" says which of the two changed.
-**Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy. The script imports NumPy, pandas and Matplotlib; NumPy comes first, so the traceback names it alone.
-**Say:** both ways work. `rise.py` imports none of the three packages, so the environment stays as it was; the install changes the environment, and a changed environment has to be written down: the next slide.
+**Do:** it opens on what and where: `ModuleNotFoundError`, `machine_rise.py` line 2.
+**Ask:** what has to change, the script or the environment? Either; both are shown next.
+**Do:** "edit the script": `rise.py` prints `825 8.64 26.34`.
+**Do:** "install into analysis": 115 packages; the script prints its fitted lines, 8.1 and 26.2.
+**Say:** the script is the same, the environment is not. A changed environment has to be written down: the next slide.
 (~3.5 min)
 -->
 
@@ -1453,11 +1483,11 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Part | The main point |
+| Part | You can now |
 |--|--|
-| Script | `AVERAGE` counts a mark as a value. A script writes down each step. |
-| Program | A loop keeps a total and a count, and `if` skips a mark. A traceback is read from its last line. |
-| Environments | `import` looks in three places. `environment.yml` writes the environment down. |
+| Script | say what `AVERAGE` does with a mark |
+| Program | follow a loop's total and count, skip a mark with `if`, read a traceback |
+| Environments | say where `import` looks, and write an environment down |
 
 </div>
 
@@ -1486,8 +1516,11 @@ class: demo
 <SmoothingWindow src="p4_co2" unit="ppm" step="month" mode="trailing" :window="1" zoom-from="2016-01" y-label="CO₂ (ppm)" instruction="Slide to 12 months." class="fig-fill mt-sm" />
 
 <!--
-**Do:** whole record, 1 month: falls in 306 of 824 months. Press "2016–2026": the readout now covers the 131 months shown, falls in 47 of 130. Slide to 12: the zigzag goes, falls in 0 of 130, the line runs from 401.23 to 429.09 ppm. Press "whole record": the rise stays, 315.37 to 429.09 ppm, falls in 8 of 813 months.
-**Say:** the yearly cycle is 4.96 ppm in 1959 and 6.14 ppm in 2025.
+**Do:** it opens on the whole record, window 1: falls in 306 of 824 months.
+**Do:** "2016–2026": falls in 47 of 130.
+**Do:** slide to 12: falls in 0 of 130.
+**Do:** "whole record": falls in 8 of 813.
+**Say:** the yearly cycle is 4.96 ppm in 1959 and 6.14 ppm in 2025; the 12-month mean removes it and keeps the rise.
 -->
 
 ---
