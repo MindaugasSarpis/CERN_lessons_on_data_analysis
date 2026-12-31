@@ -11,8 +11,9 @@ again and compared with p2.json; a difference stops the build (_same).
 
 The colours keep one role through the week: an input in the text colour, an
 output, a sum, a value and a switch that is on in C1, a carry in C2, the
-patterns read as negative in C3, an address in C4, what is off or unused in
-the dim grey; WARN marks the overflow only.
+patterns read as negative in C4, an address in C5, what is off or unused in
+the dim grey; WARN marks the overflow only. C3 (mint) is --mark, the one item
+a figure reads out, and marks no data here (since 31 Dec 2026, review 3).
 
 One gate drawing (_gate) serves the gate figures and the adder: the usual
 symbol with its name inside, inputs entering on the left, the output leaving
@@ -60,8 +61,8 @@ CHIPS = json.loads((DATA / "p02_transistors.json").read_text())
 FG, FG2, DIM = style.FG, style.FG2, style.DIM
 OUT = style.C1         # an output, a sum, a value, a switch that is on
 CARRY = style.C2
-NEGATIVE = style.C3    # the patterns that read as negative numbers
-ADDRESS = style.C4
+NEGATIVE = style.C4    # the patterns that read as negative numbers (C3, mint, is --mark: not a data colour)
+ADDRESS = style.C5     # the byte numbers of _cells, on no slide
 PT = style.PX_PT       # one slide pixel in points
 
 FILL_2 = (846, 320)    # the box of cells, on no slide: a `class: fill` slide with two captions, not staged
@@ -115,8 +116,9 @@ def _stage(name, w0, h0):
     """A canvas the size of the box of the figure `name`, for a drawing laid
     out on w0 x h0 units: the drawing is centred in the box and scaled by
     one factor to fit it; text, line widths and markers keep their size.
-    (The states of one slide share the box of the first, the only one a
-    measurement sees: name it for all of them.)"""
+    (The states of one slide share the box of the one it opens on, the only
+    one a measurement sees: name it for all of them. Powers, places and
+    doubling open on their state 2 since 31 Dec 2026.)"""
     W, H = _diagram_box(name, w0, h0)
     fig, ax = style.diagram(W, H)
     s = min(W / w0, H / h0)
@@ -455,7 +457,7 @@ def _steps(ax, x0, x1, y_top, y_bottom, by, last):
 def _powers(state):
     """10³ to 10⁻⁴, one a click: the value divided by ten, 1 off the power."""
     name = f"viz_p02_powers_{state}"
-    fig, ax = _stage("viz_p02_powers_0", 651, 270)
+    fig, ax = _stage("viz_p02_powers_2", 651, 270)
     value, xs = Fraction(1000), [54 + 78 * k for k in range(8)]
     for k in range(state + 1):
         power = 3 - k
@@ -475,7 +477,7 @@ def _places(state):
     """The places of a binary number from 2⁰ to 2⁻⁴, one a click, each half of
     the one before; then three numbers, a click each, their ones added up."""
     name = f"viz_p02_places_{state}"
-    fig, ax = _stage("viz_p02_places_0", 651, 262)
+    fig, ax = _stage("viz_p02_places_2", 651, 262)
     stored = num("binary_places")
     xs = [96 + 58 * k for k in range(5)]
     shown = min(state, 4)
@@ -516,7 +518,7 @@ def _doubling(state):
     assert [t[2] for t in left] == [1, 0, 1] and left[-1][3] == 0
     assert [t[2] for t in right] == [0, 0, 0, 1, 1] and right[4][3] == right[1][0] == 0.2
     name = f"viz_p02_doubling_{state}"
-    fig, ax = _stage("viz_p02_doubling_0", 651, 222)
+    fig, ax = _stage("viz_p02_doubling_2", 651, 222)
     y0, dy = 44, 28
 
     def column(x, start, rows, shown, back=False):

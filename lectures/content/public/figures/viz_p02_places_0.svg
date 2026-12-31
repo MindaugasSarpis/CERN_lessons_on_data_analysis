@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="700.56pt" height="318.96pt" viewBox="0 0 700.56 318.96" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="700.8pt" height="319.2pt" viewBox="0 0 700.8 319.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,18 +20,18 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 318.96 
-L 700.56 318.96 
-L 700.56 0 
+   <path d="M 0 319.2 
+L 700.8 319.2 
+L 700.8 0 
 L 0 0 
-L 0 318.96 
+L 0 319.2 
 z
 " style="fill: none"/>
   </g>
   <g id="axes_1">
    <g id="text_1">
     <!-- 2 -->
-    <g style="fill: #f2f5f9" transform="translate(85.8225 98.165767) scale(0.24 -0.24)">
+    <g style="fill: #f2f5f9" transform="translate(85.856786 98.239631) scale(0.24 -0.24)">
      <defs>
       <path id="SpaceGroteskDiagram-700-3a" d="M 269 0 
 L 269 538 
@@ -76,7 +76,7 @@ z
    </g>
    <g id="text_2">
     <!-- 0 -->
-    <g style="fill: #f2f5f9" transform="translate(102.232258 84.612094) scale(0.1632 -0.1632)">
+    <g style="fill: #f2f5f9" transform="translate(102.267281 84.67576) scale(0.1632 -0.1632)">
      <defs>
       <path id="SpaceGroteskDiagram-700-38" d="M 2074 -90 
 Q 1280 -90 800 348 
@@ -109,7 +109,7 @@ z
    </g>
    <g id="text_3">
     <!-- 1 -->
-    <g style="fill: #7dd3fc" transform="translate(100.4662 134.066328) scale(0.136 -0.136)">
+    <g style="fill: #7dd3fc" transform="translate(100.501591 134.163665) scale(0.136 -0.136)">
      <defs>
       <path id="SpaceGroteskDiagram-400-39" d="M 1645 0 
 L 1645 4134 
