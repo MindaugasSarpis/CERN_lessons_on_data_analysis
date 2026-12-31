@@ -929,34 +929,22 @@ hideInToc: true
 
 # Three Checks of the Machine's 2024 **Difference**
 
-<MachineCheck part="check">
+<MachineCheck part="check"
+  verify="a series against itself plus 0.10 must give 0.00 in every year; both on 1961–1990: 1.18 and 1.18 °C"
+  validate="the reference period of each number, named before the subtraction">
 
-| The check | Must give | The three runs |
-|--|--|--|
-| The same code on GISTEMP and on GISTEMP + 0.10 | 0.00 °C in every year | not asked, not run |
-| Both on 1961–1990: 0.100 and 0.008 subtracted | 1.18 and 1.18 °C | 1.18 and 1.18 in all three |
-| The reference period of each number | named | named, read off the data |
+| The check | The three runs |
+|--|--|
+| GISTEMP against GISTEMP + 0.10: 0.00 °C every year | not asked, not run |
+| Both on 1961–1990: 1.18 and 1.18 °C | 1.18 and 1.18 in all three |
+| The reference period of each number, named | named, read off the data |
 
 </MachineCheck>
 
 <!--
-**Say:** a plain subtraction gives 1.28 − 1.19 = 0.09 °C, the offset of the two baselines; on 1961–1990 both give 1.18. The first check is a known answer again: a series compared with itself must differ by nothing, whatever baseline it is on; a method that reports 0.10 there has measured the baseline. The machines' "up to 0.03" is true: the difference in one year depends on the period both are moved to, because the two series do not drift by the same amount; on 1991–2020 it is 0.029.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# The Three Checks as Verification and **Validation**
-
-<MachineCheck part="check"
-  verify="a series against itself plus 0.10 must give 0.00 in every year; both on 1961–1990: 1.18 and 1.18 °C"
-  validate="the reference period of each number, named before the subtraction" />
-
-<!--
+**Say:** a plain subtraction gives 1.28 − 1.19 = 0.09 °C, the offset of the two baselines; on 1961–1990 both give 1.18, with 0.100 and 0.008 subtracted. The first check is a known answer again: a series compared with itself must differ by nothing, whatever baseline it is on; a method that reports 0.10 there has measured the baseline. The machines' "up to 0.03" is true: the difference in one year depends on the period both are moved to, because the two series do not drift by the same amount; on 1991–2020 it is 0.029.
 **Say:** verification asks whether the result meets its specification: the known answers. Validation asks whether the specification fits the question: which reference period each number is on. The three runs did the second and third checks; none ran the first.
-(~1 min)
+(~2.5 min)
 -->
 
 ---
