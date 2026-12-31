@@ -175,6 +175,7 @@ const readout = computed(() => {
     value: state.seen.includes(p.id) ? p.says : '–',
     on: state.sel === p.id,
     seen: state.seen.includes(p.id),
+    code: p.id === 'what',
   }))
   if (choosing.value) cells.push({ label: 'fixed by', value: fix.value?.says ?? '–', on: !!fix.value && !sel.value, seen: !!fix.value, fix: true })
   return cells
@@ -219,7 +220,7 @@ const instruction = computed(() => (choosing.value ? 'Click the last line, then 
       <DemoReadout>
         <div v-for="r in readout" :key="r.label" class="tbs-cell" :class="{ 'tbs-cell-fix': r.fix }">
           <div class="tbs-cell-label">{{ r.label }}</div>
-          <div class="tbs-cell-value" :class="{ 'tbs-on': r.on, 'tbs-none': !r.seen }">{{ r.value }}</div>
+          <div class="tbs-cell-value" :class="{ 'tbs-on': r.on, 'tbs-none': !r.seen, 'tbs-code': r.code && r.seen }">{{ r.value }}</div>
         </div>
       </DemoReadout>
     </template>
@@ -253,6 +254,8 @@ const instruction = computed(() => (choosing.value ? 'Click the last line, then 
 .tbs-cell-value { color: var(--fg); line-height: 1.35; overflow-wrap: anywhere; }
 .tbs-cell-value.tbs-on { color: var(--accent); }
 .tbs-cell-value.tbs-none { color: var(--dim); }
+/* Python's own line in its own type: the sans face draws ' (U+0027) slanted, so 'numpy' read as typographic quotes */
+.tbs-cell-value.tbs-code { font-family: var(--font-mono); }
 
 /* with `choose`: a button a fix beside the traceback, the chosen fix in a panel that takes the
    rest of the height (it is there, empty, before a choice, so nothing moves). The traceback is
