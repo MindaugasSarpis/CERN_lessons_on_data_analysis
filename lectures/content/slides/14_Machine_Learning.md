@@ -5,7 +5,9 @@ aims: [tool-agnosticism, reproducibility]
 ---
 
 <!--
-**Say:** one file of simulated collisions, labelled signal or background, and one book. From a single cut to one neuron; then the same neuron once for every word, up to the reply of a chat assistant. Every step by hand on numbers of the two files.
+**Say:** one file of simulated collisions, labelled signal or background, and one book. From a single cut to one neuron; then the same neuron once for every word, up to the reply of a chat assistant.
+**Before the lecture:** run the prompt of slide 30 in five new chats, the file attached (lecture page); open opendata.cern.ch/record/328 for slide 32; room on the board for two scores (slide 41).
+**If late, skip in this order:** 50 the parts of GPT-2 (2 min), 39 which word follows which (1.5), 53 the shares at five temperatures (3), 33 rows right at each cut (1.5), the cost press on 11 (1): 9 min.
 (~0.5 min)
 -->
 
@@ -34,6 +36,7 @@ hideInToc: true
 <!--
 **Say:** a selection kept some rows and lost others; today the rule that selects is found by the downhill step.
 **Say:** the collisions are simulated, so the label of every row is known. `-999.0` means "cannot be computed for this collision", not a failed reading.
+**Say:** 250 000 rows build the rules: the training rows. 100 000 other rows are never used in a step and measure the result: the test rows.
 **If asked:** `DER_mass_MMC` has a mean of −48.8 GeV with the marks and 121.9 GeV without.
 (~3 min)
 -->
@@ -45,15 +48,15 @@ class: fill
 
 # The Accuracy of Two Rules on 100 000 **Rows**
 
-<div class="note-text">Accuracy is the share of rows a rule labels right.</div>
+<div class="note-text">Accuracy is the share of rows a rule labels right, here of 100 000 test rows.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p14_opening.svg">
 
 <!--
-**Say:** no rule was built on these 100 000 rows.
-**Ask:** what did the second rule learn, and how can one tell? Hands up: who trusts the second number?
+**Say:** test rows: no rule was built on them; they only count.
+**Ask:** what did the second rule learn, and how can one tell? Hands up: who trusts the second number? (Left open: slide 58 answers it.)
 **Say:** both bars are counted on the same 100 000 rows: "always background" is right on 65 975 of them.
-For the lecturer: the second rule is the best single cut over the 31 columns, found on the training rows; the deck answers it on the slide "What the Classifier at 100% Learned".
+For the lecturer: the second rule is the best single cut over the 30 columns and `Weight`, found on the training rows; the deck answers it on the slide "What the Classifier at 100% Learned".
 (~1.5 min)
 -->
 
@@ -117,12 +120,12 @@ hideInToc: true
   = 0.657
 " />
 
-<div class="note-text mt-md">The baseline is the accuracy of a rule that ignores the features.</div>
+<div class="note-text mt-md">A baseline rule ignores the features. Rules are built on the 250 000 training rows.</div>
 
 <!--
-**Say:** the baseline is counted on the rows the rules are built on, the 250 000 training rows.
+**Say:** the baseline is the accuracy of a rule that ignores the features. Here baseline means that accuracy, not a reference period.
 **Say:** on the 100 000 other rows the same rule gives 0.660, the first bar of the opening.
-**Ask:** a model is right on 70% of the rows. Good?
+**Ask:** a model is right on 70% of the rows. Good? (4 points above always background, 65.7%: not much.)
 **If asked:** always signal: 85 667 ÷ 250 000 = 0.343.
 (~1.5 min)
 -->
@@ -191,7 +194,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-The cut moves from 30 to 60 GeV: the three shares.
+| At 60 GeV | kept | all |
+|--|--|--|
+| signal | 73 445 | 85 667 |
+| background | 80 761 | 164 333 |
+
+The three shares, and the rows right.
 
 </template>
 <template #answer>
@@ -204,6 +212,7 @@ The cut moves from 30 to 60 GeV: the three shares.
 </QuickCheck>
 
 <!--
+**Say:** purity: 73 445 ÷ (73 445 + 80 761); rows right: signal kept plus background removed, 73 445 + 83 572.
 (~1 min)
 -->
 
@@ -219,11 +228,12 @@ class: demo
 <ThresholdCounts src="p14_scores" set="mt" :cut="30" :costs="true" class="fig-fill mt-sm" />
 
 <!--
-**Say:** at 28.4 GeV 174 556 rows are right, 69.8%.
-**Do:** drag the cut to 20 GeV: 0.430, 0.168, 0.571, 69.4%; to 40 GeV: 0.695, 0.314, 0.536, 68.9%.
-**Do:** the cost of a miss to 5: the mark of the cheapest cut moves from 28.4 to 66.7 GeV (signal lost 9161, false alarms 93 490, cost 139 295).
-**Say:** no cut empties both wrong cells: the two histograms overlap. Cost = signal lost × cost of a miss + false alarms × cost of a false alarm; which cut is best depends on the two costs.
-**Ask:** which cost is higher for a trigger, which for a claimed discovery?
+**Say:** most rows right at 28.4 GeV: 174 556, 69.8%. No single cut on any of the 30 columns does better: at best 69 733 of 100 000 test rows. Keep that number for the end.
+**Do:** drag the cut to 40 GeV: 68.9% right.
+**Do:** skip if late: the cost of a miss to 5: the cheapest cut moves to 66.7 GeV, cost 139 295.
+**Say:** no cut empties both wrong cells: the two histograms overlap. Which cut is best depends on the two costs.
+**Ask:** which cost is higher for a trigger, which for a claimed discovery? (A trigger loses a missed collision for ever: a miss costs more. A discovery: a false alarm costs more.)
+**If asked:** 20 GeV: 0.430, 0.168, 0.571, 69.4%. Cost = signal lost × cost of a miss + false alarms × cost of a false alarm.
 (~3 min)
 -->
 
@@ -309,10 +319,12 @@ class: demo
 <PerceptronPlayground src="p14_points" :w1="-0.03" :w2="0" :b="0.9" row="100000" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on the cut at 30 GeV, 174 402 right, 69.8%; row 100000 is ringed, u = −0.650. Press "by hand" (w₂ to 0.04, b to −0.9): 180 403, 72.2%, and u = −1.550 + 1.306 − 0.9 = −1.144. Click another row.
-**Ask:** can any line put the two colours on two sides?
-**If asked:** "doubled" (−0.06, 0.08, −1.8): the same line, the same rows right; u of row 100000 doubles to −2.288. "trained" (−0.0257, 0.0201, −0.316): 178 914, 71.6%, u = −0.988. "always background": 164 333, 65.7%.
-(~3 min)
+**Do:** it opens on the cut at 30 GeV: 174 402 right; row 100000 ringed, u = −0.650.
+**Do:** press "by hand": 180 403 right; u = −1.144.
+**Do:** click another row: its u and ŷ.
+**Ask:** can any line put the two colours on two sides? (No: they overlap; the best line here still leaves 28% of the rows wrong.)
+**If asked:** "doubled" (−0.06, 0.08, −1.8): the same line, the same rows right. "trained": 178 914, u = −0.988. "always background": 164 333.
+(~4 min)
 -->
 
 ---
@@ -402,7 +414,7 @@ class: fill
   \text{sigmoid}(u) = \frac{1}{1 + e^{−u}}
 " />
 
-<div class="note-text mt-md">ŷ = sigmoid(u), the probability of signal, is 0.343 for row <code>100000</code>.</div>
+<div class="note-text mt-md">ŷ = sigmoid(u), the neuron's probability of signal, is 0.343 for row <code>100000</code>.</div>
 
 </div>
 
@@ -452,13 +464,13 @@ class: demo
 <SigmoidShares src="p14_shares" :w1="-0.03" :b="0.9" view="step" row="100000" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the curve has w₂ = 0.
-**Say:** the dots count the 250 000 training rows; the curve is ŷ = sigmoid(w₁ x₁ + b).
-**Do:** it opens on the cut at 30 GeV as a step: ŷ = 1 below 30 GeV, 0 above; the bin of row 100000, 50 to 60 GeV, holds 0.28. Press "sigmoid" (the same w₁ = −0.03, b = 0.9): row 100000 at 51.655 GeV gets 0.343.
+**Say:** dots: the share of signal per 10 GeV of the 250 000 training rows; curve: ŷ = sigmoid(w₁ x₁ + b), with w₂ = 0.
+**Do:** it opens on the step of the cut at 30 GeV; the bin of row 100000 holds 0.28.
+**Do:** press "sigmoid": row 100000 gets 0.343.
 **Ask:** where is ŷ = 0.5 for w₁ = −0.03, b = 0.9? (u = 0: x₁ = 0.9 ÷ 0.03 = 30 GeV.)
-**Do:** w₁ to −0.06: the curve steepens; ŷ = 0.5 moves to 15 GeV (0.9 ÷ 0.06). A weight moved in the step view shows the sigmoid. Press "trained on x₁" (one neuron on x₁ alone, trained): w₁ = −0.0276, b = 0.559; ŷ = 0.5 at 20.3 GeV, row 100000 gets 0.296.
-**If asked:** its mean loss (the next slides) is 0.5696, against 0.5759 for the sigmoid with the cut's weights.
-**Say:** above 90 GeV the shares rise again; one sigmoid of x₁ cannot follow them (For the Curious).
+**Do:** w₁ to −0.06: ŷ = 0.5 moves to 15 GeV.
+**Do:** press "trained on x₁": ŷ = 0.5 at 20.3 GeV; row 100000 gets 0.296.
+**If asked:** moving w₁ while the step is shown switches the view to the sigmoid. Trained on x₁: w₁ = −0.0276, b = 0.559, mean loss 0.5696 against 0.5759. Above 90 GeV the shares rise again; one sigmoid cannot follow them (For the Curious).
 (~2.5 min)
 -->
 
@@ -606,7 +618,7 @@ hideInToc: true
 <div v-click="5" class="note-text mt-sm">After the step: ŷ = 0.400, loss 0.916.</div>
 
 <!--
-**Ask:** row 100000 is signal with ŷ = 0.343: which way must w₁ move?
+**Ask:** row 100000 is signal with ŷ = 0.343: which way must w₁ move? (Up, toward 0: ŷ must rise, and x₁ is positive.)
 **Say:** w₁ raised by 0.0001 takes the loss from 1.06983 to 1.06644: slope −33.9. The same number from the row: the miss y − ŷ, data minus model, times x₁. For w₂ the nudge gives −21.4, and 0.657 × 32.638 = 21.4. The slope of the loss in a weight is minus the miss times that weight's input; the step goes against it, with η = 0.0001. b moves by η (y − ŷ): 0.9001.
 **Say:** why this holds is three rates multiplied (For the Curious).
 **If asked:** a straight line fitted by least squares has the same update; it is derived on this row in For the Curious.
@@ -652,10 +664,10 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** the slide before moved the weights for one row. Here the first eight rows start from the same numbers, the cut at 30 GeV (w₁ = −0.03, w₂ = 0, b = 0.9), and each asks for its own step. The mean of the eight is small, because a gain for one row is a loss for another.
-**Say:** x₁ and y − ŷ of the others: 68.768, −0.238; 162.172, −0.019; 81.417, −0.176; 16.915, −0.597; 13.550, −0.621; 28.862, 0.491; 10.418, 0.357.
-**Say:** the same mean for w₂ is −0.12 and for b −0.018. On all 250 000 rows with η = 0.0001 the mean loss goes from 0.5759 to 0.5701 in 20 000 passes. The slope of a mean loss is the mean of the slopes, so this mean step is downhill for all eight rows together.
-**Ask:** why is the walk in GeV so slow? The input multiplies the step: x₁ reaches 969 and the input of b is 1, so one η cannot suit both.
+**Say:** the first eight rows start from the cut at 30 GeV (w₁ = −0.03, w₂ = 0, b = 0.9), and each asks for its own step. The mean is small: a gain for one row is a loss for another.
+**Say:** the slope of a mean loss is the mean of the slopes, so the mean step is downhill for all eight together.
+**Ask:** why is the walk in GeV so slow? (The input multiplies the step: x₁ reaches 969 and the input of b is 1, so one η cannot suit both.)
+**If asked:** x₁ and y − ŷ of the other seven: 68.768, −0.238; 162.172, −0.019; 81.417, −0.176; 16.915, −0.597; 13.550, −0.621; 28.862, 0.491; 10.418, 0.357. Mean for w₂ −0.12, for b −0.018. All 250 000 rows, η = 0.0001: mean loss 0.5759 → 0.5701 in 20 000 passes.
 (~2 min)
 -->
 
@@ -666,16 +678,19 @@ class: demo
 
 # The Mean Loss, Pass by **Pass**
 
-<div class="note-text">A pass is one mean step over the training rows, each column rescaled to mean 0, spread 1.</div>
+<div class="note-text">A pass is one mean step on columns rescaled to mean 0 and standard deviation 1.</div>
 
 <PerceptronPlayground src="p14_points" mode="train" run="rescaled" :pass="0" row="100000" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** which reaches the lower loss first: rescaled, from 0, with η = 0.5, or in GeV, from the cut, with η = 0.0001?
-**Do:** it opens on "rescaled", pass 0: no line, loss 0.693 = −ln 0.5 (every row ŷ = 0.5), 164 333 right. Play: 0.663 after 1 pass, 0.572 after 10, 0.5527 after 100 and at 3000: w₁ = −0.0257, w₂ = 0.0201, b = −0.316 per GeV. Press "in GeV": 0.5759 at the cut, 0.5701 after 20 000 passes. Rescaled, the loss is below 0.5759 after 9 passes and below 0.5701 after 11.
-**Say:** rescaled: x₁ minus its mean, 49.240 GeV, divided by its standard deviation, 35.345 GeV (x₂: 38.707 and 22.412); row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068. Then one η suits all three numbers. Trained on the rescaled columns: −0.907, 0.451, −0.800; divided by the standard deviations, per GeV.
-**Say:** rows right: 179 629 after one pass, 178 924 at the end (178 914 with the weights rounded as printed): the loss falls and the count falls with it. The rows the steps use are the training set; the rows kept apart to measure the result, in no step, are the test set.
-(~3 min)
+**Ask:** which reaches the lower loss first: rescaled, from 0, with η = 0.5, or in GeV, from the cut, with η = 0.0001? (Rescaled: below the GeV run's final 0.5701 after 11 passes.)
+**Do:** it opens on "rescaled", pass 0: loss 0.693 = −ln 0.5.
+**Do:** play: 0.5527 at 3000 passes.
+**Do:** press "in GeV": 0.5701 after 20 000 passes.
+**Say:** rescaled: x₁ minus its mean, 49.240 GeV, divided by its standard deviation, 35.345 GeV; row 100000: 0.068. Then one η suits all three numbers.
+**Say:** rows right: 179 629 after one pass, 178 924 at the end. The loss keeps falling while the count falls: rows right do not follow the loss.
+**If asked:** back in GeV, w₁ and w₂ divided by the standard deviations, b corrected by the means: −0.0257, 0.0201, −0.316. 178 914 with the weights rounded as printed. x₂: mean 38.707, standard deviation 22.412.
+(~4 min)
 -->
 
 ---
@@ -706,10 +721,9 @@ class: fill
 
 <!--
 **Say:** by hand: w₁ = −0.03, w₂ = 0.04, b = −0.9. A row counts as right on its side of the line, whether ŷ is 0.51 or 0.99; the loss charges for the number ŷ. The trained neuron gives up 1489 right rows and has the lower loss.
-**Say:** the figure: the rows sorted by u into seven groups; across, what the neuron says (the mean ŷ of the group); up, what the rows say (the counted share of signal). On the dashed line the two agree.
-**Say:** u > 1 holds for 21 353 rows by hand and 6949 trained. Test rows right: 72 302 by hand, 71 727 trained.
-**Say:** by hand, 21 353 rows get ŷ of 0.85 on average, and 0.66 of them are signal: too sure. Training lowers the summed loss of these rows by 4775 (mean loss 0.92 → 0.70); on all the others it rises by 1265, so in total it falls by 3510.
-**Say:** the trained neuron agrees within 0.05 from u = −3 to 1 (239 159 rows). At the ends it does not: below −3 it says 0.03 and 0.19 are signal; above 2 it says 0.93 and 0.58 are. One line cannot bend (For the Curious).
+**Say:** the figure: the rows sorted by u into seven groups; across, the mean ŷ of the group; up, the counted share of signal. On the dashed line the two agree.
+**Say:** by hand, 21 353 rows get ŷ of 0.85 on average, and 0.66 of them are signal: too sure.
+**If asked:** the loss split by rows, the test counts and the groups are on the lecture page.
 (~2 min)
 -->
 
@@ -768,8 +782,9 @@ hideInToc: true
 />
 
 <!--
+**Prepared:** the prompt run in five new chats before the lecture (lecture page, "For the lecturer").
 **Say:** five new sessions on 22 December 2026, the file given; run 3 a smaller model, the other four one model. Each ran code: boosted trees (many small cuts added up) on the 30 columns, `Weight` and `KaggleWeight` left out, `-999.0` as missing, the baseline given. Three of the five said why the weights stay out; run 2: "The weights are derived from the label, so using them would leak the answer."
-**Say:** what to check is still there: each chose its own test rows (`b` and `v` together, `b` and `v` apart, or `v` only). Only run 3 gave a number for our 100 000 test rows: 84.1%, beside our 75.1%. Three picked a cut on the test rows and reported a score from it.
+**Say:** what to check is still there: each chose its own test rows: our 100 000 test rows with 450 000 others of the file, the two sets apart, or the 450 000 only. Only run 3 gave a number for our 100 000 test rows: 84.1%, beside our 75.1%. Three picked a cut on the test rows and reported a score from it.
 (~3 min)
 -->
 
@@ -837,11 +852,11 @@ class: cern
 <div class="note-text mt-sm">opendata.cern.ch/record/328</div>
 
 <!--
-**Say:** √N<sub>bkg</sub> is the scatter of the background count.
-**Say:** signal among the kept rows: 0.340, 0.553, 0.666; among the collisions they stand for: 0.17%, 0.77%, 1.2%. Three rows right in four, and 1 kept collision in 85 is a Higgs boson: the rows of the file are not in the proportion of recorded collisions. `Weight` is how a result is counted; it is never what a rule may read.
-**Say:** the background count scatters by its root, 170; the 342 signal collisions are 2.0 times that. No sideband is measured here: the background comes from the simulation and is taken as exact. With a background read off sidebands the root would hold their ± too.
-**Say:** N is a sum of the column `KaggleWeight`: the test rows' `Weight` multiplied by one number per label (8.21 signal, 8.14 background), so that these 100 000 rows stand for all 692 and 411 000 collisions. Summed by `Weight` itself, the kept rows give 41.6 and 3547.1.
-**If asked:** how exact is it? The 9140 background rows that make 28 889 scatter by √(sum of the squared weights) = 404: these test rows alone do not know the background to 170. A result needs many more simulated rows.
+**Prepared:** opendata.cern.ch/record/328 open in a tab.
+**Say:** N is a sum of `KaggleWeight`: the test rows' `Weight` times 8.21 for signal, 8.14 for background, so that these 100 000 rows stand for all 692 and 411 000 collisions.
+**Say:** two kept rows in three are signal (0.666), but only 1 kept collision in 85 is a Higgs boson: the rows of the file are not in the proportion of recorded collisions. `Weight` is how a result is counted, never what a rule may read.
+**Say:** √N<sub>bkg</sub> = 170 is the scatter of the background count; 342 is 2.0 times that. This is z, with the background known exactly (simulated, no sideband).
+**If asked:** how exact? The 9140 background rows behind 28 889 scatter by √(sum of the squared weights) = 404, more than 170: a result needs many more simulated rows. Summed by `Weight` itself the kept rows give 41.6 and 3547.1.
 (~2.5 min)
 -->
 
@@ -861,10 +876,11 @@ At ŷ = 0.5 the neuron gets 75 058 test rows right, and $N_{\text{sig}} \div \
 <ThresholdCounts src="p14_scores" set="neuron30" :cut="0.5" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the neuron on 30 columns.
-**Ask:** does the cut with the most rows right also give the largest N<sub>sig</sub> ÷ √N<sub>bkg</sub>?
-**Do:** cut to 0.41: N<sub>sig</sub> ÷ √N<sub>bkg</sub> is largest, 2.05, with 74 688 rows right against 75 058 at 0.5. To 0.3: 1.93; to 0.7: 70 815 right.
-**Say:** the most rows right is not the best search: a search counts kept collisions against the scatter of the background.
+**Skip if late.**
+**Ask:** does the cut with the most rows right also give the largest N<sub>sig</sub> ÷ √N<sub>bkg</sub>? (No: the largest, 2.05, is at 0.41, with 74 688 rows right against 75 058 at 0.5.)
+**Do:** cut to 0.41: N<sub>sig</sub> ÷ √N<sub>bkg</sub> = 2.05.
+**Say:** a search counts kept collisions against the scatter of the background, not rows right.
+**If asked:** at 0.3: 1.93; at 0.7: 70 815 right.
 (~1.5 min)
 -->
 
@@ -875,14 +891,14 @@ class: demo
 
 # The **Scores** with and without `Weight`
 
-<div class="note-text">With <code>Weight</code> added, 75 058 rows right become 95 091; its weight is −11.1.</div>
+<div class="note-text">Adding <code>Weight</code> takes 75 058 rows right to 95 091; its rescaled weight is −11.1.</div>
 
 <ThresholdCounts src="p14_scores" set="neuron30" alt="neuron30_weight" :cut="0.5" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the next largest weight is 0.76.
-**Do:** at 0.5, press "add Weight": the two histograms part; signal lost 646, false alarms 4263. N<sub>sig</sub> ÷ √N<sub>bkg</sub> shows "–": a recorded collision has no `Weight` to read.
-**Say:** more passes raise 95 091 further (94 150 after 1000 passes); the test rows hold `Weight` too, so they cannot show the leak.
+**Do:** at 0.5, press "add Weight": the histograms part; 95 091 right. N<sub>sig</sub> ÷ √N<sub>bkg</sub> shows "–": a recorded collision has no `Weight`.
+**Say:** the test rows hold `Weight` too, so they cannot show the leak. The next largest weight is 0.76.
+**If asked:** 94 150 after 1000 passes, 95 091 after 3000, and still rising. Signal lost 646, false alarms 4263.
 (~1.5 min)
 -->
 
@@ -985,6 +1001,7 @@ hideInToc: true
 <div class="note-text mt-md">The text holds 15 303 different pairs of neighbouring words.</div>
 
 <!--
+**Skip if late.**
 **Say:** the counts are a tally keyed by the word before.
 **Say:** P(of | piece), by counting: count by key, then divide by the key's count. "decompose" stands once, before "water": its share is 1 ÷ 1, from one place of the text.
 **Say:** J. R. Firth, 1957: "You shall know a word by the company it keeps."
@@ -1003,9 +1020,11 @@ class: demo
 <NextWordCounts src="p14_text" word="of" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on "of": the 330, a 63, this 58, and 220 more. Button "piece": of 51 of 57, one long bar; every bar is a share on the same scale from 0 to 1. The text at the left shows sentences with the word, the word after it underlined.
-**Ask:** before "generate" on "most frequent": what will it write after "because"?
-**Do:** press the button "because", then "generate" on "most frequent": "because the air and the air and the air …". Switch to "drawn": "because of the light the bladder will do not merely let us and". "generate" again: "because when i am about to do not sour it still higher you".
+**Do:** it opens on "of": eight bars, from the 330, a 63, this 58, then "… 220 more".
+**Do:** button "piece": one long bar, "of", 51 of 57.
+**Ask:** what will "most frequent" write after "because"? (A loop: "because the air and the air and the air …".)
+**Do:** "because", then "generate" on "most frequent": the loop.
+**Do:** switch to "drawn", then "generate": a new line at each press.
 **Say:** in the drawn line every pair of neighbouring words stands in the text; the line as a whole does not.
 (~3 min)
 -->
@@ -1034,10 +1053,11 @@ class: room
 </div>
 
 <!--
-**Do:** the steps for the room: read the question and the answer so far; one row of seats says the next word aloud; compare the text with the model. One click per word. The blank stands on the slide first: one row of seats agrees on the next word of the answer and says it aloud; the click shows the text's word, the counted model's and the next blank. Two scores on the board: the room's places right of 7, and the counted model's 2.
+**Props:** none; room on the board for two scores, the room's places right of 7 and the counted model's.
+**Do:** one click per word. The blank stands first; one row of seats says the next word aloud; the click shows the text's word, the counted model's and the next blank.
 **Say:** the counted model is right at 2 of 7 places.
-**Ask:** at "in the ___": which words did the room use that the counted model cannot see?
-**Say:** the counted model reads one word: after "water" it says "and", after "the" it says "air". "finds" stands once in the text, before "oxygen": the counted model is sure, from one place.
+**Ask:** at "in the ___": which words did the room use that the counted model cannot see? (The earlier ones, "potassium", "oxygen", "water": the model reads only "the" and says "air".)
+**Say:** "finds" stands once in the text, before "oxygen": the counted model is sure, from one place.
 (~5 min)
 -->
 
@@ -1172,11 +1192,10 @@ hideInToc: true
 <div class="note-text mt-sm">Pretraining is this step, on a very large text.</div>
 
 <!--
-**Say:** pretraining takes this step on the mean loss of the next word.
-**Say:** the shares in the text are 0.938, 0.026, 0.020, 0.017 (the slide before). The update of the neuron, the miss times the input, for four neurons at once. With η = 1 and scores starting at 0, the new score is the miss. At a place where the text goes on with "the", y is 1 for "the" and 0 for the three others. The miss of "the" there is 1 − 0.250 = 0.750; at the 22 other places it is 0 − 0.250. The mean over the 352 places: (330 × 0.750 − 22 × 0.250) ÷ 352 = 0.688, the share in the text minus the share of the model. The input is 1, "the last word is of", so the step is η times the miss; η = 1.
-**Say:** the check is the nudge again: raise the score of "the" by 0.01 and the mean loss falls from 1.3863 to 1.3794, a slope of −0.69, which is minus the miss.
-**Say:** the mean loss: ln 4 = 1.386 with equal shares, 0.846 after one step, 0.302 after 1000, and no lower: the shares are then the text's. No step took a ln, and still the scores arrive at the ln of the counts, up to one constant: 2.8656 − (−1.1417) = 4.007 = ln 330 − ln 6.
-**If asked:** a word that never follows "of" has a miss below 0 at every step: its score keeps falling and its share never reaches 0.
+**Say:** the update of the neuron, the miss times the input, for four neurons at once. The input is 1 ("the last word is of") and η = 1, so the new score is the miss.
+**Say:** the miss of "the": its share in the text minus the model's, 0.938 − 0.250 = 0.688.
+**Say:** the mean loss: 1.386 with equal shares, 0.846 after one step, 0.302 after 1000 steps, and no lower: the shares are then the text's. Pretraining is this step on the mean loss of the next word.
+**If asked:** the nudge: the score of "the" up by 0.01 takes the mean loss from 1.3863 to 1.3794, a slope of −0.69, minus the miss. The 0.688 place by place: (330 × 0.750 − 22 × 0.250) ÷ 352. After 1000 steps the scores are the ln of the counts up to one constant: 2.8656 − (−1.1417) = 4.007 = ln 330 − ln 6. A word that never follows "of" has a share that falls for ever and never reaches 0.
 (~2.5 min)
 -->
 
@@ -1196,15 +1215,15 @@ Each word holds two trained numbers; a next word scores $u = w_1 x_1 + w_2 x_2 +
 <WordLists src="p14_wordlists" word="will" :pass="3000" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the two numbers are x₁ and x₂.
-**Say:** the scores then go through softmax.
-**Do:** it opens after 3000 passes, mean loss 4.86, on "will": its nearest words are may, would, must, cannot, should, can. Pass 0: one clump, loss 7.80, and the nearest are weight, and, me, power. Pass 100: 5.30. Back to 3000; press "centre", where the seven names stand apart, then "all". Chip "piece": quantity, full, nature, form, part, bulk.
-**Do:** chip "of", then "next word": the two numbers of "of" (0.227, −0.776); the score of "the" written out, 3.030 × 0.227 + (−1.978) × (−0.776) + 6.666 = 8.889; the bars of the shares, the counted shares beside them. Chip "because", then "draw" three times: "i", "must", "shall". Each press draws one word from the bars and appends it, and that word's two numbers are the next input.
-**Say:** the neuron of the collisions, 2450 times: one for each next word. Its two inputs are no longer measured; they are two numbers of the word before, and they are trained too. Raise x₁ of "of" by 0.01 and u of "the" rises by 3.030 × 0.01 = 0.030; raise w₁ by 0.01 and it rises by 0.227 × 0.01 = 0.002. The loss has a slope in both, so the step moves both.
-**Say:** words that are followed by the same words end up near each other. The model was given the order of the words and no list of verbs.
-**Say:** 12 250 numbers in place of a table of 6.0 × 10⁶ cells, of which the text fills 15 303. Two numbers cannot hold what the table holds: mean loss 4.86 against 3.16 for the counted pairs. They also spread a certainty the counts took from one place: "decompose" stands once, before "water"; the counted share is 1, the two numbers say 0.038.
-**If asked:** trained on Lectures I–V and tried on Lecture VI: 5.43 after 300 passes, 5.60 after 3000; the counted table has the share 0 at 2412 of the 6022 pairs (For the Curious).
-(~4 min)
+**Say:** the neuron of the collisions, 2450 times, one for each next word. Its two inputs are two trained numbers of the word before; the scores go through softmax.
+**Do:** it opens after 3000 passes on "will": nearest may, would, must, cannot, should, can.
+**Do:** pass 0: one clump, mean loss 7.80; back to 3000: 4.86.
+**Do:** chip "of", then "next word": u of "the" = 8.889, written out.
+**Do:** chip "because", then "draw": one word drawn and appended.
+**Say:** words followed by the same words end up near each other; the model was given no list of verbs.
+**Say:** 12 250 numbers in place of a table of 6.0 × 10⁶ cells; mean loss 4.86 against 3.16 for the counted pairs.
+**If asked:** "decompose" before "water": counted share 1, the two numbers 0.038. Trained on Lectures I–V, tried on VI: 5.43 after 300 passes, 5.60 after 3000 (For the Curious). x₁ of "of" up by 0.01: u of "the" up by 0.030; w₁ up by 0.01: up by 0.002.
+(~5 min)
 -->
 
 ---
@@ -1258,11 +1277,11 @@ class: fill
 </div>
 
 <!--
-**Say:** in the mean, "the" falls from 0.94 to 0.13 and potassium rises from 0.02 to 0.29.
-**Ask:** in "a piece of ___", which of the three words tells you the next one?
-**Say:** the last word asks, every word answers. "of" asks with the two numbers (3, 0); "piece" holds (1, 0); "a" and "of" itself hold (0, 0): lists of the kind every word has, set by hand here. The multiply-and-add is the neuron's score. Softmax of 0, 3, 0 gives the weights 0.045, 0.909, 0.045; they add to 1, so the weighted sum is already the mean. The row of results: the 0.13, wood 0.34, potassium 0.29, paper 0.24, acid 0.00.
-**Say:** the first choice is now wood; the text holds potassium, with 0.29. Its loss falls from −ln (7 ÷ 352) = 3.92 to −ln 0.292 = 1.23.
-**Say:** here each word answers with a counted row, so that every number can be checked. In a trained model it answers with a list of numbers, and the scores of the next word are computed from the mixed list, as in the demo of two numbers.
+**Ask:** in "a piece of ___", which of the three words tells you the next one? ("piece": it says what the piece is made of.)
+**Say:** the last word asks, every word answers. "of" asks with (3, 0); "piece" holds (1, 0); "a" and "of" hold (0, 0), set by hand here. Softmax of 0, 3, 0 gives the weights 0.045, 0.909, 0.045.
+**Say:** each row is shared out over the five words: "a" 4 of 51 = 0.078, "piece" 6 of 19 = 0.316, "of" 7 of 352 = 0.020.
+**Say:** in the mean, "the" falls from 0.94 to 0.13 and potassium rises from 0.02 to 0.29; the first choice is now wood, 0.34. The loss of potassium falls from 3.92 to 1.23.
+**If asked:** in a trained model each word answers with a list of numbers, and the next word's scores are computed from the mixed list.
 (~3 min)
 -->
 
@@ -1278,13 +1297,14 @@ class: demo
 <AttentionLines src="p14_attention" context="piece" :score="3" :rules="true" class="fig-fill mt-sm" />
 
 <!--
-**Say:** weights computed from the lists fit both contexts.
-**Do:** it opens on "a piece of", score 3: weights 0.045, 0.909, 0.045, mean loss 1.28 over the 8 places of the text (potassium 4, paper 3, wood 1). Score to 3.5: 1.25. To 0: three equal weights, 2.03. To 6: 1.21; it cannot go below 1.20. Back to 3.
-**Ask:** before the switch: in "of the carbonic ___", which word should get the weight?
-**Do:** switch to "of the carbonic": the 0.909 moves to the last word, acid 0.93, mean loss 0.07; at 0 it is 0.70. The lines "at the score 3" read, for potassium: 1.23 by the lists, 1.23 with the weight always two back, 3.33 always one back; for acid: 0.07, 0.88, 0.07.
-**Say:** the 3 was set by hand; the downhill step would raise it. From 3 to 3.5 the mean loss falls from 1.28 to 1.25: the loss has a slope in the score, and the step that moved the four scores moves the lists that make it.
-**Say:** −ln p of "acid" after "of the carbonic": 0.88 with the weight always two back, 0.07 by the lists. A fixed place is right in one of the two contexts. Weights computed from the lists are right in both: "carbonic" holds (0, 1) and asks (0, 3).
-(~3 min)
+**Do:** it opens on "a piece of", score 3: mean loss 1.28.
+**Do:** score to 0: equal weights, 2.03; to 6: 1.21. Back to 3.
+**Ask:** in "of the carbonic ___", which word should get the weight? ("carbonic", the last word: carbonic acid.)
+**Do:** switch to "of the carbonic": the 0.909 moves to the last word; acid 0.93, mean loss 0.07.
+**Say:** the loss has a slope in the score, so the downhill step would raise the 3 and move the lists that make it.
+**Say:** a fixed place is right in one of the two contexts; weights computed from the lists are right in both.
+**If asked:** the 8 places are those of the 28 "a piece of" where one of the five words follows (potassium 4, paper 3, wood 1). −ln p of "acid": 0.88 with the weight always two back, 0.07 by the lists. The loss cannot go below 1.20.
+(~4 min)
 -->
 
 ---
@@ -1312,11 +1332,11 @@ hideInToc: true
 <div class="note-text mt-sm">A parameter is a number set by training; a layer is one round of attention.</div>
 
 <!--
-**Say:** GPT-2: a language model OpenAI published in 2019 together with its trained numbers, so its parts can be counted. The paper has four sizes, 12 to 48 layers; these are the numbers of the largest.
-**Say:** the same parts, more of each. A layer is one round: every token's list is mixed by attention with the lists before it, then passed through neurons; the lists that come out are the input of the next round. A round holds about 12 tables of 1600 × 1600 numbers: four for attention, eight for its neurons. 48 rounds: 1.47 × 10⁹. With the lists of the 50 257 pieces: 1.55 × 10⁹; the paper's table says 1542 million. The weights of the 50 257 sums are these same lists, used a second time, so they are counted once; the lecture's own model keeps two sets.
-**Say:** the scores of the next token: here 2450 weighted sums of 2 numbers, in GPT-2 50 257 weighted sums of 1600. The context is what the model reads at once: 1 word here, 3 with attention; 1024 tokens in GPT-2. Every pair of them can have a score: 1024 × 1024 = 1 048 576 cells, half of them unused, because a token does not look ahead; and a round asks with several lists side by side (heads), each with such a table of its own. Faraday's six lectures are 33 236 words: at the last word, 32 212 are out of reach. GPT-2 was trained on 40 GB of text, about 220 000 times the six lectures.
-**If asked:** 1024 tokens is the context of 2019; later models read more at once, and the documentation of the tool in use gives its number.
-**If asked:** GPT-3, 2020: 96 layers, lists of 12 288 numbers, a context of 2048 tokens; 12 × 12 288² × 96 = 1.74 × 10¹¹, and the paper says 175.0 billion. Each parameter is about one multiply-add per token: the work a graphics card does side by side.
+**Skip if late.**
+**Say:** GPT-2: a language model OpenAI published in 2019 with its trained numbers, so its parts can be counted; these are the numbers of the largest of its four sizes.
+**Say:** a layer is attention, then neurons: about 12 tables of 1600 × 1600 numbers; × 48 layers = 1.47 × 10⁹; with the lists of the 50 257 pieces, 1.55 × 10⁹. The paper says 1542 million.
+**Say:** context: 1 word here, 3 with attention, 1024 tokens in GPT-2.
+**If asked:** the 50 257 sums reuse the pieces' lists, so they are counted once. A round asks with several lists side by side (heads). GPT-2 was trained on 40 GB of text. GPT-3, 2020: 96 layers, lists of 12 288 numbers, 12 × 12 288² × 96 = 1.74 × 10¹¹; the paper says 175.0 billion. Later models read more at once; the tool's documentation gives its number.
 (~2 min)
 -->
 
@@ -1374,10 +1394,12 @@ class: demo
 <SoftmaxTemperature src="p14_text" prompt="of" :words="['the', 'wood', 'potassium', 'paper']" :scores="[5.799, 2.197, 1.946, 1.792]" :t="1" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before the chip 0.1: what does the model write after "of", every time?
-**Do:** it opens on 0.938, 0.026, 0.020, 0.017; two draws agree with probability 0.880. Chip 0.1: the share of "the" is 1.000; "draw": twenty times "the". Chip 2: the 0.692, potassium 0.101; "draw": the 16, wood 1, potassium 1, paper 2; "draw" again: 15, 1, 1, 3.
-**Say:** the same shares, two presses, two tallies: a reply is drawn. No temperature makes potassium the first choice: the order of the scores stays.
-**If asked:** chip 3: 0.543, 0.164, 0.150, 0.143. Chip 0.5: the 0.998. At 1, two presses: 20, 0, 0, 0 and 17, 3, 0, 0.
+**Skip if late.** (Its point, a reply is drawn, is said on the slide before.)
+**Ask:** before the chip 0.1: what does the model write after "of", every time? ("the": its share becomes 1.000.)
+**Do:** chip 0.1, then "draw": twenty times "the".
+**Do:** chip 2, then "draw": about 16 times "the", the rest the three others; "draw" again: another tally.
+**Say:** a reply is drawn. No temperature makes potassium the first choice: the order of the scores stays.
+**If asked:** chip 3: 0.543, 0.164, 0.150, 0.143; chip 0.5: the 0.998.
 (~3 min)
 -->
 
@@ -1463,10 +1485,10 @@ hideInToc: true
 <div class="note-text mt-md">In a tool call the model writes a program; the tool runs it.</div>
 
 <!--
-**Say:** the tool appends the program's output to the text.
-**Say:** unpacked, the file is 195.5 MB of text. The program read it, all of it; the model read what the program printed. The model writes text that is a program. The tool around the model, not the model, runs the program on the file and appends what it printed to the session's text. The model then continues that text: "84.2%" is 0.8415… read off the appended line.
-**Say:** the number was computed by Python. The choices were drawn by the model: which rows to test on, which columns, which method. Five runs of this prompt gave 84.1 to 84.2%. The four of one model tested on two different sets of rows, the one of a smaller model on a third; three chose a cut on the rows they then scored.
-**Say:** a number in a reply is as good as the printed line it was copied from. A sentence about the code is drawn like any other sentence: run 2 wrote "300 iterations at most" over code that sets 500.
+**Say:** unpacked, the file is 195.5 MB of text. The program read all of it; the model read what the program printed. The tool, not the model, runs the program and appends the output to the session's text; "84.2%" is 0.8415… read off that line.
+**Say:** the number was computed by Python; the choices were drawn by the model: which rows, which columns, which method. Three of five runs chose a cut on the rows they then scored.
+**Say:** a sentence about the code is drawn like any other: run 2 wrote "300 iterations at most" over code that sets 500.
+**If asked:** auc: the area under the ROC curve (For the Curious); 1 for a perfect rule, 0.5 for one that ignores the features.
 (~2.5 min)
 -->
 
@@ -1489,8 +1511,13 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** five things the model does, each seen in this lecture, and the check that follows from it. Seen today: "oxygen does not support combustion" at 1.2 × 10⁻⁵; two draws agree 0.880, and four runs of one model chose two sets of test rows; a file of 195.5 MB of which the model read the printed lines; 0.8415854545454545 printed by Python, copied as 84.2%; three of five runs chose a cut on the test rows. A statement is a likely continuation, not a lookup: open the source. A reply is drawn: ask more than once; one model alone chose two sets of test rows in four runs. It reads what is in its context, here what its program printed: count the rows yourself. Digits are tokens unless a program computed them: find the line the program printed. A choice comes with every answer and the reply may not name it: ask which rows, which columns, which cut.
-**Say:** four of the five set the reply against what was asked for: verification. The last sets what was asked for against the question: validation.
+**Say:** one line per row, each seen today:
+**Say:** 1.2 × 10⁻⁵ for a false sentence → open the source.
+**Say:** two draws agree 0.880; four runs chose two sets of rows → ask five times.
+**Say:** the program read 195.5 MB, the model read the printed lines → count the rows yourself.
+**Say:** 0.8415… copied as 84.2% → find the printed line.
+**Say:** three of five chose a cut on the test rows → ask which rows.
+**Say:** the first four set the reply against what was asked for: verification. The last sets what was asked for against the question: validation.
 (~2 min)
 -->
 
@@ -1525,8 +1552,8 @@ class: fill
 
 <!--
 **Say:** every bar is a rule built today, on the same 100 000 test rows: 66.0, 69.7, 72.3, 71.7, 75.1, 95.1, 100.0%. The rule at 100% is one cut, on `Weight`, a column no recorded collision has.
-**Say:** the check log: the prediction is for a cut without `Weight`; the count and the 31 columns left out in turn are for the one cut at 100%.
-**Say:** the row of slide 6: the cut, the neuron by hand, the trained neuron and the 30 columns all call it background (ŷ = 0.34, 0.24, 0.27, 0.40). With `Weight` its product alone is −11.14 × (−0.877) = +9.77, and ŷ is 0.79; the cut on `Weight` calls it signal, 0.00081 < 0.01. That is what the rule at 100% learned.
+**Say:** the check log: the prediction (slide 11: no single cut above 69 733) is for a cut without `Weight`; the count, and the 30 columns and `Weight` left out in turn, are for the one cut at 100%.
+**Say:** the row of "The Columns of One Collision": the cut, the neuron by hand, the trained neuron and the 30 columns all call it background (ŷ = 0.34, 0.24, 0.27, 0.40). With `Weight` its product alone is −11.14 × (−0.877) = +9.77, and ŷ is 0.79; the cut on `Weight` calls it signal, 0.00081 < 0.01. That is what the rule at 100% learned.
 (~1.5 min)
 -->
 
@@ -1661,7 +1688,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-The window network: the slope of the loss in a weight of a hidden neuron is the miss, times the output neuron's weight on it, times that neuron's own slope, times its input: one product of rates per link, from the output back to the inputs.
+The window network: the slope of the loss in a weight of a hidden neuron is minus the miss, times the output neuron's weight on it, times that neuron's own slope, times its input: one product of rates per link, from the output back to the inputs.
 
 </div>
 
