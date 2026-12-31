@@ -17,12 +17,13 @@
 
   The plot: one logarithmic axis from 10^lo to 10^hi, a mark every power of
   ten, and left of a break in the axis the place of 0. On it the difference
-  of each code from the expected value (a dot, --ok while its test passes,
-  --warn while it fails) and, quieter, the last digit written. The tolerance
-  is the vertical line with the round handle: a press or a drag in the plot
-  moves it (in whole steps of the slider; onto the 0 left of the break:
-  tolerance 0). Left of it the differences that pass, right of it those that
-  fail. Under the plot the two tests, a card each: its name, "passes" or
+  of each code from the expected value (a dot: the right code in
+  --demo-mark, the other in --demo-c2) and, quieter, the last digit written.
+  The tolerance, the thing moved, is the vertical line with the round handle
+  in --demo-c1: a press or a drag in the plot moves it (in whole steps of the
+  slider; onto the 0 left of the break: tolerance 0). Left of it, tinted with
+  --demo-c1, the differences that pass; right of it those that fail. --ok and
+  --warn only for the words "passes" and "fails" and the verdict. Under the plot the two tests, a card each: its name, "passes" or
   "fails", and its line in numbers.
 
   What is computed here: a code's difference, |Number(result) −
@@ -223,8 +224,8 @@ const label = computed(() => (ready.value
             <text class="tw-text tw-quiet dm-halo" :x="g.last.x" :y="g.low - 12" text-anchor="middle">{{ g.last.text }}</text>
 
             <template v-for="c in g.codes" :key="c.id">
-              <line class="tw-stem" :class="c.pass ? 'tw-pass' : 'tw-fail'" :x1="c.x" :x2="c.x" :y1="g.top" :y2="g.b" />
-              <circle class="tw-dot" :class="c.pass ? 'tw-pass' : 'tw-fail'" :cx="c.x" :cy="g.top" r="5.5" />
+              <line class="tw-stem" :class="c.id === file.right.id ? 'tw-right' : 'tw-other'" :x1="c.x" :x2="c.x" :y1="g.top" :y2="g.b" />
+              <circle class="tw-dot" :class="c.id === file.right.id ? 'tw-right' : 'tw-other'" :cx="c.x" :cy="g.top" r="5.5" />
               <text class="tw-text dm-halo" :x="c.tx" :y="g.top - 30" :text-anchor="c.anchor">{{ c.label }}</text>
               <text class="tw-text dm-halo" :x="c.tx" :y="g.top - 12" :text-anchor="c.anchor">{{ c.size }}</text>
             </template>
@@ -247,7 +248,7 @@ const label = computed(() => (ready.value
         <div class="tw-tests">
           <div v-for="t in tests" :key="t.id" class="tw-test">
             <div class="tw-head">
-              <span class="tw-name"><i class="tw-light" :class="t.pass ? 'tw-light-pass' : 'tw-light-fail'" /><code>{{ t.name }}</code></span>
+              <span class="tw-name"><i class="tw-light" :class="t.id === file.right.id ? 'tw-light-right' : 'tw-light-other'" /><code>{{ t.name }}</code></span>
               <span :class="t.pass ? 'tw-ok' : 'tw-warn'">{{ t.pass ? 'passes' : 'fails' }}</span>
             </div>
             <div class="tw-num">{{ t.abs }}</div>
@@ -272,22 +273,22 @@ const label = computed(() => (ready.value
 <style scoped>
 .tw-main { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0.5rem; min-width: 0; min-height: 0; }
 
-.tw-zone-pass { fill: color-mix(in srgb, var(--ok) 14%, transparent); stroke: none; }
-.tw-zone-fail { fill: color-mix(in srgb, var(--warn) 14%, transparent); stroke: none; }
-.tw-tol { stroke: var(--fg); stroke-width: 2; }
-.tw-knob { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+.tw-zone-pass { fill: color-mix(in srgb, var(--demo-c1) 12%, var(--bg)); stroke: none; }
+.tw-zone-fail { fill: none; stroke: none; }
+.tw-tol { stroke: var(--demo-c1); stroke-width: 2; }
+.tw-knob { fill: var(--demo-c1); stroke: var(--bg); stroke-width: 1.5; }
 .tw-stem { stroke-width: 1.7; }
-.tw-stem.tw-pass { stroke: var(--ok); }
-.tw-stem.tw-fail { stroke: var(--warn); }
+.tw-stem.tw-right { stroke: var(--demo-mark); }
+.tw-stem.tw-other { stroke: var(--demo-c2); }
 .tw-stem-quiet { stroke: var(--dim); stroke-width: 1; stroke-dasharray: 4 4; }
 .tw-dot { stroke: var(--bg); stroke-width: 1.5; }
-.tw-dot.tw-pass { fill: var(--ok); }
-.tw-dot.tw-fail { fill: var(--warn); }
+.tw-dot.tw-right { fill: var(--demo-mark); }
+.tw-dot.tw-other { fill: var(--demo-c2); }
 .tw-text { fill: var(--fg); font-size: var(--fig-tick-label); }
 .tw-quiet { fill: var(--dim); }
 .tw-word { font-size: var(--fig-axis-label); }
-.tw-word-pass { fill: var(--ok); }
-.tw-word-fail { fill: var(--warn); }
+.tw-word-pass { fill: var(--fg-2); }
+.tw-word-fail { fill: var(--dim); }
 
 .tw-tests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; min-width: 0; }
 .tw-test {
@@ -304,8 +305,8 @@ const label = computed(() => (ready.value
 .tw-name { display: inline-flex; align-items: baseline; gap: 0.45rem; }
 .tw-name code { font-family: var(--font-mono); font-size: 0.9rem; color: var(--fg); background: none; border: none; padding: 0; }
 .tw-light { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; }
-.tw-light-pass { background: var(--ok); }
-.tw-light-fail { background: var(--warn); }
+.tw-light-right { background: var(--demo-mark); }
+.tw-light-other { background: var(--demo-c2); }
 .tw-num { color: var(--fg); }
 .tw-ok { color: var(--ok); }
 .tw-warn { color: var(--warn); }
