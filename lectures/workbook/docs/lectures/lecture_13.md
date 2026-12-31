@@ -92,22 +92,22 @@ question is put in the note and answered on slide 58.
 ### The trigger (slides 5–27)
 
 Bunches of protons cross every 25 ns, 40 million times a second; each
-crossing is one picture of the detector. At LHCb about 30 million of
-these a second hold collisions, and the detector reads all of them out:
+crossing is one picture of the detector. In 2022–2026 about 30 million
+of these a second held collisions at LHCb, and the detector read all of them out:
 40 Tbit/s, 5 TB a second, about 170 kB a crossing (LHCb's Allen paper,
 2020). A laptop disk of 1 TB would be full after 0.2 s. After its two
-software levels LHCb writes about 10 GB a second to storage (LHCb, arXiv:2502.09557,
+software levels LHCb wrote about 10 GB a second to storage (LHCb, arXiv:2502.09557,
 2025): one byte in 500.
 
-A trigger decides, crossing by crossing, what is stored. ATLAS: its first
-level, on FPGAs, accepts up to 100 kHz "at a fixed latency … below
-2.5 µs"; its software level writes about 3 kHz (ATLAS, JINST 19 (2024)
+A trigger decides, crossing by crossing, what is stored. In the run of
+2022–2026, ATLAS: its first level, on FPGAs, accepted up to 100 kHz "at a fixed latency … below
+2.5 µs"; its software level wrote about 3 kHz (ATLAS, JINST 19 (2024)
 P06029): 1 in 400, then 1 in 33, overall 1 in 13 333. CMS: up to 110 kHz
 "within a fixed latency of about 4 µs", then about 5 kHz in Run 3 (CMS,
-CERN-EP-2023-136). LHCb since 2022: about 500 graphics cards reconstruct
-every crossing with collisions and keep about 1 MHz of 30 MHz ("reduces
+CERN-EP-2023-136). LHCb: about 500 graphics cards reconstructed
+every crossing with collisions and kept about 1 MHz of 30 MHz ("reduces
 the event rate from 30 MHz to approximately 1 MHz", with tunings
-"typically between 0.5 and 1.5 MHz"), and CPUs then select what is
+"typically between 0.5 and 1.5 MHz"), and CPUs then selected what was
 written. The looser a first level, the more the next must reject: ATLAS
 at 1 in 40 would pass 1 MHz, and its software would then have to keep 1 in
 333 to write the same 3 kHz.
@@ -525,8 +525,8 @@ and the ± of the yield grows from 1.4% to 2.5% (the slide's table: no cut
 against cut).
 
 The path of one collision to the file is drawn on slide 61, the first of
-For the Curious: 30 MHz of crossings with collisions; about 500 graphics
-cards keep about 1 in 30; a second software level; about 10 GB a second to
+For the Curious, as it ran in 2022–2026: 30 MHz of crossings with
+collisions; about 500 graphics cards kept about 1 in 30; a second software level; about 10 GB a second to
 storage; Tier 0; the grid; the masterclass file of 91 583 rows and 3.9 MB;
 a laptop that fetches it in 0.36 s and sums it in a millisecond. The file's
 collisions were recorded in 2011 (the portal's masterclass page: "during
