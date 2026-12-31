@@ -212,7 +212,7 @@ L 376 57.6
 L 409.6 62.4 
 L 457.6 62.4 
 L 457.6 57.6 
-" clip-path="url(#p51722e1778)" style="fill: none; stroke: #7dd3fc; stroke-width: 0.96; stroke-linecap: round"/>
+" clip-path="url(#p51722e1778)" style="fill: none; stroke: #8ff2b0; stroke-width: 0.96; stroke-linecap: round"/>
    </g>
    <g id="line2d_3">
     <path d="M 491.2 57.6 
@@ -674,11 +674,11 @@ L 433.6 24
 L 433.6 52.8 
 L 406.4 52.8 
 z
-" clip-path="url(#p51722e1778)" style="fill: #162229; stroke: #7dd3fc; stroke-width: 1.12; stroke-linejoin: miter"/>
+" clip-path="url(#p51722e1778)" style="fill: #18261f; stroke: #8ff2b0; stroke-width: 1.12; stroke-linejoin: miter"/>
    </g>
    <g id="text_14">
     <!-- 14 -->
-    <g style="fill: #7dd3fc" transform="translate(413.634875 18.3468) scale(0.104 -0.104)">
+    <g style="fill: #8ff2b0" transform="translate(413.634875 18.3468) scale(0.104 -0.104)">
      <defs>
       <path id="SpaceMono-Bold-205" d="M 422 0 
 L 422 806 
@@ -728,11 +728,11 @@ L 460.8 24
 L 460.8 52.8 
 L 433.6 52.8 
 z
-" clip-path="url(#p51722e1778)" style="fill: #162229; stroke: #7dd3fc; stroke-width: 1.12; stroke-linejoin: miter"/>
+" clip-path="url(#p51722e1778)" style="fill: #18261f; stroke: #8ff2b0; stroke-width: 1.12; stroke-linejoin: miter"/>
    </g>
    <g id="text_15">
     <!-- 15 -->
-    <g style="fill: #7dd3fc" transform="translate(440.834875 18.3468) scale(0.104 -0.104)">
+    <g style="fill: #8ff2b0" transform="translate(440.834875 18.3468) scale(0.104 -0.104)">
      <defs>
       <path id="SpaceMono-Bold-209" d="M 2035 -90 
 Q 1491 -90 1113 105 
@@ -948,7 +948,7 @@ z
    </g>
    <g id="text_23">
     <!-- field 2 -->
-    <g style="fill: #7dd3fc" transform="translate(415.58125 80.952) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(415.58125 80.952) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceGroteskDiagram-700-163" d="M 973 0 
 L 973 2509 
@@ -1377,7 +1377,7 @@ z
    </g>
    <g id="text_39">
     <!-- 0 -->
-    <g style="fill: #7dd3fc" transform="translate(415.593375 43.0648) scale(0.144 -0.144)">
+    <g style="fill: #8ff2b0" transform="translate(415.593375 43.0648) scale(0.144 -0.144)">
      <defs>
       <path id="SpaceMono-Bold-204" d="M 1958 -90 
 Q 1190 -90 748 380 
@@ -1422,7 +1422,7 @@ z
    </g>
    <g id="text_40">
     <!-- 9 -->
-    <g style="fill: #7dd3fc" transform="translate(442.793375 43.0648) scale(0.144 -0.144)">
+    <g style="fill: #8ff2b0" transform="translate(442.793375 43.0648) scale(0.144 -0.144)">
      <defs>
       <path id="SpaceMono-Bold-20d" d="M 1984 -90 
 Q 1549 -90 1200 73 

@@ -90,14 +90,14 @@ L 567.392 37.6
 L 576.288 40.8 
 L 596.576 40.8 
 L 596.576 37.6 
-" clip-path="url(#pd93d755b39)" style="fill: none; stroke: #7dd3fc; stroke-width: 0.96; stroke-linecap: round"/>
+" clip-path="url(#pd93d755b39)" style="fill: none; stroke: #8ff2b0; stroke-width: 0.96; stroke-linecap: round"/>
    </g>
    <g id="line2d_10">
     <path d="M 605.472 37.6 
 L 605.472 40.8 
 L 633.056 40.8 
 L 633.056 37.6 
-" clip-path="url(#pd93d755b39)" style="fill: none; stroke: #7dd3fc; stroke-width: 0.96; stroke-linecap: round"/>
+" clip-path="url(#pd93d755b39)" style="fill: none; stroke: #8ff2b0; stroke-width: 0.96; stroke-linecap: round"/>
    </g>
    <g id="line2d_11">
     <path d="M 7.2 112.8 
@@ -146,14 +146,14 @@ L 589.28 112.8
 L 598.176 116 
 L 618.464 116 
 L 618.464 112.8 
-" clip-path="url(#pd93d755b39)" style="fill: none; stroke: #7dd3fc; stroke-width: 0.96; stroke-linecap: round"/>
+" clip-path="url(#pd93d755b39)" style="fill: none; stroke: #8ff2b0; stroke-width: 0.96; stroke-linecap: round"/>
    </g>
    <g id="line2d_18">
     <path d="M 627.36 112.8 
 L 627.36 116 
 L 633.056 116 
 L 633.056 112.8 
-" clip-path="url(#pd93d755b39)" style="fill: none; stroke: #7dd3fc; stroke-width: 0.96; stroke-linecap: round"/>
+" clip-path="url(#pd93d755b39)" style="fill: none; stroke: #8ff2b0; stroke-width: 0.96; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <!-- line 1 -->
@@ -1645,7 +1645,7 @@ z
    </g>
    <g id="text_80">
     <!-- 2 -->
-    <g style="fill: #7dd3fc" transform="translate(575.41485 31.81472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(575.41485 31.81472) scale(0.1216 -0.1216)">
      <defs>
       <path id="SpaceMono-Bold-206" d="M 416 0 
 L 416 883 
@@ -1686,7 +1686,7 @@ z
    </g>
    <g id="text_81">
     <!-- 0 -->
-    <g style="fill: #7dd3fc" transform="translate(582.71085 31.81472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(582.71085 31.81472) scale(0.1216 -0.1216)">
      <defs>
       <path id="SpaceMono-Bold-204" d="M 1958 -90 
 Q 1190 -90 748 380 
@@ -1731,13 +1731,13 @@ z
    </g>
    <g id="text_82">
     <!-- 0 -->
-    <g style="fill: #7dd3fc" transform="translate(590.00685 31.81472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(590.00685 31.81472) scale(0.1216 -0.1216)">
      <use xlink:href="#SpaceMono-Bold-204"/>
     </g>
    </g>
    <g id="text_83">
     <!-- 9 -->
-    <g style="fill: #7dd3fc" transform="translate(583.004625 55.4504) scale(0.112 -0.112)">
+    <g style="fill: #8ff2b0" transform="translate(583.004625 55.4504) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceMono-Bold-20d" d="M 1984 -90 
 Q 1549 -90 1200 73 
@@ -1784,7 +1784,7 @@ z
    </g>
    <g id="text_84">
     <!-- $(NF-1) -->
-    <g style="fill: #7dd3fc" transform="translate(551.240375 13.8504) scale(0.112 -0.112)">
+    <g style="fill: #8ff2b0" transform="translate(551.240375 13.8504) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceMono-Bold-295" d="M 1651 179 
 L 1651 595 
@@ -1948,7 +1948,7 @@ z
    </g>
    <g id="text_85">
     <!-- 6 -->
-    <g style="fill: #7dd3fc" transform="translate(604.59885 31.81472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(604.59885 31.81472) scale(0.1216 -0.1216)">
      <defs>
       <path id="SpaceMono-Bold-20a" d="M 1958 -90 
 Q 1517 -90 1155 99 
@@ -1995,13 +1995,13 @@ z
    </g>
    <g id="text_86">
     <!-- 2 -->
-    <g style="fill: #7dd3fc" transform="translate(611.89485 31.81472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(611.89485 31.81472) scale(0.1216 -0.1216)">
      <use xlink:href="#SpaceMono-Bold-206"/>
     </g>
    </g>
    <g id="text_87">
     <!-- 4 -->
-    <g style="fill: #7dd3fc" transform="translate(619.19085 31.81472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(619.19085 31.81472) scale(0.1216 -0.1216)">
      <defs>
       <path id="SpaceMono-Bold-208" d="M 2240 0 
 L 2240 845 
@@ -2030,7 +2030,7 @@ z
    </g>
    <g id="text_88">
     <!-- 5 -->
-    <g style="fill: #7dd3fc" transform="translate(626.48685 31.81472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(626.48685 31.81472) scale(0.1216 -0.1216)">
      <defs>
       <path id="SpaceMono-Bold-209" d="M 2035 -90 
 Q 1491 -90 1113 105 
@@ -2071,14 +2071,14 @@ z
    </g>
    <g id="text_89">
     <!-- 10 -->
-    <g style="fill: #7dd3fc" transform="translate(612.40925 55.4504) scale(0.112 -0.112)">
+    <g style="fill: #8ff2b0" transform="translate(612.40925 55.4504) scale(0.112 -0.112)">
      <use xlink:href="#SpaceMono-Bold-205"/>
      <use xlink:href="#SpaceMono-Bold-204" transform="translate(61.203125 0)"/>
     </g>
    </g>
    <g id="text_90">
     <!-- $NF -->
-    <g style="fill: #7dd3fc" transform="translate(621.781875 13.8504) scale(0.112 -0.112)">
+    <g style="fill: #8ff2b0" transform="translate(621.781875 13.8504) scale(0.112 -0.112)">
      <use xlink:href="#SpaceMono-Bold-295"/>
      <use xlink:href="#SpaceMono-Bold-63" transform="translate(61.203125 0)"/>
      <use xlink:href="#SpaceMono-Bold-3a" transform="translate(122.40625 0)"/>
@@ -3011,25 +3011,25 @@ z
    </g>
    <g id="text_173">
     <!-- 4 -->
-    <g style="fill: #7dd3fc" transform="translate(597.30285 107.01472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(597.30285 107.01472) scale(0.1216 -0.1216)">
      <use xlink:href="#SpaceMono-Bold-208"/>
     </g>
    </g>
    <g id="text_174">
     <!-- 0 -->
-    <g style="fill: #7dd3fc" transform="translate(604.59885 107.01472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(604.59885 107.01472) scale(0.1216 -0.1216)">
      <use xlink:href="#SpaceMono-Bold-204"/>
     </g>
    </g>
    <g id="text_175">
     <!-- 0 -->
-    <g style="fill: #7dd3fc" transform="translate(611.89485 107.01472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(611.89485 107.01472) scale(0.1216 -0.1216)">
      <use xlink:href="#SpaceMono-Bold-204"/>
     </g>
    </g>
    <g id="text_176">
     <!-- 7 -->
-    <g style="fill: #7dd3fc" transform="translate(604.892625 130.6504) scale(0.112 -0.112)">
+    <g style="fill: #8ff2b0" transform="translate(604.892625 130.6504) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceMono-Bold-20b" d="M 730 0 
 L 730 192 
@@ -3055,7 +3055,7 @@ z
    </g>
    <g id="text_177">
     <!-- $(NF-1) -->
-    <g style="fill: #7dd3fc" transform="translate(573.128375 89.0504) scale(0.112 -0.112)">
+    <g style="fill: #8ff2b0" transform="translate(573.128375 89.0504) scale(0.112 -0.112)">
      <use xlink:href="#SpaceMono-Bold-295"/>
      <use xlink:href="#SpaceMono-Bold-263" transform="translate(61.203125 0)"/>
      <use xlink:href="#SpaceMono-Bold-63" transform="translate(122.40625 0)"/>
@@ -3067,13 +3067,13 @@ z
    </g>
    <g id="text_178">
     <!-- - -->
-    <g style="fill: #7dd3fc" transform="translate(626.48685 107.01472) scale(0.1216 -0.1216)">
+    <g style="fill: #8ff2b0" transform="translate(626.48685 107.01472) scale(0.1216 -0.1216)">
      <use xlink:href="#SpaceMono-Bold-25d"/>
     </g>
    </g>
    <g id="text_179">
     <!-- 8 -->
-    <g style="fill: #7dd3fc" transform="translate(626.780625 130.6504) scale(0.112 -0.112)">
+    <g style="fill: #8ff2b0" transform="translate(626.780625 130.6504) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceMono-Bold-20c" d="M 1958 -90 
 Q 1459 -83 1094 73 
@@ -3132,7 +3132,7 @@ z
    </g>
    <g id="text_180">
     <!-- $NF -->
-    <g style="fill: #7dd3fc" transform="translate(632.725875 89.0504) scale(0.112 -0.112)">
+    <g style="fill: #8ff2b0" transform="translate(632.725875 89.0504) scale(0.112 -0.112)">
      <use xlink:href="#SpaceMono-Bold-295"/>
      <use xlink:href="#SpaceMono-Bold-63" transform="translate(61.203125 0)"/>
      <use xlink:href="#SpaceMono-Bold-3a" transform="translate(122.40625 0)"/>

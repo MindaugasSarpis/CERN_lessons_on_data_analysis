@@ -3251,7 +3251,7 @@ L 659.844252 205.428133
    </g>
    <g id="text_43">
     <!-- 13 July, 09:00–10:00 -->
-    <g style="fill: #7dd3fc" transform="translate(338.129618 32.594435) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(338.129618 32.594435) scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Regular-f" d="M 531 -902 
 L 467 -781 
@@ -3319,7 +3319,7 @@ z
      <use xlink:href="#STIXGeneral-Regular-13" transform="translate(788.296875 0)"/>
     </g>
     <!-- 14 926 requests -->
-    <g style="fill: #7dd3fc" transform="translate(338.129618 47.606623) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(338.129618 47.606623) scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Regular-14"/>
      <use xlink:href="#STIXGeneral-Regular-17" transform="translate(50 0)"/>
      <use xlink:href="#STIXGeneral-Regular-cde" transform="translate(100 0)"/>
@@ -3429,7 +3429,7 @@ z
 L 328.219913 22.304435 
 L 329.129618 22.304435 
 L 329.129618 232.21952 
-" clip-path="url(#p74f6fca2af)" style="fill: #7dd3fc"/>
+" clip-path="url(#p74f6fca2af)" style="fill: #8ff2b0"/>
    </g>
   </g>
  </g>
