@@ -110,7 +110,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Hexadecimal: two digits a byte. <code>2E</code> = 2 × 16 + 14 = 46, the point.</div>
+<div class="note-text mt-md">Hexadecimal writes a byte as two digits. <code>2E</code> = 2 × 16 + 14 = 46, the point.</div>
 
 <!--
 **Say:** as text each character has its byte. As a number the whole value is one pattern of 32 bits; the hexadecimal digits under the bits are only a short label for them.
@@ -300,7 +300,7 @@ class: fill
 
 # XOR Wired from OR, AND and NOT, and Its Own **Symbol**
 
-<div class="note-text">XOR = (A OR B) AND NOT (A AND B): one or the other, not both.</div>
+<div class="note-text">XOR = (A OR B) AND NOT (A AND B): one or the other, but not both.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_gate_xor.svg">
 
@@ -354,7 +354,7 @@ class: demo
 
 # A Full Adder, and Eight in a **Chain**
 
-<div class="note-text">Full adder: two half adders and an OR take A, B and the carry from the right.</div>
+<div class="note-text">A full adder is two half adders and an OR. It takes A, B and the carry from the right.</div>
 
 <GateAdder src="p02_adder" mode="full" class="fig-fill mt-sm" />
 
@@ -520,7 +520,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Floating-point number (float): sign, digits, power. float32 keeps one in 32 bits.</div>
+<div class="note-text mt-md">A floating-point number (float) is a sign, digits and a power. A float32 keeps one in 32 bits.</div>
 
 <!--
 **Say:** a float is the triple of the slide before: sign +, digits 1.8365713, power 10. float32 is the name of the 32-bit form; its 24 binary digits tell apart 16 777 216 values, about 7 decimal digits.
@@ -569,7 +569,7 @@ clicks: 6
 <img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_7.svg">
 <img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_8.svg">
 
-<div v-click="6" class="note-text mt-sm">Rounded to 24 binary digits: 0.100000001490116.</div>
+<div v-click="6" class="note-text mt-sm">Rounded to 24 binary digits, it is 0.100000001490116.</div>
 
 <!--
 **Do:** opens on 0.625 = `0.101`: when nothing is kept, the digits end. Then 0.1, a row a click: 0.2, 0.4 and 0.8 give 0; 1.6 gives 1 and keeps 0.6; 1.2 gives 1 and keeps 0.2. The last click draws the way back to the start of the second row.
@@ -606,7 +606,7 @@ class: demo
 
 # The 32 Bits of a float32 and the Value They **Store**
 
-<div class="note-text">Sign 1 bit, power 8, digits 23: the leading 1 is not stored.</div>
+<div class="note-text">The sign takes 1 bit, the power 8 and the digits 23. The leading 1 is not stored.</div>
 
 <FloatBits src="p02_floats" :value="1880.649" class="fig-fill mt-sm" />
 
@@ -626,7 +626,7 @@ hideInToc: true
 
 # 0.1 + 0.2 in 64-Bit **Floats**
 
-<div class="note-text">64-bit float: 53 binary digits, about 16 decimal; Python's float.</div>
+<div class="note-text">Python's float is a 64-bit float. It keeps 53 binary digits, about 16 decimal.</div>
 
 <QuickCheck>
 <template #task>
@@ -654,7 +654,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-## **As text: 43 bytes**
+## **Text format: 43 bytes**
 
 ```text
 1880.649,3000.9534,0.00041271152,1299.1675↵
@@ -664,7 +664,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-## **As four float32: 16 bytes**
+## **Binary format, four float32: 16 bytes**
 
 ```text
 44 EB 14 C5 45 3B 8F 41
@@ -710,7 +710,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">1 MB = 1 million bytes; 1 GB = 1000 MB; 1 TB = 1000 GB.</div>
+<div class="note-text mt-md">1 MB is a million bytes, 1 GB is 1000 MB and 1 TB is 1000 GB.</div>
 
 <!--
 **Ask:** the smallest and the largest memory in the room, on the board.
@@ -736,7 +736,7 @@ class: fill
 
 # A Transistor Is a **Switch**
 
-<div class="note-text">Gate: the transistor's control input (not a logic gate).</div>
+<div class="note-text">The gate is the transistor's control input, not a logic gate.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_transistor_switch.svg">
 
@@ -837,7 +837,7 @@ class: demo
 
 # A Toy CPU Adds the Lengths of Eight **Rows**
 
-<div class="note-text">Cells 0–7: the byte lengths of rows 1–8. Register: a cell inside the processor.</div>
+<div class="note-text">Cells 0–7 hold the lengths of rows 1–8 in bytes. A register is a cell inside the processor.</div>
 
 <FetchExecute src="p02_row" :register-bits="16" class="fig-fill mt-sm" />
 
@@ -900,7 +900,7 @@ class: demo
 
 # Memory Is a Row of Numbered **Cells**
 
-<div class="note-text">Address: the number of a memory cell. Mass n starts at byte (n − 1) × 4.</div>
+<div class="note-text">An address is the number of a memory cell. Mass n starts at byte (n − 1) × 4.</div>
 
 <SeekRow src="p02_seek" class="fig-fill mt-sm" />
 
@@ -917,7 +917,7 @@ hideInToc: true
 
 # The Memory of 91 583 Masses in a Python List, by Hand and by the **Machine**
 
-<div class="note-text">Python keeps each number as a 64-bit float: 8 bytes. List: Python's ordinary container.</div>
+<div class="note-text">Python keeps each number as a 64-bit float of 8 bytes. A list is its ordinary container.</div>
 
 <MachineCheck
   asked="How much memory do 91 583 masses take in Python? (the file given)"
@@ -1017,17 +1017,18 @@ hideInToc: true
 |--|--|--|
 | Intel 4004 | 1971 | 2 300 |
 | Intel Pentium | 1993 | 3.1 million |
+| Nvidia H100 | 2022 | 80 billion |
 | Apple M2 Pro | 2023 | 40 billion |
 | Nvidia B200 (two dies) | 2024 | 208 billion |
 
 </div>
 
-<div class="note-text">Package: the part soldered to the board. All nine chips: For the Curious.</div>
+<div class="note-text">A package is the part soldered to the board.</div>
 
 </div>
 
 <!--
-**Say:** a package holds one piece of silicon (a die) or more; the B200 holds two, about 104 billion each. Five more chips lie between these: the 8086, 80386, Pentium 4, Core 2 Duo and H100.
+**Say:** a package holds one piece of silicon (a die) or more; the B200 holds two, about 104 billion each. Four more chips lie between these: the 8086, 80386, Pentium 4 and Core 2 Duo; all nine are in For the Curious.
 **Ask:** how would you draw nine such numbers?
 **If asked:** the counts are of the processor's dies; memory chips in the same package are not counted.
 (~1.5 min)
@@ -1094,7 +1095,7 @@ class: demo
 
 # Transistors per Package on a Linear and a Logarithmic **Axis**
 
-<div class="note-text">The same nine counts. From the 4004 to the B200: 8 tenfold steps.</div>
+<div class="note-text">The same nine counts. The 4004 and the B200 are 8 tenfold steps apart.</div>
 
 <LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year" y-label="transistors per package" log-axes="y" :doubling="2" ruler class="fig-fill mt-sm" />
 
@@ -1133,16 +1134,16 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Line ends at | Doublings | Years per doubling |
-|--|--|--|
-| Apple M2 Pro, 2023 | 24 to 25 | 2.1 to 2.2 |
-| Nvidia H100, 2022 | 25 to 26 | 2.0 |
-| One die of the B200, 2024 | 25 to 26 | 2.0 to 2.1 |
+| Line ends at | Doublings | Years | Years per doubling |
+|--|--|--|--|
+| Apple M2 Pro, 2023 | 24 to 25 | 52 | 2.1 to 2.2 |
+| Nvidia H100, 2022 | 25 to 26 | 51 | 2.0 |
+| One die of the B200, 2024 | 25 to 26 | 53 | 2.0 to 2.1 |
 
 </div>
 
 <!--
-**Say:** the factors from the 4004 are 17, 35 and 45 million, over 52, 51 and 53 years. The rows go the same way: 17 lies between 2⁴ and 2⁵, 35 and 45 between 2⁵ and 2⁶. The B200 is two dies in one package. Ending the line at another of the last three chips changes the answer little: 2.0 to 2.2 years.
+**Say:** the factors from the 4004 are 17, 35 and 45 million. The rows go the same way: 17 lies between 2⁴ and 2⁵, 35 and 45 between 2⁵ and 2⁶. The B200 is two dies in one package. Ending the line at another of the last three chips changes the answer little: 2.0 to 2.2 years.
 **If asked:** with a calculator the doublings are 26.4, and 24.1, 25.1 and 25.4 for the three rows. 2²⁶ = 67 108 864, 2²⁷ = 134 217 728.
 (~1 min)
 -->
@@ -1251,7 +1252,7 @@ class: demo
 
 # The Time of One Access, Level by **Level**
 
-<div class="note-text">Latency: the time of one access.</div>
+<div class="note-text">Latency is the time of one access.</div>
 
 <MemoryScale src="p02_memory" view="time" class="fig-fill mt-sm" />
 
@@ -1295,7 +1296,7 @@ hideInToc: true
 
 # Sizes and the Operating **System**
 
-A size is predicted before it is measured; the operating system keeps the files and runs the programs.
+Predicting the size of a file, then what the operating system does with files and programs.
 
 <!--
 (~0.5 min)
@@ -1305,12 +1306,13 @@ A size is predicted before it is measured; the operating system keeps the files 
 hideInToc: true
 ---
 
-# Prefixes from Megabytes to **Exabytes**
+# Prefixes from Kilobytes to **Exabytes**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
 | Prefix | Bytes | In this lecture |
 |--|--|--|
+| kB | 10³ | the first row: 43 bytes, 0.043 kB |
 | MB | 10⁶ | the CSV: 3.9 MB |
 | GB | 10⁹ | this laptop's memory: 16 GB |
 | TB | 10¹² | its storage: 1 TB; a tape: 18 TB |
@@ -1319,7 +1321,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** each prefix is three tenfold steps: kB = 10³ below MB, PB = 10¹⁵ between TB and EB. The first row of the file is 43 bytes.
+**Say:** each prefix is three tenfold steps; PB = 10¹⁵ lies between TB and EB.
 **If asked:** 1 MiB is 2²⁰ = 1 048 576 bytes; file managers differ in which they print.
 (~1.5 min)
 -->
@@ -1330,6 +1332,8 @@ hideInToc: true
 
 # Predicted Size: Rows × Bytes per **Row**
 
+<div class="note-text">The order of magnitude of a number is its power of ten.</div>
+
 <FormulaSteps steps="
   10^4 \times 10^1 = 10^5
   9 \times 10^4 \times 4 \times 10^1 = 36 \times 10^4 \times 10^1 = 36 \times 10^5
@@ -1339,10 +1343,8 @@ hideInToc: true
   = 3.9 \; \text{MB}
 " />
 
-<div class="note-text mt-md">Order of magnitude: the power of ten. 36 × 10⁵ bytes ≈ 4 MB.</div>
-
 <!--
-**Do:** the first two steps in the head with the room: 9 × 10⁴ rows, 4 × 10¹ bytes a row; multiply the 9 and the 4, add the tenfold steps. Then the exact steps.
+**Do:** the first two steps in the head with the room: 9 × 10⁴ rows, 4 × 10¹ bytes a row; multiply the 9 and the 4, add the tenfold steps: 36 × 10⁵ bytes is about 4 MB. Then the exact steps.
 (~1.5 min)
 -->
 
@@ -1377,7 +1379,7 @@ class: demo
 
 # The Size of the Table for Any Number of **Rows**
 
-<div class="note-text">Predicted: rows × bytes per row. Measured: the file on disk.</div>
+<div class="note-text">The prediction is rows × bytes per row; the measurement is the file on disk.</div>
 
 <RowsTimesBytes src="p02_sizes" class="fig-fill mt-sm" />
 
@@ -1404,6 +1406,48 @@ class: fill
 
 ---
 hideInToc: true
+---
+
+# A File Is Bytes Under a **Path**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| | Path |
+|--|--|
+| macOS | `/Users/you/inside-a-computer/D0_KPi.csv` |
+| Windows | `C:\Users\you\inside-a-computer\D0_KPi.csv` |
+
+</div>
+
+<!--
+**Say:** a path is the way from the top folder down to the file, one folder at a time.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# What the Operating System Keeps Beside the **Bytes**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Kept beside the bytes | |
+|--|--|
+| Name | `D0_KPi.csv` |
+| Size | 3 926 142 bytes |
+| Changed | the day it was saved |
+| Owner | the user who saved it |
+
+</div>
+
+<!--
+**Say:** the bytes are the file's content; the name, the place and the dates are kept by the operating system, outside it.
+(~1 min)
+-->
+
+---
+hideInToc: true
 class: live
 ---
 
@@ -1420,7 +1464,7 @@ class: live
 
 </div>
 
-<div class="note-text mt-md">Activity Monitor on macOS, Task Manager on Windows. Cores: 12.</div>
+<div class="note-text mt-md">Activity Monitor on macOS, Task Manager on Windows.</div>
 
 <!--
 **Live:** open Activity Monitor (Task Manager on Windows), sort by Memory. Read the count of processes at the bottom and the five largest. Start `python` with the 91 583 masses as a list and find it in the list.
@@ -1481,63 +1525,22 @@ class: live
 hideInToc: true
 ---
 
-# A File Is Bytes Under a **Path**
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| | Path |
-|--|--|
-| macOS | `/Users/you/inside-a-computer/D0_KPi.csv` |
-| Windows | `C:\Users\you\inside-a-computer\D0_KPi.csv` |
-
-</div>
-
-<!--
-**Say:** a path is the way from the top folder down to the file, one folder at a time.
-(~1 min)
--->
-
----
-hideInToc: true
----
-
-# What the Operating System Keeps Beside the **Bytes**
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| Kept beside the bytes | |
-|--|--|
-| Name | `D0_KPi.csv` |
-| Size | 3 926 142 bytes |
-| Changed | the day it was saved |
-| Owner | the user who saved it |
-
-</div>
-
-<!--
-**Say:** the bytes are the file's content; the name, the place and the dates are kept by the operating system, outside it.
-(~1 min)
--->
-
----
-hideInToc: true
----
-
 # Where the Bytes of the Table **Go**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Form | Bytes | A value |
+| Form | Bytes | Bytes per value |
 |--|--|--|
 | CSV | 3 926 142 | 10.7 |
+| CSV compressed | 1 742 225 | 4.8 |
 | Four float32 | 1 465 328 | 4.0 |
 | ROOT | 1 289 541 | 3.5 |
-| Python list (masses) | 2 998 976 | 32.7 |
+| Python list, masses only | 2 998 976 | 32.7 |
 
 </div>
 
 <!--
-**Say:** as text every digit, comma and line end is a byte. As numbers a value is four bytes. ROOT compresses each column on its own; the CSV compressed as a whole takes 1 742 225 bytes, 4.8 a value. In memory the list takes 8 times the masses' 366 332 bytes as float32.
+**Say:** as text every digit, comma and line end is a byte. As numbers a value is four bytes. ROOT compresses each column on its own. In memory the list takes 8 times the masses' 366 332 bytes as float32.
 (~2 min)
 -->
 
