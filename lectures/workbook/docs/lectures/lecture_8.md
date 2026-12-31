@@ -81,7 +81,7 @@ number from the records pushed through, and a check.
 | σ₁, σ₂: adding in squares | 28–31 | √(3² + 4²) = 5; √(79.0² + 79.0²) = 111.7 km/s |
 | σ<sub>x̄</sub> = s ÷ √N, the standard error | 32, 33 | 79.0 ÷ √100 = 7.9 km/s |
 | c, z against a reference | 37 | 117.9 ÷ 7.9 = +14.9 |
-| σ<sub>stat</sub>, σ<sub>syst</sub> | 43 | 7.9 (15) km/s; Michelson's ± 51 km/s |
+| σ<sub>stat</sub>, σ<sub>syst</sub> | 43 | 7.9 (15) km/s; Michelson's systematic ± 45 km/s (of his ± 51) |
 | x̄₁, x̄₂: two means compared; \|z\| | 46, 47 | 0.2145 ÷ 0.0771 = +2.8; 0.5% |
 | the weighted mean, weights 1 ÷ σ² | 49 | 125.69 ± 0.42 GeV |
 | √n from the squares rule (For the Curious) | 62, 63 | doubles: 1.18; particles: √3.87 = 1.97 |
@@ -254,7 +254,7 @@ typical sum of 5, not 7. In general (first + second)² = first² + second² +
 depend on each other: independent uncertainties add in squares. Two runs
 added scatter by 79.0 × √2 = 111.7 km/s.
 
-Slide 32 tests that on the file. With the 100 runs in a shuffled order, 50
+Slide 31 tests that on the file. With the 100 runs in a shuffled order, 50
 sums of two scatter by 111.7 km/s, the rule's number to the digit, which is
 luck: 50 sums give their scatter only roughly. Over 1000 shuffled orders it
 is 111.8 give or take 8, from 85.5 to 131.6. With the runs paired as they
@@ -480,7 +480,9 @@ the instrument and the method; more runs do not narrow it. Michelson gave
 unfavorable case, where the errors are all in the same direction, would
 be .00015. Adding to this the probable error of the result, .00002, we
 have for the limiting value of the error of the final result ±.00017.
-This corresponds to an error of ±51 kilometers." The offset, 118 to 152 km/s
+This corresponds to an error of ±51 kilometers." Of the 51, about 45 km/s
+are his systematic estimate (.00015 of the speed); the other 6 are the
+probable error of his mean, a statistical part. The offset, 118 to 152 km/s
 against light in air, was found only afterwards, against later, different
 measurements: a systematic error.
 
@@ -558,7 +560,7 @@ neighbouring runs share.
     slide 36 no "± 2" (−0.5); on slide 22 no σ slider (−1); slide 50
     (−1.5). The CERN slide and the machine check stay.
 
-    **Slide 13, the s of the room:** tally × (doubles − 1.67)² for the five
+    **Slide 12, the s of the room:** tally × (doubles − 1.67)² for the five
     tallies ("4 or more" taken as 4), added, divided by the number of
     students less one, and the root: a pocket calculator, one minute. With
     the expected tallies of 30 students it gives 1.15, a little under 1.18
