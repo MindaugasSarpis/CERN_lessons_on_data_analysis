@@ -52,6 +52,8 @@
  *     as "Week N, slide M" with a link to lectures/lecture_N.md, then
  *     "Lecture N (2026), slide M" without one: the lecture pages of the
  *     workbook are those of 2027.
+ *   - with the 2026 edition hidden (decks.json `showPrevious` unset or false;
+ *     owner, 31 Dec 2026) the A–Z page holds the 2027 decks' terms only.
  *
  * Also writes lectures/workbook/docs/symbols.md (committed): notation.json as
  * a page, with the retired symbols and the budget per week.
@@ -392,8 +394,7 @@ function workbookPage(entries) {
     '',
     'The words of the lectures, A–Z. The last column names the lecture and the slide where a word first appears, with a link to that lecture\'s page, then the later lectures that explain it again.',
     '',
-    '"(2026)" marks a lecture of autumn 2026, which had other numbers; its pages are not in this workbook.',
-    '',
+    ...(entries.some((e) => !e.edition2027) ? ['"(2026)" marks a lecture of autumn 2026, which had other numbers; its pages are not in this workbook.', ''] : []),
   ];
   if (!sorted.length) out.push('No lecture has a glossary yet.', '');
   for (const g of order) {
@@ -538,7 +539,9 @@ export async function genGlossary(manifest) {
   for (const f of await readdir(CONTENT)) {
     if (f.startsWith('glossary.') && f.endsWith('.md') && ![...made.values()].includes(f)) await unlink(join(CONTENT, f));
   }
-  await writeIfChanged(PAGE, workbookPage(entries));
+  // the 2026 edition hidden: the A–Z page of the 2027 workbook names no 2026 lecture
+  const hide2026 = manifest.showPrevious !== true && entries.some((e) => e.edition2027);
+  await writeIfChanged(PAGE, workbookPage(hide2026 ? entries.filter((e) => e.edition2027) : entries));
   await writeIfChanged(SYMBOLS_PAGE, symbolsPage(notation));
   return made;
 }

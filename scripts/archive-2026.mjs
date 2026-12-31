@@ -106,8 +106,9 @@ async function verify(site, archive, own) {
     n++;
     const g = join(site, rel);
     if (!existsSync(g)) { fails.push(`missing  /${rel}`); continue; }
-    if (rel.endsWith('.html')) {
-      // an HTML page: the bytes of the archive, or what the switch of the front page makes of them
+    if (rel.endsWith('.html') || /^workbook\/sitemap\.xml(\.gz)?$/.test(rel)) {
+      // an HTML page (or the 2026 workbook's sitemap, emptied while 2026 is hidden): the bytes
+      // of the archive, or what the switch of the front page makes of them
       const orig = await readFile(f);
       const want = expected2026(rel, orig, site);
       if (want !== orig) switched++;

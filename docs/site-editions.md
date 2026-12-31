@@ -27,7 +27,7 @@ time and from the archive's own files:
   course: autumn 2027 →", linked to `/`; on top of each 2026 workbook page the same as an info box
   of mkdocs-material;
 - `/2027/` and `/` name the 2026 edition: "The autumn 2026 edition, its lectures and
-  workbook: /2026/" (`build-all.mjs --previous`).
+  workbook: /2026/" (`build-all.mjs --previous`), until 31 Dec 2026: now `showPrevious`, below.
 
 The archive is not changed: `archive-2026.mjs verify` checks each of these files against
 the bytes `edition-switch.mjs` makes of the archive's, and every other file against the
@@ -36,6 +36,27 @@ archive's own. The address check (`addresses-2026.json`) checks the old front pa
 every link of `/`, `/2026/`, `/2027/` and `/all/` into the site answers. The 2026 decks
 are as built: their ☰ "Course home" leads to `/`, the 2027 list, which links `/2026/`.
 Back: `front: 2026`, deploy.
+
+## The 2026 edition hidden (31 December 2026)
+
+Owner, 31 December 2026: "hide reference to 2026, don't need but keep it accessible just
+in case". The field `showPrevious` of `decks.json` (`false`; unset counts as false) makes,
+at deploy time:
+
+- no line naming the 2026 edition on `/` and `/2027/` (`build-site.mjs` passes no
+  `--previous`); the 2027 workbook's A–Z glossary lists the 2027 decks' terms only
+  (`gen-glossary.mjs`);
+- every 2026 page at its address as before, with `<meta name="robots" content="noindex">`
+  in its head (`edition-switch.mjs`, so `archive-2026.mjs verify` checks these bytes as it
+  checks the line; `/all/` and `/ataskaita/` keep their own robots line); every page of
+  `/ff2026/` likewise (`build-site.mjs`, after its build); the 2026 workbook's
+  `sitemap.xml` and `sitemap.xml.gz` stay, with no page listed;
+- `check-site.mjs` 3c: no page a 2027 reader sees (`/`, `/2027/`, each 2027 deck, each
+  page of the 2027 workbook's sitemap) links an address outside `/2027/` or names the 2026
+  edition.
+
+The 2026 pages keep their own lines naming the present course, linked to `/`. The 2026
+decks' ☰ "Course home" leads to `/`. Back: `"showPrevious": true`, deploy.
 
 ## The build
 

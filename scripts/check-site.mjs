@@ -13,9 +13,12 @@
  *          deck /2027/<slug>/ has its title and its ☰ menu of the 2027 decks; the
  *          workbook /2027/workbook/ has every page of its sitemap;
  *       3b. the front pages: after the switch (decks.json `front`, edition-switch.mjs) / is
- *          the list of that edition and links /2026/, which is the 2026 front page; /2026/
- *          and /all/ carry the line naming the present course; every link of /, /2026/,
- *          /2027/ and /all/ into the site answers;
+ *          the list of that edition (with `showPrevious`: and links /2026/, the 2026 front
+ *          page); /2026/ and /all/ carry the line naming the present course; every link of
+ *          /, /2026/, /2027/ and /all/ into the site answers;
+ *       3c. the 2026 edition hidden (no `showPrevious`; owner, 31 Dec 2026): no page a 2027
+ *          reader sees (/, /2027/, each 2027 deck, each 2027 workbook page) links an address
+ *          outside /2027/ (a 2026 page, /all/, /workbook/, /ff2026/) or names the 2026 edition;
  *       4. the size: fails above 0.9 GB unpacked.
  *   node scripts/check-site.mjs https://mindaugassarpis.github.io/CERN_lessons_on_data_analysis
  *       after a deploy: 1, 3 and 3b on the live site, each address 200 with its title.
@@ -28,7 +31,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkAddresses } from './addresses-2026.mjs';
 import { reportSize } from './prune-figures.mjs';
-import { SWITCHED, FRONT, OLD } from './edition-switch.mjs';
+import { SWITCHED, SHOW_OLD, FRONT, OLD } from './edition-switch.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -131,7 +134,7 @@ if (!LIVE && opt('--archive')) {
     if (titleOf(front) !== titleOf(list)) fails.push(`/: title "${titleOf(front)}", not the ${FRONT} list's "${titleOf(list)}"`);
     const decksOf = (h) => [...h.matchAll(/class="row" href="([^"]+)"/g)].map((m) => m[1]).join();
     if (decksOf(front) !== decksOf(list) || !decksOf(front)) fails.push(`/ does not link the decks of /${FRONT}/`);
-    if (!front.includes(`href="${base}/${OLD}/"`)) fails.push(`/ does not link /${OLD}/`);
+    if (SHOW_OLD && !front.includes(`href="${base}/${OLD}/"`)) fails.push(`/ does not link /${OLD}/`);
     for (const p of [`/${OLD}/`, '/all/']) if (texts[p] && !texts[p].includes(`The autumn 2026 edition. The present course: <a href="${base}/"`)) fails.push(`${p} lacks the line naming the present course`);
   }
   if (!SWITCHED && /href="[^"]*\/2027\//.test(texts['/'] || '')) fails.push('/ links 2027 before the switch');
@@ -150,7 +153,38 @@ if (!LIVE && opt('--archive')) {
       if (r.status !== 200) fails.push(`${r.status} ${q} (linked from ${p})`);
     }
   }
-  report('front pages', fails, `${Object.keys(texts).join(' ')}: ${links} links and files answer${SWITCHED ? `; / is the ${FRONT} list and names /${OLD}/` : ''}`);
+  report('front pages', fails, `${Object.keys(texts).join(' ')}: ${links} links and files answer${SWITCHED ? `; / is the ${FRONT} list${SHOW_OLD ? ` and names /${OLD}/` : ''}` : ''}`);
+}
+
+// 3c. the 2026 edition hidden: the pages of 2027 link no 2026 address and name no 2026 edition
+if (SWITCHED && !SHOW_OLD) {
+  const fails = [];
+  const m = JSON.parse(await readFile(join(ROOT, 'lectures', 'content', 'decks.json'), 'utf8'));
+  const site = new URL(m.site.url.replace(/\/$/, '') + '/');
+  const base = site.pathname.replace(/\/$/, '');
+  const pages = ['/', `/${EDITION}/`, ...m.decks.filter((d) => String(d.edition) === EDITION).map((d) => `/${EDITION}/${d.slug}/`)];
+  const sm = await get(`/${EDITION}/workbook/sitemap.xml`);
+  if (sm.status !== 200) fails.push(`${sm.status} /${EDITION}/workbook/sitemap.xml`);
+  else for (const x of sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)) pages.push(decodeURI(new URL(x[1]).pathname.slice(base.length)));
+  const NAMES = /autumn 2026 edition|the 2026 edition|Lecture \d+ \(2026\)/i;
+  let n = 0;
+  for (const p of pages) {
+    const r = await get(p);
+    if (r.status !== 200) { fails.push(`${r.status} ${p}`); continue; }
+    n++;
+    for (const x of r.text.matchAll(/\s(?:href|src)="([^"#]+)/g)) {
+      let u;
+      try { u = new URL(x[1].replace(/&amp;/g, '&'), `https://x${base}${p}`); } catch { continue; }
+      if (u.host === site.host) u = new URL(u.pathname, 'https://x'); // a full address of the site itself
+      if (u.host !== 'x' || !u.pathname.startsWith(base + '/')) continue;
+      const q = decodeURI(u.pathname.slice(base.length));
+      if (q === '/' || q === '/index.html' || q.startsWith(`/${EDITION}/`)) continue;
+      fails.push(`${p} links ${q}, outside /${EDITION}/`);
+    }
+    const t = r.text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').match(NAMES);
+    if (t) fails.push(`${p} names the 2026 edition: "${t[0]}"`);
+  }
+  report('2026 hidden', fails, `${n} pages of ${EDITION} (/, /${EDITION}/, its decks, its workbook) link nothing outside /${EDITION}/ and name no 2026 edition`);
 }
 
 // 4. the size

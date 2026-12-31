@@ -13,8 +13,15 @@
  * of the archive, the bytes it must have in the built site, so archive-2026.mjs verify
  * checks the changed files exactly as it checks the others. Setting `front` back to
  * 2026 undoes it all at the next deploy (nothing of the archive is moved).
+ *
+ * The field `showPrevious` (owner, 31 Dec 2026: "hide reference to 2026, don't need but
+ * keep it accessible just in case"): unset or false, the 2027 pages name no 2026 address
+ * (no line on / and /2027/, no 2026 places on the workbook's A-Z page), and every 2026
+ * page keeps its address with <meta name="robots" content="noindex"> in its head; the
+ * 2026 workbook's sitemap lists no page. `true` brings back the line and the old files.
  */
 import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,6 +33,9 @@ export const BASE = new URL(SITE + '/').pathname.replace(/\/$/, ''); // /CERN_le
 export const FRONT = String(manifest.front || 2026);
 export const SWITCHED = FRONT !== '2026';
 export const OLD = '2026';
+/** Whether the 2027 pages name the 2026 edition (decks.json `showPrevious`). */
+export const SHOW_OLD = manifest.showPrevious === true;
+const HIDE_OLD = SWITCHED && !SHOW_OLD;
 
 const shown = SITE.replace(/^https?:\/\//, '');
 // the landing pages of 2026 (front page, all lectures): one more line under the hero's first line
@@ -46,11 +56,19 @@ const afterFirstSub = (html, where) => {
   return html.replace(m[0], m[0] + '\n      ' + LANDING_LINE);
 };
 
+// a hidden 2026 page: out of search engines' indexes, its text unchanged; a page that
+// has a robots line already (/all/, /ataskaita/) keeps its own
+const NOINDEX = '\n<meta name="robots" content="noindex">';
+const noindex = (s, where) => (!HIDE_OLD || /<meta name="robots"/.test(s) ? s : once(s, '<head>', NOINDEX, where));
+export const noindexHtml = (buf, where) => Buffer.from(noindex(buf.toString('utf8'), where));
+// the hidden 2026 workbook's sitemap: the file stays, it lists no page
+const EMPTY_SITEMAP = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n';
+
 /** The 2026 front page as it stands at /2026/. */
 export function page2026(archiveIndex) {
   const s = archiveIndex.toString('utf8')
     .replace('href="./assets/', 'href="../assets/').replace('src="./assets/', 'src="../assets/');
-  return Buffer.from(afterFirstSub(s, '/2026/'));
+  return Buffer.from(noindex(afterFirstSub(s, '/2026/'), '/2026/'));
 }
 
 /** The 2027 list as it stands at /: /2027/index.html with its assets read from /2027/assets/. */
@@ -66,12 +84,14 @@ export function frontPage(list2027) {
 export function expected2026(rel, buf, site) {
   if (!SWITCHED) return buf;
   if (rel === 'index.html') return frontPage(readFileSync(join(site, FRONT, 'index.html')));
-  if (rel === 'all/index.html') return Buffer.from(afterFirstSub(buf.toString('utf8'), '/all/'));
-  if (rel.startsWith('workbook/') && rel.endsWith('.html')) {
-    const s = buf.toString('utf8');
-    if (s.includes(ARTICLE)) return Buffer.from(once(s, ARTICLE, WORKBOOK_LINE, `/${rel}`));
-  }
-  return buf;
+  if (HIDE_OLD && rel === 'workbook/sitemap.xml') return Buffer.from(EMPTY_SITEMAP);
+  if (HIDE_OLD && rel === 'workbook/sitemap.xml.gz') return gzipSync(Buffer.from(EMPTY_SITEMAP), { level: 9 });
+  if (!rel.endsWith('.html')) return buf;
+  let s = buf.toString('utf8');
+  if (rel === 'all/index.html') s = afterFirstSub(s, '/all/');
+  else if (rel.startsWith('workbook/') && s.includes(ARTICLE)) s = once(s, ARTICLE, WORKBOOK_LINE, `/${rel}`);
+  const out = noindex(s, `/${rel}`);
+  return out === buf.toString('utf8') ? buf : Buffer.from(out);
 }
 
 /** Files the switch adds outside the archive: path → bytes. */

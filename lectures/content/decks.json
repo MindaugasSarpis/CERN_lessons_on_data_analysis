@@ -5,6 +5,7 @@
   "presenter": "Dr. Mindaugas Šarpis",
   "term": "Autumn 2027",
   "front": 2027,
+  "showPrevious": false,
   "blocks": {
     "A": "Foundations & Tooling",
     "B": "Data & Uncertainty",

@@ -22,12 +22,12 @@
  *   Exit 1 if any part fails: CI then uploads nothing and the site stays as it was.
  *   The archive is kept unpacked in .site-cache/edition-2026/ for the check.
  */
-import { rm, mkdir, cp, readFile, writeFile } from 'node:fs/promises';
+import { rm, mkdir, cp, readFile, writeFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expected2026, added2026, SWITCHED, FRONT, OLD } from './edition-switch.mjs';
+import { expected2026, added2026, SWITCHED, SHOW_OLD, FRONT, OLD } from './edition-switch.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -65,7 +65,7 @@ await cp(ARCHIVE, OUT, { recursive: true });
 // 2. the 2027 edition under /2027/ (build-all empties its own --out only)
 step(`${EDITION}: decks, list, workbook`, process.execPath,
   [join(ROOT, 'scripts', 'build-all.mjs'), '--edition', EDITION, '--out', join(OUT, EDITION), '--base', `${BASE}/${EDITION}`,
-    ...(SWITCHED ? ['--previous', `${BASE}/${OLD}/`] : [])]);
+    ...(SWITCHED && SHOW_OLD ? ['--previous', `${BASE}/${OLD}/`] : [])]);
 if (!existsSync(join(OUT, EDITION, 'workbook', 'index.html'))) { console.error(`✗ the ${EDITION} workbook was not built (mkdocs with mkdocs-material on PATH, or $MKDOCS)`); process.exit(1); }
 // gen-entries.mjs wrote the ☰ menu of 2027; back to the tree's own list for the next build
 spawnSync(process.execPath, [join(ROOT, 'scripts', 'gen-entries.mjs')], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, EDITION: '' } });
@@ -74,7 +74,9 @@ spawnSync(process.execPath, [join(ROOT, 'scripts', 'gen-entries.mjs')], { cwd: R
 //     list, /2026/ the 2026 front page, the line on the 2026 pages naming the present course
 if (SWITCHED) {
   let n = 0;
-  for (const rel of ['index.html', 'all/index.html', ...await htmlUnder(join(ARCHIVE, 'workbook'), 'workbook')]) {
+  // every page of the archive (the noindex line while 2026 is hidden) and the workbook's sitemaps
+  const rels = [...(await htmlUnder(ARCHIVE, '')).map((r) => r.replace(/^\//, '')), 'workbook/sitemap.xml', 'workbook/sitemap.xml.gz'];
+  for (const rel of rels) {
     const orig = await readFile(join(ARCHIVE, rel));
     const want = expected2026(rel, orig, OUT);
     if (want !== orig) { await writeFile(join(OUT, rel), want); n++; }
@@ -87,6 +89,17 @@ if (SWITCHED) {
 if (!argv.includes('--no-ff2026')) {
   step('ff2026: the student projects', process.env.FF2026_PYTHON || 'python3',
     [join(ROOT, 'scripts', 'build-ff2026.py'), '--out', join(OUT, 'ff2026'), '--base', BASE]);
+  // hidden with the 2026 edition (edition-switch.mjs, `showPrevious`): the page stays, out of search indexes
+  if (SWITCHED && !SHOW_OLD) {
+    let n = 0;
+    for (const f of await readdir(join(OUT, 'ff2026'), { recursive: true })) {
+      if (!f.endsWith('.html')) continue;
+      const html = await readFile(join(OUT, 'ff2026', f), 'utf8');
+      if (/<meta name="robots"/.test(html) || !/<head(\s[^>]*)?>/.test(html)) continue;
+      await writeFile(join(OUT, 'ff2026', f), html.replace(/<head(\s[^>]*)?>/, (h) => `${h}\n<meta name="robots" content="noindex">`)); n++;
+    }
+    console.log(`ff2026: ${n} pages marked noindex`);
+  }
 }
 
 // 4. the checks

@@ -630,7 +630,7 @@ requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
     the outputs on the slides are GNU coreutils 9.5, GNU grep 3.11 and
     gawk 5.3.0 under `LC_ALL=C`, the programs Git Bash also ships; the
     prompts (slide 9), the macOS error messages (slide 15) and the folder
-    `/Users/you` follow the form recorded on a Mac for the 2026 lecture.
+    `/Users/you` follow the form recorded earlier on a Mac.
     To record in zsh on macOS and in Git Bash: the order of the four
     letters of slide 35 before and after `export LC_ALL=C` (the slide's
     output is GNU `sort` on Linux and says so; macOS may give the byte
