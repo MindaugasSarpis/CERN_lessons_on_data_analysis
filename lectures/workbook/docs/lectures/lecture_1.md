@@ -116,8 +116,8 @@ second hour starts the course itself, with one file of a weather station.
 
 The film of slide 2, about four and a half minutes long, moves out in
 steps, each a larger length: the building, Saulėtekis, Vilnius, the Earth,
-the Sun among its neighbours, then the whole galaxy (Earth imagery: Google
-Earth). Slide 3 stops there: the Milky Way is about 100 000 light-years
+the Sun among its neighbours, then the whole galaxy; it ends on the Milky
+Way, then black (Earth imagery: Google Earth). Slide 3 stops there: the Milky Way is about 100 000 light-years
 across and holds 100 to 400 billion stars (NASA Science, "How big is our
 galaxy, the Milky Way?"). That number of stars comes back on slide 11,
 inside the LHC.
@@ -169,9 +169,13 @@ and the numbers below are those of the run of 2022 to 2026.
 11 245 times a second. A beam came in bunches, about 2 500 in each beam,
 25 ns apart, and one bunch held up to 160 billion protons; the Milky Way
 has 100 to 400 billion stars (slide 11;
-home.cern, the LHC's facts and figures). Where the two beams met, bunches
-crossed 30 million times a second in LHCb (slide 12), and in a crossing a
-few protons collided. Each collision made tens of new particles. A detector
+home.cern, the LHC's facts and figures). The design value is 115 billion
+(1.15×10¹¹); in 2024 fills were limited to 160 billion, and in 2026 bunches
+were routinely filled to about 180 billion (CERN EP Newsletter, "LHC Run 3:
+A Marathon of Progress and Perseverance"; M. Solfaroli, Accelerator Report,
+home.cern, 15 April 2026). Where the two beams met in LHCb there were 30
+million crossings a second (slide 12), and in a crossing a few protons
+collided. Each collision made tens of new particles. A detector
 stands round each of the four meeting points.
 
 ### The detectors (slides 13–18)
@@ -180,8 +184,10 @@ The film of slide 13 (CERN / LHCb) goes from the surface down a shaft,
 about 100 m, into a cavern, to the detector that stands at one of the four
 meeting points: LHCb, with a person beside it for scale. Slide 14 draws the
 same detector as grains of light, from LHCb's own geometry: a bunch comes
-in from the left, the crossing is slowed down twelve times, and the new
-particles fly to the right through the layers and light what they pass;
+in from the left. In reality the new particles cross the whole detector in
+about 70 billionths of a second (21 m at nearly the speed of light); in the
+film it takes seconds. They fly to the right through the layers and light
+what they pass;
 the ring above the detector stands for the LHC. Slide 15 stops on it:
 LHCb is 21 m long, 10 m high and weighs 5 600 tonnes, in a cavern 100 m
 down; the collision happens at the left end, and the person at the right
@@ -195,12 +201,17 @@ room says which layers light up before each "show". An electron leaves a
 signal in the tracker and the ECAL; a photon in the ECAL only, with no
 track; a muon in the tracker and the muon chambers, through everything; a
 charged hadron in the tracker and the HCAL; a neutral hadron in the HCAL
-only; a neutrino in nothing. The detector records signals in its layers,
-and the particle is named from the layers that answered; a neutrino is
-found from what the other particles do not balance.
+only; a neutrino in nothing. A ring and a thin outline in the demo mean a
+little energy left on the way through: the muon in both calorimeters, the
+hadrons in the ECAL. The detector records signals in its layers, and the
+particle is named from the layers that answered; a neutrino is found from
+what the other particles do not balance. The demo's detector is a general
+one laid out like CMS, with the magnet outside the calorimeters; LHCb has
+the same kinds of layers, in a line and in another order.
 
 CERN's film of slide 17 (CERN-VIDEO-2025-029-001, two and a half minutes)
-follows one rare decay, B⁰ → K* μ μ, through LHCb, layer by layer. Slide
+follows one rare decay, a B meson turning into a kaon and two muons,
+through LHCb, layer by layer. Slide
 18 shows another of the four detectors, ATLAS (ATLAS-VIDEO-2021-001-001):
 46 m long, 25 m high, the largest of the four. It is the same idea in
 another shape: layers round the collision point, each recording one kind
@@ -209,7 +220,7 @@ of signal.
 ### The data (slides 19–27)
 
 **Read out, kept, written.** LHCb read out every crossing: 5 terabytes a
-second (slide 19; the LHCb Upgrade I paper, arXiv:2305.10515, and
+second, 5 million million bytes (slide 19; a byte is on slide 52; the LHCb Upgrade I paper, arXiv:2305.10515, and
 arXiv:2412.05041). A laptop disk of 1 TB would be full in a fifth of a
 second. Nobody can store that, so most of it was thrown away within a
 moment, by programs. The demo of slide 20 shows how much is kept, on a
@@ -219,7 +230,12 @@ the first level, software on graphics cards (HLT1), keeps 1 crossing in
 30: 1 MHz, 167 GB a second, which fills a 1 TB disk in 6 s. Dragged to 1 in
 10 000, the rate is 3 kHz and the disk lasts 33 min. ATLAS: 40 MHz ×
 3.0 MB = 120 TB a second, of which 100 kHz go on and about 6 GB a second
-are stored. CMS: 64 TB a second. What LHCb kept in the end was written as
+are stored. The 3.0 MB is the size of an ATLAS crossing before
+compression, and the 120 TB a second is a product, 40 million crossings
+times 3.0 MB: only 100 000 crossings a second are read out in full (ATLAS
+Collaboration, JINST 19 (2024) P06029, Fig. 1). The 40 million is every
+25 ns slot; at LHCb about 30 million of them a second hold two colliding
+bunches. CMS: 64 TB a second. What LHCb kept in the end was written as
 bytes, about 10 GB a second (slide 21): of 30 million crossings a second
 about one million passed the first selection, and the 10 GB a second are one
 part in 500 of what was read out.
@@ -237,13 +253,16 @@ million tasks a day (slide 24; wlcg.web.cern.ch); a physicist sends a job
 and does not choose where it runs. The data do not stay inside CERN: LHCb
 has released the data of its first run, about 800 TB, on opendata.cern.ch,
 for anyone (slide 25); the portal as a whole holds more than 5 PB. The
-collision events of this course's later lectures come from that portal.
+LHCb decay candidates used in this course's later lectures come from that
+portal.
 
 **What such data are for.** In the film of slide 26, decay candidates land
 one by one in a histogram of the mass of a J/ψ and a proton, from 246 000
 decays of the Λb. Three narrow peaks stand above the smooth part; the
 first, at 4312 MeV, stands out by 7.3 standard deviations (7.3 σ) (LHCb,
-Phys. Rev. Lett. 122 (2019) 222001; the bins from HEPData ins1728691). Each
+Phys. Rev. Lett. 122 (2019) 222001; the bins from HEPData ins1728691). σ,
+a standard deviation, is the size of the random up-and-down of the counts;
+a peak 7.3 of them above the smooth part is very unlikely to be chance. Each
 peak is read as a state of five quarks, a pentaquark: four quarks and an
 antiquark; a proton has three. Slide 27 is a drawing of the idea; how
 tightly the five are bound is still argued. The quark model of 1964
@@ -262,10 +281,12 @@ more buttons than its desks could hold; Bent Stumpe proposed a screen of
 programmable buttons in 1972, and it worked in the consoles by 1976. Earlier
 touchscreens existed; this is an early capacitive one (CERN Courier;
 CERN Knowledge Transfer; photo Sophia Elizabeth Bennett/CERN, CC BY 4.0).
-**Ion beams against cancer** (slide 30): the accelerator of the treatment
-centre MedAustron was built on a CERN design study, and the four European
-ion-therapy centres linked to that study had treated more than 10 000
-patients by 2020. A beam of ions stops inside the tumour and spares what
+**Ion beams against cancer** (slide 30): Europe's four ion-therapy
+centres, CNAO (Pavia), MedAustron (Wiener Neustadt), HIT (Heidelberg) and
+MIT (Marburg), had treated more than 10 000 patients by 2020; two of them,
+CNAO and MedAustron, whose accelerator is in the photograph, are built on
+CERN's PIMMS design study (CERN Courier, "CERN takes next step for hadron
+therapy", 15 December 2020). A beam of ions stops inside the tumour and spares what
 lies behind it (photo CERN-HOMEWEB-PHO-2021-020-1). **PET** (slide 31) was
 invented elsewhere; CERN's detectors and reconstruction programs went
 into it. The first PET image at CERN, of a mouse, was made in 1977; the
@@ -274,12 +295,17 @@ detector ideas now count radiation on spacecraft, in the Timepix chip of
 2006 (photo of a PET-CT scanner: Romainbehar, CC0).
 
 **Who does this.** On the globe of slide 32 the institutes of the LHCb
-collaboration light up from CERN outward: 1 891 members in September 2026
-(institutes from the CERN Greybook). The last light to come on is Vilnius:
-Vilnius University joined LHCb in 2024 (slide 33). The data, the programs
-and the methods of this course are the ones that group works with. The
-credits of the films, pictures and music of the first hour are on slide
-115.
+collaboration light up from CERN outward: 1 891 members from 112
+institutes in 28 countries in September 2026 (T. Gershon, "Report on
+LHCb", 353rd meeting of CERN's Scientific Policy Committee, 22 September
+2026; institutes from the CERN Greybook). The last light to come on is
+Vilnius, after all the others: Vilnius University was accepted by the
+LHCb Collaboration Board on 2 September 2024 as an associate member
+institute (slide 33; Vilnius University Faculty of Physics news, September
+2024; LHCb report to the Resources Review Board, 29 April 2025). The data,
+the programs and the methods of this course are the ones that group works
+with. The credits of the films, pictures and music of the first hour are
+on slide 116.
 
 ### The course and its project (slides 34–43)
 
@@ -331,7 +357,8 @@ attendance is not marked, but the project's steps are done in them.
 **LLMs** (large language models) are allowed (slide 42). The author must
 understand the code and explain it: the author answers for every number,
 and a result its author cannot explain does not count. Each result an LLM
-helped make goes into the project's file `AI_USE.md`, with its checks
+helped make goes into the project's file `AI_USE.md`, with how it was
+checked: the number expected beforehand, and the check made afterwards
 (the rules in full are under For the Curious, slide 87, below). Personal
 data, grades and keys stay out of a chat. Stuck for 15 minutes: ask the
 lecturer, a neighbour, the documentation or an AI assistant, as long as
@@ -369,24 +396,28 @@ to 1917, 378 in 1883 and 1884, 300 in 1941 and 1944, the rest in 1890,
 1892, 1920, 2021 and 2024.
 
 **One row** (slide 45). **CSV** (comma-separated values) is a text file
-with one row per line and the fields of a row separated by commas. Line
-12 191 of the file, 123 characters, is 31 July 1915: the station's id, the
-date, the place, its height, the name, then the values, each followed by
-its flags. Its `TMAX` field, `"  204"`, is that day's maximum temperature
-in tenths of a degree, 20.4 °C, by a rule NOAA writes down elsewhere, not
-in the row.
+with one row per line and the fields of a row separated by commas; a
+comma inside quotation marks belongs to the field. A **column** is the same
+field of every row, named on line 1 of the file. Line 12 191 of the file,
+123 characters, is 31 July 1915: the station's id, the date, the place,
+its height, its name, then the values, each followed by its flags. Its
+`TMAX` field, `"  204"`, is that day's maximum temperature. Its **unit** is
+a tenth of a degree: 20.4 °C, by a rule NOAA writes down elsewhere, not in
+the row.
 
 **The opening number** (slide 46): in July 2025 `TMAX` is filled on 26 of
 the 31 days; the 26 values add to 6428 tenths of a degree, so the mean
 daily maximum, the values added and divided by how many there are, is
-6428 ÷ 26 ÷ 10 ≈ 24.7 °C. Slide 46 asks the room what must be known so
-that two people get the same number from one file; two answers go on the
-board and stay open. The answer, the unit, the mark, the flags, the file
-and its date, is on slide 97, among For the Curious. Every file in CERN's
-data centre is asked three things: how many bytes it has, what is missing
-from it, whether a copy is the same file. For this one: 6 119 696 bytes,
-as text; 5 days of July 2025 missing; no checksum given. The rest of the
-main path is the first question: what a file is made of.
+6428 ÷ 26 ÷ 10 ≈ 24.7 °C. The five other days of July 2025 have an empty
+`TMAX` field: an empty field is this file's **mark** for "not measured".
+Slide 46 asks the room what must be known so that two people get the same
+number from one file; two answers go on the board, and the Recap (slide
+61) closes the question. CERN's data centre keeps every file with its size
+in bytes and a checksum, a number computed from its bytes that shows
+whether a copy is the same file. Of a data file we ask one more thing:
+what is missing from it. For this one: 6 119 696 bytes, as text; 5 days of
+July 2025 missing; no checksum given. The rest of the main path is the
+first of these: the bytes a file is made of.
 
 ### Information in bits (slides 47–60)
 
@@ -424,18 +455,22 @@ and with every place written 0 × 128 + 0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 +
 16 bits that number the file's 51 041 rows are two bytes.
 
 On slide 53 eight volunteers stand in a row, each with a card, 128 to 1
-from the room's left; an arm up is 1. They show 0 to 5, then work out 65,
-`01000001`; with every arm up the row shows 255. On slide 54 (`BitBulbs`)
+from the room's left; an arm up is 1. They show 0 to 5, then work out 26,
+`00011010`, as on slide 52; then they show 65, `01000001`, as in the
+slide's table, and it goes on the board; with every arm up the row shows
+255. On slide 54 (`BitBulbs`)
 a lit bulb adds its place to the number: 4, 2 and 1 lit are 7; "+1" gives
 8, `00001000`, three bulbs out and the next one on. The 31 days of July
 are 16 + 8 + 4 + 2 + 1 = `00011111`, five bits; 31 + 1 = 32 puts all five
 bulbs out and the next one on: `00100000`. A new bulb comes on each time
 all those to its right are on. 16 bits, two bytes, give 65 536 patterns,
-32 bits 4 294 967 296: sixteen more doublings.
+32 bits 4 294 967 296: sixteen more doublings. The readout writes 2⁸ for
+eight twos multiplied, 2 × 2 × … × 2 = 256; 2¹⁶ is sixteen of them.
 
 **Characters** (slide 55). ASCII (1963) is a table of 128 characters, the
 numbers 0 to 127 in 7 bits: space 32, `"` 34, `,` 44, `0` 48, `2` 50, `4`
-52, `A` 65, `H` 72, `L` 76, the characters of one row of the Vilnius file.
+52, `A` 65, `H` 72, `L` 76: nine of the characters of one row of the
+Vilnius file.
 The character `2` is the number 50, not 2. The table's row "Hex" writes
 the same numbers in hexadecimal, with sixteen digits, 0 to 9 and A to F:
 four bits are one digit, so a byte is always two hex digits, as every view
@@ -471,7 +506,9 @@ cell's grey written from 0 to 63, dark high as on the key. The demo opens
 on the 625 numbers with no key. The 1965 key, six crayons of 9 numbers
 each, 0 to 9 left uncoloured, shows the bright edge of Mars and dark
 space; the wrong key, the crayons reversed, shows the same numbers as a
-negative; with the band width at 1 only 63 to 58 are coloured. Only the
+negative; with the band width at 1 only 63 to 58 are coloured; "50 × 50"
+gives 2500 numbers of the same picture, the same key, a finer picture.
+Only the
 key was changed. It is not in the numbers: in 1965 it was a sheet of paper
 beside them. Sources: NASA's NSSDC pages of Mariner 4 and its television
 experiment; Scientific American, "First View of Mars Was a
@@ -482,15 +519,19 @@ December 2026, is 6 119 696 bytes, about 6.1 MB, a megabyte being a
 million bytes. The file is plain ASCII, no byte above `7F`, so each
 character is one byte: 51 041 rows, the line of column names, and 51 042
 line ends, each the byte `0A`. That answers the first of the three
-questions of slide 46. What is missing, and whether a copy is the same
-file, need the file's rule and a checksum.
+questions of slide 46, the size. Whether a copy is the same file needs a
+checksum; what is missing needs the file's rule.
 
-The Recap (slide 61) puts four lines side by side: one switch is a bit;
-eight switches are a byte, 256 patterns; the ASCII table gives a number
-for each character, `2` is 50; Mariner 4's key says that what the numbers
-mean is kept beside them. The Vilnius file is 6 119 696 such bytes, and
-what they mean, a unit, a mark for "not measured", is a rule kept beside
-the file.
+The Recap (slide 61) lists, part by part, what the room can now do:
+follow a crossing from LHCb to the Grid; name the four aims and the
+hand-ins; read a CSV row, its column, unit and mark; count patterns by
+doubling and read a byte; read bytes as ASCII and find the rule beside
+them. It closes the question of slide 46: two people get the same 24.7
+from this file only with its rule. `TMAX` is in tenths of a degree, the
+five days of July 2025 with an empty field are left out, and it is this
+file, 6 119 696 bytes, fetched 17 December 2026. None of that is in the
+bytes: it is kept beside the file, as Mariner 4's key was. Next week: how
+a machine holds a number such as 24.7 in its bits.
 
 ### For the curious (slides 62–116)
 
@@ -507,7 +548,7 @@ number counts the twos that are multiplied, 2 × 2 × 2 = 2<sup>3</sup> = 8,
 sixteen hex digits beside their four bits: `1100` is C, which is 12.
 
 Unicode (slide 66) gives every character of every script a number, its
-code point, written U+ and four hex digits (`A` is U+0041, Š U+0160, °
+code point, written U+ and at least four hex digits (`A` is U+0041, Š U+0160, °
 U+00B0); a character encoding is the table from characters to bytes.
 UTF-8 writes the 128 ASCII characters as one byte, as ASCII does, and the
 others as two to four bytes: Š is `C5 A0`, ° is `C2 B0`. In the demo of
@@ -1027,8 +1068,13 @@ named above; the music, Scott Buckley, "Age of Wonder"
 
     **Props for slide 53:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1
     in large digits. Fewer than eight volunteers: four, cards 8 … 1, count
-    0 to 5, then 9. Nothing has to be bought. Write `01000001 = 65` on the
-    board and leave it there: slide 55 asks which character it is.
+    0 to 5, then 9. Nothing has to be bought. The row works out 26, then
+    shows 65 from the slide's table: write `01000001 = 65` on the board and
+    leave it there: slide 55 asks which character it is.
+
+    **If late, skip in this order:** 18 (ATLAS film), 22 (data-centre
+    film), 17 (decay film), 56 (Quick Check), 59 (Mariner 4 demo); nothing
+    after them depends on them.
 
     **The demos** (slides 7, 16, 20, 50, 54, 57, 59; among For the Curious
     67, 75, 78, 89, 94): each note's **Do:** line gives the presses and the
