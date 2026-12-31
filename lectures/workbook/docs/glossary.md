@@ -336,7 +336,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | plain text | A file readable by eye that opens in any editor and any language. | Lecture 1 (2026), slide 8 |
 | Poisson scatter | The scatter of a count about its expected value: ± √n. | [Lecture 8, slide 13](lectures/lecture_8.md) |
 | polynomial | A sum of powers of x, each with its own number: a + b x + c x². | [Lecture 9, slide 50](lectures/lecture_9.md) |
-| power law | y = c × x^k: a straight line on log–log axes, with slope k. | [Lecture 9, slide 55](lectures/lecture_9.md) |
+| power law | y = c × x<sup>k</sup>: a straight line on log–log axes, with slope k. | [Lecture 9, slide 55](lectures/lecture_9.md) |
 | pretraining | Training a language model to predict the next token of a very large text. | [Lecture 14, slide 44](lectures/lecture_14.md) |
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Lecture 7, slide 37](lectures/lecture_7.md); also Lecture 8 (2026), slide 26 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | Lecture 9 (2026), slide 57 |

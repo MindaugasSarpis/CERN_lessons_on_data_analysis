@@ -1142,7 +1142,7 @@
   },
   {
    "term": "power law",
-   "meaning": "y = c × x^k: a straight line on log–log axes, with slope k.",
+   "meaning": "y = c × x<sup>k</sup>: a straight line on log–log axes, with slope k.",
    "week": 9
   },
   {
