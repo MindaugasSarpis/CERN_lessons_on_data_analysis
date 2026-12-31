@@ -89,3 +89,11 @@ r27-l13d @43eb9afd (qa + demos 13), r27-s1c @8304fbfb (README), r27-l06e @225766
 ## Deployed, 31 Dec 2026
 
 Home fast-forwarded `main` a7dba823 → 8958ff01; run 52957578834 green (qa, build, deploy); `check-site.mjs` on the live URL passes (570 addresses of 2026, `/2027/` with 14 decks and 35 workbook pages, the front pages). The `draft`/`allOnly` flags do not hide the 2027 edition (see the decisions file). `blocks-2027` stays the working branch; `main` only through Home. Open questions wait for the owner (decisions file, last entry).
+
+## After the deploy
+
+| Branch @ head | Checked |
+|--|--|
+| r27-l01c @48b07d02 (the Earth zoom-out as slide 3, "The Course and Its Project" on 15–20, the closing LHCb clip cut; check-style: the opening section may follow an opening clip) | qa:shots + demos 01 (91 slides, 80 states), timing:check (L01 141 min), check-style on the 14 decks (clean but the two known For-the-Curious warnings), curriculum, mkdocs strict |
+
+Not deployed: the owner's run-sheet questions (dates, credits, which clip to cut, the zoom length) are open.
