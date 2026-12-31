@@ -177,12 +177,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Bins 20–21 and 21–22 °C hold 1490 and 1462 days. How many lie from 20 to 22 °C?
+Bins 20–21 and 21–22 °C hold 1490 and 1462 days. How many from 20 to 22 °C?
 
 </template>
 <template #answer>
 
-1490 + 1462 = 2952 days.
+1490 + 1462 = 2952.
 
 </template>
 </QuickCheck>
@@ -380,24 +380,8 @@ class: fill
 
 # The Spread of 200 Counts in Four **Bins**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p07_spread_counts.svg">
-
-<div class="note-text mt-sm">The spread is half the width of the middle 136 of the 200 counts.</div>
-
-<!--
-**Say:** the 200 counts of each of the four bins, as in the demo. The spread leaves out the 32 lowest and the 32 highest counts.
-**Ask:** the bin 1–2 °C expects 18 times the days of 31–32 °C. Is its spread 18 times as wide?
-(~1 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# Spread Near the Square Root of the Expected **Count**
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_p07_spread.svg">
+<img v-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread_counts.svg">
+<img v-if="2 <= $clicks" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread.svg">
 
 <FormulaSteps mode="morph" class="mt-sm" steps="
   \text{expected count}: \; 71.3 \div 4.0 \approx 18 \; \text{times}
@@ -406,11 +390,15 @@ class: fill
   \text{spread} \approx \text{the square root of the expected count}
 " />
 
+<div class="note-text mt-sm">The spread is half the width of the middle 136 of the 200 counts.</div>
+
 <!--
-**Say:** the bin with 18 times as many days has a spread only 4.25 times as wide. The square root of a number is the number that, times itself, gives it: 4.25 × 4.25 ≈ 18. The last column: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
+**Say:** the 200 counts of each of the four bins, as in the demo. The spread leaves out the 32 lowest and the 32 highest counts.
+**Ask:** before the second step: the bin 1–2 °C expects 18 times the days of 31–32 °C. Is its spread 18 times as wide?
+**Say:** the bin with 18 times as many days has a spread only 4.25 times as wide. The square root of a number is the number that, times itself, gives it: 4.25 × 4.25 ≈ 18. From the third step the last column appears: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
 **Ask:** would "10% of the count" or "8.4 days for every bin" do as well?
 **If asked:** no. Of the 200 draws, within 10% of the expected count: 39, 94, 106, 115 (from 31–32 to 1–2 °C); within 8.4 days: 200, 170, 157, 136; within the root: 142, 136, 142, 136.
-(~1.5 min)
+(~2.5 min)
 -->
 
 ---
@@ -446,12 +434,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-A bin holds 36 days. From where to where does its error bar run?
+A bin holds 36 days. Where does its error bar run?
 
 </template>
 <template #answer>
 
-36 ± 6, from 30 to 42 days.
+36 ± 6, from 30 to 42.
 
 </template>
 </QuickCheck>
@@ -628,7 +616,7 @@ Points at the marks 10 and 1000 of a logarithmic axis: how many times larger?
 </template>
 <template #answer>
 
-Two tenfold steps: 10 × 10 = 100.
+10 × 10 = 100.
 
 </template>
 </QuickCheck>
@@ -794,13 +782,13 @@ class: demo
 
 # Five Columns of 142 Countries as a Bubble **Chart**
 
-<div class="note-text">Income is x, life expectancy y, population the area, continent the colour, year the motion. Gapminder, CC BY 4.0</div>
+<div class="note-text">The five columns are income, life expectancy, population, continent and year. Gapminder, CC BY 4.0</div>
 
 <BubbleChart scale="log" src="p07_gapminder" class="fig-fill mt-sm" />
 
 <!--
 **Do:** three presses: play from 1952 (about 20 s); "linear": most countries pile up at the left edge; "log": each mark ten times the one before.
-**Say:** two positions, an area, a colour and motion; the logarithmic axis again, now across.
+**Say:** income on x, life expectancy on y, population as the area, continent as the colour, year as the motion: two positions, an area, a colour and motion; the logarithmic axis again, now across.
 **If asked:** slide to 1992 and tap Rwanda: 23.6 years, 737 US$, 7.3 million people.
 (~3 min)
 -->
@@ -973,11 +961,11 @@ clicks: 1
 <img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p07_lifeexp_alpha.svg">
 <img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p07_lifeexp_dots.svg">
 
-<div class="note-text mt-sm">25 countries in 2007, from 60.9 years (Haiti) to 80.7 (Canada). Gapminder, CC BY 4.0</div>
+<div class="note-text mt-sm">25 countries of the Americas in 2007. Gapminder, CC BY 4.0</div>
 
 <!--
 **Ask:** before the click: which countries live longest? The eye visits every row.
-**Say:** sorted, the ranking is read at once (6 countries at 78 or more), down the left column, then the right; dots, because a bar would have to start at zero and spend its ink on the 60 years every country shares. Groups with an order of their own, ages or months, keep that order (For the Curious).
+**Say:** from 60.9 years (Haiti) to 80.7 (Canada). Sorted, the ranking is read at once (6 countries at 78 or more), down the left column, then the right; dots, because a bar would have to start at zero and spend its ink on the 60 years every country shares. Groups with an order of their own, ages or months, keep that order (For the Curious).
 (~1.5 min)
 -->
 
@@ -1082,11 +1070,10 @@ clicks: 1
 <img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p07_r_sides.svg">
 <img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p07_r_panels.svg">
 
-<div v-if="$clicks === 0" class="note-text mt-sm">Dashed lines mark the two means.</div>
 <div v-if="$clicks === 1" class="note-text mt-sm">r is +1 on a rising line, −1 on a falling one, near 0 with no line.</div>
 
 <!--
-**Say:** a scatter plot gives two columns a position each. First count: 1356 of 1449 days lie on the same side of both means (above both or below both), warm after warm or cold after cold; 93 do not. The minimum: 1247 against 120; the precipitation: 683 against 614, almost even; snow depth in winter: 916 against 1483, more on opposite sides.
+**Say:** a scatter plot gives two columns a position each; the dashed lines mark the two means. First count: 1356 of 1449 days lie on the same side of both means (above both or below both), warm after warm or cold after cold; 93 do not. The minimum: 1247 against 120; the precipitation: 683 against 614, almost even; snow depth in winter: 916 against 1483, more on opposite sides.
 **Do:** click: r. It is one number for how near the points lie to a straight line: 0.96, 0.92, 0.09, −0.26. Mostly same side, near +1; even, near 0; mostly opposite, below 0.
 **Ask:** which panel would let you predict tomorrow?
 **If asked:** r is more than this count: it also weighs how far each point lies from the two means. Panels 1–3: the days of the 1500 drawn that have both values; panel 4: 2399 days of December to February with a snow depth.
@@ -1100,12 +1087,13 @@ class: demo
 
 # Anscombe's Four Tables with the Same **r**
 
-<div class="note-text">Each table has 11 points, a mean of x of 9.0, a mean of y of 7.5 and r = 0.82.</div>
+<div class="note-text">All four tables have 11 points, means of 9.0 and 7.5, and r = 0.82.</div>
 
 <DragOneR src="p07_anscombe" class="fig-fill mt-sm" />
 
 <!--
 **Do:** it opens on table I, a line with scatter: 10 points on the same side of both means, 0 on opposite sides. Then "II", "III", "IV", one press each: a curve (9 and 1), a line with one point off it (9 and 1), ten points at x = 8 and one at x = 19 (7 and 4). The readout stays at 9.00, 7.50 and 0.82.
+**Say:** the means are of x and of y.
 **Ask:** before each press: the same two means and the same r as table I; what does this table look like?
 **Do:** back on "III", drag the point (13, 12.74) straight down to (13, 8.5), onto the line of the other ten: r goes from 0.82 to 1.00.
 **Say:** r did not tell the four tables apart; the plot does. One point of the eleven moved r from 0.82 to 1.00: r also weighs how far each point lies from the two means.
@@ -1241,7 +1229,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">2005 had 1.41 times the ice days of 2007, but its circle has 2.0 times the area. The lie factor is 2.4.</div>
+<div class="note-text mt-sm">2005 had 1.41 times the ice days of 2007, but a circle with 2.0 times the area.</div>
 
 <!--
 **Say:** an ice day: a day whose maximum stays below 0 °C. 65 days against 46 is 1.41 times; lie factor 1.0 ÷ 0.41 = 2.4. The circle of 2005 says twice as many; the numbers say 41% more: the circle areas of a few minutes ago, in use. Where circles are wanted, the area follows the value.
@@ -1275,11 +1263,11 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">From 2007 to 2008 the days fell from 40 to 24, the total rose from 160 to 184: a lie factor of −0.38.</div>
+<div class="note-text mt-sm">From 2007 to 2008 the days fell from 40 to 24, while the total rose.</div>
 
 <!--
 **Ask:** which year had the fewest hot days? The total cannot say: it never falls.
-**Say:** the year fell by 40%, the total rose by 15%. A change from year to year needs each year's own count. The total: 32, 52, 84, 120, 160, 184, 203; the years: 32, 20, 32, 36, 40, 24, 19.
+**Say:** the year fell by 40%, the total rose from 160 to 184, by 15%: a lie factor of −0.38. A change from year to year needs each year's own count. The total: 32, 52, 84, 120, 160, 184, 203; the years: 32, 20, 32, 36, 40, 24, 19.
 (~1.5 min)
 -->
 
@@ -1310,11 +1298,11 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">2015 shows 8 ice days, but only 239 of its 365 days were measured, 41 of 90 in winter.</div>
+<div class="note-text mt-sm">2015 shows 8 ice days, but only 239 of its 365 days were measured.</div>
 
 <!--
 **Ask:** did the ice days fall from 53 to 8 in six years?
-**Say:** winter here: January, February and December. The data card's last row, drawn: from 2010 the file has an empty field on many winter days, and a day without a value cannot be an ice day. The honest figure shows which bars can be compared: the filled ones. The last bar is 2025, to 24 August.
+**Say:** of its January, February and December, 41 of 90 days were measured. The data card's last row, drawn: from 2010 the file has an empty field on many winter days, and a day without a value cannot be an ice day. The honest figure shows which bars can be compared: the filled ones. The last bar is 2025, to 24 August.
 (~1.5 min)
 -->
 
@@ -1386,7 +1374,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_1c.svg">
 
-<div class="note-text mt-sm">The mean lies in the dip. The days are of two kinds, cold and warm, with fewer between them.</div>
+<div class="note-text mt-sm">The mean lies in the dip between two kinds of day, cold and warm.</div>
 
 <!--
 **Say:** the answer to the opening question: the mean leaves out that there are two kinds of day, and few between them; the figure shows it because each choice was made on a number: the 42 439 values with the flagged left out, bins of 1 °C (ten steps of the file), the axis from zero.
