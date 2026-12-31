@@ -1,0 +1,36 @@
+# Q1 integration log, course 2027 (31 Dec 2026)
+
+Branch `blocks-2027`; Home's grant: merge into it and push. Nothing to `main`, nothing deployed, no tags.
+
+## Merged (first-parent commits)
+
+| Commit | Branch @ head |
+|--|--|
+| e4bb2103 | r27-s1 @4a0048a4 (style, phase 1) |
+| 7ce28bbc | r27-l01 |
+| 203724e9 · 2fa7bbdd · b28005e6 · 27a11eea | r27-l02 @63a7df97 · l03 @3d350cd7 · l04 @c00d5dcc · l05 @22686bd2 |
+| f828c82b · c9cb0a5f · afa8c991 · 61327f05 | r27-l07 @9f83e3e4 · l08 @f0577e49 · l10 @f914c248 · l11 @e553cdd8 |
+| feb86dc0 · 93b82eab · f4ff9116 | r27-l12 @d6a80057 · l13 @07732d1c · l14 @52acbf05 |
+| 79599094 | terms.json weeks follow the merged glossaries; L10 "set" as a plain word |
+| 0faeac98 | r27-l06 @53ee5b76 (spread, contour in Lecture 6) |
+| 2a70993a | r27-l09 @f32dd761 (DemoScene3D: L06's tap + placer() and L09's keyAt both kept) |
+| 6c4dc173 | kit gallery: L09's DescentValley pair |
+| bf35abfc · 5e2eb4b9 | r27-s1 @61643b10 · @bb2315aa |
+| b3380c1d | r27-l04 @2dacd1b3 (error lines in mono) |
+
+Only the generated `glossary.md` conflicted otherwise; it was regenerated (`scripts/gen-entries.mjs`).
+
+## Gates on b3380c1d
+
+Full `pnpm qa:shots` (run `--alone`) 0; check-demos all decks 0 (1490 states, 172 slides, at bf35abfc) and 04 at b3380c1d; `pnpm timing:check` 0; `mkdocs build --strict` 0; `pnpm curriculum:check` 0 forward uses. Contact sheets before (e097d51) / after (b3380c1d) in the owner's Downloads `r27-merged`. Preview: `pnpm preview 2027` on :4827.
+
+## Next merges (each when Home says it is ready)
+
+r27-s1b (layout, code size, part-bar labels, accent colours) · r27-t1 (typesetting: minus signs, underscores, Σ, "K doublings"; may change terms.json) · r27-l11b (slide 28's worked numbers) · r27-l13b (Curious slides 65–68) · S1's style-guide.md changes (applied here). Each: merge `--no-ff`, regenerate, qa + check-demos on the touched decks, push, `node scripts/preview.mjs 2027 --build --only <slugs>` for the preview, report to Home.
+
+## How the checks run
+
+- `render-slot --tree <worktree>` for a job in another worktree: render-slot locks by the cwd's worktree.
+- The final qa `--alone`: with 12 runs at once the landing pass-5 click times out at 5 s.
+- A full qa takes ~40 min: run it detached (nohup), not under a tool timeout.
+- Helper: `~/.cache/r27/q1-merge.sh <branch> <slug> [extra slugs]`.
