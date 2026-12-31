@@ -27,7 +27,7 @@ classes a slide uses (`card`, `grid-2`, `note-text`, `table-compact`, `fig`,
 
 The slide is 980 × 552 px. The title is 34 px on every slide. The text under
 it is 18 px times a factor, `--fit`, that `fit.ts` sets for each slide: the
-largest value from 0.85 to 1.6, in steps of 0.05, at which nothing passes the
+largest value from 0.9 to 1.6, in steps of 0.05, at which nothing passes the
 slide's padding, no card or grid cell is smaller than what it holds, no step
 of a stepped formula leaves its column, no picture or demo is smaller than
 at factor 1 (in a grid a picture gives way to the table beside it), and a
@@ -38,24 +38,47 @@ content, the rest below.
 
 | Slide | What the fit does |
 |---|---|
-| title with cards, a table, a formula or text | enlarges or reduces the text, 0.85 to 1.6 |
+| title with cards, a table, a formula or text | enlarges or reduces the text, 0.9 to 1.6 |
+| a slide with a terminal or a file (a code block that is not a runner) | the same, up to 1.25: code from 13 to 18 px |
+| Glossary and Symbols | the same, up to 1: the pages of a deck at one size |
 | one question with its answer (`class: quick-check`) | the same, up to 1.8 |
 | the result of a machine check (`class: machine-check`) | the same, up to 1.5, so these slides differ less from deck to deck |
 | `class: fill`, `class: demo`, a runner, a Mermaid diagram | only reduces the text; the figure keeps its height. The text column beside the figure (a cell of a `fig-fill` grid) is fitted to its own cell, up to 1.4 |
-| quiz (`<MCQ>`) | 0.85 to 1.4; the question stays at the top, the room left goes into the rows of the answers |
+| quiz (`<MCQ>`) | 0.9 to 1.25, the size most quiz slides reach; a long question is set at 0.86 or 0.74 of its size before the answers are set smaller; the question stays at the top, the room left goes into the rows of the answers |
 | cover, section, quote, video | not fitted |
 
-Code is 0.8 of the slide's text (14.4 px at factor 1, 23 px at 1.6), so a
+The least factor is 0.9: a caption is then 14.6 px, a cell of a compact
+table 15.2 px and its heading 13.1 px. A slide that would need less gets a
+change of layout in the deck. Where formula steps hold a slide under factor
+1 they are set at 1.3 em (see below).
+
+Three kinds are held near one size in a deck, since the same kind at 15 px
+on one slide and 27 px on the next reads as two designs: the glossary and
+symbols pages (factor 1 at most), the answers of the quizzes (1.25 at most)
+and terminal code (13 to 18 px, by the cap of 1.25 on slides that hold it).
+
+Code is 0.8 of the slide's text (14.4 px at factor 1, 18 px at 1.25), so a
 short listing grows with the sentence under it; the heading of a card that
 holds code is a label at the size of the card's text. A code block whose longest line is wider than the block
 gets its own factor `--code-fit`: it gives up to a quarter of its size while
 the slide's text grows, and never goes under 13 px (the Python editor's
 size); in a grid, where the block widens its column, down until no column
-hangs out. A block with a line that is
-too long even then (a line of a log, a long pipeline) wraps its lines as a
-terminal does; the slide's text is not enlarged when that would make code
-wrap. A box that is too wide even at 0.85 (a row of a file shown as it is)
-is left cut at the slide's edge and does not hold the slide at 0.85.
+hangs out. A line that is still a few characters too long takes the block's
+side padding (`code-tight`) and up to 5 % under the least size (12.4 px),
+so a command does not wrap with "-n 1" alone under it. A block with a line
+that is too long even then (a line of a log, a long pipeline) wraps its
+lines as a terminal does; the slide's text is not enlarged when that would
+make code wrap. `scripts/check-slides.mjs` fails a wrapped line whose last
+line holds under 16 characters. A box that is too wide even at 0.9 (a row
+of a file shown as it is) is left cut at the slide's edge and does not hold
+the slide at 0.9.
+
+A block that changes on a click (magic-move) is fitted at its first step as
+any code is. A step is fitted again when its transition has ended (the
+tokens leave, move and enter over 1.4 s): the text keeps its factor, and
+the code takes the smallest size a step has needed and keeps it for the
+steps that follow, so a press changes the size of the code at most once.
+The check steps through these slides with the transitions on.
 
 Short pieces stay whole. Set large, a narrow column breaks a table cell of a
 word or two ("156.0 / m") or a code chip in the middle of its string. After
@@ -76,15 +99,42 @@ or demos) `fit.ts` puts a no-break space of the same width between the
 digits, between a number and its unit, around ± × ÷ / → before a number,
 after "=", between a short symbol and its "=" ("b = −0.9"), and keeps a range
 ("1860–1862") and the dot between two fragments from starting a line. A sum
-of up to 24 characters ("√(1.0² + 0.5²)") stays whole. A piece of inline code
+of up to 24 characters ("√(1.0² + 0.5²)") stays whole, and so do a short
+list of numbers ("16, 8, 4, 2, 1"), a date ("19 January 2038") and a count
+with the thing counted ("26 days", "34 rows"). A piece of inline code
 of up to 32 characters is one line; a longer one breaks between its words
-only, never inside `--global`. For anything else a deck needs on one line
+only, never inside `--global`. A word of more than 32 characters goes whole
+to the next line, and breaks after its commas only when it is longer than a
+line of its column. A range in a table cell ("0 to 4 294 967 295") is one line at
+any length. For anything else a deck needs on one line
 there is the class `nobr`.
 
 Formula steps on a slide that also holds a table are set at 1.3 em, not
 1.6 em, when the slide's text gains at least two steps (0.1) by it: the
 table is then readable beside them. Where the text gains nothing, they keep
-their size.
+their size. They are set at 1.3 em too on any slide whose text would else
+be under factor 1. A unit in a formula step ("9.32 °C") is set in the
+formula's face at its size.
+
+Word spaces: the slides are set with `text-rendering: geometricPrecision`.
+Without it Chromium on Linux paints each letter at a whole pixel; at the
+fitted sizes the letters then spread and a word space closes ("Whatit
+does" in the screenshots of 31 Dec 2026). The check measures the word
+spaces in the picture of each slide and fails one painted at under 0.3 of
+its width, and any slide not set this way.
+
+A caption under the content does not end on a word or two: when its last
+line is under a quarter of its width and one step smaller sets the caption
+in a line less, the slide takes that step (never under factor 1). The
+answer of a quick check and a card's line of text that runs onto a second
+line by a word or two are treated the same way, up to two steps. A table
+in a card stays inside the card's padding; a table wider than that room
+does not fit. The pages of a glossary start under the title, without the
+share of free height the other slides put above their content.
+
+A table whose heading row is empty (`| | |`) is drawn without that row and
+its rule. On a machine-check slide the tool has a line of its own under the
+question, and the date and "code ran" share the next.
 
 Columns: a card or a cell that hangs out of its grid at the right (a formula
 wider than its column of `grid-2`) does not fit, so the text is reduced

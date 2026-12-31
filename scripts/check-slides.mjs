@@ -23,10 +23,15 @@
  * Formula steps (`<FormulaSteps>`): every step is shown for the measurement,
  * and a step that leaves its column or lies on a figure, table or card fails.
  *
- * The 2027 decks (`.course-2027`), three faults that stay inside the slide's
+ * The 2027 decks (`.course-2027`), faults that stay inside the slide's
  * picture: content in the slide's padding, a column that ends under or beside
  * its grid (a card on the caption below it), a line of code longer than its
- * block.
+ * block, a line of code wrapped with a word or two alone on its second line
+ * ("-n 1"), and words run together: a word space drawn at under half its
+ * width ("Whatit does"), or a narrow space between two letters. A block of
+ * code that changes on a click (magic-move) is then stepped through as the
+ * lecturer does it, transitions on, and fails at a step whose code is wider
+ * than its block or wraps that way.
  *
  * Flake guard: offenders and unrendered slides are re-measured once on a
  * fresh page before the gate fails — near-tolerance one-offs under parallel
@@ -103,6 +108,153 @@ const NEUTRALIZE = `
   .anim-ex.slidev-vclick-hidden { max-height: none !important; }
   .fs-future { visibility: visible !important; opacity: 1 !important; transform: none !important; }`;
 
+// Code and words of a 2027 slide, measured in the page (window.__qaWords).
+//  tail:   a line of code wrapped by the theme (a terminal wraps a line longer than the smallest
+//          code size allows) whose last visual line holds under TAIL characters: "-n 1" under a
+//          command reads as a line of its own.
+//  spaces: where the word spaces of the slide's text are (up to SPACES of them, evenly taken),
+//          for the look at the picture below (lostSpaces): a word space drawn at under 0.45 of
+//          the width the face gives it. Chromium on Linux paints each letter at a whole pixel
+//          unless the text is set with text-rendering: geometricPrecision; at the fitted sizes
+//          the letters then spread and the space closes ("Whatit does", "them.Whether": review
+//          3, 31 Dec 2026). The page's own measures (ranges) do not show it: they give the place
+//          a letter has in the line, not where it is painted.
+//  narrow: a narrow or zero-width space between two letters (a typesetting rule gone wrong: the
+//          narrow no-break space belongs between the digits of a number only).
+//  steps:  the slide holds a block of code that changes on a click.
+const TAIL = 16;
+const SPACES = 80;
+function qaWords(el, TAIL, SPACES) {
+  const zoom = el.getBoundingClientRect().width / el.offsetWidth || 1;
+  const shown = (x) => {
+    for (let a = x; a && a !== el; a = a.parentElement) {
+      const p = getComputedStyle(a);
+      if (p.position === 'fixed' || p.visibility === 'hidden' || p.display === 'none' || p.opacity === '0') return false;
+    }
+    return true;
+  };
+  const range = document.createRange();
+  const box = (node, i) => { range.setStart(node, i); range.setEnd(node, i + 1); const r = range.getClientRects(); return r.length ? r[r.length - 1] : null; };
+  // code: the characters of each line as typed, by the visual line they are drawn on
+  let tail = '';
+  for (const pre of el.querySelectorAll('pre')) {
+    if (pre.closest('.demo-frame, .slidev-monaco-container') || !pre.clientWidth || !shown(pre)) continue;
+    if (!getComputedStyle(pre.querySelector('code') || pre).whiteSpace.startsWith('pre-wrap')) continue;
+    const lines = [[]];
+    const walk = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+      if (t.nodeType === 1) { if (t.tagName === 'BR') lines.push([]); continue; }
+      for (let i = 0; i < t.nodeValue.length; i++) {
+        const ch = t.nodeValue[i];
+        if (ch === '\n') { lines.push([]); continue; }
+        const r = box(t, i);
+        if (r && r.width) lines[lines.length - 1].push([ch, r.top]);
+      }
+    }
+    for (const line of lines) {
+      if (!line.length) continue;
+      const last = Math.max(...line.map((c) => c[1]));
+      const first = Math.min(...line.map((c) => c[1]));
+      if (last - first < 4) continue;
+      const end = line.filter((c) => c[1] > last - 4).map((c) => c[0]).join('').trim();
+      if (end.length < TAIL && !tail) tail = end;
+    }
+  }
+  // words
+  const SKIP = 'pre, code, .katex, .fs, svg, .demo-frame, .slidev-monaco-container, .mermaid, textarea, script, style, nav, .slidev-icon-btn';
+  const spaces = [], narrow = [];
+  const space = new Map();
+  const canvas = document.createElement('canvas').getContext('2d');
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+    const s = t.nodeValue, p = t.parentElement;
+    if (!p || !s.trim() || p.closest(SKIP) || !p.getClientRects().length || !shown(p)) continue;
+    const cs = getComputedStyle(p);
+    if (cs.letterSpacing !== 'normal' && parseFloat(cs.letterSpacing) < 0) continue;
+    const px = parseFloat(cs.fontSize);
+    const face = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`;
+    if (!space.has(face)) { canvas.font = face; space.set(face, (canvas.measureText('n n').width - canvas.measureText('nn').width) / 100); }
+    const wide = space.get(face) * px * zoom; // a word space of this face, in screen px
+    for (let i = 1; i < s.length - 1; i++) {
+      const c = s.charCodeAt(i);
+      const letters = /\p{L}/u.test(s[i - 1]) && /\p{L}/u.test(s[i + 1]);
+      if ((c === 0x202F || c === 0x2009 || c === 0x200A || c === 0x200B) && letters) narrow.push(s.slice(Math.max(0, i - 10), i + 10).trim());
+      if ((c !== 0x20 && c !== 0xA0) || /\s/.test(s[i - 1]) || /\s/.test(s[i + 1])) continue;
+      const a = box(t, i - 1), b = box(t, i + 1);
+      if (!a || !b || !a.width || !b.width || Math.abs(a.top - b.top) > 2) continue;
+      // with the letters of the two words around it, up to four a side, on the same line
+      let l = a.left, r = b.right;
+      for (let k = i - 2; k >= Math.max(0, i - 4) && !/\s/.test(s[k]); k--) { const q = box(t, k); if (!q || Math.abs(q.top - a.top) > 2) break; l = Math.min(l, q.left); }
+      for (let k = i + 2; k <= Math.min(s.length - 1, i + 4) && !/\s/.test(s[k]); k++) { const q = box(t, k); if (!q || Math.abs(q.top - a.top) > 2) break; r = Math.max(r, q.right); }
+      if (l < 0 || r > innerWidth || a.top < 0 || a.bottom > innerHeight) continue;
+      spaces.push({ l, r, sl: a.right, sr: b.left, t: Math.min(a.top, b.top), b: Math.max(a.bottom, b.bottom), wide, text: s.slice(Math.max(0, i - 10), i + 10).trim() });
+    }
+  }
+  const every = Math.ceil(spaces.length / SPACES);
+  return { tail, spaces: spaces.filter((_, i) => i % every === 0), narrow, steps: !!el.querySelector('.shiki-magic-move-container'),
+           plain: getComputedStyle(el).textRendering.toLowerCase() !== 'geometricprecision' };
+}
+const QA_WORDS = `window.__qaWords = (el) => (${qaWords.toString()})(el, ${TAIL}, ${SPACES});`;
+
+// The word spaces of a slide as they are painted. In the screenshot, for each space: the
+// columns without ink between its two letters, less the usual gap between two letters of
+// the words around it, as a share of the width the face gives a space (1 when the text is
+// painted as it is laid out). Returns the shares and the texts around those under LOST. One
+// screen pixel is a quarter of a space at the smallest sizes, so a single share is rough:
+// with geometricPrecision the 3070 spaces of Lectures 3 and 6 lie at 0.49 or more (median
+// 0.99), without it 18 lie under 0.5 and the lowest at 0.18 (31 Dec 2026). The check fails
+// under LOST, and fails any slide whose text is not set with geometricPrecision.
+const LOST = 0.3;
+async function paintedSpaces(page, spaces) {
+  if (!spaces.length) return { shares: [], low: [] };
+  const png = (await page.screenshot()).toString('base64');
+  return page.evaluate(async ({ png, spaces, LOST }) => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + png;
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    const shares = [], low = [];
+    for (const sp of spaces) {
+      const x0 = Math.max(0, Math.floor(sp.l) - 1), x1 = Math.min(c.width, Math.ceil(sp.r) + 1);
+      const y0 = Math.max(0, Math.floor(sp.t)), y1 = Math.min(c.height, Math.ceil(sp.b));
+      const w = x1 - x0, h = y1 - y0;
+      if (w < 6 || h < 3) continue;
+      const d = ctx.getImageData(x0, y0, w, h).data;
+      const lum = new Float32Array(w * h);
+      const count = new Map();
+      for (let i = 0; i < w * h; i++) {
+        lum[i] = 0.299 * d[4 * i] + 0.587 * d[4 * i + 1] + 0.114 * d[4 * i + 2];
+        const k = Math.round(lum[i] / 8);
+        count.set(k, (count.get(k) || 0) + 1);
+      }
+      const ground = [...count].sort((a, b) => b[1] - a[1])[0][0] * 8;
+      const dev = new Float32Array(w);
+      let most = 0;
+      for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) { const v = Math.abs(lum[y * w + x] - ground); if (v > dev[x]) dev[x] = v; if (v > most) most = v; }
+      if (most < 40) continue; // nothing painted here (text that waits for its click)
+      const ink = (x) => dev[x] > Math.max(20, 0.35 * most);
+      // the runs of columns without ink, between columns with ink
+      const runs = [];
+      for (let x = 0, from = -1, seen = false; x < w; x++) {
+        if (ink(x)) { if (seen && from >= 0) runs.push([from, x - 1]); from = -1; seen = true; }
+        else if (from < 0) from = x;
+      }
+      const mid = (sp.sl + sp.sr) / 2 - x0;
+      const at = runs.findIndex((r) => r[0] - 1 <= mid && mid <= r[1] + 1);
+      const others = runs.filter((_, i) => i !== at).map((r) => r[1] - r[0] + 1).sort((a, b) => a - b);
+      if (!others.length) continue;
+      const usual = others[Math.floor((others.length - 1) / 2)];
+      const share = ((at < 0 ? 0 : runs[at][1] - runs[at][0] + 1) - usual) / sp.wide;
+      shares.push(share);
+      if (share < LOST) low.push(sp.text);
+    }
+    return { shares, low };
+  }, { png, spaces, LOST });
+}
+
 if (SHOTS) await mkdir(SHOTS, { recursive: true });
 const browser = await chromium.launch();
 
@@ -112,6 +264,7 @@ const browser = await chromium.launch();
 // nothing to overflow measurement, so abort all media requests up front.
 async function newQAPage() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await page.addInitScript(QA_WORDS);
   await page.route('**/*', (route) =>
     route.request().resourceType() === 'media' || /\.(mp4|webm|mov)(\?|$)/i.test(route.request().url())
       ? route.abort()
@@ -146,6 +299,9 @@ for (let i = 0; i < slides.length; i += shardSize) shards.push(slides.slice(i, i
 
 const offenders = [];
 const skipped = [];
+const stepped = new Set(); // slides with a block of code that changes on a click
+const counted = new Set(); // slides whose word spaces are in the two counts below
+let spacesSeen = 0, spacesHalf = 0;
 let measured = 0;
 const t0 = Date.now();
 
@@ -278,9 +434,16 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
           cut = Math.max(cut, pre.scrollWidth - pre.clientWidth);
         }
       }
-      return { oy: el.scrollHeight - el.clientHeight, ox: el.scrollWidth - el.clientWidth, cx, x3d, fx, edge, hang, cut,
+      const words = el.closest('.course-2027') ? window.__qaWords(el) : { tail: '', spaces: [], narrow: [], steps: false, plain: false };
+      return { oy: el.scrollHeight - el.clientHeight, ox: el.scrollWidth - el.clientWidth, cx, x3d, fx, edge, hang, cut, ...words,
                title: (h ? h.textContent : '').trim().slice(0, 60) };
     }, n);
+    if (m) {
+      const painted = await paintedSpaces(page, m.spaces).catch(() => ({ shares: [], low: [] }));
+      delete m.spaces;
+      m.gaps = painted.low;
+      if (!counted.has(n)) { counted.add(n); spacesSeen += painted.shares.length; spacesHalf += painted.shares.filter((x) => x < 0.5).length; }
+    }
     if (shots) {
       // Force the revealed end-state for the screenshot. Some theme rules
       // (e.g. `.card-glass.slidev-vclick-hidden{opacity:0!important}`) out-
@@ -305,14 +468,19 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
     // the offender list, never hide real overflow.
     if (!m) { collect.skipped.push(n); continue; } // slide never settled — do NOT count as "fits"
     measured++;
-    if (m.oy > TOL || m.ox > TOL || m.cx > 0 || m.x3d > 0 || m.fx > TOL || m.edge > TOL || m.hang > TOL || m.cut > TOL) {
+    if (m.steps) stepped.add(n);
+    if (m.oy > TOL || m.ox > TOL || m.cx > 0 || m.x3d > 0 || m.fx > TOL || m.edge > TOL || m.hang > TOL || m.cut > TOL || m.tail || m.gaps.length || m.narrow.length || m.plain) {
       collect.offenders.push({ n, ...m });
       const code = m.cx > 0 ? `, runner code ${m.cx}px wider than its editor` : '';
       const steps = m.fx === 9999 ? ', a formula without the KaTeX font' : m.fx === 999 ? ', a formula step with a stray ;;' : m.fx > TOL ? `, a formula step ${m.fx}px outside its column` : '';
       const x3d = m.x3d > 0 ? `, ${m.x3d} 3D explainer(s) not drawn live` : '';
       const inside = (m.edge > TOL ? `, content ${m.edge}px into the slide's padding` : '')
         + (m.hang > TOL ? `, a column ${m.hang}px out of its grid` : '')
-        + (m.cut > TOL ? `, a line of code ${m.cut}px longer than its block` : '');
+        + (m.cut > TOL ? `, a line of code ${m.cut}px longer than its block` : '')
+        + (m.tail ? `, a line of code wrapped with only "${m.tail}" on its last line` : '')
+        + (m.gaps.length ? `, ${m.gaps.length} word space(s) all but closed ("${m.gaps.slice(0, 3).join('", "')}")` : '')
+        + (m.narrow.length ? `, a narrow space between two letters ("${m.narrow[0]}")` : '')
+        + (m.plain ? ', text not set with text-rendering: geometricPrecision (word spaces close in the screenshots)' : '');
       console.log(`  ✗ slide ${n}: overflow y=${m.oy}px x=${m.ox}px${code}${x3d}${steps}${inside}  — "${m.title}"`);
     }
   }
@@ -343,6 +511,58 @@ if (suspects.length && suspects.length <= 30) {
   skipped.push(...retry.skipped);
 }
 
+// The steps of a block of code (magic-move), as the lecturer sees them: transitions on, one
+// press at a time. The theme fits the code again when a step's transition has ended; a step
+// whose longest line is still wider than its block is cut at the right edge on the projector
+// (Lecture 3, 31 Dec 2026). The first state was measured above.
+const SETTLE = 2600; // ms after a press: the move takes 1.4 s, the fit follows 0.45 s after its end
+async function runSteps(n) {
+  const page = await newQAPage();
+  const found = [];
+  try {
+    await page.goto(`${base}/#/${n}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector(`.slidev-page[data-slidev-no="${n}"] .slidev-layout`, { timeout: 30000 });
+    await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]));
+    await page.waitForTimeout(1500);
+    for (let k = 1; k <= 40; k++) {
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(300);
+      if (await page.evaluate((n) => !new RegExp(`^#/${n}(\\?|$)`).test(location.hash), n)) break;
+      await page.waitForTimeout(SETTLE - 300);
+      const m = await page.evaluate((n) => {
+        const el = document.querySelector(`.slidev-page[data-slidev-no="${n}"] .slidev-layout`);
+        if (!el) return null;
+        let cut = 0;
+        for (const pre of el.querySelectorAll('pre')) {
+          if (pre.closest('.demo-frame, .slidev-monaco-container') || !pre.clientWidth) continue;
+          cut = Math.max(cut, pre.scrollWidth - pre.clientWidth);
+        }
+        return { cut, tail: window.__qaWords(el).tail };
+      }, n);
+      if (m && (m.cut > TOL || m.tail)) found.push({ k, ...m });
+    }
+  } catch (e) { found.push({ k: 0, cut: 0, tail: '', error: String(e).split('\n')[0] }); }
+  await page.close();
+  return found;
+}
+if (stepped.size) {
+  const list = [...stepped].sort((a, b) => a - b);
+  console.log(`\nStepping through ${list.length} slide(s) with code that changes on a click …`);
+  const queue = [...list];
+  await Promise.all(Array.from({ length: Math.min(3, queue.length) }, async () => {
+    for (let n = queue.shift(); n !== undefined; n = queue.shift()) {
+      const found = await runSteps(n);
+      if (!found.length) continue;
+      const f = found[0];
+      const what = f.error ? `could not be stepped (${f.error})`
+        : f.cut > TOL ? `at click ${f.k} a line of code ${f.cut}px longer than its block`
+          : `at click ${f.k} a line of code wrapped with only "${f.tail}" on its last line`;
+      console.log(`  ✗ slide ${n}: ${what}`);
+      if (!offenders.some((o) => o.n === n)) offenders.push({ n });
+    }
+  }));
+}
+
 await browser.close();
 server.close();
 
@@ -350,12 +570,13 @@ offenders.sort((a, b) => a.n - b.n);
 skipped.sort((a, b) => a - b);
 const secs = ((Date.now() - t0) / 1000).toFixed(1);
 console.log(`\nMeasured ${measured}/${slides.length} slides in ${secs}s.`);
+if (spacesSeen) console.log(`Word spaces as painted: ${spacesSeen} measured, ${spacesHalf} under half a space (fails under ${LOST}).`);
 if (skipped.length) {
   // A slide that never rendered was NOT verified — never report it as "fits".
   console.log(`⚠️  ${skipped.length} slide(s) failed to render and were NOT checked: ${skipped.join(', ')}`);
 }
 if (offenders.length) {
-  console.log(`❌ ${offenders.length} slide(s) overflow the frame (tolerance ${TOL}px), clip runner code or do not draw a 3D explainer.`);
+  console.log(`❌ ${offenders.length} slide(s) overflow the frame (tolerance ${TOL}px), clip or wrap code badly, run words together or do not draw a 3D explainer.`);
   console.log('   Offending slides: ' + offenders.map((o) => o.n).join(', '));
 }
 if (offenders.length === 0 && skipped.length === 0) {

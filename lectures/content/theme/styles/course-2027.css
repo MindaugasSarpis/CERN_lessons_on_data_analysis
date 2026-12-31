@@ -84,6 +84,11 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
   color: var(--fg);
   font-family: var(--font-sans);
   font-feature-settings: 'kern';
+  /* Letters at their true widths. At a size that is not a whole number of
+     pixels (every fitted slide) Chromium on Linux else rounds each letter's
+     place to a pixel: the letters spread and a word space of a third of an em
+     closes ("Whatit does", "them.Whether": the screenshots of 31 Dec 2026). */
+  text-rendering: geometricPrecision;
 }
 /* The text size of the slide, and of a box theme/fit.ts fits on its own (the
    text column beside a figure). --card-text is the size the slide forms
@@ -198,7 +203,6 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
   background: var(--surface) !important;
   border: 1px solid var(--hair);
   border-radius: 8px !important;
-  padding: 0.7em 0.95em;
 }
 .course-2027 .card pre.slidev-code,
 .course-2027 .card pre.shiki { background: var(--bg) !important; }
@@ -213,6 +217,10 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
    (theme/fit.ts) wraps its lines, as a terminal does. */
 .course-2027 .slidev-layout pre.code-wrap,
 .course-2027 .slidev-layout pre.code-wrap code { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Before that, a line a few characters too long takes the block's side
+   padding (Slidev sets the padding of a block from this variable, 8 px, and
+   marks it important). */
+.course-2027 .slidev-layout pre.code-tight { --slidev-code-padding: 8px 3px; }
 .course-2027 .slidev-layout .slidev-code-block-title,
 .course-2027 .slidev-layout .slidev-code-group-tabs { letter-spacing: 0; border-color: var(--hair); }
 
@@ -250,6 +258,9 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 .course-2027 .slidev-layout td:first-child:not(:where(.demo-frame *)) { padding-left: 0.15em; }
 .course-2027 .slidev-layout th:last-child:not(:where(.demo-frame *)),
 .course-2027 .slidev-layout td:last-child:not(:where(.demo-frame *)) { padding-right: 0.15em; }
+/* A table with nothing in its heading row (`| | |`) has no heading row: no
+   rule over the first line of the body. */
+.course-2027 .slidev-layout thead:not(:has(th:not(:empty))):not(:where(.demo-frame *)) { display: none; }
 /* A short cell with a number in it stays on one line (theme/fit.ts, markNumbers). */
 .course-2027 .slidev-layout :is(td, th).fit-num { white-space: nowrap; }
 .course-2027 .slidev-layout:not(.words-wrap) td.fit-word:not(.x) { white-space: nowrap; }
@@ -257,11 +268,23 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
    that also holds a table the fit sets them smaller (--fs-scale) when that
    lets the table and the text be set clearly larger. */
 .course-2027 .slidev-layout .fs { font-size: calc(1.6em * var(--fs-scale, 1)); }
+/* A unit in a formula step ("0.030 °C") is part of the formula: its face and
+   its size. (FormulaSteps.vue sets it as a caption, in the sans face at
+   0.82em, which beside these formulas reads as a patch.) It stands a thin
+   space after its number; where a space is typed before it (fit.ts marks
+   those `fs-unit-spaced`) that space is the gap, less the empty left side
+   of the ring. The ring is moved to its letter: the formula face gives it
+   a third of an em. */
+.course-2027 .slidev-layout .fs .fs-unit { font-family: KaTeX_Main, 'Times New Roman', serif; font-size: 1em; margin-left: 0.1em; letter-spacing: -0.09em; margin-right: 0.09em; }
+.course-2027 .slidev-layout .fs .fs-unit.fs-unit-spaced { margin-left: -0.1em; }
 /* A piece of code in a sentence is one word ("-n 1", "?? README.md"): it is
    not broken, unless it is long (fit.ts marks those `chip-long`). `nobr` is
    the class for anything else a deck needs on one line (a range, "a ± b"). */
 .course-2027 .slidev-layout :not(pre) > code:not(.chip-long, .data-card-row *, .demo-frame *) { white-space: nowrap; }
 .course-2027 .slidev-layout .nobr { white-space: nowrap; }
+/* a long word of a long chip: whole on a line when it fits one, else broken after its commas */
+.course-2027 .slidev-layout code .chip-word { display: inline-block; max-width: calc(100% - 0.8em); }
+.course-2027 .slidev-layout code .chip-word.chip-word-split { background: inherit; border-radius: inherit; }
 /* The compact table of a card or a column: closer rows, one step smaller. */
 .course-2027 .slidev-layout .table-compact table { font-size: 0.94em; line-height: 1.3; }
 .course-2027 .slidev-layout .table-compact th { padding: 0.2em 0.6em 0.32em; }
@@ -411,6 +434,11 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 }
 .course-2027 .slidev-layout .machine-check tbody tr:last-child th { border-bottom-color: transparent; }
 .course-2027 .slidev-layout .machine-check-how { font-size: 0.86em; }
+/* The line under the machine's result: the question, then the tool on a line
+   of its own, then the date and whether code ran. (With the tool in the row
+   of the date its last line ended in the dot that separates the two.) */
+.course-2027 .slidev-layout .machine-check-how span:nth-child(2):not(:last-child) { flex-basis: 100%; }
+.course-2027 .slidev-layout .machine-check-how span:nth-child(2):not(:last-child)::after { content: none; }
 .course-2027 .slidev-layout .machine-check-line { margin: 0.7em 0 0; }
 
 /* The data card: a form of fixed rows. */
@@ -443,7 +471,7 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
    room left under the explanation goes into the rows of the answers
    (--quiz-pad, from theme/fit.ts). */
 .course-2027 .slidev-layout .mcq-container { padding-top: 0.6rem; gap: 0.9em; }
-.course-2027 .slidev-layout .mcq-question { font-size: 1.4em; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.course-2027 .slidev-layout .mcq-question { font-size: calc(1.4em * var(--quiz-q, 1)); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
 .course-2027 .slidev-layout .mcq-btn { font-size: 1.08em; padding: calc(0.55em + var(--quiz-pad, 0px)) 0.3em; gap: 1em; }
 .course-2027 .slidev-layout .mcq-text { opacity: 1; }
 .course-2027 .slidev-layout .mcq-result { font-size: 0.8em; letter-spacing: 0; text-transform: none; font-weight: 600; }
@@ -513,7 +541,10 @@ html.course-2027 .deck-nav .dn-tag { letter-spacing: 0; text-transform: none; }
 .course-2027 .slidev-layout [class*="grid-"]:has(> :not(.card)) > .card:not(:has(img.fig, svg, .demo-frame)) { align-self: start; }
 
 /* The glossary and the symbols (scripts/gen-glossary.mjs): a term, a column
-   heading and the way a symbol is read stay on one line; the meaning wraps. */
+   heading and the way a symbol is read stay on one line; the meaning wraps.
+   The pages of a deck are set at one size (fit.ts, MAX_GLOSSARY), with rows
+   close enough for the fullest page to hold at it. */
+.course-2027 .slidev-layout .table-compact.glossary-table td { padding-top: 0.24em; padding-bottom: 0.24em; }
 .course-2027 .slidev-layout .table-compact.glossary-table th:not(.x),
 .course-2027 .slidev-layout .table-compact.glossary-table td:first-child:not(.x),
 .course-2027 .slidev-layout .table-compact.glossary-table tr:has(> td:first-child .katex) > td:nth-child(2):not(.x) { white-space: nowrap; }
