@@ -161,8 +161,8 @@ class: room
 
 | Half | Procedure | Expected |
 |--|--|--|
-| Left: A | Add the six values. Divide by 6. | <span v-click="1">7.33 ÷ 6 = 1.22, or no answer</span> |
-| Right: B | Add the values that are numbers. Divide by how many you added. | <span v-click="1">7.33 ÷ 5 = 1.47</span> |
+| Left: A | Add the six values. Divide by 6. | <span v-click="1">7.33 ÷ 6 = 1.22, or no answer</span> |
+| Right: B | Add the values that are numbers. Divide by how many you added. | <span v-click="1">7.33 ÷ 5 = 1.47</span> |
 
 </div>
 
@@ -227,7 +227,7 @@ hideInToc: true
 | Address | `data.giss.nasa.gov/…/GLB.Ts+dSST.csv` | `metoffice.gov.uk/…/HadCRUT.5.2.0.0…monthly.csv` |
 | The method's version | v4 | 5.2.0.0 |
 | Downloaded | 17 December 2026 | 17 December 2026 |
-| Bytes | 12 890 | 89 673 |
+| Bytes | 12 890 | 89 673 |
 | sha256, first 16 digits | `013cf13e48b738c7` | `0374543a368f896c` |
 
 </div>
@@ -313,7 +313,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">HadCRUT5's own annual file gives 2026 a value, 1.13 °C, from nine months, without a mark.</div>
+<div class="note-text mt-sm">HadCRUT5's own annual file gives 2026 a value, 1.13 °C, from nine months, without a mark.</div>
 
 <!--
 **Say:** every step prints what it kept and what it dropped, with the reason. The two files mark an unfinished year in two ways: one with `***`, one not at all.
@@ -389,7 +389,7 @@ hideInToc: true
 | | °C |
 |--|--|
 | baseline | 0.0080 |
-| 2024 on 1961–1990 | 1.187 − 0.0080 = 1.179 |
+| 2024 on 1961–1990 | 1.187 − 0.0080 = 1.179 |
 
 </div>
 
@@ -411,7 +411,7 @@ class: demo
 
 # The Two Series on Their Own Baselines and on 1961–**1990**
 
-<div class="note-text">Mean difference over 146 years: 0.083 °C before, 0.009 °C after. The trends do not move.</div>
+<div class="note-text">Mean difference over 146 years: 0.083 °C before, 0.009 °C after. The trends do not move.</div>
 
 <TwoTeams src="p12_two_teams" mode="series" :year="2024" sync-id="series" class="fig-fill mt-sm" />
 
@@ -444,12 +444,12 @@ class: fill
 
 | °C per decade | trend |
 |--|--|
-| GISTEMP | +0.2021 ± 0.0087 |
-| HadCRUT5 | +0.2067 ± 0.0086 |
+| GISTEMP | +0.2021 ± 0.0087 |
+| HadCRUT5 | +0.2067 ± 0.0086 |
 
 </div>
 
-<div class="note-text mt-sm">The fitted line: the smallest sum of squared misses. ±: one standard error, from the scatter about the line, 0.105 °C.</div>
+<div class="note-text mt-sm">The fitted line: the smallest sum of squared misses. ±: one standard error, from the scatter about the line, 0.105 °C.</div>
 
 </div>
 
@@ -778,7 +778,7 @@ size = abs(mean(four) - 1.0475)
 print(size, size <= 1e-9)  # 2.2...e-16 True
 ```
 
-<div class="note-text mt-sm">10⁻⁹: far above the rounding, 2.2 × 10⁻¹⁶; far below the last digit written, 0.0001.</div>
+<div class="note-text mt-sm">10⁻⁹: far above the rounding, 2.2 × 10⁻¹⁶; far below the last digit written, 0.0001.</div>
 
 <!--
 **Do:** click through, then ▶.
@@ -838,7 +838,7 @@ print(trend(years, line))   # 0.2
 assert abs(trend(years, line) - 0.20) <= 1e-9
 ```
 
-<div class="note-text mt-md">Made from the answer: 0.02 °C per year is 0.20 °C per decade.</div>
+<div class="note-text mt-md">Made from the answer: 0.02 °C per year is 0.20 °C per decade.</div>
 
 <!--
 **Say:** nobody knows the true trend of the Earth, so the real series cannot test `trend`. A series made from a chosen slope can: put 0.20 in, get 0.20 out. `trend(years, values)` returns °C per decade; its body is not on the slide, and the test does not need it.
@@ -949,7 +949,7 @@ hideInToc: true
   tool="Claude, told to answer as a chat assistant that runs Python; files given; three new sessions"
   date="22 December 2026"
   ran="yes"
-  hand="1.180 and 1.179 °C, both on 1961–1990: 0.001 °C apart"
+  hand="1.180 and 1.179 °C, both on 1961–1990: 0.001 °C apart"
   machine="1.28 and 1.19 as published, 0.09 apart; on 1961–1990: 1.18 and 1.18, 0.001 to 0.003 apart; on other periods up to 0.03"
 />
 
@@ -966,18 +966,18 @@ hideInToc: true
 # Three Checks of the Machine's 2024 **Difference**
 
 <MachineCheck part="check"
-  verify="a series against itself plus 0.10 must give 0.00 in every year; both on 1961–1990: 1.18 and 1.18 °C"
+  verify="a series against itself plus 0.10 must give 0.00 in every year; both on 1961–1990: 1.18 and 1.18 °C"
   validate="the reference period of each number, named before the subtraction">
 
 | The check | Must give | The three runs |
 |--|--|--|
-| The same code on GISTEMP and on GISTEMP + 0.10 | 0.00 °C in every year | not asked, not run |
-| Both on 1961–1990: 0.100 and 0.008 subtracted | 1.18 and 1.18 °C | 1.18 and 1.18 in all three |
+| The same code on GISTEMP and on GISTEMP + 0.10 | 0.00 °C in every year | not asked, not run |
+| Both on 1961–1990: 0.100 and 0.008 subtracted | 1.18 and 1.18 °C | 1.18 and 1.18 in all three |
 | The reference period of each number | named | named, read off the data |
 
 </MachineCheck>
 
-<div class="note-text mt-sm">A plain subtraction gives 1.28 − 1.19 = 0.09 °C, the offset of the two baselines; on 1961–1990 both give 1.18.</div>
+<div class="note-text mt-sm">A plain subtraction gives 1.28 − 1.19 = 0.09 °C, the offset of the two baselines; on 1961–1990 both give 1.18.</div>
 
 <!--
 **Say:** the first check is a known answer again: a series compared with itself must differ by nothing, whatever baseline it is on; a method that reports 0.10 there has measured the baseline. The machines' "up to 0.03" is true: the difference in one year depends on the period both are moved to, because the two series do not drift by the same amount; on 1991–2020 it is 0.029.
@@ -1226,7 +1226,7 @@ class: cern
 | input | `results/gistemp.csv`, `results/hadcrut5.csv` | simulated events of a new model; the search's own data and background kept |
 | script | `scripts/baseline.py` | the search's code in its environment, run by a workflow on REANA |
 | output | `results/anomalies.csv` | a limit on the new model |
-| when | – | searched in 2018 (79.8 fb⁻¹); run again in 2019 on a dark-Higgs model |
+| when | – | searched in 2018 (79.8 fb⁻¹); run again in 2019 on a dark-Higgs model |
 
 </div>
 
@@ -1360,7 +1360,7 @@ class: demo
 
 # The Yearly Difference Between the Two **Teams**
 
-<div class="note-text">HadCRUT5 minus GISTEMP. Both on 1961–1990: 0.04 °C apart in a typical year.</div>
+<div class="note-text">HadCRUT5 minus GISTEMP. Both on 1961–1990: 0.04 °C apart in a typical year.</div>
 
 <TwoTeams src="p12_two_teams" mode="difference" :starts="[1970, 1980, 1990, 2000]" both sync-id="difference" class="fig-fill mt-sm" />
 
@@ -1376,7 +1376,7 @@ class: demo
 hideInToc: true
 ---
 
-# The ± of the Difference Between the Two **Trends**
+# The ± of the Difference Between the Two **Trends**
 
 <div class="grid-2 gap-md mt-xs">
 
@@ -1410,7 +1410,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-xs">Scatter: 0.0196 °C; GISTEMP's 0.1053. Same 56 years xᵢ, same root. Ratio: difference ÷ σ. 2024: both above their lines, +0.26, +0.23 °C.</div>
+<div class="note-text mt-xs">Scatter: 0.0196 °C; GISTEMP's 0.1053. Same 56 years xᵢ, same root. Ratio: difference ÷ σ. 2024: both above their lines, +0.26, +0.23 °C.</div>
 
 <!--
 **Say:** left: σ₁ and σ₂ are the ± of the two trends; for two independent numbers the squares add, for a difference as for a sum. The ratio is then 0.4: nothing to see. But a warm year is warm in both series: in 2024 both stand above their lines, by 0.26 and 0.23 °C. The two misses are not independent, and most of each cancels in the subtraction.
@@ -1444,13 +1444,13 @@ class: fill
 |--|--|
 | a&nbsp;fresh&nbsp;clone | the same checksum |
 | seven&nbsp;tests | 7 of 7 pass |
-| a&nbsp;second&nbsp;team | 0.04 °C apart on one baseline |
+| a&nbsp;second&nbsp;team | 0.04 °C apart on one baseline |
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">1970–2025, a year like the one before counted: ± 0.0028 (For the Curious). No arrow joins the two yearly steps: either may run first.</div>
+<div class="note-text mt-sm">1970–2025, a year like the one before counted: ± 0.0028 (For the Curious). No arrow joins the two yearly steps: either may run first.</div>
 
 <!--
 **Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild makes the number repeat; it does not decide what the number shows.
@@ -1472,7 +1472,7 @@ hideInToc: true
 | Files | write an analysis as a chain of files that one command rebuilds; say which steps are out of date after an edit; name the seed of a step that draws at random; move two series to one baseline before comparing them |
 | Tests | check a function against a known answer within a tolerance, and see the test fail once |
 | Environments | pin versions, and rebuild in a fresh environment and a fresh clone |
-| Others | say whether a file can be found, fetched, read and reused, and whether it is personal data; say what stayed the same when a result was obtained again; give a difference its own ± and its start year |
+| Others | say whether a file can be found, fetched, read and reused, and whether it is personal data; say what stayed the same when a result was obtained again; give a difference its own ± and its start year |
 
 </div>
 
@@ -1529,8 +1529,8 @@ hideInToc: true
 | | Value | From the exact sum |
 |--|--|--|
 | The exact sum of the four stored values | 4.18999999999999994670… | – |
-| Python 3.11: left to right | 4.19 | 4.4 × 10⁻¹⁶ |
-| Python 3.12 and later: Neumaier summation | 4.1899999999999995 | 4.4 × 10⁻¹⁶ |
+| Python 3.11: left to right | 4.19 | 4.4 × 10⁻¹⁶ |
+| Python 3.12 and later: Neumaier summation | 4.1899999999999995 | 4.4 × 10⁻¹⁶ |
 
 </div>
 
@@ -1554,8 +1554,8 @@ hideInToc: true
 
 | GISTEMP, °C per decade | |
 |--|--|
-| the fitted line | +0.2021 ± 0.0087 |
-| first and last year | +0.2109 ± 0.027 |
+| the fitted line | +0.2021 ± 0.0087 |
+| first and last year | +0.2109 ± 0.027 |
 | HadCRUT5, first and last | +0.2114 |
 
 </div>
@@ -1568,7 +1568,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The ± When Neighbouring Years Are **Alike**
+# The ± When Neighbouring Years Are **Alike**
 
 <div class="grid-2 gap-md mt-md">
 
@@ -1588,9 +1588,9 @@ hideInToc: true
 | r, a year's miss and the next year's | 0.51 |
 | two years apart, assumed: r² | 0.26 |
 | two years apart, in the data | 0.39 |
-| 56 years count as 56 ÷ 3.1 | 18 |
+| 56 years count as 56 ÷ 3.1 | 18 |
 | √3.1; in 4000 simulated series | 1.8; 1.8 |
-| ratio: 0.0046 ÷ 0.0028 | 1.6 |
+| ratio: 0.0046 ÷ 0.0028 | 1.6 |
 
 </div>
 
@@ -1616,12 +1616,12 @@ hideInToc: true
 | Seed 7 | 1st | 2nd | 3rd | 4th | 5th |
 |--|--|--|--|--|--|
 | number | 6 | 1 | 8 | 11 | 10 |
-| number ÷ 16 × 56 | 21 | 3.5 | 28 | 38.5 | 35 |
+| number ÷ 16 × 56 | 21 | 3.5 | 28 | 38.5 | 35 |
 | year drawn: 1970 + its whole part | 1991 | 1973 | 1998 | 2008 | 2005 |
 
 </div>
 
-<div class="note-text mt-sm">After 16 numbers 7 returns and the row repeats. Python's rule, the Mersenne Twister, repeats after 2<sup>19 937</sup> − 1.</div>
+<div class="note-text mt-sm">After 16 numbers 7 returns and the row repeats. Python's rule, the Mersenne Twister, repeats after 2<sup>19 937</sup> − 1.</div>
 
 ---
 hideInToc: true
@@ -1676,7 +1676,7 @@ open("results/trends.txt", "w", encoding="utf-8", newline="\n")
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-| `trends.txt` written as | ± | Line end | Bytes | sha256 |
+| `trends.txt` written as | ± | Line end | Bytes | sha256 |
 |--|--|--|--|--|
 | UTF-8, LF (the chain) | `C2 B1` | `0A` | 244 | `63f5d02d56033f9f…` |
 | Windows-1257, CR LF | `B1` | `0D 0A` | 242 | `59e15451f675bf90…` |
@@ -1774,7 +1774,7 @@ hideInToc: true
 
 | Heading | This lecture's folder |
 |--|--|
-| Data | two files, 12 890 and 89 673 bytes, reused; fetched 17 December 2026 |
+| Data | two files, 12 890 and 89 673 bytes, reused; fetched 17 December 2026 |
 | Documentation | README: addresses, date, checksums, columns, units |
 | Storage | the laptop, a remote repository, an external disk |
 | Legal and ethical | no personal data; GISTEMP cited as asked; Open Government Licence v3 |
@@ -1796,7 +1796,7 @@ hideInToc: true
 | Case | Published | What identified people |
 |--|--|--|
 | Sweeney (2000) | postcode, date of birth, sex | 87% of the US unique on the three (1990 census); 63% on the 2000 census (Golle, 2006) |
-| Netflix (2006) | 100 480 507 film ratings of 480 189 subscribers, names removed | their public reviews on another site (Narayanan and Shmatikov, 2008) |
+| Netflix (2006) | 100 480 507 film ratings of 480 189 subscribers, names removed | their public reviews on another site (Narayanan and Shmatikov, 2008) |
 
 </div>
 
@@ -1868,10 +1868,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="GISTEMP gives 1.28 °C for 2024, HadCRUT5 1.19 °C. What comes before the subtraction?"
-  :options="['Rounding both to one decimal', 'Both moved to one reference period', 'Converting to kelvin', 'Nothing: 0.09 °C is the difference']"
+  question="GISTEMP gives 1.28 °C for 2024, HadCRUT5 1.19 °C. What comes before the subtraction?"
+  :options="['Rounding both to one decimal', 'Both moved to one reference period', 'Converting to kelvin', 'Nothing: 0.09 °C is the difference']"
   :correct="1"
-  explanation="Each is counted from its own baseline, 1951–1980 and 1961–1990; on 1961–1990 both are 1.18 °C."
+  explanation="Each is counted from its own baseline, 1951–1980 and 1961–1990; on 1961–1990 both are 1.18 °C."
 />
 
 ---
@@ -1890,7 +1890,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A `trend` passes the test with a line of 0.20 °C per decade. Which planted mistake can it still hold?"
+  question="A `trend` passes the test with a line of 0.20 °C per decade. Which planted mistake can it still hold?"
   :options="['It returns °C per year', 'It uses the position in the list as the year', 'It returns the last value']"
   :correct="1"
   explanation="That line has no missing year, so position and year differ only by a constant: the slope is the same. Only a test with a gap catches it."
@@ -1901,8 +1901,8 @@ hideInToc: true
 ---
 
 <MCQ
-  question="Two trends over the same 56 years: +0.2021 ± 0.0087 and +0.2067 ± 0.0086. How is the ± of their difference found?"
-  :options="['√(0.0087² + 0.0086²) = 0.0122', '0.0087 + 0.0086 = 0.0173', 'From the scatter of the 56 yearly differences about their line: 0.0016', 'The smaller of the two: 0.0086']"
+  question="Two trends over the same 56 years: +0.2021 ± 0.0087 and +0.2067 ± 0.0086. How is the ± of their difference found?"
+  :options="['√(0.0087² + 0.0086²) = 0.0122', '0.0087 + 0.0086 = 0.0173', 'From the scatter of the 56 yearly differences about their line: 0.0016', 'The smaller of the two: 0.0086']"
   :correct="2"
   explanation="Squares add for independent numbers. These two share the warm and the cold years, which cancel when each year is subtracted first."
 />

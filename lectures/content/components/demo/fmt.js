@@ -21,7 +21,7 @@
  * ^x or ^{xy} superscript, x~ a hat on x, [top|bottom] a stacked fraction.
  */
 export const MINUS = '\u2212'
-export const THIN = '\u2009'
+export const THIN = '\u202F'
 
 // x × 10^d on the printed digits; x itself may print with an exponent (1e-9).
 function shift(x, d) {

@@ -53,9 +53,9 @@ class: fill
 
 | Years | N | Slope (°C per decade) |
 |--|--|--|
-| 2015–2024 | 10 | +1.05 ± 0.80 |
-| 1991–2024 | 34 | +0.55 ± 0.11 |
-| 1961–2024 | 64 | +0.393 ± 0.057 |
+| 2015–2024 | 10 | +1.05 ± 0.80 |
+| 1991–2024 | 34 | +0.55 ± 0.11 |
+| 1961–2024 | 64 | +0.393 ± 0.057 |
 
 </div>
 
@@ -120,13 +120,13 @@ hideInToc: true
 
 | 2021 | 2022 | 2023 | 2024 |
 |--|--|--|--|
-| 7.05 °C | 7.55 °C | 8.46 °C | 9.32 °C |
+| 7.05 °C | 7.55 °C | 8.46 °C | 9.32 °C |
 
 </div>
 
 <div class="card card-primary pad-compact mt-md">
 
-A guess by eye: 8 °C or 8.5 °C.
+A guess by eye: 8 °C or 8.5 °C.
 
 </div>
 
@@ -157,7 +157,7 @@ class: fill
   = +1.32 °C
 " />
 
-<div class="note-text mt-md">y<sub>i</sub>: the i-th measured value. d<sub>i</sub>: its miss, value − guess. The four add to +0.38 °C.</div>
+<div class="note-text mt-md">y<sub>i</sub>: the i-th measured value. d<sub>i</sub>: its miss, value − guess. The four add to +0.38 °C.</div>
 
 </div>
 
@@ -177,7 +177,7 @@ clicks: 2
 
 # Misses, Squares and S as the Guess **Moves**
 
-<div class="note-text">S: the sum of the squared misses, lowest at 8.095 °C. The sum of the sizes (signs dropped): 3.18 °C anywhere from 7.55 to 8.46.</div>
+<div class="note-text">S: the sum of the squared misses, lowest at 8.095 °C. The sum of the sizes (signs dropped): 3.18 °C anywhere from 7.55 to 8.46.</div>
 
 <MissSquares src="p10_yearly_means" :stage="$clicks" :mu="8" :tangent="false" sizes :presets="[7.55, 8, 8.46, 8.5]" class="fig-fill mt-sm" />
 
@@ -231,7 +231,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">h: a small nudge of μ. At μ = 8, S = 3.059. The smaller the nudge, the closer the rate to −0.76 °C² per °C.</div>
+<div class="note-text mt-sm">h: a small nudge of μ. At μ = 8, S = 3.059. The smaller the nudge, the closer the rate to −0.76 °C² per °C.</div>
 
 </div>
 
@@ -281,11 +281,11 @@ hideInToc: true
 
 ## **Checked on 2024**
 
-d = 1.32, h = 0.01:
+d = 1.32, h = 0.01:
 
-(1.31² − 1.32²) ÷ 0.01 = −2.63
+(1.31² − 1.32²) ÷ 0.01 = −2.63
 
-−2 × 1.32 + 0.01 = −2.63
+−2 × 1.32 + 0.01 = −2.63
 
 </div>
 
@@ -344,7 +344,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-For any N: μ̂ = Σ y<sub>i</sub> ÷ N, the mean. Ten years: 80.326 ÷ 10 = 8.03 °C.
+For any N: μ̂ = Σ y<sub>i</sub> ÷ N, the mean. Ten years: 80.326 ÷ 10 = 8.03 °C.
 
 </div>
 
@@ -363,11 +363,11 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| μ (°C) | S | S − 3.0229 | 4 × (μ − 8.095)² |
+| μ (°C) | S | S − 3.0229 | 4 × (μ − 8.095)² |
 |--|--|--|--|
-| 7.55 | 4.2110 | 1.1881 | 4 × 0.545² = 1.1881 |
-| 8 | 3.0590 | 0.0361 | 4 × 0.095² = 0.0361 |
-| 8.5 | 3.6790 | 0.6561 | 4 × 0.405² = 0.6561 |
+| 7.55 | 4.2110 | 1.1881 | 4 × 0.545² = 1.1881 |
+| 8 | 3.0590 | 0.0361 | 4 × 0.095² = 0.0361 |
+| 8.5 | 3.6790 | 0.6561 | 4 × 0.405² = 0.6561 |
 
 </div>
 
@@ -376,7 +376,7 @@ hideInToc: true
   = 3.0229 + 4 (\mu − 8.095)^2
 " />
 
-<div class="note-text mt-md">N = 4 values. Twice as far from the mean: four times the rise.</div>
+<div class="note-text mt-md">N = 4 values. Twice as far from the mean: four times the rise.</div>
 
 <!--
 **Say:** S is its lowest value plus N times the distance from the mean, squared. The more values, the faster S rises. This form comes back when the mean gets its ±.
@@ -398,7 +398,7 @@ Values 1, 2, 6: the μ with the smallest S, and that S.
 </template>
 <template #answer>
 
-3, the mean: 4 + 1 + 9 = 14. At 2: 17.
+3, the mean: 4 + 1 + 9 = 14. At 2: 17.
 
 </template>
 </QuickCheck>
@@ -479,7 +479,7 @@ class: demo
 
 # The Step Size **η**
 
-<div class="note-text">η = 0.1 settles; 0.25 swings between 5 and 11.19; 0.3 flies off. The steps settle for η below 0.25.</div>
+<div class="note-text">η = 0.1 settles; 0.25 swings between 5 and 11.19; 0.3 flies off. The steps settle for η below 0.25.</div>
 
 <DescentSteps src="p10_yearly_means" :eta="0.1" :start="5" class="fig-fill mt-sm" />
 
@@ -499,12 +499,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-From μ = 5, slope −24.76, step size 0.125: where does the first step land?
+From μ = 5, slope −24.76, step size 0.125: where does the first step land?
 
 </template>
 <template #answer>
 
-5 + 0.125 × 24.76 = 8.095: on the lowest point, in one step.
+5 + 0.125 × 24.76 = 8.095: on the lowest point, in one step.
 
 </template>
 </QuickCheck>
@@ -557,7 +557,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">x: years since 2015. Mean: 80.326 ÷ 10 = 8.03 °C.</div>
+<div class="note-text mt-sm">x: years since 2015. Mean: 80.326 ÷ 10 = 8.03 °C.</div>
 
 </div>
 
@@ -573,7 +573,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Line f(x) = a x + b with a = 0.1, b = **7.5**
+# The Line f(x) = a x + b with a = 0.1, b = **7.5**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -589,7 +589,7 @@ class: fill
 
 <div class="note-text mt-md">a: the slope, °C per year. b: the line's value in 2015, °C.</div>
 
-<div class="note-text mt-sm">Rate: difference ÷ time: (8.215 − 7.850) ÷ 5 = 0.073 °C per year.</div>
+<div class="note-text mt-sm">Rate: difference ÷ time: (8.215 − 7.850) ÷ 5 = 0.073 °C per year.</div>
 
 </div>
 
@@ -635,7 +635,7 @@ hideInToc: true
   \text{year} \; i : \quad −2 d_i x_i
 " />
 
-<div class="note-text mt-md">2024, x = 9: raising a by h lifts the line by 9h.</div>
+<div class="note-text mt-md">2024, x = 9: raising a by h lifts the line by 9h.</div>
 
 </div>
 
@@ -643,11 +643,11 @@ hideInToc: true
 
 ## **Checked on 2024**
 
-d = 1.323, h = 0.001:
+d = 1.323, h = 0.001:
 
-(1.314² − 1.323²) ÷ 0.001 = −23.73
+(1.314² − 1.323²) ÷ 0.001 = −23.73
 
-−18 × 1.323 + 81 × 0.001 = −23.73
+−18 × 1.323 + 81 × 0.001 = −23.73
 
 </div>
 
@@ -706,7 +706,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Contours join the (a, b) of equal S; close contours: S changes fast. η = 0.003, a in °C per year. S: 5.11 → 4.94.</div>
+<div class="note-text mt-md">Contours join the (a, b) of equal S; close contours: S changes fast. η = 0.003, a in °C per year. S: 5.11 → 4.94.</div>
 
 <!--
 **Ask:** before the first click: from (0, 8), with S = 5.11, which way is downhill? The arrow has 20.30 along a and 0.65 along b; the lowest point is at (0.105, 7.56), S = 4.19.
@@ -748,13 +748,13 @@ class: fill
 
 | | |
 |--|--|
-| â | 0.105 °C per year = 1.05 °C per decade |
-| b̂ | 7.56 °C |
+| â | 0.105 °C per year = 1.05 °C per decade |
+| b̂ | 7.56 °C |
 | S | 4.19 (trial lines: 5.11, 6.28) |
 
 </div>
 
-<div class="note-text mt-sm">Through (4.5, 8.03): 7.56 + 0.105 × 4.5 = 8.03 °C.</div>
+<div class="note-text mt-sm">Through (4.5, 8.03): 7.56 + 0.105 × 4.5 = 8.03 °C.</div>
 
 </div>
 
@@ -799,7 +799,7 @@ class: cern
 
 | From (0, 8) | Steps or calls | Sums over the ten years |
 |--|--|--|
-| Gradient descent, η = 0.003 | 291 steps, two partial derivatives each | 582 |
+| Gradient descent, η = 0.003 | 291 steps, two partial derivatives each | 582 |
 | Minuit (MIGRAD) | 32 calls of S | 32 |
 
 </div>
@@ -829,8 +829,8 @@ hideInToc: true
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes"
-  hand="+0.55 ± 0.11 °C per decade, 1991–2024 (34 years)"
-  machine="+0.054 ± 0.040 °C per decade, 1881–2024 (134 years); the ± a 95% interval"
+  hand="+0.55 ± 0.11 °C per decade, 1991–2024 (34 years)"
+  machine="+0.054 ± 0.040 °C per decade, 1881–2024 (134 years); the ± a 95% interval"
 />
 
 <!--
@@ -846,15 +846,15 @@ hideInToc: true
 # The Check: the Slope, Its Start Year, Its **±**
 
 <MachineCheck part="check"
-  verify="the same years by hand: +0.054 °C per decade again"
-  validate="the start year; a ± of one standard error or two; a straight line, with 12 years in a row above it">
+  verify="the same years by hand: +0.054 °C per decade again"
+  validate="the start year; a ± of one standard error or two; a straight line, with 12 years in a row above it">
 
 | Start | Years | By hand (°C per decade) | Most years in a row on one side | The machine |
 |--|--|--|--|--|
-| 2015 | 10 | +1.05 ± 0.80 | 3 | – |
-| 1991 | 34 | +0.55 ± 0.11 | 5 | – |
-| 1961 | 64 | +0.393 ± 0.057 | 7 | – |
-| 1881 | 134 | +0.054 ± 0.020 | 12 | +0.054 ± 0.040 (95%) |
+| 2015 | 10 | +1.05 ± 0.80 | 3 | – |
+| 1991 | 34 | +0.55 ± 0.11 | 5 | – |
+| 1961 | 64 | +0.393 ± 0.057 | 7 | – |
+| 1881 | 134 | +0.054 ± 0.020 | 12 | +0.054 ± 0.040 (95%) |
 
 </MachineCheck>
 
@@ -906,7 +906,7 @@ hideInToc: true
 class: fill
 ---
 
-# An Error Bar Is the Point ± **σ<sub>i</sub>**
+# An Error Bar Is the Point ± **σ<sub>i</sub>**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -918,12 +918,12 @@ class: fill
 
 | | |
 |--|--|
-| 2015 | 8.21 ± 0.75 °C: 7.46 to 8.97 |
+| 2015 | 8.21 ± 0.75 °C: 7.46 to 8.97 |
 | bars reaching 8.03 | 6 of 10 |
 
 </div>
 
-<div class="note-text mt-sm">σ<sub>i</sub>: one year's scatter about the model, used as its ±. Here σ<sub>i</sub> = s = 0.753 °C.</div>
+<div class="note-text mt-sm">σ<sub>i</sub>: one year's scatter about the model, used as its ±. Here σ<sub>i</sub> = s = 0.753 °C.</div>
 
 </div>
 
@@ -1006,7 +1006,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-0.753 ÷ √10 = 0.238 °C: the standard error of the mean.
+0.753 ÷ √10 = 0.238 °C: the standard error of the mean.
 
 </div>
 
@@ -1022,7 +1022,7 @@ class: demo
 
 # One Standard Error of the Mean Raises χ² by **1**
 
-<div class="note-text">0, 1, 2 standard errors (0.24 °C each) from 8.03 °C: χ² = 9.00, 10.00, 13.00. Δ, “delta”: change in. Δχ² = 1, then 4.</div>
+<div class="note-text">0, 1, 2 standard errors (0.24 °C each) from 8.03 °C: χ² = 9.00, 10.00, 13.00. Δ, “delta”: change in. Δχ² = 1, then 4.</div>
 
 <SlopeChi2 src="p10_yearly_means" param="mean" :sigma-i="0.7530" class="fig-fill mt-sm" />
 
@@ -1046,7 +1046,7 @@ The lowest χ² of a fit is 20.0. Its value one standard error away, and two.
 </template>
 <template #answer>
 
-21.0 and 20.0 + 2² = 24.0.
+21.0 and 20.0 + 2² = 24.0.
 
 </template>
 </QuickCheck>
@@ -1079,8 +1079,8 @@ class: fill
 
 | σ<sub>i</sub> = 0.724 | χ² |
 |--|--|
-| the line | 4.189 ÷ (4.189 ÷ 8) = 8.00 |
-| the flat line | 5.103 ÷ 0.524 = 9.74 |
+| the line | 4.189 ÷ (4.189 ÷ 8) = 8.00 |
+| the flat line | 5.103 ÷ 0.524 = 9.74 |
 
 </div>
 
@@ -1099,7 +1099,7 @@ class: fill
 hideInToc: true
 ---
 
-# The ± of the Slope from the Rise of **χ²**
+# The ± of the Slope from the Rise of **χ²**
 
 <FormulaSteps steps="
   d_i = \text{best line’s} \; d_i − (a − 0.1052)(x_i − 4.5)
@@ -1109,7 +1109,7 @@ hideInToc: true
   a = 0 : \quad 8.00 + 1.32^2 = 9.74
 " />
 
-<div class="note-text mt-md">The line turns about the mean point (4.5, 8.033). 82.5 = Σ (x<sub>i</sub> − 4.5)². σ<sub>a</sub>, the slope's standard error: 0.80 °C per decade.</div>
+<div class="note-text mt-md">The line turns about the mean point (4.5, 8.033). 82.5 = Σ (x<sub>i</sub> − 4.5)². σ<sub>a</sub>, the slope's standard error: 0.80 °C per decade.</div>
 
 <!--
 **Say:** for every slope the best b is the one whose misses add to 0, so the line always passes the mean point. A slope larger by one unit lowers the miss of a year by that year's distance from the middle, x − 4.5. Squared and added, the squares give 4.189 and 82.5 (a − 0.1052)²; the doubled products add to 0, as they did for the mean.
@@ -1127,7 +1127,7 @@ class: demo
 
 # χ² Around the Best **Slope**
 
-<div class="note-text">One standard error of the slope, σ<sub>a</sub>, raises χ² by 1: from 8.00 to 9.00. â = +1.05 ± 0.80 °C per decade.</div>
+<div class="note-text">One standard error of the slope, σ<sub>a</sub>, raises χ² by 1: from 8.00 to 9.00. â = +1.05 ± 0.80 °C per decade.</div>
 
 <SlopeChi2 src="p10_yearly_means" :x0="2015" class="fig-fill mt-sm" />
 
@@ -1155,11 +1155,11 @@ class: fill
 
 | | °C per decade |
 |--|--|
-| â | +1.05 ± 0.80 |
-| from zero | 1.05 ÷ 0.80 = 1.3 standard errors |
-| 65% | ± 1 standard error: +0.26 to +1.85 |
-| 95% | ± 2.31: −0.78 to +2.89, zero inside |
-| 1000 toys | true slope within ± 1: 629; ± 2.31: 950 |
+| â | +1.05 ± 0.80 |
+| from zero | 1.05 ÷ 0.80 = 1.3 standard errors |
+| 65% | ± 1 standard error: +0.26 to +1.85 |
+| 95% | ± 2.31: −0.78 to +2.89, zero inside |
+| 1000 toys | true slope within ± 1: 629; ± 2.31: 950 |
 
 </div>
 
@@ -1180,9 +1180,9 @@ hideInToc: true
 class: demo
 ---
 
-# The Slope and Its ± for Every Start **Year**
+# The Slope and Its ± for Every Start **Year**
 
-<div class="note-text">From 2015: +1.05 ± 0.80. From 1961: +0.393 ± 0.057. From 1881: +0.054 ± 0.020 °C per decade, the last 12 misses all above the line.</div>
+<div class="note-text">From 2015: +1.05 ± 0.80. From 1961: +0.393 ± 0.057. From 1881: +0.054 ± 0.020 °C per decade, the last 12 misses all above the line.</div>
 
 <StartYear src="p10_yearly_means" series="all_counted" :first="1881" :presets="[1881, 1961, 1991, 2015]" pulls class="fig-fill mt-sm" />
 
@@ -1211,7 +1211,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The fall is (number ÷ its ±)²: 1.32² = 1.74. Above 3.84 = 1.96² the term stays; 1 unneeded term in 20 passes too.</div>
+<div class="note-text mt-sm">The fall is (number ÷ its ±)²: 1.32² = 1.74. Above 3.84 = 1.96² the term stays; 1 unneeded term in 20 passes too.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p10_line_and_bend.svg">
 
@@ -1226,16 +1226,16 @@ class: fill
 hideInToc: true
 ---
 
-# What the ± Does Not **Cover**
+# What the ± Does Not **Cover**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
 | What | Size |
 |--|--|
 | The start year | +0.393 from 1961, +1.30 from 2010 |
-| How the daily mean is made: source `r` to 1993, `S` from 1994 | a step of 0.25 °C; taken out, +0.55 → +0.51 from 1991, +0.393 → +0.336 from 1961 |
-| Neighbouring years alike: correlation r = 0.24 (0 unrelated, 1 the same) of a year's miss and the next | the ± from 1961 up to 1.3 times larger: 0.057 → 0.073, z 6.9 → 5.4 |
-| Missing days: 2024 has 355 of 366 | filled with their 1991–2020 means, 9.32 → 9.16 °C; ten years +1.05 → +0.97 |
+| How the daily mean is made: source `r` to 1993, `S` from 1994 | a step of 0.25 °C; taken out, +0.55 → +0.51 from 1991, +0.393 → +0.336 from 1961 |
+| Neighbouring years alike: correlation r = 0.24 (0 unrelated, 1 the same) of a year's miss and the next | the ± from 1961 up to 1.3 times larger: 0.057 → 0.073, z 6.9 → 5.4 |
+| Missing days: 2024 has 355 of 366 | filled with their 1991–2020 means, 9.32 → 9.16 °C; ten years +1.05 → +0.97 |
 
 </div>
 
@@ -1253,7 +1253,7 @@ class: demo
 
 # **Overfitting**: a Polynomial Through Every Point
 
-<div class="note-text">Polynomial: powers of x, added. Typical miss of a left-out year: 0.79 °C (flat line), 0.82 (line), 38.7 (degree 8).</div>
+<div class="note-text">Polynomial: powers of x, added. Typical miss of a left-out year: 0.79 °C (flat line), 0.82 (line), 38.7 (degree 8).</div>
 
 <PolyDegree src="p10_yearly_means" :degree="1" :check="2014" leave-out class="fig-fill mt-sm" />
 
@@ -1305,10 +1305,10 @@ hideInToc: true
 | Venus | 108.210 | 224.701 |
 | Earth | 149.598 | 365.256 |
 | Mars | 227.956 | 686.980 |
-| Jupiter | 778.479 | 4 332.589 |
-| Saturn | 1 432.041 | 10 755.699 |
-| Uranus | 2 867.043 | 30 685.400 |
-| Neptune | 4 514.953 | 60 189.018 |
+| Jupiter | 778.479 | 4 332.589 |
+| Saturn | 1 432.041 | 10 755.699 |
+| Uranus | 2 867.043 | 30 685.400 |
+| Neptune | 4 514.953 | 60 189.018 |
 
 </div>
 
@@ -1358,13 +1358,13 @@ Measured: 4332.589 ÷ 365.256 = 11.86.
 
 <div class="card card-primary pad-compact">
 
-Kepler's third law: period² grows as distance³. (×&nbsp;10)³ = 1000 = (×&nbsp;31.6)².
+Kepler's third law: period² grows as distance³. (×&nbsp;10)³ = 1000 = (×&nbsp;31.6)².
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">Fitted slope: 1.49902 ± 0.00060.</div>
+<div class="note-text mt-md">Fitted slope: 1.49902 ± 0.00060.</div>
 
 <!--
 **Say:** log₁₀ 5.204 = 0.7163: Jupiter is 0.7163 tenfold steps farther than Earth; the slope turns them into 1.0745 tenfold steps of period. The ± comes from the planets' misses from the line, up to 0.45% (Uranus); the rounding of the table is far smaller. 1.5 lies 1.6 standard errors from the fit: the known answer is found. A straight line on logarithmic axes is a power law.
@@ -1376,7 +1376,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Trend of Vilnius, with Its ± and Its Start **Year**
+# The Trend of Vilnius, with Its ± and Its Start **Year**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -1388,10 +1388,10 @@ class: fill
 
 | From | °C per decade | z |
 |--|--|--|
-| 2015 | +1.05 ± 0.80 | 1.3 |
-| 1991 | +0.55 ± 0.11 | 4.9 |
-| 1961, bend | +0.393 ± 0.057 | 6.9 |
-| 1881, bend | +0.054 ± 0.020 | 2.6 |
+| 2015 | +1.05 ± 0.80 | 1.3 |
+| 1991 | +0.55 ± 0.11 | 4.9 |
+| 1961, bend | +0.393 ± 0.057 | 6.9 |
+| 1881, bend | +0.054 ± 0.020 | 2.6 |
 
 </div>
 
@@ -1421,7 +1421,7 @@ hideInToc: true
 |--|--|
 | Number | write the sum of squared misses of a guess and step downhill to its lowest point |
 | Line | fit a line with two parameters by gradient descent and say what limits the step size |
-| Slope | give a fitted slope its ± from Δχ² = 1, with its start year and what the ± leaves out |
+| Slope | give a fitted slope its ± from Δχ² = 1, with its start year and what the ± leaves out |
 | Answer | test a fit where the answer is known: a power law as a line on logarithmic axes |
 
 </div>
@@ -1484,7 +1484,7 @@ hideInToc: true
   370.149 = 285 \hat{a} + 45 \hat{b}
 " />
 
-<div class="note-text mt-md">Two equations, two unknowns: â = 0.1052, b̂ = 7.559.</div>
+<div class="note-text mt-md">Two equations, two unknowns: â = 0.1052, b̂ = 7.559.</div>
 
 ---
 hideInToc: true
@@ -1506,7 +1506,7 @@ hideInToc: true
   \sum \hat{d}_i (x_i − 4.5) = 0 : \quad S(a) = S(\hat{a}) + (a − \hat{a})^2 \sum (x_i − 4.5)^2
 " />
 
-<div class="note-text mt-sm">Both partial derivatives are 0 at the best line: Σ d̂<sub>i</sub> x<sub>i</sub> = 0 and Σ d̂<sub>i</sub> = 0, so Σ d̂<sub>i</sub> (x<sub>i</sub> − 4.5) = 0.</div>
+<div class="note-text mt-sm">Both partial derivatives are 0 at the best line: Σ d̂<sub>i</sub> x<sub>i</sub> = 0 and Σ d̂<sub>i</sub> = 0, so Σ d̂<sub>i</sub> (x<sub>i</sub> − 4.5) = 0.</div>
 
 ---
 hideInToc: true
@@ -1521,9 +1521,9 @@ class: fill
 
 <div class="card card-primary pad-compact">
 
-Ten values drawn about 7.559 + 0.1052 x with a scatter of 0.724 °C, fitted, 1000 times.
+Ten values drawn about 7.559 + 0.1052 x with a scatter of 0.724 °C, fitted, 1000 times.
 
-Mean slope +1.04, scatter 0.81 °C per decade. The true slope, +1.05, lies within one of a decade's own standard errors in 629 of 1000, within 2.31 in 950.
+Mean slope +1.04, scatter 0.81 °C per decade. The true slope, +1.05, lies within one of a decade's own standard errors in 629 of 1000, within 2.31 in 950.
 
 </div>
 
@@ -1539,9 +1539,9 @@ hideInToc: true
 
 | Estimate | σ<sub>i</sub> |
 |--|--|
-| Ten years about their line | 0.72 °C |
-| 34 years about their line | 0.64 °C |
-| 34 years, differences of neighbours ÷ √2 | 0.55 °C |
+| Ten years about their line | 0.72 °C |
+| 34 years about their line | 0.64 °C |
+| 34 years, differences of neighbours ÷ √2 | 0.55 °C |
 
 </div>
 
@@ -1551,7 +1551,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Each Step Multiplies the Gap by **1 − 8η**
+# Each Step Multiplies the Gap by **1 − 8η**
 
 <FormulaSteps steps="
   \frac{d S}{d \mu} = −2 (32.38 − 4 \mu) = 8 (\mu − 8.095)
@@ -1562,7 +1562,7 @@ hideInToc: true
 
 | η | 0.01 | 0.1 | 0.125 | 0.2 | 0.25 | 0.3 |
 |--|--|--|--|--|--|--|
-| 1 − 8η | 0.92 | 0.2 | 0 | −0.6 | −1 | −1.4 |
+| 1 − 8η | 0.92 | 0.2 | 0 | −0.6 | −1 | −1.4 |
 | Steps | creep | settle | one step | zigzag, settle | swing | fly off |
 
 </div>
@@ -1574,7 +1574,7 @@ class: demo
 
 # One Year per **Step**
 
-<div class="note-text">Stochastic gradient descent: each step uses one year. 5000 steps end at (0.115, 7.55), S = 4.21. On a logarithmic axis each mark is ten times the one below.</div>
+<div class="note-text">Stochastic gradient descent: each step uses one year. 5000 steps end at (0.115, 7.55), S = 4.21. On a logarithmic axis each mark is ten times the one below.</div>
 
 <LineDescent src="p10_yearly_means" mode="one" :eta="0.001" s-axis="log" class="fig-fill mt-sm" />
 
@@ -1608,11 +1608,11 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-2016 typed as 2.273 °C in place of 7.273 °C: the slope of the ten years becomes +3.2 ± 2.0 °C per decade.
+2016 typed as 2.273 °C in place of 7.273 °C: the slope of the ten years becomes +3.2 ± 2.0 °C per decade.
 
 </div>
 
-<div class="note-text mt-md">One wrong value moves the slope three-fold and the ± with it; its pull is the first thing to look at.</div>
+<div class="note-text mt-md">One wrong value moves the slope three-fold and the ± with it; its pull is the first thing to look at.</div>
 
 ---
 hideInToc: true
@@ -1624,8 +1624,8 @@ hideInToc: true
 
 | Source | Jupiter | Neptune | Slope on log axes |
 |--|--|--|--|
-| Per-planet pages, sidereal | 4 332.589 | 60 189.018 | 1.49902 ± 0.00060 |
-| Summary table | 4 331 | 59 800 | 1.49781 ± 0.00074 |
+| Per-planet pages, sidereal | 4 332.589 | 60 189.018 | 1.49902 ± 0.00060 |
+| Summary table | 4 331 | 59 800 | 1.49781 ± 0.00074 |
 
 </div>
 
@@ -1648,7 +1648,7 @@ hideInToc: true
   question="Values 2, 4 and 9: which μ makes the sum of squared misses smallest?"
   :options="['4, the middle value', '5, the mean', '5.5, halfway between 2 and 9', '9, the largest']"
   :correct="1"
-  explanation="The derivative −2 × (15 − 3μ) is zero at μ = 15 ÷ 3 = 5, the mean. S there: 9 + 1 + 16 = 26."
+  explanation="The derivative −2 × (15 − 3μ) is zero at μ = 15 ÷ 3 = 5, the mean. S there: 9 + 1 + 16 = 26."
 />
 
 ---
@@ -1670,7 +1670,7 @@ hideInToc: true
   question="The step size is above the largest one that settles. What do the steps do?"
   :options="['They settle more slowly', 'They stop after one step', 'Each overshoots further: they grow', 'They settle on another minimum']"
   :correct="2"
-  explanation="Each step multiplies the gap by 1 − 8η here; beyond the limit that factor is below −1, so the gap grows and changes sign every step."
+  explanation="Each step multiplies the gap by 1 − 8η here; beyond the limit that factor is below −1, so the gap grows and changes sign every step."
 />
 
 ---
@@ -1678,10 +1678,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A point lies 1.5 °C above the line, with σᵢ = 0.75 °C. What does it add to χ²?"
+  question="A point lies 1.5 °C above the line, with σᵢ = 0.75 °C. What does it add to χ²?"
   :options="['1.5', '2', '2.25', '4']"
   :correct="3"
-  explanation="Its pull is 1.5 ÷ 0.75 = 2; its square, 4, is what it adds to χ²."
+  explanation="Its pull is 1.5 ÷ 0.75 = 2; its square, 4, is what it adds to χ²."
 />
 
 ---
@@ -1692,7 +1692,7 @@ hideInToc: true
   question="χ² is 8.0 at a slope of 1.05 and 9.0 at 0.25 and at 1.85. What is the slope's ±?"
   :options="['0.80', '1.0', '1.60', '8.0']"
   :correct="0"
-  explanation="One standard error raises χ² by 1: 1.85 − 1.05 = 1.05 − 0.25 = 0.80."
+  explanation="One standard error raises χ² by 1: 1.85 − 1.05 = 1.05 − 0.25 = 0.80."
 />
 
 ---
@@ -1703,5 +1703,5 @@ hideInToc: true
   question="A straight line of slope 2 on logarithmic axes. When x grows ten-fold, y grows:"
   :options="['× 2', '× 20', '× 100', '× 1000']"
   :correct="2"
-  explanation="Slope 2 on log axes: one tenfold step of x gives two tenfold steps of y, 10² = 100."
+  explanation="Slope 2 on log axes: one tenfold step of x gives two tenfold steps of y, 10² = 100."
 />

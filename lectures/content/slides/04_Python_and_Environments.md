@@ -48,7 +48,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_co2_record.svg">
 
-<div class="note-text">Yearly means: 315.98 ppm in 1959, 427.35 ppm in 2025. Ten-year rise: 8.6 ppm from 1959, 26.3 ppm to 2025.</div>
+<div class="note-text">Yearly means: 315.98 ppm in 1959, 427.35 ppm in 2025. Ten-year rise: 8.6 ppm from 1959, 26.3 ppm to 2025.</div>
 
 <!--
 **Ask:** why a script and not a spreadsheet?
@@ -91,24 +91,24 @@ class: demo
 hideInToc: true
 ---
 
-# The Old `.xls` Format Holds 65 536 **Rows**
+# The Old `.xls` Format Holds 65 536 **Rows**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
 | | Old `.xls` | `.xlsx` |
 |--|--|--|
 | Bits for the row number | 16 | 20 |
-| Rows | 2¹⁶ = 65 536 | 2²⁰ = 1 048 576 |
+| Rows | 2¹⁶ = 65 536 | 2²⁰ = 1 048 576 |
 
 </div>
 
-<div class="note-text mt-sm">16 bits give 2¹⁶ = 65 536 patterns.</div>
+<div class="note-text mt-sm">16 bits give 2¹⁶ = 65 536 patterns.</div>
 
 <div v-click class="card card-primary pad-compact table-compact mt-md">
 
 | What | When | How many | Source |
 |--|--|--|--|
-| Positive COVID-19 cases left out of England's daily figures | 25 September to 2 October 2020 | 15 841 | Public Health England |
+| Positive COVID-19 cases left out of England's daily figures | 25 September to 2 October 2020 | 15 841 | Public Health England |
 
 </div>
 
@@ -155,7 +155,7 @@ hideInToc: true
 </template>
 <template #answer>
 
-(189 − 4) ÷ 12 = 15.4 days; without the marks 189 ÷ 8 = 23.6.
+(189 − 4) ÷ 12 = 15.4 days; without the marks 189 ÷ 8 = 23.6.
 
 </template>
 </QuickCheck>
@@ -323,7 +323,7 @@ class: demo
 
 # Text to Number: `float()`
 
-<div class="note-text"><code>str</code>: text. <code>float</code>: a number. <code>int</code>: a whole number, and <code>int("1958") + 1</code> gives <code>1959</code>.</div>
+<div class="note-text"><code>str</code>: text. <code>float</code>: a number. <code>int</code>: a whole number, and <code>int("1958") + 1</code> gives <code>1959</code>.</div>
 
 <PlusTypes src="p4_plustypes" class="fig-fill mt-sm" />
 
@@ -687,7 +687,7 @@ hideInToc: true
 </template>
 <template #answer>
 
-41 + 1 + 10 + 15 × 12 = 232 lines before it: 233.
+41 + 1 + 10 + 15 × 12 = 232 lines before it: 233.
 
 </template>
 </QuickCheck>
@@ -752,7 +752,7 @@ print(825 // 12, 825 % 12)   # 68 9
 
 <div class="note-text mt-sm">%: what is left after every whole 12 is taken out.</div>
 
-<div v-click="2" class="note-text mt-sm">By calendar year: 10 + 67 × 12 + 11 = 825. <code>//</code> counts rows of twelve, not years.</div>
+<div v-click="2" class="note-text mt-sm">By calendar year: 10 + 67 × 12 + 11 = 825. <code>//</code> counts rows of twelve, not years.</div>
 
 </div>
 
@@ -905,7 +905,7 @@ hideInToc: true
 (yearly_mean(rows, 1969) - yearly_mean(rows, 1959)) / 10
 ```
 
-<div v-click class="note-text mt-sm">Back: 0.86 ppm per year × 10 years = 8.6 ppm; 2.63 × 10 = 26.3 ppm.</div>
+<div v-click class="note-text mt-sm">Back: 0.86 ppm per year × 10 years = 8.6 ppm; 2.63 × 10 = 26.3 ppm.</div>
 
 <!--
 **Say:** 26.34 ÷ 8.64 = 3.05: three times as fast. Per decade: 8.6 and 26.3 ppm, the numbers of the opening.
@@ -921,12 +921,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-315.98 ppm in 1959, 427.35 ppm in 2025. The rate over the whole record?
+315.98 ppm in 1959, 427.35 ppm in 2025. The rate over the whole record?
 
 </template>
 <template #answer>
 
-(427.35 − 315.98) ÷ 66 = 111.37 ÷ 66 = 1.69 ppm per year.
+(427.35 − 315.98) ÷ 66 = 111.37 ÷ 66 = 1.69 ppm per year.
 
 </template>
 </QuickCheck>
@@ -946,8 +946,8 @@ hideInToc: true
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
-  hand="8.64 ppm (1959 to 1969) and 26.34 ppm (2015 to 2025), from 825 rows"
-  machine="8.1 and 26.2 ppm per decade (lines fitted inside 1960–1969 and 2020–2026); run 3: 17, one line through all months"
+  hand="8.64 ppm (1959 to 1969) and 26.34 ppm (2015 to 2025), from 825 rows"
+  machine="8.1 and 26.2 ppm per decade (lines fitted inside 1960–1969 and 2020–2026); run 3: 17, one line through all months"
 />
 
 <!--
@@ -963,19 +963,19 @@ hideInToc: true
 # Four Checks of the Machine's **Script**
 
 <MachineCheck part="check"
-  verify="825 rows read; the mean of 1959 by hand, 315.98 ppm"
+  verify="825 rows read; the mean of 1959 by hand, 315.98 ppm"
   validate="a decade is 120 months: the first holds 22 in two runs, the last 83 in all three">
 
 | Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
 | Rows read | 825 | 825 | 825 | 825 |
 | Months, first and last decade | 120, 120 | 22, 83 | 22, 83 | 120, 83 |
-| Mean of 1959 | 3791.78 ÷ 12 = 315.98 | – | 315.98 | 315.98 |
-| Mean of 2025 | 5128.19 ÷ 12 = 427.35 | 427.35 | 427.35 | 427.35 |
+| Mean of 1959 | 3791.78 ÷ 12 = 315.98 | – | 315.98 | 315.98 |
+| Mean of 2025 | 5128.19 ÷ 12 = 427.35 | 427.35 | 427.35 | 427.35 |
 
 </MachineCheck>
 
-<div class="note-text mt-sm">Runs 1 and 2: <code>d["decade"] = (d["year"] // 10) * 10</code></div>
+<div class="note-text mt-sm">Runs 1 and 2: <code>d["decade"] = (d["year"] // 10) * 10</code></div>
 
 <!--
 **Say:** count the rows first; then the months in each group; then one year by hand, from twelve numbers of the file.
@@ -1011,7 +1011,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_decades.svg">
 
-<div class="note-text mt-sm">Runs 1 and 2 printed this change too: 4.64 and 4.6 ppm. By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
+<div class="note-text mt-sm">Runs 1 and 2 printed this change too: 4.64 and 4.6 ppm. By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
 
 <!--
 **Say:** the machine's line, on one year: `1958 // 10` counts the whole tens, 195; times 10 it is 1950, the group's name. 2026 gives 2020.
@@ -1210,7 +1210,7 @@ hideInToc: true
 | Files | Python modules |
 | Name and version | `uproot` 5.7.9 |
 | Needs | `awkward`, `cramjam`, `numpy`, `fsspec`, `packaging`, `xxhash`, `typing_extensions` |
-| Added to a Python-only environment | 21 packages, 29.5 MB (Linux) |
+| Added to a Python-only environment | 21 packages, 29.5 MB (Linux) |
 
 </div>
 
@@ -1406,7 +1406,7 @@ class: cern
 
 | | Record 6004 | Record 30522 |
 |--|--|--|
-| Data | CMS, 2012: 29 308 627 events, 2 279 files | CMS, 2016: 45 235 604 events, 29 files |
+| Data | CMS, 2012: 29 308 627 events, 2 279 files | CMS, 2016: 45 235 604 events, 29 files |
 | Made with | release `CMSSW_5_3_7_patch5` | release `CMSSW_10_6_26` |
 | Read with | release `CMSSW_5_3_32`, in a container image | “common ROOT and Python tools” |
 
@@ -1429,8 +1429,8 @@ hideInToc: true
 
 | | |
 |--|--|
-| Rise per decade | 8.64 and 26.34 ppm |
-| Rise per year | 0.86 and 2.63 ppm |
+| Rise per decade | 8.64 and 26.34 ppm |
+| Rise per year | 0.86 and 2.63 ppm |
 | Last decade ÷ first | 3.05 |
 | Mean of `sdev` | sheet −1.99; script 0.51 from 629 rows |
 
@@ -1528,7 +1528,7 @@ hideInToc: true
 
 | | Printed |
 |--|--|
-| 315.58 + 316.49 | 632.0699999999999 |
+| 315.58 + 316.49 | 632.0699999999999 |
 | `sum(year_1959) / 12` | 315.9816666666666 |
 | the loop, `total / count` | 315.9816666666667 |
 | `round(total / count, 2)` | 315.98 |
@@ -1590,9 +1590,9 @@ hideInToc: true
 
 <MCQ
   question="A loop over `[-9.99, 0.31, 0.37]` with `if value < 0: continue` before the two updates ends with:"
-  :options="['count = 2, total = 0.68', 'count = 3, total = −9.31', 'count = 2, total = −9.31', 'count = 3, total = 0.68']"
+  :options="['count = 2, total = 0.68', 'count = 3, total = −9.31', 'count = 2, total = −9.31', 'count = 3, total = 0.68']"
   :correct="0"
-  explanation="The mark is skipped before either update: two values added, 0.31 + 0.37 = 0.68."
+  explanation="The mark is skipped before either update: two values added, 0.31 + 0.37 = 0.68."
 />
 
 ---
@@ -1600,10 +1600,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="401.01 ppm in 2015 and 427.35 ppm in 2025 give a rate of:"
-  :options="['2.63 ppm per year', '26.34 ppm per year', '0.38 ppm per year', '42.7 ppm per year']"
+  question="401.01 ppm in 2015 and 427.35 ppm in 2025 give a rate of:"
+  :options="['2.63 ppm per year', '26.34 ppm per year', '0.38 ppm per year', '42.7 ppm per year']"
   :correct="0"
-  explanation="(427.35 − 401.01) ÷ 10 = 26.34 ÷ 10 = 2.63 ppm per year."
+  explanation="(427.35 − 401.01) ÷ 10 = 26.34 ÷ 10 = 2.63 ppm per year."
 />
 
 ---

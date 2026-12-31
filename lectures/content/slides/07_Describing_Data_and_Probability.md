@@ -51,7 +51,7 @@ clicks: 1
 <img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist.svg">
 <img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist_species.svg">
 
-<div class="note-text mt-sm">Bins of 5 mm; peaks of 62 and 36 birds.</div>
+<div class="note-text mt-sm">Bins of 5 mm; peaks of 62 and 36 birds.</div>
 
 <!--
 **Ask:** which numbers describe this column, and which rows do they leave out?
@@ -69,7 +69,7 @@ hideInToc: true
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_measures.svg">
 
-<div class="note-text mt-sm">Row 1: bill 39.1 mm long and 18.7 mm deep, flipper 181 mm, mass 3750 g.</div>
+<div class="note-text mt-sm">Row 1: bill 39.1 mm long and 18.7 mm deep, flipper 181 mm, mass 3750 g.</div>
 
 <!--
 **Say:** the bill is measured along its upper ridge; depth is its height at the base. Mass in grams, the rest in millimetres.
@@ -210,7 +210,7 @@ class: cern
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_dq_chain.svg">
 
-<div class="note-text mt-sm">95.6% of the recorded proton–proton data at 13 TeV certified for physics. arxiv.org/abs/1911.04632</div>
+<div class="note-text mt-sm">95.6% of the recorded proton–proton data at 13 TeV certified for physics. arxiv.org/abs/1911.04632</div>
 
 <!--
 **Say:** the same two steps as the five checks: a rule per part of the detector, and a count of what passed. Data are flagged in luminosity blocks, about one minute each; the good blocks go into the Good Runs List, which every analysis reads.
@@ -267,7 +267,7 @@ hideInToc: true
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_four_bills.svg">
 
-<div class="note-text mt-sm">x<sub>i</sub>, read “x i”: the value of row i. x<sub>4</sub> = 36.7 mm.</div>
+<div class="note-text mt-sm">x<sub>i</sub>, read “x i”: the value of row i. x<sub>4</sub> = 36.7 mm.</div>
 
 <!--
 **Say:** x is the column, the small number says which bird. Read x₁ aloud as "x one".
@@ -287,9 +287,9 @@ hideInToc: true
 | After bird *i* | total (mm) |
 |--|--|
 | 1 | 39.1 |
-| 2 | 39.1 + 39.5 = 78.6 |
-| 3 | 78.6 + 40.3 = 118.9 |
-| 4 | 118.9 + 36.7 = 155.6 |
+| 2 | 39.1 + 39.5 = 78.6 |
+| 3 | 78.6 + 40.3 = 118.9 |
+| 4 | 118.9 + 36.7 = 155.6 |
 
 </v-clicks>
 
@@ -381,7 +381,7 @@ class: demo
 
 # Each Deviation Drawn as a **Square**
 
-<div class="note-text">A square is never negative, so nothing cancels: 7.20 mm².</div>
+<div class="note-text">A square is never negative, so nothing cancels: 7.20 mm².</div>
 
 <MissSquares src="p8_penguins" field="four_bills" unit="mm" x-label="bird i" y-label="bill length (mm)" line-label="line at" mean-label="x̄" sum-label="sum of the squares" :presets="[39.5, 38, 'the mean']" :mu="38.9" :min="37.5" :max="40.5" :step="0.1" stage="squares" instruction="Move the line: the squares grow away from the mean." class="fig-fill mt-sm" />
 
@@ -421,7 +421,7 @@ hideInToc: true
 class: demo
 ---
 
-# The Variance of Four Bills, Drawn 100 000 **Times**
+# The Variance of Four Bills, Drawn 100 000 **Times**
 
 <div class="note-text">Four values lie closer to their own mean than to the mean of all 342: divided by 4, the result is a quarter too small.</div>
 
@@ -438,7 +438,7 @@ class: demo
 hideInToc: true
 ---
 
-# The Side of a Square of 2.40 mm²: **√**
+# The Side of a Square of 2.40 mm²: **√**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -509,12 +509,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-3.91, 3.95, 4.03, 3.67 cm: the mean, s² and s, with units.
+3.91, 3.95, 4.03, 3.67 cm: the mean, s² and s, with units.
 
 </template>
 <template #answer>
 
-3.89 cm; 0.0240 cm²; 0.155 cm.
+3.89 cm; 0.0240 cm²; 0.155 cm.
 
 </template>
 </QuickCheck>
@@ -535,12 +535,12 @@ hideInToc: true
 | | four birds | 342 birds |
 |--|--|--|
 | N | 4 | 342 |
-| $\sum x_i$ | 155.6 mm | 15 021.3 mm |
-| $\bar{x}$ | 38.9 mm | 43.92 mm |
-| $\sum (x_i − \bar{x})^2$ | 7.20 mm² | 10 164.2 mm² |
-| the same divided by N | 1.80 mm² | 29.72 mm² |
-| $s^2$, divided by N − 1 | 2.40 mm² | 29.81 mm² |
-| $s$ | 1.55 mm | 5.46 mm |
+| $\sum x_i$ | 155.6 mm | 15 021.3 mm |
+| $\bar{x}$ | 38.9 mm | 43.92 mm |
+| $\sum (x_i − \bar{x})^2$ | 7.20 mm² | 10 164.2 mm² |
+| the same divided by N | 1.80 mm² | 29.72 mm² |
+| $s^2$, divided by N − 1 | 2.40 mm² | 29.81 mm² |
+| $s$ | 1.55 mm | 5.46 mm |
 
 </div>
 
@@ -557,7 +557,7 @@ class: demo
 
 # The Bills Within One s of the **Mean**
 
-<div class="note-text">The band: from mean − <em>k</em> s to mean + <em>k</em> s, with mean 43.92 mm and <em>s</em> = 5.46 mm.</div>
+<div class="note-text">The band: from mean − <em>k</em> s to mean + <em>k</em> s, with mean 43.92 mm and <em>s</em> = 5.46 mm.</div>
 
 <SpreadBand src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm" x-label="bill length (mm)" instruction="Guess the share inside, then count; move k." class="fig-fill mt-sm" />
 
@@ -578,8 +578,8 @@ hideInToc: true
 
 | | sorted | median | mean |
 |--|--|--|--|
-| four bills | 36.7, **39.1**, **39.5**, 40.3 | (39.1 + 39.5) ÷ 2 = 39.3 mm | 38.9 mm |
-| 342 bills | values 171 and 172: 44.4, 44.5 | 44.45 mm | 43.92 mm |
+| four bills | 36.7, **39.1**, **39.5**, 40.3 | (39.1 + 39.5) ÷ 2 = 39.3 mm | 38.9 mm |
+| 342 bills | values 171 and 172: 44.4, 44.5 | 44.45 mm | 43.92 mm |
 
 </div>
 
@@ -619,7 +619,7 @@ hideInToc: true
 |--|--|--|--|--|--|
 | share × N places | 17.1 | 85.5 | 171 | 256.5 | 324.9 |
 | value taken | 18th | 86th | 171st, 172nd | 257th | 325th |
-| body mass | 3150 g | 3550 g | 4050 g | 4750 g | 5650 g |
+| body mass | 3150 g | 3550 g | 4050 g | 4750 g | 5650 g |
 
 </div>
 
@@ -656,12 +656,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-2700 g typed as 270 g: which of mean, s, median, quartiles change?
+2700 g typed as 270 g: which of mean, s, median, quartiles change?
 
 </template>
 <template #answer>
 
-Mean 4202 → 4195 g, s 802 → 826 g; median, quartiles unchanged.
+Mean 4202 → 4195 g, s 802 → 826 g; median, quartiles unchanged.
 
 </template>
 </QuickCheck>
@@ -682,8 +682,8 @@ hideInToc: true
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
-  hand="15 021.3 mm ÷ 342 = 43.92 mm; 342 of 344 values, 2 NA left out"
-  machine="43.92 mm in all three runs; each said 2 rows are NA and the mean is over 342"
+  hand="15 021.3 mm ÷ 342 = 43.92 mm; 342 of 344 values, 2 NA left out"
+  machine="43.92 mm in all three runs; each said 2 rows are NA and the mean is over 342"
 />
 
 <!--
@@ -699,15 +699,15 @@ hideInToc: true
 # The Mean Bill Length for Each Treatment of **NA**
 
 <MachineCheck part="check"
-  verify="342 values behind the mean of 43.92 mm"
+  verify="342 values behind the mean of 43.92 mm"
   validate="what the 2 NA are taken to be: left out, set to 0, or their whole rows dropped">
 
 | The 2 `NA` are | Values in the mean | Mean |
 |--|--|--|
-| left out | 342 | **43.92 mm** |
-| set to 0 | 344 | 43.67 mm |
-| left out with every row that has any `NA` | 333 | 43.99 mm |
-| read as −999, had the file used that mark | 344 | 37.86 mm |
+| left out | 342 | **43.92 mm** |
+| set to 0 | 344 | 43.67 mm |
+| left out with every row that has any `NA` | 333 | 43.99 mm |
+| read as −999, had the file used that mark | 344 | 37.86 mm |
 
 </MachineCheck>
 
@@ -937,15 +937,15 @@ hideInToc: true
 hideInToc: true
 ---
 
-# A Rapid COVID Test on 100 000 **People**
+# A Rapid COVID Test on 100 000 **People**
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-| 100 000 people, 0.5% infected | test positive | test negative | all |
+| 100 000 people, 0.5% infected | test positive | test negative | all |
 |--|--|--|--|
 | infected | 265 | 235 | 500 |
-| not infected | 398 | 99 102 | 99 500 |
-| all | 663 | 99 337 | 100 000 |
+| not infected | 398 | 99 102 | 99 500 |
+| all | 663 | 99 337 | 100 000 |
 
 </div>
 
@@ -955,7 +955,7 @@ hideInToc: true
   \text{purity} = P(\text{infected} | \text{positive}) = \frac{265}{663} = 0.40
 " />
 
-<div class="note-text mt-sm">A 2 × 2 table: truth in the rows, decision in the columns. People without symptoms: Cochrane CD013705, 2025.</div>
+<div class="note-text mt-sm">A 2 × 2 table: truth in the rows, decision in the columns. People without symptoms: Cochrane CD013705, 2025.</div>
 
 <!--
 **Say:** a rapid antigen test on people without symptoms, from a Cochrane review: a new table, of people.
@@ -1005,14 +1005,14 @@ hideInToc: true
 
 | Not independent | |
 |--|--|
-| P(Gentoo) | 124 ÷ 344 = 0.36 |
-| P(Gentoo \| Biscoe) | 124 ÷ 168 = 0.74 |
+| P(Gentoo) | 124 ÷ 344 = 0.36 |
+| P(Gentoo \| Biscoe) | 124 ÷ 168 = 0.74 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">Independent: B says nothing about A, P(A | B) = P(A). Then 165 ÷ 333 × 119 = 59.0 Gentoo females are expected; counted: 58.</div>
+<div class="note-text mt-md">Independent: B says nothing about A, P(A | B) = P(A). Then 165 ÷ 333 × 119 = 59.0 Gentoo females are expected; counted: 58.</div>
 
 <!--
 **Say:** knowing the species does not help guess the sex; knowing the island does help guess the species. Counts give independence only approximately: 58 females against 59.0.
@@ -1036,8 +1036,8 @@ hideInToc: true
 
 | A, B | counted | P(A \| B) × P(B) | P(A) × P(B) |
 |--|--|--|--|
-| female, Adelie (of 333) | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
-| Adelie, Biscoe (of 344) | 44 ÷ 344 = 0.128 | 0.262 × 0.488 = 0.128 | 0.442 × 0.488 = 0.216 |
+| female, Adelie (of 333) | 73 ÷ 333 = 0.219 | 0.500 × 0.438 = 0.219 | 0.495 × 0.438 = 0.217 |
+| Adelie, Biscoe (of 344) | 44 ÷ 344 = 0.128 | 0.262 × 0.488 = 0.128 | 0.442 × 0.488 = 0.216 |
 
 </div>
 
@@ -1123,8 +1123,8 @@ hideInToc: true
 | People | nobody has five heads | somebody has |
 |--|--|--|
 | 1 | 0.969 | 0.031 |
-| 2 | 0.969 × 0.969 = 0.938 | 0.062 |
-| 3 | 0.938 × 0.969 = 0.909 | 0.091 |
+| 2 | 0.969 × 0.969 = 0.938 | 0.062 |
+| 3 | 0.938 × 0.969 = 0.909 | 0.091 |
 | 4 | 0.881 | 0.119 |
 | 5 | 0.853 | 0.147 |
 | 10 | 0.728 | 0.272 |
@@ -1145,7 +1145,7 @@ $1 − 0.39 = 0.61$
 
 </div>
 
-<div class="note-text mt-sm">People toss independently: each further person multiplies by 31 ÷ 32. A power counts the factors: 0.969³⁰ has 30.</div>
+<div class="note-text mt-sm">People toss independently: each further person multiplies by 31 ÷ 32. A power counts the factors: 0.969³⁰ has 30.</div>
 
 <!--
 **Do:** one click per row; each row is the one before × 31 ÷ 32 = 0.96875.
@@ -1220,7 +1220,7 @@ Ten looks at noise, 5% each: the probability of at least one false find.
 </template>
 <template #answer>
 
-1 − 0.95¹⁰ = 1 − 0.60 = 0.40.
+1 − 0.95¹⁰ = 1 − 0.60 = 0.40.
 
 </template>
 </QuickCheck>
@@ -1269,9 +1269,9 @@ hideInToc: true
 
 | Species | Birds | Mean bill length |
 |--|--|--|
-| Adelie | 151 | 38.79 mm |
-| Chinstrap | 68 | 48.83 mm |
-| Gentoo | 123 | 47.50 mm |
+| Adelie | 151 | 38.79 mm |
+| Chinstrap | 68 | 48.83 mm |
+| Gentoo | 123 | 47.50 mm |
 
 </div>
 
@@ -1297,12 +1297,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-100 birds, mean bill 40 mm; 300, mean 48 mm: the mean of all 400.
+100 birds, mean bill 40 mm; 300, mean 48 mm: the mean of all 400.
 
 </template>
 <template #answer>
 
-(100 × 40 + 300 × 48) ÷ 400 = 46 mm, not 44.
+(100 × 40 + 300 × 48) ÷ 400 = 46 mm, not 44.
 
 </template>
 </QuickCheck>
@@ -1378,7 +1378,7 @@ hideInToc: true
 class: fill
 ---
 
-# Flipper Length: 200.9 mm, s = 14.1 mm, 342 of 344 **Birds**
+# Flipper Length: 200.9 mm, s = 14.1 mm, 342 of 344 **Birds**
 
 <div class="grid-side fig-fill gap-md mt-sm">
 
@@ -1397,7 +1397,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Mean and s in mm. Within a species, s is 6.5 to 7.1 mm; over all 342 birds, 14.1 mm.</div>
+<div class="note-text mt-sm">Mean and s in mm. Within a species, s is 6.5 to 7.1 mm; over all 342 birds, 14.1 mm.</div>
 
 <!--
 **Say:** the two peaks of the first picture are two groups of species; the mean of all lies between them because it is their weighted mean. The band, mean − s to mean + s, 186.9–215.0 mm, holds 215 of 342 birds, 63%.
@@ -1450,7 +1450,7 @@ hideInToc: true
 
 <div class="note-text mt-md">
 
-Four bills drawn from the 342, whose mean is 43.92 mm and Σ ÷ 342 is 29.72 mm². The deviations from $\bar{x}$ add to 0, so no cross term. Squares from $\bar{x}$ lack the last part, on average one quarter of the left side.
+Four bills drawn from the 342, whose mean is 43.92 mm and Σ ÷ 342 is 29.72 mm². The deviations from $\bar{x}$ add to 0, so no cross term. Squares from $\bar{x}$ lack the last part, on average one quarter of the left side.
 
 </div>
 
@@ -1467,7 +1467,7 @@ hideInToc: true
   = −0.80
 " />
 
-<div class="note-text mt-md">The first four measured birds: lengths 39.1, 39.5, 40.3, 36.7 mm; depths 18.7, 17.4, 18.0, 19.3 mm; means 38.9 and 18.35 mm. Four birds of one species: −0.80; all 151 Adelie: +0.39.</div>
+<div class="note-text mt-md">The first four measured birds: lengths 39.1, 39.5, 40.3, 36.7 mm; depths 18.7, 17.4, 18.0, 19.3 mm; means 38.9 and 18.35 mm. Four birds of one species: −0.80; all 151 Adelie: +0.39.</div>
 
 ---
 hideInToc: true
@@ -1588,10 +1588,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A column of 344 cells holds 2 NA; the other 342 add to 15 021.3 mm. The mean with the NA set to 0 is:"
-  :options="['43.92 mm', '43.67 mm', '43.99 mm', '37.86 mm']"
+  question="A column of 344 cells holds 2 NA; the other 342 add to 15 021.3 mm. The mean with the NA set to 0 is:"
+  :options="['43.92 mm', '43.67 mm', '43.99 mm', '37.86 mm']"
   :correct="1"
-  explanation="15 021.3 ÷ 344 = 43.67 mm: the two zeros add nothing to the sum and two to the count."
+  explanation="15 021.3 ÷ 344 = 43.67 mm: the two zeros add nothing to the sum and two to the count."
 />
 
 ---
@@ -1599,10 +1599,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="The values 2, 4, 4, 6 mm. Their s is:"
-  :options="['1.41 mm', '1.63 mm', '2.00 mm', '2.67 mm']"
+  question="The values 2, 4, 4, 6 mm. Their s is:"
+  :options="['1.41 mm', '1.63 mm', '2.00 mm', '2.67 mm']"
   :correct="1"
-  explanation="Mean 4; squared deviations 4, 0, 0, 4, sum 8; 8 ÷ 3 = 2.67 mm², whose root is 1.63 mm. Dividing by 4 gives 1.41."
+  explanation="Mean 4; squared deviations 4, 0, 0, 4, sum 8; 8 ÷ 3 = 2.67 mm², whose root is 1.63 mm. Dividing by 4 gives 1.41."
 />
 
 ---
@@ -1610,10 +1610,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="One mass of 6300 g is typed as 63 000 g. Which number stays the same?"
+  question="One mass of 6300 g is typed as 63 000 g. Which number stays the same?"
   :options="['the mean', 's', 'the median', 'the sum']"
   :correct="2"
-  explanation="The median reads the middle of the sorted list; the heaviest bird stays the heaviest. The mean goes from 4202 to 4368 g."
+  explanation="The median reads the middle of the sorted list; the heaviest bird stays the heaviest. The mean goes from 4202 to 4368 g."
 />
 
 ---
@@ -1624,7 +1624,7 @@ hideInToc: true
   question="68 Chinstrap, all on Dream; 124 birds on Dream; 344 birds in all. P(Chinstrap | Dream) is:"
   :options="['0.20', '0.36', '0.55', '1']"
   :correct="2"
-  explanation="Only the 124 birds on Dream are counted: 68 ÷ 124 = 0.55. 68 ÷ 344 = 0.20 is P(Chinstrap); P(Dream | Chinstrap) = 1."
+  explanation="Only the 124 birds on Dream are counted: 68 ÷ 124 = 0.55. 68 ÷ 344 = 0.20 is P(Chinstrap); P(Dream | Chinstrap) = 1."
 />
 
 ---
@@ -1635,7 +1635,7 @@ hideInToc: true
   question="Five independent looks at noise, each with a 5% chance of a false find. At least one false find:"
   :options="['0.05', '0.23', '0.25', '0.77']"
   :correct="1"
-  explanation="1 − 0.95⁵ = 1 − 0.77 = 0.23. Adding 5 × 0.05 = 0.25 counts the runs with two finds twice."
+  explanation="1 − 0.95⁵ = 1 − 0.77 = 0.23. Adding 5 × 0.05 = 0.25 counts the runs with two finds twice."
 />
 
 ---
@@ -1643,8 +1643,8 @@ hideInToc: true
 ---
 
 <MCQ
-  question="Mean body mass: Biscoe 4716 g, Torgersen 3706 g; the Adelie alone: 3710 g and 3706 g. The islands differ because:"
+  question="Mean body mass: Biscoe 4716 g, Torgersen 3706 g; the Adelie alone: 3710 g and 3706 g. The islands differ because:"
   :options="['Biscoe has more food', 'most birds on Biscoe are Gentoo', 'the means are wrong', 'chance']"
   :correct="1"
-  explanation="123 of Biscoe's 167 birds are Gentoo, 5076 g on average; an Adelie weighs the same on both islands."
+  explanation="123 of Biscoe's 167 birds are Gentoo, 5076 g on average; an Adelie weighs the same on both islands."
 />

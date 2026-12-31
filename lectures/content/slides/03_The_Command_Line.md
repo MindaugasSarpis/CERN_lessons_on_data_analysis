@@ -46,7 +46,7 @@ hideInToc: true
 
 <div class="card card-primary pad-balanced mt-lg">
 
-## **14 926 requests**
+## **14 926 requests**
 
 13 July 1995, 09:00–10:00 on the server's clock: the most of the 662 hours in the file.
 
@@ -476,7 +476,7 @@ hideInToc: true
 
 # Count the Lines and **Bytes**: `wc`
 
-<div class="note-text">Line 1: 86 characters and the byte <code>0A</code>, 87 bytes.</div>
+<div class="note-text">Line 1: 86 characters and the byte <code>0A</code>, 87 bytes.</div>
 
 <div v-click="1" class="card card-primary pad-compact mt-sm">
 
@@ -487,7 +487,7 @@ $ wc -c data/raw/jul95.log
 205242368 data/raw/jul95.log
 ```
 
-205 242 368 ÷ 87 = 2 359 108 lines, if every line were like line 1.
+205 242 368 ÷ 87 = 2 359 108 lines, if every line were like line 1.
 
 </div>
 
@@ -609,7 +609,7 @@ $ tail -c 12 data/raw/jul95.log | xxd
 
 </div>
 
-<div class="note-text mt-md">One byte, two hexadecimal digits; <code>0a</code> is the line end. After the last <code>0a</code>: 8 bytes, the cut last line, missed by <code>wc -l</code>.</div>
+<div class="note-text mt-md">One byte, two hexadecimal digits; <code>0a</code> is the line end. After the last <code>0a</code>: 8 bytes, the cut last line, missed by <code>wc -l</code>.</div>
 
 <!--
 **Say:** `xxd` shows each byte in hexadecimal and its characters on the right. Step 3 of the eight: 1 891 714 whole lines, each one request, and a cut last line, from 1 July to 28 July.
@@ -663,7 +663,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">8 bits: 2⁸ = 256 values, 0 to 255. <code>mod 256</code>: what is left after every whole 256 is taken out, the remainder.</div>
+<div class="note-text mt-md">8 bits: 2⁸ = 256 values, 0 to 255. <code>mod 256</code>: what is left after every whole 256 is taken out, the remainder.</div>
 
 <!--
 **Say:** the sum grows with the text; the remainder always fits one byte.
@@ -722,7 +722,7 @@ $ shasum -a 256 data/raw/jul95.log
   = 256 \; \text{bits}
 " />
 
-<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes.</div>
+<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes.</div>
 
 <!--
 **Say:** the same 64 digits on every computer that holds these bytes.
@@ -737,7 +737,7 @@ class: demo
 
 # The Byte Sum and SHA-256 after a **Swap**
 
-<div class="note-text">Line 1: 87 bytes, their sum 5330, kept as 210, and their SHA-256.</div>
+<div class="note-text">Line 1: 87 bytes, their sum 5330, kept as 210, and their SHA-256.</div>
 
 <TextBytes mode="sum" src="p3_line1" digest="sha256" checksum-label="sum of the bytes mod 256" class="fig-fill mt-sm" />
 
@@ -771,9 +771,9 @@ data/raw/jul95.log.gz: OK
 
 | | From the source | Here |
 |--|--|--|
-| Packed | 20.7 MB | 20 676 672 bytes |
-| Unpacked | 205.2 MB | 205 242 368 bytes |
-| Requests, July and August | 3 461 612 | 1 891 714 + 1 569 898 |
+| Packed | 20.7 MB | 20 676 672 bytes |
+| Unpacked | 205.2 MB | 205 242 368 bytes |
+| Requests, July and August | 3 461 612 | 1 891 714 + 1 569 898 |
 
 </div>
 
@@ -821,8 +821,8 @@ hideInToc: true
   tool="Claude, told to answer as a chat assistant that runs Python; .gz given; five new sessions"
   date="21 December 2026"
   ran="yes, in all five"
-  hand="13/Jul/1995:09, one hour of one day, as written: 14 926, with grep -c"
-  machine="13 July, 09:00–10:00: 14 926, in all five"
+  hand="13/Jul/1995:09, one hour of one day, as written: 14 926, with grep -c"
+  machine="13 July, 09:00–10:00: 14 926, in all five"
 />
 
 <!--
@@ -853,12 +853,12 @@ class: demo
 hideInToc: true
 ---
 
-# `grep -c 404` Counts 16 045 **Lines**
+# `grep -c 404` Counts 16 045 **Lines**
 
 <QuickCheck>
 <template #task>
 
-`grep -c 404` prints 16 045; status 404 is on 10 845 requests. Name the other 5200.
+`grep -c 404` prints 16 045; status 404 is on 10 845 requests. Name the other 5200.
 
 </template>
 <template #answer>
@@ -1090,7 +1090,7 @@ class: demo
 
 # Lines In and Out of Each **Stage**
 
-<div class="note-text">1 891 715 lines enter <code>uniq -c</code>. 25 leave; without <code>sort</code>, 663.</div>
+<div class="note-text">1 891 715 lines enter <code>uniq -c</code>. 25 leave; without <code>sort</code>, 663.</div>
 
 <PipeStages src="p3_pipe" keyname="hour_of_day" stage="uniq -c" class="fig-fill mt-sm" />
 
@@ -1163,7 +1163,7 @@ $ ... | uniq -c | sort -n | tail -n 3
 
 </div>
 
-<div class="note-text mt-sm">One stage changed: <code>-c2-15</code> keeps characters 2 to 15. 662 hours and the cut last line; the largest row equals <code>grep -c</code>: 14 926.</div>
+<div class="note-text mt-sm">One stage changed: <code>-c2-15</code> keeps characters 2 to 15. 662 hours and the cut last line; the largest row equals <code>grep -c</code>: 14 926.</div>
 
 <!--
 **Ask:** how many rows, before the first command?
@@ -1178,7 +1178,7 @@ class: demo
 
 # The Clock of the Log: `-0400` and **UTC**
 
-<div class="note-text"><code>-0400</code>: the server's clock is 4 hours behind UTC. Line 1: 00:00:01 + 4 h = 04:00:01 UTC.</div>
+<div class="note-text"><code>-0400</code>: the server's clock is 4 hours behind UTC. Line 1: 00:00:01 + 4 h = 04:00:01 UTC.</div>
 
 <PipeStages src="p3_pipe" keyname="day_hour" stage="$key" zone-switch zone-stage="+4 h" class="fig-fill mt-sm" />
 
@@ -1203,7 +1203,7 @@ hideInToc: true
 </template>
 <template #answer>
 
-13 July, 01:30. Counted per day, 13 July has 134 203 requests or 137 071, by the clock chosen.
+13 July, 01:30. Counted per day, 13 July has 134 203 requests or 137 071, by the clock chosen.
 
 </template>
 </QuickCheck>
@@ -1306,14 +1306,14 @@ hideInToc: true
 # The Check: Rows, Lines Read, the **Clock**
 
 <MachineCheck part="check"
-  verify="663 rows; the counts add up to 1 891 715; grep -c gives 14 926"
+  verify="663 rows; the counts add up to 1 891 715; grep -c gives 14 926"
   validate="which hour was asked, and on which clock">
 
 | Check | By hand | The machine's line, in 5 sessions |
 |--|--|--|
 | Rows | 663 | 663 |
-| Counts added | 1 891 715 | 1 891 715 |
-| `grep -c` | 14 926 | 14 926 |
+| Counts added | 1 891 715 | 1 891 715 |
+| `grep -c` | 14 926 | 14 926 |
 | The clock | `-0400`, as written | as written; `-0400` named in 4 of 5 |
 
 </MachineCheck>
@@ -1408,7 +1408,7 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
 
 </div>
 
-<div class="note-text mt-sm">2 ÷ 11: the 12 log lines of the demo hold 11 requests, 2 with no size; below it, the whole file. <code>!=</code>: is not equal to.</div>
+<div class="note-text mt-sm">2 ÷ 11: the 12 log lines of the demo hold 11 requests, 2 with no size; below it, the whole file. <code>!=</code>: is not equal to.</div>
 
 <!--
 **Say:** share = part ÷ whole, written with the bar; 2 of 11: the twelve lines of the demo hold 11 requests, 2 of them with no size. `awk` prints 1 871 989 lines: its last field is not `-` on the cut last line either, so 1 871 988 requests have a size. With a size and with no size together are the requests; the cut last line is in neither.
@@ -1449,17 +1449,17 @@ $ awk '$NF == "-" {print $(NF-1)}' data/raw/jul95.log | sort | uniq -c | sort -n
 | Status | No size | All requests |
 |--|--|--|
 | 400, 501, 403 | 73 | 73 |
-| 200 sent | 83 | 1 701 534 |
-| 302 sent elsewhere | 8726 | 46 573 |
-| 404 no such page | 10 844 | 10 845 |
+| 200 sent | 83 | 1 701 534 |
+| 302 sent elsewhere | 8726 | 46 573 |
+| 404 no such page | 10 844 | 10 845 |
 
 </div>
 
 </div>
 
-<div v-click class="note-text mt-md">404 and 302: 99.2% of the 19 726 with no size.</div>
+<div v-click class="note-text mt-md">404 and 302: 99.2% of the 19 726 with no size.</div>
 
-<div v-click class="note-text mt-sm">Bytes per request, <code>-</code> as 0: 20 456; per reply with a size: 20 671.</div>
+<div v-click class="note-text mt-sm">Bytes per request, <code>-</code> as 0: 20 456; per reply with a size: 20 671.</div>
 
 <!--
 **Ask:** before the tally: which status will have the most?
@@ -1586,7 +1586,7 @@ $ shasum -a 256 results/per_hour.txt
 
 </div>
 
-<div v-click="1" class="note-text mt-md">The same digits: the second run wrote the same 15 242 bytes.</div>
+<div v-click="1" class="note-text mt-md">The same digits: the second run wrote the same 15 242 bytes.</div>
 
 <!--
 **Ask:** before the click: the checksum of the new file, the same digits?
@@ -1739,7 +1739,7 @@ hideInToc: true
 
 <div class="card card-primary pad-balanced mt-md">
 
-## **14 926 of 1 891 714 requests**
+## **14 926 of 1 891 714 requests**
 
 13 July 1995, 09:00–10:00 on the server's clock, 13:00–14:00 UTC: the most of the 662 hours in the file.
 
@@ -1844,9 +1844,9 @@ $ awk '{s += $NF} END {print s}' data/raw/jul95.log
 
 | | Bytes |
 |--|--|
-| Sent in all | 38 695 973 491 |
-| ÷ 1 891 714 requests | 20 456 |
-| ÷ 1 871 988 requests with a size | 20 671 |
+| Sent in all | 38 695 973 491 |
+| ÷ 1 891 714 requests | 20 456 |
+| ÷ 1 871 988 requests with a size | 20 671 |
 
 </div>
 
@@ -1893,7 +1893,7 @@ $ tail -c 8 data/raw/jul95.log.gz | xxd
 | Bytes | Lowest first | Read |
 |--|--|--|
 | `d8 c0 56 66` | `66 56 c0 d8` | the CRC-32 checksum, `6656c0d8` |
-| `00 c0 3b 0c` | `0c 3b c0 00` | 205 242 368, the unpacked size |
+| `00 c0 3b 0c` | `0c 3b c0 00` | 205 242 368, the unpacked size |
 
 </div>
 
@@ -1901,7 +1901,7 @@ $ tail -c 8 data/raw/jul95.log.gz | xxd
 hideInToc: true
 ---
 
-# The File Is 50 108 Whole **Blocks** of 4096 Bytes
+# The File Is 50 108 Whole **Blocks** of 4096 Bytes
 
 <FormulaSteps class="mt-md" steps="
   205\,242\,368 = 50\,108 \times 4096
@@ -1980,7 +1980,7 @@ $ awk '{print $NF}' data/raw/jul95.log | sort -n | tail -n 1
 
 <div class="note-text mt-md">
 
-As text, `99981` comes after `999424`: the fourth character decides, 8 after 4. As a number, the largest reply is 6 823 936 bytes.
+As text, `99981` comes after `999424`: the fourth character decides, 8 after 4. As a number, the largest reply is 6 823 936 bytes.
 
 </div>
 
@@ -1999,9 +1999,9 @@ hideInToc: true
 
 <MCQ
   question="`wc -l` prints 1891714 for the log; a program that reads lines finds 1891715. Why?"
-  :options="['The last 8 bytes have no byte 0A', 'wc skips empty lines', 'wc leaves out the first line', 'The two programs round differently']"
+  :options="['The last 8 bytes have no byte 0A', 'wc skips empty lines', 'wc leaves out the first line', 'The two programs round differently']"
   :correct="0"
-  explanation="wc -l counts the bytes 0A. The file ends in 8 bytes, alyssa.p, with no 0A after them: a line reader still receives them as a line."
+  explanation="wc -l counts the bytes 0A. The file ends in 8 bytes, alyssa.p, with no 0A after them: a line reader still receives them as a line."
 />
 
 ---
@@ -2034,7 +2034,7 @@ hideInToc: true
   question="A line is stamped `[13/Jul/1995:09:41:55 -0400]`. Its time in UTC?"
   :options="['13:41:55', '05:41:55', '09:41:55', '09:01:55']"
   :correct="0"
-  explanation="-0400: the clock is 4 hours behind UTC, so UTC is the time as written + 4 h."
+  explanation="-0400: the clock is 4 hours behind UTC, so UTC is the time as written + 4 h."
 />
 
 ---
