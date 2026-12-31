@@ -79,6 +79,13 @@ if (decks.length) {
   if (st.status !== 0) { bad++; summary.push('✗ style'); } else summary.push('✓ style');
 }
 
+// 2d) Fonts gate (scripts/check-fonts.mjs): a deck marked `"style": 2027` draws
+//     its text with the course's own font files, not a font of the computer.
+if (decks.some((d) => d.style === 2027)) {
+  const fo = spawnSync('node', [join(ROOT, 'scripts', 'check-fonts.mjs'), '--only', decks.map((d) => d.slug).join(',')], { cwd: ROOT, stdio: 'inherit' });
+  if (fo.status !== 0) { bad++; summary.push('✗ fonts'); } else summary.push('✓ fonts');
+}
+
 // 3) Overview gate (scripts/check-overview.mjs) — once per run, on the first
 //    deck under QA that embeds videos (else the first deck): proves the theme +
 //    VideoPlayer keep Slidev's all-slides overview cheap on phones.

@@ -67,8 +67,13 @@ course uses and renamed, as the licence asks of a changed font.
 script draws them from the plus, minus and n of the next heavier weight, at
 the size and height of Plex's own superscript zero. Greek and mathematical signs Plex lacks come from the two
 `signs-*.woff2` files (a cut of Noto Sans, `OFL-NotoSigns.txt`), declared
-under the same family name in `styles/fonts-2027-signs.css`. Figures and the
-plots of demos keep Figure Serif.
+under the same family name in `styles/fonts-2027-signs.css`, one rule per
+weight and style, each with the same single weight as a rule of the letters.
+(With a weight range there, `font-weight: 400 700`, Chromium matched only the
+two sign files and drew every letter in the computer's own font; found on
+31 Dec 2026.) `scripts/check-fonts.mjs`, a step of `pnpm qa`, asks the browser
+which file drew the text and fails when it is a font of the computer. Figures
+and the plots of demos keep Figure Serif.
 
 ### Colours
 
