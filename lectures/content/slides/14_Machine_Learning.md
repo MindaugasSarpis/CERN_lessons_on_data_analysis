@@ -1644,8 +1644,8 @@ hideInToc: true
 
 <FormulaSteps steps="
   p_1 \times p_2 \times \ldots \times p_N
-  \ln (p_1 \times p_2 \times \ldots \times p_N) = \ln p_1 + \ln p_2 + \ldots + \ln p_N
-  \text{loss} = −\frac{\ln p_1 + \ldots + \ln p_N}{N}
+  \ln \, (p_1 \times p_2 \times \ldots \times p_N) = \ln \, p_1 + \ln \, p_2 + \ldots + \ln \, p_N
+  \text{loss} = −\frac{\ln \, p_1 + \ldots + \ln \, p_N}{N}
 " />
 
 <div class="note-text mt-md">Three rows: 0.343 × 0.762 × 0.643 = 0.168; −ln 0.168 = 1.78. All 250 000 rows: mean 0.576 at the cut of 30 GeV.</div>
@@ -1823,12 +1823,16 @@ hideInToc: true
 | Efficiency of the cut at 30 GeV, blocks of 5000 rows | |
 |--|--|
 | 50 shuffled blocks: their scatter s | 0.0115 |
-| √ n ÷ N for one block | 0.0184 |
-| √ n ÷ N × √ (1 − 0.5777) | 0.0119 |
+| $\sqrt{n} \div N$ for one block | 0.0184 |
+| $\sqrt{n} \div N \times \sqrt{1 - 0.5777}$ | 0.0119 |
 
 </div>
 
-<div class="note-text mt-md">n cannot exceed N: a large share scatters less than √ n ÷ N says. Blocks in file order scatter more: 0.0140.</div>
+<div class="note-text mt-md">
+
+n cannot exceed N: a large share scatters less than $\sqrt{n} \div N$ says. Blocks in file order scatter more: 0.0140.
+
+</div>
 
 ---
 hideInToc: true
