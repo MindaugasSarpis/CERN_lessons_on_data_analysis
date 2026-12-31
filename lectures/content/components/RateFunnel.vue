@@ -179,7 +179,7 @@ const label = computed(() => (ready.value ? `${E.value.name}: ${rows.value.map((
 </script>
 
 <template>
-  <DemoFrame class="rfn" :ready="ready" instruction="Press an experiment; loosen or tighten its first level.">
+  <DemoFrame class="rfn" :ready="ready" instruction="Press an experiment, then loosen or tighten its first level.">
     <template #plot>
       <DemoPlot v-slot="{ id }" :box="box" :label="label">
         <template v-if="ax.ready && ready">
