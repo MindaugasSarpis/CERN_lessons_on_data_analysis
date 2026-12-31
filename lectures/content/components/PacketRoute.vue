@@ -169,7 +169,7 @@ const label = computed(() => (ready.value ? `${F.value.label} from ${data.value.
 </script>
 
 <template>
-  <DemoFrame class="prt" :ready="ready" instruction="Change the link, then the file; read the larger part.">
+  <DemoFrame class="prt" :ready="ready" instruction="Change the link, then the file. Which part is larger?">
     <template #plot>
       <DemoPlot :box="box" :label="label" plain>
         <template v-if="G">

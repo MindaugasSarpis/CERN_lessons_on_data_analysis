@@ -234,7 +234,7 @@ const buttons = computed(() => (zView.value
   : PRESETS.map((v) => ({ id: `c${v}`, label: v === 0 ? 'none' : fmt(v) }))))
 const active = computed(() => `c${cut.value}`)
 function press(id) { cut.value = Number(id.slice(1)) }
-const instruction = computed(() => (zView.value ? 'Press a mark, or drag the cut along the curve.' : 'Drag the cut or press a value; read the four counts.'))
+const instruction = computed(() => (zView.value ? 'Press a mark, or drag the cut along the curve.' : 'Drag the cut or press a value, then read the four counts.'))
 const leftLabel = computed(() => (ready.value
   ? (zView.value ? `z at each cut on PT; the cut at ${cutText(cut.value)}, z = ${fmt(c.value.z, { digits: 1 })}` : `candidates along PT, logarithmic; the cut at ${cutText(cut.value)}, ${fmt(c.value.kept)} kept`)
   : ''))
