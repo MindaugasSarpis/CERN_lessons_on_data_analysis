@@ -344,11 +344,15 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-For any N: μ̂ = Σ y<sub>i</sub> ÷ N, the mean. Ten years: 80.326 ÷ 10 = 8.03 °C.
+For any N: $\hat{\mu} = \sum y_i \div N$, the mean. Ten years: 80.326 ÷ 10 = 8.03 °C.
 
 </div>
 
-<div class="note-text mt-sm">μ̂, “mu hat”: the value the data choose.</div>
+<div class="note-text mt-sm">
+
+$\hat{\mu}$, “mu hat”: the value the data choose.
+
+</div>
 
 <!--
 **Say:** at the lowest point the slope is 0. Setting it to 0 and solving gives the mean: the mean is the number with the smallest sum of squared misses, for any data.
@@ -748,8 +752,8 @@ class: fill
 
 | | |
 |--|--|
-| â | 0.105 °C per year = 1.05 °C per decade |
-| b̂ | 7.56 °C |
+| $\hat{a}$ | 0.105 °C per year = 1.05 °C per decade |
+| $\hat{b}$ | 7.56 °C |
 | S | 4.19 (trial lines: 5.11, 6.28) |
 
 </div>
@@ -1484,7 +1488,11 @@ hideInToc: true
   370.149 = 285 \hat{a} + 45 \hat{b}
 " />
 
-<div class="note-text mt-md">Two equations, two unknowns: â = 0.1052, b̂ = 7.559.</div>
+<div class="note-text mt-md">
+
+Two equations, two unknowns: $\hat{a}$ = 0.1052, $\hat{b}$ = 7.559.
+
+</div>
 
 ---
 hideInToc: true
@@ -1498,7 +1506,11 @@ hideInToc: true
   \sum (y_i − \hat{\mu}) = 0 : \quad S(\mu) = S(\hat{\mu}) + N (\mu − \hat{\mu})^2
 " />
 
-<div class="note-text mt-sm">The misses from the mean add to 0. For the slope, with d̂<sub>i</sub> the misses of the best line:</div>
+<div class="note-text mt-sm">
+
+The misses from the mean add to 0. For the slope, with $\hat{d}_i$ the misses of the best line:
+
+</div>
 
 <FormulaSteps class="mt-sm" steps="
   d_i = \hat{d}_i − (a − \hat{a}) (x_i − 4.5)
@@ -1506,7 +1518,11 @@ hideInToc: true
   \sum \hat{d}_i (x_i − 4.5) = 0 : \quad S(a) = S(\hat{a}) + (a − \hat{a})^2 \sum (x_i − 4.5)^2
 " />
 
-<div class="note-text mt-sm">Both partial derivatives are 0 at the best line: Σ d̂<sub>i</sub> x<sub>i</sub> = 0 and Σ d̂<sub>i</sub> = 0, so Σ d̂<sub>i</sub> (x<sub>i</sub> − 4.5) = 0.</div>
+<div class="note-text mt-sm">
+
+Both partial derivatives are 0 at the best line: $\sum \hat{d}_i x_i = 0$ and $\sum \hat{d}_i = 0$, so $\sum \hat{d}_i (x_i − 4.5) = 0$.
+
+</div>
 
 ---
 hideInToc: true
