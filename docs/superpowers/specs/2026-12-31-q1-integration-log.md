@@ -60,4 +60,8 @@ Full `pnpm qa:shots` `--alone` 0, the font check included; check-demos all decks
 
 Kept T1's commits on my files: 4448e869 (subscripts in terms.json/notation.json), a9f26dec (U+2212 in datasets.json marks), gen-glossary's one-letter-first-word rule. The two remaining notation-early warnings are by design: h (08/61) and ln (09/68) are in For the Curious, as the registry's `first` says; the checker only warns off the main path.
 
-Still to come on Home's word: r27-s1b (rest, with the `--mark` aliases).
+| (S1 phase 2) | r27-s1b @569e1451 (theme rules, layout classes, three overflow checks, figures at measured boxes, `--mark`) | full qa:shots 0, check-demos all 0 (1490) |
+| bf95c8a9 | style-guide.md: S1 phase 2 changes (§0 rows, §2 parts, §3 grids and type scale, §5 short pieces, §9 qa row) | docs |
+| (L10b) | r27-l10b @426a41e6 (slide 74 label) | qa + demos 10 |
+
+Review 3: `survey-2026-12-31/visual-review-3.md`. After sheets and preview on this state.
