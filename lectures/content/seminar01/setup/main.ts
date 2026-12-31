@@ -8,6 +8,15 @@ import VideoPlayer from 'slidev-addon-videos/components/VideoPlayer.vue'
 // Every file of public/figures/s01/ by name, so the build's figure pruning keeps them in this deck.
 import '../assets.js'
 
+// Where the seminar's music bed is served: beside the films, on the course's release `videos` (the one
+// address of components/VideoPlayer.vue, VITE_VIDEO_BASE), and from the local copy public/videos/ in dev and
+// in an offline build (VITE_VIDEOS_LOCAL_FIRST=1 with --keep-videos), as the films are. The slides write
+// <StageSoundtrack :src="$s01Music" …>.
+const VIDEO_BASE = (import.meta.env.VITE_VIDEO_BASE || 'https://github.com/MindaugasSarpis/CERN_lessons_on_data_analysis/releases/download/videos').replace(/\/$/, '')
+const LOCAL_FIRST = import.meta.env.DEV || import.meta.env.VITE_VIDEOS_LOCAL_FIRST === '1'
+const MUSIC = 's01_wonder_act3.m4a'
+
 export default ({ app }) => {
   app.component('StageVideoPlayer', VideoPlayer)
+  app.config.globalProperties.$s01Music = LOCAL_FIRST ? `videos/${MUSIC}` : `${VIDEO_BASE}/${MUSIC}`
 }

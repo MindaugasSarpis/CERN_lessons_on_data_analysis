@@ -108,3 +108,11 @@ html[data-stage] .slidev-layout.section:has(img.bleed)::before {
 }
 html[data-stage] .slidev-layout.section:has(img.bleed) :is(h1, p) { position: relative; z-index: 2; }
 html[data-stage] .slidev-layout.section .by { position: absolute; right: 28px; bottom: 18px; z-index: 3; font-size: 11px; letter-spacing: 0.03em; color: #cfe2ff; opacity: 0.6; }
+/* Over the live world a number and its line stand on a soft dark ground, so that a star, a grain of the ring
+   or a light of the globe passing behind does not run into the letters (and into the gate's word spaces). */
+html[data-stage] .slidev-layout.s01 .big::before {
+  content: ''; position: absolute; inset: -14px 24%; z-index: -1; pointer-events: none;
+  background: rgba(0, 2, 6, 0.86); filter: blur(22px);
+}
+html[data-stage] .slidev-layout.s01 .big.low::before { inset: -14px -40px; }
+html[data-stage] .slidev-layout.s01 .big.title::before { content: none; }

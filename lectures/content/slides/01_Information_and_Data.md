@@ -47,7 +47,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # The Milky Way, 100 000 Light-Years **Across**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" start />
+<StageSoundtrack :src="$s01Music" :level="0.25" start />
 
 <div class="big low"><b>100 000 light-years</b><span>across the Milky Way</span></div>
 
@@ -66,7 +66,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # From a Person Down to the Quarks of a **Proton**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <StageVideoPlayer src="s01_atoms.mp4" muted />
 
@@ -87,7 +87,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # The Radius of a **Proton**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big"><b>0.84 fm</b><span>the radius of a proton</span></div>
 
@@ -145,7 +145,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # The Way into the LHC: the Ring, the Tunnel, a **Magnet**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <StageVideoPlayer src="s01_way_in.mp4" muted />
 
@@ -168,7 +168,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # The Temperature of the LHC's **Magnets**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big low"><b>−271.3 °C</b><span>the magnets of the LHC</span></div>
 
@@ -186,7 +186,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # The Speed of a Proton at 6.8 **TeV**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big low"><b>99.999 999 05%</b><span>of the speed of light, at 6.8 TeV</span></div>
 
@@ -205,7 +205,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # The Protons in One Bunch of the **LHC**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big low"><b>160 000 000 000</b><span>protons in one bunch</span></div>
 
@@ -224,7 +224,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # In LHCb, Bunches Crossed 30 Million Times a **Second**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big low"><b>30 000 000</b><span>crossings a second in LHCb, 2022 to 2026</span></div>
 
@@ -260,7 +260,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # One Crossing in LHCb, Slowed **Down**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <StageVideoPlayer src="s01_crossing.mp4" muted />
 
@@ -279,7 +279,7 @@ steps: { det: 1, pq: 0, globe: 0 }
 
 # LHCb, One of the Four Detectors, 100 m Under the **Ground**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big low"><b>100 m</b><span>under the ground: LHCb</span></div>
 
@@ -353,7 +353,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # What LHCb Read Out Every **Second**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big"><b>5 TB/s</b><span>read out of LHCb</span></div>
 
@@ -390,7 +390,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # What LHCb Kept Every **Second**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big"><b>10 GB/s</b><span>kept for analysis</span></div>
 
@@ -426,7 +426,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # One Exabyte of Stored **Data**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big"><b>1 EB</b><span>of LHC data stored, December 2025</span></div>
 
@@ -445,7 +445,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # The Worldwide LHC Computing **Grid**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big"><b>170 sites</b><span>in the Worldwide LHC Computing Grid</span></div>
 
@@ -464,7 +464,7 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 # LHCb's Open Data: 800 TB Anyone Can **Download**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big"><b>800 TB</b><span>of LHCb data, open to everyone</span></div>
 
@@ -502,7 +502,7 @@ steps: { det: 0, pq: 1, globe: 0 }
 
 # A Pentaquark: Five Quarks in One **Particle**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big low"><b>5 quarks</b><span>in one particle: a pentaquark</span></div>
 
@@ -602,7 +602,7 @@ steps: { det: 0, pq: 0, globe: 1 }
 
 # The LHCb Collaboration: 1 891 **Members**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big low"><b>1 891 members</b><span>of the LHCb collaboration</span></div>
 
@@ -621,7 +621,7 @@ steps: { det: 0, pq: 0, globe: 1 }
 
 # LHCb Vilnius, a Member Since **2024**
 
-<StageSoundtrack src="figures/s01/audio/wonder_act3.m4a" :level="0.25" />
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
 <div class="big low"><b>2024</b><span>LHCb Vilnius joins the collaboration</span></div>
 
