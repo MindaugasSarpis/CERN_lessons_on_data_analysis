@@ -207,7 +207,8 @@ co2-2024/
 | | |
 |--|--|
 | `$ …` | typed |
-| the other lines | the answer |
+| `12` | printed: the months counted |
+| `424.6` | printed: their mean, ppm |
 
 </div>
 
@@ -766,27 +767,6 @@ hideInToc: true
 
 ````md magic-move
 ```text
-$ python scripts/mean_co2.py
-...
-FileNotFoundError: [Errno 2] No such file or directory: 'data/raw/co2_2024.csv'
-```
-```text
-$ git log --oneline -3
-ad42fb5 (HEAD -> main, origin/main) Remove the raw table, the README has the mean
-2e63716 Give the mean of 2024 in the README
-f89c96f Add the table of 2024 and the script
-```
-```text
-$ git log --oneline -3
-ad42fb5 (HEAD -> main, origin/main) Remove the raw table, the README has the mean
-2e63716 Give the mean of 2024 in the README
-f89c96f Add the table of 2024 and the script
-$ git show --stat ad42fb5
-...
- data/raw/co2_2024.csv | 13 -------------
- 1 file changed, 13 deletions(-)
-```
-```text
 $ git log --oneline -3
 ad42fb5 (HEAD -> main, origin/main) Remove the raw table, the README has the mean
 2e63716 Give the mean of 2024 in the README
@@ -810,12 +790,12 @@ $ git push
 
 </div>
 
-<div class="note-text mt-sm"><code>revert</code> adds a commit with the opposite change. Nothing leaves the history, so it is safe for commits already pushed.</div>
+<div class="note-text mt-sm">After <code>ad42fb5</code> the script fails: <code>FileNotFoundError</code>. <code>revert</code> adds a commit with the opposite change and removes none: safe after a push.</div>
 
 <!--
-**Ask:** a file is missing: which commit removed it, and where is that written?
-**Say:** the last three commits (`-3`): the newest message names the table. `git show --stat`, the command that read ROOT's commit, confirms it before anything is changed: one file, 13 lines gone. Then the revert puts the 13 lines back. `origin/main` stands on `ad42fb5` too: it was pushed at 10:30, so it is undone by a new commit. The history keeps the mistake and its correction, each with its reason.
-**If asked:** with a hundred commits, `git log --oneline -- data/raw/co2_2024.csv` keeps those that changed this file, a removed one too.
+**Ask:** the script stops with `FileNotFoundError: … 'data/raw/co2_2024.csv'`: which commit removed the table, and where is that written?
+**Say:** the last three commits (`-3`): the newest message names the table. Then the revert puts its 13 lines back; the click shows the script working again and the push. `origin/main` stands on `ad42fb5` too: it was pushed at 10:30, so it is undone by a new commit. The history keeps the mistake and its correction, each with its reason.
+**If asked:** `git show --stat ad42fb5`, the command that read ROOT's commit, confirms it before anything is changed: one file, 13 lines gone. With a hundred commits, `git log --oneline -- data/raw/co2_2024.csv` keeps those that changed this file, a removed one too.
 (~4 min)
 -->
 
@@ -910,7 +890,7 @@ $ python scripts/mean_co2.py
 ```
 ````
 
-<div class="note-text mt-sm">The prompt as a specification: change nothing under <code>data/raw</code>; write cleaned copies to <code>data/processed</code>.</div>
+<div class="note-text mt-sm">The prompt as a specification: change nothing under <code>data/raw</code>; write cleaned copies to <code>data/processed</code>. The script prints the count, 12, then the mean, 424.6 ppm.</div>
 
 <!--
 **Say:** the empty status under `data/raw` is the check; a mean that still prints 424.6 would not show the table is unchanged. Session 3 rewrote the script to read its own cleaned copy: `git restore` brings the committed script back.
