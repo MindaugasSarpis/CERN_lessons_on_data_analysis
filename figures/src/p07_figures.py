@@ -69,7 +69,7 @@ FLAGGED = _load("p07_flagged.json")
 FG, FG2, DIM = style.FG, style.FG2, style.DIM
 PICK = style.C1          # what the slide points at; the expected count
 MARK = style.C2          # a mark on one value
-TWO = style.C3           # the bins of 2 °C
+TWO = style.C4           # the bins of 2 °C (not C3: mint is --mark, the one item read out)
 PART = style.C4          # the names of the parts of a figure
 Y1956, Y2008 = style.C5, style.C6
 
