@@ -48,7 +48,7 @@ hideInToc: true
 
 ## **14 926 requests**
 
-13 July 1995, from 09:00 to 10:00, was the busiest of 662 hours.
+13 July 1995, from 09:00 to 10:00 on the server's clock, was the busiest of 662 hours.
 
 </div>
 
@@ -73,6 +73,7 @@ hideInToc: true
 | Field | Meaning |
 |--|--|
 | host | the computer that asked |
+| two `-` | not recorded |
 | time | day/month/year:hour:minute:second, and the zone |
 | request | what was asked for |
 | status, bytes | `200`: sent; the size of the reply |
@@ -80,7 +81,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** the two `-` after the host are fields that were not recorded. Spaces separate the fields, but the request holds spaces too; the quotes keep it together for a reader, not for every program.
+**Say:** spaces separate the fields, but the request holds spaces too; the quotes keep it together for a reader, not for every program.
 **If asked:** 304 means not changed since the browser's copy, 404 no such page.
 (~2 min)
 -->
@@ -93,12 +94,12 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Part | Steps |
-|--|--|
-| The Shell | 1 the file and its path, 2 one line |
-| One Filter at a Time | 3 lines and ends, 4 the source, 5 one hour |
-| A Tally by Key | 6 every hour, 7 the clock |
-| Repeatable | 8 one command that counts again |
+| Part | Steps | |
+|--|--|--|
+| The Shell | 1, 2 | find the file, and read one line (done) |
+| One Filter at a Time | 3, 4, 5 | count the lines, check the copy, count one hour |
+| A Tally by Key | 6, 7 | count every hour, and read the clock |
+| Repeatable | 8 | make the count again with one command |
 
 </div>
 
@@ -148,7 +149,7 @@ Reads a line and runs it: zsh, bash.
 
 ## **Program**
 
-A file that runs: `head`, `wc`.
+A file the computer runs: `head`, `wc`.
 
 </div>
 
@@ -453,7 +454,7 @@ hideInToc: true
 
 # Count the Lines and **Bytes**: `wc`
 
-<div class="note-text">Line 1 is 87 bytes.</div>
+<div class="note-text">Line 1 is 86 characters and a line end, 87 bytes.</div>
 
 <div v-click="1" class="card card-primary pad-compact mt-sm">
 
@@ -485,7 +486,7 @@ $ wc -l data/raw/jul95.log
 </div>
 
 <!--
-**Say:** line 1 is 86 characters and the line end, the byte `0A`.
+**Say:** the line end is the byte `0A`.
 **Ask:** how many lines, before the second click? Before the third: how many bytes a line, more than 87 or fewer?
 **Say:** fewer lines than predicted, so a line is longer than line 1 on average: 108.5 bytes.
 **If asked:** macOS pads the number with spaces.
@@ -589,7 +590,7 @@ $ tail -c 12 data/raw/jul95.log | xxd
 
 </div>
 
-<div class="note-text mt-md"><code>0a</code> ends a line. After the last one come 8 bytes, the cut last line.</div>
+<div class="note-text mt-md">Each byte is two hexadecimal digits, and <code>0a</code> ends a line. After the last one come 8 bytes, the cut last line.</div>
 
 <!--
 **Say:** `xxd` shows each byte as two hexadecimal digits and its characters on the right. `wc -l` counts the `0a` bytes, so it misses the cut last line. Step 3 of the eight: 1 891 714 whole lines, each one request, and a cut last line, from 1 July to 28 July.
@@ -630,7 +631,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Sum, Kept in One Byte: the **Remainder**
+# The Remainder of the Sum Fits in One **Byte**
 
 <img class="fig fig-fill mt-md" src="/figures/viz_p03_remainder_387.svg">
 
@@ -696,10 +697,10 @@ $ shasum -a 256 data/raw/jul95.log
   = 256 \; \text{bits}
 " />
 
-<div class="note-text mt-md">The 64 digits come from all 205 242 368 bytes.</div>
+<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes.</div>
 
 <!--
-**Say:** one hexadecimal digit is 4 bits. The same 64 digits on every computer that holds these bytes.
+**Say:** the same 64 digits on every computer that holds these bytes.
 **If asked:** the plain sum of all the bytes mod 256 is 7.
 (~1.5 min)
 -->
@@ -853,7 +854,7 @@ hideInToc: true
 
 # A **Tally** by Key
 
-Steps 6–7 count every hour and read the clock.
+Steps 6–7 count every hour and read the clock. Then <code>awk</code> keeps lines by a field.
 
 <!--
 (~1 min)
@@ -1318,10 +1319,10 @@ $ awk '$NF == "-"' data/raw/jul95.log | wc -l
 
 </div>
 
-<div class="note-text mt-md"><code>==</code> tests whether two values are equal.</div>
+<div class="note-text mt-md"><code>==</code> tests whether two values are equal. A test with no <code>{ }</code> passes the whole line on.</div>
 
 <!--
-**Say:** `awk` runs the test on every line and passes on the lines for which it holds; a test with no `{ }` after it passes the whole line on. Two ways of counting the status 404 agree: 10 845. Text in a test stands in double quotes, a number without.
+**Say:** `awk` runs the test on every line and passes on the lines for which it holds. Two ways of counting the status 404 agree: 10 845. Text in a test stands in double quotes, a number without.
 (~1.5 min)
 -->
 
@@ -1339,7 +1340,7 @@ hideInToc: true
   = 1.04\%
 " />
 
-<div class="note-text mt-md">In the demo, 2 of the 11 requests on 12 lines have no size.</div>
+<div class="note-text mt-md">In the twelve lines of the pattern demo, 2 of 11 requests have no size.</div>
 
 <!--
 **Say:** share = part ÷ whole, written with the bar; 2 of 11: the twelve lines of the demo hold 11 requests, 2 of them with no size. On the whole file, 19 726 of 1 891 714.
@@ -1423,10 +1424,8 @@ hideInToc: true
 
 </div>
 
-<div v-click class="note-text mt-md">With <code>-</code> as 0, a request averages 20 456 bytes; a reply with a size, 20 671.</div>
-
 <!--
-**Say:** the unknown sizes are not spread evenly: leaving them out leaves out nearly every 404 and a fifth of the 302s, and only 83 of the 1.7 million pages sent. Two means from one column: the first counts a page not sent as 0 bytes, the second is the size of a reply that has one. Say which. Arithmetic over a column wants a programming language.
+**Say:** the unknown sizes are not spread evenly: leaving them out leaves out nearly every 404 and a fifth of the 302s, and only 83 of the 1.7 million pages sent. Two means from one column: with `-` as 0, a request averages 20 456 bytes; a reply with a size, 20 671. The first counts a page not sent as 0 bytes, the second is the size of a reply that has one. Say which. Arithmetic over a column wants a programming language.
 **If asked:** the sum is 38 695 973 491 bytes; the `awk` line that adds it is in For the Curious. The 132 627 replies 304 are written with size 0, not `-`; over the replies 200 with a size the mean is 22 741.
 (~1 min)
 -->
@@ -1628,6 +1627,8 @@ class: demo
 
 # Each Line of `rebuild.sh` and Its Exit **Status**
 
+<div class="note-text"><code>set -e</code> stops the script at the first program that fails.</div>
+
 <ScriptRun src="p3_script" class="fig-fill mt-sm" />
 
 <!--
@@ -1642,7 +1643,7 @@ class: demo
 hideInToc: true
 ---
 
-# The Checksum Line without `set -e`, on August's **File**
+# A Script without `set -e` on August's **File**
 
 <QuickCheck>
 <template #task>
@@ -1679,12 +1680,10 @@ class: cern
 
 </div>
 
-<div class="note-text mt-md">A job is a script run with nobody watching. A batch system runs the queued jobs on free computers.</div>
-
-<div class="note-text mt-sm">batchdocs.web.cern.ch/local/quick.html</div>
+<div class="note-text mt-md">A job is a script run with nobody watching. A batch system runs the queued jobs and fills in <code>$(ClusterId)</code>.</div>
 
 <!--
-**Say:** `$(ClusterId)` and `$(ProcId)` are the numbers of the job, filled in by the batch system, not by the shell. A batch system is a queue that runs the jobs on many computers as they become free. Jobs are sent from lxplus.cern.ch, CERN's login computers, at a shell prompt. Thousands of computers run the script with nobody at the keyboard; its exit status and its two streams are all that comes back.
+**Say:** source: batchdocs.web.cern.ch/local/quick.html. `$(ClusterId)` and `$(ProcId)` are the numbers of the job, filled in by the batch system, not by the shell. A batch system is a queue that runs the jobs on many computers as they become free. Jobs are sent from lxplus.cern.ch, CERN's login computers, at a shell prompt. Thousands of computers run the script with nobody at the keyboard; its exit status and its two streams are all that comes back.
 (~2 min)
 -->
 
@@ -1721,17 +1720,7 @@ hideInToc: true
 
 </div>
 
-<div class="card card-primary pad-compact mt-md">
-
-## 💻 **zsh · Git Bash**
-
-```text
-$ bash rebuild.sh
-data/raw/jul95.log.gz: OK
-  14926 13/Jul/1995:09
-```
-
-</div>
+<div class="note-text mt-md"><code>bash rebuild.sh</code> makes it again from the archive's file.</div>
 
 <!--
 **Say:** the most of the 662 hours in the file. A count per key and a script that makes it again; `echo $?` after it prints 0. Arithmetic over a column wants a programming language.
@@ -1750,7 +1739,7 @@ hideInToc: true
 |--|--|
 | Shell | run a command and name a file by its path |
 | Filter | read the ends, count lines and bytes, check a checksum |
-| Tally | count by a key and check that the counts add up |
+| Tally | count by a key, check that the counts add up, keep lines by a field |
 | Repeatable | write a script that stops at a failure, and read its exit status |
 
 </div>
