@@ -21,6 +21,10 @@
             outputs: { log_final, log_graph } }
     upto    with stage "alone": the id of the last commit played (default: up
             to the first revert); "2e63716" stops before the revert is taught
+    start   the number of steps already played when the slide opens (default
+            0); reset goes back to it, and the instruction names only the
+            steps left. fork 1: the three commits of 11 December drawn, the
+            pull request next; alone 2: aad8806, f89c96f, 2e63716 drawn
     syncId  a suffix for a second copy on one slide
 
   The three histories
@@ -82,12 +86,13 @@ const props = defineProps({
   scene: { type: String, default: '' },
   src: { type: String, required: true },
   upto: { type: String, default: '' },
+  start: { type: Number, default: 0 },
   syncId: { type: String, default: '' },
 })
 
 const kind = props.stage === 'together' ? (props.scene === 'fork' ? 'fork' : 'shared') : 'alone'
 const data = useData(() => props.src)
-const state = useDemoSync(`CommitGraph${props.syncId}`, { k: 0 })
+const state = useDemoSync(`CommitGraph${props.syncId}`, { k: props.start })
 const LABEL = { commit: 'commit', revert: 'revert', merge: 'merge', pr: 'pull request', squash: 'squash merge' }
 
 // ---- the recorded history: the commits drawn, and after which step each appears ----
@@ -127,11 +132,16 @@ const buttons = computed(() => {
 function press(id) { if (steps.value[k.value]?.id === id) state.k = k.value + 1 }
 const TIMES = ['', 'once', 'twice', 'three times', 'four times']
 const instruction = computed(() => {
+  const left = (story.value?.verbs ?? []).slice(props.start)
+  if (kind === 'fork' && props.start > 0) {          // the steps left, in order
+    const names = left.map((v) => LABEL[v])
+    return `Press ${names.slice(0, -1).join(', ')}${names.length > 1 ? ', then ' : ''}${names[names.length - 1]}.`
+  }
   if (kind !== 'alone') return {
     fork: 'Press the lit step. Count the lines into each new dot.',
     shared: 'Press commit twice, then merge. Count the parents.',
   }[kind]
-  const verbs = story.value?.verbs ?? []
+  const verbs = left
   const n = verbs.filter((v) => v === 'commit').length
   return `Press commit ${TIMES[n] ?? `${n} times`}${verbs.includes('revert') ? ', then revert' : ''}.`
 })
