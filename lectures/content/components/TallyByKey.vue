@@ -26,7 +26,8 @@
   were first seen (key, country, count, a bar), the pinned key last; after
   "all rows" the largest keys, the number of keys left out, the pinned key,
   and on the left one line, "all N rows read", in place of the rows read
-  one by one.
+  one by one. The readout's largest key and its share are those of the
+  whole file: "–" (largest key: "after all rows") until "all rows".
   Bins mode: left the rows (an empty value is an empty cell), right an axis
   with one box per value on its bin and the count over each stack. A bin is
   floor(value ÷ width) × width, on whole tenths. The key (or the value) of the
@@ -152,8 +153,8 @@ const readout = computed(() => {
   return [
     { label: 'rows read', value: fmt(rowsRead.value), note: `of ${fmt(fileRows.value)}` },
     { label: 'keys so far', value: fmt(keysSoFar.value), tone: 'accent' },
-    { label: 'largest key', value: big ? big.key : '\u00a0' },
-    { label: 'its share', value: big ? fmt((100 * big.count) / fileRows.value, { digits: 0, unit: '%' }) : '\u00a0' },
+    big ? { label: 'largest key', value: big.key } : { label: 'largest key', value: '–', note: 'after all rows' },
+    { label: 'its share', value: big ? fmt((100 * big.count) / fileRows.value, { digits: 0, unit: '%' }) : '–' },
   ]
 })
 
