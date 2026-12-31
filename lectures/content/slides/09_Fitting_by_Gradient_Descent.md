@@ -455,29 +455,6 @@ Each call, until the steps are tiny.
 hideInToc: true
 ---
 
-# One Step Downhill, in **Numbers**
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| μ | slope of S | 0.1 × slope | new μ |
-|--|--|--|--|
-| 5 | −24.76 | −2.476 | μ ← 5 + 2.476 = 7.476 |
-| 7.476 | −4.95 | −0.495 | 7.971 |
-| 7.971 | −0.99 | −0.099 | 8.070 |
-
-</div>
-
-<div class="note-text mt-md">←, “becomes”: the new value replaces the old. Negative slope: μ moves up. The steps shorten as the slope flattens.</div>
-
-<!--
-**Say:** the slope at 5 is −2 × (32.38 − 4 × 5) = −24.76. Step against the slope, by a tenth of it. Three steps reach 8.070; the mean is 8.095.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
 # The Update **Rule**
 
 <FormulaSteps steps="
@@ -487,10 +464,10 @@ hideInToc: true
   5 − 0.1 \times (−24.76) = 7.476
 " />
 
-<div class="note-text mt-md">η, “eta”: the step size, chosen by hand. The gradient is the slope of S; stepping against it until it is 0: gradient descent.</div>
+<div class="note-text mt-md">←: “becomes”. η, “eta”: the step size, chosen by hand. The gradient is the slope of S; stepping against it: gradient descent.</div>
 
 <!--
-**Say:** the rope in one line: the slope says which way, η says how far.
+**Say:** the rope in one line: the slope says which way, η says how far. The slope at 5 is −2 × (32.38 − 4 × 5) = −24.76; the step is against it, by a tenth of it: μ moves up to 7.476. The new value replaces the old.
 **If asked:** machine learning calls η the learning rate and S the loss.
 (~2 min)
 -->
@@ -625,53 +602,20 @@ class: fill
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # The Misses of Two Trial **Lines**
 
-<div class="note-text">d<sub>i</sub> = y<sub>i</sub> − f(x<sub>i</sub>): data minus model, also called the residual. Line A: S = 5.11. Line B: S = 6.28.</div>
+<div class="note-text">d<sub>i</sub> = y<sub>i</sub> − f(x<sub>i</sub>): data minus model, also called the residual. S = Σ d<sub>i</sub>²: line A 5.11, line B 6.28.</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p10_trial_lines.svg">
-
-<!--
-**Say:** line A is flat at 8 (a = 0, b = 8); line B rises 0.2 °C a year from 7.5. B misses 2021 by −1.65 °C, and that one square is 2.73 of its 6.28.
-(~2 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# S Nudged Along a, with b Held at **8**
-
-<div class="grid-side gap-md mt-sm">
-
-<img class="fig fig-fill" src="/figures/viz_p10_cut_along_a.svg">
-
-<div>
-
-<div class="card card-primary pad-compact table-compact">
-
-| h | S(0 + h, 8) | change of S ÷ h |
-|--|--|--|
-| 0.1 | 5.934 | +8.20 |
-| 0.01 | 4.939 | −17.45 |
-| 0.001 | 5.0933 | −20.01 |
-
-</div>
-
-<div class="note-text mt-sm">At a = 0, b = 8: S = 5.113. Only a moves. The rate approaches −20.30: how fast S changes as a moves.</div>
-
-</div>
-
-</div>
+<FitLine src="p10_yearly_means" measure="S" :a="0" :b="8" :presets="[{ label: 'line A', a: 0, b: 8 }, { label: 'line B', a: 0.2, b: 7.5 }]" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the nudge of slide "The Slope of S from a Nudge", now on a, with b held. Again the largest nudge has the wrong sign: 0.1 lies past the lowest point of this cut, at a = 0.036.
-**If asked:** the rate differs from −20.30 by 285 h.
-(~2.5 min)
+**Ask:** line A is flat at 8 (a = 0, b = 8), line B rises 0.2 °C a year from 7.5: which has the smaller S?
+**Do:** "line B": S = 6.28; click 2021: it misses by −1.65 °C, and that one square is 2.73 of the 6.28. "line A": 5.11. Then a nudge with b held at 8: the a slider one step to 0.001: S 5.1133 → 5.0933, a change of −20.0 per unit of a. Drag a on: the lowest S of this cut is at a = 0.036, S = 4.75.
+**If asked:** the change ÷ h comes closer to −20.30 as the nudge shrinks; it differs from it by 285 h.
+(~3.5 min)
 -->
 
 ---
@@ -738,25 +682,8 @@ hideInToc: true
 <div class="note-text mt-md">∂, “partial”: how fast S changes as one parameter moves, the other held. The two together: the gradient of S.</div>
 
 <!--
-**Say:** the misses are those of the flat line at 8. 2024 alone gives 11.907 of the 10.149; the other nine together give −1.758. The nudges were closing in on −20.30.
+**Say:** the misses are those of the flat line at 8. 2024 alone gives 11.907 of the 10.149; the other nine together give −1.758. The nudge on the demo gave −20.0.
 **If asked:** b nudged by 0.001 gives −0.642 = −0.652 + 10 × 0.001.
-(~2.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Map of S over a and **b**
-
-<div class="note-text">Each contour joins the (a, b) whose lines have the same S. Where contours lie close, S changes fast.</div>
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_p10_map_of_s.svg">
-
-<!--
-**Ask:** from the start, (0, 8) with S = 5.11, which way is downhill?
-**Say:** the arrow has 20.30 along a and 0.65 along b. The lowest point is at (0.105, 7.56), S = 4.19.
 (~2.5 min)
 -->
 
@@ -779,9 +706,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">η = 0.003. a in °C per year. S: 5.11 → 4.94.</div>
+<div class="note-text mt-md">Contours join the (a, b) of equal S; close contours: S changes fast. η = 0.003, a in °C per year. S: 5.11 → 4.94.</div>
 
 <!--
+**Ask:** before the first click: from (0, 8), with S = 5.11, which way is downhill? The arrow has 20.30 along a and 0.65 along b; the lowest point is at (0.105, 7.56), S = 4.19.
 **Say:** the update rule, once for each parameter, each with its own partial derivative. The step goes mostly along a, because S changes much faster that way.
 (~2 min)
 -->
@@ -791,34 +719,18 @@ hideInToc: true
 class: demo
 ---
 
-# The Descent Path on the Surface of **S**
+# The Descent on the Surface of S and on the **Data**
 
-<div class="note-text">S as height over the map: 5.11 at the start, 4.19 at the bottom. Steps settle for η below 0.0034.</div>
+<div class="note-text">Each point of the path is one line. S: 5.11 at the start, 4.19 at the bottom. Settles for η below 0.0034.</div>
 
-<DescentValley src="p10_yearly_means" :eta="0.003" :steps="0" unit="per-year" class="fig-fill mt-sm" />
+<DescentValley src="p10_yearly_means" :eta="0.003" :steps="0" unit="per-year" arrow line :contours="[4.3, 4.6, 5.11, 6, 8, 12]" class="fig-fill mt-sm" />
 
 <!--
-**Do:** steps 0, 1, 2, 3: a goes 0.061, 0.017, 0.052 °C per year, back and forth across the valley. Play: the zigzag, then the creep to (0.105, 7.56). η = 0.0035: wider each step; 0.004: flies off by step 10. The start on the valley floor (−0.05, 8.55): no zigzag.
+**Do:** steps 0: the arrow at (0, 8) lies along a; "above": the contour map, the start on the contour 5.11. Steps 1, 2, 3: a goes 0.061, 0.017, 0.052 °C per year, back and forth across the valley, and the line tilts up, back, up. Play: the zigzag, then the creep to (0.105, 7.56); the line settles on the dashed one, a within 0.0005 of the end after 291 steps. η = 0.0035: wider each step; 0.004: flies off at step 6. The start on the valley floor (−0.05, 8.55): no zigzag.
 **Say:** the steep direction sets how large η may be, the flat one how many steps it takes.
-(~3 min)
+**If asked:** from above the arrow is not at a right angle to the contour, because a and b have different scales on the axes.
+(~3.5 min)
 -->
-
----
-hideInToc: true
-class: demo
----
-
-# The Descent Drawn as the Fitted **Line**
-
-<div class="note-text">Each point of the path is one line. 291 steps until a is within 0.0005 °C per year of the end.</div>
-
-<LineDescent src="p10_yearly_means" :steps="0" :bars="false" s-axis="linear" class="fig-fill mt-sm" />
-
-<!--
-**Do:** steps 0, 1, 2, 3: the line tilts up, back, up. Play: it settles on the dashed line. η = 0.004, ten steps: it swings wider.
-(~3 min)
--->
-
 ---
 hideInToc: true
 class: fill
@@ -1072,7 +984,7 @@ hideInToc: true
   = \frac{S}{\sigma_i^2} = \frac{5.103}{0.567}
 " />
 
-<div class="note-text mt-md">The same valley as S, counted in error bars. 9.00 = N − 1, because σ<sub>i</sub> came from these ten values.</div>
+<div class="note-text mt-md">S divided by one number: the same minimum as S. 9.00 = N − 1, because σ<sub>i</sub> came from these ten values.</div>
 
 <!--
 **Say:** χ², read "chi squared": the squared pulls added. One error bar away adds 1, two add 4.
@@ -1097,8 +1009,6 @@ hideInToc: true
 0.753 ÷ √10 = 0.238 °C: the standard error of the mean.
 
 </div>
-
-<div class="note-text mt-sm">One standard error away from the mean, χ² is higher by exactly 1.</div>
 
 <!--
 **Say:** S rises from its lowest value by N times the distance squared, here N = 10. Divide by the squared error bar: the 10 goes under the square as √10, and what stands there is the standard error. So the distance is counted in standard errors, and its square is the rise.
@@ -1279,26 +1189,9 @@ class: demo
 <!--
 **Ask:** before the drag: will the ± grow or shrink with more years?
 **Do:** "2015", drag back to 2010 (+1.30 ± 0.37), "1961" (z = 6.9), then "1881": the ± is the smallest, and the last twelve pulls lie on one side.
-**Say:** the start year is a choice of the analyst and belongs beside the number. A small ± does not say that a line describes the years: the pulls under it say that.
+**Say:** the start year is a choice of the analyst and belongs beside the number. A small ± does not say that a line describes the years: the pulls under it say that. From 1881: 24 of the 30 years 1961–1990 below, all of the last ten above, on average by 1.17 °C.
+**If asked:** a run of 12 on one side somewhere in 134 fair coin tosses: 3% of cases; ten years named before looking: 2 × 0.5¹⁰ = 0.2%.
 (~3 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# The Misses of the 1881–2024 **Line**, in Order
-
-<div class="note-text">Green points, 2013–2024: twelve of twelve above. A run of 12 somewhere in 134 fair coin tosses: 3% of cases.</div>
-
-<img class="fig fig-fill mt-sm" src="/figures/viz_p10_misses_134.svg">
-
-<!--
-**Ask:** if a straight line described these years, how would its misses look in order?
-**Say:** scattered about zero all along. Here they are above, below, then above again: 24 of the 30 years 1961–1990 lie below, all of the last ten above, on average by 1.17 °C. One line does not describe these 134 years, however small its ±.
-**If asked:** ten years named before looking fall all on one side in 2 × 0.5¹⁰ = 0.2% of cases; these were picked after looking, so the whole record counts: 3%.
-(~2 min)
 -->
 
 ---
@@ -1318,7 +1211,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The fall is (number ÷ its ±)²: 1.32² = 1.74. Above 3.84 = 1.96² the term stays; so does 1 unneeded term in 20.</div>
+<div class="note-text mt-sm">The fall is (number ÷ its ±)²: 1.32² = 1.74. Above 3.84 = 1.96² the term stays; 1 unneeded term in 20 passes too.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p10_line_and_bend.svg">
 
@@ -1736,7 +1629,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The summary table's outer periods are tropical; Kepler's law is about sidereal ones. 3.0 standard errors below 1.5: a known answer found a fault in the data.</div>
+<div class="note-text mt-md">The summary table's outer periods are tropical; Kepler's law is about sidereal ones. Its slope lies 3.0 standard errors below 1.5.</div>
 
 ---
 layout: section

@@ -13,6 +13,13 @@
     slopeFirst accepted for the 2026 decks' sake: this edition always writes
                a·x + b with a the slope
     syncId     a suffix for a second copy on one slide
+    measure    "chi2" (default): χ² = Σ z_i², error bars, a click gives the pull;
+               "S": S = Σ d_i², the sum of squared misses in °C² (4 decimals,
+               so a nudge of a by 0.001 can be read off), no σ_i, no error bars,
+               a click gives the miss d_i and its square
+    bars       error bars drawn (unset: yes with "chi2", no with "S")
+    presets    buttons that set the line: [{ label, a, b }], e.g.
+               [{ label: 'line A', a: 0, b: 8 }, { label: 'line B', a: 0.2, b: 7.5 }]
 
   Drag the line (it moves up and down) or one of its two ends (the other end
   stays), or use the sliders: a in steps of 0.001 °C per year, b in steps of
@@ -25,6 +32,11 @@
     (0.72362, and with the prop 0.7236); the opening flat line at b = 8.03
     (the mean 8.0326 to the slider's step): χ² = 9.75 (9.745; 9.74 at the
     exact mean); 2024 on the best line: (9.32 − 8.51) ÷ 0.724 = +1.13
+  measure "S" (the same file): line A (0, 8) S = 5.1133; line B (0.2, 7.5)
+    S = 6.2797, its 2021 miss 7.048 − 8.700 = −1.652, squared 2.73; b held at 8:
+    a = 0.001 S = 5.0933 (change ÷ 0.001 = −20.0, the partial derivative −20.30),
+    the lowest S of that cut at a = 0.036 (Σ d_i x_i ÷ Σ x_i² = 10.149 ÷ 285),
+    S = 4.7519; best fit (0.105, 7.56) S = 4.1890
 -->
 <script setup>
 import { computed } from 'vue'
@@ -50,7 +62,12 @@ const props = defineProps({
   year: { type: Number, default: null },
   slopeFirst: { type: Boolean, default: true },
   syncId: { type: String, default: '' },
+  measure: { type: String, default: 'chi2', validator: (v) => ['chi2', 'S'].includes(v) },
+  bars: { type: Boolean, default: null },
+  presets: { type: Array, default: () => [] },
 })
+const isS = computed(() => props.measure === 'S')
+const showBars = computed(() => props.bars ?? !isS.value)
 
 const A_STEP = 0.001
 const B_STEP = 0.01
@@ -59,12 +76,13 @@ const data = useData(() => props.src)
 const sel = computed(() => yearsFrom(data.value, props.from, props.x0))
 const ready = computed(() => !!sel.value)
 const fit = computed(() => (sel.value ? lineFit(sel.value.x, sel.value.y) : null))
-const sigma = computed(() => props.sigmaI ?? fit.value?.sigmaI ?? 1)
+const sigma = computed(() => (isS.value ? 1 : props.sigmaI ?? fit.value?.sigmaI ?? 1))
 const r3 = (v) => Math.round(v / A_STEP) * A_STEP
 const r2 = (v) => Math.round(v / B_STEP) * B_STEP
 const clean = (v) => Number(v.toPrecision(12))
-const yLo = computed(() => Math.floor(Math.min(...sel.value.y) - sigma.value - 0.2))
-const yHi = computed(() => Math.ceil(Math.max(...sel.value.y) + sigma.value + 0.2))
+const pad = computed(() => (showBars.value ? sigma.value : 0.4))
+const yLo = computed(() => Math.floor(Math.min(...sel.value.y) - pad.value - 0.2))
+const yHi = computed(() => Math.ceil(Math.max(...sel.value.y) + pad.value + 0.2))
 
 const state = useDemoSync(`FitLine${props.syncId}`, { a: props.a, b: props.b, pick: props.year })
 const a = computed({
@@ -78,6 +96,7 @@ const b = computed({
 const f = (x) => a.value * x + b.value
 const pulls = computed(() => sel.value.x.map((x, i) => (sel.value.y[i] - f(x)) / sigma.value))
 const chi2 = computed(() => pulls.value.reduce((s, z) => s + z * z, 0))
+const sumS = computed(() => sel.value.x.reduce((s, x, i) => s + (sel.value.y[i] - f(x)) ** 2, 0))
 const pickI = computed(() => (state.pick == null ? -1 : sel.value.years.indexOf(state.pick)))
 
 const box = usePlotBox()
@@ -128,15 +147,35 @@ function onDrag(p) {
   b.value = (grab.end === 0 ? yR - a.value * xR : yL - a.value * xL)
 }
 function bestFit() { a.value = fit.value.a; b.value = fit.value.b }
+function setPreset(id) { const p = props.presets[id]; if (p) { a.value = p.a; b.value = p.b } }
+const presetOn = computed(() => props.presets.findIndex((p) => Math.abs(a.value - p.a) < 1e-9 && Math.abs(b.value - p.b) < 1e-9))
+const buttons = computed(() => [
+  ...props.presets.map((p, i) => ({ id: i, label: p.label })),
+  { id: 'best', label: 'best fit' },
+])
+function press(id) { if (id === 'best') bestFit(); else setPreset(id) }
 const atBest = computed(() => fit.value && Math.abs(a.value - r3(fit.value.a)) < 1e-9 && Math.abs(b.value - r2(fit.value.b)) < 1e-9)
 
 const readout = computed(() => {
   if (!fit.value) return []
   const out = [
     { wide: `*f*(*x*) = ${fmt(a.value, { digits: 3 })} · *x* + ${fmt(b.value, { digits: 2 })},  *x* = year − ${props.x0}` },
-    { label: '*χ*² = Σ *z*_i²', value: fmt(chi2.value, { digits: 2 }), tone: 'accent' },
   ]
   const i = pickI.value
+  if (isS.value) {
+    out.push({ label: '*S* = Σ *d*_i²', value: fmt(sumS.value, { digits: 4, unit: '°C²' }), tone: 'accent' })
+    if (i >= 0) {
+      const y = sel.value.y[i]
+      const fx = f(sel.value.x[i])
+      const d = y - fx
+      out.push(
+        { wide: `${sel.value.years[i]}: *d* = ${fmt(y, { digits: 3 })} − ${fmt(fx, { digits: 3 })} = ${fmt(d, { digits: 3, sign: true })}` },
+        { label: '*d*²', value: fmt(d * d, { digits: 2 }) },
+      )
+    } else out.push({ wide: 'click a point: its miss *d*_i', tone: 'dim' })
+    return out
+  }
+  out.push({ label: '*χ*² = Σ *z*_i²', value: fmt(chi2.value, { digits: 2 }), tone: 'accent' })
   if (i >= 0) {
     const y = sel.value.y[i]
     const fx = f(sel.value.x[i])
@@ -152,13 +191,13 @@ const readout = computed(() => {
 </script>
 
 <template>
-  <DemoFrame class="ftl" :ready="ready" side="18.5rem" instruction="Drag the line or one end. Click a point for its pull.">
+  <DemoFrame class="ftl" :ready="ready" side="18.5rem" :instruction="isS ? 'Drag the line or one end. Click a point for its miss.' : 'Drag the line or one end. Click a point for its pull.'">
     <template #plot>
-      <DemoPlot v-slot="{ id }" :box="box" interactive :label="`the ten yearly means and the line ${fmt(a, { digits: 3 })} x + ${fmt(b, { digits: 2 })}: chi-square ${fmt(chi2, { digits: 2 })}`" @press="onPress" @drag="onDrag" @release="grab = null">
+      <DemoPlot v-slot="{ id }" :box="box" interactive :label="`the ten yearly means and the line ${fmt(a, { digits: 3 })} x + ${fmt(b, { digits: 2 })}: ${isS ? `S ${fmt(sumS, { digits: 4 })}` : `chi-square ${fmt(chi2, { digits: 2 })}`}`" @press="onPress" @drag="onDrag" @release="grab = null">
         <g v-if="ax.ready" :clip-path="`url(#${id})`">
           <path v-for="p in pts" :key="'m' + p.i" class="ftl-miss" :d="`M${p.x} ${p.y}V${p.fy}`" />
           <line class="dm-line dm-grab" :x1="line.x1" :y1="line.y1" :x2="line.x2" :y2="line.y2" />
-          <path v-for="p in pts" :key="'e' + p.i" class="dm-bar" :d="`M${p.x} ${p.lo}V${p.hi}M${p.x - 3.75} ${p.lo}h7.5M${p.x - 3.75} ${p.hi}h7.5`" />
+          <path v-for="p in (showBars ? pts : [])" :key="'e' + p.i" class="dm-bar" :d="`M${p.x} ${p.lo}V${p.hi}M${p.x - 3.75} ${p.lo}h7.5M${p.x - 3.75} ${p.hi}h7.5`" />
           <circle v-if="pickI >= 0" class="ftl-ring" :cx="pts[pickI].x" :cy="pts[pickI].y" r="9" />
           <circle v-for="p in pts" :key="'p' + p.i" class="dm-point" :cx="p.x" :cy="p.y" r="4.5" />
           <circle v-for="(e, i) in ends" :key="'h' + i" class="dm-dot dm-grab" :cx="e.x" :cy="e.y" r="6" />
@@ -169,7 +208,7 @@ const readout = computed(() => {
     <template #controls>
       <DemoSlider v-model="a" label="slope *a*" :min="A_RANGE[0]" :max="A_RANGE[1]" :step="A_STEP" :format="{ digits: 3, sign: true }" unit="°C per year" />
       <DemoSlider v-model="b" label="constant term *b*" :min="yLo" :max="yHi" :step="B_STEP" :format="{ digits: 2 }" unit="°C" />
-      <DemoButtons :buttons="[{ id: 'best', label: 'best fit' }]" :active="atBest ? 'best' : null" reset @press="bestFit" @reset="state.$reset()" />
+      <DemoButtons :buttons="buttons" :active="atBest ? 'best' : presetOn >= 0 ? presetOn : null" reset @press="press" @reset="state.$reset()" />
     </template>
     <template #readout>
       <DemoReadout :rows="readout" />

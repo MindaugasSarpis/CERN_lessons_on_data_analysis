@@ -21,9 +21,10 @@
     best      true: the best line drawn dashed
     syncId    a suffix for a second copy on one slide
 
-  Left: the line of the step shown (thick), the lines of steps 0 to 9 and of
-  20, 50, 100, 200, 500, 1000, 2000 before it (thin), the best line dashed;
-  with one year per step the point of that year is ringed. Right: the whole
+  Left (DescentLinePlot.vue, the panel DescentValley shares): the line of the
+  step shown (thick), the lines of steps 0 to 9 and of 20, 50, 100, 200, 500,
+  1000, 2000 before it (thin), the best line dashed; with one year per step
+  the point of that year is ringed. Right: the whole
   curve of S thin, the part walked thick, a dot at the step shown, S_min
   dashed. Controls: η (the track turns --warn beyond the largest step size
   that settles, with all ten years), the steps 0, 1, 2, 3, 10, 100, 500
@@ -48,6 +49,7 @@ import DemoAxes from '../demo/DemoAxes.vue'
 import DemoSlider from '../demo/DemoSlider.vue'
 import DemoButtons from '../demo/DemoButtons.vue'
 import DemoReadout from '../demo/DemoReadout.vue'
+import DescentLinePlot from './DescentLinePlot.vue'
 import { useData } from '../demo/useData.js'
 import { useDemoSync } from '../demo/useDemoSync.js'
 import { usePlay } from '../demo/usePlay.js'
@@ -76,7 +78,6 @@ const MODES = {
   all: { label: 'all ten years', max: 500, eta: 0.003, steps: [0, 1, 2, 3, 10, 100, 500] },
   one: { label: 'one year', max: 5000, eta: 0.001, steps: [0, 1, 2, 3, 10, 100, 500, 5000] },
 }
-const TRAIL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 20, 50, 100, 200, 500, 1000, 2000]
 const data = useData(() => props.src)
 const sel = computed(() => yearsFrom(data.value, props.from, props.x0))
 const ready = computed(() => !!sel.value)
@@ -102,36 +103,11 @@ const cur = computed(() => rows.value[Math.min(state.n, rows.value.length - 1)] 
 const offAt = computed(() => rows.value.findIndex((r) => !(r[2] - fit.value.S <= 100)))
 const flown = computed(() => offAt.value >= 0 && offAt.value <= state.n)
 
-// ---- left: the points and the lines ------------------------------------------------------------
-const boxL = usePlotBox()
-const boxR = usePlotBox()
-const yRange = computed(() => {
-  const pad = props.bars ? sigma.value : 0
-  const lo = Math.min(...sel.value.y) - pad
-  const hi = Math.max(...sel.value.y) + pad
-  return [Math.floor(lo - 0.3), Math.ceil(hi + 0.3)]
-})
-const axL = useAxis(() => {
-  const x = sel.value.x
-  return {
-    x: { min: x[0] - 0.6, max: x[x.length - 1] + 0.6, ticks: x.filter((v) => (v + props.x0) % 2 === 0), minor: 2, step: 2, format: (v) => String(v + props.x0), label: 'year' },
-    y: { min: yRange.value[0], max: yRange.value[1], step: 1, minor: 2, label: 'yearly mean (°C)' },
-  }
-}, boxL)
-function lineOf(a, b) {
-  const A = axL.value
-  const x1 = sel.value.x[0] - 0.6
-  const x2 = sel.value.x[sel.value.x.length - 1] + 0.6
-  const lim = (v) => Math.max(-1e4, Math.min(1e4, v))
-  return { x1: A.x(x1), y1: lim(A.y(a * x1 + b)), x2: A.x(x2), y2: lim(A.y(a * x2 + b)) }
-}
-const pts = computed(() => sel.value.x.map((x, i) => ({ x: axL.value.x(x), y: axL.value.y(sel.value.y[i]), lo: axL.value.y(sel.value.y[i] - sigma.value), hi: axL.value.y(sel.value.y[i] + sigma.value) })))
-const trail = computed(() => TRAIL.filter((i) => i < state.n && i < rows.value.length).map((i) => ({ i, ...lineOf(rows.value[i][0], rows.value[i][1]) })))
-const lineNow = computed(() => lineOf(cur.value[0], cur.value[1]))
-const lineBest = computed(() => lineOf(fit.value.a, fit.value.b))
-const ringed = computed(() => (state.mode === 'one' && state.n > 0 ? pts.value[(state.n - 1) % pts.value.length] : null))
+// ---- left: the points and the lines (DescentLinePlot) -------------------------------------------
+const ringed = computed(() => (state.mode === 'one' && state.n > 0 ? (state.n - 1) % sel.value.x.length : -1))
 
 // ---- right: S against the step -------------------------------------------------------------------
+const boxR = usePlotBox()
 const isLog = computed(() => props.sAxis === 'log')
 const axR = useAxis(() => ({
   x: { min: 0, max: M.value.max, step: M.value.max / 5, minor: 2, label: 'step' },
@@ -202,19 +178,19 @@ const readout = computed(() => {
 <template>
   <DemoFrame class="lds" :ready="ready" cols="1.15fr 1fr" side="15.5rem" instruction="Press 1, 2, 3, then play. Then try η = 0.004.">
     <template #plot>
-      <DemoPlot v-slot="{ id }" :box="boxL" :label="`the ten yearly means and the line of step ${state.n} of gradient descent`">
-        <g v-if="axL.ready" :clip-path="`url(#${id})`">
-          <line v-for="t in trail" :key="t.i" class="dm-line-thin" :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" />
-          <line v-if="best" class="lds-best" :x1="lineBest.x1" :y1="lineBest.y1" :x2="lineBest.x2" :y2="lineBest.y2" />
-          <line class="dm-line" :class="{ 'dm-warn': flown }" :x1="lineNow.x1" :y1="lineNow.y1" :x2="lineNow.x2" :y2="lineNow.y2" />
-          <template v-if="bars">
-            <path v-for="(p, i) in pts" :key="'e' + i" class="dm-bar" :d="`M${p.x} ${p.lo}V${p.hi}M${p.x - 3.75} ${p.lo}h7.5M${p.x - 3.75} ${p.hi}h7.5`" />
-          </template>
-          <circle v-if="ringed" class="lds-ring" :cx="ringed.x" :cy="ringed.y" r="9" />
-          <circle v-for="(p, i) in pts" :key="'p' + i" class="dm-point" :cx="p.x" :cy="p.y" r="4.5" />
-        </g>
-        <DemoAxes :axis="axL" :clip="id" />
-      </DemoPlot>
+      <DescentLinePlot
+        :sel="sel"
+        :x0="x0"
+        :rows="rows"
+        :n="state.n"
+        :fit="fit"
+        :best="best"
+        :bars="bars"
+        :sigma="sigma"
+        :warn="flown"
+        :ring="ringed"
+        :label="`the ten yearly means and the line of step ${state.n} of gradient descent`"
+      />
       <DemoPlot v-slot="{ id }" :box="boxR" :label="`S against the step number, ${state.n} steps shown`">
         <g v-if="axR.ready" :clip-path="`url(#${id})`">
           <line v-if="sMinY != null" class="lds-best" :x1="axR.box.l" :x2="axR.box.r" :y1="sMinY" :y2="sMinY" />
@@ -248,6 +224,5 @@ const readout = computed(() => {
 
 <style scoped>
 .lds-best { stroke: var(--demo-c2); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
-.lds-ring { fill: none; stroke: var(--demo-c1); stroke-width: 1.8; }
 .lds-min { fill: var(--demo-c2); font-size: var(--fig-tick-label); }
 </style>
