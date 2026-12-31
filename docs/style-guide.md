@@ -20,6 +20,10 @@ should be centralized and even across the entire slide deck").
 | Colours and fonts of slides and the landing | `lectures/content/theme/styles/tokens.css`, `fonts.css` | the theme; never a deck |
 | Heading scale and layouts | `theme/styles/layouts.css` | the theme |
 | Cards, grids, spacing, tables | `theme/styles/custom-slides.css` | the theme |
+| The 2027 look: colours, type, tables, cards, grids, corner tags, quiz | `theme/styles/course-2027.css`; `theme/layouts/section.vue`, `cover.vue`, `quote.vue` | the theme, on a deck marked `"style": 2027` |
+| Text size of each 2027 slide; numbers, short cells and inline code kept on one line | `theme/fit.ts` (rules in `theme/README.md`) | the theme; never a deck |
+| Lecture Sans and Lecture Mono | `theme/styles/fonts/`, `fonts-2027-faces.css`, `fonts-2027-signs.css` | the theme; checked by `scripts/check-fonts.mjs` |
+| Sliders, buttons and readouts of demos | `lectures/content/components/demo/demo.css` | the demo components |
 | Static figures (Matplotlib) | `figures/src/style.py` | `figures/src/build.py` |
 | Interactive demos (2D) | `lectures/content/components/figure-look/figure-look.css` | the demo components |
 | 3D scenes | the toolkit's `explain3d` palette | `slidev-addon-explain3d` |
@@ -67,7 +71,7 @@ section 6.1; the components are those of the kit contract,
 | 2 | Quote | `layout: quote`, one sentence with its author |
 | 3 | The data set | title "The Data: \<name\>", then `<DataCard id="…" deck="pNN" />`: what, who made it, address and licence, columns and size, how the file marks what it does not know, and one row of the file verbatim. Facts from `lectures/content/datasets.json`, so a file shared by decks reads the same in each. Among the first four slides; a deck that opens with a part of its own before its data (a section slide third: Lecture 1's "CERN and Its Data", 31 Dec 2026) puts it on the first slide after that part, before the next section; 2–3 min |
 | 4 | Opening statement | by slide 4: one real number of the file, as a statement; its question in the note as `**Ask:**` |
-| 5 | Parts | two to four, each opened by `layout: section`, `# Section **KeyWord**`, at most one statement line; no "Part N ·", no question; each part stands alone |
+| 5 | Parts | two to four, each opened by `layout: section`, `# Section **KeyWord**`, at most one statement line; no "Part N ·", no question; each part stands alone; the keyword is the part's name on the lecture's axis: one or two words |
 | 6 | Quick check | `<QuickCheck>`: the task, the answer on a click, under a title naming its topic; 4–6 a deck, 1 min each |
 | 7 | Demo | `class: demo`; a title naming what is shown; at most one `note-text` caption; the component with `fig-fill`; the note gives `**Do:**` (the presses and the numbers they give), `**Say:**`, `(~N min)`. At least 3 a deck; no upper limit as long as the lecture fits its time (owner, 22 Dec 2026): `timing-report.mjs --check` fails a 2027 deck over its band |
 | 8 | With the room | `class: room`: a three-step diagram with the expected number; the props in the lecture page's "For the lecturer" block; at least 1 a deck, 5 min |
@@ -148,10 +152,17 @@ through four things (design, section 3.1):
   ("Misleading:", "Honest:", "Before:", "After:").
 - **Layouts**: `cover`, `section`, `quote` (slide 2) and the default. No
   `fact`, `center`, `statement` or `intro` for content (one type scale).
-- **Grids**: `grid-2`, `grid-3`, `grid-side` with `gap-md mt-md`; no inline
-  `style=` for sizes or columns.
+- **Grids**: `grid-2`, `grid-3`, `grid-side`, `grid-main` with `gap-md mt-md`;
+  no inline `style=` for sizes or columns. Code or a formula goes in the
+  wide column (`grid-main`). A figure beside text: frontmatter `class: fill`
+  and `fig-fill` on the grid; `fig-fill` only on the block that holds the
+  figure.
 - **One type scale**: sizes follow the markdown level; no one-off
-  `font-size`.
+  `font-size`. In a 2027 deck the theme sets each slide's text between 0.85
+  and 1.6 of 18 px (a quick check up to 1.8, a machine check up to 1.5);
+  code is 0.8 of the slide's text and never under 13 px. A slide that reads
+  small is changed in its layout or content (fewer rows, a shorter cell),
+  never by a size.
 
 ### 3.1 Vocabulary
 
@@ -223,6 +234,11 @@ the same words.
 - ± with a space on each side (7.16 ± 0.22 °C).
 - Ranges with an en dash (2016–2025); dates as "8 December 2026".
 - Quantities in italics only in formulas (KaTeX); units upright.
+- **Short pieces are not broken over two lines** in a 2027 deck: a column
+  heading or a cell with a number up to 16 characters, inline code up to 32
+  characters (a longer one breaks between its words only), a sum up to 24
+  characters. The class `nobr` is for anything else that must stay on one
+  line.
 
 ## 6. Code on a slide
 
@@ -257,7 +273,7 @@ showcase, a problem in pairs, show and discuss) is in
 
 | Check | Command | Since |
 |--|--|--|
-| Zero overflow, fidelity (vector figures), landing | `pnpm qa` | 2026 |
+| Zero overflow (2027 decks also: content in the slide's padding, a column out of its grid, a line of code longer than its block), fidelity (vector figures), fonts (2027: `scripts/check-fonts.mjs`), landing | `pnpm qa` | 2026 |
 | Timing band | `pnpm timing:check` | 2026 |
 | Words per slide | `node scripts/slide-words.mjs <slug> --max 25` | Dec 2026 |
 | Titles, emoji, card classes, layouts, inline styles, minus signs, %, thousands, deck order | `node scripts/check-style.mjs` (tests: `node scripts/check-style.test.mjs`) | Dec 2026: reports on every deck, fails a deck marked `"style": 2027` in `decks.json` |
