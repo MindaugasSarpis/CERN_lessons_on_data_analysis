@@ -77,7 +77,7 @@ hideInToc: true
 
 <DataCard id="hadcrut5-monthly" deck="p12" />
 
-<div class="note-text mt-sm">It measures the same quantity from another reference period, 1961–1990.</div>
+<div class="note-text mt-sm">Its anomalies are counted from another reference period, 1961–1990.</div>
 
 <!--
 **Say:** the second team: the Met Office Hadley Centre with the University of East Anglia, its own thermometer records and code. Its zero is the mean of 1961–1990, not 1951–1980.
@@ -219,7 +219,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A <strong>checksum</strong> is one number computed from every byte of a file. The README records it with the date.</div>
+<div class="note-text mt-sm">A <strong>checksum</strong> is one number computed from every byte. Both files change monthly, so the README records it with the date.</div>
 
 <!--
 **Say:** a download is the one step the chain cannot repeat: both files grow every month, and the same address serves another file. So the two raw files are kept, never edited, with the day they were fetched.
@@ -236,7 +236,7 @@ class: demo
 
 <TextBytes mode="sum" src="p12_row" checksum-label="checksum: last byte of the sum" instruction="Change the last digit; read the sum and its last byte." class="fig-fill mt-sm" />
 
-<div class="note-text mt-sm">The last byte is what is left after every whole 256. sha256 works on the same idea, with 64 hexadecimal digits.</div>
+<div class="note-text mt-sm">The last byte is the remainder after dividing by 256. sha256 does the same job with 64 hexadecimal digits.</div>
 
 <!--
 **Do:** the row of December 2024 with its line end: 38 bytes, sum 1865 = 7 × 256 + 73, checksum 73. Press "1884487 → 1884488": sum 1866, checksum 74.
@@ -361,7 +361,7 @@ class: demo
 
 # The Two Series on Their Own Baselines and on 1961–**1990**
 
-<div class="note-text">Over 146 years the two differ by 0.083 °C before the move and 0.009 °C after. The trends stay the same.</div>
+<div class="note-text">Over 146 years the two differ on average by 0.083 °C before the move and 0.009 °C after. The trends stay the same.</div>
 
 <TwoTeams src="p12_two_teams" mode="series" :year="2024" sync-id="series" class="fig-fill mt-sm" />
 
@@ -394,14 +394,14 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The fitted line has the smallest sum of squared misses. The ± is one standard error.</div>
+<div class="note-text mt-sm">The line has the smallest sum of squared misses. Its ± comes from their scatter, 0.105 °C.</div>
 
 </div>
 
 </div>
 
 <!--
-**Say:** the ± comes from the scatter of the points about the line, 0.105 °C. A miss is a point minus the line; the fit picks the slope that makes the squared misses add up to the least. GISTEMP's line rises 0.2021 °C per decade for 5.5 decades: 1.11 °C from 1970 to 2025. Its largest misses: 2024, 0.26 °C above; 1993, 0.16 °C below. `trend.py` computes the slope and writes the text file; `plot.py` draws this figure from the table and that file.
+**Say:** the ± is one standard error; it comes from the scatter of the points about the line, 0.105 °C. A miss is a point minus the line; the fit picks the slope that makes the squared misses add up to the least. GISTEMP's line rises 0.2021 °C per decade for 5.5 decades: 1.11 °C from 1970 to 2025. Its largest misses: 2024, 0.26 °C above; 1993, 0.16 °C below. `trend.py` computes the slope and writes the text file; `plot.py` draws this figure from the table and that file.
 **If asked:** neighbouring years are not independent, so the published uncertainty of such a trend is larger than 0.0087. 1992 and 1993 followed the eruption of Pinatubo in June 1991, about 0.5 °C cooler (USGS).
 (~2.5 min)
 -->
@@ -507,7 +507,7 @@ class: demo
 
 # The Seed of a Step That Draws at **Random**
 
-<div class="note-text">The ± is the scatter of 1000 slopes, each on 56 years drawn and put back. A <strong>seed</strong> is where the draws start.</div>
+<div class="note-text">The ± is the scatter of 1000 slopes, each fitted to 56 years drawn with repeats. A <strong>seed</strong> is where the draws start.</div>
 
 <SeededDraws src="p12_seeds" class="fig-fill mt-sm" />
 
@@ -586,7 +586,7 @@ rule baseline:
 
 <!--
 **Say:** the same facts as one arrow of the diagram: what it reads, what it writes, which script. A tool that reads such rules draws the chain itself and runs only the out-of-date steps: Snakemake is one; Make is the oldest.
-**If asked:** `rebuild.sh` reruns everything every time, which is fine while the whole chain takes a second.
+**If asked:** `rebuild.sh` reruns everything every time, which is fine while the whole chain takes a second. The two yearly tables do not depend on each other: no arrow joins them, so either may run first, or both at once.
 (~2 min)
 -->
 
@@ -688,12 +688,12 @@ class: demo
 
 # How Far the Computed Mean Is from **1.0475**
 
-<div class="note-text">A test passes when the difference is at most the <strong>tolerance</strong>.</div>
+<div class="note-text">0.85 is stored as 0.84999999999999997780. A test passes when the miss is at most the <strong>tolerance</strong>.</div>
 
 <ToleranceWindow src="p12_tolerance" class="fig-fill mt-sm" />
 
 <!--
-**Say:** on a logarithmic axis each mark is ten times the one before. 0.85 has no exact form in bits (it is stored as 0.84999999999999997780); the computer keeps the nearest number it can, a hair below. Each of the four values is stored a hair off, and their sum is rounded once more: the right code misses 1.0475 by 2.2 × 10⁻¹⁶. A `mean` that divides by N − 1 misses it by 0.35.
+**Say:** on a logarithmic axis each mark is ten times the one before. 0.85 has no exact form in bits; the computer keeps the nearest number it can, a hair below. Each of the four values is stored a hair off, and their sum is rounded once more: the right code misses 1.0475 by 2.2 × 10⁻¹⁶. A `mean` that divides by N − 1 misses it by 0.35.
 **Do:** opening state "==": tolerance 0, both tests fail. Hand the slider to the room.
 **Ask:** a tolerance that passes the right code and stops the wrong one?
 **Do:** drag through the room's answers; then press "10⁻⁹", the tolerance of the code on the next slide. Past 0.0001 °C, the last digit written of 1.0475, a test lets through a miss that the written number would show.
@@ -722,8 +722,6 @@ four = [0.85, 0.89, 1.17, 1.28]
 size = abs(mean(four) - 1.0475)
 print(size, size <= 1e-9)  # 2.2...e-16 True
 ```
-
-<div class="note-text mt-sm">10⁻⁹ is far above the rounding, 2.2 × 10⁻¹⁶, and far below the last digit written, 0.0001.</div>
 
 <!--
 **Do:** click through, then ▶.
@@ -758,7 +756,7 @@ return sum(values) / (len(values) - 1)
 assert abs(mean(four) - 1.0475) <= 1e-9
 ```
 
-In `mean`: 1.3967; the assert stops it.
+With this line in `mean`, the result is 1.3967 and the assert stops it.
 
 </div>
 
@@ -888,11 +886,11 @@ hideInToc: true
 
 <MachineCheck
   asked="By how much do GISTEMP and HadCRUT5 differ in 2024?"
-  tool="Claude, told to answer as a chat assistant that runs Python; files given; three new sessions"
+  tool="Claude with Python, files given, three new sessions"
   date="22 December 2026"
   ran="yes"
   hand="1.180 and 1.179 °C, both on 1961–1990: 0.001 °C apart"
-  machine="1.28 and 1.19 as published, 0.09 apart; on 1961–1990: 1.18 and 1.18, 0.001 to 0.003 apart; on other periods up to 0.03"
+  machine="0.09 as published; 1.18 and 1.18 on 1961–1990; up to 0.03 on other periods"
 />
 
 <!--
@@ -908,12 +906,12 @@ hideInToc: true
 # Three Checks of the Machine's 2024 **Difference**
 
 <MachineCheck part="check"
-  verify="rows 1 and 2, the known answers"
+  verify="row 1, a known answer; row 2, the subtraction by hand"
   validate="row 3, the reference period of each number">
 
 | The check | The three runs |
 |--|--|
-| GISTEMP against GISTEMP + 0.10: 0.00 °C every year | not asked, not run |
+| GISTEMP against GISTEMP + 0.10 must give 0.00 °C every year | not asked, not run |
 | Both on 1961–1990: 1.18 and 1.18 °C | 1.18 and 1.18 in all three |
 | The reference period of each number, named | named, read off the data |
 
@@ -955,7 +953,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Since 3.12, <code>sum</code> corrects floats for rounding, and 68 of 146 rows change their last digit.</div>
+<div class="note-text mt-sm">Since 3.12, <code>sum</code> corrects floats for rounding, and 68 of 146 rows of <code>anomalies.csv</code> change their last digit.</div>
 
 <!--
 **Say:** the same numbers, the same line of code, another last digit: their `sum` is 4.19 on 3.11 and 4.1899999999999995 on 3.12; the trend 0.2067 stays 0.2067. The test of the mean with `==` failed here today and passes on a laptop with Python 3.11. An exact comparison of the table does not survive the upgrade; the four digits written in `trends.txt` do. The version of Python is part of the result.
@@ -1096,7 +1094,7 @@ $ shasum -a 256 results/trends.txt
 
 </div>
 
-<div class="note-text mt-md">A <strong>fresh clone</strong> is a new copy of the repository, with nothing made in it yet.</div>
+<div class="note-text mt-md">A <strong>fresh clone</strong> is a new copy of the repository. It holds the files committed to Git, and nothing made from them.</div>
 
 <!--
 **Live:** in the folder of the earlier live slide; seconds, no network.
@@ -1141,16 +1139,16 @@ class: cern
 
 | A rule | In the chain | In the preserved search |
 |--|--|--|
-| input | `results/gistemp.csv`, … | events of a new model |
-| script | `scripts/baseline.py` | the 2018 search's code, on REANA |
-| output | `results/anomalies.csv` | a limit on the new model |
+| input | `results/gistemp.csv`, … | simulated events of a new model |
+| script | `scripts/baseline.py` | the 2018 search's code, run again in 2019 |
+| output | `results/anomalies.csv` | a limit on a dark Higgs model |
 
 </div>
 
 <div class="note-text mt-sm"><strong>Analysis preservation</strong> keeps the code, workflow and environment, so the analysis can run again.</div>
 
 <!--
-**Say:** ATLAS searched for dark matter with a Higgs boson decaying to two b quarks (ATLAS-CONF-2018-039, 79.8 fb⁻¹), its own data and background kept. In 2019 the same analysis, kept with RECAST, was run on a model its authors had not looked at, a dark Higgs boson, and excluded mediator masses up to 3.2 TeV (ATL-PHYS-PUB-2019-032). The old search gave a new result without being written again.
+**Say:** ATLAS searched for dark matter with a Higgs boson decaying to two b quarks (ATLAS-CONF-2018-039, 79.8 fb⁻¹), its own data and background kept. In 2019 the same analysis, kept with RECAST, was run on REANA on a model its authors had not looked at, a dark Higgs boson, and excluded mediator masses up to 3.2 TeV (ATL-PHYS-PUB-2019-032). The old search gave a new result without being written again.
 **If asked:** reana.io, analysispreservation.cern.ch, zenodo.org. CERN Analysis Preservation keeps the code, workflow and notes of the LHC collaborations; REANA runs CWL, Serial, Snakemake and Yadage workflows; Zenodo, launched by CERN in 2013, gives each version of a deposit its own identifier.
 (~2.5 min)
 -->
@@ -1162,7 +1160,7 @@ hideInToc: true
 
 # Sharing Data with **Others**
 
-What a stranger needs in order to use a file, and what must not be published.
+What a stranger needs to use a file, what must not be published, and how two teams' results compare.
 
 <!--
 (~0.5 min)
@@ -1292,12 +1290,12 @@ hideInToc: true
 
 <FormulaSteps class="mt-md" steps="
   \sigma = \frac{\text{scatter}}{\sqrt{\sum (x_i − \bar{x})^2}}
-  = 0.0087 \times \frac{0.0196}{0.1053}
+  = 0.0087 \times \frac{0.0196 \text{ (differences)}}{0.1053 \text{ (GISTEMP)}}
   = 0.0016
   \text{ratio} = \frac{0.0046}{0.0016} = 2.9
 " />
 
-<div class="note-text mt-md">Both fits use the same 56 years, and in 2024 both series lie above their lines. This σ applies.</div>
+<div class="note-text mt-md">The two trends are not independent. Both use the same 56 years, and a warm year is warm in both.</div>
 
 <!--
 **Say:** subtract first, year by year, then fit. The two misses are not independent, and most of each cancels in the subtraction. The ± of a slope is the scatter about the line over the root of the summed squares of the years' distances from their mean. Both fits use the same 56 years, so the root is the same, 121 years, and σ goes as the scatter. Now the ratio is 2.9.
@@ -1310,7 +1308,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Difference of the Two Trends, with Its **±**
+# The Opening Difference, with Its **±**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1323,12 +1321,12 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">If each year is counted as like the one before, the ± from 1970 is 0.0028.</div>
+<div class="note-text mt-sm">Neighbouring years are alike, r = 0.51. With that counted, the ± from 1970 is 0.0028.</div>
 
 <!--
 **Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild makes the number repeat; it does not decide what the number shows. For the Curious derives the 0.0028.
 **Say:** this came from a fresh clone, with the same checksum, and 7 of 7 tests passing. The clone and the tests are verification; the second team, 0.04 °C apart on one baseline, is validation.
-**Say:** five of the seven tests were seen to fail today. The two yearly tables do not depend on each other: no arrow of the chain joins them, so either may run first, or both at once. How long a step runs depends on how many rows it reads, and on how it searches and sorts them.
+**Say:** five of the seven tests were seen to fail today.
 (~2 min)
 -->
 
