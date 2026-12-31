@@ -209,13 +209,13 @@ hideInToc: true
 
 # The Spread of the 2608 Counts: **s**
 
-<div class="note-text">s adds (count − 3.8715)² over all 2608 intervals.</div>
+<div class="note-text">s squares each count's distance from the mean, 3.8715, over all 2608 intervals.</div>
 
 <div class="mt-md">
 
 <FormulaSteps steps="
   57 \times (0 − 3.8715)^2 + 203 \times (1 − 3.8715)^2 + \ldots
-  = 854.3 + 1673.8 + \ldots \; \text{(15 rows)}
+  = 854.3 + 1673.8 + \ldots \; \text{(15 bars)}
   = 9636.0
   s = \sqrt{\frac{9636.0}{2608 − 1}}
   = \sqrt{3.696}
@@ -225,7 +225,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** the same steps as for the four speeds: a row of the table stands for many equal intervals, so its squared distance is taken that many times. One count is typically 1.9 away from 3.87.
+**Say:** the same steps as for the four speeds: a bar stands for many equal intervals, so its squared distance is taken that many times. One count is typically 1.9 away from 3.87.
 (~2.5 min)
 -->
 
@@ -240,14 +240,14 @@ hideInToc: true
 | Counts | Mean | Scatter | √mean |
 |--|--|--|--|
 | 2608 intervals | 3.87 | s = 1.92 | 1.97 |
-| doubles, 30 students | 1.67 | board; expected 1.18 | 1.29 |
+| doubles, 30 students | 1.67 | on the board | 1.29 |
 
 </div>
 
 <div class="note-text mt-md">A scatter of about √mean is called Poisson scatter.</div>
 
 <!--
-**Say:** nothing was assumed about polonium or dice; only that the events come independently.
+**Say:** for the dice 1.18 is expected, a little under 1.29 (For the Curious: The Scatter of the Doubles in Ten Rolls). Nothing was assumed about polonium or dice; only that the events come independently.
 **Do:** s of the board's tallies, by the steps of the 2608 counts (tally × (doubles − 1.67)², added, ÷ 29, root), written beside 1.18. With "4 or more" taken as 4 a room of 30 gives 1.15 give or take 0.15.
 (~1.5 min)
 -->
@@ -418,10 +418,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The relative uncertainty, ± ÷ value, stays 1.0%.</div>
+<div class="note-text mt-md">The relative uncertainty stays 1.0%: 100 ÷ 10 097 = 0.0051 ÷ 0.5162.</div>
 
 <!--
-**Say:** a fixed factor scales value and ± alike. The time is taken as exact; only the count scatters. The share was divided by N in the same way.
+**Say:** the relative uncertainty is ± ÷ value. A fixed factor scales value and ± alike. The time is taken as exact; only the count scatters. The share was divided by N in the same way.
 (~2.5 min)
 -->
 
@@ -544,9 +544,7 @@ $$
 <div class="mt-sm">
 
 <FormulaSteps mode="morph" steps="
-  \text{top} = \frac{1}{\sigma \sqrt{2 \pi}}
-  \text{top} = \frac{1}{\sigma \sqrt{2 \pi}} = \frac{1}{79.0 \times 2.507}
-  \text{top} = \frac{1}{\sigma \sqrt{2 \pi}} = \frac{1}{79.0 \times 2.507} = 0.005049 \; \text{per km/s}
+  \text{top} = \frac{1}{79.0 \times 2.507} = 0.005049 \; \text{per km/s}
   0.005049 \times 100 \; \text{values} \times 50 \; \text{km/s} = 25.2 \; \text{per bin}
   \text{one width out:} \; 25.2 \times 0.607 = 15.3 \; \text{per bin}
 " />
@@ -705,6 +703,8 @@ hideInToc: true
 
 </div>
 
+<div class="mt-sm">
+
 <FormulaSteps steps="
   \sigma^2 = \sigma_1^2 + \sigma_2^2
   \sigma = \sqrt{\sigma_1^2 + \sigma_2^2}
@@ -712,6 +712,8 @@ hideInToc: true
   = \sqrt{25}
   = 5
 " />
+
+</div>
 
 <div class="note-text mt-md">Independent means that one deviation says nothing about the other.</div>
 
@@ -818,17 +820,17 @@ hideInToc: true
 
 <MachineCheck
   asked="Here is morley.csv, Michelson's measurements of the speed of light. What is the speed of light from these 100 measurements, with its uncertainty?"
-  tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
+  tool="Claude with Python, file given; three new sessions"
   date="22 December 2026"
   ran="yes, in all three"
   hand="852.4 ± 79.0 ÷ √100: 299 852.4 ± 7.9 km/s"
-  machine="299 852 ± 8 km/s in two runs, ± 15 in the third; all three: ± 8 too small, the five blocks of Expt disagree"
+  machine="299 852 ± 8 km/s in two runs, ± 15 in the third; all three: ± 8 too small"
 />
 
 <!--
 **Do:** read the machine's numbers and its sentence about the ± aloud.
 **Ask:** does its ± agree with the hand number? What did it compare the mean with?
-**Say:** the arithmetic agrees: 852.4, 79.0, 7.9. All three also took the five blocks of `Expt` as five experiments, and compared the mean with the speed of light in vacuum. The run that led with ± 15 was a smaller model than the other two.
+**Say:** all three found that the five blocks of `Expt` disagree, so ± 8 is too small. The arithmetic agrees: 852.4, 79.0, 7.9. All three also took the five blocks of `Expt` as five experiments, and compared the mean with the speed of light in vacuum. The run that led with ± 15 was a smaller model than the other two.
 (~2.5 min)
 -->
 
@@ -884,10 +886,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Scatter alone goes beyond 3 standard errors in 0.3% of cases.</div>
+<div class="note-text mt-sm">299 734.5 km/s is the highest of the three values for light in air.</div>
 
 <!--
-**Say:** the same z as for one value against the centre: a distance counted in uncertainties, with its sign. The highest of the three values for light in air gives the smallest distance. Scatter alone does not give 14.9. The two lower values for light in air give 17.8 and 19.2.
+**Say:** the same z as for one value against the centre: a distance counted in uncertainties, with its sign. The highest of the three values for light in air gives the smallest distance. Scatter alone goes beyond 3 standard errors in 0.3% of cases: it does not give 14.9. The two lower values for light in air give 17.8 and 19.2.
 **If asked:** the reference is not c, the speed of light in vacuum, 299 792.458 km/s; c is exact, by the definition of the metre. The file's speeds are in air, so the reference is light in air; against c itself, 59.9 km/s and 7.6, the distance would mix air and vacuum.
 (~2.5 min)
 -->
@@ -963,15 +965,36 @@ hideInToc: true
 | the five block means | scatter 34.4 against 17.7; ± 15.4 | the same; ± 15.4 |
 | the blocks are | 20 runs in a row, drawn in 1977 | “5 experiments” |
 | compared with | light in air: 299 700.5 to 299 734.5 | 299 792.458, in vacuum |
-| distance | 118 to 152 km/s: at least 14.9 or 7.7 standard errors | 60 km/s: 7.6 or about 4 |
 
 </MachineCheck>
 
 <!--
 **Do:** read the machine's sentence about the ± aloud again. Both found 7.9 km/s from the 100 runs.
 **Ask:** what would you check before quoting it?
-**Say:** the machine found the blocks' scatter itself. It called them experiments, as R's help page for the file does; Michelson's table has no such blocks. It also mixed air and vacuum: 59.9 km/s, where the file's own scale gives 118 to 152.
+**Say:** the machine found the blocks' scatter itself. It called them experiments, as R's help page for the file does; Michelson's table has no such blocks. It also mixed air and vacuum: 60 km/s, 7.6 or about 4 standard errors, where the file's own scale gives 118 to 152 km/s, at least 14.9 or 7.7.
 (~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Writing a Result with Its **±**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| | |
+|--|--|
+| As the program prints it | 852.4 ± 7.901054781905178 |
+| As it is written | 299 852.4 ± 7.9 km/s, the standard error of 100 runs |
+
+</div>
+
+<div class="note-text mt-md">Round the ± to two significant digits and the value to the same place. Add the unit and how the ± was found.</div>
+
+<!--
+**Say:** digits beyond the ± claim a precision nobody has. With the blocks' ±: 299 852 ± 15 km/s. The steps of a calculation keep one digit more than the result.
+(~2 min)
 -->
 
 ---
@@ -1035,7 +1058,7 @@ hideInToc: true
 
 # Comparing Two **Measurements**
 
-By their difference in uncertainties; then combined by weights.
+Two measurements are compared by z and combined by weights.
 
 <!--
 (~0.5 min)
@@ -1049,10 +1072,10 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-| The 1910 tape | Per interval, ± √n ÷ N |
-|--|--|
-| parts I and II | $\bar{x}_1$ = 3.972 ± 0.053 |
-| parts III and IV | $\bar{x}_2$ = 3.757 ± 0.055 |
+| The 1910 tape | n ÷ N | Per interval, ± √n ÷ N |
+|--|--|--|
+| parts I and II | 5513 ÷ 1388 | $\bar{x}_1$ = 3.9719 ± 0.0535 |
+| parts III and IV | 4584 ÷ 1220 | $\bar{x}_2$ = 3.7574 ± 0.0555 |
 
 </div>
 
@@ -1061,12 +1084,12 @@ z = \frac{\bar{x}_1-\bar{x}_2}{\sqrt{\sigma_1^2+\sigma_2^2}}
 $$
 
 <FormulaSteps steps="
-  z = \frac{3.972 − 3.757}{\sqrt{0.0535^2 + 0.0555^2}}
-  = \frac{0.215}{0.0771} = +2.8
+  z = \frac{3.9719 − 3.7574}{\sqrt{0.0535^2 + 0.0555^2}}
+  = \frac{0.2145}{0.0771} = +2.8
 " />
 
 <!--
-**Say:** read "x bar one", "x bar two". Rutherford and Geiger measured up their tape in four parts and printed each: separate stretches, so separate counts, independent as the squares rule asks. The table has the first two together (5513 particles in 1388 intervals) and the last two together (4584 in 1220), each with the root rule's ±. A difference of two uncertain numbers has the squares rule's ±. With an exact reference, σ₂ = 0 and this is the z against the reference.
+**Say:** read "x bar one", "x bar two". Rutherford and Geiger measured up their tape in four parts and printed each: separate stretches, so separate counts, independent as the squares rule asks. The table has the first two together, particles over intervals, and the last two together, each with the root rule's ±. A difference of two uncertain numbers has the squares rule's ±. With an exact reference, σ₂ = 0 and this is the z against the reference.
 **If asked:** the four parts read 4.01, 3.92, 3.75 and 3.76 per interval. The paper: "in order to correct for the decay, the polonium was moved daily closer to the screen", so the average was kept nearly constant by hand. It does not say that the parts follow each other in time.
 (~2 min)
 -->
@@ -1079,7 +1102,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-|z|, the size of z: |−2.8| = 2.8.
+|z| drops the sign: |+2.8| = 2.8.
 
 </div>
 
@@ -1205,40 +1228,18 @@ Higgs mass, 2015: 125.09 ± 0.21 (stat.) ± 0.11 (syst.) GeV. Four times the dat
 hideInToc: true
 ---
 
-# Writing a Result with Its **±**
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| | |
-|--|--|
-| As the program prints it | 852.4 ± 7.901054781905178 |
-| As it is written | 299 852.4 ± 7.9 km/s, the standard error of 100 runs |
-
-</div>
-
-<div class="note-text mt-md">Round the ± to two significant digits and the value to the same place. Add the unit and how the ± was found.</div>
-
-<!--
-**Say:** digits beyond the ± claim a precision nobody has. With the blocks' ±: 299 852 ± 15 km/s. The steps of a calculation keep one digit more than the result.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
 # The ± of Michelson's Mean and Its Distance from the Speed of Light in **Air**
 
 <div class="mt-lg">
 
 <FormulaSteps steps="
   299\,852 \pm 15 \; \text{km/s}
-  \text{at least} \; 118 \; \text{km/s} = 7.7 \; \text{standard errors above light in air}
+  \frac{118}{15.4} = 7.7 \; \text{standard errors above light in air}
 " />
 
 </div>
 
-<div class="note-text mt-md">The ± covers the scatter of the runs. It cannot show an offset that every run shares.</div>
+<div class="note-text mt-md">± 15, not 7.9, because neighbouring runs share their scatter. No ± shows an offset that every run shares.</div>
 
 <!--
 **Say:** ± 7.9 km/s if the 100 runs were independent; ± 15 from the five block means; 118 to 152 km/s above light in air, an offset shared by all runs. A ± says how far the number would move if the same experiment were repeated. It cannot say what all repetitions share.
@@ -1256,7 +1257,7 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Counts | give a count, a share and a rate their ± |
+| Counts | give a count, a share and a rate their ±, and carry one through 1 ÷ rate |
 | Gaussian | turn a distance into z and read its share |
 | Mean | give a mean its ± and test it on blocks of runs |
 | Offset | tell a statistical uncertainty from a systematic one |

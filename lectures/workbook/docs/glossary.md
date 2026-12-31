@@ -436,14 +436,14 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | standard input | What a program reads: the keyboard, a file given with <, or a pipe. | [Lecture 3, slide 20](lectures/lecture_3.md); also Lecture 4 (2026), slide 24 |
 | standard library | Modules that come with every Python, such as `math`, `json` and `csv`. | Lecture 5 (2026), slide 49 |
 | standard output | What a program prints; > writes it into a file. | [Lecture 3, slide 19](lectures/lecture_3.md); also Lecture 4 (2026), slide 23 |
-| statistical uncertainty | The ± from the scatter of repeats; it shrinks as 1 ÷ √N. | [Lecture 8, slide 42](lectures/lecture_8.md) |
+| statistical uncertainty | The ± from the scatter of repeats; it shrinks as 1 ÷ √N. | [Lecture 8, slide 43](lectures/lecture_8.md) |
 | step size | η: how far one step of gradient descent goes; too large and the steps overshoot. | [Lecture 9, slide 19](lectures/lecture_9.md) |
 | step size η | How far one step of gradient descent goes; too large and the steps overshoot and fly off. | Lecture 9 (2026), slide 41 |
 | storage | A disk or SSD: keeps files when the power is off, slower than memory. | [Lecture 2, slide 34](lectures/lecture_2.md) |
 | `str` | Text in quotes: a row of characters with positions counted from 0. | Lecture 5 (2026), slide 9 |
 | sum sign Σ | Adds the term after it, once for each $i$: $\sum_{i=1}^{N} x_i = x_1 + x_2 + \dots + x_N$. | Lecture 8 (2026), slide 16 |
-| systematic error | An offset shared by all measurements. | [Lecture 8, slide 42](lectures/lecture_8.md); also Lecture 9 (2026), slide 72 |
-| systematic uncertainty | The ± of an error shared by all repeats, such as a shifted scale; more repeats do not shrink it. | [Lecture 8, slide 42](lectures/lecture_8.md) |
+| systematic error | An offset shared by all measurements. | [Lecture 8, slide 43](lectures/lecture_8.md); also Lecture 9 (2026), slide 72 |
+| systematic uncertainty | The ± of an error shared by all repeats, such as a shifted scale; more repeats do not shrink it. | [Lecture 8, slide 43](lectures/lecture_8.md) |
 
 ## T
 
@@ -506,7 +506,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | Term | Meaning | First on |
 | --- | --- | --- |
 | weight | A neuron's number that multiplies one input; the file's column is `Weight`, a different thing. | [Lecture 14, slide 13](lectures/lecture_14.md) |
-| weighted mean | Each value counted as often as its weight says: the group means, each times its rows, ÷ all rows. | [Lecture 7, slide 56](lectures/lecture_7.md); also [Lecture 8, slide 48](lectures/lecture_8.md) |
+| weighted mean | Each value counted as often as its weight says: the group means, each times its rows, ÷ all rows. | [Lecture 7, slide 56](lectures/lecture_7.md); also [Lecture 8, slide 49](lectures/lecture_8.md) |
 | width | σ of a curve. | [Lecture 8, slide 22](lectures/lecture_8.md) |
 | workflow | A chain of files, each made from the ones before by one step. | [Lecture 11, slide 8](lectures/lecture_11.md) |
 | working directory | The folder the shell is in; pwd prints it, and relative paths start there. | [Lecture 3, slide 9](lectures/lecture_3.md); also Lecture 3 (2026), slide 54 |

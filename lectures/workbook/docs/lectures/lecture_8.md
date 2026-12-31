@@ -40,27 +40,27 @@ a Threshold to a Language Model (the ± of a share).
    histogram one, two, three widths out, μ and σ (demo); the height of the
    top; the area between −z and +z (demo); the areas counted on the 100
    measurements.
-4. **The ± of a Mean** (slides 27–40): the four sums of two deviations;
+4. **The ± of a Mean** (slides 27–41): the four sums of two deviations;
    the uncertainty of a sum as the long side of a triangle (demo);
    independent uncertainties add in squares; two runs added, and the rule
    checked on 50 pairs of the file; the sum of N; s ÷ √N; the machine
    check; 1000 means drawn at random (demo); what ± one standard error
    means (demo); the distance from the reference in standard errors; five
    blocks of twenty runs, as measured, shuffled and by day (demo), and the
-   scatter of their means; the machine's ± checked.
-5. **An Offset** (slides 41–43): statistical and systematic uncertainty;
+   scatter of their means; the machine's ± checked; writing a result.
+5. **An Offset** (slides 42–44): statistical and systematic uncertainty;
    the ± and the offset as runs are added (demo).
-6. **Comparing Two Measurements** (slides 44–53): the difference of two
+6. **Comparing Two Measurements** (slides 45–53): the difference of two
    measured numbers in uncertainties; the share of cases beyond |z|; the
    Higgs boson mass measured twice in 2012 (CERN); two measurements of one
    quantity combined (demo); the first 20 runs against the other 80;
-   statistical and systematic ± with four times the data; writing a
-   result; the answer; the recap.
+   statistical and systematic ± with four times the data; the answer to
+   the opening question; the recap.
 7. **For the Curious** (slides 54–66), with the root of a count derived
    from the squares rule (62, 63); **Check Yourself** (67–75), Glossary and
    Symbols.
 
-Four **Quick Check** slides (17, 26, 49, 50) state a
+Four **Quick Check** slides (17, 26, 50, 51) state a
 task; the answer appears on a click.
 
 ## Mathematics used for the first time
@@ -81,9 +81,9 @@ number from the records pushed through, and a check.
 | σ₁, σ₂: adding in squares | 28–31 | √(3² + 4²) = 5; √(79.0² + 79.0²) = 111.7 km/s |
 | σ<sub>x̄</sub> = s ÷ √N, the standard error | 32, 33 | 79.0 ÷ √100 = 7.9 km/s |
 | c, z against a reference | 37 | 117.9 ÷ 7.9 = +14.9 |
-| σ<sub>stat</sub>, σ<sub>syst</sub> | 42 | 7.9 (15) km/s; Michelson's ± 51 km/s |
-| x̄₁, x̄₂: two means compared; \|z\| | 45, 46 | 0.215 ÷ 0.0771 = +2.8; 0.5% |
-| the weighted mean, weights 1 ÷ σ² | 48 | 125.69 ± 0.42 GeV |
+| σ<sub>stat</sub>, σ<sub>syst</sub> | 43 | 7.9 (15) km/s; Michelson's ± 51 km/s |
+| x̄₁, x̄₂: two means compared; \|z\| | 46, 47 | 0.2145 ÷ 0.0771 = +2.8; 0.5% |
+| the weighted mean, weights 1 ÷ σ² | 49 | 125.69 ± 0.42 GeV |
 | √n from the squares rule (For the Curious) | 62, 63 | doubles: 1.18; particles: √3.87 = 1.97 |
 
 ## Lecture notes
@@ -245,7 +245,7 @@ between −z and +z belong to z, not to the unit: 68.3% for z = 1, 95.4%
 for 2, 99.7% for 3, 95.0% for 1.96. Counted on the file: 67, 97 and 100 of
 the 100 runs.
 
-### The ± of a mean (slides 27–40)
+### The ± of a mean (slides 27–41)
 
 Two independent deviations of ±3 and ±4, each high or low by the toss of a
 coin, give four sums: +7, −1, +1, −7. The mean of their squares is 25: a
@@ -465,7 +465,12 @@ km/s minus 299 000. Give the mean with its standard error and say what the
 with s ÷ √20. Compare the mean with the reference 299 734.5 km/s, in
 standard errors." Both prompts are run live in the seminar.
 
-### An offset (slides 41–43)
+A result (slide 41) is written with its ± to two significant digits, the value to
+the same decimal place, its unit and how the ± was found: 299 852.4 ±
+7.9 km/s, the standard error of 100 runs; with the blocks' ±, 299 852 ±
+15 km/s.
+
+### An offset (slides 42–44)
 
 A statistical uncertainty describes scatter from run to run, is found from
 the data and narrows as 1 ÷ √N. A systematic uncertainty is how far an
@@ -479,16 +484,16 @@ This corresponds to an error of ±51 kilometers." The offset, 118 to 152 km/s
 against light in air, was found only afterwards, against later, different
 measurements: a systematic error.
 
-### Two measurements compared and combined (slides 44–53)
+### Two measurements compared and combined (slides 45–53)
 
 Two measured numbers are compared by the squares rule, which asks that they
 be independent. Rutherford and Geiger's table is printed in four parts:
 "For convenience the tape was measured up in four parts, the results of
 which are given separately in horizontal columns I. to IV." They are
 separate stretches of the tape, so separate counts. Parts I and II together
-hold 5513 particles in 1388 intervals, 3.972 ± 0.053 per interval (√5513 ÷
-1388 = 0.0535); parts III and IV hold 4584 in 1220, 3.757 ± 0.055 (0.0555).
-The difference, 0.215, over √(0.0535² + 0.0555²) = 0.0771 gives z = +2.8; a
+hold 5513 particles in 1388 intervals, 3.9719 ± 0.0535 per interval (√5513 ÷
+1388 = 0.0535); parts III and IV hold 4584 in 1220, 3.7574 ± 0.0555.
+The difference, 0.2145, over √(0.0535² + 0.0555²) = 0.0771 gives z = +2.8; a
 Gaussian puts 0.5% of cases beyond |z| = 2.8, both sides together. Was the
 average really constant? The counting took five days, and "in order to
 correct for the decay, the polonium was moved daily closer to the screen in
@@ -508,7 +513,7 @@ of each add in squares, since scatter and offset are independent: 0.57 and
 0.64 GeV. The difference, 0.7 GeV, is 0.8 of the combined 0.86: the two
 agree.
 
-Two measurements that agree are combined into one (slide 48). The mean of N
+Two measurements that agree are combined into one (slide 49). The mean of N
 runs has σ = s ÷ √N; turned round, N = s² ÷ σ²: the ± tells how many runs a
 measurement is worth. The s is common to both and drops out, so each value
 counts in proportion to 1 ÷ σ², its weight: 1 ÷ 0.566² = 3.125 and 1 ÷
@@ -529,7 +534,7 @@ mass; Phys. Rev. Lett. 114, 191803; arXiv:1503.07589); together √(0.21² +
 0.11²) = 0.24 GeV. The listing's average of all measurements is 125.13 ±
 0.11 GeV.
 
-A combination is only as good as the ± that go into it (slide 49).
+A combination is only as good as the ± that go into it (slide 50).
 Michelson's first 20 runs give 909.0 ± 23.5 km/s and the other 80 give
 838.25 ± 7.21, each ± s ÷ √N of its own runs; z = 70.7 ÷ 24.6 = 2.9, so
 with these ± they do not agree, and the weighted mean, 844.4 ± 6.9 km/s,
@@ -541,11 +546,6 @@ km/s: the weights would rest on the s of each part, 104.9 km/s for the first
 20 runs against 64.5 for the rest, and that s leaves out the shift that
 neighbouring runs share.
 
-A result is written with its ± to two significant digits, the value to
-the same decimal place, its unit and how the ± was found: 299 852.4 ±
-7.9 km/s, the standard error of 100 runs; with the blocks' ±, 299 852 ±
-15 km/s.
-
 ??? info "For the lecturer"
 
     **Props for slide 10:** none by default: everyone rolls two dice ten
@@ -555,7 +555,7 @@ the same decimal place, its unit and how the ± was found: 299 852.4 ±
 
     **Skip list, in this order:** on slide 19 the two nudge buttons only,
     no widening of σ (−0.5 min); on slide 38 one shuffle, not two (−0.5); on
-    slide 36 no "± 2" (−0.5); on slide 22 no σ slider (−1); slide 49
+    slide 36 no "± 2" (−0.5); on slide 22 no σ slider (−1); slide 50
     (−1.5). The CERN slide and the machine check stay.
 
     **Slide 13, the s of the room:** tally × (doubles − 1.67)² for the five
@@ -579,7 +579,7 @@ the same decimal place, its unit and how the ± was found: 299 852.4 ±
     chat tools with `morley.csv` attached (the recorded runs used no chat
     product, and another tool may answer otherwise), and replace the machine rows of
     slides 34 and 40 if the answer differs. Open pdgLive, H, mass, and
-    check that the 2015 entry (slide 50) is still listed with both parts.
+    check that the 2015 entry (slide 51) is still listed with both parts.
 
 ## Check yourself
 
