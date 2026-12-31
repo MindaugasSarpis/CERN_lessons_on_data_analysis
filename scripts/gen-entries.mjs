@@ -112,13 +112,20 @@ function edition2027Config(deck) {
   return [`courseTerm: ${JSON.stringify(term ?? '')}`, `courseWeek: ${week}`];
 }
 
+// A deck with `"look": "s2"` in decks.json gets `courseLook: s2`: global-top.vue
+// then puts the class `look-s2` on <html> (theme/styles/look-s2.css). Only the
+// branch's sample deck carries it; the lecture decks are not changed by it.
+function lookConfig(deck) {
+  return deck.look ? [`courseLook: ${JSON.stringify(String(deck.look))}`] : [];
+}
+
 function entryContent(deck, minutes) {
   const [first, ...rest] = deck.srcs;
   const glossary = glossaries.get(deck.slug);
   const more = [...rest.map((s) => `./slides/${s}`), ...(glossary ? [`./${glossary}`] : [])]
     .map((p) => `\n---\nsrc: ${p}\n---\n`)
     .join('');
-  return `${headmatter(deck.title, first, minutes, edition2027Config(deck))}\n${more}`;
+  return `${headmatter(deck.title, first, minutes, [...edition2027Config(deck), ...lookConfig(deck)])}\n${more}`;
 }
 
 // Clean out stale generated entries (only deck.*.md — never the hand-authored ones).

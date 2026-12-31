@@ -17,3 +17,5 @@ import '../../components/figure-look/figure-look.css'
 import './fonts-2027-signs.css'
 import './fonts-2027-faces.css'
 import './course-2027.css'
+// The look proposal (branch r27-s2): every rule starts with `html.look-s2`.
+import './look-s2.css'

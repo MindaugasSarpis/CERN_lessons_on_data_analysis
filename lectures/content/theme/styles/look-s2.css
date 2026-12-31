@@ -1,0 +1,318 @@
+/* ============================================
+   LOOK S2: the proposal of 31 December 2026 (branch r27-s2)
+   ============================================
+   Every rule starts with `html.look-s2`, the class global-top.vue sets for a
+   deck with `courseLook: s2` in its headmatter. Only the sample deck
+   (slides/98_Look_Proposal.md) has it: no lecture deck is changed.
+
+   What the look is. A slide is one stage: deep black from edge to edge, one
+   main thing on it (a picture, a number, a line of a terminal, a table, a
+   formula, a demo), set large and in the middle; its title small in the top
+   left corner; at most one caption, bottom left. No boxes around text, no
+   scale at the foot, no corner tags.
+
+   Where the values come from.
+     colours    presentation-style, tokens.json (theme/look-s2.ts sets --fg,
+                --fg-2, --dim, --accent, --warn, --ok, --c1 … --c6 from it)
+     ground     #020203, the ground the Tokyo talk sets (the toolkit's own is #050507)
+     numbers    #e8f6ff with the naming word in #9fd8ff: the talks' kit
+                (outreach_talks components/kit/kit.css)
+     type       Space Grotesk, the face of the stage kit and of
+                presentation-style; code in Lecture Mono; plots in Figure Serif
+     figures    figure-look.css (presentation-style's figure look)
+
+   Sizes, on the 980 × 552 px slide: title 26 px; text 24 px; caption 20 px;
+   table 24 px; code 20 px; a formula 34 px; a number 132 px; nothing a room
+   reads under 18 px.
+   ============================================ */
+
+html.look-s2 {
+  --bg: #020203;
+  --ink: #020203;
+  --num: #e8f6ff;
+  --num-name: #9fd8ff;
+  --hair: rgba(139, 151, 166, 0.2);
+  --hair-strong: rgba(139, 151, 166, 0.42);
+  --surface: #07090c;
+  --surface-2: #10141a;
+  --panel: transparent;
+  --section-ground: var(--bg);
+  --section-ink: var(--fg);
+  --font-sans: 'Space Grotesk', 'Lecture Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Lecture Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text: 1.5rem;
+  --title: 1.625rem;
+  --pad-x: 3.5rem;
+  --pad-top: 2.25rem;
+  --pad-bottom: 2.5rem;
+}
+html.look-s2 body,
+html.look-s2 #app,
+html.look-s2 #page-root { background: #000; }
+
+/* ---------- the slide: title at the top, the content in the middle ---------- */
+html.look-s2 .slidev-layout {
+  background: var(--bg);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text);
+  line-height: 1.35;
+}
+html.look-s2 .slidev-layout,
+html.look-s2 .slidev-layout [data-fit] {
+  font-size: var(--text);
+  --card-text: var(--text);
+  --slidev-code-font-size: 1.25rem;
+  --slidev-code-line-height: 1.85rem;
+  --slidev-code-background: transparent;
+}
+html.look-s2 .slidev-layout h1 {
+  font-size: var(--title);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--fg-2);
+  margin: 0;
+  padding-right: 5rem;
+  text-wrap: balance;
+  flex: none;
+}
+html.look-s2 .slidev-layout.default > h1:first-child { margin-bottom: 0; }
+/* the content after the title is centred in the height that is left, a
+   little above the middle; a caption (.s2-cap) stands outside this flow */
+html.look-s2 .slidev-layout > h1:first-child + * { margin-top: auto; }
+html.look-s2 .slidev-layout > :nth-last-child(1 of :not(.s2-cap, .s2-credit, .s2-backdrop, .slidev-vclick-hidden.s2-cap)) { margin-bottom: auto; }
+html.look-s2 .slidev-layout:not(.demo, .fill, .s2-bleed) { padding-bottom: 4.25rem; }
+html.look-s2 .slidev-layout p { margin: 0.4em 0; }
+
+/* no corner tags, no axis (global-top.vue draws none for this look) */
+html.look-s2 .slidev-layout::after { content: none !important; }
+
+/* ---------- caption and credit ---------- */
+html.look-s2 .slidev-layout .s2-cap {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 2.1rem;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--fg-2);
+  max-width: 44rem;
+}
+html.look-s2 .slidev-layout .s2-cap b,
+html.look-s2 .slidev-layout .s2-cap strong { color: var(--fg); font-weight: 500; }
+html.look-s2 .slidev-layout .s2-credit {
+  position: absolute;
+  right: var(--pad-x);
+  bottom: 1.1rem;
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--dim);
+}
+html.look-s2 .slidev-layout .note-text { font-size: 1.25rem; color: var(--fg-2); max-width: 44rem; }
+
+/* ---------- a number ---------- */
+html.look-s2 .slidev-layout .s2-num {
+  font-size: 8.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--num);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html.look-s2 .slidev-layout .s2-num .unit {
+  font-size: 0.3em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--num-name);
+  margin-left: 0.5em;
+}
+html.look-s2 .slidev-layout .s2-num + .s2-line { margin-top: 1.1rem; }
+html.look-s2 .slidev-layout .s2-line { font-size: 1.5rem; color: var(--fg); max-width: 40rem; }
+
+/* ---------- tables: rows of large type, no box ---------- */
+html.look-s2 .slidev-layout table:not(:where(.demo-frame *)) { font-size: 1.5rem; width: auto; min-width: 62%; }
+html.look-s2 .slidev-layout th:not(:where(.demo-frame *)) {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--dim);
+  padding: 0 2.2em 0.5em 0;
+  border-bottom: 1px solid var(--hair-strong);
+  background: none;
+}
+html.look-s2 .slidev-layout td:not(:where(.demo-frame *)) {
+  padding: 0.42em 2.2em 0.42em 0;
+  border-bottom: 1px solid var(--hair);
+  font-variant-numeric: tabular-nums;
+}
+html.look-s2 .slidev-layout :is(td, th):last-child:not(:where(.demo-frame *)) { padding-right: 0; }
+html.look-s2 .slidev-layout tr:last-child td:not(:where(.demo-frame *)) { border-bottom-color: transparent; }
+html.look-s2 .slidev-layout .s2-table-num :is(td, th):not(:first-child) { text-align: right; }
+/* the one row the slide reads out */
+html.look-s2 .slidev-layout .s2-key-2 tbody tr:nth-child(2) td,
+html.look-s2 .slidev-layout .s2-key-last tbody tr:last-child td { color: var(--mark); }
+html.look-s2 .slidev-layout .s2-sum tbody tr:last-child td { border-top: 1px solid var(--hair-strong); color: var(--fg-2); }
+
+/* ---------- cards: the classes stay, the boxes go ---------- */
+html.look-s2 .card,
+html.look-s2 .card:focus-within { background: none; border: none; box-shadow: none; padding: 0; border-radius: 0; }
+
+/* ---------- inline code and blocks ---------- */
+html.look-s2 .slidev-layout :not(pre) > code {
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--num-name);
+}
+html.look-s2 .slidev-layout pre.shiki,
+html.look-s2 .slidev-layout pre.slidev-code {
+  background: var(--surface) !important;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  --slidev-code-padding: 1.1rem 1.4rem;
+}
+
+html.look-s2 .slidev-layout .card :not(pre) > code,
+html.look-s2 .slidev-layout h1 code { background: none; padding: 0; }
+
+/* ---------- formulas ---------- */
+html.look-s2 .slidev-layout .katex-display { margin: 0.35em 0; }
+html.look-s2 .slidev-layout .katex { font-size: 1.42em; }
+html.look-s2 .slidev-layout .fs { font-size: 2.5rem; }
+html.look-s2 .slidev-layout .fs .katex { font-size: 1em; }
+
+/* ---------- figures ---------- */
+html.look-s2 .slidev-layout.fill > img.fig,
+html.look-s2 .slidev-layout .fig { background: none; border: none; }
+html.look-s2 .slidev-layout.fill > h1:first-child + * { margin-top: 1rem; }
+html.look-s2 .slidev-layout.fill > img.fig-fill { flex: 1; min-height: 0; width: 100%; object-fit: contain; margin-bottom: 2.4rem; }
+
+/* ---------- a full-bleed slide: a picture or a scene under the text ---------- */
+html.look-s2 .slidev-layout.s2-bleed { padding: 0; }
+html.look-s2 .slidev-layout.s2-bleed > h1 { position: absolute; left: var(--pad-x); top: var(--pad-top); z-index: 2; }
+html.look-s2 .slidev-layout.s2-bleed .s2-cap,
+html.look-s2 .slidev-layout.s2-bleed .s2-credit { z-index: 2; }
+html.look-s2 .slidev-layout .s2-over {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: 4.6rem;
+  z-index: 2;
+}
+html.look-s2 .slidev-layout .s2-over .s2-num { font-size: 5.5rem; }
+/* a shade under text that stands on a picture */
+html.look-s2 .slidev-layout .s2-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 0% 100%, rgba(2, 2, 3, 0.92), transparent 70%),
+    radial-gradient(50% 40% at 0% 0%, rgba(2, 2, 3, 0.8), transparent 70%);
+}
+
+/* a slide with a band of data along its foot (S2HourBars) */
+html.look-s2 .slidev-layout.s2-foot { padding-bottom: 14.5rem; }
+
+/* ---------- a section slide ---------- */
+html.look-s2 .slidev-layout .s2-section { position: absolute; left: var(--pad-x); top: 50%; transform: translateY(-56%); z-index: 1; }
+html.look-s2 .slidev-layout .s2-section-word {
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+html.look-s2 .slidev-layout .s2-section-line { margin-top: 1.1rem; font-size: 1.5rem; color: var(--fg-2); max-width: 34rem; }
+
+/* ---------- quick check ---------- */
+html.look-s2 .slidev-layout .quick-check-card { margin-top: 0; }
+html.look-s2 .slidev-layout .quick-check-task { font-size: 2.125rem; line-height: 1.25; font-weight: 500; max-width: 46rem; text-wrap: balance; }
+html.look-s2 .slidev-layout .quick-check-task code { font-size: 0.86em; }
+html.look-s2 .slidev-layout .quick-check-task p,
+html.look-s2 .slidev-layout .quick-check-answer p { font-size: inherit; line-height: inherit; margin: 0; }
+html.look-s2 .slidev-layout .quick-check-rule { border: none; margin: 1.6rem 0 0; }
+html.look-s2 .slidev-layout .quick-check-answer {
+  font-size: 2.125rem;
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--mark);
+  max-width: 46rem;
+}
+html.look-s2 .slidev-layout .quick-check-answer code { color: inherit; }
+html.look-s2 .slidev-layout .quick-check-answer.slidev-vclick-hidden {
+  opacity: 1 !important;
+  color: transparent;
+  position: relative;
+}
+html.look-s2 .slidev-layout .quick-check-answer.slidev-vclick-hidden * { color: transparent !important; }
+/* before the click: a line where the answer will stand */
+html.look-s2 .slidev-layout .quick-check-answer.slidev-vclick-hidden::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 9rem;
+  border-top: 2px solid var(--hair-strong);
+}
+
+/* ---------- machine check ---------- */
+html.look-s2 .slidev-layout .machine-check th,
+html.look-s2 .slidev-layout .machine-check td { font-size: 1.375rem; }
+html.look-s2 .slidev-layout .machine-check tbody th { color: var(--dim); font-weight: 500; }
+html.look-s2 .slidev-layout .machine-check-how { font-size: 1.125rem; color: var(--dim); }
+
+/* ---------- demos: the plot takes the slide, the numbers stand large beside it ---------- */
+html.look-s2 .slidev-layout.demo { padding: 1.5rem 2.25rem 1.4rem; }
+html.look-s2 .slidev-layout.demo > h1:first-child { margin-bottom: 0.7rem; }
+html.look-s2 .slidev-layout.demo > h1:first-child + * { margin-top: 0; }
+html.look-s2 .slidev-layout.demo > .fig-fill { flex: 1; min-height: 0; margin-bottom: 0; }
+html.look-s2 .demo-plot { border: none; border-radius: 0; background: none; }
+html.look-s2 .demo-instruction { color: var(--dim); }
+html.look-s2 .demo-btn {
+  font-family: var(--font-sans);
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  padding-left: 0.9em;
+  padding-right: 0.9em;
+}
+html.look-s2 .demo-btn:hover,
+html.look-s2 .demo-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+html.look-s2 .demo-btn.on { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+html.look-s2 .demo-btn-reset { border-color: transparent; color: var(--dim); }
+html.look-s2 .demo-label,
+html.look-s2 .demo-row-label,
+html.look-s2 .demo-row-note { color: var(--dim); }
+
+/* a demo whose own type is small is drawn larger (the 2027 rule demo-zoom) */
+html.look-s2 .demo-zoom .demo-frame,
+html.look-s2 .demo-frame.demo-zoom { --demo-zoom: 1.12; }
+
+/* ---------- 3D explainers (explain3d): the buttons as the demos' ---------- */
+html.look-s2 .x3d-controls { gap: 0.6rem; }
+html.look-s2 .x3d-seg { border: none; gap: 0.35rem; overflow: visible; }
+html.look-s2 .x3d-seg button {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  padding: 0.3em 0.9em;
+  border: 1px solid var(--hair-strong);
+  border-radius: 999px;
+  color: var(--fg);
+  background: none;
+  white-space: nowrap;
+}
+html.look-s2 .x3d-seg button + button { border-top: 1px solid var(--hair-strong); }
+html.look-s2 .x3d-seg button.on { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+html.look-s2 .x3d { --x3d-tick-size: 15px; --x3d-name-size: 17px; }
+
+/* ---------- the menu buttons: out of the way until the pointer is near ---------- */
+html.look-s2 .deck-nav:not(.is-open) .deck-nav-btn { opacity: 0.22; border-color: transparent; }
+html.look-s2 .deck-nav:not(.is-open):hover .deck-nav-btn { opacity: 1; border-color: var(--hair-strong); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.look-s2 .s2-anim { animation: none !important; transition: none !important; }
+}

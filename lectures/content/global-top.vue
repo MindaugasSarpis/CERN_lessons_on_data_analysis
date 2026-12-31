@@ -16,8 +16,16 @@ import { useLectureAxis } from './theme/axis'
 // A deck of the 2027 edition has a `courseWeek` in its headmatter; styles meant
 // for these decks only start with `.course-2027` (theme/styles/course-2027.css).
 const { $slidev } = useSlideContext()
-const is2027 = $slidev?.configs?.courseWeek != null
+// The look proposal of 31 Dec 2026 (`courseLook: s2`, theme/styles/look-s2.css):
+// the 2027 rules with the class `look-s2` over them; no axis at the foot of a
+// slide, no per-slide fit of the text size. Its colours are read from the
+// toolkit's tokens file (presentation-style), so the decks, The Way and the
+// figures share one source.
+import { applyLookTokens } from './theme/look-s2'
+const isS2 = $slidev?.configs?.courseLook === 's2'
+const is2027 = $slidev?.configs?.courseWeek != null || isS2
 if (is2027) document.documentElement.classList.add('course-2027')
+if (isS2) { document.documentElement.classList.add('look-s2'); applyLookTokens() }
 
 // The lecture's axis at the foot of a 2027 slide (theme/axis.ts): the slides
 // from first to last, a tick where each part begins, the part being taught in
@@ -28,7 +36,7 @@ const page = computed(() => $slidev?.nav?.currentPage ?? 1)
 const AX = { x0: 52, x1: 928, y: 541 }
 const axX = (no) => AX.x0 + (AX.x1 - AX.x0) * at(no)
 const axis = computed(() => {
-  if (!is2027 || total.value < 2) return null
+  if (!is2027 || isS2 || total.value < 2) return null
   const part = [...parts.value].reverse().find((s) => s.from <= page.value) ?? null
   const minor = total.value <= 160
     ? Array.from({ length: total.value }, (_, i) => axX(i + 1)).map((x) => `M${x.toFixed(1)} ${AX.y}v-3`).join('')
@@ -50,9 +58,9 @@ function readSlide() {
 }
 if (is2027) {
   // the text size of each slide (theme/fit.ts); a slide is fitted as it is shown
-  const shown = () => nextTick(() => { readSlide(); fitAll(); requestAnimationFrame(readSlide) })
+  const shown = () => nextTick(() => { readSlide(); if (!isS2) fitAll(); requestAnimationFrame(readSlide) })
   watch(page, shown, { flush: 'post' })
-  onMounted(() => { startFit(); shown() })
+  onMounted(() => { if (!isS2) startFit(); shown() })
 }
 
 const base = import.meta.env.BASE_URL || '/'
