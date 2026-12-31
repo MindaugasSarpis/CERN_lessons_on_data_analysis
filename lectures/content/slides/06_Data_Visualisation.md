@@ -496,6 +496,7 @@ class: demo
 
 <!--
 **Do:** it opens on draw 1 against the whole record: 37 bins of 10 days or more, 26 within one bar, all 37 within two; the farthest is 20–21 °C, (67 − 52.66) ÷ 8.19 = +1.75 bars.
+**Say:** the bar is the count's own, as on "An Error Bar on a Count": 8.19 is the root of 67. The root of the expected count, 7.26, is how far the counts of many draws land; one draw has only its count.
 **Ask:** will every bin of the next draw stay within two bars?
 **Do:** "draw again": draw 2, 36 of its 38 bins within two bars; tap 7–8 °C: (24 − 37.04) ÷ 4.90 = −2.66 bars.
 **Say:** draw 2 is 2.7 bars low at 7–8 °C by chance alone: with the right prediction, 157 of 200 draws have some bin beyond two bars.
