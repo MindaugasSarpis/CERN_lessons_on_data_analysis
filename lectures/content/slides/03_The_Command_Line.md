@@ -590,7 +590,7 @@ $ tail -c 12 data/raw/jul95.log | xxd
 
 </div>
 
-<div class="note-text mt-md">Each byte is two hexadecimal digits, and <code>0a</code> ends a line. After the last one come 8 bytes, the cut last line.</div>
+<div class="note-text mt-md"><code>0a</code> ends a line. The 8 bytes after the last one are the cut last line.</div>
 
 <!--
 **Say:** `xxd` shows each byte as two hexadecimal digits and its characters on the right. `wc -l` counts the `0a` bytes, so it misses the cut last line. Step 3 of the eight: 1 891 714 whole lines, each one request, and a cut last line, from 1 July to 28 July.
@@ -873,7 +873,7 @@ class: room
 
 ## **1. Fold: `cut`**
 
-Fold each slip: only its hour shows.
+Fold so only the hour shows.
 
 </div>
 
@@ -889,7 +889,7 @@ One pile, smallest hour on top.
 
 ## **3. Count: `uniq -c`**
 
-Count each run of equal hours aloud.
+Count equal hours aloud.
 
 </div>
 
@@ -1648,12 +1648,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-`Aug95`, with the `shasum` line but no `set -e`: what is printed last, and `$?`?
+`Aug95`, the `shasum` line on, no `set -e`. What is printed last, and `$?`?
 
 </template>
 <template #answer>
 
-`6321 31/Aug/1995:11` and 0. The script runs on.
+`6321 31/Aug/1995:11` and 0.
 
 </template>
 </QuickCheck>
@@ -1680,7 +1680,7 @@ class: cern
 
 </div>
 
-<div class="note-text mt-md">A job is a script run with nobody watching. A batch system runs the queued jobs and fills in <code>$(ClusterId)</code>.</div>
+<div class="note-text mt-md">A batch system runs each job, a script, with nobody watching.</div>
 
 <!--
 **Say:** source: batchdocs.web.cern.ch/local/quick.html. `$(ClusterId)` and `$(ProcId)` are the numbers of the job, filled in by the batch system, not by the shell. A batch system is a queue that runs the jobs on many computers as they become free. Jobs are sent from lxplus.cern.ch, CERN's login computers, at a shell prompt. Thousands of computers run the script with nobody at the keyboard; its exit status and its two streams are all that comes back.
@@ -1720,10 +1720,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md"><code>bash rebuild.sh</code> makes it again from the archive's file.</div>
+<div class="note-text mt-md"><code>bash rebuild.sh</code> makes it again.</div>
 
 <!--
-**Say:** the most of the 662 hours in the file. A count per key and a script that makes it again; `echo $?` after it prints 0. Arithmetic over a column wants a programming language.
+**Say:** the most of the 662 hours in the file; `rebuild.sh` makes it again from the archive's file. A count per key and a script that makes it again; `echo $?` after it prints 0. Arithmetic over a column wants a programming language.
 (~2 min)
 -->
 
