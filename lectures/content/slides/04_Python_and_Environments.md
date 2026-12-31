@@ -48,11 +48,11 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_co2_record.svg">
 
-<div class="note-text">Yearly means: 315.98 ppm in 1959, 427.35 ppm in 2025. Ten-year rise: 8.6 ppm from 1959, 26.3 ppm to 2025.</div>
+<div class="note-text">8.6 ppm in the first ten years, 26.3 ppm in the last ten.</div>
 
 <!--
 **Ask:** why a script and not a spreadsheet?
-**Say:** the zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means; the two brackets are the rises of the first and the last ten years.
+**Say:** the zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means, 315.98 ppm in 1959 and 427.35 ppm in 2025; the two brackets are the rises of the first and the last ten years.
 (~3 min)
 -->
 
@@ -76,13 +76,13 @@ class: demo
 
 # The Mean of `sdev` in a **Spreadsheet**
 
-<div class="note-text"><code>sdev</code>: how much the days of one month differ, in ppm. Negative: no information (Scripps, to April 1974) or an interpolated month (NOAA).</div>
+<div class="note-text"><code>sdev</code> is how much the days of one month differ, in ppm. A value below 0 marks a month without one.</div>
 
 <AverageWithMark src="p4_co2" :script="false" class="fig-fill mt-sm" />
 
 <!--
 **Do:** AVERAGE (12 cells lit, −3.11), AVERAGEIF (8 lit, 0.33), then the switch to "whole column": −1.99 and 0.51.
-**Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. The sheet's rows 233 to 244 are the twelve months of 1974.
+**Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. The sheet's rows 233 to 244 are the twelve months of 1974. Below 0 means no information (Scripps, to April 1974) or a month NOAA interpolated.
 **If asked:** some spreadsheets write `,` between arguments; a Lithuanian system may not read `315.71` as a number at all.
 (~4 min)
 -->
@@ -102,20 +102,27 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">16 bits give 2¹⁶ = 65 536 patterns.</div>
+<!--
+**Say:** 16 bits give 2¹⁶ = 65 536 patterns, so a row number of 16 bits stops at row 65 536. A row past it is not stored.
+(~1 min)
+-->
 
-<div v-click class="card card-primary pad-compact table-compact mt-md">
+---
+hideInToc: true
+---
 
-| What | When | How many | Source |
-|--|--|--|--|
-| Positive COVID-19 cases left out of England's daily figures | 25 September to 2 October 2020 | 15 841 | Public Health England |
+# 15 841 COVID-19 Cases Left Out of England's **Figures**
 
+<div class="stat-grid mt-lg" style="grid-template-columns: repeat(2, 1fr)">
+  <div class="stat"><span class="stat-num">15 841</span><div class="stat-label">positive cases left out</div></div>
+  <div class="stat"><span class="stat-num">8</span><span class="stat-unit">days</span><div class="stat-label">25 Sep to 2 Oct 2020</div></div>
 </div>
 
+
 <!--
-**Say:** the sheet showed a full table and a total; the rows past the limit were not there. Public Health England's statement names "the maximum file size"; the press named the old `.xls` row limit.
+**Say:** the sheet showed a full table and a total; the rows past the limit were not there. Public Health England's statement names "the maximum file size"; the press named the old `.xls` row limit of the slide before.
 **If asked:** PHE, statement of 4 October 2020; The Register, 5 October 2020.
-(~2.5 min)
+(~1.5 min)
 -->
 
 ---
@@ -126,17 +133,17 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| What | When | How many | Source |
-|--|--|--|--|
-| Gene names shown as dates: `SEPT2` as `2-Sep` | 2016 | 704 of 3597 papers with gene lists | Ziemann and others, *Genome Biology* |
-| Human genes renamed for this reason | 2019 | 27 | HUGO Gene Nomenclature Committee |
-| A mean over rows 30 to 44 instead of 30 to 49 | 2010, found in 2013 | one of three errors behind 2.2%, not −0.1% | Reinhart and Rogoff; Herndon, Ash and Pollin |
+| What | When | How many |
+|--|--|--|
+| Gene names shown as dates, `SEPT2` as `2-Sep` | 2016 | 704 of 3597 papers |
+| Human genes renamed for this reason | 2019 | 27 |
+| A mean over rows 30 to 44, meant 30 to 49 | 2010, found 2013 | one of three errors |
 
 </div>
 
 <!--
 **Say:** each error was found years later, by people who had the file. Written steps can be read the same day.
-**Say:** the 2.2% against −0.1% is growth above 90% debt; the row range was one of three errors that together made the difference.
+**Say:** the gene lists: Ziemann and others in *Genome Biology*; the renaming: the HUGO Gene Nomenclature Committee; the mean: Reinhart and Rogoff, found by Herndon, Ash and Pollin. Their growth above 90% debt was −0.1%; with the three errors corrected, 2.2%.
 **If asked:** Ziemann, Eren and El-Osta, Genome Biology 17 (2016) 177; the genes were renamed from April to October 2019 (dates in HGNC's database), the rule was published in August 2020 (Bruford and others, Nature Genetics 52, 754–758); Herndon, Ash and Pollin, PERI working paper 322 (2013).
 (~2.5 min)
 -->
@@ -155,7 +162,7 @@ hideInToc: true
 </template>
 <template #answer>
 
-(189 − 4) ÷ 12 = 15.4 days; without the marks 189 ÷ 8 = 23.6.
+(189 − 4) ÷ 12 = 15.4 days. Without the marks, 189 ÷ 8 = 23.6.
 
 </template>
 </QuickCheck>
@@ -186,17 +193,6 @@ hideInToc: true
 # A Typed Command Starts **Python**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_command_starts.svg">
-
-<div class="card card-primary pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**
-
-```text
-$ python rise.py
-825 8.64 26.34
-```
-
-</div>
 
 <!--
 **Say:** the shell starts the program `python`; `python` reads `rise.py` from the top, one line at a time; what it prints comes back to the terminal. A script is a text file of steps.
@@ -230,7 +226,7 @@ print(highest - first)      # 116.63
 |--|--|
 | `=` | works out the right side, then puts the name on it |
 | `#` | the rest of the line is for the reader |
-| `print(…)` | a **function**: named steps, their input in brackets. `print` writes its input to the terminal |
+| `print(…)` | a **function** that writes its input, given in brackets, to the terminal |
 
 </div>
 
@@ -267,7 +263,7 @@ print(len(year_1959))     # 12
 ```
 ````
 
-<div class="note-text mt-sm">Positions are counted from 0. <code>len(…)</code>: a function that counts the items and gives the number back.</div>
+<div class="note-text mt-sm">Positions count from 0. <code>len(…)</code> gives the number of items.</div>
 
 <!--
 **Ask:** which month is position 4? May, the highest of the year.
@@ -310,7 +306,7 @@ print(parts[3] + "1")     # 315.711
 
 </div>
 
-<div class="note-text mt-sm"><code>line.split(",")</code>: a function that belongs to the text, written after a dot (a method).</div>
+<div class="note-text mt-sm"><code>line.split(",")</code> is a method, a function of the text written after a dot.</div>
 
 <!--
 **Say:** a file holds bytes; each character is stored as one byte, and `3` is the byte 33. Read as text they are six characters, not yet a number. `split` cuts the line at each comma into a list of 8 texts.
@@ -324,7 +320,7 @@ class: demo
 
 # Text to Number: `float()`
 
-<div class="note-text"><code>str</code>: text. <code>float</code>: a number. <code>int</code>: a whole number, and <code>int("1958") + 1</code> gives <code>1959</code>.</div>
+<div class="note-text"><code>str</code> is text, <code>float</code> a number, <code>int</code> a whole number. <code>int("1958") + 1</code> gives <code>1959</code>.</div>
 
 <PlusTypes src="p4_plustypes" class="fig-fill mt-sm" />
 
@@ -349,7 +345,7 @@ What do `"-9.99" + "1"` and `float("-9.99") + 1` give?
 </template>
 <template #answer>
 
-The text `-9.991`; the number −8.99.
+The first gives the text `-9.991`, the second the number −8.99.
 
 </template>
 </QuickCheck>
@@ -381,13 +377,13 @@ print(count)   # 3
 
 <div class="card card-primary pad-compact mt-md">
 
-The right side first, with the value `count` has now; then the name goes on the result. Not an equation.
+The right side is worked out first, with the value `count` has now. Then the name moves to the result.
 
 </div>
 
 <!--
 **Do:** the room says the value of `count` aloud at each line: 0, 1, 2, 3.
-**Say:** the same name on both sides of `=`: the old value goes in, the new one comes out.
+**Say:** the same name on both sides of `=`: the old value goes in, the new one comes out. It is not an equation.
 (~1.5 min)
 -->
 
@@ -454,10 +450,8 @@ Adds one.
 
 </div>
 
-<div class="note-text mt-md">Expected totals: 0.31, 0.68, 0.92, 1.23, 1.70; count 5.</div>
-
 <!--
-**Do:** three volunteers. The reader holds five cards, 0.31, 0.37, 0.24, 0.31, 0.47; the two others hold sheets labelled `total` and `count`, both starting at 0, and write each new value with a marker. The room says each total before `total` does.
+**Do:** three volunteers. The reader holds five cards, 0.31, 0.37, 0.24, 0.31, 0.47; the two others hold sheets labelled `total` and `count`, both starting at 0, and write each new value with a marker. The room says each total before `total` does: 0.31, 0.68, 0.92, 1.23, 1.70; count 5.
 **Say:** a start value before the loop, an update inside it, the result after it.
 (~5 min)
 -->
@@ -491,7 +485,7 @@ class: demo
 
 <TraceLoop src="p4_co2" values="year_1959" unit="ppm" class="fig-fill mt-sm" />
 
-<div class="note-text mt-sm"><code>round(x, 2)</code>: a function of two inputs, a number and how many decimals to keep.</div>
+<div class="note-text mt-sm"><code>round(x, 2)</code> keeps 2 decimals of the number.</div>
 
 <!--
 **Do:** "step" twice, the room says each total first (315.58, then 632.07); then "run": the other ten turns, total 3791.78, count 12, printed `12 315.98`.
@@ -566,7 +560,7 @@ co2_mm_mlo.csv, lines 34–35:
 
 </div>
 
-<div class="note-text mt-sm"><code>==</code> asks “equal?”. <code>continue</code>: skip the rest of the block, take the next item.</div>
+<div class="note-text mt-sm"><code>==</code> asks whether two values are equal. <code>continue</code> skips the rest of the block and takes the next item.</div>
 
 <!--
 **Say:** the rule for the mark comes from the file's own header, not from a guess. SIO is Scripps. Negative `sdev`: no information (Scripps, to April 1974) or an interpolated month (NOAA).
@@ -666,7 +660,7 @@ print(count)    # 825
 ```
 ````
 
-<div class="note-text mt-sm">A traceback is Python's report of where it stopped. Its last line says what went wrong.</div>
+<div v-click="1" class="note-text mt-sm">A traceback shows where Python stopped. Its last line says why.</div>
 
 <!--
 **Ask:** before the second step: which line is left that is not data? The header.
@@ -752,9 +746,8 @@ hideInToc: true
 print(825 // 12, 825 % 12)   # 68 9
 ```
 
-<div class="note-text mt-sm">%: what is left after every whole 12 is taken out.</div>
+<div class="note-text mt-sm"><code>%</code> gives what is left after every whole 12 is taken out.</div>
 
-<div v-click="2" class="note-text mt-sm">By calendar year: 10 + 67 × 12 + 11 = 825. <code>//</code> counts rows of twelve, not years.</div>
 
 </div>
 
@@ -777,14 +770,12 @@ hideInToc: true
 |--|--|--|
 | `len(year_1959)` | a list | <code v-click="1">12</code> |
 | `float("315.71")` | a text | <code v-click="1">315.71</code> |
-| `int("1958")` | a text | <code v-click="1">1958</code> |
-| `"1958,3".split(",")` | the text before the dot; where to cut | <code v-click="1">['1958', '3']</code> |
 | `round(315.9817, 2)` | a number; how many decimals | <code v-click="1">315.98</code> |
 | `yearly_mean(rows, 1959)` | the 825 rows; a year | <code v-click="2">315.9816666666667</code> |
 
 </div>
 
-<div v-click="2" class="note-text mt-sm">Python does not come with <code>yearly_mean</code>: we write it.</div>
+<div v-click="2" class="note-text mt-sm">Python has no <code>yearly_mean</code>, so we write it.</div>
 
 <!--
 **Ask:** what goes in and what comes out, line by line? The first click shows five results.
@@ -835,7 +826,7 @@ print(round(yearly_mean(rows, 2025), 2))   # 427.35
 ```
 ````
 
-<div class="note-text mt-sm"><code>def</code> names a block and its inputs; <code>return</code> hands the result back.</div>
+<div class="note-text mt-sm"><code>def</code> names a block and its inputs. <code>return</code> hands the result back.</div>
 
 <!--
 **Ask:** what changes for 2025? One number in the call.
@@ -850,7 +841,7 @@ class: demo
 
 # A Ten-Year Step Along the Yearly **Means**
 
-<div class="note-text">67 yearly means, 1959–2025. The step: the mean <em>n</em> years later minus the mean of the start year.</div>
+<div class="note-text">67 yearly means, 1959–2025. A step is the mean <em>n</em> years later minus the start year's mean.</div>
 
 <RiseStep src="p4_co2" :from="1959" :years="10" unit="ppm" y-label="yearly mean CO₂ (ppm)" class="fig-fill mt-sm" />
 
@@ -907,7 +898,6 @@ hideInToc: true
 (yearly_mean(rows, 1969) - yearly_mean(rows, 1959)) / 10
 ```
 
-<div v-click class="note-text mt-sm">Back: 0.86 ppm per year × 10 years = 8.6 ppm; 2.63 × 10 = 26.3 ppm.</div>
 
 <!--
 **Say:** 26.34 ÷ 8.64 = 3.05: three times as fast. Per decade: 8.6 and 26.3 ppm, the numbers of the opening.
@@ -962,27 +952,25 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Four Checks of the Machine's **Script**
+# Three Checks of the Machine's **Script**
 
 <MachineCheck part="check"
-  verify="825 rows read; the mean of 1959 by hand, 315.98 ppm"
-  validate="a decade is 120 months: the first holds 22 in two runs, the last 83 in all three">
+  verify="All 825 rows are read. The mean of 1959 by hand is 315.98 ppm."
+  validate="A decade is 120 months. Two runs give the first 22, and all three give the last 83.">
 
 | Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
 | Rows read | 825 | 825 | 825 | 825 |
 | Months, first and last decade | 120, 120 | 22, 83 | 22, 83 | 120, 83 |
 | Mean of 1959 | 3791.78 ÷ 12 = 315.98 | – | 315.98 | 315.98 |
-| Mean of 2025 | 5128.19 ÷ 12 = 427.35 | 427.35 | 427.35 | 427.35 |
 
 </MachineCheck>
 
-<div class="note-text mt-sm">Runs 1 and 2: <code>d["decade"] = (d["year"] // 10) * 10</code></div>
 
 <!--
 **Say:** count the rows first; then the months in each group; then one year by hand, from twelve numbers of the file.
 **Ask:** which of the checks fails? The months per group: 22 and 83, not 120.
-**Say:** run 2 also printed the hand numbers, 8.64 and 26.34, as a side check; it led with the fitted lines.
+**Say:** run 2 also printed the hand numbers, 8.64 and 26.34, as a side check; it led with the fitted lines. The mean of 2025 agrees in all three, 5128.19 ÷ 12 = 427.35.
 (~3 min)
 -->
 
@@ -991,7 +979,7 @@ hideInToc: true
 class: fill
 ---
 
-# Decades Cut at 1960, 1970, …: 22 and 83 **Months**
+# The Machine's Decades Hold 22 and 83 **Months**
 
 <div class="grid-2 gap-md mt-sm">
 
@@ -1013,12 +1001,13 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_decades.svg">
 
-<div class="note-text mt-sm">Runs 1 and 2 printed this change too: 4.64 and 4.6 ppm. By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
+<div class="note-text mt-sm">Runs 1 and 2 report 4.64 and 4.6 ppm. By hand, 1959 to 1969 gives 8.64 ppm.</div>
 
 <!--
-**Say:** the machine's line, on one year: `1958 // 10` counts the whole tens, 195; times 10 it is 1950, the group's name. 2026 gives 2020.
+**Say:** runs 1 and 2 cut the decades with `d["decade"] = (d["year"] // 10) * 10`. The line, on one year: `1958 // 10` counts the whole tens, 195; times 10 it is 1950, the group's name. 2026 gives 2020.
 **Say:** then the months, a line a click: 10 of 1958 and 12 of 1959; six full years, 2020 to 2025, and 11 months of 2026.
-**Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months. Half of 22 is 11 months to the end of 1959, half of 120 is 60 months into the 1960s: 11 + 60 = 71 months, 5.9 years.
+**Say:** the 4.64 and 4.6 ppm are the change of these means; the 8.64 by hand is 1959 to 1969, 120 months.
+**Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months. Half of 22 is 11 months to the end of 1959, half of 120 is 60 months into the 1960s: 11 + 60 = 71 months, 5.9 years.
 **If asked:** 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months, near the 8.64 of 1959 to 1969.
 (~2 min)
 -->
@@ -1158,7 +1147,7 @@ $ python sdev_mean.py
 
 <div class="note-text mt-sm">
 
-Without the `if`: `825 -1.99`, the sheet's `AVERAGE`.
+Without the `if`, the script prints `825 -1.99`, the sheet's `AVERAGE`.
 
 </div>
 
@@ -1207,7 +1196,6 @@ hideInToc: true
 
 | uproot, on conda-forge | |
 |--|--|
-| Files | Python modules |
 | Name and version | `uproot` 5.7.9 |
 | Needs | `awkward`, `cramjam`, `numpy`, `fsspec`, `packaging`, `xxhash`, `typing_extensions` |
 | Added to a Python-only environment | 21 packages, 29.5 MB (Linux) |
@@ -1224,7 +1212,7 @@ $ conda install uproot
 
 </div>
 
-<div class="note-text mt-sm"><code>conda</code>: a package manager. It installs packages from a channel, here conda-forge.</div>
+<div class="note-text mt-sm"><code>conda</code> is a package manager. It installs packages from a channel, here conda-forge.</div>
 
 <!--
 **Say:** uproot is a Python package that reads the files of ROOT, the analysis program of CERN. One package asked for, 21 installed: conda reads what each needs.
@@ -1239,7 +1227,7 @@ class: demo
 
 # An Environment: One Python and Its **Packages**
 
-<div class="note-text"><code>conda create -n analysis python=3.14</code>: a new environment, a folder of its own.</div>
+<div class="note-text"><code>conda create -n analysis python=3.14</code> makes a new environment, a folder of its own.</div>
 
 <SearchOrder src="p4_search" mode="python" place="place" class="fig-fill mt-sm" />
 
@@ -1292,7 +1280,7 @@ python is …/envs/analysis/bin/python
 
 </div>
 
-<div class="note-text mt-sm"><code>PATH</code>: the folders the shell searches, the first one first. <code>…</code>: Miniforge's folder. In Git Bash: <code>…/envs/analysis</code>, without <code>bin</code>.</div>
+<div class="note-text mt-sm"><code>PATH</code> lists the folders the shell searches, first to last. <code>…</code> stands for Miniforge's folder.</div>
 
 <!--
 **Live:** in a terminal, `echo $PATH | tr ':' '\n'` and `type python`; then `conda activate analysis` and the same two lines: the prompt changes from `(base)` to `(analysis)`. The two cards on the clicks are the fallback.
@@ -1307,14 +1295,14 @@ hideInToc: true
 class: demo
 ---
 
-# The Machine's **Script** in `analysis`: `ModuleNotFoundError`
+# The Machine's **Script** Stops in `analysis`
 
 <TracebackSteps src="p4_tracebacks" case="2" choose start="what,where" class="fig-fill mt-sm" />
 
 <!--
 **Do:** it opens read: what (`ModuleNotFoundError: No module named 'numpy'`), where (`machine_rise.py`, line 2, the `import`); the panel asks "the script, or the environment?", the two buttons on.
 **Ask:** what has to change, the script or the environment?
-**Do:** press the room's choice, then the other; the traceback dims and the panel under it shows the change and the run after it. "edit the script": rewritten with the standard library only, as `rise.py`; `python rise.py` prints `825 8.64 26.34`. "install into analysis": `conda install numpy pandas matplotlib`, 3 packages asked for, 115 installed (Linux); `python machine_rise.py co2_mm_mlo.csv` gets past its three imports and gives the machine's fitted lines, 8.1 and 26.2 ppm per decade (slide 36): another method, so other numbers. The row "fixed by" says which of the two changed.
+**Do:** press the room's choice, then the other; the traceback dims and the panel under it shows the change and the run after it. "edit the script": rewritten with the standard library only, as `rise.py`; `python rise.py` prints `825 8.64 26.34`. "install into analysis": `conda install numpy pandas matplotlib`, 3 packages asked for, 115 installed (Linux); `python machine_rise.py co2_mm_mlo.csv` gets past its three imports and gives the machine's fitted lines, 8.1 and 26.2 ppm per decade (slide 37): another method, so other numbers. The row "fixed by" says which of the two changed.
 **Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy. The script imports NumPy, pandas and Matplotlib; NumPy comes first, so the traceback names it alone.
 **Say:** both ways work. `rise.py` imports none of the three packages, so the environment stays as it was; the install changes the environment, and a changed environment has to be written down: the next slide.
 (~3.5 min)
@@ -1386,7 +1374,7 @@ Laptop 2 stops on `import uproot` with `ModuleNotFoundError`; laptop 1 runs it.
 </template>
 <template #answer>
 
-The package, in laptop 2's environment: install it, or rebuild it from `environment.yml`.
+Laptop 2's environment lacks `uproot`: install it, or rebuild from `environment.yml`.
 
 </template>
 </QuickCheck>
@@ -1412,7 +1400,7 @@ class: cern
 
 </div>
 
-<div class="note-text mt-sm">opendata.cern.ch/record/6004 · opendata.cern.ch/record/30522</div>
+<div class="note-text mt-sm">The records: opendata.cern.ch/record/6004 and opendata.cern.ch/record/30522.</div>
 
 <!--
 **Say:** CMSSW is the software of the CMS experiment; a release is one numbered version of all of it. The record of 2012 names the release that reads it, as `environment.yml` names our Python. The record of 2016 needs no CMSSW: CMS's getting-started page for these files names uproot.
@@ -1465,11 +1453,11 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Part | You can now |
+| Part | The main point |
 |--|--|
-| Script | say what `AVERAGE` does with a mark, and what a script records that a sheet does not |
-| Program | read a loop value by value; keep a running total and a count; skip a mark with `if`; read a file line by line; work out a rate |
-| Environments | say where `import` looks; make an environment and write it down; read a traceback from the last line up |
+| Script | `AVERAGE` counts a mark as a value. A script writes down each step. |
+| Program | A loop keeps a total and a count, and `if` skips a mark. A traceback is read from its last line. |
+| Environments | `import` looks in three places. `environment.yml` writes the environment down. |
 
 </div>
 
@@ -1493,7 +1481,7 @@ class: demo
 
 # A Mean over 12 Months Removes the Yearly **Cycle**
 
-<div class="note-text">Window 12: the mean of a month and the 11 before it. Whole record, falls: 306 of 824 months at window 1, 8 of 813 at 12.</div>
+<div class="note-text">Window 12 is the mean of a month and the 11 before it. Over the whole record, CO₂ falls in 306 of 824 months at window 1 and in 8 of 813 at window 12.</div>
 
 <SmoothingWindow src="p4_co2" unit="ppm" step="month" mode="trailing" :window="1" zoom-from="2016-01" y-label="CO₂ (ppm)" instruction="Slide to 12 months." class="fig-fill mt-sm" />
 
@@ -1535,7 +1523,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A float holds the nearest binary fraction; <code>sum</code> adds with compensation, the loop does not.</div>
+<div class="note-text mt-sm">A float holds the nearest binary fraction. <code>sum</code> adds with compensation; the loop does not.</div>
 
 ---
 hideInToc: true
