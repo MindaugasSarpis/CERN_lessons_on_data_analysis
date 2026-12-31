@@ -456,7 +456,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | temperature | T in softmax: low picks the top word, high spreads the choice. | [Lecture 14, slide 52](lectures/lecture_14.md) |
 | terminal | The window that shows text and passes what is typed to the shell. | [Lecture 3, slide 9](lectures/lecture_3.md); also Lecture 3 (2026), slide 52 |
 | test | A small program that runs a function on a known input and compares the result with the known answer. | [Lecture 11, slide 26](lectures/lecture_11.md) |
-| test set | The rows kept apart to measure a classifier once it is trained. | [Lecture 14, slide 27](lectures/lecture_14.md) |
+| test set | The rows kept apart to measure a classifier once it is trained. | [Lecture 14, slide 4](lectures/lecture_14.md) |
 | text editor | A program that shows a file's characters and writes them back, nothing added. | Lecture 2 (2026), slide 43 |
 | text format | A file whose bytes are characters: readable by eye, larger, slower to read. | [Lecture 2, slide 32](lectures/lecture_2.md) |
 | threshold | The cut on a score: above it, signal. | [Lecture 14, slide 11](lectures/lecture_14.md) |
@@ -470,7 +470,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | tool call | Text written by the model that the tool around it carries out, here a program that it runs; the result is appended to the text. | [Lecture 14, slide 56](lectures/lecture_14.md) |
 | toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | [Lecture 9, slide 34](lectures/lecture_9.md) |
 | traceback | Python's report of an error: the lines it was running, the last one first to read at the bottom. | [Lecture 4, slide 26](lectures/lecture_4.md) |
-| training set | The rows a classifier learns from. | [Lecture 14, slide 27](lectures/lecture_14.md) |
+| training set | The rows a classifier learns from. | [Lecture 14, slide 7](lectures/lecture_14.md) |
 | transistor | A switch with no moving parts, turned on and off by a voltage. | [Lecture 2, slide 36](lectures/lecture_2.md) |
 | trigger | The decision, crossing by crossing, which to keep. | [Lecture 12, slide 55](lectures/lecture_12.md); also [Lecture 13, slide 8](lectures/lecture_13.md), Lecture 2 (2026), slide 11, Lecture 9 (2026), slide 19 |
 | truth table | Every combination of a gate's inputs with its output. | [Lecture 2, slide 13](lectures/lecture_2.md) |

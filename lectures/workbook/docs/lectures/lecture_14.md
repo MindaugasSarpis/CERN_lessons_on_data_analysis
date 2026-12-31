@@ -975,10 +975,13 @@ signal by both rules that read it.
     names the sentence in its first lines: ask the room to leave the page
     closed until slide 42.
 
-    **Skip list, in this order:** slide 50, the parts of GPT-2 (2 min; say
-    its sentence on the context on slide 56); slide 39, which word follows
-    which (1.5 min; the demo of slide 40 shows the same counts); the press
-    on the cost of a miss on slide 11 (1 min). 118.5 min without them.
+    **Skip list, in this order** (also in the cover slide's note): slide 50,
+    the parts of GPT-2 (2 min; say its sentence on the context on slide 56);
+    slide 39, which word follows which (1.5 min; the demo of slide 40 shows
+    the same counts); slide 53, the shares at five temperatures (3 min; slide
+    52 says that a reply is drawn); slide 33, rows right at each cut (1.5 min;
+    slide 32 gives N<sub>sig</sub> ÷ √N<sub>bkg</sub>); the press on the cost of a miss on
+    slide 11 (1 min). 116.5 min without them.
 
     **A Business School block** takes slides 1–34 alone. Slides 35–59 need
     u = w₁x₁ + w₂x₂ + b (slide 13, for slide 46), e and ln (slides 17 and
