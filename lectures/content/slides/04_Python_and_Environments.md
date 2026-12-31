@@ -76,7 +76,7 @@ class: demo
 
 # The Mean of `sdev` in a **Spreadsheet**
 
-<div class="note-text"><code>sdev</code> is how much the days of one month differ, in ppm. A value below 0 marks a month without one.</div>
+<div class="note-text"><code>sdev</code> is how much the days of one month differ, in ppm.</div>
 
 <AverageWithMark src="p4_co2" :script="false" class="fig-fill mt-sm" />
 
@@ -377,13 +377,13 @@ print(count)   # 3
 
 <div class="card card-primary pad-compact mt-md">
 
-The right side is worked out first, with the value `count` has now. Then the name moves to the result.
+The right side is worked out first, with the value `count` has now.
 
 </div>
 
 <!--
 **Do:** the room says the value of `count` aloud at each line: 0, 1, 2, 3.
-**Say:** the same name on both sides of `=`: the old value goes in, the new one comes out. It is not an equation.
+**Say:** the same name on both sides of `=`: the old value goes in, the new one comes out, and the name moves to the result. It is not an equation.
 (~1.5 min)
 -->
 
