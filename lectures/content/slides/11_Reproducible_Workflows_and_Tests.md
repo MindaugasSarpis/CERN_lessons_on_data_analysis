@@ -766,6 +766,10 @@ hideInToc: true
 
 <FormulaSteps class="mt-sm" steps="
   |\text{result} − \text{expected}| \le \text{tolerance}
+  |1.0474999999999999 − 1.0475| \le 10^{−9}
+  2.2 \times 10^{−16} \le 10^{−9} \quad \text{true}
+  |1.3967 − 1.0475| \le 10^{−9}
+  0.35 \le 10^{−9} \quad \text{false}
 " />
 
 ```py {monaco-run} {autorun:false}
@@ -777,7 +781,7 @@ print(size, size <= 1e-9)  # 2.2...e-16 True
 <div class="note-text mt-sm">10⁻⁹: far above the rounding, 2.2 × 10⁻¹⁶; far below the last digit written, 0.0001.</div>
 
 <!--
-**Do:** ▶.
+**Do:** click through, then ▶.
 **Say:** the tolerance is chosen far above the rounding, 10⁻¹⁶, and far below the last digit written, 0.0001 °C.
 (~2 min)
 -->

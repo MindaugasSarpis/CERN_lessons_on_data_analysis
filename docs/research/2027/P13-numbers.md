@@ -378,6 +378,23 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | `fibre_core_index` | "The core index is ≈ 1.4475" | https://www.rp-photonics.com/fibers.html |
 | `fibre_rule_of_thumb` | "will travel at around 200,000 kilometers per second" | https://en.wikipedia.org/wiki/Optical_fiber (wikitext through the API) |
 | `codata_c` | "299 792 458 m s -1" | https://physics.nist.gov/cgi-bin/cuu/Value?c |
+| `wr_accuracy` | "sub-nanosecond accuracy and picoseconds precision of synchronization" | https://white-rabbit.web.cern.ch/ |
+| `wr_nodes` | "connecting thousands of nodes" | https://white-rabbit.web.cern.ch/ |
+| `wr_distance` | "typical distances of 10 km between network elements" | https://white-rabbit.web.cern.ch/ |
+| `wr_gigabit` | "Gigabit rate of data transfer" | https://white-rabbit.web.cern.ch/ |
+| `wr_ieee` | "This extension has been incorporated into the new 2019 revision of IEEE 1588 standard" | https://white-rabbit.web.cern.ch/ |
+| `ohl_freedoms` | "support the freedom to use, study, modify, share and distribute hardware designs" | https://cern-ohl.web.cern.ch/ |
+| `ohl_v2` | "The current version is version 2" | https://cern-ohl.web.cern.ch/ |
+| `ohl_s` | "CERN-OHL-S (strongly reciprocal" | https://cern-ohl.web.cern.ch/ |
+| `ohl_w` | "CERN-OHL-W (weakly reciprocal" | https://cern-ohl.web.cern.ch/ |
+| `ohl_p` | "CERN-OHL-P (permissive" | https://cern-ohl.web.cern.ch/ |
+| `cvmfs_mount` | "Files and directories are hosted on standard web servers and mounted in the universal namespace /cvmfs." | https://cernvm.cern.ch/fs/ |
+| `cvmfs_readonly` | "CernVM-FS is implemented as a POSIX read-only file system in user space" | https://cernvm.cern.ch/fs/ |
+| `cvmfs_http` | "CernVM-FS uses outgoing HTTP connections only" | https://cernvm.cern.ch/fs/ |
+| `cvmfs_on_demand` | "It transfers data and meta-data on demand and verifies data integrity by cryptographic hashes." | https://cernvm.cern.ch/fs/ |
+| `geant4_energy` | "over an energy range that starts from milli-eV (for thermal neutrons), eV (electrons) or typically keV (hadrons), up to hundreds of GeV (or even in part up to 100 TeV)" | https://geant4.web.cern.ch/about/ |
+| `geant4_release` | "04 Dec 2026 Release 11.5" | https://geant4.web.cern.ch/ |
+| `geant4_paper_2003` | "Geant4 - A Simulation Toolkit , S. Agostinelli et al., Nucl. Instrum. Meth. A 506 (2003) 250-303" | https://geant4.web.cern.ch/ |
 | `tlc_parquet` | "the parquet schema" | https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page |
 | `tlc_licence` | "License http://www1.nyc.gov/home/terms-of-use.page" | https://registry.opendata.aws/nyc-tlc-trip-records-pds/ |
 
@@ -413,6 +430,11 @@ AMD Ryzen 7 9800X3D 8-Core Processor, 16 logical cores, Linux 6.18.58.1-microsof
 | web:codata_c | https://physics.nist.gov/cgi-bin/cuu/Value?c | 7917 | `596186765a19203e6f7b6dd019b145dd3b9dd7d5d50c1459473198149d1894ec` |
 | web:tlc | https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page | 146158 | `62719d58f66b0bdd0628896550367f9af9e37add75a38aefec1bd4aaf49a0472` |
 | web:tlc_aws | https://registry.opendata.aws/nyc-tlc-trip-records-pds/ | 7985 | `7ad5fe372a36fd541cd0e1da1a20934372af69c4a9649d1366947b7ce7c00329` |
+| web:white_rabbit | https://white-rabbit.web.cern.ch/ | 7067 | `50c6999f5518d71e31362a80347a38b35ecadbdbb8c9215e9fe1a2da8e6f8c7f` |
+| web:cern_ohl | https://cern-ohl.web.cern.ch/ | 285713 | `d4b967fddb3ffcf4e1c91a3cd36b53427dcf78f1350dd979b33b81f6005b0c81` |
+| web:cvmfs | https://cernvm.cern.ch/fs/ | 30091 | `0585cef3e63fa33fd2e785104463dee0b51ec3006f60f5347e4ad87eecab0a76` |
+| web:geant4 | https://geant4.web.cern.ch/ | 34041 | `df38a59f155710fda408666294a2cfd878e3c7c6eabb1aeae16c9ad0d395a9e5` |
+| web:geant4_about | https://geant4.web.cern.ch/about/ | 14375 | `8a01da3853dd4adec4e7d490f1ed3bf513c5ff0f422c07b2d3f747374b0b8cfe` |
 | yellow_tripdata_2024-01.parquet | https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet | 49961641 | `c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510` |
 | green_tripdata_2024-01.parquet | https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-01.parquet | 1362284 | `1512a953bed564ac68dcb622827424dfb4f68ad93c2a4572e50ef6ab0b09c1ad` |
 | green_tripdata_2024-02.parquet | https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-02.parquet | 1283805 | `cb7eb405ee7e795c9fd6b8ad1b291f46f4e0a1cd60a57067b0aaca2420e8bc5d` |

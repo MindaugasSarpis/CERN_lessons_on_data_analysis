@@ -1374,13 +1374,18 @@ hideInToc: true
 
 # Clocks That Agree Within a Nanosecond: White **Rabbit**
 
-<div class="card card-primary pad-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-md">
 
-Developed at CERN to give the accelerators one clock over ordinary network fibre, to within a nanosecond; its designs are open hardware.
+| White Rabbit | |
+|--|--|
+| **under 1 ns** | between the clocks |
+| **picoseconds** | precision |
+| **10 km** | a typical link |
+| **thousands** | of nodes |
 
 </div>
 
-<div class="note-text mt-md">ohwr.org/project/white-rabbit</div>
+<div class="note-text mt-md">In IEEE 1588 since 2019 · white-rabbit.web.cern.ch</div>
 
 ---
 hideInToc: true
@@ -1388,13 +1393,17 @@ hideInToc: true
 
 # The CERN Open Hardware **Licence**
 
-<div class="card card-primary pad-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-md">
 
-A licence for circuit designs, as open-source licences are for code: anyone may study, change, make and sell the design, and changes are shared.
+| Version 2, three variants | |
+|--|--|
+| **CERN-OHL-S** | strongly reciprocal |
+| **CERN-OHL-W** | weakly reciprocal |
+| **CERN-OHL-P** | permissive |
 
 </div>
 
-<div class="note-text mt-md">ohwr.org/cernohl</div>
+<div class="note-text mt-md">Free to use, study, modify and share · cern-ohl.web.cern.ch</div>
 
 ---
 hideInToc: true
@@ -1402,13 +1411,18 @@ hideInToc: true
 
 # One Software Folder for Every Site: **CVMFS**
 
-<div class="card card-primary pad-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-md">
 
-`/cvmfs` is a read-only folder seen by every grid site, holding numbered software releases; a job names its release and finds the same files everywhere.
+| CVMFS | |
+|--|--|
+| **`/cvmfs`** | one read-only folder |
+| **HTTP** | from ordinary web servers |
+| **on demand** | a file comes when read |
+| **hashes** | every file checked |
 
 </div>
 
-<div class="note-text mt-md">cernvm.cern.ch/fs</div>
+<div class="note-text mt-md">The same software at every grid site · cernvm.cern.ch/fs</div>
 
 ---
 hideInToc: true
@@ -1416,13 +1430,18 @@ hideInToc: true
 
 # Simulated Collisions: **Geant4**
 
-<div class="card card-primary pad-compact mt-md">
+<div class="card card-primary pad-compact table-compact mt-md">
 
-A toolkit written at CERN with partners that follows particles through matter, step by step; the experiments simulate their detectors with it on the grid's Tier 2 sites.
+| Geant4 | |
+|--|--|
+| **milli-eV** | thermal neutrons, the lowest energies |
+| **100 TeV** | the highest, for some processes |
+| **2003** | its first paper |
+| **11.5** | release of 4 December 2026 |
 
 </div>
 
-<div class="note-text mt-md">geant4.web.cern.ch</div>
+<div class="note-text mt-md">Particles followed through matter, step by step · geant4.web.cern.ch</div>
 
 ---
 hideInToc: true
