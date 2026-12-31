@@ -1131,11 +1131,11 @@ class: demo
 
 <div class="note-text"><code>027d3e9</code> joins two lines of commits: hers and his both stay in the history.</div>
 
-<CommitGraph stage="together" scene="shared" src="p5_practice_repo" class="fig-fill mt-sm" />
+<CommitGraph stage="together" scene="shared" :start="2" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before "merge": how many parents will the merge commit have?
-**Do:** "commit" (Tomas, `983a52e`, 11:40), "commit" (Smiltė, `2e9914a`, 11:45): two dots from `2bf681e`; "merge": `027d3e9`, "2 parents". Under it Git draws the same commits with characters, newest on top: `*` is a commit, the strokes are the lines to the parents.
+**Ask:** the slide opens on the two commits made on `2bf681e`: Tomas's `983a52e` (11:40) and Smiltė's `2e9914a` (11:45). How many parents will the merge commit of the slide before have?
+**Do:** "merge": `027d3e9`, "2 parents". Under it Git draws the same commits with characters, newest on top: `*` is a commit, the strokes are the lines to the parents.
 **Say:** every commit so far had one parent, the first none. Tomas's and Smiltė's commits have the same parent, `2bf681e`. The merge is a commit made on both: its parents are `2e9914a`, hers, first, and `983a52e`, his. `main` stands on it, and from it every older commit is reached.
 (~2 min)
 -->

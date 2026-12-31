@@ -24,7 +24,8 @@
     start   the number of steps already played when the slide opens (default
             0); reset goes back to it, and the instruction names only the
             steps left. fork 1: the three commits of 11 December drawn, the
-            pull request next; alone 2: aad8806, f89c96f, 2e63716 drawn
+            pull request next; alone 2: aad8806, f89c96f, 2e63716 drawn;
+            shared 2: both commits on 2bf681e drawn, the merge next
     syncId  a suffix for a second copy on one slide
 
   The three histories
@@ -133,9 +134,10 @@ function press(id) { if (steps.value[k.value]?.id === id) state.k = k.value + 1 
 const TIMES = ['', 'once', 'twice', 'three times', 'four times']
 const instruction = computed(() => {
   const left = (story.value?.verbs ?? []).slice(props.start)
-  if (kind === 'fork' && props.start > 0) {          // the steps left, in order
+  if (kind !== 'alone' && props.start > 0) {          // the steps left, in order
     const names = left.map((v) => LABEL[v])
-    return `Press ${names.slice(0, -1).join(', ')}${names.length > 1 ? ', then ' : ''}${names[names.length - 1]}.`
+    const tail = kind === 'shared' ? ' Count the parents.' : ''
+    return `Press ${names.slice(0, -1).join(', ')}${names.length > 1 ? ', then ' : ''}${names[names.length - 1]}.${tail}`
   }
   if (kind !== 'alone') return {
     fork: 'Press the lit step. Count the lines into each new dot.',
