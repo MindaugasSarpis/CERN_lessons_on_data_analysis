@@ -332,7 +332,7 @@ const label = computed(() => (ready.value
 .jtd-total.jtd-first { fill: var(--demo-c1); }
 .jtd-wait { fill: var(--demo-c2); }
 .jtd-send { fill: var(--demo-c4); }
-.jtd-compute { fill: var(--demo-c3); }
+.jtd-compute { fill: var(--demo-c6); }    /* not c3: that is --demo-mark */
 .jtd-name { fill: var(--fg); font-weight: 700; }
 .jtd-name.jtd-first { fill: var(--accent); }
 .jtd-part { fill: var(--fg-2); }

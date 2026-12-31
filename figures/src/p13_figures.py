@@ -17,7 +17,8 @@ or a trigger keeps, the signal window and the part of a run that splits in
 C1; the random pairs and the bunches of the second beam in C2; graphics
 cards in C3; CPUs in C5; the part that does not split, the sidebands and the
 reference lines in the dim grey. The sum timed (three_ways and the demo
-ProcessOverhead): the loop C1, four processes C2, one array operation C3.
+ProcessOverhead): the loop C1, four processes C2, one array operation C4
+(not C3: mint is --mark, the one item a figure reads out).
 
 The slide of each figure:
   cut_before_after  A Cut on PT Keeps 3649 of 91 583 Candidates
@@ -66,7 +67,7 @@ FG, FG2, DIM = style.FG, style.FG2, style.DIM
 KEPT = style.C1        # kept by a cut or a level; the signal window; what splits
 PAIRS = style.C2       # random pairs; the second beam
 GPU = style.C3
-ARRAY = style.C3       # one array operation, in the figure of the four times and in ProcessOverhead
+ARRAY = style.C4       # one array operation, in the figure of the four times and in ProcessOverhead
 CPU = style.C5
 FPGA = style.C1
 PX = style.PX_PT       # one slide pixel in points
