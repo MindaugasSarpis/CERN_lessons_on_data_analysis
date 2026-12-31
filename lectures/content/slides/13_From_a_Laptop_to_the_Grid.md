@@ -150,12 +150,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-CMS's first level keeps 110 000 of 40 million crossings a second: one in how many?
+CMS's first level keeps 110 000 of 40 million crossings. One in how many?
 
 </template>
 <template #answer>
 
-40 million ÷ 110 000 = 364: about 1 in 360.
+40 million ÷ 110 000 = 364.
 
 </template>
 </QuickCheck>
@@ -257,12 +257,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-A line through ten points; one comparison on 30 million crossings a second; a decision within 2.5 µs, always.
+A line through ten points, one cut on every crossing, a decision within 2.5 µs?
 
 </template>
 <template #answer>
 
-A CPU; graphics cards; an FPGA.
+CPU, graphics cards, FPGA.
 
 </template>
 </QuickCheck>
@@ -387,10 +387,8 @@ hideInToc: true
 
 <div v-click class="note-text mt-md">After the cut the sidebands hold 256 + 222 = 478, and 478 × 48 ÷ 40 = 574.</div>
 
-<div class="note-text mt-sm">The rows are the truth, the columns the cut's decision.</div>
-
 <!--
-**Do:** read the column "all" first, the counts of the peak slide; click: the sidebands after the cut give 574 random pairs among the 2997 seen, so 2423 D⁰; then "removed" is all minus kept.
+**Do:** the rows are the truth, the columns the cut's decision. Read the column "all" first, the counts of the peak slide; click: the sidebands after the cut give 574 random pairs among the 2997 seen, so 2423 D⁰; then "removed" is all minus kept.
 **Say:** four counts describe any cut: what it kept and what it removed, of what was wanted and of what was not.
 **Ask:** which of the four would the experiment like to be zero?
 (~2 min)
@@ -617,7 +615,7 @@ class: room
 
 ## **2. The room**
 
-Everyone holds one card. Neighbours add in pairs: 16, 8, 4, 2, 1.
+Neighbours add in pairs: 16, 8, 4, 2, 1.
 
 </div>
 
@@ -632,7 +630,7 @@ Everyone holds one card. Neighbours add in pairs: 16, 8, 4, 2, 1.
 </div>
 
 <!--
-**Do:** the 32 cards are on the seats before the lecture (sum 155); the lone adder has the sheet. Start both at once; a phone as a stopwatch; write the two times on the board. Standing up and pairing 2 min; the rounds 3 min; the times and the question 3 min.
+**Do:** the 32 cards are on the seats before the lecture, one each (sum 155); the lone adder has the sheet. Start both at once; a phone as a stopwatch; write the two times on the board. Standing up and pairing 2 min; the rounds 3 min; the times and the question 3 min.
 **Ask:** what did the room wait for between two rounds?
 **Say:** the room wins only if a round takes under a fifth of the lone adder's time.
 (~8 min)
@@ -863,10 +861,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">No number of cores brings the run below 5 s, so the speed-up stays under 100 s ÷ 5 s = 20.</div>
+<div class="note-text mt-md">The run never drops below 5 s, so the speed-up stays under 20.</div>
 
 <!--
-**Say:** from 12 to 16 384 cores, 1365 times the cores, the speed-up grows 2.6 times.
+**Say:** the ceiling is 100 s ÷ 5 s = 20. From 12 to 16 384 cores, 1365 times the cores, the speed-up grows 2.6 times.
 **Say:** the 95 s become 7.92 s on 12 cores, 0.95 s on 100, 0.006 s on 16 384.
 (~2 min)
 -->
@@ -907,10 +905,10 @@ hideInToc: true
   \text{12 cores:} \; \frac{1}{0.043 + 0.957 \div 12} = 8.15 , \quad \text{at most} \; \frac{1}{0.043} = 23.3
 " />
 
-<div class="note-text mt-md">The sum was repeated 1000 times on a Ryzen 7 9800X3D with 16 logical cores, on 22 December 2026.</div>
+<div class="note-text mt-md">The sum was repeated 1000 times on a Ryzen 7 9800X3D, 22 December 2026.</div>
 
 <!--
-**Say:** the law on this deck's own sum and this machine's own times: f is measured, not chosen. The same program ran twice, once with one process and once with two; both times include starting the processes. The 27 ms are that overhead and the parts that run one after another.
+**Say:** the machine has 16 logical cores. The law on this deck's own sum and this machine's own times: f is measured, not chosen. The same program ran twice, once with one process and once with two; both times include starting the processes. The 27 ms are that overhead and the parts that run one after another.
 **If asked:** the loop of the demo took 637 ms, this program with one process 633 ms: two timings of the same work differ by a few milliseconds. With 637 in place of 633, f would be 0.964 and the ceiling 28.
 (~2 min)
 -->
@@ -1050,7 +1048,7 @@ hideInToc: true
   \times \, 2 = 16.5 \; \text{ms}
 " />
 
-<div class="note-text mt-md">A round trip is a request there and its answer back. Light in glass fibre travels at about 200 000 km/s.</div>
+<div class="note-text mt-md">A round trip is there and back. Light in glass fibre travels at about 200 000 km/s.</div>
 
 </div>
 
@@ -1123,7 +1121,7 @@ hideInToc: true
 </template>
 <template #answer>
 
-91 583 × 0.042 s = 64 min, against 0.042 + 0.31 = 0.36 s in one request.
+91 583 × 0.042 s = 3846 s = 64 min.
 
 </template>
 </QuickCheck>
@@ -1140,12 +1138,12 @@ class: demo
 
 # A File in Packets from Vilnius to **CERN**
 
-<div class="note-text">A packet is a piece of about 1500 bytes sent on its own. The 3.9 MB file is 2618 packets.</div>
+<div class="note-text">A packet is a piece of about 1500 bytes sent on its own.</div>
 
 <PacketRoute src="p13_route" :size-bytes="3926142" :rtt-ms="42" :mbit="100" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on 3.9 MB at 100 Mbit/s and 42 ms: 0.042 + 0.314 = 0.36 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.042 + 0.031 = 0.07 s, "waiting is the larger part". Press "one request per row": 91 583 requests, 91 583 packets of about 43 bytes of the file each, and 64 min for the 3.9 MB, the quick check's number; the faster link does not shorten it.
+**Do:** the 3.9 MB file is 2618 packets. The demo opens on 3.9 MB at 100 Mbit/s and 42 ms: 0.042 + 0.314 = 0.36 s, "sending is the larger part". Bandwidth to 1 Gbit/s: 0.042 + 0.031 = 0.07 s, "waiting is the larger part". Press "one request per row": 91 583 requests, 91 583 packets of about 43 bytes of the file each, and 64 min for the 3.9 MB, the quick check's number; the faster link does not shorten it.
 **Say:** two numbers describe a link: how much it carries a second, and how long one answer takes. The web was written at CERN to move documents between institutes: the proposal of the quote.
 (~3 min)
 -->
