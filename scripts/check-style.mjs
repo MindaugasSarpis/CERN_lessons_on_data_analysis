@@ -274,7 +274,8 @@ export function checkDeck(slides, opts = {}) {
   // (Lecture 1, 2027: the part "CERN and Its Data" of the run sheet of 31 Dec 2026).
   const firstCard = slides.findIndex((s) => /<DataCard\b/.test(s.content));
   const secondSection = sections.length > 1 ? sections[1].n - 1 : slides.length;
-  const openingPart = layoutOf(2) === 'section' && firstCard > 2 && firstCard < secondSection;
+  const opening = [2, 3].find((k) => layoutOf(k) === 'section');   // the opening part's section: third slide, or fourth after an opening clip
+  const openingPart = opening != null && firstCard > opening && firstCard < secondSection;
   if (!(firstCard > -1 && firstCard < 4) && !openingPart) add(0, 'data-card', 'no <DataCard> among the first four slides, nor right after an opening part');
   const quick = main.reduce((k, { s }) => k + (s.content.match(/<QuickCheck\b/g) || []).length, 0);
   if (quick < 4 || quick > 6) add(0, 'quick-check', `${quick} Quick checks on the main path, 4 to 6`);
