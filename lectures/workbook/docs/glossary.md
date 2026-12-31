@@ -15,7 +15,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | adding in squares | Independent spreads add as the sides of a right angle: √(3² + 4²) = 5. | [Lecture 8, slide 30](lectures/lecture_8.md) |
 | address | The number of a memory cell. | [Lecture 2, slide 45](lectures/lecture_2.md) |
 | algorithm | A finite list of exact steps from an input to an output. | [Lecture 12, slide 6](lectures/lecture_12.md); also Lecture 3 (2026), slide 6 |
-| Amdahl's law | The speed-up when only the share f of the work splits: 1 ÷ ((1 − f) + f ÷ cores). | [Lecture 13, slide 40](lectures/lecture_13.md) |
+| Amdahl's law | The speed-up when only the share f of the work splits: 1 ÷ ((1 − f) + f ÷ cores). | [Lecture 13, slide 41](lectures/lecture_13.md) |
 | analysis note | The internal document that records every step and check of an analysis before it is published. | [Lecture 10, slide 50](lectures/lecture_10.md) |
 | analysis preservation | Keeping the data, code and environment of an analysis so it can be run again years later. | [Lecture 11, slide 45](lectures/lecture_11.md) |
 | anomaly | A temperature minus its baseline (reference period). | [Lecture 11, slide 3](lectures/lecture_11.md) |
@@ -35,12 +35,12 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| background | The candidates from everything else. | [Lecture 10, slide 7](lectures/lecture_10.md); also [Lecture 13, slide 17](lectures/lecture_13.md) |
+| background | The candidates from everything else. | [Lecture 10, slide 7](lectures/lecture_10.md); also [Lecture 13, slide 18](lectures/lecture_13.md) |
 | bandwidth | How many bytes a link carries a second. | [Lecture 13, slide 7](lectures/lecture_13.md) |
 | base rate | The share with the condition before any test. | [Lecture 7, slide 45](lectures/lecture_7.md) |
 | baseline (classifier) | The accuracy of a rule that ignores the features. | [Lecture 14, slide 7](lectures/lecture_14.md) |
 | baseline (reference period) | The mean over a reference period, from which anomalies are counted. | [Lecture 11, slide 13](lectures/lecture_11.md) |
-| batch system | A queue that runs jobs on many computers as they become free. | [Lecture 3, slide 58](lectures/lecture_3.md); also [Lecture 13, slide 52](lectures/lecture_13.md) |
+| batch system | A queue that runs jobs on many computers as they become free. | [Lecture 3, slide 58](lectures/lecture_3.md); also [Lecture 13, slide 53](lectures/lecture_13.md) |
 | Bayes' rule | Turns a conditional probability around: $P(B \mid A) = P(A \mid B)\,P(B)/P(A)$. | Lecture 8 (2026), slide 74 |
 | bias | The constant term of a neuron's sum, b, as of a line. | [Lecture 14, slide 13](lectures/lecture_14.md) |
 | bin | An interval of values; a value on an edge goes to the bin on its right. | [Lecture 6, slide 7](lectures/lecture_6.md); also [Lecture 7, slide 5](lectures/lecture_7.md) |
@@ -61,7 +61,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | Term | Meaning | First on |
 | --- | --- | --- |
 | calibration | Setting a detector's scale against something known, such as a known mass. | [Lecture 10, slide 39](lectures/lecture_10.md) |
-| candidate | A combination of particles that may come from the decay looked for. | [Lecture 10, slide 7](lectures/lecture_10.md); also [Lecture 13, slide 17](lectures/lecture_13.md) |
+| candidate | A combination of particles that may come from the decay looked for. | [Lecture 10, slide 7](lectures/lecture_10.md); also [Lecture 13, slide 18](lectures/lecture_13.md) |
 | carry | The 1 passed to the next place when a column's sum is 2 or more. | [Lecture 2, slide 8](lectures/lecture_2.md) |
 | cause | A change in one thing that brings a change in another; a table alone does not show it. | [Lecture 7, slide 61](lectures/lecture_7.md) |
 | CC BY | A licence for any use, as long as the source is credited. | Lecture 2 (2026), slide 34 |
@@ -137,7 +137,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| efficiency | The share of true cases kept. | [Lecture 7, slide 44](lectures/lecture_7.md); also [Lecture 13, slide 20](lectures/lecture_13.md) |
+| efficiency | The share of true cases kept. | [Lecture 7, slide 44](lectures/lecture_7.md); also [Lecture 13, slide 21](lectures/lecture_13.md) |
 | efficient work with data & files | Knowing which file is which: the one as received, never edited, apart from cleaned copies. | Lecture 1 (2026), slide 8 |
 | encoding | The table from characters to bytes; UTF-8 is the usual one. | Lecture 3 (2026), slide 36 |
 | environment | A folder with one Python and the packages installed for it; one per project. | [Lecture 4, slide 46](lectures/lecture_4.md); also Lecture 4 (2026), slide 48, Lecture 5 (2026), slide 55 |
@@ -189,7 +189,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | gradient | For one parameter the slope of S; for two, the two partial derivatives together. | [Lecture 9, slide 19](lectures/lecture_9.md) |
 | gradient descent | Stepping against the slope of S, again and again, until it is smallest. | [Lecture 9, slide 19](lectures/lecture_9.md); also Lecture 9 (2026), slide 39 |
 | `grep` | Keeps the lines that contain a text; `-c` counts them, `-v` keeps the others. | Lecture 4 (2026), slide 29 |
-| grid | Computing centres in many countries joined to run jobs and store data as one. | [Lecture 13, slide 53](lectures/lecture_13.md) |
+| grid | Computing centres in many countries joined to run jobs and store data as one. | [Lecture 13, slide 54](lectures/lecture_13.md) |
 
 ## H
 
@@ -226,14 +226,14 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| job | A program with its request for cores, memory and time, run with nobody watching. | [Lecture 3, slide 58](lectures/lecture_3.md); also [Lecture 13, slide 52](lectures/lecture_13.md) |
+| job | A program with its request for cores, memory and time, run with nobody watching. | [Lecture 3, slide 58](lectures/lecture_3.md); also [Lecture 13, slide 53](lectures/lecture_13.md) |
 | JSON | A way of writing numbers, texts, lists and dictionaries as text, sent between programs. | Lecture 5 (2026), slide 45 |
 
 ## K
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| kept share | The rows a cut keeps ÷ all rows. | [Lecture 13, slide 22](lectures/lecture_13.md) |
+| kept share | The rows a cut keeps ÷ all rows. | [Lecture 13, slide 23](lectures/lecture_13.md) |
 | key | A written rule that matches each number to a shade. | Lecture 1 (2026), slide 31 |
 | known answer | The result a test expects, worked out by hand or from a trusted source. | [Lecture 11, slide 30](lectures/lecture_11.md) |
 
@@ -311,7 +311,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | outlier | A value far from the rest. | [Lecture 7, slide 29](lectures/lecture_7.md) |
 | overfitting | Fitting the scatter: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 50](lectures/lecture_9.md); also Lecture 9 (2026), slide 67 |
 | overflow | A result too large for its bits: it wraps around with no error, 127 + 1 = −128 in 8 bits. | [Lecture 2, slide 21](lectures/lecture_2.md); also Lecture 3 (2026), slide 29 |
-| overhead | The time spent starting and joining the parts of the work, not doing it. | [Lecture 13, slide 35](lectures/lecture_13.md) |
+| overhead | The time spent starting and joining the parts of the work, not doing it. | [Lecture 13, slide 36](lectures/lecture_13.md) |
 
 ## P
 
@@ -320,9 +320,9 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | package | Modules with a name and a version, installed together by a package manager. | [Lecture 4, slide 45](lectures/lecture_4.md); also Lecture 4 (2026), slide 46, Lecture 5 (2026), slide 49 |
 | package channel | Where conda fetches packages from: conda-forge. | [Lecture 4, slide 45](lectures/lecture_4.md) |
 | package manager | A program that installs a package and its dependencies by name: `brew`, `winget`, `conda`. | Lecture 4 (2026), slide 47 |
-| packet | A piece of a file sent on its own over a network, with its address. | [Lecture 13, slide 51](lectures/lecture_13.md) |
+| packet | A piece of a file sent on its own over a network, with its address. | [Lecture 13, slide 52](lectures/lecture_13.md) |
 | palette | The colours of the colour channel: one per name, a scale for an amount, or two hues about a midpoint. | [Lecture 6, slide 41](lectures/lecture_6.md) |
-| parallel | Done at the same time on several cores. | [Lecture 13, slide 28](lectures/lecture_13.md) |
+| parallel | Done at the same time on several cores. | [Lecture 13, slide 29](lectures/lecture_13.md) |
 | parameter | A number a model leaves open, set by the data: μ, or a and b. | [Lecture 9, slide 7](lectures/lecture_9.md); also Lecture 5 (2026), slide 33, Lecture 9 (2026), slide 45 |
 | parametrisation | Describing a thing by a set of numbers: a place by latitude and longitude. | Lecture 2 (2026), slide 21 |
 | parent | The commit before a commit; the first has none, a merge has two. | [Lecture 5, slide 18](lectures/lecture_5.md) |
@@ -351,7 +351,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | pull | A distance from the expected value, counted in error bars; for a fit, the miss divided by its uncertainty. | [Lecture 6, slide 26](lectures/lecture_6.md); also [Lecture 9, slide 38](lectures/lecture_9.md), Lecture 7 (2026), slide 13, Lecture 9 (2026), slide 58 |
 | pull (Git) | Fetches the remote's new commits and merges them into the working folder. | [Lecture 5, slide 38](lectures/lecture_5.md) |
 | pull request | A request to take a branch into a repository, reviewed before it is merged. | [Lecture 5, slide 46](lectures/lecture_5.md); also Lecture 6 (2026), slide 59 |
-| purity | The share of kept cases that are true. | [Lecture 7, slide 44](lectures/lecture_7.md); also [Lecture 13, slide 21](lectures/lecture_13.md) |
+| purity | The share of kept cases that are true. | [Lecture 7, slide 44](lectures/lecture_7.md); also [Lecture 13, slide 22](lectures/lecture_13.md) |
 | push | Sends the remote the commits it lacks. | [Lecture 5, slide 26](lectures/lecture_5.md) |
 
 ## Q
@@ -405,16 +405,16 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | selection sort | A sort that finds the smallest value left and moves it to the front, again and again. | [Lecture 12, slide 37](lectures/lecture_12.md) |
 | semantic versioning | Version numbers as major.minor.patch: major may break old code, minor adds functions, patch only fixes. | Lecture 5 (2026), slide 53 |
 | separator | The character between the values of a row, such as `,` or `;`. | Lecture 1 (2026), slide 12 |
-| sequential | Done one step after another, each waiting for the one before. | [Lecture 13, slide 28](lectures/lecture_13.md) |
+| sequential | Done one step after another, each waiting for the one before. | [Lecture 13, slide 29](lectures/lecture_13.md) |
 | sequential palette | Colours ordered by lightness, for values from low to high, such as `viridis`. | Lecture 7 (2026), slide 56 |
 | set | A dict with keys only: each key once. | [Lecture 12, slide 29](lectures/lecture_12.md) |
 | `set -e` | As line 2 of a script, stops it at the first line that fails. | Lecture 4 (2026), slide 63 |
 | share | The part divided by the whole: 26 ÷ 31 = 0.84, 84%. | [Lecture 1, slide 44](lectures/lecture_1.md); also [Lecture 3, slide 46](lectures/lecture_3.md) |
 | shell | The program that reads a typed line and starts the program it names: zsh or Git Bash. | [Lecture 3, slide 10](lectures/lecture_3.md); also Lecture 3 (2026), slide 52, Lecture 4 (2026), slide 6 |
 | shell variable | A name the shell keeps a value under: `name=value` sets it, `$name` reads it. | Lecture 4 (2026), slide 14 |
-| sideband | A range of mass beside the window, with background only, used to predict the background inside it. | [Lecture 10, slide 11](lectures/lecture_10.md); also [Lecture 13, slide 17](lectures/lecture_13.md) |
+| sideband | A range of mass beside the window, with background only, used to predict the background inside it. | [Lecture 10, slide 11](lectures/lecture_10.md); also [Lecture 13, slide 18](lectures/lecture_13.md) |
 | sigmoid | The curve that turns a score into a number between 0 and 1. | [Lecture 14, slide 18](lectures/lecture_14.md) |
-| signal | The candidates from the decay looked for. | [Lecture 10, slide 7](lectures/lecture_10.md); also [Lecture 13, slide 17](lectures/lecture_13.md) |
+| signal | The candidates from the decay looked for. | [Lecture 10, slide 7](lectures/lecture_10.md); also [Lecture 13, slide 18](lectures/lecture_13.md) |
 | signal window | The range of mass where the signal lies. | [Lecture 10, slide 11](lectures/lecture_10.md) |
 | significance | How many uncertainties the signal stands above zero: z for a yield. | [Lecture 10, slide 21](lectures/lecture_10.md) |
 | significant digits | The digits from the first non-zero one; a ± keeps two: 0.0299096 → 0.030. | Lecture 8 (2026), slide 67 |
@@ -425,7 +425,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | softmax | Turns scores into shares that add to 1, a larger score a larger share. | [Lecture 14, slide 43](lectures/lecture_14.md) |
 | sort | Putting values in order. | [Lecture 12, slide 37](lectures/lecture_12.md) |
 | specification | The question with the rule of the file written into it. | [Lecture 1, slide 56](lectures/lecture_1.md) |
-| speed-up | The time on one core ÷ the time on many. | [Lecture 13, slide 38](lectures/lecture_13.md) |
+| speed-up | The time on one core ÷ the time on many. | [Lecture 13, slide 39](lectures/lecture_13.md) |
 | spread | How far the values lie from their middle. | [Lecture 6, slide 22](lectures/lecture_6.md); also [Lecture 7, slide 24](lectures/lecture_7.md) |
 | squash merge | A merge that turns a branch's commits into one commit with one parent. | [Lecture 5, slide 48](lectures/lecture_5.md) |
 | SSH key | A pair of files: the public one given to GitHub, the private one kept on the laptop, so a push needs no password. | [Lecture 5, slide 26](lectures/lecture_5.md) |
@@ -462,7 +462,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | threshold | The cut on a score: above it, signal. | [Lecture 14, slide 11](lectures/lecture_14.md) |
 | tick | A mark on an axis with its value. | [Lecture 6, slide 18](lectures/lecture_6.md) |
 | tidy table | One observation per row, one variable per column and one value per cell. | Lecture 2 (2026), slide 23 |
-| tier | A level of the grid: CERN's Tier 0, national Tier 1 centres, university Tier 2s. | [Lecture 13, slide 53](lectures/lecture_13.md) |
+| tier | A level of the grid: CERN's Tier 0, national Tier 1 centres, university Tier 2s. | [Lecture 13, slide 54](lectures/lecture_13.md) |
 | time series | Each value at its date, a line between neighbours, so a change reads as a slope. | [Lecture 6, slide 53](lectures/lecture_6.md) |
 | token | A piece of text a language model reads and writes: a word or part of one. | [Lecture 14, slide 37](lectures/lecture_14.md) |
 | tolerance | How far two numbers may differ and still count as equal. | [Lecture 11, slide 27](lectures/lecture_11.md) |
@@ -522,7 +522,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| yield | The number of signal candidates, N<sub>sig</sub>, with its ±. | [Lecture 10, slide 14](lectures/lecture_10.md); also [Lecture 13, slide 17](lectures/lecture_13.md) |
+| yield | The number of signal candidates, N<sub>sig</sub>, with its ±. | [Lecture 10, slide 14](lectures/lecture_10.md); also [Lecture 13, slide 18](lectures/lecture_13.md) |
 
 ## Z
 

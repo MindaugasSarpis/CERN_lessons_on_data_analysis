@@ -139,7 +139,7 @@ const label = computed(() => (ready.value ? `${fmt(P.value.passes)} passes over 
 </script>
 
 <template>
-  <DemoFrame class="pov" :ready="ready" instruction="Give the processes more work; compare the two bars.">
+  <DemoFrame class="pov" :ready="ready" instruction="Give the processes more work and compare the two bars.">
     <template #plot>
       <div class="pov-left">
         <DemoPlot v-slot="{ id }" :box="box" :label="label">

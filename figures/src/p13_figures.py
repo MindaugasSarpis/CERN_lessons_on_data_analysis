@@ -37,7 +37,7 @@ The slide of each figure:
   batch             What a Batch System Does
   tiers             The Worldwide LHC Computing Grid
   job_to_data       The Job Goes to the Data
-  collision_to_plot One LHCb Collision, from the Detector to a Plot
+  collision_chain   One LHCb Collision, from the Detector to a File
   first_website     The First Website: info.cern.ch (For the Curious)
 """
 import csv
@@ -365,7 +365,7 @@ def _error_bar():
     ax.annotate("", xy=(-0.55, n + root), xytext=(-0.55, n),
                 arrowprops=dict(arrowstyle="<->", color=FG, lw=1.1, shrinkA=0, shrinkB=0,
                                 mutation_scale=10))
-    ax.text(-0.51, n + root / 2, r"$\sqrt{3649}$ = 60", color=FG, fontsize=13, ha="left", va="center")
+    ax.text(-0.51, n + root / 2, r"$\sqrt{3649}$ = 60.4", color=FG, fontsize=13, ha="left", va="center")
     ax.text(0.10, n + 5, f"{100 * n / total:.3f}%", color=KEPT, fontsize=14, ha="left", va="bottom")
     ax.annotate("", xy=(0.45, n + root), xytext=(0.45, n),
                 arrowprops=dict(arrowstyle="<->", color=FG, lw=1.1, shrinkA=0, shrinkB=0,
@@ -742,19 +742,14 @@ def _job_to_data():
 
 # ---- the answer ------------------------------------------------------------------------
 
-def _collision_to_plot():
+def _collision_chain():
     """The chain of the lecture: crossings, graphics cards, CPUs, storage,
-    the grid, the file, a laptop; under it the four counts of the cut, the
-    kept share and the efficiency, and at the right what the cut changes:
-    the candidates, the purity, z and the ± of the yield without the cut and
-    with it."""
+    the grid, the file, a laptop. What the cut at 6000 changes is a table on
+    the slide after it (iteration 4: one point a slide)."""
     e = next(x for x in RATES["experiments"] if x["id"] == "lhcb")
-    c, a = cut_row(6000), cut_row(0)
     _need(_hz(e["in_hz"]) == "30 MHz" and e["keep_first"] == 30 and e["gpus"] == 500
           and e["bytes_stored_per_s"] == 10e9 and num("csv_mb") == 3.9, "the chain of LHCb")
-    _need((c["n_sig"], c["n_bkg"], a["n_sig"] - c["n_sig"], a["n_bkg"] - c["n_bkg"], c["kept"])
-          == (2423, 574, 19312, 32803, 3649), "the four counts at 6000 MeV/c")
-    w, h = FULL_W, 372
+    w, h = FULL_W, 124
     fig, ax = style.diagram(w, h)
     boxes = (("LHCb", "30 MHz", "of crossings", None),
              ("500 graphics cards", "first level", "keep 1 in 30", GPU),
@@ -766,65 +761,14 @@ def _collision_to_plot():
     gap = (w - 4 - sum(widths)) / (len(widths) - 1)
     x = 2
     for i, ((name, one, two, tone), bw) in enumerate(zip(boxes, widths)):
-        style.dbox(ax, x, 14, bw, 104, tone=tone, r=6)
-        style.dtext(ax, x + bw / 2, 44, name, size=16, kind="bold", ha="center")
-        style.dtext(ax, x + bw / 2, 73, one, size=14, color=FG2, ha="center")
-        style.dtext(ax, x + bw / 2, 95, two, size=14, color=FG2, ha="center")
+        style.dbox(ax, x, 10, bw, 104, tone=tone, r=6)
+        style.dtext(ax, x + bw / 2, 40, name, size=16, kind="bold", ha="center")
+        style.dtext(ax, x + bw / 2, 69, one, size=14, color=FG2, ha="center")
+        style.dtext(ax, x + bw / 2, 91, two, size=14, color=FG2, ha="center")
         if i + 1 < len(boxes):
-            style.darrow(ax, (x + bw + 2, 66), (x + bw + gap - 2, 66), tone=FG2, head=8)
+            style.darrow(ax, (x + bw + 2, 62), (x + bw + gap - 2, 62), tone=FG2, head=8)
         x += bw + gap
-    last = w - 2 - 50
-    style.darrow(ax, (last, 121), (last, 166), tone=FG2)
-    style.dtext(ax, last - 12, 148, "the cut PT > 6000 MeV/c", size=15, ha="right")
-    # what the cut changes: without it and with it, under the arrow
-    change = (("candidates", style.thousands(a["kept"]), style.thousands(c["kept"])),
-              ("purity", f"{100 * a['purity']:.0f}%", f"{100 * c['purity']:.0f}%"),
-              ("z", f"{a['z']:.0f}", f"{c['z']:.0f}"),
-              ("± of the yield", f"{a['err_sig_pct']:.1f}%", f"{c['err_sig_pct']:.1f}%"))
-    _need([row[1:] for row in change] == [(style.thousands(91583), "3649"), ("39%", "81%"), ("80", "68"),
-                                          ("1.4%", "2.5%")], "what the cut changes")
-    lx, c1 = 592, last - 68
-    style.dtext(ax, c1, 198, "no cut", size=14, color=FG2, ha="center")
-    style.dtext(ax, last, 198, "cut", size=14, color=FG2, ha="center")
-    ax.plot([lx, w - 2], [208, 208], color=style.HAIR, lw=1.0 * PX)
-    for k, (name, before, after) in enumerate(change):
-        y = 234 + 28 * k
-        style.dtext(ax, lx, y, name, size=15, color=FG2)
-        style.dtext(ax, c1, y, before, size=16, ha="center")
-        style.dtext(ax, last, y, after, size=16, kind="bold", ha="center")
-    # the four counts
-    tx, ty, cw, ch = 300, 208, 90, 44
-    for k, head in enumerate(("kept", "removed", "all")):
-        style.dtext(ax, tx + cw * (k + 0.5), ty - 10, head, size=14, color=FG2, ha="center")
-    data = (("D⁰", (c["n_sig"], a["n_sig"] - c["n_sig"], a["n_sig"]), KEPT),
-            ("random pairs", (c["n_bkg"], a["n_bkg"] - c["n_bkg"], a["n_bkg"]), PAIRS))
-    for r, (name, vals, colour) in enumerate(data):
-        y = ty + r * ch
-        style.dtext(ax, tx - 14, y + 28, name, size=16, color=colour, ha="right")
-        for k, v in enumerate(vals):
-            style.dbox(ax, tx + cw * k + 2, y + 2, cw - 4, ch - 4, tone=colour if k == 0 else None, r=3)
-            style.dtext(ax, tx + cw * (k + 0.5), y + 28, style.thousands(v), size=17,
-                        kind="bold" if k == 0 else "sans", ha="center")
-    n, total = num("cut6000_kept"), num("rows")
-    share = f"kept share {100 * n / total:.3f} ± {100 * math.sqrt(n) / total:.3f}%"
-    eff = f"efficiency {100 * c['n_sig'] / a['n_sig']:.1f}%"
-    _need((share, eff) == ("kept share 3.984 ± 0.066%", "efficiency 11.1%"), "the share and efficiency")
-    style.dtext(ax, tx + 2, 330, eff, size=17, color=KEPT, kind="bold")
-    style.dtext(ax, tx + 2, 356, share, size=17, kind="bold")
-    # the peak of the kept candidates
-    m, pt = table()
-    edges = np.arange(1816, 1914.001, 2)
-    hc, _ = np.histogram(m[pt > 6000], edges)
-    px, py, pw, ph = 6, 340, 172, 140
-    sx, sy = pw / (edges[-1] - edges[0]), ph / 270
-    pts = [(px, py)]
-    for k, v in enumerate(hc):
-        pts += [(px + (edges[k] - 1816) * sx, py - v * sy), (px + (edges[k + 1] - 1816) * sx, py - v * sy)]
-    pts.append((px + pw, py))
-    ax.add_patch(Polygon(pts, closed=True, fc=style._tint(KEPT, 0.30), ec=KEPT, lw=1.4 * PX, zorder=4))
-    ax.plot([px, px + pw], [py, py], color=FG, lw=1.2 * PX, zorder=5)
-    style.dtext(ax, px + pw / 2, 361, "mass of the 3649 kept", size=14, color=FG2, ha="center")
-    style.save(fig, "viz_p13_collision_to_plot")
+    style.save(fig, "viz_p13_collision_chain")
 
 
 # ---- For the Curious -------------------------------------------------------------------
@@ -887,6 +831,6 @@ FIGURES = {
     "viz_p13_batch": _batch,
     "viz_p13_tiers": _tiers,
     "viz_p13_job_to_data": _job_to_data,
-    "viz_p13_collision_to_plot": _collision_to_plot,
+    "viz_p13_collision_chain": _collision_chain,
     "viz_p13_first_website": _first_website,
 }
