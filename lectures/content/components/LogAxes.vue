@@ -525,7 +525,7 @@ const readout = computed(() => {
   if (!p && !out.length) out.push({ wide: joined.value ? (props.ruler ? 'press two bins: the factor' : 'press a bin: its count') : props.ruler ? 'click two points: the factor' : 'click a point: its two numbers', tone: 'dim' })
   return out
 })
-const instruction = computed(() => (joined.value ? (props.ruler ? 'Switch the axis. Press two bins: the factor between them.' : 'Switch the axis. Press a bin: its count.') : props.ruler ? 'Switch the axis. Click two points. Press the doubling line.' : props.descend ? 'Switch the axes. Press descend.' : props.doubling ? 'Switch the axis. Press the doubling line.' : 'Switch the axes.'))
+const instruction = computed(() => (joined.value ? (props.ruler ? 'Switch the axis. Press two bins: the factor between them.' : 'Switch the axis. Press a bin: its count.') : props.ruler ? 'Switch the axis. Click two points. Press the doubling line.' : props.descend ? 'Set both axes to log, then press descend.' : props.doubling ? 'Switch the axis. Press the doubling line.' : 'Switch the axes.'))
 </script>
 
 <template>
