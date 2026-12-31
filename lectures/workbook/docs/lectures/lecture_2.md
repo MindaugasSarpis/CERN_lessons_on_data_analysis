@@ -42,17 +42,18 @@ time of one access); From a Laptop to the Grid (cores, sizes).
    transistors; the CPU cycle; a toy CPU adds eight row lengths (demo); clock
    and cores; memory as numbered cells (demo); the machine check, with a
    list's addresses and an array's values between its two slides; the
-   transistor counts of nine chips on a linear axis, the logarithmic axis,
-   both axes (demo), the doublings; the EUV clip; Timepix4; memory from
+   transistor counts of four chips (all nine in For the Curious); nine on a
+   linear axis, the logarithmic axis, both axes (demo), the doublings; the EUV clip; Timepix4; memory from
    registers to tape; the time of one access (demo); the CERN Tape Archive.
-4. **Sizes and the operating system** (slides 64–72): prefixes; rows ×
+4. **Sizes and the operating system** (slides 64–74): prefixes; rows ×
    bytes per row, from one row, from eight, and between two bounds; the size
-   for any number of rows (demo); the operating system; a process; a file
-   under a path.
-5. **The answer** (slides 73 and 74), **Recap** (75), **For the Curious**
-   (76–82), **Check Yourself** (83–89), Glossary.
+   for any number of rows (demo); the operating system; a file under a path
+   and what the operating system keeps beside its bytes; a process; one file
+   open in two programs, then in three processes.
+5. **The answer** (slide 75), **Recap** (76), **For the Curious**
+   (77–84), **Check Yourself** (85–91), Glossary.
 
-Six **Quick Check** slides (11, 31, 44, 49, 57, 71) state a task; the
+Six **Quick Check** slides (11, 31, 44, 49, 57, 73) state a task; the
 answer appears on a click.
 
 ## Mathematics used for the first time
@@ -413,7 +414,7 @@ what the number includes." (The Python that runs in a browser is a 32-bit
 build, where an address takes 4 bytes, not 8: the same lines print other
 numbers there.)
 
-### Sizes and the operating system (slides 64–74)
+### Sizes and the operating system (slides 64–75)
 
 Each prefix is three tenfold steps: kB 10³, MB 10⁶, GB 10⁹, TB 10¹², PB
 10¹⁵, EB 10¹⁸ bytes (file managers that print MiB use 2²⁰ = 1 048 576). An
@@ -453,16 +454,16 @@ Bytes per value, for the 366 332 values: 10.7 as text, 4.8 as gzipped text,
 
     **Skip list, in this order:** the FinFET clip (37; slide 36 draws the
     same switch), Timepix4 (59 and 60), the Quick Check "Two Programs Open
-    the Same File" (71), the demo `RowsTimesBytes` (68; its sizes are on
-    slides 66, 67 and 73). The CERN slide and the machine check stay.
+    the Same File" (73), the demo `RowsTimesBytes` (68; its sizes are on
+    slides 66, 67 and 75). The CERN slide and the machine check stay.
 
     **A Business School block** can take Part 2 (slides 33–63) and Part 3
-    (64–75) alone; from Part 1 it needs slides 6, 7 and 32, and for slide 39
+    (64–76) alone; from Part 1 it needs slides 6, 7 and 32, and for slide 39
     the gates and the adder (12–18).
 
     **Two Live moments on the lecture laptop:** Activity Monitor (Task
     Manager on Windows) sorted by memory, the number of processes and a
-    Python process holding the 91 583 masses as a list (slide 70); the table
+    Python process holding the 91 583 masses as a list (slide 72); the table
     open in an editor, a spreadsheet and Python, each process's memory read
     aloud (slide 74). Check that the three clips play from
     the deck's video host. Run the student's prompt on the room's own chat

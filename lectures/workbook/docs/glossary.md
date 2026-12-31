@@ -327,9 +327,9 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | parametrisation | Describing a thing by a set of numbers: a place by latitude and longitude. | Lecture 2 (2026), slide 21 |
 | parent | The commit before a commit; the first has none, a merge has two. | [Lecture 5, slide 17](lectures/lecture_5.md) |
 | partial derivative | The slope of S when one parameter moves and the others are held. | [Lecture 9, slide 27](lectures/lecture_9.md); also Lecture 9 (2026), slide 47 |
-| path | Where a file is: folder names joined by /; absolute from the top, relative from the working directory. | [Lecture 2, slide 72](lectures/lecture_2.md); also [Lecture 3, slide 13](lectures/lecture_3.md), Lecture 4 (2026), slide 45 |
+| path | Where a file is: folder names joined by /; absolute from the top, relative from the working directory. | [Lecture 2, slide 70](lectures/lecture_2.md); also [Lecture 3, slide 13](lectures/lecture_3.md), Lecture 4 (2026), slide 45 |
 | percentile | The value a given share of the way along the sorted list. | [Lecture 6, slide 48](lectures/lecture_6.md); also [Lecture 7, slide 30](lectures/lecture_7.md), [Lecture 12, slide 48](lectures/lecture_12.md), Lecture 8 (2026), slide 24 |
-| permission | Who may read, write or run a file. | [Lecture 2, slide 82](lectures/lecture_2.md) |
+| permission | Who may read, write or run a file. | [Lecture 2, slide 84](lectures/lecture_2.md) |
 | personal data | Data that can identify a person, directly or by joining with other data. | [Lecture 11, slide 48](lectures/lecture_11.md) |
 | pin | A version written down exactly, so the same one is installed later. | [Lecture 11, slide 39](lectures/lecture_11.md) |
 | pipe | A \| B: the standard output of A is the standard input of B. | [Lecture 3, slide 20](lectures/lecture_3.md); also Lecture 4 (2026), slide 24 |
@@ -340,7 +340,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | pretraining | Training a language model to predict the next token of a very large text. | [Lecture 14, slide 44](lectures/lecture_14.md) |
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Lecture 7, slide 37](lectures/lecture_7.md); also Lecture 8 (2026), slide 26 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | Lecture 9 (2026), slide 57 |
-| process | A program while it runs, with its own memory and a number. | [Lecture 2, slide 70](lectures/lecture_2.md); also [Lecture 3, slide 11](lectures/lecture_3.md) |
+| process | A program while it runs, with its own memory and a number. | [Lecture 2, slide 72](lectures/lecture_2.md); also [Lecture 3, slide 11](lectures/lecture_3.md) |
 | product rule | P(A and B) = P(A \| B) × P(B); for independent events P(A) × P(B). | [Lecture 7, slide 46](lectures/lecture_7.md) |
 | prompt | The text an LLM is given. | [Lecture 1, slide 53](lectures/lecture_1.md) |
 | prompt (shell) | The text the shell prints when it waits for a line; it ends in $ or %. | [Lecture 3, slide 9](lectures/lecture_3.md) |
