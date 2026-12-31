@@ -113,3 +113,14 @@ EUV clip (02, `EUV_Machine_3D.mp4`, H.264 High 1920×1080, 2:03, 45 MB in the `v
 Word counts (`slide-words --summary`, what a slide shows, main path): mean 22.6–34.8 words for 01–13, 44.5 for 14; per-deck maxima 96–155, most of them DataCard slides ("The Data: …"); the heaviest is 14/41 "The Room Continues an Answer, One Word Each" (197).
 
 Gates on 877caa3f (all R1 in): qa:shots `--alone` 0 (31 decks + landing, fonts); check-demos all decks 0 (1483 states, 172 slides, 15 decks); timing:check 0; curriculum:check 0; mkdocs strict 0; check-style 0 (the two known warnings), its tests pass; build-site + check-site 0. Then l10-r1 @6e60bcd6 (notes only: the spoken "sigma" alias dropped on 21, the owner's choice): timing 0 (10: 125 min), mkdocs strict 0. blocks-2027 fast-forwarded to this.
+
+## The 2026 edition hidden, Lecture 1 (L01d), deploy 2 (31 Dec 2026)
+
+| Commit | What | Checked |
+|--|--|--|
+| e021cc58 | the 2026 edition hidden (`showPrevious: false`; `docs/site-editions.md`, decisions file) | check-site on the old build fails 3c five ways (both `/2026/` links, both lines, the glossary); on the new one passes |
+| 2cbc5cc9 | merge r27-l01d @90874b4a (Lecture 1 as a public seminar on CERN, then the course's start; seminar01, toolkit pins rc.11 + visuals-v0.13.0) | lockfile: no line removed, explain3d's 4 path entries kept, stage keeps `path: /packages/stage` |
+
+Gates on 2cbc5cc9: qa:shots `--alone` 0 (31 decks + landing, fonts, word spaces; 01/89 flagged on the first pass, cleared on retry, sent to L01d); check-demos all 0 (1483 states, 172 slides, 15 decks); timing 0 (01: 111 min); curriculum 0; mkdocs strict 0; check-style 0 (the two known warnings), tests pass; build-site + check-site 0 (3c: 51 pages). CI path: qa.yml dispatched on blocks-2027, run 53025500222, qa + build green (a fresh `pnpm install --frozen-lockfile` installs seminar01 as a link and the three toolkit packages from codeload), deploy skipped; the 18 clips of deck 01 play from the release in headless Edge on that run's Pages artifact. Deck 01 plays its clips with the course's VideoPlayer (the toolkit's is ignored as a name conflict; Home: until course-plug b2), so the head file's `videos:` keys are unused.
+
+Deployed: Home fast-forwarded `main` 8958ff01 → 2cbc5cc9; run 53036497053 green (qa, build, deploy). `check-site.mjs` on the live URL passes: 570 addresses of 2026 (200, title, anchors), the 2027 edition (14 decks, 35 workbook pages), the front pages, 3c (51 pages). Live: `/2026/`, `/01-orientation/`, `/workbook/`, `/ff2026/` carry the noindex line, `/` and `/2027/` none and no 2026 line; the first 9 clips of deck 01 play from the release (headless Edge). Open: the qa word-space flake on the first slide of each worker page (1 + 22k: fonts still loading when measured; check-slides.mjs waits 4 s for document.fonts.ready), cleared on retry; L01d traced it.
