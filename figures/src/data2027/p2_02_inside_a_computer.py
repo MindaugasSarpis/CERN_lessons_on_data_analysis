@@ -688,14 +688,16 @@ put("human_ram_min", r(human["RAM"] / 60, 2), "min", "")
 put("human_ssd_days", r(human["SSD"] / 86400, 2), "days", "")
 put("human_disk_years", r(human["Hard disk"] / YEAR, 2), "years", "Julian years")
 # Another computer: a round trip Vilnius-CERN. Not a level of memory, a link.
-# 46 ms is a measurement: `ping cern.ch` from Vilnius in 2026, the best of the
-# pings, from the lecturer's connection (lectures/workbook/parked/lectures/
-# lecture_15.md, "ping cern.ch gave 46 ms at best"). Two checks of its size:
+# 42 ms is a measurement: `ping cern.ch` from the course workstation in Vilnius,
+# 22 December 2026, four answers from 41.9 to 42.1 ms, the run Lecture 13 prints
+# as terminal lines (its data script, key `ping_cern_ms`; one value for both
+# decks, ~/.cache/r27/shared-numbers.md). An earlier, undated run gave 46 ms at
+# best (lectures/workbook/parked/lectures/lecture_15.md). Two checks of its size:
 # a public series of pings Vilnius-Geneva (below), and the least time light
 # in glass needs for the distance.
-NET_S = 46e-3
-NET_SOURCE = ("`ping cern.ch` from Vilnius, 2026, the best of the pings, the lecturer's "
-              "connection (lectures/workbook/parked/lectures/lecture_15.md)")
+NET_S = 42e-3
+NET_SOURCE = ("`ping cern.ch` from Vilnius, 22 December 2026, four answers 41.9 to 42.1 ms, "
+              "as printed in Lecture 13")
 # WonderNetwork: 30 pings from Vilnius to Geneva every hour. The page of
 # 22 Dec 2026 lists 336 runs, 8 Dec 02:20 to 22 Dec 02:20: the run averages
 # have a median of 41.122 ms, the least 41.050 ms, the greatest 49.209 ms,
@@ -724,7 +726,7 @@ put("network_great_circle_km", r(NET_KM, 0), "km",
     "Vilnius 54.69 N 25.28 E to CERN 46.23 N 6.06 E, a sphere of radius 6371 km")
 put("network_floor_ms", r(NET_FLOOR_MS, 1), "ms",
     "there and back along the great circle at 200 000 km/s (light in glass)")
-put("human_network_years", r(NET_S * K / YEAR, 2), "years", "46 ms x K")
+put("human_network_years", r(NET_S * K / YEAR, 2), "years", "42 ms x K")
 put("human_network_floor_years", r(NET_FLOOR_MS / 1e3 * K / YEAR, 2), "years", "at least: the floor x K")
 put("human_tape_120s_years", r(120 * K / YEAR, 0), "years", "120 s x K (the brief's 2 min)")
 put("human_tape_120s_seconds", f"{120 * K:.2e}", "s", "")
