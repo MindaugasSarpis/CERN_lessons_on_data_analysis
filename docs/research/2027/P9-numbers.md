@@ -82,7 +82,7 @@ and of the column meanings):
 | 1910 "4 particles" | 532 against 508: +4.7% | Zenodo 1430880 | "The difference is most marked for four α particles, where the observed number is nearly 5 per cent. larger than the theoretical." |
 | Higgs boson mass | 125.09 ± 0.21 (stat) ± 0.11 (syst) GeV, ATLAS + CMS, 2015 | https://pdglive.lbl.gov/DataBlock.action?node=S126M ; https://arxiv.org/abs/1503.07589 | pdgLive ("2026 release"), H MASS: "125.09 ±0.21 ±0.11 … AAD 2015B LHC pp, 7, 8 TeV", among the entries used for "125.13 ±0.11 OUR AVERAGE Error includes scale factor of 1.5." arXiv abstract: "m_H = 125.09 ± 0.21 (stat.) ± 0.11 (syst.) GeV". |
 | Newcomb's reference | 33.02 (time = 24.8 + value ÷ 1000 µs) | MASS `newcomb` help | "The given values divided by 1000 plus 24.8 give the time in millionths of a second for light to traverse a known distance. The 'true' value is now considered to be 33.02." |
-| The quote | "It is better to be vaguely right than exactly wrong." | https://www.gutenberg.org/cache/epub/18440/pg18440.txt, Carveth Read, *Logic: Deductive and Inductive*, ch. XXII § 1 | "Even in reasoning upon some subjects, it is a mistake to aim at an unattainable precision. It is better to be vaguely right than exactly wrong." The text lists "First Edition, June 1898 (Grant Richards)" and later editions up to 1920; that the sentence stands in the 1898 edition itself is not checked. |
+| The quote | "It is better to be vaguely right than exactly wrong." | https://www.gutenberg.org/cache/epub/18440/pg18440.txt, Carveth Read, *Logic: Deductive and Inductive*, ch. XXII § 2 | "Even in reasoning upon some subjects, it is a mistake to aim at an unattainable precision. It is better to be vaguely right than exactly wrong." The text lists "First Edition, June 1898 (Grant Richards)" and later editions up to 1920; that the sentence stands in the 1898 edition itself is not checked. |
 
 ## Disagrees with the brief
 
@@ -482,7 +482,7 @@ the last two seem lost in print. Use the computed row, not the printed one.
 | `cern.pdg_average` | 125.13, 0.11 | GeV | PDG 'OUR AVERAGE', 2026 release, error includes scale factor 1.5 | https://pdglive.lbl.gov/DataBlock.action?node=S126M |  |  |
 | `cern.higgs_total` | 0.0562, 0.237065 | GeV², GeV | 0.21² + 0.11²; its root | computed: arithmetic on the brief's stated inputs | 0.0562, 0.24 | yes |
 | `slide50.four_times` | 0.105, 0.11, 0.152069 | GeV | 0.21 ÷ 2; 0.11; √(0.105² + 0.11²) | computed: arithmetic on the brief's stated inputs | 0.105, 0.11, 0.15 | yes |
-| `quote.read` | It is better to be vaguely right than exactly wrong. | text | Carveth Read, Logic: Deductive and Inductive, ch. XXII § 1; first edition June 1898 (Grant Richards) | https://www.gutenberg.org/cache/epub/18440/pg18440.txt |  |  |
+| `quote.read` | It is better to be vaguely right than exactly wrong. | text | Carveth Read, Logic: Deductive and Inductive, ch. XXII § 2; first edition June 1898 (Grant Richards) | https://www.gutenberg.org/cache/epub/18440/pg18440.txt |  |  |
 | `check.answers` | 30, 2, 10, -4, 95.45, 4, 0.2 |  | Check Yourself 1, 2, 3, 4, 6, 7 (rate, ±) | computed: arithmetic on the brief's stated inputs | 30, 2, 10, −4, 95.4, 4.00, 0.20 | yes |
 | `check.q5` | 0.2, 0.632456, 1, 0.35 | mm | Check Yourself 5: 50.0 ± 0.8 (stat) ± 0.6 (syst) mm, 16 times the data: 0.8 ÷ √16; √(0.2² + 0.6²) (the answer); the total now; (0.8 + 0.6) ÷ 4 (a wrong option) | computed: arithmetic on the brief's stated inputs | 0.20, 0.63, 1.0, 0.35 | yes |
 
