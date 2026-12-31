@@ -216,7 +216,8 @@ const stacks = computed(() => {
 // the walk of the newest row: from its key (or value) in the row to its count (or box)
 const token = computed(() => {
   const r = newest.value
-  if (!r || r.key == null || !list.value.length) return null
+  // the rows already read at the opening do not walk (their copy would sit on the row's own value)
+  if (!r || r.key == null || !list.value.length || state.read <= props.start) return null
   const from = { x: bins.value ? cols.value.b + 30 : cols.value.b, y: list.value[0].y }
   let to = null
   if (bins.value) {
