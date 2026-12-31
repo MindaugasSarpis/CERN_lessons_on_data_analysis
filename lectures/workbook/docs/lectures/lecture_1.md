@@ -27,36 +27,45 @@ halvings); Machine Learning (how a language model works; record 328).
 
 ## What the lecture covers
 
-1. **The data and the number** (slides 1–5): the Vilnius station's daily
+1. **The opening** (slides 1–2): the cover; Feynman's first principle.
+2. **CERN and its data** (slides 3–11): a clip of ATLAS; CERN in three
+   numbers; a proton from a hydrogen bottle to the LHC, its energy and its
+   speed as a share of c (demo); the layers of a detector and the
+   particles each records (demo); the crossings a second and what LHCb
+   keeps (demo); the four aims of the course at CERN; the CERN Data
+   Centre (clip); three questions for every file.
+3. **The data and the number** (slides 12–14): the Vilnius station's daily
    record; its mean daily maximum in July 2025, 24.7 °C from 26 of 31
    days; the course plan.
-2. **Information in bits** (slides 6–24): a switch, the patterns of one,
+4. **Information in bits** (slides 15–33): a switch, the patterns of one,
    two and three bulbs; each added bit doubles the patterns, up to the
    bits that number 31 days and 51 041 rows (demo); 2<sup>k</sup>; the
    place values, from counting until the patterns run out; a byte; eight
    volunteers as one byte (with the room); `BitBulbs`, which counts on by
    one (demo); hexadecimal; ASCII; Unicode and UTF-8;
    Vilnius and Šiauliai as bytes (demo); bytes read by the wrong table;
-   one line of the file byte by byte, with its checksum (demo); Mariner 4.
-3. **Reading a file by its rule** (slides 25–45): one row, field by field;
+   one line of the file byte by byte, with its checksum (demo); Mariner 4,
+   its numbers coloured by the 1965 key and by a wrong one (demo).
+5. **Reading a file by its rule** (slides 34–53): one row, field by field;
    the unit; the blank; a share; the mean of four days by hand, then of the
    month; the mean with each step left out (demo); the three flags after
    each value; two maxima that failed the bounds check, left in a month's
-   mean and left out (demo); kinds of variables; decimal point and comma;
-   what a language model is; how an answer about a file is made; what the
+   mean and left out (demo); kinds of variables;
+   what an LLM is; how an answer about a file is made; what the
    recorded runs show that it is not; a specification; the machine check;
    the course's rules for LLMs.
-4. **The parts of a result** (slides 46–55): CERN Open Data record 328;
+6. **The parts of a result** (slides 54–64): CERN Open Data record 328;
+   the checksums of one of its lines, one byte changed (demo);
    licences; −999.0 in record 328; how far five blank days can move the
    mean, then the slider (demo); what goes with the number; the mass of the
    Higgs boson from ATLAS and from CMS, each with the two parts of its
    uncertainty; the answer.
-5. **Recap** (56), the closing clip (57), **For the Curious** (58–64),
-   **Check Yourself** (65–70), Glossary.
+7. **Recap** (65), the closing clip (66), **For the Curious** (67–74,
+   with decimal point and comma), **Check Yourself** (75–80), Glossary.
 
-Four **Quick Check** slides (15, 18, 36, 50) state a task; the answer
-appears on a click. Seven **demo** slides (9, 14, 20, 22, 32, 35, 52) are
-worked by the lecturer; the room says each number before the press.
+Four **Quick Check** slides (24, 27, 45, 59) state a task; the answer
+appears on a click. Twelve **demo** slides (6, 7, 8, 18, 23, 29, 31, 33,
+41, 44, 56, 61) are worked by the lecturer; the room says each number before the press.
 
 ## Mathematics used for the first time
 
@@ -65,17 +74,93 @@ number from the file pushed through, and a check.
 
 | Notion | Slides | The number |
 |--|--|--|
-| a power of two, 2<sup>k</sup> | 7–10, 14 | 2<sup>8</sup> = 256; 16 bits: 65 536 |
-| a place value, from the count of patterns | 11–14 | 8 = `1000`; 31 = 16 + 8 + 4 + 2 + 1 = `11111` |
-| the bits needed to number things | 9, 15 | 31 days: 5 bits; 51 041 rows: 16 bits; 366 days: 9 bits |
-| a share, the fraction bar, ≈ | 29, 36 | 26 ÷ 31 ≈ 0.84 |
-| a mean, in words | 4, 30–33, 35 | 6428 ÷ 26 ÷ 10 ≈ 24.7 °C |
-| a checksum (named, not derived) | 22 | 124 bytes add to 5847, hex 16 D7; last byte D7 = 215 |
-| the range the blank days allow | 51, 52 | 23.5 to 25.3 °C |
+| a power of two, 2<sup>k</sup> | 16–19, 23 | 2<sup>8</sup> = 256; 16 bits: 65 536 |
+| a place value, from the count of patterns | 20–23 | 8 = `1000`; 31 = 16 + 8 + 4 + 2 + 1 = `11111` |
+| the bits needed to number things | 18, 24 | 31 days: 5 bits; 51 041 rows: 16 bits; 366 days: 9 bits |
+| a share, the fraction bar, ≈ | 38, 45 | 26 ÷ 31 ≈ 0.84 |
+| a mean, in words | 13, 39–42, 44 | 6428 ÷ 26 ÷ 10 ≈ 24.7 °C |
+| a checksum (named, not derived) | 31 | 124 bytes add to 5847, hex 16 D7; last byte D7 = 215 |
+| the range the blank days allow | 60, 61 | 23.5 to 25.3 °C |
 
 ## Lecture notes
 
-### The data and the number (slides 1–5)
+### CERN and its data (slides 3–11)
+
+CERN, the European laboratory for particle physics near Geneva, was
+founded in 1954; it has 25 member states, and Lithuania has been an
+associate member since 8 January 2018. At the end of 2025 it had 12 639
+users, scientists of other institutes who work with it (CERN Personnel
+Statistics 2025, table 1c); 34 of them were Lithuanian. The Large Hadron
+Collider (LHC) is a ring of 26 659 m in a tunnel about 100 m underground
+(home.cern, the LHC's key figures). In December 2025 the data the LHC's
+experiments had stored passed one exabyte, 10<sup>18</sup> bytes, on
+about 60 000 tapes (home.cern, "CERN hits one exabyte of stored
+experimental data", 17 December 2025). The photo is CERN-MI-0807031-01 by
+Maximilien Brice, CC BY-SA 4.0; the opening clip is "Overview of ATLAS",
+ATLAS-VIDEO-2021-001-001.
+
+**The accelerator chain.** A proton reaches the LHC through five
+machines, each handing the beam to the next. Hydrogen gas from a bottle
+goes into a source that adds an electron to each atom: H⁻ ions, at
+45 keV. Linac4, 86 m long, takes them to 160 MeV; a foil at the entrance
+of the Proton Synchrotron Booster (four rings of 157 m) strips both
+electrons, and the protons leave it at 2 GeV; the Proton Synchrotron
+(628 m) takes them to 26 GeV, the Super Proton Synchrotron (nearly 7 km)
+to 450 GeV, and the LHC to 6.8 TeV per beam (Run 3, 2022–2026). An
+electronvolt (eV) is the energy one electron gains across one volt; keV,
+MeV, GeV and TeV are a thousand, a million, a thousand million and a
+million million of them. The speed follows from the energy: with
+γ = 1 + T ÷ (m c²), T the kinetic energy and m c² = 938.272 MeV for a
+proton, the speed is β = √(1 − 1/γ²) times c. That gives 0.979% of c
+after the source, 52% after Linac4, 94.8% after the Booster, 99.939%
+after the PS, 99.99978% after the SPS and 99.99999905% in the LHC,
+2.85 m/s slower than light. From the PS on, the energy grows 17 and then
+15 times while the speed changes only in the fourth decimal and beyond:
+no energy brings a proton to c. Sources: home.cern's pages of each
+machine; the 45 keV of the source from the Linac4 papers (LINAC2018,
+TUPO127). The numbers are computed in the data script.
+
+**The layers of a detector.** ATLAS and CMS are built in layers around
+the collision point; CMS, from the inside: the tracker, the
+electromagnetic calorimeter (ECAL), the hadron calorimeter (HCAL), the
+solenoid magnet and the muon chambers. The tracker records the path of a
+charged particle, bent by the magnetic field; the bend gives its
+momentum. The ECAL stops electrons and photons and measures their
+energy, the HCAL stops hadrons (particles made of quarks, as the pion
+and the neutron). A muon crosses everything and is the only charged
+particle the muon chambers see. So an electron leaves a track and stops
+in the ECAL; a photon stops in the ECAL with no track; a charged hadron
+leaves a track and stops in the HCAL; a neutral hadron stops in the HCAL
+with no track; a neutrino leaves nothing, and is found as the momentum
+that the other particles do not balance. The particle is named from the
+layers that answered.
+
+**What is kept.** The LHC's beams cross 40 million times a second at each
+experiment. LHCb reads out its whole detector at every crossing, about
+30 million of which have a collision it can see; 5 TB a second come out;
+the first level keeps 1 crossing in 30, and about 10 GB a second are
+stored. ATLAS keeps 100 kHz after its first level and stores 3 kHz; at
+3.0 MB an event, all its crossings would be 120 TB a second, and about
+6 GB a second are stored (ATLAS, arXiv:2401.06630, Figure 1). The
+demo is the one of the lecture on computing at scale; its numbers and
+sources are in `figures/src/data2027/p13_13_from_a_laptop_to_the_grid.py`.
+
+**The four aims at CERN.** Tool-agnosticism: Uproot reads ROOT files,
+CERN's own format, in Python without ROOT itself
+(<https://github.com/scikit-hep/uproot5>: "Uproot does not depend on C++
+ROOT."). Reproducibility: the CERN Open Data portal keeps more than five
+petabytes of data with their records (<https://opendata.cern.ch/>).
+Automation: the Worldwide LHC Computing Grid, about 1.4 million cores at
+over 170 sites in 42 countries, runs over 2 million tasks a day
+(<https://home.cern/science/computing/grid>). Efficient work with data
+and files: CERN's disk store EOS held more than seven billion files in
+June 2022 (<https://home.cern/science/computing/storage>). The last clip
+is a drone flight through the CERN Data Centre (CERN-VIDEO-2017-014-001).
+Every file there is asked three things: what its bytes mean, what is
+missing from it, whether a copy is the file. The rest of the lecture asks
+them of one weather file.
+
+### The data and the number (slides 12–14)
 
 NOAA's National Centers for Environmental Information keep, in the Global
 Historical Climatology Network (GHCN-Daily), one file per station. The
@@ -97,7 +182,7 @@ The opening number: in July 2025 `TMAX` is filled on 26 of the 31 days;
 the 26 values add to 6428 tenths of a degree, so the mean daily maximum is
 6428 ÷ 26 ÷ 10 ≈ 24.7 °C. The question kept in the notes: what must be
 known so that two people get the same number from one file? The room's
-answers go on the board; slide 55 answers it: the unit, the mark, the
+answers go on the board; slide 64 answers it: the unit, the mark, the
 flags, the file and its date.
 
 **The course.** Fourteen lectures, each followed by its seminar, then the
@@ -121,7 +206,7 @@ There is no homework and no test. **For the seminar** bring a laptop on
 which programs may be installed (on a university or work laptop, check
 this before the day); the seminar installs VS Code and its Hex Editor.
 
-### Information in bits (slides 6–24)
+### Information in bits (slides 15–33)
 
 A bit (a binary digit) is one switch: 0 or 1. One bulb has 2 patterns,
 two have 4, three 8: each added bit keeps every old pattern once with the
@@ -129,7 +214,7 @@ new bit off and once with it on, so the count doubles.
 
 To give each of N things its own pattern, double until the count is
 reached; the number of doublings is the number of bits. The demo of slide
-9 starts at 3 bits, 2 × 2 × 2 = 8 patterns: 31 days need 5 bits (16 is too
+18 starts at 3 bits, 2 × 2 × 2 = 8 patterns: 31 days need 5 bits (16 is too
 few, 32 enough, 1 pattern unused); the 51 041 rows of the file need 16
 bits (32 768 too few, 65 536 enough), and leave 14 495 patterns unused; a
 leap year's 366 days need 9 (256 too few, 512 enough).
@@ -188,13 +273,20 @@ Mariner 4 flew past Mars on 14 and 15 July 1965 and took 21 pictures and
 21 lines of a 22nd. Each picture came back as 200 × 200 = 40 000 numbers,
 6 bits each (64 shades). Before a computer could draw them, Richard
 Grumm's team at JPL printed the numbers on paper strips and coloured them
-with pastels by a key from each number to a shade. Anyone with the numbers
-and the key gets the same picture. Sources: NASA's NSSDC pages of
+with pastels by a key from each number to a shade: NASA's scan of the key
+(PIA14033, figure 1) shows six crayons for bands of 5 numbers, from 50–45,
+dark brown, to 25–20, yellow; the higher the number, the darker. Anyone
+with the numbers and the key gets the same picture; with the key reversed,
+the same numbers give a negative. The camera's own numbers are kept by
+NASA's archive but not handed out, so the demo reads its numbers from
+NASA's scan of the first picture (PIA14032, "First TV Image of Mars"): the
+picture inside its frame cut into 25 × 25 cells, each cell's grey written
+from 0 to 63, dark high as on the key. Sources: NASA's NSSDC pages of
 Mariner 4 and its television experiment; Scientific American, "First View
 of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by
 Hand".
 
-### Reading a file by its rule (slides 25–45)
+### Reading a file by its rule (slides 34–53)
 
 **CSV** (comma-separated values) is a text file with one row per line and
 the fields of a row separated by commas; line 1 names the columns. Line
@@ -251,7 +343,7 @@ delete a doubtful value: it stays in the file, marked, and a mean or a
 plot that ignores the flag takes it in. The highest maximum without a
 flag is 35.4 °C (13 July 1959), the lowest −27.0 °C (31 January 1956).
 
-What one flagged value does to a month's mean (the demo of slide 35):
+What one flagged value does to a month's mean (the demo of slide 44):
 
 | Month | Flagged value | Days used | Sum | Mean | Highest |
 |--|--|--|--|--|--|
@@ -275,7 +367,7 @@ and the source flag are nominal, labels that are counted, not averaged;
 `DATE` is a time, put in order. A ranked kind, such as a grade, is called
 ordinal; this file has none. In a Lithuanian spreadsheet the decimal sign
 is a comma, so `;` separates the fields: `1915-07-31;20,4`. NOAA's tenths
-need neither sign.
+need neither sign (slide 73, among For the Curious).
 
 **Language models.** A large language model (LLM) produces text one piece
 at a time, each chosen as a likely continuation of everything before it,
@@ -284,7 +376,7 @@ given. A chat tool asked about a file may answer from memory, read pasted
 lines, or run code on the whole file; which of the three happened is the
 first thing to find out.
 
-What it is not, slide 41 says with recorded runs of 21 and 22 December
+What it is not, slide 49 says with recorded runs of 21 and 22 December
 2026: new sessions of Claude, told to answer as a chat assistant
 ([how the runs were made](../checks.md#runs)). They show what happened in
 these runs, not what every model does:
@@ -306,13 +398,13 @@ beside the machine's number and adds the check that tells them apart.
 
 The checks are of two kinds, named as engineering and computational
 science name them. **Verification** sets a result against its
-specification: were the steps done as written? On slide 44: the days used
+specification: were the steps done as written? On slide 52: the days used
 (26 of 31) and the quality flag read at its place (the second).
 **Validation** sets the specification against the question: do these
 rows, this definition and this reference answer what was asked about the
-world? On slide 44: a plausible range for a July afternoon in Vilnius (15
+world? On slide 52: a plausible range for a July afternoon in Vilnius (15
 to 35 °C), and 26 measured days standing for a month of 31, which slides
-51–53 turn into 23.5 to 25.3 °C. ISO 9000:2015 words the pair as
+60–62 turn into 23.5 to 25.3 °C. ISO 9000:2015 words the pair as
 confirmation "that specified requirements have been fulfilled" and "that
 the requirements for a specific intended use or application have been
 fulfilled" (quoted from NIST's glossary,
@@ -325,7 +417,7 @@ that read the flag at the first place failed a verification that its
 number did not show. Every lecture's check by kind:
 [Course map of the checks](../checks.md).
 
-### The machine check (slides 43–44)
+### The machine check (slides 51–52)
 
 Run on 21 December 2026: Claude, told to answer as a chat assistant that
 may run Python, given the file `LH000026730.csv` (the copy of 17 December
@@ -361,10 +453,10 @@ applies, and it found one error: run 3, the smaller model's, read the quality fl
 first place. For `TMAX` in this file the first place is empty on every
 row, so the wrong rule gave the right "no flags"; on `TAVG`, whose first
 place holds `H` on 11 635 rows, the same code would have called all those means
-flagged. Three of the checks of slide 44 need no code: the
+flagged. Three of the checks of slide 52 need no code: the
 days used (26 of 31), the flags at their place (0 of 26), a plausible range
 (15 to 35 °C; the record's highest unflagged maximum is 35.4 °C). The
-fourth, 26 days for a month of 31, is the arithmetic of slides 51–52.
+fourth, 26 days for a month of 31, is the arithmetic of slides 60–61.
 
 ??? note "Run 1, as asked: the answer and the code"
     The mean maximum temperature in July 2025 at the Vilnius station
@@ -485,7 +577,7 @@ Personal data, grades, passwords and keys are never pasted into a chat or
 committed. Free tools are enough. `AI_USE.md` is read for its checks, not
 for how little a tool was used.
 
-### The parts of a result (slides 46–55)
+### The parts of a result (slides 54–64)
 
 **Record 328** of CERN Open Data
 (<https://opendata.cern.ch/record/328>), "Dataset from the ATLAS Higgs
@@ -499,6 +591,16 @@ a file came from; a DOI is an identifier that stays valid when a portal
 moves. The Vilnius file's DOI, `10.7289/V5D21VHZ`, names the whole
 GHCN-Daily data set, not the station, and no checksum is given beside
 the file.
+
+**A checksum by a better rule.** The demo shows line 2 of the record's
+file (the collision with `EventId` 100000): 235 bytes with its line end.
+Adler-32, the rule of the record's checksum, gives `1d042e11`; SHA-256
+gives 64 hexadecimal digits, `db8238cb…0876d62a`. Changing one byte,
+`138.47` to `138.48`, gives Adler-32 `1de32e12`, and 61 of the 64 digits
+of SHA-256 change. A byte sum moves by one when one byte moves by one;
+Adler-32 changes 3 of its 8 digits here; SHA-256 changes nearly all of
+its digits, so two different files almost never share one. The record's `adler32:e4717bbe` is of all
+65 630 848 bytes of the download.
 
 **Licences.** CC0 puts a file in the public domain: no conditions (record
 328, which still asks that its DOI be cited). CC BY asks that the source
@@ -543,7 +645,7 @@ Phys. Lett. B 716 (2012) 1–29, 2932 authors; CMS 125.3 ± 0.4 (stat.) ±
 0.5 (syst.) GeV, Phys. Lett. B 716 (2012) 30–61, 2900 authors. Two
 detectors, two teams, two sets of code at one collider: a second answer,
 made without looking at the first. Each paper says how far off its number
-could be in two parts, and slide 54 draws them side by side, each as a bar
+could be in two parts, and slide 63 draws them side by side, each as a bar
 from the number minus the part to the number plus the part:
 
 | | From the number of collisions (statistical) | From the method (systematic) |
@@ -564,34 +666,34 @@ and outside both of its bars.
 
 ??? info "For the lecturer"
 
-    **Props for slide 13:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1
+    **Props for slide 22:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1
     in large digits. Fewer than eight volunteers: four, cards 8 … 1, count
     0 to 5, then 9. Nothing has to be bought.
 
-    **Skip list, in this order:** slide 57 (the closing clip, 2.5 min);
-    slide 24 (the Mariner 4 clip); slide 36 (a quick check); slides 49–50
+    **Skip list, in this order:** slide 66 (the closing clip, 2.5 min);
+    slide 45 (a quick check); slides 58–59
     (record 328's −999.0).
 
-    **The machine check** must start by minute 80 (slide 43). A minute added
-    before it is taken out before it; the first cut on hand is slide 36.
+    **The machine check** must start by minute 96 (slide 51). A minute added
+    before it is taken out before it; the first cut on hand is slide 45.
 
-    **The demos** (slides 9, 14, 20, 22, 32, 35, 52): each note's **Do:**
-    line gives the presses and the numbers they show. Slide 20 offers
-    `Vilnius`, `Šiauliai` and `°C` as buttons, slide 22 the change `204 →
+    **The demos** (slides 6, 7, 8, 18, 23, 29, 31, 33, 41, 44, 56, 61): each note's **Do:**
+    line gives the presses and the numbers they show. Slide 29 offers
+    `Vilnius`, `Šiauliai` and `°C` as buttons, slide 31 the change `204 →
     205`; both also take typed text. While the text field has the keyboard
     the arrow keys do not turn the slides: Enter or Esc gives it back. On
-    slide 52 the numbers under the slider are presses too. Every demo shows the same state in the presenter's window
+    slide 61 the numbers under the slider are presses too. Every demo shows the same state in the presenter's window
     and on the screen, and "reset" gives the opening state back.
 
     **A Business School block** takes "Reading a file by its rule" (slides
-    25–45) with slides 3–4 (it needs only "tenths"), and of "The parts of a
-    result" slides 47–48; slides 51–53 and 55 need "Reading a file by its rule".
+    34–53) with slides 12–13 (it needs only "tenths"), and of "The parts of a
+    result" slides 55–57; slides 60–62 and 64 need "Reading a file by its rule".
     The physics-specific slides are 49–50 and 54 (ATLAS and CMS).
 
     **Before the lecture:** run the student's prompt on the room's own chat
     tools (the recorded runs used no chat
     product, and another tool may answer otherwise) and replace
-    the machine's row of slide 43 if the answer differs;
+    the machine's row of slide 51 if the answer differs;
     check that NOAA's file still has the SHA-256 above (the data script
     `figures/src/data2027/p1_01_information_and_data.py` stops if not).
 

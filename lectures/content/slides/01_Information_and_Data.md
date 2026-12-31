@@ -24,6 +24,231 @@ Richard P. Feynman, *Cargo Cult Science*, Caltech commencement address (1974)
 -->
 
 ---
+layout: section
+hideInToc: true
+---
+
+# CERN and Its **Data**
+
+A laboratory near Geneva: its accelerators, its detectors and the files they write.
+
+<!--
+**Say:** before the weather file, the place this course is named after: what it builds, what it measures, how much it stores.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="ATLAS-VIDEO-2021-001-001-1080p.mp4" credit="CERN / ATLAS" />
+
+<!--
+**Do:** let it run: the ATLAS detector, its cavern 100 m down, its control room (0:49).
+**Say:** ATLAS is one of four large experiments on the LHC. The next slides follow a proton from a bottle of hydrogen to a collision in such a detector.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# CERN in Three **Numbers**
+
+<div class="grid-side gap-md mt-sm">
+
+<img class="fig fig-fill" src="/figures/photo_p01_cern.jpg">
+
+<div class="stack-tight">
+
+<div class="card card-primary pad-compact">
+
+## **26.7 km**
+
+LHC ring, 100 m down
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **12 639**
+
+users in 2025
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **1 EB**
+
+of LHC data stored, December 2025
+
+</div>
+
+<div class="note-text">EB: 10<sup>18</sup> bytes. Photo: M. Brice/CERN, CC BY-SA 4.0.</div>
+
+</div>
+
+</div>
+
+<!--
+**Say:** CERN, founded in 1954, now 25 member states; Lithuania an associate member since January 2018. The yellow ring is the LHC, 26 659 m around. Users are scientists of other institutes who work with CERN, 34 of them Lithuanian. In December 2025 the stored LHC data passed one exabyte, on about 60 000 tapes.
+**If asked:** sources: home.cern (the LHC's facts and figures; "CERN hits one exabyte of stored experimental data", 17 December 2025); CERN Personnel Statistics 2025, table 1c (12 639 users on 31 December 2025).
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# A Proton's Way from a Hydrogen Bottle to the **LHC**
+
+<div class="note-text">Energy in eV: what one electron gains across 1 volt. c: the speed of light.</div>
+
+<AcceleratorChain src="p01_accelerators" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state: the bottle, 45 keV, 0.979% of c. **Ask:** before each press, how close to c? Press "next" five times: Linac4 160 MeV, 52%; PSB 2 GeV, 94.8%; PS 26 GeV, 99.939%; SPS 450 GeV, 99.99978%; LHC 6.8 TeV, 99.99999905%, 2.85 m/s slower than light. Reset.
+**Say:** from the PS on, the energy grows 17 times and then 15 times while the speed changes in the fourth decimal and beyond: no energy brings a proton to c.
+**If asked:** Linac4 accelerates H⁻ ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# Which Layers of a Detector Record Each **Particle**
+
+<div class="note-text">Inside out: tracker, two calorimeters, magnet, muon chambers. Guess first, then show.</div>
+
+<DetectorLayers src="p01_detector" class="fig-fill mt-sm" />
+
+<!--
+**Do:** pick each particle; the room says which layers light up before "show". Electron: tracker and ECAL. Photon: ECAL only, no track. Muon: the tracker and the muon chambers, through everything. Charged hadron: tracker and HCAL. Neutral hadron: HCAL only. Neutrino: nothing. Reset.
+**Say:** the detector records signals in its layers, and the particle is named from the layers that answered. A neutrino is found from what the others do not balance.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# What LHCb **Keeps** of 30 Million Crossings
+
+<div class="note-text">Each step up the scale is ten times the one below. MHz: a million a second.</div>
+
+<RateFunnel src="p13_trigger_rates" experiment="lhcb" bytes class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state LHCb: 30 MHz of crossings, 5 TB a second read out, 1 in 30 kept by the first level, software on graphics cards (HLT1): 1 MHz, 167 GB a second; a 1 TB disk is full after 6 s. Drag to 1 in 10 000: 3 kHz, 33 min. Press ATLAS: 40 MHz × 3.0 MB = 120 TB a second, 100 kHz go on, about 6 GB a second stored. Press CMS: 64 TB a second. Reset.
+**Say:** what is kept is written as bytes, about 10 GB a second at LHCb. What a byte is comes next.
+(~3 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Course's Four Aims, Seen at **CERN**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **Tool-agnosticism**
+
+ROOT files read in Python by Uproot
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Reproducibility**
+
+5 PB of open data, opendata.cern.ch
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Automation**
+
+2 million computing tasks a day
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Efficient work with data & files**
+
+7 billion files in EOS (2022)
+
+</div>
+
+</div>
+
+<!--
+**Say:** the course is graded on these four aims. ROOT is CERN's own file format and program; Uproot reads its files without it, so an analysis is not tied to one tool. The open data portal keeps the files with their records, record 328 among them. The Worldwide LHC Computing Grid starts and checks its jobs without a person typing them. EOS, CERN's disk store, held more than seven billion files in June 2022.
+**If asked:** sources: github.com/scikit-hep/uproot5 ("Uproot does not depend on C++ ROOT"); opendata.cern.ch ("more than five petabytes"); home.cern/science/computing/grid (1.4 million cores, 170 sites in 42 countries, over 2 million tasks a day); home.cern/science/computing/storage.
+(~2 min)
+-->
+
+---
+hideInToc: true
+---
+
+<VideoPlayer src="CERN_Data_Centre_Drone.mp4" credit="CERN" />
+
+<!--
+**Do:** let it run to about 1:00, then go on: a drone through the CERN Data Centre, its racks of servers and its tape store (CERN-VIDEO-2017-014-001).
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Three Questions, Asked of One Weather **File**
+
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **How many bytes?**
+
+6 119 696, as text
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **What is missing?**
+
+5 days of July 2025
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Is my copy the same?**
+
+no checksum given
+
+</div>
+
+</div>
+
+<!--
+**Say:** every file in that data centre is asked the same three things: how many bytes it has, what is missing from it, whether a copy is the same file. A 6 MB weather file asks them at a size a room can check by hand. The rest of today is that file; record 328 of CERN's portal comes back at the end with a checksum.
+(~1 min)
+-->
+
+---
 hideInToc: true
 ---
 
@@ -42,7 +267,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Mean Daily Maximum in **July** 2025 Was 24.7 °C
+# The Mean Daily Maximum in **July** 2025
 
 <div class="card card-primary pad-balanced mt-lg">
 
@@ -174,7 +399,7 @@ hideInToc: true
 class: fill
 ---
 
-# A New Place When the Patterns Run **Out**
+# A New Binary Place After the Last **Pattern**
 
 <div class="grid-2 gap-md mt-sm">
 
@@ -524,7 +749,7 @@ class: demo
 hideInToc: true
 ---
 
-# Mariner 4: a Picture Coloured by Hand from 40 000 **Numbers**
+# Mariner 4: Coloured by Hand from 40 000 **Numbers**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -545,20 +770,27 @@ A key from each number to a pastel shade
 <div class="note-text">Photo: NASA/JPL-Caltech/Dan Goods.</div>
 
 <!--
-**Say:** Mariner 4 flew past Mars and sent 21 pictures and part of a 22nd as numbers. The numbers arrived before the computer could draw them; Richard Grumm's team at JPL printed them on strips and coloured them by the key. Anyone with the numbers and the key gets the same picture.
+**Say:** Mariner 4 flew past Mars and sent 21 pictures and part of a 22nd as numbers. The numbers arrived before the computer could draw them; Richard Grumm's team at JPL printed them on strips and coloured them by the key.
 **If asked:** sources: NASA's NSSDC page of Mariner 4; Scientific American, "First View of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by Hand".
-(~2 min)
+(~1.5 min)
 -->
 
 ---
 hideInToc: true
+class: demo
 ---
 
-<VideoPlayer src="NASA_Mars_Mariner_4_Pan_Audio.mp4" credit="NASA/JPL-Caltech" />
+# Mariner 4's Numbers, Coloured by a **Key**
+
+<div class="note-text">Numbers read from NASA's digital copy of the first picture (PIA14032): 0 to 63, dark high.</div>
+
+<MarinerKey src="p01_mariner4" class="fig-fill mt-sm" />
 
 <!--
-**Do:** let it run: Mariner 4, 1965 (0:20).
-(~0.5 min)
+**Do:** opening state: 625 numbers, no key. **Ask:** what is in the picture? Press "1965 key": six crayons, 9 numbers each, 0 to 9 left uncoloured; the bright edge of Mars and dark space. Press "wrong key": the same numbers, the crayons reversed, a negative. Drag the band width to 1: only 63 to 58 coloured. Press "50 × 50". Reset.
+**Say:** only the key was changed. It is not in the numbers: in 1965 it was a sheet of paper beside them.
+**If asked:** the camera's own numbers are archived at NASA, not handed out; these are read from NASA's digital copy, its greys written as 0 to 63. The 1965 key listed its bands in the camera's own numbers, 50–45 down to 25–20.
+(~3 min)
 -->
 
 ---
@@ -894,51 +1126,10 @@ hideInToc: true
 
 ---
 hideInToc: true
----
-
-# Decimal Point and Decimal **Comma**
-
-<div class="grid-3 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
-
-## **English**
-
-`1915-07-31,20.4`
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Lithuanian**
-
-`1915-07-31;20,4`
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **This file**
-
-`"1915-07-31",…,"  204"`
-
-</div>
-
-</div>
-
-<div class="note-text mt-md">A file does not say which sign it uses.</div>
-
-<!--
-**Say:** with a decimal comma the comma cannot separate the fields, so `;` does. NOAA's tenths need neither sign. A spreadsheet decides from the computer's region settings.
-(~1.5 min)
--->
-
----
-hideInToc: true
 class: fill
 ---
 
-# A Language Model Continues a **Text**
+# An LLM Continues a **Text**
 
 <img class="fig fig-fill" src="/figures/viz_p01_next_piece.svg">
 
@@ -974,15 +1165,15 @@ hideInToc: true
 hideInToc: true
 ---
 
-# What an LLM Is **Not**
+# What Three LLM **Runs** Did with This **File**
 
 <div class="card card-primary pad-compact mt-md">
 
-| It is not | Asked | What was seen |
+| Seen | Asked | Answer |
 |--|--|--|
-| a reader of a file it was not given | how much two published temperature records differ in 2024; no file given | numbers from memory, no code |
-| the same twice | “Plot the distribution of the daily maximum temperature”; this file, three runs | 42 439 maxima: none flagged<br>42 717, same model: `X` left out<br>42 661, smaller model: own rules |
-| its own check | the mean maximum of July 2025; this file | “none of the recorded values carries a quality flag”: true, but read from the wrong place |
+| no file given | how much two published temperature records differ in 2024; no file given | numbers from memory, no code |
+| three runs, three counts | “Plot the distribution of the daily maximum temperature”; this file, three runs | 42 439 maxima: none flagged<br>42 717, same model: `X` left out<br>42 661, smaller model: own rules |
+| a check read from the wrong place | the mean maximum of July 2025; this file | “none of the recorded values carries a quality flag”: true, but read from the wrong place |
 
 </div>
 
@@ -992,7 +1183,6 @@ hideInToc: true
 **Say:** each row is what was seen on 21 or 22 December 2026, not a rule about every model. First: one session, no file given; it said itself that the numbers were from memory. With the two files given, three sessions read them.
 **Say:** second: one question, three new sessions, three rules for what to leave out. The first two are one model, and they already differ: every flagged value left out, or only the two marked `X`. The third is a smaller model; its rule: a maximum below the day's minimum, or outside −40 to 40 °C.
 **Say:** third: one run of three, the smaller model's. The sentence happens to be true, 0 of 26 are flagged, but it was read from the first place, which is empty for all 42 719 maxima, instead of the second. So it checked nothing.
-**Say:** a wrong answer comes in the same fluent style as a right one.
 (~2 min)
 -->
 
@@ -1038,7 +1228,7 @@ Report the days used, the days left out, and the code.
 hideInToc: true
 ---
 
-# The Machine's Mean for July 2025, Beside the Mean by **Hand**
+# The Machine's Mean Beside the Hand **Mean**
 
 <MachineCheck
   asked="What was the mean maximum temperature in July 2025?"
@@ -1053,7 +1243,7 @@ hideInToc: true
 **Do:** read the machine's row aloud before the hand's.
 **Ask:** which of the numbers of the table of four readings is this? 24.7: the tenths and the blanks were both handled.
 **Say:** all three runs used code on the whole file, divided by 10 and left the five blank days out. Two, of one model, said nothing about quality flags; the third, a smaller model, checked them, at the wrong place. The full prompts, code and answers are written down with the date.
-(~5 min)
+(~3.5 min)
 -->
 
 ---
@@ -1100,7 +1290,7 @@ hideInToc: true
 | use them | seminars and project |
 | say where | `AI_USE.md`: predicted, verified, validated |
 | you answer for it | any number, any line |
-| the method | the script, never chat |
+| the method | the code, never chat |
 | keep out | personal data, grades, keys |
 
 </div>
@@ -1151,6 +1341,23 @@ class: cern
 **Say:** read the record before the data. A DOI keeps working when the portal moves. The checksum is the number of the line read byte by byte, made by a better rule: it says whether my copy is the file the record means; the file downloaded on 17 December 2026 gives `e4717bbe`.
 **If Part 1 was not given:** a checksum is one number computed from all the bytes of a file.
 **If asked:** the record's full title is "Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014"; the Vilnius file's DOI names the whole data set, not this station.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
+# The Checksums of One Line of Record **328**
+
+<div class="note-text">Line 2 of the file, EventId 100000. The record's <code>adler32:e4717bbe</code> covers all 65 630 848 bytes.</div>
+
+<TextBytes mode="line" src="p01_record328" line="line2" digest="adler32,sha256" checksum-label="its last byte, hex" class="fig-fill mt-sm" />
+
+<!--
+**Do:** opening state: 235 bytes, adler32 `1d042e11`. Press "138.47 → 138.48": one byte, `37` to `38`; adler32 `1de32e12`, and 61 of the 64 hex digits of SHA-256 change. Reset.
+**Say:** adler32 is quick and the record's own; SHA-256 is the one to trust when a copy must be the file. A copy that gives `e4717bbe` for the whole download is the file the record names.
 (~2.5 min)
 -->
 
@@ -1361,7 +1568,7 @@ class: fill
 hideInToc: true
 ---
 
-# July 2025: 24.7 °C from 26 Days, and How It Was **Made**
+# The Result for **July** 2025 and How It Was **Made**
 
 <div class="card card-primary pad-compact mt-sm">
 
@@ -1394,6 +1601,7 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
+| Data | follow a proton to a collision; say which layers see which particle and what is kept |
 | Bits | read a byte; count 2<sup>k</sup> patterns; read bytes as text |
 | Rule | find unit, mark, flags; take a mean, a share; verify and validate a machine's number |
 | Result | read a record; name a licence; say what goes with a number |
@@ -1496,6 +1704,46 @@ hideInToc: true
 </div>
 
 <div class="note-text mt-md">This file ends each of its 51 042 lines with <code>0A</code> and holds no <code>0D</code>.</div>
+
+---
+hideInToc: true
+---
+
+# Decimal Point and Decimal **Comma**
+
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **English**
+
+`1915-07-31,20.4`
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Lithuanian**
+
+`1915-07-31;20,4`
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **This file**
+
+`"1915-07-31",…,"  204"`
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">A file does not say which sign it uses.</div>
+
+<!--
+**Say:** with a decimal comma the comma cannot separate the fields, so `;` does. NOAA's tenths need neither sign. A spreadsheet decides from the computer's region settings.
+-->
 
 ---
 hideInToc: true

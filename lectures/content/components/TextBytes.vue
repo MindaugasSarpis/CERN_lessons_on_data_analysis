@@ -6,6 +6,8 @@
     <TextBytes mode="line" src="p01_lines" line="1915-07-31" :mark="[83, 89]"
                checksum-label="checksum (the last byte of the sum)" class="fig-fill mt-sm" />
     <TextBytes mode="sum" src="p3_line1" checksum-label="sum of the bytes mod 256" class="fig-fill mt-sm" />
+    <TextBytes mode="line" src="p01_record328" line="line2" digest="adler32,sha256" class="fig-fill mt-sm" />
+    <TextBytes mode="sum" src="p3_line1" digest="sha256" class="fig-fill mt-sm" />   the byte sum and SHA-256
     <TextBytes text="24.7" static class="mt-md" />                              the cells alone
 
   Modes
@@ -21,7 +23,11 @@
     sum    as `line`, with the readout sum of the bytes, whole 256s, and the
            sum's remainder under `checksum-label`.
   The course's one rule: in `line` and `sum` the line end is a cell, the last
-  one (↵ over 0A), counted in "bytes" and added to the sum.
+  one (↵ over 0A), counted in "bytes", added to the sum and read by every
+  checksum of `digest`.
+  A line too long for the cells at their usual height (record 328's 235
+  bytes, 8 rows of 30) is drawn in lower rows, as many as give each byte
+  room for its two digits; the letters keep their sizes.
 
   Props
     text            the word (mode word; without it the first word of the data file)
@@ -34,12 +40,15 @@
     mark            [first, last] characters lit in the accent, counted from 1
     checksum-label  the label of the last readout (else the record's
                     `readout_label`, else "checksum")
+    digest          line, sum: checksums of the bytes shown, added under the
+                    readout: "adler32", "sha256", or both with a comma, in
+                    the order written (default: none)
     presets         [{ label, from, to }] buttons that write `to` in place of
                     `from` (default: the record's `presets`)
     static          the cells alone: no controls, readout, instruction or state
     hex             "upper" or "lower" digits (default: as the record writes
                     its line end; upper for a word)
-    instruction     the line at the foot (a default for each mode)
+    instruction     the line at the foot (a default for each mode; in sum it counts the checksums too)
     syncId          a suffix for a second copy on one demo slide
 
   The text field holds the characters the presets change (else the marked
@@ -47,6 +56,20 @@
   so is each readout that differs from the file's: after a swap none is.
   A space is drawn as an open box, the line end as a bent arrow.
   The hex bytes of a file stand in a group of class `data-verbatim`.
+
+  The checksums of `digest` (demo-digest.js; both of the line with its line
+  end, the bytes the sum adds):
+    adler32   8 lowercase hex digits, zlib's rule: a starts at 1, b at 0; for
+              each byte a = (a + byte) mod 65521, b = (b + a) mod 65521; the
+              number is b · 65536 + a. As the CERN Open Data portal writes it
+              (adler32:e4717bbe).
+    SHA-256   all 64 lowercase hex digits, four rows of two groups of eight;
+              beside them, under the name, "N of 64 hex digits changed".
+  A hex digit that differs from the same digit of the file's checksum is in
+  --c2, and so is the count when it is not 0. The digits stand in an element
+  of class `data-verbatim`. With `digest`, mode `line` sets its readout as
+  rows, label and value on one line (a value too long for that under its
+  label), so that the rows and the checksums fit the column.
 
   Numbers checked (the data files; briefs P1 3.3, P3 3.5):
     Vilnius = 56 69 6C 6E 69 75 73, 7 characters, 7 bytes
@@ -58,6 +81,16 @@
       "204 → 205": 5848 = hex 16 D8, D8 = 216; typing 240: 5847, D7 = 215
     p3_line1: 87 bytes, sum 5330, 20 whole 256s, 210; "6245 → 6246": 5331, 20, 211;
       "6245 → 6254": 5330, 20, 210
+    p01_record328, line2 (line 2 of the file of record 328): 234 characters and the
+      line end, 235 bytes, sum 11 792 = hex 2E 10, last byte 10 = 16;
+      adler32 1d042e11,
+      sha256 db8238cb437850f0c0ef4b72b66ea2c17563ee06df68cfe6ef8649f30876d62a;
+      "138.47 → 138.48": one byte, 37 to 38; sum 11 793 = hex 2E 11, 11 = 17;
+      adler32 1de32e12 (3 of 8 hex digits changed),
+      sha256 c14e4c456e1e7c0a0977ea6097d40b4d50ea2cf7ee7786e3b661f32f88f66713,
+      61 of 64 hex digits changed
+    demo-digest.js: the values above, sha256 of "" and "abc" (FIPS 180-4), and 2002
+      random lists of bytes against Node's crypto and Python's zlib
 -->
 <script setup>
 import { computed, h, reactive } from 'vue'
@@ -69,6 +102,7 @@ import { useData } from './demo/useData.js'
 import { useDemoSync } from './demo/useDemoSync.js'
 import { usePlotBox } from './demo/useAxis.js'
 import { fmt } from './demo/fmt.js'
+import { DIGESTS } from './demo-digest.js'
 
 const props = defineProps({
   text: { type: String, default: null },
@@ -77,6 +111,7 @@ const props = defineProps({
   mode: { type: String, default: '' },
   mark: { type: Array, default: null },
   checksumLabel: { type: String, default: '' },
+  digest: { type: String, default: '' },
   presets: { type: Array, default: null },
   static: { type: Boolean, default: false },
   hex: { type: String, default: '' },
@@ -87,6 +122,8 @@ const props = defineProps({
 const mode = ['word', 'line', 'sum'].includes(props.mode) ? props.mode : (props.text != null || !props.src ? 'word' : 'line')
 const isWord = mode === 'word'
 const isStatic = props.static
+// the checksums asked for, in the order written (line and sum only)
+const digests = isWord || isStatic ? [] : [...new Set(props.digest.split(',').map((d) => d.trim().toLowerCase()))].filter((d) => d in DIGESTS)
 
 // ---- the data: a line of a file, or the second table with its words ----
 const data = useData(() => (isWord ? (props.static ? '' : props.src || 'p01_cp1257') : props.src))
@@ -193,26 +230,36 @@ const bytes = computed(() => chars.value.flatMap((c) => c.bytes))
 const total = computed(() => bytes.value.reduce((s, b) => s + b, 0))
 
 // ---- the cells: rows of equal length, as wide as the box lets them be ----
+const ROOM = 19.5                                     // px: two hex digits in the mono font and the cell's edges
 const box = usePlotBox()
 const lay = computed(() => {
   const { w, h } = box
   const big = isWord
-  const S = big
-    ? (props.static ? { c: 40, cp: 0, b: 28, gap: 12, max: 44, good: 44 } : { c: 46, cp: 20, b: 30, gap: 18, max: 60, good: 34 })
-    : { c: 26, cp: 0, b: 22, gap: 12, max: 30, good: 23.5 }
+  // A line's rows at their usual height; lower ones only for a line whose bytes
+  // would otherwise be narrower than their two digits (ROOM).
+  const sizes = big
+    ? [props.static ? { c: 40, cp: 0, b: 28, gap: 12, max: 44, good: 44 } : { c: 46, cp: 20, b: 30, gap: 18, max: 60, good: 34 }]
+    : [[26, 22, 12], [23, 20, 9], [20, 18, 7], [19, 17, 6], [18, 16, 5], [17, 15, 4]].map(([c, b, gap]) => ({ c, cp: 0, b, gap, max: 30, good: 23.5 }))
   const n = bytes.value.length
-  const rowH = S.c + S.cp + S.b
-  const maxRows = props.static ? 99 : Math.max(1, Math.floor((h + S.gap) / (rowH + S.gap)))
-  let rows = 1
-  let cols = Math.max(1, n)
-  let cw = S.max
-  if (w > 0 && n > 0) {
-    for (;;) {
-      cols = Math.ceil(n / rows)
-      cw = Math.min(S.max, (w - 2) / cols)
-      if (cw >= S.good || rows >= maxRows) break
-      rows += 1
+  let S
+  let rowH
+  let cols
+  let cw
+  for (S of sizes) {
+    rowH = S.c + S.cp + S.b
+    const maxRows = props.static ? 99 : Math.max(1, Math.floor((h + S.gap) / (rowH + S.gap)))
+    let rows = 1
+    cols = Math.max(1, n)
+    cw = S.max
+    if (w > 0 && n > 0) {
+      for (;;) {
+        cols = Math.ceil(n / rows)
+        cw = Math.min(S.max, (w - 2) / cols)
+        if (cw >= S.good || rows >= maxRows) break
+        rows += 1
+      }
     }
+    if (cw >= ROOM) break
   }
   const left = props.static ? 1 : (w - cols * cw) / 2
   const cells = []
@@ -227,7 +274,8 @@ const lay = computed(() => {
   }
   const used = cells.length ? cells[cells.length - 1].row + 1 : 1
   const height = used * rowH + (used - 1) * S.gap
-  const top = props.static ? 1 : Math.max(1, (h - height) / 2)
+  // centred in the box; with checksums at its top, level with the controls (no empty band above)
+  const top = props.static || digests.length ? 1 : Math.max(1, (h - height) / 2)
   for (const cell of cells) cell.y = top + cell.row * (rowH + S.gap)
   return { cells, cw, S, big, height: height + 2, showCp: S.cp > 0 }
 })
@@ -251,21 +299,50 @@ function rowsFor(n, sum) {
     { label: name, parts: [{ t: hx(last), mono: true }, { t: ` = ${fmt(last)}` }] },
   ]
 }
+const fileBytes = computed(() => [...encoder.encode(orig.value), parseInt(endHex.value, 16)])   // the line as the file has it
+const stacked = mode === 'line' && !digests.length
+const rowed = mode === 'line' && !stacked             // with checksums a line's readout is rows, to fit the column
 const readout = computed(() => {
   if (isWord) return [{ label: 'characters', parts: [{ t: fmt(chars.value.length) }] }, { label: 'bytes', parts: [{ t: fmt(bytes.value.length) }] }]
-  const file = [...encoder.encode(orig.value), parseInt(endHex.value, 16)]
+  const file = fileBytes.value
   const was = rowsFor(file.length, file.reduce((t, v) => t + v, 0))
   const said = (r) => r.parts.map((q) => q.t).join('')
-  return rowsFor(bytes.value.length, total.value).map((r, i) => ({ ...r, changed: said(r) !== said(was[i]) }))
+  return rowsFor(bytes.value.length, total.value).map((r, i) => ({
+    ...r,
+    changed: said(r) !== said(was[i]),
+    under: rowed && r.label.length + said(r).length > 26,   // too long for one line of the column: the value under its label
+  }))
 })
-const stacked = mode === 'line'
+
+// ---- the checksums: each hex digit against the same digit of the file's ----
+const DIGEST_LABEL = { adler32: 'adler32', sha256: 'SHA-256' }
+const digestRows = computed(() => digests.map((name) => {
+  const now = DIGESTS[name](bytes.value)
+  const was = DIGESTS[name](fileBytes.value)
+  const lines = []
+  let count = 0
+  for (let at = 0; at < now.length; at += 16) {       // rows of 16 digits, in runs of one colour
+    const runs = []
+    for (let k = at; k < Math.min(at + 16, now.length); k++) {
+      const differs = now[k] !== was[k]
+      if (differs) count += 1
+      const last = runs[runs.length - 1]
+      if (k > at && k % 8 === 0) last.t += ' '        // two groups of eight
+      if (last && last.differs === differs) last.t += now[k]
+      else runs.push({ t: now[k], differs })
+    }
+    lines.push(runs)
+  }
+  // the count beside the four rows of SHA-256, under its name, in three short lines
+  return { name, label: DIGEST_LABEL[name], lines, count, note: name === 'sha256' ? [`${fmt(count)} of ${fmt(now.length)}`, 'hex digits', 'changed'] : null }
+}))
 
 const fieldLabel = computed(() => (isWord ? 'word' : `in place of ${orig.value.slice(span.value[0], span.value[1]).trim()}`))
 const fieldMax = computed(() => (isWord ? 24 : span.value[1] - span.value[0] + 4))
 const footLine = computed(() => props.instruction || {
   word: 'Type a word. Switch the table that reads its bytes.',
-  line: 'Change one character of the line; watch the checksum.',
-  sum: 'Change one digit, then swap two; watch the three numbers.',
+  line: digests.length ? 'Change one character of the line; watch the checksums.' : 'Change one character of the line; watch the checksum.',
+  sum: `Change one digit, then swap two; watch the ${['three', 'four', 'five'][digests.length]} numbers.`,
 }[mode])
 
 // One template for both forms: the demo's frame, or the cells alone.
@@ -276,7 +353,7 @@ Shell.props = ['static', 'ready', 'instruction', 'height', 'side']
 </script>
 
 <template>
-  <Shell :static="isStatic" :ready="ready" :instruction="footLine" :height="lay.height" :side="stacked ? '15.5rem' : '16.5rem'">
+  <Shell :static="isStatic" :ready="ready" :instruction="footLine" :height="lay.height" :side="mode === 'line' ? '15.5rem' : '16.5rem'">
     <template #plot>
       <DemoPlot :box="box" plain :label="label">
         <g :class="{ 'data-verbatim': !isWord }">
@@ -323,10 +400,17 @@ Shell.props = ['static', 'ready', 'instruction', 'height', 'side']
             <div class="tb-cell-value" :class="{ 'tb-differs': r.changed }"><span v-for="(p, i) in r.parts" :key="i" :class="{ 'tb-mono': p.mono }">{{ p.t }}</span></div>
           </div>
           <template v-else>
-            <span class="demo-row-label">{{ r.label }}</span>
-            <span class="demo-row-value" :class="{ 'tb-differs': r.changed }"><span v-for="(p, i) in r.parts" :key="i" :class="{ 'tb-mono': p.mono }">{{ p.t }}</span></span>
+            <span class="demo-row-label" :class="{ 'tb-under': r.under }">{{ r.label }}</span>
+            <span class="demo-row-value" :class="{ 'tb-differs': r.changed, 'tb-under': r.under }"><span v-for="(p, i) in r.parts" :key="i" :class="{ 'tb-mono': p.mono }">{{ p.t }}</span></span>
           </template>
         </template>
+        <div v-for="d in digestRows" :key="d.name" class="tb-digest">
+          <span class="tb-digest-name">
+            <span class="demo-row-label">{{ d.label }}</span>
+            <span v-if="d.note" class="tb-digest-note" :class="{ 'tb-differs': d.count > 0 }"><span v-for="t in d.note" :key="t">{{ t }}</span></span>
+          </span>
+          <span class="tb-digest-hex tb-mono data-verbatim"><span v-for="(runs, i) in d.lines" :key="i"><span v-for="(run, j) in runs" :key="j" :class="{ 'tb-differs': run.differs }">{{ run.t }}</span></span></span>
+        </div>
       </DemoReadout>
     </template>
   </Shell>
@@ -375,5 +459,12 @@ Shell.props = ['static', 'ready', 'instruction', 'height', 'side']
 .tb-cell-label { color: var(--dim); font-size: 0.85rem; line-height: 1.2; }
 .tb-cell-value { color: var(--fg); white-space: nowrap; }
 .tb-mono { font-family: var(--font-mono); }
+.demo-readout > .tb-under { grid-column: 1 / -1; }
+.tb-digest { display: flex; align-items: baseline; justify-content: space-between; column-gap: 0.8rem; min-width: 0; }
+.tb-digest-name { display: flex; flex-direction: column; min-width: 0; }
+.tb-digest-note { color: var(--dim); font-size: 0.85rem; line-height: 1.2; white-space: nowrap; }
+.tb-digest-note > span,
+.tb-digest-hex > span { display: block; }
+.tb-digest-hex { color: var(--fg); line-height: 1.2; white-space: pre; }
 .tb .tb-differs { color: var(--c2); }
 </style>

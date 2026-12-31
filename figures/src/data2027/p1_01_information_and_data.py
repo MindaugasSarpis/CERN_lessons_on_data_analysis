@@ -26,9 +26,13 @@ Writes, into lectures/content/data2027/:
                        31 days, 51 041 rows (Doublings)
   p01_flagged_months.json  July 1904 and August 1911, the months of the two maxima
                        that failed the bounds check (TwoAnswers, view "flags")
+  p01_accelerators.json  the stages of CERN's proton chain: energy, speed as a share of c (AcceleratorChain)
+  p01_detector.json    the layers of a detector and what each particle leaves in them (DetectorLayers)
+  p01_mariner4.json    Mariner 4's first picture as 25 x 25 and 50 x 50 numbers, and the 1965 key (MarinerKey)
+  p01_record328.json   line 2 of record 328 with its adler32 and SHA-256, and one byte changed (TextBytes)
   p01_julys_tavg.csv   the 30 Julys of the seminar: NOAA against the State Data Agency
 
-Deterministic: no clock, no randomness; JSON with sorted keys. Standard library only.
+Deterministic: no clock, no randomness; JSON with sorted keys. Standard library only, but Pillow in mariner4().
 """
 
 from __future__ import annotations
@@ -124,6 +128,20 @@ SOURCES = {
         "sha256": "3ce35c364b3b2501eae1d5ae560fab1435b8f7d401c1dfcd790005bd8993c55f",
         "adler32": "da03684c",
         "what": "CERN Open Data record 329, the challenge's documentation",
+    },
+    "nasa-pia14032": {
+        "file": "PIA14032.tif",
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia14/pia14032/PIA14032.tif",
+        "sha256": "7841275bfabfa938fd84e29c03ae6ac4ec2601e9d88292c56f508c94ceb48994",
+        "what": "NASA Photojournal PIA14032, 'First TV Image of Mars': an enhanced-contrast scan of Mariner 4's first picture "
+                "(credit NASA/JPL-Caltech/Dan Goods)",
+    },
+    "nasa-pia14033-key": {
+        "file": "PIA14033_fig1.jpg",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/PIA14033_fig1.jpg",
+        "sha256": "35840d996d77c0bdd9ec6b96dc3e0df7011b50e82f164cd5768c6051e1059be8",
+        "what": "NASA Photojournal PIA14033, figure 1: the colour key of the hand-coloured first picture, 15 July 1965 "
+                "(credit NASA/JPL-Caltech/Dan Goods)",
     },
     "sda-s2r003": {
         "file": "S2R003_M1010201_1.json",
@@ -768,6 +786,242 @@ def record328() -> None:
                                          "\"license\": null, so the CC0 wording could not be read today")
 
 
+
+# --------------------------------------------------------------------------
+# 0. CERN and its data (Part 0): the accelerator chain, the layers of a
+#    detector, one line of record 328 with its checksums
+# --------------------------------------------------------------------------
+C_M_S = 299_792_458                    # the speed of light, m/s (exact by definition)
+M_PROTON_EV = Decimal("938272088.16")  # proton mass, eV (CODATA 2018)
+M_HMINUS_EV = M_PROTON_EV + 2 * Decimal("510998.95") - Decimal("14.36")  # H−: a proton, two electrons, bound
+
+# Each stage: what the beam has when it leaves it. Kinetic energies and sizes as
+# CERN's pages give them (checked in published(): CERN_PAGES).
+STAGES = [
+    {"id": "source", "name": "Hydrogen bottle", "short": "H₂", "kind": "source", "particle": "H⁻ ion",
+     "kinetic_eV": Decimal("45e3"), "energy_text": "45 keV", "size_m": None, "size_text": "",
+     "what": "hydrogen gas; the source adds an electron to each atom: H⁻ ions"},
+    {"id": "linac4", "name": "Linac4", "short": "Linac4", "kind": "linear", "particle": "H⁻ ion",
+     "kinetic_eV": Decimal("160e6"), "energy_text": "160 MeV", "size_m": 86, "size_text": "86 m long",
+     "what": "a straight accelerator"},
+    {"id": "psb", "name": "Proton Synchrotron Booster", "short": "PSB", "kind": "ring", "particle": "proton",
+     "kinetic_eV": Decimal("2e9"), "energy_text": "2 GeV", "size_m": 157, "size_text": "157 m around",
+     "what": "four stacked rings; a foil strips the two electrons: protons"},
+    {"id": "ps", "name": "Proton Synchrotron", "short": "PS", "kind": "ring", "particle": "proton",
+     "kinetic_eV": Decimal("26e9"), "energy_text": "26 GeV", "size_m": 628, "size_text": "628 m around",
+     "what": "CERN's oldest working ring, 1959"},
+    {"id": "sps", "name": "Super Proton Synchrotron", "short": "SPS", "kind": "ring", "particle": "proton",
+     "kinetic_eV": Decimal("450e9"), "energy_text": "450 GeV", "size_m": 6900, "size_text": "nearly 7 km around",
+     "what": "the last ring before the LHC"},
+    {"id": "lhc", "name": "Large Hadron Collider", "short": "LHC", "kind": "ring", "particle": "proton",
+     "kinetic_eV": Decimal("6.8e12"), "energy_text": "6.8 TeV", "size_m": 26659, "size_text": "26.7 km around",
+     "what": "two beams in opposite directions, crossing at four experiments"},
+]
+
+
+def speed(kinetic_eV: Decimal, mass_eV: Decimal) -> dict:
+    """beta = v / c from the kinetic energy: gamma = 1 + T / mc^2, beta = sqrt(1 - 1/gamma^2)."""
+    from decimal import getcontext
+    getcontext().prec = 40
+    g = 1 + kinetic_eV / mass_eV
+    one_minus_beta = 1 - (1 - 1 / (g * g)).sqrt()
+    beta = 1 - one_minus_beta
+    return {"gamma": float(g), "beta": float(beta), "one_minus_beta": float(one_minus_beta),
+            "slower_by_m_s": float(one_minus_beta * C_M_S)}
+
+
+def pct_text(beta: float) -> str:
+    """The share of c as a percentage, with enough digits to show what differs from 100 %."""
+    if beta < 0.99:
+        return f"{beta * 100:.3g}%"
+    nines = 0
+    x = 1 - beta
+    while x < 0.1:
+        x *= 10
+        nines += 1
+    s = f"{beta * 100:.{nines}f}"
+    return f"{s}%"
+
+
+
+# The CERN numbers of Part 0, read on their pages on 31 Dec 2026 (by hand: home.cern and cds.cern.ch
+# refuse scripted fetches with a bot check, so these are not fetched by this script).
+CERN_PAGES = {
+    "cern.lhc.circumference": (26659, "m", "https://home.cern/science/accelerators/large-hadron-collider",
+                               "Circumference 26 659 m"),
+    "cern.lhc.depth": (100, "m", "https://home.cern/science/accelerators/large-hadron-collider",
+                       "The accelerator sits in a tunnel 100 metres underground"),
+    "cern.lhc.energy": (6.8, "TeV", "https://home.cern/science/accelerators/accelerator-complex",
+                        "accelerated up to the record energy of 6.8 TeV per beam"),
+    "cern.linac4": (160, "MeV", "https://home.cern/science/accelerators/linear-accelerator-4",
+                    "Linac4 is 86 metres long and located 12 metres below ground."),
+    "cern.source": (45, "keV", "https://accelconf.web.cern.ch/linac2018/papers/tupo127.pdf",
+                    "the low-energy part of Linac4 consists of a 45 keV H- ion source"),
+    "cern.psb": (2, "GeV", "https://home.cern/science/accelerators/proton-synchrotron-booster",
+                 "accelerated to 2 GeV for injection into the Proton Synchrotron (PS)"),
+    "cern.psb.size": (157, "m", "https://be-dep-op-psb.web.cern.ch/?p=29",
+                      "four superimposed rings with a circumference of ~157m each"),
+    "cern.ps": (26, "GeV", "https://home.cern/science/accelerators/proton-synchrotron",
+                "With a circumference of 628 metres ... The accelerator operates at up to 26 GeV."),
+    "cern.sps": (450, "GeV", "https://home.cern/science/accelerators/super-proton-synchrotron",
+                 "Measuring nearly 7 kilometres in circumference ... The SPS operates at up to 450 GeV."),
+    "cern.users_2025": (12639, "users", "https://repository.cern/records/skf9w-7d525",
+                        "CERN Personnel Statistics 2025, table 1c, total row: USER 8,808 3,831 12,639"),
+    "cern.users_2025_lt": (34, "users", "https://repository.cern/records/skf9w-7d525",
+                           "CERN Personnel Statistics 2025, table 30a, row LT: 34"),
+    "cern.member_states": (25, "states", "https://home.cern/about/who-we-are/our-governance/member-states",
+                           "CERN is governed and primarily funded by its 25 Member States."),
+    "cern.lithuania_associate": ("2018-01-08", "", "https://home.cern/news/news/cern/lithuania-becomes-associate-member-state-cern",
+                                 "Today, the Republic of Lithuania became an Associate Member State of CERN."),
+    "cern.exabyte_stored": (1, "EB", "https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/",
+                            "CERN has collected and stored one exabyte of experimental data"),
+    "cern.exabyte_tapes": (60000, "tapes", "https://home.cern/cern-hits-one-exabyte-stored-experimental-data-lhc/",
+                           "the exabyte of LHC data that currently takes up 60 thousand tapes"),
+    "cern.opendata_pb": (5, "PB", "https://opendata.cern.ch/",
+                         "Explore more than five petabytes of open data from particle physics!"),
+    "cern.grid_tasks": (2_000_000, "tasks a day", "https://home.cern/science/computing/grid",
+                        "It runs over 2 million tasks per day"),
+    "cern.grid_size": (1_400_000, "cores", "https://home.cern/science/computing/grid",
+                       "WLCG combines about 1.4 million computer cores and 1.5 exabytes of storage from over 170 sites in 42 countries."),
+    "cern.eos_files": (7_000_000_000, "files", "https://home.cern/science/computing/storage",
+                       "EOS instances at CERN exceed seven billion files (as of June 2022)"),
+    "cern.uproot": (None, "", "https://github.com/scikit-hep/uproot5",
+                    "Uproot does not depend on C++ ROOT."),
+    "cern.lhc_last_beam": ("2026-06-27", "", "https://cerncourier.com/a/the-lhc-completes-its-third-run/",
+                           "On 27 June 2026, proton beams circulated through the LHC for the final time"),
+    "video.atlas_overview": ("ATLAS-VIDEO-2021-001-001", "", "https://cds.cern.ch/record/2759181",
+                             "Looping video introduction to the ATLAS Experiment, featured on ATLAS public website."),
+}
+
+def cern_part0() -> None:
+    for name, (value, unit, url, q) in CERN_PAGES.items():
+        PUB[name] = {"value": value, "unit": unit, "source": url, "quote": q, "opened": "2026-12-31", "checked": "by hand"}
+    src = "computed"
+    stages = []
+    for st in STAGES:
+        m = M_HMINUS_EV if st["particle"] == "H⁻ ion" else M_PROTON_EV
+        v = speed(st["kinetic_eV"], m)
+        e = {k: (float(x) if isinstance(x, Decimal) else x) for k, x in st.items()}
+        e.update(v)
+        e["beta_pct_text"] = pct_text(v["beta"])
+        stages.append(e)
+        put(f"cern.chain.{st['id']}.beta", v["beta"], "", f"from {st['energy_text']} kinetic, m = {m} eV", src)
+        put(f"cern.chain.{st['id']}.slower_by", v["slower_by_m_s"], "m/s", "(1 − β) × c", src)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "p01_accelerators.json").write_text(json.dumps(
+        {"how": "beta = sqrt(1 - 1/gamma^2), gamma = 1 + T/(m c^2); T the kinetic energy at the stage's exit; "
+                "m the proton mass (CODATA 2018), or the H⁻ ion's for the source and Linac4",
+         "c_m_s": C_M_S, "stages": stages,
+         "sources": {"energies": "https://home.cern/science/accelerators/accelerator-complex",
+                     "linac4": "https://home.cern/science/accelerators/linear-accelerator-4",
+                     "psb": "https://home.cern/science/accelerators/proton-synchrotron-booster",
+                     "ps": "https://home.cern/science/accelerators/proton-synchrotron",
+                     "sps": "https://home.cern/science/accelerators/super-proton-synchrotron",
+                     "lhc": "https://home.cern/science/accelerators/large-hadron-collider"}},
+        indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # The layers of a general-purpose detector (CMS's order, inside out) and what each
+    # particle leaves in each: "track" a line of hits, "stops" all its energy, "trace" a little.
+    layers = [
+        {"id": "tracker", "name": "Tracker", "measures": "the path of a charged particle; its bend gives the momentum"},
+        {"id": "ecal", "name": "Electromagnetic calorimeter", "short": "ECAL", "measures": "the energy of electrons and photons"},
+        {"id": "hcal", "name": "Hadron calorimeter", "short": "HCAL", "measures": "the energy of hadrons"},
+        {"id": "magnet", "name": "Solenoid magnet", "measures": "nothing: it bends the paths of charged particles"},
+        {"id": "muon", "name": "Muon chambers", "measures": "the path of a muon, the one charged particle that gets this far"},
+    ]
+    particles = [
+        {"id": "electron", "name": "electron", "symbol": "e⁻", "charge": -1,
+         "records": {"tracker": "track", "ecal": "stops"}},
+        {"id": "photon", "name": "photon", "symbol": "γ", "charge": 0,
+         "records": {"ecal": "stops"}},
+        {"id": "muon", "name": "muon", "symbol": "μ⁻", "charge": -1,
+         "records": {"tracker": "track", "ecal": "trace", "hcal": "trace", "muon": "track"}},
+        {"id": "charged_hadron", "name": "charged hadron", "example": "a pion, π⁺", "symbol": "π⁺", "charge": 1,
+         "records": {"tracker": "track", "ecal": "trace", "hcal": "stops"}},
+        {"id": "neutral_hadron", "name": "neutral hadron", "example": "a neutron, n", "symbol": "n", "charge": 0,
+         "records": {"ecal": "trace", "hcal": "stops"}},
+        {"id": "neutrino", "name": "neutrino", "symbol": "ν", "charge": 0,
+         "records": {}, "seen_as": "missing momentum: what the other particles do not balance"},
+    ]
+    (OUT / "p01_detector.json").write_text(json.dumps(
+        {"source": "https://cms.cern/detector/identifying-tracks", "order": "inside out, as CMS",
+         "kinds": {"track": "a line of hits", "stops": "all its energy, stopped", "trace": "a little energy, passes"},
+         "layers": layers, "particles": particles},
+        indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # One line of record 328, verbatim, with the checksums the record's own rule gives.
+    p = get("atlas-higgs-328")
+    with gzip.open(p, "rb") as f:
+        f.readline()
+        b = f.readline()
+    text = b.rstrip(b"\n").decode("ascii")
+    assert b.endswith(b"\n") and not b.endswith(b"\r\n")
+    def digests(bb: bytes) -> dict:
+        return {"bytes": len(bb), "adler32": f"{zlib.adler32(bb):08x}", "sha256": hashlib.sha256(bb).hexdigest(),
+                "sum": sum(bb), "sum_last_byte": sum(bb) % 256}
+    d0 = digests(b)
+    at = text.index(",138.47,") + 1
+    flip = text[:at] + "138.48" + text[at + 6:]
+    d1 = digests(flip.encode("ascii") + b"\n")
+    diff = sum(1 for x, y in zip(d0["sha256"], d1["sha256"]) if x != y)
+    put("cern328.line2", {"text": text, **d0}, "", "line 2 of the .csv (EventId 100000) and its line end", "atlas-higgs-328")
+    put("cern328.line2_flip", {"label": "138.47 → 138.48", **d1, "sha256_hex_digits_changed": diff}, "",
+        "the same line, one byte changed", "atlas-higgs-328")
+    (OUT / "p01_record328.json").write_text(json.dumps(
+        {"source": SOURCES["atlas-higgs-328"]["url"], "fetched": OPENED, "record": "https://opendata.cern.ch/record/328",
+         "file_sha256": SOURCES["atlas-higgs-328"]["sha256"], "file_adler32": SOURCES["atlas-higgs-328"]["adler32"],
+         "file_bytes": p.stat().st_size,
+         "rule": "the line end 0A is a cell and is in every checksum",
+         "line2": {"text": text, "line_end_hex": "0A", "line_number": 2, **d0,
+                   "presets": [{"label": "138.47 → 138.48", "from": "138.47", "to": "138.48",
+                                "first_char": at + 1, "last_char": at + 6, **d1,
+                                "sha256_hex_digits_changed": diff}]}},
+        indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
+def mariner4() -> None:
+    """Mariner 4's first picture as numbers, and the 1965 key (MarinerKey).
+
+    The camera's own numbers (6 bits, 200 x 200) are kept by NASA's NSSDCA for archive, not
+    distribution; so the numbers here are read from NASA's scan PIA14032: the picture inside its
+    frame, cut into n x n cells (8 x 8 and 4 x 4 of the camera's 200 x 200 for n = 25, 50), each
+    cell's mean grey written on 0 to 63 (6 bits), dark high, as the key of 1965 counts (50-45 DARK,
+    25-20 LIGHT). The key's six colours: the darkest tenth of the crayon in each swatch of the scan.
+    Pillow is imported here only: the rest of the script needs the standard library alone.
+    """
+    from PIL import Image
+    img = Image.open(get("nasa-pia14032")).convert("L")
+    box = (92, 62, 1100, 1244)          # inside the frame: the white border and the caption strip cut off
+    pic = img.crop(box)
+    grids = {}
+    for n in (25, 50):
+        g = pic.resize((n, n), Image.Resampling.BOX)
+        vals = [[int(Decimal(63 * (255 - g.getpixel((x, y))) / 255).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+                 for x in range(n)] for y in range(n)]
+        grids[str(n)] = vals
+    flat = [v for row in grids["25"] for v in row]
+    key = Image.open(get("nasa-pia14033-key")).convert("RGB")
+    swatches = [(95, 150), (190, 250), (275, 340), (370, 435), (470, 540), (560, 625)]   # rows of the six swatches
+    labels = ["50–45", "45–40", "40–35", "35–30", "30–25", "25–20"]
+    colours = []
+    for (y0, y1), lab in zip(swatches, labels):
+        px = sorted((key.getpixel((x, y)) for x in range(22, 92, 2) for y in range(y0, y1, 2)), key=sum)
+        q = px[: len(px) // 10]
+        colours.append({"dn_1965": lab, "hex": "#%02x%02x%02x" % tuple(sum(p[i] for p in q) // len(q) for i in range(3))})
+    lo, hi = min(flat), max(flat)
+    put("mariner4.grid25_range", [lo, hi], "", "least and greatest of the 625 numbers, 0-63 dark high", "nasa-pia14032")
+    put("mariner4.key_colours", [c["hex"] for c in colours], "", "darkest tenth of each swatch, dark to light", "nasa-pia14033-key")
+    (OUT / "p01_mariner4.json").write_text(json.dumps(
+        {"source": SOURCES["nasa-pia14032"]["url"], "credit": "NASA/JPL-Caltech/Dan Goods",
+         "photojournal": "https://science.nasa.gov/photojournal/first-tv-image-of-mars/",
+         "key_source": SOURCES["nasa-pia14033-key"]["url"], "date": "1965-07-15",
+         "how": "PIA14032 cropped to the picture inside its frame (box " + str(list(box)) + "), resized to n x n by the mean "
+                "of each cell, each mean grey g written as round(63 (255 - g) / 255): 0 to 63, dark high as on the 1965 key",
+         "camera": {"lines": 200, "samples": 200, "bits": 6, "levels": 64},
+         "grids": grids, "range_25": [lo, hi],
+         "key_1965": {"unit": "DN", "dark_first": True, "edge_of_frame": "#000000", "bands": colours}},
+        indent=None, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
 # --------------------------------------------------------------------------
 # 5. The State Data Agency's table and Open-Meteo
 # --------------------------------------------------------------------------
@@ -943,6 +1197,8 @@ def main() -> None:
     bits_and_text()
     stations()
     record328()
+    cern_part0()
+    mariner4()
     sda_and_openmeteo(v)
     published()
 
