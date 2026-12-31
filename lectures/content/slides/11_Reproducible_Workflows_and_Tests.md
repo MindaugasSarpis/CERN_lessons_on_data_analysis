@@ -60,7 +60,7 @@ hideInToc: true
 
 <DataCard id="gistemp-v4" deck="p12" />
 
-<div class="note-text mt-sm">An <strong>anomaly</strong>: a temperature minus the mean of a reference period, here 1951–1980.</div>
+<div class="note-text mt-sm">An <strong>anomaly</strong> is a temperature minus the mean of a reference period, here 1951–1980.</div>
 
 <!--
 **Say:** two teams, each with its own method and code, answer one question: how much warmer the Earth's surface is than it was. Every hand-in so far was one script and an environment file; today several scripts are put in a chain that one command runs. The first team: NASA's Goddard Institute.
@@ -77,7 +77,7 @@ hideInToc: true
 
 <DataCard id="hadcrut5-monthly" deck="p12" />
 
-<div class="note-text mt-sm">The same quantity, on another reference period: 1961–1990.</div>
+<div class="note-text mt-sm">It measures the same quantity from another reference period, 1961–1990.</div>
 
 <!--
 **Say:** the second team: the Met Office Hadley Centre with the University of East Anglia, its own thermometer records and code. Its zero is the mean of 1961–1990, not 1951–1980.
@@ -89,28 +89,9 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Results Deleted and Rebuilt by One **Command**
+# The Two Trends and Their **Difference**
 
-<div class="grid-2 gap-md mt-sm">
-
-<div class="card card-primary pad-compact">
-
-## 💻 **zsh · Git Bash**
-
-```text
-$ shasum -a 256 results/trends.txt
-63f5d02d56033f9f…  results/trends.txt
-$ rm -r results
-$ bash rebuild.sh
-...
-7 tests passed
-$ shasum -a 256 results/trends.txt
-63f5d02d56033f9f…  results/trends.txt
-```
-
-</div>
-
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-md">
 
 ## **results/trends.txt**
 
@@ -126,14 +107,11 @@ difference 0.0046 °C per decade
 
 </div>
 
-</div>
-
-<div class="note-text mt-sm">A <strong>checksum</strong>: one number computed from all the bytes of a file.</div>
+<div class="note-text mt-sm">One command rebuilds this file from the two downloads.</div>
 
 <!--
-**Say:** the same bytes give the same checksum.
 **Ask:** what must another person have to get this line on their own laptop? Leave it open.
-**Say:** the two teams differ by 0.0046 °C per decade, 2% of the trend; and the file was made again from nothing while you watched.
+**Say:** the two teams differ by 0.0046 °C per decade, 2% of the trend. Slide 19 deletes the file and makes it again.
 **Ask:** which number in the file has no ±? The difference. Leave that open too.
 (~2.5 min)
 -->
@@ -158,7 +136,7 @@ class: room
 
 # The Mean of July–December 2026 by Two Written **Procedures**
 
-<div class="note-text mt-sm">Left half: procedure A; right half: B. Three minutes, then call out your mean.</div>
+<div class="note-text mt-sm">The left half follows procedure A, the right half B. After three minutes, call out your mean.</div>
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -200,7 +178,7 @@ for text in row:
 print(n, round(total / n, 2))   # 5 1.47
 ```
 
-<div class="note-text mt-md">Without the <code>if</code>: <code>ValueError: could not convert string to float: '***'</code>.</div>
+<div class="note-text mt-md">Without the <code>if</code>, the script stops with <code>ValueError: could not convert string to float: '***'</code>.</div>
 
 <!--
 **Do:** press ▶.
@@ -217,7 +195,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p12_chain.svg">
 
-<div class="note-text mt-sm">A <strong>workflow</strong>: files, each made from the ones before by one step.</div>
+<div class="note-text mt-sm">In a <strong>workflow</strong>, each file is made from the ones before it by one step.</div>
 
 <!--
 **Say:** `data/raw/` is never edited. The opening line came out of five steps. Each reads files and writes one; nothing is typed by hand in between. Everything in `results/` is written by a script.
@@ -241,10 +219,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Both files grow every month: the README records the date and the checksum.</div>
+<div class="note-text mt-sm">A <strong>checksum</strong> is one number computed from every byte of a file. The README records it with the date.</div>
 
 <!--
-**Say:** a download is the one step the chain cannot repeat: next month the same address serves another file. So the two raw files are kept, never edited, with the day they were fetched.
+**Say:** a download is the one step the chain cannot repeat: both files grow every month, and the same address serves another file. So the two raw files are kept, never edited, with the day they were fetched.
 **If asked:** the download is one line, `curl -L -o data/raw/gistemp.csv https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv`. The version in an address names the method, not the month: HadCRUT 5.2.0.0 ends in September 2026, GISTEMP (v4) in November.
 (~2 min)
 -->
@@ -258,7 +236,7 @@ class: demo
 
 <TextBytes mode="sum" src="p12_row" checksum-label="checksum: last byte of the sum" instruction="Change the last digit; read the sum and its last byte." class="fig-fill mt-sm" />
 
-<div class="note-text mt-sm">The last byte of the sum: what is left after every whole 256.</div>
+<div class="note-text mt-sm">The last byte is what is left after every whole 256. sha256 works on the same idea, with 64 hexadecimal digits.</div>
 
 <!--
 **Do:** the row of December 2024 with its line end: 38 bytes, sum 1865 = 7 × 256 + 73, checksum 73. Press "1884487 → 1884488": sum 1866, checksum 74.
@@ -285,7 +263,7 @@ $ python scripts/yearly_hadcrut.py
 
 </div>
 
-<div class="note-text mt-md">HadCRUT5's own annual file gives 2026 a value, 1.13 °C, from nine months, unmarked.</div>
+<div class="note-text mt-md">HadCRUT5's own annual file gives 2026 a value, 1.13 °C, from nine months, with no mark.</div>
 
 <!--
 **Say:** `yearly_gistemp.py` reads `data/raw/gistemp.csv` from line 2, keeps `Year` and `J-D`, drops a row with `***`; `yearly_hadcrut.py` reads 2121 months and keeps a year only with all 12. Every step prints what it kept and what it dropped, with the reason. The two files mark an unfinished year in two ways: one with `***`, one not at all.
@@ -301,7 +279,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-One table holds 1880–2025, the other 1850–2025. The years `baseline.py` can compare.
+One table holds 1880–2025, the other 1850–2025. Which years are in both?
 
 </template>
 <template #answer>
@@ -322,7 +300,7 @@ class: fill
 
 # The Baseline: the Mean of a Reference **Period**
 
-<div v-click class="note-text">The <strong>baseline</strong>: the mean over a reference period.</div>
+<div v-click class="note-text">The <strong>baseline</strong> is the mean over a reference period.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p12_baseline.svg">
 
@@ -367,7 +345,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">The mean: the sum of the values divided by how many there are, here 30.</div>
+<div class="note-text mt-sm">The mean is the sum of the values divided by how many there are, here 30.</div>
 
 <!--
 **Say:** one subtraction per year, the same number for every year of a series. Each series loses its own mean over 1961–1990, so both are then measured from the same thirty years.
@@ -383,7 +361,7 @@ class: demo
 
 # The Two Series on Their Own Baselines and on 1961–**1990**
 
-<div class="note-text">Mean difference over 146 years: 0.083 °C before, 0.009 °C after. The trends do not move.</div>
+<div class="note-text">Over 146 years the two differ by 0.083 °C before the move and 0.009 °C after. The trends stay the same.</div>
 
 <TwoTeams src="p12_two_teams" mode="series" :year="2024" sync-id="series" class="fig-fill mt-sm" />
 
@@ -416,7 +394,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The fitted line: the smallest sum of squared misses. ±: one standard error.</div>
+<div class="note-text mt-sm">The fitted line has the smallest sum of squared misses. The ± is one standard error.</div>
 
 </div>
 
@@ -470,7 +448,7 @@ plot: results/two_teams.svg
 
 </div>
 
-<div class="note-text mt-sm"><code>set -e</code>: the first failing step stops the rest (its exit status is not 0).</div>
+<div class="note-text mt-sm">With <code>set -e</code>, a step that fails, with an exit status other than 0, stops the rest.</div>
 
 <!--
 **Say:** the five steps in their order, in one file. Anyone with the folder types one line. Without `set -e` a failed step would let the next one read an old file.
@@ -529,7 +507,7 @@ class: demo
 
 # The Seed of a Step That Draws at **Random**
 
-<div class="note-text">±: the scatter of 1000 slopes, each on 56 years drawn and put back. A <strong>seed</strong>: where draws start.</div>
+<div class="note-text">The ± is the scatter of 1000 slopes, each on 56 years drawn and put back. A <strong>seed</strong> is where the draws start.</div>
 
 <SeededDraws src="p12_seeds" class="fig-fill mt-sm" />
 
@@ -550,7 +528,7 @@ class: demo
 
 # Out-of-Date **Steps**
 
-<div class="note-text">Out of date: an input, data or script, saved after the output.</div>
+<div class="note-text">A step is out of date when an input, data or script, was saved after its output.</div>
 
 <StaleChain src="p12_chain" rules class="fig-fill mt-sm" />
 
@@ -570,7 +548,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-A new download replaces `data/raw/gistemp.csv`. The one step of the five not run again.
+A new download replaces `data/raw/gistemp.csv`. Which of the five steps does not rerun?
 
 </template>
 <template #answer>
@@ -604,7 +582,7 @@ rule baseline:
 
 </div>
 
-<div class="note-text mt-md">The output file: the rule's <strong>target</strong>. The input files: its <strong>dependencies</strong>.</div>
+<div class="note-text mt-md">The output file is the rule's <strong>target</strong>. The input files are its <strong>dependencies</strong>.</div>
 
 <!--
 **Say:** the same facts as one arrow of the diagram: what it reads, what it writes, which script. A tool that reads such rules draws the chain itself and runs only the out-of-date steps: Snakemake is one; Make is the oldest.
@@ -652,7 +630,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The bar over x, read “x bar”: the mean of the values.</div>
+<div class="note-text mt-md">The bar over x, read “x bar”, marks the mean of the values.</div>
 
 <!--
 **Say:** a pencil gives 1.0475, and so does any calculator. Nothing of the chain is needed for it. That is what makes it usable as a test: the number comes from outside the code.
@@ -672,7 +650,7 @@ assert 2025 - 1880 + 1 == 147   # AssertionError
 print("never printed")
 ```
 
-<div class="note-text mt-md"><code>assert</code> and a statement: when it is true, nothing happens; when it is false, the program stops.</div>
+<div class="note-text mt-md"><code>assert</code> checks a statement. If it is true, nothing happens. If it is false, the program stops.</div>
 
 <!--
 **Do:** press ▶: one line printed, then the error message.
@@ -694,7 +672,7 @@ four = [0.85, 0.89, 1.17, 1.28]
 assert mean(four) == 1.0475, mean(four)   # AssertionError
 ```
 
-<div class="note-text mt-md">A <strong>test</strong>: the code run on an input whose answer is known, and an <code>assert</code> of that answer.</div>
+<div class="note-text mt-md">A <strong>test</strong> runs the code on an input whose answer is known and asserts that answer.</div>
 
 <!--
 **Ask:** before ▶: does it pass?
@@ -710,12 +688,12 @@ class: demo
 
 # How Far the Computed Mean Is from **1.0475**
 
-<div class="note-text">A test passes when the difference is at most the <strong>tolerance</strong>. 0.85 is stored as 0.84999999999999997780.</div>
+<div class="note-text">A test passes when the difference is at most the <strong>tolerance</strong>.</div>
 
 <ToleranceWindow src="p12_tolerance" class="fig-fill mt-sm" />
 
 <!--
-**Say:** on a logarithmic axis each mark is ten times the one before. 0.85 has no exact form in bits; the computer keeps the nearest number it can, a hair below. Each of the four values is stored a hair off, and their sum is rounded once more: the right code misses 1.0475 by 2.2 × 10⁻¹⁶. A `mean` that divides by N − 1 misses it by 0.35.
+**Say:** on a logarithmic axis each mark is ten times the one before. 0.85 has no exact form in bits (it is stored as 0.84999999999999997780); the computer keeps the nearest number it can, a hair below. Each of the four values is stored a hair off, and their sum is rounded once more: the right code misses 1.0475 by 2.2 × 10⁻¹⁶. A `mean` that divides by N − 1 misses it by 0.35.
 **Do:** opening state "==": tolerance 0, both tests fail. Hand the slider to the room.
 **Ask:** a tolerance that passes the right code and stops the wrong one?
 **Do:** drag through the room's answers; then press "10⁻⁹", the tolerance of the code on the next slide. Past 0.0001 °C, the last digit written of 1.0475, a test lets through a miss that the written number would show.
@@ -729,7 +707,7 @@ hideInToc: true
 
 # Compare Within a **Tolerance**
 
-<div class="note-text">| |: the size of a number, its sign dropped; <code>abs</code> in Python. ≤: at most.</div>
+<div class="note-text">| | is the size of a number without its sign, <code>abs</code> in Python. ≤ means at most.</div>
 
 <FormulaSteps class="mt-sm" steps="
   |\text{result} − \text{expected}| \le \text{tolerance}
@@ -745,7 +723,7 @@ size = abs(mean(four) - 1.0475)
 print(size, size <= 1e-9)  # 2.2...e-16 True
 ```
 
-<div class="note-text mt-sm">10⁻⁹: far above the rounding, 2.2 × 10⁻¹⁶; far below the last digit written, 0.0001.</div>
+<div class="note-text mt-sm">10⁻⁹ is far above the rounding, 2.2 × 10⁻¹⁶, and far below the last digit written, 0.0001.</div>
 
 <!--
 **Do:** click through, then ▶.
@@ -803,7 +781,7 @@ print(trend(years, line))   # 0.2
 assert abs(trend(years, line) - 0.20) <= 1e-9
 ```
 
-<div class="note-text mt-md">Made from the answer: 0.02 °C per year is 0.20 °C per decade.</div>
+<div class="note-text mt-md">The series is made from the answer: 0.02 °C per year is 0.20 °C per decade.</div>
 
 <!--
 **Say:** nobody knows the true trend of the Earth, so the real series cannot test `trend`. A series made from a chosen slope can: put 0.20 in, get 0.20 out. `trend(years, values)` returns °C per decade; its body is not on the slide, and the test does not need it.
@@ -871,7 +849,7 @@ AssertionError: 147
 
 </div>
 
-<div class="note-text mt-sm"><code>rebuild.sh</code> runs the tests last; with <code>set -e</code>, a failed test stops it.</div>
+<div class="note-text mt-sm"><code>rebuild.sh</code> runs the tests last. With <code>set -e</code>, a failed test stops it.</div>
 
 <!--
 **Say:** four tests check one function on cases made by hand; three check the files against the numbers the README states. With `***` read as 0.0 in `yearly_gistemp.py`, the count next to it stops the rebuild, exit status 1. The end of the chain does not see it: `baseline.py` keeps only the years in both tables, HadCRUT5 has no 2026, so `anomalies.csv` still has 146 rows and the trend is still 0.2021. 0.00005 is half of the last digit written.
@@ -930,8 +908,8 @@ hideInToc: true
 # Three Checks of the Machine's 2024 **Difference**
 
 <MachineCheck part="check"
-  verify="a series against itself plus 0.10 must give 0.00 in every year; both on 1961–1990: 1.18 and 1.18 °C"
-  validate="the reference period of each number, named before the subtraction">
+  verify="rows 1 and 2, the known answers"
+  validate="row 3, the reference period of each number">
 
 | The check | The three runs |
 |--|--|
@@ -977,7 +955,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Since 3.12, <code>sum</code> corrects floats for rounding: 68 of 146 rows change their last digit.</div>
+<div class="note-text mt-sm">Since 3.12, <code>sum</code> corrects floats for rounding, and 68 of 146 rows change their last digit.</div>
 
 <!--
 **Say:** the same numbers, the same line of code, another last digit: their `sum` is 4.19 on 3.11 and 4.1899999999999995 on 3.12; the trend 0.2067 stays 0.2067. The test of the mean with `==` failed here today and passes on a laptop with Python 3.11. An exact comparison of the table does not survive the upgrade; the four digits written in `trends.txt` do. The version of Python is part of the result.
@@ -990,11 +968,11 @@ hideInToc: true
 class: fill
 ---
 
-# 80 to 86 Packages Installed for the Two **Requested**
+# Two Packages Asked For, 80 to 86 **Installed**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p12_packages.svg">
 
-<div class="note-text mt-sm">A <strong>dependency</strong>: what a step or a package needs before it can run.</div>
+<div class="note-text mt-sm">A <strong>dependency</strong> is what a step or a package needs before it can run.</div>
 
 <!--
 **Say:** a package names the packages it needs, each with a range of versions; they name theirs. The word is the one used for a step's input files: what must be there first. Nobody chose the grey squares.
@@ -1009,7 +987,7 @@ class: demo
 
 # The Version One Line Installs, by the Date of the **Install**
 
-<div class="note-text"><code>environment.yml</code>: the file conda makes the environment from. <code>=3.10</code>: every 3.10.x. A <strong>pin</strong>, <code>=3.10.8</code>: that version only.</div>
+<div class="note-text">Conda makes the environment from <code>environment.yml</code>. <code>=3.10</code> allows every 3.10.x; a <strong>pin</strong>, <code>=3.10.8</code>, allows that version only.</div>
 
 <VersionOnDate src="p12_releases" class="fig-fill mt-sm" />
 
@@ -1025,12 +1003,12 @@ class: demo
 hideInToc: true
 ---
 
-# The Python That the Line python=3.14 **Installs**
+# Which Python the Line python=3.14 **Installs**
 
 <QuickCheck>
 <template #task>
 
-`- python=3.14`; conda-forge has 3.14.11 and 3.15.3. The version a new environment gets now, and after 3.14.12.
+`- python=3.14`; conda-forge has 3.14.11 and 3.15.3. Which version does a new environment get now, and after 3.14.12?
 
 </template>
 <template #answer>
@@ -1118,7 +1096,7 @@ $ shasum -a 256 results/trends.txt
 
 </div>
 
-<div class="note-text mt-md">A <strong>fresh clone</strong>: a new copy of the repository, with nothing made in it yet.</div>
+<div class="note-text mt-md">A <strong>fresh clone</strong> is a new copy of the repository, with nothing made in it yet.</div>
 
 <!--
 **Live:** in the folder of the earlier live slide; seconds, no network.
@@ -1148,27 +1126,6 @@ hideInToc: true
 <!--
 **Say:** commit what cannot be made again, leave out what can. The README holds the download date and the checksums. `.gitignore` names `results/`.
 **If asked:** a raw file too large for Git stays where it was published; the README gives its address and checksum.
-(~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# Three Rebuilds and What Each **Showed**
-
-<div class="card card-primary pad-compact table-compact mt-sm">
-
-| Rebuilt in another | Tried with | Shows |
-|--|--|--|
-| folder | a fresh clone | a file never committed |
-| laptop | an environment from `environment.yml` alone | a package never written down (Matplotlib) |
-| year | today's versions in place of the pinned ones | a release that changes a digit: 1.0475 → 1.0474999999999999 |
-
-</div>
-
-<!--
-**Say:** another person, another computer, a later time: each can be tried in a minute, on your own laptop.
 **If asked:** another system, Windows beside macOS, needs the encoding and the line end named in every `open()`; For the Curious shows the bytes.
 (~2 min)
 -->
@@ -1184,17 +1141,16 @@ class: cern
 
 | A rule | In the chain | In the preserved search |
 |--|--|--|
-| input | `results/gistemp.csv`, `results/hadcrut5.csv` | simulated events of a new model; the search's own data and background kept |
-| script | `scripts/baseline.py` | the search's code in its environment, run by a workflow on REANA |
+| input | `results/gistemp.csv`, … | events of a new model |
+| script | `scripts/baseline.py` | the 2018 search's code, on REANA |
 | output | `results/anomalies.csv` | a limit on the new model |
-| when | – | searched in 2018 (79.8 fb⁻¹); run again in 2019 on a dark-Higgs model |
 
 </div>
 
-<div class="note-text mt-sm"><strong>Analysis preservation</strong>: code, workflow and environment kept, so the analysis runs again.</div>
+<div class="note-text mt-sm"><strong>Analysis preservation</strong> keeps the code, workflow and environment, so the analysis can run again.</div>
 
 <!--
-**Say:** ATLAS searched for dark matter with a Higgs boson decaying to two b quarks (ATLAS-CONF-2018-039). In 2019 the same analysis, kept with RECAST, was run on a model its authors had not looked at, a dark Higgs boson, and excluded mediator masses up to 3.2 TeV (ATL-PHYS-PUB-2019-032). The old search gave a new result without being written again.
+**Say:** ATLAS searched for dark matter with a Higgs boson decaying to two b quarks (ATLAS-CONF-2018-039, 79.8 fb⁻¹), its own data and background kept. In 2019 the same analysis, kept with RECAST, was run on a model its authors had not looked at, a dark Higgs boson, and excluded mediator masses up to 3.2 TeV (ATL-PHYS-PUB-2019-032). The old search gave a new result without being written again.
 **If asked:** reana.io, analysispreservation.cern.ch, zenodo.org. CERN Analysis Preservation keeps the code, workflow and notes of the LHC collaborations; REANA runs CWL, Serial, Snakemake and Yadage workflows; Zenodo, launched by CERN in 2013, gives each version of a deposit its own identifier.
 (~2.5 min)
 -->
@@ -1222,17 +1178,18 @@ hideInToc: true
 
 | | GISTEMP | HadCRUT5 |
 |--|--|--|
-| Findable | an address; no identifier of the file | a version in the address; a DOI for the method paper |
+| Findable | an address, no file identifier | a versioned address |
 | Accessible | HTTPS, no login | HTTPS, no login |
-| Interoperable | CSV with a title line above the header; `***` | CSV with units in the column names |
-| Reusable | no licence stated; cite the page and the paper; code published | Open Government Licence v3; method paper |
+| Interoperable | CSV, a title line, `***` | CSV, units in the header |
+| Reusable | no licence stated | Open Government Licence v3 |
 
 </div>
 
-<div class="note-text mt-sm">Wilkinson et al. (2016), Scientific Data, doi:10.1038/sdata.2016.18.</div>
+<div class="note-text mt-sm">The four questions are from Wilkinson et al. (2016), Scientific Data, doi:10.1038/sdata.2016.18.</div>
 
 <!--
 **Say:** four questions a stranger asks of a data set: can I find it, fetch it, read it, and am I allowed to use it. Both files could be fetched, read and reused on 17 December, which is why this lecture could be built on them. GISTEMP's table has an address but no permanent identifier, so "find" is answered only in part: the address may serve another file next month.
+**If asked:** HadCRUT5's method paper has a DOI; GISTEMP asks to be cited with its page and paper, and publishes its code.
 **Ask:** which of the four does your project folder answer so far?
 (~3 min)
 -->
@@ -1255,7 +1212,7 @@ class: room
 
 </div>
 
-<div class="note-text mt-md">“Any information relating to an identified or identifiable natural person”: GDPR, Article 4.</div>
+<div class="note-text mt-md">GDPR, Article 4: “any information relating to an identified or identifiable natural person”.</div>
 
 <!--
 **Do:** read each row aloud; a show of hands before each click; say the count of hands aloud. Expected: rows 2 and 3 split the room.
@@ -1279,7 +1236,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">An <strong>independent analysis</strong>: a second team working alone, compared only at the end.</div>
+<div class="note-text mt-sm">In an <strong>independent analysis</strong>, a second team works alone and compares only at the end.</div>
 
 <!--
 **Say:** the first cell can be reached in an afternoon and is a property of a folder. The two teams of today sit in the cell below it: independent in method, not in data, since both start from mostly the same thermometers.
@@ -1294,7 +1251,7 @@ class: demo
 
 # The Yearly Difference Between the Two **Teams**
 
-<div class="note-text">HadCRUT5 minus GISTEMP. Both on 1961–1990: 0.04 °C apart in a typical year.</div>
+<div class="note-text">HadCRUT5 minus GISTEMP, both on 1961–1990. In a typical year they are 0.04 °C apart.</div>
 
 <TwoTeams src="p12_two_teams" mode="difference" :starts="[1970, 1980, 1990, 2000]" both sync-id="difference" class="fig-fill mt-sm" />
 
@@ -1319,7 +1276,7 @@ hideInToc: true
   \text{ratio} = \frac{0.0046}{0.0122} = 0.4
 " />
 
-<div class="note-text mt-md">σ₁, σ₂: the ± of the two trends. Ratio: the difference ÷ its σ.</div>
+<div class="note-text mt-md">σ₁ and σ₂ are the ± of the two trends. The ratio is the difference divided by σ.</div>
 
 <!--
 **Say:** for two independent numbers the squares add, for a difference as for a sum. The ratio is then 0.4: nothing to see.
@@ -1340,7 +1297,7 @@ hideInToc: true
   \text{ratio} = \frac{0.0046}{0.0016} = 2.9
 " />
 
-<div class="note-text mt-md">Scatter about the line of the differences: 0.0196 °C; about GISTEMP's own: 0.1053 °C.</div>
+<div class="note-text mt-md">Both fits use the same 56 years, and in 2024 both series lie above their lines. This σ applies.</div>
 
 <!--
 **Say:** subtract first, year by year, then fit. The two misses are not independent, and most of each cancels in the subtraction. The ± of a slope is the scatter about the line over the root of the summed squares of the years' distances from their mean. Both fits use the same 56 years, so the root is the same, 121 years, and σ goes as the scatter. Now the ratio is 2.9.
@@ -1353,11 +1310,9 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Difference of the Trends from a Fresh **Clone**
+# The Difference of the Two Trends, with Its **±**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 ## **HadCRUT5 − GISTEMP**
 
@@ -1368,23 +1323,11 @@ hideInToc: true
 
 </div>
 
-<div class="card card-primary pad-compact table-compact">
-
-## **Checked by**
-
-| | Result |
-|--|--|
-| a fresh clone | the same checksum |
-| seven tests | 7 of 7 pass |
-| a second team | 0.04 °C apart on one baseline |
-
-</div>
-
-</div>
+<div class="note-text mt-sm">If each year is counted as like the one before, the ± from 1970 is 0.0028.</div>
 
 <!--
-**Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild makes the number repeat; it does not decide what the number shows. With a year like the one before counted, the ± from 1970 is 0.0028 (For the Curious).
-**Say:** the clone and the seven tests are verification: the steps repeat and return their known answers. The second team, with its own data, is the one row that is validation.
+**Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild makes the number repeat; it does not decide what the number shows. For the Curious derives the 0.0028.
+**Say:** this came from a fresh clone, with the same checksum, and 7 of 7 tests passing. The clone and the tests are verification; the second team, 0.04 °C apart on one baseline, is validation.
 **Say:** five of the seven tests were seen to fail today. The two yearly tables do not depend on each other: no arrow of the chain joins them, so either may run first, or both at once. How long a step runs depends on how many rows it reads, and on how it searches and sorts them.
 (~2 min)
 -->

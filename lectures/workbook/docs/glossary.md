@@ -17,7 +17,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | algorithm | A finite list of exact steps from an input to an output. | [Lecture 12, slide 6](lectures/lecture_12.md); also Lecture 3 (2026), slide 6 |
 | Amdahl's law | The speed-up when only the share f of the work splits: 1 ÷ ((1 − f) + f ÷ cores). | [Lecture 13, slide 40](lectures/lecture_13.md) |
 | analysis note | The internal document that records every step and check of an analysis before it is published. | [Lecture 10, slide 50](lectures/lecture_10.md) |
-| analysis preservation | Keeping the data, code and environment of an analysis so it can be run again years later. | [Lecture 11, slide 46](lectures/lecture_11.md) |
+| analysis preservation | Keeping the data, code and environment of an analysis so it can be run again years later. | [Lecture 11, slide 45](lectures/lecture_11.md) |
 | anomaly | A temperature minus its baseline (reference period). | [Lecture 11, slide 3](lectures/lecture_11.md) |
 | Anscombe's quartet | Four tables with the same means and line, told apart only by a plot. | Lecture 7 (2026), slide 6 |
 | argument | What a program works on, such as a path; written after the options. | [Lecture 3, slide 12](lectures/lecture_3.md); also Lecture 4 (2026), slide 13 |
@@ -72,7 +72,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | CERN | The European Organization for Nuclear Research, near Geneva; it studies what matter is made of. | Lecture 1 (2026), slide 55 |
 | channel | Position, length, colour, shape or size, each showing one variable; position is read most exactly. | [Lecture 6, slide 37](lectures/lecture_6.md) |
 | character encoding | The table from characters to bytes. | [Lecture 1, slide 34](lectures/lecture_1.md) |
-| checksum | One number computed from all the bytes of a file: the same bytes give the same number. | [Lecture 1, slide 37](lectures/lecture_1.md); also [Lecture 3, slide 22](lectures/lecture_3.md), [Lecture 11, slide 5](lectures/lecture_11.md), Lecture 4 (2026), slide 55 |
+| checksum | One number computed from all the bytes of a file: the same bytes give the same number. | [Lecture 1, slide 37](lectures/lecture_1.md); also [Lecture 3, slide 22](lectures/lecture_3.md), [Lecture 11, slide 10](lectures/lecture_11.md), Lecture 4 (2026), slide 55 |
 | classifier | A rule that gives each row a label from its features. | [Lecture 14, slide 6](lectures/lecture_14.md) |
 | clock | The pulse that sets a CPU's pace: 3 GHz is 3 billion ticks a second. | [Lecture 2, slide 43](lectures/lecture_2.md) |
 | clone | A copy of a remote repository with every commit. | [Lecture 5, slide 35](lectures/lecture_5.md) |
@@ -112,7 +112,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | data | Symbols written by a fixed rule that lets someone else read the information back. | Lecture 2 (2026), slide 6 |
 | data checks | Completeness (a value in every cell, −999 counted as missing), validity (each value in its allowed range), uniqueness (every hour once), consistency (one row per hour), units. | Lecture 8 (2026), slide 11 |
 | data lifecycle | The six stages data passes through: collect, store, clean, analyse, decide, share and archive. | Lecture 2 (2026), slide 8 |
-| data plan | A document that says what data a project makes, where it is kept, and who may use it. | [Lecture 11, slide 67](lectures/lecture_11.md) |
+| data plan | A document that says what data a project makes, where it is kept, and who may use it. | [Lecture 11, slide 66](lectures/lecture_11.md) |
 | data-ink ratio | The ink that shows data ÷ all the ink of the figure. | Lecture 7 (2026), slide 52 |
 | `data/processed/` | The folder of cleaned copies written by a script; safe to delete and rebuild. | Lecture 1 (2026), slide 13 |
 | `data/raw/` | The folder of files as received, never edited; they cannot be made again. | Lecture 1 (2026), slide 13; also Lecture 2 (2026), slide 36 |
@@ -150,7 +150,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| FAIR | Findable, accessible, interoperable, reusable: four tests of published data. | [Lecture 11, slide 48](lectures/lecture_11.md) |
+| FAIR | Findable, accessible, interoperable, reusable: four tests of published data. | [Lecture 11, slide 47](lectures/lecture_11.md) |
 | false-alarm rate | The share of non-cases kept. | [Lecture 7, slide 44](lectures/lecture_7.md) |
 | feature | A column a classifier reads. | [Lecture 14, slide 6](lectures/lecture_14.md) |
 | Figure | The whole picture in Matplotlib; `fig, ax = plt.subplots()` makes it and one Axes. | Lecture 7 (2026), slide 82 |
@@ -172,7 +172,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | Term | Meaning | First on |
 | --- | --- | --- |
 | Gaussian | The bell curve: centred on μ, as wide as σ; 68.3% of its area within μ ± σ. | [Lecture 8, slide 24](lectures/lecture_8.md); also Lecture 8 (2026), slide 39, Lecture 9 (2026), slide 57 |
-| generalisable | New data and a different method give the same result. | [Lecture 11, slide 50](lectures/lecture_11.md) |
+| generalisable | New data and a different method give the same result. | [Lecture 11, slide 49](lectures/lecture_11.md) |
 | `git add` | Copies a file, as it is saved now, into the staging area. | Lecture 6 (2026), slide 12 |
 | `git clone` | Copies a remote to the laptop: every commit and every committed file. | Lecture 6 (2026), slide 43 |
 | `git commit` | Keeps everything staged as one version, a commit; `-m` gives its message. | Lecture 6 (2026), slide 12 |
@@ -211,7 +211,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | `if` | Chooses a block: conditions are tried from the top; the first `True` one runs. | Lecture 5 (2026), slide 25 |
 | `import` | Finds a module, runs it once and gives it a name. | Lecture 5 (2026), slide 40 |
 | independent | When $B$ says nothing about $A$: $P(A \mid B) = P(A)$, so $P(A \text{ and } B) = P(A)\,P(B)$. | Lecture 8 (2026), slide 32 |
-| independent analysis | A second team doing the analysis alone, compared only at the end. | [Lecture 10, slide 58](lectures/lecture_10.md); also [Lecture 11, slide 50](lectures/lecture_11.md) |
+| independent analysis | A second team doing the analysis alone, compared only at the end. | [Lecture 10, slide 58](lectures/lecture_10.md); also [Lecture 11, slide 49](lectures/lecture_11.md) |
 | independent events | B says nothing about A: P(A \| B) = P(A). | [Lecture 7, slide 46](lectures/lecture_7.md) |
 | independent measurements | Measurements whose errors do not depend on one another. | [Lecture 8, slide 31](lectures/lecture_8.md) |
 | information | What the symbols say once their kind, source, row and unit are known. | Lecture 2 (2026), slide 7 |
@@ -330,7 +330,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | path | Where a file is: folder names joined by /; absolute from the top, relative from the working directory. | [Lecture 2, slide 72](lectures/lecture_2.md); also [Lecture 3, slide 13](lectures/lecture_3.md), Lecture 4 (2026), slide 45 |
 | percentile | The value a given share of the way along the sorted list. | [Lecture 6, slide 48](lectures/lecture_6.md); also [Lecture 7, slide 30](lectures/lecture_7.md), [Lecture 12, slide 48](lectures/lecture_12.md), Lecture 8 (2026), slide 24 |
 | permission | Who may read, write or run a file. | [Lecture 2, slide 82](lectures/lecture_2.md) |
-| personal data | Data that can identify a person, directly or by joining with other data. | [Lecture 11, slide 49](lectures/lecture_11.md) |
+| personal data | Data that can identify a person, directly or by joining with other data. | [Lecture 11, slide 48](lectures/lecture_11.md) |
 | pin | A version written down exactly, so the same one is installed later. | [Lecture 11, slide 40](lectures/lecture_11.md) |
 | pipe | A \| B: the standard output of A is the standard input of B. | [Lecture 3, slide 20](lectures/lecture_3.md); also Lecture 4 (2026), slide 24 |
 | plain text | A file readable by eye that opens in any editor and any language. | Lecture 1 (2026), slide 8 |
@@ -347,7 +347,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | propagation | Carrying a ± through a calculation: a nudge of the input, and how far the output moves. | [Lecture 8, slide 20](lectures/lecture_8.md) |
 | proportional ink | A shaded area grows in proportion to its value: a circle's area, not its radius. | Lecture 7 (2026), slide 72 |
 | provenance | Where a file came from: who made it, from what, when. | [Lecture 1, slide 61](lectures/lecture_1.md); also Lecture 2 (2026), slide 35 |
-| pseudonymised | Names replaced by codes, with the key to them kept apart. | [Lecture 11, slide 68](lectures/lecture_11.md) |
+| pseudonymised | Names replaced by codes, with the key to them kept apart. | [Lecture 11, slide 67](lectures/lecture_11.md) |
 | pull | A distance from the expected value, counted in error bars; for a fit, the miss divided by its uncertainty. | [Lecture 6, slide 26](lectures/lecture_6.md); also [Lecture 9, slide 38](lectures/lecture_9.md), Lecture 7 (2026), slide 13, Lecture 9 (2026), slide 58 |
 | pull (Git) | Fetches the remote's new commits and merges them into the working folder. | [Lecture 5, slide 35](lectures/lecture_5.md) |
 | pull request | A request to take a branch into a repository, reviewed before it is merged. | [Lecture 5, slide 41](lectures/lecture_5.md); also Lecture 6 (2026), slide 59 |
@@ -375,17 +375,17 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | relative uncertainty | The ± divided by the value: 7.9 ÷ 299 852.4 = 0.003%. | [Lecture 8, slide 19](lectures/lecture_8.md) |
 | remainder | What is left after every whole divisor is taken out: 387 = 1 × 256 + 131. | [Lecture 3, slide 23](lectures/lecture_3.md); also [Lecture 12, slide 24](lectures/lecture_12.md) |
 | remote | The same repository on another computer, such as GitHub; usually named origin. | [Lecture 5, slide 23](lectures/lecture_5.md); also Lecture 6 (2026), slide 36 |
-| replicable | New data and the same method give the same result. | [Lecture 11, slide 50](lectures/lecture_11.md) |
+| replicable | New data and the same method give the same result. | [Lecture 11, slide 49](lectures/lecture_11.md) |
 | repository | The project folder with its .git folder, which holds every commit. | [Lecture 5, slide 13](lectures/lecture_5.md); also Lecture 6 (2026), slide 14 |
 | reproducibility | Anyone can rebuild the result from the file as received, the code and the versions. | Lecture 1 (2026), slide 8 |
-| reproducible | The same data and the same code give the same result. | [Lecture 11, slide 50](lectures/lecture_11.md) |
+| reproducible | The same data and the same code give the same result. | [Lecture 11, slide 49](lectures/lecture_11.md) |
 | residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | Lecture 9 (2026), slide 66 |
 | resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | [Lecture 10, slide 73](lectures/lecture_10.md) |
 | result | A number with its ± and how it was made. | [Lecture 1, slide 68](lectures/lecture_1.md) |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | Lecture 1 (2026), slide 27 |
 | review | Reading a pull request's diff and saying what must change before it is merged. | [Lecture 5, slide 42](lectures/lecture_5.md) |
 | `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | Lecture 3 (2026), slide 55 |
-| robust | The same data and a different method give the same result. | [Lecture 11, slide 50](lectures/lecture_11.md) |
+| robust | The same data and a different method give the same result. | [Lecture 11, slide 49](lectures/lecture_11.md) |
 | rule | One step written down: its input files, its output file and the command that makes it. | [Lecture 11, slide 23](lectures/lecture_11.md); also Lecture 9 (2026), slide 83 |
 | running total | A sum kept up to date: each turn of a loop adds one value to it. | [Lecture 4, slide 21](lectures/lecture_4.md) |
 
