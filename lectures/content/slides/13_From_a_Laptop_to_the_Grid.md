@@ -65,7 +65,7 @@ hideInToc: true
 
 # The **Trigger**
 
-40 million bunch crossings a second; a small share is stored.
+40 million bunch crossings a second; a small share was stored.
 
 <!--
 (~0.5 min)
@@ -96,7 +96,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">At LHCb about 30 million of the 40 million crossings a second hold collisions.</div>
+<div class="note-text mt-md">In 2022–2026 about 30 million of the 40 million crossings a second at LHCb held collisions.</div>
 
 <!--
 **Say:** a bunch crossing: two bunches of protons meet; a rate: how many times a second.
@@ -120,7 +120,7 @@ hideInToc: true
 <div class="note-text mt-md">Bandwidth is the number of bytes a link or a disk takes per second.</div>
 
 <!--
-**Say:** rows times bytes per row, as for any file. LHCb reads out every crossing with collisions: 40 Tbit/s, 5 TB a second. Nothing stores that for years, so the choice is made while the data flows.
+**Say:** rows times bytes per row, as for any file. In 2022–2026 LHCb read out every crossing with collisions: 40 Tbit/s, 5 TB a second. Nothing stores that for years, so the choice is made while the data flows.
 **If asked:** LHCb's papers: 40 Tbit/s at 30 MHz (the Allen paper, 2020); about 10 GB/s written to storage (2025).
 **Say:** the masterclass file for scale: 91 583 × 43 bytes = 3.9 MB.
 (~2.5 min)
@@ -142,7 +142,7 @@ class: demo
 **Do:** press ATLAS: 1 in 400 after the first level.
 **Do:** drag the first level to 1 in 40: the next level must keep 1 in 333.
 **Say:** on a linear axis the last two bars could not be seen. The looser the first level, the more the next one must take.
-**If asked:** LHCb passes 167 GB a second (5 TB ÷ 30), so a 1 TB disk is full after 6 s; storage takes about 10 GB a second. ATLAS: 40 MHz, 100 kHz, 3 kHz; 1 in 33 at the second level, 1 in 13 333 overall.
+**If asked:** LHCb passed 167 GB a second (5 TB ÷ 30), so a 1 TB disk would be full after 6 s; storage took about 10 GB a second. ATLAS: 40 MHz, 100 kHz, 3 kHz; 1 in 33 at the second level, 1 in 13 333 overall.
 (~3 min)
 -->
 
@@ -150,12 +150,12 @@ class: demo
 hideInToc: true
 ---
 
-# The Share of Crossings CMS Keeps at Its First **Level**
+# The Share of Crossings CMS Kept at Its First **Level**
 
 <QuickCheck>
 <template #task>
 
-CMS's first level keeps 110 000 of 40 million crossings. One in how many?
+CMS's first level kept 110 000 of 40 million crossings. One in how many?
 
 </template>
 <template #answer>
@@ -210,7 +210,7 @@ hideInToc: true
 <!--
 Skip if late.
 **Say:** a CPU paints one dot after another; a graphics card fires all the dots at once.
-**Ask:** the first level of ATLAS has 2.5 µs for each decision, the same delay every time: could either of these two chips promise that? Answer: neither; the chip of the next slide can.
+**Ask:** the first level of ATLAS had 2.5 µs for each decision, the same delay every time: could either of these two chips promise that? Answer: neither; the chip of the next slide can.
 (~2 min)
 -->
 
@@ -238,7 +238,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Chip | Built for | At the LHC |
+| Chip | Built for | At the LHC, 2022–2026 |
 |--|--|--|
 | CPU | a few long chains of different steps | a software trigger |
 | GPU, the chip of a graphics card | one step on millions of numbers | LHCb's first trigger level |
@@ -284,13 +284,13 @@ class: fill
 
 # The Trigger Chains of ATLAS, CMS and **LHCb**
 
-<div class="note-text">ATLAS and CMS decide first on FPGAs, then on CPUs. LHCb decides first on graphics cards.</div>
+<div class="note-text">ATLAS and CMS decided first on FPGAs, then on CPUs. LHCb decided first on graphics cards.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_collision_path.svg">
 
 <!--
 Skip if late.
-**Say:** the levels of the rate demo, each with the chip that decides. ATLAS: FPGAs within 2.5 µs keep 1 crossing in 400, a farm of CPUs keeps about 3000 a second. CMS: FPGAs within about 4 µs keep 110 000 a second, the CPUs about 5000. LHCb: about 500 graphics cards see all 30 million crossings with collisions and keep about 1 MHz; CPUs then write about 10 GB a second.
+**Say:** the levels of the rate demo in the run of 2022–2026, each with the chip that decided. ATLAS: FPGAs within 2.5 µs kept 1 crossing in 400, a farm of CPUs kept about 3000 a second. CMS: FPGAs within about 4 µs kept 110 000 a second, the CPUs about 5000. LHCb: about 500 graphics cards saw all 30 million crossings with collisions and kept about 1 MHz; CPUs then wrote about 10 GB a second.
 **If asked:** sources in the lecture notes: the ATLAS Run 3 trigger paper (2024), the CMS Run 3 detector paper (2023), LHCb's Allen paper (2020) and its 2025 trigger paper.
 (~2 min)
 -->
@@ -1330,8 +1330,8 @@ hideInToc: true
 <img class="fig mt-lg" src="/figures/viz_p13_collision_chain.svg">
 
 <!--
-**Say:** the path: 30 MHz of crossings, about 500 graphics cards keep 1 in 30, the second level, about 10 GB a second to storage, Tier 0, the grid, a file of 91 583 rows and 3.9 MB, a laptop: 0.36 s to fetch, a millisecond to sum.
-**If asked:** the chain shows LHCb's trigger since 2022; the masterclass file holds collisions of 2011 (the portal's masterclass page; LHCb's masterclass proceedings say 2012), when the first level was hardware: below 1.1 MHz, then software that stored about 3 kHz.
+**Say:** the path in 2022–2026: 30 MHz of crossings, about 500 graphics cards kept 1 in 30, the second level, about 10 GB a second to storage, Tier 0, the grid, a file of 91 583 rows and 3.9 MB, a laptop: 0.36 s to fetch, a millisecond to sum.
+**If asked:** the chain shows LHCb's trigger of 2022–2026; the masterclass file holds collisions of 2011 (the portal's masterclass page; LHCb's masterclass proceedings say 2012), when the first level was hardware: below 1.1 MHz, then software that stored about 3 kHz.
 (~1 min)
 -->
 
@@ -1426,7 +1426,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| | Today | High-Luminosity LHC, from June 2030 |
+| | 2022–2026 | High-Luminosity LHC, from June 2030 |
 |--|--|--|
 | ATLAS, first level | 100 kHz within 2.5 µs | 1 MHz within 10 µs |
 | CMS, first level | 110 kHz within about 4 µs | 750 kHz within 12.5 µs |
