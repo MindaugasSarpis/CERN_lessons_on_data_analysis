@@ -37,7 +37,7 @@ Structures (a dict of counts; the median and a percentile).
    the bin width from 10 °C to 0.05 °C (demo); the comb at the file's
    step; bins of 1 °C and of 2 °C; density.
 3. **The parts of a figure** (slides 18–35): 1500 days drawn at random;
-   the expected count; the count of one bin in 200 draws (demo); the spread
+   the expected count; the count of one bin in 200 draws (demo); the scatter
    of the counts in four bins, which grows as the square root of the expected count; an error bar on a count; three bin widths
    with their error bars; a pull against three predictions (demo); the parts of a figure assembled; axis
    labels; a name at each line; label size; the logarithmic axis (demo); a figure
@@ -73,7 +73,7 @@ count, pull and lie factor are words; ± and r are read.
 | the bin width against the file's step | 12–14 | 0.05 °C: 21 values, 41 bins, 20 empty; ten default bins: 6.24 °C |
 | share and density | 15–17 | 2016 ÷ 42 439 = 0.0475 per °C; 3873 ÷ 42 439 ÷ 2 °C = 0.0456 per °C |
 | the expected count | 20 | 2016 ÷ 42 439 × 1500 = 71.3 days |
-| the square root in words: the spread of a count | 22 | 71.3 ÷ 4.0 ≈ 18; 8.5 ÷ 2.0 = 4.25; 4.25 × 4.25 ≈ 18 |
+| the square root in words: the scatter of a count | 22 | 71.3 ÷ 4.0 ≈ 18; 8.5 ÷ 2.0 = 4.25; 4.25 × 4.25 ≈ 18 |
 | an error bar on a count | 23–25 | 69 ± 8.3 (8.3 × 8.3 ≈ 69); 133 of 200 bars reach 71.3 |
 | a pull | 26 | (67 − 52.66) ÷ 8.19 = +1.75 bars; 26 of 37 bins within one bar |
 | circle area, radius × radius | 39 | radius 1.41: 6.24 ≈ 2 × 3.14 |
@@ -193,7 +193,7 @@ bins is a prediction; a prediction from a formula would be drawn as a
 smooth curve.
 
 In the 200 draws the bin 1–2 °C counts from 51 to 92 days, mean 70.6. A
-spread needs a rule before it can be a number: sort the 200 counts, leave
+scatter needs a rule before it can be a number: sort the 200 counts, leave
 out the 32 lowest and the 32 highest, and take half the distance between
 the ends of the 136 that remain. The same for three more bins, chosen
 because their expected counts differ:
@@ -206,8 +206,8 @@ because their expected counts differ:
 | 1–2 °C | 71.3 | 62 to 79 | 8.5 | 8.4 | 51, 92 |
 
 From the first row to the last the expected count grows 18 times and the
-spread 4.25 times. The square root of a number is the number that, times
-itself, gives it, and 4.25 × 4.25 ≈ 18: the spread grows as the square
+scatter 4.25 times. The square root of a number is the number that, times
+itself, gives it, and 4.25 × 4.25 ≈ 18: the scatter grows as the square
 root of the expected count, and is about equal to it. Two simpler rules
 fail on the same draws. Of the 200 counts, within 10% of the expected
 count lie 39, 94, 106 and 115 (rows in the order of the table); within 8.4
