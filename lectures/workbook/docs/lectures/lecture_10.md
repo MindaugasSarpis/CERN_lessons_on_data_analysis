@@ -89,7 +89,9 @@ number from the file pushed through, and a check.
 The file is CERN Open Data record 401, the data of the LHCb masterclass on
 the D⁰ lifetime, released under CC0. It holds 91 583 rows, one per
 candidate: a kaon and a pion of opposite charge found together in one
-collision of 2012. Four columns are filled: `M`, the mass of the pair in
+collision of 2011 (the portal's masterclass page: "during 2011 data
+taking"; LHCb's masterclass proceedings say 2012). Four columns are
+filled: `M`, the mass of the pair in
 MeV/c², computed from the two measured momenta; `PT`, its momentum
 transverse to the beam; `TAU`, its decay time (49 rows carry `-100.0`, no
 valid time); and `IPCHI2`, how well the pair points back to the collision.
@@ -164,7 +166,7 @@ many empty windows reach 2 as when each is read once, at row 300.
 The tail area answers the question behind every significance: if only
 background were there, how often would the count stand this far above the
 expectation, or further? With background alone the difference, seen −
-expected, scatters about 0 with the width of slide 21: 9.5 for the first
+expected, scatters about 0 with the width of slide 20: 9.5 for the first
 100 rows, where the excess is 57 − 40.8 = 16.2, z = 1.7. The figure of
 slide 25 and the demo of slide 27 draw that Gaussian, centre 0 and width
 9.5, shaded from 16.2 upward.
@@ -529,7 +531,7 @@ in, and one command can rebuild a result and run its tests.
     **A Business School block** takes the second part (slides 43–60) after
     a lead-in of seven slides: 3 (the data), 4 (the opening), 11 (window and
     sidebands), 19 (the ± of the background), 21 (significance), 25 (the
-    tail area) and 36 (the fitted model and its pulls), about 15 min.
+    tail area) and 37 (the fitted model and its pulls), about 15 min.
 
     **Before the lecture:** run the student's prompt on the room's own
     chat tools (the recorded runs used no chat
