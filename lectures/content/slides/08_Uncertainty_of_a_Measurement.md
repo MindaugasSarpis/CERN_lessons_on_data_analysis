@@ -1482,7 +1482,7 @@ h: a small nudge of the input.
 
 <FormulaSteps steps="
   \text{slope} = \frac{\text{interval at (rate} + h) − \text{interval at rate}}{h}
-  h = 0.1 : \; −3.14 ; \; h = 0.01 : \; −3.68 ; \; h = 0.001 : \; −3.75 \; \text{s}^2
+  h = 0.1 : \; {−3.14} ; \; h = 0.01 : \; {−3.68} ; \; h = 0.001 : \; {−3.75} \; \text{s}^2
   \sigma_{\text{interval}} = |\text{slope}| \times \sigma_{\text{rate}} = 3.75 \times 0.0051 = 0.019 \; \text{s}
 " />
 
