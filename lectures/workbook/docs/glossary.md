@@ -92,7 +92,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | confusion matrix | The 2×2 table of a classifier: the true label in the rows, its decision in the columns. | [Lecture 14, slide 9](lectures/lecture_14.md) |
 | context | The words or tokens a model reads before the next one; a model has a largest number of them. | [Lecture 14, slide 41](lectures/lecture_14.md) |
 | continuous | Measured quantities that can take any value in a range: −4.4 °C, 2.5 m/s. | Lecture 2 (2026), slide 22 |
-| contour | A line joining the points of a map where a quantity, such as a height, has the same value. | [Lecture 6, slide 44](lectures/lecture_6.md); also [Lecture 9, slide 30](lectures/lecture_9.md) |
+| contour | A line joining the points of a map where a quantity, such as a height, has the same value. | [Lecture 6, slide 44](lectures/lecture_6.md); also [Lecture 9, slide 28](lectures/lecture_9.md) |
 | core | One part of a CPU that runs its own chain of instructions. | [Lecture 2, slide 43](lectures/lecture_2.md) |
 | correlation | How closely two columns follow a line: r is +1 on a rising line, −1 on a falling one, near 0 with no line. | [Lecture 6, slide 51](lectures/lecture_6.md); also [Lecture 7, slide 55](lectures/lecture_7.md) |
 | correlation coefficient $r$ | How closely two columns follow a straight line, from −1 to +1: $r = s_{xy}/(s_x\, s_y)$. | Lecture 8 (2026), slide 49 |
@@ -117,8 +117,8 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | `data/processed/` | The folder of cleaned copies written by a script; safe to delete and rebuild. | Lecture 1 (2026), slide 13 |
 | `data/raw/` | The folder of files as received, never edited; they cannot be made again. | Lecture 1 (2026), slide 13; also Lecture 2 (2026), slide 36 |
 | decimal comma | A comma as the decimal sign, `6,3` for 6.3, in spreadsheets with European settings. | Lecture 1 (2026), slide 11; also Lecture 2 (2026), slide 28 |
-| degree | The highest power of a polynomial. | [Lecture 9, slide 55](lectures/lecture_9.md) |
-| degrees of freedom | The number of points minus the number of parameters fitted. | [Lecture 9, slide 47](lectures/lecture_9.md) |
+| degree | The highest power of a polynomial. | [Lecture 9, slide 50](lectures/lecture_9.md) |
+| degrees of freedom | The number of points minus the number of parameters fitted. | [Lecture 9, slide 43](lectures/lecture_9.md) |
 | delete and rebuild | The reproducibility test: delete `data/processed/` and `results/`, rebuild both with one command. | Lecture 1 (2026), slide 28 |
 | density | A bin's share divided by the bin width: share per unit of the value. | [Lecture 6, slide 16](lectures/lecture_6.md); also Lecture 7 (2026), slide 35, Lecture 8 (2026), slide 39 |
 | dependency | What a step or a package needs before it can run. | [Lecture 11, slide 22](lectures/lecture_11.md) |
@@ -186,8 +186,8 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | `git status` | Says which files are untracked (no version yet), changed or staged; changes nothing. | Lecture 6 (2026), slide 15 |
 | .gitignore | A committed file of patterns naming the files Git leaves out. | [Lecture 5, slide 50](lectures/lecture_5.md); also Lecture 6 (2026), slide 22 |
 | GPU | The chip of a graphics card: thousands of small cores doing one step on many numbers at once. | [Lecture 2, slide 34](lectures/lecture_2.md); also [Lecture 13, slide 13](lectures/lecture_13.md), Lecture 9 (2026), slide 11 |
-| gradient | For one parameter the slope of S; for two, the two partial derivatives together. | [Lecture 9, slide 20](lectures/lecture_9.md) |
-| gradient descent | Stepping against the slope of S, again and again, until it is smallest. | [Lecture 9, slide 20](lectures/lecture_9.md); also Lecture 9 (2026), slide 39 |
+| gradient | For one parameter the slope of S; for two, the two partial derivatives together. | [Lecture 9, slide 19](lectures/lecture_9.md) |
+| gradient descent | Stepping against the slope of S, again and again, until it is smallest. | [Lecture 9, slide 19](lectures/lecture_9.md); also Lecture 9 (2026), slide 39 |
 | `grep` | Keeps the lines that contain a text; `-c` counts them, `-v` keeps the others. | Lecture 4 (2026), slide 29 |
 | grid | Computing centres in many countries joined to run jobs and store data as one. | [Lecture 13, slide 53](lectures/lecture_13.md) |
 
@@ -245,7 +245,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | language model | Text in, a share for each possible next word out. | [Lecture 1, slide 47](lectures/lecture_1.md) |
 | latency | The time from asking for a byte to having it: 3 ns from a cache, 100 ns from memory, 10 ms from a disk. | [Lecture 2, slide 62](lectures/lecture_2.md) |
 | leakage | An input that exists only because the label is known. | [Lecture 14, slide 31](lectures/lecture_14.md) |
-| least squares | Choosing the parameters with the smallest sum of squared misses, S. | [Lecture 9, slide 34](lectures/lecture_9.md); also Lecture 9 (2026), slide 42 |
+| least squares | Choosing the parameters with the smallest sum of squared misses, S. | [Lecture 9, slide 30](lectures/lecture_9.md); also Lecture 9 (2026), slide 42 |
 | legend | The list of each colour or shape with a sample of it. | [Lecture 6, slide 18](lectures/lecture_6.md) |
 | LF, CRLF | Line breaks: `0A` (LF) on macOS and Linux, `0D 0A` (CRLF) on Windows. | Lecture 3 (2026), slide 42 |
 | LHC | The Large Hadron Collider: CERN's 27 km ring, 100 m underground, where protons collide. | Lecture 1 (2026), slide 56 |
@@ -309,7 +309,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | ordinal | Categories with an order, such as grades from low to high: ranked, not averaged. | Lecture 2 (2026), slide 22; also Lecture 7 (2026), slide 27 |
 | out of date | A target older than one of its inputs: its step must run again. | [Lecture 11, slide 20](lectures/lecture_11.md); also Lecture 9 (2026), slide 81 |
 | outlier | A value far from the rest. | [Lecture 7, slide 29](lectures/lecture_7.md) |
-| overfitting | Fitting the scatter: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 55](lectures/lecture_9.md); also Lecture 9 (2026), slide 67 |
+| overfitting | Fitting the scatter: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 50](lectures/lecture_9.md); also Lecture 9 (2026), slide 67 |
 | overflow | A result too large for its bits: it wraps around with no error, 127 + 1 = −128 in 8 bits. | [Lecture 2, slide 21](lectures/lecture_2.md); also Lecture 3 (2026), slide 29 |
 | overhead | The time spent starting and joining the parts of the work, not doing it. | [Lecture 13, slide 35](lectures/lecture_13.md) |
 
@@ -326,7 +326,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | parameter | A number a model leaves open, set by the data: μ, or a and b. | [Lecture 9, slide 7](lectures/lecture_9.md); also Lecture 5 (2026), slide 33, Lecture 9 (2026), slide 45 |
 | parametrisation | Describing a thing by a set of numbers: a place by latitude and longitude. | Lecture 2 (2026), slide 21 |
 | parent | The commit before a commit; the first has none, a merge has two. | [Lecture 5, slide 17](lectures/lecture_5.md) |
-| partial derivative | The slope of S when one parameter moves and the others are held. | [Lecture 9, slide 29](lectures/lecture_9.md); also Lecture 9 (2026), slide 47 |
+| partial derivative | The slope of S when one parameter moves and the others are held. | [Lecture 9, slide 27](lectures/lecture_9.md); also Lecture 9 (2026), slide 47 |
 | path | Where a file is: folder names joined by /; absolute from the top, relative from the working directory. | [Lecture 2, slide 72](lectures/lecture_2.md); also [Lecture 3, slide 13](lectures/lecture_3.md), Lecture 4 (2026), slide 45 |
 | percentile | The value a given share of the way along the sorted list. | [Lecture 6, slide 48](lectures/lecture_6.md); also [Lecture 7, slide 30](lectures/lecture_7.md), [Lecture 12, slide 48](lectures/lecture_12.md), Lecture 8 (2026), slide 24 |
 | permission | Who may read, write or run a file. | [Lecture 2, slide 82](lectures/lecture_2.md) |
@@ -335,8 +335,8 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | pipe | A \| B: the standard output of A is the standard input of B. | [Lecture 3, slide 20](lectures/lecture_3.md); also Lecture 4 (2026), slide 24 |
 | plain text | A file readable by eye that opens in any editor and any language. | Lecture 1 (2026), slide 8 |
 | Poisson scatter | The scatter of a count about its expected value: ± √n. | [Lecture 8, slide 13](lectures/lecture_8.md) |
-| polynomial | A sum of powers of x, each with its own number: a + b x + c x². | [Lecture 9, slide 55](lectures/lecture_9.md) |
-| power law | y = c × x^k: a straight line on log–log axes, with slope k. | [Lecture 9, slide 60](lectures/lecture_9.md) |
+| polynomial | A sum of powers of x, each with its own number: a + b x + c x². | [Lecture 9, slide 50](lectures/lecture_9.md) |
+| power law | y = c × x^k: a straight line on log–log axes, with slope k. | [Lecture 9, slide 55](lectures/lecture_9.md) |
 | pretraining | Training a language model to predict the next token of a very large text. | [Lecture 14, slide 44](lectures/lecture_14.md) |
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Lecture 7, slide 37](lectures/lecture_7.md); also Lecture 8 (2026), slide 26 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | Lecture 9 (2026), slide 57 |
@@ -348,7 +348,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | proportional ink | A shaded area grows in proportion to its value: a circle's area, not its radius. | Lecture 7 (2026), slide 72 |
 | provenance | Where a file came from: who made it, from what, when. | [Lecture 1, slide 55](lectures/lecture_1.md); also Lecture 2 (2026), slide 35 |
 | pseudonymised | Names replaced by codes, with the key to them kept apart. | [Lecture 11, slide 67](lectures/lecture_11.md) |
-| pull | A distance from the expected value, counted in error bars; for a fit, the miss divided by its uncertainty. | [Lecture 6, slide 26](lectures/lecture_6.md); also [Lecture 9, slide 42](lectures/lecture_9.md), Lecture 7 (2026), slide 13, Lecture 9 (2026), slide 58 |
+| pull | A distance from the expected value, counted in error bars; for a fit, the miss divided by its uncertainty. | [Lecture 6, slide 26](lectures/lecture_6.md); also [Lecture 9, slide 38](lectures/lecture_9.md), Lecture 7 (2026), slide 13, Lecture 9 (2026), slide 58 |
 | pull (Git) | Fetches the remote's new commits and merges them into the working folder. | [Lecture 5, slide 35](lectures/lecture_5.md) |
 | pull request | A request to take a branch into a repository, reviewed before it is merged. | [Lecture 5, slide 41](lectures/lecture_5.md); also Lecture 6 (2026), slide 59 |
 | purity | The share of kept cases that are true. | [Lecture 7, slide 44](lectures/lecture_7.md); also [Lecture 13, slide 21](lectures/lecture_13.md) |
@@ -437,7 +437,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | standard library | Modules that come with every Python, such as `math`, `json` and `csv`. | Lecture 5 (2026), slide 49 |
 | standard output | What a program prints; > writes it into a file. | [Lecture 3, slide 19](lectures/lecture_3.md); also Lecture 4 (2026), slide 23 |
 | statistical uncertainty | The ± from the scatter of repeats; it shrinks as 1 ÷ √N. | [Lecture 8, slide 47](lectures/lecture_8.md) |
-| step size | η: how far one step of gradient descent goes; too large and the steps overshoot. | [Lecture 9, slide 20](lectures/lecture_9.md) |
+| step size | η: how far one step of gradient descent goes; too large and the steps overshoot. | [Lecture 9, slide 19](lectures/lecture_9.md) |
 | step size η | How far one step of gradient descent goes; too large and the steps overshoot and fly off. | Lecture 9 (2026), slide 41 |
 | storage | A disk or SSD: keeps files when the power is off, slower than memory. | [Lecture 2, slide 34](lectures/lecture_2.md) |
 | `str` | Text in quotes: a row of characters with positions counted from 0. | Lecture 5 (2026), slide 9 |
@@ -468,7 +468,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | tolerance | How far two numbers may differ and still count as equal. | [Lecture 11, slide 27](lectures/lecture_11.md) |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | Lecture 1 (2026), slide 8 |
 | tool call | Text written by the model that the tool around it carries out, here a program that it runs; the result is appended to the text. | [Lecture 14, slide 55](lectures/lecture_14.md) |
-| toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | [Lecture 9, slide 38](lectures/lecture_9.md) |
+| toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | [Lecture 9, slide 34](lectures/lecture_9.md) |
 | traceback | Python's report of an error: the lines it was running, the last one first to read at the bottom. | [Lecture 4, slide 26](lectures/lecture_4.md) |
 | training set | The rows a classifier learns from. | [Lecture 14, slide 27](lectures/lecture_14.md) |
 | transistor | A switch with no moving parts, turned on and off by a voltage. | [Lecture 2, slide 36](lectures/lecture_2.md) |
@@ -541,7 +541,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| χ² | The sum of the squared pulls; a fit makes it smallest. | [Lecture 9, slide 43](lectures/lecture_9.md); also Lecture 7 (2026), slide 12, Lecture 9 (2026), slide 58 |
+| χ² | The sum of the squared pulls; a fit makes it smallest. | [Lecture 9, slide 39](lectures/lecture_9.md); also Lecture 7 (2026), slide 12, Lecture 9 (2026), slide 58 |
 
 ## 0–9 and symbols
 
