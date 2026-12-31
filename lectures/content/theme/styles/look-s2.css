@@ -316,3 +316,9 @@ html.look-s2 .deck-nav:not(.is-open):hover .deck-nav-btn { opacity: 1; border-co
 @media (prefers-reduced-motion: reduce) {
   html.look-s2 .s2-anim { animation: none !important; transition: none !important; }
 }
+
+/* Slidev gives every v-click target `transition: all 0.1s`, so a size change
+   on a revealed element (font size, a fit factor) would animate and a
+   measurement taken meanwhile never settles. Only what a reveal moves may
+   animate. */
+html.look-s2 .slidev-vclick-target { transition-property: opacity, translate, scale, transform, filter; }
