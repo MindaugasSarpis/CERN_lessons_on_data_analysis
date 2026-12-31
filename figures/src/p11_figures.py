@@ -18,8 +18,10 @@ Colours, the same in every figure of the week (and to be used by the week's
 demos): the counts in the text colour; the signal (the peak, the signal
 window) in C1; the background (the line under the peak, a count of
 background alone and its Gaussian) in C2; the model, background + peak, in
-C4; the one bin, miss or group a slide reads out in C3; the world average in
-C6; sidebands, bands of ± and reference lines in the dim grey.
+C4; the one bin, miss or group a slide reads out in the accent (C1: the
+style guide's colour for the thing discussed; no figure that marks one also
+draws the signal; mint read as 'passed', review 2 of 31 Dec 2026); the
+world average in C6; sidebands, bands of ± and reference lines in the dim grey.
 
 The slide of each figure: opening 4, candidate 6, range 7, sqrtn 8, regions
 10, bkg_only 16, empty_window 19, tail 21, components_1..3 26, miss_pull 29,
@@ -44,7 +46,8 @@ DATA = style.ROOT / "lectures" / "content" / "data2027"
 NUM = {k: v for k, v in json.loads((DATA / "p11.json").read_text()).items()
        if not k.startswith("_")}
 
-SIG, BKG, SUM, MARK = ex.SIGNAL, ex.BACKGROUND, ex.SUM, ex.MARKED
+SIG, BKG, SUM = ex.SIGNAL, ex.BACKGROUND, ex.SUM
+MARK = style.ACCENT   # not ex.MARKED (C3, mint): see the docstring
 WORLD = style.C6
 M_LABEL = r"$m(K^{-}\pi^{+})$ (MeV/$c^{2}$)"
 UNIT = "MeV/$c^{2}$"
@@ -460,7 +463,7 @@ def _empty_window():
     curve = len(rows) * width * np.exp(-0.5 * t ** 2) / math.sqrt(2 * math.pi)
     for ax, z, tag, name in ((axes[0], rows[:, 0], "exact", "divided by $\\sqrt{N_{\\mathrm{bkg}}}$"),
                              (axes[1], rows[:, 1], "z",
-                              "divided by $\\sqrt{N_{\\mathrm{bkg}} + (\\mathrm{its\\ }±)^2}$")):
+                              "divided by $\\sqrt{N_{\\mathrm{bkg}} + \\sigma_{\\mathrm{bkg}}^2}$")):
         scatter = _same(float(z.std(ddof=1)), f"empty.{tag}_scatter")
         above = _same(int((z > 3).sum()), f"empty.{tag}_above3")
         # a z of exactly 3 belongs to the bin that ends at 3

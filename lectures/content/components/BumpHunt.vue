@@ -19,7 +19,7 @@
   same line.
 
   For each bin z = (count − expected) ÷ √expected; a draw's largest z is
-  marked in the third series colour, the line in the second (the week's
+  marked in the accent, the line in the second (the week's
   background). The expected shares are 1 − (1 − p)^45 with p the Gaussian's
   tail area beyond 2 and beyond 3 (demo/stats.js).
 
@@ -193,7 +193,7 @@ const label = computed(() => (ready.value ? `${state.file ? 'the file' : `draw $
 .bph-line { fill: none; stroke: var(--demo-c2); stroke-width: 2.2; stroke-linecap: round; }
 .bph-pt line { stroke: var(--fg); stroke-width: 1.2; }
 .bph-pt circle { fill: var(--fg); stroke: var(--bg); stroke-width: 1.5; }
-.bph-top line { stroke: var(--demo-c3); stroke-width: 1.8; }
-.bph-top circle { fill: var(--demo-c3); stroke: var(--bg); stroke-width: 1.5; }
-.bph-top-text { fill: var(--demo-c3); font-size: var(--fig-tick-label); }
+.bph-top line { stroke: var(--accent); stroke-width: 1.8; }
+.bph-top circle { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+.bph-top-text { fill: var(--accent); font-size: var(--fig-tick-label); }
 </style>

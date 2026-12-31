@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="520.56pt" height="232.56pt" viewBox="0 0 520.56 232.56" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="677.52pt" height="298.08pt" viewBox="0 0 677.52 298.08" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,63 +20,63 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 232.56 
-L 520.56 232.56 
-L 520.56 0 
+   <path d="M 0 298.08 
+L 677.52 298.08 
+L 677.52 0 
 L 0 0 
-L 0 232.56 
+L 0 298.08 
 z
 " style="fill: none"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 6.397051 49.309113 
-Q 6.397051 60.657402 6.397051 70.351741 
-" clip-path="url(#pc0bb1e3bb2)" style="fill: none; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
-    <path d="M 8.747051 64.751741 
-L 6.397051 70.351741 
-L 4.047051 64.751741 
+    <path d="M 6.399244 54.341662 
+Q 6.399244 70.724075 6.399244 85.452538 
+" clip-path="url(#pc7fe659efa)" style="fill: none; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
+    <path d="M 8.749244 79.852538 
+L 6.399244 85.452538 
+L 4.049244 79.852538 
 z
-" clip-path="url(#pc0bb1e3bb2)" style="fill: #7dd3fc; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
+" clip-path="url(#pc7fe659efa)" style="fill: #7dd3fc; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
    </g>
    <g id="patch_3">
-    <path d="M 6.397051 85.59167 
-Q 6.397051 96.939959 6.397051 106.634298 
-" clip-path="url(#pc0bb1e3bb2)" style="fill: none; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
-    <path d="M 8.747051 101.034298 
-L 6.397051 106.634298 
-L 4.047051 101.034298 
+    <path d="M 6.399244 100.691903 
+Q 6.399244 117.074316 6.399244 131.80278 
+" clip-path="url(#pc7fe659efa)" style="fill: none; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
+    <path d="M 8.749244 126.20278 
+L 6.399244 131.80278 
+L 4.049244 126.20278 
 z
-" clip-path="url(#pc0bb1e3bb2)" style="fill: #7dd3fc; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
+" clip-path="url(#pc7fe659efa)" style="fill: #7dd3fc; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
    </g>
    <g id="patch_4">
-    <path d="M 6.397051 121.874227 
-Q 6.397051 144.410969 6.397051 165.293762 
-" clip-path="url(#pc0bb1e3bb2)" style="fill: none; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
-    <path d="M 8.747051 159.693762 
-L 6.397051 165.293762 
-L 4.047051 159.693762 
+    <path d="M 6.399244 147.042145 
+Q 6.399244 174.612547 6.399244 200.528999 
+" clip-path="url(#pc7fe659efa)" style="fill: none; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
+    <path d="M 8.749244 194.928999 
+L 6.399244 200.528999 
+L 4.049244 194.928999 
 z
-" clip-path="url(#pc0bb1e3bb2)" style="fill: #7dd3fc; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
+" clip-path="url(#pc7fe659efa)" style="fill: #7dd3fc; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
    </g>
    <g id="patch_5">
-    <path d="M 6.397051 180.533691 
-Q 6.397051 191.881979 6.397051 201.576318 
-" clip-path="url(#pc0bb1e3bb2)" style="fill: none; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
-    <path d="M 8.747051 195.976318 
-L 6.397051 201.576318 
-L 4.047051 195.976318 
+    <path d="M 6.399244 215.768365 
+Q 6.399244 232.150777 6.399244 246.879241 
+" clip-path="url(#pc7fe659efa)" style="fill: none; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
+    <path d="M 8.749244 241.279241 
+L 6.399244 246.879241 
+L 4.049244 241.279241 
 z
-" clip-path="url(#pc0bb1e3bb2)" style="fill: #7dd3fc; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
+" clip-path="url(#pc7fe659efa)" style="fill: #7dd3fc; stroke: #7dd3fc; stroke-width: 1.28; stroke-linecap: round"/>
    </g>
    <g id="line2d_1">
-    <path d="M 355.509845 144.011381 
-L 518.960737 144.011381 
-" clip-path="url(#pc0bb1e3bb2)" style="fill: none; stroke-dasharray: 3.84,2.88; stroke-dashoffset: 0; stroke: #7dd3fc; stroke-width: 0.96"/>
+    <path d="M 355.631758 174.212976 
+L 675.920189 174.212976 
+" clip-path="url(#pc7fe659efa)" style="fill: none; stroke-dasharray: 3.84,2.88; stroke-dashoffset: 0; stroke: #7dd3fc; stroke-width: 0.96"/>
    </g>
    <g id="text_1">
     <!-- stage, who reads -->
-    <g style="fill: #8b97a6" transform="translate(22.389677 12.786804) scale(0.112 -0.112)">
+    <g style="fill: #8b97a6" transform="translate(22.397355 12.786273) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-30" d="M 1792 -90 
 Q 1210 -90 810 179 
@@ -403,7 +403,7 @@ z
    </g>
    <g id="text_2">
     <!-- what is read or checked -->
-    <g style="fill: #8b97a6" transform="translate(213.207952 12.786804) scale(0.112 -0.112)">
+    <g style="fill: #8b97a6" transform="translate(213.281066 12.786273) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-26" d="M 531 0 
 L 531 3130 
@@ -496,7 +496,7 @@ z
    </g>
    <g id="text_3">
     <!-- analysis note -->
-    <g style="fill: #f2f5f9" transform="translate(22.389677 39.352759) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(22.397355 44.385905) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-700-1e" d="M 1434 -90 
 Q 1094 -90 825 28 
@@ -745,7 +745,7 @@ z
    </g>
    <g id="text_4">
     <!-- written by the analysts -->
-    <g style="fill: #c3ccd8" transform="translate(22.389677 53.983489) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(22.397355 59.016004) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-38a" d="M 1683 0 
 Q 1414 0 1270 147 
@@ -902,7 +902,7 @@ z
    </g>
    <g id="text_5">
     <!-- every selection, fit, check and number; the code -->
-    <g style="fill: #f2f5f9" transform="translate(213.207952 46.545336) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(213.281066 51.578183) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-400-33" d="M 1325 0 
 L 205 3130 
@@ -1084,7 +1084,7 @@ z
    </g>
    <g id="text_6">
     <!-- working group -->
-    <g style="fill: #f2f5f9" transform="translate(22.389677 75.635315) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(22.397355 90.736146) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-700-34" d="M 704 0 
 L 256 3174 
@@ -1249,7 +1249,7 @@ z
    </g>
    <g id="text_7">
     <!-- colleagues on the same topic -->
-    <g style="fill: #c3ccd8" transform="translate(22.389677 90.266045) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(22.397355 105.366246) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-2d" d="M 531 -1280 
 L 531 3130 
@@ -1318,7 +1318,7 @@ z
    </g>
    <g id="text_8">
     <!-- the method, in talks, step by step -->
-    <g style="fill: #f2f5f9" transform="translate(213.207952 82.827893) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(213.281066 97.928425) scale(0.128 -0.128)">
      <use xlink:href="#SpaceGroteskDiagram-400-31"/>
      <use xlink:href="#SpaceGroteskDiagram-400-25" transform="translate(46 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-22" transform="translate(107.296875 0)"/>
@@ -1357,7 +1357,7 @@ z
    </g>
    <g id="text_9">
     <!-- reviewers -->
-    <g style="fill: #f2f5f9" transform="translate(22.389677 111.917872) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(22.397355 137.086387) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-700-33" d="M 1114 0 
 L 102 3174 
@@ -1384,7 +1384,7 @@ z
    </g>
    <g id="text_10">
     <!-- members outside the analysis -->
-    <g style="fill: #c3ccd8" transform="translate(22.389677 126.548602) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(22.397355 151.716487) scale(0.112 -0.112)">
      <use xlink:href="#SpaceGroteskDiagram-400-2a"/>
      <use xlink:href="#SpaceGroteskDiagram-400-22" transform="translate(86 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-2a" transform="translate(145.203125 0)"/>
@@ -1417,7 +1417,7 @@ z
    </g>
    <g id="text_11">
     <!-- the note, line by line; more checks asked for -->
-    <g style="fill: #f2f5f9" transform="translate(213.207952 119.110449) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(213.281066 144.278666) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-400-23" d="M 1146 0 
 L 1146 2688 
@@ -1489,7 +1489,7 @@ z
    </g>
    <g id="text_12">
     <!-- the window is opened once the method is accepted -->
-    <g style="fill: #7dd3fc" transform="translate(22.389677 148.440181) scale(0.128 -0.128)">
+    <g style="fill: #7dd3fc" transform="translate(22.397355 178.641776) scale(0.128 -0.128)">
      <use xlink:href="#SpaceGroteskDiagram-400-31"/>
      <use xlink:href="#SpaceGroteskDiagram-400-25" transform="translate(46 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-22" transform="translate(107.296875 0)"/>
@@ -1542,7 +1542,7 @@ z
    </g>
    <g id="text_13">
     <!-- whole collaboration -->
-    <g style="fill: #f2f5f9" transform="translate(22.389677 170.577336) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(22.397355 205.812607) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-700-25" d="M 448 0 
 L 448 4480 
@@ -1654,7 +1654,7 @@ z
    </g>
    <g id="text_14">
     <!-- every member may comment -->
-    <g style="fill: #c3ccd8" transform="translate(22.389677 185.208066) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(22.397355 220.442707) scale(0.112 -0.112)">
      <use xlink:href="#SpaceGroteskDiagram-400-22"/>
      <use xlink:href="#SpaceGroteskDiagram-400-33" transform="translate(57.203125 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-22" transform="translate(109.109375 0)"/>
@@ -1683,7 +1683,7 @@ z
    </g>
    <g id="text_15">
     <!-- the result and the text of the paper -->
-    <g style="fill: #f2f5f9" transform="translate(213.207952 177.769913) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(213.281066 213.004886) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-400-35" d="M 275 0 
 L 1530 1587 
@@ -1743,7 +1743,7 @@ z
    </g>
    <g id="text_16">
     <!-- journal referees -->
-    <g style="fill: #f2f5f9" transform="translate(22.389677 206.859893) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(22.397355 252.162848) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-700-27" d="M -141 -1280 
 L -141 -589 
@@ -1808,7 +1808,7 @@ z
    </g>
    <g id="text_17">
     <!-- physicists chosen by the journal -->
-    <g style="fill: #c3ccd8" transform="translate(22.389677 221.490623) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(22.397355 266.792948) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-27" d="M -83 -1280 
 L -83 -832 
@@ -1869,7 +1869,7 @@ z
    </g>
    <g id="text_18">
     <!-- the paper, before it is published -->
-    <g style="fill: #f2f5f9" transform="translate(213.207952 214.05247) scale(0.128 -0.128)">
+    <g style="fill: #f2f5f9" transform="translate(213.281066 259.355127) scale(0.128 -0.128)">
      <use xlink:href="#SpaceGroteskDiagram-400-31"/>
      <use xlink:href="#SpaceGroteskDiagram-400-25" transform="translate(46 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-22" transform="translate(107.296875 0)"/>
@@ -1919,35 +1919,35 @@ C -1.870488 3.220681 -0.954731 3.6 0 3.6
 z
 " style="stroke: #f2f5f9; stroke-width: 1.28"/>
     </defs>
-    <g clip-path="url(#pc0bb1e3bb2)">
-     <use xlink:href="#m5cd4cf953f" x="6.397051" y="42.116536" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
+    <g clip-path="url(#pc7fe659efa)">
+     <use xlink:href="#m5cd4cf953f" x="6.399244" y="47.149383" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
     </g>
    </g>
    <g id="line2d_3">
-    <g clip-path="url(#pc0bb1e3bb2)">
-     <use xlink:href="#m5cd4cf953f" x="6.397051" y="78.399093" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
+    <g clip-path="url(#pc7fe659efa)">
+     <use xlink:href="#m5cd4cf953f" x="6.399244" y="93.499625" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
     </g>
    </g>
    <g id="line2d_4">
-    <g clip-path="url(#pc0bb1e3bb2)">
-     <use xlink:href="#m5cd4cf953f" x="6.397051" y="114.681649" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
+    <g clip-path="url(#pc7fe659efa)">
+     <use xlink:href="#m5cd4cf953f" x="6.399244" y="139.849866" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
     </g>
    </g>
    <g id="line2d_5">
-    <g clip-path="url(#pc0bb1e3bb2)">
-     <use xlink:href="#m5cd4cf953f" x="6.397051" y="173.341113" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
+    <g clip-path="url(#pc7fe659efa)">
+     <use xlink:href="#m5cd4cf953f" x="6.399244" y="208.576086" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
     </g>
    </g>
    <g id="line2d_6">
-    <g clip-path="url(#pc0bb1e3bb2)">
-     <use xlink:href="#m5cd4cf953f" x="6.397051" y="209.62367" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
+    <g clip-path="url(#pc7fe659efa)">
+     <use xlink:href="#m5cd4cf953f" x="6.399244" y="254.926327" style="fill: #050507; stroke: #f2f5f9; stroke-width: 1.28"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pc0bb1e3bb2">
-   <rect x="0" y="0" width="520.56" height="232.56"/>
+  <clipPath id="pc7fe659efa">
+   <rect x="0" y="0" width="677.52" height="298.08"/>
   </clipPath>
  </defs>
 </svg>

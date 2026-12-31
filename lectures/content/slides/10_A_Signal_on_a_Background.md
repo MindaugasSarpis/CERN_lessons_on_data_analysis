@@ -408,7 +408,7 @@ hideInToc: true
 ---
 hideInToc: true
 class: demo
-clicks: 11
+clicks: 10
 ---
 
 # The D⁰ Peak as the Rows **Arrive**
@@ -416,7 +416,7 @@ clicks: 11
 <SignalGrows src="p11_moment" class="fig-fill mt-sm" />
 
 <!--
-**Do:** press → for each stop. 20 rows: 12 seen, 9.6 ± 3.4 expected, z = 0.5. 50: 34 against 15.6 ± 4.3, z = 3.1. 70: 2.2. 100: 57 against 40.8 ± 7.0, 1.7. Then 200, 500, 1500: 3.7, 6.3, 10.0; 5000, 20 000: 19.8, 38.8. All: 55 112 against 33 376.8 ± 200.1, z = 80, and the dashed curve. The dashed level under the peak is the background expected from the sidebands. Then "window with no D⁰": all rows arrive again; z stays between −1.6 and +1.3 and ends at 1.1.
+**Do:** opening state, the first 20 rows: 12 seen, 9.6 ± 3.4 expected, z = 0.5. Press → for each stop. 50: 34 against 15.6 ± 4.3, z = 3.1. 70: 2.2. 100: 57 against 40.8 ± 7.0, 1.7. Then 200, 500, 1500: 3.7, 6.3, 10.0; 5000, 20 000: 19.8, 38.8. All: 55 112 against 33 376.8 ± 200.1, z = 80, and the dashed curve. The dashed level under the peak is the background expected from the sidebands. Then "window with no D⁰": all rows arrive again; z stays between −1.6 and +1.3 and ends at 1.1.
 **Ask:** at 50 rows, z = 3.1: would you have announced a peak?
 **Say:** by 100 rows it is back at 1.7: a doubt, not a peak. From 200 rows on it only climbs, as the root of the rows: 10.0 × √(91 583 ÷ 1500) = 78, against 80. Without a D⁰, 91 583 rows leave z where it started.
 **If asked:** at 50 rows the sidebands hold 13 rows, a low count: the deck's z takes its ± from them alone and gives 3.1. With the ± from window and sidebands together it is 2.45 (the exact binomial chance, as a z: 2.34), so about 0.7 of the 3.14 is the formula; at 100 rows 1.71 against 1.55. The doubt stays a doubt.
@@ -1081,18 +1081,16 @@ Envelope opened.
 ---
 hideInToc: true
 class: fill
-clicks: 1
 ---
 
 # The Two Halves **Opened**
 
-<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p11_halves_1.svg">
-<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p11_halves_2.svg">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p11_halves_2.svg">
 
-<div v-click="1" class="note-text mt-sm">Yields 63 apart, ± 275: 0.2 standard errors · masses 0.08 apart, ± 0.19: 0.4.</div>
+<div class="note-text mt-sm">Yields 63 apart, ± 275: 0.2 standard errors · masses 0.08 apart, ± 0.19: 0.4.</div>
 
 <!--
-**Do:** the student opens the envelope and reads the first card; one click draws both fits. First half N_sig = 10 532 ± 194, μ = 1864.51 ± 0.14, 45 of 45 pulls within ± 2; second half 10 469 ± 195, 1864.43 ± 0.14, 43 of 45. Each mark is read against the board; with the suggested marks all three pass.
+**Do:** the student opens the envelope and reads the first card; the slide shows both fits. First half N_sig = 10 532 ± 194, μ = 1864.51 ± 0.14, 45 of 45 pulls within ± 2; second half 10 469 ± 195, 1864.43 ± 0.14, 43 of 45. Each mark is read against the board; with the suggested marks all three pass.
 **Say:** the three pass marks were on the board before either half's fit was shown. This split could hardly fail: the order of the rows has nothing to do with the mass.
 (~1.5 min)
 -->

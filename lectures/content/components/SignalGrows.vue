@@ -6,15 +6,15 @@
 
     ---
     class: demo
-    clicks: 11
+    clicks: 10
     ---
     <SignalGrows src="p11_moment" class="fig-fill" />
 
   The lecturer sets the pace: every click (→, or the button "more rows")
   brings the next stop, and the rows between the two stops arrive in about
-  a second. Click 0: no rows; clicks 1–10: the first 20, 50, 70, 100, 200,
-  500, 1500, 5000 and 20 000 rows, then all 91 583, in the window
-  1841–1889 MeV/c²; click 11: the window 1899–1909 MeV/c² (sidebands
+  a second. It opens on the first stop, so its numbers are never empty:
+  clicks 0–9: the first 20, 50, 70, 100, 200, 500, 1500, 5000 and 20 000
+  rows, then all 91 583, in the window 1841–1889 MeV/c²; click 10: the window 1899–1909 MeV/c² (sidebands
   1894–1899 and 1909–1914), all rows arriving again in about five seconds,
   the D⁰ window's z kept in grey. The state is Slidev's click, so presenter
   and audience show the same; the buttons move the click.
@@ -74,7 +74,8 @@ const { $clicks, $nav, $page, $renderContext } = useSlideContext()
 
 const LAST = 11
 const FROM = 10          // the lower plot starts at row 10
-const step = computed(() => Math.max(0, Math.min(LAST, $clicks?.value ?? 0)))
+// the stop shown: Slidev's click + 1 (stop 0, no rows, is never shown: the demo opens on 20 rows)
+const step = computed(() => Math.max(1, Math.min(LAST, ($clicks?.value ?? 0) + 1)))
 const total = computed(() => data.value.rows)
 const rowsAt = (s) => (s <= 0 ? 0 : s >= 10 ? total.value : data.value.stops[s - 1])
 const mode = computed(() => (step.value === LAST ? 'empty' : 'd0'))
@@ -269,7 +270,7 @@ const zText = computed(() => {
 })
 
 // ---- buttons: they move Slidev's click, so every window follows ---------------------------------
-const go = (k) => $nav?.value?.go($page.value, Math.max(0, Math.min(LAST, k)))
+const go = (k) => $nav?.value?.go($page.value, Math.max(1, Math.min(LAST, k)) - 1)
 function press(id) {
   if (id === 'more') go(Math.min(10, step.value + 1))
   else if (id === 'all') go(10)
