@@ -24,6 +24,18 @@ Richard P. Feynman, *Cargo Cult Science*, Caltech commencement address (1974)
 -->
 
 ---
+hideInToc: true
+---
+
+<VideoPlayer src="ff_zoom_master.mp4" :autoplay="false" hq credit="Google Earth" />
+
+<!--
+**Do:** press play when the room is settled and let it run before a word of admin (4:42).
+**If asked:** a Google Earth pull-back from the roof of the Physics Faculty at Saulėtekis, Vilnius, out to the cosmic web.
+(~5 min)
+-->
+
+---
 layout: section
 hideInToc: true
 ---
@@ -286,6 +298,19 @@ from 26 of 31 days of `TMAX`
 -->
 
 ---
+layout: section
+hideInToc: true
+---
+
+# The Course and Its **Project**
+
+How the sessions run, what is graded, what is handed in, what to bring.
+
+<!--
+(~0.5 min)
+-->
+
+---
 hideInToc: true
 class: fill
 ---
@@ -294,12 +319,159 @@ class: fill
 
 <img class="fig fig-fill" src="/figures/viz_p01_course_path.svg">
 
-<div class="note-text">Each lecture is followed by its seminar. The whole grade is one project.</div>
+<div class="note-text">Each lecture is followed by its seminar: weekly at the Faculty of Physics, in blocks at the Business School.</div>
 
 <!--
-**Say:** nothing else is graded: no homework, no test. The data and the question of the project are the student's own; it is judged on the four aims under the last box. The seminar follows today and needs a laptop that programs may be installed on.
-**Say:** today goes down to what a file is made of, then back up to 24.7 °C.
-(~2 min)
+**Say:** fourteen lectures, each with its seminar, then the project presentations. A seminar is about two hours, all of it in class: no homework, and no session needs a file from an earlier one.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Grade: One Project, Judged on Four **Aims**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **Tool-agnosticism**
+
+another tool, same number
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Reproducibility**
+
+someone else rebuilds it
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Automation**
+
+nothing done by hand
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Data and files**
+
+raw files kept, with source
+
+</div>
+
+</div>
+
+<div class="note-text mt-md">Your own question and data. Seminars: not graded.</div>
+
+<!--
+**Say:** the whole grade is one individual project, on a question and data of the student's choice, developed through the course in a GitHub repository. No homework, no test. It is judged on the four aims as far as the lectures given have taken them.
+**If asked:** seminars are not graded and attendance is not marked; the project's steps are done in them.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# What You Hand **In**, and When
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| What | Where | When |
+|--|--|--|
+| the code and the data | your project on GitHub | [date] |
+| a one-page report, in English | in the project | [date] |
+| a 10–30 s video of the project | linked from it | [date] |
+| a presentation | in class | [date] |
+
+</div>
+
+<!--
+**Say:** the report, the video and the presentation all describe the one repository. Nothing is due outside class before that day. A first idea can be talked through at an early seminar.
+**If asked:** AI tools are allowed; the author must understand the code and explain it, and each checked result goes into the project's `AI_USE.md`.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Habits for This **Course**
+
+<div class="grid-2 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **Do**
+
+- come to the seminars
+- do each step yourself
+- add to it weekly
+- stuck 15 minutes: ask
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Avoid**
+
+- catching up late
+- “it ran once” as proof
+
+</div>
+
+</div>
+
+<!--
+**Say:** a five-minute question in class saves an evening at home. Ask the lecturer, a neighbour, the documentation or an AI assistant, as long as you understand what comes back.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Before the **Seminar**
+
+<div class="grid-3 gap-md mt-md">
+
+<div class="card card-primary pad-compact">
+
+## **A laptop**
+
+Windows, macOS or Linux, charged
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Install rights**
+
+university or work laptop: check you can install
+
+</div>
+
+<div class="card card-primary pad-compact">
+
+## **Installed in class**
+
+VS Code, Git, Miniforge, GitHub: Seminars 1, 3, 4, 5
+
+</div>
+
+</div>
+
+<!--
+**Say:** everything is installed in class; no programming experience is assumed. Today's seminar installs VS Code and its Hex Editor.
+**Say:** now back to the file: today goes down to what it is made of, then back up to 24.7 °C.
+(~1 min)
 -->
 
 ---
@@ -1605,6 +1777,7 @@ hideInToc: true
 | Part | You can now |
 |--|--|
 | Data | follow a proton to a collision; say which layers see which particle and what is kept |
+| Project | say what is graded, what is handed in and when |
 | Bits | read a byte; count 2<sup>k</sup> patterns; read bytes as text |
 | Rule | find unit, mark, flags; take a mean, a share; verify and validate a machine's number |
 | Result | read a record; name a licence; say what goes with a number |
@@ -1613,17 +1786,6 @@ hideInToc: true
 
 <!--
 (~1 min)
--->
-
----
-hideInToc: true
----
-
-<VideoPlayer src="lhcb_thanks.mp4" credit="CERN / LHCb" />
-
-<!--
-**Do:** let it run while the room packs up: the LHCb detector from the inside, layer by layer (2:28).
-(~2.5 min)
 -->
 
 ---
@@ -1824,4 +1986,15 @@ hideInToc: true
   :options="['The number of decimals', 'The same answer when asked again', 'The number of days it used, and its code', 'How sure the reply sounds']"
   :correct="2"
   explanation="The days used (26 of 31) and the code show which reading of the file it took."
+/>
+
+---
+hideInToc: true
+---
+
+<MCQ
+  question="You come to every lecture but skip the seminars because you know the ideas already. What does that cost?"
+  :options="['Marks for attendance, taken off for each missed seminar', 'Nothing: the seminars repeat the lectures', 'Practice in what the project is graded on', 'A test at the end of the course']"
+  :correct="2"
+  explanation="Seminars are not graded and attendance is not marked; the project is graded on the four aims, which are learned by doing them in the seminars."
 />
