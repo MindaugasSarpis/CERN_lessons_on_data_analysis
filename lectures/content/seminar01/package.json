@@ -1,0 +1,9 @@
+{
+  "name": "slidev-addon-seminar01",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lecture 1 (2027) alone: its addons, its asset list and its styles. The 3D world, the clip player and the visuals are the toolkit's packages, pinned in the root package.json",
+  "slidev": {
+    "addons": ["slidev-addon-videos", "slidev-addon-stage", "slidev-addon-visuals"]
+  }
+}

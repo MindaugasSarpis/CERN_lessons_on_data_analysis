@@ -1,118 +1,128 @@
 ---
-layout: cover
 title: "Information and Data"
 aims: [tool-agnosticism, reproducibility, automation, data-and-files]
+hideInToc: true
+class: s01
+layout: default
+space: { at: galaxy-far, dim: 0, ambient: 0, rest: true }
+steps: { det: 0, pq: 0, globe: 0 }
 ---
 
+# Information and **Data**
+
+<img class="bleed title" src="/figures/s01/zoom_first.jpg" alt="The Faculty of Physics of Vilnius University from the air">
+
+<div class="big title"><b>Information and Data</b><span>Best Research and Data Analysis Practices from CERN</span></div>
+
+<div class="by">Google Earth</div>
+
 <!--
-**Say:** the lecturer's name, and that each lecture is followed by its seminar. Today: one file of a weather station, from the switches it is made of up to one number it gives.
-(~0.5 min)
+**Before the lecture:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1 in large digits (slide 53); a board and a marker (slides 46, 53, 61); the room's sound on for the films and the music.
+**If late, skip in this order:** 18 (ATLAS film), 22 (data-centre film), 17 (decay film), 56 (Quick Check), 59 (Mariner 4 demo).
+**Say:** the first hour is about CERN: where it is, what its machines do, how much data they make and what is done with it. The second hour starts the course itself, with one file of a weather station.
+(~1 min)
 -->
 
 ---
-layout: quote
 hideInToc: true
+class: s01
+space: { at: galaxy-far, dim: 0, ambient: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
 ---
 
-# The first principle is that you must not fool yourself—and you are the easiest person to **fool**.
+# From the Faculty of Physics Out to the **Galaxy**
 
-Richard P. Feynman, *Cargo Cult Science*, Caltech commencement address (1974)
+<StageVideoPlayer src="ff_zoom_master.mp4" hq />
 
 <!--
-**Say:** a number from data can look right and be wrong. Today: what has to be known about a file before its numbers can be trusted.
-(~0.5 min)
--->
-
----
-hideInToc: true
----
-
-<VideoPlayer src="ff_zoom_master.mp4" :autoplay="false" hq credit="Google Earth" />
-
-<!--
-**Do:** press play when the room is settled and let it run before a word of admin (4:42).
-**If asked:** a Google Earth pull-back from the roof of the Physics Faculty at Saulėtekis, Vilnius, out to the cosmic web.
+**Say:** this building, Saulėtekis, Vilnius, the Earth, the Sun among its neighbours, and then the whole galaxy; it ends on the Milky Way, then black. Every step out is a larger length; the film takes about four and a half minutes.
+**If asked:** Earth imagery: Google Earth.
 (~5 min)
 -->
 
 ---
-layout: section
 hideInToc: true
+class: s01
+space: { path: [[0, { at: [0, 0, 0], dist: 90, yaw: -30, pitch: 14 }], [14, { at: [-4, -3, 0], dist: 30, yaw: 6, pitch: 30 }], [90, { at: [-4, -3, 0], dist: 27, yaw: 50, pitch: 27 }]], dim: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
 ---
 
-# CERN and Its **Data**
+# The Milky Way, 100 000 Light-Years **Across**
 
-A laboratory near Geneva: its accelerators, its detectors and the files they write.
+<StageSoundtrack :src="$s01Music" :level="0.25" start />
+
+<div class="big low"><b>100 000 light-years</b><span>across the Milky Way</span></div>
 
 <!--
-**Say:** before the weather file, the place this course is named after: what it builds, what it measures, how much it stores.
-(~0.5 min)
+**Say:** our galaxy: about 100 000 light-years across, with 100 to 400 billion stars. Keep that number of stars in mind; it comes back inside the LHC.
+**If asked:** source: NASA Science, "How big is our galaxy, the Milky Way?".
+(~2 min)
 -->
 
 ---
 hideInToc: true
+class: s01
+space: { at: open, dim: 0, ambient: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
 ---
 
-<VideoPlayer src="ATLAS-VIDEO-2021-001-001-1080p.mp4" credit="CERN / ATLAS" />
+# From a Person Down to the Quarks of a **Proton**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<StageVideoPlayer src="s01_atoms.mp4" muted />
+
+<div class="by">CERN, OPEN-VIDEO-2018-007-003</div>
 
 <!--
-**Do:** let it run: the ATLAS detector, its cavern 100 m down, its control room (0:49).
-**Say:** ATLAS is one of four large experiments on the LHC. The next slides follow a proton from a bottle of hydrogen to a collision in such a detector.
-(~1.5 min)
+**Say:** now the other way: a person, skin, a carbon atom, its nucleus, one proton and its quarks. An atom is about 0.1 nm across; its nucleus is 10 000 to 100 000 times smaller.
+**If asked:** CERN's animation "Voyage into the world of atoms" (2018, Daniel Dominguez), the version without labels.
+(~3 min)
 -->
 
 ---
 hideInToc: true
-class: fill
+class: s01
+space: { at: open, dim: 0.15 }
+steps: { det: 0, pq: 0, globe: 0 }
 ---
 
-# CERN in Three **Numbers**
+# The Radius of a **Proton**
 
-<div class="grid-side gap-md mt-sm fig-fill">
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<img class="fig fig-fill" src="/figures/photo_p01_cern.jpg">
-
-<div class="stack-tight">
-
-<div class="card card-primary pad-compact">
-
-## **26.7 km**
-
-LHC ring, 100 m down
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **12 639**
-
-users in 2025
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **1 EB**
-
-of LHC data stored, December 2025
-
-</div>
-
-<div class="note-text">EB: 10<sup>18</sup> bytes. Photo: M. Brice/CERN, CC BY-SA 4.0.</div>
-
-</div>
-
-</div>
+<div class="big"><b>0.84 fm</b><span>the radius of a proton</span></div>
 
 <!--
-**Say:** CERN, founded in 1954, now 25 member states; Lithuania an associate member since January 2018. The yellow ring is the LHC, 26 659 m around. Users are scientists of other institutes who work with CERN, 34 of them Lithuanian. In December 2025 the stored LHC data passed one exabyte, on about 60 000 tapes.
-**If asked:** sources: home.cern (the LHC's facts and figures; "CERN hits one exabyte of stored experimental data", 17 December 2025); CERN Personnel Statistics 2025, table 1c (12 639 users on 31 December 2025).
+**Say:** a femtometre is 10⁻¹⁵ m. Nothing built from lenses sees this; the instrument for this length is an accelerator and a detector. The laboratory that builds them is CERN.
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: ring, dim: 0, ambient: 0, rest: true }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# CERN and Its 25 Member **States**
+
+<img class="bleed under" src="/figures/photo_p01_cern.jpg" alt="CERN and the ring of the LHC drawn on an aerial photograph">
+
+<div class="big low"><b>25 member states</b><span>CERN, Geneva, founded in 1954</span></div>
+
+<div class="by">M. Brice/CERN, CC BY-SA 4.0</div>
+
+<!--
+**Say:** CERN: a laboratory on the border of Switzerland and France, founded in 1954, 25 member states today. Lithuania is an associate member since January 2018. The yellow line is the LHC, under the ground.
+**If asked:** 12 639 users on 31 December 2025, 34 of them Lithuanian (CERN Personnel Statistics 2025).
 (~2 min)
 -->
 
 ---
 hideInToc: true
 class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # A Proton's Way from a Hydrogen Bottle to the **LHC**
@@ -122,15 +132,176 @@ class: demo
 <AcceleratorChain src="p01_accelerators" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state: the bottle, 45 keV, 0.979% of c. **Ask:** before each press, how close to c? Press "next" five times: Linac4 160 MeV, 52%; PSB 2 GeV, 94.8%; PS 26 GeV, 99.939%; SPS 450 GeV, 99.99978%; LHC 6.8 TeV, 99.99999905%, 2.85 m/s slower than light. Reset.
+**Do:** opening state, the bottle: 0.979% of c.
+**Ask:** before each press, how close to c? The answer is the share that press shows.
+**Do:** "next", Linac4: 52%.
+**Do:** "next", PSB: 94.8%.
+**Do:** "next", PS: 99.939%.
+**Do:** "next", SPS: 99.99978%.
+**Do:** "next", LHC: 99.99999905%. Reset.
 **Say:** from the PS on, the energy grows 17 times and then 15 times while the speed changes in the fourth decimal and beyond: no energy brings a proton to c.
-**If asked:** Linac4 accelerates H⁻ ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded.
+**If asked:** the energies: 45 keV, 160 MeV, 2 GeV, 26 GeV, 450 GeV, 6.8 TeV; at the LHC a proton is 2.85 m/s slower than light. Linac4 accelerates H⁻ ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded.
+(~3 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: ring, dim: 0, ambient: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# The Way into the LHC: the Ring, the Tunnel, a **Magnet**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<StageVideoPlayer src="s01_way_in.mp4" muted />
+
+<AtClipEnd :lead="6"><div class="big low"><b>27 km</b><span>the ring of the LHC, 100 m under the ground</span></div></AtClipEnd>
+
+<div class="by">CERN</div>
+
+<!--
+**Say:** CERN from above, the tunnel, one magnet cut open to its two beam pipes, and into one pipe, pumped out to a vacuum as empty as near the Moon. The ring is 27 km long, about 100 m down.
+**If asked:** footage: CERN-FOOTAGE-2022-013-001 and CERN-VIDEO-2019-050-008.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: ring, dim: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# The Temperature of the LHC's **Magnets**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big low"><b>−271.3 °C</b><span>the magnets of the LHC</span></div>
+
+<!--
+**Say:** the ring as grains of light: two beams, one each way. The magnets that bend them work at −271.3 °C, 1.9 degrees above absolute zero; the space between galaxies is at −270.4 °C. The ring is now warm and open for its upgrade: the last beam was on 27 June 2026.
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: ring-low, dim: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# The Speed of a Proton at 6.8 **TeV**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big low"><b>99.999 999 05%</b><span>of the speed of light, at 6.8 TeV</span></div>
+
+<!--
+**Say:** at 6.8 TeV, the energy of the run that ended in June 2026, a proton went round the 27 km 11 245 times a second, 3 m/s slower than light.
+**If asked:** Run 3 ran at 6.8 TeV a beam; the LHC stopped in June 2026 for its upgrade.
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: ring-close, dim: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# The Protons in One Bunch of the **LHC**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big low"><b>160 000 000 000</b><span>protons in one bunch</span></div>
+
+<!--
+**Say:** a beam came in bunches, about 2 500 in each beam, 25 ns apart. One bunch held up to 160 billion protons; the Milky Way has 100 to 400 billion stars.
+**If asked:** the design value is 115 billion (1.15×10¹¹); in 2024 fills were limited to 160 billion, and in 2026 bunches were routinely filled to about 180 billion.
+**If asked:** source: CERN, "The Large Hadron Collider" key figures (home.cern); CERN EP Newsletter, "LHC Run 3: A Marathon of Progress and Perseverance"; M. Solfaroli, Accelerator Report, home.cern, 15 April 2026.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { path: [[0, { at: [157, -300, 0], dist: 7, yaw: -35, pitch: 14 }], [40, { at: [157, -300, 0], dist: 5, yaw: 20, pitch: 10 }]], dim: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# In LHCb, 30 Million Crossings a **Second**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big low"><b>30 000 000</b><span>crossings a second in LHCb, 2022 to 2026</span></div>
+
+<!--
+**Say:** where the two beams met in LHCb, there were 30 million crossings a second, and in a crossing a few protons collided. Each collision made tens of new particles. A detector stands round each of the four meeting points. The numbers of this hour are those of the run of 2022 to 2026; beams come back after the upgrade.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: det-approach, dim: 0, ambient: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# Down a Shaft to the Cavern of **LHCb**
+
+<StageVideoPlayer src="s01_lhcb_cavern.mp4" />
+
+<div class="by">CERN / LHCb</div>
+
+<!--
+**Say:** one of the four meeting points. From the surface down a shaft, about 100 m, into a cavern, to the detector that stands there: LHCb. A person stands beside it for scale.
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: det-approach, dim: 0, ambient: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# One Crossing in LHCb, Slowed **Down**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<StageVideoPlayer src="s01_crossing.mp4" muted />
+
+<!--
+**Say:** the same detector drawn as grains of light, from LHCb's own geometry. A bunch comes in from the left. In reality the new particles cross the whole detector in about 70 billionths of a second; here it takes seconds. They fly to the right through the layers and light what they pass.
+**If asked:** the ring above the detector stands for the LHC.
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { path: [[0, { at: [303, -300.8, 0], dist: 16, yaw: -28, pitch: 12 }], [9, { at: [309, -303.5, 0], dist: 24, yaw: 1, pitch: 4 }]], dim: 0 }
+steps: { det: 1, pq: 0, globe: 0 }
+---
+
+# LHCb, One of the Four Detectors, 100 m Under the **Ground**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big low"><b>100 m</b><span>under the ground: LHCb</span></div>
+
+<!--
+**Say:** LHCb: 21 m long, 10 m high, 5 600 tonnes, in a cavern 100 m down. The person at the right shows the scale. The collision happens at the left end; the particles fly to the right through its layers.
+**If asked:** drawn from LHCb's own geometry description of Run 3.
 (~2 min)
 -->
 
 ---
 hideInToc: true
 class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Which Layers of a Detector Record Each **Particle**
@@ -140,356 +311,617 @@ class: demo
 <DetectorLayers src="p01_detector" class="fig-fill mt-sm" />
 
 <!--
-**Do:** pick each particle; the room says which layers light up before "show". Electron: tracker and ECAL. Photon: ECAL only, no track. Muon: the tracker and the muon chambers, through everything. Charged hadron: tracker and HCAL. Neutral hadron: HCAL only. Neutrino: nothing. Reset.
+**Ask:** before each "show": which layers light up? The answer is on that particle's Do line.
+**Do:** electron, "show": tracker and ECAL.
+**Do:** photon, "show": ECAL only, no track.
+**Do:** muon, "show": tracker and muon chambers, through everything.
+**Do:** charged hadron, "show": tracker and HCAL.
+**Do:** neutral hadron, "show": HCAL only.
+**Do:** neutrino, "show": nothing. Reset.
+**Say:** a ring and a thin outline mean a little energy left on the way through: the muon in both calorimeters, the hadrons in the ECAL.
 **Say:** the detector records signals in its layers, and the particle is named from the layers that answered. A neutrino is found from what the others do not balance.
-(~3 min)
+**If asked:** this is a general detector laid out like CMS; LHCb has the same kinds of layers, in a line and in another order.
+(~4 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: det-side, dim: 0, ambient: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# One Decay Followed Through **LHCb**
+
+<StageVideoPlayer src="s01_lhcb_decay.mp4" />
+
+<div class="by">CERN, CERN-VIDEO-2025-029-001</div>
+
+<!--
+Skip if late.
+**Say:** CERN's film of one rare decay: a B meson turns into a kaon and two muons, followed through LHCb: where each particle leaves its signals, layer by layer. Two and a half minutes.
+(~4 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: open, dim: 0, ambient: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# ATLAS, 46 m Long: the Largest of the **Four**
+
+<StageVideoPlayer src="ATLAS-VIDEO-2021-001-001-1080p.mp4" />
+
+<div class="by">CERN / ATLAS</div>
+
+<!--
+Skip if late.
+**Say:** another of the four, ATLAS: 46 m long, 25 m high. The same idea in another shape: layers round the collision point, each recording one kind of signal.
+**Do:** let it run about a minute, then go on.
+**If asked:** source: home.cern, the ATLAS experiment's page.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: open, dim: 0.15 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# What LHCb Read Out Every **Second**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big"><b>5 TB/s</b><span>read out of LHCb</span></div>
+
+<!--
+**Say:** every crossing was read out: 5 terabytes a second, 5 million million bytes; what a byte is comes in the second hour. A laptop disk of 1 TB would be full in a fifth of a second. Nobody can store that, so most of it was thrown away within a moment, by programs.
+**If asked:** source: the LHCb Upgrade I paper, arXiv:2305.10515, and arXiv:2412.05041.
+(~1 min)
 -->
 
 ---
 hideInToc: true
 class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
-# What LHCb **Keeps** of 30 Million Crossings
+# What LHCb **Kept** of 30 Million Crossings
 
 <div class="note-text">Each step up the scale is ten times the one below. MHz: a million a second.</div>
 
 <RateFunnel src="p13_trigger_rates" experiment="lhcb" bytes class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state LHCb: 30 MHz of crossings, 5 TB a second read out, 1 in 30 kept by the first level, software on graphics cards (HLT1): 1 MHz, 167 GB a second; a 1 TB disk is full after 6 s. Drag to 1 in 10 000: 3 kHz, 33 min. Press ATLAS: 40 MHz × 3.0 MB = 120 TB a second, 100 kHz go on, about 6 GB a second stored. Press CMS: 64 TB a second. Reset.
-**Say:** what is kept is written as bytes, about 10 GB a second at LHCb. What a byte is comes next.
+**Do:** opening state, LHCb: 30 MHz of crossings, 1 MHz after the first level.
+**Do:** drag to 1 in 10 000: 3 kHz.
+**Do:** press "ATLAS": 120 TB a second.
+**Do:** press "CMS": 64 TB a second. Reset.
+**Say:** what was kept was written as bytes, about 10 GB a second at LHCb.
+**If asked:** LHCb read out 5 TB a second; its first level, software on graphics cards (HLT1), kept 1 in 30: 167 GB a second, a 1 TB disk full in 6 s; at 1 in 10 000 it lasts 33 min. At ATLAS 100 kHz went on, about 6 GB a second stored.
+**If asked:** 40 million is every 25 ns slot; at LHCb about 30 million of them a second hold two colliding bunches.
+**If asked:** 3.0 MB is the size of an ATLAS crossing before compression; the 120 TB a second is 40 million crossings times 3.0 MB, a product: only 100 000 crossings a second are read out in full. Source: ATLAS Collaboration, JINST 19 (2024) P06029, Fig. 1.
 (~3 min)
 -->
 
 ---
 hideInToc: true
+class: s01
+space: { at: open, dim: 0.15 }
+steps: { det: 0, pq: 0, globe: 0 }
 ---
 
-# The Course's Four Aims, Seen at **CERN**
+# What LHCb Kept Every **Second**
 
-<div class="grid-2 gap-md mt-md">
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="card card-primary pad-compact">
-
-## **Tool-agnosticism**
-
-ROOT files read in Python by Uproot
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Reproducibility**
-
-5 PB of open data, opendata.cern.ch
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Automation**
-
-2 million computing tasks a day
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Efficient work with data & files**
-
-7 billion files in EOS (2022)
-
-</div>
-
-</div>
+<div class="big"><b>10 GB/s</b><span>kept for analysis</span></div>
 
 <!--
-**Say:** the course is graded on these four aims. ROOT is CERN's own file format and program; Uproot reads its files without it, so an analysis is not tied to one tool. The open data portal keeps the files with their records, record 328 among them. The Worldwide LHC Computing Grid starts and checks its jobs without a person typing them. EOS, CERN's disk store, held more than seven billion files in June 2022.
-**If asked:** sources: github.com/scikit-hep/uproot5 ("Uproot does not depend on C++ ROOT"); opendata.cern.ch ("more than five petabytes"); home.cern/science/computing/grid (1.4 million cores, 170 sites in 42 countries, over 2 million tasks a day); home.cern/science/computing/storage.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-<VideoPlayer src="CERN_Data_Centre_Drone.mp4" credit="CERN" />
-
-<!--
-**Do:** let it run to about 1:00, then go on: a drone through the CERN Data Centre, its racks of servers and its tape store (CERN-VIDEO-2017-014-001).
+**Say:** of 30 million crossings a second about one million passed the first selection, and what was kept in the end was about 10 GB a second: one part in 500 of what was read out.
 (~1 min)
 -->
 
 ---
 hideInToc: true
+class: s01
+space: { at: open, dim: 0, ambient: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
 ---
 
-# Three Questions, Asked of One Weather **File**
+# The CERN Data **Centre**
 
-<div class="grid-3 gap-md mt-md">
+<StageVideoPlayer src="CERN_Data_Centre_Drone.mp4" />
 
-<div class="card card-primary pad-compact">
-
-## **How many bytes?**
-
-6 119 696, as text
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **What is missing?**
-
-5 days of July 2025
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Is my copy the same?**
-
-no checksum given
-
-</div>
-
-</div>
+<div class="by">CERN</div>
 
 <!--
-**Say:** every file in that data centre is asked the same three things: how many bytes it has, what is missing from it, whether a copy is the same file. A 6 MB weather file asks them at a size a room can check by hand. The rest of today is that file; record 328 of CERN's portal comes back at the end with a checksum.
-(~1 min)
--->
-
----
-hideInToc: true
----
-
-# The Data: the Vilnius Station's Daily **Record**
-
-<DataCard id="ghcn-vilnius" deck="p1" />
-
-<!--
-**Do:** read the row aloud: the station's id, the date, the place, its height, then the values, each followed by its flags.
-**Say:** this record comes back twice: all its daily maxima as one picture, and its yearly means with a line through them.
-**If asked:** 1790 calendar days have no row: 884 of them from 1915 to 1917, 378 in 1883 and 1884, 300 in 1941 and 1944.
+Skip if late.
+**Say:** where it goes first: CERN's data centre, filmed by a drone flying between the racks. Disks for what is being worked on, tape for what is kept.
 (~3 min)
 -->
 
 ---
 hideInToc: true
+class: s01
+space: { at: open, dim: 0.15 }
+steps: { det: 0, pq: 0, globe: 0 }
 ---
 
-# The Mean Daily Maximum in **July** 2025
+# One Exabyte of Stored **Data**
 
-<div class="card card-primary pad-balanced mt-lg">
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
-## **24.7 °C**
-
-from 26 of 31 days of `TMAX`
-
-</div>
-
-<div class="note-text mt-md">The mean (the average): the values added, divided by how many there are.</div>
+<div class="big"><b>1 EB</b><span>of LHC data stored, December 2025</span></div>
 
 <!--
-**Ask:** what must be known so that two people get the same number from one file? Take two answers, write them on the board, do not resolve them.
-**Say:** the same file gives other numbers too, read another way; by the end of today each of them is explained.
+**Say:** an exabyte is 10¹⁸ bytes: a million disks of 1 TB. In December 2025 the stored data of the LHC experiments passed that, on about 60 000 tapes.
+**If asked:** source: home.cern, "CERN hits one exabyte of stored experimental data", 17 December 2025.
+(~1 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: open, dim: 0.15 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# The Worldwide LHC Computing **Grid**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big"><b>170 sites</b><span>in the Worldwide LHC Computing Grid</span></div>
+
+<!--
+**Say:** no single centre analyses this. The Worldwide LHC Computing Grid joins about 170 sites in more than 40 countries and runs about 2 million tasks a day. A physicist sends a job and does not choose where it runs.
+**If asked:** source: wlcg.web.cern.ch.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: open, dim: 0.15 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# LHCb's Open Data: 800 TB Anyone Can **Download**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big"><b>800 TB</b><span>of LHCb data, open to everyone</span></div>
+
+<!--
+**Say:** and the data do not stay inside CERN. LHCb has released the data of its first run, about 800 TB, on opendata.cern.ch, for anyone. The LHCb decay candidates used in this course's later lectures come from that portal.
+**If asked:** the portal as a whole holds more than 5 PB.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: pq, dim: 0, ambient: 0 }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# The 2019 Pentaquark Peaks, Built from the **Data**
+
+<StageVideoPlayer src="s01_peaks.mp4" />
+
+<AtClipEnd :lead="5"><div class="big low"><b>7.3 σ</b><span>the narrow peak at 4312 MeV</span></div></AtClipEnd>
+
+<!--
+**Say:** what such data are for. Decay candidates land one by one in a histogram of the mass of a J/ψ and a proton, from 246 000 decays of the Λb. Three narrow peaks stand above the smooth part; the first at 7.3 standard deviations. σ, a standard deviation, is the size of the random up-and-down of the counts; a peak 7.3 of them above the smooth part is very unlikely to be chance.
+**If asked:** LHCb, Phys. Rev. Lett. 122 (2019) 222001; bins from HEPData ins1728691.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { path: [[0, { at: [450, -300.2, 0], dist: 22, yaw: -24, pitch: 8 }], [8, { at: [450, -300.2, 0], dist: 13, yaw: 0, pitch: 2 }]], dim: 0 }
+steps: { det: 0, pq: 1, globe: 0 }
+---
+
+# A Pentaquark: Five Quarks in One **Particle**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big low"><b>5 quarks</b><span>in one particle: a pentaquark</span></div>
+
+<!--
+**Say:** each peak is read as a state of five quarks, four quarks and an antiquark; a proton has three. This is a drawing of the idea: nobody has a picture of one, and how tightly the five are bound is still argued. The quark model of 1964 allowed such states; LHCb reported the first in 2015, and the 2019 data showed it as narrow peaks.
 (~2 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: globe, dim: 0, ambient: 0, rest: true }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# The First Website Ran on This Computer at CERN in **1990**
+
+<img class="bleed under" src="/figures/s01/hero_next.jpg" alt="The NeXT computer that served the first website, with its sticker 'This machine is a server. DO NOT POWER IT DOWN!!'">
+
+<div class="big low"><b>1990</b><span>the first website</span></div>
+
+<div class="by">Patrice Loïez/CERN, CC BY-SA 4.0</div>
+
+<!--
+**Say:** what CERN gave to everyone else, four examples. The web: proposed at CERN in 1989, the first browser, server and site running by Christmas 1990, on this computer. The internet is older; the web is what CERN added to it.
+**If asked:** source: home.cern, "The birth of the web".
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: globe, dim: 0, ambient: 0, rest: true }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# A Capacitive Touchscreen for an Accelerator's Control Room, **1972**
+
+<img class="bleed under" src="/figures/s01/hero_stumpe.jpg" alt="Bent Stumpe holding one of his CERN touchscreen panels beside a smartphone">
+
+<div class="big low"><b>1972</b><span>a capacitive touchscreen</span></div>
+
+<div class="by">Sophia Elizabeth Bennett/CERN, CC BY 4.0</div>
+
+<!--
+**Say:** the control room of the SPS needed more buttons than its desks could hold. Bent Stumpe proposed a screen of programmable buttons in 1972; it worked in the consoles by 1976. Earlier touchscreens existed; this is an early capacitive one.
+**If asked:** source: CERN Courier; CERN Knowledge Transfer.
+(~1.25 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: globe, dim: 0, ambient: 0, rest: true }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# Accelerators That Treat **Cancer**
+
+<img class="bleed under" src="/figures/s01/hero_hadron.jpg" alt="The synchrotron of the MedAustron treatment centre">
+
+<div class="big low"><b>10 000 patients</b><span>treated by 2020 at Europe's four ion-therapy centres; two built on a CERN design</span></div>
+
+<div class="by">CERN, CERN-HOMEWEB-PHO-2021-020-1</div>
+
+<!--
+**Say:** the accelerator of a treatment centre, MedAustron, built on CERN's PIMMS design study. Europe's four ion-therapy centres had treated more than 10 000 patients by 2020. A beam of ions stops inside the tumour and spares what lies behind it.
+**If asked:** the four are CNAO (Pavia), MedAustron (Wiener Neustadt), HIT (Heidelberg) and MIT (Marburg); CNAO and MedAustron are built on PIMMS. Source: CERN Courier, "CERN takes next step for hadron therapy", 15 December 2020.
+(~1.25 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: globe, dim: 0, ambient: 0, rest: true }
+steps: { det: 0, pq: 0, globe: 0 }
+---
+
+# The First PET Image at CERN, **1977**
+
+<img class="bleed under" src="/figures/s01/hero_pet.jpg" alt="A PET-CT scanner in a hospital room">
+
+<div class="big low"><b>1977</b><span>the first PET image at CERN. In the picture: a hospital scanner of today</span></div>
+
+<div class="by">Romainbehar, CC0</div>
+
+<!--
+**Say:** PET was invented elsewhere; CERN's detectors and reconstruction programs went into it. The first PET image at CERN, of a mouse, was made in 1977; the scanner in the picture is a hospital one of today. The same detector ideas now count radiation on spacecraft, in the Timepix chip of 2006.
+(~1.25 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { at: globe-wide, dim: 0 }
+steps: { det: 0, pq: 0, globe: 1 }
+---
+
+# The LHCb Collaboration: 1 891 **Members**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big low"><b>1 891 members</b><span>of the LHCb collaboration</span></div>
+
+<!--
+**Say:** who does this. The institutes of LHCb light up from CERN outward: 1 891 members in September 2026. The last light to come on is Vilnius.
+**If asked:** the scene lights the institutes from CERN outward, and Vilnius last, after all the others. Institutes from the CERN Greybook.
+**If asked:** source: T. Gershon, "Report on LHCb", 353rd meeting of CERN's Scientific Policy Committee, 22 September 2026: 1 891 members from 112 institutes in 28 countries.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: s01
+space: { path: [[0, { at: [597.6, -1.3, 0], dist: 12, yaw: 0, pitch: 0 }], [7, { at: [599.2, 1.35, 0], dist: 6.5, yaw: 0, pitch: 2 }]], dim: 0 }
+steps: { det: 0, pq: 0, globe: 1 }
+---
+
+# An Associate Member Since **2024**
+
+<StageSoundtrack :src="$s01Music" :level="0.25" />
+
+<div class="big low"><b>2024</b><span>LHCb Vilnius joins the collaboration</span></div>
+
+<!--
+**Say:** Vilnius University was accepted by the LHCb Collaboration Board on 2 September 2024 as an associate member institute. The data, the programs and the methods of this course are the ones that group works with. After the break: the course, and a much smaller file.
+**If asked:** the credits of the films and pictures of this hour are on the last slide of For the Curious. Source: Vilnius University Faculty of Physics news, September 2024; LHCb report to the Resources Review Board, 29 April 2025.
+(~1.5 min)
 -->
 
 ---
 layout: section
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Course and Its **Project**
 
 How the sessions run, what is graded, what is handed in, what to bring.
 
+<img class="bleed under" src="/figures/s01/zoom_first.jpg" alt="The Faculty of Physics of Vilnius University from the air">
+
+<div class="by">Google Earth</div>
+
 <!--
+**Say:** the course part: its four aims, its plan and its project, then one file of a weather station, down to the switches it is made of. Each lecture is followed by its seminar.
 (~0.5 min)
 -->
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Tool-Agnosticism at **CERN**
+
+<div class="big words">
+  <b>ROOT files in Python</b>
+  <span>CERN's own file format, read by Uproot without the ROOT program</span>
+</div>
+
+<!--
+**Say:** the course is graded on four aims; this is the first. Tool-agnosticism: a result does not depend on one program. ROOT is CERN's own file format and program; Uproot reads its files without it, so an analysis is not tied to one tool.
+**If asked:** source: github.com/scikit-hep/uproot5 ("Uproot does not depend on C++ ROOT").
+(~1 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Reproducibility at **CERN**
+
+<div class="big">
+  <b>5 PB</b>
+  <span>of open data, opendata.cern.ch</span>
+</div>
+
+<!--
+**Say:** reproducibility: another person, with the same files and the same method, gets the same number. CERN's open data portal keeps the files of the experiments with their records: more than five petabytes, a petabyte being 10¹⁵ bytes.
+**If asked:** source: opendata.cern.ch ("more than five petabytes").
+(~1 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Automation at **CERN**
+
+<div class="big">
+  <b>2 million</b>
+  <span>computing tasks a day, Worldwide LHC Computing Grid</span>
+</div>
+
+<!--
+**Say:** automation: a result is made by a command, not by hand. The Worldwide LHC Computing Grid starts and checks its jobs without a person typing them.
+**If asked:** source: home.cern/science/computing/grid (1.4 million cores, 170 sites in 42 countries, over 2 million tasks a day).
+(~1 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Efficient Work with Data and Files at **CERN**
+
+<div class="big">
+  <b>7 billion</b>
+  <span>files in EOS, CERN's disk store, June 2022</span>
+</div>
+
+<!--
+**Say:** efficient work with data and files: the raw file is kept as it came, with its source and licence, and nothing made from it is mixed in. EOS, CERN's disk store, held more than seven billion files in June 2022.
+**If asked:** source: home.cern/science/computing/storage.
+(~1 min)
+-->
+
+---
+hideInToc: true
 class: fill
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Course Plan, Lecture by **Lecture**
 
 <img class="fig fig-fill" src="/figures/viz_p01_course_path.svg">
 
-<div class="note-text">Each lecture is followed by its seminar: weekly at the Faculty of Physics, in blocks at the Business School.</div>
-
 <!--
-**Say:** fourteen lectures, each with its seminar, then the project presentations. A seminar is about two hours, all of it in class: no homework, and no session needs a file from an earlier one.
+**Say:** fourteen lectures, each with its seminar, then the project presentations. Weekly at the Faculty of Physics, in blocks at the Business School.
+**Say:** a seminar is about two hours, all of it in class: no homework, and no session needs a file from an earlier one.
 (~1.5 min)
 -->
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Grade: One Project, Judged on Four **Aims**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
-
-## **Tool-agnosticism**
-
-another tool, same number
-
+<div class="big">
+  <b>1 project</b>
+  <span>your own question and data, judged on the four aims</span>
 </div>
-
-<div class="card card-primary pad-compact">
-
-## **Reproducibility**
-
-someone else rebuilds it
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Automation**
-
-nothing done by hand
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Data and files**
-
-raw files kept, with source
-
-</div>
-
-</div>
-
-<div class="note-text mt-md">Your own question and data. Seminars: not graded.</div>
 
 <!--
-**Say:** the whole grade is one individual project, on a question and data of the student's choice, developed through the course in a GitHub repository. No homework, no test. It is judged on the four aims as far as the lectures given have taken them.
-**If asked:** seminars are not graded and attendance is not marked; the project's steps are done in them.
+**Say:** the whole grade is one individual project, on a question and data of the student's choice, developed through the course in a GitHub repository. No homework, no test.
+**Say:** it is judged on the four aims as far as the lectures given have taken them: another tool gives the same number; someone else rebuilds it; nothing is done by hand; the raw files are kept, with their source.
+**Say:** seminars are not graded and attendance is not marked, but the project's steps are done in them.
 (~1.5 min)
 -->
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # What You Hand **In**, and When
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| What | Where | When |
-|--|--|--|
-| the code and the data | your project on GitHub | [date] |
-| a one-page report, in English | in the project | [date] |
-| a 10–30 s video of the project | linked from it | [date] |
-| a presentation | in class | [date] |
+| What | When |
+|--|--|
+| the code and the data, on GitHub | [date] |
+| a one-page report, in English | [date] |
+| a 10–30 s video, linked | [date] |
+| a presentation, in class | [date] |
 
 </div>
 
 <!--
-**Say:** the report, the video and the presentation all describe the one repository. Nothing is due outside class before that day. A first idea can be talked through at an early seminar.
-**If asked:** AI tools are allowed; the author must understand the code and explain it, and each checked result goes into the project's `AI_USE.md`.
+**Say:** the report sits in the project's repository and the video is linked from it; the report, the video and the presentation all describe the one repository.
+**Say:** all four are due on the day of the presentation; nothing is due outside class before it.
+**Say:** a first idea can be talked through at an early seminar.
 (~1.5 min)
 -->
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
-# Habits for This **Course**
+# The Course's Rule for **LLMs**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
-
-## **Do**
-
-- come to the seminars
-- do each step yourself
-- add to it weekly
-- stuck 15 minutes: ask
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Avoid**
-
-- catching up late
-- “it ran once” as proof
-
-</div>
-
+<div class="big words">
+  <b>LLMs are allowed</b>
+  <span>large language models; the author checks and can explain every number handed in</span>
 </div>
 
 <!--
-**Say:** a five-minute question in class saves an evening at home. Ask the lecturer, a neighbour, the documentation or an AI assistant, as long as you understand what comes back.
+**Say:** each result an LLM helped make goes into the project's file `AI_USE.md`, with how it was checked: the number expected beforehand, and the check made afterwards. The author must understand the code and explain it; a result its author cannot explain does not count. Personal data, grades and keys stay out of a chat.
+**Say:** stuck for 15 minutes: ask the lecturer, a neighbour, the documentation or an AI assistant, as long as you understand what comes back. Ask in class: it takes less time than an evening alone with it.
 (~1 min)
 -->
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Before the **Seminar**
 
-<div class="grid-3 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
-
-## **A laptop**
-
-Windows, macOS or Linux, charged
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Install rights**
-
-university or work laptop: check you can install
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **Installed in class**
-
-VS Code, Git, Miniforge, GitHub: Seminars 1, 3, 4, 5
-
-</div>
-
+<div class="big words">
+  <b>A charged laptop</b>
+  <span>on which you can install programs</span>
 </div>
 
 <!--
-**Say:** everything is installed in class; no programming experience is assumed. Today's seminar installs VS Code and its Hex Editor.
-**Say:** now back to the file: today goes down to what it is made of, then back up to 24.7 °C.
+**Say:** Windows, macOS or Linux; on a university or work laptop, check before the day that you may install. Everything is installed in class and no programming experience is assumed: today's seminar installs VS Code and its Hex Editor; Git, Miniforge and a GitHub account come in Seminars 3, 4 and 5.
+**Say:** come to the seminars, do each step yourself, add to the project every week. Catching up at the end rarely works, and "it ran once" does not show that it runs again.
 (~1 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# The Data: the Vilnius Station's Daily **Record**
+
+<div class="big">
+  <b>51 041 rows</b>
+  <span>one a day at the Vilnius weather station, 1881 to 2025; from NOAA's GHCN-Daily record</span>
+</div>
+
+<!--
+**Say:** one weather station, Vilnius, one row a day from 1 January 1881 to 24 August 2025: 51 041 rows in one file of 6.1 MB, made by NOAA's National Centers for Environmental Information.
+**Say:** this record comes back twice: all its daily maxima as one picture, and its yearly means with a line through them.
+**If asked:** 1790 calendar days have no row: 884 of them from 1915 to 1917, 378 in 1883 and 1884, 300 in 1941 and 1944. The file's card, with its address, licence and columns, is in For the Curious.
+(~1 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# One Row of the Vilnius **File**
+
+```text
+"LH000026730","1915-07-31","54.6331","25.1","156.0","VILNIUS, LH","    7",",,r",,,"  204",",,E","   95",",,E","  159",",,r"
+```
+
+<div class="note-text">CSV: one row per line, fields split by commas. A column: the same field in every row, named on line 1. Shown: 31 July 1915.</div>
+
+<!--
+**Do:** read the row aloud: the station's id, the date, the place, its height, its name, then the values, each followed by its flags.
+**Say:** `"  204"` is that day's maximum temperature. Its unit is a tenth of a degree: 20.4 °C, by a rule NOAA writes down elsewhere, not in the row.
+**If asked:** a comma inside quotation marks belongs to the field. Line 12 191 of the file, 123 characters.
+(~1 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# The Mean Daily Maximum in **July** 2025
+
+<div class="big">
+  <b>24.7 °C</b>
+  <span>mean daily maximum, Vilnius, July 2025, from 26 of 31 days</span>
+</div>
+
+<div class="note-text foot">Mean: the values added, divided by how many there are.</div>
+
+<!--
+**Ask:** what must be known so that two people get the same number from one file? Write two answers on the board. The Recap closes it: the unit, the mark for "not measured", the file and its date.
+**Say:** five days of July 2025 have an empty `TMAX` field: an empty field is this file's mark for "not measured".
+**Say:** CERN's data centre keeps every file with its size in bytes and a checksum, a number computed from its bytes that shows whether a copy is the same file. Of a data file we ask one more thing: what is missing from it. This one: 6 119 696 bytes, as text; 5 days of July 2025 missing; no checksum given.
+**Say:** the rest of today is the first of these: the bytes a file is made of.
+(~2 min)
 -->
 
 ---
 layout: section
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Information in **Bits**
 
 What a file is made of: switches, patterns, numbers, characters.
 
-<!--
-(~0.5 min)
--->
-
 ---
 hideInToc: true
 class: fill
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # A Switch Has Two **States**
@@ -506,6 +938,7 @@ class: fill
 ---
 hideInToc: true
 class: fill
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Patterns of One, Two and Three **Bulbs**
@@ -522,31 +955,308 @@ class: fill
 
 <!--
 **Do:** three clicks: one bulb, 2 patterns; two bulbs, 4; three bulbs, 8.
-**Ask:** before the third click: how many patterns with three bulbs?
+**Ask:** before the third click: how many patterns with three bulbs? 8.
 **Say:** the third bulb is off for the four old patterns and on for the same four again.
-(~1.5 min)
+(~2 min)
 -->
 
 ---
 hideInToc: true
 class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Each Added Bit Doubles the Number of **Patterns**
 
-<div class="note-text">How many bits number 31 days? And 51 041 rows?</div>
+<div class="note-text">One more bit: every old pattern, with the new bit off and again with it on.</div>
 
 <Doublings src="p01_bits" :start="3" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state: 3 bits, 2 × 2 × 2 = 8 patterns, too few for the 31 days of a month. **Ask:** four bits? Drag to 4: 16, too few. Drag to 5: 32, enough, 1 pattern unused.
-**Do:** press "51 041 rows", the rows of the file, and drag on; the room says when to stop. 15 bits: 32 768, too few. 16 bits: 65 536, enough, 14 495 unused. Reset: 3 bits.
-**Say:** one more bit: every old pattern with the new bit off, and again with it on. To give each thing its own pattern, keep doubling until the count is reached.
+**Do:** opening state: 3 bits, 8 patterns, too few for the 31 days of a month.
+**Ask:** before each drag: enough? Answers: 4 bits no, 5 yes; 15 bits no, 16 yes.
+**Do:** drag to 4: 16, too few.
+**Do:** drag to 5: 32, enough.
+**Do:** press "51 041 rows", the rows of the file; the room says when to stop.
+**Do:** drag to 15: 32 768, too few.
+**Do:** drag to 16: 65 536, enough. Reset: 3 bits.
+**If asked:** 32 − 31 = 1 pattern unused; 65 536 − 51 041 = 14 495 unused.
+**Say:** to give each thing its own pattern, keep doubling until the count is reached.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# A New Binary Place After the Last **Pattern**
+
+<div class="grid-2 gap-md mt-sm fig-fill">
+
+<img class="fig fig-fill" src="/figures/viz_p01_new_place_decimal.svg">
+
+<img v-click class="fig fig-fill" src="/figures/viz_p01_new_place_binary.svg">
+
+</div>
+
+<div class="note-text mt-sm">A new place is worth the number of patterns of the places to its right.</div>
+
+<!--
+**Say:** left, counting as we always do: one place writes ten numbers, 0 to 9; the next number, 10, needs a second place, and a 1 there is worth ten. Two places write a hundred, 0 to 99; the third is worth a hundred.
+**Ask:** three bulbs write 0 to 7; what does 8 need? A fourth bulb: 1000.
+**Do:** one click: the same with bulbs, the patterns of one, two and three bulbs in counting order. 8 needs a fourth bulb: 1000. It is worth 8, the patterns of the three to its right.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: fill
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Eight Bits Are One **Byte**
+
+<img class="fig fig-fill" src="/figures/viz_p01_place_values.svg">
+
+<div class="note-text mt-sm">A byte: 8 bits, 256 patterns, the numbers 0 to 255.</div>
+
+<!--
+**Say:** eight places, each worth twice the place to its right, up to 128. To read a byte, add the places whose bulb is on: 4 + 1 = 5, 64 + 1 = 65.
+**Say:** the other way round, 26, the days of July 2025 with a maximum: take the largest place that fits. 26 − 16 = 10, then 10 − 8 = 2, then 2 − 2 = 0: 00011010.
+**Say:** a file's size is counted in bytes. The 16 bits that number the file's 51 041 rows are two bytes.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: room
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Eight Volunteers Show One **Byte**
+
+<div class="note-text">Cards 128 to 1 from the room's left; an arm up is 1.</div>
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Number | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+|--|--|--|--|--|--|--|--|--|
+| 5 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
+| 65 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+
+</div>
+
+<!--
+**Props:** eight A4 cards: 128, 64, 32, 16, 8, 4, 2, 1, in large digits.
+**Do:** eight volunteers stand in a row, cards 128 to 1 from the room's left. Call the numbers 0 to 5, one every few seconds.
+**Do:** ask for 26 and let the row work it out: `00011010`, as on slide 52.
+**Do:** the row shows 65, as in the table; write `01000001 = 65` on the board and leave it there.
+**Ask:** the largest number this row can show? 255, every arm up.
+**If asked:** with fewer than eight volunteers: four, cards 8 … 1, count 0 to 5, then 9.
+(~4 min)
+-->
+
+---
+hideInToc: true
+class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Switch the Bits of One Byte and Read the **Number**
+
+<div class="note-text">A lit bulb adds its place to the number.</div>
+
+<BitBulbs readouts="binary,decimal" class="fig-fill mt-sm" />
+
+<!--
+**Ask:** before each press: what number? The answer is on its Do line.
+**Do:** click the bulbs 4, 2 and 1: 7.
+**Do:** press "+1": 8.
+**Do:** click 16, 4, 2 and 1: 31, the days of July.
+**Do:** press "+1": 32.
+**Do:** press "16 bits": 65 536 patterns.
+**Do:** press "32 bits": 4 294 967 296 patterns. Reset.
+**Say:** the readout writes 2⁸ for eight twos multiplied, 2 × 2 × … × 2 = 256; 2¹⁶ is sixteen of them.
+**Say:** a new bulb each time all those to its right are on.
+**If asked:** 8 is `00001000`, 31 is `00011111`, 32 is `00100000`; from 16 to 32 bits are sixteen more doublings.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# ASCII: a Number for Each **Character**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Character | space | `"` | `,` | `0` | `2` | `4` | `A` | `H` | `L` |
+|--|--|--|--|--|--|--|--|--|--|
+| Number | 32 | 34 | 44 | 48 | 50 | 52 | 65 | 72 | 76 |
+| Hex | 20 | 22 | 2C | 30 | 32 | 34 | 41 | 48 | 4C |
+
+</div>
+
+<div class="note-text mt-md">ASCII: 7 bits, the numbers 0 to 127. Above: nine of the characters of one row of the Vilnius file.</div>
+
+<!--
+**Say:** a table agreed in 1963 turns numbers into characters. The character `2` is the number 50, not the number 2.
+**Say:** the row "Hex" writes the same numbers with sixteen digits, 0 to 9 and A to F: a byte is always two of them, as every view of a file's bytes shows it. 41 is 4 × 16 + 1 = 65.
+**Ask:** which character is the 65 on the board? A.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Two Bytes of the File, Read with the ASCII **Table**
+
+<QuickCheck>
+<template #task>
+
+Bytes 2 and 3 of the row are `4C 48`. Read them as characters.
+
+</template>
+<template #answer>
+
+`L` (76) and `H` (72): the start of `LH000026730`.
+
+</template>
+</QuickCheck>
+
+<!--
+Skip if late.
+**Do:** give the room a minute with the table of the slide before, then show the answer.
+**Say:** byte 1 is `22`, the quotation mark the row starts with.
 (~3 min)
 -->
 
 ---
 hideInToc: true
+class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# One Line of the File, Byte by **Byte**
+
+<div class="note-text">The characters <code>204</code> are the bytes <code>32 30 34</code>. That they mean 20.4 °C is not in the file.</div>
+
+<TextBytes mode="line" src="p01_lines" line="1915-07-31" :mark="[83, 89]" checksum-label="checksum (the last byte of the sum)" class="fig-fill mt-sm" />
+
+<!--
+**Say:** 123 characters and the line end, 124 bytes; the `TMAX` field `"  204"` is `22 20 20 32 30 34 22`.
+**Say:** a checksum is one number computed from all the bytes of a file. Here the bytes are added, the line end too: 5847. That needs two bytes: 5847 = 22 × 256 + 215, hex `16 D7`. The last byte is kept: `D7`, which is 13 × 16 + 7 = 215.
+**Do:** press "204 → 205": checksum 216. Reset.
+**Say:** a file is bytes, plus a rule kept somewhere else.
+**If asked:** with `205` the sum is 5848, hex `16 D8`. The last cell, `0A`, is the line end: a byte of the file like any other, so it is in the sum.
+(~3 min)
+-->
+
+---
+class: fill
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Mariner 4: Coloured by Hand from 40 000 **Numbers**
+
+<img class="fig fig-fill" src="/figures/photo_p01_mariner4_hand_coloured.jpg">
+
+<div class="note-text">14–15 July 1965: 200 × 200 numbers per picture, a pastel shade for each. Photo: NASA/JPL-Caltech/Dan Goods.</div>
+
+<!--
+**Say:** the same in 1965: numbers, and the key to read them kept beside them.
+**Say:** Mariner 4 flew past Mars and sent 21 pictures and part of a 22nd as numbers. The numbers arrived before the computer could draw them; Richard Grumm's team at JPL printed them on strips and coloured them by a key from each number to a pastel shade.
+**If asked:** sources: NASA's NSSDC page of Mariner 4; Scientific American, "First View of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by Hand".
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# Mariner 4's Numbers, Coloured by a **Key**
+
+<div class="note-text">Numbers read from NASA's digital copy of the first picture (PIA14032): 0 to 63, dark high.</div>
+
+<MarinerKey src="p01_mariner4" class="fig-fill mt-sm" />
+
+<!--
+Skip if late.
+**Do:** opening state: 625 numbers, no key.
+**Ask:** what is in the picture? Nobody can tell from the numbers alone.
+**Do:** press "1965 key": six crayons; the bright edge of Mars and dark space.
+**Do:** press "wrong key": the crayons reversed, a negative.
+**Do:** drag the band width to 1: only 63 to 58 coloured.
+**Do:** press "50 × 50": 2500 numbers of the same picture, the same key, a finer picture. Reset.
+**Say:** only the key was changed. It is not in the numbers: in 1965 it was a sheet of paper beside them.
+**If asked:** the 1965 key: six crayons of 9 numbers each, 0 to 9 left uncoloured. The camera's own numbers are archived at NASA, not handed out; these are read from NASA's digital copy, its greys written as 0 to 63. The 1965 key listed its bands in the camera's own numbers, 50–45 down to 25–20.
+(~3 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# The Size of the Vilnius File in **Bytes**
+
+<div class="big words">
+  <b>6 119 696 bytes</b>
+  <span>LH000026730.csv, fetched 17 December 2026</span>
+</div>
+
+<!--
+**Say:** about 6.1 MB, a megabyte being a million bytes. The file is plain ASCII, no byte above 7F, so each character is one byte: 51 041 rows, the line of column names, and 51 042 line ends, each the byte `0A`.
+**Say:** that answers the first of the three questions, the size. Whether a copy is the same file needs a checksum; what is missing needs the file's rule.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# **Recap**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Part | You can now |
+|--|--|
+| CERN | follow a crossing from LHCb to the Grid |
+| Course | name the four aims and the hand-ins |
+| File | read a CSV row: its column, unit, mark |
+| Bits | count patterns by doubling; read a byte |
+| Characters | read bytes as ASCII; find the rule beside them |
+
+</div>
+
+<!--
+**Say:** back to the board. Two people get the same 24.7 from this file only with its rule: `TMAX` is in tenths of a degree, the five days of July 2025 with an empty field are left out, and it is this file, 6 119 696 bytes, fetched 17 December 2026. None of that is in the bytes: it is kept beside the file, as Mariner 4's key was.
+**Say:** next week: how a machine holds a number such as 24.7 in its bits.
+(~1.5 min)
+-->
+
+---
+layout: section
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# For the **Curious**
+
+Derivations and second examples, for after the lecture.
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Repeated Doubling, Written as a **Power**
@@ -568,121 +1278,7 @@ hideInToc: true
 
 ---
 hideInToc: true
-class: fill
----
-
-# A New Binary Place After the Last **Pattern**
-
-<div class="grid-2 gap-md mt-sm fig-fill">
-
-<img class="fig fig-fill" src="/figures/viz_p01_new_place_decimal.svg">
-
-<img v-click class="fig fig-fill" src="/figures/viz_p01_new_place_binary.svg">
-
-</div>
-
-<div class="note-text mt-sm">A new place is worth the number of patterns of the places to its right.</div>
-
-<!--
-**Say:** left, counting as we always do: one place writes ten numbers, 0 to 9; the next number, 10, needs a second place, and a 1 there is worth ten. Two places write a hundred, 0 to 99; the third is worth a hundred.
-**Ask:** three bulbs write 0 to 7; what does 8 need?
-**Do:** one click: the same with bulbs, the patterns of one, two and three bulbs in counting order. 8 needs a fourth bulb: 1000. It is worth 8 = 2³, the patterns of the three to its right.
-(~2.5 min)
--->
-
----
-hideInToc: true
-class: fill
----
-
-# Eight Bits Are One **Byte**
-
-<div class="grid-side gap-md mt-sm fig-fill">
-
-<img class="fig fig-fill" src="/figures/viz_p01_place_values.svg">
-
-<FormulaSteps steps="
-  26 = 2 \times 10 + 6 \times 1
-  26 = 16 + 10
-  = 16 + 8 + 2
-  \to 00011010
-" />
-
-</div>
-
-<div class="note-text mt-sm">A place in the sum is 1, any other 0. A byte: 8 bits, 2⁸ = 256 patterns, the numbers 0 to 255.</div>
-
-<!--
-**Say:** eight places, each worth twice the place to its right, up to 2⁷ = 128. To read a byte, add the places whose bulb is on: 4 + 1 = 5, 64 + 1 = 65.
-**Do:** three clicks, the other way round: 26, the days of July 2025 with a maximum, by tens (2 tens, 6 ones) and by twos. Take the largest place that fits: 26 − 16 = 10, then 10 − 8 = 2, then 2 − 2 = 0.
-**Say:** last click, one digit under each place: 128 no, 64 no, 32 no, 16 yes, 8 yes, 4 no, 2 yes, 1 no: 00011010, 1 × 16 + 1 × 8 + 0 × 4 + 1 × 2 + 0 × 1.
-**Say:** a file's size is counted in bytes: the Vilnius file has 6 119 696. The 16 bits that number its 51 041 rows are two bytes.
-(~2 min)
--->
-
----
-hideInToc: true
-class: room
----
-
-# Eight Volunteers Show One **Byte**
-
-<div class="grid-3 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
-
-## **1. Line up**
-
-Cards 128 … 1; an arm up is 1.
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **2. Count**
-
-0 to 5: `00000000` … `00000101`
-
-</div>
-
-<div class="card card-primary pad-compact">
-
-## **3. Show 65**
-
-`01000001` = 64 + 1
-
-</div>
-
-</div>
-
-<div class="note-text mt-md">Expected: 5 as 00000101; 65 as 01000001.</div>
-
-<!--
-**Do:** eight volunteers stand in a row, each with an A4 card: 128, 64, 32, 16, 8, 4, 2, 1 from the room's left. Call the numbers 0 to 5, one every few seconds; then ask for 65 and let the row work it out. Write `01000001 = 65` on the board and leave it there.
-**Ask:** the largest number this row can show? 255, every arm up.
-**If asked:** with fewer than eight volunteers: four, cards 8 … 1, count 0 to 5, then 9.
-(~5 min)
--->
-
----
-hideInToc: true
-class: demo
----
-
-# Switch the Bits of One Byte and Read the **Number**
-
-<div class="note-text">8, 16 and 32 bits: how many patterns each?</div>
-
-<BitBulbs readouts="binary,decimal" class="fig-fill mt-sm" />
-
-<!--
-**Do:** the room predicts each press. Click the bulbs 4, 2 and 1: 7. Press "+1": 8, `00001000`, three bulbs out and the next one on. Click 16, 4, 2 and 1: 31, the days of July, `00011111`. Press "+1": 32, `00100000`. Press "16 bits": 65 536 patterns; press "32 bits": 4 294 967 296. Reset.
-**Say:** a new bulb each time all those to its right are on. Sixteen more doublings between the last two counts.
-(~3 min)
--->
-
----
-hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Bits That Number the Days of a **Year**
@@ -706,6 +1302,7 @@ A leap year: 366 days. The fewest bits that give each day its own pattern.
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Hexadecimal: One Digit for Four **Bits**
@@ -754,52 +1351,7 @@ hideInToc: true
 
 ---
 hideInToc: true
----
-
-# ASCII: a Number for Each **Character**
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| Character | space | `"` | `,` | `0` | `2` | `4` | `A` | `H` | `L` |
-|--|--|--|--|--|--|--|--|--|--|
-| Number | 32 | 34 | 44 | 48 | 50 | 52 | 65 | 72 | 76 |
-| Hex | 20 | 22 | 2C | 30 | 32 | 34 | 41 | 48 | 4C |
-
-</div>
-
-<div class="note-text mt-md">ASCII: 7 bits, the numbers 0 to 127. Above: the characters of one row of the Vilnius file.</div>
-
-<!--
-**Say:** a table agreed in 1963 turns numbers into characters. The character `2` is the number 50, not the number 2.
-**Ask:** which character is the 65 on the board? A.
-(~2 min)
--->
-
----
-hideInToc: true
----
-
-# Two Bytes of the File, Read with the ASCII **Table**
-
-<QuickCheck>
-<template #task>
-
-Bytes 2 and 3 of the row are `4C 48`. Read them as characters.
-
-</template>
-<template #answer>
-
-`L` (76) and `H` (72): the start of `LH000026730`.
-
-</template>
-</QuickCheck>
-
-<!--
-(~1 min)
--->
-
----
-hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Unicode and UTF-8: the Letters Beyond **ASCII**
@@ -835,13 +1387,14 @@ hideInToc: true
 <div class="note-text mt-md">A character encoding: the table from characters to bytes.</div>
 
 <!--
-**Say:** ASCII has no Š. Unicode numbers every letter of every script: its number is the code point, written U+ and four hex digits. UTF-8 writes the ASCII characters in one byte, as before, and the others in two to four.
+**Say:** ASCII has no Š. Unicode numbers every letter of every script: its number is the code point, written U+ and at least four hex digits. UTF-8 writes the ASCII characters in one byte, as before, and the others in two to four.
 (~2 min)
 -->
 
 ---
 hideInToc: true
 class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Vilnius and Šiauliai as **Bytes**
@@ -858,6 +1411,7 @@ class: demo
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Bytes Read by the Wrong **Table**
@@ -899,88 +1453,7 @@ hideInToc: true
 
 ---
 hideInToc: true
-class: demo
----
-
-# One Line of the File, Byte by **Byte**
-
-<div class="note-text">The characters <code>204</code> are the bytes <code>32 30 34</code>. That they mean 20.4 °C is not in the file.</div>
-
-<TextBytes mode="line" src="p01_lines" line="1915-07-31" :mark="[83, 89]" checksum-label="checksum (the last byte of the sum)" class="fig-fill mt-sm" />
-
-<!--
-**Say:** 123 characters and the line end, 124 bytes; the `TMAX` field `"  204"` is `22 20 20 32 30 34 22`.
-**Say:** a checksum is one number computed from all the bytes of a file. Here the bytes are added, the line end too: 5847, hex `16 D7`. Its last byte is kept: `D7`, which is 13 × 16 + 7 = 215.
-**Do:** press "204 → 205": the sum is 5848, hex `16 D8`, and the checksum goes from 215 to 216. Reset.
-**Say:** a file is bytes, plus a rule kept somewhere else. The rest of today is that rule.
-**If asked:** the last cell, `0A`, is the line end: a byte of the file like any other, so it is in the sum.
-(~3 min)
--->
-
----
-class: fill
-hideInToc: true
----
-
-# Mariner 4: Coloured by Hand from 40 000 **Numbers**
-
-<div class="grid-side gap-md mt-sm fig-fill">
-
-<img class="fig fig-fill" src="/figures/photo_p01_mariner4_hand_coloured.jpg">
-
-<div class="card card-primary pad-compact">
-
-14–15 July 1965
-
-200 × 200 = 40 000 numbers per picture
-
-A key from each number to a pastel shade
-
-</div>
-
-</div>
-
-<div class="note-text">Photo: NASA/JPL-Caltech/Dan Goods.</div>
-
-<!--
-**Say:** Mariner 4 flew past Mars and sent 21 pictures and part of a 22nd as numbers. The numbers arrived before the computer could draw them; Richard Grumm's team at JPL printed them on strips and coloured them by the key.
-**If asked:** sources: NASA's NSSDC page of Mariner 4; Scientific American, "First View of Mars Was a Paint-by-Numbers"; Caltech magazine, "A Planet Painted by Hand".
-(~1.5 min)
--->
-
----
-hideInToc: true
-class: demo
----
-
-# Mariner 4's Numbers, Coloured by a **Key**
-
-<div class="note-text">Numbers read from NASA's digital copy of the first picture (PIA14032): 0 to 63, dark high.</div>
-
-<MarinerKey src="p01_mariner4" class="fig-fill mt-sm" />
-
-<!--
-**Do:** opening state: 625 numbers, no key. **Ask:** what is in the picture? Press "1965 key": six crayons, 9 numbers each, 0 to 9 left uncoloured; the bright edge of Mars and dark space. Press "wrong key": the same numbers, the crayons reversed, a negative. Drag the band width to 1: only 63 to 58 coloured. Press "50 × 50". Reset.
-**Say:** only the key was changed. It is not in the numbers: in 1965 it was a sheet of paper beside them.
-**If asked:** the camera's own numbers are archived at NASA, not handed out; these are read from NASA's digital copy, its greys written as 0 to 63. The 1965 key listed its bands in the camera's own numbers, 50–45 down to 25–20.
-(~3 min)
--->
-
----
-layout: section
-hideInToc: true
----
-
-# Reading a File by Its **Rule**
-
-Units, blanks and flags: what the bytes do not say.
-
-<!--
-(~0.5 min)
--->
-
----
-hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # One Row of July 2025, Field by **Field**
@@ -1006,12 +1479,13 @@ hideInToc: true
 
 <!--
 **Say:** line 50 989 of the file. The first six fields, station to name, are the same on every row.
-**Ask:** how warm was it that day? Collect "273" and "27.3" without settling it.
+**Ask:** how warm was it that day? Collect "273" and "27.3" without settling it; the answer, 27.3 °C, needs the unit of the next slide.
 (~1.5 min)
 -->
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Unit of `TMAX` Is Written in NOAA's **Readme**
@@ -1039,6 +1513,7 @@ TMAX = Maximum temperature (tenths of degrees C)
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # A Blank Marks a Day Not **Measured**
@@ -1066,6 +1541,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # 26 of 31 Days, Written as a **Share**
@@ -1094,6 +1570,7 @@ hideInToc: true
 ---
 class: fill
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Mean of Four Days, by **Hand**
@@ -1122,6 +1599,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Mean Daily Maximum of July 2025, Step by **Step**
@@ -1143,6 +1621,7 @@ hideInToc: true
 ---
 hideInToc: true
 class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Mean with Each Step Left **Out**
@@ -1159,6 +1638,7 @@ class: demo
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # What Each Reading of the File Gives for the **Mean**
@@ -1183,6 +1663,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Three Flags After Each **Value**
@@ -1233,6 +1714,7 @@ hideInToc: true
 ---
 hideInToc: true
 class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Two Maxima That Failed the Bounds **Check**
@@ -1243,7 +1725,7 @@ class: demo
 
 <!--
 **Say:** NOAA does not delete a doubtful value; it marks it, with an X in the second place, and leaves the choice to the reader.
-**Do:** opening state July 1904, every value in: 23.9 °C from 31 days. **Ask:** a believable July? July 2025 gave 24.7. Press "left out": 19.1 °C from 30 days. Press "August 1911": 23.0 °C from 29 days. Press "left in": 28.8 °C from 30. Reset.
+**Do:** opening state July 1904, every value in: 23.9 °C from 31 days. **Ask:** a believable July? Yes, it looks like one; July 2025 gave 24.7. Press "left out": 19.1 °C from 30 days. Press "August 1911": 23.0 °C from 29 days. Press "left in": 28.8 °C from 30. Reset.
 **Say:** one day in 31 moved the mean from 19.1 to 23.9 °C, and 23.9 looks like a July: only the X catches it.
 **If asked:** 19.1 °C is ordinary for those years: with flagged values left out, the July means of 1900 to 1913 run from 18.5 °C (1902) to 24.3 °C (1901). The minima of the two days were 11.0 and 15.5 °C. What was meant is not known. The highest maximum without a flag is 35.4 °C, 13 July 1959.
 (~3 min)
@@ -1251,6 +1733,7 @@ class: demo
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Share of Maxima with a Quality **Flag**
@@ -1274,6 +1757,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Kinds of **Variables**
@@ -1301,6 +1785,7 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # An LLM Continues a **Text**
@@ -1316,6 +1801,7 @@ class: fill
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # How an Answer About a File Is **Made**
@@ -1337,6 +1823,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # What Three LLM **Runs** Did with This **File**
@@ -1362,6 +1849,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Same Question, Written as a **Specification**
@@ -1400,6 +1888,7 @@ Report the days used, the days left out, and the code.
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Machine's Mean Beside the Hand **Mean**
@@ -1422,6 +1911,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Checks of the Machine's **Number**
@@ -1453,6 +1943,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Course's Rules for **LLMs**
@@ -1477,21 +1968,9 @@ hideInToc: true
 -->
 
 ---
-layout: section
-hideInToc: true
----
-
-# The Parts of a **Result**
-
-Where a file came from, what may be done with it, what goes with a number.
-
-<!--
-(~0.5 min)
--->
-
----
 hideInToc: true
 class: cern
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # What CERN Open Data Record 328 **Carries**
@@ -1513,7 +1992,7 @@ class: cern
 
 <!--
 **Say:** read the record before the data. A DOI keeps working when the portal moves. The checksum is the number of the line read byte by byte, made by a better rule: it says whether my copy is the file the record means; the file downloaded on 17 December 2026 gives `e4717bbe`.
-**If Part 1 was not given:** a checksum is one number computed from all the bytes of a file.
+**If slide 57 was skipped:** a checksum is one number computed from all the bytes of a file.
 **If asked:** the record's full title is "Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014"; the Vilnius file's DOI names the whole data set, not this station.
 (~2.5 min)
 -->
@@ -1521,6 +2000,7 @@ class: cern
 ---
 hideInToc: true
 class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Checksums of One Line of Record **328**
@@ -1537,6 +2017,7 @@ class: demo
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Open-Data **Licences**
@@ -1587,6 +2068,7 @@ Maker's terms: Vilnius asks a citation.
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Record 328 Writes −999.0 Where a Column Is **Undefined**
@@ -1608,6 +2090,7 @@ EventId,DER_mass_MMC,DER_deltaeta_jet_jet,PRI_jet_num
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # A Mean with the Mark Read as a **Number**
@@ -1632,6 +2115,7 @@ hideInToc: true
 ---
 class: fill
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # How Far Five Blank Days Can Move the **Mean**
@@ -1663,6 +2147,7 @@ hideInToc: true
 ---
 hideInToc: true
 class: demo
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Mean as the Blank Days Take Each **Value**
@@ -1680,6 +2165,7 @@ class: demo
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # What Goes with the **Number** 24.7 °C
@@ -1723,6 +2209,7 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # ATLAS and CMS Measure One Mass **Independently**
@@ -1741,6 +2228,7 @@ class: fill
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Result for **July** 2025 and How It Was **Made**
@@ -1768,37 +2256,7 @@ TMAX ÷ 10, blanks left out, LH000026730.csv fetched 17 December 2026
 
 ---
 hideInToc: true
----
-
-# **Recap**
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| Part | You can now |
-|--|--|
-| Data | follow a proton to a collision; say which layers see which particle and what is kept |
-| Project | say what is graded, what is handed in and when |
-| Bits | read a byte; count 2<sup>k</sup> patterns; read bytes as text |
-| Rule | find unit, mark, flags; take a mean, a share; verify and validate a machine's number |
-| Result | read a record; name a licence; say what goes with a number |
-
-</div>
-
-<!--
-(~1 min)
--->
-
----
-layout: section
-hideInToc: true
----
-
-# For the **Curious**
-
-Derivations and second examples, for after the lecture.
-
----
-hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # `A` and `a` Differ in One **Bit**
@@ -1811,6 +2269,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # How UTF-8 Packs a Code **Point**
@@ -1827,6 +2286,7 @@ hex:         C5 A0
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Same Record in NOAA's Fixed-Width **Form**
@@ -1839,6 +2299,7 @@ LH000026730202507TMAX  218  S  273  S-9999     229  S  219  S  278  S ...
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Five Blank Days, Read from Another **Column**
@@ -1855,6 +2316,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Line Ends: One Byte or **Two**
@@ -1872,6 +2334,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Decimal Point and Decimal **Comma**
@@ -1912,6 +2375,7 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # The Bits of One Mariner 4 **Picture**
@@ -1925,8 +2389,151 @@ hideInToc: true
 <div class="note-text mt-md">6 bits per value; sent at 8⅓ = 25 ÷ 3 bits per second (NASA NSSDC). Sources disagree on the hours per picture.</div>
 
 ---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="Cassini_Grand_Finale_NO_VO.mp4" credit="NASA / JPL-Caltech" />
+
+<!--
+**Do:** let it run: Cassini at Saturn, its grand finale (3:41).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="saturn_v_launch_nasa.mp4" credit="NASA" />
+
+<!--
+**Do:** let it run: the Saturn V launch, NASA, with sound (2:55).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="Webb_Reel.mp4" credit="NASA, ESA, CSA, STScI" />
+
+<!--
+**Do:** let it run: pictures from the James Webb Space Telescope (2:58).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="Perseverence_Rover_Landing_NASA.mp4" credit="NASA" />
+
+<!--
+**Do:** let it run: Perseverance landing on Mars (3:10).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="Cloud_Chamber_Audio.mp4" />
+
+<!--
+**Do:** let it run: a cloud chamber, particles made visible (2:29).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="cern_footage_2022_013_001_1080p_lhc.mp4" credit="CERN, CERN-FOOTAGE-2022-013-001" />
+
+<!--
+**Do:** let it run: the LHC, CERN footage 2022-013-001, with sound (4:14).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="cern_footage_2022_042_002.mp4" credit="CERN, CERN-FOOTAGE-2022-042-002" />
+
+<!--
+**Do:** let it run: CMS, a 3D fly-in from the LHC ring to the detector (0:39, silent).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="cern_footage_2022_042_004.mp4" credit="CERN, CERN-FOOTAGE-2022-042-004" />
+
+<!--
+**Do:** let it run: ALICE, a 3D fly-in from the LHC ring to the detector (1:10, silent).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="cern_footage_2022_042_001.mp4" credit="CERN, CERN-FOOTAGE-2022-042-001" />
+
+<!--
+**Do:** let it run: LHCb, a 3D fly-in from the LHC ring to the detector (0:56, silent).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+<VideoPlayer src="ATLAS-VIDEO-2021-001-001-1080p.mp4" credit="CERN / ATLAS" />
+
+<!--
+**Do:** let it run: the ATLAS detector, its cavern 100 m down, its control room (0:49).
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# The Vilnius Record's Data **Card**
+
+<DataCard id="ghcn-vilnius" deck="p1" />
+
+<!--
+**If asked:** what the file is, who made it, its address and licence, its columns and size, and how it marks what it does not know.
+-->
+
+---
+hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
+---
+
+# The Films, Pictures and Music of the First Hour: **Credits**
+
+<div class="credits">
+<p>Zoom: the lecturer's edit; Earth imagery: Google Earth.</p>
+<p>"Voyage into the world of atoms": CERN, 2018, Daniel Dominguez (OPEN-VIDEO-2018-007-003).</p>
+<p>The way into the LHC: CERN (CERN-FOOTAGE-2022-013-001, CERN-VIDEO-2019-050-008).</p>
+<p>The cavern of LHCb: CERN / LHCb. The decay through LHCb: CERN (CERN-VIDEO-2025-029-001). ATLAS: CERN / ATLAS (ATLAS-VIDEO-2021-001-001). Data centre: CERN.</p>
+<p>LHCb geometry: the LHCb Collaboration's DD4hep description (© CERN for the benefit of the LHCb Collaboration), GPL-3.0, converted by HSF Phoenix (Apache-2.0).</p>
+<p>J/ψ p spectrum: LHCb, Phys. Rev. Lett. 122:222001 (2019), CC BY 4.0; bins: HEPData ins1728691 (CC0); collision: opendata.cern.ch/record/28040 (CC0); the person: Blender Human Base Meshes (CC0).</p>
+<p>Globe: Natural Earth (public domain); LHCb institutes: CERN Greybook.</p>
+<p>CERN from the air: M. Brice/CERN, CC BY-SA 4.0. First web server: Patrice Loïez/CERN, CC BY-SA 4.0. Touchscreen: Sophia Elizabeth Bennett/CERN, CC BY 4.0. MedAustron synchrotron: CERN. PET-CT scanner: Romainbehar, CC0.</p>
+<p>Music: Scott Buckley, "Age of Wonder" (scottbuckley.com.au), CC BY 4.0, cut.</p>
+</div>
+
+---
 layout: section
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 # Check **Yourself**
@@ -1935,10 +2542,11 @@ Questions on this lecture, for after it.
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 <MCQ
-  question="How many patterns do 10 bits have?"
+  question="How many patterns do 10 bits have?"
   :options="['20', '100', '512', '1024']"
   :correct="3"
   explanation="Ten doublings: 2¹⁰ = 1024."
@@ -1946,50 +2554,55 @@ hideInToc: true
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 <MCQ
-  question="The row of 31 July 1915 holds `204` for `TMAX`. What says that this is 20.4 °C?"
-  :options="['The file\'s first line', 'NOAA\'s readme, which gives TMAX in tenths of °C', 'The three flags after the value', 'The file\'s name']"
+  question="A line of a file holds the bytes `32 30 34` (hex). Read with the ASCII table, what do they show?"
+  :options="['The number 204, stored in one byte', 'The characters 2, 0 and 4', 'The temperature 20.4 °C', 'Three spaces']"
   :correct="1"
-  explanation="The unit is not in the file: section III of NOAA's readme gives TMAX in tenths of degrees C."
+  explanation="Hex 32 is the character 2, 30 is 0, 34 is 4: three characters, three bytes. That they mean 20.4 °C is not in the file."
 />
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 <MCQ
-  question="July 2025 has `TMAX` on 26 of 31 days, and the values add up to 6428. Which is the mean daily maximum?"
-  :options="['247.2 °C', '207.4 °C', '24.7 °C', '20.7 °C']"
-  :correct="2"
-  explanation="6428 ÷ 26 ÷ 10 ≈ 24.7 °C; 20.7 counts the five blank days as 0."
+  question="July 2025 has a daily maximum on 26 of its 31 days. Their mean is the sum of the values divided by what?"
+  :options="['31, the days of the month', '26, the days with a value', '5, the days without a value', '24.7, the mean itself']"
+  :correct="1"
+  explanation="A mean divides the sum by how many values were added: 26. Divided by 31, the five days without a value would count as 0."
 />
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 <MCQ
-  question="An editor shows `Å iauliai` where `Šiauliai` was written. What happened?"
-  :options="['The file was damaged in the download', 'The letter was typed wrongly', 'The bytes are right and were read by another table than the one that wrote them', 'The font lacks the letter']"
-  :correct="2"
-  explanation="C5 A0 is Š in UTF-8; read by Windows-1257 the two bytes are Å and a no-break space."
+  question="Mariner 4's numbers are coloured once by the 1965 key and once by the key reversed. What differs between the two pictures?"
+  :options="['The numbers sent from Mars', 'Only the key: the numbers are the same', 'The number of values per picture', 'The camera that took them']"
+  :correct="1"
+  explanation="The same numbers give a negative under the reversed key: the key is not in the numbers."
 />
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 <MCQ
-  question="A chat tool answers `24.7 °C` to the question as asked. Which says most about whether it read the file correctly?"
-  :options="['The number of decimals', 'The same answer when asked again', 'The number of days it used, and its code', 'How sure the reply sounds']"
+  question="LHCb saw 30 million crossings a second. How many bits give each crossing of one second its own pattern?"
+  :options="['8', '16', '25', '30']"
   :correct="2"
-  explanation="The days used (26 of 31) and the code show which reading of the file it took."
+  explanation="24 bits give 16 777 216 patterns, too few; 25 bits give 33 554 432, enough."
 />
 
 ---
 hideInToc: true
+space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
 <MCQ

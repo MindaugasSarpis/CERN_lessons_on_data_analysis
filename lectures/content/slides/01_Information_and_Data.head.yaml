@@ -1,0 +1,29 @@
+# Deck-level config of Lecture 1 (2027) alone: scripts/gen-entries.mjs writes these lines into the
+# deck's entry (decks.json: "head"). No per-slide keys here (layout, class, transition, space, …):
+# the entry's headmatter lands on every slide of the lecture file.
+#
+# The addons: the Python runner as every deck has it; seminar01 (lectures/content/seminar01) names the
+# toolkit's three (slidev-addon-videos, slidev-addon-stage, slidev-addon-visuals, pinned in package.json)
+# and carries this deck's asset list and styles. No 3D code lives in this repository.
+addons:
+  - slidev-addon-python-runner
+  - slidev-addon-seminar01
+# The clips of the seminar part, played by the toolkit's player: this repository's release `videos`.
+videos:
+  repo: MindaugasSarpis/CERN_lessons_on_data_analysis
+  release: videos
+  fit: cover
+  transition: fade
+# The 3D world (slidev-addon-stage). Where it cannot run (no WebGL2, a failed start), a slide shows its
+# still from figures/s01/stills (made by slidev-stage-shots --stills). No recorded plates yet: their fixed
+# names (NN-plate.mp4) would share the course's one `videos` release with every other deck.
+stage:
+  space: figures/s01/space.json
+  stills: figures/s01/stills
+  plates: false
+  palette: { base: blue, bg: '#000206' }
+  sound: { hum: false, flight: false, clip: false }
+  options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920, density: 0.1 }
+  plugins: [lhcb]
+  check: { lang: en }
+  motion: floor

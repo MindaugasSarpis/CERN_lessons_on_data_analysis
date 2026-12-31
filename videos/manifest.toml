@@ -406,3 +406,43 @@ name    = "EUV_Machine_3D.mp4"
 profile = "web-h264"
 used_in = ["L09", "L02"]  # L09 of 2026, L02 of 2027
 notes   = "ASML's EUV lithography machine in 3D, 2:03, narrated. Excerpt of Branch Education, 'The $200M Machine that Prints Microchips: The EUV Photolithography System' (2025-08-30, 38:31; made with input from ASML, which sponsors a separate segment at 22:30-22:58, not in the excerpt), https://www.youtube.com/watch?v=B2482h_TNwg, standard YouTube licence (excerpt re-hosted by the lecturer's decision of 7 Dec 2026), cut 1:05.30-3:08.20 (from 'These are photolithography tools and they're the key to manufacturing microchips' to 'across the entire area of a 300 mm wafer'). Shows the machine from outside, then opened: a fab of lithography tools, the tools as nanoscale photocopiers of chip layers, the EUV system cut open, the photomask loaded, a 300 mm wafer placed on its carrier, EUV light carried by a chain of mirrors from the mask down to the wafer, the wafer stage stepping the design across the wafer at real-time speed (about 18 s for 100 copies). The tin-droplet light source is not in this part; the same video's 15:32-18:29 shows it (laser amplifiers, the tin droplets, the plasma, the collector mirror, the illuminator). Raw cut from the YouTube 1080p H.264 download (x264 CRF 16 + AAC 192k, 0.12 s fade in / 0.25 s fade out). Replaces EUV_Lithography_IBM.mp4 on slide 8 (lecturer, 8 Dec 2026: 'would like a better video showing in 3D the EUV machine')."
+
+# Lecture 1 (2027), the seminar part: films from the lecturer's public talks, under new names.
+# The same release also holds the seminar's music bed, s01_wonder_act3.m4a (Scott Buckley, "Age of Wonder",
+# scottbuckley.com.au, CC BY 4.0, cut; 11.4 MB), uploaded by hand: it is audio, not an entry of this manifest.
+# Its local copy for dev and offline builds: lectures/content/public/videos/s01_wonder_act3.m4a.
+[[videos]]
+name    = "s01_atoms.mp4"
+profile = "remux"
+used_in = ["L01"]
+notes   = "CERN animation 'Voyage into the world of atoms' (2018, Daniel Dominguez), the version without labels, OPEN-VIDEO-2018-007-003, first 116.5 s, silent."
+
+[[videos]]
+name    = "s01_way_in.mp4"
+profile = "remux"
+used_in = ["L01"]
+notes   = "The way into the LHC, 75.4 s, silent: CERN footage (CERN from above; CERN-FOOTAGE-2022-013-001, the tunnel; CERN-VIDEO-2019-050-008, the dipole and the vacuum), the lecturer's cut."
+
+[[videos]]
+name    = "s01_lhcb_cavern.mp4"
+profile = "remux"
+used_in = ["L01"]
+notes   = "The LHCb reel, 39 s with music: from the shafts down into the cavern to the detector. CERN / LHCb."
+
+[[videos]]
+name    = "s01_crossing.mp4"
+profile = "remux"
+used_in = ["L01"]
+notes   = "One bunch crossing in LHCb in slow motion, 27.2 s, silent, the lecturer's own render (cut 10.8-38.0 s of lhcb_to_fcc6.mp4 of the outreach talks' release videos-2026-12-21-lppm). LHCb geometry: the LHCb Collaboration's DD4hep description (c) CERN for the benefit of the LHCb Collaboration, GPL-3.0, converted by HSF Phoenix (Apache-2.0)."
+
+[[videos]]
+name    = "s01_lhcb_decay.mp4"
+profile = "remux"
+used_in = ["L01"]
+notes   = "CERN, CERN-VIDEO-2025-029-001, 'Following a rare B0 -> K*mumu decay through the LHCb detector', 148.6 s, with CERN's end card."
+
+[[videos]]
+name    = "s01_peaks.mp4"
+profile = "remux"
+used_in = ["L01"]
+notes   = "Collisions landing as the J/psi p mass histogram, 34.2 s with its own sound, the lecturer's own render. Spectrum: LHCb, Phys. Rev. Lett. 122 (2019) 222001, CC BY 4.0; bins: HEPData ins1728691 (CC0); person: Blender Human Base Meshes (CC0)."
