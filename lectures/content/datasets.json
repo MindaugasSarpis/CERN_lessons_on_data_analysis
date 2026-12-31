@@ -147,7 +147,7 @@
     "what": "pairs of a kaon and a pion recorded by LHCb: candidates for the decay D⁰ → K⁻π⁺",
     "columns_used": "all four: M (mass of the pair, MeV/c²), PT (MeV/c), TAU (ns), IPCHI2 (no unit)",
     "row_verbatim": "1880.649,3000.9534,0.00041271152,1299.1675",
-    "notes": "The first row; header M,PT,TAU,IPCHI2. Slide 3, 'The Data: K⁻π⁺ Pairs from LHCb'. Note's Say: each row is one pair of particles found together; four numbers were kept for it. 91 583 rows, four numbers each. If asked: the mass peaks at 1865 MeV/c², the D⁰; -100.0 marks a decay time that could not be computed. The brief words no row_reading line.",
+    "notes": "The first row; header M,PT,TAU,IPCHI2. Slide 3, 'The Data: K⁻π⁺ Candidates from LHCb'. Note's Say: each row is one pair of particles found together; four numbers were kept for it. 91 583 rows, four numbers each. If asked: the mass peaks at 1865 MeV/c², the D⁰; -100.0 marks a decay time that could not be computed. The brief words no row_reading line.",
     "row_reading": "M 1880.649 MeV/c², PT 3000.9534 MeV/c, TAU 0.00041271152 ns, IPCHI2 1299.1675",
     "use": "card"
    },
