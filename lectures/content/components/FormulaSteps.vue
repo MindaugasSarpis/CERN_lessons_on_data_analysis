@@ -87,6 +87,12 @@ function tex(src, st = { prev: 'start' }) {
   }
   while (i < s.length) {
     const c = s[i]
+    // an operator name (ln, log, exp, …) before its argument gets LaTeX's thin
+    // space, as \ln p and \log_2 N do (after the script); none before ( or [ or a space command
+    if (st.fn && c !== ' ' && c !== '_' && c !== '^') {
+      st.fn = false
+      if (!/[([]/.test(c) && !/^\\(?:[,:;!]|q?quad\b|left\b)/.test(s.slice(i))) out += SPACE[',']
+    }
     if (c === '\\') {
       const m = /^\\([A-Za-z]+|.)/.exec(s.slice(i))
       i += m[0].length
@@ -155,6 +161,7 @@ function tex(src, st = { prev: 'start' }) {
       } else if (UPRIGHT.has(name)) {
         out += `<span class="fs-up">${name}</span>`
         st.prev = 'op'
+        st.fn = true
       } else {
         out += esc(name)
         st.prev = 'atom'
