@@ -292,7 +292,7 @@ hideInToc: true
 class: fill
 ---
 
-# A File as a Sequence of **Changes**
+# A File as a Sequence of **Versions**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p05_changes.svg">
 
@@ -300,7 +300,7 @@ class: fill
 
 <!--
 **Skip if late.**
-**Say:** a version control system does this: three versions of the README, each with who, when and why. Nothing is copied by hand; any earlier version comes back.
+**Say:** a version control system does this: three versions of the README, each kept whole, each with who, when and why; a change is the difference between two. Nothing is copied by hand; any earlier version comes back.
 (~2 min)
 -->
 
@@ -1090,7 +1090,7 @@ hideInToc: true
 <div class="card card-primary pad-compact mt-sm">
 
 ```text
-$ git pull --no-edit
+$ git pull --no-rebase --no-edit
 Auto-merging README.md
 CONFLICT (content): Merge conflict in README.md
 Automatic merge failed; fix conflicts and then commit the result.
@@ -1114,8 +1114,8 @@ Automatic merge failed; fix conflicts and then commit the result.
 
 <!--
 **Do:** click: the five lines Git wrote into `README.md`.
-**Say:** above `=======` her line, below his, named by his commit's id; a conflict is no error. `git status --short` now prints `UU README.md`.
-**If asked:** this laptop has `pull.rebase false`, set in the seminar; without it Git stops with "Need to specify how to reconcile divergent branches". `git merge --abort` puts everything back as it was before the pull.
+**Say:** above `=======` her line, below his, named by his commit's id; a conflict is no error. `git status --short` now prints `UU README.md`. `--no-rebase` tells the pull to join the two histories with a merge; without it Git stops with "Need to specify how to reconcile divergent branches".
+**If asked:** `git config --global pull.rebase false` makes the merge the default, so a plain `git pull` does the same. `git merge --abort` puts everything back as it was before the pull.
 (~2 min)
 -->
 
@@ -1974,8 +1974,8 @@ hideInToc: true
 
 <MCQ
   question="`git commit` printed a new id, but a colleague sees nothing new on GitHub. Why?"
-  :options="['The commit is on the laptop; git push sends it', 'GitHub is slow to show commits', 'The commit failed', 'The file was not saved']"
-  :correct="0"
+  :options="['GitHub is slow to show commits', 'The commit failed', 'The commit is on the laptop; git push sends it', 'The file was not saved']"
+  :correct="2"
   explanation="A commit is stored in the laptop's repository. Only git push sends it to GitHub."
 />
 
@@ -1985,8 +1985,8 @@ hideInToc: true
 
 <MCQ
   question="A diff of a table of twelve rows shows one line with `-` and one with `+`. What changed?"
-  :options="['One row', 'Two rows', 'One row removed, one row added at the end', 'Nothing: the lines cancel']"
-  :correct="0"
+  :options="['Two rows', 'One row', 'One row removed, one row added at the end', 'Nothing: the lines cancel']"
+  :correct="1"
   explanation="A changed line is shown as one line removed and one line added: one row changed."
 />
 
@@ -1996,8 +1996,8 @@ hideInToc: true
 
 <MCQ
   question="`git push` answers `! [rejected] main -> main (fetch first)`. What now?"
-  :options="['git pull, settle a conflict if there is one, then git push', 'Delete the repository and clone it again', 'git push again until it works', 'git revert the last commit']"
-  :correct="0"
+  :options="['Delete the repository and clone it again', 'git push again until it works', 'git revert the last commit', 'git pull, settle a conflict if there is one, then git push']"
+  :correct="3"
   explanation="GitHub has a commit this copy lacks. Pull it, merge, then push on top."
 />
 
@@ -2007,8 +2007,8 @@ hideInToc: true
 
 <MCQ
   question="An agent asked to update the README leaves `git status --short` with ` M README.md`, ` M data/raw/co2_2024.csv` and `?? data/raw/co2_2024_clean.csv`. Before committing:"
-  :options="['Restore data/raw, move or remove the new file, until git status --short -- data/raw prints nothing', 'Commit everything: the agent checked it', 'Commit README.md and the new file only', 'Run the script: if it prints a mean, the table is fine']"
-  :correct="0"
+  :options="['Commit everything: the agent checked it', 'Restore data/raw, move or remove the new file, until git status --short -- data/raw prints nothing', 'Commit README.md and the new file only', 'Run the script: if it prints a mean, the table is fine']"
+  :correct="1"
   explanation="A raw table changes only when its source changes. git restore data/raw brings it back; git clean -n lists the new file."
 />
 
@@ -2018,8 +2018,8 @@ hideInToc: true
 
 <MCQ
   question="A key was committed and pushed, then deleted in the next commit. Is it gone?"
-  :options="['No: every clone holds the commit that added it; revoke the key', 'Yes: the file is deleted', 'Yes, after git push', 'Only if the repository is private']"
-  :correct="0"
+  :options="['Yes: the file is deleted', 'Yes, after git push', 'No: every clone holds the commit that added it; revoke the key', 'Only if the repository is private']"
+  :correct="2"
   explanation="git show of the old commit prints the key. Revoke it at its provider."
 />
 

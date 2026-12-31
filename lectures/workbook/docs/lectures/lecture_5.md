@@ -32,7 +32,7 @@ agent's diff.
    that changed from 32 to 64 bits.
 2. **Keeping a history** (slides 6–26): the practice repository and its
    three files; what its script prints; versions kept as copies; a diff (demo); a file as a
-   sequence of changes; a diff of ROOT; the four places of a change; `git init`,
+   sequence of versions; a diff of ROOT; the four places of a change; `git init`,
    `git status`; `add` and `commit` (live); what a commit keeps, and its
    id recomputed for another June, name or message (demo); `git diff`;
    where the README is after each command (demo); the branch `main`, which
@@ -107,7 +107,7 @@ Line 55 of `core/base/inc/TTimeStamp.h` was `Int_t  fSec;      // seconds`
 and became `Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038
 overflow)`. `fSec` counts seconds since 1 January 1970, 00:00 UTC; a
 32-bit signed count ends at 2³¹ − 1 = 2 147 483 647 s, which is
-19 January 2038, 03:14:07 UTC (For the Curious, slide 58). Line 2 of the
+19 January 2038, 03:14:07 UTC (For the Curious, slide 59). Line 2 of the
 file reads `// Author: R. Hatcher   30/9/2001`: the class's author widened
 its counter 25 years later. The commit is dated 15 December, the day it
 entered `master`; it was written from 11 to 14 December (slides 44–49).
@@ -389,8 +389,8 @@ succeeds. Every commit before it has one parent (the first none);
 have the parent `2bf681e`. The line of commits parted there and meets
 again in the merge; `main` stands on the merge, and nothing either of them
 committed is lost. `git log --oneline --graph` draws the same with
-characters. Without the setting
-`pull.rebase false` (made in the seminar), Git 2.56 stops at the pull with
+characters. Her pull is typed `git pull --no-rebase --no-edit`: without
+`--no-rebase` (or the setting `pull.rebase false`), Git stops at the pull with
 "Need to specify how to reconcile divergent branches". `git merge --abort`
 puts everything back as before the pull.
 
