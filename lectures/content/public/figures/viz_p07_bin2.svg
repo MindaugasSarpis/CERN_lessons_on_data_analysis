@@ -3339,7 +3339,7 @@ L 683.832537 281.731626
 L 683.832537 286.703408 
 L 692.796029 286.703408 
 L 692.796029 287.65952 
-" clip-path="url(#p7b0c0eab5c)" style="fill: #8ff2b0; opacity: 0.16"/>
+" clip-path="url(#p7b0c0eab5c)" style="fill: #8a8cfe; opacity: 0.16"/>
    </g>
    <g id="patch_11">
     <path d="M 401.48256 287.65952 
@@ -3428,11 +3428,11 @@ L 683.832537 281.731626
 L 683.832537 286.703408 
 L 692.796029 286.703408 
 L 692.796029 287.65952 
-" clip-path="url(#p7b0c0eab5c)" style="fill: none; stroke: #8ff2b0; stroke-width: 1.1; stroke-linejoin: miter"/>
+" clip-path="url(#p7b0c0eab5c)" style="fill: none; stroke: #8a8cfe; stroke-width: 1.1; stroke-linejoin: miter"/>
    </g>
    <g id="text_36">
     <!-- 3873 -->
-    <g style="fill: #8ff2b0" transform="translate(523.93493 33.329546) scale(0.12 -0.12)">
+    <g style="fill: #8a8cfe" transform="translate(523.93493 33.329546) scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Regular-1b" d="M 2848 992 
 Q 2848 499 2505 204 

@@ -1543,7 +1543,7 @@ L 594.417659 43.555864
    <g id="line2d_82">
     <path d="M 570.021781 72.121185 
 L 594.417659 72.121185 
-" clip-path="url(#pbd1cb020ae)" style="fill: none; stroke: #8ff2b0; stroke-width: 2"/>
+" clip-path="url(#pbd1cb020ae)" style="fill: none; stroke: #8a8cfe; stroke-width: 2"/>
    </g>
    <g id="patch_4">
     <path d="M 47.95 287.65952 
@@ -1799,7 +1799,7 @@ z
    </g>
    <g id="text_16">
     <!-- bins of 2 °C -->
-    <g style="fill: #8ff2b0" transform="translate(602.224339 75.121185) scale(0.12 -0.12)">
+    <g style="fill: #8a8cfe" transform="translate(602.224339 75.121185) scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Regular-45"/>
      <use xlink:href="#STIXGeneral-Regular-4c" transform="translate(50 0)"/>
      <use xlink:href="#STIXGeneral-Regular-51" transform="translate(77.796875 0)"/>
@@ -1881,7 +1881,7 @@ L 662.726116 281.968839
 L 662.726116 286.741668 
 L 682.242818 286.741668 
 L 682.242818 287.65952 
-" clip-path="url(#pbd1cb020ae)" style="fill: none; stroke: #8ff2b0; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pbd1cb020ae)" style="fill: none; stroke: #8a8cfe; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
   </g>
  </g>

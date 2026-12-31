@@ -68,8 +68,9 @@ FLAGGED = _load("p07_flagged.json")
 
 FG, FG2, DIM = style.FG, style.FG2, style.DIM
 PICK = style.C1          # what the slide points at; the expected count
-MARK = style.C2          # a mark on one value
-TWO = style.C3           # the bins of 2 °C
+MARK = style.MARK        # the one value a figure reads out: mint, --mark (style guide)
+PAIRS = style.C2         # two or more readings marked side by side (extremes, a peak and a dip, the spread of each bin): not --mark, which is one item
+TWO = style.C4           # the bins of 2 °C (not C3: mint is --mark, the one item read out)
 PART = style.C4          # the names of the parts of a figure
 Y1956, Y2008 = style.C5, style.C6
 
@@ -201,8 +202,8 @@ def _series():
             value, date = num(key)
             k = (dt.date.fromisoformat(date) - start).days
             assert v[k] == value == (np.nanmin(v) if key == "lowest" else np.nanmax(v))
-            ax.plot(year[k], value, "o", ms=6.5, mfc="none", mec=MARK, mew=1.4, zorder=4)
-            ex.halo(ax.text(year[k] + 1.2, value + dy, f"{n(value, 1)} °C", color=MARK,
+            ax.plot(year[k], value, "o", ms=6.5, mfc="none", mec=PAIRS, mew=1.4, zorder=4)
+            ex.halo(ax.text(year[k] + 1.2, value + dy, f"{n(value, 1)} °C", color=PAIRS,
                             fontsize=ex.TEXT_PT, ha="left", va=va, zorder=5))
         without = num("tmax_years_without")[-2:]
         assert without == [1916, 1917] and not has[(year >= 1916) & (year < 1918)].any()
@@ -374,12 +375,12 @@ def _spread(with_root=True):
         ax.plot(x[mid], y[mid], "o", ms=3.0, color=FG, mew=0, alpha=0.85, zorder=3)
         ax.plot(x[~mid], y[~mid], "o", ms=3.0, color=DIM, mew=0, alpha=0.85, zorder=3)
         ax.plot([e, e], [row - 0.42, row + 0.12], color=PICK, lw=2.0, zorder=4)
-        ax.plot([lo, lo, hi, hi], [row + 0.13, row + 0.22, row + 0.22, row + 0.13], color=MARK, lw=1.6,
+        ax.plot([lo, lo, hi, hi], [row + 0.13, row + 0.22, row + 0.22, row + 0.13], color=PAIRS, lw=1.6,
                 solid_joinstyle="miter", zorder=4)
         ax.text(at(0.082), row, f"{left}–{left + 1} °C", transform=trans, color=FG, fontsize=12.5,
                 ha="right", va="center", clip_on=False)
         for (xc, _), text, colour in zip(cols, (n(e, 1), f"{lo} to {hi}", n(stored["half_width"], 1),
-                                                n(math.sqrt(e), 1)), (PICK, MARK, MARK, PICK)):
+                                                n(math.sqrt(e), 1)), (PICK, PAIRS, PAIRS, PICK)):
             ax.text(at(xc), row, text, transform=trans, color=colour, fontsize=13.5, ha="center", va="center",
                     clip_on=False)
     grow = num("spread4_growth")
@@ -458,11 +459,11 @@ def _widths():
             a, count, root = s[key]
             k = int(np.flatnonzero(left == round(a * 10))[0])
             assert c[k] == count and abs(math.sqrt(count) - root) < 1e-9
-            ax.errorbar(mid[k:k + 1], c[k:k + 1], yerr=[root], color=MARK, fmt="o", ms=4.6, capsize=2.6,
+            ax.errorbar(mid[k:k + 1], c[k:k + 1], yerr=[root], color=PAIRS, fmt="o", ms=4.6, capsize=2.6,
                         elinewidth=1.4, zorder=6)
             if thin and key == "dip":              # its number stands above the crowd, joined by a thin line
-                ax.plot([mid[k], mid[k]], [count + root, ty - 0.3], color=MARK, lw=0.7, ls=(0, (2, 2)), zorder=6)
-            ax.text(tx, ty, f"{count} ± {n(root, 1)}", color=MARK, fontsize=ex.TEXT_PT, ha="center", va="bottom",
+                ax.plot([mid[k], mid[k]], [count + root, ty - 0.3], color=PAIRS, lw=0.7, ls=(0, (2, 2)), zorder=6)
+            ax.text(tx, ty, f"{count} ± {n(root, 1)}", color=PAIRS, fontsize=ex.TEXT_PT, ha="center", va="bottom",
                     zorder=7)
         _t_axis(ax)
         ax.set(ylabel=f"days per {w / 10:g} °C", ylim=(0, ymax))
