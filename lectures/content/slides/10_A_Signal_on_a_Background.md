@@ -47,7 +47,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_opening.svg">
 
-<div class="note-text mt-sm">100 candidates: 57 in the window, 40.8 expected · all 91 583: 55 112, 33 377 expected.</div>
+<div class="note-text mt-sm">The first 100 hold 57 in the window, 40.8 expected. All 91 583 hold 55 112, with 33 377 expected.</div>
 
 <!--
 **Ask:** when is a bump a signal? Leave it open.
@@ -115,7 +115,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_range.svg">
 
-<div class="note-text mt-sm">91 244 rows in 1815–1915 MeV/c² · 339 outside · two rows at 1766.2 and 2453.7.</div>
+<div class="note-text mt-sm">91 244 rows lie in 1815–1915 MeV/c² and 339 outside. Two lie far out, at 1766.2 and 2453.7.</div>
 
 <!--
 **Say:** whoever made the file kept pairs between about 1815 and 1915; what lies outside is not in the file, so nothing can be said about it. Two rows set the file's minimum and maximum.
@@ -132,7 +132,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_sqrtn.svg">
 
-<div class="note-text mt-sm">Bin 1860–1862 MeV/c² · the mean of 61 blocks: 56.1, and √56.1 = 7.5.</div>
+<div class="note-text mt-sm">Bin 1860–1862 MeV/c². The 61 blocks average 56.1, and √56.1 = 7.5.</div>
 
 <!--
 **Say:** a count repeats only within about its root. The file holds the same measurement 61 times, so the claim can be counted: the mean is 56.1, and 40 of the 61 counts, two in three, lie within one root of it. With one block alone, 64 ± 8 is what is known.
@@ -156,7 +156,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">σ<sub>i</sub>: the uncertainty of point <em>i</em>; for a count, √n<sub>i</sub>.</div>
+<div class="note-text mt-sm">σ<sub>i</sub> is the uncertainty of point <em>i</em>. For a count it is √n<sub>i</sub>.</div>
 
 <!--
 **Say:** a tall bin has a longer bar and a smaller relative one. From here on every point carries a bar of its own length.
@@ -172,7 +172,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_regions.svg">
 
-<div class="note-text mt-sm">Window: where a D⁰ can be · sidebands: background only · the gaps: not counted.</div>
+<div class="note-text mt-sm">The window is where a D⁰ can be. The sidebands hold background only; the gaps are not counted.</div>
 
 <!--
 **Say:** the idea of the whole first part: count where the signal can be, and estimate from both sides what would be there without it. The window is 1841–1889 MeV/c², 48 wide; the sidebands 1816–1836 and 1894–1914, 20 each. The gaps hold the peak's tails, so they belong to neither.
@@ -215,7 +215,7 @@ hideInToc: true
   = 40.8
 " />
 
-<div class="note-text mt-md">N<sub>bkg</sub>: the background expected in the window · sidebands 40 MeV/c² wide together, window 48.</div>
+<div class="note-text mt-md">N<sub>bkg</sub> is the background expected in the window. The sidebands are 40 MeV/c² wide together, the window 48.</div>
 
 <!--
 **Say:** 34 background rows in 40 MeV/c² is 0.85 per MeV/c²; the window is 48 wide. Nobody counted 40.8 rows: it is an expectation, and it rests on 34 rows.
@@ -234,7 +234,7 @@ hideInToc: true
   = 16.2
 " />
 
-<div class="note-text mt-md">N<sub>sig</sub>: the yield, the number of signal candidates. <em>n</em>: the count in the window.</div>
+<div class="note-text mt-md">N<sub>sig</sub> is the yield, the number of signal candidates. <em>n</em> is the count in the window.</div>
 
 <!--
 **Say:** 16 of the first 100 rows are D⁰ decays, by this count; which 16 nobody can say.
@@ -311,7 +311,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">(count − μ) ÷ σ: the distance from the centre in widths.</div>
+<div class="note-text mt-md">(count − μ) ÷ σ is the distance from the centre in widths.</div>
 
 <!--
 **Say:** here the value on the axis is a count, and (count − μ) ÷ σ is its distance from the centre in widths. The heights at one, two and three widths from the centre are 0.61, 0.14 and 0.011 of the top. A window holding only background would do the same about 40.8, with a width of 6.4.
@@ -332,7 +332,7 @@ hideInToc: true
   N_{\text{bkg}} = 40.8 \pm 7.0
 " />
 
-<div class="note-text mt-md">34: the rows in the two sidebands · a factor scales the ± too: 1.2 × 5.8 = 7.0.</div>
+<div class="note-text mt-md">34 rows were counted in the two sidebands. The factor 1.2 scales the ± too: 1.2 × 5.8 = 7.0.</div>
 
 <!--
 **Say:** the 40.8 rests on a count of 34, and a count repeats only within about its root. Another 34 rows could as well have been 28 or 40; times 1.2 that is 34 or 48 expected in the window, 7 to either side.
@@ -374,7 +374,7 @@ hideInToc: true
   = \frac{16.2}{9.5} = 1.7
 " />
 
-<div class="note-text mt-md">σ<sub>bkg</sub> = 7.0: the ± of N<sub>bkg</sub>.</div>
+<div class="note-text mt-md">σ<sub>bkg</sub> = 7.0 is the ± of N<sub>bkg</sub>.</div>
 
 <!--
 **Say:** the excess of 16.2 is 1.7 of those 9.5. Spoken: 1.7 sigma. In general z = (value − reference) ÷ uncertainty; for a yield it is called its significance.
@@ -409,7 +409,7 @@ clicks: 3
 
 # A Window with No D⁰, Read Every 10 **Rows**
 
-<div class="note-text">Window 1899–1909 MeV/c² · <em>z</em> = (window − sidebands) ÷ √(window + sidebands)</div>
+<div class="note-text">The window is 1899–1909 MeV/c². Here <em>z</em> = (window − sidebands) ÷ √(window + sidebands).</div>
 
 <EmptyStretches src="p11_moment" class="fig-fill mt-sm" />
 
@@ -430,7 +430,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_empty_window.svg">
 
-<div class="note-text mt-sm">Above 3: 4 of 305 windows, where a Gaussian of width 1 gives 0.4.</div>
+<div class="note-text mt-sm">4 of 305 windows stand above 3, where a Gaussian of width 1 gives 0.4.</div>
 
 <!--
 **Say:** the same 305 stretches, read once, at row 300, with the deck's z. Window 1899–1909 MeV/c², its sidebands 1894–1899 and 1909–1914. A z that is a distance in uncertainties must scatter by 1. Divided by √N<sub>bkg</sub> alone it scatters by 1.41, and 10 empty windows stand above 3. With the ± of N<sub>bkg</sub> in the squares it scatters by 1.00, and 4 do.
@@ -447,7 +447,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_tail.svg">
 
-<div class="note-text mt-sm">Tail area: with background alone, the share of differences at z or beyond; the p-value, <em>p</em>.</div>
+<div class="note-text mt-sm">The tail area, or p-value <em>p</em>, is the share of differences at z or beyond with background alone.</div>
 
 <!--
 **Say:** the question behind every significance: if only background were there, how often would seen minus expected be this large or larger? With background alone the difference *n* − N<sub>bkg</sub> scatters about 0 by 9.5, the scatter of the significance slide. The Gaussian of centre 0 and width 9.5, shaded from 57 − 40.8 = 16.2 upward: 0.044, 1 in 23.
@@ -466,7 +466,7 @@ hideInToc: true
   p = \frac{1 − 0.9973}{2} = 0.0013 \quad \text{for} \; z = 3
 " />
 
-<div class="note-text mt-md">Within one, two, three widths of the centre: 68.3%, 95.4%, 99.73% of a Gaussian.</div>
+<div class="note-text mt-md">68.3%, 95.4% and 99.73% of a Gaussian lie within one, two and three widths of its centre.</div>
 
 <!--
 **Say:** the rest is split between two tails, and an excess asks about the upper one only.
@@ -480,7 +480,7 @@ class: demo
 
 # Tail Areas for z from 1 to **5**
 
-<div class="note-text">Logarithmic axis: each mark ten times the one below.</div>
+<div class="note-text">On the logarithmic axis each mark is ten times the one below.</div>
 
 <GaussianAreas src="p11_tail" mode="tail" :mu="0" :sigma="9.5" :mark="16.2" class="fig-fill mt-sm" />
 
@@ -506,7 +506,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">This file: z = 1.7 at 100 rows, 3.7 at 200, 80 with all.</div>
+<div class="note-text mt-md">In this file z is 1.7 at 100 rows, 3.7 at 200 and 80 with all rows.</div>
 
 <!--
 **Say:** ≥ reads "at least", ≤ "at most". 3 and 5 are conventions of particle physics. Why 5 and not 3: many places are looked at, and not every effect is in the ±; both come in the second part.
@@ -571,7 +571,7 @@ hideInToc: true
   = 1417.1 \quad \text{candidates}
 " />
 
-<div class="note-text mt-md"><em>a</em>: the slope; <em>b</em>: the level at 1865 MeV/c². Worked for the bin at 1863 MeV/c².</div>
+<div class="note-text mt-md"><em>a</em> is the slope and <em>b</em> the level at 1865 MeV/c². The example is the bin at 1863 MeV/c².</div>
 
 <!--
 **Say:** the slope is in candidates per bin per MeV/c²: the background falls by 1.5 from one MeV/c² to the next. The line is measured from 1865 so that b is the level under the peak.
@@ -591,7 +591,7 @@ hideInToc: true
   0.982 \times 2191 = 2150.7 \quad \text{candidates}
 " />
 
-<div class="note-text mt-md">μ: the Gaussian's centre; σ: its width, here not an uncertainty.</div>
+<div class="note-text mt-md">μ is the Gaussian's centre. σ is its width, here not an uncertainty.</div>
 
 <!--
 **Say:** (m − μ) ÷ σ is the distance from the centre in widths. The bin at 1863 sits a fifth of a width below the centre, so the peak there is at 98% of its top; one, two, three widths out it is at 0.61, 0.14, 0.011. The model's third number is the yield, not the top: the top, 2191 candidates per bin, is the height at which the peak's 45 bars add up to N<sub>sig</sub> = 20 993.
@@ -639,7 +639,7 @@ hideInToc: true
   = 53.4 \quad \text{over 45 bins}
 " />
 
-<div class="note-text mt-md">Five numbers: N<sub>sig</sub>, μ, σ, <em>a</em>, <em>b</em> · a trial with μ = 1855, σ = 12: χ² = 11 589.</div>
+<div class="note-text mt-md">The five numbers are N<sub>sig</sub>, μ, σ, <em>a</em> and <em>b</em>. A trial with μ = 1855 and σ = 12 gives χ² = 11 589.</div>
 
 <!--
 **Say:** χ² is the squared pulls added over all bins. The fit looks for the five numbers with the smallest χ². No formula gives them: the model is not a straight line in μ and σ. So the minimum is found by walking downhill, after one pull by hand. (The trial keeps the other three numbers at their fitted values.)
@@ -690,7 +690,7 @@ hideInToc: true
   \chi^2 : \; 11\,589 \to 8219
 " />
 
-<div class="note-text mt-md">η = 0.001, the step size · after 100 steps: χ² = 53.4.</div>
+<div class="note-text mt-md">The step size is η = 0.001. After 100 steps χ² is 53.4.</div>
 
 </div>
 
@@ -736,7 +736,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">±: the shift at which χ² rises by 1, the other four numbers refitted.</div>
+<div class="note-text mt-md">± is the shift at which χ² rises by 1, with the other four numbers refitted.</div>
 
 <!--
 **Say:** the ± of a fitted number is read off the valley: the distance at which χ² has risen by 1, with the other numbers free to follow: μ + 0.096 takes χ² from 53.4 to 54.4. The line: b = 1414.1 ± 7.7, a = −1.51 ± 0.22. The count gave 21 740: the two yields are compared in the second part.
@@ -756,7 +756,7 @@ hideInToc: true
   = 3.5 \quad \text{below}
 " />
 
-<div class="note-text mt-md">World average 1864.84 ± 0.04 MeV/c² (Particle Data Group, 2026) · a momentum scale 0.023% low moves the peak by 0.37.</div>
+<div class="note-text mt-md">The world average is 1864.84 ± 0.04 MeV/c² (Particle Data Group, 2026). A momentum scale 0.023% low moves the peak by 0.37.</div>
 
 <!--
 **Say:** the ± 0.096 is statistical only. | | is the size of a number, its sign dropped; σ₁ and σ₂ are two independent uncertainties, added in squares. The mass comes from measured momenta. If the detector reads every momentum 0.023% too low, two parts in ten thousand, the peak moves by the whole difference. Setting a scale against a known value is calibration; this file comes with no word on one, so the result reads value ± statistical, the systematic part unknown.
@@ -802,7 +802,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The mass in all four: z = 3.4 to 3.6 below 1864.84 ± 0.04.</div>
+<div class="note-text mt-md">In all four fits the mass lies z = 3.4 to 3.6 below 1864.84 ± 0.04.</div>
 
 <!--
 **Say:** each check is one number that was on a slide today. χ² is near the degrees of freedom in three; run 3's 136.6 for 94 has a chance of 0.3%. The four agree on the mass, all about 3.5 standard errors below the world average: run 1 calls that agreement, runs 2 and 3 a possible calibration they did not check. The yield is where they part: it depends on the shape given to the peak's foot, which the cross-check of the second part measures. The same prompt written as a specification (range, bins, model, what to report) is on the lecture page; the seminar runs both.
@@ -865,7 +865,7 @@ hideInToc: true
   \text{at least one above:} \quad 1 − 0.941 = 0.059
 " />
 
-<div class="note-text mt-md">Look-elsewhere effect · local: one bin; global: any of the 45.</div>
+<div class="note-text mt-md">This is the look-elsewhere effect. Local means one bin, global any of the 45.</div>
 
 <!--
 **Say:** the tail area beyond z = 3 is 0.00135, the Gaussian's share more than three widths above its centre. Independent chances multiply. A local 3 in 45 bins is a 1-in-17 event, not 1 in 741. Above 2: 1 − 0.97725⁴⁵ = 0.64. Twenty looks at a 5% chance give the same 0.64. The D⁰ window was one look: its mass was known before the file was opened.
@@ -889,7 +889,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Pairs of photons with a mass near 750 GeV · arXiv:1606.03833 · arXiv:1606.04093.</div>
+<div class="note-text mt-md">Pairs of photons with a mass near 750 GeV (arXiv:1606.03833, arXiv:1606.04093).</div>
 
 <!--
 **Say:** both experiments saw more photon pairs than expected near the same mass (ATLAS in its 2015 collisions, CMS in 2012 and 2015), and both gave the global number with the local one. With the 2016 data the excess disappeared.
@@ -957,7 +957,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Blinding: the signal window stays covered until all four are written down and reviewed.</div>
+<div class="note-text mt-md">Blinding keeps the signal window covered until all four are written down and reviewed.</div>
 
 <!--
 **Say:** the fit uses bins of 2 MeV/c². The choice of cuts on the last slide, and of when to stop adding rows, is taken away by writing it down first. LHC analyses that search for something new do this as a rule. Today's file was not blinded: its peak was on the fourth slide.
@@ -974,7 +974,7 @@ class: fill
 
 <img class="fig fig-fill" src="/figures/viz_p11_review_chain.svg">
 
-<div class="note-text">Analysis note: every selection, fit, check and number of a result, with its code.</div>
+<div class="note-text">An analysis note holds every selection, fit, check and number of a result, with its code.</div>
 
 <!--
 **Say:** read from the top. The reviewers are a few members who did not do the analysis. Once the method is accepted the window is opened; then every member may comment, and the journal's referees come last. From the first note to the paper: many months, often more than a year.
@@ -1017,7 +1017,7 @@ The envelope opened.
 
 </div>
 
-<div class="note-text mt-md">Cross-check: one choice changed, here the rows.</div>
+<div class="note-text mt-md">A cross-check changes one choice, here the rows.</div>
 
 <!--
 **Do:** hand the envelope, with its two cards, to a student before step 1. Suggested pass marks: the two yields within two standard errors of their difference; the two masses likewise; at least 40 of 45 pulls within ± 2 in each half. Write the room's choices as they say them; the envelope stays closed until all three are on the board. The same three are then written for halves split at the middle value of `PT`, the pair's momentum across the beam, 3048.9 MeV/c.
@@ -1037,7 +1037,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_halves_2.svg">
 
-<div class="note-text mt-sm">Yields 63 apart, ± 275: 0.2 standard errors · masses 0.08 apart, ± 0.19: 0.4.</div>
+<div class="note-text mt-sm">The yields are 63 ± 275 apart, 0.2 standard errors. The masses are 0.08 ± 0.19 apart, 0.4.</div>
 
 <!--
 **Do:** the student opens the envelope and reads the first card; the slide shows both fits. First half N<sub>sig</sub> = 10 532 ± 194, μ = 1864.51 ± 0.14, 45 of 45 pulls within ± 2; second half 10 469 ± 195, 1864.43 ± 0.14, 43 of 45. Each mark is read against the board; with the suggested marks all three pass.
@@ -1076,7 +1076,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_pt_quarters.svg">
 
-<div class="note-text mt-sm">The top quarter: 1864.21 ± 0.11, 0.63 below the world average.</div>
+<div class="note-text mt-sm">The top quarter's mass, 1864.21 ± 0.11, lies 0.63 below the world average.</div>
 
 <!--
 **Say:** the fit of all rows already lies 3.5 standard errors below the world average; in quarters of `PT` the three lower ones agree with it, and the top one, which holds half of the D⁰, lies 0.63 below: 5.3 standard errors. So the world average is not in doubt; the offset belongs to this file, and most of it to the fastest pairs. The likely cause is the calibration of the momenta. Nothing in the file shows it, so it is written as open.
@@ -1094,7 +1094,7 @@ clicks: 1
 
 <PeakFit src="p11_peak" variants class="fig-fill mt-sm" />
 
-<div v-click="1" class="note-text">The yields span 1685, six times ± 276 · the mass moves by 0.05, half its ±.</div>
+<div v-click="1" class="note-text">The yields span 1685, six times their ± of 276. The mass moves by 0.05, half its ±.</div>
 
 <!--
 **Ask:** before any press: which will move more against its own ±, the mass or the yield?
@@ -1113,7 +1113,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_corrected.svg">
 
-<div class="note-text mt-sm">R<sub>K</sub>: hadrons taken for electrons · OPERA: a fibre connector of the master clock.</div>
+<div class="note-text mt-sm">R<sub>K</sub> was moved by hadrons taken for electrons. OPERA's early arrival came from a fibre connector of the master clock.</div>
 
 <!--
 **Say:** R<sub>K</sub> is the rate of one B-meson decay with two muons divided by the same with two electrons; the Standard Model gives 1.00 ± 0.01. LHCb, my own collaboration, published 0.846 in 2021, 3.1 standard deviations below 1. In 2022 the same data, 9 fb⁻¹, were analysed again with stricter electron identification and with the remaining hadrons that look like electrons put into the fit: 0.949, about one standard deviation from 1. The two shifts, 0.064 and 0.038, add to 0.102 of the whole change of 0.103. The ± of 2021 did not contain them: a background that was not in the model is not in the ±.
@@ -1129,7 +1129,7 @@ class: demo
 
 # Closure Test: a Generated Peak of Known **Yield**
 
-<div class="note-text">20 000 planted in each of 200 samples · found within one ±: 139 (one width), 31 (two widths).</div>
+<div class="note-text">20 000 were planted in each of 200 samples. Within one ± of it: 139 fits with one width, 31 with two.</div>
 
 <ClosureTest src="p11_closure" :planted="20000" peak="one" class="fig-fill mt-sm" />
 
@@ -1235,7 +1235,6 @@ hideInToc: true
 
 <!--
 **Say:** 57 against 40.8 ± 7.0; 55 112 against 33 377 ± 200, in the one window whose mass was known before the file was opened. The closure test: 20 000 planted, 20 001 found on average, 19 442 with two widths. The second analysis: 21 735 ± 308 against 20 993 ± 276.
-**Say:** the opening's two numbers, with what the lecture added: a tail area, the looks counted (here one), a procedure and its pass marks fixed first, a known answer returned or missed by a measured amount, a second method.
 **Say:** a test with a known answer and a second analysis are what a project needs built in, and one command can rebuild a result and run its tests.
 **Say:** by kind: the closure test with one width verifies the fit, a known answer returned; with two widths it measures what the model leaves out, which is validation, as are the cross-checks, the second method and the world average. The rows, the model and the pass marks are fixed before either kind is run.
 (~2.5 min)
@@ -1251,8 +1250,8 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Background | count a yield with sidebands; give its significance and tail area; read a fit by its pulls |
-| Checks | count the looks; fix the procedure first; run a cross-check, a closure test, a second analysis |
+| Background | Count a yield with sidebands, give its significance and tail area, and read a fit by its pulls. |
+| Checks | Count the looks, fix the procedure first, and run a cross-check, a closure test and a second analysis. |
 
 </div>
 
@@ -1429,7 +1428,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_groups20.svg">
 
-<div class="note-text mt-sm">20 groups that share no rows: masses 1863.42 to 1865.33 MeV/c², each ± 0.39 to 0.47 · one group 2.6 of its ± below the fit of all rows, two beyond 1.96.</div>
+<div class="note-text mt-sm">20 groups that share no rows give masses from 1863.42 to 1865.33 MeV/c², each ± 0.39 to 0.47. One lies 2.6 of its ± below the fit of all rows, two beyond 1.96.</div>
 
 ---
 hideInToc: true
