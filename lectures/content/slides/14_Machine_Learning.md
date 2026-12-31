@@ -36,9 +36,9 @@ hideInToc: true
 <!--
 **Say:** a selection kept some rows and lost others; today the rule that selects is found by the downhill step.
 **Say:** the collisions are simulated, so the label of every row is known. `-999.0` means "cannot be computed for this collision", not a failed reading.
+**Say:** 250 000 rows build the rules: the training rows. 100 000 other rows are never used in a step and measure the result: the test rows.
 **If asked:** `DER_mass_MMC` has a mean of −48.8 GeV with the marks and 121.9 GeV without.
 (~3 min)
-**Say:** 250 000 rows build the rules: the training rows. 100 000 other rows are never used in a step and measure the result: the test rows.
 -->
 
 ---
@@ -123,7 +123,7 @@ hideInToc: true
 <div class="note-text mt-md">A baseline rule ignores the features. Rules are built on the 250 000 training rows.</div>
 
 <!--
-**Say:** the baseline is the accuracy of a rule that ignores the features. Here a baseline is the score of such a rule, not a reference period.
+**Say:** the baseline is the accuracy of a rule that ignores the features. Here baseline means that accuracy, not a reference period.
 **Say:** on the 100 000 other rows the same rule gives 0.660, the first bar of the opening.
 **Ask:** a model is right on 70% of the rows. Good? (4 points above always background, 65.7%: not much.)
 **If asked:** always signal: 85 667 ÷ 250 000 = 0.343.
