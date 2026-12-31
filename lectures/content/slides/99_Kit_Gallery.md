@@ -336,6 +336,21 @@ class: demo
 
 ---
 hideInToc: true
+class: demo
+---
+# The Descent on the Surface of S and on the **Data**
+
+<div class="note-text">Each point of the path is one line. The arrow: where the next step goes. A contour: the (a, b) of one S.</div>
+
+<DescentValley src="p10_yearly_means" :eta="0.003" :steps="0" :start="0" unit="per-year" arrow line :contours="[4.3, 4.6, 5.11, 6, 8, 12]" class="fig-fill mt-sm" />
+
+<!--
+**Do:** steps 0: the arrow at (0, 8) lies along a, the partial derivatives are −20.30 and −0.65; "above": the contour map, the start on the contour 5.11. 1, 2, 3: a goes 0.0609, 0.0171, 0.0521, the line tilts up, back, up. Play: the path creeps to (0.105, 7.56), the line settles on the dashed one.
+(~0 min)
+-->
+
+---
+hideInToc: true
 ---
 # The Data: Daily Mean Temperatures of Vilnius Since **1881**
 
