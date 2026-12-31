@@ -34,19 +34,20 @@ the presentations.
    downloads and their checksums; a byte sum by hand (demo); the rows each
    table drops; the baseline of a reference period; both series moved to
    1961–1990 (demo); the trend and its line; `rebuild.sh`; results deleted
-   and rebuilt (live); the seed of a step that draws at random; out-of-date
+   and rebuilt (live); the seed of a step that draws at random (demo); out-of-date
    steps (demo); the chain as rules.
 3. **Tests** (slides 23–35): the mean of four years by hand; `assert`; a
-   test that fails on a correct function; the size of a difference; a
-   tolerance; a test seen to fail; a test with a known answer; four tests
+   test that fails on a correct function; the size of a difference and a
+   tolerance chosen by the room (demo); the comparison as code; which test
+   stops a wrong mean; a test with a known answer; four tests
    on a trend function with a planted mistake (demo); the seven tests of
    the chain; the machine check.
 4. **Environments** (slides 36–45): Python 3.12 changed the last digit of
    a mean; two packages asked for, 80 to 86 installed; the version one line
    installs, by date (demo); an environment made from the file alone; a
-   fresh clone (live); what goes into Git; another folder, laptop and year;
+   fresh clone (live); what goes into Git; three rebuilds and what each showed;
    a preserved ATLAS search run again.
-5. **Data for Others** (slides 46–53): FAIR on the two files; what counts as
+5. **Sharing Data with Others** (slides 46–53): FAIR on the two files; what counts as
    personal data (with the room); reproducible, replicable, robust,
    generalisable; the yearly difference of the two teams, with a line from
    four start years (demo); the ± of the difference of the two trends; the
@@ -171,8 +172,9 @@ unless it names its seed. The example is a second way to the ± of GISTEMP's
 trend: draw 56 of the 56 years at random, each put back, so that a year may
 come twice; fit the line to the drawn years; do it 1000 times. The scatter
 of the 1000 slopes is the ±. Two runs without a seed drew other years (1982,
-1988, 2019, … and 2005, 1999, 2014, …), gave ± 0.0103 and ± 0.0097 and wrote
-files with different checksums. With the seed 2027 both runs drew 1976,
+1972, 1974, … and 2004, 2017, 1970, …), gave ± 0.0101 and ± 0.0099 and wrote
+files with different checksums; six such runs, recorded on 31 December 2026,
+gave 0.0090 to 0.0101. With the seed 2027 both runs drew 1976,
 1995, 1970, …, gave ± 0.0094 and the same checksum (`ba818f81bce68d1b…`). A
 computer's random numbers come from a rule, each from the one before, and
 the seed is where the rule starts (slide 60 runs such a rule by hand: 7 → 6
@@ -206,9 +208,13 @@ On Python 3.12 and later, `assert mean(four) == 1.0475` fails with
 and their sum is rounded once more. The function is right; `==` asks for
 more digits than a floating-point number can promise. The comparison that
 works asks for the size of the difference, |result − expected|, to be at
-most a tolerance (slides 27, 28): 10⁻⁹, far above the rounding (2.2 ×
-10⁻¹⁶) and far below the last digit written (0.0001 °C). A mean that
-divides by N − 1 (1.3967) fails it by 0.35.
+most a tolerance (slides 27, 28). On slide 27 the room drags the
+tolerance along a logarithmic axis: at 0 (`==`) and up to 2.2 × 10⁻¹⁶
+both codes fail; from there to 0.35 the right mean passes and a mean that
+divides by N − 1 (1.3967, 0.35 off) is stopped; from 0.35 on both pass.
+The code uses 10⁻⁹, far above the rounding and far below the last digit
+written (0.0001 °C): a tolerance above that digit lets through a miss that
+the written number would show.
 
 A test that has never failed may be checking nothing (`assert True`;
 `assert mean(v) == mean(v)`): break the code once, see the test stop it,
@@ -484,7 +490,7 @@ workflow and notes of the LHC collaborations; REANA runs CWL, Serial,
 Snakemake and Yadage workflows; Zenodo, launched by CERN in 2013, gives
 each version of a deposit its own identifier.
 
-### Data for Others (slides 46–53)
+### Sharing Data with Others (slides 46–53)
 
 FAIR (slide 47: findable, accessible, interoperable, reusable; Wilkinson et
 al. 2016, Scientific Data, doi:10.1038/sdata.2016.18): four questions a

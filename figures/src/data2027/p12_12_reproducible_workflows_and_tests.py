@@ -18,11 +18,13 @@ only. Writes, in lectures/content/data2027/:
                          values, the table of the three planted mistakes
     p12_releases.json    VersionOnDate: conda-forge release dates
     p12_chain.json       StaleChain: the chain of the lecture as props
+    p12_seeds.json       SeededDraws: 1000 draws of the years, with and without a seed
+    p12_tolerance.json   ToleranceWindow: the misses of two means against 1.0475
     p12_stations.json    the seminar: seven GHCN-Daily stations, fits and table
 
 Running it twice gives the same bytes: no clock, and every random draw has a
-seed. The two runs without a seed on the seed slide cannot be repeated; they
-are recorded in SEED_RUNS as they were printed.
+seed. The runs without a seed on the seed slide cannot be repeated; they are
+recorded in figures/data/p12/unseeded_runs.json (record_unseeded.py).
 
 The data:
   GISTEMP v4 GLB.Ts+dSST.csv (NASA GISS). data.giss.nasa.gov refused every
@@ -424,6 +426,21 @@ def lecture(table, jd, months, had, annual, mlo, mhi):
     put("four_mean_nminus1", s314 / 3, "°C", "sum / (N - 1)")
     put("four_mean_nminus1_error", abs(s314 / 3 - 1.0475), "°C", "abs(sum / 3 - 1.0475)")
     put("tolerance_over_rounding", 1e-9 / abs(s314 / 4 - 1.0475), "", "1e-9 / 2.2e-16")
+    # ToleranceWindow: two codes of mean, the one test, a tolerance chosen by the room
+    expected_text = repr(s311 / 4)                   # "1.0475", as the test writes it
+    assert expected_text == "1.0475"
+    TOLERANCE.update({
+        "expected": expected_text, "values": four, "python": "3.12 or later",
+        "codes": [
+            {"id": "right", "label": "sum / N", "result": repr(s314 / 4),
+             "miss": abs(s314 / 4 - 1.0475)},
+            {"id": "n_minus_1", "label": "sum / (N − 1)", "result": repr(s314 / 3),
+             "miss": abs(s314 / 3 - 1.0475)}],
+        "last_digit": 10.0 ** -len(expected_text.partition(".")[2]),
+        "presets": [0, 1e-9],
+        "axis": [-18, 0],
+        "note": "miss = abs(result - 1.0475); a test passes when miss <= tolerance; tolerance 0 "
+                "is the == of the first test; last_digit: the last digit written of 1.0475"})
     getcontext().prec = 60
     put("stored_085", f"{Decimal(0.85):.20f}", "", "Decimal(0.85), 20 decimals")
     exact = sum(Decimal(v) for v in four)
@@ -615,12 +632,13 @@ def difference_part(years, G, H, fits, fd):
     return out
 
 
-# figures/data/p12/trend_resampled.py, run in the lecture's folder with Python 3.14.11 on
-# 22 Dec 2026, twice without a seed: what it printed and the checksum of the file it wrote
-SEED_RUNS = [
-    {"seed": None, "first": [1982, 1988, 2019, 2020, 1977], "error": "0.010280", "sha256_16": "76963e03f00bd845"},
-    {"seed": None, "first": [2005, 1999, 2014, 1987, 1982], "error": "0.009730", "sha256_16": "92a415d3e466eae8"},
-]
+# Runs without a seed cannot be repeated: figures/data/p12/record_unseeded.py ran
+# trend_resampled.drawn six times without one and kept the years of each first
+# draw and its 1000 slopes (31 Dec 2026; the two runs of 22 Dec kept five years only).
+UNSEEDED = REPO / "figures" / "data" / "p12" / "unseeded_runs.json"
+SEEDS = {}       # SeededDraws (p12_seeds.json)
+TOLERANCE = {}   # ToleranceWindow (p12_tolerance.json)
+HIST_WIDTH = 0.0025   # °C per decade, one bar of the slopes' histogram
 
 
 def seed_part(ty, values):
@@ -630,16 +648,62 @@ def seed_part(ty, values):
     spec = importlib.util.spec_from_file_location("trend_resampled", path)
     step = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(step)
-    runs = list(SEED_RUNS)
+    recorded = json.loads(UNSEEDED.read_text(encoding="utf-8"))
+    drawn = [(None, q["slopes"], q["first"]) for q in recorded["runs"]]
     for seed in (2027, 2027, 1):
-        error, first = step.resampled(ty, values, seed)
+        slopes, first = step.drawn(ty, values, seed)
+        error, five = step.resampled(ty, values, seed)
+        assert error == step.scatter(slopes) and five == first[:5]
+        drawn.append((seed, slopes, first))
+    runs, full = [], []
+    for seed, slopes, first in drawn:
+        error = step.scatter(slopes)
         line = f"± {error:.6f} °C per decade from {step.DRAWS} draws\n"
-        runs.append({"seed": seed, "first": first, "error": f"{error:.6f}",
-                     "sha256_16": hashlib.sha256(line.encode("utf-8")).hexdigest()[:16]})
-    assert runs[2] == runs[3] and len({q["sha256_16"] for q in runs}) == 4
+        q = {"seed": seed, "first": first[:5], "error": f"{error:.6f}",
+             "sha256_16": hashlib.sha256(line.encode("utf-8")).hexdigest()[:16]}
+        runs.append(q)
+        full.append(dict(q, first=first, slopes=slopes, line=line))
+    n_un = len(recorded["runs"])
+    assert runs[n_un] == runs[n_un + 1] and len({q["sha256_16"] for q in runs}) == len(runs) - 1
+    assert all(len(f["first"]) == len(ty) and len(f["slopes"]) == step.DRAWS for f in full)
     put("seed_runs", runs, "°C per decade",
         "figures/data/p12/trend_resampled.py: 1000 draws of the 56 years, each put back; ± = the "
-        "scatter of the 1000 slopes; seed null = no seed (recorded 22 Dec 2026, not repeatable)")
+        f"scatter of the 1000 slopes; seed null = no seed (recorded {recorded['recorded']} with "
+        f"Python {recorded['python']}, figures/data/p12/unseeded_runs.json, not repeatable)")
+    un_err = [float(q["error"]) for q in runs[:n_un]]
+    put("seed_unseeded_error_range", [min(un_err), max(un_err)], "°C per decade",
+        f"smallest and largest ± of the {n_un} recorded runs without a seed")
+    # the histogram of the slopes: one bin grid for every run
+    lo = math.floor(min(min(f["slopes"]) for f in full) / HIST_WIDTH) * HIST_WIDTH
+    hi = math.ceil(max(max(f["slopes"]) for f in full) / HIST_WIDTH) * HIST_WIDTH
+    nbins = round((hi - lo) / HIST_WIDTH)
+
+    def counts(slopes):
+        c = [0] * nbins
+        for b in slopes:
+            c[min(nbins - 1, int((b - lo) / HIST_WIDTH))] += 1
+        return c
+
+    def mean_of(slopes):
+        return sum(slopes) / len(slopes)
+
+    def entry(f):
+        return {"first": f["first"], "error": f["error"], "sha256_16": f["sha256_16"],
+                "line": f["line"], "mean": r(mean_of(f["slopes"]), 6),
+                "counts": counts(f["slopes"])}
+
+    by_seed = {}
+    for f in full[n_un:]:
+        by_seed.setdefault(str(f["seed"]), entry(f))
+    SEEDS.update({
+        "years": ty, "draws": step.DRAWS, "file": "results/trend_error.txt",
+        "trend": r(NUM["trend_gistemp"]["value"], 6), "trend_se": r(NUM["trend_gistemp_se"]["value"], 6),
+        "hist": {"lo": r(lo, 6), "width": HIST_WIDTH, "bins": nbins},
+        "unseeded": [entry(f) for f in full[:n_un]], "seeded": by_seed,
+        "recorded": {"date": recorded["recorded"], "python": recorded["python"]},
+        "note": "slopes and ± in °C per decade; sha256_16: the first 16 hex digits of the sha256 "
+                "of the file's one line (line); unseeded: recorded runs, shown in turn"})
+
     # next = (5 x + 3) mod 16, from the seed 7
     x, chain = 7, []
     for _ in range(16):
@@ -1004,6 +1068,8 @@ def main():
     write_json(OUT / "p12_tests.json", tst)
     write_json(OUT / "p12_releases.json", rel)
     write_json(OUT / "p12_chain.json", chain)
+    write_json(OUT / "p12_seeds.json", SEEDS)
+    write_json(OUT / "p12_tolerance.json", TOLERANCE)
     # TextBytes (slide 10): HadCRUT5's row of December 2024 with its line end, in
     # the form of p3_line1.json, and the row with its last digit changed
     text = NUM["hadcrut_row_2024_12"]["value"]

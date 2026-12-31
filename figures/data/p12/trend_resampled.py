@@ -26,18 +26,29 @@ def slope(years, values):
     return 10 * sxy / sum((x - x_mean) ** 2 for x in years)
 
 
-def resampled(years, values, seed=None):
-    """The scatter of the slopes, and the first five years drawn."""
+def drawn(years, values, seed=None):
+    """The 1000 slopes, and the years of the first draw (all n of them)."""
     generator = random.Random(seed)
     n = len(years)
     slopes, first = [], None
     for _ in range(DRAWS):
         # random() gives a number from 0 up to 1; times n, cut: a position
         rows = [int(generator.random() * n) for _ in range(n)]
-        first = first or [years[k] for k in rows[:5]]
+        first = first or [years[k] for k in rows]
         slopes.append(slope([years[k] for k in rows], [values[k] for k in rows]))
-    mean = sum(slopes) / DRAWS
-    return math.sqrt(sum((b - mean) ** 2 for b in slopes) / (DRAWS - 1)), first
+    return slopes, first
+
+
+def scatter(slopes):
+    """The standard deviation of the slopes."""
+    mean = sum(slopes) / len(slopes)
+    return math.sqrt(sum((b - mean) ** 2 for b in slopes) / (len(slopes) - 1))
+
+
+def resampled(years, values, seed=None):
+    """The scatter of the slopes, and the first five years drawn."""
+    slopes, first = drawn(years, values, seed)
+    return scatter(slopes), first[:5]
 
 
 if __name__ == "__main__":
