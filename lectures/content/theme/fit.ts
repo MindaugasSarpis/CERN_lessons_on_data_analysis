@@ -26,7 +26,7 @@
  * from the figure; its text is only reduced when it does not fit. The text
  * column beside such a figure (a cell of a `fig-fill` grid) is fitted to its
  * cell on its own. A quiz slide is enlarged up to MAX_QUIZ with its question
- * kept at the top. Cover, section, quote and video slides are left alone.
+ * kept at the top, and the room left goes into the rows of its answers. Cover, section, quote and video slides are left alone.
  *
  * It measures; it sets two custom properties on the slide (and `data-fit` and
  * `--fit` on a fitted cell) and nothing else. It runs when a slide is put
@@ -54,7 +54,8 @@ const BOXES = '.card, [class*="grid-"] > *, .quick-check-card'
 const CODE_MIN = 0.62
 const CODE_NEAR = 0.75 // enlarged text is not set beside code reduced below this
 const SKIP = '.video-player, video, iframe'
-const MAX_QUIZ = 1.3
+const MAX_QUIZ = 1.4
+const QUIZ_PAD = 16 // px: the most a row of answers gains above and below
 const FIXED = '.demo-frame, section.x3d, .slidev-monaco-container, .mermaid'
 
 function modeOf(layout: HTMLElement): Mode | null {
@@ -352,9 +353,22 @@ function fitSlide(layout: HTMLElement) {
     // the question stays at the top of every quiz slide; only its size is fitted
     set(1)
     noteFigures(layout)
+    layout.style.setProperty('--quiz-pad', '0px')
     f = search(set, fits, MIN, MAX_QUIZ, layout)
     fitted.set(layout, { f, mode })
     layout.dataset.fitted = f.toFixed(2)
+    // the room under the explanation is shared out among the rows of the answers
+    const rows = layout.querySelectorAll('.mcq-btn').length
+    const last = layout.querySelector<HTMLElement>('.mcq-container > :last-child')
+    if (rows && last) {
+      const fr = frameOf(layout)
+      const room = (fr.bottom - last.getBoundingClientRect().bottom) / fr.scale
+      const pad = Math.min(QUIZ_PAD, Math.floor(room * 0.8 / (2 * rows)))
+      if (pad > 0) {
+        layout.style.setProperty('--quiz-pad', `${pad}px`)
+        if (!fits()) layout.style.setProperty('--quiz-pad', '0px')
+      }
+    }
     return
   }
 

@@ -147,14 +147,16 @@ onMounted(() => {
 
 <style>
 /* The section slide of a 2027 deck. Not scoped: it styles the slide's own
-   markdown (the title and its one line), and every rule names .section-2027. */
+   markdown (the title and its one line), and every rule names .section-2027.
+   Its ground and its ink are the tokens --section-ground and --section-ink
+   of styles/course-2027.css. */
 .course-2027 .slidev-layout.section-2027 {
-  --ink: #0a0c10;
+  --ink: var(--section-ink, #0a0c10);
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100%;
   padding: 1.85rem 3.25rem 1.5rem;
-  background: var(--accent);
+  background: var(--section-ground, var(--accent));
   color: var(--ink);
 }
 .course-2027 .section-2027 .s27-head { font-size: 1rem; font-weight: 600; color: var(--ink); }
@@ -193,7 +195,7 @@ onMounted(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: color-mix(in srgb, var(--ink) 72%, var(--accent));
+  color: color-mix(in srgb, var(--ink) 72%, var(--section-ground, var(--accent)));
 }
 .course-2027 .section-2027 .s27-name.now { color: var(--ink); font-weight: 700; }
 .course-2027 .section-2027 .s27-name.out { visibility: hidden; }
