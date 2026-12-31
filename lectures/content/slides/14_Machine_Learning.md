@@ -1532,7 +1532,7 @@ hideInToc: true
 | Kind | Check | Recorded |
 |--|--|--|
 | verification | the machine's rows again by hand | the same each time: 24.7 °C, 427.35 ppm, 43.92 mm, ± 7.9 km/s, +0.054 °C per decade, 1.18 °C |
-| | a second method, a count | 1403 by three methods; a halving search on an unsorted list missed 11 of them |
+| | a second method, a count | 1403 by three methods; a halving search on an unsorted list missed 11 |
 | | a known answer | 1.499 for 1.5; 20 001 for 20 000; 0.00 °C for 0 |
 | | each step and sentence | one found wrong in five runs; the number stood |
 | <span v-click="1">validation</span> | <span v-click="1">which rows</span> | <span v-click="1">42 717, 42 439 or 42 661 values kept; three sets of test rows in five runs</span> |
@@ -1840,11 +1840,12 @@ hideInToc: true
 
 # A Straight Line Has the Same **Update**
 
-<div class="note-text">Row <code>100000</code>, y = 1, x₁ = 51.655 GeV.</div>
+<div class="note-text">Row <code>100000</code>, y = 1, x₁ = 51.655 GeV; the line ŷ = a x₁ + b.</div>
 
 <FormulaSteps class="mt-md" steps="
-  \hat{y} = a x_1 + b, \; a = 0, \; b = 0.5 : \quad (y − \hat{y})^2 = 0.25
-  a + 0.0001 : \quad (y − \hat{y})^2 = 0.24486, \; \text{slope} = −51.4
+  {a = 0, \; b = 0.5} : \quad (y − \hat{y})^2 = 0.25
+  {a + 0.0001} : \quad (y − \hat{y})^2 = 0.24486
+  \text{slope} = (0.24486 − 0.25) \div 0.0001 = −51.4
   −2 (y − \hat{y}) x_1 = −2 \times 0.5 \times 51.655 = −51.7
   a \leftarrow a + \eta \times 2 (y − \hat{y}) x_1
 " />
