@@ -380,7 +380,8 @@ function beforeLeave(el) {
 .fs :deep(.fs-big) { font-family: KaTeX_Size1, KaTeX_Main, 'Times New Roman', serif; font-size: 1.25em; vertical-align: -0.1em; margin-right: 0.08em; }
 .fs :deep(.fs-lims) { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin-right: 0.12em; }
 .fs :deep(.fs-lims > .fs-big) { vertical-align: baseline; margin-right: 0; line-height: 1; }
-.fs :deep(.fs-lim) { font-size: 0.7em; line-height: 1.1; min-height: 1.1em; }
+.fs :deep(.fs-lim) { font-size: 0.7em; line-height: 1; }
+.fs :deep(.fs-lim .fs-rel) { margin: 0 0.08em; } /* script style: a relation without its wide spaces */
 .fs :deep(.fs-sp1) { display: inline-block; width: 0.17em; }
 .fs :deep(.fs-sp2) { display: inline-block; width: 0.28em; }
 .fs :deep(.fs-sp3) { display: inline-block; width: 1em; }

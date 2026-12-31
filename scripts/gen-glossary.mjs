@@ -328,8 +328,9 @@ function deckSlidesFile(glossaryFile, rows, { edition2027 = false, symbols = [] 
 }
 
 // A meaning starts with a capital, unless its first word is a symbol, one
-// letter on its own ("k doublings": k is the symbol, never K).
-const sentenceCase = (s) => s.replace(/^[a-z](?=\p{L})/u, (c) => c.toUpperCase());
+// letter on its own other than the article "a" ("k doublings": k is the
+// symbol, never K; "a counted number" becomes "A counted number").
+const sentenceCase = (s) => (/^[b-z](?!\p{L})/u.test(s) ? s : s.replace(/^[a-z]/, (c) => c.toUpperCase()));
 
 // A table cell: a literal pipe escaped.
 const cell = (s) => String(s).replace(/(?<!\\)\|/g, '\\|');
