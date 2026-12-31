@@ -47,7 +47,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_opening.svg">
 
-<div class="note-text mt-sm">The first 100 hold 57 in the window, 40.8 expected. All 91 583 hold 55 112, with 33 377 expected.</div>
+<div class="note-text mt-sm">57 of the first 100 lie in the window, 40.8 expected. Of all rows, 55 112 against 33 377.</div>
 
 <!--
 **Ask:** when is a bump a signal? Leave it open.
@@ -215,7 +215,7 @@ hideInToc: true
   = 40.8
 " />
 
-<div class="note-text mt-md">N<sub>bkg</sub> is the background expected in the window. The sidebands are 40 MeV/c² wide together, the window 48.</div>
+<div class="note-text mt-md">N<sub>bkg</sub> is the background expected in the 48 MeV/c² window, from 40 MeV/c² of sidebands.</div>
 
 <!--
 **Say:** 34 background rows in 40 MeV/c² is 0.85 per MeV/c²; the window is 48 wide. Nobody counted 40.8 rows: it is an expectation, and it rests on 34 rows.
@@ -447,7 +447,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_tail.svg">
 
-<div class="note-text mt-sm">The tail area, or p-value <em>p</em>, is the share of differences at z or beyond with background alone.</div>
+<div class="note-text mt-sm">The p-value <em>p</em> is the tail area at z or beyond, with background alone.</div>
 
 <!--
 **Say:** the question behind every significance: if only background were there, how often would seen minus expected be this large or larger? With background alone the difference *n* − N<sub>bkg</sub> scatters about 0 by 9.5, the scatter of the significance slide. The Gaussian of centre 0 and width 9.5, shaded from 57 − 40.8 = 16.2 upward: 0.044, 1 in 23.
@@ -523,12 +523,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Window: 240 candidates; sidebands of the same total width: 200. z and the tail area.
+240 in the window, 200 in sidebands as wide. z and the tail area?
 
 </template>
 <template #answer>
 
-40 ÷ √(200 + 200) = 2.0; 0.023, 1 in 44.
+40 ÷ √400 = 2.0; tail area 0.023.
 
 </template>
 </QuickCheck>
@@ -571,10 +571,10 @@ hideInToc: true
   = 1417.1 \quad \text{candidates}
 " />
 
-<div class="note-text mt-md"><em>a</em> is the slope and <em>b</em> the level at 1865 MeV/c². The example is the bin at 1863 MeV/c².</div>
+<div class="note-text mt-md"><em>a</em> is the slope and <em>b</em> the level at 1865 MeV/c².</div>
 
 <!--
-**Say:** the slope is in candidates per bin per MeV/c²: the background falls by 1.5 from one MeV/c² to the next. The line is measured from 1865 so that b is the level under the peak.
+**Say:** the slope is in candidates per bin per MeV/c²: the background falls by 1.5 from one MeV/c² to the next. The line is measured from 1865 so that b is the level under the peak. The example is the bin at 1863 MeV/c².
 (~2 min)
 -->
 
@@ -639,10 +639,10 @@ hideInToc: true
   = 53.4 \quad \text{over 45 bins}
 " />
 
-<div class="note-text mt-md">The five numbers are N<sub>sig</sub>, μ, σ, <em>a</em> and <em>b</em>. A trial with μ = 1855 and σ = 12 gives χ² = 11 589.</div>
+<div class="note-text mt-md">A trial with μ = 1855 and σ = 12 gives χ² = 11 589.</div>
 
 <!--
-**Say:** χ² is the squared pulls added over all bins. The fit looks for the five numbers with the smallest χ². No formula gives them: the model is not a straight line in μ and σ. So the minimum is found by walking downhill, after one pull by hand. (The trial keeps the other three numbers at their fitted values.)
+**Say:** the five numbers are N<sub>sig</sub>, μ, σ, a and b. χ² is the squared pulls added over all bins. The fit looks for the five numbers with the smallest χ². No formula gives them: the model is not a straight line in μ and σ. So the minimum is found by walking downhill, after one pull by hand. (The trial keeps the other three numbers at their fitted values.)
 (~2 min)
 -->
 
@@ -655,12 +655,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-A bin: 1600 counted, 1520 expected by the model. Its pull and what it adds to χ².
+1600 counted, 1520 expected. The pull and its term in χ²?
 
 </template>
 <template #answer>
 
-√1600 = 40; 80 ÷ 40 = +2.0; it adds 4.0.
+80 ÷ √1600 = +2.0; it adds 4.0.
 
 </template>
 </QuickCheck>
@@ -756,10 +756,10 @@ hideInToc: true
   = 3.5 \quad \text{below}
 " />
 
-<div class="note-text mt-md">The world average is 1864.84 ± 0.04 MeV/c² (Particle Data Group, 2026). A momentum scale 0.023% low moves the peak by 0.37.</div>
+<div class="note-text mt-md">A momentum scale 0.023% low would move the peak by 0.37 MeV/c².</div>
 
 <!--
-**Say:** the ± 0.096 is statistical only. | | is the size of a number, its sign dropped; σ₁ and σ₂ are two independent uncertainties, added in squares. The mass comes from measured momenta. If the detector reads every momentum 0.023% too low, two parts in ten thousand, the peak moves by the whole difference. Setting a scale against a known value is calibration; this file comes with no word on one, so the result reads value ± statistical, the systematic part unknown.
+**Say:** the world average is 1864.84 ± 0.04 MeV/c², from the Particle Data Group, 2026. The ± 0.096 is statistical only. | | is the size of a number, its sign dropped; σ₁ and σ₂ are two independent uncertainties, added in squares. The mass comes from measured momenta. If the detector reads every momentum 0.023% too low, two parts in ten thousand, the peak moves by the whole difference. Setting a scale against a known value is calibration; this file comes with no word on one, so the result reads value ± statistical, the systematic part unknown.
 **If asked:** the file is for teaching. LHCb sets its scale with J/ψ → μ⁺μ⁻ and B⁺ → J/ψ K⁺ decays and gave it ± 0.03% for its own D⁰ mass, 1864.75 ± 0.15 ± 0.11 MeV/c² (JHEP 06 (2013) 065). 0.023% is for a D⁰ at rest with the kaon and pion masses kept; averaged over the directions of a fast one, 0.024%.
 (~2.5 min)
 -->
@@ -906,12 +906,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-ATLAS, 2015: z = 3.9 local, 2.1 global. The tail areas, 1 in …; their ratio.
+ATLAS, 2015: local z = 3.9, global 2.1. Tail areas and their ratio?
 
 </template>
 <template #answer>
 
-1 in 20 800; 1 in 56. Ratio 371.
+1 in 20 800, 1 in 56; ratio 371.
 
 </template>
 </QuickCheck>
@@ -1011,19 +1011,17 @@ Rows 1–45 791 and 45 792–91 583.
 
 ## **3. Fits shown**
 
-The envelope opened.
-
 </div>
 
 </div>
 
-<div class="note-text mt-md">A cross-check changes one choice, here the rows.</div>
+<div class="note-text mt-md">A cross-check changes one choice.</div>
 
 <!--
 **Do:** hand the envelope, with its two cards, to a student before step 1. Suggested pass marks: the two yields within two standard errors of their difference; the two masses likewise; at least 40 of 45 pulls within ± 2 in each half. Write the room's choices as they say them; the envelope stays closed until all three are on the board. The same three are then written for halves split at the middle value of `PT`, the pair's momentum across the beam, 3048.9 MeV/c.
 **Say:** shown so far: all rows together, N<sub>sig</sub> = 20 993 ± 276, μ = 1864.472 ± 0.096 MeV/c²; neither half alone.
 **Ask:** which mark does not carry over to the halves by `PT`? The yields: nothing makes D⁰ mesons as common at low `PT` as at high.
-**Say:** a cross-check is the result repeated with one choice changed; here the rows. The same procedure on two sets of rows that share none: a split-half check. The sum of the two yields is known from the fit of all rows; how the halves differ is on no slide, and the marks are on the differences. The ± of a difference, the first half's yield against the second's (the masses likewise): the two ± added in squares, √(194² + 195²) = 275. A pull is (count − model) ÷ √count.
+**Say:** the envelope is opened only after step 2. A cross-check is the result repeated with one choice changed; here the rows. The same procedure on two sets of rows that share none: a split-half check. The sum of the two yields is known from the fit of all rows; how the halves differ is on no slide, and the marks are on the differences. The ± of a difference, the first half's yield against the second's (the masses likewise): the two ± added in squares, √(194² + 195²) = 275. A pull is (count − model) ÷ √count.
 **If asked:** this is not blinding, the room has seen every row; blinding needs rows nobody has looked at, which the seminar's file is.
 (~7 min)
 -->
@@ -1113,7 +1111,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_corrected.svg">
 
-<div class="note-text mt-sm">R<sub>K</sub> was moved by hadrons taken for electrons. OPERA's early arrival came from a fibre connector of the master clock.</div>
+<div class="note-text mt-sm">Hadrons taken for electrons moved R<sub>K</sub>. A badly connected clock fibre moved OPERA's timing.</div>
 
 <!--
 **Say:** R<sub>K</sub> is the rate of one B-meson decay with two muons divided by the same with two electrons; the Standard Model gives 1.00 ± 0.01. LHCb, my own collaboration, published 0.846 in 2021, 3.1 standard deviations below 1. In 2022 the same data, 9 fb⁻¹, were analysed again with stricter electron identification and with the remaining hadrons that look like electrons put into the fit: 0.949, about one standard deviation from 1. The two shifts, 0.064 and 0.038, add to 0.102 of the whole change of 0.103. The ± of 2021 did not contain them: a background that was not in the model is not in the ±.
@@ -1129,7 +1127,7 @@ class: demo
 
 # Closure Test: a Generated Peak of Known **Yield**
 
-<div class="note-text">20 000 were planted in each of 200 samples. Within one ± of it: 139 fits with one width, 31 with two.</div>
+<div class="note-text">Of 200 fits of 20 000 planted, 139 land within one ±. With two widths, 31 do.</div>
 
 <ClosureTest src="p11_closure" :planted="20000" peak="one" class="fig-fill mt-sm" />
 
@@ -1150,18 +1148,18 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Two widths: 20 000 planted, 19 442 found on average. The file's 20 993, corrected.
+20 000 planted, 19 442 found on average. Correct the file's 20 993.
 
 </template>
 <template #answer>
 
-19 442 ÷ 20 000 = 0.972; 20 993 ÷ 0.972 ≈ 21 600.
+20 993 × 20 000 ÷ 19 442 ≈ 21 600.
 
 </template>
 </QuickCheck>
 
 <!--
-**Say:** about 600 more. The correction is only as good as the two widths, and those come from a fit of this file (21 583 candidates), so it is no second measurement.
+**Say:** the fit keeps 19 442 ÷ 20 000 = 0.972 of the yield; about 600 more. The correction is only as good as the two widths, and those come from a fit of this file (21 583 candidates), so it is no second measurement.
 (~1.5 min)
 -->
 
