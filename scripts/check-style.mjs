@@ -59,6 +59,14 @@
  *                    <MachineCheck part="check"> without both lines, `verify`
  *                    and `validate`                                          [2]
  *
+ * A deck of the seminar form (`"form": "seminar"` in decks.json; Lecture 1 of
+ * 2027, a public seminar in film and 3D followed by the course's start, the
+ * lecturer, 31 Dec 2026) keeps every per-slide rule and the order Recap, For
+ * the Curious, Check Yourself, and is exempt from the rules of a lecture's
+ * structure: cover first and quote second, demos, room, live, videos (their
+ * number and `credit`), recap, data-card, quick-check and the place of a
+ * machine check. Its minutes are still checked (timing-report.mjs --check).
+ *
  * A finding is `fail` or `warn`; a 2027 deck fails on a `fail` only.
  * Tests: node scripts/check-style.test.mjs
  */
@@ -151,7 +159,8 @@ function recapRows(c) {
 /**
  * The findings of one deck.
  * @param slides  [{frontmatter, content}] in the deck's order (timing-model's splitSlides)
- * @param opts    { edition2027, week, notation } — the 2027 rules run when edition2027
+ * @param opts    { edition2027, week, notation, form } — the 2027 rules run when edition2027;
+ *                form 'seminar' leaves out the rules of a lecture's structure (see the header)
  */
 export function checkDeck(slides, opts = {}) {
   const out = [];
@@ -160,6 +169,7 @@ export function checkDeck(slides, opts = {}) {
     if (!out.some((f) => f.slide === n && f.rule === rule && f.detail === detail)) out.push({ slide: n, rule, detail, level });
   };
   const strict = !!opts.edition2027;
+  const seminar = opts.form === 'seminar';
   const week = opts.week;
   const notation = strict ? (opts.notation || loadNotation()) : null;
   const lookup = notation ? makeLookup(notation) : null;
@@ -239,12 +249,12 @@ export function checkDeck(slides, opts = {}) {
       const next = slides[i + 1]?.content || '';
       if (!/<FormulaSteps\b/.test(after) && !/<FormulaSteps\b/.test(next)) add(n, 'formula-steps', 'a $$ block with no FormulaSteps after it');
     }
-    for (const m of c.matchAll(/<VideoPlayer\b([^>]*)>/g)) if (!/\bcredit\s*=/.test(m[1])) add(n, 'videos', 'a VideoPlayer without credit');
+    if (!seminar) for (const m of c.matchAll(/<VideoPlayer\b([^>]*)>/g)) if (!/\bcredit\s*=/.test(m[1])) add(n, 'videos', 'a VideoPlayer without credit');
   });
 
   const layoutOf = (k) => slides[k] && layoutOfSlide(slides[k]);
-  if (layoutOf(0) !== 'cover') add(1, 'skeleton', 'the first slide is not the cover');
-  if (layoutOf(1) !== 'quote') add(2, 'skeleton', 'the second slide is not the quote');
+  if (!seminar && layoutOf(0) !== 'cover') add(1, 'skeleton', 'the first slide is not the cover');
+  if (!seminar && layoutOf(1) !== 'quote') add(2, 'skeleton', 'the second slide is not the quote');
   if (recapAt < 0) add(0, 'skeleton', 'no Recap slide');
   if (checkAt < 0) add(0, 'skeleton', 'no Check Yourself section');
   if (recapAt > 0 && curiousAt > 0 && curiousAt < recapAt) add(curiousAt, 'skeleton', 'For the Curious before the Recap');
@@ -256,6 +266,8 @@ export function checkDeck(slides, opts = {}) {
   const mainEnd = [curiousAt, checkAt].filter((k) => k > 0).reduce((a, b) => Math.min(a, b), slides.length + 1);
   const main = slides.slice(0, mainEnd - 1).map((s, i) => ({ s, n: i + 1 }));
   const withClass = (k, list = slides.map((s, i) => ({ s, n: i + 1 }))) => list.filter(({ s }) => classesOf(s).includes(k));
+  const machine = slides.map((s, i) => ({ s, n: i + 1 })).filter(({ s }) => /<MachineCheck\b/.test(s.content));
+  if (!seminar) {
   const demos = withClass('demo');
   if (demos.length < 3) add(0, 'demos', `${demos.length} class: demo slide(s), at least 3`);
   if (!withClass('room').length) add(0, 'room', 'no class: room slide');
@@ -279,10 +291,10 @@ export function checkDeck(slides, opts = {}) {
   if (!(firstCard > -1 && firstCard < 4) && !openingPart) add(0, 'data-card', 'no <DataCard> among the first four slides, nor right after an opening part');
   const quick = main.reduce((k, { s }) => k + (s.content.match(/<QuickCheck\b/g) || []).length, 0);
   if (quick < 4 || quick > 6) add(0, 'quick-check', `${quick} Quick checks on the main path, 4 to 6`);
-  const machine = slides.map((s, i) => ({ s, n: i + 1 })).filter(({ s }) => /<MachineCheck\b/.test(s.content));
   const lastSection = sections.length ? sections[sections.length - 1].n : 0;
   if (!machine.length) add(0, 'machine-check', 'no <MachineCheck>', 'warn');
   for (const { n } of machine) if (lastSection && n >= lastSection && n < mainEnd) add(n, 'machine-check', `a machine check in the last part (its section is slide ${lastSection})`);
+  }
   for (const { s, n } of machine) {
     for (const m of s.content.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<MachineCheck\b(?:"[^"]*"|[^">])*>/g)) {
       if (!/\spart="check"/.test(m[0])) continue;
@@ -320,7 +332,7 @@ if (isMain) {
   let failing = 0;
   for (const d of decks) {
     const strict = d.style === 2027;
-    const found = checkDeck(await deckSourceSlides(d), { edition2027: strict, week: deckWeek(d), notation });
+    const found = checkDeck(await deckSourceSlides(d), { edition2027: strict, week: deckWeek(d), notation, form: d.form });
     const fails = found.filter((f) => f.level === 'fail');
     const warns = found.filter((f) => f.level === 'warn');
     const byRule = {};
