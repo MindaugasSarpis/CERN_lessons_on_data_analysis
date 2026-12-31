@@ -31,7 +31,7 @@ hideInToc: true
 
 <DataCard id="palmer-penguins" deck="p8" />
 
-<div class="note-text mt-sm">A sample: 344 of the birds that nest on three islands.</div>
+<div class="note-text mt-sm">The 344 birds are a sample of those that nest on three islands.</div>
 
 <!--
 **Say:** a histogram counts values in bins; today, the numbers that describe one column and the rows they leave out.
@@ -49,10 +49,10 @@ hideInToc: true
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_measures.svg">
 
-<div class="note-text mt-sm">Row 1: bill 39.1 mm long and 18.7 mm deep, flipper 181 mm, mass 3750 g.</div>
+<div class="note-text mt-sm">In row 1 the bill is 39.1 mm long and 18.7 mm deep.</div>
 
 <!--
-**Say:** the bill is measured along its upper ridge; depth is its height at the base. Mass in grams, the rest in millimetres.
+**Say:** row 1 also has a flipper of 181 mm and a mass of 3750 g. The bill is measured along its upper ridge; depth is its height at the base. Mass in grams, the rest in millimetres.
 (~1.5 min)
 -->
 
@@ -67,7 +67,7 @@ clicks: 1
 <img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist.svg">
 <img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist_species.svg">
 
-<div class="note-text mt-sm">Bins of 5 mm; peaks of 62 and 36 birds.</div>
+<div class="note-text mt-sm">Each bin is 5 mm wide. The two peaks hold 62 and 36 birds.</div>
 
 <!--
 **Ask:** which numbers describe this column, and which rows do they leave out?
@@ -84,7 +84,7 @@ hideInToc: true
 
 # Checking a **Table**
 
-Before any mean: which cells are missing, and why.
+Before any mean, we count the missing cells and find out why.
 
 <!--
 (~0.5 min)
@@ -129,7 +129,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">19 cells in 11 rows; 342 of 344 birds have measurements.</div>
+<div class="note-text mt-sm">19 cells in 11 rows are NA. 342 of the 344 birds have measurements.</div>
 
 <!--
 **Say:** the count comes before any mean.
@@ -212,7 +212,7 @@ class: cern
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_dq_chain.svg">
 
-<div class="note-text mt-sm">95.6% of the recorded proton–proton data at 13 TeV certified for physics. arxiv.org/abs/1911.04632</div>
+<div class="note-text mt-sm">95.6% of the recorded proton–proton data at 13 TeV was certified for physics (arxiv.org/abs/1911.04632).</div>
 
 <!--
 **Say:** the same two steps as the five checks: a rule per part of the detector, and a count of what passed. Data are flagged in luminosity blocks, about one minute each; the good blocks go into the Good Runs List, which every analysis reads.
@@ -264,7 +264,7 @@ hideInToc: true
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_four_bills.svg">
 
-<div class="note-text mt-sm">x<sub>i</sub>, read “x i”: the value of row i. x<sub>4</sub> = 36.7 mm.</div>
+<div class="note-text mt-sm">x<sub>i</sub>, read “x i”, is the value of row i. Here x<sub>4</sub> = 36.7 mm.</div>
 
 <!--
 **Say:** x is the column, the small number says which bird. Read x₁ aloud as "x one".
@@ -292,7 +292,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Start at 0; add each value once.</div>
+<div class="note-text mt-sm">Start at 0 and add each value once.</div>
 
 <!--
 **Do:** four clicks, one bird each.
@@ -340,7 +340,7 @@ hideInToc: true
 
 <div class="note-text mt-sm">
 
-$\bar{x}$, read “x bar”. The mean: the sum divided by the count.
+$\bar{x}$, read “x bar”, is the mean: the sum divided by the count.
 
 </div>
 
@@ -364,7 +364,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A deviation: a value minus the mean. They always add to 0.</div>
+<div class="note-text mt-sm">A deviation is a value minus the mean. The deviations always add to 0.</div>
 
 <!--
 **Say:** they add to 0 for any values, so their mean says nothing about the spread.
@@ -379,7 +379,7 @@ class: demo
 
 # Each Deviation Drawn as a **Square**
 
-<div class="note-text">A square is never negative, so nothing cancels: 7.20 mm².</div>
+<div class="note-text">A square is never negative, so nothing cancels. The squares add to 7.20 mm².</div>
 
 <MissSquares src="p8_penguins" field="four_bills" unit="mm" x-label="bird i" y-label="bill length (mm)" line-label="line at" mean-label="x̄" sum-label="sum of the squares" :presets="[39.5, 38, 'the mean']" :mu="38.9" :min="37.5" :max="40.5" :step="0.1" stage="squares" instruction="Move the line: the squares grow away from the mean." class="fig-fill mt-sm" />
 
@@ -404,12 +404,12 @@ hideInToc: true
 
 <div class="note-text mt-md">
 
-Variance: the squares added, divided by N − 1, since $\bar{x}$ came from these values. Unit: mm².
+The variance is the sum of the squares divided by N − 1. Its unit is mm².
 
 </div>
 
 <!--
-**Say:** not by N: the next slide checks why. The four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it.
+**Say:** N − 1, since $\bar{x}$ came from these same values; not N: the next slide checks why. The four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it.
 **If asked:** the reason, with the numbers of a draw, is in For the Curious.
 (~2.5 min)
 -->
@@ -492,7 +492,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The standard deviation: the root of the variance, in mm.</div>
+<div class="note-text mt-md">The standard deviation is the root of the variance, in mm.</div>
 
 <!--
 **Say:** s is how far a single value typically lies from the mean: the spread, in the unit of the values.
@@ -553,7 +553,7 @@ class: demo
 
 # The Bills Within One s of the **Mean**
 
-<div class="note-text">The band: mean ± <em>k</em> <em>s</em>; mean 43.92 mm, <em>s</em> = 5.46 mm.</div>
+<div class="note-text">The band runs <em>k</em> times <em>s</em> = 5.46 mm either side of the mean, 43.92 mm.</div>
 
 <SpreadBand src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm" x-label="bill length (mm)" instruction="Guess the share inside, then count; move k." class="fig-fill mt-sm" />
 
@@ -579,10 +579,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Half the values lie below it. An even count: the mean of the middle two.</div>
+<div class="note-text mt-sm">Half the values lie below the median.</div>
 
 <!--
-**Say:** sorting first, then counting to the middle: 342 ÷ 2 = 171, so the 171st and the 172nd. The means: 38.9 mm for the four, 43.92 mm for the 342.
+**Say:** with an even count, the median is the mean of the middle two. Sorting first, then counting to the middle: 342 ÷ 2 = 171, so the 171st and the 172nd. The means: 38.9 mm for the four, 43.92 mm for the 342.
 (~2 min)
 -->
 
@@ -593,7 +593,7 @@ class: demo
 
 # The Mean and the Median When One Value Is **Wrong**
 
-<div class="note-text">Outlier: a value far from the rest.</div>
+<div class="note-text">An outlier is a value far from the rest.</div>
 
 <MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" :mode-buttons="false" instruction="Drag a value or press a button: read mean, median, s." class="fig-fill mt-sm" />
 
@@ -622,10 +622,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Percentile: the value that share of the way along. Quartiles: 25% and 75%.</div>
+<div class="note-text mt-md">A percentile is the value that share of the way along the sorted list.</div>
 
 <!--
-**Say:** the rule: count share × N places along the sorted values; a whole number, halfway between that value and the next; otherwise the next value up. 5%: 17.1 places, the 18th value; 25%: 85.5, the 86th; 50%: 171, the 171st and 172nd; 75%: 256.5, the 257th; 95%: 324.9, the 325th.
+**Say:** the quartiles are the 25th and 75th percentiles. The rule: count share × N places along the sorted values; a whole number, halfway between that value and the next; otherwise the next value up. 5%: 17.1 places, the 18th value; 25%: 85.5, the 86th; 50%: 171, the 171st and 172nd; 75%: 256.5, the 257th; 95%: 324.9, the 325th.
 (~1.5 min)
 -->
 
@@ -636,7 +636,7 @@ class: demo
 
 # A Box Plot of the 342 Body **Masses**
 
-<div class="note-text">Box: the middle half. Whiskers: to the last values within 1.5 box lengths.</div>
+<div class="note-text">The box holds the middle half. The whiskers reach the last values within 1.5 box lengths.</div>
 
 <MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" mode="quart" hold-axis keep-box instruction="Press a mistake and read the box and the whiskers." class="fig-fill mt-sm" />
 
@@ -660,13 +660,13 @@ hideInToc: true
 </template>
 <template #answer>
 
-Mean 4195 g, s 826 g; median and quartiles stay.
+The mean (4195 g) and s (826 g) change.
 
 </template>
 </QuickCheck>
 
 <!--
-**Say:** the median and the quartiles read a place in the sorted list; the lightest bird stays the lightest.
+**Say:** the median and the quartiles stay: they read a place in the sorted list; the lightest bird stays the lightest.
 (~1 min)
 -->
 
@@ -739,7 +739,7 @@ hideInToc: true
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_species_bar.svg">
 
-<div class="note-text mt-sm">Of 344 birds, 152 are Adelie: a share of 0.44.</div>
+<div class="note-text mt-sm">152 of the 344 birds are Adelie, a share of 0.44.</div>
 
 <!--
 **Say:** species and island are never NA, so N = 344 here. Chinstrap 68, a share of 0.20; Gentoo 124, 0.36.
@@ -761,7 +761,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-P(A), read “P of A”: A is true or false for each row.
+P(A) is read “P of A”. A is a statement, true or false for each row.
 
 </div>
 
@@ -782,7 +782,7 @@ clicks: 2
 <img v-else-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p08_one_bird_2.svg">
 <img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_one_bird_3.svg">
 
-<div class="note-text mt-sm">At random: every bird has the same chance. The share approaches P(Adelie) = 0.44.</div>
+<div class="note-text mt-sm">At random means every bird has the same chance. The share approaches P(Adelie) = 0.44.</div>
 
 <!--
 **Say:** one bird is drawn, written down and put back; A Adelie, C Chinstrap, G Gentoo. The line is the share of Adelie among the birds drawn so far. The first ten: 4 Adelie, 0.40.
@@ -815,7 +815,7 @@ hideInToc: true
   = 0.16
 " />
 
-<div class="note-text mt-sm">“And”: both true in the same row, one cell of the table.</div>
+<div class="note-text mt-sm">“And” means both are true in the same row, so it is one cell of the table.</div>
 
 <!--
 **Say:** "and" is one cell.
@@ -895,7 +895,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">56 birds above the line both times; 124 or 152 below it.</div>
+<div class="note-text mt-md">Both have 56 birds above the line, but 124 or 152 below it.</div>
 
 <!--
 **Say:** swapping A and B is the most common mistake with a conditional probability.
@@ -918,7 +918,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Truth in the rows, the test in the columns. People without symptoms: Cochrane CD013705, 2025.</div>
+<div class="note-text mt-sm">People without symptoms, from Cochrane review CD013705 (2025).</div>
 
 <!--
 **Say:** a rapid antigen test on people without symptoms, from a Cochrane review: a new table, of people. A 2 × 2 table: truth in the rows, decision in the columns.
@@ -938,7 +938,7 @@ hideInToc: true
   \text{purity} = P(\text{infected} | \text{positive}) = \frac{265}{663} = 0.40
 " />
 
-<div class="note-text mt-md">Efficiency and false-alarm rate: along a row. Purity: down a column.</div>
+<div class="note-text mt-md">Efficiency and the false-alarm rate are read along a row, purity down a column.</div>
 
 <!--
 **Do:** click once: the false-alarm rate. Click again: purity, 0.40; compare with the room's guesses.
@@ -953,7 +953,7 @@ class: demo
 
 # The 663 People Who Test **Positive**
 
-<div class="note-text">Base rate: the share infected before the test.</div>
+<div class="note-text">The base rate is the share infected before the test.</div>
 
 <NaturalFrequencies src="p8_tables" field="rapid_test" instruction="Move the share infected and watch the positives." class="fig-fill mt-sm" />
 
@@ -984,7 +984,7 @@ hideInToc: true
   P(A \; \text{and} \; B) = P(A | B) \times P(B)
 " />
 
-<div class="note-text mt-md">The product rule: the 168 cancel, for any two statements.</div>
+<div class="note-text mt-md">This is the product rule. The 168 cancels, so it holds for any two statements.</div>
 
 <!--
 **Say:** back to the penguins, "and" and "given" in one line: 44 Adelie of 344 birds, 168 birds on Biscoe. The share of Adelie on the island, 44 of 168, times the share of the island among all birds, 168 of 344: the 168 is divided out and multiplied back in. The first fraction is P(Adelie | Biscoe), the second P(Biscoe). Nothing about penguins was used, only that both fractions count rows.
@@ -1009,7 +1009,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Independent: B says nothing about A, P(A | B) = P(A).</div>
+<div class="note-text mt-md">Independent means that B says nothing about A, so P(A | B) = P(A).</div>
 
 <!--
 **Say:** knowing the species does not help guess the sex; knowing the island does help guess the species: P(Gentoo) = 124 ÷ 344 = 0.36, P(Gentoo | Biscoe) = 124 ÷ 168 = 0.74. Counts give independence only approximately: 165 ÷ 333 × 119 = 59.0 Gentoo females expected, 58 counted.
@@ -1037,7 +1037,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Sex and species: 0.219 against 0.217. Island and species: 0.128 against 0.216.</div>
+<div class="note-text mt-md">The product matches the count for sex and species, but not for island and species.</div>
 
 <!--
 **Say:** the product rule holds always: P(A | B) × P(B) gives the counted 0.219 and 0.128 exactly. For independent events P(A) may stand in place of P(A | B). First row: 0.495 for 0.500, a gap of 0.002. Second row: 0.442 for 0.262: fewer of the birds on Biscoe are Adelie than of all birds, so the product is too large, 0.216 for 0.128.
@@ -1054,11 +1054,11 @@ class: room
 
 <div class="card card-primary pad-compact mt-md">
 
-Toss a coin five times. Five heads: stand up.
+Stand up if five tosses all give heads.
 
 </div>
 
-<div v-click class="note-text mt-md">Expected for 30 people: 0.61 that someone stands.</div>
+<div v-click class="note-text mt-md">In a room of 30, someone stands with probability 0.61.</div>
 
 <!--
 **Do:** everyone tosses one coin five times; who has five heads stands up; count those standing. Ask first who expects five heads from their own coin. Click after the count.
@@ -1133,7 +1133,7 @@ $1 − 0.39 = 0.61$
 
 </div>
 
-<div class="note-text mt-sm">Each further person multiplies by 31 ÷ 32: 30 people, 30 factors.</div>
+<div class="note-text mt-sm">Each further person multiplies by 31 ÷ 32, so 30 people give 30 factors.</div>
 
 <!--
 **Do:** one click per row; each row is the one before × 31 ÷ 32 = 0.96875. People toss independently. A power counts the factors: 0.969³⁰ has 30. Also: 3 people 0.938 × 0.969 = 0.909, 4: 0.881, 5: 0.853, 20: 0.530.
@@ -1154,7 +1154,7 @@ hideInToc: true
   P(\text{at least one}) = 1 − 0.36 = 0.64
 " />
 
-<div class="note-text mt-md"><em>p</em>: the chance of a false find in one look.</div>
+<div class="note-text mt-md">Here <em>p</em> is the chance of a false find in one look.</div>
 
 <!--
 **Say:** a look: another column, group, threshold or binning. The same steps as the coins, with 0.95 in place of 31 ÷ 32; k counts the looks as it counted the people. One look 0.05, two 0.10, three 0.14; from 14 looks on (0.51), a false find is more likely than not.
@@ -1168,7 +1168,7 @@ class: demo
 
 # At Least One False Find in k **Looks**
 
-<div class="note-text">Each box is a look at noise; a box lights with probability 0.05.</div>
+<div class="note-text">Each box is a look at noise. A box lights with probability 0.05.</div>
 
 <TwentyLooks src="p8_tables" field="twenty_looks" instruction="Nothing is there. Press run and count the false finds." class="fig-fill mt-sm" />
 
@@ -1226,7 +1226,7 @@ hideInToc: true
   \text{all 342 bills} : \; \frac{15\,021.3}{342} = 43.92 \, \text{mm}
 " />
 
-<div class="note-text mt-md">A weighted mean: each group counts as often as it has rows.</div>
+<div class="note-text mt-md">In a weighted mean, each group counts as often as it has rows.</div>
 
 <!--
 **Say:** mean bill length: Adelie 38.79 mm (151 birds), Chinstrap 48.83 mm (68), Gentoo 47.50 mm (123). The Adelie are the largest group and have the shortest bills, so they pull the mean down. The weighted sum is 15 020.2 mm, not 15 021.3, because the three means are rounded; both give 43.92.
@@ -1247,13 +1247,13 @@ hideInToc: true
 </template>
 <template #answer>
 
-(100 × 40 + 300 × 48) ÷ 400 = 46 mm.
+18 400 ÷ 400 = 46 mm.
 
 </template>
 </QuickCheck>
 
 <!--
-**Say:** 18 400 ÷ 400 = 46: the 300 count three times as often as the 100. 44 is the plain mean of the two means.
+**Say:** (100 × 40 + 300 × 48) ÷ 400 = 18 400 ÷ 400 = 46: the 300 count three times as often as the 100. 44 is the plain mean of the two means.
 (~1 min)
 -->
 
@@ -1264,7 +1264,7 @@ class: demo
 
 # Mean Body Mass on Three Islands, Split by **Species**
 
-<div class="note-text">Bar width: the birds measured. Confounder: a third column that goes with both.</div>
+<div class="note-text">Bar width is the number of birds. A confounder is a third column that goes with both.</div>
 
 <SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" color-by="stratum" instruction="Split the islands by species; watch the widths." class="fig-fill mt-sm" />
 
@@ -1284,10 +1284,10 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_r_two.svg">
 
-<div class="note-text mt-sm"><em>r</em>: from −1 to +1. Filled: same side of both means. Its sign: the larger count.</div>
+<div class="note-text mt-sm">Filled points lie on the same side of both means. The larger count gives <em>r</em> its sign.</div>
 
 <!--
-**Say:** now two columns at once. r says how closely two columns follow a line: its size, how close to a line; its sign here, the larger count, same side or opposite. The two lines are the two means. A filled point is on the same side of both: a long flipper and a heavy bird, or a short one and a light bird. An open point is on opposite sides. Flipper and mass: 297 of 342 on the same side, 45 opposite, r = +0.87. Bill length and depth: 107 and 235, r = −0.24. r adds the products of the two deviations, so a bird far from both means counts more than one near them; the count agrees with the sign here, it does not have to.
+**Say:** now two columns at once. r runs from −1 to +1. It says how closely two columns follow a line: its size, how close to a line; its sign here, the larger count, same side or opposite. The two lines are the two means. A filled point is on the same side of both: a long flipper and a heavy bird, or a short one and a light bird. An open point is on opposite sides. Flipper and mass: 297 of 342 on the same side, 45 opposite, r = +0.87. Bill length and depth: 107 and 235, r = −0.24. r adds the products of the two deviations, so a bird far from both means counts more than one near them; the count agrees with the sign here, it does not have to.
 **If asked:** the formula is in For the Curious.
 (~2.5 min)
 -->
@@ -1299,7 +1299,7 @@ class: demo
 
 # Bill Depth Against Bill Length, by **Species**
 
-<div v-click class="note-text">Simpson's paradox: a relation that reverses when the table is split into groups.</div>
+<div v-click class="note-text">Simpson's paradox is a relation that reverses when the table is split into groups.</div>
 
 <SplitScatter src="p8_penguins" field="length_depth_species" unit="mm" x-label="bill length (mm)" y-label="bill depth (mm)" instruction="Guess the sign of r, then split by species." class="fig-fill mt-sm" />
 
@@ -1327,7 +1327,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">An experiment assigns the treatment at random: no third column goes with it.</div>
+<div class="note-text mt-sm">An experiment assigns the treatment at random, so no third column goes with it.</div>
 
 <!--
 **Say:** cause: a change in one thing that brings a change in another. Species goes with the island, body mass, bill length and bill depth; the birds are adults at study nests, in the egg stage. Nobody assigned a bird to an island or a bill to a bird: the table is an observation.
@@ -1427,7 +1427,7 @@ hideInToc: true
   = −0.80
 " />
 
-<div class="note-text mt-md">The first four measured birds: lengths 39.1, 39.5, 40.3, 36.7 mm; depths 18.7, 17.4, 18.0, 19.3 mm; means 38.9 and 18.35 mm. Four birds of one species: −0.80; all 151 Adelie: +0.39.</div>
+<div class="note-text mt-md">The first four measured birds have lengths 39.1, 39.5, 40.3, 36.7 mm and depths 18.7, 17.4, 18.0, 19.3 mm, with means 38.9 and 18.35 mm. These four give −0.80; all 151 Adelie give +0.39.</div>
 
 ---
 hideInToc: true
@@ -1509,7 +1509,7 @@ hideInToc: true
   \text{men} = (512 + 353 + 120 + 138 + 53 + 22) \div 2691 = 44.5\%
 " />
 
-<div class="note-text mt-sm">Admitted: 557 women, 1198 men. Simpson's paradox. The confounder: the department each applicant chose.</div>
+<div class="note-text mt-sm">557 women and 1198 men were admitted. The confounder is the department each applicant chose.</div>
 
 <!--
 **Say:** each product, rounded to whole people, is that department's admitted count. 51% of the men and 7% of the women applied to A and B, the two departments that admit most. The plain means of the six rates: 38.1% for men, 41.7% for women.
