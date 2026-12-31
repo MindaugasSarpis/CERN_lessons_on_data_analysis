@@ -404,12 +404,12 @@ hideInToc: true
 
 <div class="note-text mt-md">
 
-The variance is the sum of the squares divided by N − 1, since $\bar{x}$ came from these values. Its unit is mm².
+The variance is the sum of the squares divided by N − 1. Its unit is mm².
 
 </div>
 
 <!--
-**Say:** not by N: the next slide checks why. The four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it.
+**Say:** N − 1, since $\bar{x}$ came from these same values; not N: the next slide checks why. The four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it.
 **If asked:** the reason, with the numbers of a draw, is in For the Curious.
 (~2.5 min)
 -->
@@ -553,7 +553,7 @@ class: demo
 
 # The Bills Within One s of the **Mean**
 
-<div class="note-text">The band runs <em>k</em> times <em>s</em> either side of the mean. The mean is 43.92 mm, <em>s</em> = 5.46 mm.</div>
+<div class="note-text">The band runs <em>k</em> times <em>s</em> = 5.46 mm either side of the mean, 43.92 mm.</div>
 
 <SpreadBand src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm" x-label="bill length (mm)" instruction="Guess the share inside, then count; move k." class="fig-fill mt-sm" />
 
@@ -579,10 +579,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Half the values lie below the median. With an even count, it is the mean of the middle two.</div>
+<div class="note-text mt-sm">Half the values lie below the median.</div>
 
 <!--
-**Say:** sorting first, then counting to the middle: 342 ÷ 2 = 171, so the 171st and the 172nd. The means: 38.9 mm for the four, 43.92 mm for the 342.
+**Say:** with an even count, the median is the mean of the middle two. Sorting first, then counting to the middle: 342 ÷ 2 = 171, so the 171st and the 172nd. The means: 38.9 mm for the four, 43.92 mm for the 342.
 (~2 min)
 -->
 
@@ -622,10 +622,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">A percentile is the value that share of the way along the sorted list. The quartiles are the 25th and 75th.</div>
+<div class="note-text mt-md">A percentile is the value that share of the way along the sorted list.</div>
 
 <!--
-**Say:** the rule: count share × N places along the sorted values; a whole number, halfway between that value and the next; otherwise the next value up. 5%: 17.1 places, the 18th value; 25%: 85.5, the 86th; 50%: 171, the 171st and 172nd; 75%: 256.5, the 257th; 95%: 324.9, the 325th.
+**Say:** the quartiles are the 25th and 75th percentiles. The rule: count share × N places along the sorted values; a whole number, halfway between that value and the next; otherwise the next value up. 5%: 17.1 places, the 18th value; 25%: 85.5, the 86th; 50%: 171, the 171st and 172nd; 75%: 256.5, the 257th; 95%: 324.9, the 325th.
 (~1.5 min)
 -->
 
@@ -636,7 +636,7 @@ class: demo
 
 # A Box Plot of the 342 Body **Masses**
 
-<div class="note-text">The box holds the middle half of the birds. The whiskers reach the last values within 1.5 box lengths.</div>
+<div class="note-text">The box holds the middle half. The whiskers reach the last values within 1.5 box lengths.</div>
 
 <MeanMedianDrag src="p8_penguins" field="body_mass_g" unit="g" x-label="body mass (g)" :typo-from="6300" :typo-to="63000" :add-value="-999" mode="quart" hold-axis keep-box instruction="Press a mistake and read the box and the whiskers." class="fig-fill mt-sm" />
 
@@ -660,13 +660,13 @@ hideInToc: true
 </template>
 <template #answer>
 
-Mean 4195 g, s 826 g; median and quartiles stay.
+The mean (4195 g) and s (826 g) change.
 
 </template>
 </QuickCheck>
 
 <!--
-**Say:** the median and the quartiles read a place in the sorted list; the lightest bird stays the lightest.
+**Say:** the median and the quartiles stay: they read a place in the sorted list; the lightest bird stays the lightest.
 (~1 min)
 -->
 
@@ -918,7 +918,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">The truth is in the rows, the test result in the columns. People without symptoms, from Cochrane review CD013705 (2025).</div>
+<div class="note-text mt-sm">People without symptoms, from Cochrane review CD013705 (2025).</div>
 
 <!--
 **Say:** a rapid antigen test on people without symptoms, from a Cochrane review: a new table, of people. A 2 × 2 table: truth in the rows, decision in the columns.
@@ -1054,7 +1054,7 @@ class: room
 
 <div class="card card-primary pad-compact mt-md">
 
-Toss a coin five times. Five heads: stand up.
+Stand up if five tosses all give heads.
 
 </div>
 
@@ -1247,13 +1247,13 @@ hideInToc: true
 </template>
 <template #answer>
 
-(100 × 40 + 300 × 48) ÷ 400 = 46 mm.
+18 400 ÷ 400 = 46 mm.
 
 </template>
 </QuickCheck>
 
 <!--
-**Say:** 18 400 ÷ 400 = 46: the 300 count three times as often as the 100. 44 is the plain mean of the two means.
+**Say:** (100 × 40 + 300 × 48) ÷ 400 = 18 400 ÷ 400 = 46: the 300 count three times as often as the 100. 44 is the plain mean of the two means.
 (~1 min)
 -->
 
@@ -1284,10 +1284,10 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_r_two.svg">
 
-<div class="note-text mt-sm"><em>r</em> runs from −1 to +1. Filled points lie on the same side of both means. The larger count gives the sign.</div>
+<div class="note-text mt-sm">Filled points lie on the same side of both means. The larger count gives <em>r</em> its sign.</div>
 
 <!--
-**Say:** now two columns at once. r says how closely two columns follow a line: its size, how close to a line; its sign here, the larger count, same side or opposite. The two lines are the two means. A filled point is on the same side of both: a long flipper and a heavy bird, or a short one and a light bird. An open point is on opposite sides. Flipper and mass: 297 of 342 on the same side, 45 opposite, r = +0.87. Bill length and depth: 107 and 235, r = −0.24. r adds the products of the two deviations, so a bird far from both means counts more than one near them; the count agrees with the sign here, it does not have to.
+**Say:** now two columns at once. r runs from −1 to +1. It says how closely two columns follow a line: its size, how close to a line; its sign here, the larger count, same side or opposite. The two lines are the two means. A filled point is on the same side of both: a long flipper and a heavy bird, or a short one and a light bird. An open point is on opposite sides. Flipper and mass: 297 of 342 on the same side, 45 opposite, r = +0.87. Bill length and depth: 107 and 235, r = −0.24. r adds the products of the two deviations, so a bird far from both means counts more than one near them; the count agrees with the sign here, it does not have to.
 **If asked:** the formula is in For the Curious.
 (~2.5 min)
 -->
