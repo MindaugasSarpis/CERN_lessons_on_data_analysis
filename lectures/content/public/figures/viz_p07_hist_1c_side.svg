@@ -1820,7 +1820,7 @@ L 454.611475 316.45952
    </g>
    <g id="text_14">
     <!-- mean 10.4 °C -->
-    <g style="fill: #fb9584" transform="translate(298.881278 25.220069) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(298.881278 25.220069) scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Regular-51" d="M 3104 0 
 L 1773 0 
@@ -1905,7 +1905,7 @@ z
    <g id="line2d_119">
     <path d="M 295.774267 316.45952 
 L 295.774267 16.220069 
-" clip-path="url(#pc6b1633da3)" style="fill: none; stroke: #fb9584; stroke-width: 1.2"/>
+" clip-path="url(#pc6b1633da3)" style="fill: none; stroke: #8ff2b0; stroke-width: 1.2"/>
    </g>
   </g>
  </g>

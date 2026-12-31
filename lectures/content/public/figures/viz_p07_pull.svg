@@ -1970,21 +1970,21 @@ L -2.2 -0
    <g id="LineCollection_2">
     <path d="M 512.188209 40.576474 
 L 512.188209 21.854877 
-" clip-path="url(#pb32d2074d0)" style="fill: none; stroke: #fb9584; stroke-width: 1.1"/>
+" clip-path="url(#pb32d2074d0)" style="fill: none; stroke: #8ff2b0; stroke-width: 1.1"/>
    </g>
    <g id="line2d_107">
     <defs>
-     <path id="me2fbb57409" d="M 2.2 0 
+     <path id="mc9d16de137" d="M 2.2 0 
 L -2.2 -0 
-" style="stroke: #fb9584; stroke-width: 1.1"/>
+" style="stroke: #8ff2b0; stroke-width: 1.1"/>
     </defs>
     <g clip-path="url(#pb32d2074d0)">
-     <use xlink:href="#me2fbb57409" x="512.188209" y="40.576474" style="fill: #fb9584; stroke: #fb9584; stroke-width: 1.1"/>
+     <use xlink:href="#mc9d16de137" x="512.188209" y="40.576474" style="fill: #8ff2b0; stroke: #8ff2b0; stroke-width: 1.1"/>
     </g>
    </g>
    <g id="line2d_108">
     <g clip-path="url(#pb32d2074d0)">
-     <use xlink:href="#me2fbb57409" x="512.188209" y="21.854877" style="fill: #fb9584; stroke: #fb9584; stroke-width: 1.1"/>
+     <use xlink:href="#mc9d16de137" x="512.188209" y="21.854877" style="fill: #8ff2b0; stroke: #8ff2b0; stroke-width: 1.1"/>
     </g>
    </g>
    <g id="line2d_109">
@@ -2057,7 +2057,7 @@ z
    </g>
    <g id="line2d_110">
     <defs>
-     <path id="m329f8526f9" d="M 0 2.1 
+     <path id="md2e982dac6" d="M 0 2.1 
 C 0.556927 2.1 1.091118 1.878731 1.484924 1.484924 
 C 1.878731 1.091118 2.1 0.556927 2.1 0 
 C 2.1 -0.556927 1.878731 -1.091118 1.484924 -1.484924 
@@ -2067,10 +2067,10 @@ C -1.878731 -1.091118 -2.1 -0.556927 -2.1 0
 C -2.1 0.556927 -1.878731 1.091118 -1.484924 1.484924 
 C -1.091118 1.878731 -0.556927 2.1 0 2.1 
 z
-" style="stroke: #fb9584; stroke-width: 0.8"/>
+" style="stroke: #8ff2b0; stroke-width: 0.8"/>
     </defs>
     <g clip-path="url(#pb32d2074d0)">
-     <use xlink:href="#m329f8526f9" x="512.188209" y="31.215675" style="fill: #fb9584; stroke: #fb9584; stroke-width: 0.8"/>
+     <use xlink:href="#md2e982dac6" x="512.188209" y="31.215675" style="fill: #8ff2b0; stroke: #8ff2b0; stroke-width: 0.8"/>
     </g>
    </g>
   </g>
@@ -2832,7 +2832,7 @@ L 678.71952 120.712596
    </g>
    <g id="text_22">
     <!-- +1.7 bars -->
-    <g style="fill: #fb9584" transform="translate(519.188209 133.689191) scale(0.115 -0.115)">
+    <g style="fill: #8ff2b0" transform="translate(519.188209 133.689191) scale(0.115 -0.115)">
      <defs>
       <path id="STIXGeneral-Regular-e" d="M 4070 1408 
 L 2400 1408 
@@ -2927,7 +2927,7 @@ z
    </g>
    <g id="line2d_191">
     <defs>
-     <path id="m7b554af673" d="M 0 2.6 
+     <path id="mb68df9f05c" d="M 0 2.6 
 C 0.689528 2.6 1.350908 2.326048 1.838478 1.838478 
 C 2.326048 1.350908 2.6 0.689528 2.6 0 
 C 2.6 -0.689528 2.326048 -1.350908 1.838478 -1.838478 
@@ -2937,10 +2937,10 @@ C -2.326048 -1.350908 -2.6 -0.689528 -2.6 0
 C -2.6 0.689528 -2.326048 1.350908 -1.838478 1.838478 
 C -1.350908 2.326048 -0.689528 2.6 0 2.6 
 z
-" style="stroke: #fb9584; stroke-width: 0.8"/>
+" style="stroke: #8ff2b0; stroke-width: 0.8"/>
     </defs>
     <g clip-path="url(#p005ad65068)">
-     <use xlink:href="#m7b554af673" x="512.188209" y="130.814191" style="fill: #fb9584; stroke: #fb9584; stroke-width: 0.8"/>
+     <use xlink:href="#mb68df9f05c" x="512.188209" y="130.814191" style="fill: #8ff2b0; stroke: #8ff2b0; stroke-width: 0.8"/>
     </g>
    </g>
   </g>
