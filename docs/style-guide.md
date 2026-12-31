@@ -189,6 +189,15 @@ the same words.
 - **Colour carries one meaning each**: the accent for the thing being
   discussed, `--warn` for a failure, `--ok` for a check that passed, `--dim`
   for reference lines, labels and captions only. Body text is `--fg`.
+  The one item a slide reads out (a marked bin, pull, group, outlier, row or
+  word) is drawn in `--mark` (mint, the value of `--c3`; `style.MARK` in
+  figures). `--accent` is for the deck's own furniture and for the thing
+  discussed in the text: title emphasis, links, the part bar, the key number
+  of a card. On a slide that marks an item no series is mint. Series colours
+  c2–c6 tell series apart inside one figure or demo and carry no meaning
+  across the course; a quantity keeps its colour within a lecture; `--c6` is
+  used last and never beside `--warn` (S1, 31 Dec 2026; the `--mark` aliases
+  come with r27-s1b).
 - **Anything a figure shows for the first time** (an error bar, a fit, a
   residual, a log axis, a density, a box plot's whiskers) gets its explainer
   slide where it first appears (10 Nov 2026).
