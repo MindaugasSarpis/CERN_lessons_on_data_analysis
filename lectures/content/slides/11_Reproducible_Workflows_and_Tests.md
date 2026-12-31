@@ -136,7 +136,7 @@ class: room
 
 # The Mean of July–December 2026 by Two Written **Procedures**
 
-<div class="note-text mt-sm">The left half follows procedure A, the right half B. After three minutes, call out your mean.</div>
+<div class="note-text mt-sm">The left half uses procedure A, the right half B, for three minutes.</div>
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -156,7 +156,7 @@ class: room
 </div>
 
 <!--
-**Do:** hand out the half-sheets (lecture page, "For the lecturer"): left half A, right half B; three minutes; write every number called out on the board, then click.
+**Do:** hand out the half-sheets (lecture page, "For the lecturer"): left half A, right half B; three minutes, then each pair calls out its mean; write every number on the board, then click.
 **Say:** the table is NASA's own row for 2026; `***` stands for a month not yet published. Procedure A does not say what to do with it, so the room gave more than one answer.
 **Ask:** which sentence would you add to A?
 (~6 min)
@@ -219,10 +219,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A <strong>checksum</strong> is one number computed from every byte. Both files change monthly, so the README records it with the date.</div>
+<div class="note-text mt-sm">A <strong>checksum</strong> is one number computed from every byte of a file.</div>
 
 <!--
-**Say:** a download is the one step the chain cannot repeat: both files grow every month, and the same address serves another file. So the two raw files are kept, never edited, with the day they were fetched.
+**Say:** the README records each checksum with the date. A download is the one step the chain cannot repeat: both files grow every month, and the same address serves another file. So the two raw files are kept, never edited, with the day they were fetched.
 **If asked:** the download is one line, `curl -L -o data/raw/gistemp.csv https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv`. The version in an address names the method, not the month: HadCRUT 5.2.0.0 ends in September 2026, GISTEMP (v4) in November.
 (~2 min)
 -->
@@ -236,7 +236,7 @@ class: demo
 
 <TextBytes mode="sum" src="p12_row" checksum-label="checksum: last byte of the sum" instruction="Change the last digit; read the sum and its last byte." class="fig-fill mt-sm" />
 
-<div class="note-text mt-sm">The last byte is the remainder after dividing by 256. sha256 does the same job with 64 hexadecimal digits.</div>
+<div class="note-text mt-sm">The last byte is the remainder after dividing by 256.</div>
 
 <!--
 **Do:** the row of December 2024 with its line end: 38 bytes, sum 1865 = 7 × 256 + 73, checksum 73. Press "1884487 → 1884488": sum 1866, checksum 74.
@@ -263,7 +263,7 @@ $ python scripts/yearly_hadcrut.py
 
 </div>
 
-<div class="note-text mt-md">HadCRUT5's own annual file gives 2026 a value, 1.13 °C, from nine months, with no mark.</div>
+<div class="note-text mt-md">HadCRUT5's own annual file gives 2026 1.13 °C from nine months, unmarked.</div>
 
 <!--
 **Say:** `yearly_gistemp.py` reads `data/raw/gistemp.csv` from line 2, keeps `Year` and `J-D`, drops a row with `***`; `yearly_hadcrut.py` reads 2121 months and keeps a year only with all 12. Every step prints what it kept and what it dropped, with the reason. The two files mark an unfinished year in two ways: one with `***`, one not at all.
@@ -345,7 +345,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">The mean is the sum of the values divided by how many there are, here 30.</div>
+<div class="note-text mt-sm">The mean is the sum of the values divided by their number, here 30.</div>
 
 <!--
 **Say:** one subtraction per year, the same number for every year of a series. Each series loses its own mean over 1961–1990, so both are then measured from the same thirty years.
@@ -361,7 +361,7 @@ class: demo
 
 # The Two Series on Their Own Baselines and on 1961–**1990**
 
-<div class="note-text">Over 146 years the two differ on average by 0.083 °C before the move and 0.009 °C after. The trends stay the same.</div>
+<div class="note-text">On average the two differ by 0.083 °C before the move and 0.009 °C after.</div>
 
 <TwoTeams src="p12_two_teams" mode="series" :year="2024" sync-id="series" class="fig-fill mt-sm" />
 
@@ -394,7 +394,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The line has the smallest sum of squared misses. Its ± comes from their scatter, 0.105 °C.</div>
+<div class="note-text mt-sm">The line minimises the squared misses. Its ± comes from their scatter, 0.105 °C.</div>
 
 </div>
 
@@ -448,7 +448,7 @@ plot: results/two_teams.svg
 
 </div>
 
-<div class="note-text mt-sm">With <code>set -e</code>, a step that fails, with an exit status other than 0, stops the rest.</div>
+<div class="note-text mt-sm">With <code>set -e</code>, a step with an exit status other than 0 stops the rest.</div>
 
 <!--
 **Say:** the five steps in their order, in one file. Anyone with the folder types one line. Without `set -e` a failed step would let the next one read an old file.
@@ -490,7 +490,7 @@ b78354819c20b611…  results/anomalies.csv
 
 </div>
 
-<div class="note-text mt-md">Everything in <code>results/</code> is written by the scripts, so it can be deleted and written again.</div>
+<div class="note-text mt-md">The scripts write all of <code>results/</code>, so it can be deleted and written again.</div>
 
 <!--
 **Live:** in the prepared folder `two-teams` (lecture page, "For the lecturer"), the terminal at 18 pt: the two checksums, `rm -r results`, `bash rebuild.sh`, the checksums again.
@@ -507,7 +507,7 @@ class: demo
 
 # The Seed of a Step That Draws at **Random**
 
-<div class="note-text">The ± is the scatter of 1000 slopes, each fitted to 56 years drawn with repeats. A <strong>seed</strong> is where the draws start.</div>
+<div class="note-text">The ± is the scatter of 1000 resampled slopes. A <strong>seed</strong> is where the draws start.</div>
 
 <SeededDraws src="p12_seeds" class="fig-fill mt-sm" />
 
@@ -528,7 +528,7 @@ class: demo
 
 # Out-of-Date **Steps**
 
-<div class="note-text">A step is out of date when an input, data or script, was saved after its output.</div>
+<div class="note-text">A step is out of date when an input was saved after its output.</div>
 
 <StaleChain src="p12_chain" rules class="fig-fill mt-sm" />
 
@@ -548,12 +548,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-A new download replaces `data/raw/gistemp.csv`. Which of the five steps does not rerun?
+A new `data/raw/gistemp.csv` arrives. Which of the five steps does not rerun?
 
 </template>
 <template #answer>
 
-`yearly_hadcrut.py`: no arrow leads to it from `gistemp.csv`.
+`yearly_hadcrut.py`, which does not read it.
 
 </template>
 </QuickCheck>
@@ -650,7 +650,7 @@ assert 2025 - 1880 + 1 == 147   # AssertionError
 print("never printed")
 ```
 
-<div class="note-text mt-md"><code>assert</code> checks a statement. If it is true, nothing happens. If it is false, the program stops.</div>
+<div class="note-text mt-md">If the statement after <code>assert</code> is false, the program stops.</div>
 
 <!--
 **Do:** press ▶: one line printed, then the error message.
@@ -672,7 +672,7 @@ four = [0.85, 0.89, 1.17, 1.28]
 assert mean(four) == 1.0475, mean(four)   # AssertionError
 ```
 
-<div class="note-text mt-md">A <strong>test</strong> runs the code on an input whose answer is known and asserts that answer.</div>
+<div class="note-text mt-md">A <strong>test</strong> runs code on an input with a known answer and asserts it.</div>
 
 <!--
 **Ask:** before ▶: does it pass?
@@ -688,7 +688,7 @@ class: demo
 
 # How Far the Computed Mean Is from **1.0475**
 
-<div class="note-text">0.85 is stored as 0.84999999999999997780. A test passes when the miss is at most the <strong>tolerance</strong>.</div>
+<div class="note-text">0.85 is stored as 0.84999999999999997780. A test passes when the miss is within the <strong>tolerance</strong>.</div>
 
 <ToleranceWindow src="p12_tolerance" class="fig-fill mt-sm" />
 
@@ -779,7 +779,7 @@ print(trend(years, line))   # 0.2
 assert abs(trend(years, line) - 0.20) <= 1e-9
 ```
 
-<div class="note-text mt-md">The series is made from the answer: 0.02 °C per year is 0.20 °C per decade.</div>
+<div class="note-text mt-md">The series is built from 0.02 °C per year, 0.20 °C per decade.</div>
 
 <!--
 **Say:** nobody knows the true trend of the Earth, so the real series cannot test `trend`. A series made from a chosen slope can: put 0.20 in, get 0.20 out. `trend(years, values)` returns °C per decade; its body is not on the slide, and the test does not need it.
@@ -953,7 +953,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Since 3.12, <code>sum</code> corrects floats for rounding, and 68 of 146 rows of <code>anomalies.csv</code> change their last digit.</div>
+<div class="note-text mt-sm">Since 3.12, <code>sum</code> corrects rounding, and 68 of 146 rows of <code>anomalies.csv</code> change.</div>
 
 <!--
 **Say:** the same numbers, the same line of code, another last digit: their `sum` is 4.19 on 3.11 and 4.1899999999999995 on 3.12; the trend 0.2067 stays 0.2067. The test of the mean with `==` failed here today and passes on a laptop with Python 3.11. An exact comparison of the table does not survive the upgrade; the four digits written in `trends.txt` do. The version of Python is part of the result.
@@ -985,7 +985,7 @@ class: demo
 
 # The Version One Line Installs, by the Date of the **Install**
 
-<div class="note-text">Conda makes the environment from <code>environment.yml</code>. <code>=3.10</code> allows every 3.10.x; a <strong>pin</strong>, <code>=3.10.8</code>, allows that version only.</div>
+<div class="note-text">In <code>environment.yml</code>, <code>=3.10</code> allows any 3.10.x. A <strong>pin</strong>, <code>=3.10.8</code>, allows only that.</div>
 
 <VersionOnDate src="p12_releases" class="fig-fill mt-sm" />
 
@@ -1006,7 +1006,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-`- python=3.14`; conda-forge has 3.14.11 and 3.15.3. Which version does a new environment get now, and after 3.14.12?
+Conda-forge has 3.14.11 and 3.15.3. What does `- python=3.14` install now, and after 3.14.12?
 
 </template>
 <template #answer>
@@ -1094,7 +1094,7 @@ $ shasum -a 256 results/trends.txt
 
 </div>
 
-<div class="note-text mt-md">A <strong>fresh clone</strong> is a new copy of the repository. It holds the files committed to Git, and nothing made from them.</div>
+<div class="note-text mt-md">A <strong>fresh clone</strong> is a new copy of the repository, holding only committed files.</div>
 
 <!--
 **Live:** in the folder of the earlier live slide; seconds, no network.
@@ -1160,7 +1160,7 @@ hideInToc: true
 
 # Sharing Data with **Others**
 
-What a stranger needs to use a file, what must not be published, and how two teams' results compare.
+What others need to use a file, what stays private, and how two teams compare.
 
 <!--
 (~0.5 min)
@@ -1274,7 +1274,7 @@ hideInToc: true
   \text{ratio} = \frac{0.0046}{0.0122} = 0.4
 " />
 
-<div class="note-text mt-md">σ₁ and σ₂ are the ± of the two trends. The ratio is the difference divided by σ.</div>
+<div class="note-text mt-md">σ₁ and σ₂ are the trends' ±. The ratio divides the difference by σ.</div>
 
 <!--
 **Say:** for two independent numbers the squares add, for a difference as for a sum. The ratio is then 0.4: nothing to see.
@@ -1295,10 +1295,10 @@ hideInToc: true
   \text{ratio} = \frac{0.0046}{0.0016} = 2.9
 " />
 
-<div class="note-text mt-md">The two trends are not independent. Both use the same 56 years, and a warm year is warm in both.</div>
+<div class="note-text mt-md">The two trends are not independent: both use the same 56 years.</div>
 
 <!--
-**Say:** subtract first, year by year, then fit. The two misses are not independent, and most of each cancels in the subtraction. The ± of a slope is the scatter about the line over the root of the summed squares of the years' distances from their mean. Both fits use the same 56 years, so the root is the same, 121 years, and σ goes as the scatter. Now the ratio is 2.9.
+**Say:** a warm year is warm in both series. Subtract first, year by year, then fit. The two misses are not independent, and most of each cancels in the subtraction. The ± of a slope is the scatter about the line over the root of the summed squares of the years' distances from their mean. Both fits use the same 56 years, so the root is the same, 121 years, and σ goes as the scatter. Now the ratio is 2.9.
 **Ask:** which of the two slides describes these data? This one: it uses that the years are the same.
 **If asked:** the check on GISTEMP: 0.1053 ÷ 121 = 0.00087 °C per year, 0.0087 per decade. Neighbouring years are alike too: a year's miss and the next year's correlate with r = 0.51, so the 56 years count as about 18; the σ becomes 0.0028 and the ratio 1.6 (For the Curious).
 (~2 min)
