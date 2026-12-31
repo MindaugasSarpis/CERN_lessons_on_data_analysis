@@ -244,7 +244,7 @@ repetitions lie within one standard error and 95% within 1.96. Here
 freedom the shares come from Student's t: 65% within one standard error,
 95% within 2.31. The 95% range of the slope is −0.78 to +2.89 °C per
 decade. 1000 simulated decades (ten values drawn about the fitted line with
-a spread of 0.724 °C, fitted each time) give slopes with a spread of
+a spread of 0.724 °C, fitted each time) give slopes with a scatter of
 0.81; the true slope lies within one of their own standard errors in 629,
 within 2.31 in 950. Zero is inside the range: **ten years do not establish
 the trend.**
@@ -311,7 +311,7 @@ miss of a year and of the next go together a little, r = 0.24. If that
 likeness dies away as r, r², r³ over the following years, the ± grows by
 √((1 + r) ÷ (1 − r)) = 1.28, from 0.057 to 0.073, and z falls from 6.9 to
 5.4; from 1991 (r = 0.19) by 1.22, z from 4.9 to 4.0. Means of blocks of
-misses check it: for blocks of 4 years their spread is 0.56 °C, where
+misses check it: for blocks of 4 years they scatter by 0.56 °C, where
 independent years would give 0.42, for blocks of 8 by 0.29 against 0.30.
 The factor 1.3 is therefore the larger estimate; the trend stays.
 

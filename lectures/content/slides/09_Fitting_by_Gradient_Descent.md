@@ -1507,7 +1507,7 @@ class: fill
 
 Ten values drawn about 7.559 + 0.1052 x with a spread of 0.724 °C, fitted, 1000 times.
 
-Mean slope +1.04, spread 0.81 °C per decade. The true slope, +1.05, lies within one of a decade's own standard errors in 629 of 1000, within 2.31 in 950.
+Mean slope +1.04, scatter 0.81 °C per decade. The true slope, +1.05, lies within one of a decade's own standard errors in 629 of 1000, within 2.31 in 950.
 
 </div>
 
@@ -1529,7 +1529,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Independent uncertainties add in squares, σ² = σ₁² + σ₂²: a difference of two years has a spread of √2 σ<sub>i</sub>.</div>
+<div class="note-text mt-md">Independent uncertainties add in squares, σ² = σ₁² + σ₂²: a difference of two years scatters by √2 σ<sub>i</sub>.</div>
 
 ---
 hideInToc: true
@@ -1574,7 +1574,7 @@ hideInToc: true
   −2 \ln (\text{product}) = \chi^2 − 20 \, \ln \, c
 " />
 
-<div class="note-text mt-md">If each year is spread as a Gaussian about the line, the product of the ten probabilities, the likelihood, is largest where χ² is smallest. ln: the power of <em>e</em> that gives the number after it.</div>
+<div class="note-text mt-md">If each year scatters as a Gaussian about the line, the product of the ten probabilities, the likelihood, is largest where χ² is smallest. ln: the power of <em>e</em> that gives the number after it.</div>
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
