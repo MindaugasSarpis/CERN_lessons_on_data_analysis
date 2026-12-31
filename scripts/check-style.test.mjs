@@ -113,6 +113,15 @@ expect('the 2027 rules do not run on a 2026 deck', null, null, () => {});
 cases.at(-1).opts = { edition2027: false };
 expect('a 2026 deck with card-glass is not flagged', null, null, body(3, (b) => `${b}\n\n<div class="card card-glass">x</div>`));
 cases.at(-1).opts = { edition2027: false };
+// the seminar form: no cover, quote, demos, room, data card or quick checks, and five clips without credit
+cases.push({ name: 'seminar form: the structure rules are left out', rule: null, level: null, change: (d) => {
+  d.splice(0, 17,
+    { body: `<VideoPlayer src="a.mp4" />\n\n${note()}` }, { body: `<VideoPlayer src="b.mp4" />\n\n${note()}` },
+    { body: `<VideoPlayer src="c.mp4" />\n\n${note()}` }, { body: `<VideoPlayer src="d.mp4" />\n\n${note()}` },
+    { body: `<VideoPlayer src="e.mp4" />\n\n${note()}` },
+    { body: `# Recap\n\n| Part | You can now |\n|--|--|\n| Bits | read a byte |\n\n${note()}` });
+}, opts: { form: 'seminar' } });
+cases.push({ name: 'seminar form: a per-slide rule still holds', rule: 'minus', level: 'fail', change: (d) => { d[3].body = d[3].body.replace('0.55 °C', '-0.55 °C'); }, opts: { form: 'seminar' } });
 
 let failed = 0;
 const run = (deck, opts) => checkDeck(sourceSlides(md(deck)), { edition2027: true, week: 9, notation, ...opts });

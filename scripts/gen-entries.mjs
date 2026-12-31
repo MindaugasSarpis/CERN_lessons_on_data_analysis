@@ -30,6 +30,15 @@
  * no slide's own frontmatter uses them (a headmatter key also lands on every
  * slide of the first src). The cover's `aims:` stay in the cover's own
  * frontmatter; an aim outside the course's four is a warning.
+ *
+ * A deck may name a head file (`"head": "NN_Title.head.yaml"` in decks.json,
+ * a file beside its slides): YAML lines of deck-level config for that deck
+ * alone (Lecture 1 of 2027: the stage engine's `stage:` block and the clips'
+ * `videos:` block). They are written into the entry's headmatter after the
+ * keys every deck gets; an `addons:` block in the head file replaces the
+ * default addons. Comment lines and blank lines are left out. The rule of
+ * the headmatter holds for it too: no per-slide keys (`layout`, `class`,
+ * `transition`, `space`, …). A deck without `head` is written as before.
  */
 import { existsSync } from 'node:fs';
 import { readFile, writeFile, readdir, unlink } from 'node:fs/promises';
@@ -51,7 +60,8 @@ const glossaries = await genGlossary(manifest);
 // headmatter block itself, so the lecture's own cover becomes slide 1 —
 // otherwise the headmatter block renders as an empty slide 1 and the cover
 // slips to slide 2.
-function headmatter(title, firstSrc, minutes, extra = []) {
+function headmatter(title, firstSrc, minutes, extra = [], head = []) {
+  const ownAddons = head.some((l) => /^addons:/.test(l));
   return [
     '---',
     'theme: ./theme',
@@ -69,10 +79,12 @@ function headmatter(title, firstSrc, minutes, extra = []) {
     // No `mermaid:` key either — it is not a Slidev config option; mermaid
     // fences render natively.
     'colorSchema: dark',
-    'addons:',
-    '  - slidev-addon-python-runner',
-    // the 3D explainers (<Explain3D name="…" />), pinned to a tag of the toolkit in package.json
-    '  - slidev-addon-explain3d',
+    ...(ownAddons ? [] : [
+      'addons:',
+      '  - slidev-addon-python-runner',
+      // the 3D explainers (<Explain3D name="…" />), pinned to a tag of the toolkit in package.json
+      '  - slidev-addon-explain3d',
+    ]),
     // No `defaults: preload: false` here (the combined 500-slide authoring
     // deck needs it; these per-deck builds don't): it stops Slidev from
     // pre-rendering prev/next (and, after 3s, all) slides, so every FIRST
@@ -86,6 +98,7 @@ function headmatter(title, firstSrc, minutes, extra = []) {
     // nothing reads it (Slidev 53; no slide, layout or component uses it).
     `duration: ${minutes}min`,
     ...extra,
+    ...head,
     `src: ./slides/${firstSrc}`,
     '---',
   ].join('\n');
@@ -112,13 +125,20 @@ function edition2027Config(deck) {
   return [`courseTerm: ${JSON.stringify(term ?? '')}`, `courseWeek: ${week}`];
 }
 
-function entryContent(deck, minutes) {
+// The lines of a deck's head file (see the header), comments and blank lines left out.
+async function headLines(deck) {
+  if (!deck.head) return [];
+  const text = await readFile(join(CONTENT, 'slides', deck.head), 'utf8');
+  return text.split(/\r?\n/).filter((l) => l.trim() && !/^\s*#/.test(l));
+}
+
+function entryContent(deck, minutes, head) {
   const [first, ...rest] = deck.srcs;
   const glossary = glossaries.get(deck.slug);
   const more = [...rest.map((s) => `./slides/${s}`), ...(glossary ? [`./${glossary}`] : [])]
     .map((p) => `\n---\nsrc: ${p}\n---\n`)
     .join('');
-  return `${headmatter(deck.title, first, minutes, edition2027Config(deck))}\n${more}`;
+  return `${headmatter(deck.title, first, minutes, edition2027Config(deck), head)}\n${more}`;
 }
 
 // Clean out stale generated entries (only deck.*.md — never the hand-authored ones).
@@ -147,7 +167,7 @@ async function coverAims(src) {
 }
 
 for (const deck of manifest.decks) {
-  await writeFile(join(CONTENT, `deck.${deck.slug}.md`), entryContent(deck, await plannedMinutes(deck)), 'utf8');
+  await writeFile(join(CONTENT, `deck.${deck.slug}.md`), entryContent(deck, await plannedMinutes(deck), await headLines(deck)), 'utf8');
   const t = await coverTitle(deck.srcs[0]);
   if (t !== deck.title)
     console.warn(`⚠ ${deck.srcs[0]}: cover title ${t === null ? 'missing' : JSON.stringify(t)} ≠ decks.json ${JSON.stringify(deck.title)}`);
