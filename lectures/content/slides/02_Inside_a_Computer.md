@@ -943,7 +943,8 @@ hideInToc: true
 <!--
 **Ask:** before the click: 8 bytes a number; how many MB? (0.73.)
 **Do:** read the machine's row aloud before the hand's.
-**Say:** the question as a student types it, with the file, in three new sessions. All three ran code on the file and gave 3.0 MB for a list, four times the hand's number, and 0.73 MB for an array.
+**Say:** this is a machine check: the same task, typed as a student would, with the file, given to Claude, told to answer as a chat assistant that runs Python, in three new sessions; its answers are checked against ours.
+**Say:** all three ran code on the file and gave 3.0 MB for a list, four times the hand's number, and 0.73 MB for an array.
 (~2.5 min)
 -->
 
@@ -1271,10 +1272,10 @@ class: demo
 <MemoryScale src="p02_memory" view="time" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on "time" with four levels: registers 0.3 ns, cache 3 ns, RAM 100 ns, SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days. "+ hard disk, another computer": hard disk 1.1 years; the grey bar below, another computer (Vilnius–CERN and back), about 4.9 years. "+ tape": about 13 000 years (in "time": about 2 minutes to the first byte). "Size": 500 B to 1 EB, the slow levels are the large ones.
+**Do:** opens on "time" with four levels: registers 0.3 ns, cache 3 ns, RAM 100 ns, SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days. "+ hard disk, another computer": hard disk 1.1 years; the grey bar below, another computer (Vilnius–CERN and back), about 4.4 years. "+ tape": about 13 000 years (in "time": about 2 minutes to the first byte). "Size": 500 B to 1 EB, the slow levels are the large ones.
 **Ask:** before "in human time": RAM, how long? Before the hard disk and the other computer, and before the tape: how long?
 **Say:** a register read takes about one tick of the clock. In the time and size views each long mark is ten times the one before. No linear axis shows 0.3 ns and two minutes together. Another computer is a link, not a level.
-**If asked:** the 46 ms: `ping cern.ch` from Vilnius, 2026; the demo prints beside it the least it can be: 1645 km there and as much back, 3290 km ÷ 200 000 km/s in glass = 16 ms, "in human time" 1.7 years. "In human time" the marks are 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years, 10 000 years, not ten times apart.
+**If asked:** the 42 ms: `ping cern.ch` from Vilnius, 22 December 2026, four answers 41.9–42.1 ms, as printed in Lecture 13; the demo prints beside it the least it can be: 1645 km there and as much back, 3290 km ÷ 200 000 km/s in glass = 16 ms, "in human time" 1.7 years. "In human time" the marks are 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years, 10 000 years, not ten times apart.
 (~3 min)
 -->
 

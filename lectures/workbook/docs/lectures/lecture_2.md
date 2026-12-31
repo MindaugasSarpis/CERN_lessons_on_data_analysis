@@ -290,13 +290,12 @@ The levels of memory trade speed for size: registers take about 0.3 ns
 tape a few minutes to the first byte (2 minutes in the demo). With a
 register read stretched to one second, RAM takes 5.6 minutes, the SSD 3.9
 days, the hard disk 1.1 years and the tape about 13 000 years; a round trip
-from Vilnius to CERN, 46 ms, would be 4.9 years. Another computer is a link,
+from Vilnius to CERN, 42 ms, would be 4.4 years. Another computer is a link,
 not a level of memory: the demo draws it under a rule and leaves it out of
-"slowest level" and the ratio. The 46 ms was measured with `ping cern.ch`
-from Vilnius in 2026. The distance gives a lower bound: 1645 km there and as
+"slowest level" and the ratio. The 42 ms was measured with `ping cern.ch` from Vilnius on 22 December 2026: four answers from 41.9 to 42.1 ms, the run Lecture 13 prints. The distance gives a lower bound: 1645 km there and as
 much back are 3290 km, and light in glass covers 200 000 km a second, so the
 round trip takes at least 16 ms (1.7 years in the stretched time). The rest
-of the 46 ms is cable that does not run straight, and the machines on the
+of the 42 ms is cable that does not run straight, and the machines on the
 way. The other latencies are orders of magnitude, not
 measurements of this laptop.
 

@@ -1265,9 +1265,9 @@
   "how": "Julian years"
  },
  "network_ping_ms": {
-  "value": 46.0,
+  "value": 42.0,
   "unit": "ms",
-  "how": "measured: `ping cern.ch` from Vilnius, 2026, the best of the pings, the lecturer's connection (lectures/workbook/parked/lectures/lecture_15.md)"
+  "how": "measured: `ping cern.ch` from Vilnius, 22 December 2026, four answers 41.9 to 42.1 ms, as printed in Lecture 13"
  },
  "network_ping_public_ms": {
   "value": 41.1,
@@ -1288,9 +1288,9 @@
   "how": "there and back along the great circle at 200 000 km/s (light in glass)"
  },
  "human_network_years": {
-  "value": 4.86,
+  "value": 4.44,
   "unit": "years",
-  "how": "46 ms x K"
+  "how": "42 ms x K"
  },
  "human_network_floor_years": {
   "value": 1.74,
