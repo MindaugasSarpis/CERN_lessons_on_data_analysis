@@ -277,10 +277,10 @@ difference is "0.00 to 0.03" depending on the period chosen, which is
 true: the two series do not drift by the same amount, so the difference in
 one year depends on the period both are moved to.
 
-The three checks of slide 36: which period each number is on; a known
-answer (a series compared with a copy of itself moved by 0.10 must differ
-by nothing on any baseline; a method that reports 0.10 has measured the
-baseline); the count of years, 146.
+The three checks of slide 36: a known answer (a series compared with a
+copy of itself moved by 0.10 must differ by nothing on any baseline; a
+method that reports 0.10 has measured the baseline); the subtraction by
+hand on 1961–1990, 1.18 and 1.18 °C; which period each number is on.
 
 The run from memory answers a different question: it names two remembered
 numbers on two baselines and a third from a press release, ran no code,
