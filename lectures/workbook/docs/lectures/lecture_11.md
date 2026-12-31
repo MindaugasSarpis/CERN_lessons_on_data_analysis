@@ -19,7 +19,7 @@ checksum), [Python and Environments](lecture_4.md) (`environment.yml`),
 [Describing Data and Probability](lecture_7.md) (the mean),
 [Uncertainty of a Measurement](lecture_8.md) (| |, the size of a number;
 ±, and the ± of two independent numbers added or subtracted, restated on
-slide 52), [Fitting by Gradient Descent](lecture_9.md) (a slope), A Signal on a
+slides 53–54), [Fitting by Gradient Descent](lecture_9.md) (a slope), A Signal on a
 Background (a known answer, an independent analysis).
 **Used later in:** the Algorithms seminar (a test with a known answer added to the project's chain),
 From a Laptop to the Grid (independent steps side by side), the Machine Learning seminar (a classmate's repository rebuilt),
@@ -27,35 +27,36 @@ the presentations.
 
 ## What the lecture covers
 
-1. **Opening** (slides 1–4): the two files, GISTEMP v4 and HadCRUT5; the
+1. **Opening** (slides 1–5): the two files, GISTEMP v4 and HadCRUT5, one slide each; the
    results deleted and rebuilt by one command.
-2. **A Chain of Files** (slides 5–22): one mean by two written procedures
+2. **A Chain of Files** (slides 6–23): one mean by two written procedures
    (with the room); the procedure as a script; the five steps; the two
    downloads and their checksums; a byte sum by hand (demo); the rows each
    table drops; the baseline of a reference period; both series moved to
    1961–1990 (demo); the trend and its line; `rebuild.sh`; results deleted
    and rebuilt (live); the seed of a step that draws at random (demo); out-of-date
    steps (demo); the chain as rules.
-3. **Tests** (slides 23–35): the mean of four years by hand; `assert`; a
+3. **Tests** (slides 24–37): the mean of four years by hand; `assert`; a
    test that fails on a correct function; the size of a difference and a
    tolerance chosen by the room (demo); the comparison as code; which test
    stops a wrong mean; a test with a known answer; four tests
    on a trend function with a planted mistake (demo); the seven tests of
-   the chain; the machine check.
-4. **Environments** (slides 36–45): Python 3.12 changed the last digit of
+   the chain; the machine check, and its checks as verification and
+   validation.
+4. **Environments** (slides 38–47): Python 3.12 changed the last digit of
    a mean; two packages asked for, 80 to 86 installed; the version one line
    installs, by date (demo); an environment made from the file alone; a
    fresh clone (live); what goes into Git; three rebuilds and what each showed;
    a preserved ATLAS search run again.
-5. **Sharing Data with Others** (slides 46–53): FAIR on the two files; what counts as
+5. **Sharing Data with Others** (slides 48–55): FAIR on the two files; what counts as
    personal data (with the room); reproducible, replicable, robust,
    generalisable; the yearly difference of the two teams, with a line from
-   four start years (demo); the ± of the difference of the two trends; the
-   answer.
-6. **Recap** (54), **For the Curious** (55–68), **Check Yourself**
-   (69–76), Glossary and Symbols.
+   four start years (demo); the ± of the difference of the two trends, as if
+   independent and then from the yearly differences; the answer.
+6. **Recap** (56), **For the Curious** (57–70), **Check Yourself**
+   (71–78), Glossary and Symbols.
 
-Five **Quick Check** slides (12, 21, 33, 40, 49) state a task; the answer
+Four **Quick Check** slides (13, 22, 34, 42) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
@@ -76,7 +77,7 @@ number from the files pushed through, and a check.
 
 ## Lecture notes
 
-### The data and the question (slides 1–4)
+### The data and the question (slides 1–5)
 
 Two files, fetched on 17 December 2026 and committed with their checksums
 (the course's repository keeps them in `figures/data/p12/`; the number in a
@@ -101,38 +102,38 @@ folder's name is the lecture's id, not its week):
   Government Licence v3, © British Crown Copyright, Met Office; cite
   Morice et al. (2021), J. Geophys. Res. Atmos. 126, e2019JD032361. The
   annual file in the same folder gives the 95% interval of each year that
-  slide 51 draws as a band.
+  slide 52 draws as a band.
 
 Both addresses are replaced in place every month and past values are
 revised: the same address will serve another file next month. That is why
 the copies are kept, never edited, with their date.
 
-The opening object (slide 4) is the end of the lecture shown first:
+The opening object (slide 5) is the end of the lecture shown first:
 `results/` deleted, `bash rebuild.sh`, and `trends.txt` back with the same
 checksum: +0.2021 ± 0.0087 and +0.2067 ± 0.0086 °C per decade, a difference
-of 0.0046, to which the file gives no ± (slide 52 does). The question,
+of 0.0046, to which the file gives no ± (slides 53–54 does). The question,
 asked aloud and left open: what must another person have to get this line
 on their own laptop?
 
-### A Chain of Files (slides 5–22)
+### A Chain of Files (slides 6–23)
 
-The two procedures (slide 6) differ in one sentence. A ("add the six
+The two procedures (slide 7) differ in one sentence. A ("add the six
 values, divide by 6") meets `***` and leaves the reader to decide; B ("add
 the values that are numbers, divide by how many you added") gives
 7.33 ÷ 5 = 1.47 from everyone. A gives 1.22 from those who skip the mark
 and divide by 6, 1.47 from those who repair the procedure, and nothing
 from those who stop. For the whole year, the same choice gives 1.31 (÷ 11)
 or 1.20 (÷ 12); NASA's own `J-D` column writes `***`, its `D-N` column
-(December to November) 1.29. A script (slide 7) is a procedure with
+(December to November) 1.29. A script (slide 8) is a procedure with
 nothing left open.
 
-The chain (slide 8): `yearly_gistemp.py` and `yearly_hadcrut.py` make one
+The chain (slide 9): `yearly_gistemp.py` and `yearly_hadcrut.py` make one
 row per year from each raw file; `baseline.py` moves both to 1961–1990 and
 keeps the years in both tables; `trend.py` fits the line through
 1970–2025 and writes `trends.txt`; `plot.py` draws the figure. Each step
 reads files and writes one; nothing is typed by hand in between.
 
-A checksum (slides 9, 10) is a short number computed from every byte of a
+A checksum (slides 10, 11) is a short number computed from every byte of a
 file. The sum of the bytes is one that can be done by hand: the row of
 December 2024 with its line end has 38 bytes summing to 1865 = 7 × 256 +
 73, so its checksum is 73; one digit changed (1884487 → 1884488) gives 1866
@@ -140,11 +141,11 @@ and 74. Two different files can share a byte sum; sha256, the checksum
 used, gives 64 hexadecimal digits that two different files practically
 never share. Equal checksums: equal files.
 
-The yearly tables (slide 11) say what they dropped: GISTEMP's 2026 (its
+The yearly tables (slide 12) say what they dropped: GISTEMP's 2026 (its
 `J-D` is `***`), HadCRUT5's 2026 (nine months only; HadCRUT5 marks nothing,
 it simply has fewer rows). 146 years are in both tables, 1880–2025.
 
-The baseline (slides 13–15). Zero on an anomaly axis is not 0 °C but the
+The baseline (slides 14–16). Zero on an anomaly axis is not 0 °C but the
 mean of thirty chosen years: 1951–1980 for NASA, 1961–1990 for the Met
 Office. On NASA's scale 1961–1990 were 0.0997 °C warmer, so the same year
 gets a smaller number from the Met Office: 2024 is 1.28 °C in GISTEMP and
@@ -155,7 +156,7 @@ shifts a whole line; it cannot tilt it, so both trends stay the same in
 both states. HadCRUT5's mean over its own reference period is 0.008 °C and
 not 0, because each team sets its zero month by month and place by place.
 
-The trend (slide 16) is the slope of the least-squares line through
+The trend (slide 17) is the slope of the least-squares line through
 1970–2025: +0.2021 °C per decade for GISTEMP, 1.11 °C over the 5.5
 decades. Its ± (0.0087) is computed from the scatter of the years about
 the line; neighbouring years are not independent, so the published
@@ -163,11 +164,11 @@ uncertainty of such a trend is larger. The largest misses: 2024, 0.26 °C
 above the line; 1993, 0.16 °C below, after the eruption of Pinatubo in
 June 1991.
 
-`rebuild.sh` (slide 17) runs the five steps in order and then the tests;
+`rebuild.sh` (slide 18) runs the five steps in order and then the tests;
 `set -e` on its first line stops it at the first step that fails, so a
 later step never reads an old file.
 
-A step that draws at random (slide 19) breaks "rebuild, the same checksum",
+A step that draws at random (slide 20) breaks "rebuild, the same checksum",
 unless it names its seed. The example is a second way to the ± of GISTEMP's
 trend: draw 56 of the 56 years at random, each put back, so that a year may
 come twice; fit the line to the drawn years; do it 1000 times. The scatter
@@ -177,24 +178,24 @@ files with different checksums; six such runs, recorded on 31 December 2026,
 gave 0.0090 to 0.0101. With the seed 2027 both runs drew 1976,
 1995, 1970, …, gave ± 0.0094 and the same checksum (`ba818f81bce68d1b…`). A
 computer's random numbers come from a rule, each from the one before, and
-the seed is where the rule starts (slide 60 runs such a rule by hand: 7 → 6
+the seed is where the rule starts (slide 62 runs such a rule by hand: 7 → 6
 → 1 → 8 → …; a number becomes a year by the whole part of number ÷ 16 × 56,
 so 1 gives 3.5, 3, and 1973). A seed makes the digits repeat; it does not
 make them truer: seed 1 gives 0.0098. A ± from 1000 draws is itself
 uncertain by about 1 ÷ √2000 = 2%, 0.0002, which is the size of these
-differences. All of them lie a little above the 0.0087 of slide 16, which
+differences. All of them lie a little above the 0.0087 of slide 17, which
 takes the scatter as the same in every year; the last 14 years scatter more
 about the line, 0.12 °C against 0.09 to 0.10. The program is
 `figures/data/p12/trend_resampled.py` in the course's repository.
 
-Out of date (slides 20, 21): a step
+Out of date (slides 21, 22): a step
 whose input was saved after its output. After a new `gistemp.csv`,
-`yearly_hadcrut.py` does not rerun; the other four do. A rule (slide 22)
+`yearly_hadcrut.py` does not rerun; the other four do. A rule (slide 23)
 writes one arrow of the diagram as input, output and script; Snakemake
 and Make read such rules, draw the chain and run only what is out of
 date. The seminar does this.
 
-### Tests (slides 23–33)
+### Tests (slides 24–34)
 
 A test compares a result with a number known from outside the code. The
 mean of 2021–2024 in GISTEMP, (0.85 + 0.89 + 1.17 + 1.28) ÷ 4 = 4.19 ÷ 4 =
@@ -208,7 +209,7 @@ On Python 3.12 and later, `assert mean(four) == 1.0475` fails with
 and their sum is rounded once more. The function is right; `==` asks for
 more digits than a floating-point number can promise. The comparison that
 works asks for the size of the difference, |result − expected|, to be at
-most a tolerance (slides 27, 28). On slide 27 the room drags the
+most a tolerance (slides 28, 29). On slide 28 the room drags the
 tolerance along a logarithmic axis: at 0 (`==`) and up to 2.2 × 10⁻¹⁶
 both codes fail; from there to 0.35 the right mean passes and a mean that
 divides by N − 1 (1.3967, 0.35 off) is stopped; from 0.35 on both pass.
@@ -218,11 +219,11 @@ the written number would show.
 
 A test that has never failed may be checking nothing (`assert True`;
 `assert mean(v) == mean(v)`): break the code once, see the test stop it,
-put the line back (slide 29).
+put the line back (slide 30).
 
 Nobody knows the true trend of the Earth, so the real series cannot test
-`trend`. A series made from a chosen slope can (slide 30). Four tests on
-made-up series (slide 31): a line of 0.20 °C per decade must give 0.20; a
+`trend`. A series made from a chosen slope can (slide 31). Four tests on
+made-up series (slide 32): a line of 0.20 °C per decade must give 0.20; a
 constant must give 0; the same line shifted up must give 0.20; a series
 with a missing year must give 0.20. Three planted mistakes:
 
@@ -236,19 +237,19 @@ with a missing year must give 0.20. Three planted mistakes:
 The third mistake gives the right trend on the real table, because no year
 is missing there, and waits for the first table with a gap.
 
-`test_trend.py` (slide 32) has seven tests: the four above and three on
+`test_trend.py` (slide 33) has seven tests: the four above and three on
 the files (146 rows in `gistemp.csv`, 146 in `anomalies.csv`, GISTEMP's
 trend 0.2021 within 0.00005, half the last digit written). With `***`
 read as 0.0, the first file test stops the rebuild with
 `AssertionError: 147`, exit status 1; the end of the chain does not see
 it, because `baseline.py` keeps only the years in both tables.
 
-### The machine check (slides 34–35)
+### The machine check (slides 35–37)
 
 By kind ([Course map of the checks](../checks.md)): verification, a known
 answer (a series against itself plus 0.10 gives 0.00) and the same
 subtraction by hand (1.18 and 1.18); validation, the reference period of
-each number. A test (slides 23–33) is a verification kept in the
+each number. A test (slides 24–34) is a verification kept in the
 repository and run on every rebuild.
 
 The question as a student types it: "By how much do GISTEMP and HadCRUT5
@@ -267,7 +268,7 @@ standard library); none gave the plain subtraction.
 | 3 | 1.28 and 1.19, about 0.09 apart | 1.1822 and 1.1795, 0.003 | about 0.03 on 1991–2020 |
 | no file | from memory, no code: 1.28 on 1951–1980; 1.53 on 1850–1900 | — | "about 0.05–0.06" on 1850–1900, from two remembered numbers |
 
-By hand (slides 14, 15): both on 1961–1990, 1.180 and 1.179, 0.001 °C
+By hand (slides 15, 16): both on 1961–1990, 1.180 and 1.179, 0.001 °C
 apart. All three runs with the files found the two reference periods in
 the data unasked (GISTEMP's mean over 1951–1980 is 0.000, HadCRUT5's over
 1961–1990 is 0.008) and moved both series. Their small differences come
@@ -277,7 +278,7 @@ difference is "0.00 to 0.03" depending on the period chosen, which is
 true: the two series do not drift by the same amount, so the difference in
 one year depends on the period both are moved to.
 
-The three checks of slide 35: which period each number is on; a known
+The three checks of slides 36–37: which period each number is on; a known
 answer (a series compared with a copy of itself moved by 0.10 must differ
 by nothing on any baseline; a method that reports 0.10 has measured the
 baseline); the count of years, 146.
@@ -436,7 +437,7 @@ against its copy plus 0.10: exactly 0.0. Its script, in full:
     number, put both series on the same baseline ... by subtracting each
     series' own mean over that period."
 
-### Environments (slides 36–45)
+### Environments (slides 38–47)
 
 The same line of code, `sum(four) / 4`, gives 1.0475 on Python 3.11 and
 1.0474999999999999 on 3.12 and later: 3.12 made `sum` add floating-point
@@ -464,24 +465,24 @@ minor one adds, a patch fixes. Python and Matplotlib also change behaviour
 in minor releases, as `sum` did in 3.12, so the convention is a hint, not
 a promise.
 
-An environment made from the file alone (slide 41) is the colleague's
+An environment made from the file alone (slide 43) is the colleague's
 laptop tried on one's own: the laptop's own environment holds everything
 ever installed into it. Made from a file that left Matplotlib out, the
 rebuild stops with `ModuleNotFoundError: No module named 'matplotlib'`;
 with `- matplotlib-base=3.11.2` added, 7 tests pass and the checksums are
 the same.
 
-A fresh clone (slide 42) holds only what was committed: `git clone` of the
+A fresh clone (slide 44) holds only what was committed: `git clone` of the
 folder beside itself, `ls` shows no `results/`, `bash rebuild.sh` makes
-them, with the morning's checksum. What goes into Git (slide 43): what
+them, with the morning's checksum. What goes into Git (slide 45): what
 cannot be made again (the raw files with their date, the scripts, the
 environment file, the README); not what can (`results/`, named in
 `.gitignore`). A raw file too large for Git stays where it was published;
 the README gives its address and checksum. Another person, another
-computer, a later time (slide 44): each can be tried in a minute. Another
+computer, a later time (slide 46): each can be tried in a minute. Another
 system needs the encoding and the line end named in every `open()`.
 
-ATLAS (slide 45) searched for dark matter produced with a Higgs boson
+ATLAS (slide 47) searched for dark matter produced with a Higgs boson
 decaying to two b quarks (ATLAS-CONF-2018-039). In 2019 the same analysis,
 preserved with RECAST, was run on a model its authors had not looked at, a
 dark Higgs boson, and excluded mediator masses up to 3.2 TeV
@@ -490,17 +491,17 @@ workflow and notes of the LHC collaborations; REANA runs CWL, Serial,
 Snakemake and Yadage workflows; Zenodo, launched by CERN in 2013, gives
 each version of a deposit its own identifier.
 
-### Sharing Data with Others (slides 46–53)
+### Sharing Data with Others (slides 48–55)
 
-FAIR (slide 47: findable, accessible, interoperable, reusable; Wilkinson et
+FAIR (slide 49: findable, accessible, interoperable, reusable; Wilkinson et
 al. 2016, Scientific Data, doi:10.1038/sdata.2016.18): four questions a
 stranger asks of a data set. Both files could be fetched, read and reused
 on 17 December 2026. GISTEMP's table has an address but no permanent
 identifier, so "findable" is answered only in part.
 
-Personal data (slides 48–49): a row is personal as long as someone can link
+Personal data (slide 50): a row is personal as long as someone can link
 it back to a person, with a key or with another table. Removing names is not
-enough. Two cases (For the Curious, slide 67): Sweeney (2000): postcode,
+enough. Two cases (For the Curious, slide 69): Sweeney (2000): postcode,
 date of birth and sex together single out 87% of the US population (1990
 census; 63% on the 2000 census, Golle 2006). Netflix (2006) published
 100 480 507 film ratings of 480 189 subscribers with the names removed;
@@ -510,7 +511,7 @@ apart) are still personal data under the GDPR; anonymous data are those no
 reasonable means links to a person. The university's data protection officer
 answers questions on a real project; the slides are not legal advice.
 
-What stays the same when an analysis is repeated (slide 50):
+What stays the same when an analysis is repeated (slide 51):
 reproducible (same data, same code), replicable (new data, same method),
 robust (same data, another method), generalisable (new data, another
 method). The two teams are the third case: independent in method, not in
@@ -519,7 +520,7 @@ data, since both start from mostly the same thermometers
 Office). The US National Academies' report of 2019 uses "reproducible" and
 "replicable" the same way; some older papers swap the two words.
 
-The yearly difference (slide 51), HadCRUT5 minus GISTEMP: on their own
+The yearly difference (slide 52), HadCRUT5 minus GISTEMP: on their own
 baselines HadCRUT5 lies below GISTEMP in 137 of 146 years (not in
 1932–1940), by 0.083 °C on average; 27 years are within ± 0.05 °C. On
 1961–1990 the differences scatter about zero: 104 of 146 within ± 0.05 °C,
@@ -527,7 +528,7 @@ the largest 0.15 °C (1937); GISTEMP lies inside HadCRUT5's own 95% band in
 128 of 146 years (the band is 0.12 °C each way in 1880, 0.10 in 1950, 0.04
 in 2024).
 
-The ± of the difference (slide 52). For two independent numbers the ± of
+The ± of the difference (slides 53–54). For two independent numbers the ± of
 their difference is √(σ₁² + σ₂²), the same as for their sum: a deviation has
 no preferred sign. With the ± of the two trends, √(0.0087² + 0.0086²) =
 0.0122, and the difference is 0.0046 ÷ 0.0122 = 0.4 of it. But the two
@@ -547,7 +548,7 @@ its ±. The formula says the same when the shared part is kept: (d₁ − d₂)�
 d₁² + d₂² − 2 d₁ d₂, and the last term averages to zero only for independent
 misses. Here σ² = σ₁² + σ₂² − 2 r σ₁ σ₂, with r = 0.983 again ± 0.0016.
 
-Neighbouring years are alike too (slide 59): a year's miss of the
+Neighbouring years are alike too (slide 61): a year's miss of the
 difference and the next year's correlate with r = 0.51, so 56 years carry
 the information of about 56 ÷ 3.1 = 18 independent ones, the ± becomes
 0.0028 and the difference 1.6 of it. The factor on σ² counts each year
@@ -559,7 +560,7 @@ sum − r × sum = r and sum = r ÷ (1 − r) = 0.51 ÷ 0.49 = 1.04; the factor 
 r² = 0.26 two years apart; the data have 0.39, so ± 0.0028 is, if anything,
 too small.
 
-The start year (slides 51, 53) matters more than either ±. The last column
+The start year (slides 52, 55) matters more than either ±. The last column
 takes neighbouring years as alike:
 
 | Line from | The difference, °C per decade | Of GISTEMP's trend | ± with neighbours alike |
@@ -575,7 +576,7 @@ computed for a line that is taken to be right; it does not say that it is.
 What can be said is that from each of these four start years the two trends
 agree within 4%.
 
-The answer (slide 53): the raw files with their date and checksum, the
+The answer (slide 55): the raw files with their date and checksum, the
 scripts and their order, the environment file with pins, the tests, all
 committed; the difference with its ± and its start year, rebuilt in a fresh
 clone. The rebuild makes the number repeat; it does not decide what the
@@ -596,13 +597,13 @@ Science Europe's six headings, filled in for this lecture's folder:
 
 ??? info "For the lecturer"
 
-    **Props for slide 6:** half-sheets, one per pair, in two versions.
+    **Props for slide 7:** half-sheets, one per pair, in two versions.
     Both print the six values of GISTEMP for July–December 2026 (1.24,
     1.44, 1.39, 1.54, 1.72, `***`) and one procedure: A "Add the six
     values. Divide by 6."; B "Add the values that are numbers. Divide by
     how many you added." Left half of the room A, right half B.
 
-    **The folder for the live slides 18 and 42:** before the lecture, from
+    **The folder for the live slides 19 and 44:** before the lecture, from
     the course's repository:
 
         bash figures/data/p12/prepare.sh ~/two-teams
@@ -610,28 +611,28 @@ Science Europe's six headings, filled in for this lecture's folder:
 
     `prepare.sh` copies the chain of `figures/data/p12/two-teams/` with the
     two raw files of 17 December 2026 into `data/raw/` and makes one
-    commit. Slide 18: the two checksums, `rm -r results`,
-    `bash rebuild.sh`, the checksums again. Slide 42: `git clone`
+    commit. Slide 19: the two checksums, `rm -r results`,
+    `bash rebuild.sh`, the checksums again. Slide 44: `git clone`
     beside it, `ls`, `bash rebuild.sh`. No network. Each slide's recorded
     steps are the fallback. Terminal at 18 pt.
 
-    **Skip list, in this order:** slide 10 (its line is on slide 4); slide
-    38; slide 44. Slides 51 and 52 stay: they give the lecture's number
+    **Skip list, in this order:** slide 11 (its line is on slide 5); slide
+    38; slide 46. Slides 52 and 53–54 stay: they give the lecture's number
     its ±.
 
     **A Business School block:** part 1 (with the baseline) stands alone.
     Parts 2 and 3 need the chain of part 1. Part 4 stands alone up to slide
-    49; slides 50–53 use part 1's rebuild and baseline, so a block that
-    takes part 4 alone ends at slide 49 or shows slides 13–16 first. The
+    49; slides 51–55 use part 1's rebuild and baseline, so a block that
+    takes part 4 alone ends at slide  or shows slides 14–17 first. The
     one rule taken from Uncertainty of a Measurement, the ± of a
     difference of two independent numbers, √(σ₁² + σ₂²), is written on
-    slide 52; a room that has not met it sees 3 and 4 give 5 first
+    slides 53–54; a room that has not met it sees 3 and 4 give 5 first
     (√(3² + 4²) = 5).
 
-    **Before the lecture:** run the student's question of slide 34 on the
+    **Before the lecture:** run the student's question of slide 35 on the
     room's own chat tools, with and without the two files (the recorded runs used no chat
     product, and another tool may answer otherwise), and replace the
-    machine row of slides 34–35 if the answers differ.
+    machine row of slides 35–37 if the answers differ.
 
 ## Check yourself
 
