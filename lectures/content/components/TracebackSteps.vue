@@ -22,6 +22,9 @@
     around   lines of the file shown on each side of the frame's line (2)
     choose   offer the case's `fixes` to the room (false). Without it, or
              for a case that has no `fixes`, nothing below is drawn
+    start    the parts read in the opening state, e.g. "what,where" (default
+             none); the last one is selected, so its file window shows; with
+             `choose` and every part read, the panel asks which thing to change
     syncId   a suffix for a second copy on one slide
 
   Every part of the traceback is a button: the last line ("what"), the frame
@@ -79,6 +82,7 @@ const props = defineProps({
   case: { type: [String, Number], default: '1' },
   around: { type: Number, default: 2 },
   choose: { type: Boolean, default: false },
+  start: { type: String, default: '' },
   syncId: { type: String, default: '' },
 })
 
@@ -87,7 +91,9 @@ const tb = computed(() => data.value?.[String(props.case)] ?? null)
 const ready = computed(() => !!tb.value?.frames?.length)
 const lines = computed(() => tb.value.text.split('\n'))
 
-const state = useDemoSync(`TracebackSteps${props.syncId}`, { seen: [], sel: null, fix: null })
+// prop `start`: the parts read in the opening state ("what,where"), the last of them selected
+const startIds = props.start.split(',').map((x) => x.trim()).filter(Boolean)
+const state = useDemoSync(`TracebackSteps${props.syncId}`, { seen: [...startIds], sel: startIds.at(-1) ?? null, fix: null })
 
 // The parts, in reading order: the last line, then the frames from the innermost out.
 const parts = computed(() => {
@@ -180,7 +186,13 @@ const readout = computed(() => {
   if (choosing.value) cells.push({ label: 'fixed by', value: fix.value?.says ?? '–', on: !!fix.value && !sel.value, seen: !!fix.value, fix: true })
   return cells
 })
-const instruction = computed(() => (choosing.value ? 'Click the last line, then each frame. Then choose a fix.' : 'Click the last line, then each frame above it.'))
+const startedAll = computed(() => startIds.length > 0 && parts.value.every((p) => startIds.includes(p.id)))
+const instruction = computed(() => {
+  if (choosing.value) return startedAll.value ? 'Choose a fix, then the other one.' : 'Click the last line, then each frame. Then choose a fix.'
+  return startIds.length ? 'Read on up: click the frame above.' : 'Click the last line, then each frame above it.'
+})
+// before a choice the panel asks the question: what each fix changes, from the data
+const question = computed(() => `${fixes.value.map((f) => String(f.change ?? '').split(': ')[0]).filter(Boolean).join(', or ')}?`)
 </script>
 
 <template>
@@ -198,6 +210,7 @@ const instruction = computed(() => (choosing.value ? 'Click the last line, then 
           </template>
         </div>
         <div v-if="choosing" class="tbs-panel" :class="{ 'tbs-panel-on': fix }">
+          <div v-if="!fix && allRead" class="tbs-question">{{ question }}</div>
           <template v-if="fix">
             <div class="tbs-changed">{{ change.what }}</div>
             <div class="tbs-step">
@@ -228,6 +241,8 @@ const instruction = computed(() => (choosing.value ? 'Click the last line, then 
 </template>
 
 <style scoped>
+.tbs-panel { position: relative; }
+.tbs-question { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--fg-2); font-size: var(--font-size-xl, 1.6rem); }
 /* the frame's side column becomes a row under the traceback */
 .tbs :deep(.demo-body) { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0.5rem; }
 .tbs :deep(.demo-side) { flex-direction: row; align-items: flex-end; gap: 1.2rem; font-size: var(--card-text); }
@@ -256,6 +271,9 @@ const instruction = computed(() => (choosing.value ? 'Click the last line, then 
 .tbs-cell-value.tbs-none { color: var(--dim); }
 /* Python's own line in its own type: the sans face draws ' (U+0027) slanted, so 'numpy' read as typographic quotes */
 .tbs-cell-value.tbs-code { font-family: var(--font-mono); }
+/* a frame's file and line, or the label 'called from', stay on one line; Python's line wraps */
+.tbs-cell-label, .tbs-cell:not(:first-child) .tbs-cell-value:not(.tbs-code) { white-space: nowrap; }
+.tbs-cell-fix .tbs-cell-value { white-space: normal; }
 
 /* with `choose`: a button a fix beside the traceback, the chosen fix in a panel that takes the
    rest of the height (it is there, empty, before a choice, so nothing moves). The traceback is

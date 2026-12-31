@@ -1082,8 +1082,6 @@ hideInToc: true
 
 # Use the **Module**: `import co2`
 
-<div class="grid-main gap-md mt-md">
-
 ```py
 import co2
 
@@ -1093,16 +1091,16 @@ last = co2.yearly_mean(rows, 2025) - co2.yearly_mean(rows, 2015)
 print(len(rows), round(first, 2), round(last, 2))
 ```
 
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-md">
 
 ## 💻 **zsh · Git Bash**
 
 ```text
+$ ls
+co2.py  co2_mm_mlo.csv  rise.py
 $ python rise.py
 825 8.64 26.34
 ```
-
-</div>
 
 </div>
 
@@ -1176,10 +1174,10 @@ class: demo
 
 # A Traceback Through Two Files, Read **Upward**
 
-<TracebackSteps src="p4_tracebacks" case="1" class="fig-fill mt-sm" />
+<TracebackSteps src="p4_tracebacks" case="1" start="what,where" class="fig-fill mt-sm" />
 
 <!--
-**Do:** click the last line (what: `ValueError` on `'year'`), the frame above it (where: `co2.py`, line 9; lines 7 to 11 of the file appear, the line with `int` lit), the frame above that (called from: `rise.py`, line 3, in its lines 1 to 5).
+**Do:** it opens read from the bottom: the last line (what: `ValueError` on `'year'`) and the frame above it (where: `co2.py`, line 9; lines 7 to 11 of the file, the line with `int` lit). Click the frame above that (called from: `rise.py`, line 3, in its lines 1 to 5); click the last line to go back.
 **Say:** the header test was taken out of `co2.py`. The error is in the module; the script that called it is named one frame up.
 (~3 min)
 -->
@@ -1311,10 +1309,10 @@ class: demo
 
 # The Machine's **Script** in `analysis`: `ModuleNotFoundError`
 
-<TracebackSteps src="p4_tracebacks" case="2" choose class="fig-fill mt-sm" />
+<TracebackSteps src="p4_tracebacks" case="2" choose start="what,where" class="fig-fill mt-sm" />
 
 <!--
-**Do:** click the last line (what: `ModuleNotFoundError: No module named 'numpy'`), then the frame (where: `machine_rise.py`, line 2, the `import`). The two buttons beside the traceback come on.
+**Do:** it opens read: what (`ModuleNotFoundError: No module named 'numpy'`), where (`machine_rise.py`, line 2, the `import`); the panel asks "the script, or the environment?", the two buttons on.
 **Ask:** what has to change, the script or the environment?
 **Do:** press the room's choice, then the other; the traceback dims and the panel under it shows the change and the run after it. "edit the script": rewritten with the standard library only, as `rise.py`; `python rise.py` prints `825 8.64 26.34`. "install into analysis": `conda install numpy pandas matplotlib`, 3 packages asked for, 115 installed (Linux); `python machine_rise.py co2_mm_mlo.csv` gets past its three imports and gives the machine's fitted lines, 8.1 and 26.2 ppm per decade (slide 36): another method, so other numbers. The row "fixed by" says which of the two changed.
 **Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy. The script imports NumPy, pandas and Matplotlib; NumPy comes first, so the traceback names it alone.
