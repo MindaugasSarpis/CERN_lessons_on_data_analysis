@@ -315,6 +315,15 @@
    demos out of their frames (tried on 31 Dec 2026 with 15 px as the least
    size and the column a tenth wider: in Lecture 4 a plot came out 15 px
    wider than its box and a table 6 px out of its frame). */
+/* What a demo inherits from the slide is held at the 2026 values too: the
+   slide's text is 18 px times its fit factor in 2027, and a component that
+   reads --card-text or sizes its parts in em (TraceLoop, TracebackSteps)
+   would grow out of its frame with it. */
+.course-2027 .demo-frame {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  --card-text: 1rem;
+}
 .course-2027 .demo-instruction { color: var(--fg-2); }
 .course-2027 .demo-plot {
   border: 1px solid var(--hair);

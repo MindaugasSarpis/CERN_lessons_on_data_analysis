@@ -40,7 +40,7 @@ content, the rest below.
 |---|---|
 | title with cards, a table, a formula or text | enlarges or reduces the text, 0.85 to 1.6 |
 | `class: fill`, `class: demo`, a runner, a Mermaid diagram | only reduces the text; the figure keeps its height. The text column beside the figure (a cell of a `fig-fill` grid) is fitted to its own cell, up to 1.4 |
-| quiz (`<MCQ>`) | 0.85 to 1.3; the question stays at the top |
+| quiz (`<MCQ>`) | 0.85 to 1.4; the question stays at the top, the room left goes into the rows of the answers |
 | cover, section, quote, video | not fitted |
 
 A code block whose longest line is wider than the block gets its own factor
@@ -95,7 +95,10 @@ A thin axis at the foot of a content slide has one tick per slide and a
 longer one where a part begins (`layout: section`); the part being taught is
 drawn in the accent, up to the present slide. A section slide is the one
 light slide of a deck: the accent as its ground, the part's title, and the
-same axis with the names of the parts. The cover shows the 14 lectures on
+same axis with the names of the parts. Its two colours are the tokens
+`--section-ground` and `--section-ink` in `styles/course-2027.css`; with
+`var(--bg)` and `var(--accent)` the section slide is dark with its title in
+the accent. The cover shows the 14 lectures on
 that axis.
 
 ### presentation-style v0.1.3

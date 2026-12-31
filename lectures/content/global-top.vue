@@ -180,10 +180,10 @@ const grouped = computed(() => {
   cursor: pointer;
   transition: opacity 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
-/* on the light ground of a 2027 section slide */
-.deck-nav.on-light:not(.is-open) .deck-nav-btn { color: #0a0c10; border-color: #0a0c10; opacity: 0.7; }
+/* on a 2027 section slide: in its ink */
+.deck-nav.on-light:not(.is-open) .deck-nav-btn { color: var(--section-ink, #0a0c10); border-color: var(--section-ink, #0a0c10); opacity: 0.7; }
 .deck-nav.on-light:not(.is-open) .deck-nav-btn:hover,
-.deck-nav.on-light:not(.is-open) .deck-nav-btn:focus-visible { color: #0a0c10; border-color: #0a0c10; opacity: 1; }
+.deck-nav.on-light:not(.is-open) .deck-nav-btn:focus-visible { color: var(--section-ink, #0a0c10); border-color: var(--section-ink, #0a0c10); opacity: 1; }
 .deck-nav-btn svg {
   width: 1rem;
   height: 1rem;
