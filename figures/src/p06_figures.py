@@ -741,7 +741,7 @@ def _track_hits():
         t = math.pi * k / 4 + 0.2
         _line(ax, [(ox + 8 * math.cos(t), oy + 8 * math.sin(t)),
                    (ox + 15 * math.cos(t), oy + 15 * math.sin(t))], FG, 1.4)
-    style.dtext(ax, ox + 4, oy + 44, f"{allen['rate_MHz']} million collisions", size=16,
+    style.dtext(ax, ox + 4, oy + 44, f"{allen['rate_MHz']} million crossings", size=16,
                 kind="bold", ha="center", va="center")
     style.dtext(ax, ox + 4, oy + 66, "a second", size=16, kind="bold", ha="center", va="center")
     # labels

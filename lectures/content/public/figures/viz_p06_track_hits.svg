@@ -368,8 +368,8 @@ L 264 133.376
 " clip-path="url(#p6a06c2c358)" style="fill: none; stroke-dasharray: 4.48,3.36; stroke-dashoffset: 0; stroke: #7dd3fc; stroke-width: 1.12"/>
    </g>
    <g id="text_1">
-    <!-- 30 million collisions -->
-    <g style="fill: #f2f5f9" transform="translate(19.535 158.0288) scale(0.128 -0.128)">
+    <!-- 30 million crossings -->
+    <g style="fill: #f2f5f9" transform="translate(18.702 158.0288) scale(0.128 -0.128)">
      <defs>
       <path id="SpaceGroteskDiagram-700-3b" d="M 1946 -90 
 Q 1440 -90 1049 89 
@@ -569,6 +569,22 @@ Q 3046 230 2720 70
 Q 2394 -90 1939 -90 
 z
 " transform="scale(0.015625)"/>
+      <path id="SpaceGroteskDiagram-700-2f" d="M 448 0 
+L 448 3174 
+L 1242 3174 
+L 1242 2816 
+L 1357 2816 
+Q 1427 3008 1590 3097 
+Q 1754 3187 1971 3187 
+L 2355 3187 
+L 2355 2470 
+L 1958 2470 
+Q 1651 2470 1452 2307 
+Q 1254 2144 1254 1805 
+L 1254 0 
+L 448 0 
+z
+" transform="scale(0.015625)"/>
       <path id="SpaceGroteskDiagram-700-30" d="M 1766 -90 
 Q 1146 -90 749 179 
 Q 352 448 269 947 
@@ -603,6 +619,45 @@ Q 3098 454 2736 182
 Q 2374 -90 1766 -90 
 z
 " transform="scale(0.015625)"/>
+      <path id="SpaceGroteskDiagram-700-24" d="M 294 1574 
+L 294 1677 
+Q 294 2176 492 2531 
+Q 691 2886 1020 3075 
+Q 1350 3264 1741 3264 
+Q 2176 3264 2400 3110 
+Q 2624 2957 2726 2790 
+L 2842 2790 
+L 2842 3174 
+L 3635 3174 
+L 3635 -563 
+Q 3635 -890 3443 -1085 
+Q 3251 -1280 2931 -1280 
+L 806 -1280 
+L 806 -576 
+L 2650 -576 
+Q 2829 -576 2829 -384 
+L 2829 442 
+L 2714 442 
+Q 2650 339 2534 233 
+Q 2419 128 2227 57 
+Q 2035 -13 1741 -13 
+Q 1350 -13 1020 176 
+Q 691 365 492 720 
+Q 294 1075 294 1574 
+z
+M 1971 691 
+Q 2342 691 2592 928 
+Q 2842 1165 2842 1594 
+L 2842 1658 
+Q 2842 2093 2595 2326 
+Q 2349 2560 1971 2560 
+Q 1600 2560 1350 2326 
+Q 1101 2093 1101 1658 
+L 1101 1594 
+Q 1101 1165 1350 928 
+Q 1600 691 1971 691 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#SpaceGroteskDiagram-700-3b"/>
      <use xlink:href="#SpaceGroteskDiagram-700-38" transform="translate(60.796875 0)"/>
@@ -616,15 +671,14 @@ z
      <use xlink:href="#SpaceGroteskDiagram-700-2b" transform="translate(403.984375 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-700-3" transform="translate(465.578125 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-700-20" transform="translate(490.984375 0)"/>
-     <use xlink:href="#SpaceGroteskDiagram-700-2c" transform="translate(549.578125 0)"/>
-     <use xlink:href="#SpaceGroteskDiagram-700-29" transform="translate(610.78125 0)"/>
-     <use xlink:href="#SpaceGroteskDiagram-700-29" transform="translate(637.375 0)"/>
-     <use xlink:href="#SpaceGroteskDiagram-700-26" transform="translate(663.96875 0)"/>
-     <use xlink:href="#SpaceGroteskDiagram-700-30" transform="translate(690.5625 0)"/>
-     <use xlink:href="#SpaceGroteskDiagram-700-26" transform="translate(742.96875 0)"/>
-     <use xlink:href="#SpaceGroteskDiagram-700-2c" transform="translate(769.5625 0)"/>
-     <use xlink:href="#SpaceGroteskDiagram-700-2b" transform="translate(830.765625 0)"/>
-     <use xlink:href="#SpaceGroteskDiagram-700-30" transform="translate(892.359375 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-2f" transform="translate(549.578125 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-2c" transform="translate(587.375 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-30" transform="translate(648.578125 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-30" transform="translate(700.984375 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-26" transform="translate(753.390625 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-2b" transform="translate(779.984375 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-24" transform="translate(841.578125 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-700-30" transform="translate(905.375 0)"/>
     </g>
    </g>
    <g id="text_2">
@@ -1360,61 +1414,6 @@ z
     <!-- graphics cards -->
     <g style="fill: #f2f5f9" transform="translate(562.799 75.6288) scale(0.128 -0.128)">
      <defs>
-      <path id="SpaceGroteskDiagram-700-24" d="M 294 1574 
-L 294 1677 
-Q 294 2176 492 2531 
-Q 691 2886 1020 3075 
-Q 1350 3264 1741 3264 
-Q 2176 3264 2400 3110 
-Q 2624 2957 2726 2790 
-L 2842 2790 
-L 2842 3174 
-L 3635 3174 
-L 3635 -563 
-Q 3635 -890 3443 -1085 
-Q 3251 -1280 2931 -1280 
-L 806 -1280 
-L 806 -576 
-L 2650 -576 
-Q 2829 -576 2829 -384 
-L 2829 442 
-L 2714 442 
-Q 2650 339 2534 233 
-Q 2419 128 2227 57 
-Q 2035 -13 1741 -13 
-Q 1350 -13 1020 176 
-Q 691 365 492 720 
-Q 294 1075 294 1574 
-z
-M 1971 691 
-Q 2342 691 2592 928 
-Q 2842 1165 2842 1594 
-L 2842 1658 
-Q 2842 2093 2595 2326 
-Q 2349 2560 1971 2560 
-Q 1600 2560 1350 2326 
-Q 1101 2093 1101 1658 
-L 1101 1594 
-Q 1101 1165 1350 928 
-Q 1600 691 1971 691 
-z
-" transform="scale(0.015625)"/>
-      <path id="SpaceGroteskDiagram-700-2f" d="M 448 0 
-L 448 3174 
-L 1242 3174 
-L 1242 2816 
-L 1357 2816 
-Q 1427 3008 1590 3097 
-Q 1754 3187 1971 3187 
-L 2355 3187 
-L 2355 2470 
-L 1958 2470 
-Q 1651 2470 1452 2307 
-Q 1254 2144 1254 1805 
-L 1254 0 
-L 448 0 
-z
-" transform="scale(0.015625)"/>
       <path id="SpaceGroteskDiagram-700-2d" d="M 448 -1280 
 L 448 3174 
 L 1242 3174 
