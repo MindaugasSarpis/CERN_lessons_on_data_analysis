@@ -18,7 +18,8 @@ Branch `blocks-2027`; Home's grant: merge into it and push. Nothing to `main`, n
 | bf35abfc · 5e2eb4b9 | r27-s1 @61643b10 · @bb2315aa |
 | b3380c1d | r27-l04 @2dacd1b3 (error lines in mono) |
 | 771342b6 | r27-l11b @ab810a04 (slide 28's worked steps) |
-| (this commit) | r27-l13b @929622a5 (Curious slides 65–68: sourced tables) |
+| b53a5411 | r27-l13b @929622a5 (Curious slides 65–68: sourced tables) |
+| d91ac970 | r27-s1b @0a2364f8 (Lecture Sans renders; font gate `scripts/check-fonts.mjs` in qa) |
 
 Only the generated `glossary.md` conflicted otherwise; it was regenerated (`scripts/gen-entries.mjs`).
 
@@ -38,3 +39,7 @@ r27-s1b (layout, code size, part-bar labels, accent colours) · r27-t1 (typesett
 - The final qa `--alone`: with 12 runs at once the landing pass-5 click times out at 5 s.
 - A full qa takes ~40 min: run it detached (nohup), not under a tool timeout.
 - Helper: `~/.cache/r27/q1-merge.sh <branch> <slug> [extra slugs]`.
+
+## Gates on d91ac970 (real font)
+
+Full `pnpm qa:shots` `--alone` 0, the font check included; check-demos all decks 0 (1490 states, 172 slides, the same count as before); timing:check 0; mkdocs --strict 0; curriculum:check 0. New after sheets in `r27-merged`; full preview rebuilt; review 2 in `survey-2026-12-31/visual-review-2-real-font.md`.
