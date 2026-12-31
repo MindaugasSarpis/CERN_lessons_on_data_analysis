@@ -1025,10 +1025,15 @@ def cern(x, y, L):
     try:
         from iminuit import Minuit
     except ImportError:
-        put("minuit_migrad_calls", None, "calls",
-            "UNVERIFIED in this run: iminuit is not installed in the canonical figures environment. The same "
-            "script run on 17 Dec 2026 in a scratch conda-forge environment with iminuit 2.33.0 gave 32 MIGRAD "
-            "calls, HESSE +10, and on χ² a = 0.1052 ± 0.0797, b = 7.559 ± 0.425 (docs/research/2027/P10-numbers.md)")
+        # iminuit is not in the canonical figures environment. These values are recorded from this same
+        # function run with iminuit installed: 17 Dec 2026 (iminuit 2.33.0, scratch conda-forge env) and
+        # 31 Dec 2026 (iminuit 2.34.0, a throwaway venv over the figures env); both runs gave them exactly.
+        rec = "recorded: this function with iminuit 2.33.0 (17 Dec 2026) and 2.34.0 (31 Dec 2026); "
+        put("minuit_version", "2.33.0, 2.34.0", "", "recorded: iminuit is not in the canonical figures environment")
+        put("minuit_migrad_calls", 32, "calls", rec + "MIGRAD on S from (0, 8), no gradient supplied: calls of S")
+        put("minuit_hesse_calls", 10, "calls", rec + "calls HESSE adds")
+        put("minuit_chi2_fit", [0.1052, 0.0797, 7.559, 0.425], "",
+            rec + "MIGRAD + HESSE on χ² with σ_i of the line: a, ±a, b, ±b")
         return
     import iminuit
 

@@ -40,7 +40,7 @@ logarithmic axes), Machine Learning (the downhill step).
    least-squares line; Minuit, written at CERN; the machine check.
 4. **The uncertainty of the slope** (slides 35–51): mean, spread, standard
    error; error bars; the pull; χ²; χ² around the mean; one standard error
-   raises χ² by 1 (demo); the scatter about the line; S as the slope
+   raises χ² by 1 (demo); the spread about the line; S as the slope
    moves; the ± of the slope from the rise of χ²; χ² around the best slope (demo); the slope's ±;
    every start year (demo); the fall of χ² when a term is added; what the
    ± does not cover; overfitting (demo).
@@ -204,7 +204,7 @@ and last year and the scatter about the line. Show the code. Repeat from
 
 ### The uncertainty of the slope (slides 35–51)
 
-σ<sub>i</sub> is the scatter of one year about the model, √(S ÷ (N − number
+σ<sub>i</sub> is the spread of one year about the model, √(S ÷ (N − number
 of fitted parameters)): 0.753 °C about the mean, 0.724 °C about the line.
 It stands for the weather from year to year, far larger than the
 thermometer's own uncertainty, and it is the right ± for a trend. Because
@@ -244,7 +244,7 @@ repetitions lie within one standard error and 95% within 1.96. Here
 freedom the shares come from Student's t: 65% within one standard error,
 95% within 2.31. The 95% range of the slope is −0.78 to +2.89 °C per
 decade. 1000 simulated decades (ten values drawn about the fitted line with
-a scatter of 0.724 °C, fitted each time) give slopes with a scatter of
+a spread of 0.724 °C, fitted each time) give slopes with a scatter of
 0.81; the true slope lies within one of their own standard errors in 629,
 within 2.31 in 950. Zero is inside the range: **ten years do not establish
 the trend.**
@@ -297,7 +297,7 @@ limit: the record does not settle it. That is why the answer is the slope from
 bend beside it.
 
 What the ± leaves out (slide 50): the start year, the change of source in
-1994 and the missing days are not scatter; they shift every later year or
+1994 and the missing days are not part of the spread; they shift every later year or
 the whole fit. The 1994 test: `TAVG` minus (`TMAX` + `TMIN`) ÷ 2 averages
 −0.21 °C in 1984–1993 and +0.03 °C in 1994–1997, a step of 0.25 °C on the
 day the source changes. `TMAX` and `TMIN` change their source on the same
@@ -364,13 +364,16 @@ outer planets and gives 1.49781 ± 0.00074, three standard errors from 1.5
 
     **Props for slide 18:** a rope of about 5 m, a scarf, tape. Two
     students hold the ends at shoulder height so that it sags to knee
-    height; tape on the floor under the lowest point.
+    height; tape on the floor under the lowest point. The volunteer starts
+    at one end, about 2 m from the tape; in round 1 the pace is about
+    1.5 m; you call each step.
 
-    **Skip list, in this order:** the η = 0.01 run of slide 20 and the
-    linear "best line" press of slide 55 (about 1 min); the η = 0.004 run
-    and the start on the valley floor on slide 29 (1 min); slide 31, the
-    Quick Check on the largest step size (1 min). The CERN slide and the
-    machine check stay.
+    **Skip list, in this order** (also in the cover slide's note): slide
+    31, the Quick Check on the largest step size (1 min); slide 42, the
+    Quick Check on χ² one and two standard errors away (1 min); the runs
+    marked "skip if late" in the notes: η = 0.2 and 0.01 on slide 20, η =
+    0.004 on slide 29, the linear "best line" on slide 55 (2 min). The
+    CERN slide and the machine check stay.
 
     **A Business School block** takes slides 1–34, then 35–37, 43, 47, 48,
     50 and 51; it leaves out 38–42, 44–46, 49 and the planets (52–56). On
