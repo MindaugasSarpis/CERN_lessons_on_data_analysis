@@ -176,6 +176,21 @@ SOURCES = {
                 "7ad5fe372a36fd541cd0e1da1a20934372af69c4a9649d1366947b7ce7c00329", 7985, None),
 }
 
+# opened later than OPENED (the four For the Curious slides, 31 Dec 2026)
+SOURCES.update({
+    "white_rabbit": ("https://white-rabbit.web.cern.ch/", "wr.html",
+                     "50c6999f5518d71e31362a80347a38b35ecadbdbb8c9215e9fe1a2da8e6f8c7f", 7067, None),
+    "cern_ohl": ("https://cern-ohl.web.cern.ch/", "cernohl.html",
+                 "d4b967fddb3ffcf4e1c91a3cd36b53427dcf78f1350dd979b33b81f6005b0c81", 285713, None),
+    "cvmfs": ("https://cernvm.cern.ch/fs/", "cvmfs.html",
+              "0585cef3e63fa33fd2e785104463dee0b51ec3006f60f5347e4ad87eecab0a76", 30091, None),
+    "geant4": ("https://geant4.web.cern.ch/", "geant4.html",
+               "df38a59f155710fda408666294a2cfd878e3c7c6eabb1aeae16c9ad0d395a9e5", 34041, None),
+    "geant4_about": ("https://geant4.web.cern.ch/about/", "geant4about.html",
+                     "8a01da3853dd4adec4e7d490f1ed3bf513c5ff0f422c07b2d3f747374b0b8cfe", 14375, None),
+})
+OPENED_LATER = {k: "31 December 2026" for k in ("white_rabbit", "cern_ohl", "cvmfs", "geant4", "geant4_about")}
+
 TAXI = "https://d37ci6vzurychx.cloudfront.net/trip-data"
 TAXI_FILES = {
     "yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
@@ -615,11 +630,39 @@ def sources():
     quote("fibre_rule_of_thumb", "fibre_wiki", "will travel at around 200,000 kilometers per second",
           value=200000, unit="km/s")
     quote("codata_c", "codata_c", "299 792 458 m s -1", value=299792458, unit="m/s")
+    later = f"quoted from the source, opened {OPENED_LATER['white_rabbit']}"
+    quote("wr_accuracy", "white_rabbit", "sub-nanosecond accuracy and picoseconds precision of synchronization",
+          how=later)
+    quote("wr_nodes", "white_rabbit", "connecting thousands of nodes", how=later)
+    quote("wr_distance", "white_rabbit", "typical distances of 10 km between network elements", value=10,
+          unit="km", how=later)
+    quote("wr_gigabit", "white_rabbit", "Gigabit rate of data transfer", how=later)
+    quote("wr_ieee", "white_rabbit", "This extension has been incorporated into the new 2019 revision of IEEE 1588 "
+                                     "standard", how=later)
+    quote("ohl_freedoms", "cern_ohl", "support the freedom to use, study, modify, share and distribute hardware "
+                                      "designs", how=later)
+    quote("ohl_v2", "cern_ohl", "The current version is version 2", value=2, unit="", how=later)
+    quote("ohl_s", "cern_ohl", "CERN-OHL-S (strongly reciprocal", how=later)
+    quote("ohl_w", "cern_ohl", "CERN-OHL-W (weakly reciprocal", how=later)
+    quote("ohl_p", "cern_ohl", "CERN-OHL-P (permissive", how=later)
+    quote("cvmfs_mount", "cvmfs", "Files and directories are hosted on standard web servers and mounted in the "
+                                  "universal namespace /cvmfs.", how=later)
+    quote("cvmfs_readonly", "cvmfs", "CernVM-FS is implemented as a POSIX read-only file system in user space",
+          how=later)
+    quote("cvmfs_http", "cvmfs", "CernVM-FS uses outgoing HTTP connections only", how=later)
+    quote("cvmfs_on_demand", "cvmfs", "It transfers data and meta-data on demand and verifies data integrity by "
+                                      "cryptographic hashes.", how=later)
+    quote("geant4_energy", "geant4_about", "over an energy range that starts from milli-eV (for thermal neutrons), "
+                                           "eV (electrons) or typically keV (hadrons), up to hundreds of GeV (or "
+                                           "even in part up to 100 TeV)", how=later)
+    quote("geant4_release", "geant4", "04 Dec 2026 Release 11.5", how=later)
+    quote("geant4_paper_2003", "geant4", "Geant4 - A Simulation Toolkit , S. Agostinelli et al., Nucl. Instrum. "
+                                         "Meth. A 506 (2003) 250-303", how=later)
     quote("tlc_parquet", "tlc", "the parquet schema")
     quote("tlc_licence", "tlc_aws", "License http://www1.nyc.gov/home/terms-of-use.page")
     for key, (address, name, sha, size, pdf) in SOURCES.items():
         DATASETS[f"web:{key}"] = {"address": address, "cache": f"web/{name}", "bytes": size, "sha256": sha,
-                                  "opened": OPENED, **({"pdf": pdf[0], "pdf_sha256": pdf[1]} if pdf else {})}
+                                  "opened": OPENED_LATER.get(key, OPENED), **({"pdf": pdf[0], "pdf_sha256": pdf[1]} if pdf else {})}
 
 
 def taxi():

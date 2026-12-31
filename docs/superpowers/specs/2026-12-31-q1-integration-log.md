@@ -17,6 +17,8 @@ Branch `blocks-2027`; Home's grant: merge into it and push. Nothing to `main`, n
 | 6c4dc173 | kit gallery: L09's DescentValley pair |
 | bf35abfc · 5e2eb4b9 | r27-s1 @61643b10 · @bb2315aa |
 | b3380c1d | r27-l04 @2dacd1b3 (error lines in mono) |
+| 771342b6 | r27-l11b @ab810a04 (slide 28's worked steps) |
+| (this commit) | r27-l13b @929622a5 (Curious slides 65–68: sourced tables) |
 
 Only the generated `glossary.md` conflicted otherwise; it was regenerated (`scripts/gen-entries.mjs`).
 
@@ -24,9 +26,11 @@ Only the generated `glossary.md` conflicted otherwise; it was regenerated (`scri
 
 Full `pnpm qa:shots` (run `--alone`) 0; check-demos all decks 0 (1490 states, 172 slides, at bf35abfc) and 04 at b3380c1d; `pnpm timing:check` 0; `mkdocs build --strict` 0; `pnpm curriculum:check` 0 forward uses. Contact sheets before (e097d51) / after (b3380c1d) in the owner's Downloads `r27-merged`. Preview: `pnpm preview 2027` on :4827.
 
+**Caveat (T1, 31 Dec):** Lecture Sans never rendered in Chromium (`fonts-2027-signs.css` declares weight ranges against single-weight Plex faces), so these contact sheets and the first visual review show the system fallback font, not Plex. After S1's font fix (first r27-s1b commit): full qa:shots `--alone`, check-demos on all 14, new after sheets, preview rebuilt, a second Opus medium review.
+
 ## Next merges (each when Home says it is ready)
 
-r27-s1b (layout, code size, part-bar labels, accent colours) · r27-t1 (typesetting: minus signs, underscores, Σ, "K doublings"; may change terms.json) · r27-l11b (slide 28's worked numbers) · r27-l13b (Curious slides 65–68) · S1's style-guide.md changes (applied here). Each: merge `--no-ff`, regenerate, qa + check-demos on the touched decks, push, `node scripts/preview.mjs 2027 --build --only <slugs>` for the preview, report to Home.
+r27-s1b (layout, code size, part-bar labels, accent colours) · r27-t1 (typesetting: minus signs, underscores, Σ, "K doublings"; may change terms.json) · S1's style-guide.md changes (applied here). Each: merge `--no-ff`, regenerate, qa + check-demos on the touched decks, push, `node scripts/preview.mjs 2027 --build --only <slugs>` for the preview, report to Home.
 
 ## How the checks run
 
