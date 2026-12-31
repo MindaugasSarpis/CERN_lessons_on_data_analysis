@@ -23,7 +23,7 @@
    },
    "p14": {
     "what": "one row per simulated proton–proton collision as the ATLAS detector would record it; each row labelled signal or background",
-    "columns_used": "x₁ = `DER_mass_transverse_met_lep` (the transverse mass, GeV); x₂ = `PRI_tau_pt` (the tau momentum, GeV); `Label`; `KaggleSet`; `Weight` (slides 30–31)",
+    "columns_used": "x₁ = `DER_mass_transverse_met_lep` (the transverse mass, GeV); x₂ = `PRI_tau_pt` (the tau momentum, GeV); `Label`; `KaggleSet`; `Weight` (slides 30–34)",
     "row_verbatim": "100000,138.47,51.655,97.827,…,113.497,0.00081448039868,s,t,0.00265331133733",
     "notes": "Record page: signal, 'events in which Higgs bosons (with a fixed mass of 125 GeV) were produced'; background, 'other known processes that can produce events with at least one electron or muon and a hadronic tau, mimicking the signal'. Slides say 'training rows' and 'test rows', never the letters (`b` is both test and background). x₁ 0.0 to 968.7, training mean 49.240, s 35.345; x₂ 20.0 to 764.4, mean 38.707, s 22.412. Physics sentence for slide 6 (H → ττ; Z → ττ, top pairs, W + jets; W transverse mass up to ~80 GeV) is verify.",
     "row_reading": "collision 100000: DER_mass_MMC 138.47 GeV, …, Label s (signal), KaggleSet t (training)",
