@@ -12,7 +12,7 @@ its terminal (zsh on macOS, Git Bash on Windows; the lines are the same in
 both). A line that starts with `$` is typed without the `$`; every other
 line is what comes back; `...` stands for lines left out.
 
-**If time runs short:** leave out section 6 (the cross-check); its numbers are on the lecture's slide "Cross-Check: Another Range, Bin Width and Background Shape". Part 3 keeps its 48 minutes.
+**If time runs short:** leave out section 6 (the cross-check); its numbers are on the lecture's slide "Cross-Check: Another Range, Bins or Shape". Part 3 keeps its 48 minutes.
 
 ??? info "Before the session"
     - **Room:** Miniforge and VS Code with its Python extension on every
