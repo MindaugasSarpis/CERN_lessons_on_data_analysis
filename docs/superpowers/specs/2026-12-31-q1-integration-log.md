@@ -54,4 +54,10 @@ Full `pnpm qa:shots` `--alone` 0, the font check included; check-demos all decks
 | 411bb1b3 | r27-l12b @f43ca805 | qa 12, demos 12 + 06 |
 | (next) | style-guide.md §4: `--mark`, accent, series c2–c6 (S1's sentence) | docs only |
 
-Still to come on Home's word: r27-s1b (rest, with the `--mark` aliases), r27-t1.
+| 643b68f2 | r27-t1 @04bb0251 (typesetting; deck 10 note conflict: L10b's wording with T1's subscripts) | full qa 0, check-demos all 0 (1490 states) |
+| (style guide) | §5: thousands with U+202F, U+00A0 before units the theme rule does not list | docs |
+| a528c5e1 | notation.json: pair-kinematics (E_K, p_K … in deck 10's For the Curious) | style 10 clean |
+
+Kept T1's commits on my files: 4448e869 (subscripts in terms.json/notation.json), a9f26dec (U+2212 in datasets.json marks), gen-glossary's one-letter-first-word rule. The two remaining notation-early warnings are by design: h (08/61) and ln (09/68) are in For the Curious, as the registry's `first` says; the checker only warns off the main path.
+
+Still to come on Home's word: r27-s1b (rest, with the `--mark` aliases).
