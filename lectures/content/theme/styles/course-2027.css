@@ -112,6 +112,13 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 .course-2027 .slidev-layout.default > h1:first-child:has(+ .note-text) { margin-bottom: 0.3rem; }
 .course-2027 .slidev-layout.default > h1:first-child + .note-text { margin-top: 0; margin-bottom: calc(0.5rem + var(--fit-lead, 0px)); }
 .course-2027 .slidev-layout.default:not(:has(> h1:first-child)) { padding-top: calc(var(--pad-top) + var(--fit-lead, 0px)); }
+/* A part shown on a click fades and moves in; its size does not move. Slidev
+   sets `transition: all 0.1s` on it, so each factor theme/fit.ts tried was
+   reached a tenth of a second later: the fit measured the size on its way,
+   came out at another factor each time, and the sizes still moving started
+   the next fit, every frame (Lecture 14, slide 19: the answer of a quick
+   check, 31 Dec 2026). */
+.course-2027 .slidev-vclick-target { transition-property: opacity, translate, scale, transform, filter; }
 
 /* ---------- 3. type ---------- */
 .course-2027 .slidev-layout h1,
