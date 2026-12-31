@@ -993,7 +993,7 @@ def _stopping():
                 va="bottom")
     ax.plot(ks, z, "-", color=style.FG, lw=1.3, zorder=3)
     ax.plot(ks, z, "o", color=style.FG, ms=4.5, zorder=4)
-    for k, key, at in ((50, "first50.z", (-2, 10, "center")), (100, "first100.z", (4, -11, "left")),
+    for k, key, at in ((50, "first50.z", (-8, 8, "right")), (100, "first100.z", (4, -11, "left")),
                        (200, "first200.z", (-4, 10, "right"))):
         zk = _same(d.count(m[:k])["z"], key)
         ax.plot(k, zk, "o", ms=8, mfc=style.BG, mec=MARK, mew=1.8, zorder=5)
