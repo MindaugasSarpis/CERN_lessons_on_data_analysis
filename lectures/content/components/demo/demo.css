@@ -269,3 +269,90 @@
 @media (prefers-reduced-motion: reduce) {
   .demo-btn { transition: none; }
 }
+
+/* ============================================
+   The 2027 decks (html.course-2027, set by global-top.vue)
+   ============================================
+   The same parts on the surfaces and lines of theme/styles/course-2027.css.
+
+   A larger demo. A slide with `class: demo demo-zoom` (or a frame with the
+   class `demo-zoom`) draws its demo --demo-zoom times its own size, the
+   plot's labels with it. The frame is a size container;
+   its body is laid out 1 / --demo-zoom of the frame and scaled up to it, as
+   Slidev scales a slide. The plot then has 13 % fewer px of its own to lay
+   its marks out in, so a demo takes the class only after
+   scripts/check-demos.mjs has passed with it (at 1.1, on 31 Dec 2026, the
+   full adder of Lecture 2 no longer had its "cin" pad under the pointer).
+   CSS `zoom` is not used for this. */
+.course-2027 .demo-zoom .demo-frame,
+.course-2027 .demo-frame.demo-zoom {
+  --demo-zoom: 1.1;
+  --demo-foot: calc(1.1rem * var(--demo-zoom));
+  container-type: size;
+  display: block;
+  position: relative;
+}
+.course-2027 .demo-zoom .demo-frame > .demo-body,
+.course-2027 .demo-frame.demo-zoom > .demo-body {
+  width: calc(100cqw / var(--demo-zoom));
+  height: calc((100cqh - var(--demo-foot) - 0.3rem) / var(--demo-zoom));
+  transform: scale(var(--demo-zoom));
+  transform-origin: 0 0;
+}
+.course-2027 .demo-zoom .demo-frame > .demo-instruction,
+.course-2027 .demo-frame.demo-zoom > .demo-instruction {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: var(--demo-foot);
+  line-height: var(--demo-foot);
+  font-size: calc(0.85rem * var(--demo-zoom));
+}
+
+/* Sizes are those of the 2026 rules above: a demo's parts were laid out
+   against them, and a wider side column or larger side type puts single
+   demos out of their frames (tried on 31 Dec 2026 with 15 px as the least
+   size and the column a tenth wider: in Lecture 4 a plot came out 15 px
+   wider than its box and a table 6 px out of its frame). */
+.course-2027 .demo-instruction { color: var(--fg-2); }
+.course-2027 .demo-plot {
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: none;
+}
+.course-2027 .demo-plot-plain { border: none; border-radius: 0; }
+
+/* a slider: a solid track, the thumb with a ring of the ground around it */
+.course-2027 .demo-range { --track: var(--hair-strong); }
+.course-2027 .demo-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; }
+.course-2027 .demo-range::-moz-range-track { height: 4px; border-radius: 2px; }
+.course-2027 .demo-range::-webkit-slider-thumb { margin-top: -9px; box-shadow: 0 0 0 3px var(--bg); }
+.course-2027 .demo-range::-moz-range-thumb { box-shadow: 0 0 0 3px var(--bg); }
+.course-2027 .demo-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--fg); }
+.course-2027 .demo-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--fg); }
+.course-2027 .demo-stop { color: var(--fg-2); }
+.course-2027 .demo-stop.on { color: var(--accent); }
+
+/* a button: a solid key; the chosen one is filled with the accent */
+.course-2027 .demo-btn {
+  color: var(--fg);
+  background: var(--surface-2);
+  border: 1px solid var(--hair-strong);
+  border-radius: 5px;
+  transition: none;
+}
+.course-2027 .demo-btn:hover,
+.course-2027 .demo-btn:focus-visible { color: var(--fg); border-color: var(--accent); }
+.course-2027 .demo-btn.on { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+.course-2027 .demo-btn.on .dm-i { color: var(--ink); }
+.course-2027 .demo-btn-reset { color: var(--fg-2); background: none; }
+
+/* a readout: labels in the secondary text, values in the first */
+.course-2027 .demo-label,
+.course-2027 .demo-row-label,
+.course-2027 .demo-row-note { color: var(--fg-2); }
+.course-2027 .demo-frame .demo-table th,
+.course-2027 .demo-frame .demo-table th:first-child,
+.course-2027 .demo-frame .demo-table td:first-child { color: var(--fg-2); }
+.course-2027 .demo-frame .demo-table td { color: var(--fg); }

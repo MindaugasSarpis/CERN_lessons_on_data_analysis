@@ -12,11 +12,12 @@ import manifest from '../../decks.json'
 // A 2027 cover (kit contract 2026-12-21, section 2) has no markdown body: its
 // frontmatter is `layout: cover`, `title` and `aims: [...]`. gen-entries.mjs
 // puts `courseTerm` and `courseWeek` into the deck's headmatter (Slidev's
-// `$slidev.configs`), and this layout draws the same hero from them: the
-// presenter and the course from decks.json, the title, the aims as words,
-// the term top right and "Week N · Block X" bottom right. No emoji badge, no
-// "Inspired by" line. A 2026 cover (no `courseWeek`) is drawn from its
-// markdown, unchanged.
+// `$slidev.configs`), and this layout draws the cover from them (the second
+// template and the last style block): the course and the term at the top,
+// "Lecture N", the title set as it is written (a title holds symbols: D⁰ is
+// not d⁰) at a size chosen by its length, the aims as words, and the course
+// as an axis of its lectures with this one marked, the presenter under it.
+// A 2026 cover (no `courseWeek`) is drawn from its markdown, unchanged.
 
 const { $slidev, $frontmatter } = useSlideContext()
 const configs = computed(() => ($slidev?.configs ?? {}) as Record<string, any>)
@@ -33,6 +34,15 @@ const aims = computed(() => {
   return list.map((a: string) => AIM_WORDS[String(a).trim()] ?? String(a).trim()).filter(Boolean)
 })
 const heroWords = computed(() => String(configs.value.title ?? '').trim().split(/\s+/).filter(Boolean))
+// The 2027 cover: the title's size by its length, and the course's lectures.
+const heroTitle = computed(() => String(configs.value.title ?? '').trim())
+const heroSize = computed(() => {
+  const n = heroTitle.value.length
+  return n <= 18 ? 'xl' : n <= 30 ? 'lg' : n <= 44 ? 'md' : 'sm'
+})
+const lectures = computed(() => (manifest.decks as any[]).filter((d) => d.edition === 2027))
+const lectureNo = computed(() => Number(configs.value.courseWeek))
+const courseHome = computed(() => (import.meta.env.BASE_URL || '/').replace(/[^/]+\/$/, '') || '/')
 const coverRoot = ref<HTMLElement | null>(null)
 const mounted = ref(false)
 
@@ -102,7 +112,27 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="slidev-layout cover cover-root" :class="{ 'is-mounted': mounted }" ref="coverRoot">
+  <div v-if="is2027" class="slidev-layout cover cover-2027">
+    <div class="c27-top">
+      <a class="c27-course" :href="courseHome" title="Course home">{{ manifest.course }}</a>
+      <span>{{ term }}</span>
+    </div>
+    <div class="c27-main">
+      <div class="c27-no">Lecture {{ lectureNo }}</div>
+      <h1 class="c27-title" :class="'c27-' + heroSize">{{ heroTitle }}</h1>
+      <p v-if="aims.length" class="c27-aims">Aims: {{ aims.join(', ') }}</p>
+    </div>
+    <div class="c27-foot">
+      <div v-if="lectures.length > 1" class="c27-axis" aria-hidden="true">
+        <span
+          v-for="(d, i) in lectures" :key="d.slug" class="c27-tick"
+          :class="{ now: i + 1 === lectureNo, past: i + 1 < lectureNo }"
+        ><i></i>{{ i + 1 }}</span>
+      </div>
+      <div class="c27-who">{{ manifest.presenter }}</div>
+    </div>
+  </div>
+  <div v-else class="slidev-layout cover cover-root" :class="{ 'is-mounted': mounted }" ref="coverRoot">
     <div class="corner corner-tr" aria-hidden="true">{{ term }}</div>
     <div v-if="deckLabel" class="corner corner-br" aria-hidden="true">{{ deckLabel }}</div>
 
@@ -244,4 +274,70 @@ onMounted(() => {
   .cover-root :deep(.cover-content h5),
   .cover-root :deep(.cover-content p) { transition: none; }
 }
+</style>
+
+<style>
+/* The cover of a 2027 deck. Every rule names .cover-2027. */
+.course-2027 .slidev-layout.cover-2027 {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding: 1.85rem 3.25rem 1.6rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+.course-2027 .cover-2027 .c27-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-right: 4.2rem;                 /* the menu's two buttons */
+  font-size: 1rem;
+  color: var(--fg-2);
+}
+.course-2027 .cover-2027 .c27-course { color: var(--fg-2); border: none; text-decoration: none; }
+.course-2027 .cover-2027 .c27-course:hover,
+.course-2027 .cover-2027 .c27-course:focus-visible { color: var(--accent); outline: none; }
+.course-2027 .cover-2027 .c27-main { align-self: center; padding-bottom: 0.4rem; }
+.course-2027 .cover-2027 .c27-no { font-size: 1.5rem; font-weight: 600; color: var(--accent); margin-bottom: 0.7rem; }
+.course-2027 .cover-2027 .c27-title {
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  color: var(--fg);
+  text-wrap: balance;
+}
+.course-2027 .cover-2027 .c27-xl { font-size: 6rem; }
+.course-2027 .cover-2027 .c27-lg { font-size: 5rem; }
+.course-2027 .cover-2027 .c27-md { font-size: 4rem; }
+.course-2027 .cover-2027 .c27-sm { font-size: 3.2rem; line-height: 1.06; }
+.course-2027 .cover-2027 .c27-aims { margin: 1.3rem 0 0; font-size: 1.25rem; line-height: 1.3; color: var(--fg-2); }
+/* The course as an axis: one tick a lecture, the lectures given filled, this one marked. */
+.course-2027 .cover-2027 .c27-axis {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-top: 1.5px solid var(--hair-strong);
+}
+.course-2027 .cover-2027 .c27-tick {
+  position: relative;
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--dim);
+}
+.course-2027 .cover-2027 .c27-tick i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.5px;
+  height: 0.5rem;
+  background: var(--hair-strong);
+}
+.course-2027 .cover-2027 .c27-tick.past i { background: var(--dim); }
+.course-2027 .cover-2027 .c27-tick.now { color: var(--accent); font-weight: 700; }
+.course-2027 .cover-2027 .c27-tick.now i { width: 100%; height: 0.3rem; top: -1.5px; background: var(--accent); }
+.course-2027 .cover-2027 .c27-who { margin-top: 0.9rem; font-size: 1rem; color: var(--fg-2); }
 </style>

@@ -8,13 +8,52 @@
   (MCQ buttons, live-code editors); only the controls themselves are clickable.
 -->
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { useSlideContext } from '@slidev/client'
+import { startFit, fitAll } from './theme/fit'
+import { useLectureAxis } from './theme/axis'
 
 // A deck of the 2027 edition has a `courseWeek` in its headmatter; styles meant
-// for these decks only start with `.course-2027`.
+// for these decks only start with `.course-2027` (theme/styles/course-2027.css).
 const { $slidev } = useSlideContext()
-if ($slidev?.configs?.courseWeek != null) document.documentElement.classList.add('course-2027')
+const is2027 = $slidev?.configs?.courseWeek != null
+if (is2027) document.documentElement.classList.add('course-2027')
+
+// The lecture's axis at the foot of a 2027 slide (theme/axis.ts): the slides
+// from first to last, a tick where each part begins, the part being taught in
+// the accent up to the slide that is shown. Not on the cover, a section slide
+// (it draws the axis with the parts' names), the quote or a video.
+const { total, parts, at } = useLectureAxis()
+const page = computed(() => $slidev?.nav?.currentPage ?? 1)
+const AX = { x0: 52, x1: 928, y: 541 }
+const axX = (no) => AX.x0 + (AX.x1 - AX.x0) * at(no)
+const axis = computed(() => {
+  if (!is2027 || total.value < 2) return null
+  const part = [...parts.value].reverse().find((s) => s.from <= page.value) ?? null
+  const minor = total.value <= 160
+    ? Array.from({ length: total.value }, (_, i) => axX(i + 1)).map((x) => `M${x.toFixed(1)} ${AX.y}v-3`).join('')
+    : ''
+  const major = parts.value.map((s) => `M${axX(s.from).toFixed(1)} ${AX.y}v-7`).join('')
+  return { minor, major, from: axX(part ? part.from : 1), now: axX(page.value) }
+})
+const ownLayout = computed(() => {
+  const layout = $slidev?.nav?.currentSlideRoute?.meta?.slide?.frontmatter?.layout
+  return layout != null && layout !== 'default'
+})
+const onLight = computed(() => is2027 && $slidev?.nav?.currentSlideRoute?.meta?.slide?.frontmatter?.layout === 'section')
+const video = ref(false)
+const plainSlide = computed(() => !ownLayout.value && !video.value)
+function readSlide() {
+  if (!is2027) return
+  const pg = document.querySelector(`#slideshow .slidev-page[data-slidev-no="${page.value}"]`)
+  video.value = !!pg?.querySelector('.video-player, video')
+}
+if (is2027) {
+  // the text size of each slide (theme/fit.ts); a slide is fitted as it is shown
+  const shown = () => nextTick(() => { readSlide(); fitAll(); requestAnimationFrame(readSlide) })
+  watch(page, shown, { flush: 'post' })
+  onMounted(() => { startFit(); shown() })
+}
 
 const base = import.meta.env.BASE_URL || '/'
 // The landing lives one path segment above the deck base: /repo/<slug>/ -> /repo/
@@ -58,7 +97,14 @@ const grouped = computed(() => {
 </script>
 
 <template>
-  <div class="deck-nav" :class="{ 'is-open': open }">
+  <svg v-if="axis && plainSlide" class="lecture-axis" viewBox="0 0 980 552" aria-hidden="true">
+    <path class="la-line" :d="`M${AX.x0} ${AX.y}H${AX.x1}`" />
+    <path class="la-minor" :d="axis.minor" />
+    <path class="la-major" :d="axis.major" />
+    <path class="la-part" :d="`M${axis.from.toFixed(1)} ${AX.y}H${axis.now.toFixed(1)}`" />
+    <circle class="la-now" :cx="axis.now" :cy="AX.y" r="3.6" />
+  </svg>
+  <div class="deck-nav" :class="{ 'is-open': open, 'on-light': onLight }">
     <a :href="home" class="deck-nav-btn" title="Course home" aria-label="Course home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 9.8V19h11V9.8" /></svg>
     </a>
@@ -134,6 +180,10 @@ const grouped = computed(() => {
   cursor: pointer;
   transition: opacity 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
+/* on the light ground of a 2027 section slide */
+.deck-nav.on-light:not(.is-open) .deck-nav-btn { color: #0a0c10; border-color: #0a0c10; opacity: 0.7; }
+.deck-nav.on-light:not(.is-open) .deck-nav-btn:hover,
+.deck-nav.on-light:not(.is-open) .deck-nav-btn:focus-visible { color: #0a0c10; border-color: #0a0c10; opacity: 1; }
 .deck-nav-btn svg {
   width: 1rem;
   height: 1rem;
@@ -312,6 +362,21 @@ a.dn-item.opt .dn-t {
     display: none !important;
   }
 }
+
+/* The lecture's axis: drawn in slide pixels, under everything that can be pressed. */
+.lecture-axis {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+.la-line { fill: none; stroke: var(--hair-strong); stroke-width: 1; }
+.la-minor { fill: none; stroke: var(--hair-strong); stroke-width: 1; }
+.la-major { fill: none; stroke: var(--dim); stroke-width: 1.4; }
+.la-part { fill: none; stroke: var(--accent); stroke-width: 2; }
+.la-now { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
 </style>
 
 <style>

@@ -47,3 +47,40 @@
 }
 .quote-hero :deep(h1 + p em) { font-style: normal; color: var(--fg-2); }
 </style>
+
+<style>
+/* The quotation of a 2027 deck: the sentence large, its author in plain
+   words under a solid rule. */
+.course-2027 .slidev-layout.quote-hero { padding: 1.85rem 3.25rem 2.5rem; }
+.course-2027 .quote-hero .quote-inner { max-width: 50rem; }
+.course-2027 .quote-hero h1 {
+  font-size: 2.7rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  padding: 0;
+  text-wrap: pretty;
+}
+.course-2027 .quote-hero h1 strong { color: inherit; font-weight: inherit; }
+.course-2027 .quote-hero h1::before {
+  font-size: 5rem;
+  line-height: 0.62;
+  height: 0.5em;
+  color: var(--accent);
+  font-weight: 600;
+}
+.course-2027 .quote-hero h1 + p {
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 1.5px solid var(--hair-strong);
+  max-width: 34rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--fg-2);
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.course-2027 .quote-hero h1 + p em { font-style: italic; color: var(--fg-2); }
+</style>
