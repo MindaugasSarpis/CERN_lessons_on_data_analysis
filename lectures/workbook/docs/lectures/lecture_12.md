@@ -244,19 +244,19 @@ Lookups in the 16 buckets against a scan of the 22:
 With 8 buckets the mean is 2.4 comparisons, with 4 buckets 3.4. With 32
 it stays 1.8: the 22 sums lie between 594 and 605, fewer than 16
 different values, so no bucket splits. A hash helps only as far as it
-spreads the keys. The sum of the codes spreads the whole list badly: the
+divides the keys evenly. The sum of the codes divides the whole list badly: the
 133 041 ids have only 305 different sums, so 16 buckets hold 7756 to 8927
 ids each and a lookup compares 4165 ids on average; in 262 144 buckets the
 sum uses 305 buckets, the fullest holds 2200, and a lookup compares 601.
 "Multiply by 31, then add the code" uses 104 750 buckets, the fullest
 holds 7, and a lookup compares 1.25. Python's hash for text, SipHash
-(siphash13 since Python 3.11), spreads keys further, and its table grows
+(siphash13 since Python 3.11), divides keys more evenly still, and its table grows
 as keys are added.
 
 Slide 27 derives the "about one" of a dict. A lookup in a bucket is a
 short scan: in bucket 7, with four ids, 1, 2, 3 and 4 comparisons, on
 average 2.5. That is one comparison for the id itself plus half of the
-three others, since on average half of them stand before it. If the hash spreads the ids evenly, an id shares its bucket
+three others, since on average half of them stand before it. If the hash divides the ids evenly, an id shares its bucket
 with (N − 1) ÷ buckets others on average, so a lookup takes
 1 + (N − 1) ÷ buckets ÷ 2 comparisons:
 
@@ -270,7 +270,7 @@ with (N − 1) ÷ buckets others on average, so a lookup takes
 The 22 are counted with the sum of the codes, the whole list with
 "multiply by 31, then add the code". With the sum of the codes the
 whole list would take 601 comparisons in the same 262 144 buckets, not
-1.25: the rule holds only for a hash that spreads the ids. With such a
+1.25: the rule holds only for a hash that divides the ids evenly. With such a
 hash and more buckets than ids the number stays near one however long the
 list is. 262 144 = 2¹⁸ is also the number
 of cells in the table of Python's set of these ids: (4 194 520 − 216) ÷ 16
@@ -352,7 +352,7 @@ The check on slide 33, with the three scripts below:
 
 At most 2000 × 133 041 = 266 082 000 comparisons for the scan, and at most
 2000 × 18 = 36 000 steps for halving. The scan makes 5174 times the
-comparisons of halving and takes about 350 times the seconds: `in` runs
+comparisons of halving and takes about 300 times the seconds: `in` runs
 inside Python's compiled code, the halving loop line by line. `bisect` on
 the file as it comes finds 1390 (13 missed): it halves to the end, while
 the lecture's loop stops when it reads the wanted id, so on a list out of
@@ -596,23 +596,24 @@ long, so it makes 33.26² = 1106 times the comparisons: 1106 × 0.14 s =
 155 s, 2.6 minutes. The prediction gives the size, not the exact time: the
 seconds of one comparison change a little with the length of the list.
 
-The CERN link: Allen is the first level of the trigger of LHCb, the
-software that keeps or drops each collision as it happens; it runs on
-graphics cards at the full rate of 30 million collisions a second, on
+The CERN link: in the LHC run of 2022–2026, Allen was the first level of
+the trigger of LHCb, the software that kept or dropped each collision as it
+happened; it ran on graphics cards at the full rate of 30 million crossings
+a second (30 million of the 40 million crossings a second held collisions), on
 about 500 cards (R. Aaij et al., "Allen: A high-level trigger on GPUs for
 LHCb", Comput. Softw. Big Sci. 4, 7 (2020),
 [doi:10.1007/s41781-020-00039-7](https://doi.org/10.1007/s41781-020-00039-7),
 arXiv:1912.09161). A track is one particle's hits on successive detector
 planes; joining every hit with every hit grows as N². In the vertex
-detector (26 planes of silicon pixel sensors) Allen sorts the hits of every
-plane by angle "for fast look-up when combining hits to tracks", forms
-"seeds of three hits from consecutive layers ("triplets")" and extends
+detector (26 planes of silicon pixel sensors) Allen sorted the hits of every
+plane by angle "for fast look-up when combining hits to tracks", formed
+"seeds of three hits from consecutive layers ("triplets")" and extended
 them to the other layers in parallel (the paper, section on the VELO).
 
 The answer: a scan reads 41 656 ids to find Vilnius and needs nothing;
 halving reads 17 (at most 18, since 133 041 < 2¹⁸) and needs the list
-sorted; a dict reads about one and needs a hash and buckets. The slide's figure is the count
-per country code; the last sentence, that every step ran on one core, one
+sorted; a dict reads about one and needs a hash and buckets. The slide's table puts the three
+side by side; the last sentence of its note, that every step ran on one core, one
 after another, leads to work that is split.
 
 ### For the Curious (slides 58–68)
@@ -672,9 +673,9 @@ lecture's id, not its week):
     the answer differs. If a tool scans a list, slide 32 shows that line,
     and its caption reads it: for each wanted id, a scan of the list.
 
-    **Skip list, in this order:** the 32-bar runs of slides 38, 41 and 43; the
-    bucket-count presses of slide 26 (slide 27 has 8 and 16 buckets); the
-    presses of slide 49 after "with the marks"; the second id of slide 20.
+    **Skip list, in this order** (also in the cover note): the "32" runs of
+    slides 38, 41 and 43; the 8- and 4-bucket presses of slide 26 (slide 27
+    has 8 and 16 buckets); the quick checks of slides 28 and 45.
 
     **A Business School block** can take slides 1–33 alone (Searching, A
     Dict and the machine check, 71.5 min); slide 55 is the physics-specific

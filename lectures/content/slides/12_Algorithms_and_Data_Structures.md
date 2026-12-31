@@ -14,6 +14,8 @@ python:
 
 <!--
 **Say:** one command can run a whole analysis; how long it runs depends on the steps inside. Today we count them: how many ids a program reads to find one station, and how many comparisons it makes to sort a list.
+**Before the lecture:** a paper dictionary of about 1000 pages (slide 6); a terminal open in the folder with `ghcnd-stations.txt`, `ids2000.txt`, `scan2000.py` and `set2000.py` (slide 33); press one ▶ on slide 14 so the browser's Python is loaded.
+**If late, skip in this order:** the "32" runs of slides 38, 41 and 43; the 8- and 4-bucket presses of slide 26; the quick checks of slides 28 and 45.
 (~0.5 min)
 -->
 
@@ -56,7 +58,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p06_opening.svg">
 
 <!--
-**Ask:** how many steps does it take to find one station among 133 041, and why so few?
+**Ask:** how many steps does it take to find one station among 133 041, and why so few? Halving: 17, since each step drops half of what is left.
 **Say:** Vilnius, `LH000026730`, is line 41 656. Read from the top: 41 656 ids. Halving: 17. A factor of 2450.
 (~2 min)
 -->
@@ -85,7 +87,8 @@ hideInToc: true
 ## To find a word in a paper dictionary, open the middle and keep the half that holds it. Repeat.
 
 <!--
-**Do:** a paper dictionary of about 1000 pages: the room names a word; find it by halving, and count the openings aloud. About 10, since 2¹⁰ = 1024.
+**Props:** a paper dictionary of about 1000 pages.
+**Do:** the room names a word; find it by halving, and count the openings aloud. About 10, since 2¹⁰ = 1024. No dictionary at hand: a thick book's pages, or go straight to the Say.
 **Say:** exact, and it ends: each step says what to do, and the pages left shrink until one is left.
 (~2 min)
 -->
@@ -99,10 +102,10 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p06_cells.svg">
 
-<div class="note-text mt-sm">An <strong>array</strong> keeps values in cells numbered from 0. Line 41 656 is cell 41 655.</div>
+<div class="note-text mt-sm">An <strong>array</strong> keeps values in cells numbered from 0. A Python <strong>list</strong> keeps their addresses there.</div>
 
 <!--
-**Say:** reading any cell costs one step, because its place in memory is computed from its number: the start plus the number times the size of a cell. Cell 66 520 costs what cell 0 costs. Halving depends on this.
+**Say:** Vilnius, line 41 656, is cell 41 655. Either way, reading any cell costs one step, because its place in memory is computed from its number: the start plus the number times the size of a cell. Cell 66 520 costs what cell 0 costs. Halving depends on this.
 (~1.5 min)
 -->
 
@@ -280,8 +283,12 @@ class: demo
 <HalvingSearch src="p6_halving" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before the first press: how many ids are left after one step?
-**Do:** press "step" 17 times; "ids left" reads 133 041, 66 520, 33 260, 16 629, 8314, 4156, 2077, 1038, 518, 258, 128, 64, 31, 15, 7, 3, 1. The first middle is `US1GAMT0005`, place 66 521 of the sorted list: "larger: keep the left half". From 15 ids left each id is a cell with its last four characters; the 17th middle is place 41 656, VILNIUS, "found". Then "last id", "all steps": 18 steps, place 133 041. Then "not in the list", `LH000026731`, "all steps": 17 steps, "none left: not found", against a scan of 133 041.
+**Ask:** before the first press: how many ids are left after one step? 66 520.
+**Do:** "step": 66 520 ids left.
+**Do:** "all steps": 17 steps, Vilnius at place 41 656.
+**Do:** "last id", "all steps": 18 steps.
+**Do:** "not in the list", "all steps": 17 steps, "none left".
+**If asked:** the first middle is `US1GAMT0005`, place 66 521. From 15 ids left the cells show each id's last four characters.
 **Say:** the ids are sorted first; each step throws half of what is left away. A place is a position in the sorted list; Vilnius is place 41 656 there and line 41 656 of the file.
 (~3 min)
 -->
@@ -305,7 +312,7 @@ hideInToc: true
 <div class="note-text mt-sm">The last id takes the most steps, 18.</div>
 
 <!--
-**Say:** read the table backwards: 17 halvings bring 131 072 down to 1. 133 041 is a little more, so the last id, `ZI000067991`, takes 18 steps. 65 536 ids are found at step 17, 1970 at step 18.
+**Say:** steps 1 to 17 can reach at most 1 + 2 + 4 + … + 65 536 = 131 071 ids. 133 041 is more, so the last 1970 ids, `ZI000067991` among them, need step 18.
 **If asked:** the ids left before each step of that search are in For the Curious.
 (~2 min)
 -->
@@ -392,8 +399,10 @@ class: demo
 <HalvingSearch src="p6_halving_file" instruction="Press all steps, then sorted first. Compare the verdicts." class="fig-fill mt-sm" />
 
 <!--
-**Ask:** `USS0010K06S` is line 129 753 of the file: will halving find it?
-**Do:** "all steps": 17 steps. At step 14, 15 ids are left and the cells read J35S … K02S, k05s, K06S, M01S …; the middle is `USS0010k05s`, line 129 752, "larger: keep the left half": K06S, the id wanted, is in the half that is dropped. Steps 15 to 17 read lines 129 748, 129 750, 129 751; then "not found: it is line 129 753"; of 133 041 ids, 1192 are not found. "sorted first", "all steps": found in 14 steps at place 129 752; not found: 0. "Vilnius", "as it comes", "all steps": found in 17 steps, line 41 656.
+**Ask:** `USS0010K06S` is line 129 753 of the file: will halving find it? No.
+**Do:** "all steps": 17 steps, not found.
+**Do:** "sorted first", "all steps": 14 steps, found.
+**If asked:** at step 14 the middle is `USS0010k05s`, line 129 752, and K06S falls in the dropped half. On the file as it comes 1192 of 133 041 ids are not found.
 **Say:** a small "k" is 107 and sorts after "K", 75: the loop keeps the wrong half and reports no error. 131 849 ids are still found, so nothing looks wrong. Check the order once, or sort.
 **If asked:** the other breaks: a block `CA1…` after `CAN…` at line 24 520, one id `MQC00516271` among `USC…`, `USP00381549` after `USP00CA0003`, four more ids with small letters.
 (~3 min)
@@ -474,8 +483,8 @@ print(station["LH000026731"])
 <div class="note-text mt-sm">A <strong>dict</strong> holds <code>key: value</code> pairs. A list looks up by number, a dict by key.</div>
 
 <!--
-**Ask:** before step 4: what does a key that is not there give?
-**Say:** a dict has held the counts of a histogram's bins; here its pairs one at a time, and why it needs no scan and no sorted order: the place of the pair is computed from the key.
+**Ask:** before step 4: what does a key that is not there give? A KeyError, and the program stops.
+**Say:** a dict pairs keys with values. It needs no scan and no sorted order: the place of a pair is computed from its key.
 (~2 min)
 -->
 
@@ -499,10 +508,10 @@ hideInToc: true
   \text{remainder} = 6 : \; \text{bucket} \; 6
 " />
 
-<div class="note-text mt-sm">A <strong>hash</strong> turns the key's codes into a bucket number, 0 to 15.</div>
+<div class="note-text mt-sm">A <strong>hash</strong> turns the key's ASCII codes into its <strong>bucket</strong>, a place numbered 0 to 15.</div>
 
 <!--
-**Say:** the same key always gives the same bucket. In Python the remainder is `598 % 16`, which gives 6.
+**Say:** a bucket is the cell of a table where the key is kept; the next slide shows the table. The same key always gives the same bucket. In Python the remainder is `598 % 16`, which gives 6.
 **Say:** a checksum of a file is arithmetic on its bytes too: there the number is compared with a kept one, here its remainder names a bucket.
 (~3 min)
 -->
@@ -535,8 +544,13 @@ class: demo
 <HashBuckets src="p6_hash" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "drop next id" three times: PALANGA 595 = 37 × 16 + 3, bucket 3; VEJAYCHAY 600, bucket 8; KLAIPEDA 602, bucket 10. "drop all": the 22 ids fall into 11 of the 16 buckets. Look up VILNIUS: 598, bucket 6, 1 comparison (a scan: 21). VARENA: 605, bucket 13, 3 (a scan: 22). "not a station", `LH000026731`: 599, bucket 7, 4 comparisons, then "not there" (a scan: 22). Buckets to 8, then 4: the average rises from 1.8 to 2.4 to 3.4.
-**Ask:** before two presses, a prediction each: the comparisons for "not a station"; the average at 8 buckets.
+**Skip if late:** the presses on 8 and 4 buckets.
+**Ask:** before two presses, a prediction each: the comparisons for "not a station" (4); the average at 8 buckets (2.4).
+**Do:** "drop next id": PALANGA, 595, bucket 3.
+**Do:** "drop all": the 22 ids fill 11 of the 16 buckets.
+**Do:** look up VILNIUS: 1 comparison. VARENA: 3.
+**Do:** "not a station": 4 comparisons, then "not there".
+**Do:** buckets to 8: average 2.4; to 4: 3.4.
 **Say:** fewer buckets, fuller buckets. The scan's 11.5 is (1 + 22) ÷ 2.
 (~3.5 min)
 -->
@@ -547,20 +561,20 @@ hideInToc: true
 
 # Comparisons in a Bucket: a Short **Scan**
 
-<div class="note-text">One comparison, plus half the others in the bucket. The hash must spread the ids.</div>
+<div class="note-text">One comparison, plus half the others in the bucket. The hash must divide the ids evenly.</div>
 
 <FormulaSteps class="mt-sm" steps="
   \text{bucket} \; 7 : \; \frac{1 + 2 + 3 + 4}{4} = 2.5 = 1 + \frac{3}{2}
   22 \; \text{ids,} \; 16 \; \text{buckets:} \; \frac{21}{16} = 1.3 \; \text{others} , \; 1 + \frac{1.3}{2} = 1.7 \quad (\text{counted:} \; 1.8)
-  133\,041 \; \text{ids,} \; 262\,144 \; \text{buckets:} \; \frac{133\,040}{262\,144} = 0.5 , \; 1 + \frac{0.5}{2} = 1.25 \quad (\text{counted:} \; 1.25)
+  133\,041 \; \text{ids,} \; 262\,144 \; \text{buckets:} \; \frac{133\,040}{262\,144} = 0.5 \;\to\; 1.25 \quad (\text{another hash, counted:} \; 1.25)
 " />
 
 
 <!--
 **Say:** bucket 7 holds TELCHAJ, SIAULIAI, SOVETSK and KYBARTAI: 1, 2, 3 and 4 comparisons. The mean is 2.5: the id itself, and half of the 3 others, since on average half of them stand before it.
-**Say:** the other ids spread over the buckets, so an id shares its bucket with 21 ÷ 16 of them on average. The count over the 22 is 39 comparisons, 39 ÷ 22 = 1.8.
-**Say:** the hash must spread the ids. 22 ids in 8 buckets: 2.3 by the rule, 2.4 counted. The last line has another hash: multiply by 31 before adding each code. The sum of the codes gives the 133 041 ids only 305 different numbers; with it the same lookup would take 601 comparisons, not 1.25.
-**Say:** with more buckets than ids, and a hash that spreads them, most ids are alone: about 1 comparison, for 22 ids or for 133 041.
+**Say:** the other ids are divided over the buckets, so an id shares its bucket with 21 ÷ 16 of them on average. The count over the 22 is 39 comparisons, 39 ÷ 22 = 1.8.
+**Say:** the hash must divide the ids evenly. 22 ids in 8 buckets: 2.3 by the rule, 2.4 counted. The last line has another hash: multiply by 31 before adding each code. The sum of the codes gives the 133 041 ids only 305 different numbers; with it the same lookup would take 601 comparisons, not 1.25.
+**Say:** with more buckets than ids, and a hash that divides them evenly, most ids are alone: about 1 comparison, for 22 ids or for 133 041.
 **If asked:** 262 144 = 2¹⁸ is also the number of cells in Python's set of these ids.
 (~2.5 min)
 -->
@@ -585,6 +599,7 @@ Bucket 13: 605 = 37 × 16 + 13.
 </QuickCheck>
 
 <!--
+**Skip if late.**
 (~1 min)
 -->
 
@@ -649,10 +664,12 @@ class: demo
 <TallyByKey src="p6_tally" mode="key" pin="LH" :start="6" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before "all rows": which code is the largest, and how many keys?
-**Do:** six rows are read at the opening: CA, US, BR, AS, US, US; 4 keys, US 3, LH 0. "next row" twice: GUASIMON walks to NU (a fifth key), then US 4. "all rows": 133 041 rows, 218 keys; US 78 570 (59%), AS 17 088 (Australia), CA 9906, BR 5989, MX 5249, IN 3807; 207 keys more; LH 22.
+**Ask:** before "all rows": which code is the largest, and how many keys? US, with 78 570; 218 keys.
+**Do:** "next row": GUASIMON adds a fifth key, NU.
+**Do:** "all rows": 218 keys, US 78 570 (59%), LH 22.
+**If asked:** the opening has read six rows, 4 keys. After US come AS 17 088 (Australia), CA 9906, BR 5989.
 **Say:** one scan per code would cost 218 × 133 041 = 29 million steps; the tally takes one pass.
-**If asked:** the codes are FIPS: AS is Australia, LT is Lesotho. 40 codes have one station each.
+**If asked:** the codes are FIPS: AS is Australia, LT is Lesotho. 40 codes have one station each. The demo reads the rows shuffled, not from the top of the file; the counts at the end are the same.
 (~3 min)
 -->
 
@@ -679,7 +696,7 @@ found = [x for x in ids if x in S]
 <div class="note-text mt-sm">Keep each id that is in <code>S</code>. <code>in</code> on a set costs about one comparison.</div>
 
 <!--
-**Say:** the prompt as a student types it, both files given, in three new sessions. All three ran code and built a set of the 133 041 ids before testing a single id: no scan. In the code shown, run 1's, `ids` holds the 2000 wanted ids.
+**Say:** the prompt as a student types it, both files given, in three new sessions. All three ran code and built a set of the 133 041 ids before testing a single id: no scan. In the code shown, run 1's, `ids` holds the 2000 wanted ids and `sid` the 133 041 station ids.
 **Ask:** the same line with `sid`, a list, in place of `S`: how many comparisons for 2000 ids? At most 2000 × 133 041 = 266 million.
 **Say:** `in` is written as one word whatever it costs: on a set one bucket, on a list a scan.
 (~4 min)
@@ -708,9 +725,10 @@ class: live
 <div class="note-text mt-sm">The first three rows agree on 1403. The last misses 11 ids, with no error.</div>
 
 <!--
-**Live:** run the scan script and the set script in the terminal, each timed.
-**Say:** one word changed, `set(ids)`: the 2000 lookups take about 20 000 times fewer seconds. Building the set costs 0.003 s once. Row 4 is the file out of order: 11 of the 2000 missed, with no error; only a second method shows it. The 1403 counts lines; six ids stand twice, so 1397 different ids.
-**If asked:** the halving loop makes 5200 times fewer comparisons than the scan and takes about 350 times fewer seconds: `in` runs inside Python's compiled code, the loop line by line.
+**Prepared:** a terminal open in the folder with `ghcnd-stations.txt`, `ids2000.txt`, `scan2000.py` and `set2000.py` (the workbook's lecture page).
+**Live:** `python scan2000.py` prints `1403 169004756`, then 1403 in about 0.65 s; `python set2000.py` prints 1403 and about 0.0001 s to look up. The seconds depend on the laptop.
+**Say:** one change, a set of the station ids, `set(sid)` on slide 32: the 2000 lookups take thousands of times fewer seconds. Building the set costs 0.003 s once. Row 4 is the file out of order: 11 of the 2000 missed, with no error; only a second method shows it. The 1403 counts lines; six ids stand twice, so 1397 different ids.
+**If asked:** the halving loop makes 5200 times fewer comparisons than the scan and takes about 300 times fewer seconds: `in` runs inside Python's compiled code, the loop line by line.
 (~3.5 min)
 -->
 
@@ -761,6 +779,7 @@ class: room
 <div class="note-text mt-md">Compare two at a time, and count every comparison aloud.</div>
 
 <!--
+**Props:** eight volunteers, nothing else.
 **Do:** eight volunteers in a row, in any order. Find the shortest by comparing two at a time; the room counts each comparison aloud: 7. The shortest steps to the front. Again among the seven left: 6. To the end: 28.
 (~5 min)
 -->
@@ -800,9 +819,13 @@ class: demo
 <SortSteps src="p6_sort" algorithm="selection" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before the presses: which bar goes to the front first?
-**Do:** "compare" seven times: NIDA (3 m) is the smallest of the pass and swaps with PALANGA (15 m); the first row of dots holds 7. "run": the counter stops at 28 comparisons, 3 swaps; the rows of dots hold 7, 6, 5, 4, 3, 2, 1. Then "32": the 32 stations of Latvia (code LG) in the order of the file, as the line under the bars says; "16" is the first 16 of them. "run": 496 comparisons, 27 swaps.
-**Ask:** before "run" on 32: how many comparisons?
+**Skip if late:** the "32" run.
+**Ask:** before the presses: which bar goes to the front first? NIDA, 3 m.
+**Do:** "compare" seven times: NIDA swaps with PALANGA; 7 comparisons.
+**Do:** "run": 28 comparisons, 3 swaps.
+**Ask:** before "run" on 32: how many comparisons? 496.
+**Do:** "32", "run": 496 comparisons.
+**If asked:** the 32 are Latvia's stations (code LG) in the order of the file; "16" is the first 16 of them; 27 swaps.
 **Say:** four times the bars: 496 ÷ 28 = 17.7 times the comparisons, close to 4² = 16. A value already at the front stays: 7 passes, 3 swaps.
 (~3 min)
 -->
@@ -857,8 +880,10 @@ class: demo
 <SortSteps src="p6_sort" algorithm="merge" last-merge sync-id="Two" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before the first press: which value goes first, and which is compared with which?
-**Do:** "compare" seven times: 3, 6, 15, 58, 60, 77, 106 each placed after one comparison; with the seventh, 156 moves without one. 7 comparisons, at most 8 − 1 = 7. Then "32", "run": 31, at most 31.
+**Skip if late:** the "32" run.
+**Ask:** before the first press: which value goes first, and which is compared with which? 6 against 3; 3 goes first.
+**Do:** "compare" seven times: 7 comparisons; 156 moves without one.
+**Do:** "32", "run": 31, at most 31.
 **Say:** each comparison places one value, so merging N values takes fewer than N comparisons.
 (~2 min)
 -->
@@ -892,8 +917,10 @@ class: demo
 <SortSteps src="p6_sort" algorithm="merge" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before "run": how many comparisons on 8? And on 32?
-**Do:** "run" on 8: 15 = 4 + 4 + 7, a count at the end of each level's row; at most 3 × 8 = 24. "32", "run": 116 = 16 + 20 + 27 + 22 + 31; at most 5 × 32 = 160.
+**Skip if late:** the "32" run.
+**Ask:** before "run": how many comparisons on 8? And on 32? 15 and 116.
+**Do:** "run" on 8: 15 = 4 + 4 + 7; at most 3 × 8 = 24.
+**Do:** "32", "run": 116; at most 5 × 32 = 160.
 **Say:** selection sort on the same 32 took 496. 28 ÷ 15 is about 2; 496 ÷ 116 is about 4: the gap widens as the list grows.
 (~3 min)
 -->
@@ -912,10 +939,10 @@ hideInToc: true
 " />
 
 
-<div class="note-text mt-sm">≤ reads “at most”. A sort keeps every value, a search drops the middle id.</div>
+<div class="note-text mt-sm">≤ reads “at most”. Halving for a sort rounds up (66 521), since no value is dropped.</div>
 
 <!--
-**Say:** halve until every piece is one value. 133 041 splits into 66 520 and 66 521; the larger half sets the number of levels: 133 041, 66 521, 33 261, 16 631, 8316, 4158, 2079, 1040, 520, 260, 130, 65, 33, 17, 9, 5, 3, 2, 1: 18. A sort keeps every value; a search drops the middle id at each step. A search is left with 1 after 17 halvings, since it drops the id it has read.
+**Say:** halve until every piece is one value. 133 041 splits into 66 520 and 66 521; the larger half sets the number of levels: 133 041, 66 521, 33 261, 16 631, 8316, 4158, 2079, 1040, 520, 260, 130, 65, 33, 17, 9, 5, 3, 2, 1: 18. A search drops the id it reads, so its halves round down.
 **Say:** 2.1 million comparisons against selection sort's 8.85 × 10⁹: about 4000 times fewer. Books write this growth N log₂ N: 17.02 × 133 041 = 2.26 million. It gives the size, not the exact count.
 **If asked:** counted on the ids in a shuffled order; 0.16 s in plain Python. Levels are a whole number, so the bound is 18 × N, not 17.02 × N.
 (~3 min)
@@ -941,6 +968,7 @@ hideInToc: true
 </QuickCheck>
 
 <!--
+**Skip if late.**
 (~1 min)
 -->
 
@@ -1045,8 +1073,11 @@ class: demo
 <SortedShare src="p6_sorted_elev" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before the slider moves: what stands a quarter of the way along? And the mean, 496.2 m: how far along is it?
-**Do:** the opening, 50%: 0.5 × 128 304 = 64 152 places, 269.4 m, the median; mean 496.2 m; "values below the mean" stays empty until the slider moves. Slider to 25: 32 076 places, 106.4 m. To 75: 96 228 places, 607.0 m. To 90: 115 473.6 places, the 115 474th value, 1461.0 m. To 70, then 71: 485.9 m, 503.2 m; 70.5% of the values lie below the mean. "with the marks": 133 041 values, the first 4737 flat at −999.9 m; at 50% the 66 521st, 258.2 m; mean 443.0 m. Slider to 3: −999.9 m; to 4: 0.0 m.
+**Ask:** before the slider moves: what stands a quarter of the way along? 106.4 m. And the mean, 496.2 m: how far along is it? 70.5%.
+**Do:** the opening, 50%: 269.4 m, mean 496.2 m.
+**Do:** slider to 25: 106.4 m.
+**Do:** "with the marks": 258.2 m, mean 443.0 m.
+**If asked:** 75% reads 607.0 m, 90% 1461.0 m.
 **Say:** a percentile is read off the sorted list: the share times the count, then count along. The marks move the mean by 53 m and the median by 11 m.
 **If asked:** of the 128 304 real values the 64 152nd and 64 153rd are both 269.4 m, the 32 076th and 32 077th both 106.4 m.
 (~3 min)
@@ -1096,8 +1127,10 @@ class: demo
 <CostCurves src="p6_cost" :n-min="8" :n-max="133041" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before each press: the pairs from 1000 to 2000; how many marks each curve moves from 1000 to 10 000; what the linear axes show.
-**Do:** preset 8: 8, 24, 28. 1000: 1000, 9966, 499 500. 2000: 2000, 21 932, 1 999 000; the column "× from 1000" reads 2, 2.2, 4.0. 1000, then 10 000: 10 000, 132 877, 49 995 000; × 10, 13.3, 100. 133 041: 133 041; 2 264 559; 8 849 887 320; × from 10 000: 13.3, 17.0, 177 (the readout adds N² = 17 699 907 681: the pairs are half of it). "linear axes": two curves lie on the floor.
+**Ask:** before the press on 2000: how many times do the pairs grow? 4 times.
+**Do:** 1000, then 2000: × 2, 2.2, 4.0.
+**Do:** 1000, then 10 000: × 10, 13.3, 100.
+**If asked:** at 133 041 the pairs are 8 849 887 320, half of N². On "linear axes" two curves lie on the floor.
 **Say:** twice the list, four times the pairs: that is "grows as N²". On logarithmic axes a power is a straight line and its slope is the power: 1 for the scan, 2 for the pairs. One tenfold step in N, from 1000 to 10 000: N moves up one mark, the pairs two marks, N log₂ N a little more than one. The open dots are the comparisons counted on the slides before: selection sort's 28, 120, 496 lie on the pairs curve; merge sort's lie under N log₂ N, which is the size of its count, not the count: 2.26 million lies between the 2 096 728 counted and the bound 2 394 738.
 (~3 min)
 -->
@@ -1119,7 +1152,7 @@ hideInToc: true
 " />
 
 <!--
-**Ask:** before the second line: twice the ids, how many seconds?
+**Ask:** before the second line: twice the ids, how many seconds? Four times as many.
 **Say:** the seconds follow the comparisons, and the comparisons grow as N²: 33.26 times the ids, 1106 times the comparisons.
 **Say:** the check on 8000 ids: predicted 0.56 s, measured 0.63 s, 12% more. The prediction gives the size: minutes, not seconds and not hours.
 (~2 min)
@@ -1157,10 +1190,10 @@ class: cern fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p06_track_hits.svg">
 
-<div class="note-text mt-sm">A <strong>track</strong> is one particle's hits. The <strong>trigger</strong> keeps or drops 30 million collisions a second.</div>
+<div class="note-text mt-sm">A <strong>track</strong> is one particle's hits. The <strong>trigger</strong> kept or dropped 30 million crossings a second.</div>
 
 <!--
-**Say:** Allen is the first level of LHCb's trigger, on about 500 graphics cards. Joining every hit with every hit grows as N². Allen sorts the hits of each plane by angle, forms seeds of three hits from consecutive planes, "triplets", and extends them; it compares only hits in narrow windows, and does it in parallel. Source: doi.org/10.1007/s41781-020-00039-7.
+**Say:** in the run of 2022–2026, 30 million of the 40 million crossings a second held collisions at LHCb. Allen was the first level of LHCb's trigger, on about 500 graphics cards. Joining every hit with every hit grows as N². Allen sorted the hits of each plane by angle, formed seeds of three hits from consecutive planes, "triplets", and extended them; it compared only hits in narrow windows, and did it in parallel. Source: doi.org/10.1007/s41781-020-00039-7.
 (~2 min)
 -->
 
@@ -1198,10 +1231,10 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Searching | Count the steps of a scan and of halving, and check the order first. |
-| Dict | Find a key's bucket, and count per key in one pass. |
-| Sorting | Count the comparisons of both sorts, and read the median of a sorted list. |
-| Cost | Say how the steps grow with N, and predict a run time. |
+| Searching | count the steps of a scan and of halving, and check the order first |
+| Dict | find a key's bucket, and count per key in one pass |
+| Sorting | count the comparisons of both sorts, and read the median of a sorted list |
+| Cost | say how the steps grow with N, and predict a run time |
 
 </div>
 
