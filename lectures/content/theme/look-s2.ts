@@ -16,4 +16,7 @@ export function applyLookTokens() {
   const root = document.documentElement.style
   for (const name of ['fg', 'fg-2', 'dim', 'accent', 'warn', 'ok', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6'])
     if (dark[name]) root.setProperty(`--${name}`, dark[name])
+  // No amber in the look: what is wrong or missing takes the palette's coral
+  // (c2), so every component that reads --warn follows, in every deck.
+  if (dark.c2) root.setProperty('--warn', dark.c2)
 }

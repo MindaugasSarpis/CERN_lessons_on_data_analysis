@@ -413,7 +413,7 @@ The fail columns overlap: a slide can fail several rules.
 
 ## Reported by the lecture reviewers, not counted by the gate
 
-The gate counts words, elements, cards, table size, code lines and formula steps. It does not measure type size inside a demo, empty space, or figure size. These came from the reviews of Lectures 2 and 3 (31 Dec 2026) and belong to the course-wide look.
+The gate counts words, elements, cards, table size, code lines and formula steps. It does not measure type size inside a demo, empty space, or figure size. These came from the reviews of Lectures 1, 2 and 3 (31 Dec 2026) and belong to the course-wide look.
 
 | Slide | What was reported | Cause | What the new look does |
 |--|--|--|--|
@@ -430,6 +430,8 @@ The gate counts words, elements, cards, table size, code lines and formula steps
 | 03/29, 03/44 `MachineCheck` | 55–60 words | the same | the lighter form (the sample's slides 26 and 29) |
 | 03/26, 03/37, 03/40, 03/56 | small side text in the demos | the demos set their own type sizes | the same as 02/18; the sample's slide 6 shows 03/37 restyled from the theme only, and its side text is still small: the component needs the edit |
 | 03/42 | small text on the awk field ruler | the same | the field walk of the sample's slide 4 is a form for it: one line, a field per press, the name large |
+| 01/7, 16, 20, 39, 57, 59 (the rebuilt Lecture 1: `AcceleratorChain`, `DetectorLayers`, `RateFunnel`, `TextBytes`, `MarinerKey`) | small labels in the demos | the same as 02/18 | the same: sizes from the look's tokens in the demo frame, for all decks |
+| 01/50, 73, 75, 78, 93, 94 (`Doublings`, `FormulaSteps`, `TwoAnswers`) | the theme's orange warning colour | the components read `--warn`, amber `#fbbf24` | the look sets `--warn` to the palette's coral `#fb9584` for every deck; no component names a colour of its own |
 
 Every lecture session names DataCard and MachineCheck as its busiest slides, so their lighter forms come first in a rollout.
 

@@ -10,6 +10,7 @@ The sample is one draft deck of 29 slides (`look-s2`, source `lectures/content/s
 - **One main thing per slide.** A small title at the top left (26 px on the 980 px slide). Under it one thing, large: a number (132 px) with its naming word in light blue, a line (24–34 px), a figure at full width, a table as large rows, a terminal, a formula, a demo. At most one caption line at the foot. The rest is in the speaker note.
 - **Gone:** the scale at the foot with its labels and slide number, the corner tags ("Quick check", "Machine check", "Demo"), cards and boxes, borders round plots, grey chips behind inline code. The slide number can stay in the presenter view.
 - **The lecture's own data behind covers and section slides:** twelve lines of the NASA log (Lecture 3), the 342 penguins (Lecture 7), the K⁻π⁺ mass spectrum with its error bars (Lecture 10). No stock pictures, no ornaments.
+- **No amber.** The theme's orange warning colour (`#fbbf24`) is not in the look. A value that is wrong or missing takes the palette's coral (`#fb9584`), an answer or a mark its green; both come from the tokens, so every component follows in every deck.
 - **Colours** are read from `presentation-style`'s `tokens.json` when the deck starts; none are copied into the course.
 
 ## Which toolkit parts
@@ -29,7 +30,7 @@ The owner, 31 Dec 2026: the toolkit is the plug-and-play solution and the course
 
 | Part of the look | In the sample | Goes to | Kind of change |
 |--|--|--|--|
-| Tokens: ground, number inks, hairlines, surface, type sizes, paddings | head of `look-s2.css` (18 values), `look-s2.ts` | `presentation-style`, `tokens.json`, as a named look | new token set |
+| Tokens: ground, number inks, hairlines, surface, type sizes, paddings, the warning colour set to the palette's coral | head of `look-s2.css` (18 values), `look-s2.ts` | `presentation-style`, `tokens.json`, as a named look | new token set |
 | Slide CSS: the slide's flow, title, number, line, caption, credit, tables, code, formulas, figures, full-bleed, section, quick check, machine check, pills | `look-s2.css` | `presentation-style`, `slidev/styles/` | new stylesheet under the look's name |
 | The switch: class on the page, tokens applied, no scale at the foot, no corner tags | `global-top.vue`, `gen-entries.mjs` | `presentation-style`, its Slidev layer | new |
 | Cover and section with data behind | `S2Cover`, `S2Backdrop` | `presentation-style` layouts; the deck passes its data | new components (today they import the course's files) |
