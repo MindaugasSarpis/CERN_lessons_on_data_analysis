@@ -1,0 +1,514 @@
+{
+ "address_order": [
+  "Jul95",
+  "Jul96",
+  "Aug95"
+ ],
+ "addresses": {
+  "Aug95": {
+   "label": "Aug95",
+   "url": "https://ita.ee.lbl.gov/traces/NASA_access_log_Aug95.gz",
+   "what": "the August log"
+  },
+  "Jul95": {
+   "label": "Jul95",
+   "url": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz",
+   "what": "the July log"
+  },
+  "Jul96": {
+   "label": "Jul96",
+   "url": "https://ita.ee.lbl.gov/traces/NASA_access_log_Jul96.gz",
+   "what": "no such file: 404"
+  }
+ },
+ "before": "data/raw/ holds July's .gz from an earlier run; jul95.sha256 is in the top folder",
+ "file_before": "Jul95",
+ "kept_sha256": "199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488",
+ "lines": {
+  "curl": "curl -fsS -o data/raw/jul95.log.gz {url}",
+  "gzip": "gzip -dc data/raw/jul95.log.gz > data/raw/jul95.log",
+  "lc": "export LC_ALL=C",
+  "mkdir": "mkdir -p data/raw results",
+  "set_e": "set -e",
+  "shasum": "shasum -a 256 -c jul95.sha256",
+  "shebang": "#!/usr/bin/env bash",
+  "tail": "tail -n 1 results/per_hour.txt",
+  "tally": "cut -d' ' -f4 data/raw/jul95.log | cut -c2-15 | sort | uniq -c |\n  sort -n > results/per_hour.txt"
+ },
+ "observed": "31 Dec 2026, each variant run once (GNU bash 5.2.26, curl, Perl shasum, GNU coreutils 9.5)",
+ "order": [
+  "shebang",
+  "set_e",
+  "lc",
+  "mkdir",
+  "curl",
+  "shasum",
+  "gzip",
+  "tally",
+  "tail"
+ ],
+ "runs": {
+  "Aug95|no set -e|no shasum": {
+   "exit": 0,
+   "file_after": "Aug95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "gzip",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tally",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tail",
+     "prints": [
+      "   6321 31/Aug/1995:11"
+     ],
+     "status": 0
+    }
+   ],
+   "stopped": null
+  },
+  "Aug95|no set -e|shasum": {
+   "exit": 0,
+   "file_after": "Aug95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "shasum",
+     "prints": [
+      "data/raw/jul95.log.gz: FAILED",
+      "shasum: WARNING: 1 computed checksum did NOT match"
+     ],
+     "status": 1
+    },
+    {
+     "id": "gzip",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tally",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tail",
+     "prints": [
+      "   6321 31/Aug/1995:11"
+     ],
+     "status": 0
+    }
+   ],
+   "stopped": null
+  },
+  "Aug95|set -e|no shasum": {
+   "exit": 0,
+   "file_after": "Aug95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "gzip",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tally",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tail",
+     "prints": [
+      "   6321 31/Aug/1995:11"
+     ],
+     "status": 0
+    }
+   ],
+   "stopped": null
+  },
+  "Aug95|set -e|shasum": {
+   "exit": 1,
+   "file_after": "Aug95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "shasum",
+     "prints": [
+      "data/raw/jul95.log.gz: FAILED",
+      "shasum: WARNING: 1 computed checksum did NOT match"
+     ],
+     "status": 1
+    }
+   ],
+   "stopped": "shasum"
+  },
+  "Jul95|no set -e|no shasum": {
+   "exit": 0,
+   "file_after": "Jul95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "gzip",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tally",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tail",
+     "prints": [
+      "  14926 13/Jul/1995:09"
+     ],
+     "status": 0
+    }
+   ],
+   "stopped": null
+  },
+  "Jul95|no set -e|shasum": {
+   "exit": 0,
+   "file_after": "Jul95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "shasum",
+     "prints": [
+      "data/raw/jul95.log.gz: OK"
+     ],
+     "status": 0
+    },
+    {
+     "id": "gzip",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tally",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tail",
+     "prints": [
+      "  14926 13/Jul/1995:09"
+     ],
+     "status": 0
+    }
+   ],
+   "stopped": null
+  },
+  "Jul95|set -e|no shasum": {
+   "exit": 0,
+   "file_after": "Jul95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "gzip",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tally",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tail",
+     "prints": [
+      "  14926 13/Jul/1995:09"
+     ],
+     "status": 0
+    }
+   ],
+   "stopped": null
+  },
+  "Jul95|set -e|shasum": {
+   "exit": 0,
+   "file_after": "Jul95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "shasum",
+     "prints": [
+      "data/raw/jul95.log.gz: OK"
+     ],
+     "status": 0
+    },
+    {
+     "id": "gzip",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tally",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tail",
+     "prints": [
+      "  14926 13/Jul/1995:09"
+     ],
+     "status": 0
+    }
+   ],
+   "stopped": null
+  },
+  "Jul96|no set -e|no shasum": {
+   "exit": 0,
+   "file_after": "Jul95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [
+      "curl: (22) The requested URL returned error: 404"
+     ],
+     "status": 22
+    },
+    {
+     "id": "gzip",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tally",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tail",
+     "prints": [
+      "  14926 13/Jul/1995:09"
+     ],
+     "status": 0
+    }
+   ],
+   "stopped": null
+  },
+  "Jul96|no set -e|shasum": {
+   "exit": 0,
+   "file_after": "Jul95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [
+      "curl: (22) The requested URL returned error: 404"
+     ],
+     "status": 22
+    },
+    {
+     "id": "shasum",
+     "prints": [
+      "data/raw/jul95.log.gz: OK"
+     ],
+     "status": 0
+    },
+    {
+     "id": "gzip",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tally",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "tail",
+     "prints": [
+      "  14926 13/Jul/1995:09"
+     ],
+     "status": 0
+    }
+   ],
+   "stopped": null
+  },
+  "Jul96|set -e|no shasum": {
+   "exit": 22,
+   "file_after": "Jul95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [
+      "curl: (22) The requested URL returned error: 404"
+     ],
+     "status": 22
+    }
+   ],
+   "stopped": "curl"
+  },
+  "Jul96|set -e|shasum": {
+   "exit": 22,
+   "file_after": "Jul95",
+   "steps": [
+    {
+     "id": "lc",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "mkdir",
+     "prints": [],
+     "status": 0
+    },
+    {
+     "id": "curl",
+     "prints": [
+      "curl: (22) The requested URL returned error: 404"
+     ],
+     "status": 22
+    }
+   ],
+   "stopped": "curl"
+  }
+ }
+}

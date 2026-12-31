@@ -18,6 +18,8 @@
     sort        false: the opening state leaves `sort` out
     zoneSwitch  the switch "as written / UTC" in place of the switch for `sort`
     zone        "written" or "utc" at the opening
+    zoneStage   the stage chosen when "UTC" is pressed (as "+4 h"); unset: the
+                stage chosen stays
     syncId      a suffix for a second copy on one demo slide
 
   Every line and every count is the data script's: the component cuts nothing
@@ -61,6 +63,7 @@ const props = defineProps({
   sort: { type: Boolean, default: true },
   zoneSwitch: { type: Boolean, default: false },
   zone: { type: String, default: 'written' },
+  zoneStage: { type: String, default: '' },
   syncId: { type: String, default: '' },
 })
 
@@ -108,6 +111,7 @@ function setSort(on) {
 }
 function setZone(z) {
   if (z !== 'utc' && chosen.value?.program) state.stage = "cut -d' ' -f4"
+  if (z === 'utc' && props.zoneStage) state.stage = props.zoneStage
   state.zone = z
 }
 
@@ -193,7 +197,7 @@ const readout = computed(() => {
   const last = r.last_after_sort_n
   const out = [
     { label: 'requests in the file', value: fmt(f.requests) },
-    { label: 'and a piece', value: fmt(f.piece_bytes), unit: 'bytes' },
+    { label: 'and a cut last line', value: fmt(f.piece_bytes), unit: 'bytes' },
     { label: 'rows of the tally', value: fmt(r.rows), tone: 'accent' },
   ]
   const note = !sorted.value ? 'uniq -c counts runs of equal neighbours' : utc.value ? data.value.utc?.caption ?? '' : ''

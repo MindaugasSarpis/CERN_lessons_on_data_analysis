@@ -1,0 +1,200 @@
+{
+ "home": "/c/Users/you",
+ "lines": [
+  {
+   "err": [],
+   "expanded": [
+    [
+     "wc"
+    ],
+    [
+     "-l"
+    ],
+    [
+     "data/raw/jul95.log"
+    ]
+   ],
+   "out": [
+    "1891714 data/raw/jul95.log"
+   ],
+   "program": {
+    "kind": "file",
+    "path": "/usr/bin/wc"
+   },
+   "status": 0,
+   "typed": "wc -l data/raw/jul95.log",
+   "words": [
+    "wc",
+    "-l",
+    "data/raw/jul95.log"
+   ]
+  },
+  {
+   "err": [],
+   "expanded": [
+    [
+     "echo"
+    ],
+    [
+     "data/raw/jul95.log",
+     "data/raw/jul95.log.gz"
+    ]
+   ],
+   "out": [
+    "data/raw/jul95.log data/raw/jul95.log.gz"
+   ],
+   "program": {
+    "kind": "builtin"
+   },
+   "status": 0,
+   "typed": "echo data/raw/*",
+   "words": [
+    "echo",
+    "data/raw/*"
+   ]
+  },
+  {
+   "err": [],
+   "expanded": [
+    [
+     "echo"
+    ],
+    [
+     "data/raw/*"
+    ]
+   ],
+   "out": [
+    "data/raw/*"
+   ],
+   "program": {
+    "kind": "builtin"
+   },
+   "status": 0,
+   "typed": "echo 'data/raw/*'",
+   "words": [
+    "echo",
+    "'data/raw/*'"
+   ]
+  },
+  {
+   "err": [
+    "wc: nasa: No such file or directory",
+    "wc: log.txt: No such file or directory"
+   ],
+   "expanded": [
+    [
+     "wc"
+    ],
+    [
+     "-l"
+    ],
+    [
+     "nasa"
+    ],
+    [
+     "log.txt"
+    ]
+   ],
+   "out": [
+    "0 total"
+   ],
+   "program": {
+    "kind": "file",
+    "path": "/usr/bin/wc"
+   },
+   "status": 1,
+   "typed": "wc -l nasa log.txt",
+   "words": [
+    "wc",
+    "-l",
+    "nasa",
+    "log.txt"
+   ]
+  },
+  {
+   "err": [
+    "wc: 'nasa log.txt': No such file or directory"
+   ],
+   "expanded": [
+    [
+     "wc"
+    ],
+    [
+     "-l"
+    ],
+    [
+     "nasa log.txt"
+    ]
+   ],
+   "out": [],
+   "program": {
+    "kind": "file",
+    "path": "/usr/bin/wc"
+   },
+   "status": 1,
+   "typed": "wc -l \"nasa log.txt\"",
+   "words": [
+    "wc",
+    "-l",
+    "\"nasa log.txt\""
+   ]
+  },
+  {
+   "err": [
+    "bash: hed: command not found"
+   ],
+   "expanded": [
+    [
+     "hed"
+    ],
+    [
+     "-n"
+    ],
+    [
+     "1"
+    ],
+    [
+     "data/raw/jul95.log"
+    ]
+   ],
+   "out": [],
+   "program": {
+    "kind": "none"
+   },
+   "status": 127,
+   "typed": "hed -n 1 data/raw/jul95.log",
+   "words": [
+    "hed",
+    "-n",
+    "1",
+    "data/raw/jul95.log"
+   ]
+  },
+  {
+   "err": [],
+   "expanded": [
+    [
+     "echo"
+    ],
+    [
+     "/c/Users/you"
+    ]
+   ],
+   "out": [
+    "/c/Users/you"
+   ],
+   "program": {
+    "kind": "builtin"
+   },
+   "status": 0,
+   "typed": "echo ~",
+   "words": [
+    "echo",
+    "~"
+   ]
+  }
+ ],
+ "observed": "run again by this script in GNU bash 5.2.26 (bash --norc --noprofile -i), a typed line; recorded 31 Dec 2026",
+ "prompt": "~/nasa-log",
+ "shell": "Git Bash"
+}

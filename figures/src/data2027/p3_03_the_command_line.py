@@ -29,6 +29,8 @@ Writes (all small, deterministic, sorted keys):
   lectures/content/data2027/p3_paths.json         PathWalk (home folders, the shells' cd messages)
   lectures/content/data2027/p3_line1.json         TextBytes, sum mode
   lectures/content/data2027/p3_slips.json         the 24 slips of the room
+  lectures/content/data2027/p3_script.json        ScriptRun (each variant of rebuild.sh, recorded)
+  lectures/content/data2027/p3_shell.json         ShellLine (seven typed lines, run in bash)
   lectures/content/data2027/p3_requests_per_hour.csv  662 hours, the figure
 
 Per the archive's terms ("Please do not however attempt any analysis
@@ -246,6 +248,116 @@ def check_sort_orders() -> list[str]:
             raise SystemExit(f"sort under {loc}: {got}, recorded {want}")
         ran.append(loc)
     return ran
+
+
+# ---------------------------------------------------------------- the shell's six steps on a typed line (ShellLine)
+# Each line is typed into an interactive GNU bash (Git Bash is bash and GNU coreutils) in a folder
+# nasa-log/ laid out as on the slides, with the unpacked July log in data/raw/. The words before
+# the shell replaces anything are split here (spaces outside quotes); the words after it, the
+# program it finds and what the line prints come from bash itself, every run of this script.
+SHELL_LINES = [
+    "wc -l data/raw/jul95.log",
+    "echo data/raw/*",
+    "echo 'data/raw/*'",
+    "wc -l nasa log.txt",
+    'wc -l "nasa log.txt"',
+    "hed -n 1 data/raw/jul95.log",
+    "echo ~",
+]
+SHELL_HOME = "/c/Users/you"     # Git Bash writes the disk C: as /c (path_homes)
+SHELL_ARGV = ["bash", "--norc", "--noprofile", "-i"]
+# what bash printed and the status it kept, 31 Dec 2026 (GNU bash 5.2.26, GNU coreutils 9.5);
+# a line that prints otherwise stops the script
+SHELL_RECORD = {
+    "wc -l data/raw/jul95.log": {"out": ["1891714 data/raw/jul95.log"], "err": [], "status": 0},
+    "echo data/raw/*": {"out": ["data/raw/jul95.log data/raw/jul95.log.gz"], "err": [], "status": 0},
+    "echo 'data/raw/*'": {"out": ["data/raw/*"], "err": [], "status": 0},
+    "wc -l nasa log.txt": {"out": ["0 total"], "err": ["wc: nasa: No such file or directory", "wc: log.txt: No such file or directory"], "status": 1},
+    'wc -l "nasa log.txt"': {"out": [], "err": ["wc: 'nasa log.txt': No such file or directory"], "status": 1},
+    "hed -n 1 data/raw/jul95.log": {"out": [], "err": ["bash: hed: command not found"], "status": 127},
+    "echo ~": {"out": [SHELL_HOME], "err": [], "status": 0},
+}
+
+
+def typed_words(line: str) -> list[str]:
+    """Split at spaces outside quotes; the quotes stay (the shell takes them off later)."""
+    words, cur, q = [], "", None
+    for c in line:
+        if q:
+            cur += c
+            q = None if c == q else q
+        elif c in "'\"":
+            cur += c
+            q = c
+        elif c == " ":
+            if cur:
+                words.append(cur)
+            cur = ""
+        else:
+            cur += c
+    if cur:
+        words.append(cur)
+    return words
+
+
+def run_bash(cwd: Path, text: str) -> tuple[list[str], list[str]]:
+    p = subprocess.run(SHELL_ARGV, input=text + "\nexit\n", cwd=cwd, text=True, capture_output=True, timeout=120,
+                       env={"PATH": "/usr/bin:/bin", "HOME": SHELL_HOME, "TERM": "dumb", "PS1": "", "LC_ALL": "C"})
+    noise = ("bash: cannot set terminal process group", "bash: no job control in this shell")
+    typed = set(text.splitlines()) | {"exit"}           # bash with no terminal echoes each line read on stderr
+    err = [l for l in p.stderr.splitlines() if l.strip() and not l.startswith(noise) and l not in typed]
+    return p.stdout.splitlines(), err
+
+
+def check_shell_lines(data: bytes, gz: bytes) -> list[dict]:
+    if not shutil.which("bash"):
+        raise SystemExit("bash not found: the ShellLine records need it")
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp) / "nasa-log"
+        (root / "data" / "raw").mkdir(parents=True)
+        (root / "results").mkdir()
+        (root / "README.md").write_text("")
+        (root / "data" / "raw" / "jul95.log").write_bytes(data)
+        (root / "data" / "raw" / "jul95.log.gz").write_bytes(gz)
+        for line in SHELL_LINES:
+            words = typed_words(line)
+            # what each typed word becomes: bash itself prints the words `set --` received
+            groups = []
+            for w in words:
+                o, _ = run_bash(root, f"set -- {w}; printf '<%s>\\n' \"$@\"")
+                groups.append([x[1:-1] for x in o])
+            first = groups[0][0]
+            o, _ = run_bash(root, f"type -t {first}; type -P {first}")
+            kind = o[0] if o else ""
+            program = ({"kind": "file", "path": o[1]} if kind == "file" else
+                       {"kind": "builtin"} if kind == "builtin" else {"kind": "none"})
+            o, e = run_bash(root, f"{line}\necho \"@@ $?\"")
+            status = int(o[-1].split()[1])
+            rec = {"out": o[:-1], "err": e, "status": status}
+            if rec != SHELL_RECORD[line]:
+                raise SystemExit(f"bash on {line!r} gave {rec}, recorded {SHELL_RECORD[line]}")
+            out.append({"typed": line, "words": words, "expanded": groups, "program": program,
+                        "out": rec["out"], "err": rec["err"], "status": status})
+    return out
+
+
+# ---------------------------------------------------------------- rebuild.sh, each variant (ScriptRun)
+# Run once each on 31 Dec 2026 (Linux, WSL2; GNU bash 5.2.26, curl, Perl shasum, GNU coreutils 9.5),
+# from the archive's addresses, in a folder left by one good run (July's .gz in data/raw/, jul95.sha256
+# beside it), with a line after each command that printed the status of the command before. The
+# statuses below are that record, one per command line in order; with set -e the run ends at the
+# first status that is not 0. The texts the lines print are put together from the record in main().
+REBUILD_IDS = ["lc", "mkdir", "curl", "shasum", "gzip", "tally", "tail"]
+REBUILD_31DEC = {
+    "Jul95|no set -e|shasum": [0, 0, 0, 0, 0, 0, 0], "Jul95|no set -e|no shasum": [0, 0, 0, 0, 0, 0],
+    "Jul95|set -e|shasum": [0, 0, 0, 0, 0, 0, 0], "Jul95|set -e|no shasum": [0, 0, 0, 0, 0, 0],
+    "Jul96|no set -e|shasum": [0, 0, 22, 0, 0, 0, 0], "Jul96|no set -e|no shasum": [0, 0, 22, 0, 0, 0],
+    "Jul96|set -e|shasum": [0, 0, 22], "Jul96|set -e|no shasum": [0, 0, 22],
+    "Aug95|no set -e|shasum": [0, 0, 0, 1, 0, 0, 0], "Aug95|no set -e|no shasum": [0, 0, 0, 0, 0, 0],
+    "Aug95|set -e|shasum": [0, 0, 0, 1], "Aug95|set -e|no shasum": [0, 0, 0, 0, 0, 0],
+}
+REBUILD_EXIT = {k: (v[-1] if "|set -e|" in k else 0) for k, v in REBUILD_31DEC.items()}
 
 
 # ---------------------------------------------------------------- main
@@ -672,6 +784,76 @@ def main() -> int:
         "Aug95, set -e": {"prints": ["data/raw/jul95.log.gz: FAILED", "shasum: WARNING: 1 computed checksum did NOT match"], "exit": 1}},
         "", "observed on 22 Dec 2026 on this workstation (Linux, WSL2; GNU bash 5.2.26, GNU coreutils 9.5, Perl shasum), recorded; the counts are computed here",
         command="bash rebuild.sh; echo $?  (the name of the file in the address changed as in the key)")
+    # ---- ScriptRun: every variant of rebuild.sh, line by line (record of 31 Dec 2026, above)
+    failed = ["data/raw/jul95.log.gz: FAILED", "shasum: WARNING: 1 computed checksum did NOT match"]
+    addr = {"Jul95": {"url": SOURCES["jul"]["url"], "label": "Jul95", "what": "the July log"},
+            "Jul96": {"url": SOURCES["jul"]["url"].replace("Jul95", "Jul96"), "label": "Jul96", "what": "no such file: 404"},
+            "Aug95": {"url": SOURCES["aug"]["url"], "label": "Aug95", "what": "the August log"}}
+    script_runs = {}
+    for key, statuses in REBUILD_31DEC.items():
+        a, e, c = key.split("|")
+        ids = [i for i in REBUILD_IDS if c == "shasum" or i != "shasum"]
+        file_after = "Aug95" if a == "Aug95" else "Jul95"          # a 404 leaves July's file in place
+        steps = []
+        for i, st in zip(ids, statuses):
+            prints = {("curl", 22): [curl22], ("shasum", 0): [ok], ("shasum", 1): failed,
+                      ("tail", 0): [count if file_after == "Jul95" else a_top]}.get((i, st), [])
+            steps.append({"id": i, "status": st, "prints": prints})
+        stopped = e == "set -e" and statuses[-1] != 0
+        script_runs[key] = {"steps": steps, "stopped": steps[-1]["id"] if stopped else None, "exit": REBUILD_EXIT[key],
+                     "file_after": file_after}
+    # the five runs of 22 Dec agree with this record
+    for k22, k31 in (("Jul95", "Jul95|set -e|shasum"), ("Jul96, no set -e", "Jul96|no set -e|shasum"), ("Jul96, set -e", "Jul96|set -e|shasum"),
+                     ("Aug95, set -e, no shasum line", "Aug95|set -e|no shasum"), ("Aug95, set -e", "Aug95|set -e|shasum")):
+        old = N["obs_rebuild_runs"]["value"][k22]
+        new = script_runs[k31]
+        assert old["exit"] == new["exit"] and old["prints"] == [p for s_ in new["steps"] for p in s_["prints"]], (k22, old, new)
+    script_json = {
+        "lines": {"shebang": "#!/usr/bin/env bash", "set_e": "set -e", "lc": "export LC_ALL=C", "mkdir": "mkdir -p data/raw results",
+                  "curl": "curl -fsS -o data/raw/jul95.log.gz {url}", "shasum": "shasum -a 256 -c jul95.sha256",
+                  "gzip": "gzip -dc data/raw/jul95.log.gz > data/raw/jul95.log",
+                  "tally": "cut -d' ' -f4 data/raw/jul95.log | cut -c2-15 | sort | uniq -c |\n  sort -n > results/per_hour.txt",
+                  "tail": "tail -n 1 results/per_hour.txt"},
+        "order": ["shebang", "set_e", *REBUILD_IDS],
+        "addresses": addr, "address_order": ["Jul95", "Jul96", "Aug95"],
+        "kept_sha256": SOURCES["jul"]["sha256"],
+        "before": "data/raw/ holds July's .gz from an earlier run; jul95.sha256 is in the top folder",
+        "file_before": "Jul95",
+        "runs": script_runs,
+        "observed": "31 Dec 2026, each variant run once (GNU bash 5.2.26, curl, Perl shasum, GNU coreutils 9.5)",
+    }
+    put("obs_rebuild_variants", {k: {"statuses": v, "exit": REBUILD_EXIT[k]} for k, v in REBUILD_31DEC.items()}, "",
+        "observed on 31 Dec 2026 on this workstation (Linux, WSL2; GNU bash 5.2.26, Perl shasum, GNU coreutils 9.5): "
+        "each variant run once from the archive's address in a folder left by one good run; the status of each command line in order",
+        command="bash rebuild.sh, with `echo \"@@ $?\" >&2` after each command line")
+    put("aug_busiest_hour_line", a_top, "text", "the last line of rebuild.sh on August's log: uniq -c | sort -n | tail -n 1")
+
+    # ---- ShellLine: the six steps on seven typed lines, from bash itself
+    shell_lines = check_shell_lines(data, gz)
+    shell_json = {"shell": "Git Bash", "home": SHELL_HOME, "prompt": "~/nasa-log", "lines": shell_lines,
+                  "observed": "run again by this script in GNU bash 5.2.26 (bash --norc --noprofile -i), a typed line; recorded 31 Dec 2026"}
+    put("shell_lines", {x["typed"]: {"words": len(x["words"]), "args": sum(len(g) for g in x["expanded"]) - 1,
+                                     "program": x["program"].get("path", x["program"]["kind"]), "status": x["status"]} for x in shell_lines},
+        "", "typed into bash in nasa-log/: words split at spaces outside quotes; args after ~ and * are replaced; type -t / type -P; echo $?")
+
+    # ---- SHA-256 of line 1 and two edits: the numbers of TextBytes digest="sha256" on the swap slide
+    def sha_entry(b: bytes) -> dict:
+        h = hashlib.sha256(b).hexdigest()
+        base = hashlib.sha256(l1).hexdigest()
+        return {"sha256": h, "sum": sum(b), "mod256": sum(b) % 256,
+                "digits_changed": sum(x != y for x, y in zip(h, base)),
+                "bits_changed": bin(int(h, 16) ^ int(base, 16)).count("1")}
+    sha_json = {"text": s(reqs[0]), "line_end": "0a", "bytes": len(l1),
+                "command": "head -n 1 data/raw/jul95.log | shasum -a 256",
+                **sha_entry(l1),
+                "presets": [{"label": f"6245 → {x}", "from": "6245", "to": x, **sha_entry(l1.replace(b"6245", x.encode()))}
+                            for x in ("6246", "6254")],
+                "file": {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}}
+    put("line1_sha256", sha_json["sha256"], "hex", "head -n 1 data/raw/jul95.log | shasum -a 256 (87 bytes, 0A included)")
+    for p in sha_json["presets"]:
+        put(f"line1_sha256_{p['to']}", {k: p[k] for k in ("sha256", "mod256", "digits_changed", "bits_changed")}, "",
+            f"line 1 with 6245 -> {p['to']}: SHA-256, sum mod 256, hex digits and bits that differ from line 1's")
+
     sorts = check_sort_orders()
     put("obs_sort_four_letters", {"numbers": {c: ord(c) for c in "ABab"}, **SORT_ORDERS}, "", "observed on 22 Dec 2026 with GNU sort 9.5 on Linux; this script runs it again "
         "for each locale installed and stops if an order differs. macOS and Git Bash: to record",
@@ -721,7 +903,7 @@ def main() -> int:
     # UTC: computed by a program, not by a stage
     utc_t = {"hour_of_day": sorted(hod_utc.items()), "day_hour": sorted(dh_utc.items(),
              key=lambda kv: dt.datetime.strptime(s(kv[0]), "%d/%b/%Y:%H")), "day": sorted(day_utc.items())}
-    pipe["utc"] = {"caption": "+4 h is a program, not a filter; the piece has no time",
+    pipe["utc"] = {"caption": "+4 h adds 4 hours to each time; the cut last line has no time and is dropped",
                    **{k: {"rows": len(v), "tally": [[n, s(kk)] for kk, n in v],
                           "largest": [max(n for _, n in v), s(max(v, key=lambda kv: kv[1])[0])]} for k, v in utc_t.items()}}
 
@@ -800,7 +982,8 @@ def main() -> int:
                **N}
     sizes = {"p3.json": dump("p3.json", numbers), "p3_pipe.json": dump("p3_pipe.json", pipe, compact=True),
              "p3_grep.json": dump("p3_grep.json", grep_json), "p3_line1.json": dump("p3_line1.json", line1),
-             "p3_slips.json": dump("p3_slips.json", slips_json), "p3_paths.json": dump("p3_paths.json", paths)}
+             "p3_slips.json": dump("p3_slips.json", slips_json), "p3_paths.json": dump("p3_paths.json", paths),
+             "p3_script.json": dump("p3_script.json", script_json), "p3_shell.json": dump("p3_shell.json", shell_json)}
     (OUT / "p3_requests_per_hour.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     sizes["p3_requests_per_hour.csv"] = (OUT / "p3_requests_per_hour.csv").stat().st_size
 
