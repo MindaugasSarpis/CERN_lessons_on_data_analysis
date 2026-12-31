@@ -1820,7 +1820,7 @@ L 454.611475 316.45952
    </g>
    <g id="text_14">
     <!-- 2016 days -->
-    <g style="fill: #7dd3fc" transform="translate(60.021034 49.171489) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(60.021034 49.171489) scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Regular-19" d="M 2854 4378 
 L 2867 4275 
@@ -1861,7 +1861,7 @@ z
    </g>
    <g id="text_15">
     <!-- the bin 1–2 °C -->
-    <g style="fill: #7dd3fc" transform="translate(249.548726 59.681523) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(249.548726 59.681523) scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Regular-57" d="M 1702 493 
 L 1786 422 
@@ -2015,12 +2015,12 @@ z
 L 237.120681 56.681523 
 L 243.334703 56.681523 
 L 243.334703 316.45952 
-" clip-path="url(#pc6b1633da3)" style="fill: #7dd3fc"/>
+" clip-path="url(#pc6b1633da3)" style="fill: #8ff2b0"/>
    </g>
    <g id="line2d_119">
     <path d="M 50.7 56.681523 
 L 237.120681 56.681523 
-" clip-path="url(#pc6b1633da3)" style="fill: none; stroke-dasharray: 4.4,3.3; stroke-dashoffset: 0; stroke: #7dd3fc; stroke-width: 1.1"/>
+" clip-path="url(#pc6b1633da3)" style="fill: none; stroke-dasharray: 4.4,3.3; stroke-dashoffset: 0; stroke: #8ff2b0; stroke-width: 1.1"/>
    </g>
   </g>
  </g>
