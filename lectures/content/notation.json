@@ -266,7 +266,7 @@
     "\\sigma_"
    ],
    "read": "sigma of …",
-   "meaning": "the uncertainty of that thing: σ_x̄ = s/√N, σᵢ, σₐ; σ₁, σ₂ two independent uncertainties; σ_stat, σ_syst",
+   "meaning": "the uncertainty of that thing: σ<sub>x̄</sub> = s/√N, σᵢ, σₐ; σ₁, σ₂ two independent uncertainties; σ<sub>stat</sub>, σ<sub>syst</sub>",
    "first": "Lectures 8 and 9",
    "week": 8
   },
@@ -599,7 +599,7 @@
   },
   {
    "token": "r_",
-   "symbol": "r_i",
+   "symbol": "rᵢ",
    "why": "r is the correlation coefficient; a miss is dᵢ"
   },
   {
@@ -706,7 +706,7 @@
   "P7": "N, i, xᵢ, Σ, x̄, s² and s, √, P(A) and P(A | B), p; yᵢ is named here and used from Lecture 9 on",
   "P8": "n, z, e, μ and σ, σ with a subscript, ±, c, | |; π is known from school",
   "P9": "dᵢ, S, h, dS/dμ, the hat, ←, η, f(x) = a x + b, ∂, χ², Δ",
-  "P10": "m, N_bkg, N_sig, p as a tail area, ≤ (\"at most\", in a table)",
+  "P10": "m, N<sub>bkg</sub>, N<sub>sig</sub>, p as a tail area, ≤ (\"at most\", in a table)",
   "P12": "log₂ N",
   "P13": "f",
   "P14": "x₁, x₂, w₁, w₂, u, ln, T"
