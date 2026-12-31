@@ -36,13 +36,13 @@ Structures (a dict of counts; the median and a percentile).
    sorted into their bins (demo); the same tally in Python; reading one bar;
    the bin width from 10 °C to 0.05 °C (demo); the comb at the file's
    step; bins of 1 °C and of 2 °C; density.
-3. **The parts of a figure** (slides 18–35): 1500 days drawn at random;
+3. **The parts of a figure** (slides 18–36): 1500 days drawn at random;
    the expected count; the count of one bin in 200 draws (demo); the spread
-   of the counts in four bins; an error bar on a count; three bin widths
+   of the counts in four bins, which grows as the square root of the expected count; an error bar on a count; three bin widths
    with their error bars; a pull against three predictions (demo); the parts of a figure assembled; axis
    labels; a name at each line; label size; the logarithmic axis (demo); a figure
    of LHCb; the machine check.
-4. **Channels and charts** (slides 36–54): the visual channels and how
+4. **Channels and charts** (slides 37–55): the visual channels and how
    exactly each is read; circle area and radius; a bubble chart of 142
    countries (demo); palettes; weekly means in four palettes (demo);
    red–green colour-vision deficiency; Maunga Whau as a surface and a map
@@ -52,13 +52,13 @@ Structures (a dict of counts; the median and a percentile).
    r, counted and then read from scatter plots; Anscombe's four tables, a
    point dragged (demo); a
    time series.
-5. **Misleading marks** (slides 55–64): an axis from 88 and from zero
+5. **Misleading marks** (slides 56–65): an axis from 88 and from zero
    (with the room); the lie factor; circles sized by radius; a running
    total; a count from years with days missing; a line through a gap; the
    answer; the recap.
-6. **For the Curious** (65–80), **Check Yourself** (81–87), Glossary.
+6. **For the Curious** (66–81), **Check Yourself** (82–88), Glossary.
 
-Six **Quick Check** slides (11, 14, 24, 32, 54, 62) state a task; the
+Six **Quick Check** slides (11, 14, 25, 33, 55, 63) state a task; the
 answer appears on a click.
 
 ## Mathematics used for the first time
@@ -73,14 +73,14 @@ count, pull and lie factor are words; ± and r are read.
 | the bin width against the file's step | 12–14 | 0.05 °C: 21 values, 41 bins, 20 empty; ten default bins: 6.24 °C |
 | share and density | 15–17 | 2016 ÷ 42 439 = 0.0475 per °C; 3873 ÷ 42 439 ÷ 2 °C = 0.0456 per °C |
 | the expected count | 20 | 2016 ÷ 42 439 × 1500 = 71.3 days |
-| the square root in words: the spread of a count | 22 | 71.3 ÷ 4.0 ≈ 18; 8.5 ÷ 2.0 = 4.25; 4.25 × 4.25 ≈ 18 |
-| an error bar on a count | 23–25 | 69 ± 8.3 (8.3 × 8.3 ≈ 69); 133 of 200 bars reach 71.3 |
-| a pull | 26 | (67 − 52.66) ÷ 8.19 = +1.75 bars; 26 of 37 bins within one bar |
-| circle area, radius × radius | 39 | radius 1.41: 6.24 ≈ 2 × 3.14 |
-| median, percentile, quartiles | 48 | 26 values: 25.35 °C; the 7th and 20th: 23.0 and 26.4 °C |
-| the box plot | 48–49 | July 2025: whiskers 20.2 and 28.2 °C; all days: quartiles 1.7 and 19.4 °C |
-| r, counted, then read | 51–52 | same side 1356, opposite 93: 0.96; also 0.92, 0.09, −0.26; Anscombe's 0.82 four times |
-| the lie factor | 57 | 3.5 ÷ 0.078 = 45; from zero 1.0 |
+| the square root in words: the spread of a count | 22–23 | 71.3 ÷ 4.0 ≈ 18; 8.5 ÷ 2.0 = 4.25; 4.25 × 4.25 ≈ 18 |
+| an error bar on a count | 24–26 | 69 ± 8.3 (8.3 × 8.3 ≈ 69); 133 of 200 bars reach 71.3 |
+| a pull | 27 | (67 − 52.66) ÷ 8.19 = +1.75 bars; 26 of 37 bins within one bar |
+| circle area, radius × radius | 40 | radius 1.41: 6.24 ≈ 2 × 3.14 |
+| median, percentile, quartiles | 49 | 26 values: 25.35 °C; the 7th and 20th: 23.0 and 26.4 °C |
+| the box plot | 49–50 | July 2025: whiskers 20.2 and 28.2 °C; all days: quartiles 1.7 and 19.4 °C |
+| r, counted, then read | 52–53 | same side 1356, opposite 93: 0.96; also 0.92, 0.09, −0.26; Anscombe's 0.82 four times |
+| the lie factor | 58 | 3.5 ÷ 0.078 = 45; from zero 1.0 |
 
 **The course's rule for a percentile**: share × N places along the sorted
 values; a whole number: halfway between that value and the next;
@@ -177,7 +177,7 @@ bin 0–2 °C, 0.039 per °C in the bin 0–5 °C. The widths times the heights
 of all bars add up to 1 at any bin width, so histograms of different bins,
 or of files of different size, can be laid over each other.
 
-### The parts of a figure (slides 18–35)
+### The parts of a figure (slides 18–36)
 
 The 1500 days are drawn at random from the 42 439 (NumPy's generator with
 seed 7, `rng.choice(42439, 1500, replace=False)`, 200 times, over the
@@ -232,7 +232,7 @@ on average. The first draws at 1–2 °C, with the number of bars that reach
 | Reached so far | 1 | 2 | 3 | 4 | 4 | 5 | 5 | 5 | 5 | 6 |
 
 Draw 7 misses narrowly: its bar ends at 63 + 7.9 = 70.9 days, under 71.3,
-though on the figure of slide 23 its cap seems to touch the line.
+though on the figure of slide 24 its cap seems to touch the line.
 
 The bar does not say where the next counts will land. Two of three counts
 of other draws lie inside the bar of draw 1 only if draw 1 happens to be
@@ -276,7 +276,7 @@ more; 309 of them, 1 in 25, are more than two bars from their expected
 count, and 157 of the 200 draws have at least one such bin.
 
 Against a wrong prediction the far bins come many at a time. The demo of
-slide 26 switches the prediction. Against the days of 1900–1915 alone
+slide 27 switches the prediction. Against the days of 1900–1915 alone
 (5304 days, mean 9.0 °C, the whole record 10.4 °C), draw 1 has 20 of its
 37 bins within one bar and 31 within two, the farthest 3.3 bars away;
 against the whole record made 1 °C warmer, 21 and 32, the farthest 2.8.
@@ -302,7 +302,7 @@ the counts are drawn as points. The demo opens on the linear axis; on
 the logarithmic one, the ruler reads 14 times from 35–36 to 34–35 °C and
 8 times from there to 31–32 °C.
 
-The CERN figure (slide 33) is Figure "final_0" of LHCb, "Measurement of
+The CERN figure (slide 34) is Figure "final_0" of LHCb, "Measurement of
 prompt charged-particle production in pp collisions at √s = 13 TeV",
 JHEP 01 (2022) 166, arXiv:2107.10090, LHCb-PAPER-2021-010, CC BY 4.0:
 the cross-section of charged particles in the pseudorapidity interval
@@ -310,11 +310,11 @@ the cross-section of charged particles in the pseudorapidity interval
 bars against five simulation programs (Pythia 8.3, EPOS-LHC, QGSJetII-04,
 Sibyll 2.3d, Pythia 8.1 LHCb), and a lower panel "model/data", each
 prediction divided by the measurement: 1 means agreement. The parts are
-those of slides 19–31, with a ratio where the lecture's lower panel
+those of slides 19–32, with a ratio where the lecture's lower panel
 subtracts; the light-grey area is outside the detector's acceptance. A
 figure leaves the collaboration only after its internal review.
 
-### The machine check (slides 34–35)
+### The machine check (slides 35–36)
 
 By kind ([Course map of the checks](../checks.md)): verification, the
 range and the count of the values kept; validation, which rows (the 280
@@ -336,7 +336,7 @@ runs 1 and 2 too, which are one model; run 3 is a smaller one:
 
 By hand: 42 439 values, bins of 1 °C. Run 2 matches it bar for bar. Run
 1 keeps 278 flagged values; run 3 keeps 233 flagged values and drops 11
-that carry no flag. The three checks of slide 35 need no code from the
+that carry no flag. The three checks of slide 36 need no code from the
 machine: the range of the values kept (−27.0 to 35.4 °C in all three; in
 the file, with the flags, to 198.0), the flag column (how many of the 280
 letters were left out), and the bin width against the file's step of
@@ -599,10 +599,10 @@ and the lowest and the highest."
 
 The answers are quoted as the runs gave them (their own number format);
 the scripts are shown with the file paths shortened to the file's name
-and two long lines of run 3 wrapped. The figure on slide 34, after the
+and two long lines of run 3 wrapped. The figure on slide 35, after the
 click, is run 1's, drawn as SVG by its own code.
 
-### Channels and charts (slides 36–54)
+### Channels and charts (slides 37–55)
 
 A visual channel is one way a mark can carry a number: position, length,
 angle, area, colour, shape, line width. Cleveland and McGill (J. Am.
@@ -650,7 +650,7 @@ gives the value a position and claims no length. The 25 countries filed
 under "Americas" in the Gapminder table of 2007 run from 60.9 years
 (Haiti) to 80.7 (Canada); six live 78 years or more (the United States
 78.2, Cuba 78.3, Chile 78.6, Puerto Rico 78.7, Costa Rica 78.8, Canada
-80.7). Categories with an order of their own keep it (slide 70): median household
+80.7). Categories with an order of their own keep it (slide 71): median household
 income in the USA in 2016 by age of the householder (US Census Bureau,
 table H10, as prepared by C. O. Wilke for *Fundamentals of Data
 Visualization*) rises from 42 thousand dollars at 15–24 to 77 at 45–54
@@ -711,7 +711,7 @@ table I moved from (14, 9.96) to (14, 2.5) gives r = 0.23. A time series puts ea
 to 12.5 °C (1934), mean 10.3 °C. Whether they rise is a question for a
 fit with an uncertainty, not for the eye.
 
-### Misleading marks (slides 55–64)
+### Misleading marks (slides 56–65)
 
 The days of 20 °C or more in 2005–2009 were 96, 97, 96, 90 and 93. On an
 axis from 88 the bars of 2006 and 2008 are 9 and 2 units long, 4.5 times
@@ -737,15 +737,15 @@ August). From 30 August to 4 October 2022 no value was recorded (36
 days); a line joined across the gap shows about 22 °C on 15 September,
 which nobody measured.
 
-The answer (slide 63): the mean, 10.4 °C, leaves out that there are two
-kinds of day, winter near 1–2 °C and summer near 20–21 °C, and few
+The answer (slide 64): the mean, 10.4 °C, leaves out that there are two
+kinds of day, winter near 1–2 °C and summer near 20–21 °C, and fewer
 between them (997 days at 10–11 °C). The histogram shows it because each
 choice was made on a number: the 42 439 unflagged values of 42 719; bins
 of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
 
 ??? info "For the lecturer"
 
-    **Slide 56, with the room:** step 1, ask "How many times more warm
+    **Slide 57, with the room:** step 1, ask "How many times more warm
     days had 2006 than 2008? Hands up for about the same, for twice, for
     four times or more." Count the hands aloud before step 2; ask one
     person who said "four times" what they looked at; then the numbers
@@ -758,24 +758,24 @@ of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
     **Before the lecture:** run the student's prompt on the room's own
     chat tools (the recorded runs used no chat
     product, and another tool may answer otherwise)
-    and replace the machine row of slide 34 if the answers
-    differ; the three checks of slide 35 stay. Press ▶ once on slide 9 so
+    and replace the machine row of slide 35 if the answers
+    differ; the three checks of slide 36 stay. Press ▶ once on slide 9 so
     that the browser's Python is loaded.
 
     **Time:** the main path is 127 minutes by the notes.
 
-    **Skip list, in this order:** slide 44 (Maunga Whau, 3 min), slide 30
-    (label size, 1), slide 61 (the line through the gap, 1.5), slide 25
+    **Skip list, in this order:** slide 45 (Maunga Whau, 3 min), slide 31
+    (label size, 1), slide 62 (the line through the gap, 1.5), slide 26
     (three bin widths, 1.5): 120 min without them. Anscombe's tables
-    (slide 52) stay: they are the check of r. Slide 48 stays: it defines
+    (slide 53) stay: they are the check of r. Slide 49 stays: it defines
     the median and the quartiles.
 
     **Two demos have an optional second use:** slide 21 with the bars on,
-    after slide 23 (5 of the first 6 bars reach 71.3, 133 of 200); slide
-    12 with "a sample of 1500", after slide 25.
+    after slide 24 (5 of the first 6 bars reach 71.3, 133 of 200); slide
+    12 with "a sample of 1500", after slide 26.
 
-    **A Business School block** can take each part alone; slides 20–26
-    and 33 (the expected count, the error bar, the pull, the LHCb figure)
+    **A Business School block** can take each part alone; slides 20–27
+    and 34 (the expected count, the error bar, the pull, the LHCb figure)
     are the physics-specific run and fold together.
 
     **The demos' controls** (each has "reset" and one line of
@@ -792,15 +792,15 @@ of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
       1 °C 63 bins from −27 to 36 °C, one empty.
     - Slide 21: "draw again", "200 draws"; the bins 1–2, 20–21, 10–11 and
       31–32 °C; "bars".
-    - Slide 40: the year (1952 to 2007 in steps of 5), "play" (about
+    - Slide 41: the year (1952 to 2007 in steps of 5), "play" (about
       20 s), "linear" / "log". A tap on a bubble names the country and
       reads its three numbers; a tap on a continent's name dims the
       others.
-    - Slide 42: "rainbow", "viridis", "diverging", "greys"; "coldest",
+    - Slide 43: "rainbow", "viridis", "diverging", "greys"; "coldest",
       "warmest"; a tap on the grid reads any week.
-    - Slide 44: "surface", "map", "turn"; a drag turns it.
-    - For the Curious: slide 67, the month and "play"; slide 68, the
-      window in days; slide 79, the views "above", "front", "side", a
+    - Slide 45: "surface", "map", "turn"; a drag turns it.
+    - For the Curious: slide 68, the month and "play"; slide 69, the
+      window in days; slide 80, the views "above", "front", "side", a
       season under "months", "turn".
 
 ## Check yourself
