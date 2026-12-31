@@ -357,9 +357,9 @@ Two ways to work together: a group that works together every day shares
 one repository, where each member may push; anyone else proposes a change
 from a copy of their own, a fork, by a pull request. In the room two
 volunteers edit two copies of one printed page and a third merges them: in
-round 1 they edit different lines (2 and 3) and the merge needs no
-question; in round 2 both edit line 1, and someone has to decide. Git
-merges line by line in the same way.
+round 1 they edit lines 1 and 3, with an unchanged line between them, and
+the merge needs no question; in round 2 both edit line 2, and someone has
+to decide. Git merges line by line in the same way.
 
 `git clone` makes a copy of a remote repository with every commit. Tomas
 clones `co2-2024`, corrects June to `429,61` with the reason "As in my
@@ -421,7 +421,7 @@ it: the seven commits of the branch became one new commit, `cc20cb7`, on
 `master`, with one parent (`25e9e46`, where `master` then ended; 54 other
 commits had entered `master` since the branch left it) and the author's
 name. A squash merge leaves the seven commits readable on the request's
-page, not in `master`'s history. The request was open for 3 days 13 hours.
+page, not in `master`'s history. The request was open for about 3½ days.
 
 The last commit of the branch, `2e0f1ad`, has two parents: the commit
 "spline long line" was corrected to "split long line" after it had been
@@ -454,8 +454,8 @@ show 19c1ff3:.env` still prints the key, in every clone. A pushed secret is
 public: revoke it at its provider. GitHub's blog of 1 April 2025 counts
 "more than 39 million secrets" leaked across GitHub in 2024. A
 `.gitignore` lists what Git does not offer to add (here `.env`,
-`results/`, `__pycache__/`, `.DS_Store`); it works only for files never
-committed.
+`results/`, `__pycache__/`, `.DS_Store`); it hides only files Git does not
+track now, and a key committed earlier stays in the history.
 
 The answer: `git blame -L 55,55 core/base/inc/TTimeStamp.h` on a clone of
 ROOT names `cc20cb7f84`, Robert Hatcher, 15 December 2026; the pull
@@ -531,9 +531,9 @@ answers none of these questions.
     3  and a script that averages them.
     ```
 
-    Round 1: A says where Mauna Loa is (line 2), B what the script prints
-    (line 3); expected 2 lines, 0 questions. Round 2: both give the unit,
-    ppm, in line 1; expected 1 question. On a short day round 1 is told and
+    Round 1: A gives the unit, ppm, in line 1, B what the script prints in
+    line 3; expected 2 lines, 0 questions. Round 2: both say where Mauna
+    Loa is, in line 2; expected 1 question. On a short day round 1 is told and
     only round 2 is played (4 min).
 
     **Machine check:** run the student's request in the room's own coding

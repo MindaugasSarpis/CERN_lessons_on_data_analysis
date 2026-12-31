@@ -6,6 +6,8 @@ aims: [reproducibility, data-and-files]
 
 <!--
 **Say:** a project changes every day. Today every change gets an author, a date and a reason, first on one laptop, then shared with others.
+**Before the lecture:** the folder `co2-2024` (three files, no `.git`) and an empty GitHub repository for slides 16, 17, 26; the sheets and two pens for slide 37; the agent request run in the room's own tool (slides 31–33); ROOT's commits recounted.
+**If late:** skip in this order: slides 51, 12, 13; saves 5 min.
 (~0.5 min)
 -->
 
@@ -87,8 +89,10 @@ $ git show --stat cc20cb7
 
 </div>
 
+<div class="note-text mt-md">A <strong>commit</strong> is one recorded change: who, when, why and which lines.</div>
+
 <!--
-**Ask:** who changed one line of a file, and when? How would you find out in a folder of copies?
+**Ask:** who changed one line of a file, and when? How would you find out in a folder of copies? Left open: slide 56 answers it with one command.
 **Say:** every commit of the 99 890 carries these four. 04:12 −0600 is the author's own clock, 10:12 UTC; the change was written 11–14 December and entered the history on the 15th.
 **If asked:** Git prints as many digits of the id as this large history needs; `cc20cb7` is enough to name it.
 (~3 min)
@@ -123,7 +127,7 @@ Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)
 <div class="note-text mt-md"><code>fSec</code> counts seconds since 1 January 1970. In 32 bits it ends at 2 147 483 647 s, on 19 January 2038.</div>
 
 <!--
-**Say:** line 55 of the file, one line of 271. The count of seconds ran in a box too small for dates after January 2038; the fix makes the box larger. Line 2 of the file names R. Hatcher, 30 September 2001: the class's author widened its counter 25 years later.
+**Say:** the line that matters, line 55, one of 271; the next line only moved its spaces. The count of seconds ran in a box too small for dates after January 2038; the fix makes the box larger. Line 2 of the file names R. Hatcher, 30 September 2001: the class's author widened its counter 25 years later.
 **If asked:** why 2 147 483 647, and how it becomes that date: For the Curious, step by step. One second later a 32-bit count reads 13 December 1901, 20:45:52 UTC. 64 bits last about 292 billion years.
 (~2 min)
 -->
@@ -153,6 +157,7 @@ hideInToc: true
 <div class="note-text">Twelve of NOAA's 825 monthly rows; none carries a <strong>mark</strong>.</div>
 
 <!--
+**Say:** the script is of the kind already written, a loop over a file with `split` and `float`; today the folder that holds it gets a history.
 **Say:** the project is a folder of text files, a table and a script; today every change to them gets an author, a date and a reason. Each monthly mean is from 18 to 29 measured days.
 **If asked:** the `;` and the decimal comma are what a spreadsheet set to Lithuanian writes. NOAA's own marks, `-1`, `-9.99`, `-0.99`, stand in other columns of its file.
 (~2 min)
@@ -254,11 +259,11 @@ co2_2024_final_v2_corrected.csv
 
 </div>
 
-<div class="note-text mt-md">Tomas sent Smiltė's table back with one line changed. The files do not say which copy holds NOAA's value, or why.</div>
+<div class="note-text mt-md">Smiltė's <code>co2_2024.csv</code> came back from Tomas as <code>…_corrected.csv</code>. Neither file says what changed, or why.</div>
 
 <!--
 **Do:** a show of hands: who has files named final, final_v2?
-**Say:** Smiltė sent the table to Tomas; he sent back a copy, 194 bytes like hers, with June changed. Which line differs is the next slide's question.
+**Say:** Smiltė keeps the project; Tomas, a classmate, checks her table. He sent back a copy, 194 bytes like hers, with June changed. Which line differs is the next slide's question.
 **Ask:** which copy holds NOAA's value? Neither file can say.
 (~3 min)
 -->
@@ -276,7 +281,7 @@ class: demo
 
 <!--
 **Ask:** "two versions", 13 lines and 194 bytes in each: which line differs? Line 7, lit in both: `2024-06;426,91` and `2024-06;429,61`; means 424.60 and 424.83 ppm.
-**Do:** "as a diff": the 8 lines Git prints, one `-`, one `+`; under them `1 file changed, 1 insertion(+), 1 deletion(-)`; unchanged 12 of 13 lines, mean 424.60 → 424.83 ppm. Then reset.
+**Do:** "as a diff": one `-` and one `+`, `1 file changed, 1 insertion(+), 1 deletion(-)`. Then reset.
 **Say:** a changed line is one of each. The lines without a sign are unchanged, shown so that the place can be found; the other 12 lines of the table did not change.
 **If asked:** Git prints four lines naming the file and `@@ -4,7 +4,7 @@` above these: seven lines from line 4 before, seven lines from line 4 after.
 (~3 min)
@@ -294,6 +299,7 @@ class: fill
 <div class="note-text">The <strong>history</strong> records each change with its author, date and reason.</div>
 
 <!--
+**Skip if late.**
 **Say:** a version control system does this: three versions of the README, each with who, when and why. Nothing is copied by hand; any earlier version comes back.
 (~2 min)
 -->
@@ -326,6 +332,7 @@ hideInToc: true
 </QuickCheck>
 
 <!--
+**Skip if late.**
 **Say:** the first pair is line 55. A diff works on lines: it does not know that only the spaces of the second pair moved, so it counts one removed and one added.
 (~2 min)
 -->
@@ -410,6 +417,7 @@ A  README.md
 <div class="note-text mt-sm"><code>A</code> marks a staged file, which goes into the next commit.</div>
 
 <!--
+**Prepared:** the folder `co2-2024` in the home folder: three files, no `.git` (script on the lecture page).
 **Live:** in the prepared folder `co2-2024` (three files, no `.git`): `git init`, `git status --short`, `git add README.md`, `git status --short`.
 **Say:** the other two files wait.
 (~3 min)
@@ -444,6 +452,7 @@ $ git commit -m "Add the README"
 <div class="note-text mt-sm"><code>main</code> names this line of commits. <code>root-commit</code> marks its first commit.</div>
 
 <!--
+**Prepared:** the same folder, `README.md` staged on the slide before.
 **Live:** the commit; then `git add data scripts` and `git commit -m "Add the table of 2024 and the script"` (2 files, 22 insertions).
 **Say:** the room's id differs from the slide's: another name and another minute. The message says what the commit does, in about 50 characters; a message like "update" or "final version" tells a reader nothing a year later.
 **If asked:** the name `main` comes from Git's settings (`init.defaultBranch`, set in the seminar); ROOT's is `master`.
@@ -463,9 +472,11 @@ class: demo
 
 <!--
 **Say:** the second commit, `f89c96f`, added the table and the script; this is that commit.
-**Do:** June `426,90`: the file's checksum `6c0d1c06…` becomes `55d0bb81…`, the commit id `d5e09d096e…`, 36 of 40 digits differ; the script still prints `12 424.6`, the table still has 194 bytes. Back to `426,91`: `f89c96fc03…` again, 0 of 40. "who, when" (Tomas, 10:11): `64fb60e3…`, 38 of 40; with "why" ("update"): `3c2b5f11…`, 37. June `429,61`, the value Tomas sent back: file `28bc8988…`, the script prints `12 424.83`. Then reset.
-**Say:** a checksum is a number computed from all the bytes; hexadecimal digits are 0–9 and a–f. The second row is the parent, `aad8806`: a commit names the one it was made on, so the order of a history is in the commits themselves. The first commit has none.
-**Say:** one digit of one month, and the file's checksum and the commit's id are other numbers; the old value gives the old id back. The same commit has the same id on every copy of the repository; the room's ids on the slide before differ because the name and the minute differ.
+**Do:** June `426,90`: the commit id changes, 36 of 40 digits.
+**Do:** June `426,91` again: the old id, 0 of 40.
+**Do:** "who, when" (Tomas, 10:11): 38 of 40 digits differ.
+**Do:** "why" ("update"): 37 of 40. Then reset.
+**Say:** a checksum is a number computed from all the bytes; the parent row is `aad8806`, the commit before; the first commit has none.
 **If asked:** Git puts a short header before the bytes, `blob 194` and a zero byte; For the Curious hashes one by hand.
 (~3.5 min)
 -->
@@ -513,8 +524,13 @@ class: demo
 <GitPlaces stage="laptop" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Do:** the room says the status line before each press. add (`M  README.md`, "Changes to be committed"); edit (`MM README.md`: v3, two more lines, in the working folder only); commit (`[main 2e63716] Give the mean of 2024 in the README`, `1 file changed, 4 insertions(+)`; status ` M README.md`: the commit holds the first edit); restore (the second edit is gone, crossed in the failure colour, "2 lines, no copy"; "nothing to commit, working tree clean"). Then reset.
-**Say:** the GitHub column is dimmed, "not connected yet": nobody else sees any of this. Under the columns, the last line of each version; "different versions" counts 2, 2, 3, 2, 1.
+**Ask:** before each press, the status line? The answers are the lines below.
+**Do:** "add": `M  README.md`, staged.
+**Do:** "edit": `MM README.md`, two more lines in the working folder only.
+**Do:** "commit": `2e63716`; status ` M README.md`, the commit holds the first edit.
+**Do:** "restore": "nothing to commit, working tree clean"; the second edit is gone, "2 lines, no copy". Then reset.
+**Say:** `git restore` puts back the staged version and throws the edit away; more on it under Undoing. The GitHub column is dimmed: nobody else sees any of this.
+**If asked:** "different versions" counts 2, 2, 3, 2, 1; the commit prints `1 file changed, 4 insertions(+)`.
 (~4 min)
 -->
 
@@ -556,7 +572,8 @@ class: demo
 <!--
 **Say:** each line joins a commit to its parent. One repository, three moments: 10:00, 10:10, 10:20. `git commit` adds one commit whose parent is the commit `main` stood on, and moves `main` to it. The dots already there keep their ids.
 **Ask:** before each press, the parent of the next commit? `f89c96f`'s is `aad8806`, `2e63716`'s is `f89c96f`; and of `aad8806`? None.
-**Do:** "commit" twice: `f89c96f`, then `2e63716`; `main` moves to the new dot, and `git log --oneline` under the dots grows by one line.
+**Do:** "commit": `f89c96f`; `main` moves to it.
+**Do:** "commit": `2e63716`; `git log --oneline` has 3 lines.
 **If asked:** the same with a revert: "The History as a Line of Commits", For the Curious.
 (~2.5 min)
 -->
@@ -633,7 +650,8 @@ class: demo
 
 <!--
 **Ask:** what is a second copy for? A lost laptop, a second computer, other people. Before the press: what will GitHub hold after the push? The three commits, under the same ids.
-**Do:** "push": `aad8806`, `f89c96f`, `2e63716` appear in the GitHub column; `* [new branch]      main -> main`; "Your branch is up to date with 'origin/main'."
+**Do:** "push": the 3 commits appear in the GitHub column.
+**If asked:** Git prints `* [new branch]      main -> main` and "Your branch is up to date with 'origin/main'."
 **If asked:** `origin/main` is where this laptop last saw GitHub's `main`: a push or a pull brings it up to date.
 (~2.5 min)
 -->
@@ -663,7 +681,8 @@ $ git push -u origin main
 <div class="note-text mt-sm">An <strong>SSH key</strong> is a private file on the laptop; its public half goes to GitHub.</div>
 
 <!--
-**Live:** `git remote add`, `git push -u origin main` to an empty repository made before the lecture; reload its page: the commits, under the same ids.
+**Prepared:** an empty GitHub repository `co2-2024`, and the laptop's SSH key on GitHub.
+**Live:** `git remote add`, `git push -u origin main` to an empty repository made before the lecture; reload its page: two commits (the third, the README's mean, was in the demo only), under the ids your laptop printed.
 **Say:** push sends the commits GitHub lacks; a staged edit is not a commit and stays behind. The SSH key tells GitHub which laptop is pushing.
 **If asked:** `-u` remembers `origin main`, so that a later `git push` or `git pull` needs no more words. If the network is down, the recorded lines are on the slide, and the slide before, "A Remote Is a Second Copy", plays the push.
 (~4 min)
@@ -765,7 +784,8 @@ $ git push
 <div class="note-text mt-sm">After <code>ad42fb5</code> the script fails. <code>revert</code> adds the opposite change as a new commit.</div>
 
 <!--
-**Ask:** the script stops with `FileNotFoundError: … 'data/raw/co2_2024.csv'`: which commit removed the table, and where is that written?
+**Say:** at 10:30 Smiltė deleted the raw table ("the README has the mean"), committed and pushed it as `ad42fb5`; now the script stops.
+**Ask:** the script stops with `FileNotFoundError: … 'data/raw/co2_2024.csv'`: which commit removed the table, and where is that written? `ad42fb5`: its message, in `git log`, names the table.
 **Say:** the last three commits (`-3`): the newest message names the table. Then the revert puts its 13 lines back; the click shows the script working again and the push. `origin/main` stands on `ad42fb5` too: it was pushed at 10:30, so it is undone by a new commit. The history keeps the mistake and its correction, each with its reason; nothing is removed, so a revert is safe after a push.
 **If asked:** `git show --stat ad42fb5`, the command that read ROOT's commit, confirms it before anything is changed: one file, 13 lines gone. With a hundred commits, `git log --oneline -- data/raw/co2_2024.csv` keeps those that changed this file, a removed one too.
 (~4 min)
@@ -811,8 +831,9 @@ hideInToc: true
 />
 
 <!--
+**Prepared:** the request run in the room's own agent before the lecture; replace the rows if it did otherwise.
 **Say:** an agent edits files in the folder and runs commands; nothing of that is committed yet. Sessions 1 and 2 were one model, session 3 a smaller one. The repository was at `007e2ba`, the working folder clean.
-**Ask:** before reading its summary: which command says what it touched?
+**Ask:** before reading its summary: which command says what it touched? `git status --short`, on the next slide.
 (~3 min)
 -->
 
@@ -823,12 +844,15 @@ class: demo
 
 # What the Agent Changed: git status, git diff **-&#45;stat**
 
-<div class="note-text">The list is read beside the one file that was asked for.</div>
+<div class="note-text">Read each line of the list against the one file asked for: <code>README.md</code>.</div>
 
 <DiffHunks mode="stat" src="p5_agent_diff" guard="data/raw" class="fig-fill mt-sm" />
 
 <!--
-**Do:** open `README.md` (asked for, +11 −2: the first 4 of its 13 changed lines, each whole; the line of the raw file came back with "(as received, not edited)" at its end), then `scripts/mean_co2.py` (not asked for, +12 −7: the first 8 of 19; it now reads `data/clean`), then "new files": `data/clean/co2_2024.csv`, 13 lines, and `scripts/clean_co2.py`, 37 lines. Git's summary: `2 files changed, 23 insertions(+), 9 deletions(-)`; the status lists four entries. Readout: changed, not asked for 1; new 2; under `data/raw` 0. Sessions 1 and 2 only if asked.
+**Do:** open `README.md`: asked for, +11 −2.
+**Do:** open `scripts/mean_co2.py`: not asked for, +12 −7; it now reads `data/clean`.
+**Do:** open "new files": 2, a cleaned table and the script that made it.
+**If asked:** the README's line about the raw file now ends with "(as received, not edited)"; the new files are `data/clean/co2_2024.csv` (13 lines) and `scripts/clean_co2.py` (37 lines); sessions 1 and 2 are on buttons 1 and 2.
 **Say:** `git status --short` is the complete list; `git diff --stat` counts lines only in files Git already has. Nothing under `data/raw`: in all three sessions the raw table stayed as it was.
 (~3 min)
 -->
@@ -841,7 +865,7 @@ hideInToc: true
 
 <MachineCheck part="check"
   verify="data/raw unchanged; session 3 changed a script unasked"
-  validate="what “clean” meant: two sessions wrote a reformatted copy, one asked">
+  validate="what “clean” meant, which the request left open: sessions 2 and 3 wrote a reformatted copy; session 1 changed nothing and asked">
 
 | Check | Expected | Sessions 1, 2 | Session 3 |
 |--|--|--|--|
@@ -933,7 +957,7 @@ hideInToc: true
 <div class="note-text mt-sm">A team shares one repository; anyone else proposes changes from a copy of their own.</div>
 
 <!--
-**Say:** Smiltė and Tomas take the left way; the contributors of ROOT, with its 1653 forks, take the right.
+**Say:** Smiltė and Tomas take the left way; the contributors of ROOT, who work from 1653 copies of their own (forks), take the right.
 (~2 min)
 -->
 
@@ -958,16 +982,17 @@ class: room
 
 | Round | Edited | Questions |
 |--|--|--|
-| 1 | lines 2 and 3 | 0 |
-| 2 | line 1, twice | 1 |
+| 1 | lines 1 and 3 | 0 |
+| 2 | line 2, twice | 1 |
 
 </div>
 
 <div class="note-text mt-sm">Two volunteers each edit a copy; a third copies both edits onto one sheet. That is a <strong>merge</strong>.</div>
 
 <!--
-**Do:** three volunteers; the sheets of the lecture page, one sheet copied twice; each of two volunteers edits a copy alone, the third copies both edits onto one sheet. Round 1: A says where Mauna Loa is (line 2), B what the script prints (line 3); the third copies both onto the blank sheet: 2 lines, 0 questions. Round 2: both give the unit, ppm, in line 1: two versions of one line, 1 question, and the room decides.
-**Say:** Git does what the third volunteer did, line by line: edits to different lines are joined without a question.
+**Props:** two rounds of three A4 sheets with the three printed lines, two pens of different colours, a blank sheet for the merger.
+**Do:** three volunteers; the sheets of the lecture page, one sheet copied twice; each of two volunteers edits a copy alone, the third copies both edits onto one sheet. Round 1: A gives the unit, ppm, in line 1, B what the script prints in line 3; the third copies both onto the blank sheet: 2 lines, 0 questions. Round 2: both say where Mauna Loa is, in line 2: two versions of one line, 1 question, and the room decides.
+**Say:** Git does what the third volunteer did, line by line: edits with an unchanged line between them are joined without a question.
 (~7 min)
 -->
 
@@ -1027,8 +1052,10 @@ class: demo
 <PushOrder src="p5_push_order" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** both have committed on top of `2bf681e`, Tomas `983a52e` at 11:40, Smiltė `2e9914a` at 11:45; GitHub has `2bf681e`. Whose push will be refused?
-**Do:** "Tomas" (the order of the story): GitHub gains `983a52e`, `2bf681e..983a52e  main -> main`; Smiltė's push: `! [rejected]  main -> main (fetch first)`. Ask: and if Smiltė had pushed first? "Smiltė": `2bf681e..2e9914a  main -> main`, and Tomas is refused. Back to "Tomas": the story goes on from there.
+**Ask:** both have committed on top of `2bf681e`, Tomas `983a52e` at 11:40, Smiltė `2e9914a` at 11:45; GitHub has `2bf681e`. Whose push will be refused? The second one, whoever it is.
+**Do:** "Tomas": GitHub gains `983a52e`; Smiltė's push is rejected, "fetch first".
+**Do:** "Smiltė": her push goes through, and Tomas is refused.
+**Do:** "Tomas" again: the story goes on from there.
 **Say:** nothing is broken and nothing is lost: the second push would drop the commit of the first, so Git refuses. The order decides, not the person.
 (~3.5 min)
 -->
@@ -1045,8 +1072,11 @@ class: demo
 <MergeOrConflict src="p5_merge_cases" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** for each place, before "pull": does Git merge the two edits by itself, or stop?
-**Do:** "line 1", "pull": merged, 2 parents. "line 12" (the mean with June corrected, 424.83): merged. "new line 4", a line added under hers: a conflict, though her line is untouched. Last "line 3", the story's commit `983a52e`: the conflict of the next slide.
+**Ask:** for each place, before "pull": does Git merge the two edits by itself, or stop? The answers are the lines below.
+**Do:** "line 1", "pull": merged, 2 parents.
+**Do:** "line 12", "pull": merged.
+**Do:** "new line 4", "pull": a conflict, though her line is untouched.
+**Do:** "line 3", "pull": the story's commit `983a52e`, the conflict of the next slide.
 **Say:** in these four pulls, edits with an unchanged line between them merged; edits on the same line or on neighbouring lines stopped, for a person to decide.
 (~2.5 min)
 -->
@@ -1134,8 +1164,9 @@ class: demo
 <CommitGraph stage="together" scene="shared" :start="2" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** the slide opens on the two commits made on `2bf681e`: Tomas's `983a52e` (11:40) and Smiltė's `2e9914a` (11:45). How many parents will the merge commit of the slide before have?
-**Do:** "merge": `027d3e9`, "2 parents". Under it Git draws the same commits with characters, newest on top: `*` is a commit, the strokes are the lines to the parents.
+**Ask:** the slide opens on the two commits made on `2bf681e`: Tomas's `983a52e` (11:40) and Smiltė's `2e9914a` (11:45). How many parents will the merge commit of the slide before have? Two.
+**Do:** "merge": `027d3e9`, "2 parents".
+**If asked:** under it Git draws the same commits with characters, newest on top: `*` is a commit, the strokes are the lines to the parents.
 **Say:** every commit so far had one parent, the first none. Tomas's and Smiltė's commits have the same parent, `2bf681e`. The merge is a commit made on both: its parents are `2e9914a`, hers, first, and `983a52e`, his. `main` stands on it, and from it every older commit is reached.
 (~2 min)
 -->
@@ -1151,7 +1182,7 @@ hideInToc: true
 | | `root-project/root` | `nusense/root` |
 |--|--|--|
 | Who may push | the ROOT team | its owner |
-| Commits | 99 890 | the same, same ids |
+| Commits | 99 890 | the same ids, up to its last sync |
 | On its page | 1653 forks | “forked from root-project/root” |
 
 </div>
@@ -1251,7 +1282,7 @@ hideInToc: true
 <div class="note-text mt-md">A <strong>squash merge</strong> writes the branch's commits as one; the author's name stays.</div>
 
 <!--
-**Say:** the squash merge writes the changes of the branch's seven commits as one new commit on `master`, with one parent, the commit `master` ended on, and the author's name; the seven stay readable on the request's page. The commit read at the start, `cc20cb7` by Robert Hatcher, came through this page: written 11 to 14 December, in `master` on the 15th, after 3 days 13 hours open. The author wrote the change; the reviewer read and merged it.
+**Say:** the squash merge writes the changes of the branch's seven commits as one new commit on `master`, with one parent, the commit `master` ended on, and the author's name; the seven stay readable on the request's page. The commit read at the start, `cc20cb7` by Robert Hatcher, came through this page: written 11 to 14 December, in `master` on the 15th, after about 3½ days open. The author wrote the change; the reviewer read and merged it.
 **If asked:** the reviewer wrote "Should be a squash merge" 43 s after his approval; the author asked whether that was his to do, and another ROOT developer answered that it was a note for the team.
 (~2 min)
 -->
@@ -1268,7 +1299,10 @@ class: demo
 <CommitGraph stage="together" scene="fork" :start="1" src="p5_root_pr_graph" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens with the branch's three commits of 11 December. Three presses: "pull request" (the arrow "#24588", opened 11 December, 21:22 UTC), "commit" (four more, 14 December; count the lines into each new dot), "squash merge": one dot `cc20cb7` on `master` after `25e9e46`, "1 parent", "7 commits → 1 commit", merged 15 December, 10:12 UTC; "54 other commits entered master meanwhile: 53 on the dashed stretch, then `25e9e46`".
+**Do:** "pull request": the arrow #24588, opened 11 December.
+**Do:** "commit": four more commits, 14 December.
+**Do:** "squash merge": one dot `cc20cb7` on `master`, "1 parent".
+**If asked:** "7 commits → 1 commit", merged 15 December, 10:12 UTC; 54 other commits entered `master` meanwhile, 53 on the dashed stretch, then `25e9e46`.
 **Say:** a line joins each commit to its parent. The merge `027d3e9` of Smiltė and Tomas has two parents, hers and his; the squash merge has one.
 **If asked:** the last dot of the branch has two lines into it: "spline long line" was corrected to "split long line" after it had been pushed, and the two copies were joined by a merge; all three commits hold the same files.
 (~3 min)
@@ -1286,7 +1320,7 @@ class: cern
 | Repository | What it is | Count on 21 December 2026 |
 |--|--|--|
 | `lhcb/Moore` | LHCb's High Level Trigger application | 5742 merge requests merged since May 2015 |
-| `atlas/athena` | “The ATLAS Experiment's main offline software repository” | 3009 forks |
+| `atlas/athena` | “The ATLAS Experiment's main offline software repository” | 3009 forks (GitLab gives no merge-request count above 10 000) |
 
 </div>
 
@@ -1318,6 +1352,7 @@ Fork, branch, commit, push to the fork, pull request.
 </QuickCheck>
 
 <!--
+**Skip if late.**
 (~1 min)
 -->
 
@@ -1455,7 +1490,7 @@ $ git status --short
 <div class="note-text mt-sm">Git no longer offers to add keys, files a script makes, or system files.</div>
 
 <!--
-**Say:** it works only for files never committed: a file already in the history stays there.
+**Say:** it hides only files Git does not track now; the key of `19c1ff3` stays in the history all the same.
 (~2 min)
 -->
 
