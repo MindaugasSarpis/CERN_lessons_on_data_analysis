@@ -970,7 +970,7 @@ put("cern.higgs_total", [0.21 ** 2 + 0.11 ** 2, math.hypot(0.21, 0.11)], "GeV²,
 put("slide50.four_times", [0.21 / 2, 0.11, math.hypot(0.105, 0.11)], "GeV", "0.21 ÷ 2; 0.11; √(0.105² + 0.11²)",
     brief="0.105, 0.11, 0.15")
 put("quote.read", "It is better to be vaguely right than exactly wrong.", "text",
-    "Carveth Read, Logic: Deductive and Inductive, ch. XXII § 1; first edition June 1898 (Grant Richards)",
+    "Carveth Read, Logic: Deductive and Inductive, ch. XXII § 2; first edition June 1898 (Grant Richards)",
     source="https://www.gutenberg.org/cache/epub/18440/pg18440.txt",
     quote="Even in reasoning upon some subjects, it is a mistake to aim at an unattainable precision. "
           "It is better to be vaguely right than exactly wrong.")
