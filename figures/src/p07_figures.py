@@ -232,18 +232,18 @@ def _bin():
 # ---- slide 10 ------------------------------------------------------------------------
 
 def _one_bar():
-    """The histogram of slide 4 with the bar 1-2 °C in the accent and its
+    """The histogram of slide 4 with the bar 1-2 °C in the mark colour (one bin among like bins) and its
     height read on the count axis."""
     k = bin_of(1)
     count = int(RECORD[k])
     assert count == 2016 == RECORD.max()
     fig, ax = plt.subplots(figsize=ex.SIDE)
     _record(ax, mean=False)
-    ax.stairs(RECORD[k:k + 1], EDGES[k:k + 2], fill=True, color=PICK, lw=0, zorder=4)
-    ax.plot([-29, EDGES[k]], [count, count], color=PICK, lw=1.1, ls=(0, (4, 3)), zorder=4)
-    ax.text(-27.5, count + 35, f"{count} days", color=PICK, fontsize=ex.TEXT_PT, ha="left",
+    ax.stairs(RECORD[k:k + 1], EDGES[k:k + 2], fill=True, color=MARK, lw=0, zorder=4)
+    ax.plot([-29, EDGES[k]], [count, count], color=MARK, lw=1.1, ls=(0, (4, 3)), zorder=4)
+    ax.text(-27.5, count + 35, f"{count} days", color=MARK, fontsize=ex.TEXT_PT, ha="left",
             va="bottom")
-    ax.text(EDGES[k + 1] + 1.0, count, "the bin 1–2 °C", color=PICK, fontsize=ex.TEXT_PT,
+    ax.text(EDGES[k + 1] + 1.0, count, "the bin 1–2 °C", color=MARK, fontsize=ex.TEXT_PT,
             ha="left", va="center")
     style.save(fig, "viz_p07_one_bar")
 
