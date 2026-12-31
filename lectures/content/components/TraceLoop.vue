@@ -54,7 +54,7 @@
               largest = value
       print(largest, steps)
   Cell 0 is read before the loop; a turn is one of the cells 1 … N − 1, so
-  N − 1 turns. The cell that holds `largest` is ringed in C3; after a turn
+  N − 1 turns. The cell that holds `largest` is ringed in --mark; after a turn
   whose value is not larger, the line `largest = value` is dim.
 
   mode "find", the code drawn:
@@ -66,7 +66,7 @@
               break
       print(steps)
   A turn is one cell from the top; the loop ends at the cell that holds the
-  id (ringed in C3) or after the last cell. `break` is dim on a turn that
+  id (ringed in --mark) or after the last cell. `break` is dim on a turn that
   did not find it. A press on another target starts the trace again. A cell
   shows the id's last five characters.
 
@@ -432,10 +432,10 @@ const instruction = isMax ? 'Step: say whether the next value is larger.' : isFi
 .tl-past .tl-val { color: var(--fg-2); }
 .tl-skipped .tl-val { color: var(--dim); }
 .tl-mark .tl-val { color: var(--warn); }
-.tl-best .tl-val { border-color: var(--demo-c3); box-shadow: inset 0 0 0 1px var(--demo-c3); color: var(--demo-c3); }
-.tl-best .tl-name { color: var(--demo-c3); }
+.tl-best .tl-val { border-color: var(--demo-mark); box-shadow: inset 0 0 0 1px var(--demo-mark); color: var(--demo-mark); }
+.tl-best .tl-name { color: var(--demo-mark); }
 .tl-current .tl-val { border-color: var(--demo-c1); background: color-mix(in srgb, var(--demo-c1) 13%, transparent); color: var(--fg); }
-.tl-current.tl-best .tl-val { border-color: var(--demo-c3); background: color-mix(in srgb, var(--demo-c3) 13%, transparent); color: var(--demo-c3); }
+.tl-current.tl-best .tl-val { border-color: var(--demo-mark); background: color-mix(in srgb, var(--demo-mark) 13%, transparent); color: var(--demo-mark); }
 .tl-current.tl-mark .tl-val { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 13%, transparent); color: var(--warn); }
 .tl-current.tl-skipped .tl-val { border-color: var(--dim); background: none; color: var(--dim); }
 .tl-current .tl-pos { color: var(--fg); }

@@ -14,9 +14,10 @@ shows is computed again here (the halving, the buckets, the merges, the
 distances) and compared with p6.json; a difference stops the build (_same).
 
 The colours keep one role through the week: what a step reads or places, the
-wanted id and halving in C1; a scan in C2; merge sort in C3; selection sort in
-C6; the number of a cell or a bucket in C4 (an address, as in P2); what is
-dropped or already taken in the dim grey.
+wanted id and halving in C1; a scan in C2; merge sort in C4; selection sort in
+C6; the number of a cell or a bucket also in C4 (an address, as in P2; never in
+a figure with merge sort); what is dropped or already taken in the dim grey.
+C3 (mint) is --mark, the one item read out, and marks no series.
 
 A figure built by clicks is one SVG per state on one canvas, so nothing moves
 between the states: halving_22_1 ... 4, triangle_1, 2, merge_two_0 ... 7,
@@ -65,7 +66,7 @@ FG, FG2, DIM, HAIR = style.FG, style.FG2, style.DIM, style.HAIR
 LIT = style.C1         # what a step reads or places; the wanted id
 HALVE = style.C1
 SCAN = style.C2
-MERGE = style.C3
+MERGE = style.C4       # violet: C3 (mint) is --mark, the one item read out, never a series
 SELECT = style.C6
 ADDRESS = style.C4     # the number of a cell, of a bucket
 PT = style.PX_PT       # one slide pixel in points
