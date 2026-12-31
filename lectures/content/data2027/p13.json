@@ -214,6 +214,41 @@
    "sha256": "7ad5fe372a36fd541cd0e1da1a20934372af69c4a9649d1366947b7ce7c00329",
    "opened": "17 December 2026"
   },
+  "web:white_rabbit": {
+   "address": "https://white-rabbit.web.cern.ch/",
+   "cache": "web/wr.html",
+   "bytes": 7067,
+   "sha256": "50c6999f5518d71e31362a80347a38b35ecadbdbb8c9215e9fe1a2da8e6f8c7f",
+   "opened": "31 December 2026"
+  },
+  "web:cern_ohl": {
+   "address": "https://cern-ohl.web.cern.ch/",
+   "cache": "web/cernohl.html",
+   "bytes": 285713,
+   "sha256": "d4b967fddb3ffcf4e1c91a3cd36b53427dcf78f1350dd979b33b81f6005b0c81",
+   "opened": "31 December 2026"
+  },
+  "web:cvmfs": {
+   "address": "https://cernvm.cern.ch/fs/",
+   "cache": "web/cvmfs.html",
+   "bytes": 30091,
+   "sha256": "0585cef3e63fa33fd2e785104463dee0b51ec3006f60f5347e4ad87eecab0a76",
+   "opened": "31 December 2026"
+  },
+  "web:geant4": {
+   "address": "https://geant4.web.cern.ch/",
+   "cache": "web/geant4.html",
+   "bytes": 34041,
+   "sha256": "df38a59f155710fda408666294a2cfd878e3c7c6eabb1aeae16c9ad0d395a9e5",
+   "opened": "31 December 2026"
+  },
+  "web:geant4_about": {
+   "address": "https://geant4.web.cern.ch/about/",
+   "cache": "web/geant4about.html",
+   "bytes": 14375,
+   "sha256": "8a01da3853dd4adec4e7d490f1ed3bf513c5ff0f422c07b2d3f747374b0b8cfe",
+   "opened": "31 December 2026"
+  },
   "yellow_tripdata_2024-01.parquet": {
    "address": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
    "bytes": 49961641,
@@ -1958,6 +1993,125 @@
    "how": "quoted from the source, opened 17 December 2026",
    "source": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
    "quote": "299 792 458 m s -1"
+  },
+  "wr_accuracy": {
+   "value": "sub-nanosecond accuracy and picoseconds precision of synchronization",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://white-rabbit.web.cern.ch/",
+   "quote": "sub-nanosecond accuracy and picoseconds precision of synchronization"
+  },
+  "wr_nodes": {
+   "value": "connecting thousands of nodes",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://white-rabbit.web.cern.ch/",
+   "quote": "connecting thousands of nodes"
+  },
+  "wr_distance": {
+   "value": 10,
+   "unit": "km",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://white-rabbit.web.cern.ch/",
+   "quote": "typical distances of 10 km between network elements"
+  },
+  "wr_gigabit": {
+   "value": "Gigabit rate of data transfer",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://white-rabbit.web.cern.ch/",
+   "quote": "Gigabit rate of data transfer"
+  },
+  "wr_ieee": {
+   "value": "This extension has been incorporated into the new 2019 revision of IEEE 1588 standard",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://white-rabbit.web.cern.ch/",
+   "quote": "This extension has been incorporated into the new 2019 revision of IEEE 1588 standard"
+  },
+  "ohl_freedoms": {
+   "value": "support the freedom to use, study, modify, share and distribute hardware designs",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://cern-ohl.web.cern.ch/",
+   "quote": "support the freedom to use, study, modify, share and distribute hardware designs"
+  },
+  "ohl_v2": {
+   "value": 2,
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://cern-ohl.web.cern.ch/",
+   "quote": "The current version is version 2"
+  },
+  "ohl_s": {
+   "value": "CERN-OHL-S (strongly reciprocal",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://cern-ohl.web.cern.ch/",
+   "quote": "CERN-OHL-S (strongly reciprocal"
+  },
+  "ohl_w": {
+   "value": "CERN-OHL-W (weakly reciprocal",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://cern-ohl.web.cern.ch/",
+   "quote": "CERN-OHL-W (weakly reciprocal"
+  },
+  "ohl_p": {
+   "value": "CERN-OHL-P (permissive",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://cern-ohl.web.cern.ch/",
+   "quote": "CERN-OHL-P (permissive"
+  },
+  "cvmfs_mount": {
+   "value": "Files and directories are hosted on standard web servers and mounted in the universal namespace /cvmfs.",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://cernvm.cern.ch/fs/",
+   "quote": "Files and directories are hosted on standard web servers and mounted in the universal namespace /cvmfs."
+  },
+  "cvmfs_readonly": {
+   "value": "CernVM-FS is implemented as a POSIX read-only file system in user space",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://cernvm.cern.ch/fs/",
+   "quote": "CernVM-FS is implemented as a POSIX read-only file system in user space"
+  },
+  "cvmfs_http": {
+   "value": "CernVM-FS uses outgoing HTTP connections only",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://cernvm.cern.ch/fs/",
+   "quote": "CernVM-FS uses outgoing HTTP connections only"
+  },
+  "cvmfs_on_demand": {
+   "value": "It transfers data and meta-data on demand and verifies data integrity by cryptographic hashes.",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://cernvm.cern.ch/fs/",
+   "quote": "It transfers data and meta-data on demand and verifies data integrity by cryptographic hashes."
+  },
+  "geant4_energy": {
+   "value": "over an energy range that starts from milli-eV (for thermal neutrons), eV (electrons) or typically keV (hadrons), up to hundreds of GeV (or even in part up to 100 TeV)",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://geant4.web.cern.ch/about/",
+   "quote": "over an energy range that starts from milli-eV (for thermal neutrons), eV (electrons) or typically keV (hadrons), up to hundreds of GeV (or even in part up to 100 TeV)"
+  },
+  "geant4_release": {
+   "value": "04 Dec 2026 Release 11.5",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://geant4.web.cern.ch/",
+   "quote": "04 Dec 2026 Release 11.5"
+  },
+  "geant4_paper_2003": {
+   "value": "Geant4 - A Simulation Toolkit , S. Agostinelli et al., Nucl. Instrum. Meth. A 506 (2003) 250-303",
+   "unit": "",
+   "how": "quoted from the source, opened 31 December 2026",
+   "source": "https://geant4.web.cern.ch/",
+   "quote": "Geant4 - A Simulation Toolkit , S. Agostinelli et al., Nucl. Instrum. Meth. A 506 (2003) 250-303"
   },
   "tlc_parquet": {
    "value": "the parquet schema",
