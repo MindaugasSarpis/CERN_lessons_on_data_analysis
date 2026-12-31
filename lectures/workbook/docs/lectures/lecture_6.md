@@ -38,7 +38,7 @@ Structures (a dict of counts; the median and a percentile).
    step; bins of 1 °C and of 2 °C; density.
 3. **The parts of a figure** (slides 18–35): 1500 days drawn at random;
    the expected count; the count of one bin in 200 draws (demo); the spread
-   of the counts in four bins; an error bar on a count; three bin widths
+   of the counts in four bins, which grows as the square root of the expected count; an error bar on a count; three bin widths
    with their error bars; a pull against three predictions (demo); the parts of a figure assembled; axis
    labels; a name at each line; label size; the logarithmic axis (demo); a figure
    of LHCb; the machine check.
@@ -738,7 +738,7 @@ days); a line joined across the gap shows about 22 °C on 15 September,
 which nobody measured.
 
 The answer (slide 63): the mean, 10.4 °C, leaves out that there are two
-kinds of day, winter near 1–2 °C and summer near 20–21 °C, and few
+kinds of day, winter near 1–2 °C and summer near 20–21 °C, and fewer
 between them (997 days at 10–11 °C). The histogram shows it because each
 choice was made on a number: the 42 439 unflagged values of 42 719; bins
 of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
