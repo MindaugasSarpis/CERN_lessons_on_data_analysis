@@ -45,7 +45,7 @@ class: fill
 
 # The Vilnius Slope Depends on the Start **Year**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_opening.svg">
 
@@ -145,7 +145,7 @@ class: fill
 
 # The Miss of Each **Value**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_misses.svg">
 
@@ -215,7 +215,7 @@ class: fill
 
 # The Slope of S from a **Nudge**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_nudge.svg">
 
@@ -534,7 +534,7 @@ class: fill
 
 # Ten Yearly Means, 2015–**2024**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_ten_years.svg">
 
@@ -575,7 +575,7 @@ class: fill
 
 # The Line f(x) = a x + b with a = 0.1, b = **7.5**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_line_parts.svg">
 
@@ -738,7 +738,7 @@ class: fill
 
 # The Least-Squares **Line**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_best_line.svg">
 
@@ -908,7 +908,7 @@ class: fill
 
 # An Error Bar Is the Point ± **σ<sub>i</sub>**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_error_bars.svg">
 
@@ -941,7 +941,7 @@ class: fill
 
 # A Miss Counted in Error Bars: the **Pull**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_error_bars_2024.svg">
 
@@ -1062,7 +1062,7 @@ class: fill
 
 # The Scatter of the Ten Years About the **Line**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_pulls.svg">
 
@@ -1145,7 +1145,7 @@ class: fill
 
 # The Slope of Ten Years and Its **±**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_slope_interval.svg">
 
@@ -1378,7 +1378,7 @@ class: fill
 
 # The Trend of Vilnius, with Its ± and Its Start **Year**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_answer.svg">
 
@@ -1515,7 +1515,7 @@ class: fill
 
 # 1000 Simulated **Decades**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p10_toys.svg">
 

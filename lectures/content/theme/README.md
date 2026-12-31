@@ -39,19 +39,74 @@ content, the rest below.
 | Slide | What the fit does |
 |---|---|
 | title with cards, a table, a formula or text | enlarges or reduces the text, 0.85 to 1.6 |
+| one question with its answer (`class: quick-check`) | the same, up to 1.8 |
+| the result of a machine check (`class: machine-check`) | the same, up to 1.5, so these slides differ less from deck to deck |
 | `class: fill`, `class: demo`, a runner, a Mermaid diagram | only reduces the text; the figure keeps its height. The text column beside the figure (a cell of a `fig-fill` grid) is fitted to its own cell, up to 1.4 |
 | quiz (`<MCQ>`) | 0.85 to 1.4; the question stays at the top, the room left goes into the rows of the answers |
 | cover, section, quote, video | not fitted |
 
-A code block whose longest line is wider than the block gets its own factor
-`--code-fit` (down to 0.62) before the slide's text is reduced; text is not
-enlarged beside code that is reduced below 0.75. A box that is
-too wide even at 0.85 (a row of a file shown as it is) is left cut at the
-slide's edge and does not hold the slide at 0.85.
+Code is 0.8 of the slide's text (14.4 px at factor 1, 23 px at 1.6), so a
+short listing grows with the sentence under it; the heading of a card that
+holds code is a label at the size of the card's text. A code block whose longest line is wider than the block
+gets its own factor `--code-fit`: it gives up to a quarter of its size while
+the slide's text grows, and never goes under 13 px (the Python editor's
+size); in a grid, where the block widens its column, down until no column
+hangs out. A block with a line that is
+too long even then (a line of a log, a long pipeline) wraps its lines as a
+terminal does; the slide's text is not enlarged when that would make code
+wrap. A box that is too wide even at 0.85 (a row of a file shown as it is)
+is left cut at the slide's edge and does not hold the slide at 0.85.
+
+Short pieces stay whole. Set large, a narrow column breaks a table cell of a
+word or two ("156.0 / m") or a code chip in the middle of its string. After
+the fit the slide gives up to a fifth of its factor, never going under 1, to
+keep whole the pieces that are whole at factor 1: a column heading or a cell
+with a number of up to 16 characters, a cell that is one sum of up to 24
+("0.500 × 0.438 = 0.219"), a chip of up to 32. A body cell of two or three
+plain words ("no excess") and a sum longer than 16 characters stay on one
+line too, unless the slide's text gains two steps when they break. No body
+cell runs over more than three lines, or more than it has at factor 1,
+which keeps a column from becoming one word wide. In the glossary and the
+symbols a term and the way a symbol is read stay on one line.
+
+Numbers stay whole in running text too. The decks write thousands with a
+thin space and a unit after a space, and a browser breaks a line at both. In
+the text as it is shown (not in the source, not in code, formulas, figures
+or demos) `fit.ts` puts a no-break space of the same width between the
+digits, between a number and its unit, around ± × ÷ / → before a number,
+after "=", between a short symbol and its "=" ("b = −0.9"), and keeps a range
+("1860–1862") and the dot between two fragments from starting a line. A sum
+of up to 24 characters ("√(1.0² + 0.5²)") stays whole. A piece of inline code
+of up to 32 characters is one line; a longer one breaks between its words
+only, never inside `--global`. For anything else a deck needs on one line
+there is the class `nobr`.
+
+Formula steps on a slide that also holds a table are set at 1.3 em, not
+1.6 em, when the slide's text gains at least two steps (0.1) by it: the
+table is then readable beside them. Where the text gains nothing, they keep
+their size.
+
+Columns: a card or a cell that hangs out of its grid at the right (a formula
+wider than its column of `grid-2`) does not fit, so the text is reduced
+until the grid holds it. Every column of a `table-compact` table may
+wrap (in the 2026 look only the first and the last do). A figure beside text
+fills the height when its grid carries `fig-fill` on a `class: fill` slide;
+the text cell is then fitted on its own. The figure's box takes the height
+of the row, which is the size `scripts/measure-figures.mjs` records for
+`figures/src/sizes.json`; a figure drawn for another box starts at the top
+of its box. A card beside a figure or a formula is as tall as its content;
+cards beside cards keep one height. When no column of such a row reaches the
+row's bottom, the columns are set lower by the same 42 % of the free height.
+
+A label heading that starts with a pictogram ("💻 zsh · Git Bash") loses the
+pictogram and its space on a computer without a colour emoji face, where it
+would be an empty gap.
 
 The fit runs when a slide is put into the page, when a picture or a font
 arrives and when the content changes its size. `scripts/check-slides.mjs`
-measures the fitted slide. In the browser console,
+measures the fitted slide, and for these decks also fails content that lies
+in the slide's padding, a column that ends under or beside its grid (a card
+on the caption below it) and a line of code longer than its block. In the browser console,
 `__courseFit.why(12)` lists what stops slide 12 from being one step larger.
 There is no per-slide override. When a slide reads badly at its factor,
 change the slide: fewer rows, a shorter cell.
@@ -93,6 +148,15 @@ solid colours, since a projector in a lit room does not show white at 2 %
 opacity. The series colours `--c1` to `--c6`, `--warn` and
 `--ok` are those of `styles/tokens.css` and `figures/src/style.py`: the
 committed figures carry them.
+
+The one item a slide reads out (a marked bin, pull, group, outlier, row or
+word) is drawn in `--mark`: mint, the value of `--c3` (`--demo-mark` in a
+demo, `style.MARK` in a figure). `--accent` has the value of `--c1`, the
+first series colour, so a mark in the accent would not show on a blue
+series; it stays for the deck's own furniture and the thing discussed in
+the text. On a slide that marks an item no series is mint. The other series
+colours tell series apart inside one figure or demo and carry no meaning
+across the course; `--c6` is used last and never beside `--warn`.
 
 ### The lecture's axis
 

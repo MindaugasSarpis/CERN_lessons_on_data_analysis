@@ -893,6 +893,7 @@ class: demo
 -->
 
 ---
+class: fill
 hideInToc: true
 clicks: 1
 ---
@@ -1160,6 +1161,7 @@ The steps an algorithm takes, as the list grows.
 -->
 
 ---
+class: fill
 hideInToc: true
 clicks: 1
 ---
@@ -1243,7 +1245,7 @@ About 40 s.
 
 ---
 hideInToc: true
-class: cern
+class: cern fill
 ---
 
 # Track Finding at LHCb: Hits Joined in Pairs and **Triplets**
@@ -1258,12 +1260,13 @@ class: cern
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # The Steps to Find **Vilnius**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <div class="card card-primary pad-compact table-compact">
 

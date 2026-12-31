@@ -631,12 +631,13 @@ hideInToc: true
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # Model, Miss and Pull in One **Bin**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p11_miss_pull.svg">
 
@@ -689,12 +690,13 @@ hideInToc: true
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # One Step Downhill in μ and **σ**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p11_valley.svg">
 

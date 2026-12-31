@@ -142,6 +142,7 @@ CYCLE = [ACCENT, "#f8b64f", "#6edb98", "#e88bc0", "#8a9cfc", "#f1e075", "#e67502
 # The 2027 series colours, the tokens --c1 ... --c6 (see the docstring).
 C1, C2, C3, C4, C5, C6 = SERIES = [_T[f"c{k}"] for k in range(1, 7)]
 assert C1 == ACCENT, "tokens.css: --c1 is the course cyan, the value of --accent"
+MARK = C3  # the one item a figure reads out (a marked bin, group or outlier): --mark
 assert len({*SERIES, WARN, OK, DIM, FG}) == 10, "tokens.css: a series colour repeats another"
 
 TICK_PT = 11           # tick labels; save() steps a crowded axis down to TICK_MIN_PT

@@ -8,6 +8,7 @@
  *   --demo-c1  the thing being moved or fitted (the accent)
  *   --demo-c2  a second series; the misses, signed, all in this one colour
  *   --demo-c3 … --demo-c6  further series
+ *   --demo-mark            the one item read out (the value of --demo-c3)
  *
  * --warn and --ok are for failure and pass only (a step size that does not
  * settle, a path that flies off), never for a series or a sign.
@@ -22,6 +23,7 @@
   --demo-c4: var(--c4, var(--fg-2));
   --demo-c5: var(--c5, var(--dim));
   --demo-c6: var(--c6, var(--fg));
+  --demo-mark: var(--demo-c3); /* the one item read out */
   --demo-side: 15.5rem;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;

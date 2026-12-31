@@ -93,6 +93,9 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
   font-size: calc(var(--text) * var(--fit));
   line-height: 1.4;
   --card-text: calc(var(--text) * var(--fit));
+  /* Code is 0.8 of the slide's text, so a short listing grows with the
+     sentence under it; a long line takes it down to 13 px (the size of the
+     Python editor). */
   --slidev-code-font-size: calc(var(--text) * var(--fit) * 0.8 * var(--code-fit, 1));
   --slidev-code-line-height: calc(var(--text) * var(--fit) * 1.2 * var(--code-fit, 1));
   --slidev-code-background: var(--surface);
@@ -133,6 +136,10 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 .course-2027 .slidev-layout .mcq-question code { white-space: nowrap; }
 
 .course-2027 .slidev-layout h2 { font-size: 1.5em; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+/* Line ends: a heading of a card is set in lines of like length, and the last
+   line of a caption, a paragraph or a cell does not hold one word alone. */
+.course-2027 .slidev-layout :is(h2, h3, h4) { text-wrap: balance; }
+.course-2027 .slidev-layout :is(p, li, td, .note-text, .quick-check-answer) { text-wrap: pretty; }
 .course-2027 .slidev-layout h3 { font-size: 1.25em; font-weight: 600; line-height: 1.25; }
 .course-2027 .slidev-layout h4 { font-size: 1.1em; font-weight: 600; line-height: 1.3; }
 .course-2027 .slidev-layout h5 { font-size: 1em; font-weight: 600; }
@@ -195,6 +202,17 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 }
 .course-2027 .card pre.slidev-code,
 .course-2027 .card pre.shiki { background: var(--bg) !important; }
+/* The heading of a card that holds code (a terminal, a file) names the
+   window ("zsh · Git Bash", a file name): a label at the size of the card's
+   text, not a heading over it. */
+.course-2027 .slidev-layout .card:has(pre.slidev-code, pre.shiki, .shiki-magic-move-container) > h2 {
+  font-size: 1em;
+  margin-bottom: 0.3em;
+}
+/* A block whose longest line does not fit at the smallest code size
+   (theme/fit.ts) wraps its lines, as a terminal does. */
+.course-2027 .slidev-layout pre.code-wrap,
+.course-2027 .slidev-layout pre.code-wrap code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .course-2027 .slidev-layout .slidev-code-block-title,
 .course-2027 .slidev-layout .slidev-code-group-tabs { letter-spacing: 0; border-color: var(--hair); }
 
@@ -206,9 +224,12 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 .course-2027 .slidev-layout .warn { color: var(--warn); }
 
 /* ---------- 4. tables ---------- */
-.course-2027 .slidev-layout table { width: 100%; border-collapse: collapse; font-size: 1em; }
-.course-2027 .slidev-layout tr { border: none; }
-.course-2027 .slidev-layout th {
+/* Not the table of a demo: a demo sets its own table (demo.css, or the
+   component), its columns laid out for that size. With these rules on it the
+   five checks of Lecture 7 ran into one another (found on 31 Dec 2026). */
+.course-2027 .slidev-layout table:not(:where(.demo-frame *)) { width: 100%; border-collapse: collapse; font-size: 1em; }
+.course-2027 .slidev-layout tr:not(:where(.demo-frame *)) { border: none; }
+.course-2027 .slidev-layout th:not(:where(.demo-frame *)) {
   font-weight: 500;
   font-size: 0.86em;
   color: var(--dim);
@@ -218,17 +239,29 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
   border-bottom: 2px solid var(--hair-strong);
   vertical-align: bottom;
 }
-.course-2027 .slidev-layout td {
+.course-2027 .slidev-layout td:not(:where(.demo-frame *)) {
   padding: 0.44em 0.75em;
   line-height: 1.3;
   border-bottom: 1px solid var(--hair);
   font-variant-numeric: tabular-nums;
 }
-.course-2027 .slidev-layout tr:last-child td { border-bottom-color: transparent; }
-.course-2027 .slidev-layout th:first-child,
-.course-2027 .slidev-layout td:first-child { padding-left: 0.15em; }
-.course-2027 .slidev-layout th:last-child,
-.course-2027 .slidev-layout td:last-child { padding-right: 0.15em; }
+.course-2027 .slidev-layout tr:last-child td:not(:where(.demo-frame *)) { border-bottom-color: transparent; }
+.course-2027 .slidev-layout th:first-child:not(:where(.demo-frame *)),
+.course-2027 .slidev-layout td:first-child:not(:where(.demo-frame *)) { padding-left: 0.15em; }
+.course-2027 .slidev-layout th:last-child:not(:where(.demo-frame *)),
+.course-2027 .slidev-layout td:last-child:not(:where(.demo-frame *)) { padding-right: 0.15em; }
+/* A short cell with a number in it stays on one line (theme/fit.ts, markNumbers). */
+.course-2027 .slidev-layout :is(td, th).fit-num { white-space: nowrap; }
+.course-2027 .slidev-layout:not(.words-wrap) td.fit-word:not(.x) { white-space: nowrap; }
+/* Formula steps: 1.6em of the slide's text (FormulaSteps.vue). On a slide
+   that also holds a table the fit sets them smaller (--fs-scale) when that
+   lets the table and the text be set clearly larger. */
+.course-2027 .slidev-layout .fs { font-size: calc(1.6em * var(--fs-scale, 1)); }
+/* A piece of code in a sentence is one word ("-n 1", "?? README.md"): it is
+   not broken, unless it is long (fit.ts marks those `chip-long`). `nobr` is
+   the class for anything else a deck needs on one line (a range, "a ± b"). */
+.course-2027 .slidev-layout :not(pre) > code:not(.chip-long, .data-card-row *, .demo-frame *) { white-space: nowrap; }
+.course-2027 .slidev-layout .nobr { white-space: nowrap; }
 /* The compact table of a card or a column: closer rows, one step smaller. */
 .course-2027 .slidev-layout .table-compact table { font-size: 0.94em; line-height: 1.3; }
 .course-2027 .slidev-layout .table-compact th { padding: 0.2em 0.6em 0.32em; }
@@ -237,6 +270,13 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 .course-2027 .slidev-layout .table-compact td:first-child { padding-left: 0.1em; }
 .course-2027 .slidev-layout .table-compact th:last-child,
 .course-2027 .slidev-layout .table-compact td:last-child { padding-right: 0.1em; }
+/* In the 2026 look the middle columns of a compact table keep one line and
+   only the first and the last wrap; at this size that leaves a last column
+   of five-line cells beside columns with room. Here every column may wrap,
+   and the browser shares the width out among them. */
+.course-2027 .slidev-layout .table-compact th:not(.fit-num),
+.course-2027 .slidev-layout .table-compact td:not(.fit-num, .fit-word) { white-space: normal; }
+.course-2027 .slidev-layout.words-wrap .table-compact td.fit-word { white-space: normal; }
 /* A row that waits for its click takes its line with it. */
 .course-2027 .slidev-layout tr.slidev-vclick-hidden > td,
 .course-2027 .slidev-layout tr:has(> td:first-child > .slidev-vclick-hidden) > td,
@@ -442,3 +482,38 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 html.course-2027 .deck-nav .dn-link,
 html.course-2027 .deck-nav .dn-block,
 html.course-2027 .deck-nav .dn-tag { letter-spacing: 0; text-transform: none; }
+
+/* PipeStages: the counts under the stages are text of the slide, not ticks of
+   a figure, so they are set in the slide's typeface like the stage names. */
+.course-2027 .pstage-count { font-family: var(--font-sans); }
+
+/* A card beside a figure that takes the slide's height is as tall as its own
+   content: stretched to the figure's height it was an empty box under three
+   rows of a table. */
+.course-2027 .slidev-layout.fill > .fig-fill[class*="grid-"] > .card:not(:has(img.fig, svg, .demo-frame)) { align-self: start; }
+/* A figure in a plain box of such a grid: the box takes the row's height (in
+   grid-side a box is as tall as its content, and the content here is a
+   figure that takes the height of its box: both came out 0). */
+.course-2027 .slidev-layout.fill > .fig-fill[class*="grid-"] > div:not(.card):has(> img.fig) { align-self: stretch; }
+/* A figure that is a column of such a row takes the row's height, as a
+   figure alone on the slide does, so its box is measured at the size it can
+   have (scripts/measure-figures.mjs) and the figure is drawn for it. One
+   drawn for another box starts at the top of the row, level with the card
+   beside it. */
+.course-2027 .slidev-layout.fill > .fig-fill[class*="grid-"] > img.fig { align-self: stretch; }
+.course-2027 .slidev-layout.fill > .fig-fill[class*="grid-"] img.fig { object-position: 50% 0; }
+/* The columns of such a row, set lower by the fit when none of them reaches
+   the row's bottom (fit.ts, sink): a figure is moved inside its box, which
+   keeps its size; the other columns get a margin. */
+.course-2027 .slidev-layout.fill > .fig-fill[class*="grid-"] > img.fig,
+.course-2027 .slidev-layout.fill > .fig-fill[class*="grid-"] > div:not(.card) > img.fig { object-position: 50% var(--sink, 0px); }
+.course-2027 .slidev-layout.fill > .fig-fill[class*="grid-"] > :not(img, div:not(.card):has(> img.fig)) { margin-top: var(--sink, 0px); }
+/* A card beside a formula or a figure in any grid is as tall as its content;
+   cards beside cards keep one height. */
+.course-2027 .slidev-layout [class*="grid-"]:has(> :not(.card)) > .card:not(:has(img.fig, svg, .demo-frame)) { align-self: start; }
+
+/* The glossary and the symbols (scripts/gen-glossary.mjs): a term, a column
+   heading and the way a symbol is read stay on one line; the meaning wraps. */
+.course-2027 .slidev-layout .table-compact.glossary-table th:not(.x),
+.course-2027 .slidev-layout .table-compact.glossary-table td:first-child:not(.x),
+.course-2027 .slidev-layout .table-compact.glossary-table tr:has(> td:first-child .katex) > td:nth-child(2):not(.x) { white-space: nowrap; }

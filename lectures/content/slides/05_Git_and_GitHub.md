@@ -431,12 +431,12 @@ $ git status --short
 
 ---
 hideInToc: true
-class: live
+class: live fill
 ---
 
 # Choose What Goes into the Next Commit: **add**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p05_add.svg">
 
@@ -466,12 +466,12 @@ A  README.md
 
 ---
 hideInToc: true
-class: live
+class: live fill
 ---
 
 # Store the Staged Files as a Commit: **commit**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p05_commit.svg">
 
@@ -711,12 +711,13 @@ An edit and a commit are taken back in different ways.
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # Undo an Edit: **restore**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p05_restore.svg">
 
@@ -913,12 +914,13 @@ Several people change one history.
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # Two Ways to Work **Together**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <div class="card card-primary pad-compact">
 
@@ -1614,12 +1616,13 @@ hideInToc: true
 <div class="note-text mt-sm">The first of 8 patterns is 0, so the largest is 7; of 32 bits one is the sign. Counted from 1 January 1970, 00:00 UTC, the last second is 19 January 2038, 03:14:07. One second later: −2 147 483 648 s, 13 December 1901, 20:45:52 UTC.</div>
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # Find the Commit That Broke a Result by **Halving**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p05_halving_16.svg">
 

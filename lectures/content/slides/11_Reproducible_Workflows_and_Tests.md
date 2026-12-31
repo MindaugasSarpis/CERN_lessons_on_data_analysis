@@ -429,7 +429,7 @@ class: fill
 
 # The Trend: the Slope of a Line Through 1970–**2025**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p12_two_teams_trend.svg">
 
@@ -1427,7 +1427,7 @@ class: fill
 
 # The Difference of the Trends from a Fresh **Clone**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p12_chain_parallel.svg">
 

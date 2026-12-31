@@ -648,20 +648,17 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # The Sum, Kept in One Byte: the **Remainder**
 
-<div class="grid-2 gap-md mt-md">
-
-<img class="fig" src="/figures/viz_p03_remainder_387.svg">
+<img class="fig fig-fill mt-md" src="/figures/viz_p03_remainder_387.svg">
 
 <FormulaSteps steps="
   387 = 1 \times 256 + 131
   \text{sum of the bytes mod } 256 = 131
 " />
-
-</div>
 
 <div class="note-text mt-md">8 bits: 2⁸ = 256 values, 0 to 255. <code>mod 256</code>: what is left after every whole 256 is taken out, the remainder.</div>
 

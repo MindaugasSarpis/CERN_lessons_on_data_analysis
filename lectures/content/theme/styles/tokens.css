@@ -29,6 +29,10 @@
   --c4: #8a8cfe;
   --c5: #62b4e4;
   --c6: #c79412;
+  /* The one item a slide reads out (a marked bin, pull, group, outlier, row
+     or word): mint. Not --accent, which is the value of --c1 and would not
+     show on the first series. */
+  --mark: var(--c3);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

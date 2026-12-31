@@ -179,6 +179,7 @@ From one value to the rise per decade.
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
@@ -728,12 +729,13 @@ $ python rows.py
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # 825 Months in Rows of **Twelve**: `//` and `%`
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <div>
 <img v-if="$clicks < 2" class="fig fig-fill" src="/figures/viz_p04_months_grid.svg">
@@ -1080,7 +1082,7 @@ hideInToc: true
 
 # Use the **Module**: `import co2`
 
-<div class="grid-side gap-md mt-md">
+<div class="grid-main gap-md mt-md">
 
 ```py
 import co2
@@ -1115,7 +1117,7 @@ hideInToc: true
 
 # A Second Script on the Same **Module**: `sdev_mean.py`
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-main gap-md mt-sm">
 
 ````md magic-move {lines: true}
 ```py

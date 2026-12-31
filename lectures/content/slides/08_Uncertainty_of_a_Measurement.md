@@ -486,12 +486,13 @@ One curve, set by a centre and a width.
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # The Distance from the Centre in Widths: **z**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p09_gauss_1.svg">
 
