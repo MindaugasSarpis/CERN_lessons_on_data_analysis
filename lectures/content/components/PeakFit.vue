@@ -55,7 +55,7 @@
 
   Colours as in the week's figures: counts in the text colour, the model in
   the fourth series colour, the background (a line or a parabola) in the
-  second (dashed), the bin with the largest pull in the third.
+  second (dashed), the bin with the largest pull in the third (the mark colour).
 
   Numbers checked (data2027/p11_peak.json; p11.json fit.*, gaussonly.*, var.*)
     best fit: N_sig 20 993 ± 276, μ 1864.472 ± 0.096, σ 7.645 ± 0.099, b 1414, a −1.51;

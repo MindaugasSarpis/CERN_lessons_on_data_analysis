@@ -18,7 +18,8 @@ Colours, the same in every figure of the week (and to be used by the week's
 demos): the counts in the text colour; the signal (the peak, the signal
 window) in C1; the background (the line under the peak, a count of
 background alone and its Gaussian) in C2; the model, background + peak, in
-C4; the one bin, miss or group a slide reads out in C3; the world average in
+C4; the one bin, miss or group a slide reads out in C3, mint (S1, 31 Dec
+2026: the mark colour, --mark = --c3, style.MARK = C3); the world average in
 C6; sidebands, bands of ± and reference lines in the dim grey.
 
 The slide of each figure: opening 4, candidate 6, range 7, sqrtn 8, regions
@@ -460,7 +461,7 @@ def _empty_window():
     curve = len(rows) * width * np.exp(-0.5 * t ** 2) / math.sqrt(2 * math.pi)
     for ax, z, tag, name in ((axes[0], rows[:, 0], "exact", "divided by $\\sqrt{N_{\\mathrm{bkg}}}$"),
                              (axes[1], rows[:, 1], "z",
-                              "divided by $\\sqrt{N_{\\mathrm{bkg}} + (\\mathrm{its\\ }±)^2}$")):
+                              "divided by $\\sqrt{N_{\\mathrm{bkg}} + \\sigma_{\\mathrm{bkg}}^2}$")):
         scatter = _same(float(z.std(ddof=1)), f"empty.{tag}_scatter")
         above = _same(int((z > 3).sum()), f"empty.{tag}_above3")
         # a z of exactly 3 belongs to the bin that ends at 3

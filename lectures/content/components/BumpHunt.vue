@@ -19,7 +19,7 @@
   same line.
 
   For each bin z = (count − expected) ÷ √expected; a draw's largest z is
-  marked in the third series colour, the line in the second (the week's
+  marked in the third series colour (the mark colour), the line in the second (the week's
   background). The expected shares are 1 − (1 − p)^45 with p the Gaussian's
   tail area beyond 2 and beyond 3 (demo/stats.js).
 
