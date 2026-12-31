@@ -43,3 +43,15 @@ r27-s1b (layout, code size, part-bar labels, accent colours) · r27-t1 (typesett
 ## Gates on d91ac970 (real font)
 
 Full `pnpm qa:shots` `--alone` 0, the font check included; check-demos all decks 0 (1490 states, 172 slides, the same count as before); timing:check 0; mkdocs --strict 0; curriculum:check 0. New after sheets in `r27-merged`; full preview rebuilt; review 2 in `survey-2026-12-31/visual-review-2-real-font.md`.
+
+## Follow-ups merged after review 2
+
+| Commit | Branch @ head | Checked |
+|--|--|--|
+| (L09b merge) | r27-l09b @ece06dcc (slide 54 LogAxes wording) | qa + demos 09, kit-gallery |
+| 9370d7d0 | r27-l05b @ada5cdba | qa + demos 05 |
+| 79b71b64 | r27-l10b @fe8d39ca (contains 7ae787be) | qa + demos 10 |
+| 411bb1b3 | r27-l12b @f43ca805 | qa 12, demos 12 + 06 |
+| (next) | style-guide.md §4: `--mark`, accent, series c2–c6 (S1's sentence) | docs only |
+
+Still to come on Home's word: r27-s1b (rest, with the `--mark` aliases), r27-t1.
