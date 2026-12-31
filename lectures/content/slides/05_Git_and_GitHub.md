@@ -1316,10 +1316,10 @@ class: demo
 
 <div class="note-text"><code>master</code> of ROOT above, the branch of the fork below; a line joins each commit to its parent.</div>
 
-<CommitGraph stage="together" scene="fork" src="p5_root_pr_graph" class="fig-fill mt-sm" />
+<CommitGraph stage="together" scene="fork" :start="1" src="p5_root_pr_graph" class="fig-fill mt-sm" />
 
 <!--
-**Do:** four presses: "commit" (three dots, 11 December), "pull request" (the arrow "#24588", opened 11 December, 21:22 UTC), "commit" (four more, 14 December), "squash merge": one dot `cc20cb7` on `master` after `25e9e46`, "1 parent", "7 commits → 1 commit", merged 15 December, 10:12 UTC; "54 other commits entered master meanwhile: 53 on the dashed stretch, then `25e9e46`".
+**Do:** it opens with the branch's three commits of 11 December. Three presses: "pull request" (the arrow "#24588", opened 11 December, 21:22 UTC), "commit" (four more, 14 December; count the lines into each new dot), "squash merge": one dot `cc20cb7` on `master` after `25e9e46`, "1 parent", "7 commits → 1 commit", merged 15 December, 10:12 UTC; "54 other commits entered master meanwhile: 53 on the dashed stretch, then `25e9e46`".
 **Say:** the merge `027d3e9` of Smiltė and Tomas has two parents, hers and his; the squash merge has one.
 **If asked:** the last dot of the branch has two lines into it: "spline long line" was corrected to "split long line" after it had been pushed, and the two copies were joined by a merge; all three commits hold the same files.
 (~3 min)
@@ -1709,10 +1709,10 @@ class: demo
 
 # The History as a Line of **Commits**
 
-<CommitGraph stage="alone" src="p5_practice_repo" class="fig-fill mt-sm" />
+<CommitGraph stage="alone" :start="2" src="p5_practice_repo" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "commit" three times (`f89c96f`, `2e63716`, `ad42fb5`), then "revert": `007e2ba`, drawn as a new dot with an arrow back to the commit it undoes. The name `main` moves to the new dot each time. Under the dots the text of `git log --oneline` grows by one line each press, five at the end.
+**Do:** it opens on `aad8806`, `f89c96f`, `2e63716`, as the branch slide ended. "commit" once (`ad42fb5`, the table removed), then "revert": `007e2ba`, drawn as a new dot with an arrow back to the commit it undoes. The name `main` moves to the new dot each time. Under the dots `git log --oneline` grows by one line each press, five at the end.
 -->
 
 ---
