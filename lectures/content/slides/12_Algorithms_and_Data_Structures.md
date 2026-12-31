@@ -707,11 +707,11 @@ class: demo
 
 <div class="note-text">133 041 rows, one pass: a count for each country code.</div>
 
-<TallyByKey src="p6_tally" mode="key" pin="LH" :start="1" class="fig-fill mt-sm" />
+<TallyByKey src="p6_tally" mode="key" pin="LH" :start="6" class="fig-fill mt-sm" />
 
 <!--
 **Ask:** before "all rows": which code is the largest, and how many keys?
-**Do:** the first row is read at the opening: line 28 399, THREE HILLS TOWN, CA 1. "next row" five times: US, BR, AS, US, US: 6 rows read, 4 keys, US 3, LH 0. "all rows": 133 041 rows, 218 keys; US 78 570 (59%), AS 17 088 (Australia), CA 9906, BR 5989, MX 5249, IN 3807; 207 keys more; LH 22.
+**Do:** six rows are read at the opening: CA, US, BR, AS, US, US; 4 keys, US 3, LH 0. "next row" twice: GUASIMON walks to NU (a fifth key), then US 4. "all rows": 133 041 rows, 218 keys; US 78 570 (59%), AS 17 088 (Australia), CA 9906, BR 5989, MX 5249, IN 3807; 207 keys more; LH 22.
 **Say:** one scan per code would cost 218 × 133 041 = 29 million steps; the tally takes one pass.
 **If asked:** the codes are FIPS: AS is Australia, LT is Lesotho. 40 codes have one station each.
 (~3 min)
