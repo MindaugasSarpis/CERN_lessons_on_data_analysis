@@ -1596,7 +1596,7 @@ L 352.56341 244.45952
    </g>
    <g id="text_18">
     <!-- above 3: -->
-    <g style="fill: #7dd3fc" transform="translate(274.182893 177.106195) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(274.182893 177.106195) scale(0.12 -0.12)">
      <defs>
       <path id="STIXGeneral-Regular-59" d="M 3053 2880 
 L 3053 2784 
@@ -1656,7 +1656,7 @@ z
      <use xlink:href="#STIXGeneral-Regular-1d" transform="translate(309.203125 0)"/>
     </g>
     <!-- 10 of 305 -->
-    <g style="fill: #7dd3fc" transform="translate(274.182893 192.736195) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(274.182893 192.736195) scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Regular-14"/>
      <use xlink:href="#STIXGeneral-Regular-13" transform="translate(50 0)"/>
      <use xlink:href="#STIXGeneral-Regular-3" transform="translate(100 0)"/>
@@ -1835,7 +1835,7 @@ L 336.096915 235.663213
 L 336.096915 244.45952 
 L 352.56341 244.45952 
 L 352.56341 244.45952 
-" clip-path="url(#p02021ed15e)" style="fill: #7dd3fc; opacity: 0.75"/>
+" clip-path="url(#p02021ed15e)" style="fill: #8ff2b0; opacity: 0.75"/>
    </g>
    <g id="line2d_62">
     <path d="M 39.7 244.414639 
@@ -2512,7 +2512,7 @@ L 678.71952 244.45952
    </g>
    <g id="text_32">
     <!-- above 3: -->
-    <g style="fill: #7dd3fc" transform="translate(600.339003 177.106195) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(600.339003 177.106195) scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Regular-44"/>
      <use xlink:href="#STIXGeneral-Regular-45" transform="translate(44.40625 0)"/>
      <use xlink:href="#STIXGeneral-Regular-52" transform="translate(94.40625 0)"/>
@@ -2523,7 +2523,7 @@ L 678.71952 244.45952
      <use xlink:href="#STIXGeneral-Regular-1d" transform="translate(309.203125 0)"/>
     </g>
     <!-- 4 of 305 -->
-    <g style="fill: #7dd3fc" transform="translate(600.339003 192.736195) scale(0.12 -0.12)">
+    <g style="fill: #8ff2b0" transform="translate(600.339003 192.736195) scale(0.12 -0.12)">
      <use xlink:href="#STIXGeneral-Regular-17"/>
      <use xlink:href="#STIXGeneral-Regular-3" transform="translate(50 0)"/>
      <use xlink:href="#STIXGeneral-Regular-52" transform="translate(75 0)"/>
@@ -2685,7 +2685,7 @@ L 662.253025 244.45952
 L 662.253025 244.45952 
 L 678.71952 244.45952 
 L 678.71952 244.45952 
-" clip-path="url(#p097854da56)" style="fill: #7dd3fc; opacity: 0.75"/>
+" clip-path="url(#p097854da56)" style="fill: #8ff2b0; opacity: 0.75"/>
    </g>
    <g id="line2d_124">
     <path d="M 365.85611 244.414639 

@@ -55,7 +55,7 @@
 
   Colours as in the week's figures: counts in the text colour, the model in
   the fourth series colour, the background (a line or a parabola) in the
-  second (dashed), the bin with the largest pull in the accent (the thing discussed; mint read as "passed").
+  second (dashed), the bin with the largest pull in the third (the mark colour).
 
   Numbers checked (data2027/p11_peak.json; p11.json fit.*, gaussonly.*, var.*)
     best fit: N_sig 20 993 ± 276, μ 1864.472 ± 0.096, σ 7.645 ± 0.099, b 1414, a −1.51;
@@ -405,9 +405,9 @@ const label = computed(() => {
 .pkf-line { fill: none; stroke: var(--demo-c2); stroke-width: 1.8; stroke-dasharray: 6 4; }
 .pkf-stem line { stroke: var(--fg); stroke-width: 1.2; }
 .pkf-stem circle { fill: var(--fg); stroke: var(--bg); stroke-width: 1; }
-.pkf-top line { stroke: var(--accent); stroke-width: 1.6; }
-.pkf-top circle { fill: var(--accent); stroke: var(--bg); stroke-width: 1; }
-.pkf-top-text { fill: var(--accent); font-size: var(--fig-tick-label); }
+.pkf-top line { stroke: var(--demo-c3); stroke-width: 1.6; }
+.pkf-top circle { fill: var(--demo-c3); stroke: var(--bg); stroke-width: 1; }
+.pkf-top-text { fill: var(--demo-c3); font-size: var(--fig-tick-label); }
 /* a symbol in a button's label (the c of MeV/c²) does not make its button taller than the others */
 .pkf :deep(.demo-btn .dm-i) { line-height: 0; }
 /* seven rows under a two-line title: the rows a little closer (the theme gives a cell 1.4) */
