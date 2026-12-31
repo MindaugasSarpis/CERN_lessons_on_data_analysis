@@ -500,6 +500,20 @@
    "week": 10
   },
   {
+   "id": "pair-kinematics",
+   "symbol": "E_K, E_π, p_K, p_π",
+   "tex": "E_K,\\ E_\\pi,\\ p_K,\\ p_\\pi",
+   "tokens": [
+    "E_",
+    "K"
+   ],
+   "read": "E of the kaon, p of the pion",
+   "meaning": "the energy E and momentum p of the kaon (K) and the pion (π) of a pair, in MeV with c = 1",
+   "first": "Lecture 10, For the Curious",
+   "week": 10,
+   "rule": "only in For the Curious: there p is a momentum, not a probability, and π the pion, not 3.14"
+  },
+  {
    "id": "yields",
    "symbol": "N_sig, N_bkg",
    "tex": "N_\\text{sig},\\ N_\\text{bkg}",

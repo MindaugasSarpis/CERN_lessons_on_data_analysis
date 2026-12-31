@@ -42,6 +42,7 @@ Every symbol the lectures write, how it is read aloud and what it means, in the 
 | $\Delta$ | change in | the change of what follows it; Δχ² = 1 marks the ± of a fitted parameter | Lecture 9 | – |
 | $\le$ | at most | the left side is smaller than or equal to the right | Lecture 10 ("<" in Lecture 4, as code) | – |
 | $m$ | m | invariant mass: the mass of the pair, computed from the two momenta | Lecture 10 | – |
+| $E_K,\ E_\pi,\ p_K,\ p_\pi$ | E of the kaon, p of the pion | the energy E and momentum p of the kaon (K) and the pion (π) of a pair, in MeV with c = 1 | Lecture 10, For the Curious | only in For the Curious: there p is a momentum, not a probability, and π the pion, not 3.14 |
 | $N_\text{sig},\ N_\text{bkg}$ | N sig, N background | yields of signal and background: the numbers of signal and of background candidates | Lecture 10 | not S and B |
 | $\log_2 N$ | log two of N | how many halvings bring N down to 1 | Lecture 12 | the base is always written |
 | $O(N)$ | order N | how a cost grows with N, constant factors dropped | Lecture 12, For the Curious | For the Curious only |
