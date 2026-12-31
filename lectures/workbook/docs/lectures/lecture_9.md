@@ -38,16 +38,16 @@ logarithmic axes), Machine Learning (the downhill step).
    moves; the partial derivatives; the first step on the map of S; the
    descent on the surface and as the fitted line (one demo); the
    least-squares line; Minuit, written at CERN; the machine check.
-4. **The uncertainty of the slope** (slides 35–50): mean, spread, standard
+4. **The uncertainty of the slope** (slides 35–51): mean, spread, standard
    error; error bars; the pull; χ²; χ² around the mean; one standard error
-   raises χ² by 1 (demo); the scatter about the line; the ± of the slope
-   from the rise of χ²; χ² around the best slope (demo); the slope's ±;
+   raises χ² by 1 (demo); the scatter about the line; S as the slope
+   moves; the ± of the slope from the rise of χ²; χ² around the best slope (demo); the slope's ±;
    every start year (demo); the fall of χ² when a term is added; what the
    ± does not cover; overfitting (demo).
-5. **A known answer** (slides 51–55): eight planets on linear and
+5. **A known answer** (slides 52–56): eight planets on linear and
    logarithmic axes (demo); a power law.
-6. **The answer** (slide 56), **Recap** (57), **For the Curious** (58–70),
-   **Check Yourself** (71–77), Glossary and Symbols.
+6. **The answer** (slide 57), **Recap** (58), **For the Curious** (59–72),
+   **Check Yourself** (73–79), Glossary and Symbols.
 
 Four **Quick Check** slides (17, 21, 31, 42) state a task; the answer
 appears on a click.
@@ -69,9 +69,9 @@ number from the record pushed through, and a check.
 | the partial derivatives ∂S/∂a, ∂S/∂b | 25–27 | −20.30 and −0.65 |
 | σ<sub>i</sub>, the pull z<sub>i</sub> | 37, 38 | z = 1.71 for 2024 |
 | χ² and Δχ² = 1 | 39–41 | 9.00, 10.00, 13.00 |
-| σ<sub>a</sub>, the slope's ± | 44–46 | 0.724 ÷ √82.5 = 0.0797 °C per year, 0.80 per decade |
-| the fall of χ² when a term is added | 48 | 1.32² = 1.74 |
-| a power law on logarithmic axes | 54, 55 | × 10 in distance → × 31.6 in period |
+| σ<sub>a</sub>, the slope's ± | 44–47 | 0.724 ÷ √82.5 = 0.0797 °C per year, 0.80 per decade |
+| the fall of χ² when a term is added | 49 | 1.32² = 1.74 |
+| a power law on logarithmic axes | 55, 56 | × 10 in distance → × 31.6 in period |
 
 ## Lecture notes
 
@@ -167,7 +167,7 @@ is used today as Minuit2 in ROOT and as iminuit from Python. SciPy's
 
 By kind ([Course map of the checks](../checks.md)): verification, the
 machine's years fitted again by hand (+0.054) and the fit tried on a known
-answer (1.49902 ± 0.00060 for 1.5, slides 51–55); validation, the start
+answer (1.49902 ± 0.00060 for 1.5, slides 52–56); validation, the start
 year, what the ± is, and whether a straight line suits 134 years.
 
 The question as a student types it: "Is Vilnius getting warmer? Fit the
@@ -202,7 +202,7 @@ in °C per decade with its standard error, the number of years, the first
 and last year and the scatter about the line. Show the code. Repeat from
 1961 and from 2015." Both prompts are run live in the seminar.
 
-### The uncertainty of the slope (slides 35–50)
+### The uncertainty of the slope (slides 35–51)
 
 σ<sub>i</sub> is the scatter of one year about the model, √(S ÷ (N − number
 of fitted parameters)): 0.753 °C about the mean, 0.724 °C about the line.
@@ -228,7 +228,7 @@ best line's miss minus (a − 0.1052)(x<sub>i</sub> − 4.5). Squared and
 added over the ten years: the squares of the best line's misses give 4.189,
 the squares of the second part give (a − 0.1052)² Σ (x<sub>i</sub> − 4.5)² =
 82.5 (a − 0.1052)², and the doubled products add to 0, because both partial
-derivatives are 0 at the best line (slide 63). So S(a) = 4.189 +
+derivatives are 0 at the best line (slide 65). So S(a) = 4.189 +
 82.5 (a − 0.1052)². At a = 0 this is 4.189 + 82.5 × 0.10524² = 5.103, the
 flat line's S. Dividing by
 0.724² gives χ²(a) = 8.00 + ((a − 0.1052) ÷ 0.0797)² with σ<sub>a</sub> =
@@ -238,7 +238,7 @@ errors away: 8.00 + 1.32² = 9.74. With b held at its best value χ² rises
 faster (11.45 one standard error away), because the line then pivots about
 2015 instead of the middle year.
 
-What ± 0.80 promises (slide 46). When σ<sub>i</sub> is known, 68% of
+What ± 0.80 promises (slide 47). When σ<sub>i</sub> is known, 68% of
 repetitions lie within one standard error and 95% within 1.96. Here
 σ<sub>i</sub> is itself an estimate from ten points, and with 8 degrees of
 freedom the shares come from Student's t: 65% within one standard error,
@@ -250,14 +250,14 @@ within 2.31 in 950. Zero is inside the range: **ten years do not establish
 the trend.**
 
 Does a straight line describe the years? The ± does not say (slides
-47, 48). From 1881 the slope has the smallest ± of all, +0.054 ± 0.020, and
+48, 49). From 1881 the slope has the smallest ± of all, +0.054 ± 0.020, and
 z = 2.6, but its misses run: 22 of the 32 years to 1920 lie above, 24 of
 the 30 years 1961–1990 below (mean −0.68 °C), all of the last ten above
 (mean +1.17 °C), the last twelve in a row. A run of twelve or more somewhere
 in 134 fair coin tosses comes in 3% of cases. (Ten years named beforehand
 fall all on one side in 2 × 0.5¹⁰ = 0.2%; these were picked after looking.)
 
-The same question in χ² (slide 48): add a term and see how far χ² falls.
+The same question in χ² (slide 49): add a term and see how far χ² falls.
 The fall is the square of the added number ÷ its ±, so a term that is not
 needed takes off 1 on average, and more than 3.84 = 1.96² in 1 case of 20.
 With σ<sub>i</sub> taken from the same few points the limit is a little
@@ -279,7 +279,7 @@ is enough. From 1961 the bend stays as well: the curve's slope runs from
 average over the 64 years. From 1881 the bend takes off three times as much
 as the slope: a straight line does not describe the years.
 
-Two of the effects of slide 49 move the bends' falls: the 1994 change of
+Two of the effects of slide 50 move the bends' falls: the 1994 change of
 source (its 0.25 °C taken out), and neighbouring years alike. The second is
 estimated in two ways: the fall divided by (1 + r) ÷ (1 − r), and a fit in
 which a year and the one k years later are correlated by r<sup>k</sup>.
@@ -293,10 +293,10 @@ which a year and the one k years later are correlated by r<sup>k</sup>.
 From 1991, with both, the bend stays below the limit, and the slope's fall,
 23.9, is still 12.6 to 13.8. From 1961 the bend lies on either side of the
 limit: the record does not settle it. That is why the answer is the slope from
-1991, and why the slope from 1961 stands on slide 56 as an average with a
+1991, and why the slope from 1961 stands on slide 57 as an average with a
 bend beside it.
 
-What the ± leaves out (slide 49): the start year, the change of source in
+What the ± leaves out (slide 50): the start year, the change of source in
 1994 and the missing days are not scatter; they shift every later year or
 the whole fit. The 1994 test: `TAVG` minus (`TMAX` + `TMIN`) ÷ 2 averages
 −0.21 °C in 1984–1993 and +0.03 °C in 1994–1997, a step of 0.25 °C on the
@@ -315,7 +315,7 @@ misses check it: for blocks of 4 years they scatter by 0.56 °C, where
 independent years would give 0.42, for blocks of 8 by 0.29 against 0.30.
 The factor 1.3 is therefore the larger estimate; the trend stays.
 
-Overfitting (slide 50): a polynomial is a sum of powers of x, its degree
+Overfitting (slide 51): a polynomial is a sum of powers of x, its degree
 the highest one. Degree 9 has ten parameters and passes through all ten
 points: χ² = 0. It misses 2014, a measured year outside the fit (7.70 °C),
 by 124 °C. Leaving out each of the ten years in turn, fitting the other
@@ -344,7 +344,7 @@ cases. On more years the line wins: 0.67 against 0.85 °C from 1991, 0.86
 against 1.12 °C from 1961. A bend gives 0.65 and 0.84 °C, 0.02 °C better than
 the line in both: for predicting one year it hardly matters.
 
-### A known answer (slides 51–55)
+### A known answer (slides 52–56)
 
 Distance is the semimajor axis, the mean distance from the Sun; the period
 is the sidereal one, a full turn against the stars, from NASA's per-planet
@@ -367,14 +367,14 @@ outer planets and gives 1.49781 ± 0.00074, three standard errors from 1.5
     height; tape on the floor under the lowest point.
 
     **Skip list, in this order:** the η = 0.01 run of slide 20 and the
-    linear "best line" press of slide 54 (about 1 min); the η = 0.004 run
+    linear "best line" press of slide 55 (about 1 min); the η = 0.004 run
     and the start on the valley floor on slide 29 (1 min); slide 31, the
     Quick Check on the largest step size (1 min). The CERN slide and the
     machine check stay.
 
-    **A Business School block** takes slides 1–34, then 35–37, 43, 46, 47,
-    49 and 50; it leaves out 38–42, 44, 45, 48 and the planets (51–55). On
-    slide 47 say "miss in error bars" for "pull".
+    **A Business School block** takes slides 1–34, then 35–37, 43, 47, 48,
+    50 and 51; it leaves out 38–42, 44–46, 49 and the planets (52–56). On
+    slide 48 say "miss in error bars" for "pull".
 
     **Before the lecture:** run the student's prompt on the room's own
     chat tools (the recorded runs used no chat
