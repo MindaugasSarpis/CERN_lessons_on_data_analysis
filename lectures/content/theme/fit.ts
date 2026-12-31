@@ -26,6 +26,12 @@
  * slide gives up to a fifth of its factor (GIVE), never going under 1, to
  * keep whole the pieces that are whole at factor 1.
  *
+ * Three kinds are held near one size in a deck (review 3, 31 Dec 2026: the
+ * same kind at 15 px on one slide and 27 px on the next): the glossary and
+ * symbols pages stop at MAX_GLOSSARY, a slide with a terminal or a file at
+ * MAX_CODE, a quiz at MAX_QUIZ with a long question set smaller before its
+ * answers are.
+ *
  * A slide whose figure or demo takes the height left (`class: fill`,
  * `class: demo`) is not enlarged, since larger text would take the height
  * from the figure; its text is only reduced when it does not fit. The text
@@ -39,12 +45,14 @@
  * content changes its size. Without it every slide is drawn at factor 1.
  */
 
-const MIN = 0.85
+const MIN = 0.9 // captions and compact tables stay at 14 px or more
 const MAX = 1.6
 const MAX_CELL = 1.4
 const MAX_QUESTION = 1.8
 const FS_SMALL = '0.8125' // formula steps at 1.3em, not 1.6em
 const MAX_CHECK = 1.5 // a machine-check slide: one size from deck to deck, whatever its rows hold
+const MAX_GLOSSARY = 1 // the glossary and symbols pages of a deck: one size, whatever the number of rows
+const MAX_CODE = 1.25 // a slide with a terminal or a file: code from 13 to 18 px, not to 23
 const CHIP_LINE = 32 // characters: inline code up to this length is one line (a piece: CHIP)
 const STEP = 0.05
 const LEAD_SHARE = 0.42
@@ -62,9 +70,11 @@ let started = false
 const BOXES = '.card, [class*="grid-"] > *, .quick-check-card'
 const CODE_LEAST = 0.9 // of the code's size at factor 1: 13 px, the size of the Python editor.
 const CODE_GIVE = 0.75 // of the code's size on its slide: the most a long line takes from it
+const CODE_UNDER = 0.95 // of the least size (12.4 px), for a line that would else wrap near its end
 const SKIP = '.video-player, video, iframe'
-const MAX_QUIZ = 1.4
+const MAX_QUIZ = 1.25 // the size most quiz slides reach, so the answers of a deck are set alike
 const QUIZ_PAD = 16 // px: the most a row of answers gains above and below
+const QUIZ_Q = ['0.86', '0.74'] // of the question's size (1.4em of the answers' text): 1.2em, then 1.04em
 const FIXED = '.demo-frame, section.x3d, .slidev-monaco-container, .mermaid'
 
 function modeOf(layout: HTMLElement): Mode | null {
@@ -103,25 +113,40 @@ function sideCells(layout: HTMLElement): HTMLElement[] {
  * its lines as a terminal does (class `code-wrap`): read from the back row,
  * a line in two parts serves better than one at 9 px or one cut off.
  */
+const CODE = 'pre.slidev-code, pre.shiki'
+const inDemo = (el: Element) => !!el.closest('.demo-frame, .slidev-monaco-container')
+
+/** The largest factor of a slide, by what it holds: the kinds that are set at one size in a deck. */
+function capOf(layout: HTMLElement) {
+  if (layout.classList.contains('quick-check')) return MAX_QUESTION
+  if (layout.classList.contains('machine-check')) return MAX_CHECK
+  if (layout.querySelector('.glossary-table')) return MAX_GLOSSARY
+  if ([...layout.querySelectorAll(CODE)].some((b) => !inDemo(b))) return MAX_CODE
+  return MAX
+}
+
 /**
  * A block that turns into its next step on a click (magic-move). Only the
  * step shown is in the page, so the slide is fitted again at each step: once,
  * when the move has ended (`settle`), not on the sizes its parts have on the
- * way. A later step that wraps does not take the size from the slide's text,
- * so a press changes the size of the code at most.
+ * way. The first step is fitted as any code is. Once a step has been taken
+ * (`stepped`) the text keeps its factor, and the code keeps the smallest size
+ * a step has needed (`least`), so a press changes the size of the code at
+ * most, and at most once.
  */
-function steps(layout: HTMLElement) {
-  return !!layout.querySelector('.shiki-magic-move-container')
-}
+const stepped = new WeakSet<HTMLElement>()
+const least = new WeakMap<HTMLElement, { fit: string, cur: number }>()
 
 function fitCode(layout: HTMLElement) {
-  const blocks = [...layout.querySelectorAll<HTMLElement>('pre.slidev-code, pre.shiki')].filter((b) => b.clientWidth > 0)
+  const blocks = [...layout.querySelectorAll<HTMLElement>(CODE)].filter((b) => b.clientWidth > 0)
   if (!blocks.length) return
   let cur = 1
   // the least size is 13 px on every slide: where the text is set under 1 the code gives less;
   // where it is set larger, a long line gives up to a quarter of its size while the text grows
-  const CODE_MIN = Math.min(1, Math.max(CODE_GIVE, CODE_LEAST / (Number(layout.style.getPropertyValue('--fit')) || 1)))
-  for (const b of blocks) b.classList.remove('code-wrap')
+  // (a block in a text column beside a figure is set by the factor of its column)
+  const factor = (b: HTMLElement) => Number((b.closest<HTMLElement>('[data-fit]') ?? layout).style.getPropertyValue('--fit')) || 1
+  const CODE_MIN = Math.min(1, Math.max(CODE_GIVE, CODE_LEAST / Math.max(...blocks.map(factor))))
+  for (const b of blocks) b.classList.remove('code-wrap', 'code-tight')
   layout.style.setProperty('--code-fit', '1')
   // the block's padding is in em of its own text, so one division is not exact: repeat
   for (let i = 0; i < 5 && cur > CODE_MIN; i++) {
@@ -143,6 +168,35 @@ function fitCode(layout: HTMLElement) {
   while (cur > CODE_MIN && hangs()) {
     cur = Math.max(CODE_MIN, cur - 0.04)
     layout.style.setProperty('--code-fit', cur.toFixed(2))
+  }
+  // a line that still ends a few characters past its block: the block gives its side padding, and
+  // the code up to CODE_UNDER of its least size, before the line is wrapped with two words below it
+  const over = () => blocks.filter((b) => b.scrollWidth > b.clientWidth + 1)
+  if (cur <= CODE_MIN + 1e-6 && over().length) {
+    for (const b of over()) b.classList.add('code-tight')
+    let ratio = 1
+    for (const b of over()) {
+      const cs = getComputedStyle(b)
+      const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+      ratio = Math.min(ratio, (b.clientWidth - pad) / (b.scrollWidth - parseFloat(cs.paddingLeft)))
+    }
+    if (ratio < 1 && ratio >= CODE_UNDER) {
+      const under = Math.floor(cur * ratio * 100) / 100
+      layout.style.setProperty('--code-fit', under.toFixed(2))
+      if (over().length) layout.style.setProperty('--code-fit', cur.toFixed(2))
+      else cur = under
+    }
+  }
+  // a slide of steps keeps the smallest size a step has needed, so the code does not grow and
+  // shrink from one step to the next
+  if (stepped.has(layout)) {
+    const fit = layout.style.getPropertyValue('--fit')
+    const held = least.get(layout)
+    if (held && held.fit === fit && held.cur < cur) {
+      cur = held.cur
+      layout.style.setProperty('--code-fit', cur.toFixed(2))
+    }
+    else least.set(layout, { fit, cur })
   }
   for (const b of blocks) if (b.scrollWidth > b.clientWidth + 1) b.classList.add('code-wrap')
 }
@@ -187,12 +241,19 @@ function formulasOf(root: HTMLElement) {
 }
 
 function tooWide(root: HTMLElement) {
+  // measured with the two-word cells free to break: a box is left out of the test only when
+  // nothing the fit can do makes it fit (else a card with one sum in it, too wide at MIN on one
+  // line, was left out and the slide grew with the card cut at its edge)
+  const layout = root.closest<HTMLElement>('.slidev-layout')
+  const free = !!layout && !layout.classList.contains('words-wrap')
+  if (free) layout!.classList.add('words-wrap')
   const wide: Element[] = [...boxesOf(root), ...formulasOf(root)].filter((b) => b.scrollWidth > b.clientWidth + 1)
   // and what hangs out of its grid at the right
   for (const g of root.querySelectorAll<HTMLElement>('[class*="grid-"]')) {
     const edge = g.getBoundingClientRect().right
     for (const c of g.children) if (c.getBoundingClientRect().right > edge + 2) wide.push(c)
   }
+  if (free) layout!.classList.remove('words-wrap')
   // a box inside a too-wide box is too wide because of it
   return new Set<Element>(wide.flatMap((b) => { const up: Element[] = []; for (let e: Element | null = b; e && e !== root.parentElement; e = e.parentElement) up.push(e); return up }))
 }
@@ -209,6 +270,7 @@ const PIECE = 16 // characters: a table cell up to this length is one piece
 const SUM = 24 // characters: a cell of digits and signs only, up to this length, is one piece
 const SUM_ONLY = /^(?=.*\d)[\d\s.,×÷+−–\-=±≈/()%]+$/
 const CHIP = 32 // characters: a code chip up to this length is one piece
+const RANGE = /^[−-]?\d[\d\s.,]* to [−-]?\d[\d\s.,]*$/
 const GIVE = 0.2
 let split = new Set<Element>()
 let strict = false
@@ -224,6 +286,10 @@ function piecesOf(root: HTMLElement) {
     // a body cell of two plain words may take two lines; a heading, a cell with a number and a chip may not
     if (el.matches('td') && !/\d/.test(text)) continue
     out.push(el)
+  }
+  // the long word of a long chip ("print('acc',accuracy_score(yt,pred),…)") is a piece too
+  for (const el of root.querySelectorAll<HTMLElement>('code .chip-word')) {
+    if (!el.closest('pre, .demo-frame, .data-card, .mcq-container, .katex, .slidev-monaco-container') && el.getClientRects().length) out.push(el)
   }
   return out
 }
@@ -244,6 +310,8 @@ function markNumbers(layout: HTMLElement) {
     // a short column heading, a short cell with a number, and a cell that is one sum
     // ("0.500 × 0.438 = 0.219"); a body cell of plain words may wrap
     const sum = text.length <= SUM && SUM_ONLY.test(text)
+    // a range ("0 to 4 294 967 295") is one piece at any length: "0 to" is not left above its number
+    if (el.matches('td') && RANGE.test(text)) { el.classList.add('fit-num'); continue }
     // a body cell of two or three plain words ("no excess") is whole unless the slide gains by breaking it
     if (!sum && el.matches('td') && text.length <= PIECE && !/\d/.test(text)) {
       if (/\s/.test(text)) el.classList.add('fit-word')
@@ -265,9 +333,24 @@ function markNumbers(layout: HTMLElement) {
       el.textContent = ''
       for (const word of words) {
         if (!word.trim()) el.append(word)
-        else el.append(Object.assign(document.createElement('span'), { className: 'nobr', textContent: word }))
+        else if (word.length <= CHIP_LINE) el.append(Object.assign(document.createElement('span'), { className: 'nobr', textContent: word }))
+        else {
+          // a longer word ("print('acc',accuracy_score(yt,pred),…)") goes whole to the next line; only when
+          // it is longer than a line of its column does it break, after a comma (`chip-word`, course-2027.css)
+          const whole = Object.assign(document.createElement('span'), { className: 'chip-word' })
+          word.split(/(?<=,)/).forEach((part, i) => {
+            if (i) whole.append(document.createElement('wbr'))
+            whole.append(Object.assign(document.createElement('span'), { className: 'nobr', textContent: part }))
+          })
+          el.append(whole)
+        }
       }
     }
+  }
+  // a unit in a formula step after a typed space takes no space of its own (course-2027.css)
+  for (const u of layout.querySelectorAll<HTMLElement>('.fs .fs-unit')) {
+    const before = u.previousSibling
+    u.classList.toggle('fs-unit-spaced', !!before && before.nodeType === Node.TEXT_NODE && /\s$/.test(before.nodeValue || ''))
   }
   if (noEmoji) dropEmoji(layout)
 }
@@ -317,6 +400,7 @@ function dropEmoji(layout: HTMLElement) {
 const GLUE_SKIP = 'pre, code, .katex, svg, .demo-frame, .slidev-monaco-container, .mermaid, textarea, script, style'
 const UNIT =
   '(?:°C|°|%|[kMGTPcmµμnpf]?(?:eV|Hz|bytes?|bits?|rad|Pa|[BbsmgWVTAJK]))(?:/[A-Za-z]+)?[²³]?(?![A-Za-z])'
+const MONTH = 'January|February|March|April|May|June|July|August|September|October|November|December'
 const GLUE: [RegExp, string][] = [
   [/(\d)\u2009(?=\d)/g, '$1\u202F'],
   [new RegExp(`(\\d)\\u0020(?=${UNIT})`, 'g'), '$1\u00A0'],
@@ -326,7 +410,13 @@ const GLUE: [RegExp, string][] = [
   [/=\u0020(?=[−-]?\d)/g, '=\u00A0'],
   [/(^|[\s(])([^\s=]{1,3})\u0020(?==\u00A0)/g, '$1$2\u00A0'],
   [/\u0020·(?=\u0020)/g, '\u00A0·'],
+  // a date ("19 January 2038") and a count with the thing counted ("26 days")
+  [new RegExp(`(\\d)\\u0020(?=(?:${MONTH})\\b)`, 'g'), '$1\u00A0'],
+  [new RegExp(`\\b(${MONTH})\\u0020(?=\\d{4}\\b)`, 'g'), '$1\u00A0'],
+  [/(\d)\u0020(?=(?:days?|hours?|weeks?|months?|years?|rows?|lines?|steps?|runs?|bins?|values?)(?![A-Za-z]))/g, '$1\u00A0'],
 ]
+// a short list of numbers in a sentence ("16, 8, 4, 2, 1") stays whole, as a short sum does
+const LIST_RUN = /\d+(?:,\u0020\d+){2,}/g
 const SUM_RUN = /(?:[\d.,²³√()]*\d[\d.,²³√()]*[\u0020\u00A0][+−][\u0020\u00A0])+[\d.,²³√()]*\d[\d.,²³√()]*/g
 function glueNumbers(layout: HTMLElement) {
   const walker = document.createTreeWalker(layout, NodeFilter.SHOW_TEXT)
@@ -338,6 +428,7 @@ function glueNumbers(layout: HTMLElement) {
     for (const [from, to] of GLUE) out = out.replace(from, to)
     // a short sum in a sentence ("√(1.0² + 0.5²)") stays whole
     out = out.replace(SUM_RUN, (run) => (run.length <= SUM ? run.replace(/\u0020/g, '\u00A0') : run))
+    out = out.replace(LIST_RUN, (run) => (run.length <= SUM ? run.replace(/\u0020/g, '\u00A0') : run))
     if (out !== text) n.nodeValue = out
   }
 }
@@ -432,6 +523,15 @@ function boxesFit(root: HTMLElement) {
   for (const b of formulasOf(root)) {
     if (!ignored.has(b) && b.scrollWidth > b.clientWidth + 1) return false
   }
+  // a table wider than the room inside its card lies in the card's padding, its last column
+  // against the border: the card does not scroll for it, so the test above does not see it
+  for (const t of root.querySelectorAll<HTMLElement>('.card table')) {
+    const card = t.closest<HTMLElement>('.card')!
+    if (ignored.has(card) || t.closest('.demo-frame') || !t.clientWidth) continue
+    const cs = getComputedStyle(card)
+    const zoom = card.getBoundingClientRect().width / card.offsetWidth || 1
+    if (t.getBoundingClientRect().right > card.getBoundingClientRect().right - (parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth)) * zoom + 1.5 * zoom) return false
+  }
   for (const k of root.querySelectorAll<HTMLElement>('.katex-display > .katex')) {
     const r = k.getBoundingClientRect()
     const p = k.parentElement!.getBoundingClientRect()
@@ -513,7 +613,8 @@ function slideHolds(layout: HTMLElement) {
 function slideFits(layout: HTMLElement) {
   fitCode(layout)
   // a slide is not enlarged for its two lines of text when that makes its code wrap
-  if (Number(layout.style.getPropertyValue('--fit')) > 1 && wraps(layout) && !steps(layout)) return false
+  // (a slide of steps: at its first step; once a step is taken its factor holds, below)
+  if (Number(layout.style.getPropertyValue('--fit')) > 1 && wraps(layout) && !stepped.has(layout)) return false
   const fr = frameOf(layout)
   const tol = TOL * fr.scale
   for (const c of layout.children) {
@@ -599,7 +700,7 @@ function fitCell(cell: HTMLElement, layout: HTMLElement) {
   cell.dataset.fit = ''
   const set = (f: number) => cell.style.setProperty('--fit', f.toFixed(3))
   const fits = () => cellFits(cell, layout)
-  keepPieces(set, fits, search(set, fits, MIN, measureCap(cell, MAX_CELL), cell), cell)
+  keepPieces(set, fits, search(set, fits, MIN, measureCap(cell, cell.querySelector(CODE) ? Math.min(MAX_CELL, MAX_CODE) : MAX_CELL), cell), cell)
 }
 
 function fitSlide(layout: HTMLElement) {
@@ -634,7 +735,16 @@ function fitSlide(layout: HTMLElement) {
     set(1)
     noteFigures(layout)
     layout.style.setProperty('--quiz-pad', '0px')
+    layout.style.removeProperty('--quiz-q')
     f = search(set, fits, MIN, MAX_QUIZ, layout)
+    // a long question is set smaller before the answers are: the answers of a deck keep one size
+    for (const q of QUIZ_Q) {
+      if (f >= MAX_QUIZ - 1e-6) break
+      layout.style.setProperty('--quiz-q', q)
+      const g = search(set, fits, MIN, MAX_QUIZ, layout)
+      if (g > f + 1e-6) f = g
+      else { if (q === QUIZ_Q[0]) layout.style.removeProperty('--quiz-q'); else layout.style.setProperty('--quiz-q', QUIZ_Q[0]); set(f); break }
+    }
     fitted.set(layout, { f, mode })
     layout.dataset.fitted = f.toFixed(2)
     // the room under the explanation is shared out among the rows of the answers
@@ -660,8 +770,13 @@ function fitSlide(layout: HTMLElement) {
   set(1)
   noteFigures(layout)
   // a slide that is one question (class quick-check) is set larger than a slide of text
-  const hi = measureCap(layout, layout.classList.contains('quick-check') ? MAX_QUESTION : layout.classList.contains('machine-check') ? MAX_CHECK : MAX)
-  if (was && was.mode === mode) {
+  const hi = measureCap(layout, capOf(layout))
+  if (was && was.mode === mode && stepped.has(layout)) {
+    // between the steps of a block of code the text keeps its size; smaller only when a step does not fit
+    set(Math.min(was.f, hi))
+    f = fits() ? Math.min(was.f, hi) : search(set, fits, MIN, Math.min(was.f, hi))
+  }
+  else if (was && was.mode === mode) {
     // the factor of the last fit, unless it no longer holds or the next step now does
     set(MIN)
     ignored = tooWide(layout)
@@ -676,10 +791,12 @@ function fitSlide(layout: HTMLElement) {
   }
   else f = search(set, fits, MIN, hi, layout)
   // formula steps beside a table: set smaller when the slide's text gains two steps by it
-  if (layout.querySelector('.fs') && [...layout.querySelectorAll('table')].some((t) => !t.closest('.demo-frame'))) {
+  // (and on any slide whose text would else be set under factor 1)
+  const beside = [...layout.querySelectorAll('table')].some((t) => !t.closest('.demo-frame'))
+  if (layout.querySelector('.fs') && (beside || f < 1 - 1e-6)) {
     layout.style.setProperty('--fs-scale', FS_SMALL)
     const g = search(set, fits, MIN, hi, layout)
-    if (g >= f + 2 * STEP - 1e-6) f = g
+    if (g >= f + 2 * STEP - 1e-6 || (!beside && g > f + 1e-6)) f = g
     else { layout.style.removeProperty('--fs-scale'); set(f) }
   }
   f = keepPieces(set, fits, f, layout)
@@ -691,14 +808,66 @@ function fitSlide(layout: HTMLElement) {
     if (!held || g >= f + 2 * STEP - 1e-6) { f = g; words = true }
     else { layout.classList.remove('words-wrap'); set(f) }
   }
+  // a caption does not end on a word or two when one step smaller sets it in a line less; nor does
+  // the answer of a quick check or a card's line of text that would be one line two steps smaller
+  if (f > 1 + 1e-6 && !stepped.has(layout)) {
+    const notes = [...layout.querySelectorAll<HTMLElement>(':scope > .note-text')].filter((n) => n.clientWidth > 0)
+    const short = [...layout.querySelectorAll<HTMLElement>(SHORT)].filter((n) => n.clientWidth > 0 && !n.closest('.demo-frame, .mcq-container'))
+    const widow = [
+      ...notes.filter((n) => { const l = lastLine(n); return l.lines > 1 && l.share < WIDOW }),
+      ...short.filter((n) => { const l = lastLine(n); return l.lines === 2 && l.share < WIDOW_SHORT }),
+    ]
+    if (widow.length) {
+      const all = [...notes, ...short]
+      const had = new Map(all.map((n) => [n, lastLine(n).lines]))
+      const far = widow.some((n) => !notes.includes(n)) ? 2 : 1
+      let g = f
+      for (let k = 1; k <= far && f - k * STEP >= 1 - 1e-6; k++) {
+        set(f - k * STEP)
+        if (fits() && widow.every((n) => lastLine(n).lines < had.get(n)!) && all.every((n) => lastLine(n).lines <= had.get(n)!)) { g = f - k * STEP; break }
+      }
+      f = g
+      set(f)
+    }
+  }
   fitted.set(layout, { f, mode, words })
   // the code's own factor and its wrapping were last set for the factor last tried: set them for this one
   fitCode(layout)
+  // a chip's long word that had to break takes the chip's ground on both of its lines
+  for (const w of layout.querySelectorAll<HTMLElement>('code .chip-word')) {
+    w.classList.toggle('chip-word-split', w.getClientRects().length > 0 && w.offsetHeight > 1.6 * (parseFloat(getComputedStyle(w).lineHeight) || 20))
+  }
   layout.dataset.fitted = f.toFixed(2)
 
+  // the pages of a glossary start at one height, under the title
+  if (layout.querySelector('.glossary-table')) return
   const fr = frameOf(layout)
   const room = (fr.bottom - contentBottom(layout)) / fr.scale
   if (room > 6) layout.style.setProperty('--fit-lead', `${Math.floor(room * LEAD_SHARE)}px`)
+}
+
+/** The lines of a caption, and the share of its width that the last one takes. */
+const WIDOW = 0.25
+const WIDOW_SHORT = 0.4 // of two lines: the second under this share of the width
+const SHORT = '.quick-check-answer, .card > p'
+function lastLine(el: HTMLElement) {
+  // the boxes of the text itself: a paragraph inside `el` has a box as high as all its lines
+  const range = document.createRange()
+  const rects: DOMRect[] = []
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+  for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+    range.selectNodeContents(t)
+    rects.push(...[...range.getClientRects()].filter((r) => r.width > 0.5))
+  }
+  if (!rects.length) return { lines: 0, share: 1 }
+  const half = (parseFloat(getComputedStyle(el).lineHeight) || 20) * (el.getBoundingClientRect().width / el.offsetWidth || 1) / 2
+  const mids = rects.map((r) => (r.top + r.bottom) / 2).sort((a, b) => a - b)
+  let lines = 1
+  for (let i = 1; i < mids.length; i++) if (mids[i] - mids[i - 1] > half) lines++
+  const low = mids[mids.length - 1]
+  const last = rects.filter((r) => low - (r.top + r.bottom) / 2 < half)
+  const width = Math.max(...last.map((r) => r.right)) - Math.min(...last.map((r) => r.left))
+  return { lines, share: width / el.getBoundingClientRect().width }
 }
 
 /** Where what is drawn in a column ends: a figure smaller than its box, a plain box taller than its content. */
@@ -778,17 +947,31 @@ function why(no: number) {
 const queue = new Set<HTMLElement>()
 let frame = 0
 
-const MOVE = 900 // ms: a magic-move step takes 800
+// A magic-move step: tokens leave, move and enter one after another, 1.4 s in all at Slidev's
+// 0.8 s, and the block has its final width only when the last has ended. Fitted earlier, a
+// step with a longer line kept the size of the step before and was cut at the right edge
+// (Lecture 3, "awk" slide, 31 Dec 2026). So: wait for the transitions, each one moving the
+// time of the fit on; MOVE is the wait when none is reported.
+const MOVE = 1700 // ms
+const AFTER = 450 // ms after a transition ends: the longest gap between two of one step is 0.32 s
 const moving = new WeakMap<HTMLElement, number>()
 
 /** Fit once the step under way has ended. */
-function settle(layout: HTMLElement) {
-  moving.set(layout, performance.now() + MOVE)
+function settle(layout: HTMLElement, wait = MOVE) {
+  moving.set(layout, performance.now() + wait)
   setTimeout(() => {
-    if ((moving.get(layout) ?? 0) > performance.now() + 20) return // a later press took over
+    if ((moving.get(layout) ?? 0) > performance.now() + 20) return // a later press or transition took over
     moving.delete(layout)
     if (layout.isConnected && visible(layout)) fitSlide(layout)
-  }, MOVE)
+  }, wait)
+}
+
+/** The slide of a transition inside a block of steps, if it has been fitted. */
+function steppedSlide(e: Event) {
+  const t = e.target
+  if (!(t instanceof Element) || !t.closest('.shiki-magic-move-container')) return null
+  const l = t.closest<HTMLElement>('.slidev-layout')
+  return l && fitted.has(l) ? l : null
 }
 
 function later(layout: HTMLElement) {
@@ -808,6 +991,10 @@ function watch(layout: HTMLElement) {
   if (!observed.has(layout)) { observed.add(layout); resizeObserver.observe(layout) }
   for (const c of layout.children) {
     if (!observed.has(c)) { observed.add(c); resizeObserver.observe(c) }
+  }
+  // a block of code that changes its size (a step with more lines) inside a card that does not
+  for (const c of layout.querySelectorAll(CODE)) {
+    if (!observed.has(c) && !inDemo(c)) { observed.add(c); resizeObserver.observe(c) }
   }
 }
 
@@ -847,7 +1034,7 @@ export function startFit() {
           const l = n.closest<HTMLElement>('.slidev-layout')
           if (!l) continue
           watch(l)
-          if (n.closest('.shiki-magic-move-container') && fitted.has(l)) settle(l)
+          if (n.closest('.shiki-magic-move-container') && fitted.has(l)) settle(l, moving.has(l) || stepped.has(l) ? MOVE : AFTER)
           else later(l)
         }
       }
@@ -865,6 +1052,17 @@ export function startFit() {
       if (l && visible(l)) fitSlide(l)
     }
   }, true)
+  // the steps of a block of code: see settle()
+  document.addEventListener('transitionrun', (e) => {
+    const l = steppedSlide(e)
+    if (l) { stepped.add(l); settle(l) }
+  }, true)
+  for (const end of ['transitionend', 'transitioncancel']) {
+    document.addEventListener(end, (e) => {
+      const l = steppedSlide(e)
+      if (l) settle(l, AFTER)
+    }, true)
+  }
   document.fonts?.addEventListener?.('loadingdone', () => fitAll())
   document.fonts?.ready.then(() => fitAll())
   ;(window as any).__courseFit = { why, fitAll }
