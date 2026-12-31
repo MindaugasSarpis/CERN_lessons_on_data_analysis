@@ -56,7 +56,7 @@ class: fill
 
 # CERN in Three **Numbers**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/photo_p01_cern.jpg">
 
@@ -338,7 +338,7 @@ class: fill
 
 # The Patterns of One, Two and Three **Bulbs**
 
-<div class="grid-3 gap-md mt-sm">
+<div class="grid-3 gap-md mt-sm fig-fill">
 
 <img v-click class="fig fig-fill" src="/figures/viz_p01_patterns_1.svg">
 
@@ -401,7 +401,7 @@ class: fill
 
 # A New Binary Place After the Last **Pattern**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p01_new_place_decimal.svg">
 
@@ -425,7 +425,7 @@ class: fill
 
 # Eight Bits Are One **Byte**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p01_place_values.svg">
 
@@ -746,12 +746,13 @@ class: demo
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # Mariner 4: Coloured by Hand from 40 000 **Numbers**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/photo_p01_mariner4_hand_coloured.jpg">
 
@@ -919,12 +920,13 @@ hideInToc: true
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # The Mean of Four Days, by **Hand**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p01_mean_four.svg">
 
@@ -1456,12 +1458,13 @@ hideInToc: true
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # How Far Five Blank Days Can Move the **Mean**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <div>
 <img v-if="$clicks < 2" class="fig fig-fill" src="/figures/viz_p01_blank_days_170.svg">

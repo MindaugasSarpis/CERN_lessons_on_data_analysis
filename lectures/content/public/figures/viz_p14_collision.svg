@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="443.52pt" height="308.88pt" viewBox="0 0 443.52 308.88" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="465.84pt" height="347.76pt" viewBox="0 0 465.84 347.76" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,116 +20,116 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 308.88 
-L 443.52 308.88 
-L 443.52 0 
+   <path d="M 0 347.76 
+L 465.84 347.76 
+L 465.84 0 
 L 0 0 
-L 0 308.88 
+L 0 347.76 
 z
 " style="fill: none"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 132.895884 40.32376 
-C 166.017128 40.32376 197.786271 53.579909 221.206527 77.172694 
-C 244.626783 100.765479 257.785993 132.768654 257.785993 166.13389 
-C 257.785993 199.499127 244.626783 231.502302 221.206527 255.095087 
-C 197.786271 278.687872 166.017128 291.944021 132.895884 291.944021 
-C 99.774641 291.944021 68.005498 278.687872 44.585242 255.095087 
-C 21.164986 231.502302 8.005776 199.499127 8.005776 166.13389 
-C 8.005776 132.768654 21.164986 100.765479 44.585242 77.172694 
-C 68.005498 53.579909 99.774641 40.32376 132.895884 40.32376 
-L 132.895884 40.32376 
+    <path d="M 139.583827 45.399478 
+C 174.371886 45.399478 207.739801 60.324233 232.338674 86.886739 
+C 256.937547 113.449246 270.758989 149.480792 270.758989 187.045849 
+C 270.758989 224.610905 256.937547 260.642452 232.338674 287.204958 
+C 207.739801 313.767464 174.371886 328.692219 139.583827 328.692219 
+C 104.795767 328.692219 71.427853 313.767464 46.82898 287.204958 
+C 22.230107 260.642452 8.408664 224.610905 8.408664 187.045849 
+C 8.408664 149.480792 22.230107 113.449246 46.82898 86.886739 
+C 71.427853 60.324233 104.795767 45.399478 139.583827 45.399478 
+L 139.583827 45.399478 
 z
-" clip-path="url(#pc75d19e5fa)" style="fill: none; stroke: #33373d; stroke-width: 0.8; stroke-linejoin: miter"/>
+" clip-path="url(#p7803044a76)" style="fill: none; stroke: #33373d; stroke-width: 0.8; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
-    <path d="M 132.895884 158.875614 
-C 134.806725 158.875614 136.639561 159.640391 137.990729 161.001514 
-C 139.341898 162.362636 140.101083 164.208973 140.101083 166.13389 
-C 140.101083 168.058808 139.341898 169.905145 137.990729 171.266267 
-C 136.639561 172.627389 134.806725 173.392167 132.895884 173.392167 
-C 130.985043 173.392167 129.152208 172.627389 127.80104 171.266267 
-C 126.449871 169.905145 125.690686 168.058808 125.690686 166.13389 
-C 125.690686 164.208973 126.449871 162.362636 127.80104 161.001514 
-C 129.152208 159.640391 130.985043 158.875614 132.895884 158.875614 
-L 132.895884 158.875614 
+    <path d="M 139.583827 178.873943 
+C 141.59083 178.873943 143.515902 179.734986 144.935068 181.267438 
+C 146.354234 182.799891 147.151625 184.878634 147.151625 187.045849 
+C 147.151625 189.213063 146.354234 191.291806 144.935068 192.824259 
+C 143.515902 194.356711 141.59083 195.217755 139.583827 195.217755 
+C 137.576823 195.217755 135.651751 194.356711 134.232586 192.824259 
+C 132.81342 191.291806 132.016029 189.213063 132.016029 187.045849 
+C 132.016029 184.878634 132.81342 182.799891 134.232586 181.267438 
+C 135.651751 179.734986 137.576823 178.873943 139.583827 178.873943 
+L 139.583827 178.873943 
 z
-" clip-path="url(#pc75d19e5fa)" style="fill: none; stroke: #c3ccd8; stroke-width: 0.96; stroke-linejoin: miter"/>
+" clip-path="url(#p7803044a76)" style="fill: none; stroke: #c3ccd8; stroke-width: 0.96; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
-    <path d="M 132.895884 164.037055 
-C 133.447905 164.037055 133.977391 164.257991 134.367729 164.651204 
-C 134.758066 165.044417 134.977386 165.577803 134.977386 166.13389 
-C 134.977386 166.689978 134.758066 167.223364 134.367729 167.616577 
-C 133.977391 168.00979 133.447905 168.230726 132.895884 168.230726 
-C 132.343864 168.230726 131.814378 168.00979 131.42404 167.616577 
-C 131.033703 167.223364 130.814383 166.689978 130.814383 166.13389 
-C 130.814383 165.577803 131.033703 165.044417 131.42404 164.651204 
-C 131.814378 164.257991 132.343864 164.037055 132.895884 164.037055 
+    <path d="M 139.583827 184.685076 
+C 140.163628 184.685076 140.71976 184.933822 141.129741 185.37653 
+C 141.539722 185.819239 141.770079 186.419764 141.770079 187.045849 
+C 141.770079 187.671933 141.539722 188.272459 141.129741 188.715167 
+C 140.71976 189.157875 140.163628 189.406621 139.583827 189.406621 
+C 139.004026 189.406621 138.447894 189.157875 138.037913 188.715167 
+C 137.627931 188.272459 137.397574 187.671933 137.397574 187.045849 
+C 137.397574 186.419764 137.627931 185.819239 138.037913 185.37653 
+C 138.447894 184.933822 139.004026 184.685076 139.583827 184.685076 
 z
-" clip-path="url(#pc75d19e5fa)" style="fill: #c3ccd8"/>
+" clip-path="url(#p7803044a76)" style="fill: #c3ccd8"/>
    </g>
    <g id="patch_5">
-    <path d="M 132.895884 166.13389 
-Q 92.000048 202.82368 52.794213 237.99728 
-" clip-path="url(#pc75d19e5fa)" style="fill: none; stroke: #62b4e4; stroke-width: 1.76; stroke-linecap: round"/>
-    <path d="M 61.815302 234.874788 
-L 52.794213 237.99728 
-L 56.873636 229.366619 
+    <path d="M 139.583827 187.045849 
+Q 96.62992 228.353933 55.312509 268.088226 
+" clip-path="url(#p7803044a76)" style="fill: none; stroke: #62b4e4; stroke-width: 1.76; stroke-linecap: round"/>
+    <path d="M 64.220083 264.655278 
+L 55.312509 268.088226 
+L 59.090675 259.321501 
 z
-" clip-path="url(#pc75d19e5fa)" style="fill: #62b4e4; stroke: #62b4e4; stroke-width: 1.76; stroke-linecap: round"/>
+" clip-path="url(#p7803044a76)" style="fill: #62b4e4; stroke: #62b4e4; stroke-width: 1.76; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
-    <path d="M 132.895884 166.13389 
-Q 165.034566 153.165174 195.067757 141.046073 
-" clip-path="url(#pc75d19e5fa)" style="fill: none; stroke: #c79412; stroke-width: 1.76; stroke-linecap: round"/>
-    <path d="M 185.522553 140.907905 
-L 195.067757 141.046073 
-L 188.291676 147.770263 
+    <path d="M 139.583827 187.045849 
+Q 173.339877 172.444706 205.012068 158.744935 
+" clip-path="url(#p7803044a76)" style="fill: none; stroke: #c79412; stroke-width: 1.76; stroke-linecap: round"/>
+    <path d="M 195.466365 158.842619 
+L 205.012068 158.744935 
+L 198.404173 165.634473 
 z
-" clip-path="url(#pc75d19e5fa)" style="fill: #c79412; stroke: #c79412; stroke-width: 1.76; stroke-linecap: round"/>
+" clip-path="url(#p7803044a76)" style="fill: #c79412; stroke: #c79412; stroke-width: 1.76; stroke-linecap: round"/>
    </g>
    <g id="patch_7">
-    <path d="M 132.895884 166.13389 
-Q 150.061902 171.050297 165.440438 175.454763 
-" clip-path="url(#pc75d19e5fa)" style="fill: none; stroke-dasharray: 5.76,4.32; stroke-dashoffset: 0; stroke: #c3ccd8; stroke-width: 1.44; stroke-linecap: round"/>
-    <path d="M 158.674769 170.021962 
-L 165.440438 175.454763 
-L 156.824527 176.482226 
+    <path d="M 139.583827 187.045849 
+Q 157.613719 192.581104 173.866141 197.570668 
+" clip-path="url(#p7803044a76)" style="fill: none; stroke-dasharray: 5.76,4.32; stroke-dashoffset: 0; stroke: #c3ccd8; stroke-width: 1.44; stroke-linecap: round"/>
+    <path d="M 167.204542 192.01075 
+L 173.866141 197.570668 
+L 165.232322 198.434826 
 z
-" clip-path="url(#pc75d19e5fa)" style="fill: #c3ccd8; stroke-dasharray: 5.76,4.32; stroke-dashoffset: 0; stroke: #c3ccd8; stroke-width: 1.44; stroke-linecap: round"/>
+" clip-path="url(#p7803044a76)" style="fill: #c3ccd8; stroke-dasharray: 5.76,4.32; stroke-dashoffset: 0; stroke: #c3ccd8; stroke-width: 1.44; stroke-linecap: round"/>
    </g>
    <g id="patch_8">
-    <path d="M 296.213718 201.618799 
-C 297.699928 201.618799 299.125467 202.213626 300.176375 203.272277 
-C 301.227284 204.330927 301.817762 205.766967 301.817762 207.264125 
-C 301.817762 208.761283 301.227284 210.197323 300.176375 211.255974 
-C 299.125467 212.314624 297.699928 212.909452 296.213718 212.909452 
-C 294.727509 212.909452 293.30197 212.314624 292.251061 211.255974 
-C 291.200152 210.197323 290.609675 208.761283 290.609675 207.264125 
-C 290.609675 205.766967 291.200152 204.330927 292.251061 203.272277 
-C 293.30197 202.213626 294.727509 201.618799 296.213718 201.618799 
-L 296.213718 201.618799 
+    <path d="M 311.120578 226.997389 
+C 312.68158 226.997389 314.178859 227.66709 315.282654 228.858997 
+C 316.38645 230.050904 317.006643 231.667704 317.006643 233.353316 
+C 317.006643 235.038927 316.38645 236.655728 315.282654 237.847635 
+C 314.178859 239.039542 312.68158 239.709243 311.120578 239.709243 
+C 309.559575 239.709243 308.062297 239.039542 306.958501 237.847635 
+C 305.854706 236.655728 305.234513 235.038927 305.234513 233.353316 
+C 305.234513 231.667704 305.854706 230.050904 306.958501 228.858997 
+C 308.062297 227.66709 309.559575 226.997389 311.120578 226.997389 
+L 311.120578 226.997389 
 z
-" clip-path="url(#pc75d19e5fa)" style="fill: none; stroke: #c3ccd8; stroke-width: 0.96; stroke-linejoin: miter"/>
+" clip-path="url(#p7803044a76)" style="fill: none; stroke: #c3ccd8; stroke-width: 0.96; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 296.213718 205.48988 
-C 296.680813 205.48988 297.128839 205.676826 297.459125 206.009544 
-C 297.789411 206.342263 297.974989 206.79359 297.974989 207.264125 
-C 297.974989 207.734661 297.789411 208.185988 297.459125 208.518706 
-C 297.128839 208.851425 296.680813 209.038371 296.213718 209.038371 
-C 295.746624 209.038371 295.298598 208.851425 294.968312 208.518706 
-C 294.638026 208.185988 294.452448 207.734661 294.452448 207.264125 
-C 294.452448 206.79359 294.638026 206.342263 294.968312 206.009544 
-C 295.298598 205.676826 295.746624 205.48988 296.213718 205.48988 
+    <path d="M 311.120578 231.355739 
+C 311.611178 231.355739 312.081752 231.566216 312.428659 231.940816 
+C 312.775566 232.315415 312.970484 232.823552 312.970484 233.353316 
+C 312.970484 233.88308 312.775566 234.391217 312.428659 234.765816 
+C 312.081752 235.140416 311.611178 235.350893 311.120578 235.350893 
+C 310.629977 235.350893 310.159404 235.140416 309.812496 234.765816 
+C 309.465589 234.391217 309.270671 233.88308 309.270671 233.353316 
+C 309.270671 232.823552 309.465589 232.315415 309.812496 231.940816 
+C 310.159404 231.566216 310.629977 231.355739 311.120578 231.355739 
 z
-" clip-path="url(#pc75d19e5fa)" style="fill: #c3ccd8"/>
+" clip-path="url(#p7803044a76)" style="fill: #c3ccd8"/>
    </g>
    <g id="text_1">
     <!-- Row 100000, seen along the beams -->
-    <g style="fill: #c3ccd8" transform="translate(11.208087 20.968355) scale(0.12 -0.12)">
+    <g style="fill: #c3ccd8" transform="translate(11.77213 23.607728) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceGroteskDiagram-400-15" d="M 512 0 
 L 512 4480 
@@ -585,7 +585,7 @@ z
    </g>
    <g id="text_2">
     <!-- lepton -->
-    <g style="fill: #62b4e4" transform="translate(30.698681 258.868874) scale(0.12 -0.12)">
+    <g style="fill: #62b4e4" transform="translate(33.189906 291.453767) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceGroteskDiagram-400-2d" d="M 531 -1280 
 L 531 3130 
@@ -632,7 +632,7 @@ z
    </g>
    <g id="text_3">
     <!-- 51.6 GeV -->
-    <g style="fill: #62b4e4" transform="translate(27.175681 274.191902) scale(0.112 -0.112)">
+    <g style="fill: #62b4e4" transform="translate(29.666906 308.705568) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-3d" d="M 1933 -90 
 Q 1440 -90 1081 99 
@@ -783,7 +783,7 @@ z
    </g>
    <g id="text_4">
     <!-- tau → hadrons -->
-    <g style="fill: #c79412" transform="translate(152.689999 107.93745) scale(0.12 -0.12)">
+    <g style="fill: #c79412" transform="translate(162.451524 121.523982) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceGroteskDiagram-400-32" d="M 1728 -58 
 Q 1389 -58 1104 89 
@@ -893,7 +893,7 @@ z
    </g>
    <g id="text_5">
     <!-- x₂ = 32.638 GeV -->
-    <g style="fill: #c79412" transform="translate(151.908812 123.260479) scale(0.112 -0.112)">
+    <g style="fill: #c79412" transform="translate(161.670336 138.775784) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-35" d="M 275 0 
 L 1530 1587 
@@ -1098,7 +1098,7 @@ z
    </g>
    <g id="text_6">
     <!-- missing -->
-    <g style="fill: #c3ccd8" transform="translate(172.031386 193.709158) scale(0.12 -0.12)">
+    <g style="fill: #c3ccd8" transform="translate(180.688809 218.092129) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceGroteskDiagram-400-26" d="M 531 0 
 L 531 3130 
@@ -1129,7 +1129,7 @@ z
    </g>
    <g id="text_7">
     <!-- 16.8 GeV -->
-    <g style="fill: #c3ccd8" transform="translate(172.031386 208.225712) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(180.688809 234.435941) scale(0.112 -0.112)">
      <use xlink:href="#SpaceGroteskDiagram-400-39"/>
      <use xlink:href="#SpaceGroteskDiagram-400-3e" transform="translate(41.796875 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-54" transform="translate(102.90625 0)"/>
@@ -1142,7 +1142,7 @@ z
    </g>
    <g id="text_8">
     <!-- Higgs boson → tau tau -->
-    <g style="fill: #f2f5f9" transform="translate(289.809097 50.001462) scale(0.12 -0.12)">
+    <g style="fill: #f2f5f9" transform="translate(304.393646 56.295352) scale(0.12 -0.12)">
      <defs>
       <path id="SpaceGroteskDiagram-700-b" d="M 422 0 
 L 422 4480 
@@ -1463,7 +1463,7 @@ z
    </g>
    <g id="text_9">
     <!-- tau → lepton + 2 neutrinos -->
-    <g style="fill: #62b4e4" transform="translate(289.809097 70.969817) scale(0.112 -0.112)">
+    <g style="fill: #62b4e4" transform="translate(304.393646 79.903081) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-13d" d="M 1741 896 
 L 1741 2010 
@@ -1511,7 +1511,7 @@ z
    </g>
    <g id="text_10">
     <!-- tau → hadrons + 1 neutrino -->
-    <g style="fill: #c79412" transform="translate(289.809097 88.712272) scale(0.112 -0.112)">
+    <g style="fill: #c79412" transform="translate(304.393646 99.878851) scale(0.112 -0.112)">
      <use xlink:href="#SpaceGroteskDiagram-400-31"/>
      <use xlink:href="#SpaceGroteskDiagram-400-1e" transform="translate(45.703125 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-32" transform="translate(101.90625 0)"/>
@@ -1542,7 +1542,7 @@ z
    </g>
    <g id="text_11">
     <!-- x₁ = 51.655 GeV: -->
-    <g style="fill: #f2f5f9" transform="translate(289.809097 129.036031) scale(0.112 -0.112)">
+    <g style="fill: #f2f5f9" transform="translate(304.393646 145.278329) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-700-35" d="M 166 0 
 L 1318 1600 
@@ -1804,7 +1804,7 @@ z
    </g>
    <g id="text_12">
     <!-- mass across the beam -->
-    <g style="fill: #c3ccd8" transform="translate(289.809097 145.165535) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(304.393646 163.43812) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-20" d="M 1971 -90 
 Q 1517 -90 1155 105 
@@ -1861,7 +1861,7 @@ z
    </g>
    <g id="text_13">
     <!-- of lepton + missing -->
-    <g style="fill: #c3ccd8" transform="translate(289.809097 161.295039) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(304.393646 181.597911) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-23" d="M 1146 0 
 L 1146 2688 
@@ -1907,7 +1907,7 @@ z
    </g>
    <g id="text_14">
     <!-- beams, through -->
-    <g style="fill: #c3ccd8" transform="translate(309.02296 211.296501) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(324.57444 237.893264) scale(0.112 -0.112)">
      <use xlink:href="#SpaceGroteskDiagram-400-1f"/>
      <use xlink:href="#SpaceGroteskDiagram-400-22" transform="translate(64.40625 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-1e" transform="translate(123.609375 0)"/>
@@ -1926,7 +1926,7 @@ z
    </g>
    <g id="text_15">
     <!-- the page -->
-    <g style="fill: #c3ccd8" transform="translate(309.02296 225.813055) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(324.57444 254.237076) scale(0.112 -0.112)">
      <use xlink:href="#SpaceGroteskDiagram-400-31"/>
      <use xlink:href="#SpaceGroteskDiagram-400-25" transform="translate(46 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-22" transform="translate(107.296875 0)"/>
@@ -1939,7 +1939,7 @@ z
    </g>
    <g id="text_16">
     <!-- arrow: momentum -->
-    <g style="fill: #c3ccd8" transform="translate(289.809097 250.007311) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(304.393646 281.476762) scale(0.112 -0.112)">
      <defs>
       <path id="SpaceGroteskDiagram-400-56" d="M 806 -90 
 Q 621 -90 496 32 
@@ -1982,7 +1982,7 @@ z
    </g>
    <g id="text_17">
     <!-- across the beam -->
-    <g style="fill: #c3ccd8" transform="translate(289.809097 264.523864) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(304.393646 297.820574) scale(0.112 -0.112)">
      <use xlink:href="#SpaceGroteskDiagram-400-1e"/>
      <use xlink:href="#SpaceGroteskDiagram-400-20" transform="translate(56.09375 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-2f" transform="translate(115.890625 0)"/>
@@ -2002,7 +2002,7 @@ z
    </g>
    <g id="text_18">
     <!-- missing: neutrinos, -->
-    <g style="fill: #c3ccd8" transform="translate(289.809097 288.71812) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(304.393646 325.060261) scale(0.112 -0.112)">
      <use xlink:href="#SpaceGroteskDiagram-400-2a"/>
      <use xlink:href="#SpaceGroteskDiagram-400-26" transform="translate(86 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-30" transform="translate(110.5 0)"/>
@@ -2026,7 +2026,7 @@ z
    </g>
    <g id="text_19">
     <!-- not seen -->
-    <g style="fill: #c3ccd8" transform="translate(289.809097 303.234674) scale(0.112 -0.112)">
+    <g style="fill: #c3ccd8" transform="translate(304.393646 341.404073) scale(0.112 -0.112)">
      <use xlink:href="#SpaceGroteskDiagram-400-2b"/>
      <use xlink:href="#SpaceGroteskDiagram-400-2c" transform="translate(61.296875 0)"/>
      <use xlink:href="#SpaceGroteskDiagram-400-31" transform="translate(121.09375 0)"/>
@@ -2040,8 +2040,8 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pc75d19e5fa">
-   <rect x="0" y="0" width="443.52" height="308.88"/>
+  <clipPath id="p7803044a76">
+   <rect x="0" y="0" width="465.84" height="347.76"/>
   </clipPath>
  </defs>
 </svg>

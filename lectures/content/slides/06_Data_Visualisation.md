@@ -155,7 +155,7 @@ class: fill
 
 # Reading One Bar: 2016 Days at 1 to 2 **°C**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_one_bar.svg">
 
@@ -226,7 +226,7 @@ class: fill
 
 # Why Every Other Bin Is Empty at 0.05 **°C**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_comb.svg">
 
@@ -533,7 +533,7 @@ class: fill
 
 # Axis Labels: Quantity and **Unit**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <div>
 
@@ -566,7 +566,7 @@ class: fill
 
 # A Name at Each Line in Place of a **Legend**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_legend_before.svg">
 
@@ -588,7 +588,7 @@ class: fill
 
 # Labels Sized for the **Room**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_size_small.svg">
 
@@ -822,7 +822,7 @@ class: fill
 
 # The Palette Follows the Kind of **Variable**
 
-<div class="grid-3 gap-md mt-sm">
+<div class="grid-3 gap-md mt-sm fig-fill">
 
 <div>
 
@@ -942,7 +942,7 @@ class: fill
 
 # July Means 2005–2009 as Bars from 0 °C and as **Dots**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <div>
 
@@ -1045,7 +1045,7 @@ class: fill
 
 # Box Plot, Mirrored Histogram and Strip of 1500 **Days**
 
-<div class="grid-3 gap-md mt-sm">
+<div class="grid-3 gap-md mt-sm fig-fill">
 
 <div>
 
@@ -1234,7 +1234,7 @@ class: fill
 
 # Ice Days as Circles Sized by **Radius**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <div>
 
@@ -1268,7 +1268,7 @@ class: fill
 
 # Days of 25 °C or More, Added Up and per **Year**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <div>
 
@@ -1303,7 +1303,7 @@ class: fill
 
 # A Count from Years with Days **Missing**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <div>
 
@@ -1338,7 +1338,7 @@ class: fill
 
 # A Line Drawn Through 36 Days Without a **Value**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <div>
 
@@ -1396,7 +1396,7 @@ class: fill
 
 # The First Histogram and the Choices Behind **It**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_hist_1c_side.svg">
 
@@ -1512,7 +1512,7 @@ class: fill
 
 # Median Income by Age Group, in the Order of **Age**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_income_by_value.svg">
 
@@ -1534,7 +1534,7 @@ class: fill
 
 # Two Y-Axes or Two **Panels**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_two_axes.svg">
 
@@ -1551,7 +1551,7 @@ class: fill
 
 # Years Drawn as Equal **Steps**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_co2_steps.svg">
 
@@ -1606,7 +1606,7 @@ class: fill
 
 # A Pie in Perspective and the Same Shares as **Bars**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_pie3d.svg">
 
@@ -1623,7 +1623,7 @@ class: fill
 
 # A Window Picked for Its **Slope**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p07_window_bad.svg">
 

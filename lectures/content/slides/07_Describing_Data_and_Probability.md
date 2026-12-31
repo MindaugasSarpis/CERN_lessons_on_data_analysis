@@ -62,6 +62,7 @@ clicks: 1
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
@@ -260,6 +261,7 @@ hideInToc: true
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
@@ -435,12 +437,13 @@ class: demo
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # The Side of a Square of 2.40 mm²: **√**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p08_mean_square.svg">
 

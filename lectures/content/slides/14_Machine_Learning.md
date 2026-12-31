@@ -76,7 +76,7 @@ class: fill
 
 # The Columns of One **Collision**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_collision.svg">
 
@@ -245,7 +245,7 @@ class: fill
 
 <FormulaSteps steps="\text{score} = \text{weight} \times \text{mass} + \text{weight} \times \text{momentum} + \text{constant}" />
 
-<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_points.svg">
 
@@ -322,7 +322,7 @@ class: fill
 
 # The Share of Signal per 10 **GeV**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_share.svg">
 
@@ -358,7 +358,7 @@ class: fill
 
 # The Number e Raised to a **Power**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_exp.svg">
 
@@ -396,7 +396,7 @@ class: fill
 
 # From a Step to the **Sigmoid**
 
-<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_sigmoid.svg">
 
@@ -480,7 +480,7 @@ class: fill
 
 # ln p: the Power of e That Gives **p**
 
-<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_ln.svg">
 
@@ -513,7 +513,7 @@ class: fill
 
 # The Loss of One Row: −ln **p**
 
-<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_loss.svg">
 
@@ -735,7 +735,7 @@ class: fill
   u = w_1 x_1 + w_2 x_2 + \ldots + w_{30} x_{30} + b
 " />
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_products.svg">
 
@@ -1063,7 +1063,7 @@ class: fill
 
 # One Word of Context Is Not **Enough**
 
-<div class="grid-side gap-sm mt-sm">
+<div class="grid-side gap-sm mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_two_contexts.svg">
 
@@ -1260,7 +1260,7 @@ class: fill
 
 # Attention: a Weighted Mean of the **Rows**
 
-<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_pair_score.svg">
 
@@ -1560,7 +1560,7 @@ class: fill
 
 # What the Classifier at 100% **Learned**
 
-<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_answer.svg">
 
@@ -1684,7 +1684,7 @@ class: fill
 
 # A Mass Window Needs Two **Cuts**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p14_window.svg">
 

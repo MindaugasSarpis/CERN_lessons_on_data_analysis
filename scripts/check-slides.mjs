@@ -23,6 +23,11 @@
  * Formula steps (`<FormulaSteps>`): every step is shown for the measurement,
  * and a step that leaves its column or lies on a figure, table or card fails.
  *
+ * The 2027 decks (`.course-2027`), three faults that stay inside the slide's
+ * picture: content in the slide's padding, a column that ends under or beside
+ * its grid (a card on the caption below it), a line of code longer than its
+ * block.
+ *
  * Flake guard: offenders and unrendered slides are re-measured once on a
  * fresh page before the gate fails — near-tolerance one-offs under parallel
  * load (the ~10px flake) clear themselves; only reproducible overflow fails.
@@ -236,7 +241,44 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
           fx = Math.max(fx, Math.round(d / zoom));
         }
       }
-      return { oy: el.scrollHeight - el.clientHeight, ox: el.scrollWidth - el.clientWidth, cx, x3d, fx,
+      // The 2027 decks: three faults that stay inside the slide, so oy and ox are 0.
+      // edge: content in the slide's padding (text or a card that runs to the edge
+      // of the picture); hang: a column that ends under or beside its grid (a card
+      // on the caption below it); cut: a line of code longer than its block.
+      let edge = 0, hang = 0, cut = 0;
+      if (el.closest('.course-2027') && el.classList.contains('default')) {
+        const cs = getComputedStyle(el);
+        const lr = el.getBoundingClientRect();
+        const right = lr.right - parseFloat(cs.paddingRight) * zoom;
+        const bottom = lr.bottom - parseFloat(cs.paddingBottom) * zoom;
+        const inFlow = (x) => {
+          for (let a = x; a && a !== el; a = a.parentElement) {
+            const p = getComputedStyle(a);
+            if (p.position === 'absolute' || p.position === 'fixed' || p.visibility === 'hidden' || p.display === 'none') return false;
+          }
+          return true;
+        };
+        for (const x of el.querySelectorAll('img, pre, table, .card, .katex-display, .note-text, p, li, h1, h2, h3, .demo-frame')) {
+          if (x.closest('.demo-frame, .slidev-monaco-container') && !x.matches('.demo-frame')) continue;
+          const r = x.getBoundingClientRect();
+          if (!r.width || !r.height || !inFlow(x)) continue;
+          edge = Math.max(edge, Math.round(Math.max(r.right - right, r.bottom - bottom) / zoom));
+        }
+        for (const g of el.querySelectorAll('[class*="grid-"]')) {
+          if (g.closest('.demo-frame') || !inFlow(g)) continue;
+          const gr = g.getBoundingClientRect();
+          for (const c of g.children) {
+            const r = c.getBoundingClientRect();
+            if (!r.width || !r.height || !inFlow(c)) continue;
+            hang = Math.max(hang, Math.round(Math.max(r.right - gr.right, r.bottom - gr.bottom) / zoom));
+          }
+        }
+        for (const pre of el.querySelectorAll('pre')) {
+          if (pre.closest('.demo-frame, .slidev-monaco-container') || !inFlow(pre)) continue;
+          cut = Math.max(cut, pre.scrollWidth - pre.clientWidth);
+        }
+      }
+      return { oy: el.scrollHeight - el.clientHeight, ox: el.scrollWidth - el.clientWidth, cx, x3d, fx, edge, hang, cut,
                title: (h ? h.textContent : '').trim().slice(0, 60) };
     }, n);
     if (shots) {
@@ -263,12 +305,15 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
     // the offender list, never hide real overflow.
     if (!m) { collect.skipped.push(n); continue; } // slide never settled — do NOT count as "fits"
     measured++;
-    if (m.oy > TOL || m.ox > TOL || m.cx > 0 || m.x3d > 0 || m.fx > TOL) {
+    if (m.oy > TOL || m.ox > TOL || m.cx > 0 || m.x3d > 0 || m.fx > TOL || m.edge > TOL || m.hang > TOL || m.cut > TOL) {
       collect.offenders.push({ n, ...m });
       const code = m.cx > 0 ? `, runner code ${m.cx}px wider than its editor` : '';
       const steps = m.fx === 9999 ? ', a formula without the KaTeX font' : m.fx === 999 ? ', a formula step with a stray ;;' : m.fx > TOL ? `, a formula step ${m.fx}px outside its column` : '';
       const x3d = m.x3d > 0 ? `, ${m.x3d} 3D explainer(s) not drawn live` : '';
-      console.log(`  ✗ slide ${n}: overflow y=${m.oy}px x=${m.ox}px${code}${x3d}${steps}  — "${m.title}"`);
+      const inside = (m.edge > TOL ? `, content ${m.edge}px into the slide's padding` : '')
+        + (m.hang > TOL ? `, a column ${m.hang}px out of its grid` : '')
+        + (m.cut > TOL ? `, a line of code ${m.cut}px longer than its block` : '');
+      console.log(`  ✗ slide ${n}: overflow y=${m.oy}px x=${m.ox}px${code}${x3d}${steps}${inside}  — "${m.title}"`);
     }
   }
   await page.close();

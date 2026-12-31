@@ -21,20 +21,30 @@ const label = computed(() => {
 const is2027 = computed(() => $slidev?.configs?.courseWeek != null)
 const { parts, total, at } = useLectureAxis()
 const AX = { x0: 0, x1: 876 }
+const LETTER = 8.6
 const x = (no: number) => AX.x0 + (AX.x1 - AX.x0) * at(no)
 const here = computed(() => parts.value.find((s) => s.from === $page.value) ?? null)
 const spans = computed(() => parts.value.map((s, i) => {
   const from = x(s.from)
   const to = i < parts.value.length - 1 ? x(parts.value[i + 1].from) : AX.x1
   const w = Math.max(0, to - from)
-  // a name of 0.86rem type takes about 7.5 px a letter of the 876 px axis: one
-  // that is longer than its part is left out, unless it is the part shown
-  const fits = w >= String(s.name ?? '').length * 7.5 + 12
+  // a name of 0.86rem type takes up to 8.6 px a letter of the 876 px axis (the
+  // part shown is set bold): one that is longer than its part is left out,
+  // unless it is the part shown
+  const fits = w >= String(s.name ?? '').length * LETTER + 12
   const now = s.from === $page.value
   const style = fits || !now
     ? { left: (from / 876 * 100) + '%', width: (w / 876 * 100) + '%' }
     : from > 660 ? { right: '0', left: 'auto' } : { left: (from / 876 * 100) + '%' }
   return { ...s, x: from, w, now, past: s.from < $page.value, fits, style }
+}).map((s, _, all) => {
+  // the name of the part shown, set free of its width, lies over a neighbour's: that one is left out
+  const cur = all.find((c) => c.now && !c.fits)
+  if (!cur || s.now) return s
+  const len = String(cur.name ?? '').length * LETTER + 12
+  const [a, b] = cur.x > 660 ? [876 - len, 876] : [cur.x, cur.x + len]
+  const end = s.x + Math.min(s.w, String(s.name ?? '').length * LETTER + 12)
+  return s.x < b && end > a ? { ...s, fits: false } : s
 }))
 const deckTitle = computed(() => String($slidev?.configs?.title ?? ''))
 const lectureNo = computed(() => $slidev?.configs?.courseWeek)

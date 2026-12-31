@@ -70,12 +70,13 @@ hideInToc: true
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # Bunches Cross Every 25 **ns**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p13_bunch_crossings.svg">
 
@@ -330,7 +331,7 @@ class: fill
 
 # The D⁰ Peak on a Background of Random **Pairs**
 
-<div class="grid-2 gap-md mt-sm">
+<div class="grid-2 gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p13_d0_window.svg">
 
@@ -443,12 +444,13 @@ hideInToc: true
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # The ± of a Kept **Share**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p13_error_bar.svg">
 
@@ -1038,12 +1040,13 @@ class: fill
 -->
 
 ---
+class: fill
 hideInToc: true
 ---
 
 # The Shortest Possible Round Trip to **CERN**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <div>
 
@@ -1471,7 +1474,7 @@ class: fill
 
 # The First Website: **info.cern.ch**
 
-<div class="grid-side gap-md mt-sm">
+<div class="grid-side gap-md mt-sm fig-fill">
 
 <img class="fig fig-fill" src="/figures/viz_p13_first_website.svg">
 
