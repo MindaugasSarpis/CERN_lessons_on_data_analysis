@@ -98,38 +98,6 @@ Open the middle · Before or after? · Keep that half · Repeat
 
 ---
 hideInToc: true
----
-
-# The Largest Number, Step by **Step**
-
-<div class="note-text">Keep the largest so far; compare each next number with it.</div>
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-<v-clicks>
-
-| Number read | Larger than `largest`? | `largest` |
-|--|--|--|
-| 77 | the first | 77 |
-| 6 | no | 77 |
-| 156 | yes | 156 |
-| 106 | no | 156 |
-
-</v-clicks>
-
-</div>
-
-<div class="note-text mt-sm">3 comparisons for 4 numbers.</div>
-
-<!--
-**Do:** four clicks, one row each. The numbers are the elevations of Kaunas, Klaipėda, Vilnius and Šiauliai, in metres.
-**Ask:** one student reads `largest` aloud after each row.
-**Say:** a comparison and a jump back to the next number: a processor does little more than this.
-(~1.5 min)
--->
-
----
-hideInToc: true
 class: fill
 ---
 
@@ -146,53 +114,40 @@ class: fill
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # A Loop Reads the Cells in **Order**
 
-```py {monaco-run} {autorun:false}
-elevations = [15, 64, 6, 153, 166, 106, 58, 60, 168, 5, 3,
-              37, 35, 69, 111, 77, 106, 73, 59, 133, 156, 111]
-largest = elevations[0]
-steps = 0
-for value in elevations[1:]:
-    steps = steps + 1
-    if value > largest:
-        largest = value
-print(largest, steps)        # 168 21
-```
+<div class="note-text">The elevations in metres of the 22 stations with the code LH, in the file's order. <code>[1:]</code>: from the second value on.</div>
 
-<div class="note-text mt-sm">The elevations in metres of the 22 stations with the code LH. <code>[1:]</code>: from the second value on.</div>
+<TraceLoop mode="max" src="p6_lh22" values="stations" field="elev" name="elevations" unit="m" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** how many comparisons for 22 values? 21.
-**Say:** `steps` is a counter: one more each time round the loop. 168 m is DUKSTAS.
+**Ask:** before each "step": is the next value larger than `largest`?
+**Do:** "step" four times: 64 (VEJAYCHAY) is larger, 6 is not, 153 and 166 are; `steps` reads 4. "run": 168 m at cell 8, DUKSTAS, and no change after; printed `168 21`.
+**Say:** keep the largest so far, compare each next value with it. `steps` is a counter: one more each time round the loop. 22 values, 21 comparisons. A comparison and a jump back to the next value: a processor does little more than this.
 **If asked:** 21 of the 22 are in Lithuania; SOVETSK lies across the Nemunas, in Russia.
-(~2 min)
+(~3 min)
 -->
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # One Station Found by **Scanning**
 
-```py {monaco-run} {autorun:false}
-wanted = "LH000026730"
-steps = 0
-for station in ids:          # the 22 ids with the code LH
-    steps = steps + 1
-    if station == wanted:
-        break
-print(steps)                 # 21
-```
+<div class="note-text">Vilnius: 21 steps among the 22, 41 656 in the file; an absent id, 133 041. <code>break</code>: leave the loop.</div>
 
-<div class="note-text mt-sm">Among the 22: 21 steps. In the whole list: 41 656. For an id that is not there: 133 041. <code>break</code>: leave the loop.</div>
+<TraceLoop mode="find" src="p6_lh22" values="stations" field="id" name="ids" targets="LH000026502 LH000026730 LH000026731" class="fig-fill mt-sm" />
 
 <!--
 **Say:** a **scan**: read from the top until it is found.
-**Ask:** and for an id that is not in the list? Every id is read: 22 here, 133 041 in the file.
-(~2.5 min)
+**Ask:** before each "run": how many steps? PALANGA is the first id: 1. VILNIUS: 21. `LH000026731`, not a station: every id is read, 22.
+**Do:** "PALANGA", "step": found, `break` lit, printed `1`. "VILNIUS", "run": 21. "not in the list", "run": `break` stays dim to the end, printed `22`.
+**Say:** the whole file reads 41 656 ids to reach Vilnius, and 133 041 for an id that is not there.
+(~3 min)
 -->
 
 ---
@@ -295,7 +250,7 @@ clicks: 3
 <img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p06_halving_22_3.svg">
 <img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p06_halving_22_4.svg">
 
-<div class="note-text mt-sm">Read the middle id. Equal to the wanted one: found. Smaller: keep the right half. Larger: keep the left half. 4 steps, not 21.</div>
+<div class="note-text mt-sm">Read the middle id. Equal to the wanted one: found. Smaller: keep the right half. Larger: keep the left half. 4 steps; a scan, 21.</div>
 
 <!--
 **Do:** three clicks, one row each: the 11th, NIDA `…603`, smaller, keep the right; the 17th, UTENA `…633`, smaller; the 20th, LAZDIJAI `…728`, smaller; the 21st, VILNIUS `…730`, found. Ids left: 22, 11, 5, 2.
@@ -444,7 +399,7 @@ hideInToc: true
   266\,082 < 2^{19} = 524\,288 : \; \text{at most} \; 19
 " />
 
-<div v-click="5" class="note-text mt-sm">Twice the ids: one step more; for a scan, up to 133 041 more.</div>
+<div v-click="5" class="note-text mt-sm">A scan of 266 082 ids: up to 266 082 steps.</div>
 
 <!--
 **Say:** fewer than one id left means none left: the search has ended. So look for the first power of 2 above N; its k is the most steps.
@@ -976,24 +931,18 @@ hideInToc: true
 
 ---
 hideInToc: true
-clicks: 7
+class: demo
 ---
 
 # Merging Two Sorted **Lists**
 
-<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p06_merge_two_0.svg">
-<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p06_merge_two_1.svg">
-<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p06_merge_two_2.svg">
-<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p06_merge_two_3.svg">
-<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p06_merge_two_4.svg">
-<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p06_merge_two_5.svg">
-<img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p06_merge_two_6.svg">
-<img v-if="$clicks === 7" class="fig fig-fill mt-sm" src="/figures/viz_p06_merge_two_7.svg">
+<div class="note-text">Compare the two fronts, take the smaller. Each comparison places one value.</div>
 
-<div class="note-text mt-sm">Compare the two fronts, take the smaller. 7 comparisons for 8 values.</div>
+<SortSteps src="p6_sort" algorithm="merge" last-merge sync-id="Two" class="fig-fill mt-sm" />
 
 <!--
-**Do:** seven clicks: 3, 6, 15, 58, 60, 77, 106 each placed after one comparison; with the seventh, 156 is moved without one.
+**Ask:** before the first press: which value goes first, and which is compared with which?
+**Do:** "compare" seven times: 3, 6, 15, 58, 60, 77, 106 each placed after one comparison; with the seventh, 156 moves without one. 7 comparisons, at most 8 − 1 = 7. Then "32", "run": 31, at most 31.
 **Say:** each comparison places one value, so merging N values takes fewer than N comparisons.
 (~2 min)
 -->
@@ -1092,7 +1041,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Many Lookups: a Scan Each, or a Sort **First**
+# After How Many Lookups a Sort First Costs **Less**
 
 <div class="note-text">A scan: 66 521 comparisons on average. Halving: at most 18. Merge sort, once: 2 096 728.</div>
 
@@ -1273,7 +1222,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# A List Twice as **Long**
+# All-Pairs Time on Twice the **Rows**
 
 <QuickCheck>
 <template #task>
@@ -1476,7 +1425,7 @@ hideInToc: true
   131\,072 \; \text{ids:} \; 65\,536 , \; 32\,768 , \; \ldots , \; 2 , \; 1 , \; 0 \; \text{left} : \; 18 \; \text{steps}
 " />
 
-<div class="note-text mt-md">The last commit left is the answer. The last id left still has to be read.</div>
+<div class="note-text mt-md">The one commit left broke the result: no test needed. The one id left is read: the wanted id may be absent.</div>
 
 <!--
 **Say:** the commits left after each test, the larger half each time: 49 945, 24 973, 12 487, 6244, 3122, 1561, 781, 391, 196, 98, 49, 25, 13, 7, 4, 2, 1. The tested commit may be the one that broke the result, so it stays in its half; a search drops the id it has read.

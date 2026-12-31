@@ -15,6 +15,12 @@
                of the 16 and the 32 bars, which carry no names)
     algorithm  "selection", "merge" or "insertion": one per slide
     size       the bars shown first: 8 (default), 16 or 32
+    lastMerge  (merge) only the last merge: the two sorted halves, already
+               sorted, over the run they merge into; the comparisons count
+               from 0 at the first comparison of that merge, and the readout
+               gives the most a merge of N values needs, N − 1; no count at
+               the row's end (the readout has it); at 8 bars a heading
+               "elevation (m)" in place of the names
     syncId     a suffix for a second copy on one slide
 
   The picture is a function of (algorithm, size, comparisons made): the sort
@@ -45,6 +51,9 @@
       16 bars 38 and 24; 32 bars 181 and 151
     merge: 8 bars 15 = 4 + 4 + 7, at most 3 × 8 = 24; 16 bars 42 = 8 + 10 +
       14 + 10, at most 64; 32 bars 116 = 16 + 20 + 27 + 22 + 31, at most 160
+    last merge: 8 bars 7 (3, 6, 15, 58, 60, 77, 106 each after one
+      comparison, 156 without), at most 7; 16 bars 10, at most 15; 32 bars
+      31, at most 31
 -->
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -61,6 +70,7 @@ const props = defineProps({
   src: { type: String, required: true },
   algorithm: { type: String, required: true },
   size: { type: Number, default: 8 },
+  lastMerge: { type: Boolean, default: false },
   syncId: { type: String, default: '' },
 })
 
@@ -162,9 +172,15 @@ const sorted = computed(() => {
   const v = items.value.map((x) => x.elev)
   return props.algorithm === 'merge' ? merge(v) : props.algorithm === 'insertion' ? insertion(v) : selection(v)
 })
-const total = computed(() => sorted.value.frames.length - 1)
+// last merge: the frames before the first comparison of the last level are skipped; `done` counts from there
+const offset = computed(() => {
+  if (!(isMerge.value && props.lastMerge)) return 0
+  const first = sorted.value.frames.findIndex((f) => f.level === sorted.value.levels)
+  return Math.max(0, first - 1)
+})
+const total = computed(() => sorted.value.frames.length - 1 - offset.value)
 const done = computed(() => Math.min(state.done, total.value))
-const frame = computed(() => sorted.value.frames[done.value])
+const frame = computed(() => sorted.value.frames[offset.value + done.value])
 const ended = computed(() => done.value === total.value)
 
 // the file's counts against the sorts run here
@@ -231,7 +247,9 @@ const readout = computed(() => {
     { label: 'bars', value: fmt(n.value) },
     { label: 'comparisons', value: fmt(done.value), tone: 'accent' },
   ]
-  if (isMerge.value) {
+  if (isMerge.value && props.lastMerge) {
+    rows.push({ label: 'at most', value: `${fmt(n.value)} − 1 = ${fmt(n.value - 1)}` })
+  } else if (isMerge.value) {
     rows.push({ wide: levelSum.value })
     rows.push({ label: 'at most', value: `${fmt(sorted.value.levels)} × ${fmt(n.value)} = ${fmt(sorted.value.levels * n.value)}` })
   } else {
@@ -312,17 +330,20 @@ const mergeRows = computed(() => {
   const { w, h } = box
   const f = frame.value
   const L = sorted.value.levels
-  const withNames = n.value <= 8
+  const last = props.lastMerge
+  const withNames = n.value <= 8 && !last
   const values = n.value <= 8
-  const headRoom = withNames ? 36 : setLabel.value ? 20 : 0
-  const rh = (h - headRoom - 4) / (L + 1)
+  const headRoom = withNames ? 36 : setLabel.value || last ? 20 : 0
+  const first = last ? L - 1 : 0                              // the first row drawn
+  const rh = (h - headRoom - 4) / (L + 1 - first)
   const slot = (w - 44) / n.value
   const barMax = Math.max(6, rh - (values ? 18 : 4) - 12)
   // a bar of row l - 1 that has already gone down to row l
   const below = (l) => new Set(l < L ? f.rows[l + 1].filter((id) => id != null) : [])
   const rows = f.rows.map((row, l) => {
+    if (l < first) return null
     const gone = below(l)
-    const yBase = headRoom + (l + 1) * rh - 10
+    const yBase = headRoom + (l + 1 - first) * rh - 10
     const cells = row.map((id, p) => {
       if (id == null) return null
       const bh = Math.max(2, (barMax * Math.max(0, items.value[id].elev)) / top.value)
@@ -342,12 +363,12 @@ const mergeRows = computed(() => {
     const run = 2 ** l
     const runs = []
     for (let at = 0; at < n.value; at += run) if (l > 0 && row[at] != null) runs.push({ key: `${l}-${at}`, x1: 4 + at * slot + slot * 0.1, x2: 4 + (at + run) * slot - slot * 0.1, y: yBase + 4 })
-    return { l, cells, runs, yBase, count: l > 0 && f.counts[l] > 0 ? fmt(f.counts[l]) : '', xCount: w - 4 }
-  })
+    return { l, cells, runs, yBase, count: l > 0 && f.counts[l] > 0 && !last ? fmt(f.counts[l]) : '', xCount: w - 4 }
+  }).filter(Boolean)
   const names = withNames ? items.value.map((x, id) => ({ id, name: x.name, x: 4 + id * slot + slot / 2, y: id % 2 ? 30 : 14 })) : []
   return { rows, names }
 })
-const label = computed(() => (ready.value ? `${props.algorithm} sort on ${fmt(n.value)} elevations after ${fmt(done.value)} comparisons` : ''))
+const label = computed(() => (ready.value && props.lastMerge && isMerge.value ? `the last merge of ${fmt(n.value)} elevations after ${fmt(done.value)} comparisons` : ready.value ? `${props.algorithm} sort on ${fmt(n.value)} elevations after ${fmt(done.value)} comparisons` : ''))
 </script>
 
 <template>
@@ -358,6 +379,7 @@ const label = computed(() => (ready.value ? `${props.algorithm} sort on ${fmt(n.
         <g v-if="box.w > 0">
           <text v-for="t in mergeRows.names" :key="t.id" class="ss-name" :x="t.x" :y="t.y" text-anchor="middle">{{ t.name }}</text>
           <text v-if="!mergeRows.names.length && setLabel" class="ss-set" x="4" y="13">{{ setLabel }}: elevation (m)</text>
+          <text v-else-if="lastMerge && !setLabel" class="ss-set" x="4" y="13">elevation (m)</text>
           <g v-for="row in mergeRows.rows" :key="row.l">
             <g v-for="c in row.cells" :key="c.key" class="ss-bar" :class="{ cmp: c.cmp, sorted: c.taken || (!c.gone && !c.cmp), gone: c.gone }">
               <rect :x="c.x" :y="c.y" :width="c.w" :height="c.h" />

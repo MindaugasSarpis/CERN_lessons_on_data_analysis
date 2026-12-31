@@ -31,44 +31,44 @@ many machines); Machine Learning (a dict of counts; pairs of words).
 
 1. **The data and the question** (slides 1–4): the station list of
    GHCN-Daily; Vilnius among 133 041 stations.
-2. **Searching** (slides 5–22): what an algorithm is; the largest number,
-   step by step; a list as numbered cells; a loop with a counter; a scan
-   and its steps for N ids; how two ids compare; halving on the 22 LH
+2. **Searching** (slides 5–21): what an algorithm is; a list as numbered
+   cells; a loop that keeps the largest value, turn by turn (demo); a scan
+   for one id (demo) and its steps for N ids; how two ids compare; halving on the 22 LH
    stations, in Python, and on the whole list (demo); log₂ N and the most
    steps halving needs; the file out of order (demo) and the check of the
    order.
-3. **A dict** (slides 23–34): a `dict`; a hash as arithmetic on codes;
+3. **A dict** (slides 22–33): a `dict`; a hash as arithmetic on codes;
    sixteen buckets; lookups (demo) and the comparisons in a bucket; list,
    sorted list and dict compared; a tally per country code (demo); the
    machine check.
-4. **Sorting** (slides 35–50): eight stations; eight volunteers sorted by
+4. **Sorting** (slides 34–49): eight stations; eight volunteers sorted by
    height (with the room); selection sort, its demo and its triangle of
-   comparisons; merging; merge sort, its demo and its count; many lookups,
+   comparisons; merging two sorted lists (demo); merge sort, its demo and its count; many lookups,
    with the sort counted; the two ends of the sorted elevations; the median and a percentile
    (demo).
-5. **Cost** (slides 51–58): the logarithmic axis; N, N log₂ N and all
+5. **Cost** (slides 50–57): the logarithmic axis; N, N log₂ N and all
    pairs (demo); a run time predicted from a smaller run; track finding at
    LHCb; the answer; the recap.
-6. **For the Curious** (59–68), with the nearest pair of stations;
-   **Check Yourself** (69–75); Glossary.
+6. **For the Curious** (58–67), with the nearest pair of stations;
+   **Check Yourself** (68–74); Glossary.
 
-Five **Quick Check** slides (12, 20, 29, 46, 55) state a task; the answer
+Five **Quick Check** slides (11, 19, 28, 45, 54) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
 
 | Notion | Slides | The number |
 |--|--|--|
-| the mean of 1 to *N*, (1 + *N*) ÷ 2 | 11 | a scan: at most N = 133 041 steps, on average (1 + N) ÷ 2 = 66 521 |
-| log₂ *N*, the number of halvings | 16–18 | log₂ 12 = 3.58; log₂ 133 041 = 17.02 |
-| 2^k > *N*: k steps of halving are enough | 19 | 133 041 < 2¹⁸ = 262 144: 18 at most; 17 to Vilnius |
-| 1 + (others in the bucket) ÷ 2, the comparisons of a lookup | 28 | 22 ids in 16 buckets: 1.7 (counted 1.8); 133 041 in 262 144: 1.25 (counted 1.25) |
-| the pairs among N, N (N − 1) ÷ 2 | 40–41 | 8 × 7 ÷ 2 = 28; 133 041 × 133 040 ÷ 2 = 8 849 887 320 |
-| levels × N, the bound of merge sort | 45 | 3 × 8 = 24 (counted 15); 18 × 133 041 = 2 394 738 (counted 2 096 728) |
-| the sort shared by many lookups | 47 | 2 096 728 ÷ (66 521 − 18) = 31.5: cheaper from the 32nd lookup on |
-| a run time predicted by N² | 54 | 33.26² = 1106; 1106 × 0.14 s = 155 s = 2.6 min |
+| the mean of 1 to *N*, (1 + *N*) ÷ 2 | 10 | a scan: at most N = 133 041 steps, on average (1 + N) ÷ 2 = 66 521 |
+| log₂ *N*, the number of halvings | 15–17 | log₂ 12 = 3.58; log₂ 133 041 = 17.02 |
+| 2^k > *N*: k steps of halving are enough | 18 | 133 041 < 2¹⁸ = 262 144: 18 at most; 17 to Vilnius |
+| 1 + (others in the bucket) ÷ 2, the comparisons of a lookup | 27 | 22 ids in 16 buckets: 1.7 (counted 1.8); 133 041 in 262 144: 1.25 (counted 1.25) |
+| the pairs among N, N (N − 1) ÷ 2 | 39–40 | 8 × 7 ÷ 2 = 28; 133 041 × 133 040 ÷ 2 = 8 849 887 320 |
+| levels × N, the bound of merge sort | 44 | 3 × 8 = 24 (counted 15); 18 × 133 041 = 2 394 738 (counted 2 096 728) |
+| the sort shared by many lookups | 46 | 2 096 728 ÷ (66 521 − 18) = 31.5: cheaper from the 32nd lookup on |
+| a run time predicted by N² | 53 | 33.26² = 1106; 1106 × 0.14 s = 155 s = 2.6 min |
 
-The median and a percentile (slides 49–50) are known; here they are read off
+The median and a percentile (slides 48–49) are known; here they are read off
 a sorted list of 128 304 elevations: 0.25 × 128 304 = 32 076 places: 106.4 m.
 
 **The course's rule for a percentile**, used by every data script of the
@@ -114,19 +114,23 @@ coordinates. The lecture says "the 22 stations with the code LH".
 Vilnius, `LH000026730  54.6331   25.1000  156.0    VILNIUS
 GSN     26730`, is line 41 656.
 
-### Searching (slides 5–22)
+### Searching (slides 5–21)
 
 An algorithm is a finite list of exact steps from an input to an output.
 Finding a word in a paper dictionary of about 1000 pages by opening the
 middle, keeping the half that holds the word and repeating takes about 10
-openings, since 2¹⁰ = 1024. The largest of four numbers (77, 6, 156, 106:
-the elevations of Kaunas, Klaipėda, Vilnius and Šiauliai) takes 3
-comparisons; of the 22 LH elevations, 21 comparisons give 168 m, DUKSTAS.
+openings, since 2¹⁰ = 1024.
 
 A list is stored as an array: values in numbered cells, side by side.
 Python numbers the cells from 0, so cell 41 655 is line 41 656. Reading any
 cell costs one step, because its place in memory is the start plus its
 number times the size of a cell; halving depends on that.
+
+The largest of the 22 LH elevations takes one pass: keep the largest so
+far and compare each next value with it. `largest` starts at the first
+value, 15 m (PALANGA), and changes four times, to 64, 153, 166 and 168 m
+(DUKSTAS, cell 8); after that no value is larger. 22 values, 21
+comparisons; the counter `steps` gains one each time round the loop.
 
 A scan reads from the top until it finds the id: 21 steps for Vilnius
 among the 22, 41 656 in the whole list, 133 041 for an id that is not
@@ -151,7 +155,7 @@ Vilnius takes 17 steps (ids left 133 041, 66 520, 33 260, 16 629, 8314,
 most any id needs. 65 536 ids are found in 17 steps, 1970 in 18; the mean
 is 16.03.
 
-Slide 17 lists the ids left before each step of the longest search. A
+Slide 16 lists the ids left before each step of the longest search. A
 step reads the middle id, drops it and one side, so what stays is at most
 half of what was left, rounded down: of 33 260 ids the middle is the
 16 630th, with 16 629 before it and 16 630 after.
@@ -181,7 +185,7 @@ Halving on the file as it comes misses 1192 of the 133 041 ids and reports
 each as not there; after sorting it misses none. Vilnius is line 41 656 in
 the file and in the sorted list alike.
 
-The demo of slide 21 runs the loop on the file as it comes. For
+The demo of slide 20 runs the loop on the file as it comes. For
 `USS0010K06S`, line 129 753, it takes 17 steps; at step 14, with 15 ids
 left, the middle is `USS0010k05s` at line 129 752, which compares as
 larger, so the left half is kept and the wanted id is dropped; steps 15 to
@@ -191,14 +195,14 @@ Vilnius the file as it comes gives the right answer, 17 steps to line
 41 656: 131 849 of the 133 041 ids are still found, so the fault does not
 show on a few tries.
 
-Slide 22 checks the order: one pass over the list, each id compared with
+Slide 21 checks the order: one pass over the list, each id compared with
 the one before it, counts the places where an id is smaller. For the whole
 file that is 133 040 comparisons and 8 breaks, against 2 096 728
 comparisons to merge sort the ids when shuffled; no break means that
 halving can be trusted. On the three lines 129 751 to 129 753 (`USS0010K02S`,
 `USS0010k05s`, `USS0010K06S`) it counts 1, on the 22 LH ids 0.
 
-### A dict (slides 23–34)
+### A dict (slides 22–33)
 
 A dict holds pairs `key: value`; a list finds a value by its number, a
 dict by its key. A key that is not there gives `KeyError`.
@@ -247,7 +251,7 @@ holds 7, and a lookup compares 1.25. Python's hash for text, SipHash
 (siphash13 since Python 3.11), spreads keys further, and its table grows
 as keys are added.
 
-Slide 28 derives the "about one" of a dict. A lookup in a bucket is a
+Slide 27 derives the "about one" of a dict. A lookup in a bucket is a
 short scan: in bucket 7, with four ids, 1, 2, 3 and 4 comparisons, on
 average 2.5. That is one comparison for the id itself plus half of the
 three others, since on average half of them stand before it. If the hash spreads the ids evenly, an id shares its bucket
@@ -285,7 +289,7 @@ MX 5249, IN 3807, SW 1721, SF 1166, RS 1123, GM 1120; LH 22; 40 codes have
 one station each. One scan of the file per code would take 218 × 133 041 =
 29 002 938 steps.
 
-### The machine check (slides 33–34)
+### The machine check (slides 32–33)
 
 By kind ([Course map of the checks](../checks.md)): verification, three
 methods with one count (1403) and the comparisons of the scan and of the
@@ -335,7 +339,7 @@ found its repeated ids with `ids.count(x)` for each of the 2000 lines, a
 scan of 2000 for each: 4 million comparisons, harmless at this size and a
 cost that grows as N².
 
-The check on slide 34, with the three scripts below:
+The check on slide 33, with the three scripts below:
 
 | Method | Comparisons | Seconds | In the list |
 |--|--|--|--|
@@ -470,7 +474,7 @@ order the two read different middles.
     The seconds of these runs differ from the table's, which are the
     fastest of several repeats taken by the data script (below).
 
-### Sorting (slides 35–50)
+### Sorting (slides 34–49)
 
 The eight stations of the sorting part, in file order: PALANGA 15.0,
 KLAIPEDA 6.0, SIAULIAI 106.0, PANEVEZYS 58.0, BIRZAI 60.0, NIDA 3.0,
@@ -486,7 +490,7 @@ comparisons are a staircase; two staircases make an 8 × 7 rectangle of 56,
 so one is 28, the number of pairs among eight. For N values the count is
 (N − 1) + (N − 2) + … + 1 = N (N − 1) ÷ 2: 496 for 32, 8 849 887 320 for
 133 041, about half of N². The loop in Python is the first slide of For
-the Curious (slide 60), and Seminar 12 types it. In the demo, four times
+the Curious (slide 59), and Seminar 12 types it. In the demo, four times
 the bars (32 against 8) gives 496 ÷ 28 = 17.7 times the comparisons, close to
 4² = 16.
 
@@ -513,7 +517,7 @@ Halving needs the list sorted, and the sort has its own cost, once. A scan
 reads 66 521 ids on average, a halving at most 18, so each lookup saves
 66 503; the merge sort of the shuffled ids makes 2 096 728 comparisons, and
 2 096 728 ÷ 66 503 = 31.5: from the 32nd lookup on, sorting first costs
-less (slide 47).
+less (slide 46).
 
 | Lookups | A scan each (66 521 on average) | The sort, then at most 18 steps each |
 |--|--|--|
@@ -553,7 +557,7 @@ real values the 64 152nd and the 64 153rd are both 269.4 m); the mean
 106.4 m (0.25 × 128 304 = 32 076: the 32 076th and 32 077th are both
 106.4 m), the 75th 607.0 m.
 
-The demo of slide 50 moves the share along the sorted values: 0.75 ×
+The demo of slide 49 moves the share along the sorted values: 0.75 ×
 128 304 = 96 228 places, 607.0 m; 0.9 × 128 304 = 115 473.6, so the
 115 474th value, 1461.0 m. The mean, 496.2 m, lies between the values at
 70% (485.9 m) and 71% (503.2 m): 90 483 of the 128 304 values, 70.5%, are
@@ -561,7 +565,7 @@ below it. With the 4737 marks put back the list has 133 041 values, the
 first 4737 of them −999.9 m: the value at 3% is −999.9 m, at 4% 0.0 m, and
 91 495 values, 68.8%, are below the mean of 443.0 m.
 
-### Cost (slides 51–58)
+### Cost (slides 50–57)
 
 The cost of an algorithm is how its steps grow with N. On a logarithmic
 axis each mark is ten times the one below, so the four counts for the
@@ -582,7 +586,7 @@ From 1000 to 2000 values the three grow 2, 2.2 and 4 times; from 1000 to
 program that compares every pair of rows and takes 10 s takes about 40 s
 on twice the rows.
 
-Slide 54 predicts a run time from a smaller run. Selection sort of 4000
+Slide 53 predicts a run time from a smaller run. Selection sort of 4000
 ids makes 4000 × 3999 ÷ 2 = 7 998 000 comparisons and took 0.14 s. Twice
 the ids, four times the comparisons: 0.56 s predicted for 8000, 0.63 s
 measured, 12% more. The whole list is 133 041 ÷ 4000 = 33.26 times as
@@ -609,7 +613,7 @@ sorted; a dict reads about one and needs a hash and buckets. The slide's figure 
 per country code; the last sentence, that every step ran on one core, one
 after another, leads to work that is split.
 
-### For the Curious (slides 59–68)
+### For the Curious (slides 58–67)
 
 The nearest pair of the 22 LH stations takes 22 × 21 ÷ 2 = 231 distances:
 PALANGA and KLAIPEDA, 26.1 km. For the 133 041 stations all pairs are
@@ -618,7 +622,7 @@ distances a second (measured on the 1 028 895 pairs of Germany's airports,
 below). In the whole list the answer is 0 km: 1321 places carry two or
 more ids (2749 stations).
 
-Slide 65 halves a history of commits. ROOT's has 99 890 (21 December 2026);
+Slide 64 halves a history of commits. ROOT's has 99 890 (21 December 2026);
 if one of them broke a result, testing the middle one tells which half it
 is in. The tested commit may be the one, so it stays in its half: 99 890,
 49 945, 24 973 … 2, 1, 17 tests. The last commit left needs no test, since
@@ -649,11 +653,11 @@ lecture's id, not its week):
 
 ??? info "For the lecturer"
 
-    **Props:** a paper dictionary of about 1000 pages (slide 6). Slide 37
+    **Props:** a paper dictionary of about 1000 pages (slide 6). Slide 36
     needs eight volunteers and nothing else.
 
-    **Before the lecture:** press one ▶ (slide 9) so that the browser's
-    Python is loaded. For slide 34, the folder of the three scripts above
+    **Before the lecture:** press one ▶ (slide 14) so that the browser's
+    Python is loaded. For slide 33, the folder of the three scripts above
     with `ghcnd-stations.txt` and `ids2000.txt` (made by `make2000.py` of
     Seminar 12), and a terminal open in it; the run times differ on the
     lecturer's laptop: run `p6_06_algorithms_and_data_structures.py
@@ -662,20 +666,20 @@ lecture's id, not its week):
     **The machine check:** run the student's prompt on the room's own chat
     tools before the lecture (the recorded runs used no chat
     product, and another tool may answer otherwise)
-    and replace the machine's line of slide 33 if
-    the answer differs. If a tool scans a list, slide 33 shows that line,
+    and replace the machine's line of slide 32 if
+    the answer differs. If a tool scans a list, slide 32 shows that line,
     and its caption reads it: for each wanted id, a scan of the list.
 
-    **Skip list, in this order:** the 32-bar runs of slides 39 and 44; the
-    bucket-count presses of slide 27 (slide 28 has 8 and 16 buckets); the
-    presses of slide 50 after "with the marks"; the second id of slide 21.
+    **Skip list, in this order:** the 32-bar runs of slides 38, 41 and 43; the
+    bucket-count presses of slide 26 (slide 27 has 8 and 16 buckets); the
+    presses of slide 49 after "with the marks"; the second id of slide 20.
 
-    **A Business School block** can take slides 1–34 alone (Searching, A
-    Dict and the machine check, 71.5 min); slide 56 is the physics-specific
+    **A Business School block** can take slides 1–33 alone (Searching, A
+    Dict and the machine check, 71.5 min); slide 55 is the physics-specific
     one.
 
-    **Demos:** eight slides of the main path carry one (16, 21, 27, 32,
-    39, 44, 50, 53) and slide 61 of For the Curious; each has a reset
+    **Demos:** eleven slides of the main path carry one (8, 9, 15, 20,
+    26, 31, 38, 41, 43, 49, 52) and slide 60 of For the Curious; each has a reset
     button, and the presses are in the slide's note. A demo's state is the
     same in the presenter window and on the projector.
 
