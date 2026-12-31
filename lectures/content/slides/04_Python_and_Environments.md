@@ -1556,7 +1556,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A float holds the nearest binary fraction. <code>sum</code> adds with compensation; the loop does not.</div>
+<div class="note-text mt-sm">A float holds the nearest binary fraction. <code>sum</code> adds with compensation since Python 3.12; the loop does not.</div>
 
 ---
 hideInToc: true

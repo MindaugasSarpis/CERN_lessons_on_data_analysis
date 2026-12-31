@@ -539,10 +539,15 @@ year, mo,source_dataset, region, extent,   area
     def mean_of(rows, first, last):
         total = 0.0
         count = 0
-        for year, extent in rows:
-            if first <= year <= last and extent >= 0:
-                total = total + extent
-                count = count + 1
+        for row in rows:
+            if row[0] < first:
+                continue
+            if row[0] > last:
+                continue
+            if row[1] < 0:
+                continue
+            total = total + row[1]
+            count = count + 1
         return total / count, count
     ```
 
@@ -550,9 +555,14 @@ year, mo,source_dataset, region, extent,   area
     import ice
 
     rows = ice.read_extent("N_12_extent_v4.0.csv")
-    used = [r for r in rows if r[1] >= 0]
+    extents = []
+    used = []
+    for row in rows:
+        extents.append(row[1])
+        if row[1] >= 0:
+            used.append(row[1])
     print("rows read", len(rows), "used", len(used))
-    print("smallest", min(r[1] for r in rows))
+    print("smallest", min(extents))
     early, n1 = ice.mean_of(rows, 1978, 1987)
     late, n2 = ice.mean_of(rows, 2016, 2025)
     print("1978-1987", round(early, 2), "from", n1)
@@ -569,6 +579,9 @@ year, mo,source_dataset, region, extent,   area
     2016-2025 11.73 from 10
     change -1.61 in 38 years; -0.42 per decade
     ```
+
+    `return total / count, count` hands back two results; `early, n1 = ...`
+    names them in the same order.
 
     −0.42 million km² per decade: the middles of the two ten-year windows,
     1978–1987 and 2016–2025, are 38 years apart. December
