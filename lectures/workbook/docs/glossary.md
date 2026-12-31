@@ -117,7 +117,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | `data/processed/` | The folder of cleaned copies written by a script; safe to delete and rebuild. | Lecture 1 (2026), slide 13 |
 | `data/raw/` | The folder of files as received, never edited; they cannot be made again. | Lecture 1 (2026), slide 13; also Lecture 2 (2026), slide 36 |
 | decimal comma | A comma as the decimal sign, `6,3` for 6.3, in spreadsheets with European settings. | Lecture 1 (2026), slide 11; also Lecture 2 (2026), slide 28 |
-| degree | The highest power of a polynomial. | [Lecture 9, slide 50](lectures/lecture_9.md) |
+| degree | The highest power of a polynomial. | [Lecture 9, slide 51](lectures/lecture_9.md) |
 | degrees of freedom | The number of points minus the number of parameters fitted. | [Lecture 9, slide 43](lectures/lecture_9.md) |
 | delete and rebuild | The reproducibility test: delete `data/processed/` and `results/`, rebuild both with one command. | Lecture 1 (2026), slide 28 |
 | density | A bin's share divided by the bin width: share per unit of the value. | [Lecture 6, slide 16](lectures/lecture_6.md); also Lecture 7 (2026), slide 35, Lecture 8 (2026), slide 39 |
@@ -309,7 +309,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | ordinal | Categories with an order, such as grades from low to high: ranked, not averaged. | Lecture 2 (2026), slide 22; also Lecture 7 (2026), slide 27 |
 | out of date | A target older than one of its inputs: its step must run again. | [Lecture 11, slide 21](lectures/lecture_11.md); also Lecture 9 (2026), slide 81 |
 | outlier | A value far from the rest. | [Lecture 7, slide 29](lectures/lecture_7.md) |
-| overfitting | Fitting the scatter: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 50](lectures/lecture_9.md); also Lecture 9 (2026), slide 67 |
+| overfitting | Fitting the scatter: too many parameters, a curve through every point, a wild forecast. | [Lecture 9, slide 51](lectures/lecture_9.md); also Lecture 9 (2026), slide 67 |
 | overflow | A result too large for its bits: it wraps around with no error, 127 + 1 = −128 in 8 bits. | [Lecture 2, slide 21](lectures/lecture_2.md); also Lecture 3 (2026), slide 29 |
 | overhead | The time spent starting and joining the parts of the work, not doing it. | [Lecture 13, slide 36](lectures/lecture_13.md) |
 
@@ -335,8 +335,8 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | pipe | A \| B: the standard output of A is the standard input of B. | [Lecture 3, slide 20](lectures/lecture_3.md); also Lecture 4 (2026), slide 24 |
 | plain text | A file readable by eye that opens in any editor and any language. | Lecture 1 (2026), slide 8 |
 | Poisson scatter | The scatter of a count about its expected value: ± √n. | [Lecture 8, slide 12](lectures/lecture_8.md) |
-| polynomial | A sum of powers of x, each with its own number: a + b x + c x². | [Lecture 9, slide 50](lectures/lecture_9.md) |
-| power law | y = c × x<sup>k</sup>: a straight line on log–log axes, with slope k. | [Lecture 9, slide 55](lectures/lecture_9.md) |
+| polynomial | A sum of powers of x, each with its own number: a + b x + c x². | [Lecture 9, slide 51](lectures/lecture_9.md) |
+| power law | y = c × x<sup>k</sup>: a straight line on log–log axes, with slope k. | [Lecture 9, slide 56](lectures/lecture_9.md) |
 | pretraining | Training a language model to predict the next token of a very large text. | [Lecture 14, slide 44](lectures/lecture_14.md) |
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Lecture 7, slide 37](lectures/lecture_7.md); also Lecture 8 (2026), slide 26 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | Lecture 9 (2026), slide 57 |
