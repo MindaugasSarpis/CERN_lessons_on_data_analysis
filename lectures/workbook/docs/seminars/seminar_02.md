@@ -337,7 +337,8 @@ included):
 ```
 
 1. **Predict.** Before anything is saved: the size of all 51 041 rows, in
-   bytes; by what factor a zip shrinks it; how much memory the spreadsheet
+   bytes, from the rows above, and one reason it may differ from the 6.1 MB
+   given; by what factor a zip shrinks it; how much memory the spreadsheet
    program holds with it open. Write each down with one reason.
 2. **Solve.** Save the file with the browser (right-click the address,
    **Save Link As...**, or open it and **Save Page As**). Measure four
@@ -407,8 +408,8 @@ what it does not know.
 
 Two pairs show their table "predicted | measured".
 
-**Ask the room:** whose prediction of the size was closest, and what did it
-assume?
+**Ask the room:** whose reason for the gap between the prediction and the
+6.1 MB held, and what did it assume?
 
 ??? note "Answer"
     Usually the pair that looked at the last rows as well as the first: a

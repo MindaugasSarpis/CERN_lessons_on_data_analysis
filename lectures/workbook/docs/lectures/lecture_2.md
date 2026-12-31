@@ -42,7 +42,7 @@ time of one access); From a Laptop to the Grid (cores, sizes).
    transistors; the CPU cycle; a toy CPU adds eight row lengths (demo); clock
    and cores; memory as numbered cells (demo); the machine check, with a
    list's addresses and an array's values between its two slides; the
-   transistor counts of four chips (all nine in For the Curious); nine on a
+   transistor counts of five chips (all nine in For the Curious); nine on a
    linear axis, the logarithmic axis, both axes (demo), the doublings; the EUV clip; Timepix4; memory from
    registers to tape; the time of one access (demo); the CERN Tape Archive.
 4. **Sizes and the operating system** (slides 64–74): prefixes; rows ×

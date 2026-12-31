@@ -35,7 +35,7 @@ hideInToc: true
 <DataCard id="lhcb-d0-401" deck="p2" />
 
 <!--
-**Say:** last week ended on how a machine holds a number in its bits; today's number is 1880.649, the first mass of this table. A line of a text file is bytes, and a rule kept elsewhere says what they mean; today a table of numbers from LHCb is followed down to its bytes, and then the machine that holds it.
+**Say:** last week ended on the size of the Vilnius file, 6 119 696 bytes, one byte a character; today's number is 1880.649, the first mass of this table. A line of a text file is bytes, and a rule kept elsewhere says what they mean; today a table of numbers from LHCb is followed down to its bytes, and then the machine that holds it.
 **Say:** each row is one candidate: a kaon and a pion found together, four numbers kept for it. Today only this matters: 91 583 rows, four numbers each.
 **If asked:** the mass peaks at 1865 MeV/c², the D⁰; `-100.0` marks a decay time that could not be computed. The record counts 53 948 events: one collision can give more than one pair.
 (~2.5 min)
