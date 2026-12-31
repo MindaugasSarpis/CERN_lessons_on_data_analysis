@@ -732,8 +732,9 @@ def _coin_outcomes():
         for c in range(2):
             both = r == 0 and c == 0
             x, y = x0 + c * w, y0 + r * h
-            ax.add_patch(Rectangle((x, y), w, h, fc=_tint(PICK, 0.30) if both else
-                                   _tint(FG, 0.04), ec=PICK if both else FG2,
+            # one cell of four: the mark (style.MARK), not a series colour
+            ax.add_patch(Rectangle((x, y), w, h, fc=_tint(style.MARK, 0.30) if both else
+                                   _tint(FG, 0.04), ec=style.MARK if both else FG2,
                                    lw=(2.0 if both else 1.0) * PT, zorder=4 if both else 2))
             style.dcode(ax, x + w / 2, y + h / 2 - (12 if both else 0), "HT"[r] + "HT"[c],
                         size=26, bold=True, color=FG, ha="center", va="center", zorder=5)
