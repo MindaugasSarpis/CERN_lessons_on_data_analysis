@@ -60,7 +60,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| calibration | Setting a detector's scale against something known, such as a known mass. | [Lecture 10, slide 38](lectures/lecture_10.md) |
+| calibration | Setting a detector's scale against something known, such as a known mass. | [Lecture 10, slide 39](lectures/lecture_10.md) |
 | candidate | A combination of particles that may come from the decay looked for. | [Lecture 10, slide 7](lectures/lecture_10.md); also [Lecture 13, slide 17](lectures/lecture_13.md) |
 | carry | The 1 passed to the next place when a column's sum is 2 or more. | [Lecture 2, slide 8](lectures/lecture_2.md) |
 | cause | A change in one thing that brings a change in another; a table alone does not show it. | [Lecture 7, slide 60](lectures/lecture_7.md) |
@@ -76,7 +76,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | classifier | A rule that gives each row a label from its features. | [Lecture 14, slide 6](lectures/lecture_14.md) |
 | clock | The pulse that sets a CPU's pace: 3 GHz is 3 billion ticks a second. | [Lecture 2, slide 43](lectures/lecture_2.md) |
 | clone | A copy of a remote repository with every commit. | [Lecture 5, slide 35](lectures/lecture_5.md) |
-| closure test | Running the analysis on a sample with a known answer and getting that answer back. | [Lecture 10, slide 56](lectures/lecture_10.md) |
+| closure test | Running the analysis on a sample with a known answer and getting that answer back. | [Lecture 10, slide 57](lectures/lecture_10.md) |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | Lecture 7 (2026), slide 54 |
 | column | What one field of every row records, with its name and its unit. | [Lecture 1, slide 41](lectures/lecture_1.md) |
 | command | A typed line: the program's name, then its options and arguments. | [Lecture 3, slide 12](lectures/lecture_3.md) |
@@ -211,7 +211,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | `if` | Chooses a block: conditions are tried from the top; the first `True` one runs. | Lecture 5 (2026), slide 25 |
 | `import` | Finds a module, runs it once and gives it a name. | Lecture 5 (2026), slide 40 |
 | independent | When $B$ says nothing about $A$: $P(A \mid B) = P(A)$, so $P(A \text{ and } B) = P(A)\,P(B)$. | Lecture 8 (2026), slide 32 |
-| independent analysis | A second team doing the analysis alone, compared only at the end. | [Lecture 10, slide 58](lectures/lecture_10.md); also [Lecture 11, slide 50](lectures/lecture_11.md) |
+| independent analysis | A second team doing the analysis alone, compared only at the end. | [Lecture 10, slide 59](lectures/lecture_10.md); also [Lecture 11, slide 50](lectures/lecture_11.md) |
 | independent events | B says nothing about A: P(A \| B) = P(A). | [Lecture 7, slide 46](lectures/lecture_7.md) |
 | independent measurements | Measurements whose errors do not depend on one another. | [Lecture 8, slide 31](lectures/lecture_8.md) |
 | information | What the symbols say once their kind, source, row and unit are known. | Lecture 2 (2026), slide 7 |
@@ -380,7 +380,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | reproducibility | Anyone can rebuild the result from the file as received, the code and the versions. | Lecture 1 (2026), slide 8 |
 | reproducible | The same data and the same code give the same result. | [Lecture 11, slide 50](lectures/lecture_11.md) |
 | residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | Lecture 9 (2026), slide 66 |
-| resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | [Lecture 10, slide 73](lectures/lecture_10.md) |
+| resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | [Lecture 10, slide 74](lectures/lecture_10.md) |
 | result | A number with its ± and how it was made. | [Lecture 1, slide 68](lectures/lecture_1.md) |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | Lecture 1 (2026), slide 27 |
 | review | Reading a pull request's diff and saying what must change before it is merged. | [Lecture 5, slide 42](lectures/lecture_5.md) |

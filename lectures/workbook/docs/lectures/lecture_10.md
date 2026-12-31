@@ -46,20 +46,21 @@ classes in one column; checks fixed before the result).
    and the pull in one bin; χ²; one step downhill; the fitted model and
    its pulls, from the background line alone (demo); the fitted numbers and their ±; the mass against the
    world average; the machine check.
-3. **How a Collaboration Checks a Result** (slides 43–59): histograms of
+3. **How a Collaboration Checks a Result** (slides 43–60): histograms of
    background only (demo); the chance that some bin of 45 is above 3; the
    750 GeV excess of 2015–2016; local and global significance; the mass
    under 120 selections, chosen by the room (demo); what is fixed before the window is opened; the
    review chain; two halves of the file with the pass marks fixed first
-   (with the room), and two halves split by `PT`; the cross-check of
+   (with the room); two halves split by `PT`, and the mass in four
+   quarters of `PT`; the cross-check of
    range, bin width and shapes (demo); two
    results corrected after publication (LHCb's R<sub>K</sub>, OPERA's
    neutrinos); the closure test (demo) and the yield it corrects; the
    independent analysis; the Higgs boson, 4 July 2012 (CERN).
-4. **The answer** (slide 60), **Recap** (61), **For the Curious**
-   (62–74), **Check Yourself** (75–81), Glossary and Symbols.
+4. **The answer** (slide 61), **Recap** (62), **For the Curious**
+   (63–75), **Check Yourself** (76–82), Glossary and Symbols.
 
-Five **Quick Check** slides (15, 29, 39, 47, 57) state a task; the answer
+Five **Quick Check** slides (15, 29, 35, 47, 58) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
@@ -78,7 +79,7 @@ number from the file pushed through, and a check.
 | the line a (m − 1865) + b | 31 | −1.51 × (−2) + 1414.1 = 1417.1 candidates |
 | the Gaussian e<sup>−½((m − μ) ÷ σ)²</sup> | 32 | 0.982 × 2191 = 2150.7 candidates |
 | the pull and χ² of a five-parameter model | 33, 34 | +178.2 ÷ 61.2 = +2.91; χ² = 53.4 for 40 |
-| the difference of two values in units of √(σ₁² + σ₂²) | 38 | 0.368 ÷ 0.104 = 3.5 |
+| the difference of two values in units of √(σ₁² + σ₂²) | 39 | 0.368 ÷ 0.104 = 3.5 |
 | the chance that some bin of N is above z, 1 − (1 − p)<sup>N</sup> | 45 | 1 − 0.99865<sup>45</sup> = 0.059 |
 
 ## Lecture notes
@@ -94,7 +95,7 @@ transverse to the beam; `TAU`, its decay time (49 rows carry `-100.0`, no
 valid time); and `IPCHI2`, how well the pair points back to the collision.
 `M` is used throughout; `PT`, `TAU` and `IPCHI2` for the 120 selections,
 and `PT` to split the rows. The question of the
-opening slide, when a bump is a signal, is left open until slide 60, which answers it with the numbers
+opening slide, when a bump is a signal, is left open until slide 61, which answers it with the numbers
 of the whole lecture.
 
 ### A Signal on a Background (slides 5–42)
@@ -224,7 +225,7 @@ statistical, the systematic part unknown.
 By kind ([Course map of the checks](../checks.md)): verification, one
 machine's fit done a second way on its own range and shapes (run 3, a χ²
 fit on 1 MeV/c² bins: 21 282 candidates against 21 281) and the closure
-test (20 001 for 20 000, slide 56); validation, the range, the
+test (20 001 for 20 000, slide 57); validation, the range, the
 background's shape, χ², the world average, the cross-checks and the second
 analysis. The mass by hand, 1864.47 against the machines' 1864.46 to
 1864.47 MeV/c², is validation too: the hand took another range and other
@@ -346,16 +347,16 @@ The three answers in full, as the machines wrote them:
     - The sample has a soft edge near 1814.5-1815 and near 1914.5-1915, so events outside 1815-1914 were excluded (218 below and 121 above, plus the sentinel-like outliers). No selection on PT, TAU or IPCHI2 was applied, since none was requested.
     - The mass mean 1864.47 MeV sits about 0.4 MeV below the PDG D0 mass (1864.84 MeV). I did not investigate a calibration offset.
 
-### How a Collaboration Checks a Result (slides 43–59)
+### How a Collaboration Checks a Result (slides 43–60)
 
 | How a collaboration checks | Slides | Kind | Here |
 |--|--|--|--|
-| closure test, a peak of one width | 56 | verification: a known answer | 20 001 found for 20 000 planted; 139 of 200 within one ± |
-| closure test, a peak of two widths | 56–57 | validation of the model, on simulated data | 19 442 found: 2.8% too few |
-| cross-check: the rows in halves | 51–53 | validation | by row order 0.2 and 0.4 standard errors apart; by `PT` the masses 2.0 standard errors apart |
-| cross-check: range, bin width, shapes | 54 | validation | the yields span 1685: ± 900 (method) |
-| the world average | 41, 53 | validation: a reference | 3.5 standard errors below; open |
-| independent analysis: count and subtract | 58 | validation: another method on the same rows | 21 735 ± 308 against 20 993 ± 276 |
+| closure test, a peak of one width | 57 | verification: a known answer | 20 001 found for 20 000 planted; 139 of 200 within one ± |
+| closure test, a peak of two widths | 57–58 | validation of the model, on simulated data | 19 442 found: 2.8% too few |
+| cross-check: the rows in halves | 51–54 | validation | by row order 0.2 and 0.4 standard errors apart; by `PT` the masses 2.0 standard errors apart |
+| cross-check: range, bin width, shapes | 55 | validation | the yields span 1685: ± 900 (method) |
+| the world average | 41, 54 | validation: a reference | 3.5 standard errors below; open |
+| independent analysis: count and subtract | 59 | validation: another method on the same rows | 21 735 ± 308 against 20 993 ± 276 |
 | the looks counted | 44–47 | validation of what a significance of 3 means | some bin of 45 above 3: 0.059 |
 | blinding | 49 | fixes the specification and the pass marks first | this file was not blinded |
 
@@ -499,7 +500,7 @@ its own analyses and its own review: ATLAS at 5.9 (a tail area of
 1.7 × 10⁻⁹) and 126.0 ± 0.4 ± 0.4 GeV, CMS at 5.0 and 125.3 ± 0.4 ± 0.5 GeV
 (Phys. Lett. B 716 (2012), pages 1 and 30).
 
-The answer (slide 60): 57 against 40.8 ± 7.0 in the first 100 rows is
+The answer (slide 61): 57 against 40.8 ± 7.0 in the first 100 rows is
 z = 1.7, a tail area of 0.044; one window was looked at; all rows give
 z = 80; N<sub>sig</sub> = 21 000 ± 280 (stat) ± 900 (method); m =
 1864.472 ± 0.096 MeV/c² (stat), 0.37 below the world average; the closure
@@ -520,12 +521,12 @@ in, and one command can rebuild a result and run its tests.
     MeV/c², σ = 7.75 ± 0.10 MeV/c², 43 of 45." A student holds the envelope
     from step 1, reads card 1 on slide 52 and card 2 on slide 53.
 
-    **Skip list, in this order:** the "Gaussian only" state of slide 36
-    and of slide 56 (about 2 min); slide 46, the 750 GeV excess (2 min;
+    **Skip list, in this order:** the "Gaussian only" state of slide 37
+    and of slide 57 (about 2 min); slide 46, the 750 GeV excess (2 min;
     slide 45 keeps the effect); slide 50, the review chain (1.5 min). The
     room slide, the closure test and the CERN slide stay.
 
-    **A Business School block** takes the second part (slides 43–59) after
+    **A Business School block** takes the second part (slides 43–60) after
     a lead-in of seven slides: 3 (the data), 4 (the opening), 11 (window and
     sidebands), 19 (the ± of the background), 21 (significance), 25 (the
     tail area) and 36 (the fitted model and its pulls), about 15 min.
