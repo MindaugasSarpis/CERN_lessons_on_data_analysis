@@ -407,6 +407,8 @@ const instruction = py ? 'Press python, then the import, in each environment.' :
 </template>
 
 <style scoped>
+/* the error under a warn value is Python's line: in mono, as the sans face draws ' (U+0027) slanted */
+.so :deep(.demo-tone-warn + .demo-row-note) { font-family: var(--font-mono); }
 .so-draw text { font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .so-draw .so-big { font-size: calc(var(--card-text) * 1.18); }        /* the theme's --font-size-lg, of 1rem */
 .so-draw .so-mid { font-size: var(--fig-axis-label); }
