@@ -24,7 +24,7 @@
   file gives in brackets, "WSL2"; the whole text when there are none), the
   Python version and the date of the measurement written out. The start
   method stays in the file. Colours by role, as in the week's figure of the
-  four times: the loop C1, four processes C2, the array operation C3.
+  four times: the loop C1, four processes C2, the array operation C4 (not C3, the mark colour).
 
   Numbers checked (data2027/p13_overhead.json of 22 December 2026; p13.json
   t_*, four_faster_from_*)
@@ -180,7 +180,7 @@ const label = computed(() => (ready.value ? `${fmt(P.value.passes)} passes over 
 }
 .pov-bar.pov-loop { fill: var(--demo-c1); }
 .pov-bar.pov-four { fill: var(--demo-c2); }
-.pov-bar.pov-array { fill: var(--demo-c3); }
+.pov-bar.pov-array { fill: var(--demo-c4); }    /* not c3: that is --demo-mark */
 .pov-val { fill: var(--fg); }
 .pov-val.inside { fill: var(--bg); }
 .pov-name { fill: var(--fg); }
