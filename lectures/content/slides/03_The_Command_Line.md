@@ -1408,7 +1408,7 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
 
 </div>
 
-<div class="note-text mt-sm">2/11: the 12 log lines of the demo hold 11 requests, 2 with no size; below it, the whole file. <code>!=</code>: is not equal to.</div>
+<div class="note-text mt-sm">2⁄11: the 12 log lines of the demo hold 11 requests, 2 with no size; below it, the whole file. <code>!=</code>: is not equal to.</div>
 
 <!--
 **Say:** share = part ÷ whole, written with the bar; 2 of 11: the twelve lines of the demo hold 11 requests, 2 of them with no size. `awk` prints 1 871 989 lines: its last field is not `-` on the cut last line either, so 1 871 988 requests have a size. With a size and with no size together are the requests; the cut last line is in neither.

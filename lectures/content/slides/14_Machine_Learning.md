@@ -865,8 +865,8 @@ class: demo
 <ThresholdCounts src="p14_scores" set="neuron30" :cut="0.5" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** does the cut with the most rows right also give the largest N_sig ÷ √N_bkg?
-**Do:** cut to 0.41: N_sig ÷ √N_bkg is largest, 2.05, with 74 688 rows right against 75 058 at 0.5. To 0.3: 1.93; to 0.7: 70 815 right.
+**Ask:** does the cut with the most rows right also give the largest N<sub>sig</sub> ÷ √N<sub>bkg</sub>?
+**Do:** cut to 0.41: N<sub>sig</sub> ÷ √N<sub>bkg</sub> is largest, 2.05, with 74 688 rows right against 75 058 at 0.5. To 0.3: 1.93; to 0.7: 70 815 right.
 **Say:** the most rows right is not the best search: a search counts kept collisions against the scatter of the background.
 (~1.5 min)
 -->
@@ -883,7 +883,7 @@ class: demo
 <ThresholdCounts src="p14_scores" set="neuron30" alt="neuron30_weight" :cut="0.5" class="fig-fill mt-sm" />
 
 <!--
-**Do:** at 0.5, press "add Weight": the two histograms part; signal lost 646, false alarms 4263. N_sig ÷ √N_bkg shows "–": a recorded collision has no `Weight` to read.
+**Do:** at 0.5, press "add Weight": the two histograms part; signal lost 646, false alarms 4263. N<sub>sig</sub> ÷ √N<sub>bkg</sub> shows "–": a recorded collision has no `Weight` to read.
 **Say:** more passes raise 95 091 further (94 150 after 1000 passes); the test rows hold `Weight` too, so they cannot show the leak.
 (~1.5 min)
 -->

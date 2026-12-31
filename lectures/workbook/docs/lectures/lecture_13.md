@@ -65,7 +65,7 @@ number from the file pushed through, and a check.
 | efficiency, false-alarm rate, purity from the four counts | 19–21 | 2423 ÷ 21 735 = 11.1%; 574 ÷ 33 377 = 1.7%; 2423 ÷ 2997 = 81% |
 | the ± of a kept share, n ÷ N ± √n ÷ N (recall) | 22 | 3.984 ± 0.066% |
 | the ± of a yield, with the sidebands' own ± | 23 | 2423 ± 61, 2.5% |
-| significance z = N_sig ÷ the scatter of a window without D⁰ (recall) | 24 | 2423 ÷ 35.5 = 68; without the cut 80 |
+| significance z = N<sub>sig</sub> ÷ the scatter of a window without D⁰ (recall) | 24 | 2423 ÷ 35.5 = 68; without the cut 80 |
 | rounds of pairs, log₂ N (recall) | 29–32 | 32 numbers: 5 rounds; 91 583: 17 |
 | speed-up and Amdahl's law, f | 37–44, 54 | f = 0.95 on 12 cores: 7.74; ceiling 20 |
 | time = size ÷ bandwidth; time = distance ÷ speed | 46–48 | 0.31 s; 8.23 ms one way |
@@ -124,7 +124,7 @@ An ASIC is wired once, for good. Apple's M2 Pro has 12 CPU cores and
 own (the makers' pages).
 
 `PT`, transverse momentum, is the part of a particle's momentum across the
-beam; the axes of the plots write it p_T, as physics papers do. The beams carry none across their own line, so all of it comes from
+beam; the axes of the plots write it p<sub>T</sub>, as physics papers do. The beams carry none across their own line, so all of it comes from
 the collision; the products of a heavy particle's decay carry more. In the
 file the median is 3049 MeV/c and the mean 3449; 233 candidates lie above
 12 000 MeV/c. The D⁰ alone, counted as the window minus 1.2 times the
@@ -135,8 +135,8 @@ background: window 1841–1889 MeV/c² (48 wide), sidebands 1816–1836 and
 1894–1914 (40 together), a candidate counted in a region when lo ≤ M < hi.
 55 112 are seen in the window; the sidebands hold 14 496 + 13 318 =
 27 814; the background expected in the window is 27 814 × 48 ÷ 40 =
-33 376.8, rounded to 33 377; N_sig = 21 735; signal to background 0.65.
-The rule for every count of a cut: N_bkg is rounded to whole candidates
+33 376.8, rounded to 33 377; N<sub>sig</sub> = 21 735; signal to background 0.65.
+The rule for every count of a cut: N<sub>bkg</sub> is rounded to whole candidates
 first, and every ratio is computed from the rounded counts.
 
 The four counts of the cut at 6000 MeV/c, truth in the rows and the
@@ -157,7 +157,7 @@ The ± of the yield (slide 23). Both numbers in "seen minus expected" are
 counts. Seen in the window after the cut: 2997 ± √2997 = 2997 ± 54.7. The
 sidebands hold 478 ± √478 = 478 ± 21.9, and a factor scales the ± with
 the value: 478 × 48 ÷ 40 = 573.6 ± 26.2. Independent uncertainties add in
-squares: √(54.7² + 26.2²) = 60.7, so N_sig = 2423 ± 61, 2.5% of the
+squares: √(54.7² + 26.2²) = 60.7, so N<sub>sig</sub> = 2423 ± 61, 2.5% of the
 yield. Without the cut the same steps give 21 735 ± 308, 1.4%: the cut
 removes most of the background and still makes the yield less precise,
 because it leaves only 11% of the D⁰. As a share of the 21 735 the ± of
@@ -171,13 +171,13 @@ because it comes from the sidebands. Together √(24.0² + 26.2²) = 35.5,
 and z = 2423 ÷ 35.5 = 68. Without the cut the same two parts are
 √33 377 = 183 and 1.2 × √27 814 = 200, together √(183² + 200²) = 271, and
 z = 21 735 ÷ 271 = 80. The short
-form N_sig ÷ √N_bkg, 2423 ÷ 24.0 = 101, leaves out the ± of the expected
+form N<sub>sig</sub> ÷ √N<sub>bkg</sub>, 2423 ÷ 24.0 = 101, leaves out the ± of the expected
 background. It holds only when the background is known much better than
-√N_bkg, for example from a simulation many times larger than the data.
-With these sidebands the full scatter is √(N_bkg + 1.2 × N_bkg) =
-√(2.2 N_bkg), so the short form is too large by √2.2 = 1.48.
+√N<sub>bkg</sub>, for example from a simulation many times larger than the data.
+With these sidebands the full scatter is √(N<sub>bkg</sub> + 1.2 × N<sub>bkg</sub>) =
+√(2.2 N<sub>bkg</sub>), so the short form is too large by √2.2 = 1.48.
 
-| Cut (MeV/c) | Kept share | Efficiency | Purity | z | ± of N_sig |
+| Cut (MeV/c) | Kept share | Efficiency | Purity | z | ± of N<sub>sig</sub> |
 |--|--|--|--|--|--|
 | none | 100% | 100% | 39.4% | 80 | 1.4% |
 | 3 000 | 53.1% | 74.6% | 51.2% | 88 | 1.4% |

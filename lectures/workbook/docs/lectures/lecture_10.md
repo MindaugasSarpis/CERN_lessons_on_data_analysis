@@ -511,12 +511,12 @@ in, and one command can rebuild a result and run its tests.
 ??? info "For the lecturer"
 
     **The envelope for slide 51:** two cards in a closed envelope, written
-    before the lecture. Card 1: "First half (rows 1–45 791): N_sig = 10 532 ± 194,
+    before the lecture. Card 1: "First half (rows 1–45 791): N<sub>sig</sub> = 10 532 ± 194,
     μ = 1864.51 ± 0.14 MeV/c², 45 of 45 pulls within ± 2. Second half
-    (rows 45 792–91 583): N_sig = 10 469 ± 195, μ = 1864.43 ± 0.14 MeV/c²,
-    43 of 45 pulls within ± 2." Card 2: "Low PT (below 3048.9 MeV/c): N_sig =
+    (rows 45 792–91 583): N<sub>sig</sub> = 10 469 ± 195, μ = 1864.43 ± 0.14 MeV/c²,
+    43 of 45 pulls within ± 2." Card 2: "Low PT (below 3048.9 MeV/c): N<sub>sig</sub> =
     5699 ± 186, μ = 1864.82 ± 0.23 MeV/c², σ = 7.43 ± 0.24 MeV/c², 43 of 45
-    pulls within ± 2. High PT: N_sig = 15 327 ± 200, μ = 1864.32 ± 0.10
+    pulls within ± 2. High PT: N<sub>sig</sub> = 15 327 ± 200, μ = 1864.32 ± 0.10
     MeV/c², σ = 7.75 ± 0.10 MeV/c², 43 of 45." A student holds the envelope
     from step 1, reads card 1 on slide 52 and card 2 on slide 53.
 

@@ -889,7 +889,7 @@ signal by both rules that read it.
   loss by −1 ÷ ŷ = −2.915 per unit of ŷ. The product, −33.93, is the
   nudge's slope: the chain rule.
 - **The loss from the probability of all labels (62).** The labels of N
-  rows all right has the probability p₁ × p₂ × … × p_N; its ln is the sum
+  rows all right has the probability p₁ × p₂ × … × p<sub>N</sub>; its ln is the sum
   of the ln's; the loss is minus their mean.
 - **The cheapest cut for two costs of a miss (63).** The table behind the
   cost sliders of slide 11: at 20, 30, 40, 60 and 70 GeV the cost with both

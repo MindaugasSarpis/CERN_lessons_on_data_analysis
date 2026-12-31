@@ -1091,7 +1091,7 @@ class: fill
 </div>
 
 <!--
-**Say:** the largest pull is 2021, −1.58; 7 of 10 lie inside ± 1. The flat line had χ² = 9.00 with its own σ_i, 0.753; with the line's 0.724 it has 9.74. Ten values less two fitted numbers: 8 degrees of freedom.
+**Say:** the largest pull is 2021, −1.58; 7 of 10 lie inside ± 1. The flat line had χ² = 9.00 with its own σᵢ, 0.753; with the line's 0.724 it has 9.74. Ten values less two fitted numbers: 8 degrees of freedom.
 (~2.5 min)
 -->
 
@@ -1114,7 +1114,7 @@ hideInToc: true
 <!--
 **Say:** for every slope the best b is the one whose misses add to 0, so the line always passes the mean point. A slope larger by one unit lowers the miss of a year by that year's distance from the middle, x − 4.5. Squared and added, the squares give 4.189 and 82.5 (a − 0.1052)²; the doubled products add to 0, as they did for the mean.
 **Say:** check at a = 0, the flat line: 4.189 + 82.5 × 0.10524² = 5.103, the S of the slide before.
-**Say:** the same form as for the mean, with 82.5 where 10 stood. σ_a is the distance at which χ² has risen by 1. The flat line lies 0.1052 ÷ 0.0797 = 1.32 of them away.
+**Say:** the same form as for the mean, with 82.5 where 10 stood. σₐ is the distance at which χ² has risen by 1. The flat line lies 0.1052 ÷ 0.0797 = 1.32 of them away.
 **If asked:** why the products add to 0: both partial derivatives are 0 at the best line; the algebra is in "For the Curious".
 **Say:** years far from the middle hold the line best: more years, a larger sum, a smaller ±.
 (~2.5 min)
@@ -1132,7 +1132,7 @@ class: demo
 <SlopeChi2 src="p10_yearly_means" :x0="2015" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "best": +1.05, χ² = 8.00. Drag to each side: the line tilts around the mean point. "−1σ_a", "+1σ_a": +0.26 and +1.85, χ² = 9.00. "no trend": 8.00 + 1.32² = 9.74.
+**Do:** "best": +1.05, χ² = 8.00. Drag to each side: the line tilts around the mean point. "−1σₐ", "+1σₐ": +0.26 and +1.85, χ² = 9.00. "no trend": 8.00 + 1.32² = 9.74.
 **Say:** the intercept follows the slope; χ² rises by 1 one standard error away, as it did for the mean.
 **If asked:** Minuit reports a parameter's ± the same way: where χ² has risen by 1.
 (~3 min)
@@ -1217,7 +1217,7 @@ class: fill
 
 <!--
 **Say:** one rule for both rows: a term stays if χ² falls by more than 3.84; an unneeded one takes off 1 on average. Ten years: neither; they do not establish the trend. From 1991: the slope, no bend: a line is enough. From 1961 the bend stays too, 5.21: its slope runs from −0.1 °C per decade in 1961 to +0.9 in 2024, and the line's +0.39 is the average. From 1881 the bend takes off 23: not a straight line.
-**If asked:** with σ_i from the same ten points the 1-in-20 fall is 2.31² = 5.3; 3.84 is its value for many points (4.15 for 34 years, 4.0 for 64). Every row keeps its answer.
+**If asked:** with σᵢ from the same ten points the 1-in-20 fall is 2.31² = 5.3; 3.84 is its value for many points (4.15 for 34 years, 4.0 for 64). Every row keeps its answer.
 **If asked:** the 1994 change of source taken out, the bend from 1991 gives 4.4; neighbouring years alike (the next slide) bring that to 2.8 to 3.6, below the limit. From 1961 the same allowance turns 5.2 into 3.2 to 4.2: the record does not settle that bend, and the answer from 1991 does not use it.
 (~2.5 min)
 -->
@@ -1678,7 +1678,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A point lies 1.5 °C above the line, with `σ_i` = 0.75 °C. What does it add to χ²?"
+  question="A point lies 1.5 °C above the line, with σᵢ = 0.75 °C. What does it add to χ²?"
   :options="['1.5', '2', '2.25', '4']"
   :correct="3"
   explanation="Its pull is 1.5 ÷ 0.75 = 2; its square, 4, is what it adds to χ²."
