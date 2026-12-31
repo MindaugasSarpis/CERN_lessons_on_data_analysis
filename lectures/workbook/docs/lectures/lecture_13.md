@@ -94,8 +94,8 @@ question is put in the note and answered on slide 58.
 Bunches of protons cross every 25 ns, 40 million times a second; each
 crossing is one picture of the detector. In 2022–2026 about 30 million
 of these a second held collisions at LHCb, and the detector read all of them out:
-40 Tbit/s, 5 TB a second, about 170 kB a crossing (LHCb's Allen paper,
-2020). A laptop disk of 1 TB would be full after 0.2 s. After its two
+at most 40 Tbit/s, 5 TB a second, about 170 kB a crossing (LHCb's Allen paper,
+2020; at nominal luminosity about 4 TB/s, LHCb, JINST 19 (2024) P05065). A laptop disk of 1 TB would be full after 0.2 s. After its two
 software levels LHCb wrote about 10 GB a second to storage (LHCb, arXiv:2502.09557,
 2025): one byte in 500.
 
@@ -577,8 +577,7 @@ domain on 30 April 1993; the first website restored at info.cern.ch in
 
     **Skip list, in this order:** `PacketRoute` (slide 52, 3 min; its
     numbers are on 47, 48, 50 and 51); the clip of slide 11 (2 min; its Ask
-    moves to slide 10); slide 56 (1.5 min); slide 15 (2 min); slide 26
-    (3 min; its numbers are in the table of slide 62).
+    moves to slide 10); slide 56 (1.5 min); slide 15 (2 min).
 
     **Minutes:** the notes of slides 1–59 add up to 125 min: inside the
     band of 105–145, above the 110–118 the plan aimed at. Without the first
