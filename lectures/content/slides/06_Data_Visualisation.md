@@ -6,6 +6,8 @@ aims: [tool-agnosticism, data-and-files, reproducibility]
 
 <!--
 **Say:** one column of one file, drawn until its shape and its faults can be read.
+**Before the lecture:** press ▶ once on slide 9, so that the browser's Python is loaded; if there is time, run the student's prompt of slide 34 on the room's own chat tool.
+**If late, skip in this order:** slide 44 (Maunga Whau), 30 (label size), 61 (the line through the gap), 25 (three bin widths): 120 min without them.
 (~1 min)
 -->
 
@@ -32,6 +34,7 @@ hideInToc: true
 <DataCard id="ghcn-vilnius" deck="p7" />
 
 <!--
+**Say:** a table too long to read row by row, like the 99 890 commits of a history, is read by counting its rows by value and drawing the counts.
 **Say:** a file is bytes read as rows, one row per day, each column with a unit; today one column of it, counted by value.
 **Say:** `  354` is tenths of a degree: 35.4 °C. An empty field is the file's mark for "not measured". 51 041 rows; `TMAX` on 42 719; 280 carry a letter in the flag field; 42 439 are used.
 **If asked:** `I` failed a consistency check (for example a maximum below the day's minimum), `D` a duplicate check (62 days, all of 1914), `N` a check for a zero where none is plausible, `X` a bounds check.
@@ -50,8 +53,8 @@ class: fill
 <div class="note-text mt-sm">The mean is 10.4 °C. The bin 1–2 °C holds 2016 days, 10–11 °C 997, 20–21 °C 1490.</div>
 
 <!--
-**Ask:** what does the mean, 10.4 °C, leave out that this figure shows?
-**Say:** a bar per degree, as tall as its days. The mean: the 42 439 values added up ÷ 42 439, 10.4 °C; it lies in the dip. 94% of the days of the cold peak are from November to March, 92% of the warm peak from May to September.
+**Ask:** what does the mean, 10.4 °C, leave out that this figure shows? Left open; the closing slide answers it: two kinds of day.
+**Say:** a bar per degree, as tall as its days. The mean: the 42 439 values added up ÷ 42 439, 10.4 °C; it lies in the dip. 94% of the 2016 days at 1–2 °C are from November to March, 92% of the 1490 at 20–21 °C from May to September.
 (~2 min)
 -->
 
@@ -68,7 +71,7 @@ class: fill
 
 <!--
 **Say:** the yearly cycle, more than a hundred times; the white stripe of 1916–1917, with no values; from 2010 the line is broken more and more often: 191 to 304 measured days a year.
-**Ask:** what does this figure show that the histogram does not, and the other way round?
+**Ask:** what does this figure show that the histogram does not, and the other way round? The dates, the yearly cycle and the gaps; the histogram shows how many days lie at each value.
 (~1.5 min)
 -->
 
@@ -116,9 +119,11 @@ class: demo
 
 <!--
 **Say:** the empty fields are 3, 9, 10, 14 and 30 July.
-**Do:** three presses: "next row" twice (27.3, then 3 July, which has no value and walks nowhere); "all rows": 17–18: 1, 20–21: 1, 21–22: 2, 22–23: 2, 23–24: 2, 24–25: 4, 25–26: 6, 26–27: 3, 27–28: 3, 28–29: 2.
 **Say:** each press reads one row, finds its bin and puts one more block on that bin's stack.
-**Say:** the stacks are the histogram; the fullest bin, 25–26 °C, holds 6 days.
+**Do:** "next row": 27.3 °C goes to the bin 27–28.
+**Do:** "next row": 3 July has no value and walks nowhere.
+**Do:** "all rows": the fullest bin, 25–26 °C, holds 6 days. The stacks are the histogram.
+**If asked:** all counts: 17–18: 1, 20–21: 1, 21–22: 2, 22–23: 2, 23–24: 2, 24–25: 4, 25–26: 6, 26–27: 3, 27–28: 3, 28–29: 2.
 **Ask:** which bins between 17 and 29 °C stay empty? 18–19 and 19–20.
 (~3 min)
 -->
@@ -143,7 +148,10 @@ print(sorted(counts.items()))
 <div class="note-text mt-sm">A <strong>dict</strong> holds pairs <code>key: value</code>, here a bin's left edge and its count.</div>
 
 <!--
-**Do:** press ▶; then change `int(t // 1)` to `int(t // 2) * 2`: bins of 2 °C, 16: 1, 20: 3, 22: 4, 24: 10, 26: 6, 28: 2.
+**Prepared:** ▶ pressed once before the lecture, so that Python is loaded.
+**Do:** press ▶: the ten pairs of the comment, 25: 6 the largest.
+**Do:** change `int(t // 1)` to `int(t // 2) * 2` and press ▶: bins of 2 °C, 24: 10 the largest.
+**If asked:** all of them: 16: 1, 20: 3, 22: 4, 24: 10, 26: 6, 28: 2.
 **Say:** the same loop as the tally by hand. `{}` is an empty dict; `counts.get(left, 0)` reads the count under that key, 0 for a new bin; the line writes it back one higher.
 **Say:** in the last line `counts.items()` gives the pairs (key, count); `sorted` puts them in the order of the key.
 **Say:** `//` divides and rounds down.
@@ -202,8 +210,13 @@ class: demo
 <BinWidthExplorer :bin="10" src="p07_hist" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens at 10 °C: 13 574 days at 0–10, one hump. Four presses: 5 °C: 8329 at 0–5 and 6789 at 15–20, with 5138 between; 1 °C: 2016 and 1490, in 63 bins, one empty; 0.05 °C: 683 of 1249 bins empty, yet the bars merge into one shape, 1400 bin widths across the axis; "0 to 2 °C": the comb, 20 of 41 bins empty.
+**Do:** it opens at 10 °C: one hump, 13 574 days at 0–10.
 **Ask:** at which width do two peaks first show? At 5 °C.
+**Do:** "5": two peaks, 8329 days at 0–5 and 6789 at 15–20.
+**Do:** "1": 2016 and 1490 days.
+**Do:** "0.05": the bars merge into one shape, though 683 of 1249 bins are empty.
+**Do:** "0 to 2 °C": the comb, 20 of 41 bins empty.
+**If asked:** at 5 °C the two bins between the peaks hold 5245 and 5138; at 1 °C there are 63 bins, one empty.
 **Say:** too wide hides the shape; too narrow shows the file's step.
 (~4 min)
 -->
@@ -350,7 +363,7 @@ class: fill
 
 <!--
 **Say:** step 1: the share of the record in the bin 1–2 °C; step 2: that share of 1500 days. The step line does it for every bin: the count expected in 1500 days that follow the whole record. A prediction can also come from a formula; it is then drawn as a smooth curve.
-**Ask:** 69 counted, 71.3 expected. Would another 1500 days give 69 again?
+**Ask:** 69 counted, 71.3 expected. Would another 1500 days give 69 again? No: the next slide draws again, 69, 74, 69, ….
 (~2 min)
 -->
 
@@ -366,9 +379,11 @@ class: demo
 <CountAgain src="p07_draws" :bins="[1, 20, 10, 31]" :bin="1" :first="1" :bars="false" class="fig-fill mt-sm" />
 
 <!--
-**Do:** "draw again" three times: 69, 74, 69 (the first draws: 69, 69, 74, 69, 90, 77, …); then "200 draws": the counts run from 51 to 92, mean 70.6; the middle 136 of them from 62 to 79.
-**Ask:** before "200 draws": how far from 71.3 will most counts land?
-**Say:** the count is a measurement, and it scatters around the expected count from one draw to the next.
+**Do:** "draw again": 69. Again: 74. Again: 69.
+**Ask:** before "200 draws": how far from 71.3 will most counts land? Within about 8 days: the middle 136 lie from 62 to 79.
+**Do:** "200 draws": the counts run from 51 to 92.
+**Say:** the count is a measurement, and it varies around the expected count from one draw to the next.
+**If asked:** the first draws: 69, 69, 74, 69, 90, 77, …; the mean of the 200 is 70.6.
 **If asked:** the other three bins: 20–21, 10–11 and 31–32 °C; the next slide sets all four side by side.
 (~4 min)
 -->
@@ -394,10 +409,11 @@ class: fill
 
 <!--
 **Say:** the 200 counts of each of the four bins, as in the demo. The spread leaves out the 32 lowest and the 32 highest counts.
+**If asked:** why 136? 136 of 200 is 68%, about two in three: the share an error bar is meant to cover.
 **Ask:** before the second step: the bin 1–2 °C expects 18 times the days of 31–32 °C. Is its spread 18 times as wide?
 **Say:** the bin with 18 times as many days has a spread only 4.25 times as wide. The square root of a number is the number that, times itself, gives it: 4.25 × 4.25 ≈ 18. From the third step the last column appears: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
-**Ask:** would "10% of the count" or "8.4 days for every bin" do as well?
-**If asked:** no. Of the 200 draws, within 10% of the expected count: 39, 94, 106, 115 (from 31–32 to 1–2 °C); within 8.4 days: 200, 170, 157, 136; within the root: 142, 136, 142, 136.
+**Ask:** would "10% of the count" or "8.4 days for every bin" do as well? No.
+**If asked:** of the 200 draws, within 10% of the expected count: 39, 94, 106, 115 (from 31–32 to 1–2 °C); within 8.4 days: 200, 170, 157, 136; within the root: 142, 136, 142, 136.
 (~2.5 min)
 -->
 
@@ -458,9 +474,10 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_widths.svg">
 
-<div class="note-text mt-sm">Narrow bins have long bars, 24 ± 4.9. Wide bins have short bars and lose the dip.</div>
+<div class="note-text mt-sm">The bar is a fifth of the count at 0.2 °C and a twentieth at 10 °C.</div>
 
 <!--
+**Skip if late.**
 **Say:** the bin width again, now with bars. At 0.2 °C the bar is a fifth of the count;  neighbouring bins jump by about a bar; at 1 °C the peak, 69 ± 8.3, stands clear of the dip, 29 ± 5.4; at 10 °C the bars are short, 480 ± 21.9, and the dip is gone.
 **Do:** optional: back to the bin-width demo, "a sample of 1500": the bars appear; at 0.5 °C the peak is 38 ± 6.2, at 10 °C 480, 441, 334.
 (~1.5 min)
@@ -478,10 +495,15 @@ class: demo
 <PullPanel src="p07_draws" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on draw 1 against the whole record: 37 bins of 10 days or more, 26 within one bar, all 37 within two; the farthest is 20–21 °C, (67 − 52.66) ÷ 8.19 = +1.75 bars. "draw again": draw 2, 36 of 38 within two; tap 7–8 °C: (24 − 37.04) ÷ 4.90 = −2.66 bars. "200 draws": 309 of 7701 bins beyond two bars, 1 in 25, and 157 of the 200 draws have such a bin. "1900–1915 only": 1454 bins, all 200 draws. "1 °C warmer": 966 bins, 197 draws.
-**Ask:** before "draw again": will every bin of the next draw stay within two bars? Before "1900–1915 only": the same 200 draws against the counts expected from those 16 years; what will the lower panel show?
-**Say:** a distance in days says little: 14 days is much for a bin of 36 and little for a bin of 2016. Counted in bars the bins can be compared. Draw 2 is 2.7 bars low at 7–8 °C, and no cool days of spring and autumn are missing from it: with the right prediction 157 of 200 draws have a bin that far. With a wrong prediction the pulls leave the bands in bin after bin, on one side.
-**If asked:** ten bars away: the prediction, the bar or the value is wrong. 26 of 37 is 70%, as for the bars that reach the expected count. Three bins of draw 1 just miss one bar: 16–17, 24–25 and 18–19 °C, at 1.001, 1.02 and 1.03 bars. 1900–1915: 5304 days, mean 9.0 °C against 10.4 °C. A triangle at the edge of the lower panel: a pull beyond five bars.
+**Do:** it opens on draw 1 against the whole record: 37 bins of 10 days or more, 26 within one bar, all 37 within two; the farthest is 20–21 °C, (67 − 52.66) ÷ 8.19 = +1.75 bars.
+**Ask:** will every bin of the next draw stay within two bars?
+**Do:** "draw again": draw 2, 36 of its 38 bins within two bars; tap 7–8 °C: (24 − 37.04) ÷ 4.90 = −2.66 bars.
+**Say:** draw 2 is 2.7 bars low at 7–8 °C by chance alone: with the right prediction, 157 of 200 draws have some bin beyond two bars.
+**Do:** "200 draws": 309 of the 7701 bins lie beyond two bars, 1 in 25; 157 of the 200 draws have at least one.
+**Do:** "1900–1915 only": a different prediction, the expected counts from those 16 years (mean 9.0 °C against 10.4 °C). Now 1454 bins lie beyond two bars, in every one of the 200 draws. Optional, "1 °C warmer" (the record moved up by 1 °C): 966 bins, in 197 draws.
+**Say:** with a wrong prediction the pulls leave the bands in bin after bin, on one side. Not Git's pull: here a distance from the prediction, counted in bars.
+**If asked:** why bars and not days? 14 days is much for a bin of 36 and little for a bin of 2016; counted in bars the bins can be compared.
+**If asked:** ten bars away: the prediction, the bar or the value is wrong. 26 of 37 is 70%, as for the bars that reach the expected count. Three bins of draw 1 just miss one bar: 16–17, 24–25 and 18–19 °C, at 1.001, 1.02 and 1.03 bars. 1900–1915: 5304 days. A triangle at the edge of the lower panel: a pull beyond five bars.
 (~4 min)
 -->
 
@@ -577,6 +599,7 @@ class: fill
 </div>
 
 <!--
+**Skip if late.**
 **Do:** ask the back row to read the left labels.
 **Say:** the same plot; type sized for a printed page cannot be read from five metres.
 (~1 min)
@@ -594,11 +617,13 @@ class: demo
 <LogAxes src="p07_log" x="middle" y="days" labels="names" x-label="daily maximum (°C)" y-label="days" log-axes="y" mode="line" ruler bins="1–2 °C,31–32 °C,34–35 °C,35–36 °C" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on the linear axis, 0 to 2500 days: the 42 439 daily maxima in 62 bins of 1 °C. The readout gives four of the counts: 2016 days in 1–2 °C, 112, 14 and 1 at the warm end.
-**Ask:** one day of the record reached 35.4 °C, alone in its bin: can it be seen on this axis? And the 14 days of 34–35 °C?
-**Do:** switch the y axis to "log". Press the dots of 35–36 °C and 34–35 °C: × 14, 1.1 tenfold steps. Then those of 31–32 °C and 34–35 °C: × 8.0, 0.9 steps; the first bracket stays in grey.
+**Do:** it opens on the linear axis, 0 to 2500 days; the readout gives 2016, 112, 14 and 1 days.
+**Ask:** one day of the record reached 35.4 °C, alone in its bin: can it be seen on this axis? No; the 14 days of 34–35 °C barely.
+**Do:** "log": the warm end rises off the floor.
+**Do:** press the dots of 35–36 °C and 34–35 °C: × 14, 1.1 tenfold steps.
+**Do:** press those of 31–32 °C and 34–35 °C: × 8.0, 0.9 steps; the first bracket stays on screen, greyed, for comparison.
 **Say:** on the linear axis every bin beyond 32 °C lies on the floor; on the logarithmic axis the single day can be read. Equal distances are equal factors: the longer bracket is the larger factor.
-**If asked:** points, not bars: a logarithmic axis has no zero for a bar to stand on. The line breaks at −26 to −25 °C: no day fell in that bin.
+**If asked:** the 42 439 daily maxima in 63 bins of 1 °C, one empty. Points, not bars: a logarithmic axis has no zero for a bar to stand on. The line breaks at −26 to −25 °C: no day fell in that bin.
 (~3 min)
 -->
 
@@ -638,7 +663,7 @@ class: fill cern
 
 <!--
 **Say:** across: the momentum of each charged particle across the beam; up: how often a collision of two protons makes such a particle. Points with error bars are the measurement; each line is the prediction of one simulation program; the lower panel divides each prediction by the measurement, so 1 means agreement. Both axes are logarithmic. A plot leaves the collaboration only after its review.
-**Ask:** point at the error bar, a prediction, the lower panel.
+**Ask:** point at the error bar, a prediction, the lower panel. The labels on the figure name each one.
 **If asked:** the paper: lhcbproject.web.cern.ch/Publications/LHCbProjectPublic/LHCb-PAPER-2021-010.html. The grey band on the left is where the detector cannot measure; above 1 GeV/c the predictions lie from about 5% (Pythia 8.1 LHCb) to 50% (QGSJetII-04) above the measurement, and Sibyll 2.3d far above it at the highest momenta.
 (~2 min)
 -->
@@ -655,7 +680,7 @@ clicks: 1
 
 <MachineCheck
   asked="Plot the distribution of the daily maximum temperature."
-  tool="Claude as a chat assistant that runs Python; file given; three new sessions"
+  tool="Claude, told to answer as a chat assistant that runs Python (not the chat app); file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
   hand="42 439 values, the 280 flagged left out; bins of 1 °C"
@@ -667,9 +692,10 @@ clicks: 1
 <img v-if="$clicks === 1" class="fig fig-fill" src="/figures/viz_p07_machine.svg">
 
 <!--
+**Prepared:** the three runs of 21 December 2026 are on the slide; a fresh run on the room's tool, if made before the lecture, replaces the machine row.
 **Say:** the sentence as a student types it, the file given, three new sessions. All three divided by 10, found two peaks and drew the mean or the median in the dip.
 **Do:** click: the first run's figure, as its code drew it: bins of 2 °C, 42 717 values.
-**Ask:** three counts of days from one file. Which is right, and how would you know?
+**Ask:** three counts of days from one file. Which is right, and how would you know? Run 2, which left out the 280 flagged values; the next slide checks it.
 (~4 min)
 -->
 
@@ -787,7 +813,9 @@ class: demo
 <BubbleChart scale="log" src="p07_gapminder" class="fig-fill mt-sm" />
 
 <!--
-**Do:** three presses: play from 1952 (about 20 s); "linear": most countries pile up at the left edge; "log": each mark ten times the one before.
+**Do:** "play": 1952 to 2007 in about 20 s.
+**Do:** "linear": most countries pile up at the left edge.
+**Do:** "log": they spread; each mark ten times the one before.
 **Say:** income on x, life expectancy on y, population as the area, continent as the colour, year as the motion: two positions, an area, a colour and motion; the logarithmic axis again, now across.
 **If asked:** slide to 1992 and tap Rwanda: 23.6 years, 737 US$, 7.3 million people.
 (~3 min)
@@ -845,9 +873,9 @@ class: demo
 <PaletteHeatmap palette="jet" src="p07_weekgrid" question class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on the rainbow: one week outlined, its colour enlarged beside it, its value "?".
-**Ask:** what is this week's mean, read against the colour bar? Take three or four answers. Press "viridis": another week is outlined; ask again.
-**Do:** press "show the value": 10.5 °C, the week of 14 October 1960. Press "rainbow": 5.6 °C, the week of 19 November 1963. Then the diverging palette and greys: the week of 14 October 1960 stays outlined.
+**Do:** it opens on the rainbow: one week outlined, its colour enlarged beside it, its value "?". Take three or four readings against the colour bar.
+**Do:** "viridis": another week is outlined; take readings again.
+**Do:** "show the value": the viridis week, 10.5 °C (14 October 1960). "rainbow": its own week, 5.6 °C (19 November 1963). "diverging" and "greys" keep the viridis week of 1960.
 **Say:** from about 1 to 16 °C the rainbow keeps one lightness and changes only its hue: nothing in a green says which is the warmer, and its sharp edges are in the palette, not in the weeks. In viridis and greys the lighter colour is the warmer at every value; the diverging palette marks 0 °C.
 **If asked:** "coldest": the week of 8 January 1987, −16.8 °C; "warmest": the week of 30 July 1963, 32.0 °C. A tap picks any week; "show the value" reads it. The hatched weeks are empty: 12 in 1941, 30 in 1944, the last 4 of 2002.
 (~3 min)
@@ -862,10 +890,10 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_cvd.svg">
 
-<div class="note-text mt-sm">About 8% of men and 0.4% of women of European descent tell red from green poorly (Birch 2012).</div>
+<div class="note-text mt-sm">Deuteranopia is one red–green deficiency. About 8% of men of European descent have one (Birch 2012).</div>
 
 <!--
-**Say:** add a shape or a label. The figure simulates a strong form; most of the 8% tell some reds and greens apart poorly, not never. In a room of 40, half of them men, one or two people. A second channel, a marker shape or a name at the line, still tells the groups apart.
+**Say:** add a shape or a label. Among women of European descent the share is 0.4%. The figure simulates a strong form; most of the 8% tell some reds and greens apart poorly, not never. In a room of 40, half of them men, one or two people. A second channel, a marker shape or a name at the line, still tells the groups apart.
 **If asked:** J. Birch, J. Opt. Soc. Am. A 29 (2012) 313.
 (~1.5 min)
 -->
@@ -877,15 +905,17 @@ class: demo
 
 # Maunga Whau as a Surface and as a Contour **Map**
 
-<div class="note-text">87 × 61 heights, 10 m apart, from 94 to 195 m. R names them <code>volcano</code>.</div>
+<div class="note-text">87 × 61 heights from 94 to 195 m, R's <code>volcano</code>. A contour joins points of one height.</div>
 
 <TurningSurface src="p07_volcano" question class="fig-fill mt-sm" />
 
 <!--
+**Skip if late.**
 **Do:** it turns by itself; a drag turns it by hand.
-**Ask:** the highest ground lies above 190 m: where on the rim is it? Press the hill where the room points: a mark stays there.
-**Do:** press "map": the same heights from above, a line every 10 m from 100 to 190 m, the 190 m line heavier than the rest. The readout says whether the mark lies inside that line and how far it is from the highest cell, 195 m. Drag the map: the lines lie on the hill.
-**Say:** height as a position in space shows the shape; height as colour and lines lets a value be read. The 190 m line closes around a strip 45 m by 130 m on one side of the crater.
+**Ask:** the highest ground lies above 190 m: where on the rim is it? On one side of the crater, a strip 45 m by 130 m.
+**Do:** press the hill where the room points: a mark stays there.
+**Do:** "map": a contour every 10 m from 100 to 190 m, the 190 m one heavier; the readout says how far the mark is from the highest cell, 195 m.
+**Say:** height as a position in space shows the shape; height as colour and contours lets a value be read. The heights lie 10 m apart.
 **If asked:** the heights were digitised by Ross Ihaka; R ships them as `volcano`. The rim across the crater reaches about 180 m; a mark there lies about 170 m from the highest cell.
 (~3 min)
 -->
@@ -964,7 +994,7 @@ clicks: 1
 <div class="note-text mt-sm">25 countries of the Americas in 2007. Gapminder, CC BY 4.0</div>
 
 <!--
-**Ask:** before the click: which countries live longest? The eye visits every row.
+**Ask:** before the click: which countries live longest? Canada, 80.7, then Costa Rica and Puerto Rico; the eye visits every row to find them.
 **Say:** from 60.9 years (Haiti) to 80.7 (Canada). Sorted, the ranking is read at once (6 countries at 78 or more), down the left column, then the right; dots, because a bar would have to start at zero and spend its ink on the 60 years every country shares. Groups with an order of their own, ages or months, keep that order (For the Curious).
 (~1.5 min)
 -->
@@ -1053,7 +1083,7 @@ class: fill
 <div class="note-text mt-sm">The histogram is drawn to both sides. The strip shows each of the 1500 days as a point.</div>
 
 <!--
-**Ask:** which of the three shows that the days are two seasons?
+**Ask:** which of the three shows that the days are two seasons? The mirrored histogram, and the strip less clearly; the box cannot.
 **Say:** the histogram has bins of 1 °C. The box runs across both peaks and the dip; five numbers cannot say "two peaks". The strip shows the 1500 drawn days.
 **If asked:** the mirrored histogram with a smoothed outline is called a violin plot (For the Curious).
 (~1.5 min)
@@ -1075,7 +1105,7 @@ clicks: 1
 <!--
 **Say:** a scatter plot gives two columns a position each; the dashed lines mark the two means. First count: 1356 of 1449 days lie on the same side of both means (above both or below both), warm after warm or cold after cold; 93 do not. The minimum: 1247 against 120; the precipitation: 683 against 614, almost even; snow depth in winter: 916 against 1483, more on opposite sides.
 **Do:** click: r. It is one number for how near the points lie to a straight line: 0.96, 0.92, 0.09, −0.26. Mostly same side, near +1; even, near 0; mostly opposite, below 0.
-**Ask:** which panel would let you predict tomorrow?
+**Ask:** which panel would let you predict tomorrow? The first: yesterday's maximum against today's, r = 0.96.
 **If asked:** r is more than this count: it also weighs how far each point lies from the two means. Panels 1–3: the days of the 1500 drawn that have both values; panel 4: 2399 days of December to February with a snow depth.
 (~3 min)
 -->
@@ -1092,9 +1122,10 @@ class: demo
 <DragOneR src="p07_anscombe" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on table I, a line with scatter: 10 points on the same side of both means, 0 on opposite sides. Then "II", "III", "IV", one press each: a curve (9 and 1), a line with one point off it (9 and 1), ten points at x = 8 and one at x = 19 (7 and 4). The readout stays at 9.00, 7.50 and 0.82.
 **Say:** the means are of x and of y.
-**Ask:** before each press: the same two means and the same r as table I; what does this table look like?
+**Do:** it opens on table I, points around a line: 10 on the same side of both means, 0 on opposite sides.
+**Ask:** before each press: the same two means and the same r as table I; what does this table look like? The presses answer it.
+**Do:** "II": a curve. "III": a line with one point off it. "IV": ten points at x = 8, one at x = 19. The readout stays at 9.00, 7.50 and 0.82.
 **Do:** back on "III", drag the point (13, 12.74) straight down to (13, 8.5), onto the line of the other ten: r goes from 0.82 to 1.00.
 **Say:** r did not tell the four tables apart; the plot does. One point of the eleven moved r from 0.82 to 1.00: r also weighs how far each point lies from the two means.
 **If asked:** table IV, (19, 12.5) down to (19, 7.0): r = 0.00. Table I, (14, 9.96) down to (14, 2.5): r = 0.23. F. J. Anscombe, The American Statistician 27 (1973) 17.
@@ -1175,7 +1206,10 @@ clicks: 2
 <div v-click class="note-text mt-sm">From 88 the bars of 2006 and 2008 are 4.5 times apart, from 0 only 1.08 times.</div>
 
 <!--
-**Do:** step 1: "How many times more warm days had 2006 than 2008? Hands up for about the same, for twice, for four times or more." Count the hands aloud. Step 2: the numbers, 97 and 90: 1.08 times. Step 3: drag the axis from 88 to 0 while the room watches the ratio of the two bars fall from 4.5 to 1.08.
+**Props:** none; the room answers with hands.
+**Do:** step 1: "How many times more warm days had 2006 than 2008? Hands up for about the same, for twice, for four times or more." Count the hands aloud.
+**Do:** step 2: the numbers, 97 and 90: 1.08 times.
+**Do:** step 3: drag the axis from 88 to 0: the ratio of the two bars falls from 4.5 to 1.08.
 **Say:** the bars were 9 and 2 units long; nobody misread, the figure was drawn to be read that way. A bar is read by its length, so its axis starts at zero. Expected: most hands on "four times or more".
 (~5 min)
 -->
@@ -1301,7 +1335,7 @@ class: fill
 <div class="note-text mt-sm">2015 shows 8 ice days, but only 239 of its 365 days were measured.</div>
 
 <!--
-**Ask:** did the ice days fall from 53 to 8 in six years?
+**Ask:** did the ice days fall from 53 to 8 in six years? No: from 2010 many winter days are missing; only the filled bars compare.
 **Say:** of its January, February and December, 41 of 90 days were measured. The data card's last row, drawn: from 2010 the file has an empty field on many winter days, and a day without a value cannot be an ice day. The honest figure shows which bars can be compared: the filled ones. The last bar is 2025, to 24 August.
 (~1.5 min)
 -->
@@ -1336,6 +1370,7 @@ class: fill
 <div class="note-text mt-sm">29 August 2022 had 28.1 °C and 5 October 14.2 °C. Nothing was measured in between.</div>
 
 <!--
+**Skip if late.**
 **Ask:** how warm was 15 September 2022 in Vilnius? The left figure says about 22 °C; nobody measured it.
 **Say:** the line on the left is drawn, not measured.
 (~1.5 min)
@@ -1379,7 +1414,7 @@ class: fill
 <!--
 **Say:** the answer to the opening question: the mean leaves out that there are two kinds of day, and few between them; the figure shows it because each choice was made on a number: the 42 439 values with the flagged left out, bins of 1 °C (ten steps of the file), the axis from zero.
 **Say:** the figure that ends today, a histogram with two peaks and a mean between them, is where the description of data by numbers starts.
-**Ask:** which slide gave each choice? The mean bin, 10–11 °C, holds 997 days, between peaks of 2016 and 1490.
+**Ask:** which slide gave each choice? The flags: the data card and the machine check; 1 °C: the bin-width demo and the comb; the zero: the warm-days bars. The mean bin, 10–11 °C, holds 997 days, between peaks of 2016 and 1490.
 (~2 min)
 -->
 
