@@ -25,7 +25,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | ASCII | The 7-bit table of 128 characters: the numbers 0 to 127. | [Lecture 1, slide 32](lectures/lecture_1.md); also Lecture 3 (2026), slide 37 |
 | ASIC | A chip made for one computation only. | [Lecture 13, slide 13](lectures/lecture_13.md) |
 | at random | Drawn so that every row has the same chance. | [Lecture 7, slide 38](lectures/lecture_7.md) |
-| attention | A weighted mean over the words so far, with weights from how well each matches the current word. | [Lecture 14, slide 47](lectures/lecture_14.md) |
+| attention | A weighted mean over the words so far, with weights from how well each matches the current word. | [Lecture 14, slide 48](lectures/lecture_14.md) |
 | automation | Every step written as a program, not done by hand, so it repeats exactly. | Lecture 1 (2026), slide 8 |
 | `awk` | Runs a small program on every line; prints the lines where a condition is true. | Lecture 4 (2026), slide 28 |
 | Axes | One plot on a Figure, with two axes; calls on `ax` draw into it. | Lecture 7 (2026), slide 82 |
@@ -90,7 +90,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | conflict | Two changes to the same line or to neighbouring lines: Git shows both, and a person decides. | [Lecture 5, slide 38](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
 | confounder | A third column that goes with both columns compared. | [Lecture 7, slide 58](lectures/lecture_7.md) |
 | confusion matrix | The 2×2 table of a classifier: the true label in the rows, its decision in the columns. | [Lecture 14, slide 9](lectures/lecture_14.md) |
-| context | The words or tokens a model reads before the next one; a model has a largest number of them. | [Lecture 14, slide 41](lectures/lecture_14.md) |
+| context | The words or tokens a model reads before the next one; a model has a largest number of them. | [Lecture 14, slide 42](lectures/lecture_14.md) |
 | continuous | Measured quantities that can take any value in a range: −4.4 °C, 2.5 m/s. | Lecture 2 (2026), slide 22 |
 | contour | A line joining the points of a map where a quantity, such as a height, has the same value. | [Lecture 6, slide 44](lectures/lecture_6.md); also [Lecture 9, slide 28](lectures/lecture_9.md) |
 | core | One part of a CPU that runs its own chain of instructions. | [Lecture 2, slide 43](lectures/lecture_2.md) |
@@ -216,7 +216,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | independent measurements | Measurements whose errors do not depend on one another. | [Lecture 8, slide 31](lectures/lecture_8.md) |
 | information | What the symbols say once their kind, source, row and unit are known. | Lecture 2 (2026), slide 7 |
 | instruction | One step a CPU can do: load, add, compare, jump. | [Lecture 2, slide 40](lectures/lecture_2.md) |
-| instruction tuning | Training a pretrained model further on questions and the answers people want. | [Lecture 14, slide 53](lectures/lecture_14.md) |
+| instruction tuning | Training a pretrained model further on questions and the answers people want. | [Lecture 14, slide 54](lectures/lecture_14.md) |
 | integer of fixed width | A whole number in a set number of bits: 8 bits hold −128 to 127. | [Lecture 2, slide 19](lectures/lecture_2.md) |
 | intercept | The value of the line at x = 0: b̂ = 7.41 °C, the line in 2016. | Lecture 9 (2026), slide 45 |
 | interpreter | The program `python`, which carries out the lines one by one from the top. | Lecture 5 (2026), slide 6 |
@@ -293,7 +293,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | --- | --- | --- |
 | name | A word that refers to a value: total = 0 puts the name total on 0. | [Lecture 4, slide 12](lectures/lecture_4.md) |
 | neuron | A weighted sum of inputs plus a bias, passed through a sigmoid. | [Lecture 14, slide 13](lectures/lecture_14.md) |
-| next-word counts | How often each word follows a given word in a text. | [Lecture 14, slide 38](lectures/lecture_14.md) |
+| next-word counts | How often each word follows a given word in a text. | [Lecture 14, slide 39](lectures/lecture_14.md) |
 | nominal | Categories with no order, such as cities or postcodes: counted, not averaged. | Lecture 2 (2026), slide 22 |
 | nudge | A small change h of an input, to see how far the output moves. | [Lecture 8, slide 20](lectures/lecture_8.md) |
 
@@ -337,7 +337,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | Poisson scatter | The scatter of a count about its expected value: ± √n. | [Lecture 8, slide 13](lectures/lecture_8.md) |
 | polynomial | A sum of powers of x, each with its own number: a + b x + c x². | [Lecture 9, slide 50](lectures/lecture_9.md) |
 | power law | y = c × x<sup>k</sup>: a straight line on log–log axes, with slope k. | [Lecture 9, slide 55](lectures/lecture_9.md) |
-| pretraining | Training a language model to predict the next token of a very large text. | [Lecture 14, slide 44](lectures/lecture_14.md) |
+| pretraining | Training a language model to predict the next token of a very large text. | [Lecture 14, slide 45](lectures/lecture_14.md) |
 | probability | The share of the rows where a statement is true: P(A) = rows where A is true ÷ N. | [Lecture 7, slide 37](lectures/lecture_7.md); also Lecture 8 (2026), slide 26 |
 | probability density | Probability per unit of the value: 0.57 per °C at the top of the bell, so about 0.057 in 0.1 °C. | Lecture 9 (2026), slide 57 |
 | process | A program while it runs, with its own memory and a number. | [Lecture 2, slide 72](lectures/lecture_2.md); also [Lecture 3, slide 11](lectures/lecture_3.md) |
@@ -422,7 +422,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | simulation | Drawing random numbers by a stated rule many times, to see what the rule gives. | [Lecture 8, slide 14](lectures/lecture_8.md) |
 | single quotes | Every sign between them reaches the program unchanged: the shell replaces nothing. | Lecture 4 (2026), slide 37 |
 | small multiples | One panel per group, every panel with the same axes. | Lecture 7 (2026), slide 62 |
-| softmax | Turns scores into shares that add to 1, a larger score a larger share. | [Lecture 14, slide 43](lectures/lecture_14.md) |
+| softmax | Turns scores into shares that add to 1, a larger score a larger share. | [Lecture 14, slide 44](lectures/lecture_14.md) |
 | sort | Putting values in order. | [Lecture 12, slide 37](lectures/lecture_12.md) |
 | specification | The question with the rule of the file written into it. | [Lecture 1, slide 56](lectures/lecture_1.md) |
 | speed-up | The time on one core ÷ the time on many. | [Lecture 13, slide 38](lectures/lecture_13.md) |
@@ -453,7 +453,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | tally | Each key once, with the number of lines that carry it. | [Lecture 3, slide 34](lectures/lecture_3.md); also [Lecture 6, slide 8](lectures/lecture_6.md), [Lecture 12, slide 30](lectures/lecture_12.md) |
 | tangent | The line that touches a curve at one point, with the curve's slope there. | [Lecture 9, slide 12](lectures/lecture_9.md) |
 | target | The file a rule makes. | [Lecture 11, slide 22](lectures/lecture_11.md) |
-| temperature | T in softmax: low picks the top word, high spreads the choice. | [Lecture 14, slide 51](lectures/lecture_14.md) |
+| temperature | T in softmax: low picks the top word, high spreads the choice. | [Lecture 14, slide 52](lectures/lecture_14.md) |
 | terminal | The window that shows text and passes what is typed to the shell. | [Lecture 3, slide 9](lectures/lecture_3.md); also Lecture 3 (2026), slide 52 |
 | test | A small program that runs a function on a known input and compares the result with the known answer. | [Lecture 11, slide 26](lectures/lecture_11.md) |
 | test set | The rows kept apart to measure a classifier once it is trained. | [Lecture 14, slide 27](lectures/lecture_14.md) |
@@ -464,10 +464,10 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | tidy table | One observation per row, one variable per column and one value per cell. | Lecture 2 (2026), slide 23 |
 | tier | A level of the grid: CERN's Tier 0, national Tier 1 centres, university Tier 2s. | [Lecture 13, slide 53](lectures/lecture_13.md) |
 | time series | Each value at its date, a line between neighbours, so a change reads as a slope. | [Lecture 6, slide 53](lectures/lecture_6.md) |
-| token | A piece of text a language model reads and writes: a word or part of one. | [Lecture 14, slide 37](lectures/lecture_14.md) |
+| token | A piece of text a language model reads and writes: a word or part of one. | [Lecture 14, slide 38](lectures/lecture_14.md) |
 | tolerance | How far two numbers may differ and still count as equal. | [Lecture 11, slide 27](lectures/lecture_11.md) |
 | tool agnosticism | Working independent of platform and tool: every step readable without the author's programs. | Lecture 1 (2026), slide 8 |
-| tool call | Text written by the model that the tool around it carries out, here a program that it runs; the result is appended to the text. | [Lecture 14, slide 55](lectures/lecture_14.md) |
+| tool call | Text written by the model that the tool around it carries out, here a program that it runs; the result is appended to the text. | [Lecture 14, slide 56](lectures/lecture_14.md) |
 | toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | [Lecture 9, slide 34](lectures/lecture_9.md) |
 | traceback | Python's report of an error: the lines it was running, the last one first to read at the bottom. | [Lecture 4, slide 26](lectures/lecture_4.md) |
 | training set | The rows a classifier learns from. | [Lecture 14, slide 27](lectures/lecture_14.md) |
