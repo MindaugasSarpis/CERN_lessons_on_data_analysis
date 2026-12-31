@@ -8,9 +8,8 @@ counts of α particles, 1910, show that a count scatters by about its square
 root. From the counts the lecture builds n ± √n, the ± of a share and of a
 rate, and the ± of a calculated number by a nudge; then the Gaussian and its
 areas; then the ± of a mean, s ÷ √N, from the rule that independent
-uncertainties add in squares, which also explains the root of a count; then
-two measured numbers compared and combined; and it ends on what no ± from
-scatter shows: an offset shared by every run.
+uncertainties add in squares; then what no ± from scatter shows, an offset
+shared by every run; and last, two measured numbers compared and combined.
 
 The slides are schematic: figures, demos, a formula with its numbers. The
 section **Lecture notes** below says in full sentences what the slides
@@ -31,34 +30,37 @@ a Threshold to a Language Model (the ± of a share).
    measurements; their mean more than 100 km/s above the speed of light in air; the mean
    and s of four runs; the spread of 100 runs and the uncertainty of their
    mean.
-2. **Counts** (slides 7–20): Rutherford and Geiger's 2608 intervals; the
-   table as bars; doubles in ten rolls of two dice (with the room); s of
-   the counts; a count scatters by about its root; counts simulated for a
-   chosen mean (demo); n ± √n; what an error bar shows; a share and its ±;
-   from a count to a rate; the ± of the mean interval by a nudge (demo).
-3. **The Gaussian** (slides 21–27): z; the height of the curve and of the
+2. **Counts** (slides 7–19): Rutherford and Geiger's 2608 intervals, by
+   their number of particles; doubles in ten rolls of two dice (with the
+   room); s of the counts; a count scatters by about its root; counts
+   simulated for a chosen mean (demo); n ± √n; what an error bar shows; a
+   share and its ±; from a count to a rate; the ± of the mean interval by a
+   nudge (demo).
+3. **The Gaussian** (slides 20–26): z; the height of the curve and of the
    histogram one, two, three widths out, μ and σ (demo); the height of the
    top; the area between −z and +z (demo); the areas counted on the 100
    measurements.
-4. **The ± of a Mean** (slides 28–43): the four sums of two deviations;
+4. **The ± of a Mean** (slides 27–41): the four sums of two deviations;
    the uncertainty of a sum as the long side of a triangle (demo);
    independent uncertainties add in squares; two runs added, and the rule
    checked on 50 pairs of the file; the sum of N; s ÷ √N; the machine
-   check; the scatter of the doubles and the root of a count, both from the
-   squares rule; 1000 means drawn at random (demo); what ±
-   one standard error means (demo); the distance from the reference in
-   standard errors; five blocks of twenty runs, as measured, shuffled
-   and by day (demo), and the scatter of their means; the machine's ± checked.
-5. **An Offset** (slides 44–55): the difference of two measured numbers in
-   uncertainties; the share of cases beyond |z|; statistical and
-   systematic uncertainty; the ± and the offset as runs are added (demo);
-   the Higgs boson mass measured twice in 2012 (CERN); two
-   measurements of one quantity combined (demo);
-   writing a result; the answer; the recap.
-6. **For the Curious** (slides 56–66), **Check Yourself** (67–75),
-   Glossary and Symbols.
+   check; 1000 means drawn at random (demo); what ± one standard error
+   means (demo); the distance from the reference in standard errors; five
+   blocks of twenty runs, as measured, shuffled and by day (demo), and the
+   scatter of their means; the machine's ± checked; writing a result.
+5. **An Offset** (slides 42–44): statistical and systematic uncertainty;
+   the ± and the offset as runs are added (demo).
+6. **Comparing Two Measurements** (slides 45–53): the difference of two
+   measured numbers in uncertainties; the share of cases beyond |z|; the
+   Higgs boson mass measured twice in 2012 (CERN); two measurements of one
+   quantity combined (demo); the first 20 runs against the other 80;
+   statistical and systematic ± with four times the data; the answer to
+   the opening question; the recap.
+7. **For the Curious** (slides 54–66), with the root of a count derived
+   from the squares rule (62, 63); **Check Yourself** (67–75), Glossary and
+   Symbols.
 
-Four **Quick Check** slides (18, 27, 51, 52) state a
+Four **Quick Check** slides (17, 26, 50, 51) state a
 task; the answer appears on a click.
 
 ## Mathematics used for the first time
@@ -68,21 +70,21 @@ number from the records pushed through, and a check.
 
 | Notion | Slides | The number |
 |--|--|--|
-| a count n and its ± √n | 13–16 | 10 097 ± 100 particles |
-| the ± of a share, √n ÷ N | 17 | 57 ÷ 2608 = 2.19 ± 0.29% |
-| a fixed factor; relative uncertainty | 19 | 0.5162 ± 0.0051 per s, 1.0% |
-| propagation by a nudge | 20 | 1.937 ± 0.019 s |
-| z, a distance in widths | 22 | (1070 − 852.4) ÷ 79.0 = +2.75 |
-| e and the Gaussian's heights | 23 | 0.607, 0.135, 0.011 at z = 1, 2, 3 |
-| μ, σ; the height of the top | 23, 24 | 25.2 values per bin |
-| the areas 68.3, 95.4, 99.7% | 25, 26 | 67, 97, 100 of the 100 runs |
-| σ₁, σ₂: adding in squares | 29–32 | √(3² + 4²) = 5; √(79.0² + 79.0²) = 111.7 km/s |
-| √n from the squares rule | 36, 37 | doubles: 1.18; particles: √3.87 = 1.97 |
-| σ<sub>x̄</sub> = s ÷ √N, the standard error | 33, 34 | 79.0 ÷ √100 = 7.9 km/s |
-| c, z against a reference; \|z\| | 40 | 117.9 ÷ 7.9 = +14.9 |
-| x̄₁, x̄₂: two means compared | 45, 46 | 0.215 ÷ 0.0771 = +2.8; 0.5% |
-| σ<sub>stat</sub>, σ<sub>syst</sub> | 47 | 7.9 (15) km/s; Michelson's ± 51 km/s |
-| the weighted mean, weights 1 ÷ σ² | 50 | 125.69 ± 0.42 GeV |
+| a count n and its ± √n | 12–15 | 10 097 ± 100 particles |
+| the ± of a share, √n ÷ N | 16 | 57 ÷ 2608 = 2.19 ± 0.29% |
+| a fixed factor; relative uncertainty | 18 | 0.5162 ± 0.0051 per s, 1.0% |
+| propagation by a nudge | 19 | 1.937 ± 0.019 s |
+| z, a distance in widths | 21 | (1070 − 852.4) ÷ 79.0 = +2.75 |
+| e and the Gaussian's heights | 22 | 0.607, 0.135, 0.011 at z = 1, 2, 3 |
+| μ, σ; the height of the top | 22, 23 | 25.2 values per bin |
+| the areas 68.3, 95.4, 99.7% | 24, 25 | 67, 97, 100 of the 100 runs |
+| σ₁, σ₂: adding in squares | 28–31 | √(3² + 4²) = 5; √(79.0² + 79.0²) = 111.7 km/s |
+| σ<sub>x̄</sub> = s ÷ √N, the standard error | 32, 33 | 79.0 ÷ √100 = 7.9 km/s |
+| c, z against a reference | 37 | 117.9 ÷ 7.9 = +14.9 |
+| σ<sub>stat</sub>, σ<sub>syst</sub> | 43 | 7.9 (15) km/s; Michelson's ± 51 km/s |
+| x̄₁, x̄₂: two means compared; \|z\| | 46, 47 | 0.2145 ÷ 0.0771 = +2.8; 0.5% |
+| the weighted mean, weights 1 ÷ σ² | 49 | 125.69 ± 0.42 GeV |
+| √n from the squares rule (For the Curious) | 62, 63 | doubles: 1.18; particles: √3.87 = 1.97 |
 
 ## Lecture notes
 
@@ -148,7 +150,7 @@ The four runs of slide 5: 850, 740, 900, 1070; mean 890.0; deviations −40,
 mean is quoted ± 7.9 km/s. The bins of slide 6 (50 km/s from 600 km/s)
 hold 1, 1, 6, 12, 27, 28, 10, 11, 3, 1 runs.
 
-### Counts (slides 7–20)
+### Counts (slides 7–19)
 
 Rutherford and Geiger (with a note by H. Bateman), Philosophical
 Magazine 20 (1910) 698–707: "The source of radiation was a small disk
@@ -164,22 +166,22 @@ The open scan is on Zenodo (record 1430880, CC0). The paper notes that the
 bar at 4 particles is "nearly 5 per cent. larger than the theoretical":
 532 against 508.
 
-The dice (slide 11): a double has a chance of 1 in 6, so ten rolls give 1.67
+The dice (slide 10): a double has a chance of 1 in 6, so ten rolls give 1.67
 doubles on average. The shares of 0, 1, 2, 3 and 4 or more doubles are 16.2,
 32.3, 29.1, 15.5 and 7.0%. One student's count scatters by √(10 × 1/6 × 5/6)
-= 1.18, a little under √1.67 = 1.29 (derived on slide 36). On slide 13 the s
+= 1.18, a little under √1.67 = 1.29 (derived in For the Curious, slide 62). On slide 12 the s
 of the room's own counts is worked out on the board by the steps of slide
 12: with 30 students, and "4 or more" taken as 4, it comes out at 1.15 give
 or take 0.15. With a much smaller chance per try the factor √(1 − chance)
 goes to 1 and the scatter is the root of the count: polonium atoms are many,
 and each decays in a 7.5 s interval with a tiny chance.
 
-s of the 2608 counts (slide 12): each row of the table stands for many
+s of the 2608 counts (slide 11): each row of the table stands for many
 equal intervals, so its squared distance from 3.8715 is counted that
 many times: 57 × 3.8715² = 854.3, 203 × 2.8715² = 1673.8, …; the 15 rows add
 to 9636.0; ÷ 2607 = 3.696; s = 1.92. The root of the mean is 1.97.
 
-The simulation (slide 14) splits each interval into 100 000 moments and
+The simulation (slide 13) splits each interval into 100 000 moments and
 lets a particle appear in each with a chance of mean ÷ 100 000. Its
 average over many sets is the expected number of intervals with each
 count; Poisson's expression (For the Curious) gives the same numbers
@@ -189,13 +191,13 @@ The two sets the demo shows have 537 and 512 intervals at 4 particles,
 beside the 532 of the table, and s = 1.92 and 1.93. With a mean of 100 a
 set has s = 10.05, with 16 it has 4.01, with 1 it has 1.00.
 
-Why the root stands in for the scatter (slide 15): a single count is the
+Why the root stands in for the scatter (slide 14): a single count is the
 only estimate of its own mean, and a count scatters by the root of its
 mean. The same rule gives the ± of each bar of a histogram. Eight of the
 twelve bars from 0 to 11 reach the expected line within ± √n, as two in
 three should.
 
-The lower part of slide 16's figure gives the distance of each count from
+The lower part of slide 15's figure gives the distance of each count from
 the expected line in units of its own bar, (count − expected) ÷ √count:
 +0.4, −0.5, −1.2, 0.0, +1.0, +0.7, +1.2, −0.1, −3.4, −0.4, −0.4 and 0.0 for
 0 to 11 particles (at 4 particles 1.02, so the bar just misses the line).
@@ -207,12 +209,12 @@ expected, together 2 against 1.8. They have no number in the figure: the bar
 of a count of 0 has no length, and with less than about one interval
 expected ± √n describes nothing.
 
-A share (slide 17): with N fixed by the experiment, only n scatters, so
+A share (slide 16): with N fixed by the experiment, only n scatters, so
 the share n ÷ N carries √n ÷ N. The full rule has a further factor
-√(1 − share), which matters only for a large share. A rate (slide 19):
+√(1 − share), which matters only for a large share. A rate (slide 18):
 10 097 ± 100 particles in 19 560 s, the time taken as exact: 0.5162 ±
 0.0051 per s, 1.0% either way. The mean interval between particles is
-1 ÷ rate (slide 20). A nudge is a small push of an input, made to see how
+1 ÷ rate (slide 19). A nudge is a small push of an input, made to see how
 far the output moves; pushed by the input's own ±, it carries the ± through
 the calculation (propagation). The room guesses the ± first; then moving
 the rate by its ± moves the interval from
@@ -223,7 +225,7 @@ differ (−0.171, +0.208 s): the curve bends, and one ± no longer describes
 the result. At a rate of 0.2 per s the same ± of 0.0051 moves the interval
 by −0.124 and +0.131 s: the curve is steeper there.
 
-### The Gaussian (slides 21–27)
+### The Gaussian (slides 20–26)
 
 z counts how many widths a value lies from the centre, with its sign:
 (1070 − 852.4) ÷ 79.0 = +2.75. The histogram of the 100 runs has one peak
@@ -232,7 +234,7 @@ and falls off alike on both sides: 28 runs in the bin of the centre, 12 and
 on it has its centre μ at the mean, 852.4, and its width σ equal to s,
 79.0 km/s: Greek letters for the curve, Latin for the data. Its height, as
 a share of its top, is e<sup>−z²/2</sup>: 0.607 at z = 1, 0.135 at 2,
-0.011 at 3 (the demo of slide 23 draws these points). e = 2.718… is a
+0.011 at 3 (the demo of slide 22 draws these points). e = 2.718… is a
 fixed number, as π is. A wider curve has a lower top: 39.9 values per bin
 for σ = 50 km/s, 13.3 for 150. The factor 1 ÷ (σ √(2π)) in front
 makes the whole area 1; times 100 values and a bin of 50 km/s it gives
@@ -243,7 +245,7 @@ between −z and +z belong to z, not to the unit: 68.3% for z = 1, 95.4%
 for 2, 99.7% for 3, 95.0% for 1.96. Counted on the file: 67, 97 and 100 of
 the 100 runs.
 
-### The ± of a mean (slides 28–43)
+### The ± of a mean (slides 27–41)
 
 Two independent deviations of ±3 and ±4, each high or low by the toss of a
 coin, give four sums: +7, −1, +1, −7. The mean of their squares is 25: a
@@ -269,7 +271,7 @@ N independent runs added scatter by s √N; the mean, the sum divided by N,
 by s √N ÷ N = s ÷ √N: 7.9 km/s for 100 runs. That is the standard error of
 the mean. Four times the runs halve it: 400 runs give ± 4.0 km/s.
 
-A count is a sum too, so the same rule gives its root (slides 36 and 37).
+A count is a sum too, so the same rule gives its root (For the Curious, slides 62 and 63).
 Count a roll of two dice as 1 for a double and 0 for none. Its mean is 1/6.
 One roll in six lies 5/6 above it, five in six lie 1/6 below; the mean of
 the squares is 1/6 × (5/6)² + 5/6 × (1/6)². Both terms hold 1/6 × 5/6, and
@@ -285,11 +287,11 @@ the rule needs events that are rare in each moment and independent.
 
 Drawn at random from the 100 runs, 1000 means of N = 1, 4, 16 and 100
 scatter by 80.6, 38.9, 19.1 and 7.90 km/s, beside s ÷ √N = 79.0, 39.5, 19.8
-and 7.90 (slide 38). Drawing the measured values again with replacement and
+and 7.90 (slide 35). Drawing the measured values again with replacement and
 reading the spread of the recomputed number is called the bootstrap; it
 needs no formula, so it also gives the ± of a median. An interval of ± one
 standard error holds the long-run mean in about two repetitions of three. In
-the demo of slide 39, 40 of the first 50 intervals hold it, more than the 34
+the demo of slide 36, 40 of the first 50 intervals hold it, more than the 34
 expected, and 35 of the next 50; the 40 sets of 50 hold it between 27 and 42
 times, and all 2000 intervals 1368 times, 68.4%. With ± two standard errors
 1923 of the 2000 hold it, 96.2% beside the Gaussian's 95.4%: these 2000
@@ -301,7 +303,7 @@ it: their means, 909.0, 856.0, 845.0, 820.5 and 831.5, scatter by
 34.4 km/s, twice the 17.7 expected for 20 independent runs; the 81 means of
 any 20 neighbouring runs scatter by 32.4. The same 100 values in a
 shuffled order give block means that scatter by 18.1, 13.2 and 9.4 km/s
-(the three orders of slide 41's demo); over 1000 shuffled orders the
+(the three orders of slide 38's demo); over 1000 shuffled orders the
 scatter is typically 17.4 km/s, and one order of the 1000 reaches 34.4.
 Runs close in time share
 something (the setting of the apparatus, the air, the observer's eye), so
@@ -324,7 +326,7 @@ their own ± allow: "We increase our quoted error … by a scale factor S"
 (Review of Particle Physics 2024, introduction, section 5.2.2), where S is
 this ratio written with χ², a sum that the lecture on fitting explains.
 
-### The machine check (slides 35 and 43)
+### The machine check (slides 34 and 40)
 
 By kind ([Course map of the checks](../checks.md)): verification, the
 mean and ± 7.9 km/s again by hand; validation, whether 100 runs count as
@@ -451,7 +453,7 @@ The answers in full:
 By hand: 852.4 ± 79.0 ÷ √100 = 299 852.4 ± 7.9 km/s; the five block means
 scatter by 34.4 km/s against 17.7 expected, ± 15.4; against light in air,
 118 to 152 km/s, at least 14.9 or 7.7 standard errors. The check on
-slide 43: the arithmetic agrees; what the blocks are (20 runs in a row,
+slide 40: the arithmetic agrees; what the blocks are (20 runs in a row,
 not experiments) and which reference is on the file's scale (light in
 air, not in vacuum) the machine did not check: it mixed air and vacuum and
 gave 59.9 km/s, where the file's own scale gives 118 to 152.
@@ -463,26 +465,12 @@ km/s minus 299 000. Give the mean with its standard error and say what the
 with s ÷ √20. Compare the mean with the reference 299 734.5 km/s, in
 standard errors." Both prompts are run live in the seminar.
 
-### An offset (slides 44–55)
+A result (slide 41) is written with its ± to two significant digits, the value to
+the same decimal place, its unit and how the ± was found: 299 852.4 ±
+7.9 km/s, the standard error of 100 runs; with the blocks' ±, 299 852 ±
+15 km/s.
 
-Two measured numbers are compared by the squares rule, which asks that they
-be independent. Rutherford and Geiger's table is printed in four parts:
-"For convenience the tape was measured up in four parts, the results of
-which are given separately in horizontal columns I. to IV." They are
-separate stretches of the tape, so separate counts. Parts I and II together
-hold 5513 particles in 1388 intervals, 3.972 ± 0.053 per interval (√5513 ÷
-1388 = 0.0535); parts III and IV hold 4584 in 1220, 3.757 ± 0.055 (0.0555).
-The difference, 0.215, over √(0.0535² + 0.0555²) = 0.0771 gives z = +2.8; a
-Gaussian puts 0.5% of cases beyond |z| = 2.8, both sides together. Was the
-average really constant? The counting took five days, and "in order to
-correct for the decay, the polonium was moved daily closer to the screen in
-order that the average number of α particles impinging on the screen should
-be nearly constant": it was kept constant by hand. The paper does not say
-that the parts follow each other in time, so no more is read into the
-difference here. The four parts alone read 4.01, 3.92, 3.75 and 3.76. They
-can be paired in three ways, and the other two pairings give z = 0.8 and
-0.9; whoever looks at all three and shows the largest has up to three times
-0.5%.
+### An offset (slides 42–44)
 
 A statistical uncertainty describes scatter from run to run, is found from
 the data and narrows as 1 ÷ √N. A systematic uncertainty is how far an
@@ -496,6 +484,27 @@ This corresponds to an error of ±51 kilometers." The offset, 118 to 152 km/s
 against light in air, was found only afterwards, against later, different
 measurements: a systematic error.
 
+### Two measurements compared and combined (slides 45–53)
+
+Two measured numbers are compared by the squares rule, which asks that they
+be independent. Rutherford and Geiger's table is printed in four parts:
+"For convenience the tape was measured up in four parts, the results of
+which are given separately in horizontal columns I. to IV." They are
+separate stretches of the tape, so separate counts. Parts I and II together
+hold 5513 particles in 1388 intervals, 3.9719 ± 0.0535 per interval (√5513 ÷
+1388 = 0.0535); parts III and IV hold 4584 in 1220, 3.7574 ± 0.0555.
+The difference, 0.2145, over √(0.0535² + 0.0555²) = 0.0771 gives z = +2.8; a
+Gaussian puts 0.5% of cases beyond |z| = 2.8, both sides together. Was the
+average really constant? The counting took five days, and "in order to
+correct for the decay, the polonium was moved daily closer to the screen in
+order that the average number of α particles impinging on the screen should
+be nearly constant": it was kept constant by hand. The paper does not say
+that the parts follow each other in time, so no more is read into the
+difference here. The four parts alone read 4.01, 3.92, 3.75 and 3.76. They
+can be paired in three ways, and the other two pairings give z = 0.8 and
+0.9; whoever looks at all three and shows the largest has up to three times
+0.5%.
+
 The two papers of 2012 on the discovery of the Higgs boson give its mass as
 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV (ATLAS, Physics Letters B 716 (2012)
 1–29, arXiv:1207.7214) and 125.3 ± 0.4 (stat.) ± 0.5 (syst.) GeV (CMS, the
@@ -504,7 +513,7 @@ of each add in squares, since scatter and offset are independent: 0.57 and
 0.64 GeV. The difference, 0.7 GeV, is 0.8 of the combined 0.86: the two
 agree.
 
-Two measurements that agree are combined into one (slide 50). The mean of N
+Two measurements that agree are combined into one (slide 49). The mean of N
 runs has σ = s ÷ √N; turned round, N = s² ÷ σ²: the ± tells how many runs a
 measurement is worth. The s is common to both and drops out, so each value
 counts in proportion to 1 ÷ σ², its weight: 1 ÷ 0.566² = 3.125 and 1 ÷
@@ -525,7 +534,7 @@ mass; Phys. Rev. Lett. 114, 191803; arXiv:1503.07589); together √(0.21² +
 0.11²) = 0.24 GeV. The listing's average of all measurements is 125.13 ±
 0.11 GeV.
 
-A combination is only as good as the ± that go into it (slide 51).
+A combination is only as good as the ± that go into it (slide 50).
 Michelson's first 20 runs give 909.0 ± 23.5 km/s and the other 80 give
 838.25 ± 7.21, each ± s ÷ √N of its own runs; z = 70.7 ÷ 24.6 = 2.9, so
 with these ± they do not agree, and the weighted mean, 844.4 ± 6.9 km/s,
@@ -537,21 +546,16 @@ km/s: the weights would rest on the s of each part, 104.9 km/s for the first
 20 runs against 64.5 for the rest, and that s leaves out the shift that
 neighbouring runs share.
 
-A result is written with its ± to two significant digits, the value to
-the same decimal place, its unit and how the ± was found: 299 852.4 ±
-7.9 km/s, the standard error of 100 runs; with the blocks' ±, 299 852 ±
-15 km/s.
-
 ??? info "For the lecturer"
 
-    **Props for slide 11:** none by default: everyone rolls two dice ten
+    **Props for slide 10:** none by default: everyone rolls two dice ten
     times with a dice roller on a phone. Optionally two dice per student
     laid on the desks before the lecture (8 min instead of 6); chalk for
     the tally.
 
-    **Skip list, in this order:** on slide 20 the two nudge buttons only,
-    no widening of σ (−0.5 min); on slide 41 one shuffle, not two (−0.5); on
-    slide 39 no "± 2" (−0.5); on slide 23 no σ slider (−1); slide 51
+    **Skip list, in this order:** on slide 19 the two nudge buttons only,
+    no widening of σ (−0.5 min); on slide 38 one shuffle, not two (−0.5); on
+    slide 36 no "± 2" (−0.5); on slide 22 no σ slider (−1); slide 50
     (−1.5). The CERN slide and the machine check stay.
 
     **Slide 13, the s of the room:** tally × (doubles − 1.67)² for the five
@@ -566,16 +570,16 @@ the same decimal place, its unit and how the ± was found: 299 852.4 ±
     stored ones (1, 3.87, 16, 100), and the block demo has three shuffled
     orders.
 
-    **A Business School block** takes Counts up to slide 18 (a share and
-    its ±) and the ± of a Mean with An Offset (a mean and its ±, the
-    difference of two means, an offset no sample size removes); the
-    Gaussian is needed for z; slides 19–20 (rate, nudge) can be left out.
+    **A Business School block** takes Counts up to slide 17 (a share and
+    its ±) and the ± of a Mean, An Offset and Comparing Two Measurements (a mean and
+    its ±, an offset no sample size removes, the difference of two means); the
+    Gaussian is needed for z; slides 18–19 (rate, nudge) can be left out.
 
     **Before the lecture:** run the student's prompt on the room's own
     chat tools with `morley.csv` attached (the recorded runs used no chat
     product, and another tool may answer otherwise), and replace the machine rows of
-    slides 35 and 43 if the answer differs. Open pdgLive, H, mass, and
-    check that the 2015 entry (slide 52) is still listed with both parts.
+    slides 34 and 40 if the answer differs. Open pdgLive, H, mass, and
+    check that the 2015 entry (slide 51) is still listed with both parts.
 
 ## Check yourself
 
