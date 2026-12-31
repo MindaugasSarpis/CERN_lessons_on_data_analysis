@@ -648,7 +648,7 @@ space: { path: [[0, { at: [597.6, -1.3, 0], dist: 12, yaw: 0, pitch: 0 }], [7, {
 steps: { det: 0, pq: 0, globe: 1 }
 ---
 
-# LHCb Vilnius, a Member Since **2024**
+# An Associate Member Since **2024**
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
