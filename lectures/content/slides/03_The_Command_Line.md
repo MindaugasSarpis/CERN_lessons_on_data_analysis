@@ -48,13 +48,12 @@ hideInToc: true
 
 ## **14 926 requests**
 
-13 July 1995, 09:00–10:00 on the server's clock: the most of the 662 hours in the file.
+13 July 1995, from 09:00 to 10:00, was the busiest of 662 hours.
 
 </div>
 
-<div class="note-text mt-md">The hour as the file writes it: <code>13/Jul/1995:09</code>.</div>
-
 <!--
+**Say:** the hour as the file writes it: `13/Jul/1995:09`, on the server's clock.
 **Ask:** which hour, on whose clock, and how many lines were read to find it? Take two answers, leave them open.
 (~1.5 min)
 -->
@@ -71,19 +70,17 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Field | On line 1 | Meaning |
-|--|--|--|
-| host | `199.72.81.55` | the computer that asked |
-| two fields | `- -` | not recorded |
-| time | `[01/Jul/1995:00:00:01 -0400]` | `day/month/year:hour:minute:second` and the zone |
-| request | `"GET /history/apollo/ HTTP/1.0"` | what was asked for |
-| status | `200` | sent |
-| bytes | `6245` | the size of the reply |
+| Field | Meaning |
+|--|--|
+| host | the computer that asked |
+| time | day/month/year:hour:minute:second, and the zone |
+| request | what was asked for |
+| status, bytes | `200`: sent; the size of the reply |
 
 </div>
 
 <!--
-**Say:** spaces separate the fields, but the request holds spaces too; the quotes keep it together for a reader, not for every program.
+**Say:** the two `-` after the host are fields that were not recorded. Spaces separate the fields, but the request holds spaces too; the quotes keep it together for a reader, not for every program.
 **If asked:** 304 means not changed since the browser's copy, 404 no such page.
 (~2 min)
 -->
@@ -96,21 +93,17 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| | |
+| Part | Steps |
 |--|--|
-| 1 | Name the file and its path |
-| 2 | Read one line, field by field |
-| 3 | Count the lines and read both ends |
-| 4 | Check the copy against its source |
-| 5 | Count that hour alone |
-| 6 | Count every hour and take the largest |
-| 7 | Read the clock the times are written on |
-| 8 | Write one command that makes the count again |
+| The Shell | 1 the file and its path, 2 one line |
+| One Filter at a Time | 3 lines and ends, 4 the source, 5 one hour |
+| A Tally by Key | 6 every hour, 7 the clock |
+| Repeatable | 8 one command that counts again |
 
 </div>
 
 <!--
-**Say:** step 2 is done. Each of the others is one or two small programs; the four parts of today go through them in this order.
+**Say:** eight steps: 1 name the file and its path; 2 read one line, field by field (done); 3 count the lines and read both ends; 4 check the copy against its source; 5 count that hour alone; 6 count every hour and take the largest; 7 read the clock the times are written on; 8 write one command that makes the count again. Each is one or two small programs; the four parts of today go through them in this order.
 (~1.5 min)
 -->
 
@@ -121,7 +114,7 @@ hideInToc: true
 
 # The **Shell**
 
-A program that reads a typed line and starts other programs.
+Step 1 finds the file and shows how a typed line starts a program.
 
 <!--
 (~1 min)
@@ -131,9 +124,11 @@ A program that reads a typed line and starts other programs.
 hideInToc: true
 ---
 
-<div class="grid-3 gap-md mt-md">
+# Terminal, Shell and **Program**
 
-<div class="card card-primary pad-compact">
+<div class="grid-3 gap-md mt-lg">
+
+<div class="card card-primary pad-balanced">
 
 ## **Terminal**
 
@@ -141,35 +136,26 @@ The window.
 
 </div>
 
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-balanced">
 
 ## **Shell**
 
-Reads a line, runs what it names, waits for the next: zsh, bash.
+Reads a line and runs it: zsh, bash.
 
 </div>
 
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-balanced">
 
 ## **Program**
 
-A file the computer can run: `head`, `grep`, `wc`.
+A file that runs: `head`, `wc`.
 
 </div>
-
-</div>
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| System | Shell |
-|--|--|
-| macOS | zsh, in the app Terminal or in VS Code |
-| Windows | Git Bash: bash and the Unix programs, installed with Git |
 
 </div>
 
 <!--
-**Say:** the terminal is only the window; the shell inside it does the work. Almost every line of today is the same in both.
+**Say:** the terminal is only the window; the shell inside it does the work: it reads a line, runs what it names and waits for the next. macOS: zsh, in the app Terminal or in VS Code. Windows: Git Bash, bash and the Unix programs, installed with Git. Almost every line of today is the same in both.
 **If asked:** Windows PowerShell is another family of shell; the course does not use it.
 (~2 min)
 -->
@@ -207,7 +193,7 @@ README.md  data/  jul95.sha256  results/
 
 </div>
 
-<div class="note-text mt-md">The folder in the prompt is the working directory. On the slides a typed line starts with <code>$</code>.</div>
+<div class="note-text mt-md">The prompt shows the working directory. On the slides a typed line starts with <code>$</code>.</div>
 
 <!--
 **Ask:** read the two prompts aloud, part by part: user and computer, the folder, `%` or `$`.
@@ -239,7 +225,7 @@ class: fill
 
 # The Shell Starts Each Program as a **Process**
 
-<div class="note-text">Two processes: the shell waits while <code>wc</code> reads the file, then gets its output and the number it ends with.</div>
+<div class="note-text">The shell waits while <code>wc</code> runs, then gets its output and a number.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p03_process.svg">
 
@@ -314,14 +300,14 @@ class: demo
 
 # Absolute and Relative **Paths**
 
-<div class="note-text">Absolute: from the root <code>/</code>. Relative: from the working directory; <code>pwd</code> prints it. <code>..</code> the folder above, <code>~</code> the home folder.</div>
+<div class="note-text">An absolute path starts at <code>/</code>, a relative one at the working directory. <code>..</code> is the folder above.</div>
 
 <PathWalk src="p3_paths" :files="['nasa-log/README.md', 'nasa-log/jul95.sha256', 'nasa-log/data/raw/jul95.log.gz', 'nasa-log/data/raw/jul95.log', 'nasa-log/results/']" start="nasa-log" class="fig-fill mt-sm" />
 
 <!--
 **Do:** opening: `pwd` prints `/Users/you/nasa-log`. Three steps. 1. Type `data/row` (or press the button that fills the field), Enter: it names `/Users/you/nasa-log/data/row`; the shell prints `cd: no such file or directory: data/row`, in the warning colour, and the marker stays. 2. Press `cd data/raw`: `pwd` prints `/Users/you/nasa-log/data/raw`. 3. Type `../../results`, Enter: `/Users/you/nasa-log/results`, the empty folder.
 **Ask:** before each Enter or press, what will `pwd` print?
-**Say:** a relative path is the same on every laptop; an absolute one names one user on one computer. `jul95.log.gz` is the file as the archive sends it, packed.
+**Say:** `pwd` prints the working directory; `~` is the home folder. A relative path is the same on every laptop; an absolute one names one user on one computer. `jul95.log.gz` is the file as the archive sends it, packed.
 **If asked:** Git Bash writes the disk C: as `/c/`: the home folder is `/c/Users/you`.
 (~3 min)
 -->
@@ -384,10 +370,6 @@ zsh: command not found: hed
 % head -n 1 data/raw/jul96.log
 head: data/raw/jul96.log: No such
 file or directory
-% head -n 1 nasa log.txt
-head: nasa: No such file or directory
-head: log.txt: No such file or
-directory
 ```
 
 </div>
@@ -402,22 +384,17 @@ bash: hed: command not found
 $ head -n 1 data/raw/jul96.log
 head: cannot open 'data/raw/jul96.log'
 for reading: No such file or directory
-$ head -n 1 nasa log.txt
-head: cannot open 'nasa' for reading:
-No such file or directory
-head: cannot open 'log.txt' for
-reading: No such file or directory
 ```
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">The word before the first colon names who reports: the shell found no program, or the program found no file.</div>
+<div class="note-text mt-md">The word before the first colon names who reports: the shell or the program.</div>
 
 <!--
 **Ask:** what went wrong on each line? Let the room read first.
-**Say:** step 1 of the eight: the file is `data/raw/jul95.log`.
+**Say:** the shell found no program `hed`; `head` found no file `jul96.log`. A space splits `nasa log.txt` into two names, as the shell demo showed. Step 1 of the eight: the file is `data/raw/jul95.log`.
 (~2 min)
 -->
 
@@ -428,7 +405,7 @@ hideInToc: true
 
 # One **Filter** at a Time
 
-Each program reads lines and passes some of them on.
+Steps 3–5 read the file's ends, check it and count one hour.
 
 <!--
 (~1 min)
@@ -462,11 +439,11 @@ alyssa.p
 
 </div>
 
-<div class="note-text mt-md">The description says 1–31 July. The file stops on 28 July at 13:32:25, in the middle of a line.</div>
+<div class="note-text mt-md">The description says 1–31 July, but the file stops mid-line on 28 July.</div>
 
 <!--
 **Ask:** before the second step: what will the last line of a log of July be?
-**Say:** the ends tell how far a file goes. They do not tell what is missing in the middle. zsh marks the missing line end after `alyssa.p` with an inverted `%`.
+**Say:** the last whole line is 28 July, 13:32:25. The ends tell how far a file goes. They do not tell what is missing in the middle. zsh marks the missing line end after `alyssa.p` with an inverted `%`.
 (~2 min)
 -->
 
@@ -476,7 +453,7 @@ hideInToc: true
 
 # Count the Lines and **Bytes**: `wc`
 
-<div class="note-text">Line 1: 86 characters and the byte <code>0A</code>, 87 bytes.</div>
+<div class="note-text">Line 1 is 87 bytes.</div>
 
 <div v-click="1" class="card card-primary pad-compact mt-sm">
 
@@ -487,7 +464,9 @@ $ wc -c data/raw/jul95.log
 205242368 data/raw/jul95.log
 ```
 
-205 242 368 ÷ 87 = 2 359 108 lines, if every line were like line 1.
+<FormulaSteps steps="
+  \frac{205\,242\,368}{87} = 2\,359\,108 \; \text{lines, if all were like line 1}
+" />
 
 </div>
 
@@ -506,6 +485,7 @@ $ wc -l data/raw/jul95.log
 </div>
 
 <!--
+**Say:** line 1 is 86 characters and the line end, the byte `0A`.
 **Ask:** how many lines, before the second click? Before the third: how many bytes a line, more than 87 or fewer?
 **Say:** fewer lines than predicted, so a line is longer than line 1 on average: 108.5 bytes.
 **If asked:** macOS pads the number with spaces.
@@ -541,10 +521,10 @@ $ wc -c results/none.txt
 
 </div>
 
-<div class="note-text mt-md">Standard output: what a program prints; <code>&gt;</code> writes it into a file. Standard error: its messages, still on the screen.</div>
+<div class="note-text mt-md"><code>&gt;</code> writes standard output into a file. Standard error stays on the screen.</div>
 
 <!--
-**Say:** `>` empties the file first, then writes. The error went to the screen and the file stayed empty. The third way, in, is standard input.
+**Say:** standard output is what a program prints; standard error, its messages. `>` empties the file first, then writes. The error went to the screen and the file stayed empty. The third way, in, is standard input.
 **If asked:** `2>` leads standard error into a file; `>>` adds at the end.
 (~2 min)
 -->
@@ -584,11 +564,11 @@ $ cat data/raw/jul95.log | wc -l
 
 <img class="fig mt-sm" src="/figures/viz_p03_pipe.svg">
 
-<div class="note-text mt-sm"><code>A | B</code>: the standard output of A is the standard input of B. A filter reads lines and passes on some of them.</div>
+<div class="note-text mt-sm"><code>A | B</code> sends A's standard output to B's standard input. A filter passes some lines on.</div>
 
 <!--
 **Ask:** before the second step: why does the name disappear?
-**Say:** `wc` never learns a name; it reads what arrives. Both programs run at once.
+**Say:** `wc` never learns a name; it reads what arrives. Both programs run at once. A filter reads lines and passes on some of them, changed or not.
 (~2.5 min)
 -->
 
@@ -609,10 +589,10 @@ $ tail -c 12 data/raw/jul95.log | xxd
 
 </div>
 
-<div class="note-text mt-md">One byte, two hexadecimal digits; <code>0a</code> is the line end. After the last <code>0a</code>: 8 bytes, the cut last line, missed by <code>wc -l</code>.</div>
+<div class="note-text mt-md"><code>0a</code> ends a line. After the last one come 8 bytes, the cut last line.</div>
 
 <!--
-**Say:** `xxd` shows each byte in hexadecimal and its characters on the right. Step 3 of the eight: 1 891 714 whole lines, each one request, and a cut last line, from 1 July to 28 July.
+**Say:** `xxd` shows each byte as two hexadecimal digits and its characters on the right. `wc -l` counts the `0a` bytes, so it misses the cut last line. Step 3 of the eight: 1 891 714 whole lines, each one request, and a cut last line, from 1 July to 28 July.
 **Ask:** was this copy cut on the way here, or does the archive's file end like this?
 **If asked:** 205 242 368 is 50 108 blocks of 4096 bytes: the file seems to have been cut at the end of a block.
 (~1.5 min)
@@ -628,7 +608,6 @@ hideInToc: true
 
 | Character | `2` | `0` | `0` | `␣` | `6` | `2` | `4` | `5` |
 |--|--|--|--|--|--|--|--|--|
-| Hexadecimal | `32` | `30` | `30` | `20` | `36` | `32` | `34` | `35` |
 | Number | 50 | 48 | 48 | 32 | 54 | 50 | 52 | 53 |
 
 </div>
@@ -638,10 +617,10 @@ hideInToc: true
   = 387
 " />
 
-<div class="note-text mt-md">Checksum: a short number computed from every byte. Equal bytes give an equal checksum.</div>
+<div class="note-text mt-md">A checksum is a short number computed from every byte. Equal bytes give an equal checksum.</div>
 
 <!--
-**Say:** the last two fields of line 1, `200 6245`. Two copies of 205 million bytes cannot be compared by eye; two short numbers can. The simplest such number is the sum.
+**Say:** the last two fields of line 1, `200 6245`; in hexadecimal the bytes are `32 30 30 20 36 32 34 35`. Two copies of 205 million bytes cannot be compared by eye; two short numbers can. The simplest such number is the sum.
 **Ask:** the sum for `404`? 52 + 48 + 52 = 152.
 (~2 min)
 -->
@@ -660,10 +639,10 @@ class: fill
   \text{sum of the bytes mod } 256 = 131
 " />
 
-<div class="note-text mt-md">8 bits: 2⁸ = 256 values, 0 to 255. <code>mod 256</code>: what is left after every whole 256 is taken out, the remainder.</div>
+<div class="note-text mt-md">One byte holds 0 to 255. <code>mod 256</code> keeps what is left after every whole 256.</div>
 
 <!--
-**Say:** the sum grows with the text; the remainder always fits one byte.
+**Say:** 8 bits: 2⁸ = 256 values. The remainder is what is left when every whole 256 is taken out. The sum grows with the text; the remainder always fits one byte.
 **Ask:** the remainder of 152? 152: no whole 256 fits.
 (~2 min)
 -->
@@ -690,10 +669,8 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The last byte of the sum is what is left after every whole 256: 210, <code>d2</code> in hexadecimal.</div>
-
 <!--
-**Say:** 86 characters and the line end, 87 bytes. The line end is a byte of the line and is added with the others. The checksum of a line is this last byte of its sum.
+**Say:** 86 characters and the line end, 87 bytes. The line end is a byte of the line and is added with the others. The checksum of a line is this last byte of its sum: 210, `d2` in hexadecimal.
 (~2 min)
 -->
 
@@ -719,10 +696,10 @@ $ shasum -a 256 data/raw/jul95.log
   = 256 \; \text{bits}
 " />
 
-<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes.</div>
+<div class="note-text mt-md">The 64 digits come from all 205 242 368 bytes.</div>
 
 <!--
-**Say:** the same 64 digits on every computer that holds these bytes.
+**Say:** one hexadecimal digit is 4 bits. The same 64 digits on every computer that holds these bytes.
 **If asked:** the plain sum of all the bytes mod 256 is 7.
 (~1.5 min)
 -->
@@ -734,7 +711,7 @@ class: demo
 
 # The Byte Sum and SHA-256 after a **Swap**
 
-<div class="note-text">Line 1: 87 bytes, their sum 5330, kept as 210, and their SHA-256.</div>
+<div class="note-text">The 87 bytes of line 1 sum to 5330, kept as 210, beside their SHA-256.</div>
 
 <TextBytes mode="sum" src="p3_line1" digest="sha256" checksum-label="sum of the bytes mod 256" class="fig-fill mt-sm" />
 
@@ -791,19 +768,18 @@ hideInToc: true
 ## 💻 **zsh · Git Bash**
 
 ```text
-$ grep '13/Jul/1995:09' data/raw/jul95.log | head -n 2
-163.205.16.100 - - [13/Jul/1995:09:00:00 -0400] "GET /images/USA-logosmall.gif HTTP/1.0" 200 234
-bocagate.bocaraton.ibm.com - - [13/Jul/1995:09:00:00 -0400] "GET /shuttle/countdown/video/livevideo.jpeg HTTP/1.0" 200 47086
+$ grep '13/Jul/1995:09' data/raw/jul95.log | head -n 1
+163.205.16.100 - - [13/Jul/1995:09:00:00 -0400] "GET /images/USA-logosmall.gif ...
 $ grep -c '13/Jul/1995:09' data/raw/jul95.log
 14926
 ```
 
 </div>
 
-<div class="note-text mt-md"><code>grep</code> passes on the lines that hold the text; <code>-c</code> counts them. Whether another hour had more, this count cannot say.</div>
+<div class="note-text mt-md"><code>grep</code> passes on the lines that hold the text; <code>-c</code> counts them.</div>
 
 <!--
-**Say:** step 5 of the eight: 14 926, as stated. The pattern is in single quotes, so the shell hands it over unchanged.
+**Say:** step 5 of the eight: 14 926, as stated. Whether another hour had more, this count cannot say. The pattern is in single quotes, so the shell hands it over unchanged.
 (~2 min)
 -->
 
@@ -855,12 +831,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-`grep -c 404` prints 16 045; status 404 is on 10 845 requests. Name the other 5200.
+Only 10 845 of them have status 404. What else holds `404`?
 
 </template>
 <template #answer>
 
-`404` in sizes and paths: `200 4045`.
+Sizes and paths, as in `200 4045`.
 
 </template>
 </QuickCheck>
@@ -877,7 +853,7 @@ hideInToc: true
 
 # A **Tally** by Key
 
-A count for every hour shows which hour is the largest.
+Steps 6–7 count every hour and read the clock.
 
 <!--
 (~1 min)
@@ -896,7 +872,7 @@ class: room
 
 ## **1. Fold: `cut`**
 
-Each slip folded so only its hour shows.
+Fold each slip: only its hour shows.
 
 </div>
 
@@ -904,7 +880,7 @@ Each slip folded so only its hour shows.
 
 ## **2. Pile: `sort`**
 
-The folded slips in one pile, smallest hour on top.
+One pile, smallest hour on top.
 
 </div>
 
@@ -912,7 +888,7 @@ The folded slips in one pile, smallest hour on top.
 
 ## **3. Count: `uniq -c`**
 
-Each run of equal hours, counted aloud.
+Count each run of equal hours aloud.
 
 </div>
 
@@ -958,7 +934,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Key: the part of a line that is counted by. Tally: each key once, with the number of lines that carry it.</div>
+<div class="note-text mt-md">A key is what a line is counted by. A tally lists each key once, with its count.</div>
 
 <!--
 **Say:** the counts add up to the slips read. That sum is the check of a tally.
@@ -1004,19 +980,12 @@ b
 
 </div>
 
-<div v-click="1" class="card card-primary pad-compact table-compact mt-md">
-
-| Character | `A` | `B` | `a` | `b` |
-|--|--|--|--|--|
-| Number of its byte | 65 | 66 | 97 | 98 |
-
-</div>
-
-<div class="note-text mt-md"><code>LC_ALL</code> names the language whose order <code>sort</code> follows; <code>C</code>: no language, the bytes by their numbers.</div>
+<div v-click="1" class="note-text mt-md">With <code>C</code>, <code>sort</code> orders the bytes by their numbers, from <code>A</code> 65 to <code>b</code> 98.</div>
 
 <!--
 **Do:** type `export LC_ALL=C` in the terminal now: it holds until the window is closed.
-**Ask:** with the table on the screen, before the second click: the four letters sorted by their numbers, in which order?
+**Say:** `LC_ALL` names the language whose order `sort` follows; `C` means no language.
+**Ask:** with the numbers on the screen, before the second click: the four letters sorted by their numbers, in which order?
 **Say:** `printf` prints the text, `\n` is a line end. A dictionary puts `a` beside `A`; the numbers put every capital letter first. The same command on two computers can give two orders; with `C` it gives one. In the log's list of pages `/images/ksclogosmall.gif` comes before `/images/KSC-logosmall.gif` in US English and after it in `C`.
 **If asked:** both orders were recorded on Linux. The tally of the hours is the same in both; `C` makes it about three times faster. 8 lines of the log hold bytes above 127; under `C` they too are sorted by their numbers.
 (~1.5 min)
@@ -1087,7 +1056,7 @@ class: demo
 
 # Lines In and Out of Each **Stage**
 
-<div class="note-text">1 891 715 lines enter <code>uniq -c</code>. 25 leave; without <code>sort</code>, 663.</div>
+<div class="note-text">1 891 715 lines enter <code>uniq -c</code> and 25 leave. Without <code>sort</code>, 663 leave.</div>
 
 <PipeStages src="p3_pipe" keyname="hour_of_day" stage="uniq -c" class="fig-fill mt-sm" />
 
@@ -1160,11 +1129,11 @@ $ ... | uniq -c | sort -n | tail -n 3
 
 </div>
 
-<div class="note-text mt-sm">One stage changed: <code>-c2-15</code> keeps characters 2 to 15. 662 hours and the cut last line; the largest row equals <code>grep -c</code>: 14 926.</div>
+<div class="note-text mt-sm"><code>-c2-15</code> keeps characters 2 to 15. The largest row is 14 926, as <code>grep -c</code> gave.</div>
 
 <!--
 **Ask:** how many rows, before the first command?
-**Say:** 1 July 00:00 to 28 July 13:32: 27 whole days and 14 hours. Step 6 of the eight. Every hour has a row, so no hour is missing from the count; two ways of counting give 14 926. A mean hour has 2858.
+**Say:** one stage changed. 663 rows: 662 hours and the cut last line. 1 July 00:00 to 28 July 13:32: 27 whole days and 14 hours. Step 6 of the eight. Every hour has a row, so no hour is missing from the count; two ways of counting give 14 926. A mean hour has 2858.
 (~3 min)
 -->
 
@@ -1175,7 +1144,7 @@ class: demo
 
 # The Clock of the Log: `-0400` and **UTC**
 
-<div class="note-text"><code>-0400</code>: the server's clock is 4 hours behind UTC. Line 1: 00:00:01 + 4 h = 04:00:01 UTC.</div>
+<div class="note-text"><code>-0400</code> is 4 hours behind UTC, so line 1 was written at 04:00:01 UTC.</div>
 
 <PipeStages src="p3_pipe" keyname="day_hour" stage="$key" zone-switch zone-stage="+4 h" class="fig-fill mt-sm" />
 
@@ -1195,17 +1164,18 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-`[12/Jul/1995:21:30:00 -0400]`: its day in UTC.
+Which day is `[12/Jul/1995:21:30:00 -0400]` in UTC?
 
 </template>
 <template #answer>
 
-13 July, 01:30. Counted per day, 13 July has 134 203 requests or 137 071, by the clock chosen.
+13 July, 01:30 UTC.
 
 </template>
 </QuickCheck>
 
 <!--
+**Say:** counted per day, 13 July has 134 203 requests as written and 137 071 in UTC.
 (~1 min)
 -->
 
@@ -1279,20 +1249,9 @@ $ awk '{print substr($4,2,14)}' NASA_access_log_Jul95 | sort | uniq -c | sort -r
 
 </div>
 
-<div v-click class="card card-primary pad-compact mt-md">
-
-```text
-$ head -n 1 data/raw/jul95.log | awk '{print substr($4,2,14)}'
-01/Jul/1995:00
-$ head -n 1 data/raw/jul95.log | cut -d' ' -f4 | cut -c2-15
-01/Jul/1995:00
-```
-
-</div>
-
 <!--
-**Say:** the line of one of the five answers. `$4` is `[01/Jul/1995:00:00:01`; `substr` takes a piece of a text: from character 2, 14 characters. `-r` turns the order round.
-**Ask:** before the click: characters 2 to 15 are how many?
+**Say:** the line of one of the five answers. `$4` is `[01/Jul/1995:00:00:01`; `substr` takes a piece of a text: from character 2, 14 characters. `-r` turns the order round. On line 1 both give `01/Jul/1995:00`.
+**Ask:** characters 2 to 15 are how many?
 (~1.5 min)
 -->
 
@@ -1359,10 +1318,10 @@ $ awk '$NF == "-"' data/raw/jul95.log | wc -l
 
 </div>
 
-<div class="note-text mt-md"><code>==</code>: is equal to. A test with no <code>{ }</code> after it passes the whole line on.</div>
+<div class="note-text mt-md"><code>==</code> tests whether two values are equal.</div>
 
 <!--
-**Say:** `awk` runs the test on every line and passes on the lines for which it holds. Two ways of counting the status 404 agree: 10 845. Text in a test stands in double quotes, a number without.
+**Say:** `awk` runs the test on every line and passes on the lines for which it holds; a test with no `{ }` after it passes the whole line on. Two ways of counting the status 404 agree: 10 845. Text in a test stands in double quotes, a number without.
 (~1.5 min)
 -->
 
@@ -1372,9 +1331,7 @@ hideInToc: true
 
 # The Share of Requests with No **Size**
 
-<div class="grid-2 gap-sm mt-sm" style="grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr)">
-
-<FormulaSteps steps="
+<FormulaSteps class="mt-md" steps="
   \text{share} = \frac{\text{part}}{\text{whole}}
   = \frac{\text{requests with no size}}{\text{requests}}
   \frac{2}{11} = 0.18
@@ -1382,9 +1339,20 @@ hideInToc: true
   = 1.04\%
 " />
 
-<div>
+<div class="note-text mt-md">In the demo, 2 of the 11 requests on 12 lines have no size.</div>
 
-<div class="card card-primary pad-compact">
+<!--
+**Say:** share = part ÷ whole, written with the bar; 2 of 11: the twelve lines of the demo hold 11 requests, 2 of them with no size. On the whole file, 19 726 of 1 891 714.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Requests with a Size and with No Size Add Up to All **Requests**
+
+<div class="card card-primary pad-compact mt-md">
 
 ## 💻 **zsh · Git Bash**
 
@@ -1395,21 +1363,17 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
 
 </div>
 
-<FormulaSteps class="mt-sm" steps="
+<FormulaSteps class="mt-md" steps="
   1\,871\,989 - 1 = 1\,871\,988 \; \text{with a size}
   19\,726 + 1\,871\,988
   = 1\,891\,714
 " />
 
-</div>
-
-</div>
-
-<div class="note-text mt-sm">2 ÷ 11: the 12 log lines of the demo hold 11 requests, 2 with no size; below it, the whole file. <code>!=</code>: is not equal to.</div>
+<div class="note-text mt-md"><code>!=</code> tests whether two values differ.</div>
 
 <!--
-**Say:** share = part ÷ whole, written with the bar; 2 of 11: the twelve lines of the demo hold 11 requests, 2 of them with no size. `awk` prints 1 871 989 lines: its last field is not `-` on the cut last line either, so 1 871 988 requests have a size. With a size and with no size together are the requests; the cut last line is in neither.
-(~1.5 min)
+**Say:** `awk` prints 1 871 989 lines: its last field is not `-` on the cut last line either, so 1 871 988 requests have a size. With a size and with no size together are the requests; the cut last line is in neither.
+(~1 min)
 -->
 
 ---
@@ -1420,17 +1384,10 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
+## 💻 **zsh · Git Bash**
+
 ```text
 $ awk '$NF == "-" {print $(NF-1)}' data/raw/jul95.log | sort | uniq -c | sort -n
-```
-
-</div>
-
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
-
-```text
       5 400
      14 501
      54 403
@@ -1441,7 +1398,21 @@ $ awk '$NF == "-" {print $(NF-1)}' data/raw/jul95.log | sort | uniq -c | sort -n
 
 </div>
 
-<div v-click class="card card-primary pad-compact table-compact">
+<div v-click class="note-text mt-md">404 and 302 make up 99.2% of the 19 726 with no size.</div>
+
+<!--
+**Ask:** before the tally: which status will have the most?
+**Say:** a test and a print together: for the lines that pass, print the status. The six counts add up to 19 726. 19 570 of them are 404 or 302: the page asked for was not sent.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Leaving Out the Unknown Sizes Leaves Out Nearly Every **404**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Status | No size | All requests |
 |--|--|--|
@@ -1452,17 +1423,12 @@ $ awk '$NF == "-" {print $(NF-1)}' data/raw/jul95.log | sort | uniq -c | sort -n
 
 </div>
 
-</div>
-
-<div v-click class="note-text mt-md">404 and 302: 99.2% of the 19 726 with no size.</div>
-
-<div v-click class="note-text mt-sm">Bytes per request, <code>-</code> as 0: 20 456; per reply with a size: 20 671.</div>
+<div v-click class="note-text mt-md">With <code>-</code> as 0, a request averages 20 456 bytes; a reply with a size, 20 671.</div>
 
 <!--
-**Ask:** before the tally: which status will have the most?
-**Say:** a test and a print together: for the lines that pass, print the status. The six counts add up to 19 726. 19 570 of them are 404 or 302: the page asked for was not sent. The unknown sizes are not spread evenly: leaving them out leaves out nearly every 404 and a fifth of the 302s, and only 83 of the 1.7 million pages sent. Two means from one column: the first counts a page not sent as 0 bytes, the second is the size of a reply that has one. Say which. Arithmetic over a column wants a programming language.
+**Say:** the unknown sizes are not spread evenly: leaving them out leaves out nearly every 404 and a fifth of the 302s, and only 83 of the 1.7 million pages sent. Two means from one column: the first counts a page not sent as 0 bytes, the second is the size of a reply that has one. Say which. Arithmetic over a column wants a programming language.
 **If asked:** the sum is 38 695 973 491 bytes; the `awk` line that adds it is in For the Curious. The 132 627 replies 304 are written with size 0, not `-`; over the replies 200 with a size the mean is 22 741.
-(~2 min)
+(~1 min)
 -->
 
 ---
@@ -1472,7 +1438,7 @@ hideInToc: true
 
 # **Repeatable**
 
-A result is repeatable when one command makes it again from the source.
+Step 8 makes the count again with one command.
 
 <!--
 (~1 min)
@@ -1535,7 +1501,22 @@ tail -n 1 results/per_hour.txt
 
 </div>
 
-<div v-click class="card card-primary pad-compact mt-sm">
+<!--
+**Live:** the script in the editor.
+**Say:** line 1 names the program that runs the file. The rest are the lines of today, in order, pasted and not retyped: from the address to the number. The `shasum` line compares the file that came with the checksum kept from the first download, before anything is counted. A line that ends in `|` goes on in the next one. Step 8 of the eight.
+**If asked:** `chmod +x rebuild.sh` lets it run as `./rebuild.sh`.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# `rebuild.sh` in a Folder with No Data and No **Results**
+
+<div class="card card-primary pad-compact mt-md">
+
+## 💻 **zsh · Git Bash**
 
 ```text
 $ rm -r data results
@@ -1547,11 +1528,10 @@ data/raw/jul95.log.gz: OK
 </div>
 
 <!--
-**Live:** the script in the editor, then the lines in the terminal.
+**Do:** run the two lines in the terminal, still open from the script.
 **Ask:** after `rm -r`, what will the last line print?
-**Say:** line 1 names the program that runs the file. The rest are the lines of today, in order, pasted and not retyped: from the address to the number. The `shasum` line compares the file that came with the checksum kept from the first download, before anything is counted. A line that ends in `|` goes on in the next one. Step 8 of the eight.
-**If asked:** `chmod +x rebuild.sh` lets it run as `./rebuild.sh`.
-(~3.5 min)
+**Say:** from the address to the number, with nothing left from before.
+(~1 min)
 -->
 
 ---
@@ -1583,7 +1563,7 @@ $ shasum -a 256 results/per_hour.txt
 
 </div>
 
-<div v-click="1" class="note-text mt-md">The same digits: the second run wrote the same 15 242 bytes.</div>
+<div v-click="1" class="note-text mt-md">The digits match, so the second run wrote the same 15 242 bytes.</div>
 
 <!--
 **Ask:** before the click: the checksum of the new file, the same digits?
@@ -1611,10 +1591,10 @@ $ echo $?
 
 </div>
 
-<div class="note-text mt-md">Exit status: the number a program hands the shell when it ends. 0 means success. <code>$?</code> holds the last one.</div>
+<div class="note-text mt-md">The exit status is the number a program ends with, 0 for success. <code>$?</code> holds the last one.</div>
 
 <!--
-**Say:** every program of today ended with such a number; the shell kept it and showed nothing.
+**Say:** the program hands this number to the shell when it ends. Every program of today ended with such a number; the shell kept it and showed nothing.
 (~2 min)
 -->
 
@@ -1627,12 +1607,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-`grep -c '31/Jul/1995' data/raw/jul95.log` prints `0`. Its exit status.
+`grep -c '31/Jul/1995'` prints `0`. What is its exit status?
 
 </template>
 <template #answer>
 
-1: `grep` found no line. There is no request of 31 July in the file.
+1, because `grep` found no line of 31 July.
 
 </template>
 </QuickCheck>
@@ -1667,18 +1647,18 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-`Aug95`, the `shasum` line on, `set -e` off: what is printed last, and `$?`?
+`Aug95`, with the `shasum` line but no `set -e`: what is printed last, and `$?`?
 
 </template>
 <template #answer>
 
-`6321 31/Aug/1995:11`, and 0: `shasum` fails, the script runs on.
+`6321 31/Aug/1995:11` and 0. The script runs on.
 
 </template>
 </QuickCheck>
 
 <!--
-**Say:** the two lines need each other: the checksum line finds the wrong file, `set -e` stops there.
+**Say:** `shasum` fails, and without `set -e` the script runs on. The two lines need each other: the checksum line finds the wrong file, `set -e` stops there.
 (~1 min)
 -->
 
@@ -1696,16 +1676,15 @@ class: cern
 | `executable = hello_world.sh` | a script |
 | `output = output/hello.$(ClusterId).$(ProcId).out` | standard output into a file |
 | `error = error/hello.$(ClusterId).$(ProcId).err` | standard error into another |
-| `$(ClusterId)`, `$(ProcId)` | the numbers of the job, filled in by the batch system, not by the shell |
 
 </div>
 
-<div class="note-text mt-md">Job: a script run with nobody watching. Batch system: a queue that runs the jobs on many computers as they become free.</div>
+<div class="note-text mt-md">A job is a script run with nobody watching. A batch system runs the queued jobs on free computers.</div>
 
 <div class="note-text mt-sm">batchdocs.web.cern.ch/local/quick.html</div>
 
 <!--
-**Say:** jobs are sent from lxplus.cern.ch, CERN's login computers, at a shell prompt. Thousands of computers run the script with nobody at the keyboard; its exit status and its two streams are all that comes back.
+**Say:** `$(ClusterId)` and `$(ProcId)` are the numbers of the job, filled in by the batch system, not by the shell. A batch system is a queue that runs the jobs on many computers as they become free. Jobs are sent from lxplus.cern.ch, CERN's login computers, at a shell prompt. Thousands of computers run the script with nobody at the keyboard; its exit status and its two streams are all that comes back.
 (~2 min)
 -->
 
@@ -1716,14 +1695,14 @@ class: demo
 
 # Requests per Hour, 1–28 July **1995**
 
-<div class="note-text">Each step or bar is one row of the tally. Space Shuttle Discovery lifted off from Kennedy Space Center on 13 July at 09:41:55 (NASA).</div>
+<div class="note-text">Each bar is one row of the tally. Discovery lifted off on 13 July at 09:41:55 (NASA).</div>
 
 <TallyChart src="p3_pipe" keyname="day_hour" class="fig-fill mt-sm" />
 
 <!--
 **Do:** opening: the cursor on row 298, `13/Jul/1995:09`, 14 926 requests, 5.2 times the mean hour of 2858; 663 rows, counts added 1 891 715. Three presses. "smallest": row 413, `18/Jul/1995:04`, 316. "day": 29 rows, the cursor on `13`, 134 203; drag to the shaded bars. "hour of the day": 25 rows, `14`, 122 479.
 **Ask:** before the third press: which bar will be the tallest?
-**Say:** the same 1 891 714 requests counted by three keys; the counts add up to 1 891 715 each time. Day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July are the six lowest whole days, 35 267 to 47 854 requests; one Thursday morning is 5.2 times a mean hour.
+**Say:** Space Shuttle Discovery lifted off from Kennedy Space Center that morning. The same 1 891 714 requests counted by three keys; the counts add up to 1 891 715 each time. Day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July are the six lowest whole days, 35 267 to 47 854 requests; one Thursday morning is 5.2 times a mean hour.
 **If asked:** 1 and 2 July, also a Saturday and a Sunday, have 64 714 and 60 265, more than some weekdays; the log does not say why. 28 July is low because the file ends at 13:32.
 (~3 min)
 -->
@@ -1738,7 +1717,7 @@ hideInToc: true
 
 ## **14 926 of 1 891 714 requests**
 
-13 July 1995, 09:00–10:00 on the server's clock, 13:00–14:00 UTC: the most of the 662 hours in the file.
+13 July 1995, 09:00–10:00 on the server's clock, 13:00–14:00 UTC.
 
 </div>
 
@@ -1750,18 +1729,12 @@ hideInToc: true
 $ bash rebuild.sh
 data/raw/jul95.log.gz: OK
   14926 13/Jul/1995:09
-$ tail -n 3 results/per_hour.txt
-  10214 13/Jul/1995:10
-  11567 13/Jul/1995:08
-  14926 13/Jul/1995:09
-$ echo $?
-0
 ```
 
 </div>
 
 <!--
-**Say:** a count per key and a script that makes it again. Arithmetic over a column wants a programming language.
+**Say:** the most of the 662 hours in the file. A count per key and a script that makes it again; `echo $?` after it prints 0. Arithmetic over a column wants a programming language.
 (~2 min)
 -->
 
@@ -1775,10 +1748,10 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Shell | say what the shell does with a typed line, and name a file by an absolute or a relative path |
-| Filter | read a file's two ends, count its lines and bytes, check a copy by its checksum, count the lines that hold a text |
-| Tally | count the lines of a file by a key, check that the counts add up to the lines read, and keep the lines whose field has a given value |
-| Repeatable | write the steps as a script that stops at a failure or a wrong file, read its exit status, and make the count again with one command |
+| Shell | run a command and name a file by its path |
+| Filter | read the ends, count lines and bytes, check a checksum |
+| Tally | count by a key and check that the counts add up |
+| Repeatable | write a script that stops at a failure, and read its exit status |
 
 </div>
 
