@@ -383,7 +383,7 @@ hideInToc: true
 <div class="note-text mt-md">σ<sub>bkg</sub> = 7.0 is the ± of N<sub>bkg</sub>.</div>
 
 <!--
-**Say:** the excess of 16.2 is 1.7 of those 9.5. Said: 1.7 standard errors (physicists also say "1.7 sigma"). In general z = (value − reference) ÷ uncertainty; for a yield it is called its significance.
+**Say:** the excess of 16.2 is 1.7 of those 9.5. Said: 1.7 standard errors. In general z = (value − reference) ÷ uncertainty; for a yield it is called its significance.
 **If asked:** with the background known exactly, as from a large simulation, only √40.8 stays: 16.2 ÷ 6.39 = 2.5. For the Curious has both, and the chances from the counts themselves.
 (~1.5 min)
 -->
