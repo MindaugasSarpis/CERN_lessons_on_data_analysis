@@ -18,6 +18,8 @@ repository, checks each file's SHA-256 against the value recorded on
         draws (the demo AddInSquares scales them)
     lectures/content/data2027/p9_rutherford.json the 1910 table, the expected bars,
         the rate and the simulated sets of the demo PoissonCounts (block `sim`)
+    lectures/content/data2027/p9_higgs.json      the two Higgs boson masses of 2012
+        (ATLAS, CMS) with their ±, for the demo CombineTwo
     docs/research/2027/P9-numbers.md             the numbers table for review
 
 Every random number comes from numpy.random.default_rng with a fixed seed,
@@ -281,6 +283,15 @@ put("slide26.top_slide_arith", [79.0 * 2.507, 1 / (79.0 * 2.507), 5000 / (79.0 *
     brief="198.053, 0.005049, 25.2")
 put("slide26.one_width_slide_arith", 25.2 * 0.61, "values per bin", "25.2 × 0.61 as on the slide", brief="15.3")
 put("slide26.one_width_fixes", [25.2 * 0.607, 25.25 * 0.6065], "values per bin", "25.2 × 0.607; 25.25 × 0.6065")
+# the demo GaussianAreas mode="height": the bins at the centre and one, two, three widths out, with ± √n;
+# the curve's top at the ends of the σ slider
+mark_counts = [int(hist[int((xbar + k * s - 600) // 50)]) for k in (0, -1, 1, -2, 2, -3, 3)]
+put("height.mark_counts", mark_counts, "measurements", "the bins holding x̄ + k s, k = 0, −1, +1, −2, +2, −3, +3",
+    brief="28, 12, 10, 1, 3, 1, 1")
+put("height.mark_roots", [math.sqrt(c) for c in mark_counts], "measurements", "√n of each",
+    brief="5.3, 3.5, 3.2, 1.0, 1.7, 1.0, 1.0")
+put("height.top_per_bin", [5000 / (sg * math.sqrt(2 * math.pi)) for sg in (50, 79.0, 150)], "values per 50 km/s bin",
+    "100 × 50 ÷ (σ √(2π)), σ = 50, 79.0, 150", brief="39.9, 25.2, 13.3")
 put("slide27.areas_1_2_3", [100 * area(1), 100 * area(2), 100 * area(3)], "%", "erf(z ÷ √2)", brief="68.3, 95.4, 99.7")
 put("slide27.area_1_96", 100 * area(1.96), "%", "erf(1.96 ÷ √2)", brief="95.0")
 put("slide27.area_2_9", 100 * area(2.9), "%", "erf(2.9 ÷ √2)", brief="99.6")
@@ -863,6 +874,21 @@ put("higgs2012.weights", hw + [100 * w / sum(hw) for w in hw], "GeV⁻², %", "1
 put("higgs2012.combined", [sum(w * m for w, m in zip(hw, hm)), sum(hw), sum(w * m for w, m in zip(hw, hm)) / sum(hw), 1 / math.sqrt(sum(hw))],
     ", , GeV, GeV", "Σ weight × mass; Σ weight; the weighted mean; 1 ÷ √(Σ weight)")
 
+
+def combine2(m1, s1, m2, s2):
+    """The weighted mean of two measurements and its σ, weights 1 ÷ σ²."""
+    w1, w2 = 1 / s1 ** 2, 1 / s2 ** 2
+    return [(w1 * m1 + w2 * m2) / (w1 + w2), 1 / math.sqrt(w1 + w2)]
+
+
+# the demo CombineTwo: CMS's σ moved on its slider (data file p9_higgs.json)
+put("combine.equal_sigma", combine2(hm[0], ht[0], hm[1], ht[0]) + [ht[0] / math.sqrt(2)], "GeV",
+    "CMS's σ set to ATLAS's 0.566: the weighted mean (the midpoint), its σ; 0.566 ÷ √2", brief="125.65, 0.40, 0.40")
+put("combine.cms_sigma_2", combine2(hm[0], ht[0], hm[1], 2.0) + [100 * (1 / ht[0] ** 2) / (1 / ht[0] ** 2 + 0.25)],
+    "GeV, GeV, %", "CMS's σ set to 2.0: the weighted mean, its σ, ATLAS's share of the weight", brief="125.95, 0.54, 93")
+put("combine.cms_sigma_02", combine2(hm[0], ht[0], hm[1], 0.2), "GeV",
+    "CMS's σ set to 0.2 (the slider's lower end): the weighted mean, its σ", brief="125.38, 0.19")
+
 # ================================================================ seminar (NumPy, seed 2027)
 put("sem.ex1", [xbar, s, se, speed.std()], "km/s", "mean, std(ddof=1), ÷ √size, std()", brief="852.4, 79.01, 7.90, 78.61")
 put("sem.ex2", list(bmeans) + [bs, bse, s / math.sqrt(20)], "km/s", "reshape(5, 20).mean(axis=1); std(ddof=1); ÷ √5; s ÷ √20",
@@ -951,6 +977,9 @@ put("quote.read", "It is better to be vaguely right than exactly wrong.", "text"
 put("check.answers", [math.sqrt(900), 10 / math.sqrt(25), math.hypot(6, 8), (10.0 - 11.2) / 0.3, 100 * area(2),
                       400 / 100, math.sqrt(400) / 100], "",
     "Check Yourself 1, 2, 3, 4, 6, 7 (rate, ±)", brief="30, 2, 10, −4, 95.4, 4.00, 0.20")
+put("check.q5", [0.8 / 4, math.hypot(0.8 / 4, 0.6), math.hypot(0.8, 0.6), (0.8 + 0.6) / 4], "mm",
+    "Check Yourself 5: 50.0 ± 0.8 (stat) ± 0.6 (syst) mm, 16 times the data: 0.8 ÷ √16; √(0.2² + 0.6²) (the answer); "
+    "the total now; (0.8 + 0.6) ÷ 4 (a wrong option)", brief="0.20, 0.63, 1.0, 0.35")
 
 # ================================================================ write
 OUT.mkdir(parents=True, exist_ok=True)
@@ -972,6 +1001,13 @@ dump(OUT / "p9_michelson.json", {
     "speed": [int(v) for v in speed], "expt": [int(v) for v in expt],
     "date_1879": p_date, "temperature_F": [int(v) for v in p_temp_f],
     "bins": {"start": int(edges[0]), "width": 50, "counts": [int(v) for v in hist]}})
+dump(OUT / "p9_higgs.json", {
+    "source": NUM["higgs2012.values"]["source"], "quote": NUM["higgs2012.values"]["quote"],
+    "quantity": "mass", "unit": "GeV",
+    "how": "σ = the statistical and the systematic ± added in squares; the demo CombineTwo weights each by 1 ÷ σ²",
+    "measurements": [
+        {"name": name, "value": m, "stat": a, "syst": b, "sigma": sig(t, 6)}
+        for name, m, a, b, t in zip(("ATLAS", "CMS"), hm, hst, hsy, ht)]})
 
 
 def dump_flat(path, obj):

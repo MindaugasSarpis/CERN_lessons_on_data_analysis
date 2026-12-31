@@ -14,9 +14,10 @@ data script's own: numpy.random.default_rng(2027), the same call.
 
 The slide of each figure: opening 4, four_runs 5, michelson_hist 6,
 rutherford_bars 10, rutherford_errorbars 16, propagate 20 (the figure that
-stands in for the PropagateBand demo), gauss_1 22, gauss_2 23, gauss_3 24,
-gauss_3_curve 25, gauss_4 26; intervals and five_blocks, on no slide, stand in
-for the demos of slides 41 and 43.
+stands in for the PropagateBand demo), gauss_1 22, gauss_4 24; intervals and
+five_blocks, on no slide, stand in for the demos of slides 39 and 41; gauss_2,
+gauss_3 and gauss_3_curve, on no slide since 31 Dec 2026 (the demo
+GaussianAreas mode="height" of slide 23 took their place), stand in for it.
 
 The colours by role, the same in all thirteen: the data in the text colour;
 the mean of the data and its ± in C4 (as in P8); s, the spread of one value,

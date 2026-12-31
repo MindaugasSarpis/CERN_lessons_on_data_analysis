@@ -261,6 +261,9 @@ the last two seem lost in print. Use the computed row, not the printed one.
 | `slide26.top_slide_arith` | 198.053, 0.00504915, 25.2458 |  | 79.0 × 2.507; its inverse; × 100 × 50 | computed: arithmetic on the brief's stated inputs | 198.053, 0.005049, 25.2 | yes |
 | `slide26.one_width_slide_arith` | 15.372 | values per bin | 25.2 × 0.61 as on the slide | computed: arithmetic on the brief's stated inputs | 15.3 | **no** |
 | `slide26.one_width_fixes` | 15.2964, 15.3141 | values per bin | 25.2 × 0.607; 25.25 × 0.6065 | computed: arithmetic on the brief's stated inputs |  |  |
+| `height.mark_counts` | 28, 12, 10, 1, 3, 1, 1 | measurements | the bins holding x̄ + k s, k = 0, −1, +1, −2, +2, −3, +3 | computed: arithmetic on the brief's stated inputs | 28, 12, 10, 1, 3, 1, 1 | yes |
+| `height.mark_roots` | 5.2915, 3.4641, 3.16228, 1, 1.73205, 1, 1 | measurements | √n of each | computed: arithmetic on the brief's stated inputs | 5.3, 3.5, 3.2, 1.0, 1.7, 1.0, 1.0 | yes |
+| `height.top_per_bin` | 39.8942, 25.2495, 13.2981 | values per 50 km/s bin | 100 × 50 ÷ (σ √(2π)), σ = 50, 79.0, 150 | computed: arithmetic on the brief's stated inputs | 39.9, 25.2, 13.3 | yes |
 | `slide27.areas_1_2_3` | 68.2689, 95.45, 99.73 | % | erf(z ÷ √2) | computed: arithmetic on the brief's stated inputs | 68.3, 95.4, 99.7 | yes |
 | `slide27.area_1_96` | 95.0004 | % | erf(1.96 ÷ √2) | computed: arithmetic on the brief's stated inputs | 95.0 | yes |
 | `slide27.area_2_9` | 99.6268 | % | erf(2.9 ÷ √2) | computed: arithmetic on the brief's stated inputs | 99.6 | yes |
@@ -449,6 +452,9 @@ the last two seem lost in print. Use the computed row, not the printed one.
 | `higgs2012.z` | 0.819288, 0.85703, 0.813953 |  | 0.7 ÷ √(σ₁² + σ₂²), unrounded; √(0.57² + 0.64²); 0.7 ÷ 0.86 | computed: arithmetic on the brief's stated inputs |  |  |
 | `higgs2012.weights` | 3.125, 2.43902, 56.1644, 43.8356 | GeV⁻², % | 1 ÷ σ²; each ÷ their sum | computed: arithmetic on the brief's stated inputs |  |  |
 | `higgs2012.combined` | 699.36, 5.56402, 125.693, 0.423941 | , , GeV, GeV | Σ weight × mass; Σ weight; the weighted mean; 1 ÷ √(Σ weight) | computed: arithmetic on the brief's stated inputs |  |  |
+| `combine.equal_sigma` | 125.65, 0.4, 0.4 | GeV | CMS's σ set to ATLAS's 0.566: the weighted mean (the midpoint), its σ; 0.566 ÷ √2 | computed: arithmetic on the brief's stated inputs | 125.65, 0.40, 0.40 | yes |
+| `combine.cms_sigma_2` | 125.948, 0.544331, 92.5926 | GeV, GeV, % | CMS's σ set to 2.0: the weighted mean, its σ, ATLAS's share of the weight | computed: arithmetic on the brief's stated inputs | 125.95, 0.54, 93 | yes |
+| `combine.cms_sigma_02` | 125.378, 0.188562 | GeV | CMS's σ set to 0.2 (the slider's lower end): the weighted mean, its σ | computed: arithmetic on the brief's stated inputs | 125.38, 0.19 | yes |
 | `sem.ex1` | 852.4, 79.0105, 7.90105, 78.6145 | km/s | mean, std(ddof=1), ÷ √size, std() | computed: morley.csv | 852.4, 79.01, 7.90, 78.61 | yes |
 | `sem.ex2` | 909, 856, 845, 820.5, 831.5, 34.3719, 15.3716, 17.6673 | km/s | reshape(5, 20).mean(axis=1); std(ddof=1); ÷ √5; s ÷ √20 | computed: morley.csv | 909.0, 856.0, 845.0, 820.5, 831.5, 34.37, 15.37, 17.67 | yes |
 | `sem.ex3_means` | 7.83755 | km/s | rng = default_rng(2027); draws = rng.choice(speed, size=(10_000, 100)); draws.mean(axis=1).std(ddof=1) | computed: morley.csv | 7.9 | yes |
@@ -478,6 +484,7 @@ the last two seem lost in print. Use the computed row, not the printed one.
 | `slide50.four_times` | 0.105, 0.11, 0.152069 | GeV | 0.21 ÷ 2; 0.11; √(0.105² + 0.11²) | computed: arithmetic on the brief's stated inputs | 0.105, 0.11, 0.15 | yes |
 | `quote.read` | It is better to be vaguely right than exactly wrong. | text | Carveth Read, Logic: Deductive and Inductive, ch. XXII § 1; first edition June 1898 (Grant Richards) | https://www.gutenberg.org/cache/epub/18440/pg18440.txt |  |  |
 | `check.answers` | 30, 2, 10, -4, 95.45, 4, 0.2 |  | Check Yourself 1, 2, 3, 4, 6, 7 (rate, ±) | computed: arithmetic on the brief's stated inputs | 30, 2, 10, −4, 95.4, 4.00, 0.20 | yes |
+| `check.q5` | 0.2, 0.632456, 1, 0.35 | mm | Check Yourself 5: 50.0 ± 0.8 (stat) ± 0.6 (syst) mm, 16 times the data: 0.8 ÷ √16; √(0.2² + 0.6²) (the answer); the total now; (0.8 + 0.6) ÷ 4 (a wrong option) | computed: arithmetic on the brief's stated inputs | 0.20, 0.63, 1.0, 0.35 | yes |
 
 ## Disagrees with the brief, as flagged by the script (generated)
 
