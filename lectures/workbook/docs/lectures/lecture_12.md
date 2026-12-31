@@ -49,8 +49,8 @@ many machines); Machine Learning (a dict of counts; pairs of words).
 5. **Cost** (slides 50–57): the logarithmic axis; N, N log₂ N and all
    pairs (demo); a run time predicted from a smaller run; track finding at
    LHCb; the answer; the recap.
-6. **For the Curious** (58–67), with the nearest pair of stations;
-   **Check Yourself** (68–74); Glossary.
+6. **For the Curious** (58–68), with the nearest pair of stations;
+   **Check Yourself** (69–75); Glossary.
 
 Five **Quick Check** slides (11, 19, 28, 45, 54) state a task; the answer
 appears on a click.
@@ -155,7 +155,9 @@ Vilnius takes 17 steps (ids left 133 041, 66 520, 33 260, 16 629, 8314,
 most any id needs. 65 536 ids are found in 17 steps, 1970 in 18; the mean
 is 16.03.
 
-Slide 16 lists the ids left before each step of the longest search. A
+Slide 16 places 133 041 between two powers of 2: 2¹⁷ = 131 072 and
+2¹⁸ = 262 144, so the longest search, for the last id, takes 18 steps
+(the ids left before each step are on slide 64, in For the Curious). A
 step reads the middle id, drops it and one side, so what stays is at most
 half of what was left, rounded down: of 33 260 ids the middle is the
 16 630th, with 16 629 before it and 16 630 after.
@@ -613,7 +615,7 @@ sorted; a dict reads about one and needs a hash and buckets. The slide's figure 
 per country code; the last sentence, that every step ran on one core, one
 after another, leads to work that is split.
 
-### For the Curious (slides 58–67)
+### For the Curious (slides 58–68)
 
 The nearest pair of the 22 LH stations takes 22 × 21 ÷ 2 = 231 distances:
 PALANGA and KLAIPEDA, 26.1 km. For the 133 041 stations all pairs are
@@ -622,7 +624,7 @@ distances a second (measured on the 1 028 895 pairs of Germany's airports,
 below). In the whole list the answer is 0 km: 1321 places carry two or
 more ids (2749 stations).
 
-Slide 64 halves a history of commits. ROOT's has 99 890 (21 December 2026);
+Slide 65 halves a history of commits. ROOT's has 99 890 (21 December 2026);
 if one of them broke a result, testing the middle one tells which half it
 is in. The tested commit may be the one, so it stays in its half: 99 890,
 49 945, 24 973 … 2, 1, 17 tests. The last commit left needs no test, since
