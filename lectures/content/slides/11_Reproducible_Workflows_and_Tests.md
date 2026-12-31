@@ -1226,7 +1226,7 @@ class: cern
 | input | `results/gistemp.csv`, `results/hadcrut5.csv` | simulated events of a new model; the search's own data and background kept |
 | script | `scripts/baseline.py` | the search's code in its environment, run by a workflow on REANA |
 | output | `results/anomalies.csv` | a limit on the new model |
-| when | – | searched in 2018 (79.8 fb⁻¹); run again in 2019 on a dark-Higgs model |
+| when | – | searched in 2018 (79.8 fb⁻¹); run again in 2019 on a dark-Higgs model |
 
 </div>
 

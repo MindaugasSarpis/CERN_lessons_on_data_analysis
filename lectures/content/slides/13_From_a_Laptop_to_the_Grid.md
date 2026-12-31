@@ -52,7 +52,7 @@ class: fill
 
 <!--
 **Ask:** the cut throws away 89% of the D⁰ the detector was built to record. Who would choose it, and why?
-**Say:** the lecture follows one collision from the detector to this plot. The p_T of the plot is the column PT of the file; what it measures comes with its own slide.
+**Say:** the lecture follows one collision from the detector to this plot. The p<sub>T</sub> of the plot is the column PT of the file; what it measures comes with its own slide.
 (~2 min)
 -->
 
@@ -353,7 +353,7 @@ class: fill
 
 <!--
 **Say:** no row says "D⁰"; the yield is a count minus an expected count. The window is 1841–1889 MeV/c², 48 wide; the sidebands, 1816–1836 and 1894–1914, hold only random pairs, 40 MeV/c² together. With the same number of them per MeV/c² under the peak, the window holds 48 ÷ 40 of their count.
-**Say:** in the term list's words: a candidate is a pair that may come from the decay; signal the candidates from the D⁰, background the rest; the signal window, the sidebands, and the yield N_sig.
+**Say:** in the term list's words: a candidate is a pair that may come from the decay; signal the candidates from the D⁰, background the rest; the signal window, the sidebands, and the yield N<sub>sig</sub>.
 (~3 min)
 -->
 
@@ -518,7 +518,7 @@ hideInToc: true
 <!--
 **Say:** the ± of the yield uses what was seen, 2997. z asks how large an excess chance would give with no D⁰ there: random pairs alone, expected 574, scatter by 24.0, and the 574 is known only to ± 26.2.
 **Say:** the same two parts without the cut: the 33 377 random pairs scatter by √33 377 = 183, and their 27 814 sideband candidates give 1.2 × √27 814 = ± 200. The cut lowers z from 80 to 68: a cleaner peak, fewer D⁰.
-**If asked:** N_sig ÷ √N_bkg, here 2423 ÷ 24.0 = 101, holds only for a background known without a ± of its own, as from a large simulation. With these sidebands it is too large by √2.2 = 1.48.
+**If asked:** N<sub>sig</sub> ÷ √N<sub>bkg</sub>, here 2423 ÷ 24.0 = 101, holds only for a background known without a ± of its own, as from a large simulation. With these sidebands it is too large by √2.2 = 1.48.
 (~2 min)
 -->
 
@@ -1014,7 +1014,7 @@ hideInToc: true
   = \frac{3.9 \; \text{MB}}{12.5 \; \text{MB/s}} = 0.31 \; \text{s}
 " />
 
-<div class="note-text mt-md">A link of 100 Mbit/s: 8 bits to the byte.</div>
+<div class="note-text mt-md">A link of 100 Mbit/s: 8 bits to the byte.</div>
 
 <!--
 **Say:** bandwidth again, as for the disk at the detector: bytes per second. 3 926 142 bytes ÷ 12 500 000 bytes a second = 0.31 s.
@@ -1028,7 +1028,7 @@ class: fill
 
 # Time to Move One **Terabyte**
 
-<div class="note-text">10¹² bytes ÷ 12.5 MB/s = 80 000 s = 22 hours. The axis is logarithmic.</div>
+<div class="note-text">10¹² bytes ÷ 12.5 MB/s = 80 000 s = 22 hours. The axis is logarithmic.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_move_1tb.svg">
 
@@ -1054,7 +1054,7 @@ hideInToc: true
   \times \, 2 = 16.5 \; \text{ms}
 " />
 
-<div class="note-text mt-md">Round trip: a request there and its answer back. Light in glass fibre: about 200 000 km/s.</div>
+<div class="note-text mt-md">Round trip: a request there and its answer back. Light in glass fibre: about 200 000 km/s.</div>
 
 </div>
 
@@ -1126,7 +1126,7 @@ hideInToc: true
 </template>
 <template #answer>
 
-91 583 × 0.042 s = 3846 s: 64 min. One request: 0.36 s.
+91 583 × 0.042 s = 3846 s: 64 min. One request: 0.36 s.
 
 </template>
 </QuickCheck>
@@ -1557,8 +1557,8 @@ hideInToc: true
 ---
 
 <MCQ
-  question="1 GB over a link of 100 Mbit/s takes about how long?"
-  :options="['8 s', '10 s', '22 h', '80 s']"
+  question="1 GB over a link of 100 Mbit/s takes about how long?"
+  :options="['8 s', '10 s', '22 h', '80 s']"
   :correct="3"
-  explanation="100 Mbit/s ÷ 8 = 12.5 MB/s; 1000 MB ÷ 12.5 MB/s = 80 s."
+  explanation="100 Mbit/s ÷ 8 = 12.5 MB/s; 1000 MB ÷ 12.5 MB/s = 80 s."
 />

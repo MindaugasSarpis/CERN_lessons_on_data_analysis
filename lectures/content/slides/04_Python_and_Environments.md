@@ -48,7 +48,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_co2_record.svg">
 
-<div class="note-text">Yearly means: 315.98 ppm in 1959, 427.35 ppm in 2025. Ten-year rise: 8.6 ppm from 1959, 26.3 ppm to 2025.</div>
+<div class="note-text">Yearly means: 315.98 ppm in 1959, 427.35 ppm in 2025. Ten-year rise: 8.6 ppm from 1959, 26.3 ppm to 2025.</div>
 
 <!--
 **Ask:** why a script and not a spreadsheet?
@@ -102,7 +102,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">16 bits give 2¹⁶ = 65 536 patterns.</div>
+<div class="note-text mt-sm">16 bits give 2¹⁶ = 65 536 patterns.</div>
 
 <div v-click class="card card-primary pad-compact table-compact mt-md">
 
@@ -905,7 +905,7 @@ hideInToc: true
 (yearly_mean(rows, 1969) - yearly_mean(rows, 1959)) / 10
 ```
 
-<div v-click class="note-text mt-sm">Back: 0.86 ppm per year × 10 years = 8.6 ppm; 2.63 × 10 = 26.3 ppm.</div>
+<div v-click class="note-text mt-sm">Back: 0.86 ppm per year × 10 years = 8.6 ppm; 2.63 × 10 = 26.3 ppm.</div>
 
 <!--
 **Say:** 26.34 ÷ 8.64 = 3.05: three times as fast. Per decade: 8.6 and 26.3 ppm, the numbers of the opening.
@@ -921,12 +921,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-315.98 ppm in 1959, 427.35 ppm in 2025. The rate over the whole record?
+315.98 ppm in 1959, 427.35 ppm in 2025. The rate over the whole record?
 
 </template>
 <template #answer>
 
-(427.35 − 315.98) ÷ 66 = 111.37 ÷ 66 = 1.69 ppm per year.
+(427.35 − 315.98) ÷ 66 = 111.37 ÷ 66 = 1.69 ppm per year.
 
 </template>
 </QuickCheck>
@@ -946,8 +946,8 @@ hideInToc: true
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
-  hand="8.64 ppm (1959 to 1969) and 26.34 ppm (2015 to 2025), from 825 rows"
-  machine="8.1 and 26.2 ppm per decade (lines fitted inside 1960–1969 and 2020–2026); run 3: 17, one line through all months"
+  hand="8.64 ppm (1959 to 1969) and 26.34 ppm (2015 to 2025), from 825 rows"
+  machine="8.1 and 26.2 ppm per decade (lines fitted inside 1960–1969 and 2020–2026); run 3: 17, one line through all months"
 />
 
 <!--
@@ -963,7 +963,7 @@ hideInToc: true
 # Four Checks of the Machine's **Script**
 
 <MachineCheck part="check"
-  verify="825 rows read; the mean of 1959 by hand, 315.98 ppm"
+  verify="825 rows read; the mean of 1959 by hand, 315.98 ppm"
   validate="a decade is 120 months: the first holds 22 in two runs, the last 83 in all three">
 
 | Check | By hand | Run 1 | Run 2 | Run 3 |
@@ -1011,7 +1011,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_decades.svg">
 
-<div class="note-text mt-sm">Runs 1 and 2 printed this change too: 4.64 and 4.6 ppm. By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
+<div class="note-text mt-sm">Runs 1 and 2 printed this change too: 4.64 and 4.6 ppm. By hand, 1959 to 1969: 8.64 ppm in 120 months.</div>
 
 <!--
 **Say:** the machine's line, on one year: `1958 // 10` counts the whole tens, 195; times 10 it is 1950, the group's name. 2026 gives 2020.
@@ -1429,8 +1429,8 @@ hideInToc: true
 
 | | |
 |--|--|
-| Rise per decade | 8.64 and 26.34 ppm |
-| Rise per year | 0.86 and 2.63 ppm |
+| Rise per decade | 8.64 and 26.34 ppm |
+| Rise per year | 0.86 and 2.63 ppm |
 | Last decade ÷ first | 3.05 |
 | Mean of `sdev` | sheet −1.99; script 0.51 from 629 rows |
 
@@ -1600,10 +1600,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="401.01 ppm in 2015 and 427.35 ppm in 2025 give a rate of:"
-  :options="['2.63 ppm per year', '26.34 ppm per year', '0.38 ppm per year', '42.7 ppm per year']"
+  question="401.01 ppm in 2015 and 427.35 ppm in 2025 give a rate of:"
+  :options="['2.63 ppm per year', '26.34 ppm per year', '0.38 ppm per year', '42.7 ppm per year']"
   :correct="0"
-  explanation="(427.35 − 401.01) ÷ 10 = 26.34 ÷ 10 = 2.63 ppm per year."
+  explanation="(427.35 − 401.01) ÷ 10 = 26.34 ÷ 10 = 2.63 ppm per year."
 />
 
 ---

@@ -102,7 +102,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-## Before: 32 bits
+## Before: 32 bits
 
 ```text
 Int_t  fSec;      // seconds
@@ -112,7 +112,7 @@ Int_t  fSec;      // seconds
 
 <div class="card card-primary pad-compact mt-sm">
 
-## After: 64 bits
+## After: 64 bits
 
 ```text
 Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)
@@ -120,7 +120,7 @@ Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)
 
 </div>
 
-<div class="note-text mt-md"><code>fSec</code> counts seconds since 1 January 1970, 00:00 UTC. 32 bits end at 2 147 483 647 s: 19 January 2038.</div>
+<div class="note-text mt-md"><code>fSec</code> counts seconds since 1 January 1970, 00:00 UTC. 32 bits end at 2 147 483 647 s: 19 January 2038.</div>
 
 <!--
 **Say:** line 55 of the file, one line of 271. The count of seconds ran in a box too small for dates after January 2038; the fix makes the box larger. Line 2 of the file names R. Hatcher, 30 September 2001: the class's author widened its counter 25 years later.
@@ -216,7 +216,7 @@ co2-2024/
 
 </div>
 
-<div class="note-text mt-sm">A <strong>script</strong>: a file of commands. <strong>Mean</strong>: the sum ÷ how many, 5095.25 ÷ 12 = 424.60 ppm. <code>.replace</code>: a method of the text, like <code>split</code>.</div>
+<div class="note-text mt-sm">A <strong>script</strong>: a file of commands. <strong>Mean</strong>: the sum ÷ how many, 5095.25 ÷ 12 = 424.60 ppm. <code>.replace</code>: a method of the text, like <code>split</code>.</div>
 
 <!--
 **Say:** every line but one is built as before: the loop over the file, the header line skipped, `split`, `float`, `round`. Line 7 turns `426,91` into the number 426.91: `.replace` swaps the comma for a point, `float` reads it. `parts[1]` is the second piece: Python counts from 0.
@@ -273,7 +273,7 @@ co2_2024_final_v2_corrected.csv
 
 | | |
 |--|--|
-| Do they differ? | Line 7, June: mean 424.60 against 424.83 ppm; both files 194 bytes |
+| Do they differ? | Line 7, June: mean 424.60 against 424.83 ppm; both files 194 bytes |
 | Who, when, why? | Nothing in either file |
 
 </div>
@@ -1219,7 +1219,7 @@ hideInToc: true
 
 | | |
 |--|--|
-| Changes | `fSec` from `Int_t` (32 bits) to `Long64_t` (64 bits) |
+| Changes | `fSec` from `Int_t` (32 bits) to `Long64_t` (64 bits) |
 | Why | the overflow at 2038-01-19 03:14:07 UTC |
 | Tested | old and new files read by old and new code: five rows |
 | Left open | 32-bit `time_t` platforms; a `UInt_t` setter until 2106 |
@@ -1432,7 +1432,7 @@ $ git show 2bf681e
 
 </div>
 
-<div class="note-text mt-sm">NOAA's file reads <code>426.91</code> for June 2024: <code>git revert 2bf681e</code>, and the mean is 424.60 ppm again.</div>
+<div class="note-text mt-sm">NOAA's file reads <code>426.91</code> for June 2024: <code>git revert 2bf681e</code>, and the mean is 424.60 ppm again.</div>
 
 <!--
 **Do:** point back at the two copies of the table: the history now says which one is whose, when and why.
@@ -1611,7 +1611,7 @@ hideInToc: true
   11\,647 \text{ s} = \text{3 h 14 min 7 s}
 " />
 
-<div class="note-text mt-sm">The first of 8 patterns is 0, so the largest is 7; of 32 bits one is the sign. Counted from 1 January 1970, 00:00 UTC, the last second is 19 January 2038, 03:14:07. One second later: −2 147 483 648 s, 13 December 1901, 20:45:52 UTC.</div>
+<div class="note-text mt-sm">The first of 8 patterns is 0, so the largest is 7; of 32 bits one is the sign. Counted from 1 January 1970, 00:00 UTC, the last second is 19 January 2038, 03:14:07. One second later: −2 147 483 648 s, 13 December 1901, 20:45:52 UTC.</div>
 
 ---
 hideInToc: true

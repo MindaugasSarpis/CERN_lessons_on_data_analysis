@@ -438,7 +438,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">A place in the sum is 1, any other 0. A byte: 8 bits, 2⁸ = 256 patterns, the numbers 0 to 255.</div>
+<div class="note-text mt-sm">A place in the sum is 1, any other 0. A byte: 8 bits, 2⁸ = 256 patterns, the numbers 0 to 255.</div>
 
 <!--
 **Say:** eight places, each worth twice the place to its right, up to 2⁷ = 128. To read a byte, add the places whose bulb is on: 4 + 1 = 5, 64 + 1 = 65.
@@ -499,7 +499,7 @@ class: demo
 
 # Switch the Bits of One Byte and Read the **Number**
 
-<div class="note-text">8, 16 and 32 bits: how many patterns each?</div>
+<div class="note-text">8, 16 and 32 bits: how many patterns each?</div>
 
 <BitBulbs readouts="binary,decimal" class="fig-fill mt-sm" />
 
@@ -523,7 +523,7 @@ A leap year: 366 days. The fewest bits that give each day its own pattern.
 </template>
 <template #answer>
 
-9 bits: 2⁸ = 256 too few, 2⁹ = 512 enough.
+9 bits: 2⁸ = 256 too few, 2⁹ = 512 enough.
 
 </template>
 </QuickCheck>
@@ -595,7 +595,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">ASCII: 7 bits, the numbers 0 to 127. Above: the characters of one row of the Vilnius file.</div>
+<div class="note-text mt-md">ASCII: 7 bits, the numbers 0 to 127. Above: the characters of one row of the Vilnius file.</div>
 
 <!--
 **Say:** a table agreed in 1963 turns numbers into characters. The character `2` is the number 50, not the number 2.
@@ -1042,7 +1042,7 @@ hideInToc: true
 |--|--|
 | `r` | 26 989 |
 | `E` | 11 675 |
-| `S` | 4 055 |
+| `S` | 4 055 |
 
 </div>
 
@@ -1757,7 +1757,7 @@ hideInToc: true
   \frac{240\,000 \times 3}{25} = 28\,800 \; \text{s} = 8 \; \text{h}
 " />
 
-<div class="note-text mt-md">6 bits per value; sent at 8⅓ = 25 ÷ 3 bits per second (NASA NSSDC). Sources disagree on the hours per picture.</div>
+<div class="note-text mt-md">6 bits per value; sent at 8⅓ = 25 ÷ 3 bits per second (NASA NSSDC). Sources disagree on the hours per picture.</div>
 
 ---
 layout: section
@@ -1773,7 +1773,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="How many patterns do 10 bits have?"
+  question="How many patterns do 10 bits have?"
   :options="['20', '100', '512', '1024']"
   :correct="3"
   explanation="Ten doublings: 2¹⁰ = 1024."

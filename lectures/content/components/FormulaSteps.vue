@@ -27,7 +27,8 @@
 
   LaTeX subset: \frac{}{} \sqrt{} \bar{} \hat{} \text{} \hl{} (accent), _ ^ { },
   Greek letters, \sum \prod \cdot \times \div \pm \approx \le \ge \ne \to \leftarrow \infty
-  \ldots \exp \ln \log, and \, \; \quad for space. A single letter is set in
+  \ldots \exp \ln \log, and \, \; \quad for space. \sum_{i=1}^{N} (also \prod, \int)
+  sets its limits below and above the sign. A single letter is set in
   italic, a word upright. Tokens are separated by spaces outside braces.
 -->
 <script>
@@ -126,7 +127,21 @@ function tex(src, st = { prev: 'start' }) {
         out += g === g.toLowerCase() ? `<i>${g}</i>` : g
         st.prev = 'atom'
       } else if (name in BIG) {
-        out += `<span class="fs-big">${BIG[name]}</span>`
+        // limits, as \sum_{i=1}^{N}: set below and above the sign, as in a
+        // displayed formula; a sign without them is drawn as before
+        const lim = { sub: null, sup: null }
+        while (s[i] === '_' || s[i] === '^') {
+          const k = s[i] === '_' ? 'sub' : 'sup'
+          if (lim[k] !== null) break
+          i++
+          lim[k] = tex(readArg())
+        }
+        if (lim.sub === null && lim.sup === null) {
+          out += `<span class="fs-big">${BIG[name]}</span>`
+        } else {
+          out += `<span class="fs-lims"><span class="fs-lim">${lim.sup ?? ''}</span>` +
+            `<span class="fs-big">${BIG[name]}</span><span class="fs-lim">${lim.sub ?? ''}</span></span>`
+        }
         st.prev = 'op'
       } else if (name in REL) {
         op(REL[name], true)
@@ -363,6 +378,10 @@ function beforeLeave(el) {
 .fs :deep(.fs-bin) { margin: 0 0.22em; }
 .fs :deep(.fs-rel) { margin: 0 0.28em; }
 .fs :deep(.fs-big) { font-family: KaTeX_Size1, KaTeX_Main, 'Times New Roman', serif; font-size: 1.25em; vertical-align: -0.1em; margin-right: 0.08em; }
+.fs :deep(.fs-lims) { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin-right: 0.12em; }
+.fs :deep(.fs-lims > .fs-big) { vertical-align: baseline; margin-right: 0; line-height: 1; }
+.fs :deep(.fs-lim) { font-size: 0.7em; line-height: 1; }
+.fs :deep(.fs-lim .fs-rel) { margin: 0 0.08em; } /* script style: a relation without its wide spaces */
 .fs :deep(.fs-sp1) { display: inline-block; width: 0.17em; }
 .fs :deep(.fs-sp2) { display: inline-block; width: 0.28em; }
 .fs :deep(.fs-sp3) { display: inline-block; width: 1em; }

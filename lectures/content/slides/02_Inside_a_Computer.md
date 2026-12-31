@@ -409,7 +409,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">91 583 rows: 2¹⁶ = 65 536 is too few, 2¹⁷ = 131 072 is enough: 17 bits. A program counts them in a 32-bit integer.</div>
+<div class="note-text mt-md">91 583 rows: 2¹⁶ = 65 536 is too few, 2¹⁷ = 131 072 is enough: 17 bits. A program counts them in a 32-bit integer.</div>
 
 <!--
 **Say:** a binary file or an array fixes the width of each number in advance; that is what makes every row the same size.
@@ -559,7 +559,7 @@ About 7 decimal digits:
 
 </div>
 
-<div class="note-text mt-md">Floating-point number (float): sign, digits, power; float32 keeps it in 32 bits.</div>
+<div class="note-text mt-md">Floating-point number (float): sign, digits, power; float32 keeps it in 32 bits.</div>
 
 <!--
 **Say:** a float is this triple; float32 is the name of the 32-bit form.
@@ -648,7 +648,7 @@ class: demo
 
 # The 32 Bits of a float32 and the Value They **Store**
 
-<div class="note-text">Sign 1 bit, power 8 bits, digits 23 bits. The leading 1 is always 1, so it is not stored: 23 bits hold 24 digits.</div>
+<div class="note-text">Sign 1 bit, power 8 bits, digits 23 bits. The leading 1 is always 1, so it is not stored: 23 bits hold 24 digits.</div>
 
 <FloatBits src="p02_floats" :value="1880.649" class="fig-fill mt-sm" />
 
@@ -1065,7 +1065,7 @@ hideInToc: true
 
 | Chip | Year | Transistors |
 |--|--|--|
-| Intel 4004 | 1971 | 2 300 |
+| Intel 4004 | 1971 | 2 300 |
 | Intel 8086 | 1978 | 29 000 |
 | Intel 80386 | 1985 | 275 000 |
 | Intel Pentium | 1993 | 3.1 million |
@@ -1617,7 +1617,7 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Bits | add two binary numbers with their carries; say what 8 bits cannot hold; say why 0.1 is not stored exactly |
+| Bits | add two binary numbers with their carries; say what 8 bits cannot hold; say why 0.1 is not stored exactly |
 | Machine | name what the CPU, memory and storage each do; read a logarithmic axis; order the levels from registers to tape by the time of one access |
 | System | predict a file's size from rows × bytes per row and compare it with the measured one; read a process list; say what a path is |
 

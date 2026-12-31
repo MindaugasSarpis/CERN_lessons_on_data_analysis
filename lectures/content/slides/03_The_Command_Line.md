@@ -663,7 +663,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">8 bits: 2⁸ = 256 values, 0 to 255. <code>mod 256</code>: what is left after every whole 256 is taken out, the remainder.</div>
+<div class="note-text mt-md">8 bits: 2⁸ = 256 values, 0 to 255. <code>mod 256</code>: what is left after every whole 256 is taken out, the remainder.</div>
 
 <!--
 **Say:** the sum grows with the text; the remainder always fits one byte.
@@ -722,7 +722,7 @@ $ shasum -a 256 data/raw/jul95.log
   = 256 \; \text{bits}
 " />
 
-<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes.</div>
+<div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes.</div>
 
 <!--
 **Say:** the same 64 digits on every computer that holds these bytes.
@@ -1178,7 +1178,7 @@ class: demo
 
 # The Clock of the Log: `-0400` and **UTC**
 
-<div class="note-text"><code>-0400</code>: the server's clock is 4 hours behind UTC. Line 1: 00:00:01 + 4 h = 04:00:01 UTC.</div>
+<div class="note-text"><code>-0400</code>: the server's clock is 4 hours behind UTC. Line 1: 00:00:01 + 4 h = 04:00:01 UTC.</div>
 
 <PipeStages src="p3_pipe" keyname="day_hour" stage="$key" zone-switch zone-stage="+4 h" class="fig-fill mt-sm" />
 
@@ -1408,7 +1408,7 @@ $ awk '$NF != "-"' data/raw/jul95.log | wc -l
 
 </div>
 
-<div class="note-text mt-sm">2/11: the 12 log lines of the demo hold 11 requests, 2 with no size; below it, the whole file. <code>!=</code>: is not equal to.</div>
+<div class="note-text mt-sm">2 ÷ 11: the 12 log lines of the demo hold 11 requests, 2 with no size; below it, the whole file. <code>!=</code>: is not equal to.</div>
 
 <!--
 **Say:** share = part ÷ whole, written with the bar; 2 of 11: the twelve lines of the demo hold 11 requests, 2 of them with no size. `awk` prints 1 871 989 lines: its last field is not `-` on the cut last line either, so 1 871 988 requests have a size. With a size and with no size together are the requests; the cut last line is in neither.
@@ -2034,7 +2034,7 @@ hideInToc: true
   question="A line is stamped `[13/Jul/1995:09:41:55 -0400]`. Its time in UTC?"
   :options="['13:41:55', '05:41:55', '09:41:55', '09:01:55']"
   :correct="0"
-  explanation="-0400: the clock is 4 hours behind UTC, so UTC is the time as written + 4 h."
+  explanation="-0400: the clock is 4 hours behind UTC, so UTC is the time as written + 4 h."
 />
 
 ---

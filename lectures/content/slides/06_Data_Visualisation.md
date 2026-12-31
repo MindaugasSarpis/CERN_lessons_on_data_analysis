@@ -1559,7 +1559,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">CO₂ at Mauna Loa: 1990 → 2000: +15.3 ppm, 1.53 a year; 2000 → 2005: +10.3 ppm, 2.05 a year. NOAA GML</div>
+<div class="note-text mt-sm">CO₂ at Mauna Loa: 1990 → 2000: +15.3 ppm, 1.53 a year; 2000 → 2005: +10.3 ppm, 2.05 a year. NOAA GML</div>
 
 ---
 hideInToc: true

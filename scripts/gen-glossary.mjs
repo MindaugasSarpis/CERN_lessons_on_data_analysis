@@ -315,7 +315,7 @@ function deckSlidesFile(glossaryFile, rows, { edition2027 = false, symbols = [] 
     '',
     '| Symbol | Read as | Meaning |',
     '| --- | --- | --- |',
-    ...part.map((e) => `| $${e.tex}$ | ${cell(e.read)} | ${cell(e.meaning.replace(/^[a-z]/, (c) => c.toUpperCase()))} |`),
+    ...part.map((e) => `| $${e.tex}$ | ${cell(e.read)} | ${cell(sentenceCase(e.meaning))} |`),
     '',
     '</div>',
     '',
@@ -326,6 +326,11 @@ function deckSlidesFile(glossaryFile, rows, { edition2027 = false, symbols = [] 
   ].join('\n'));
   return [...head, ...symbolSlides].join('\n');
 }
+
+// A meaning starts with a capital, unless its first word is a symbol, one
+// letter on its own other than the article "a" ("k doublings": k is the
+// symbol, never K; "a counted number" becomes "A counted number").
+const sentenceCase = (s) => (/^[b-z](?!\p{L})/u.test(s) ? s : s.replace(/^[a-z]/, (c) => c.toUpperCase()));
 
 // A table cell: a literal pipe escaped.
 const cell = (s) => String(s).replace(/(?<!\\)\|/g, '\\|');

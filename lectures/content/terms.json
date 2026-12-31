@@ -1177,7 +1177,7 @@
   },
   {
    "term": "yield",
-   "meaning": "The number of signal candidates, N_sig, with its ±.",
+   "meaning": "The number of signal candidates, N<sub>sig</sub>, with its ±.",
    "week": 10
   },
   {

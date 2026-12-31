@@ -44,11 +44,11 @@ hideInToc: true
 class: fill
 ---
 
-# The Mean of 100 Measurements Lies More Than 100 km/s Above the Speed of Light in **Air**
+# The Mean of 100 Measurements Lies More Than 100 km/s Above the Speed of Light in **Air**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p09_opening.svg">
 
-<div class="note-text mt-sm">299 852.4 ± 7.9 km/s · light in air on the file's scale, by three routes: 299 734.5, 299 712, 299 700.5.</div>
+<div class="note-text mt-sm">299 852.4 ± 7.9 km/s · light in air on the file's scale, by three routes: 299 734.5, 299 712, 299 700.5.</div>
 
 <!--
 **Ask:** what does the ± 7.9 say, and what can it not say? Leave it open.
@@ -98,7 +98,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p09_michelson_hist.svg">
 
-<div class="note-text mt-sm">A histogram counts values in bins · x̄ = 852.4 · s = 79.0 km/s · the mean is quoted ± 7.9 km/s.</div>
+<div class="note-text mt-sm">A histogram counts values in bins · x̄ = 852.4 · s = 79.0 km/s · the mean is quoted ± 7.9 km/s.</div>
 
 <!--
 **Say:** 79.0 describes one run; 7.9 describes the mean of a hundred. The long bar is s, the short one the ± of the mean.
@@ -534,11 +534,11 @@ class: demo
 
 <div class="note-text">
 
-Centre μ = $\bar{x}$ = 852.4, width σ = s = 79.0 km/s · height ÷ top = $e^{-z^2/2}$, e = 2.718…
+Centre μ = $\bar{x}$ = 852.4, width σ = s = 79.0 km/s · height ÷ top = $e^{-z^2/2}$, e = 2.718…
 
 </div>
 
-<GaussianAreas src="p9_michelson" mode="height" :mu="852.4" :sigma="79.0" :mark="1070" x-label="speed − 299 000 (km/s)" y-label="runs in a bin of 50 km/s" instruction="Move the value; then show the curve and its widths." class="fig-fill mt-sm" />
+<GaussianAreas src="p9_michelson" mode="height" :mu="852.4" :sigma="79.0" :mark="1070" x-label="speed − 299 000 (km/s)" y-label="runs in a bin of 50 km/s" instruction="Move the value; then show the curve and its widths." class="fig-fill mt-sm" />
 
 <!--
 **Do:** the opening state: the value at 1070, z = +2.75, its bin 1050–1100 holds 1 ± 1.0. Press 620 under the value slider: z = −2.94. Press 852.4: z = 0, the bin holds 28 ± 5.3.
@@ -642,7 +642,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-100 values, Gaussian, σ = 79.0 km/s: how many beyond 2σ?
+100 values, Gaussian, σ = 79.0 km/s: how many beyond 2σ?
 
 </template>
 <template #answer>
@@ -871,8 +871,8 @@ hideInToc: true
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="22 December 2026"
   ran="yes, in all three"
-  hand="852.4 ± 79.0 ÷ √100: 299 852.4 ± 7.9 km/s"
-  machine="299 852 ± 8 km/s in two runs, ± 15 in the third; all three: ± 8 too small, the five blocks of Expt disagree"
+  hand="852.4 ± 79.0 ÷ √100: 299 852.4 ± 7.9 km/s"
+  machine="299 852 ± 8 km/s in two runs, ± 15 in the third; all three: ± 8 too small, the five blocks of Expt disagree"
 />
 
 <!--
@@ -959,7 +959,7 @@ class: demo
 
 # 1000 Means of N Measurements Drawn at **Random**
 
-<div class="note-text">Bootstrap: draw N of the measured values, each put back; take the mean; repeat; read the spread. s ÷ √N: 79.0, 39.5, 19.8, 7.9 km/s.</div>
+<div class="note-text">Bootstrap: draw N of the measured values, each put back; take the mean; repeat; read the spread. s ÷ √N: 79.0, 39.5, 19.8, 7.9 km/s.</div>
 
 <MeanSpread src="p9_michelson" field="speed" mode="random" :n="1" :chips="[1, 4, 16, 20, 100]" unit="km/s" x-label="speed − 299 000 (km/s)" :x-min="600" :x-max="1100" noun="measurements" instruction="Pick how many measurements go into each mean." class="fig-fill mt-sm" />
 
@@ -976,7 +976,7 @@ class: demo
 
 # What ± One Standard Error **Means**
 
-<div class="note-text">50 means of 20 random draws, each ± 17.7 km/s · 40 of these 50 hold 852.4 · of 2000, 68.4%.</div>
+<div class="note-text">50 means of 20 random draws, each ± 17.7 km/s · 40 of these 50 hold 852.4 · of 2000, 68.4%.</div>
 
 <IntervalCoverage src="p9_michelson" draws="p9_michelson_draws" :n="20" :per-set="50" :levels="[1, 2]" unit="km/s" y-label="mean of 20 draws − 299 000 (km/s)" instruction="Draw 50 more; then widen to ± 2 standard errors." class="fig-fill mt-sm" />
 
@@ -995,7 +995,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-|z|: the size of z, its sign dropped. Not the reference: c, the speed of light in vacuum, 299 792.458 km/s.
+|z|: the size of z, its sign dropped. Not the reference: c, the speed of light in vacuum, 299 792.458 km/s.
 
 </div>
 
@@ -1081,16 +1081,16 @@ hideInToc: true
 # The Machine's ± Checked on the Five **Blocks**
 
 <MachineCheck part="check"
-  verify="299 852.4 ± 7.9 km/s again by hand"
+  verify="299 852.4 ± 7.9 km/s again by hand"
   validate="the runs as independent: 34.4 against 17.7; what a block is; the reference, in air">
 
 | | By hand | The machine, three runs |
 |--|--|--|
-| ± from the 100 runs | 7.9 km/s | 7.9 (8) |
+| ± from the 100 runs | 7.9 km/s | 7.9 (8) |
 | the five block means | scatter 34.4 against 17.7; ± 15.4 | the same; ± 15.4 |
 | the blocks are | 20 runs in a row, drawn in 1977 | “5 experiments” |
 | compared with | light in air: 299 700.5 to 299 734.5 | 299 792.458, in vacuum |
-| distance | 118 to 152 km/s: at least 14.9 or 7.7 standard errors | 60 km/s: 7.6 or about 4 |
+| distance | 118 to 152 km/s: at least 14.9 or 7.7 standard errors | 60 km/s: 7.6 or about 4 |
 
 </MachineCheck>
 
@@ -1186,11 +1186,11 @@ hideInToc: true
 | what it describes | scatter from run to run | how far an offset shared by every run could be |
 | with more runs | narrows as 1 ÷ √N | does not narrow |
 | how it is found | from the data: s ÷ √N, block means | estimated from the instrument and the method |
-| here | 7.9 km/s (15 from the blocks) | Michelson's estimate: ± 51 km/s, in vacuum |
+| here | 7.9 km/s (15 from the blocks) | Michelson's estimate: ± 51 km/s, in vacuum |
 
 </div>
 
-<div class="note-text mt-md">The offset found afterwards against light in air, 118 to 152 km/s: a systematic error.</div>
+<div class="note-text mt-md">The offset found afterwards against light in air, 118 to 152 km/s: a systematic error.</div>
 
 <!--
 **Say:** an uncertainty is stated before the true value is known; the offset is what turns out afterwards. Michelson's scatter could not show the offset; only later, different measurements did.
@@ -1276,7 +1276,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-First 20 runs: 909.0 ± 23.5 km/s. The rest: 838.3 ± 7.2. Do they agree?
+First 20 runs: 909.0 ± 23.5 km/s. The rest: 838.3 ± 7.2. Do they agree?
 
 </template>
 <template #answer>
@@ -1327,7 +1327,7 @@ hideInToc: true
 | | |
 |--|--|
 | As the program prints it | 852.4 ± 7.901054781905178 |
-| As it is written | 299 852.4 ± 7.9 km/s, the standard error of 100 runs |
+| As it is written | 299 852.4 ± 7.9 km/s, the standard error of 100 runs |
 
 </div>
 
@@ -1348,13 +1348,13 @@ hideInToc: true
 
 | | |
 |--|--|
-| ± 7.9 km/s | s ÷ √100, if the 100 runs were independent |
-| ± 15 km/s | from the five block means |
-| 118 to 152 km/s above light in air | an offset shared by all runs |
+| ± 7.9 km/s | s ÷ √100, if the 100 runs were independent |
+| ± 15 km/s | from the five block means |
+| 118 to 152 km/s above light in air | an offset shared by all runs |
 
 </div>
 
-<div class="note-text mt-md">299 852 ± 15 km/s; at least 118 km/s, 7.7 standard errors, above the speed of light in air.</div>
+<div class="note-text mt-md">299 852 ± 15 km/s; at least 118 km/s, 7.7 standard errors, above the speed of light in air.</div>
 
 <!--
 **Say:** a ± says how far the number would move if the same experiment were repeated. It cannot say what all repetitions share.
@@ -1556,7 +1556,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Michelson's value in vacuum: 299 852 + 12 + 80 = 299 944 ± 51 km/s, 151.5 km/s above c: 3.0 of his own ±. The ± 51 is his limit for errors all in one direction plus the probable error of his mean.</div>
+<div class="note-text mt-md">Michelson's value in vacuum: 299 852 + 12 + 80 = 299 944 ± 51 km/s, 151.5 km/s above c: 3.0 of his own ±. The ± 51 is his limit for errors all in one direction plus the probable error of his mean.</div>
 
 ---
 hideInToc: true
@@ -1671,7 +1671,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="100 independent runs give a mean with ± 7.9 km/s. How many runs give ± 4.0 km/s?"
+  question="100 independent runs give a mean with ± 7.9 km/s. How many runs give ± 4.0 km/s?"
   :options="['200', '400', '1000', '10 000']"
   :correct="1"
   explanation="s ÷ √N halves when N grows four times: 100 × 2² = 400. For a tenth of the ±, 100 × 10² = 10 000 runs."

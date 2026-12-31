@@ -522,7 +522,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 
 | Term | Meaning | First on |
 | --- | --- | --- |
-| yield | The number of signal candidates, N_sig, with its ±. | [Lecture 10, slide 14](lectures/lecture_10.md); also [Lecture 13, slide 17](lectures/lecture_13.md) |
+| yield | The number of signal candidates, N<sub>sig</sub>, with its ±. | [Lecture 10, slide 14](lectures/lecture_10.md); also [Lecture 13, slide 17](lectures/lecture_13.md) |
 
 ## Z
 

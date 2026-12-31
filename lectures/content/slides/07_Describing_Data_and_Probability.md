@@ -381,7 +381,7 @@ class: demo
 
 # Each Deviation Drawn as a **Square**
 
-<div class="note-text">A square is never negative, so nothing cancels: 7.20 mm².</div>
+<div class="note-text">A square is never negative, so nothing cancels: 7.20 mm².</div>
 
 <MissSquares src="p8_penguins" field="four_bills" unit="mm" x-label="bird i" y-label="bill length (mm)" line-label="line at" mean-label="x̄" sum-label="sum of the squares" :presets="[39.5, 38, 'the mean']" :mu="38.9" :min="37.5" :max="40.5" :step="0.1" stage="squares" instruction="Move the line: the squares grow away from the mean." class="fig-fill mt-sm" />
 
@@ -438,7 +438,7 @@ class: demo
 hideInToc: true
 ---
 
-# The Side of a Square of 2.40 mm²: **√**
+# The Side of a Square of 2.40 mm²: **√**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -537,9 +537,9 @@ hideInToc: true
 | N | 4 | 342 |
 | $\sum x_i$ | 155.6 mm | 15 021.3 mm |
 | $\bar{x}$ | 38.9 mm | 43.92 mm |
-| $\sum (x_i − \bar{x})^2$ | 7.20 mm² | 10 164.2 mm² |
-| the same divided by N | 1.80 mm² | 29.72 mm² |
-| $s^2$, divided by N − 1 | 2.40 mm² | 29.81 mm² |
+| $\sum (x_i − \bar{x})^2$ | 7.20 mm² | 10 164.2 mm² |
+| the same divided by N | 1.80 mm² | 29.72 mm² |
+| $s^2$, divided by N − 1 | 2.40 mm² | 29.81 mm² |
 | $s$ | 1.55 mm | 5.46 mm |
 
 </div>
@@ -1450,7 +1450,7 @@ hideInToc: true
 
 <div class="note-text mt-md">
 
-Four bills drawn from the 342, whose mean is 43.92 mm and Σ ÷ 342 is 29.72 mm². The deviations from $\bar{x}$ add to 0, so no cross term. Squares from $\bar{x}$ lack the last part, on average one quarter of the left side.
+Four bills drawn from the 342, whose mean is 43.92 mm and Σ ÷ 342 is 29.72 mm². The deviations from $\bar{x}$ add to 0, so no cross term. Squares from $\bar{x}$ lack the last part, on average one quarter of the left side.
 
 </div>
 
@@ -1602,7 +1602,7 @@ hideInToc: true
   question="The values 2, 4, 4, 6 mm. Their s is:"
   :options="['1.41 mm', '1.63 mm', '2.00 mm', '2.67 mm']"
   :correct="1"
-  explanation="Mean 4; squared deviations 4, 0, 0, 4, sum 8; 8 ÷ 3 = 2.67 mm², whose root is 1.63 mm. Dividing by 4 gives 1.41."
+  explanation="Mean 4; squared deviations 4, 0, 0, 4, sum 8; 8 ÷ 3 = 2.67 mm², whose root is 1.63 mm. Dividing by 4 gives 1.41."
 />
 
 ---

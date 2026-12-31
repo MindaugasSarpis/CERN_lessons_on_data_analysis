@@ -23,7 +23,7 @@ Every symbol the lectures write, how it is read aloud and what it means, in the 
 | $n,\ n_i$ | n, n i | a counted number of events (in a bin, an interval, rows that pass) | Lecture 6 as a picture, Lecture 8 as a symbol | always n ± √n |
 | $\pm$ | plus or minus | one standard error unless the slide says otherwise | Lecture 6 read, Lecture 8 defined | two significant digits |
 | $\mu,\ \sigma$ | mu, sigma | μ the centre of a model: the one number of a constant model, or a Gaussian's centre; σ the width of a Gaussian | Lecture 8 | Greek for the curve, Latin for the data; bare σ only as a Gaussian width |
-| $\sigma_{\bar{x}},\ \sigma_i,\ \sigma_1,\ \sigma_\text{stat}$ | sigma of … | the uncertainty of that thing: σ_x̄ = s/√N, σᵢ, σₐ; σ₁, σ₂ two independent uncertainties; σ_stat, σ_syst | Lectures 8 and 9 | – |
+| $\sigma_{\bar{x}},\ \sigma_i,\ \sigma_1,\ \sigma_\text{stat}$ | sigma of … | the uncertainty of that thing: σ<sub>x̄</sub> = s/√N, σᵢ, σₐ; σ₁, σ₂ two independent uncertainties; σ<sub>stat</sub>, σ<sub>syst</sub> | Lectures 8 and 9 | – |
 | $e$ | e | 2.718… | Lecture 8 | – |
 | $\pi$ | pi | 3.14…, known from school; in the Gaussian's height | Lecture 8 | – |
 | $\lvert z \rvert$ | the size of | the size of a number, its sign dropped | Lecture 8 | a and b stay the line's |
@@ -63,7 +63,7 @@ Symbols the lectures do not write, and why.
 | Symbol | Why |
 | --- | --- |
 | θ | parameters are named (a, b, μ) |
-| r_i | r is the correlation coefficient; a miss is dᵢ |
+| rᵢ | r is the correlation coefficient; a miss is dᵢ |
 | S(N) | S is the sum of squared misses; the speed-up is a word |
 | L | the loss is a word |
 | σ( ) | the sigmoid is a word; bare σ is a Gaussian's width |
@@ -95,7 +95,7 @@ The most a lecture introduces before its For the Curious slides.
 | 7 | 9 | N, i, xᵢ, Σ, x̄, s² and s, √, P(A) and P(A \| B), p; yᵢ is named here and used from Lecture 9 on |
 | 8 | 8 | n, z, e, μ and σ, σ with a subscript, ±, c, \| \|; π is known from school |
 | 9 | 11 | dᵢ, S, h, dS/dμ, the hat, ←, η, f(x) = a x + b, ∂, χ², Δ |
-| 10 | 5 | m, N_bkg, N_sig, p as a tail area, ≤ ("at most", in a table) |
+| 10 | 5 | m, N<sub>bkg</sub>, N<sub>sig</sub>, p as a tail area, ≤ ("at most", in a table) |
 | 11 | 0 | none |
 | 12 | 1 | log₂ N |
 | 13 | 1 | f |

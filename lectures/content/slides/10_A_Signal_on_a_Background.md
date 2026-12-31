@@ -295,7 +295,7 @@ class: demo
 <CandidateCount src="p11_candidates" :n="100" :show-z="false" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state N = 100: seen 57, expected 40.8, N_sig = 16.2. "another 100 rows" twice: seen 63, 62; expected 32.4, 37.2; N_sig = 30.6, 24.8. "all 915 blocks": under the plot, the histogram of the 915 yields, from −9.4 to 58.8, two in three between 13.8 and 33.8. Then "all": 55 112 seen, 33 376.8 expected, N_sig = 21 735.2.
+**Do:** opening state N = 100: seen 57, expected 40.8, N<sub>sig</sub> = 16.2. "another 100 rows" twice: seen 63, 62; expected 32.4, 37.2; N<sub>sig</sub> = 30.6, 24.8. "all 915 blocks": under the plot, the histogram of the 915 yields, from −9.4 to 58.8, two in three between 13.8 and 33.8. Then "all": 55 112 seen, 33 376.8 expected, N<sub>sig</sub> = 21 735.2.
 **Say:** the yield of 100 rows repeats within about ± 10, and so does the expected background, which rests on some 30 sideband rows; the first 100 rows are on the low side. With all rows the yield is 21 735, 23.7% of the file.
 **If asked:** 12 of the 915 blocks give a yield below zero; the ± of a yield from its counts is in For the Curious, and the switch "±" shows it here.
 (~4 min)
@@ -456,8 +456,8 @@ class: fill
 <div class="note-text mt-sm">Window 1899–1909 MeV/c², its sidebands 1894–1899 and 1909–1914. Gaussian of width 1: 0.4 of 305 above 3.</div>
 
 <!--
-**Say:** the same 305 stretches, read once, at row 300, with the deck's z. A z that is a distance in uncertainties must scatter by 1. Divided by √N_bkg alone it scatters by 1.41, and 10 empty windows stand above 3. With the ± of N_bkg in the squares it scatters by 1.00, and 4 do.
-**If asked:** 12 blocks above 2, where the Gaussian gives 6.9. A count near 22 has a longer upper tail than the Gaussian: from the counts' own distribution about 2.5 of 305 are expected above 3. The sidebands are as wide as the window here, so the ± of N_bkg squared is N_bkg itself and the root is √(2 × N_bkg). The form of the slide before, (window − sidebands) ÷ √(window + sidebands), puts 0 of 305 above 3 and 6 above 2.
+**Say:** the same 305 stretches, read once, at row 300, with the deck's z. A z that is a distance in uncertainties must scatter by 1. Divided by √N<sub>bkg</sub> alone it scatters by 1.41, and 10 empty windows stand above 3. With the ± of N<sub>bkg</sub> in the squares it scatters by 1.00, and 4 do.
+**If asked:** 12 blocks above 2, where the Gaussian gives 6.9. A count near 22 has a longer upper tail than the Gaussian: from the counts' own distribution about 2.5 of 305 are expected above 3. The sidebands are as wide as the window here, so the ± of N<sub>bkg</sub> squared is N<sub>bkg</sub> itself and the root is √(2 × N<sub>bkg</sub>). The form of the slide before, (window − sidebands) ÷ √(window + sidebands), puts 0 of 305 above 3 and 6 above 2.
 (~1 min)
 -->
 
@@ -473,7 +473,7 @@ class: fill
 <div class="note-text mt-sm">Tail area: with background alone, the share of differences at z or beyond; the p-value, <em>p</em>.</div>
 
 <!--
-**Say:** the question behind every significance: if only background were there, how often would seen minus expected be this large or larger? With background alone the difference *n* − N_bkg scatters about 0 by 9.5, the scatter of the significance slide. The Gaussian of centre 0 and width 9.5, shaded from 57 − 40.8 = 16.2 upward: 0.044, 1 in 23.
+**Say:** the question behind every significance: if only background were there, how often would seen minus expected be this large or larger? With background alone the difference *n* − N<sub>bkg</sub> scatters about 0 by 9.5, the scatter of the significance slide. The Gaussian of centre 0 and width 9.5, shaded from 57 − 40.8 = 16.2 upward: 0.044, 1 in 23.
 (~1 min)
 -->
 
@@ -625,7 +625,7 @@ hideInToc: true
 <div class="note-text mt-md">μ: the Gaussian's centre; σ: its width, here not an uncertainty. One, two, three widths out: 0.61, 0.14, 0.011 of the top.</div>
 
 <!--
-**Say:** (m − μ) ÷ σ is the distance from the centre in widths. The bin at 1863 sits a fifth of a width below the centre, so the peak there is at 98% of its top. The model's third number is the yield, not the top: the top, 2191 candidates per bin, is the height at which the peak's 45 bars add up to N_sig = 20 993.
+**Say:** (m − μ) ÷ σ is the distance from the centre in widths. The bin at 1863 sits a fifth of a width below the centre, so the peak there is at 98% of its top. The model's third number is the yield, not the top: the top, 2191 candidates per bin, is the height at which the peak's 45 bars add up to N<sub>sig</sub> = 20 993.
 **If asked:** the top from the yield in one expression is in For the Curious. (2150.7 is from the unrounded 0.98162 and 2190.9.)
 (~2.5 min)
 -->
@@ -732,7 +732,7 @@ class: demo
 <!--
 **Ask:** opening state, the background line alone. Before looking at the lower panel: where will the pulls be largest, and with which sign? And what will the Gaussian do to them?
 **Do:** the line alone (b = 1414, a = −1.51): χ² = 10 453; pulls from −1.47 to +38.1, the largest at 1863 MeV/c²; every bin from 1845 to 1885 above +2.
-**Do:** "add the Gaussian": the best fit: N_sig = 20 993 ± 276, μ = 1864.472 ± 0.096, σ = 7.645 ± 0.099 MeV/c², χ² = 53.4 for 40 degrees of freedom; 25 of 45 pulls within ± 1, 42 within ± 2. Drag μ to 1869.5: the pulls run from −17.6 to +14.3, χ² = 2775. "best fit". Then "Gaussian only": σ = 33.3, χ² = 4368 for 42, pulls from −12.0 to +23.0, "yield" 97 599.
+**Do:** "add the Gaussian": the best fit: N<sub>sig</sub> = 20 993 ± 276, μ = 1864.472 ± 0.096, σ = 7.645 ± 0.099 MeV/c², χ² = 53.4 for 40 degrees of freedom; 25 of 45 pulls within ± 1, 42 within ± 2. Drag μ to 1869.5: the pulls run from −17.6 to +14.3, χ² = 2775. "best fit". Then "Gaussian only": σ = 33.3, χ² = 4368 for 42, pulls from −12.0 to +23.0, "yield" 97 599.
 **Say:** 45 bins minus 5 fitted numbers leave 40 degrees of freedom; a model that fits gives a χ² near that. Without a background the Gaussian widens to cover it and reports more signal than the range has rows: 84 680.
 **If asked:** 53.4 for 40 is on the high side (a chance of 8%); a peak with two widths fits better (For the Curious).
 (~3.5 min)
@@ -1090,7 +1090,7 @@ class: fill
 <div class="note-text mt-sm">Yields 63 apart, ± 275: 0.2 standard errors · masses 0.08 apart, ± 0.19: 0.4.</div>
 
 <!--
-**Do:** the student opens the envelope and reads the first card; the slide shows both fits. First half N_sig = 10 532 ± 194, μ = 1864.51 ± 0.14, 45 of 45 pulls within ± 2; second half 10 469 ± 195, 1864.43 ± 0.14, 43 of 45. Each mark is read against the board; with the suggested marks all three pass.
+**Do:** the student opens the envelope and reads the first card; the slide shows both fits. First half N<sub>sig</sub> = 10 532 ± 194, μ = 1864.51 ± 0.14, 45 of 45 pulls within ± 2; second half 10 469 ± 195, 1864.43 ± 0.14, 43 of 45. Each mark is read against the board; with the suggested marks all three pass.
 **Say:** the three pass marks were on the board before either half's fit was shown. This split could hardly fail: the order of the rows has nothing to do with the mass.
 (~1.5 min)
 -->
@@ -1137,7 +1137,7 @@ clicks: 1
 
 <!--
 **Ask:** before any press: which will move more against its own ±, the mass or the yield?
-**Do:** press the four variants in turn, then click for the caption. N_sig as fixed 20 993 ± 276; range 1830–1900: 20 653 ± 304, χ² 43.9 for 30; bins of 3 MeV/c²: 21 017 ± 277, 31.1 for 25; background a parabola: 19 898 ± 418, 43.3 for 39; peak of two Gaussians: 21 583 ± 358, 37.4 for 38. The mass: 1864.47, 1864.48, 1864.50, 1864.46, 1864.45.
+**Do:** press the four variants in turn, then click for the caption. N<sub>sig</sub> as fixed 20 993 ± 276; range 1830–1900: 20 653 ± 304, χ² 43.9 for 30; bins of 3 MeV/c²: 21 017 ± 277, 31.1 for 25; background a parabola: 19 898 ± 418, 43.3 for 39; peak of two Gaussians: 21 583 ± 358, 37.4 for 38. The mass: 1864.47, 1864.48, 1864.50, 1864.46, 1864.45.
 **Say:** degrees of freedom are bins minus fitted numbers; a model that fits gives a χ² near them. Here the choice changed is the range, the bin width or a shape. The mass moves by half its ±, the yield by six times its ±: how much of the peak's foot is called background depends on the shapes. That span is a systematic uncertainty of the method: 21 000 ± 280 (stat) ± 900 (method).
 **If asked:** ± 900 is about half the span from 19 898 to 21 735, the count's yield included.
 (~3.5 min)
@@ -1156,7 +1156,7 @@ class: fill
 
 | | First | Corrected |
 |--|--|--|
-| LHCb, R<sub>K</sub>, the same 9 fb⁻¹ | 2021: 0.846 (+0.044, −0.041), 3.1 from 1 | 2022: 0.949 (+0.048, −0.047) |
+| LHCb, R<sub>K</sub>, the same 9 fb⁻¹ | 2021: 0.846 (+0.044, −0.041), 3.1 from 1 | 2022: 0.949 (+0.048, −0.047) |
 | OPERA, neutrinos CERN to Gran Sasso, 730 km | 2011: 60.7 ± 6.9 ± 7.4 ns early | 2012: 6.5 ± 7.4 (+8.3, −8.0) ns |
 
 </div>
@@ -1164,7 +1164,7 @@ class: fill
 <div class="note-text mt-sm">R<sub>K</sub>: hadrons taken for electrons, shifts 0.064 + 0.038 · OPERA: a fibre connector of the master clock.</div>
 
 <!--
-**Say:** R_K is the rate of one B-meson decay with two muons divided by the same with two electrons; the Standard Model gives 1.00 ± 0.01. LHCb, my own collaboration, published 0.846 in 2021, 3.1 standard deviations below 1. In 2022 the same data were analysed again with stricter electron identification and with the remaining hadrons that look like electrons put into the fit: 0.949, about one standard deviation from 1. The two shifts, 0.064 and 0.038, add to 0.102 of the whole change of 0.103. The ± of 2021 did not contain them: a background that was not in the model is not in the ±.
+**Say:** R<sub>K</sub> is the rate of one B-meson decay with two muons divided by the same with two electrons; the Standard Model gives 1.00 ± 0.01. LHCb, my own collaboration, published 0.846 in 2021, 3.1 standard deviations below 1. In 2022 the same data were analysed again with stricter electron identification and with the remaining hadrons that look like electrons put into the fit: 0.949, about one standard deviation from 1. The two shifts, 0.064 and 0.038, add to 0.102 of the whole change of 0.103. The ± of 2021 did not contain them: a background that was not in the model is not in the ±.
 **Say:** OPERA timed neutrinos over 730 km and found them 60.7 ns early. They made it public with a request for checks; in 2012 they found a badly connected optical fibre of the clock and an oscillator fault, and the final value is 6.5 ns, consistent with zero.
 **If asked:** the 2022 papers: Phys. Rev. Lett. 131 (2023) 051803 and Phys. Rev. D 108 (2023) 032002; the statistical part of the 2021–2022 difference alone scatters by 0.033. ICARUS, in the same hall, measured 7 neutrinos arriving with the speed of light (arXiv:1203.3433).
 (~3 min)
@@ -1359,7 +1359,7 @@ hideInToc: true
 <div class="note-text mt-md">Exactly known: from a simulation so large that its own ± does not count. Last value: of 91 rows, each in the window with chance 48 ÷ 88, 57 or more.</div>
 
 <!--
-**Say:** z = N_sig ÷ √N_bkg belongs to a background known exactly. For a few dozen counts the Gaussian is itself an approximation, and its tail is a little too small.
+**Say:** z = N<sub>sig</sub> ÷ √N<sub>bkg</sub> belongs to a background known exactly. For a few dozen counts the Gaussian is itself an approximation, and its tail is a little too small.
 -->
 
 ---

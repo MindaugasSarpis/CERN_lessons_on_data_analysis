@@ -469,7 +469,7 @@
    "text": "vaccinated: the lower rate in"
   },
   "unit": "per 100 000",
-  "ylabel": "severe cases per 100 000"
+  "ylabel": "severe cases per 100 000"
  },
  "rapid_test": {
   "efficiency": 0.53,
